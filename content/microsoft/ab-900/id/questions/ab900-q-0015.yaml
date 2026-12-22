@@ -1,0 +1,16 @@
+id: ab900-q-0015
+exam: ab-900
+lang: id
+scenario: "Seorang manajer berencana menggunakan output Copilot untuk menyetujui hibah besar. Output mengutip beberapa file sumber tetapi mungkin melewatkan konteks."
+question: "Apa langkah bertanggung jawab berikutnya?"
+options:
+  - { id: a, text: "Menyetujui hibah secara otomatis karena kutipan tersedia" }
+  - { id: b, text: "Menonaktifkan seluruh kontrol perlindungan data untuk meningkatkan kualitas jawaban" }
+  - { id: c, text: "Meminta peninjau yang akuntabel memverifikasi sumber kutipan dan kriteria keputusan sebelum persetujuan" }
+  - { id: d, text: "Memperlakukan jawaban sebagai pengganti proses persetujuan organisasi" }
+explanation:
+  correct: "Penggunaan yang bertanggung jawab mencakup akuntabilitas manusia serta memvalidasi output penting terhadap sumber otoritatif dan aturan keputusan."
+  wrong:
+    a: "Kutipan sumber membantu peninjau menelusuri rujukan, tetapi tidak membuktikan bahwa jawaban lengkap atau memenuhi kriteria keputusan."
+    b: "Menghapus kontrol perlindungan data meningkatkan paparan risiko dan tidak memvalidasi keputusan atau akuntabilitasnya."
+    d: "Copilot dapat membantu analisis, tetapi organisasi tetap memerlukan proses persetujuan dan peninjau yang bertanggung jawab untuk memeriksa bukti."

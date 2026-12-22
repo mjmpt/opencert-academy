@@ -1,0 +1,20 @@
+id: ab900-q-0044
+exam: ab-900
+lang: zh-hans
+scenario: 一条 Communication Compliance 策略标记了一封消息。指派的审查人员需要判断其是否违反已配置策略。
+question: 接下来应怎么做？
+options:
+- id: a
+  text: 直接假设作者怀有恶意意图
+- id: b
+  text: 在检查匹配项之前就删除该用户的邮箱
+- id: c
+  text: 使用 Identity Secure Score 判断该消息是否合规
+- id: d
+  text: 使用获指派的审查人员访问权限审查策略匹配和消息上下文
+explanation:
+  correct: 审查人员应在已分配角色权限下检查策略条件和相关上下文。
+  wrong:
+    a: 策略命中本身不能证明意图。作出判断前，审阅者需要检查消息和相关上下文。
+    b: 审查命中前就删除邮箱是不相称的做法，还可能销毁相关证据。
+    c: Identity Secure Score 衡量身份安全状况，不能判断消息是否违反 Communication Compliance 策略。

@@ -1,0 +1,16 @@
+id: ab900-q-0017
+exam: ab-900
+lang: es
+scenario: "Una alerta de DLP indica que una regla configurada coincidió con una acción de uso compartido de archivos. El empleado afirma que el recurso compartido formaba parte de un proyecto aprobado."
+question: "¿Qué debe hacer el revisor?"
+options:
+  - { id: a, text: "Revisar la regla coincidente, la actividad y el contexto de negocio aprobado antes de decidir la resolución" }
+  - { id: b, text: "Etiquetar al empleado como malicioso basándose únicamente en la alerta" }
+  - { id: c, text: "Eliminar todos los archivos del sitio de SharePoint de inmediato" }
+  - { id: d, text: "Cambiar el método de autenticación del usuario antes de revisar la alerta" }
+explanation:
+  correct: "Una alerta de DLP es evidencia de una coincidencia de política. El revisor debe evaluar el contexto y seguir el flujo de respuesta configurado."
+  wrong:
+    b: "Una coincidencia de regla es una evidencia que se debe revisar, no una prueba de conducta maliciosa. Confirme primero la actividad y el contexto aprobado."
+    c: "Eliminar todo el sitio es desproporcionado y podría destruir datos empresariales. Investigue la alerta antes de corregirla."
+    d: "Cambiar un método de autenticación no aclara si un uso compartido de archivos infringió la regla DLP configurada."

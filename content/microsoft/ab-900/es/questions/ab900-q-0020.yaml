@@ -1,0 +1,16 @@
+id: ab900-q-0020
+exam: ab-900
+lang: es
+scenario: "Un analista financiero desea comparar cifras trimestrales en hojas de cálculo suministradas e identificar valores atípicos."
+question: "¿Qué capacidad se ajusta mejor a la tarea?"
+options:
+  - { id: a, text: "Researcher, porque la tarea requiere una búsqueda de caso legal" }
+  - { id: b, text: "Un agente personalizado con acceso en toda la organización a todos los archivos" }
+  - { id: c, text: "El informe de uso de Copilot, porque calcula tendencias de libros de cálculo" }
+  - { id: d, text: "Analyst, seguido de validación frente a las hojas de cálculo de origen" }
+explanation:
+  correct: "Analyst resulta adecuado para interpretar datos, incluidas estadísticas, tendencias y valores atípicos en datos suministrados."
+  wrong:
+    a: "Researcher está pensado para investigar a partir de fuentes, no principalmente para calcular y analizar valores atípicos en hojas de cálculo proporcionadas."
+    b: "Un agente personalizado con acceso a toda la organización añadiría permisos innecesarios y no hace falta para esta tarea acotada."
+    c: "Un informe de uso mide la actividad de Copilot. No calcula tendencias en el libro de la analista."

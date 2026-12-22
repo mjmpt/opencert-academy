@@ -1,0 +1,20 @@
+id: ab900-q-0038
+exam: ab-900
+lang: ja
+scenario: 確認者が、特定の SharePoint の場所で機密情報の種類に一致するファイルを特定する必要があります。
+question: 最も近いツールはどれですか。
+options:
+- id: a
+  text: ユーザーの Microsoft Entra サインインログ
+- id: b
+  text: 関連する分類フィルターを使った Purview Data Explorer
+- id: c
+  text: Teams ポリシー設定
+- id: d
+  text: Compliance Manager スコアのみ
+explanation:
+  correct: Data Explorer は、認可された確認者に対して分類一致を持つアイテムとその場所を表示できます。
+  wrong:
+    a: Sign-in logs はアクセス試行を記録しますが、機密情報の種類に一致するファイルは特定しません。
+    c: Teams ポリシー設定は Teams の動作を管理します。SharePoint ファイルを機密情報の種類でフィルターしません。
+    d: Compliance Manager は改善アクションと証拠を追跡します。SharePoint の場所から一致するファイルを見つけるものではありません。

@@ -1,0 +1,16 @@
+id: ab900-q-0035
+exam: ab-900
+lang: id
+scenario: "Karyawan dapat masuk sekali melalui penyedia identitas organisasi lalu membuka dua aplikasi SaaS yang telah ditetapkan."
+question: "Kapabilitas manakah yang menjelaskan berkurangnya prompt sign-in berulang?"
+options:
+  - { id: a, text: "Distribution group yang memberikan akses ke setiap aplikasi" }
+  - { id: b, text: "Sensitivity label yang diterapkan kepada pengguna" }
+  - { id: c, text: "Single sign-on, sementara penetapan aplikasi dan otorisasi tetap berlaku" }
+  - { id: d, text: "Log audit yang memasukkan pengguna ke aplikasi" }
+explanation:
+  correct: "SSO menggunakan kembali autentikasi di seluruh aplikasi terhubung, tetapi setiap aplikasi tetap memiliki aturan penetapan dan otorisasinya sendiri."
+  wrong:
+    a: "Distribution group mengirim pesan kepada anggotanya. Grup tersebut tidak mengautentikasi pengguna ke beberapa aplikasi."
+    b: "Sensitivity label mengklasifikasikan atau melindungi informasi. Label itu tidak mengurangi prompt sign-in berulang."
+    d: "Audit log mencatat aktivitas setelah terjadi. Log tersebut tidak memasukkan pengguna ke aplikasi atau menyediakan SSO."

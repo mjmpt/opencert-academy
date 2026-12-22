@@ -1,0 +1,16 @@
+id: ab900-q-0003
+exam: ab-900
+lang: id
+scenario: "Sebuah tiket dukungan menyatakan bahwa pengguna tidak dapat menggunakan fitur rapat di Teams. Pengguna tersebut sudah menjadi anggota tim yang benar."
+question: "Pemeriksaan manakah yang paling relevan selanjutnya?"
+options:
+  - { id: a, text: "Mengubah izin folder SharePoint pengguna" }
+  - { id: b, text: "Membuat distribution group di Exchange Online" }
+  - { id: c, text: "Meninjau kebijakan Teams yang berlaku bagi pengguna" }
+  - { id: d, text: "Menetapkan kepemilikan situs di SharePoint admin center" }
+explanation:
+  correct: "Kebijakan Teams dapat mengontrol ketersediaan kapabilitas Teams untuk pengguna atau grup."
+  wrong:
+    a: "Izin folder mengatur konten SharePoint dan tidak mengontrol fitur rapat Teams."
+    b: "Distribution group mengirimkan email dan tidak mengaktifkan kapabilitas rapat Teams."
+    d: "Kepemilikan situs SharePoint tidak mengubah kebijakan fitur Teams."

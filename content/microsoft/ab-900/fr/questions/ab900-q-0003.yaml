@@ -1,0 +1,16 @@
+id: ab900-q-0003
+exam: ab-900
+lang: fr
+scenario: "Un ticket de support indique qu'un utilisateur ne peut pas utiliser une fonctionnalité de réunion dans Teams. L'utilisateur est déjà membre de la bonne équipe."
+question: "Quelle vérification est la plus pertinente ensuite ?"
+options:
+  - { id: a, text: "Modifier les autorisations de dossier SharePoint de l'utilisateur" }
+  - { id: b, text: "Créer un groupe de distribution dans Exchange Online" }
+  - { id: c, text: "Examiner la stratégie Teams qui s'applique à l'utilisateur" }
+  - { id: d, text: "Attribuer la propriété du site dans le SharePoint admin center" }
+explanation:
+  correct: "Une stratégie Teams contrôle la disponibilité des fonctionnalités Teams pour un utilisateur ou un groupe."
+  wrong:
+    a: "Les autorisations de dossier régissent le contenu SharePoint et ne contrôlent pas une fonctionnalité de réunion Teams."
+    b: "Un groupe de distribution achemine les courriers électroniques et n'active pas les fonctionnalités de réunion Teams."
+    d: "La propriété d'un site SharePoint ne modifie pas la stratégie des fonctionnalités Teams."

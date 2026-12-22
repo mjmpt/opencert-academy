@@ -1,0 +1,16 @@
+id: ab900-q-0043
+exam: ab-900
+lang: it
+scenario: "Un'azione di Compliance Manager raccomanda un miglioramento di un controllo e consente a un proprietario di registrare prove e stato."
+question: "Qual è l'interpretazione corretta?"
+options:
+  - { id: a, text: "Dimostra che l'organizzazione rispetta ogni normativa applicabile" }
+  - { id: b, text: "È un avviso di accesso non riuscito" }
+  - { id: c, text: "Aiuta a monitorare le attività di miglioramento ma non certifica la conformità legale" }
+  - { id: d, text: "Concede agli utenti l'accesso ai file protetti" }
+explanation:
+  correct: "Compliance Manager organizza raccomandazioni, proprietà e prove. L'organizzazione convalida comunque requisiti ed efficacia dei controlli."
+  wrong:
+    a: "Un'azione di miglioramento monitorata non certifica che siano soddisfatti tutti gli obblighi legali o normativi."
+    b: "L'azione registra un'attività di miglioramento del controllo. Non è un avviso di errore di accesso all'identità."
+    d: "Le azioni di Compliance Manager non concedono agli utenti autorizzazioni per i file protetti."

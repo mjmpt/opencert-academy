@@ -1,0 +1,16 @@
+id: ab900-q-0051
+exam: ab-900
+lang: fr
+scenario: "Un responsable demande pourquoi le nombre d'utilisateurs Copilot actifs est inférieur au nombre d'utilisateurs activés."
+question: "Que doit expliquer l'administrateur ?"
+options:
+  - { id: a, text: "Les utilisateurs actifs sont ceux qui détiennent un rôle d'administrateur du locataire" }
+  - { id: b, text: "La différence prouve que l'attribution des licences a échoué" }
+  - { id: c, text: "Les utilisateurs activés détiennent le droit, tandis que les utilisateurs actifs montrent un usage observé sur la période sélectionnée" }
+  - { id: d, text: "Le rapport d'utilisation mesure uniquement les alertes DLP" }
+explanation:
+  correct: "Utilisateurs activés et utilisateurs actifs décrivent deux états distincts : le droit attribué et l'activité enregistrée."
+  wrong:
+    a: "L'utilisation active ne se définit pas par un rôle d'administrateur. Le rapport compte l'activité observée pendant la période sélectionnée."
+    b: "Un nombre inférieur d'utilisateurs actifs peut simplement signifier que certains utilisateurs activés n'ont pas utilisé Copilot pendant cette période. Cela ne prouve pas une défaillance de licence."
+    d: "Les rapports d'utilisation Copilot suivent l'activité Copilot, pas les alertes DLP."

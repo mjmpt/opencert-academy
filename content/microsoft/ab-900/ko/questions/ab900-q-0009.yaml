@@ -1,0 +1,20 @@
+id: ab900-q-0009
+exam: ab-900
+lang: ko
+scenario: 감사자가 지난주에 어떤 직원을 관리자 그룹에 추가한 사람이 누구인지 묻습니다. 해당 직원의 로그인 기록에는 구성원 자격 변경 내역이 보이지 않습니다.
+question: 관리자는 어떤 기록을 검토해야 합니까?
+options:
+- id: a
+  text: 그룹 변경으로 필터링한 Microsoft Entra 감사 로그
+- id: b
+  text: 성공한 로그인으로 필터링한 Microsoft Entra 로그인 로그
+- id: c
+  text: 활성 사용자로 필터링한 Copilot 사용 현황 보고서
+- id: d
+  text: 문서 보기로 필터링한 SharePoint 활동
+explanation:
+  correct: 감사 로그는 그룹 구성원 자격 업데이트 같은 디렉터리 변경을 기록하며 행위자와 대상을 식별할 수 있습니다.
+  wrong:
+    b: 로그인 로그는 인증 시도를 기록하며 누가 그룹 구성원을 변경했는지는 기록하지 않습니다.
+    c: Copilot 사용 현황 보고서는 서비스 사용과 도입을 보여 줄 뿐 디렉터리 변경을 기록하지 않습니다.
+    d: 문서 관련 SharePoint 활동은 Entra 그룹 변경을 기록하지 않습니다.

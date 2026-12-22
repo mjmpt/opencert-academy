@@ -1,0 +1,16 @@
+id: ab900-q-0018
+exam: ab-900
+lang: id
+scenario: "Tim hukum memiliki kasus yang disetujui untuk menemukan pesan dan dokumen bagi dua kustodian selama periode tertentu."
+question: "Pendekatan manakah yang tepat?"
+options:
+  - { id: a, text: "Menjelajahi semua kotak surat karyawan tanpa kasus atau batas tanggal" }
+  - { id: b, text: "Menggunakan pencarian kasus eDiscovery dengan kustodian, lokasi, dan cakupan kueri yang disetujui" }
+  - { id: c, text: "Menggunakan Activity Explorer sebagai pengganti penuh content search" }
+  - { id: d, text: "Menggunakan metrik penggunaan Copilot untuk mengekspor dokumen" }
+explanation:
+  correct: "eDiscovery mendukung pencarian berbasis kasus yang sah di seluruh kustodian dan lokasi konten yang dipilih."
+  wrong:
+    a: "Pencarian tanpa batas pada semua mailbox melampaui custodian dan periode yang disetujui. Batasi pencarian pada cakupan kasus."
+    c: "Activity Explorer menampilkan aktivitas pengguna. Fitur ini bukan pengganti eDiscovery untuk mengumpulkan dan mencari konten file serta email yang relevan."
+    d: "Metrik penggunaan Copilot menunjukkan aktivitas atau adopsi. Metrik tersebut tidak mencari atau mengekspor dokumen kasus."

@@ -1,0 +1,16 @@
+id: ab900-q-0008
+exam: ab-900
+lang: zh-hans
+scenario: "某组织希望合格的管理员仅在计划内维护任务需要时才激活特权角色。"
+question: "哪项 Microsoft Entra 功能最符合这一访问模式？"
+options:
+  - { id: a, text: "包含所有管理员作为成员的通讯组" }
+  - { id: b, text: "分配给每位员工的 Microsoft 365 许可" }
+  - { id: c, text: "针对维护应用程序的单点登录" }
+  - { id: d, text: "支持合格角色激活的 Privileged Identity Management" }
+explanation:
+  correct: "PIM 可以为合格用户提供受控的即时特权角色激活。"
+  wrong:
+    a: "通讯组用于投递邮件，不能激活特权角色。"
+    b: "产品许可不提供有时限的特权角色激活功能。"
+    c: "SSO 可以简化身份验证，但不管理特权角色合格资格或激活。"

@@ -1,0 +1,16 @@
+id: ab900-q-0045
+exam: ab-900
+lang: id
+scenario: "Laporan tata kelola situs SharePoint menampilkan banyak tautan berbagi eksternal. Pemilik mengatakan satu tautan dibutuhkan untuk vendor yang disetujui."
+question: "Apa respons terbaik?"
+options:
+  - { id: a, text: "Meninjau setiap jalur berbagi yang relevan bersama pemilik dan menghapus hanya akses yang tidak dimaksudkan" }
+  - { id: b, text: "Menonaktifkan seluruh berbagi eksternal di seluruh tenant tanpa peninjauan" }
+  - { id: c, text: "Memperlakukan angka laporan sebagai bukti eksfiltrasi data" }
+  - { id: d, text: "Menggunakan label retensi untuk mencegah vendor membuka file" }
+explanation:
+  correct: "Laporan membantu menemukan pola berbagi. Pemilik harus memvalidasi akses yang dimaksud sebelum perbaikan bertarget."
+  wrong:
+    b: "Larangan sharing eksternal di seluruh tenant dapat mengganggu tautan vendor yang disetujui dan pekerjaan sah lainnya. Tinjau setiap jalur akses sebelum mengubah kebijakan."
+    c: "Jumlah pada laporan adalah sinyal untuk ditinjau. Angka itu tidak menunjukkan bahwa seseorang menyalin atau mengeluarkan data."
+    d: "Retention label mengatur berapa lama konten disimpan. Label itu tidak menentukan apakah vendor dapat membukanya."

@@ -1,0 +1,20 @@
+id: ab900-q-0046
+exam: ab-900
+lang: zh-hant
+scenario: 使用者需要根據有權存取的筆記，快速草擬一封例行的會議後續追蹤信件。
+question: 哪一項功能是最直接的選擇？
+options:
+- id: a
+  text: 用於長篇多來源報告的 Researcher
+- id: b
+  text: 受支援 Microsoft 365 體驗中的內建 Copilot
+- id: c
+  text: 用於試算表趨勢分析的 Analyst
+- id: d
+  text: 擁有全新全租用戶權限的自訂代理
+explanation:
+  correct: 內建 Copilot 支援例行的草擬與摘要任務。
+  wrong:
+    a: Researcher 適合較長的來源型研究。若只是根據使用者可存取的筆記撰寫一般草稿，內建 Copilot 更直接。
+    c: Analyst 適合分析結構化資料，不適合撰寫簡短的會議後續草稿。
+    d: 自訂代理會增加設計與治理工作，而使用者已可存取這些筆記，不需要全租用戶權限。

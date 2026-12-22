@@ -1,0 +1,20 @@
+id: ab900-q-0049
+exam: ab-900
+lang: zh-hans
+scenario: 一名用户拥有 Copilot 许可，但该功能在某个特定应用中不可用。
+question: 管理员应检查什么？
+options:
+- id: a
+  text: 许可资格、已分配的服务计划、应用状态和租户功能设置
+- id: b
+  text: 该用户是否拥有某个通讯组
+- id: c
+  text: Purview 保留规则是否删除了该应用
+- id: d
+  text: 该员工是否拥有 SharePoint 站点所有者角色
+explanation:
+  correct: 功能可用性取决于许可、配置、应用和推出条件，应在变更访问权限前先进行核查。
+  wrong:
+    b: Distribution group 所有权不能确定用户的 Copilot 服务使用权或应用可用性。
+    c: 保留管理内容生命周期，不会在应用中启用或移除 Copilot 功能。
+    d: SharePoint 网站所有者权限与所需许可证、服务计划、应用状态或租户设置无关。

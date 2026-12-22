@@ -1,0 +1,16 @@
+id: ab900-q-0035
+exam: ab-900
+lang: pt-br
+scenario: "Os funcionários podem entrar uma única vez pelo provedor de identidade da organização e, em seguida, abrir dois aplicativos SaaS atribuídos."
+question: "Qual recurso explica a redução de prompts repetidos de entrada?"
+options:
+  - { id: a, text: "Um grupo de distribuição que concede acesso a todos os aplicativos" }
+  - { id: b, text: "Um rótulo de confidencialidade aplicado aos usuários" }
+  - { id: c, text: "Single sign-on, mantendo ainda a atribuição e a autorização dos aplicativos" }
+  - { id: d, text: "Um log de auditoria que conecta os usuários aos aplicativos" }
+explanation:
+  correct: "O SSO reutiliza a autenticação entre aplicativos conectados, mas cada aplicativo ainda tem suas próprias regras de atribuição e autorização."
+  wrong:
+    a: "Um grupo de distribuição entrega mensagens aos membros. Não autentica usuários em vários aplicativos atribuídos."
+    b: "Rótulos de confidencialidade classificam ou protegem informações. Não reduzem solicitações repetidas de autenticação."
+    d: "Logs de auditoria registram atividades posteriores. Não autenticam usuários nem oferecem SSO."

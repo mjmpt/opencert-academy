@@ -1,0 +1,20 @@
+id: ab900-q-0023
+exam: ab-900
+lang: ko
+scenario: 재무팀이 라이선스 사용자가 실제로 Copilot을 사용하고 있는지, 어떤 앱에서 활동이 나타나는지 알고 싶어 합니다.
+question: 관리자가 가장 먼저 확인해야 할 소스는 무엇입니까?
+options:
+- id: a
+  text: Microsoft Entra 감사 로그만 확인
+- id: b
+  text: SharePoint 데이터 액세스 거버넌스 보고서
+- id: c
+  text: Microsoft 365 admin center Copilot 사용 현황 보고서
+- id: d
+  text: eDiscovery 검토 세트 분석
+explanation:
+  correct: 관리 센터의 Copilot 사용 현황 보고서는 활성화 사용자의 도입 및 앱 사용량 지표를 제공합니다.
+  wrong:
+    a: Entra audit 기록은 ID 조사를 도울 수 있지만 Copilot 활동을 앱별로 나누어 보여 주는 사용량 보기가 아닙니다.
+    b: Data access governance 보고서는 SharePoint 접근과 공유를 살펴봅니다. Copilot 도입을 측정하지 않습니다.
+    d: eDiscovery 분석은 사례 콘텐츠 검토를 지원합니다. Copilot 사용량 원본이 아닙니다.

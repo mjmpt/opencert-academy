@@ -1,0 +1,35 @@
+id: ab900-q-0057
+exam: ab-900
+exam_version: "skills measured as of 2026-10-14"
+objective_ids: [ab900-2.4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SharePoint administrator enables restricted access control for a project site. A contractor still has a direct permission to one library and an old sharing link, but the contractor is not in any configured control group."
+question: "What should the administrator expect when the contractor next tries to open the library?"
+options:
+  - { id: a, text: "The direct permission overrides the policy, so the contractor can still open the library" }
+  - { id: b, text: "The sharing link grants access because restricted access control only affects search" }
+  - { id: c, text: "The policy blocks the contractor because they are outside all configured control groups" }
+  - { id: d, text: "The policy automatically removes the contractor's direct permission and deletes the sharing link" }
+answer: [c]
+explanation:
+  correct: "Restricted access control blocks users outside the configured groups, even when they had prior permission or a shared link. The contractor already has library permission, so group membership is the missing condition in this scenario."
+  wrong:
+    a: "Direct permission is not an exception to the site boundary. The policy blocks a user who is outside its configured groups."
+    b: "The policy applies when a user opens a site or file, and it is also honored by organization-wide search and Copilot."
+    d: "Restricted access control limits access. It does not remove the underlying permission or delete the existing link for you."
+sources:
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+    title: "Study guide for Exam AB-900 (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["restricted access control"]
+  - url: https://learn.microsoft.com/en-us/sharepoint/restricted-access-control
+    title: "Restrict SharePoint site access with Microsoft 365 groups and Microsoft Entra security groups (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Users not in the specified group can't access the site or its content", "doesn't automatically give the users access permission", "even if they had prior permissions or a shared link"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

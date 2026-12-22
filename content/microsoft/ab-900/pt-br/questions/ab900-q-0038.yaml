@@ -1,0 +1,16 @@
+id: ab900-q-0038
+exam: ab-900
+lang: pt-br
+scenario: "Um revisor precisa localizar arquivos que correspondam a um tipo de informação confidencial em um local específico do SharePoint."
+question: "Qual ferramenta é a mais adequada?"
+options:
+  - { id: a, text: "Logs de entradas do Microsoft Entra para o usuário" }
+  - { id: b, text: "Purview Data Explorer com o filtro de classificação relevante" }
+  - { id: c, text: "Configurações de política do Teams" }
+  - { id: d, text: "Apenas a pontuação do Compliance Manager" }
+explanation:
+  correct: "O Data Explorer pode mostrar itens com correspondências de classificação e seus locais para um revisor autorizado."
+  wrong:
+    a: "Logs de entrada registram tentativas de acesso, não quais arquivos correspondem a um tipo de informação confidencial."
+    c: "Configurações de política Teams regem o comportamento do Teams. Não filtram arquivos SharePoint por tipo de informação confidencial."
+    d: "Compliance Manager acompanha ações e evidências de melhoria. Não localiza arquivos correspondentes em um local SharePoint."

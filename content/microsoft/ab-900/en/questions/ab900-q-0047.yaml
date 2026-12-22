@@ -1,0 +1,43 @@
+id: ab900-q-0047
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A volunteer may use Microsoft Copilot Chat only occasionally. Finance wants costs associated with a defined volunteer
+  group.
+question: Which administrative approach is most relevant?
+options:
+- id: a
+  text: Assign Global Administrator to the volunteer group
+- id: b
+  text: Create a billing policy but do not connect it to a service
+- id: c
+  text: Assess supported pay-as-you-go setup with a scoped billing policy connected to the service
+- id: d
+  text: Use a sensitivity label to allocate Copilot costs
+answer:
+- c
+explanation:
+  correct: Pay-as-you-go can use a billing policy scoped to users and connected to a supported service.
+  wrong:
+    a: "Global Administrator grants broad tenant authority and is not needed to scope occasional Copilot Chat costs."
+    b: "A billing policy that is not connected to a service cannot associate consumption with the volunteer group."
+    d: "A sensitivity label classifies or protects information. It does not allocate metered usage costs."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand features and capabilities of Copilot and agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

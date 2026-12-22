@@ -1,0 +1,16 @@
+id: ab900-q-0028
+exam: ab-900
+lang: it
+scenario: "Un nuovo dipendente ha una licenza assegnata ma non riesce ad aprire il Team di progetto. Il proprietario del sito conferma che il dipendente non è nel gruppo di appartenenza del progetto."
+question: "Quale modifica risolve la lacuna di accesso alla risorsa?"
+options:
+  - { id: a, text: "Assegnare al dipendente una seconda copia della stessa licenza di prodotto" }
+  - { id: b, text: "Modificare il dominio email dell'organizzazione" }
+  - { id: c, text: "Creare un gruppo di distribuzione per gli annunci del progetto" }
+  - { id: d, text: "Aggiungere il dipendente al gruppo di appartenenza del progetto approvato" }
+explanation:
+  correct: "L'utente ha bisogno dell'appartenenza approvata dal proprietario della risorsa. Una licenza non concede accesso a questo Team o sito."
+  wrong:
+    a: "Una seconda licenza identica non aggiunge l'appartenenza mancante al Team del progetto."
+    b: "Cambiare il dominio email del tenant non rende il dipendente membro della risorsa del progetto."
+    c: "Un gruppo di distribuzione può inviare comunicazioni, ma non concede accesso al Team del progetto."

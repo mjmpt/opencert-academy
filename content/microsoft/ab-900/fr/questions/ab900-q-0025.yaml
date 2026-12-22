@@ -1,0 +1,16 @@
+id: ab900-q-0025
+exam: ab-900
+lang: fr
+scenario: "Une demande de déploiement d'agent est en attente d'approbation. Le demandeur veut que tous les employés l'utilisent, mais l'agent sollicite l'accès à un large ensemble de données."
+question: "Que doit examiner l'administrateur avant de décider ?"
+options:
+  - { id: a, text: "L'objectif, le propriétaire, le périmètre utilisateur, les sources de connaissances et les autorisations demandées" }
+  - { id: b, text: "Uniquement le nom d'affichage de l'agent" }
+  - { id: c, text: "Uniquement le nombre d'utilisateurs ayant ouvert Copilot le mois dernier" }
+  - { id: d, text: "La taille de la boîte aux lettres personnelle du demandeur" }
+explanation:
+  correct: "L'approbation d'un agent doit évaluer l'objectif métier, la propriété, le public cible, les sources et les accès demandés."
+  wrong:
+    b: "Un nom d'affichage renseigne peu sur l'objectif de l'agent, son accès aux données, son audience ou les autorisations demandées."
+    c: "Le nombre d'utilisations récentes ne montre pas que l'étendue des connaissances ou les autorisations demandées sont appropriées."
+    d: "La taille de la boîte aux lettres n'a pas de rapport avec l'adéquation de la portée des données et de l'accès des utilisateurs de l'agent."

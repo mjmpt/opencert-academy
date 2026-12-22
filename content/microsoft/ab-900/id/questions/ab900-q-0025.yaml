@@ -1,0 +1,16 @@
+id: ab900-q-0025
+exam: ab-900
+lang: id
+scenario: "Sebuah permintaan agen menunggu persetujuan. Pemohon ingin semua karyawan menggunakannya, tetapi agen meminta akses ke kumpulan data yang luas."
+question: "Apa yang sebaiknya ditinjau administrator sebelum mengambil keputusan?"
+options:
+  - { id: a, text: "Tujuan, pemilik, cakupan pengguna, sumber pengetahuan, dan izin yang diminta" }
+  - { id: b, text: "Hanya nama tampilan agen" }
+  - { id: c, text: "Hanya jumlah pengguna yang membuka Copilot bulan lalu" }
+  - { id: d, text: "Ukuran kotak surat pribadi pemohon" }
+explanation:
+  correct: "Persetujuan agen harus menilai tujuan bisnis, kepemilikan, audiens yang dimaksud, sumber, dan akses yang diminta."
+  wrong:
+    b: "Nama tampilan saja tidak menjelaskan tujuan agent, cakupan data, audiens, atau izin yang diminta."
+    c: "Jumlah penggunaan terbaru tidak membuktikan bahwa cakupan pengetahuan atau izin yang diminta sudah tepat."
+    d: "Ukuran mailbox tidak terkait dengan kesesuaian cakupan data dan akses pengguna agent."

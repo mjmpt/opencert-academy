@@ -1,0 +1,20 @@
+id: ab900-q-0014
+exam: ab-900
+lang: zh-hant
+scenario: 一名使用者要求 Copilot 彙整一份他在 SharePoint 中無法開啟的受限文件。
+question: 哪一項陳述最能描述預期的資料界線？
+options:
+- id: a
+  text: 因為使用者提出了相關問題，Copilot 會授與暫時存取權
+- id: b
+  text: Copilot 回應僅會使用使用者有權存取的組織內容
+- id: c
+  text: Microsoft Graph 會讓每位已授權使用者都能讀取租用戶中的所有檔案
+- id: d
+  text: 每月 Copilot 授權會取代 SharePoint 權限
+explanation:
+  correct: Copilot 會透過 Microsoft Graph 與既有權限，以已登入使用者可存取的內容作為回應依據。
+  wrong:
+    a: 問題相關並不會授與暫時的 SharePoint 存取權。回覆仍受使用者現有權限限制。
+    c: Microsoft Graph 會依照現有授權提供連線資料，不會讓每位獲授權使用者讀取租用戶中的所有檔案。
+    d: Copilot 授權會啟用符合資格的產品功能，但不能取代網站或項目權限。

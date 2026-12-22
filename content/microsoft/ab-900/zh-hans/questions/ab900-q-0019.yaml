@@ -1,0 +1,20 @@
+id: ab900-q-0019
+exam: ab-900
+lang: zh-hans
+scenario: 某部门需要一份带有引用的报告，用于对比多份已批准文档和相关网页来源。
+question: 哪项功能最合适？
+options:
+- id: a
+  text: 用于在所提供数据中进行数值趋势分析的 Analyst
+- id: b
+  text: 用于文档访问控制的通讯组
+- id: c
+  text: 用于基于来源的多步骤研究的 Researcher
+- id: d
+  text: 用于起草报告的保留策略
+explanation:
+  correct: Researcher 专为复杂研究设计，能够收集信息并生成带来源引用的结构化报告。
+  wrong:
+    a: Analyst 适合分析已提供的数据。此请求需要跨文档和网页来源进行多步骤研究。
+    b: Distribution group 是邮件对象，不会研究或比较来源材料。
+    d: 保留策略管理信息的保存或处置，不会基于来源起草报告。

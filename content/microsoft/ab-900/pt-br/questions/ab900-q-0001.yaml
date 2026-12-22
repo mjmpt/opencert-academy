@@ -1,0 +1,16 @@
+id: ab900-q-0001
+exam: ab-900
+lang: pt-br
+scenario: "Um administrador precisa que a equipe receba os mesmos comunicados do departamento. As pessoas não precisam abrir uma caixa de correio compartilhada nem enviar mensagens a partir de um único endereço."
+question: "Qual objeto do Exchange atende melhor à solicitação?"
+options:
+  - { id: a, text: "Um grupo de distribuição com os membros do departamento" }
+  - { id: b, text: "Uma caixa de correio compartilhada com toda a equipe como delegada" }
+  - { id: c, text: "Uma biblioteca do SharePoint com alertas por email habilitados" }
+  - { id: d, text: "Um canal do Teams com todos os funcionários como proprietários" }
+explanation:
+  correct: "Um grupo de distribuição entrega mensagens aos destinatários que fazem parte dele, o que corresponde à necessidade informada."
+  wrong:
+    b: "Uma caixa de correio compartilhada atende a fluxos de trabalho de caixa compartilhada, dos quais a equipe não precisa."
+    c: "Uma biblioteca armazena e organiza arquivos. Ela não é o objeto adequado para entrega de email a todo o departamento."
+    d: "Um canal do Teams oferece um espaço de colaboração e não substitui o objeto de entrega de email solicitado."

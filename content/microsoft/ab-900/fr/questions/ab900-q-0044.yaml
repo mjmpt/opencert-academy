@@ -1,0 +1,16 @@
+id: ab900-q-0044
+exam: ab-900
+lang: fr
+scenario: "Une stratégie Communication Compliance signale un message. Le réviseur assigné doit déterminer s'il enfreint la stratégie configurée."
+question: "Que doit-il se passer ensuite ?"
+options:
+  - { id: a, text: "Supposer que l'auteur a agi avec une intention nuisible" }
+  - { id: b, text: "Supprimer la boîte aux lettres de l'utilisateur avant d'examiner la correspondance" }
+  - { id: c, text: "Utiliser Identity Secure Score pour décider si le message est conforme" }
+  - { id: d, text: "Examiner la correspondance de stratégie et le contexte du message avec l'accès de réviseur attribué" }
+explanation:
+  correct: "Le réviseur doit inspecter les conditions de stratégie et le contexte pertinent dans le cadre du rôle qui lui est attribué."
+  wrong:
+    a: "Une correspondance de stratégie ne prouve pas l'intention. L'évaluateur doit examiner le message et le contexte pertinent avant de décider."
+    b: "Supprimer une boîte aux lettres avant d'examiner la correspondance est disproportionné et peut détruire des preuves pertinentes."
+    c: "Identity Secure Score mesure la posture de l'identité. Il ne peut pas déterminer si un message a enfreint une stratégie Communication Compliance."

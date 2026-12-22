@@ -1,0 +1,20 @@
+id: ab900-q-0018
+exam: ab-900
+lang: zh-hant
+scenario: 法務團隊有一個已核准的案例，需要找出兩位託管人在特定期間內的訊息與文件。
+question: 哪一種做法是適當的？
+options:
+- id: a
+  text: 在沒有案例或日期限制的情況下瀏覽所有員工信箱
+- id: b
+  text: 使用 eDiscovery 案例搜尋，並套用已核准的託管人、位置與查詢範圍
+- id: c
+  text: 將 Activity Explorer 作為內容搜尋的完整替代方案
+- id: d
+  text: 使用 Copilot 使用量指標來匯出文件
+explanation:
+  correct: eDiscovery 支援以授權案例為基礎，在選定的託管人與內容位置間進行搜尋。
+  wrong:
+    a: 搜尋所有信箱且不限制期間，超出已核准保管人和期間的範圍。請將搜尋限制在案例範圍內。
+    c: Activity Explorer 會報告使用者活動，不能取代收集並搜尋相關檔案和郵件內容。
+    d: Copilot 使用量指標顯示採用或活動情況，不會找出並匯出案例文件。

@@ -1,0 +1,16 @@
+id: ab900-q-0001
+exam: ab-900
+lang: id
+scenario: "Seorang administrator perlu memastikan staf menerima pemberitahuan departemen yang sama. Mereka tidak perlu membuka kotak surat bersama atau mengirim pesan dari satu alamat bersama."
+question: "Objek Exchange manakah yang paling sesuai untuk permintaan tersebut?"
+options:
+  - { id: a, text: "Distribution group dengan anggota departemen tersebut" }
+  - { id: b, text: "Shared mailbox dengan seluruh staf sebagai delegasi" }
+  - { id: c, text: "Pustaka SharePoint dengan peringatan email diaktifkan" }
+  - { id: d, text: "Saluran Teams dengan setiap karyawan sebagai pemilik" }
+explanation:
+  correct: "Distribution group mengirimkan pesan kepada seluruh penerima yang menjadi anggotanya, sehingga sesuai dengan kebutuhan yang disebutkan."
+  wrong:
+    b: "Shared mailbox mendukung alur kerja kotak surat bersama, yang tidak dibutuhkan oleh staf dalam skenario ini."
+    c: "Pustaka SharePoint menyimpan dan mengatur file. Objek ini bukan pilihan yang tepat untuk pengiriman email ke seluruh departemen."
+    d: "Saluran Teams menyediakan ruang kolaborasi dan tidak menggantikan objek pengiriman email yang diminta."

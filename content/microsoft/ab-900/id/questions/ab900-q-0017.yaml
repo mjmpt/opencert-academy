@@ -1,0 +1,16 @@
+id: ab900-q-0017
+exam: ab-900
+lang: id
+scenario: "Peringatan DLP menunjukkan bahwa aturan terkonfigurasi cocok dengan tindakan berbagi file. Karyawan mengatakan berbagi tersebut merupakan bagian dari proyek yang disetujui."
+question: "Apa yang sebaiknya dilakukan peninjau?"
+options:
+  - { id: a, text: "Meninjau aturan yang cocok, aktivitas, dan konteks bisnis yang disetujui sebelum menentukan disposisi" }
+  - { id: b, text: "Menandai karyawan sebagai berbahaya hanya berdasarkan peringatan" }
+  - { id: c, text: "Segera menghapus seluruh file di situs SharePoint" }
+  - { id: d, text: "Mengubah metode autentikasi pengguna sebelum memeriksa peringatan" }
+explanation:
+  correct: "Peringatan DLP adalah bukti kecocokan kebijakan. Peninjau harus menilai konteks dan mengikuti alur kerja respons yang dikonfigurasi."
+  wrong:
+    b: "Kecocokan aturan adalah bukti untuk ditinjau, bukan bukti bahwa karyawan berniat jahat. Periksa aktivitas dan konteks bisnis yang disetujui terlebih dahulu."
+    c: "Menghapus seluruh situs tidak proporsional dan dapat memusnahkan data bisnis. Selidiki peringatan sebelum melakukan remediasi."
+    d: "Mengubah metode autentikasi tidak menjawab apakah peristiwa sharing file melanggar aturan DLP yang dikonfigurasi."

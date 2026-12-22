@@ -1,0 +1,16 @@
+id: ab900-q-0022
+exam: ab-900
+lang: id
+scenario: "Kelompok kecil akan menggunakan fitur Copilot berlisensi secara rutin, dan organisasi telah memastikan paket prasyarat yang berlaku."
+question: "Apa yang sebaiknya dilakukan administrator?"
+options:
+  - { id: a, text: "Membuat kebijakan pay-as-you-go tetapi membiarkannya tidak terhubung ke layanan mana pun" }
+  - { id: b, text: "Menetapkan lisensi Copilot kepada pengguna atau grup yang dimaksud dan memverifikasi penetapannya" }
+  - { id: c, text: "Menambahkan semua pengguna ke grup pemilik situs SharePoint" }
+  - { id: d, text: "Mengandalkan laporan penggunaan untuk memberikan lisensi secara otomatis" }
+explanation:
+  correct: "Akses berlisensi rutin disediakan dengan menetapkan lisensi produk yang memenuhi syarat kepada pengguna atau grup yang dimaksud."
+  wrong:
+    a: "Pay-as-you-go policy yang tidak terhubung ke layanan tidak menyediakan kemampuan berlisensi yang diminta grup ini."
+    c: "Hak sebagai pemilik situs tidak terkait dengan lisensi Copilot dan akan memberi otoritas SharePoint yang tidak diperlukan."
+    d: "Laporan penggunaan mengamati aktivitas. Laporan itu tidak memberikan entitlement kepada pengguna atau grup."

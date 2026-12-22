@@ -1,0 +1,16 @@
+id: ab900-q-0053
+exam: ab-900
+lang: fr
+scenario: "Une demande de publication d'un agent tiers est en attente. Le demandeur ne parvient pas à expliquer pourquoi l'agent réclame des autorisations applicatives larges."
+question: "Que doit faire l'administrateur ?"
+options:
+  - { id: a, text: "Suspendre l'approbation et demander l'objectif, le propriétaire et le périmètre d'autorisations minimal requis" }
+  - { id: b, text: "Approuver parce que l'éditeur figure sur la place de marché" }
+  - { id: c, text: "Accorder les autorisations et les réexaminer l'année suivante" }
+  - { id: d, text: "Demander au demandeur de créer un groupe de distribution" }
+explanation:
+  correct: "L'approbation doit reposer sur un objectif clair, un propriétaire, une audience, les autorisations demandées et l'accord du propriétaire des sources."
+  wrong:
+    b: "Une inscription sur Marketplace ne prouve pas que les autorisations d'application demandées soient nécessaires ou sûres pour ce tenant."
+    c: "Accorder des autorisations étendues sans comprendre l'objectif crée une exposition évitable. Examinez et réduisez la portée avant l'approbation."
+    d: "Un groupe de distribution peut organiser les destinataires, mais n'explique ni n'autorise les autorisations d'application de l'agent."

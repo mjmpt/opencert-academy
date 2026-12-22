@@ -1,0 +1,45 @@
+id: ab900-q-0006
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The security desk receives related alerts for an employee identity, an endpoint, and an email message. The organization
+  has configured the relevant Microsoft Defender services.
+question: Which capability is designed to correlate these signals for investigation?
+options:
+- id: a
+  text: Microsoft 365 group membership and shared calendar
+- id: b
+  text: Microsoft Defender XDR incident and investigation experience
+- id: c
+  text: A SharePoint library view and document column
+- id: d
+  text: Identity Secure Score recommendation history
+answer:
+- b
+explanation:
+  correct: Defender XDR correlates signals from supported connected security products to help investigate related alerts and
+    assets.
+  wrong:
+    a: A Microsoft 365 group supports collaboration and is not the cross-product security investigation experience.
+    c: A library view organizes documents and does not correlate security signals.
+    d: Identity Secure Score tracks identity recommendations, not cross-product incident evidence.
+sources:
+- url: https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender?view=o365-worldwide
+  title: What is Microsoft Defender XDR? (Microsoft Learn)
+  checked: 2026-12-19
+  expect:
+  - combined incidents queue
+  - endpoints, identities, email, and applications
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

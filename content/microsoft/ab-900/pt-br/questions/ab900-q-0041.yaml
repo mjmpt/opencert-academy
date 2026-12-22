@@ -1,0 +1,16 @@
+id: ab900-q-0041
+exam: ab-900
+lang: pt-br
+scenario: "Uma equipe quer aplicar DLP, rótulos de confidencialidade e revisão de auditoria para reduzir riscos de dados em torno do Copilot."
+question: "Como o administrador deve tratar esses controles?"
+options:
+  - { id: a, text: "Como controles complementares com escopos distintos que devem ser verificados" }
+  - { id: b, text: "Como configurações idênticas que são habilitadas por qualquer licença do Copilot" }
+  - { id: c, text: "Como substitutos para corrigir o acesso amplo ao SharePoint" }
+  - { id: d, text: "Como controles que eliminam a necessidade de revisão humana" }
+explanation:
+  correct: "Os controles do Purview e do Defender têm finalidades e escopos diferentes. As permissões também continuam sendo importantes."
+  wrong:
+    b: "DLP, rótulos de confidencialidade e revisão de auditoria têm funções diferentes. Uma licença Copilot não os torna equivalentes nem os configura."
+    c: "Esses controles complementam a limpeza de permissões; não tornam apropriada uma permissão SharePoint ampla demais."
+    d: "Controles técnicos reduzem riscos, mas ainda é necessária revisão humana de resultados Copilot de alto impacto."

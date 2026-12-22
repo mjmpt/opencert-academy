@@ -1,0 +1,16 @@
+id: ab900-q-0023
+exam: ab-900
+lang: it
+scenario: "Il reparto finanza vuole sapere se gli utenti con licenza stanno realmente usando Copilot e quali app mostrano attività."
+question: "Da quale fonte dovrebbe iniziare l'amministratore?"
+options:
+  - { id: a, text: "Solo i log di audit di Microsoft Entra" }
+  - { id: b, text: "Il report di governance degli accessi ai dati di SharePoint" }
+  - { id: c, text: "Il report di utilizzo di Copilot nel Microsoft 365 admin center" }
+  - { id: d, text: "Le analisi dei set di revisione eDiscovery" }
+explanation:
+  correct: "Il report di utilizzo di Copilot nel centro di amministrazione fornisce metriche di adozione e uso delle app per gli utenti abilitati."
+  wrong:
+    a: "I record di audit Entra possono aiutare nelle indagini sull'identità, ma non mostrano l'attività Copilot suddivisa per app."
+    b: "I report di governance dell'accesso ai dati esaminano l'accesso e la condivisione in SharePoint. Non misurano l'adozione di Copilot."
+    d: "L'analisi di eDiscovery supporta la revisione dei contenuti di un caso. Non è una fonte di utilizzo Copilot."

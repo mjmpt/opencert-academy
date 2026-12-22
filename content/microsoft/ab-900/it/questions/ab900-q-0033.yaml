@@ -1,0 +1,16 @@
+id: ab900-q-0033
+exam: ab-900
+lang: it
+scenario: "Un analista di sicurezza osserva avvisi correlati di identità, endpoint ed email. I prodotti di sicurezza Microsoft collegati sono concessi in licenza e configurati."
+question: "Quale servizio può correlare i segnali in una vista degli incidenti?"
+options:
+  - { id: a, text: "Microsoft Defender XDR" }
+  - { id: b, text: "Calendario condiviso del gruppo Microsoft 365" }
+  - { id: c, text: "Cronologia versioni di SharePoint" }
+  - { id: d, text: "Etichetta di conservazione Microsoft Purview" }
+explanation:
+  correct: "Defender XDR correla i segnali dei prodotti di sicurezza collegati per supportare indagine e risposta."
+  wrong:
+    b: "Un calendario di gruppo aiuta a pianificare, ma non correla segnali di sicurezza di identità, endpoint e posta."
+    c: "La cronologia delle versioni registra le modifiche ai documenti SharePoint. Non offre una vista degli incidenti tra prodotti."
+    d: "Un'etichetta di conservazione regola il ciclo di vita delle informazioni. Non correla gli avvisi di sicurezza."

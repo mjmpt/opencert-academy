@@ -1,0 +1,16 @@
+id: ab900-q-0018
+exam: ab-900
+lang: fr
+scenario: "Une équipe juridique dispose d'un dossier approuvé pour retrouver les messages et documents de deux dépositaires sur une période définie."
+question: "Quelle approche est appropriée ?"
+options:
+  - { id: a, text: "Parcourir toutes les boîtes aux lettres des employés sans dossier ni limite de date" }
+  - { id: b, text: "Utiliser la recherche de dossier eDiscovery avec les dépositaires, emplacements et périmètre de requête approuvés" }
+  - { id: c, text: "Utiliser Activity Explorer comme remplacement complet de la recherche de contenu" }
+  - { id: d, text: "Utiliser les métriques d'utilisation Copilot pour exporter les documents" }
+explanation:
+  correct: "eDiscovery prend en charge les recherches autorisées par dossier sur des dépositaires et emplacements de contenu sélectionnés."
+  wrong:
+    a: "Une recherche sans limites dépasse les dépositaires et la période approuvés. Gardez la recherche dans le périmètre du dossier."
+    c: "Activity Explorer rend compte de l'activité des utilisateurs. Il ne remplace pas la collecte et la recherche du contenu pertinent des fichiers et des courriels."
+    d: "Les métriques d'utilisation de Copilot indiquent l'adoption ou l'activité. Elles ne localisent ni n'exportent les documents du dossier."

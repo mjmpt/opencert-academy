@@ -1,0 +1,16 @@
+id: ab900-q-0039
+exam: ab-900
+lang: de
+scenario: "Ein Richtlinienbesitzer möchte versehentliche Freigaben vertraulicher Dateien an ausgewählten Microsoft 365-Speicherorten verringern."
+question: "Welche Kontrolle ist für diesen Zweck entwickelt worden?"
+options:
+  - { id: a, text: "Eine Entra-App-Registrierung ohne Datenrichtlinie" }
+  - { id: b, text: "Eine Einstellung für den SharePoint-Versionsverlauf" }
+  - { id: c, text: "Eine eingegrenzte Microsoft Purview-DLP-Richtlinie" }
+  - { id: d, text: "Eine Microsoft 365-Verteilergruppe" }
+explanation:
+  correct: "DLP-Richtlinien können vertrauliche Informationen an konfigurierten Speicherorten erkennen, überwachen und schützen helfen."
+  wrong:
+    a: "Eine App-Registrierung definiert eine Anwendungsidentität. Sie überwacht keine vertraulichen Dateifreigaben und setzt keine DLP-Richtlinie durch."
+    b: "Der Versionsverlauf kann frühere Dateiversionen wiederherstellen, erkennt oder verhindert aber keine vertrauliche Freigabe."
+    d: "Eine Verteilergruppe leitet Nachrichten weiter. Sie setzt keine Regeln zur Verhinderung von Datenverlust um."

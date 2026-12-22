@@ -1,0 +1,43 @@
+id: ab900-q-0025
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An agent request is waiting for approval. The requester wants all employees to use it, but the agent asks for access
+  to a broad set of data.
+question: What should the administrator review before deciding?
+options:
+- id: a
+  text: Purpose, owner, user scope, knowledge sources, and requested permissions
+- id: b
+  text: Only the agent display name
+- id: c
+  text: Only the number of users who opened Copilot last month
+- id: d
+  text: The requesters personal mailbox size
+answer:
+- a
+explanation:
+  correct: Agent approval should assess the business purpose, ownership, intended audience, sources, and requested access.
+  wrong:
+    b: "A display name says little about an agent's purpose, data access, audience, or requested permissions."
+    c: "Recent usage counts do not establish whether the requested knowledge scope or permissions are appropriate."
+    d: "Mailbox size is unrelated to whether the agent's data scope and user access are suitable."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Perform basic administrative tasks for agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

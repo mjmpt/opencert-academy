@@ -1,0 +1,16 @@
+id: ab900-q-0011
+exam: ab-900
+lang: de
+scenario: "Ein Compliance-Team möchte Dateien erkennen, die offenbar Kontokennungen enthalten, bevor es eine Schutzrichtlinie definiert."
+question: "Welche Funktion sollte es zuerst nutzen?"
+options:
+  - { id: a, text: "Eine Purview-Aufbewahrungsbezeichnung, die die Dateien sofort löscht" }
+  - { id: b, text: "Eine Communication Compliance-Richtlinie für das Verhalten in Nachrichten" }
+  - { id: c, text: "Einen Purview-Klassifizierer wie einen Sensitive information type" }
+  - { id: d, text: "Einen Filter für Dateizugriffe in den Microsoft Entra-Anmeldeprotokollen" }
+explanation:
+  correct: "Klassifizierungsmethoden erkennen Inhalte, die Mustern vertraulicher Informationen entsprechen, und dienen als Grundlage für spätere Schutzrichtlinien."
+  wrong:
+    a: "Eine Aufbewahrungsbezeichnung wendet eine Aufbewahrungs- oder Löschmaßnahme an. Sie ist nicht das erste Werkzeug, um Dateien mit möglichen Kontoangaben zu finden."
+    b: "Communication Compliance prüft Nachrichten auf Richtlinienverstöße. Es klassifiziert keine Dateien anhand vertraulicher Informationstypen."
+    d: "Entra-Anmeldeprotokolle erfassen Identitätsereignisse. Sie prüfen keine Dateiinhalte auf Kontoangaben."

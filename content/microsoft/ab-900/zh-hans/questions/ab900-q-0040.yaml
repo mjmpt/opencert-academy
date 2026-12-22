@@ -1,0 +1,20 @@
+id: ab900-q-0040
+exam: ab-900
+lang: zh-hans
+scenario: 某用户可以打开一份 SharePoint 文件，且 Copilot 也可以使用它回答相关工作问题。但所有者原本以为该文件仅限于更小的团队。
+question: 最可能存在的管理问题是什么？
+options:
+- id: a
+  text: Copilot 为该用户创建了永久站点所有者角色
+- id: b
+  text: Microsoft Graph 禁用了所有站点权限
+- id: c
+  text: 该用户需要更长的保留期限
+- id: d
+  text: 现有的 SharePoint 权限或共享范围比预期更宽泛
+explanation:
+  correct: Copilot 会使用已登录用户可访问的组织内容，因此应复审现有访问路径。
+  wrong:
+    a: Copilot 不会授予永久的网站所有者角色。用户能够获取文件，是因为现有访问路径允许这样做。
+    b: Microsoft Graph 根据授权提供内容，不会关闭整个租户的 SharePoint 权限。
+    c: 保留影响信息保存和处置，不解释用户为何能打开文件。

@@ -1,0 +1,20 @@
+id: ab900-q-0022
+exam: ab-900
+lang: zh-hant
+scenario: 一個小型群組將定期使用某項已授權的 Copilot 功能，且組織已確認相關的先決條件方案。
+question: 管理員應該怎麼做？
+options:
+- id: a
+  text: 建立隨用隨付原則，但不要將其連線至任何服務
+- id: b
+  text: 將 Copilot 授權指派給預期使用者或群組，並驗證指派結果
+- id: c
+  text: 將所有使用者加入 SharePoint 網站擁有者群組
+- id: d
+  text: 依賴使用報告自動授與授權
+explanation:
+  correct: 定期的已授權存取是透過將符合資格的產品授權指派給預期使用者或群組來佈建。
+  wrong:
+    a: 未連線服務的隨用隨付原則無法提供此群組要求的授權功能。
+    c: 網站擁有者權限與 Copilot 授權無關，還會給使用者不必要的 SharePoint 權限。
+    d: 使用量報告會觀察活動，不會將產品使用權指派給使用者或群組。

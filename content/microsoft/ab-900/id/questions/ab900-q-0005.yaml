@@ -1,0 +1,16 @@
+id: ab900-q-0005
+exam: ab-900
+lang: id
+scenario: "Meja layanan memastikan bahwa seorang karyawan berhasil masuk (sign-in). Karyawan tersebut tetap tidak dapat mengedit buku kerja anggaran karena hanya memiliki akses baca ke pustakanya."
+question: "Pernyataan manakah yang menjelaskan hasil tersebut?"
+options:
+  - { id: a, text: "Autentikasi berhasil, tetapi otorisasi tidak mengizinkan pengeditan" }
+  - { id: b, text: "Otorisasi berhasil, tetapi autentikasi tidak mengidentifikasi karyawan" }
+  - { id: c, text: "Intelijen ancaman mencabut lisensi Microsoft 365 karyawan" }
+  - { id: d, text: "Defender XDR menggantikan pengaturan izin pustaka" }
+explanation:
+  correct: "Autentikasi memverifikasi identitas. Otorisasi menentukan apakah identitas tersebut dapat melakukan tindakan yang diminta pada sumber daya."
+  wrong:
+    b: "Keberhasilan sign-in menunjukkan autentikasi telah selesai, sedangkan izin baca yang disebutkan menjelaskan penolakan pengeditan."
+    c: "Skenario ini mengidentifikasi batas izin sumber daya, bukan perubahan lisensi atau tindakan intelijen ancaman."
+    d: "Defender XDR tidak menggantikan izin pustaka SharePoint."

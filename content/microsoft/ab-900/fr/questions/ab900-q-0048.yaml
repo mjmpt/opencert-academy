@@ -1,0 +1,16 @@
+id: ab900-q-0048
+exam: ab-900
+lang: fr
+scenario: "Une équipe suit un flux répétitif qui répond à des questions à partir d'un ensemble contrôlé de consignes internes à jour."
+question: "Quelle condition doit être remplie avant de choisir un agent personnalisé ?"
+options:
+  - { id: a, text: "L'agent peut ignorer les autorisations existantes" }
+  - { id: b, text: "Personne n'a besoin de tester l'agent après sa création" }
+  - { id: c, text: "L'équipe doit publier chaque fichier source à l'ensemble du locataire" }
+  - { id: d, text: "La source dispose d'un propriétaire, d'un public cible, d'un modèle d'accès et d'un processus de revue" }
+explanation:
+  correct: "Un agent personnalisé géré nécessite des connaissances approuvées, un propriétaire, des utilisateurs prévus et un moyen de réviser les modifications."
+  wrong:
+    a: "Un agent personnalisé doit respecter les autorisations de ses sources de connaissances. Les ignorer pourrait exposer des instructions à des personnes non autorisées."
+    b: "Les tests avec des utilisateurs représentatifs aident à détecter les problèmes d'autorisation et de réponse avant une utilisation à grande échelle."
+    c: "Publier toutes les sources à l'échelle du tenant élargit inutilement l'accès. Alignez l'audience et les autorisations des sources sur le flux approuvé."

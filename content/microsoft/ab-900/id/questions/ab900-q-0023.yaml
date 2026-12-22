@@ -1,0 +1,16 @@
+id: ab900-q-0023
+exam: ab-900
+lang: id
+scenario: "Bagian keuangan ingin mengetahui apakah pengguna berlisensi benar-benar menggunakan Copilot dan aplikasi mana yang menunjukkan aktivitas."
+question: "Sumber manakah yang sebaiknya digunakan administrator terlebih dahulu?"
+options:
+  - { id: a, text: "Log audit Microsoft Entra saja" }
+  - { id: b, text: "Laporan tata kelola akses data SharePoint" }
+  - { id: c, text: "Laporan penggunaan Copilot di Microsoft 365 admin center" }
+  - { id: d, text: "Analitik review set eDiscovery" }
+explanation:
+  correct: "Laporan penggunaan Copilot di pusat admin menyediakan metrik adopsi dan penggunaan aplikasi untuk pengguna yang diaktifkan (enabled users)."
+  wrong:
+    a: "Catatan audit Microsoft Entra dapat membantu penyelidikan identitas, tetapi bukan tampilan penggunaan Copilot per aplikasi."
+    b: "Laporan Data access governance memeriksa akses dan sharing SharePoint. Laporan itu tidak mengukur adopsi Copilot."
+    d: "Analitik eDiscovery mendukung peninjauan konten kasus. Analitik tersebut bukan sumber penggunaan Copilot."

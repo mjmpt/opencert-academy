@@ -1,0 +1,16 @@
+id: ab900-q-0039
+exam: ab-900
+lang: fr
+scenario: "Un propriétaire de stratégie souhaite réduire le partage accidentel de fichiers sensibles dans des emplacements Microsoft 365 sélectionnés."
+question: "Quel contrôle est conçu à cet effet ?"
+options:
+  - { id: a, text: "Une inscription d'application Entra sans stratégie de données" }
+  - { id: b, text: "Un paramètre d'historique des versions SharePoint" }
+  - { id: c, text: "Une stratégie Microsoft Purview DLP ciblée" }
+  - { id: d, text: "Un groupe de distribution Microsoft 365" }
+explanation:
+  correct: "Les stratégies DLP peuvent identifier, surveiller et aider à protéger les informations sensibles dans les emplacements configurés."
+  wrong:
+    a: "Un enregistrement d'application définit une identité d'application. Il n'inspecte ni ne limite le partage de fichiers sensibles par une stratégie DLP."
+    b: "L'historique des versions peut restaurer d'anciennes versions de fichiers, mais ne détecte ni n'empêche le partage d'informations sensibles."
+    d: "Un groupe de distribution achemine les messages. Il n'applique pas de règles de prévention contre la perte de données."

@@ -1,0 +1,16 @@
+id: ab900-q-0004
+exam: ab-900
+lang: pt-br
+scenario: "Um hospital permite que os funcionários acessem serviços de colaboração do escritório e de casa. A equipe de segurança quer que as decisões considerem o contexto da solicitação e limitem o que cada identidade aprovada pode fazer."
+question: "Qual abordagem de segurança atende melhor a esse objetivo?"
+options:
+  - { id: a, text: "Confiar nas solicitações da rede do escritório e revisá-las uma vez por ano" }
+  - { id: b, text: "Usar SSO (single sign-on) como o único controle de acesso para todos os serviços" }
+  - { id: c, text: "Conceder funções permanentes de administrador para simplificar o suporte ao usuário" }
+  - { id: d, text: "Aplicar os princípios de Zero Trust para verificar explicitamente e usar privilégio mínimo" }
+explanation:
+  correct: "O Zero Trust utiliza verificação contextual e privilégio mínimo, enquanto se prepara para possíveis comprometimentos."
+  wrong:
+    a: "A localização da rede, por si só, não estabelece confiança, e uma revisão periódica não é uma decisão de acesso para cada solicitação."
+    b: "O SSO simplifica a autenticação. Ele não substitui a autorização nem outros controles de acesso."
+    c: "Privilégios amplos permanentes entram em conflito com o privilégio mínimo."

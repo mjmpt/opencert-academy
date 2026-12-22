@@ -1,0 +1,16 @@
+id: ab900-q-0008
+exam: ab-900
+lang: fr
+scenario: "Une organisation souhaite que des administrateurs éligibles activent un rôle privilégié uniquement lorsqu'une tâche de maintenance planifiée l'exige."
+question: "Quelle fonctionnalité Microsoft Entra correspond le mieux à ce modèle d'accès ?"
+options:
+  - { id: a, text: "Un groupe de distribution incluant tous les administrateurs" }
+  - { id: b, text: "Une licence Microsoft 365 attribuée à chaque employé" }
+  - { id: c, text: "L'authentification unique (SSO) pour l'application de maintenance" }
+  - { id: d, text: "Privileged Identity Management avec activation de rôle éligible" }
+explanation:
+  correct: "PIM fournit une activation contrôlée juste à temps des rôles privilégiés pour les utilisateurs éligibles."
+  wrong:
+    a: "Un groupe de distribution achemine des courriers électroniques et n'active pas de rôles privilégiés."
+    b: "Une licence produit ne fournit pas d'activation temporaire de rôle privilégié."
+    c: "Le SSO simplifie l'authentification mais ne gère ni l'éligibilité ni l'activation des rôles privilégiés."

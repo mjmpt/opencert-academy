@@ -1,0 +1,43 @@
+id: ab900-q-0013
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An employee asks Copilot to summarize a project library. The result includes a file shared with a broad group.
+question: What should the administrator investigate first?
+options:
+- id: a
+  text: The file and site permissions, including group membership and sharing links
+- id: b
+  text: Whether Copilot assigned the employee a new SharePoint role
+- id: c
+  text: Whether the employees mailbox has a distribution group
+- id: d
+  text: Whether the file needs a longer retention period
+answer:
+- a
+explanation:
+  correct: Copilot uses work content the user can access. The administrator should review the source sharing path and correct
+    unintended access.
+  wrong:
+    b: "Copilot does not create a SharePoint role when it returns content. The administrator should trace the permissions that already made the file available."
+    c: "An Exchange distribution group manages message delivery. It does not determine who can read a SharePoint project file."
+    d: "Retention controls how long information is kept. It does not explain why a broad group can access the file."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand data security implications of Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

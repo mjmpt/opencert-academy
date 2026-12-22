@@ -1,0 +1,16 @@
+id: ab900-q-0035
+exam: ab-900
+lang: es
+scenario: "Los empleados pueden iniciar sesión una sola vez mediante el proveedor de identidad organizacional y luego abrir dos aplicaciones SaaS asignadas."
+question: "¿Qué capacidad explica la reducción de solicitudes repetidas de inicio de sesión?"
+options:
+  - { id: a, text: "Un grupo de distribución que concede acceso a todas las aplicaciones" }
+  - { id: b, text: "Una etiqueta de confidencialidad aplicada a los usuarios" }
+  - { id: c, text: "Inicio de sesión único, mientras la asignación y autorización de aplicaciones siguen aplicándose" }
+  - { id: d, text: "Un registro de auditoría que inicia sesión por los usuarios" }
+explanation:
+  correct: "SSO reutiliza la autenticación entre aplicaciones conectadas, pero cada aplicación conserva sus propias reglas de asignación y autorización."
+  wrong:
+    a: "Un grupo de distribución entrega mensajes a sus miembros. No autentica usuarios en varias aplicaciones asignadas."
+    b: "Las etiquetas de confidencialidad clasifican o protegen información. No reducen las solicitudes de autenticación repetidas."
+    d: "Los registros de auditoría anotan la actividad una vez ocurrida. No inician sesión de usuarios ni proporcionan SSO."

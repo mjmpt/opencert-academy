@@ -1,0 +1,20 @@
+id: ab900-q-0036
+exam: ab-900
+lang: zh-hant
+scenario: 稽核要求詢問昨天是誰將一名使用者加入管理員群組。
+question: 哪一項 Microsoft Entra 紀錄最能回答這個問題？
+options:
+- id: a
+  text: 依成功登入篩選的登入記錄
+- id: b
+  text: Identity Secure Score 儀表板
+- id: c
+  text: Microsoft 365 Copilot 使用報告
+- id: d
+  text: 依群組成員資格變更篩選的稽核記錄
+explanation:
+  correct: 稽核記錄會記載目錄變更（例如群組更新），並能識別操作者與目標詳細資料。
+  wrong:
+    a: Sign-in logs 會顯示驗證嘗試，不會顯示誰變更了群組成員資格。
+    b: Identity Secure Score 會摘要建議的安全性狀態改善工作，不會記錄特定變更的操作者與時間。
+    c: Copilot usage reports 會衡量產品活動，不會記錄管理員變更群組的動作。

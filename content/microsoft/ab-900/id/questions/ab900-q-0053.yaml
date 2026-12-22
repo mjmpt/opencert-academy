@@ -1,0 +1,16 @@
+id: ab900-q-0053
+exam: ab-900
+lang: id
+scenario: "Permintaan untuk memublikasikan agen pihak ketiga sedang tertunda. Pemohon tidak dapat menjelaskan mengapa agen membutuhkan izin aplikasi yang luas."
+question: "Apa yang sebaiknya dilakukan administrator?"
+options:
+  - { id: a, text: "Menunda persetujuan dan menanyakan tujuan, pemilik, serta cakupan izin minimal yang dibutuhkan" }
+  - { id: b, text: "Menyetujui karena penerbit tercantum di marketplace" }
+  - { id: c, text: "Memberikan izin dan meninjaunya tahun depan" }
+  - { id: d, text: "Meminta pemohon membuat distribution group" }
+explanation:
+  correct: "Persetujuan harus bergantung pada tujuan yang jelas, pemilik, audiens, izin yang diminta, dan persetujuan sumber."
+  wrong:
+    b: "Pencantuman di marketplace tidak membuktikan bahwa izin aplikasi yang diminta agent diperlukan atau aman untuk tenant ini."
+    c: "Memberikan izin luas sebelum memahami tujuannya menciptakan paparan yang dapat dihindari. Tinjau dan batasi cakupannya sebelum menyetujui."
+    d: "Distribution group dapat mengatur penerima, tetapi tidak menjelaskan atau mengesahkan izin aplikasi agent."

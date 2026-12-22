@@ -1,0 +1,16 @@
+id: ab900-q-0039
+exam: ab-900
+lang: it
+scenario: "Un proprietario della policy vuole ridurre la condivisione accidentale di file sensibili in posizioni Microsoft 365 selezionate."
+question: "Quale controllo è progettato per questo scopo?"
+options:
+  - { id: a, text: "Una app registration Entra senza policy dati" }
+  - { id: b, text: "Un'impostazione della cronologia versioni di SharePoint" }
+  - { id: c, text: "Una policy DLP Microsoft Purview mirata" }
+  - { id: d, text: "Un gruppo di distribuzione Microsoft 365" }
+explanation:
+  correct: "Le policy DLP possono identificare, monitorare e aiutare a proteggere le informazioni sensibili nelle posizioni configurate."
+  wrong:
+    a: "Una registrazione dell'app definisce un'identità applicativa. Non controlla né limita la condivisione di file sensibili tramite un criterio DLP."
+    b: "La cronologia delle versioni può ripristinare versioni precedenti del file, ma non rileva o impedisce la condivisione di informazioni sensibili."
+    d: "Un gruppo di distribuzione instrada i messaggi. Non applica regole di prevenzione della perdita dei dati."

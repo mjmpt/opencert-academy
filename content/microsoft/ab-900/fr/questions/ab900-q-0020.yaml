@@ -1,0 +1,16 @@
+id: ab900-q-0020
+exam: ab-900
+lang: fr
+scenario: "Un analyste financier souhaite comparer des chiffres trimestriels dans des feuilles de calcul fournies et repérer les valeurs aberrantes."
+question: "Quelle fonctionnalité convient le mieux à cette tâche ?"
+options:
+  - { id: a, text: "Researcher, car la tâche exige une recherche de dossier juridique" }
+  - { id: b, text: "Un agent personnalisé disposant d'un accès à tous les fichiers de l'organisation" }
+  - { id: c, text: "Le rapport d'utilisation Copilot, car il calcule les tendances des classeurs" }
+  - { id: d, text: "Analyst, suivi d'une validation dans les feuilles de calcul source" }
+explanation:
+  correct: "Analyst convient à l'interprétation de données, y compris les statistiques, tendances et valeurs aberrantes dans les données fournies."
+  wrong:
+    a: "Researcher sert à effectuer des recherches à partir de sources, pas principalement des calculs et l'analyse de valeurs aberrantes dans des feuilles de calcul fournies."
+    b: "Un agent personnalisé avec un accès à toute l'organisation ajouterait des autorisations inutiles et n'est pas nécessaire pour cette tâche délimitée."
+    c: "Un rapport d'utilisation mesure l'activité Copilot. Il ne calcule pas les tendances dans le classeur de l'analyste."

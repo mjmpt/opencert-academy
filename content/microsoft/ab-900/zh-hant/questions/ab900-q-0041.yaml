@@ -1,0 +1,20 @@
+id: ab900-q-0041
+exam: ab-900
+lang: zh-hant
+scenario: 某團隊想套用 DLP、敏感度標籤與稽核檢閱，以降低 Copilot 周邊的資料風險。
+question: 管理員應該如何看待這些控制項？
+options:
+- id: a
+  text: 視為具備不同範圍、彼此互補且應分別驗證的控制項
+- id: b
+  text: 視為任何 Copilot 授權都會自動啟用的相同設定
+- id: c
+  text: 視為可取代修正廣泛 SharePoint 存取權的方案
+- id: d
+  text: 視為能消除人工檢閱需求的控制項
+explanation:
+  correct: Purview 與 Defender 控制項各有不同的用途與範圍，且來源權限依然至關重要。
+  wrong:
+    b: DLP、敏感度標籤和稽核檢閱的功能不同。Copilot 授權不會自動讓它們變成相同控制項，也不會自動設定它們。
+    c: 這些控制項會補足權限清理工作，但不會讓過度廣泛的 SharePoint 權限變得適當。
+    d: 技術控制項可降低風險，但影響重大的 Copilot 輸出仍需要人員檢閱。

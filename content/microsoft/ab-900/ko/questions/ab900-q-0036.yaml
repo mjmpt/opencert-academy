@@ -1,0 +1,20 @@
+id: ab900-q-0036
+exam: ab-900
+lang: ko
+scenario: 감사 요청에서 어제 어떤 사용자를 관리자 그룹에 추가한 사람이 누구인지 묻습니다.
+question: 질문에 가장 잘 답하는 Microsoft Entra 기록은 무엇입니까?
+options:
+- id: a
+  text: 성공한 로그인으로 필터링한 로그인 로그
+- id: b
+  text: Identity Secure Score 대시보드
+- id: c
+  text: Microsoft 365 Copilot 사용 현황 보고서
+- id: d
+  text: 그룹 구성원 자격 변경으로 필터링한 감사 로그
+explanation:
+  correct: 감사 로그는 그룹 업데이트 같은 디렉터리 변경을 기록하며 행위자와 대상 세부 정보를 식별합니다.
+  wrong:
+    a: Sign-in log는 인증 시도를 보여 주며 그룹 구성원을 변경한 사람을 알려 주지 않습니다.
+    b: Identity Secure Score는 권장 보안 태세 작업을 요약하며 특정 변경을 누가 언제 했는지 기록하지 않습니다.
+    c: Copilot 사용량 보고서는 제품 활동을 측정하며 관리자의 그룹 변경을 기록하지 않습니다.

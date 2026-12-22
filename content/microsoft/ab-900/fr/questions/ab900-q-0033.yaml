@@ -1,0 +1,16 @@
+id: ab900-q-0033
+exam: ab-900
+lang: fr
+scenario: "Un analyste de sécurité observe des alertes liées portant sur une identité, un point de terminaison et un courrier électronique. Les produits de sécurité Microsoft connectés sont dotés de licences et configurés."
+question: "Quel service peut corréler ces signaux dans une vue d'incident ?"
+options:
+  - { id: a, text: "Microsoft Defender XDR" }
+  - { id: b, text: "Un calendrier de groupe Microsoft 365" }
+  - { id: c, text: "L'historique des versions SharePoint" }
+  - { id: d, text: "Une étiquette de rétention Microsoft Purview" }
+explanation:
+  correct: "Defender XDR corrèle les signaux provenant des produits de sécurité connectés afin de soutenir l'investigation et la réponse."
+  wrong:
+    b: "Un calendrier de groupe facilite la planification. Il ne corrèle pas les signaux de sécurité de l'identité, du point de terminaison et du courrier."
+    c: "L'historique des versions consigne les modifications des documents SharePoint. Ce n'est pas une vue d'incident interproduit."
+    d: "Une étiquette de rétention régit le cycle de vie des informations. Elle ne corrèle pas les alertes de sécurité."

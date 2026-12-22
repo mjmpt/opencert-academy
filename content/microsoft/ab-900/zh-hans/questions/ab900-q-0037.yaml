@@ -1,0 +1,20 @@
+id: ab900-q-0037
+exam: ab-900
+lang: zh-hans
+scenario: 记录所有者需要将一份文档标记为机密，并按照获批计划保留七年。
+question: 哪些控制措施可以同时满足这两项需求？
+options:
+- id: a
+  text: 用敏感度标签管理处理方式，用保留策略或标签管理保存
+- id: b
+  text: 用 DLP 警报管理处理方式，用登录策略管理保存
+- id: c
+  text: 用审计日志管理处理方式，用敏感度标签管理删除
+- id: d
+  text: 用 Communication Compliance 策略管理处理方式，用组管理保存
+explanation:
+  correct: 敏感度标签传达处理方式，保留控制措施治理记录的保存时长与处置。
+  wrong:
+    b: DLP 可检测或控制有风险的数据处理，但警报不是题目要求的机密标记。登录策略也不能保留记录。
+    c: 审计日志记录活动而不分类文档。敏感度标签本身也不会设置七年保留期。
+    d: Communication Compliance 审查通信行为，组不是保留控制。

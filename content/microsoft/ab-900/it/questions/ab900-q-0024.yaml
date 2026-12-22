@@ -1,0 +1,16 @@
+id: ab900-q-0024
+exam: ab-900
+lang: it
+scenario: "Un team vuole riutilizzare un prompt che contiene solo istruzioni generiche e nessun dettaglio riservato. Gli altri membri hanno già accesso alla raccolta documenti di origine."
+question: "Che cosa comporta la condivisione del prompt?"
+options:
+  - { id: a, text: "Concede a ogni membro del team accesso a tutti i file richiamati dal prompt" }
+  - { id: b, text: "Assegna le licenze Copilot al team" }
+  - { id: c, text: "Crea un blocco di preservazione eDiscovery" }
+  - { id: d, text: "Condivide istruzioni di prompt riutilizzabili, mentre ogni membro continua ad avere bisogno delle autorizzazioni sulle fonti" }
+explanation:
+  correct: "La condivisione dei prompt distribuisce le istruzioni del prompt. Le autorizzazioni esistenti sulle risorse restano separate."
+  wrong:
+    a: "La condivisione di un prompt distribuisce istruzioni riutilizzabili. Non concede autorizzazioni ai file a cui il destinatario non potrebbe accedere."
+    b: "La condivisione di prompt non assegna licenze di prodotto. Le autorizzazioni restano gestite dall'amministrazione."
+    c: "Un blocco eDiscovery conserva i contenuti per un caso. Condividere il testo di un prompt non ne crea uno."

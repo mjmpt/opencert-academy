@@ -1,0 +1,16 @@
+id: ab900-q-0054
+exam: ab-900
+lang: es
+scenario: "Un agente de Copilot Studio basado en consumo registra un uso creciente de mensajes. El equipo de finanzas necesita información de sesiones y capacidad."
+question: "¿Qué área de informes es la más adecuada?"
+options:
+  - { id: a, text: "Solo el informe de uso del sitio de SharePoint" }
+  - { id: b, text: "Analíticas del Power Platform admin center para el agente compatible" }
+  - { id: c, text: "Identity Secure Score de Microsoft Entra" }
+  - { id: d, text: "Solo el registro de auditoría del buzón de Exchange" }
+explanation:
+  correct: "Las analíticas de Power Platform incluyen informes de consumo y capacidad para los agentes compatibles."
+  wrong:
+    a: "Los informes de uso del sitio de SharePoint describen la actividad del sitio, no las sesiones ni la capacidad de un agente de Copilot Studio con pago por uso."
+    c: "Identity Secure Score informa sobre la postura de seguridad de identidad. No muestra mensajes, sesiones ni capacidad del agente."
+    d: "El registro de auditoría de un buzón de Exchange registra actividad de correo. No es un informe de consumo del agente."

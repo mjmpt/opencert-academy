@@ -1,0 +1,16 @@
+id: ab900-q-0006
+exam: ab-900
+lang: zh-hant
+scenario: "資訊安全服務台收到與某位員工身分、端點及電子郵件相關的警示。組織已設定相關的 Microsoft Defender 服務。"
+question: "哪一項功能專為關聯這些訊號以利調查而設計？"
+options:
+  - { id: a, text: "Microsoft 365 群組成員資格與共用行事曆" }
+  - { id: b, text: "Microsoft Defender XDR 事件與調查體驗" }
+  - { id: c, text: "SharePoint 文件庫檢視與文件欄" }
+  - { id: d, text: "Identity Secure Score 建議紀錄" }
+explanation:
+  correct: "Defender XDR 會關聯來自已連線且受支援之安全性產品的訊號，以協助調查相關警示與資產。"
+  wrong:
+    a: "Microsoft 365 群組支援協作，並非跨產品的安全性調查體驗。"
+    c: "文件庫檢視用於整理文件，不會關聯安全性訊號。"
+    d: "Identity Secure Score 追蹤身分識別建議，而非跨產品事件證據。"

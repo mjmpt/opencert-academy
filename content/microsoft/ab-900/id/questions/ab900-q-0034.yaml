@@ -1,0 +1,16 @@
+id: ab900-q-0034
+exam: ab-900
+lang: id
+scenario: "Seorang pengguna melaporkan bahwa sign-in Microsoft 365 diblokir setelah persyaratan MFA. Administrator membutuhkan hasil kebijakan untuk percobaan tersebut."
+question: "Catatan manakah yang sebaiknya ditinjau terlebih dahulu?"
+options:
+  - { id: a, text: "Pengaturan tampilan pustaka SharePoint" }
+  - { id: b, text: "Peristiwa log sign-in Microsoft Entra" }
+  - { id: c, text: "Pelacakan pesan distribution group Exchange" }
+  - { id: d, text: "Daftar rekomendasi Identity Secure Score" }
+explanation:
+  correct: "Peristiwa sign-in menyediakan detail autentikasi dan Conditional Access untuk percobaan tersebut."
+  wrong:
+    a: "Pengaturan tampilan pustaka memengaruhi cara konten ditampilkan, bukan hasil kebijakan untuk upaya sign-in yang diblokir."
+    c: "Message trace Exchange menelusuri pengiriman email. Fitur itu tidak menunjukkan hasil sign-in Microsoft Entra dan Conditional Access."
+    d: "Identity Secure Score mengukur postur keamanan. Log sign-in berisi peristiwa dan hasil kebijakan untuk upaya ini."

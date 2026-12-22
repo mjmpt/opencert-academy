@@ -1,0 +1,43 @@
+id: ab900-q-0024
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants to reuse a prompt that contains only generic instructions and no confidential details. Other members
+  already have access to the underlying source library.
+question: What does sharing the prompt do?
+options:
+- id: a
+  text: It grants every team member access to every file referenced by the prompt
+- id: b
+  text: It assigns Copilot licenses to the team
+- id: c
+  text: It creates an eDiscovery preservation hold
+- id: d
+  text: It shares reusable prompt instructions, while each member still needs source permissions
+answer:
+- d
+explanation:
+  correct: Prompt sharing distributes the prompt instructions. Existing resource permissions remain separate.
+  wrong:
+    a: "Sharing a prompt distributes reusable instructions. It does not grant permission to files that the recipient could not otherwise access."
+    b: "Prompt sharing does not assign product licenses. Licensing remains an administrator-managed entitlement."
+    c: "An eDiscovery hold preserves content for a case. Sharing prompt text does not create one."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Perform basic administrative tasks for Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

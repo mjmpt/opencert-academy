@@ -1,0 +1,16 @@
+id: ab900-q-0030
+exam: ab-900
+lang: pt-br
+scenario: "Um gerente de projeto quer que apenas os líderes do projeto adicionem membros a um site do SharePoint. Os demais membros devem continuar trabalhando com documentos."
+question: "Qual abordagem é a mais adequada?"
+options:
+  - { id: a, text: "Tornar todos os membros do site administradores do tenant" }
+  - { id: b, text: "Usar as funções e permissões do site que distinguem proprietários de membros" }
+  - { id: c, text: "Criar um grupo de distribuição do Exchange e usá-lo como proprietário do site" }
+  - { id: d, text: "Alterar a configuração de verificação de domínio do tenant" }
+explanation:
+  correct: "As funções e permissões do site do SharePoint permitem separar as responsabilidades de proprietário da associação comum."
+  wrong:
+    a: "Direitos de administrador do tenant são excessivos e não implementam a separação mais restrita de funções no site."
+    c: "Um grupo de distribuição do Exchange encaminha mensagens. Não pode atuar como proprietário de um site SharePoint."
+    d: "A verificação de domínio configura domínios do tenant, não define quais membros podem gerenciar a associação ao site."

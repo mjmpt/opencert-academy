@@ -1,0 +1,16 @@
+id: ab900-q-0003
+exam: ab-900
+lang: es
+scenario: "Un ticket de soporte indica que un usuario no puede usar una función de reunión en Teams. El usuario ya es miembro del equipo correcto."
+question: "¿Qué comprobación es la más relevante a continuación?"
+options:
+  - { id: a, text: "Cambiar los permisos de carpeta de SharePoint del usuario" }
+  - { id: b, text: "Crear un grupo de distribución en Exchange Online" }
+  - { id: c, text: "Revisar la política de Teams que se aplica al usuario" }
+  - { id: d, text: "Asignar propiedad del sitio en el SharePoint admin center" }
+explanation:
+  correct: "Una política de Teams puede controlar la disponibilidad de las capacidades de Teams para un usuario o grupo."
+  wrong:
+    a: "Los permisos de carpeta gobiernan contenido de SharePoint y no controlan una función de reunión de Teams."
+    b: "Un grupo de distribución entrega correo y no habilita capacidades de reunión en Teams."
+    d: "La propiedad de un sitio de SharePoint no modifica la política de funciones de Teams."

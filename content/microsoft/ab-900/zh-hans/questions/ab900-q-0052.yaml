@@ -1,0 +1,20 @@
+id: ab900-q-0052
+exam: ab-900
+lang: zh-hans
+scenario: 某代理编写者创建了一个政策问答代理，但尚未让具有不同源权限的用户测试回答。
+question: 合适的下一步是什么？
+options:
+- id: a
+  text: 不经审查就批准所有请求权限
+- id: b
+  text: 删除 SharePoint 源文档库
+- id: c
+  text: 向每位测试人员分配 Global Administrator
+- id: d
+  text: 在广泛发布前，测试代表性问题和不同权限场景
+explanation:
+  correct: 与代表性用户一起测试可以在部署前同时检查回答质量和访问边界。
+  wrong:
+    a: 未经审查就批准权限，可能会向不需要访问的用户暴露内容。
+    b: 删除来源资料库会断开代理的知识连接，无法测试其回答或访问边界。
+    c: Global Administrator 权限远超测试所需。应使用具有适当来源权限的代表性帐户。

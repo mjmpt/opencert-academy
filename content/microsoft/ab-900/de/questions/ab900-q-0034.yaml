@@ -1,0 +1,16 @@
+id: ab900-q-0034
+exam: ab-900
+lang: de
+scenario: "Ein Benutzer meldet, dass eine Microsoft 365-Anmeldung nach einer MFA-Anforderung blockiert wurde. Der Administrator benötigt das Richtlinienergebnis für diesen Versuch."
+question: "Welcher Datensatz sollte zuerst geprüft werden?"
+options:
+  - { id: a, text: "Ansichtseinstellungen der SharePoint-Bibliothek" }
+  - { id: b, text: "Das Microsoft Entra-Anmeldeprotokollereignis" }
+  - { id: c, text: "Die Nachrichtenverfolgung einer Exchange-Verteilergruppe" }
+  - { id: d, text: "Die Empfehlungsliste von Identity Secure Score" }
+explanation:
+  correct: "Das Anmeldeereignis liefert Authentifizierungs- und Conditional Access-Details zu genau diesem Versuch."
+  wrong:
+    a: "Bibliotheksansichten beeinflussen die Darstellung von Inhalten, nicht das Richtlinienergebnis des blockierten Anmeldeversuchs."
+    c: "Exchange-Nachrichtenverfolgung behandelt die E-Mail-Zustellung. Sie zeigt nicht das Entra-Anmelde- und Conditional-Access-Ergebnis."
+    d: "Identity Secure Score misst die Sicherheitslage. Das Anmeldeprotokoll enthält das Ereignis und das Richtlinienergebnis für diesen Versuch."

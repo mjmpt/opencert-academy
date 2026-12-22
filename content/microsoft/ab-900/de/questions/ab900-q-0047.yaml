@@ -1,0 +1,16 @@
+id: ab900-q-0047
+exam: ab-900
+lang: de
+scenario: "Ein Freiwilliger nutzt Microsoft Copilot Chat möglicherweise nur gelegentlich. Die Finanzabteilung möchte Kosten einer definierten Gruppe von Freiwilligen zuordnen."
+question: "Welcher Verwaltungsansatz ist am relevantesten?"
+options:
+  - { id: a, text: "Der Freiwilligengruppe Global Administrator zuweisen" }
+  - { id: b, text: "Eine Abrechnungsrichtlinie erstellen, sie aber mit keinem Dienst verbinden" }
+  - { id: c, text: "Ein unterstütztes Pay-as-you-go-Modell mit einer eingegrenzten, mit dem Dienst verbundenen Abrechnungsrichtlinie prüfen" }
+  - { id: d, text: "Eine Vertraulichkeitsbezeichnung zur Zuordnung der Copilot-Kosten verwenden" }
+explanation:
+  correct: "Pay-as-you-go nutzt eine auf Benutzer eingegrenzte Abrechnungsrichtlinie, die mit einem unterstützten Dienst verbunden wird."
+  wrong:
+    a: "Global Administrator verleiht weitreichende Mandantenrechte und ist für die Kostensteuerung gelegentlicher Copilot-Chat-Nutzung nicht nötig."
+    b: "Eine nicht mit einem Dienst verbundene Abrechnungsrichtlinie kann den Verbrauch nicht der Freiwilligengruppe zuordnen."
+    d: "Eine Vertraulichkeitsbezeichnung klassifiziert oder schützt Informationen. Sie weist keine gemessenen Nutzungskosten zu."

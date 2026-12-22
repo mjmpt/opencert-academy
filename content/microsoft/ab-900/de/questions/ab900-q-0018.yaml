@@ -1,0 +1,16 @@
+id: ab900-q-0018
+exam: ab-900
+lang: de
+scenario: "Eine Rechtsabteilung hat einen genehmigten Fall, um Nachrichten und Dokumente zweier Custodians für einen festgelegten Zeitraum zu finden."
+question: "Welches Vorgehen ist angemessen?"
+options:
+  - { id: a, text: "Alle Mitarbeiterpostfächer ohne Fall oder Datumsbegrenzung durchsuchen" }
+  - { id: b, text: "Die eDiscovery-Fallsuche mit genehmigten Custodians, Speicherorten und Suchumfang nutzen" }
+  - { id: c, text: "Activity Explorer als vollständigen Ersatz für die Inhaltssuche einsetzen" }
+  - { id: d, text: "Die Dokumente mithilfe von Copilot-Nutzungskennzahlen exportieren" }
+explanation:
+  correct: "eDiscovery unterstützt autorisierte, fallbasierte Suchen über ausgewählte Custodians und Inhaltsspeicherorte."
+  wrong:
+    a: "Eine Suche ohne Begrenzung auf alle Postfächer überschreitet die genehmigten Personen und den Zeitraum. Begrenzen Sie die Suche auf den Fall."
+    c: "Activity Explorer zeigt Benutzeraktivitäten. Es ersetzt keine Suche nach relevanten Dateien und E-Mails in eDiscovery."
+    d: "Copilot-Nutzungsmetriken zeigen Aktivität oder Nutzung. Sie finden keine Falldokumente und exportieren sie nicht."

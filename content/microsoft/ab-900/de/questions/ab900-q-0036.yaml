@@ -1,0 +1,16 @@
+id: ab900-q-0036
+exam: ab-900
+lang: de
+scenario: "Eine Audit-Anfrage fragt, wer gestern einen Benutzer zu einer Administratorgruppe hinzugefügt hat."
+question: "Welcher Microsoft Entra-Datensatz beantwortet die Frage am besten?"
+options:
+  - { id: a, text: "Anmeldeprotokolle, gefiltert nach erfolgreichen Anmeldungen" }
+  - { id: b, text: "Das Identity Secure Score-Dashboard" }
+  - { id: c, text: "Der Microsoft 365 Copilot-Nutzungsbericht" }
+  - { id: d, text: "Audit-Protokolle, gefiltert nach Änderungen an Gruppenmitgliedschaften" }
+explanation:
+  correct: "Audit-Protokolle zeichnen Verzeichnisänderungen wie Gruppenaktualisierungen auf und nennen Akteur sowie Zielobjekt."
+  wrong:
+    a: "Anmeldeprotokolle zeigen Authentifizierungsversuche, nicht die Person, die die Gruppenmitgliedschaft geändert hat."
+    b: "Identity Secure Score fasst empfohlene Sicherheitsmaßnahmen zusammen, nicht den Urheber und Zeitpunkt einer bestimmten Änderung."
+    c: "Copilot-Nutzungsberichte messen Produktaktivität. Sie protokollieren keine Änderungen an Administratorgruppen."

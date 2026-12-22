@@ -1,0 +1,16 @@
+id: ab900-q-0031
+exam: ab-900
+lang: id
+scenario: "Seorang pengguna telah berhasil melakukan autentikasi tetapi tidak dapat mengedit file karena pustaka hanya memberikan akses baca."
+question: "Konsep keamanan manakah yang menjelaskan pembatasan tersebut?"
+options:
+  - { id: a, text: "Autentikasi membuktikan pengguna adalah pemilik situs" }
+  - { id: b, text: "Intelijen ancaman mencabut lisensi" }
+  - { id: c, text: "Otorisasi menentukan apakah pengguna boleh mengedit file" }
+  - { id: d, text: "Zero Trust mewajibkan pengguna memakai Exchange" }
+explanation:
+  correct: "Autentikasi membuktikan identitas. Otorisasi menentukan apakah identitas tersebut dapat melakukan pengeditan yang diminta."
+  wrong:
+    a: "Autentikasi menetapkan identitas yang masuk. Autentikasi tidak membuktikan bahwa identitas itu pemilik situs atau boleh mengedit file."
+    b: "Threat intelligence tidak menentukan otorisasi edit file, dan skenario tidak menunjukkan adanya lisensi yang dicabut."
+    d: "Zero Trust tidak mengharuskan pengguna memakai Exchange. Izin baca saja pada pustaka adalah keputusan otorisasi."

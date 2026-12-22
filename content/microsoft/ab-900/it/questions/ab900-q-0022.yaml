@@ -1,0 +1,16 @@
+id: ab900-q-0022
+exam: ab-900
+lang: it
+scenario: "Un piccolo gruppo userà regolarmente una funzionalità Copilot con licenza e l'organizzazione ha confermato i piani prerequisiti applicabili."
+question: "Che cosa dovrebbe fare l'amministratore?"
+options:
+  - { id: a, text: "Creare una policy pay-as-you-go ma lasciarla scollegata da qualsiasi servizio" }
+  - { id: b, text: "Assegnare la licenza Copilot agli utenti o al gruppo previsti e verificare l'assegnazione" }
+  - { id: c, text: "Aggiungere tutti gli utenti a un gruppo di proprietari del sito SharePoint" }
+  - { id: d, text: "Affidarsi a un report di utilizzo per concedere le licenze automaticamente" }
+explanation:
+  correct: "L'accesso regolare con licenza viene fornito assegnando la licenza di prodotto idonea agli utenti o al gruppo previsti."
+  wrong:
+    a: "Un criterio di pagamento in base al consumo non connesso non fornisce la funzionalità con licenza richiesta dal gruppo."
+    c: "Le autorizzazioni di proprietario del sito non sono correlate alle licenze Copilot e concederebbero privilegi SharePoint non necessari."
+    d: "I report di utilizzo osservano l'attività. Non assegnano un diritto d'uso a un utente o gruppo."

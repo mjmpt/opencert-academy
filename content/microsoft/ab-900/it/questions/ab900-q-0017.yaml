@@ -1,0 +1,16 @@
+id: ab900-q-0017
+exam: ab-900
+lang: it
+scenario: "Un avviso DLP indica che una regola configurata ha trovato corrispondenza in un'azione di condivisione file. Il dipendente afferma che la condivisione rientrava in un progetto approvato."
+question: "Che cosa dovrebbe fare il revisore?"
+options:
+  - { id: a, text: "Esaminare la regola corrispondente, l'attività e il contesto aziendale approvato prima di decidere l'esito" }
+  - { id: b, text: "Etichettare il dipendente come malevolo basandosi sul solo avviso" }
+  - { id: c, text: "Eliminare immediatamente tutti i file nel sito SharePoint" }
+  - { id: d, text: "Modificare il metodo di autenticazione dell'utente prima di controllare l'avviso" }
+explanation:
+  correct: "Un avviso DLP è la prova di una corrispondenza di policy. Il revisore deve valutare il contesto e seguire il flusso di risposta configurato."
+  wrong:
+    b: "Una corrispondenza di regola è un'evidenza da esaminare, non la prova di un intento malevolo. Confermare prima attività e contesto approvato."
+    c: "Eliminare l'intero sito è sproporzionato e può distruggere dati aziendali. Indagare sull'avviso prima di correggere."
+    d: "Cambiare un metodo di autenticazione non chiarisce se una condivisione di file ha violato la regola DLP configurata."

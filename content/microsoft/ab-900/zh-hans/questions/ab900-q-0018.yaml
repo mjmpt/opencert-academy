@@ -1,0 +1,20 @@
+id: ab900-q-0018
+exam: ab-900
+lang: zh-hans
+scenario: 法务团队有一个获批的案例，需要在特定时间段内查找两名保管人的消息和文档。
+question: 哪种方法最合适？
+options:
+- id: a
+  text: 在没有案例或日期限制的情况下浏览所有员工邮箱
+- id: b
+  text: 使用限定了获批保管人、位置和查询范围的 eDiscovery 案例搜索
+- id: c
+  text: 将 Activity Explorer 作为内容搜索的完整替代品
+- id: d
+  text: 使用 Copilot 使用指标导出这些文档
+explanation:
+  correct: eDiscovery 支持围绕所选保管人和内容位置开展获授权的案例搜索。
+  wrong:
+    a: 搜索所有邮箱且不限定期限，超出了已批准的管理人和时间范围。应将搜索限制在案例范围内。
+    c: Activity Explorer 报告用户活动，不能替代收集并搜索相关文件和邮件内容。
+    d: Copilot 使用情况指标显示采用或活动情况，不会定位并导出案例文档。

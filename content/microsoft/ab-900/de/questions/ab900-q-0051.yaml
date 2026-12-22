@@ -1,0 +1,16 @@
+id: ab900-q-0051
+exam: ab-900
+lang: de
+scenario: "Eine Führungskraft fragt, warum die Zahl aktiver Copilot-Benutzer niedriger ist als die Zahl der aktivierten Benutzer."
+question: "Was sollte der Administrator erklären?"
+options:
+  - { id: a, text: "Aktive Benutzer sind Benutzer mit Mandantenadministratorrollen" }
+  - { id: b, text: "Die Differenz beweist, dass die Lizenzierung fehlgeschlagen ist" }
+  - { id: c, text: "Aktivierte Benutzer besitzen den Anspruch, während aktive Benutzer beobachtete Nutzung im gewählten Zeitraum zeigen" }
+  - { id: d, text: "Der Nutzungsbericht misst ausschließlich DLP-Warnungen" }
+explanation:
+  correct: "Aktivierte Benutzer und aktive Benutzer beschreiben unterschiedliche Zustände: Anspruch und aufgezeichnete Aktivität."
+  wrong:
+    a: "Aktive Nutzung wird nicht durch eine Administratorrolle bestimmt. Der Bericht zählt beobachtete Aktivitäten im ausgewählten Zeitraum."
+    b: "Weniger aktive als aktivierte Benutzer können bedeuten, dass einige aktivierte Benutzer Copilot in diesem Zeitraum nicht nutzten. Das belegt allein keinen Lizenzfehler."
+    d: "Copilot-Nutzungsberichte erfassen Copilot-Aktivitäten, keine DLP-Warnungen."

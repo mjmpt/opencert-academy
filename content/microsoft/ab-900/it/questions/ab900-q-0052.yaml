@@ -1,0 +1,16 @@
+id: ab900-q-0052
+exam: ab-900
+lang: it
+scenario: "L'autore di un agente ha creato un agente che risponde sulle policy, ma non ha testato le risposte con utenti che hanno autorizzazioni diverse sulle fonti."
+question: "Qual è il passaggio successivo appropriato?"
+options:
+  - { id: a, text: "Approvare senza revisione tutte le autorizzazioni richieste" }
+  - { id: b, text: "Eliminare la raccolta documenti SharePoint di origine" }
+  - { id: c, text: "Assegnare Global Administrator a ciascun tester" }
+  - { id: d, text: "Testare domande rappresentative e autorizzazioni prima di pubblicare ampiamente" }
+explanation:
+  correct: "Eseguire i test con utenti rappresentativi verifica sia la qualità delle risposte sia i confini di accesso prima della distribuzione."
+  wrong:
+    a: "Approvare le autorizzazioni senza esaminarle rischia di esporre contenuti a utenti che non ne hanno bisogno."
+    b: "Eliminare la raccolta documenti di origine interrompe la connessione delle conoscenze dell'agente e non ne verifica le risposte o i limiti di accesso."
+    c: "I privilegi di Global Administrator sono molto più ampi di quanto richiesto dai test. Usare account rappresentativi con autorizzazioni appropriate alle fonti."

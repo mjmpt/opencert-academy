@@ -1,0 +1,16 @@
+id: ab900-q-0006
+exam: ab-900
+lang: id
+scenario: "Tim keamanan menerima peringatan terkait untuk identitas karyawan, endpoint, dan pesan email. Organisasi telah mengonfigurasi layanan Microsoft Defender yang relevan."
+question: "Kapabilitas manakah yang dirancang untuk mengorelasikan sinyal-sinyal ini untuk investigasi?"
+options:
+  - { id: a, text: "Keanggotaan grup Microsoft 365 dan kalender bersama" }
+  - { id: b, text: "Pengalaman insiden dan investigasi Microsoft Defender XDR" }
+  - { id: c, text: "Tampilan pustaka SharePoint dan kolom dokumen" }
+  - { id: d, text: "Riwayat rekomendasi Identity Secure Score" }
+explanation:
+  correct: "Defender XDR mengorelasikan sinyal dari produk keamanan terhubung yang didukung untuk membantu menginvestigasi peringatan dan aset terkait."
+  wrong:
+    a: "Microsoft 365 group mendukung kolaborasi dan bukan pengalaman investigasi keamanan lintas produk."
+    c: "Tampilan pustaka mengatur dokumen dan tidak mengorelasikan sinyal keamanan."
+    d: "Identity Secure Score melacak rekomendasi identitas, bukan bukti insiden lintas produk."

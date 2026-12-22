@@ -1,0 +1,16 @@
+id: ab900-q-0057
+exam: ab-900
+lang: de
+scenario: "Ein SharePoint-Administrator aktiviert restricted access control für eine Projektwebsite. Ein Auftragnehmer hat weiterhin eine direkte Berechtigung für eine Bibliothek und einen älteren Freigabelink, gehört aber keiner konfigurierten Kontrollgruppe an."
+question: "Was sollte der Administrator erwarten, wenn der Auftragnehmer die Bibliothek als Nächstes öffnen will?"
+options:
+  - { id: a, text: "Die direkte Berechtigung setzt sich über die Richtlinie hinweg, sodass der Auftragnehmer die Bibliothek öffnen kann" }
+  - { id: b, text: "Der Freigabelink gewährt Zugriff, weil restricted access control nur die Suche betrifft" }
+  - { id: c, text: "Die Richtlinie blockiert den Auftragnehmer, weil er keiner der konfigurierten Kontrollgruppen angehört" }
+  - { id: d, text: "Die Richtlinie entfernt automatisch die direkte Berechtigung und löscht den Freigabelink" }
+explanation:
+  correct: "Restricted access control blockiert Benutzer außerhalb der konfigurierten Gruppen, auch wenn sie zuvor eine Berechtigung oder einen Freigabelink hatten. Der Auftragnehmer hat bereits die Bibliotheksberechtigung; in diesem Fall fehlt die Gruppenmitgliedschaft."
+  wrong:
+    a: "Eine direkte Berechtigung ist keine Ausnahme von der Websitegrenze. Benutzer außerhalb der Kontrollgruppen werden blockiert."
+    b: "Die Richtlinie gilt beim Öffnen einer Website oder Datei und wird auch von der organisationsweiten Suche und Copilot berücksichtigt."
+    d: "Restricted access control begrenzt den Zugriff. Die Richtlinie löscht weder die zugrunde liegende Berechtigung noch den vorhandenen Link."

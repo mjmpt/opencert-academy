@@ -1,0 +1,20 @@
+id: ab900-q-0027
+exam: ab-900
+lang: ja
+scenario: ある管理者はテナント全体のガバナンスアクションを必要としており、別の担当者は Copilot Studio エージェントの消費量指標を必要としています。
+question: 最も適切なポータルの組み合わせはどれですか。
+options:
+- id: a
+  text: ガバナンスとメッセージ容量の両方に SharePoint admin center
+- id: b
+  text: 承認に Exchange admin center、エージェント消費量に Microsoft Entra サインインログ
+- id: c
+  text: エージェントガバナンスに Microsoft 365 admin center、消費分析に Power Platform admin center
+- id: d
+  text: 承認とエージェント容量の両方に Microsoft Purview Data Explorer
+explanation:
+  correct: Microsoft 365 admin center はエージェントガバナンスビューを提供し、Power Platform admin center は該当エージェントの消費量と容量の分析を提供します。
+  wrong:
+    a: SharePoint admin center は SharePoint 管理用です。シナリオにあるテナント全体のエージェントガバナンスと Copilot Studio 消費量の分析を両方は行いません。
+    b: Exchange はメールを管理します。Entra sign-in logs はエージェントの消費量や容量分析を提供しません。
+    d: Data Explorer は機密コンテンツを特定します。エージェントを承認したり容量使用量を報告したりしません。

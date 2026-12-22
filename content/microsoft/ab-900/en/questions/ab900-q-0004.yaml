@@ -1,0 +1,44 @@
+id: ab900-q-0004
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hospital lets employees access collaboration services from office and home. Its security team wants decisions
+  to consider the request context and limit what each approved identity can do.
+question: Which security approach best matches this goal?
+options:
+- id: a
+  text: Trust requests from the office network and review them once each year
+- id: b
+  text: Use single sign-on as the only access control for every service
+- id: c
+  text: Grant permanent administrator roles to simplify user support
+- id: d
+  text: Apply Zero Trust principles to verify explicitly and use least privilege
+answer:
+- d
+explanation:
+  correct: Zero Trust uses contextual verification and least privilege, while planning for possible compromise.
+  wrong:
+    a: Network location alone does not establish trust, and periodic review is not an access decision for each request.
+    b: SSO streamlines authentication. It does not replace authorization or other access controls.
+    c: Permanent broad privileges conflict with least privilege.
+sources:
+- url: https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview
+  title: Zero Trust as a security foundation (Microsoft Learn)
+  checked: 2026-12-19
+  expect:
+  - Verify explicitly
+  - Use least privilege access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

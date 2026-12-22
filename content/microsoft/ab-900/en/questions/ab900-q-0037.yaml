@@ -1,0 +1,42 @@
+id: ab900-q-0037
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A records owner needs a document marked confidential and kept for seven years under an approved schedule.
+question: Which controls address both needs?
+options:
+- id: a
+  text: Sensitivity label for handling and retention policy or label for preservation
+- id: b
+  text: DLP alert for handling and a sign-in policy for preservation
+- id: c
+  text: Audit log for handling and a sensitivity label for deletion
+- id: d
+  text: Communication Compliance policy for handling and a group for preservation
+answer:
+- a
+explanation:
+  correct: Sensitivity labeling communicates handling. Retention controls govern how long records are kept and dispositioned.
+  wrong:
+    b: "DLP helps detect or control risky data handling, but an alert is not the confidentiality mark requested. A sign-in policy does not preserve the record."
+    c: "An audit log records activity rather than classifying the document. A sensitivity label does not set a seven-year retention period by itself."
+    d: "Communication Compliance reviews communication behavior, and a group is not a retention control."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand Microsoft Purview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: ab900-q-0026
+exam: ab-900
+lang: id
+scenario: "Seorang teknisi dapat membuka agen tetapi tidak dapat mengambil dokumen dari pustaka SharePoint yang terhubung."
+question: "Pemeriksaan manakah yang paling relevan?"
+options:
+  - { id: a, text: "Memberikan peran Global Administrator kepada seluruh teknisi" }
+  - { id: b, text: "Meninjau izin sumber teknisi dan cakupan akses terkonfigurasi milik agen secara terpisah" }
+  - { id: c, text: "Menyetujui ulang permintaan agen tanpa meninjau izin" }
+  - { id: d, text: "Menetapkan distribution group Microsoft 365 sebagai pemilik situs" }
+explanation:
+  correct: "Ketersediaan agen dan izin ke konten sumber adalah hal terpisah. Tinjau akses pengguna maupun cakupan koneksi yang dikonfigurasi."
+  wrong:
+    a: "Global Administrator terlalu luas dan tidak memperbaiki otorisasi sumber teknisi dengan aman."
+    c: "Mengulang persetujuan tidak memberi teknisi izin ke pustaka yang terhubung atau memperjelas cakupan akses agent."
+    d: "Distribution group digunakan untuk pengiriman pesan, bukan sebagai pemilik situs SharePoint atau izin konten."

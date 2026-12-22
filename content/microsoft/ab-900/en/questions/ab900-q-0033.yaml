@@ -1,0 +1,43 @@
+id: ab900-q-0033
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security analyst sees related identity, endpoint, and email alerts. The connected Microsoft security products
+  are licensed and configured.
+question: Which service can correlate the signals into an incident view?
+options:
+- id: a
+  text: Microsoft Defender XDR
+- id: b
+  text: Microsoft 365 group calendar
+- id: c
+  text: SharePoint version history
+- id: d
+  text: Microsoft Purview retention label
+answer:
+- a
+explanation:
+  correct: Defender XDR correlates signals from connected security products to support investigation and response.
+  wrong:
+    b: "A group calendar supports scheduling. It does not correlate identity, endpoint, and email security signals."
+    c: "Version history records changes to SharePoint documents. It is not a cross-product incident view."
+    d: "A retention label controls information lifecycle. It does not correlate security alerts."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand the Microsoft 365 security principles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

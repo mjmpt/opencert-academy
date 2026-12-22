@@ -1,0 +1,20 @@
+id: ab900-q-0014
+exam: ab-900
+lang: ja
+scenario: あるユーザーが、SharePoint では開けない制限付きドキュメントを要約するよう Copilot に依頼しました。
+question: 想定されるデータ境界を最もよく表している記述はどれですか。
+options:
+- id: a
+  text: ユーザーが関連質問をしたため Copilot が一時アクセスを付与する
+- id: b
+  text: Copilot の応答は、ユーザーがアクセスを許可されている組織コンテンツを使用する
+- id: c
+  text: Microsoft Graph がライセンスユーザー全員に全テナントファイルを読み取り可能にする
+- id: d
+  text: 月額 Copilot ライセンスが SharePoint アクセス許可を置き換える
+explanation:
+  correct: Copilot は、Microsoft Graph と既存のアクセス許可を通じてサインインユーザーが利用できるコンテンツに基づいて応答します。
+  wrong:
+    a: 質問が関連していても、一時的な SharePoint アクセス許可は付与されません。回答はユーザーがすでに持つアクセス許可の範囲に限られます。
+    c: Microsoft Graph は既存の認可に基づいて接続データを公開します。ライセンスを持つ全員がテナント内のすべてのファイルを読めるようにはしません。
+    d: Copilot ライセンスは対象となる製品機能を有効にします。サイトやアイテムのアクセス許可に代わるものではありません。

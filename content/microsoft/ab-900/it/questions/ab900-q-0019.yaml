@@ -1,0 +1,16 @@
+id: ab900-q-0019
+exam: ab-900
+lang: it
+scenario: "Un reparto necessita di un report con citazioni che confronti diversi documenti approvati e fonti web pertinenti."
+question: "Quale funzionalità è più adatta?"
+options:
+  - { id: a, text: "Analyst per l'analisi delle tendenze numeriche nei dati forniti" }
+  - { id: b, text: "Un gruppo di distribuzione per l'accesso ai documenti" }
+  - { id: c, text: "Researcher per la ricerca in più passaggi basata su fonti" }
+  - { id: d, text: "Una policy di conservazione per la stesura del report" }
+explanation:
+  correct: "Researcher è progettato per ricerche complesse che raccolgono informazioni e producono report strutturati con citazioni."
+  wrong:
+    a: "Analyst è adatto all'analisi di dati forniti. La richiesta richiede una ricerca in più fasi tra documenti e fonti Web."
+    b: "Un gruppo di distribuzione è un oggetto di messaggistica. Non ricerca né confronta le fonti."
+    d: "Un criterio di conservazione regola il mantenimento o l'eliminazione delle informazioni. Non redige un report basato sulle fonti."

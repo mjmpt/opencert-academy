@@ -1,0 +1,16 @@
+id: ab900-q-0013
+exam: ab-900
+lang: de
+scenario: "Ein Mitarbeitender bittet Copilot, eine Projektbibliothek zusammenzufassen. Das Ergebnis enthält eine Datei, die für eine breite Gruppe freigegeben ist."
+question: "Was sollte der Administrator zuerst untersuchen?"
+options:
+  - { id: a, text: "Die Datei- und Websiteberechtigungen, einschließlich Gruppenmitgliedschaft und Freigabelinks" }
+  - { id: b, text: "Ob Copilot dem Mitarbeitenden eine neue SharePoint-Rolle zugewiesen hat" }
+  - { id: c, text: "Ob das Postfach des Mitarbeitenden über eine Verteilergruppe verfügt" }
+  - { id: d, text: "Ob die Datei eine längere Aufbewahrungsfrist benötigt" }
+explanation:
+  correct: "Copilot nutzt Arbeitsinhalte, auf die der Benutzer zugreifen darf. Der Administrator sollte den Freigabepfad an der Quelle prüfen und unbeabsichtigten Zugriff korrigieren."
+  wrong:
+    b: "Copilot erstellt beim Anzeigen von Inhalten keine SharePoint-Rolle. Der Administrator sollte den bestehenden Zugriffsweg der Datei prüfen."
+    c: "Eine Exchange-Verteilergruppe steuert die E-Mail-Zustellung. Sie bestimmt nicht, wer eine SharePoint-Projektdatei lesen kann."
+    d: "Aufbewahrung regelt, wie lange Informationen gespeichert werden. Sie erklärt nicht, warum eine breite Gruppe auf die Datei zugreifen kann."

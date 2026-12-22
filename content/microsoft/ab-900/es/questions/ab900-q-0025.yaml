@@ -1,0 +1,16 @@
+id: ab900-q-0025
+exam: ab-900
+lang: es
+scenario: "Una solicitud de agente está pendiente de aprobación. El solicitante desea que todos los empleados lo usen, pero el agente solicita acceso a un conjunto amplio de datos."
+question: "¿Qué debe revisar el administrador antes de decidir?"
+options:
+  - { id: a, text: "Propósito, propietario, alcance de usuarios, fuentes de conocimiento y permisos solicitados" }
+  - { id: b, text: "Solo el nombre para mostrar del agente" }
+  - { id: c, text: "Solo la cantidad de usuarios que abrieron Copilot el mes pasado" }
+  - { id: d, text: "El tamaño del buzón personal del solicitante" }
+explanation:
+  correct: "La aprobación de un agente debe evaluar el propósito de negocio, la propiedad, la audiencia prevista, las fuentes y el acceso solicitado."
+  wrong:
+    b: "El nombre para mostrar dice poco sobre el propósito del agente, su acceso a datos, audiencia o permisos solicitados."
+    c: "El recuento reciente de uso no demuestra que el alcance de conocimiento o los permisos solicitados sean adecuados."
+    d: "El tamaño del buzón no está relacionado con la idoneidad del alcance de datos y el acceso de usuarios del agente."

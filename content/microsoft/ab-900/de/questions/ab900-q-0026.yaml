@@ -1,0 +1,16 @@
+id: ab900-q-0026
+exam: ab-900
+lang: de
+scenario: "Ein Techniker kann einen Agent öffnen, aber kein Dokument aus dessen verbundener SharePoint-Bibliothek abrufen."
+question: "Welche Prüfung ist am relevantesten?"
+options:
+  - { id: a, text: "Allen Technikern Global Administrator zuweisen" }
+  - { id: b, text: "Die Quellberechtigungen des Technikers und den konfigurierten Zugriffsumfang des Agents getrennt prüfen" }
+  - { id: c, text: "Die Agent-Anfrage erneut genehmigen, ohne Berechtigungen zu prüfen" }
+  - { id: d, text: "Eine Microsoft 365-Verteilergruppe als Websitebesitzer festlegen" }
+explanation:
+  correct: "Die Verfügbarkeit eines Agents und die Berechtigung für Quellinhalte sind getrennt. Prüfen Sie sowohl den Benutzerzugriff als auch den konfigurierten Verbindungsumfang."
+  wrong:
+    a: "Global Administrator ist zu weit gefasst und korrigiert nicht sicher die quellenbezogene Berechtigung des Technikers."
+    c: "Eine erneute Genehmigung verschafft dem Techniker keine Berechtigung für die verbundene Bibliothek und klärt den Agentzugriff nicht."
+    d: "Eine Verteilergruppe ist für Nachrichten gedacht. Sie ist weder Websitebesitzer noch SharePoint-Inhaltsberechtigung."

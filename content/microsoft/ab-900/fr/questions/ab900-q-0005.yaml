@@ -1,0 +1,16 @@
+id: ab900-q-0005
+exam: ab-900
+lang: fr
+scenario: "Un centre de support confirme qu'un employé s'est connecté avec succès. L'employé ne peut toutefois pas modifier un classeur budgétaire car il ne dispose que d'un accès en lecture sur la bibliothèque."
+question: "Quelle affirmation explique ce résultat ?"
+options:
+  - { id: a, text: "L'authentification a réussi, mais l'autorisation ne permet pas la modification" }
+  - { id: b, text: "L'autorisation a réussi, mais l'authentification n'a pas identifié l'employé" }
+  - { id: c, text: "Le renseignement sur les menaces a retiré la licence Microsoft 365 de l'employé" }
+  - { id: d, text: "Defender XDR a remplacé les paramètres d'autorisation de la bibliothèque" }
+explanation:
+  correct: "L'authentification vérifie l'identité. L'autorisation détermine si cette identité peut exécuter l'action demandée sur la ressource."
+  wrong:
+    b: "La connexion réussie indique que l'authentification s'est bien déroulée, tandis que l'accès en lecture explique le refus de modification."
+    c: "Le scénario décrit une limite d'autorisation sur la ressource, et non un retrait de licence ou une action liée au renseignement sur les menaces."
+    d: "Defender XDR ne remplace pas les autorisations d'une bibliothèque SharePoint."

@@ -1,0 +1,16 @@
+id: ab900-q-0029
+exam: ab-900
+lang: de
+scenario: "Eine Abteilung benötigt eine gemeinsame Adresse, unter der mehrere Mitarbeitende Nachrichten als gemeinsame Warteschlange prüfen und beantworten können."
+question: "Welches Objekt passt am besten?"
+options:
+  - { id: a, text: "Ein freigegebenes Postfach mit delegiertem Zugriff für die Mitarbeitenden" }
+  - { id: b, text: "Eine Verteilergruppe, die jede Nachricht an die Mitarbeitenden weiterleitet" }
+  - { id: c, text: "Ein SharePoint-Ordner mit eindeutigen Berechtigungen" }
+  - { id: d, text: "Ein Teams-Standardkanal ohne Postfach" }
+explanation:
+  correct: "Ein freigegebenes Postfach unterstützt die gemeinsame Bearbeitung von Nachrichten durch delegierte Mitarbeitende."
+  wrong:
+    b: "Eine Verteilergruppe sendet Nachrichten an Mitglieder. Sie bietet kein gemeinsames Postfach, in dem delegierte Mitarbeiter Nachrichten bearbeiten und beantworten."
+    c: "Ein SharePoint-Ordner speichert Dateien und Berechtigungen. Er ist kein gemeinsames E-Mail-Postfach."
+    d: "Ein Teams-Kanal unterstützt Zusammenarbeit, ist aber nicht das angefragte gemeinsame Postfach."

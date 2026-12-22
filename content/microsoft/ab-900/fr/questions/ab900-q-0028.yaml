@@ -1,0 +1,16 @@
+id: ab900-q-0028
+exam: ab-900
+lang: fr
+scenario: "Un nouvel employé possède une licence attribuée mais ne peut pas ouvrir l'équipe Teams du projet. Le propriétaire du site confirme que l'employé ne figure pas dans le groupe d'appartenance du projet."
+question: "Quel changement comble cet écart d'accès à la ressource ?"
+options:
+  - { id: a, text: "Attribuer à l'employé un second exemplaire de la même licence produit" }
+  - { id: b, text: "Modifier le domaine de messagerie de l'organisation" }
+  - { id: c, text: "Créer un groupe de distribution pour les annonces du projet" }
+  - { id: d, text: "Ajouter l'employé au groupe d'appartenance approuvé du projet" }
+explanation:
+  correct: "L'utilisateur a besoin de l'appartenance approuvée par le propriétaire de la ressource. Une licence n'accorde pas l'accès à cette équipe ni à ce site."
+  wrong:
+    a: "Une deuxième licence identique n'ajoute pas l'appartenance manquante à l'équipe du projet."
+    b: "Modifier le domaine de messagerie du tenant ne rend pas l'employé membre de la ressource du projet."
+    c: "Un groupe de distribution peut envoyer des annonces, mais n'accorde pas l'accès à l'équipe du projet."

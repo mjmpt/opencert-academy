@@ -1,0 +1,16 @@
+id: ab900-q-0004
+exam: ab-900
+lang: de
+scenario: "Ein Krankenhaus erlaubt Mitarbeitenden den Zugriff auf Zusammenarbeitsdienste vom Büro und vom Homeoffice aus. Das Sicherheitsteam möchte, dass Entscheidungen den Anfragekontext berücksichtigen und begrenzen, was jede genehmigte Identität tun darf."
+question: "Welcher Sicherheitsansatz passt am besten zu diesem Ziel?"
+options:
+  - { id: a, text: "Anfragen aus dem Büronetzwerk vertrauen und einmal jährlich prüfen" }
+  - { id: b, text: "Single Sign-On als einzige Zugriffskontrolle für jeden Dienst einsetzen" }
+  - { id: c, text: "Dauerhafte Administratorrollen vergeben, um den Benutzersupport zu vereinfachen" }
+  - { id: d, text: "Zero Trust-Prinzipien anwenden, um explizit zu verifizieren und geringste Rechte zu nutzen" }
+explanation:
+  correct: "Zero Trust setzt auf kontextbezogene Prüfung und geringste Rechte und plant zugleich eine mögliche Kompromittierung ein."
+  wrong:
+    a: "Der Netzwerkstandort allein begründet kein Vertrauen, und jährliche Prüfungen ersetzen keine fallweise Zugriffsentscheidung."
+    b: "SSO vereinfacht die Authentifizierung. Es ersetzt weder Autorisierung noch andere Zugriffskontrollen."
+    c: "Dauerhafte, weitreichende Rechte widersprechen dem Prinzip der geringsten Rechte."

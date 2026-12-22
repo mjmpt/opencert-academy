@@ -1,0 +1,16 @@
+id: ab900-q-0048
+exam: ab-900
+lang: id
+scenario: "Sebuah tim memiliki alur kerja berulang yang menjawab pertanyaan dari sekumpulan instruksi internal terkini yang terkontrol."
+question: "Apa yang sebaiknya dipastikan sebelum memilih agen kustom?"
+options:
+  - { id: a, text: "Agen dapat mengabaikan izin yang ada" }
+  - { id: b, text: "Tidak ada seorang pun yang perlu menguji agen setelah dibuat" }
+  - { id: c, text: "Tim harus memublikasikan setiap file sumber ke seluruh tenant" }
+  - { id: d, text: "Sumber memiliki pemilik, audiens, model akses, dan proses peninjauan" }
+explanation:
+  correct: "Agen kustom terkelola membutuhkan pengetahuan yang disetujui, pemilik, pengguna yang dimaksud, dan cara meninjau perubahan."
+  wrong:
+    a: "Custom agent harus mengikuti izin sumber pengetahuannya. Mengabaikan izin dapat mengekspos instruksi kepada pengguna yang tidak berwenang."
+    b: "Pengujian dengan pengguna yang mewakili audiens dapat menemukan masalah izin dan jawaban sebelum agent digunakan luas."
+    c: "Menerbitkan semua sumber ke seluruh tenant memperluas akses tanpa perlu. Selaraskan audiens dan izin sumber dengan alur kerja yang disetujui."

@@ -1,0 +1,16 @@
+id: ab900-q-0052
+exam: ab-900
+lang: id
+scenario: "Seorang pembuat agen telah membuat agen penjawab kebijakan tetapi belum menguji jawabannya dengan pengguna yang memiliki izin sumber berbeda."
+question: "Apa langkah berikutnya yang tepat?"
+options:
+  - { id: a, text: "Menyetujui seluruh izin yang diminta tanpa peninjauan" }
+  - { id: b, text: "Menghapus pustaka sumber SharePoint" }
+  - { id: c, text: "Menetapkan peran Global Administrator kepada setiap penguji" }
+  - { id: d, text: "Menguji pertanyaan representatif dan izin sebelum memublikasikan secara luas" }
+explanation:
+  correct: "Pengujian dengan pengguna representatif memeriksa kualitas jawaban sekaligus batas akses sebelum penerapan."
+  wrong:
+    a: "Menyetujui izin sebelum meninjaunya dapat mengekspos konten kepada pengguna yang tidak membutuhkannya."
+    b: "Menghapus pustaka sumber memutus koneksi pengetahuan agent dan tidak menguji jawaban atau batas aksesnya."
+    c: "Hak Global Administrator jauh lebih luas daripada kebutuhan pengujian. Gunakan akun perwakilan dengan izin sumber yang sesuai."

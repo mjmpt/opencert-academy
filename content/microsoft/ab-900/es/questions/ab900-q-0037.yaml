@@ -1,0 +1,16 @@
+id: ab900-q-0037
+exam: ab-900
+lang: es
+scenario: "Un propietario de registros necesita que un documento esté marcado como confidencial y se conserve durante siete años según un calendario aprobado."
+question: "¿Qué controles atienden ambas necesidades?"
+options:
+  - { id: a, text: "Etiqueta de confidencialidad para el manejo y política o etiqueta de retención para la preservación" }
+  - { id: b, text: "Alerta de DLP para el manejo y política de inicio de sesión para la preservación" }
+  - { id: c, text: "Registro de auditoría para el manejo y etiqueta de confidencialidad para la eliminación" }
+  - { id: d, text: "Política de Communication Compliance para el manejo y un grupo para la preservación" }
+explanation:
+  correct: "El etiquetado de confidencialidad comunica el manejo. Los controles de retención gobiernan cuánto tiempo se conservan y disponen los registros."
+  wrong:
+    b: "DLP ayuda a detectar o controlar el manejo de datos de riesgo, pero una alerta no es la marca de confidencialidad solicitada. Una directiva de inicio de sesión no conserva el registro."
+    c: "Un registro de auditoría anota la actividad, no clasifica el documento. Una etiqueta de confidencialidad no establece por sí sola un período de retención de siete años."
+    d: "Communication Compliance revisa el comportamiento de comunicaciones, y un grupo no es un control de retención."

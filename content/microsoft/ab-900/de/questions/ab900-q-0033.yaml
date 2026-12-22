@@ -1,0 +1,16 @@
+id: ab900-q-0033
+exam: ab-900
+lang: de
+scenario: "Ein Sicherheitsanalyst sieht zusammengehörige Warnungen zu Identität, Endpunkt und E-Mail. Die verbundenen Microsoft-Sicherheitsprodukte sind lizenziert und konfiguriert."
+question: "Welcher Dienst kann diese Signale in einer Vorfallsansicht korrelieren?"
+options:
+  - { id: a, text: "Microsoft Defender XDR" }
+  - { id: b, text: "Der Microsoft 365 group-Kalender" }
+  - { id: c, text: "Der SharePoint-Versionsverlauf" }
+  - { id: d, text: "Eine Microsoft Purview-Aufbewahrungsbezeichnung" }
+explanation:
+  correct: "Defender XDR korreliert Signale aus verbundenen Sicherheitsprodukten zur Unterstützung von Untersuchung und Reaktion."
+  wrong:
+    b: "Ein Gruppenkalender dient der Terminplanung. Er korreliert keine Identitäts-, Endgeräte- und E-Mail-Signale."
+    c: "Der SharePoint-Versionsverlauf erfasst Dokumentänderungen. Er ist keine produktübergreifende Sicherheitsvorfallsansicht."
+    d: "Eine Aufbewahrungsbezeichnung steuert den Informationslebenszyklus. Sie korreliert keine Sicherheitswarnungen."

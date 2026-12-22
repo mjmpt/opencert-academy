@@ -1,0 +1,16 @@
+id: ab900-q-0011
+exam: ab-900
+lang: es
+scenario: "Un equipo de cumplimiento desea identificar los archivos que parecen contener identificadores de cuenta antes de definir una política de protección."
+question: "¿Qué capacidad debe utilizar primero?"
+options:
+  - { id: a, text: "Una etiqueta de retención de Purview que elimine los archivos de inmediato" }
+  - { id: b, text: "Una política de Communication Compliance para conducta en mensajes" }
+  - { id: c, text: "Un clasificador de Purview como un tipo de información confidencial" }
+  - { id: d, text: "Un filtro de registros de inicio de sesión de Microsoft Entra para acceso a archivos" }
+explanation:
+  correct: "Los métodos de clasificación identifican contenido que coincide con patrones de información confidencial y ayudan a diseñar políticas posteriores."
+  wrong:
+    a: "Una etiqueta de retención aplica una acción de conservación o eliminación. No es la primera herramienta para identificar archivos que parecen contener identificadores de cuenta."
+    b: "Communication Compliance revisa mensajes en busca de infracciones de directivas. No clasifica archivos por tipo de información confidencial."
+    d: "Los registros de inicio de sesión de Microsoft Entra anotan eventos de identidad. No inspeccionan el contenido de archivos en busca de identificadores de cuenta."

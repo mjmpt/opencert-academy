@@ -1,0 +1,20 @@
+id: ab900-q-0054
+exam: ab-900
+lang: ja
+scenario: 従量課金型の Copilot Studio エージェントでメッセージ利用量が増えています。財務チームはセッションと容量の情報が必要です。
+question: 最も適切なレポート領域はどれですか。
+options:
+- id: a
+  text: SharePoint サイト利用状況レポートのみ
+- id: b
+  text: サポート対象エージェント向けの Power Platform admin center 分析
+- id: c
+  text: Microsoft Entra Identity Secure Score
+- id: d
+  text: Exchange メールボックス監査ログのみ
+explanation:
+  correct: Power Platform 分析には、サポート対象エージェントの消費量および容量レポートが含まれます。
+  wrong:
+    a: SharePoint サイト利用レポートはサイトのアクティビティを示しますが、従量課金の Copilot Studio エージェントのセッションや容量データは示しません。
+    c: Identity Secure Score は ID のセキュリティ態勢を示します。エージェントのメッセージ、セッション、容量は表示しません。
+    d: Exchange mailbox audit log はメールのアクティビティを記録します。エージェント消費レポートではありません。

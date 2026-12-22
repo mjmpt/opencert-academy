@@ -1,0 +1,16 @@
+id: ab900-q-0054
+exam: ab-900
+lang: fr
+scenario: "Un agent Copilot Studio facturé à la consommation enregistre une hausse de messages. L'équipe financière a besoin des informations de session et de capacité."
+question: "Quelle zone de reporting est la plus appropriée ?"
+options:
+  - { id: a, text: "Le rapport d'utilisation de site SharePoint uniquement" }
+  - { id: b, text: "Les analyses du Power Platform admin center pour l'agent pris en charge" }
+  - { id: c, text: "Identity Secure Score de Microsoft Entra" }
+  - { id: d, text: "Le journal d'audit de boîte aux lettres Exchange uniquement" }
+explanation:
+  correct: "Les analyses Power Platform incluent les rapports de consommation et de capacité pour les agents pris en charge."
+  wrong:
+    a: "Les rapports d'utilisation de sites SharePoint décrivent l'activité du site, pas les sessions ni la capacité d'un agent Copilot Studio à la consommation."
+    c: "Identity Secure Score décrit la posture de sécurité de l'identité. Il n'indique pas les messages, sessions ou capacités de l'agent."
+    d: "Un journal d'audit de boîte aux lettres Exchange consigne l'activité de messagerie. Ce n'est pas le rapport de consommation de l'agent."

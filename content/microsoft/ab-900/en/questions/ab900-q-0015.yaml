@@ -1,0 +1,44 @@
+id: ab900-q-0015
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A manager plans to use Copilot output to approve a large grant. The output cites several source files but may omit
+  context.
+question: What is the responsible next step?
+options:
+- id: a
+  text: Approve the grant automatically because citations are present
+- id: b
+  text: Disable all data protection controls to improve answer quality
+- id: c
+  text: Have an accountable reviewer verify the cited sources and decision criteria before approval
+- id: d
+  text: Treat the answer as a substitute for the organizations approval process
+answer:
+- c
+explanation:
+  correct: Responsible use includes human accountability and validating important output against authoritative sources and
+    decision rules.
+  wrong:
+    a: "Citations help a reviewer trace sources, but they do not prove the answer is complete or that the grant meets the decision criteria."
+    b: "Removing data protection controls increases exposure and does not verify the decision or improve its accountability."
+    d: "Copilot can assist with analysis, but the organization still needs its accountable approval process and a reviewer who validates the evidence."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand data security implications of Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

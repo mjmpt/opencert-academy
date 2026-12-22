@@ -1,0 +1,16 @@
+id: ab900-q-0053
+exam: ab-900
+lang: it
+scenario: "È in sospeso la richiesta di pubblicazione di un agente di terze parti. Il richiedente non riesce a spiegare perché l'agente richieda ampie autorizzazioni applicative."
+question: "Che cosa dovrebbe fare l'amministratore?"
+options:
+  - { id: a, text: "Sospendere l'approvazione e chiedere scopo, proprietario e ambito minimo delle autorizzazioni necessarie" }
+  - { id: b, text: "Approvare perché l'editore è presente nel marketplace" }
+  - { id: c, text: "Concedere le autorizzazioni e rivederle l'anno prossimo" }
+  - { id: d, text: "Chiedere al richiedente di creare un gruppo di distribuzione" }
+explanation:
+  correct: "L'approvazione deve dipendere da uno scopo chiaro, proprietario, pubblico, autorizzazioni richieste e approvazione delle fonti."
+  wrong:
+    b: "La presenza nel Marketplace non dimostra che le autorizzazioni applicative richieste siano necessarie o sicure per il tenant."
+    c: "Concedere autorizzazioni ampie prima di comprenderne lo scopo crea un'esposizione evitabile. Esaminare e ridurre l'ambito prima dell'approvazione."
+    d: "Un gruppo di distribuzione può organizzare i destinatari, ma non spiega né autorizza i permessi applicativi dell'agente."

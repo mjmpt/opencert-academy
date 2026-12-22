@@ -1,0 +1,16 @@
+id: ab900-q-0050
+exam: ab-900
+lang: fr
+scenario: "Une stratégie de facturation existe pour un service Copilot facturé à l'usage, mais les utilisateurs ne peuvent pas accéder à l'expérience mesurée."
+question: "Quelle vérification de configuration est la plus importante ?"
+options:
+  - { id: a, text: "Attribuer à tout le monde le rôle d'administrateur de collection de sites SharePoint" }
+  - { id: b, text: "Confirmer que la stratégie de facturation est reliée au service prévu et inclut les utilisateurs" }
+  - { id: c, text: "Consulter le rapport d'utilisation Copilot comme action d'attribution de licence" }
+  - { id: d, text: "Modifier la méthode de mot de passe Entra des utilisateurs" }
+explanation:
+  correct: "La configuration de la facturation à l'usage exige une stratégie reliée au service pris en charge et au périmètre d'utilisateurs prévu."
+  wrong:
+    a: "Les droits d'administrateur de collection de sites ne relient pas une stratégie de paiement à l'usage au service et aux utilisateurs."
+    c: "Un rapport d'utilisation observe l'activité. Il n'active pas la stratégie de facturation et ne donne pas aux utilisateurs accès au service mesuré."
+    d: "Modifier les méthodes de mot de passe concerne l'authentification. Cela ne corrige pas une stratégie de facturation non reliée."

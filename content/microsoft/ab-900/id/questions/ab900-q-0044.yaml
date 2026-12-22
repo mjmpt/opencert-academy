@@ -1,0 +1,16 @@
+id: ab900-q-0044
+exam: ab-900
+lang: id
+scenario: "Kebijakan Communication Compliance menandai sebuah pesan. Peninjau yang ditugaskan perlu menentukan apakah pesan tersebut melanggar kebijakan yang dikonfigurasi."
+question: "Apa yang sebaiknya terjadi selanjutnya?"
+options:
+  - { id: a, text: "Menganggap penulis bertindak dengan niat berbahaya" }
+  - { id: b, text: "Menghapus kotak surat pengguna sebelum memeriksa kecocokan" }
+  - { id: c, text: "Menggunakan Identity Secure Score untuk memutuskan kepatuhan pesan" }
+  - { id: d, text: "Meninjau kecocokan kebijakan dan konteks pesan menggunakan akses peninjau yang ditetapkan" }
+explanation:
+  correct: "Peninjau harus memeriksa kondisi kebijakan dan konteks relevan berdasarkan peran yang ditetapkan."
+  wrong:
+    a: "Kecocokan kebijakan tidak membuktikan niat. Peninjau harus memeriksa pesan dan konteksnya sebelum memutuskan."
+    b: "Menghapus mailbox sebelum meninjau kecocokan tidak proporsional dan dapat menghancurkan bukti yang relevan."
+    c: "Identity Secure Score mengukur postur keamanan identitas. Skor itu tidak menentukan apakah pesan melanggar kebijakan Communication Compliance."

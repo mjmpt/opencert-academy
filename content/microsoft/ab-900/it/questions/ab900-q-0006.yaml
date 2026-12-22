@@ -1,0 +1,16 @@
+id: ab900-q-0006
+exam: ab-900
+lang: it
+scenario: "Il security desk riceve avvisi correlati per l'identità di un dipendente, un endpoint e un messaggio email. L'organizzazione ha configurato i servizi Microsoft Defender pertinenti."
+question: "Quale funzionalità è progettata per correlare questi segnali ai fini dell'indagine?"
+options:
+  - { id: a, text: "Appartenenza al gruppo Microsoft 365 e calendario condiviso" }
+  - { id: b, text: "Esperienza di incidenti e indagini di Microsoft Defender XDR" }
+  - { id: c, text: "Una vista di raccolta documenti SharePoint e una colonna documento" }
+  - { id: d, text: "Cronologia delle raccomandazioni di Identity Secure Score" }
+explanation:
+  correct: "Defender XDR correla i segnali provenienti dai prodotti di sicurezza collegati e supportati per facilitare l'indagine su avvisi e risorse correlati."
+  wrong:
+    a: "Un gruppo Microsoft 365 supporta la collaborazione e non è l'esperienza di indagine di sicurezza tra più prodotti."
+    c: "Una vista di raccolta documenti organizza i file e non correla i segnali di sicurezza."
+    d: "Identity Secure Score tiene traccia delle raccomandazioni sulle identità, non delle prove di incidenti tra più prodotti."

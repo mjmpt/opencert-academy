@@ -1,0 +1,16 @@
+id: ab900-q-0010
+exam: ab-900
+lang: es
+scenario: "Un responsable de registros pregunta cuánto tiempo debe permanecer disponible un documento de la junta, mientras que el propietario del documento también desea marcarlo como confidencial."
+question: "¿Qué controles de Purview atienden estos requisitos independientes?"
+options:
+  - { id: a, text: "Una etiqueta de confidencialidad para el periodo requerido y una alerta de DLP para el manejo" }
+  - { id: b, text: "Una regla de retención para el periodo requerido y una etiqueta de confidencialidad para el manejo" }
+  - { id: c, text: "Una búsqueda de auditoría para el periodo requerido y una etiqueta de retención para el acceso de usuarios" }
+  - { id: d, text: "Una evaluación de cumplimiento para el periodo requerido y un clasificador para el acceso" }
+explanation:
+  correct: "Las políticas y etiquetas de retención gobiernan la preservación y disposición final. Las etiquetas de confidencialidad comunican el manejo y pueden aplicar protección."
+  wrong:
+    a: "Una etiqueta de confidencialidad clasifica o protege la información, pero no establece cuánto tiempo se debe conservar el documento. Una alerta DLP informa de una coincidencia de directiva, no marca el documento como confidencial."
+    c: "Una búsqueda de auditoría ayuda a investigar actividades, pero no impone la conservación. Una etiqueta de retención rige la conservación y la eliminación, no el nivel de acceso del usuario."
+    d: "Compliance Manager realiza seguimiento de acciones de mejora y un clasificador ayuda a identificar contenido. Ninguno establece el período de retención ni concede acceso."

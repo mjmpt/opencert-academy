@@ -1,0 +1,16 @@
+id: ab900-q-0019
+exam: ab-900
+lang: id
+scenario: "Sebuah departemen membutuhkan laporan berkutipan yang membandingkan beberapa dokumen yang disetujui dan sumber web yang relevan."
+question: "Kapabilitas manakah yang paling sesuai?"
+options:
+  - { id: a, text: "Analyst untuk analisis tren numerik pada data yang diberikan" }
+  - { id: b, text: "Distribution group untuk akses dokumen" }
+  - { id: c, text: "Researcher untuk riset multi-langkah berbasis sumber" }
+  - { id: d, text: "Kebijakan retensi untuk penyusunan laporan" }
+explanation:
+  correct: "Researcher dirancang untuk riset kompleks yang mengumpulkan informasi dan menghasilkan laporan terstruktur dengan kutipan."
+  wrong:
+    a: "Analyst cocok untuk menganalisis data yang diberikan. Tugas ini memerlukan riset multi-langkah pada dokumen dan sumber web."
+    b: "Distribution group adalah objek perpesanan. Objek tersebut tidak meneliti atau membandingkan sumber."
+    d: "Retention policy mengatur penyimpanan dan penghapusan informasi. Kebijakan itu tidak menyusun laporan berbasis sumber."

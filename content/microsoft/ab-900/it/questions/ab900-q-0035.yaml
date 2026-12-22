@@ -1,0 +1,16 @@
+id: ab900-q-0035
+exam: ab-900
+lang: it
+scenario: "I dipendenti possono accedere una sola volta tramite il provider di identità organizzativo e poi aprire due app SaaS assegnate."
+question: "Quale funzionalità spiega la riduzione dei prompt di accesso ripetuti?"
+options:
+  - { id: a, text: "Un gruppo di distribuzione che concede accesso a ogni app" }
+  - { id: b, text: "Una sensitivity label applicata agli utenti" }
+  - { id: c, text: "Single sign-on, fermo restando che assegnazione e autorizzazione dell'app continuano ad applicarsi" }
+  - { id: d, text: "Un log di audit che fa accedere gli utenti alle applicazioni" }
+explanation:
+  correct: "L'SSO riutilizza l'autenticazione tra le app collegate, ma ogni app mantiene le proprie regole di assegnazione e autorizzazione."
+  wrong:
+    a: "Un gruppo di distribuzione recapita messaggi ai membri. Non autentica gli utenti in più app assegnate."
+    b: "Le etichette di riservatezza classificano o proteggono le informazioni. Non riducono le richieste di autenticazione ripetute."
+    d: "I log di audit registrano le attività dopo che sono avvenute. Non autenticano gli utenti né forniscono SSO."

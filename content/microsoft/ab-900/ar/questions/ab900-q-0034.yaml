@@ -1,0 +1,16 @@
+id: ab900-q-0034
+exam: ab-900
+lang: ar
+scenario: "يبلغ مستخدم عن حظر تسجيل الدخول إلى Microsoft 365 بعد متطلب MFA. ويحتاج المسؤول إلى نتيجة السياسة لتلك المحاولة."
+question: "أي سجل ينبغي مراجعته أولا؟"
+options:
+  - { id: a, text: "إعدادات عرض مكتبة SharePoint" }
+  - { id: b, text: "حدث سجل تسجيل الدخول في Microsoft Entra" }
+  - { id: c, text: "تتبع رسائل مجموعة توزيع Exchange" }
+  - { id: d, text: "قائمة توصيات Identity Secure Score" }
+explanation:
+  correct: "يوفر حدث تسجيل الدخول تفاصيل المصادقة وConditional Access للمحاولة."
+  wrong:
+    a: "تؤثر إعدادات عرض المكتبة في طريقة عرض المحتوى، لا في نتيجة سياسة تسجيل الدخول لمحاولة محظورة."
+    c: "يتتبع تتبع الرسائل في Exchange تسليم البريد، ولا يعرض نتيجة تسجيل الدخول في Entra وConditional Access."
+    d: "يقيس Identity Secure Score وضع الأمان. ويحتوي سجل تسجيل الدخول على الحدث ونتيجة السياسة لهذه المحاولة."

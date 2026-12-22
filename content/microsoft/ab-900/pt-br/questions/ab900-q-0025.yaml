@@ -1,0 +1,16 @@
+id: ab900-q-0025
+exam: ab-900
+lang: pt-br
+scenario: "Uma solicitação de agente aguarda aprovação. O solicitante quer que todos os funcionários possam usá-lo, mas o agente pede acesso a um conjunto amplo de dados."
+question: "O que o administrador deve revisar antes de decidir?"
+options:
+  - { id: a, text: "Finalidade, proprietário, escopo de usuários, fontes de conhecimento e permissões solicitadas" }
+  - { id: b, text: "Apenas o nome de exibição do agente" }
+  - { id: c, text: "Apenas o número de usuários que abriram o Copilot no mês passado" }
+  - { id: d, text: "O tamanho da caixa de correio pessoal do solicitante" }
+explanation:
+  correct: "A aprovação de um agente deve avaliar a finalidade de negócio, a propriedade, o público pretendido, as fontes e o acesso solicitado."
+  wrong:
+    b: "O nome de exibição diz pouco sobre a finalidade do agente, o acesso a dados, o público ou as permissões solicitadas."
+    c: "Contagens recentes de uso não mostram se o escopo de conhecimento ou as permissões solicitadas são adequados."
+    d: "O tamanho da caixa de correio não indica se o escopo de dados e o acesso dos usuários ao agente são adequados."

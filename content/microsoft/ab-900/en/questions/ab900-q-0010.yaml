@@ -1,0 +1,44 @@
+id: ab900-q-0010
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A records officer asks how long a board document must remain available, while the document owner also wants to mark
+  it confidential.
+question: Which Purview controls address these separate requirements?
+options:
+- id: a
+  text: A sensitivity label for the required period and a DLP alert for handling
+- id: b
+  text: A retention rule for the required period and a sensitivity label for handling
+- id: c
+  text: An audit search for the required period and a retention label for user access
+- id: d
+  text: A compliance assessment for the required period and a classifier for access
+answer:
+- b
+explanation:
+  correct: Retention policies and labels govern preservation and disposition. Sensitivity labels communicate handling and
+    can apply protection.
+  wrong:
+    a: "A sensitivity label classifies or protects information; it does not set how long the document must be retained. A DLP alert reports a policy match rather than marking the document confidential."
+    c: "An audit search helps investigate activity but does not enforce preservation. A retention label governs retention and disposition, not a user's access level."
+    d: "Compliance Manager tracks improvement actions, and a classifier helps identify content. Neither one sets the document's retention period or grants access."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand Microsoft Purview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

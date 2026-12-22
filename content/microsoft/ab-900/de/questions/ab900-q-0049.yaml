@@ -1,0 +1,16 @@
+id: ab900-q-0049
+exam: ab-900
+lang: de
+scenario: "Ein Benutzer besitzt eine Copilot-Lizenz, doch die Funktion ist in einer bestimmten App nicht verfügbar."
+question: "Was sollte der Administrator prüfen?"
+options:
+  - { id: a, text: "Lizenzberechtigung, zugewiesene Dienstpläne, App-Status und Funktionseinstellungen des Mandanten" }
+  - { id: b, text: "Ob der Benutzer eine Verteilergruppe besitzt" }
+  - { id: c, text: "Ob Purview-Aufbewahrung die App löscht" }
+  - { id: d, text: "Ob der Mitarbeitende eine SharePoint-Websitebesitzerrolle hat" }
+explanation:
+  correct: "Die Funktionsverfügbarkeit hängt von Lizenz, Konfiguration, App- und Rollout-Status ab. Diese Punkte sollten vor Zugriffsänderungen geprüft werden."
+  wrong:
+    b: "Die Eigentümerschaft einer Verteilergruppe belegt weder Copilot-Serviceberechtigung noch Verfügbarkeit in der App."
+    c: "Aufbewahrung steuert den Lebenszyklus von Inhalten. Sie aktiviert keine Copilot-Funktion in einer App und entfernt sie nicht."
+    d: "SharePoint-Websitebesitzerrechte haben nichts mit der erforderlichen Lizenz, dem Dienstplan, dem App-Status oder der Mandanteneinstellung zu tun."

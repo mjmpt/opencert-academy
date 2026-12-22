@@ -1,0 +1,16 @@
+id: ab900-q-0049
+exam: ab-900
+lang: pt-br
+scenario: "Um usuário tem uma licença do Copilot, mas o recurso não está disponível em um aplicativo específico."
+question: "O que o administrador deve verificar?"
+options:
+  - { id: a, text: "Elegibilidade da licença, planos de serviço atribuídos, estado do aplicativo e configurações de recursos do tenant" }
+  - { id: b, text: "Se o usuário é proprietário de um grupo de distribuição" }
+  - { id: c, text: "Se a retenção do Purview exclui o aplicativo" }
+  - { id: d, text: "Se o funcionário tem uma função de proprietário de site do SharePoint" }
+explanation:
+  correct: "A disponibilidade de recursos depende das condições de licença, configuração, aplicativo e implantação. Esses itens devem ser verificados antes de alterar o acesso."
+  wrong:
+    b: "Ser proprietário de grupo de distribuição não estabelece o direito de uso do serviço Copilot nem a disponibilidade do aplicativo."
+    c: "A retenção rege o ciclo de vida do conteúdo. Não habilita nem remove um recurso Copilot no aplicativo."
+    d: "Direitos de proprietário de site SharePoint não têm relação com licença, plano de serviço, estado do aplicativo ou configuração do tenant."

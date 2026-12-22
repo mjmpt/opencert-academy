@@ -1,0 +1,42 @@
+id: ab900-q-0036
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An audit request asks who added a user to an administrator group yesterday.
+question: Which Microsoft Entra record best answers the question?
+options:
+- id: a
+  text: Sign-in logs filtered for successful sign-ins
+- id: b
+  text: Identity Secure Score dashboard
+- id: c
+  text: Microsoft 365 Copilot usage report
+- id: d
+  text: Audit logs filtered for group membership changes
+answer:
+- d
+explanation:
+  correct: Audit logs record directory changes such as group updates and identify actor and target details.
+  wrong:
+    a: "Sign-in logs show authentication attempts, not who changed group membership."
+    b: "Identity Secure Score summarizes recommended posture actions, not the actor and time for a specific change."
+    c: "Copilot usage reports measure product activity and do not record administrator group changes."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Identify the core security features of Microsoft 365 services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

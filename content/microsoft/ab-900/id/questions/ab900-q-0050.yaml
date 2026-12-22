@@ -1,0 +1,16 @@
+id: ab900-q-0050
+exam: ab-900
+lang: id
+scenario: "Kebijakan penagihan sudah ada untuk layanan Copilot pay-as-you-go, tetapi pengguna tidak dapat mengakses pengalaman terukur tersebut."
+question: "Pemeriksaan penyiapan manakah yang paling penting?"
+options:
+  - { id: a, text: "Menetapkan peran SharePoint site collection administrator kepada semua orang" }
+  - { id: b, text: "Memastikan kebijakan penagihan terhubung ke layanan yang dimaksud dan mencakup pengguna tersebut" }
+  - { id: c, text: "Meninjau laporan penggunaan Copilot sebagai tindakan penetapan lisensi" }
+  - { id: d, text: "Mengubah metode kata sandi Entra pengguna" }
+explanation:
+  correct: "Penyiapan pay-as-you-go memerlukan kebijakan yang terhubung ke layanan yang didukung dan cakupan pengguna yang dimaksud."
+  wrong:
+    a: "Hak administrator site collection SharePoint tidak menghubungkan billing policy pay-as-you-go ke layanan dan pengguna."
+    c: "Laporan penggunaan mengamati aktivitas. Laporan itu tidak mengaktifkan billing policy atau memberi pengguna akses ke layanan bermeter."
+    d: "Perubahan metode password memengaruhi autentikasi. Perubahan itu tidak memperbaiki billing policy yang tidak terhubung."

@@ -1,0 +1,16 @@
+id: ab900-q-0013
+exam: ab-900
+lang: pt-br
+scenario: "Um funcionário pede ao Copilot para resumir uma biblioteca de projeto. O resultado inclui um arquivo compartilhado com um grupo amplo."
+question: "O que o administrador deve investigar primeiro?"
+options:
+  - { id: a, text: "As permissões do arquivo e do site, incluindo associação a grupos e links de compartilhamento" }
+  - { id: b, text: "Se o Copilot atribuiu ao funcionário uma nova função no SharePoint" }
+  - { id: c, text: "Se a caixa de correio do funcionário tem um grupo de distribuição" }
+  - { id: d, text: "Se o arquivo precisa de um período de retenção mais longo" }
+explanation:
+  correct: "O Copilot usa o conteúdo de trabalho que o usuário pode acessar. O administrador deve revisar o caminho de compartilhamento de origem e corrigir o acesso indesejado."
+  wrong:
+    b: "O Copilot não cria uma função SharePoint ao retornar conteúdo. A administração deve rastrear as permissões existentes que já tornavam o arquivo acessível."
+    c: "Um grupo de distribuição do Exchange gerencia a entrega de mensagens. Não determina quem pode ler um arquivo de projeto no SharePoint."
+    d: "A retenção controla por quanto tempo as informações são mantidas. Não explica por que um grupo amplo pode acessar o arquivo."

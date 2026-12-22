@@ -1,0 +1,20 @@
+id: ab900-q-0016
+exam: ab-900
+lang: zh-hans
+scenario: 合规经理询问哪些计划中的操作可以提升与所选数据保护评估的契合度，以及每项操作的所有者是谁。
+question: 哪个工具最合适？
+options:
+- id: a
+  text: Microsoft Purview Data Explorer
+- id: b
+  text: Microsoft Entra 登录日志
+- id: c
+  text: SharePoint 版本历史记录
+- id: d
+  text: Microsoft Purview Compliance Manager 改进操作
+explanation:
+  correct: Compliance Manager 提供可分配所有权并附带证据进行跟踪的建议改进操作。
+  wrong:
+    a: Data Explorer 可帮助查找敏感内容，但不管理计划中的控制改进工作及其负责人。
+    b: Sign-in logs 可帮助调查身份事件，但不会跟踪 Compliance Manager 改进措施。
+    c: SharePoint version history 记录文档修订，不分派或跟踪合规补救工作。

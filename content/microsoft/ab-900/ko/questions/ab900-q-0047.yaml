@@ -1,0 +1,20 @@
+id: ab900-q-0047
+exam: ab-900
+lang: ko
+scenario: 자원봉사자가 Microsoft Copilot Chat을 가끔만 사용할 수 있습니다. 재무팀은 정의된 자원봉사자 그룹에 비용을 연결하길 원합니다.
+question: 가장 관련성이 높은 관리 접근 방식은 무엇입니까?
+options:
+- id: a
+  text: 자원봉사자 그룹에 Global Administrator 할당
+- id: b
+  text: 청구 정책을 만들지만 서비스에 연결하지 않음
+- id: c
+  text: 서비스에 연결된 범위 지정 청구 정책으로 지원되는 종량제 설정 평가
+- id: d
+  text: 민감도 레이블을 사용해 Copilot 비용 배분
+explanation:
+  correct: 종량제는 사용자 범위가 지정되고 지원 서비스에 연결된 청구 정책을 사용할 수 있습니다.
+  wrong:
+    a: Global Administrator는 테넌트에 광범위한 권한을 주며 가끔 사용하는 Copilot Chat의 비용 범위를 정하는 데 필요하지 않습니다.
+    b: 서비스와 연결되지 않은 청구 정책은 자원 봉사 그룹의 사용량을 연결할 수 없습니다.
+    d: 민감도 레이블은 정보를 분류하거나 보호합니다. 계량 사용 비용을 배분하지 않습니다.

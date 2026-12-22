@@ -1,0 +1,20 @@
+id: ab900-q-0003
+exam: ab-900
+lang: ko
+scenario: 지원 티켓에 사용자가 Teams에서 모임 기능을 사용할 수 없다고 접수되었습니다. 사용자는 이미 올바른 팀의 구성원입니다.
+question: 다음으로 가장 관련성이 높은 점검 사항은 무엇입니까?
+options:
+- id: a
+  text: 사용자의 SharePoint 폴더 권한 변경
+- id: b
+  text: Exchange Online에서 배포 그룹 생성
+- id: c
+  text: 사용자에게 적용되는 Teams 정책 검토
+- id: d
+  text: SharePoint admin center에서 사이트 소유권 할당
+explanation:
+  correct: Teams 정책은 사용자 또는 그룹에 대한 Teams 기능의 가용성을 제어할 수 있습니다.
+  wrong:
+    a: 폴더 권한은 SharePoint 콘텐츠를 관리하며 Teams 모임 기능을 제어하지 않습니다.
+    b: 배포 그룹은 전자 메일을 전달할 뿐 Teams 모임 기능을 활성화하지 않습니다.
+    d: SharePoint 사이트 소유권은 Teams 기능 정책을 변경하지 않습니다.

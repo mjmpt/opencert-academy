@@ -1,0 +1,16 @@
+id: ab900-q-0006
+exam: ab-900
+lang: ja
+scenario: "セキュリティデスクに、ある従業員の ID、エンドポイント、メールメッセージに関する関連アラートが届きました。組織では該当する Microsoft Defender サービスを構成済みです。"
+question: "調査のためにこれらのシグナルを相関分析する機能はどれですか。"
+options:
+  - { id: a, text: "Microsoft 365 グループメンバーシップと共有予定表" }
+  - { id: b, text: "Microsoft Defender XDR のインシデントおよび調査エクスペリエンス" }
+  - { id: c, text: "SharePoint ライブラリビューとドキュメント列" }
+  - { id: d, text: "Identity Secure Score の推奨履歴" }
+explanation:
+  correct: "Defender XDR は、接続されたサポート対象セキュリティ製品からのシグナルを相関分析し、関連アラートや資産の調査を支援します。"
+  wrong:
+    a: "Microsoft 365 グループはコラボレーション向けであり、製品横断のセキュリティ調査機能ではありません。"
+    c: "ライブラリビューはドキュメントを整理するためのものであり、セキュリティシグナルは相関分析しません。"
+    d: "Identity Secure Score は ID に関する推奨事項を追跡するものであり、製品横断のインシデント証拠ではありません。"

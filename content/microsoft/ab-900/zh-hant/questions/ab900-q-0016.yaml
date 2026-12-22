@@ -1,0 +1,20 @@
+id: ab900-q-0016
+exam: ab-900
+lang: zh-hant
+scenario: 合規性主管詢問哪些規劃動作能提升與某項資料保護評量的符合程度，以及每項動作的擁有者是誰。
+question: 哪一項工具最符合此需求？
+options:
+- id: a
+  text: Microsoft Purview Data Explorer
+- id: b
+  text: Microsoft Entra 登入記錄
+- id: c
+  text: SharePoint 版本紀錄
+- id: d
+  text: Microsoft Purview Compliance Manager 改善動作
+explanation:
+  correct: Compliance Manager 提供建議的改善動作，可指派擁有者並搭配證據進行追蹤。
+  wrong:
+    a: Data Explorer 可協助找出敏感內容，但不管理規劃中的控制改善工作及其負責人。
+    b: Sign-in logs 可協助調查身分識別事件，但不會追蹤 Compliance Manager 改善措施。
+    c: SharePoint version history 會記錄文件修訂，不會指派或追蹤合規補救工作。

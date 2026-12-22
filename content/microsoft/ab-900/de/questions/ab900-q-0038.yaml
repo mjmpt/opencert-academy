@@ -1,0 +1,16 @@
+id: ab900-q-0038
+exam: ab-900
+lang: de
+scenario: "Eine Prüfperson muss Dateien finden, die einem Sensitive information type an einem bestimmten SharePoint-Speicherort entsprechen."
+question: "Welches Werkzeug passt am besten?"
+options:
+  - { id: a, text: "Microsoft Entra-Anmeldeprotokolle des Benutzers" }
+  - { id: b, text: "Purview Data Explorer mit dem passenden Klassifizierungsfilter" }
+  - { id: c, text: "Teams-Richtlinieneinstellungen" }
+  - { id: d, text: "Ausschließlich der Wert in Compliance Manager" }
+explanation:
+  correct: "Data Explorer zeigt berechtigten Prüfpersonen Elemente mit Klassifizierungstreffern und deren Speicherorten an."
+  wrong:
+    a: "Anmeldeprotokolle erfassen Zugriffsversuche, nicht Dateien mit Treffern eines vertraulichen Informationstyps."
+    c: "Teams-Richtlinien steuern Teams-Verhalten. Sie filtern keine SharePoint-Dateien nach vertraulichen Informationstypen."
+    d: "Compliance Manager verfolgt Verbesserungsmaßnahmen und Nachweise. Es findet keine passenden Dateien an einem SharePoint-Speicherort."

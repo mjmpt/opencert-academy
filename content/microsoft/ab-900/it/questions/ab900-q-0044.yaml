@@ -1,0 +1,16 @@
+id: ab900-q-0044
+exam: ab-900
+lang: it
+scenario: "Una policy di Communication Compliance segnala un messaggio. Il revisore assegnato deve stabilire se viola la policy configurata."
+question: "Che cosa dovrebbe accadere successivamente?"
+options:
+  - { id: a, text: "Presumere che l'autore abbia agito con intento dannoso" }
+  - { id: b, text: "Eliminare la casella di posta dell'utente prima di esaminare la corrispondenza" }
+  - { id: c, text: "Usare Identity Secure Score per decidere se il messaggio sia conforme" }
+  - { id: d, text: "Esaminare la corrispondenza della policy e il contesto del messaggio usando l'accesso da revisore assegnato" }
+explanation:
+  correct: "Il revisore deve ispezionare le condizioni della policy e il contesto pertinente usando il ruolo assegnato."
+  wrong:
+    a: "Una corrispondenza con un criterio non dimostra l'intento. Il revisore deve esaminare il messaggio e il contesto pertinente prima di decidere."
+    b: "Eliminare una cassetta postale prima di rivedere la corrispondenza è sproporzionato e può distruggere prove pertinenti."
+    c: "Identity Secure Score misura la postura dell'identità. Non determina se un messaggio ha violato un criterio di Communication Compliance."

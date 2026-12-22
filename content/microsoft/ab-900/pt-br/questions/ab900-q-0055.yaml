@@ -1,0 +1,16 @@
+id: ab900-q-0055
+exam: ab-900
+lang: pt-br
+scenario: "Uma administradora do SharePoint precisa localizar sites com acesso amplo atual no tenant. Ela ainda não identificou qual usuário ou grupo causou a exposição."
+question: "Qual relatório é o melhor ponto de partida?"
+options:
+  - { id: a, text: "Relatório de atividade de links de compartilhamento, pois lista todas as permissões atuais de todos os sites" }
+  - { id: b, text: "Relatório de snapshot de permissões de sites em toda a organização" }
+  - { id: c, text: "Relatório de permissões de sites para usuários ou grupos, sem selecionar um usuário ou grupo" }
+  - { id: d, text: "Relatório de atividade Compartilhado com Todos, exceto usuários externos, pois é um inventário completo de permissões" }
+explanation:
+  correct: "O relatório de permissões de sites de toda a organização é um snapshot das estruturas atuais de permissão no SharePoint e OneDrive. Ele ajuda a localizar sites com acesso amplo antes de se saber qual identidade ou link investigar."
+  wrong:
+    a: "O relatório de links de compartilhamento acompanha links criados recentemente. É uma visão de atividade, não uma lista completa das permissões atuais."
+    c: "O relatório de usuário ou grupo exige uma identidade especificada e mostra onde ela pode acessar. Não fornece o inventário de todo o tenant pedido neste caso."
+    d: "O relatório Todos, exceto usuários externos, acompanha compartilhamentos recentes com usuários internos. Não inclui todos os caminhos de permissão nem substitui o snapshot."

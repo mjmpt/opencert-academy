@@ -1,0 +1,16 @@
+id: ab900-q-0022
+exam: ab-900
+lang: de
+scenario: "Eine kleine Gruppe wird eine lizenzierte Copilot-Funktion regelmäßig nutzen, und die Organisation hat die erforderlichen Basispläne bestätigt."
+question: "Was sollte der Administrator tun?"
+options:
+  - { id: a, text: "Eine Pay-as-you-go-Richtlinie erstellen, sie aber mit keinem Dienst verbinden" }
+  - { id: b, text: "Die Copilot-Lizenz den vorgesehenen Benutzern oder der Gruppe zuweisen und die Zuweisung prüfen" }
+  - { id: c, text: "Alle Benutzer zu einer SharePoint-Websitebesitzergruppe hinzufügen" }
+  - { id: d, text: "Sich darauf verlassen, dass ein Nutzungsbericht Lizenzen automatisch vergibt" }
+explanation:
+  correct: "Regelmäßiger lizenzierter Zugriff wird bereitgestellt, indem die passende Produktlizenz den vorgesehenen Benutzern oder der Gruppe zugewiesen wird."
+  wrong:
+    a: "Eine nicht mit einem Dienst verbundene Pay-as-you-go-Richtlinie stellt der Gruppe die angefragte lizenzierte Funktion nicht bereit."
+    c: "Websitebesitzerrechte betreffen nicht die Copilot-Lizenzierung und würden unnötige SharePoint-Befugnisse vergeben."
+    d: "Ein Nutzungsbericht beobachtet Aktivitäten. Er weist einem Benutzer oder einer Gruppe keine Berechtigung zu."

@@ -1,0 +1,43 @@
+id: ab900-q-0028
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new employee has an assigned license but cannot open the project Team. The site owner confirms the employee is
+  not in the project membership group.
+question: What change addresses the resource access gap?
+options:
+- id: a
+  text: Assign the employee a second copy of the same product license
+- id: b
+  text: Change the organization email domain
+- id: c
+  text: Create a distribution group for project announcements
+- id: d
+  text: Add the employee to the approved project membership group
+answer:
+- d
+explanation:
+  correct: The user needs the resource owner approved membership. A license does not grant access to this Team or site.
+  wrong:
+    a: "A second copy of the same license does not add the missing membership permission for the project Team."
+    b: "Changing a tenant email domain does not make the employee a member of the project resource."
+    c: "A distribution group can send announcements, but it does not grant access to the project Team."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Identify the core objects of Microsoft 365 services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

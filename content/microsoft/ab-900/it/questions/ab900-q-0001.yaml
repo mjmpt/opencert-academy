@@ -1,0 +1,16 @@
+id: ab900-q-0001
+exam: ab-900
+lang: it
+scenario: "Un amministratore deve fare in modo che il personale riceva le stesse comunicazioni di reparto. Non è necessario aprire una casella di posta condivisa né inviare messaggi da un unico indirizzo."
+question: "Quale oggetto di Exchange è più adatto alla richiesta?"
+options:
+  - { id: a, text: "Un gruppo di distribuzione con i membri del reparto" }
+  - { id: b, text: "Una casella di posta condivisa con tutto il personale come delegati" }
+  - { id: c, text: "Una raccolta documenti SharePoint con avvisi email abilitati" }
+  - { id: d, text: "Un canale Teams con ogni dipendente come proprietario" }
+explanation:
+  correct: "Un gruppo di distribuzione recapita i messaggi ai suoi destinatari membri, il che corrisponde esattamente all'esigenza indicata."
+  wrong:
+    b: "Una casella di posta condivisa supporta flussi di lavoro su casella condivisa, di cui il personale non ha bisogno."
+    c: "Una raccolta documenti archivia e organizza file. Non è l'oggetto appropriato per l'invio di email a tutto il reparto."
+    d: "Un canale Teams offre uno spazio di collaborazione e non sostituisce l'oggetto di recapito della posta richiesto."

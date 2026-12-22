@@ -1,0 +1,16 @@
+id: ab900-q-0014
+exam: ab-900
+lang: de
+scenario: "Ein Benutzer bittet Copilot, ein eingeschränktes Dokument zusammenzufassen, das er in SharePoint nicht öffnen kann."
+question: "Welche Aussage beschreibt die erwartete Datengrenze am besten?"
+options:
+  - { id: a, text: "Copilot gewährt temporären Zugriff, weil der Benutzer eine passende Frage gestellt hat" }
+  - { id: b, text: "Copilot-Antworten nutzen Organisationsinhalte, auf die der Benutzer zugreifen darf" }
+  - { id: c, text: "Microsoft Graph macht alle Mandantendateien für jeden lizenzierten Benutzer lesbar" }
+  - { id: d, text: "Eine monatliche Copilot-Lizenz ersetzt SharePoint-Berechtigungen" }
+explanation:
+  correct: "Copilot stützt Antworten auf Inhalte, die dem angemeldeten Benutzer über Microsoft Graph und bestehende Berechtigungen zugänglich sind."
+  wrong:
+    a: "Eine passende Frage gewährt keinen vorübergehenden SharePoint-Zugriff. Die Antwort bleibt auf die vorhandenen Benutzerberechtigungen beschränkt."
+    c: "Microsoft Graph stellt verbundene Daten entsprechend der bestehenden Autorisierung bereit. Es macht nicht jede Datei des Mandanten für alle lizenzierten Benutzer lesbar."
+    d: "Eine Copilot-Lizenz ermöglicht geeignete Funktionen. Sie ersetzt keine Website- oder Elementberechtigung."

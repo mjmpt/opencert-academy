@@ -1,0 +1,20 @@
+id: ab900-q-0040
+exam: ab-900
+lang: zh-hant
+scenario: 某位使用者可以開啟一份 SharePoint 檔案，且 Copilot 也能利用該檔案回答相關工作問題。擁有者原本預期該檔案僅限於較小的團隊存取。
+question: 最可能發生的管理問題是什麼？
+options:
+- id: a
+  text: Copilot 為該使用者建立了永久的網站擁有者角色
+- id: b
+  text: Microsoft Graph 停用了所有網站權限
+- id: c
+  text: 該使用者需要更長的保留期間
+- id: d
+  text: 既有的 SharePoint 權限或共用範圍比預期更廣
+explanation:
+  correct: Copilot 會使用已登入使用者可存取的組織內容，因此應檢閱並修正既有的存取路徑。
+  wrong:
+    a: Copilot 不會授與永久網站擁有者角色。使用者能取得檔案，是因為現有存取路徑允許這麼做。
+    b: Microsoft Graph 會依照授權提供內容，不會停用整個租用戶的 SharePoint 權限。
+    c: 保留會影響保存和處置，不會說明使用者為何能開啟檔案。

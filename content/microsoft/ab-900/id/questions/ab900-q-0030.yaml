@@ -1,0 +1,16 @@
+id: ab900-q-0030
+exam: ab-900
+lang: id
+scenario: "Seorang manajer proyek ingin hanya pimpinan proyek yang dapat menambahkan anggota ke situs SharePoint. Anggota lain tetap dapat bekerja dengan dokumen."
+question: "Pendekatan manakah yang paling tepat?"
+options:
+  - { id: a, text: "Menjadikan setiap anggota situs sebagai administrator tenant" }
+  - { id: b, text: "Menggunakan peran dan izin situs yang membedakan pemilik (owner) dari anggota (member)" }
+  - { id: c, text: "Membuat distribution group Exchange dan menggunakannya sebagai pemilik situs" }
+  - { id: d, text: "Mengubah pengaturan verifikasi domain tenant" }
+explanation:
+  correct: "Peran dan izin situs SharePoint dapat memisahkan tanggung jawab pemilik dari keanggotaan biasa."
+  wrong:
+    a: "Hak administrator tenant terlalu luas dan tidak menerapkan pemisahan peran situs yang lebih sempit untuk proyek."
+    c: "Distribution group Exchange mengarahkan pesan. Objek itu tidak dapat menjadi peran pemilik situs SharePoint."
+    d: "Verifikasi domain mengatur domain tenant, bukan siapa yang boleh mengelola keanggotaan situs."

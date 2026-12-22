@@ -1,0 +1,42 @@
+id: ab900-q-0035
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Employees can sign in once through the organizational identity provider and then open two assigned SaaS apps.
+question: Which capability explains the reduced repeated sign-in prompts?
+options:
+- id: a
+  text: A distribution group that grants access to every app
+- id: b
+  text: A sensitivity label applied to the users
+- id: c
+  text: Single sign-on, while app assignment and authorization still apply
+- id: d
+  text: An audit log that signs users into applications
+answer:
+- c
+explanation:
+  correct: SSO reuses authentication across connected apps, but each app still has its own assignment and authorization rules.
+  wrong:
+    a: "A distribution group delivers messages to members. It does not authenticate users to several assigned apps."
+    b: "Sensitivity labels classify or protect information. They do not reduce repeated authentication prompts."
+    d: "Audit logs record activity after it occurs. They do not sign users in or provide single sign-on."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Identify the core security features of Microsoft 365 services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

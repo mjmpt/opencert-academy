@@ -1,0 +1,43 @@
+id: ab900-q-0016
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A compliance manager asks which planned actions may improve alignment with a selected data protection assessment
+  and who owns each action.
+question: Which tool best fits?
+options:
+- id: a
+  text: Microsoft Purview Data Explorer
+- id: b
+  text: Microsoft Entra sign-in logs
+- id: c
+  text: SharePoint version history
+- id: d
+  text: Microsoft Purview Compliance Manager improvement actions
+answer:
+- d
+explanation:
+  correct: Compliance Manager provides recommended improvement actions that can be assigned and tracked with evidence.
+  wrong:
+    a: "Data Explorer helps locate sensitive content. It does not manage a planned control improvement and its accountable owner."
+    b: "Sign-in logs help investigate identity events. They do not track Compliance Manager improvement actions."
+    c: "SharePoint version history records document revisions. It does not assign or track compliance remediation work."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Identify data protection and governance risks for Microsoft 365 and Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

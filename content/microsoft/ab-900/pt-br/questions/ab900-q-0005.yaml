@@ -1,0 +1,16 @@
+id: ab900-q-0005
+exam: ab-900
+lang: pt-br
+scenario: "A central de serviços confirma que um funcionário entrou com sucesso. Mesmo assim, ele não consegue editar uma pasta de trabalho de orçamento porque tem apenas acesso de leitura à biblioteca."
+question: "Qual afirmação explica o resultado?"
+options:
+  - { id: a, text: "A autenticação foi bem-sucedida, mas a autorização não permite a edição" }
+  - { id: b, text: "A autorização foi bem-sucedida, mas a autenticação não identificou o funcionário" }
+  - { id: c, text: "A inteligência contra ameaças removeu a licença do Microsoft 365 do funcionário" }
+  - { id: d, text: "O Defender XDR substituiu as configurações de permissões da biblioteca" }
+explanation:
+  correct: "A autenticação verifica a identidade. A autorização determina se essa identidade pode executar a ação solicitada no recurso."
+  wrong:
+    b: "A entrada bem-sucedida indica que a autenticação foi concluída, enquanto a permissão de leitura informada explica a recusa de edição."
+    c: "O cenário aponta um limite de permissão no recurso, não uma alteração de licença nem uma ação de inteligência contra ameaças."
+    d: "O Defender XDR não substitui as permissões de biblioteca do SharePoint."

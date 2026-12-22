@@ -1,0 +1,20 @@
+id: ab900-q-0038
+exam: ab-900
+lang: zh-hant
+scenario: 檢閱人員需要在特定 SharePoint 位置中，找出符合某種敏感資訊類型的檔案。
+question: 哪一項工具最貼近此需求？
+options:
+- id: a
+  text: 該使用者的 Microsoft Entra 登入記錄
+- id: b
+  text: 套用相關分類篩選條件的 Purview Data Explorer
+- id: c
+  text: Teams 原則設定
+- id: d
+  text: 僅查看 Compliance Manager 分數
+explanation:
+  correct: Data Explorer 可向獲授權的檢閱人員顯示具備分類比對的項目及其位置。
+  wrong:
+    a: Sign-in logs 會記錄存取嘗試，不會找出符合敏感資訊類型的檔案。
+    c: Teams 原則設定會管理 Teams 行為，不會依敏感資訊類型篩選 SharePoint 檔案。
+    d: Compliance Manager 會追蹤改善措施和證據，不會在 SharePoint 位置找出符合條件的檔案。

@@ -1,0 +1,16 @@
+id: ab900-q-0023
+exam: ab-900
+lang: ar
+scenario: "تريد الإدارة المالية معرفة ما إذا كان المستخدمون المرخصون يستخدمون Copilot فعليا وأي التطبيقات تظهر نشاطا."
+question: "بأي مصدر ينبغي للمسؤول أن يبدأ؟"
+options:
+  - { id: a, text: "سجلات تدقيق Microsoft Entra فقط" }
+  - { id: b, text: "تقرير حوكمة الوصول إلى البيانات في SharePoint" }
+  - { id: c, text: "تقرير استخدام Copilot في Microsoft 365 admin center" }
+  - { id: d, text: "تحليلات مجموعة المراجعة في eDiscovery" }
+explanation:
+  correct: "يوفر تقرير استخدام Copilot في مركز الإدارة مقاييس التبني واستخدام التطبيقات للمستخدمين الممكنين."
+  wrong:
+    a: "قد تساعد سجلات تدقيق Entra في تحقيقات الهوية، لكنها ليست عرض استخدام Copilot بحسب التطبيق."
+    b: "تفحص تقارير Data access governance وصول SharePoint ومشاركته، ولا تقيس تبني Copilot."
+    d: "يدعم تحليلات eDiscovery مراجعة محتوى القضية، ولا يعد مصدرا لاستخدام Copilot."

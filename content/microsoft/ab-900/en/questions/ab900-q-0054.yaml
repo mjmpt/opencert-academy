@@ -1,0 +1,42 @@
+id: ab900-q-0054
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A consumption-based Copilot Studio agent has rising message use. The finance team needs session and capacity information.
+question: Which reporting area is most appropriate?
+options:
+- id: a
+  text: SharePoint site usage report only
+- id: b
+  text: Power Platform admin center analytics for the supported agent
+- id: c
+  text: Microsoft Entra Identity Secure Score
+- id: d
+  text: Exchange mailbox audit log only
+answer:
+- b
+explanation:
+  correct: Power Platform analytics includes consumption and capacity reporting for supported agents.
+  wrong:
+    a: "SharePoint site usage reports describe site activity, not session or capacity data for a consumption-based Copilot Studio agent."
+    c: "Identity Secure Score reports identity security posture. It does not show agent messages, sessions, or capacity."
+    d: "An Exchange mailbox audit log records mail activity. It is not the agent consumption report."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Perform basic administrative tasks for agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: ab900-q-0055
+exam: ab-900
+lang: de
+scenario: "Ein SharePoint-Administrator soll Websites mit aktuell weit gefasstem Zugriff im Mandanten finden. Noch ist nicht bekannt, welcher Benutzer oder welche Gruppe die Freigabe verursacht hat."
+question: "Mit welchem Bericht sollte der Administrator beginnen?"
+options:
+  - { id: a, text: "Mit dem Aktivitätsbericht zu Freigabelinks, weil er alle aktuellen Berechtigungen auf sämtlichen Websites auflistet" }
+  - { id: b, text: "Mit dem Snapshotbericht zu Websiteberechtigungen im gesamten Unternehmen" }
+  - { id: c, text: "Mit dem Bericht zu Websiteberechtigungen für Benutzer oder Gruppen, ohne Benutzer oder Gruppe anzugeben" }
+  - { id: d, text: "Mit dem Aktivitätsbericht zu Freigaben an Everyone except external users, weil er ein vollständiges Berechtigungsinventar ist" }
+explanation:
+  correct: "Der unternehmensweite Websiteberechtigungsbericht ist eine Momentaufnahme der aktuellen Berechtigungsstrukturen in SharePoint und OneDrive. Er hilft, Websites mit weit gefasstem Zugriff zu finden, bevor die betroffene Identität oder der Link bekannt ist."
+  wrong:
+    a: "Der Bericht zu Freigabelinks erfasst kürzlich erstellte Links. Er zeigt Aktivitäten und keine vollständige Liste aller aktuellen Berechtigungen."
+    c: "Für den Bericht zu einem Benutzer oder einer Gruppe muss eine Identität angegeben werden. Er zeigt deren Zugriff, aber kein mandantenweites Ausgangsinventar."
+    d: "Der Bericht zu Everyone except external users erfasst aktuelle Freigaben an interne Benutzer. Er umfasst nicht alle Berechtigungspfade und ersetzt keinen Snapshotbericht."

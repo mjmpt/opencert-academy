@@ -1,0 +1,16 @@
+id: ab900-q-0014
+exam: ab-900
+lang: fr
+scenario: "Un utilisateur demande à Copilot de résumer un document restreint qu'il ne peut pas ouvrir dans SharePoint."
+question: "Quelle affirmation décrit le mieux la frontière de données attendue ?"
+options:
+  - { id: a, text: "Copilot accorde un accès temporaire parce que l'utilisateur a posé une question pertinente" }
+  - { id: b, text: "Les réponses de Copilot utilisent le contenu organisationnel que l'utilisateur est autorisé à consulter" }
+  - { id: c, text: "Microsoft Graph rend tous les fichiers du locataire lisibles par chaque utilisateur sous licence" }
+  - { id: d, text: "Une licence Copilot mensuelle remplace les autorisations SharePoint" }
+explanation:
+  correct: "Copilot appuie ses réponses sur le contenu accessible à l'utilisateur connecté via Microsoft Graph et les autorisations existantes."
+  wrong:
+    a: "Une question pertinente n'accorde pas d'accès SharePoint temporaire. La réponse reste limitée aux autorisations dont dispose déjà l'utilisateur."
+    c: "Microsoft Graph donne accès aux données connectées selon l'autorisation existante. Il ne rend pas tous les fichiers du tenant lisibles par chaque utilisateur disposant d'une licence."
+    d: "Une licence Copilot active les fonctionnalités de produit admissibles. Elle ne remplace pas les autorisations du site ou de l'élément."

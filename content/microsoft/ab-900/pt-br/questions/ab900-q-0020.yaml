@@ -1,0 +1,16 @@
+id: ab900-q-0020
+exam: ab-900
+lang: pt-br
+scenario: "Um analista financeiro quer comparar valores trimestrais em planilhas fornecidas e identificar valores discrepantes."
+question: "Qual recurso atende melhor à tarefa?"
+options:
+  - { id: a, text: "Researcher, porque a tarefa exige uma pesquisa de caso jurídico" }
+  - { id: b, text: "Um agente personalizado com acesso em toda a organização a todos os arquivos" }
+  - { id: c, text: "Relatório de uso do Copilot, porque ele calcula tendências de pastas de trabalho" }
+  - { id: d, text: "Analyst, seguido de validação nas planilhas de origem" }
+explanation:
+  correct: "O Analyst é indicado para interpretação de dados, incluindo estatísticas, tendências e valores discrepantes em dados fornecidos."
+  wrong:
+    a: "Researcher atende à pesquisa baseada em fontes, não principalmente a cálculos e análise de valores atípicos em planilhas fornecidas."
+    b: "Um agente personalizado com acesso a toda a organização acrescentaria permissões desnecessárias e não é exigido para esta tarefa delimitada."
+    c: "Um relatório de uso mede a atividade do Copilot. Não calcula tendências na pasta de trabalho da analista."

@@ -1,0 +1,16 @@
+id: ab900-q-0021
+exam: ab-900
+lang: es
+scenario: "Un equipo de soporte responde repetidamente preguntas a partir de una biblioteca interna mantenida de políticas usando el mismo flujo de trabajo."
+question: "¿Cuándo es una opción razonable un agente personalizado?"
+options:
+  - { id: a, text: "Cuando el equipo puede definir un propietario, conocimiento aprobado, alcance de usuarios y ruta de escalamiento" }
+  - { id: b, text: "Siempre que los usuarios quieran un resumen único de correo electrónico" }
+  - { id: c, text: "Cuando el equipo desea omitir permisos de archivo existentes" }
+  - { id: d, text: "Cuando nadie puede mantener el contenido fuente" }
+explanation:
+  correct: "Un agente personalizado puede ofrecer instrucciones y conocimiento repetibles para tareas específicas cuando la organización define propiedad y límites de acceso."
+  wrong:
+    b: "Un resumen por correo electrónico hecho una sola vez no requiere el flujo de trabajo repetible y gobernado descrito para una biblioteca de directivas."
+    c: "El agente debe respetar los permisos de sus fuentes. Omitirlos expondría el material a usuarios no autorizados."
+    d: "Sin un propietario y mantenimiento de las fuentes, las respuestas pueden quedar obsoletas y nadie será responsable de corregirlas."

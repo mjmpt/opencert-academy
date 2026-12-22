@@ -1,0 +1,42 @@
+id: ab900-q-0031
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A user has authenticated successfully but cannot edit a file because the library grants read access only.
+question: Which security concept explains the restriction?
+options:
+- id: a
+  text: Authentication proves the user is a site owner
+- id: b
+  text: Threat intelligence removed the license
+- id: c
+  text: Authorization determines whether the user may edit the file
+- id: d
+  text: Zero Trust requires the user to use Exchange
+answer:
+- c
+explanation:
+  correct: Authentication established identity. Authorization determines whether that identity can perform the requested edit.
+  wrong:
+    a: "Authentication establishes which identity signed in. It does not prove that the identity is a site owner or may edit this file."
+    b: "Threat intelligence does not determine the file's edit authorization, and the scenario gives no indication that a license was removed."
+    d: "Zero Trust does not require a user to use Exchange. The library's read-only permission is an authorization decision."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand the Microsoft 365 security principles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

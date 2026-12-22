@@ -1,0 +1,16 @@
+id: ab900-q-0033
+exam: ab-900
+lang: id
+scenario: "Seorang analis keamanan melihat peringatan identitas, endpoint, dan email yang saling terkait. Produk keamanan Microsoft yang terhubung telah berlisensi dan dikonfigurasi."
+question: "Layanan manakah yang dapat mengorelasikan sinyal-sinyal tersebut ke dalam tampilan insiden?"
+options:
+  - { id: a, text: "Microsoft Defender XDR" }
+  - { id: b, text: "Kalender grup Microsoft 365" }
+  - { id: c, text: "Riwayat versi SharePoint" }
+  - { id: d, text: "Label retensi Microsoft Purview" }
+explanation:
+  correct: "Defender XDR mengorelasikan sinyal dari produk keamanan terhubung untuk mendukung investigasi dan respons."
+  wrong:
+    b: "Kalender grup membantu penjadwalan. Kalender itu tidak mengorelasikan sinyal keamanan identitas, endpoint, dan email."
+    c: "Riwayat versi SharePoint mencatat perubahan dokumen. Riwayat itu bukan tampilan insiden lintas produk."
+    d: "Retention label mengatur siklus hidup informasi. Label itu tidak mengorelasikan peringatan keamanan."

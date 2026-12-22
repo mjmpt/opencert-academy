@@ -1,0 +1,20 @@
+id: ab900-q-0040
+exam: ab-900
+lang: ko
+scenario: 사용자가 SharePoint 파일을 열 수 있고 Copilot이 관련 업무 질문에 답할 때 이를 사용할 수 있습니다. 소유자는 이 파일이 더 작은 팀으로 제한되어야 한다고 예상했습니다.
+question: 가장 가능성이 높은 관리 문제는 무엇입니까?
+options:
+- id: a
+  text: Copilot이 사용자에게 영구 사이트 소유자 역할을 생성함
+- id: b
+  text: Microsoft Graph가 모든 사이트 권한을 비활성화함
+- id: c
+  text: 사용자에게 더 긴 보존 기간이 필요함
+- id: d
+  text: 기존 SharePoint 권한 또는 공유가 의도보다 넓음
+explanation:
+  correct: Copilot은 로그인한 사용자가 액세스할 수 있는 조직 콘텐츠를 사용할 수 있으므로 기존 액세스 경로를 검토해야 합니다.
+  wrong:
+    a: Copilot은 영구 사이트 소유자 역할을 부여하지 않습니다. 기존 접근 경로가 허용하므로 사용자가 파일을 열 수 있습니다.
+    b: Microsoft Graph는 권한에 따라 콘텐츠를 제공합니다. 테넌트 전체의 SharePoint 권한을 끄지 않습니다.
+    c: 보존은 유지와 처분에 영향을 줍니다. 사용자가 파일을 열 수 있는 이유를 설명하지 않습니다.

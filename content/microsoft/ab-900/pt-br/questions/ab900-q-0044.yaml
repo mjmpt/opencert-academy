@@ -1,0 +1,16 @@
+id: ab900-q-0044
+exam: ab-900
+lang: pt-br
+scenario: "Uma política de Communication Compliance sinaliza uma mensagem. O revisor atribuído precisa determinar se ela viola a política configurada."
+question: "O que deve acontecer em seguida?"
+options:
+  - { id: a, text: "Presumir que o autor agiu com intenção prejudicial" }
+  - { id: b, text: "Excluir a caixa de correio do usuário antes de examinar a correspondência" }
+  - { id: c, text: "Usar o Identity Secure Score para decidir se a mensagem está em conformidade" }
+  - { id: d, text: "Analisar a correspondência da política e o contexto da mensagem usando o acesso de revisor atribuído" }
+explanation:
+  correct: "O revisor deve inspecionar as condições da política e o contexto relevante de acordo com a função atribuída."
+  wrong:
+    a: "Uma correspondência de política não estabelece intenção. A pessoa revisora deve examinar a mensagem e o contexto antes de decidir."
+    b: "Excluir uma caixa de correio antes de revisar a correspondência é desproporcional e pode destruir evidências relevantes."
+    c: "Identity Secure Score mede a postura de identidade. Não determina se uma mensagem violou uma política de Communication Compliance."

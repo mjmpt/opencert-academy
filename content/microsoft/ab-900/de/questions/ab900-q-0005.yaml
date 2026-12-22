@@ -1,0 +1,16 @@
+id: ab900-q-0005
+exam: ab-900
+lang: de
+scenario: "Der Service Desk bestätigt, dass sich ein Mitarbeitender erfolgreich angemeldet hat. Dennoch kann er eine Budget-Arbeitsmappe nicht bearbeiten, weil er nur Leserechte für deren Bibliothek besitzt."
+question: "Welche Aussage erklärt dieses Ergebnis?"
+options:
+  - { id: a, text: "Die Authentifizierung war erfolgreich, aber die Autorisierung erlaubt die Bearbeitung nicht" }
+  - { id: b, text: "Die Autorisierung war erfolgreich, aber die Authentifizierung hat den Mitarbeitenden nicht identifiziert" }
+  - { id: c, text: "Threat Intelligence hat die Microsoft 365-Lizenz des Mitarbeitenden entfernt" }
+  - { id: d, text: "Defender XDR hat die Berechtigungseinstellungen der Bibliothek ersetzt" }
+explanation:
+  correct: "Die Authentifizierung bestätigt die Identität. Die Autorisierung legt fest, ob diese Identität die angeforderte Aktion an der Ressource ausführen darf."
+  wrong:
+    b: "Die erfolgreiche Anmeldung zeigt, dass die Authentifizierung abgeschlossen wurde; das Leserecht erklärt die verweigerte Bearbeitung."
+    c: "Das Szenario beschreibt eine eingeschränkte Ressourcenberechtigung, keine Lizenzänderung oder Threat-Intelligence-Maßnahme."
+    d: "Defender XDR ersetzt keine SharePoint-Bibliotheksberechtigungen."

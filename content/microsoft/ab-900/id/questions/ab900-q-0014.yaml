@@ -1,0 +1,16 @@
+id: ab900-q-0014
+exam: ab-900
+lang: id
+scenario: "Seorang pengguna meminta Copilot merangkum dokumen terbatas yang tidak dapat dibuka pengguna tersebut di SharePoint."
+question: "Pernyataan manakah yang paling tepat menggambarkan batas data yang diharapkan?"
+options:
+  - { id: a, text: "Copilot memberikan akses sementara karena pengguna mengajukan pertanyaan yang relevan" }
+  - { id: b, text: "Respons Copilot menggunakan konten organisasi yang diizinkan untuk diakses pengguna" }
+  - { id: c, text: "Microsoft Graph membuat semua file tenant dapat dibaca oleh setiap pengguna berlisensi" }
+  - { id: d, text: "Lisensi Copilot bulanan menggantikan izin SharePoint" }
+explanation:
+  correct: "Copilot mendasarkan responsnya pada konten yang tersedia bagi pengguna yang masuk melalui Microsoft Graph dan izin yang sudah ada."
+  wrong:
+    a: "Pertanyaan yang relevan tidak memberikan akses SharePoint sementara. Respons tetap dibatasi oleh izin yang sudah dimiliki pengguna."
+    c: "Microsoft Graph menyediakan data terhubung sesuai otorisasi yang berlaku. Microsoft Graph tidak membuat semua file tenant dapat dibaca oleh setiap pengguna berlisensi."
+    d: "Lisensi Copilot mengaktifkan kemampuan produk yang memenuhi syarat. Lisensi itu tidak menggantikan izin situs atau item."

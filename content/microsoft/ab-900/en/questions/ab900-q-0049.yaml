@@ -1,0 +1,43 @@
+id: ab900-q-0049
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A user has a Copilot license but the feature is not available in a specific app.
+question: What should the administrator check?
+options:
+- id: a
+  text: License eligibility, assigned service plans, app state, and tenant feature settings
+- id: b
+  text: Whether the user owns a distribution group
+- id: c
+  text: Whether Purview retention deletes the app
+- id: d
+  text: Whether the employee has a SharePoint site owner role
+answer:
+- a
+explanation:
+  correct: Feature availability depends on license, configuration, app and rollout conditions. These should be checked before
+    changing access.
+  wrong:
+    b: "Distribution group ownership does not establish the user's Copilot service entitlement or app availability."
+    c: "Retention governs content lifecycle. It does not enable or remove a Copilot feature in an app."
+    d: "SharePoint site owner rights are unrelated to the required license, service plan, app state, or tenant setting."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Perform basic administrative tasks for Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

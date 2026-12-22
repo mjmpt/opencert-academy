@@ -1,0 +1,20 @@
+id: ab900-q-0043
+exam: ab-900
+lang: zh-hans
+scenario: Compliance Manager 中的某项操作建议改进一项控制措施，并允许所有者记录证据和状态。
+question: 正确的解读是什么？
+options:
+- id: a
+  text: 它证明组织已满足所有适用法规要求
+- id: b
+  text: 它是一条登录失败警报
+- id: c
+  text: 它有助于跟踪改进工作，但并不构成法定合规认证
+- id: d
+  text: 它授予用户访问受保护文件的权限
+explanation:
+  correct: Compliance Manager 负责组织建议、所有权和证据，组织仍需自行验证要求及控制有效性。
+  wrong:
+    a: 已跟踪的改进措施并不证明所有法律或监管义务都已满足。
+    b: 该措施记录控制改进工作，不是身份登录失败警报。
+    d: Compliance Manager 措施不会赋予用户访问受保护文件的权限。

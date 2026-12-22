@@ -1,0 +1,16 @@
+id: ab900-q-0056
+exam: ab-900
+lang: de
+scenario: "Eine Prüferin möchte wissen, auf welche SharePoint- und OneDrive-Websites ein bestimmter Mitarbeiter zugreifen kann, auch indirekt über Gruppenmitgliedschaften. Außerdem benötigt sie Angaben zum Umfang des Zugriffs."
+question: "Welcher Bericht zur Datenzugriffsgovernance beantwortet die Anfrage am besten?"
+options:
+  - { id: a, text: "Den Bericht zu Websiteberechtigungen für Benutzer oder Gruppen für den angegebenen Benutzer ausführen" }
+  - { id: b, text: "Den Bericht zu Websiteberechtigungen im gesamten Unternehmen ausführen und den Zugriff aus der Gesamtzahl der Benutzer ableiten" }
+  - { id: c, text: "Den Aktivitätsbericht zu Freigabelinks ausführen und jeden kürzlich erstellten Link als Websiteberechtigung behandeln" }
+  - { id: d, text: "Den Aktivitätsbericht zu Freigaben an Everyone except external users für den angegebenen Benutzer ausführen" }
+explanation:
+  correct: "Der Berechtigungsbericht für Benutzer oder Gruppen kann die Websites auflisten, auf die ein angegebener Benutzer zugreifen kann, und den Umfang des Zugriffs zeigen. Ein Benutzerbericht enthält direkte und indirekte Zugriffszahlen für Elemente."
+  wrong:
+    b: "Der unternehmensweite Bericht hilft, Websites mit breitem Zugriff zu finden. Eine Gesamtzahl zeigt aber nicht, wo ein bestimmter Mitarbeiter Zugriff hat."
+    c: "Der Bericht zu Freigabelinks zeigt kürzliche Linkaktivitäten. Ein Linkereignis beschreibt nicht alle direkten oder gruppenbasierten Berechtigungen des Benutzers."
+    d: "Der Bericht zu Everyone except external users findet Websites, die breit mit internen Benutzern geteilt wurden. Er erfasst nicht den vollständigen Zugriff einer einzelnen Person."

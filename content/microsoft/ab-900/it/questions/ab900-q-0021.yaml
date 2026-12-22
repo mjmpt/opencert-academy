@@ -1,0 +1,16 @@
+id: ab900-q-0021
+exam: ab-900
+lang: it
+scenario: "Un team di supporto risponde ripetutamente a domande basate su una raccolta di policy interne aggiornata usando lo stesso flusso di lavoro."
+question: "Quando un agente personalizzato è una scelta ragionevole?"
+options:
+  - { id: a, text: "Quando il team può definire un proprietario, conoscenze approvate, ambito utenti e percorso di escalation" }
+  - { id: b, text: "Ogni volta che gli utenti desiderano un riepilogo email occasionale" }
+  - { id: c, text: "Quando il team vuole aggirare le autorizzazioni esistenti sui file" }
+  - { id: d, text: "Quando nessuno può mantenere aggiornato il contenuto di origine" }
+explanation:
+  correct: "Un agente personalizzato può fornire istruzioni e conoscenze ripetibili e specifiche per un'attività quando l'organizzazione definisce proprietà e confini di accesso."
+  wrong:
+    b: "Un riepilogo via email una tantum non richiede il flusso di lavoro ripetibile e governato descritto per una raccolta di criteri."
+    c: "L'agente deve rispettare le autorizzazioni delle fonti. Ignorarle esporrebbe i contenuti a utenti non autorizzati."
+    d: "Senza un proprietario e la manutenzione delle fonti, le risposte possono diventare obsolete e nessuno è responsabile della correzione."

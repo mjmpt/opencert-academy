@@ -1,0 +1,16 @@
+id: ab900-q-0011
+exam: ab-900
+lang: it
+scenario: "Un team di conformità desidera individuare i file che sembrano contenere identificativi di conto prima di definire una policy di protezione."
+question: "Quale funzionalità dovrebbe usare per prima?"
+options:
+  - { id: a, text: "Un'etichetta di conservazione Purview che elimina immediatamente i file" }
+  - { id: b, text: "Una policy Communication Compliance per la condotta dei messaggi" }
+  - { id: c, text: "Un classificatore Purview come un tipo di informazioni sensibili" }
+  - { id: d, text: "Un filtro sui log di accesso Microsoft Entra per l'accesso ai file" }
+explanation:
+  correct: "I metodi di classificazione individuano i contenuti che corrispondono a schemi di informazioni sensibili e possono guidare la successiva progettazione delle policy."
+  wrong:
+    a: "Un'etichetta di conservazione applica un'azione di mantenimento o eliminazione. Non è il primo strumento per identificare file che sembrano contenere identificativi di account."
+    b: "Communication Compliance esamina i messaggi per rilevare violazioni dei criteri. Non classifica i file in base al tipo di informazione sensibile."
+    d: "I log di accesso Microsoft Entra registrano eventi di identità. Non esaminano il contenuto dei file alla ricerca di identificativi di account."

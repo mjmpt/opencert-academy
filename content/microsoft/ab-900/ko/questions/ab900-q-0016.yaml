@@ -1,0 +1,20 @@
+id: ab900-q-0016
+exam: ab-900
+lang: ko
+scenario: 규정 준수 관리자가 선택한 데이터 보호 평가와의 정렬 상태를 개선할 계획된 작업과 각 작업의 소유자를 묻습니다.
+question: 가장 잘 맞는 도구는 무엇입니까?
+options:
+- id: a
+  text: Microsoft Purview Data Explorer
+- id: b
+  text: Microsoft Entra 로그인 로그
+- id: c
+  text: SharePoint 버전 기록
+- id: d
+  text: Microsoft Purview Compliance Manager 개선 작업
+explanation:
+  correct: Compliance Manager는 증거와 함께 할당하고 추적할 수 있는 권장 개선 작업을 제공합니다.
+  wrong:
+    a: Data Explorer는 민감한 콘텐츠를 찾는 데 도움이 됩니다. 계획된 제어 개선과 책임 소유자를 관리하지 않습니다.
+    b: Sign-in log는 ID 이벤트 조사에 도움이 됩니다. Compliance Manager의 개선 조치를 추적하지 않습니다.
+    c: SharePoint version history는 문서 수정 내역을 기록합니다. 규정 준수 개선 작업을 지정하거나 추적하지 않습니다.

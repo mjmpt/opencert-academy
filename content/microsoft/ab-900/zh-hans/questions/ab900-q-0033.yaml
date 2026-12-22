@@ -1,0 +1,20 @@
+id: ab900-q-0033
+exam: ab-900
+lang: zh-hans
+scenario: 安全分析人员看到了相关的身份、终端和电子邮件警报。已连接的 Microsoft 安全产品均已获许可并完成配置。
+question: 哪项服务可以将这些信号关联到统一的事件视图中？
+options:
+- id: a
+  text: Microsoft Defender XDR
+- id: b
+  text: Microsoft 365 group 日历
+- id: c
+  text: SharePoint 版本历史记录
+- id: d
+  text: Microsoft Purview 保留标签
+explanation:
+  correct: Defender XDR 关联来自已连接安全产品的信号，以支持调查与响应。
+  wrong:
+    b: 组日历用于安排日程，不会关联身份、终结点和电子邮件安全信号。
+    c: Version history 记录 SharePoint 文档更改，不是跨产品的事件视图。
+    d: 保留标签控制信息生命周期，不会关联安全警报。

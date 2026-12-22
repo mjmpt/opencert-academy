@@ -1,0 +1,16 @@
+id: ab900-q-0048
+exam: ab-900
+lang: it
+scenario: "Un team dispone di un flusso di lavoro ripetuto che risponde a domande da un insieme controllato di istruzioni interne aggiornate."
+question: "Che cosa deve essere vero prima di scegliere un agente personalizzato?"
+options:
+  - { id: a, text: "L'agente può ignorare le autorizzazioni esistenti" }
+  - { id: b, text: "Nessuno deve testare l'agente dopo la creazione" }
+  - { id: c, text: "Il team deve pubblicare ogni file di origine a tutto il tenant" }
+  - { id: d, text: "La fonte ha un proprietario, un pubblico, un modello di accesso e un processo di revisione" }
+explanation:
+  correct: "Un agente personalizzato gestito richiede conoscenze approvate, un proprietario, utenti previsti e un modo per esaminare le modifiche."
+  wrong:
+    a: "Un agente personalizzato deve rispettare le autorizzazioni delle fonti di conoscenza. Ignorarle potrebbe esporre istruzioni a utenti non autorizzati."
+    b: "Testare con utenti rappresentativi aiuta a individuare problemi di autorizzazione e di risposta prima dell'uso su vasta scala."
+    c: "Pubblicare tutte le fonti nell'intero tenant amplia l'accesso senza necessità. Allineare il pubblico e le autorizzazioni delle fonti al flusso di lavoro approvato."

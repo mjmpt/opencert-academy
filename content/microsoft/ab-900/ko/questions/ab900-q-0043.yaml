@@ -1,0 +1,20 @@
+id: ab900-q-0043
+exam: ab-900
+lang: ko
+scenario: Compliance Manager 작업이 제어 개선을 권장하고 소유자가 증거와 상태를 기록할 수 있도록 허용합니다.
+question: 올바른 해석은 무엇입니까?
+options:
+- id: a
+  text: 조직이 적용 가능한 모든 규정을 충족함을 증명함
+- id: b
+  text: 로그인 실패 경고임
+- id: c
+  text: 개선 작업 추적에는 도움이 되지만 법적 규정 준수를 인증하지는 않음
+- id: d
+  text: 보호된 파일에 대한 액세스 권한을 사용자에게 부여함
+explanation:
+  correct: Compliance Manager는 권장 사항, 소유권 및 증거를 정리합니다. 요구 사항과 제어 효과 검증은 여전히 조직의 책임입니다.
+  wrong:
+    a: 추적되는 개선 조치는 모든 법률 또는 규제 의무를 충족했다는 인증이 아닙니다.
+    b: 개선 조치는 제어 개선 작업을 기록합니다. ID 로그인 실패 경고가 아닙니다.
+    d: Compliance Manager 조치는 보호된 파일에 사용 권한을 주지 않습니다.

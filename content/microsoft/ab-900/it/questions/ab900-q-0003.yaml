@@ -1,0 +1,16 @@
+id: ab900-q-0003
+exam: ab-900
+lang: it
+scenario: "Un ticket di supporto segnala che un utente non riesce a usare una funzionalità di riunione in Teams. L'utente è già membro del team corretto."
+question: "Qual è il controllo più pertinente da eseguire successivamente?"
+options:
+  - { id: a, text: "Modificare le autorizzazioni della cartella SharePoint dell'utente" }
+  - { id: b, text: "Creare un gruppo di distribuzione in Exchange Online" }
+  - { id: c, text: "Esaminare la policy di Teams applicata all'utente" }
+  - { id: d, text: "Assegnare la proprietà del sito nel SharePoint admin center" }
+explanation:
+  correct: "Una policy di Teams può controllare la disponibilità delle funzionalità di Teams per un utente o un gruppo."
+  wrong:
+    a: "Le autorizzazioni sulle cartelle regolano i contenuti SharePoint e non controllano una funzionalità di riunione di Teams."
+    b: "Un gruppo di distribuzione recapita email e non abilita le funzionalità di riunione di Teams."
+    d: "La proprietà di un sito SharePoint non modifica la policy delle funzionalità di Teams."

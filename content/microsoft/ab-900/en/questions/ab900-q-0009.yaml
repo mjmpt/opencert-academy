@@ -1,0 +1,43 @@
+id: ab900-q-0009
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An auditor asks who added an employee to an administrator group last week. The employee's sign-in history does not
+  show the membership change.
+question: Which record should the administrator review?
+options:
+- id: a
+  text: Microsoft Entra audit logs filtered for group changes
+- id: b
+  text: Microsoft Entra sign-in logs filtered for successful logins
+- id: c
+  text: Copilot usage report filtered for active users
+- id: d
+  text: SharePoint activity filtered for document views
+answer:
+- a
+explanation:
+  correct: Audit logs record directory changes such as group membership updates and can identify the actor and target.
+  wrong:
+    b: Sign-in logs record authentication attempts, not who changed group membership.
+    c: Copilot usage reports show service usage and adoption, not directory changes.
+    d: SharePoint activity about documents does not record Entra group changes.
+sources:
+- url: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-audit-logs
+  title: Learn about the audit logs in Microsoft Entra ID (Microsoft Learn)
+  checked: 2026-12-19
+  expect:
+  - Changes to applications, groups, users, and licenses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

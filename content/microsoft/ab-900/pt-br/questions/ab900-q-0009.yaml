@@ -1,0 +1,16 @@
+id: ab900-q-0009
+exam: ab-900
+lang: pt-br
+scenario: "Um auditor pergunta quem adicionou um funcionário a um grupo de administradores na semana passada. O histórico de entrada do funcionário não mostra a alteração de associação."
+question: "Qual registro o administrador deve revisar?"
+options:
+  - { id: a, text: "Logs de auditoria do Microsoft Entra filtrados por alterações de grupo" }
+  - { id: b, text: "Logs de entrada do Microsoft Entra filtrados por entradas bem-sucedidas" }
+  - { id: c, text: "Relatório de uso do Copilot filtrado por usuários ativos" }
+  - { id: d, text: "Atividade do SharePoint filtrada por visualizações de documentos" }
+explanation:
+  correct: "Os logs de auditoria registram alterações no diretório, como atualizações de associação a grupos, e podem identificar quem executou a ação e o destino."
+  wrong:
+    b: "Os logs de entrada registram tentativas de autenticação, não quem alterou a associação a um grupo."
+    c: "Os relatórios de uso do Copilot mostram uso e adoção do serviço, não alterações no diretório."
+    d: "A atividade do SharePoint sobre documentos não registra alterações em grupos do Entra."

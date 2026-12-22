@@ -1,0 +1,16 @@
+id: ab900-q-0040
+exam: ab-900
+lang: it
+scenario: "Un utente riesce ad aprire un file SharePoint e Copilot può usarlo per rispondere a una domanda lavorativa pertinente. Il proprietario si aspettava che il file fosse limitato a un team più ristretto."
+question: "Qual è il probabile problema amministrativo?"
+options:
+  - { id: a, text: "Copilot ha creato un ruolo permanente di proprietario del sito per l'utente" }
+  - { id: b, text: "Microsoft Graph disabilita tutte le autorizzazioni del sito" }
+  - { id: c, text: "L'utente ha bisogno di un periodo di conservazione più lungo" }
+  - { id: d, text: "Le autorizzazioni o le condivisioni SharePoint esistenti sono più ampie del previsto" }
+explanation:
+  correct: "Copilot può usare i contenuti organizzativi disponibili per l'utente connesso, quindi è necessario esaminare il percorso di accesso esistente."
+  wrong:
+    a: "Copilot non concede un ruolo permanente di proprietario del sito. L'utente può trovare il file perché il percorso di accesso esistente lo consente."
+    b: "Microsoft Graph espone i contenuti in base all'autorizzazione. Non disabilita le autorizzazioni SharePoint nel tenant."
+    c: "La conservazione riguarda il mantenimento e l'eliminazione. Non spiega perché l'utente può aprire il file."

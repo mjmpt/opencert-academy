@@ -1,0 +1,16 @@
+id: ab900-q-0044
+exam: ab-900
+lang: de
+scenario: "Eine Communication Compliance-Richtlinie markiert eine Nachricht. Die zugewiesene Prüfperson soll feststellen, ob sie gegen die konfigurierte Richtlinie verstößt."
+question: "Was sollte als Nächstes geschehen?"
+options:
+  - { id: a, text: "Unterstellen, der Verfasser habe in schädlicher Absicht gehandelt" }
+  - { id: b, text: "Das Postfach des Benutzers löschen, bevor der Treffer untersucht wird" }
+  - { id: c, text: "Anhand von Identity Secure Score entscheiden, ob die Nachricht konform ist" }
+  - { id: d, text: "Richtlinientreffer und Nachrichtenkontext mit zugewiesenem Prüferzugriff bewerten" }
+explanation:
+  correct: "Die Prüfperson sollte Richtlinienbedingungen und Kontext im Rahmen ihrer zugewiesenen Rolle sorgfältig prüfen."
+  wrong:
+    a: "Ein Richtlinientreffer belegt keine Absicht. Der Prüfer muss Nachricht und Kontext untersuchen, bevor er entscheidet."
+    b: "Das Postfach vor der Prüfung des Treffers zu löschen ist unverhältnismäßig und kann Belege vernichten."
+    c: "Identity Secure Score misst die Identitätssicherheit. Es kann nicht feststellen, ob eine Nachricht gegen eine Communication-Compliance-Richtlinie verstieß."

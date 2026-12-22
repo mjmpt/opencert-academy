@@ -1,0 +1,16 @@
+id: ab900-q-0009
+exam: ab-900
+lang: de
+scenario: "Ein Prüfer fragt, wer einen Mitarbeitenden letzte Woche zu einer Administratorgruppe hinzugefügt hat. Der Anmeldeverlauf des Mitarbeitenden zeigt die Mitgliedschaftsänderung nicht."
+question: "Welchen Datensatz sollte der Administrator prüfen?"
+options:
+  - { id: a, text: "Microsoft Entra-Audit-Protokolle, gefiltert nach Gruppenänderungen" }
+  - { id: b, text: "Microsoft Entra-Anmeldeprotokolle, gefiltert nach erfolgreichen Anmeldungen" }
+  - { id: c, text: "Den Copilot-Nutzungsbericht, gefiltert nach aktiven Benutzern" }
+  - { id: d, text: "SharePoint-Aktivitäten, gefiltert nach Dokumentaufrufen" }
+explanation:
+  correct: "Audit-Protokolle zeichnen Verzeichnisänderungen wie Aktualisierungen von Gruppenmitgliedschaften auf und nennen Akteur sowie Ziel."
+  wrong:
+    b: "Anmeldeprotokolle erfassen Authentifizierungsversuche und zeigen nicht, wer eine Gruppenmitgliedschaft geändert hat."
+    c: "Copilot-Nutzungsberichte zeigen Dienstnutzung und Einführung, keine Verzeichnisänderungen."
+    d: "SharePoint-Aktivitäten zu Dokumenten protokollieren keine Änderungen an Entra-Gruppen."

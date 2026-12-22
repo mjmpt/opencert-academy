@@ -1,0 +1,42 @@
+id: ab900-q-0023
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Finance wants to know whether licensed users are actually using Copilot and which apps show activity.
+question: Which source should the administrator start with?
+options:
+- id: a
+  text: Microsoft Entra audit logs only
+- id: b
+  text: SharePoint data access governance report
+- id: c
+  text: Microsoft 365 admin center Copilot usage report
+- id: d
+  text: eDiscovery review set analytics
+answer:
+- c
+explanation:
+  correct: The admin center Copilot usage report provides adoption and app usage metrics for enabled users.
+  wrong:
+    a: "Entra audit records can help with identity investigations, but they are not the usage view that breaks Copilot activity down by app."
+    b: "Data access governance reports examine SharePoint access and sharing. They do not measure Copilot adoption."
+    d: "eDiscovery analytics supports review of case content. It is not a Copilot usage source."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Perform basic administrative tasks for Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

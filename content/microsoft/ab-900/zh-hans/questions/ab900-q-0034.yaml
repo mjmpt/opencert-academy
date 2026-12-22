@@ -1,0 +1,20 @@
+id: ab900-q-0034
+exam: ab-900
+lang: zh-hans
+scenario: 一名用户报告在触发 MFA 要求后，Microsoft 365 登录被阻止。管理员需要查看该次尝试的策略结果。
+question: 应首先审查哪项记录？
+options:
+- id: a
+  text: SharePoint 文档库视图设置
+- id: b
+  text: Microsoft Entra 登录日志事件
+- id: c
+  text: Exchange 通讯组邮件跟踪
+- id: d
+  text: Identity Secure Score 建议列表
+explanation:
+  correct: 登录日志事件提供该次登录尝试的身份验证和 Conditional Access 详情。
+  wrong:
+    a: 资料库视图设置影响内容的显示方式，不影响被阻止的登录尝试所触发的策略结果。
+    c: Message trace 跟踪 Exchange 邮件投递，不显示 Entra sign-in 和 Conditional Access 结果。
+    d: Identity Secure Score 衡量安全状况。此次尝试的事件和策略结果应查看 sign-in log。

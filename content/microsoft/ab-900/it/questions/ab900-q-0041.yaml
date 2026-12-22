@@ -1,0 +1,16 @@
+id: ab900-q-0041
+exam: ab-900
+lang: it
+scenario: "Un team vuole applicare DLP, etichette di riservatezza e revisione di audit per ridurre i rischi sui dati attorno a Copilot."
+question: "Come dovrebbe trattare questi controlli l'amministratore?"
+options:
+  - { id: a, text: "Come controlli complementari con ambiti distinti che vanno verificati" }
+  - { id: b, text: "Come impostazioni identiche abilitate da qualsiasi licenza Copilot" }
+  - { id: c, text: "Come sostituti della correzione di un accesso SharePoint troppo ampio" }
+  - { id: d, text: "Come controlli che eliminano la necessità di revisione umana" }
+explanation:
+  correct: "I controlli Purview e Defender hanno scopi e ambiti diversi. Anche le autorizzazioni restano importanti."
+  wrong:
+    b: "DLP, etichette di riservatezza e revisione di audit hanno scopi diversi. Una licenza Copilot non li rende uguali né li configura."
+    c: "Questi controlli integrano la pulizia delle autorizzazioni; non rendono appropriata un'autorizzazione SharePoint troppo ampia."
+    d: "I controlli tecnici riducono i rischi, ma una persona deve comunque rivedere risultati Copilot ad alto impatto."

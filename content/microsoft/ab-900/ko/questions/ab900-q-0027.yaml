@@ -1,0 +1,21 @@
+id: ab900-q-0027
+exam: ab-900
+lang: ko
+scenario: 한 관리자는 테넌트 전체 거버넌스 작업이 필요하고, 다른 전문가는 Copilot Studio 에이전트의 소비량 지표가 필요합니다.
+question: 가장 잘 맞는 포털 조합은 무엇입니까?
+options:
+- id: a
+  text: 거버넌스와 메시지 용량 모두 SharePoint admin center
+- id: b
+  text: 승인은 Exchange admin center, 에이전트 소비량은 Microsoft Entra 로그인 로그
+- id: c
+  text: 에이전트 거버넌스는 Microsoft 365 admin center, 소비량 분석은 Power Platform admin center
+- id: d
+  text: 승인과 에이전트 용량 모두 Microsoft Purview Data Explorer
+explanation:
+  correct: Microsoft 365 admin center는 에이전트 거버넌스 보기를 제공하고, Power Platform admin center는 관련 에이전트의 소비량 및 용량 분석을 포함합니다.
+  wrong:
+    a: SharePoint admin center는 SharePoint 관리에 사용됩니다. 시나리오에 나온 테넌트 전체 에이전트 거버넌스와 Copilot Studio 사용량 분석을 함께 제공하지
+      않습니다.
+    b: Exchange는 메일을 관리하고 Entra sign-in log는 에이전트 사용량과 용량 분석을 제공하지 않습니다.
+    d: Data Explorer는 민감한 콘텐츠를 찾습니다. 에이전트를 승인하거나 용량 사용량을 보고하지 않습니다.

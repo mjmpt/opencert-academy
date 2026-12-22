@@ -1,0 +1,16 @@
+id: ab900-q-0040
+exam: ab-900
+lang: de
+scenario: "Ein Benutzer kann eine SharePoint-Datei öffnen, und Copilot kann sie zur Beantwortung einer Arbeitsfrage nutzen. Der Besitzer ging davon aus, die Datei sei auf ein kleineres Team begrenzt."
+question: "Was ist das wahrscheinliche Verwaltungsproblem?"
+options:
+  - { id: a, text: "Copilot hat dem Benutzer eine dauerhafte Websitebesitzerrolle zugewiesen" }
+  - { id: b, text: "Microsoft Graph deaktiviert alle Websiteberechtigungen" }
+  - { id: c, text: "Der Benutzer benötigt eine längere Aufbewahrungsfrist" }
+  - { id: d, text: "Bestehende SharePoint-Berechtigungen oder Freigaben sind breiter als beabsichtigt" }
+explanation:
+  correct: "Copilot kann Organisationsinhalte nutzen, die dem angemeldeten Benutzer zugänglich sind. Daher muss der bestehende Zugriffspfad geprüft werden."
+  wrong:
+    a: "Copilot weist keine dauerhafte Websitebesitzerrolle zu. Der Benutzer kann die Datei öffnen, weil der bestehende Zugriffspfad dies erlaubt."
+    b: "Microsoft Graph stellt Inhalte entsprechend der Autorisierung bereit. Es deaktiviert nicht mandantenweit SharePoint-Berechtigungen."
+    c: "Aufbewahrung betrifft Speicherung und Löschung. Sie erklärt nicht, warum der Benutzer die Datei öffnen kann."

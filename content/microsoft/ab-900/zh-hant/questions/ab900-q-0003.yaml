@@ -1,0 +1,16 @@
+id: ab900-q-0003
+exam: ab-900
+lang: zh-hant
+scenario: "一張支援單指出某位使用者無法使用 Teams 的會議功能。該使用者已經是正確團隊的成員。"
+question: "接下來最相關的檢查項目是什麼？"
+options:
+  - { id: a, text: "變更使用者的 SharePoint 資料夾權限" }
+  - { id: b, text: "在 Exchange Online 中建立通訊群組" }
+  - { id: c, text: "檢閱套用於該使用者的 Teams 原則" }
+  - { id: d, text: "在 SharePoint admin center 中指派網站擁有權" }
+explanation:
+  correct: "Teams 原則可以控制使用者或群組是否能使用特定的 Teams 功能。"
+  wrong:
+    a: "資料夾權限治理的是 SharePoint 內容，不會控制 Teams 會議功能。"
+    b: "通訊群組用於傳遞電子郵件，不會啟用 Teams 會議功能。"
+    d: "SharePoint 網站擁有權不會變更 Teams 功能原則。"

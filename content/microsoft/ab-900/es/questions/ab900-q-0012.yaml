@@ -1,0 +1,16 @@
+id: ab900-q-0012
+exam: ab-900
+lang: es
+scenario: "Una política de DLP genera varias alertas después de que el personal comparte informes con auditores externos aprobados. El propietario de la política desea reducir las coincidencias incorrectas sin perder supervisión."
+question: "¿Cuál es el mejor siguiente paso?"
+options:
+  - { id: a, text: "Deshabilitar todas las políticas de DLP en todo el inquilino" }
+  - { id: b, text: "Tratar cada alerta como una brecha confirmada de datos y cerrar los tickets" }
+  - { id: c, text: "Reemplazar la política de DLP por una etiqueta de retención" }
+  - { id: d, text: "Revisar el contenido coincidente y las condiciones de la política con el propietario de datos, y luego ajustar y probar la política" }
+explanation:
+  correct: "Revisar la coincidencia de la regla y el contexto de negocio ayuda al propietario a ajustar el alcance y las condiciones manteniendo la supervisión."
+  wrong:
+    a: "Deshabilitar todas las directivas elimina la protección de ubicaciones no relacionadas y evita investigar por qué coincidió esta regla. Ajústela solo después de revisar las evidencias."
+    b: "Una alerta DLP indica una coincidencia con una regla configurada. Por sí sola no demuestra una infracción ni intención maliciosa."
+    c: "La retención controla la conservación y la eliminación. No sustituye la detección DLP ni corrige una regla que coincide con un uso compartido aprobado."

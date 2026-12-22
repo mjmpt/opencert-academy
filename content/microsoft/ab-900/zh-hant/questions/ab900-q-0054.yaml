@@ -1,0 +1,20 @@
+id: ab900-q-0054
+exam: ab-900
+lang: zh-hant
+scenario: 一個計量式 Copilot Studio 代理的訊息使用量持續上升。財務團隊需要工作階段與容量資訊。
+question: 哪一個報告區域最適當？
+options:
+- id: a
+  text: 僅查看 SharePoint 網站使用報告
+- id: b
+  text: 針對受支援代理的 Power Platform admin center 分析
+- id: c
+  text: Microsoft Entra Identity Secure Score
+- id: d
+  text: 僅查看 Exchange 信箱稽核記錄
+explanation:
+  correct: Power Platform 分析包含受支援代理的耗用量與容量報告。
+  wrong:
+    a: SharePoint 網站使用情況報告描述網站活動，不會提供隨用隨付 Copilot Studio 代理的工作階段或容量資料。
+    c: Identity Secure Score 報告身分識別安全性狀態，不會顯示代理訊息、工作階段或容量。
+    d: Exchange mailbox audit log 會記錄郵件活動，不是代理使用量報告。

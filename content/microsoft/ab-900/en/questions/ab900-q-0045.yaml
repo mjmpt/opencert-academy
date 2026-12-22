@@ -1,0 +1,43 @@
+id: ab900-q-0045
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A SharePoint site governance report shows many external sharing links. The owner says one link is needed for an
+  approved vendor.
+question: What is the best response?
+options:
+- id: a
+  text: Review each relevant sharing path with the owner and remove only access that is not intended
+- id: b
+  text: Disable all external sharing across the tenant without a review
+- id: c
+  text: Treat the report count as proof of data exfiltration
+- id: d
+  text: Use a retention label to prevent the vendor from opening files
+answer:
+- a
+explanation:
+  correct: The report helps locate sharing patterns. The owner should validate intended access before targeted remediation.
+  wrong:
+    b: "A tenant-wide ban could disrupt the approved vendor link and other legitimate work. Review each access path before changing policy."
+    c: "The report count signals access to review. It does not show that anyone copied or exfiltrated data."
+    d: "A retention label governs how long content is kept. It does not determine whether the vendor can open it."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Identify data protection and governance risks for Microsoft 365 and Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

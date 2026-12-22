@@ -1,0 +1,16 @@
+id: ab900-q-0042
+exam: ab-900
+lang: de
+scenario: "Ein Mitarbeitender bittet Copilot, eine Richtlinie zusammenzufassen. Die Zusammenfassung entscheidet darüber, ob ein Kunde eine Auszahlung erhält."
+question: "Welches Vorgehen ist am verantwortungsvollsten?"
+options:
+  - { id: a, text: "Copilot genehmigt die Auszahlung, weil es die Richtlinie gefunden hat" }
+  - { id: b, text: "Eine qualifizierte Prüfperson validiert Quelle und Entscheidung vor der Genehmigung" }
+  - { id: c, text: "Der Administrator deaktiviert alle Audit- und DLP-Einstellungen" }
+  - { id: d, text: "Der Mitarbeitende teilt den Prompt mit einem Team und überspringt die Prüfung" }
+explanation:
+  correct: "Menschliche Verantwortlichkeit verlangt, wichtige Ausgaben anhand maßgeblicher Quellen und geltender Regeln zu überprüfen."
+  wrong:
+    a: "Eine gefundene Richtlinie ermächtigt Copilot nicht, eine Zahlung zu genehmigen. Eine qualifizierte Person muss Quelle und Entscheidung prüfen."
+    c: "Das Deaktivieren von Audit und DLP entfernt Schutzmaßnahmen und macht die Zahlungsentscheidung nicht zuverlässiger."
+    d: "Das Teilen einer Promptanweisung ersetzt weder Quellenprüfung noch Zahlungsfreigabe."

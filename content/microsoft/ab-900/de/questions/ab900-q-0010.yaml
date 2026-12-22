@@ -1,0 +1,16 @@
+id: ab900-q-0010
+exam: ab-900
+lang: de
+scenario: "Ein Aktenverantwortlicher fragt, wie lange ein Vorstandsdokument verfügbar bleiben muss, während der Dokumentbesitzer es zugleich als vertraulich kennzeichnen möchte."
+question: "Welche Purview-Kontrollen decken diese getrennten Anforderungen ab?"
+options:
+  - { id: a, text: "Eine Vertraulichkeitsbezeichnung für die Aufbewahrungsdauer und eine DLP-Warnung für den Umgang" }
+  - { id: b, text: "Eine Aufbewahrungsregel für die Aufbewahrungsdauer und eine Vertraulichkeitsbezeichnung für den Umgang" }
+  - { id: c, text: "Eine Audit-Suche für die Aufbewahrungsdauer und eine Aufbewahrungsbezeichnung für den Benutzerzugriff" }
+  - { id: d, text: "Eine Compliance-Bewertung für die Aufbewahrungsdauer und ein Klassifizierer für den Zugriff" }
+explanation:
+  correct: "Aufbewahrungsrichtlinien und -bezeichnungen regeln Sicherung und Aussonderung. Vertraulichkeitsbezeichnungen steuern den Umgang und können Schutz anwenden."
+  wrong:
+    a: "Eine Vertraulichkeitsbezeichnung klassifiziert oder schützt Informationen, legt aber keine Aufbewahrungsfrist fest. Eine DLP-Warnung meldet einen Richtlinienabgleich statt ein Dokument als vertraulich zu kennzeichnen."
+    c: "Eine Audit-Suche hilft bei der Untersuchung von Aktivitäten, erzwingt aber keine Aufbewahrung. Eine Aufbewahrungsbezeichnung regelt Aufbewahrung und Löschung, nicht den Benutzerzugriff."
+    d: "Compliance Manager verfolgt Verbesserungsmaßnahmen, und ein Klassifizierer hilft beim Auffinden von Inhalten. Keines von beiden legt die Aufbewahrungsfrist oder den Zugriff fest."

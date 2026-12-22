@@ -1,0 +1,16 @@
+id: ab900-q-0016
+exam: ab-900
+lang: fr
+scenario: "Un responsable de la conformité demande quelles actions planifiées peuvent améliorer l'alignement avec une évaluation choisie de protection des données et qui est propriétaire de chaque action."
+question: "Quel outil convient le mieux ?"
+options:
+  - { id: a, text: "Microsoft Purview Data Explorer" }
+  - { id: b, text: "Les journaux de connexion Microsoft Entra" }
+  - { id: c, text: "L'historique des versions SharePoint" }
+  - { id: d, text: "Les actions d'amélioration de Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Compliance Manager propose des actions d'amélioration recommandées qui peuvent être assignées et suivies avec des preuves."
+  wrong:
+    a: "Data Explorer aide à localiser du contenu sensible. Il ne gère pas une amélioration de contrôle planifiée ni son responsable."
+    b: "Les journaux de connexion aident à examiner les événements d'identité. Ils ne suivent pas les actions d'amélioration de Compliance Manager."
+    c: "L'historique des versions SharePoint consigne les révisions d'un document. Il n'attribue ni ne suit les tâches de correction de conformité."

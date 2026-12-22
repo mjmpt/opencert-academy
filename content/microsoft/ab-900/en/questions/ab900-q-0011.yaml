@@ -1,0 +1,44 @@
+id: ab900-q-0011
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A compliance team wants to identify files that appear to contain account identifiers before defining a protection
+  policy.
+question: Which capability should it use first?
+options:
+- id: a
+  text: A Purview retention label that deletes the files immediately
+- id: b
+  text: A Communication Compliance policy for message conduct
+- id: c
+  text: A Purview classifier such as a sensitive information type
+- id: d
+  text: A Microsoft Entra sign-in log filter for file access
+answer:
+- c
+explanation:
+  correct: Classification methods identify content that matches sensitive information patterns and can inform later policy
+    design.
+  wrong:
+    a: "A retention label applies a retention or disposition action. It is not the first tool for identifying files that appear to contain account identifiers."
+    b: "Communication Compliance reviews messages for policy violations. It does not classify files by sensitive information type."
+    d: "Entra sign-in logs record identity events. They do not inspect file contents for account identifiers."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand Microsoft Purview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

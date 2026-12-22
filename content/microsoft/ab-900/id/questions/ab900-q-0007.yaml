@@ -1,0 +1,16 @@
+id: ab900-q-0007
+exam: ab-900
+lang: id
+scenario: "Seorang karyawan melaporkan sign-in Microsoft 365 yang diblokir setelah diminta melakukan autentikasi multifaktor. Administrator perlu mengidentifikasi hasil kebijakan sebelum mengubah akses."
+question: "Di mana administrator harus memeriksa peristiwa sign-in dan detail Conditional Access-nya?"
+options:
+  - { id: a, text: "Riwayat versi pustaka SharePoint" }
+  - { id: b, text: "Keanggotaan distribution group Exchange" }
+  - { id: c, text: "Log sign-in Microsoft Entra" }
+  - { id: d, text: "Riwayat kesehatan layanan Microsoft 365 saja" }
+explanation:
+  correct: "Peristiwa log sign-in Microsoft Entra memuat detail autentikasi dan Conditional Access untuk percobaan tersebut."
+  wrong:
+    a: "Riwayat versi mencatat perubahan dokumen, bukan keputusan sign-in identitas."
+    b: "Keanggotaan distribution group mengontrol pengiriman email dan tidak menampilkan hasil kebijakan sign-in."
+    d: "Kesehatan layanan dapat menampilkan insiden layanan, tetapi tidak menggantikan peninjauan detail peristiwa pengguna."

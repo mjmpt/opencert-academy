@@ -1,0 +1,16 @@
+id: ab900-q-0026
+exam: ab-900
+lang: es
+scenario: "Un técnico puede abrir un agente, pero no puede recuperar un documento de su biblioteca conectada de SharePoint."
+question: "¿Qué comprobación es la más relevante?"
+options:
+  - { id: a, text: "Conceder Global Administrator a todos los técnicos" }
+  - { id: b, text: "Revisar por separado los permisos de origen del técnico y el alcance de acceso configurado del agente" }
+  - { id: c, text: "Aprobar de nuevo la solicitud del agente sin revisar permisos" }
+  - { id: d, text: "Asignar un grupo de distribución de Microsoft 365 como propietario del sitio" }
+explanation:
+  correct: "La disponibilidad del agente y el permiso sobre el contenido fuente están separados. Revise tanto el acceso del usuario como el alcance configurado de la conexión."
+  wrong:
+    a: "Global Administrator concede más autoridad de la necesaria y no corrige de forma segura la autorización de origen específica de la técnica."
+    c: "Repetir la aprobación no concede a la técnica permiso para la biblioteca conectada ni aclara el alcance de acceso del agente."
+    d: "Un grupo de distribución entrega mensajes; no es propietario de un sitio de SharePoint ni concede permisos al contenido."

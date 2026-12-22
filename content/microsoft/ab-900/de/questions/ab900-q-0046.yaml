@@ -1,0 +1,16 @@
+id: ab900-q-0046
+exam: ab-900
+lang: de
+scenario: "Ein Benutzer benötigt einen schnellen Entwurf für eine Routine-Besprechungsnachbereitung auf Basis von Notizen, auf die er zugreifen darf."
+question: "Welche Funktion passt am direktesten?"
+options:
+  - { id: a, text: "Researcher für einen langen Bericht aus mehreren Quellen" }
+  - { id: b, text: "Integriertes Copilot in einer unterstützten Microsoft 365-Anwendung" }
+  - { id: c, text: "Analyst für die Trendanalyse einer Tabelle" }
+  - { id: d, text: "Ein benutzerdefinierter Agent mit neuen mandantenweiten Berechtigungen" }
+explanation:
+  correct: "Integriertes Copilot unterstützt alltägliche Entwurfs- und Zusammenfassungsaufgaben."
+  wrong:
+    a: "Researcher eignet sich für längere quellenbasierte Recherche. Für einen routinemäßigen Entwurf aus zugänglichen Notizen ist integriertes Copilot direkter."
+    c: "Analyst eignet sich zur Analyse strukturierter Daten, nicht als direkte Wahl für einen kurzen Besprechungsentwurf."
+    d: "Ein Custom Agent verursacht zusätzlichen Entwurfs- und Governanceaufwand. Mandantenweite Berechtigungen sind für zugängliche Notizen unnötig."

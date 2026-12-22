@@ -1,0 +1,16 @@
+id: ab900-q-0008
+exam: ab-900
+lang: pt-br
+scenario: "Uma organização deseja que administradores qualificados ativem uma função privilegiada somente quando uma tarefa de manutenção planejada exigir isso."
+question: "Qual recurso do Microsoft Entra atende melhor a esse padrão de acesso?"
+options:
+  - { id: a, text: "Um grupo de distribuição com todos os administradores como membros" }
+  - { id: b, text: "Uma licença do Microsoft 365 atribuída a todos os funcionários" }
+  - { id: c, text: "SSO (single sign-on) para o aplicativo de manutenção" }
+  - { id: d, text: "Privileged Identity Management com ativação de função qualificada" }
+explanation:
+  correct: "O PIM pode oferecer ativação controlada e just-in-time de funções privilegiadas para usuários qualificados."
+  wrong:
+    a: "Um grupo de distribuição entrega email e não ativa funções privilegiadas."
+    b: "Uma licença de produto não oferece ativação de função privilegiada com limite de tempo."
+    c: "O SSO pode simplificar a autenticação, mas não gerencia qualificação nem ativação de funções privilegiadas."

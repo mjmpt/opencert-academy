@@ -1,0 +1,16 @@
+id: ab900-q-0005
+exam: ab-900
+lang: zh-hant
+scenario: "服務台確認某位員工已成功登入，但該員工仍無法編輯預算活頁簿，因為他對所在文件庫僅有讀取權限。"
+question: "哪一項陳述可以說明這個結果？"
+options:
+  - { id: a, text: "驗證成功，但授權不允許進行編輯" }
+  - { id: b, text: "授權成功，但驗證未能識別該員工" }
+  - { id: c, text: "威脅情報移除了該員工的 Microsoft 365 授權" }
+  - { id: d, text: "Defender XDR 取代了該文件庫的權限設定" }
+explanation:
+  correct: "驗證用來確認身分；授權則決定該身分是否能對資源執行所要求的動作。"
+  wrong:
+    b: "成功登入代表驗證已完成，而題目所述的讀取權限則解釋了編輯遭到拒絕的原因。"
+    c: "此情境指出的是資源權限限制，並非授權變更或威脅情報動作。"
+    d: "Defender XDR 不會取代 SharePoint 文件庫權限。"

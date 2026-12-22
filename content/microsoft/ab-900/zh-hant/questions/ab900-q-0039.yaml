@@ -1,0 +1,20 @@
+id: ab900-q-0039
+exam: ab-900
+lang: zh-hant
+scenario: 原則擁有者希望降低敏感檔案在選定 Microsoft 365 位置中遭意外共用的風險。
+question: 哪一項控制項是為此目的而設計的？
+options:
+- id: a
+  text: 未搭配資料原則的 Entra 應用程式註冊
+- id: b
+  text: SharePoint 版本紀錄設定
+- id: c
+  text: 限定範圍的 Microsoft Purview DLP 原則
+- id: d
+  text: Microsoft 365 通訊群組
+explanation:
+  correct: DLP 原則可以在已設定的位置識別、監控並協助保護敏感資訊。
+  wrong:
+    a: 應用程式註冊會定義應用程式身分識別，不會透過 DLP 原則檢查或限制敏感檔案共用。
+    b: Version history 可還原舊版檔案，但不會偵測或防止敏感資訊共用。
+    d: Distribution group 會路由郵件，不會強制執行資料遺失防護規則。

@@ -1,0 +1,16 @@
+id: ab900-q-0031
+exam: ab-900
+lang: it
+scenario: "Un utente ha completato correttamente l'autenticazione ma non riesce a modificare un file perché la raccolta documenti concede solo l'accesso in lettura."
+question: "Quale concetto di sicurezza spiega la restrizione?"
+options:
+  - { id: a, text: "L'autenticazione dimostra che l'utente è un proprietario del sito" }
+  - { id: b, text: "La threat intelligence ha rimosso la licenza" }
+  - { id: c, text: "L'autorizzazione stabilisce se l'utente può modificare il file" }
+  - { id: d, text: "Zero Trust richiede che l'utente usi Exchange" }
+explanation:
+  correct: "L'autenticazione ha stabilito l'identità. L'autorizzazione determina se tale identità può eseguire la modifica richiesta."
+  wrong:
+    a: "L'autenticazione stabilisce quale identità ha effettuato l'accesso. Non dimostra che l'identità sia proprietaria del sito o possa modificare il file."
+    b: "Le informazioni sulle minacce non determinano l'autorizzazione di modifica del file e lo scenario non indica che sia stata rimossa una licenza."
+    d: "Zero Trust non richiede di usare Exchange. L'autorizzazione di sola lettura della raccolta è una decisione di autorizzazione."

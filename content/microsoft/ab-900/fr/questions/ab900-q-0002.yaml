@@ -1,0 +1,16 @@
+id: ab900-q-0002
+exam: ab-900
+lang: fr
+scenario: "Un nouvel analyste dispose d'une licence Microsoft 365 attribuée, mais il ne peut pas ouvrir le site de planification trimestrielle. Ses collègues parviennent à l'ouvrir."
+question: "Que doit vérifier l'administrateur en premier ?"
+options:
+  - { id: a, text: "Si le domaine de l'organisation figure dans le Teams admin center" }
+  - { id: b, text: "Si l'analyste est membre du site ou d'un groupe disposant d'un accès au site" }
+  - { id: c, text: "Si un groupe de distribution possède la boîte aux lettres de l'analyste" }
+  - { id: d, text: "Si l'analyste dispose d'une stratégie Teams autorisant les canaux privés" }
+explanation:
+  correct: "Une licence active les fonctionnalités associées, mais l'appartenance au site ou les autorisations contrôlent toujours l'accès à cette ressource."
+  wrong:
+    a: "La configuration de domaine et d'organisation n'est pas le premier point à vérifier pour l'accès d'une personne à un site."
+    c: "La propriété d'une boîte aux lettres n'accorde pas d'autorisations sur un site SharePoint."
+    d: "Une stratégie de canal Teams n'accorde pas d'accès au site de planification."

@@ -1,0 +1,16 @@
+id: ab900-q-0018
+exam: ab-900
+lang: pt-br
+scenario: "Uma equipe jurídica tem um caso aprovado para localizar mensagens e documentos de dois custodiantes durante um período definido."
+question: "Qual abordagem é apropriada?"
+options:
+  - { id: a, text: "Navegar por todas as caixas de correio dos funcionários sem caso nem limite de datas" }
+  - { id: b, text: "Usar a pesquisa de caso do eDiscovery com custodiantes, locais e escopo de consulta aprovados" }
+  - { id: c, text: "Usar o Activity Explorer como substituto completo da pesquisa de conteúdo" }
+  - { id: d, text: "Usar as métricas de uso do Copilot para exportar os documentos" }
+explanation:
+  correct: "O eDiscovery dá suporte a pesquisas autorizadas baseadas em casos em custodiantes e locais de conteúdo selecionados."
+  wrong:
+    a: "Uma pesquisa sem limites excede os custodiantes e o período aprovados. Mantenha a busca dentro do escopo do caso."
+    c: "Activity Explorer relata atividades do usuário. Não substitui a coleta e a busca do conteúdo de arquivos e emails relevantes."
+    d: "Métricas de uso do Copilot mostram adoção ou atividade. Não localizam nem exportam documentos do caso."

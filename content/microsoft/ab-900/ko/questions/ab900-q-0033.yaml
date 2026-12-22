@@ -1,0 +1,20 @@
+id: ab900-q-0033
+exam: ab-900
+lang: ko
+scenario: 보안 분석가가 관련된 ID, 엔드포인트 및 전자 메일 경고를 확인했습니다. 연결된 Microsoft 보안 제품은 라이선스가 부여되고 구성되어 있습니다.
+question: 이 신호들을 인시던트 보기로 상관 분석할 수 있는 서비스는 무엇입니까?
+options:
+- id: a
+  text: Microsoft Defender XDR
+- id: b
+  text: Microsoft 365 그룹 일정
+- id: c
+  text: SharePoint 버전 기록
+- id: d
+  text: Microsoft Purview 보존 레이블
+explanation:
+  correct: Defender XDR은 연결된 보안 제품의 신호를 상관 분석하여 조사와 대응을 지원합니다.
+  wrong:
+    b: 그룹 일정은 예약을 지원합니다. ID, 엔드포인트, 이메일 보안 신호를 연결하지 않습니다.
+    c: Version history는 SharePoint 문서의 변경 기록을 남기며 여러 제품의 인시던트 보기가 아닙니다.
+    d: 보존 레이블은 정보 수명 주기를 제어하며 보안 경고를 상호 연관시키지 않습니다.

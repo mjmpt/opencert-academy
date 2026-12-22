@@ -1,0 +1,16 @@
+id: ab900-q-0019
+exam: ab-900
+lang: fr
+scenario: "Un service a besoin d'un rapport citant ses sources qui compare plusieurs documents approuvés et des sources web pertinentes."
+question: "Quelle fonctionnalité correspond le mieux ?"
+options:
+  - { id: a, text: "Analyst pour l'analyse de tendances numériques dans des données fournies" }
+  - { id: b, text: "Un groupe de distribution pour l'accès aux documents" }
+  - { id: c, text: "Researcher pour une recherche en plusieurs étapes s'appuyant sur des sources" }
+  - { id: d, text: "Une stratégie de rétention pour la rédaction du rapport" }
+explanation:
+  correct: "Researcher est conçu pour les recherches complexes qui collectent des informations et produisent des rapports structurés avec citations."
+  wrong:
+    a: "Analyst sert à analyser les données fournies. La demande nécessite une recherche en plusieurs étapes dans des documents et des sources web."
+    b: "Un groupe de distribution est un objet de messagerie. Il ne recherche ni ne compare des sources."
+    d: "Une stratégie de rétention régit la conservation ou la suppression des informations. Elle ne rédige pas un rapport fondé sur des sources."

@@ -1,0 +1,16 @@
+id: ab900-q-0011
+exam: ab-900
+lang: fr
+scenario: "Une équipe de conformité souhaite repérer les fichiers qui semblent contenir des identifiants de compte avant de définir une stratégie de protection."
+question: "Quelle fonctionnalité doit-elle utiliser en premier ?"
+options:
+  - { id: a, text: "Une étiquette de rétention Purview qui supprime immédiatement les fichiers" }
+  - { id: b, text: "Une stratégie Communication Compliance pour la conduite des messages" }
+  - { id: c, text: "Un classifieur Purview tel qu'un type d'informations sensibles" }
+  - { id: d, text: "Un filtre des journaux de connexion Microsoft Entra sur l'accès aux fichiers" }
+explanation:
+  correct: "Les méthodes de classification repèrent le contenu qui correspond à des motifs d'informations sensibles et éclairent la conception ultérieure des stratégies."
+  wrong:
+    a: "Une étiquette de rétention applique une action de conservation ou de suppression. Ce n'est pas le premier outil à utiliser pour identifier des fichiers susceptibles de contenir des identifiants de compte."
+    b: "Communication Compliance examine les messages à la recherche de violations de stratégie. Il ne classe pas les fichiers selon leur type d'informations sensibles."
+    d: "Les journaux de connexion Microsoft Entra enregistrent les événements d'identité. Ils n'inspectent pas le contenu des fichiers à la recherche d'identifiants de compte."

@@ -1,0 +1,16 @@
+id: ab900-q-0050
+exam: ab-900
+lang: it
+scenario: "Esiste una policy di fatturazione per un servizio pay-as-you-go di Copilot, ma gli utenti non riescono ad accedere all'esperienza a consumo."
+question: "Quale controllo di configurazione è più importante?"
+options:
+  - { id: a, text: "Assegnare a tutti il ruolo di amministratore della raccolta siti SharePoint" }
+  - { id: b, text: "Confermare che la policy di fatturazione sia collegata al servizio previsto e includa gli utenti" }
+  - { id: c, text: "Esaminare il report di utilizzo di Copilot come azione di assegnazione licenza" }
+  - { id: d, text: "Modificare il metodo password Entra degli utenti" }
+explanation:
+  correct: "La configurazione pay-as-you-go richiede una policy collegata al servizio supportato e all'ambito utenti previsto."
+  wrong:
+    a: "I diritti di amministratore della raccolta siti non collegano un criterio di pagamento in base al consumo al servizio e agli utenti."
+    c: "Un report di utilizzo osserva l'attività. Non attiva il criterio di fatturazione né concede agli utenti l'accesso al servizio misurato."
+    d: "Cambiare i metodi delle password riguarda l'autenticazione. Non corregge un criterio di fatturazione non collegato."

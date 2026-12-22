@@ -1,0 +1,16 @@
+id: ab900-q-0032
+exam: ab-900
+lang: id
+scenario: "Sebuah perusahaan ingin keputusan akses mempertimbangkan konteks pengguna dan perangkat, memberikan hak minimum yang dibutuhkan, serta membatasi dampak jika akun disusupi."
+question: "Prinsip manakah yang sebaiknya memandu rancangan tersebut?"
+options:
+  - { id: a, text: "Mempercayai permintaan jaringan kantor dan memberikan peran permanen" }
+  - { id: b, text: "Menggunakan SSO sebagai satu-satunya kontrol keamanan" }
+  - { id: c, text: "Mewajibkan penggantian kata sandi tahunan dan mengabaikan status perangkat" }
+  - { id: d, text: "Verify explicitly, use least privilege, dan assume compromise" }
+explanation:
+  correct: "Ketiga prinsip tersebut merupakan prinsip Zero Trust yang dijelaskan dalam panduan Microsoft."
+  wrong:
+    a: "Memercayai permintaan dari jaringan kantor dan memberi peran permanen bertentangan dengan verifikasi eksplisit dan least privilege, serta memperbesar dampak kompromi akun."
+    b: "SSO dapat mengurangi autentikasi berulang, tetapi tidak mengevaluasi konteks pengguna dan perangkat atau membatasi hak akses dengan sendirinya."
+    c: "Jadwal penggantian password tidak menetapkan akses berbasis perangkat atau hak minimum, dan mengabaikan kondisi perangkat yang disebutkan."

@@ -1,0 +1,20 @@
+id: ab900-q-0030
+exam: ab-900
+lang: zh-hans
+scenario: 项目经理希望只有项目负责人可以向 SharePoint 站点添加成员，其他成员应继续正常处理文档。
+question: 哪种方法最合适？
+options:
+- id: a
+  text: 将每位站点成员都设为租户管理员
+- id: b
+  text: 使用区分所有者与成员的站点角色和权限
+- id: c
+  text: 创建 Exchange 通讯组并将其用作站点所有者
+- id: d
+  text: 修改租户域验证设置
+explanation:
+  correct: SharePoint 站点角色和权限可以将所有者职责与普通成员身份区分开来。
+  wrong:
+    a: 租户管理员权限过于宽泛，也没有实现项目所需的更精细的网站角色分离。
+    c: Exchange distribution group 用于路由消息，不能担任 SharePoint 网站所有者角色。
+    d: 域验证用于配置租户域名，不决定哪些网站成员可以管理成员资格。

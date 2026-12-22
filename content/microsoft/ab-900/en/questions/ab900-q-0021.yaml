@@ -1,0 +1,43 @@
+id: ab900-q-0021
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support team repeatedly answers questions from a maintained internal policy library using the same workflow.
+question: When is a custom agent a reasonable choice?
+options:
+- id: a
+  text: When the team can define an owner, approved knowledge, user scope, and escalation path
+- id: b
+  text: Whenever users want a one-time email summary
+- id: c
+  text: When the team wants to bypass existing file permissions
+- id: d
+  text: When no one can maintain the source content
+answer:
+- a
+explanation:
+  correct: A custom agent can provide repeatable task-specific instructions and knowledge when the organization defines ownership
+    and access boundaries.
+  wrong:
+    b: "A one-time email summary does not require the repeated, governed workflow described for a policy library."
+    c: "An agent should follow the source permissions. Bypassing them would expose material to users who are not authorized."
+    d: "Without an owner and source maintenance, answers can become stale and no one is accountable for correcting them."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand features and capabilities of Copilot and agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

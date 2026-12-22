@@ -1,0 +1,20 @@
+id: ab900-q-0052
+exam: ab-900
+lang: zh-hant
+scenario: 代理作者建立了一個回答原則問題的代理，但尚未與擁有不同來源權限的使用者一起測試回答。
+question: 適當的下一步是什麼？
+options:
+- id: a
+  text: 不經檢閱直接核准所有要求的權限
+- id: b
+  text: 刪除 SharePoint 來源文件庫
+- id: c
+  text: 將 Global Administrator 指派給每位測試人員
+- id: d
+  text: 在廣泛發布之前，先測試代表性問題與權限
+explanation:
+  correct: 與代表性使用者一同測試，可以在部署前同時檢查回答品質與存取界線。
+  wrong:
+    a: 未檢閱權限就核准，可能會將內容暴露給不需要存取權的使用者。
+    b: 刪除來源文件庫會中斷代理的知識連線，無法測試回答或存取邊界。
+    c: Global Administrator 權限遠超過測試所需。請使用具有適當來源權限的具代表性帳戶。

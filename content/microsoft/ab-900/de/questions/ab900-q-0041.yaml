@@ -1,0 +1,16 @@
+id: ab900-q-0041
+exam: ab-900
+lang: de
+scenario: "Ein Team möchte DLP, Vertraulichkeitsbezeichnungen und Audit-Prüfungen einsetzen, um Datenrisiken rund um Copilot zu verringern."
+question: "Wie sollte der Administrator diese Kontrollen behandeln?"
+options:
+  - { id: a, text: "Als einander ergänzende Kontrollen mit unterschiedlichen Geltungsbereichen, die geprüft werden sollten" }
+  - { id: b, text: "Als identische Einstellungen, die durch jede Copilot-Lizenz aktiviert werden" }
+  - { id: c, text: "Als Ersatz für die Korrektur zu breiter SharePoint-Zugriffe" }
+  - { id: d, text: "Als Kontrollen, die eine menschliche Prüfung überflüssig machen" }
+explanation:
+  correct: "Purview- und Defender-Kontrollen haben unterschiedliche Zwecke und Geltungsbereiche. Auch Quellberechtigungen bleiben wichtig."
+  wrong:
+    b: "DLP, Vertraulichkeitsbezeichnungen und Auditprüfung haben unterschiedliche Aufgaben. Eine Copilot-Lizenz macht sie nicht identisch und konfiguriert sie nicht automatisch."
+    c: "Diese Kontrollen ergänzen die Berechtigungsbereinigung. Sie machen eine zu weit gefasste SharePoint-Berechtigung nicht angemessen."
+    d: "Technische Kontrollen verringern Risiken. Sie beseitigen nicht die notwendige menschliche Prüfung wichtiger Copilot-Ergebnisse."

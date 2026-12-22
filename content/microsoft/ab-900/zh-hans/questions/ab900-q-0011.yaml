@@ -1,0 +1,20 @@
+id: ab900-q-0011
+exam: ab-900
+lang: zh-hans
+scenario: 合规团队希望在定义保护策略之前，先找出疑似包含账户标识符的文件。
+question: 团队应首先使用哪项功能？
+options:
+- id: a
+  text: 会立即删除文件的 Purview 保留标签
+- id: b
+  text: 针对消息行为的 Communication Compliance 策略
+- id: c
+  text: Purview 分类器（例如敏感信息类型）
+- id: d
+  text: 用于筛选文件访问的 Microsoft Entra 登录日志
+explanation:
+  correct: 分类方法用于识别匹配敏感信息模式的内容，并可为后续策略设计提供依据。
+  wrong:
+    a: 保留标签应用保留或处置操作。它不是用于首先识别疑似包含帐户标识符文件的工具。
+    b: Communication Compliance 会审查可能违反策略的消息，不会根据敏感信息类型对文件分类。
+    d: Entra sign-in logs 记录身份事件，不会检查文件内容以查找帐户标识符。

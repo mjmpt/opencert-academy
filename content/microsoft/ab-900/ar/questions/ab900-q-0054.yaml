@@ -1,0 +1,16 @@
+id: ab900-q-0054
+exam: ab-900
+lang: ar
+scenario: "يشهد وكيل Copilot Studio قائم على الاستهلاك زيادة في استخدام الرسائل، وتحتاج الإدارة المالية إلى معلومات الجلسات والسعة."
+question: "أي مجال تقارير يعد الأنسب؟"
+options:
+  - { id: a, text: "تقرير استخدام موقع SharePoint فقط" }
+  - { id: b, text: "تحليلات Power Platform admin center للوكيل المدعوم" }
+  - { id: c, text: "درجة Identity Secure Score في Microsoft Entra" }
+  - { id: d, text: "سجل تدقيق علبة بريد Exchange فقط" }
+explanation:
+  correct: "تتضمن تحليلات Power Platform تقارير الاستهلاك والسعة للوكلاء المدعومين."
+  wrong:
+    a: "تصف تقارير استخدام موقع SharePoint نشاط الموقع، لا بيانات الجلسات أو السعة لوكيل Copilot Studio القائم على الاستهلاك."
+    c: "يعرض Identity Secure Score وضع أمن الهوية، ولا يعرض رسائل الوكيل أو جلساته أو سعته."
+    d: "يسجل تدقيق علبة بريد Exchange نشاط البريد، وليس استهلاك الوكيل."

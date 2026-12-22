@@ -1,0 +1,43 @@
+id: ab900-q-0040
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A user can open a SharePoint file and Copilot can use it to answer a relevant work question. The owner expected
+  the file to be limited to a smaller team.
+question: What is the likely administrative issue?
+options:
+- id: a
+  text: Copilot created a permanent site owner role for the user
+- id: b
+  text: Microsoft Graph disables all site permissions
+- id: c
+  text: The user needs a longer retention period
+- id: d
+  text: Existing SharePoint permissions or sharing are broader than intended
+answer:
+- d
+explanation:
+  correct: Copilot can use organizational content available to the signed-in user, so the existing access path should be reviewed.
+  wrong:
+    a: "Copilot does not grant a permanent site owner role. The user can retrieve the file because the existing access path permits it."
+    b: "Microsoft Graph exposes content according to authorization. It does not disable SharePoint permissions across the tenant."
+    c: "Retention affects preservation and disposition. It does not explain why the user can open the file."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand data security implications of Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

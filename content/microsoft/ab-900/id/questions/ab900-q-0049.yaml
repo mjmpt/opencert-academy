@@ -1,0 +1,16 @@
+id: ab900-q-0049
+exam: ab-900
+lang: id
+scenario: "Seorang pengguna memiliki lisensi Copilot tetapi fiturnya tidak tersedia di aplikasi tertentu."
+question: "Apa yang sebaiknya diperiksa administrator?"
+options:
+  - { id: a, text: "Kelayakan lisensi, paket layanan yang ditetapkan, status aplikasi, dan pengaturan fitur tenant" }
+  - { id: b, text: "Apakah pengguna memiliki distribution group" }
+  - { id: c, text: "Apakah retensi Purview menghapus aplikasi tersebut" }
+  - { id: d, text: "Apakah karyawan memiliki peran pemilik situs SharePoint" }
+explanation:
+  correct: "Ketersediaan fitur bergantung pada kondisi lisensi, konfigurasi, aplikasi, dan peluncuran. Hal-hal ini harus diperiksa sebelum mengubah akses."
+  wrong:
+    b: "Kepemilikan distribution group tidak membuktikan entitlement Copilot atau ketersediaan fitur di aplikasi."
+    c: "Retensi mengatur siklus hidup konten. Retensi tidak mengaktifkan atau menghapus fitur Copilot dalam aplikasi."
+    d: "Hak pemilik situs SharePoint tidak terkait dengan lisensi, service plan, status aplikasi, atau pengaturan tenant yang diperlukan."

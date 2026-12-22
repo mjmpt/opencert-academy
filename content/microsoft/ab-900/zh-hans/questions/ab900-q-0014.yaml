@@ -1,0 +1,20 @@
+id: ab900-q-0014
+exam: ab-900
+lang: zh-hans
+scenario: 一名用户让 Copilot 汇总一份自己在 SharePoint 中无法打开的受限文档。
+question: 哪种说法最准确地描述了预期的数据边界？
+options:
+- id: a
+  text: 因为用户提出了相关问题，Copilot 会授予临时访问权限
+- id: b
+  text: Copilot 的回复仅使用该用户获准访问的组织内容
+- id: c
+  text: Microsoft Graph 使所有已获许可的用户都能读取全部租户文件
+- id: d
+  text: 按月 Copilot 许可会替代 SharePoint 权限
+explanation:
+  correct: Copilot 通过 Microsoft Graph 和现有权限，基于已登录用户可访问的内容生成回复。
+  wrong:
+    a: 问题相关并不会授予临时 SharePoint 访问权限。回答受用户已有权限限制。
+    c: Microsoft Graph 根据现有授权访问连接的数据，不会让每个获得许可的用户读取租户中的所有文件。
+    d: Copilot 许可证启用符合条件的产品功能，但不能替代站点或项目权限。

@@ -1,0 +1,16 @@
+id: ab900-q-0007
+exam: ab-900
+lang: zh-hans
+scenario: "一名员工报告在收到多重身份验证提示后，Microsoft 365 登录被阻止。管理员需要在更改访问权限前查明策略结果。"
+question: "管理员应在哪里检查该登录事件及其 Conditional Access 详情？"
+options:
+  - { id: a, text: "SharePoint 文档库版本历史记录" }
+  - { id: b, text: "Exchange 通讯组成员资格" }
+  - { id: c, text: "Microsoft Entra 登录日志" }
+  - { id: d, text: "仅查看 Microsoft 365 服务健康历史记录" }
+explanation:
+  correct: "Microsoft Entra 登录日志事件包含该次尝试的身份验证和 Conditional Access 详情。"
+  wrong:
+    a: "版本历史记录文档变更，不记录身份登录决策。"
+    b: "通讯组成员资格控制邮件投递，不显示登录策略结果。"
+    d: "服务健康记录可以显示服务事件，但不能替代检查该用户的事件详情。"

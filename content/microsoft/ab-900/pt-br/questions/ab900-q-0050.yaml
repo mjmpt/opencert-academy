@@ -1,0 +1,16 @@
+id: ab900-q-0050
+exam: ab-900
+lang: pt-br
+scenario: "Existe uma política de cobrança para um serviço do Copilot de pagamento conforme o uso, mas os usuários não conseguem acessar a experiência tarifada."
+question: "Qual verificação de configuração é a mais importante?"
+options:
+  - { id: a, text: "Atribuir a todos uma função de administrador de conjunto de sites do SharePoint" }
+  - { id: b, text: "Confirmar que a política de cobrança está conectada ao serviço pretendido e inclui os usuários" }
+  - { id: c, text: "Analisar o relatório de uso do Copilot como uma ação de atribuição de licença" }
+  - { id: d, text: "Alterar o método de senha dos usuários no Entra" }
+explanation:
+  correct: "A configuração de pagamento conforme o uso requer uma política vinculada ao serviço compatível e ao escopo de usuários pretendido."
+  wrong:
+    a: "Direitos de administrador de coleção de sites não conectam uma política de pagamento conforme o uso ao serviço e aos usuários."
+    c: "Um relatório de uso observa atividades. Não ativa a política de cobrança nem concede acesso dos usuários ao serviço medido."
+    d: "Alterar métodos de senha afeta a autenticação. Não corrige uma política de cobrança desconectada."

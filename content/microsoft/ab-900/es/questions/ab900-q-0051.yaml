@@ -1,0 +1,16 @@
+id: ab900-q-0051
+exam: ab-900
+lang: es
+scenario: "Un gerente pregunta por qué los usuarios activos de Copilot son menos que la cantidad de usuarios habilitados."
+question: "¿Qué debe explicar el administrador?"
+options:
+  - { id: a, text: "Los usuarios activos son los usuarios con roles de administrador del inquilino" }
+  - { id: b, text: "La diferencia demuestra que el licenciamiento falló" }
+  - { id: c, text: "Los usuarios habilitados tienen derecho de uso, mientras que los usuarios activos muestran uso observado en el periodo seleccionado" }
+  - { id: d, text: "El informe de uso mide únicamente alertas de DLP" }
+explanation:
+  correct: "Los usuarios habilitados y los usuarios activos describen estados distintos: derecho de uso y actividad registrada."
+  wrong:
+    a: "El uso activo no se define por un rol de administrador. El informe cuenta la actividad observada durante el período seleccionado."
+    b: "Un recuento menor de usuarios activos puede significar que algunos usuarios habilitados no usaron Copilot durante ese período. Por sí solo, no indica un error de licencias."
+    d: "Los informes de uso de Copilot registran actividad de Copilot, no alertas DLP."

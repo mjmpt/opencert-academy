@@ -1,0 +1,16 @@
+id: ab900-q-0005
+exam: ab-900
+lang: it
+scenario: "Un service desk conferma che un dipendente ha effettuato correttamente l'accesso. Il dipendente non riesce comunque a modificare una cartella di lavoro di budget perché dispone solo di accesso in lettura alla relativa raccolta documenti."
+question: "Quale affermazione spiega il risultato?"
+options:
+  - { id: a, text: "L'autenticazione è riuscita, ma l'autorizzazione non consente la modifica" }
+  - { id: b, text: "L'autorizzazione è riuscita, ma l'autenticazione non ha identificato il dipendente" }
+  - { id: c, text: "La threat intelligence ha rimosso la licenza Microsoft 365 del dipendente" }
+  - { id: d, text: "Defender XDR ha sostituito le impostazioni di autorizzazione della raccolta documenti" }
+explanation:
+  correct: "L'autenticazione verifica l'identità. L'autorizzazione determina se tale identità può eseguire l'azione richiesta sulla risorsa."
+  wrong:
+    b: "L'accesso riuscito indica che l'autenticazione è stata completata, mentre l'autorizzazione di lettura indicata spiega il rifiuto della modifica."
+    c: "Lo scenario indica un limite di autorizzazione sulla risorsa, non una modifica di licenza né un'azione di threat intelligence."
+    d: "Defender XDR non sostituisce le autorizzazioni delle raccolte documenti SharePoint."

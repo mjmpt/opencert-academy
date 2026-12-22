@@ -1,0 +1,20 @@
+id: ab900-q-0020
+exam: ab-900
+lang: zh-hans
+scenario: 一名财务分析人员希望对比所提供电子表格中的季度数据并识别异常值。
+question: 哪项功能最适合该任务？
+options:
+- id: a
+  text: Researcher，因为该任务需要法律案例搜索
+- id: b
+  text: 拥有组织全部文件访问权限的自定义代理
+- id: c
+  text: Copilot 使用报告，因为它能计算工作簿趋势
+- id: d
+  text: Analyst，并在完成后对照源电子表格核实结果
+explanation:
+  correct: Analyst 适合数据解读，包括对所提供数据中的统计信息、趋势和异常值进行分析。
+  wrong:
+    a: Researcher 更适合基于来源的研究，而不是分析已提供的电子表格中的计算和异常值。
+    b: 具有组织范围访问权限的自定义代理会增加不必要的权限，并非此范围明确的电子表格任务所需。
+    c: 使用情况报告衡量 Copilot 活动，不会从分析师的工作簿计算趋势。

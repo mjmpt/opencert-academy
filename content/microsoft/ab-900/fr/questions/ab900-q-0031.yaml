@@ -1,0 +1,16 @@
+id: ab900-q-0031
+exam: ab-900
+lang: fr
+scenario: "Un utilisateur s'est authentifié avec succès mais ne peut pas modifier un fichier car la bibliothèque accorde uniquement un accès en lecture."
+question: "Quel concept de sécurité explique cette restriction ?"
+options:
+  - { id: a, text: "L'authentification prouve que l'utilisateur est propriétaire du site" }
+  - { id: b, text: "Le renseignement sur les menaces a retiré la licence" }
+  - { id: c, text: "L'autorisation détermine si l'utilisateur peut modifier le fichier" }
+  - { id: d, text: "Zero Trust impose à l'utilisateur d'utiliser Exchange" }
+explanation:
+  correct: "L'authentification a établi l'identité. L'autorisation détermine si cette identité peut exécuter la modification demandée."
+  wrong:
+    a: "L'authentification établit quelle identité s'est connectée. Elle ne prouve pas que cette identité est propriétaire du site ni qu'elle peut modifier le fichier."
+    b: "Le renseignement sur les menaces ne détermine pas l'autorisation de modification du fichier, et le scénario n'indique pas qu'une licence a été retirée."
+    d: "Zero Trust n'impose pas d'utiliser Exchange. L'autorisation en lecture seule de la bibliothèque est une décision d'accès."

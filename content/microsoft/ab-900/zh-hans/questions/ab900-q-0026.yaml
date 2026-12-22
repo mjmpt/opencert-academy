@@ -1,0 +1,20 @@
+id: ab900-q-0026
+exam: ab-900
+lang: zh-hans
+scenario: 一名技术人员可以打开某个代理，但无法从其连接的 SharePoint 库中检索文档。
+question: 哪项检查最相关？
+options:
+- id: a
+  text: 向所有技术人员授予 Global Administrator 角色
+- id: b
+  text: 分别检查该技术人员的源权限以及该代理已配置的访问范围
+- id: c
+  text: 不审查权限就直接重新批准该代理请求
+- id: d
+  text: 将 Microsoft 365 通讯组指定为站点所有者
+explanation:
+  correct: 代理可用性与对源内容的权限彼此独立，应同时检查用户的访问权限和已配置的连接范围。
+  wrong:
+    a: Global Administrator 的权限范围过大，也不能安全地解决技术人员对特定来源的授权问题。
+    c: 重复审批不会赋予技术人员访问已连接资料库的权限，也不会澄清代理的访问范围。
+    d: Distribution group 用于邮件投递，不是 SharePoint 网站所有者或内容权限。

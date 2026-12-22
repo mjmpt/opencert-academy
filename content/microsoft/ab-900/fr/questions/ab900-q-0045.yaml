@@ -1,0 +1,16 @@
+id: ab900-q-0045
+exam: ab-900
+lang: fr
+scenario: "Un rapport de gouvernance de site SharePoint affiche de nombreux liens de partage externe. Le propriétaire indique qu'un lien est nécessaire pour un fournisseur approuvé."
+question: "Quelle est la meilleure réponse ?"
+options:
+  - { id: a, text: "Examiner chaque chemin de partage pertinent avec le propriétaire et retirer uniquement les accès non souhaités" }
+  - { id: b, text: "Désactiver tout partage externe sur le locataire sans revue" }
+  - { id: c, text: "Traiter le compteur du rapport comme une preuve d'exfiltration de données" }
+  - { id: d, text: "Utiliser une étiquette de rétention pour empêcher le fournisseur d'ouvrir des fichiers" }
+explanation:
+  correct: "Le rapport aide à localiser les schémas de partage. Le propriétaire doit valider les accès prévus avant une remédiation ciblée."
+  wrong:
+    b: "Une interdiction pour tout le tenant pourrait interrompre le lien fournisseur approuvé et d'autres activités légitimes. Examinez chaque voie avant de modifier la stratégie."
+    c: "Le nombre du rapport signale un accès à examiner. Il ne montre pas qu'une personne a copié ou exfiltré des données."
+    d: "Une étiquette de rétention régit la durée de conservation du contenu. Elle ne détermine pas si le fournisseur peut l'ouvrir."

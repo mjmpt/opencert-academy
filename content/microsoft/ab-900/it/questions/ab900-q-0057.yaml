@@ -1,0 +1,16 @@
+id: ab900-q-0057
+exam: ab-900
+lang: it
+scenario: "Un'amministratrice di SharePoint abilita il controllo di accesso limitato per un sito di progetto. Un appaltatore ha ancora un'autorizzazione diretta a una raccolta documenti e un vecchio collegamento di condivisione, ma non appartiene a nessun gruppo di controllo configurato."
+question: "Che cosa deve aspettarsi l'amministratrice al prossimo tentativo dell'appaltatore di aprire la raccolta?"
+options:
+  - { id: a, text: "L'autorizzazione diretta prevale sui criteri, quindi l'appaltatore può ancora aprire la raccolta" }
+  - { id: b, text: "Il collegamento di condivisione concede accesso perché il controllo di accesso limitato riguarda solo la ricerca" }
+  - { id: c, text: "I criteri bloccano l'appaltatore perché non appartiene a nessun gruppo di controllo configurato" }
+  - { id: d, text: "I criteri rimuovono automaticamente l'autorizzazione diretta dell'appaltatore ed eliminano il collegamento di condivisione" }
+explanation:
+  correct: "Il controllo di accesso limitato blocca gli utenti che non appartengono ai gruppi configurati, anche se avevano un'autorizzazione o un collegamento condiviso. L'appaltatore ha già l'autorizzazione alla raccolta; manca l'appartenenza a un gruppo di controllo."
+  wrong:
+    a: "L'autorizzazione diretta non è un'eccezione al limite del sito. I criteri bloccano chi non appartiene ai gruppi configurati."
+    b: "I criteri si applicano quando si apre un sito o un file e sono rispettati anche dalla ricerca dell'organizzazione e da Copilot."
+    d: "Il controllo di accesso limitato limita l'accesso. Non rimuove l'autorizzazione sottostante né elimina da sé il collegamento esistente."

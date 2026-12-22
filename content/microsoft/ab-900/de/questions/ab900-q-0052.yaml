@@ -1,0 +1,16 @@
+id: ab900-q-0052
+exam: ab-900
+lang: de
+scenario: "Der Autor eines Agents hat einen Richtlinien-Agent erstellt, seine Antworten jedoch noch nicht mit Benutzern getestet, die unterschiedliche Quellberechtigungen haben."
+question: "Was ist der nächste angemessene Schritt?"
+options:
+  - { id: a, text: "Alle angeforderten Berechtigungen ohne Prüfung genehmigen" }
+  - { id: b, text: "Die SharePoint-Quellbibliothek löschen" }
+  - { id: c, text: "Jedem Tester die Rolle Global Administrator zuweisen" }
+  - { id: d, text: "Repräsentative Fragen und Berechtigungen vor einer breiten Veröffentlichung testen" }
+explanation:
+  correct: "Tests mit repräsentativen Benutzern prüfen vor der Bereitstellung sowohl die Antwortqualität als auch die Zugriffsgrenzen."
+  wrong:
+    a: "Eine Genehmigung vor der Prüfung der Berechtigungen könnte Inhalte Benutzern zugänglich machen, die sie nicht benötigen."
+    b: "Das Löschen der Quellbibliothek unterbricht die Wissensverbindung des Agents und testet weder Antworten noch Zugriffsgrenzen."
+    c: "Global-Administratorrechte sind für Tests viel zu weitreichend. Verwenden Sie repräsentative Konten mit passenden Quellenberechtigungen."

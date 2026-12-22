@@ -1,0 +1,16 @@
+id: ab900-q-0055
+exam: ab-900
+lang: fr
+scenario: "Une administratrice SharePoint doit repérer les sites auxquels un grand nombre d'utilisateurs du tenant peuvent actuellement accéder. Elle n'a pas encore identifié l'utilisateur ou le groupe à l'origine de l'exposition."
+question: "Quel rapport constitue le meilleur point de départ ?"
+options:
+  - { id: a, text: "Le rapport d'activité des liens de partage, car il répertorie toutes les autorisations actuelles de tous les sites" }
+  - { id: b, text: "Le rapport instantané des autorisations de site dans toute l'organisation" }
+  - { id: c, text: "Le rapport des autorisations de site pour des utilisateurs ou des groupes, sans utilisateur ni groupe sélectionné" }
+  - { id: d, text: "Le rapport d'activité Partagé avec Tout le monde, sauf les utilisateurs externes, car il constitue un inventaire complet des autorisations" }
+explanation:
+  correct: "Le rapport des autorisations de site dans toute l'organisation est un instantané des structures d'autorisations actuelles de SharePoint et OneDrive. Il aide à repérer les sites avec un accès large avant de savoir quelle identité ou quel lien examiner."
+  wrong:
+    a: "Le rapport des liens de partage suit les liens créés récemment. C'est une vue d'activité, pas une liste complète des autorisations actuelles."
+    c: "Le rapport utilisateur ou groupe exige une identité précise et indique les sites auxquels elle peut accéder. Il ne fournit pas l'inventaire initial du tenant décrit ici."
+    d: "Le rapport Tout le monde, sauf les utilisateurs externes, suit les partages récents avec des utilisateurs internes. Il ne couvre pas toutes les voies d'autorisation et ne remplace pas l'instantané."

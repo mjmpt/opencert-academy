@@ -1,0 +1,20 @@
+id: ab900-q-0007
+exam: ab-900
+lang: ko
+scenario: 한 직원이 다단계 인증 프롬프트 이후 Microsoft 365 로그인이 차단되었다고 신고했습니다. 관리자는 액세스를 변경하기 전에 정책 결과를 파악해야 합니다.
+question: 로그인 이벤트와 Conditional Access 세부 정보를 어디에서 검사해야 합니까?
+options:
+- id: a
+  text: SharePoint 라이브러리 버전 기록
+- id: b
+  text: Exchange 배포 그룹 구성원 자격
+- id: c
+  text: Microsoft Entra 로그인 로그
+- id: d
+  text: Microsoft 365 서비스 상태 기록만 확인
+explanation:
+  correct: Microsoft Entra 로그인 로그 이벤트에는 해당 시도의 인증 및 Conditional Access 세부 정보가 포함됩니다.
+  wrong:
+    a: 버전 기록은 문서 변경 사항을 기록하며 ID 로그인 결정을 보여 주지 않습니다.
+    b: 배포 그룹 구성원 자격은 메일 전달을 제어하며 로그인 정책 결과를 표시하지 않습니다.
+    d: 서비스 상태 기록은 서비스 장애를 보여 줄 수 있지만 개별 사용자의 로그인 이벤트 세부 정보를 대신하지 못합니다.

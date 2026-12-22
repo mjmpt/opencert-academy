@@ -1,0 +1,119 @@
+# Facts checked on Microsoft Learn on 2026-12-22.
+checked: 2026-12-22
+
+exams:
+  - id: ab-900
+    vendor: Microsoft
+    name: "Microsoft 365 Certified: Copilot and Agent Administration Fundamentals"
+    code: AB-900
+    version: "skills measured as of 2026-10-14"
+    target_for_content: true
+    exam_languages: [en, ar-SA, ja, zh-Hans, zh-Hant, ko, de, fr, id, it, pt-BR, ru, es]
+    language_notes: "Localized versions are updated about eight weeks after the English version. Candidates can request 30 extra minutes if their preferred language is not available."
+    question_count: not stated
+    duration_minutes: 45
+    passing_score: "700 or greater"
+    aliases: ["Copilot and Agent Administration Fundamentals", "Microsoft 365 Copilot and Agent Administration Fundamentals", "AB900"]
+    practice: { questions: 45, minutes: 45, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "Microsoft does not publish an exam question count. The 45-question timed practice draw is an OpenCert Academy estimate." }
+    price_usd: "not stated (varies by country or region)"
+    retirement: not stated
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/copilot-and-agent-administration-fundamentals/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+    skills_checked: 2026-12-22
+    domains:
+      - id: ab900-1
+        name: Identify the core features and objects of Microsoft 365 services
+        weight: "30-35%"
+        objectives:
+          - id: ab900-1.1
+            name: Identify the core objects of Microsoft 365 services
+            skills:
+              - { id: ab900-1.1.1, name: "Explain how license types assigned to users and groups affect access to Microsoft 365 features" }
+              - { id: ab900-1.1.2, name: "Explore organization configurations by using the Microsoft 365 admin center, including domain names and organization settings" }
+              - { id: ab900-1.1.3, name: "Identify Exchange admin center objects, including mailboxes and distribution groups" }
+              - { id: ab900-1.1.4, name: "Identify SharePoint admin center objects, including sites, libraries, and folders" }
+              - { id: ab900-1.1.5, name: "Identify appropriate roles and permissions for SharePoint sites" }
+              - { id: ab900-1.1.6, name: "Identify Teams admin center objects, including teams, channels, and policies" }
+          - id: ab900-1.2
+            name: Understand the Microsoft 365 security principles
+            skills:
+              - { id: ab900-1.2.1, name: Explain core Zero Trust principles }
+              - { id: ab900-1.2.2, name: Understand authorization }
+              - { id: ab900-1.2.3, name: Understand authentication methods }
+              - { id: ab900-1.2.4, name: Understand threat protection and intelligence }
+              - { id: ab900-1.2.5, name: Understand features and capabilities of Microsoft Defender XDR }
+          - id: ab900-1.3
+            name: Identify the core security features of Microsoft 365 services
+            skills:
+              - { id: ab900-1.3.1, name: Understand features and capabilities of Microsoft Entra ID }
+              - { id: ab900-1.3.2, name: Understand Conditional Access policies }
+              - { id: ab900-1.3.3, name: Understand the purpose and benefits of SSO }
+              - { id: ab900-1.3.4, name: Identify when to use users and groups as security objects }
+              - { id: ab900-1.3.5, name: Identify tools to troubleshoot sign-in issues, including MFA, Conditional Access, and risky sign-ins }
+              - { id: ab900-1.3.6, name: Interpret Identity Secure Score in Microsoft Entra ID }
+              - { id: ab900-1.3.7, name: Use tools to review audit logs for user and admin activity }
+              - { id: ab900-1.3.8, name: Identify the role of Privileged Identity Management }
+              - { id: ab900-1.3.9, name: Understand app registrations and enterprise applications }
+      - id: ab900-2
+        name: Understand data protection and governance tasks for Microsoft 365 and Copilot
+        weight: "35-40%"
+        objectives:
+          - id: ab900-2.1
+            name: Understand Microsoft Purview
+            skills:
+              - { id: ab900-2.1.1, name: "Understand Information Protection, DLP, Insider Risk Management, Communication Compliance, DSPM for AI, and Data Lifecycle Management" }
+              - { id: ab900-2.1.2, name: Identify use cases for sensitivity labels }
+              - { id: ab900-2.1.3, name: Understand data classification }
+              - { id: ab900-2.1.4, name: Understand retention }
+          - id: ab900-2.2
+            name: Understand data security implications of Copilot
+            skills:
+              - { id: ab900-2.2.1, name: Understand how Copilot accesses data }
+              - { id: ab900-2.2.2, name: Understand how Microsoft Graph influences Copilot responses }
+              - { id: ab900-2.2.3, name: Understand how permissions and Microsoft 365, Purview, and Defender controls help protect Copilot }
+              - { id: ab900-2.2.4, name: Understand responsible AI principles }
+          - id: ab900-2.3
+            name: Identify data protection and governance risks for Microsoft 365 and Copilot
+            skills:
+              - { id: ab900-2.3.1, name: Identify compliance risks and recommendations in Compliance Manager }
+              - { id: ab900-2.3.2, name: Identify sensitive information in Data Explorer }
+              - { id: ab900-2.3.3, name: Identify risks by using Insider Risk Management }
+              - { id: ab900-2.3.4, name: Identify and respond to DLP alerts }
+              - { id: ab900-2.3.5, name: Identify Communication Compliance policy violations }
+              - { id: ab900-2.3.6, name: Identify user activities in Activity explorer }
+              - { id: ab900-2.3.7, name: Discover and manage AI activity by using DSPM for AI }
+              - { id: ab900-2.3.8, name: Search for files and emails by using Content search in Microsoft Purview eDiscovery }
+          - id: ab900-2.4
+            name: Identify and monitor oversharing in SharePoint in Microsoft 365
+            skills:
+              - { id: ab900-2.4.1, name: Identify tools to troubleshoot oversharing in an organization }
+              - { id: ab900-2.4.2, name: Run a data access governance report in SharePoint }
+              - { id: ab900-2.4.3, name: Understand features and capabilities of SharePoint Advanced Management, including restricted access control }
+      - id: ab900-3
+        name: Perform basic administrative tasks for Copilot and agents
+        weight: "25-30%"
+        objectives:
+          - id: ab900-3.1
+            name: Understand features and capabilities of Copilot and agents
+            skills:
+              - { id: ab900-3.1.1, name: Compare built-in Copilot capabilities and agents }
+              - { id: ab900-3.1.2, name: Compare monthly license and pay-as-you-go models, including SharePoint }
+              - { id: ab900-3.1.3, name: Identify Copilot features that can be enabled or disabled }
+              - { id: ab900-3.1.4, name: Identify use cases for Researcher }
+              - { id: ab900-3.1.5, name: Identify use cases for Analyst }
+              - { id: ab900-3.1.6, name: Identify use cases for custom agents }
+          - id: ab900-3.2
+            name: Perform basic administrative tasks for Copilot
+            skills:
+              - { id: ab900-3.2.1, name: Assign Copilot licenses }
+              - { id: ab900-3.2.2, name: Monitor and manage pay-as-you-go billing policies }
+              - { id: ab900-3.2.3, name: Monitor usage and adoption using Copilot Analytics and the Microsoft 365 admin center }
+              - { id: ab900-3.2.4, name: Manage prompts by saving, sharing, scheduling, and deleting them }
+          - id: ab900-3.3
+            name: Perform basic administrative tasks for agents
+            skills:
+              - { id: ab900-3.3.1, name: Configure user access to agents }
+              - { id: ab900-3.3.2, name: Create an agent }
+              - { id: ab900-3.3.3, name: Understand agent approval processes }
+              - { id: ab900-3.3.4, name: Monitor agent usage, operational insights, and lifecycle in admin centers }

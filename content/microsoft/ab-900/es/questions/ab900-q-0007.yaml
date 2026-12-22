@@ -1,0 +1,16 @@
+id: ab900-q-0007
+exam: ab-900
+lang: es
+scenario: "Un empleado informa un inicio de sesión bloqueado en Microsoft 365 después de recibir una solicitud de autenticación multifactor. El administrador necesita identificar el resultado de la política antes de modificar el acceso."
+question: "¿Dónde debe inspeccionar el administrador el evento de inicio de sesión y sus detalles de Conditional Access?"
+options:
+  - { id: a, text: "Historial de versiones de la biblioteca de SharePoint" }
+  - { id: b, text: "Pertenencia del grupo de distribución de Exchange" }
+  - { id: c, text: "Registros de inicio de sesión de Microsoft Entra" }
+  - { id: d, text: "Solo historial de estado del servicio de Microsoft 365" }
+explanation:
+  correct: "El evento del registro de inicio de sesión de Microsoft Entra contiene los detalles de autenticación y de Conditional Access del intento."
+  wrong:
+    a: "El historial de versiones registra cambios de documentos, no decisiones de inicio de sesión de identidad."
+    b: "La pertenencia a un grupo de distribución controla la entrega de correo y no muestra el resultado de una política de inicio de sesión."
+    d: "El estado del servicio puede mostrar incidentes de servicio, pero no reemplaza la revisión de los detalles del evento del usuario."

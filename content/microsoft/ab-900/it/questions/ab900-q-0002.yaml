@@ -1,0 +1,16 @@
+id: ab900-q-0002
+exam: ab-900
+lang: it
+scenario: "Un nuovo analista ha una licenza Microsoft 365 assegnata ma non riesce ad aprire il sito di pianificazione trimestrale. I suoi colleghi riescono ad aprirlo."
+question: "Che cosa dovrebbe controllare per prima cosa l'amministratore?"
+options:
+  - { id: a, text: "Se il dominio dell'organizzazione è elencato nel Teams admin center" }
+  - { id: b, text: "Se l'analista è membro del sito o di un gruppo con accesso al sito" }
+  - { id: c, text: "Se un gruppo di distribuzione possiede la casella di posta dell'analista" }
+  - { id: d, text: "Se l'analista ha una policy Teams che consente i canali privati" }
+explanation:
+  correct: "Una licenza rende disponibili le funzionalità incluse, ma appartenenza al sito o autorizzazioni controllano comunque l'accesso a questa risorsa."
+  wrong:
+    a: "La configurazione di dominio e organizzazione non è il primo aspetto da indagare per l'accesso a un singolo sito."
+    c: "La proprietà della casella di posta non concede autorizzazioni sul sito SharePoint."
+    d: "Una policy sui canali di Teams non concede accesso al sito di pianificazione."

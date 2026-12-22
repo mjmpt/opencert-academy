@@ -1,0 +1,16 @@
+id: ab900-q-0030
+exam: ab-900
+lang: it
+scenario: "Un project manager vuole che solo i responsabili di progetto possano aggiungere membri a un sito SharePoint. Gli altri membri devono continuare a lavorare sui documenti."
+question: "Quale approccio è più appropriato?"
+options:
+  - { id: a, text: "Rendere ogni membro del sito amministratore del tenant" }
+  - { id: b, text: "Usare i ruoli e le autorizzazioni del sito che distinguono i proprietari dai membri" }
+  - { id: c, text: "Creare un gruppo di distribuzione Exchange e usarlo come proprietario del sito" }
+  - { id: d, text: "Modificare l'impostazione di verifica del dominio del tenant" }
+explanation:
+  correct: "I ruoli e le autorizzazioni di un sito SharePoint consentono di separare le responsabilità del proprietario dalla normale appartenenza."
+  wrong:
+    a: "I privilegi di amministratore del tenant sono eccessivi e non applicano la separazione più circoscritta dei ruoli del sito richiesta dal progetto."
+    c: "Un gruppo di distribuzione di Exchange instrada i messaggi. Non può essere il ruolo di proprietario di un sito SharePoint."
+    d: "La verifica del dominio configura i domini del tenant, non chi può gestire i membri del sito."

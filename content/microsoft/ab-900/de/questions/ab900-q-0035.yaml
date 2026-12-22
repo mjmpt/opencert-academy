@@ -1,0 +1,16 @@
+id: ab900-q-0035
+exam: ab-900
+lang: de
+scenario: "Mitarbeitende können sich einmal beim Identitätsanbieter der Organisation anmelden und anschließend zwei zugewiesene SaaS-Apps öffnen."
+question: "Welche Funktion erklärt die reduzierten wiederholten Anmeldeaufforderungen?"
+options:
+  - { id: a, text: "Eine Verteilergruppe, die Zugriff auf jede App gewährt" }
+  - { id: b, text: "Eine Vertraulichkeitsbezeichnung für die Benutzer" }
+  - { id: c, text: "Single Sign-On, während Anwendungszuweisung und Autorisierung weiterhin gelten" }
+  - { id: d, text: "Ein Audit-Protokoll, das Benutzer bei Anwendungen anmeldet" }
+explanation:
+  correct: "SSO nutzt die Authentifizierung über verbundene Apps hinweg weiter, wobei jede App ihre eigenen Zuweisungs- und Autorisierungsregeln behält."
+  wrong:
+    a: "Eine Verteilergruppe stellt Nachrichten an ihre Mitglieder zu. Sie authentifiziert Benutzer nicht an mehreren Apps."
+    b: "Vertraulichkeitsbezeichnungen klassifizieren oder schützen Informationen. Sie verringern keine Anmeldeaufforderungen."
+    d: "Auditprotokolle erfassen Aktivitäten im Nachhinein. Sie melden Benutzer nicht an und bieten kein SSO."

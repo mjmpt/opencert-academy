@@ -1,0 +1,20 @@
+id: ab900-q-0027
+exam: ab-900
+lang: zh-hant
+scenario: 一位管理員需要執行全租用戶治理動作，另一位專家則需要 Copilot Studio 代理的耗用量指標。
+question: 哪一組入口網站配對最符合需求？
+options:
+- id: a
+  text: 兩項工作皆使用 SharePoint admin center
+- id: b
+  text: 使用 Exchange admin center 進行核准，使用 Microsoft Entra 登入記錄查看代理耗用量
+- id: c
+  text: 使用 Microsoft 365 admin center 進行代理治理，使用 Power Platform admin center 查看耗用量分析
+- id: d
+  text: 兩項工作皆使用 Microsoft Purview Data Explorer
+explanation:
+  correct: Microsoft 365 admin center 提供代理治理檢視，而 Power Platform admin center 包含相關代理的耗用量與容量分析。
+  wrong:
+    a: SharePoint admin center 用於管理 SharePoint，不會提供情境所需的全租用戶代理治理與 Copilot Studio 使用量和容量分析。
+    b: Exchange 管理郵件，而 Entra sign-in logs 不會提供代理使用量和容量分析。
+    d: Data Explorer 可找出敏感內容，不會核准代理或報告其容量使用情形。

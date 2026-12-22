@@ -1,0 +1,16 @@
+id: ab900-q-0054
+exam: ab-900
+lang: de
+scenario: "Ein verbrauchsbasierter Copilot Studio-Agent verzeichnet steigende Nachrichtennutzung. Die Finanzabteilung benötigt Sitzungs- und Kapazitätsinformationen."
+question: "Welcher Berichtsbereich ist am besten geeignet?"
+options:
+  - { id: a, text: "Ausschließlich der SharePoint-Websitenutzungsbericht" }
+  - { id: b, text: "Analysen im Power Platform admin center für den unterstützten Agent" }
+  - { id: c, text: "Microsoft Entra Identity Secure Score" }
+  - { id: d, text: "Ausschließlich das Exchange-Postfach-Audit-Protokoll" }
+explanation:
+  correct: "Power Platform-Analysen enthalten Verbrauchs- und Kapazitätsberichte für unterstützte Agents."
+  wrong:
+    a: "SharePoint-Nutzungsberichte beschreiben Websiteaktivitäten, nicht Sitzungs- oder Kapazitätsdaten eines verbrauchsabhängigen Copilot-Studio-Agents."
+    c: "Identity Secure Score zeigt die Identitätssicherheitslage, nicht Nachrichten, Sitzungen oder Kapazität eines Agents."
+    d: "Ein Exchange-Postfachaudit erfasst E-Mail-Aktivitäten, nicht den Verbrauch des Agents."

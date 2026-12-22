@@ -1,0 +1,16 @@
+id: ab900-q-0053
+exam: ab-900
+lang: de
+scenario: "Eine Anfrage zur Veröffentlichung eines Drittanbieter-Agents ist offen. Der Antragsteller kann nicht erklären, warum der Agent breite Anwendungsberechtigungen benötigt."
+question: "Was sollte der Administrator tun?"
+options:
+  - { id: a, text: "Die Genehmigung pausieren und Zweck, Besitzer sowie den geringsten erforderlichen Berechtigungsumfang anfordern" }
+  - { id: b, text: "Genehmigen, weil der Herausgeber im Marketplace aufgeführt ist" }
+  - { id: c, text: "Die Berechtigungen erteilen und im nächsten Jahr prüfen" }
+  - { id: d, text: "Den Antragsteller bitten, eine Verteilergruppe zu erstellen" }
+explanation:
+  correct: "Eine Genehmigung sollte von einem klaren Zweck, Besitzer, Zielkreis, angeforderten Berechtigungen und der Freigabe durch den Quellenbesitzer abhängen."
+  wrong:
+    b: "Ein Eintrag auf dem Marketplace belegt nicht, dass die angeforderten Anwendungsberechtigungen für diesen Mandanten nötig oder sicher sind."
+    c: "Breite Berechtigungen zu erteilen, bevor der Zweck geklärt ist, schafft vermeidbares Risiko. Prüfen und begrenzen Sie den Umfang vor der Genehmigung."
+    d: "Eine Verteilergruppe kann Empfänger ordnen, erklärt oder genehmigt aber keine Anwendungsberechtigungen des Agents."

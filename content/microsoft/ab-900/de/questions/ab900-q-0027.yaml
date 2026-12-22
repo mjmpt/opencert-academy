@@ -1,0 +1,16 @@
+id: ab900-q-0027
+exam: ab-900
+lang: de
+scenario: "Ein Administrator benötigt mandantenweite Governance-Aktionen für Agents, und ein anderer Spezialist braucht Verbrauchskennzahlen für Copilot Studio-Agents."
+question: "Welche Portalkombination passt am besten?"
+options:
+  - { id: a, text: "SharePoint admin center sowohl für Governance als auch für Nachrichtenkapazität" }
+  - { id: b, text: "Exchange admin center für Genehmigungen und Microsoft Entra-Anmeldeprotokolle für Agent-Verbrauch" }
+  - { id: c, text: "Microsoft 365 admin center für Agent-Governance und Power Platform admin center für Verbrauchsanalysen" }
+  - { id: d, text: "Microsoft Purview Data Explorer sowohl für Genehmigungen als auch für Agent-Kapazität" }
+explanation:
+  correct: "Das Microsoft 365 admin center bietet Governance-Ansichten für Agents, während das Power Platform admin center Verbrauchs- und Kapazitätsanalysen für entsprechende Agents bereitstellt."
+  wrong:
+    a: "Das SharePoint admin center verwaltet SharePoint, aber nicht die gesamte Agent-Governance und Copilot-Studio-Verbrauchsanalysen im beschriebenen Ablauf."
+    b: "Exchange verwaltet E-Mail, und Entra-Anmeldeprotokolle liefern keine Verbrauchs- und Kapazitätsanalysen für Agents."
+    d: "Data Explorer findet vertrauliche Inhalte. Es genehmigt keine Agents und meldet keine Kapazität."

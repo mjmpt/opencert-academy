@@ -1,0 +1,20 @@
+id: ab900-q-0023
+exam: ab-900
+lang: ja
+scenario: 財務部門が、ライセンスユーザーが実際に Copilot を使っているか、どのアプリで利用が見られるか知りたいと考えています。
+question: 管理者が最初に参照すべきソースはどれですか。
+options:
+- id: a
+  text: Microsoft Entra 監査ログのみ
+- id: b
+  text: SharePoint データアクセスガバナンスレポート
+- id: c
+  text: Microsoft 365 admin center の Copilot 利用状況レポート
+- id: d
+  text: eDiscovery レビューセット分析
+explanation:
+  correct: 管理センターの Copilot 利用状況レポートは、有効ユーザーに対する定着状況とアプリ利用指標を提供します。
+  wrong:
+    a: Entra audit records は ID 調査に役立ちますが、アプリ別の Copilot アクティビティを示す使用状況ビューではありません。
+    b: Data access governance reports は SharePoint のアクセスと共有を調べます。Copilot の利用状況は測定しません。
+    d: eDiscovery analytics はケースコンテンツのレビューを支援します。Copilot 使用状況のソースではありません。

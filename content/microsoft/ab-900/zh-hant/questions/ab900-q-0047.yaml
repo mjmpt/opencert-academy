@@ -1,0 +1,20 @@
+id: ab900-q-0047
+exam: ab-900
+lang: zh-hant
+scenario: 志工可能只會偶爾使用 Microsoft Copilot Chat。財務部門希望將費用歸屬於特定的志工群組。
+question: 哪一種管理做法最相關？
+options:
+- id: a
+  text: 將 Global Administrator 指派給志工群組
+- id: b
+  text: 建立計費原則但不將其連線至任何服務
+- id: c
+  text: 評估受支援的隨用隨付設定，建立限定範圍的計費原則並連線至服務
+- id: d
+  text: 使用敏感度標籤來分攤 Copilot 費用
+explanation:
+  correct: 隨用隨付可透過限定使用者範圍並連線至受支援服務的計費原則來運作。
+  wrong:
+    a: Global Administrator 會授與廣泛的租用戶權限，不是用來控制偶爾使用 Copilot Chat 的費用範圍所需的權限。
+    b: 未連線到服務的隨用隨付原則無法將使用量關聯到志工群組。
+    d: 敏感度標籤會分類或保護資訊，不會分配計量使用成本。

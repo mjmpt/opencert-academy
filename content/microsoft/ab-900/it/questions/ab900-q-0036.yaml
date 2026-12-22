@@ -1,0 +1,16 @@
+id: ab900-q-0036
+exam: ab-900
+lang: it
+scenario: "Una richiesta di audit chiede chi abbia aggiunto ieri un utente a un gruppo di amministratori."
+question: "Quale record di Microsoft Entra risponde meglio alla domanda?"
+options:
+  - { id: a, text: "Sign-in logs filtrati per gli accessi riusciti" }
+  - { id: b, text: "Dashboard di Identity Secure Score" }
+  - { id: c, text: "Report di utilizzo di Microsoft 365 Copilot" }
+  - { id: d, text: "Audit logs filtrati per le modifiche di appartenenza ai gruppi" }
+explanation:
+  correct: "I log di audit (audit logs) registrano modifiche alla directory come aggiornamenti dei gruppi e identificano i dettagli di attore e destinazione."
+  wrong:
+    a: "I log di accesso mostrano i tentativi di autenticazione, non chi ha modificato l'appartenenza al gruppo."
+    b: "Identity Secure Score riepiloga le azioni di postura consigliate, non chi ha eseguito una modifica specifica e quando."
+    c: "I report di utilizzo Copilot misurano l'attività del prodotto e non registrano le modifiche ai gruppi fatte dall'amministratore."

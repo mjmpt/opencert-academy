@@ -1,0 +1,16 @@
+id: ab900-q-0008
+exam: ab-900
+lang: it
+scenario: "Un'organizzazione vuole che gli amministratori idonei attivino un ruolo privilegiato solo quando un'attività di manutenzione pianificata lo richiede."
+question: "Quale funzionalità di Microsoft Entra corrisponde meglio a questo modello di accesso?"
+options:
+  - { id: a, text: "Un gruppo di distribuzione con tutti gli amministratori come membri" }
+  - { id: b, text: "Una licenza Microsoft 365 assegnata a ogni dipendente" }
+  - { id: c, text: "Single sign-on per l'applicazione di manutenzione" }
+  - { id: d, text: "Privileged Identity Management con attivazione di ruoli idonei" }
+explanation:
+  correct: "PIM può fornire un'attivazione controllata e just-in-time dei ruoli privilegiati per gli utenti idonei."
+  wrong:
+    a: "Un gruppo di distribuzione recapita email e non attiva ruoli privilegiati."
+    b: "Una licenza di prodotto non fornisce l'attivazione a tempo di ruoli privilegiati."
+    c: "L'SSO può semplificare l'autenticazione ma non gestisce idoneità o attivazione dei ruoli privilegiati."

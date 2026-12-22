@@ -1,0 +1,20 @@
+id: ab900-q-0016
+exam: ab-900
+lang: ja
+scenario: コンプライアンスマネージャーが、選択したデータ保護評価への適合度を高めるために計画されたアクションと、それぞれの所有者が誰かを確認したいと考えています。
+question: 最も適したツールはどれですか。
+options:
+- id: a
+  text: Microsoft Purview Data Explorer
+- id: b
+  text: Microsoft Entra サインインログ
+- id: c
+  text: SharePoint バージョン履歴
+- id: d
+  text: Microsoft Purview Compliance Manager の改善アクション
+explanation:
+  correct: Compliance Manager は、所有者を割り当てて証拠とともに追跡できる推奨改善アクションを提供します。
+  wrong:
+    a: Data Explorer は機密コンテンツの特定に役立ちます。計画された制御の改善や責任者は管理しません。
+    b: Sign-in logs は ID イベントの調査に役立ちます。Compliance Manager の改善アクションは追跡しません。
+    c: SharePoint version history はドキュメントの変更を記録します。コンプライアンス修正作業の割り当てや追跡には使いません。

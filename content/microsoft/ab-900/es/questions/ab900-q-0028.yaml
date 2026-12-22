@@ -1,0 +1,16 @@
+id: ab900-q-0028
+exam: ab-900
+lang: es
+scenario: "Un empleado nuevo tiene una licencia asignada pero no puede abrir el equipo de Teams del proyecto. El propietario del sitio confirma que el empleado no pertenece al grupo de miembros del proyecto."
+question: "¿Qué cambio resuelve la brecha de acceso al recurso?"
+options:
+  - { id: a, text: "Asignar al empleado una segunda copia de la misma licencia de producto" }
+  - { id: b, text: "Cambiar el dominio de correo electrónico de la organización" }
+  - { id: c, text: "Crear un grupo de distribución para anuncios del proyecto" }
+  - { id: d, text: "Agregar al empleado al grupo aprobado de miembros del proyecto" }
+explanation:
+  correct: "El usuario necesita la pertenencia aprobada por el propietario del recurso. Una licencia no concede acceso a este equipo o sitio."
+  wrong:
+    a: "Una segunda copia de la misma licencia no añade la pertenencia que falta para acceder al equipo del proyecto."
+    b: "Cambiar el dominio de correo del tenant no convierte al empleado en miembro del recurso del proyecto."
+    c: "Un grupo de distribución puede enviar avisos, pero no concede acceso al equipo del proyecto."

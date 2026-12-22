@@ -1,0 +1,16 @@
+id: ab900-q-0039
+exam: ab-900
+lang: pt-br
+scenario: "Um proprietário de política quer reduzir o compartilhamento acidental de arquivos confidenciais em locais selecionados do Microsoft 365."
+question: "Qual controle foi projetado para essa finalidade?"
+options:
+  - { id: a, text: "Um registro de aplicativo do Entra sem política de dados" }
+  - { id: b, text: "Uma configuração de histórico de versões do SharePoint" }
+  - { id: c, text: "Uma política de DLP do Microsoft Purview com escopo definido" }
+  - { id: d, text: "Um grupo de distribuição do Microsoft 365" }
+explanation:
+  correct: "As políticas de DLP podem identificar, monitorar e ajudar a proteger informações confidenciais nos locais configurados."
+  wrong:
+    a: "Um registro de aplicativo define uma identidade de aplicativo. Não inspeciona nem limita compartilhamentos de arquivos confidenciais por uma política DLP."
+    b: "O histórico de versões pode restaurar versões anteriores, mas não detecta nem impede o compartilhamento de informações confidenciais."
+    d: "Um grupo de distribuição encaminha mensagens. Não aplica regras de prevenção contra perda de dados."

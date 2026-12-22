@@ -1,0 +1,20 @@
+id: ab900-q-0044
+exam: ab-900
+lang: zh-hant
+scenario: 一項 Communication Compliance 原則標記了一則訊息。指派的檢閱人員必須判斷它是否違反已設定的原則。
+question: 接下來應該怎麼做？
+options:
+- id: a
+  text: 假設發訊者懷有惡意意圖
+- id: b
+  text: 在檢查比對內容前直接刪除該使用者的信箱
+- id: c
+  text: 使用 Identity Secure Score 決定該訊息是否合規
+- id: d
+  text: 使用已指派的檢閱人員存取權，檢閱原則比對與訊息脈絡
+explanation:
+  correct: 檢閱人員應在指派的角色下檢查原則條件與相關脈絡。
+  wrong:
+    a: 原則相符不代表已證明意圖。審查者必須先檢查郵件和相關情境再做判斷。
+    b: 檢閱命中結果前就刪除信箱並不合比例，還可能摧毀相關證據。
+    c: Identity Secure Score 衡量身分識別安全性狀態，無法判斷郵件是否違反 Communication Compliance 原則。

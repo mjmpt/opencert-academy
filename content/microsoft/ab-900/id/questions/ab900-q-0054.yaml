@@ -1,0 +1,16 @@
+id: ab900-q-0054
+exam: ab-900
+lang: id
+scenario: "Agen Copilot Studio berbasis konsumsi mengalami peningkatan penggunaan pesan. Tim keuangan membutuhkan informasi sesi dan kapasitas."
+question: "Area pelaporan manakah yang paling tepat?"
+options:
+  - { id: a, text: "Laporan penggunaan situs SharePoint saja" }
+  - { id: b, text: "Analitik Power Platform admin center untuk agen yang didukung" }
+  - { id: c, text: "Microsoft Entra Identity Secure Score" }
+  - { id: d, text: "Log audit kotak surat Exchange saja" }
+explanation:
+  correct: "Analitik Power Platform mencakup pelaporan konsumsi dan kapasitas untuk agen yang didukung."
+  wrong:
+    a: "Laporan penggunaan situs SharePoint menjelaskan aktivitas situs, bukan data sesi atau kapasitas agent Copilot Studio berbasis konsumsi."
+    c: "Identity Secure Score melaporkan postur keamanan identitas, bukan pesan, sesi, atau kapasitas agent."
+    d: "Audit mailbox Exchange mencatat aktivitas email, bukan konsumsi agent."

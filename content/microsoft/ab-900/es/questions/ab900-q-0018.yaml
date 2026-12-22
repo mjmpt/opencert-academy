@@ -1,0 +1,16 @@
+id: ab900-q-0018
+exam: ab-900
+lang: es
+scenario: "Un equipo legal tiene un caso aprobado para localizar mensajes y documentos de dos custodios durante un periodo definido."
+question: "¿Qué enfoque es el adecuado?"
+options:
+  - { id: a, text: "Examinar todos los buzones de empleados sin caso ni límite de fechas" }
+  - { id: b, text: "Usar la búsqueda del caso de eDiscovery con custodios, ubicaciones y alcance de consulta aprobados" }
+  - { id: c, text: "Usar Activity Explorer como sustituto completo de la búsqueda de contenido" }
+  - { id: d, text: "Usar métricas de uso de Copilot para exportar los documentos" }
+explanation:
+  correct: "eDiscovery respalda búsquedas autorizadas basadas en casos en custodios y ubicaciones de contenido seleccionadas."
+  wrong:
+    a: "Una búsqueda sin límites excede los custodios y el período aprobados. Mantenga la búsqueda dentro del alcance del caso."
+    c: "Activity Explorer informa sobre la actividad de usuarios. No sustituye la recopilación y búsqueda del contenido pertinente de archivos y correo."
+    d: "Las métricas de uso de Copilot muestran adopción o actividad. No localizan ni exportan documentos del caso."

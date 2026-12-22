@@ -1,0 +1,16 @@
+id: ab900-q-0055
+exam: ab-900
+lang: id
+scenario: "Administrator SharePoint diminta menemukan situs dengan akses saat ini yang terlalu luas di seluruh tenant. Administrator belum mengetahui pengguna atau grup mana yang menyebabkan paparan tersebut."
+question: "Laporan mana yang sebaiknya digunakan terlebih dahulu?"
+options:
+  - { id: a, text: "Laporan aktivitas sharing links karena mencantumkan semua izin saat ini di semua situs" }
+  - { id: b, text: "Laporan snapshot izin situs di seluruh organisasi" }
+  - { id: c, text: "Laporan izin situs untuk pengguna atau grup tanpa memilih pengguna atau grup" }
+  - { id: d, text: "Laporan aktivitas Shared with Everyone except external users karena merupakan inventaris izin lengkap" }
+explanation:
+  correct: "Laporan izin situs di seluruh organisasi memberikan snapshot struktur izin saat ini di SharePoint dan OneDrive. Laporan ini membantu menemukan situs dengan akses luas sebelum identitas atau tautan yang perlu ditinjau diketahui."
+  wrong:
+    a: "Laporan sharing links melacak tautan yang baru dibuat. Laporan ini menunjukkan aktivitas, bukan daftar lengkap izin saat ini."
+    c: "Laporan pengguna atau grup memerlukan identitas tertentu dan menjawab situs mana yang dapat diakses identitas itu. Laporan ini bukan inventaris awal seluruh tenant."
+    d: "Laporan Everyone except external users melacak sharing terbaru kepada pengguna internal. Laporan ini tidak mencakup semua jalur izin dan tidak menggantikan laporan snapshot."

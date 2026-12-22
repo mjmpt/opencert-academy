@@ -1,0 +1,16 @@
+id: ab900-q-0007
+exam: ab-900
+lang: fr
+scenario: "Un employé signale un blocage de sa connexion Microsoft 365 après une invite d'authentification multifacteur. L'administrateur doit identifier le résultat de la stratégie avant de modifier l'accès."
+question: "Où l'administrateur doit-il consulter l'événement de connexion et ses détails Conditional Access ?"
+options:
+  - { id: a, text: "L'historique des versions de la bibliothèque SharePoint" }
+  - { id: b, text: "L'appartenance au groupe de distribution Exchange" }
+  - { id: c, text: "Les journaux de connexion Microsoft Entra" }
+  - { id: d, text: "L'historique de l'état de service Microsoft 365 uniquement" }
+explanation:
+  correct: "L'événement du journal de connexion Microsoft Entra contient les détails d'authentification et de Conditional Access pour la tentative."
+  wrong:
+    a: "L'historique des versions enregistre les modifications de documents, et non les décisions de connexion d'identité."
+    b: "L'appartenance à un groupe de distribution régit la livraison du courrier et n'affiche pas le résultat d'une stratégie de connexion."
+    d: "L'état de service signale des incidents de plateforme, mais ne remplace pas l'examen de l'événement propre à l'utilisateur."

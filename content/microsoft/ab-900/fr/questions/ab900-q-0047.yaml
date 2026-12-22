@@ -1,0 +1,16 @@
+id: ab900-q-0047
+exam: ab-900
+lang: fr
+scenario: "Un bénévole peut utiliser Microsoft Copilot Chat seulement occasionnellement. La finance souhaite rattacher les coûts à un groupe défini de bénévoles."
+question: "Quelle approche administrative est la plus pertinente ?"
+options:
+  - { id: a, text: "Attribuer le rôle Global Administrator au groupe des bénévoles" }
+  - { id: b, text: "Créer une stratégie de facturation sans la relier à un service" }
+  - { id: c, text: "Évaluer une configuration prise en charge de facturation à l'usage avec une stratégie ciblée reliée au service" }
+  - { id: d, text: "Utiliser une étiquette de sensibilité pour répartir les coûts de Copilot" }
+explanation:
+  correct: "La facturation à l'usage utilise une stratégie de facturation ciblant les utilisateurs et reliée à un service pris en charge."
+  wrong:
+    a: "Global Administrator donne une autorité étendue sur le tenant et n'est pas nécessaire pour limiter les coûts ponctuels de Copilot Chat."
+    b: "Une stratégie de facturation non reliée à un service ne peut pas associer la consommation au groupe de bénévoles."
+    d: "Une étiquette de confidentialité classe ou protège les informations. Elle n'affecte pas les coûts d'utilisation mesurée."

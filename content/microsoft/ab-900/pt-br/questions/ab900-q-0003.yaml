@@ -1,0 +1,16 @@
+id: ab900-q-0003
+exam: ab-900
+lang: pt-br
+scenario: "Um chamado de suporte informa que um usuário não consegue usar um recurso de reunião no Teams. O usuário já é membro da equipe correta."
+question: "Qual verificação é mais relevante em seguida?"
+options:
+  - { id: a, text: "Alterar as permissões da pasta do SharePoint do usuário" }
+  - { id: b, text: "Criar um grupo de distribuição no Exchange Online" }
+  - { id: c, text: "Revisar a política do Teams aplicada ao usuário" }
+  - { id: d, text: "Atribuir a propriedade do site no SharePoint admin center" }
+explanation:
+  correct: "Uma política do Teams pode controlar a disponibilidade de recursos do Teams para um usuário ou grupo."
+  wrong:
+    a: "As permissões de pasta regulam o conteúdo do SharePoint e não controlam um recurso de reunião do Teams."
+    b: "Um grupo de distribuição entrega email e não habilita recursos de reunião do Teams."
+    d: "A propriedade de um site do SharePoint não altera a política de recursos do Teams."

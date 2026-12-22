@@ -1,0 +1,16 @@
+id: ab900-q-0019
+exam: ab-900
+lang: pt-br
+scenario: "Um departamento precisa de um relatório com citações que compare vários documentos aprovados e fontes relevantes da web."
+question: "Qual recurso se encaixa melhor?"
+options:
+  - { id: a, text: "Analyst para análise numérica de tendências em dados fornecidos" }
+  - { id: b, text: "Um grupo de distribuição para acesso a documentos" }
+  - { id: c, text: "Researcher para pesquisa em várias etapas baseada em fontes" }
+  - { id: d, text: "Uma política de retenção para redação de relatórios" }
+explanation:
+  correct: "O Researcher foi projetado para pesquisas complexas que reúnem informações e produzem relatórios estruturados com citações."
+  wrong:
+    a: "Analyst serve à análise de dados fornecidos. A solicitação exige pesquisa em várias etapas em documentos e fontes da Web."
+    b: "Um grupo de distribuição é um objeto de mensagens. Não pesquisa nem compara materiais de origem."
+    d: "Uma política de retenção controla como as informações são mantidas ou descartadas. Não redige um relatório baseado em fontes."

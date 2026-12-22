@@ -1,0 +1,16 @@
+id: ab900-q-0006
+exam: ab-900
+lang: de
+scenario: "Der Sicherheitsdesk erhält zusammengehörige Warnungen zu einer Mitarbeiteridentität, einem Endpunkt und einer E-Mail. Die Organisation hat die entsprechenden Microsoft Defender-Dienste konfiguriert."
+question: "Welche Funktion ist darauf ausgelegt, diese Signale für die Untersuchung zu korrelieren?"
+options:
+  - { id: a, text: "Microsoft 365 group-Mitgliedschaft und geteilter Kalender" }
+  - { id: b, text: "Die Vorfalls- und Untersuchungsumgebung von Microsoft Defender XDR" }
+  - { id: c, text: "Eine SharePoint-Bibliotheksansicht und eine Dokumentenspalte" }
+  - { id: d, text: "Der Empfehlungsverlauf von Identity Secure Score" }
+explanation:
+  correct: "Defender XDR korreliert Signale unterstützter, verbundener Sicherheitsprodukte, um verwandte Warnungen und Assets gemeinsam zu untersuchen."
+  wrong:
+    a: "Eine Microsoft 365 group dient der Zusammenarbeit und ist keine produktübergreifende Sicherheitsuntersuchungsumgebung."
+    c: "Eine Bibliotheksansicht ordnet Dokumente und korreliert keine Sicherheitssignale."
+    d: "Identity Secure Score verfolgt Identitätsempfehlungen, keine produktübergreifenden Vorfallsnachweise."

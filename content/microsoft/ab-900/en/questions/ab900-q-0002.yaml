@@ -1,0 +1,44 @@
+id: ab900-q-0002
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A new analyst has an assigned Microsoft 365 license but cannot open the quarterly planning site. Their teammates
+  can open it.
+question: What should the administrator check first?
+options:
+- id: a
+  text: Whether the organization domain is listed in the Teams admin center
+- id: b
+  text: Whether the analyst is a member of the site or a group with site access
+- id: c
+  text: Whether a distribution group owns the analyst's mailbox
+- id: d
+  text: Whether the analyst has a Teams policy allowing private channels
+answer:
+- b
+explanation:
+  correct: A license makes entitled features available, but site membership or permissions still control access to this resource.
+  wrong:
+    a: Domain and organization configuration is not the first place to investigate one site's access.
+    c: Mailbox ownership does not grant SharePoint site permissions.
+    d: A Teams channel policy does not grant access to the planning site.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: 2026-12-19
+  expect:
+  - license types assigned to users and groups
+  - roles and permissions for sites
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: ab900-q-0016
+exam: ab-900
+lang: de
+scenario: "Ein Compliance-Manager fragt, welche geplanten Maßnahmen die Übereinstimmung mit einer ausgewählten Datenschutzbewertung verbessern können und wer für jede Maßnahme verantwortlich ist."
+question: "Welches Werkzeug passt am besten?"
+options:
+  - { id: a, text: "Microsoft Purview Data Explorer" }
+  - { id: b, text: "Microsoft Entra-Anmeldeprotokolle" }
+  - { id: c, text: "SharePoint-Versionsverlauf" }
+  - { id: d, text: "Verbesserungsmaßnahmen in Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Compliance Manager liefert empfohlene Verbesserungsmaßnahmen, die verantwortlichen Personen zugewiesen und mit Nachweisen verfolgt werden können."
+  wrong:
+    a: "Data Explorer hilft, vertrauliche Inhalte zu finden. Es verwaltet keine geplante Kontrollverbesserung mit zuständiger Person."
+    b: "Anmeldeprotokolle helfen bei Identitätsuntersuchungen. Sie verfolgen keine Verbesserungsmaßnahmen in Compliance Manager."
+    c: "Der Versionsverlauf in SharePoint dokumentiert Dateiänderungen. Er weist keine Compliance-Maßnahmen zu und verfolgt sie nicht."

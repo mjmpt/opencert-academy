@@ -1,0 +1,16 @@
+id: ab900-q-0027
+exam: ab-900
+lang: id
+scenario: "Seorang administrator membutuhkan tindakan tata kelola tingkat tenant dan spesialis lain membutuhkan metrik konsumsi untuk agen Copilot Studio."
+question: "Pasangan portal manakah yang paling sesuai?"
+options:
+  - { id: a, text: "SharePoint admin center untuk tata kelola maupun kapasitas pesan" }
+  - { id: b, text: "Exchange admin center untuk persetujuan dan log sign-in Microsoft Entra untuk konsumsi agen" }
+  - { id: c, text: "Microsoft 365 admin center untuk tata kelola agen dan Power Platform admin center untuk analitik konsumsi" }
+  - { id: d, text: "Microsoft Purview Data Explorer untuk persetujuan maupun kapasitas agen" }
+explanation:
+  correct: "Microsoft 365 admin center menyediakan tampilan tata kelola agen, sedangkan Power Platform admin center mencakup analitik konsumsi dan kapasitas untuk agen yang relevan."
+  wrong:
+    a: "SharePoint admin center mengelola SharePoint, bukan seluruh tata kelola agent tenant dan analitik konsumsi Copilot Studio yang dibutuhkan."
+    b: "Exchange mengelola email, sedangkan log sign-in Microsoft Entra tidak menyediakan analitik konsumsi dan kapasitas agent."
+    d: "Data Explorer menemukan konten sensitif. Data Explorer tidak menyetujui agent atau melaporkan kapasitasnya."

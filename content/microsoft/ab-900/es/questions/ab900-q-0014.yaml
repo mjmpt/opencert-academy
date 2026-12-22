@@ -1,0 +1,16 @@
+id: ab900-q-0014
+exam: ab-900
+lang: es
+scenario: "Un usuario pide a Copilot que resuma un documento restringido que no puede abrir en SharePoint."
+question: "¿Qué afirmación describe mejor el límite de datos esperado?"
+options:
+  - { id: a, text: "Copilot concede acceso temporal porque el usuario hizo una pregunta relevante" }
+  - { id: b, text: "Las respuestas de Copilot usan contenido organizacional al que el usuario tiene permiso de acceso" }
+  - { id: c, text: "Microsoft Graph hace que todos los archivos del inquilino sean legibles para cada usuario con licencia" }
+  - { id: d, text: "Una licencia mensual de Copilot reemplaza los permisos de SharePoint" }
+explanation:
+  correct: "Copilot fundamenta sus respuestas en contenido disponible para el usuario conectado mediante Microsoft Graph y los permisos existentes."
+  wrong:
+    a: "Una pregunta pertinente no concede acceso temporal a SharePoint. La respuesta se limita a los permisos que la persona ya tiene."
+    c: "Microsoft Graph proporciona acceso a datos conectados según la autorización existente. No hace que todos los usuarios con licencia puedan leer todos los archivos del tenant."
+    d: "Una licencia de Copilot habilita las capacidades de producto correspondientes. No sustituye los permisos del sitio o elemento."

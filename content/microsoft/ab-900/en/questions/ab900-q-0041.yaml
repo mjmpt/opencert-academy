@@ -1,0 +1,42 @@
+id: ab900-q-0041
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants to apply DLP, sensitivity labels, and audit review to reduce data risk around Copilot.
+question: How should the administrator treat these controls?
+options:
+- id: a
+  text: As complementary controls with distinct scopes that should be verified
+- id: b
+  text: As identical settings that are enabled by any Copilot license
+- id: c
+  text: As substitutes for correcting broad SharePoint access
+- id: d
+  text: As controls that remove the need for human review
+answer:
+- a
+explanation:
+  correct: Purview and Defender controls have different purposes and scope. Permissions also remain important.
+  wrong:
+    b: "DLP, sensitivity labels, and audit review have different functions. A Copilot license does not automatically make them identical or configure them."
+    c: "These controls complement permission cleanup; they do not make an overbroad SharePoint permission appropriate."
+    d: "Technical controls reduce risk, but they do not remove the need for a person to review high-impact Copilot output."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand data security implications of Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

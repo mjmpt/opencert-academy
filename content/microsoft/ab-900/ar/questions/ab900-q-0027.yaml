@@ -1,0 +1,16 @@
+id: ab900-q-0027
+exam: ab-900
+lang: ar
+scenario: "يحتاج مسؤول إلى تنفيذ إجراءات حوكمة على مستوى المستأجر، ويحتاج متخصص آخر إلى مقاييس استهلاك لوكلاء Copilot Studio."
+question: "أي اقتران بين البوابات يعد الأنسب؟"
+options:
+  - { id: a, text: "SharePoint admin center لكل من الحوكمة وسعة الرسائل" }
+  - { id: b, text: "Exchange admin center للموافقات وسجلات تسجيل دخول Microsoft Entra لاستهلاك الوكلاء" }
+  - { id: c, text: "Microsoft 365 admin center لحوكمة الوكلاء وPower Platform admin center لتحليلات الاستهلاك" }
+  - { id: d, text: "Microsoft Purview Data Explorer لكل من الموافقة وسعة الوكلاء" }
+explanation:
+  correct: "يوفر Microsoft 365 admin center عروض حوكمة الوكلاء، بينما يتضمن Power Platform admin center تحليلات الاستهلاك والسعة للوكلاء المعنيين."
+  wrong:
+    a: "يدير SharePoint admin center خدمات SharePoint، وليس حوكمة الوكلاء على مستوى المستأجر وتحليلات استهلاك Copilot Studio معا."
+    b: "يدير Exchange البريد، ولا توفر سجلات تسجيل الدخول في Entra تحليلات استهلاك الوكلاء وسعتهم."
+    d: "يحدد Data Explorer المحتوى الحساس، ولا يوافق على الوكلاء أو يعرض سعتهم."

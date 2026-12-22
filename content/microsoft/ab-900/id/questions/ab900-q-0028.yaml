@@ -1,0 +1,16 @@
+id: ab900-q-0028
+exam: ab-900
+lang: id
+scenario: "Seorang karyawan baru telah memiliki lisensi tetapi tidak dapat membuka Team proyek. Pemilik situs memastikan karyawan tersebut belum berada di grup keanggotaan proyek."
+question: "Perubahan manakah yang mengatasi kesenjangan akses sumber daya tersebut?"
+options:
+  - { id: a, text: "Menetapkan salinan kedua dari lisensi produk yang sama kepada karyawan" }
+  - { id: b, text: "Mengubah domain email organisasi" }
+  - { id: c, text: "Membuat distribution group untuk pengumuman proyek" }
+  - { id: d, text: "Menambahkan karyawan ke grup keanggotaan proyek yang disetujui" }
+explanation:
+  correct: "Pengguna membutuhkan keanggotaan yang disetujui pemilik sumber daya. Lisensi tidak memberikan akses ke Team atau situs ini."
+  wrong:
+    a: "Salinan kedua dari lisensi yang sama tidak menambahkan izin keanggotaan yang belum ada untuk Team proyek."
+    b: "Mengubah domain email organisasi tidak membuat karyawan menjadi anggota resource proyek."
+    c: "Distribution group dapat mengirim pengumuman, tetapi tidak memberi akses ke Team proyek."

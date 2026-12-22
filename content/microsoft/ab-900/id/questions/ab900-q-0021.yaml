@@ -1,0 +1,16 @@
+id: ab900-q-0021
+exam: ab-900
+lang: id
+scenario: "Tim dukungan berulang kali menjawab pertanyaan dari pustaka kebijakan internal yang terawat menggunakan alur kerja yang sama."
+question: "Kapan agen kustom menjadi pilihan yang wajar?"
+options:
+  - { id: a, text: "Saat tim dapat menentukan pemilik, pengetahuan yang disetujui, cakupan pengguna, dan jalur eskalasi" }
+  - { id: b, text: "Setiap kali pengguna menginginkan ringkasan email satu kali" }
+  - { id: c, text: "Saat tim ingin melewati izin file yang sudah ada" }
+  - { id: d, text: "Saat tidak ada seorang pun yang dapat memelihara konten sumber" }
+explanation:
+  correct: "Agen kustom dapat menyediakan instruksi dan pengetahuan khusus tugas yang berulang ketika organisasi menetapkan kepemilikan dan batas akses."
+  wrong:
+    b: "Ringkasan email satu kali tidak memerlukan alur kerja berulang yang dikelola untuk pustaka kebijakan internal."
+    c: "Agent harus mematuhi izin sumber. Mengabaikannya dapat mengekspos materi kepada pengguna yang tidak berwenang."
+    d: "Tanpa pemilik dan pemeliharaan sumber, jawaban dapat menjadi kedaluwarsa dan tidak ada yang bertanggung jawab memperbaikinya."

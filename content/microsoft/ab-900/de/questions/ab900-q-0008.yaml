@@ -1,0 +1,16 @@
+id: ab900-q-0008
+exam: ab-900
+lang: de
+scenario: "Eine Organisation möchte, dass berechtigte Administratoren eine privilegierte Rolle nur dann aktivieren, wenn eine geplante Wartungsaufgabe dies erfordert."
+question: "Welche Microsoft Entra-Funktion passt am besten zu diesem Zugriffsmuster?"
+options:
+  - { id: a, text: "Eine Verteilergruppe mit allen Administratoren als Mitglieder" }
+  - { id: b, text: "Eine Microsoft 365-Lizenz für jeden Mitarbeitenden" }
+  - { id: c, text: "Single Sign-On für die Wartungsanwendung" }
+  - { id: d, text: "Privileged Identity Management mit berechtigter Rollenaktivierung" }
+explanation:
+  correct: "PIM ermöglicht eine kontrollierte, zeitlich begrenzte Just-in-Time-Aktivierung privilegierter Rollen für berechtigte Benutzer."
+  wrong:
+    a: "Eine Verteilergruppe stellt E-Mails zu und aktiviert keine privilegierten Rollen."
+    b: "Eine Produktlizenz bietet keine zeitlich begrenzte Aktivierung privilegierter Rollen."
+    c: "SSO vereinfacht die Authentifizierung, verwaltet aber weder Berechtigungen noch die Aktivierung privilegierter Rollen."

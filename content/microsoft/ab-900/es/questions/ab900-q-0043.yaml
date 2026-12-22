@@ -1,0 +1,16 @@
+id: ab900-q-0043
+exam: ab-900
+lang: es
+scenario: "Una acción de Compliance Manager recomienda una mejora de control y permite a un propietario registrar evidencia y estado."
+question: "¿Cuál es la interpretación correcta?"
+options:
+  - { id: a, text: "Demuestra que la organización cumple con todas las regulaciones aplicables" }
+  - { id: b, text: "Es una alerta de fallo de inicio de sesión" }
+  - { id: c, text: "Ayuda a seguir el trabajo de mejora, pero no certifica el cumplimiento legal" }
+  - { id: d, text: "Concede a los usuarios acceso a archivos protegidos" }
+explanation:
+  correct: "Compliance Manager organiza recomendaciones, propiedad y evidencia. La organización sigue validando requisitos y eficacia de los controles."
+  wrong:
+    a: "Una acción de mejora con seguimiento no certifica que se cumplan todas las obligaciones legales o reglamentarias."
+    b: "La acción registra una mejora de control. No es una alerta de error de inicio de sesión de identidad."
+    d: "Las acciones de Compliance Manager no conceden a los usuarios permiso para abrir archivos protegidos."

@@ -1,0 +1,16 @@
+id: ab900-q-0037
+exam: ab-900
+lang: de
+scenario: "Ein Aktenverantwortlicher benötigt ein Dokument, das als vertraulich markiert und gemäß einem genehmigten Plan sieben Jahre lang aufbewahrt wird."
+question: "Welche Kontrollen decken beide Anforderungen ab?"
+options:
+  - { id: a, text: "Eine Vertraulichkeitsbezeichnung für den Umgang und eine Aufbewahrungsrichtlinie oder -bezeichnung für die Sicherung" }
+  - { id: b, text: "Eine DLP-Warnung für den Umgang und eine Anmelderichtlinie für die Sicherung" }
+  - { id: c, text: "Ein Audit-Protokoll für den Umgang und eine Vertraulichkeitsbezeichnung für die Löschung" }
+  - { id: d, text: "Eine Communication Compliance-Richtlinie für den Umgang und eine Gruppe für die Sicherung" }
+explanation:
+  correct: "Vertraulichkeitsbezeichnungen steuern den Umgang. Aufbewahrungskontrollen regeln, wie lange Akten aufbewahrt und wann sie ausgesondert werden."
+  wrong:
+    b: "DLP erkennt oder steuert riskanten Datenumgang, aber eine Warnung ist nicht die verlangte Vertraulichkeitskennzeichnung. Eine Anmelderichtlinie bewahrt das Dokument nicht auf."
+    c: "Ein Auditprotokoll erfasst Aktivitäten statt das Dokument zu klassifizieren. Eine Vertraulichkeitsbezeichnung setzt allein keine Aufbewahrung von sieben Jahren fest."
+    d: "Communication Compliance prüft Kommunikationsverhalten. Eine Gruppe ist keine Aufbewahrungskontrolle."

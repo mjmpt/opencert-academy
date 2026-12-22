@@ -1,0 +1,16 @@
+id: ab900-q-0032
+exam: ab-900
+lang: fr
+scenario: "Une entreprise souhaite que les décisions d'accès tiennent compte du contexte de l'utilisateur et de l'appareil, accordent le minimum de droits nécessaires et limitent l'impact en cas de compromission d'un compte."
+question: "Quels principes doivent guider la conception ?"
+options:
+  - { id: a, text: "Faire confiance aux requêtes du réseau du bureau et attribuer des rôles permanents" }
+  - { id: b, text: "Utiliser le SSO comme unique contrôle de sécurité" }
+  - { id: c, text: "Exiger un changement annuel de mot de passe et ignorer l'état de l'appareil" }
+  - { id: d, text: "Vérifier explicitement, utiliser le privilège minimal et partir du principe de la compromission" }
+explanation:
+  correct: "Ce sont les trois principes Zero Trust décrits dans la documentation Microsoft."
+  wrong:
+    a: "Faire confiance au réseau du bureau et accorder des rôles permanents contredit la vérification explicite et le moindre privilège, et augmente l'impact d'un compte compromis."
+    b: "SSO peut réduire les authentifications répétées, mais n'évalue pas à lui seul tout le contexte de l'utilisateur et de l'appareil ni ne limite les privilèges."
+    c: "Un calendrier de changement de mot de passe n'établit pas l'accès tenant compte de l'appareil ou le moindre privilège, et ignore le contexte de l'appareil."

@@ -1,0 +1,16 @@
+id: ab900-q-0027
+exam: ab-900
+lang: fr
+scenario: "Un administrateur doit réaliser des actions de gouvernance à l'échelle du locataire et un autre spécialiste a besoin des métriques de consommation des agents Copilot Studio."
+question: "Quelle combinaison de portails convient le mieux ?"
+options:
+  - { id: a, text: "SharePoint admin center à la fois pour la gouvernance et la capacité de messages" }
+  - { id: b, text: "Exchange admin center pour les approbations et journaux de connexion Microsoft Entra pour la consommation des agents" }
+  - { id: c, text: "Microsoft 365 admin center pour la gouvernance des agents et Power Platform admin center pour les analyses de consommation" }
+  - { id: d, text: "Microsoft Purview Data Explorer à la fois pour l'approbation et la capacité des agents" }
+explanation:
+  correct: "Le Microsoft 365 admin center fournit les vues de gouvernance des agents, tandis que le Power Platform admin center inclut les analyses de consommation et de capacité pour les agents concernés."
+  wrong:
+    a: "Le centre d'administration SharePoint gère SharePoint, pas la gouvernance des agents du tenant et l'analyse de consommation Copilot Studio réunies dans le scénario."
+    b: "Exchange gère le courrier, et les journaux de connexion Entra ne donnent pas d'analyse de consommation et de capacité des agents."
+    d: "Data Explorer localise le contenu sensible. Il n'approuve pas les agents et ne rapporte pas l'utilisation de leur capacité."

@@ -1,0 +1,20 @@
+id: ab900-q-0011
+exam: ab-900
+lang: ko
+scenario: 규정 준수 팀이 보호 정책을 정의하기 전에 계정 식별자가 포함된 것으로 보이는 파일을 먼저 파악하고 싶어 합니다.
+question: 가장 먼저 사용해야 할 기능은 무엇입니까?
+options:
+- id: a
+  text: 파일을 즉시 삭제하는 Purview 보존 레이블
+- id: b
+  text: 메시지 행위를 검토하는 Communication Compliance 정책
+- id: c
+  text: 민감한 정보 유형 같은 Purview 분류자
+- id: d
+  text: 파일 액세스용 Microsoft Entra 로그인 로그 필터
+explanation:
+  correct: 분류 방법은 민감한 정보 패턴과 일치하는 콘텐츠를 식별하여 이후 정책 설계에 활용할 수 있습니다.
+  wrong:
+    a: 보존 레이블은 보존 또는 처분 조치를 적용합니다. 계정 식별자가 포함된 것처럼 보이는 파일을 찾는 첫 도구는 아닙니다.
+    b: Communication Compliance는 정책 위반 가능성이 있는 메시지를 검토합니다. 민감한 정보 유형을 기준으로 파일을 분류하지 않습니다.
+    d: Entra sign-in log는 ID 이벤트를 기록합니다. 계정 식별자를 찾기 위해 파일 내용을 검사하지 않습니다.

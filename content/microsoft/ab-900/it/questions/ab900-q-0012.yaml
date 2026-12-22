@@ -1,0 +1,16 @@
+id: ab900-q-0012
+exam: ab-900
+lang: it
+scenario: "Una policy DLP genera diversi avvisi dopo che il personale condivide report con revisori esterni approvati. Il proprietario della policy vuole ridurre le corrispondenze errate senza perdere la supervisione."
+question: "Qual è il miglior passaggio successivo?"
+options:
+  - { id: a, text: "Disabilitare ogni policy DLP per l'intero tenant" }
+  - { id: b, text: "Trattare ogni avviso come una violazione dati confermata e chiudere i ticket" }
+  - { id: c, text: "Sostituire la policy DLP con un'etichetta di conservazione" }
+  - { id: d, text: "Esaminare contenuti corrispondenti e condizioni della policy con il proprietario dei dati, quindi affinare e testare la policy" }
+explanation:
+  correct: "Esaminare la corrispondenza della regola e il contesto aziendale aiuta il proprietario ad affinare ambito e condizioni mantenendo la supervisione."
+  wrong:
+    a: "Disabilitare ogni criterio rimuove la protezione da posizioni non correlate ed evita di indagare sul motivo della corrispondenza. Modificare solo dopo aver esaminato le evidenze."
+    b: "Un avviso DLP indica una corrispondenza con una regola configurata. Da solo non dimostra una violazione o un intento malevolo."
+    c: "La conservazione regola mantenimento ed eliminazione. Non sostituisce il rilevamento DLP né corregge una regola che corrisponde a una condivisione approvata."

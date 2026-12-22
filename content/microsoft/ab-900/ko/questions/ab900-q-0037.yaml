@@ -1,0 +1,20 @@
+id: ab900-q-0037
+exam: ab-900
+lang: ko
+scenario: 기록 소유자가 문서를 기밀로 표시하고 승인된 일정에 따라 7년간 보관해야 합니다.
+question: 두 요구 사항을 모두 해결하는 제어는 무엇입니까?
+options:
+- id: a
+  text: 취급에는 민감도 레이블, 보존에는 보존 정책 또는 레이블
+- id: b
+  text: 취급에는 DLP 경고, 보존에는 로그인 정책
+- id: c
+  text: 취급에는 감사 로그, 삭제에는 민감도 레이블
+- id: d
+  text: 취급에는 Communication Compliance 정책, 보존에는 그룹
+explanation:
+  correct: 민감도 레이블 지정은 취급 방식을 전달하고, 보존 제어는 기록의 보관 및 처분 기간을 관리합니다.
+  wrong:
+    b: DLP는 위험한 데이터 처리를 탐지하거나 제어하지만 경고는 요청된 기밀 표시가 아닙니다. Sign-in policy도 기록을 보존하지 않습니다.
+    c: 감사 로그는 활동을 기록할 뿐 문서를 분류하지 않습니다. 민감도 레이블만으로 7년 보존 기간이 정해지지도 않습니다.
+    d: Communication Compliance는 커뮤니케이션 동작을 검토하며 그룹은 보존 제어가 아닙니다.

@@ -1,0 +1,16 @@
+id: ab900-q-0052
+exam: ab-900
+lang: pt-br
+scenario: "Um autor de agente criou um agente para responder perguntas sobre políticas, mas não testou as respostas com usuários que têm diferentes permissões nas fontes."
+question: "Qual é a próxima etapa adequada?"
+options:
+  - { id: a, text: "Aprovar todas as permissões solicitadas sem revisão" }
+  - { id: b, text: "Excluir a biblioteca de origem do SharePoint" }
+  - { id: c, text: "Atribuir Global Administrator a cada testador" }
+  - { id: d, text: "Testar perguntas representativas e permissões antes de publicar amplamente" }
+explanation:
+  correct: "Os testes com usuários representativos verificam tanto a qualidade das respostas quanto os limites de acesso antes da implantação."
+  wrong:
+    a: "Aprovar permissões sem revisá-las pode expor conteúdo a pessoas que não precisam dele."
+    b: "Excluir a biblioteca de origem rompe a conexão de conhecimento do agente e não testa respostas nem limites de acesso."
+    c: "Global Administrator tem privilégios muito além do necessário para o teste. Use contas representativas com as permissões adequadas às fontes."

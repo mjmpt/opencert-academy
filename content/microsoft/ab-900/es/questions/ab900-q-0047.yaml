@@ -1,0 +1,16 @@
+id: ab900-q-0047
+exam: ab-900
+lang: es
+scenario: "Un voluntario podría usar Microsoft Copilot Chat solo de forma ocasional. Finanzas desea asociar costos a un grupo definido de voluntarios."
+question: "¿Qué enfoque administrativo es el más relevante?"
+options:
+  - { id: a, text: "Asignar Global Administrator al grupo de voluntarios" }
+  - { id: b, text: "Crear una política de facturación pero no conectarla a un servicio" }
+  - { id: c, text: "Evaluar la configuración compatible de pago por uso con una política de facturación acotada conectada al servicio" }
+  - { id: d, text: "Usar una etiqueta de confidencialidad para asignar costos de Copilot" }
+explanation:
+  correct: "El pago por uso puede usar una política de facturación acotada a usuarios y conectada a un servicio compatible."
+  wrong:
+    a: "Global Administrator concede una autoridad amplia en el tenant y no se necesita para limitar los costos ocasionales de Copilot Chat."
+    b: "Una directiva de facturación que no está conectada a un servicio no puede asociar el consumo con el grupo de voluntarios."
+    d: "Una etiqueta de confidencialidad clasifica o protege información. No asigna costos de uso medido."

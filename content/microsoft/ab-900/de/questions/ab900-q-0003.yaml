@@ -1,0 +1,16 @@
+id: ab900-q-0003
+exam: ab-900
+lang: de
+scenario: "Laut einem Support-Ticket kann ein Benutzer eine Besprechungsfunktion in Teams nicht nutzen. Der Benutzer ist bereits Mitglied des richtigen Teams."
+question: "Welche Prüfung ist als Nächstes am relevantesten?"
+options:
+  - { id: a, text: "Die SharePoint-Ordnerberechtigungen des Benutzers ändern" }
+  - { id: b, text: "Eine Verteilergruppe in Exchange Online erstellen" }
+  - { id: c, text: "Die Teams-Richtlinie prüfen, die für den Benutzer gilt" }
+  - { id: d, text: "Im SharePoint admin center den Websitebesitz zuweisen" }
+explanation:
+  correct: "Eine Teams-Richtlinie kann die Verfügbarkeit von Teams-Funktionen für einen Benutzer oder eine Gruppe steuern."
+  wrong:
+    a: "Ordnerberechtigungen regeln SharePoint-Inhalte und steuern keine Teams-Besprechungsfunktion."
+    b: "Eine Verteilergruppe stellt E-Mails zu und aktiviert keine Besprechungsfunktionen in Teams."
+    d: "Der SharePoint-Websitebesitz ändert keine Teams-Funktionsrichtlinie."

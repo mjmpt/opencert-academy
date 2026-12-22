@@ -1,0 +1,16 @@
+id: ab900-q-0013
+exam: ab-900
+lang: id
+scenario: "Seorang karyawan meminta Copilot merangkum pustaka proyek. Hasilnya menyertakan file yang dibagikan kepada grup yang luas."
+question: "Apa yang sebaiknya diinvestigasi administrator terlebih dahulu?"
+options:
+  - { id: a, text: "Izin file dan situs, termasuk keanggotaan grup dan tautan berbagi" }
+  - { id: b, text: "Apakah Copilot memberikan peran SharePoint baru kepada karyawan" }
+  - { id: c, text: "Apakah kotak surat karyawan memiliki distribution group" }
+  - { id: d, text: "Apakah file memerlukan periode retensi lebih lama" }
+explanation:
+  correct: "Copilot menggunakan konten kerja yang dapat diakses pengguna. Administrator harus meninjau jalur berbagi sumber dan memperbaiki akses yang tidak dimaksudkan."
+  wrong:
+    b: "Copilot tidak membuat peran SharePoint saat menampilkan konten. Administrator harus menelusuri jalur izin yang sudah membuat file tersedia."
+    c: "Distribution group Exchange mengatur pengiriman email. Objek itu tidak menentukan siapa yang boleh membaca file proyek SharePoint."
+    d: "Retensi mengatur berapa lama informasi disimpan. Retensi tidak menjelaskan mengapa grup luas dapat mengakses file."

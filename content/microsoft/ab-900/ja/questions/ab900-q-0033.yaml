@@ -1,0 +1,20 @@
+id: ab900-q-0033
+exam: ab-900
+lang: ja
+scenario: セキュリティアナリストが、ID、エンドポイント、メールの関連アラートを確認しました。接続されている Microsoft セキュリティ製品はライセンスおよび構成済みです。
+question: これらのシグナルをインシデントビューに相関分析できるサービスはどれですか。
+options:
+- id: a
+  text: Microsoft Defender XDR
+- id: b
+  text: Microsoft 365 グループ予定表
+- id: c
+  text: SharePoint バージョン履歴
+- id: d
+  text: Microsoft Purview 保持ラベル
+explanation:
+  correct: Defender XDR は接続されたセキュリティ製品からのシグナルを相関分析し、調査と対応を支援します。
+  wrong:
+    b: グループカレンダーは予定管理を支援します。ID、エンドポイント、メールのセキュリティシグナルは関連付けません。
+    c: Version history は SharePoint ドキュメントの変更を記録するもので、複数製品を横断するインシデントビューではありません。
+    d: 保持ラベルは情報のライフサイクルを管理します。セキュリティアラートを関連付けるものではありません。

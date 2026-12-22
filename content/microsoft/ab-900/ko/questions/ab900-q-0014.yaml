@@ -1,0 +1,20 @@
+id: ab900-q-0014
+exam: ab-900
+lang: ko
+scenario: 사용자가 SharePoint에서 열 수 없는 제한된 문서를 요약해 달라고 Copilot에 요청했습니다.
+question: 예상되는 데이터 경계를 가장 잘 설명하는 문장은 무엇입니까?
+options:
+- id: a
+  text: 사용자가 관련 질문을 했으므로 Copilot이 임시 액세스를 부여함
+- id: b
+  text: Copilot 응답은 사용자가 액세스 권한을 가진 조직 콘텐츠를 사용함
+- id: c
+  text: Microsoft Graph가 모든 라이선스 사용자에게 모든 테넌트 파일을 읽기 가능하게 만듦
+- id: d
+  text: 월간 Copilot 라이선스가 SharePoint 권한을 대체함
+explanation:
+  correct: Copilot은 Microsoft Graph와 기존 권한을 통해 로그인한 사용자가 사용할 수 있는 콘텐츠에 근거하여 응답합니다.
+  wrong:
+    a: 관련 있는 질문이라고 해서 SharePoint에 임시 접근 권한이 생기지는 않습니다. 응답은 사용자에게 이미 허용된 권한으로 제한됩니다.
+    c: Microsoft Graph는 기존 권한에 따라 연결된 데이터에 접근합니다. 라이선스가 있는 모든 사용자가 테넌트의 모든 파일을 읽게 하지는 않습니다.
+    d: Copilot 라이선스는 자격이 있는 제품 기능을 제공합니다. 사이트나 항목 권한을 대체하지 않습니다.

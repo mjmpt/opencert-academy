@@ -1,0 +1,20 @@
+id: ab900-q-0033
+exam: ab-900
+lang: zh-hant
+scenario: 資訊安全分析人員看到相關的身分、端點與電子郵件警示。已連線的 Microsoft 安全性產品均已授權並完成設定。
+question: 哪一項服務可以將這些訊號關聯成單一事件檢視？
+options:
+- id: a
+  text: Microsoft Defender XDR
+- id: b
+  text: Microsoft 365 群組行事曆
+- id: c
+  text: SharePoint 版本紀錄
+- id: d
+  text: Microsoft Purview 保留標籤
+explanation:
+  correct: Defender XDR 會關聯來自已連線安全性產品的訊號，以支援調查與應變。
+  wrong:
+    b: 群組行事曆可安排時間，不會關聯身分識別、端點和電子郵件安全訊號。
+    c: Version history 會記錄 SharePoint 文件的變更，不是跨產品的事件檢視。
+    d: 保留標籤會控制資訊生命週期，不會關聯安全性警示。
