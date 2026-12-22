@@ -1,0 +1,16 @@
+id: ab900-q-0045
+exam: ab-900
+lang: it
+scenario: "Un report di governance del sito SharePoint mostra molti collegamenti di condivisione esterna. Il proprietario afferma che un collegamento è necessario per un fornitore approvato."
+question: "Qual è la risposta migliore?"
+options:
+  - { id: a, text: "Esaminare ogni percorso di condivisione pertinente con il proprietario e rimuovere solo gli accessi non previsti" }
+  - { id: b, text: "Disabilitare tutta la condivisione esterna nell'intero tenant senza revisione" }
+  - { id: c, text: "Trattare il conteggio del report come prova di esfiltrazione dei dati" }
+  - { id: d, text: "Usare un'etichetta di conservazione per impedire al fornitore di aprire i file" }
+explanation:
+  correct: "Il report aiuta a individuare schemi di condivisione. Il proprietario deve convalidare l'accesso previsto prima della correzione mirata."
+  wrong:
+    b: "Un divieto per l'intero tenant potrebbe interrompere il collegamento approvato del fornitore e altre attività legittime. Esaminare ogni percorso prima di modificare i criteri."
+    c: "Il conteggio del report segnala un accesso da rivedere. Non mostra che qualcuno abbia copiato o esfiltrato dati."
+    d: "Un'etichetta di conservazione regola per quanto tempo viene mantenuto il contenuto. Non determina se il fornitore può aprirlo."

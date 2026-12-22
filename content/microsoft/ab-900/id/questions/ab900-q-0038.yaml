@@ -1,0 +1,16 @@
+id: ab900-q-0038
+exam: ab-900
+lang: id
+scenario: "Seorang peninjau perlu menemukan file yang cocok dengan sensitive information type di lokasi SharePoint tertentu."
+question: "Alat manakah yang paling sesuai?"
+options:
+  - { id: a, text: "Log sign-in Microsoft Entra untuk pengguna tersebut" }
+  - { id: b, text: "Purview Data Explorer dengan filter klasifikasi yang relevan" }
+  - { id: c, text: "Pengaturan kebijakan Teams" }
+  - { id: d, text: "Skor Compliance Manager saja" }
+explanation:
+  correct: "Data Explorer dapat menampilkan item dengan kecocokan klasifikasi beserta lokasinya bagi peninjau yang berwenang."
+  wrong:
+    a: "Log sign-in mencatat upaya akses, bukan file yang cocok dengan sensitive information type."
+    c: "Pengaturan kebijakan Teams mengelola perilaku Teams, bukan menyaring file SharePoint berdasarkan sensitive information type."
+    d: "Compliance Manager melacak pekerjaan peningkatan dan bukti. Fitur itu tidak menemukan file yang cocok di lokasi SharePoint."

@@ -1,0 +1,16 @@
+id: ab900-q-0012
+exam: ab-900
+lang: id
+scenario: "Sebuah kebijakan DLP menghasilkan beberapa peringatan setelah staf membagikan laporan kepada auditor eksternal yang disetujui. Pemilik kebijakan ingin mengurangi kecocokan yang keliru tanpa kehilangan pengawasan."
+question: "Apa langkah berikutnya yang terbaik?"
+options:
+  - { id: a, text: "Menonaktifkan seluruh kebijakan DLP untuk seluruh tenant" }
+  - { id: b, text: "Memperlakukan setiap peringatan sebagai pelanggaran data pasti dan menutup tiket" }
+  - { id: c, text: "Mengganti kebijakan DLP dengan label retensi" }
+  - { id: d, text: "Meninjau konten yang cocok dan kondisi kebijakan bersama pemilik data, lalu menyetel dan menguji kebijakan" }
+explanation:
+  correct: "Meninjau kecocokan aturan dan konteks bisnis membantu pemilik menyetel cakupan serta kondisi sembari mempertahankan pengawasan."
+  wrong:
+    a: "Menonaktifkan semua kebijakan menghapus perlindungan dari lokasi yang tidak terkait dan tidak menjelaskan penyebab kecocokan aturan ini. Tinjau bukti sebelum menyesuaikannya."
+    b: "Peringatan DLP menunjukkan kecocokan dengan aturan yang dikonfigurasi. Peringatan itu sendiri tidak membuktikan pelanggaran atau niat jahat."
+    c: "Retensi mengatur penyimpanan dan penghapusan. Retensi tidak menggantikan deteksi DLP atau memperbaiki aturan yang cocok dengan sharing yang disetujui."

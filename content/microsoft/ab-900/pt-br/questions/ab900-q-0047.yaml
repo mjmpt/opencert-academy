@@ -1,0 +1,16 @@
+id: ab900-q-0047
+exam: ab-900
+lang: pt-br
+scenario: "Um voluntário pode usar o Microsoft Copilot Chat apenas ocasionalmente. A área financeira quer associar os custos a um grupo definido de voluntários."
+question: "Qual abordagem administrativa é a mais relevante?"
+options:
+  - { id: a, text: "Atribuir a função Global Administrator ao grupo de voluntários" }
+  - { id: b, text: "Criar uma política de cobrança, mas não conectá-la a um serviço" }
+  - { id: c, text: "Avaliar uma configuração compatível de pagamento conforme o uso com uma política de cobrança com escopo definido conectada ao serviço" }
+  - { id: d, text: "Usar um rótulo de confidencialidade para alocar custos do Copilot" }
+explanation:
+  correct: "O pagamento conforme o uso pode utilizar uma política de cobrança com escopo para usuários e conectada a um serviço compatível."
+  wrong:
+    a: "Global Administrator concede autoridade ampla no tenant e não é necessário para limitar custos ocasionais do Copilot Chat."
+    b: "Uma política de cobrança sem conexão a um serviço não associa o consumo ao grupo de voluntários."
+    d: "Um rótulo de confidencialidade classifica ou protege informações. Não aloca custos de uso medido."

@@ -1,0 +1,16 @@
+id: ab900-q-0057
+exam: ab-900
+lang: id
+scenario: "Administrator SharePoint mengaktifkan restricted access control untuk situs proyek. Kontraktor masih memiliki izin langsung ke satu pustaka dan tautan sharing lama, tetapi tidak menjadi anggota grup kontrol mana pun yang dikonfigurasi."
+question: "Apa yang sebaiknya diharapkan administrator saat kontraktor mencoba membuka pustaka itu?"
+options:
+  - { id: a, text: "Izin langsung mengesampingkan kebijakan sehingga kontraktor tetap dapat membuka pustaka" }
+  - { id: b, text: "Tautan sharing memberikan akses karena restricted access control hanya berlaku untuk pencarian" }
+  - { id: c, text: "Kebijakan memblokir kontraktor karena ia tidak termasuk dalam grup kontrol yang dikonfigurasi" }
+  - { id: d, text: "Kebijakan otomatis menghapus izin langsung kontraktor dan menghapus tautan sharing" }
+explanation:
+  correct: "Restricted access control memblokir pengguna di luar grup yang dikonfigurasi, meskipun mereka sebelumnya memiliki izin atau tautan sharing. Kontraktor sudah memiliki izin pustaka, sehingga keanggotaan grup menjadi syarat yang belum terpenuhi."
+  wrong:
+    a: "Izin langsung bukan pengecualian dari batas situs. Kebijakan memblokir pengguna yang tidak termasuk dalam grup kontrol."
+    b: "Kebijakan berlaku saat pengguna membuka situs atau file, dan juga dipatuhi oleh pencarian seluruh organisasi serta Copilot."
+    d: "Restricted access control membatasi akses. Kebijakan ini tidak menghapus izin yang mendasari atau menghapus tautan lama secara otomatis."

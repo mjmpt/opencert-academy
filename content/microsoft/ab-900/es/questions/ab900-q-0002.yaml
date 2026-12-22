@@ -1,0 +1,16 @@
+id: ab900-q-0002
+exam: ab-900
+lang: es
+scenario: "Un analista nuevo tiene asignada una licencia de Microsoft 365, pero no puede abrir el sitio de planificación trimestral. Sus compañeros de equipo sí pueden abrirlo."
+question: "¿Qué debe revisar primero el administrador?"
+options:
+  - { id: a, text: "Si el dominio de la organización aparece en el Teams admin center" }
+  - { id: b, text: "Si el analista es miembro del sitio o de un grupo con acceso al sitio" }
+  - { id: c, text: "Si un grupo de distribución es propietario del buzón del analista" }
+  - { id: d, text: "Si el analista tiene una política de Teams que permite canales privados" }
+explanation:
+  correct: "Una licencia habilita las características contratadas, pero la pertenencia o los permisos del sitio siguen controlando el acceso a este recurso."
+  wrong:
+    a: "La configuración de dominio y organización no es el primer lugar para investigar el acceso a un sitio individual."
+    c: "La propiedad del buzón no concede permisos en un sitio de SharePoint."
+    d: "Una política de canales de Teams no concede acceso al sitio de planificación."

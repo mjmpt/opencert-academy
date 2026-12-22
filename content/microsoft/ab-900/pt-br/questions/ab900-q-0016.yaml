@@ -1,0 +1,16 @@
+id: ab900-q-0016
+exam: ab-900
+lang: pt-br
+scenario: "Um gerente de conformidade pergunta quais ações planejadas podem melhorar o alinhamento com uma avaliação de proteção de dados selecionada e quem é o responsável por cada ação."
+question: "Qual ferramenta se encaixa melhor?"
+options:
+  - { id: a, text: "Microsoft Purview Data Explorer" }
+  - { id: b, text: "Logs de entrada do Microsoft Entra" }
+  - { id: c, text: "Histórico de versões do SharePoint" }
+  - { id: d, text: "Ações de melhoria do Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "O Compliance Manager fornece ações de melhoria recomendadas que podem ser atribuídas e acompanhadas com evidências."
+  wrong:
+    a: "Data Explorer ajuda a localizar conteúdo confidencial. Não gerencia uma melhoria de controle planejada nem seu responsável."
+    b: "Logs de entrada ajudam a investigar eventos de identidade. Não acompanham ações de melhoria do Compliance Manager."
+    c: "O histórico de versões SharePoint registra revisões de documentos. Não atribui nem acompanha tarefas de correção de conformidade."

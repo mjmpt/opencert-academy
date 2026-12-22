@@ -1,0 +1,16 @@
+id: ab900-q-0001
+exam: ab-900
+lang: de
+scenario: "Ein Administrator soll sicherstellen, dass Mitarbeitende dieselben Abteilungsmitteilungen erhalten. Sie müssen weder ein freigegebenes Postfach öffnen noch von einer gemeinsamen Adresse senden."
+question: "Welches Exchange-Objekt passt am besten zu dieser Anforderung?"
+options:
+  - { id: a, text: "Eine Verteilergruppe mit den Abteilungsmitgliedern" }
+  - { id: b, text: "Ein freigegebenes Postfach mit allen Mitarbeitenden als Stellvertreter" }
+  - { id: c, text: "Eine SharePoint-Bibliothek mit aktivierten E-Mail-Benachrichtigungen" }
+  - { id: d, text: "Ein Teams-Kanal mit allen Beschäftigten als Besitzer" }
+explanation:
+  correct: "Eine Verteilergruppe stellt Nachrichten an ihre Empfängermitglieder zu und erfüllt damit genau die genannte Anforderung."
+  wrong:
+    b: "Ein freigegebenes Postfach unterstützt gemeinsame Postfachabläufe, die hier nicht benötigt werden."
+    c: "Eine Bibliothek speichert und ordnet Dateien. Sie ist kein geeignetes Objekt für den abteilungsweiten E-Mail-Versand."
+    d: "Ein Teams-Kanal bietet einen Bereich für die Zusammenarbeit und ersetzt nicht das angeforderte E-Mail-Verteilobjekt."

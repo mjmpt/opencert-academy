@@ -1,0 +1,16 @@
+id: ab900-q-0013
+exam: ab-900
+lang: fr
+scenario: "Un employé demande à Copilot de résumer une bibliothèque de projet. Le résultat inclut un fichier partagé avec un groupe large."
+question: "Que doit examiner l'administrateur en premier ?"
+options:
+  - { id: a, text: "Les autorisations du fichier et du site, y compris l'appartenance aux groupes et les liens de partage" }
+  - { id: b, text: "Si Copilot a attribué un nouveau rôle SharePoint à l'employé" }
+  - { id: c, text: "Si la boîte aux lettres de l'employé dispose d'un groupe de distribution" }
+  - { id: d, text: "Si le fichier nécessite une période de rétention plus longue" }
+explanation:
+  correct: "Copilot utilise le contenu professionnel accessible à l'utilisateur. L'administrateur doit examiner le chemin de partage source et corriger tout accès non souhaité."
+  wrong:
+    b: "Copilot ne crée pas de rôle SharePoint lorsqu'il renvoie du contenu. L'administrateur doit rechercher les autorisations existantes qui rendaient déjà le fichier disponible."
+    c: "Un groupe de distribution Exchange gère la remise des messages. Il ne détermine pas qui peut lire un fichier de projet SharePoint."
+    d: "La rétention détermine la durée de conservation des informations. Elle n'explique pas pourquoi un groupe large peut accéder au fichier."

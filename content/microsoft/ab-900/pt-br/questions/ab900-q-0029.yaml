@@ -1,0 +1,16 @@
+id: ab900-q-0029
+exam: ab-900
+lang: pt-br
+scenario: "Um departamento precisa de um único endereço no qual vários colaboradores possam analisar e responder mensagens como uma fila compartilhada."
+question: "Qual objeto se encaixa melhor?"
+options:
+  - { id: a, text: "Uma caixa de correio compartilhada com acesso delegado para a equipe da fila" }
+  - { id: b, text: "Um grupo de distribuição que encaminha todas as mensagens para a equipe" }
+  - { id: c, text: "Uma pasta do SharePoint com permissões exclusivas" }
+  - { id: d, text: "Um canal padrão do Teams sem caixa de correio" }
+explanation:
+  correct: "Uma caixa de correio compartilhada oferece suporte a um fluxo de trabalho compartilhado de caixa de correio para a equipe com acesso delegado."
+  wrong:
+    b: "Um grupo de distribuição envia mensagens aos membros. Não oferece uma caixa compartilhada em que funcionários delegados possam revisar e responder pela mesma fila."
+    c: "Uma pasta SharePoint armazena arquivos e permissões, não é uma caixa de entrada de email compartilhada."
+    d: "Um canal do Teams permite colaboração, mas não é o objeto de caixa de correio compartilhada solicitado."

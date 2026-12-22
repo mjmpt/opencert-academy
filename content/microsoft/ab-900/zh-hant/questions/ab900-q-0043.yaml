@@ -1,0 +1,20 @@
+id: ab900-q-0043
+exam: ab-900
+lang: zh-hant
+scenario: 一項 Compliance Manager 動作建議進行控制項改善，並允許擁有者記錄證據與狀態。
+question: 正確的解讀方式是什麼？
+options:
+- id: a
+  text: 它證明組織已符合所有適用法規
+- id: b
+  text: 這是一則登入失敗警示
+- id: c
+  text: 它有助於追蹤改善工作，但無法證明法律合規
+- id: d
+  text: 它會授與使用者存取受保護檔案的權限
+explanation:
+  correct: Compliance Manager 協助整理建議、擁有權與證據；組織仍須自行驗證法規要求與控制項效能。
+  wrong:
+    a: 已追蹤的改善措施不代表已符合所有法律或法規義務。
+    b: 此措施會記錄控制改善工作，不是身分識別登入失敗警示。
+    d: Compliance Manager 措施不會授與使用者存取受保護檔案的權限。

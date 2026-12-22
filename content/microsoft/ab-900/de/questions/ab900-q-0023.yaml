@@ -1,0 +1,16 @@
+id: ab900-q-0023
+exam: ab-900
+lang: de
+scenario: "Die Finanzabteilung möchte wissen, ob lizenzierte Benutzer Copilot tatsächlich nutzen und welche Apps Aktivität zeigen."
+question: "Mit welcher Quelle sollte der Administrator beginnen?"
+options:
+  - { id: a, text: "Ausschließlich mit Microsoft Entra-Audit-Protokollen" }
+  - { id: b, text: "Mit dem SharePoint Data Access Governance-Bericht" }
+  - { id: c, text: "Mit dem Copilot-Nutzungsbericht im Microsoft 365 admin center" }
+  - { id: d, text: "Mit Analysen zu eDiscovery-Prüfsets" }
+explanation:
+  correct: "Der Copilot-Nutzungsbericht im Admin Center liefert Kennzahlen zu Einführung und App-Nutzung für aktivierte Benutzer."
+  wrong:
+    a: "Entra-Auditdaten können bei Identitätsprüfungen helfen, sind aber nicht die Ansicht für Copilot-Nutzung nach Apps."
+    b: "Data-access-governance-Berichte untersuchen SharePoint-Zugriff und Freigaben, nicht die Copilot-Nutzung."
+    d: "eDiscovery-Analysen unterstützen die Prüfung von Falldaten. Sie messen keine Copilot-Nutzung."

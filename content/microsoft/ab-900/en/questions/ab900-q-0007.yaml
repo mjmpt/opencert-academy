@@ -1,0 +1,43 @@
+id: ab900-q-0007
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An employee reports a blocked Microsoft 365 sign-in after being prompted for multifactor authentication. The administrator
+  needs to identify the policy result before changing access.
+question: Where should the administrator inspect the sign-in event and its Conditional Access details?
+options:
+- id: a
+  text: SharePoint library version history
+- id: b
+  text: Exchange distribution group membership
+- id: c
+  text: Microsoft Entra sign-in logs
+- id: d
+  text: Microsoft 365 service health history only
+answer:
+- c
+explanation:
+  correct: The Microsoft Entra sign-in log event contains authentication and Conditional Access details for the attempt.
+  wrong:
+    a: Version history records document changes, not identity sign-in decisions.
+    b: Distribution group membership controls mail delivery and does not show the sign-in policy result.
+    d: Service health can show service incidents, but it does not replace reviewing the user's event details.
+sources:
+- url: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors
+  title: How to troubleshoot Microsoft Entra sign-in errors (Microsoft Learn)
+  checked: 2026-12-19
+  expect:
+  - Entra ID > Monitoring & health > Sign-in logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

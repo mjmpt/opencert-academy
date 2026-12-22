@@ -1,0 +1,16 @@
+id: ab900-q-0020
+exam: ab-900
+lang: de
+scenario: "Ein Finanzanalyst möchte Quartalszahlen in bereitgestellten Tabellenkalkulationen vergleichen und Ausreißer erkennen."
+question: "Welche Funktion passt am besten zu dieser Aufgabe?"
+options:
+  - { id: a, text: "Researcher, weil die Aufgabe eine rechtliche Fallsuche erfordert" }
+  - { id: b, text: "Ein benutzerdefinierter Agent mit organisationsweitem Zugriff auf alle Dateien" }
+  - { id: c, text: "Der Copilot-Nutzungsbericht, weil er Trends in Arbeitsmappen berechnet" }
+  - { id: d, text: "Analyst, gefolgt von einer Prüfung anhand der Quelltabelle" }
+explanation:
+  correct: "Analyst eignet sich für die Dateninterpretation, einschließlich Kennzahlen, Trends und Ausreißern in bereitgestellten Daten."
+  wrong:
+    a: "Researcher ist für quellenbasierte Recherche gedacht, nicht in erster Linie für Berechnungen und Ausreißer in bereitgestellten Tabellen."
+    b: "Ein Agent mit mandantenweitem Zugriff würde unnötige Berechtigungen schaffen und ist für diese klar begrenzte Tabellenaufgabe nicht erforderlich."
+    c: "Ein Nutzungsbericht misst Copilot-Aktivität. Er berechnet keine Trends aus der Arbeitsmappe des Analysten."

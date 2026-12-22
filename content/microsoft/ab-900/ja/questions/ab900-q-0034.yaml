@@ -1,0 +1,20 @@
+id: ab900-q-0034
+exam: ab-900
+lang: ja
+scenario: あるユーザーが、MFA 要件の後に Microsoft 365 サインインがブロックされたと報告しました。管理者はその試行に対するポリシー結果を知る必要があります。
+question: 最初に確認すべき記録はどれですか。
+options:
+- id: a
+  text: SharePoint ライブラリビュー設定
+- id: b
+  text: Microsoft Entra サインインログイベント
+- id: c
+  text: Exchange 配布グループのメッセージ追跡
+- id: d
+  text: Identity Secure Score 推奨一覧
+explanation:
+  correct: サインインイベントは、その試行に関する認証と条件付きアクセスの詳細を提供します。
+  wrong:
+    a: ライブラリのビュー設定はコンテンツの表示方法に影響しますが、ブロックされたサインインのポリシー結果には影響しません。
+    c: Message trace は Exchange メールの配信を追跡します。Entra サインインと Conditional Access の結果は示しません。
+    d: Identity Secure Score はセキュリティ態勢の指標です。この試行のイベントとポリシー結果は sign-in log で確認できます。

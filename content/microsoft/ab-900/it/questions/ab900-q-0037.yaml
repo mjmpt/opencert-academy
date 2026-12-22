@@ -1,0 +1,16 @@
+id: ab900-q-0037
+exam: ab-900
+lang: it
+scenario: "Un proprietario di archivi deve contrassegnare un documento come riservato e conservarlo per sette anni secondo uno scadenzario approvato."
+question: "Quali controlli soddisfano entrambe le esigenze?"
+options:
+  - { id: a, text: "Sensitivity label per la gestione e policy o etichetta di conservazione per la preservazione" }
+  - { id: b, text: "Avviso DLP per la gestione e policy di accesso per la preservazione" }
+  - { id: c, text: "Log di audit per la gestione e sensitivity label per l'eliminazione" }
+  - { id: d, text: "Policy Communication Compliance per la gestione e un gruppo per la preservazione" }
+explanation:
+  correct: "Le etichette di riservatezza comunicano la gestione. I controlli di conservazione stabiliscono per quanto tempo i record vengono mantenuti ed eliminati."
+  wrong:
+    b: "DLP aiuta a rilevare o controllare la gestione rischiosa dei dati, ma un avviso non è l'indicatore di riservatezza richiesto. Un criterio di accesso non conserva il record."
+    c: "Un log di audit registra le attività, non classifica il documento. Un'etichetta di riservatezza non imposta da sola una conservazione di sette anni."
+    d: "Communication Compliance esamina il comportamento delle comunicazioni e un gruppo non è un controllo di conservazione."

@@ -1,0 +1,42 @@
+id: ab900-q-0042
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An employee asks Copilot to summarize a policy. The summary will determine whether a customer receives a payment.
+question: What is the most responsible process?
+options:
+- id: a
+  text: Copilot approves the payment because it found the policy
+- id: b
+  text: A qualified reviewer validates the source and decision before approval
+- id: c
+  text: The administrator disables all audit and DLP settings
+- id: d
+  text: The employee shares the prompt to a team and skips review
+answer:
+- b
+explanation:
+  correct: Human accountability requires checking important output against authoritative sources and applicable rules.
+  wrong:
+    a: "Finding a policy does not authorize Copilot to approve a payment. A qualified person must validate the source and decision."
+    c: "Disabling audit and DLP removes safeguards and does not make the payment decision more reliable."
+    d: "Sharing prompt instructions does not replace source validation or the payment approval process."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand data security implications of Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

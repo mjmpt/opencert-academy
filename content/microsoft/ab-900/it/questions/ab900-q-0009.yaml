@@ -1,0 +1,16 @@
+id: ab900-q-0009
+exam: ab-900
+lang: it
+scenario: "Un revisore chiede chi abbia aggiunto un dipendente a un gruppo di amministratori la settimana scorsa. La cronologia degli accessi del dipendente non mostra la modifica di appartenenza."
+question: "Quale registro dovrebbe esaminare l'amministratore?"
+options:
+  - { id: a, text: "Microsoft Entra audit logs filtrati per le modifiche ai gruppi" }
+  - { id: b, text: "Microsoft Entra sign-in logs filtrati per gli accessi riusciti" }
+  - { id: c, text: "Report di utilizzo di Copilot filtrato per gli utenti attivi" }
+  - { id: d, text: "Attività SharePoint filtrata per visualizzazioni di documenti" }
+explanation:
+  correct: "I log di audit registrano le modifiche alla directory come gli aggiornamenti dell'appartenenza ai gruppi e possono identificare attore e destinazione."
+  wrong:
+    b: "I log di accesso registrano i tentativi di autenticazione, non chi ha modificato l'appartenenza a un gruppo."
+    c: "I report di utilizzo di Copilot mostrano uso e adozione del servizio, non modifiche alla directory."
+    d: "L'attività SharePoint sui documenti non registra modifiche ai gruppi Entra."

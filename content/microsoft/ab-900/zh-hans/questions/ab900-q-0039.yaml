@@ -1,0 +1,20 @@
+id: ab900-q-0039
+exam: ab-900
+lang: zh-hans
+scenario: 策略所有者希望减少在选定 Microsoft 365 位置中意外共享敏感文件的情况。
+question: 哪项控制措施专为此目的设计？
+options:
+- id: a
+  text: 未配置数据策略的 Entra app registration
+- id: b
+  text: SharePoint 版本历史记录设置
+- id: c
+  text: 限定范围的 Microsoft Purview DLP 策略
+- id: d
+  text: Microsoft 365 通讯组
+explanation:
+  correct: DLP 策略可在已配置位置识别、监控并帮助保护敏感信息。
+  wrong:
+    a: 应用注册定义应用身份，不会通过 DLP 策略检查或限制敏感文件共享。
+    b: Version history 可以还原以前的文件版本，但不能检测或阻止敏感信息共享。
+    d: Distribution group 用于路由消息，不会强制实施数据丢失防护规则。

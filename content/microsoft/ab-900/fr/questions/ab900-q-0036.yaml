@@ -1,0 +1,16 @@
+id: ab900-q-0036
+exam: ab-900
+lang: fr
+scenario: "Une demande d'audit cherche à savoir qui a ajouté un utilisateur à un groupe d'administrateurs la veille."
+question: "Quel enregistrement Microsoft Entra répond le mieux à cette question ?"
+options:
+  - { id: a, text: "Les journaux de connexion filtrés sur les connexions réussies" }
+  - { id: b, text: "Le tableau de bord Identity Secure Score" }
+  - { id: c, text: "Le rapport d'utilisation Microsoft 365 Copilot" }
+  - { id: d, text: "Les journaux d'audit filtrés sur les modifications d'appartenance aux groupes" }
+explanation:
+  correct: "Les journaux d'audit consignent les modifications d'annuaire comme les mises à jour de groupe et identifient l'acteur ainsi que la cible."
+  wrong:
+    a: "Les journaux de connexion indiquent les tentatives d'authentification, pas qui a modifié l'appartenance au groupe."
+    b: "Identity Secure Score résume les actions de posture recommandées, pas l'auteur et l'heure d'une modification précise."
+    c: "Les rapports d'utilisation Copilot mesurent l'activité du produit. Ils ne consignent pas les modifications de groupes par un administrateur."

@@ -1,0 +1,20 @@
+id: ab900-q-0030
+exam: ab-900
+lang: zh-hant
+scenario: 專案經理希望只有專案負責人能將成員新增至 SharePoint 網站，其他成員則繼續處理文件。
+question: 哪一種做法最適當？
+options:
+- id: a
+  text: 將每位網站成員設為租用戶管理員
+- id: b
+  text: 使用區分擁有者與成員的網站角色與權限
+- id: c
+  text: 建立 Exchange 通訊群組並將其設為網站擁有者
+- id: d
+  text: 變更租用戶網域驗證設定
+explanation:
+  correct: SharePoint 網站角色與權限可以將擁有者職責與一般成員資格明確區分開來。
+  wrong:
+    a: 租用戶管理員權限過於廣泛，且沒有實作專案需要的較細緻網站角色分工。
+    c: Exchange distribution group 會路由郵件，不能擔任 SharePoint 網站擁有者角色。
+    d: 網域驗證會設定租用戶網域，不會決定哪些網站成員可以管理成員資格。

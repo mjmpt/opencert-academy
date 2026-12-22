@@ -1,0 +1,16 @@
+id: ab900-q-0057
+exam: ab-900
+lang: pt-br
+scenario: "Uma administradora do SharePoint habilita o controle de acesso restrito para um site de projeto. Uma prestadora de serviços ainda tem permissão direta em uma biblioteca e um link de compartilhamento antigo, mas não pertence a nenhum grupo de controle configurado."
+question: "O que a administradora deve esperar quando a prestadora tentar abrir a biblioteca?"
+options:
+  - { id: a, text: "A permissão direta substitui a política, então a prestadora ainda poderá abrir a biblioteca" }
+  - { id: b, text: "O link de compartilhamento concede acesso, pois o controle de acesso restrito afeta apenas a pesquisa" }
+  - { id: c, text: "A política bloqueia a prestadora porque ela não pertence a nenhum grupo de controle configurado" }
+  - { id: d, text: "A política remove automaticamente a permissão direta da prestadora e exclui o link de compartilhamento" }
+explanation:
+  correct: "O controle de acesso restrito bloqueia usuários fora dos grupos configurados, mesmo quando tinham permissão ou um link compartilhado. A prestadora já tem permissão na biblioteca; falta a associação a um grupo de controle."
+  wrong:
+    a: "A permissão direta não é exceção ao limite do site. A política bloqueia quem está fora dos grupos configurados."
+    b: "A política é aplicada quando a pessoa abre um site ou arquivo e também é respeitada pela pesquisa da organização e pelo Copilot."
+    d: "O controle de acesso restrito limita o acesso. Ele não remove a permissão existente nem exclui o link por conta própria."

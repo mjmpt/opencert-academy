@@ -1,0 +1,16 @@
+id: ab900-q-0017
+exam: ab-900
+lang: pt-br
+scenario: "Um alerta de DLP indica que uma regra configurada correspondeu a uma ação de compartilhamento de arquivo. O funcionário afirma que o compartilhamento fazia parte de um projeto aprovado."
+question: "O que o revisor deve fazer?"
+options:
+  - { id: a, text: "Revisar a regra correspondente, a atividade e o contexto de negócio aprovado antes de decidir o encerramento" }
+  - { id: b, text: "Classificar o funcionário como mal-intencionado apenas com base no alerta" }
+  - { id: c, text: "Excluir imediatamente todos os arquivos do site do SharePoint" }
+  - { id: d, text: "Alterar o método de autenticação do usuário antes de verificar o alerta" }
+explanation:
+  correct: "Um alerta de DLP é uma evidência de correspondência a uma política. O revisor deve avaliar o contexto e seguir o fluxo de resposta configurado."
+  wrong:
+    b: "Uma correspondência de regra é evidência para revisar, não prova de conduta maliciosa. Confirme primeiro a atividade e o contexto aprovado."
+    c: "Excluir o site inteiro é desproporcional e pode destruir dados de negócio. Investigue o alerta antes de corrigir."
+    d: "Alterar um método de autenticação não determina se um compartilhamento de arquivo violou a regra DLP configurada."

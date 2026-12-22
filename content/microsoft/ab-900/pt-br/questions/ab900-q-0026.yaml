@@ -1,0 +1,16 @@
+id: ab900-q-0026
+exam: ab-900
+lang: pt-br
+scenario: "Um técnico consegue abrir um agente, mas não consegue recuperar um documento da biblioteca conectada do SharePoint."
+question: "Qual verificação é mais relevante?"
+options:
+  - { id: a, text: "Conceder Global Administrator a todos os técnicos" }
+  - { id: b, text: "Revisar separadamente as permissões do técnico na origem e o escopo de acesso configurado do agente" }
+  - { id: c, text: "Aprovar a solicitação do agente novamente sem revisar as permissões" }
+  - { id: d, text: "Atribuir um grupo de distribuição do Microsoft 365 como proprietário do site" }
+explanation:
+  correct: "A disponibilidade do agente e a permissão para o conteúdo de origem são distintas. Revise tanto o acesso do usuário quanto o escopo de conexão configurado."
+  wrong:
+    a: "Global Administrator concede mais privilégios do que o necessário e não corrige com segurança a autorização específica da fonte para a técnica."
+    c: "Repetir a aprovação não dá à técnica permissão para a biblioteca conectada nem esclarece o escopo de acesso do agente."
+    d: "Um grupo de distribuição entrega mensagens; não é proprietário do site SharePoint nem concede permissão ao conteúdo."

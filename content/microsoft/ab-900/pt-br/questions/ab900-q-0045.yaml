@@ -1,0 +1,16 @@
+id: ab900-q-0045
+exam: ab-900
+lang: pt-br
+scenario: "Um relatório de governança de site do SharePoint mostra muitos links de compartilhamento externo. O proprietário informa que um link é necessário para um fabricante aprovado."
+question: "Qual é a melhor resposta?"
+options:
+  - { id: a, text: "Revisar cada caminho de compartilhamento relevante com o proprietário e remover apenas o acesso não pretendido" }
+  - { id: b, text: "Desativar todo o compartilhamento externo no tenant sem revisão" }
+  - { id: c, text: "Tratar a contagem do relatório como prova de exfiltração de dados" }
+  - { id: d, text: "Usar um rótulo de retenção para impedir que o fabricante abra os arquivos" }
+explanation:
+  correct: "O relatório ajuda a localizar padrões de compartilhamento. O proprietário deve validar o acesso pretendido antes de uma correção direcionada."
+  wrong:
+    b: "Uma proibição em todo o tenant poderia interromper o link aprovado do fornecedor e outros trabalhos legítimos. Revise cada caminho antes de alterar a política."
+    c: "A contagem do relatório sinaliza acesso a revisar. Não mostra que alguém copiou ou exfiltrou dados."
+    d: "Um rótulo de retenção controla por quanto tempo o conteúdo é mantido. Não determina se o fornecedor pode abri-lo."

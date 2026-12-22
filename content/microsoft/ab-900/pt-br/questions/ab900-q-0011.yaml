@@ -1,0 +1,16 @@
+id: ab900-q-0011
+exam: ab-900
+lang: pt-br
+scenario: "Uma equipe de conformidade quer identificar arquivos que parecem conter identificadores de conta antes de definir uma política de proteção."
+question: "Qual recurso ela deve usar primeiro?"
+options:
+  - { id: a, text: "Um rótulo de retenção do Microsoft Purview que exclui os arquivos imediatamente" }
+  - { id: b, text: "Uma política de Communication Compliance para conduta em mensagens" }
+  - { id: c, text: "Um classificador do Microsoft Purview, como um tipo de informação confidencial" }
+  - { id: d, text: "Um filtro de log de entrada do Microsoft Entra para acesso a arquivos" }
+explanation:
+  correct: "Os métodos de classificação identificam conteúdo que corresponde a padrões de informações confidenciais e podem orientar o desenho posterior das políticas."
+  wrong:
+    a: "Um rótulo de retenção aplica uma ação de retenção ou descarte. Não é a primeira ferramenta para identificar arquivos que parecem conter identificadores de conta."
+    b: "Communication Compliance revisa mensagens em busca de violações de política. Não classifica arquivos por tipo de informação confidencial."
+    d: "Logs de entrada do Microsoft Entra registram eventos de identidade. Não inspecionam o conteúdo dos arquivos em busca de identificadores de conta."

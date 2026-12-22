@@ -1,0 +1,16 @@
+id: ab900-q-0042
+exam: ab-900
+lang: id
+scenario: "Seorang karyawan meminta Copilot merangkum sebuah kebijakan. Ringkasan tersebut akan menentukan apakah pelanggan menerima pembayaran."
+question: "Apa proses yang paling bertanggung jawab?"
+options:
+  - { id: a, text: "Copilot menyetujui pembayaran karena berhasil menemukan kebijakan" }
+  - { id: b, text: "Peninjau yang berkualifikasi memvalidasi sumber dan keputusan sebelum persetujuan" }
+  - { id: c, text: "Administrator menonaktifkan seluruh pengaturan audit dan DLP" }
+  - { id: d, text: "Karyawan membagikan prompt ke tim dan melewati peninjauan" }
+explanation:
+  correct: "Akuntabilitas manusia mewajibkan pemeriksaan output penting terhadap sumber otoritatif dan aturan yang berlaku."
+  wrong:
+    a: "Menemukan kebijakan tidak memberi Copilot wewenang menyetujui pembayaran. Peninjau yang berkualifikasi harus memeriksa sumber dan keputusan."
+    c: "Menonaktifkan audit dan DLP menghapus perlindungan dan tidak membuat keputusan pembayaran lebih dapat diandalkan."
+    d: "Berbagi instruksi prompt tidak menggantikan validasi sumber atau proses persetujuan pembayaran."

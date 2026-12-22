@@ -1,0 +1,16 @@
+id: ab900-q-0056
+exam: ab-900
+lang: pt-br
+scenario: "Uma pessoa auditora pergunta a quais sites do SharePoint e OneDrive uma funcionária identificada pode acessar, inclusive por associação indireta a grupos. A administração também precisa saber o alcance desse acesso."
+question: "Qual relatório de governança de acesso a dados responde melhor à solicitação?"
+options:
+  - { id: a, text: "Executar o relatório de permissões de sites para usuários ou grupos para a pessoa identificada" }
+  - { id: b, text: "Executar o relatório de permissões de sites em toda a organização e deduzir o acesso pela contagem total de usuários" }
+  - { id: c, text: "Executar o relatório de atividade de links e tratar cada link recente como uma permissão de site" }
+  - { id: d, text: "Executar o relatório de atividade Compartilhado com Todos, exceto usuários externos para a pessoa identificada" }
+explanation:
+  correct: "O relatório de permissões de usuário ou grupo pode listar os sites acessíveis a uma identidade especificada e indicar o alcance do acesso. Um relatório de usuário inclui contagens de acesso direto e indireto a itens."
+  wrong:
+    b: "O relatório de toda a organização ajuda a encontrar sites com acesso amplo, mas a contagem total de usuários não identifica o acesso de uma funcionária."
+    c: "O relatório de links mostra atividade recente. Um evento de link não descreve todas as permissões diretas ou de grupo da usuária."
+    d: "O relatório Todos, exceto usuários externos, identifica sites compartilhados amplamente com usuários internos. Ele não mostra todo o acesso de uma usuária específica."

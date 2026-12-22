@@ -1,0 +1,16 @@
+id: ab900-q-0005
+exam: ab-900
+lang: es
+scenario: "Una mesa de servicio confirma que un empleado inició sesión correctamente. El empleado sigue sin poder editar un libro de presupuesto porque solo tiene acceso de lectura a su biblioteca."
+question: "¿Qué afirmación explica el resultado?"
+options:
+  - { id: a, text: "La autenticación tuvo éxito, pero la autorización no permite la edición" }
+  - { id: b, text: "La autorización tuvo éxito, pero la autenticación no identificó al empleado" }
+  - { id: c, text: "La inteligencia contra amenazas retiró la licencia de Microsoft 365 del empleado" }
+  - { id: d, text: "Defender XDR reemplazó los ajustes de permisos de la biblioteca" }
+explanation:
+  correct: "La autenticación verifica la identidad. La autorización determina si esa identidad puede ejecutar la acción solicitada sobre el recurso."
+  wrong:
+    b: "El inicio de sesión exitoso indica que la autenticación se completó, mientras que el permiso de lectura explica el rechazo de edición."
+    c: "El escenario indica un límite de permisos de recursos, no un cambio de licencia ni una acción de inteligencia contra amenazas."
+    d: "Defender XDR no reemplaza los permisos de biblioteca de SharePoint."

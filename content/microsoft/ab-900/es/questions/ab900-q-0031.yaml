@@ -1,0 +1,16 @@
+id: ab900-q-0031
+exam: ab-900
+lang: es
+scenario: "Un usuario se autenticó correctamente, pero no puede editar un archivo porque la biblioteca solo concede acceso de lectura."
+question: "¿Qué concepto de seguridad explica la restricción?"
+options:
+  - { id: a, text: "La autenticación demuestra que el usuario es propietario del sitio" }
+  - { id: b, text: "La inteligencia contra amenazas retiró la licencia" }
+  - { id: c, text: "La autorización determina si el usuario puede editar el archivo" }
+  - { id: d, text: "Zero Trust exige que el usuario use Exchange" }
+explanation:
+  correct: "La autenticación estableció la identidad. La autorización determina si esa identidad puede realizar la edición solicitada."
+  wrong:
+    a: "La autenticación establece qué identidad inició sesión. No demuestra que esa identidad sea propietaria del sitio ni que pueda editar el archivo."
+    b: "La inteligencia sobre amenazas no determina la autorización de edición del archivo, y el escenario no indica que se haya quitado una licencia."
+    d: "Zero Trust no exige que una persona use Exchange. El permiso de solo lectura de la biblioteca es una decisión de autorización."

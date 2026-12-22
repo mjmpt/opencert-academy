@@ -1,0 +1,20 @@
+id: ab900-q-0042
+exam: ab-900
+lang: zh-hant
+scenario: 員工要求 Copilot 彙整一份原則文件，該摘要將用來決定客戶是否能收到款項。
+question: 最負責任的流程是什麼？
+options:
+- id: a
+  text: 因為 Copilot 找到了該原則，所以直接由 Copilot 核准付款
+- id: b
+  text: 在核准之前，由具備資格的檢閱人員驗證來源與決策
+- id: c
+  text: 管理員停用所有稽核與 DLP 設定
+- id: d
+  text: 員工將提示共用給團隊並跳過檢閱
+explanation:
+  correct: 人類問責制要求必須對照權威來源與適用規則來檢查重要輸出。
+  wrong:
+    a: 找到原則不代表 Copilot 有權核准付款。具備資格的人員必須驗證來源與決策。
+    c: 停用稽核和 DLP 會移除保護措施，並不會讓付款決策更可靠。
+    d: 共用提示指示不會取代來源驗證或付款核准程序。

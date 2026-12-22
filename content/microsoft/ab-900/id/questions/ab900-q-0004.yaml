@@ -1,0 +1,16 @@
+id: ab900-q-0004
+exam: ab-900
+lang: id
+scenario: "Sebuah rumah sakit mengizinkan karyawan mengakses layanan kolaborasi dari kantor dan rumah. Tim keamanannya ingin keputusan akses mempertimbangkan konteks permintaan dan membatasi apa yang boleh dilakukan setiap identitas yang disetujui."
+question: "Pendekatan keamanan manakah yang paling sesuai dengan tujuan ini?"
+options:
+  - { id: a, text: "Mempercayai permintaan dari jaringan kantor dan meninjaunya setahun sekali" }
+  - { id: b, text: "Menggunakan single sign-on sebagai satu-satunya kontrol akses untuk setiap layanan" }
+  - { id: c, text: "Memberikan peran administrator permanen untuk mempermudah dukungan pengguna" }
+  - { id: d, text: "Menerapkan prinsip Zero Trust untuk memverifikasi secara eksplisit dan menggunakan hak istimewa terkecil" }
+explanation:
+  correct: "Zero Trust menggunakan verifikasi kontekstual dan hak istimewa terkecil, sembari merencanakan kemungkinan kompromi."
+  wrong:
+    a: "Lokasi jaringan saja tidak membuktikan kepercayaan, dan peninjauan berkala bukan keputusan akses untuk setiap permintaan."
+    b: "SSO menyederhanakan autentikasi. SSO tidak menggantikan otorisasi atau kontrol akses lainnya."
+    c: "Hak istimewa luas yang bersifat permanen bertentangan dengan prinsip hak istimewa terkecil."

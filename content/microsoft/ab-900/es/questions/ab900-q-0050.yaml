@@ -1,0 +1,16 @@
+id: ab900-q-0050
+exam: ab-900
+lang: es
+scenario: "Existe una política de facturación para un servicio de pago por uso de Copilot, pero los usuarios no pueden acceder a la experiencia medida."
+question: "¿Qué comprobación de configuración es la más importante?"
+options:
+  - { id: a, text: "Asignar a todos un rol de administrador de colección de sitios de SharePoint" }
+  - { id: b, text: "Confirmar que la política de facturación esté conectada al servicio previsto e incluya a los usuarios" }
+  - { id: c, text: "Revisar el informe de uso de Copilot como acción de asignación de licencias" }
+  - { id: d, text: "Cambiar el método de contraseña de los usuarios en Entra" }
+explanation:
+  correct: "La configuración de pago por uso exige una política vinculada al servicio compatible y al alcance de usuarios previsto."
+  wrong:
+    a: "Los derechos de administrador de colección de sitios no conectan una directiva de pago por uso con el servicio y los usuarios."
+    c: "Un informe de uso observa la actividad. No activa la directiva de facturación ni da a los usuarios acceso al servicio medido."
+    d: "Cambiar los métodos de contraseña afecta a la autenticación. No corrige una directiva de facturación desconectada."

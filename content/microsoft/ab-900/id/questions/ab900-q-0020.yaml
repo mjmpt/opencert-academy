@@ -1,0 +1,16 @@
+id: ab900-q-0020
+exam: ab-900
+lang: id
+scenario: "Seorang analis keuangan ingin membandingkan angka triwulanan dalam spreadsheet yang disediakan dan mengidentifikasi pencilan (outlier)."
+question: "Kapabilitas manakah yang paling sesuai dengan tugas ini?"
+options:
+  - { id: a, text: "Researcher, karena tugas ini memerlukan pencarian kasus hukum" }
+  - { id: b, text: "Agen kustom dengan akses seluruh organisasi ke semua file" }
+  - { id: c, text: "Laporan penggunaan Copilot, karena menghitung tren buku kerja" }
+  - { id: d, text: "Analyst, diikuti dengan validasi terhadap spreadsheet sumber" }
+explanation:
+  correct: "Analyst cocok untuk interpretasi data, termasuk statistik, tren, dan pencilan dalam data yang diberikan."
+  wrong:
+    a: "Researcher dirancang untuk riset berbasis sumber, bukan terutama untuk perhitungan dan analisis outlier pada spreadsheet yang diberikan."
+    b: "Custom agent dengan akses seluruh organisasi menambahkan izin yang tidak perlu dan tidak dibutuhkan untuk tugas spreadsheet yang terbatas ini."
+    c: "Laporan penggunaan mengukur aktivitas Copilot. Laporan itu tidak menghitung tren dari workbook analis."

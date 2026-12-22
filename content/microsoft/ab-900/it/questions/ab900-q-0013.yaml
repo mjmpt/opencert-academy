@@ -1,0 +1,16 @@
+id: ab900-q-0013
+exam: ab-900
+lang: it
+scenario: "Un dipendente chiede a Copilot di riassumere una raccolta documenti di progetto. Il risultato include un file condiviso con un gruppo ampio."
+question: "Che cosa dovrebbe indagare per prima cosa l'amministratore?"
+options:
+  - { id: a, text: "Le autorizzazioni di file e sito, incluse appartenenza ai gruppi e collegamenti di condivisione" }
+  - { id: b, text: "Se Copilot ha assegnato al dipendente un nuovo ruolo SharePoint" }
+  - { id: c, text: "Se la casella di posta del dipendente ha un gruppo di distribuzione" }
+  - { id: d, text: "Se il file necessita di un periodo di conservazione più lungo" }
+explanation:
+  correct: "Copilot usa contenuti di lavoro a cui l'utente può accedere. L'amministratore deve esaminare il percorso di condivisione alla fonte e correggere eventuali accessi non intenzionali."
+  wrong:
+    b: "Copilot non crea un ruolo SharePoint quando restituisce contenuti. L'amministrazione deve ricostruire le autorizzazioni esistenti che già rendevano accessibile il file."
+    c: "Un gruppo di distribuzione di Exchange gestisce la consegna dei messaggi. Non determina chi può leggere un file di progetto SharePoint."
+    d: "La conservazione stabilisce per quanto tempo mantenere le informazioni. Non spiega perché un gruppo ampio può accedere al file."

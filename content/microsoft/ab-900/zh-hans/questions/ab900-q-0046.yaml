@@ -1,0 +1,20 @@
+id: ab900-q-0046
+exam: ab-900
+lang: zh-hans
+scenario: 某用户希望根据自己可访问的笔记快速起草一份常规会议跟进内容。
+question: 哪项功能最直接契合？
+options:
+- id: a
+  text: 用于撰写长篇多源报告的 Researcher
+- id: b
+  text: 受支持 Microsoft 365 体验中的内置 Copilot
+- id: c
+  text: 用于分析电子表格趋势的 Analyst
+- id: d
+  text: 拥有新租户级权限的自定义代理
+explanation:
+  correct: 内置 Copilot 适合常规起草和汇总任务。
+  wrong:
+    a: Researcher 适合较长的基于来源的研究。用户可访问的笔记若只用于撰写日常草稿，内置 Copilot 更直接。
+    c: Analyst 适合结构化数据分析，不适合简短的会议后续草稿。
+    d: 自定义代理会增加设计和治理工作。用户已能访问这些笔记，因此不需要租户范围的权限。

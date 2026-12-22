@@ -1,0 +1,43 @@
+id: ab900-q-0001
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator needs staff to receive the same department notices. They do not need to open a shared mailbox or
+  send from one address.
+question: Which Exchange object best fits the request?
+options:
+- id: a
+  text: A distribution group with the department members
+- id: b
+  text: A shared mailbox with all staff as delegates
+- id: c
+  text: A SharePoint library with email alerts enabled
+- id: d
+  text: A Teams channel with every employee as an owner
+answer:
+- a
+explanation:
+  correct: A distribution group delivers messages to its recipient membership, which matches the stated need.
+  wrong:
+    b: A shared mailbox supports shared mailbox workflows, which the staff do not need.
+    c: A library stores and organizes files. It is not the appropriate object for department-wide email delivery.
+    d: A Teams channel provides collaboration space and does not replace the requested mail delivery object.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: 2026-12-19
+  expect:
+  - mailboxes and distribution groups
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

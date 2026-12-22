@@ -1,0 +1,20 @@
+id: ab900-q-0027
+exam: ab-900
+lang: zh-hans
+scenario: 一名管理员需要执行租户级代理治理操作，另一名专家则需要查看 Copilot Studio 代理的消耗量指标。
+question: 哪组门户搭配最合适？
+options:
+- id: a
+  text: SharePoint admin center 同时用于治理和消息容量
+- id: b
+  text: Exchange admin center 用于审批，Microsoft Entra 登录日志用于代理消耗量
+- id: c
+  text: Microsoft 365 admin center 用于代理治理，Power Platform admin center 用于消耗量分析
+- id: d
+  text: Microsoft Purview Data Explorer 同时用于审批和代理容量
+explanation:
+  correct: Microsoft 365 admin center 提供代理治理视图，Power Platform admin center 包含相关代理的消耗量和容量分析。
+  wrong:
+    a: SharePoint admin center 用于管理 SharePoint，不提供此场景所需的整个租户代理治理与 Copilot Studio 使用量和容量分析组合。
+    b: Exchange 管理邮件；Entra sign-in logs 不提供代理使用量和容量分析。
+    d: Data Explorer 用于查找敏感内容，不审批代理或报告其容量使用情况。

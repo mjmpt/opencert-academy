@@ -1,0 +1,20 @@
+id: ab900-q-0051
+exam: ab-900
+lang: zh-hant
+scenario: 主管詢問為何 Copilot 的作用中使用者人數少於已啟用使用者人數。
+question: 管理員應該如何說明？
+options:
+- id: a
+  text: 作用中使用者是指具備租用戶管理員角色的人員
+- id: b
+  text: 這個差異證明授權指派失敗
+- id: c
+  text: 已啟用使用者代表擁有資格，作用中使用者則顯示選定期間內觀察到的實際使用
+- id: d
+  text: 使用報告僅衡量 DLP 警示
+explanation:
+  correct: 已啟用使用者與作用中使用者描述的是兩種不同狀態：資格與已記錄的活動。
+  wrong:
+    a: 管理員角色不會定義是否為作用中使用者。報告會計算所選期間觀察到的活動。
+    b: 作用中使用者人數較低，可能只是部分已啟用使用者在該期間沒有使用 Copilot。單憑此情況無法判定授權失敗。
+    d: Copilot usage reports 會追蹤 Copilot 活動，不會追蹤 DLP 警示。

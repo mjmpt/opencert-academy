@@ -1,0 +1,20 @@
+id: ab900-q-0054
+exam: ab-900
+lang: ko
+scenario: 소비량 기반 Copilot Studio 에이전트의 메시지 사용량이 증가하고 있습니다. 재무팀에 세션 및 용량 정보가 필요합니다.
+question: 가장 적절한 보고 영역은 무엇입니까?
+options:
+- id: a
+  text: SharePoint 사이트 사용 현황 보고서만 확인
+- id: b
+  text: 지원되는 에이전트용 Power Platform admin center 분석
+- id: c
+  text: Microsoft Entra Identity Secure Score
+- id: d
+  text: Exchange 사서함 감사 로그만 확인
+explanation:
+  correct: Power Platform 분석은 지원되는 에이전트의 소비량 및 용량 보고를 포함합니다.
+  wrong:
+    a: SharePoint 사이트 사용량 보고서는 사이트 활동을 설명하며 소비 기반 Copilot Studio 에이전트의 세션이나 용량 데이터는 보여 주지 않습니다.
+    c: Identity Secure Score는 ID 보안 태세를 보고합니다. 에이전트 메시지, 세션, 용량은 보여 주지 않습니다.
+    d: Exchange mailbox audit log는 메일 활동을 기록합니다. 에이전트 사용량 보고서가 아닙니다.

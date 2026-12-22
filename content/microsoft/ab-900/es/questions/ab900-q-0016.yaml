@@ -1,0 +1,16 @@
+id: ab900-q-0016
+exam: ab-900
+lang: es
+scenario: "Un gerente de cumplimiento pregunta qué acciones planificadas pueden mejorar la alineación con una evaluación seleccionada de protección de datos y quién es propietario de cada acción."
+question: "¿Qué herramienta se ajusta mejor?"
+options:
+  - { id: a, text: "Microsoft Purview Data Explorer" }
+  - { id: b, text: "Registros de inicio de sesión de Microsoft Entra" }
+  - { id: c, text: "Historial de versiones de SharePoint" }
+  - { id: d, text: "Acciones de mejora de Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Compliance Manager ofrece acciones de mejora recomendadas que pueden asignarse y seguirse con evidencia."
+  wrong:
+    a: "Data Explorer ayuda a localizar contenido confidencial. No administra una mejora de control planificada ni a su responsable."
+    b: "Los registros de inicio de sesión ayudan a investigar eventos de identidad. No realizan seguimiento de acciones de mejora de Compliance Manager."
+    c: "El historial de versiones de SharePoint registra revisiones de documentos. No asigna ni realiza seguimiento de tareas de corrección de cumplimiento."

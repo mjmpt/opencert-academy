@@ -1,0 +1,20 @@
+id: ab900-q-0019
+exam: ab-900
+lang: zh-hant
+scenario: 某部門需要一份附有引用的報告，用來比較數份核准文件與相關網頁來源。
+question: 哪一項功能最符合此需求？
+options:
+- id: a
+  text: 用於針對所提供資料進行數值趨勢分析的 Analyst
+- id: b
+  text: 用於文件存取的通訊群組
+- id: c
+  text: 用於多步驟來源型研究的 Researcher
+- id: d
+  text: 用於草擬報告的保留原則
+explanation:
+  correct: Researcher 專為複雜研究設計，可收集資訊並產生附有引用的結構化報告。
+  wrong:
+    a: Analyst 適合分析提供的資料。這項要求需要跨文件與網頁來源進行多步驟研究。
+    b: Distribution group 是郵件物件，不會研究或比較來源資料。
+    d: 保留原則管理資訊的保存或處置，不會根據來源草擬報告。

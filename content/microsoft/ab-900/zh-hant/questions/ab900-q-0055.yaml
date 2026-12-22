@@ -1,0 +1,20 @@
+id: ab900-q-0055
+exam: ab-900
+lang: zh-hant
+scenario: SharePoint 管理員需要找出整個租用戶中目前具有廣泛存取權的網站，但尚未確認是哪位使用者或哪個群組造成了暴露。
+question: 最適合作為調查起點的報告是哪一個？
+options:
+- id: a
+  text: 共用連結活動報告，因為它會列出所有網站的每項目前權限
+- id: b
+  text: 全組織網站權限快照報告
+- id: c
+  text: 未選取使用者或群組時執行的使用者或群組網站權限報告
+- id: d
+  text: 與 Everyone except external users 共用的活動報告，因為它是完整權限清單
+explanation:
+  correct: 全組織網站權限報告是 SharePoint 和 OneDrive 目前權限結構的快照。管理員尚未知道要追查哪個身分識別或連結時，可用它找出廣泛存取的網站。
+  wrong:
+    a: 共用連結報告會追蹤近期建立的連結。它是活動檢視，不是目前所有權限的清單。
+    c: 使用者或群組報告必須指定身分識別，並回答該身分識別可以存取哪些位置。它無法提供題目所述的全租用戶初始清單。
+    d: Everyone except external users 報告會追蹤近期與內部使用者的廣泛共用。它不涵蓋每種權限路徑，也不能取代快照報告。

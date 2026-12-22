@@ -1,0 +1,20 @@
+id: ab900-q-0029
+exam: ab-900
+lang: zh-hant
+scenario: 某部門需要一個地址，讓多位員工可以共同檢視並回覆訊息，作為共用佇列使用。
+question: 哪一種物件最符合此需求？
+options:
+- id: a
+  text: 為佇列員工設定委派存取權的共用信箱
+- id: b
+  text: 將每封訊息轉寄給員工的通訊群組
+- id: c
+  text: 具有獨立權限的 SharePoint 資料夾
+- id: d
+  text: 沒有信箱的 Teams 標準頻道
+explanation:
+  correct: 共用信箱能為受委派的員工提供共用的信箱工作流程。
+  wrong:
+    b: Distribution group 會將郵件傳給成員，不會提供共用信箱，讓受委派人員從單一佇列檢視並回覆郵件。
+    c: SharePoint 資料夾會儲存檔案和權限，不是共用電子郵件收件匣。
+    d: Teams channel 支援共同作業，但不是處理郵件所需的共用信箱物件。

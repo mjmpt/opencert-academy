@@ -1,0 +1,16 @@
+id: ab900-q-0037
+exam: ab-900
+lang: pt-br
+scenario: "Um proprietário de registros precisa que um documento seja marcado como confidencial e mantido por sete anos segundo um cronograma aprovado."
+question: "Quais controles atendem às duas necessidades?"
+options:
+  - { id: a, text: "Rótulo de confidencialidade para tratamento e política ou rótulo de retenção para preservação" }
+  - { id: b, text: "Alerta de DLP para tratamento e uma política de entrada para preservação" }
+  - { id: c, text: "Log de auditoria para tratamento e um rótulo de confidencialidade para exclusão" }
+  - { id: d, text: "Política de Communication Compliance para tratamento e um grupo para preservação" }
+explanation:
+  correct: "A rotulagem de confidencialidade comunica o tratamento adequado. Os controles de retenção definem por quanto tempo os registros são mantidos e descartados."
+  wrong:
+    b: "DLP ajuda a detectar ou controlar o tratamento arriscado de dados, mas um alerta não é a marca de confidencialidade solicitada. Uma política de entrada não preserva o registro."
+    c: "Um log de auditoria registra atividades, não classifica o documento. Um rótulo de confidencialidade não define sozinho uma retenção de sete anos."
+    d: "Communication Compliance revisa comportamentos de comunicação; um grupo não é um controle de retenção."

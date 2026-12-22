@@ -1,0 +1,16 @@
+id: ab900-q-0028
+exam: ab-900
+lang: pt-br
+scenario: "Um novo funcionário tem uma licença atribuída, mas não consegue abrir o Team do projeto. O proprietário do site confirma que o funcionário não está no grupo de associação do projeto."
+question: "Qual alteração resolve a lacuna de acesso ao recurso?"
+options:
+  - { id: a, text: "Atribuir ao funcionário uma segunda cópia da mesma licença de produto" }
+  - { id: b, text: "Alterar o domínio de email da organização" }
+  - { id: c, text: "Criar um grupo de distribuição para anúncios do projeto" }
+  - { id: d, text: "Adicionar o funcionário ao grupo de associação aprovado do projeto" }
+explanation:
+  correct: "O usuário precisa da associação aprovada pelo proprietário do recurso. Uma licença não concede acesso a esse Team nem a esse site."
+  wrong:
+    a: "Uma segunda licença igual não acrescenta a associação que falta para acessar a equipe do projeto."
+    b: "Alterar o domínio de email do tenant não torna o funcionário membro do recurso do projeto."
+    c: "Um grupo de distribuição pode enviar avisos, mas não concede acesso à equipe do projeto."

@@ -1,0 +1,16 @@
+id: ab900-q-0022
+exam: ab-900
+lang: es
+scenario: "Un grupo pequeño usará regularmente una función de Copilot con licencia y la organización confirmó los planes requisito previo aplicables."
+question: "¿Qué debe hacer el administrador?"
+options:
+  - { id: a, text: "Crear una política de pago por uso pero dejarla desconectada de cualquier servicio" }
+  - { id: b, text: "Asignar la licencia de Copilot a los usuarios o grupo previstos y verificar la asignación" }
+  - { id: c, text: "Agregar a todos los usuarios a un grupo de propietarios de sitio de SharePoint" }
+  - { id: d, text: "Depender de un informe de uso para conceder licencias automáticamente" }
+explanation:
+  correct: "El acceso regular con licencia se aprovisiona asignando la licencia de producto elegible a los usuarios o grupo previstos."
+  wrong:
+    a: "Una directiva de pago por uso desconectada no proporciona la capacidad con licencia que solicita este grupo."
+    c: "Los permisos de propietario del sitio no están relacionados con las licencias de Copilot y concederían autoridad innecesaria en SharePoint."
+    d: "Los informes de uso observan la actividad. No asignan derechos de uso a un usuario o grupo."

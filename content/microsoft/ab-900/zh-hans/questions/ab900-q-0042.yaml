@@ -1,0 +1,20 @@
+id: ab900-q-0042
+exam: ab-900
+lang: zh-hans
+scenario: 一名员工让 Copilot 汇总一份政策，而该汇总结果将决定是否向客户付款。
+question: 最负责任的流程是什么？
+options:
+- id: a
+  text: 因为找到了政策，直接由 Copilot 批准付款
+- id: b
+  text: 在批准前，由具备资质的审查人员核实源文档和决策依据
+- id: c
+  text: 管理员禁用所有审计和 DLP 设置
+- id: d
+  text: 该员工将提示词共享给团队并跳过审查
+explanation:
+  correct: 人工问责要求对照权威来源和适用规则核查重要输出。
+  wrong:
+    a: 找到策略并不会授权 Copilot 批准付款。合格人员必须核实来源和决定。
+    c: 禁用审计和 DLP 会移除保护措施，并不会让付款决定更可靠。
+    d: 共享提示词说明不能替代来源验证或付款审批流程。

@@ -1,0 +1,16 @@
+id: ab900-q-0010
+exam: ab-900
+lang: pt-br
+scenario: "Um responsável por registros pergunta por quanto tempo um documento do conselho deve permanecer disponível, enquanto o proprietário do documento também quer marcá-lo como confidencial."
+question: "Quais controles do Microsoft Purview atendem a esses requisitos distintos?"
+options:
+  - { id: a, text: "Um rótulo de confidencialidade para o período exigido e um alerta de DLP para o tratamento" }
+  - { id: b, text: "Uma regra de retenção para o período exigido e um rótulo de confidencialidade para o tratamento" }
+  - { id: c, text: "Uma pesquisa de auditoria para o período exigido e um rótulo de retenção para o acesso do usuário" }
+  - { id: d, text: "Uma avaliação de conformidade para o período exigido e um classificador para o acesso" }
+explanation:
+  correct: "Políticas e rótulos de retenção regem a preservação e o descarte. Rótulos de confidencialidade orientam o tratamento e podem aplicar proteção."
+  wrong:
+    a: "O rótulo de confidencialidade classifica ou protege informações, mas não define por quanto tempo o documento deve ser retido. Um alerta DLP informa uma correspondência de regra, não marca o documento como confidencial."
+    c: "Uma pesquisa de auditoria ajuda a investigar atividades, mas não impõe a preservação. Um rótulo de retenção controla retenção e descarte, não o nível de acesso do usuário."
+    d: "Compliance Manager acompanha ações de melhoria, e um classificador ajuda a identificar conteúdo. Nenhum deles define o período de retenção nem concede acesso."

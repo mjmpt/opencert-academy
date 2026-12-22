@@ -1,0 +1,45 @@
+id: ab900-q-0005
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service desk confirms that an employee signed in successfully. The employee still cannot edit a budget workbook
+  because they only have read access to its library.
+question: Which statement explains the result?
+options:
+- id: a
+  text: Authentication succeeded, but authorization does not permit the edit
+- id: b
+  text: Authorization succeeded, but authentication did not identify the employee
+- id: c
+  text: Threat intelligence removed the employee's Microsoft 365 license
+- id: d
+  text: Defender XDR replaced the library's permission settings
+answer:
+- a
+explanation:
+  correct: Authentication verifies identity. Authorization determines whether that identity can perform the requested action
+    on the resource.
+  wrong:
+    b: The successful sign-in indicates authentication completed, while the stated read permission explains the edit denial.
+    c: The scenario identifies a resource permission limit, not a license change or threat intelligence action.
+    d: Defender XDR does not replace SharePoint library permissions.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: 2026-12-19
+  expect:
+  - Understand authorization
+  - Understand authentication methods
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

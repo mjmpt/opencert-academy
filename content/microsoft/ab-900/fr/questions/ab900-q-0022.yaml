@@ -1,0 +1,16 @@
+id: ab900-q-0022
+exam: ab-900
+lang: fr
+scenario: "Un petit groupe va utiliser régulièrement une fonctionnalité Copilot sous licence, et l'organisation a confirmé les plans prérequis applicables."
+question: "Que doit faire l'administrateur ?"
+options:
+  - { id: a, text: "Créer une stratégie de facturation à l'usage mais la laisser déconnectée de tout service" }
+  - { id: b, text: "Attribuer la licence Copilot aux utilisateurs ou au groupe prévus et vérifier l'attribution" }
+  - { id: c, text: "Ajouter tous les utilisateurs à un groupe de propriétaires de site SharePoint" }
+  - { id: d, text: "Compter sur un rapport d'utilisation pour attribuer automatiquement les licences" }
+explanation:
+  correct: "Un accès régulier sous licence s'approvisionne en attribuant la licence produit éligible aux utilisateurs ou au groupe prévus."
+  wrong:
+    a: "Une stratégie de paiement à l'usage qui n'est pas connectée ne fournit pas la fonctionnalité sous licence demandée par ce groupe."
+    c: "Les autorisations de propriétaire du site n'ont rien à voir avec les licences Copilot et donneraient des droits SharePoint inutiles."
+    d: "Les rapports d'utilisation observent l'activité. Ils n'attribuent pas de droit d'utilisation à une personne ou à un groupe."

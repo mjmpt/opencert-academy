@@ -1,0 +1,16 @@
+id: ab900-q-0029
+exam: ab-900
+lang: it
+scenario: "Un reparto necessita di un unico indirizzo dove diversi membri del personale possano leggere e rispondere ai messaggi come coda condivisa."
+question: "Quale oggetto è più adatto?"
+options:
+  - { id: a, text: "Una casella di posta condivisa con accesso delegato per il personale della coda" }
+  - { id: b, text: "Un gruppo di distribuzione che inoltra ogni messaggio al personale" }
+  - { id: c, text: "Una cartella SharePoint con autorizzazioni univoche" }
+  - { id: d, text: "Un canale standard di Teams senza casella di posta" }
+explanation:
+  correct: "Una casella di posta condivisa supporta un flusso di lavoro di casella condivisa per il personale delegato."
+  wrong:
+    b: "Un gruppo di distribuzione invia messaggi ai membri; non offre una cassetta postale condivisa in cui il personale delegato possa esaminare e rispondere da un'unica coda."
+    c: "Una cartella SharePoint archivia file e autorizzazioni. Non è una casella di posta condivisa."
+    d: "Un canale Teams supporta la collaborazione ma non è l'oggetto cassetta postale condivisa richiesto per gestire la posta."

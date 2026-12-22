@@ -1,0 +1,20 @@
+id: ab900-q-0057
+exam: ab-900
+lang: zh-hant
+scenario: SharePoint 管理員為專案網站啟用 restricted access control。某位承包商仍具有文件庫的直接權限和舊共用連結，但不屬於任何已設定的控制群組。
+question: 承包商下次嘗試開啟文件庫時，管理員應預期什麼結果？
+options:
+- id: a
+  text: 直接權限優先於原則，因此承包商仍可開啟文件庫
+- id: b
+  text: 共用連結仍會授與存取權，因為 restricted access control 只影響搜尋
+- id: c
+  text: 承包商不屬於任何已設定的控制群組，因此原則會封鎖存取
+- id: d
+  text: 原則會自動移除承包商的直接權限並刪除共用連結
+explanation:
+  correct: Restricted access control 會封鎖已設定群組以外的使用者，即使他們先前有權限或持有共用連結也一樣。此情境中承包商已經具有文件庫權限，因此缺少控制群組成員資格才是限制條件。
+  wrong:
+    a: 直接權限不是網站邊界的例外。屬於所有已設定群組以外的使用者會被原則封鎖。
+    b: 使用者開啟網站或檔案時就會套用原則，全組織搜尋和 Copilot 也會遵循原則。
+    d: Restricted access control 會限制存取，不會替管理員移除底層權限或刪除現有連結。

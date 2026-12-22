@@ -1,0 +1,42 @@
+id: ab900-q-0018
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A legal team has an approved case to locate messages and documents for two custodians during a defined period.
+question: Which approach is appropriate?
+options:
+- id: a
+  text: Browse all employee mailboxes without a case or date limit
+- id: b
+  text: Use the eDiscovery case search with approved custodians, locations, and query scope
+- id: c
+  text: Use Activity Explorer as a complete substitute for content search
+- id: d
+  text: Use Copilot usage metrics to export the documents
+answer:
+- b
+explanation:
+  correct: eDiscovery supports authorized case-based searches across selected custodians and content locations.
+  wrong:
+    a: "An unbounded search across all mailboxes exceeds the approved custodians and period. Keep the search within the case scope."
+    c: "Activity Explorer reports user activity. It is not a substitute for collecting and searching the responsive file and email content."
+    d: "Copilot usage metrics show adoption or activity. They do not locate and export case documents."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Identify data protection and governance risks for Microsoft 365 and Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

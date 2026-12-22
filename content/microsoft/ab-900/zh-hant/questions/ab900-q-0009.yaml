@@ -1,0 +1,16 @@
+id: ab900-q-0009
+exam: ab-900
+lang: zh-hant
+scenario: "稽核人員詢問上週是誰將一名員工加入管理員群組。該員工的登入紀錄並未顯示成員資格變更。"
+question: "管理員應該檢閱哪一項紀錄？"
+options:
+  - { id: a, text: "依群組變更篩選的 Microsoft Entra 稽核記錄" }
+  - { id: b, text: "依成功登入篩選的 Microsoft Entra 登入記錄" }
+  - { id: c, text: "依作用中使用者篩選的 Copilot 使用報告" }
+  - { id: d, text: "依文件檢視篩選的 SharePoint 活動" }
+explanation:
+  correct: "稽核記錄會記載目錄變更（例如群組成員資格更新），並能識別操作者與目標。"
+  wrong:
+    b: "登入記錄記載驗證嘗試，而非誰變更了群組成員資格。"
+    c: "Copilot 使用報告顯示服務使用情況與採用趨勢，而非目錄變更。"
+    d: "SharePoint 文件活動不會記錄 Entra 群組變更。"

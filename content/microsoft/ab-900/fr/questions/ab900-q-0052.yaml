@@ -1,0 +1,16 @@
+id: ab900-q-0052
+exam: ab-900
+lang: fr
+scenario: "L'auteur d'un agent a créé un assistant répondant sur les politiques mais n'a pas testé les réponses auprès d'utilisateurs disposant d'autorisations source différentes."
+question: "Quelle est l'étape suivante appropriée ?"
+options:
+  - { id: a, text: "Approuver toutes les autorisations demandées sans revue" }
+  - { id: b, text: "Supprimer la bibliothèque source SharePoint" }
+  - { id: c, text: "Attribuer le rôle Global Administrator à chaque testeur" }
+  - { id: d, text: "Tester des questions représentatives et les autorisations avant de publier largement" }
+explanation:
+  correct: "Les tests auprès d'utilisateurs représentatifs vérifient à la fois la qualité des réponses et les frontières d'accès avant le déploiement."
+  wrong:
+    a: "Approuver des autorisations sans les examiner risque d'exposer du contenu à des utilisateurs qui n'en ont pas besoin."
+    b: "Supprimer la bibliothèque source rompt la connexion de connaissances de l'agent et ne teste ni ses réponses ni les limites d'accès."
+    c: "Les droits Global Administrator dépassent largement les besoins des tests. Utilisez des comptes représentatifs avec les autorisations nécessaires aux sources."

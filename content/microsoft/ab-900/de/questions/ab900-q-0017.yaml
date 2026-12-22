@@ -1,0 +1,16 @@
+id: ab900-q-0017
+exam: ab-900
+lang: de
+scenario: "Eine DLP-Warnung zeigt an, dass eine konfigurierte Regel bei einer Dateifreigabe ausgelöst hat. Der Mitarbeitende erklärt, die Freigabe gehöre zu einem genehmigten Projekt."
+question: "Was sollte die Prüfperson tun?"
+options:
+  - { id: a, text: "Ausgelöste Regel, Aktivität und genehmigten Geschäftskontext prüfen, bevor eine Entscheidung getroffen wird" }
+  - { id: b, text: "Den Mitarbeitenden allein aufgrund der Warnung als böswillig einstufen" }
+  - { id: c, text: "Sofort alle Dateien auf der SharePoint-Website löschen" }
+  - { id: d, text: "Die Authentifizierungsmethode des Benutzers ändern, bevor die Warnung geprüft wird" }
+explanation:
+  correct: "Eine DLP-Warnung belegt einen Richtlinientreffer. Die Prüfperson sollte den Kontext bewerten und dem konfigurierten Reaktionsablauf folgen."
+  wrong:
+    b: "Ein Regelabgleich ist ein Prüfhinweis, kein Beweis für böswillige Absicht. Prüfen Sie zuerst Aktivität und genehmigten Geschäftskontext."
+    c: "Das Löschen der gesamten Website ist unverhältnismäßig und kann Geschäftsdaten vernichten. Prüfen Sie die Warnung vor einer Maßnahme."
+    d: "Eine Änderung der Authentifizierung löst nicht die Frage, ob die Dateifreigabe gegen die konfigurierte DLP-Regel verstieß."

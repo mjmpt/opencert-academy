@@ -1,0 +1,42 @@
+id: ab900-q-0014
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A user asks Copilot to summarize a restricted document that the user cannot open in SharePoint.
+question: Which statement best describes the expected data boundary?
+options:
+- id: a
+  text: Copilot grants temporary access because the user asked a relevant question
+- id: b
+  text: Copilot responses use organizational content the user is permitted to access
+- id: c
+  text: Microsoft Graph makes all tenant files readable to every licensed user
+- id: d
+  text: A monthly Copilot license replaces SharePoint permissions
+answer:
+- b
+explanation:
+  correct: Copilot grounds responses in content available to the signed-in user through Microsoft Graph and existing permissions.
+  wrong:
+    a: "A relevant question does not grant temporary SharePoint access. The response is limited by the permissions already available to the user."
+    c: "Microsoft Graph provides access to connected data under existing authorization. It does not make every tenant file readable to every licensed user."
+    d: "A Copilot license enables eligible product capabilities. It does not replace site or item permissions."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand data security implications of Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

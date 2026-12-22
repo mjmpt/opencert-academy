@@ -1,0 +1,16 @@
+id: ab900-q-0026
+exam: ab-900
+lang: fr
+scenario: "Un technicien peut ouvrir un agent mais ne parvient pas à récupérer un document depuis la bibliothèque SharePoint connectée."
+question: "Quelle vérification est la plus pertinente ?"
+options:
+  - { id: a, text: "Accorder le rôle Global Administrator à tous les techniciens" }
+  - { id: b, text: "Examiner séparément les autorisations source du technicien et le périmètre d'accès configuré pour l'agent" }
+  - { id: c, text: "Approuver de nouveau la demande d'agent sans vérifier les autorisations" }
+  - { id: d, text: "Attribuer un groupe de distribution Microsoft 365 comme propriétaire du site" }
+explanation:
+  correct: "La disponibilité d'un agent et l'autorisation d'accéder au contenu source sont distinctes. Examinez à la fois l'accès de l'utilisateur et le périmètre de connexion configuré."
+  wrong:
+    a: "Global Administrator donne des droits plus larges que nécessaire et ne corrigerait pas en toute sécurité l'autorisation précise de la source pour la technicienne."
+    c: "Répéter l'approbation ne donne pas à la technicienne l'autorisation d'accéder à la bibliothèque connectée et ne clarifie pas la portée de l'agent."
+    d: "Un groupe de distribution sert à remettre des messages. Ce n'est ni un propriétaire de site SharePoint ni une autorisation de contenu."

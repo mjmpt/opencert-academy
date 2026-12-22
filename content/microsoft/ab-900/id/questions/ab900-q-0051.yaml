@@ -1,0 +1,16 @@
+id: ab900-q-0051
+exam: ab-900
+lang: id
+scenario: "Seorang manajer menanyakan mengapa jumlah pengguna Copilot aktif lebih sedikit daripada jumlah pengguna yang diaktifkan (enabled users)."
+question: "Apa yang sebaiknya dijelaskan administrator?"
+options:
+  - { id: a, text: "Pengguna aktif adalah pengguna dengan peran administrator tenant" }
+  - { id: b, text: "Perbedaan tersebut membuktikan pemberian lisensi gagal" }
+  - { id: c, text: "Pengguna yang diaktifkan memiliki hak, sedangkan pengguna aktif menunjukkan penggunaan yang teramati selama periode terpilih" }
+  - { id: d, text: "Laporan penggunaan hanya mengukur peringatan DLP" }
+explanation:
+  correct: "Enabled users dan active users menjelaskan kondisi yang berbeda: hak akses dan aktivitas yang tercatat."
+  wrong:
+    a: "Penggunaan aktif tidak ditentukan oleh peran administrator. Laporan menghitung aktivitas yang diamati selama periode terpilih."
+    b: "Jumlah pengguna aktif yang lebih rendah dapat berarti sebagian pengguna berlisensi tidak memakai Copilot pada periode itu. Hal ini sendiri tidak membuktikan kegagalan lisensi."
+    d: "Laporan penggunaan Copilot melacak aktivitas Copilot, bukan peringatan DLP."

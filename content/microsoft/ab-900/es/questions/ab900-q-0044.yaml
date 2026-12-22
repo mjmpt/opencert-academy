@@ -1,0 +1,16 @@
+id: ab900-q-0044
+exam: ab-900
+lang: es
+scenario: "Una política de Communication Compliance marca un mensaje. El revisor asignado necesita determinar si infringe la política configurada."
+question: "¿Qué debe ocurrir a continuación?"
+options:
+  - { id: a, text: "Suponer que el autor actuó con intención dañina" }
+  - { id: b, text: "Eliminar el buzón del usuario antes de examinar la coincidencia" }
+  - { id: c, text: "Usar Identity Secure Score para decidir si el mensaje cumple" }
+  - { id: d, text: "Revisar la coincidencia de la política y el contexto del mensaje con acceso de revisor asignado" }
+explanation:
+  correct: "El revisor debe inspeccionar las condiciones de la política y el contexto relevante bajo el rol asignado."
+  wrong:
+    a: "Una coincidencia de directiva no demuestra intención. El revisor debe examinar el mensaje y el contexto pertinente antes de decidir."
+    b: "Eliminar un buzón antes de revisar la coincidencia es desproporcionado y puede destruir evidencias relevantes."
+    c: "Identity Secure Score mide la postura de identidad. No determina si un mensaje infringió una directiva de Communication Compliance."

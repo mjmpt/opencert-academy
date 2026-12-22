@@ -1,0 +1,16 @@
+id: ab900-q-0008
+exam: ab-900
+lang: es
+scenario: "Una organización desea que los administradores elegibles activen un rol privilegiado solo cuando una tarea de mantenimiento planificada lo requiera."
+question: "¿Qué capacidad de Microsoft Entra se ajusta mejor a este patrón de acceso?"
+options:
+  - { id: a, text: "Un grupo de distribución con todos los administradores como miembros" }
+  - { id: b, text: "Una licencia de Microsoft 365 asignada a cada empleado" }
+  - { id: c, text: "Inicio de sesión único para la aplicación de mantenimiento" }
+  - { id: d, text: "Privileged Identity Management con activación de roles elegibles" }
+explanation:
+  correct: "PIM puede brindar activación controlada justo a tiempo de roles privilegiados para usuarios elegibles."
+  wrong:
+    a: "Un grupo de distribución entrega correo y no activa roles privilegiados."
+    b: "Una licencia de producto no ofrece activación temporal de roles privilegiados."
+    c: "SSO puede simplificar la autenticación, pero no administra la elegibilidad ni la activación de roles privilegiados."

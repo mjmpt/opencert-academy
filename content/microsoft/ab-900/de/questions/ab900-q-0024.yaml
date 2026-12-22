@@ -1,0 +1,16 @@
+id: ab900-q-0024
+exam: ab-900
+lang: de
+scenario: "Ein Team möchte einen Prompt wiederverwenden, der nur allgemeine Anweisungen und keine vertraulichen Details enthält. Andere Mitglieder haben bereits Zugriff auf die zugrunde liegende Quellbibliothek."
+question: "Was bewirkt das Teilen des Prompts?"
+options:
+  - { id: a, text: "Es gewährt jedem Teammitglied Zugriff auf jede im Prompt referenzierte Datei" }
+  - { id: b, text: "Es weist dem Team automatisch Copilot-Lizenzen zu" }
+  - { id: c, text: "Es erstellt eine eDiscovery-Aufbewahrungssperre" }
+  - { id: d, text: "Es teilt wiederverwendbare Prompt-Anweisungen, während jedes Mitglied weiterhin eigene Quellberechtigungen benötigt" }
+explanation:
+  correct: "Beim Teilen eines Prompts werden lediglich die Anweisungen weitergegeben. Bestehende Ressourcenberechtigungen bleiben getrennt."
+  wrong:
+    a: "Das Teilen eines Prompts verteilt wiederverwendbare Anweisungen. Es gewährt keinen Zugriff auf Dateien, für die dem Empfänger Berechtigungen fehlen."
+    b: "Das Teilen eines Prompts weist keine Produktlizenzen zu. Die Lizenzierung bleibt eine vom Administrator verwaltete Berechtigung."
+    c: "Ein eDiscovery-Sperrvermerk bewahrt Inhalte für einen Fall auf. Das Teilen von Prompttext erstellt keinen solchen Vermerk."

@@ -1,0 +1,35 @@
+id: ab900-q-0055
+exam: ab-900
+exam_version: "skills measured as of 2026-10-14"
+objective_ids: [ab900-2.4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SharePoint administrator is asked to find sites with broad current access across the tenant. The administrator has not yet identified which user or group caused the exposure."
+question: "Which report is the best starting point?"
+options:
+  - { id: a, text: "The sharing links activity report, because it lists every current permission on all sites" }
+  - { id: b, text: "The site permissions across the organization snapshot report" }
+  - { id: c, text: "The site permissions for users or groups report, with no user or group selected" }
+  - { id: d, text: "The Shared with Everyone except external users activity report, because it is a complete permission inventory" }
+answer: [b]
+explanation:
+  correct: "The organization-wide site permissions report is a snapshot of current permission structures across SharePoint and OneDrive. It helps locate sites with broad access before the administrator knows which identity or link needs follow-up."
+  wrong:
+    a: "The sharing links report tracks recently created links. It is an activity view, not a complete list of current permissions."
+    c: "The user or group report requires a specified identity and answers where that identity can access. It does not provide the tenant-wide starting inventory described here."
+    d: "The Everyone except external users report tracks recent sharing with internal users. It does not include every permission path or replace the snapshot report."
+sources:
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+    title: "Study guide for Exam AB-900 (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Identify and monitor oversharing in SharePoint", "Identify the tools to troubleshoot oversharing in an organization"]
+  - url: https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports
+    title: "Data access governance reports for SharePoint and OneDrive sites (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Snapshot reports give you a snapshot", "broadest user access", "Each report contains either users or groups, not both"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

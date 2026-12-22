@@ -1,0 +1,16 @@
+id: ab900-q-0057
+exam: ab-900
+lang: fr
+scenario: "Une administratrice SharePoint active le contrôle d'accès restreint pour un site de projet. Un prestataire a encore une autorisation directe sur une bibliothèque et un ancien lien de partage, mais n'appartient à aucun groupe de contrôle configuré."
+question: "À quoi l'administratrice doit-elle s'attendre lorsque le prestataire essaiera d'ouvrir la bibliothèque ?"
+options:
+  - { id: a, text: "L'autorisation directe l'emporte sur la stratégie, le prestataire pourra donc encore ouvrir la bibliothèque" }
+  - { id: b, text: "Le lien de partage accorde l'accès, car le contrôle d'accès restreint ne concerne que la recherche" }
+  - { id: c, text: "La stratégie bloque le prestataire, car il n'appartient à aucun groupe de contrôle configuré" }
+  - { id: d, text: "La stratégie supprime automatiquement l'autorisation directe du prestataire et le lien de partage" }
+explanation:
+  correct: "Le contrôle d'accès restreint bloque les utilisateurs qui n'appartiennent pas aux groupes configurés, même s'ils avaient une autorisation ou un lien partagé. Le prestataire a déjà accès à la bibliothèque ; il lui manque l'appartenance à un groupe de contrôle."
+  wrong:
+    a: "Une autorisation directe ne contourne pas la limite du site. La stratégie bloque les personnes qui ne font partie d'aucun groupe configuré."
+    b: "La stratégie s'applique à l'ouverture d'un site ou d'un fichier. La recherche de l'organisation et Copilot la respectent aussi."
+    d: "Le contrôle d'accès restreint limite l'accès. Il ne supprime pas l'autorisation sous-jacente ni le lien existant."

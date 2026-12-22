@@ -1,0 +1,16 @@
+id: ab900-q-0012
+exam: ab-900
+lang: de
+scenario: "Eine DLP-Richtlinie löst mehrere Warnungen aus, nachdem Mitarbeitende Berichte mit genehmigten externen Prüfern geteilt haben. Der Richtlinienbesitzer möchte Fehlalarme reduzieren, ohne die Aufsicht zu verlieren."
+question: "Was ist der beste nächste Schritt?"
+options:
+  - { id: a, text: "Alle DLP-Richtlinien für den gesamten Mandanten deaktivieren" }
+  - { id: b, text: "Jede Warnung als bestätigten Datenverstoß behandeln und die Tickets schließen" }
+  - { id: c, text: "Die DLP-Richtlinie durch eine Aufbewahrungsbezeichnung ersetzen" }
+  - { id: d, text: "Erkannte Inhalte und Richtlinienbedingungen mit dem Datenbesitzer prüfen, dann die Richtlinie anpassen und testen" }
+explanation:
+  correct: "Die Prüfung von Regeltreffer und Geschäftskontext hilft dem Besitzer, Umfang und Bedingungen bei erhaltener Aufsicht gezielt zu verfeinern."
+  wrong:
+    a: "Das Deaktivieren aller Richtlinien hebt den Schutz an anderen Speicherorten auf und klärt nicht, warum diese Regel ausgelöst wurde. Stimmen Sie die Regel erst nach der Prüfung ab."
+    b: "Eine DLP-Warnung bedeutet, dass eine konfigurierte Regel zutraf. Sie beweist weder einen Vorfall noch eine schädliche Absicht."
+    c: "Aufbewahrung regelt Speicherung und Löschung. Sie ersetzt keine DLP-Erkennung und korrigiert keine Regel, die genehmigte Freigaben erfasst."

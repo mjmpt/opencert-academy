@@ -1,0 +1,16 @@
+id: ab900-q-0039
+exam: ab-900
+lang: id
+scenario: "Seorang pemilik kebijakan ingin mengurangi berbagi file sensitif secara tidak sengaja di lokasi Microsoft 365 terpilih."
+question: "Kontrol manakah yang dirancang untuk tujuan ini?"
+options:
+  - { id: a, text: "App registration Entra tanpa kebijakan data" }
+  - { id: b, text: "Pengaturan riwayat versi SharePoint" }
+  - { id: c, text: "Kebijakan Microsoft Purview DLP yang tercakup" }
+  - { id: d, text: "Distribution group Microsoft 365" }
+explanation:
+  correct: "Kebijakan DLP dapat mengidentifikasi, memantau, dan membantu melindungi informasi sensitif di lokasi yang dikonfigurasi."
+  wrong:
+    a: "App registration menetapkan identitas aplikasi. Fitur itu tidak memeriksa atau membatasi sharing file sensitif melalui kebijakan DLP."
+    b: "Version history dapat memulihkan versi file sebelumnya, tetapi tidak mendeteksi atau mencegah tindakan sharing sensitif."
+    d: "Distribution group mengarahkan pesan. Grup tersebut tidak menegakkan aturan pencegahan kehilangan data."

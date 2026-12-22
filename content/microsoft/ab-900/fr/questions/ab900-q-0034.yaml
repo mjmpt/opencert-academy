@@ -1,0 +1,16 @@
+id: ab900-q-0034
+exam: ab-900
+lang: fr
+scenario: "Un utilisateur signale que sa connexion Microsoft 365 a été bloquée après une exigence MFA. L'administrateur a besoin du résultat de la stratégie pour cette tentative."
+question: "Quel enregistrement doit être examiné en premier ?"
+options:
+  - { id: a, text: "Les paramètres de vue d'une bibliothèque SharePoint" }
+  - { id: b, text: "L'événement du journal de connexion Microsoft Entra" }
+  - { id: c, text: "Le suivi des messages d'un groupe de distribution Exchange" }
+  - { id: d, text: "La liste des recommandations d'Identity Secure Score" }
+explanation:
+  correct: "L'événement de connexion fournit les détails d'authentification et de Conditional Access pour la tentative."
+  wrong:
+    a: "Les paramètres d'affichage de la bibliothèque modifient la présentation du contenu, pas le résultat de la stratégie de connexion qui a bloqué la tentative."
+    c: "Le suivi des messages suit la remise du courrier Exchange. Il n'affiche pas le résultat de connexion Entra et d'accès conditionnel."
+    d: "Identity Secure Score mesure la posture de sécurité. Le journal de connexion contient l'événement et le résultat de la stratégie."

@@ -1,0 +1,16 @@
+id: ab900-q-0009
+exam: ab-900
+lang: zh-hans
+scenario: "审计员询问上周是谁将一名员工添加到管理员组中的。该员工的登录历史记录并未显示成员资格变更。"
+question: "管理员应审查哪项记录？"
+options:
+  - { id: a, text: "筛选组变更的 Microsoft Entra 审计日志" }
+  - { id: b, text: "筛选成功登录的 Microsoft Entra 登录日志" }
+  - { id: c, text: "筛选活跃用户的 Copilot 使用报告" }
+  - { id: d, text: "筛选文档查看记录的 SharePoint 活动" }
+explanation:
+  correct: "审计日志记录目录变更（例如组成员资格更新），并能识别操作者和目标对象。"
+  wrong:
+    b: "登录日志记录身份验证尝试，不记录是谁修改了组成员资格。"
+    c: "Copilot 使用报告展示服务使用和采用情况，不记录目录变更。"
+    d: "关于文档的 SharePoint 活动不会记录 Entra 组变更。"

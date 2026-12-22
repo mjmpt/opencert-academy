@@ -1,0 +1,20 @@
+id: ab900-q-0047
+exam: ab-900
+lang: zh-hans
+scenario: 一名志愿者可能仅偶尔使用 Microsoft Copilot Chat。财务部门希望将费用关联到特定的志愿者组。
+question: 哪种管理方法最相关？
+options:
+- id: a
+  text: 向志愿者组授予 Global Administrator 角色
+- id: b
+  text: 创建计费策略但不将其连接到任何服务
+- id: c
+  text: 评估受支持的按需付费设置，并将限定范围的计费策略连接到该服务
+- id: d
+  text: 使用敏感度标签分摊 Copilot 成本
+explanation:
+  correct: 按需付费可以将限定用户范围的计费策略连接到受支持的服务。
+  wrong:
+    a: Global Administrator 会授予广泛的租户权限，并非用于控制偶尔使用 Copilot Chat 的费用范围所需。
+    b: 没有连接到服务的即用即付策略无法将使用量归集到志愿者组。
+    d: 敏感度标签用于分类或保护信息，不分配按量计费的使用成本。

@@ -1,0 +1,16 @@
+id: ab900-q-0046
+exam: ab-900
+lang: it
+scenario: "Un utente ha bisogno di una bozza rapida di un follow-up di riunione di routine basato su appunti a cui può accedere."
+question: "Quale funzionalità è la scelta più diretta?"
+options:
+  - { id: a, text: "Researcher per un lungo report basato su più fonti" }
+  - { id: b, text: "Copilot integrato in un'esperienza Microsoft 365 supportata" }
+  - { id: c, text: "Analyst per l'analisi delle tendenze di un foglio di calcolo" }
+  - { id: d, text: "Un agente personalizzato con nuove autorizzazioni a livello di tenant" }
+explanation:
+  correct: "Copilot integrato supporta le attività di routine di redazione e riepilogo."
+  wrong:
+    a: "Researcher è adatto a ricerche più ampie basate su fonti. Copilot integrato è più diretto per una bozza ordinaria basata su note accessibili."
+    c: "Analyst è adatto all'analisi di dati strutturati, non a una breve bozza di seguito a una riunione."
+    d: "Un agente personalizzato aggiungerebbe lavoro di progettazione e governance. Le autorizzazioni per l'intero tenant non servono per note già accessibili."

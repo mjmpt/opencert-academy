@@ -1,0 +1,16 @@
+id: ab900-q-0029
+exam: ab-900
+lang: id
+scenario: "Sebuah departemen membutuhkan satu alamat tempat beberapa staf dapat meninjau dan membalas pesan sebagai antrean bersama."
+question: "Objek manakah yang paling sesuai?"
+options:
+  - { id: a, text: "Shared mailbox dengan akses terdelegasi untuk staf antrean" }
+  - { id: b, text: "Distribution group yang meneruskan setiap pesan ke staf" }
+  - { id: c, text: "Folder SharePoint dengan izin unik" }
+  - { id: d, text: "Standard channel Teams tanpa kotak surat" }
+explanation:
+  correct: "Shared mailbox mendukung alur kerja kotak surat bersama bagi staf yang didelegasikan."
+  wrong:
+    b: "Distribution group mengirim pesan kepada anggota. Objek ini bukan mailbox bersama yang dapat ditinjau dan dibalas oleh staf yang didelegasikan."
+    c: "Folder SharePoint menyimpan file dan izin, bukan kotak masuk email bersama."
+    d: "Channel Teams mendukung kolaborasi, tetapi bukan objek shared mailbox yang diminta untuk menangani email."

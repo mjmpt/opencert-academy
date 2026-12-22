@@ -1,0 +1,43 @@
+id: ab900-q-0052
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An agent author has created a policy-answering agent but has not tested answers with users who have different source
+  permissions.
+question: What is the next appropriate step?
+options:
+- id: a
+  text: Approve all requested permissions without review
+- id: b
+  text: Delete the SharePoint source library
+- id: c
+  text: Assign Global Administrator to each tester
+- id: d
+  text: Test representative questions and permissions before publishing broadly
+answer:
+- d
+explanation:
+  correct: Testing with representative users checks both answer quality and access boundaries before deployment.
+  wrong:
+    a: "Approving permissions before reviewing them risks exposing content to users who do not need it."
+    b: "Deleting the source library breaks the agent's knowledge connection and does not test its answers or access boundaries."
+    c: "Global Administrator rights are far broader than testing requires. Use representative accounts with appropriate source permissions."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Perform basic administrative tasks for agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

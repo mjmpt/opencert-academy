@@ -1,0 +1,16 @@
+id: ab900-q-0018
+exam: ab-900
+lang: it
+scenario: "Un team legale dispone di un caso approvato per individuare messaggi e documenti relativi a due custodi in un periodo definito."
+question: "Quale approccio è appropriato?"
+options:
+  - { id: a, text: "Esplorare tutte le caselle di posta dei dipendenti senza un caso né un limite di date" }
+  - { id: b, text: "Usare la ricerca del caso eDiscovery con custodi, posizioni e ambito di query approvati" }
+  - { id: c, text: "Usare Activity Explorer come sostituto completo di Content search" }
+  - { id: d, text: "Usare le metriche di utilizzo di Copilot per esportare i documenti" }
+explanation:
+  correct: "eDiscovery supporta ricerche autorizzate basate su casi tra custodi e posizioni dei contenuti selezionati."
+  wrong:
+    a: "Una ricerca senza limiti supera i custodi e il periodo approvati. Mantenere la ricerca entro l'ambito del caso."
+    c: "Activity Explorer segnala l'attività degli utenti. Non sostituisce la raccolta e la ricerca del contenuto pertinente di file e posta."
+    d: "Le metriche di utilizzo di Copilot mostrano adozione o attività. Non individuano né esportano i documenti del caso."

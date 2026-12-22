@@ -1,0 +1,20 @@
+id: ab900-q-0034
+exam: ab-900
+lang: ko
+scenario: 사용자가 MFA 요구 사항 이후 Microsoft 365 로그인이 차단되었다고 보고했습니다. 관리자는 해당 시도의 정책 결과가 필요합니다.
+question: 어떤 기록을 가장 먼저 검토해야 합니까?
+options:
+- id: a
+  text: SharePoint 라이브러리 보기 설정
+- id: b
+  text: Microsoft Entra 로그인 로그 이벤트
+- id: c
+  text: Exchange 배포 그룹 메시지 추적
+- id: d
+  text: Identity Secure Score 권장 사항 목록
+explanation:
+  correct: 로그인 이벤트는 해당 시도의 인증 및 Conditional Access 세부 정보를 제공합니다.
+  wrong:
+    a: 라이브러리 보기 설정은 콘텐츠 표시 방식에 영향을 주며 차단된 로그인 시도에 대한 정책 결과는 바꾸지 않습니다.
+    c: Message trace는 Exchange 메일 전달을 추적하며 Entra 로그인 및 Conditional Access 결과를 보여 주지 않습니다.
+    d: Identity Secure Score는 보안 태세 지표입니다. 이번 시도의 이벤트와 정책 결과는 sign-in log에서 확인합니다.

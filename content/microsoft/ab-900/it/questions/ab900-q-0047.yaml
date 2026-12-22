@@ -1,0 +1,16 @@
+id: ab900-q-0047
+exam: ab-900
+lang: it
+scenario: "Un volontario potrebbe usare Microsoft Copilot Chat solo occasionalmente. Il reparto finanza vuole associare i costi a un gruppo definito di volontari."
+question: "Quale approccio amministrativo è più pertinente?"
+options:
+  - { id: a, text: "Assegnare Global Administrator al gruppo di volontari" }
+  - { id: b, text: "Creare una policy di fatturazione ma non collegarla a un servizio" }
+  - { id: c, text: "Valutare una configurazione pay-as-you-go supportata con una policy di fatturazione delimitata e collegata al servizio" }
+  - { id: d, text: "Usare una sensitivity label per ripartire i costi di Copilot" }
+explanation:
+  correct: "Pay-as-you-go può usare una policy di fatturazione delimitata agli utenti e collegata a un servizio supportato."
+  wrong:
+    a: "Global Administrator concede un'autorità ampia nel tenant e non serve per limitare i costi occasionali di Copilot Chat."
+    b: "Un criterio di fatturazione non collegato a un servizio non può associare il consumo al gruppo di volontari."
+    d: "Un'etichetta di riservatezza classifica o protegge le informazioni. Non assegna costi a consumo."

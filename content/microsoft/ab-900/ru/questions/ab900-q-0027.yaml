@@ -1,0 +1,16 @@
+id: ab900-q-0027
+exam: ab-900
+lang: ru
+scenario: "Одному администратору нужны действия управления агентами на уровне всего клиента, а другому специалисту требуются метрики потребления для агентов Copilot Studio."
+question: "Какое сочетание порталов подходит лучше всего?"
+options:
+  - { id: a, text: "SharePoint admin center и для управления, и для емкости сообщений" }
+  - { id: b, text: "Exchange admin center для утверждений и журналы входов Microsoft Entra для потребления агентов" }
+  - { id: c, text: "Microsoft 365 admin center для управления агентами и Power Platform admin center для аналитики потребления" }
+  - { id: d, text: "Microsoft Purview Data Explorer и для утверждения, и для емкости агентов" }
+explanation:
+  correct: "Microsoft 365 admin center предоставляет представления управления агентами, а Power Platform admin center содержит аналитику потребления и емкости для соответствующих агентов."
+  wrong:
+    a: "SharePoint admin center управляет SharePoint, но не всей системой управления агентами клиента и аналитикой потребления Copilot Studio."
+    b: "Exchange отвечает за почту, а журналы входов Microsoft Entra не показывают потребление и емкость агентов."
+    d: "Data Explorer находит конфиденциальное содержимое. Он не согласует агентов и не показывает их емкость."

@@ -1,0 +1,16 @@
+id: ab900-q-0016
+exam: ab-900
+lang: it
+scenario: "Un responsabile della conformità chiede quali azioni pianificate possono migliorare l'allineamento con una valutazione di protezione dei dati selezionata e chi possiede ciascuna azione."
+question: "Quale strumento è più adatto?"
+options:
+  - { id: a, text: "Microsoft Purview Data Explorer" }
+  - { id: b, text: "Microsoft Entra sign-in logs" }
+  - { id: c, text: "Cronologia versioni di SharePoint" }
+  - { id: d, text: "Azioni di miglioramento di Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Compliance Manager fornisce azioni di miglioramento raccomandate che possono essere assegnate e monitorate con prove."
+  wrong:
+    a: "Data Explorer aiuta a individuare contenuti sensibili. Non gestisce un miglioramento di controllo pianificato né il responsabile."
+    b: "I log di accesso aiutano a indagare su eventi di identità. Non tengono traccia delle azioni di miglioramento di Compliance Manager."
+    c: "La cronologia delle versioni SharePoint registra le revisioni dei documenti. Non assegna né tiene traccia delle attività di correzione della conformità."

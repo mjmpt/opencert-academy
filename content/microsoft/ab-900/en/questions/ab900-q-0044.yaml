@@ -1,0 +1,43 @@
+id: ab900-q-0044
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Communication Compliance policy flags a message. The assigned reviewer needs to determine whether it violates
+  the configured policy.
+question: What should happen next?
+options:
+- id: a
+  text: Assume the author acted with harmful intent
+- id: b
+  text: Delete the users mailbox before examining the match
+- id: c
+  text: Use Identity Secure Score to decide whether the message is compliant
+- id: d
+  text: Review the policy match and message context using assigned reviewer access
+answer:
+- d
+explanation:
+  correct: The reviewer should inspect the policy conditions and relevant context under the assigned role.
+  wrong:
+    a: "A policy match does not establish intent. The reviewer must examine the message and relevant context before deciding."
+    b: "Deleting a mailbox before reviewing the match is disproportionate and can destroy relevant evidence."
+    c: "Identity Secure Score measures identity posture. It cannot determine whether a message violated a Communication Compliance policy."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Identify data protection and governance risks for Microsoft 365 and Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

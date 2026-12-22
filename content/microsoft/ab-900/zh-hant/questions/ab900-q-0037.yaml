@@ -1,0 +1,20 @@
+id: ab900-q-0037
+exam: ab-900
+lang: zh-hant
+scenario: 紀錄擁有者需要將一份文件標記為機密，並依據核准的時程表保存七年。
+question: 哪些控制項能滿足這兩項需求？
+options:
+- id: a
+  text: 使用敏感度標籤控制處理方式，並使用保留原則或保留標籤控制保存
+- id: b
+  text: 使用 DLP 警示控制處理方式，並使用登入原則控制保存
+- id: c
+  text: 使用稽核記錄控制處理方式，並使用敏感度標籤控制刪除
+- id: d
+  text: 使用 Communication Compliance 原則控制處理方式，並使用群組控制保存
+explanation:
+  correct: 敏感度標籤負責傳達處理方式；保留控制項則治理紀錄的保存期間與處置。
+  wrong:
+    b: DLP 可偵測或控制有風險的資料處理，但警示不是題目要求的機密標示。登入原則也不會保留記錄。
+    c: 稽核記錄會記錄活動，不會分類文件。單靠敏感度標籤也不會設定七年保留期間。
+    d: Communication Compliance 會檢閱通訊行為，群組不是保留控制項。

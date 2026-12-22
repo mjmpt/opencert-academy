@@ -1,0 +1,16 @@
+id: ab900-q-0038
+exam: ab-900
+lang: fr
+scenario: "Un réviseur doit localiser les fichiers qui correspondent à un type d'informations sensibles dans un emplacement SharePoint précis."
+question: "Quel outil convient le mieux ?"
+options:
+  - { id: a, text: "Les journaux de connexion Microsoft Entra de l'utilisateur" }
+  - { id: b, text: "Purview Data Explorer avec le filtre de classification pertinent" }
+  - { id: c, text: "Les paramètres de stratégie Teams" }
+  - { id: d, text: "Le score Compliance Manager uniquement" }
+explanation:
+  correct: "Data Explorer affiche les éléments présentant des correspondances de classification ainsi que leurs emplacements pour un réviseur autorisé."
+  wrong:
+    a: "Les journaux de connexion consignent les tentatives d'accès, pas les fichiers correspondant à un type d'informations sensibles."
+    c: "Les paramètres de stratégie Teams régissent Teams. Ils ne filtrent pas les fichiers SharePoint par type d'informations sensibles."
+    d: "Compliance Manager suit les actions d'amélioration et leurs preuves. Il ne localise pas les fichiers correspondants dans un emplacement SharePoint."

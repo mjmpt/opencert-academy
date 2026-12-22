@@ -1,0 +1,20 @@
+id: ab900-q-0039
+exam: ab-900
+lang: ja
+scenario: ポリシー所有者が、選択した Microsoft 365 の場所における機密ファイルの偶発的な共有を減らしたいと考えています。
+question: この目的のために設計された制御はどれですか。
+options:
+- id: a
+  text: データポリシーのない Entra アプリ登録
+- id: b
+  text: SharePoint バージョン履歴設定
+- id: c
+  text: スコープ設定された Microsoft Purview DLP ポリシー
+- id: d
+  text: Microsoft 365 配布グループ
+explanation:
+  correct: DLP ポリシーは、構成済みの場所で機密情報を特定、監視、保護支援できます。
+  wrong:
+    a: アプリ登録はアプリケーション ID を定義します。DLP ポリシーによる機密ファイル共有の検査や制限は行いません。
+    b: Version history で以前のファイルバージョンを復元できますが、機密情報の共有を検出または防止しません。
+    d: Distribution group はメッセージを転送します。データ損失防止ルールを適用しません。

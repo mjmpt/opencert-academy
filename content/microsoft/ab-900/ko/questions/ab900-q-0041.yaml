@@ -1,0 +1,20 @@
+id: ab900-q-0041
+exam: ab-900
+lang: ko
+scenario: 한 팀이 Copilot 주변의 데이터 위험을 줄이기 위해 DLP, 민감도 레이블 및 감사 검토를 적용하려 합니다.
+question: 관리자는 이 제어들을 어떻게 취급해야 합니까?
+options:
+- id: a
+  text: 검증이 필요한 서로 다른 범위의 상호 보완적 제어로 취급
+- id: b
+  text: 모든 Copilot 라이선스로 자동 활성화되는 동일한 설정으로 취급
+- id: c
+  text: 광범위한 SharePoint 액세스를 수정하는 작업의 대체재로 취급
+- id: d
+  text: 사람 검토의 필요성을 없애는 제어로 취급
+explanation:
+  correct: Purview와 Defender 제어는 목적과 범위가 다릅니다. 원본 권한 역시 계속 중요합니다.
+  wrong:
+    b: DLP, 민감도 레이블, 감사 검토는 서로 다른 기능입니다. Copilot 라이선스가 이들을 같은 제어로 만들거나 자동 구성하지 않습니다.
+    c: 이 제어들은 권한 정리를 보완하지만 지나치게 넓은 SharePoint 권한을 적절한 것으로 바꾸지는 않습니다.
+    d: 기술 제어는 위험을 낮추지만 영향이 큰 Copilot 결과를 사람이 검토해야 합니다.

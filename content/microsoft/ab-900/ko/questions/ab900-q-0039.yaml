@@ -1,0 +1,20 @@
+id: ab900-q-0039
+exam: ab-900
+lang: ko
+scenario: 정책 소유자가 선택한 Microsoft 365 위치에서 민감한 파일의 우발적 공유를 줄이고 싶어 합니다.
+question: 이 목적을 위해 설계된 제어는 무엇입니까?
+options:
+- id: a
+  text: 데이터 정책이 없는 Entra 앱 등록
+- id: b
+  text: SharePoint 버전 기록 설정
+- id: c
+  text: 범위가 지정된 Microsoft Purview DLP 정책
+- id: d
+  text: Microsoft 365 배포 그룹
+explanation:
+  correct: DLP 정책은 구성된 위치에서 민감한 정보를 식별하고 모니터링하며 보호를 지원할 수 있습니다.
+  wrong:
+    a: 앱 등록은 애플리케이션 ID를 정의합니다. DLP 정책으로 민감한 파일 공유를 검사하거나 제한하지 않습니다.
+    b: Version history로 이전 파일 버전을 복원할 수 있지만 민감한 공유 동작을 탐지하거나 막지 않습니다.
+    d: Distribution group은 메시지를 전달합니다. 데이터 손실 방지 규칙을 적용하지 않습니다.

@@ -1,0 +1,20 @@
+id: ab900-q-0034
+exam: ab-900
+lang: zh-hant
+scenario: 使用者回報在 MFA 要求之後 Microsoft 365 登入遭到封鎖。管理員需要取得該次嘗試的原則結果。
+question: 應該先檢閱哪一項紀錄？
+options:
+- id: a
+  text: SharePoint 文件庫檢視設定
+- id: b
+  text: Microsoft Entra 登入記錄事件
+- id: c
+  text: Exchange 通訊群組郵件追蹤
+- id: d
+  text: Identity Secure Score 建議清單
+explanation:
+  correct: 登入事件提供該次登入嘗試的驗證與 Conditional Access 詳細資料。
+  wrong:
+    a: 文件庫檢視設定會影響內容的顯示方式，不會影響遭封鎖的登入嘗試所產生的原則結果。
+    c: Message trace 會追蹤 Exchange 郵件傳遞，不會顯示 Entra 登入和 Conditional Access 結果。
+    d: Identity Secure Score 是安全性狀態指標。此登入嘗試的事件與原則結果應查看 sign-in log。

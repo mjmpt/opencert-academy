@@ -1,0 +1,16 @@
+id: ab900-q-0007
+exam: ab-900
+lang: pt-br
+scenario: "Um funcionário relata um bloqueio ao entrar no Microsoft 365 após receber uma solicitação de autenticação multifator. O administrador precisa identificar o resultado da política antes de alterar o acesso."
+question: "Onde o administrador deve inspecionar o evento de entrada e seus detalhes de Conditional Access?"
+options:
+  - { id: a, text: "No histórico de versões da biblioteca do SharePoint" }
+  - { id: b, text: "Na associação do grupo de distribuição do Exchange" }
+  - { id: c, text: "Nos logs de entrada do Microsoft Entra" }
+  - { id: d, text: "Apenas no histórico de integridade do serviço do Microsoft 365" }
+explanation:
+  correct: "O evento de log de entrada do Microsoft Entra contém detalhes de autenticação e de Conditional Access para a tentativa."
+  wrong:
+    a: "O histórico de versões registra alterações em documentos, não decisões de entrada de identidade."
+    b: "A associação a um grupo de distribuição controla a entrega de email e não mostra o resultado da política de entrada."
+    d: "A integridade do serviço pode mostrar incidentes de serviço, mas não substitui a revisão dos detalhes do evento do usuário."

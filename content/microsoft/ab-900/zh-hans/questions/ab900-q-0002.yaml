@@ -1,0 +1,16 @@
+id: ab900-q-0002
+exam: ab-900
+lang: zh-hans
+scenario: "一名新任分析人员已获分配 Microsoft 365 许可，但无法打开季度规划站点，而其同事可以打开。"
+question: "管理员应首先检查什么？"
+options:
+  - { id: a, text: "组织域是否已列在 Teams admin center 中" }
+  - { id: b, text: "该分析人员是否是站点成员，或是否属于拥有站点访问权限的组" }
+  - { id: c, text: "是否由某个通讯组拥有该分析人员的邮箱" }
+  - { id: d, text: "该分析人员是否拥有允许使用专用频道的 Teams 策略" }
+explanation:
+  correct: "许可启用已授权的功能，但站点成员资格或权限仍控制着对该资源的访问。"
+  wrong:
+    a: "排查单个站点的访问问题时，不应首先检查域和组织配置。"
+    c: "邮箱所有权不会授予 SharePoint 站点权限。"
+    d: "Teams 频道策略不会授予对规划站点的访问权限。"

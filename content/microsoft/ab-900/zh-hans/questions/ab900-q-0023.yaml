@@ -1,0 +1,20 @@
+id: ab900-q-0023
+exam: ab-900
+lang: zh-hans
+scenario: 财务部门希望了解已获许可的用户是否真正在使用 Copilot，以及哪些应用呈现了活跃使用。
+question: 管理员应首先查看哪个来源？
+options:
+- id: a
+  text: 仅查看 Microsoft Entra 审计日志
+- id: b
+  text: SharePoint 数据访问治理报告
+- id: c
+  text: Microsoft 365 admin center Copilot 使用报告
+- id: d
+  text: eDiscovery 审查集分析
+explanation:
+  correct: 管理中心的 Copilot 使用报告提供已启用用户的采用趋势和应用使用指标。
+  wrong:
+    a: Entra audit records 可用于身份调查，但不是按应用拆分 Copilot 活动的使用情况视图。
+    b: Data access governance reports 检查 SharePoint 访问和共享，不衡量 Copilot 使用情况。
+    d: eDiscovery analytics 支持案例内容审阅，不是 Copilot 使用情况的数据源。

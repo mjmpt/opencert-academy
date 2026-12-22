@@ -1,0 +1,20 @@
+id: ab900-q-0051
+exam: ab-900
+lang: zh-hans
+scenario: 一位经理询问为什么 Copilot 活跃用户数少于已启用用户数。
+question: 管理员应如何解释？
+options:
+- id: a
+  text: 活跃用户指的是拥有租户管理员角色的用户
+- id: b
+  text: 这一差异证明许可分配失败
+- id: c
+  text: 已启用用户代表拥有授权，而活跃用户反映所选期间内观察到的实际使用
+- id: d
+  text: 使用报告仅统计 DLP 警报
+explanation:
+  correct: 已启用用户和活跃用户描述的是不同状态：授权状态与已记录的活动。
+  wrong:
+    a: 活动使用并不是根据管理员角色定义的。报告会统计所选时间段内观察到的活动。
+    b: 活跃用户数较低可能只是部分已启用用户在该时段没有使用 Copilot，本身不能说明许可失败。
+    d: Copilot 使用情况报告跟踪 Copilot 活动，不跟踪 DLP 警报。

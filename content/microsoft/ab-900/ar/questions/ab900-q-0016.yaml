@@ -1,0 +1,16 @@
+id: ab900-q-0016
+exam: ab-900
+lang: ar
+scenario: "يسأل مدير امتثال عن الإجراءات المخططة التي قد تحسن التوافق مع تقييم محدد لحماية البيانات ومن يملك كل إجراء."
+question: "أي أداة تناسب ذلك بشكل أفضل؟"
+options:
+  - { id: a, text: "Microsoft Purview Data Explorer" }
+  - { id: b, text: "سجلات تسجيل الدخول في Microsoft Entra" }
+  - { id: c, text: "سجل إصدارات SharePoint" }
+  - { id: d, text: "إجراءات تحسين Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "يوفر Compliance Manager إجراءات تحسين موصى بها يمكن تعيينها لمالكين وتتبعها مع الأدلة."
+  wrong:
+    a: "يساعد Data Explorer على العثور على المحتوى الحساس، لكنه لا يدير تحسين الضابط ومالكه المسؤول."
+    b: "تساعد سجلات تسجيل الدخول على التحقيق في أحداث الهوية، ولا تتتبع إجراءات التحسين في Compliance Manager."
+    c: "يسجل سجل إصدارات SharePoint تعديلات المستند، ولا يسند أعمال المعالجة الامتثالية أو يتتبعها."

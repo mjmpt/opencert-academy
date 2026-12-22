@@ -1,0 +1,43 @@
+id: ab900-q-0043
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Compliance Manager action recommends a control improvement and allows an owner to record evidence and status.
+question: What is the correct interpretation?
+options:
+- id: a
+  text: It proves the organization meets every applicable regulation
+- id: b
+  text: It is a sign-in failure alert
+- id: c
+  text: It helps track improvement work but does not certify legal compliance
+- id: d
+  text: It grants users access to protected files
+answer:
+- c
+explanation:
+  correct: Compliance Manager organizes recommendations, ownership, and evidence. The organization still validates requirements
+    and control effectiveness.
+  wrong:
+    a: "A tracked improvement action is not a certification that every legal or regulatory obligation is met."
+    b: "The action records control improvement work. It is not an identity sign-in failure alert."
+    d: "Compliance Manager actions do not grant users permission to protected files."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Identify data protection and governance risks for Microsoft 365 and Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

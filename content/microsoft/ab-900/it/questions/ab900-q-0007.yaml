@@ -1,0 +1,16 @@
+id: ab900-q-0007
+exam: ab-900
+lang: it
+scenario: "Un dipendente segnala un accesso Microsoft 365 bloccato dopo aver ricevuto una richiesta di autenticazione a più fattori. L'amministratore deve individuare il risultato della policy prima di modificare l'accesso."
+question: "Dove deve esaminare l'amministratore l'evento di accesso e i relativi dettagli di Conditional Access?"
+options:
+  - { id: a, text: "Cronologia versioni della raccolta documenti SharePoint" }
+  - { id: b, text: "Appartenenza al gruppo di distribuzione Exchange" }
+  - { id: c, text: "Microsoft Entra sign-in logs" }
+  - { id: d, text: "Solo cronologia dello stato del servizio Microsoft 365" }
+explanation:
+  correct: "L'evento nei log di accesso di Microsoft Entra (sign-in logs) contiene i dettagli di autenticazione e Conditional Access relativi al tentativo."
+  wrong:
+    a: "La cronologia versioni registra le modifiche ai documenti, non le decisioni di accesso delle identità."
+    b: "L'appartenenza al gruppo di distribuzione controlla il recapito della posta e non mostra il risultato della policy di accesso."
+    d: "Lo stato del servizio può mostrare incidenti del servizio, ma non sostituisce la revisione dei dettagli evento dell'utente."

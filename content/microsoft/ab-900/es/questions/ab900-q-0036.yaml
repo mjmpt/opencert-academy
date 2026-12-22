@@ -1,0 +1,16 @@
+id: ab900-q-0036
+exam: ab-900
+lang: es
+scenario: "Una solicitud de auditoría pregunta quién agregó a un usuario a un grupo de administradores ayer."
+question: "¿Qué registro de Microsoft Entra responde mejor a la pregunta?"
+options:
+  - { id: a, text: "Registros de inicio de sesión filtrados por inicios exitosos" }
+  - { id: b, text: "Panel de Identity Secure Score" }
+  - { id: c, text: "Informe de uso de Microsoft 365 Copilot" }
+  - { id: d, text: "Registros de auditoría filtrados por cambios de pertenencia a grupos" }
+explanation:
+  correct: "Los registros de auditoría registran cambios de directorio como actualizaciones de grupos e identifican al actor y al destino."
+  wrong:
+    a: "Los registros de inicio de sesión muestran intentos de autenticación, no quién cambió la pertenencia al grupo."
+    b: "Identity Secure Score resume acciones de postura recomendadas, no quién realizó un cambio específico ni cuándo."
+    c: "Los informes de uso de Copilot miden la actividad del producto, no los cambios de grupo realizados por administradores."

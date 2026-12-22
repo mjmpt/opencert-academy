@@ -1,0 +1,42 @@
+id: ab900-q-0051
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A manager asks why active Copilot users are fewer than the number of enabled users.
+question: What should the administrator explain?
+options:
+- id: a
+  text: Active users are the users with tenant administrator roles
+- id: b
+  text: The difference proves that licensing failed
+- id: c
+  text: Enabled users have entitlement, while active users show observed use during the selected period
+- id: d
+  text: The usage report measures only DLP alerts
+answer:
+- c
+explanation:
+  correct: 'Enabled users and active users describe different states: entitlement and recorded activity.'
+  wrong:
+    a: "Active use is not defined by an administrator role. The report counts observed activity for the selected period."
+    b: "A lower active-user count can simply mean some enabled users did not use Copilot during that period. It does not by itself show a licensing failure."
+    d: "Copilot usage reports track Copilot activity, not DLP alerts."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Perform basic administrative tasks for Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

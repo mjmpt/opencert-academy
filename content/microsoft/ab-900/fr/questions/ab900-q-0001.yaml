@@ -1,0 +1,16 @@
+id: ab900-q-0001
+exam: ab-900
+lang: fr
+scenario: "Un administrateur doit faire parvenir les mêmes annonces de service à tout le personnel. Les collaborateurs n'ont pas besoin d'ouvrir une boîte aux lettres partagée ni d'envoyer des messages depuis une adresse commune."
+question: "Quel objet Exchange correspond le mieux à cette demande ?"
+options:
+  - { id: a, text: "Un groupe de distribution regroupant les membres du service" }
+  - { id: b, text: "Une boîte aux lettres partagée avec tout le personnel comme délégués" }
+  - { id: c, text: "Une bibliothèque SharePoint avec alertes par courrier électronique activées" }
+  - { id: d, text: "Un canal Teams où chaque employé est propriétaire" }
+explanation:
+  correct: "Un groupe de distribution achemine les messages vers ses destinataires membres, ce qui correspond exactement au besoin exprimé."
+  wrong:
+    b: "Une boîte aux lettres partagée répond aux flux de travail en boîte commune, ce dont le personnel n'a pas besoin ici."
+    c: "Une bibliothèque stocke et organise des fichiers. Ce n'est pas l'objet adapté pour diffuser des courriers électroniques à un service."
+    d: "Un canal Teams offre un espace de collaboration et ne remplace pas l'objet de distribution de messagerie demandé."

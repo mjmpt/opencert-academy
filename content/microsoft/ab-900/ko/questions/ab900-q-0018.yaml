@@ -1,0 +1,20 @@
+id: ab900-q-0018
+exam: ab-900
+lang: ko
+scenario: 법무 팀이 정해진 기간 동안 관리인 두 명의 메시지와 문서를 찾기 위한 승인된 사례를 보유하고 있습니다.
+question: 적절한 접근 방식은 무엇입니까?
+options:
+- id: a
+  text: 사례나 날짜 제한 없이 모든 직원 사서함 탐색
+- id: b
+  text: 승인된 관리인, 위치 및 쿼리 범위를 사용해 eDiscovery 사례 검색 수행
+- id: c
+  text: Content search의 완전한 대체재로 Activity Explorer 사용
+- id: d
+  text: Copilot 사용 현황 지표를 사용해 문서 내보내기
+explanation:
+  correct: eDiscovery는 선택한 관리인과 콘텐츠 위치 전반의 승인된 사례 기반 검색을 지원합니다.
+  wrong:
+    a: 모든 사서함과 무기한 기간을 검색하면 승인된 관리인과 기간의 범위를 넘습니다. 사례 범위 안에서 검색합니다.
+    c: Activity Explorer는 사용자 활동을 보고합니다. 관련 파일과 이메일 내용을 수집하고 검색하는 절차를 대체하지 않습니다.
+    d: Copilot 사용량 지표는 도입 또는 활동을 보여 줍니다. 사례 문서를 찾고 내보내지 않습니다.

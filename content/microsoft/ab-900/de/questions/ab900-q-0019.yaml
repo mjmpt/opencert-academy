@@ -1,0 +1,16 @@
+id: ab900-q-0019
+exam: ab-900
+lang: de
+scenario: "Eine Abteilung benötigt einen Bericht mit Quellenangaben, der mehrere genehmigte Dokumente und relevante Webquellen vergleicht."
+question: "Welche Funktion passt am besten?"
+options:
+  - { id: a, text: "Analyst für numerische Trendanalysen in bereitgestellten Daten" }
+  - { id: b, text: "Eine Verteilergruppe für den Dokumentzugriff" }
+  - { id: c, text: "Researcher für mehrstufige quellenbasierte Recherchen" }
+  - { id: d, text: "Eine Aufbewahrungsrichtlinie zum Entwerfen von Berichten" }
+explanation:
+  correct: "Researcher ist für komplexe Recherchen ausgelegt, die Informationen sammeln und strukturierte Berichte mit Quellenangaben erstellen."
+  wrong:
+    a: "Analyst eignet sich für die Analyse bereitgestellter Daten. Gefordert ist mehrstufige Recherche in Dokumenten und Webquellen."
+    b: "Eine Verteilergruppe ist ein Messagingobjekt. Sie recherchiert und vergleicht keine Quellen."
+    d: "Eine Aufbewahrungsrichtlinie regelt Speicherung und Löschung. Sie erstellt keinen quellenbasierten Bericht."

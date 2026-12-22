@@ -1,0 +1,16 @@
+id: ab900-q-0021
+exam: ab-900
+lang: de
+scenario: "Ein Support-Team beantwortet wiederkehrend Fragen aus einer gepflegten internen Richtlinienbibliothek nach demselben Arbeitsablauf."
+question: "Wann ist ein benutzerdefinierter Agent eine sinnvolle Wahl?"
+options:
+  - { id: a, text: "Wenn das Team einen Besitzer, genehmigtes Wissen, einen Benutzerumfang und einen Eskalationsweg definieren kann" }
+  - { id: b, text: "Immer dann, wenn Benutzer eine einmalige E-Mail-Zusammenfassung wünschen" }
+  - { id: c, text: "Wenn das Team bestehende Dateiberechtigungen umgehen möchte" }
+  - { id: d, text: "Wenn niemand die Quellinhalte pflegen kann" }
+explanation:
+  correct: "Ein benutzerdefinierter Agent liefert wiederholbare, aufgabenspezifische Anweisungen und Wissen, wenn die Organisation Besitz und Zugriffsgrenzen klar festlegt."
+  wrong:
+    b: "Eine einmalige E-Mail-Zusammenfassung erfordert keinen wiederholbaren, verwalteten Ablauf für eine interne Richtlinienbibliothek."
+    c: "Ein Agent muss die Berechtigungen seiner Quellen einhalten. Ihre Umgehung könnte Inhalte unberechtigten Benutzern zugänglich machen."
+    d: "Ohne zuständige Person und gepflegte Quellen können Antworten veralten. Niemand wäre für Korrekturen verantwortlich."

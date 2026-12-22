@@ -1,0 +1,16 @@
+id: ab900-q-0056
+exam: ab-900
+lang: fr
+scenario: "Un auditeur demande quels sites SharePoint et OneDrive une employée donnée peut consulter, y compris via son appartenance à un groupe. L'administration doit aussi connaître l'étendue de cet accès."
+question: "Quel rapport de gouvernance des accès aux données répond le mieux à la demande ?"
+options:
+  - { id: a, text: "Exécuter le rapport des autorisations de site pour des utilisateurs ou des groupes pour l'employée nommée" }
+  - { id: b, text: "Exécuter le rapport des autorisations de site dans toute l'organisation et déduire l'accès à partir du nombre total d'utilisateurs" }
+  - { id: c, text: "Exécuter le rapport d'activité des liens de partage et considérer chaque lien récent comme une autorisation de site" }
+  - { id: d, text: "Exécuter le rapport d'activité Partagé avec Tout le monde, sauf les utilisateurs externes, pour l'employée nommée" }
+explanation:
+  correct: "Le rapport d'autorisations d'un utilisateur ou d'un groupe peut lister les sites accessibles à une identité précise et montrer l'étendue de cet accès. Un rapport utilisateur inclut les décomptes des accès directs et indirects aux éléments."
+  wrong:
+    b: "Le rapport à l'échelle de l'organisation aide à trouver les sites accessibles largement, mais le nombre total d'utilisateurs ne retrace pas l'accès d'une employée donnée."
+    c: "Le rapport des liens présente l'activité récente. Un événement de lien ne décrit pas toutes les autorisations directes ou héritées par groupe de l'employée."
+    d: "Le rapport Tout le monde, sauf les utilisateurs externes, repère les sites largement partagés avec des utilisateurs internes. Il ne détaille pas tout l'accès d'une utilisatrice précise."

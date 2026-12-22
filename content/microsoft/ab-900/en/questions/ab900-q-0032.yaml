@@ -1,0 +1,43 @@
+id: ab900-q-0032
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company wants access decisions to consider user and device context, give minimum required rights, and limit impact
+  if an account is compromised.
+question: Which principles should guide the design?
+options:
+- id: a
+  text: Trust office network requests and grant permanent roles
+- id: b
+  text: Use SSO as the only security control
+- id: c
+  text: Require a yearly password change and ignore device state
+- id: d
+  text: Verify explicitly, use least privilege, and assume compromise
+answer:
+- d
+explanation:
+  correct: These are the three Zero Trust principles described in Microsoft guidance.
+  wrong:
+    a: "Trusting the office network and granting permanent roles conflict with explicit verification and least privilege, and increase the impact of a compromised account."
+    b: "SSO can reduce repeated authentication, but it does not evaluate all user and device context or limit privileges by itself."
+    c: "A password-change schedule does not establish device-aware access or least privilege, and the option ignores the stated device context."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand the Microsoft 365 security principles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

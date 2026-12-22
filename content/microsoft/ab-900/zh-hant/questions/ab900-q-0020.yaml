@@ -1,0 +1,20 @@
+id: ab900-q-0020
+exam: ab-900
+lang: zh-hant
+scenario: 一名財務分析師想比較所提供試算表中的季度數據並找出離群值。
+question: 哪一項功能最符合此任務？
+options:
+- id: a
+  text: Researcher，因為這項任務需要法律案例搜尋
+- id: b
+  text: 具備全組織所有檔案存取權的自訂代理
+- id: c
+  text: Copilot 使用報告，因為它會計算活頁簿趨勢
+- id: d
+  text: Analyst，並在之後對照來源試算表驗證結果
+explanation:
+  correct: Analyst 適合進行資料解讀，包括分析所提供資料中的統計數據、趨勢與離群值。
+  wrong:
+    a: Researcher 適合來源型研究，不是主要用來計算提供的試算表並分析離群值。
+    b: 具有全組織存取權的自訂代理會增加不必要的權限，且這項範圍明確的試算表工作不需要這些權限。
+    c: 使用量報告會衡量 Copilot 活動，不會從分析師的活頁簿計算趨勢。

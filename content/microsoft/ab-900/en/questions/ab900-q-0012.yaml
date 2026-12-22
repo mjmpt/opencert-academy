@@ -1,0 +1,43 @@
+id: ab900-q-0012
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A DLP policy produces several alerts after staff share reports with approved external auditors. The policy owner
+  wants to reduce incorrect matches without losing oversight.
+question: What is the best next step?
+options:
+- id: a
+  text: Disable every DLP policy for the whole tenant
+- id: b
+  text: Treat every alert as a confirmed data breach and close the tickets
+- id: c
+  text: Replace the DLP policy with a retention label
+- id: d
+  text: Review matched content and policy conditions with the data owner, then tune and test the policy
+answer:
+- d
+explanation:
+  correct: Reviewing the rule match and business context helps the owner tune scope and conditions while maintaining oversight.
+  wrong:
+    a: "Disabling every policy removes protection from unrelated locations and avoids investigating why this rule matched. Tune only after reviewing the evidence."
+    b: "A DLP alert indicates a configured rule match. It does not by itself prove a breach or malicious intent."
+    c: "Retention controls preservation and disposition. It cannot replace DLP detection or correct a rule that matches approved sharing."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand Microsoft Purview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

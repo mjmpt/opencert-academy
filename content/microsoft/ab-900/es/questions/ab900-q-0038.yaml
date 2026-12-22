@@ -1,0 +1,16 @@
+id: ab900-q-0038
+exam: ab-900
+lang: es
+scenario: "Un revisor necesita localizar archivos que coincidan con un tipo de información confidencial en una ubicación concreta de SharePoint."
+question: "¿Qué herramienta es la más adecuada?"
+options:
+  - { id: a, text: "Registros de inicio de sesión de Microsoft Entra del usuario" }
+  - { id: b, text: "Purview Data Explorer con el filtro de clasificación correspondiente" }
+  - { id: c, text: "Configuración de políticas de Teams" }
+  - { id: d, text: "Solo la puntuación de Compliance Manager" }
+explanation:
+  correct: "Data Explorer puede mostrar elementos con coincidencias de clasificación y sus ubicaciones para un revisor autorizado."
+  wrong:
+    a: "Los registros de inicio de sesión anotan intentos de acceso, no qué archivos coinciden con un tipo de información confidencial."
+    c: "La configuración de directivas de Teams rige el comportamiento de Teams. No filtra archivos de SharePoint por tipo de información confidencial."
+    d: "Compliance Manager realiza seguimiento de acciones de mejora y evidencias. No localiza archivos coincidentes en una ubicación de SharePoint."

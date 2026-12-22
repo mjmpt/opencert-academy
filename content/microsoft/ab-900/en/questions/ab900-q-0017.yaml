@@ -1,0 +1,44 @@
+id: ab900-q-0017
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A DLP alert indicates that a configured rule matched a file-sharing action. The employee says the share was part
+  of an approved project.
+question: What should the reviewer do?
+options:
+- id: a
+  text: Review the matched rule, activity, and approved business context before deciding disposition
+- id: b
+  text: Label the employee as malicious based on the alert alone
+- id: c
+  text: Delete all files in the SharePoint site immediately
+- id: d
+  text: Change the users authentication method before checking the alert
+answer:
+- a
+explanation:
+  correct: A DLP alert is evidence of a policy match. The reviewer should assess context and follow the configured response
+    workflow.
+  wrong:
+    b: "A rule match is evidence to review, not proof that the employee acted maliciously. Confirm the activity and approved context first."
+    c: "Deleting the whole site is disproportionate and could destroy business data. The alert needs investigation before remediation."
+    d: "Changing an authentication method does not address whether a file-sharing event violated the configured DLP rule."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Identify data protection and governance risks for Microsoft 365 and Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

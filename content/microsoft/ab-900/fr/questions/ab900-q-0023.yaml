@@ -1,0 +1,16 @@
+id: ab900-q-0023
+exam: ab-900
+lang: fr
+scenario: "La finance souhaite savoir si les utilisateurs titulaires d'une licence utilisent réellement Copilot et quelles applications affichent de l'activité."
+question: "Par quelle source l'administrateur doit-il commencer ?"
+options:
+  - { id: a, text: "Les journaux d'audit Microsoft Entra uniquement" }
+  - { id: b, text: "Le rapport de gouvernance d'accès aux données SharePoint" }
+  - { id: c, text: "Le rapport d'utilisation Copilot du Microsoft 365 admin center" }
+  - { id: d, text: "Les analyses d'un jeu de revue eDiscovery" }
+explanation:
+  correct: "Le rapport d'utilisation Copilot du centre d'administration fournit les métriques d'adoption et d'usage par application pour les utilisateurs activés."
+  wrong:
+    a: "Les journaux d'audit Entra peuvent aider aux enquêtes sur l'identité, mais ne présentent pas l'activité Copilot par application."
+    b: "Les rapports de gouvernance des accès aux données examinent l'accès à SharePoint et le partage. Ils ne mesurent pas l'adoption de Copilot."
+    d: "L'analyse eDiscovery facilite l'examen du contenu d'un dossier. Ce n'est pas une source de suivi de l'utilisation Copilot."

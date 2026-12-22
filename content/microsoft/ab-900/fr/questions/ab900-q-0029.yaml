@@ -1,0 +1,16 @@
+id: ab900-q-0029
+exam: ab-900
+lang: fr
+scenario: "Un service a besoin d'une adresse unique à partir de laquelle plusieurs collaborateurs peuvent consulter les messages et y répondre comme dans une file partagée."
+question: "Quel objet convient le mieux ?"
+options:
+  - { id: a, text: "Une boîte aux lettres partagée avec accès délégué pour le personnel de la file" }
+  - { id: b, text: "Un groupe de distribution qui transfère chaque message au personnel" }
+  - { id: c, text: "Un dossier SharePoint avec autorisations uniques" }
+  - { id: d, text: "Un canal Teams standard sans boîte aux lettres" }
+explanation:
+  correct: "Une boîte aux lettres partagée prend en charge un flux de travail en boîte commune pour du personnel disposant d'un accès délégué."
+  wrong:
+    b: "Un groupe de distribution envoie un message à ses membres. Il ne fournit pas de boîte aux lettres partagée où le personnel délégué peut consulter et traiter les messages dans une file commune."
+    c: "Un dossier SharePoint stocke des fichiers et des autorisations. Ce n'est pas une boîte de réception partagée."
+    d: "Un canal Teams permet de collaborer, mais ce n'est pas l'objet de boîte aux lettres partagée demandé pour traiter les courriels."

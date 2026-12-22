@@ -1,0 +1,16 @@
+id: ab900-q-0046
+exam: ab-900
+lang: id
+scenario: "Seorang pengguna membutuhkan draf cepat tindak lanjut rapat rutin berdasarkan catatan yang dapat diakses pengguna."
+question: "Kapabilitas manakah yang paling langsung sesuai?"
+options:
+  - { id: a, text: "Researcher untuk laporan panjang multi-sumber" }
+  - { id: b, text: "Copilot bawaan di pengalaman Microsoft 365 yang didukung" }
+  - { id: c, text: "Analyst untuk analisis tren spreadsheet" }
+  - { id: d, text: "Agen kustom dengan izin baru seluruh tenant" }
+explanation:
+  correct: "Copilot bawaan mendukung tugas penyusunan draf dan perangkuman rutin."
+  wrong:
+    a: "Researcher cocok untuk riset multi-sumber yang lebih panjang. Copilot bawaan lebih langsung untuk membuat draf rutin dari catatan yang dapat diakses pengguna."
+    c: "Analyst cocok untuk analisis data terstruktur, bukan draf singkat tindak lanjut rapat."
+    d: "Custom agent menambah pekerjaan desain dan tata kelola. Izin seluruh tenant tidak diperlukan untuk catatan yang sudah dapat diakses."

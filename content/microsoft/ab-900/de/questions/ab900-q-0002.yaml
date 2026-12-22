@@ -1,0 +1,16 @@
+id: ab900-q-0002
+exam: ab-900
+lang: de
+scenario: "Ein neuer Analyst verfügt über eine zugewiesene Microsoft 365-Lizenz, kann aber die Website für die Quartalsplanung nicht öffnen. Seine Teamkollegen können sie öffnen."
+question: "Was sollte der Administrator zuerst prüfen?"
+options:
+  - { id: a, text: "Ob die Organisationsdomäne im Teams admin center aufgeführt ist" }
+  - { id: b, text: "Ob der Analyst Mitglied der Website oder einer Gruppe mit Websitezugriff ist" }
+  - { id: c, text: "Ob eine Verteilergruppe das Postfach des Analysten besitzt" }
+  - { id: d, text: "Ob der Analyst eine Teams-Richtlinie für private Kanäle besitzt" }
+explanation:
+  correct: "Eine Lizenz schaltet berechtigte Funktionen frei, aber Mitgliedschaft oder Berechtigungen der Website steuern weiterhin den Zugriff auf diese Ressource."
+  wrong:
+    a: "Die Domänen- und Organisationskonfiguration ist nicht der erste Prüfpunkt bei einem einzelnen Websitezugriff."
+    c: "Der Postfachbesitz gewährt keine SharePoint-Websiteberechtigungen."
+    d: "Eine Teams-Kanalrichtlinie gewährt keinen Zugriff auf die Planungswebsite."

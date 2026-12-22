@@ -1,0 +1,16 @@
+id: ab900-q-0024
+exam: ab-900
+lang: es
+scenario: "Un equipo desea reutilizar un prompt que contiene solo instrucciones genéricas y ningún detalle confidencial. Otros miembros ya tienen acceso a la biblioteca fuente subyacente."
+question: "¿Qué hace compartir el prompt?"
+options:
+  - { id: a, text: "Concede a cada miembro del equipo acceso a todos los archivos referenciados por el prompt" }
+  - { id: b, text: "Asigna licencias de Copilot al equipo" }
+  - { id: c, text: "Crea una retención de preservación de eDiscovery" }
+  - { id: d, text: "Comparte instrucciones reutilizables del prompt, mientras cada miembro sigue necesitando permisos sobre la fuente" }
+explanation:
+  correct: "Compartir un prompt distribuye sus instrucciones. Los permisos existentes sobre los recursos permanecen separados."
+  wrong:
+    a: "Compartir un prompt distribuye instrucciones reutilizables. No concede permiso para archivos que el destinatario no podría abrir de otro modo."
+    b: "Compartir prompts no asigna licencias de producto. La administración sigue gestionando los derechos de uso."
+    c: "Una retención de eDiscovery conserva contenido para un caso. Compartir texto de un prompt no crea una retención."

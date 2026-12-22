@@ -1,0 +1,16 @@
+id: ab900-q-0045
+exam: ab-900
+lang: es
+scenario: "Un informe de gobernanza de un sitio de SharePoint muestra muchos vínculos de uso compartido externo. El propietario dice que un vínculo es necesario para un proveedor aprobado."
+question: "¿Cuál es la mejor respuesta?"
+options:
+  - { id: a, text: "Revisar cada ruta de uso compartido relevante con el propietario y quitar solo el acceso no previsto" }
+  - { id: b, text: "Deshabilitar todo uso compartido externo en el inquilino sin revisar" }
+  - { id: c, text: "Tratar el recuento del informe como prueba de exfiltración de datos" }
+  - { id: d, text: "Usar una etiqueta de retención para impedir que el proveedor abra archivos" }
+explanation:
+  correct: "El informe ayuda a localizar patrones de uso compartido. El propietario debe validar el acceso previsto antes de una remediación específica."
+  wrong:
+    b: "Una prohibición para todo el tenant podría interrumpir el vínculo aprobado del proveedor y otro trabajo legítimo. Revise cada ruta antes de cambiar la directiva."
+    c: "El recuento del informe señala acceso que se debe revisar. No muestra que alguien haya copiado o exfiltrado datos."
+    d: "Una etiqueta de retención rige cuánto tiempo se conserva el contenido. No determina si el proveedor puede abrirlo."

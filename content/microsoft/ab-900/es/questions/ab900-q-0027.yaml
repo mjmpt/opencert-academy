@@ -1,0 +1,16 @@
+id: ab900-q-0027
+exam: ab-900
+lang: es
+scenario: "Un administrador necesita acciones de gobernanza en todo el inquilino y otro especialista requiere métricas de consumo para agentes de Copilot Studio."
+question: "¿Qué par de portales se ajusta mejor?"
+options:
+  - { id: a, text: "SharePoint admin center tanto para gobernanza como para capacidad de mensajes" }
+  - { id: b, text: "Exchange admin center para aprobaciones y registros de inicio de sesión de Microsoft Entra para consumo de agentes" }
+  - { id: c, text: "Microsoft 365 admin center para gobernanza de agentes y Power Platform admin center para analíticas de consumo" }
+  - { id: d, text: "Microsoft Purview Data Explorer tanto para aprobaciones como para capacidad de agentes" }
+explanation:
+  correct: "El Microsoft 365 admin center brinda vistas de gobernanza de agentes, mientras que el Power Platform admin center incluye analíticas de consumo y capacidad para los agentes pertinentes."
+  wrong:
+    a: "El centro de administración de SharePoint gestiona SharePoint, no la combinación descrita de gobernanza de agentes del tenant y consumo de Copilot Studio."
+    b: "Exchange administra el correo, y los registros de inicio de sesión de Entra no ofrecen análisis de consumo y capacidad de agentes."
+    d: "Data Explorer localiza contenido confidencial. No aprueba agentes ni informa del uso de capacidad."

@@ -1,0 +1,16 @@
+id: ab900-q-0038
+exam: ab-900
+lang: it
+scenario: "Un revisore deve individuare i file che corrispondono a un tipo di informazioni sensibili in una determinata posizione SharePoint."
+question: "Quale strumento è più adatto?"
+options:
+  - { id: a, text: "Microsoft Entra sign-in logs dell'utente" }
+  - { id: b, text: "Purview Data Explorer con il filtro di classificazione pertinente" }
+  - { id: c, text: "Impostazioni delle policy di Teams" }
+  - { id: d, text: "Solo il punteggio di Compliance Manager" }
+explanation:
+  correct: "Data Explorer può mostrare gli elementi con corrispondenze di classificazione e le relative posizioni a un revisore autorizzato."
+  wrong:
+    a: "I log di accesso registrano i tentativi di accesso, non i file che corrispondono a un tipo di informazione sensibile."
+    c: "Le impostazioni dei criteri di Teams regolano il comportamento di Teams. Non filtrano file SharePoint per tipo di informazione sensibile."
+    d: "Compliance Manager tiene traccia di azioni di miglioramento e prove. Non individua file corrispondenti in una posizione SharePoint."

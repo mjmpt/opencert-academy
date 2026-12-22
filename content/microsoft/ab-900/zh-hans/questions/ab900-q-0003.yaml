@@ -1,0 +1,16 @@
+id: ab900-q-0003
+exam: ab-900
+lang: zh-hans
+scenario: "一张支持工单称某用户无法使用 Teams 中的会议功能。该用户已经是正确团队的成员。"
+question: "接下来最相关的检查是什么？"
+options:
+  - { id: a, text: "修改用户的 SharePoint 文件夹权限" }
+  - { id: b, text: "在 Exchange Online 中创建通讯组" }
+  - { id: c, text: "审查适用于该用户的 Teams 策略" }
+  - { id: d, text: "在 SharePoint admin center 中分配站点所有权" }
+explanation:
+  correct: "Teams 策略可以控制用户或组可用的 Teams 功能。"
+  wrong:
+    a: "文件夹权限管理 SharePoint 内容，不控制 Teams 会议功能。"
+    b: "通讯组用于投递电子邮件，不能启用 Teams 会议功能。"
+    d: "SharePoint 站点所有权不会更改 Teams 功能策略。"

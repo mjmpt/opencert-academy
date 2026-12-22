@@ -1,0 +1,16 @@
+id: ab900-q-0049
+exam: ab-900
+lang: es
+scenario: "Un usuario tiene una licencia de Copilot, pero la función no está disponible en una aplicación específica."
+question: "¿Qué debe revisar el administrador?"
+options:
+  - { id: a, text: "Elegibilidad de la licencia, planes de servicio asignados, estado de la aplicación y ajustes de funciones del inquilino" }
+  - { id: b, text: "Si el usuario es propietario de un grupo de distribución" }
+  - { id: c, text: "Si la retención de Purview elimina la aplicación" }
+  - { id: d, text: "Si el empleado tiene un rol de propietario de sitio en SharePoint" }
+explanation:
+  correct: "La disponibilidad de funciones depende de la licencia, la configuración, la aplicación y las condiciones de despliegue. Deben verificarse antes de cambiar el acceso."
+  wrong:
+    b: "Ser propietario de un grupo de distribución no establece el derecho de servicio de Copilot del usuario ni la disponibilidad de la aplicación."
+    c: "La retención rige el ciclo de vida del contenido. No habilita ni quita una característica de Copilot en una aplicación."
+    d: "Los derechos de propietario del sitio de SharePoint no están relacionados con la licencia, el plan de servicio, el estado de la aplicación o la configuración del tenant."

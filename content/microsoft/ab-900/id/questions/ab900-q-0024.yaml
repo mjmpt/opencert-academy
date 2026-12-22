@@ -1,0 +1,16 @@
+id: ab900-q-0024
+exam: ab-900
+lang: id
+scenario: "Sebuah tim ingin menggunakan kembali prompt yang hanya berisi instruksi umum tanpa detail rahasia. Anggota lain sudah memiliki akses ke pustaka sumber yang mendasarinya."
+question: "Apa yang dilakukan oleh tindakan membagikan prompt tersebut?"
+options:
+  - { id: a, text: "Memberikan akses kepada setiap anggota tim ke semua file yang dirujuk prompt" }
+  - { id: b, text: "Menetapkan lisensi Copilot kepada tim" }
+  - { id: c, text: "Membuat penahanan pelestarian eDiscovery" }
+  - { id: d, text: "Membagikan instruksi prompt yang dapat digunakan ulang, sementara setiap anggota tetap memerlukan izin sumber" }
+explanation:
+  correct: "Berbagi prompt mendistribusikan instruksi prompt. Izin sumber daya yang ada tetap terpisah."
+  wrong:
+    a: "Berbagi prompt membagikan instruksi yang dapat digunakan kembali. Tindakan ini tidak memberi izin ke file yang tidak dapat diakses penerima."
+    b: "Berbagi prompt tidak menetapkan lisensi produk. Lisensi tetap menjadi entitlement yang dikelola administrator."
+    c: "Litigation hold eDiscovery mempertahankan konten untuk kasus. Berbagi teks prompt tidak membuat hold."

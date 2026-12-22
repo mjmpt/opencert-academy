@@ -1,0 +1,35 @@
+id: ab900-q-0056
+exam: ab-900
+exam_version: "skills measured as of 2026-10-14"
+objective_ids: [ab900-2.4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An auditor asks which SharePoint and OneDrive sites a named employee can access, including indirect access through group membership. The administrator also needs to see the extent of that access."
+question: "Which data access governance report best answers the request?"
+options:
+  - { id: a, text: "Run the site permissions for users or groups report for the named user" }
+  - { id: b, text: "Run the site permissions across the organization report and infer access from the total user count" }
+  - { id: c, text: "Run the sharing links activity report and treat each recent link as a site permission" }
+  - { id: d, text: "Run the Shared with Everyone except external users activity report for the named user" }
+answer: [a]
+explanation:
+  correct: "The user or group permissions report can list the sites accessible to a specified user and show the extent of that access. A user report includes direct or indirect access counts for items."
+  wrong:
+    b: "The organization-wide report helps find broadly accessible sites, but a total user count does not trace access for one named employee."
+    c: "The sharing links report shows recent link activity. A link event does not describe every direct or group-based permission the user has."
+    d: "The Everyone except external users report identifies sites shared broadly with internal users. It is not scoped to one named user's complete access."
+sources:
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+    title: "Study guide for Exam AB-900 (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Run a data access governance report in SharePoint"]
+  - url: https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports
+    title: "Data access governance reports for SharePoint and OneDrive sites (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Lists all sites a specified user or group can access", "Each report contains either users or groups, not both", "direct or indirect access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

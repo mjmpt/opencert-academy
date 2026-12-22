@@ -1,0 +1,20 @@
+id: ab900-q-0055
+exam: ab-900
+lang: zh-hans
+scenario: SharePoint 管理员需要查找整个租户中当前具有广泛访问权限的站点，但还没有确定是哪位用户或哪个组造成了暴露。
+question: 最适合作为调查起点的报告是什么？
+options:
+- id: a
+  text: 共享链接活动报告，因为它会列出所有站点的每项当前权限
+- id: b
+  text: 组织范围的站点权限快照报告
+- id: c
+  text: 不选择用户或组，直接运行“用户或组的站点权限”报告
+- id: d
+  text: “与 Everyone except external users 共享”的活动报告，因为它是完整权限清单
+explanation:
+  correct: 组织范围的站点权限报告是 SharePoint 和 OneDrive 当前权限结构的快照。它能帮助管理员先找到广泛开放的站点，再确定需要跟进的身份或链接。
+  wrong:
+    a: 共享链接报告跟踪近期创建的链接。它是活动视图，并不是当前全部权限的清单。
+    c: 用户或组报告需要指定一个身份，并回答该身份可以访问哪些位置。它不能提供题目要求的租户范围初始清单。
+    d: Everyone except external users 报告跟踪近期与内部用户的广泛共享。它不包括每一种权限路径，也不能替代快照报告。

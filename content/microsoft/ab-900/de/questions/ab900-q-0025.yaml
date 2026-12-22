@@ -1,0 +1,16 @@
+id: ab900-q-0025
+exam: ab-900
+lang: de
+scenario: "Eine Agent-Anfrage wartet auf Genehmigung. Der Antragsteller möchte, dass alle Mitarbeitenden ihn nutzen, doch der Agent fordert Zugriff auf einen breiten Datenbestand an."
+question: "Was sollte der Administrator vor seiner Entscheidung prüfen?"
+options:
+  - { id: a, text: "Zweck, Besitzer, Benutzerumfang, Wissensquellen und angeforderte Berechtigungen" }
+  - { id: b, text: "Nur den Anzeigenamen des Agents" }
+  - { id: c, text: "Nur die Anzahl der Benutzer, die Copilot im letzten Monat geöffnet haben" }
+  - { id: d, text: "Die Größe des persönlichen Postfachs des Antragstellers" }
+explanation:
+  correct: "Die Genehmigung eines Agents muss Geschäftszweck, Verantwortung, Zielgruppe, Quellen und angeforderte Zugriffe bewerten."
+  wrong:
+    b: "Ein Anzeigename erklärt weder Zweck noch Datenumfang, Zielgruppe oder angeforderte Berechtigungen des Agents."
+    c: "Nutzungszahlen belegen nicht, dass der beantragte Wissensumfang oder die Berechtigungen angemessen sind."
+    d: "Die Größe eines Postfachs sagt nichts über Datenumfang und Benutzerzugriff des Agents aus."

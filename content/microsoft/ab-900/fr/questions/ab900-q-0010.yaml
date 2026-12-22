@@ -1,0 +1,16 @@
+id: ab900-q-0010
+exam: ab-900
+lang: fr
+scenario: "Un responsable des archives demande combien de temps un document du conseil doit rester disponible, tandis que le propriétaire du document souhaite aussi le marquer comme confidentiel."
+question: "Quels contrôles Purview répondent à ces deux exigences distinctes ?"
+options:
+  - { id: a, text: "Une étiquette de sensibilité pour la durée requise et une alerte DLP pour la manipulation" }
+  - { id: b, text: "Une règle de rétention pour la durée requise et une étiquette de sensibilité pour la manipulation" }
+  - { id: c, text: "Une recherche d'audit pour la durée requise et une étiquette de rétention pour l'accès utilisateur" }
+  - { id: d, text: "Une évaluation de conformité pour la durée requise et un classifieur pour l'accès" }
+explanation:
+  correct: "Les stratégies et étiquettes de rétention régissent la préservation et la disposition. Les étiquettes de sensibilité communiquent la manipulation prévue et peuvent appliquer une protection."
+  wrong:
+    a: "Une étiquette de confidentialité classe ou protège les informations, mais ne définit pas la durée de conservation du document. Une alerte DLP signale une correspondance avec une stratégie, elle ne marque pas le document comme confidentiel."
+    c: "Une recherche d'audit aide à examiner une activité, mais n'impose pas la conservation. Une étiquette de rétention régit la conservation et la suppression, pas le niveau d'accès de l'utilisateur."
+    d: "Compliance Manager suit les actions d'amélioration, et un classifieur aide à repérer du contenu. Aucun des deux ne définit la durée de conservation ni n'accorde d'accès."

@@ -1,0 +1,16 @@
+id: ab900-q-0034
+exam: ab-900
+lang: it
+scenario: "Un utente segnala che l'accesso a Microsoft 365 è stato bloccato dopo un requisito MFA. L'amministratore ha bisogno del risultato della policy per quel tentativo."
+question: "Quale record dovrebbe essere esaminato per primo?"
+options:
+  - { id: a, text: "Impostazioni della vista della raccolta documenti SharePoint" }
+  - { id: b, text: "Evento del log di accesso Microsoft Entra" }
+  - { id: c, text: "Traccia messaggi del gruppo di distribuzione Exchange" }
+  - { id: d, text: "Elenco delle raccomandazioni di Identity Secure Score" }
+explanation:
+  correct: "L'evento di accesso fornisce i dettagli di autenticazione e Conditional Access per il tentativo."
+  wrong:
+    a: "Le impostazioni di visualizzazione della raccolta modificano il modo in cui si presenta il contenuto, non l'esito dei criteri di accesso per un tentativo bloccato."
+    c: "Message trace segue la consegna della posta Exchange. Non mostra l'esito dell'accesso Entra e di Accesso condizionale."
+    d: "Identity Secure Score misura la postura di sicurezza. Il log di accesso contiene l'evento e l'esito dei criteri."

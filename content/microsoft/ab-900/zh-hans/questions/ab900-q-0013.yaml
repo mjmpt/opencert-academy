@@ -1,0 +1,20 @@
+id: ab900-q-0013
+exam: ab-900
+lang: zh-hans
+scenario: 一名员工让 Copilot 汇总项目库，结果中包含了一份共享给宽泛群体的文件。
+question: 管理员应首先调查什么？
+options:
+- id: a
+  text: 文件和站点权限，包括组成员资格和共享链接
+- id: b
+  text: Copilot 是否为该员工分配了新的 SharePoint 角色
+- id: c
+  text: 该员工的邮箱是否关联了通讯组
+- id: d
+  text: 该文件是否需要更长的保留期限
+explanation:
+  correct: Copilot 使用用户有权访问的工作内容，因此管理员应审查源共享路径并修正非预期的访问权限。
+  wrong:
+    b: Copilot 返回内容时不会创建 SharePoint 角色。管理员应追踪原本允许用户访问该文件的权限路径。
+    c: Exchange distribution group 管理邮件投递，不决定谁能读取 SharePoint 项目文件。
+    d: 保留控制信息保存多久，不解释为何一个范围宽泛的组能访问该文件。

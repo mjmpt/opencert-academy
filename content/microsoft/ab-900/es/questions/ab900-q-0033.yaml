@@ -1,0 +1,16 @@
+id: ab900-q-0033
+exam: ab-900
+lang: es
+scenario: "Un analista de seguridad observa alertas relacionadas de identidad, punto de conexión y correo electrónico. Los productos de seguridad de Microsoft conectados tienen licencia y están configurados."
+question: "¿Qué servicio puede correlacionar las señales en una vista de incidentes?"
+options:
+  - { id: a, text: "Microsoft Defender XDR" }
+  - { id: b, text: "Calendario de grupo de Microsoft 365" }
+  - { id: c, text: "Historial de versiones de SharePoint" }
+  - { id: d, text: "Etiqueta de retención de Microsoft Purview" }
+explanation:
+  correct: "Defender XDR correlaciona señales de productos de seguridad conectados para apoyar la investigación y respuesta."
+  wrong:
+    b: "Un calendario de grupo sirve para programar actividades, pero no correlaciona señales de seguridad de identidad, punto de conexión y correo."
+    c: "El historial de versiones registra cambios en documentos de SharePoint. No ofrece una vista de incidentes entre productos."
+    d: "Una etiqueta de retención controla el ciclo de vida de la información. No correlaciona alertas de seguridad."

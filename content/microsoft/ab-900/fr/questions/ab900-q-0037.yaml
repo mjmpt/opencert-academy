@@ -1,0 +1,16 @@
+id: ab900-q-0037
+exam: ab-900
+lang: fr
+scenario: "Un propriétaire d'archives doit marquer un document comme confidentiel et le conserver pendant sept ans selon un calendrier approuvé."
+question: "Quels contrôles répondent à ces deux besoins ?"
+options:
+  - { id: a, text: "Une étiquette de sensibilité pour la manipulation et une stratégie ou étiquette de rétention pour la préservation" }
+  - { id: b, text: "Une alerte DLP pour la manipulation et une stratégie de connexion pour la préservation" }
+  - { id: c, text: "Un journal d'audit pour la manipulation et une étiquette de sensibilité pour la suppression" }
+  - { id: d, text: "Une stratégie Communication Compliance pour la manipulation et un groupe pour la préservation" }
+explanation:
+  correct: "L'étiquetage de sensibilité indique la manipulation prévue. Les contrôles de rétention régissent la durée de conservation et la disposition des archives."
+  wrong:
+    b: "DLP aide à détecter ou contrôler le traitement risqué des données, mais une alerte n'est pas la marque de confidentialité demandée. Une stratégie de connexion ne préserve pas le dossier."
+    c: "Un journal d'audit consigne l'activité, pas la classification du document. Une étiquette de confidentialité ne définit pas seule une rétention de sept ans."
+    d: "Communication Compliance examine les comportements de communication, et un groupe n'est pas un contrôle de rétention."

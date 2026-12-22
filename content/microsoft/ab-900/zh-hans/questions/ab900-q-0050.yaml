@@ -1,0 +1,20 @@
+id: ab900-q-0050
+exam: ab-900
+lang: zh-hans
+scenario: 针对某项 Copilot 按需付费服务已存在计费策略，但用户仍无法访问该计量体验。
+question: 哪项设置检查最重要？
+options:
+- id: a
+  text: 为所有人分配 SharePoint 站点集合管理员角色
+- id: b
+  text: 确认计费策略已连接到目标服务并包含这些用户
+- id: c
+  text: 将查看 Copilot 使用报告当作分配许可的操作
+- id: d
+  text: 修改用户的 Entra 密码方法
+explanation:
+  correct: 按需付费设置要求将计费策略链接到受支持的服务并涵盖预期用户范围。
+  wrong:
+    a: 网站集管理员权限不能将即用即付策略连接到服务和用户。
+    c: 使用情况报告会观察活动，不会启用计费策略，也不会授予用户计量服务的使用权。
+    d: 更改密码方式无法修复未连接的计费策略。

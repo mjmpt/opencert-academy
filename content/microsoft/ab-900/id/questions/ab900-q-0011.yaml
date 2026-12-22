@@ -1,0 +1,16 @@
+id: ab900-q-0011
+exam: ab-900
+lang: id
+scenario: "Tim kepatuhan ingin mengidentifikasi file yang tampak berisi pengenal akun sebelum mendefinisikan kebijakan perlindungan."
+question: "Kapabilitas manakah yang sebaiknya digunakan terlebih dahulu?"
+options:
+  - { id: a, text: "Label retensi Purview yang langsung menghapus file" }
+  - { id: b, text: "Kebijakan Communication Compliance untuk perilaku pesan" }
+  - { id: c, text: "Classifier Purview seperti sensitive information type" }
+  - { id: d, text: "Filter log sign-in Microsoft Entra untuk akses file" }
+explanation:
+  correct: "Metode klasifikasi mengidentifikasi konten yang cocok dengan pola informasi sensitif dan dapat menjadi dasar perancangan kebijakan berikutnya."
+  wrong:
+    a: "Retention label menerapkan aturan penyimpanan atau penghapusan. Itu bukan alat pertama untuk menemukan file yang mungkin berisi pengenal akun."
+    b: "Communication Compliance meninjau pesan terhadap pelanggaran kebijakan. Fitur ini tidak mengklasifikasikan file berdasarkan sensitive information type."
+    d: "Log sign-in Microsoft Entra mencatat peristiwa identitas. Log tersebut tidak memeriksa isi file untuk menemukan pengenal akun."

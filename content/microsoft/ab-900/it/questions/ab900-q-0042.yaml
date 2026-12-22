@@ -1,0 +1,16 @@
+id: ab900-q-0042
+exam: ab-900
+lang: it
+scenario: "Un dipendente chiede a Copilot di riassumere una policy. Il riepilogo determinerà se un cliente riceve un pagamento."
+question: "Qual è il processo più responsabile?"
+options:
+  - { id: a, text: "Copilot approva il pagamento perché ha trovato la policy" }
+  - { id: b, text: "Un revisore qualificato convalida la fonte e la decisione prima dell'approvazione" }
+  - { id: c, text: "L'amministratore disabilita tutte le impostazioni di audit e DLP" }
+  - { id: d, text: "Il dipendente condivide il prompt con un team e salta la revisione" }
+explanation:
+  correct: "La responsabilità umana richiede di verificare gli output importanti rispetto a fonti autorevoli e regole applicabili."
+  wrong:
+    a: "Trovare un criterio non autorizza Copilot ad approvare un pagamento. Una persona qualificata deve convalidare la fonte e la decisione."
+    c: "Disabilitare audit e DLP rimuove le protezioni e non rende più affidabile la decisione di pagamento."
+    d: "Condividere istruzioni di prompt non sostituisce la convalida delle fonti o il processo di approvazione del pagamento."

@@ -1,0 +1,43 @@
+id: ab900-q-0022
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A small group will use a licensed Copilot feature regularly, and the organization has confirmed the applicable prerequisite
+  plans.
+question: What should the administrator do?
+options:
+- id: a
+  text: Create a pay-as-you-go policy but leave it disconnected from any service
+- id: b
+  text: Assign the Copilot license to the intended users or group and verify the assignment
+- id: c
+  text: Add all users to a SharePoint site owner group
+- id: d
+  text: Rely on a usage report to grant licenses automatically
+answer:
+- b
+explanation:
+  correct: Regular licensed access is provisioned by assigning the eligible product license to the intended users or group.
+  wrong:
+    a: "A disconnected pay-as-you-go policy does not provide the licensed capability requested by this group."
+    c: "Site owner permissions are unrelated to Copilot licensing and would give people unnecessary SharePoint authority."
+    d: "Usage reporting observes activity. It does not assign an entitlement to a user or group."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Perform basic administrative tasks for Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

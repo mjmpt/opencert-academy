@@ -1,0 +1,16 @@
+id: ab900-q-0041
+exam: ab-900
+lang: id
+scenario: "Sebuah tim ingin menerapkan DLP, sensitivity label, dan peninjauan audit untuk mengurangi risiko data di sekitar Copilot."
+question: "Bagaimana administrator sebaiknya memperlakukan kontrol-kontrol ini?"
+options:
+  - { id: a, text: "Sebagai kontrol pelengkap dengan cakupan berbeda yang harus diverifikasi" }
+  - { id: b, text: "Sebagai pengaturan identik yang diaktifkan oleh setiap lisensi Copilot" }
+  - { id: c, text: "Sebagai pengganti untuk memperbaiki akses SharePoint yang terlalu luas" }
+  - { id: d, text: "Sebagai kontrol yang menghilangkan kebutuhan peninjauan manusia" }
+explanation:
+  correct: "Kontrol Purview dan Defender memiliki tujuan dan cakupan berbeda. Izin juga tetap penting."
+  wrong:
+    b: "DLP, sensitivity label, dan audit review memiliki fungsi berbeda. Lisensi Copilot tidak membuatnya identik atau mengonfigurasinya secara otomatis."
+    c: "Kontrol ini melengkapi perbaikan izin, tetapi tidak membuat izin SharePoint yang terlalu luas menjadi tepat."
+    d: "Kontrol teknis mengurangi risiko, tetapi tidak menghapus kebutuhan peninjauan manusia atas keluaran Copilot yang berdampak besar."

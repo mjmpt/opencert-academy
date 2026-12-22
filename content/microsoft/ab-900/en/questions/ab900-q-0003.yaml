@@ -1,0 +1,43 @@
+id: ab900-q-0003
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support ticket says that a user cannot use a meeting feature in Teams. The user is already a member of the correct
+  team.
+question: Which check is most relevant next?
+options:
+- id: a
+  text: Change the user's SharePoint folder permissions
+- id: b
+  text: Create a distribution group in Exchange Online
+- id: c
+  text: Review the Teams policy that applies to the user
+- id: d
+  text: Assign site ownership in the SharePoint admin center
+answer:
+- c
+explanation:
+  correct: A Teams policy can control availability of Teams capabilities for a user or group.
+  wrong:
+    a: Folder permissions govern SharePoint content and do not control a Teams meeting feature.
+    b: A distribution group delivers email and does not enable Teams meeting capabilities.
+    d: SharePoint site ownership does not change Teams feature policy.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: 2026-12-19
+  expect:
+  - teams, channels, and policies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: ab900-q-0031
+exam: ab-900
+lang: de
+scenario: "Ein Benutzer hat sich erfolgreich authentifiziert, kann eine Datei aber nicht bearbeiten, weil die Bibliothek nur Leserechte gewährt."
+question: "Welches Sicherheitskonzept erklärt diese Einschränkung?"
+options:
+  - { id: a, text: "Authentifizierung beweist, dass der Benutzer ein Websitebesitzer ist" }
+  - { id: b, text: "Threat Intelligence hat die Lizenz entfernt" }
+  - { id: c, text: "Autorisierung bestimmt, ob der Benutzer die Datei bearbeiten darf" }
+  - { id: d, text: "Zero Trust verlangt, dass der Benutzer Exchange verwendet" }
+explanation:
+  correct: "Die Authentifizierung hat die Identität bestätigt. Die Autorisierung legt fest, ob diese Identität die angeforderte Bearbeitung ausführen darf."
+  wrong:
+    a: "Authentifizierung stellt die angemeldete Identität fest. Sie beweist nicht, dass diese Person Websitebesitzer ist oder die Datei bearbeiten darf."
+    b: "Threat Intelligence entscheidet nicht über die Dateiberechtigung, und der Fall deutet nicht auf eine entzogene Lizenz hin."
+    d: "Zero Trust verlangt keine Nutzung von Exchange. Die Leseberechtigung der Bibliothek ist eine Autorisierungsentscheidung."

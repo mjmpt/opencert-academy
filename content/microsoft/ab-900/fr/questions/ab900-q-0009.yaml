@@ -1,0 +1,16 @@
+id: ab900-q-0009
+exam: ab-900
+lang: fr
+scenario: "Un auditeur demande qui a ajouté un employé à un groupe d'administrateurs la semaine précédente. L'historique de connexion de l'employé n'indique pas ce changement d'appartenance."
+question: "Quel enregistrement l'administrateur doit-il consulter ?"
+options:
+  - { id: a, text: "Les journaux d'audit Microsoft Entra filtrés sur les modifications de groupe" }
+  - { id: b, text: "Les journaux de connexion Microsoft Entra filtrés sur les connexions réussies" }
+  - { id: c, text: "Le rapport d'utilisation Copilot filtré sur les utilisateurs actifs" }
+  - { id: d, text: "L'activité SharePoint filtrée sur les consultations de documents" }
+explanation:
+  correct: "Les journaux d'audit enregistrent les modifications d'annuaire telles que les mises à jour d'appartenance aux groupes et identifient l'acteur ainsi que la cible."
+  wrong:
+    b: "Les journaux de connexion enregistrent les tentatives d'authentification, pas la personne ayant modifié l'appartenance d'un groupe."
+    c: "Les rapports d'utilisation Copilot présentent l'usage et l'adoption du service, pas les modifications d'annuaire."
+    d: "L'activité SharePoint liée aux documents ne consigne pas les modifications de groupes Entra."

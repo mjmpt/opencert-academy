@@ -1,0 +1,16 @@
+id: ab900-q-0019
+exam: ab-900
+lang: es
+scenario: "Un departamento necesita un informe con citas que compare varios documentos aprobados y fuentes web relevantes."
+question: "¿Qué capacidad se ajusta mejor?"
+options:
+  - { id: a, text: "Analyst para análisis numérico de tendencias en datos suministrados" }
+  - { id: b, text: "Un grupo de distribución para acceso a documentos" }
+  - { id: c, text: "Researcher para investigación de varios pasos basada en fuentes" }
+  - { id: d, text: "Una política de retención para redactar informes" }
+explanation:
+  correct: "Researcher está diseñado para investigaciones complejas que recopilan información y producen informes estructurados con citas."
+  wrong:
+    a: "Analyst está pensado para analizar datos proporcionados. La solicitud requiere investigar en varios pasos documentos y fuentes web."
+    b: "Un grupo de distribución es un objeto de mensajería. No investiga ni compara materiales de origen."
+    d: "Una directiva de retención rige cuánto tiempo se conservan o eliminan los datos. No redacta un informe basado en fuentes."

@@ -1,0 +1,16 @@
+id: ab900-q-0003
+exam: ab-900
+lang: ja
+scenario: "ユーザーが Teams で会議機能を利用できないというサポートチケットが上がりました。ユーザーは既に正しいチームのメンバーになっています。"
+question: "次に確認すべき最も適切な事項はどれですか。"
+options:
+  - { id: a, text: "ユーザーの SharePoint フォルダーアクセス許可を変更する" }
+  - { id: b, text: "Exchange Online で配布グループを作成する" }
+  - { id: c, text: "ユーザーに適用されている Teams ポリシーを確認する" }
+  - { id: d, text: "SharePoint admin center でサイト所有権を割り当てる" }
+explanation:
+  correct: "Teams ポリシーは、ユーザーやグループが利用できる Teams 機能の有無を制御します。"
+  wrong:
+    a: "フォルダーアクセス許可は SharePoint コンテンツを制御するものであり、Teams の会議機能は制御しません。"
+    b: "配布グループはメール配信のためのオブジェクトであり、Teams の会議機能は有効にしません。"
+    d: "SharePoint サイトの所有権は Teams の機能ポリシーを変更しません。"

@@ -1,0 +1,16 @@
+id: ab900-q-0056
+exam: ab-900
+lang: id
+scenario: "Auditor menanyakan situs SharePoint dan OneDrive mana yang dapat diakses seorang karyawan, termasuk akses tidak langsung melalui keanggotaan grup. Auditor juga perlu mengetahui sejauh mana akses tersebut."
+question: "Laporan data access governance mana yang paling sesuai?"
+options:
+  - { id: a, text: "Jalankan laporan izin situs untuk pengguna atau grup dengan memilih karyawan tersebut" }
+  - { id: b, text: "Jalankan laporan izin situs di seluruh organisasi lalu simpulkan akses dari jumlah total pengguna" }
+  - { id: c, text: "Jalankan laporan aktivitas sharing links dan anggap setiap tautan baru sebagai izin situs" }
+  - { id: d, text: "Jalankan laporan aktivitas Shared with Everyone except external users untuk karyawan tersebut" }
+explanation:
+  correct: "Laporan izin pengguna atau grup dapat mencantumkan situs yang dapat diakses pengguna tertentu dan cakupan aksesnya. Laporan untuk pengguna menyertakan jumlah item yang dapat diakses secara langsung maupun tidak langsung."
+  wrong:
+    b: "Laporan organisasi membantu menemukan situs dengan akses luas, tetapi jumlah pengguna tidak menunjukkan situs yang dapat diakses seorang karyawan tertentu."
+    c: "Laporan sharing links menunjukkan aktivitas tautan terbaru. Peristiwa tautan tidak menjelaskan semua izin langsung atau berbasis grup yang dimiliki pengguna."
+    d: "Laporan Everyone except external users menemukan situs yang dibagikan secara luas kepada pengguna internal. Laporan ini tidak merinci akses lengkap seorang pengguna."

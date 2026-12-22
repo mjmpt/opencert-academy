@@ -1,0 +1,16 @@
+id: ab900-q-0009
+exam: ab-900
+lang: id
+scenario: "Seorang auditor menanyakan siapa yang menambahkan seorang karyawan ke grup administrator minggu lalu. Riwayat sign-in karyawan tersebut tidak menampilkan perubahan keanggotaan."
+question: "Catatan manakah yang sebaiknya ditinjau administrator?"
+options:
+  - { id: a, text: "Log audit Microsoft Entra yang disaring untuk perubahan grup" }
+  - { id: b, text: "Log sign-in Microsoft Entra yang disaring untuk login berhasil" }
+  - { id: c, text: "Laporan penggunaan Copilot yang disaring untuk pengguna aktif" }
+  - { id: d, text: "Aktivitas SharePoint yang disaring untuk tampilan dokumen" }
+explanation:
+  correct: "Log audit mencatat perubahan direktori seperti pembaruan keanggotaan grup dan dapat mengidentifikasi pelaku serta targetnya."
+  wrong:
+    b: "Log sign-in mencatat percobaan autentikasi, bukan siapa yang mengubah keanggotaan grup."
+    c: "Laporan penggunaan Copilot menunjukkan pemakaian dan adopsi layanan, bukan perubahan direktori."
+    d: "Aktivitas SharePoint mengenai dokumen tidak mencatat perubahan grup Entra."

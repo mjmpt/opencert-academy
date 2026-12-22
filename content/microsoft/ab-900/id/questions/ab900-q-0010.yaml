@@ -1,0 +1,16 @@
+id: ab900-q-0010
+exam: ab-900
+lang: id
+scenario: "Seorang petugas kearsipan menanyakan berapa lama dokumen dewan harus tetap tersedia, sementara pemilik dokumen juga ingin menandainya sebagai rahasia."
+question: "Kontrol Purview manakah yang menjawab kedua persyaratan terpisah ini?"
+options:
+  - { id: a, text: "Sensitivity label untuk periode wajib dan peringatan DLP untuk penanganan" }
+  - { id: b, text: "Aturan retensi untuk periode wajib dan sensitivity label untuk penanganan" }
+  - { id: c, text: "Pencarian audit untuk periode wajib dan label retensi untuk akses pengguna" }
+  - { id: d, text: "Penilaian kepatuhan untuk periode wajib dan classifier untuk akses" }
+explanation:
+  correct: "Kebijakan dan label retensi mengatur pelestarian serta disposisi. Sensitivity label menyampaikan cara penanganan dan dapat menerapkan perlindungan."
+  wrong:
+    a: "Sensitivity label mengatur klasifikasi atau perlindungan informasi, bukan jangka waktu penyimpanan. Peringatan DLP melaporkan kecocokan kebijakan, bukan menandai dokumen sebagai rahasia."
+    c: "Audit search membantu menyelidiki aktivitas, tetapi tidak menegakkan retensi. Retention label mengatur penyimpanan dan penghapusan, bukan hak akses pengguna."
+    d: "Compliance Manager melacak tindakan perbaikan, sedangkan classifier membantu menemukan konten. Keduanya tidak menentukan masa retensi atau memberi akses."

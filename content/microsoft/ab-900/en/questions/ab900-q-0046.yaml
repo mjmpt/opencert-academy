@@ -1,0 +1,42 @@
+id: ab900-q-0046
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A user needs a quick draft of a routine meeting follow-up based on notes the user can access.
+question: Which capability is the most direct fit?
+options:
+- id: a
+  text: Researcher for a long multi-source report
+- id: b
+  text: Built-in Copilot in a supported Microsoft 365 experience
+- id: c
+  text: Analyst for trend analysis of a spreadsheet
+- id: d
+  text: A custom agent with new tenant-wide permissions
+answer:
+- b
+explanation:
+  correct: Built-in Copilot supports routine drafting and summarization tasks.
+  wrong:
+    a: "Researcher fits longer source-based research. A built-in Copilot experience is more direct for a routine draft from notes the user can access."
+    c: "Analyst is suited to structured data analysis, not a short meeting follow-up draft."
+    d: "A custom agent would add design and governance work, and tenant-wide permissions are unnecessary for notes the user can already access."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand features and capabilities of Copilot and agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

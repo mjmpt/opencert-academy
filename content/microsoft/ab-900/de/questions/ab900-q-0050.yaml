@@ -1,0 +1,16 @@
+id: ab900-q-0050
+exam: ab-900
+lang: de
+scenario: "Eine Abrechnungsrichtlinie für einen Pay-as-you-go-Dienst von Copilot existiert, aber Benutzer können auf die nutzungsbasierte Funktion nicht zugreifen."
+question: "Welche Einrichtungsprüfung ist am wichtigsten?"
+options:
+  - { id: a, text: "Jedem die Rolle eines SharePoint-Websitesammlungsadministrators zuweisen" }
+  - { id: b, text: "Bestätigen, dass die Abrechnungsrichtlinie mit dem vorgesehenen Dienst verbunden ist und die Benutzer umfasst" }
+  - { id: c, text: "Den Copilot-Nutzungsbericht als Maßnahme zur Lizenzzuweisung ansehen" }
+  - { id: d, text: "Die Entra-Kennwortmethode der Benutzer ändern" }
+explanation:
+  correct: "Die Einrichtung von Pay-as-you-go erfordert eine Richtlinie, die mit dem unterstützten Dienst und dem gewünschten Benutzerkreis verknüpft ist."
+  wrong:
+    a: "SharePoint-Websitesammlungsadministratorrechte verbinden keine Pay-as-you-go-Richtlinie mit dem Dienst und den Benutzern."
+    c: "Ein Nutzungsbericht beobachtet Aktivitäten. Er aktiviert weder die Abrechnungsrichtlinie noch gewährt er Zugriff auf den gemessenen Dienst."
+    d: "Kennwortmethoden betreffen die Authentifizierung. Sie beheben keine getrennte Abrechnungsrichtlinie."

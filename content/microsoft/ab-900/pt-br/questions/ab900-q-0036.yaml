@@ -1,0 +1,16 @@
+id: ab900-q-0036
+exam: ab-900
+lang: pt-br
+scenario: "Uma solicitação de auditoria pergunta quem adicionou um usuário a um grupo de administradores ontem."
+question: "Qual registro do Microsoft Entra responde melhor à pergunta?"
+options:
+  - { id: a, text: "Logs de entradas filtrados por entradas bem-sucedidas" }
+  - { id: b, text: "Painel do Identity Secure Score" }
+  - { id: c, text: "Relatório de uso do Microsoft 365 Copilot" }
+  - { id: d, text: "Logs de auditoria filtrados por alterações de associação de grupo" }
+explanation:
+  correct: "Os logs de auditoria registram alterações de diretório, como atualizações de grupo, e identificam os detalhes de quem executou a ação e do destino."
+  wrong:
+    a: "Logs de entrada mostram tentativas de autenticação, não quem alterou a associação ao grupo."
+    b: "Identity Secure Score resume ações recomendadas de postura. Não identifica responsável e horário de uma alteração específica."
+    c: "Relatórios de uso do Copilot medem atividades do produto, não alterações administrativas em grupos."

@@ -1,0 +1,16 @@
+id: ab900-q-0043
+exam: ab-900
+lang: de
+scenario: "Eine Maßnahme in Compliance Manager empfiehlt eine Kontrollverbesserung und erlaubt einem Besitzer, Nachweise und Status festzuhalten."
+question: "Was ist die richtige Einordnung?"
+options:
+  - { id: a, text: "Sie beweist, dass die Organisation jede geltende Vorschrift erfüllt" }
+  - { id: b, text: "Sie ist eine Warnung über eine fehlgeschlagene Anmeldung" }
+  - { id: c, text: "Sie hilft bei der Nachverfolgung von Verbesserungsarbeiten, zertifiziert aber keine rechtliche Konformität" }
+  - { id: d, text: "Sie gewährt Benutzern Zugriff auf geschützte Dateien" }
+explanation:
+  correct: "Compliance Manager strukturiert Empfehlungen, Zuständigkeiten und Nachweise. Die Organisation prüft Anforderungen und Wirksamkeit weiterhin selbst."
+  wrong:
+    a: "Eine nachverfolgte Verbesserungsmaßnahme bescheinigt nicht, dass alle gesetzlichen oder regulatorischen Anforderungen erfüllt sind."
+    b: "Die Maßnahme erfasst Verbesserungsarbeit an Kontrollen. Sie ist keine Warnung bei einem Anmeldefehler."
+    d: "Compliance-Manager-Maßnahmen gewähren keinen Zugriff auf geschützte Dateien."

@@ -1,0 +1,16 @@
+id: ab900-q-0007
+exam: ab-900
+lang: de
+scenario: "Ein Mitarbeitender meldet eine blockierte Microsoft 365-Anmeldung nach einer MFA-Aufforderung. Der Administrator muss das Richtlinienergebnis ermitteln, bevor er den Zugriff ändert."
+question: "Wo sollte der Administrator das Anmeldeereignis und die zugehörigen Conditional Access-Details prüfen?"
+options:
+  - { id: a, text: "Im Versionsverlauf der SharePoint-Bibliothek" }
+  - { id: b, text: "In der Mitgliedschaft einer Exchange-Verteilergruppe" }
+  - { id: c, text: "In den Microsoft Entra-Anmeldeprotokollen" }
+  - { id: d, text: "Ausschließlich im Dienstintegritätsverlauf von Microsoft 365" }
+explanation:
+  correct: "Das Anmeldeereignis in Microsoft Entra enthält Details zu Authentifizierung und Conditional Access für den Versuch."
+  wrong:
+    a: "Der Versionsverlauf dokumentiert Dokumentänderungen, keine Anmeldeentscheidungen."
+    b: "Die Mitgliedschaft in einer Verteilergruppe steuert die E-Mail-Zustellung und zeigt kein Richtlinienergebnis der Anmeldung."
+    d: "Die Dienstintegrität zeigt Störungen am Dienst an, ersetzt aber nicht die Prüfung des konkreten Benutzerereignisses."

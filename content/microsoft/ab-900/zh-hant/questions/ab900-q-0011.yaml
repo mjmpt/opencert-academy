@@ -1,0 +1,20 @@
+id: ab900-q-0011
+exam: ab-900
+lang: zh-hant
+scenario: 合規性團隊希望在定義保護原則之前，先找出似乎包含帳號識別碼的檔案。
+question: 團隊應該優先使用哪一項功能？
+options:
+- id: a
+  text: 立即刪除檔案的 Purview 保留標籤
+- id: b
+  text: 針對訊息行為的 Communication Compliance 原則
+- id: c
+  text: Purview 分類器，例如敏感資訊類型
+- id: d
+  text: 針對檔案存取的 Microsoft Entra 登入記錄篩選器
+explanation:
+  correct: 分類方法可識別符合敏感資訊模式的內容，並能作為後續原則設計的依據。
+  wrong:
+    a: 保留標籤會套用保留或處置動作。它不是用來優先找出疑似含有帳戶識別碼檔案的工具。
+    b: Communication Compliance 會檢閱可能違反原則的郵件，不會依照敏感資訊類型分類檔案。
+    d: Entra sign-in logs 會記錄身分識別事件，不會檢查檔案內容以尋找帳戶識別碼。

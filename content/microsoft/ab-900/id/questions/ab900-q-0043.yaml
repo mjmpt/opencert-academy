@@ -1,0 +1,16 @@
+id: ab900-q-0043
+exam: ab-900
+lang: id
+scenario: "Tindakan Compliance Manager merekomendasikan perbaikan kontrol dan memungkinkan pemilik mencatat bukti serta status."
+question: "Apa interpretasi yang benar?"
+options:
+  - { id: a, text: "Ini membuktikan organisasi memenuhi setiap regulasi yang berlaku" }
+  - { id: b, text: "Ini adalah peringatan kegagalan sign-in" }
+  - { id: c, text: "Ini membantu melacak pekerjaan perbaikan tetapi tidak mensertifikasi kepatuhan hukum" }
+  - { id: d, text: "Ini memberikan akses pengguna ke file yang dilindungi" }
+explanation:
+  correct: "Compliance Manager mengatur rekomendasi, kepemilikan, dan bukti. Organisasi tetap memvalidasi persyaratan serta efektivitas kontrol."
+  wrong:
+    a: "Tindakan peningkatan yang dilacak bukan sertifikasi bahwa semua kewajiban hukum atau peraturan sudah dipenuhi."
+    b: "Tindakan itu mencatat pekerjaan peningkatan kontrol, bukan peringatan kegagalan sign-in."
+    d: "Tindakan Compliance Manager tidak memberi pengguna akses ke file yang dilindungi."

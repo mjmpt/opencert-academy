@@ -1,0 +1,16 @@
+id: ab900-q-0010
+exam: ab-900
+lang: it
+scenario: "Un responsabile degli archivi chiede per quanto tempo debba rimanere disponibile un documento del consiglio, mentre il proprietario del documento desidera anche contrassegnarlo come riservato."
+question: "Quali controlli Purview soddisfano questi requisiti distinti?"
+options:
+  - { id: a, text: "Una sensitivity label per il periodo richiesto e un avviso DLP per la gestione" }
+  - { id: b, text: "Una regola di conservazione per il periodo richiesto e una sensitivity label per la gestione" }
+  - { id: c, text: "Una ricerca di audit per il periodo richiesto e un'etichetta di conservazione per l'accesso utente" }
+  - { id: d, text: "Una valutazione di conformità per il periodo richiesto e un classificatore per l'accesso" }
+explanation:
+  correct: "Le policy e le etichette di conservazione regolano preservazione ed eliminazione finale. Le sensitivity labels comunicano la gestione e possono applicare protezione."
+  wrong:
+    a: "Un'etichetta di riservatezza classifica o protegge le informazioni, ma non stabilisce per quanto tempo conservare il documento. Un avviso DLP segnala una corrispondenza con un criterio, non contrassegna il documento come riservato."
+    c: "Una ricerca di audit aiuta a indagare sulle attività ma non impone la conservazione. Un'etichetta di conservazione regola mantenimento e eliminazione, non il livello di accesso dell'utente."
+    d: "Compliance Manager tiene traccia delle azioni di miglioramento e un classificatore aiuta a identificare i contenuti. Nessuno dei due stabilisce il periodo di conservazione o concede accesso."

@@ -1,0 +1,16 @@
+id: ab900-q-0006
+exam: ab-900
+lang: zh-hans
+scenario: "安全服务台收到了涉及同一员工身份、一台终端和一封电子邮件的相关警报。组织已配置相应的 Microsoft Defender 服务。"
+question: "哪项功能旨在关联这些信号以便调查？"
+options:
+  - { id: a, text: "Microsoft 365 组成员资格和共享日历" }
+  - { id: b, text: "Microsoft Defender XDR 事件与调查体验" }
+  - { id: c, text: "SharePoint 文档库视图和文档列" }
+  - { id: d, text: "Identity Secure Score 建议历史记录" }
+explanation:
+  correct: "Defender XDR 关联来自受支持且已连接的安全产品的信号，帮助调查相关警报和资产。"
+  wrong:
+    a: "Microsoft 365 group 用于支持协作，不是跨产品的安全调查体验。"
+    c: "文档库视图用于组织文档，不会关联安全信号。"
+    d: "Identity Secure Score 跟踪身份建议，不关联跨产品事件证据。"

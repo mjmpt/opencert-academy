@@ -1,0 +1,43 @@
+id: ab900-q-0026
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A technician can open an agent but cannot retrieve a document from its connected SharePoint library.
+question: Which check is most relevant?
+options:
+- id: a
+  text: Grant Global Administrator to all technicians
+- id: b
+  text: Review the technicians source permissions and the agents configured access scope separately
+- id: c
+  text: Approve the agent request again without reviewing permissions
+- id: d
+  text: Assign a Microsoft 365 distribution group as site owner
+answer:
+- b
+explanation:
+  correct: Agent availability and permission to source content are separate. Review both the users access and the configured
+    connection scope.
+  wrong:
+    a: "Global Administrator is broader than needed and would not correct the technician's source-specific authorization safely."
+    c: "Repeating approval does not grant the technician permission to the connected library or clarify the agent's access scope."
+    d: "A distribution group is for message delivery and is not a SharePoint site owner or content permission."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Perform basic administrative tasks for agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

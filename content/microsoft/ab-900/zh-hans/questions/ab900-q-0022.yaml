@@ -1,0 +1,20 @@
+id: ab900-q-0022
+exam: ab-900
+lang: zh-hans
+scenario: 一个小团队将定期使用某项需许可的 Copilot 功能，且组织已确认适用的前置计划。
+question: 管理员应怎么做？
+options:
+- id: a
+  text: 创建按需付费策略但不将其连接到任何服务
+- id: b
+  text: 将 Copilot 许可分配给预期用户或组，并核实分配结果
+- id: c
+  text: 将所有用户添加到 SharePoint 站点所有者组
+- id: d
+  text: 依赖使用报告自动授予许可
+explanation:
+  correct: 常规的已授权访问通过向预期用户或组分配符合条件的产品许可来配置。
+  wrong:
+    a: 未连接服务的即用即付策略无法为此组提供所需的许可功能。
+    c: 站点所有者权限与 Copilot 许可无关，还会给用户不必要的 SharePoint 权限。
+    d: 使用情况报告观察活动，不能将使用权分配给用户或组。

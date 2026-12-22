@@ -1,0 +1,16 @@
+id: ab900-q-0014
+exam: ab-900
+lang: it
+scenario: "Un utente chiede a Copilot di riassumere un documento riservato che non riesce ad aprire in SharePoint."
+question: "Quale affermazione descrive meglio il confine atteso dei dati?"
+options:
+  - { id: a, text: "Copilot concede accesso temporaneo perché l'utente ha posto una domanda pertinente" }
+  - { id: b, text: "Le risposte di Copilot usano contenuti organizzativi a cui l'utente è autorizzato ad accedere" }
+  - { id: c, text: "Microsoft Graph rende tutti i file del tenant leggibili a ogni utente con licenza" }
+  - { id: d, text: "Una licenza Copilot mensile sostituisce le autorizzazioni di SharePoint" }
+explanation:
+  correct: "Copilot basa le risposte sui contenuti disponibili per l'utente connesso tramite Microsoft Graph e le autorizzazioni esistenti."
+  wrong:
+    a: "Una domanda pertinente non concede accesso temporaneo a SharePoint. La risposta resta limitata alle autorizzazioni già disponibili per l'utente."
+    c: "Microsoft Graph consente l'accesso ai dati connessi in base all'autorizzazione esistente. Non rende ogni file del tenant leggibile da tutti gli utenti con licenza."
+    d: "Una licenza Copilot abilita le funzionalità di prodotto idonee. Non sostituisce le autorizzazioni del sito o dell'elemento."

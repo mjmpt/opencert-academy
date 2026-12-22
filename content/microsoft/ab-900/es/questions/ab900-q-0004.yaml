@@ -1,0 +1,16 @@
+id: ab900-q-0004
+exam: ab-900
+lang: es
+scenario: "Un hospital permite que los empleados accedan a servicios de colaboración desde la oficina y desde casa. Su equipo de seguridad desea que las decisiones consideren el contexto de la solicitud y limiten lo que puede hacer cada identidad aprobada."
+question: "¿Qué enfoque de seguridad coincide mejor con este objetivo?"
+options:
+  - { id: a, text: "Confiar en las solicitudes desde la red de la oficina y revisarlas una vez al año" }
+  - { id: b, text: "Usar el inicio de sesión único como único control de acceso para cada servicio" }
+  - { id: c, text: "Conceder roles de administrador permanentes para simplificar el soporte" }
+  - { id: d, text: "Aplicar los principios de Zero Trust para verificar de forma explícita y usar privilegios mínimos" }
+explanation:
+  correct: "Zero Trust utiliza verificación contextual y privilegios mínimos, al tiempo que planifica para posibles compromisos."
+  wrong:
+    a: "La ubicación de red por sí sola no establece confianza y una revisión periódica no es una decisión de acceso para cada solicitud."
+    b: "SSO simplifica la autenticación. No reemplaza la autorización ni otros controles de acceso."
+    c: "Los privilegios amplios permanentes contradicen el principio de privilegios mínimos."

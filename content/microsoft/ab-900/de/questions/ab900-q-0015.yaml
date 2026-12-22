@@ -1,0 +1,16 @@
+id: ab900-q-0015
+exam: ab-900
+lang: de
+scenario: "Eine Führungskraft plant, eine Copilot-Ausgabe zur Genehmigung eines hohen Zuschusses zu verwenden. Die Ausgabe zitiert mehrere Quelldateien, lässt aber möglicherweise Kontext aus."
+question: "Was ist der verantwortungsvolle nächste Schritt?"
+options:
+  - { id: a, text: "Den Zuschuss automatisch genehmigen, weil Quellenangaben vorhanden sind" }
+  - { id: b, text: "Alle Datenschutzkontrollen deaktivieren, um die Antwortqualität zu verbessern" }
+  - { id: c, text: "Eine verantwortliche Prüfperson die zitierten Quellen und Entscheidungskriterien vor der Genehmigung überprüfen lassen" }
+  - { id: d, text: "Die Antwort als Ersatz für den Genehmigungsprozess der Organisation behandeln" }
+explanation:
+  correct: "Verantwortungsvolle Nutzung umfasst menschliche Verantwortung und die Prüfung wichtiger Ausgaben anhand maßgeblicher Quellen und Entscheidungsregeln."
+  wrong:
+    a: "Quellenangaben erleichtern das Nachvollziehen, belegen aber weder die Vollständigkeit der Antwort noch die Erfüllung der Entscheidungskriterien."
+    b: "Das Entfernen von Datenschutzkontrollen erhöht das Risiko und prüft weder die Entscheidung noch ihre Verantwortlichkeit."
+    d: "Copilot kann bei der Analyse helfen. Die Organisation braucht weiterhin eine verantwortliche Genehmigung und eine Person, die die Belege prüft."

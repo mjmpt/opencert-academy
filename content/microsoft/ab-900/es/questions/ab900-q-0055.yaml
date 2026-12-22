@@ -1,0 +1,16 @@
+id: ab900-q-0055
+exam: ab-900
+lang: es
+scenario: "Una administradora de SharePoint debe localizar sitios con acceso amplio en el tenant. Todavía no ha identificado qué usuario o grupo causó la exposición."
+question: "¿Qué informe es el mejor punto de partida?"
+options:
+  - { id: a, text: "El informe de actividad de vínculos compartidos, porque enumera todos los permisos actuales en todos los sitios" }
+  - { id: b, text: "El informe de instantánea de permisos de sitios de toda la organización" }
+  - { id: c, text: "El informe de permisos de sitios para usuarios o grupos, sin seleccionar un usuario ni un grupo" }
+  - { id: d, text: "El informe de actividad Compartido con Todos, excepto usuarios externos, porque es un inventario completo de permisos" }
+explanation:
+  correct: "El informe de permisos de sitios de toda la organización es una instantánea de las estructuras actuales de permisos en SharePoint y OneDrive. Ayuda a localizar sitios con acceso amplio antes de saber qué identidad o vínculo requiere seguimiento."
+  wrong:
+    a: "El informe de vínculos compartidos registra vínculos creados recientemente. Es una vista de actividad, no una lista completa de los permisos actuales."
+    c: "El informe de usuario o grupo requiere especificar una identidad e indica a qué sitios puede acceder. No ofrece el inventario inicial de todo el tenant que se necesita aquí."
+    d: "El informe Todos, excepto usuarios externos, registra actividad reciente de uso compartido con usuarios internos. No incluye todas las rutas de permisos ni sustituye la instantánea."

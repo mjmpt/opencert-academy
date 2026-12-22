@@ -1,0 +1,16 @@
+id: ab900-q-0032
+exam: ab-900
+lang: de
+scenario: "Ein Unternehmen möchte, dass Zugriffsentscheidungen Benutzer- und Gerätekontext einbeziehen, nur minimale Rechte vergeben und die Folgen einer Kompromittierung begrenzen."
+question: "Welche Prinzipien sollten das Design leiten?"
+options:
+  - { id: a, text: "Anfragen im Büronetzwerk vertrauen und dauerhafte Rollen vergeben" }
+  - { id: b, text: "SSO als einzige Sicherheitskontrolle nutzen" }
+  - { id: c, text: "Ein jährliches Kennwortwechselintervall verlangen und den Gerätestatus ignorieren" }
+  - { id: d, text: "Explizit verifizieren, geringste Rechte nutzen und von einer Kompromittierung ausgehen" }
+explanation:
+  correct: "Das sind die drei Zero Trust-Prinzipien gemäß der Microsoft-Dokumentation."
+  wrong:
+    a: "Büroanfragen zu vertrauen und dauerhafte Rollen zu vergeben widerspricht expliziter Prüfung und minimalen Berechtigungen. Ein kompromittiertes Konto hätte mehr Wirkung."
+    b: "SSO kann wiederholte Anmeldungen verringern, prüft aber weder den Benutzer- und Gerätekontext noch begrenzt es allein die Berechtigungen."
+    c: "Ein Passwortwechselplan schafft weder gerätebezogenen Zugriff noch minimale Berechtigungen und ignoriert den genannten Gerätezustand."

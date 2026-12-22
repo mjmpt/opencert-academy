@@ -1,0 +1,16 @@
+id: ab900-q-0016
+exam: ab-900
+lang: id
+scenario: "Seorang manajer kepatuhan menanyakan tindakan terencana mana yang dapat meningkatkan keselarasan dengan penilaian perlindungan data yang dipilih dan siapa pemilik setiap tindakan."
+question: "Alat manakah yang paling sesuai?"
+options:
+  - { id: a, text: "Microsoft Purview Data Explorer" }
+  - { id: b, text: "Log sign-in Microsoft Entra" }
+  - { id: c, text: "Riwayat versi SharePoint" }
+  - { id: d, text: "Tindakan perbaikan (improvement actions) Microsoft Purview Compliance Manager" }
+explanation:
+  correct: "Compliance Manager menyediakan tindakan perbaikan yang direkomendasikan dan dapat ditetapkan serta dilacak bersama buktinya."
+  wrong:
+    a: "Data Explorer membantu menemukan konten sensitif. Data Explorer tidak mengelola peningkatan kontrol yang direncanakan beserta pemiliknya."
+    b: "Log sign-in membantu menyelidiki peristiwa identitas. Log tersebut tidak melacak tindakan peningkatan di Compliance Manager."
+    c: "Riwayat versi SharePoint mencatat revisi dokumen. Fitur itu tidak menetapkan atau melacak pekerjaan perbaikan kepatuhan."

@@ -1,0 +1,16 @@
+id: ab900-q-0006
+exam: ab-900
+lang: pt-br
+scenario: "A equipe de segurança recebe alertas relacionados a uma identidade de funcionário, a um endpoint e a uma mensagem de email. A organização configurou os serviços relevantes do Microsoft Defender."
+question: "Qual recurso foi projetado para correlacionar esses sinais para investigação?"
+options:
+  - { id: a, text: "Associação a grupo do Microsoft 365 e calendário compartilhado" }
+  - { id: b, text: "Experiência de incidentes e investigação do Microsoft Defender XDR" }
+  - { id: c, text: "Uma exibição de biblioteca e uma coluna de documento do SharePoint" }
+  - { id: d, text: "Histórico de recomendações do Identity Secure Score" }
+explanation:
+  correct: "O Defender XDR correlaciona sinais de produtos de segurança conectados e compatíveis para ajudar na investigação de alertas e ativos relacionados."
+  wrong:
+    a: "Um grupo do Microsoft 365 dá suporte à colaboração e não é a experiência de investigação de segurança entre produtos."
+    c: "Uma exibição de biblioteca organiza documentos e não correlaciona sinais de segurança."
+    d: "O Identity Secure Score acompanha recomendações de identidade, não evidências de incidentes entre produtos."

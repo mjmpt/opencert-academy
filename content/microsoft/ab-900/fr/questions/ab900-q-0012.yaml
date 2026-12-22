@@ -1,0 +1,16 @@
+id: ab900-q-0012
+exam: ab-900
+lang: fr
+scenario: "Une stratégie DLP génère plusieurs alertes lorsque le personnel partage des rapports avec des auditeurs externes approuvés. Le propriétaire de la stratégie souhaite réduire les alertes erronées sans perdre de visibilité."
+question: "Quelle est la meilleure étape suivante ?"
+options:
+  - { id: a, text: "Désactiver toutes les stratégies DLP sur l'ensemble du locataire" }
+  - { id: b, text: "Traiter chaque alerte comme une fuite confirmée et fermer les tickets" }
+  - { id: c, text: "Remplacer la stratégie DLP par une étiquette de rétention" }
+  - { id: d, text: "Examiner le contenu détecté et les conditions de stratégie avec le propriétaire des données, puis ajuster et tester la stratégie" }
+explanation:
+  correct: "Examiner les correspondances et le contexte métier permet au propriétaire d'ajuster le périmètre et les conditions tout en maintenant la supervision."
+  wrong:
+    a: "Désactiver toutes les stratégies supprime la protection d'emplacements sans rapport et évite d'examiner la cause de cette correspondance. Ajustez la stratégie après avoir examiné les preuves."
+    b: "Une alerte DLP indique qu'une règle configurée a été déclenchée. Elle ne prouve pas à elle seule une violation ni une intention malveillante."
+    c: "La rétention régit la conservation et la suppression. Elle ne remplace pas la détection DLP ni ne corrige une règle déclenchée par un partage approuvé."

@@ -1,0 +1,42 @@
+id: ab900-q-0048
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team has a repeated workflow that answers questions from a controlled set of current internal instructions.
+question: What should be true before choosing a custom agent?
+options:
+- id: a
+  text: The agent can ignore existing permissions
+- id: b
+  text: No one needs to test the agent after creation
+- id: c
+  text: The team must publish every source file to the whole tenant
+- id: d
+  text: The source has an owner, audience, access model, and review process
+answer:
+- d
+explanation:
+  correct: A managed custom agent needs approved knowledge, an owner, intended users, and a way to review changes.
+  wrong:
+    a: "A custom agent must respect the permissions of its knowledge sources. Ignoring them could expose instructions to unauthorized users."
+    b: "Testing with representative users helps uncover permission and answer issues before the workflow is widely used."
+    c: "Publishing every source tenant-wide broadens access unnecessarily. Keep the audience and source permissions aligned to the approved workflow."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand features and capabilities of Copilot and agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

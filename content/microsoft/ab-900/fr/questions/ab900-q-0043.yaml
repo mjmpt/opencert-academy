@@ -1,0 +1,16 @@
+id: ab900-q-0043
+exam: ab-900
+lang: fr
+scenario: "Une action Compliance Manager recommande une amélioration de contrôle et permet à un propriétaire d'enregistrer des preuves et un statut."
+question: "Quelle est la bonne interprétation ?"
+options:
+  - { id: a, text: "Elle prouve que l'organisation respecte chaque réglementation applicable" }
+  - { id: b, text: "Il s'agit d'une alerte d'échec de connexion" }
+  - { id: c, text: "Elle aide à suivre les travaux d'amélioration mais ne certifie pas la conformité juridique" }
+  - { id: d, text: "Elle accorde aux utilisateurs l'accès aux fichiers protégés" }
+explanation:
+  correct: "Compliance Manager organise les recommandations, la propriété et les preuves. L'organisation doit toujours valider ses exigences et l'efficacité réelle des contrôles."
+  wrong:
+    a: "Une action d'amélioration suivie ne certifie pas le respect de toutes les obligations légales ou réglementaires."
+    b: "L'action consigne un travail d'amélioration de contrôle. Ce n'est pas une alerte d'échec de connexion d'identité."
+    d: "Les actions Compliance Manager n'accordent pas aux utilisateurs l'autorisation d'ouvrir des fichiers protégés."

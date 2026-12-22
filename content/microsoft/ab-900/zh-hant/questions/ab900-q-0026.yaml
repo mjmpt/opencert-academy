@@ -1,0 +1,20 @@
+id: ab900-q-0026
+exam: ab-900
+lang: zh-hant
+scenario: 一名技術人員可以開啟代理，但無法從其連線的 SharePoint 文件庫擷取文件。
+question: 哪一項檢查最相關？
+options:
+- id: a
+  text: 授與所有技術人員 Global Administrator 角色
+- id: b
+  text: 分別檢閱技術人員的來源權限與代理已設定的存取範圍
+- id: c
+  text: 在不檢閱權限的情況下重新核准代理要求
+- id: d
+  text: 指派 Microsoft 365 通訊群組作為網站擁有者
+explanation:
+  correct: 代理可用性與來源內容權限是分開的，應同時檢閱使用者存取權與已設定的連線範圍。
+  wrong:
+    a: Global Administrator 的權限範圍過大，也無法安全地解決技術人員對特定來源的授權問題。
+    c: 重複核准不會授與技術人員存取連線文件庫的權限，也不會釐清代理的存取範圍。
+    d: Distribution group 用於郵件傳遞，不是 SharePoint 網站擁有者或內容權限。

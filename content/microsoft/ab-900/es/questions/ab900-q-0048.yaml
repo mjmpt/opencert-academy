@@ -1,0 +1,16 @@
+id: ab900-q-0048
+exam: ab-900
+lang: es
+scenario: "Un equipo tiene un flujo repetitivo que responde preguntas a partir de un conjunto controlado de instrucciones internas vigentes."
+question: "¿Qué debe cumplirse antes de elegir un agente personalizado?"
+options:
+  - { id: a, text: "Que el agente pueda ignorar los permisos existentes" }
+  - { id: b, text: "Que nadie necesite probar el agente tras su creación" }
+  - { id: c, text: "Que el equipo publique todos los archivos fuente en todo el inquilino" }
+  - { id: d, text: "Que la fuente tenga propietario, audiencia, modelo de acceso y proceso de revisión" }
+explanation:
+  correct: "Un agente personalizado administrado requiere conocimiento aprobado, un propietario, usuarios previstos y una forma de revisar cambios."
+  wrong:
+    a: "Un agente personalizado debe respetar los permisos de sus fuentes de conocimiento. Ignorarlos podría exponer instrucciones a usuarios no autorizados."
+    b: "Las pruebas con usuarios representativos ayudan a detectar problemas de permisos y respuestas antes de usar ampliamente el flujo de trabajo."
+    c: "Publicar todas las fuentes para todo el tenant amplía el acceso sin necesidad. Alinee la audiencia y los permisos de origen con el flujo aprobado."

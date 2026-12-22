@@ -1,0 +1,16 @@
+id: ab900-q-0048
+exam: ab-900
+lang: pt-br
+scenario: "Uma equipe tem um fluxo de trabalho repetitivo que responde a perguntas com base em um conjunto controlado de instruções internas atualizadas."
+question: "O que deve ser verdadeiro antes de escolher um agente personalizado?"
+options:
+  - { id: a, text: "O agente pode ignorar as permissões existentes" }
+  - { id: b, text: "Ninguém precisa testar o agente após a criação" }
+  - { id: c, text: "A equipe deve publicar todos os arquivos de origem para todo o tenant" }
+  - { id: d, text: "A fonte tem um proprietário, um público-alvo, um modelo de acesso e um processo de revisão" }
+explanation:
+  correct: "Um agente personalizado gerenciado precisa de conhecimento aprovado, um proprietário, usuários pretendidos e uma forma de revisar alterações."
+  wrong:
+    a: "Um agente personalizado deve respeitar as permissões das fontes de conhecimento. Ignorá-las poderia expor instruções a usuários sem autorização."
+    b: "Testar com usuários representativos ajuda a encontrar problemas de permissão e resposta antes de ampliar o fluxo de trabalho."
+    c: "Publicar todas as fontes para o tenant inteiro amplia o acesso sem necessidade. Alinhe o público e as permissões das fontes ao fluxo aprovado."

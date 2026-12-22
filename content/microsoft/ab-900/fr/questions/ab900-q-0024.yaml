@@ -1,0 +1,16 @@
+id: ab900-q-0024
+exam: ab-900
+lang: fr
+scenario: "Une équipe souhaite réutiliser une invite qui ne contient que des instructions génériques sans détail confidentiel. Les autres membres disposent déjà de l'accès à la bibliothèque source."
+question: "Quel est l'effet du partage de cette invite ?"
+options:
+  - { id: a, text: "Il accorde à chaque membre de l'équipe l'accès à tous les fichiers référencés par l'invite" }
+  - { id: b, text: "Il attribue des licences Copilot à l'équipe" }
+  - { id: c, text: "Il crée une conservation de préservation eDiscovery" }
+  - { id: d, text: "Il partage les instructions réutilisables de l'invite, tandis que chaque membre conserve le besoin d'avoir ses propres autorisations source" }
+explanation:
+  correct: "Le partage d'une invite diffuse les instructions de l'invite. Les autorisations existantes sur les ressources restent distinctes."
+  wrong:
+    a: "Partager un prompt diffuse des instructions réutilisables. Cela n'accorde pas l'autorisation sur des fichiers auxquels le destinataire ne pourrait pas accéder autrement."
+    b: "Le partage de prompts n'attribue pas de licences de produit. L'administrateur continue de gérer les droits d'utilisation."
+    c: "Une conservation eDiscovery préserve du contenu pour un dossier. Le partage de texte de prompt n'en crée pas une."

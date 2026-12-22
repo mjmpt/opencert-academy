@@ -1,0 +1,16 @@
+id: ab900-q-0025
+exam: ab-900
+lang: it
+scenario: "Una richiesta di agente è in attesa di approvazione. Il richiedente vuole che tutti i dipendenti lo usino, ma l'agente richiede accesso a un ampio insieme di dati."
+question: "Che cosa dovrebbe esaminare l'amministratore prima di decidere?"
+options:
+  - { id: a, text: "Scopo, proprietario, ambito utenti, origini di conoscenza e autorizzazioni richieste" }
+  - { id: b, text: "Solo il nome visualizzato dell'agente" }
+  - { id: c, text: "Solo il numero di utenti che hanno aperto Copilot il mese scorso" }
+  - { id: d, text: "La dimensione della casella di posta personale del richiedente" }
+explanation:
+  correct: "L'approvazione di un agente deve valutare scopo aziendale, proprietà, pubblico previsto, fonti e accesso richiesto."
+  wrong:
+    b: "Il nome visualizzato dice poco sullo scopo dell'agente, sull'accesso ai dati, sul pubblico o sulle autorizzazioni richieste."
+    c: "Il numero recente di utilizzi non dimostra che l'ambito delle conoscenze o le autorizzazioni richieste siano appropriate."
+    d: "Le dimensioni della cassetta postale non sono correlate all'adeguatezza dell'ambito dei dati e dell'accesso degli utenti dell'agente."

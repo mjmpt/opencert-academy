@@ -1,0 +1,20 @@
+id: ab900-q-0029
+exam: ab-900
+lang: ko
+scenario: 한 부서에 여러 직원이 공유 대기열처럼 메시지를 검토하고 회신할 수 있는 공용 주소가 필요합니다.
+question: 가장 잘 맞는 개체는 무엇입니까?
+options:
+- id: a
+  text: 대기열 직원을 위한 위임 액세스가 설정된 공유 사서함
+- id: b
+  text: 모든 메시지를 직원에게 전달하는 배포 그룹
+- id: c
+  text: 고유 권한이 있는 SharePoint 폴더
+- id: d
+  text: 사서함이 없는 Teams 표준 채널
+explanation:
+  correct: 공유 사서함은 위임된 직원이 함께 처리하는 공유 사서함 워크플로를 지원합니다.
+  wrong:
+    b: Distribution group은 구성원에게 메시지를 보내지만 위임된 직원이 한 대기열에서 메일을 보고 답장하는 공유 사서함은 아닙니다.
+    c: SharePoint 폴더는 파일과 권한을 저장합니다. 공유 이메일 받은 편지함은 아닙니다.
+    d: Teams channel은 협업 공간이지만 메일 처리용 공유 사서함 개체는 아닙니다.

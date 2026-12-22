@@ -1,0 +1,16 @@
+id: ab900-q-0002
+exam: ab-900
+lang: zh-hant
+scenario: "一名新進分析師已獲指派 Microsoft 365 授權，但無法開啟季度規劃網站。他的同事都能正常開啟。"
+question: "管理員應該先檢查什麼？"
+options:
+  - { id: a, text: "Teams admin center 中是否列有組織網域" }
+  - { id: b, text: "分析師是否為該網站或擁有網站存取權之群組的成員" }
+  - { id: c, text: "分析師的信箱是否由通訊群組擁有" }
+  - { id: d, text: "分析師是否套用了允許私人頻道的 Teams 原則" }
+explanation:
+  correct: "授權會啟用符合資格的功能，但網站成員資格或權限仍決定對此資源的存取權。"
+  wrong:
+    a: "調查單一網站的存取問題時，網域與組織設定並非首要檢查位置。"
+    c: "信箱擁有權不會授與 SharePoint 網站權限。"
+    d: "Teams 頻道原則不會授與規劃網站的存取權。"

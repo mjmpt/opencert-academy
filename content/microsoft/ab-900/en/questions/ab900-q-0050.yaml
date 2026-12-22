@@ -1,0 +1,42 @@
+id: ab900-q-0050
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A billing policy exists for a Copilot pay-as-you-go service, but users cannot access the metered experience.
+question: Which setup check is most important?
+options:
+- id: a
+  text: Assign everyone a SharePoint site collection administrator role
+- id: b
+  text: Confirm the billing policy is connected to the intended service and includes the users
+- id: c
+  text: Review the Copilot usage report as a license assignment action
+- id: d
+  text: Change users Entra password method
+answer:
+- b
+explanation:
+  correct: Pay-as-you-go setup requires a policy linked to the supported service and the intended user scope.
+  wrong:
+    a: "Site collection administrator rights do not connect a pay-as-you-go policy to the service and users."
+    c: "A usage report observes activity. It does not activate the billing policy or give the users access to the metered service."
+    d: "Changing password methods affects authentication. It does not correct a disconnected billing policy."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Perform basic administrative tasks for Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

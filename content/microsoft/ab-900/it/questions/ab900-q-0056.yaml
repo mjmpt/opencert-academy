@@ -1,0 +1,16 @@
+id: ab900-q-0056
+exam: ab-900
+lang: it
+scenario: "Un revisore chiede a quali siti SharePoint e OneDrive può accedere una dipendente specifica, anche indirettamente tramite l'appartenenza a un gruppo. L'amministrazione deve anche conoscere l'estensione dell'accesso."
+question: "Quale report di governance dell'accesso ai dati risponde meglio alla richiesta?"
+options:
+  - { id: a, text: "Eseguire il report delle autorizzazioni dei siti per utenti o gruppi per l'utente specificato" }
+  - { id: b, text: "Eseguire il report delle autorizzazioni dei siti nell'intera organizzazione e dedurre l'accesso dal numero totale di utenti" }
+  - { id: c, text: "Eseguire il report sull'attività dei collegamenti di condivisione e considerare ogni collegamento recente come un'autorizzazione del sito" }
+  - { id: d, text: "Eseguire il report di attività Condiviso con Tutti, tranne gli utenti esterni, per l'utente specificato" }
+explanation:
+  correct: "Il report delle autorizzazioni per utente o gruppo può elencare i siti accessibili a un'identità specifica e mostrare l'estensione dell'accesso. Un report per utente include conteggi di accesso diretto e indiretto agli elementi."
+  wrong:
+    b: "Il report dell'intera organizzazione aiuta a trovare siti con accesso ampio, ma il conteggio totale degli utenti non ricostruisce l'accesso di una singola dipendente."
+    c: "Il report dei collegamenti mostra l'attività recente. Un evento di collegamento non descrive tutte le autorizzazioni dirette o tramite gruppi dell'utente."
+    d: "Il report Tutti, tranne gli utenti esterni, identifica i siti condivisi ampiamente con utenti interni. Non descrive l'accesso completo di una singola utente."

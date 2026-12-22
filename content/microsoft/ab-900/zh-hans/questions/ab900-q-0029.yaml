@@ -1,0 +1,20 @@
+id: ab900-q-0029
+exam: ab-900
+lang: zh-hans
+scenario: 某个部门需要一个公共地址，以便多名员工可以作为共享队列共同查看并回复邮件。
+question: 哪个对象最合适？
+options:
+- id: a
+  text: 为队列员工配置委派访问权限的共享邮箱
+- id: b
+  text: 将每封邮件转发给员工的通讯组
+- id: c
+  text: 具有唯一权限的 SharePoint 文件夹
+- id: d
+  text: 没有邮箱的 Teams 标准频道
+explanation:
+  correct: 共享邮箱支持委派员工共同处理邮件的共享邮箱工作流。
+  wrong:
+    b: Distribution group 会向其成员发送消息，不会提供共享邮箱，让受委派人员从同一个队列查看和回复邮件。
+    c: SharePoint 文件夹用于存储文件和权限，不是共享电子邮件收件箱。
+    d: Teams channel 支持协作，但不是处理邮件所需的共享邮箱对象。

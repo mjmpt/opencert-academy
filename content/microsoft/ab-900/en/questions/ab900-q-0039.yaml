@@ -1,0 +1,42 @@
+id: ab900-q-0039
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A policy owner wants to reduce accidental sharing of sensitive files in selected Microsoft 365 locations.
+question: Which control is designed for this purpose?
+options:
+- id: a
+  text: An Entra app registration with no data policy
+- id: b
+  text: A SharePoint version history setting
+- id: c
+  text: A scoped Microsoft Purview DLP policy
+- id: d
+  text: A Microsoft 365 distribution group
+answer:
+- c
+explanation:
+  correct: DLP policies can identify, monitor, and help protect sensitive information in configured locations.
+  wrong:
+    a: "An app registration defines an application identity. It does not inspect or limit sensitive file sharing through a DLP policy."
+    b: "Version history can restore earlier file versions, but it does not detect or prevent a sensitive sharing action."
+    d: "A distribution group routes messages. It does not enforce data loss prevention rules."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand Microsoft Purview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

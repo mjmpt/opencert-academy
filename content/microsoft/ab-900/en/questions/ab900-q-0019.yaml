@@ -1,0 +1,42 @@
+id: ab900-q-0019
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A department needs a cited report that compares several approved documents and relevant web sources.
+question: Which capability is the best fit?
+options:
+- id: a
+  text: Analyst for numeric trend analysis in supplied data
+- id: b
+  text: A distribution group for document access
+- id: c
+  text: Researcher for multi-step source-based research
+- id: d
+  text: A retention policy for report drafting
+answer:
+- c
+explanation:
+  correct: Researcher is designed for complex research that gathers information and produces structured reports with citations.
+  wrong:
+    a: "Analyst is suited to analysis of supplied data. The request instead calls for multi-step research across documents and web sources."
+    b: "A distribution group is a messaging object. It does not research or compare source material."
+    d: "A retention policy governs how information is kept or disposed of. It does not draft a source-based report."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand features and capabilities of Copilot and agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

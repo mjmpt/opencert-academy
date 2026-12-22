@@ -1,0 +1,44 @@
+id: ab900-q-0027
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator needs tenant-wide governance actions and another specialist needs consumption metrics for Copilot
+  Studio agents.
+question: Which portal pairing best fits?
+options:
+- id: a
+  text: SharePoint admin center for both governance and message capacity
+- id: b
+  text: Exchange admin center for approvals and Microsoft Entra sign-in logs for agent consumption
+- id: c
+  text: Microsoft 365 admin center for agent governance and Power Platform admin center for consumption analytics
+- id: d
+  text: Microsoft Purview Data Explorer for both approval and agent capacity
+answer:
+- c
+explanation:
+  correct: The Microsoft 365 admin center provides agent governance views, while the Power Platform admin center includes
+    consumption and capacity analytics for relevant agents.
+  wrong:
+    a: "The SharePoint admin center handles SharePoint administration, not the full tenant agent governance and Copilot Studio consumption pairing in the scenario."
+    b: "Exchange handles mail administration, and Entra sign-in logs do not provide agent consumption and capacity analytics."
+    d: "Data Explorer locates sensitive content. It does not approve agents or report their capacity use."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Perform basic administrative tasks for agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

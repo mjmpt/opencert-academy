@@ -1,0 +1,16 @@
+id: ab900-q-0037
+exam: ab-900
+lang: id
+scenario: "Seorang pemilik catatan perlu menandai dokumen sebagai rahasia dan menyimpannya selama tujuh tahun sesuai jadwal yang disetujui."
+question: "Kontrol manakah yang memenuhi kedua kebutuhan tersebut?"
+options:
+  - { id: a, text: "Sensitivity label untuk penanganan dan kebijakan atau label retensi untuk pelestarian" }
+  - { id: b, text: "Peringatan DLP untuk penanganan dan kebijakan sign-in untuk pelestarian" }
+  - { id: c, text: "Log audit untuk penanganan dan sensitivity label untuk penghapusan" }
+  - { id: d, text: "Kebijakan Communication Compliance untuk penanganan dan grup untuk pelestarian" }
+explanation:
+  correct: "Pelabelan sensitivitas menyampaikan cara penanganan. Kontrol retensi mengatur berapa lama catatan disimpan dan didisposisikan."
+  wrong:
+    b: "DLP membantu mendeteksi atau mengendalikan penanganan data berisiko, tetapi peringatan bukan tanda rahasia yang diminta. Kebijakan sign-in tidak mempertahankan dokumen."
+    c: "Audit log mencatat aktivitas, bukan mengklasifikasikan dokumen. Sensitivity label saja tidak menetapkan masa retensi tujuh tahun."
+    d: "Communication Compliance meninjau perilaku komunikasi, sedangkan grup bukan kontrol retensi."

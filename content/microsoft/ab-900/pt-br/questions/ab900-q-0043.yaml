@@ -1,0 +1,16 @@
+id: ab900-q-0043
+exam: ab-900
+lang: pt-br
+scenario: "Uma ação do Compliance Manager recomenda uma melhoria de controle e permite que um proprietário registre evidências e status."
+question: "Qual é a interpretação correta?"
+options:
+  - { id: a, text: "Ela prova que a organização atende a todas as regulamentações aplicáveis" }
+  - { id: b, text: "Ela é um alerta de falha de entrada" }
+  - { id: c, text: "Ela ajuda a acompanhar o trabalho de melhoria, mas não certifica conformidade legal" }
+  - { id: d, text: "Ela concede aos usuários acesso a arquivos protegidos" }
+explanation:
+  correct: "O Compliance Manager organiza recomendações, responsáveis e evidências. A organização ainda valida os requisitos e a eficácia dos controles."
+  wrong:
+    a: "Uma ação de melhoria acompanhada não certifica o cumprimento de todas as obrigações legais ou regulatórias."
+    b: "A ação registra um trabalho de melhoria de controle. Não é um alerta de falha de entrada de identidade."
+    d: "Ações do Compliance Manager não concedem permissão a usuários para arquivos protegidos."

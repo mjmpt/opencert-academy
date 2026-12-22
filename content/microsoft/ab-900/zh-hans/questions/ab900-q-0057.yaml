@@ -1,0 +1,20 @@
+id: ab900-q-0057
+exam: ab-900
+lang: zh-hans
+scenario: SharePoint 管理员为项目站点启用了 restricted access control。某承包商仍拥有一个资料库的直接权限和一条旧共享链接，但不属于任何已配置的控制组。
+question: 承包商下次尝试打开资料库时，管理员应预期什么结果？
+options:
+- id: a
+  text: 直接权限优先于策略，因此承包商仍能打开资料库
+- id: b
+  text: 共享链接可以授予访问权限，因为 restricted access control 只影响搜索
+- id: c
+  text: 策略会阻止承包商，因为其不属于任何已配置的控制组
+- id: d
+  text: 策略会自动删除承包商的直接权限并删除共享链接
+explanation:
+  correct: Restricted access control 会阻止已配置组之外的用户，即使他们以前有权限或持有共享链接也一样。此场景中承包商已经有资料库权限，因此缺少控制组成员身份。
+  wrong:
+    a: 直接权限不能绕过站点边界。属于所有已配置组之外的用户会被策略阻止。
+    b: 用户打开站点或文件时策略就会应用，组织范围的搜索和 Copilot 也遵守该策略。
+    d: Restricted access control 用于限制访问，不会替管理员移除底层权限或删除现有链接。

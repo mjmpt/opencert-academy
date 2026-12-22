@@ -1,0 +1,42 @@
+id: ab900-q-0029
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A department needs one address where several staff can review and respond to messages as a shared queue.
+question: Which object best fits?
+options:
+- id: a
+  text: A shared mailbox with delegated access for the queue staff
+- id: b
+  text: A distribution group that forwards every message to staff
+- id: c
+  text: A SharePoint folder with unique permissions
+- id: d
+  text: A Teams standard channel without a mailbox
+answer:
+- a
+explanation:
+  correct: A shared mailbox supports a shared mailbox workflow for delegated staff.
+  wrong:
+    b: "A distribution group sends a message to its members; it does not provide a shared mailbox where delegated staff can review and respond from one queue."
+    c: "A SharePoint folder stores files and permissions. It is not a shared email inbox."
+    d: "A Teams channel supports collaboration but is not the shared mailbox object requested for handling mail."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Identify the core objects of Microsoft 365 services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

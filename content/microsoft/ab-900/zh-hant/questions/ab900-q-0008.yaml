@@ -1,0 +1,16 @@
+id: ab900-q-0008
+exam: ab-900
+lang: zh-hant
+scenario: "某組織希望合格的管理員只有在規劃好的維護工作需要時，才啟用特殊權限角色。"
+question: "哪一項 Microsoft Entra 功能最符合這種存取模式？"
+options:
+  - { id: a, text: "將所有管理員設為成員的通訊群組" }
+  - { id: b, text: "指派給每位員工的 Microsoft 365 授權" }
+  - { id: c, text: "維護應用程式的單一登入" }
+  - { id: d, text: "具備合格角色啟用機制的 Privileged Identity Management" }
+explanation:
+  correct: "PIM 可以為合格使用者提供受控的即時特殊權限角色啟用機制。"
+  wrong:
+    a: "通訊群組用於傳遞電子郵件，不會啟用特殊權限角色。"
+    b: "產品授權不提供具時間限制的特殊權限角色啟用功能。"
+    c: "SSO 可簡化驗證，但不會管理特殊權限角色的合格資格或啟用。"

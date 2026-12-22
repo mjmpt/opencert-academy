@@ -1,0 +1,16 @@
+id: ab900-q-0008
+exam: ab-900
+lang: id
+scenario: "Sebuah organisasi ingin administrator yang memenuhi syarat mengaktifkan peran istimewa hanya ketika tugas pemeliharaan terencana membutuhkannya."
+question: "Kapabilitas Microsoft Entra manakah yang paling sesuai dengan pola akses ini?"
+options:
+  - { id: a, text: "Distribution group dengan semua administrator sebagai anggota" }
+  - { id: b, text: "Lisensi Microsoft 365 yang ditetapkan kepada setiap karyawan" }
+  - { id: c, text: "Single sign-on untuk aplikasi pemeliharaan" }
+  - { id: d, text: "Privileged Identity Management dengan aktivasi peran yang memenuhi syarat (eligible)" }
+explanation:
+  correct: "PIM dapat menyediakan aktivasi peran istimewa tepat waktu (just-in-time) yang terkontrol bagi pengguna yang memenuhi syarat."
+  wrong:
+    a: "Distribution group mengirimkan email dan tidak mengaktifkan peran istimewa."
+    b: "Lisensi produk tidak menyediakan aktivasi peran istimewa berbatas waktu."
+    c: "SSO dapat menyederhanakan autentikasi tetapi tidak mengelola kelayakan atau aktivasi peran istimewa."

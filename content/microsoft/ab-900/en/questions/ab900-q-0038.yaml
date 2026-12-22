@@ -1,0 +1,42 @@
+id: ab900-q-0038
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reviewer needs to locate files that match a sensitive information type in a particular SharePoint location.
+question: Which tool is the closest fit?
+options:
+- id: a
+  text: Microsoft Entra sign-in logs for the user
+- id: b
+  text: Purview Data Explorer with the relevant classification filter
+- id: c
+  text: Teams policy settings
+- id: d
+  text: Compliance Manager score only
+answer:
+- b
+explanation:
+  correct: Data Explorer can show items with classification matches and their locations for an authorized reviewer.
+  wrong:
+    a: "Sign-in logs record access attempts, not which files match a sensitive information type."
+    c: "Teams policy settings govern Teams behavior. They do not filter SharePoint files by sensitive information type."
+    d: "Compliance Manager tracks improvement actions and evidence. It does not locate matching files in a SharePoint location."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand Microsoft Purview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

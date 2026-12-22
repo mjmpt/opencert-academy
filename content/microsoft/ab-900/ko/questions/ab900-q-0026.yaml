@@ -1,0 +1,20 @@
+id: ab900-q-0026
+exam: ab-900
+lang: ko
+scenario: 기술자가 에이전트를 열 수는 있지만 연결된 SharePoint 라이브러리에서 문서를 검색할 수 없습니다.
+question: 가장 관련성이 높은 점검 사항은 무엇입니까?
+options:
+- id: a
+  text: 모든 기술자에게 Global Administrator 부여
+- id: b
+  text: 기술자의 원본 권한과 에이전트의 구성된 액세스 범위를 별도로 검토
+- id: c
+  text: 권한을 검토하지 않고 에이전트 요청을 다시 승인
+- id: d
+  text: Microsoft 365 배포 그룹을 사이트 소유자로 지정
+explanation:
+  correct: 에이전트 가용성과 원본 콘텐츠 권한은 별개입니다. 사용자의 액세스 권한과 구성된 연결 범위를 모두 검토해야 합니다.
+  wrong:
+    a: Global Administrator는 필요한 범위보다 넓으며 기술자의 원본별 권한 문제를 안전하게 해결하지 않습니다.
+    c: 승인을 다시 요청해도 기술자에게 연결된 라이브러리 접근 권한이 생기지 않으며 에이전트 접근 범위도 명확해지지 않습니다.
+    d: Distribution group은 메시지 전달용이지 SharePoint 사이트 소유자나 콘텐츠 권한이 아닙니다.

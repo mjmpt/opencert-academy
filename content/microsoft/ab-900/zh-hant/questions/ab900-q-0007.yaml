@@ -1,0 +1,16 @@
+id: ab900-q-0007
+exam: ab-900
+lang: zh-hant
+scenario: "一名員工回報在收到多重要素驗證提示後，Microsoft 365 登入遭到封鎖。管理員需要在變更存取權之前確認原則評估結果。"
+question: "管理員應在何處檢查該次登入事件及其 Conditional Access 詳細資料？"
+options:
+  - { id: a, text: "SharePoint 文件庫版本紀錄" }
+  - { id: b, text: "Exchange 通訊群組成員資格" }
+  - { id: c, text: "Microsoft Entra 登入記錄" }
+  - { id: d, text: "僅查看 Microsoft 365 服務健康狀態紀錄" }
+explanation:
+  correct: "Microsoft Entra 登入記錄事件包含該次嘗試的驗證與 Conditional Access 詳細資料。"
+  wrong:
+    a: "版本紀錄記載文件變更，而非身分登入決策。"
+    b: "通訊群組成員資格控制郵件傳遞，不會顯示登入原則結果。"
+    d: "服務健康狀態可顯示服務事件，但無法取代檢閱該使用者的事件詳細資料。"

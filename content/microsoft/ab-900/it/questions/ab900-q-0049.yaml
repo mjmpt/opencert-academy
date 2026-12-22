@@ -1,0 +1,16 @@
+id: ab900-q-0049
+exam: ab-900
+lang: it
+scenario: "Un utente ha una licenza Copilot ma la funzionalità non è disponibile in una specifica app."
+question: "Che cosa dovrebbe controllare l'amministratore?"
+options:
+  - { id: a, text: "Idoneità della licenza, piani di servizio assegnati, stato dell'app e impostazioni delle funzionalità del tenant" }
+  - { id: b, text: "Se l'utente possiede un gruppo di distribuzione" }
+  - { id: c, text: "Se la conservazione Purview elimina l'app" }
+  - { id: d, text: "Se il dipendente ha un ruolo di proprietario del sito SharePoint" }
+explanation:
+  correct: "La disponibilità della funzionalità dipende da licenza, configurazione, app e stato del rilascio. Questi aspetti vanno controllati prima di modificare l'accesso."
+  wrong:
+    b: "La proprietà di un gruppo di distribuzione non stabilisce il diritto al servizio Copilot dell'utente né la disponibilità dell'app."
+    c: "La conservazione regola il ciclo di vita dei contenuti. Non abilita né rimuove una funzionalità Copilot in un'app."
+    d: "I diritti di proprietario del sito SharePoint non sono correlati a licenza, piano di servizio, stato dell'app o impostazione del tenant."

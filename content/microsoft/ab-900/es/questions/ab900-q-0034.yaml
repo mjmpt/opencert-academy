@@ -1,0 +1,16 @@
+id: ab900-q-0034
+exam: ab-900
+lang: es
+scenario: "Un usuario informa que su inicio de sesión en Microsoft 365 fue bloqueado tras un requisito de MFA. El administrador necesita el resultado de la política para ese intento."
+question: "¿Qué registro debe revisarse primero?"
+options:
+  - { id: a, text: "Configuración de vista de biblioteca de SharePoint" }
+  - { id: b, text: "Evento del registro de inicio de sesión de Microsoft Entra" }
+  - { id: c, text: "Seguimiento de mensajes de grupo de distribución de Exchange" }
+  - { id: d, text: "Lista de recomendaciones de Identity Secure Score" }
+explanation:
+  correct: "El evento de inicio de sesión proporciona detalles de autenticación y Conditional Access para ese intento."
+  wrong:
+    a: "La configuración de vista de la biblioteca afecta a cómo se muestra el contenido, no al resultado de la directiva de inicio de sesión bloqueado."
+    c: "El seguimiento de mensajes registra la entrega de correo de Exchange. No muestra el resultado del inicio de sesión de Entra ni de Acceso Condicional."
+    d: "Identity Secure Score mide la postura de seguridad. El registro de inicio de sesión incluye el evento y el resultado de la directiva."

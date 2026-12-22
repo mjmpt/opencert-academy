@@ -1,0 +1,16 @@
+id: ab900-q-0038
+exam: ab-900
+lang: ar
+scenario: "يحتاج مراجع إلى تحديد الملفات التي تطابق نوع معلومات حساسة في موقع SharePoint محدد."
+question: "أي أداة تعد الأقرب ملاءمة؟"
+options:
+  - { id: a, text: "سجلات تسجيل دخول Microsoft Entra الخاصة بالمستخدم" }
+  - { id: b, text: "Purview Data Explorer مع عامل تصفية التصنيف ذي الصلة" }
+  - { id: c, text: "إعدادات سياسات Teams" }
+  - { id: d, text: "درجة Compliance Manager فقط" }
+explanation:
+  correct: "يمكن لـ Data Explorer عرض العناصر ذات مطابقات التصنيف ومواقعها لمراجع مصرح له."
+  wrong:
+    a: "تسجل سجلات تسجيل الدخول محاولات الوصول، لا الملفات المطابقة لنوع المعلومات الحساسة."
+    c: "تضبط سياسات Teams سلوك Teams، ولا تصفي ملفات SharePoint بحسب نوع المعلومات الحساسة."
+    d: "يتتبع Compliance Manager إجراءات التحسين وأدلتها، ولا يعثر على الملفات المطابقة في موقع SharePoint."

@@ -1,0 +1,16 @@
+id: ab900-q-0046
+exam: ab-900
+lang: pt-br
+scenario: "Um usuário precisa de um rascunho rápido de acompanhamento de uma reunião de rotina com base em anotações às quais tem acesso."
+question: "Qual recurso é o mais diretamente adequado?"
+options:
+  - { id: a, text: "Researcher para um relatório longo com várias fontes" }
+  - { id: b, text: "Copilot integrado em uma experiência compatível do Microsoft 365" }
+  - { id: c, text: "Analyst para análise de tendências de uma planilha" }
+  - { id: d, text: "Um agente personalizado com novas permissões em todo o tenant" }
+explanation:
+  correct: "O Copilot integrado oferece suporte a tarefas de rotina de redação e resumo."
+  wrong:
+    a: "Researcher atende à pesquisa mais extensa baseada em fontes. Copilot integrado é mais direto para redigir algo rotineiro com anotações acessíveis ao usuário."
+    c: "Analyst atende à análise de dados estruturados, não a um breve rascunho de acompanhamento de reunião."
+    d: "Um agente personalizado acrescentaria trabalho de criação e governança. Permissões para todo o tenant são desnecessárias para anotações já acessíveis."

@@ -1,0 +1,22 @@
+id: ab900-q-0057
+exam: ab-900
+lang: ko
+scenario: SharePoint 관리자가 프로젝트 사이트에 restricted access control을 사용하도록 설정했습니다. 계약자는 라이브러리에 대한 직접 권한과 오래된 공유 링크가 있지만
+  구성된 제어 그룹에는 하나도 속하지 않습니다.
+question: 계약자가 다음에 라이브러리를 열려고 할 때 관리자는 어떤 결과를 예상해야 하나요?
+options:
+- id: a
+  text: 직접 권한이 정책보다 우선하므로 라이브러리를 열 수 있다
+- id: b
+  text: restricted access control은 검색에만 적용되므로 공유 링크로 접근할 수 있다
+- id: c
+  text: 구성된 제어 그룹에 속하지 않아 정책이 접근을 차단한다
+- id: d
+  text: 정책이 계약자의 직접 권한을 자동 제거하고 공유 링크를 삭제한다
+explanation:
+  correct: Restricted access control은 이전 권한이나 공유 링크가 있어도 구성된 그룹 밖의 사용자를 차단합니다. 이 사례에서는 계약자에게 라이브러리 권한이 이미 있으므로 제어
+    그룹 구성원 자격이 없는 것이 차단 이유입니다.
+  wrong:
+    a: 직접 권한은 사이트 경계의 예외가 아닙니다. 구성된 그룹 밖의 사용자는 정책에 따라 차단됩니다.
+    b: 사용자가 사이트나 파일을 열 때 정책이 적용되며 조직 전체 검색과 Copilot도 이 정책을 따릅니다.
+    d: Restricted access control은 접근을 제한합니다. 기존 권한을 제거하거나 기존 링크를 대신 삭제하지는 않습니다.

@@ -1,0 +1,16 @@
+id: ab900-q-0020
+exam: ab-900
+lang: it
+scenario: "Un analista finanziario vuole confrontare i dati trimestrali nei fogli di calcolo forniti e individuare eventuali valori anomali."
+question: "Quale funzionalità è più adatta all'attività?"
+options:
+  - { id: a, text: "Researcher, perché l'attività richiede una ricerca per caso legale" }
+  - { id: b, text: "Un agente personalizzato con accesso a tutti i file dell'intera organizzazione" }
+  - { id: c, text: "Report di utilizzo di Copilot, perché calcola le tendenze delle cartelle di lavoro" }
+  - { id: d, text: "Analyst, seguito dalla convalida rispetto ai fogli di calcolo di origine" }
+explanation:
+  correct: "Analyst è adatto all'interpretazione dei dati, incluse statistiche, tendenze e anomalie nei dati forniti."
+  wrong:
+    a: "Researcher è pensato per ricerche basate su fonti, non principalmente per calcoli e analisi di valori anomali nei fogli di calcolo forniti."
+    b: "Un agente personalizzato con accesso all'intera organizzazione aggiungerebbe autorizzazioni non necessarie e non serve per questa attività circoscritta."
+    c: "Un report di utilizzo misura l'attività di Copilot. Non calcola le tendenze nella cartella di lavoro dell'analista."

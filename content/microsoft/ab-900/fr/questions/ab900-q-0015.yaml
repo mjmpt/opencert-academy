@@ -1,0 +1,16 @@
+id: ab900-q-0015
+exam: ab-900
+lang: fr
+scenario: "Un responsable envisage d'utiliser une sortie de Copilot pour approuver une subvention importante. La réponse cite plusieurs fichiers source mais peut omettre du contexte."
+question: "Quelle est l'étape suivante responsable ?"
+options:
+  - { id: a, text: "Approuver automatiquement la subvention puisque des citations sont présentes" }
+  - { id: b, text: "Désactiver tous les contrôles de protection des données pour améliorer la qualité des réponses" }
+  - { id: c, text: "Demander à un réviseur responsable de vérifier les sources citées et les critères de décision avant l'approbation" }
+  - { id: d, text: "Traiter la réponse comme un substitut au processus d'approbation de l'organisation" }
+explanation:
+  correct: "L'usage responsable implique une responsabilité humaine et la validation des résultats importants par rapport aux sources officielles et aux règles de décision."
+  wrong:
+    a: "Les citations aident à retracer les sources, mais ne prouvent pas que la réponse est complète ni que l'octroi respecte les critères de décision."
+    b: "Supprimer les contrôles de protection des données augmente l'exposition et ne valide pas la décision ni la responsabilité associée."
+    d: "Copilot peut aider à l'analyse, mais l'organisation a toujours besoin d'un processus d'approbation responsable et d'une personne qui valide les preuves."

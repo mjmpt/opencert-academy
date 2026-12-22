@@ -1,0 +1,16 @@
+id: ab900-q-0029
+exam: ab-900
+lang: es
+scenario: "Un departamento necesita una sola dirección donde varios miembros del personal puedan revisar y responder mensajes como una cola compartida."
+question: "¿Qué objeto se ajusta mejor?"
+options:
+  - { id: a, text: "Un buzón compartido con acceso delegado para el personal de la cola" }
+  - { id: b, text: "Un grupo de distribución que reenvíe cada mensaje al personal" }
+  - { id: c, text: "Una carpeta de SharePoint con permisos únicos" }
+  - { id: d, text: "Un canal estándar de Teams sin buzón" }
+explanation:
+  correct: "Un buzón compartido respalda un flujo de trabajo de buzón común para el personal delegado."
+  wrong:
+    b: "Un grupo de distribución envía mensajes a sus miembros; no ofrece un buzón compartido en el que el personal delegado pueda revisar y responder desde una cola común."
+    c: "Una carpeta de SharePoint almacena archivos y permisos. No es una bandeja de entrada compartida."
+    d: "Un canal de Teams facilita la colaboración, pero no es el objeto de buzón compartido solicitado para gestionar correo."

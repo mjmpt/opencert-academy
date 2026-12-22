@@ -1,0 +1,16 @@
+id: ab900-q-0051
+exam: ab-900
+lang: it
+scenario: "Un responsabile chiede perché gli utenti attivi di Copilot siano inferiori al numero di utenti abilitati."
+question: "Che cosa dovrebbe spiegare l'amministratore?"
+options:
+  - { id: a, text: "Gli utenti attivi sono gli utenti con ruoli di amministratore del tenant" }
+  - { id: b, text: "La differenza dimostra che l'assegnazione delle licenze non è riuscita" }
+  - { id: c, text: "Gli utenti abilitati dispongono del diritto assegnato, mentre gli utenti attivi mostrano l'utilizzo osservato nel periodo selezionato" }
+  - { id: d, text: "Il report di utilizzo misura solo gli avvisi DLP" }
+explanation:
+  correct: "Utenti abilitati e utenti attivi descrivono stati diversi: diritto assegnato e attività registrata."
+  wrong:
+    a: "L'uso attivo non è definito da un ruolo amministrativo. Il report conta l'attività osservata nel periodo selezionato."
+    b: "Un conteggio inferiore di utenti attivi può semplicemente indicare che alcuni utenti abilitati non hanno usato Copilot nel periodo. Da solo non dimostra un errore di licenza."
+    d: "I report di utilizzo Copilot monitorano l'attività Copilot, non gli avvisi DLP."

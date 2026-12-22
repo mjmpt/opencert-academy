@@ -1,0 +1,16 @@
+id: ab900-q-0015
+exam: ab-900
+lang: pt-br
+scenario: "Um gerente planeja usar o resultado do Copilot para aprovar uma grande concessão. O resultado cita vários arquivos de origem, mas pode omitir contexto."
+question: "Qual é a próxima etapa responsável?"
+options:
+  - { id: a, text: "Aprovar a concessão automaticamente porque há citações presentes" }
+  - { id: b, text: "Desabilitar todos os controles de proteção de dados para melhorar a qualidade da resposta" }
+  - { id: c, text: "Designar um revisor responsável para verificar as fontes citadas e os critérios de decisão antes da aprovação" }
+  - { id: d, text: "Tratar a resposta como substituta do processo de aprovação da organização" }
+explanation:
+  correct: "O uso responsável inclui responsabilidade humana e validação de resultados importantes em relação às fontes oficiais e às regras de decisão."
+  wrong:
+    a: "Citações ajudam a rastrear fontes, mas não provam que a resposta está completa ou que a concessão atende aos critérios de decisão."
+    b: "Remover controles de proteção de dados aumenta a exposição e não valida a decisão nem sua responsabilização."
+    d: "Copilot pode ajudar na análise, mas a organização ainda precisa de aprovação responsável e de uma pessoa que valide as evidências."

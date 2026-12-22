@@ -1,0 +1,16 @@
+id: ab900-q-0046
+exam: ab-900
+lang: es
+scenario: "Un usuario necesita un borrador rápido de seguimiento de una reunión rutinaria basado en notas a las que tiene acceso."
+question: "¿Qué capacidad se ajusta de forma más directa?"
+options:
+  - { id: a, text: "Researcher para un informe extenso de múltiples fuentes" }
+  - { id: b, text: "Copilot integrado en una experiencia compatible de Microsoft 365" }
+  - { id: c, text: "Analyst para análisis de tendencias de una hoja de cálculo" }
+  - { id: d, text: "Un agente personalizado con nuevos permisos en todo el inquilino" }
+explanation:
+  correct: "Copilot integrado respalda tareas rutinarias de redacción y resumen."
+  wrong:
+    a: "Researcher sirve para investigaciones más extensas basadas en fuentes. Copilot integrado es más directo para redactar algo rutinario a partir de notas accesibles al usuario."
+    c: "Analyst está pensado para análisis de datos estructurados, no para un breve borrador de seguimiento de una reunión."
+    d: "Un agente personalizado añadiría trabajo de diseño y gobernanza, y no hacen falta permisos para todo el tenant en notas que el usuario ya puede consultar."

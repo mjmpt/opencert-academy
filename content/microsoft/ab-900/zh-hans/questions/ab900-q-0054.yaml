@@ -1,0 +1,20 @@
+id: ab900-q-0054
+exam: ab-900
+lang: zh-hans
+scenario: 一个基于消耗量的 Copilot Studio 代理消息使用量持续上升。财务团队需要了解会话和容量信息。
+question: 哪个报告区域最合适？
+options:
+- id: a
+  text: 仅查看 SharePoint 站点使用报告
+- id: b
+  text: Power Platform admin center 中对应受支持代理的分析
+- id: c
+  text: Microsoft Entra Identity Secure Score
+- id: d
+  text: 仅查看 Exchange 邮箱审计日志
+explanation:
+  correct: Power Platform 分析包含受支持代理的消耗量与容量报告。
+  wrong:
+    a: SharePoint 网站使用情况报告描述网站活动，不提供按量计费 Copilot Studio 代理的会话或容量数据。
+    c: Identity Secure Score 报告身份安全状况，不显示代理消息、会话或容量。
+    d: Exchange mailbox audit log 记录邮件活动，不是代理使用量报告。

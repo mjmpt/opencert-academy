@@ -1,0 +1,16 @@
+id: ab900-q-0035
+exam: ab-900
+lang: fr
+scenario: "Les employés peuvent se connecter une seule fois via le fournisseur d'identité de l'organisation, puis ouvrir deux applications SaaS attribuées."
+question: "Quelle fonctionnalité explique la réduction des invites de connexion répétées ?"
+options:
+  - { id: a, text: "Un groupe de distribution accordant l'accès à toutes les applications" }
+  - { id: b, text: "Une étiquette de sensibilité appliquée aux utilisateurs" }
+  - { id: c, text: "L'authentification unique (SSO), tandis que l'attribution et l'autorisation de chaque application restent applicables" }
+  - { id: d, text: "Un journal d'audit qui connecte automatiquement les utilisateurs aux applications" }
+explanation:
+  correct: "Le SSO réutilise l'authentification sur les applications connectées, mais chaque application conserve ses propres règles d'attribution et d'autorisation."
+  wrong:
+    a: "Un groupe de distribution remet les messages à ses membres. Il n'authentifie pas les utilisateurs dans plusieurs applications attribuées."
+    b: "Les étiquettes de confidentialité classent ou protègent les informations. Elles ne réduisent pas les demandes d'authentification répétées."
+    d: "Les journaux d'audit consignent l'activité après qu'elle s'est produite. Ils ne connectent pas les utilisateurs et ne fournissent pas SSO."

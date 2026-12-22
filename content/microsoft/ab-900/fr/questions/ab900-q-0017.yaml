@@ -1,0 +1,16 @@
+id: ab900-q-0017
+exam: ab-900
+lang: fr
+scenario: "Une alerte DLP indique qu'une règle configurée a correspondu à une action de partage de fichier. L'employé déclare que le partage s'inscrivait dans un projet approuvé."
+question: "Que doit faire le réviseur ?"
+options:
+  - { id: a, text: "Examiner la règle correspondante, l'activité et le contexte métier approuvé avant de décider de la suite" }
+  - { id: b, text: "Qualifier l'employé de malveillant sur la seule base de l'alerte" }
+  - { id: c, text: "Supprimer immédiatement tous les fichiers du site SharePoint" }
+  - { id: d, text: "Modifier la méthode d'authentification de l'utilisateur avant d'examiner l'alerte" }
+explanation:
+  correct: "Une alerte DLP prouve la correspondance d'une règle de stratégie. Le réviseur doit évaluer le contexte et suivre le flux de réponse configuré."
+  wrong:
+    b: "Une correspondance de règle est une preuve à examiner, pas la preuve d'une intention malveillante. Confirmez d'abord l'activité et le contexte approuvé."
+    c: "Supprimer tout le site est disproportionné et pourrait détruire des données métier. Examinez l'alerte avant de corriger la situation."
+    d: "Modifier une méthode d'authentification ne permet pas de savoir si un partage de fichier a enfreint la règle DLP configurée."

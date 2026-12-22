@@ -1,0 +1,16 @@
+id: ab900-q-0040
+exam: ab-900
+lang: es
+scenario: "Un usuario puede abrir un archivo de SharePoint y Copilot puede usarlo para responder una pregunta laboral relevante. El propietario esperaba que el archivo estuviera limitado a un equipo más pequeño."
+question: "¿Cuál es el problema administrativo probable?"
+options:
+  - { id: a, text: "Copilot creó un rol permanente de propietario de sitio para el usuario" }
+  - { id: b, text: "Microsoft Graph deshabilita todos los permisos de sitio" }
+  - { id: c, text: "El usuario necesita un periodo de retención más largo" }
+  - { id: d, text: "Los permisos o el uso compartido existentes en SharePoint son más amplios de lo previsto" }
+explanation:
+  correct: "Copilot puede usar contenido organizacional disponible para el usuario conectado, por lo que debe revisarse la ruta de acceso existente."
+  wrong:
+    a: "Copilot no concede un rol permanente de propietario del sitio. El usuario puede recuperar el archivo porque la ruta de acceso existente lo permite."
+    b: "Microsoft Graph expone contenido según la autorización. No deshabilita los permisos de SharePoint en todo el tenant."
+    c: "La retención afecta a la conservación y la eliminación. No explica por qué el usuario puede abrir el archivo."

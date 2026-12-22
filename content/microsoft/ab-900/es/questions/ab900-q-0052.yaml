@@ -1,0 +1,16 @@
+id: ab900-q-0052
+exam: ab-900
+lang: es
+scenario: "El autor de un agente creó un agente para responder políticas, pero no ha probado las respuestas con usuarios que tienen distintos permisos sobre las fuentes."
+question: "¿Cuál es el siguiente paso apropiado?"
+options:
+  - { id: a, text: "Aprobar todos los permisos solicitados sin revisión" }
+  - { id: b, text: "Eliminar la biblioteca fuente de SharePoint" }
+  - { id: c, text: "Asignar Global Administrator a cada evaluador" }
+  - { id: d, text: "Probar preguntas representativas y permisos antes de publicar de forma amplia" }
+explanation:
+  correct: "Probar con usuarios representativos comprueba tanto la calidad de las respuestas como los límites de acceso antes del despliegue."
+  wrong:
+    a: "Aprobar permisos sin revisarlos puede exponer contenido a usuarios que no lo necesitan."
+    b: "Eliminar la biblioteca de origen interrumpe la conexión de conocimiento del agente y no prueba sus respuestas ni límites de acceso."
+    c: "Los derechos de Global Administrator son mucho más amplios de lo necesario para las pruebas. Use cuentas representativas con permisos adecuados a las fuentes."

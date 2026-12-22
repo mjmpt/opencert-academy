@@ -1,0 +1,16 @@
+id: ab900-q-0034
+exam: ab-900
+lang: pt-br
+scenario: "Um usuário relata que a entrada no Microsoft 365 foi bloqueada após um requisito de MFA. O administrador precisa do resultado da política para essa tentativa."
+question: "Qual registro deve ser analisado primeiro?"
+options:
+  - { id: a, text: "Configurações de exibição da biblioteca do SharePoint" }
+  - { id: b, text: "Evento do log de entradas do Microsoft Entra" }
+  - { id: c, text: "Rastreamento de mensagens de grupo de distribuição do Exchange" }
+  - { id: d, text: "Lista de recomendações do Identity Secure Score" }
+explanation:
+  correct: "O evento de entrada fornece detalhes de autenticação e de Conditional Access para a tentativa."
+  wrong:
+    a: "Configurações de exibição da biblioteca afetam como o conteúdo aparece, não o resultado da política de entrada bloqueada."
+    c: "O rastreamento de mensagens acompanha a entrega do Exchange. Não mostra o resultado da entrada no Entra nem da Acesso Condicional."
+    d: "Identity Secure Score mede a postura de segurança. O log de entrada mostra o evento e o resultado da política."

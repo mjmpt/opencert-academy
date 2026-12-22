@@ -1,0 +1,16 @@
+id: ab900-q-0048
+exam: ab-900
+lang: de
+scenario: "Ein Team hat einen wiederkehrenden Arbeitsablauf, der Fragen anhand einer kontrollierten Sammlung aktueller interner Anweisungen beantwortet."
+question: "Was sollte zutreffen, bevor ein benutzerdefinierter Agent gewählt wird?"
+options:
+  - { id: a, text: "Der Agent kann bestehende Berechtigungen ignorieren" }
+  - { id: b, text: "Niemand muss den Agent nach der Erstellung testen" }
+  - { id: c, text: "Das Team muss jede Quelldatei für den gesamten Mandanten veröffentlichen" }
+  - { id: d, text: "Die Quelle besitzt einen Besitzer, eine Zielgruppe, ein Zugriffsmodell und einen Prüfprozess" }
+explanation:
+  correct: "Ein verwalteter benutzerdefinierter Agent benötigt genehmigtes Wissen, einen Besitzer, vorgesehene Benutzer und ein Verfahren zur Prüfung von Änderungen."
+  wrong:
+    a: "Ein Custom Agent muss die Berechtigungen seiner Wissensquellen beachten. Eine Umgehung könnte Anweisungen unberechtigten Benutzern zugänglich machen."
+    b: "Tests mit repräsentativen Benutzern decken Berechtigungs- und Antwortprobleme vor einer breiten Freigabe auf."
+    c: "Alle Quellen unternehmensweit zu veröffentlichen erweitert den Zugriff unnötig. Stimmen Sie Zielgruppe und Quellenberechtigungen auf den genehmigten Ablauf ab."

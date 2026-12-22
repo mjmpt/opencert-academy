@@ -1,0 +1,20 @@
+id: ab900-q-0008
+exam: ab-900
+lang: ko
+scenario: 한 조직은 적격 관리자가 계획된 유지 보수 작업에 필요할 때만 권한 있는 역할을 활성화하도록 하고 싶습니다.
+question: 이 액세스 패턴에 가장 잘 맞는 Microsoft Entra 기능은 무엇입니까?
+options:
+- id: a
+  text: 모든 관리자가 구성원인 배포 그룹
+- id: b
+  text: 모든 직원에게 할당된 Microsoft 365 라이선스
+- id: c
+  text: 유지 보수 애플리케이션용 Single Sign-On
+- id: d
+  text: 적격 역할 활성화가 포함된 Privileged Identity Management
+explanation:
+  correct: PIM은 적격 사용자에게 제어된 적시(just-in-time) 권한 있는 역할 활성화를 제공할 수 있습니다.
+  wrong:
+    a: 배포 그룹은 전자 메일을 전달할 뿐 권한 있는 역할을 활성화하지 않습니다.
+    b: 제품 라이선스는 시간 제한이 있는 권한 있는 역할 활성화를 제공하지 않습니다.
+    c: SSO는 인증을 간소화할 수 있지만 권한 있는 역할 적격성이나 활성화를 관리하지 않습니다.

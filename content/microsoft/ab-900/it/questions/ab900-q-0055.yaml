@@ -1,0 +1,16 @@
+id: ab900-q-0055
+exam: ab-900
+lang: it
+scenario: "Un'amministratrice di SharePoint deve individuare i siti con accesso ampio attuale nel tenant. Non ha ancora identificato l'utente o il gruppo che ha causato l'esposizione."
+question: "Quale report costituisce il miglior punto di partenza?"
+options:
+  - { id: a, text: "Il report sull'attività dei collegamenti di condivisione, perché elenca tutte le autorizzazioni attuali di ogni sito" }
+  - { id: b, text: "Il report snapshot delle autorizzazioni dei siti nell'intera organizzazione" }
+  - { id: c, text: "Il report delle autorizzazioni dei siti per utenti o gruppi, senza selezionare un utente o un gruppo" }
+  - { id: d, text: "Il report di attività Condiviso con Tutti, tranne gli utenti esterni, perché è un inventario completo delle autorizzazioni" }
+explanation:
+  correct: "Il report delle autorizzazioni dei siti nell'intera organizzazione è uno snapshot delle strutture di autorizzazione correnti in SharePoint e OneDrive. Aiuta a individuare i siti con accesso ampio prima di sapere quale identità o collegamento debba essere esaminato."
+  wrong:
+    a: "Il report dei collegamenti di condivisione tiene traccia dei collegamenti creati di recente. È una vista delle attività, non un elenco completo delle autorizzazioni correnti."
+    c: "Il report per utente o gruppo richiede un'identità specifica e indica i siti a cui può accedere. Non fornisce l'inventario iniziale dell'intero tenant descritto qui."
+    d: "Il report Tutti, tranne gli utenti esterni, registra le attività recenti di condivisione con utenti interni. Non include ogni percorso di autorizzazione e non sostituisce lo snapshot."

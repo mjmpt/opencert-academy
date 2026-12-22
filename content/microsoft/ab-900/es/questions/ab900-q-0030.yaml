@@ -1,0 +1,16 @@
+id: ab900-q-0030
+exam: ab-900
+lang: es
+scenario: "Un gerente de proyecto desea que solo los líderes del proyecto agreguen miembros a un sitio de SharePoint. Otros miembros deben seguir trabajando con los documentos."
+question: "¿Qué enfoque es el más apropiado?"
+options:
+  - { id: a, text: "Convertir a cada miembro del sitio en administrador del inquilino" }
+  - { id: b, text: "Usar los roles y permisos del sitio que distinguen a los propietarios de los miembros" }
+  - { id: c, text: "Crear un grupo de distribución de Exchange y usarlo como propietario del sitio" }
+  - { id: d, text: "Cambiar la configuración de verificación de dominio del inquilino" }
+explanation:
+  correct: "Los roles y permisos del sitio de SharePoint permiten separar las responsabilidades de propietario de la pertenencia ordinaria."
+  wrong:
+    a: "Los derechos de administrador del tenant son excesivos y no implementan la separación de roles de sitio más limitada que requiere el proyecto."
+    c: "Un grupo de distribución de Exchange enruta mensajes. No puede servir como rol de propietario de un sitio de SharePoint."
+    d: "La comprobación de dominios configura los dominios del tenant, no quién puede administrar la pertenencia al sitio."

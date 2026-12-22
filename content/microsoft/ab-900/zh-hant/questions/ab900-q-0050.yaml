@@ -1,0 +1,20 @@
+id: ab900-q-0050
+exam: ab-900
+lang: zh-hant
+scenario: 已為 Copilot 隨用隨付服務建立計費原則，但使用者仍無法存取該計量式體驗。
+question: 哪一項設定檢查最重要？
+options:
+- id: a
+  text: 將所有人指派為 SharePoint 網站集合管理員
+- id: b
+  text: 確認計費原則已連線至預期服務，且已包含這些使用者
+- id: c
+  text: 將檢閱 Copilot 使用報告視為授權指派動作
+- id: d
+  text: 變更使用者的 Entra 密碼方法
+explanation:
+  correct: 隨用隨付設定必須同時將原則連結至受支援的服務，並納入預期使用者範圍。
+  wrong:
+    a: 網站集合管理員權限不會將隨用隨付原則連線到服務和使用者。
+    c: 使用量報告會觀察活動，不會啟用計費原則或授與使用者計量服務的使用權。
+    d: 變更密碼方法無法修正未連線的計費原則。

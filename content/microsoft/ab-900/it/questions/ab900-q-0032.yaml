@@ -1,0 +1,16 @@
+id: ab900-q-0032
+exam: ab-900
+lang: it
+scenario: "Un'azienda vuole che le decisioni di accesso tengano conto del contesto di utente e dispositivo, concedano i diritti minimi necessari e limitino l'impatto se un account viene compromesso."
+question: "Quali principi dovrebbero guidare la progettazione?"
+options:
+  - { id: a, text: "Considerare affidabili le richieste della rete aziendale e concedere ruoli permanenti" }
+  - { id: b, text: "Usare l'SSO come unico controllo di sicurezza" }
+  - { id: c, text: "Richiedere un cambio password annuale e ignorare lo stato del dispositivo" }
+  - { id: d, text: "Verificare esplicitamente, usare il privilegio minimo e presumere la compromissione" }
+explanation:
+  correct: "Questi sono i tre principi Zero Trust descritti nella guida Microsoft."
+  wrong:
+    a: "Fidarsi della rete dell'ufficio e concedere ruoli permanenti contrasta con verifica esplicita e privilegi minimi e aumenta l'impatto di un account compromesso."
+    b: "SSO riduce le autenticazioni ripetute, ma da solo non valuta tutto il contesto dell'utente e del dispositivo né limita i privilegi."
+    c: "Una pianificazione della modifica delle password non stabilisce accesso in base al dispositivo o privilegi minimi e ignora il contesto del dispositivo."

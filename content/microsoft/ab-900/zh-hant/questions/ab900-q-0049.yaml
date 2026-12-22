@@ -1,0 +1,20 @@
+id: ab900-q-0049
+exam: ab-900
+lang: zh-hant
+scenario: 某位使用者擁有 Copilot 授權，但特定應用程式中並未出現該功能。
+question: 管理員應該檢查什麼？
+options:
+- id: a
+  text: 授權資格、已指派的服務方案、應用程式狀態與租用戶功能設定
+- id: b
+  text: 使用者是否擁有通訊群組
+- id: c
+  text: Purview 保留原則是否刪除了該應用程式
+- id: d
+  text: 員工是否具有 SharePoint 網站擁有者角色
+explanation:
+  correct: 功能可用性取決於授權、設定、應用程式狀態與推出條件，變更存取權前應先逐一檢查。
+  wrong:
+    b: Distribution group 擁有權無法決定使用者的 Copilot 服務使用權或應用程式可用性。
+    c: 保留會管理內容生命週期，不會在應用程式中啟用或移除 Copilot 功能。
+    d: SharePoint 網站擁有者權限與所需授權、服務方案、應用程式狀態或租用戶設定無關。

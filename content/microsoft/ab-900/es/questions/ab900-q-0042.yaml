@@ -1,0 +1,16 @@
+id: ab900-q-0042
+exam: ab-900
+lang: es
+scenario: "Un empleado pide a Copilot que resuma una política. El resumen determinará si un cliente recibe un pago."
+question: "¿Cuál es el proceso más responsable?"
+options:
+  - { id: a, text: "Copilot aprueba el pago porque encontró la política" }
+  - { id: b, text: "Un revisor calificado valida la fuente y la decisión antes de aprobar" }
+  - { id: c, text: "El administrador deshabilita todos los ajustes de auditoría y DLP" }
+  - { id: d, text: "El empleado comparte el prompt con un equipo y omite la revisión" }
+explanation:
+  correct: "La rendición de cuentas humana exige comprobar los resultados importantes frente a fuentes autorizadas y reglas aplicables."
+  wrong:
+    a: "Encontrar una directiva no autoriza a Copilot a aprobar un pago. Una persona cualificada debe validar la fuente y la decisión."
+    c: "Deshabilitar la auditoría y DLP elimina salvaguardas y no hace más fiable la decisión de pago."
+    d: "Compartir instrucciones de prompts no sustituye la validación de fuentes ni el proceso de aprobación de pagos."

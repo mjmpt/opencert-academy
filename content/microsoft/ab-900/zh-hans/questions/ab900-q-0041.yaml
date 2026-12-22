@@ -1,0 +1,20 @@
+id: ab900-q-0041
+exam: ab-900
+lang: zh-hans
+scenario: 一个团队希望综合运用 DLP、敏感度标签和审计审查来降低围绕 Copilot 的数据风险。
+question: 管理员应如何看待这些控制措施？
+options:
+- id: a
+  text: 作为范围各异且需分别验证的互补控制措施
+- id: b
+  text: 作为任意 Copilot 许可都会自动启用的相同设置
+- id: c
+  text: 作为修正宽泛 SharePoint 访问权限的替代方案
+- id: d
+  text: 作为可以免除人工审查的控制措施
+explanation:
+  correct: Purview 和 Defender 控制措施各有不同的用途与范围，同时权限管理依然至关重要。
+  wrong:
+    b: DLP、敏感度标签和审计审阅的功能各不相同。Copilot 许可证不会自动将它们变成相同控制或完成配置。
+    c: 这些控制可以配合权限清理，但不能让范围过宽的 SharePoint 权限变得合理。
+    d: 技术控制可以降低风险，但影响较大的 Copilot 输出仍需由人员审阅。

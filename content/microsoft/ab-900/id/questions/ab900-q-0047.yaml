@@ -1,0 +1,16 @@
+id: ab900-q-0047
+exam: ab-900
+lang: id
+scenario: "Seorang relawan mungkin menggunakan Microsoft Copilot Chat hanya sesekali. Bagian keuangan menginginkan biaya dikaitkan dengan grup relawan tertentu."
+question: "Pendekatan administratif manakah yang paling relevan?"
+options:
+  - { id: a, text: "Menetapkan peran Global Administrator kepada grup relawan" }
+  - { id: b, text: "Membuat kebijakan penagihan tetapi tidak menghubungkannya ke layanan" }
+  - { id: c, text: "Menilai penyiapan pay-as-you-go yang didukung dengan kebijakan penagihan tercakup yang terhubung ke layanan" }
+  - { id: d, text: "Menggunakan sensitivity label untuk mengalokasikan biaya Copilot" }
+explanation:
+  correct: "Pay-as-you-go dapat menggunakan kebijakan penagihan yang dicakupkan kepada pengguna dan dihubungkan ke layanan yang didukung."
+  wrong:
+    a: "Global Administrator memberi wewenang tenant yang luas dan tidak diperlukan untuk mengendalikan biaya Copilot Chat yang sesekali dipakai."
+    b: "Billing policy yang tidak terhubung ke layanan tidak dapat mengaitkan konsumsi dengan grup relawan."
+    d: "Sensitivity label mengklasifikasikan atau melindungi informasi. Label itu tidak mengalokasikan biaya penggunaan terukur."

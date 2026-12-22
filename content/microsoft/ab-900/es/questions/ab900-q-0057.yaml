@@ -1,0 +1,16 @@
+id: ab900-q-0057
+exam: ab-900
+lang: es
+scenario: "Una administradora de SharePoint habilita el control de acceso restringido para un sitio de proyecto. Un contratista aún tiene permiso directo en una biblioteca y un vínculo compartido antiguo, pero no pertenece a ningún grupo de control configurado."
+question: "¿Qué debe esperar la administradora cuando el contratista intente abrir la biblioteca?"
+options:
+  - { id: a, text: "El permiso directo prevalece sobre la directiva, por lo que el contratista aún podrá abrir la biblioteca" }
+  - { id: b, text: "El vínculo compartido concede acceso porque el control de acceso restringido solo afecta a la búsqueda" }
+  - { id: c, text: "La directiva bloquea al contratista porque no pertenece a ningún grupo de control configurado" }
+  - { id: d, text: "La directiva elimina automáticamente el permiso directo del contratista y borra el vínculo compartido" }
+explanation:
+  correct: "El control de acceso restringido bloquea a los usuarios que no pertenecen a los grupos configurados, aunque tuvieran permisos previos o un vínculo compartido. El contratista ya tiene permiso para la biblioteca; le falta pertenecer a un grupo de control."
+  wrong:
+    a: "El permiso directo no es una excepción al límite del sitio. La directiva bloquea a quien no pertenece a sus grupos configurados."
+    b: "La directiva se aplica al abrir un sitio o archivo y también la respetan la búsqueda de toda la organización y Copilot."
+    d: "El control de acceso restringido limita el acceso. No elimina el permiso subyacente ni borra por sí mismo el vínculo existente."

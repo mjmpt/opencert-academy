@@ -1,0 +1,16 @@
+id: ab900-q-0001
+exam: ab-900
+lang: es
+scenario: "Un administrador necesita que el personal reciba los mismos avisos departamentales. No necesitan abrir un buzón compartido ni enviar mensajes desde una sola dirección."
+question: "¿Qué objeto de Exchange se ajusta mejor a la solicitud?"
+options:
+  - { id: a, text: "Un grupo de distribución con los miembros del departamento" }
+  - { id: b, text: "Un buzón compartido con todo el personal como delegados" }
+  - { id: c, text: "Una biblioteca de SharePoint con alertas de correo habilitadas" }
+  - { id: d, text: "Un canal de Teams con cada empleado como propietario" }
+explanation:
+  correct: "Un grupo de distribución entrega mensajes a todos sus destinatarios miembros, lo cual coincide con la necesidad indicada."
+  wrong:
+    b: "Un buzón compartido respalda flujos de trabajo de buzón común, que el personal no necesita."
+    c: "Una biblioteca almacena y organiza archivos. No es el objeto adecuado para entregar correo a todo el departamento."
+    d: "Un canal de Teams ofrece un espacio de colaboración y no sustituye al objeto de entrega de correo solicitado."

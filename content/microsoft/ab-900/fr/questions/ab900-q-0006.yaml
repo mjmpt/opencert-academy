@@ -1,0 +1,16 @@
+id: ab900-q-0006
+exam: ab-900
+lang: fr
+scenario: "L'équipe de sécurité reçoit des alertes liées concernant l'identité d'un employé, un point de terminaison et un courrier électronique. L'organisation a configuré les services Microsoft Defender concernés."
+question: "Quelle fonctionnalité est conçue pour corréler ces signaux en vue de l'investigation ?"
+options:
+  - { id: a, text: "L'appartenance à un groupe Microsoft 365 et le calendrier partagé" }
+  - { id: b, text: "L'expérience d'incidents et d'investigation de Microsoft Defender XDR" }
+  - { id: c, text: "Une vue de bibliothèque SharePoint et une colonne de document" }
+  - { id: d, text: "L'historique des recommandations d'Identity Secure Score" }
+explanation:
+  correct: "Defender XDR corrèle les signaux provenant des produits de sécurité connectés pris en charge pour aider à examiner ensemble les alertes et les actifs liés."
+  wrong:
+    a: "Un groupe Microsoft 365 soutient la collaboration et n'est pas l'outil d'investigation de sécurité interproduits."
+    c: "Une vue de bibliothèque organise des documents et ne corrèle pas les signaux de sécurité."
+    d: "Identity Secure Score suit les recommandations d'identité, et non les preuves d'incident interproduits."

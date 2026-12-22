@@ -1,0 +1,20 @@
+id: ab900-q-0036
+exam: ab-900
+lang: zh-hans
+scenario: 一份审计请求询问昨天是谁将某用户添加到了管理员组。
+question: 哪项 Microsoft Entra 记录最适合回答该问题？
+options:
+- id: a
+  text: 筛选成功登录的登录日志
+- id: b
+  text: Identity Secure Score 仪表板
+- id: c
+  text: Microsoft 365 Copilot 使用报告
+- id: d
+  text: 筛选组成员资格变更的审计日志
+explanation:
+  correct: 审计日志记录组更新等目录变更，并指明操作者与目标对象详情。
+  wrong:
+    a: Sign-in logs 显示身份验证尝试，不显示谁更改了组成员资格。
+    b: Identity Secure Score 汇总推荐的安全状况改进，不记录某项具体更改的操作者和时间。
+    c: Copilot usage reports 衡量产品活动，不记录管理员所做的组更改。

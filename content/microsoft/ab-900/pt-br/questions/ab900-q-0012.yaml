@@ -1,0 +1,16 @@
+id: ab900-q-0012
+exam: ab-900
+lang: pt-br
+scenario: "Uma política de DLP gera vários alertas depois que a equipe compartilha relatórios com auditores externos aprovados. O proprietário da política quer reduzir correspondências incorretas sem perder a supervisão."
+question: "Qual é a melhor próxima etapa?"
+options:
+  - { id: a, text: "Desabilitar todas as políticas de DLP para todo o tenant" }
+  - { id: b, text: "Tratar cada alerta como um vazamento de dados confirmado e fechar os chamados" }
+  - { id: c, text: "Substituir a política de DLP por um rótulo de retenção" }
+  - { id: d, text: "Revisar o conteúdo correspondente e as condições da política com o proprietário dos dados e, em seguida, ajustar e testar a política" }
+explanation:
+  correct: "Revisar a correspondência da regra e o contexto de negócio ajuda o proprietário a ajustar o escopo e as condições mantendo a supervisão."
+  wrong:
+    a: "Desabilitar todas as políticas remove a proteção de locais não relacionados e evita investigar por que esta regra foi acionada. Ajuste somente após revisar as evidências."
+    b: "Um alerta DLP indica que uma regra configurada foi correspondida. Por si só, não prova uma violação nem intenção maliciosa."
+    c: "A retenção controla a preservação e o descarte. Não substitui a detecção DLP nem corrige uma regra acionada por compartilhamento aprovado."

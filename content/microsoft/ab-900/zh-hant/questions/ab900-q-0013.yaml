@@ -1,0 +1,20 @@
+id: ab900-q-0013
+exam: ab-900
+lang: zh-hant
+scenario: 一名員工要求 Copilot 彙整專案文件庫，結果包含了一份與廣泛群組共用的檔案。
+question: 管理員應該先調查什麼？
+options:
+- id: a
+  text: 檔案與網站權限，包括群組成員資格與共用連結
+- id: b
+  text: Copilot 是否指派了新的 SharePoint 角色給該員工
+- id: c
+  text: 員工的信箱是否設有通訊群組
+- id: d
+  text: 該檔案是否需要更長的保留期間
+explanation:
+  correct: Copilot 只會使用使用者原本有權存取的工作內容，管理員應檢閱來源共用路徑並修正非預期存取。
+  wrong:
+    b: Copilot 傳回內容時不會建立 SharePoint 角色。管理員應追查原本讓使用者能存取檔案的權限路徑。
+    c: Exchange distribution group 管理郵件傳遞，不會決定誰能讀取 SharePoint 專案檔案。
+    d: 保留會管理資訊保存多久，不會解釋為什麼大型群組可以存取檔案。

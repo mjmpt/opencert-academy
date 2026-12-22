@@ -1,0 +1,16 @@
+id: ab900-q-0032
+exam: ab-900
+lang: es
+scenario: "Una empresa desea que las decisiones de acceso consideren el contexto del usuario y del dispositivo, otorguen los derechos mínimos requeridos y limiten el impacto si una cuenta resulta comprometida."
+question: "¿Qué principios deben guiar el diseño?"
+options:
+  - { id: a, text: "Confiar en las solicitudes de la red de oficina y conceder roles permanentes" }
+  - { id: b, text: "Usar SSO como único control de seguridad" }
+  - { id: c, text: "Exigir cambio anual de contraseña e ignorar el estado del dispositivo" }
+  - { id: d, text: "Verificar de forma explícita, usar privilegios mínimos y asumir vulneración" }
+explanation:
+  correct: "Estos son los tres principios de Zero Trust descritos en la guía de Microsoft."
+  wrong:
+    a: "Confiar en la red de la oficina y asignar roles permanentes contradice la verificación explícita y el privilegio mínimo, y aumenta el impacto de una cuenta comprometida."
+    b: "SSO puede reducir las autenticaciones repetidas, pero por sí solo no evalúa todo el contexto del usuario y el dispositivo ni limita privilegios."
+    c: "Una programación de cambio de contraseña no establece acceso basado en el dispositivo ni privilegio mínimo, e ignora el contexto del dispositivo indicado."

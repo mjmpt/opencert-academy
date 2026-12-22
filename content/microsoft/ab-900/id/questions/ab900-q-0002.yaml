@@ -1,0 +1,16 @@
+id: ab900-q-0002
+exam: ab-900
+lang: id
+scenario: "Seorang analis baru sudah memiliki lisensi Microsoft 365 tetapi tidak dapat membuka situs perencanaan triwulanan. Rekan satu timnya dapat membukanya."
+question: "Apa yang sebaiknya diperiksa administrator terlebih dahulu?"
+options:
+  - { id: a, text: "Apakah domain organisasi tercantum di Teams admin center" }
+  - { id: b, text: "Apakah analis tersebut menjadi anggota situs atau grup yang memiliki akses ke situs" }
+  - { id: c, text: "Apakah sebuah distribution group memiliki kotak surat analis tersebut" }
+  - { id: d, text: "Apakah analis tersebut memiliki kebijakan Teams yang mengizinkan private channel" }
+explanation:
+  correct: "Lisensi membuat fitur berhak pakai tersedia, tetapi keanggotaan atau izin situs tetap mengontrol akses ke sumber daya ini."
+  wrong:
+    a: "Konfigurasi domain dan organisasi bukan tempat pertama untuk menginvestigasi akses satu situs."
+    c: "Kepemilikan kotak surat tidak memberikan izin situs SharePoint."
+    d: "Kebijakan saluran Teams tidak memberikan akses ke situs perencanaan tersebut."

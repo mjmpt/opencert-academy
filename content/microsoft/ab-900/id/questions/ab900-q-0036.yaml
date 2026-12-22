@@ -1,0 +1,16 @@
+id: ab900-q-0036
+exam: ab-900
+lang: id
+scenario: "Sebuah permintaan audit menanyakan siapa yang menambahkan pengguna ke grup administrator kemarin."
+question: "Catatan Microsoft Entra manakah yang paling tepat menjawab pertanyaan tersebut?"
+options:
+  - { id: a, text: "Log sign-in yang disaring untuk sign-in berhasil" }
+  - { id: b, text: "Dasbor Identity Secure Score" }
+  - { id: c, text: "Laporan penggunaan Microsoft 365 Copilot" }
+  - { id: d, text: "Log audit yang disaring untuk perubahan keanggotaan grup" }
+explanation:
+  correct: "Log audit mencatat perubahan direktori seperti pembaruan grup dan mengidentifikasi detail pelaku serta target."
+  wrong:
+    a: "Log sign-in menunjukkan upaya autentikasi, bukan siapa yang mengubah keanggotaan grup."
+    b: "Identity Secure Score merangkum tindakan postur yang direkomendasikan, bukan pelaku dan waktu perubahan tertentu."
+    c: "Laporan penggunaan Copilot mengukur aktivitas produk, bukan perubahan grup administrator."

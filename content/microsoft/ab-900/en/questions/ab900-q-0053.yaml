@@ -1,0 +1,43 @@
+id: ab900-q-0053
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A request to publish a third-party agent is pending. The requester cannot explain why the agent needs broad application
+  permissions.
+question: What should the administrator do?
+options:
+- id: a
+  text: Pause the approval and ask for the purpose, owner, and least required permission scope
+- id: b
+  text: Approve because the publisher is listed in the marketplace
+- id: c
+  text: Grant the permissions and review them next year
+- id: d
+  text: Ask the requestor to create a distribution group
+answer:
+- a
+explanation:
+  correct: Approval should depend on a clear purpose, owner, audience, requested permissions, and source approval.
+  wrong:
+    b: "Marketplace listing does not establish that the agent's requested application permissions are needed or safe for this tenant."
+    c: "Granting broad permissions before understanding the purpose creates avoidable exposure. Review and minimize the scope before approval."
+    d: "A distribution group can organize recipients, but it does not explain or authorize the agent's application permissions."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Perform basic administrative tasks for agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

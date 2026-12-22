@@ -1,0 +1,16 @@
+id: ab900-q-0022
+exam: ab-900
+lang: pt-br
+scenario: "Um pequeno grupo usará regularmente um recurso licenciado do Copilot, e a organização já confirmou os planos de pré-requisito aplicáveis."
+question: "O que o administrador deve fazer?"
+options:
+  - { id: a, text: "Criar uma política de pagamento conforme o uso, mas deixá-la desconectada de qualquer serviço" }
+  - { id: b, text: "Atribuir a licença do Copilot aos usuários ou ao grupo pretendido e verificar a atribuição" }
+  - { id: c, text: "Adicionar todos os usuários a um grupo de proprietários de site do SharePoint" }
+  - { id: d, text: "Depender de um relatório de uso para conceder licenças automaticamente" }
+explanation:
+  correct: "O acesso licenciado regular é provisionado atribuindo a licença de produto qualificada aos usuários ou ao grupo pretendido."
+  wrong:
+    a: "Uma política desconectada de pagamento conforme o uso não fornece o recurso licenciado solicitado pelo grupo."
+    c: "Permissões de proprietário do site não têm relação com licenças Copilot e concederiam autoridade SharePoint desnecessária."
+    d: "Relatórios de uso observam atividades; não atribuem um direito de uso a uma pessoa ou grupo."

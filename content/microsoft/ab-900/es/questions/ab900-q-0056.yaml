@@ -1,0 +1,16 @@
+id: ab900-q-0056
+exam: ab-900
+lang: es
+scenario: "Una auditora pregunta a qué sitios de SharePoint y OneDrive puede acceder una empleada identificada, incluido el acceso indirecto mediante pertenencia a grupos. La administración también necesita conocer el alcance de ese acceso."
+question: "¿Qué informe de gobernanza de acceso a datos responde mejor a la solicitud?"
+options:
+  - { id: a, text: "Ejecutar el informe de permisos de sitios para usuarios o grupos para la usuaria indicada" }
+  - { id: b, text: "Ejecutar el informe de permisos de sitios de toda la organización e inferir el acceso a partir del número total de usuarios" }
+  - { id: c, text: "Ejecutar el informe de actividad de vínculos compartidos y tratar cada vínculo reciente como un permiso de sitio" }
+  - { id: d, text: "Ejecutar el informe de actividad Compartido con Todos, excepto usuarios externos, para la usuaria indicada" }
+explanation:
+  correct: "El informe de permisos de usuario o grupo puede enumerar los sitios accesibles para una identidad específica e indicar el alcance del acceso. Un informe de usuario incluye recuentos de acceso directo e indirecto a elementos."
+  wrong:
+    b: "El informe de toda la organización ayuda a encontrar sitios con acceso amplio, pero el número total de usuarios no rastrea el acceso de una empleada concreta."
+    c: "El informe de vínculos muestra actividad reciente. Un evento de vínculo no describe todos los permisos directos o por grupo de la usuaria."
+    d: "El informe Todos, excepto usuarios externos, identifica sitios compartidos ampliamente con usuarios internos. No detalla todo el acceso de una usuaria específica."

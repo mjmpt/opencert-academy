@@ -1,0 +1,16 @@
+id: ab900-q-0028
+exam: ab-900
+lang: de
+scenario: "Ein neuer Mitarbeitender besitzt eine zugewiesene Lizenz, kann aber das Projektteam nicht öffnen. Der Websitebesitzer bestätigt, dass die Person nicht in der Projektmitgliedschaftsgruppe steht."
+question: "Welche Änderung behebt die Zugriffslücke?"
+options:
+  - { id: a, text: "Dem Mitarbeitenden eine zweite Kopie derselben Produktlizenz zuweisen" }
+  - { id: b, text: "Die E-Mail-Domäne der Organisation ändern" }
+  - { id: c, text: "Eine Verteilergruppe für Projektankündigungen erstellen" }
+  - { id: d, text: "Den Mitarbeitenden zur genehmigten Projektmitgliedschaftsgruppe hinzufügen" }
+explanation:
+  correct: "Der Benutzer benötigt die vom Ressourcenbesitzer genehmigte Mitgliedschaft. Eine Lizenz gewährt keinen Zugriff auf dieses Team oder diese Website."
+  wrong:
+    a: "Eine zweite Kopie derselben Lizenz ergänzt nicht die fehlende Mitgliedschaftsberechtigung für das Projektteam."
+    b: "Eine Änderung der E-Mail-Domäne macht den Mitarbeiter nicht zum Mitglied der Projektressource."
+    c: "Eine Verteilergruppe kann Ankündigungen senden, gewährt aber keinen Zugriff auf das Projektteam."

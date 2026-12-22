@@ -1,0 +1,20 @@
+id: ab900-q-0036
+exam: ab-900
+lang: ja
+scenario: 監査依頼で、昨日あるユーザーを管理者グループに追加したのが誰か尋ねられました。
+question: この質問に最も適切に答えられる Microsoft Entra の記録はどれですか。
+options:
+- id: a
+  text: 成功サインインでフィルターしたサインインログ
+- id: b
+  text: Identity Secure Score ダッシュボード
+- id: c
+  text: Microsoft 365 Copilot 利用状況レポート
+- id: d
+  text: グループメンバーシップ変更でフィルターした監査ログ
+explanation:
+  correct: 監査ログはグループ更新などのディレクトリ変更を記録し、実行者と対象の詳細を特定できます。
+  wrong:
+    a: Sign-in logs は認証の試行を示しますが、グループメンバーシップを変更したユーザーは示しません。
+    b: Identity Secure Score は推奨されるセキュリティ態勢の対応を要約するもので、特定の変更者と時刻は記録しません。
+    c: Copilot usage reports は製品アクティビティを測定し、管理者によるグループ変更は記録しません。

@@ -1,0 +1,16 @@
+id: ab900-q-0021
+exam: ab-900
+lang: fr
+scenario: "Une équipe de support répond de façon répétée à des questions à partir d'une bibliothèque interne de politiques tenue à jour, selon le même flux de travail."
+question: "Quand un agent personnalisé constitue-t-il un choix raisonnable ?"
+options:
+  - { id: a, text: "Lorsque l'équipe peut définir un propriétaire, des connaissances approuvées, un périmètre utilisateur et une voie d'escalade" }
+  - { id: b, text: "Chaque fois que les utilisateurs souhaitent le résumé ponctuel d'un courrier électronique" }
+  - { id: c, text: "Lorsque l'équipe veut contourner les autorisations de fichiers existantes" }
+  - { id: d, text: "Lorsque personne ne peut maintenir le contenu source" }
+explanation:
+  correct: "Un agent personnalisé fournit des instructions et des connaissances reproductibles pour une tâche précise lorsque l'organisation définit sa propriété et ses frontières d'accès."
+  wrong:
+    b: "Un résumé envoyé par courriel une seule fois ne nécessite pas le flux de travail récurrent et gouverné décrit pour une bibliothèque de stratégies."
+    c: "L'agent doit respecter les autorisations de ses sources. Les ignorer exposerait le contenu à des utilisateurs non autorisés."
+    d: "Sans propriétaire ni maintenance des sources, les réponses peuvent devenir obsolètes et personne n'est responsable de leur correction."

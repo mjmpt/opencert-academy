@@ -1,0 +1,16 @@
+id: ab900-q-0045
+exam: ab-900
+lang: de
+scenario: "Ein SharePoint-Governance-Bericht zeigt viele externe Freigabelinks. Der Besitzer erklärt, ein Link werde für einen genehmigten Dienstleister benötigt."
+question: "Was ist die beste Reaktion?"
+options:
+  - { id: a, text: "Jeden relevanten Freigabepfad mit dem Besitzer prüfen und nur unbeabsichtigte Zugriffe entfernen" }
+  - { id: b, text: "Alle externen Freigaben im gesamten Mandanten ohne Prüfung deaktivieren" }
+  - { id: c, text: "Die Anzahl im Bericht als Beweis für Datenabfluss werten" }
+  - { id: d, text: "Eine Aufbewahrungsbezeichnung nutzen, um dem Dienstleister das Öffnen zu verbieten" }
+explanation:
+  correct: "Der Bericht macht Freigabemuster sichtbar. Der Besitzer sollte genehmigte Zugriffe vor gezielten Korrekturen bestätigen."
+  wrong:
+    b: "Ein unternehmensweites Verbot könnte den genehmigten Lieferantenlink und andere legitime Arbeit unterbrechen. Prüfen Sie jeden Zugriffsweg vor einer Richtlinienänderung."
+    c: "Die Anzahl im Bericht weist auf prüfenswerten Zugriff hin. Sie zeigt nicht, dass jemand Daten kopiert oder herausgeschleust hat."
+    d: "Eine Aufbewahrungsbezeichnung regelt, wie lange Inhalte gespeichert werden. Sie entscheidet nicht, ob der Lieferant sie öffnen darf."

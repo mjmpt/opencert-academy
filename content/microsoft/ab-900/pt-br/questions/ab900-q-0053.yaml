@@ -1,0 +1,16 @@
+id: ab900-q-0053
+exam: ab-900
+lang: pt-br
+scenario: "Há uma solicitação pendente para publicar um agente de terceiros. O solicitante não consegue explicar por que o agente precisa de permissões amplas de aplicativo."
+question: "O que o administrador deve fazer?"
+options:
+  - { id: a, text: "Pausar a aprovação e pedir a finalidade, o proprietário e o menor escopo de permissões necessário" }
+  - { id: b, text: "Aprovar porque o editor está listado no marketplace" }
+  - { id: c, text: "Conceder as permissões e revisá-las no próximo ano" }
+  - { id: d, text: "Pedir ao solicitante que crie um grupo de distribuição" }
+explanation:
+  correct: "A aprovação deve depender de finalidade clara, proprietário, público-alvo, permissões solicitadas e aprovação das fontes."
+  wrong:
+    b: "A listagem no Marketplace não prova que as permissões de aplicativo solicitadas pelo agente sejam necessárias ou seguras para o tenant."
+    c: "Conceder permissões amplas antes de entender a finalidade cria exposição evitável. Revise e minimize o escopo antes da aprovação."
+    d: "Um grupo de distribuição pode organizar destinatários, mas não explica nem autoriza as permissões de aplicativo do agente."

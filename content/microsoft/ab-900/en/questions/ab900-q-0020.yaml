@@ -1,0 +1,42 @@
+id: ab900-q-0020
+exam: ab-900
+exam_version: skills measured as of 2026-10-14
+objective_ids:
+- ab900-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance analyst wants to compare quarterly figures in supplied spreadsheets and identify outliers.
+question: Which capability best fits the task?
+options:
+- id: a
+  text: Researcher, because the task requires a legal case search
+- id: b
+  text: A custom agent with organization-wide access to all files
+- id: c
+  text: Copilot usage report, because it calculates workbook trends
+- id: d
+  text: Analyst, followed by validation against the source spreadsheets
+answer:
+- d
+explanation:
+  correct: Analyst is suited to data interpretation, including statistics, trends, and outliers in supplied data.
+  wrong:
+    a: "Researcher is designed for source-based research, not primarily for calculations and outlier analysis in supplied spreadsheets."
+    b: "A custom agent with organization-wide access would add unnecessary permissions and is not required for this bounded spreadsheet task."
+    c: "A usage report measures Copilot activity. It does not calculate trends from the analyst's workbook."
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+  title: Study guide for Exam AB-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Understand features and capabilities of Copilot and agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

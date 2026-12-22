@@ -1,0 +1,20 @@
+id: ab900-q-0038
+exam: ab-900
+lang: zh-hans
+scenario: 审查人员需要在特定的 SharePoint 位置中查找匹配某种敏感信息类型的文件。
+question: 哪个工具最契合？
+options:
+- id: a
+  text: 该用户的 Microsoft Entra 登录日志
+- id: b
+  text: 应用了相关分类筛选器的 Purview Data Explorer
+- id: c
+  text: Teams 策略设置
+- id: d
+  text: 仅查看 Compliance Manager 分数
+explanation:
+  correct: Data Explorer 可向获授权审查人员显示匹配分类的项目及其所在位置。
+  wrong:
+    a: Sign-in logs 记录访问尝试，不会查找匹配敏感信息类型的文件。
+    c: Teams 策略设置管理 Teams 行为，不会按敏感信息类型筛选 SharePoint 文件。
+    d: Compliance Manager 跟踪改进措施和证据，不会在 SharePoint 位置查找匹配文件。

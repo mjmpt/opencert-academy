@@ -1,0 +1,16 @@
+id: ab900-q-0026
+exam: ab-900
+lang: it
+scenario: "Un tecnico riesce ad aprire un agente ma non riesce a recuperare un documento dalla raccolta documenti SharePoint collegata."
+question: "Qual è la verifica più pertinente?"
+options:
+  - { id: a, text: "Concedere il ruolo Global Administrator a tutti i tecnici" }
+  - { id: b, text: "Esaminare separatamente le autorizzazioni sulle fonti del tecnico e l'ambito di accesso configurato per l'agente" }
+  - { id: c, text: "Approvare di nuovo la richiesta dell'agente senza esaminare le autorizzazioni" }
+  - { id: d, text: "Assegnare un gruppo di distribuzione Microsoft 365 come proprietario del sito" }
+explanation:
+  correct: "La disponibilità dell'agente e l'autorizzazione sui contenuti di origine sono separate. Verificare sia l'accesso dell'utente sia l'ambito di connessione configurato."
+  wrong:
+    a: "Global Administrator concede privilegi più ampi del necessario e non corregge in sicurezza l'autorizzazione specifica della fonte per la tecnica."
+    c: "Ripetere l'approvazione non concede alla tecnica le autorizzazioni per la raccolta connessa e non chiarisce l'ambito di accesso dell'agente."
+    d: "Un gruppo di distribuzione recapita messaggi; non è proprietario di un sito SharePoint e non concede autorizzazioni ai contenuti."

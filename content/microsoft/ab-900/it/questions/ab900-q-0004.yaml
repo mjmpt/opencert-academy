@@ -1,0 +1,16 @@
+id: ab900-q-0004
+exam: ab-900
+lang: it
+scenario: "Un ospedale consente ai dipendenti di accedere ai servizi di collaborazione dall'ufficio e da casa. Il team di sicurezza vuole che le decisioni tengano conto del contesto della richiesta e limitino ciò che ogni identità approvata può fare."
+question: "Quale approccio di sicurezza corrisponde meglio a questo obiettivo?"
+options:
+  - { id: a, text: "Considerare affidabili le richieste dalla rete dell'ufficio e rivederle una volta all'anno" }
+  - { id: b, text: "Usare il single sign-on come unico controllo di accesso per ogni servizio" }
+  - { id: c, text: "Concedere ruoli di amministratore permanenti per semplificare il supporto agli utenti" }
+  - { id: d, text: "Applicare i principi Zero Trust per verificare esplicitamente e usare il privilegio minimo" }
+explanation:
+  correct: "Zero Trust usa verifica contestuale e privilegio minimo, pianificando al contempo una possibile compromissione."
+  wrong:
+    a: "La posizione di rete da sola non dimostra fiducia, e una revisione periodica non costituisce una decisione di accesso per ogni richiesta."
+    b: "L'SSO semplifica l'autenticazione. Non sostituisce l'autorizzazione né altri controlli di accesso."
+    c: "Privilegi ampi e permanenti contrastano con il principio del privilegio minimo."

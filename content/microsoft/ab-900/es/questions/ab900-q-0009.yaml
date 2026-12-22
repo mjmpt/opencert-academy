@@ -1,0 +1,16 @@
+id: ab900-q-0009
+exam: ab-900
+lang: es
+scenario: "Un auditor pregunta quién agregó a un empleado a un grupo de administradores la semana pasada. El historial de inicio de sesión del empleado no muestra el cambio de pertenencia."
+question: "¿Qué registro debe revisar el administrador?"
+options:
+  - { id: a, text: "Registros de auditoría de Microsoft Entra filtrados por cambios de grupo" }
+  - { id: b, text: "Registros de inicio de sesión de Microsoft Entra filtrados por inicios exitosos" }
+  - { id: c, text: "Informe de uso de Copilot filtrado por usuarios activos" }
+  - { id: d, text: "Actividad de SharePoint filtrada por vistas de documentos" }
+explanation:
+  correct: "Los registros de auditoría documentan cambios en el directorio, como actualizaciones de pertenencia a grupos, y pueden identificar al actor y al destino."
+  wrong:
+    b: "Los registros de inicio de sesión registran intentos de autenticación, no quién modificó la pertenencia a un grupo."
+    c: "Los informes de uso de Copilot muestran uso y adopción del servicio, no cambios de directorio."
+    d: "La actividad de SharePoint sobre documentos no registra cambios en grupos de Entra."
