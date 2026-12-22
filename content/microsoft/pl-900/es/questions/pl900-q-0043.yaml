@@ -1,0 +1,25 @@
+id: pl900-q-0043
+exam: pl-900
+lang: es
+scenario: Un creador de un flujo de escritorio en Power Automate necesita leer filas de un libro local
+  de Excel y ejecutar un fragmento de PowerShell para cambiar el nombre de archivos PDF exportados, pero
+  no conoce la sintaxis exacta.
+question: ¿Cómo puede ayudar la asistencia de IA de los flujos de escritorio a acelerar la creación?
+options:
+- id: a
+  text: Responder preguntas y proponer scripts
+- id: b
+  text: Omitir las reglas de autenticación del sistema operativo local
+- id: c
+  text: Migrar aplicaciones de Windows a Dataverse
+- id: d
+  text: Eliminar la revisión de permisos de scripts
+explanation:
+  correct: Las funciones de IA de los flujos de escritorio pueden ofrecer orientación, sugerir pasos y
+    generar borradores de fragmentos de script en lenguaje natural para que el creador los inspeccione
+    y pruebe.
+  wrong:
+    b: La asistencia de IA no omite los controles de autenticación del sistema operativo.
+    c: La creación de scripts para un flujo de escritorio no convierte ni migra la aplicación de Windows
+      a Dataverse.
+    d: El creador sigue teniendo que revisar los permisos y probar los scripts antes de ejecutarlos.

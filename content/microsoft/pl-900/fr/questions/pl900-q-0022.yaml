@@ -1,0 +1,27 @@
+id: pl900-q-0022
+exam: pl-900
+lang: fr
+scenario: Une équipe du secteur public examine une nouvelle application canevas de frais professionnels
+  avant son lancement. Elle doit s'assurer que les employés qui utilisent un lecteur d'écran ou la navigation
+  au clavier peuvent comprendre chaque contrôle et soumettre une demande correctement.
+question: Quelle pratique de création d'application favorise directement l'accessibilité ?
+options:
+- id: a
+  text: S'appuyer uniquement sur la couleur au lieu d'étiquettes textuelles.
+- id: b
+  text: Fournir des étiquettes et une navigation claires, puis tester avec des technologies d'assistance.
+- id: c
+  text: Verrouiller l'application sur une seule résolution d'écran.
+- id: d
+  text: Stocker des données personnelles dans des contrôles d'écran masqués.
+explanation:
+  correct: Des étiquettes claires, un contraste lisible, une navigation au clavier cohérente et des tests
+    avec des technologies d'assistance rendent l'interface utilisable par des personnes ayant différentes
+    capacités et méthodes de saisie.
+  wrong:
+    a: S'appuyer uniquement sur la couleur et omettre les étiquettes bloque les utilisateurs daltoniens
+      et ceux qui utilisent un lecteur d'écran.
+    c: Verrouiller une application sur une seule résolution peut nuire aux utilisateurs qui zooment ou
+      utilisent des appareils différents.
+    d: Collecter des données personnelles inutiles crée un risque de confidentialité et n'améliore pas
+      l'accessibilité.

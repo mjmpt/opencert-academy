@@ -1,0 +1,47 @@
+id: pl900-q-0010
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A weekly report should run each Monday without a person starting it. Which flow pattern fits?
+question: Which option best fits the requirement?
+options:
+- id: a
+  text: Desktop flow started by a user
+- id: b
+  text: Instant cloud flow
+- id: c
+  text: An unrelated email trigger
+- id: d
+  text: Scheduled cloud flow
+answer:
+- d
+explanation:
+  correct: A scheduled cloud flow runs at a defined time or recurrence.
+  wrong:
+    a: A user-started desktop flow is not the scheduled cloud report pattern.
+    b: An instant flow requires a person to invoke it.
+    c: An unrelated email does not represent the weekly schedule requirement.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Describe use cases for cloud and desktop flows
+- url: https://learn.microsoft.com/en-us/power-automate/triggers-introduction
+  title: Microsoft Learn product documentation
+  checked: '2026-12-19'
+  expect:
+  - Scheduled cloud flow runs at a specific time or on a recurring schedule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

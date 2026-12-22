@@ -1,0 +1,16 @@
+id: pl900-q-0028
+exam: pl-900
+lang: ja
+scenario: "フロントエンド開発チームは、Visual Studio Code と Git を使って React と TypeScript で Web アプリケーションをすでに構築していますが、そのアプリを Power Platform のガバナンス、Microsoft Entra サインイン、既存のコネクタポリシーの下でホストしたいと考えています。"
+question: "このようなコードファーストの開発者向けシナリオに対応する Power Apps の機能はどれですか。"
+options:
+  - { id: a, text: "Dataverse の業務ルール" }
+  - { id: b, text: "Power Apps code apps" }
+  - { id: c, text: "スケジュール済みクラウドフロー" }
+  - { id: d, text: "エージェント評価スイート" }
+explanation:
+  correct: "Power Apps code apps を使うと、開発者は標準的なコードファーストの IDE やフレームワークでカスタム Web フロントエンドを構築しつつ、Power Platform の認証、コネクタ、ガバナンスの枠組みの中で実行できます。"
+  wrong:
+    a: "業務ルールは Dataverse 内でコード不要のレコードロジックを定義する機能であり、カスタムの React Web アプリをホストするものではありません。"
+    c: "スケジュール済みクラウドフローは定期的なバックグラウンド処理を実行する機能であり、フロントエンドの Web フレームワークをホストするものではありません。"
+    d: "エージェント評価スイートは Copilot Studio エージェントの応答をテストする機能であり、開発者向けのカスタム Web アプリケーション向けではありません。"

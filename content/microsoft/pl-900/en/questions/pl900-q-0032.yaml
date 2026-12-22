@@ -1,0 +1,47 @@
+id: pl900-q-0032
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An AI assistant builds a draft model-driven app for HR onboarding containing an Employee table and a Task table. A test user who should see only their own department's tasks can currently open records across the entire company.
+question: What must the maker configure to close this exposure before go-live?
+options:
+- id: a
+  text: Configure least-privilege security roles.
+- id: b
+  text: Remove the Task table from the dashboard.
+- id: c
+  text: Change the form title to hide departments.
+- id: d
+  text: Delete sample records before going live.
+answer:
+- a
+explanation:
+  correct: AI drafts do not automatically enforce organizational data boundaries. Dataverse security roles control which records each user may read or modify and must be tested with real user accounts.
+  wrong:
+    b: Hiding a table from a chart does not block users from reaching the underlying records.
+    c: Form titles are display labels and provide zero access control.
+    d: Removing sample data does not alter role permissions for real production rows.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how to use AI to create a model-driven app
+- url: https://learn.microsoft.com/en-us/power-platform/admin/database-security
+  title: Role-based security roles for Dataverse (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - uses a role-based security model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

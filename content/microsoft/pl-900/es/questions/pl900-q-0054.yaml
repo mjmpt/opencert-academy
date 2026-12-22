@@ -1,0 +1,24 @@
+id: pl900-q-0054
+exam: pl-900
+lang: es
+scenario: Dos semanas después del lanzamiento, el propietario de Recursos Humanos actualiza el PDF de
+  permisos usado como origen de conocimiento y ajusta las instrucciones de escalación del agente.
+question: ¿Qué debe hacer después para confirmar que el agente sigue cumpliendo las expectativas de calidad?
+options:
+- id: a
+  text: Suponer que las respuestas mejoraron sin probarlas
+- id: b
+  text: Volver a ejecutar el conjunto de pruebas con distintos tipos de solicitudes
+- id: c
+  text: Eliminar el conjunto de pruebas después del primer lanzamiento
+- id: d
+  text: Desactivar la escalación para mantener todas las conversaciones dentro del agente
+explanation:
+  correct: Los cambios en los orígenes de conocimiento o las instrucciones pueden alterar muchas respuestas.
+    Volver a ejecutar el conjunto de evaluación comprueba el comportamiento esperado antes de publicar
+    la actualización.
+  wrong:
+    a: Actualizar un documento o una instrucción no demuestra por sí solo que las respuestas hayan mejorado.
+    c: Eliminar el conjunto de pruebas impide comparar el comportamiento después de cambios futuros.
+    d: Desactivar la escalación puede impedir que las solicitudes complejas lleguen al equipo que debe
+      resolverlas.

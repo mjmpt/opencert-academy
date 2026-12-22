@@ -1,0 +1,24 @@
+id: pl900-q-0026
+exam: pl-900
+lang: it
+scenario: Un maker propone un’app basata su modello per gestire contratti con i fornitori, ma l’organizzazione
+  archivia i contratti solo in una condivisione file legacy e non vuole creare tabelle Dataverse.
+question: Perché un’app basata su modello non è adatta con questo vincolo?
+options:
+- id: a
+  text: Richiede Dataverse come modello dei dati.
+- id: b
+  text: Non dispone di sicurezza basata sui ruoli per le tabelle.
+- id: c
+  text: Non può mostrare elenchi di record nei browser.
+- id: d
+  text: Funziona esclusivamente sugli schermi dei telefoni cellulari.
+explanation:
+  correct: Le app basate su modello sono costruite direttamente su tabelle, relazioni, moduli, visualizzazioni
+    e dashboard Dataverse. Senza Dataverse, questa architettura dell’app non è supportata.
+  wrong:
+    b: Le app basate su modello si integrano direttamente con la sicurezza Dataverse basata sui ruoli.
+    c: Le app basate su modello sono adatte alle visualizzazioni nel browser desktop di record strutturati
+      e correlati.
+    d: Le app basate su modello sono adattabili a browser web e dispositivi mobili, non sono limitate
+      ai telefoni.

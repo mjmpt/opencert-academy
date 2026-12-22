@@ -1,0 +1,20 @@
+id: pl900-q-0001
+exam: pl-900
+lang: ar
+scenario: يحتاج فريق خدمة إلى واجهة للمهام وتنبيه تلقائي بعد فشل فحص. ما الاقتران المناسب؟
+question: أي خيار يلائم المتطلب؟
+options:
+- id: a
+  text: Power Apps وPower Automate
+- id: b
+  text: Power Pages وDataverse
+- id: c
+  text: Copilot Studio وPower Pages
+- id: d
+  text: Dataverse وطريقة عرض
+explanation:
+  correct: يمكن أن يوفر Power Apps واجهة المهام، ويمكن أن ينفذ Power Automate إجراء المتابعة.
+  wrong:
+    b: يوفر Power Pages موقعا ويخزن Dataverse البيانات، لكن أيا منهما وحده لا يوفر الاقتران المطلوب.
+    c: ينشئ Copilot Studio وكلاء حواريين، وينشئ Power Pages مواقع ويب.
+    d: يخزن Dataverse السجلات وتعرضها طرق العرض. ولا يوفران الوظيفتين المطلوبتين معا.

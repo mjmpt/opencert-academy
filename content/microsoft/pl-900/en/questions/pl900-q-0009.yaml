@@ -1,0 +1,47 @@
+id: pl900-q-0009
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new Forms response should immediately start a workflow that creates a tracking record. Which flow pattern fits?
+question: Which option best fits the requirement?
+options:
+- id: a
+  text: Automated cloud flow
+- id: b
+  text: Scheduled cloud flow
+- id: c
+  text: Instant cloud flow
+- id: d
+  text: Desktop flow
+answer:
+- a
+explanation:
+  correct: An automated cloud flow starts when a service event occurs, such as a new form response.
+  wrong:
+    b: A scheduled flow starts based on time.
+    c: An instant flow requires a user to invoke it.
+    d: A desktop flow automates a computer interface and is not required for this cloud event.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Describe use cases for cloud and desktop flows
+- url: https://learn.microsoft.com/en-us/power-automate/triggers-introduction
+  title: Microsoft Learn product documentation
+  checked: '2026-12-19'
+  expect:
+  - automatically, instantly or manually, or on a schedule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

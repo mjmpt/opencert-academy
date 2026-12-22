@@ -1,0 +1,20 @@
+id: pl900-q-0026
+exam: pl-900
+lang: zh-hans
+scenario: 制作者提议使用模型驱动应用管理供应商合同，但组织只将合同存储在旧版文件共享中，并拒绝创建 Dataverse 表。
+question: 在这一约束下，模型驱动应用为什么不合适？
+options:
+- id: a
+  text: 它们需要 Dataverse 作为数据模型。
+- id: b
+  text: 它们不支持表的基于角色的安全性。
+- id: c
+  text: 它们不能在浏览器中显示记录列表。
+- id: d
+  text: 它们只能运行在手机屏幕上。
+explanation:
+  correct: 模型驱动应用直接构建在 Dataverse 表、关系、窗体、视图和仪表板之上。没有 Dataverse，就不支持这种应用架构。
+  wrong:
+    b: 模型驱动应用与 Dataverse 基于角色的安全性直接集成。
+    c: 模型驱动应用适合在桌面浏览器中查看结构化的相关记录。
+    d: 模型驱动应用可适配 Web 浏览器和移动设备，并不限于手机。

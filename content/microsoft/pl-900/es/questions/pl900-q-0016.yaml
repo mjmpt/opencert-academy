@@ -1,0 +1,25 @@
+id: pl900-q-0016
+exam: pl-900
+lang: es
+scenario: Una mesa de ayuda universitaria responde cada semana a cientos de preguntas variadas en lenguaje
+  natural sobre restablecimiento de contraseñas, configuración de VPN y horarios de laboratorio. También
+  quiere que los usuarios puedan iniciar solicitudes de soporte aprobadas en el mismo chat.
+question: ¿Qué servicio de Power Platform está diseñado para ofrecer esa experiencia conversacional?
+options:
+- id: a
+  text: Copilot Studio
+- id: b
+  text: Power Pages
+- id: c
+  text: Flujos de escritorio de Power Automate
+- id: d
+  text: Reglas de negocio de Dataverse
+explanation:
+  correct: Copilot Studio permite crear agentes que responden mediante orígenes de conocimiento aprobados
+    y que invocan herramientas configuradas para realizar acciones.
+  wrong:
+    b: Power Pages ofrece sitios web para interacciones empresariales externas, pero no es el servicio
+      especializado en agentes conversacionales.
+    c: Los flujos de escritorio automatizan interfaces de aplicaciones de escritorio. No responden preguntas
+      en un chat mediante conocimiento y herramientas.
+    d: Las reglas de negocio de Dataverse aplican lógica a datos. No ofrecen una experiencia conversacional.

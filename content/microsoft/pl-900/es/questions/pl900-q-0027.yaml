@@ -1,0 +1,25 @@
+id: pl900-q-0027
+exam: pl-900
+lang: es
+scenario: Una analista de negocio quiere iniciar un proyecto con varios componentes a partir de una descripción
+  del problema y un diagrama de proceso. La IA debe proponer los roles de usuario, las tablas de Dataverse,
+  las aplicaciones y los flujos antes de crear cada recurso.
+question: ¿Qué capacidad de Power Apps está diseñada para planificar la solución de extremo a extremo?
+options:
+- id: a
+  text: Plan agents en Power Apps
+- id: b
+  text: Plantillas de pantalla de aplicaciones de lienzo
+- id: c
+  text: Grabadores de Power Automate para flujos de escritorio
+- id: d
+  text: Conjuntos de opciones de columnas de Dataverse
+explanation:
+  correct: Plans y los plan agents analizan una descripción del problema para preparar requisitos, roles,
+    un modelo de datos de Dataverse y componentes de solución recomendados.
+  wrong:
+    b: Las plantillas de pantalla ayudan a diseñar una interfaz de lienzo. No planifican roles, datos
+      y varios componentes de solución.
+    c: Los grabadores de flujos de escritorio registran interacciones con una interfaz. No producen una
+      arquitectura de solución de Power Platform.
+    d: Los conjuntos de opciones definen valores para columnas. No planifican la solución completa.

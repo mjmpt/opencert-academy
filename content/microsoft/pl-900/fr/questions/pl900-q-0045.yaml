@@ -1,0 +1,25 @@
+id: pl900-q-0045
+exam: pl-900
+lang: fr
+scenario: Une équipe des installations veut un formulaire fixe de cinq champs pour signaler des chaises
+  cassées, avec les mêmes étapes à chaque fois et aucune question de suivi.
+question: Pourquoi une application standard ou un formulaire peut-il être préférable à un agent Copilot
+  Studio dans ce cas ?
+options:
+- id: a
+  text: Les agents ne peuvent pas s'exécuter dans Microsoft Teams.
+- id: b
+  text: Les formulaires ne peuvent pas écrire dans Dataverse ni SharePoint.
+- id: c
+  text: Une saisie fixe est plus simple sans le détour par une conversation.
+- id: d
+  text: Les agents fonctionnent uniquement sur des sites publics anonymes.
+explanation:
+  correct: Les agents sont surtout utiles pour les questions variées en langage naturel et les conversations
+    guidées. Pour une saisie déterministe fixe, une application ou un formulaire standard est souvent
+    plus clair et plus facile à gérer.
+  wrong:
+    a: Copilot Studio prend en charge la publication d'agents dans Microsoft Teams.
+    b: Les formulaires Power Apps se connectent nativement à Dataverse, SharePoint et d'autres sources
+      prises en charge.
+    d: Les agents Copilot Studio servent souvent des employés internes avec une authentification.

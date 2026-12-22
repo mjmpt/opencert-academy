@@ -1,0 +1,21 @@
+id: pl900-q-0016
+exam: pl-900
+lang: ko
+scenario: 대학 IT 서비스 데스크는 매주 비밀번호 재설정, VPN 설정, 연구실 운영 시간에 관한 다양한 자연어 질문을 받습니다. 사용자가 같은 채팅에서 승인된 티켓 요청도 시작할 수 있기를
+  원합니다.
+question: 이 대화형 환경을 제공하도록 설계된 Power Platform 서비스는 무엇인가요?
+options:
+- id: a
+  text: Copilot Studio
+- id: b
+  text: Power Pages
+- id: c
+  text: Power Automate Desktop flow
+- id: d
+  text: Dataverse business rule
+explanation:
+  correct: Copilot Studio는 승인된 지식 원본을 사용해 대화형 질문을 처리하고 구성된 도구를 호출해 작업을 수행하는 에이전트를 만듭니다.
+  wrong:
+    b: Power Pages는 외부 웹 포털과 양식을 만듭니다. 그 자체로 대화형 에이전트 흐름을 제공하지 않습니다.
+    c: Desktop flow는 워크스테이션에서 기존 사용자 인터페이스 작업을 자동화하며 대화형 사용자 채팅을 처리하지 않습니다.
+    d: Dataverse business rule은 테이블 필드를 검증하거나 업데이트합니다. 여러 차례 대화나 도구 호출을 관리하지 않습니다.

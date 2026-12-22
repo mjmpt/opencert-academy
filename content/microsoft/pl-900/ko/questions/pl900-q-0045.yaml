@@ -1,0 +1,20 @@
+id: pl900-q-0045
+exam: pl-900
+lang: ko
+scenario: 시설 관리 팀은 직원이 고장 난 의자를 신고하는 데 항상 같은 다섯 필드를 사용하는 고정 양식을 원합니다. 후속 질문은 필요하지 않습니다.
+question: 이 경우 Copilot Studio 에이전트보다 표준 앱이나 양식이 나을 수 있는 이유는 무엇인가요?
+options:
+- id: a
+  text: 에이전트는 Microsoft Teams에서 실행할 수 없다
+- id: b
+  text: Form은 Dataverse나 SharePoint에 쓸 수 없다
+- id: c
+  text: 고정된 입력은 대화 부담 없이 더 간단하다
+- id: d
+  text: 에이전트는 익명 공개 사이트에서만 작동한다
+explanation:
+  correct: 에이전트는 다양한 자연어 질문과 안내 대화에서 가장 큰 가치를 제공합니다. 고정된 데이터 입력에는 표준 앱이나 양식이 더 명확하고 유지 관리하기 쉽습니다.
+  wrong:
+    a: Copilot Studio는 Microsoft Teams에 에이전트를 게시할 수 있습니다.
+    b: Power Apps 양식은 Dataverse, SharePoint 및 기타 지원되는 데이터 원본에 기본적으로 연결됩니다.
+    d: Copilot Studio 에이전트는 인증된 접근으로 내부 직원에게 제공되는 경우가 많습니다.

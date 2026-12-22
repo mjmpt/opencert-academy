@@ -1,0 +1,27 @@
+id: pl900-q-0017
+exam: pl-900
+lang: fr
+scenario: Un analyste compare le stockage de tickets de service dans une table SQL autonome à leur stockage
+  dans Microsoft Dataverse. L'équipe veut disposer d'une sécurité par rôle, de formulaires, de vues et
+  d'une validation réutilisable, sans devoir d'abord créer une couche d'application personnalisée.
+question: Quel est l'avantage clé de Dataverse dans ce scénario par rapport à une base de données traditionnelle
+  ?
+options:
+- id: a
+  text: Il empêche de définir des relations entre entités.
+- id: b
+  text: Il stocke les données de l'application uniquement sur des postes de travail locaux.
+- id: c
+  text: Il inclut des métadonnées, la sécurité et la logique métier.
+- id: d
+  text: Il supprime la nécessité de planifier les types ou la structure des tables.
+explanation:
+  correct: Au-delà du stockage de lignes, Dataverse fournit des métadonnées intégrées, des relations,
+    des formulaires, des vues, une sécurité fondée sur les rôles et une logique métier côté serveur conçue
+    pour les applications Power Platform.
+  wrong:
+    a: Dataverse prend en charge les relations un-à-plusieurs et plusieurs-à-plusieurs entre les tables.
+    b: Dataverse est une plateforme de données gérée hébergée dans le cloud, et non un stockage local
+      sur poste de travail.
+    d: Les créateurs doivent toujours modéliser les tables, les types de données de colonnes et les relations
+      afin de préserver la cohérence des données.

@@ -1,0 +1,20 @@
+id: pl900-q-0035
+exam: pl-900
+lang: zh-hant
+scenario: 會計文員將雲端試算表中的發票總額複製到一款沒有 API 或 Power Platform 連接器的舊版 Windows 計費軟體中。
+question: 哪種 Power Automate 流程適合自動執行此桌面使用者介面互動？
+options:
+- id: a
+  text: 排程雲端流程
+- id: b
+  text: 即時雲端流程
+- id: c
+  text: 桌面流程
+- id: d
+  text: Dataverse 業務規則
+explanation:
+  correct: 當沒有受支援的雲端連接器或 API 時，桌面流程可以自動執行與桌面應用程式之間的重複介面互動。
+  wrong:
+    a: 排程雲端流程會按定時計畫呼叫服務連接器，不能點選本機 Windows 應用程式中的控制項。
+    b: 即時雲端流程由使用者按鈕觸發並執行雲端動作，不會點選本機桌面介面。
+    d: Dataverse 業務規則對資料表記錄套用邏輯，無法操作舊版桌面軟體。

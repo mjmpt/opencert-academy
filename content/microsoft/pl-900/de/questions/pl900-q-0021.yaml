@@ -1,0 +1,23 @@
+id: pl900-q-0021
+exam: pl-900
+lang: de
+scenario: Ein Finanzteam erstellt und bearbeitet produktive Rechnungs-Apps in der Standardumgebung des Tenants.
+  Gestern unterbrach eine Teständerung während der Geschäftszeit echte Lieferantenzahlungen.
+question: Welche Governance-Praxis verhindert am direktesten, dass Experimente den Echtbetrieb stören?
+options:
+- id: a
+  text: Allen Benutzern Systemadministratorrechte geben.
+- id: b
+  text: Getrennte Entwicklungs-, Test- und Produktionsumgebungen verwenden.
+- id: c
+  text: Den Flow-Ausführungsverlauf deaktivieren, um Testfehler zu verbergen.
+- id: d
+  text: Produktiv im Anzeigenamen der aktiven App ergänzen.
+explanation:
+  correct: Dedizierte Umgebungen isolieren Ressourcen, Daten und Zugriff nach Lebenszyklusphase, sodass Experimente
+    der Maker von Produktionsworkloads getrennt bleiben.
+  wrong:
+    a: Umfangreiche Administratorrechte erhöhen das Risiko versehentlicher oder nicht autorisierter Änderungen in
+      der Live-Umgebung.
+    c: Das Ausblenden des Ausführungsverlaufs entfernt Fehlerbelege, verhindert aber keine Produktionsausfälle.
+    d: Eine Umbenennung isoliert weder Daten noch Verbindungen oder Berechtigungen von anderen Makern.

@@ -1,0 +1,23 @@
+id: pl900-q-0003
+exam: pl-900
+lang: es
+scenario: Un edificio puede tener muchas solicitudes y cada solicitud pertenece a un solo edificio. ¿Qué
+  elemento de datos representa esta relación?
+question: ¿Qué opción representa mejor esta estructura?
+options:
+- id: a
+  text: Una acción de conector
+- id: b
+  text: Una vista filtrada
+- id: c
+  text: Una etiqueta de formulario
+- id: d
+  text: Una relación uno a varios entre tablas
+explanation:
+  correct: Una relación uno a varios representa un edificio relacionado con varias filas de solicitudes.
+  wrong:
+    a: Una acción de conector ejecuta una operación en un servicio. No modela una relación entre registros
+      de edificios y solicitudes.
+    b: Una vista filtrada selecciona o presenta filas. No define cómo se relacionan los registros de dos
+      tablas.
+    c: Una etiqueta de formulario describe un control de la interfaz. No crea una relación entre registros.

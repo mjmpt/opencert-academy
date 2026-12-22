@@ -1,0 +1,20 @@
+id: pl900-q-0010
+exam: pl-900
+lang: zh-hans
+scenario: 每周报告应在每周一自动运行，无需人员启动。哪种流模式适合？
+question: 哪项最符合要求？
+options:
+- id: a
+  text: 由用户启动的桌面流
+- id: b
+  text: 即时云流
+- id: c
+  text: 无关的电子邮件触发器
+- id: d
+  text: 计划云流
+explanation:
+  correct: 计划云流会在定义的时间或周期运行。
+  wrong:
+    a: 由用户启动的桌面流不符合计划运行的云报告模式。
+    b: 即时流需要人员调用。
+    c: 无关的电子邮件不能满足每周计划运行的要求。

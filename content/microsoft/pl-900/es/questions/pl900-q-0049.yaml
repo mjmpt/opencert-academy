@@ -1,0 +1,23 @@
+id: pl900-q-0049
+exam: pl-900
+lang: es
+scenario: Un creador modifica las instrucciones y los vínculos de conocimiento de un agente de soporte
+  de TI en Copilot Studio. El personal que usa el agente en Microsoft Teams sigue recibiendo las respuestas
+  anteriores.
+question: ¿Cuál es la razón más probable por la que aún no se ve el comportamiento actualizado?
+options:
+- id: a
+  text: Los borradores guardados vencen después de cinco minutos
+- id: b
+  text: Teams no puede mostrar orígenes de conocimiento actualizados
+- id: c
+  text: Los cambios siguen en el borrador hasta que se publican en los canales
+- id: d
+  text: Los usuarios deben reinstalar Power Apps en sus equipos
+explanation:
+  correct: Los cambios en borrador de Copilot Studio se mantienen separados del agente publicado. Los
+    usuarios de canales como Teams ven las actualizaciones después de que el creador vuelve a publicar.
+  wrong:
+    a: Los cambios guardados no se explican por una caducidad de cinco minutos.
+    b: Teams puede mostrar un agente actualizado después de que se publique la nueva versión.
+    d: Los usuarios no necesitan reinstalar Power Apps para recibir la versión publicada del agente.

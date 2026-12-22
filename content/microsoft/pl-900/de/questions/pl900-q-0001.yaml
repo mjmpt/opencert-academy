@@ -1,0 +1,22 @@
+id: pl900-q-0001
+exam: pl-900
+lang: de
+scenario: Ein Serviceteam benötigt eine Aufgabenoberfläche und eine automatische Meldung nach einer fehlgeschlagenen
+  Prüfung. Welche Kombination passt?
+question: Welche Option erfüllt die Anforderung am besten?
+options:
+- id: a
+  text: Power Apps und Power Automate
+- id: b
+  text: Power Pages und Dataverse
+- id: c
+  text: Copilot Studio und Power Pages
+- id: d
+  text: Dataverse und eine Ansicht
+explanation:
+  correct: Power Apps kann die Aufgabenoberfläche bereitstellen, und Power Automate kann die Folgeaktion ausführen.
+  wrong:
+    b: Power Pages stellt eine Website bereit und Dataverse speichert Daten, aber keines davon allein bietet die
+      verlangte Kombination.
+    c: Copilot Studio erstellt dialogorientierte Agenten, und Power Pages erstellt Websites.
+    d: Dataverse speichert Datensätze und Ansichten stellen sie dar. Beides liefert nicht beide geforderten Funktionen.

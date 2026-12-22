@@ -1,0 +1,47 @@
+id: pl900-q-0033
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During exam preparation, a learner reads the PL-900 study guide bullet about creating AI-powered apps by using the new vibe experience.
+question: Which description best matches how the Power Apps vibe experience was designed to work?
+options:
+- id: a
+  text: An on-premises backup hardware appliance
+- id: b
+  text: An offline spreadsheet macro converter
+- id: c
+  text: A prompt-driven workspace combining plans, data models, and apps
+- id: d
+  text: A manual network firewall rule editor
+answer:
+- c
+explanation:
+  correct: The vibe experience combined plans, data models, and app creation in one workspace. A maker could describe a need, review a plan, and refine the generated app.
+  wrong:
+    a: It is a cloud-based AI app creation experience, not an on-premises backup appliance.
+    b: It focused on AI-generated business apps and data models, not offline spreadsheet macros.
+    d: Network firewall configuration is unrelated to Power Apps app authoring.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe creating AI-powered apps by using the new vibe experience
+- url: https://learn.microsoft.com/en-us/power-apps/vibe/create-app-data-plan
+  title: Create apps, data, and plans together using vibe (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - The new vibe experience in Power Apps combines plans, data models, and apps in a single design surface
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

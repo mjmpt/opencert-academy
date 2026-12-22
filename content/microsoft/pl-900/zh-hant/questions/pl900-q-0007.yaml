@@ -1,0 +1,20 @@
+id: pl900-q-0007
+exam: pl-900
+lang: zh-hant
+scenario: 倉庫員工需要一個手機螢幕，按自訂步驟輸入物品狀況和數量。哪種應用程式類型適合？
+question: 哪項最符合要求？
+options:
+- id: a
+  text: 畫布應用程式
+- id: b
+  text: 模型導向應用程式
+- id: c
+  text: Power Pages 網站
+- id: d
+  text: Copilot Studio 代理
+explanation:
+  correct: 畫布應用程式允許製作者圍繞工作流程自訂螢幕和控制項。
+  wrong:
+    b: 模型導向應用程式側重於 Dataverse 資料以及相關記錄組件。
+    c: Power Pages 提供網站體驗。
+    d: Copilot Studio 用於建立對話式代理。

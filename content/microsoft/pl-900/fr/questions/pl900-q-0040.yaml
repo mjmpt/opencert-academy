@@ -1,0 +1,25 @@
+id: pl900-q-0040
+exam: pl-900
+lang: fr
+scenario: Un coordinateur de site souhaite disposer sur son téléphone d'un bouton à toucher après une
+  ronde de sécurité afin de prévenir immédiatement le canal des installations. La ronde n'a pas lieu selon
+  un calendrier fixe.
+question: Quel modèle de déclencheur correspond à ce besoin ?
+options:
+- id: a
+  text: Déclencheur d'événement automatisé associé à une invitation d'agenda du vendredi
+- id: b
+  text: Déclencheur d'interface de bureau attendant le redémarrage d'un poste de travail
+- id: c
+  text: Déclencheur planifié qui s'exécute toutes les dix minutes toute la journée
+- id: d
+  text: Déclencheur instantané lancé manuellement par le coordinateur
+explanation:
+  correct: Un flux de cloud instantané démarre lorsqu'un utilisateur le lance explicitement, par exemple
+    en appuyant sur un bouton après une inspection ponctuelle.
+  wrong:
+    a: Un événement fondé sur l'agenda ne correspond pas aux rondes de sécurité non planifiées.
+    b: Le redémarrage d'un poste de travail n'a aucun rapport avec le signalement d'une ronde de sécurité
+      mobile terminée.
+    c: Une vérification toutes les dix minutes génère des notifications bruyantes ou prématurées qui ne
+      correspondent pas à la fin de la ronde.

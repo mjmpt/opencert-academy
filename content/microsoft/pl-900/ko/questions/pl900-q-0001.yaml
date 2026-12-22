@@ -1,0 +1,20 @@
+id: pl900-q-0001
+exam: pl-900
+lang: ko
+scenario: 서비스 팀은 작업용 화면과 검사를 통과하지 못했을 때 자동으로 알림을 보내는 기능이 필요합니다. 어떤 서비스 조합이 적합할까요?
+question: 요구사항에 가장 적합한 조합은 무엇인가요?
+options:
+- id: a
+  text: Power Apps와 Power Automate
+- id: b
+  text: Power Pages와 Dataverse
+- id: c
+  text: Copilot Studio와 Power Pages
+- id: d
+  text: Dataverse와 보기
+explanation:
+  correct: Power Apps는 작업용 화면을 제공하고 Power Automate는 후속 작업을 실행할 수 있습니다.
+  wrong:
+    b: Power Pages는 웹 사이트를 제공하고 Dataverse는 데이터를 저장하지만, 둘만으로 요청된 두 기능을 모두 제공하지는 않습니다.
+    c: Copilot Studio는 대화형 에이전트를 만들고 Power Pages는 웹 사이트를 만듭니다.
+    d: Dataverse는 레코드를 저장하고 보기는 레코드를 표시합니다. 두 기능을 모두 제공하지는 않습니다.

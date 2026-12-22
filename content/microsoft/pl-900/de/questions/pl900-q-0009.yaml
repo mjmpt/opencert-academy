@@ -1,0 +1,21 @@
+id: pl900-q-0009
+exam: pl-900
+lang: de
+scenario: Eine neue Forms-Antwort soll sofort einen Workflow starten, der einen Nachverfolgungsdatensatz erstellt.
+  Welches Flow-Muster passt?
+question: Welcher Flow-Typ ist passend?
+options:
+- id: a
+  text: Automated cloud flow
+- id: b
+  text: Scheduled cloud flow
+- id: c
+  text: Instant cloud flow
+- id: d
+  text: Desktop flow
+explanation:
+  correct: Ein Automated cloud flow startet bei einem Dienstereignis, zum Beispiel bei einer neuen Formularantwort.
+  wrong:
+    b: Ein Scheduled flow startet nach Zeitplan oder Wiederholung.
+    c: Ein Instant flow muss von einem Benutzer gestartet werden.
+    d: Ein Desktop flow automatisiert eine Computeroberfläche und wird für dieses Cloudereignis nicht benötigt.

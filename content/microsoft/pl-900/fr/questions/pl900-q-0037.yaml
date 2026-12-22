@@ -1,0 +1,27 @@
+id: pl900-q-0037
+exam: pl-900
+lang: fr
+scenario: Lorsqu'une nouvelle demande d'intégration est enregistrée dans une liste SharePoint, les ressources
+  humaines veulent que le responsable du recrutement reçoive une alerte concise dans Microsoft Teams et
+  un courriel de confirmation par Outlook.
+question: Quelle approche Power Automate convient à ce flux de travail entre services ?
+options:
+- id: a
+  text: Un flux de bureau qui ouvre les navigateurs chaque nuit
+- id: b
+  text: L'envoi manuel hebdomadaire par courriel d'une exportation de feuille de calcul
+- id: c
+  text: Un flux de cloud pour SharePoint, Teams et Outlook
+- id: d
+  text: Un formulaire Power Pages public sans action
+explanation:
+  correct: SharePoint, Teams et Outlook disposent tous de connecteurs cloud pris en charge. Un flux de
+    cloud automatisé peut donc se déclencher lorsqu'un élément est ajouté à la liste et envoyer immédiatement
+    les deux alertes.
+  wrong:
+    a: L'automatisation de l'interface de bureau est inutile et fragile, car des connecteurs cloud existent
+      déjà pour ces trois services.
+    b: Des exportations manuelles hebdomadaires ajoutent un délai et des tâches répétitives au lieu d'automatiser
+      l'événement.
+    d: Un site web public ne prévient pas les responsables du recrutement internes lorsqu'un élément est
+      ajouté à une liste SharePoint interne.

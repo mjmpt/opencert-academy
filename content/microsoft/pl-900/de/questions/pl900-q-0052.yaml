@@ -1,0 +1,24 @@
+id: pl900-q-0052
+exam: pl-900
+lang: de
+scenario: Vor der Veröffentlichung einer neuen Version eines Finanzrichtlinien-Agenten möchte der Verantwortliche
+  wiederholt prüfen, wie genau der Agent Routinefragen, mehrdeutige Fragen und Fragen außerhalb des Geltungsbereichs
+  behandelt, statt einige spontane Tests im Chat einzugeben.
+question: Welche Copilot Studio-Funktion unterstützt wiederholbare Qualitätsprüfungen vor der Veröffentlichung?
+options:
+- id: a
+  text: Strukturierte Agentenauswertungen mit erwarteten Ergebnissen ausführen
+- id: b
+  text: Das Sitzungsdiagramm des Agenten in eine Präsentation exportieren
+- id: c
+  text: Wissensquellen zu Spitzenzeiten vorübergehend deaktivieren
+- id: d
+  text: Die Symbolfarbe des Agenten in den Kanaleinstellungen ändern
+explanation:
+  correct: Mit Agentenauswertung können Verantwortliche wiederholbare Testfälle und erwartete Ergebnisse festlegen,
+    um Fundierung, Klarheit und den Umgang mit Fragen außerhalb des Bereichs vor der Veröffentlichung systematisch
+    zu bewerten.
+  wrong:
+    b: Frühere Sitzungszahlen fassen den bisherigen Verkehr zusammen und testen keine neue Version.
+    c: Das Deaktivieren von Wissensquellen entfernt die Fundierung, statt die Antwortqualität zu prüfen.
+    d: Änderungen am visuellen Branding messen weder Antwortgenauigkeit noch Richtlinieneinhaltung.

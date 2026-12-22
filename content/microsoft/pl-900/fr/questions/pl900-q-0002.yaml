@@ -1,0 +1,22 @@
+id: pl900-q-0002
+exam: pl-900
+lang: fr
+scenario: Les clients doivent envoyer des demandes par une expérience web publique. Quel service est conçu
+  pour le site ?
+question: Quelle option répond le mieux au besoin ?
+options:
+- id: a
+  text: Application pilotée par modèle
+- id: b
+  text: Power Pages
+- id: c
+  text: Flux de bureau
+- id: d
+  text: Vue Dataverse
+explanation:
+  correct: Power Pages prend en charge les sites web professionnels pour les interactions avec des utilisateurs
+    externes.
+  wrong:
+    a: Une application pilotée par modèle s'organise autour des données Dataverse et de ses composants.
+    c: Un flux de bureau automatise les tâches effectuées dans une interface informatique.
+    d: Une vue organise les enregistrements et ne fournit pas de site web public.

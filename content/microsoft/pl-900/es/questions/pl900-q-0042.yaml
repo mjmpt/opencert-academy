@@ -1,0 +1,25 @@
+id: pl900-q-0042
+exam: pl-900
+lang: es
+scenario: Un analista pide a la herramienta de IA que modifique un flujo de facturas de producción para
+  omitir números de proveedor duplicados. El resumen del diseñador parece correcto.
+question: ¿Qué enfoque de pruebas valida mejor el cambio asistido por IA antes de publicarlo?
+options:
+- id: a
+  text: Probar primero los casos normales, duplicados y de error
+- id: b
+  text: Eliminar el historial de ejecuciones anterior antes de revisarlo
+- id: c
+  text: Confiar en el texto del resumen como verificación completa
+- id: d
+  text: Probar una factura válida en producción
+explanation:
+  correct: Los cambios de condiciones generados por IA pueden pasar por alto casos límite. Validar las
+    rutas normales, duplicadas, incompletas y de error en un entorno que no sea de producción confirma
+    el comportamiento con menos riesgo.
+  wrong:
+    b: Eliminar el historial anterior no prueba que la nueva condición gestione correctamente las facturas
+      duplicadas.
+    c: Un resumen no demuestra que la configuración ni las rutas del flujo funcionen como se espera.
+    d: Una sola prueba válida en producción no cubre los duplicados ni los errores y puede afectar registros
+      reales.

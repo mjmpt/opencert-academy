@@ -1,0 +1,21 @@
+id: pl900-q-0003
+exam: pl-900
+lang: pt-br
+scenario: Um prédio pode ter muitas solicitações, e cada solicitação pertence a um prédio. Qual elemento de dados
+  representa isso?
+question: Qual opção atende melhor ao requisito?
+options:
+- id: a
+  text: Ação de connector
+- id: b
+  text: Exibição filtrada
+- id: c
+  text: Rótulo de formulário
+- id: d
+  text: Relacionamento um para muitos entre tabelas
+explanation:
+  correct: Um relacionamento um para muitos representa um prédio associado a várias linhas de solicitação.
+  wrong:
+    a: Um connector integra serviços e não representa o relacionamento entre tabelas.
+    b: Uma exibição filtra a apresentação e não define a associação.
+    c: Um formulário apresenta ou edita uma linha, mas não define o relacionamento.

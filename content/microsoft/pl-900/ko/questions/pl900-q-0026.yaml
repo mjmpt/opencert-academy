@@ -1,0 +1,21 @@
+id: pl900-q-0026
+exam: pl-900
+lang: ko
+scenario: 제작자는 공급업체 계약을 관리하기 위해 Model-driven app을 제안합니다. 그러나 조직은 계약을 기존 파일 공유에만 저장하며 Dataverse 테이블을 만들지 않으려 합니다.
+question: 이 제약 조건에서 Model-driven app이 적합하지 않은 이유는 무엇인가요?
+options:
+- id: a
+  text: 데이터 모델로 Dataverse가 필요하다
+- id: b
+  text: 테이블에 역할 기반 보안이 없다
+- id: c
+  text: 브라우저에서 레코드 목록을 표시할 수 없다
+- id: d
+  text: 휴대전화 화면에서만 실행된다
+explanation:
+  correct: Model-driven app은 Dataverse 테이블, 관계, Form, View, Dashboard를 기반으로 만듭니다. Dataverse가 없으면 해당 앱 구조를 지원할 수
+    없습니다.
+  wrong:
+    b: Model-driven app은 Dataverse 역할 기반 보안과 통합됩니다.
+    c: Model-driven app은 구조화된 관련 레코드를 데스크톱 브라우저에서 확인하는 데 적합합니다.
+    d: Model-driven app은 휴대전화에 한정되지 않고 웹 브라우저와 모바일 장치에 반응형으로 표시됩니다.

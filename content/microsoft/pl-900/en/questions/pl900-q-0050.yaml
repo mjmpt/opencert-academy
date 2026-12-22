@@ -1,0 +1,42 @@
+id: pl900-q-0050
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A benefits agent handled 4,000 sessions last month, which looks high on an adoption chart. However, the HR desk reports an increase in escalations from frustrated employees receiving wrong answers.
+question: What does this gap tell the agent owner about usage monitoring?
+options:
+- id: a
+  text: High volume alone proves answers are accurate.
+- id: b
+  text: Pair adoption with quality and feedback data.
+- id: c
+  text: Stop tracking sessions since volume lacks value.
+- id: d
+  text: Add unreviewed channels to lift total quality.
+answer:
+- b
+explanation:
+  correct: Session volume shows adoption, not correctness. Owners should pair usage metrics with user feedback, failed tool calls, unanswered topics, and escalation patterns.
+  wrong:
+    a: Users may open many sessions precisely because answers are confusing or incomplete.
+    c: Volume still matters for capacity, adoption tracking, and credit or resource planning.
+    d: Expanding to more channels spreads incorrect answers to more users without fixing quality.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how to monitor Copilot Studio agent usage and adoption
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

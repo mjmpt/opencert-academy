@@ -1,0 +1,27 @@
+id: pl900-q-0047
+exam: pl-900
+lang: it
+scenario: Un team IT prevede di collegare un server Model Context Protocol (MCP) come strumento per un
+  agente di Copilot Studio, affinché l’agente possa cercare lo stato dei ticket e avviare controlli diagnostici.
+question: Quale passaggio di governance richiede la documentazione Microsoft prima di affidarsi a quel
+  server MCP?
+options:
+- id: a
+  text: Collegare qualsiasi server MCP pubblico senza esaminarne il gestore.
+- id: b
+  text: Rimandare la revisione dell’elenco degli strumenti finché gli utenti non segnalano azioni impreviste.
+- id: c
+  text: Usare solo un server MCP attendibile e controllare l’elenco degli strumenti esposti.
+- id: d
+  text: Concedere al server diritti di amministratore a livello di tenant affinché gli strumenti futuri
+    non abbiano problemi.
+explanation:
+  correct: I maker devono collegare solo server MCP attendibili, verificare chi li gestisce e come si
+    autenticano, quindi esaminare attentamente gli strumenti esposti ogni volta che il server viene collegato
+    o aggiornato.
+  wrong:
+    a: Server esterni non attendibili possono esporre operazioni dannose, inaffidabili o non autorizzate.
+    b: Esaminare prima gli strumenti disponibili evita di esporre agli utenti operazioni di scrittura
+      o eliminazione non previste.
+    d: Anche per le connessioni agli strumenti MCP vale il principio del privilegio minimo. I diritti
+      di amministratore per tutto il tenant aumentano il rischio.

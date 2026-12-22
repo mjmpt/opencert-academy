@@ -1,0 +1,21 @@
+id: pl900-q-0028
+exam: pl-900
+lang: zh-hans
+scenario: 前端工程团队已经使用 Visual Studio Code 和 Git，以 React 和 TypeScript 构建 Web 应用。团队希望在 Power Platform 治理下托管应用，使用
+  Microsoft Entra 登录，并沿用现有连接器策略。
+question: 哪项 Power Apps 功能面向这种代码优先的开发场景？
+options:
+- id: a
+  text: Dataverse 业务规则
+- id: b
+  text: Power Apps 代码应用
+- id: c
+  text: 计划云流
+- id: d
+  text: 智能体评估套件
+explanation:
+  correct: Power Apps 代码应用让开发人员使用标准代码优先 IDE 和框架构建自定义 Web 前端，同时在 Power Platform 身份验证、连接器和治理体系中运行。
+  wrong:
+    a: 业务规则在 Dataverse 中定义无代码记录逻辑，不用于托管自定义 React Web 应用。
+    c: 计划云流按周期运行后台作业，不用于托管前端 Web 框架。
+    d: 智能体评估套件用于测试 Copilot Studio 智能体回答，不测试开发人员的自定义 Web 应用。

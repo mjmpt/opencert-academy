@@ -1,0 +1,25 @@
+id: pl900-q-0040
+exam: pl-900
+lang: it
+scenario: Un coordinatore di struttura vuole un pulsante sul telefono da toccare al termine di un giro
+  di controllo della sicurezza, per avvisare subito il canale delle strutture. Il giro non avviene secondo
+  un orario fisso.
+question: Quale schema di trigger corrisponde a questa esigenza?
+options:
+- id: a
+  text: Trigger automatico di evento collegato a un invito di calendario del venerdì
+- id: b
+  text: Trigger desktop in attesa del riavvio di una workstation
+- id: c
+  text: Trigger pianificato che viene eseguito ogni dieci minuti per tutto il giorno
+- id: d
+  text: Trigger istantaneo avviato manualmente dal coordinatore
+explanation:
+  correct: Un flusso cloud istantaneo parte quando un utente lo richiama esplicitamente, ad esempio premendo
+    un pulsante dopo un’ispezione non pianificata.
+  wrong:
+    a: Un evento basato sul calendario non corrisponde a controlli di sicurezza senza orario fisso.
+    b: Il riavvio di una workstation non è pertinente alla segnalazione del completamento di un controllo
+      mobile.
+    c: Un controllo ogni dieci minuti crea notifiche inutili o premature, senza rispettare il momento
+      in cui termina il giro.

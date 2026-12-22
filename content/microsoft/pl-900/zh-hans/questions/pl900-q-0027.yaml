@@ -1,0 +1,20 @@
+id: pl900-q-0027
+exam: pl-900
+lang: zh-hans
+scenario: 业务分析师希望根据书面问题陈述和流程图启动多组件项目，让 AI 在创建单个资产之前，一并建议用户角色、Dataverse 表、应用和流。
+question: 哪项 Power Apps 功能专为这种端到端规划流程设计？
+options:
+- id: a
+  text: Power Apps 中的计划代理
+- id: b
+  text: 画布应用屏幕模板
+- id: c
+  text: Power Automate 桌面记录器
+- id: d
+  text: Dataverse 列选项集
+explanation:
+  correct: 计划和计划代理会分析业务问题描述，起草需求、用户角色、Dataverse 数据模型以及推荐的解决方案组件。
+  wrong:
+    b: 画布模板用于设计单个应用屏幕，不会一并规划角色、表、流和智能体。
+    c: 桌面记录器会记录 Windows 应用中的点击操作，不会生成解决方案计划。
+    d: 选项集定义一列允许的值，不会设计包含多个服务的整体解决方案蓝图。

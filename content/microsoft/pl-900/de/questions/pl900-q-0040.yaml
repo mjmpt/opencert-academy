@@ -1,0 +1,23 @@
+id: pl900-q-0040
+exam: pl-900
+lang: de
+scenario: Ein Standortkoordinator möchte nach einer Sicherheitsbegehung auf seinem Telefon eine Schaltfläche drücken,
+  damit sofort eine Meldung an den Gebäudekanal gesendet wird. Die Begehung findet nicht nach einem festen Zeitplan
+  statt.
+question: Welches Trigger-Muster passt dazu?
+options:
+- id: a
+  text: Automatischer Ereignistrigger für eine Kalendereinladung am Freitag
+- id: b
+  text: Desktop-UI-Trigger nach dem Neustart einer Arbeitsstation
+- id: c
+  text: Geplanter Trigger, der den ganzen Tag alle zehn Minuten läuft
+- id: d
+  text: Manuell vom Koordinator gestarteter Instant-Trigger
+explanation:
+  correct: Ein Instant cloud flow startet, wenn ein Benutzer ihn ausdrücklich aufruft, etwa über eine Schaltfläche
+    nach einer ungeplanten Begehung.
+  wrong:
+    a: Ein Kalendereinladungsereignis passt nicht zu ungeplanten Sicherheitsbegehungen.
+    b: Ein Neustart der Arbeitsstation hat nichts mit dem Melden einer abgeschlossenen mobilen Begehung zu tun.
+    c: Abfragen alle zehn Minuten erzeugen unpassende oder verfrühte Meldungen, unabhängig vom Abschluss der Begehung.

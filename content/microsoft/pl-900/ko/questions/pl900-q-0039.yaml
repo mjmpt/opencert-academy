@@ -1,0 +1,20 @@
+id: pl900-q-0039
+exam: pl-900
+lang: ko
+scenario: 새 제작자가 Power Automate에서 Cloud flow를 만들고 새 항목용 SharePoint 트리거를 추가했습니다. 후속 단계를 추가하기 전에 저장하자 저장이 거부됩니다.
+question: Cloud flow를 저장하려면 최소한 어떤 요소가 있어야 하나요?
+options:
+- id: a
+  text: 승인 단계 두 개와 Desktop flow 하나
+- id: b
+  text: 트리거 한 개와 작업 한 개 이상
+- id: c
+  text: 트리거 없이 Connector 작업 세 개
+- id: d
+  text: Dataverse 테이블과 Power Pages 사이트
+explanation:
+  correct: 트리거는 Cloud flow를 시작하고 작업은 실행할 일을 수행합니다. Cloud flow를 저장하려면 최소한 트리거 한 개와 작업 한 개가 필요합니다.
+  wrong:
+    a: Approval과 Desktop flow는 선택 기능이며 Flow 저장에 필요한 최소 요건이 아닙니다.
+    c: Flow가 시작되는 조건을 정의할 트리거가 없으면 실행할 수 없습니다.
+    d: Cloud flow는 Dataverse나 Power Pages 없이도 여러 Connector를 사용할 수 있습니다.

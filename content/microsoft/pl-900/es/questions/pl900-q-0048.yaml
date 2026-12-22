@@ -1,0 +1,23 @@
+id: pl900-q-0048
+exam: pl-900
+lang: es
+scenario: Un agente de Recursos Humanos tiene una herramienta configurada para enviar una solicitud formal
+  de cancelación de vacaciones al sistema de nómina. Durante las pruebas, un mensaje ambiguo activa la
+  herramienta antes de confirmar las fechas con el usuario.
+question: ¿Qué control reduce este riesgo antes de publicar el agente?
+options:
+- id: a
+  text: Quitar los orígenes de conocimiento para acelerar las acciones
+- id: b
+  text: Solicitar confirmación y probar las rutas de rechazo
+- id: c
+  text: Publicar el agente ampliamente para que los usuarios lo prueben en producción
+- id: d
+  text: Ampliar los permisos para editar periodos bloqueados
+explanation:
+  correct: Las herramientas que realizan acciones deben usar permisos limitados, validar las entradas,
+    pedir confirmación antes de cambios importantes y probar casos incompletos o rechazados.
+  wrong:
+    a: Quitar conocimiento no confirma las fechas ni protege la herramienta de una activación prematura.
+    c: Publicar ampliamente traslada una prueba incompleta a los usuarios de producción.
+    d: Ampliar los permisos puede aumentar el impacto de una acción incorrecta.

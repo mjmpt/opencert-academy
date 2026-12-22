@@ -1,0 +1,24 @@
+id: pl900-q-0014
+exam: pl-900
+lang: de
+scenario: Ein Einzelhandelsteam möchte, dass ein Power Automate-Flow neue SharePoint-Vorfälle liest und Zusammenfassungen
+  an Microsoft Teams sendet, ohne eigenen HTTP-Integrationscode zu schreiben.
+question: Welche Power Platform-Funktion ermöglicht dem Flow, Vorgänge in beiden Diensten aufzurufen?
+options:
+- id: a
+  text: Dataverse-Ansichten
+- id: b
+  text: Tabellenformulare
+- id: c
+  text: Pipelines
+- id: d
+  text: Connectors
+explanation:
+  correct: Connectors bilden die Brücke, über die Apps und Flows unterstützte Trigger und Aktionen aus Diensten
+    wie SharePoint und Teams verwenden.
+  wrong:
+    a: Dataverse-Ansichten filtern und zeigen Tabellenzeilen. Sie verbinden Flows nicht mit externen Diensten.
+    b: Tabellenformulare stellen Oberflächen zum Anzeigen oder Bearbeiten von Datensätzen in einer App bereit, keine
+      Dienstintegration.
+    c: Pipelines verschieben paketierte Lösungen für ALM zwischen Umgebungen. Sie rufen keine SharePoint- oder Teams-Aktionen
+      zur Laufzeit auf.

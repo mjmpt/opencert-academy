@@ -1,0 +1,26 @@
+id: pl900-q-0054
+exam: pl-900
+lang: pt-br
+scenario: Duas semanas após o lançamento, o responsável de RH atualiza o PDF de políticas de licença usado como
+  fonte de conhecimento e ajusta as instruções de escalação do agente.
+question: O que o responsável deve fazer em seguida para confirmar que o agente ainda atende às expectativas de
+  qualidade?
+options:
+- id: a
+  text: Supor que as respostas melhoraram sem testar.
+- id: b
+  text: Executar novamente a suíte com vários tipos de prompts.
+- id: c
+  text: Excluir a suíte de testes após o primeiro lançamento.
+- id: d
+  text: Desativar a escalação para manter as conversas dentro do agente.
+explanation:
+  correct: Atualizar fontes de conhecimento ou instruções pode alterar respostas em muitos cenários. Executar novamente
+    a suíte de avaliação confirma o comportamento esperado antes de publicar a atualização.
+  wrong:
+    a: Atualizar um documento ou instrução pode alterar os fatos recuperados e interagir de forma inesperada com
+      instruções revisadas.
+    c: Suítes de avaliação são recursos contínuos de regressão, não listas de verificação usadas apenas no primeiro
+      lançamento.
+    d: Remover caminhos de escalação deixa os usuários sem suporte quando o agente encontra solicitações não suportadas
+      ou sensíveis.

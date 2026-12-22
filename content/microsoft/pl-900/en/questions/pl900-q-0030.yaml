@@ -1,0 +1,48 @@
+id: pl900-q-0030
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After Copilot drafts an equipment checkout table and canvas app, the coordinator notices that the Dataverse table lacks a Return Date column and a Condition choice column.
+question: Which action uses Copilot to add the missing fields while keeping the generated table under review?
+options:
+- id: a
+  text: Add input controls to the canvas app and leave the Dataverse table unchanged.
+- id: b
+  text: Use the Copilot panel's Change option to add columns, then review the table.
+- id: c
+  text: Configure a Dataverse view to create the missing columns.
+- id: d
+  text: Use a cloud flow to create the columns after each record is submitted.
+answer:
+- b
+explanation:
+  correct: The Copilot panel can add or change table columns from a natural-language request. The maker should review the generated schema and sample data before saving.
+  wrong:
+    a: Canvas controls collect input, but they do not add persistent columns to the Dataverse table.
+    c: A view can display selected records and existing columns, but it does not change a table schema.
+    d: A cloud flow can act on records, but this request is to change the table schema in the authoring workspace.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how to use AI to create a canvas app
+- url: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/ai-conversations-create-app
+  title: Build apps through conversation with Copilot (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Copilot panel provides three options to help you get started
+  - Copilot adds two new columns called Start Time and End Time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

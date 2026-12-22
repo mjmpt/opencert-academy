@@ -1,0 +1,25 @@
+id: pl900-q-0025
+exam: pl-900
+lang: es
+scenario: Los técnicos de campo necesitan una pantalla de tableta con marca personalizada, captura de
+  cámara y una secuencia paso a paso conectada a una lista de SharePoint existente. No quieren trasladar
+  los datos a Dataverse.
+question: ¿Qué tipo de aplicación de Power Apps se ajusta al requisito?
+options:
+- id: a
+  text: Una aplicación basada en modelos
+- id: b
+  text: Un sitio de Power Pages
+- id: c
+  text: Una aplicación de lienzo
+- id: d
+  text: Un flujo de escritorio
+explanation:
+  correct: Las aplicaciones de lienzo permiten al creador controlar las pantallas, la navegación y los
+    controles, y conectarse a orígenes compatibles como SharePoint.
+  wrong:
+    a: Las aplicaciones basadas en modelos se construyen sobre tablas de Dataverse y no se ajustan a la
+      restricción de mantener los datos solo en SharePoint.
+    b: Power Pages está orientado a sitios web empresariales, no a una interfaz de tableta interna para
+      técnicos.
+    d: Un flujo de escritorio automatiza una interfaz de usuario. No crea la pantalla de aplicación solicitada.

@@ -1,0 +1,22 @@
+id: pl900-q-0051
+exam: pl-900
+lang: pt-br
+scenario: Um agente é publicado no Microsoft Teams e em uma página web interna. O total de sessões parece estável,
+  mas funcionários da página web enviam muito mais avaliações negativas que os usuários do Teams.
+question: Como o responsável deve investigar o problema usando dados de monitoramento?
+options:
+- id: a
+  text: Calcular a média dos canais e ignorar comentários.
+- id: b
+  text: Comparar os canais e inspecionar conversas com notas baixas.
+- id: c
+  text: Desativar avaliações negativas nas configurações.
+- id: d
+  text: Renomear e republicar sem ler os logs.
+explanation:
+  correct: Revisar análises específicas por canal junto com reações negativas e transcrições ajuda a identificar
+    se o problema é exclusivo do público, da autenticação ou das perguntas de um canal.
+  wrong:
+    a: Misturar os canais oculta problemas localizados que afetam usuários da página web.
+    c: Remover o feedback elimina evidências de diagnóstico sem melhorar a experiência dos usuários.
+    d: Renomear o agente não resolve o problema subjacente de conhecimento ou canal.

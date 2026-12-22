@@ -1,0 +1,27 @@
+id: pl900-q-0015
+exam: pl-900
+lang: it
+scenario: Un piccolo team operativo ha poca esperienza nella creazione di soluzioni e vuole velocizzare
+  la bozza iniziale di tabelle, layout di app e passaggi dei flussi di lavoro partendo da descrizioni
+  in linguaggio naturale, mantenendo la revisione umana prima del rilascio.
+question: Quale affermazione descrive meglio il valore aziendale delle funzionalità Copilot e dell’IA
+  generativa in Power Platform?
+options:
+- id: a
+  text: Eliminano i ruoli di sicurezza e le autorizzazioni.
+- id: b
+  text: Sostituiscono le fasi di test e approvazione delle modifiche.
+- id: c
+  text: Trasformano ogni applicazione desktop in un’API web.
+- id: d
+  text: Aiutano i maker a preparare bozze di soluzioni in linguaggio naturale.
+explanation:
+  correct: Le funzionalità Copilot e dell’IA generativa aiutano i maker a partire più rapidamente da richieste
+    in linguaggio naturale e a perfezionare le bozze. I maker devono comunque verificare la logica, la
+    sicurezza e l’accuratezza.
+  wrong:
+    a: I ruoli di sicurezza e le autorizzazioni sui dati restano necessari. Le funzionalità di IA non
+      rimuovono i controlli di autorizzazione.
+    b: I componenti generati sono bozze. I team devono comunque testare il comportamento, convalidare
+      le regole dei dati e approvare i rilasci.
+    c: L’IA generativa non trasforma automaticamente programmi desktop arbitrari in API web supportate.

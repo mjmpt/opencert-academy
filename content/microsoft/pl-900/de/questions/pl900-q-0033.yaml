@@ -1,0 +1,22 @@
+id: pl900-q-0033
+exam: pl-900
+lang: de
+scenario: Bei der Prüfungsvorbereitung liest eine Person im PL-900-Lernleitfaden den Punkt zum Erstellen KI-gestützter
+  Apps mit der neuen Vibe-Erfahrung.
+question: Welche Beschreibung entspricht am besten dem vorgesehenen Zweck der Power Apps Vibe-Erfahrung?
+options:
+- id: a
+  text: Ein lokales Backup-Hardwaregerät
+- id: b
+  text: Ein Offline-Konverter für Tabellenmakros
+- id: c
+  text: Ein promptgesteuerter Arbeitsbereich, der Pläne, Datenmodelle und Apps verbindet
+- id: d
+  text: Ein Editor für manuelle Netzwerkfirewallregeln
+explanation:
+  correct: Die Vibe-Erfahrung verband Pläne, Datenmodelle und App-Erstellung in einem Arbeitsbereich. Maker konnten
+    einen Bedarf beschreiben, einen Plan prüfen und die generierte App verfeinern.
+  wrong:
+    a: Es handelt sich um eine cloudbasierte KI-Erfahrung zur App-Erstellung, nicht um ein lokales Backupgerät.
+    b: Der Schwerpunkt lag auf KI-generierten Geschäfts-Apps und Datenmodellen, nicht auf Offline-Tabellenmakros.
+    d: Die Konfiguration von Netzwerkfirewalls hat nichts mit der App-Erstellung in Power Apps zu tun.

@@ -1,0 +1,23 @@
+id: pl900-q-0024
+exam: pl-900
+lang: de
+scenario: Eine Abteilung verpackt Apps, Tabellen und Flows in einer Power Platform-Lösung. Sie möchte getestete
+  Änderungen wiederholbar und administrativ gesteuert aus der Entwicklung in den Test und dann in die Produktion
+  übernehmen, ohne ZIP-Dateien manuell zu exportieren.
+question: Welche Power Platform-Funktion unterstützt diesen gestuften Bereitstellungspfad?
+options:
+- id: a
+  text: Dataverse-Lookup-Spalten
+- id: b
+  text: DLP-Connectorgruppen
+- id: c
+  text: Canvas app-Galerien
+- id: d
+  text: Power Platform-Pipelines
+explanation:
+  correct: Pipelines bieten einen integrierten ALM-Bereitstellungspfad, der paketierte Lösungen durch konfigurierte
+    Umgebungsphasen mit zentraler Governance verschiebt.
+  wrong:
+    a: Lookup-Spalten verknüpfen zugehörige Datensätze in Dataverse-Tabellen. Sie stellen keine Lösungen bereit.
+    b: DLP-Richtlinien beschränken, welche Connectors Maker kombinieren können. Sie koordinieren keine Umgebungsfreigaben.
+    c: Galerien zeigen Listen auf einem Canvas app-Bildschirm und haben keine Funktion im Release-Management.

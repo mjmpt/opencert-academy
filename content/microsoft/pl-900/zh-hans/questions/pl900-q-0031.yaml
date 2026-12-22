@@ -1,0 +1,20 @@
+id: pl900-q-0031
+exam: pl-900
+lang: zh-hans
+scenario: 理赔经理希望使用模型驱动应用审查理赔、理赔员和赔付。制作者没有从零开始创建每个表、关系、窗体和视图，而是先使用 AI 生成的计划。
+question: 为什么模型驱动应用的 AI 辅助方法仍然从数据模型开始？
+options:
+- id: a
+  text: 窗体、视图和菜单从 Dataverse 派生。
+- id: b
+  text: 它们不能显示菜单、图表或仪表板。
+- id: c
+  text: 它们将所有记录存储在浏览器 Cookie 中。
+- id: d
+  text: AI 只能生成自定义 CSS 样式表。
+explanation:
+  correct: 模型驱动应用围绕 Dataverse 数据模型构建。先生成并验证表和关系，平台才能呈现匹配的窗体和视图。
+  wrong:
+    b: 模型驱动应用原生支持站点地图、导航菜单、图表和仪表板。
+    c: 数据存储在 Dataverse 中，而不是客户端浏览器 Cookie 中。
+    d: 模型驱动应用侧重于由架构驱动的组件，而不是任意自定义 CSS 文件。

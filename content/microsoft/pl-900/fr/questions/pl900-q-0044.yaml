@@ -1,0 +1,28 @@
+id: pl900-q-0044
+exam: pl-900
+lang: fr
+scenario: Après une mise à jour de l'ERP hérité, un bouton Enregistrer a changé de position et un flux
+  de bureau échoue à l'exécution. Le créateur utilise l'assistance IA pour proposer une réparation et
+  un sélecteur d'interface mis à jour.
+question: Que doit vérifier le créateur avant de réactiver le flux de bureau réparé pour des exécutions
+  sans surveillance ?
+options:
+- id: a
+  text: Vérifier uniquement que l'instruction de réparation est bien formulée.
+- id: b
+  text: Accorder des droits d'administrateur local sur tous les serveurs.
+- id: c
+  text: Désactiver la journalisation afin de faire disparaître les avertissements.
+- id: d
+  text: Tester les sélecteurs réparés et vérifier la surveillance.
+explanation:
+  correct: L'automatisation par interface dépend des changements d'interface, du minutage et de l'état
+    de session. Tester le flux réparé sur des données d'exemple et vérifier la surveillance sécurisent
+    son exécution sans surveillance.
+  wrong:
+    a: La qualité rédactionnelle de l'instruction ne confirme pas que l'élément d'interface réparé cible
+      réellement le bon bouton.
+    b: Des droits d'administrateur étendus augmentent les conséquences d'un clic incorrect ou d'un comportement
+      anormal.
+    c: Désactiver les journaux empêche les opérateurs de voir les prochaines pannes provoquées par une
+      mise à jour de l'interface.

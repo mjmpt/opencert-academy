@@ -1,0 +1,26 @@
+id: pl900-q-0050
+exam: pl-900
+lang: it
+scenario: Un agente per i benefit ha gestito 4.000 sessioni il mese scorso, un valore che appare alto
+  in un grafico di adozione. Tuttavia, il servizio risorse umane segnala un aumento delle escalation da
+  parte di dipendenti frustrati che ricevono risposte errate.
+question: Che cosa indica questa discrepanza al responsabile dell’agente sul monitoraggio dell’utilizzo?
+options:
+- id: a
+  text: Un volume elevato dimostra da solo che le risposte sono accurate.
+- id: b
+  text: Affiancare i dati di adozione a quelli sulla qualità e sui feedback.
+- id: c
+  text: Smettere di monitorare le sessioni perché il volume non è utile.
+- id: d
+  text: Aggiungere canali non revisionati per migliorare la qualità complessiva.
+explanation:
+  correct: Il volume delle sessioni misura l’adozione, non la correttezza. I responsabili dovrebbero affiancare
+    alle metriche di utilizzo i feedback degli utenti, le chiamate agli strumenti non riuscite, gli argomenti
+    senza risposta e le tendenze delle escalation.
+  wrong:
+    a: Gli utenti possono avviare molte sessioni proprio perché le risposte sono confuse o incomplete.
+    c: Il volume resta utile per la capacità, il monitoraggio dell’adozione e la pianificazione di crediti
+      o risorse.
+    d: Estendere l’agente a più canali diffonde risposte errate a più utenti senza risolvere i problemi
+      di qualità.

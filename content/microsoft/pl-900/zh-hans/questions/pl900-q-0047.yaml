@@ -1,0 +1,20 @@
+id: pl900-q-0047
+exam: pl-900
+lang: zh-hans
+scenario: IT 团队计划将 Model Context Protocol (MCP) 服务器连接为 Copilot Studio 智能体的工具，以便查询工单状态并触发诊断检查。
+question: Microsoft 文档要求在使用 MCP 服务器之前执行哪项治理步骤？
+options:
+- id: a
+  text: 连接任何公开列出的 MCP 服务器，不检查运营方。
+- id: b
+  text: 用户报告意外操作后再审查服务器工具列表。
+- id: c
+  text: 只使用可信的 MCP 服务器，并审查其公开的工具列表。
+- id: d
+  text: 授予服务器整个租户的管理员权限，避免将来工具故障。
+explanation:
+  correct: 制作者应只连接可信的 MCP 服务器，确认运营方和身份验证方式，并在连接或更新服务器时仔细审查公开工具列表。
+  wrong:
+    a: 不可信的外部服务器可能提供恶意、不可靠或未经授权的操作。
+    b: 提前检查可用工具可以避免向用户暴露非预期的写入或删除操作。
+    d: MCP 工具连接也适用最小权限原则；租户范围的管理员权限会增加风险。

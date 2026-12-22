@@ -1,0 +1,27 @@
+id: pl900-q-0041
+exam: pl-900
+lang: it
+scenario: 'Un maker inserisce in Power Automate AI assistance una richiesta in linguaggio semplice: avvisare
+  il team operativo in Teams quando viene creato in SharePoint un ticket ad alta priorità. L’assistente
+  genera una bozza di flusso con trigger, condizione e azione Teams.'
+question: Qual è il passaggio successivo che il maker deve completare prima di attivare il flusso per
+  i ticket reali?
+options:
+- id: a
+  text: Verificare le connessioni, il sito, le regole e il canale.
+- id: b
+  text: Rimuovere il trigger affinché le condizioni si ripetano all’infinito.
+- id: c
+  text: Attivare il flusso senza aprire i parametri.
+- id: d
+  text: Condividere il flusso con utenti esterni anonimi.
+explanation:
+  correct: Le bozze dell’IA propongono una struttura, ma il maker deve configurare e controllare i riferimenti
+    alle connessioni, gli identificatori dell’elenco, la logica della condizione di priorità e il canale
+    Teams di destinazione.
+  wrong:
+    b: Ogni flusso cloud richiede un trigger valido per avviare l’esecuzione.
+    c: Parametri non verificati e connessioni mancanti causano errori in esecuzione o inviano avvisi alla
+      destinazione sbagliata.
+    d: Concedere a utenti anonimi diritti di modifica espone i flussi di lavoro dell’organizzazione e
+      viola la governance degli accessi.

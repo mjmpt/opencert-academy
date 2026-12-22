@@ -1,0 +1,20 @@
+id: pl900-q-0035
+exam: pl-900
+lang: ko
+scenario: 회계 담당자는 클라우드 스프레드시트에서 송장 합계를 복사해 API나 Power Platform Connector가 없는 기존 Windows 청구 프로그램에 입력합니다.
+question: 이 데스크톱 사용자 인터페이스 작업을 자동화하도록 만들어진 Power Automate Flow 유형은 무엇인가요?
+options:
+- id: a
+  text: Scheduled cloud flow
+- id: b
+  text: Instant cloud flow
+- id: c
+  text: Desktop flow
+- id: d
+  text: Dataverse business rule
+explanation:
+  correct: 지원되는 클라우드 Connector나 API가 없을 때 Desktop flow는 데스크톱 앱과 반복적인 UI 상호작용을 자동화합니다.
+  wrong:
+    a: Scheduled cloud flow는 일정에 맞춰 서비스 Connector를 호출하며 로컬 Windows 앱의 컨트롤을 클릭하지 않습니다.
+    b: Instant cloud flow는 사용자가 단추를 눌렀을 때 클라우드 작업을 실행하며 로컬 데스크톱 UI를 클릭하지 않습니다.
+    d: Dataverse business rule은 테이블 레코드에 논리를 적용하며 기존 데스크톱 소프트웨어를 조작하지 않습니다.

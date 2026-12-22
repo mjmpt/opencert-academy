@@ -1,0 +1,24 @@
+id: pl900-q-0017
+exam: pl-900
+lang: it
+scenario: Un analista confronta l’archiviazione dei ticket di assistenza in una tabella SQL autonoma con
+  quella in Microsoft Dataverse. Il team vuole sicurezza basata sui ruoli, moduli, visualizzazioni e convalida
+  riutilizzabile integrate, senza dover prima creare un livello applicativo personalizzato.
+question: Qual è il vantaggio principale di Dataverse rispetto a un database tradizionale in questo scenario?
+options:
+- id: a
+  text: Impedisce di definire relazioni tra entità.
+- id: b
+  text: Archivia i dati dell’applicazione solo sui computer locali.
+- id: c
+  text: Include metadati, sicurezza e logica aziendale.
+- id: d
+  text: Elimina la necessità di pianificare i tipi di dati e la struttura delle tabelle.
+explanation:
+  correct: Oltre ad archiviare righe, Dataverse fornisce metadati integrati, relazioni, moduli, visualizzazioni,
+    sicurezza basata sui ruoli e logica aziendale lato server progettati per le app di Power Platform.
+  wrong:
+    a: Dataverse supporta relazioni uno-a-molti e molti-a-molti tra tabelle.
+    b: Dataverse è una piattaforma dati gestita nel cloud, non un archivio locale per computer desktop.
+    d: I maker devono comunque modellare le tabelle, i tipi di dati delle colonne e le relazioni per mantenere
+      coerenti i dati.

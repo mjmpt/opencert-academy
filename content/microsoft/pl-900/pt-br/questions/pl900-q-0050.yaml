@@ -1,0 +1,22 @@
+id: pl900-q-0050
+exam: pl-900
+lang: pt-br
+scenario: Um agente de benefícios processou 4.000 sessões no último mês, número alto em um gráfico de adoção. Porém,
+  a central de RH informa que aumentaram as escalações de funcionários frustrados com respostas erradas.
+question: O que essa diferença mostra ao responsável pelo agente sobre o monitoramento de uso?
+options:
+- id: a
+  text: Um volume alto prova que as respostas estão corretas.
+- id: b
+  text: Combine adoção com dados de qualidade e feedback.
+- id: c
+  text: Pare de acompanhar sessões porque o volume não tem valor.
+- id: d
+  text: Adicione canais não revisados para aumentar a qualidade total.
+explanation:
+  correct: O volume de sessões mostra adoção, não correção. Os responsáveis devem combiná-lo com feedback dos usuários,
+    falhas de ferramentas, tópicos sem resposta e padrões de escalação.
+  wrong:
+    a: Os usuários podem abrir muitas sessões justamente porque as respostas são confusas ou incompletas.
+    c: O volume continua importante para capacidade, acompanhamento de adoção e planejamento de créditos ou recursos.
+    d: Expandir para mais canais espalha respostas incorretas a mais usuários sem resolver a qualidade.

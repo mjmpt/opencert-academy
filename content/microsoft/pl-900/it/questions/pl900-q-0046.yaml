@@ -1,0 +1,26 @@
+id: pl900-q-0046
+exam: pl-900
+lang: it
+scenario: Un team legale crea un agente interno sulle politiche di viaggio. Un maker propone di aggiungere
+  come origine di conoscenza un’intera cartella di archivio non revisionata, contenente bozze di promemoria
+  e politiche scadute del 2022.
+question: Quale rischio comporta l’aggiunta di questo archivio non revisionato?
+options:
+- id: a
+  text: L’agente non accetterà più messaggi degli utenti in Microsoft Teams.
+- id: b
+  text: L’agente potrebbe basare le risposte su bozze obsolete o contenuti non autorizzati.
+- id: c
+  text: Le origini di conoscenza eliminano automaticamente da SharePoint i documenti più vecchi.
+- id: d
+  text: L’aggiunta di documenti disabilita la capacità dell’agente di usare le istruzioni.
+explanation:
+  correct: Limitare le origini di conoscenza a materiali approvati, attuali e autorevoli riduce le risposte
+    sicure ma basate su bozze superate o su contenuti non destinati al pubblico previsto.
+  wrong:
+    a: L’aggiunta di fonti troppo ampie riduce qualità e sicurezza delle risposte, ma non interrompe il
+      canale Teams.
+    c: Il collegamento a un’origine di conoscenza legge i contenuti, ma non elimina i file archiviati
+      dalla fonte.
+    d: Le istruzioni dell’agente continuano ad applicarsi, anche se una base di conoscenza definita male
+      compromette l’accuratezza delle risposte.

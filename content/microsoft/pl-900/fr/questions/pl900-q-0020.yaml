@@ -1,0 +1,28 @@
+id: pl900-q-0020
+exam: pl-900
+lang: fr
+scenario: Un créateur utilise une instruction à l'IA pour générer des tables, colonnes et relations Dataverse
+  pour une solution de rendez-vous en clinique. Le schéma généré contient les noms des patients, des dates
+  de rendez-vous et une colonne de texte pour la salle.
+question: Que doit faire le créateur avant de déployer le schéma généré par l'IA auprès du personnel de
+  la clinique ?
+options:
+- id: a
+  text: Publier directement les tables générées en production.
+- id: b
+  text: Désactiver les rôles de sécurité afin que le personnel puisse tout lire.
+- id: c
+  text: Supprimer les relations et stocker les champs dans une seule table.
+- id: d
+  text: Vérifier les types, les relations et les champs obligatoires.
+explanation:
+  correct: Les schémas générés par l'IA sont des ébauches initiales. Le créateur doit confirmer les types
+    de données de colonnes, les relations de recherche, les champs obligatoires et le traitement des données
+    sensibles avec le propriétaire du processus.
+  wrong:
+    a: La publication d'un schéma non révisé risque d'omettre des relations, d'utiliser des types incorrects
+      ou d'exposer des champs sensibles.
+    b: La désactivation des rôles de sécurité enfreint le principe du moindre privilège, en particulier
+      pour des données cliniques contenant des informations sur les patients.
+    c: Aplatir toutes les entités dans une table introduit des valeurs textuelles en double et rend les
+      mises à jour sujettes aux erreurs.

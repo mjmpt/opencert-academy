@@ -1,0 +1,20 @@
+id: pl900-q-0028
+exam: pl-900
+lang: zh-hant
+scenario: 前端工程團隊已經使用 Visual Studio Code、Git、React 和 TypeScript 建置 Web 應用程式。團隊希望在 Power Platform 治理下代管應用程式，使用 Microsoft Entra 登入，並沿用現有連接器原則。
+question: 哪項 Power Apps 功能適用於這種程式碼優先的開發情境？
+options:
+- id: a
+  text: Dataverse 業務規則
+- id: b
+  text: Power Apps code apps
+- id: c
+  text: 排程雲端流程
+- id: d
+  text: 代理評估套件
+explanation:
+  correct: Power Apps code apps 讓開發人員使用標準程式碼優先 IDE 和架構來建置自訂 Web 前端，並在 Power Platform 身分驗證、連接器和治理機制下執行。
+  wrong:
+    a: 業務規則在 Dataverse 中定義無程式碼的記錄邏輯，不用來代管自訂 React Web 應用程式。
+    c: 排程雲端流程會依週期執行背景工作，不用來代管前端 Web 架構。
+    d: 代理評估套件用來測試 Copilot Studio 代理的回答，不測試開發人員的自訂 Web 應用程式。

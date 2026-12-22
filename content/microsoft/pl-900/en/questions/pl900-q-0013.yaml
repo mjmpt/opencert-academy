@@ -1,0 +1,47 @@
+id: pl900-q-0013
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A municipal fleet office tracks vehicles, maintenance logs, and driver assignments in separate spreadsheets. Different teams keep inconsistent copies, and managers want one shared data service that apps can reuse with built-in validation rules.
+question: Which Microsoft Power Platform service provides that shared data layer?
+options:
+- id: a
+  text: Power Pages
+- id: b
+  text: Microsoft Dataverse
+- id: c
+  text: Power Automate
+- id: d
+  text: Copilot Studio
+answer:
+- b
+explanation:
+  correct: Microsoft Dataverse organizes business records in tables with relationships, metadata, and reusable server-side logic that multiple apps can share.
+  wrong:
+    a: Power Pages creates external-facing websites. It can display Dataverse data, but it is not the underlying shared data platform.
+    c: Power Automate runs triggers and actions across services. It automates workflows rather than acting as the core relational data store.
+    d: Copilot Studio builds conversational agents that answer questions and invoke tools. It does not replace a structured application database.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe the value of Microsoft Dataverse to organize business data
+- url: https://learn.microsoft.com/en-us/powerapps/maker/common-data-service/data-platform-intro
+  title: What is Microsoft Dataverse? (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Manage reusable business logic and rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

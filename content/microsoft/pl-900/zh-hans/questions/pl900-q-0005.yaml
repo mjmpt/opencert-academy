@@ -1,0 +1,20 @@
+id: pl900-q-0005
+exam: pl-900
+lang: zh-hans
+scenario: 用户可以创建应用，却无法读取 Dataverse 记录。最可能的解释是什么？
+question: 哪项最符合要求？
+options:
+- id: a
+  text: 生产环境会阻止所有制作者访问数据
+- id: b
+  text: 必须将用户添加到每个视图
+- id: c
+  text: 环境制作者访问权限不会自动授予 Dataverse 数据权限
+- id: d
+  text: 访问 Dataverse 必须使用连接器
+explanation:
+  correct: 环境角色和 Dataverse 安全角色的作用范围不同。必须单独授予数据访问权限。
+  wrong:
+    a: 环境属于生产类型这一点，不能解释为何缺少记录权限。
+    b: 视图组织呈现内容，但不授予记录权限。
+    d: Dataverse 应用访问 Dataverse 数据不需要外部连接器。

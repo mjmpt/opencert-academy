@@ -1,0 +1,26 @@
+id: pl900-q-0033
+exam: pl-900
+lang: fr
+scenario: Pendant sa préparation à l'examen, un candidat lit dans le guide d'étude PL-900 un point sur
+  la création d'applications basées sur l'IA à l'aide de la nouvelle expérience vibe.
+question: Quelle description correspond le mieux à la conception de l'expérience vibe de Power Apps ?
+options:
+- id: a
+  text: Un appareil matériel de sauvegarde sur site
+- id: b
+  text: Un convertisseur de macros de feuille de calcul hors ligne
+- id: c
+  text: Un espace de travail guidé par des instructions qui combine des plans, des modèles de données
+    et des applications
+- id: d
+  text: Un éditeur manuel de règles de pare-feu réseau
+explanation:
+  correct: L'expérience vibe combinait les plans, les modèles de données et la création d'applications
+    dans un même espace de travail. Un créateur pouvait décrire un besoin, examiner un plan et affiner
+    l'application générée.
+  wrong:
+    a: Il s'agit d'une expérience cloud de création d'applications avec l'IA, et non d'un appareil de
+      sauvegarde sur site.
+    b: Elle portait sur la création d'applications métier et de modèles de données par l'IA, et non sur
+      les macros hors ligne de feuilles de calcul.
+    d: La configuration du pare-feu réseau n'a aucun rapport avec la création d'applications Power Apps.

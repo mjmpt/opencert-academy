@@ -1,0 +1,22 @@
+id: pl900-q-0008
+exam: pl-900
+lang: de
+scenario: Ein Fallteam prüft verwandte Datensätze über Formulare, Ansichten und Dashboards. Welcher App-Typ passt
+  am besten?
+question: Welcher App-Typ passt am besten zur beschriebenen Arbeit?
+options:
+- id: a
+  text: Canvas app mit manuell gezeichneter Navigation
+- id: b
+  text: Model-driven app
+- id: c
+  text: Power Pages-Website
+- id: d
+  text: Desktop flow
+explanation:
+  correct: Model-driven apps verwenden Dataverse-Tabellen und Komponenten für die Arbeit mit verwandten Datensätzen.
+  wrong:
+    a: Eine Canvas app kann das ebenfalls, doch die beschriebene komponentengesteuerte Datenoberfläche passt besser
+      zu Model-driven apps.
+    c: Power Pages stellt eine Website bereit.
+    d: Ein Desktop flow automatisiert eine Computeroberfläche und ist keine Fallverwaltungs-App.

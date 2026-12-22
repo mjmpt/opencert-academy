@@ -1,0 +1,25 @@
+id: pl900-q-0007
+exam: pl-900
+lang: es
+scenario: El personal de almacén necesita una pantalla para teléfono con una secuencia personalizada para
+  registrar el estado y la cantidad de cada artículo. ¿Qué tipo de aplicación se ajusta?
+question: ¿Qué tipo de aplicación debe elegir el creador?
+options:
+- id: a
+  text: Una aplicación de lienzo (canvas app)
+- id: b
+  text: Una aplicación basada en modelos
+- id: c
+  text: Un sitio de Power Pages
+- id: d
+  text: Un agente de Copilot Studio
+explanation:
+  correct: Una aplicación de lienzo permite que el creador adapte las pantallas y los controles al flujo
+    de trabajo.
+  wrong:
+    b: Una aplicación basada en modelos parte de tablas de Dataverse y componentes estándar. No es la
+      opción más directa cuando se requiere una secuencia de pantalla muy personalizada.
+    c: Power Pages está orientado a sitios web empresariales, en especial para interacciones externas.
+      El escenario requiere una interfaz móvil interna.
+    d: Un agente de Copilot Studio ofrece una experiencia conversacional. No es la interfaz de entrada
+      estructurada solicitada.

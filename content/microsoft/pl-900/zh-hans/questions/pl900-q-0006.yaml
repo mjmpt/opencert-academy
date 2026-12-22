@@ -1,0 +1,20 @@
+id: pl900-q-0006
+exam: pl-900
+lang: zh-hans
+scenario: 制作者不能将已批准的内部连接器与未经批准的外部连接器组合使用。管理员应审查哪项控制？
+question: 哪项最符合要求？
+options:
+- id: a
+  text: Dataverse 窗体
+- id: b
+  text: 模型驱动应用视图
+- id: c
+  text: 计划流
+- id: d
+  text: 数据丢失防护策略
+explanation:
+  correct: 数据丢失防护策略会管理范围内的连接器组合和数据移动。
+  wrong:
+    a: 窗体是记录交互界面，不是连接器策略。
+    b: 视图控制显示哪些记录，不控制连接器组合。
+    c: 计划流执行自动化，但不会管理制作者对连接器的使用。

@@ -1,0 +1,23 @@
+id: pl900-q-0006
+exam: pl-900
+lang: fr
+scenario: Les créateurs ne doivent pas combiner un connecteur interne approuvé avec un connecteur externe
+  non approuvé. Quel contrôle l'administrateur doit-il examiner ?
+question: Quelle option répond le mieux au besoin ?
+options:
+- id: a
+  text: Formulaire Dataverse
+- id: b
+  text: Vue d'application pilotée par modèle
+- id: c
+  text: Flux planifié
+- id: d
+  text: Stratégie de prévention contre la perte de données
+explanation:
+  correct: Une stratégie de prévention contre la perte de données régit les combinaisons de connecteurs
+    et le déplacement des données dans son périmètre.
+  wrong:
+    a: Un formulaire sert à interagir avec un enregistrement, pas à définir une stratégie de connecteurs.
+    b: Une vue contrôle les enregistrements affichés, pas les combinaisons de connecteurs.
+    c: Un flux planifié exécute une automatisation et ne régit pas l'utilisation des connecteurs par les
+      créateurs.

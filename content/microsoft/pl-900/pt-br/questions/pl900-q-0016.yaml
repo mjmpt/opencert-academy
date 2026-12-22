@@ -1,0 +1,25 @@
+id: pl900-q-0016
+exam: pl-900
+lang: pt-br
+scenario: Uma central de atendimento de TI universitária recebe centenas de perguntas variadas em linguagem natural
+  por semana sobre redefinição de senha, configuração de VPN e horários de laboratório. A equipe também quer que
+  usuários iniciem solicitações de tíquete aprovadas no mesmo chat.
+question: Qual serviço do Power Platform foi criado para oferecer essa experiência de conversa?
+options:
+- id: a
+  text: Copilot Studio
+- id: b
+  text: Power Pages
+- id: c
+  text: Desktop flows do Power Automate
+- id: d
+  text: Dataverse business rules
+explanation:
+  correct: Copilot Studio cria agentes que tratam perguntas de conversa com fontes de conhecimento aprovadas e invocam
+    ferramentas configuradas para executar ações.
+  wrong:
+    b: Power Pages cria portais e formulários externos. Por si só, não fornece orquestração de agente de conversa.
+    c: Desktop flows automatizam etapas de interface de aplicativos legados em uma estação de trabalho, em vez de
+      executar chats interativos.
+    d: Dataverse business rules validam ou atualizam campos de tabela. Elas não gerenciam conversas de várias etapas
+      nem chamadas de ferramentas.

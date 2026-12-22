@@ -1,0 +1,21 @@
+id: pl900-q-0017
+exam: pl-900
+lang: ko
+scenario: 분석가는 서비스 티켓을 독립 실행형 SQL 테이블에 저장하는 방법과 Microsoft Dataverse에 저장하는 방법을 비교합니다. 팀은 사용자 지정 앱 계층을 먼저 만들지 않고도
+  역할 기반 보안, Form, View, 재사용 가능한 유효성 검사를 사용하려 합니다.
+question: 이 상황에서 기존 데이터베이스보다 Dataverse가 제공하는 주요 이점은 무엇인가요?
+options:
+- id: a
+  text: 엔터티 간 관계 정의를 방지한다
+- id: b
+  text: 앱 데이터를 로컬 데스크톱에만 저장한다
+- id: c
+  text: 메타데이터, 보안, 비즈니스 논리를 포함한다
+- id: d
+  text: 형식이나 테이블 구조를 계획할 필요를 없앤다
+explanation:
+  correct: Dataverse는 행 저장을 넘어 메타데이터, 관계, Form, View, 역할 기반 보안, Power Platform 앱용 서버 측 비즈니스 논리를 통합해 제공합니다.
+  wrong:
+    a: Dataverse는 테이블 간 일대다 및 다대다 관계를 지원합니다.
+    b: Dataverse는 클라우드에서 관리되는 데이터 플랫폼이지 로컬 데스크톱 저장소가 아닙니다.
+    d: 데이터 일관성을 유지하려면 제작자가 테이블, 열 데이터 형식, 관계를 모델링해야 합니다.

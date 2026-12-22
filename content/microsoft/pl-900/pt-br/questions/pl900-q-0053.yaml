@@ -1,0 +1,23 @@
+id: pl900-q-0053
+exam: pl-900
+lang: pt-br
+scenario: Durante uma execução de avaliação, um agente de TI falha em um caso de teste que esperava uma chamada
+  à ferramenta de status de senha. Em vez disso, ele responde com texto genérico de um artigo de perguntas frequentes.
+question: Qual foco de diagnóstico ajuda mais o maker a corrigir a falha?
+options:
+- id: a
+  text: Aumentar a retenção de sessões para 360 dias.
+- id: b
+  text: Rastrear a atividade para verificar a seleção da ferramenta.
+- id: c
+  text: Substituir os testes por um prompt simples.
+- id: d
+  text: Publicar a versão com falha para receber tráfego.
+explanation:
+  correct: Rastrear qual conhecimento ou ferramenta o agente selecionou revela por que ele ignorou a ferramenta
+    de status da senha. Assim, o maker pode esclarecer instruções ou descrições de ferramentas.
+  wrong:
+    a: A retenção mais longa mantém o histórico por mais tempo, mas não explica nem corrige a seleção errada da
+      ferramenta.
+    c: Remover os casos com falha oculta o defeito em vez de corrigir o comportamento do agente.
+    d: Implantar um agente que já se sabe estar falhando envia respostas incorretas aos funcionários.

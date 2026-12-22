@@ -1,0 +1,21 @@
+id: pl900-q-0012
+exam: pl-900
+lang: de
+scenario: Die Sitzungszahl eines Agenten ist hoch, doch nach einer Richtlinienänderung melden Benutzer veraltete
+  Antworten. Was sollte der Verantwortliche tun?
+question: Was ist der beste nächste Schritt?
+options:
+- id: a
+  text: Genehmigtes Wissen aktualisieren und repräsentative Auswertungen erneut ausführen
+- id: b
+  text: Das Sitzungsvolumen als Beweis für korrekte Antworten ansehen
+- id: c
+  text: Alle Dokumente im Tenant hinzufügen
+- id: d
+  text: Die Auswertung deaktivieren, weil Benutzer aktiv sind
+explanation:
+  correct: Wissen aktuell halten und das Antwortverhalten nach Änderungen der Quellen erneut auswerten.
+  wrong:
+    b: Die Nutzung zeigt Akzeptanz, nicht Genauigkeit oder Aktualität.
+    c: Alle Dokumente hinzuzufügen kann irrelevante oder nicht genehmigte Informationen offenlegen.
+    d: Auswertungen helfen, Qualitätsänderungen nach der Veröffentlichung zu erkennen.

@@ -1,0 +1,21 @@
+id: pl900-q-0010
+exam: pl-900
+lang: pt-br
+scenario: Um relatório semanal deve ser executado toda segunda-feira sem que alguém o inicie. Qual padrão de flow
+  atende ao pedido?
+question: Qual opção atende melhor ao requisito?
+options:
+- id: a
+  text: Desktop flow iniciado por um usuário
+- id: b
+  text: Instant cloud flow
+- id: c
+  text: Um gatilho de email sem relação com o pedido
+- id: d
+  text: Scheduled cloud flow
+explanation:
+  correct: Um Scheduled cloud flow é executado em um horário ou recorrência definidos.
+  wrong:
+    a: Um Desktop flow iniciado por uma pessoa não corresponde ao padrão de relatório agendado.
+    b: Um Instant flow precisa ser iniciado por uma pessoa.
+    c: Um email sem relação com o pedido não representa a agenda semanal.

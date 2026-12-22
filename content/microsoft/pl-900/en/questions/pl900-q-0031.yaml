@@ -1,0 +1,47 @@
+id: pl900-q-0031
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A claims manager wants a model-driven app for reviewing claims, adjusters, and payouts. Instead of building every table, relationship, form, and view from scratch, the maker starts with an AI-generated plan.
+question: Why does the AI-assisted approach still begin with the data model for a model-driven app?
+options:
+- id: a
+  text: Forms, views, and menus derive from Dataverse.
+- id: b
+  text: They cannot show menus, charts, or dashboards.
+- id: c
+  text: They store all records in browser cookies.
+- id: d
+  text: AI generates only custom CSS stylesheets.
+answer:
+- a
+explanation:
+  correct: A model-driven app is shaped around its Dataverse data model. Generating and validating the tables and relationships first lets the platform render matching forms and views.
+  wrong:
+    b: Model-driven apps natively include sitemaps, navigation menus, charts, and dashboards.
+    c: Data is stored in Dataverse, never in client browser cookies.
+    d: Model-driven apps focus on schema-driven components rather than arbitrary custom CSS files.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how to use AI to create a model-driven app
+- url: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/model-driven-app-overview
+  title: Overview of building a model-driven app with Power Apps (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Model-driven apps are especially well suited to process driven apps
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,21 @@
+id: pl900-q-0007
+exam: pl-900
+lang: de
+scenario: Lagerpersonal benötigt eine Telefonansicht mit einer eigenen Reihenfolge für die Eingabe von Artikelzustand
+  und Menge. Welcher App-Typ passt?
+question: Welcher App-Typ passt am besten zur Anforderung?
+options:
+- id: a
+  text: Canvas app
+- id: b
+  text: Model-driven app
+- id: c
+  text: Power Pages-Website
+- id: d
+  text: Copilot Studio-Agent
+explanation:
+  correct: Mit einer Canvas app kann der Maker Bildschirme und Steuerelemente passend zum Arbeitsablauf gestalten.
+  wrong:
+    b: Eine Model-driven app betont Dataverse-Daten und Komponenten für zugehörige Datensätze.
+    c: Power Pages stellt Website-Erlebnisse bereit.
+    d: Copilot Studio erstellt dialogorientierte Agenten.

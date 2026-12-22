@@ -1,0 +1,20 @@
+id: pl900-q-0025
+exam: pl-900
+lang: zh-hant
+scenario: 現場技術人員需要一個平板螢幕，具有自訂品牌、相機採集和分步佈局，並連線現有 SharePoint 清單，且不將資料遷移到 Dataverse。
+question: 哪種 Power Apps 應用程式類型符合要求？
+options:
+- id: a
+  text: 模型導向應用程式
+- id: b
+  text: Power Pages 網站
+- id: c
+  text: 畫布應用程式
+- id: d
+  text: 桌面流程
+explanation:
+  correct: 畫布應用程式從空白設計區域開始，製作者可以控制螢幕佈局、導航和控制項，並連線 SharePoint 等受支援的資料來源。
+  wrong:
+    a: 模型導向應用程式需要 Dataverse 資料模型，並根據資料表、表單和檢視表產生介面。
+    b: Power Pages 面向外部網站，不適合內部技術人員使用的平板應用程式。
+    d: 桌面流程會自動執行電腦上的介面動作，而不是提供品牌化的平板應用程式介面。

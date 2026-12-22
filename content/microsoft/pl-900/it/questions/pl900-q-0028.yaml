@@ -1,0 +1,27 @@
+id: pl900-q-0028
+exam: pl-900
+lang: it
+scenario: Un team di progettazione front-end sviluppa già applicazioni web in React e TypeScript con Visual
+  Studio Code e Git. Vuole ospitare l’app con la governance di Power Platform, l’accesso tramite Microsoft
+  Entra e i criteri dei connettori esistenti.
+question: Quale funzionalità di Power Apps è rivolta a questo scenario di sviluppo basato sul codice?
+options:
+- id: a
+  text: Regole aziendali Dataverse
+- id: b
+  text: Code apps di Power Apps
+- id: c
+  text: Flussi cloud pianificati
+- id: d
+  text: Suite di valutazione degli agenti
+explanation:
+  correct: Le code apps di Power Apps consentono agli sviluppatori di creare interfacce web personalizzate
+    con IDE e framework standard, eseguendole nell’ambito dell’autenticazione, dei connettori e della
+    governance di Power Platform.
+  wrong:
+    a: Le regole aziendali definiscono la logica dei record senza codice in Dataverse, ma non ospitano
+      app web React personalizzate.
+    c: I flussi cloud pianificati eseguono processi in background con una ricorrenza, ma non ospitano
+      un framework web front-end.
+    d: Le suite di valutazione testano le risposte degli agenti di Copilot Studio, non le app web personalizzate
+      degli sviluppatori.

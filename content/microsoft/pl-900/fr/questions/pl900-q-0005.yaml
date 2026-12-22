@@ -1,0 +1,23 @@
+id: pl900-q-0005
+exam: pl-900
+lang: fr
+scenario: Un utilisateur peut créer des applications, mais ne peut pas lire les enregistrements Dataverse.
+  Quelle explication est la plus probable ?
+question: Quelle option répond le mieux au besoin ?
+options:
+- id: a
+  text: Les environnements de production bloquent l'accès aux données pour tous les créateurs
+- id: b
+  text: L'utilisateur doit être ajouté à chaque vue
+- id: c
+  text: Le rôle Environnement Maker n'accorde pas automatiquement des autorisations sur les données Dataverse
+- id: d
+  text: Un connecteur est nécessaire pour accéder à Dataverse
+explanation:
+  correct: Les rôles d'environnement et les rôles de sécurité Dataverse ont des portées différentes. L'accès
+    aux données doit être accordé séparément.
+  wrong:
+    a: Le type production de l'environnement n'explique pas à lui seul l'absence d'autorisation sur les
+      enregistrements.
+    b: Les vues organisent la présentation et n'accordent pas d'autorisation sur les enregistrements.
+    d: Les applications Dataverse n'ont pas besoin d'un connecteur externe pour accéder aux données Dataverse.

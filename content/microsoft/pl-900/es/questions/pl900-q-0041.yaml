@@ -1,0 +1,25 @@
+id: pl900-q-0041
+exam: pl-900
+lang: es
+scenario: 'Un creador escribe una solicitud en lenguaje natural para la asistencia de IA de Power Automate:
+  avisar al equipo de operaciones en Teams cuando se cree un ticket de prioridad alta en SharePoint. El
+  asistente genera un borrador de flujo con un desencadenador, una condición y una acción de Teams.'
+question: ¿Qué debe hacer el creador antes de activar el flujo para tickets reales?
+options:
+- id: a
+  text: Verificar las conexiones, el sitio, las reglas y el canal
+- id: b
+  text: Quitar el desencadenador para que las condiciones se repitan indefinidamente
+- id: c
+  text: Activar el flujo sin abrir sus parámetros
+- id: d
+  text: Compartir el flujo con usuarios externos anónimos
+explanation:
+  correct: Los borradores de IA proponen una estructura, pero el creador debe revisar las referencias
+    de conexión, los identificadores de lista, la lógica de prioridad y el canal de Teams de destino.
+  wrong:
+    b: Quitar el desencadenador impediría que el flujo se iniciara según el evento de SharePoint y no
+      corrige la lógica de prioridad.
+    c: El creador debe inspeccionar y configurar los parámetros antes de activar el flujo.
+    d: Compartir con usuarios anónimos no es necesario para avisar al equipo interno y ampliaría el acceso
+      sin motivo.

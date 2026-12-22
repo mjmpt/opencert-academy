@@ -1,0 +1,47 @@
+id: pl900-q-0025
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Field technicians need a tablet screen with custom branding, camera capture, and a step-by-step layout connected to an existing SharePoint list without moving the data into Dataverse.
+question: Which Power Apps app type fits this requirement?
+options:
+- id: a
+  text: Model-driven app
+- id: b
+  text: Power Pages site
+- id: c
+  text: Canvas app
+- id: d
+  text: Desktop flow
+answer:
+- c
+explanation:
+  correct: Canvas apps start from a blank design surface where makers control screen layout, navigation, and controls, and connect to supported sources such as SharePoint.
+  wrong:
+    a: Model-driven apps require a Dataverse data model and generate their UI from tables, forms, and views.
+    b: Power Pages targets external-facing websites rather than an internal technician tablet app.
+    d: A desktop flow automates UI actions on a computer rather than providing a branded tablet app interface.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe use cases for and capabilities of canvas apps
+- url: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/getting-started
+  title: Complete guide to building canvas applications (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - blank design surface
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

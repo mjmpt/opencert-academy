@@ -1,0 +1,23 @@
+id: pl900-q-0006
+exam: pl-900
+lang: es
+scenario: Los creadores no deben combinar un conector interno aprobado con otro conector externo no aprobado.
+  ¿Qué control debe revisar el administrador?
+question: ¿Qué opción aborda directamente la combinación de conectores?
+options:
+- id: a
+  text: Un formulario de Dataverse
+- id: b
+  text: Una vista de una aplicación basada en modelos
+- id: c
+  text: Un flujo programado
+- id: d
+  text: Una directiva de prevención de pérdida de datos
+explanation:
+  correct: Una directiva de prevención de pérdida de datos regula los grupos de conectores y el movimiento
+    de datos dentro de su ámbito.
+  wrong:
+    a: Un formulario de Dataverse recopila o presenta datos. No define qué conectores se pueden combinar.
+    b: Una vista presenta registros de una aplicación. No aplica reglas de combinación de conectores.
+    c: Un flujo programado define cuándo se ejecuta una automatización. No es el control de gobernanza
+      para combinar conectores.

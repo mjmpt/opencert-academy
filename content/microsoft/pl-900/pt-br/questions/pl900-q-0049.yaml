@@ -1,0 +1,22 @@
+id: pl900-q-0049
+exam: pl-900
+lang: pt-br
+scenario: Um maker atualiza as instruções e links de conhecimento de um agente de suporte de TI no Copilot Studio.
+  Os funcionários que conversam com o agente no Microsoft Teams ainda recebem as respostas antigas.
+question: Qual é a razão mais provável para os funcionários ainda não verem o comportamento atualizado?
+options:
+- id: a
+  text: As edições de rascunho expiram após cinco minutos se não forem salvas.
+- id: b
+  text: O Teams não pode mostrar fontes de conhecimento atualizadas.
+- id: c
+  text: As edições continuam em rascunho até serem publicadas nos canais.
+- id: d
+  text: Os usuários precisam reinstalar o Power Apps localmente.
+explanation:
+  correct: Edições em rascunho no Copilot Studio permanecem separadas do agente ativo. Usuários em canais publicados,
+    como Microsoft Teams, só veem as atualizações depois que o maker publica novamente.
+  wrong:
+    a: Edições de rascunho salvas permanecem no Copilot Studio sem exigir exportação.
+    b: O Teams reflete as instruções e fontes de conhecimento atualizadas quando a nova versão do agente é publicada.
+    d: Reinstalar o Power Apps não altera um agente do Copilot Studio publicado no Teams.

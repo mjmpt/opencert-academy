@@ -1,0 +1,20 @@
+id: pl900-q-0010
+exam: pl-900
+lang: ko
+scenario: 주간 보고서는 사람이 시작하지 않아도 매주 월요일 실행되어야 합니다. 어떤 Flow 패턴이 적합한가요?
+question: 요구사항에 가장 적합한 선택지는 무엇인가요?
+options:
+- id: a
+  text: 사용자가 시작하는 Desktop flow
+- id: b
+  text: Instant cloud flow
+- id: c
+  text: 관련 없는 이메일 트리거
+- id: d
+  text: Scheduled cloud flow
+explanation:
+  correct: Scheduled cloud flow는 지정한 시각이나 반복 일정에 따라 실행됩니다.
+  wrong:
+    a: 사용자가 시작하는 Desktop flow는 예약된 클라우드 보고서 패턴이 아닙니다.
+    b: Instant flow는 사람이 직접 실행해야 합니다.
+    c: 관련 없는 이메일은 주간 일정 요구사항을 나타내지 않습니다.

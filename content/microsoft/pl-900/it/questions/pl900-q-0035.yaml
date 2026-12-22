@@ -1,0 +1,26 @@
+id: pl900-q-0035
+exam: pl-900
+lang: it
+scenario: Un addetto alla contabilità copia i totali delle fatture da un foglio di calcolo cloud in un
+  programma legacy di fatturazione Windows che non dispone di API né di un connettore Power Platform.
+question: Quale tipo di flusso di Power Automate è progettato per automatizzare l’interazione con quell’interfaccia
+  desktop?
+options:
+- id: a
+  text: Flusso cloud pianificato
+- id: b
+  text: Flusso cloud istantaneo
+- id: c
+  text: Flusso desktop
+- id: d
+  text: Regola aziendale Dataverse
+explanation:
+  correct: I flussi desktop automatizzano interazioni ripetitive con l’interfaccia utente delle applicazioni
+    desktop quando non è disponibile un connettore cloud o un’API supportata.
+  wrong:
+    a: I flussi cloud pianificati chiamano connettori di servizio a intervalli regolari e non possono
+      fare clic sui controlli di un’app Windows locale.
+    b: I flussi cloud istantanei eseguono azioni cloud quando un utente li avvia con un pulsante, ma non
+      fanno clic nell’interfaccia desktop locale.
+    d: Le regole aziendali Dataverse applicano la logica ai record delle tabelle, ma non controllano un
+      software desktop legacy.

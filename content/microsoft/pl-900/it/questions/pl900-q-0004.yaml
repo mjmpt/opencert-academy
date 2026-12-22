@@ -1,0 +1,21 @@
+id: pl900-q-0004
+exam: pl-900
+lang: it
+scenario: Un coordinatore ha bisogno di un elenco delle richieste aperte ordinate in base alla loro anzianità.
+  Quale componente deve configurare?
+question: Quale opzione soddisfa meglio il requisito?
+options:
+- id: a
+  text: Regola aziendale
+- id: b
+  text: Relazione
+- id: c
+  text: Visualizzazione
+- id: d
+  text: Connettore
+explanation:
+  correct: Una visualizzazione può selezionare e presentare record e colonne per un’attività di revisione.
+  wrong:
+    a: Una regola aziendale applica la logica dei dati o la convalida.
+    b: Una relazione collega righe di tabelle diverse.
+    d: Un connettore integra un altro servizio.

@@ -1,0 +1,22 @@
+id: pl900-q-0050
+exam: pl-900
+lang: de
+scenario: Ein Leistungsagent bearbeitete im letzten Monat 4.000 Sitzungen, was in einem Adoptionsdiagramm hoch aussieht.
+  Der HR-Service meldet jedoch mehr Eskalationen von Beschäftigten, die falsche Antworten erhalten.
+question: Was sagt diese Abweichung dem Agentenverantwortlichen über Nutzungsüberwachung?
+options:
+- id: a
+  text: Ein hohes Volumen beweist die Genauigkeit der Antworten.
+- id: b
+  text: Akzeptanz mit Qualitäts- und Feedbackdaten kombinieren.
+- id: c
+  text: Sitzungen nicht mehr verfolgen, weil das Volumen wertlos ist.
+- id: d
+  text: Ungeprüfte Kanäle hinzufügen, um die Gesamtqualität zu erhöhen.
+explanation:
+  correct: Die Sitzungszahl zeigt die Akzeptanz, nicht die Richtigkeit. Verantwortliche sollten Nutzungskennzahlen
+    mit Feedback, fehlgeschlagenen Toolaufrufen, unbeantworteten Themen und Eskalationsmustern kombinieren.
+  wrong:
+    a: Benutzer können viele Sitzungen starten, gerade weil Antworten verwirrend oder unvollständig sind.
+    c: Das Volumen bleibt für Kapazität, Akzeptanzmessung sowie die Planung von Credits und Ressourcen wichtig.
+    d: Mehr Kanäle verbreiten falsche Antworten an mehr Benutzer, ohne die Qualität zu verbessern.

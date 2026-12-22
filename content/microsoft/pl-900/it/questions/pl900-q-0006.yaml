@@ -1,0 +1,23 @@
+id: pl900-q-0006
+exam: pl-900
+lang: it
+scenario: I maker non devono combinare un connettore interno approvato con un connettore esterno non approvato.
+  Quale controllo deve esaminare l’amministratore?
+question: Quale opzione soddisfa meglio il requisito?
+options:
+- id: a
+  text: Modulo Dataverse
+- id: b
+  text: Visualizzazione di un’app basata su modello
+- id: c
+  text: Flusso pianificato
+- id: d
+  text: Criterio di prevenzione della perdita dei dati
+explanation:
+  correct: Un criterio di prevenzione della perdita dei dati disciplina le combinazioni di connettori
+    e il movimento dei dati nel proprio ambito.
+  wrong:
+    a: Un modulo è un’interfaccia per interagire con i record, non un criterio per i connettori.
+    b: Una visualizzazione controlla quali record vengono mostrati, non le combinazioni di connettori.
+    c: Un flusso pianificato esegue un’automazione, ma non disciplina l’uso dei connettori da parte dei
+      maker.

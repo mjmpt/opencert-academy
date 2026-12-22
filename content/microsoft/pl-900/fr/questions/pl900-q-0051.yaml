@@ -1,0 +1,24 @@
+id: pl900-q-0051
+exam: pl-900
+lang: fr
+scenario: Un agent est publié dans Microsoft Teams et sur une page web interne. Le total des sessions
+  reste stable, mais les employés de la page web envoient beaucoup plus de réactions négatives que les
+  utilisateurs Teams.
+question: Comment le propriétaire doit-il examiner le problème à l'aide des données de surveillance ?
+options:
+- id: a
+  text: Faire la moyenne des deux canaux et ignorer les commentaires.
+- id: b
+  text: Comparer les canaux et examiner les conversations mal notées.
+- id: c
+  text: Désactiver les commentaires négatifs dans les paramètres.
+- id: d
+  text: Renommer et republier l'agent sans lire les journaux.
+explanation:
+  correct: L'examen des analyses par canal avec les réactions négatives et les transcriptions aide à déterminer
+    si le problème est propre au public, à l'authentification ou aux questions d'un canal.
+  wrong:
+    a: Mélanger les canaux masque les problèmes localisés qui touchent les utilisateurs de la page web.
+    c: La suppression des commentaires retire des éléments de diagnostic sans améliorer les résultats
+      pour les utilisateurs.
+    d: Renommer l'agent ne règle pas le problème sous-jacent de connaissances ou de canal.

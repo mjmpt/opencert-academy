@@ -1,0 +1,47 @@
+id: pl900-q-0006
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Makers must not combine an approved internal connector with an unapproved external connector. Which control should the admin review?
+question: Which option best fits the requirement?
+options:
+- id: a
+  text: Dataverse form
+- id: b
+  text: Model-driven app view
+- id: c
+  text: Scheduled flow
+- id: d
+  text: Data loss prevention policy
+answer:
+- d
+explanation:
+  correct: A data loss prevention policy governs connector combinations and data movement in scope.
+  wrong:
+    a: A form is a record interaction surface, not a connector policy.
+    b: A view controls displayed records, not connector combinations.
+    c: A scheduled flow runs automation and does not govern maker connector use.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Describe Microsoft Power Platform administration and governance
+- url: https://learn.microsoft.com/en-us/power-platform/admin/environments-overview
+  title: Microsoft Learn product documentation
+  checked: '2026-12-19'
+  expect:
+  - Set data loss prevention policies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

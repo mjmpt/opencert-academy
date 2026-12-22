@@ -1,0 +1,21 @@
+id: pl900-q-0011
+exam: pl-900
+lang: de
+scenario: Ein Agent soll Mitarbeiterfragen anhand aktueller Urlaubsrichtlinien beantworten. Welches Element liefert
+  die Grundlage für seine Antworten?
+question: Welche Option erfüllt die Anforderung?
+options:
+- id: a
+  text: Model-driven app-Ansicht
+- id: b
+  text: Geplanter Cloud-Flow
+- id: c
+  text: Genehmigte Wissensquellen
+- id: d
+  text: Connector-Gruppe
+explanation:
+  correct: Wissensquellen ermöglichen dem Agenten, ausgewählte Dokumente und Organisationsinhalte zu verwenden.
+  wrong:
+    a: Eine Ansicht ordnet Datensätze und konfiguriert kein Agentenwissen.
+    b: Ein Flow automatisiert Arbeit zu einem Zeitpunkt, liefert aber keine Grundlage für Agentenantworten.
+    d: Connector-Gruppen steuern Integrationen und enthalten keine Richtlinieninhalte.

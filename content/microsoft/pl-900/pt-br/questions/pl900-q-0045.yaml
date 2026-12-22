@@ -1,0 +1,22 @@
+id: pl900-q-0045
+exam: pl-900
+lang: pt-br
+scenario: Uma equipe de instalações quer que funcionários relatem cadeiras quebradas usando um formulário fixo de
+  cinco campos, com as mesmas etapas sempre e sem perguntas de acompanhamento.
+question: Por que um aplicativo ou formulário padrão pode ser melhor que um agente do Copilot Studio neste caso?
+options:
+- id: a
+  text: Agentes não podem ser executados no Microsoft Teams.
+- id: b
+  text: Forms não pode gravar no Dataverse ou SharePoint.
+- id: c
+  text: A entrada fixa é mais simples sem a sobrecarga do chat.
+- id: d
+  text: Agentes funcionam apenas em sites públicos anônimos.
+explanation:
+  correct: Agentes agregam mais valor em perguntas variadas em linguagem natural e conversas guiadas. Para entrada
+    de dados fixa e determinística, um aplicativo ou formulário padrão costuma ser mais claro e fácil de manter.
+  wrong:
+    a: Copilot Studio oferece suporte à publicação de agentes no Microsoft Teams.
+    b: Formulários do Power Apps se conectam nativamente ao Dataverse, SharePoint e outras fontes compatíveis.
+    d: Agentes do Copilot Studio costumam atender funcionários internos com acesso autenticado.

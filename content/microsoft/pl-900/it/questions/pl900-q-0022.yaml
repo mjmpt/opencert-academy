@@ -1,0 +1,25 @@
+id: pl900-q-0022
+exam: pl-900
+lang: it
+scenario: Un team del settore pubblico esamina un’app canvas per la gestione delle spese dei dipendenti
+  prima del lancio. Un requisito prevede che chi usa screen reader e navigazione da tastiera possa comprendere
+  ogni controllo e inviare correttamente una richiesta di rimborso.
+question: Quale pratica del maker supporta direttamente l’accessibilità dell’app?
+options:
+- id: a
+  text: Affidarsi solo al colore senza usare etichette di testo.
+- id: b
+  text: Fornire etichette chiare, navigazione coerente e test con tecnologie assistive.
+- id: c
+  text: Bloccare l’app a un’unica risoluzione dello schermo.
+- id: d
+  text: Archiviare dati personali nei controlli nascosti dello schermo.
+explanation:
+  correct: Etichette chiare, contrasto leggibile, navigazione logica da tastiera e test con tecnologie
+    assistive rendono l’interfaccia utilizzabile da persone con capacità e modalità di input diverse.
+  wrong:
+    a: Affidarsi solo al colore e omettere le etichette ostacola chi ha difficoltà nella percezione dei
+      colori o usa uno screen reader.
+    c: Bloccare un’app a una sola risoluzione può ridurne l’usabilità per chi usa lo zoom o dispositivi
+      diversi.
+    d: Raccogliere dati personali non necessari crea rischi per la privacy e non migliora l’accessibilità.

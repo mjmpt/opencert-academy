@@ -1,0 +1,23 @@
+id: pl900-q-0036
+exam: pl-900
+lang: pt-br
+scenario: Uma equipe de compras automatiza solicitações acima do limite de gastos do departamento. O flow deve aguardar
+  até que um gerente aprove ou rejeite explicitamente a solicitação e depois salvar a decisão no registro de acompanhamento.
+question: Qual recurso de flow o maker deve configurar para essa etapa de decisão?
+options:
+- id: a
+  text: Enviar um email FYI unidirecional e marcar a solicitação como aprovada imediatamente.
+- id: b
+  text: Publicar um lembrete em um canal público sem capturar uma resposta.
+- id: c
+  text: Executar um temporizador agendado que aprove automaticamente as solicitações pendentes após uma hora.
+- id: d
+  text: Usar uma ação de aprovação do Power Automate e ramificar com base no resultado retornado.
+explanation:
+  correct: Uma ação de aprovação envia uma solicitação formal de decisão, aguarda a resposta do aprovador e permite
+    registrar corretamente a aprovação ou rejeição nas ações seguintes.
+  wrong:
+    a: Uma notificação apenas informa alguém; ela não captura uma decisão nem representa uma aprovação.
+    b: Uma publicação em canal público não acompanha respostas estruturadas e pode expor detalhes da solicitação
+      sem necessidade.
+    c: Aprovar automaticamente após um prazo ignora o controle financeiro e a revisão exigida do gerente.

@@ -1,0 +1,27 @@
+id: pl900-q-0028
+exam: pl-900
+lang: es
+scenario: Un equipo de ingeniería de interfaz ya desarrolla aplicaciones web con React y TypeScript en
+  Visual Studio Code y Git. Quiere alojar la aplicación bajo la gobernanza de Power Platform, el inicio
+  de sesión de Microsoft Entra y las políticas de conectores existentes.
+question: ¿Qué capacidad de Power Apps está dirigida a este escenario de desarrollo basado en código?
+options:
+- id: a
+  text: Reglas de negocio de Dataverse
+- id: b
+  text: Power Apps code apps
+- id: c
+  text: Flujos de nube programados
+- id: d
+  text: Conjuntos de evaluación de agentes
+explanation:
+  correct: Power Apps code apps permite que los desarrolladores creen interfaces web personalizadas en
+    IDE y frameworks basados en código, dentro de la autenticación, los conectores y la gobernanza de
+    Power Platform.
+  wrong:
+    a: Las reglas de negocio de Dataverse aplican lógica a los datos. No alojan una interfaz web personalizada
+      escrita en React.
+    c: Los flujos de nube programados ejecutan automatizaciones según una recurrencia. No alojan la aplicación
+      web del equipo.
+    d: Los conjuntos de evaluación comprueban el comportamiento de agentes. No ofrecen una plataforma
+      de alojamiento para código web.

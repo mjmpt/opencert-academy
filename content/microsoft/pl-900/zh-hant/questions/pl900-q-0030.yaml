@@ -1,0 +1,20 @@
+id: pl900-q-0030
+exam: pl-900
+lang: zh-hant
+scenario: Copilot 起草設備借用表和畫布應用程式後，協調員發現 Dataverse 資料表缺少 Return Date 資料行和 Condition 選項資料行。
+question: 製作者應如何使用 Copilot 新增缺失資料行，同時繼續檢閱產生的資料表？
+options:
+- id: a
+  text: 向畫布應用程式新增輸入控制項，保持 Dataverse 資料表不變。
+- id: b
+  text: 使用 Copilot 窗格的 Change 選項新增資料行，然後檢閱資料表。
+- id: c
+  text: 設定 Dataverse 檢視表來建立缺少的資料行。
+- id: d
+  text: 使用雲端流程在每次提交記錄後建立資料行。
+explanation:
+  correct: Copilot 窗格可以根據自然語言請求新增或修改資料表資料行。製作者仍應在儲存前檢閱產生的架構和範例資料。
+  wrong:
+    a: 畫布控制項可以收集輸入，但不會向 Dataverse 資料表新增永久的資料行。
+    c: 檢視表可以顯示選定記錄和現有資料行，但不會更改資料表結構。
+    d: 雲端流程可以處理記錄，但這裡需要在創作工作區中修改資料表結構。

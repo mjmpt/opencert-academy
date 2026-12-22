@@ -1,0 +1,42 @@
+id: pl900-q-0051
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An agent is published to both Microsoft Teams and an internal web page. Total sessions appear steady, but employees on the web page submit far more thumbs-down reactions than Teams users.
+question: How should the owner investigate the issue using monitoring data?
+options:
+- id: a
+  text: Average both channels and ignore comments.
+- id: b
+  text: Compare channels and inspect low-rated chats.
+- id: c
+  text: Disable thumbs-down feedback in settings.
+- id: d
+  text: Rename and republish without reading logs.
+answer:
+- b
+explanation:
+  correct: Reviewing channel-specific analytics alongside negative user reactions and transcripts helps pinpoint whether the problem is unique to one channel's audience, authentication, or queries.
+  wrong:
+    a: Blending channels hides localized problems affecting web page users.
+    c: Removing feedback removes diagnostic evidence without improving user outcomes.
+    d: Renaming the agent leaves the underlying knowledge or channel issue unresolved.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how to monitor Copilot Studio agent usage and adoption
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

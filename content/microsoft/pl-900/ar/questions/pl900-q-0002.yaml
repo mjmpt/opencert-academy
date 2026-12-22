@@ -1,0 +1,20 @@
+id: pl900-q-0002
+exam: pl-900
+lang: ar
+scenario: يجب على العملاء إرسال الطلبات عبر تجربة ويب عامة. ما الخدمة المصممة لهذا الموقع؟
+question: أي خيار يلائم المتطلب؟
+options:
+- id: a
+  text: Model-driven app
+- id: b
+  text: Power Pages
+- id: c
+  text: Desktop flow
+- id: d
+  text: Dataverse view
+explanation:
+  correct: يدعم Power Pages مواقع الأعمال التي تتفاعل مع مستخدمين خارجيين.
+  wrong:
+    a: يُبنى Model-driven app حول بيانات Dataverse ومكوناتها.
+    c: يؤتمت Desktop flow مهام واجهة الكمبيوتر.
+    d: تنظم طريقة العرض السجلات ولا توفر موقعا عاما.

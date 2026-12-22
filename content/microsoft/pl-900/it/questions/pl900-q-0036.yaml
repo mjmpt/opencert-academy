@@ -1,0 +1,25 @@
+id: pl900-q-0036
+exam: pl-900
+lang: it
+scenario: Un team acquisti automatizza le richieste di spesa che superano il limite del reparto. Il flusso
+  deve fermarsi finché un responsabile non approva o rifiuta esplicitamente la richiesta, quindi deve
+  salvare la decisione nel record di tracciamento.
+question: Quale funzionalità del flusso deve configurare il maker per questa fase decisionale?
+options:
+- id: a
+  text: Inviare un messaggio informativo senza risposta e contrassegnare subito la richiesta come approvata.
+- id: b
+  text: Pubblicare un promemoria in un canale pubblico senza registrare una risposta.
+- id: c
+  text: Eseguire un timer pianificato che approva automaticamente ogni richiesta in attesa dopo un’ora.
+- id: d
+  text: Usare un’azione di approvazione di Power Automate e diramare il flusso in base all’esito restituito.
+explanation:
+  correct: Un’azione di approvazione invia una richiesta formale di decisione, attende la risposta dell’approvatore
+    e consente alle azioni successive di registrare correttamente l’approvazione o il rifiuto.
+  wrong:
+    a: Una notifica informa qualcuno, ma non registra una decisione né rappresenta un esito approvato.
+    b: Un messaggio in un canale pubblico non offre un tracciamento strutturato della risposta e può esporre
+      inutilmente i dettagli della richiesta.
+    c: L’approvazione automatica alla scadenza aggira i controlli finanziari e ignora la revisione richiesta
+      al responsabile.

@@ -1,0 +1,27 @@
+id: pl900-q-0025
+exam: pl-900
+lang: fr
+scenario: Les techniciens de terrain ont besoin d'un écran pour tablette avec une identité visuelle personnalisée,
+  la capture par caméra et une disposition étape par étape reliée à une liste SharePoint existante, sans
+  déplacer les données dans Dataverse.
+question: Quel type d'application Power Apps répond à ce besoin ?
+options:
+- id: a
+  text: Application pilotée par modèle
+- id: b
+  text: Site Power Pages
+- id: c
+  text: Application canevas
+- id: d
+  text: Flux de bureau
+explanation:
+  correct: Les applications canevas commencent par une surface de conception vierge où les créateurs contrôlent
+    la disposition des écrans, la navigation et les contrôles, et se connectent à des sources prises en
+    charge comme SharePoint.
+  wrong:
+    a: Les applications pilotées par modèle exigent un modèle de données Dataverse et génèrent leur interface
+      à partir des tables, des formulaires et des vues.
+    b: Power Pages vise les sites web destinés aux utilisateurs externes, et non une application interne
+      pour tablette de technicien.
+    d: Un flux de bureau automatise les actions dans l'interface d'un ordinateur au lieu de fournir une
+      interface d'application de tablette personnalisée.

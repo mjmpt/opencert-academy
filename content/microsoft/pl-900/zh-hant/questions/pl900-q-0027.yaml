@@ -1,0 +1,20 @@
+id: pl900-q-0027
+exam: pl-900
+lang: zh-hant
+scenario: 業務分析師想根據書面問題描述和流程圖啟動多元件專案，讓 AI 在建置個別資產前，一併建議使用者角色、Dataverse 資料表、應用程式和流程。
+question: 哪項 Power Apps 功能專為這種端到端規劃流程設計？
+options:
+- id: a
+  text: Power Apps 中的 Plan agents
+- id: b
+  text: 畫布應用程式螢幕範本
+- id: c
+  text: Power Automate 桌面流程錄製器
+- id: d
+  text: Dataverse 資料行選項集
+explanation:
+  correct: Plans 和 Plan agents 會分析業務問題描述，草擬需求、使用者角色、Dataverse 資料模型和建議的解決方案元件。
+  wrong:
+    b: 畫布範本用來設計個別應用程式畫面，不負責規劃角色、資料表、流程和代理。
+    c: 桌面流程錄製器會記錄 Windows 應用程式中的點擊，不會產生解決方案計畫。
+    d: 選項集定義單一資料行可用的值，不會設計跨多項服務的整體解決方案藍圖。

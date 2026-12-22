@@ -1,0 +1,22 @@
+id: pl900-q-0010
+exam: pl-900
+lang: es
+scenario: Un informe semanal debe ejecutarse cada lunes sin que una persona lo inicie. ¿Qué patrón de
+  flujo se ajusta?
+question: ¿Qué tipo de flujo debe configurar el equipo?
+options:
+- id: a
+  text: Flujo de escritorio iniciado por un usuario
+- id: b
+  text: Flujo de nube instantáneo
+- id: c
+  text: Un desencadenador de correo no relacionado
+- id: d
+  text: Flujo de nube programado
+explanation:
+  correct: Un flujo de nube programado se ejecuta a una hora o con una recurrencia definida.
+  wrong:
+    a: Un flujo de escritorio iniciado por un usuario requiere una acción de la persona y automatiza una
+      interfaz de escritorio.
+    b: Un flujo de nube instantáneo se inicia manualmente. El informe debe ejecutarse cada lunes sin intervención.
+    c: Un desencadenador de correo respondería a un evento distinto y no programa el informe semanal.

@@ -1,0 +1,47 @@
+id: pl900-q-0002
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Customers must submit requests through a public web experience. Which service is designed for the site?
+question: Which option best fits the requirement?
+options:
+- id: a
+  text: Model-driven app
+- id: b
+  text: Power Pages
+- id: c
+  text: Desktop flow
+- id: d
+  text: Dataverse view
+answer:
+- b
+explanation:
+  correct: Power Pages supports business websites for external interactions.
+  wrong:
+    a: A model-driven app is built around Dataverse data and components.
+    c: A desktop flow automates computer interface tasks.
+    d: A view organizes records and does not provide a public website.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Describe the value of Microsoft Power Pages to build websites
+- url: https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/
+  title: Microsoft Learn product documentation
+  checked: '2026-12-19'
+  expect:
+  - Develop tailored business solutions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

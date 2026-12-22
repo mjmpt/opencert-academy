@@ -1,0 +1,20 @@
+id: pl900-q-0018
+exam: pl-900
+lang: zh-hant
+scenario: 物流製作者在 Dataverse 中有 Carrier 資料表和 Shipment 資料表。現在，使用者在每個貨件中以自由文字輸入承運商名稱，導致月報中出現“FastShip”和“Fast Ship”等不一致寫法。
+question: 製作者應如何調整 Shipment 資料表的資料行，以免承運商名稱的拼法不一致？
+options:
+- id: a
+  text: 將文字資料行改為多行文字。
+- id: b
+  text: 新增用於記錄輸入時間的日期資料行。
+- id: c
+  text: 使用指向 Carrier 資料表的查閱資料行。
+- id: d
+  text: 將承運商聯絡資訊複製到每筆資料列。
+explanation:
+  correct: 查閱資料行會建立關聯，將每個貨件記錄連結到 Carrier 資料表中唯一的權威記錄，從而消除不一致的自由文字名稱。
+  wrong:
+    a: 多行文字仍允許任意拼寫差異，並會加劇資料偏差。
+    b: 日期資料行記錄時間戳，而不是引用已核准的承運商記錄。
+    d: 複製承運商資料行會重複資料，承運商資訊變更時可能造成資料不一致。

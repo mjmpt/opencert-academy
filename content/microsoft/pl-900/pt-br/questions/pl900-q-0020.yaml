@@ -1,0 +1,26 @@
+id: pl900-q-0020
+exam: pl-900
+lang: pt-br
+scenario: Um maker usa um prompt de IA para gerar tabelas, colunas e relacionamentos no Dataverse para uma solução
+  de consultas clínicas. O esquema gerado contém nomes de pacientes, datas de consulta e uma coluna de texto para
+  a sala.
+question: O que o maker deve fazer antes de implantar o esquema gerado por IA para a equipe da clínica?
+options:
+- id: a
+  text: Publicar as tabelas geradas diretamente na produção.
+- id: b
+  text: Desativar funções de segurança para que a equipe leia tudo.
+- id: c
+  text: Excluir os relacionamentos e armazenar os campos em uma única tabela.
+- id: d
+  text: Revisar tipos, relacionamentos e campos obrigatórios.
+explanation:
+  correct: Esquemas gerados por IA são rascunhos iniciais. O maker precisa confirmar os tipos de dados das colunas,
+    relacionamentos Lookup, campos obrigatórios e tratamento de dados confidenciais com o responsável pelo processo.
+  wrong:
+    a: Publicar esquemas sem revisão pode deixar relacionamentos ausentes, tipos incorretos ou campos confidenciais
+      expostos.
+    b: Desativar a segurança viola o princípio do menor privilégio, sobretudo em dados clínicos que contêm informações
+      de pacientes.
+    c: Achatar todas as entidades em uma tabela cria valores de texto duplicados e torna as atualizações mais sujeitas
+      a erros.

@@ -1,0 +1,16 @@
+id: pl900-q-0001
+exam: pl-900
+lang: ja
+scenario: "あるサービスチームは、点検に失敗した後のタスク用インターフェイスと自動アラートを必要としています。どの組み合わせが適していますか。"
+question: "要件に最も適した選択肢はどれですか。"
+options:
+  - { id: a, text: "Power AppsとPower Automate" }
+  - { id: b, text: "Power PagesとDataverse" }
+  - { id: c, text: "Copilot StudioとPower Pages" }
+  - { id: d, text: "Dataverseとビュー" }
+explanation:
+  correct: "Power Appsはタスク用インターフェイスを提供でき、Power Automateは後続のアクションを実行できます。"
+  wrong:
+    b: "Power PagesはWebサイトを提供し、Dataverseはデータを保存しますが、どちらも単独では求められている組み合わせを提供しません。"
+    c: "Copilot Studioは会話型エージェントを構築し、Power PagesはWebサイトを構築します。"
+    d: "Dataverseはレコードを保存し、ビューはそれらを表示します。求められている両方の機能は提供しません。"

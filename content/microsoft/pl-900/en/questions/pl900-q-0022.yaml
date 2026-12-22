@@ -1,0 +1,47 @@
+id: pl900-q-0022
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A public-sector team reviews a new employee expense canvas app before launch. One requirement is that employees using screen readers and keyboard navigation must be able to understand every control and submit a claim cleanly.
+question: Which maker practice directly supports accessibility for the app?
+options:
+- id: a
+  text: Rely on color alone instead of text labels.
+- id: b
+  text: Provide clear labels, navigation, and AT testing.
+- id: c
+  text: Lock the app to one fixed screen resolution.
+- id: d
+  text: Store personal data in hidden screen controls.
+answer:
+- b
+explanation:
+  correct: Clear labels, readable contrast, logical keyboard navigation, and testing with assistive technology make the interface usable for people with different abilities and input methods.
+  wrong:
+    a: Relying only on color and omitting labels blocks users with color vision differences or screen readers.
+    c: Locking an app to a single resolution can hurt usability for users who zoom or use different devices.
+    d: Collecting unnecessary personal data creates privacy risk and does not improve accessibility.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how Microsoft Power Platform supports data privacy and accessibility guidelines
+- url: https://learn.microsoft.com/en-us/power-platform/admin/environments-overview
+  title: Power Platform environments overview (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - A Power Platform environment is a space to store, manage, and share your organization's business data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

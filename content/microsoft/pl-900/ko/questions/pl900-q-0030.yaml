@@ -1,0 +1,20 @@
+id: pl900-q-0030
+exam: pl-900
+lang: ko
+scenario: Copilot이 장비 대여 테이블과 Canvas app 초안을 만든 뒤 담당자는 Dataverse 테이블에 Return Date 열과 Condition 선택 열이 없다는 것을 발견합니다.
+question: 생성된 테이블을 검토 상태로 유지하면서 Copilot으로 누락된 필드를 추가하는 방법은 무엇인가요?
+options:
+- id: a
+  text: Canvas app에 입력 컨트롤을 추가하고 Dataverse 테이블은 그대로 둔다
+- id: b
+  text: Copilot 창의 Change 옵션으로 열을 추가한 뒤 테이블을 검토한다
+- id: c
+  text: Dataverse View를 설정해 누락된 열을 만든다
+- id: d
+  text: 각 레코드 제출 후 Cloud flow로 열을 만든다
+explanation:
+  correct: Copilot 창은 자연어 요청으로 테이블 열을 추가하거나 변경할 수 있습니다. 제작자는 저장 전에 생성된 스키마와 샘플 데이터를 검토해야 합니다.
+  wrong:
+    a: Canvas 컨트롤은 입력을 받지만 Dataverse 테이블에 영구 열을 추가하지 않습니다.
+    c: View는 선택한 레코드와 기존 열을 표시하지만 테이블 스키마를 변경하지 않습니다.
+    d: Cloud flow는 레코드에 작업을 수행할 수 있지만 이 요청은 제작 작업 공간에서 테이블 스키마를 바꾸는 것입니다.

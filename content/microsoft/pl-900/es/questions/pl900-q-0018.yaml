@@ -1,0 +1,25 @@
+id: pl900-q-0018
+exam: pl-900
+lang: es
+scenario: Un creador de logística tiene una tabla Carrier y una tabla Shipment en Dataverse. Actualmente,
+  los usuarios escriben el nombre del transportista como texto libre en cada envío, lo que produce diferencias
+  como FastShip y Fast Ship en los informes mensuales.
+question: ¿Qué cambio de columna debe implementar el creador en Shipment para evitar esos nombres inconsistentes?
+options:
+- id: a
+  text: Cambiar el campo de texto a texto de varias líneas
+- id: b
+  text: Agregar una columna de fecha para la hora de entrada
+- id: c
+  text: Usar una columna de búsqueda a la tabla Carrier
+- id: d
+  text: Copiar los datos de contacto del transportista en cada fila
+explanation:
+  correct: Una columna de búsqueda crea una relación con un registro autorizado de la tabla Carrier y
+    evita las variaciones de nombres introducidas como texto libre.
+  wrong:
+    a: El texto de varias líneas permite almacenar más texto, pero no obliga a elegir un transportista
+      existente ni evita las diferencias de escritura.
+    b: Una columna de fecha registra una fecha u hora. No valida qué transportista se asigna al envío.
+    d: Copiar los datos en cada fila duplica la información y no establece una relación con el registro
+      autorizado del transportista.

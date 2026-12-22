@@ -1,0 +1,22 @@
+id: pl900-q-0028
+exam: pl-900
+lang: ko
+scenario: 프런트엔드 엔지니어링 팀은 Visual Studio Code와 Git으로 React 및 TypeScript 웹 앱을 개발합니다. 앱을 Power Platform 거버넌스, Microsoft
+  Entra 로그인, 기존 Connector 정책 아래에서 호스팅하려 합니다.
+question: 이 코드 우선 개발자 시나리오를 위한 Power Apps 기능은 무엇인가요?
+options:
+- id: a
+  text: Dataverse business rule
+- id: b
+  text: Power Apps code apps
+- id: c
+  text: Scheduled cloud flow
+- id: d
+  text: 에이전트 평가 테스트 모음
+explanation:
+  correct: Power Apps code apps를 사용하면 개발자가 표준 코드 우선 IDE와 프레임워크로 사용자 지정 웹 프런트엔드를 만들고 Power Platform 인증, Connector,
+    거버넌스 안에서 실행할 수 있습니다.
+  wrong:
+    a: Business rule은 Dataverse의 노코드 레코드 논리를 정의하며 사용자 지정 React 웹 앱을 호스팅하지 않습니다.
+    c: Scheduled cloud flow는 반복 일정으로 백그라운드 작업을 실행하며 프런트엔드 웹 프레임워크를 호스팅하지 않습니다.
+    d: 에이전트 평가 테스트 모음은 Copilot Studio 에이전트 답변을 테스트하며 사용자 지정 개발자 웹 앱과 관련이 없습니다.

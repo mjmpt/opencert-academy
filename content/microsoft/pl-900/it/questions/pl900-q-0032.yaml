@@ -1,0 +1,24 @@
+id: pl900-q-0032
+exam: pl-900
+lang: it
+scenario: Un assistente IA crea una bozza di app basata su modello per l’inserimento dei nuovi dipendenti,
+  con una tabella Employee e una tabella Task. Un utente di test che dovrebbe vedere solo le attività
+  del proprio reparto può aprire record di tutta l’azienda.
+question: Che cosa deve configurare il maker per chiudere questa esposizione prima dell’avvio in produzione?
+options:
+- id: a
+  text: Configurare ruoli di sicurezza con privilegi minimi.
+- id: b
+  text: Rimuovere la tabella Task dalla dashboard.
+- id: c
+  text: Cambiare il titolo del modulo per nascondere i reparti.
+- id: d
+  text: Eliminare i record di esempio prima della pubblicazione.
+explanation:
+  correct: Le bozze dell’IA non applicano automaticamente i confini di accesso ai dati dell’organizzazione.
+    I ruoli di sicurezza Dataverse controllano quali record ogni utente può leggere o modificare e devono
+    essere testati con account utente reali.
+  wrong:
+    b: Nascondere una tabella da un grafico non impedisce agli utenti di raggiungere i record sottostanti.
+    c: I titoli dei moduli sono etichette visualizzate e non forniscono alcun controllo di accesso.
+    d: Rimuovere i dati di esempio non modifica le autorizzazioni dei ruoli per le righe reali in produzione.

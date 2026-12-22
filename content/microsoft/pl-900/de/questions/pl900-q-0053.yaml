@@ -1,0 +1,22 @@
+id: pl900-q-0053
+exam: pl-900
+lang: de
+scenario: Bei einer Auswertung verfehlt ein IT-Agent einen Testfall, in dem er ein Tool zum Kennwortstatus aufrufen
+  sollte. Stattdessen antwortet er mit allgemeinem Text aus einem FAQ-Artikel.
+question: Welcher Diagnoseschwerpunkt hilft dem Maker am besten, den Fehler zu beheben?
+options:
+- id: a
+  text: Die Sitzungsaufbewahrung auf 360 Tage verlängern.
+- id: b
+  text: Aktivitäten nachverfolgen und die Toolauswahl prüfen.
+- id: c
+  text: Tests durch einen einzelnen einfachen Prompt ersetzen.
+- id: d
+  text: Den fehlerhaften Build für den Liveverkehr veröffentlichen.
+explanation:
+  correct: Die Nachverfolgung der ausgewählten Wissensquelle oder des Tools zeigt, warum der Agent das Kennwortstatus-Tool
+    übersprungen hat. Der Maker kann daraufhin Anweisungen oder Toolbeschreibungen präzisieren.
+  wrong:
+    a: Eine längere Protokollaufbewahrung hält den Verlauf länger vor, erklärt oder behebt aber keine falsche Toolauswahl.
+    c: Fehlgeschlagene Testfälle zu entfernen versteckt den Defekt, statt das Verhalten des Agenten zu korrigieren.
+    d: Ein bekanntermaßen fehlerhafter Agent liefert Beschäftigten falsche Antworten, wenn er bereitgestellt wird.

@@ -1,0 +1,20 @@
+id: pl900-q-0017
+exam: pl-900
+lang: zh-hant
+scenario: 分析師比較將服務工單儲存在獨立 SQL 資料表中與儲存在 Microsoft Dataverse 中的差異。團隊希望獲得內建的基於角色的安全性、表單、檢視表和可復用驗證，而不想先建置自訂應用程式層。
+question: 在此情境中，Dataverse 相比傳統資料庫的關鍵優勢是甚麼？
+options:
+- id: a
+  text: 它阻止定義實體之間的關聯。
+- id: b
+  text: 它只在本機桌面儲存應用程式資料。
+- id: c
+  text: 它包含元資料、安全性和業務邏輯。
+- id: d
+  text: 它消除了規劃類型或資料表結構的需要。
+explanation:
+  correct: Dataverse 不僅儲存行，還提供元資料、關聯、表單、檢視表、基於角色的安全性和伺服器端業務邏輯，適用於 Power Platform 應用程式。
+  wrong:
+    a: Dataverse 支援資料表之間的一對多和多對多關聯。
+    b: Dataverse 是代管的雲資料平台，不是本機桌面儲存。
+    d: 製作者仍需對資料表、資料行的資料類型和關聯進行建模，以保持資料一致。

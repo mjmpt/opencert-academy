@@ -1,0 +1,24 @@
+id: pl900-q-0032
+exam: pl-900
+lang: pt-br
+scenario: Um assistente de IA cria um rascunho de Model-driven app para integração de RH com uma tabela Employee
+  e uma tabela Task. Um usuário de teste que deveria ver apenas tarefas do próprio departamento consegue abrir registros
+  da empresa inteira.
+question: O que o maker deve configurar para fechar essa exposição antes do lançamento?
+options:
+- id: a
+  text: Configurar funções de segurança com menor privilégio.
+- id: b
+  text: Remover a tabela Task do dashboard.
+- id: c
+  text: Alterar o título do formulário para ocultar departamentos.
+- id: d
+  text: Excluir os registros de exemplo antes do lançamento.
+explanation:
+  correct: Rascunhos de IA não aplicam automaticamente os limites de dados da organização. Funções de segurança
+    do Dataverse controlam quais registros cada pessoa pode ler ou modificar e devem ser testadas com contas de
+    usuário reais.
+  wrong:
+    b: Ocultar uma tabela de um gráfico não impede que usuários acessem os registros subjacentes.
+    c: Títulos de formulários são rótulos de exibição e não oferecem controle de acesso.
+    d: Remover dados de exemplo não altera as permissões de função para linhas reais em produção.

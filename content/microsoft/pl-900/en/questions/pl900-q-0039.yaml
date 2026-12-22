@@ -1,0 +1,47 @@
+id: pl900-q-0039
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new maker creates a cloud flow in Power Automate, adds a SharePoint trigger for new items, and immediately tries to save the flow before adding any follow-up step. The save is rejected.
+question: What minimum elements must a cloud flow contain to be saved?
+options:
+- id: a
+  text: At least two approval steps and one desktop flow
+- id: b
+  text: At least one trigger and one action
+- id: c
+  text: Three connector actions with no trigger required
+- id: d
+  text: A Dataverse table and a Power Pages site
+answer:
+- b
+explanation:
+  correct: A trigger starts a cloud flow and actions perform the work. Power Automate requires at least one trigger and one action before you can save a cloud flow.
+  wrong:
+    a: Approvals and desktop flows are optional features, not mandatory minimums to save a flow.
+    c: A flow cannot run without a trigger to define what starts it.
+    d: Cloud flows can use many connectors without requiring Dataverse or Power Pages.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe connector triggers and actions for cloud flows
+- url: https://learn.microsoft.com/en-us/power-automate/work-with-triggers-actions
+  title: Work with triggers and actions (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - To save a cloud flow, it must have at least a trigger and one action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

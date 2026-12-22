@@ -1,0 +1,26 @@
+id: pl900-q-0018
+exam: pl-900
+lang: it
+scenario: Un maker che si occupa di logistica ha in Dataverse una tabella Carrier e una tabella Shipment.
+  Oggi gli utenti inseriscono il nome del vettore come testo libero per ogni spedizione. Nei report mensili
+  compaiono varianti ortografiche, ad esempio “FastShip” e “Fast Ship”.
+question: Quale modifica alla colonna della tabella Shipment dovrebbe implementare il maker per evitare
+  nomi duplicati con grafie diverse?
+options:
+- id: a
+  text: Modificare il campo di testo in testo su più righe.
+- id: b
+  text: Aggiungere una colonna data per registrare l’ora di inserimento.
+- id: c
+  text: Usare una colonna di ricerca che faccia riferimento alla tabella Carrier.
+- id: d
+  text: Copiare i recapiti del vettore in ogni riga.
+explanation:
+  correct: Una colonna di ricerca crea una relazione che collega ogni riga di spedizione a un record autorevole
+    nella tabella Carrier, evitando nomi di testo libero incoerenti.
+  wrong:
+    a: Una colonna di testo su più righe accetta comunque grafie arbitrarie e aumenta la divergenza dei
+      dati.
+    b: Una colonna data registra un timestamp, non un riferimento a un record approvato del vettore.
+    d: Copiare i campi del vettore in ogni riga duplica i dati, che possono diventare incoerenti quando
+      cambiano i recapiti.

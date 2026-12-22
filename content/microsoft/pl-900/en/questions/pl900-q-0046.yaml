@@ -1,0 +1,47 @@
+id: pl900-q-0046
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A legal operations team builds an internal travel-policy agent. A maker suggests adding an entire unreviewed archive folder containing draft memos and expired 2022 policies as a knowledge source.
+question: What risk does adding that unreviewed archive create?
+options:
+- id: a
+  text: The agent will stop accepting any user messages inside Microsoft Teams.
+- id: b
+  text: The agent may ground answers in outdated drafts or unauthorized content.
+- id: c
+  text: Knowledge sources automatically delete older documents from SharePoint.
+- id: d
+  text: Adding more documents disables the agent's ability to use instructions.
+answer:
+- b
+explanation:
+  correct: Scoping knowledge sources to approved, current, authoritative materials reduces confident answers based on superseded drafts or material outside the intended audience.
+  wrong:
+    a: Adding broad sources degrades answer quality and safety rather than breaking the Teams channel.
+    c: Connecting a knowledge source reads content; it does not delete archived source files.
+    d: Agent instructions still apply, even though poorly scoped knowledge undermines grounded accuracy.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how to use knowledge sources in agents
+- url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-bing-custom-search
+  title: Knowledge overview for agents (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Scope the agent to answer only from approved sources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

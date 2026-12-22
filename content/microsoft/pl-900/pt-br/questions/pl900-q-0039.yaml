@@ -1,0 +1,22 @@
+id: pl900-q-0039
+exam: pl-900
+lang: pt-br
+scenario: Um maker iniciante cria um Cloud flow no Power Automate, adiciona um gatilho do SharePoint para novos
+  itens e tenta salvar imediatamente, antes de incluir qualquer etapa de acompanhamento. O salvamento é recusado.
+question: Quais elementos mínimos um Cloud flow precisa ter para ser salvo?
+options:
+- id: a
+  text: Pelo menos duas etapas de aprovação e um Desktop flow
+- id: b
+  text: Pelo menos um gatilho e uma ação
+- id: c
+  text: Três ações de connector sem necessidade de gatilho
+- id: d
+  text: Uma tabela do Dataverse e um site do Power Pages
+explanation:
+  correct: Um gatilho inicia um Cloud flow e as ações executam o trabalho. O Power Automate exige pelo menos um
+    gatilho e uma ação para salvar um Cloud flow.
+  wrong:
+    a: Aprovações e Desktop flows são recursos opcionais, não requisitos mínimos para salvar um flow.
+    c: Um flow não pode ser executado sem um gatilho que defina o que o inicia.
+    d: Cloud flows podem usar muitos connectors sem exigir Dataverse ou Power Pages.

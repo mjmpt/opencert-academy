@@ -1,0 +1,23 @@
+id: pl900-q-0039
+exam: pl-900
+lang: es
+scenario: Un creador nuevo agrega un desencadenador de SharePoint para elementos nuevos a un flujo de
+  nube e intenta guardarlo antes de agregar un paso siguiente. Power Automate rechaza el guardado.
+question: ¿Qué elementos mínimos debe contener un flujo de nube para poder guardarse?
+options:
+- id: a
+  text: Al menos dos pasos de aprobación y un flujo de escritorio
+- id: b
+  text: Al menos un desencadenador y una acción
+- id: c
+  text: Tres acciones de conector sin necesidad de un desencadenador
+- id: d
+  text: Una tabla de Dataverse y un sitio de Power Pages
+explanation:
+  correct: El desencadenador inicia el flujo de nube y las acciones realizan el trabajo. Power Automate
+    requiere al menos un desencadenador y una acción para poder guardar el flujo.
+  wrong:
+    a: Un flujo no requiere dos aprobaciones ni un flujo de escritorio para guardarse.
+    c: Un flujo de nube necesita un desencadenador para iniciarse y no se guarda solo con acciones.
+    d: Una tabla de Dataverse y un sitio de Power Pages no son los elementos mínimos exigidos para guardar
+      el flujo.

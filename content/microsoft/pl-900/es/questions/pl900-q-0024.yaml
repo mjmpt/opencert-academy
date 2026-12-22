@@ -1,0 +1,25 @@
+id: pl900-q-0024
+exam: pl-900
+lang: es
+scenario: Un departamento empaqueta sus aplicaciones, tablas y flujos en una solución de Power Platform.
+  Quiere promover cambios probados de desarrollo a pruebas y luego a producción con un proceso repetible
+  y administrado, sin exportar manualmente archivos ZIP.
+question: ¿Qué capacidad de Power Platform respalda este proceso de despliegue por etapas?
+options:
+- id: a
+  text: Columnas de búsqueda de Dataverse
+- id: b
+  text: Grupos de conectores de DLP
+- id: c
+  text: Galerías de aplicaciones de lienzo
+- id: d
+  text: Pipelines de Power Platform
+explanation:
+  correct: Los pipelines ofrecen una ruta de ALM integrada para desplegar soluciones empaquetadas en etapas
+    de entorno configuradas con gobernanza centralizada.
+  wrong:
+    a: Las columnas de búsqueda relacionan registros de tablas. No promueven soluciones entre entornos.
+    b: Los grupos de conectores de DLP controlan combinaciones de conectores. No despliegan soluciones
+      entre etapas.
+    c: Una galería de una aplicación de lienzo muestra registros o contenido dentro de una aplicación.
+      No coordina el despliegue de soluciones.

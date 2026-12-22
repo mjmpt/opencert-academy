@@ -1,0 +1,22 @@
+id: pl900-q-0026
+exam: pl-900
+lang: pt-br
+scenario: Um maker propõe criar um Model-driven app para administrar contratos de fornecedores, mas a organização
+  guarda os contratos apenas em um compartilhamento de arquivos legado e não aceita criar tabelas no Dataverse.
+question: Por que um Model-driven app não é adequado com essa restrição?
+options:
+- id: a
+  text: Ele exige o Dataverse como modelo de dados.
+- id: b
+  text: Ele não oferece segurança baseada em função nas tabelas.
+- id: c
+  text: Ele não consegue mostrar listas de registros em navegadores.
+- id: d
+  text: Ele só é executado em telas de celulares.
+explanation:
+  correct: Model-driven apps são criados diretamente sobre tabelas, relacionamentos, formulários, exibições e dashboards
+    do Dataverse. Sem o Dataverse, essa arquitetura não é compatível.
+  wrong:
+    b: Model-driven apps integram-se à segurança baseada em função do Dataverse.
+    c: Model-driven apps funcionam bem em exibições de navegador desktop para registros estruturados e relacionados.
+    d: Model-driven apps são responsivos em navegadores web e dispositivos móveis, não se limitam a telefones.

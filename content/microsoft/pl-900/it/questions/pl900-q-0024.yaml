@@ -1,0 +1,24 @@
+id: pl900-q-0024
+exam: pl-900
+lang: it
+scenario: Un reparto inserisce app, tabelle e flussi in una soluzione Power Platform. Vuole un metodo
+  ripetibile e governato dall’amministratore per promuovere le modifiche testate da sviluppo a test e
+  poi in produzione, senza esportare manualmente file zip.
+question: Quale funzionalità di Power Platform supporta questo percorso di distribuzione graduale?
+options:
+- id: a
+  text: Colonne di ricerca Dataverse
+- id: b
+  text: Gruppi di connettori dei criteri DLP
+- id: c
+  text: Raccolte di schermate di app canvas
+- id: d
+  text: Pipeline di Power Platform
+explanation:
+  correct: Le pipeline forniscono un percorso ALM integrato nel prodotto e trasferiscono soluzioni pacchettizzate
+    attraverso le fasi configurate degli ambienti, con governance centralizzata.
+  wrong:
+    a: Le colonne di ricerca collegano record correlati nelle tabelle Dataverse. Non distribuiscono soluzioni.
+    b: I criteri DLP limitano i connettori che i maker possono combinare. Non orchestrano la promozione
+      tra ambienti.
+    c: Le raccolte mostrano elenchi di elementi in una schermata canvas. Non gestiscono i rilasci.

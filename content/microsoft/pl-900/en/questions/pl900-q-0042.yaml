@@ -1,0 +1,47 @@
+id: pl900-q-0042
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An analyst asks AI tooling to modify an existing production invoice flow to skip duplicate vendor numbers. The change looks plausible in the designer summary.
+question: Which testing approach best validates the AI-assisted modification before release?
+options:
+- id: a
+  text: Test normal, duplicate, and error cases first.
+- id: b
+  text: Delete prior run history before checking.
+- id: c
+  text: Trust the summary text as full verification.
+- id: d
+  text: Test one valid invoice in live production.
+answer:
+- a
+explanation:
+  correct: AI-generated condition edits can miss edge cases. Validating normal, duplicate, incomplete, and failure paths in a nonproduction environment confirms behavior safely.
+  wrong:
+    b: Run history is valuable audit and troubleshooting evidence and should not be discarded.
+    c: A natural-language summary does not guarantee that expressions or conditions execute accurately.
+    d: Testing only one happy-path invoice in production risks missing duplicate bugs and affecting live finance data.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how to use AI to create and modify cloud flows
+- url: https://learn.microsoft.com/en-us/power-platform/admin/environments-overview
+  title: Power Platform environments overview (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - A Power Platform environment is a space to store, manage, and share your organization's business data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

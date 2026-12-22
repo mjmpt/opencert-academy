@@ -1,0 +1,48 @@
+id: pl900-q-0034
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: On December 22, 2026, a team needs to keep a travel-request app created in the Power Apps vibe preview. The team wants to use it after December 31.
+question: Which action fits the current product lifecycle?
+options:
+- id: a
+  text: Continue editing the app in Vibe through December 31.
+- id: b
+  text: Wait until January 1, when Vibe access resumes.
+- id: c
+  text: Publish the original Vibe app unchanged as a permanent app.
+- id: d
+  text: Migrate or download it by December 31, then test the replacement.
+answer:
+- d
+explanation:
+  correct: Microsoft says editing in Vibe is unavailable from December 1 through December 31, 2026, and access ends after December 31. The team can migrate or download the app by the deadline, then test the replacement before relying on it.
+  wrong:
+    a: Editing in Vibe is no longer available during December 1 through December 31, 2026.
+    b: Microsoft says access to Vibe apps ends after December 31, 2026. It does not resume in January.
+    c: Power Apps Vibe is retiring, so the original app cannot be treated as a permanent Vibe app.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe creating AI-powered apps by using the new vibe experience
+- url: https://learn.microsoft.com/en-us/power-apps/vibe/migrate-apps
+  title: Migrate apps from Power Apps Vibe (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - "Power Apps Vibe is retiring"
+  - "After December 31, 2026: You can no longer access your Vibe apps"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

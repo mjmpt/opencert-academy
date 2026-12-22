@@ -1,0 +1,24 @@
+id: pl900-q-0048
+exam: pl-900
+lang: fr
+scenario: Un agent des ressources humaines dispose d'un outil configuré pour soumettre une demande officielle
+  d'annulation de congé dans le système de paie. Pendant les tests, un message utilisateur imprécis déclenche
+  l'outil avant que l'utilisateur confirme les dates.
+question: Quel contrôle préventif répond à ce problème avant la publication ?
+options:
+- id: a
+  text: Supprimer les sources de connaissances pour accélérer les actions.
+- id: b
+  text: Exiger une confirmation et tester les parcours de refus.
+- id: c
+  text: Publier largement afin que les utilisateurs le testent en direct.
+- id: d
+  text: Étendre les autorisations pour modifier les périodes verrouillées.
+explanation:
+  correct: Les outils d'action nécessitent des permissions limitées, la validation des entrées obligatoires,
+    une confirmation de l'utilisateur avant les changements importants et des tests des parcours incomplets
+    ou refusés.
+  wrong:
+    a: La suppression des sources de connaissances n'empêche pas un appel d'outil non confirmé.
+    c: Une diffusion plus large en production expose les vrais dossiers de paie à des annulations prématurées.
+    d: L'élargissement des autorisations de l'outil augmente les conséquences d'une soumission accidentelle.

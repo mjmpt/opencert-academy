@@ -1,0 +1,23 @@
+id: pl900-q-0029
+exam: pl-900
+lang: pt-br
+scenario: Uma coordenadora sem experiência em programação abre o Power Apps para criar um Canvas app de retirada
+  de equipamentos. Ela quer descrever em linguagem cotidiana o que precisa acompanhar, em vez de posicionar controles
+  manualmente primeiro.
+question: O que o Copilot gera primeiro ao criar um Canvas app por conversa?
+options:
+- id: a
+  text: Um rascunho de tabela do Dataverse com linhas de exemplo
+- id: b
+  text: Um site público do Power Pages e um domínio personalizado
+- id: c
+  text: Um instalador executável de desktop compilado
+- id: d
+  text: Uma política DLP que bloqueia connectors não comerciais
+explanation:
+  correct: Ao iniciar um Canvas app com o Copilot usando linguagem natural, o Copilot propõe uma estrutura de tabela
+    do Dataverse com colunas e linhas de exemplo para dar suporte ao aplicativo gerado.
+  wrong:
+    b: A criação de Canvas app com Copilot não registra domínios DNS nem cria sites externos do Power Pages.
+    c: Power Apps cria aplicativos empresariais hospedados na nuvem, não executáveis de desktop autônomos.
+    d: Os administradores configuram políticas DLP; prompts de aplicativos não as geram automaticamente.

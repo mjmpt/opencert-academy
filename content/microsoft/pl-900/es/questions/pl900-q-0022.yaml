@@ -1,0 +1,25 @@
+id: pl900-q-0022
+exam: pl-900
+lang: es
+scenario: Un equipo del sector público revisa una aplicación de gastos de lienzo antes del lanzamiento.
+  Las personas que usan lectores de pantalla y navegación con teclado deben poder comprender todos los
+  controles y enviar una reclamación.
+question: ¿Qué práctica del creador respalda directamente la accesibilidad de la aplicación?
+options:
+- id: a
+  text: Depender solo del color en lugar de usar etiquetas de texto
+- id: b
+  text: Proporcionar etiquetas y navegación claras, y probar con tecnología de asistencia
+- id: c
+  text: Limitar la aplicación a una sola resolución fija de pantalla
+- id: d
+  text: Guardar datos personales en controles de pantalla ocultos
+explanation:
+  correct: Las etiquetas claras, el contraste legible, la navegación lógica con teclado y las pruebas
+    con tecnología de asistencia ayudan a que la interfaz pueda usarse con distintos métodos de entrada.
+  wrong:
+    a: El color por sí solo no proporciona etiquetas o instrucciones que puedan identificar los controles
+      para todas las personas.
+    c: Una resolución fija puede dificultar el uso en otros dispositivos y no respalda por sí misma la
+      accesibilidad.
+    d: Ocultar controles no protege los datos ni hace que la interfaz sea accesible.

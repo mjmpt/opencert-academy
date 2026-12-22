@@ -1,0 +1,24 @@
+id: pl900-q-0021
+exam: pl-900
+lang: pt-br
+scenario: Uma equipe financeira atualmente cria e edita aplicativos de faturas em produção no ambiente padrão do
+  tenant. Ontem, uma edição de teste interrompeu pagamentos reais de fornecedores durante o horário comercial.
+question: Qual prática de governança evita mais diretamente que edições experimentais interrompam as operações reais?
+options:
+- id: a
+  text: Conceder a todos direitos de System Administrator.
+- id: b
+  text: Usar ambientes separados de desenvolvimento, teste e produção.
+- id: c
+  text: Desativar o histórico de execução dos flows para ocultar erros de teste.
+- id: d
+  text: Adicionar “Produção” aos nomes de exibição dos aplicativos ativos.
+explanation:
+  correct: Ambientes dedicados isolam recursos, dados e acesso por etapa do ciclo de vida, mantendo os experimentos
+    dos makers separados das cargas de trabalho de produção.
+  wrong:
+    a: Direitos amplos de administrador aumentam o risco de alterações acidentais ou não autorizadas no ambiente
+      ativo.
+    c: Ocultar o histórico de execução remove evidências úteis para solução de problemas, mas não evita interrupções
+      em produção.
+    d: Renomear um aplicativo não isola seus dados, conexões ou permissões dos outros makers.

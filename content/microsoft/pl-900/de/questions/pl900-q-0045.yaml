@@ -1,0 +1,23 @@
+id: pl900-q-0045
+exam: pl-900
+lang: de
+scenario: Ein Gebäudeteam möchte, dass Beschäftigte kaputte Stühle mit einem festen Formular aus fünf Feldern melden.
+  Die Schritte sind immer gleich, zusätzliche Fragen sind nicht nötig.
+question: Warum könnte hier eine Standard-App oder ein Formular besser als ein Copilot Studio-Agent sein?
+options:
+- id: a
+  text: Agenten können nicht in Microsoft Teams laufen.
+- id: b
+  text: Forms kann nicht in Dataverse oder SharePoint schreiben.
+- id: c
+  text: Feste Eingaben sind ohne Chat-Aufwand einfacher.
+- id: d
+  text: Agenten funktionieren nur auf anonymen öffentlichen Websites.
+explanation:
+  correct: Agenten sind besonders nützlich für unterschiedliche Fragen in natürlicher Sprache und geführte Gespräche.
+    Bei fester, deterministischer Dateneingabe ist eine Standard-App oder ein Formular oft klarer und leichter zu
+    warten.
+  wrong:
+    a: Copilot Studio unterstützt die Veröffentlichung von Agenten in Microsoft Teams.
+    b: Power Apps-Formulare lassen sich nativ mit Dataverse, SharePoint und anderen unterstützten Quellen verbinden.
+    d: Copilot Studio-Agenten werden häufig intern und mit authentifiziertem Zugriff eingesetzt.

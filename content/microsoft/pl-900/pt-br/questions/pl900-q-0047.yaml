@@ -1,0 +1,24 @@
+id: pl900-q-0047
+exam: pl-900
+lang: pt-br
+scenario: Uma equipe de TI planeja conectar um servidor Model Context Protocol (MCP) como ferramenta de um agente
+  do Copilot Studio para consultar o status de tíquetes e iniciar verificações de diagnóstico.
+question: Qual etapa de governança a documentação da Microsoft exige antes de confiar nesse servidor MCP?
+options:
+- id: a
+  text: Conectar qualquer servidor MCP público sem verificar seu operador.
+- id: b
+  text: Adiar a revisão da lista de ferramentas até que usuários relatem ações inesperadas.
+- id: c
+  text: Usar apenas um servidor MCP confiável e revisar a lista de ferramentas que ele expõe.
+- id: d
+  text: Conceder ao servidor direitos de administrador em todo o tenant para que ferramentas futuras não falhem.
+explanation:
+  correct: Makers devem conectar apenas servidores MCP confiáveis, verificar quem os opera e como fazem a autenticação
+    e examinar cuidadosamente a lista de ferramentas expostas sempre que o servidor for conectado ou atualizado.
+  wrong:
+    a: Servidores externos não confiáveis podem expor operações maliciosas, pouco confiáveis ou não autorizadas.
+    b: Inspecionar as ferramentas disponíveis de antemão evita expor ações de gravação ou exclusão não pretendidas
+      aos usuários.
+    d: Conexões de ferramentas MCP devem seguir o menor privilégio; direitos administrativos em todo o tenant aumentam
+      o risco.

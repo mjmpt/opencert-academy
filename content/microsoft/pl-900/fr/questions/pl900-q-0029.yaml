@@ -1,0 +1,28 @@
+id: pl900-q-0029
+exam: pl-900
+lang: fr
+scenario: Un coordinateur de service sans expérience en programmation ouvre Power Apps pour créer une
+  application canevas de prêt de matériel. Il souhaite décrire en langage courant les éléments à suivre,
+  au lieu de placer d'abord les contrôles manuellement.
+question: Que Copilot génère-t-il d'abord lors de la création conversationnelle d'une application canevas
+  ?
+options:
+- id: a
+  text: Une ébauche de table Dataverse avec des lignes d'exemple
+- id: b
+  text: Un site Power Pages public et un domaine personnalisé
+- id: c
+  text: Un programme d'installation exécutable pour ordinateur compilé
+- id: d
+  text: Une stratégie DLP qui bloque les connecteurs non professionnels
+explanation:
+  correct: Lorsqu'un créateur commence une application canevas avec Copilot et le langage naturel, Copilot
+    propose une structure de table Dataverse, avec des colonnes et des lignes d'exemple pour alimenter
+    l'application générée.
+  wrong:
+    b: La création d'application canevas avec Copilot n'enregistre pas de domaines DNS et ne crée pas
+      de sites Power Pages externes.
+    c: Power Apps crée des applications professionnelles hébergées dans le cloud, pas des programmes exécutables
+      autonomes pour ordinateur.
+    d: Les administrateurs configurent les stratégies DLP. Elles ne sont pas générées automatiquement
+      par une instruction de création d'application.

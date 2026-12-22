@@ -1,0 +1,23 @@
+id: pl900-q-0038
+exam: pl-900
+lang: de
+scenario: Lieferanten senden PDF-Rechnungen an ein gemeinsames Postfach. Das Finanzteam möchte strukturierte Felder
+  extrahieren, Ausnahmen in Teams weiterleiten und nur genehmigte Einträge in ein älteres Desktop-ERP ohne API übernehmen.
+question: Welcher Entwurf trennt die Aufgaben in Power Automate am besten?
+options:
+- id: a
+  text: Direkte ERP-Eingabe ohne Ausnahmebehandlung.
+- id: b
+  text: Nur einen Desktop flow für E-Mail, PDFs und Teams verwenden.
+- id: c
+  text: Eine Dataverse-Ansicht zum Analysieren von PDFs und Aktualisieren des ERP verwenden.
+- id: d
+  text: Cloud-Flows für Eingang und Teams, Desktop flow für das ERP verwenden.
+explanation:
+  correct: Cloud-Flows für Connector-basierten Eingang, Dokumentautomatisierung und menschliche Genehmigungen vermeiden
+    fragile UI-Automatisierung. Der Desktop flow bleibt auf die Oberfläche des älteren ERP beschränkt.
+  wrong:
+    a: Ohne Ausnahmebehandlung können unvollständige oder falsche Finanzdatensätze im ERP landen.
+    b: E-Mail, Dokumentextraktion und Teams über eine Desktopoberfläche zu automatisieren ist unnötig fragil, wenn
+      Cloud-Connectors verfügbar sind.
+    c: Ansichten zeigen Tabellenzeilen. Sie können weder PDFs analysieren noch eine Desktop-App bedienen.

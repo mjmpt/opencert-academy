@@ -1,0 +1,24 @@
+id: pl900-q-0050
+exam: pl-900
+lang: es
+scenario: Un agente de prestaciones atendió 4.000 sesiones el mes pasado, una cifra alta en el gráfico
+  de adopción. Sin embargo, la mesa de Recursos Humanos informa que aumentaron las escalaciones de empleados
+  frustrados por respuestas incorrectas.
+question: ¿Qué indica esta diferencia al propietario del agente sobre la supervisión de uso?
+options:
+- id: a
+  text: Un volumen alto demuestra que las respuestas son correctas
+- id: b
+  text: Debe combinar la adopción con datos de calidad y comentarios
+- id: c
+  text: Debe dejar de medir las sesiones porque el volumen no aporta valor
+- id: d
+  text: Debe agregar canales sin revisar para elevar la calidad total
+explanation:
+  correct: El volumen de sesiones refleja adopción, no exactitud. El propietario debe combinar las métricas
+    de uso con los comentarios, las llamadas fallidas a herramientas, los temas sin respuesta y las escalaciones.
+  wrong:
+    a: Una cifra alta de sesiones no demuestra que las respuestas sean correctas o útiles.
+    c: Las sesiones siguen mostrando actividad y adopción. Deben interpretarse junto con indicadores de
+      calidad.
+    d: Agregar canales sin revisar no corrige las respuestas y puede introducir otros problemas.

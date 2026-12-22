@@ -1,0 +1,20 @@
+id: pl900-q-0006
+exam: pl-900
+lang: ko
+scenario: 제작자가 승인된 내부 Connector와 승인되지 않은 외부 Connector를 함께 사용하지 못하게 해야 합니다. 관리자는 어떤 제어를 확인해야 하나요?
+question: 요구사항을 지원하는 제어는 무엇인가요?
+options:
+- id: a
+  text: Dataverse Form
+- id: b
+  text: Model-driven app 보기
+- id: c
+  text: 예약된 Flow
+- id: d
+  text: Data loss prevention 정책
+explanation:
+  correct: Data loss prevention 정책은 적용 범위 내에서 Connector 조합과 데이터 이동을 제어합니다.
+  wrong:
+    a: Form은 레코드와 상호작용하는 화면이며 Connector 정책이 아닙니다.
+    b: 보기는 표시할 레코드를 제어하며 Connector 조합을 관리하지 않습니다.
+    c: 예약된 Flow는 자동화를 실행하지만 제작자의 Connector 사용을 통제하지 않습니다.

@@ -1,0 +1,27 @@
+id: pl900-q-0042
+exam: pl-900
+lang: it
+scenario: Un analista chiede agli strumenti di IA di modificare un flusso di fatturazione esistente in
+  produzione per ignorare i numeri fornitore duplicati. La modifica sembra plausibile nel riepilogo della
+  finestra di progettazione.
+question: Quale approccio di test convalida meglio la modifica assistita dall’IA prima del rilascio?
+options:
+- id: a
+  text: Testare prima i casi normali, duplicati e di errore.
+- id: b
+  text: Eliminare la cronologia delle esecuzioni precedenti prima di controllare.
+- id: c
+  text: Considerare il testo del riepilogo come verifica completa.
+- id: d
+  text: Testare una fattura valida in produzione.
+explanation:
+  correct: Le modifiche alle condizioni generate dall’IA possono non coprire i casi limite. Convalidare
+    i percorsi normali, duplicati, incompleti e di errore in un ambiente non di produzione conferma il
+    comportamento in modo sicuro.
+  wrong:
+    b: La cronologia delle esecuzioni è una prova utile per audit e risoluzione dei problemi e non dovrebbe
+      essere eliminata.
+    c: Un riepilogo in linguaggio naturale non garantisce che le espressioni o le condizioni vengano eseguite
+      correttamente.
+    d: Testare in produzione una sola fattura nel caso positivo rischia di non rilevare problemi con i
+      duplicati e di incidere sui dati finanziari operativi.

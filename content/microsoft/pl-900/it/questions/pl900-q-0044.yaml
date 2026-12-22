@@ -1,0 +1,28 @@
+id: pl900-q-0044
+exam: pl-900
+lang: it
+scenario: Dopo un aggiornamento dell’ERP legacy, un pulsante Save è stato spostato e un flusso desktop
+  ha iniziato a non funzionare. Il maker usa l’assistenza dell’IA per proporre una correzione e un selettore
+  dell’interfaccia aggiornato.
+question: Che cosa dovrebbe controllare il maker prima di riattivare il flusso desktop corretto per le
+  esecuzioni non presidiate?
+options:
+- id: a
+  text: Controllare solo che la richiesta di correzione sia scritta bene.
+- id: b
+  text: Concedere i diritti di amministratore locale a tutti i server.
+- id: c
+  text: Disabilitare la registrazione affinché gli avvisi non compaiano più.
+- id: d
+  text: Testare i selettori corretti e controllare il monitoraggio.
+explanation:
+  correct: L’automazione basata sull’interfaccia è sensibile alle modifiche dell’interfaccia utente, ai
+    tempi e allo stato della sessione. Testare il flusso corretto con dati di esempio e verificare il
+    monitoraggio consente un’esecuzione non presidiata sicura.
+  wrong:
+    a: La correttezza ortografica della richiesta non verifica che l’elemento dell’interfaccia corretto
+      punti al pulsante previsto.
+    b: Diritti di amministratore estesi aumentano il raggio d’impatto se l’automazione fa clic sul controllo
+      sbagliato o si comporta in modo imprevisto.
+    c: Disabilitare i registri impedisce agli operatori di accorgersi se futuri aggiornamenti dell’interfaccia
+      interrompono di nuovo il flusso.

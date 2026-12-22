@@ -1,0 +1,47 @@
+id: pl900-q-0014
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retail operations team wants a Power Automate flow to read new incident items from SharePoint and send summaries to Microsoft Teams without writing custom HTTP integration code.
+question: Which Power Platform capability enables the flow to call operations in both services?
+options:
+- id: a
+  text: Dataverse views
+- id: b
+  text: Table forms
+- id: c
+  text: Pipelines
+- id: d
+  text: Connectors
+answer:
+- d
+explanation:
+  correct: Connectors act as the bridge that lets apps and flows use supported triggers and actions from external and Microsoft services such as SharePoint and Teams.
+  wrong:
+    a: Dataverse views filter and display rows from a table. They do not connect flows to external services.
+    b: Table forms provide user interfaces for viewing or editing records inside an app, not service integrations.
+    c: Pipelines move packaged solutions between environments for ALM. They do not invoke SharePoint or Teams operations at runtime.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe the value of connectors to integrate services and data for apps and flows
+- url: https://learn.microsoft.com/en-us/training/modules/describe-business-value-microsoft-power-platform-services/
+  title: Describe the business value of Microsoft Power Platform services (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe connectors in Power Platform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

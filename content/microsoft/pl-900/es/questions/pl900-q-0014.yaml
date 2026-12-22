@@ -1,0 +1,25 @@
+id: pl900-q-0014
+exam: pl-900
+lang: es
+scenario: Un equipo de operaciones minoristas quiere que un flujo de Power Automate lea nuevos incidentes
+  de SharePoint y envíe resúmenes a Microsoft Teams sin escribir una integración HTTP personalizada.
+question: ¿Qué capacidad de Power Platform permite que el flujo invoque operaciones en ambos servicios?
+options:
+- id: a
+  text: Vistas de Dataverse
+- id: b
+  text: Formularios de tablas
+- id: c
+  text: Pipelines
+- id: d
+  text: Conectores
+explanation:
+  correct: Los conectores permiten que las aplicaciones y los flujos usen desencadenadores y acciones
+    compatibles de servicios como SharePoint y Teams.
+  wrong:
+    a: Las vistas de Dataverse presentan registros y columnas. No conectan el flujo con las operaciones
+      de SharePoint y Teams.
+    b: Los formularios de tabla recopilan o muestran datos de una tabla. No proporcionan las operaciones
+      de esos servicios al flujo.
+    c: Los pipelines respaldan la administración del ciclo de vida de aplicaciones y el despliegue. No
+      son el puente de integración de este flujo.

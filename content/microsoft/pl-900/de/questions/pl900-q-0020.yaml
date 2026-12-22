@@ -1,0 +1,25 @@
+id: pl900-q-0020
+exam: pl-900
+lang: de
+scenario: Ein Maker erstellt mit einem KI-Prompt Dataverse-Tabellen, Spalten und Beziehungen für eine Lösung zur
+  Terminverwaltung einer Klinik. Das erzeugte Schema enthält Patientennamen, Termindaten und eine Textspalte für
+  den Raum.
+question: Was sollte der Maker vor der Bereitstellung des KI-generierten Schemas für das Klinikpersonal tun?
+options:
+- id: a
+  text: Die generierten Tabellen direkt in Produktion veröffentlichen.
+- id: b
+  text: Sicherheitsrollen deaktivieren, damit das Personal alles lesen kann.
+- id: c
+  text: Beziehungen löschen und alle Felder in einer Tabelle speichern.
+- id: d
+  text: Datentypen, Beziehungen und Pflichtfelder prüfen.
+explanation:
+  correct: KI-generierte Schemas sind erste Entwürfe. Der Maker muss Datentypen der Spalten, Lookup-Beziehungen,
+    Pflichtfelder und den Umgang mit sensiblen Daten mit der Prozesseigentümerin oder dem Prozesseigentümer bestätigen.
+  wrong:
+    a: Ungeprüfte Schemas können fehlende Beziehungen, falsche Datentypen oder offengelegte vertrauliche Felder
+      enthalten.
+    b: Das Deaktivieren der Sicherheit verletzt das Prinzip der geringsten Berechtigung und ist besonders bei Patientendaten
+      riskant.
+    c: Alle Entitäten in einer Tabelle zusammenzufassen erzeugt doppelte Textwerte und macht Aktualisierungen fehleranfällig.

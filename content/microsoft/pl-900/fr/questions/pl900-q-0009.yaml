@@ -1,0 +1,23 @@
+id: pl900-q-0009
+exam: pl-900
+lang: fr
+scenario: Une nouvelle réponse Forms doit démarrer immédiatement un flux de travail qui crée un enregistrement
+  de suivi. Quel modèle de flux convient ?
+question: Quelle option répond le mieux au besoin ?
+options:
+- id: a
+  text: Flux de cloud automatisé
+- id: b
+  text: Flux de cloud planifié
+- id: c
+  text: Flux de cloud instantané
+- id: d
+  text: Flux de bureau
+explanation:
+  correct: Un flux de cloud automatisé démarre lorsqu'un événement de service survient, par exemple à
+    l'arrivée d'une réponse Forms.
+  wrong:
+    b: Un flux planifié démarre selon une heure définie.
+    c: Un flux instantané doit être lancé par un utilisateur.
+    d: Un flux de bureau automatise une interface informatique et n'est pas nécessaire pour cet événement
+      cloud.

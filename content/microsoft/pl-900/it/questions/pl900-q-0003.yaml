@@ -1,0 +1,21 @@
+id: pl900-q-0003
+exam: pl-900
+lang: it
+scenario: Un edificio può avere molte richieste e ogni richiesta appartiene a un solo edificio. Quale
+  elemento dei dati rappresenta questa situazione?
+question: Quale opzione soddisfa meglio il requisito?
+options:
+- id: a
+  text: Azione di un connettore
+- id: b
+  text: Visualizzazione filtrata
+- id: c
+  text: Etichetta di un modulo
+- id: d
+  text: Relazione uno-a-molti tra tabelle
+explanation:
+  correct: Una relazione uno-a-molti rappresenta un edificio associato a più righe di richiesta.
+  wrong:
+    a: Un connettore integra servizi e non definisce la relazione tra tabelle.
+    b: Una visualizzazione filtra la presentazione dei dati e non definisce l’associazione.
+    c: Un modulo presenta o modifica una riga, ma non definisce la relazione.

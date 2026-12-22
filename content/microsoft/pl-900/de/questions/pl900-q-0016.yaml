@@ -1,0 +1,26 @@
+id: pl900-q-0016
+exam: pl-900
+lang: de
+scenario: Ein Hochschul-IT-Service-Desk beantwortet jede Woche viele unterschiedliche Fragen in natürlicher Sprache
+  zu Kennwortzurücksetzungen, VPN-Einrichtung und Laborzeiten. Benutzer sollen außerdem genehmigte Ticketanträge
+  im selben Chat starten können.
+question: Welcher Power Platform-Dienst ist für dieses dialogorientierte Erlebnis vorgesehen?
+options:
+- id: a
+  text: Copilot Studio
+- id: b
+  text: Power Pages
+- id: c
+  text: Power Automate Desktop-Flows
+- id: d
+  text: Dataverse-Business-Rules
+explanation:
+  correct: Copilot Studio erstellt Agenten, die Dialogfragen mit genehmigten Wissensquellen beantworten und konfigurierte
+    Tools für Aktionen aufrufen.
+  wrong:
+    b: Power Pages erstellt externe Webportale und Formulare. Es bietet allein keine Orchestrierung für dialogorientierte
+      Agenten.
+    c: Desktop-Flows automatisieren alte Benutzeroberflächen auf einem Arbeitsplatzrechner, statt interaktive Chats
+      auszuführen.
+    d: Dataverse-Business-Rules validieren oder aktualisieren Tabellenfelder. Sie verwalten keine mehrstufigen Gespräche
+      oder Toolaufrufe.

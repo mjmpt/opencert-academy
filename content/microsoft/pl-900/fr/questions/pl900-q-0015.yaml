@@ -1,0 +1,28 @@
+id: pl900-q-0015
+exam: pl-900
+lang: fr
+scenario: Une petite équipe d'exploitation a peu d'expérience en création et veut accélérer l'ébauche
+  de tables de données, de dispositions d'application et d'étapes de flux de travail à partir de descriptions
+  en langage naturel, tout en conservant une revue humaine avant la mise en service.
+question: Quelle phrase décrit le mieux la valeur métier de Copilot et des fonctionnalités d'IA générative
+  dans Power Platform ?
+options:
+- id: a
+  text: Elles suppriment les rôles de sécurité et les autorisations.
+- id: b
+  text: Elles remplacent les tests et les étapes d'approbation des changements.
+- id: c
+  text: Elles convertissent chaque application de bureau en API web.
+- id: d
+  text: Elles aident les créateurs à ébaucher des solutions en langage naturel.
+explanation:
+  correct: Copilot et les fonctionnalités d'IA générative aident les créateurs à démarrer plus vite à
+    partir d'instructions en langage naturel et à améliorer les ébauches. Les créateurs doivent toujours
+    vérifier la logique, la sécurité et l'exactitude.
+  wrong:
+    a: Les rôles de sécurité et les autorisations sur les données restent nécessaires. Les fonctionnalités
+      d'IA ne suppriment pas les contrôles d'autorisation.
+    b: Les composants générés sont des ébauches. Les équipes doivent toujours tester le comportement,
+      valider les règles de données et approuver les mises en production.
+    c: L'IA générative ne transforme pas automatiquement des programmes de bureau quelconques en API web
+      prises en charge.

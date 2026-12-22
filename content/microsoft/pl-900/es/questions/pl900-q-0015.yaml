@@ -1,0 +1,25 @@
+id: pl900-q-0015
+exam: pl-900
+lang: es
+scenario: Un equipo pequeño de operaciones tiene poca experiencia en creación de aplicaciones y quiere
+  acelerar el primer borrador de tablas, pantallas y pasos de flujo a partir de descripciones en lenguaje
+  natural. El equipo mantendrá la revisión humana antes de publicar.
+question: ¿Qué afirmación describe mejor el valor empresarial de Copilot y las funciones de IA generativa
+  en Power Platform?
+options:
+- id: a
+  text: Eliminan los roles y permisos de seguridad
+- id: b
+  text: Sustituyen las pruebas y la aprobación de cambios
+- id: c
+  text: Convierten todas las aplicaciones de escritorio en API web
+- id: d
+  text: Ayudan a los creadores a preparar borradores con lenguaje natural
+explanation:
+  correct: Copilot y las funciones de IA generativa ayudan a iniciar e iterar borradores mediante instrucciones
+    en lenguaje natural, pero los creadores siguen revisando la lógica, la seguridad y la exactitud.
+  wrong:
+    a: La asistencia de IA no elimina los controles de acceso. Los permisos siguen teniendo que diseñarse
+      y revisarse.
+    b: Un borrador generado no sustituye las pruebas ni la aprobación de cambios del equipo.
+    c: Las funciones de IA no convierten automáticamente todas las aplicaciones de escritorio en API web.

@@ -1,0 +1,21 @@
+id: pl900-q-0014
+exam: pl-900
+lang: ko
+scenario: 소매 운영 팀은 SharePoint의 새 인시던트 항목을 읽고 요약을 Microsoft Teams로 보내는 Power Automate Flow를 만들려 합니다. 사용자 지정 HTTP
+  통합 코드는 작성하지 않으려 합니다.
+question: Flow가 두 서비스의 작업을 호출할 수 있게 하는 Power Platform 기능은 무엇인가요?
+options:
+- id: a
+  text: Dataverse View
+- id: b
+  text: Table Form
+- id: c
+  text: Pipeline
+- id: d
+  text: Connector
+explanation:
+  correct: Connector는 앱과 Flow가 SharePoint와 Teams 같은 Microsoft 및 외부 서비스의 지원되는 트리거와 작업을 사용하도록 연결합니다.
+  wrong:
+    a: Dataverse View는 테이블의 행을 필터링하고 표시합니다. Flow를 외부 서비스와 연결하지 않습니다.
+    b: Table Form은 앱에서 레코드를 확인하거나 편집하는 사용자 인터페이스이며 서비스 통합이 아닙니다.
+    c: Pipeline은 ALM을 위해 패키지된 솔루션을 환경 사이로 이동합니다. 실행 중 SharePoint나 Teams 작업을 호출하지 않습니다.

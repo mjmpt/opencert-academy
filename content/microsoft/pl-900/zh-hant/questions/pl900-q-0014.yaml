@@ -1,0 +1,20 @@
+id: pl900-q-0014
+exam: pl-900
+lang: zh-hant
+scenario: 零售營運團隊希望 Power Automate 流程讀取 SharePoint 中的新事件，並將摘要傳送到 Microsoft Teams，而不編寫自訂 HTTP 整合程式碼。
+question: 哪項 Power Platform 功能可讓流呼叫這兩個服務中的動作？
+options:
+- id: a
+  text: Dataverse 檢視表
+- id: b
+  text: 表單
+- id: c
+  text: 管道
+- id: d
+  text: 連接器
+explanation:
+  correct: 連接器將應用程式和流與 SharePoint、Teams 等 Microsoft 或外部服務支援的觸發程序和動作連線起來。
+  wrong:
+    a: Dataverse 檢視表篩選並顯示資料表中的資料列，不會將流連線到外部服務。
+    b: 表單提供在應用程式中檢視或編輯記錄的使用者介面，不用於服務整合。
+    c: 管道會將打包的解決方案移轉到不同環境，用於 ALM，不會在執行時呼叫 SharePoint 或 Teams 動作。

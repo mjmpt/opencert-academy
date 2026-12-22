@@ -1,0 +1,24 @@
+id: pl900-q-0039
+exam: pl-900
+lang: it
+scenario: Un maker alle prime armi crea un flusso cloud in Power Automate, aggiunge un trigger SharePoint
+  per i nuovi elementi e prova subito a salvare prima di aggiungere un passaggio successivo. Il salvataggio
+  viene rifiutato.
+question: Quali elementi minimi deve contenere un flusso cloud per poter essere salvato?
+options:
+- id: a
+  text: Almeno due passaggi di approvazione e un flusso desktop
+- id: b
+  text: Almeno un trigger e un’azione
+- id: c
+  text: Tre azioni di connettori senza alcun trigger
+- id: d
+  text: Una tabella Dataverse e un sito Power Pages
+explanation:
+  correct: Un trigger avvia un flusso cloud e le azioni eseguono il lavoro. Per salvare un flusso cloud,
+    Power Automate richiede almeno un trigger e un’azione.
+  wrong:
+    a: Le approvazioni e i flussi desktop sono funzionalità facoltative, non requisiti minimi per salvare
+      un flusso.
+    c: Un flusso non può essere eseguito senza un trigger che definisca che cosa lo avvia.
+    d: I flussi cloud possono usare molti connettori senza richiedere Dataverse o Power Pages.

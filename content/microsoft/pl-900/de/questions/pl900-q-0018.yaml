@@ -1,0 +1,24 @@
+id: pl900-q-0018
+exam: pl-900
+lang: de
+scenario: Ein Logistik-Maker hat eine Carrier-Tabelle und eine Shipment-Tabelle in Dataverse. Derzeit geben Benutzer
+  Speditionsnamen für jede Sendung als freien Text ein. In Monatsberichten erscheinen dadurch Schreibvarianten wie
+  „FastShip“ und „Fast Ship“.
+question: Welche Änderung an einer Spalte der Shipment-Tabelle sollte der Maker umsetzen, um unterschiedliche Schreibweisen
+  zu verhindern?
+options:
+- id: a
+  text: Das Textfeld in mehrzeiligen Text ändern.
+- id: b
+  text: Eine Datumsspalte für Eingabezeitstempel hinzufügen.
+- id: c
+  text: Eine Lookup-Spalte zur Carrier-Tabelle verwenden.
+- id: d
+  text: Kontaktdaten der Spedition in jede Zeile kopieren.
+explanation:
+  correct: Eine Lookup-Spalte erstellt eine Beziehung, die jede Sendungszeile mit einem maßgeblichen Datensatz in
+    der Carrier-Tabelle verknüpft und inkonsistente Freitextnamen verhindert.
+  wrong:
+    a: Auch eine mehrzeilige Textspalte akzeptiert beliebige Schreibvarianten und erhöht die Datenabweichung.
+    b: Eine Datumsspalte erfasst einen Zeitstempel, keine Referenz auf einen genehmigten Speditionsdatensatz.
+    d: Das Kopieren von Speditionsfeldern wiederholt Daten, die bei Änderungen auseinanderlaufen können.

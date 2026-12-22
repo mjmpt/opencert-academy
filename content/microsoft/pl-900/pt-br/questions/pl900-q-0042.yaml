@@ -1,0 +1,23 @@
+id: pl900-q-0042
+exam: pl-900
+lang: pt-br
+scenario: Um analista pede a uma ferramenta de IA para modificar um flow de faturas em produção e ignorar números
+  de fornecedores duplicados. O resumo do designer parece plausível.
+question: Qual abordagem de teste valida melhor a modificação assistida por IA antes do lançamento?
+options:
+- id: a
+  text: Testar primeiro casos normais, duplicados e de erro.
+- id: b
+  text: Excluir o histórico de execução anterior antes de verificar.
+- id: c
+  text: Confiar no texto do resumo como verificação completa.
+- id: d
+  text: Testar uma única fatura válida em produção.
+explanation:
+  correct: Edições de condição geradas por IA podem não tratar casos extremos. Validar caminhos normais, duplicados,
+    incompletos e de falha em um ambiente de não produção confirma o comportamento com segurança.
+  wrong:
+    b: O histórico de execução é uma evidência útil para auditoria e solução de problemas, e não deve ser descartado.
+    c: Um resumo em linguagem natural não garante que expressões ou condições sejam executadas corretamente.
+    d: Testar em produção somente o caminho esperado pode deixar erros de duplicidade passar e afetar dados financeiros
+      ativos.

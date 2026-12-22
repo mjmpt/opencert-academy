@@ -1,0 +1,21 @@
+id: pl900-q-0001
+exam: pl-900
+lang: ru
+scenario: >-
+  Сервисной команде нужен интерфейс для выполнения задач и автоматическое уведомление после неудачной проверки. Какая пара подходит?
+question: Какая пара лучше всего соответствует требованию?
+options:
+- id: a
+  text: Power Apps и Power Automate
+- id: b
+  text: Power Pages и Dataverse
+- id: c
+  text: Copilot Studio и Power Pages
+- id: d
+  text: Dataverse и представление
+explanation:
+  correct: Power Apps предоставляет интерфейс для выполнения задач, а Power Automate выполняет последующее действие.
+  wrong:
+    b: Power Pages предоставляет веб-сайт, а Dataverse хранит данные, но по отдельности эти службы не образуют нужную пару.
+    c: Copilot Studio создаёт диалоговых агентов, а Power Pages создаёт веб-сайты.
+    d: Dataverse хранит записи, а представления показывают их. Вместе они не обеспечивают обе требуемые функции.

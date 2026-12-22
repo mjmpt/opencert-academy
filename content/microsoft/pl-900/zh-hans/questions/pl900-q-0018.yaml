@@ -1,0 +1,20 @@
+id: pl900-q-0018
+exam: pl-900
+lang: zh-hans
+scenario: 物流制作者在 Dataverse 中有 Carrier 表和 Shipment 表。现在，用户在每个货件中以自由文本输入承运商名称，导致月报中出现“FastShip”和“Fast Ship”等不一致写法。
+question: 制作者应对 Shipment 表中的列作何更改以避免名称拼写不一致？
+options:
+- id: a
+  text: 将文本字段改为多行文本。
+- id: b
+  text: 添加用于记录输入时间的日期列。
+- id: c
+  text: 使用指向 Carrier 表的查找列。
+- id: d
+  text: 将承运商联系信息复制到每一行。
+explanation:
+  correct: 查找列会创建关系，将每个货件记录链接到 Carrier 表中唯一的权威记录，从而消除不一致的自由文本名称。
+  wrong:
+    a: 多行文本仍允许任意拼写差异，并会加剧数据偏差。
+    b: 日期列记录时间戳，而不是引用已批准的承运商记录。
+    d: 复制承运商字段会重复数据，承运商信息变更时可能造成数据不一致。

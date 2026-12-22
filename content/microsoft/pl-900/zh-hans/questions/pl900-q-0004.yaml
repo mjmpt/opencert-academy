@@ -1,0 +1,20 @@
+id: pl900-q-0004
+exam: pl-900
+lang: zh-hans
+scenario: 协调员需要一份按时间排序的未结请求列表。制作者应配置哪个组件？
+question: 哪项最符合要求？
+options:
+- id: a
+  text: 业务规则
+- id: b
+  text: 关系
+- id: c
+  text: 视图
+- id: d
+  text: 连接器
+explanation:
+  correct: 视图可以选择并呈现适合审查任务的记录和列。
+  wrong:
+    a: 业务规则应用数据逻辑或验证。
+    b: 关系用于关联不同表中的行。
+    d: 连接器用于集成其他服务。

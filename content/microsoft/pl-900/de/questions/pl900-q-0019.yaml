@@ -1,0 +1,24 @@
+id: pl900-q-0019
+exam: pl-900
+lang: de
+scenario: Drei verschiedene Power Apps aktualisieren dieselbe Dataverse-Tabelle Work Order. Der Betriebsleiter verlangt,
+  dass bei jeder Änderung des Status einer Arbeitsauftragszeile auf Deferred ein Grund angegeben wird, unabhängig
+  von der verwendeten App.
+question: Wo sollte der Maker diese Anforderung durchsetzen, damit sie für alle drei Apps gilt?
+options:
+- id: a
+  text: In der Sichtbarkeitsformel einer Schaltfläche auf einem einzelnen Canvas app-Bildschirm
+- id: b
+  text: In der Anzeigesortierung der Ansicht für aktive Arbeitsaufträge
+- id: c
+  text: In einer persönlichen Tabelle zum Export monatlicher Kennzahlen
+- id: d
+  text: Als serverseitige Dataverse-Geschäftslogik für die Tabelle
+explanation:
+  correct: Geschäftslogik auf Tabellenebene gilt einheitlich für Datensätze, die in die Tabelle geschrieben werden.
+    Dadurch müssen Regeln nicht in separaten App-Bildschirmen dupliziert werden.
+  wrong:
+    a: Logik nur auf einem Canvas app-Bildschirm schützt keine Datensätze, die über die anderen beiden Apps aktualisiert
+      werden.
+    b: Eine Ansicht steuert angezeigte Datensätze und Spalten sowie deren Sortierung. Sie validiert keine Feldwerte.
+    c: Eine Offline-Tabelle erzwingt keine Validierung, wenn Benutzer Datensätze in Dataverse schreiben.

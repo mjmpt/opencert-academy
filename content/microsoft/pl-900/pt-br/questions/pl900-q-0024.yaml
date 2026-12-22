@@ -1,0 +1,23 @@
+id: pl900-q-0024
+exam: pl-900
+lang: pt-br
+scenario: Um departamento empacota seus aplicativos, tabelas e flows em uma solução do Power Platform e quer promover
+  alterações testadas de desenvolvimento para teste e depois para produção de forma repetível e governada por administradores,
+  sem exportações manuais de ZIP.
+question: Qual recurso do Power Platform oferece suporte a esse caminho de implantação em etapas?
+options:
+- id: a
+  text: Colunas Lookup do Dataverse
+- id: b
+  text: Grupos de connectors de DLP
+- id: c
+  text: Galerias de Canvas app
+- id: d
+  text: Pipelines do Power Platform
+explanation:
+  correct: Pipelines fornecem um caminho de implantação ALM dentro do produto para mover soluções empacotadas por
+    etapas de ambiente configuradas, com governança centralizada.
+  wrong:
+    a: Colunas Lookup vinculam registros relacionados em tabelas do Dataverse. Não implantam soluções.
+    b: Políticas DLP restringem os connectors que makers podem combinar. Elas não coordenam promoções entre ambientes.
+    c: Galerias apresentam listas de itens em telas de Canvas app. Não têm função no gerenciamento de versões.

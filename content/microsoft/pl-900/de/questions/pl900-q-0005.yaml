@@ -1,0 +1,22 @@
+id: pl900-q-0005
+exam: pl-900
+lang: de
+scenario: Ein Benutzer kann Apps erstellen, aber keine Dataverse-Datensätze lesen. Was ist die wahrscheinlichste
+  Erklärung?
+question: Welche Erklärung passt am besten?
+options:
+- id: a
+  text: Produktionsumgebungen sperren allen Makern Datenzugriff
+- id: b
+  text: Der Benutzer muss jeder Ansicht hinzugefügt werden
+- id: c
+  text: Environment Maker gewährt nicht automatisch Dataverse-Datenberechtigungen
+- id: d
+  text: Für den Zugriff auf Dataverse ist ein Connector erforderlich
+explanation:
+  correct: Umgebungsrollen und Dataverse-Sicherheitsrollen haben unterschiedliche Geltungsbereiche. Der Datenzugriff
+    muss separat gewährt werden.
+  wrong:
+    a: Der Umgebungstyp allein erklärt nicht, warum Datensatzberechtigungen fehlen.
+    b: Ansichten ordnen die Darstellung und gewähren keine Datensatzberechtigungen.
+    d: Dataverse-Apps benötigen keinen externen Connector, um auf Dataverse-Daten zuzugreifen.

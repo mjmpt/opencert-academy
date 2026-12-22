@@ -1,0 +1,22 @@
+id: pl900-q-0012
+exam: pl-900
+lang: it
+scenario: Le sessioni dell’agente sono numerose, ma gli utenti segnalano risposte non aggiornate dopo
+  una modifica alle politiche. Che cosa dovrebbe fare il proprietario?
+question: Quale opzione soddisfa meglio il requisito?
+options:
+- id: a
+  text: Aggiornare le conoscenze approvate e ripetere valutazioni rappresentative
+- id: b
+  text: Considerare il numero di sessioni come prova della correttezza delle risposte
+- id: c
+  text: Aggiungere tutti i documenti del tenant
+- id: d
+  text: Disabilitare la valutazione perché gli utenti sono attivi
+explanation:
+  correct: Mantieni aggiornate le conoscenze e valuta il comportamento delle risposte dopo le modifiche
+    alle fonti.
+  wrong:
+    b: Il volume di adozione non misura l’accuratezza né l’aggiornamento delle risposte.
+    c: L’aggiunta di tutti i documenti può esporre informazioni non pertinenti o non approvate.
+    d: La valutazione aiuta a rilevare variazioni della qualità dopo il rilascio.

@@ -1,0 +1,22 @@
+id: pl900-q-0026
+exam: pl-900
+lang: de
+scenario: Ein Maker schlägt eine Model-driven app zur Verwaltung von Lieferantenverträgen vor. Die Organisation
+  speichert Verträge jedoch ausschließlich in einer älteren Dateifreigabe und lehnt Dataverse-Tabellen ab.
+question: Warum ist eine Model-driven app unter dieser Einschränkung ungeeignet?
+options:
+- id: a
+  text: Sie benötigt Dataverse als Datenmodell.
+- id: b
+  text: Tabellen bieten keine rollenbasierte Sicherheit.
+- id: c
+  text: Sie kann Datensatzlisten nicht im Browser darstellen.
+- id: d
+  text: Sie läuft ausschließlich auf Mobiltelefonen.
+explanation:
+  correct: Model-driven apps basieren direkt auf Dataverse-Tabellen, Beziehungen, Formularen, Ansichten und Dashboards.
+    Ohne Dataverse wird diese App-Architektur nicht unterstützt.
+  wrong:
+    b: Model-driven apps sind direkt in die rollenbasierte Sicherheit von Dataverse integriert.
+    c: Model-driven apps eignen sich besonders für strukturierte, verwandte Datensätze in Desktopbrowsern.
+    d: Model-driven apps sind für Webbrowser und mobile Geräte responsiv, nicht auf Telefone beschränkt.

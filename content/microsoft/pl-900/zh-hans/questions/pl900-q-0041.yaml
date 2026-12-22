@@ -1,0 +1,21 @@
+id: pl900-q-0041
+exam: pl-900
+lang: zh-hans
+scenario: 制作者在 Power Automate AI 助手中输入自然语言请求：当创建高优先级 SharePoint 工单时，在 Teams 中通知运营团队。助手生成了包含触发器、条件和 Teams
+  操作的流草稿。
+question: 在为实际工单启用流之前，制作者下一步必须做什么？
+options:
+- id: a
+  text: 核实连接、网站、规则和频道。
+- id: b
+  text: 移除触发器，让条件无限循环。
+- id: c
+  text: 不打开参数，直接启用流。
+- id: d
+  text: 与匿名外部用户共享流。
+explanation:
+  correct: AI 草稿提供了结构，但制作者仍须配置和检查连接引用、列表标识符、优先级条件逻辑以及目标 Teams 频道。
+  wrong:
+    b: 每个云流都需要有效触发器才能开始运行。
+    c: 未经验证的参数或缺失连接会导致运行失败，或将警报发送到错误位置。
+    d: 允许匿名用户编辑会暴露组织工作流并违反访问治理要求。

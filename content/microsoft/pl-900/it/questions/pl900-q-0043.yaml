@@ -1,0 +1,25 @@
+id: pl900-q-0043
+exam: pl-900
+lang: it
+scenario: Un maker che crea un flusso desktop in Power Automate for desktop deve leggere righe da una
+  cartella di lavoro Excel locale ed eseguire uno script PowerShell per rinominare i PDF esportati, ma
+  non conosce la sintassi esatta.
+question: In che modo l’assistenza dell’IA nei flussi desktop può accelerare la creazione?
+options:
+- id: a
+  text: Rispondendo a domande e preparando script.
+- id: b
+  text: Aggirando le regole di autenticazione del sistema operativo locale.
+- id: c
+  text: Migrando le app Windows in Dataverse.
+- id: d
+  text: Eliminando le revisioni delle autorizzazioni per gli script.
+explanation:
+  correct: Le funzionalità IA nei flussi desktop aiutano i maker con indicazioni operative, passaggi suggeriti
+    e generazione di frammenti di script in linguaggio naturale che il maker può esaminare e testare.
+  wrong:
+    b: L’assistenza dell’IA opera entro i limiti autorizzati e non aggira l’autenticazione del sistema
+      operativo.
+    c: Dataverse archivia dati strutturati, non file binari di applicazioni Windows compilate.
+    d: Gli script generati possono modificare o eliminare file. Prima di eseguirli, i maker devono verificare
+      percorsi e autorizzazioni.

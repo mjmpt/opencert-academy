@@ -1,0 +1,20 @@
+id: pl900-q-0049
+exam: pl-900
+lang: zh-hant
+scenario: 製作者在 Copilot Studio 中更新了 IT 支援代理的指令和知識連結。員工在 Microsoft Teams 中與代理聊天時仍看到舊回答。
+question: 員工尚未看到更新行為的最可能原因是甚麼？
+options:
+- id: a
+  text: 未儲存的草稿編輯會在五分鐘後過期。
+- id: b
+  text: Teams 無法顯示更新後的知識來源。
+- id: c
+  text: 更改會保持草稿狀態，直到發佈到通道。
+- id: d
+  text: 使用者必須在本機重新安裝 Power Apps。
+explanation:
+  correct: Copilot Studio 中儲存的草稿與線上代理是分開的。Microsoft Teams 等已發佈通道中的使用者只有在製作者再次發佈後才能看到更新。
+  wrong:
+    a: 儲存的草稿會保留在 Copilot Studio 中，不需要匯出。
+    b: 更新後的代理版本發佈後，Teams 可以顯示新的指令和知識來源。
+    d: 重新安裝 Power Apps 不會影響 Teams 中已發佈的 Copilot Studio 代理。

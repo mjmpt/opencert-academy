@@ -1,0 +1,21 @@
+id: pl900-q-0002
+exam: pl-900
+lang: it
+scenario: I clienti devono inviare richieste tramite un’esperienza web pubblica. Quale servizio è progettato
+  per questo sito?
+question: Quale opzione soddisfa meglio il requisito?
+options:
+- id: a
+  text: App basata su modello
+- id: b
+  text: Power Pages
+- id: c
+  text: Flusso desktop
+- id: d
+  text: Visualizzazione Dataverse
+explanation:
+  correct: Power Pages supporta siti aziendali per le interazioni con utenti esterni.
+  wrong:
+    a: Un’app basata su modello è organizzata attorno ai dati e ai componenti di Dataverse.
+    c: Un flusso desktop automatizza le attività eseguite tramite l’interfaccia di un computer.
+    d: Una visualizzazione organizza i record, ma non offre un sito web pubblico.

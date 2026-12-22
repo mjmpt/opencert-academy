@@ -1,0 +1,23 @@
+id: pl900-q-0043
+exam: pl-900
+lang: de
+scenario: Ein Maker erstellt in Power Automate for desktop einen Desktop flow. Er muss Zeilen aus einer lokalen
+  Excel-Arbeitsmappe lesen und mit PowerShell exportierte PDFs umbenennen, kennt aber die genaue Syntax nicht.
+question: Wie kann KI-Unterstützung das Erstellen von Desktop flows beschleunigen?
+options:
+- id: a
+  text: Fragen beantworten und Skriptentwürfe erstellen.
+- id: b
+  text: Lokale Authentifizierungsregeln des Betriebssystems umgehen.
+- id: c
+  text: Windows-Apps nach Dataverse migrieren.
+- id: d
+  text: Prüfungen von Skriptberechtigungen abschaffen.
+explanation:
+  correct: KI-Funktionen in Desktop flows geben Anleitungen, schlagen Schritte vor und erzeugen Skriptbausteine
+    in natürlicher Sprache, die der Maker prüfen und testen kann.
+  wrong:
+    b: KI-Unterstützung arbeitet innerhalb autorisierter Grenzen und umgeht keine Betriebssystemauthentifizierung.
+    c: Dataverse speichert strukturierte Daten und keine kompilierten Windows-Anwendungsdateien.
+    d: Generierte Skripte können Dateien ändern oder löschen. Vor der Ausführung müssen Pfade und Berechtigungen
+      geprüft werden.

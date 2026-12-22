@@ -1,0 +1,22 @@
+id: pl900-q-0023
+exam: pl-900
+lang: de
+scenario: Ein Administrator stellt fest, dass ein automatisierter Genehmigungsflow seit zwei Stunden keine Aktualisierungen
+  mehr veröffentlicht. Die Leitung möchte außerdem wissen, welche Umgebungen im Tenant die meisten Ressourcen verbrauchen.
+question: Welche Kombination von Überwachungsquellen beantwortet beide Fragen zuverlässig?
+options:
+- id: a
+  text: App-Designfarben und Browserfavoriten eines Benutzers
+- id: b
+  text: Tabellenschemadiagramm und Spaltenauswahlwerte
+- id: c
+  text: Flow-Ausführungsverlauf und Nutzungsanalyse der Umgebungen
+- id: d
+  text: Anzeigename der Lösung und Maker-Chatprotokoll
+explanation:
+  correct: Der Flow-Ausführungsverlauf zeigt einzelne Ausführungsergebnisse und Fehlerdetails zur Problembehandlung.
+    Umgebungs- und Tenant-Analysen berichten Bestand, Kapazität und Nutzungstrends.
+  wrong:
+    a: Designeinstellungen und Favoriten enthalten weder Laufzeitfehlerprotokolle noch Nutzungskennzahlen des Tenants.
+    b: Schemametadaten beschreiben die Datenstruktur, nicht laufende Flow-Ausführungen oder Kapazitätsverbrauch.
+    d: Anzeigenamen und Chatprotokolle liefern keine verlässliche Ausführungsdiagnose oder Nutzungstelemetrie.

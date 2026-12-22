@@ -1,0 +1,21 @@
+id: pl900-q-0004
+exam: pl-900
+lang: de
+scenario: Eine Koordinatorin benötigt eine nach Alter sortierte Liste offener Anträge. Welche Komponente sollte
+  der Maker konfigurieren?
+question: Welche Komponente erfüllt die Anforderung?
+options:
+- id: a
+  text: Business rule
+- id: b
+  text: Beziehung
+- id: c
+  text: View
+- id: d
+  text: Connector
+explanation:
+  correct: Eine View kann Datensätze und Spalten für eine Prüfaufgabe auswählen und darstellen.
+  wrong:
+    a: Eine Business rule wendet Datenlogik oder Validierung an.
+    b: Eine Beziehung verknüpft Zeilen aus verschiedenen Tabellen.
+    d: Ein Connector integriert einen anderen Dienst.

@@ -1,0 +1,26 @@
+id: pl900-q-0049
+exam: pl-900
+lang: fr
+scenario: Un créateur met à jour les instructions et les liens de connaissances d'un agent d'assistance
+  informatique dans Copilot Studio. Les employés qui discutent avec l'agent dans Microsoft Teams voient
+  toujours les anciennes réponses.
+question: Quelle est la raison la plus probable pour laquelle les employés ne voient pas encore le comportement
+  mis à jour ?
+options:
+- id: a
+  text: Les modifications de brouillon expirent au bout de cinq minutes si elles ne sont pas enregistrées.
+- id: b
+  text: Teams ne peut pas afficher des sources de connaissances mises à jour.
+- id: c
+  text: Les modifications restent à l'état de brouillon jusqu'à leur publication dans les canaux.
+- id: d
+  text: Les utilisateurs doivent réinstaller Power Apps localement.
+explanation:
+  correct: Les modifications de brouillon dans Copilot Studio sont distinctes de l'agent en service. Les
+    utilisateurs des canaux publiés, comme Microsoft Teams, voient les mises à jour seulement après une
+    nouvelle publication.
+  wrong:
+    a: Les modifications de brouillon enregistrées restent dans Copilot Studio et ne nécessitent pas d'exportation.
+    b: Teams reflète les instructions et les sources de connaissances mises à jour une fois la nouvelle
+      version de l'agent publiée.
+    d: Réinstaller Power Apps n'a aucun effet sur un agent Copilot Studio publié dans Teams.

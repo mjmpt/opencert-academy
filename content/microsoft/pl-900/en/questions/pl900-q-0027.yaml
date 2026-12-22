@@ -1,0 +1,42 @@
+id: pl900-q-0027
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A business analyst wants to start a multi-component project from a written problem statement and process diagram so AI can propose user roles, Dataverse tables, apps, and flows together before building individual assets.
+question: Which Power Apps capability is designed for that end-to-end planning workflow?
+options:
+- id: a
+  text: Plan agents in Power Apps
+- id: b
+  text: Canvas app screen templates
+- id: c
+  text: Power Automate desktop recorders
+- id: d
+  text: Dataverse column choice sets
+answer:
+- a
+explanation:
+  correct: Plans and plan agents analyze a business problem description to draft requirements, user roles, a Dataverse data model, and recommended solution components together.
+  wrong:
+    b: Canvas templates style individual app screens rather than planning roles, tables, flows, and agents.
+    c: Desktop recorders capture clicks in a Windows application rather than generating a solution plan.
+    d: Choice sets define allowed values inside one column, not an entire multi-service solution blueprint.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe use cases for and capabilities of plan agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

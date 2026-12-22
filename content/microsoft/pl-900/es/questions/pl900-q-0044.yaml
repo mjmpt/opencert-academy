@@ -1,0 +1,26 @@
+id: pl900-q-0044
+exam: pl-900
+lang: es
+scenario: Después de una actualización del ERP heredado, un botón Guardar cambia de lugar y un flujo de
+  escritorio falla durante la ejecución. El creador usa la asistencia de IA para proponer una reparación
+  y un selector de interfaz actualizado.
+question: ¿Qué debe comprobar antes de volver a habilitar el flujo reparado para ejecuciones desatendidas?
+options:
+- id: a
+  text: Comprobar solo que la solicitud de reparación esté bien redactada
+- id: b
+  text: Conceder permisos de administrador local en todos los servidores
+- id: c
+  text: Desactivar los registros para que no aparezcan advertencias
+- id: d
+  text: Probar los selectores reparados y revisar la supervisión
+explanation:
+  correct: La automatización de una interfaz puede verse afectada por cambios, tiempos de espera y estado
+    de sesión. Probar el flujo con datos de muestra y revisar la supervisión ayuda a validar una ejecución
+    desatendida.
+  wrong:
+    a: Una solicitud bien redactada no confirma que el selector localice el botón correcto ni que el flujo
+      termine con éxito.
+    b: Conceder permisos de administrador amplios aumenta el riesgo y no corrige la fiabilidad de los
+      selectores.
+    c: Desactivar registros oculta información útil para diagnosticar fallos en ejecuciones desatendidas.

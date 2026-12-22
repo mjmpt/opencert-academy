@@ -1,0 +1,22 @@
+id: pl900-q-0005
+exam: pl-900
+lang: it
+scenario: Un utente può creare app, ma non riesce a leggere i record di Dataverse. Qual è la spiegazione
+  più probabile?
+question: Quale opzione soddisfa meglio il requisito?
+options:
+- id: a
+  text: Gli ambienti di produzione impediscono a tutti i maker di accedere ai dati
+- id: b
+  text: L’utente deve essere aggiunto a ogni visualizzazione
+- id: c
+  text: Il ruolo Environment Maker non concede automaticamente autorizzazioni sui dati Dataverse
+- id: d
+  text: È necessario un connettore per accedere a Dataverse
+explanation:
+  correct: I ruoli dell’ambiente e i ruoli di sicurezza di Dataverse hanno ambiti diversi. L’accesso ai
+    dati deve essere concesso separatamente.
+  wrong:
+    a: Il tipo di ambiente, da solo, non spiega la mancanza delle autorizzazioni sui record.
+    b: Le visualizzazioni organizzano la presentazione e non concedono autorizzazioni sui record.
+    d: Le app Dataverse non richiedono un connettore esterno per accedere ai dati di Dataverse.

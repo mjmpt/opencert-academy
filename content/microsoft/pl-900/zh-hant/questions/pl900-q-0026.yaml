@@ -1,0 +1,20 @@
+id: pl900-q-0026
+exam: pl-900
+lang: zh-hant
+scenario: 製作者提議使用模型導向應用程式管理供應商合約，但組織只將合約儲存在舊版文件共用中，並拒絕建立 Dataverse 資料表。
+question: 在這一約束下，模型導向應用程式為甚麼不合適？
+options:
+- id: a
+  text: 它們需要 Dataverse 作為資料模型。
+- id: b
+  text: 它們不支援資料表的角色型安全性。
+- id: c
+  text: 它們不能在瀏覽器中顯示記錄清單。
+- id: d
+  text: 它們只能執行在手機螢幕上。
+explanation:
+  correct: 模型導向應用程式直接建置在 Dataverse 資料表、關聯、表單、檢視表和儀表板之上。沒有 Dataverse，就不支援這種應用程式架構。
+  wrong:
+    b: 模型導向應用程式與 Dataverse 基於角色的安全性直接整合。
+    c: 模型導向應用程式適合在桌面瀏覽器中檢視結構化的相關記錄。
+    d: 模型導向應用程式可適配 Web 瀏覽器和行動裝置，並不限於手機。

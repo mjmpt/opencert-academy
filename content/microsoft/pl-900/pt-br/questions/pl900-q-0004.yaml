@@ -1,0 +1,21 @@
+id: pl900-q-0004
+exam: pl-900
+lang: pt-br
+scenario: Uma coordenadora precisa de uma lista de solicitações abertas ordenadas por tempo de espera. Qual componente
+  o maker deve configurar?
+question: Qual componente atende ao requisito?
+options:
+- id: a
+  text: Business rule
+- id: b
+  text: Relacionamento
+- id: c
+  text: View
+- id: d
+  text: Connector
+explanation:
+  correct: Uma View pode selecionar e apresentar registros e colunas para uma tarefa de revisão.
+  wrong:
+    a: Uma business rule aplica lógica de dados ou validação.
+    b: Um relacionamento vincula linhas entre tabelas.
+    d: Um connector integra outro serviço.

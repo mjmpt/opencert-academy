@@ -1,0 +1,24 @@
+id: pl900-q-0029
+exam: pl-900
+lang: es
+scenario: Una coordinadora sin experiencia de programación abre Power Apps para crear una aplicación de
+  lienzo para el préstamo de equipos. Quiere describir en lenguaje natural la información que debe registrar
+  en vez de colocar controles primero.
+question: ¿Qué genera Copilot al principio cuando se crea una aplicación de lienzo mediante una conversación?
+options:
+- id: a
+  text: Un borrador de tabla de Dataverse con filas de ejemplo
+- id: b
+  text: Un sitio público de Power Pages con un dominio personalizado
+- id: c
+  text: Un instalador ejecutable de escritorio compilado
+- id: d
+  text: Una directiva de DLP que bloquea conectores no empresariales
+explanation:
+  correct: Al iniciar una aplicación de lienzo con Copilot y lenguaje natural, Copilot propone una estructura
+    de tabla de Dataverse con columnas y filas de ejemplo para respaldar la aplicación generada.
+  wrong:
+    b: La conversación para crear una aplicación de lienzo genera recursos de aplicación y datos, no un
+      sitio público de Power Pages con dominio personalizado.
+    c: Copilot en Power Apps no compila un instalador ejecutable de escritorio en ese flujo de creación.
+    d: La creación de una aplicación no configura automáticamente una directiva de DLP para los conectores.

@@ -1,0 +1,47 @@
+id: pl900-q-0021
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A finance team currently builds and edits live invoice apps inside the tenant default environment. Yesterday a test edit interrupted real vendor payments during business hours.
+question: Which governance practice most directly prevents experimental edits from disrupting live operations?
+options:
+- id: a
+  text: Grant everyone System Administrator rights.
+- id: b
+  text: Use separate dev, test, and prod environments.
+- id: c
+  text: Disable flow run history to hide test errors.
+- id: d
+  text: Add Production to the live app display names.
+answer:
+- b
+explanation:
+  correct: Dedicated environments isolate resources, data, and access by lifecycle stage so maker experiments stay separated from production workloads.
+  wrong:
+    a: Broad admin rights increase the risk of accidental or unauthorized changes in the live environment.
+    c: Hiding run history removes troubleshooting evidence without preventing production outages.
+    d: Renaming an app does not isolate its data, connections, or permissions from other makers.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe environments
+- url: https://learn.microsoft.com/en-us/power-platform/admin/environments-overview
+  title: Power Platform environments overview (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - A Power Platform environment is a space to store, manage, and share your organization's business data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

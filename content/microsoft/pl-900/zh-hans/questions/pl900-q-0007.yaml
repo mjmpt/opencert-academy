@@ -1,0 +1,20 @@
+id: pl900-q-0007
+exam: pl-900
+lang: zh-hans
+scenario: 仓库员工需要一个手机屏幕，按自定义步骤输入物品状况和数量。哪种应用类型适合？
+question: 哪项最符合要求？
+options:
+- id: a
+  text: 画布应用
+- id: b
+  text: 模型驱动应用
+- id: c
+  text: Power Pages 网站
+- id: d
+  text: Copilot Studio 智能体
+explanation:
+  correct: 画布应用允许制作者围绕工作流程自定义屏幕和控件。
+  wrong:
+    b: 模型驱动应用侧重于 Dataverse 数据以及相关记录组件。
+    c: Power Pages 提供网站体验。
+    d: Copilot Studio 用于创建对话式智能体。

@@ -1,0 +1,20 @@
+id: pl900-q-0045
+exam: pl-900
+lang: zh-hans
+scenario: 设施团队希望员工通过一个固定的五字段表单报告椅子损坏，每次填写步骤完全相同，也不需要后续追问。
+question: 为什么标准应用或表单可能比 Copilot Studio 智能体更适合？
+options:
+- id: a
+  text: 智能体不能在 Microsoft Teams 中运行。
+- id: b
+  text: 表单无法写入 Dataverse 或 SharePoint。
+- id: c
+  text: 固定录入不需要额外的聊天交互。
+- id: d
+  text: 智能体只能在匿名公共网站上运行。
+explanation:
+  correct: 智能体最适合处理多种自然语言问题和引导式对话。对于固定且确定性的数据录入，标准应用或表单通常更清晰、更易维护。
+  wrong:
+    a: Copilot Studio 支持将智能体发布到 Microsoft Teams。
+    b: Power Apps 表单可原生连接 Dataverse、SharePoint 和其他受支持的数据源。
+    d: Copilot Studio 智能体也常用于经过身份验证的内部员工。

@@ -1,0 +1,20 @@
+id: pl900-q-0024
+exam: pl-900
+lang: zh-hant
+scenario: 某個部門將應用程式、資料表與流程打包成 Power Platform 方案。該部門需要一套由系統管理員控管且可重複執行的部署程序，先把已測試的變更從開發環境移到測試環境，再部署至正式環境，省去手動匯出 ZIP 檔。
+question: 哪項 Power Platform 功能支援這種分階段部署路徑？
+options:
+- id: a
+  text: Dataverse 查閱資料行
+- id: b
+  text: DLP 連接器組
+- id: c
+  text: 畫布應用程式庫
+- id: d
+  text: Power Platform Pipelines
+explanation:
+  correct: Power Platform Pipelines 提供內建的 ALM 部署路徑，可在集中治理下將打包的解決方案依據已設定的環境階段進行遷移。
+  wrong:
+    a: 查閱資料行用於關聯 Dataverse 資料表中的相關記錄，不能部署解決方案。
+    b: DLP 策略限制製作者可以組合哪些連接器，不負責協調環境提升。
+    c: 庫用於在畫布應用程式螢幕上顯示項目清單，與發佈管理無關。

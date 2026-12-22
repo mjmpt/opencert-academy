@@ -1,0 +1,25 @@
+id: pl900-q-0011
+exam: pl-900
+lang: es
+scenario: Un agente debe responder preguntas de empleados a partir de las políticas de permisos vigentes.
+  ¿Qué elemento sirve de base para sus respuestas?
+question: ¿Qué opción debe configurar el propietario?
+options:
+- id: a
+  text: Una vista de una aplicación basada en modelos
+- id: b
+  text: Un flujo de nube programado
+- id: c
+  text: Orígenes de conocimiento aprobados
+- id: d
+  text: Un grupo de conectores
+explanation:
+  correct: Los orígenes de conocimiento permiten que el agente consulte documentos y contenido organizativo
+    seleccionados.
+  wrong:
+    a: Una vista presenta registros de una aplicación. No proporciona al agente contenido de políticas
+      para fundamentar sus respuestas.
+    b: Un flujo programado ejecuta acciones según una recurrencia. No aporta al agente el contenido de
+      referencia requerido.
+    d: Un grupo de conectores es una regla de gobernanza para conectores. No funciona como origen de conocimiento
+      del agente.

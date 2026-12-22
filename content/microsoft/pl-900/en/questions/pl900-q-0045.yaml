@@ -1,0 +1,42 @@
+id: pl900-q-0045
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A facilities team wants employees to report broken chairs using one fixed five-field form with identical steps every time and no follow-up questions.
+question: Why might a standard app or form be a better choice than a Copilot Studio agent here?
+options:
+- id: a
+  text: Agents cannot run inside Microsoft Teams.
+- id: b
+  text: Forms cannot write to Dataverse or SharePoint.
+- id: c
+  text: Fixed entry is simpler without chat overhead.
+- id: d
+  text: Agents work only on anonymous public sites.
+answer:
+- c
+explanation:
+  correct: Agents add the most value for varied natural-language questions and guided conversations. For fixed deterministic data entry, a standard app or form is often clearer and easier to maintain.
+  wrong:
+    a: Copilot Studio supports publishing agents to Microsoft Teams.
+    b: Power Apps forms connect natively to Dataverse, SharePoint, and other supported sources.
+    d: Copilot Studio agents commonly serve internal employees with authenticated access.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe use cases for agents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

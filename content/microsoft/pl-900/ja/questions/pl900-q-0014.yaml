@@ -1,0 +1,16 @@
+id: pl900-q-0014
+exam: pl-900
+lang: ja
+scenario: "小売業務チームは、カスタムHTTP統合コードを書かずに、Power AutomateフローでSharePointから新しいインシデント項目を読み取り、その要約をMicrosoft Teamsに送信したいと考えています。"
+question: "フローが両方のサービスで操作を呼び出せるようにするPower Platform機能はどれですか。"
+options:
+  - { id: a, text: "Dataverseビュー" }
+  - { id: b, text: "テーブルフォーム" }
+  - { id: c, text: "パイプライン" }
+  - { id: d, text: "コネクタ" }
+explanation:
+  correct: "コネクタは、アプリやフローがSharePointやTeamsなどの外部サービスやMicrosoftサービスのサポート対象トリガーおよびアクションを利用できるようにする橋渡し役として機能します。"
+  wrong:
+    a: "Dataverseビューはテーブルの行をフィルター処理して表示します。フローを外部サービスに接続する機能はありません。"
+    b: "テーブルフォームは、アプリ内でレコードを表示または編集するためのユーザーインターフェイスであり、サービス統合ではありません。"
+    c: "パイプラインは、ALMのためにパッケージ化されたソリューションを環境間で移動します。実行時にSharePointやTeamsの操作を呼び出すことはありません。"

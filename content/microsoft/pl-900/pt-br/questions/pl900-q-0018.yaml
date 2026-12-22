@@ -1,0 +1,23 @@
+id: pl900-q-0018
+exam: pl-900
+lang: pt-br
+scenario: Um maker de logística tem uma tabela Carrier e uma tabela Shipment no Dataverse. Hoje, os usuários digitam
+  nomes de transportadoras como texto livre em cada remessa, e os relatórios mensais mostram grafias diferentes,
+  como “FastShip” e “Fast Ship”.
+question: Qual alteração de coluna o maker deve implementar na tabela Shipment para evitar grafias duplicadas?
+options:
+- id: a
+  text: Alterar o campo de texto para texto de várias linhas.
+- id: b
+  text: Adicionar uma coluna de data para registrar os horários de entrada.
+- id: c
+  text: Usar uma coluna Lookup para a tabela Carrier.
+- id: d
+  text: Copiar os dados de contato da transportadora para cada linha.
+explanation:
+  correct: Uma coluna Lookup cria um relacionamento que vincula cada linha de remessa a um registro oficial na tabela
+    Carrier, eliminando nomes inconsistentes digitados como texto livre.
+  wrong:
+    a: Uma coluna de várias linhas ainda aceita variações arbitrárias de grafia e aumenta a inconsistência dos dados.
+    b: Uma coluna de data registra um horário, não uma referência a um registro aprovado da transportadora.
+    d: Copiar campos da transportadora para cada linha repete dados que podem divergir quando os detalhes mudarem.

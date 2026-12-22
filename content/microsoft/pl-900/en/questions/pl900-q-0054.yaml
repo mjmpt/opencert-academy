@@ -1,0 +1,47 @@
+id: pl900-q-0054
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Two weeks after launch, the HR owner updates the leave-policy PDF used as a knowledge source and refines the agent's instructions for escalation.
+question: What should the owner do next to confirm the agent still meets quality expectations?
+options:
+- id: a
+  text: Assume answers improved without testing.
+- id: b
+  text: Re-run the suite across varied prompt types.
+- id: c
+  text: Delete the test suite after first launch.
+- id: d
+  text: Disable escalation to keep chats inside.
+answer:
+- b
+explanation:
+  correct: Updating knowledge sources or instructions can change answers across many scenarios. Re-running the evaluation suite confirms expected behavior before publishing the update.
+  wrong:
+    a: Knowledge updates can alter retrieved facts and interact unexpectedly with revised instructions.
+    c: Evaluation suites are ongoing regression assets, not one-time launch checklists.
+    d: Removing escalation paths traps users when the agent encounters unsupported or sensitive requests.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe agent evaluation
+- url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-bing-custom-search
+  title: Knowledge overview for agents (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Keep answers current with your organization's latest content
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

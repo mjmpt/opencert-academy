@@ -1,0 +1,26 @@
+id: pl900-q-0013
+exam: pl-900
+lang: pt-br
+scenario: Um setor municipal de frotas controla veículos, registros de manutenção e atribuições de motoristas em
+  planilhas separadas. As equipes mantêm cópias inconsistentes, e os gerentes querem um serviço de dados compartilhado,
+  com regras de validação incorporadas, que os aplicativos possam reutilizar.
+question: Qual serviço do Microsoft Power Platform fornece essa camada de dados compartilhada?
+options:
+- id: a
+  text: Power Pages
+- id: b
+  text: Microsoft Dataverse
+- id: c
+  text: Power Automate
+- id: d
+  text: Copilot Studio
+explanation:
+  correct: Microsoft Dataverse organiza registros de negócios em tabelas com relacionamentos, metadados e lógica
+    reutilizável do lado do servidor que vários aplicativos podem compartilhar.
+  wrong:
+    a: Power Pages cria sites voltados a usuários externos. Pode mostrar dados do Dataverse, mas não é a plataforma
+      de dados compartilhados subjacente.
+    c: Power Automate executa gatilhos e ações entre serviços. Ele automatiza fluxos de trabalho, em vez de atuar
+      como o principal armazenamento de dados relacionais.
+    d: Copilot Studio cria agentes de conversa que respondem a perguntas e invocam ferramentas. Não substitui um
+      banco de dados estruturado de aplicativos.

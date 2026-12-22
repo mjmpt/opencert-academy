@@ -1,0 +1,47 @@
+id: pl900-q-0011
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An agent must answer employee questions from current leave policies. Which element grounds its answers?
+question: Which option best fits the requirement?
+options:
+- id: a
+  text: Model-driven app view
+- id: b
+  text: Scheduled cloud flow
+- id: c
+  text: Approved knowledge sources
+- id: d
+  text: Connector group
+answer:
+- c
+explanation:
+  correct: Knowledge sources let the agent reference selected documents and organizational content.
+  wrong:
+    a: A view organizes records and is not agent knowledge configuration.
+    b: A flow automates work at a time; it does not ground agent answers.
+    d: Connector groups govern integrations and do not provide policy content.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Describe how to use knowledge sources in agents
+- url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-bing-custom-search
+  title: Microsoft Learn product documentation
+  checked: '2026-12-19'
+  expect:
+  - Knowledge sources ground your agent in real data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

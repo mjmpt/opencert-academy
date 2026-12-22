@@ -1,0 +1,47 @@
+id: pl900-q-0026
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A maker proposes building a model-driven app to manage vendor contracts, but the organization stores contracts solely in a legacy file share and refuses to create Dataverse tables.
+question: Why is a model-driven app not suitable under this constraint?
+options:
+- id: a
+  text: They require Dataverse as their data model.
+- id: b
+  text: They lack role-based security on tables.
+- id: c
+  text: They cannot display record lists in browsers.
+- id: d
+  text: They run exclusively on mobile phone screens.
+answer:
+- a
+explanation:
+  correct: Model-driven apps are built directly on Dataverse tables, relationships, forms, views, and dashboards. Without Dataverse, that app architecture is not supported.
+  wrong:
+    b: Model-driven apps integrate directly with Dataverse role-based security.
+    c: Model-driven apps excel at desktop browser views for structured, related records.
+    d: Model-driven apps are responsive across web browsers and mobile devices, not limited to phones.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe use cases for and capabilities of model-driven apps
+- url: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/model-driven-app-overview
+  title: Overview of building a model-driven app with Power Apps (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - data model driven apps
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

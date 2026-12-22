@@ -1,0 +1,26 @@
+id: pl900-q-0035
+exam: pl-900
+lang: fr
+scenario: Un employé de la comptabilité copie les totaux de factures d'une feuille de calcul cloud dans
+  un ancien programme de facturation Windows qui ne dispose ni d'API ni de connecteur Power Platform.
+question: Quel type de flux Power Automate est conçu pour automatiser les interactions avec cette interface
+  de bureau ?
+options:
+- id: a
+  text: Flux de cloud planifié
+- id: b
+  text: Flux de cloud instantané
+- id: c
+  text: Flux de bureau
+- id: d
+  text: Règle métier Dataverse
+explanation:
+  correct: Les flux de bureau automatisent les interactions répétitives avec l'interface d'applications
+    de bureau lorsqu'aucun connecteur cloud ou API pris en charge n'est disponible.
+  wrong:
+    a: Les flux de cloud planifiés appellent les connecteurs de service à une heure donnée et ne peuvent
+      pas cliquer sur des contrôles dans une application Windows locale.
+    b: Les flux de cloud instantanés exécutent des actions cloud lorsqu'un utilisateur les déclenche par
+      un bouton, et non des clics dans une interface locale.
+    d: Les règles métier Dataverse appliquent une logique aux enregistrements de table au lieu de piloter
+      un logiciel hérité de bureau.

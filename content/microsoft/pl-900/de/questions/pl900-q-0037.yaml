@@ -1,0 +1,24 @@
+id: pl900-q-0037
+exam: pl-900
+lang: de
+scenario: Wird ein neuer Onboarding-Antrag in einer SharePoint-Liste gespeichert, soll die einstellende Führungskraft
+  eine kurze Meldung in Microsoft Teams und eine Bestätigung per Outlook erhalten.
+question: Welcher Power Automate-Ansatz passt zu diesem dienstübergreifenden Workflow?
+options:
+- id: a
+  text: Ein Desktop flow, der nachts Browser öffnet
+- id: b
+  text: Ein wöchentlicher manueller Tabellenexport per E-Mail
+- id: c
+  text: Ein Cloud-Flow für SharePoint, Teams und Outlook
+- id: d
+  text: Ein öffentliches Power Pages-Formular ohne Aktionen
+explanation:
+  correct: Für SharePoint, Teams und Outlook gibt es unterstützte Cloud-Connectors. Ein automatisierter Cloud-Flow
+    kann beim neuen Listeneintrag starten und beide Meldungen sofort senden.
+  wrong:
+    a: Desktop-UI-Automatisierung ist unnötig und fragil, wenn für alle drei Dienste Cloud-Connectors existieren.
+    b: Wöchentliche manuelle Exporte verursachen Verzögerungen und wiederkehrende Arbeit, statt das Ereignis zu
+      automatisieren.
+    d: Eine öffentliche Website benachrichtigt interne Führungskräfte nicht, wenn ein interner SharePoint-Eintrag
+      erstellt wird.

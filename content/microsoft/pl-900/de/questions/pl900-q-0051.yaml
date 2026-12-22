@@ -1,0 +1,23 @@
+id: pl900-q-0051
+exam: pl-900
+lang: de
+scenario: Ein Agent ist sowohl in Microsoft Teams als auch auf einer internen Webseite veröffentlicht. Die Gesamtzahl
+  der Sitzungen bleibt stabil, aber Beschäftigte auf der Webseite geben deutlich häufiger eine negative Bewertung
+  als Teams-Benutzer.
+question: Wie sollte der Verantwortliche das Problem mit Monitoringdaten untersuchen?
+options:
+- id: a
+  text: Die Kanäle mitteln und Kommentare ignorieren.
+- id: b
+  text: Kanäle vergleichen und niedrig bewertete Chats prüfen.
+- id: c
+  text: Negatives Feedback in den Einstellungen deaktivieren.
+- id: d
+  text: Den Agenten umbenennen und ohne Protokollprüfung neu veröffentlichen.
+explanation:
+  correct: Kanalspezifische Analysen zusammen mit negativen Reaktionen und Gesprächsprotokollen helfen festzustellen,
+    ob das Problem nur die Zielgruppe, Authentifizierung oder Anfragen eines Kanals betrifft.
+  wrong:
+    a: Wer Kanäle zusammenfasst, übersieht lokale Probleme, die Benutzer der Webseite betreffen.
+    c: Feedback zu entfernen beseitigt Diagnosebelege und verbessert nicht das Benutzererlebnis.
+    d: Die Umbenennung des Agenten behebt kein zugrunde liegendes Wissens- oder Kanalproblem.

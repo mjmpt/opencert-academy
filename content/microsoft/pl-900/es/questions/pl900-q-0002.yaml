@@ -1,0 +1,23 @@
+id: pl900-q-0002
+exam: pl-900
+lang: es
+scenario: Los clientes deben enviar solicitudes mediante una experiencia web pública. ¿Qué servicio está
+  diseñado para ese sitio?
+question: ¿Qué opción se ajusta mejor al requisito?
+options:
+- id: a
+  text: Una aplicación basada en modelos
+- id: b
+  text: Power Pages
+- id: c
+  text: Un flujo de escritorio
+- id: d
+  text: Una vista de Dataverse
+explanation:
+  correct: Power Pages admite sitios web empresariales para interacciones externas.
+  wrong:
+    a: Una aplicación basada en modelos proporciona una experiencia de aplicación basada en tablas de
+      Dataverse, no un sitio público para clientes externos.
+    c: Un flujo de escritorio automatiza interacciones con la interfaz de usuario de aplicaciones de escritorio.
+      No publica un sitio web.
+    d: Una vista de Dataverse presenta registros existentes, pero no ofrece una experiencia web pública.

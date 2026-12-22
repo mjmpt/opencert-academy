@@ -1,0 +1,20 @@
+id: pl900-q-0009
+exam: pl-900
+lang: ko
+scenario: 새 Forms 응답이 들어오면 즉시 작업 흐름을 시작해 추적 레코드를 만들어야 합니다. 어떤 Flow 패턴이 적합한가요?
+question: 어떤 Flow 유형을 선택해야 하나요?
+options:
+- id: a
+  text: Automated cloud flow
+- id: b
+  text: Scheduled cloud flow
+- id: c
+  text: Instant cloud flow
+- id: d
+  text: Desktop flow
+explanation:
+  correct: Automated cloud flow는 새 Forms 응답처럼 서비스 이벤트가 발생할 때 시작합니다.
+  wrong:
+    b: Scheduled flow는 시간이나 반복 일정에 따라 시작합니다.
+    c: Instant flow는 사용자가 직접 실행해야 합니다.
+    d: Desktop flow는 컴퓨터 사용자 인터페이스를 자동화하며 이 클라우드 이벤트에는 필요하지 않습니다.

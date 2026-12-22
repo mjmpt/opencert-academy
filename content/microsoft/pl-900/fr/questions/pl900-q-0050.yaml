@@ -1,0 +1,26 @@
+id: pl900-q-0050
+exam: pl-900
+lang: fr
+scenario: Un agent d'avantages sociaux a traité 4 000 sessions le mois dernier, ce qui semble élevé sur
+  un graphique d'adoption. Pourtant, le service RH signale une hausse des transferts vers un humain pour
+  des employés frustrés par de mauvaises réponses.
+question: Que révèle cet écart au propriétaire de l'agent sur la surveillance de l'utilisation ?
+options:
+- id: a
+  text: Un volume élevé prouve à lui seul l'exactitude des réponses.
+- id: b
+  text: Il faut associer l'adoption à la qualité et aux commentaires.
+- id: c
+  text: Il faut arrêter de suivre les sessions, car le volume n'a aucune valeur.
+- id: d
+  text: Il faut ajouter des canaux non révisés pour améliorer la qualité globale.
+explanation:
+  correct: Le volume de sessions indique l'adoption, pas l'exactitude. Les propriétaires doivent associer
+    les mesures d'utilisation aux commentaires, aux appels d'outils échoués, aux sujets sans réponse et
+    aux tendances d'escalade.
+  wrong:
+    a: Les utilisateurs peuvent ouvrir de nombreuses sessions précisément parce que les réponses sont
+      confuses ou incomplètes.
+    c: Le volume reste utile pour planifier la capacité et suivre l'adoption, les crédits ou les ressources.
+    d: L'ajout de canaux diffuse les réponses incorrectes à davantage d'utilisateurs sans résoudre les
+      problèmes de qualité.

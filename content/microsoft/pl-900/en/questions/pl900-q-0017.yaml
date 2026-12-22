@@ -1,0 +1,47 @@
+id: pl900-q-0017
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An analyst compares storing service tickets in a standalone SQL table against storing them in Microsoft Dataverse. The team wants built-in role-based security, forms, views, and reusable validation without building a custom application tier first.
+question: What is the key advantage of Dataverse over a traditional database in this scenario?
+options:
+- id: a
+  text: It prevents defining relationships between entities.
+- id: b
+  text: It stores application data only on local desktops.
+- id: c
+  text: It includes metadata, security, and business logic.
+- id: d
+  text: It removes the need to plan types or table structure.
+answer:
+- c
+explanation:
+  correct: Beyond storing rows, Dataverse provides integrated metadata, relationships, forms, views, role-based security, and server-side business logic designed for Power Platform apps.
+  wrong:
+    a: Dataverse supports one-to-many and many-to-many relationships across tables.
+    b: Dataverse is a cloud-hosted managed data platform, not local desktop storage.
+    d: Makers still need to model tables, column data types, and relationships so the data stays consistent.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe differences between traditional databases and Dataverse
+- url: https://learn.microsoft.com/en-us/powerapps/maker/common-data-service/data-platform-intro
+  title: What is Microsoft Dataverse? (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Tables within Dataverse can take advantage of rich server-side logic and validation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

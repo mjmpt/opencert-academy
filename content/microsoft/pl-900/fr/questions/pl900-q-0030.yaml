@@ -1,0 +1,26 @@
+id: pl900-q-0030
+exam: pl-900
+lang: fr
+scenario: Après que Copilot a ébauché une table de prêt de matériel et une application canevas, le coordinateur
+  constate que la table Dataverse n'a pas de colonne Date de retour ni de colonne de choix État.
+question: Quelle action utilise Copilot pour ajouter les champs manquants tout en gardant la table générée
+  en cours de révision ?
+options:
+- id: a
+  text: Ajouter des contrôles de saisie à l'application canevas et laisser la table Dataverse inchangée.
+- id: b
+  text: Utiliser l'option Change du volet Copilot pour ajouter des colonnes, puis réviser la table.
+- id: c
+  text: Configurer une vue Dataverse pour créer les colonnes manquantes.
+- id: d
+  text: Utiliser un flux de cloud pour créer les colonnes après chaque enregistrement.
+explanation:
+  correct: Le volet Copilot peut ajouter ou modifier des colonnes de table à partir d'une demande en langage
+    naturel. Le créateur doit examiner le schéma généré et les données d'exemple avant l'enregistrement.
+  wrong:
+    a: Les contrôles canevas collectent les données, mais ils n'ajoutent pas de colonnes persistantes
+      à la table Dataverse.
+    c: Une vue peut afficher des enregistrements et des colonnes existantes, mais elle ne modifie pas
+      le schéma d'une table.
+    d: Un flux de cloud peut agir sur des enregistrements, mais il s'agit ici de modifier le schéma de
+      table dans l'espace de création.

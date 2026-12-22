@@ -1,0 +1,24 @@
+id: pl900-q-0022
+exam: pl-900
+lang: de
+scenario: Ein Team des öffentlichen Sektors prüft vor der Veröffentlichung eine neue Canvas app für Mitarbeiterauslagen.
+  Beschäftigte mit Bildschirmlesern und Tastaturnavigation müssen jedes Steuerelement verstehen und einen Antrag
+  korrekt absenden können.
+question: Welche Maker-Praxis unterstützt die Barrierefreiheit der App direkt?
+options:
+- id: a
+  text: Nur auf Farben und nicht auf Textbeschriftungen setzen.
+- id: b
+  text: Klare Beschriftungen und Navigation bereitstellen und mit Hilfstechnologien testen.
+- id: c
+  text: Die App auf eine feste Bildschirmauflösung beschränken.
+- id: d
+  text: Persönliche Daten in ausgeblendeten Bildschirmsteuerelementen speichern.
+explanation:
+  correct: Klare Beschriftungen, lesbarer Kontrast, logische Tastaturnavigation und Tests mit Hilfstechnologien
+    machen die Oberfläche für Menschen mit unterschiedlichen Fähigkeiten und Eingabemethoden nutzbar.
+  wrong:
+    a: Wer sich nur auf Farben verlässt und Beschriftungen weglässt, schließt Benutzer mit Farbsehschwächen oder
+      Bildschirmlesern aus.
+    c: Eine feste Auflösung kann die Nutzbarkeit für Personen einschränken, die zoomen oder andere Geräte verwenden.
+    d: Unnötige persönliche Daten zu sammeln schafft Datenschutzrisiken und verbessert die Barrierefreiheit nicht.

@@ -1,0 +1,22 @@
+id: pl900-q-0011
+exam: pl-900
+lang: fr
+scenario: Un agent doit répondre aux questions des employés à partir des politiques de congés en vigueur.
+  Quel élément ancre ses réponses dans ces informations ?
+question: Quelle option répond le mieux au besoin ?
+options:
+- id: a
+  text: Vue d'application pilotée par modèle
+- id: b
+  text: Flux de cloud planifié
+- id: c
+  text: Sources de connaissances approuvées
+- id: d
+  text: Groupe de connecteurs
+explanation:
+  correct: Les sources de connaissances permettent à l'agent de consulter des documents et du contenu
+    organisationnel sélectionnés.
+  wrong:
+    a: Une vue organise les enregistrements et ne configure pas les connaissances d'un agent.
+    b: Un flux automatise un travail à une heure donnée ; il n'ancre pas les réponses d'un agent.
+    d: Les groupes de connecteurs régissent les intégrations et ne fournissent pas le contenu des politiques.

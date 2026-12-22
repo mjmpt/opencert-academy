@@ -1,0 +1,21 @@
+id: pl900-q-0003
+exam: pl-900
+lang: fr
+scenario: Un bâtiment peut avoir plusieurs demandes, et chaque demande appartient à un seul bâtiment.
+  Quel élément de données représente ce lien ?
+question: Quelle option répond le mieux au besoin ?
+options:
+- id: a
+  text: Action de connecteur
+- id: b
+  text: Vue filtrée
+- id: c
+  text: Étiquette de formulaire
+- id: d
+  text: Relation un-à-plusieurs entre tables
+explanation:
+  correct: Une relation un-à-plusieurs représente un bâtiment associé à plusieurs lignes de demande.
+  wrong:
+    a: Un connecteur intègre des services et ne définit pas la relation entre les tables.
+    b: Une vue filtre la présentation et ne définit pas l'association.
+    c: Un formulaire présente ou modifie une ligne, mais ne définit pas la relation.

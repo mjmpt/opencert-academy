@@ -1,0 +1,42 @@
+id: pl900-q-0049
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A maker updates an IT support agent's instructions and knowledge links inside Copilot Studio. Employees chatting with the agent in Microsoft Teams still see the old responses.
+question: What is the most likely reason employees do not yet see the updated behavior?
+options:
+- id: a
+  text: Draft edits expire after five minutes unsaved.
+- id: b
+  text: Teams cannot show updated knowledge sources.
+- id: c
+  text: Edits stay in draft until published to channels.
+- id: d
+  text: Users must reinstall Power Apps locally.
+answer:
+- c
+explanation:
+  correct: Draft edits in Copilot Studio remain separate from the live agent. Users on published channels such as Microsoft Teams see updates only after the maker publishes again.
+  wrong:
+    a: Saved draft edits persist inside Copilot Studio without requiring export.
+    b: Teams reflects updated instructions and knowledge once the updated agent version is published.
+    d: Reinstalling Power Apps has no effect on a published Copilot Studio agent in Teams.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how to publish agents by using channels
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

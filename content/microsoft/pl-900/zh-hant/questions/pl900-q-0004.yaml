@@ -1,0 +1,20 @@
+id: pl900-q-0004
+exam: pl-900
+lang: zh-hant
+scenario: 協調員需要一份按時間排序的未結請求清單。製作者應設定哪個組件？
+question: 哪項最符合要求？
+options:
+- id: a
+  text: 業務規則
+- id: b
+  text: 關聯
+- id: c
+  text: 檢視表
+- id: d
+  text: 連接器
+explanation:
+  correct: 檢視表可以選擇並呈現適合檢閱任務的記錄和資料行。
+  wrong:
+    a: 業務規則套用資料邏輯或驗證。
+    b: 關聯用於關聯不同資料表中的資料列。
+    d: 連接器用於整合其他服務。

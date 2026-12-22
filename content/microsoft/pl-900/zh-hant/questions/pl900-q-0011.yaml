@@ -1,0 +1,20 @@
+id: pl900-q-0011
+exam: pl-900
+lang: zh-hant
+scenario: 代理必鬚根據當前休假政策回答員工問題。哪項內容可為回答提供依據？
+question: 哪項最符合要求？
+options:
+- id: a
+  text: 模型導向應用程式檢視表
+- id: b
+  text: 排程雲端流程
+- id: c
+  text: 已核准的知識來源
+- id: d
+  text: 連接器組
+explanation:
+  correct: 知識來源讓代理可以引用選定的文件和組織內容。
+  wrong:
+    a: 檢視表用於組織記錄，不是代理知識設定。
+    b: 流會在指定時間自動執行任務，但不會為代理回答提供依據。
+    d: 連接器組管理整合，不提供政策內容。

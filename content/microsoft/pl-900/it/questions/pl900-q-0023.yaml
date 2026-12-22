@@ -1,0 +1,26 @@
+id: pl900-q-0023
+exam: pl-900
+lang: it
+scenario: Un amministratore nota che un flusso di approvazione automatizzato ha smesso di pubblicare aggiornamenti
+  due ore fa. La direzione chiede inoltre quali ambienti consumino più risorse nel tenant.
+question: Quale combinazione di fonti di monitoraggio risponde correttamente a entrambe le domande?
+options:
+- id: a
+  text: Colori del tema dell’app e segnalibri nel browser di un utente
+- id: b
+  text: Diagramma dello schema delle tabelle e valori delle scelte delle colonne
+- id: c
+  text: Cronologia delle esecuzioni dei flussi e analisi sull’utilizzo degli ambienti
+- id: d
+  text: Nome visualizzato della soluzione e trascrizione di una chat con un maker
+explanation:
+  correct: La cronologia delle esecuzioni dei flussi mostra i risultati delle singole esecuzioni e i dettagli
+    degli errori. Le analisi dell’ambiente e del tenant riportano l’inventario, la capacità e le tendenze
+    di utilizzo.
+  wrong:
+    a: Le impostazioni del tema e i segnalibri non contengono registri degli errori di esecuzione né metriche
+      di utilizzo del tenant.
+    b: I metadati dello schema descrivono la struttura dei dati, non le esecuzioni correnti dei flussi
+      o il consumo della capacità.
+    d: I nomi visualizzati e le trascrizioni delle chat non forniscono diagnostica autorevole delle esecuzioni
+      né dati telemetrici sull’utilizzo.

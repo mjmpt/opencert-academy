@@ -1,0 +1,25 @@
+id: pl900-q-0027
+exam: pl-900
+lang: de
+scenario: Eine Businessanalystin möchte ein Projekt mit mehreren Komponenten anhand einer schriftlichen Problemstellung
+  und eines Prozessdiagramms beginnen. Die KI soll Benutzerrollen, Dataverse-Tabellen, Apps und Flows gemeinsam
+  vorschlagen, bevor einzelne Assets erstellt werden.
+question: Welche Power Apps-Funktion unterstützt diesen durchgängigen Planungsablauf?
+options:
+- id: a
+  text: Plan agents in Power Apps
+- id: b
+  text: Canvas app-Bildschirmvorlagen
+- id: c
+  text: Power Automate Desktop-Aufzeichner
+- id: d
+  text: Dataverse-Spaltenauswahlsätze
+explanation:
+  correct: Plans und Plan agents analysieren eine Geschäftsproblemstellung und entwerfen gemeinsam Anforderungen,
+    Benutzerrollen, ein Dataverse-Datenmodell und empfohlene Lösungskomponenten.
+  wrong:
+    b: Canvas-Vorlagen gestalten einzelne App-Bildschirme, planen aber nicht gemeinsam Rollen, Tabellen, Flows und
+      Agenten.
+    c: Desktop-Aufzeichner erfassen Klicks in einer Windows-App, anstatt einen Lösungsplan zu erzeugen.
+    d: Auswahlsätze definieren zulässige Werte einer Spalte und nicht den Entwurf einer Lösung über mehrere Dienste
+      hinweg.

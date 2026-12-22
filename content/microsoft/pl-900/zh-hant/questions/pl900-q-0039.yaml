@@ -1,0 +1,20 @@
+id: pl900-q-0039
+exam: pl-900
+lang: zh-hant
+scenario: 一位新製作者在 Power Automate 中建立雲端流程，新增了用於新項目的 SharePoint 觸發程序，但在新增後續步驟之前就嘗試儲存。儲存被拒絕。
+question: 雲端流程至少需要哪些元素才能儲存？
+options:
+- id: a
+  text: 至少兩個核准步驟和一個桌面流程
+- id: b
+  text: 至少一個觸發程序和一個動作
+- id: c
+  text: 三個連接器動作，不需要觸發程序
+- id: d
+  text: 一個 Dataverse 資料表和一個 Power Pages 網站
+explanation:
+  correct: 觸發程序啟動雲端流程，動作執行工作。Power Automate 要求雲端流程至少包含一個觸發程序和一個動作才能儲存。
+  wrong:
+    a: 核准和桌面流程是可選功能，不是儲存流所必需的最低條件。
+    c: 沒有觸發程序定義流的啟動條件，流就無法執行。
+    d: 雲端流程可以使用多個連接器，不要求必須有 Dataverse 或 Power Pages。

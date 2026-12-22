@@ -1,0 +1,22 @@
+id: pl900-q-0033
+exam: pl-900
+lang: es
+scenario: Durante su preparación, una persona lee en la guía PL-900 el punto sobre crear aplicaciones
+  basadas en IA con la nueva experiencia vibe.
+question: ¿Qué descripción coincide mejor con el propósito de la experiencia vibe de Power Apps?
+options:
+- id: a
+  text: Un dispositivo de respaldo de hardware local
+- id: b
+  text: Un convertidor sin conexión de macros de hojas de cálculo
+- id: c
+  text: Un espacio basado en instrucciones que combina planes, modelos de datos y aplicaciones
+- id: d
+  text: Un editor manual de reglas de firewall de red
+explanation:
+  correct: La experiencia vibe combinaba planes, modelos de datos y creación de aplicaciones en un solo
+    espacio. El creador podía describir una necesidad, revisar un plan y ajustar la aplicación generada.
+  wrong:
+    a: La experiencia de Power Apps no es un dispositivo de respaldo de hardware.
+    b: La guía no describe vibe como un convertidor de macros sin conexión.
+    d: La experiencia vibe no es una herramienta para editar reglas de firewall.

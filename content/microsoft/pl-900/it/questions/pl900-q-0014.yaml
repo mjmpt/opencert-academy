@@ -1,0 +1,27 @@
+id: pl900-q-0014
+exam: pl-900
+lang: it
+scenario: Un team operativo del settore vendite vuole un flusso di Power Automate che legga nuovi elementi
+  di segnalazione da SharePoint e invii riepiloghi a Microsoft Teams, senza scrivere codice d’integrazione
+  HTTP personalizzato.
+question: Quale funzionalità di Power Platform consente al flusso di richiamare operazioni in entrambi
+  i servizi?
+options:
+- id: a
+  text: Visualizzazioni Dataverse
+- id: b
+  text: Moduli delle tabelle
+- id: c
+  text: Pipeline
+- id: d
+  text: Connettori
+explanation:
+  correct: I connettori fungono da ponte e consentono alle app e ai flussi di usare trigger e azioni supportati
+    di servizi Microsoft ed esterni, come SharePoint e Teams.
+  wrong:
+    a: Le visualizzazioni Dataverse filtrano e mostrano le righe di una tabella. Non collegano i flussi
+      ai servizi esterni.
+    b: I moduli delle tabelle forniscono interfacce per visualizzare o modificare record in un’app, non
+      per integrare servizi.
+    c: Le pipeline trasferiscono soluzioni tra ambienti per l’ALM. Non richiamano operazioni SharePoint
+      o Teams durante l’esecuzione.

@@ -1,0 +1,16 @@
+id: pl900-q-0013
+exam: pl-900
+lang: ja
+scenario: "ある自治体の車両管理課では、車両、整備記録、およびドライバーの割り当てを別々のスプレッドシートで管理しています。チームごとに内容の異なるコピーが存在するため、管理者は、組み込みの検証ルールを備え、複数のアプリで再利用できる1つの共有データサービスを求めています。"
+question: "この共有データ層を提供するMicrosoft Power Platformサービスはどれですか。"
+options:
+  - { id: a, text: "Power Pages" }
+  - { id: b, text: "Microsoft Dataverse" }
+  - { id: c, text: "Power Automate" }
+  - { id: d, text: "Copilot Studio" }
+explanation:
+  correct: "Microsoft Dataverseは、リレーションシップ、メタデータ、および再利用可能なサーバー側ロジックを備えたテーブルにビジネスレコードを整理し、複数のアプリで共有できるようにします。"
+  wrong:
+    a: "Power Pagesは外部向けWebサイトを作成します。Dataverseのデータを表示できますが、基盤となる共有データプラットフォームではありません。"
+    c: "Power Automateは、サービス間でトリガーとアクションを実行します。中核となるリレーショナルデータストアとして機能するのではなく、ワークフローを自動化します。"
+    d: "Copilot Studioは、質問に回答したりツールを呼び出したりする会話型エージェントを構築します。構造化されたアプリケーションデータベースの代替にはなりません。"

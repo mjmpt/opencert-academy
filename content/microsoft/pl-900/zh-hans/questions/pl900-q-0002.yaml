@@ -1,0 +1,20 @@
+id: pl900-q-0002
+exam: pl-900
+lang: zh-hans
+scenario: 客户必须通过公共 Web 体验提交请求。哪项服务专为此类网站设计？
+question: 哪项最符合要求？
+options:
+- id: a
+  text: 模型驱动应用
+- id: b
+  text: Power Pages
+- id: c
+  text: 桌面流
+- id: d
+  text: Dataverse 视图
+explanation:
+  correct: Power Pages 支持面向外部用户交互的业务网站。
+  wrong:
+    a: 模型驱动应用围绕 Dataverse 数据和相关组件构建。
+    c: 桌面流可自动执行计算机界面任务。
+    d: 视图可组织记录，但不能提供公共网站。

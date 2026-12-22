@@ -1,0 +1,24 @@
+id: pl900-q-0017
+exam: pl-900
+lang: pt-br
+scenario: Uma analista compara armazenar tíquetes de serviço em uma tabela SQL independente com armazená-los no
+  Microsoft Dataverse. A equipe quer segurança baseada em função, formulários, exibições e validação reutilizável
+  sem primeiro criar uma camada de aplicativo personalizada.
+question: Qual é a principal vantagem do Dataverse em relação a um banco de dados tradicional nesse cenário?
+options:
+- id: a
+  text: Ele impede a definição de relacionamentos entre entidades.
+- id: b
+  text: Ele armazena dados de aplicativos apenas em desktops locais.
+- id: c
+  text: Ele inclui metadados, segurança e lógica de negócios.
+- id: d
+  text: Ele elimina a necessidade de planejar tipos ou estruturas de tabela.
+explanation:
+  correct: Além de armazenar linhas, o Dataverse fornece metadados integrados, relacionamentos, formulários, exibições,
+    segurança baseada em função e lógica de negócios no servidor para aplicativos do Power Platform.
+  wrong:
+    a: O Dataverse oferece suporte a relacionamentos um para muitos e muitos para muitos entre tabelas.
+    b: O Dataverse é uma plataforma de dados gerenciada na nuvem, não armazenamento em desktops locais.
+    d: Os makers ainda precisam modelar tabelas, tipos de dados de colunas e relacionamentos para manter os dados
+      consistentes.

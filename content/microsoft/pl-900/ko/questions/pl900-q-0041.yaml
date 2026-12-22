@@ -1,0 +1,21 @@
+id: pl900-q-0041
+exam: pl-900
+lang: ko
+scenario: 제작자가 Power Automate AI 지원에 자연어로 요청합니다. 우선순위가 높은 SharePoint 티켓이 생성되면 Teams에서 운영 팀에 알리라고 합니다. Assistant는
+  트리거, 조건, Teams 작업이 있는 Flow 초안을 생성합니다.
+question: 실제 티켓에 대해 Flow를 켜기 전에 제작자가 해야 할 작업은 무엇인가요?
+options:
+- id: a
+  text: 연결, 사이트, 규칙, 채널을 확인한다
+- id: b
+  text: 조건이 무한 반복되도록 트리거를 제거한다
+- id: c
+  text: 매개 변수를 열어 보지 않고 Flow를 켠다
+- id: d
+  text: 익명의 외부 사용자와 Flow를 공유한다
+explanation:
+  correct: AI 초안은 구조를 제안하지만 제작자는 연결 참조, 목록 식별자, 우선순위 조건 논리, 대상 Teams 채널을 설정하고 확인해야 합니다.
+  wrong:
+    b: 모든 Cloud flow에는 실행을 시작할 유효한 트리거가 필요합니다.
+    c: 매개 변수를 확인하지 않거나 연결이 빠지면 실행 오류가 생기거나 잘못된 곳으로 알림이 전송될 수 있습니다.
+    d: 익명 사용자에게 편집 권한을 주면 조직의 작업 흐름이 노출되고 접근 거버넌스를 위반합니다.

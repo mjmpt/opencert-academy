@@ -1,0 +1,26 @@
+id: pl900-q-0021
+exam: pl-900
+lang: es
+scenario: Un equipo de finanzas crea y modifica aplicaciones de facturación en uso dentro del entorno
+  predeterminado del inquilino. Ayer, un cambio de prueba interrumpió pagos reales a proveedores durante
+  el horario laboral.
+question: ¿Qué práctica de gobernanza evita de forma más directa que las pruebas interrumpan las operaciones
+  activas?
+options:
+- id: a
+  text: Conceder permisos de System Administrator a todas las personas
+- id: b
+  text: Usar entornos separados para desarrollo, pruebas y producción
+- id: c
+  text: Desactivar el historial de ejecuciones de flujos para ocultar errores de prueba
+- id: d
+  text: Agregar Production al nombre visible de la aplicación activa
+explanation:
+  correct: Los entornos dedicados separan los recursos, los datos y el acceso por etapa del ciclo de vida,
+    de modo que las pruebas de los creadores no alteren las cargas de producción.
+  wrong:
+    a: Conceder permisos amplios a todas las personas aumenta el riesgo de cambios accidentales y no separa
+      las pruebas de producción.
+    c: Ocultar el historial reduce la visibilidad de los errores, pero no evita que una prueba afecte
+      a los pagos reales.
+    d: Cambiar el nombre visible de la aplicación no aísla los datos ni los recursos de producción.

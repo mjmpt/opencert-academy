@@ -1,0 +1,25 @@
+id: pl900-q-0046
+exam: pl-900
+lang: pt-br
+scenario: Uma equipe de operações jurídicas cria um agente interno sobre políticas de viagem. Um maker sugere adicionar
+  como fonte de conhecimento uma pasta inteira de arquivo não revisada, com memorandos de rascunho e políticas de
+  2022 expiradas.
+question: Qual risco essa pasta não revisada cria?
+options:
+- id: a
+  text: O agente deixará de aceitar mensagens no Microsoft Teams.
+- id: b
+  text: O agente poderá fundamentar respostas em rascunhos desatualizados ou conteúdo não autorizado.
+- id: c
+  text: As fontes de conhecimento excluirão automaticamente documentos antigos do SharePoint.
+- id: d
+  text: Adicionar documentos desativará o uso das instruções pelo agente.
+explanation:
+  correct: Limitar as fontes de conhecimento a materiais aprovados, atuais e oficiais reduz respostas confiantes
+    baseadas em rascunhos substituídos ou material fora do público pretendido.
+  wrong:
+    a: Adicionar fontes amplas prejudica a qualidade e a segurança das respostas, mas não interrompe o canal do
+      Teams.
+    c: Conectar uma fonte de conhecimento lê o conteúdo, mas não exclui arquivos da origem no SharePoint.
+    d: As instruções do agente continuam valendo, embora fontes mal delimitadas prejudiquem a precisão das respostas
+      fundamentadas.

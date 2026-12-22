@@ -1,0 +1,26 @@
+id: pl900-q-0027
+exam: pl-900
+lang: it
+scenario: Un analista aziendale vuole avviare un progetto con più componenti da una descrizione scritta
+  del problema e da un diagramma di processo. Prima di creare i singoli elementi, vuole che l’IA proponga
+  insieme ruoli utente, tabelle Dataverse, app e flussi.
+question: Quale funzionalità di Power Apps è progettata per questo flusso di pianificazione completo?
+options:
+- id: a
+  text: Plans and plan agents in Power Apps
+- id: b
+  text: Modelli di schermata per app canvas
+- id: c
+  text: Registratori dei flussi desktop di Power Automate
+- id: d
+  text: Set di opzioni per colonne Dataverse
+explanation:
+  correct: Plans and plan agents analizzano la descrizione di un problema aziendale per preparare requisiti,
+    ruoli utente, un modello dati Dataverse e componenti consigliati della soluzione.
+  wrong:
+    b: I modelli canvas definiscono lo stile di singole schermate, ma non pianificano insieme ruoli, tabelle,
+      flussi e agenti.
+    c: I registratori desktop acquisiscono i clic in un’applicazione Windows, invece di generare un piano
+      di soluzione.
+    d: I set di opzioni definiscono i valori ammessi in una singola colonna, non il progetto di una soluzione
+      composta da più servizi.

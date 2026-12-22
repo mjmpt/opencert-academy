@@ -1,0 +1,25 @@
+id: pl900-q-0032
+exam: pl-900
+lang: de
+scenario: Ein KI-Assistent erstellt einen Entwurf für eine HR-Onboarding-App mit einer Employee-Tabelle und einer
+  Task-Tabelle. Ein Testbenutzer, der nur Aufgaben seiner Abteilung sehen sollte, kann unternehmensweite Datensätze
+  öffnen.
+question: Was muss der Maker vor dem Start konfigurieren, um diese Offenlegung zu beheben?
+options:
+- id: a
+  text: Sicherheitsrollen nach dem Prinzip der geringsten Berechtigung konfigurieren.
+- id: b
+  text: Die Task-Tabelle aus dem Dashboard entfernen.
+- id: c
+  text: Den Formulartitel ändern, um Abteilungen zu verbergen.
+- id: d
+  text: Beispieldatensätze vor dem Start löschen.
+explanation:
+  correct: KI-Entwürfe setzen Organisationsgrenzen für Daten nicht automatisch durch. Dataverse-Sicherheitsrollen
+    steuern, welche Datensätze Benutzer lesen oder ändern dürfen, und müssen mit echten Benutzerkonten getestet
+    werden.
+  wrong:
+    b: Eine Tabelle in einem Diagramm auszublenden verhindert nicht, dass Benutzer auf die zugrunde liegenden Datensätze
+      zugreifen.
+    c: Formulartitel sind Anzeigebezeichnungen und bieten keinerlei Zugriffskontrolle.
+    d: Das Entfernen von Beispieldaten ändert keine Rollenberechtigungen für echte Produktionszeilen.

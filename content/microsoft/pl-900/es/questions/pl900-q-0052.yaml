@@ -1,0 +1,25 @@
+id: pl900-q-0052
+exam: pl-900
+lang: es
+scenario: Antes de publicar una nueva versión de un agente de políticas financieras, el propietario quiere
+  medir de forma repetible cómo responde a preguntas rutinarias, ambiguas y fuera de alcance, en lugar
+  de hacer unas pocas comprobaciones improvisadas en el chat.
+question: ¿Qué capacidad de Copilot Studio permite realizar comprobaciones de calidad repetibles antes
+  del lanzamiento?
+options:
+- id: a
+  text: Ejecutar casos de prueba de evaluación de agentes con resultados esperados
+- id: b
+  text: Exportar a una presentación el gráfico de sesiones del agente
+- id: c
+  text: Desactivar temporalmente los orígenes de conocimiento durante las horas punta
+- id: d
+  text: Cambiar el color del icono del agente en la configuración del canal
+explanation:
+  correct: La evaluación de agentes permite definir casos de prueba y resultados esperados para valorar
+    de forma sistemática la fundamentación, claridad y gestión de preguntas fuera de alcance antes de
+    publicar.
+  wrong:
+    b: Un gráfico de sesiones muestra actividad, pero no mide las respuestas contra resultados esperados.
+    c: Desactivar conocimiento no evalúa si el agente responde correctamente a distintos tipos de preguntas.
+    d: El color del icono no prueba la calidad de las respuestas ni la gestión de casos fuera de alcance.

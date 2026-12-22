@@ -1,0 +1,20 @@
+id: pl900-q-0009
+exam: pl-900
+lang: zh-hant
+scenario: 有新 Forms 回應時，應立即啟動工作流程並建立追蹤記錄。哪種流程模式適合？
+question: 哪項最符合要求？
+options:
+- id: a
+  text: 自動化雲端流程
+- id: b
+  text: 排程雲端流程
+- id: c
+  text: 即時雲端流程
+- id: d
+  text: 桌面流程
+explanation:
+  correct: 自動化雲端流程會在服務事件發生時啟動，例如收到新表單回應。
+  wrong:
+    b: 排程雲端流程根據時間啟動。
+    c: 即時雲端流程需要使用者主動呼叫。
+    d: 桌面流程自動執行電腦介面，不適用於此雲事件。

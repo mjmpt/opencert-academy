@@ -1,0 +1,26 @@
+id: pl900-q-0013
+exam: pl-900
+lang: de
+scenario: Eine kommunale Fuhrparkstelle verwaltet Fahrzeuge, Wartungsprotokolle und Fahrerzuweisungen in getrennten
+  Tabellen. Teams pflegen uneinheitliche Kopien, und die Leitung möchte einen gemeinsamen Datendienst mit integrierten
+  Validierungsregeln, den Apps wiederverwenden können.
+question: Welcher Microsoft Power Platform-Dienst stellt diese gemeinsame Datenebene bereit?
+options:
+- id: a
+  text: Power Pages
+- id: b
+  text: Microsoft Dataverse
+- id: c
+  text: Power Automate
+- id: d
+  text: Copilot Studio
+explanation:
+  correct: Microsoft Dataverse organisiert Geschäftsdatensätze in Tabellen mit Beziehungen, Metadaten und wiederverwendbarer
+    serverseitiger Logik, die mehrere Apps gemeinsam nutzen können.
+  wrong:
+    a: Power Pages erstellt Websites für externe Benutzer. Es kann Dataverse-Daten anzeigen, ist aber nicht die
+      zugrunde liegende gemeinsame Datenplattform.
+    c: Power Automate führt Trigger und Aktionen dienstübergreifend aus. Es automatisiert Workflows, statt als zentraler
+      relationaler Datenspeicher zu dienen.
+    d: Copilot Studio erstellt dialogorientierte Agenten, die Fragen beantworten und Tools aufrufen. Es ersetzt
+      keine strukturierte Anwendungsdatenbank.

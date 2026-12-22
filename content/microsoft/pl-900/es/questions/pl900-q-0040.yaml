@@ -1,0 +1,23 @@
+id: pl900-q-0040
+exam: pl-900
+lang: es
+scenario: Una coordinadora de sitio quiere un botón en el teléfono que pueda tocar al terminar una inspección
+  de seguridad para avisar de inmediato al canal de instalaciones. La inspección no sigue un horario fijo.
+question: ¿Qué patrón de desencadenador se ajusta a la necesidad?
+options:
+- id: a
+  text: Un desencadenador de evento automático vinculado a una invitación de calendario del viernes
+- id: b
+  text: Un desencadenador de interfaz de escritorio que espere a que se reinicie una estación de trabajo
+- id: c
+  text: Un desencadenador programado que se ejecute cada diez minutos todo el día
+- id: d
+  text: Un desencadenador instantáneo que la coordinadora inicie manualmente
+explanation:
+  correct: Un flujo de nube instantáneo comienza cuando una persona lo invoca, por ejemplo, al tocar un
+    botón después de una inspección no programada.
+  wrong:
+    a: El requisito no está asociado a un evento de calendario ni debe ejecutarse automáticamente el viernes.
+    b: Un reinicio de estación de trabajo no representa la finalización de la inspección y no corresponde
+      a un flujo instantáneo en el teléfono.
+    c: Un desencadenador programado se ejecutaría aunque no se hubiera completado una inspección.

@@ -1,0 +1,20 @@
+id: pl900-q-0016
+exam: pl-900
+lang: zh-hans
+scenario: 大学 IT 服务台每周要回答数百个不同的自然语言问题，包括密码重置、VPN 设置和实验室开放时间。服务台还希望用户能在同一聊天体验中发起已批准的工单请求。
+question: 哪项 Power Platform 服务专为此类对话体验设计？
+options:
+- id: a
+  text: Copilot Studio
+- id: b
+  text: Power Pages
+- id: c
+  text: Power Automate 桌面流
+- id: d
+  text: Dataverse 业务规则
+explanation:
+  correct: Copilot Studio 可创建智能体，使用已批准的知识源回答对话问题，并调用已配置的工具来执行操作。
+  wrong:
+    b: Power Pages 用于构建外部 Web 门户和表单，本身不提供对话式智能体编排。
+    c: 桌面流在工作站上自动执行旧版用户界面步骤，而不是运行交互式用户聊天。
+    d: Dataverse 业务规则用于验证或更新表字段，不管理多轮对话或工具调用。

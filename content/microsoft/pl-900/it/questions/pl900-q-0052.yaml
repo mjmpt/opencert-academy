@@ -1,0 +1,27 @@
+id: pl900-q-0052
+exam: pl-900
+lang: it
+scenario: Prima di rilasciare una nuova versione di un agente sulle politiche finanziarie, il proprietario
+  vuole un metodo ripetibile per valutare con quale accuratezza l’agente gestisce domande ordinarie, ambigue
+  e fuori ambito, invece di inserire a mano alcuni controlli estemporanei nella chat.
+question: Quale funzionalità di Copilot Studio supporta controlli di qualità ripetibili prima del rilascio?
+options:
+- id: a
+  text: Eseguire casi di test strutturati per la valutazione dell’agente con risultati attesi
+- id: b
+  text: Esportare in una presentazione il grafico del numero di sessioni dell’agente
+- id: c
+  text: Disabilitare temporaneamente le origini di conoscenza nelle ore di punta
+- id: d
+  text: Cambiare il colore dell’icona dell’agente nelle impostazioni del canale
+explanation:
+  correct: La valutazione degli agenti consente ai proprietari di definire casi di test ripetibili e risultati
+    attesi per valutare sistematicamente il fondamento delle risposte, la chiarezza e la gestione delle
+    richieste fuori ambito prima del rilascio.
+  wrong:
+    b: Il numero storico delle sessioni riassume il traffico passato, ma non testa una versione candidata
+      al rilascio.
+    c: Disabilitare le origini di conoscenza rimuove il contesto, invece di verificare la qualità delle
+      risposte.
+    d: Le modifiche all’aspetto del marchio non misurano l’accuratezza delle risposte né la conformità
+      alle politiche.

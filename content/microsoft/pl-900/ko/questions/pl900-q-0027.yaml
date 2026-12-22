@@ -1,0 +1,21 @@
+id: pl900-q-0027
+exam: pl-900
+lang: ko
+scenario: 비즈니스 분석가는 작성한 문제 설명과 프로세스 다이어그램을 바탕으로 여러 구성 요소 프로젝트를 시작하려 합니다. 개별 자산을 만들기 전에 AI가 사용자 역할, Dataverse 테이블,
+  앱, Flow를 함께 제안하길 원합니다.
+question: 이 종단 간 계획 작업을 위해 설계된 Power Apps 기능은 무엇인가요?
+options:
+- id: a
+  text: Power Apps의 Plan agents
+- id: b
+  text: Canvas app 화면 템플릿
+- id: c
+  text: Power Automate Desktop recorder
+- id: d
+  text: Dataverse 열 Choice 집합
+explanation:
+  correct: Plans와 Plan agents는 비즈니스 문제 설명을 분석해 요구사항, 사용자 역할, Dataverse 데이터 모델, 권장 솔루션 구성 요소를 함께 초안으로 만듭니다.
+  wrong:
+    b: Canvas 템플릿은 개별 앱 화면을 꾸미며 역할, 테이블, Flow, 에이전트를 함께 계획하지 않습니다.
+    c: Desktop recorder는 Windows 앱에서 클릭을 기록하며 솔루션 계획을 만들지 않습니다.
+    d: Choice 집합은 한 열의 허용 값을 정의하며 여러 서비스를 포함하는 솔루션 청사진 전체를 정의하지 않습니다.

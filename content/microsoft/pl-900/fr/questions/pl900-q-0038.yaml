@@ -1,0 +1,28 @@
+id: pl900-q-0038
+exam: pl-900
+lang: fr
+scenario: Des fournisseurs envoient des factures PDF à une boîte aux lettres partagée. L'équipe financière
+  veut extraire des champs structurés des documents entrants par automatisation documentaire, acheminer
+  les exceptions dans Teams et ne saisir que les éléments approuvés dans un ancien ERP de bureau sans
+  API.
+question: Quelle conception sépare le mieux les responsabilités dans Power Automate ?
+options:
+- id: a
+  text: Saisir directement les données dans l'ERP et désactiver l'acheminement des exceptions.
+- id: b
+  text: Utiliser uniquement un flux de bureau pour gérer les courriels, PDF et messages Teams.
+- id: c
+  text: Utiliser une vue Dataverse pour analyser les PDF et mettre à jour l'ERP.
+- id: d
+  text: Utiliser des flux de cloud pour la réception et Teams, puis un flux de bureau pour l'ERP.
+explanation:
+  correct: Les flux de cloud pour la réception par connecteur, l'automatisation documentaire et les approbations
+    humaines réduisent l'automatisation fragile de l'interface. Le flux de bureau est réservé à l'interface
+    de l'ERP hérité.
+  wrong:
+    a: Ignorer le traitement des exceptions risque d'inscrire dans l'ERP des enregistrements financiers
+      incomplets ou incorrects.
+    b: Automatiser les courriels, l'extraction de documents et Teams par l'interface de bureau ajoute
+      une fragilité inutile lorsque des connecteurs cloud existent.
+    c: Les vues affichent uniquement des lignes de table. Elles ne peuvent pas analyser des PDF ni utiliser
+      une application de bureau.

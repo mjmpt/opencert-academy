@@ -1,0 +1,20 @@
+id: pl900-q-0049
+exam: pl-900
+lang: zh-hans
+scenario: 制作者在 Copilot Studio 中更新了 IT 支持智能体的指令和知识链接。员工在 Microsoft Teams 中与智能体聊天时仍看到旧回答。
+question: 员工尚未看到更新行为的最可能原因是什么？
+options:
+- id: a
+  text: 未保存的草稿编辑会在五分钟后过期。
+- id: b
+  text: Teams 无法显示更新后的知识源。
+- id: c
+  text: 更改会保持草稿状态，直到发布到渠道。
+- id: d
+  text: 用户必须在本地重新安装 Power Apps。
+explanation:
+  correct: Copilot Studio 中保存的草稿与线上智能体是分开的。Microsoft Teams 等已发布渠道中的用户只有在制作者再次发布后才能看到更新。
+  wrong:
+    a: 保存的草稿会保留在 Copilot Studio 中，不需要导出。
+    b: 更新后的智能体版本发布后，Teams 可以显示新的指令和知识源。
+    d: 重新安装 Power Apps 不会影响 Teams 中已发布的 Copilot Studio 智能体。

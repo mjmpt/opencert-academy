@@ -1,0 +1,20 @@
+id: pl900-q-0013
+exam: pl-900
+lang: zh-hant
+scenario: 市政車隊辦公室使用不同試算表追蹤車輛、維護記錄和駕駛員派任。不同團隊保留的副本不一致，管理人員希望有一個共用資料服務供應用程式復用，並內建驗證規則。
+question: 哪項 Microsoft Power Platform 服務可提供此共用資料層？
+options:
+- id: a
+  text: Power Pages
+- id: b
+  text: Microsoft Dataverse
+- id: c
+  text: Power Automate
+- id: d
+  text: Copilot Studio
+explanation:
+  correct: Microsoft Dataverse 將業務記錄組織在具有關聯、元資料和可供多個應用程式復用的伺服器端邏輯的資料表中。
+  wrong:
+    a: Power Pages 用於建立面向外部使用者的網站。它可以顯示 Dataverse 資料，但並不是底層共用資料平台。
+    c: Power Automate 跨服務執行觸發程序和動作，用於自動執行工作流程，而不是充當核心關聯資料儲存。
+    d: Copilot Studio 建立對話式代理，用於回答問題和呼叫工具，不能替代結構化應用程式資料庫。

@@ -1,0 +1,21 @@
+id: pl900-q-0032
+exam: pl-900
+lang: ko
+scenario: AI assistant가 Employee 테이블과 Task 테이블이 포함된 HR 온보딩용 Model-driven app 초안을 만듭니다. 자기 부서의 작업만 봐야 하는 테스트 사용자가
+  회사 전체 레코드를 열 수 있습니다.
+question: 출시 전에 이 노출을 막기 위해 제작자가 구성해야 할 것은 무엇인가요?
+options:
+- id: a
+  text: 최소 권한 보안 역할 구성
+- id: b
+  text: Dashboard에서 Task 테이블 제거
+- id: c
+  text: 부서를 숨기도록 Form 제목 변경
+- id: d
+  text: 출시 전에 샘플 레코드 삭제
+explanation:
+  correct: AI 초안이 조직의 데이터 경계를 자동으로 적용하지는 않습니다. Dataverse 보안 역할이 사용자별로 읽거나 수정할 수 있는 레코드를 제어하며 실제 사용자 계정으로 테스트해야 합니다.
+  wrong:
+    b: 차트에서 테이블을 숨겨도 사용자가 원본 레코드에 접근하는 것을 차단하지 않습니다.
+    c: Form 제목은 표시 레이블이며 접근 제어 기능이 없습니다.
+    d: 샘플 데이터를 제거해도 실제 Production 행에 적용되는 역할 권한은 바뀌지 않습니다.

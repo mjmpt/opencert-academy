@@ -1,0 +1,47 @@
+id: pl900-q-0016
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A university IT service desk answers hundreds of varied natural-language questions each week about password resets, VPN setup, and lab hours. The desk also wants users to initiate approved ticket requests inside the same chat experience.
+question: Which Power Platform service is designed to deliver that conversational experience?
+options:
+- id: a
+  text: Copilot Studio
+- id: b
+  text: Power Pages
+- id: c
+  text: Power Automate desktop flows
+- id: d
+  text: Dataverse business rules
+answer:
+- a
+explanation:
+  correct: Copilot Studio creates agents that handle conversational questions using approved knowledge sources and invoke configured tools to take actions.
+  wrong:
+    b: Power Pages builds external web portals and forms. It does not by itself provide conversational agent orchestration.
+    c: Desktop flows automate legacy user interface steps on a workstation rather than running interactive user chats.
+    d: Dataverse business rules validate or update table fields. They do not manage multi-turn conversations or tool calls.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe the value of Copilot Studio to create agents
+- url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-bing-custom-search
+  title: Knowledge overview for agents (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Knowledge sources ground your agent in real data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

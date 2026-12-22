@@ -1,0 +1,47 @@
+id: pl900-q-0008
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A case team reviews related records through forms, views, and dashboards. Which app type best fits?
+question: Which option best fits the requirement?
+options:
+- id: a
+  text: Canvas app with manually drawn navigation
+- id: b
+  text: Model-driven app
+- id: c
+  text: Power Pages site
+- id: d
+  text: Desktop flow
+answer:
+- b
+explanation:
+  correct: Model-driven apps use Dataverse tables and components for related-record work.
+  wrong:
+    a: A canvas app can do this, but the described component-led data experience matches model-driven apps.
+    c: Power Pages provides a website experience.
+    d: A desktop flow automates a computer interface and is not a case management app.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Describe use cases for and capabilities of model-driven apps
+- url: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/model-driven-app-overview
+  title: Microsoft Learn product documentation
+  checked: '2026-12-19'
+  expect:
+  - process driven apps
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

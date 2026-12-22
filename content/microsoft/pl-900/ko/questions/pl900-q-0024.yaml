@@ -1,0 +1,21 @@
+id: pl900-q-0024
+exam: pl-900
+lang: ko
+scenario: 부서는 앱, 테이블, Flow를 Power Platform 솔루션으로 패키징했습니다. 수동으로 ZIP 파일을 내보내지 않고 테스트된 변경을 개발에서 테스트로, 이후 Production으로
+  반복 가능하고 관리자가 통제하는 방식으로 승격하려 합니다.
+question: 이 단계적 배포 경로를 지원하는 Power Platform 기능은 무엇인가요?
+options:
+- id: a
+  text: Dataverse Lookup 열
+- id: b
+  text: DLP Connector 그룹
+- id: c
+  text: Canvas app Gallery
+- id: d
+  text: Power Platform Pipeline
+explanation:
+  correct: Pipeline은 구성된 환경 단계를 거쳐 패키지된 솔루션을 이동시키는 제품 내 ALM 배포 경로를 제공하며 중앙 거버넌스도 지원합니다.
+  wrong:
+    a: Lookup 열은 Dataverse 테이블에서 관련 레코드를 연결합니다. 솔루션을 배포하지는 않습니다.
+    b: DLP 정책은 제작자가 결합할 수 있는 Connector를 제한합니다. 환경 승격을 조정하지는 않습니다.
+    c: Gallery는 Canvas app 화면에 항목 목록을 표시하며 릴리스 관리와 관련이 없습니다.

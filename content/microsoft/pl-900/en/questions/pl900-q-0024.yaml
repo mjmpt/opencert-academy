@@ -1,0 +1,47 @@
+id: pl900-q-0024
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A department packages its apps, tables, and flows in a Power Platform solution and wants a repeatable, admin-governed way to promote tested changes from development to test and then to production without manual zip exports.
+question: Which Power Platform capability supports this staged deployment path?
+options:
+- id: a
+  text: Dataverse lookup columns
+- id: b
+  text: DLP connector groups
+- id: c
+  text: Canvas app galleries
+- id: d
+  text: Power Platform pipelines
+answer:
+- d
+explanation:
+  correct: Pipelines provide an in-product ALM deployment path that moves packaged solutions through configured environment stages with centralized governance.
+  wrong:
+    a: Lookup columns link related records inside Dataverse tables. They do not deploy solutions.
+    b: DLP policies restrict which connectors makers can combine. They do not orchestrate environment promotions.
+    c: Galleries display lists of items on a canvas app screen. They have no role in release management.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe application lifecycle management (ALM) with pipelines in Microsoft Power Platform
+- url: https://learn.microsoft.com/en-us/power-platform/alm/pipelines
+  title: Overview of pipelines in Power Platform (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - pipelines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

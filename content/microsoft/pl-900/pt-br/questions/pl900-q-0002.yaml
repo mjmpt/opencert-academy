@@ -1,0 +1,21 @@
+id: pl900-q-0002
+exam: pl-900
+lang: pt-br
+scenario: Os clientes precisam enviar solicitações por uma experiência web pública. Qual serviço foi criado para
+  hospedar esse site?
+question: Qual opção atende melhor ao requisito?
+options:
+- id: a
+  text: Model-driven app
+- id: b
+  text: Power Pages
+- id: c
+  text: Desktop flow
+- id: d
+  text: Exibição do Dataverse
+explanation:
+  correct: Power Pages oferece suporte a sites de negócios para interações externas.
+  wrong:
+    a: Model-driven app é criado em torno de dados e componentes do Dataverse.
+    c: Desktop flow automatiza tarefas de interface do computador.
+    d: Uma exibição organiza registros, mas não fornece um site público.
