@@ -16,6 +16,11 @@ sources:
     title: "RHCSA exam EX200 (Red Hat)"
     checked: 2026-12-11
     expect: ["performance-based", "configurations must persist after reboot"]
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_file_systems/mounting-file-systems-on-demand
+    title: "RHEL 10 automount maps and NFS"
+    checked: 2026-12-23
+    expect:
+      - "Mount point, host name, exported directory"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -135,6 +140,20 @@ Note that running `ls /rhome` alone appears empty before anyone accesses `/rhome
 2. **Network reachability**: test `ping` / `nc -zv fileserver.example.com 2049`.
 3. **Client map & service**: check `journalctl -u autofs -b` and `automount -m` (dumps parsed maps cleanly!).
 4. **Identity & SELinux**: UID/GID mismatches or `root_squash` look like `Permission denied` even when modes look fine; on SELinux-enforcing clients serving NFS home directories, confirm boolean `use_nfs_home_dirs` is `on`.
+
+## Trigger only the intended automount key
+
+Red Hat's RHEL 10 autofs guide distinguishes a master map entry from the NFS location configured by its subordinate map. With an indirect map at `/projects`, accessing the named key path triggers that mount. Listing the parent directory without the desired key may not create the NFS mount when map browsing is disabled. Read the actual map files, invoke the exact intended path under the service identity, and compare the mount and requested NFS version afterward.
+
+```console
+$ findmnt -t autofs
+$ ls -ld /projects/build
+$ findmnt --mountpoint /projects/build --output TARGET,SOURCE,FSTYPE,OPTIONS
+```
+
+The example key is illustrative. If access to the key fails, distinguish the reachability and server export from authorization to read the exported files. The NFS server ultimately decides which requests and identities to accept. Do not interpret a successful mount alone as proof that the project user has access. Verify an approved file operation under that identity and review the autofs unit log for the same time range. If the triggered mount is timed out and unmounted later, that behavior can be expected and does not mean service enablement was lost.
+
+Where a persistent manual mount and autofs would use the same path, resolve ownership of that pathname before enabling the automount.
 
 :::predict Predict before checking: you configure `/etc/auto.master.d/home.autofs` pointing `/rhome` to `/etc/auto.rhome` with the `* ... :/export/home/&` wildcard map, restart `autofs`, and run `ls /rhome`. Nothing appears inside `/rhome`. Is autofs broken?
 No. Indirect autofs maps mount keys **only when a specific subdirectory path is accessed**. Running `ls /rhome/alice` (or `su -l alice` when Alice's home is `/rhome/alice`) triggers autofs to mount `fileserver.example.com:/export/home/alice` immediately, which you can then verify with `findmnt /rhome/alice`.

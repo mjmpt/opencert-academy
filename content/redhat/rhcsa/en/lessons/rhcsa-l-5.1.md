@@ -16,6 +16,16 @@ sources:
     title: "systemctl manual page (man7.org)"
     checked: 2026-12-11
     expect: ["systemctl", "unit"]
+  - url: https://www.freedesktop.org/software/systemd/man/257/systemd.timer.html
+    title: "systemd timer calendar persistence, version 257"
+    checked: 2026-12-23
+    expect:
+      - "Persistent="
+  - url: https://www.freedesktop.org/software/systemd/man/257/systemd-analyze.html
+    title: "systemd calendar expression analyzer, version 257"
+    checked: 2026-12-23
+    expect:
+      - "next iterations relative to the specified point in time"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -28,18 +38,16 @@ Operations has three distinct scheduling requests on a RHEL 10 server: queue a o
 
 ## Picking the right RHEL scheduler by job shape
 
-| Scheduler | Best workload shape | Persistence & missed-run behavior | Verification command |
-|---|---|---|---|
-| **`at`** (`atd.service`) | **One-shot** delayed command | Stored under `/var/spool/at`; runs once when `atd` is running | `atq`, `at -c <jobid>` |
-| **`cron`** (`crond.service`) | Classic **recurring calendar** jobs | Skips runs missed while system was off (use `anacron` / `/etc/cron.daily` for catch-up) | `crontab -l [-u user]`, `/etc/cron.d/*` |
-| **`systemd` timer** | **Service-coupled** recurring jobs | **`Persistent=true`** catches up missed runs on boot; native `journald` logging & `RandomizedDelaySec` | `systemctl list-timers --all` |
+- **`at`** queues a one-time command on disk for `atd.service`. Use `atq` to list outstanding jobs and `at -c <jobid>` to inspect the queued command.
+- **`cron`** runs recurring calendar jobs through `crond.service` while the host is up. Check the user table with `crontab -l`, or inspect a specific account with `sudo crontab -u ops -l`. Read system job files under `/etc/cron.d/` separately. Choose `anacron` if the intended workload uses daily or longer intervals and needs missed-run handling.
+- **A systemd timer** runs a paired service. Set `Persistent=true` to catch a missed calendar activation, and use `RandomizedDelaySec=` to spread work within an acceptable window. Inspect timers with `systemctl list-timers --all` and check the service journal for actual runs.
 
 ### 1. One-shot scheduling with `at`
 
 Ensure `atd` is installed and active (`sudo systemctl enable --now atd`). Queue commands via stdin, inspect the queue with `atq`, view full job scripts with `at -c <id>`, and cancel with `atrm <id>`:
 
 ```bash
-echo '/usr/sbin/systemctl reboot' | sudo at 02:00
+printf '%s\n' '/usr/bin/logger -t scheduler-test queued-check' | at 02:00
 sudo atq
 ```
 
@@ -77,9 +85,9 @@ WantedBy=timers.target
 
 Validate any `OnCalendar=` expression before enabling it using **`systemd-analyze calendar "*-*-* 00/6:00:00"`**, then run `systemctl daemon-reload` and `systemctl enable --now certcheck.timer`.
 
-## Hands-on RHEL 10 SSH lab: `at`, `crontab`, and `systemd` timers
+## Inspect at, cron and timers
 
-Verify queued `at` jobs, inspect `ops`'s crontab, and enable + verify `certcheck.timer` directly at the RHEL 10 console below:
+Verify queued `at` jobs, inspect `ops`'s crontab, and enable + verify `certcheck.timer` in the simulated RHEL 10 console below.
 
 ```oca-lab
 {
@@ -87,11 +95,12 @@ Verify queued `at` jobs, inspect `ops`'s crontab, and enable + verify `certcheck
   "type": "terminal",
   "title": "RHEL 10 Console: Manage at, User Crontabs & Systemd Timers",
   "prompt": "Complete the three scheduling tasks at the RHEL 10 prompt (try 'cat /etc/systemd/system/certcheck.timer' first).",
-  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "trademark": "Simulated Red Hat Enterprise Linux terminal. Red Hat and Red Hat Enterprise Linux are trademarks of Red Hat, Inc. OpenCert Academy is independent.",
   "hostTitle": "admin@rhel10: ~ - bash (SSH)",
-  "envBadge": "RHEL 10 bash",
+  "envBadge": "RHEL 10 simulation",
   "promptText": "[admin@rhel10 ~]$",
   "cwd": "/home/admin",
+  "welcome": "RHEL 10 simulation. Complete the three scheduling tasks at the RHEL 10 prompt (try 'cat /etc/systemd/system/certcheck.timer' first).",
   "files": {
     "/etc/systemd/system/certcheck.timer": "[Unit]\nDescription=Run certificate check every 6 hours\n\n[Timer]\nOnCalendar=*-*-* 00/6:00:00\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n"
   },
@@ -102,7 +111,22 @@ Verify queued `at` jobs, inspect `ops`'s crontab, and enable + verify `certcheck
     "systemd-analyze calendar": "  Original form: *-*-* 00/6:00:00\nNormalized form: *-*-* 00/6:00:00\n    Next elapse: Wed 2026-12-23 18:00:00 UTC",
     "systemctl daemon-reload": "Reloaded systemd manager configuration.",
     "systemctl enable": "Created symlink /etc/systemd/system/timers.target.wants/certcheck.timer -> /etc/systemd/system/certcheck.timer.\nStarted certcheck.timer.",
-    "systemctl list-timers": "NEXT                        LEFT       LAST PASSED UNIT            ACTIVATES\nWed 2026-12-23 18:00:00 UTC 1h 30m left n/a  n/a    certcheck.timer certcheck.service"
+    "systemctl list-timers": "NEXT                        LEFT       LAST PASSED UNIT            ACTIVATES\nWed 2026-12-23 18:00:00 UTC 1h 30m left n/a  n/a    certcheck.timer certcheck.service",
+    "crontab -l -u ops": "15 1 * * * /usr/local/bin/nightly-report.sh >> /var/log/nightly.log 2>&1",
+    "systemctl enable --now certcheck.timer": "Created symlink /etc/systemd/system/timers.target.wants/certcheck.timer -> /etc/systemd/system/certcheck.timer.\nStarted certcheck.timer.",
+    "systemctl enable certcheck.timer --now": "Created symlink /etc/systemd/system/timers.target.wants/certcheck.timer -> /etc/systemd/system/certcheck.timer.\nStarted certcheck.timer.",
+    "systemctl list-timers --all": "NEXT                        LEFT       LAST PASSED UNIT            ACTIVATES\nWed 2026-12-23 18:00:00 UTC 1h 30m left n/a  n/a    certcheck.timer certcheck.service",
+    "sudo atq": "4\tThu Dec 24 02:00:00 2026 a root",
+    "sudo crontab -u ops -l": "15 1 * * * /usr/local/bin/nightly-report.sh >> /var/log/nightly.log 2>&1",
+    "sudo crontab -l": "no crontab for admin",
+    "sudo systemd-analyze calendar": "  Original form: *-*-* 00/6:00:00\nNormalized form: *-*-* 00/6:00:00\n    Next elapse: Wed 2026-12-23 18:00:00 UTC",
+    "sudo systemctl daemon-reload": "Reloaded systemd manager configuration.",
+    "sudo systemctl enable": "Created symlink /etc/systemd/system/timers.target.wants/certcheck.timer -> /etc/systemd/system/certcheck.timer.\nStarted certcheck.timer.",
+    "sudo systemctl list-timers": "NEXT                        LEFT       LAST PASSED UNIT            ACTIVATES\nWed 2026-12-23 18:00:00 UTC 1h 30m left n/a  n/a    certcheck.timer certcheck.service",
+    "sudo crontab -l -u ops": "15 1 * * * /usr/local/bin/nightly-report.sh >> /var/log/nightly.log 2>&1",
+    "sudo systemctl enable --now certcheck.timer": "Created symlink /etc/systemd/system/timers.target.wants/certcheck.timer -> /etc/systemd/system/certcheck.timer.\nStarted certcheck.timer.",
+    "sudo systemctl enable certcheck.timer --now": "Created symlink /etc/systemd/system/timers.target.wants/certcheck.timer -> /etc/systemd/system/certcheck.timer.\nStarted certcheck.timer.",
+    "sudo systemctl list-timers --all": "NEXT                        LEFT       LAST PASSED UNIT            ACTIVATES\nWed 2026-12-23 18:00:00 UTC 1h 30m left n/a  n/a    certcheck.timer certcheck.service"
   },
   "tasks": [
     {
@@ -110,12 +134,15 @@ Verify queued `at` jobs, inspect `ops`'s crontab, and enable + verify `certcheck
       "prompt": "Display the crontab entries scheduled for user ops using crontab.",
       "hint": "Try: sudo crontab -u ops -l",
       "accept": [
-        "^(sudo\\s+)?crontab\\s+-u\\s+ops\\s+-l$",
-        "^(sudo\\s+)?crontab\\s+-l\\s+-u\\s+ops$"
+        "^(?:sudo\\s+)?crontab\\s+\\-u\\s+ops\\s+\\-l$",
+        "^(?:sudo\\s+)?crontab\\s+\\-l\\s+\\-u\\s+ops$"
       ],
       "success": "Verified ops crontab entry running /usr/local/bin/nightly-report.sh daily at 01:15.",
       "diagnostics": [
-        { "match": "^(sudo\\s+)?crontab\\s+-l$", "why": "crontab -l without -u checks the current user (admin). Target ops with: sudo crontab -u ops -l" }
+        {
+          "match": "^(sudo\\s+)?crontab\\s+-l$",
+          "why": "crontab -l without -u checks the current user (admin). Target ops with: sudo crontab -u ops -l"
+        }
       ]
     },
     {
@@ -123,24 +150,31 @@ Verify queued `at` jobs, inspect `ops`'s crontab, and enable + verify `certcheck
       "prompt": "Enable and start certcheck.timer persistently in one systemctl command.",
       "hint": "Try: sudo systemctl enable --now certcheck.timer",
       "accept": [
-        "^(sudo\\s+)?systemctl\\s+enable\\s+--now\\s+certcheck\\.timer$",
-        "^(sudo\\s+)?systemctl\\s+enable\\s+certcheck\\.timer\\s+--now$"
+        "^(?:sudo\\s+)?systemctl\\s+enable\\s+\\-\\-now\\s+certcheck\\.timer$",
+        "^(?:sudo\\s+)?systemctl\\s+enable\\s+certcheck\\.timer\\s+\\-\\-now$"
       ],
       "success": "Enabled certcheck.timer under timers.target.wants and activated it immediately.",
       "diagnostics": [
-        { "match": "certcheck\\.service", "why": "Enable the .timer unit (certcheck.timer), not the .service unit! The timer triggers certcheck.service on schedule." }
+        {
+          "match": "certcheck\\.service",
+          "why": "Enable the .timer unit (certcheck.timer), not the .service unit! The timer triggers certcheck.service on schedule."
+        }
       ]
     },
     {
       "id": "t3",
       "prompt": "List all active systemd timers to verify certcheck.timer's next trigger time.",
-      "hint": "Try: systemctl list-timers --all (or systemctl list-timers)",
+      "hint": "Try: systemctl list-timers --all",
       "accept": [
-        "^(sudo\\s+)?systemctl\\s+list-timers(\\s+--all)?$"
+        "^systemctl\\s+list\\-timers\\s+\\-\\-all$",
+        "^systemctl\\s+list\\-timers$"
       ],
       "success": "Confirmed certcheck.timer is active and scheduled to trigger certcheck.service.",
       "diagnostics": [
-        { "match": "systemctl\\s+status", "why": "status checks one unit; run 'systemctl list-timers --all' to inspect next elapse times across all timers." }
+        {
+          "match": "systemctl\\s+status",
+          "why": "status checks one unit; run 'systemctl list-timers --all' to inspect next elapse times across all timers."
+        }
       ]
     }
   ]
@@ -156,6 +190,26 @@ sudo crontab -u ops -l
 systemctl list-timers certcheck.timer
 journalctl -u certcheck.service -b
 ```
+
+## Verify timing, service execution and missed-work behavior
+
+The systemd 257 timer manual documents that `Persistent=true` applies to calendar timers. If the timer was inactive through one or more occurrences, it triggers the associated service when activated, subject to settings such as the random delay. It does not replay every missed occurrence independently. A certificate check can usually summarize the current condition after the next startup. A billing job that must generate each missing period would need application-side state and reconciliation. Decide which behavior the job's owner expects before choosing the scheduling configuration.
+
+```console
+$ systemd-analyze calendar --iterations=4 --base-time='2026-12-23 04:00:00 UTC' '*-*-* 00/6:00:00 UTC'
+$ systemctl list-timers --all certcheck.timer
+$ journalctl -u certcheck.service --since today --no-pager
+```
+
+The first command expands four calendar occurrences relative to a fixed base time. The explicit UTC suffix is part of the command example. The fixture's original timer uses the host's local time unless the same suffix is saved in its unit. Check both the next computed wall-clock time and configured `RandomizedDelaySec=`. A short delay can spread a fleet workload, while a scheduled deadline may require a tighter window. The displayed next activation and the service journal answer different questions. One shows planned timing, while the other can show whether the application actually ran and what it reported.
+
+Run the service manually in the disposable VM to test command paths, file access and expected status without waiting for the timer period. Then observe a scheduled trigger or use a short-lived test timer that invokes a harmless logger command. A successful manual run does not prove that the configured timer calls the correct unit. Verify the unit's name, configured install target, and whether the service is already running when another timer event occurs. An active oneshot handling a long check can alter the observed cadence.
+
+Cron and at require their own evidence. Queue a short-lived test command as the intended user and inspect the captured command with `at -c` if permitted. Confirm the job time, account and command path, then cancel the fixture if no execution is needed. A crontab entry for `ops` and a running crond instance can coexist with an output path the account cannot write. Inspect the log directory permissions and test under the same identity and reduced environment. Also check how failure reaches monitoring instead of merely sending a message to a local mailbox no one reads.
+
+Close the ticket with the chosen scheduler, execution identity, final timing or queue entry, and the result of one authorized end-to-end operation. Keep the validation record distinct from the example's times and filenames. If the timer changes after a host timezone correction, recompute its next occurrence and verify what will happen at the next boot.
+
+When troubleshooting a certificate job, inspect its journal for the return status as well as messages. A reminder script can report an upcoming expiry and still exit successfully if sending the alert succeeded. Document what the exit code means and verify that the intended operator receives the notification.
 
 :::predict Predict before checking: you create `/etc/systemd/system/certcheck.service` and `/etc/systemd/system/certcheck.timer`, run `systemctl daemon-reload`, and run `systemctl enable --now certcheck.service` instead of `certcheck.timer`. What goes wrong?
 Enabling the `.service` unit runs it once at boot (if it had an `[Install]` section), while `certcheck.timer` remains inactive and disabled, so the six-hourly schedule never fires. Always enable and start the **`.timer`** unit (`systemctl enable --now certcheck.timer`).

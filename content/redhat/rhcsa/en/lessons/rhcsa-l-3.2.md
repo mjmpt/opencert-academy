@@ -16,6 +16,11 @@ sources:
     title: "RHCSA exam EX200 (Red Hat)"
     checked: 2026-12-11
     expect: ["performance-based", "configurations must persist after reboot"]
+  - url: https://man7.org/linux/man-pages/man1/renice.1.html
+    title: "util-linux renice scheduling reference"
+    checked: 2026-12-23
+    expect:
+      - "Users other than the superuser may alter"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -64,14 +69,14 @@ Signals let the kernel notify or terminate processes. List every signal name and
 Always follow the escalation rule:
 
 1. If the target is a **systemd service** (like `postgresql` or `httpd`), use `systemctl stop` or `systemctl reload`, **not** raw `kill` (systemd restart policies will simply respawn killed services).
-2. For user or batch processes, send **`SIGTERM`** first (`kill 4211`), wait two seconds, verify with `ps -p 4211`, and escalate to `kill -9 4211` only if the process ignores `SIGTERM`.
+2. For user or batch processes, send **`SIGTERM`** first (`kill 4211`), wait for the documented shutdown interval and verify the same process is still present before considering escalation.
 3. `pkill -u <user> <pattern>` or `killall <name>` targets multiple processes by owner or name; preview matching PIDs with `pgrep -af` first.
 
 ## Adjusting scheduling priority with `nice` and `renice`
 
 Normal Linux processes use scheduling **niceness (`NI`)** ranging from **`-20`** (highest CPU priority) to **`+19`** (lowest CPU priority), defaulting to **`0`**:
 
-- **Regular users** can only **increase** niceness (make their own processes *nicer* / lower priority, e.g., `0 -> +10` or `+15`). They can never lower niceness back toward `0` or negative values.
+- **Regular users** can only **increase** niceness (make their own processes *nicer* / lower priority, e.g., `0 -> +10` or `+15`). A suitable resource limit can allow an exception.
 - **`root` (via `sudo`)** can assign any niceness from `-20` to `+19` on any process.
 - **`nice`** launches a **new** command with a chosen niceness; **`renice`** modifies one or more **already-running** processes (by PID `-p`, process group `-g`, or owning user `-u`).
 
@@ -104,7 +109,7 @@ ps -o pid,ni,pcpu,comm -p 4211
 # 3. If database latency persists, stop reportgen gracefully with SIGTERM and confirm exit
 sudo kill -TERM 4211
 sleep 2
-ps -p 4211 || echo "reportgen exited cleanly"
+ps -p 4211
 ```
 
 | Tool | Best operational question | Verification habit |
@@ -113,6 +118,28 @@ ps -p 4211 || echo "reportgen exited cleanly"
 | `pgrep -af` / `pstree -p` | Match PIDs & parent trees | Preview before `pkill` or `kill` |
 | `nice -n` / `renice -n` | Bias CPU scheduling (`-20` to `+19`) | Confirm `NI` column with `ps -o pid,ni,comm` |
 | `kill -TERM` -> `kill -KILL` | Terminate runaway non-service process | Confirm gone with `ps -p <pid>` |
+
+## Rehearse a priority change on one disposable process
+
+The util-linux `renice` manual says an ordinary user can change owned processes within allowed resource limits, generally only in the direction of increasing niceness. An explicit `--priority` avoids ambiguity between the absolute value and the relative meaning that `-n` can have under different conventions. Practice setting a known value on a child you own, then read the result in the kernel's process table.
+
+```bash
+sleep 60 &
+worker=$!
+ps -o pid,ppid,ni,stat,comm -p "$worker"
+renice --priority 10 --pid "$worker"
+ps -o pid,ppid,ni,stat,comm -p "$worker"
+kill -TERM "$worker"
+wait "$worker"
+```
+
+The example signals only its own child. `wait` can return a nonzero status because the child was terminated by a signal. That result confirms the shell observed a signaled exit. It is not proof of the application's cleanup behavior. In an operational incident, check the program's documented shutdown behavior and capture repurposed or reused PIDs by identity, not only number. A service may also launch several workers. A single PID field in a snapshot does not necessarily represent the unit's entire work.
+
+Niceness changes scheduler weight for normal tasks. It does not reserve a fixed amount of CPU or directly limit storage I/O. If lowering a batch worker's priority barely changes the database latency, compare system activity in the same interval. A workload can be bottlenecked on disk, network, cgroup limits or lock contention instead of CPU. A repeated interval measurement before and after the approved action is more meaningful than the highest process percentage in one register.
+
+When a process belongs to a service, inspect why the manager restarted it and what dependency still relies on it. If work is intentionally interruptible, choose the approved service operation so the manager can observe and coordinate the work. To close the ticket, retain the original PID details, observed niceness, and actual service request latency after the action. Record whether the operation was a temporary change to an existing process or part of the application launch policy.
+
+Also check whether the service starts future workers with the same configured priority. A one-time renice operation affects the identified process. A change to the launch policy needs separate review and a fresh process test.
 
 :::predict Predict before checking: non-root user `analyst` starts a script with `nice -n 10 ./report.sh`, realizes it is running slowly, and runs `renice -n 0 -p <pid>` to restore default priority. Does it succeed?
 No. Regular unprivileged users can only **increase** niceness (further lowering CPU priority, such as `10 -> 15`). Decreasing niceness back to `0` or into negative values (`-1` to `-20`) requires `root` privilege (`sudo renice`).

@@ -16,6 +16,16 @@ sources:
     title: "sudo manual page (man7.org)"
     checked: 2026-12-11
     expect: ["sudo", "user"]
+  - url: https://man.openbsd.org/ssh.1#G
+    title: "OpenSSH effective client configuration"
+    checked: 2026-12-23
+    expect:
+      - "print its configuration after evaluating"
+  - url: https://man7.org/linux/man-pages/man1/su.1.html
+    title: "util-linux su login environment"
+    checked: 2026-12-23
+    expect:
+      - "login shell"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -33,7 +43,7 @@ The `ssh` client opens an encrypted session to `sshd`, authenticates the **serve
 ### Diagnosing common SSH client failures
 
 - **`REMOTE HOST IDENTIFICATION HAS CHANGED`**: the server's host key no longer matches `~/.ssh/known_hosts`. Confirm out-of-band whether the server was legitimately rebuilt before clearing the old entry with `ssh-keygen -R server1.example.com`.
-- **Key ignored / password prompt loop**: `sshd` enforces strict permissions on key files (`~/.ssh` must be `700`, private keys `600`, and remote `~/.ssh/authorized_keys` `600` owned by the target user). Run `ssh -vvv user@host` to see the exact authentication rejection reason.
+- **Key ignored / password prompt loop**: `sshd` enforces strict permissions on key files (a conventional safe setup uses `0700` for `~/.ssh` and `0600` for private and authorized key files. Check the effective ownership and write permissions against the server policy). Run `ssh -vvv user@host` to see the exact authentication rejection reason.
 - **Generating and installing keys cleanly**:
 
 ```bash
@@ -44,7 +54,7 @@ ssh -i ~/.ssh/id_ed25519 admin@server1.example.com 'hostname; id'
 
 ## Transferring files securely with `scp` and `sftp`
 
-Both `scp` and `sftp` operate over the exact same SSH port (TCP 22) and key authentication:
+Both `scp` and `sftp` use the configured SSH listener, normally TCP 22, and the authentication methods allowed by the server:
 
 - **`scp`** copies files or whole trees (`-r`) and preserves timestamps/modes (`-p`) in one command: `scp -i ~/.ssh/id_ed25519 admin@server1.example.com:/var/tmp/diag.tar.gz ~/diag.tar.gz`.
 - **`sftp`** opens an interactive or batch (`-b`) file-transfer session supporting `ls`, `cd`, `get`, `put`, and `mkdir` on remote hosts where interactive shell access may be restricted.
@@ -71,7 +81,7 @@ Systemd **targets** group service units into operational states (replacing legac
 | `multi-user.target` | Full networking + multi-user console login, no GUI | Standard RHEL server default |
 | `graphical.target` | `multi-user.target` + display manager (Wayland/GNOME) | Desktop or workstation default |
 | `rescue.target` | Single-user root shell with basic local mounts | Repairing services, fstab, or authentication locally |
-| `emergency.target` | Minimal root shell, root filesystem read-only | Severe boot failure where even basic init fails |
+| `emergency.target` | Minimal root shell, root mount state depends on entry path | Severe boot failure where even basic init fails |
 
 Two commands look similar and behave completely differently:
 
@@ -86,7 +96,7 @@ ssh -i ~/.ssh/id_ed25519 admin@server1.example.com 'hostname && id'
 scp -i ~/.ssh/id_ed25519 admin@server1.example.com:/var/tmp/diag.tar.gz ~/diag.tar.gz
 sha256sum ~/diag.tar.gz
 
-# 2. Run the app health check as appuser (full login environment via -)
+# 2. Run the app health check as appuser, with a login shell only if needed
 sudo -u appuser /opt/app/healthcheck.sh
 # Or as root:
 su -l appuser -c '/opt/app/healthcheck.sh'
@@ -104,19 +114,29 @@ sudo systemctl isolate rescue.target
 |---|---|---|
 | `ssh -vvv` | Diagnose key/auth/host-key failures | Overly open `~/.ssh` permissions (`755` instead of `700`) |
 | `scp` / `sftp` | Encrypted file transfer | Omitting destination path or forgetting `-r` for directories |
-| `su -l` vs `su` | Switch identity | Dropping `-l` leaves caller's `$PATH` and `$HOME` |
+| `su -l` vs `su` | Switch identity | Dropping `-l` does not start a login environment |
 | `sudo` / `visudo` | Delegated root execution | Editing `/etc/sudoers` without `visudo` syntax checks |
 | `isolate` vs `set-default` | Runtime vs persistent boot target | Isolating `multi-user.target` without setting default fails after reboot |
 
-:::predict Predict before checking: an EX200 task instructs you to configure the system to boot into `multi-user.target` by default. You run `systemctl isolate multi-user.target` and confirm the GUI disappears. After the grader reboots the VM, does the task pass?
-No. `systemctl isolate` changes only the **current runtime state**. Because you did not run `systemctl set-default multi-user.target`, the system boots straight back into `graphical.target` after reboot and fails the persistence check.
+## Confirm the local SSH configuration before attempting login
+
+The OpenSSH client documents `ssh -G` to print the effective configuration for a host after matching local rules, without opening the remote session. Check the effective hostname, port, user, and identity files for the alias before troubleshooting authentication on the server. An SSH profile can send a short alias to a different username or a bastion path even when the learner expected a default connection.
+
+```console
+$ ssh -G admin@server1.example.com | grep -E '^(user|hostname|port|identityfile) '
+```
+
+The hostname above is a documentation example. Match it to the authorized host in the ticket before connecting. For transfers, confirm the verified remote host key separately from the account key used to log in. Test the service as the assigned user after switching identity and report the effective `id` and working directory. When the ticket is a boot-target repair, verify that your console belongs to the intended host before issuing a transition. A successful `get-default` establishes the configured target, while `is-active` checks a live target state within the current boot.
+
+:::predict Predict before checking: the task calls for `multi-user.target` at each boot. You run `systemctl isolate multi-user.target` and confirm the GUI disappears. What target will the VM use at the next boot?
+`systemctl isolate` changes the active target for this boot. The next boot still uses the configured default, `graphical.target` in this VM, unless a boot-time override is supplied. Run `systemctl set-default multi-user.target` to change the persistent default and verify it with `systemctl get-default`.
 :::
 
 :::warning Common SSH, privilege-switching, and target pitfalls
 - **Clicking yes on a changed host key without checking**: defeats MITM protection; verify host rebuilds out of band before running `ssh-keygen -R`.
 - **Creating files in a user's home directory while `root`**: breaks application writes and SSH keys until ownership is fixed with `chown`.
 - **Running `systemctl isolate rescue.target` over SSH**: stops networking (`sshd`), locking you out of a remote VM without console access.
-- **Forgetting `-l` (`--login`) in `su -l username`**: preserves root's `PATH` and working directory instead of loading the target user's login environment.
+- **Forgetting `-l` (`--login`) in `su -l username`**: can preserve the current working directory and skips login environment initialization.
 :::
 
 :::exam-lens EX200 objective rhc-1.2 remote access & targets checklist

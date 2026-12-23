@@ -16,6 +16,16 @@ sources:
     title: "pvcreate manual page (man7.org)"
     checked: 2026-12-11
     expect: ["Physical Volume name", "Initialize physical volume(s) for use by LVM"]
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_and_managing_logical_volumes/basic-logical-volume-management
+    title: "RHEL 10 logical volume growth and maintenance"
+    checked: 2026-12-23
+    expect:
+      - "lvextend"
+  - url: https://man7.org/linux/man-pages/man8/resize2fs.8.html
+    title: "e2fsprogs filesystem growth and shrink tooling"
+    checked: 2026-12-23
+    expect:
+      - "resize2fs"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -26,66 +36,65 @@ status: draft
 A year after go-live, `/dbdata` (XFS on `/dev/vgdata/lvdb`) has climbed to 92% full while `vgdata` holds unallocated free extents. Meanwhile, an over-provisioned ext4 archive volume (`/dev/vgdata/lvarchive`) must be shrunk to reclaim space, and a decommissioned test volume group `vgtest` needs complete teardown. LVM makes resizing straightforward only if you respect one strict rule: **grow device-first online, shrink filesystem-first offline (and never attempt to shrink XFS)**.
 :::
 
-## Comparing safe LVM growth vs reduction order
+## Verify every layer during online XFS growth
 
-The animated workflow below puts the two opposite resize sequences side by side so you never reverse the order and corrupt a filesystem:
+For the online capacity change, record the starting VG space, grow the LV, extend the mounted XFS filesystem and then verify the application's view of the same volume. The separate offline ext4 reduction procedure follows after the growth example.
 
 ```oca-walkthrough
 {
   "id": "rhcsa-l-4-2b-lvm-resize-flow",
   "mode": "flow",
-  "title": "LVM Resize Ordering: Grow Online (Device First) vs Shrink Offline (Filesystem First)",
-  "subtitle": "Why growing and shrinking run in strict opposite order on RHEL 10",
+  "title": "Grow the mounted XFS database volume",
+  "subtitle": "Identify the volume, extend each layer and validate the result",
   "trademark": "Illustrative Red Hat Enterprise Linux LVM resize workflow. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
   "nodes": [
-    { "id": "check", "label": "1. Check VFree", "sub": "vgs & df -h" },
-    { "id": "grow_lv", "label": "Grow LV First", "sub": "lvextend -L +20G (or -r)" },
-    { "id": "grow_fs", "label": "Grow FS Online", "sub": "xfs_growfs /dbdata or resize2fs" },
-    { "id": "shrink_fs", "label": "Shrink ext4 First", "sub": "umount -> e2fsck -f -> resize2fs" },
-    { "id": "shrink_lv", "label": "Reduce LV Second", "sub": "lvreduce -L 10G -> mount" }
+    { "id": "check", "label": "Verify source and capacity", "sub": "vgs, lvs and findmnt" },
+    { "id": "grow_lv", "label": "Extend the logical volume", "sub": "lvextend -L +20G /dev/vgdata/lvdb" },
+    { "id": "grow_fs", "label": "Grow the mounted XFS filesystem", "sub": "xfs_growfs /dbdata" },
+    { "id": "shrink_fs", "label": "Verify both sizes", "sub": "lvs and df -Th /dbdata" },
+    { "id": "shrink_lv", "label": "Verify application access", "sub": "Run the approved application health check" }
   ],
   "edges": [
-    { "from": "check", "to": "grow_lv", "label": "Extend path (XFS / ext4)" },
-    { "from": "grow_lv", "to": "grow_fs", "label": "Device larger" },
-    { "from": "check", "to": "shrink_fs", "label": "Shrink path (ext4 ONLY)" },
-    { "from": "shrink_fs", "to": "shrink_lv", "label": "FS safely smaller" }
+    { "from": "check", "to": "grow_lv", "label": "Capacity and device confirmed" },
+    { "from": "grow_lv", "to": "grow_fs", "label": "Logical volume is larger" },
+    { "from": "grow_fs", "to": "shrink_fs", "label": "Filesystem growth completed" },
+    { "from": "shrink_fs", "to": "shrink_lv", "label": "Mounted capacity confirmed" }
   ],
   "steps": [
     {
-      "label": "1. Verify free pool extents and filesystem type first",
-      "note": "Run vgs, lvs, and df -Th. Confirm free VG space for growth, or confirm the target is ext4 (XFS cannot shrink at all).",
-      "activeNodes": ["check"],
-      "activeEdges": []
+      "label": "Verify free extents and the mounted XFS source",
+      "note": "Run vgs vgdata, lvs /dev/vgdata/lvdb and findmnt --mountpoint /dbdata. Record the free extents, LV size and current mount source.",
+      "activeNodes": ["check"]
     },
     {
-      "label": "2. Extending: grow the logical volume first",
-      "note": "Run lvextend -L +20G /dev/vgdata/lvdb (or -l +100%FREE). Adding -r automates the filesystem resize step safely for both XFS and ext4.",
+      "label": "Extend the logical volume",
+      "note": "Allocate the approved 20 GiB with lvextend. In this explicit two-command workflow, the filesystem still reports its original size.",
       "activeNodes": ["check", "grow_lv"],
-      "activeEdges": [0]
+      "activeEdge": "check->grow_lv"
     },
     {
-      "label": "3. Extending: grow the mounted filesystem online",
-      "note": "If -r was not passed, run xfs_growfs /dbdata (takes the mountpoint) or resize2fs /dev/vgdata/lvdb (takes the device), then prove the larger size with df -h.",
+      "label": "Grow the mounted XFS filesystem",
+      "note": "Run xfs_growfs /dbdata. The mount point identifies the filesystem to grow into the newly available logical volume space.",
       "activeNodes": ["grow_lv", "grow_fs"],
-      "activeEdges": [1]
+      "activeEdge": "grow_lv->grow_fs"
     },
     {
-      "label": "4. Reducing (ext4 only): unmount, fsck, and shrink filesystem FIRST",
-      "note": "Shrinking requires unmounting /archive, running e2fsck -f, and shrinking the ext4 filesystem with resize2fs BEFORE reducing the LV (or run lvreduce -r).",
-      "activeNodes": ["check", "shrink_fs"],
-      "activeEdges": [2]
+      "label": "Verify logical volume and filesystem sizes",
+      "note": "Compare lvs and df -Th /dbdata to the baseline. Verify the mount source if the filesystem reports the earlier capacity.",
+      "activeNodes": ["grow_fs", "shrink_fs"],
+      "activeEdge": "grow_fs->shrink_fs"
     },
     {
-      "label": "5. Reducing: shrink LV to match and remount",
-      "note": "Run lvreduce -L 10G /dev/vgdata/lvarchive only after the filesystem fits inside 10G, then remount and confirm with df -h and lvs.",
+      "label": "Verify application access",
+      "note": "Run the approved application health check and preserve its result alongside the new mounted capacity.",
       "activeNodes": ["shrink_fs", "shrink_lv"],
-      "activeEdges": [3]
+      "activeEdge": "shrink_fs->shrink_lv"
     }
   ]
 }
 ```
 
-## Extending logical volumes online without downtime
+## Extending a supported filesystem while mounted
 
 Check free extents in `vgdata` first. If `VFree` is smaller than requested, attach a new disk (`pvcreate /dev/sdc1 && vgextend vgdata /dev/sdc1`) before extending the LV.
 
@@ -132,7 +141,7 @@ Alternatively, `sudo lvreduce -r -L 10G /dev/vgdata/lvarchive` (after unmounting
 
 ```bash
 sudo umount /mnt/testvol
-sudo lvremove -y /dev/vgtest/lvtest
+sudo lvremove /dev/vgtest/lvtest
 sudo vgremove vgtest
 sudo pvremove /dev/sdd1
 sudo pvs && sudo vgs && sudo lvs
@@ -145,6 +154,26 @@ sudo pvs && sudo vgs && sudo lvs
 | Shrink ext4 to 10 GiB offline | `umount` -> `e2fsck -f` -> `resize2fs 10G` -> `lvreduce -L 10G` | **Never** supported on XFS |
 | Rename LV / VG | `lvrename vg old new` / `vgrename old new` | Update path-based `/etc/fstab` references |
 | Retire VG completely | `umount` -> `lvremove` -> `vgremove` -> `pvremove` | Respect layer refusals |
+
+## Check the filesystem separately after a combined operation
+
+Red Hat's RHEL 10 LVM guide includes `lvextend --resizefs` for extending a logical volume and its filesystem. This sequence is appropriate only where the filesystem and mount state support the operation. Choose either the combined operation or the explicit two-command alternative in the example. Running both alternatives would extend the LV twice. Before the operation, record the available VG extents and the mounted filesystem's source and type.
+
+```console
+$ sudo lvs -o lv_name,lv_size,devices /dev/vgdata/lvdb
+$ findmnt --mountpoint /dbdata --output TARGET,SOURCE,FSTYPE
+$ df -hT /dbdata
+```
+
+If the LV grows but `df` still reports the old filesystem size, first check whether the filesystem step failed or whether the measured path is on a different mount. Another `lvextend` is not a valid general retry. Check the existing LV and review the filesystem tool's error before asking it to grow the mounted filesystem. Record the exact result for both layers. An XFS grow workflow expects the mounted filesystem argument, while ext4 resize normally expects the corresponding block device. The device and mountpoint are not interchangeable paths.
+
+Shrink operations need a different order and an approved backup. XFS cannot be shrunk in the supported workflow, so use a separately prepared smaller filesystem, copy data with ownership and security attributes as required, then verify the restored data and application before switching mounts. For an ext4 shrink, first demonstrate that the filesystem can fit within the requested target. Do not treat free space in `df` as proof that all filesystem structures can be reduced to the desired size. Compare the documented filesystem size with the rounded extent size that LVM will allocate. The planned logical volume must still contain the reduced filesystem fully.
+
+Volume renaming changes device paths that include the LV name. A mount keyed to an unchanged filesystem UUID can be unaffected, while service configuration referring directly to an old mapper pathname may fail at startup. Inspect the persistent references and update the change record before restarting. Avoid removing a VG simply because one LV was retired. Check every remaining object and caller first, and verify the current mount table separately from static configuration. For the archive service, keep both the original and new paths visible until a tested recovery path and new disk identity are documented.
+
+A backup is especially important when the report offered as proof is merely a size. Size verification shows capacity, not data integrity. Include an authorized application read and write test, confirm that required permissions and labels survived, and record a representative data check before reclaiming storage used for rollback.
+
+When extending a volume in an outage, also record the growth request as an increment or an absolute target. A leading plus in the command adds capacity, while an absolute size describes the intended final volume. Use `lvs` to confirm which interpretation your change used. A retry should consult the observed size before assuming the extension still needs to run.
 
 :::predict Predict before checking: you run `sudo lvextend -L +10G /dev/vgdata/lvdb` (without `-r`) on a mounted XFS volume `/dbdata`, confirm `lvs` shows 60 GiB, and run `df -h /dbdata`. Why does `df -h` still show 50 GiB?
 `lvextend` without `-r` enlarged only the underlying LVM block device. Until you grow the XFS filesystem (`sudo xfs_growfs /dbdata`), the mounted filesystem does not claim the new 10 GiB of extents.

@@ -16,6 +16,11 @@ sources:
     title: "useradd manual page (man7.org)"
     checked: 2026-12-11
     expect: ["user account", "shell"]
+  - url: https://man7.org/linux/man-pages/man1/id.1.html
+    title: "GNU coreutils id current process and account lookup"
+    checked: 2026-12-23
+    expect:
+      - "for the current process"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -94,6 +99,22 @@ Remember that adding a user to a new group via `usermod -aG` takes effect on **f
 | User kept prior groups | `id alice` | Lists both prior groups and `projectdev` |
 | Group inheritance active | `ls -ld /srv/project` | `g+s` (`rws` in group triplet) |
 | Deletion restricted to owners | `ls -ld /srv/project` | Sticky `t`/`T` in last position |
+
+## Observe identity, group inheritance and file access independently
+
+The GNU id manual distinguishes a named account lookup from the credentials of the process that runs the command. If a team member has just been added to the shared project group, compare `id alice` with `id` inside Alice's fresh login session. An older process can retain the original supplementary group list even while a named lookup sees the updated membership.
+
+```console
+$ getent group projectdev
+$ id alice
+$ stat -c '%A %a %U %G %n' /srv/project
+```
+
+The group entry's explicit member list need not include users whose primary GID is the group. Confirm the account's primary group separately. On a shared setgid directory, new files normally inherit the directory group. That choice alone does not make the file group-writable. The application's requested creation mode and umask or inherited ACL still affect the final access. Test a new file under the intended user and inspect both group ownership and mode.
+
+The sticky bit controls deletion or renaming of entries in a writable directory. It does not prevent an authorized writer from modifying file contents in place. If project collaborators are supposed to edit the same file, a shared group and appropriate creation policy may be expected. If the policy instead forbids editing, configure the file permission model as well. Test which of these behaviors is actually required instead of inferring it from a leading mode digit alone. Remove or change the shared test data only through the approved lab workflow.
+
+When retiring the project group, verify which files retain its numeric GID and who should receive ownership. Deleting a group entry changes name resolution, while existing file GID values remain until changed or the files are retired.
 
 :::predict Predict before checking: `alice` is already logged in over SSH when you run `sudo usermod -aG projectdev alice`. Immediately afterward, `alice` runs `id` in her existing SSH window and does **not** see `projectdev` yet. Did `usermod` fail?
 No. Linux loads a user's supplementary group list into the process credential table at **login time**. Running `id alice` (with username argument) queries `/etc/group` and shows `projectdev`, whereas bare `id` inspects her existing shell's cached token. Once `alice` opens a fresh login session (or runs `newgrp projectdev`), her processes pick up `projectdev`.

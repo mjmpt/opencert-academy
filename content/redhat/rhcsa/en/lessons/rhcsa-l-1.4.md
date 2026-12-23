@@ -16,6 +16,16 @@ sources:
     title: "bash manual page (man7.org)"
     checked: 2026-12-11
     expect: ["Bash", "shell"]
+  - url: https://man7.org/linux/man-pages/man1/namei.1.html
+    title: "util-linux namei reference"
+    checked: 2026-12-23
+    expect:
+      - "Use the long listing format"
+  - url: https://man7.org/linux/man-pages/man1/man.1.html
+    title: "man-db manual page reference"
+    checked: 2026-12-23
+    expect:
+      - "equivalent to apropos"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -57,11 +67,12 @@ Repair the broken script and exposed secrets file directly in the RHEL 10 consol
   "type": "terminal",
   "title": "RHEL 10 Console: Least-Privilege chmod & Local Man Lookup",
   "prompt": "Fix /opt/scripts/run.sh and /etc/myapp/secrets.conf at the RHEL 10 prompt, then search local man pages by keyword.",
-  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "trademark": "Simulated Red Hat Enterprise Linux terminal. Red Hat and Red Hat Enterprise Linux are trademarks of Red Hat, Inc. OpenCert Academy is independent.",
   "hostTitle": "admin@rhel10: ~ - bash (SSH)",
-  "envBadge": "RHEL 10 bash",
+  "envBadge": "RHEL 10 simulation",
   "promptText": "[admin@rhel10 ~]$",
   "cwd": "/home/admin",
+  "welcome": "RHEL 10 simulation. Fix /opt/scripts/run.sh and /etc/myapp/secrets.conf at the RHEL 10 prompt, then search local man pages by keyword.",
   "files": {
     "/opt/scripts/run.sh": "#!/bin/bash\necho 'Health check complete'\n",
     "/etc/myapp/secrets.conf": "DB_PASS=redacted-prod-token\n"
@@ -73,44 +84,89 @@ Repair the broken script and exposed secrets file directly in the RHEL 10 consol
     "chown": "Updated ownership successfully.",
     "id": "uid=1001(appops) gid=1001(appops) groups=1001(appops)",
     "man -k": "chmod (1) - change file mode bits\nchown (1) - change file owner and group\nchgrp (1) - change group ownership",
-    "apropos": "chmod (1) - change file mode bits\nchown (1) - change file owner and group\nchgrp (1) - change group ownership"
+    "apropos": "chmod (1) - change file mode bits\nchown (1) - change file owner and group\nchgrp (1) - change group ownership",
+    "chmod g+x /opt/scripts/run.sh": "Updated mode bits successfully.",
+    "chmod 750 /opt/scripts/run.sh": "Updated mode bits successfully.",
+    "chmod 0750 /opt/scripts/run.sh": "Updated mode bits successfully.",
+    "chmod o-rwx /etc/myapp/secrets.conf": "Updated mode bits successfully.",
+    "chmod o-rw /etc/myapp/secrets.conf": "Updated mode bits successfully.",
+    "chmod o-r /etc/myapp/secrets.conf": "Updated mode bits successfully.",
+    "chmod o= /etc/myapp/secrets.conf": "Updated mode bits successfully.",
+    "chmod 640 /etc/myapp/secrets.conf": "Updated mode bits successfully.",
+    "chmod 0640 /etc/myapp/secrets.conf": "Updated mode bits successfully.",
+    "sudo ls -l": "-rwxr-----. 1 root appops 44 Dec 22 04:00 /opt/scripts/run.sh\n-rw-r--r--. 1 root appops 29 Dec 22 04:00 /etc/myapp/secrets.conf",
+    "sudo ls -ld": "drwxr-x---. 2 root appops 20 Dec 22 04:00 /opt/scripts",
+    "sudo chmod": "Updated mode bits successfully.",
+    "sudo chown": "Updated ownership successfully.",
+    "sudo id": "uid=1001(appops) gid=1001(appops) groups=1001(appops)",
+    "sudo man -k": "chmod (1) - change file mode bits\nchown (1) - change file owner and group\nchgrp (1) - change group ownership",
+    "sudo apropos": "chmod (1) - change file mode bits\nchown (1) - change file owner and group\nchgrp (1) - change group ownership",
+    "sudo chmod g+x /opt/scripts/run.sh": "Updated mode bits successfully.",
+    "sudo chmod 750 /opt/scripts/run.sh": "Updated mode bits successfully.",
+    "sudo chmod 0750 /opt/scripts/run.sh": "Updated mode bits successfully.",
+    "sudo chmod o-rwx /etc/myapp/secrets.conf": "Updated mode bits successfully.",
+    "sudo chmod o-rw /etc/myapp/secrets.conf": "Updated mode bits successfully.",
+    "sudo chmod o-r /etc/myapp/secrets.conf": "Updated mode bits successfully.",
+    "sudo chmod o= /etc/myapp/secrets.conf": "Updated mode bits successfully.",
+    "sudo chmod 640 /etc/myapp/secrets.conf": "Updated mode bits successfully.",
+    "sudo chmod 0640 /etc/myapp/secrets.conf": "Updated mode bits successfully."
   },
   "tasks": [
     {
       "id": "t1",
       "prompt": "Grant group execute permission on /opt/scripts/run.sh without opening access to others (symbolic g+x or octal 750).",
-      "hint": "Try: chmod g+x /opt/scripts/run.sh (or chmod 750 /opt/scripts/run.sh)",
+      "hint": "Try: sudo chmod g+x /opt/scripts/run.sh",
       "accept": [
-        "^(sudo\\s+)?chmod\\s+(g\\+x|0?750)\\s+/opt/scripts/run\\.sh$"
+        "^(?:sudo\\s+)?chmod\\s+g\\+x\\s+/opt/scripts/run\\.sh$",
+        "^(?:sudo\\s+)?chmod\\s+750\\s+/opt/scripts/run\\.sh$",
+        "^(?:sudo\\s+)?chmod\\s+0750\\s+/opt/scripts/run\\.sh$"
       ],
       "success": "Mode is now -rwxr-x--- (750): appops members can execute run.sh while others have no access.",
       "diagnostics": [
-        { "match": "chmod\\s+0?777", "why": "Never use chmod 777! It grants world-write access and fails security/exam grading. Use chmod g+x or chmod 750." },
-        { "match": "chmod\\s+\\+x", "why": "Plain +x adds execute for others (o+x) too! Restrict it to group with chmod g+x or chmod 750." }
+        {
+          "match": "chmod\\s+0?777",
+          "why": "Never use chmod 777! It grants world-write access and fails security/exam grading. Use chmod g+x or chmod 750."
+        },
+        {
+          "match": "chmod\\s+\\+x",
+          "why": "Plain +x adds execute for others (o+x) too! Restrict it to group with chmod g+x or chmod 750."
+        }
       ]
     },
     {
       "id": "t2",
       "prompt": "Remove all permissions for others on /etc/myapp/secrets.conf (mode 640 / o-rwx or o-r).",
-      "hint": "Try: chmod o-rwx /etc/myapp/secrets.conf (or chmod 640 /etc/myapp/secrets.conf)",
+      "hint": "Try: sudo chmod o-rwx /etc/myapp/secrets.conf",
       "accept": [
-        "^(sudo\\s+)?chmod\\s+(o-rwx|o-rw|o-r|o=0?|0?640)\\s+/etc/myapp/secrets\\.conf$"
+        "^(?:sudo\\s+)?chmod\\s+o\\-rwx\\s+/etc/myapp/secrets\\.conf$",
+        "^(?:sudo\\s+)?chmod\\s+o\\-rw\\s+/etc/myapp/secrets\\.conf$",
+        "^(?:sudo\\s+)?chmod\\s+o\\-r\\s+/etc/myapp/secrets\\.conf$",
+        "^(?:sudo\\s+)?chmod\\s+o=\\s+/etc/myapp/secrets\\.conf$",
+        "^(?:sudo\\s+)?chmod\\s+640\\s+/etc/myapp/secrets\\.conf$",
+        "^(?:sudo\\s+)?chmod\\s+0640\\s+/etc/myapp/secrets\\.conf$"
       ],
       "success": "Mode is now -rw-r----- (640): secrets.conf is protected from non-appops users.",
       "diagnostics": [
-        { "match": "chmod\\s+0?600", "why": "600 also removes group read, breaking the appops service account! Keep group read with chmod 640 or chmod o-rwx." }
+        {
+          "match": "chmod\\s+0?600",
+          "why": "600 also removes group read, breaking the appops service account! Keep group read with chmod 640 or chmod o-rwx."
+        }
       ]
     },
     {
       "id": "t3",
       "prompt": "Search local man page descriptions for the keyword 'owner' using man -k or apropos.",
-      "hint": "Try: man -k owner (or apropos owner)",
+      "hint": "Try: man -k owner",
       "accept": [
-        "^(man\\s+-k|apropos)\\s+owner$"
+        "^man\\s+\\-k\\s+owner$",
+        "^apropos\\s+owner$"
       ],
       "success": "Located chown(1) and chgrp(1) instantly from the local man database.",
       "diagnostics": [
-        { "match": "^man\\s+owner$", "why": "There is no man page literally named 'owner'; search descriptions by keyword with man -k owner or apropos owner." }
+        {
+          "match": "^man\\s+owner$",
+          "why": "There is no man page literally named 'owner'; search descriptions by keyword with man -k owner or apropos owner."
+        }
       ]
     }
   ]
@@ -138,6 +194,21 @@ ls -ld /opt/scripts /opt/scripts/run.sh /etc/myapp/secrets.conf
 sudo -u appops test -x /opt/scripts/run.sh && echo "appops execute OK"
 sudo -u nobody test -r /etc/myapp/secrets.conf || echo "nobody blocked OK"
 ```
+
+## Distinguish directory search from file execution
+
+The util-linux `namei` command follows a pathname component by component. Use its long format to identify the first ancestor that lacks search permission for the user's active credentials. The file's final mode does not compensate for an inaccessible ancestor. The reported ownership and permissions can be checked without modifying the tree, and symlinks are expanded so the path traversed by the kernel is visible.
+
+```console
+$ namei -l /opt/scripts/run.sh
+$ stat -c '%a %U %G %n' /opt/scripts/run.sh
+```
+
+In this example, a read-only review also needs `id` under Alice's new session before interpreting group membership. If the mode and active groups are correct, check whether a mount option or the system's mandatory access policy prevents execution. A shell script can additionally fail because its interpreter is missing or cannot read the script. Record the first command and message for the incident before applying a broader mode change. The console uses illustrative script and secret-file paths.
+
+For documentation, `man -k` searches the short descriptions stored in the manual index. A quiet result can mean a missing package or a missing index. Try looking up the known command and section directly, such as `man 1 chmod`. If a topic names both a command and a configuration file, section numbers disambiguate them. Inspect a related command's `SEE ALSO` section for further local documents rather than assuming an online page will be available in the practical exam.
+
+Verify file access from the service or user that encountered the problem. A root command's ability to stat or read a file can bypass ordinary permission checks, so it is limited evidence. Test the intended positive operation and one negative operation after the change. For sensitive configuration, verify that a person outside the authorized access group cannot read the file. Confirm that the correction does not require open directory write permissions where only search is needed. This evidence is stronger than a permissive recursive chmod followed by a single successful command.
 
 :::predict Predict before checking: `/opt/scripts/run.sh` has mode `0750` (`root:appops`), and `alice` belongs to `appops`, yet running `/opt/scripts/run.sh` as `alice` still returns `Permission denied`. What should you check next?
 Check the **parent directory permissions** (`ls -ld /opt /opt/scripts`): if `/opt/scripts` has mode `0700` (`root:root`) or lacks the `x` (traverse) bit for `appops`, `alice` cannot traverse into `/opt/scripts` to reach `run.sh`.

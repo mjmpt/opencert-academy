@@ -16,6 +16,11 @@ sources:
     title: "ip manual page (man7.org)"
     checked: 2026-12-11
     expect: ["address", "show"]
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/pdf/configuring_and_managing_networking/systemd-network-targets-and-services
+    title: "RHEL 10 systemd network targets and services"
+    checked: 2026-12-23
+    expect:
+      - "NetworkManager-wait-online"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -83,7 +88,7 @@ sudo nmcli connection modify "Wired connection 1" connection.autoconnect no
 # sudo nmcli connection delete "Wired connection 1"
 
 # 5. Confirm keyfile on disk, enable dependent network services, and prove via reboot
-sudo cat /etc/NetworkManager/system-connections/prod.nmconnection
+nmcli -f connection.id,connection.uuid,connection.autoconnect,ipv4.method,ipv6.method connection show prod
 sudo systemctl enable --now httpd
 sudo systemctl reboot
 ```
@@ -107,6 +112,22 @@ When debugging slow boots caused by an unattached secondary NIC, inspect `system
 | Wrong IP assigned after reboot | Higher-priority stale profile hijacked NIC | Delete stale profile or raise `autoconnect-priority` |
 | `httpd` / custom app fails binding static IP at boot, works manually later | Missing `After=network-online.target` + `Wants=network-online.target` | Add via `systemctl edit <unit>` |
 | All interfaces unconfigured at boot | `NetworkManager.service` disabled | `systemctl enable --now NetworkManager` |
+
+## Verify which network condition the unit actually depends on
+
+The Red Hat Enterprise Linux 10 guide explains that `network-online.target` is delayed by NetworkManager's wait-online service until NetworkManager considers startup complete. This is a startup condition. It is not a continuous probe of a remote application dependency. On a default dual-stack configuration, NetworkManager can consider the connection activated when only one address family is ready. A service requiring IPv6 must be verified via a specific IPv6 check instead of assuming that reaching a generic target proves both families work.
+
+```console
+$ systemctl status NetworkManager-wait-online.service --no-pager
+$ nmcli -f NAME,UUID,DEVICE,AUTOCONNECT connection show
+$ journalctl -b -u NetworkManager.service -u httpd.service --no-pager
+```
+
+Compare timestamps so you can see which endpoint or daemon appeared first. A profile selected successfully after a manual command does not prove that the correct one will be selected at boot. Check the activation policy, device binding, priority and any incompatible profiles before disabling another connection. An unexpectedly active profile may belong to a separate network or backup path that is still required by the change plan.
+
+A unit that truly needs a network dependency normally expresses both ordering and demand. Verify the documented behavior of the application, since a service able to retry can remain healthy when DNS or its remote backend is briefly unavailable. After the approved change, check the selected profile, the required addresses and routing, and the service operation from its usual client after a full boot. This distinguishes a green local status in the current shell from an actual startup recovery.
+
+Do not use the wall-clock order of two log events alone to infer their systemd relationship. Inspect the configured dependency as well, because two services can start independently in parallel and happen to appear in the expected order once.
 
 :::predict Predict before checking: you create a new static profile `prod` on `ens192`, activate it with `nmcli connection up prod`, and confirm `ip addr` shows the right static IP. You forget to disable `autoconnect` on the original `ens192` DHCP profile, which has `autoconnect-priority 20`, while `prod` has default priority `0`. What happens after reboot?
 At boot, NetworkManager evaluates all autoconnect-enabled profiles matching `ens192` and activates the highest priority (`20`), bringing the server up on the old DHCP profile instead of `prod`. Always inspect all profiles via `nmcli -f NAME,AUTOCONNECT,AUTOCONNECT-PRIORITY con show` and delete or disable stale profiles.

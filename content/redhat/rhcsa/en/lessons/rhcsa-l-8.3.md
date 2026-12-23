@@ -16,6 +16,11 @@ sources:
     title: "sudo manual page (man7.org)"
     checked: 2026-12-11
     expect: ["sudo", "user"]
+  - url: https://man.openbsd.org/sshd.8#T
+    title: "OpenSSH extended configuration verification"
+    checked: 2026-12-23
+    expect:
+      - "Extended test mode"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -32,7 +37,7 @@ Key-based authentication splits trust cleanly: the **private key** (`~/.ssh/id_e
 
 Because `sshd` enforces `StrictModes yes` by default, **loose permissions or wrong ownership silently disable public-key login** (visible immediately in `ssh -vvv` or `/var/log/secure` / `journalctl -u sshd`):
 
-| Path | Location | Required owner | Maximum permitted mode |
+| Path | Location | Required owner | Recommended restrictive mode |
 |---|---|---|---|
 | `~` (user home dir) | Server | `<user>` | `0755` or `0700` (**never** group/world writable `g+w`/`o+w`) |
 | `~/.ssh` | Client & server | `<user>` | **`0700`** (`drwx------`) |
@@ -40,7 +45,7 @@ Because `sshd` enforces `StrictModes yes` by default, **loose permissions or wro
 | `~/.ssh/id_ed25519` (private key) | Client only | `<user>` | **`0600`** (`-rw-------`) |
 | `~/.ssh/id_ed25519.pub` (public key) | Client | `<user>` | `0644` (`-rw-r--r--`) |
 
-If you copy a public key onto a server manually as `root`, always fix ownership (`chown -R admin:admin /home/admin/.ssh`), modes (`chmod 700` / `chmod 600`), and SELinux context (`restorecon -Rv /home/admin/.ssh` -> `ssh_home_t`). Using `ssh-copy-id` handles directory creation, permissions, and SELinux contexts automatically. When diagnosing a refused public key during an incident, inspect the client side with `ssh -vvv admin@server1` and the server side with `sudo journalctl -u sshd -n 20` simultaneously so you immediately distinguish wrong local key paths from server-side `StrictModes` or SELinux rejections.
+If you copy a public key onto a server manually as `root`, always fix ownership (`chown -R admin:admin /home/admin/.ssh`), modes (`chmod 700` / `chmod 600`), and SELinux context (`restorecon -Rv /home/admin/.ssh` -> `ssh_home_t`). `ssh-copy-id` normally installs the public key in the remote account. Verify directory modes, ownership and SELinux context independently. When diagnosing a refused public key during an incident, inspect the client side with `ssh -vvv admin@server1` and the server side with `sudo journalctl -u sshd -n 20` simultaneously so you immediately distinguish wrong local key paths from server-side `StrictModes` or SELinux rejections.
 
 ## Hardening `sshd` cleanly with drop-in files on RHEL 10
 
@@ -58,7 +63,7 @@ Always check the **effective merged configuration** that `sshd` will actually en
 
 ### Using `ssh-agent` for passphrase-protected keys
 
-Protect workstation private keys with a strong passphrase so a stolen laptop never exposes servers, then load the decrypted key into memory once per session with `ssh-agent`:
+Protect workstation private keys with a strong passphrase to reduce the chance that loss of a device exposes its SSH credentials, then load the decrypted key into memory once per session with `ssh-agent`:
 
 ```bash
 eval "$(ssh-agent -s)"
@@ -66,9 +71,9 @@ ssh-add ~/.ssh/id_ed25519
 ssh-add -l
 ```
 
-For unattended automation scripts that require a passphrase-less key, restrict blast radius inside the server's `~/.ssh/authorized_keys` entry using prefix options such as `from="10.20.0.10",command="/usr/local/bin/backup-pull.sh",no-port-forwarding,no-pty ssh-ed25519 AAAA...`. Document which automation keys are permitted in `/etc/ssh/sshd_config.d/` and rotate them on a fixed schedule just like service passwords.
+For unattended automation scripts that require a passphrase-less key, restrict blast radius inside the server's `~/.ssh/authorized_keys` entry using prefix options such as `from="10.20.0.10",command="/usr/local/bin/backup-pull.sh",no-port-forwarding,no-pty ssh-ed25519 AAAA...`. Document the approval and ownership of automation key entries in the authorized key inventory and rotate them on a fixed schedule just like service passwords.
 
-## Safe five-step key-only rollout (zero self-lockout)
+## Verify key authentication before changing login methods
 
 **Keep an existing root/sudo SSH session open** throughout the entire change until step 5 succeeds in a brand-new terminal:
 
@@ -79,8 +84,8 @@ ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -C "admin@workstation"
 # 2. Install the public key onto server1 cleanly
 ssh-copy-id -i ~/.ssh/id_ed25519.pub admin@server1.example.com
 
-# 3. Prove key-only login works BEFORE disabling passwords (BatchMode disables prompts)
-ssh -o BatchMode=yes -i ~/.ssh/id_ed25519 admin@server1.example.com 'hostname && whoami'
+# 3. Prove key-only login works BEFORE disabling passwords (BatchMode suppresses interactive prompts)
+ssh -o BatchMode=yes -o IdentitiesOnly=yes -o PreferredAuthentications=publickey -i ~/.ssh/id_ed25519 admin@server1.example.com 'hostname && whoami'
 
 # 4. On server1: write drop-in, validate syntax + effective config, then reload (preserves active sessions)
 sudo tee /etc/ssh/sshd_config.d/10-hardening.conf >/dev/null <<'EOF'
@@ -94,8 +99,8 @@ sudo sshd -T | grep -iE '^(pubkeyauthentication|passwordauthentication|permitroo
 sudo systemctl reload sshd
 
 # 5. From a NEW client terminal: confirm key login succeeds AND password-only login is refused
-ssh -o BatchMode=yes -i ~/.ssh/id_ed25519 admin@server1.example.com 'echo key-ok'
-ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password admin@server1.example.com
+ssh -o BatchMode=yes -o IdentitiesOnly=yes -o PreferredAuthentications=publickey -i ~/.ssh/id_ed25519 admin@server1.example.com 'echo key-ok'
+ssh -o NumberOfPasswordPrompts=0 -o PreferredAuthentications=password admin@server1.example.com
 ```
 
 | Verification command | What it proves |
@@ -104,6 +109,21 @@ ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password admin@server
 | `sudo sshd -T \| grep -i passwordauth` | Effective winning value after first-match drop-in resolution |
 | `ssh -o BatchMode=yes user@host whoami` | Non-interactive key authentication works without password fallback |
 | `ls -ldZ ~/.ssh ~/.ssh/authorized_keys` | Modes (`700`/`600`), owner, and `ssh_home_t` SELinux label are intact |
+
+## Verify policy for a representative user and client address
+
+OpenSSH's extended test mode can apply connection parameters with `-C` when evaluating `Match` rules. An unqualified `sshd -T` can show the general configuration and miss an exception for the account or source network in the change. Use the actual authorized login user and client address, and compare the reported values against the approved access policy before reloading the service. In the example the names and addresses are reserved for documentation.
+
+```console
+$ sudo sshd -T -C user=admin,addr=192.0.2.24,host=client.example.test
+$ ssh -o BatchMode=yes -o IdentitiesOnly=yes -o PreferredAuthentications=publickey -i ~/.ssh/id_ed25519 admin@server1.example.com 'id'
+```
+
+The client explicitly requests public key authentication. `BatchMode` suppresses interactive credential prompts so the check can fail quickly if manual interaction is needed. It does not by itself select the public key method, and an agent with a matching key can affect which configured identities are offered. Check the client output and unauthorized alternatives in a controlled environment and preserve a separate administrative session throughout the change.
+
+If password login is prohibited, confirm the applicable server configuration disables both the password method and any keyboard-interactive method that would otherwise use passwords under the site's PAM rules. Also confirm that intended automation alternatives or managed authentication policies still behave as documented. A generic authentication failure at the client is not a precise explanation of the server decision. Use the scoped effective configuration and authorized server logs for that evidence.
+
+Do not copy a client's private key onto the server to resolve a login failure. Its public entry and the effective server trust policy establish authorization. Review exact ownership, write permissions, label and account identity along the authorized-keys path. If the host's public key unexpectedly changes, verify the host identity using the change record and an approved independent channel before updating the saved trust entry.
 
 :::predict Predict before checking: you add `PasswordAuthentication no` at the **bottom** of `/etc/ssh/sshd_config`, reload `sshd`, and still get prompted for a password when connecting from a host without keys. Checking `/etc/ssh/sshd_config.d/` reveals `50-cloud-init.conf` containing `PasswordAuthentication yes`. Why did your edit fail?
 OpenSSH applies **first-match-wins** order, and `/etc/ssh/sshd_config` loads `Include /etc/ssh/sshd_config.d/*.conf` at the top of the file. `50-cloud-init.conf` matched `PasswordAuthentication yes` first and ignored your later line. Place overrides in an early drop-in like `/etc/ssh/sshd_config.d/10-hardening.conf` and verify with **`sudo sshd -T`**.
