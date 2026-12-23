@@ -22,93 +22,60 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Mortgage Origination 40-Day Bottleneck
+A mortgage lender tracks every internal department by local output: intake clerks count applications logged, underwriters count files reviewed, and call agents count calls answered. Every team hits its green monthly target, yet homebuyers still wait **40 elapsed days** for a mortgage offer, incomplete files bounce repeatedly between teams, and applicants abandon their applications after weeks of silence. Measuring a value chain properly requires **end-to-end flow, quality, outcome, cost, and experience metrics read in balanced pairs**.
+:::
 
-A mortgage lender measures every team by local output: applications processed, calls answered, documents chased. Total time from application to offer still stretches to forty days, rework circulates between teams, and applicants abandon journeys they describe as silent. The quality lead proposes chain metrics that follow one application end to end: flow time, first time correctness, handoff delay, outcome success, and cost per successful offer, reviewed together each month.
+## Why end-to-end flow metrics expose what local KPIs hide
 
-## What you need to know
+Summing local processing times almost always hides the true bottleneck in knowledge work: **waiting time between handoffs** usually dwarfs active working time inside each team.
 
-### Flow metrics reveal system behaviour
+| Metric family | Specific metric | What it measures | Mortgage-lender signal |
+|---|---|---|---|
+| **Flow** | **End-to-end flow time** & **Handoff delay** | Total elapsed days from application entry to offer, separating queue wait from active work | 40 elapsed days, of which 31 days are waiting between teams |
+| **Quality** | **First-time correctness** | Percentage of files passing every handoff cleanly without bounce-back or rework | High bounce rate from missing income docs caught only at underwriting |
+| **Outcome & Cost** | **Completion rate** & **Cost per successful offer** | True total cost (including call-center chasing and rework) divided by completed offers | Cheap per-step processing hides massive wasted effort on failed/abandoned files |
+| **Experience** | **Abandonment rate** & **Silence complaints** | Behavioral evidence of how applicants actually experience the wait | Applicants withdraw silently during 14-day underwriting blackouts |
 
-Flow time measures elapsed time from demand entry to outcome delivery. First time correctness counts items that pass each handoff without return. Handoff delay isolates waiting between activities from working time inside them. Together these metrics locate queues and rework that local output counts conceal. In the mortgage case, fast teams can still belong to a slow chain when documents wait days between them.
+## Connecting team measures upward via metric trees
 
-Prefer end to end flow time over summed local processing times. Waiting usually dominates elapsed time in office value chains.
+An activity metric floating in isolation (such as "calls answered per hour") invites gaming: agents rush callers off the phone without solving their problem, boosting call throughput while increasing repeat calls and applicant abandonment.
 
-### Outcome metrics guard against busy failure
+Build a **metric tree** that traces every team measure directly upward to a consumer outcome:
+- Team input quality (intake checklist accuracy) -> reduces underwriting rework -> cuts end-to-end flow time -> raises **on-time mortgage offers** and lowers **cost per successful offer**.
+- If a proposed team metric cannot trace logically up to a consumer outcome, it measures motion rather than value.
 
-Completion rate, outcome quality, and consumer experience show whether activity produced value. Cost per successful outcome prevents celebrating cheap processing of items that later fail. Abandonment rate reports consumer judgement in behavioural form. A metric set that lacks outcome measures rewards departments for moving work sideways while applicants wait in silence.
+## Always review metrics in balanced pairs with named owners
 
-Pair every throughput metric with an outcome metric. Speed without success is movement, not progress.
+Single "hero metrics" inevitably distort behaviour. Mature governance reviews **balancing pairs** together on a fixed cadence, with one named owner per metric:
 
-### Metric trees connect team measures to outcomes
+- **Speed** paired with **Quality** (flow time beside first-time correctness).
+- **Cost** paired with **Outcome** (processing spend beside cost per successful offer).
+- **Throughput** paired with **Experience** (files handled beside abandonment and repeat status calls).
 
-Individual activity metrics mislead when they float free of outcomes. A metric tree links team measures such as deployment frequency or first response time up to service outcomes such as task completion, experience scores, and cost per outcome. Each level explains the next, so local wins that harm outcomes become visible early. Owners at each level review their branch and the outcome branch together.
-
-Trace any metric upward. If it cannot reach a consumer outcome, it measures motion rather than progress.
-
-### Review metrics in pairs, never alone
-
-Paired review prevents the classic distortions. Speed metrics are read beside quality metrics, cost beside outcomes, and activity beside experience, so a gain bought by harming its pair cannot hide. Review forums that present single hero numbers train teams to optimise the number. Forums that present balanced pairs, with targets and trends, train teams to optimise the service. The pairing habit is cheap and changes behaviour within weeks.
-
-Never accept a metric presented without its balancing partner. Ask what the hero number may be damaging out of sight.
-
-### Metric sets need balance and owners
-
-A useful chain metric set balances flow, quality, outcome, cost, and experience, with one owner per metric and a review rhythm that acts on evidence. Too many metrics dilute attention, while a single headline metric invites gaming. Review meetings should read metrics together, trace variation to handoffs, and assign improvement to chain links rather than team effort alone.
-
-In exam options, choose the balanced metric set with named owners over the single impressive number. Gaming resistance is a design feature, not an afterthought.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the mortgage chain metric set and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Build the mortgage chain metric set and run the first monthly review from one application trace.
-
-1. Trace fifty recent applications end to end and record flow time by activity and handoff.
-2. Count returns and rework at each handoff with the defect cause in plain words.
-3. Compute cost per successful offer, including chase work absorbed by call teams.
-4. Add applicant experience evidence: abandonment points, silence complaints, and survey comments.
-5. Assign each metric an owner and agree the threshold that triggers chain level action.
-6. Review monthly and fund the largest handoff delay fix before local capacity increases.
+When reviewing the monthly mortgage trace, fund fixing the **largest handoff wait or rework loop** first rather than hiring extra staff inside an already-fast local team.
 
 ```text
-flow time: application to offer elapsed days
-handoff delay: waiting between activities
-first time correctness: pass without return
-outcome cost: total cost per successful offer
-experience: abandonment and silence complaints
+Balanced mortgage value-chain scorecard (reviewed monthly):
+- Flow:       End-to-end days (Target <= 15d) | Handoff wait share (Target < 35%)
+- Quality:    First-time-right intake -> underwriting pass rate (Target >= 90%)
+- Outcome:    Cost per completed offer (includes rework + call chasing)
+- Experience: Applicant abandonment rate + zero-update gaps > 3 business days
 ```
 
-The metric set changes the conversation from team effort to chain behaviour. Applicants experience one flow, so the lender now manages one flow. The largest delay fix earns funding ahead of local hiring because evidence shows waiting, not working, dominates the forty days. Cost per successful offer stops cheap rework from posing as efficiency.
+:::predict Predict before checking: underwriting hires four extra underwriters and cuts active underwriting review time from 2 days to 1 day, yet total mortgage turnaround only drops from 40 days to 39 days. What metric would have prevented funding the wrong bottleneck?
+**End-to-end flow time broken down by handoff delay and rework rate.** Because 30+ days were spent waiting in handoff queues and bouncing incomplete intake packets back and forth, adding capacity inside a 2-day local step barely moved the consumer's 40-day wait.
+:::
 
-| Metric family | Question answered | Mortgage signal |
-|---|---|---|
-| Flow | How long end to end? | Forty days with waiting dominant |
-| Quality | How much returns? | Rework between teams |
-| Outcome and cost | What succeeds at what cost? | Cost per successful offer |
-| Experience | How does it feel? | Abandonment and silence complaints |
+:::warning Metric design traps across value chains
+- **Summing local task times as total speed**: queue wait between departments vanishes unless you measure true elapsed flow time.
+- **Managing by one headline KPI**: any single unguarded number gets gamed at the expense of quality, cost, or user trust.
+- **Funding local hiring before mapping handoffs**: adding headcount to a non-bottleneck step raises cost without speeding consumer outcomes.
+- **Reviewing metrics without named owners or action triggers**: unowned charts become monthly commentary instead of improvement fuel.
+:::
 
-## Common pitfalls
-
-- **Summing local processing times.** Queues between activities vanish from that arithmetic.
-- **Celebrating throughput alone.** Moving items sideways can still starve the outcome.
-- **Using one headline metric.** Single measures invite gaming and hide quality loss.
-- **Reviewing metrics without owners.** Unowned variation becomes monthly commentary.
-- **Ignoring abandonment.** Applicants vote on experience before managers read surveys.
-
-## Exam focus
-
-- Measure flow time, handoff delay, and first time correctness together.
-- Pair throughput with outcome and cost per successful outcome.
-- Balance flow, quality, cost, and experience with named metric owners.
-- Fund the largest chain delay before adding local capacity.
-
-## Summary
-
-- the mortgage chain metric set Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Flow metrics reveal system behaviour**: Flow time measures elapsed time from demand entry to outcome delivery.
-- **Outcome metrics guard against busy failure**: Completion rate, outcome quality, and consumer experience show whether activity produced value.
-- **Metric trees connect team measures to outcomes**: Individual activity metrics mislead when they float free of outcomes.
-- **Review metrics in pairs, never alone**: Paired review prevents the classic distortions.
-- **Metric sets need balance and owners**: A useful chain metric set balances flow, quality, outcome, cost, and experience, with one owner per metric and a review rhythm that acts on evidence.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-4.4 metrics checkpoints
+- Measure **end-to-end flow time**, **handoff delay**, and **first-time correctness** to expose hidden queues and rework.
+- Always pair **throughput/speed** with **quality, outcome, cost per successful outcome, and experience** to prevent metric gaming.
+- Trace local team KPIs upward through a **metric tree** to consumer outcomes and assign **named owners** to every metric.
+:::

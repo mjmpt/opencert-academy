@@ -22,86 +22,108 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Telecom Retail Recurring-Failure Cycle
+A telecom retailer runs one big "service excellence burst" every autumn. Teams scramble to patch the loudest executive complaint, declare victory at launch, and disband. Six months later, the exact same checkout and provisioning failures return because nobody measured a starting baseline, nobody checked whether live metrics actually moved, and nobody owned sustaining the gain. Replacing annual bursts with permanent **Continual Improvement** requires applying the **ITIL Continual Improvement Model** as a closed, repeating loop across the entire Value System.
+:::
 
-A telecom retailer improves services through annual project bursts. Teams fix the loudest complaint, celebrate a launch, then watch the same failure return after six months because measures, owners, and follow up reviews were never set. The service director wants continual improvement as a permanent system component, with a model that starts from vision and current reality, defines the target state, plans actions, executes them, and checks results on a loop that never declares the work finished.
+## Walking the seven steps of the Continual Improvement Model
 
-## What you need to know
+The **ITIL Continual Improvement Model** provides a structured, repeatable sequence that scales from a single help-desk queue fix up to an enterprise transformation:
 
-### Improvement is a permanent component
-
-Continual improvement in the value system keeps every other component learning. Evidence from operations, consumers, suppliers, and audits enters improvement, and agreed actions return to governance, chain activities, and practices. Permanent does not mean frantic. It means improvement has owners, measures, cadence, and a backlog that survives project endings. Annual bursts fail because learning decays between them while services keep changing.
-
-In a scenario, look for the improvement loop owner and review rhythm. Missing rhythm usually explains recurring failure better than missing effort.
-
-### The model starts with intent and reality
-
-The continual improvement model begins by clarifying why improvement matters: the vision, mission, goals, and strategy it serves. It establishes a current state baseline with trustworthy measures, then defines a target state worth reaching. Skipping the baseline makes progress claims unverifiable, while skipping intent makes locally efficient changes that harm the whole. Sequencing intent, baseline, and target prevents improvement theatre.
-
-Judge improvement plans by whether baseline and target are both recorded. Opinions without baselines cannot prove movement.
-
-### Checks can revise the target, not only the plan
-
-The improvement model check stage compares live results with baseline and target. Sometimes the honest conclusion is that the target itself was wrong: set from benchmarks, stale data, or conditions that have moved. Revising the target with recorded reasons is disciplined adaptation, not failure. What the model forbids is declaring success without the comparison, or quietly moving goalposts without evidence. Targets are hypotheses that evidence may revise.
-
-Distinguish planned adaptation, documented and evidenced, from goalpost moving. The model requires the comparison either way.
-
-### Actions, execution, and checks close the loop
-
-After the target state, improvement planning selects prioritised actions with owners and resources. Execution delivers those actions inside normal governance, and checking compares new measures against the baseline under real conditions. Results feed the next cycle, where current state has moved and the target may be revised. The loop repeats at service, practice, and organisational levels, linking small wins to strategic intent.
-
-Choose loop closure evidence over launch announcements. A checked measure moving toward target is improvement. A finished project alone is not.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the telecom improvement loop and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Set up the continual improvement loop for one service using the model sequence.
-
-1. State the vision and goals this improvement serves in one paragraph linked to strategy.
-2. Baseline current outcome, cost, risk, and experience measures with dates and sources.
-3. Define the target state as measurable outcome levels and a review horizon.
-4. Plan prioritised actions with owners, resources, and dependencies on practices and partners.
-5. Execute through normal governance and measure again under live conditions after bedding in.
-6. Review baseline against new results, revise targets, and roll surviving actions into the next cycle.
-
-```text
-intent: vision and goals recorded
-baseline: outcome, cost, risk, experience measured
-target state: measurable levels and horizon
-actions: prioritised, owned, resourced
-execution and check: live measures compared to baseline
+```oca-walkthrough
+{
+  "id": "itil-l-4-6-ci-model",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Continual Improvement Model",
+  "title": "The seven-step Continual Improvement loop from vision to sustained momentum",
+  "caption": "Improvement starts with strategic vision and an honest baseline, verifies real movement against targets, and locks gains into daily habits before starting the next cycle.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "vis", "role": "Step 1", "label": "What is the vision?" },
+    { "id": "now", "role": "Step 2", "label": "Where are we now?" },
+    { "id": "tgt", "role": "Step 3", "label": "Where do we want to be?" },
+    { "id": "plan", "role": "Steps 4-5", "label": "Plan & Take action" },
+    { "id": "chk", "role": "Steps 6-7", "label": "Verify & Keep momentum" }
+  ],
+  "edges": [
+    { "from": "vis", "to": "now", "label": "align goals" },
+    { "from": "now", "to": "tgt", "label": "baseline gap" },
+    { "from": "tgt", "to": "plan", "label": "owned actions" },
+    { "from": "plan", "to": "chk", "label": "live check -> repeat" }
+  ],
+  "steps": [
+    {
+      "label": "1. Clarify strategic intent (What is the vision?)",
+      "note": "Link the improvement directly to business vision, mission, goals, and stakeholder value so local tweaks do not undermine broader strategy.",
+      "activeNodes": ["vis"],
+      "states": { "vis": "Vision aligned" },
+      "badge": "Prevents chasing the loudest complaint blindly"
+    },
+    {
+      "label": "2. Measure an honest baseline (Where are we now?)",
+      "note": "Perform objective baseline assessments of current outcomes, cost, risk, and experience before changing anything; without a baseline, progress cannot be proven.",
+      "activeNodes": ["vis", "now"],
+      "activeEdge": "vis->now",
+      "states": { "now": "Baseline recorded" },
+      "badge": "Opinions without baselines cannot verify improvement"
+    },
+    {
+      "label": "3. Set measurable target states (Where do we want to be?)",
+      "note": "Define concrete, measurable targets (CSFs and KPIs) and a realistic time horizon representing genuine value improvement.",
+      "activeNodes": ["now", "tgt"],
+      "activeEdge": "now->tgt",
+      "states": { "tgt": "Measurable target" },
+      "badge": "Targets are explicit hypotheses to test"
+    },
+    {
+      "label": "4. Build the plan and take action (Steps 4 and 5)",
+      "note": "Prioritize specific actions with named owners and funding, then execute iteratively through normal governance and change practices.",
+      "activeNodes": ["tgt", "plan"],
+      "activeEdge": "tgt->plan",
+      "states": { "plan": "Executed iteratively" },
+      "badge": "Launch date alone does not prove improvement"
+    },
+    {
+      "label": "5. Verify results and sustain momentum (Steps 6 and 7)",
+      "note": "Compare post-change live metrics against the baseline (Did we get there?). Celebrate verified gains, lock them into daily procedures, or revise targets/actions and feed the next loop (How do we keep the momentum going?).",
+      "activeNodes": ["plan", "chk"],
+      "activeEdge": "plan->chk",
+      "states": { "chk": "Verified & sustained" },
+      "badge": "Closes the loop so old failures do not creep back"
+    }
+  ]
+}
 ```
 
-The loop turns improvement from bursts into operating reality. Baseline discipline ends arguments about whether things got better. Target revision keeps ambition honest as conditions move. Practically, the same sequence works for a ticket queue fix and a portfolio shift, which is why exam scenarios test the sequence rather than the size of the change.
+## Why baseline discipline and honest target checks matter
 
-| Model stage | Key question | Missing stage symptom |
+Two steps separate real Continual Improvement from annual improvement theatre:
+
+| Model checkpoint | What disciplined teams do | What breaks when skipped |
 |---|---|---|
-| Why and current state | Why improve, where are we? | Slogan projects, no baseline |
-| Target state | What good looks like? | Endless activity, no destination |
-| Plan and execute | Who does what by when? | Good intentions, no owners |
-| Check and adapt | Did outcomes move? | Repeated failure returns |
+| **Step 2: Baseline (`Where are we now?`)** | Capture dated, verifiable current-state metrics (restoration time, defect rate, customer complaints, cost) | Teams argue endlessly after launch over whether performance actually improved |
+| **Step 6: Verify (`Did we get there?`)** | Measure live production performance after bedding-in and compare objectively to baseline and target | Teams celebrate project go-live while customer failures continue unchanged |
+| **Step 7: Momentum (`How do we keep the momentum going?`)** | Embed verified changes into standard procedures, share wins openly, and log remaining gaps in the **Continual Improvement Register (CIR)** | Old habits return within six months once the project team disbands |
 
-## Common pitfalls
+Sometimes **Step 6 (`Did we get there?`)** reveals that the original target itself was unrealistic or overtaken by new market conditions. Revising the target explicitly with documented evidence is disciplined adaptation, whereas silently moving goalposts without recording the comparison violates the model.
 
-- **Running improvement as annual bursts.** Learning decays while services keep changing daily.
-- **Skipping the baseline.** Without starting measures, progress claims cannot be verified.
-- **Fixing the loudest complaint only.** Priority needs intent and target, not volume of noise.
-- **Declaring victory at launch.** Checked live outcomes prove improvement, not delivery dates.
-- **Leaving actions unowned.** Orphan actions join the next burst of forgotten initiatives.
+## Continual Improvement operates across the whole Value System
 
-## Exam focus
+Continual Improvement is not a single isolated team. Every component of the ITIL Value System (Governance, Value Chain activities, Management Practices, and services) feeds evidence into a prioritized **Continual Improvement Register (CIR)** with named owners and review cadence, ensuring steady incremental progress rather than sporadic crisis bursts.
 
-- Trace improvement through intent, baseline, target, plan, execution, and check.
-- Demand baseline evidence before accepting progress claims.
-- Assign owners, resources, and a review rhythm to every improvement action.
-- Close the loop by comparing live results and revising the target.
+:::predict Predict before checking: a telecom team skips measuring baseline provisioning error rates to save two weeks, deploys a new order screen, and declares a "major improvement" because checkout staff feel the new form looks cleaner. Which two steps of the Continual Improvement Model were broken?
+**Step 2 (`Where are we now?`, baseline assessment)** and **Step 6 (`Did we get there?`, objective post-change verification against the baseline and target).** Subjective launch-day impressions cannot prove measurable improvement without before-and-after evidence.
+:::
 
-## Summary
-
-- the telecom improvement loop Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Improvement is a permanent component**: Continual improvement in the value system keeps every other component learning.
-- **The model starts with intent and reality**: The continual improvement model begins by clarifying why improvement matters: the vision, mission, goals, and strategy it serves.
-- **Checks can revise the target, not only the plan**: The improvement model check stage compares live results with baseline and target.
-- **Actions, execution, and checks close the loop**: After the target state, improvement planning selects prioritised actions with owners and resources.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-4.6 checkpoints
+- Know all **seven steps** of the Continual Improvement Model in exact order:
+  1. *What is the vision?*
+  2. *Where are we now?*
+  3. *Where do we want to be?*
+  4. *How do we get there?*
+  5. *Take action*
+  6. *Did we get there?*
+  7. *How do we keep the momentum going?*
+- Demand **baseline evidence** before changes and **verified live outcome comparison** after changes rather than launch-day celebration.
+- Use a maintained **Continual Improvement Register (CIR)** with named owners and recurring review rhythm to sustain gains across the entire Value System.
+:::

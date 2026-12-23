@@ -22,78 +22,61 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Programme Board Governance Case
+A digital workplace programme board reviews a freshly launched employee portal. System uptime is 99.9%, yet training attendance dropped and two finance departments quietly kept their old spreadsheets because month-end submissions felt slower and less clear. Around the table, one executive calls any software upgrade a "transformation", another treats the annual budget sheet as a "strategy", and support points to user frustration. Before approving phase-two funding, the board needs crisp operational definitions that actually govern funding and retirement decisions.
+:::
 
-A digital workplace programme board reviews a portal relaunch. Usage rose, training attendance fell, and two departments quietly kept their old spreadsheets because the new screens felt slower under pressure. The board chair asks for plain definitions of experience, strategy, and transformation before approving more money. One executive uses transformation to mean any change, another uses strategy to mean the budget, and the support lead wants the discussion tied to what staff actually feel when they complete a task at month end. The chair also wants each term tied to a decision the board must make this quarter, because loose vocabulary has already produced three competing business cases for the same portal work.
+## Defining experience, strategy, and transformation by observable tests
 
-## What you need to know
+In ITIL Foundation (Version 5), vocabulary matters only when it changes how leaders evaluate evidence and commit resources. Each of these three terms carries a concrete governance test:
 
-### Experience is measured at the point of use
+| Governance term | Operational definition | Concrete proof test | Weak imitation to reject |
+|---|---|---|---|
+| **Experience** | How a consumer perceives and judges an offering while performing real tasks | Completed tasks without shadow workarounds, clarity of guidance, trust during failure recovery | Technical uptime or page-load milliseconds alone |
+| **Strategy** | A deliberate set of choices directing finite resources toward defined outcomes over a stated period | Named priority outcome, funding shift, AND explicit **exclusions** (what will not be pursued) | An annual budget spreadsheet or wish list that approves every request |
+| **Transformation** | A sustained shift in how value is created and delivered across structure, skills, technology, partners, and measures together | Months of changed daily behaviour, retired legacy workarounds, and stable improved outcomes | Swapping one tool on launch day while old habits, incentives, and metrics stay untouched |
 
-Experience describes how a consumer perceives and judges an offering while using it. It includes ease, trust, speed under real conditions, clarity of guidance, and the feeling of being supported when something goes wrong. Experience is related to, but not identical with, a technical measure such as response time. A fast screen with confusing labels can still produce a poor experience, and a slower correct answer can feel acceptable when the user understands what happens next.
+## Experience is judged at the point of use
 
-Use experience evidence from tasks, complaints, workarounds, and abandonment, not only from uptime. Workarounds are strong evidence: staff keep a spreadsheet when the official path costs them time or confidence.
+Technical availability and fast server response matter, yet they do not equal a good experience. A portal that loads in 200 milliseconds with confusing field labels and silent error states still produces a poor experience under month-end deadline pressure. Conversely, a workflow that takes a moment longer can still earn strong user confidence when status updates are clear and support is reachable.
 
-### Strategy connects intent to choices
+Read **workarounds** as objective experience evidence. When staff maintain parallel spreadsheets beside an official system, they are reporting that the official path costs them time, clarity, or confidence. Treating workarounds as user stubbornness blinds leadership to genuine design and support gaps.
 
-A strategy is the set of choices that directs resources toward chosen outcomes over a defined period. It states what the organisation will pursue, what it will not pursue, and how trade offs will be settled when goals compete. A budget supports a strategy, but a budget alone does not prove one exists. In an exam scenario, look for priority, scope, and deliberate exclusion. A strategy that accepts every request has made no choice at all.
+## Strategy requires explicit trade-offs and exclusions
 
-Test a claimed strategy by asking what stopped. If nothing was deferred, funded differently, or retired, the document probably lists activities rather than strategy. The right option usually names the outcome, the period, and the trade off.
+A budget enables a strategy, but a budget alone is not a strategy. A real strategy states:
+1. **The chosen outcome** over a defined timeframe.
+2. **The funded priorities** that receive scarce staff and supplier capacity.
+3. **The deliberate exclusions**: what the organization chooses to defer, defund, or retire when goals compete.
 
-### Transformation changes the operating pattern
+Test any proposed strategy document by asking what stops. If nothing was excluded or reprioritized, the paper is an activity catalogue rather than a strategic choice.
 
-Transformation is a substantial change in how value is created and delivered, affecting structure, skills, technology, partners, or measures together. Replacing one tool while keeping the same roles, incentives, and measures is an upgrade or a change, not yet a transformation. Transformation therefore needs governance attention because old habits can recreate the old pattern inside new technology. Experience evidence tells the board whether the new pattern is actually lived by staff.
+## Transformation changes the operating pattern, not just the software
 
-Link transformation claims to sustained shifts in behaviour and measures. A launch date proves delivery of a change. Months of changed work, retired workarounds, and stable outcomes prove transformation.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the portal relaunch board review and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Turn the board discussion into a one page record that a new member can read in five minutes and challenge with evidence.
-
-1. Write the experience claim using staff words, then add the matching task evidence beside it.
-2. State the strategy in three lines: chosen outcome, funded priority, and explicit exclusion.
-3. List which roles, skills, partners, or measures must change for transformation to hold.
-4. Name the old pattern that will be retired, including the spreadsheet workaround and its owner.
-5. Set the review point where experience and outcome measures will be read together.
-6. Record the decision and the dissenting evidence so the next board sees why money moved.
+Replacing a legacy portal with a newer SaaS tool while keeping identical approval chains, team silos, and activity-only metrics is a **technical upgrade**, not a **transformation**. True transformation alters roles, skills, workflows, partner rules, and performance measures together so old habits cannot rebuild the old bottleneck inside new software.
 
 ```text
-experience: month end task completed without workaround
-strategy outcome: one trusted portal path
-funded priority: guided tasks and support
-not funded: departmental starter kits
-transformation proof: retire spreadsheets, stable outcomes
+Board decision record (Q2 workplace review):
+- Experience evidence:  2 departments still run parallel month-end spreadsheets despite 99.9% uptime
+- Strategy outcome:     One trusted portal path for month-end closing within 2 quarters
+- Funded priority:      Guided task validation + live month-end support rota
+- Explicit exclusion:   Custom departmental starter portals deferred until core path is trusted
+- Transformation proof: Parallel spreadsheets retired and zero month-end abandonment for 3 consecutive cycles
 ```
 
-The note forces each term to carry evidence. Experience is not a mood score alone, because the completed task and the retired workaround can be observed. Strategy is visible in the exclusion line. Transformation is tested by behaviour change over months, which protects the board from declaring success at launch.
+:::predict Predict before checking: an organization replaces its old ITSM ticketing tool with a modern cloud platform in six weeks, keeping the exact same approval bottlenecks, departmental handoffs, and ticket-volume KPIs. The programme sponsor announces "digital transformation complete" on go-live day. Does this meet the ITIL definition of transformation?
+**No.** Replacing a tool without changing operating structure, skills, workflows, incentives, and measures is a technology change or upgrade. Transformation is proven only when the underlying pattern of value creation shifts and holds over time.
+:::
 
-| Term | Core test | Weak imitation |
-|---|---|---|
-| Experience | Task success plus user judgement | Uptime alone |
-| Strategy | Priority plus exclusion | Budget list with no choices |
-| Transformation | Sustained new operating pattern | Tool swap with old habits intact |
+:::warning Common boardroom traps with these three terms
+- **Equating technical uptime with experience**: availability measures system output, while experience captures real-world task confidence, clarity, and recovery.
+- **Confusing a budget list with strategy**: funding without explicit priority and exclusion leaves competing teams fighting over the same scarce staff.
+- **Declaring transformation on launch day**: go-live proves delivery of a change; sustained behaviour shift and retired workarounds prove transformation.
+- **Dismissing shadow spreadsheets**: unofficial workarounds are high-signal evidence that the official experience is failing under pressure.
+:::
 
-## Common pitfalls
-
-- **Using uptime as experience.** Technical availability matters, yet users judge clarity, trust, and recovery as well.
-- **Calling a budget a strategy.** Money without priority and exclusion leaves every trade off unresolved.
-- **Declaring transformation at launch.** Behaviour and measures must shift and stay shifted to earn the term.
-- **Ignoring workarounds.** A hidden spreadsheet is evidence that the new pattern is not yet trusted.
-- **Mixing the three terms.** Experience describes use, strategy directs choices, and transformation changes the pattern.
-
-## Exam focus
-
-- Define each term by its test, then match the scenario evidence to that test.
-- Treat deliberate exclusion as a strong sign of strategy in option wording.
-- Require sustained behaviour change before accepting a transformation claim.
-- Use workarounds and task abandonment as experience evidence.
-
-## Summary
-
-- the portal relaunch board review Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Experience is measured at the point of use**: Experience describes how a consumer perceives and judges an offering while using it.
-- **Strategy connects intent to choices**: A strategy is the set of choices that directs resources toward chosen outcomes over a defined period.
-- **Transformation changes the operating pattern**: Transformation is a substantial change in how value is created and delivered, affecting structure, skills, technology, partners, or measures together.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-1.2 checkpoints
+- Test every **experience** claim against real task completion, user judgement, and presence or absence of workarounds.
+- Recognize **strategy** by explicit priority, resource direction, and **deliberate exclusion** of competing requests.
+- Distinguish a one-off tool replacement from **transformation**, which shifts structure, skills, technology, partners, and measures sustainably over time.
+:::

@@ -22,85 +22,55 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Loan-Approval Turnaround Stagnation
+A retail lender presses its credit underwriting team to review loan applications faster. Underwriters cut their internal review time by 30%, yet borrowers still wait nearly two weeks for an offer because applications stall in document chasing, identity-check queues, and bounce-backs from incomplete intake forms. Redrawing the end-to-end work as **core** and **enabling value streams** exposes where the true bottleneck actually sits.
+:::
 
-A lender fixes approval times by telling the credit team to work faster. Approval times barely move, because the delays sit in document chasing, system queues, and hand-offs outside the team. The improvement lead redraws the work as a value stream: the steps a request follows from first contact to decision, plus the supporting streams that supply data, access, and specialist checks. Only then do the constraint steps become visible, and only then can the lender improve flow instead of exhorting people.
+## Core Value Streams versus Enabling Value Streams
 
-## What you need to know
+A **value stream** is the complete sequence of steps an organization executes to transform a specific demand trigger (such as a loan application or a major outage) into a realized consumer outcome, crossing internal departments, automated tools, and external suppliers alike.
 
-### A value stream follows one outcome end to end
+Separating **core** from **enabling** streams prevents teams from optimizing visible frontline tasks while an unmeasured supporting stream quietly caps total throughput:
 
-A value stream is the sequence of activities that takes a specific demand, such as a loan application or an incident fix, from trigger to outcome for a consumer. Steps may come from several teams, suppliers, and automated systems, so the stream crosses organisational boundaries that project plans and team backlogs tend to hide. Mapping the stream shows where work waits, where it is reworked, and where a decision is made twice. The unit of analysis is the whole path to value, not the busiest task inside one team.
+| Stream type | Consumer visibility | Purpose | Loan-lending example | Primary improvement lever |
+|---|---|---|---|---|
+| **Core Value Stream** | Directly felt by the external or internal consumer | Delivers the primary requested outcome end to end | Loan intake -> credit assessment -> underwriting decision -> final loan offer | Remove handoff waits, rework loops, and unnecessary approvals |
+| **Enabling Value Stream** | Indirect (feeds internal steps rather than consumer directly) | Supplies data, identity verification, access, tooling, or capacity that core streams rely on | KYC identity check, document verification feed, credit bureau API, platform infrastructure | Fix input completeness, turnaround SLAs, and data quality feeding the core stream |
 
-When a scenario names a queue, a hand-off, or rework between teams, think value stream. Local speed without stream visibility usually shifts the delay rather than removing it.
+Test any step quickly: *Would the borrower notice directly if this outcome stopped?* If yes, it belongs to a **core value stream**. If it exists to feed or support another internal step, it belongs to an **enabling value stream**.
 
-### Core streams create the outcome, enabling streams support them
+## Applying complexity thinking to real workflows
 
-A core value stream delivers the outcome the consumer asked for, such as onboarding a customer or restoring a service. Enabling value streams supply what core streams need to run, such as identity checks, data preparation, supplier delivery, or platform capacity. Enabling streams matter because core stream delays often originate in a supporting stream that nobody measures. Separating the two kinds prevents a common error: optimising the visible core steps while the supporting step quietly caps the whole flow.
+Enterprise value streams are **complex adaptive systems**, not predictable assembly lines. Small edits in one step can cause delayed, nonlinear bottlenecks three handoffs away, and an intervention that worked in one regional branch can behave differently in another.
 
-Classify each step by asking whether the consumer would notice its absence directly. Steps consumers feel are core. Steps that feed other steps are enabling.
-
-### Complexity thinking changes how workflows are managed
-
-Complexity thinking treats a value stream as a system where small changes can have uneven effects, feedback arrives late, and the same intervention works differently in different contexts. Under complexity, detailed prediction gives way to short feedback loops, small batches, visible queues, and frequent outcome checks. Teams probe with a change, observe the effect on the whole stream, and adapt. This is why value stream management pairs mapping with ongoing measurement instead of treating the map as a one-off project artefact.
-
-Choose feedback and adaptation language over fixed long-range plans when a scenario stresses unpredictability, interdependence, or effects that appear far from the change that caused them.
-
-### Optimise the stream before optimising its steps
-
-Improving a single step can leave total flow time unchanged if the constraint sits elsewhere. Stream optimisation therefore starts at the longest wait, the most reworked hand-off, or the step where demand most often returns for missing information. Capacity, work in progress limits, and clear entry criteria for each step then protect the improvement. The lender in the scenario improved flow only after fixing document completeness at entry, a step owned by an enabling stream, rather than by asking the credit team to approve faster.
-
-Rank improvement candidates by their effect on end to end flow time and outcome quality. A step that is locally busy but not the constraint is rarely the right first target.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the loan approval stream and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Map the loan approval stream and mark core steps, enabling steps, waits, and rework loops.
-
-1. List the trigger, the consumer outcome, and every step between first contact and decision.
-2. Label each step core or enabling, and name the owner team or supplier for each step.
-3. Record average wait and work time per step from recent cases, not from estimates alone.
-4. Mark hand-offs where work returns for missing information, and count those returns per hundred cases.
-5. Identify the longest total delay block and test one change there before touching other steps.
-6. Remeasure end to end flow time after the change and keep the map under weekly review.
+Under **complexity thinking**, workflow leadership replaces rigid multi-year prediction plans with four adaptive habits:
+1. **Short feedback loops**: inspect live flow metrics weekly instead of waiting for annual audits.
+2. **Small batches and WIP limits**: cap work-in-progress so queues stay visible and cycle time drops.
+3. **Probe, sense, respond**: test one focused change at the measured bottleneck, observe whole-stream impact, and adapt before scaling.
+4. **Optimize the constraint, not every team**: adding staff to a step that is NOT the bottleneck increases cost without reducing consumer wait time.
 
 ```text
-stream: loan application to decision
-core steps: intake, assessment, decision, offer
-Enabling steps: identity data, document service, credit bureau feed
-largest delay block: document chase between intake and assessment
-first change: completeness checklist at entry
+Loan approval stream breakdown:
+- Core path:          Intake -> Credit Assessment -> Decision -> Offer
+- Enabling feeds:     KYC identity check, Document verification service, Credit bureau API
+- Measured bottleneck: Document chase between Intake and Assessment (enabling input quality)
+- First intervention: Mandatory entry completeness check before handing files to Assessment
+- Expected result:    Bounce-backs fall; total borrower wait drops without rushing underwriters
 ```
 
-The example works because the first change sits in an enabling step that starved the core stream. Value stream thinking finds that kind of cause by following the demand, not the org chart. It also explains why complexity thinking belongs here: feedback on flow time arrives after batches of cases, so teams need short measurement cycles and the discipline to change one constraint at a time.
+:::predict Predict before checking: why did speeding up the credit underwriting team by 30% fail to reduce total borrower wait time?
+**Because the system constraint sat outside underwriting in an enabling input/handoff step (incomplete documents causing repeated bounce-backs).** Optimizing a non-constraint step inside a value stream shifts work into the next queue without improving end-to-end flow time.
+:::
 
-| Stream type | Purpose | Typical improvement lever |
-|---|---|---|
-| Core value stream | Delivers the consumer outcome end to end | Remove waits and rework between steps |
-| Enabling value stream | Supplies data, access, or capacity to core steps | Fix entry quality and supplier turnaround |
-| Value stream management | Keeps the map measured and improving over time | Review flow metrics and adjust one constraint at a time |
+:::warning Value-stream design anti-patterns
+- **Telling busy teams to "work harder"**: exhortation cannot remove structural handoff waits or rework loops.
+- **Ignoring enabling value streams**: slow identity checks, poor entry data, or lagging supplier feeds often set the ceiling for the entire core stream.
+- **Treating complex workflows like deterministic forecasts**: rely on small experiments, visible queues, and rapid feedback rather than rigid long-range blueprints.
+- **Adding capacity everywhere equally**: invest capacity strictly at the measured bottleneck first.
+:::
 
-## Common pitfalls
-
-- **Optimising busy teams instead of flow.** Total time falls only when the constraint block improves.
-- **Treating the map as a poster.** An unmeasured map ages within weeks and misleads improvement choices.
-- **Ignoring enabling streams.** Supporting steps often set the capacity ceiling for the core stream.
-- **Predicting complex flow in fixed detail.** Short feedback loops beat long forecasts under complexity.
-- **Adding capacity everywhere.** Extra capacity outside the constraint adds cost without adding flow.
-
-## Exam focus
-
-- Define value stream, core value stream, and enabling value stream in one sentence each.
-- Use complexity thinking to justify short feedback loops and small batches.
-- Trace a delay to the stream step that causes it, including enabling steps.
-- Separate mapping evidence from management action when a scenario mixes the two.
-
-## Summary
-
-- the loan approval stream Start from the stated outcome, name the owner, and check the record that proves the result.
-- **A value stream follows one outcome end to end**: A value stream is the sequence of activities that takes a specific demand, such as a loan application or an incident fix, from trigger to outcome for a consumer.
-- **Core streams create the outcome, enabling streams support them**: A core value stream delivers the outcome the consumer asked for, such as onboarding a customer or restoring a service.
-- **Complexity thinking changes how workflows are managed**: Complexity thinking treats a value stream as a system where small changes can have uneven effects, feedback arrives late, and the same intervention works differently in different contexts.
-- **Optimise the stream before optimising its steps**: Improving a single step can leave total flow time unchanged if the constraint sits elsewhere.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-5.1 checkpoints
+- Define a **value stream** as an end-to-end sequence of activities crossing team and supplier boundaries to convert one specific demand into consumer value.
+- Distinguish **core value streams** (deliver consumer outcomes directly) from **enabling value streams** (supply capabilities, data, or checks needed by core streams).
+- Apply **complexity thinking** (short feedback loops, small batches, probing changes, optimizing the measured constraint) rather than isolated local speedups.
+:::

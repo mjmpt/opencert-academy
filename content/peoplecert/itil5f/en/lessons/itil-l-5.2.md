@@ -22,86 +22,99 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Hospital Discharge Trolley-Wait Review
+After a winter of severe emergency-department trolley waits, a hospital team sketched its patient discharge workflow on a conference-room whiteboard showing twelve boxes and three arrows. Nobody recorded actual work minutes, queue wait minutes, step owners, or how often pharmacy sent discharge summaries back to wards for missing dosage signatures. Two months later the whiteboard was obsolete and bottlenecks had shifted. Turning a static poster into an operational engine requires pairing **Value Stream Mapping** with ongoing **Value Stream Management**.
+:::
 
-A hospital discharge team draws its flow on a whiteboard after a winter of trolley waits. The picture shows twelve steps and three queues, but nobody records times, owners, or where discharge summaries bounce back for corrections. Two months later the poster is out of date and the waits sit in a different place. The operations manager restarts the work properly: map the current state with measured step times, agree the future state, then manage the stream weekly against flow metrics so the map stays a working tool instead of wall decoration.
+## Mapping diagnoses; Management sustains
 
-## What you need to know
+The relationship between **Value Stream Mapping (VSM)** and **Value Stream Management** is direct and complementary:
+- **Value Stream Mapping** creates measured, end-to-end visibility of the **current state** (where work waits, bounces back, or stalls) and defines an evidence-backed **future state** targeting the real constraint.
+- **Value Stream Management** is the continuous weekly/monthly governance discipline that reviews live flow metrics, removes blockers, tracks migrating bottlenecks, and updates the map as demand and staffing shift.
 
-### Mapping makes flow visible and measurable
+Mapping once without ongoing management leaves teams fixing last quarter's bottleneck while waits migrate downstream.
 
-Value stream mapping records the steps a demand follows, the queues between steps, the hand-offs, and the time each step takes or waits. A good map measures work time separately from wait time, because waits usually dominate flow time and hide in hand-offs. It also marks rework loops, where missing information sends work backwards. The purpose is decision quality: improvement effort goes to the measured constraint instead of the loudest complaint.
-
-Judge a map by whether times, queues, and owners are recorded. A box diagram without measures is an opinion, not a current state map.
-
-### Management keeps the stream improving after the map
-
-Value stream management is the ongoing discipline that reviews flow metrics, removes blockers, and adjusts the stream as demand and capacity change. Mapping answers where are we now and where do we want to be. Management answers how the stream performs this week, what changed, and which constraint to attack next. Teams that map once and never manage usually watch the constraint migrate to a new step while their improvements target the old one.
-
-Choose management language when a scenario involves weekly reviews, migrating bottlenecks, or a map that stopped matching reality.
-
-### Elements of a useful value stream map
-
-A usable map shows the trigger event, each step in sequence, the owner of each step, queue sizes or wait times, work times, hand-offs and their failure rates, and the outcome measure at the end. It marks enabling steps and external suppliers just as carefully as internal steps. Dates and data sources matter, because a map drawn from memory in January misleads decisions in June. The final element is the measure set: flow time, throughput, rework rate, and outcome quality.
-
-When an exam option lists map elements, prefer the complete set: steps, owners, waits, hand-offs, rework, and outcome metrics, each tied to a data source.
-
-### Future state design follows the measured constraint
-
-After the current state is measured, the team designs a future state that attacks the constraint block, protects it with entry criteria and work limits, and states the expected flow time gain. Small, reversible changes tested on the live stream beat large redesigns drawn in workshops. Each future state change gets an owner and a review date, which converts the map from analysis into management. The hospital discharge case improved only when summary quality at the ward step was measured and fixed, cutting bounce backs that refilled the queue.
-
-Link every future state claim to a measured current state value. Unmeasured benefits are hopes, and exam answers rarely reward hopes over evidence.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the hospital discharge stream and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Build a current state map for hospital discharge, then design and manage the future state.
-
-1. Walk twenty recent discharges end to end and time each step and queue from system records.
-2. Add owners, hand-off failure counts, and bounce back reasons to every step on the map.
-3. Publish the current state with flow time split into work time and wait time per step.
-4. Design the future state around the largest wait block, with entry criteria for that step.
-5. Assign stream ownership and a weekly review that tracks flow time, throughput, and rework.
-6. Update the map after each change so the next constraint decision uses fresh measures.
-
-```text
-trigger: decision to discharge
-steps: summary, pharmacy, transport, bed release (owners recorded)
-measure per step: work minutes, queue minutes, bounce back rate
-outcome measures: total flow time, discharges per day, readmission watch
-review: weekly, stream owner accountable
+```oca-walkthrough
+{
+  "id": "itil-l-5-2-vsm-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Stream Mapping & Management",
+  "title": "Hospital discharge value stream: exposing hidden wait time and rework loops",
+  "caption": "Separating work time from queue wait time and bounce-back rework reveals the true discharge constraint so weekly management fixes the right step.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "trig", "role": "Trigger", "label": "Discharge Decision" },
+    { "id": "ward", "role": "Step 1 (Ward)", "label": "Discharge Summary" },
+    { "id": "pharm", "role": "Step 2 (Pharmacy)", "label": "Medication Dispense" },
+    { "id": "trans", "role": "Step 3 (Supplier)", "label": "Patient Transport" },
+    { "id": "bed", "role": "Outcome", "label": "Bed Released" }
+  ],
+  "edges": [
+    { "from": "trig", "to": "ward", "label": "wait 25m" },
+    { "from": "ward", "to": "pharm", "label": "38% bounce-back" },
+    { "from": "pharm", "to": "trans", "label": "wait 95m" },
+    { "from": "trans", "to": "bed", "label": "clean & clear" }
+  ],
+  "steps": [
+    {
+      "label": "1. Anchor the map to the trigger and measured current state",
+      "note": "Walk 20 recent discharges using real system timestamps instead of guesswork. Record active work minutes separately from queue wait minutes at every step.",
+      "activeNodes": ["trig", "ward"],
+      "activeEdge": "trig->ward",
+      "states": { "trig": "Clinician sign-off", "ward": "Work 15m / Wait 25m" },
+      "badge": "Boxes without measured times are opinions, not a map"
+    },
+    {
+      "label": "2. Expose the measured constraint and rework loop",
+      "note": "Measurement reveals 38% of ward summaries bounce back from Pharmacy for missing signatures, refilling queues and adding 95+ minutes of downstream delay.",
+      "activeNodes": ["ward", "pharm"],
+      "activeEdge": "ward->pharm",
+      "states": { "pharm": "Rework loop found" },
+      "badge": "Fixing ward entry completeness cuts pharmacy queues fast"
+    },
+    {
+      "label": "3. Include external suppliers and enabling handoffs",
+      "note": "External patient transport scheduling is mapped with its own owner and wait time so external bottlenecks stay visible alongside internal hospital wards.",
+      "activeNodes": ["pharm", "trans"],
+      "activeEdge": "pharm->trans",
+      "states": { "trans": "Supplier SLA tracked" },
+      "badge": "Leaving suppliers off the map hides real consumer waits"
+    },
+    {
+      "label": "4. Manage the future state weekly as constraints migrate",
+      "note": "The Stream Owner reviews total flow time, bounce-back rate, and bed-release throughput weekly, updating the map as the bottleneck moves from Pharmacy to Transport.",
+      "activeNodes": ["trans", "bed"],
+      "activeEdge": "trans->bed",
+      "states": { "bed": "Weekly VSM review" },
+      "badge": "Mapping diagnoses once; Management keeps flow improving"
+    }
+  ]
+}
 ```
 
-Notice how the elements turn a poster into an instrument. Owners make steps actionable, wait measures expose the real constraint, and the weekly management rhythm keeps the map honest as the constraint moves. The relationship matters for the exam: mapping diagnoses, management sustains. Scenarios that praise a one-off mapping exercise but never review flow are describing incomplete value stream management.
+## Essential elements of an actionable Value Stream Map
 
-| Map element | What to record | Question it answers |
+A conference-room sketch with anonymous boxes cannot guide investment. An actionable map records six concrete elements tied to dated data sources:
+
+| Map element | What must be captured | Decision it supports |
 |---|---|---|
-| Steps and owners | Sequence plus accountable team or supplier | Where does work go, and who owns each step? |
-| Times and queues | Work time, wait time, queue size per step | Where does flow time actually accumulate? |
-| Hand-offs and rework | Failure counts and return reasons | Where does quality leak between steps? |
-| Outcome measures | Flow time, throughput, outcome quality | Is the stream improving for the consumer? |
+| **Trigger & Outcome** | Exact start event (clinician discharge order) and consumer outcome (safe discharge + bed released) | Defines end-to-end boundaries cleanly |
+| **Steps & Named Owners** | Every internal step, enabling step, and external supplier step with one accountable owner | Shows exactly who can change a broken step |
+| **Work Time vs Wait Time** | Active processing minutes separated from queue waiting minutes (including peak periods, not quiet averages) | Exposes where elapsed flow time actually accumulates |
+| **Handoffs & Rework Loops** | Bounce-back counts, percentage complete-and-accurate (`%C&A`), and top rejection reasons | Pinpoints where missing data refills upstream queues |
+| **Data Source & Date** | System log source and sampling date | Prevents acting on stale six-month-old estimates |
+| **Outcome & Flow Metrics** | Total flow time, throughput (discharges/day), rework rate, and quality safeguard (readmission watch) | Verifies whether future-state changes truly improved value |
 
-## Common pitfalls
+## Designing the Future State from measured reality
 
-- **Drawing steps without measures.** Flow time hides in waits, so unmeasured maps misdirect effort.
-- **Mapping once and never managing.** Constraints migrate, so the poster soon describes last quarter.
-- **Averaging away the peaks.** Queue behaviour at busy times decides flow time, not quiet averages.
-- **Redesigning everything at once.** Test changes at the measured constraint, learn, then extend.
-- **Leaving suppliers off the map.** External hand-offs set real waits and bounce back rates.
+Design the **future state** by attacking the single largest measured wait or rework loop with small, reversible changes (such as a ward mandatory completeness check before handing off to Pharmacy) rather than launching a disruptive 12-month full-hospital redesign. Assign one named **Value Stream Owner** to track whether the constraint shifts elsewhere after the first fix lands.
 
-## Exam focus
+:::predict Predict before checking: why does Value Stream Mapping insist on recording **active work time** and **queue wait time** separately for every step?
+Because in almost all IT and service workflows, **waiting in handoff queues accounts for the majority of total elapsed flow time**. Combining work and wait into one blended number hides idle queues and tricks managers into trying to speed up active typing instead of removing handoff waits and rework loops.
+:::
 
-- State the purpose of value stream mapping: measured visibility of flow.
-- State the purpose of value stream management: sustained review and adjustment of flow.
-- List map elements and match each element to the decision it supports.
-- Prefer measured constraint removal over general exhortations to work faster.
-
-## Summary
-
-- the hospital discharge stream Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Mapping makes flow visible and measurable**: Value stream mapping records the steps a demand follows, the queues between steps, the hand-offs, and the time each step takes or waits.
-- **Management keeps the stream improving after the map**: Value stream management is the ongoing discipline that reviews flow metrics, removes blockers, and adjusts the stream as demand and capacity change.
-- **Elements of a useful value stream map**: A usable map shows the trigger event, each step in sequence, the owner of each step, queue sizes or wait times, work times, hand-offs and their failure rates, and the outcome measure at the end.
-- **Future state design follows the measured constraint**: After the current state is measured, the team designs a future state that attacks the constraint block, protects it with entry criteria and work limits, and states the expected flow time gain.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-5.2 checkpoints
+- Distinguish **Value Stream Mapping** (creating measured visibility of current and future state) from **Value Stream Management** (ongoing cadence reviewing flow metrics and resolving migrating constraints).
+- Recall all core map elements: **trigger**, **steps and owners** (including enabling steps and suppliers), **work vs wait times**, **handoffs and rework loops**, **dated data sources**, and **outcome metrics**.
+- Base future-state changes on **measured peak-time constraints** tested iteratively rather than static whiteboard sketches or quiet-period averages.
+:::

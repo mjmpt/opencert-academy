@@ -22,86 +22,63 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Banking Evening-Support Planning Review
+A regional bank wants to launch extended evening support for small-business accounts after a rival introduced instant mobile onboarding. Internally, the bank faces evening staffing shortages, legacy identity-verification screens, and a risk policy written strictly for branch business hours. Externally, new banking regulations apply to small firms, a core software vendor raised annual fees by 18%, and business owners now expect mobile-first service. Before funding the rollout, leadership must separate **internal factors** from **external factors** and map each pressure directly to the **four dimensions**.
+:::
 
-A regional bank plans evening support for small business banking after a competitor launches fast onboarding. Internally, the bank faces staff shortages, legacy identity checks, and a risk policy written for branch hours. Externally, regulation changes reaching small firms, a key software supplier raises prices, and customers expect mobile first journeys. The planning lead must separate what the bank controls from what presses on it, then show how each factor lands on people, processes, technology, and partners before money is committed.
+## Separating internal factors from external factors
 
-## What you need to know
+The four dimensions do not operate inside a vacuum. Both internal constraints and external forces (often scanned via **PESTLE**: Political, Economic, Social, Technological, Legal, and Environmental factors) continuously reshape cost, risk, and service design.
 
-### Internal factors sit closer to control
+| Classification | Origin and control | Bank scenario examples | Correct management response |
+|---|---|---|---|
+| **Internal factor** | Originates inside the organization; controllable by an accountable internal owner (even when politically slow to change) | Evening staffing shortages, legacy identity checks, branch-hours risk policy | Assign an internal owner, fund a concrete change or workaround, and track completion |
+| **External factor** | Presses from outside the organization; cannot be commanded directly | New small-business regulation, competitor onboarding launch, vendor 18% fee increase, mobile expectations | Adapt service design, renegotiate partner terms, hedge capacity, or adjust scope |
 
-Internal factors arise inside the organisation: staffing, skills, culture, internal processes, legacy technology, funding rules, and governance habits. They are usually more controllable, though change can still be slow and politically hard. Legacy identity checks in the scenario are internal even when they feel immovable. Naming a factor internal identifies who can change it and which dimension it primarily affects.
+Watch for one subtle classification boundary: **separate the external trigger from the internal response**. A vendor price rise or new banking statute is an **external factor**; redesigning internal approval steps or shifting staffing rotas to absorb it is an **internal response** with a named internal owner.
 
-When a scenario mentions staff skill, internal policy, or old systems, classify it as internal and look for the accountable internal owner in the options.
+## Mapping factors onto the four dimensions
 
-### External factors press from outside
+Listing external trends on a slide deck achieves nothing until every pressure is mapped to the specific dimension(s) and outcome measure it threatens:
 
-External factors include regulation, market competition, supplier pricing, customer expectations, economic conditions, and wider technology shifts. The organisation cannot command these factors, yet it must respond to them deliberately. A competitor launch and a supplier price rise are external even when their effects feel internal by Monday morning. External classification directs attention to adaptation, hedging, and partner negotiation rather than blame.
+| Factor | Origin | Primary dimension pressured | Funded internal decision |
+|---|---|---|---|
+| Evening staff shortage | Internal | **Organizations and People** | Fund rotating evening cover and cross-train branch specialists |
+| Legacy identity verification | Internal | **Information and Technology** | Automate evening identity API check so calls do not stall |
+| Branch-hours risk policy | Internal | **Value Streams and Processes** | Update risk approval rules for extended-hours thresholds |
+| New small-business regulation | External (Legal) | **Value Streams and Processes** + **Organizations and People** | Embed mandatory compliance prompts into onboarding scripts |
+| Core vendor 18% price increase | External (Economic) | **Partners and Suppliers** | Review contract tiers, trim unused modules, negotiate multi-year cap |
+| Competitor mobile-first launch | External (Social / Tech) | **Value Streams and Processes** + **Information and Technology** | Prioritize mobile onboarding speed and clear status feedback |
 
-Distinguish the factor from its internal effect. The price rise is external; the redesign of approval steps to absorb it is an internal response. Options often blur that line to test classification.
+## Keeping a living factor register instead of a one-off workshop
 
-### Environmental scanning is a recurring habit
+External markets, regulations, and labor conditions shift every quarter. A PESTLE poster created once during project kick-off goes stale within months and leaves teams reacting in crisis mode.
 
-Internal and external factors change continuously, so a one-off PESTLE workshop goes stale quickly. Organisations that manage dimensions well keep a living factor register: each significant factor with its likely dimension impact, an owner who watches it, and a trigger that forces review. New regulation, labour market shifts, and technology discontinuities then enter planning through a known path instead of arriving as surprises in a crisis meeting.
-
-Look for owners, review triggers, and a maintained register. A dated workshop poster is not environmental management.
-
-### Factors land on dimensions, not in the abstract
-
-Every significant factor influences at least one dimension, and often several. Regulation shapes people roles and process controls. Supplier pricing shapes partner terms and technology choices. Customer expectations reshape value streams and experience measures. A factor register that never touches a dimension produces commentary without decisions. Map each factor to the dimension it pressures and the outcome measure it threatens.
-
-In exam scenarios, choose the answer that maps factor to dimension to decision. Generic awareness statements score poorly against options that change staffing, process, technology, or partner arrangements.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the evening support factor map and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Build the factor map for the evening support decision and turn it into funded internal responses.
-
-1. List internal factors with their owner and the dimension each factor pressures most.
-2. List external factors with the evidence date, such as a regulation notice or supplier letter.
-3. For each external factor, write the internal response it demands and its cost.
-4. Mark factors that cannot change and record the contingency or acceptance decision.
-5. Fund the responses that protect the outcome measure before approving launch dates.
-6. Review the map quarterly so new external pressure enters planning before it becomes an incident.
+Mature governance maintains a lightweight **factor register** tied to quarterly planning:
+- Each material factor names its **origin** (internal vs external), **evidence date** (regulatory notice, vendor letter), and **pressured dimension**.
+- Each factor has a **monitoring owner** and a **review trigger** (for example, vendor renewal minus 120 days or regulatory draft publication).
+- Factors that cannot be changed immediately carry an explicit **contingency or risk-acceptance record** rather than silent hope.
 
 ```text
-internal: staffing gaps, legacy checks, policy hours
-internal owners: operations, risk, technology leads
-external: competitor launch, supplier price rise, regulation
-responses: hiring plan, process redesign, partner terms
-review: quarterly factor and dimension check
+Evening banking factor register excerpt:
+- Internal owned:  staffing cover (Ops Lead), legacy ID check (Tech Lead), policy hours (Risk Lead)
+- External tracked: regulatory notice (Legal, Q3 review), vendor renewal +18% (Vendor Mgr, T-120d)
+- Rule:            launch date is gated until internal responses for all four dimensions are funded
 ```
 
-The map turns anxiety into owned responses. External pressure stays visible without pretending the bank controls it. Internal owners receive funded actions tied to dimensions, which is exactly the analysis an exam scenario rewards when it asks what to do next.
+:::predict Predict before checking: an operations manager says "our outdated branch-hours risk policy is an external constraint we cannot change before launching evening banking." How should the planning lead classify that policy?
+**As an internal factor.** Even when an internal policy feels slow or politically rigid, it is authored and governed inside the organization, meaning an internal risk owner can review, amend, or grant scoped exceptions for evening operations (unlike an external statute authored by regulators).
+:::
 
-| Factor | Origin | Dimension pressure |
-|---|---|---|
-| Staff shortage | Internal | Organisations and people |
-| Legacy identity checks | Internal | Information and technology |
-| Competitor launch | External | Value streams and customer expectations |
-| Supplier price rise | External | Partners and suppliers |
+:::warning Factor-analysis pitfalls in governance reviews
+- **Labeling difficult internal habits as "external"**: legacy systems and old internal policies have internal owners who can change them.
+- **Treating regulation or market pricing as controllable**: organizations adapt to external factors through owned internal responses; they do not command regulators or competitors.
+- **Listing PESTLE trends without dimension impact**: unmapped trends produce commentary instead of concrete staffing, workflow, tech, or supplier decisions.
+- **Scanning the environment only once at launch**: without a recurring review trigger, regulatory and supplier shifts arrive as emergencies.
+:::
 
-## Common pitfalls
-
-- **Calling everything external.** Internal policy and legacy choices have owners who can act.
-- **Calling regulation internal.** The bank responds to regulation; it does not author it.
-- **Listing factors with no dimension.** Unmapped pressure produces commentary, not decisions.
-- **Blaming suppliers for internal effects.** Price is external, while approval redesign is internal work.
-- **Freezing the map at planning.** External factors move, so the register needs a review rhythm.
-
-## Exam focus
-
-- Classify each factor as internal or external by who can change it.
-- Map every factor to the dimension it pressures and the outcome at risk.
-- Answer external pressure with owned internal responses and contingencies.
-- Refresh the factor map on a rhythm, not only after incidents.
-
-## Summary
-
-- the evening support factor map Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Internal factors sit closer to control**: Internal factors arise inside the organisation: staffing, skills, culture, internal processes, legacy technology, funding rules, and governance habits.
-- **External factors press from outside**: External factors include regulation, market competition, supplier pricing, customer expectations, economic conditions, and wider technology shifts.
-- **Environmental scanning is a recurring habit**: Internal and external factors change continuously, so a one-off PESTLE workshop goes stale quickly.
-- **Factors land on dimensions, not in the abstract**: Every significant factor influences at least one dimension, and often several.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-2.2 checkpoints
+- Classify factors accurately as **internal** (controllable inside the organization) versus **external** (PESTLE forces pressing from outside).
+- Distinguish an **external factor** (such as a supplier price hike or new law) from the **internal response** (redesigning workflows, funding staff, renegotiating terms).
+- Prefer answers that map every significant factor directly to affected **four dimensions**, an accountable owner, and a recurring review cadence.
+:::

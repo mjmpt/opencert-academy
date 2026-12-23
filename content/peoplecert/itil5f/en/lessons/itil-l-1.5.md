@@ -22,86 +22,62 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Post-Merger Clinic IT Audit
+A hospital group merged three regional clinics into one shared IT service organization. Six months later, clinic superusers still bypass the service desk to phone their favourite local technician, finance asks who authorized a risky weekend database change that delayed Monday appointments, and an external vendor blames an unnamed "contract delay" with zero paper trail. Before another weekend change hits patient scheduling, the service director must map accountable **stakeholder roles** inside the service relationship.
+:::
 
-A hospital group merges three clinic IT teams into one service organisation. Each clinic superuser still phones a favourite technician, the finance partner asks who accepted a risky weekend change, and a supplier account manager insists the contract manager caused a delay that nobody can trace. The new service director needs role clarity that survives pressure: who provides, who consumes, who sponsors, who supplies, and who owns the outcome when a decision crosses every group at once.
+## How service relationships connect roles into one value flow
 
-## What you need to know
+A **service relationship** is the ongoing cooperation between a **service provider** and a **service consumer** (often supported by internal teams, **suppliers**, and **partners**) to co-create value through service provision, service consumption, and relationship management.
 
-### A service relationship joins roles in one flow
+Healthy relationships are managed actively like any organizational asset. When expectations, risk authority, and escalation paths stay unwritten, personal side-channels replace official workflows and nobody can explain who accepted a business risk after an incident.
 
-A service relationship connects a service provider, a service consumer, and often suppliers and partners who support the offering. Value flows when each role performs its part and information travels between them. The relationship is managed as an asset and a risk: trust and knowledge grow with good operation, while opacity and workarounds accumulate after neglect. Relationship failures usually appear first as slow decisions and missing evidence.
+## Core stakeholder roles and decision boundaries
 
-In a scenario, list the roles present and the contribution each one owes. Missing contributions, not bad intentions, explain most relationship breakdowns.
+One individual can wear more than one hat in a small clinic, yet writing down **which role** holds authority for each action prevents untraceable decisions:
 
-### Stakeholder roles carry distinct duties
+| Stakeholder role | Primary duty in the relationship | Authority boundary | Common mix-up to avoid |
+|---|---|---|---|
+| **Service Consumer** | Uses the service, provides operational inputs, judges realized outcomes | Reports experience and outcome impact | Assuming every consumer also holds budget sign-off |
+| **Service Provider** | Builds, operates, and supports the service capabilities | Delivers against agreed offerings and service levels | Assuming technicians can unilaterally accept clinical risk |
+| **Supplier** | Furnishes contracted hardware, software, or specialist support | Performs defined contract deliverables and reports defects | Treating a contracted vendor as the owner of end-to-end consumer outcomes |
+| **Sponsor** | Authorizes budget and champions strategic investment at executive level | Approves funding and strategic scope | Expecting the executive sponsor to manage daily operational risk |
+| **Service Owner** | Carries end-to-end outcome and operational risk accountability for a named service | Accepts operational workarounds and authorizes service-level risk trade-offs | Letting risk acceptance vanish across informal side chats |
+| **Business Relationship Role** | Translates between provider constraints and consumer priorities | Facilitates service reviews, demand alignment, and joint improvement plans | Turning reviews into one-way SLA defence sessions |
 
-Consumers use the service and judge outcomes. Providers deliver and support the service. Suppliers furnish goods or services under agreement. Sponsors fund and accept accountability at organisational level. Business relationship roles translate between provider and consumer, while service owners carry outcome accountability for a specific service. One person can hold several roles, but confusing them in writing creates untraceable decisions.
+## Managing divergent interests actively
 
-Match each action in a scenario to the role allowed to perform it. A supplier can report a defect, yet only the named service owner can accept a workaround that changes consumer risk.
+Different stakeholders naturally optimize different things: providers guard operational effort and stability, consumers push for faster outcomes and lower friction, and sponsors guard investment return. Those interests overlap, yet they rarely align automatically.
 
-### Relationship management balances divergent interests
-
-Providers optimise margin and effort. Consumers optimise outcomes and cost. Sponsors optimise investment return. These interests overlap but rarely coincide, so relationships need active management: service reviews, honest performance dialogue, and joint improvement plans. Relationship management surfaces conflict early, before it becomes contract disputes or silent disengagement. In collaborative relationships the parties plan together and share outcome accountability, which only works when each side can state its constraints openly.
-
-Look for reviews, joint plans, and open constraint talk as signs of managed relationships. Silence usually means unmanaged divergence.
-
-### Relationship management is active work
-
-Good relationships need explicit agreements, regular reviews, honest escalation, and shared measures. Expectations about outcomes, costs, risks, and review rhythm belong in the record, not in personal memory. When expectations change, the relationship record changes with them. This active management prevents the pattern where each party keeps a private version of the truth and meetings become negotiations about facts.
-
-Prefer a short review cadence with shared outcome evidence over annual contract theatre. Frequent small corrections cost less than a yearly discovery that both sides meant different things.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the merged clinic role map and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Draft the role map for the merged clinic service and test it against the disputed weekend change.
-
-1. List each group once as consumer, provider, supplier, sponsor, or service owner for this service.
-2. Write the contribution each role owes each month, including information and decisions.
-3. Name the service owner who accepts consumer risk for changes and workarounds.
-4. Record who funds, who supplies, and who must be consulted before weekend work.
-5. Set the review rhythm and the shared outcome measures both sides will read.
-6. Publish the map in the service record and link the disputed change decision to it.
+Active **relationship management** surfaces tensions early through:
+- **Short, recurring service reviews** reading shared outcome evidence rather than once-a-year contract ceremonies.
+- **Explicit risk-acceptance records** naming the Service Owner who approved a weekend workaround or change window.
+- **Published relationship records** updated whenever clinic scope, supplier contracts, or key contacts change, ending the "private version of the truth" habit.
 
 ```text
-service: clinic workplace and scheduling support
-consumer: clinic users and managers
-provider: merged IT service organisation
-supplier: device and network vendors
-owner: named service owner accepts risk
+Merged clinic scheduling service role map:
+- Service:        Clinic Workplace & Patient Scheduling Support
+- Consumer:       Regional clinic staff and clinic practice managers
+- Provider:       Merged Hospital IT Service Organization
+- Suppliers:      Network carrier and medical workstation vendor
+- Sponsor:        Chief Operating Officer (authorizes annual funding)
+- Service Owner:  Clinical Systems Service Owner (sole authority to accept operational change risk)
+- Review cadence: Bi-weekly shared outcome review + logged weekend change sign-offs
 ```
 
-The map ends the favourite technician pattern by making the accountable path visible. Side conversations remain useful for advice, yet decisions travel through named roles. The finance question about the weekend change gains a traceable answer because risk acceptance sits with a role rather than with whoever was in the room.
+:::predict Predict before checking: during a Friday afternoon outage, an external workstation vendor proposes a temporary workaround that bypasses normal audit logging until Monday morning. Can the vendor account manager authorize that workaround on behalf of the hospital?
+**No.** The supplier can propose options and explain technical impact, but **only the accountable internal Service Owner** (with clinical/governance consultation where required) holds authority to accept operational and compliance risk on behalf of the consumer.
+:::
 
-| Role | Core contribution | Typical confusion |
-|---|---|---|
-| Consumer | Uses service, judges outcome | Mistaken for funder |
-| Provider | Delivers and supports service | Mistaken for risk acceptor |
-| Supplier | Furnishes contracted elements | Mistaken for service owner |
-| Service owner | Owns outcome and risk calls | Lost among helping roles |
+:::warning Relationship governance failure patterns
+- **Relying on "favourite technician" backchannels**: informal favours destroy visibility, starve trend data, and leave zero audit trail when something breaks.
+- **Leaving risk acceptance anonymous**: weekend changes and temporary workarounds must name the accountable role that accepted consumer impact.
+- **Confusing supplier deliverables with service ownership**: contracted elements support the service, while the internal provider owns the assembled outcome.
+- **Holding annual-only reviews**: waiting twelve months to check expectations allows silent misalignment to harden into formal disputes.
+:::
 
-## Common pitfalls
-
-- **Letting personal networks replace roles.** Favourite contacts break supervision and leave no evidence.
-- **Confusing supplier with provider.** Contracted elements do not own the consumer outcome.
-- **Hiding risk acceptance.** Weekend decisions need a named role that accepted the consumer risk.
-- **Keeping expectations unwritten.** Private versions of truth surface as disputes during incidents.
-- **Reviewing yearly only.** Slow drift becomes expensive before the annual meeting notices it.
-
-## Exam focus
-
-- List provider, consumer, supplier, sponsor, and owner roles before judging any action.
-- Assign risk acceptance to the service owner role, not to the loudest participant.
-- Treat relationship records as managed assets with review rhythm and shared measures.
-- Reject side channel decisions when the scenario stresses traceability.
-
-## Summary
-
-- the merged clinic role map Start from the stated outcome, name the owner, and check the record that proves the result.
-- **A service relationship joins roles in one flow**: A service relationship connects a service provider, a service consumer, and often suppliers and partners who support the offering.
-- **Stakeholder roles carry distinct duties**: Consumers use the service and judge outcomes.
-- **Relationship management balances divergent interests**: Providers optimise margin and effort.
-- **Relationship management is active work**: Good relationships need explicit agreements, regular reviews, honest escalation, and shared measures.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-1.5 checkpoints
+- Identify the exact **stakeholder roles** present in a scenario (consumer, provider, supplier, sponsor, service owner, business relationship role) before selecting an action.
+- Assign **operational risk acceptance** for changes and workarounds to the named **Service Owner**, never to an informal contact or external supplier.
+- Prefer active, regular **service reviews** backed by shared records over unwritten assumptions or yearly contract rituals.
+:::

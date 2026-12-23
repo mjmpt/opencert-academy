@@ -22,92 +22,60 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Municipal Permits Portal Pre-Procurement Brief
+A city council wants to unify six aging permit websites, four shared email inboxes, and a busy telephone queue into a single resident permits portal. A software vendor quotes an attractive build price within 48 hours, yet legal counsel warns that statutory approval clocks vary sharply by permit type and frontline clerks report severe demand spikes after local elections. Before signing a procurement contract, **Discover** and **Design** activities must prove real demand, grade evidence quality, and lock down constraints and scope exclusions.
+:::
 
-A city council wants a single permits portal after residents use six websites, email inboxes, and a phone queue for routine licences. Developers quote a build price within days, while business teams warn that legal rules differ by permit type and frontline staff expect demand spikes after elections. The sponsor asks what discovery and design must settle before procurement, so the council does not buy an elegant form system that breaks the first statutory deadline it meets.
+## Discover: proving the problem, demand, and evidence strength
 
-## What you need to know
+**Discover** answers "what real consumer problem is worth solving, for whom, and under what constraints?" before anyone quotes software or chooses a vendor. Strong discovery collects hard operational evidence rather than relying on one vivid executive anecdote:
 
-### Discovery proves the problem and demand
+- **Demand and failure volume**: 12 months of application counts, seasonal spikes, phone-queue abandonments, and rework rates by permit category.
+- **Observed frontline workarounds**: shadowing clerks during peak weeks to uncover hidden legal exceptions and informal spreadsheets.
+- **Hard constraints**: statutory deadlines, accessibility regulations, data-retention rules, and realistic staffing limits.
 
-Discovery identifies the consumer problem, the groups affected, current cost and pain, and the outcome worth funding. Evidence includes volumes, failure demand, legal constraints, staff workarounds, and user research. Discovery also tests whether demand is real, recurring, and sized correctly. Skipping discovery produces confident builds for invented problems, which is why exam scenarios place unclear demand early in the lifecycle.
+Crucially, disciplined discovery **grades evidence quality** and states what remains unknown. Design commits firmly where evidence is solid (statutory clocks) and keeps options flexible where uncertainty remains (new permit volume forecasts).
 
-In a scenario, look for evidence gathered before solution talk. Volumes, error causes, and statutory duties belong to discovery. Screens and suppliers belong later.
+## Design: shaping the full offering, not just screen mockups
 
-### Design fits outcome, context, and constraints
+**Design** translates validated discovery findings into an actionable blueprint covering all four dimensions. Interface screens are only a fraction of design; a complete design decision record defines:
 
-Design turns the discovered problem into an offering shape: outcomes, scope, interactions, roles, information needs, partner inputs, and measures. Good design respects law, accessibility, staffing reality, and supplier limits at the same time. It also decides what will not be offered, which protects scope during build. Design is not decoration or interface polish alone; it is the decision record that builders and operators inherit.
+| Design area | What it settles before procurement | Late failure prevented |
+|---|---|---|
+| **Outcomes & Scope Exclusions** | Exact permit families included, explicit exclusions, and target resident outcomes | Unbounded scope creep midway through software build |
+| **Legal & Accessibility Constraints** | Mandatory statutory timers, audit logs, and assistive-technology conformance | Launching a sleek portal that misses legal deadlines or fails accessibility audits |
+| **Operating Model & Roles** | Frontline clerk handoffs, escalation owners, peak-week staffing, supplier boundaries | Building software nobody is staffed or trained to operate |
+| **Prototypes of Hard Paths** | Lightweight prototypes tested with real residents and clerks on the two trickiest permit workflows | Discovering unworkable edge cases only after spending full build budget |
 
-Test design claims by asking which constraints were honoured and which exclusions were written. A design with no exclusions and no operating model will grow during build.
+## Keeping Discovery open after Design sign-off
 
-### Evidence quality gates the move from discover to design
+Discovery does not slam shut the moment a design document is approved. Early prototypes, supplier technical constraints, and early live support tickets inevitably uncover demand details missed during initial interviews. Treating discovery as an **ongoing feedback channel** lets teams adjust cheaply while changes are small, instead of defending flawed first assumptions until launch fails.
 
-Discovery produces findings of uneven quality. Interviews, ticket data, and observed workarounds carry different weight, and design built on thin evidence inherits the thinness. A disciplined discover stage grades its evidence, states confidence levels, and records what remains unknown. Design then commits hard where evidence is strong and keeps options open where it is weak. This grading prevents the common failure where a vivid anecdote launches an expensive build.
-
-Check whether discovery outputs state evidence strength and unknowns. Design should inherit confidence levels, not just conclusions.
-
-### Discovery continues after design
-
-Understanding demand is not a phase that ends when design starts. Prototype reactions, build constraints, and early operation all reveal demand details discovery missed. Treating discovery as an ongoing sensor network, fed by support themes and outcome measures, keeps design honest as reality arrives. Teams that close discovery early defend their first assumptions. Teams that keep listening revise cheaply, while revision is still possible.
-
-Keep discovery channels open after design sign-off. Late demand evidence is normal, and the lifecycle has loops built for it.
-
-### Stakeholder involvement improves both stages
-
-Consumers, frontline staff, risk owners, and suppliers reveal facts that documents hide. Workshops, shadowing, prototypes, and pilot data surface edge cases while change is cheap. Involvement must be structured, with decisions recorded and dissent preserved, or the loudest voice becomes the design. Discovery and design therefore need facilitation and evidence discipline, not only enthusiasm and sticky notes.
-
-Choose options that involve affected roles early and record their evidence. Late consultation after procurement usually functions as announcement, not design.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the permits discovery and design sprint and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Run discovery and design for the permits portal as a pre procurement evidence sprint.
-
-1. Collect twelve months of volumes, errors, phone demand, and statutory deadline performance by permit type.
-2. Shadow frontline staff through peak weeks and record informal workarounds with their causes.
-3. Interview residents, businesses, legal staff, and accessibility specialists about outcome requirements.
-4. Draft the offering scope with inclusions, exclusions, and legal checks for each permit family.
-5. Prototype the two hardest journeys and test them with real users and staff before procurement.
-6. Publish the design decision record with measures, owners, and unresolved risks for the sponsor.
+Similarly, involve residents, frontline staff, legal advisors, and accessibility specialists **early** and preserve dissenting evidence in the decision record. Consulting affected groups *after* procurement is signed turns design participation into a one-way announcement.
 
 ```text
-discovery evidence: volumes, failures, legal duties, workarounds
-design scope: outcomes, inclusions, exclusions
-constraints: statute, accessibility, staffing, suppliers
-prototype: two hardest permit journeys
-decision record: measures, owners, risks
+Pre-procurement Discover & Design decision record:
+- Discovery evidence:  12-month permit volumes, failure causes, post-election peak profile
+- Evidence confidence: High on statutory deadlines (legal verified); Medium on online shift rate
+- Design boundaries:   Building, event, and parking permits IN; heritage appeals OUT (phase 2)
+- Prototype proof:     2 hardest permit flows tested with residents, clerks, and screen readers
+- Gate to Acquire:     Named owner, operating model, accessibility pass, and unresolved risks logged
 ```
 
-The sprint reverses the quote first habit. Procurement now prices a defined offering instead of a guess. Frontline workarounds become design inputs, which protects the build from rediscovering them during transition. The sponsor can fund discovery findings with confidence because each claim traces to observed demand or duty.
+:::predict Predict before checking: a vendor offers a 20% discount if the council signs a fixed-scope portal contract this Friday before shadowing frontline clerks or checking permit-specific statutory deadlines. Why should the sponsor pause procurement?
+**Quoting and signing a build before Discovery and Design locks the council into pricing an unverified problem.** Hidden statutory clocks, accessibility mandates, and peak-week clerk constraints will surface mid-build as costly change orders or a portal that fails live compliance on day one.
+:::
 
-| Activity | Key output | Late failure prevented |
-|---|---|---|
-| Discover | Problem, demand, constraints | Building for invented need |
-| Design | Offering shape and boundaries | Scope growth during build |
-| Prototype | Tested hard journeys | Statutory deadline surprises |
+:::warning Common Discover and Design traps
+- **Jumping straight to vendor quotes**: an accurate price for the wrong scope is still wasted money.
+- **Equating design with UI polish**: screens alone cannot substitute for legal compliance, roles, operating capacity, and exclusions.
+- **Treating one vivid anecdote as validated demand**: grade evidence quality and explicitly record unknowns.
+- **Omitting explicit scope exclusions**: without written boundaries, every stakeholder assumes their edge case is included.
+- **Consulting frontline staff after contract signature**: late consultation announces decisions instead of catching flaws cheaply.
+:::
 
-## Common pitfalls
-
-- **Quoting a build before discovery.** A precise price for the wrong problem is still waste.
-- **Designing screens only.** Roles, law, data, and partners decide success as much as interfaces do.
-- **Consulting after procurement.** Late involvement announces decisions instead of improving them.
-- **Ignoring workarounds.** Staff shortcuts often encode real constraints the design must honour.
-- **Skipping exclusions.** Unbounded scope guarantees disputed build effort and timelines.
-
-## Exam focus
-
-- Place demand evidence before solution selection in discovery questions.
-- Judge design by outcomes, constraints, boundaries, and operating model together.
-- Involve affected roles early and preserve dissent in the record.
-- Use prototypes for hard journeys before committing procurement funds.
-
-## Summary
-
-- the permits discovery and design sprint Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Discovery proves the problem and demand**: Discovery identifies the consumer problem, the groups affected, current cost and pain, and the outcome worth funding.
-- **Design fits outcome, context, and constraints**: Design turns the discovered problem into an offering shape: outcomes, scope, interactions, roles, information needs, partner inputs, and measures.
-- **Evidence quality gates the move from discover to design**: Discovery produces findings of uneven quality.
-- **Discovery continues after design**: Understanding demand is not a phase that ends when design starts.
-- **Stakeholder involvement improves both stages**: Consumers, frontline staff, risk owners, and suppliers reveal facts that documents hide.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-3.2 checkpoints
+- Place **demand, volume, workaround, and constraint evidence (Discover)** strictly ahead of solution pricing or vendor selection.
+- Judge **Design** completeness across outcomes, operating roles, legal/accessibility constraints, measures, and **explicit exclusions**, not just user interface screens.
+- Involve consumers, frontline staff, and specialists early, prototype the hardest workflows first, and keep discovery feedback loops open into build and operation.
+:::

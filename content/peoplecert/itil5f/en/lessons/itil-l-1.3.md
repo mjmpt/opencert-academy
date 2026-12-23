@@ -22,85 +22,108 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Workplace Operations Escalation
+Regional office managers escalate a recurring payroll-week headache: staff cannot sign into shared printers, tickets bounce back and forth between Facilities, IT Identity, and an external print vendor, and the vendor insists its contract covers hardware repair only. Every group claims it completed its own queue, yet regional staff still cannot print payroll packets on time. Your task is to define a clear **service offering** with explicit boundaries and fix the broken **service interactions** between teams.
+:::
 
-A facilities and IT team supports a shared print and identity service for regional offices. Office managers complain that tickets bounce between teams, while the supplier says its contract covers devices only. Users experience broken sign in, locked accounts, and printers that fail during payroll week. The service owner must describe the offering in language each party can act on, showing who provides what, who consumes what, and where each handoff can lose time or accountability.
+## Packaging a service offering around consumer outcomes
 
-## What you need to know
+A **service offering** is a formal description of one or more services packaged to address the needs of a specific consumer group. A well-written offering removes scope arguments before an outage hits by explicitly stating five items:
 
-### An offering states value and boundaries
+1. **Target consumer group**: who is entitled to use the offering (regional office staff).
+2. **Intended outcome**: what the consumer achieves (reliable sign-in and printing during peak payroll week).
+3. **Included capabilities**: goods, access to resources, and service actions bundled together (identity troubleshooting, print queue access, managed printer repair).
+4. **Explicit exclusions**: what is NOT included (for example, personal home printer support).
+5. **Conditions of use**: prerequisites and agreed escalation paths.
 
-A service offering is the defined set of capabilities and outcomes made available to a consumer, with explicit boundaries. A useful offering statement names the consumer, the outcome, the included capabilities, the exclusions, and the conditions under which value is realised. Boundaries matter because a device only contract and a workplace outcome are different offerings with different costs. Most disputes about responsibility begin as vague offering language.
+Design packaging around **outcome completeness for the consumer**, not around how internal IT departments happen to be organized. When an offering lacks exclusions, every unanticipated request sparks finger-pointing; when an offering splits tightly coupled steps across uncoordinated silos, consumers are left assembling the service themselves.
 
-Write the offering so a new joiner can decide whether a request is inside scope. If two reasonable readers reach opposite answers, the boundary needs another sentence, not another meeting.
+## Tracing service interactions and accountable handoffs
 
-### Interactions create and consume value
+Value is not created by a static catalogue entry; it is realized through **service interactions** (requests, incident reports, changes, guidance, and daily usage) connecting the consumer, the provider, and supporting suppliers. Tickets bounce when each team optimizes its own box while nobody owns the handoff path.
 
-Value is realised through interactions. The provider offers capabilities, the consumer applies them to its own work, and partners may supply elements in between. Each interaction can add clarity or friction: a clear request form helps, a repeated password reset loses trust, and a silent supplier delay breaks the chain. Service interactions include requests, incidents, changes, advice, and usage itself, so the service record should show the path a user actually travels.
-
-Map the handoffs, not only the final state. Bouncing tickets are an interaction failure even when every team eventually does its own task well. The right answer repairs the handoff or names its owner.
-
-### Offerings are packaged for a consumer need
-
-A service offering is designed around a consumer need, not around the provider's internal catalogue. Packaging decides which capabilities travel together, which are optional extras, and which consumers must supply themselves. Good packaging keeps the outcome achievable with a coherent set of actions, goods, and access rights. Poor packaging forces consumers to assemble the service from fragments and then blame the provider when the joined result is incomplete. Exam scenarios test this by asking who owns the assembled outcome when parts come from several suppliers.
-
-Judge packaging by outcome completeness for the consumer, not by how tidy the provider catalogue looks.
-
-### Consumer and provider are roles, not buildings
-
-The same team can be a provider upward and a consumer downward. An office service consumes network and identity services while providing workplace outcomes to staff. This role view prevents confusion when internal teams charge, fund, or depend on each other. Roles also clarify who can accept risk, who judges experience, and who must be consulted before a change. Buildings and department names change; roles in a specific interaction stay usable.
-
-In a scenario, fix the roles for that interaction before judging an action. The supplier is a provider for device repair and a consumer of access credentials at the same time, and each role carries different duties.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the shared workplace offering statement and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Draft the offering statement and the interaction path for the shared workplace service, then test it against the payroll week failure.
-
-1. Name the consumer group, the outcome, and the monthly conditions under which the outcome matters most.
-2. List included capabilities and the two most disputed exclusions in plain words.
-3. Draw the request path from office user to service desk, identity team, network team, and supplier.
-4. Mark each handoff with a named owner and the evidence that travels with the ticket.
-5. Rewrite one bouncing ticket type as a single accountable path with a time limit for escalation.
-6. Publish the statement where requesters and suppliers both read it, and link it from the service record.
-
-```text
-offering: workplace sign in and printing for regional offices
-consumer outcome: staff work without access delay
-included: identity support, print repair, guided requests
-excluded: personal device repair (separate offering)
-handoff owner: service desk for user facing path
+```oca-walkthrough
+{
+  "id": "itil-l-1-3-interactions",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Service Interactions",
+  "title": "Eliminating bounced tickets with an accountable service interaction path",
+  "caption": "Value flows when roles, handoff evidence, and single-point user accountability connect provider, internal teams, and contracted suppliers.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "user", "role": "Consumer", "label": "Regional Staff" },
+    { "id": "desk", "role": "Handoff Owner", "label": "Service Desk" },
+    { "id": "idteam", "role": "Internal Provider", "label": "Identity Team" },
+    { "id": "vendor", "role": "Supplier", "label": "Print Vendor" }
+  ],
+  "edges": [
+    { "from": "user", "to": "desk", "label": "single intake" },
+    { "from": "desk", "to": "idteam", "label": "auth check" },
+    { "from": "idteam", "to": "vendor", "label": "device dispatch" }
+  ],
+  "steps": [
+    {
+      "label": "1. Consumer enters one clear offering boundary",
+      "note": "Regional staff report a payroll-week print sign-in failure through one published workplace offering rather than guessing between IT and Facilities.",
+      "activeNodes": ["user", "desk"],
+      "activeEdge": "user->desk",
+      "states": { "user": "Payroll blocked", "desk": "Owns user path" },
+      "badge": "Service Desk stays accountable for the consumer path end to end"
+    },
+    {
+      "label": "2. Structured evidence travels across internal handoff",
+      "note": "Service Desk captures user ID, printer ID, and sign-in error code once and routes to Identity Team with a defined escalation timer.",
+      "activeNodes": ["desk", "idteam"],
+      "activeEdge": "desk->idteam",
+      "states": { "idteam": "Verifies badge/SSO" },
+      "badge": "Clear handoff evidence prevents repeating questions to frustrated staff"
+    },
+    {
+      "label": "3. Contracted supplier executes scoped hardware repair",
+      "note": "Once Identity confirms credentials are valid, the device fault dispatches under the supplier contract while Service Desk tracks total restoration time for the office.",
+      "activeNodes": ["idteam", "vendor"],
+      "activeEdge": "idteam->vendor",
+      "states": { "vendor": "Repairs hardware" },
+      "badge": "Device contract supports the offering; provider owns the consumer outcome"
+    }
+  ]
+}
 ```
 
-The statement settles the supplier dispute by separating device repair from the wider workplace outcome. The handoff owner owns the user path even when specialist teams do the repair work. Exam scenarios reward that separation because it shows where accountability sits without denying that partners do real work inside the service.
+## Provider and consumer are interaction roles, not org-chart boxes
 
-| Element | Question it answers | Failure when missing |
-|---|---|---|
-| Offering boundary | What is included and excluded? | Scope disputes and bounced tickets |
-| Interaction path | How does value travel? | Handoffs lose evidence and time |
-| Role view | Who provides and who consumes here? | Accountability follows buildings |
+The same internal team routinely acts as a **provider** in one interaction and a **consumer** in another:
 
-## Common pitfalls
+| Interaction context | Role of Workplace IT | Role of Identity Team | Role of External Print Vendor |
+|---|---|---|---|
+| **Delivering regional office printing** | **Provider** (owns assembled outcome) | Supporting internal provider | **Supplier** (delivers contracted hardware repair) |
+| **Consuming SSO directory tokens** | **Consumer** | **Provider** | Not involved |
+| **Provisioning vendor technician badges** | **Provider** (grants temporary access) | Access authorizer | **Consumer** (consumes credential access) |
 
-- **Writing an offering with no exclusions.** Everything sounds included, so every failure becomes somebody else's fault.
-- **Mapping boxes but not handoffs.** Teams can look complete while the user path between them collapses.
-- **Treating departments as roles.** A team can provide one service and consume another in the same week.
-- **Letting the supplier define the user outcome.** A device clause does not cover sign in experience or payroll pressure.
-- **Keeping the statement in a slide deck.** Publish it in the service record where requesters act on it.
+Fixing roles per interaction clears up accountability instantly: the vendor supplies device repairs under contract, while the internal service provider remains accountable for assembling the complete workplace outcome for staff.
 
-## Exam focus
+```text
+Published offering record (Regional Workplace Sign-In & Printing):
+- Consumer:       Regional office employees
+- Outcome:        Staff sign in and print payroll packets without delay
+- Included:       Identity troubleshooting, print queue access, vendor hardware dispatch
+- Excluded:       Personal home printers (out of scope)
+- Handoff owner:  Service Desk owns end-to-end user communication and escalation timers
+```
 
-- State consumer, outcome, inclusions, and exclusions before judging scope questions.
-- Follow the interaction path when a scenario describes bouncing tickets or lost evidence.
-- Fix provider and consumer roles per interaction, not per department chart.
-- Choose the accountable handoff owner over the nearest specialist team.
+:::predict Predict before checking: an external printer supplier fulfills its hardware repair SLA in 4 hours, yet regional staff still waited 2 days because the ticket bounced between IT and Facilities with missing printer IDs. Who owns fixing the assembled user experience?
+**The internal service provider (and its named service owner).** The supplier fulfilled its scoped hardware deliverable, but assembling capabilities, handoffs, and end-to-end consumer outcomes belongs to the service provider offering the workplace service.
+:::
 
-## Summary
+:::warning Common service offering and interaction mistakes
+- **Publishing offerings without explicit exclusions**: vague boundaries turn every edge case into a departmental turf war.
+- **Designing boxes without handoffs**: individually fast teams still fail consumers when tickets bounce and drop context between queues.
+- **Confusing org-chart labels with interaction roles**: a team can provide one service upward while consuming network or identity services downward.
+- **Letting a narrow supplier contract define the consumer outcome**: hardware clauses do not substitute for end-to-end workplace accountability.
+:::
 
-- the shared workplace offering statement Start from the stated outcome, name the owner, and check the record that proves the result.
-- **An offering states value and boundaries**: A service offering is the defined set of capabilities and outcomes made available to a consumer, with explicit boundaries.
-- **Interactions create and consume value**: Value is realised through interactions.
-- **Offerings are packaged for a consumer need**: A service offering is designed around a consumer need, not around the provider's internal catalogue.
-- **Consumer and provider are roles, not buildings**: The same team can be a provider upward and a consumer downward.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-1.3 checkpoints
+- Define a **service offering** with clear consumer target, outcome, included capabilities, and **explicit exclusions**.
+- Recognize that **value is realized through service interactions**; bouncing tickets and lost handoff evidence are interaction failures requiring an accountable owner.
+- Assign **provider**, **consumer**, and **supplier** as dynamic **roles per interaction**, not permanent department titles.
+:::

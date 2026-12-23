@@ -22,93 +22,58 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Regional Energy Retailer Compliance Audit
+An internal audit of an energy retailer uncovers two years of uncoordinated regional decisions: regional managers signed independent vendor contracts, granted ad-hoc customer data-retention exceptions, and authorized risky weekend billing changes without central visibility. Every regional team acted with good intentions, yet the board cannot tell regulators who accepted total enterprise risk. Restoring **Governance** requires clear direction, explicit decision thresholds, and active assurance without dragging every routine operational ticket before an executive committee.
+:::
 
-An energy retailer discovers that regional teams approved their own supplier contracts, data retention exceptions, and weekend system changes for two years. Each decision made local sense, yet the organisation cannot answer who accepted total risk or whether regulators will see one coherent position. The board asks for governance that directs and oversees without turning every operational choice into a committee item, and for the enabling activities that keep direction real: policies, decision rights, performance review, and audit evidence.
+## Evaluate, Direct, and Monitor: what Governance owns (and does not own)
 
-## What you need to know
+**Governance** is the system by which an organization is **directed and controlled**. Inside the ITIL Value System, governance operates through three core duties:
+- **Evaluate**: review stakeholder needs, regulatory obligations, strategy, and current performance/risk evidence.
+- **Direct**: assign responsibility, set policies, define risk appetite, and establish clear **decision rights and thresholds**.
+- **Monitor**: track compliance, performance outcomes, and exception trends to verify policies actually work in practice.
 
-### Governance directs, oversees, and accounts
+Crucially, **governance is not daily operational execution**. When a governance board tries to micromanage routine tickets or approve minor standard changes, queues stall and teams hide work outside official channels. Conversely, when governance disappears, local teams accumulate invisible enterprise risk.
 
-Governance is the means by which an organisation directs and controls its activities. It sets direction aligned to strategy, defines decision rights and limits, oversees performance and risk, and ensures accountability. Governance does not run daily operations, and confusing oversight with execution slows both. The retailer failure is a governance failure precisely because local execution continued happily while total direction and accountability vanished.
+## Turning policies into operational reality through enabling activities and thresholds
 
-Classify board level direction, limits, and assurance as governance. Classify running a change or closing a ticket as execution inside governance limits.
+Policies only govern daily behaviour when backed by concrete **enabling activities** and **explicit numerical or risk thresholds** that every team can quote without phoning a committee:
 
-### Enabling activities make governance usable
+| Governance enabling activity | Practical question answered | Concrete energy-retailer control | Failure signal when missing |
+|---|---|---|---|
+| **Decision rights & structures** | Who may decide at regional, central, and board levels? | Regional authority for standard changes; central sign-off for billing schema; board for regulatory exposure | Untraceable approvals and conflicting contracts |
+| **Policies & risk thresholds** | Where does local autonomy end and escalation begin? | Spend caps, data-retention limits, error-budget caps, weekend change risk thresholds | Either universal bottlenecks or invisible local risk |
+| **Planning & prioritization** | Which demands receive scarce funding and staff? | Portfolio ranking tied to regulatory and customer risk | Regional pet projects starving mandatory compliance work |
+| **Monitoring & assurance** | Are limits respected and producing intended outcomes? | Monthly joint review of outcomes, exception logs, and audit evidence | Surprise regulatory audit failures |
+| **Policy & threshold learning** | Have our guardrails aged out of touch with reality? | Scheduled threshold reviews triggered by repeated exception patterns | Stale guardrails that teams silently route around |
 
-Governance works through enabling activities: defining structures and decision rights, setting policies, planning and prioritising, monitoring performance, managing risk, and ensuring compliance evidence. Each activity needs an owner and a rhythm. Prioritisation connects strategy to limited capacity. Monitoring connects outcomes to corrections. Risk and compliance activity connects appetite to decisions that approach limits.
+## Balancing freedom and control with risk-based escalation
 
-In a scenario, look for the missing enabling activity. Unapproved contracts point to decision rights. Surprise findings point to monitoring or evidence gaps.
-
-### Thresholds make governance operational
-
-Governance becomes real at thresholds: spend limits, risk levels, error budgets, and escalation triggers that everyone can quote without phoning a committee. Below threshold, teams act and learn. Above it, defined forums decide quickly with the right evidence. Thresholds replace both micromanagement and abdication. The absence of thresholds explains a familiar pattern in reviews: many people informed, nobody authorised, decisions arriving after the damage.
-
-In scenarios, look for the number or condition that forces escalation. Governance without thresholds is commentary.
-
-### Governance reviews its own thresholds
-
-Thresholds age. A spend limit set when projects were small chokes normal work years later, while a risk threshold written before a new regulation permits behaviour the organisation no longer accepts. Periodic governance review retires stale thresholds, adds missing ones, and checks that escalation paths still reach people with authority to decide. Governance that never reviews itself turns from enabler into archaeology that teams route around.
-
-Schedule threshold reviews with the same seriousness as audits. Stale guardrails are worse than none because they lend false confidence.
-
-### Governance balances freedom and control
-
-Good governance grants operational freedom inside explicit limits and reserves exceptions for accountable decision makers. Too little governance produces the retailer pattern of invisible local commitments. Too much produces queues where every small choice waits for senior blessing. The balance is risk based: routine work inside policy flows freely, boundary cases escalate with evidence, and patterns of exceptions trigger policy review.
-
-Choose risk based escalation over universal approval or universal freedom. Exam options reward the middle path with named limits and exception owners.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the retailer governance reset and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Design the retailer governance reset with decision rights, limits, and assurance rhythm.
-
-1. Inventory existing local approvals and classify each by risk, cost, and regulatory exposure.
-2. Publish decision rights: what regions decide alone, what needs central consent, what the board reserves.
-3. Set policy limits for contracts, retention exceptions, and weekend changes with named exception owners.
-4. Create a monthly performance and risk review that reads outcomes, exceptions, and audit evidence together.
-5. Route repeated exceptions into policy review so limits learn instead of merely blocking.
-6. Record every reserved decision in the governance register with rationale and review date.
+Good governance gives teams **fast autonomy below threshold** and **fast, evidenced escalation above threshold**:
+- **Below threshold**: routine work inside policy proceeds immediately without waiting for senior committees.
+- **Above threshold**: boundary cases escalate to a named exception owner with documented rationale and an expiry date.
+- **Repeated exceptions**: when the same policy generates frequent legitimate exceptions, governance treats that pattern as feedback to **review and update the threshold itself**, rather than forcing permanent workarounds.
 
 ```text
-decision rights: regional, central, board reserved
-limits: contracts, retention, weekend change
-monitoring: outcomes, exceptions, audit evidence
-risk appetite: stated, exceptions owned
-review rhythm: monthly, policy learning included
+Energy retailer governance reset:
+- Decision tiers:    Regional (standard ops) | Central (billing/vendor > $50k) | Board (statutory/data)
+- Exception rule:    Named exception owner + documented risk + mandatory 90-day expiry review
+- Threshold hygiene: Semi-annual audit retiring stale limits and adding new regulatory rules
 ```
 
-The reset restores direction without nationalising every choice. Regions keep speed inside published limits. Exceptions gain owners and evidence. Repeated exceptions teach the policy where reality has moved, which keeps governance legitimate instead of theatrical.
+:::predict Predict before checking: after an audit reveals unauthorized regional contracts, an executive proposes requiring the central board to personally approve every single IT purchase and change request above \$500. Why does this fail ITIL governance principles?
+**It confuses governance oversight with operational execution.** Forcing low-risk routine decisions through a central board creates severe approval queues, slows value delivery, and motivates teams to bypass controls. Effective governance uses **risk-based thresholds** that grant local freedom inside clear limits and reserve central review for material risk.
+:::
 
-| Governance element | Question answered | Failure when absent |
-|---|---|---|
-| Direction | Where are we heading? | Local plans drift apart |
-| Decision rights | Who may decide what? | Untraceable approvals |
-| Limits and policies | What freedom exists? | Hidden risk accumulation |
-| Monitoring and assurance | Is it working lawfully? | Surprise audit findings |
+:::warning Governance failure modes
+- **Confusing oversight with execution**: boards direct, set limits, and monitor; operational teams deliver within those limits.
+- **Writing policies with no thresholds**: vague directives ("be careful with data") leave nobody knowing when escalation is required.
+- **Leaving thresholds unreviewed for years**: outdated limits either choke normal operations or fail to block new regulatory risks.
+- **Ignoring repeated exceptions**: frequent exceptions signal an obsolete policy that needs updating, not merely stricter lecturing.
+:::
 
-## Common pitfalls
-
-- **Confusing governance with operations.** Oversight that runs tasks slows execution and blurs accountability.
-- **Approving everything centrally.** Universal queues teach teams to hide decisions instead.
-- **Setting limits with no owners.** Unowned exceptions become the real policy within weeks.
-- **Monitoring without consequences.** Reviews that never change limits or funding are theatre.
-- **Ignoring repeated exceptions.** Patterns signal policy that reality has outgrown.
-
-## Exam focus
-
-- Separate governance direction and oversight from operational execution.
-- Name decision rights, policy limits, and exception owners in governance answers.
-- Use risk based escalation inside clear limits.
-- Close the loop from monitoring evidence to policy learning.
-
-## Summary
-
-- the retailer governance reset Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Governance directs, oversees, and accounts**: Governance is the means by which an organisation directs and controls its activities.
-- **Enabling activities make governance usable**: Governance works through enabling activities: defining structures and decision rights, setting policies, planning and prioritising, monitoring performance, managing risk, and ensuring compliance evidence.
-- **Thresholds make governance operational**: Governance becomes real at thresholds: spend limits, risk levels, error budgets, and escalation triggers that everyone can quote without phoning a committee.
-- **Governance reviews its own thresholds**: Thresholds age.
-- **Governance balances freedom and control**: Good governance grants operational freedom inside explicit limits and reserves exceptions for accountable decision makers.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-4.3 checkpoints
+- Separate **Governance** (evaluate, direct, monitor, set decision rights and limits) from **operational execution**.
+- Look for **risk-based escalation**, explicit **thresholds**, and **named exception owners** rather than universal central approval or total local freedom.
+- Recognize that governance must **monitor and review its own thresholds** using exception trends and audit evidence.
+:::
