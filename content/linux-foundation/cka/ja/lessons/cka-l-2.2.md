@@ -6,92 +6,96 @@ title: "ConfigMapでworkloadの外部設定を管理する"
 summary: "literalやfileからConfigMapを作り、volumeや環境変数でmountし、利用側を安全に更新します。"
 ---
 
-## シナリオ
+:::brief 変更作業：イメージを変えずにレポート間隔を変更する
+在庫レポートサービスは `/etc/report-config` にある設定ファイルを読み取ります。同じワークロードの別のコンテナは、環境変数 `REPORT_LEVEL` を参照します。両方とも同じ Namespace にある ConfigMap から設定します。障害記録によるとファイルには変更が反映されましたが、環境変数は古い値のままです。2 通りの配布経路を区別して、実際にどのプロセスが更新後の設定を使ったか確認します。
+:::
 
-application設定がcontainer imageに含まれているため、環境ごとの小さな変更でもimageを再buildしなければなりません。teamはproperties fileを/etc/appにmountし、key valueを環境変数として渡すConfigMapに設定を移します。挙動を変えるにはimageを作り直さず、ConfigMapを更新してpodを再起動します。CKAでは複数の利用方法を問うため、ConfigMapは明示的なcompetencyです。
+## アプリケーションに合った受け渡し方法を選ぶ
 
-## 押さえておく知識
+ConfigMap は、機密情報として扱う必要のない設定を保持する Namespace 内の API オブジェクトです。`data` には UTF-8 文字列を、`binaryData` にはバイナリ値を格納します。リテラルやファイルの内容を値として使用できます。改行を含む設定ファイル全体を 1 つの `data` キーに格納して、ボリュームから読ませる方法もあります。`data` の値は文字列なので、アプリケーションが秒数として解釈する値も、YAML 上では `"30"` のように引用符で囲みます。
 
-### ConfigMapにkey value形式の設定を保存する
+Pod は `env[].valueFrom.configMapKeyRef` で個別の設定を読み取れます。ConfigMap のキーをアプリケーションの環境変数名に対応付けます。`envFrom` は ConfigMap からまとめて環境変数を取り込みます。環境変数名の形式や、名前が重複する場合の規則が適用されます。必要な値が少ない場合やアプリケーション側の名前が決まっている場合は、個別の参照を使います。アプリケーションにファイルを読ませる場合や、プロセスの動作とは別にファイルの反映を確認したい場合は、ボリュームを選択します。
 
-ConfigMapはstring keyのdataを保持します。literal、file全体、またはbinaryData内のbinary形式の値を登録できます。kubectl create configmap --from-literal、--from-file、宣言的YAMLの方法があります。ConfigMapはnamespace内のresourceで、同じnamespaceのpodから利用します。size limitがあるためbulk dataではなく設定値に使います。事例ではapplication.propertiesをfileから取り込み、feature flagをliteralとして同じConfigMapに置きます。mountと環境変数の参照先となるため、key名を一貫させます。
+| 参照方法 | 適した用途 | ConfigMap をその場で更新したときの影響 |
+|---|---|---|
+| `configMapKeyRef` | 1 つの値を指定の環境変数に渡す | 実行中のプロセスは起動時の値を保持 |
+| `envFrom` | 環境変数の名前に一致する複数の設定 | Pod を置き換えると新しい値が渡る |
+| ディレクトリに ConfigMap ボリュームをマウント | 1 つ以上の設定ファイルを読ませる | kubelet が投影ファイルを後から更新。プロセスによる再読込は別 |
+| `subPath` でボリューム上の単一ファイルをマウント | 同じディレクトリの既存ファイルを保つ | マウントしたファイルに後の変更は反映されない |
 
-ConfigMapのkeyは利用側との契約です。予測しやすい名前を付けます。
+権限のあるプログラムが API から ConfigMap を直接取得する構成もあります。通常の環境変数やボリューム参照では、オブジェクトは Pod と同じ Namespace に存在する必要があります。必須の参照は Pod を作成する前に用意します。任意設定にすると、見つからない設定があっても Pod が起動できるため、欠落時の既定値で安全に動くか確認してから使います。
 
-### Mountするとkeyごとにcontainer内のfileになる
+## 公式のボリューム例を使って 1 つのキーを投影する
 
-volume mountは各keyを指定path下のfileとして投影します。item mappingでkey名を変えたり、使うkeyを選んだりできます。ConfigMap keyの環境変数はcontainer開始時に値を注入します。envFromはすべてのkeyを一括で環境変数にします。mount fileはConfigMap変更後に内容が更新されますが、application側でreloadまたはrestartが必要です。環境変数は実行中containerでは更新されません。管理者はhot reloadできる設定をfileでmountし、起動時に読む設定には環境変数を使います。
-
-volume内のfileは後から更新され、環境変数は起動時の値に固定されます。reload方法に応じて選択します。
-
-### 更新時にrolloutの必要性を考える
-
-ConfigMapを変更してもpodは自動restartしません。fileを読むapplicationはreload処理が必要で、環境変数方式ではpodを再起動します。deployment rollout restartやpod template annotationにhashを付けることで更新後のrolloutを促せます。GitOpsではconfig checksumをtemplate annotationに付け、ConfigMap変更時に自動restartする方法があります。事例ではDeploymentにconfig hashをannotationとして持たせます。試験taskでは実行中container内でmount fileと環境変数を確認します。
-
-ConfigMapの変更だけではpodは再起動しません。rolloutを明示して連動させます。
-
-### Immutable optionで共有設定を保護する
-
-ConfigMapをimmutableに作成すると、変更を禁止し、多数のpodが共有する設定への誤操作を防げます。immutableでもpod開始時のvolume mountにはfileが投影されます。安全性を高める代わりに、更新には作り直しが必要です。事例では共有ConfigMapの誤編集がstagingからproductionへ波及したため、productionの重要設定をimmutableにします。namespace分離と併用すると影響範囲を制限できます。immutable fieldもCKAで必要な知識です。
-
-Immutable ConfigMapは更新を明示的に拒否します。それが望ましい場合もあります。
-
-検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。image再buildなしの設定変更ではkubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
-
-image再buildなしの設定変更は、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
-
-## 実践手順
-
-volumeと環境変数の両方から利用するConfigMapへapplication設定を移します。
-
-1. properties fileとliteral flagからConfigMapを作ります。
-2. Deployment templateでConfigMapをvolumeとしてmountします。
-3. 起動時の設定に使うkeyを環境変数へ注入します。
-4. pod templateにconfig checksumをannotationとして付け、変更時にrolloutさせます。
-5. ConfigMap更新後にmount内容とrolling restartを確認します。
+Kubernetes の[ConfigMap ボリュームのチュートリアル](https://v1-37.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#add-configmap-data-to-a-specific-path-in-the-volume)では、`items` のキーをファイル名に対応付けます。この例ではレポート用の設定に名前を変更し、別のキーを環境変数として読み取ります。検証用 Pod は機密性のない 2 つの設定を表示して終了します。`stage` Namespace を作成済みの許可された検証環境で使ってください。ディレクトリにボリュームをマウントすると、イメージ内に既にある同じパスのファイルが見えなくなるので、マウント先を別に用意します。
 
 ```yaml
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: app-config
-  namespace: production
+  name: report-settings
+  namespace: stage
 data:
-  application.properties: |
-    server.port=8080
-    feature.cache=v2
-  LOG_LEVEL: "INFO"
+  log-level: info
+  report.ini: |
+    interval=30
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: report-config-check
+  namespace: stage
+spec:
+  restartPolicy: Never
+  containers:
+    - name: check
+      image: registry.k8s.io/busybox:1.27.2
+      command: ["/bin/sh", "-c", "printf 'REPORT_LEVEL=%s\\n' \"$REPORT_LEVEL\"; cat /etc/report-config/worker.ini"]
+      env:
+        - name: REPORT_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: report-settings
+              key: log-level
+      volumeMounts:
+        - name: config
+          mountPath: /etc/report-config
+          readOnly: true
+  volumes:
+    - name: config
+      configMap:
+        name: report-settings
+        items:
+          - key: report.ini
+            path: worker.ini
 ```
 
-ConfigMapのひとつのkeyにproperties file全体、別keyにlog levelを保存します。選択したpathにmountするとkey名のfileが置かれます。環境変数投影はcontainer起動時にLOG_LEVELを読み込みます。ConfigMap更新でmount fileは更新されますが、環境変数利用側にはrestartが必要です。この違いを理解します。
+2 つの YAML ドキュメントを `report-config-check.yaml` に保存します。`report.ini` はデータのキーで、`worker.ini` はマウント先で見えるファイル名です。`items` に指定したのは 1 つのキーなので、`log-level` のファイルは作られません。Pod は別の環境変数参照から `log-level` を読み取ります。投影されたファイルはコンテナに対して読み取り専用です。設定は ConfigMap 側で変更するか、新しい版を作って参照先を更新します。
 
-| 利用方法 | 更新時の挙動 | 適した設定 |
-|---|---|---|
-| Volume mount | file内容が更新される | reload可能なfile設定 |
-| env valueFrom | container開始時に固定 | 起動時設定 |
-| envFrom | map全体を開始時に固定 | 単純な一括設定 |
-| Immutable map | 更新を拒否 | 共有する重要設定 |
+```bash
+kubectl apply -f report-config-check.yaml
+kubectl -n stage get pod report-config-check
+kubectl -n stage logs pod/report-config-check
+```
 
-## よくある落とし穴
+想定する出力は `REPORT_LEVEL=info` と `interval=30` です。この Pod は一度だけ設定を読み取って終了するため、後の変更を出力しません。稼働中のサービスを確認する場合は、稼働中の Pod のファイルを調べるか、アプリケーションを再読み込みして動作を確認します。起動時にだけファイルを読むアプリケーションでは、ファイルに変更が見えてもロールアウトが必要な場合があります。API から見える設定と、実行中のプロセスが利用する設定は別です。
 
-- **restartせず環境変数が更新されると考える。** 値は起動時に固定されます。podを再起動します。
-- **bulk dataをConfigMapに保存する。** size limitとetcd負荷が問題になります。設定値に限定します。
-- **別namespaceのConfigMapを参照する。** ConfigMapはnamespacedです。同じnamespaceで利用します。
-- **key名を気軽に変える。** mountや環境変数参照が壊れます。keyをAPI契約として扱います。
-- **rollout計画なしにlive ConfigMapを編集する。** fleetの一部だけ古い設定を読みます。意図した順序でrolloutします。
+## 変更をアプリケーション側から確認する
 
-## 試験のポイント
+ConfigMap を更新し、正しい Namespace で値を読み直します。ディレクトリマウントでは kubelet の同期とキャッシュ反映に時間がかかります。更新直後に変更が見えるとは限りません。設定のファイルを目的のコンテナで確認してから、アプリケーション側を調べます。新しい内容が見えてもレポート間隔が変わらない場合は、アプリケーションが設定を再読み込みできるか確認します。サポートされる方法が Deployment の再起動である場合は、承認された手順で行います。
 
-- literalとfileからConfigMapを作る。
-- item選択を含めてConfigMapをvolumeとしてmountする。
-- ConfigMapの値を環境変数に注入する。
-- 設定変更に合わせてrolloutを起動する。
+環境変数を使うワークロードでは、Pod テンプレートを更新するか、承認済みの再起動手順で Pod を置き換えます。`kubectl rollout restart deployment/<name>` は、現在のリソース参照を維持したまま Pod を作り直せます。宣言的なリリースでは、`report-settings-v2` のように版を含む名前の ConfigMap を作り、Deployment の参照を変更する方法もあります。これにより設定とテンプレートのリビジョンを対応付けられます。ロールバックや保存要件に必要な間は旧オブジェクトを残します。
 
-## まとめ
+不変の ConfigMap ではデータの上書きができないため、新しい ConfigMap を作り、利用側の参照を更新します。元の名前で削除と再作成を行うと、参照を持つワークロードに影響することがあります。版を含む名前を使えば、Pod の置き換え前に新旧設定を並べて確認できます。
 
-- image再buildなしで設定を変更する前に、現在のcluster状態を読み取ります。
-- **ConfigMapにkey value形式の設定を保存する。** literal、file全体、binaryDataを保持できます。
-- **Mountするとkeyごとにcontainer内のfileになる。** volume mountは各keyをpath下のfileとして投影します。
-- **更新時にrolloutの必要性を考える。** ConfigMapを変更してもpodは自動restartしません。
-- **Immutable optionで共有設定を保護する。** immutable ConfigMapは更新できず、共有設定の誤変更を防ぎます。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+Pod が起動しない場合は `kubectl -n stage describe pod report-config-check` のイベントを確認します。ConfigMap が存在しない場合、必須キーがない場合、コンテナイメージを取得できない場合を区別します。別の Namespace にだけ存在するオブジェクトは、名前の入力ミスと似た症状になります。Namespace、オブジェクト名、キーのパスを正確に調べます。参照元が正しく、稼働中の Pod でも古いファイルが見える場合は、キャッシュを疑う前に `subPath` を確認します。
+
+同じテンプレートとイメージを持つ 2 つの Pod でも、作成時刻が異なり、途中で同名の ConfigMap の値が変わると、読み込んだ値が異なる可能性があります。全レプリカで同じ設定が必要なら、ロールアウトの一部として設定を更新します。新しいリビジョンが同じ設定オブジェクトの版を参照していることを確認し、古いエンドポイントがサービスから外れてから整合したと判断します。
+
+:::predict API 上で `log-level` が変わりました。すでに稼働しているコンテナは `configMapKeyRef` から `REPORT_LEVEL` を設定しています。Pod を置き換えずに何が変わりますか。
+API の ConfigMap の値は変更されます。プロセスが起動時に受け取った環境変数はそのままです。新しい値を起動時に読み取らせるには Pod を置き換えます。
+:::
+
+:::exam-lens アプリケーションの入力形式を確認してから参照方法を選ぶ
+Namespace、キー、ファイル名を正確に合わせます。環境変数は起動時に値を渡し、ディレクトリマウントではファイルを更新できます。新しいファイルを読み直すかどうかはプロセス側で決まります。
+:::
