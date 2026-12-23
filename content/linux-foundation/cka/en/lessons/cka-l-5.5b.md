@@ -8,99 +8,114 @@ title: "Network debugging capstone: DNS, policies, and paths combined"
 summary: "Combine DNS, NetworkPolicy, endpoint, and routing evidence to solve multi-cause networking incidents."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
-    title: "Network Policies (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["NetworkPolicies allow you to specify rules for traffic flow"]
-  - url: https://kubernetes.io/docs/concepts/services-networking/service/
-    title: "Service (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Service abstraction enables this decoupling"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/
+    title: "Debugging DNS Resolution (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["nslookup kubernetes.default", "Check if the DNS pod is running"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/
+    title: "Network Policies (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["implicitly allowed", "both the egress policy"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+    title: "Debug Services (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Does the Service have any EndpointSlices?", "Does the Service work by IP?"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief A maintenance window leaves two consumers with different failures
+After a rollout, the scheduled report client cannot resolve any internal name. The invoice client resolves its API name yet still receives a connection failure. The release changed the report namespace's egress policy and rolled new invoice Pods. Determine what each symptom establishes and what checks can distinguish two faults.
+:::
 
-After a change window, three symptoms appear together: some pods fail DNS, one Service is unreachable, and a formerly allowed flow times out. Single cause theories keep failing. The administrator builds an evidence matrix across DNS, policies, endpoints, and node placement, discovering two independent faults from the same window plus one pre-existing selector error. Capstone debugging synthesises the networking curriculum.
+## Keep a separate baseline for each client
 
-## What you need to know
+Measure the same destination, port, and protocol before and after each configuration repair. Start by recording the client Pod identity, namespace, labels, node, DNS policy, and target Service. Run the tests from the affected workload when its container has the needed tools and you have approval. A debug Pod can have different labels, DNS settings, namespace, or node placement. Use it as a comparison and record those differences. If a debug Pod can reach something the workload cannot, identify which part of their traffic paths differs.
 
-### Multi-cause incidents need evidence matrices
-
-Change windows bundle independent faults routinely. The administrator tables each symptom against DNS answers, slice contents, policy allowances in both directions, and client node placement. Evidence cells eliminate theories per symptom rather than forcing one cause. The scenario matrix shows DNS egress denial for namespace A, empty slices in namespace B from selector drift, and correct policy denial behaviour mistaken for fault in namespace C. Matrix discipline prevents fixing one fault and declaring victory with two remaining.
-
-Table symptoms against layers. Independent faults hide in bundled windows.
-
-### Policy directionality explains half the matrix
-
-Egress allowance at source plus ingress allowance at destination jointly permit flows. DNS egress, database ingress, and return path implications each occupy matrix cells. The scenario timeout flow had egress allowed but destination namespace policy selected wrong pods by stale labels. Label drift after deployments renamed pods silently orphaned policies. Policy audits diff selectors against live pod labels periodically. Combined DNS and policy debugging is the most examinable networking synthesis in domain five.
-
-Both directions plus live labels. Policies select reality, not intentions.
-
-### Node placement scopes many network symptoms
-
-Client pod node determines kube-proxy behaviour, CNI plugin state, and anti-affinity outcomes. Repeating probes from pods on different nodes separates cluster wide faults from node local ones. The scenario one unreachable Service worked from two nodes and failed from the node with stale proxy state. Placement aware repetition is a five minute test saving hours of global guessing. Debug pods should be placed deliberately per test, using node selectors when needed.
-
-Repeat probes across nodes. Placement turns global mysteries into local faults.
-
-### Recovery verification reruns the whole matrix
-
-Fixes land per fault: DNS egress allowance, selector correction, kube-proxy restart. Each fix reruns its failing probe plus regression probes for previously passing flows. The administrator closes only when the full matrix matches intended connectivity, including intentionally denied flows still denied. Exam capstones grade final connectivity matrices, rewarding completeness over single symptom relief. Networking troubleshooting ends with proof tables, not vibes.
-
-Close incidents with full matrix passes, including expected denials.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the three fault change window, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the three fault change window as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Solve a three-symptom networking incident with an evidence matrix.
-
-1. Build the symptom and layer matrix from initial probes.
-2. Test DNS, slices, pod IP, and ClusterIP per affected flow.
-3. Audit NetworkPolicy selectors against live pod and namespace labels.
-4. Repeat key probes from pods on different nodes.
-5. Apply per-fault fixes and rerun the full matrix including denials.
+Check a known internal name from the affected report client. The [Kubernetes DNS debugging guide](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/#check-the-local-dns-configuration-first) tests `kubernetes.default` and reads the resolver configuration in the diagnostic Pod. These read-only commands adapt the guide to the existing report client. The name resolved by the known test still depends on the client's cluster DNS search configuration.
 
 ```bash
-kubectl exec deploy/probe-a -- nslookup postgres.database.svc.cluster.local
-kubectl get networkpolicy -A
-kubectl get endpointslices -n database
-kubectl get pods -A -o wide | head -20
-kubectl exec deploy/probe-a -- curl -s --max-time 5 http://api.production.svc.cluster.local/health
+kubectl -n reports exec report-client -- cat /etc/resolv.conf
+kubectl -n reports exec report-client -- nslookup kubernetes.default
+kubectl -n kube-system get service kube-dns
+kubectl -n kube-system get pods -l k8s-app=kube-dns -o wide
 ```
 
-Matrix probes begin with DNS from the affected namespace, policy listing across namespaces, and slice contents for the unreachable Service. Pod placement listing scopes node local theories. Service curls from separated clients confirm which faults persist after each targeted fix. Full reruns including denied flows close the incident with evidence rather than declarations.
+The DNS guide uses the `kube-dns` Service name and `k8s-app=kube-dns` label for its CoreDNS checks. Read the actual address in the Pod's resolver settings. Installations can use a node-local cache or a customized DNS path. Query the participating Service and Pods for that installation. For a known healthy comparator, ask whether the same internal name resolves through the expected server. Record whether the response indicates a timeout, a negative DNS response, or a valid but unexpected address. Each pattern suggests a different next check.
 
-| Evidence | Fault localised | Fix direction |
-|---|---|---|
-| DNS fails one namespace | Egress policy DNS denial | Allow CoreDNS egress |
-| Slices empty, pods ready | Selector label drift | Align Service selector labels |
-| One node only fails | kube-proxy stale state | Restart proxy on node |
-| Timeout with policies correct | Label drift orphaning policy | Audit selectors live |
+If a lookup returns a DNS response for the test cluster name but the application's name fails, compare the queried name, search suffix, and expected record. A test from a different namespace can resolve the same short name under that namespace's search suffix. In the ticket, retain one successful lookup and one failed lookup with the server and names included. If no query from that Pod receives a reply, compare resolver reachability with the healthy client before editing global DNS settings. A failure only during upstream resolution has another shape. Internal names can resolve while a forwarded external lookup fails, so verify the relevant name class before assigning the incident to internal DNS.
 
-## Common pitfalls
+## Compare egress and ingress with the admitted labels
 
-- **Single cause insistence.** Change windows bundle faults. Matrix every symptom.
-- **Policy YAML without live label audits.** Drift orphans intent silently. Diff reality.
-- **One placement probes.** Node faults masquerade as global. Repeat across nodes.
-- **Fixing one fault and closing.** Remaining faults stay hidden. Rerun full matrices.
-- **Skipping expected denial checks.** Overly open fixes pass applies. Verify denials still deny.
+NetworkPolicy depends on a supporting network plugin. Inspect policies selecting the source for egress and the destination for ingress. Isolation applies independently in each direction. Within an isolated direction, all applicable policy allow rules contribute to the allowed set. If both client egress and backend ingress are isolated, both sides must allow initiation of the intended connection. Replies to an allowed connection are implicitly allowed. A new connection in the opposite direction has its own policy decision.
 
-## Exam focus
+```bash
+kubectl get namespaces reports invoices kube-system --show-labels
+kubectl -n reports get pods --show-labels -o wide
+kubectl -n invoices get pods --show-labels -o wide
+kubectl -n reports get networkpolicies -o yaml
+kubectl -n invoices get networkpolicies -o yaml
+```
 
-- Build evidence matrices for multi-cause incidents.
-- Audit policy selectors against live labels.
-- Scope faults by client node placement.
-- Verify recovery with full connectivity matrices.
+For DNS, inspect the destination for the path that the source actually uses. A rule for TCP port 53 alone misses ordinary UDP queries in many clients. Account for UDP and TCP according to the cluster DNS deployment and its approved policy. Check the destination policies as applicable. Policy enforcement around translated Service addresses can depend on the plugin and traffic path, so check the real configuration and verify the permitted request. Update only the scope authorized for the workload. Then confirm name resolution from that original workload and verify a deliberately restricted path still behaves as required by the agreed policy.
 
-## Summary
+When reading selectors, check indentation in the admitted policy. A single peer with a namespace selector and a Pod selector requires both. Separate peer list entries represent alternatives, which changes the allowed set. Compare the namespace labels selecting the destination namespace with the Pods' actual labels. If the source Pod's labels fail to match an egress policy's top-level selector, that policy does not apply to it. A report that a flow timed out is a reason to run these checks and inspect the network implementation's authorized telemetry. It does not by itself identify a policy rule.
 
-- The three fault change window comes first: read current cluster state before changing anything.
-- **Multi-cause incidents need evidence matrices**: Change windows bundle independent faults routinely.
-- **Policy directionality explains half the matrix**: Egress allowance at source plus ingress allowance at destination jointly permit flows.
-- **Node placement scopes many network symptoms**: Client pod node determines kube-proxy behaviour, CNI plugin state, and anti-affinity outcomes.
-- **Recovery verification reruns the whole matrix**: Fixes land per fault: DNS egress allowance, selector correction, kube-proxy restart.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+In the report ticket, the authorized DNS traffic is part of the workload's operating contract. Review the existing effective allow rules before editing one manifest. An additional policy selecting the source might already allow that resolver. In that case the omission in one rule cannot explain the timeout on its own. If you have evidence of a separate client on the same node that uses the expected resolver, compare the exact namespace labels and selector matches for both clients. This controls for node placement while you investigate the policy difference.
+
+## Read the Service endpoints for the second symptom
+
+The invoice client's DNS success narrows its failure. Confirm the returned IP matches the intended invoice Service. Then check the Service selector, matched Pods, and EndpointSlices. The [Debug Services walkthrough](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/#does-the-service-have-any-endpointslices) uses the Service label to find the slices. Adapt the label and namespace as follows.
+
+```bash
+kubectl -n invoices get service invoice-api -o yaml
+kubectl -n invoices get pods --show-labels -o wide
+kubectl -n invoices get endpointslices -l kubernetes.io/service-name=invoice-api -o yaml
+```
+
+| Observed client | DNS result | Service evidence | Next verification |
+|---|---|---|---|
+| Report client | Known internal name times out | Independent of the invoice slices | Confirm resolver destination and the policy that applies to that client |
+| Invoice client | Name resolves to the intended address | No eligible members after rollout | Compare admitted Service selector with live Pod labels and port names |
+| Comparable client on another node | Same resolver and applicable policy | Same current slice data | Compare the node's Service path if only one client still fails |
+
+Slice data can identify a selector fault even while a DNS incident persists elsewhere. Confirm which release owns each label before changing the selector. If disabling a broad policy or reverting an unrelated workload makes a symptom disappear, the intervention may affect multiple paths and gives weaker evidence. A narrow, reviewed correction and repeated checks for both original clients better identify what recovered.
+
+If invoice Pods are correctly selected but their slice entries are unready, investigate readiness evidence at the affected replicas. Check the probe's failure reason and its underlying dependency before treating the selector as the cause. Check whether rollout state includes older replicas and whether the corresponding slices contain ready backends during the update. Recording addresses and their conditions at the time of each probe gives the next operator a way to distinguish a brief readiness transition from a persistent selector drift.
+
+## Decide what the two observations prove
+
+```oca-lab
+{
+  "id":"cka-l-5-5b-network-evidence",
+  "type":"branch",
+  "title":"Separate DNS reachability from a missing backend",
+  "prompt":"A report Pod times out on the documented DNS probe. An invoice Pod resolves its target name, but the invoice Service has zero eligible endpoints.",
+  "trademark":"Browser simulation based on Kubernetes documentation. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with The Linux Foundation.",
+  "start":"dns",
+  "nodes":{
+    "dns":{
+      "prompt":"A comparable report Pod reaches the resolver. The affected report Pod is newly selected by an egress policy. What should you compare?",
+      "choices":[
+        {"label":"Check the affected Pod's DNS destination and applicable egress rules","verdict":"best","next":"invoice","outcome":"The simulated policy omits the report client's configured resolver","explain":"Check the actual Pod and destination before preparing a rule for the required DNS traffic."},
+        {"label":"Rename the invoice Service to fix both clients","verdict":"avoid","outcome":"The report client's known DNS query still times out","explain":"Changing a different Service name does not measure the report client's DNS reachability."}
+      ]
+    },
+    "invoice":{
+      "prompt":"The invoice Service selects app=invoice-api, while the new Pods only carry app=billing-api. What verifies the intended recovery?",
+      "choices":[
+        {"label":"Correct the selector or labels in the source and verify the slice and original request","verdict":"best","outcome":"The correct Pods appear and the original invoice request succeeds","explain":"The EndpointSlices confirm selection. The original request confirms the client traffic path."},
+        {"label":"Close both incidents after the report client's first successful lookup","verdict":"avoid","outcome":"The invoice client still has no eligible backends","explain":"The DNS change says nothing about the invoice Service's member selection."}
+      ]
+    }
+  }
+}
+```
+
+Reserve node-level inspection for differences that follow node placement after confirming comparable client policy, backend membership, and traffic policy. A node comparison can distinguish a local symptom, but the responsible component depends on how that cluster implements DNS, Pod networking, and Services. Record the two repaired configurations independently. Repeat the known DNS check and the original application request from the report client. Repeat the invoice DNS query, slice check, and original application request. Keeping those results tied to the same clients makes the recovery review reproducible.
+
+:::exam-lens Track the two client paths independently
+DNS success and endpoint eligibility answer different questions. Verify policies using live selectors and confirm each outcome from the workload that experienced the failure.
+:::

@@ -8,97 +8,109 @@ title: "Node incidents in practice: pressure, eviction, and recovery"
 summary: "Handle memory and disk pressure evictions, recover nodes, and verify workloads reschedule correctly."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
     title: "Node-pressure Eviction (Kubernetes)"
-    checked: 2026-12-13
+    checked: 2026-12-23
     expect: ["node-pressure eviction", "Pod Priority"]
-  - url: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/cluster-administration/logging/
     title: "Logging Architecture (Kubernetes)"
-    checked: 2026-12-13
+    checked: 2026-12-23
     expect: ["Log rotation"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/
+    title: "Safely Drain a Node (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["--ignore-daemonsets", "kubectl uncordon"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/crictl/
+    title: "Debugging Kubernetes nodes with crictl (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["crictl ps -a"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Local storage on a worker is under pressure
+Several report Pods disappeared from `worker-east-2` during a busy import window. New replicas started elsewhere, but the worker still reports DiskPressure. A separate service logs an `OOMKilled` restart on a different node. Identify the node-level condition, the resource signal that reached the threshold, and the recovery checks for each workload. The similar timing does not establish a common trigger.
+:::
 
-A node under disk pressure evicts pods mid-incident while memory pressure threatens the API tier. Logs fill disks with preventable rotation failures. The administrator frees image cache, fixes log rotation, checks memory requests and pod priority, and watches workloads reschedule to healthy nodes. Node recovery operations complete the troubleshooting pair with cluster conditions.
+## Read the eviction signal before choosing a remedy
 
-## What you need to know
+The kubelet monitors signals including available memory, filesystem space, free inodes and available process IDs. The [Kubernetes node-pressure eviction reference](https://v1-37.docs.kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/) explains how a threshold can trigger resource reclamation and eventual Pod eviction. DiskPressure can result from low free bytes or low free inodes. A filesystem holding many small files can run short of inodes before the space report looks full. Check both readings for the filesystem that holds the relevant runtime data, logs, or local volumes. Verify its mount and use the node's approved diagnostics.
 
-### Pressure conditions trigger kubelet eviction
+A pressure condition is different from the outcome of an individual container restart. If a container's last termination reason shows `OOMKilled`, inspect its limits and workload behavior together with node memory evidence. A container-level limit can lead to this status without a Node MemoryPressure condition. By contrast, a Pod whose status reports eviction during kubelet resource pressure was terminated as a Pod. A controller can replace it with a new Pod. The recreated Pod has its own identity, and its absence of restarts does not prove that the original problem disappeared.
 
-Under memory pressure, kubelet ranks eligible pods by whether usage exceeds requests, pod Priority, and usage relative to requests. QoS classes provide a useful clue, but BestEffort is not guaranteed to be evicted before every Burstable pod in all cases. DiskPressure can indicate low space or too few free inodes. For disk space, check which filesystem crossed its threshold. The storage counted against each pod depends on the filesystem layout. For inode or PID starvation, relative pod priority determines the order. Review the node-pressure eviction documentation before inferring the victim order from QoS alone. The scenario disk pressure came from unrotated container logs and stale images consuming nodefs. Reading eviction events in pod status explains missing pods better than controller suspicion.
+| Observation | Evidence to collect | Typical owner of the remedy |
+|---|---|---|
+| DiskPressure and low free bytes | Filesystem, runtime storage, images, logs and volumes | Node or workload operator |
+| DiskPressure and low free inodes | Mount and source of unexpected small files | Node or workload operator |
+| MemoryPressure and evicted Pods | Node availability, Pod usage and requests, and eviction event | Capacity and workload owner |
+| Container last state `OOMKilled` | Container limit, last state, and usage before the restart | Workload owner with node operator if other workloads are affected |
+| Ready again but still unschedulable | Saved cordon state and the maintenance ticket | Administrator returning capacity to service |
 
-Identify the scarce resource before you predict the eviction order. Pod status records eviction reasons.
+The kubelet attempts reclamation before evicting user Pods where possible. Its choices depend on filesystem layout. For example, reclaiming unused images addresses a dedicated image filesystem, while Pod logs can consume storage on another filesystem. Inspect the location with evidence before choosing a cleanup or rotation change. The [Kubernetes logging architecture](https://v1-37.docs.kubernetes.io/docs/concepts/cluster-administration/logging/#log-rotation) describes kubelet log rotation. Use local configuration and measured growth to verify whether rotation is active and sufficient. Kubernetes log rotation is separate from application files written into a volume.
 
-### Recovery frees real resources, not hopes
+The kubelet uses each candidate's usage relative to requests and Pod Priority when ranking many resource evictions. Quality of Service may help predict some memory cases. It is not the selection algorithm, and disk usage follows separate filesystem accounting. For inode or PID starvation the kubelet uses relative priority because those resources have no Pod requests. Check event history for a particular Pod instead of assuming that a Guaranteed Pod can never be evicted. If node pressure persists after moving an affected workload, the workload might not be the only consumer of the resource.
 
-Disk recovery clears unused images with crictl or runtime tools, rotates or caps logs, and removes orphaned data after ownership checks. Memory recovery requires workload rightsizing or node capacity changes. Kubelet garbage collection thresholds for images and containers run automatically but cannot fix unbounded log growth. The administrator fixes log rotation configuration that allowed unbounded growth, then clears cache. Conditions clear when thresholds pass, proving recovery mechanically.
+Compare the values with the node's configured eviction thresholds. A soft threshold requires the eviction signal to stay beyond the threshold over a configured grace period before the kubelet acts. A hard threshold has no associated grace period and can cause immediate Pod termination. Expected thresholds can differ between environments and between signals. Read the actual kubelet configuration and record which filesystem and threshold were involved. Changing an eviction threshold does not increase storage capacity, reduce retention, or address the source of growth. Confirm the application owner and node owner agree on the cause before deciding where to make a durable change.
 
-Free the resource that pressured the node. Conditions clear as proof.
+## Inspect the saved state and the host independently
 
-### Rescheduling must land within disruption budgets
-
-Evicted managed pods recreate on other nodes through controllers, respecting PodDisruptionBudgets during voluntary moves but not under forced evictions where availability already suffered. Capacity on surviving nodes decides placement speed. Cordon during recovery prevents refilling the sick node. The scenario watches API replicas reconverge on healthy nodes within PDB limits after disk recovery. Verification combines node conditions Ready with deployment availability targets met.
-
-Controllers reschedule evicted pods. Budgets bound voluntary disruption, not faults.
-
-### Post-incident hardening prevents recurrence
-
-Log rotation limits per container, image garbage collection thresholds, node alerts on pressure conditions, and request sizing from usage all emerge from the incident. The administrator files hardening changes with the same rigour as the fix. CKA scenarios grade immediate recovery, but professional practice records preventive actions. Node incident reviews convert one noisy node into fleet wide resilience improvements. Troubleshooting competency includes closing the loop organisationally.
-
-Incidents end with hardening tickets, not just green dashboards.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the disk pressure eviction storm, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the disk pressure eviction storm as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Recover a disk-pressured node and verify workload reconvergence.
-
-1. Identify pressure condition and evicted pods with reasons.
-2. Free image cache and fix unbounded log growth on the node.
-3. Watch pressure conditions clear in describe node output.
-4. Verify evicted workloads rescheduled within availability targets.
-5. File hardening actions for rotation, thresholds, and alerts.
+The following read-only checks build on the [Kubernetes cluster troubleshooting task](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/) and use ticket names. Read the Pod before evicted objects or events are removed from the API. On an authorized Linux node, the example host checks report available disk bytes and inodes for the known storage paths. Use your cluster's actual paths. The `crictl ps -a` form comes from [the official CRI debugging guide](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/crictl/), and needs the approved local runtime endpoint configured.
 
 ```bash
-kubectl describe node node3 | grep -A10 Conditions
-kubectl get pods -A --field-selector=status.phase=Failed
-ssh node3 df -h && ssh node3 crictl images | head
-kubectl get nodes -w
+kubectl describe node worker-east-2
+kubectl -n reporting describe pod report-worker-7d9c
+kubectl get pods -A --field-selector spec.nodeName=worker-east-2 -o wide
 ```
 
-Conditions confirm disk pressure as the eviction trigger. Failed pod inspection shows eviction reasons recorded by kubelet. Node disk and image listing quantify the local resource fault. Watching nodes during recovery proves condition clearance, while deployment status in the full workflow confirms replica reconvergence elsewhere.
+```bash
+df -h /var/log /var/lib/kubelet
+df -i /var/log /var/lib/kubelet
+sudo crictl ps -a
+```
 
-| Pressure | Victim order | Recovery lever |
-|---|---|---|
-| MemoryPressure | Request overage, Priority, and usage relative to requests | Rightsize workloads or add capacity |
-| DiskPressure | Low free space or inodes on a monitored filesystem | Images, logs, orphan data |
-| PIDPressure | Few available process IDs | Leaking workloads identified |
+A node path and a Pod data path can be backed by different mounts. Compare the filesystem identifiers in the two `df` reports. Inspect runtime paths only after identifying where the node records image or writable-layer usage. `crictl ps -a` lists containers and their current state, including exited containers; it does not measure storage consumption. A quiet container list cannot rule out log files or data on another mount.
 
-## Common pitfalls
+## Select the next check
 
-- **Restarting evicted pods onto sick node.** Pressure evicts again. Cordon until recovered.
-- **Deleting logs without rotation fix.** Growth recurs within hours. Cap generation sources.
-- **Blaming controllers for evictions.** Kubelet acted on conditions. Read pod status reasons.
-- **Ignoring QoS in victim surprises.** QoS is only one clue to ranking. Check request values, Priority, and usage.
-- **Closing incidents without hardening.** Preventable pressure returns. File preventive actions.
+```oca-lab
+{
+  "id":"cka-l-5-1b-pressure-evidence",
+  "type":"branch",
+  "title":"Find the resource behind DiskPressure",
+  "prompt":"The report worker is under DiskPressure. Work from the failing signal to a verified recovery.",
+  "trademark":"Browser simulation based on Kubernetes documentation. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with The Linux Foundation.",
+  "start":"pressure",
+  "nodes":{
+    "pressure":{
+      "prompt":"The node still has free space in bytes and reports DiskPressure. What should you check next?",
+      "choices":[
+        {"label":"Check free inodes on the runtime and log filesystems","next":"recovery","verdict":"best","outcome":"The log filesystem is short on inodes","explain":"DiskPressure covers both available bytes and free inodes. Locate the affected filesystem and identify which workload or process creates the files."},
+        {"label":"Raise the Pod memory limit","verdict":"avoid","outcome":"The node still has the same disk condition","explain":"A container memory limit does not restore filesystem capacity or free inodes."}
+      ]
+    },
+    "recovery":{
+      "prompt":"The owner fixed the file rotation on the affected filesystem. What evidence proves recovery?",
+      "choices":[
+        {"label":"Recheck inode pressure, scheduling status and replacement readiness","verdict":"best","outcome":"The pressure is gone and the service is available","explain":"Verify enough filesystem headroom and the original condition disappearing. A Ready replacement behind the Service restores the workload path."},
+        {"label":"Close the incident as soon as the cleanup command exits","verdict":"avoid","outcome":"Node and application recovery are unverified","explain":"The command result alone does not measure the node condition or workload behavior."}
+      ]
+    }
+  }
+}
+```
 
-## Exam focus
+## Bring capacity back after the underlying condition clears
 
-- Interpret pressure conditions and eviction reasons.
-- Free node resources at their real sources.
-- Verify workload rescheduling and availability recovery.
-- Harden nodes against recurrence after incidents.
+If an approved maintenance window requires moving workloads, follow the [Kubernetes drain procedure](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/) and review PodDisruptionBudgets, DaemonSets and data on local or ephemeral volumes first. Draining through the Eviction API is distinct from the kubelet's pressure eviction. A PodDisruptionBudget can limit voluntary drain disruption. It does not prevent an involuntary node-pressure eviction.
 
-## Summary
+For the report workload, recheck free inodes and the pressure condition after the file rotation change. Observe a new sampling interval at expected load before returning the node. If it was cordoned, uncordon when authorized, then check whether replacement Pods scheduled and became Ready on suitable workers. Trace the healthy endpoint through the Service and confirm a representative request. For the memory-related restart, independently verify that the container no longer reaches its limit and confirm that the revised settings still fit the node's allocatable resources.
 
-- The disk pressure eviction storm comes first: read current cluster state before changing anything.
-- **Pressure conditions trigger kubelet eviction**: Under memory pressure, kubelet ranks eligible pods by whether usage exceeds requests, pod Priority, and usage relative to requests. QoS classes provide a useful clue, but BestEffort is not guaranteed to be evicted before every Burstable pod in all cases.
-- **Recovery frees real resources, not hopes**: Disk recovery clears unused images with crictl or runtime tools, rotates or caps logs, and removes orphaned data after ownership checks.
-- **Rescheduling must land within disruption budgets**: Evicted managed pods recreate on other nodes through controllers, respecting PodDisruptionBudgets during voluntary moves but not under forced evictions where availability already suffered.
-- **Post-incident hardening prevents recurrence**: Log rotation limits per container, image garbage collection thresholds, node alerts on pressure conditions, and request sizing from usage all emerge from the incident.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+Recover with the smallest approved change that restores sustained capacity. If diagnostic logs occupy the pressured filesystem, confirm the required incident retention and the forwarding destination before changing rotation. If a batch application is writing disposable intermediate files, verify the paths and ownership with that team. Local temporary volumes and persistent claims have different lifecycles. Treat cleanup of data used by the current workload as an application operation, and verify any restoration outside the affected worker if it is still unstable. Capture the free-byte and inode readings both before and after the change so the ticket can show the difference under comparable load.
+
+In this incident, the disks and the memory restart have separate completion criteria. The pressured node should stay within bounds while processing new input. The restored reporting replicas should read their dependencies and return a valid result. For the other service, use the container's new state and a representative request volume to verify that the limit and request values do not produce a repeat termination or a placement problem. This separation prevents a healthy node listing from hiding a continued failure on the second workload.
+
+:::exam-lens Distinguish node pressure from a container limit
+Identify the resource and the actual signal. Verify eviction or restart using Pod details, restore capacity under the applicable maintenance procedure and prove application readiness separately.
+:::
