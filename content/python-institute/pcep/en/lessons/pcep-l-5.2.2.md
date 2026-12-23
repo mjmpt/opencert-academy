@@ -26,74 +26,46 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Capacity Sizing Ticket: Buying Enough Disks Without Under-Provisioning
+An infrastructure planner must store 21 backups of 48 GB each (`1,008 GB` total) onto 1,000 GB disks. Dividing `1008 / 1000` gives `1.008`: rounding to the nearest integer (`round(1.008) == 1`) under-provisions storage and causes nightly backups to fail, whereas `math.ceil()` guarantees 2 whole disks. Meanwhile, computing how many complete 48 GB backups fit onto one 1,000 GB disk (`20.83`) requires rounding down (`math.floor()` -> `20`). Knowing exact rounding directions, especially on **negative numbers**, is a core PCEP-30-03 skill.
+:::
 
-An infrastructure team sizes storage. A 1,000 GB disk must hold 48 GB backups, and the planner needs the number of disks to buy for 21 backups of that size, always rounded up, never down. Another script computes the radius of a circular chart from its area. Rounding up, rounding down and square roots are all in the `math` module, and the three rounding functions give different answers for the same number, especially a negative one.
+## Directional rounding: `ceil()`, `floor()`, and `trunc()`
 
-## What you need to know
+All three functions in `import math` return an **`int`** (never a `float`) and move in a fixed direction rather than toward the nearest neighbor:
 
-### Using the module
+- **`math.ceil(x)`**: smallest integer `>= x` (rounds **up**, toward $+\infty$).
+- **`math.floor(x)`**: largest integer `<= x` (rounds **down**, toward $-\infty$).
+- **`math.trunc(x)`**: drops the fractional part (rounds **toward zero**, identical to `int(x)`).
 
-The module is part of the standard library. Load it with `import math` and call the functions with the prefix, for example `math.sqrt(16)`. You may also import single names: `from math import ceil, floor`.
+### Positive vs negative number comparison (high-frequency exam table)
 
-### Rounding up with ceil()
+| Input `x` | `math.ceil(x)` (toward $+\infty$) | `math.floor(x)` (toward $-\infty$) | `math.trunc(x)` / `int(x)` (toward `0`) | Built-in `round(x)` (nearest, ties to even) |
+|---|---|---|---|---|
+| `2.1` | `3` | `2` | `2` | `2` |
+| `2.5` | `3` | `2` | `2` | **`2`** (even neighbor) |
+| `2.9` | `3` | `2` | `2` | `3` |
+| `3.5` | `4` | `3` | `3` | **`4`** (even neighbor) |
+| `-2.0` | `-2` | `-2` | `-2` | `-2` |
+| **`-2.5`** | **`-2`** | **`-3`** | **`-2`** | **`-2`** (even neighbor) |
+| **`-2.9`** | **`-2`** | **`-3`** | **`-2`** | **`-3`** |
 
-`math.ceil(x)` returns the **smallest integer greater than or equal to** `x`. It rounds **up**, toward positive infinity. The result is an `int`.
+Notice the key exam pattern:
+- For **positive** numbers, `floor(x)` and `trunc(x)` always agree (`2.9` -> `2`).
+- For **negative** non-integers, `ceil(x)` and `trunc(x)` agree (`-2.5` -> `-2`), while **`floor(x)` goes one step more negative (`-3`)** because `-3 < -2.5 < -2`.
 
-- `math.ceil(2.1)` is `3`.
-- `math.ceil(2.0)` is `2`.
-- `math.ceil(-2.5)` is `-2`, because `-2` is the smallest integer that is not below `-2.5`.
+## Square roots (`math.sqrt`) and mathematical constants
 
-### Rounding down with floor()
+- **`math.sqrt(x)`** **always returns a `float`**, even for perfect squares: `math.sqrt(16)` returns `4.0` (`<class 'float'>`), `math.sqrt(0)` returns `0.0`.
+- Passing any **negative number** (`math.sqrt(-4)`) raises **`ValueError`** (`math domain error`), because real square roots require $x \ge 0$.
+- **`math.pi`** (`3.141592653589793`) and **`math.e`** (`2.718281828459045`) are float **constants** (module attributes), **not functions**; calling `math.pi()` raises `TypeError: 'float' object is not callable`.
 
-`math.floor(x)` returns the **largest integer less than or equal to** `x`. It rounds **down**, toward negative infinity, and returns an `int`.
+## Comparing `math` functions with built-in `round()`, `int()`, and `//`
 
-- `math.floor(2.9)` is `2`.
-- `math.floor(-2.5)` is `-3`.
+- **`round(x)`** uses **banker's rounding (round half to even)**: exact `.5` midpoints pick the nearest **even** integer (`round(2.5) == 2`, `round(3.5) == 4`, `round(-2.5) == -2`). Passing a second argument (`round(3.14159, 2)`) returns a `float` rounded to 2 decimal places (`3.14`).
+- **Floor division (`a // b`)** behaves like `math.floor(a / b)` on exact quotients (rounding toward $-\infty$, so `-5 // 2 == -3`), while staying in arbitrary-precision integer arithmetic without float precision loss on huge numbers. Ceiling division with pure integers can be written `-(-a // b)`.
 
-### Removing the fraction with trunc()
-
-`math.trunc(x)` cuts off the fractional part and keeps the integer part. It rounds **toward zero**.
-
-- `math.trunc(2.9)` is `2`.
-- `math.trunc(-2.5)` is `-2`.
-
-For positive numbers `floor` and `trunc` agree. For negative numbers they differ, and this is a favorite exam topic.
-
-| `x` | `ceil(x)` | `floor(x)` | `trunc(x)` |
-|---|---|---|---|
-| `2.1` | `3` | `2` | `2` |
-| `2.9` | `3` | `2` | `2` |
-| `-2.5` | `-2` | `-3` | `-2` |
-| `-2.0` | `-2` | `-2` | `-2` |
-
-### Square root with sqrt()
-
-`math.sqrt(x)` returns the square root as a **float**, always: `math.sqrt(16)` is `4.0`, and `math.sqrt(2)` is `1.4142135623730951`. A negative argument raises `ValueError` (the message says that a nonnegative input is expected), because the result would not be a real number. The same result is available as `x ** 0.5`.
-
-### Constants
-
-`math.pi` is the ratio of a circle's circumference to its diameter, `3.141592653589793`, and `math.e` is the base of natural logarithms, `2.718281828459045`. They are variables, so they are written without parentheses.
-
-### How these relate to round() and int()
-
-The built-in `int(x)` truncates toward zero, like `math.trunc`. The built-in `round(x)` rounds to the nearest integer, and when the fraction is exactly one half it picks the **even** neighbor: `round(2.5)` is `2`, `round(3.5)` is `4`, and `round(-2.5)` is `-2`. `round(x, n)` keeps `n` decimals. The `math` functions never round to a nearest value, they always go in one direction.
-
-### Why rounding direction matters in practice
-
-Rounding is not a cosmetic choice. When you plan capacity, round **up**: a server that needs 2.1 CPU cores needs 3, because three cores is the smallest whole number that is enough. When you count complete units that fit into a space, round **down**: 20.83 backups on a disk means 20 backups. When you only want to drop decimals from a measurement, `trunc` keeps the integer part. Choosing the wrong direction gives a plan that is too small or a count that is too large, and the error is easy to miss because the code runs without complaint.
-
-### Integer division as an alternative
-
-For integer operands `a` and nonzero `b`, the floor division operator `a // b` rounds the quotient down toward minus infinity. For values whose `/` result is exactly representable, `a // b` agrees with `math.floor(a / b)`. With very large integers, `/` converts to a float and can lose precision, so `//` is the safer choice for integer results. Rounding up can be written with integers only as `-(-a // b)`.
-
-### Checking results
-
-When you test a rounding rule, try at least one value just below a whole number, one exactly on it and one negative value. For example `2.9`, `3.0` and `-2.5` separate `ceil`, `floor` and `trunc` clearly. Writing the expected results beside the code, as in the table above, catches a swapped function name quickly.
-
-## How it works in practice
-
-Sizing the storage:
+## Sizing storage and handling domain errors in practice
 
 ```python
 import math
@@ -102,101 +74,51 @@ backups = 21
 backup_gb = 48
 disk_gb = 1000
 
-total_gb = backups * backup_gb
-disks = math.ceil(total_gb / disk_gb)
-per_disk = math.floor(disk_gb / backup_gb)
+total_gb = backups * backup_gb            # 1008
+disks_needed = math.ceil(total_gb / disk_gb)     # 2 (never under-provision)
+fits_per_disk = math.floor(disk_gb / backup_gb)  # 20 (complete backups only)
+print(total_gb, disks_needed, fits_per_disk)     # 1008 2 20
 
-print(total_gb)
-print(disks)
-print(per_disk)
-```
-
-The output is `1008`, `2` and `20`. The total needs 1.008 disks, so it is rounded **up** to 2, because a disk cannot be bought in part. One disk holds 20.83 backups, rounded **down** to 20, because a backup cannot be stored in part. The `ceil` and `floor` choices follow the meaning of the problem.
-
-Negative numbers show the difference between the three functions:
-
-```python
-print(math.ceil(-2.5), math.floor(-2.5), math.trunc(-2.5))
-print(math.ceil(2.1), math.floor(2.9), math.trunc(2.9))
-```
-
-The output is `-2 -3 -2` and `3 2 2`.
-
-The circle:
-
-```python
-import math
-
+# Circle radius from area
 area = 78.5
 radius = math.sqrt(area / math.pi)
-print(round(radius, 2))
-print(math.sqrt(144), math.sqrt(2))
-```
+print(round(radius, 2), type(math.sqrt(16)))     # 5.0 <class 'float'>
 
-The first print shows `5.0`. The second shows `12.0 1.4142135623730951`, so even a perfect square gives a float.
-
-A circle area, with a rounded display:
-
-```python
-r = 5
-print(math.pi * r ** 2)
-print(round(math.pi * r ** 2, 2))
-```
-
-The output is `78.53981633974483` and `78.54`.
-
-A domain error, handled:
-
-```python
+# Guarding domain errors
 try:
-    print(math.sqrt(-4))
+    print(math.sqrt(-9))
 except ValueError:
-    print("negative input")
+    print("Cannot take real square root of negative input")
 ```
 
-The output is `negative input`.
+### Selecting the right function by problem requirement
 
-Comparing with the built-ins:
-
-```python
-print(int(-2.5), round(-2.5), round(2.5), round(3.5))
-print(type(math.ceil(2.1)), type(math.sqrt(16)))
-```
-
-The first line prints `-2 -2 2 4`. The second prints `<class 'int'> <class 'float'>`.
-
-### Which function for which job
-
-| Need | Function |
+| Operational requirement | Right tool |
 |---|---|
-| Enough containers for N items (never fewer) | `math.ceil(n / size)` |
-| Whole units that fit completely | `math.floor(n / size)` or `n // size` |
-| Drop the decimals, keep the sign | `math.trunc(x)` |
-| Nearest value, fixed decimals | `round(x, 2)` |
-| Square root | `math.sqrt(x)` |
+| Minimum containers/servers to cover capacity (never round down) | `math.ceil(total / unit)` |
+| Maximum whole items fitting inside fixed capacity | `math.floor(cap / item)` or `cap // item` |
+| Strip decimals while keeping sign toward zero | `math.trunc(x)` or `int(x)` |
+| Nearest value (or N decimals for display) | `round(x)` or `round(x, 2)` |
+| Principal square root | `math.sqrt(x)` |
 
-## Common pitfalls
+:::predict Predict before running: what does this snippet print?
+```python
+import math
+print(math.ceil(-3.1), math.floor(-3.1), math.trunc(-3.1), round(4.5))
+```
+It prints **`-3 -4 -3 4`**. On the number line, `-4 < -3.1 < -3`: `ceil` moves right to `-3`, `floor` moves left to `-4`, `trunc` drops `.1` to `-3`, and `round(4.5)` rounds half to the even integer `4`.
+:::
 
-- **Mixing up `floor` and `trunc` for negatives.** `floor(-2.5)` is `-3`, and `trunc(-2.5)` is `-2`.
-- **Using `round()` where the direction matters.** For capacity you need `ceil`, because `round` may go down.
-- **Calling `sqrt` on a negative number.** It raises `ValueError`.
-- **Forgetting the `math.` prefix.** After `import math`, a bare `sqrt(16)` is a `NameError`.
-- **Expecting `sqrt(16)` to return an integer.** It returns `4.0`.
-- **Writing `math.pi()`.** `pi` is a value, not a function.
+:::warning Common `math` module traps on PCEP-30-03
+- **Assuming `math.floor(-2.5)` equals `-2`**: floor moves toward $-\infty$, giving **`-3`**; `trunc(-2.5)` gives `-2`.
+- **Expecting `math.sqrt(16)` to return integer `4`**: `sqrt()` always returns a **`float`** (`4.0`).
+- **Calling `math.sqrt(-1)` expecting `None` or complex output**: raises **`ValueError`** (`math domain error`).
+- **Calling `math.pi()` with parentheses**: `pi` is a float constant, not a function (`TypeError`).
+- **Expecting `round(2.5)` to be `3`**: Python uses round-half-to-even, so `round(2.5) == 2` and `round(3.5) == 4`.
+:::
 
-## Exam focus
-
-- Import the module and call its functions with the right prefix.
-- Predict `ceil()`, `floor()` and `trunc()` for positive and negative values.
-- Calculate square roots with `sqrt()` and know the result type and the domain error.
-- Use `math.pi` in a formula.
-- Choose between `math` functions and the built-ins `round()` and `int()`.
-
-## Summary
-
-- `ceil` rounds up, `floor` rounds down and `trunc` rounds toward zero. All three return integers.
-- For negative numbers `floor` and `trunc` differ.
-- `sqrt` always returns a float and raises `ValueError` for negative input.
-- `math.pi` and `math.e` are constants.
-- `round()` goes to the nearest value, and halves go to the even number.
-- Pick the function that matches the meaning of the problem, such as `ceil` for the number of disks.
+:::exam-lens PCEP objective 5.2.2 `math` module checklist
+- Predict exact `int` outputs of `math.ceil()`, `math.floor()`, and `math.trunc()` on both positive and negative floats.
+- Use `math.sqrt()` (always returns `float`; raises `ValueError` for `< 0`) and module constants `math.pi` and `math.e` (without parentheses).
+- Contrast directional `math` rounding against built-in `int()`, `round()` (round half to even), and floor division `//`.
+:::

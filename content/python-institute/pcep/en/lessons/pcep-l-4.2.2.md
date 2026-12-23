@@ -26,202 +26,124 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Incident Follow-Up: Keeping the Nightly Collector Running Past Bad Readings
+After yesterday's crash on `"n/a"`, the platform lead adds a hard resilience requirement: log and skip malformed sensor strings, return `None` when a server list is empty, and finish processing every remaining host without aborting the batch. Python's `try` / `except` / `else` / `finally` construct intercepts expected runtime failures cleanly while letting genuine bugs surface.
+:::
 
-The nightly average script from the last lesson still stops on bad data. The team lead gives it a new requirement: a bad reading should be reported and skipped, an empty list should print "no data", and the script must continue with the rest of the servers either way. The tool for this is the `try` and `except` statement. It lets the program try a risky operation and say what to do if a specific kind of exception occurs.
-
-## What you need to know
-
-### The try and except statement
+## Core structure of `try` and `except`
 
 ```python
 try:
-    risky_statements
-except SomeError:
-    recovery_statements
-```
-
-Python runs the `try` block. If **no exception** occurs, the `except` block is skipped, and the program continues after the whole statement. If an exception **does** occur, the rest of the `try` block is abandoned immediately, Python looks at the `except` clauses, and if the exception matches, runs that block. Then the program continues after the statement, as if nothing had happened. If the exception does not match any `except`, it continues to propagate and can still stop the program.
-
-Keep the `try` block **small**: include only the statements that can raise the error you are expecting. A big block makes it hard to tell what failed, and it can hide bugs.
-
-### Handling specific exception types
-
-Name the exception that you expect. This keeps your handler honest, because other problems still show up:
-
-```python
-try:
-    number = int(text)
+    number = int(text)      # keep try focused on the risky call
 except ValueError:
-    number = 0
+    number = 0              # runs ONLY if ValueError was raised inside try
 ```
 
-Only a `ValueError` is caught here. A `NameError` caused by a typo would still stop the program, which is what you want, because it is a bug, not bad input.
+Execution rules to trace carefully:
+1. Python executes statements inside `try:` top-to-bottom.
+2. **If no exception occurs**, every `except` clause is skipped completely.
+3. **If an exception occurs**, all remaining statements inside `try:` are **skipped immediately**. Python checks `except` clauses from top to bottom and executes **at most one** matching handler (the **first** match wins).
+4. **If no `except` matches**, the exception propagates upward out of the `try` block and terminates the script unless an outer handler catches it.
 
-A bare `except:` with no name catches **everything**, including mistakes and the user pressing Ctrl+C. Avoid it. If you must catch broadly, write `except Exception:`.
+## Specific handlers, multiple branches, tuples, and `as error`
 
-### Several except branches
+- **Always name specific exceptions**: a bare `except:` catches everything, including programmer typos (`NameError`) and `KeyboardInterrupt` (Ctrl+C). If you truly need a broad fallback, use `except Exception:`.
+- **Specific before general**: because Python picks the **first** matching branch top-to-bottom, always place specific subclasses (`except ZeroDivisionError:`, `except ValueError:`) **above** broader parents (`except ArithmeticError:`, `except Exception:`). Putting `except Exception:` first makes lower branches dead code.
+- **Grouping multiple types**: handle several exceptions identically with a tuple: `except (ValueError, TypeError):`.
+- **Inspecting the exception object**: bind the instance with `except ValueError as err:` to log `err` cleanly inside that handler (`err` is removed automatically once the `except` block exits).
 
-You can handle different exceptions differently by adding several `except` clauses. Python checks them **in order** and runs the **first** one that matches. Only one branch runs.
+## Complete clause order: `try` -> `except` -> `else` -> `finally`
 
-```python
-try:
-    ratio = total / count
-except ZeroDivisionError:
-    ratio = 0
-except TypeError:
-    ratio = None
+| Runtime outcome | Remaining `try` lines | Matching `except` | `else` | `finally` |
+|---|---|---|---|---|
+| **No exception** | Runs completely | Skipped | **Runs** | **Runs** |
+| **Matched exception** | Skipped after failing line | **Runs** (first match only) | Skipped | **Runs** |
+| **Unmatched exception** | Skipped after failing line | Skipped | Skipped | **Runs**, then exception keeps propagating |
+
+- **`else:`** runs **only** when `try` completes cleanly without raising. Moving post-success logic into `else:` keeps the `try:` block minimal so you do not accidentally catch exceptions from downstream code.
+- **`finally:`** runs **unconditionally** on every path (success, handled error, unhandled error, or even `return` inside `try`), making it ideal for closing connections or releasing locks.
+
+## Interactive Python 3 workbench: skip malformed readings in `safe_parse.py`
+
+Run `safe_parse.py` below first to see it crash with `ValueError` on `"n/a"`. Then wrap `total += int(item)` inside `try:` and `except ValueError:` (e.g., `skipped += 1`) so the script finishes cleanly and prints `20`:
+
+```oca-lab
+{
+  "id": "pcep-l-4-2-2-try-except-code",
+  "type": "code",
+  "lang": "python",
+  "file": "safe_parse.py",
+  "title": "Catch ValueError Inside a Loop to Keep Processing Readings",
+  "prompt": "Wrap the int(item) conversion in try / except ValueError so bad readings ('n/a', 'x') are skipped and the final print(total) outputs 20.",
+  "trademark": "Browser-based Python 3 practice workbench. Python is a registered trademark of the Python Software Foundation. OpenCert Academy is not affiliated with the Python Software Foundation or Python Institute.",
+  "starter": "readings = [\"12\", \"n/a\", \"8\", \"x\"]\ntotal = 0\nfor item in readings:\n    total += int(item)\nprint(total)",
+  "hint": "Indent total += int(item) under try: and add except ValueError: with a fallback such as skipped = 1 (or print a note) inside the loop.",
+  "diagnostics": [
+    { "match": "^\\s*except\\s*:", "why": "Avoid bare except:. Name the specific exception: except ValueError:" }
+  ],
+  "tests": [
+    {
+      "name": "Handles ValueError specifically and prints 20",
+      "mustMatch": "except\\s+ValueError\\s*:",
+      "expectOutput": "20",
+      "okMsg": "Caught ValueError cleanly on 'n/a' and 'x', summing 12 + 8 = 20 without aborting.",
+      "failMsg": "Add try: and except ValueError: inside the loop so stdout prints exactly 20."
+    }
+  ]
+}
 ```
 
-To handle several exceptions in the same way, put them in a tuple: `except (ValueError, TypeError):`.
-
-### Getting the exception object
-
-`except ValueError as error:` stores the exception in the name `error`. Printing it shows the message, which is useful for logs: `print("Bad value:", error)`. The name exists only for the `except` block.
-
-### The else and finally clauses
-
-Two optional clauses finish the statement.
-
-- `else:` runs only if the `try` block finished **without** an exception. It is a good place for code that depends on the success of the `try` block.
-- `finally:` runs **always**, whether there was an exception or not, even if there was a `return` in the `try`. It is used for cleanup, such as closing a file or releasing a connection.
-
-The order in the code is `try`, `except` branches, `else`, `finally`.
-
-### Tracing the flow
-
-To trace a `try` statement, ask three questions in order. Did an exception happen in the `try` block? If yes, at which line, because lines after it are skipped. Does the exception match an `except` branch, checking from the top? If it matches, run that branch only. Finally, if there is a `finally`, run it, and continue with the next statement.
-
-## How it works in practice
-
-Skipping bad readings, as the scenario requires:
+## Tracing `else`, `finally`, and multi-branch handlers
 
 ```python
-readings = ["12", "n/a", "8", "x", "10"]
-good = []
-
-for text in readings:
+def parse_ratio(a, b):
     try:
-        good.append(int(text))
-    except ValueError:
-        print("Skipping", text)
-
-print(good)
-```
-
-The output is:
-
-```
-Skipping n/a
-Skipping x
-[12, 8, 10]
-```
-
-The loop does not stop when `int("n/a")` fails. The `except` block runs, and the loop goes on with the next item.
-
-The empty list case, and the average:
-
-```python
-def average(values):
-    try:
-        return sum(values) / len(values)
-    except ZeroDivisionError:
-        return None
-
-print(average([4, 6]))
-print(average([]))
-```
-
-The output is `5.0` and `None`. The function never raises, and the caller can test for `None` and print "no data".
-
-Several handlers, and the exception object:
-
-```python
-def read_ratio(a, b):
-    try:
-        return int(a) / int(b)
-    except ValueError as error:
-        print("Not a number:", error)
+        num = int(a)
+        den = int(b)
+        result = num / den
+    except ValueError as err:
+        print("Bad number:", err)
     except ZeroDivisionError:
         print("Divisor is zero")
-    return None
-
-read_ratio("8", "2")
-read_ratio("8", "0")
-read_ratio("8", "two")
-```
-
-The first call returns `4.0` and prints nothing. The second prints `Divisor is zero`. The third prints `Not a number: invalid literal for int() with base 10: 'two'`. Each call goes to exactly one branch.
-
-The full structure with `else` and `finally`:
-
-```python
-def check(text):
-    try:
-        value = int(text)
-    except ValueError:
-        print("invalid")
     else:
-        print("ok", value)
+        print("OK:", result)
     finally:
-        print("done")
+        print("Done")
 
-check("5")
-check("x")
+parse_ratio("8", "2")    # Prints: OK: 4.0  then  Done
+parse_ratio("8", "0")    # Prints: Divisor is zero  then  Done
+parse_ratio("8", "two")  # Prints: Bad number: ...  then  Done
 ```
 
-The output is:
+Notice how `parse_ratio("8", "two")` never even reaches `num / den`: `int("two")` raises `ValueError`, jumps straight into the first `except`, skips `else:`, and still runs `finally:`.
 
-```
-ok 5
-done
-invalid
-done
-```
-
-For `"5"` there is no exception, so `else` runs, then `finally`. For `"x"`, the `except` branch runs, `else` is skipped, and `finally` still runs.
-
-An unmatched exception:
-
+:::predict Predict before running: what does this snippet print?
 ```python
-try:
-    print(items[0])
-except ValueError:
-    print("value problem")
+for val in ["5", "0", "bad"]:
+    try:
+        out = 10 // int(val)
+    except ValueError:
+        print("V")
+    except ZeroDivisionError:
+        print("Z")
+    else:
+        print(out)
+    finally:
+        print("-")
 ```
+It prints six lines: **`2`**, **`-`**, **`Z`**, **`-`**, **`V`**, **`-`**. For `"5"`, `else` runs (`2`) then `finally` (`-`). For `"0"`, `ZeroDivisionError` runs (`Z`), `else` is skipped, `finally` runs (`-`). For `"bad"`, `ValueError` runs (`V`), `else` is skipped, `finally` runs (`-`).
+:::
 
-If `items` is not defined, a `NameError` occurs. It does not match `ValueError`, so nothing in the handler runs, and the program stops with a traceback.
+:::warning Common `try`/`except` traps on PCEP-30-03
+- **Placing `except Exception:` above `except ValueError:`**: `Exception` is the parent class, so it catches `ValueError` first and makes the second branch unreachable.
+- **Assuming lines after the failing statement in `try:` still execute**: control transfers out of `try:` the instant the exception fires.
+- **Using bare `except:` with silent `pass`**: masks typos (`NameError`), `KeyboardInterrupt`, and logic bugs.
+- **Putting `finally:` before `else:`**: strict Python clause order is `try` -> `except` -> `else` -> `finally`.
+- **Thinking `except ValueError:` catches `NameError` or `ZeroDivisionError`**: unmatched exceptions still propagate and crash the script (after `finally:` runs).
+:::
 
-### Which clause runs
-
-| Situation | `try` rest | `except` | `else` | `finally` |
-|---|---|---|---|---|
-| No exception | Runs fully | Skipped | Runs | Runs |
-| Exception matches a branch | Stops at the failing line | That branch runs | Skipped | Runs |
-| Exception matches no branch | Stops at the failing line | Skipped | Skipped | Runs, then the error continues |
-
-## Common pitfalls
-
-- **Wrapping a huge block in `try`.** You will not know which line failed. Keep it to the risky statement.
-- **Using a bare `except:`.** It hides real bugs. Name the exception.
-- **Putting a general handler before a specific one.** The first matching branch wins, so `except Exception` before `except ValueError` makes the second one unreachable.
-- **Expecting the lines after the failing statement in the `try` block to run.** They are skipped.
-- **Swallowing the error silently with `pass`.** At least print or log a message.
-- **Using the handler for normal logic that an `if` can check.** Test `if count == 0` when that is clearer.
-
-## Exam focus
-
-- Write `try` and `except` to handle a runtime exception without stopping the program.
-- Catch specific exception types and use several `except` branches for different errors.
-- Trace the flow when an exception occurs and when it does not, including which lines are skipped.
-- Know that a bare `except:` is too broad and that an unmatched exception still stops the program.
-- Recognize the roles of `else` and `finally`.
-
-## Summary
-
-- `try` runs risky code, and `except` handles a matching exception.
-- When an exception occurs, the rest of the `try` block is skipped.
-- Name the exception types you expect. Several `except` branches are checked in order, and one runs.
-- `as error` gives access to the exception and its message.
-- `else` runs when no exception occurred, and `finally` always runs.
-- An exception that matches no branch continues to propagate.
+:::exam-lens PCEP objective 4.2.2 exception handling checklist
+- Write focused `try` / `except` blocks targeting specific exception classes (and tuple groupings `except (ValueError, TypeError):`) with `as err`.
+- Order multiple `except` clauses from most specific subclass to most general parent class.
+- Trace exact output across `try`, `except`, `else` (only on clean `try`), and `finally` (always executes) for clean, handled, and unhandled runs.
+:::

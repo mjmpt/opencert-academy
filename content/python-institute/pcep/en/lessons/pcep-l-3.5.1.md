@@ -26,188 +26,118 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Incident Triage Task: Parsing Fixed-Width Syslog Lines Safely
+A support engineer must inspect incoming alert strings formatted as `2026-12-05 ERROR disk=/dev/sda1 full`. She needs the 10-character ISO date, the 5-character severity tag, and a fast check for whether `"disk"` appears anywhere in the line. She also has to emit Windows paths containing backslashes and messages mixing single and double quotes. Mastering string literals, escape sequences, zero-based slicing, and string immutability prevents broken parsers and accidental newline corruption.
+:::
 
-A support engineer must clean up a log line that arrives as one long string: `2026-12-05 ERROR disk=/dev/sda1 full`. She needs the date (the first ten characters), the severity word, and a check whether the line mentions `disk`. She also has to print a message that contains both quote types, a file path with backslashes and a line break. Strings look simple, but they come with rules for quotes, escapes and positions that are easy to get wrong.
+## String literal forms, quotes, and escape sequences
 
-## What you need to know
+In Python, every text value is an instance of **`str`**, a Unicode sequence of characters. Single quotes, double quotes, and triple quotes all create the exact same `str` type:
 
-### Writing string literals
-
-A **string** is a sequence of characters. You can write a literal in three ways, and all produce the same type, `str`.
-
-| Form | Example | Notes |
+| Literal form | Example | When to choose it |
 |---|---|---|
-| Single quotes | `'disk full'` | Can contain double quotes |
-| Double quotes | `"disk full"` | Can contain single quotes |
-| Triple quotes | `'''text'''` or `"""text"""` | Can span several lines, can contain both quote types |
+| Single quotes | `'disk full'` | Standard text or text containing unescaped double quotes (`'say "ok"'`) |
+| Double quotes | `"It's full"` | Text containing apostrophes or single quotes without needing backslashes |
+| Triple quotes | `'''...'''` or `"""..."""` | Multi-line banners, docstrings, or text containing both quote kinds |
+| Raw string | `r"C:\new\logs"` | Windows paths and regular expressions where `\` must stay literal |
 
-The opening and closing quote must be of the same kind. To put a quote character **inside** a string you have three options: use the other kind of quote around it (`"It's fine"` or `'say "hi"'`), put a backslash before it (`'It\'s fine'`), or use a triple-quoted string.
+Inside ordinary (non-raw) string literals, a backslash (`\`) begins an **escape sequence**:
 
-### Escape sequences
+| Escape | Meaning | `len()` contribution |
+|---|---|---|
+| `\n` | Line feed (new line) | 1 character (`len("a\nb") == 3`) |
+| `\t` | Horizontal tab | 1 character |
+| `\\` | Literal single backslash | 1 character (`len("\\") == 1`) |
+| `\'` | Literal single quote inside single-quoted string | 1 character |
+| `\"` | Literal double quote inside double-quoted string | 1 character |
 
-A backslash in a string starts an **escape sequence**, a short code for a character that is hard to type.
+Watch out for Windows paths inside normal strings: `"C:\new\table"` contains a newline (`\n`) followed by `ew`, then a tab (`\t`) followed by `able`. Either escape every backslash (`"C:\\new\\table"`) or prefix a raw string (`r"C:\new\table"`). Note one subtle raw-string rule tested on Python exams: a raw string **cannot end with an odd number of backslashes** (`r"C:\"` is a `SyntaxError`).
 
-| Sequence | Meaning |
-|---|---|
-| `\n` | New line |
-| `\t` | Tab |
-| `\\` | One backslash |
-| `\'` | Single quote |
-| `\"` | Double quote |
+### Multi-line triple-quoted strings and indentation
 
-So `print("a\nb")` prints two lines, and `print("C:\\logs")` prints `C:\logs`. A single backslash before a character that is not an escape code can lead to surprises, especially in Windows paths such as `"C:\new"`, where `\n` becomes a new line. Double the backslash, or put an `r` before the opening quote to make a **raw string**, `r"C:\new"`, in which backslashes are literal.
-
-### Multiline strings
-
-Triple quotes keep line breaks exactly as typed:
-
-```python
-message = """Line one
-Line two"""
-```
-
-The string has two lines. The indentation inside the triple quotes becomes part of the text, so do not indent the continuation lines if you do not want the spaces. Another way to write several lines is to put `\n` inside a normal string.
-
-### Indexing and slicing
-
-A string is a **sequence**, so it works like a list of one-character strings. The first character has index 0, the last has index -1. Slicing uses `text[start:stop:step]` with the same rules as for lists: the stop index is excluded, defaults fill missing values, and out-of-range limits are trimmed. A slice returns a **new string**. Asking for a single position that does not exist raises an `IndexError`.
-
-For `text = "ERROR"`:
-
-| Expression | Result |
-|---|---|
-| `text[0]` | `"E"` |
-| `text[-1]` | `"R"` |
-| `text[1:3]` | `"RR"` |
-| `text[:2]` | `"ER"` |
-| `text[2:]` | `"ROR"` |
-| `text[::-1]` | `"RORRE"` |
-| `text[::2]` | `"ERR"` |
-
-### Immutability
-
-Strings are **immutable**. You cannot change a character in place. `text[0] = "e"` raises a `TypeError`. To get a modified string, build a new one by slicing and joining: `"e" + text[1:]` gives `"eRROR"`. Every operation that seems to change a string actually returns a new one, and the original stays as it was.
-
-### Length and membership
-
-`len(text)` counts all characters, including spaces and escape sequences as one character each: `len("a\nb")` is `3`. The operators `in` and `not in` test whether a **substring** appears in a string: `"disk" in line` is `True` if those four characters occur next to each other. The test is case sensitive, so `"Disk" in "disk full"` is `False`.
-
-### Strings as sequences in loops
-
-Because a string is a sequence, a `for` loop visits its characters one by one, and `range(len(text))` visits the index numbers. A loop over the string is the right choice when you only need the characters, and the index version is the right choice when you need the position, for example to compare a character with its neighbor. The built-in `enumerate()` gives both at once. Strings also support `+` for joining and `*` for repetition, as shown in the operators lesson, and comparison operators compare them character by character, so `"abc" < "abd"` is `True`.
-
-### Characters and their codes
-
-Every character has a numeric code. The built-in `ord("A")` returns `65`, and `chr(65)` returns `"A"`. Comparisons between strings use these codes, which is why capital letters sort before lowercase letters. You rarely need the codes in daily scripts, but they explain why `"Zebra" < "apple"` is `True` and why sorting a list of mixed-case names puts the capitalized names first.
-
-## How it works in practice
-
-The log line from the scenario:
-
-```python
-line = "2026-12-05 ERROR disk=/dev/sda1 full"
-
-print(line[:10])
-print(line[11:16])
-print(line[-4:])
-print(len(line))
-print("disk" in line)
-print("warning" not in line)
-```
-
-The output is:
-
-```
-2026-12-05
-ERROR
-full
-36
-True
-True
-```
-
-The date is the first ten characters, `line[:10]`. The severity starts after the space at index 10, so `line[11:16]` returns `ERROR`. The last four characters are `full`. Counting every character gives a length of 36.
-
-Quotes and escapes in one print:
-
-```python
-print("She said \"stop\" and 'wait'")
-print('It\'s a path: C:\\logs')
-print("Name:\tAna\nRole:\tAdmin")
-```
-
-The output is:
-
-```
-She said "stop" and 'wait'
-It's a path: C:\logs
-Name:	Ana
-Role:	Admin
-```
-
-The tab characters create the alignment, and `\n` splits the last print into two lines.
-
-A multiline string:
+Triple-quoted strings preserve every line break and every leading space verbatim:
 
 ```python
 banner = """=== Report ===
 Status: OK"""
-print(banner)
-print(len(banner))
+print(len(banner))   # 25 (14 + 1 newline + 10)
 ```
 
-This prints the two lines, and the length is 25: 14 characters in the first line, 1 for the line break and 10 in the second.
+If you indent lines inside a triple-quoted string inside a function, those leading spaces become part of the string value.
 
-Immutability in action:
+## Indexing, slicing, and string immutability
+
+Because `str` is a **sequence** like `list` and `tuple`, indexing starts at `0` from the left and `-1` from the right, and slicing uses `text[start:stop:step]` where `stop` is always **excluded** and out-of-range slice endpoints trim silently without error. Single out-of-range indexing (`text[99]`) raises **`IndexError`**.
+
+For `text = "ERROR"`:
+
+| Expression | Result | Why |
+|---|---|---|
+| `text[0]` / `text[-1]` | `"E"` / `"R"` | First and last characters |
+| `text[1:3]` | `"RR"` | Characters at indexes `1` and `2` |
+| `text[:2]` / `text[2:]` | `"ER"` / `"ROR"` | Prefix up to index 2; suffix from index 2 onward |
+| `text[::2]` | `"ERR"` | Every second character (indexes `0, 2, 4`) |
+| `text[::-1]` | `"RORRE"` | Full reversed copy |
+| `text[10:20]` | `""` | Out-of-range slice trims to empty string safely |
+
+### Immutability rule
+
+Strings are strictly **immutable**. Reassigning a character in place (`text[0] = "e"`) raises **`TypeError: 'str' object does not support item assignment`**. Instead, build a new string by slicing and concatenating (`text = "e" + text[1:]`) and bind the variable to that new string.
+
+## Membership (`in`), iteration, and Unicode code points (`ord`/`chr`)
+
+- **`in` and `not in`** test whether a **contiguous substring** exists anywhere inside a string. The check is **case-sensitive**: `"disk" in "disk full"` is `True`, whereas `"Disk" in "disk full"` is `False`. Also remember the empty string is always present: `"" in "abc"` evaluates to `True`.
+- **Iteration**: `for ch in word:` visits each one-character string in order; `range(len(word))` or `enumerate(word)` provides indexes alongside characters.
+- **Concatenation (`+`) and repetition (`*`)**: `"hi" + "!"` joins strings; `"=" * 5` repeats `"====="`; `"x" * 0` or `"x" * -2` yields `""`.
+- **Lexicographical comparisons & character codes**: Python compares strings character by character using **Unicode code points** returned by **`ord(ch)`** (inverse **`chr(code)`**). Because `ord("A") == 65`, `ord("Z") == 90`, and `ord("a") == 97`, **all uppercase ASCII letters sort before all lowercase ASCII letters**, making `"Zebra" < "apple"` evaluate to **`True`** and `"10" < "2"` evaluate to **`True`** (comparing `'1'` (49) against `'2'` (50)).
+
+## Parsing a real syslog line in Python 3
 
 ```python
+line = "2026-12-05 ERROR disk=/dev/sda1 full"
+
+date_part = line[:10]          # '2026-12-05'
+severity = line[11:16]         # 'ERROR'
+tail_word = line[-4:]          # 'full'
+print(date_part, severity, tail_word)
+print(len(line), "disk" in line, "warning" not in line)   # 36 True True
+
+# Escapes and mixed quotes
+print("She said \"stop\" and 'wait'")
+print('Path: C:\\logs\\app.log')
+print("Name:\tAna\nRole:\tAdmin")
+
+# Immutability workaround: construct a new string
 word = "disk"
-try:
-    word[0] = "D"
-except TypeError:
-    print("cannot assign")
-
 word = "D" + word[1:]
-print(word)
-```
+print(word)                    # Disk
 
-The first part prints `cannot assign`. The second creates a new string, and `word` now refers to `Disk`. The old string `disk` was never modified.
-
-Iterating over characters:
-
-```python
-count = 0
+# Counting matches with a character loop
+s_count = 0
 for ch in "mississippi":
     if ch == "s":
-        count += 1
-print(count)
+        s_count += 1
+print(s_count)                 # 4
 ```
 
-This prints `4`.
+:::predict Predict before running: what does this snippet print?
+```python
+s = "a\nb\\c"
+print(len(s), s[::-1][0], "Z" < "a")
+```
+It prints **`5 c True`**. The string `s` holds 5 characters (`'a'`, newline `'\n'`, `'b'`, single backslash `'\\'`, `'c'`). Reversing `s` puts `'c'` at index `0`. Finally, `ord('Z')` (90) is less than `ord('a')` (97), so `"Z" < "a"` is `True`.
+:::
 
-## Common pitfalls
+:::warning Common string literal and slicing traps on PCEP-30-03
+- **Unescaped matching quotes**: `'it's'` terminates early and raises `SyntaxError`; wrap in double quotes `"it's"` or escape `'it\'s'`.
+- **Accidental escape sequences in Windows paths**: `"C:\new\test"` injects a newline and tab; double backslashes (`\\`) or use a raw string (`r"C:\new\test"`).
+- **Trying in-place mutation (`s[0] = "A"`)**: raises `TypeError`; strings are immutable and must be rebuilt via slicing or methods.
+- **Counting escape characters as 2 chars in `len()`**: `\n`, `\t`, and `\\` each count as **1** character.
+- **Expecting `"Zebra" < "apple"` to be `False`**: uppercase ASCII letters have lower Unicode code points (65..90) than lowercase letters (97..122), so `"Zebra" < "apple"` is `True`.
+:::
 
-- **Mixing quote types.** `'it's'` ends the string at the second quote and fails. Use `"it's"` or escape the quote.
-- **Backslashes in Windows paths.** `"C:\new\table"` contains a new line and a tab. Use `\\` or a raw string.
-- **Trying to change a character.** `s[0] = "x"` is a `TypeError`. Build a new string.
-- **Off-by-one in slices.** `s[0:5]` has five characters and excludes index 5.
-- **Case differences in `in`.** The test distinguishes upper and lower case. Normalize with `lower()` first.
-- **Indenting the lines of a triple-quoted string.** The spaces become part of the text.
-
-## Exam focus
-
-- Create strings with single, double and triple quotes, and include quotes and apostrophes inside them.
-- Use the escape sequences `\n`, `\t`, `\\`, `\'` and `\"`, and predict the output.
-- Read single characters and slices with positive and negative indexes, including steps.
-- Explain why strings are immutable and which error appears when you try to change one.
-- Use `len()`, `in` and `not in` on strings.
-
-## Summary
-
-- A string literal uses single, double or triple quotes, and triple quotes allow several lines.
-- A backslash begins an escape sequence: `\n`, `\t`, `\\`, `\'` and `\"`.
-- Indexes start at 0 and negative indexes count from the end, and slices follow `[start:stop:step]`.
-- Strings are immutable, and changes are made by creating new strings.
-- `len()` counts characters.
-- `in` and `not in` test for a substring, with case sensitivity.
+:::exam-lens PCEP objective 3.5.1 string fundamentals checklist
+- Write valid single, double, triple-quoted, and raw string literals containing quotes, tabs, newlines, and literal backslashes.
+- Evaluate positive/negative indexes, `[start:stop:step]` slices (including `[::-1]`), out-of-range slice trimming vs index `IndexError`, and `len()` with escapes.
+- Explain string immutability (`TypeError`), case-sensitive `in`/`not in` substring checks, character iteration, and Unicode code-point ordering (`ord`, `chr`).
+:::

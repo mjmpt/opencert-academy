@@ -26,87 +26,72 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Reporting Ticket: Aligning Invoice Columns Without Manual `+ str()` Glue
+A billing script concatenates item names, quantities, unit prices, and totals using `+` and `str()`, producing jagged columns where `19.5` prints one decimal and `59.9700001` spills past the margin. Operations needs fixed-width tabular lines like `Cable       3   19.99   59.97`. Python provides three string formatting mechanisms: modern **f-strings**, **`str.format()`**, and legacy **`%` formatting**. Knowing all three lets you write clean new code and accurately read legacy code on the PCEP exam.
+:::
 
-A finance script prints an invoice line: item name, quantity, unit price and total. The first version uses `+` and `str()` everywhere and ends up as a long line of quotes and plus signs. The output is also untidy: prices with one or three decimals do not line up in columns. The task is to produce `Cable       3   19.99   59.97` with fixed widths and two decimals. Python has three ways to build such text, and the modern one, the f-string, makes it short.
+## Modern f-strings (`f"..."`) and replacement fields
 
-## What you need to know
-
-### f-strings
-
-An **f-string** is a string literal with the letter `f` right before the opening quote. Inside it, anything in curly braces `{}` is a **replacement field**: Python evaluates the expression and puts its text into the string.
+An **f-string** (formatted string literal) places `f` or `F` directly before the opening quote. Each `{...}` block is a **replacement field** evaluated at runtime and converted to text automatically without explicit `str()`:
 
 ```python
 name = "Ana"
 age = 30
-print(f"{name} is {age} years old")
+print(f"{name} is {age} years old")        # Ana is 30 years old
+print(f"{name.upper()}: {age * 12} mos")   # ANA: 360 mos
+print(f"{{literal}}")                      # {literal}  (double braces escape { and })
+print(f"{age=}")                           # age=30     (quick debug specifier)
 ```
 
-This prints `Ana is 30 years old`. The braces may contain any expression, not just names: `f"{2 + 3}"` gives `5`, `f"{name.upper()}"` gives `ANA`, and `f"{age * 12} months"` gives `360 months`. Values are converted to text automatically, so no `str()` is needed. To print a literal brace, double it: `f"{{x}}"` gives `{x}`.
+Remember: **forgetting the `f` prefix** is completely valid syntax; Python simply prints the literal text `"{name} is {age} years old"` without evaluating anything.
 
-### Format specifiers
+## The Format Specification Mini-Language
 
-After the expression, a colon introduces a **format specifier** that controls the look:
+Inside a replacement field, a colon (`:`) introduces a **format specifier** controlling width, alignment, padding, grouping, and numeric precision:
 
-```python
-price = 19.5
-print(f"{price:.2f}")
-```
-
-This prints `19.50`. The most useful specifiers:
-
-| Specifier | Meaning | Example | Result |
+| Specifier | Meaning | Example | Output |
 |---|---|---|---|
-| `.2f` | Fixed-point, two decimals (rounds) | `f"{3.14159:.2f}"` | `3.14` |
-| `d` | Integer | `f"{42:d}"` | `42` |
-| `05d` | Width 5, padded with zeros | `f"{42:05d}"` | `00042` |
-| `>8` | Right-aligned in width 8 | `f"{'ab':>8}"` | `      ab` |
-| `<8` | Left-aligned in width 8 | `f"{'ab':<8}"` | `ab      ` |
-| `^8` | Centered in width 8 | `f"{'ab':^8}"` | `   ab   ` |
-| `,` | Thousands separator | `f"{1234567:,}"` | `1,234,567` |
-| `.1%` | Percent with one decimal | `f"{0.256:.1%}"` | `25.6%` |
+| `.2f` | Fixed-point float rounded to 2 decimals | `f"{3.14159:.2f}"` | `"3.14"` |
+| `d` | Base-10 integer | `f"{42:d}"` | `"42"` |
+| `05d` | Zero-padded integer in width 5 | `f"{42:05d}"` | `"00042"` |
+| `<8` | Left-aligned in width 8 (default for strings) | `f"{'ab':<8}"` | `"ab      "` |
+| `>8` | Right-aligned in width 8 (default for numbers) | `f"{'ab':>8}"` | `"      ab"` |
+| `^8` | Centered in width 8 | `f"{'ab':^8}"` | `"   ab   "` |
+| `,` | Thousands comma separator | `f"{1234567:,}"` | `"1,234,567"` |
+| `,.2f` | Thousands separator + 2 fixed decimals | `f"{1234567.891:,.2f}"` | `"1,234,567.89"` |
+| `.1%` | Multiplies by 100, adds `%`, 1 decimal | `f"{0.256:.1%}"` | `"25.6%"` |
 
-The full syntax is the **format specification mini-language**, documented in the `string` module reference. Numbers align to the right by default, and text aligns to the left.
+### Display formatting vs stored precision
 
-### The format() method
+Formatting with `:.2f` changes **only the rendered output string**. The underlying float variable keeps its full binary precision intact. Keep unrounded values in variables for downstream arithmetic and apply format specifiers only when producing final output. Also note that `round(2.675, 2)` produces `2.67` due to IEEE 754 binary floating-point representation and round-half-to-even rules.
 
-Before f-strings, text formatting used the `format()` method. The string contains `{}` placeholders and the values are arguments of the method:
+## Reading `str.format()` and legacy `%` formatting
 
-```python
-"{} has {} disks".format("web1", 4)
-```
+### `str.format()`
 
-This gives `web1 has 4 disks`. The placeholders can carry numbers, `{0}` and `{1}`, to choose arguments by position, or names, as in `"{host}".format(host="web1")`, and the same specifiers work after a colon: `"{:.2f}".format(3.14159)` gives `3.14`. You must be able to **read** this form, because a lot of existing code uses it.
-
-### The percent operator
-
-The oldest style uses `%` with codes inside the string. The values follow the operator, in a tuple when there are several:
+`str.format()` separates the template string from the values, which remains helpful when templates come from configuration files or translation catalogs. Placeholders support automatic positional order (`{}`), explicit numeric indexes (`{0}`, `{1}`), keyword names (`{host}`), and the exact same mini-language after `:`:
 
 ```python
-"%s has %d disks" % ("web1", 4)
+print("{} has {} disks".format("web1", 4))             # web1 has 4 disks
+print("{1} before {0}".format("first", "second"))      # second before first
+print("{host}: {pct:.1%}".format(host="db1", pct=0.82)) # db1: 82.0%
 ```
 
-`%s` inserts text, `%d` an integer and `%f` a float, and `%.2f` gives two decimals. For one value no tuple is needed: `"Total: %d" % 5`. This style still appears in older scripts, and the exam expects you to recognize it, not to prefer it.
+Supplying fewer arguments than `{}` placeholders raises **`IndexError`** (or **`KeyError`** for missing named keys).
 
-### Which style to use
+### Legacy `%` operator (`printf`-style)
 
-| Style | Example | When |
-|---|---|---|
-| f-string | `f"{name}: {x:.1f}"` | New code. Short and readable |
-| `format()` | `"{}: {:.1f}".format(name, x)` | Templates stored apart from the values |
-| `%` operator | `"%s: %.1f" % (name, x)` | Reading old code |
+Older Python scripts use `%` with type codes (`%s` string, `%d` integer, `%f` float, `%.2f` two decimals, `%%` literal percent sign):
 
-### Rounding and displaying numbers
+```python
+print("Total: %d" % 5)                       # Total: 5 (single value needs no tuple)
+print("%s has %d disks" % ("web1", 4))       # web1 has 4 disks (multiple values REQUIRE tuple)
+print("Progress: %d%%" % 75)                 # Progress: 75%
+```
 
-A common confusion is the difference between rounding a value and formatting it. `round(2.675, 2)` returns a new float, and because of binary storage the result can surprise you (it gives `2.67`). A format specifier such as `:.2f` only changes the text that is produced and leaves the variable alone. For reports, format at the moment of printing and keep the full precision in the variable, so later calculations are not affected by early rounding.
+Passing multiple values without wrapping them in a tuple (or passing the wrong count of values) raises **`TypeError`**.
 
-### Building tables of text
-
-To print a table, decide the width of each column first and then use the same specifiers in every row, including the header. Right-align numbers so that the digits line up, and left-align names. A loop over a list of records, with one f-string per row, produces a tidy report in a few lines. Using the same width constants in the header and in the rows keeps the columns aligned when a value is longer than you expected.
-
-## How it works in practice
-
-The invoice line:
+## Comparing all three styles on the invoice line
 
 ```python
 item = "Cable"
@@ -114,74 +99,47 @@ qty = 3
 unit = 19.99
 total = qty * unit
 
+# 1. f-string (preferred in modern Python)
 print(f"{item:<10}{qty:>3}{unit:>8.2f}{total:>8.2f}")
-```
 
-The output is `Cable       3   19.99   59.97`. Each field has a fixed width: the item is left-aligned in 10 characters, the quantity is right-aligned in 3, and the two prices are right-aligned in 8 characters with two decimals. The specifier controls only the display and does not change the stored value.
-
-The same line with the other two styles:
-
-```python
+# 2. str.format() (stored templates)
 print("{:<10}{:>3}{:>8.2f}{:>8.2f}".format(item, qty, unit, total))
+
+# 3. Legacy % formatting (%-10s means left-aligned width 10)
 print("%-10s%3d%8.2f%8.2f" % (item, qty, unit, total))
 ```
 
-Both print the identical line. In the `%` style a minus sign before the width, `%-10s`, means left-aligned.
+All three produce the exact aligned line: `Cable       3   19.99   59.97`.
 
-Expressions and formatted numbers together:
+| Style | Preferred use case | Missing-value error | Literal brace / percent escape |
+|---|---|---|---|
+| f-string (`f"..."`) | Default choice for all new Python code | `NameError` at runtime | `{{` and `}}` |
+| `str.format()` | Reusable templates stored separately from data | `IndexError` / `KeyError` | `{{` and `}}` |
+| `%` operator | Maintaining legacy scripts & logging calls | `TypeError` | `%%` |
 
+### Quote pairing and multi-row table alignment
+
+When accessing a dictionary key inside a double-quoted f-string, use the opposite quote type inside the braces (`f"{data['user']}"`) so your code stays readable and compatible across every Python 3 version (Python 3.12+ relaxed quote reuse, but alternating quotes avoids ambiguity on older runtimes and exam questions). When printing multi-row reports, apply the exact same column widths in both the header row (`f"{'Item':<10}{'Qty':>4}{'Total':>9}"`) and every data row so headers and numeric digits align vertically even as numbers grow from 1 digit to 4 digits. Remember that if a string or number is wider than the specified width (for example `f"{123456:>4}"`), Python **never truncates** the number: it expands the field to show all digits faithfully.
+
+:::predict Predict before running: what does this snippet print?
 ```python
-used = 45
-size = 60
-print(f"Disk: {used}/{size} GB, {used / size:.0%} full")
-print(f"Ticket {7:04d} opened")
-print(f"{1234567.891:,.2f}")
+x = 7
+rate = 0.25
+print(f"#{x:03d} {rate:.0%} {{ok}}")
 ```
+It prints **`#007 25% {ok}`**. `03d` zero-pads `7` to width 3 (`007`), `.0%` multiplies `0.25` by 100 with zero decimal places (`25%`), and doubled braces `{{ok}}` render literal `{ok}`.
+:::
 
-The output is:
+:::warning Common string formatting traps on PCEP-30-03
+- **Forgetting the leading `f`**: `"{price:.2f}"` prints literal braces instead of formatting `price`.
+- **Thinking `{x:.2f}` rounds `x` in memory**: `x` remains completely unchanged; only the returned string is formatted.
+- **Forgetting that `.1%` multiplies by 100**: `f"{25:.1%}"` prints `"2500.0%"`, not `"25.0%"`; pass `0.25` for `25.0%`.
+- **Omitting tuple parentheses with `%` for 2+ values**: `"%s %d" % "a", 1` fails with `TypeError`; write `("a", 1)`.
+- **Mismatched placeholder counts**: `"{} {}".format("only_one")` raises `IndexError`; `"%s %s" % ("only_one",)` raises `TypeError`.
+:::
 
-```
-Disk: 45/60 GB, 75% full
-Ticket 0007 opened
-1,234,567.89
-```
-
-Putting a quote inside an f-string uses the other quote type. In older Python versions you cannot reuse the same quote type inside the braces, so write `f"{data['user']}"` for a dictionary lookup.
-
-Debugging with `=`: `f"{used=}"` prints `used=45`, the expression and its value. It is a handy shortcut while testing.
-
-### Quick check
-
-| Code | Output |
-|---|---|
-| `f"{'x':>3}"` | `  x` |
-| `f"{5:03d}"` | `005` |
-| `f"{2/3:.3f}"` | `0.667` |
-| `"{1} {0}".format("a", "b")` | `b a` |
-| `"%d%%" % 50` | `50%` |
-
-## Common pitfalls
-
-- **Forgetting the `f` prefix.** Without it, the braces are printed as they are, and the values are never inserted.
-- **Using the wrong quote inside the braces.** In an f-string delimited by double quotes, use single quotes for the dictionary key inside.
-- **Expecting the specifier to change the stored value.** `{x:.2f}` only changes the display. `x` keeps all its digits.
-- **Mixing up the number of placeholders and arguments.** `"{} {}".format("a")` raises `IndexError`, and a `%` string with too few values raises `TypeError`.
-- **Forgetting the tuple in the `%` style.** More than one value must be in parentheses after the operator.
-- **Writing `{{` or `}}` by accident.** Doubled braces print a literal brace and are not replacement fields.
-
-## Exam focus
-
-- Build f-strings with variables and expressions in `{}`.
-- Apply common specifiers for decimals, width, alignment and zero padding, and predict the result.
-- Recognize and read `format()` with `{}` placeholders and `%` formatting with `%s`, `%d` and `%f`.
-- Choose between the three styles and say that f-strings are preferred in new code.
-- Explain that formatting changes the displayed text, not the number.
-
-## Summary
-
-- An f-string starts with `f` and evaluates expressions inside `{}`.
-- After a colon, specifiers such as `.2f`, `05d`, `>8`, `,` and `%` control the format.
-- `str.format()` uses `{}` placeholders, optionally numbered or named.
-- The `%` operator uses `%s`, `%d` and `%f` and takes a tuple for several values.
-- Doubled braces print literal braces.
-- Formatting never changes the stored value.
+:::exam-lens PCEP objective 3.5.3 string formatting checklist
+- Build f-strings containing expressions, method calls, escaped `{{}}` braces, and `f"{x=}"` debug notation.
+- Predict exact outputs for `.2f`, `05d`, `<`, `>`, `^`, `,`, and `%` format specifiers without confusing display formatting with variable mutation.
+- Read and trace `str.format()` (positional, numbered, named) and legacy `%` (`%s`, `%d`, `%f`, `%%`) formatting accurately.
+:::
