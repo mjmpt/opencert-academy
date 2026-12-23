@@ -10,27 +10,31 @@ origin: ai-draft
 sources:
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else
     title: "if...else (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["if"]
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling
     title: "Control flow and error handling (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["if...else", "switch"]
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
     title: "Conditional operator (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["condition"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isFinite
+    title: "Number.isFinite() (MDN)"
+    checked: 2026-12-23
+    expect: ["non-numbers always return false"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Bug Ticket: Customer Age 70 Sees Two Ticket Prices
 The booking site must show a ticket price that depends on age: free under 5, child price from 5 to 17, adult price from 18 to 64, senior price from 65. It must also print a message about the weather forecast and a label "Open" or "Closed". Tomas writes the pricing with several separate `if` statements, and the page shows two prices for a customer who is 70 years old. The fix is a chain of `else if`. The same lesson covers the short ternary form for the open and closed label.
+:::
 
-## What you need to know
+## Branching with `if`, `else if`, and `else`
 
 ### The if statement
 
@@ -158,7 +162,11 @@ The output is `Open` and `We are afternoon`. Use it for short choices of a value
 | Several exclusive outcomes | `if ... else if ... else` |
 | Choose one value for a variable | `condition ? a : b` |
 
-## How it works in practice
+:::predict Predict the output: `let status = 0; if (status = 2) { console.log("ok", status); }`
+It prints `ok 2`. Writing a single `=` performs assignment instead of comparison, stores `2` in `status`, and evaluates to `2` (truthy), so the branch always executes.
+:::
+
+## Walkthrough: Rewriting ticket pricing with boundary tests
 
 Tomas rewrites the pricing with a chain and puts the numbers in constants, so the limits are easy to change.
 
@@ -208,24 +216,56 @@ if (stock === 0) {
 
 The output is `Closed` and `Only 2 left`. The test code covers the boundary values 4, 5, 17, 18, 64 and 65, because errors in conditions are most often an off-by-one at the border: `<` against `<=`. The pull request is approved, and the double price on the page is gone.
 
-## Common pitfalls
+### Code review notes on readability and guard clauses
 
+When reviewing conditional logic, check three things quickly. First, make sure mutually exclusive branches use `else if` rather than independent `if` statements that can fire twice. Second, keep guard clauses for invalid inputs (such as `Number.isNaN(age) || age < 0`) at the top of the function so the remaining branches can assume clean data. Third, verify that every `if` body uses curly braces `{ ... }` even for single lines, because adding a log statement later to a braceless `if` creates a silent bug.
+
+### Validate inputs before choosing a branch
+
+A well-ordered `else if` chain still needs an input contract. A form field arrives as text, even when it looks like an age. Relational operators can coerce a numeric string such as `"17"`, while an invalid string behaves differently from a number. `Number.isFinite()` checks both the type and whether the number is finite. It returns `false` for text, `NaN`, and either infinity, so the guard can reject those inputs before range comparisons run.
+
+The sample below adds an invalid string and an infinite value to the age cases. Both take the first guard clause. A valid number reaches exactly one pricing branch. The client should normally parse and report form errors before calling this business function, but the function still defends its own contract because it can also be called from tests, an import job, or another module.
+
+```js
+function checkedPriceFor(age) {
+  if (!Number.isFinite(age) || age < 0) {
+    return "invalid age";
+  } else if (age < 5) {
+    return 0;
+  } else if (age < 18) {
+    return 8;
+  } else if (age < 65) {
+    return 15;
+  }
+  return 11;
+}
+console.log(checkedPriceFor(17));
+console.log(checkedPriceFor("17"));
+console.log(checkedPriceFor(Infinity));
+```
+
+The output is `8`, `invalid age`, and `invalid age`. `Number.isFinite()` does not convert the string to `17`. This is deliberate: parsing and validation are separate steps, so the function cannot silently accept malformed input. If the form parser intentionally converts the field, its caller can pass the resulting number after checking the conversion result.
+
+For each branch, list the values that should enter it before writing comparisons. Here, ages from zero up to but not including five are free; five through seventeen use the child price; eighteen through sixty-four use the adult price; and sixty-five or greater use the senior price. Then test one value below, on, and above each boundary. This catches both a misplaced threshold and a separate `if` that prints a second price. The `else if` chain is appropriate because these ranges are exclusive. Independent `if` statements are appropriate only when the actions are allowed to happen together, such as logging both “member” and “low stock” messages.
+
+:::warning Common conditional pitfalls
 - **Using separate `if` statements for exclusive cases.** Several can be true at once. Use `else if`.
 - **Putting the checks in the wrong order.** The first true condition wins, so the order changes the result.
 - **Omitting braces.** Only the first line belongs to the `if`. Always use braces.
 - **Writing `=` instead of `===`.** It assigns and the result is truthy. The block always runs.
 - **Off-by-one at the boundary.** `age > 18` and `age >= 18` differ for 18. Test the border values.
 - **Nesting ternaries.** They are hard to read. Switch to `if`.
+:::
 
-## Exam focus
-
+:::exam-lens What JSE-4.1 (conditionals) tests
 - Trace which branch of an `if` / `else if` / `else` chain runs for a given input.
 - Predict the effect of a missing brace and of `=` inside a condition.
 - Use truthy and falsy values as conditions.
 - Rewrite a simple `if` / `else` as a conditional expression, and the reverse.
 - Choose `<` or `<=` and `>` or `>=` for boundary values.
+:::
 
-## Summary
+## Quick recap
 
 - `if` runs a block when the condition is truthy, and `else` runs when it is not.
 - An `else if` chain runs the first true branch and skips the rest.

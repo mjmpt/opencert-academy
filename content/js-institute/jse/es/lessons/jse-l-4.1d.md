@@ -1,16 +1,36 @@
 ---
 id: jse-l-4.1d
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
 lang: es
 title: "Recorrer propiedades y valores con for...in y for...of"
 summary: "Cómo for...in recorre las claves de propiedad enumerables de un objeto y for...of recorre los valores de un iterable como un array o una cadena, con los casos en que cada uno encaja y los errores que evitan o provocan."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in
+    title: "for...in (MDN)"
+    checked: 2026-12-06
+    expect: ["for...in", "enumerable"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of
+    title: "for...of (MDN)"
+    checked: 2026-12-06
+    expect: ["for...of", "iterable"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration
+    title: "Loops and iteration (MDN)"
+    checked: 2026-12-06
+    expect: ["for...in", "for...of"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Incidencia: el total de precios devuelve `"0012"` en lugar de `60`
 Tomás tiene un objeto de cliente y una lista de números de asiento. El equipo de soporte quiere una impresión de cada campo del cliente, y el mapa de asientos necesita las letras de un código de fila como `"B12"`. Su primer intento usa el bucle con contador de la lección anterior para ambos casos, y solo funciona con el array. Para el objeto no hay índice, y para la cadena el código resulta torpe. JavaScript tiene dos bucles especiales para esto: `for...in` para las **claves** de un objeto, y `for...of` para los **valores** de una colección. Usar el equivocado es un tema muy habitual en el examen, así que esta lección presta atención a la diferencia.
+:::
 
-## Lo que necesita saber
+## Claves frente a valores: `for...in` y `for...of`
 
 ### for...in: las claves de un objeto
 
@@ -100,17 +120,56 @@ La salida es `1. A1` y `2. A2`.
 
 ### Elegir el bucle adecuado
 
-|| Tarea | Mejor bucle | Qué contiene la variable |
-||---|---|---|
-|| Visitar cada clave de un objeto | `for...in` | Una clave (cadena) |
-|| Visitar cada valor de un array o cadena | `for...of` | Un valor |
-|| Visitar claves y valores de un objeto | `for...of` con `Object.entries()` | Un par `[key, value]` |
-|| Necesitar el índice y una condición de parada | `for` | Un contador que usted controla |
-|| Ejecutar un número desconocido de veces | `while` | No aplica |
+| Tarea | Mejor bucle | Qué contiene la variable |
+|---|---|---|
+| Visitar cada clave de un objeto | `for...in` | Una clave (cadena) |
+| Visitar cada valor de un array o cadena | `for...of` | Un valor |
+| Visitar claves y valores de un objeto | `for...of` con `Object.entries()` | Un par `[key, value]` |
+| Necesitar el índice y una condición de parada | `for` | Un contador que usted controla |
+| Ejecutar un número desconocido de veces | `while` | No aplica |
 
 Una ayuda para recordarlo: `in` se usa con **claves** (nombres o índices), y `of` se usa con **valores**.
 
-## Cómo funciona en la práctica
+:::predict Prediga la salida: `let s = 0; for (const x in [10, 20]) { s += x; } console.log(s);`
+Imprime `001`. `for...in` entrega los índices del arreglo como cadenas (`"0"` y `"1"`), de modo que `0 + "0" + "1"` concatena `"001"` en vez de sumar números.
+:::
+
+## Laboratorio de código: reemplace `for...in` por `for...of` en un arreglo
+
+Corrija la función que suma precios para que recorra los valores numéricos usando `for...of` en lugar de las claves de índice en texto con `for...in`.
+
+```oca-lab
+{
+  "id": "jse-l-4-1d-for-of",
+  "type": "code",
+  "lang": "javascript",
+  "file": "sum-prices.js",
+  "title": "Sumar un arreglo correctamente con for...of",
+  "prompt": "Reemplace el bucle for...in por for (const price of prices) y sume price a total.",
+  "trademark": "Validador de patrones JavaScript en el navegador. JavaScript es una marca registrada de Oracle Corporation. OpenCert Academy no está afiliada a Oracle.",
+  "starter": "const prices = [10, 20, 30];\nlet total = 0;\nfor (const item in prices) {\n  total += item;\n}\nconsole.log(total);",
+  "hint": "Cambie `in` por `of`: for (const price of prices) { total += price; }",
+  "diagnostics": [
+    { "match": "for\\s*\\(\\s*const\\s+\\w+\\s+in\\s+prices\\s*\\)", "why": "for...in produce claves en cadena (\"0\", \"1\", \"2\") en arreglos y provoca concatenación \"0012\". Use for...of en su lugar." }
+  ],
+  "tests": [
+    {
+      "name": "Usar for...of para recorrer valores",
+      "mustMatch": "for\\s*\\(\\s*const\\s+\\w+\\s+of\\s+prices\\s*\\)",
+      "okMsg": "El bucle ahora lee directamente cada precio numérico.",
+      "failMsg": "Cambie la cabecera del bucle de for...in a for...of."
+    },
+    {
+      "name": "Eliminar for...in del bucle sobre el arreglo",
+      "mustNotMatch": "in\\s+prices",
+      "okMsg": "No queda ninguna iteración por clave en cadena sobre prices.",
+      "failMsg": "Elimine for...in del bucle sobre prices."
+    }
+  ]
+}
+```
+
+## Recorrido práctico: fichas de soporte, códigos de fila y totales
 
 Tomás imprime la ficha de soporte de un cliente y construye las etiquetas del mapa de asientos con los dos bucles.
 
@@ -167,24 +226,28 @@ console.log(valid);
 
 La salida es `3`. La impresión de soporte y el mapa de asientos se publican el mismo día.
 
-## Errores comunes
+### Regla rápida de decisión para revisiones de código
 
+Antes de fusionar cualquier bucle, verifique que el tipo de colección coincida con la sintaxis elegida. Use `for...of` para arreglos, cadenas, `Set`, `Map` y `Object.entries(obj)` o `Object.keys(obj)`. Reserve `for...in` estrictamente para inspeccionar claves enumerables de objetos planos y lea el valor con corchetes (`obj[key]`).
+
+:::warning Errores comunes con `for...in` y `for...of`
 - **Usar `for...in` en un array.** Da los índices como cadenas y puede incluir claves extra. Use `for...of`.
 - **Usar `for...of` en un objeto simple.** Lanza un `TypeError`. Use antes `Object.entries()`.
 - **Usar `customer.key` dentro de `for...in`.** Lee una propiedad llamada `key`. Escriba `customer[key]`.
 - **Hacer aritmética con la variable de `for...in`.** Es una cadena, así que `i + 1` concatena el texto.
 - **Olvidar `const` o `let` en la cabecera del bucle.** La variable puede volverse global. Declárela siempre.
 - **Depender del orden de las claves.** Las claves que son números enteros van primero, aunque se hayan añadido al final.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Qué evalúa JSE-4.1 (`for...in` y `for...of`)
 - Prediga la salida de `for...in` y `for...of` sobre objetos, arrays y cadenas.
 - Sepa que `for...in` entrega claves como cadenas y `for...of` entrega valores.
 - Reconozca el `TypeError` de `for...of` sobre un objeto simple.
 - Use `Object.keys()`, `Object.values()` y `Object.entries()` para recorrer objetos.
 - Elija el bucle adecuado para una tarea descrita.
+:::
 
-## Resumen
+## Repaso rápido
 
 - `for...in` recorre las claves enumerables de un objeto, como cadenas.
 - `for...of` recorre los valores de un iterable como un array, una cadena, un `Map` o un `Set`.

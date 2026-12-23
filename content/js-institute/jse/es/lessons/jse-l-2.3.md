@@ -1,24 +1,46 @@
 ---
 id: jse-l-2.3
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.3]
 lang: es
 title: "Conversión explícita de tipos"
 summary: "Conversión de valores de forma deliberada con Number, String, Boolean, parseInt, parseFloat y toString, y lo que devuelve cada una para texto, valores vacíos y entradas no válidas."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt
+    title: "parseInt() (MDN)"
+    checked: 2026-12-06
+    expect: ["radix", "NaN"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseFloat
+    title: "parseFloat() (MDN)"
+    checked: 2026-12-06
+    expect: ["parseFloat", "NaN"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number
+    title: "Number (MDN)"
+    checked: 2026-12-06
+    expect: ["NaN"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+    title: "Boolean (MDN)"
+    checked: 2026-12-06
+    expect: ["Boolean", "falsy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Incidencia: el campo de cantidad produce "33" y totales NaN
+Un cliente escribe `3` en la casilla de cantidad del sitio de reservas y ve un subtotal de `33` en vez de `9` euros. Otro escribe `"abc"` y el pago muestra `NaN EUR`. Tomas revisa el manejador de entrada y encuentra la causa raíz: los campos de formulario, parámetros de URL y cuadros `prompt()` siempre entregan **cadenas**. Operar directamente sobre texto sin validar invita a errores. La solución es la **conversión explícita de tipos** junto con validación en el borde de entrada.
+:::
 
-El sitio de reservas tiene un campo para la cantidad. Un cliente escribe 3 y el total sale 33 en lugar de 9 euros. Otro cliente escribe "abc" y el total muestra `NaN`. Tomas encuentra la causa: el valor leído de un campo de formulario siempre es **texto**, y el código hacía operaciones aritméticas con texto. La solución es convertir el valor de forma deliberada, comprobar el resultado y mostrar un mensaje cuando la entrada no sea un número. Esto se llama **conversión explícita de tipos**, también conocida como type casting.
+## Convertir valores deliberadamente a números
 
-## Lo que necesita saber
+JavaScript ofrece tres funciones principales para convertir texto en valores numéricos: `Number()`, `parseInt()` y `parseFloat()`. Elegir la adecuada depende de cuán estricta deba ser la validación.
 
-### Por qué se necesita la conversión
+### Conversión estricta con `Number()`
 
-Los datos que llegan desde fuera del programa, por ejemplo desde un campo de formulario, un cuadro de diálogo, una URL o un archivo, normalmente llegan como cadenas de texto. Los cálculos necesitan números, y las condiciones necesitan booleanos. La **conversión explícita** consiste en escribir la llamada que cambia el tipo, para que el código muestre su intención. Esto es distinto de la **conversión implícita**, que el motor realiza sin que se la pidan, y que es el tema de la siguiente lección.
-
-### Number()
-
-`Number(value)` convierte su argumento en un número, usando el valor completo. Si alguna parte no puede leerse como número, el resultado es `NaN`.
+`Number(value)` analiza la **totalidad** de la entrada como un valor numérico. Ignora espacios al inicio y al final, pero cualquier carácter inesperado al final hace que el resultado sea `NaN`:
 
 ```js
 console.log(Number("42"));
@@ -30,37 +52,33 @@ console.log(Number(null));
 console.log(Number(undefined));
 ```
 
-La salida es `42`, `7.5`, `NaN`, `0`, `1`, `0` y `NaN`. Los espacios al principio y al final se ignoran. Una cadena vacía se convierte en `0`, lo que puede ocultar un campo sin completar, así que compruebe si el texto está vacío antes de convertirlo.
+Salida: `42`, `7.5`, `NaN`, `0`, `1`, `0` y `NaN`. Preste atención a `Number("")` devolviendo `0`: un campo vacío puede hacerse pasar por un cero válido si no comprueba antes si el texto está en blanco.
 
-### parseInt() y parseFloat()
+### Lectura del número inicial con `parseInt()` y `parseFloat()`
 
-`parseInt(text)` y `parseFloat(text)` leen un número desde el **inicio** de una cadena y se detienen en el primer carácter que no encaja. Solo devuelven `NaN` si los primeros caracteres no son un número.
+`parseInt(text, radix)` y `parseFloat(text)` leen desde el **inicio** de una cadena y se detienen en el primer carácter que no pueda formar parte del número. Devuelven `NaN` solo si la cadena no comienza con un número válido:
 
 ```js
-console.log(parseInt("12px"));
-console.log(parseInt("3.9"));
+console.log(parseInt("12px", 10));
+console.log(parseInt("3.9", 10));
 console.log(parseFloat("3.9kg"));
-console.log(parseInt("abc"));
+console.log(parseInt("abc", 10));
 console.log(parseInt("101", 2));
 ```
 
-La salida es `12`, `3`, `3.9`, `NaN` y `5`. `parseInt` elimina la parte decimal sin redondear. Su segundo argumento opcional es la **radix**, es decir, la base numérica. `parseInt("101", 2)` lee el texto como binario y da 5. MDN recomienda indicar siempre la base, normalmente `10`, para que la intención quede clara.
+Salida: `12`, `3`, `3.9`, `NaN` y `5`. Recuerde dos reglas esenciales: `parseInt()` trunca decimales sin redondear (`"3.9"` pasa a `3`) y su segundo argumento opcional fija la **base (radix)**. `parseInt("101", 2)` interpreta binario y devuelve `5`. MDN recomienda indicar siempre la base de forma explícita (normalmente `10`).
 
-Las dos familias difieren en su rigor, como muestra la tabla.
+| Entrada | `Number()` | `parseInt(x, 10)` | `parseFloat()` |
+|---|---|---|---|
+| `"42"` | `42` | `42` | `42` |
+| `"42.7"` | `42.7` | `42` | `42.7` |
+| `"12px"` | `NaN` | `12` | `12` |
+| `""` | `0` | `NaN` | `NaN` |
+| `"abc"` | `NaN` | `NaN` | `NaN` |
 
-|| Entrada | `Number()` | `parseInt()` | `parseFloat()` |
-||---|---|---|---|
-|| `"42"` | `42` | `42` | `42` |
-|| `"42.7"` | `42.7` | `42` | `42.7` |
-|| `"12px"` | `NaN` | `12` | `12` |
-|| `""` | `0` | `NaN` | `NaN` |
-|| `"abc"` | `NaN` | `NaN` | `NaN` |
+### Validar `NaN` de forma segura: `Number.isNaN()` frente a `isNaN()` global
 
-Use `Number()` para comprobaciones estrictas ("¿es todo el texto un número?") y `parseInt` o `parseFloat` cuando quiera el número inicial de un texto como `"20px"`.
-
-### Comprobar NaN
-
-Una conversión fallida da `NaN`, y `NaN` no es igual a nada. Compruébelo con `Number.isNaN(value)`. La función global antigua `isNaN(value)` convierte primero su argumento en número, así que `isNaN("hello")` es `true` porque `"hello"` se convierte en `NaN`. `Number.isNaN("hello")` es `false`, porque la cadena en sí no es el valor `NaN`.
+Una conversión fallida produce `NaN`. Nunca pruebe `x === NaN` (siempre es `false`). Prefiera **`Number.isNaN(value)`**, que comprueba si `value` es literalmente el valor numérico `NaN` sin coerciones previas. En contraste, la función global heredada `isNaN(value)` convierte no números a número antes de evaluar, generando resultados inesperados con cadenas:
 
 ```js
 console.log(Number.isNaN(Number("hello")));
@@ -68,11 +86,13 @@ console.log(Number.isNaN("hello"));
 console.log(isNaN("hello"));
 ```
 
-La salida es `true`, `false` y `true`.
+Salida: `true`, `false` y `true`.
 
-### String() y toString()
+## Convertir a cadenas y booleanos
 
-`String(value)` convierte cualquier valor en texto. `value.toString()` hace lo mismo para los valores que tienen el método, pero falla con `null` y `undefined`. `toFixed(n)` sobre un número devuelve una cadena con un número fijo de decimales.
+### `String()` frente a `.toString()`
+
+`String(value)` convierte de forma segura *cualquier* valor, incluidos `null` y `undefined`, en texto. Llamar a `value.toString()` funciona en números, booleanos, arreglos y objetos, pero lanza un `TypeError` si se llama sobre `null` o `undefined`. En números, `toString(radix)` formatea en otra base y `toFixed(n)` devuelve una cadena con decimales fijos:
 
 ```js
 console.log(String(123));
@@ -82,11 +102,11 @@ console.log((255).toString(16));
 console.log((9.5).toFixed(2));
 ```
 
-La salida es `123`, `true`, `null`, `ff` y `9.50`. El argumento de `toString` es la base, así que `(255).toString(16)` da texto hexadecimal.
+Salida: `123`, `true`, `null`, `ff` y `9.50`.
 
-### Boolean()
+### `Boolean()` y los ocho valores falsy
 
-`Boolean(value)` convierte un valor en `true` o `false`. Hay una lista fija de valores que se convierten en `false`, y se llaman **falsy**: `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined` y `NaN`. Todo lo demás da `true`.
+`Boolean(value)` devuelve `false` únicamente para los ocho valores **falsy** exactos de JavaScript: `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined` y `NaN`. Todo lo demás se convierte a `true`:
 
 ```js
 console.log(Boolean(0));
@@ -97,11 +117,11 @@ console.log(Boolean([]));
 console.log(Boolean({}));
 ```
 
-La salida es `false`, `true`, `false`, `true`, `true` y `true`. El texto `"0"` es verdadero porque es una cadena no vacía. Un array vacío y un objeto vacío también son verdaderos. La doble negación, `!!value`, es una forma breve de escribir `Boolean(value)`.
+Salida: `false`, `true`, `false`, `true`, `true` y `true`. Observe que `"0"`, un espacio `" "`, un arreglo vacío `[]` y un objeto vacío `{}` son todos truthy. Escribir `!!value` es una forma compacta equivalente a `Boolean(value)`.
 
-### Convertir otros tipos
+### Convertir arreglos y objetos planos
 
-Las mismas funciones funcionan con arrays, objetos y booleanos, y sus resultados conviene conocerlos porque aparecen en el código que leerá.
+También encontrará conversiones explícitas aplicadas a objetos y arreglos en preguntas del examen:
 
 ```js
 console.log(Number([]));
@@ -113,15 +133,15 @@ console.log(String({}));
 console.log(Number(false));
 ```
 
-La salida es `0`, `5`, `NaN`, `NaN`, `1,2,3`, `[object Object]` y `0`. Un array con un elemento se convierte como ese elemento, un array vacío se convierte en `0`, y un array más largo se convierte en `NaN` como número o en texto con comas como cadena. Los objetos simples se convierten en el texto inútil `[object Object]`. Si alguna vez ve ese texto en una página, se imprimió un objeto completo donde debería haberse mostrado una propiedad.
+Salida: `0`, `5`, `NaN`, `NaN`, `1,2,3`, `[object Object]` y `0`. Ver `[object Object]` impreso en una página web casi siempre indica que el código concatenó un objeto completo en lugar de acceder a una de sus propiedades.
 
-### Elegir la conversión correcta
+:::predict Prediga la salida: `console.log(Number(""), parseInt("", 10), Number("15px"), parseInt("15px", 10));`
+Imprime `0 NaN NaN 15`. `Number("")` convierte el texto vacío en `0`, mientras que `parseInt("", 10)` devuelve `NaN`. Con `"15px"`, `Number()` rechaza las letras finales (`NaN`), mientras que `parseInt()` extrae el `15` inicial.
+:::
 
-Una lista corta de decisiones ayuda en las revisiones de código. Cuando la entrada debe ser un número limpio, como una cantidad o una edad, use `Number()` y luego compruebe `Number.isNaN()` y el rango. Cuando la entrada tiene una unidad u otro texto al final, como `"20px"` o `"3 items"`, use `parseInt()` o `parseFloat()`. Cuando necesite texto para mostrar, use una plantilla literal o `String()`. Cuando necesite un sí o un no a partir de cualquier valor, use `Boolean()` o `!!`. Escribir la conversión de forma explícita, cerca del punto donde los datos entran al programa, mantiene el resto del código libre de sorpresas.
+## Recorrido práctico: validar la casilla de cantidad
 
-## Cómo funciona en la práctica
-
-Tomas corrige el campo de la cantidad en tres pasos: leer, convertir y validar.
+Tomas escribe una función reutilizable `parseQuantity(text)` que recorta espacios, rechaza cadenas vacías, convierte estrictamente con `Number()` y valida que sea un entero positivo:
 
 ```js
 function parseQuantity(text) {
@@ -144,9 +164,9 @@ console.log(parseQuantity("2.5"));
 console.log(unitPrice * parseQuantity("3"));
 ```
 
-La salida es `3`, `null`, `null`, `null` y `9`. El texto en blanco, el texto que no es un número, los decimales y los números menores que uno se rechazan antes de hacer cualquier cálculo. El error original también queda claro: con texto, `"3" + 3` une los textos en `"33"`, mientras que después de convertir, `3 * 3` es `9`.
+Salida: `3`, `null`, `null`, `null` y `9`. Entradas en blanco, texto no numérico y cantidades fraccionarias se rechazan antes de ejecutar ninguna operación aritmética.
 
-Después escribe un pequeño formateador de precios para la pantalla, que devuelve una cadena con dos decimales.
+Para mostrar precios y leer pesos importados con sufijo de unidad, Tomas separa ambas estrategias:
 
 ```js
 const price = Number("19.9");
@@ -156,32 +176,36 @@ console.log(typeof price.toFixed(2));
 console.log(parseFloat("19.90 EUR"));
 ```
 
-La salida es `19.90 EUR`, `string` y `19.9`. Usa `Number()` para el campo del formulario, porque un campo con texto adicional debe rechazarse, y `parseFloat` solo para un texto importado que tiene una unidad al final.
+Salida: `19.90 EUR`, `string` y `19.9`. El uso estricto de `Number()` protege los campos escritos por usuarios donde el texto extra debe fallar, mientras que `parseFloat()` extrae el número inicial de cadenas estructuradas con unidad al final.
 
-Tras la publicación, el soporte ya no informa de totales `NaN`. El equipo añade `parseQuantity` al archivo de funciones auxiliares compartido.
+### Lista de decisión práctica y combinaciones engañosas
 
-## Errores comunes
+Antes de convertir, defina qué debe ocurrir ante datos inválidos:
 
-- **Olvidar que los valores de formulario son texto.** `"3" + 3` es `"33"`. Convierta primero.
-- **Confiar en `Number("")`.** Es `0`, no `NaN`. Compruebe si el texto está vacío.
-- **Usar `parseInt` sin base.** Indique siempre 10 para que la intención quede clara.
-- **Esperar que `parseInt` redondee.** `parseInt("3.9")` es `3`. Elimina los decimales.
+- Rechazar `"12px"` y aceptar solo texto numérico puro: use `Number(trimmed)` tras comprobar `trimmed !== ""`.
+- Extraer un entero inicial de `"20px"` o `"08"` en base 10: use `parseInt(text, 10)` indicando siempre la base.
+- Extraer un decimal inicial de `"3.9kg"`: use `parseFloat(text)`.
+- Convertir cualquier valor a texto de forma segura (incluidos `null` o `undefined`): use `String(value)`.
+- Convertir explícitamente a booleano: use `Boolean(value)` o `!!value`.
+
+En preguntas de examen con casos límite, evalúe paso a paso: `Number(" ")` es `0`, `parseInt(" ", 10)` es `NaN`, `Number("0x10")` es `16`, `parseInt("0x10", 10)` es `0`, `String(null)` es `"null"`, `Boolean(" ")` es `true` y `Boolean(NaN)` es `false`. Al depurar formularios, registrar `typeof value` junto con `JSON.stringify(value)` deja al descubierto espacios sueltos o valores `null` al instante.
+
+:::warning Errores comunes de conversión
+- **Asumir que `Number("")` devuelve `NaN`.** Devuelve `0`. Rechace siempre cadenas vacías antes de llamar a `Number()`.
 - **Llamar a `toString()` sobre `null` o `undefined`.** Lanza un `TypeError`. Use `String(value)`.
-- **Usar la función global `isNaN` con texto.** Convierte primero. Use `Number.isNaN` sobre el valor convertido.
+- **Esperar que `parseInt()` redondee decimales.** `parseInt("3.9", 10)` trunca a `3`.
+- **Usar el `isNaN()` global con cadenas.** `isNaN("abc")` devuelve `true` tras coerción; prefiera `Number.isNaN()`.
+- **Olvidar que `Boolean("0")` y `Boolean([])` son `true`.** Solo los ocho valores falsy se convierten en `false`.
+:::
 
-## Enfoque del examen
+:::exam-lens Qué evalúa JSE-2.3 (conversión explícita)
+Espere preguntas comparando `Number()`, `parseInt(text, radix)` y `parseFloat()` con entradas como `"12px"`, `"3.9"`, `""` y `"abc"`, uso de base `2` o `16` en `parseInt()` y `toString()`, lista de los ocho valores falsy y diferencia entre `Number.isNaN()` y `isNaN()` global.
+:::
 
-- Prediga el resultado de `Number()`, `parseInt()`, `parseFloat()`, `String()` y `Boolean()` con entradas dadas.
-- Sepa que `Number()` rechaza cualquier texto incorrecto, mientras que `parseInt` y `parseFloat` leen la parte inicial.
-- Enumere los valores falsy y reconozca sorpresas verdaderas como `"0"` y `[]`.
-- Compruebe `NaN` correctamente.
-- Sepa que los datos leídos de campos de formulario y de cuadros de diálogo son cadenas.
+## Repaso rápido
 
-## Resumen
-
-- La conversión explícita significa llamar usted mismo a `Number()`, `String()`, `Boolean()`, `parseInt()` o `parseFloat()`.
-- `Number("12px")` es `NaN`, `parseInt("12px")` es `12`, y `Number("")` es `0`.
-- `parseInt` acepta una base como segundo argumento. Indíquela siempre.
-- Los valores falsy son `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined` y `NaN`.
-- Use `Number.isNaN()` para comprobar un valor convertido.
-- Valide la entrada después de convertirla.
+- Los formularios, URL y `prompt()` entregan cadenas; conviértalas explícitamente en la entrada.
+- `Number()` valida toda la cadena (`"12px"` -> `NaN`, `""` -> `0`); `parseInt()` y `parseFloat()` leen solo la parte inicial.
+- Indique siempre la base en `parseInt()` (por ejemplo, `parseInt(text, 10)`).
+- Use `String(value)` para evitar `TypeError` con `null` y `undefined`.
+- Use `Number.isNaN()` para detectar conversiones numéricas fallidas con fiabilidad.

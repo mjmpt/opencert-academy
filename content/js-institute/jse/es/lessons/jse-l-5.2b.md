@@ -1,16 +1,48 @@
 ---
 id: jse-l-5.2b
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.2]
 lang: es
 title: "Callbacks"
 summary: "Cómo se puede pasar una función a otra función, la diferencia entre fn y fn(), qué hacen forEach, map, filter y sort con un callback, y cómo setTimeout ejecuta un callback más tarde."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Callback_function
+    title: "Callback function (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["callback function"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach
+    title: "Array.prototype.forEach() (MDN)"
+    checked: 2026-12-06
+    expect: ["forEach", "callbackFn"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map
+    title: "Array.prototype.map() (MDN)"
+    checked: 2026-12-06
+    expect: ["map", "callbackFn"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
+    title: "Array.prototype.filter() (MDN)"
+    checked: 2026-12-06
+    expect: ["filter", "callbackFn"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort
+    title: "Array.prototype.sort() (MDN)"
+    checked: 2026-12-06
+    expect: ["compareFn", "sort"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
+    title: "Window.setTimeout() (MDN)"
+    checked: 2026-12-06
+    expect: ["setTimeout", "delay"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Incidencia: `tickets.forEach(printTicket())` lanza TypeError
 El sitio de reservas guarda una lista de entradas y tiene cuatro tareas con ella: imprimir cada entrada, obtener la lista de precios, conservar solo las entradas baratas y ordenar las funciones por precio. Tomás escribe cuatro bucles `for`, y el revisor le pide que pase una función a cada tarea en su lugar. Tomás convierte una línea y la página se rompe: escribió `tickets.forEach(printTicket())` con paréntesis, así que la función se ejecutó de inmediato y `forEach` recibió su resultado. El revisor señala la línea y dice: "Un **callback** es una función que se entrega a otra función, para que esa función decida cuándo ejecutarla." Esta lección trata sobre esa idea y sobre los métodos de array que se construyen sobre ella.
+:::
 
-## Lo que necesita saber
+## Pasar funciones como callbacks
 
 ### Una función es un valor, así que se pasa en lugar de llamarla
 
@@ -109,7 +141,11 @@ La consola muestra `start`, luego `end`, y `later` al final, aunque esté escrit
 | `sort` | compara pares de elementos | el mismo array, ordenado | sí |
 | `setTimeout` | lo ejecuta una vez, más tarde | un identificador de temporizador | no |
 
-## Cómo funciona en la práctica
+:::predict Prediga el orden de salida: `console.log("A"); setTimeout(() => console.log("B"), 0); console.log("C");`
+Imprime `A`, `C` y luego `B`. Incluso con retardo `0`, `setTimeout` encola el callback para ejecutarse después de que termine el código síncrono actual.
+:::
+
+## Recorrido práctico: sustituir bucles por `forEach`, `map`, `filter` y `sort`
 
 Tomás reemplaza los cuatro bucles por callbacks, y el código se vuelve más corto y más fácil de leer.
 
@@ -151,8 +187,7 @@ console.log("done with the booking");
 
 La consola muestra `booking saved`, luego `done with the booking`, y `reminder sent` al final. El recordatorio es un callback que se ejecuta después del código actual, que es exactamente lo que pedía el ticket: la página no debe esperar al sistema de correo.
 
-## Errores comunes
-
+:::warning Errores comunes con callbacks
 - **Llamar al callback en lugar de pasarlo.** `forEach(print())` ejecuta la función de inmediato y pasa su resultado, que normalmente es `undefined`, y luego lanza un `TypeError`.
 - **Esperar que `return` dentro de `forEach` detenga el bucle.** Solo termina esa llamada del callback. Use un bucle `for...of` con `break` cuando necesite detenerse antes.
 - **Usar una función normal como callback y esperar que `this` sea su objeto.** Dentro de un callback normal, `this` no es el objeto. Una función flecha toma `this` del ámbito que la rodea, como explica la lección 5.2.
@@ -160,16 +195,17 @@ La consola muestra `booking saved`, luego `done with the booking`, y `reminder s
 - **Olvidar que `sort` cambia el array original.** Copie primero con `slice()` cuando importe el orden anterior.
 - **Esperar que el orden por defecto compare números.** Sin función de comparación, los elementos se comparan como texto, así que `10` va antes que `2`.
 - **Confiar en el momento exacto de `setTimeout`.** El callback se ejecuta después de al menos el retardo, y el navegador puede ejecutarlo incluso más tarde.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Qué evalúa JSE-5.2 (callbacks)
 - Distinga un callback de una llamada, y escriba `forEach(fn)` en lugar de `forEach(fn())`.
 - Prediga la salida de `forEach`, `map` y `filter` sobre un array pequeño.
 - Escriba una función de comparación que ordene números, y explique qué significan un resultado negativo, cero y positivo.
 - Sepa que `sort` cambia el array y que el orden por defecto compara texto.
 - Explique que `setTimeout` ejecuta su callback más tarde, después del código actual, y que el retardo está en milisegundos.
+:::
 
-## Resumen
+## Repaso rápido
 
 - Un callback es una función que se pasa a otra función, la cual decide cuándo ejecutarla.
 - Pase el nombre `fn`; escribir `fn()` la llama de inmediato y pasa el resultado.

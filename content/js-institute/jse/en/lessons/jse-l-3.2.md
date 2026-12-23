@@ -26,21 +26,25 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Bug Ticket: Staff Cancellation Tool Crashes on Cancel
+An internal browser tool asks staff for a customer name, confirms cancellation, and shows a completion notice using built-in browser dialogs (`alert`, `confirm`, and `prompt`). Whenever a staff member clicks Cancel on the name prompt, the script crashes with `TypeError: Cannot read properties of null`. When they type a seat count, adding `1` concatenates `"11"` instead of `2`. Knowing the exact return types of all three browser dialogs solves both bugs.
+:::
 
-The booking site has a quick internal tool for staff: it asks for the name of a customer, asks whether to cancel a booking, and then shows a message that the action is done. The lead says: "Keep it simple. Use the built-in dialogs, no libraries." The three built-in browser dialogs are `alert`, `confirm` and `prompt`. Tomas uses them, and finds that cancelling a prompt makes the code crash, and that typing a number gives text. To handle input correctly, he needs to know exactly what each dialog returns.
+## Browser-only, modal, blocking dialogs
 
-## What you need to know
+`alert`, `confirm`, and `prompt` are methods on the browser's `window` object. They do **not** exist in Node.js: calling any of them server-side throws a `ReferenceError`.
 
-### Dialogs belong to the browser
+All three dialogs are **modal** and **blocking**. JavaScript pauses execution on the call line until the user dismisses the dialog, and page interaction freezes while the dialog stays open. Production customer-facing pages avoid them in favor of HTML forms and custom UI dialogs, yet you must know their exact behavior and return values for JSE-40-01.
 
-`alert`, `confirm` and `prompt` are methods of the browser's `window` object, so they exist in a browser page and **not in Node.js**. Calling `alert("hi")` in Node.js raises a `ReferenceError`. Because `window` is the global object, you can write `alert()` or `window.alert()`.
+| Dialog | Buttons | Return value | Purpose |
+|---|---|---|---|
+| `alert(message)` | OK | `undefined` | Display a notice |
+| `confirm(message)` | OK, Cancel | `true` or `false` | Ask a yes/no confirmation |
+| `prompt(message, defaultValue)` | OK, Cancel, input box | `string` or `null` | Collect text input |
 
-All three dialogs are **modal** and **blocking**. The page cannot be used while a dialog is open, and the script stops at the call until the user closes it. This makes them easy to learn and poor for real products, which use forms on the page instead. For the exam, you must know how each one works.
+## `alert(message)`: notice with no return value
 
-### alert()
-
-`alert(message)` shows a dialog with the message and an OK button. It returns `undefined`. It has nothing to return, because the user can only close it.
+`alert()` shows a message and an OK button, returning `undefined`. Non-string arguments are coerced to strings before display (`alert(42)` displays `"42"`):
 
 ```js
 alert("Booking saved");
@@ -48,11 +52,11 @@ const result = alert("Booking saved");
 console.log(result);
 ```
 
-The dialog shows the text `Booking saved`, and the last line prints `undefined`. A value that is not a string is converted to text first, so `alert(42)` shows `42`.
+After closing both dialogs, the console prints `undefined`.
 
-### confirm()
+## `confirm(message)`: boolean choice
 
-`confirm(message)` shows a dialog with the message and two buttons: OK and Cancel. It returns a **boolean**: `true` if the user pressed OK, and `false` for Cancel (or closing the dialog).
+`confirm()` presents OK and Cancel buttons. Clicking OK returns `true`; clicking Cancel or closing the dialog returns `false`:
 
 ```js
 const sure = confirm("Cancel this booking?");
@@ -63,19 +67,19 @@ if (sure) {
 }
 ```
 
-If the user presses OK, the output is `Cancelled`. If the user presses Cancel, it is `Kept`. Because the result is already a boolean, you can use it straight in an `if`.
+Because `confirm()` returns a genuine boolean, pass its result directly to an `if` condition.
 
-### prompt()
+## `prompt(message, defaultValue)`: string or `null`
 
-`prompt(message, defaultValue)` shows a dialog with the message, a text field, and OK and Cancel buttons. The second argument is optional and fills the field in advance. The return value depends on what the user does.
+`prompt()` displays a text input alongside OK and Cancel buttons. An optional second argument pre-fills the input box. Its return value follows three strict cases:
 
 | User action | Return value |
 |---|---|
-| Types text and presses OK | The text, as a **string** |
-| Presses OK with an empty field | An empty string `""` |
-| Presses Cancel or closes the dialog | `null` |
+| Enters text and clicks OK | That text as a **`string`** |
+| Leaves field empty and clicks OK | Empty string **`""`** |
+| Clicks Cancel or dismisses dialog | **`null`** |
 
-Two points follow from the table. First, the result of `prompt` is **always a string**, even if the user types digits, so use `Number()` to convert. Second, you must handle `null` before you call any string method, because `null.trim()` raises a `TypeError`.
+Two critical rules follow: first, `prompt()` **always** returns a string on OK (even if the user types digits), so convert numbers with `Number()`. Second, check `answer === null` **before** calling `.trim()` or reading `.length`, because calling a method on `null` throws a `TypeError`.
 
 ```js
 const answer = prompt("How many seats?", "1");
@@ -84,11 +88,15 @@ const seats = Number(answer);
 console.log(seats + 1);
 ```
 
-If the user accepts the default `1`, the output is `string` and `2`. Without `Number()`, the sum would be the text `"11"`.
+If the user accepts the default `"1"`, output is `string` and `2`. Without `Number()`, `"1" + 1` would evaluate to `"11"`.
 
-### Validating the answer
+:::predict Predict the outcome: a user leaves `prompt("Enter code")` completely empty and clicks OK. Is the returned value `null`, `undefined`, or `""`?
+It is `""` (an empty string). `prompt()` returns `null` only when the user clicks Cancel or closes the dialog without confirming.
+:::
 
-A complete input routine does four things: handle `null` (Cancel), trim the text, check for an empty string, and convert and test the number.
+## Validating `prompt()` input cleanly
+
+A defensive input helper checks all four possible outcomes in order: Cancel (`null`), blank text (`""`), non-numeric text (`NaN`), and valid number:
 
 ```js
 function askSeats() {
@@ -108,19 +116,11 @@ function askSeats() {
 }
 ```
 
-The function returns `"cancelled"`, `"empty"`, `"not a number"` or a number, so every user action is covered.
+Every branch handles a distinct user action cleanly without throwing a `TypeError` or passing `NaN` downstream.
 
-### Choosing the right dialog
+## Walkthrough: Fixed staff cancellation tool
 
-| Dialog | Buttons | Returns | Use it to |
-|---|---|---|---|
-| `alert(msg)` | OK | `undefined` | Tell the user something |
-| `confirm(msg)` | OK, Cancel | `true` or `false` | Ask a yes or no question |
-| `prompt(msg, default)` | OK, Cancel, text field | string or `null` | Ask for a value |
-
-## How it works in practice
-
-Tomas builds the staff tool in three steps. In each step, the dialog result drives an `if`. The code below runs in a browser page.
+Tomas fixes the crash by checking `name === null` on the left side of `||` so short-circuit evaluation skips `name.trim()` when Cancel is clicked:
 
 ```js
 const name = prompt("Customer name?");
@@ -136,11 +136,7 @@ if (name === null || name.trim() === "") {
 }
 ```
 
-Suppose the user types `Ada` and presses OK. The second dialog asks `Cancel the booking for Ada?`. If the user presses OK, the last dialog shows `Booking cancelled for Ada`. If the user presses Cancel at the first dialog, `name` is `null`, and the tool shows `No name given. Nothing was changed.`
-
-The first version of the tool had a bug, which Tomas can now explain. It called `name.trim()` straight away. When the user cancelled, `name` was `null`, and the code raised `TypeError: Cannot read properties of null`. Checking `name === null` first, in a short-circuit condition, avoids the error, because `||` skips the right side if the left is true.
-
-For the seat count, he reuses the validation function and then performs a calculation with the number.
+For seat pricing, he checks `typeof seats === "number"` before multiplying:
 
 ```js
 const seats = askSeats();
@@ -152,32 +148,65 @@ if (typeof seats === "number") {
 }
 ```
 
-If the user types `4`, the dialog shows `Total: 50 EUR`. If the user types `four`, the function returns `"not a number"` and the dialog shows `Please try again: not a number`. The `typeof` check separates a real number from the error words.
+If a staff member enters `4`, the dialog displays `Total: 50 EUR`. If they enter `"four"`, `askSeats()` returns `"not a number"` and the user sees `Please try again: not a number`.
 
-The team keeps the dialogs for this internal tool and records in the wiki that customer pages use real form fields with `defer` scripts, because dialogs block the whole page and cannot be styled.
+### Practical design note: when to avoid built-in dialogs
 
-## Common pitfalls
+Because `alert`, `confirm`, and `prompt` freeze the browser tab and cannot be styled or tested reliably in automated scripts, modern teams restrict them to quick prototypes or tiny internal utilities. Notice that even inside `if (name === null || name.trim() === "")`, the order of checks matters: reversing it to `name.trim() === "" || name === null` would crash immediately when the user clicks Cancel. Keeping the `null` guard first makes the validation safe across every user action.
 
-- **Treating the `prompt` result as a number.** It is a string. Convert with `Number()`.
-- **Calling a string method on a cancelled prompt.** The result is `null`. Check for `null` first.
-- **Confusing empty and cancelled.** `""` means OK with nothing typed, `null` means Cancel.
-- **Using the dialogs in Node.js.** They are browser methods and raise a `ReferenceError` elsewhere.
-- **Expecting `alert` to return something useful.** It returns `undefined`.
-- **Using dialogs for a public page.** They block the whole page and cannot be styled. Use a form.
+### Step-by-step trace for every `prompt()` user action
 
-## Exam focus
+When answering exam questions about browser dialogs, trace each possible button click separately:
 
-- Name what each dialog displays and what it returns: `undefined`, boolean, string or `null`.
-- Predict the result of `prompt` for OK with text, OK with no text and Cancel.
-- Convert and validate a `prompt` answer before using it in arithmetic.
-- Use a `confirm` result in a condition.
-- Know that the dialogs are modal, blocking and browser only.
+- **User types `"42"` and clicks OK:** `prompt()` returns the string `"42"`, **not** the number `42`. `typeof answer` is `"string"`. Adding `1` without `Number()` produces `"421"`.
+- **User types `"   "` (spaces only) and clicks OK:** `prompt()` returns `"   "`. Calling `answer.trim()` produces `""`, which your empty-input check should catch before calling `Number()` (since `Number("   ")` silently becomes `0`).
+- **User clears the box and clicks OK:** `prompt()` returns `""` (empty string). It is falsy, yet it is **not** `null` or `undefined`.
+- **User clicks Cancel or presses Escape:** `prompt()` returns `null`. Any method call such as `answer.trim()` or property read like `answer.length` throws a `TypeError`.
 
-## Summary
+Also verify the return value of the other two dialogs carefully: `alert("Done")` displays `"Done"` and always evaluates to `undefined`, even if passed a number or object. `confirm("Proceed?")` always evaluates to a primitive boolean (`true` for OK, `false` for Cancel), so you never need to convert it with `Boolean()`.
 
-- `alert(message)` shows a message with an OK button and returns `undefined`.
-- `confirm(message)` returns `true` for OK and `false` for Cancel.
-- `prompt(message, default)` returns the typed string, `""` for empty OK and `null` for Cancel.
-- The result of `prompt` is always text, so convert numbers with `Number()`.
-- Handle `null` before string methods.
-- The dialogs block the page and exist only in browsers.
+### Testing browser-dialog logic in Node.js
+
+Because `window.alert`, `window.confirm`, and `window.prompt` do not exist in Node.js, separating validation logic into a pure helper function (like validating a raw string argument rather than calling `prompt()` inside the math function) makes the logic easy to test in both environments without mocking browser globals. For example, a unit test suite in Node.js can feed `null`, `""`, `"   "`, `"abc"`, and `"4"` directly into the validator function and verify every return path in milliseconds.
+
+
+### Test the decision logic in Node without pretending dialogs exist
+
+The browser provides `prompt()`, but Node does not. Keep the environment-specific call small and pass its result to a pure function that can be tested on a server or in a unit test. The function below deliberately separates cancellation, blank text, invalid numbers, and valid positive seat counts.
+
+```js
+function parseSeats(answer) {
+  if (answer === null) return { status: "cancelled" };
+  const text = answer.trim();
+  if (text === "") return { status: "empty" };
+  const seats = Number(text);
+  if (!Number.isInteger(seats) || seats <= 0) return { status: "invalid" };
+  return { status: "ok", seats };
+}
+for (const answer of [null, "", "   ", "abc", "4", "0"]) {
+  console.log(answer, parseSeats(answer));
+}
+```
+
+Expected results are `cancelled` for Cancel, `empty` for both empty and whitespace-only input, `invalid` for `"abc"` and `"0"`, and `{ status: "ok", seats: 4 }` for `"4"`. A prompt that is accepted with an empty field returns `""`, not `null`; Cancel returns `null`. The order matters: calling `.trim()` before the null check throws a `TypeError`. Restricting the accepted value to a positive integer is a product rule for this seat-count example, not a special behavior of `prompt()`. If zero seats has a valid meaning in another feature, the validation condition must reflect that policy.
+
+A small browser adapter can now call the dialog and hand off the returned value: `const result = parseSeats(prompt("How many seats?"));`. In a real page, prefer a form so users can correct input without repeatedly dismissing a blocking modal. For a compatibility ticket, however, trace the three distinct APIs: `alert()` returns `undefined`, `confirm()` returns a boolean, and `prompt()` returns a string or `null`. Do not test these browser methods in Node; test the pure parsing decision there, and manually verify the adapter in a browser. This separation produces useful rejection cases without inventing a fake `window` global.
+
+:::warning Browser dialog pitfalls
+- **Assuming `prompt()` returns a number when digits are entered.** It always returns a string (or `null` on Cancel).
+- **Calling `answer.trim()` before checking `answer === null`.** Clicking Cancel throws `TypeError`.
+- **Confusing `""` with `null`.** Empty OK returns `""`; Cancel returns `null`.
+- **Calling dialogs in Node.js.** Raises `ReferenceError` because `window` does not exist outside browsers.
+- **Saving the return value of `alert()`.** It is always `undefined`.
+:::
+
+:::exam-lens What JSE-3.2 tests
+Expect questions on the exact return value of `alert()` (`undefined`), `confirm()` (`true`/`false`), and `prompt()` (`string`, `""`, or `null`), why `prompt()` numeric inputs need `Number()`, how short-circuit `null` checks prevent `TypeError`, and the fact that dialogs are browser-only and blocking.
+:::
+
+## Quick recap
+
+- `alert`, `confirm`, and `prompt` belong to the browser `window` object and block script execution until closed.
+- `alert()` returns `undefined`; `confirm()` returns a boolean; `prompt()` returns a string (including `""`) or `null` on Cancel.
+- Always check `=== null` before calling string methods on a `prompt()` result.
+- Convert numeric `prompt()` answers explicitly with `Number()` and validate with `Number.isNaN()`.

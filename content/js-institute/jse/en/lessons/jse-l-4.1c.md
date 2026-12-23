@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Bug Ticket: Infinite Loop Freezes Booking Calendar Tab
 The booking site must print a list of the next seven days for the calendar widget, add up the prices in a cart, ask the user for a valid seat count until the answer is acceptable, and find the first sold-out show in a list. Each job repeats the same code several times, which is the reason for a **loop**. Tomas picks `for` for the calendar, `while` for the sum, `do...while` for the prompt and `break` for the search. In his first attempt, one loop never ends and freezes the browser tab. The lesson explains the loops and how to keep them under control.
+:::
 
-## What you need to know
+## Repeating work with `while`, `do...while`, and `for`
 
 ### Why loops
 
@@ -163,7 +163,47 @@ The output is `1 2 3` and `2 4 6`.
 | `do...while` | After each pass | Yes | Input that must be asked once |
 | `for` | Before each pass | No | Counting, index loops |
 
-## How it works in practice
+:::predict Predict the output: `let x = 10; do { x++; } while (x < 5); console.log(x);`
+It prints `11`. A `do...while` loop executes its body once before checking the condition, so `x` increments from `10` to `11` before `11 < 5` stops the loop.
+:::
+
+## Browser code workbench: fix the off-by-one loop and add early exit
+
+Fix the loop condition so it stops before `stock.length` (preventing an out-of-bounds `undefined` read), declare `i` with `let`, and exit early with `break` when the first sold-out slot (`0`) is found.
+
+```oca-lab
+{
+  "id": "jse-l-4-1c-loop-guard",
+  "type": "code",
+  "lang": "javascript",
+  "file": "first-sold-out.js",
+  "title": "Fix off-by-one condition, counter scope, and early break",
+  "prompt": "Change var i to let i, fix i <= stock.length to i < stock.length, and add break; after recording soldOutAt = i.",
+  "trademark": "Browser-based JavaScript pattern validator. JavaScript is a registered trademark of Oracle Corporation. OpenCert Academy is not affiliated with Oracle.",
+  "starter": "const stock = [5, 3, 0, 7, 0];\nlet soldOutAt = -1;\nfor (var i = 0; i <= stock.length; i++) {\n  if (stock[i] === 0) {\n    soldOutAt = i;\n  }\n}\nconsole.log(soldOutAt);",
+  "hint": "Use let i = 0; i < stock.length; i++ and add break; right after soldOutAt = i;.",
+  "diagnostics": [
+    { "match": "i\\s*<=\\s*stock\\.length", "why": "Off-by-one bug: stock[stock.length] is undefined. Use i < stock.length." },
+    { "match": "for\\s*\\(\\s*var\\s+i", "why": "var leaks the loop counter outside the loop. Use let i." }
+  ],
+  "tests": [
+    {
+      "name": "Declare counter with let and stop before length",
+      "mustMatch": "for\\s*\\(\\s*let\\s+i\\s*=\\s*0\\s*;\\s*i\\s*<\\s*stock\\.length",
+      "okMsg": "Counter is block-scoped and stays strictly inside valid array bounds.",
+      "failMsg": "Write for (let i = 0; i < stock.length; i++)."
+    },
+    {
+      "name": "Exit loop on first match with break",
+      "mustMatch": "soldOutAt\\s*=\\s*i\\s*;\\s*break\\s*;",
+      "okMsg": "Loop stops at index 2 instead of overwriting with index 4.",
+      "failMsg": "Add break; immediately after soldOutAt = i;."
+    }
+  ]
+}
+```
+
+## Walkthrough: Calendar, cart total, search, and retry prompt
 
 Tomas completes the four jobs. First the calendar and the cart total.
 
@@ -226,24 +266,24 @@ console.log("Seats chosen: " + seats);
 
 The dialog appears at least once, and it reappears as long as the number is out of range. The tool is shipped, and the calendar, the total, the search and the prompt all work.
 
-## Common pitfalls
-
+:::warning Common loop pitfalls
 - **Forgetting the update.** `while (i < 5)` without `i++` never ends. Check that each loop moves toward its end.
 - **Off-by-one in the condition.** Use `i < array.length`, not `<=`, for index loops.
 - **Using `continue` in a `while` before the update.** The loop can stay on the same value forever.
 - **Declaring the `for` counter with `var`.** It remains visible after the loop. Use `let`.
 - **Expecting `break` to leave nested loops.** It ends only the closest one.
 - **Forgetting that `do...while` always runs once.** Use `while` if the body must be skipped for some inputs.
+:::
 
-## Exam focus
-
+:::exam-lens What JSE-4.1 (loops) tests
 - Trace a loop and give its output, including the final value of the counter.
 - Choose the right loop for a described task.
 - Predict the effect of `break` and `continue`.
 - Spot an infinite loop and an off-by-one error.
 - Know that `do...while` runs its body at least once.
+:::
 
-## Summary
+## Quick recap
 
 - `while` checks first, `do...while` checks last, and `for` combines start, test and update.
 - A loop needs a way to end: change the condition or use `break` or `return`.

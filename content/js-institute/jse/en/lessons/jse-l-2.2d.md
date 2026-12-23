@@ -26,15 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Feature Ticket: Customer Profile Record and Accidental Cross-Screen Mutation
+Tomas needs to store four values for each booking-site customer: name, email address, age, and newsletter subscription status. Passing four loose variables between functions has already caused one bug where two arguments arrived swapped. His lead tells him to group the data inside an object literal. Soon after, a second ticket appears: editing the plan inside the upgrade modal unexpectedly changes the main profile screen too.
+:::
 
-Tomas has to store a customer for the booking site: a name, an email address, an age, and whether the customer has a newsletter subscription. Four pieces of data that belong together. Four separate variables would work, but passing them around and keeping them in sync is painful. His lead says: "Use an object." This lesson explains how an object groups data, how to read and change it, and what to watch for.
+## Object literals and key-value properties
 
-## What you need to know
-
-### What an object is
-
-An **object** is a collection of **properties**. Each property has a **key** (a name) and a **value**. You create an object with an **object literal**: curly braces with `key: value` pairs separated by commas.
+An **object** is an unordered collection of **properties**, where each property maps a **key** (string or symbol) to a **value** of any type, including primitives, arrays, nested objects, or functions. The most common way to create an object is an **object literal** wrapped in curly braces:
 
 ```js
 const customer = {
@@ -47,14 +45,14 @@ console.log(customer);
 console.log(typeof customer);
 ```
 
-The output is `{ name: 'Ada', email: 'ada@example.com', age: 36, subscribed: true }` and then `object`. Keys are strings (or symbols), and values can be of any type, including arrays and other objects.
+Output: `{ name: 'Ada', email: 'ada@example.com', age: 36, subscribed: true }`, then `object`.
 
-### Reading properties
+## Dot notation versus bracket notation
 
-There are two ways to read a property.
+JavaScript gives you two ways to read or write a property:
 
-- **Dot notation**: `customer.name`. Use it when you know the key and it is a valid identifier.
-- **Bracket notation**: `customer["name"]`. Use it when the key is in a variable or contains characters such as spaces or hyphens.
+- **Dot notation** (`customer.name`): concise and preferred whenever the key is a known, valid identifier.
+- **Bracket notation** (`customer["home city"]` or `customer[field]`): required whenever the key contains spaces, hyphens, starts with a digit, or lives inside a variable.
 
 ```js
 const customer = { name: "Ada", "home city": "London" };
@@ -65,11 +63,11 @@ console.log(customer["home city"]);
 console.log(customer.phone);
 ```
 
-The output is `Ada`, `Ada`, `London` and `undefined`. Reading a key that does not exist gives `undefined`, not an error.
+Output: `Ada`, `Ada`, `London`, and `undefined`. Reading a missing property returns `undefined` rather than raising an error.
 
-### Changing, adding and deleting
+## Adding, updating, deleting, and inspecting properties
 
-Assign to a property to change it. Assign to a new key to add it. The `delete` operator removes a property.
+Objects are mutable even when declared with `const`, because `const` locks only the variable binding, not the object's internal properties. Assign to an existing key to update it, assign to a new key to add it, and use the `delete` operator to remove it:
 
 ```js
 const customer = { name: "Ada", age: 36 };
@@ -79,11 +77,9 @@ delete customer.name;
 console.log(customer);
 ```
 
-The output is `{ age: 37, country: 'UK' }`. This works even when the object was declared with `const`, because `const` only prevents assigning a different value to `customer` itself.
+Output: `{ age: 37, country: 'UK' }`.
 
-### Checking and listing keys
-
-The `in` operator tells whether a key exists. It returns `true` even if the value is `undefined`, which distinguishes "missing" from "present but empty". `Object.keys(obj)` returns an array of the object's own key names, and `Object.values(obj)` returns an array of its values.
+To check whether a key exists without confusing "missing" with "present but set to `undefined`," use the `in` operator. To enumerate own enumerable keys or values as arrays, use `Object.keys()` and `Object.values()`:
 
 ```js
 const customer = { name: "Ada", phone: undefined };
@@ -94,11 +90,20 @@ console.log(Object.keys(customer));
 console.log(Object.values(customer));
 ```
 
-The output is `true`, `true`, `false`, `[ 'name', 'phone' ]` and `[ 'Ada', undefined ]`.
+Output: `true`, `true`, `false`, `[ 'name', 'phone' ]`, and `[ 'Ada', undefined ]`.
 
-### Methods
+| Task | Syntax | Behavior |
+|---|---|---|
+| Read known key | `obj.key` | Value or `undefined` |
+| Read dynamic or spaced key | `obj[keyVar]` / `obj["a b"]` | Evaluates expression inside brackets |
+| Add or update property | `obj.key = value` | Mutates object in place |
+| Delete property | `delete obj.key` | Removes key from object |
+| Test key presence | `"key" in obj` | `true` even if value is `undefined` |
+| List own keys | `Object.keys(obj)` | Returns array of string keys |
 
-A property whose value is a function is called a **method**. It can use the keyword `this` to read other properties of the same object when it is called with dot notation.
+## Methods, `this`, and nested structures
+
+A property whose value is a function is called a **method**. When invoked through dot notation (`customer.greet()`), `this` inside a regular method refers to the object before the dot:
 
 ```js
 const customer = {
@@ -110,11 +115,9 @@ const customer = {
 console.log(customer.greet());
 ```
 
-The output is `Hello, Ada`. You have already used methods on built-in values, for example `"abc".toUpperCase()` and `cart.push("pen")`.
+Output: `Hello, Ada`.
 
-### Nested objects and arrays
-
-Values may be objects or arrays. Chain the accesses to reach a deep value.
+Objects frequently nest other objects and arrays. Chain dot and bracket lookups to drill down:
 
 ```js
 const order = {
@@ -127,11 +130,11 @@ console.log(order.items[1]);
 console.log(order.items.length);
 ```
 
-The output is `Ada`, `book` and `2`. If an object in the middle of the chain is `undefined`, the next access raises a `TypeError`, for example `order.payment.method` when `payment` is missing. Optional chaining, `order.payment?.method`, stops and returns `undefined` instead.
+Output: `Ada`, `book`, and `2`. Attempting to read `order.payment.method` when `order.payment` is `undefined` throws a `TypeError`. Use optional chaining (`order.payment?.method`) to short-circuit and return `undefined` safely.
 
-### Objects are shared by reference
+## Objects are passed and compared by reference
 
-Like arrays, objects are stored by reference. Assigning an object to another variable does not copy it, and comparing two objects with `===` compares identity.
+Like arrays, objects live on the heap and are assigned **by reference**. Assigning `const b = a` creates a second alias pointing to the exact same object. Comparing two separate object literals with `===` evaluates to `false` even when their keys and values match:
 
 ```js
 const a = { n: 1 };
@@ -141,19 +144,15 @@ console.log(a.n);
 console.log(a === { n: 2 });
 ```
 
-The output is `2` and `false`. To make a shallow copy, spread the properties into a new object: `const c = { ...a };`.
+Output: `2` and `false`. To create a **shallow copy** when a modal or helper needs to edit fields independently, use object spread: `const copy = { ...original };`. Note that shallow copy duplicates only top-level properties; nested objects inside remain shared by reference unless cloned as well.
 
-| Task | Syntax | Result |
-|---|---|---|
-| Read | `obj.key` or `obj["key"]` | The value, or `undefined` |
-| Add or change | `obj.key = value` | The property is set |
-| Remove | `delete obj.key` | The property is gone |
-| Test a key | `"key" in obj` | `true` or `false` |
-| List keys | `Object.keys(obj)` | Array of strings |
+:::predict Predict the output: `const user = { name: "Ada" }; const key = "name"; console.log(user.key, user[key]);`
+It prints `undefined Ada`. Dot notation `user.key` searches for a property literally named `"key"`, which does not exist. Bracket notation `user[key]` evaluates the variable `key` to `"name"` and returns `"Ada"`.
+:::
 
-## How it works in practice
+## Walkthrough: Resolving both customer profile tickets
 
-Tomas stores the customer from the ticket, adds a function that makes a short label, and adds a safe read for a missing field.
+First, Tomas builds the customer record with a formatting method and updates its properties:
 
 ```js
 const customer = {
@@ -174,9 +173,9 @@ console.log(customer.phone);
 console.log(Object.keys(customer).length);
 ```
 
-The output is `Ada <ada@example.com>`, `basic`, `undefined` and `6`. There are six keys: `name`, `email`, `age`, `subscribed`, `label` and `plan`.
+Output: `Ada <ada@example.com>`, `basic`, `undefined`, and `6`. The six own keys are `name`, `email`, `age`, `subscribed`, `label`, and `plan`.
 
-Next he writes a loop over the keys of the object, in order to build a debug line for the support team.
+Next, he builds a diagnostic summary string for support tickets using `Object.keys()` and bracket lookup:
 
 ```js
 const customer = { name: "Ada", age: 36, plan: "basic" };
@@ -187,9 +186,9 @@ for (const key of Object.keys(customer)) {
 console.log(parts.join(", "));
 ```
 
-The output is `name=Ada, age=36, plan=basic`. He uses bracket notation, because the key is held in the variable `key`. Dot notation would look for a property literally named `key`.
+Output: `name=Ada, age=36, plan=basic`.
 
-Finally he fixes a bug where two screens changed the same customer by accident. Both received the same object. The fix is to give the second screen a copy.
+Finally, he resolves the cross-screen mutation bug by passing a shallow copy into the upgrade modal instead of the live customer object:
 
 ```js
 const original = { name: "Ada", plan: "basic" };
@@ -199,30 +198,32 @@ console.log(original.plan);
 console.log(copy.plan);
 ```
 
-The output is `basic` and `premium`. The copy is separate, so the second screen can no longer affect the first. The spread copy is shallow: nested objects inside are still shared.
+Output: `basic` and `premium`. Canceling the modal now leaves `original` intact until the user confirms the save.
 
-## Common pitfalls
+### Code review check: key casing and missing nested branches
 
-- **Using dot notation with a variable.** `obj.key` looks for a property named `key`. Use `obj[key]` when the name is in a variable.
-- **Reading a deep property of a missing object.** `a.b.c` raises a `TypeError` if `a.b` is `undefined`. Check first, or use `?.`.
-- **Believing `const` freezes the object.** Properties can still change.
-- **Comparing objects with `===`.** Two objects with the same content are not equal. Compare their properties.
-- **Copying with `=`.** It creates a second name for the same object. Spread or copy deliberately.
-- **Typing the key in the wrong case.** `Name` and `name` are different keys. The wrong one reads as `undefined`.
+Two additional object bugs appear routinely in entry-level reviews. First, object keys are case sensitive: `customer.Name` returns `undefined` when the stored key is `name`. Second, spread copying (`{ ...order }`) copies top-level fields only. If `order.address.city` is edited on the copy, `original.address.city` also changes because both objects point to the same nested `address` object. Knowing when a shallow copy is enough prevents subtle state leaks across UI screens.
 
-## Exam focus
+Third, watch the difference between testing a property with `obj.key !== undefined` and testing with `"key" in obj`. If a customer record stores `{ phone: undefined }`, the property exists on the object even though its value is `undefined`. Checking `"phone" in customer` returns `true`, and `Object.keys(customer)` includes `"phone"`. By contrast, `customer.phone === undefined` returns `true` for both a missing property and an existing property explicitly set to `undefined`. Picking the right test matters whenever code merges partial update payloads or validates required fields from an external API.
 
-- Write and read object literals, with dot and bracket notation.
-- Add, change and delete properties, and predict the result.
-- Use `in` and `Object.keys()` to inspect keys.
-- Predict what happens when two names refer to the same object.
-- Know that a missing property is `undefined`.
+Finally, remember that `delete` removes the key completely from the object, so `Object.keys()` shrinks by one and `"key" in obj` flips to `false`. Assigning `obj.key = undefined` leaves the key in place.
 
-## Summary
+:::warning Common object pitfalls
+- **Using dot notation with a variable key.** `obj.key` looks up the literal key `"key"`. Always use `obj[key]`.
+- **Dereferencing missing nested objects.** `order.payment.method` throws a `TypeError` when `payment` is missing. Guard with `if` or optional chaining `?.`.
+- **Assuming `const` makes an object immutable.** Properties can still be added, modified, or deleted.
+- **Comparing objects with `===`.** Two distinct objects with identical properties are never strictly equal.
+- **Assigning `const copy = original`.** That creates a reference alias, not a clone. Use `{ ...original }` for a shallow copy.
+:::
 
-- An object groups properties as `key: value` pairs inside curly braces.
-- Read with `obj.key` or `obj["key"]`. A missing key gives `undefined`.
-- Assign to add or change a property, and use `delete` to remove one.
-- `in` tests whether a key exists, and `Object.keys()` lists the keys.
-- A function stored in a property is a method and can use `this`.
-- Objects are shared by reference. Spreading creates a shallow copy.
+:::exam-lens What JSE-2.2 (objects) tests
+Expect questions on dot versus bracket notation (especially dynamic variable keys and keys with spaces), adding/modifying/deleting properties on a `const` object, distinguishing `"key" in obj` from `obj.key !== undefined`, `Object.keys()` output, `this` inside object methods, and object aliasing versus shallow copies.
+:::
+
+## Quick recap
+
+- Object literals store `key: value` pairs inside curly braces `{ ... }`.
+- Use dot notation (`obj.prop`) for known identifier keys and bracket notation (`obj[varName]`) for dynamic or special keys.
+- Reading a missing property yields `undefined`; reading a property of `undefined` throws a `TypeError`.
+- `"key" in obj` tests existence even when the value is `undefined`; `Object.keys(obj)` returns an array of own keys.
+- Objects are shared by reference; use `{ ...obj }` to create a shallow copy.

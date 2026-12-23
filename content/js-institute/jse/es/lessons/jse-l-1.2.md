@@ -1,38 +1,54 @@
 ---
 id: jse-l-1.2
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-1.2]
 lang: es
 title: "Ejecutar scripts en una página y en la consola"
 summary: "Cómo ejecutar un primer script: en la consola del navegador, en un elemento script de una página, desde un archivo externo con defer y desde una terminal con Node.js, y cómo leer la salida de console.log."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script
+    title: "The script element (MDN)"
+    checked: 2026-12-06
+    expect: ["defer", "src"]
+  - url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript
+    title: "What is JavaScript? (MDN)"
+    checked: 2026-12-06
+    expect: ["defer", "console"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/console/log_static
+    title: "console: log() static method (MDN)"
+    checked: 2026-12-06
+    expect: ["log"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Tarea de incorporación: primer script de bienvenida en el sitio de reservas
+El líder del equipo pide a Tomas, un nuevo desarrollador, que agregue un mensaje de bienvenida a la página de inicio del sitio de reservas. Nunca ha escrito JavaScript y necesita un flujo limpio: un editor de texto plano, un navegador con herramientas de desarrollo y una forma de probar experimentos pequeños rápidamente sin modificar las plantillas de producción en cada prueba.
+:::
 
-El responsable del equipo pide a Tomás, un empleado nuevo, que añada un mensaje de "bienvenido de nuevo" a la página principal del sitio de reservas. Él nunca ha escrito JavaScript. Necesita una configuración funcional en menos de una hora: un editor de texto, un navegador y una forma de ver qué hace su código. También quiere saber dónde probar ideas pequeñas con rapidez, sin modificar la página real cada vez.
+## Configuración mínima de JavaScript
 
-Esta lección recorre el entorno sencillo que necesita cualquier principiante: la consola del navegador para pruebas rápidas, un elemento `script` dentro de una página HTML, un archivo de script externo cargado con `defer` y Node.js para ejecutar un archivo desde una terminal. También muestra cómo leer la salida impresa con `console.log`.
+Una configuración práctica para comenzar requiere solo tres piezas de software:
 
-## Lo que necesita saber
+1. Un **editor de texto** que guarde archivos UTF-8 planos (con extensiones `.html` y `.js`). Los editores de código añaden resaltado de sintaxis y coincidencia de llaves.
+2. Un **navegador web**, que incluye tanto un motor JavaScript como herramientas de desarrollo integradas.
+3. De forma opcional, **Node.js**, para ejecutar archivos `.js` directamente desde una terminal sin cargar una página HTML.
 
-### Las herramientas que necesita
+No hace falta instalar un compilador ni configurar un flujo de compilación para empezar a practicar la sintaxis básica de JavaScript.
 
-Una configuración básica de JavaScript tiene solo tres partes.
+## Usar la consola del navegador para pruebas rápidas
 
-1. Un **editor de texto** para escribir el código. Sirve cualquier editor que guarde texto plano. Los editores pensados para código añaden color y pistas de errores.
-2. Un **navegador**. Incluye un motor de JavaScript y herramientas para desarrolladores.
-3. De forma opcional, **Node.js**, para ejecutar archivos de script desde una terminal sin navegador.
+Todo navegador moderno incluye herramientas de desarrollo, normalmente abiertas con `F12` o desde el menú. Dentro de la pestaña **Console**, usted puede escribir una expresión como `2 + 3` o `"abc".length`, pulsar Enter y ver el resultado de inmediato. La consola también muestra los mensajes de registro y los errores en tiempo de ejecución generados por los scripts de la página actual.
 
-No necesita instalar un compilador ni ejecutar un paso de compilación, porque el motor lee el código fuente directamente.
+La entrada en la consola es temporal. Al recargar la página se borra todo lo que escribió de forma interactiva, así que guarde en un archivo `.js` cualquier código que desee conservar.
 
-### La consola del navegador
+### Registrar valores con `console.log()`
 
-Todos los navegadores principales tienen herramientas para desarrolladores. En la mayoría de los sistemas se abren con la tecla F12, o desde el menú de la página. Una de las pestañas es la **consola**. Usted escribe una línea de JavaScript en el indicador, pulsa Intro y el motor la ejecuta de inmediato. La consola también muestra los mensajes que imprimen los propios scripts de la página, además de los mensajes de error.
-
-La consola es el lugar más rápido para probar una idea, como `2 + 3` o `"abc".length`. También muestra el resultado de la última expresión que escribió. Nada se guarda: al recargar la página, la línea que escribió desaparece.
-
-### console.log
-
-La forma estándar de ver un valor desde un script en ejecución es `console.log()`. Imprime sus argumentos en la consola, separados por espacios. La consola del navegador los muestra en las herramientas para desarrolladores. Node.js los imprime en la terminal.
+La forma estándar de inspeccionar valores en ejecución desde un script es `console.log()`. Acepta uno o más argumentos y los imprime separados por espacios tanto en las herramientas de desarrollo del navegador como en terminales con Node.js.
 
 ```js
 console.log("Hello");
@@ -40,7 +56,7 @@ console.log("Total:", 3 * 4);
 console.log(10, true, "text");
 ```
 
-Las tres llamadas imprimen:
+Al ejecutar esas tres sentencias se imprime:
 
 ```text
 Hello
@@ -48,11 +64,15 @@ Total: 12
 10 true text
 ```
 
-Tenga en cuenta que `console.log` es el objeto `console` con su método `log`. No es lo mismo que `alert`, que abre un cuadro de diálogo. Para depurar se prefiere `console.log`, porque no interrumpe la página.
+`console.log` es un método del objeto `console`. A diferencia de `alert()`, nunca bloquea la interacción de la página con un cuadro de diálogo modal y funciona igual en navegadores y en Node.js. Eso lo convierte en la herramienta principal para inspección rápida y resolución de problemas.
 
-### Scripts dentro de una página
+## Insertar scripts en páginas HTML
 
-Para ejecutar código como parte de una página web, colóquelo en un elemento `<script>` dentro del HTML. El navegador lee el HTML de arriba abajo. Cuando llega al script, ejecuta el código.
+Para ejecutar JavaScript como parte de una página web, colóquelo dentro de un elemento `<script>`. El navegador lee el HTML de arriba abajo y ejecuta los scripts según su posición y atributos.
+
+### Elementos script en línea
+
+Un **script en línea** coloca código fuente JavaScript directamente entre las etiquetas `<script>` y `</script>`:
 
 ```html
 <!DOCTYPE html>
@@ -70,42 +90,44 @@ Para ejecutar código como parte de una página web, colóquelo en un elemento `
 </html>
 ```
 
-Al código escrito directamente entre las etiquetas se le llama **script en línea** (inline script). Es adecuado para experimentos pequeños. En proyectos reales, los scripts viven en archivos separados.
+Los scripts en línea resultan prácticos para experimentos breves o pequeñas demostraciones. En aplicaciones reales, mantener el código en archivos `.js` separados mejora el mantenimiento, el almacenamiento en caché y la reutilización.
 
-### Archivos de script externos
+### Scripts externos y el atributo `defer`
 
-Un **script externo** es un archivo con la extensión `.js`. El HTML lo referencia mediante el atributo `src` del elemento `script`.
+Un **script externo** almacena JavaScript en un archivo `.js` separado enlazado mediante el atributo `src`:
 
 ```html
-<script src="app.js"></script>
+<script src="app.js" defer></script>
 ```
 
-Los archivos externos separan el HTML del código, pueden reutilizarse en muchas páginas y el navegador puede guardarlos en caché. Un elemento que tiene un atributo `src` no debe contener además código en línea, así que use el elemento con `src` o con código en línea, pero no con ambos.
+Nunca coloque código JavaScript en línea dentro de un elemento `<script>` que también especifique `src`. Los navegadores ignoran el contenido en línea cuando `src` está presente.
 
-### Dónde va la etiqueta script, y defer
+El momento de ejecución importa porque el navegador construye el DOM mientras analiza el HTML. Si un script intenta consultar un elemento como `<h1 id="title">` antes de que el analizador haya leído esa línea, el elemento todavía no existirá. MDN recomienda dos patrones limpios: colocar la etiqueta `<script>` al final de `<body>`, o colocarla en `<head>` con el atributo `defer`. Un script con **`defer`** se descarga en paralelo con el análisis del HTML y se ejecuta en el orden del documento solo después de que todo el HTML haya sido analizado.
 
-La posición de un script importa, porque el navegador construye la página mientras la lee. Si un script que necesita los elementos de la página se ejecuta antes de que existan, no podrá encontrarlos. MDN propone dos formas de evitarlo: colocar el script al final del body, o añadir el atributo `defer` a un script en el head. Un script **diferido** (deferred) se descarga mientras se analiza el HTML y se ejecuta cuando todo el documento ya se ha analizado. La página de aprendizaje de MDN recomienda `defer` para los scripts externos, o `async` si el script no necesita que el HTML esté listo.
+| Patrón de script | Cuándo se ejecuta | Caso de uso típico |
+|---|---|---|
+| `<script>` en línea en `<body>` | De inmediato al llegar el analizador | Demostraciones breves y pruebas rápidas |
+| `<script src="app.js">` en `<head>` (sin atributo) | De inmediato, pausando el análisis HTML | Solo páginas heredadas |
+| `<script src="app.js" defer>` | Tras completar el análisis HTML, respetando el orden | Opción predeterminada para scripts de página |
+| `<script src="app.js" async>` | En cuanto termina la descarga, sin orden garantizado | Analítica independiente o widgets de terceros |
 
-|| Enfoque | Cuándo se ejecuta el script | Uso típico |
-||---|---|---|
-|| `<script>` en línea en el body | Cuando el analizador llega a él | Pruebas pequeñas |
-|| `<script src="app.js">` en el head, sin atributo | Inmediatamente, bloquea el análisis | Poco frecuente, páginas antiguas |
-|| `<script src="app.js" defer>` | Después de analizar el HTML, en orden | Opción normal para el código de la página |
-|| `<script src="app.js" async>` | En cuanto se descarga | Scripts independientes |
+:::predict Prediga el fallo: una página coloca `<script src="app.js"></script>` dentro de `<head>` sin `defer`, y `app.js` intenta actualizar `<h1 id="title">` en `<body>`. ¿Qué sucede?
+El script se ejecuta de inmediato mientras el navegador aún analiza `<head>`. Como `<h1 id="title">` todavía no ha sido analizado, el script no puede encontrar el elemento y falla (a menudo devolviendo `null` o lanzando un `TypeError` al modificar una propiedad sobre `null`).
+:::
 
-### Ejecutar un archivo con Node.js
+## Ejecutar scripts desde una terminal con Node.js
 
-Con Node.js instalado, guarde el código en un archivo y ejecútelo desde una terminal. No interviene ninguna página.
+Cuando practica lógica central de JavaScript (bucles, funciones, formato de cadenas, matemáticas), no necesita ningún archivo HTML. Guarde el archivo como `app.js` y ejecútelo en una terminal:
 
 ```text
-$ node hello.js
+$ node app.js
 ```
 
-Node.js ejecuta el archivo, imprime la salida de `console.log` en la terminal y termina cuando el script acaba. Si escribe `node` sin nombre de archivo, se abre un indicador interactivo que funciona igual que la consola del navegador.
+Node.js ejecuta el archivo de arriba abajo, imprime la salida de `console.log()` en la salida estándar y termina al finalizar. Ejecutar `node` sin nombre de archivo abre el REPL interactivo (Read-Eval-Print Loop), que se comporta de forma muy parecida a la consola del navegador.
 
-## Cómo funciona en la práctica
+## Recorrido práctico: Tomas crea su primer proyecto de dos archivos
 
-Tomás crea una carpeta con dos archivos. El primero es `index.html`.
+Tomas crea una carpeta con `index.html` y `app.js`. El archivo HTML enlaza el script externo con `defer`:
 
 ```html
 <!DOCTYPE html>
@@ -121,7 +143,7 @@ Tomás crea una carpeta con dos archivos. El primero es `index.html`.
 </html>
 ```
 
-El segundo es `app.js`, en la misma carpeta.
+El archivo `app.js` imprime un saludo y el resumen del carrito:
 
 ```js
 const visitor = "Tomas";
@@ -129,51 +151,35 @@ console.log("Welcome back, " + visitor);
 console.log("Items in cart:", 0);
 ```
 
-Abre `index.html` en el navegador, pulsa F12 y selecciona la pestaña Console. La consola muestra:
+Cuando Tomas abre `index.html` en el navegador y cambia a la pestaña Console (`F12`), ve:
 
 ```text
 Welcome back, Tomas
 Items in cart: 0
 ```
 
-Para confirmar el orden de trabajo, realiza tres experimentos.
+Después verifica tres hábitos comunes de depuración:
 
-1. Elimina `defer` y el script sigue imprimiendo, porque todavía no toca los elementos de la página. Lo vuelve a poner, ya que los pasos siguientes necesitarán esos elementos.
-2. Escribe mal `console` como `consol`. La consola muestra un `ReferenceError`, y el nombre del archivo y el número de línea aparecen junto al mensaje, para que pueda abrir la línea correcta.
-3. Escribe `console.log("Tomas".length)` en el indicador de la consola. Imprime `5`, el número de caracteres del texto.
+1. Escribe intencionadamente `consol` en lugar de `console`. El navegador muestra un `ReferenceError` junto con el nombre del archivo y el número de línea exacto para ir directo a la errata.
+2. Prueba `"Tomas".length` directamente en la consola y ve `5` impreso de inmediato.
+3. Ejecuta `node app.js` en su terminal y confirma que aparecen exactamente las mismas dos líneas. Como el script solo usa características estándar de ECMAScript y `console.log()`, se ejecuta de forma idéntica en ambos entornos.
 
-Por último, ejecuta el mismo archivo fuera del navegador para comparar entornos.
+Si Tomas hubiera usado `alert("Welcome back")` en lugar de `console.log()`, el navegador habría pausado el renderizado con una ventana emergente y Node.js habría fallado con un `ReferenceError` porque `alert` es una API exclusiva del navegador.
 
-```text
-$ node app.js
-Welcome back, Tomas
-Items in cart: 0
-```
+:::warning Evite estos errores de configuración
+- **Olvidar abrir la pestaña Console.** Los errores de JavaScript no aparecen en la página visible; revise siempre la pestaña Console cuando un script parezca no hacer nada.
+- **Combinar `src` con código en línea.** Use `<script src="app.js">` o `<script>...</script>`, nunca ambos en la misma etiqueta.
+- **Nombre de archivo o mayúsculas erróneas en `src`.** En servidores web Linux, `App.js` y `app.js` son archivos diferentes. Revise la pestaña Network por respuestas `404`.
+- **Usar `alert()` para depurar.** Interrumpe al usuario y falla por completo en Node.js.
+:::
 
-Ambos entornos imprimen el mismo texto porque el código usa solo características del lenguaje y `console.log`, que existen en los dos. Si hubiera usado `alert`, Node.js habría fallado, porque `alert` pertenece al navegador.
+:::exam-lens Qué evalúa JSE-1.2
+Espere preguntas sobre las cuatro formas de ejecutar JavaScript (consola del navegador, `<script>` en línea, archivo `.js` externo con `src` y CLI de Node.js), predecir la salida de `console.log()` con múltiples argumentos, explicar cómo `defer` evita errores de sincronización con el DOM y diferenciar `console.log()` de `alert()`.
+:::
 
-## Errores comunes
+## Repaso rápido
 
-- **Abrir la página pero no la consola.** Los errores no se muestran en la página. Abra la consola de las herramientas para desarrolladores para verlos.
-- **Escribir código entre `<script src="...">` y `</script>`.** Un elemento con `src` no debe contener código en línea. Use dos elementos separados.
-- **Un script que no encuentra los elementos de la página.** El script se ejecutó antes de que existiera el HTML. Use `defer` o mueva el script al final del body.
-- **Escribir mal el nombre del archivo en `src`.** La página se carga, pero el script no, y la pestaña Network muestra una petición fallida. Revise la ruta y las mayúsculas y minúsculas.
-- **Esperar que los experimentos en la consola se conserven.** Lo escrito en la consola se pierde al recargar. Guarde en un archivo el código que quiera conservar.
-- **Usar `alert` para depurar.** Detiene la página hasta que se cierra, y no existe en Node.js. Use `console.log`.
-
-## Enfoque del examen
-
-- Nombre las formas de ejecutar un script: consola, elemento `script` en línea, archivo externo con `src` y Node.js desde una terminal.
-- Lea la salida de algunas llamadas a `console.log`, incluidas las que tienen más de un argumento.
-- Explique qué hace `defer` y por qué importa la posición del script.
-- Sepa que `console.log` escribe en la consola, mientras que `alert` muestra un cuadro de diálogo.
-- Indique qué puede ejecutarse en ambos entornos y qué es exclusivo del navegador.
-
-## Resumen
-
-- Necesita un editor y un navegador. Node.js es opcional para ejecutar archivos fuera de una página.
-- La consola del navegador ejecuta líneas sueltas de inmediato y muestra mensajes y errores.
-- `console.log()` imprime sus argumentos, separados por espacios.
-- Los scripts en línea van entre etiquetas `<script>`. Los scripts externos usan `src` y no deben tener código en línea.
-- `defer` ejecuta un script externo después de analizar el HTML, en orden.
-- `node file.js` ejecuta un archivo de script en una terminal.
+- Abra las herramientas de desarrollo (`F12`) y use la pestaña Console para pruebas rápidas no persistentes y mensajes de error.
+- Use `console.log()` con uno o más argumentos separados por comas para imprimir valores separados por espacios.
+- Cargue scripts externos con `<script src="app.js" defer></script>` para que la descarga sea paralela y la ejecución espere al final del análisis HTML.
+- Ejecute archivos `.js` independientes en la terminal con `node file.js`, o escriba `node` para abrir el REPL interactivo.

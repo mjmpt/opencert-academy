@@ -1,24 +1,94 @@
 ---
 id: jse-l-2.3b
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.3]
 lang: es
 title: "Conversión implícita y valores truthy y falsy"
 summary: "Cómo JavaScript convierte valores por su cuenta en aritmética, uniones de cadenas, comparaciones y condiciones, y las reglas sobre el signo más frente al menos, la igualdad débil y los valores truthy y falsy."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition
+    title: "Addition (+) (MDN)"
+    checked: 2026-12-06
+    expect: ["concatenat"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality
+    title: "Equality (==) (MDN)"
+    checked: 2026-12-06
+    expect: ["=="]
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Truthy
+    title: "Truthy (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["truthy"]
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Falsy
+    title: "Falsy (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["falsy", "0n"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Revisión de código: total `1015` en factura y `cartCount == '0'`
+Dos fallos sutiles aparecen en el mismo sprint. En la página de pago, el total "precio + impuesto" imprime `1015` en vez de `25`. En una solicitud de cambios, un revisor señala `if (cartCount == '0')` como frágil aunque hoy pasen las pruebas. Ambos problemas proceden de la **conversión implícita** (coerción de tipos): JavaScript convierte operandos en silencio para ajustarlos al operador sin lanzar ningún error.
+:::
 
-Un comentario de revisión en una pull request dice: "`if (cartCount == '0')` funciona hoy, pero nos va a dar problemas." Otro desarrollador muestra una captura de pantalla de un error: la página mostró un total de "precio + impuesto" como `1015` en lugar de `25`. Tomas aprendió la conversión explícita en la lección anterior, pero ambos errores vienen de la **conversión implícita**: el motor cambió el tipo de un valor sin que se lo pidieran. Para leer el código de otras personas, y para responder preguntas de examen sobre este tema, debe aprender las reglas de memoria.
+## Cómo funciona la conversión implícita
 
-## Lo que necesita saber
+Cuando un operador o una condición espera un tipo y recibe otro, JavaScript aplica las reglas automáticas de conversión de ECMAScript en lugar de lanzar un error de tipo. Dominar estas reglas le permite leer código existente con precisión y detectar errores ocultos de coerción antes de que lleguen a producción.
 
-### Qué es la conversión implícita
+```oca-walkthrough
+{
+  "id": "jse-l-2-3b-coercion-flow",
+  "mode": "flow",
+  "platform": "Reglas de coerción ECMAScript",
+  "title": "Cómo decide JavaScript a qué tipo convertir un operando",
+  "caption": "Siga las tres rutas principales de coerción: el signo más binario, el resto de operadores aritméticos y las condiciones booleanas.",
+  "trademark": "Diagrama de ejecución ilustrativo. JavaScript es una marca registrada de Oracle Corporation. ECMAScript es un estándar de Ecma International.",
+  "nodes": [
+    { "id": "op", "role": "Expresión", "label": "Operador / contexto" },
+    { "id": "str", "role": "Regla A", "label": "+ con cadena -> concatenar" },
+    { "id": "num", "role": "Regla B", "label": "- * / % ** -> ToNumber" },
+    { "id": "bool", "role": "Regla C", "label": "if / while / ! -> ToBoolean" }
+  ],
+  "edges": [
+    { "from": "op", "to": "str", "label": "algún lado es texto" },
+    { "from": "op", "to": "num", "label": "operador numérico" },
+    { "from": "op", "to": "bool", "label": "contexto condicional" }
+  ],
+  "steps": [
+    {
+      "label": "1. El + binario favorece la concatenación de texto",
+      "note": "Si cualquiera de los operandos de + es una cadena, JavaScript convierte el otro a cadena y concatena de izquierda a derecha.",
+      "activeNodes": ["op", "str"],
+      "activeEdge": "op->str",
+      "states": { "str": "\"10\" + 5 = \"105\"" },
+      "badge": "El orden importa: 10 + 5 + \"px\" es \"15px\""
+    },
+    {
+      "label": "2. Los demás operadores aritméticos fuerzan coerción numérica",
+      "note": "Resta (-), multiplicación (*), división (/), resto (%) y exponente (**) convierten siempre ambos operandos a número.",
+      "activeNodes": ["op", "num"],
+      "activeEdge": "op->num",
+      "states": { "num": "\"10\" - 5 = 5" },
+      "badge": "null pasa a 0; undefined pasa a NaN"
+    },
+    {
+      "label": "3. Las condiciones aplican reglas truthy/falsy",
+      "note": "Solo ocho valores son falsy (false, 0, -0, 0n, \"\", null, undefined, NaN). Todo lo demás, incluidos \"0\" y [], es truthy.",
+      "activeNodes": ["op", "bool"],
+      "activeEdge": "op->bool",
+      "states": { "bool": "\"0\" es truthy" },
+      "badge": "Compruebe === null o === undefined si 0 es válido"
+    }
+  ]
+}
+```
 
-La **conversión implícita**, o **coerción de tipos**, ocurre cuando un operador o una sentencia espera un tipo y recibe otro. JavaScript convierte el valor de forma discreta a un tipo que encaje y sigue adelante. No lanza ningún error. Esto resulta cómodo en scripts pequeños y peligroso en programas grandes, porque el resultado puede no ser el que se pretendía.
+## El operador `+` frente a los demás operadores aritméticos
 
-### El operador más: gana el texto
-
-El operador `+` tiene dos funciones: sumar números y unir cadenas. Si **cualquiera** de los operandos es una cadena, `+` los une como texto y convierte el otro operando en cadena.
+El operador `+` realiza suma numérica o concatenación de cadenas. Si **cualquiera** de los operandos es una cadena, gana la concatenación y el otro operando se convierte a texto. Como `+` se evalúa de izquierda a derecha, la agrupación cambia por completo el resultado:
 
 ```js
 console.log("10" + 5);
@@ -29,11 +99,9 @@ console.log(1 + true);
 console.log("a" + null);
 ```
 
-La salida es `105`, `15`, `Total: 105`, `15 units`, `2` y `anull`. Las operaciones se ejecutan de izquierda a derecha. En `"Total: " + 10 + 5`, el primer más crea el texto `"Total: 10"`, y el segundo añade `5` como texto. En `10 + 5 + " units"`, primero se suman los dos números. Los booleanos en operaciones aritméticas se convierten en números: `true` es `1` y `false` es `0`.
+Salida: `105`, `15`, `Total: 105`, `15 units`, `2` y `anull`. En `"Total: " + 10 + 5`, el primer `+` produce `"Total: 10"`, forzando al segundo `+` a concatenar `"5"`. En `10 + 5 + " units"`, los dos números se suman a `15` primero. Cuando ningún operando es cadena, los booleanos se convierten en números (`true` -> `1`, `false` -> `0`).
 
-### Otros operadores aritméticos: ganan los números
-
-Los operadores `-`, `*`, `/`, `%` y `**` siempre trabajan con números. Convierten ambos operandos con las reglas de `Number()`.
+En cambio, `-`, `*`, `/`, `%` y `**` **siempre** convierten ambos operandos a número:
 
 ```js
 console.log("10" - 5);
@@ -45,16 +113,12 @@ console.log(null + 1);
 console.log(undefined + 1);
 ```
 
-La salida es `5`, `42`, `4`, `NaN`, `5`, `1` y `NaN`. El valor `null` se convierte en `0`, mientras que `undefined` se convierte en `NaN`. Esta diferencia entre más y menos es la principal fuente de errores y de preguntas de examen. El mismo texto `"10"` se convierte en número con menos y sigue siendo texto con más.
+Salida: `5`, `42`, `4`, `NaN`, `5`, `1` y `NaN`. Recuerde esta pareja clave: `null` se convierte en `0`, mientras que `undefined` se convierte en `NaN`. Un `+` unario (`+"42"`) convierte un operando a número (`42`), aunque `Number("42")` suele leerse mejor.
 
-Un signo más unario delante de un valor es una forma breve de convertir a número: `+"42"` es `42`.
+## Igualdad débil (`==`) frente a igualdad estricta (`===`)
 
-### Igualdad débil y estricta
-
-Hay dos operadores de igualdad.
-
-- `==` es la **igualdad débil**. Si los dos operandos tienen tipos distintos, los convierte antes de comparar.
-- `===` es la **igualdad estricta**. Compara sin convertir, así que valores de tipos distintos nunca son iguales.
+- La **igualdad débil (`==`)** intenta convertir tipos antes de comparar valores distintos.
+- La **igualdad estricta (`===`)** compara tipo y valor sin coerción; tipos distintos siempre devuelven `false`.
 
 ```js
 console.log(5 == "5");
@@ -67,13 +131,11 @@ console.log(null == 0);
 console.log(NaN == NaN);
 ```
 
-La salida es `true`, `false`, `true`, `true`, `false`, `true`, `false` y `false`. Las filas `0 == ""` y `0 == "0"` dan `true`, pero `"" == "0"` da `false`, así que la igualdad débil ni siquiera es transitiva. Las reglas para `null` son especiales: `null == undefined` es `true`, y no es igual con `==` a ningún otro valor. `NaN` nunca es igual a nada, ni siquiera con `===`.
+Salida: `true`, `false`, `true`, `true`, `false`, `true`, `false` y `false`. Observe que `==` ni siquiera es transitiva: `0 == ""` y `0 == "0"` son `true`, pero `"" == "0"` es `false`. Memorice además la regla especial de `null`: `null == undefined` es `true`, y `null` no es débilmente igual a `0`, `""` ni `false`. Use `===` y `!==` por defecto en código de producción.
 
-El consejo es sencillo: use `===` y `!==` por defecto. Son predecibles.
+## Valores truthy y falsy en condiciones
 
-### Truthy y falsy
-
-En una condición (`if`, `while`, el operador `?:`, `&&`, `||`, `!`), el motor convierte el valor en booleano. Un valor que se convierte en `true` se llama **truthy**, y uno que se convierte en `false` es **falsy**. Hay exactamente ocho valores falsy: `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined` y `NaN`. Todos los demás valores son truthy, incluidas sorpresas como `"0"`, `"false"`, `[]` y `{}`.
+Dentro de `if`, `while`, el ternario `?:` y los operadores lógicos, JavaScript convierte valores a booleanos. Los ocho valores **falsy** exactos son `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined` y `NaN`. Todo lo demás es **truthy**:
 
 ```js
 const values = [0, "0", "", " ", [], {}, null, NaN, "false"];
@@ -82,11 +144,11 @@ for (const v of values) {
 }
 ```
 
-La salida, línea por línea, es `falsy`, `truthy`, `falsy`, `truthy`, `truthy`, `truthy`, `falsy`, `falsy` y `truthy`.
+Salida: `falsy`, `truthy`, `falsy`, `truthy`, `truthy`, `truthy`, `falsy`, `falsy` y `truthy`. Cadenas no vacías como `"0"` y `"false"`, así como arreglos vacíos `[]` y objetos vacíos `{}`, evalúan siempre a truthy.
 
-### Operadores de comparación
+## Comparaciones relacionales con cadenas frente a números
 
-Los operadores relacionales `<`, `>`, `<=` y `>=` comparan dos números numéricamente. Si ambos operandos son cadenas, las comparan **alfabéticamente** según el código de cada carácter. Si uno es cadena y otro número, la cadena se convierte en número.
+Los operadores `<`, `>`, `<=` y `>=` comparan de forma numérica salvo cuando **ambos** operandos son cadenas, caso en que comparan lexicográficamente (orden de unidades UTF-16):
 
 ```js
 console.log(10 > 9);
@@ -95,21 +157,25 @@ console.log("10" > 9);
 console.log("a" < "b");
 ```
 
-La salida es `true`, `false`, `true` y `true`. Dos cadenas, `"10"` y `"9"`, se comparan carácter a carácter, y `"1"` va antes que `"9"`, así que `"10" > "9"` es `false`. Una mezcla de texto y número se convierte primero en números.
+Salida: `true`, `false`, `true` y `true`. `"10" > "9"` es `false` porque `"1"` precede a `"9"` en orden alfabético de caracteres.
 
-|| Expresión | Resultado | Regla |
-||---|---|---|
-|| `"5" + 2` | `"52"` | El más une cuando un lado es texto |
-|| `"5"-2` | `3` | El menos convierte en números |
-|| `"5" * "2"` | `10` | La multiplicación convierte en números |
-|| `5 == "5"` | `true` | La igualdad débil convierte |
-|| `5 === "5"` | `false` | La igualdad estricta no convierte |
-|| `null == undefined` | `true` | Regla especial |
-|| `[] ? "yes" : "no"` | `"yes"` | Los arrays son truthy |
+| Expresión | Resultado | Regla de coerción |
+|---|---|---|
+| `"5" + 2` | `"52"` | `+` concatena cuando algún lado es texto |
+| `"5"-2` | `3` | `-` convierte ambos lados a número |
+| `"5" * "2"` | `10` | `*` convierte ambos lados a número |
+| `5 == "5"` | `true` | `==` convierte tipos antes de comparar |
+| `5 === "5"` | `false` | `===` rechaza tipos distintos |
+| `null == undefined` | `true` | Regla especial de igualdad débil |
+| `[] ? "yes" : "no"` | `"yes"` | Un arreglo vacío es truthy |
 
-## Cómo funciona en la práctica
+:::predict Prediga la salida: `console.log(1 + 2 + "3", "3" + 2 + 1, "10"-"4" + 1);`
+Imprime `33 321 7`. La evaluación va de izquierda a derecha: `1 + 2` es `3` y luego `"33"`; `"3" + 2` es `"32"` y luego `"321"`; `"10"-"4"` es `6` numérico y `+ 1` da `7`.
+:::
 
-Tomas reproduce el error `1015`. Un valor leído de un campo es texto, y el código le suma el impuesto.
+## Recorrido práctico: corregir los tres errores de coerción
+
+Primero, Tomas corrige el subtotal `1015` convirtiendo explícitamente el texto antes de sumar el impuesto:
 
 ```js
 const price = "10";
@@ -119,9 +185,9 @@ console.log(Number(price) + tax);
 console.log(+price + tax);
 ```
 
-La salida es `1015`, `25` y `25`. El más vio una cadena, así que la unió. Convertir primero con `Number()` o con el signo más unario da el total previsto. Corrige el código para convertir en el punto donde el valor entra al programa.
+Salida: `1015`, `25` y `25`.
 
-Después revisa el comentario sobre el carrito. El código anterior comparaba un contador con texto.
+Segundo, sustituye la igualdad débil por igualdad estricta en el contador del carrito:
 
 ```js
 const cartCount = 0;
@@ -131,9 +197,9 @@ console.log(cartCount === 0);
 console.log(!cartCount);
 ```
 
-La salida es `true`, `true`, `true` y `true`. Las dos primeras comparaciones solo funcionan gracias a la coerción, y la segunda es claramente una fuente de errores: el número cero es igual a una cadena vacía. Reescribe la comprobación como `cartCount === 0`, que dice exactamente lo que significa.
+Salida: `true`, `true`, `true` y `true`. Las dos primeras solo aciertan por coerción accidental; `cartCount === 0` expresa la intención exacta.
 
-Por último, revisa el proyecto en busca de condiciones que traten `0` como "ausente". Un cuadro de búsqueda no devolvía resultados cuando el usuario escribía el número 0, porque el código tenía `if (value)`. La solución es comparar explícitamente con `undefined` o `null`.
+Tercero, corrige un error de búsqueda donde `if (value)` trataba erróneamente el número `0` como valor ausente:
 
 ```js
 function describe(value) {
@@ -146,30 +212,54 @@ console.log(describe(0));
 console.log(describe(undefined));
 ```
 
-La salida es `got 0` y `missing`. La revisión se aprueba con una condición: el equipo añade una regla de lint que exige `===`.
+Salida: `got 0` y `missing`.
 
-## Errores comunes
+### Auditoría del repositorio para errores silenciosos de coerción
 
-- **Sumar textos y números.** `"10" + 5` es `"105"`. Convierta primero con `Number()`.
-- **Esperar que el menos una textos.** `"10"-5` es `5`. El menos siempre trabaja con números.
-- **Usar `==` por costumbre.** Convierte valores y da respuestas sorprendentes. Use `===`.
-- **Probar `if (value)` cuando `0` o `""` son valores válidos.** Son falsy. Compare explícitamente con `undefined` o `null`.
-- **Tratar `"0"` o `[]` como falso.** Son truthy. Solo los ocho valores falsy dan `false`.
-- **Comparar números guardados como texto.** `"10" > "9"` es `false`. Convierta antes de comparar.
+Al revisar módulos antiguos de reservas, Tomas aplica una lista rápida de cuatro puntos:
 
-## Enfoque del examen
+1. **Buscar `==` y `!=`.** Salvo comprobaciones intencionadas `value == null`, sustituya igualdad débil por `===` o `!==`.
+2. **Revisar cada `+` que mezcle variables.** Si algún valor procede de un formulario, URL o `prompt()`, conviértalo con `Number()` antes de sumar y use plantillas literales para formatear texto.
+3. **Comprobar `if (value)` en números y cadenas.** Si `0`, `0n` o `""` son válidos, compare explícitamente contra `null` y `undefined`.
+4. **Verificar comparaciones numéricas.** Confirme que ambos operandos de `<`, `>`, `<=` y `>=` sean números reales antes de comparar o ordenar.
 
-- Prediga el resultado de expresiones que mezclan cadenas, números, booleanos y `null`.
-- Recuerde la evaluación de izquierda a derecha del más con cadenas.
-- Distinga `==` de `===` y conozca casos especiales como `null == undefined`.
-- Enumere los valores falsy y clasifique valores dados como truthy o falsy.
-- Explique por qué `"10" > "9"` es `false`.
 
-## Resumen
+### Revisión de incidencia: normalizar los valores del formulario en el límite
 
-- La conversión implícita ocurre sin que el programador la solicite.
-- El más une como texto si cualquiera de los lados es una cadena. Los demás operadores aritméticos convierten en números.
-- `true` se convierte en `1`, `false` en `0`, `null` en `0`, y `undefined` en `NaN`.
-- `==` convierte tipos, `===` no. Prefiera `===`.
-- Los ocho valores falsy son `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined` y `NaN`. Todos los demás son truthy.
-- Dos cadenas se comparan alfabéticamente, no por su valor numérico.
+En la revisión de la compra, el contrato de la API indica que `quantity` debe ser un entero no negativo, pero el formulario del navegador entrega texto. No deje que cada llamada decida si `+` significa suma o concatenación. Valide una sola vez en el límite y devuelva un número o un rechazo claro:
+
+```js
+function parseQuantity(raw) {
+  if (typeof raw !== "string" || raw.trim() === "") return null;
+  const quantity = Number(raw);
+  if (!Number.isInteger(quantity) || quantity < 0) return null;
+  return quantity;
+}
+for (const raw of ["0", " 3 ", "3items", "", "-1"]) {
+  const quantity = parseQuantity(raw);
+  console.log(raw, quantity, quantity === null ? "reject" : "accept");
+}
+```
+
+Los casos aceptados son `"0"` y `" 3 "`; ambos se convierten en números, por lo que sumar una tarifa o comparar existencias produce resultados numéricos. `"3items"` se convierte en `NaN`, la cadena vacía se convertiría en `0` si llegara a `Number()` sin la comprobación previa, y `"-1"` incumple la regla del negocio. La primera condición conserva el significado de una entrada vacía, mientras que las comprobaciones de entero y rango aplican el contrato. Una condición truthy como `if (!quantity)` rechazaría por error la cantidad válida cero.
+
+La persona revisora puede seguir tres pasos: identificar el tipo de entrada, identificar la conversión que aplica el operador y decidir si el valor convertido cumple la regla del negocio. Para mostrar texto, use una plantilla después de calcular el total numérico: `` `Total: ${quantity * unitPrice}` ``. Para hacer operaciones, use `Number()` en el límite y mantenga variables internas numéricas. Para valores opcionales, distinga la ausencia (`null` o `undefined`) de valores válidos como `0` y `""`. El resumen de JavaScript de MDN repasa estas conversiones; aun así, la incidencia debe probar los casos exactos que la función acepta y rechaza.
+
+:::warning Trampas de coerción implícita
+- **Cadenas `+` de izquierda a derecha.** `"Total: " + 10 + 5` evalúa a `"Total: 105"`. Use paréntesis o convierta antes de concatenar.
+- **Suponer que `if (x)` comprueba si `x` está definido.** Rechaza valores válidos `0` y `""`. Compare explícitamente contra `null` y `undefined`.
+- **Confiar en `==`.** Las peculiaridades no transitivas (`0 == ""` y `0 == "0"`, pero `"" != "0"`) ocultan errores. Use `===`.
+- **Comparar números como texto con `<` o `>`.** `"10" > "9"` es `false` porque ambos lados son cadenas.
+:::
+
+:::exam-lens Qué evalúa JSE-2.3 (conversión implícita)
+Espere preguntas de trazado mezclando cadenas, números, booleanos, `null` y `undefined` con `+`, `-`, `*`, `==`, `===` y `<`/`>`. Memorice los ocho valores falsy y recuerde que `null + 1` es `1` mientras que `undefined + 1` es `NaN`.
+:::
+
+## Repaso rápido
+
+- `+` concatena de izquierda a derecha si algún operando es cadena; `-`, `*`, `/`, `%` y `**` siempre convierten a número.
+- En coerción numérica: `true` -> `1`, `false` -> `0`, `null` -> `0`, `undefined` -> `NaN`.
+- `==` convierte tipos; `===` no. Prefiera `===`.
+- Existen ocho valores falsy: `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined` y `NaN`.
+- Dos cadenas se comparan alfabéticamente por código de carácter, no numéricamente.

@@ -1,20 +1,38 @@
 ---
 id: jse-l-2.1
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.1]
 lang: es
 title: "Declarar variables y constantes con let, const y var"
 summary: "Cómo declarar variables con let, constantes con const y por qué var es la forma antigua, con reglas de nombres, valores iniciales, reasignación y los errores que acompañan a cada una."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let
+    title: "let (MDN)"
+    checked: 2026-12-23
+    expect: ["block-scoped", "temporal dead zone"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const
+    title: "const (MDN)"
+    checked: 2026-12-23
+    expect: ["reassign"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types
+    title: "Grammar and types (MDN)"
+    checked: 2026-12-23
+    expect: ["hoisting", "undefined"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Revisión de código: declaraciones heredadas con `var` bloquean el lanzamiento
+Un compañero deja un comentario en la solicitud de cambios de Tomas: "¿Por qué `total` está declarado con `var` y redeclarado dos líneas después? Use `const` para entradas fijas, `let` para valores que cambian y renombre `x1` y `x2` a identificadores claros". Tomas ha copiado `var` de tutoriales antiguos y necesita un modelo mental preciso sobre las diferencias entre `let`, `const` y `var`.
+:::
 
-Un compañero envía a Tomás un comentario de revisión de código: "¿Por qué `total` se declara con `var`? Use `const` aquí y `let` allá, y cambie el nombre de `x1` por algo legible." Tomás ha usado `var` en todos los tutoriales que ha seguido. Ahora debe aprender qué hacen las tres palabras clave, cuándo es la opción correcta cada una y qué reglas de nombres impone el lenguaje. La revisión bloquea una publicación, así que quiere hacerlo bien.
+## Variables y tipado dinámico
 
-## Lo que necesita saber
-
-### Qué es una variable
-
-Una **variable** es un espacio con nombre en memoria que guarda un valor. Se le asigna un nombre, se almacena un valor y después se usa ese nombre. El valor puede ser un número, un texto, una lista y más. JavaScript es **tipado dinámicamente**: la variable en sí no tiene un tipo fijo. El valor sí tiene uno, y una misma variable puede contener un número ahora y un texto después (si se declara de forma que permita la reasignación).
+Una **variable** es un enlace con nombre que guarda un valor. JavaScript tiene **tipado dinámico**: las variables no llevan un tipo fijo declarado. Los valores tienen tipo, de modo que una misma variable declarada con `let` o `var` puede contener un número en una línea y una cadena en la siguiente.
 
 ```js
 let count = 3;
@@ -23,11 +41,15 @@ count = "three";
 console.log(count);
 ```
 
-Esto imprime `3` y luego `three`. Cambiar el tipo de esta forma es válido, pero es fuente de errores, así que conserve un solo tipo de valor por variable.
+Esto imprime `3` y luego `three`. Aunque JavaScript permite cambiar el tipo del valor en tiempo de ejecución, mezclar tipos en la misma variable dificulta rastrear errores. Mantenga un solo tipo lógico por variable siempre que sea posible.
 
-### let: una variable que puede cambiar
+## Comparación entre `let`, `const` y `var`
 
-`let` declara una variable reasignable y de ámbito de bloque. Puede asignarle un valor al declararla o más tarde.
+JavaScript moderno ofrece `const` y `let` (introducidos en ES2015 / ES6), junto con la palabra clave heredada `var`.
+
+### Enlaces reasignables con `let`
+
+`let` declara una variable con **ámbito de bloque** que puede reasignarse después. Si omite el valor inicial, JavaScript la inicializa en `undefined`. Redeclarar el mismo nombre con `let` en el mismo ámbito lanza un `SyntaxError` antes de iniciar la ejecución.
 
 ```js
 let score = 10;
@@ -38,11 +60,11 @@ let pending;
 console.log(pending);
 ```
 
-La primera llamada a `console.log` imprime `15`. Una variable `let` declarada sin valor contiene `undefined`, así que la segunda imprime `undefined`. No se puede declarar dos veces el mismo nombre con `let` en el mismo ámbito. Hacerlo produce un `SyntaxError`, que se detecta antes de que el script se ejecute.
+Esto imprime `15` y después `undefined`.
 
-### const: un nombre que no puede reasignarse
+### Enlaces inmutables con `const`
 
-`const` declara una **constante**: un nombre que no puede volver a recibir una asignación después de su primer valor. Una `const` debe recibir un valor en la misma sentencia. Intentar asignarle un valor nuevo más tarde genera un `TypeError`.
+`const` declara una constante con **ámbito de bloque** que debe inicializarse al declararse y no puede reasignarse después. Omitir el inicializador (por ejemplo, `const rate;`) es un `SyntaxError`. Intentar reasignar una constante en tiempo de ejecución lanza un `TypeError`.
 
 ```js
 const TAX_RATE = 0.2;
@@ -54,9 +76,9 @@ try {
 }
 ```
 
-La salida es `0.2` y luego `TypeError`. Una declaración `const` sin valor, como `const a;`, es un `SyntaxError`.
+Esto imprime `0.2` y después `TypeError`.
 
-Un detalle importante: `const` protege el **enlace**, no el valor que contiene. Si la constante guarda un objeto o un arreglo, todavía puede cambiar el contenido. Lo que no puede hacer es apuntar el nombre a otro objeto.
+Una trampa frecuente en el examen: `const` bloquea el **enlace**, no el contenido interno de un objeto o arreglo. Usted puede mutar propiedades o añadir elementos a un arreglo declarado con `const`; simplemente no puede reasignar el nombre de la variable a otra referencia.
 
 ```js
 const cart = ["pen"];
@@ -64,46 +86,37 @@ cart.push("book");
 console.log(cart);
 ```
 
-Esto imprime `[ 'pen', 'book' ]`. El arreglo cambió, y el nombre `cart` sigue apuntando al mismo arreglo.
+Salida: `[ 'pen', 'book' ]`. La variable `cart` sigue apuntando a la misma instancia del arreglo.
 
-### var: la forma antigua
+### Declaraciones heredadas con `var`
 
-Antes de 2015, la única palabra clave era `var`. Sigue funcionando, y la encontrará en código antiguo. Se diferencia de `let` y `const` en dos aspectos importantes. Tiene ámbito de función en lugar de ámbito de bloque, y permite declarar dos veces el mismo nombre en un mismo ámbito. La siguiente lección trata el ámbito en detalle. Por ahora, la regla práctica es: en código nuevo, use `const` por defecto, use `let` cuando el valor deba cambiar, y evite `var`.
+Antes de ES2015, `var` era la única palabra clave disponible. A diferencia de `let` y `const`, `var` tiene **ámbito de función** (ignora bloques `if` y `for`) y permite en silencio redeclarar el mismo nombre en el mismo ámbito. En código nuevo, use `const` por defecto, cambie a `let` solo cuando necesite reasignar y evite `var` salvo al mantener código heredado.
 
-|| Palabra clave | Permite reasignar | Redeclarar en el mismo ámbito | Ámbito | Requiere valor al declarar |
-||---|---|---|---|---|
-|| `let` | Sí | No | Bloque | No |
-|| `const` | No | No | Bloque | Sí |
-|| `var` | Sí | Sí | Función | No |
+| Palabra clave | Reasignación permitida | Redeclaración en el mismo ámbito | Ámbito | Requiere valor inicial |
+|---|---|---|---|---|
+| `let` | Sí | No (`SyntaxError`) | Bloque | No (`undefined` por defecto) |
+| `const` | No (`TypeError`) | No (`SyntaxError`) | Bloque | Sí (`SyntaxError`) |
+| `var` | Sí | Sí (sobrescribe en silencio) | Función | No (`undefined` por defecto) |
 
-### Reglas de nombres
+:::predict Prediga el tipo de error: ¿qué ocurre al escribir `const limit;` sin asignar un valor? ¿Y qué ocurre al asignar `limit = 10` después de `const limit = 5;`?
+`const limit;` falla en tiempo de análisis con un `SyntaxError` porque una declaración `const` exige inicializador. Reasignar `limit = 10` después de `const limit = 5;` falla en tiempo de ejecución con un `TypeError`.
+:::
 
-Un nombre (un **identificador**) debe cumplir estas reglas.
+## Reglas y convenciones para nombres de identificadores
 
-- Puede contener letras, dígitos, el guion bajo `_` y el signo de dólar `$`.
-- No debe empezar por un dígito. `1stPlace` es un error de sintaxis, `place1` es válido.
-- Distingue **mayúsculas de minúsculas**: `total`, `Total` y `TOTAL` son tres nombres diferentes.
-- No debe ser una palabra reservada, como `let`, `const`, `if`, `for` o `function`.
-- No puede contener espacios ni guiones: `user-name` se lee como `user` menos `name`.
+Todo nombre de variable (**identificador**) debe cumplir las reglas sintácticas de ECMAScript:
 
-Por convención, los nombres de variables comunes usan **camelCase** (`totalPrice`, `isLoggedIn`). Las constantes que guardan ajustes fijos suelen escribirse en mayúsculas con guiones bajos (`MAX_ITEMS`). Elija nombres que indiquen qué significa el valor. `x1` no le dice nada a la siguiente persona que lea el código, mientras que `ticketCount` sí.
+- Caracteres permitidos: letras, dígitos, guion bajo (`_`) y signo de dólar (`$`).
+- No puede comenzar con un dígito: `1stPlace` es un `SyntaxError`, mientras que `place1` es válido.
+- Distingue **mayúsculas y minúsculas**: `total`, `Total` y `TOTAL` son tres enlaces distintos.
+- No se pueden usar palabras reservadas como `let`, `const`, `if`, `for` o `function`.
+- Los espacios y guiones medios son inválidos: JavaScript interpreta `user-name` como `user` menos `name`.
 
-### Declarar varias variables y asignar después
+Por convención, las variables comunes se escriben en **camelCase** (`unitPrice`, `ticketCount`, `isLoggedIn`) y las constantes fijas de configuración en **UPPER_SNAKE_CASE** (`MAX_ITEMS`, `DEFAULT_TIMEOUT_MS`). Los nombres descriptivos evitan malentendidos durante las revisiones de código.
 
-Puede declarar varias variables en una sola sentencia separándolas con comas, pero una declaración por línea se lee mejor. También puede declarar primero y asignar después.
+## Recorrido práctico: refactorizar el fragmento de pago
 
-```js
-let firstName, lastName;
-firstName = "Ada";
-lastName = "Lovelace";
-console.log(firstName + " " + lastName);
-```
-
-La salida es `Ada Lovelace`. Declarar un nombre lo crea. Una asignación simple, como `firstName = "Ada"`, solo funciona sobre un nombre que ya existe. Asignar a un nombre que nunca se declaró es un error en modo estricto y un accidente riesgoso en modo no estricto, así que declare siempre primero.
-
-## Cómo funciona en la práctica
-
-Tomás reescribe el script de pago que señaló el revisor. La versión anterior era así.
+El código original que generó el comentario de revisión usaba `var` y nombres poco claros:
 
 ```js
 var total = 0;
@@ -113,7 +126,7 @@ var total = x1 * x2;
 console.log(total);
 ```
 
-Funciona, pero `var` permitió declarar `total` dos veces sin ninguna advertencia, y `x1` y `x2` no tienen significado. Lo reescribe.
+Aunque imprime `50`, `var` ocultó en silencio la redeclaración accidental de `total`, y `x1` y `x2` obligan a adivinar cuál es el precio y cuál la cantidad. Tomas lo refactoriza:
 
 ```js
 const unitPrice = 12.5;
@@ -123,9 +136,9 @@ total = unitPrice * quantity;
 console.log(total);
 ```
 
-La salida es `50`. Usó `const` para los valores que no cambian (`unitPrice`, `quantity`) y `let` para `total`, que recibe un valor más tarde. Si él o un compañero intenta cambiar `quantity` por error, el motor genera un `TypeError` en lugar de usar en silencio un número incorrecto.
+La salida sigue siendo `50`, y ahora el motor impone la intención. Cualquier reasignación accidental de `unitPrice` o `quantity` lanza un `TypeError` de inmediato.
 
-Después escribe en la descripción de la solicitud de cambios una tabla rápida con las reglas, para que el equipo tenga una referencia. También ejecuta tres comprobaciones en la consola para ver los errores con sus propios ojos.
+Tomas también verifica los tres errores de declaración en Node.js para citar los tipos exactos en la solicitud de cambios:
 
 ```js
 try {
@@ -146,30 +159,72 @@ try {
 }
 ```
 
-Las tres líneas imprimen `SyntaxError`, `SyntaxError` y `TypeError`. Redeclarar con `let` y una `const` sin valor se detectan al analizar el código, por eso son errores de sintaxis. Reasignar una `const` se detecta cuando se ejecuta la asignación, por eso es un error de tipo. El comentario de revisión queda resuelto, y la solicitud de cambios se fusiona esa misma tarde.
+Las tres líneas imprimen `SyntaxError`, `SyntaxError` y `TypeError`. Los errores de análisis (redeclarar `let` o falta de inicializador en `const`) producen `SyntaxError`; la reasignación de `const` en ejecución produce `TypeError`.
 
-## Errores comunes
+También tenga en cuenta que declarar varias variables en una línea (`let firstName, lastName;`) es sintaxis válida, aunque una declaración por línea se lee mejor y genera diferencias más limpias en git. Declare siempre las variables de forma explícita antes de asignarlas; asignar a un nombre no declarado lanza un `ReferenceError` en modo estricto y crea por accidente una variable global en modo no estricto.
 
-- **Usar `var` por costumbre.** Permite la redeclaración y tiene ámbito de función, y ambas cosas ocultan errores. Prefiera `const` y `let`.
-- **Declarar una `const` sin valor.** `const rate;` es un error de sintaxis. Asígnele un valor de inmediato.
-- **Pensar que `const` congela un objeto.** Solo impide reasignar el nombre. El contenido de un arreglo o de un objeto todavía puede cambiar.
-- **Empezar un nombre con un dígito o usar un guion.** `2ndTry` y `user-name` no son identificadores válidos.
-- **Mezclar mayúsculas y minúsculas.** `userName` y `username` son variables distintas. Una errata genera un `ReferenceError` o una variable nueva y vacía.
-- **Redeclarar un nombre `let`.** Declare una vez y luego asigne. Escribir `let` dos veces para el mismo nombre en un mismo ámbito es un error de sintaxis.
+### Por qué `let` y `const` detectan errores antes en revisiones de código
 
-## Enfoque del examen
+Al revisar módulos heredados de pago en el repositorio, Tomas observa con qué frecuencia `var` encubre errores de copia y pega. Un desarrollador declara `var fee = 2.5;` al inicio de una función de cincuenta líneas, baja por el archivo, olvida que la variable ya existe y declara `var fee = 0;` para una exención promocional opcional. JavaScript ejecuta el archivo sin advertencias y sobrescribe en silencio la tarifa original. Con `let` o `const`, el analizador rechaza el nombre duplicado de inmediato con un `SyntaxError` antes de que ningún usuario vea una factura errónea.
 
-- Elija entre `let`, `const` y `var` para una situación descrita.
-- Prediga el resultado de reasignar una `const` y de declarar una `const` sin valor.
-- Reconozca identificadores válidos e inválidos, y recuerde que distinguen mayúsculas de minúsculas.
-- Sepa que una variable `let` sin valor contiene `undefined`.
-- Sepa que `const` no impide cambios en el contenido de un arreglo o de un objeto.
+De forma similar, distinguir `const` de `let` comunica la intención a cada lector futuro. Cuando una solicitud de cambios usa `const` para `unitPrice`, `quantity` y `taxRate`, los revisores saben al instante que esos enlaces son entradas fijas durante toda la función. Solo deben seguir las rutas de reasignación en las pocas variables marcadas explícitamente con `let`, como `subtotal` o `runningTotal`.
 
-## Resumen
+### Ámbito e inicialización en una revisión de mantenimiento
 
-- `let` declara una variable que puede cambiar. `const` declara un nombre que no puede reasignarse.
-- `var` es la palabra clave antigua: tiene ámbito de función, permite redeclarar y conviene evitarla en código nuevo.
-- Una `const` necesita un valor al declararse. Reasignarla genera un `TypeError`.
-- Los nombres distinguen mayúsculas de minúsculas, no pueden empezar por un dígito y no pueden ser palabras reservadas.
-- `const` protege el nombre, no el contenido de un objeto o de un arreglo.
-- Use `const` por defecto y `let` solo cuando el valor deba cambiar.
+Las palabras clave también se diferencian antes de asignar un valor. Una declaración `var` pertenece a la función que la contiene y se inicializa en `undefined` antes de que la ejecución llegue a la declaración. La asignación posterior ocurre en la línea donde se escribe. Un enlace `let` o `const` pertenece a su bloque. Desde el comienzo del bloque hasta que se inicializa la declaración, el enlace está en la zona temporal muerta (temporal dead zone). Si se lee durante ese periodo, se produce un `ReferenceError`, incluso si existe el mismo nombre en un ámbito externo.
+
+Este ejemplo de revisión muestra por qué hay que comprobar por separado el ámbito y la inicialización. Imprime el valor de un `var` elevado, muestra que un `var` dentro de un bloque `if` sigue modificando el enlace de la función y contrasta ese resultado con dos constantes de ámbito de bloque.
+
+```js
+function reviewLegacyFee() {
+  console.log("var before assignment:", legacyFee);
+  var legacyFee = 12;
+  if (true) {
+    var legacyFee = 8;
+  }
+  console.log("var after block:", legacyFee);
+}
+reviewLegacyFee();
+
+{
+  const fee = 12;
+  {
+    const fee = 8;
+    console.log("inner const:", fee);
+  }
+  console.log("outer const:", fee);
+}
+
+function checkInitialization() {
+  try {
+    console.log(plan);
+  } catch (error) {
+    console.log("before initialization:", error.name);
+  }
+  const plan = "approved";
+  console.log("after initialization:", plan);
+}
+checkInitialization();
+```
+
+Las dos primeras líneas son `var before assignment: undefined` y `var after block: 8`. Las constantes interna y externa imprimen `8` y `12`. La última función informa `ReferenceError` antes de imprimir `approved`. El nombre `plan` ya está reservado por el enlace léxico interno, por lo que la búsqueda no puede usar otro enlace mientras la zona temporal muerta siga activa.
+
+Cuando una revisión pregunta si se puede mover una declaración, compruebe todo el bloque que la contiene y cada lectura anterior. Sustituir `var` por `let` puede evitar que un nombre se filtre fuera de un `if` o un bucle, pero también puede revelar una declaración duplicada o una lectura anterior a la inicialización. Por eso, una refactorización segura revisa primero el ámbito previsto más pequeño y después ejecuta las pruebas afectadas. No resuelva una duplicación cambiando solo el nombre si ambas líneas debían actualizar el mismo valor compartido. Decida si el código necesita un único enlace mutable o dos valores independientes de ámbito local, y deje clara la decisión con `let` o `const`.
+
+:::warning Errores frecuentes en declaraciones
+- **Asumir que `const` congela objetos y arreglos.** `const` impide reasignar el identificador, no mutar elementos o propiedades.
+- **Usar `var` por costumbre.** La redeclaración y el ámbito de función ocultan fallos sutiles en funciones extensas.
+- **Omitir el inicializador de `const`.** Escribir `const total;` siempre lanza un `SyntaxError`.
+- **Inconsistencia en mayúsculas.** `userName` y `username` son variables completamente distintas.
+:::
+
+:::exam-lens Qué evalúa JSE-2.1 (declaraciones)
+Prepárese para distinguir `SyntaxError` (redeclarar `let`/`const` en el mismo ámbito, `const` sin inicializador, identificador inválido) de `TypeError` (reasignar `const`), confirmar que `let` sin inicializador vale `undefined`, y explicar por qué `cart.push("item")` funciona aunque `cart` se declare con `const`.
+:::
+
+## Repaso rápido
+
+- Use `const` por defecto para enlaces que no deban reasignarse; use `let` cuando necesite reasignación; evite `var` en código nuevo.
+- `const` protege la referencia del enlace, no la inmutabilidad interna de objetos o arreglos.
+- Las variables `let` y `var` sin inicializar valen `undefined`; un `const` sin inicializar causa un `SyntaxError`.
+- Los identificadores distinguen mayúsculas y minúsculas, admiten letras, dígitos, `_` y `$`, no pueden empezar por dígito ni ser palabras reservadas.

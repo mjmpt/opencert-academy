@@ -1,31 +1,55 @@
 ---
 id: jse-l-3.1
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.1]
 lang: es
 title: "Operadores aritméticos y de asignación"
 summary: "Los operadores aritméticos (suma, resta, multiplicación, división, resto y exponenciación), el incremento y el decremento en forma prefija y postfija, y los operadores de asignación con sus formas compuestas."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators
+    title: "Expressions and operators (MDN)"
+    checked: 2026-12-06
+    expect: ["assignment", "precedence"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder
+    title: "Remainder (%) (MDN)"
+    checked: 2026-12-06
+    expect: ["remainder"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation
+    title: "Exponentiation (**) (MDN)"
+    checked: 2026-12-06
+    expect: ["exponent"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Increment
+    title: "Increment (++) (MDN)"
+    checked: 2026-12-06
+    expect: ["increment"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Assignment
+    title: "Assignment (=) (MDN)"
+    checked: 2026-12-06
+    expect: ["assignment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Tarea: calculadora para dividir gastos muestra conteo desfasado e Infinity
+El sitio de reservas necesita una calculadora para dividir cuentas: obtener un subtotal, sumar comisión, repartir el total entre amigos, decidir si el número de asientos es par o impar y llevar un contador de visitas. En la primera prueba surgen dos defectos. Primero, un mensaje imprime `Coming: 3` en lugar de `4` justo tras `friendsComing++`. Segundo, indicar un grupo de `0` personas muestra `Infinity` en vez de un error. Resolver ambos requiere conocer con precisión los operadores aritméticos, de incremento y de asignación compuesta.
+:::
 
-El sitio de reservas necesita una pequeña calculadora de precios. Tomas debe calcular un subtotal, añadir una tarifa de servicio, dividir el total entre amigos, decidir si el número de asientos es impar o par para un plano de asientos, y llevar un contador de visitas a la página. Cada una de estas tareas es una operación aritmética o de asignación sencilla. El ticket parece fácil, pero la primera prueba muestra que `friends++` da un número inesperado en un mensaje, y que `total / 0` no provoca un fallo. Para corregir ambas cosas, Tomas necesita una idea precisa de lo que hace cada operador.
+## Operadores aritméticos principales
 
-## Lo que necesita saber
+Un **operador** realiza un cálculo sobre uno o más valores (**operandos**). Los operadores unarios actúan sobre un operando (`-x`, `+x`), mientras que los binarios actúan sobre dos (`a + b`).
 
-### Operadores y operandos
-
-Un **operador** es un símbolo que realiza una operación. Los valores sobre los que actúa son sus **operandos**. Un operador con dos operandos, como `a + b`, es **binario**. Un operador con un solo operando, como `-a`, es **unario**. Una expresión formada por operadores y operandos produce un valor.
-
-### Los operadores aritméticos
-
-|| Operador | Nombre | Ejemplo | Resultado |
-||---|---|---|---|
-|| `+` | Suma (y unión de cadenas) | `7 + 2` | `9` |
-|| `-` | Resta | `7-2` | `5` |
-|| `*` | Multiplicación | `7 * 2` | `14` |
-|| `/` | División | `7 / 2` | `3.5` |
-|| `%` | Resto | `7 % 2` | `1` |
-|| `**` | Exponenciación | `2 ** 3` | `8` |
+| Operador | Nombre | Ejemplo | Resultado |
+|---|---|---|---|
+| `+` | Suma (o concatenación de texto) | `7 + 2` | `9` |
+| `-` | Resta | `7-2` | `5` |
+| `*` | Multiplicación | `7 * 2` | `14` |
+| `/` | División | `7 / 2` | `3.5` |
+| `%` | Resto (módulo) | `7 % 2` | `1` |
+| `**` | Exponenciación | `2 ** 3` | `8` |
 
 ```js
 console.log(7 + 2);
@@ -37,15 +61,17 @@ console.log(10 % 3);
 console.log(-7 % 3);
 ```
 
-La salida es `9`, `14`, `3.5`, `1`, `1024`, `1` y `-1`. La división siempre devuelve un resultado decimal cuando los números no se dividen exactamente, porque JavaScript no tiene una división entera aparte. Para obtener un resultado entero, redondee con `Math.floor()` (redondeo hacia abajo), `Math.ceil()` (redondeo hacia arriba), `Math.round()` (al más cercano) o `Math.trunc()` (eliminar los decimales).
+Salida: `9`, `14`, `3.5`, `1`, `1024`, `1` y `-1`.
 
-El operador de **resto** `%` devuelve lo que queda después de la división. Su signo sigue al **primer** operando, así que `-7 % 3` es `-1`. El uso típico es la prueba de par e impar: `n % 2 === 0` es verdadero para los números pares. También se usa para dar la vuelta a un contador, por ejemplo `index % 5` siempre está entre 0 y 4.
+JavaScript no tiene operador separado de división entera; `7 / 2` siempre devuelve `3.5`. Para obtener un entero, redondee explícitamente con `Math.floor()` (hacia menos infinito), `Math.ceil()` (hacia más infinito), `Math.round()` (entero más cercano) o `Math.trunc()` (corta los decimales hacia cero).
 
-El operador de **exponenciación** `**` eleva el operando izquierdo a la potencia del derecho. `2 ** 3` significa 2 por 2 por 2. Agrupa de derecha a izquierda, así que `2 ** 3 ** 2` es `2 ** 9`, que es `512`.
+El operador de **resto** (`%`) devuelve lo que sobra tras dividir, conservando el **signo del operando izquierdo** (`-7 % 3` es `-1`). Sus usos más frecuentes son comprobar paridad (`n % 2 === 0` para pares) y envolver índices (`index % 5` queda entre `0` y `4`).
 
-### Resultados especiales
+El operador de **exponenciación** (`**`) es **asociativo por la derecha**, de modo que `2 ** 3 ** 2` se agrupa como `2 ** (3 ** 2)` y evalúa a `512`, no `64`.
 
-Dividir entre cero no provoca un error en JavaScript. Produce `Infinity` (o `-Infinity`), y `0 / 0` produce `NaN`. Una operación aritmética sobre un valor que no puede ser un número también da `NaN`.
+## División entre cero y comportamiento de redondeo
+
+A diferencia de lenguajes que lanzan excepciones al dividir entre cero, JavaScript sigue las reglas IEEE 754:
 
 ```js
 console.log(5 / 0);
@@ -57,18 +83,16 @@ console.log(Math.round(2.5));
 console.log(Math.trunc(-2.7));
 ```
 
-La salida es `Infinity`, `-Infinity`, `NaN`, `NaN`, `3`, `3` y `-2`. Si un resultado se va a mostrar a un usuario, compruébelo antes con `Number.isFinite()`.
+Salida: `Infinity`, `-Infinity`, `NaN`, `NaN`, `3`, `3` y `-2`. Cuando divida por una entrada del usuario, valide contra `0` antes o compruebe el resultado con `Number.isFinite()`.
 
-### Menos unario y más unario
+El menos unario (`-x`) cambia el signo. El más unario (`+x`) convierte su operando a número (`+"5"` evalúa a `5`). Ambos tienen mayor precedencia que los operadores aritméticos binarios.
 
-El menos unario cambia el signo: `-x`. El más unario convierte su operando en número: `+"5"` es `5`. Ambos tienen mayor prioridad que los operadores binarios.
+## Incremento y decremento prefijo frente a postfijo
 
-### Incremento y decremento
+`++` suma `1` a una variable numérica y `--` resta `1`. Ambas formas mutan la variable, pero devuelven valores distintos dentro de una expresión más grande:
 
-El operador `++` suma uno a una variable, y `--` resta uno. Cada uno tiene dos formas.
-
-- **Postfija** (`x++`): la expresión devuelve el valor **anterior**, y después cambia la variable.
-- **Prefija** (`++x`): primero cambia la variable, y la expresión devuelve el valor **nuevo**.
+- **Postfijo (`x++` / `x--`):** evalúa al valor **anterior** y después actualiza la variable.
+- **Prefijo (`++x` / `--x`):** actualiza primero la variable y después evalúa al valor **nuevo**.
 
 ```js
 let a = 5;
@@ -79,26 +103,30 @@ const d = ++c;
 console.log(c, d);
 ```
 
-La salida es `6 5` y `6 6`. Después de cualquiera de las dos formas, la variable en sí contiene el valor nuevo. La diferencia solo importa si usa el valor de la expresión. Una línea que dice solo `visits++;` se comporta igual que `++visits;`. Como la diferencia es fácil de leer mal, muchos equipos usan los operadores solo como sentencias separadas.
+Salida: `6 5` y `6 6`. Usados como sentencia independiente (`visits++;` o `++visits;`), ambos producen el mismo efecto. Para facilitar la revisión de código, evite incrustar `++` o `--` dentro de expresiones complejas o llamadas a `console.log()`.
 
-### Operadores de asignación
+## Operadores de asignación y asignación compuesta
 
-La asignación básica `=` guarda el valor de la derecha en la variable de la izquierda. También devuelve el valor asignado, y agrupa de derecha a izquierda, así que `a = b = 3` asigna ambas. Los operadores de **asignación compuesta** combinan una operación con una asignación.
+La asignación simple (`=`) guarda el valor derecho en la variable izquierda y evalúa al valor asignado. Es asociativa por la derecha (`a = b = 3` asigna `3` a ambas). Los **operadores de asignación compuesta** combinan una operación aritmética con la reasignación:
 
-|| Operador | Equivale a | Ejemplo (inicio `x = 10`) | Nuevo `x` |
-||---|---|---|---|
-|| `+=` | `x = x + 5` | `x += 5` | `15` |
-|| `-=` | `x = x-5` | `x -= 5` | `5` |
-|| `*=` | `x = x * 5` | `x *= 5` | `50` |
-|| `/=` | `x = x / 5` | `x /= 5` | `2` |
-|| `%=` | `x = x % 3` | `x %= 3` | `1` |
-|| `**=` | `x = x ** 2` | `x **= 2` | `100` |
+| Operador | Equivalente | Ejemplo (inicio `x = 10`) | `x` resultante |
+|---|---|---|---|
+| `+=` | `x = x + 5` | `x += 5` | `15` |
+| `-=` | `x = x-5` | `x -= 5` | `5` |
+| `*=` | `x = x * 5` | `x *= 5` | `50` |
+| `/=` | `x = x / 5` | `x /= 5` | `2` |
+| `%=` | `x = x % 3` | `x %= 3` | `1` |
+| `**=` | `x = x ** 2` | `x **= 2` | `100` |
 
-El operador `+=` también une cadenas: `message += " more"` añade texto al final. No se puede usar una asignación compuesta sobre un `const`, porque asigna un valor.
+`+=` también concatena cadenas (`label += " EUR"`). Ningún operador de asignación compuesta puede aplicarse a una variable `const`, porque intenta reasignar y lanza un `TypeError`.
 
-## Cómo funciona en la práctica
+:::predict Prediga la salida: `let n = 4; console.log(n++ + ++n, n);`
+Imprime `10 6`. `n++` evalúa a `4` e incrementa `n` a `5`. Luego `++n` incrementa `n` a `6` y evalúa a `6`. Sumar `4 + 6` da `10` y `n` termina valiendo `6`.
+:::
 
-Tomas escribe la calculadora. Los precios se guardan en céntimos enteros para que no aparezcan errores decimales, y los porcentajes se aplican con aritmética entera.
+## Recorrido práctico: construir la calculadora para dividir cuentas
+
+Tomas guarda los precios en céntimos enteros para evitar errores decimales IEEE 754:
 
 ```js
 const subtotalCents = 4500;
@@ -111,13 +139,13 @@ const friends = 4;
 const shareCents = Math.ceil(totalCents / friends);
 console.log(shareCents);
 
-const leftoverCents = shareCents * friends-totalCents;
+const leftoverCents = shareCents * friends - totalCents;
 console.log(leftoverCents);
 ```
 
-La salida es `4725`, `1182` y `3`. La tarifa de servicio del 5 por ciento añade 225 céntimos. El total se divide entre cuatro y se redondea hacia arriba, así que cada amigo paga 1182 céntimos, y el grupo paga tres céntimos de más, que el código muestra como `leftoverCents`. La multiplicación y la división en `subtotalCents * feePercent / 100` se ejecutan de izquierda a derecha y antes del `+=`.
+Salida: `4725`, `1182` y `3`. Multiplicación y división se evalúan de izquierda a derecha antes de asignar con `+=`. Redondear cada parte hacia arriba garantiza cubrir la cuenta y reporta los `3` céntimos sobrantes en `leftoverCents`.
 
-Después añade la lógica de asientos y el contador de visitas.
+Después implementa la comprobación de paridad de asientos y el contador de visitas:
 
 ```js
 const seats = 7;
@@ -134,9 +162,9 @@ label += seats;
 console.log(label);
 ```
 
-La salida es `odd`, `12` y `Seats: 7`. La prueba con `%` muestra que siete es impar, el contador llega a 12, y `+=` con una cadena une el número como texto.
+Salida: `odd`, `12` y `Seats: 7`.
 
-Su primer error era esta línea, que ahora entiende.
+Finalmente reproduce y corrige el fallo postfijo de la incidencia:
 
 ```js
 let friendsComing = 3;
@@ -144,30 +172,51 @@ console.log("Coming: " + friendsComing++);
 console.log("Now: " + friendsComing);
 ```
 
-La salida es `Coming: 3` y `Now: 4`. La forma postfija devolvió el valor anterior dentro del texto. Cambia el código para que el contador aumente en su propia línea, y el mensaje use el valor final. La calculadora se entrega con una prueba que cubre la división entre cero, porque un tamaño de grupo igual a cero produciría `Infinity` en la página.
+Salida: `Coming: 3` y luego `Now: 4`. Mover `friendsComing++;` a su propia línea antes del registro garantiza que el conteo mostrado refleje la lista actualizada.
 
-## Errores comunes
+### Revisión de código: proteger casos numéricos límite
 
-- **Esperar división entera.** `7 / 2` es `3.5`. Use `Math.floor()` o `Math.trunc()` cuando necesite un número entero.
-- **Leer `%` como porcentaje.** Es el resto. Un porcentaje es `value * percent / 100`.
-- **Usar `x++` dentro de una expresión más grande sin pensarlo.** Devuelve el valor anterior. Use `++x` o una línea separada.
-- **Olvidar que dividir entre cero no falla.** El resultado es `Infinity` o `NaN`, y puede llegar a la página.
-- **Usar `+=` sobre una cadena cuando quería un número.** El código del estilo `"5" += 1` produce texto. Convierta primero.
-- **Suponer que `-7 % 3` es positivo.** El signo sigue al operando izquierdo.
+En revisiones de calculadoras, Tomas vigila dos detalles adicionales. Primero, `Math.trunc(-2.7)` devuelve `-2`, mientras que `Math.floor(-2.7)` devuelve `-3`; elegir la función incorrecta altera totales en devoluciones o créditos. Segundo, comprobar `if (friends <= 0)` antes de dividir impide que `Infinity` o `NaN` lleguen a correos o bases de datos.
 
-## Enfoque del examen
+También compruebe el tipo inicial del acumulador: iniciar `let total = "";` en lugar de `let total = 0;` convierte cada `+=` posterior en concatenación de cadenas, transformando `10` más `5` en `"105"` sin lanzar error.
 
-- Calcule resultados de expresiones aritméticas, incluidos `%`, `**` y la división entre cero.
-- Distinga la forma prefija de la postfija y prediga tanto la variable como el valor de la expresión.
-- Desarrolle asignaciones compuestas como `+=` y `*=`.
-- Conozca los resultados `Infinity`, `-Infinity` y `NaN`.
-- Use `%` para comprobar si un número es par o impar.
 
-## Resumen
+### Revisión de incidencia: hacer auditable el reparto antes de enviarlo
 
-- Los operadores aritméticos son `+`, `-`, `*`, `/`, `%` y `**`. La división da decimales, y `%` da un resto.
-- Dividir entre cero da `Infinity`, y `0 / 0` da `NaN`.
-- `x++` devuelve el valor anterior, `++x` devuelve el nuevo, y ambos cambian la variable.
-- Las asignaciones compuestas como `+=` combinan una operación y una asignación.
-- `**` agrupa de derecha a izquierda, y `+=` también une cadenas.
-- Redondee con `Math.floor`, `Math.ceil`, `Math.round` o `Math.trunc` para obtener números enteros.
+El ticket de soporte indica que el total es correcto, pero el importe por persona queda un céntimo por encima y la página a veces muestra `Infinity`. Siga el cálculo con valores intermedios con nombre en vez de comprimirlo en una sola expresión. Primero determine qué promete el producto: en este caso, cada persona paga una cantidad entera de céntimos y el sobrante se informa, no se descarta en silencio. Después, rechace tamaños de grupo no válidos antes de dividir.
+
+```js
+function splitBill(subtotalCents, feePercent, friends) {
+  if (!Number.isInteger(friends) || friends <= 0) return null;
+  const feeCents = Math.round(subtotalCents * feePercent / 100);
+  const totalCents = subtotalCents + feeCents;
+  const shareCents = Math.ceil(totalCents / friends);
+  return { totalCents, shareCents, extraCents: shareCents * friends - totalCents };
+}
+console.log(splitBill(4500, 5, 4));
+console.log(splitBill(4500, 5, 0));
+```
+
+La primera llamada acepta el caso del ticket y produce `{ totalCents: 4725, shareCents: 1182, extraCents: 3 }`; la segunda rechaza un reparto entre cero personas con `null`, antes de que la división produzca `Infinity`. El redondeo explícito de la tarifa es una decisión del negocio porque un porcentaje puede dar fracciones de céntimo. `Math.round`, `Math.floor`, `Math.ceil` y `Math.trunc` difieren con valores negativos, por lo que el proceso de reembolso necesita una regla y pruebas propias.
+
+Al revisar asignaciones compuestas, compruebe el tipo inicial y el punto de modificación. `totalCents += feeCents` se entiende bien si ambos operandos son números y la variable debe cambiar. `const totalCents = ...` es más seguro si el total no debe cambiar después. No esconda un cambio de estado en un mensaje como `"Coming: " + friendsComing++`; la expresión muestra el contador anterior. En una corrección clara, incremente en una línea y registre el estado nuevo después. Por último, pruebe casos aceptados, como cuatro personas, y casos rechazados, como cero, un número negativo y un número fraccionario. Así se detecta el error de límite que una prueba normal no encuentra.
+
+:::warning Errores con operadores aritméticos
+- **Suponer que `7 / 2` devuelve `3`.** En JavaScript la división siempre produce decimales (`3.5`). Use `Math.floor()` o `Math.trunc()` para enteros.
+- **Confundir `%` con porcentaje.** `%` calcula el resto, no el porcentaje. Use `value * percent / 100`.
+- **Esperar que dividir entre cero lance error.** Produce `Infinity`, `-Infinity` o `NaN`. Valide los divisores.
+- **Mezclar `x++` dentro de registros o expresiones.** La forma postfija devuelve el valor anterior antes de incrementar.
+- **Olvidar que `**` asocia por la derecha.** `2 ** 3 ** 2` equivale a `512`, no `64`.
+:::
+
+:::exam-lens Qué evalúa JSE-3.1 (aritmética y asignación)
+Espere preguntas de evaluación sobre el signo del resto (`-7 % 3`), exponenciación asociativa por la derecha (`**`), valores devueltos por `++`/`--` prefijo y postfijo, expansión de asignaciones compuestas (`+=`, `%=`, `**=`) y resultados IEEE 754 de división entre cero (`Infinity`, `-Infinity`, `NaN`).
+:::
+
+## Repaso rápido
+
+- Los operadores aritméticos principales son `+`, `-`, `*`, `/`, `%` y `**`.
+- Dividir entre cero devuelve `Infinity` o `-Infinity`; `0 / 0` devuelve `NaN`.
+- `x++` devuelve el valor anterior y actualiza `x`; `++x` actualiza primero y devuelve el valor nuevo.
+- `%` conserva el signo del operando izquierdo; `**` se agrupa de derecha a izquierda.
+- Las asignaciones compuestas (`+=`, `-=`, `*=`, `/=`, `%=`, `**=`) no pueden modificar enlaces `const`.

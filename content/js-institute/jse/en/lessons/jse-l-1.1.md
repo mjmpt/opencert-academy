@@ -26,67 +26,113 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Bug Ticket: Duplicate Email Validation Across Browser and Server
+Priya is a junior developer on a small team that runs an online booking site. Her first ticket reads: "The sign-up form accepts an email without an @ sign. Fix it." She opens the repository and finds two places that check the email. One is a script that runs in the visitor's browser. The other is a Node.js file on the company server. Her lead says both checks must stay. Priya asks the obvious question: "Why do we validate the same input twice, and why does the same language run in both places?"
+:::
 
-Priya is a junior developer on a small team that runs an online booking site. Her first ticket reads: "The sign-up form accepts an email without an @ sign. Fix it." She opens the project and finds two places that check the email. One is a script that runs in the visitor's browser. The other is a Node.js file on the company server. Her lead says both must stay. Priya asks the obvious question: "Why do we check the same thing twice, and why is it the same language in both places?"
+## Interpreted versus compiled execution
 
-To answer, she needs two ideas that the exam also expects. First, how JavaScript code actually gets executed: is it interpreted, compiled, or both? Second, where JavaScript can run: on the client side (the browser) and on the server side (Node.js). This lesson gives both ideas, with small examples you can run in a console.
+A computer processor does not understand JavaScript, C++, or Python. It executes machine code. Some program has to translate source text into instructions the processor can run. There are two classic models for that translation.
 
-## What you need to know
+- **Ahead-of-time (AOT) compilation.** A program called a **compiler** reads all of your source code first and produces a separate executable file of machine code. You run that binary later. Languages such as C++, Rust, and Go follow this model. If the compiler finds a grammar or type mistake, the build fails before the program can start at all.
+- **Interpretation.** A program called an **interpreter** reads your source code and carries it out from top to bottom without asking you to generate a separate output file first. MDN describes interpreted languages as ones where code executes top to bottom and results appear immediately.
 
-### Compiled and interpreted code
+MDN calls JavaScript a lightweight interpreted language. That is the core answer the exam expects when it asks whether JavaScript is interpreted or compiled. You hand source text to a JavaScript engine, and it runs that text directly. You do not invoke a separate compiler step just to run a small script.
 
-A computer processor does not understand JavaScript, C++ or Python. It understands machine code. Something has to translate the code you write into instructions the processor can run. There are two classic ways to do that.
+### Just-in-time compilation inside modern engines
 
-- **Compilation.** A program called a **compiler** reads all of your source code first and produces a separate file of machine code. You run that file later. Languages such as C++, Rust and Go work this way. If the compiler finds a mistake, you get an error before the program starts at all.
-- **Interpretation.** A program called an **interpreter** reads your source code and carries it out while it reads, from top to bottom. You do not get a separate output file. The MDN learning pages describe interpreted languages as ones where the code runs from top to bottom and the result is returned immediately.
+Modern JavaScript engines do more than read text line by line. MDN notes that most modern interpreters use **just-in-time (JIT) compiling** to improve performance. While the script runs, the engine compiles hot code paths into a faster binary form behind the scenes. The MDN glossary contrasts two styles of compilation: **ahead-of-time (AOT)**, where all translation finishes before execution starts, and **just-in-time (JIT)**, where translation happens during the run.
 
-MDN calls JavaScript a lightweight interpreted language. That is the answer the exam expects when it asks "is JavaScript interpreted or compiled?". In plain terms: you hand the source text to a JavaScript engine, and it runs it. You do not run a separate build step before you can try a small script.
+The practical summary is straightforward. JavaScript is categorized as an interpreted language, and its engines are free to compile parts of it internally for speed. As a developer, you still ship source text and never run a manual compiler step yourself.
 
-### Modern engines also compile
+```oca-walkthrough
+{
+  "id": "jse-l-1-1-engine-flow",
+  "mode": "flow",
+  "platform": "ECMAScript Engine Pipeline",
+  "title": "From JavaScript source text to runtime execution",
+  "caption": "How a JavaScript engine parses source code, catches syntax errors early, and uses JIT compilation behind the scenes.",
+  "trademark": "Illustrative execution diagram. JavaScript is a registered trademark of Oracle Corporation. ECMAScript is a standard of Ecma International. Node.js is a trademark of the OpenJS Foundation.",
+  "nodes": [
+    { "id": "src", "role": "Input", "label": "Source (.js)" },
+    { "id": "parse", "role": "Stage 1", "label": "Parser & Syntax Check" },
+    { "id": "jit", "role": "Stage 2", "label": "Interpreter & JIT" },
+    { "id": "host", "role": "Host API", "label": "Browser DOM / Node.js" }
+  ],
+  "edges": [
+    { "from": "src", "to": "parse", "label": "read source" },
+    { "from": "parse", "to": "jit", "label": "AST / bytecode" },
+    { "from": "jit", "to": "host", "label": "host calls" }
+  ],
+  "steps": [
+    {
+      "label": "1. Parse source before line 1 executes",
+      "note": "The engine scans and parses the entire script first. A missing parenthesis or bracket triggers a SyntaxError here, so zero lines run.",
+      "activeNodes": ["src", "parse"],
+      "activeEdge": "src->parse",
+      "states": { "parse": "SyntaxError check" },
+      "badge": "No output if parsing fails"
+    },
+    {
+      "label": "2. Interpret and JIT-compile hot paths",
+      "note": "Statements execute top to bottom. Modern engines compile frequently executed functions just in time to native machine code for speed.",
+      "activeNodes": ["parse", "jit"],
+      "activeEdge": "parse->jit",
+      "states": { "jit": "JIT active" },
+      "badge": "No manual compile command needed"
+    },
+    {
+      "label": "3. Call host environment APIs",
+      "note": "Core language rules stay identical everywhere. Browser engines provide document and window, while Node.js provides process and file APIs.",
+      "activeNodes": ["jit", "host"],
+      "activeEdge": "jit->host",
+      "states": { "host": "environment call" },
+      "badge": "Runtime errors stop only the failing line"
+    }
+  ]
+}
+```
 
-There is a detail that separates a beginner from a careful learner. MDN notes that most modern JavaScript interpreters use a technique called **just-in-time (JIT) compiling** to improve performance. The source code is compiled into a faster binary form while the script is running, so it can run as quickly as possible. The MDN glossary describes the two common styles of compilation: **ahead-of-time (AOT)**, where all translation happens before the program runs, and **just-in-time (JIT)**, where translation happens during the run.
+### When syntax errors and runtime errors appear
 
-So the honest summary is this. JavaScript is described as an interpreted language. Its engines are free to compile parts of it behind the scenes. As a programmer you never invoke the compiler yourself. For the exam, remember three facts: JavaScript source is not compiled by you before running, code is executed top to bottom by an engine, and JIT compilation is an engine optimisation, not a step in your workflow.
+Because the engine parses the script when it loads it, mistakes surface at two distinct moments.
 
-### What this means for errors
+- A **syntax error** (for example a missing closing parenthesis) is detected while the engine parses the file. Execution never begins, and nothing in the file runs.
+- A **runtime error** (for example calling a function that does not exist) is detected only when execution reaches that exact line. Every earlier line has already executed, and its side effects remain.
 
-Because the engine reads your script when it loads it, mistakes show up in two different moments.
+This explains why a script can log two messages and then crash on line three. It also explains why untested branches hide bugs: a typo inside an `if` branch that never executes stays invisible until the day that condition becomes true in production.
 
-- A **syntax error** (for example a missing closing bracket) is found when the engine parses the file. The script does not start. Nothing in the file runs.
-- A **runtime error** (for example calling a function that does not exist) is found only when execution reaches that line. Lines before it have already run, and their effects remain.
+:::predict Predict before running: if line 1 prints `step 1` and line 4 has an unclosed parenthesis, what appears in the console?
+Nothing appears. A missing parenthesis is a `SyntaxError` caught during parsing, before the engine executes line 1.
+:::
 
-This is why a script can print three lines and then stop with an error on the fourth. It is also why testing every branch of your code matters: a typo inside an `if` branch that never runs will stay hidden until the day it does.
+## ECMAScript standards and JavaScript engines
 
-### ECMAScript and engines
+JavaScript is specified by a standard called **ECMAScript**, published as ECMA-262. The standard defines the core language: variables, operators, data types, control flow, functions, and error handling. Browsers and server runtimes implement that standard inside a piece of software called an **engine**. SpiderMonkey (Firefox) and V8 (Chrome) are two major engines, and Node.js embeds V8. Because engines follow the same specification, a `for` loop or arrow function produces the same result in every compliant runtime.
 
-JavaScript is defined by a standard called **ECMAScript**, documented in the ECMA-262 specification. The standard describes the language itself: variables, operators, functions, loops and so on. Browsers and other programs implement it in a piece of software called an **engine**. SpiderMonkey (Firefox) and V8 (Chrome) are two well-known engines, and Node.js uses V8. Because the language is standardised, the same `for` loop or arrow function behaves the same way in every compliant engine.
+The ECMAScript specification does not define the Document Object Model (DOM). The DOM, the tree of page elements that scripts inspect and update, belongs to the browser host environment. That separation is why the same language can run in completely different environments without changing its grammar.
 
-The ECMAScript specification does not describe the Document Object Model (DOM). The DOM, the tree of page elements that a script can read and change, belongs to the browser. That distinction is the key to the next section.
+## Client-side versus server-side JavaScript
 
-### Client side and server side
+**Client-side JavaScript** executes inside the visitor's browser. It responds to clicks, validates form inputs before submission, modifies page elements, and interacts with the DOM through globals such as `document` and `window`. The browser downloads the source code with the page and executes it on the visitor's own device.
 
-**Client-side JavaScript** runs inside the visitor's browser. It reacts to clicks, checks form fields before they are sent, changes what the page shows, and talks to the DOM through objects such as `document` and `window`. The code is downloaded with the page and runs on the visitor's own device.
-
-**Server-side JavaScript** runs on a server, outside any browser. The popular environment for this is **Node.js**. Node.js code can read files, listen for network requests and talk to databases. MDN notes that JavaScript on the server can respond to custom requests sent by code running in the browser. There is no page on the server, so there is no `document` there.
+**Server-side JavaScript** executes on a server outside any browser. The most common runtime is **Node.js**. Server-side code reads files, listens for HTTP requests, and queries databases. MDN notes that JavaScript on the server can respond to custom requests sent by browser code. Because there is no HTML page on the server, there is no `document` or `window` object.
 
 | Question | Client side (browser) | Server side (Node.js) |
 |---|---|---|
-| Who runs the code? | The visitor's browser | A server owned by the team |
-| Typical job | React to clicks, check a form, update the page | Read data, answer requests, store orders |
+| Who executes the code? | The visitor's browser | A server controlled by the team |
+| Typical responsibilities | React to clicks, validate forms, update DOM | Read files, answer HTTP requests, persist data |
 | DOM available? | Yes: `document`, `window` | No |
-| Can the visitor change the code? | Yes, they can open developer tools | No, the code stays on the server |
-| Can it be trusted for security checks? | No | Yes |
+| Can the visitor alter the code? | Yes, via developer tools | No, source stays on the server |
+| Safe as the sole security gate? | No | Yes |
 
-The same language is used in both places, and the language rules (variables, loops, functions) are identical. What differs is the set of objects the environment provides.
+### Why Priya's team validates in both places
 
-### Why Priya's team checks twice
+The browser check gives the visitor immediate feedback: a red error message appears as soon as the `@` sign is missing, with no network round-trip. The server check is the authoritative gate, because anyone can disable browser scripts, edit client code in developer tools, or send an HTTP request directly. The client check is for user experience, and the server check is for data integrity and security.
 
-The browser check gives the visitor instant feedback: a red message appears as soon as the @ sign is missing, and no network trip is needed. The server check is the real gate, because anyone can switch off or edit browser code and send a request directly. The browser check is a convenience, and the server check is the rule. This split between a fast, friendly client and a strict server is the daily reason developers care about the difference.
+## Testing environment differences and execution order
 
-## How it works in practice
-
-Priya wants to prove to herself which environment she is in. She writes a tiny script that asks whether the browser's `document` object exists, and runs it in two places.
+Priya verifies which host environment is running by checking whether `document` and `process` exist.
 
 ```js
 // check-env.js
@@ -94,17 +140,16 @@ console.log(typeof document);
 console.log(typeof process);
 ```
 
-Run this file with Node.js on the server:
+Running this file with Node.js prints:
 
 ```text
-$ node check-env.js
 undefined
 object
 ```
 
-Now paste the same two lines into the console of a browser page. The console prints `object` for `document` and, in a normal browser, `undefined` for `process`. The language did not change. Only the environment changed. The operator `typeof` returns a string that names the type of its operand, and it returns `"undefined"` for a name that does not exist at all, without raising an error.
+In a normal browser console, the same two lines print `object` for `document` and `undefined` for `process`. The language did not change; only the host environment changed. The `typeof` operator safely returns `"undefined"` for an undeclared global name without throwing a `ReferenceError`.
 
-Next she looks at the order in which an engine runs a file, to see interpretation top to bottom.
+Next, Priya traces top-to-bottom execution with a runtime failure:
 
 ```js
 console.log("step 1");
@@ -113,40 +158,25 @@ console.log(missingFunction());
 console.log("step 4");
 ```
 
-The engine runs the first two lines and prints them. At line three, `missingFunction` is not defined, so a `ReferenceError` is raised and the script stops. Line four never runs. The output is:
+The engine runs lines 1 and 2, prints `step 1` and `step 2`, and stops at line 3 with `ReferenceError: missingFunction is not defined`. Line 4 never runs. Compare that with a missing parenthesis on line 4, which stops the entire file during parsing before `step 1` ever prints.
 
-```text
-step 1
-step 2
-ReferenceError: missingFunction is not defined
-```
+Priya documents the `typeof document !== "undefined"` guard for shared helper scripts that need to detect their environment. She then updates both validation checks: the browser form shows instant feedback when `@` is missing, and the Node.js handler rejects any request missing `@`. Her lead approves the fix.
 
-Compare this with a missing closing parenthesis on line four. A syntax error is found while the file is parsed, so not even `step 1` is printed. Priya writes both cases in her notes. She adds a third note for her lead: the `typeof document` guard can be used in code that must work in both places, for example a small helper that logs a message in Node.js and shows an alert in a browser.
+:::warning Common misconceptions during code reviews
+- **Claiming JavaScript requires a manual compile step.** Engines may use JIT compilation internally, but developers pass source text directly to the runtime.
+- **Relying on client-side validation for security.** Visitors control the browser and can bypass client scripts. Always enforce rules on the server.
+- **Using `document` or `window` inside Node.js.** Those objects belong to browsers. Accessing them directly in Node.js throws a `ReferenceError`.
+- **Confusing Java with JavaScript.** They are distinct languages with different ecosystems and design goals.
+:::
 
-Finally, she fixes the ticket. In the browser script she checks that the email contains `@` and shows a message if it does not. In the Node.js file she repeats the check and rejects the request. Her lead approves because the visitor gets fast feedback and the server stays in charge.
+:::exam-lens What JSE-1.1 tests
+Expect questions asking whether JavaScript is interpreted or compiled (interpreted language whose modern engines also use JIT compilation), when syntax errors appear compared to runtime errors, what ECMAScript standardizes versus what the browser DOM provides, and how client-side execution differs from server-side Node.js execution.
+:::
 
-## Common pitfalls
+## Quick recap
 
-- **Saying "JavaScript is compiled by me".** There is no compile step that you run before a script. Engines may use JIT compilation internally, but you hand over source text.
-- **Believing a browser check is enough.** Visitors can edit or disable client-side code. Any rule that protects data must also run on the server.
-- **Using `document` or `window` in Node.js.** They do not exist there. Using them raises a `ReferenceError`. Guard with `typeof document !== "undefined"` when code must run in both places.
-- **Mixing up Java and JavaScript.** They are different languages with different uses. The similar name is a historical accident.
-- **Thinking the standard and the engine are the same thing.** ECMAScript is the written standard. V8 and SpiderMonkey are engines that implement it.
-- **Expecting a runtime error to stop the file before it starts.** Only syntax errors do that. Runtime errors stop the script at the failing line, after earlier lines have already run.
-
-## Exam focus
-
-- Be able to say that JavaScript is an interpreted language, and that modern engines use just-in-time compiling to speed it up.
-- Tell compiled and interpreted execution apart: when translation happens and when errors appear.
-- Name client-side and server-side contexts and give one task for each, plus the main environment for server-side code, Node.js.
-- Know that `document` and `window` belong to the browser, not to the language standard.
-- Recognise ECMAScript as the standard that engines implement.
-
-## Summary
-
-- JavaScript is described as an interpreted language: an engine runs the source from top to bottom.
-- Modern engines use just-in-time compilation behind the scenes. You do not run a compile step yourself.
-- A syntax error stops a script before it starts. A runtime error stops it at the failing line.
-- ECMAScript is the standard (ECMA-262). Engines such as V8 and SpiderMonkey implement it.
-- Client-side JavaScript runs in the browser and works with the DOM. Server-side JavaScript runs in Node.js and has no DOM.
-- Client-side checks give feedback. Server-side checks enforce rules.
+- JavaScript is an interpreted language executed top to bottom by an engine. Modern engines also apply just-in-time (JIT) compilation behind the scenes.
+- Ahead-of-time (AOT) compilation translates an entire program into a separate binary before execution; JavaScript does not require you to do that step manually.
+- A syntax error aborts parsing before line 1 executes. A runtime error stops execution only when that line runs.
+- ECMAScript (ECMA-262) defines the core language standard; engines such as V8 and SpiderMonkey implement it.
+- Browser JavaScript accesses the DOM (`document`, `window`). Node.js runs server-side JavaScript without a DOM.

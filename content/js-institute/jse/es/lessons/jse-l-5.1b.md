@@ -1,16 +1,40 @@
 ---
 id: jse-l-5.1b
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.1]
 lang: es
 title: "Ámbito en las funciones, parámetros por defecto y parámetros rest"
 summary: "Cómo funcionan el ámbito local y global dentro de las funciones, cómo las funciones anidadas leen variables externas, cómo un closure conserva su variable, y cómo los parámetros por defecto y rest hacen flexibles las firmas."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
+    title: "Functions (MDN)"
+    checked: 2026-12-06
+    expect: ["scope", "return"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters
+    title: "Default parameters (MDN)"
+    checked: 2026-12-06
+    expect: ["default"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters
+    title: "Rest parameters (MDN)"
+    checked: 2026-12-06
+    expect: ["rest"]
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Scope
+    title: "Scope (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["scope"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Revisión de código: `discount` global compartido y lista de parámetros rígida
 Una revisión de código del módulo de reservas encuentra tres problemas. Una variable `discount` se declara al principio del archivo y la cambian dos funciones distintas, así que nadie sabe su valor en un momento dado. Un auxiliar que suma precios toma exactamente tres parámetros, así que una reserva con cuatro artículos se calcula mal. Un contador de números de entrada debe recordar su último valor entre llamadas sin ser global. Estos problemas tratan sobre el ámbito y sobre la forma de las listas de parámetros, y Tomás necesita las herramientas para corregirlos: variables locales, parámetros rest y closures.
+:::
 
-## Lo que necesita saber
+## Ámbito de función, closures, parámetros por defecto y rest
 
 ### Variables locales y globales en las funciones
 
@@ -132,15 +156,60 @@ console.log(label("seat", "A", 12));
 
 La salida es `0`, `3`, `10` y `seat:A/12`. Esto resuelve la reserva de cuatro artículos, ya que la función acepta cualquier número de precios. En sentido contrario, la sintaxis **spread** `...list` en una llamada expande un array en argumentos separados: `Math.max(...[4, 9, 2])` es `9`.
 
-|| Característica | Sintaxis | Propósito |
-||---|---|---|
-|| Variable local | `const x` dentro de la función | Privada para una sola llamada |
-|| Parámetro por defecto | `function f(a, b = 1)` | Rellenar un argumento que falta o es `undefined` |
-|| Parámetro rest | `function f(...args)` | Recoger cualquier número de argumentos en un array |
-|| Spread en una llamada | `f(...list)` | Pasar los elementos de un array como argumentos separados |
-|| Closure | Función interna devuelta | Mantener estado privado entre llamadas |
+| Característica | Sintaxis | Propósito |
+|---|---|---|
+| Variable local | `const x` dentro de la función | Privada para una sola llamada |
+| Parámetro por defecto | `function f(a, b = 1)` | Rellenar un argumento que falta o es `undefined` |
+| Parámetro rest | `function f(...args)` | Recoger cualquier número de argumentos en un array |
+| Spread en una llamada | `f(...list)` | Pasar los elementos de un array como argumentos separados |
+| Closure | Función interna devuelta | Mantener estado privado entre llamadas |
 
-## Cómo funciona en la práctica
+:::predict Prediga la salida: `function addFee(price, fee = 10) { return price + fee; } console.log(addFee(100, undefined), addFee(100, null));`
+Imprime `110 100`. Los parámetros por defecto se activan solo cuando falta el argumento o vale `undefined`. Pasar `null` omite el valor por defecto y convierte `null` a `0` en `100 + null`.
+:::
+
+## Laboratorio de código: refactorizar a parámetros por defecto y rest
+
+Actualice el código para que use un parámetro rest (`...prices`) en lugar de tres parámetros fijos y añada un parámetro por defecto `discount = 0` en `applyDiscount(price, discount = 0)` sin leer ninguna variable global.
+
+```oca-lab
+{
+  "id": "jse-l-5-1b-rest-default",
+  "type": "code",
+  "lang": "javascript",
+  "file": "pricing-helpers.js",
+  "title": "Usar parámetros rest y parámetros por defecto puros",
+  "prompt": "Actualice sumPrices para aceptar (...prices) y actualice applyDiscount para aceptar (price, discount = 0) sin depender de globalDiscount.",
+  "trademark": "Validador de patrones JavaScript en el navegador. JavaScript es una marca registrada de Oracle Corporation. OpenCert Academy no está afiliada a Oracle.",
+  "starter": "let globalDiscount = 10;\nfunction applyDiscount(price) {\n  return price - price * globalDiscount / 100;\n}\nfunction sumPrices(a, b, c) {\n  return a + b + c;\n}",
+  "hint": "Use function applyDiscount(price, discount = 0) y function sumPrices(...prices) { return prices.reduce((s, p) => s + p, 0); }.",
+  "diagnostics": [
+    { "match": "globalDiscount", "why": "Elimine las referencias a globalDiscount para que applyDiscount dependa solo de sus parámetros." }
+  ],
+  "tests": [
+    {
+      "name": "Añadir parámetro por defecto discount = 0",
+      "mustMatch": "function\\s+applyDiscount\\s*\\(\\s*price\\s*,\\s*discount\\s*=\\s*0\\s*\\)",
+      "okMsg": "applyDiscount es ahora pura y usa 0 como descuento por defecto.",
+      "failMsg": "Escriba function applyDiscount(price, discount = 0)."
+    },
+    {
+      "name": "Usar parámetro rest ...prices",
+      "mustMatch": "function\\s+sumPrices\\s*\\(\\s*\\.\\.\\.prices\\s*\\)",
+      "okMsg": "sumPrices ahora acepta cualquier cantidad de precios.",
+      "failMsg": "Escriba function sumPrices(...prices)."
+    },
+    {
+      "name": "Eliminar dependencia de globalDiscount",
+      "mustNotMatch": "globalDiscount",
+      "okMsg": "Ya no queda estado global oculto.",
+      "failMsg": "Elimine globalDiscount por completo."
+    }
+  ]
+}
+```
+
+## Recorrido práctico: reemplazar globales, parámetros fijos y estado compartido
 
 Tomás corrige los tres hallazgos de la revisión. Primero elimina el `discount` compartido y lo pasa como parámetro, con un valor por defecto.
 
@@ -171,24 +240,24 @@ La salida es `60`, `100` y `25`. El auxiliar funciona con un carrito de cualquie
 
 Por último, los números de entrada con un closure, como se mostró en la sección anterior. Pone el contador en un pequeño módulo, de modo que la única forma de obtener un número es llamar a `next()`. La comprobación final es una prueba con dos contadores, para demostrar que no interfieren entre sí. La revisión se cierra, y el equipo acuerda una regla para las funciones: sin variables compartidas ocultas, y cada variable declarada en el ámbito más pequeño que la necesite.
 
-## Errores comunes
-
+:::warning Errores comunes de ámbito, valores por defecto y rest
 - **Cambiar una variable global dentro de una función.** Hace que el código sea difícil de seguir. Pase valores y devuelva resultados.
 - **Olvidar que los parámetros son locales.** Reasignar un parámetro primitivo no cambia la variable de quien llama.
 - **Asignar a un nombre no declarado.** Crea una global en modo no estricto. Declárelo.
 - **Esperar que `null` active un valor por defecto.** Solo lo hace `undefined`.
 - **Colocar un parámetro rest en cualquier lugar que no sea el último.** Es un error de sintaxis.
 - **Leer una variable interna desde fuera.** Está fuera de su ámbito. Devuélvala o reestructure el código.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Qué evalúa JSE-5.1 (ámbito, valores por defecto, rest y closures)
 - Siga a qué variable se refiere un nombre cuando los nombres locales y globales son iguales.
 - Explique que las funciones internas pueden leer variables externas, pero no al revés.
 - Use parámetros por defecto, y sepa que solo `undefined` los activa.
 - Escriba y llame a una función con un parámetro rest.
 - Reconozca un closure que mantiene un contador privado.
+:::
 
-## Resumen
+## Repaso rápido
 
 - Las variables y parámetros declarados en una función son locales a cada llamada.
 - Una función puede leer variables de sus ámbitos externos, siguiendo la cadena de ámbitos de dentro hacia fuera.

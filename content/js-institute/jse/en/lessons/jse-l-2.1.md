@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let
     title: "let (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["block-scoped", "temporal dead zone"]
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const
     title: "const (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["reassign"]
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types
     title: "Grammar and types (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["hoisting", "undefined"]
 review:
   expert: { by: "", date: "" }
@@ -26,15 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Code Review Ticket: Legacy `var` Declarations Blocking Release
+A teammate leaves a review comment on Tomas's checkout pull request: "Why is `total` declared with `var` and redeclared two lines later? Use `const` for fixed inputs, `let` for values that change, and rename `x1` and `x2` to meaningful identifiers." Tomas has copied `var` from older tutorials and needs a clear mental model of how `let`, `const`, and `var` differ.
+:::
 
-A teammate sends Tomas a code review comment: "Why is `total` declared with `var`? Use `const` here and `let` there, and rename `x1` to something readable." Tomas has used `var` in every tutorial he followed. He now has to learn what the three keywords do, when each one is the right choice, and which naming rules the language enforces. The review is blocking a release, so he wants to get it right.
+## Variables and dynamic typing
 
-## What you need to know
-
-### What a variable is
-
-A **variable** is a named place in memory that holds a value. You give it a name, store a value, and use the name later. The value can be a number, a piece of text, a list and more. JavaScript is **dynamically typed**: the variable itself has no fixed type. The value has one, and the same variable can hold a number now and text later (if it is declared in a way that allows reassignment).
+A **variable** is a named binding that holds a value. JavaScript is **dynamically typed**: variables do not carry a fixed type annotation. Values carry types, so a single variable declared with `let` or `var` can hold a number on one line and a string on the next.
 
 ```js
 let count = 3;
@@ -43,11 +41,15 @@ count = "three";
 console.log(count);
 ```
 
-This prints `3` and then `three`. Changing the type like this is legal, but it is a source of bugs, so keep one kind of value per variable.
+This prints `3` and then `three`. Although JavaScript allows changing a variable's value type at runtime, mixing types in the same variable makes bugs harder to trace. Keep one logical data type per variable whenever possible.
 
-### let: a variable you can change
+## Comparing `let`, `const`, and `var`
 
-`let` declares a re-assignable, block-scoped variable. You can give it a value when you declare it, or later.
+Modern JavaScript provides `const` and `let` (both introduced in ES2015 / ES6), alongside the legacy `var` keyword.
+
+### Reassignable bindings with `let`
+
+`let` declares a **block-scoped** variable that can be reassigned later. If you omit an initializer, JavaScript initializes it to `undefined`. Redeclaring the same name with `let` in the same scope raises a `SyntaxError` before execution begins.
 
 ```js
 let score = 10;
@@ -58,11 +60,11 @@ let pending;
 console.log(pending);
 ```
 
-The first `console.log` prints `15`. A `let` variable declared without a value holds `undefined`, so the second prints `undefined`. You may not declare the same name twice with `let` in the same scope. Doing so is a `SyntaxError` found before the script runs.
+This prints `15` and then `undefined`.
 
-### const: a name that cannot be reassigned
+### Immutable bindings with `const`
 
-`const` declares a **constant**: a name that cannot be assigned again after its first value. A `const` must be given a value in the same statement. Trying to assign a new value later raises a `TypeError`.
+`const` declares a **block-scoped** constant binding that must be initialized when declared and cannot be reassigned afterward. Omitting the initializer (for example `const rate;`) is a `SyntaxError`. Attempting to reassign a `const` at runtime raises a `TypeError`.
 
 ```js
 const TAX_RATE = 0.2;
@@ -74,9 +76,9 @@ try {
 }
 ```
 
-The output is `0.2` and then `TypeError`. A `const` declaration without a value, such as `const a;`, is a `SyntaxError`.
+This prints `0.2` and then `TypeError`.
 
-One important detail: `const` protects the **binding**, not the value inside it. If the constant holds an object or an array, you may still change the contents. You just cannot point the name at a different object.
+A frequent exam trap: `const` locks the **binding**, not the internal contents of an object or array. You can mutate properties or push elements onto a `const` array; you simply cannot reassign the variable name to a different array reference.
 
 ```js
 const cart = ["pen"];
@@ -84,46 +86,37 @@ cart.push("book");
 console.log(cart);
 ```
 
-This prints `[ 'pen', 'book' ]`. The array changed, and the name `cart` still points to the same array.
+Output: `[ 'pen', 'book' ]`. The variable `cart` still points to the same array instance.
 
-### var: the older form
+### Legacy `var` declarations
 
-Before 2015 the only keyword was `var`. It still works, and you will meet it in old code. It differs from `let` and `const` in two ways that matter. It is **function-scoped** instead of block-scoped, and it allows the same name to be declared twice in one scope. The next lesson covers scope in detail. For now, the practical rule is: in new code, use `const` by default, use `let` when the value must change, and avoid `var`.
+Before ES2015, `var` was the only keyword available. Unlike `let` and `const`, `var` is **function-scoped** (ignoring `if` and `for` blocks) and silently allows redeclaring the same name in the same scope. In new code, default to `const`, switch to `let` only when reassignment is required, and avoid `var` unless maintaining legacy code.
 
-| Keyword | Reassign allowed | Redeclare in same scope | Scope | Needs a value at declaration |
+| Keyword | Reassign allowed | Redeclare in same scope | Scope | Initializer required |
 |---|---|---|---|---|
-| `let` | Yes | No | Block | No |
-| `const` | No | No | Block | Yes |
-| `var` | Yes | Yes | Function | No |
+| `let` | Yes | No (`SyntaxError`) | Block | No (defaults to `undefined`) |
+| `const` | No (`TypeError`) | No (`SyntaxError`) | Block | Yes (`SyntaxError`) |
+| `var` | Yes | Yes (silent overwrite) | Function | No (defaults to `undefined`) |
 
-### Naming rules
+:::predict Predict the error type: what happens when you write `const limit;` without assigning a value? What about assigning `limit = 10` after `const limit = 5;`?
+`const limit;` fails at parse time with a `SyntaxError` because a `const` declaration requires an initializer. Reassigning `limit = 10` after `const limit = 5;` fails at runtime with a `TypeError`.
+:::
 
-A name (an **identifier**) must follow these rules.
+## Identifier naming rules and conventions
 
-- It may contain letters, digits, the underscore `_` and the dollar sign `$`.
-- It must not start with a digit. `1stPlace` is a syntax error, `place1` is fine.
-- It is **case sensitive**: `total`, `Total` and `TOTAL` are three different names.
-- It must not be a reserved word such as `let`, `const`, `if`, `for` or `function`.
-- It may not contain spaces or hyphens: `user-name` is read as `user` minus `name`.
+Every variable name (**identifier**) must follow ECMAScript syntax rules:
 
-By convention, names of ordinary variables use **camelCase** (`totalPrice`, `isLoggedIn`). Constants that hold fixed settings are often written in capitals with underscores (`MAX_ITEMS`). Choose names that say what the value means. `x1` tells the next reader nothing, while `ticketCount` does.
+- Allowed characters include letters, digits, underscore (`_`), and dollar sign (`$`).
+- Names cannot start with a digit: `1stPlace` is a `SyntaxError`, while `place1` is valid.
+- Identifiers are **case sensitive**: `total`, `Total`, and `TOTAL` are three distinct bindings.
+- Reserved keywords such as `let`, `const`, `if`, `for`, and `function` cannot be used as variable names.
+- Spaces and hyphens are illegal: JavaScript parses `user-name` as `user` minus `name`.
 
-### Declaring several variables, and assigning later
+By convention, developers write ordinary variables in **camelCase** (`unitPrice`, `ticketCount`, `isLoggedIn`) and fixed configuration constants in **UPPER_SNAKE_CASE** (`MAX_ITEMS`, `DEFAULT_TIMEOUT_MS`). Descriptive names prevent misreading during code reviews.
 
-You can declare several variables in one statement by separating them with commas, but one declaration per line reads better. You can also declare first and assign later.
+## Walkthrough: Refactoring the checkout snippet
 
-```js
-let firstName, lastName;
-firstName = "Ada";
-lastName = "Lovelace";
-console.log(firstName + " " + lastName);
-```
-
-The output is `Ada Lovelace`. Declaring a name creates it. A plain assignment such as `firstName = "Ada"` only works on a name that already exists. Assigning to a name that was never declared is an error in strict mode and a risky accident in sloppy mode, so always declare first.
-
-## How it works in practice
-
-Tomas rewrites the checkout script that the reviewer flagged. The old version looked like this.
+The original code that triggered the review comment used `var` and vague names:
 
 ```js
 var total = 0;
@@ -133,7 +126,7 @@ var total = x1 * x2;
 console.log(total);
 ```
 
-It works, but `var` allowed `total` to be declared twice without any warning, and `x1` and `x2` have no meaning. He rewrites it.
+Although it prints `50`, `var` silently hid the accidental duplicate declaration of `total`, and `x1` and `x2` force readers to guess which number is price and which is quantity. Tomas refactors it:
 
 ```js
 const unitPrice = 12.5;
@@ -143,9 +136,9 @@ total = unitPrice * quantity;
 console.log(total);
 ```
 
-The output is `50`. He used `const` for values that do not change (`unitPrice`, `quantity`) and `let` for `total`, which gets a value later. If he or a teammate tries to change `quantity` by mistake, the engine raises a `TypeError` instead of silently using a wrong number.
+The output is still `50`, and the intent is now enforced by the engine. Any accidental reassignment of `unitPrice` or `quantity` immediately throws a `TypeError`.
 
-Next he writes a quick table of the rules, in the pull request description, so the team has a reference. He also runs three checks in the console to see the errors with his own eyes.
+Tomas also verifies the three declaration errors in Node.js so he can cite exact error types in the pull request comment:
 
 ```js
 try {
@@ -166,30 +159,72 @@ try {
 }
 ```
 
-The three lines print `SyntaxError`, `SyntaxError` and `TypeError`. Redeclaring with `let` and a `const` without a value are both caught when the code is parsed, so they are syntax errors. Reassigning a `const` is caught when the assignment runs, so it is a type error. The review comment is resolved, and the pull request is merged the same afternoon.
+The three lines print `SyntaxError`, `SyntaxError`, and `TypeError`. Parse-time errors (redeclaring `let` or missing a `const` initializer) produce `SyntaxError`; runtime reassignment of a `const` produces `TypeError`.
 
-## Common pitfalls
+Note also that declaring multiple variables on one line (`let firstName, lastName;`) is valid syntax, but one declaration per line is easier to read and produces cleaner git diffs. Always declare variables explicitly before assigning to them; assigning to an undeclared name throws a `ReferenceError` in strict mode and accidentally creates a global variable in non-strict mode.
 
-- **Using `var` out of habit.** It allows redeclaration and has function scope, both of which hide mistakes. Prefer `const` and `let`.
-- **Declaring a `const` without a value.** `const rate;` is a syntax error. Give it a value right away.
-- **Thinking `const` makes an object frozen.** It only blocks reassigning the name. The contents of an array or object can still change.
-- **Starting a name with a digit or using a hyphen.** `2ndTry` and `user-name` are not valid identifiers.
-- **Mixing letter case.** `userName` and `username` are different variables. A typo creates a `ReferenceError` or a new, empty variable.
-- **Redeclaring a `let` name.** Declare once, then assign. Writing `let` twice for the same name in one scope is a syntax error.
+### Why `let` and `const` catch bugs earlier during code review
 
-## Exam focus
+When Tomas reviews legacy checkout modules across the repository, he notices how often `var` masks copy-paste mistakes. A developer declares `var fee = 2.5;` near the top of a fifty-line function, scrolls down, forgets the variable already exists, and declares `var fee = 0;` for an optional promo waiver. JavaScript runs the file with zero warnings and silently clobbers the original shipping fee. With `let` or `const`, the parser rejects the duplicate name immediately with a `SyntaxError` before any user sees a wrong invoice.
 
-- Choose between `let`, `const` and `var` for a described situation.
-- Predict the result of reassigning a `const` and of declaring a `const` without a value.
-- Recognise valid and invalid identifiers, and remember case sensitivity.
-- Know that a `let` variable without a value holds `undefined`.
-- Know that `const` does not stop changes to the contents of an array or object.
+Similarly, distinguishing `const` from `let` communicates intent to every future reader. When a pull request uses `const` for `unitPrice`, `quantity`, and `taxRate`, reviewers immediately know those bindings are fixed inputs throughout the function body. They only need to trace reassignment paths for the few variables explicitly marked `let`, such as `subtotal` or `runningTotal`. That habit shrinks debugging time on production tickets because state changes stand out visually.
 
-## Summary
+### Scope and initialization in a maintenance diff
 
-- `let` declares a variable you can change. `const` declares a name that cannot be reassigned.
-- `var` is the older keyword: function-scoped, redeclarable, best avoided in new code.
-- A `const` needs a value at declaration. Reassigning it raises a `TypeError`.
-- Names are case sensitive, cannot start with a digit and cannot be reserved words.
-- `const` guards the name, not the contents of an object or array.
-- Use `const` by default and `let` only when the value must change.
+The keywords also differ before a value is assigned. A `var` declaration belongs to its enclosing function and is initialized to `undefined` before execution reaches the declaration. Its later assignment stays at the line where it appears. A `let` or `const` binding belongs to its block. From the start of that block until its declaration is initialized, the binding is in the temporal dead zone. Reading it during that period throws a `ReferenceError`, even when the name also exists in an outer scope.
+
+This review fixture shows why scope and initialization must be checked separately. It logs the value of a hoisted `var`, demonstrates that a `var` inside an `if` block still changes the function binding, and then contrasts that result with two block-scoped `const` bindings.
+
+```js
+function reviewLegacyFee() {
+  console.log("var before assignment:", legacyFee);
+  var legacyFee = 12;
+  if (true) {
+    var legacyFee = 8;
+  }
+  console.log("var after block:", legacyFee);
+}
+reviewLegacyFee();
+
+{
+  const fee = 12;
+  {
+    const fee = 8;
+    console.log("inner const:", fee);
+  }
+  console.log("outer const:", fee);
+}
+
+function checkInitialization() {
+  try {
+    console.log(plan);
+  } catch (error) {
+    console.log("before initialization:", error.name);
+  }
+  const plan = "approved";
+  console.log("after initialization:", plan);
+}
+checkInitialization();
+```
+
+The first two lines are `var before assignment: undefined` and `var after block: 8`. The inner and outer constants print `8` and `12`. The final function reports `ReferenceError` before printing `approved`. The name `plan` is already reserved by the inner lexical binding, so the lookup cannot fall back to another binding while the temporal dead zone is active.
+
+When a review asks whether a declaration can be moved, inspect its complete enclosing block and every earlier read. Replacing `var` with `let` can fix a leak outside an `if` or loop, but it can also reveal a duplicate declaration or a read before initialization. A safe refactor therefore checks the smallest intended scope first, then runs the affected tests. Do not repair a duplicate by merely renaming it if both lines were supposed to update one shared value. Decide whether the code needs one mutable binding or two independent block-local values, then make that choice visible with `let` or `const`.
+
+:::warning Common declaration pitfalls
+- **Assuming `const` freezes objects and arrays.** `const` prevents reassigning the identifier, not mutating array elements or object properties.
+- **Using `var` out of habit.** Redeclaration and function scoping mask subtle bugs in larger functions.
+- **Missing a `const` initializer.** Writing `const total;` always throws a `SyntaxError`.
+- **Inconsistent casing.** `userName` and `username` refer to completely different variables.
+:::
+
+:::exam-lens What JSE-2.1 (declarations) tests
+Be ready to distinguish `SyntaxError` (redeclaring `let`/`const` in the same scope, missing `const` initializer, invalid identifier syntax) from `TypeError` (reassigning a `const`), confirm that `let` without an initializer equals `undefined`, and explain why `cart.push("item")` succeeds even when `cart` is declared with `const`.
+:::
+
+## Quick recap
+
+- Default to `const` for bindings that should not be reassigned; use `let` when reassignment is needed; avoid `var` in new code.
+- `const` protects the binding reference, not the mutability of objects or arrays inside it.
+- Uninitialized `let` and `var` variables hold `undefined`; uninitialized `const` causes a `SyntaxError`.
+- Identifiers are case sensitive, may use letters, digits, `_`, and `$`, cannot begin with a digit, and cannot be reserved words.

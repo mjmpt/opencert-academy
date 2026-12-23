@@ -1,16 +1,36 @@
 ---
 id: jse-l-5.2c
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.2]
 lang: es
 title: "Recursión simple"
 summary: "Qué es la recursión, cómo trabajan juntos un caso base y un caso recursivo, cómo se escriben con recursión el factorial, una suma y una cuenta regresiva, y qué ocurre cuando falta el caso base."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Recursion
+    title: "Recursion (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["recursion", "base case"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Too_much_recursion
+    title: "Too much recursion (MDN)"
+    checked: 2026-12-06
+    expect: ["too much recursion", "InternalError"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
+    title: "Functions (MDN)"
+    checked: 2026-12-06
+    expect: ["recursion"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Incidencia: contador de asientos falla con desbordamiento de pila en datos profundos
 El sitio de reservas guarda los asientos de una función como filas de filas: un array cuyos elementos son a su vez arrays. El equipo debe contar cada asiento. Tomás escribe un bucle `for` anidado, y funciona mientras los datos tengan dos niveles. Luego llega una importación con tres niveles, y el código se convierte en tres bucles, y después en cuatro. El revisor sugiere **recursión**: una función que se llama a sí misma, una vez por nivel, con el mismo código en cada profundidad. Tomás lo prueba, olvida la parte que detiene las llamadas, y la página falla con un error de pila. El ticket dice: "el contador de asientos falla con datos profundos". Esta lección explica las dos partes de una función recursiva y qué ocurre cuando falta la segunda.
+:::
 
-## Lo que necesita saber
+## Caso base, caso recursivo y la pila de llamadas
 
 ### Una función que se llama a sí misma, con dos partes
 
@@ -114,7 +134,59 @@ Este bloque no imprime nada. Lanza `RangeError: Maximum call stack size exceeded
 | Memoria usada por paso | un marco de pila por llamada | un único conjunto de variables |
 | Legibilidad para una tarea simple | menor, el lector sigue las llamadas | mayor |
 
-## Cómo funciona en la práctica
+```oca-walkthrough
+{
+  "id": "jse-l-5-2c-recursion-stack",
+  "mode": "flow",
+  "platform": "Pila de llamadas JavaScript",
+  "title": "Cómo la recursión apila y desapila marcos de llamada",
+  "caption": "Siga factorial(3) mientras cada llamada apila un marco, alcanza el caso base y devuelve resultados hacia quien llamó.",
+  "trademark": "Diagrama ilustrativo de la pila de llamadas. JavaScript es una marca registrada de Oracle Corporation. ECMAScript es un estándar de Ecma International.",
+  "nodes": [
+    { "id": "f3", "role": "Marco 1", "label": "factorial(3)" },
+    { "id": "f2", "role": "Marco 2", "label": "factorial(2)" },
+    { "id": "f1", "role": "Caso base", "label": "factorial(1) -> 1" },
+    { "id": "ret", "role": "Resultado", "label": "Devolver 6" }
+  ],
+  "edges": [
+    { "from": "f3", "to": "f2", "label": "3 * f(2)" },
+    { "from": "f2", "to": "f1", "label": "2 * f(1)" },
+    { "from": "f1", "to": "ret", "label": "desapilar" }
+  ],
+  "steps": [
+    {
+      "label": "1. Apilar marcos al descender",
+      "note": "factorial(3) espera a factorial(2), que espera a factorial(1). Cada llamada en espera ocupa su propio marco en la pila.",
+      "activeNodes": ["f3", "f2"],
+      "activeEdge": "f3->f2",
+      "states": { "f3": "en espera", "f2": "en espera" },
+      "badge": "Sin caso base los marcos desbordan la pila"
+    },
+    {
+      "label": "2. Alcanzar el caso base en n <= 1",
+      "note": "factorial(1) devuelve 1 de inmediato sin realizar otra llamada recursiva, deteniendo el crecimiento de la pila.",
+      "activeNodes": ["f1"],
+      "activeEdge": "f2->f1",
+      "states": { "f1": "devuelve 1" },
+      "badge": "Compruebe siempre el caso base primero"
+    },
+    {
+      "label": "3. Desapilar valores de retorno hacia atrás",
+      "note": "factorial(2) calcula 2 * 1 = 2 y luego factorial(3) calcula 3 * 2 = 6. Todos los marcos se retiran limpiamente.",
+      "activeNodes": ["f1", "ret"],
+      "activeEdge": "f1->ret",
+      "states": { "ret": "6" },
+      "badge": "Último en entrar, primero en salir (LIFO)"
+    }
+  ]
+}
+```
+
+:::predict Prediga la salida: `function up(n) { if (n === 0) return; up(n-1); console.log(n); } up(3);`
+Imprime `1`, `2`, `3`. Como `console.log(n)` va *después* de la llamada recursiva, la impresión ocurre solo al desapilar los marcos desde el caso base hacia arriba.
+:::
+
+## Recorrido práctico: contador recursivo frente a versión con bucle
 
 Tomás escribe el contador de asientos para el sitio de reservas. La función recibe las filas y devuelve el número de asientos.
 
@@ -162,24 +234,24 @@ daysLeft(2);
 
 La salida es `days left: 2`, `days left: 1` y `the show is open`. La función actúa en cada paso y se detiene en el caso base, como la cuenta regresiva anterior.
 
-## Errores comunes
-
+:::warning Errores comunes con recursión
 - **Olvidar el caso base.** Las llamadas nunca terminan, la pila se llena y el motor lanza un error de desbordamiento de pila.
 - **No hacer la entrada más pequeña.** `factorial(n)` dentro de `factorial(n)` se llama sin fin. Reduzca la entrada en cada llamada.
 - **Comprobar el caso base al final.** Ponga la comprobación al principio, para que la función devuelva el valor antes de recurrir.
 - **Recurrir con una profundidad enorme o sin límite.** Cada llamada cuesta un marco de pila. Prefiera un bucle para trabajo largo y plano.
 - **Esperar el mismo mensaje en todas partes.** Los motores V8 dicen "Maximum call stack size exceeded" con un `RangeError`; Firefox dice "too much recursion" con un `InternalError`.
 - **Usar recursión cuando un bucle es más claro.** Una lista plana no la necesita. Recurra a la recursión cuando los datos se anidan.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Qué evalúa JSE-5.2 (recursión)
 - Nombre las dos partes de una función recursiva e indique cuál termina las llamadas.
 - Siga la ejecución de `factorial`, una suma o una cuenta regresiva y prediga la salida.
 - Explique que cada llamada añade un marco a la pila de llamadas.
 - Diga qué ocurre cuando falta el caso base, y nombre el error del motor que usa.
 - Elija entre recursión y bucle para una tarea dada.
+:::
 
-## Resumen
+## Repaso rápido
 
 - La recursión es una función que se llama a sí misma sobre una parte más pequeña del mismo problema.
 - Toda función recursiva necesita un caso base, que devuelve sin llamarse, y un caso recursivo, que hace la entrada más pequeña.

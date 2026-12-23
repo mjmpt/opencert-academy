@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Code Review Ticket: Arrow Helper Crashes Before Declaration and Loses `this`
 The booking site team has a new style rule: short helpers are written as arrow functions. Tomas converts six helpers in the booking module. Two things go wrong. In one file he calls a helper above the line where he stored it in a `const`, and the page stops with a `ReferenceError`. In another place he turns a method of the cart object into an arrow function, and `this.items` inside it is no longer the cart. Neither problem is a mystery once you know two facts. A function stored in a variable is a **value**, and that value is created when its line runs. An arrow function takes its `this` from the scope around it, not from the object that calls it. Lesson 5.1 covered declarations, parameters and `return`. This lesson covers the other two ways to write a function.
+:::
 
-## What you need to know
+## Function expressions versus arrow functions
 
 ### A function expression stores a function in a variable
 
@@ -164,7 +164,11 @@ The output is `7 undefined`. The arrow saw the `7` of `outer`, and the ordinary 
 | Function expression | No | Yes | Yes | Yes |
 | Arrow function | No | No, it takes the outer `this` | No | No |
 
-## How it works in practice
+:::predict Predict the output: `const make = () => { id: 1 }; console.log(make());`
+It prints `undefined`. Without wrapping parentheses, `{ id: 1 }` is parsed as a block body with a label `id:` and no `return` statement. Write `() => ({ id: 1 })` to return an object literal.
+:::
+
+## Walkthrough: Converting helpers and fixing method `this`
 
 Tomas rewrites the booking helpers. He keeps a declaration for the helpers that other files call, and uses arrows for the small ones that stay next to their use.
 
@@ -211,25 +215,25 @@ console.log(cart.describeLater());
 
 The output is `cart with 3 items`. The arrow took `this` from `describeLater`, where it is the cart. If `say` had been written as a plain `function`, its `this` would have been the cart as well, because the caller is the method; the arrow simply removes the doubt. The reviewer merges the change with one note in the style guide: arrows for short callbacks, normal functions for methods.
 
-## Common pitfalls
-
+:::warning Function expression and arrow pitfalls
 - **Using a function expression before its line.** The variable is in its temporal dead zone, so the call throws a `ReferenceError`. Declare first, call after.
 - **Forgetting the parentheses around a returned object.** `() => { row: 3 }` is a block, and the result is `undefined`. Write `() => ({ row: 3 })`.
 - **Writing `return` in a concise body.** `n => return n * 2` is a `SyntaxError`. A concise body returns its value on its own.
 - **Expecting `this` to be the object.** An arrow takes `this` from the scope around it. Use a normal method when the body needs the object.
 - **Using an arrow as a constructor.** `new` on an arrow throws a `TypeError`, because an arrow is not a constructor.
 - **Reading `arguments` inside an arrow.** You get the arguments of the enclosing function, which may be empty or belong to another function.
+:::
 
-## Exam focus
-
+:::exam-lens What JSE-5.2 (expressions and arrows) tests
 - Tell a function declaration from a function expression, and say which one is hoisted.
 - Predict the `ReferenceError` when a function expression is used above its line.
 - Write an arrow function with one parameter, no parameter and several parameters.
 - Predict the value of a concise body and of a block body, including the object literal case.
 - Explain why `this` inside an arrow is not the object that calls it.
 - Say what `arguments` means inside an arrow function.
+:::
 
-## Summary
+## Quick recap
 
 - A function expression stores a function in a variable, so the function is a value like any other.
 - Declarations are hoisted and can be called above their line. Expressions cannot, and using one too early throws a `ReferenceError`.

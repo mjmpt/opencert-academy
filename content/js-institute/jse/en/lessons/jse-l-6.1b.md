@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Incident Ticket: Wrong Checkout Total With Empty Console
 Two tickets arrive on the same morning. The first says: "the checkout total is wrong", and the console is empty. The page shows a number, but it is far too small, and no error appears anywhere. The second says: "the page is blank", and the console shows one line with the word `SyntaxError` and a line number. Tomas knows the second kind of problem from lesson 6.1, but the first one is harder: the code runs, nothing complains, and the result is simply wrong. Debugging is a set of skills, not luck: read the message, print the values, pause the code at the right place, and change one thing at a time. This lesson is about those skills.
+:::
 
-## What you need to know
+## Classifying errors and using debugging tools
 
 ### Three kinds of error
 
@@ -108,7 +108,11 @@ The tools show the values of the variables in scope at that moment, and you can 
 4. **Fix.** Change one thing, the one the values point to.
 5. **Retest.** Run the same steps that found the bug, and add a test that would have caught it.
 
-## How it works in practice
+:::predict Predict the behavior: you place `debugger;` in a production script and open the page without opening browser developer tools. Does the page pause?
+No. The `debugger` statement pauses execution only when developer tools are actively open; otherwise the engine ignores it and continues normally.
+:::
+
+## Walkthrough: Tracing logic errors step by step
 
 The first ticket is the wrong total. Tomas reproduces it: a price of 100 with a discount of 20 percent gives a total far below zero.
 
@@ -173,8 +177,7 @@ console.log(average([10, 20, 30]));
 
 The output is `20`. Tomas sets a breakpoint on the `total +=` line, steps through the three passes and watches `i` and `total`, which is how he saw the fourth pass coming. He writes the rule for the team in the ticket: when the result is `NaN`, print the values inside the loop before changing anything.
 
-## Common pitfalls
-
+:::warning Debugging pitfalls
 - **Leaving debug code in the file.** Remove the `console.log` and `debugger` lines before you merge, or the next reader pays for them.
 - **Reading only the first words of the message.** The file and line number are the useful part, and the stack trace shows the path that led there.
 - **Assuming that no error means no bug.** A logic error runs to the end and gives a wrong result. Compare the result with what you expect.
@@ -182,17 +185,18 @@ The output is `20`. Tomas sets a breakpoint on the `total +=` line, steps throug
 - **Guessing instead of inspecting.** Print the value at the moment of the bug, or watch it at a breakpoint. A guess costs more time than a print.
 - **Expecting `debugger` to work with the tools closed.** The statement does nothing until the developer tools are open.
 - **Chasing a syntax error with `try...catch`.** The script never runs, so no block can catch it. Lesson 6.1 explains why.
+:::
 
-## Exam focus
-
+:::exam-lens What JSE-6.1 (debugging) tests
 - Tell a syntax error, a runtime error and a logic error apart, and say what you see in each case.
 - Read a console message and use the type, the message and the line number.
 - Use `console.log` and `console.error` to inspect values while debugging.
 - Explain that the `debugger` statement pauses only when the developer tools are open.
 - Describe what stepping over, stepping into and stepping out do at a breakpoint.
 - Follow the method: reproduce, isolate, inspect the values, fix one thing, retest.
+:::
 
-## Summary
+## Quick recap
 
 - A syntax error stops the script before it runs, a runtime error stops it at one line, and a logic error gives a wrong result.
 - The console message gives the error type, the message and the line number; the stack trace shows the calls.

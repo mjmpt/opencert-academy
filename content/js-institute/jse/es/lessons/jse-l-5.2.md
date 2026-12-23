@@ -1,16 +1,36 @@
 ---
 id: jse-l-5.2
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-5.2]
 lang: es
 title: "Expresiones de función y funciones flecha"
 summary: "Cómo una función puede guardarse en una variable, cómo la sintaxis flecha acorta una función, qué permite y qué no permite el hoisting, y por qué una función flecha no tiene this ni arguments propios."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function
+    title: "function expression (MDN)"
+    checked: 2026-12-06
+    expect: ["function expression", "hoisted"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions
+    title: "Arrow functions (MDN)"
+    checked: 2026-12-06
+    expect: ["this", "arguments"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
+    title: "Functions (MDN)"
+    checked: 2026-12-06
+    expect: ["function expression", "arrow function"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Revisión de código: auxiliar flecha falla antes de declararse y pierde `this`
 El equipo del sitio de reservas tiene una nueva regla de estilo: los auxiliares cortos se escriben como funciones flecha. Tomás convierte seis auxiliares del módulo de reservas. Dos cosas salen mal. En un archivo llama a un auxiliar por encima de la línea donde lo guardó en un `const`, y la página se detiene con un `ReferenceError`. En otro lugar convierte un método del objeto carrito en una función flecha, y `this.items` dentro de ella ya no es el carrito. Ninguno de los dos problemas es un misterio cuando se conocen dos hechos. Una función guardada en una variable es un **valor**, y ese valor se crea cuando se ejecuta su línea. Una función flecha toma su `this` del ámbito que la rodea, no del objeto que la llama. La lección 5.1 cubrió declaraciones, parámetros y `return`. Esta lección cubre las otras dos formas de escribir una función.
+:::
 
-## Lo que necesita saber
+## Expresiones de función frente a funciones flecha
 
 ### Una expresión de función guarda una función en una variable
 
@@ -138,13 +158,17 @@ La salida es `7 undefined`. La flecha vio el `7` de `outer`, y la función ordin
 
 ### Qué forma usar
 
-|| Forma | Utilizable por encima de su línea | `this` propio | `arguments` propio | Funciona con `new` |
-||---|---|---|---|---|
-|| Declaración de función | Sí | Sí | Sí | Sí |
-|| Expresión de función | No | Sí | Sí | Sí |
-|| Función flecha | No | No, toma el `this` exterior | No | No |
+| Forma | Utilizable por encima de su línea | `this` propio | `arguments` propio | Funciona con `new` |
+|---|---|---|---|---|
+| Declaración de función | Sí | Sí | Sí | Sí |
+| Expresión de función | No | Sí | Sí | Sí |
+| Función flecha | No | No, toma el `this` exterior | No | No |
 
-## Cómo funciona en la práctica
+:::predict Prediga la salida: `const make = () => { id: 1 }; console.log(make());`
+Imprime `undefined`. Sin paréntesis envolventes, `{ id: 1 }` se analiza como un cuerpo de bloque con una etiqueta `id:` y sin sentencia `return`. Escriba `() => ({ id: 1 })` para devolver un literal de objeto.
+:::
+
+## Recorrido práctico: convertir auxiliares y corregir `this` en métodos
 
 Tomás reescribe los auxiliares de reserva. Mantiene una declaración para los auxiliares que otros archivos llaman, y usa flechas para los pequeños que se quedan junto a su uso.
 
@@ -191,25 +215,25 @@ console.log(cart.describeLater());
 
 La salida es `cart with 3 items`. La flecha tomó `this` de `describeLater`, donde es el carrito. Si `say` se hubiera escrito como `function` normal, su `this` también habría sido el carrito, porque quien la llama es el método; la flecha simplemente elimina la duda. El revisor fusiona el cambio con una nota en la guía de estilo: flechas para callbacks cortos, funciones normales para métodos.
 
-## Errores comunes
-
+:::warning Errores comunes con expresiones y funciones flecha
 - **Usar una expresión de función antes de su línea.** La variable está en su zona muerta temporal, así que la llamada lanza un `ReferenceError`. Declare primero, llame después.
 - **Olvidar los paréntesis alrededor de un objeto devuelto.** `() => { row: 3 }` es un bloque, y el resultado es `undefined`. Escriba `() => ({ row: 3 })`.
 - **Escribir `return` en un cuerpo conciso.** `n => return n * 2` es un `SyntaxError`. Un cuerpo conciso devuelve su valor por sí mismo.
 - **Esperar que `this` sea el objeto.** Una flecha toma `this` del ámbito que la rodea. Use un método normal cuando el cuerpo necesite el objeto.
 - **Usar una flecha como constructor.** `new` sobre una flecha lanza un `TypeError`, porque una flecha no es un constructor.
 - **Leer `arguments` dentro de una flecha.** Obtiene los argumentos de la función que la rodea, que pueden estar vacíos o pertenecer a otra función.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Qué evalúa JSE-5.2 (expresiones y funciones flecha)
 - Distinga una declaración de función de una expresión de función, e indique cuál se eleva.
 - Prediga el `ReferenceError` cuando se usa una expresión de función por encima de su línea.
 - Escriba una función flecha con un parámetro, sin parámetros y con varios.
 - Prediga el valor de un cuerpo conciso y de un cuerpo de bloque, incluido el caso del literal de objeto.
 - Explique por qué `this` dentro de una flecha no es el objeto que la llama.
 - Indique qué significa `arguments` dentro de una función flecha.
+:::
 
-## Resumen
+## Repaso rápido
 
 - Una expresión de función guarda una función en una variable, así que la función es un valor como cualquier otro.
 - Las declaraciones se elevan y pueden llamarse por encima de su línea. Las expresiones no, y usarlas demasiado pronto lanza un `ReferenceError`.
