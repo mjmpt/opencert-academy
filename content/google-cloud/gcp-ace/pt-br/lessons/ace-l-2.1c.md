@@ -1,16 +1,36 @@
 ---
 id: ace-l-2.1c
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.1]
 lang: pt-br
 title: "Cloud Run e Cloud Run functions para cargas sem servidor"
 summary: "Implante contêineres e funções no Cloud Run, configure escalonamento, entrada e autenticação e decida entre hospedagem sem servidor, VM ou GKE."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/run/docs/deploying
+    title: "Deploying to Cloud Run (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud run deploy"]
+  - url: https://cloud.google.com/run/docs/configuring/min-instances
+    title: "Set minimum instances for services (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["minimum"]
+  - url: https://cloud.google.com/functions/docs/concepts/overview
+    title: "Cloud Run functions overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["cloud run functions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Uma equipe de marketing precisa de uma pequena API que recebe envios de formulários, os armazena e envia um e-mail de confirmação. O tráfego fica quase zerado durante a noite e cresce depois das campanhas. A equipe não quer manter servidores nem aplicar correções. Um requisito separado: quando um arquivo chega a um bucket, um pequeno trecho de código precisa redimensioná-lo. Você decide como hospedar cada parte e faz a implantação.
+:::
 
-## O que você precisa saber
+## Serviços Cloud Run e arquitetura de funções
 
 ### Cloud Run
 
@@ -40,7 +60,7 @@ As **Cloud Run functions** (antes Cloud Functions de 2ª geração) permitem imp
 
 As plataformas sem servidor têm limites: tempo limite de requisição, nenhum disco local persistente e um contêiner que precisa escutar na porta indicada em `PORT`. Qualquer coisa que viole essas regras precisa de uma VM ou do GKE.
 
-## Como funciona na prática
+## Implantar contêineres serverless
 
 Implante a API de formulários a partir do código-fonte. O Cloud Run cria o contêiner para você:
 
@@ -117,7 +137,7 @@ Para projetos orientados a eventos, há três gatilhos comuns. O **Eventarc** en
 
 Por fim, lembre que o modo sem servidor não elimina a necessidade de projetar para falhas. Eventos podem ser entregues mais de uma vez, então os manipuladores devem ser **idempotentes**: processar o mesmo arquivo duas vezes deve dar o mesmo resultado, e não duas cobranças ou dois e-mails. Retorne um status de falha para erros que você quer que sejam reenviados, e um status de sucesso para mensagens que você quer descartar.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Permitir acesso sem autenticação por padrão.** Comece privado e adicione `allUsers` apenas em serviços intencionalmente públicos.
 - **Gravar no disco local e esperar que ele persista.** As instâncias são efêmeras. Guarde os dados no Cloud Storage ou em um banco de dados.
@@ -126,19 +146,18 @@ Por fim, lembre que o modo sem servidor não elimina a necessidade de projetar p
 - **Usar a conta de serviço padrão.** Dê a cada serviço a sua própria conta, com papéis restritos.
 - **Esquecer que o contêiner precisa escutar em `PORT`.** O Cloud Run injeta o número da porta, normalmente 8080.
 
-## Foco do exame
+:::warning As instâncias do Cloud Run não mantêm estado e são efêmeras
+Qualquer arquivo gravado no sistema de arquivos local de um contêiner do Cloud Run desaparece quando a instância escala até zero ou reinicia. Armazene arquivos enviados no **Cloud Storage**, o estado estruturado no **Cloud SQL** ou no **Firestore**, e tokens de sessão em serviços de cache gerenciados.
+:::
 
+:::predict Um receptor interno de webhooks passa de zero solicitações à noite para 400 solicitações simultâneas durante o horário comercial. Como reduzir a latência de cold start no Cloud Run sem manter VMs ociosas 24 horas por dia?
+Defina `min-instances` como `1` nos caminhos de pico (ou mantenha `0` para handlers assíncronos sem urgência) e configure a **concurrency** para que um contêiner aquecido processe várias solicitações HTTP simultâneas com eficiência.
+:::
+
+:::exam-lens O que o exame testa
 - Escolha entre Cloud Run, Cloud Run functions, GKE e Compute Engine a partir das características da carga.
 - Implante um serviço a partir de uma imagem ou do código-fonte, configure o escalonamento e defina se ele é público ou privado.
 - Faça lançamentos e rollbacks com revisões e divisão de tráfego.
 - Escolha jobs do Cloud Run para trabalhos que terminam, e gatilhos do Scheduler ou do Eventarc para os inícios.
 - Conceda `roles/run.invoker` ao chamador correto.
-
-## Resumo
-
-- O Cloud Run roda contêineres sem estado e escala até zero; as funções rodam código orientado a eventos sobre a mesma base.
-- As revisões são imutáveis, o que permite canários e rollback rápido.
-- A autenticação vem ativada por padrão, e `roles/run.invoker` controla os chamadores.
-- Instâncias mínimas e máximas trocam latência por custo e segurança para os sistemas a jusante.
-- Jobs e o Scheduler tratam trabalhos em lote; os gatilhos do Eventarc tratam eventos.
-- Escolha o modo sem servidor primeiro para trabalhos sem estado, e VMs ou GKE quando precisar de controle.
+:::

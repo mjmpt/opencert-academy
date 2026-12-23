@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 Three environments were built by hand and drifted apart: staging has a firewall rule that production lacks, which hid a bug until release. You are asked to define the network, a VM and a bucket as code, review changes in pull requests, and apply the same definition to all three environments with different sizes.
+:::
 
-## What you need to know
+## Terraform workflows and Infrastructure Manager
 
 ### Why infrastructure as code
 
@@ -57,7 +57,7 @@ Terraform authenticates with ADC. In pipelines, use Workload Identity Federation
 
 **Infrastructure Manager** takes a Terraform configuration from a Cloud Storage bucket or a Git repository, runs it with a service account you specify, and records the **deployment** with revisions and state. It gives a Google Cloud-native way to apply Terraform without running your own runner, and it supports previews.
 
-## How it works in practice
+## Plan, apply and review drift declaratively
 
 A small configuration for one environment:
 
@@ -170,7 +170,7 @@ Add automated checks to the pipeline. `terraform validate` catches syntax proble
 
 Google publishes the **Cloud Foundation Toolkit** modules, for example for projects, VPCs and GKE. They encode recommended settings and save writing everything from scratch. Read a module's inputs and defaults before use, since a default may not match your policy. When you only need one resource, a plain resource block is clearer than a module.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Keeping state on a laptop.** Use a remote, locked backend with restricted access.
 - **Editing resources in the console after Terraform created them.** That creates drift.
@@ -179,19 +179,24 @@ Google publishes the **Cloud Foundation Toolkit** modules, for example for proje
 - **Applying without reading the plan.** Replacement of a database or disk can destroy data.
 - **Using broad owner credentials for the pipeline.** Give the deployer only the roles it needs.
 
-## Exam focus
+:::warning Protect Terraform state like production credentials
+Terraform state files can contain sensitive metadata, resource IDs, and even generated secrets. Store state remotely in a **versioned, encrypted Cloud Storage bucket** with restricted IAM access and state locking enabled, never inside a local laptop folder or a public Git repository.
+:::
 
+:::predict Two engineers run `terraform apply` at the same time against a local state file, creating duplicate subnets and drifting state. What Google Cloud feature prevents this in team workflows?
+Use a **remote GCS backend** (or **Infrastructure Manager** managed execution) with locking enabled so concurrent applies serialize cleanly and everyone plans against one single source of truth.
+:::
+
+Always run `terraform plan` (or Infrastructure Manager preview) inside pull request checks before applying in production, and treat unexpected destroy-and-recreate actions on stateful resources (Cloud SQL instances, VPC subnets, KMS key rings) as hard stop reviews.
+
+Document clear module ownership, backend bucket naming, and version pinning across Terraform configurations so upgrades to the Google provider happen predictably in pull requests rather than breaking production runs. Compare `terraform plan` output against console state regularly to catch out-of-band manual console edits before they compound into hard-to-reverse drift.
+
+Pin Terraform required_version and provider constraints in every root module so CI runners and developer workstations evaluate identical resource schemas during reviews. Store read-only plan artifacts inside the pull request log so approvers verify exact additions, updates, and deletions before merge.
+
+:::exam-lens What the exam tests
 - Explain the init, plan, apply workflow and the role of state.
 - Choose Terraform or Infrastructure Manager for repeatable provisioning rather than ad hoc scripts.
 - Read a plan for replacements and drift.
 - Keep state remote and credentials keyless.
 - Recognize Config Connector as the Kubernetes-style option.
-
-## Summary
-
-- IaC makes environments repeatable, reviewable and auditable.
-- Terraform plans changes against recorded state; remote state with locking is required for teams.
-- Infrastructure Manager runs Terraform as a Google-managed service.
-- Variables and modules reuse one definition across environments.
-- Import brings existing resources under management.
-- Review plans and avoid manual edits to keep drift out.
+:::

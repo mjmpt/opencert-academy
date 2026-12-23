@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A GitHub Actions pipeline deploys to Google Cloud using a service account key stored as a repository secret. The key is two years old and has Editor on production. Another team runs a service on AWS that needs to read a Cloud Storage bucket, and a platform engineer wants to run Terraform as a deployment service account without ever holding its key. You move all three to keyless authentication.
+:::
 
-## What you need to know
+## Impersonation and Workload Identity Federation
 
 ### Why keyless
 
@@ -58,7 +58,7 @@ Different from the above, **Workforce Identity Federation** lets human users fro
 
 When a workload gets "permission denied", first confirm which identity it runs as. On Compute Engine, the instance details show the attached service account; on Cloud Run, the service's revision settings show it; in GKE with Workload Identity Federation, check the Kubernetes service account mapping. Then use Policy Troubleshooter for that principal and permission. Many access tickets come from the workload using a default identity rather than the intended one.
 
-## How it works in practice
+## Replace long-lived keys with short-lived tokens
 
 Run Terraform as the deployer account through impersonation, with no key:
 
@@ -138,7 +138,55 @@ Record the identity you found and the missing permission in the ticket, so the f
 
 Then close the ticket with the fix.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ace-l-4-2b-keyless-auth",
+  "type": "branch",
+  "title": "Choose keyless authentication over service account keys",
+  "prompt": "Select the recommended Google Cloud authentication mechanism for each workload.",
+  "trademark": "Illustrative browser simulation based on Google Cloud documentation. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage, and Cloud IAM are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google.",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "A GitHub Actions CI pipeline deploys Cloud Run services in Google Cloud. How should it authenticate without storing long-lived JSON keys in secrets?",
+      "choices": [
+        {
+          "label": "Workload Identity Federation (OIDC token exchange)",
+          "next": "s2",
+          "verdict": "best",
+          "outcome": "Zero static keys stored",
+          "explain": "Workload Identity Federation exchanges GitHub's short-lived OIDC token for temporary Google Cloud credentials."
+        },
+        {
+          "label": "Download a service account JSON key and paste into repo secrets",
+          "verdict": "avoid",
+          "outcome": "Long-lived credential risk",
+          "explain": "User-managed SA keys never expire by default and violate security best practices."
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "A developer running gcloud locally needs to temporarily run one Terraform plan with a deployer service account's permissions. What is the safest approach?",
+      "choices": [
+        {
+          "label": "Service account impersonation (--impersonate-service-account)",
+          "verdict": "best",
+          "outcome": "Audited short-lived credentials",
+          "explain": "Grant roles/iam.serviceAccountTokenCreator on the target SA to let the developer impersonate it without downloading a key."
+        },
+        {
+          "label": "Share a downloaded SA key file over chat",
+          "verdict": "avoid",
+          "outcome": "Unrevocable key sprawl",
+          "explain": "Sharing static JSON keys breaks auditability and invites leaks."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Operational gotchas to watch for
 
 - **Federation without an attribute condition.** Any repository on the same issuer could request tokens. Restrict by repository, branch or subject.
 - **Granting Token Creator to everyone.** It equals the permissions of the service account. Grant narrowly.
@@ -147,19 +195,24 @@ Then close the ticket with the fix.
 - **Using the pool name in place of the project number.** Principal identifiers use the project number.
 - **Long-lived federated token lifetime.** Keep defaults and short sessions.
 
-## Exam focus
+:::warning Enforce iam.disableServiceAccountKeyCreation organization-wide
+User-managed service account JSON keys do not expire by default and are a top source of cloud credential leaks when accidentally committed to Git or shared in chat. Enforce the `iam.disableServiceAccountKeyCreation` organization policy constraint at the organization or production folder level and adopt keyless alternatives.
+:::
 
+:::predict An existing Kubernetes cluster running on AWS needs to read datasets in Google BigQuery without downloading a permanent Google Cloud JSON key. Which Google Cloud feature enables secure cross-cloud access?
+**Workload Identity Federation**. Configure a Workload Identity Pool and AWS provider trusting the AWS IAM role, then bind that federated principal to a least-privilege Google Cloud service account via `roles/iam.workloadIdentityUser`.
+:::
+
+For local admin testing, prefer **service account impersonation** (`gcloud compute instances list --impersonate-service-account=SA_EMAIL`), which generates short-lived tokens and logs both the human caller and the impersonated service account in Cloud Audit Logs.
+
+Keep **Workload Identity Pool** attribute conditions tightly scoped to your exact repository owner, branch, or AWS account ID so external tokens from unrelated forks or test accounts can never exchange into production Google Cloud credentials. Audit **Service Account Key** usage metrics monthly in Cloud Monitoring to confirm zero legacy static JSON keys remain active across production projects.
+
+Monitor Cloud Audit Logs for unexpected `GenerateAccessToken` spikes on high-privilege service accounts so unusual impersonation patterns trigger rapid security review before lateral movement occurs.
+
+:::exam-lens What the exam tests
 - Replace service account keys with impersonation or federation.
 - Know the role required to impersonate and the role to attach.
 - Configure Workload Identity Federation with an attribute condition.
 - Choose Workforce versus Workload federation by who or what authenticates.
 - Use GKE Workload Identity Federation for Pods.
-
-## Summary
-
-- Keys are long-lived secrets; short-lived tokens are safer.
-- Impersonation uses Token Creator and leaves an audit trail of the real caller.
-- Workload Identity Federation exchanges external credentials for Google tokens.
-- Attribute conditions limit who can use a federation provider.
-- GKE Pods can authenticate with Kubernetes identities and no key files.
-- Delete old keys and prevent new ones with organization policy.
+:::

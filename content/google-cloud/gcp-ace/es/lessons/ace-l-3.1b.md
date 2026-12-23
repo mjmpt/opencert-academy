@@ -1,16 +1,36 @@
 ---
 id: ace-l-3.1b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.1]
 lang: es
 title: "Gestionar VM: instantáneas, imágenes, redimensionado y parcheo"
 summary: "Haga copias de seguridad y restaure discos con instantáneas e imágenes, redimensione VM y discos, y mantenga los sistemas operativos parcheados con VM Manager."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/compute/docs/disks/snapshots
+    title: "Disk snapshots (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["snapshot", "schedule"]
+  - url: https://cloud.google.com/compute/docs/images
+    title: "Images (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["image"]
+  - url: https://cloud.google.com/compute/docs/os-patch-management
+    title: "OS patch management (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["patch", "vm manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Una VM que aloja una herramienta de informes heredada se quedó sin espacio en disco el lunes, y el miércoles una actualización defectuosa corrompió su configuración. Nadie tenía copia de seguridad. El equipo de seguridad además quiere que cada VM Linux se parchee mensualmente con un informe. Usted configura el redimensionado, las instantáneas programadas, una imagen de referencia y el parcheo automatizado.
+:::
 
-## Lo que necesita saber
+## Instantáneas, imágenes y parches de VM
 ### Instantáneas
 
 Una **instantánea** es una copia de un disco en un momento concreto. La primera instantánea copia el disco completo, y las siguientes guardan solo los cambios desde la anterior, así que una cadena cuesta menos que copias completas. Las instantáneas son recursos globales, se guardan en una ubicación de Cloud Storage que elige (multirregional o regional) y pueden restaurar un disco en cualquier zona. Los tipos incluyen las instantáneas estándar y las de **archivo** (más baratas, se conservan al menos 90 días), y las **instantáneas instantáneas**, que son muy rápidas y se quedan en la zona, buenas para una reversión rápida pero no para recuperación ante desastres.
@@ -35,7 +55,7 @@ Una **imagen** es una plantilla de disco de arranque. Cree una imagen personaliz
 
 **VM Manager** incluye **OS Patch Management**. El **agente de OS Config** se ejecuta en cada VM, y una **implementación de parches** programa las actualizaciones en las VM seleccionadas por zona, etiqueta o nombre. Puede ejecutar trabajos de parcheo puntuales o implementaciones recurrentes, definir el comportamiento de reinicio, añadir scripts previos y posteriores al parcheo, y obtener un informe de cumplimiento. Se admiten Windows y Linux. VM Manager necesita que la API de OS Config esté habilitada y los metadatos `enable-osconfig=TRUE` en el proyecto o en las VM.
 
-## Cómo funciona en la práctica
+## Respaldar, redimensionar y parchear VMs
 
 Redimensione el disco completo sin detener la VM:
 
@@ -113,7 +133,7 @@ Combine las herramientas en una rutina. Las programaciones de instantáneas se e
 
 Los costes se acumulan en silencio. Las instantáneas de muchos discos grandes con retención larga son una partida habitual, y las instantáneas huérfanas de discos eliminados permanecen a menos que la programación se creara con el comportamiento `delete-auto-snapshots` para la eliminación del disco de origen. Revise cada mes la lista de instantáneas por antigüedad, etiquete las instantáneas por propietario y fije la retención a lo que exige la política, no a lo que parece seguro.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Confiar en un disco regional como copia de seguridad.** Replica las escrituras, incluida la corrupción. Las instantáneas dan recuperación a un momento concreto.
 - **Olvidar ampliar el sistema de archivos.** El disco es más grande, pero el sistema operativo sigue mostrando el tamaño antiguo.
@@ -122,19 +142,18 @@ Los costes se acumulan en silencio. Las instantáneas de muchos discos grandes c
 - **Parchear todas las VM a la vez.** Use despliegues zona por zona con un presupuesto de interrupción.
 - **Eliminar una imagen que todavía referencian plantillas.** Las VM nuevas no se pueden crear.
 
-## Enfoque del examen
+:::warning No se puede reducir el tamaño de un disco persistente directamente
+Puede **ampliar** en línea un disco persistente de Compute Engine sin tiempo de inactividad y después extender el sistema de archivos invitado, pero no puede reducir directamente un disco existente. Para reducirlo, cree un disco más pequeño, copie los datos necesarios, verifique su integridad y cambie el punto de montaje de forma ordenada.
+:::
 
+:::predict Un equipo debe aplicar parches a 40 VM Linux de dos proyectos cada domingo por la noche, con seguimiento automático previo al parche y oleadas controladas. ¿Qué capacidad integrada de Compute Engine puede ayudar?
+**VM Manager** (OS Patch Management) programa despliegues de parches en grupos de VM etiquetadas, usa presupuestos de interrupción y registra el cumplimiento de parches en la consola.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Elija instantáneas, imágenes o imágenes de máquina según la necesidad de recuperación o de clonado.
 - Configure una programación de instantáneas con retención.
 - Redimensione discos y tipos de máquina y sepa cuáles requieren tiempo de inactividad.
 - Use implementaciones de parches de VM Manager con etiquetas y límites de despliegue.
 - Sabe que los discos pueden crecer pero no reducirse.
-
-## Resumen
-
-- Las instantáneas son incrementales y globales; las programaciones las automatizan con retención.
-- Las imágenes crean VM nuevas consistentes; las imágenes de máquina capturan una VM completa.
-- Los discos crecen en línea, nunca se reducen, y el sistema de archivos del sistema invitado debe ampliarse.
-- Los cambios de tipo de máquina requieren detener la VM.
-- VM Manager parchea flotas según una programación, con controles de despliegue y de reinicio.
-- Los discos regionales protegen frente a la pérdida de zona, no frente a la corrupción.
+:::

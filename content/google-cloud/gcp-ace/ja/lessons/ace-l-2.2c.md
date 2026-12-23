@@ -1,16 +1,36 @@
 ---
 id: ace-l-2.2c
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.2]
 lang: ja
 title: "Pub/Sub と Dataflow: データの移動と処理"
 summary: "Pub/Sub トピックとサブスクリプションを使用したメッセージングと、Dataflow と BigQuery を使用したバッチまたはストリーミング処理を計画します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "Pub/Sub overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["pub/sub", "subscription"]
+  - url: https://cloud.google.com/dataflow/docs/overview
+    title: "Dataflow overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["dataflow", "apache beam"]
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["bigquery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 小売業者は、注文イベントが 3 つのコンシューマー (倉庫システム、メール サービス、分析パイプライン) に同時に届くようにしたいと考えています。セール時の注文急増によってイベントが失われてはならず、分析チームは 1 分以内にイベントを BigQuery に格納したいと考えています。また、別の夜間ジョブで Cloud Storage 内の大きなファイルをクリーンアップし、BigQuery に読み込む必要があります。マネージド サービスを使用してフローを設計します。
+:::
 
-## 押さえておくべきこと
+## Pub/Sub メッセージングと Dataflow パイプライン
 
 ### Pub/Sub
 
@@ -47,7 +67,7 @@ summary: "Pub/Sub トピックとサブスクリプションを使用したメ�
 | Cloud Composer | Apache Airflow を使用した多数のタスクのオーケストレーション |
 | Cloud Run functions | メッセージ単位の軽量な処理 |
 
-## 実際の仕組み
+## イベント駆動の取り込みを構成する
 
 トピックと 3 つのサブスクリプション (コンシューマーごとに 1 つ) を作成します。分析サブスクリプションは BigQuery に直接書き込みます。
 
@@ -113,7 +133,7 @@ Order service --publish--> Pub/Sub topic "orders"
 
 コストとロケーションも重要です。Pub/Sub はパブリッシュおよび配信されたデータ量に応じて課金され、メッセージは Google のネットワーク内に留まるため、メッセージ ストレージ ポリシーを通じてデフォルトでリージョンが考慮されます。データ常駐ルールを満たすためにメッセージの保存場所を制限することもできます。Dataflow は 1 秒あたりに使用したワーカー リソースに対して課金されるため、常時稼働するストリーミング ジョブには適切なサイズのワーカーと自動スケーリング上限が必要です。
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **デフォルトで 1 回限りの配信だと想定すること。** 冪等なハンドラーまたはメッセージ ID を用いて重複に備えてください。
 - **デッドレター トピックを設定しないこと。** 不正なメッセージ 1 件が無限に再試行され続ける可能性があります。
@@ -122,19 +142,20 @@ Order service --publish--> Pub/Sub topic "orders"
 - **テンプレートがあるのにカスタム パイプラインを作成すること。** まず Google 提供テンプレートを検討してください。
 - **サブスクリプションのバックログを無視すること。** 最も古い未確認メッセージの経過時間でアラートを設定してください。
 
-## 試験のポイント
+:::warning Pub/Subはat-least-once deliveryを保証する
+retryやworker restart中に、downstream subscriberが同じPub/Sub messageを複数回受け取ることがあります。Cloud Run handlerと**Dataflow** pipelineは、unique event IDやupsert keyを使うなど**idempotent**に設計します。重複配信で二重請求やrowの二重insertが起きないようにします。
+:::
 
+:::predict あるreporting serviceでは、公開した各eventをBigQuery保存pipelineとリアルタイムSlack alert serviceの両方が独立して処理する必要があります。Pub/Subをどう構成しますか。
+同じ**Pub/Sub topic**へ、archive pipeline用とalert handler用の**別々のsubscriptionを2つ**attachします。各subscriptionがtopicへpublishされたmessageの独立copyを受け取ります。
+:::
+
+ingestion pipelineが止まっている場合、まずCloud Monitoringでsubscriptionの**backlog size**と**oldest unacked message age**を確認します。**dead-letter topic**も設定し、繰り返し失敗する処理不能messageを無限retryさせず、調査用に保存します。
+
+:::exam-lens 試験で問われるポイント
 - 疎結合で非同期なファンアウト メッセージングには Pub/Sub を選択します。
 - どちらがペースを制御するかに応じて Pull と Push を選択します。
 - Dataflow をバッチおよびストリーミング用のマネージド Apache Beam サービスとして認識します。
 - BigQuery にストリームを書き込む手段として BigQuery サブスクリプションまたは Dataflow テンプレートを選択します。
 - 遅延しているコンシューマーを診断するためにバックログと経過時間のメトリクスを確認します。
-
-## まとめ
-
-- トピックは独立したサブスクリプションへファンアウトし、各サブスクリプションがメッセージの独自コピーを受け取ります。
-- 配信は少なくとも 1 回であるため、冪等なコンシューマーを設計し、デッドレター トピックを使用します。
-- Push は HTTP エンドポイントに、Pull はワーカーに適しており、BigQuery サブスクリプションではコード記述が不要です。
-- Dataflow は既製テンプレートも備え、サーバーレスで Beam パイプラインを実行します。
-- Dataproc は既存の Spark および Hadoop ジョブ向け、Cloud Composer はオーケストレーション向けです。
-- 問題を早期に発見するため、サブスクリプションのバックログを監視します。
+:::

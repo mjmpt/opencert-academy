@@ -20,17 +20,25 @@ sources:
     title: "Compare GKE Autopilot and Standard (Google Cloud)"
     checked: 2026-11-23
     expect: ["autopilot", "standard"]
+  - url: https://docs.cloud.google.com/artifact-registry/docs/analysis
+    title: "Artifact Analysis for container images"
+    checked: 2026-12-23
+    expect: ["vulnerability scanning"]
+  - url: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler
+    title: "About GKE cluster autoscaling"
+    checked: 2026-12-23
+    expect: ["node pools"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A GKE Pod keeps restarting after a release, a node pool needs bigger machines before a sale, and the Cloud Run form API returns errors for 5 percent of requests after a deploy. You need a method to find the cause quickly, a safe way to change capacity, and a way to return to the last good version.
+:::
 
-## What you need to know
+## Day-two GKE and Cloud Run operations
 
 ### Reading the state of a Kubernetes workload
 
@@ -58,7 +66,7 @@ GKE upgrades the control plane first, then nodes. **Release channels** (Rapid, R
 
 Every deploy makes a **revision**. The service sends traffic to the **latest revision** or to a fixed percentage across several. You can tag a revision to give it a private URL for testing before it receives traffic. Changing an environment variable or a memory limit also creates a new revision. Logs and metrics are per revision, which is how you compare a canary with the stable version. Key metrics include request count, request latency, container instance count and CPU and memory utilization.
 
-## How it works in practice
+## Roll out, inspect and recover workloads
 
 Diagnose the crashing Pod:
 
@@ -127,7 +135,66 @@ Use Google Cloud Observability for both platforms. GKE sends system and applicat
 
 Alerting should reflect the user experience: an error rate above a threshold, latency at the 95th percentile above a limit, or Pod restart counts increasing. Attach an alert policy to a notification channel for the on-call team. During a release, watch the new revision or ReplicaSet for ten minutes before you move all traffic, because many failures show up only under real load. Document the rollback command beside the deploy command in the runbook, so the person on call does not have to look it up under pressure.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ace-l-3-1c-gke-kubectl",
+  "type": "terminal",
+  "title": "Diagnose a stalled GKE Deployment rollout",
+  "prompt": "Check Deployment rollout status, list Pods in checkout, read failing Pod logs, and roll back the bad revision.",
+  "trademark": "Illustrative browser simulation based on Google Cloud documentation. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage, and Cloud IAM are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google.",
+  "promptText": "gke-admin$",
+  "hostTitle": "GKE day-two kubectl lab",
+  "envBadge": "kubectl / GKE simulation",
+  "welcome": "A new image rollout stalled in namespace checkout. Inspect the failure evidence before rolling back.",
+  "helpText": "Use Hint for exact commands supported in this simulated console.",
+  "commands": {
+    "kubectl -n checkout rollout status deployment/cart": "Waiting for deployment \"cart\" rollout to finish: 1 old replicas are pending termination...",
+    "kubectl -n checkout get pods -l app=cart": "NAME                    READY   STATUS             RESTARTS   AGE\ncart-6c9d8f4b2-k8x2p    1/1     Running            0          3d\ncart-7b4f9c1d5-m9p4q    0/1     CrashLoopBackOff   4          3m",
+    "kubectl -n checkout logs cart-7b4f9c1d5-m9p4q --previous": "Error: missing required env var PAYMENT_API_URL",
+    "kubectl -n checkout rollout undo deployment/cart": "deployment.apps/cart rolled back"
+  },
+  "tasks": [
+    {
+      "id": "status",
+      "prompt": "Check rollout status for deployment/cart in namespace checkout.",
+      "hint": "kubectl -n checkout rollout status deployment/cart",
+      "accept": [
+        "^kubectl -n checkout rollout status deployment/cart$"
+      ],
+      "success": "Rollout is waiting because the new replica is not ready."
+    },
+    {
+      "id": "pods",
+      "prompt": "List Pods with label app=cart in namespace checkout.",
+      "hint": "kubectl -n checkout get pods -l app=cart",
+      "accept": [
+        "^kubectl -n checkout get pods -l app=cart$"
+      ],
+      "success": "New Pod cart-7b4f9c1d5-m9p4q is in CrashLoopBackOff while the old Pod stays Running."
+    },
+    {
+      "id": "logs",
+      "prompt": "Read the previous container logs for cart-7b4f9c1d5-m9p4q.",
+      "hint": "kubectl -n checkout logs cart-7b4f9c1d5-m9p4q --previous",
+      "accept": [
+        "^kubectl -n checkout logs cart-7b4f9c1d5-m9p4q --previous$"
+      ],
+      "success": "Missing PAYMENT_API_URL env var identified immediately."
+    },
+    {
+      "id": "undo",
+      "prompt": "Roll back deployment/cart in namespace checkout.",
+      "hint": "kubectl -n checkout rollout undo deployment/cart",
+      "accept": [
+        "^kubectl -n checkout rollout undo deployment/cart$"
+      ],
+      "success": "Deployment rolled back cleanly while the ConfigMap fix is prepared."
+    }
+  ]
+}
+```
+
+## Operational gotchas to watch for
 
 - **Debugging before rolling back.** In production, restore service first, investigate second.
 - **No readiness probe.** Traffic reaches Pods that are not ready, and the first requests fail.
@@ -136,19 +203,22 @@ Alerting should reflect the user experience: an error rate above a threshold, la
 - **Assuming a Cloud Run env change is not a deploy.** It creates a revision and can alter behavior.
 - **Ignoring PodDisruptionBudgets during upgrades.** All replicas can be evicted together.
 
-## Exam focus
+:::warning Check the Cloud Run revision before shifting all traffic
+A Cloud Run deployment creates an immutable revision. Shift a small share, such as 10%, to the new revision. Check the error rate and p95 latency for each revision before promotion. Keep the previous revision available as a rollback target.
+:::
 
+:::predict A GKE Deployment with maxUnavailable set to zero rolls out an image that fails at startup. Why can earlier replicas still serve?
+Readiness keeps the failing Pods out of Service traffic. The rolling update keeps available old replicas while a replacement fails to become Ready. Use `kubectl` to check Pod events and previous logs. After confirming the rollout introduced the problem, use `kubectl rollout undo` to return to the last working version.
+:::
+
+Set Pod resource requests to reflect the CPU and memory needed for the workload. Horizontal Pod Autoscaling adjusts replica counts. With GKE Standard, cluster autoscaling can resize node pools based on the Pods’ requests. In Autopilot clusters, GKE manages node provisioning and scaling. Check that Cloud Logging receives container stdout and stderr, and record the affected Deployment or Cloud Run revision in your investigation.
+
+Set liveness, readiness, and startup probe delays from measured startup behavior. For Cloud Run services, review instance limits against the database connection budget. Capture error rates and p95 latency during the rollout and put exact rollback commands, dashboard links, and on-call contacts in the runbook. Store images in Artifact Registry, enable vulnerability scanning through Artifact Analysis, and review the reported findings before deployment.
+
+:::exam-lens What the exam tests
 - Diagnose Pod states and choose the corrective action.
 - Resize or replace node pools without losing availability.
 - Roll back a Deployment or shift Cloud Run traffic to a previous revision.
 - Know what probes do and why readiness matters.
 - Use logs and metrics per revision to compare releases.
-
-## Summary
-
-- Use get, describe and logs to find why a Pod misbehaves.
-- Probes decide readiness and restarts; PodDisruptionBudgets protect capacity during upgrades.
-- Node pool machine types are changed by creating a new pool and draining the old one.
-- Release channels and maintenance windows shape upgrade timing.
-- Cloud Run revisions make rollback a traffic change.
-- Roll back first, then investigate with logs and metrics.
+:::

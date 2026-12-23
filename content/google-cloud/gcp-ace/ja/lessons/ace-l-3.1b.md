@@ -1,16 +1,36 @@
 ---
 id: ace-l-3.1b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.1]
 lang: ja
 title: "VM の管理: スナップショット、イメージ、サイズ変更、パッチ適用"
 summary: "スナップショットとイメージでディスクをバックアップおよび復元し、VM とディスクのサイズを変更し、VM Manager で OS にパッチを適用して最新の状態に保ちます。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/compute/docs/disks/snapshots
+    title: "Disk snapshots (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["snapshot", "schedule"]
+  - url: https://cloud.google.com/compute/docs/images
+    title: "Images (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["image"]
+  - url: https://cloud.google.com/compute/docs/os-patch-management
+    title: "OS patch management (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["patch", "vm manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 従来のレポート ツールをホストする VM が月曜日にディスク容量不足になり、水曜日には不正な更新によって構成が破損しました。バックアップは誰も取っていませんでした。セキュリティ チームは、すべての Linux VM に毎月パッチを適用してレポートを取得することも求めています。サイズ変更、スケジュールされたスナップショット、ゴールデン イメージ、自動パッチ適用を設定します。
+:::
 
-## 押さえておくべきこと
+## スナップショット、カスタムイメージ、VM パッチ
 
 ### スナップショット
 
@@ -36,7 +56,7 @@ summary: "スナップショットとイメージでディスクをバックア�
 
 **VM Manager** には **OS パッチ管理**が含まれています。各 VM 上で **OS Config エージェント**が実行され、**パッチ デプロイ**によってゾーン、ラベル、または名前で選択された VM 全体の更新がスケジュールされます。1 回限りのパッチ ジョブや定期的なデプロイを実行し、再起動の動作を設定し、パッチ前後のスクリプトを追加し、コンプライアンス レポートを取得できます。Windows と Linux がサポートされています。VM Manager を使用するには、OS Config API を有効にし、プロジェクトまたは VM にメタデータ `enable-osconfig=TRUE` を設定する必要があります。
 
-## 実際の仕組み
+## VM を安全にバックアップ・拡張・更新する
 
 VM を停止せずに、容量がいっぱいになったディスクのサイズを変更します。
 
@@ -114,7 +134,7 @@ rollout:
 
 コストは静かに積み上がります。保持期間が長い多数の大容量ディスクのスナップショットはよくあるコスト要因であり、ソース ディスク削除時の動作として `delete-auto-snapshots` を指定してスケジュールを作成していない限り、削除済みディスクから孤立したスナップショットが残ります。スナップショットの一覧を経過日数順に毎月確認し、所有者別のラベルを付け、なんとなく安全そうだからではなくポリシーで求められる期間に合わせて保持期間を設定します。
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **リージョン ディスクをバックアップとして頼る。** 破損を含む書き込みもそのまま複製されます。ポイントインタイム リカバリにはスナップショットを使用します。
 - **ファイル システムの拡張を忘れる。** ディスクが大きくなっても、OS からは古いサイズのまま見えます。
@@ -123,19 +143,26 @@ rollout:
 - **すべての VM に一度にパッチを適用する。** ディスラプション バジェットを設定したゾーン単位のロールアウトを使用します。
 - **テンプレートがまだ参照しているイメージを削除する。** 新しい VM の作成に失敗します。
 
-## 試験のポイント
+:::warning Persistent Diskはその場で縮小できない
+Compute Engine Persistent Diskは停止時間なしで**拡張**でき、その後guest OSのfilesystemも広げられますが、既存diskを直接縮小することはできません。容量を小さくする場合は、小さいdiskを作成して必要なdataをcopyし、整合性を確認してからmountを安全に切り替えます。
+:::
 
+:::predict 2つのprojectにあるLinux VM 40台へ毎週日曜夜にpatchを適用します。patch前の追跡を自動化し、段階的に展開したい場合、Compute Engineの組み込み機能で何を使えますか。
+**VM Manager** (OS Patch Management)を使います。label付きVMのgroupを対象にdisruption budgetを設定してpatch deploymentをscheduleでき、consoleでpatch complianceも追跡できます。
+:::
+
+VMのmachine typeを変更したりboot diskを交換したりする前に、**on-demand disk snapshot**を作成します。OS driverやapplication設定がrestart後に問題を起こしても、数分でrollbackできます。stateful diskには**snapshot schedule**を設定し、古いbackupで月額storage費用が増えないようsnapshotにretention ruleを付けます。
+
+廃止済みVMを削除した後も残るorphaned Persistent Diskや不要snapshotを四半期ごとに監査し、各部署のproject billingから不要なstorage料金を除きます。
+
+cross-region snapshot replication ruleが災害復旧目標(RPO、RTO)に合っているか確認します。Region障害で稼働diskとbackupの両方が同時に使えなくならないようにします。
+
+boot diskのresizeとcustom imageの昇格をすべてchange ticketへ記録し、production VM fleetがどのOS image versionを使うか運用担当が特定できるようにします。
+
+:::exam-lens 試験で問われるポイント
 - 復旧またはクローン作成のニーズに応じて、スナップショット、イメージ、またはマシン イメージを選択します。
 - 保持期間を指定してスナップショット スケジュールを構成します。
 - ディスクとマシン タイプのサイズを変更し、どれにダウンタイムが必要かを把握します。
 - ラベルとロールアウト制限を設定した VM Manager のパッチ デプロイを使用します。
 - ディスクは拡大できますが、縮小はできないことを理解します。
-
-## まとめ
-
-- スナップショットは増分かつグローバルであり、スケジュールによって保持期間付きで自動化できます。
-- イメージは一貫した新しい VM を作成し、マシン イメージは VM 全体をキャプチャします。
-- ディスクはオンラインで拡大できますが縮小はできず、ゲスト ファイル システムの拡張も必要です。
-- マシン タイプの変更には VM の停止が必要です。
-- VM Manager は、ロールアウトと再起動を制御しながらスケジュールどおりにフリートにパッチを適用します。
-- リージョン ディスクはゾーンの損失から保護しますが、データの破損からは保護しません。
+:::

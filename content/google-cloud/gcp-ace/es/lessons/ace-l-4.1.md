@@ -1,16 +1,40 @@
 ---
 id: ace-l-4.1
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.1]
 lang: es
 title: "Fundamentos de IAM: principales, roles, políticas y mínimo privilegio"
 summary: "Conceda acceso con políticas de permiso: principales, roles básicos, predefinidos y personalizados, herencia y los comandos para leer y cambiar políticas."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/iam/docs/overview
+    title: "IAM overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["policy", "principal"]
+  - url: https://cloud.google.com/iam/docs/roles-overview
+    title: "Roles and permissions (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["basic", "predefined", "custom"]
+  - url: https://cloud.google.com/iam/docs/granting-changing-revoking-access
+    title: "Grant, change and revoke access (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["policy"]
+  - url: https://cloud.google.com/iam/docs/recommender-overview
+    title: "IAM Recommender overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["recommender"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Una nueva analista de datos necesita ejecutar consultas en un proyecto y leer archivos de un bucket. La primera petición de su responsable es "hazla Editor, sin más". Una auditoría del trimestre pasado encontró a seis personas con el rol de Propietario en producción y a un contratista que seguía con acceso ocho meses después de irse. Concede exactamente lo que necesita la analista y establece un patrón que evite los hallazgos de la auditoría.
+:::
 
-## Lo que necesita saber
+## Principales, roles IAM y herencia de políticas
 ### El modelo de IAM
 
 Identity and Access Management responde a una pregunta: **quién** puede hacer **qué** sobre **qué recurso**. Una **política de permiso** se asocia a un recurso (organización, carpeta, proyecto o un recurso específico de un servicio, como un bucket) y contiene **vinculaciones**. Una vinculación empareja un **rol** con una lista de **principales**. Un **rol** es una colección de **permisos**, y un permiso como `storage.objects.get` es lo que comprueba la API.
@@ -48,7 +72,7 @@ Las políticas se **heredan hacia abajo**: un rol concedido en una organización
 
 Las políticas de permiso de IAM se pueden asociar a la organización, a las carpetas, a los proyectos y a muchos niveles de recursos individuales, como un bucket de Cloud Storage o un tema de Pub/Sub. Las políticas se heredan hacia abajo: un rol concedido en una carpeta se aplica a cada proyecto que contenga. Conceda en el nivel más bajo que cumpla la necesidad, y prefiera grupos frente a usuarios individuales, para que las altas y las bajas se gestionen en un solo lugar.
 
-## Cómo funciona en la práctica
+## Conceder privilegios mínimos en la jerarquía
 
 Dé a la analista solo permisos de consulta de BigQuery en un proyecto y acceso de lectura a un bucket. Use un grupo, para que la siguiente analista se una al grupo sin cambiar la política:
 
@@ -122,7 +146,85 @@ En Terraform, prefiera `google_project_iam_member` (añade un miembro) frente a 
 
 Registre cada concesión con una referencia a un ticket, para que las revisiones posteriores vean por qué un grupo tiene un rol y quién lo aprobó.
 
-## Errores comunes
+```oca-lab
+{
+  "id": "ace-l-4-1-iam-least-priv",
+  "type": "policy",
+  "title": "Auditoría de menor privilegio en Cloud IAM",
+  "prompt": "Habilite solo los enlaces mínimos para que el grupo CI lea objetos en staging y consulte logs, bloqueando eliminación y setIamPolicy.",
+  "trademark": "Simulación ilustrativa basada en documentación de Google Cloud. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage y Cloud IAM son marcas comerciales de Google LLC. OpenCert Academy no está afiliada ni respaldada por Google.",
+  "rules": [
+    {
+      "id": "iam-obj-viewer",
+      "effect": "ALLOW",
+      "subject": "group:ci-readers",
+      "action": "storage.objects.get",
+      "resource": "bucket/staging-artifacts",
+      "enabled": true
+    },
+    {
+      "id": "iam-log-viewer",
+      "effect": "ALLOW",
+      "subject": "group:ci-readers",
+      "action": "logging.logEntries.list",
+      "resource": "project/ecom-dev",
+      "enabled": false
+    },
+    {
+      "id": "iam-legacy-admin",
+      "effect": "ALLOW",
+      "subject": "group:ci-readers",
+      "action": "storage.objects.delete",
+      "resource": "bucket/staging-artifacts",
+      "enabled": true
+    },
+    {
+      "id": "iam-deny-owner",
+      "effect": "DENY",
+      "subject": "group:ci-readers",
+      "action": "resourcemanager.projects.setIamPolicy",
+      "resource": "project/ecom-dev",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "Leer artefacto en bucket staging",
+      "subject": "group:ci-readers",
+      "action": "storage.objects.get",
+      "resource": "bucket/staging-artifacts",
+      "expect": "ALLOW",
+      "explain": "Storage Object Viewer permite leer objetos en staging-artifacts."
+    },
+    {
+      "label": "Ver entradas en Cloud Logging",
+      "subject": "group:ci-readers",
+      "action": "logging.logEntries.list",
+      "resource": "project/ecom-dev",
+      "expect": "ALLOW",
+      "explain": "Habilite Logs Viewer (logging.logEntries.list) para diagnóstico."
+    },
+    {
+      "label": "Eliminar artefacto en staging",
+      "subject": "group:ci-readers",
+      "action": "storage.objects.delete",
+      "resource": "bucket/staging-artifacts",
+      "expect": "DENY",
+      "explain": "Elimine el permiso heredado amplio de borrado."
+    },
+    {
+      "label": "Modificar política IAM del proyecto",
+      "subject": "group:ci-readers",
+      "action": "resourcemanager.projects.setIamPolicy",
+      "resource": "project/ecom-dev",
+      "expect": "DENY",
+      "explain": "Nunca conceda setIamPolicy a grupos de solo lectura."
+    }
+  ]
+}
+```
+
+## Puntos críticos operativos
 
 - **Conceder Editor para desbloquear a alguien.** Abarca casi todos los servicios. Busque el rol predefinido concreto.
 - **Conceder a nivel de organización cuando la necesidad es un único proyecto.** La herencia extiende la concesión a todo.
@@ -131,19 +233,18 @@ Registre cada concesión con una referencia a un ticket, para que las revisiones
 - **Sustituir una vinculación de rol completa.** `set-iam-policy` y las vinculaciones de Terraform pueden eliminar miembros que usted olvidó.
 - **Roles personalizados con permisos obsoletos.** Revíselos cuando cambien los servicios.
 
-## Enfoque del examen
+:::warning Los roles básicos Owner, Editor y Viewer son demasiado amplios para producción
+Prefiera **roles predefinidos**, como `roles/storage.objectViewer` o `roles/logging.logWriter`, limitados al recurso o proyecto exacto que se necesita. Reserve los **roles personalizados** para excepciones acotadas cuando ningún rol predefinido encaje. Conceda roles de IAM a **Google Groups**, no a direcciones de correo de usuarios individuales.
+:::
 
+:::predict Un desarrollador tiene `roles/viewer` en la carpeta y recibe `roles/storage.objectAdmin` en un bucket de desarrollo de un proyecto dentro de esa carpeta. ¿Qué permisos efectivos tiene en el bucket?
+Las políticas de permiso de IAM son **aditivas y se heredan hacia abajo**. El desarrollador obtiene la unión de `roles/viewer` (heredado de la carpeta) y `roles/storage.objectAdmin` (concedido en el bucket).
+:::
+
+:::exam-lens Qué evalúa el examen
 - Elija el rol predefinido más restringido que cumpla un requisito.
 - Decida el nivel correcto de la jerarquía para una concesión.
 - Explique la herencia y la unión de las políticas.
 - Use Policy Troubleshooter y Recommender para entender y reducir accesos.
 - Elija roles personalizados solo cuando ningún rol predefinido encaje.
-
-## Resumen
-
-- Una política de permiso vincula roles a principales sobre un recurso, y las políticas se heredan hacia abajo.
-- Los roles básicos son amplios; los predefinidos son la elección normal; los personalizados requieren mantenimiento.
-- Conceda a grupos, en el nivel más bajo que funcione.
-- Recommender, Troubleshooter y Analyzer apoyan el mínimo privilegio y las auditorías.
-- Revoque mediante la pertenencia a grupos y use condiciones de tiempo para el acceso temporal.
-- Tenga cuidado con los comandos y los recursos de Terraform que sustituyen políticas completas.
+:::

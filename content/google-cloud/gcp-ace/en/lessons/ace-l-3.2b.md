@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 An application developer ran a bad `UPDATE` without a `WHERE` clause on the orders database at 14:05. You must restore the data as it was at 14:04 without losing the rest of the day. Later the same week the reporting team's heavy queries slow the application, a zone outage is simulated and the BigQuery bill rises. You use backups, replicas, failover tests and query controls.
+:::
 
-## What you need to know
+## Database backups, replicas and BigQuery ops
 
 ### Cloud SQL backup and recovery
 
@@ -64,7 +64,7 @@ Cloud SQL applies updates in a **maintenance window** that you pick, with an opt
 
 BigQuery has **time travel** (query a table as of a time within the last seven days by default, adjustable) and a fail-safe period after that for Google-led recovery. To control cost, use **partition** and **cluster** columns, select only needed columns, apply `LIMIT` with care (it does not reduce bytes scanned on non-clustered tables), set **maximum bytes billed** per query, use **dry runs** to estimate, and choose on-demand or capacity (slots) pricing. Datasets have access controls and **table expiration** settings to remove stale data automatically.
 
-## How it works in practice
+## Protect state and tune query cost
 
 Recover the orders data. Clone the instance to a point just before the mistake:
 
@@ -130,7 +130,7 @@ Every recovery plan starts from two numbers. The **recovery point objective (RPO
 
 Security belongs with operations. Restrict who can delete backups and instances with IAM, enable **deletion protection** on the production instance so that an accidental delete fails, and use customer-managed encryption keys if policy requires. Audit logs record admin actions such as `cloudsql.instances.delete` and `cloudsql.instances.restoreBackup`. Alert on them in production, and you will see a dangerous action in minutes instead of discovering it from a user's complaint.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Restoring over production.** You then lose good writes made after the error. Clone first.
 - **No PITR.** A daily backup gives up to a day of lost data.
@@ -139,19 +139,24 @@ Security belongs with operations. Restrict who can delete backups and instances 
 - **Unbounded BigQuery queries.** Add partition filters and a maximum bytes billed.
 - **Testing failover for the first time in an incident.** Practice in a window.
 
-## Exam focus
+:::warning BigQuery on-demand pricing bills by bytes scanned
+Running `SELECT *` on a wide petabyte-scale table scans every column and drives up unexpected charges immediately. Use **partitioned** (by date/timestamp) and **clustered** tables, select only required columns, and check the query validator bytes estimate (or `--dry_run`) before running ad-hoc queries.
+:::
 
+:::predict A production **Cloud SQL** instance sits in one zone of `us-central1` and requires automatic failover if that zone fails. What configuration change provides regional high availability?
+Enable **Cloud SQL High Availability (HA)** to maintain a synchronous **standby instance** in a secondary zone of the same region. Note that **read replicas** offload read traffic asynchronously and do not substitute for automatic HA failover.
+:::
+
+Always verify **automated backups** and **point-in-time recovery (PITR)** are enabled on production Cloud SQL databases, and rehearse a restore into a disposable test instance at least once per quarter so recovery steps are proven rather than assumed.
+
+Monitor BigQuery slot usage, reservation commitments, and scheduled query failures from a central observability view so heavy BI dashboards never starve urgent operational queries during peak business hours.
+
+Test Cloud SQL point-in-time recovery (PITR) timestamps and BigQuery time-travel queries inside a non-production dataset before an incident so on-call engineers execute recoveries calmly under pressure.
+
+:::exam-lens What the exam tests
 - Pick backups, PITR, HA or replicas for a stated failure.
 - Restore to a point in time without overwriting good data.
 - Set maintenance windows and know what restarts.
 - Control BigQuery cost with partitions, dry runs and byte limits.
 - Know time travel and table expiration.
-
-## Summary
-
-- Automated backups plus PITR give fine-grained recovery; HA covers zone loss.
-- Read replicas relieve load and help with regional recovery by manual promotion.
-- Clone to a new instance before touching production data.
-- Maintenance windows and deny periods keep restarts away from peaks.
-- BigQuery controls are partitioning, clustering, dry runs and byte limits.
-- Practice failover and restores before you need them.
+:::

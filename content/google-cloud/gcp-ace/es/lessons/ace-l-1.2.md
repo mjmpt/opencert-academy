@@ -1,16 +1,36 @@
 ---
 id: ace-l-1.2
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.2]
 lang: es
 title: "Cuentas de facturación y vinculación de proyectos"
 summary: "Entienda las cuentas de facturación, los perfiles de pago, los roles necesarios para vincular proyectos y cómo se asignan los costes a los proyectos."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/billing/docs/concepts
+    title: "Billing concepts (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["billing account", "payments profile"]
+  - url: https://cloud.google.com/billing/docs/how-to/modify-project
+    title: "Enable, disable, or change billing for a project (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["billing account"]
+  - url: https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+    title: "Resource hierarchy (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["resource hierarchy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Finanzas pregunta por qué un proyecto nuevo no puede crear ninguna VM: la consola indica que la facturación no está habilitada. En la misma reunión quieren saber qué departamento causó el pico del mes pasado y quién puede mover proyectos entre sus dos cuentas de facturación. Tiene que explicar cómo se relacionan las cuentas de facturación con los proyectos y quién puede cambiar esa relación.
+:::
 
-## Lo que necesita saber
+## Tipos de cuenta de facturación y vínculos
 ### Cuenta de facturación y perfil de pago
 
 Una **cuenta de Cloud Billing** guarda el método de pago y recibe los cargos de los proyectos vinculados a ella. Es un recurso propio, no un proyecto. Está conectada a un **perfil de pago**, que almacena el nombre legal, la dirección y los instrumentos de pago. Un perfil de pago puede servir a varias cuentas de facturación, y una cuenta de facturación puede pagar muchos proyectos.
@@ -39,7 +59,7 @@ El dato clave para el examen: para asociar un proyecto a una cuenta de facturaci
 
 Los cargos se registran a nombre del proyecto que usó el servicio y de la cuenta de facturación que pagó. Los informes se pueden agrupar por proyecto, servicio, SKU, ubicación y **etiquetas**. Las etiquetas son pares clave-valor que se asignan a los recursos, y pasan a los datos de facturación para que pueda repartir costes entre equipos dentro de un proyecto o entre varios.
 
-## Cómo funciona en la práctica
+## Vincular y auditar la facturación del proyecto
 
 Resuelve la reunión con finanzas en cuatro pasos.
 
@@ -95,7 +115,7 @@ Suponga que Dana es Project Owner de `ecom-web-dev-4822` y quiere pasarlo de la 
 
 Las subcuentas, que usan los revendedores, existen pero quedan fuera del alcance de este examen. Lo que debe recordar es la forma: organización, cuenta de facturación y proyectos, con los roles de facturación concedidos sobre la cuenta de facturación y los roles a nivel de proyecto concedidos sobre el proyecto.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Suponer que Propietario del proyecto puede configurar la facturación.** Sin un rol de facturación en la cuenta, el vínculo falla.
 - **Conceder Billing Account Administrator de forma amplia.** También controla IAM de la cuenta. Dé a la mayoría de las personas Billing Account User o Viewer.
@@ -104,19 +124,14 @@ Las subcuentas, que usan los revendedores, existen pero quedan fuera del alcance
 - **Cerrar una cuenta de facturación con proyectos todavía vinculados.** Esos proyectos pierden el acceso a servicios de pago. Muévalos antes.
 - **No usar etiquetas.** Sin etiquetas, un proyecto único compartido por varios equipos no se puede repartir en los informes de costes.
 
-## Enfoque del examen
+:::predict Finanzas divide una cuenta de facturación en dos subcuentas para unidades de negocio distintas, pero conserva el mismo perfil de pagos principal. ¿Mover un proyecto existente a otra cuenta de facturación elimina las VM que están en ejecución?
+No. Vincular el proyecto a una nueva cuenta de Cloud Billing activa cambia dónde se acumulan los cargos de uso futuro, pero no detiene las VM en ejecución ni elimina el almacenamiento. Solo deshabilitar la facturación por completo, o dejar el proyecto sin una cuenta de facturación activa, suspende los servicios facturables y puede provocar que se detengan.
+:::
 
+:::exam-lens Qué evalúa el examen
 - Nombre los roles necesarios para vincular un proyecto a una cuenta de facturación y explique por qué intervienen dos permisos.
 - Explique que un proyecto se vincula a una sola cuenta de facturación a la vez.
 - Diagnostique "la facturación no está habilitada" como un vínculo que falta o que no está activo.
 - Elija el rol de facturación de mínimo privilegio para el personal de finanzas, de plataforma y de auditoría.
 - Use etiquetas y la estructura de proyectos para asignar costes.
-
-## Resumen
-
-- Una cuenta de facturación paga los proyectos y es independiente del perfil de pago que guarda los datos de pago.
-- Un proyecto tiene como máximo una cuenta de facturación, y cambiar el vínculo es una acción deliberada que requiere permisos.
-- Vincular necesita un rol sobre el proyecto y Billing Account User o Administrator sobre la cuenta.
-- El coste se puede agrupar por proyecto, servicio, SKU, ubicación y etiqueta.
-- Use `gcloud billing projects describe` y `link` para revisar y cambiar la relación.
-- Mantenga los roles de facturación restringidos, porque controlan el gasto.
+:::

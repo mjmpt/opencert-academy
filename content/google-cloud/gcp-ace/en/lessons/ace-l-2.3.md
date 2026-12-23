@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A new production environment needs a network. The company has an on-premises range of 10.0.0.0/8 partly in use, expects to run workloads in two regions and wants VMs without public IPs that can still reach Google APIs. The default network in the new project uses auto-created subnets that overlap parts of the on-premises range. You replace it with a planned design.
+:::
 
-## What you need to know
+## VPC design, subnets and IP planning
 
 ### VPC basics
 
@@ -60,7 +60,7 @@ A VM without an external IP cannot reach Google APIs over the internet. Turning 
 
 Plan ranges as a table before creating anything. Keep ranges non-overlapping with on-premises, other VPCs that you might peer with, and each other. Leave room to grow: a /24 holds about 250 VMs, a GKE cluster may need secondary ranges of /14 or larger depending on Pod counts.
 
-## How it works in practice
+## Build custom-mode subnets cleanly
 
 Create the custom VPC and two regional subnets with Private Google Access, flow logs and a secondary range for GKE:
 
@@ -132,7 +132,7 @@ For GKE, use VPC-native clusters with secondary ranges named in the subnet. Pods
 
 Flow logs deserve a mention. Turning on VPC Flow Logs for a subnet samples traffic records for troubleshooting and security analysis, at a cost proportional to volume. Enable them on sensitive subnets with a sampling rate and metadata choices that balance cost and detail, and send them to a sink that your security team owns.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Keeping the default network.** It has broad rules and overlapping ranges. Replace it.
 - **Using auto mode for production.** Overlap with on-premises breaks hybrid links.
@@ -141,19 +141,20 @@ Flow logs deserve a mention. Turning on VPC Flow Logs for a subnet samples traff
 - **Assuming subnets are global.** Subnets are regional, while the VPC is global.
 - **Releasing a reserved static IP in use by a DNS record.** Track reservations.
 
-## Exam focus
+:::warning VPC networks are global, subnets are regional
+A single Google Cloud VPC spans the entire globe automatically with zero extra routing appliances between regions, while each subnet belongs to **one region** and hosts VMs across any zone within that region. Plan non-overlapping CIDR ranges across every subnet that might ever peer with on-premises or other VPCs.
+:::
 
+:::predict Two teams create custom-mode VPCs using the default `10.128.0.0/20` subnet range in `us-central1` because it looked harmless in their lab notes. Later they try to configure **VPC Network Peering**. What happens?
+Peering fails immediately because subnet IP ranges **cannot overlap** between peered VPC networks. Re-IP one VPC before peering, or reserve unique non-overlapping CIDR blocks in a central IPAM sheet before creating subnets.
+:::
+
+Remember **auto-mode VPCs** are convenient for quick prototypes but risk CIDR collisions in enterprise environments because they assign the same predefined ranges in every region. Always choose **custom-mode VPCs** for real environments, and document secondary IP ranges reserved for GKE Pods and Services.
+
+:::exam-lens What the exam tests
 - Choose custom mode over auto mode and explain why.
 - Know that VPCs are global and subnets are regional.
 - Use Private Google Access so VMs without external IPs reach Google APIs.
 - Create networks, subnets and reserved addresses with gcloud.
 - Plan non-overlapping ranges for hybrid and peering.
-
-## Summary
-
-- A VPC is global, and subnets are regional with expandable ranges.
-- Use custom mode for production and plan ranges before you create them.
-- Internal IPs come from subnets; external IPs are optional and billed.
-- Private Google Access gives private VMs a route to Google APIs.
-- Secondary ranges support GKE Pods and Services.
-- Remove the default network where policy allows.
+:::

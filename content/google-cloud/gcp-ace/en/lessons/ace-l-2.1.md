@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A finance team needs a Windows-free Linux VM for a nightly reconciliation batch that takes about three hours, can be restarted if interrupted, and reads a 300 GB data set. A second team needs a small always-on VM for an internal web tool that must keep its private IP. You are asked to choose machine types, disks and provisioning options for each and to create them from the command line.
+:::
 
-## What you need to know
+## Compute Engine primitives and VM options
 
 ### Compute Engine in one paragraph
 
@@ -70,7 +70,7 @@ You can also choose a **termination action** for Spot VMs (stop or delete) so th
 
 At creation you choose the network and subnet, whether the VM gets an **external IP**, and the **service account** it uses to call Google APIs. Prefer a user-managed service account with only the roles the workload needs rather than the default Compute Engine service account, which historically carries a broad Editor role. For VMs without an external IP, access outbound goes through Cloud NAT (lesson 2.3b) and admin access through IAP TCP forwarding.
 
-## How it works in practice
+## Provision a tuned Compute Engine VM
 
 Create the always-on web tool VM with a reserved internal IP and no external address:
 
@@ -137,7 +137,7 @@ resource "google_compute_instance" "recon" {
 | Must survive a zone loss | Regional persistent disk or a managed instance group across zones |
 | Needs very fast scratch space | Local SSD, with a copy elsewhere |
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Putting a single critical service on a Spot VM.** It can be preempted with no maximum runtime. Use standard VMs, or a group, for services.
 - **Leaving the default service account with broad scopes.** Create a dedicated account and use the `cloud-platform` scope with IAM roles doing the real limiting.
@@ -146,19 +146,24 @@ resource "google_compute_instance" "recon" {
 - **Forgetting that stopped VMs still cost for disks and static addresses.** Delete what you do not need.
 - **Using `latest` thinking with images.** An image family moves forward. Pin a specific image name where you need repeatable builds.
 
-## Exam focus
+:::warning Spot VMs can be preempted with short notice
+Spot VMs offer deep discounts compared with standard on-demand VMs, making them ideal for stateless batch jobs, CI runners, and fault-tolerant worker pools. Never run a single-node database or stateful singleton service on a Spot VM because Google Cloud can terminate it whenever capacity is needed elsewhere.
+:::
 
+:::predict A team needs 8 vCPUs and 64 GB of RAM in a single Compute Engine VM for an in-memory analytics cache, yet none of the standard `e2-standard` sizes match that exact ratio. What option avoids paying for unused cores?
+Use a **custom machine type** (for example, E2 or N2 custom) to allocate exact vCPU and memory ratios matching the workload, reducing waste without forcing application changes.
+:::
+
+Always verify three operational defaults before launching production VMs: attach an explicit **customer-managed or dedicated least-privilege service account** (not the default Compute Engine service account), disable external IPs when **Cloud NAT** and **IAP** handle outbound and SSH access, and apply structured resource **labels** for FinOps tracking. When troubleshooting slow disk performance, compare persistent disk types (`pd-standard`, `pd-balanced`, `pd-ssd`, Hyperdisk) against both capacity and IOPS ceilings.
+
+Keep a documented golden image pipeline so every Compute Engine VM starts with approved OS hardening patches, the Ops Agent pre-installed, and consistent logging defaults before joining production instance groups.
+
+Always compare committed-use discounts (CUDs) against on-demand billing once workload CPU and memory baselines stabilize across consecutive quarters.
+
+:::exam-lens What the exam tests
 - Match a workload to a machine family and decide between predefined and custom machine types.
 - Choose between standard and Spot provisioning from the workload's tolerance for interruption.
 - Pick disk types by performance and durability need, and recognize that Local SSD is ephemeral.
 - Create a VM with the right network, labels and a dedicated service account from the CLI.
 - Know that a VM needs no external IP when it uses private access and Cloud NAT.
-
-## Summary
-
-- VMs live in a zone, have a machine type, boot disk and network interface, and run as a service account.
-- Predefined types fit most cases; custom types handle unusual ratios.
-- Spot VMs are cheap and preemptible, so they suit fault-tolerant batch work only.
-- Persistent Disk and Hyperdisk are durable; Local SSD is not.
-- Use image families for fresh builds and custom images for repeatable ones.
-- Keep VMs private, labelled and tied to least-privilege service accounts.
+:::

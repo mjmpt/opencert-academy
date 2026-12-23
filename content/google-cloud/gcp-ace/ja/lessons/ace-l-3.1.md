@@ -1,16 +1,48 @@
 ---
 id: ace-l-3.1
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.1]
 lang: ja
 title: "マネージド インスタンス グループ、テンプレート、自動スケーリング"
 summary: "インスタンス テンプレートとマネージド インスタンス グループを使用してステートレス VM フリートを実行し、自動スケーリングと自動修復を設定し、更新をロールアウトします。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/compute/docs/instance-templates
+    title: "Instance templates (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["instance template"]
+  - url: https://cloud.google.com/compute/docs/instance-groups
+    title: "Instance groups (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["managed instance group"]
+  - url: https://cloud.google.com/compute/docs/autoscaler
+    title: "Autoscaling groups of instances (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["autoscal"]
+  - url: https://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups
+    title: "Rolling out updates to MIGs (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["rolling"]
+  - url: https://docs.cloud.google.com/compute/docs/instance-groups/regional-migs
+    title: "About regional managed instance groups"
+    checked: 2026-12-23
+    expect: ["remaining zones"]
+  - url: https://docs.cloud.google.com/compute/docs/instance-groups/about-repair
+    title: "About repairing Compute Engine VMs"
+    checked: 2026-12-23
+    expect: ["original zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 ショップの Web VM は手作業で作成されていました。前回のキャンペーン中に、そのうちの 2 台で CPU が不足する一方で他の VM はアイドル状態になり、1 台はクラッシュして 1 時間ダウンしたままになり、さらにパッチ適用時にすべての VM が一斉に再起動したためサイトが停止しました。これらを、負荷に応じてスケールし、異常な VM を置き換え、一度に数台ずつ更新するマネージド インスタンス グループに置き換えます。
+:::
 
-## 押さえておくべきこと
+## インスタンステンプレート、MIG、オートスケーリング
 
 ### インスタンス テンプレート
 
@@ -37,7 +69,7 @@ summary: "インスタンス テンプレートとマネージド インスタ�
 | Cloud Monitoring 指標 (インスタンスごと、またはグループごと) | キューの深さ、カスタム負荷 |
 | スケジュール | 既知の毎日または毎週のピーク |
 
-オートスケーラーは、**ターゲット** (例: CPU 60%)、**最小**および**最大**インスタンス数、および新しい VM のメトリクスがカウントされるまでに初期化に必要な時間を示す**クールダウン期間**を使用します。スラッシングを回避するために、**スケールイン制御**を使用してスケールインを遅くすることができます。リージョン グループで最小値を 2 以上に設定すると、可用性が維持されます。
+オートスケーラーは、**ターゲット** (例: CPU 60%)、**最小**および**最大**インスタンス数、および新しい VM のメトリクスがカウントされるまでに初期化に必要な時間を示す**クールダウン期間**を使用します。スラッシングを回避するために、**スケールイン制御**を使用してスケールインを遅くすることができます。VM を複数のゾーンに分散する配置方式を選びます。1 つのゾーンで障害が起きても、稼働中のゾーンで必要な負荷を処理できるように最小台数を決めます。
 
 ### 自動修復
 
@@ -56,7 +88,7 @@ summary: "インスタンス テンプレートとマネージド インスタ�
 
 **カナリア更新**では、新しいテンプレートにターゲット サイズを指定して 2 つのテンプレートを併用するため、最初は一部の VM だけに新しいバージョンが適用されます。
 
-## 実際の仕組み
+## VM フリートを拡張・自己修復する
 
 アプリをインストールする起動スクリプトを指定し、外部 IP を持たないテンプレートを作成します。
 
@@ -120,7 +152,7 @@ Terraform では、`google_compute_instance_template` を `lifecycle { create_be
 
 また、**更新ポリシー**と**インスタンスの再配布**の動作も決定します。ゾーンが回復すると、リージョン MIG はバランスを取り直すために VM を再分散できますが、これにより一部の VM が一時的に削除されて再作成されます。ステートフル アプリケーションの場合は、再配布をオフにします。最後に、ロード バランサーのバックエンド サービスが使用するポートを認識できるよう MIG に**名前付きポート**を設定し、ヘルス チェックの送信元範囲を許可するファイアウォール ルールの対象となるよう VM にタグを付けます。
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **MIG 内の VM を手動で編集する。** VM が再作成されると変更は失われます。代わりにテンプレートを変更します。
 - **自動修復の初期遅延が短い。** まだ起動中の VM がグループによって強制終了されます。
@@ -129,19 +161,24 @@ Terraform では、`google_compute_instance_template` を `lifecycle { create_be
 - **`max-unavailable` を高く設定する。** ローリング アップデート時に過剰なキャパシティが削除されてしまいます。
 - **本番環境でゾーン MIG を使用する。** ゾーン障害でサービス全体が停止します。リージョン MIG を使用します。
 
-## 試験のポイント
+:::warning 作成済みinstance templateは変更できない
+**Managed Instance Group (MIG)**のmachine type、image、startup script、service accountを変えるには、既存templateをその場で編集せず、**新しいinstance template**を作ってMIGの**rolling update**を行います。
+:::
 
+:::predict `europe-west1`の3 zoneにまたがる**regional MIG**でstateless web tierを動かしています。1つのzoneで障害が起きたときMIGはどう動きますか。
+他zoneのhealthy instanceはserviceを続けます。autoscalingを設定していないregional MIGは、障害中にinstanceを追加したり、別zoneへ再配置したりしません。通常、repairはfailed VMを元のzoneに再作成します。alternate zoneでのrepairを有効にしている場合は、そちらのcapacityとquotaを確認します。replacementに期待する前に、残ったzoneだけでworkloadを処理できるか測定します。
+:::
+
+各MIGには**application-level health check**を設定します。VM pingだけでなく、HTTP/HTTPS endpointで実際のservice準備状態を確認すると、固まったapplication processをautohealingで置き換えられます。起動が遅い間にautoscalingがVMを重複起動しないよう、実際のapplication boot時間に合わせて**cooldown period**を設定します。
+
+startup scriptを更新するときはstagingでMIG rolling replacementを1回rehearseします。live customer capacityに触れる前に、health checkでboot errorを検出できます。
+
+autoscaling metric targetをapplication latency metricと一緒に見直します。memoryやrequest queue depthがbottleneckなのにCPUだけでscaleしないようにします。
+
+:::exam-lens 試験で問われるポイント
 - テンプレート、MIG、自動スケーリング、自動修復の内容と、それぞれをいつ使用するかを理解します。
 - 要件に基づいて自動スケーリングのシグナルと最小値・最大値を選択します。
 - キャパシティを維持する、またはカナリアをテストするローリング アップデート戦略を選択します。
 - 自動修復によって正常な VM が再作成される原因を特定します。
 - 可用性のためにリージョン MIG を選択します。
-
-## まとめ
-
-- テンプレートは不変です。フリートを更新するには新しいテンプレートに移行します。
-- MIG は自動スケーリング、自動修復、マルチゾーン分散、ローリング アップデートを提供します。
-- オートスケーラーはターゲット、最小値、最大値、クールダウン期間を使用します。
-- 自動修復にはアプリケーション レベルのチェックと現実的な初期遅延が必要です。
-- 更新中のキャパシティを保護するために `max-surge` と `max-unavailable` を使用します。
-- 本番環境ではロード バランサーの背後にリージョン グループを配置することを優先します。
+:::

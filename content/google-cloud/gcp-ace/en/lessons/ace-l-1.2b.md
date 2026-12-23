@@ -20,17 +20,29 @@ sources:
     title: "Set up Cloud Billing data export to BigQuery (Google Cloud)"
     checked: 2026-11-23
     expect: ["bigquery"]
+  - url: https://docs.cloud.google.com/billing/docs/how-to/modify-project
+    title: "Enable, disable, or change billing for a project"
+    checked: 2026-12-23
+    expect: ["24 hours"]
+  - url: https://docs.cloud.google.com/run/docs/write-functions
+    title: "Write Cloud Run functions"
+    checked: 2026-12-23
+    expect: ["cloud_event.data"]
+  - url: https://docs.cloud.google.com/billing/docs/how-to/budgets-programmatic-notifications
+    title: "Set up programmatic budget notifications"
+    checked: 2026-12-23
+    expect: ["alertThresholdExceeded"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A data science team ran a long training job over a weekend and nobody noticed until the monthly invoice. Finance asks for an alert at 50, 90 and 100 percent of a monthly amount, an email to the team lead, and a way to see cost per service by label in a dashboard. You will build all three and also explain what a budget will not do.
+:::
 
-## What you need to know
+## Budget rules, alerts and BigQuery export
 
 ### Budgets
 
@@ -66,7 +78,7 @@ The export dataset sits in a project and location you choose. Choose a location 
 
 Quotas limit a specific resource, while spend cap budgets limit usage for supported services. Neither replaces monitoring and cost review. A small GPU quota can constrain unexpected compute growth in a data science project.
 
-## How it works in practice
+## Configure cost visibility and alerts
 
 Create the monthly budget with threshold alerts for the data project:
 
@@ -84,15 +96,32 @@ gcloud billing budgets create \
 
 The `--notifications-rule-pubsub-topic` flag publishes alerts to Pub/Sub. The budget account email goes out regardless unless you disable it.
 
-A small Cloud Run function can subscribe to that topic and read `costAmount` and `budgetAmount` in the message. It might post to chat at 90 percent and, for a sandbox project only, unlink billing at 100 percent:
+A Cloud Run function can receive the Pub/Sub notification as a CloudEvent. The Python sample below uses the Functions Framework and writes a structured log when actual spending crosses a configured threshold of at least 90%. It leaves billing settings and resources as they are.
 
 ```python
-import base64, json
-def on_budget(event, context):
-    data = json.loads(base64.b64decode(event["data"]))
-    if data["costAmount"] >= data["budgetAmount"]:
-        print("Budget reached for", data["budgetDisplayName"])
+import base64
+import json
+
+import functions_framework
+
+
+@functions_framework.cloud_event
+def on_budget(cloud_event):
+    message = cloud_event.data["message"]
+    budget = json.loads(base64.b64decode(message["data"], validate=True))
+    threshold = budget.get("alertThresholdExceeded", 0)
+
+    if threshold >= 0.9:
+        print(json.dumps({
+            "budgetDisplayName": budget["budgetDisplayName"],
+            "costAmount": budget["costAmount"],
+            "budgetAmount": budget["budgetAmount"],
+            "currencyCode": budget["currencyCode"],
+            "alertThresholdExceeded": threshold,
+        }))
 ```
+
+In forecasts, `forecastThresholdExceeded` can be present without `alertThresholdExceeded`. This handler only reacts to the actual-spend field. Pub/Sub can deliver a message more than once, which can repeat the log entry. If you connect a handler to a side effect later, design that operation for safe retries.
 
 Enable export in the console: Billing, Billing export, then select the BigQuery dataset for standard and detailed usage cost. Then query it:
 
@@ -116,7 +145,7 @@ Plan access to the export too. The people who read cost data need BigQuery Data 
 
 A cost review habit completes the picture. Once a month, open the Recommender page for idle resources, compare cost per label with the budget, and decide whether any quota should be lowered. Teams that do this rarely meet a surprise invoice, because the alert, the quota and the review each catch a different kind of mistake.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Treating an alerts-only budget as a spending cap.** It only notifies. Use a supported spend cap budget for a service limit, or carefully designed automation for other responses.
 - **Watching only actual spend.** A forecasted threshold gives earlier warning on a fast-growing bill.
@@ -125,19 +154,16 @@ A cost review habit completes the picture. Once a month, open the Recommender pa
 - **Unlinking billing in production.** An automatic kill switch suits sandboxes. In production it turns a cost problem into an outage.
 - **No labels on resources.** The export has a labels column, but it is empty if teams never set labels.
 
-## Exam focus
+:::warning Budget alerts do not stop spending automatically
+Cloud Billing budgets notify stakeholders by email or Pub/Sub message when actual or forecasted spend crosses thresholds (such as 50%, 90%, or 100%). They **never** cap usage or shut down VMs automatically unless you intentionally wire a Pub/Sub subscriber (such as a Cloud Run function) to act on the notification.
+:::
 
+Unlinking billing stops billable services. After billing is restored, resources can take up to 24 hours to start again, and some services need a manual restart. Route production budget anomalies to FinOps and the on-call engineer. Reserve automatic shutdown for disposable training or sandbox projects.
+
+:::exam-lens What the exam tests
 - Distinguish alerts-only budgets from spend cap budgets, which are available only for supported services.
 - Choose Pub/Sub when a budget must trigger automation.
 - Choose billing export to BigQuery for detailed, queryable cost analysis.
 - Select quotas and Recommender for cost prevention and clean-up.
 - Know that threshold rules can use actual or forecasted spend.
-
-## Summary
-
-- A budget compares spend with an amount and notifies at the thresholds you set.
-- It is advisory by default; automation through Pub/Sub is how you act on it.
-- Billing export to BigQuery gives detailed, label-aware data from the day it is enabled.
-- Quotas, labels and Recommender are the practical cost controls around budgets.
-- Scope budgets to projects or labels so that the right owner receives the alert.
-- Test the automation in a sandbox project before you rely on it.
+:::

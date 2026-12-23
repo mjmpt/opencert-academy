@@ -1,16 +1,36 @@
 ---
 id: ace-l-3.4b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.4]
 lang: es
 title: "Cloud Logging: buckets de registros, receptores, registros de auditoría y consultas"
 summary: "Encuentre y enrute registros: consulte con el lenguaje de consultas de Logging, enrute con receptores y entienda los tipos de registros de auditoría, la retención y las exclusiones."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/logging/docs/routing/overview
+    title: "Routing and storage overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["sink"]
+  - url: https://cloud.google.com/logging/docs/audit
+    title: "Cloud Audit Logs overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["admin activity"]
+  - url: https://cloud.google.com/logging/docs/analyze/query-and-view
+    title: "Query and view logs (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["log"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Seguridad pregunta quién borró un bucket el martes pasado y quiere que todos los registros de auditoría se conserven durante un año fuera de los proyectos de producción. El equipo de plataforma quiere enviar los registros de aplicaciones a BigQuery para analizarlos, y finanzas detecta que los registros de depuración de un servicio cuestan más que el propio servicio. Use Logging para encontrar la respuesta y para enrutar y recortar los datos.
+:::
 
-## Lo que necesita saber
+## Buckets, sinks, registros de auditoría y consultas
 ### Cómo fluyen los registros
 
 Las aplicaciones y los servicios de Google escriben **entradas de registro** en Cloud Logging. Cada proyecto, carpeta y organización tiene un **Log Router**. El enrutador evalúa los **receptores** (sinks), cada uno con un filtro y un destino, y almacena las entradas. Cada proyecto tiene dos **buckets de registros** predeterminados: `_Required` (registros de auditoría de actividad de administración y de eventos del sistema, que se conservan 400 días y no se pueden cambiar ni desactivar) y `_Default` (todo lo demás, que se conserva 30 días por defecto, configurable). Un receptor `_Default` envía los registros no obligatorios a `_Default`, y puede editarlo o desactivarlo.
@@ -50,7 +70,7 @@ La **retención** se define por bucket. Aumentarla cuesta más. Los **filtros de
 
 El **Explorador de registros** usa el **lenguaje de consultas de Logging**: campos con operadores, por ejemplo `resource.type="gce_instance" AND severity>=ERROR AND timestamp>="2026-11-18T00:00:00Z"`. **Log Analytics** actualiza un bucket para que pueda ejecutar SQL sobre los registros, y vincularlo con BigQuery. IAM controla quién puede ver qué registros: `roles/logging.viewer`, `roles/logging.privateLogViewer` (para los registros de Data Access) y `roles/logging.admin`. Las **vistas de registros** restringen el acceso a una parte de un bucket.
 
-## Cómo funciona en la práctica
+## Enrutar y filtrar flujos de logs
 
 Averigüe quién borró el bucket:
 
@@ -100,7 +120,7 @@ Active los registros de auditoría Data Access de Cloud Storage editando la conf
 
 ```bash
 gcloud projects get-iam-policy ecom-web-prod-4821 --format=json > policy.json
-# añade una entrada auditConfigs para storage.googleapis.com con DATA_READ y DATA_WRITE, y después:
+# add an auditConfigs entry for storage.googleapis.com with DATA_READ and DATA_WRITE, then:
 gcloud projects set-iam-policy ecom-web-prod-4821 policy.json
 ```
 
@@ -123,7 +143,7 @@ Entienda los factores de coste. La ingesta se factura por volumen en los buckets
 
 Por último, protege la privacidad. Los registros pueden contener datos personales, tokens y contraseñas escritos por código descuidado. Sensitive Data Protection puede inspeccionar y desidentificar los registros, y las vistas de registros limitan quién puede leer campos sensibles. Los desarrolladores nunca deben registrar cuerpos completos de peticiones en flujos de pago o de datos de salud.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Olvidar el permiso de la identidad de escritor.** El receptor existe, pero no llega nada.
 - **Esperar registros de Data Access por defecto.** Están desactivados en la mayoría de servicios y son facturables.
@@ -132,19 +152,18 @@ Por último, protege la privacidad. Los registros pueden contener datos personal
 - **Suponer que `_Required` puede acortarse.** Está fijado a 400 días.
 - **Dar `logging.admin` a todo el mundo.** Use roles de visor y vistas de registros.
 
-## Enfoque del examen
+:::warning Las categorías de Cloud Audit Logs tienen distinta retención y coste
+Los registros de auditoría de **Admin Activity** están siempre habilitados sin coste adicional y muestran quién creó, eliminó o modificó recursos o políticas de IAM. Los registros de **Data Access** están deshabilitados de forma predeterminada, salvo en BigQuery, porque el registro de lecturas de gran volumen puede elevar los costes de ingesta. Habilite Data Access de forma selectiva para buckets sensibles o secretos.
+:::
 
+:::predict Seguridad exige exportar todos los cambios de IAM y registros de actividad administrativa de producción a un archivo inmutable de otro proyecto, propiedad del equipo de seguridad, durante cinco años. ¿Cómo puede enrutar esos registros automáticamente?
+Cree un **log sink** con un filtro de inclusión para los registros de auditoría deseados y elija como destino un **bucket de Cloud Storage** con Retention Lock o un **conjunto de datos de BigQuery** en el proyecto central de seguridad. Conceda a la identidad escritora del sink permisos sobre el destino.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Averigüe quién hizo qué con los registros de auditoría de Actividad de administración.
 - Cree un receptor con el filtro y el destino adecuados, y conceda permiso a su identidad de escritor.
 - Conoce los buckets predeterminados, la retención y qué registros de auditoría están activos por defecto.
 - Reduzca el coste con exclusiones y retención más corta.
 - Elija un destino de registros según su finalidad.
-
-## Resumen
-
-- El Log Router envía las entradas a buckets y receptores según filtros.
-- Los registros de Actividad de administración están siempre activos; los de Data Access hay que activarlos.
-- Los receptores agregados centralizan los registros de una carpeta o una organización.
-- Los receptores necesitan una identidad de escritor con permiso sobre el destino.
-- Las exclusiones y la retención controlan el coste.
-- Las consultas usan el lenguaje de consultas de Logging, y Log Analytics añade SQL.
+:::

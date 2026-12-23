@@ -1,16 +1,36 @@
 ---
 id: ace-l-2.3
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
 lang: es
 title: "Redes VPC, subredes y direccionamiento IP"
 summary: "Diseñe y cree redes VPC en modo personalizado y subredes, reserve direcciones IP y use Private Google Access."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vpc/docs/vpc
+    title: "VPC networks (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["auto mode", "custom mode"]
+  - url: https://cloud.google.com/vpc/docs/private-google-access
+    title: "Private Google Access (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["private google access"]
+  - url: https://cloud.google.com/compute/docs/regions-zones
+    title: "Regions and zones (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["region", "zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Un entorno de producción nuevo necesita una red. La empresa tiene un rango local de 10.0.0.0/8 en parte ya utilizado, espera ejecutar cargas de trabajo en dos regiones y quiere VM sin IP públicas que aun así lleguen a las API de Google. La red predeterminada del proyecto nuevo usa subredes creadas automáticamente que se solapan con partes del rango local. La sustituyes por un diseño planificado.
+:::
 
-## Lo que necesita saber
+## Diseño de VPC, subredes y direccionamiento IP
 ### Conceptos básicos de VPC
 
 Una **red de nube privada virtual (VPC)** es una red definida por software, global, dentro de un proyecto. A diferencia de otras nubes, una VPC de Google Cloud es **global**: una misma red puede tener subredes en muchas regiones, y las VM de regiones distintas en la misma VPC pueden comunicarse por IP internas sin enrutamiento adicional. Las **subredes** son **regionales**, y cada subred tiene un rango IPv4 principal y, opcionalmente, rangos secundarios (usados para los Pods y los Services de GKE). El rango de una subred puede ampliarse, pero no reducirse.
@@ -39,7 +59,7 @@ Una VM sin IP externa no puede llegar a las API de Google por internet. Activar 
 
 Planifique los rangos como una tabla antes de crear nada. Mantenga los rangos sin solapamientos con la red local, con otras VPC con las que podría hacer peering y entre ellos. Deje espacio para crecer: una /24 aloja unas 250 VM, y un clúster de GKE puede necesitar rangos secundarios de /14 o mayores según el número de Pods.
 
-## Cómo funciona en la práctica
+## Crear subredes en modo personalizado
 
 Cree la VPC personalizada y dos subredes regionales con Private Google Access, registros de flujo y un rango secundario para GKE:
 
@@ -111,7 +131,7 @@ Para GKE, use clústeres nativos de VPC con rangos secundarios definidos en la s
 
 Los registros de flujo merecen una mención. Activar los registros de flujo de VPC en una subred muestrea los registros de tráfico para la resolución de problemas y el análisis de seguridad, con un coste proporcional al volumen. Actívelos en las subredes sensibles con una tasa de muestreo y unas opciones de metadatos que equilibren coste y detalle, y envíelos a un destino que gestione su equipo de seguridad.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Mantener la red predeterminada.** Tiene reglas amplias y rangos solapados. Sustitúyala.
 - **Usar el modo automático en producción.** El solapamiento con la red local rompe los enlaces híbridos.
@@ -120,19 +140,18 @@ Los registros de flujo merecen una mención. Activar los registros de flujo de V
 - **Suponer que las subredes son globales.** Las subredes son regionales, mientras que la VPC es global.
 - **Liberar una IP estática reservada que usa un registro DNS.** Lleve un registro de las reservas.
 
-## Enfoque del examen
+:::warning Las redes VPC son globales y las subredes son regionales
+Una VPC de Google Cloud se extiende automáticamente por todo el mundo, sin dispositivos de enrutamiento adicionales entre regiones. Cada subred pertenece a **una región** y aloja VM en cualquier zona de esa región. Planifique rangos CIDR que no se solapen entre todas las subredes que podrían conectarse mediante peering con redes locales u otras VPC.
+:::
 
+:::predict Dos equipos crean VPC de modo personalizado y usan el rango de subred predeterminado `10.128.0.0/20` en `us-central1` porque parecía inocuo en sus notas de laboratorio. Más tarde intentan configurar **VPC Network Peering**. ¿Qué ocurre?
+El peering falla porque los rangos IP de subred **no pueden solaparse** entre VPC emparejadas. Cambie el direccionamiento de una VPC antes de crear el peering, o reserve bloques CIDR únicos y sin solapamiento en un inventario central de IPAM antes de crear las subredes.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Elija el modo personalizado frente al automático y explique por qué.
 - Sabe que las VPC son globales y las subredes son regionales.
 - Use Private Google Access para que las VM sin IP externa lleguen a las API de Google.
 - Cree redes, subredes y direcciones reservadas con gcloud.
 - Planifique rangos sin solapamientos para híbridos y peering.
-
-## Resumen
-
-- Una VPC es global, y las subredes son regionales con rangos ampliables.
-- Use el modo personalizado en producción y planifique los rangos antes de crearlos.
-- Las IP internas proceden de las subredes; las IP externas son opcionales y se facturan.
-- Private Google Access da a las VM privadas una ruta hacia las API de Google.
-- Los rangos secundarios dan soporte a los Pods y Services de GKE.
-- Elimine la red predeterminada cuando la política lo permita.
+:::

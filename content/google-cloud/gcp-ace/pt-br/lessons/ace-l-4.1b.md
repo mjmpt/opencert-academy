@@ -1,16 +1,40 @@
 ---
 id: ace-l-4.1b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.1]
 lang: pt-br
 title: "Condições do IAM, políticas de negação, auditoria e controles no nível da organização"
 summary: "Adicione condições e limites de tempo, bloqueie permissões com políticas de negação, audite as alterações de acesso e use a política da organização e os VPC Service Controls como barreiras extras."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/iam/docs/conditions-overview
+    title: "IAM Conditions overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["condition"]
+  - url: https://cloud.google.com/iam/docs/deny-overview
+    title: "Deny policies (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["deny"]
+  - url: https://cloud.google.com/logging/docs/audit
+    title: "Cloud Audit Logs overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["admin activity"]
+  - url: https://cloud.google.com/resource-manager/docs/organization-policy/overview
+    title: "Introduction to the Organization Policy Service (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["constraints"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Um consultor precisa de acesso aos logs de produção por exatamente duas semanas. A equipe de segurança quer garantir que ninguém, nem mesmo um Owner de projeto, consiga excluir o bucket central de auditoria. Um grupo de suporte deve conseguir reiniciar apenas as VMs que têm o rótulo `tier=web`. Depois de uma concessão equivocada no mês passado, você também precisa de uma forma de ver todas as alterações de IAM dos últimos 30 dias. Você usa condições, políticas de negação e logs de auditoria.
+:::
 
-## O que você precisa saber
+## Condições IAM, políticas deny e auditoria
 
 ### Condições do IAM
 
@@ -46,7 +70,7 @@ Os **logs de auditoria Admin Activity** registram cada alteração de política 
 
 As condições e as políticas de negação são poderosas, então revise-as como qualquer outro acesso. As ferramentas de Policy Intelligence, como o IAM Recommender, sugerem remover papéis que os principais não usaram, e o Policy Troubleshooter explica por que um principal tem ou não uma permissão. Agende uma revisão trimestral dos papéis de alto privilégio e de cada política de negação, e registre as mudanças no log de alterações.
 
-## Como funciona na prática
+## Aplicar controles temporais e negação explícita
 
 Conceda ao consultor acesso de visualização aos logs por duas semanas. A condição faz a vinculação expirar automaticamente:
 
@@ -120,7 +144,61 @@ gcloud asset analyze-iam-policy --organization=ORG_ID \
 
 Os VPC Service Controls (tema do curso PCA) criam um **perímetro** em volta de serviços como BigQuery e Cloud Storage, para que os dados não possam ser copiados para projetos fora dele, mesmo por usuários com um IAM válido.
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "ace-l-4-1b-iam-deny",
+  "type": "policy",
+  "title": "Avaliação de precedência em políticas IAM Deny",
+  "prompt": "Garanta que a exclusão do bucket prod-ledger seja bloqueada por Deny explícito mesmo com papel Allow amplo, mantendo leituras permitidas.",
+  "trademark": "Simulação ilustrativa baseada na documentação do Google Cloud. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage e Cloud IAM são marcas comerciais da Google LLC. A OpenCert Academy não é afiliada nem endossada pelo Google.",
+  "rules": [
+    {
+      "id": "allow-proj-editor",
+      "effect": "ALLOW",
+      "subject": "group:platform-ops",
+      "action": "storage.buckets.delete",
+      "resource": "bucket/prod-ledger",
+      "enabled": true
+    },
+    {
+      "id": "deny-prod-delete",
+      "effect": "DENY",
+      "subject": "group:platform-ops",
+      "action": "storage.buckets.delete",
+      "resource": "bucket/prod-ledger",
+      "enabled": false
+    },
+    {
+      "id": "allow-read-ledger",
+      "effect": "ALLOW",
+      "subject": "group:platform-ops",
+      "action": "storage.objects.get",
+      "resource": "bucket/prod-ledger",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "Excluir bucket prod-ledger",
+      "subject": "group:platform-ops",
+      "action": "storage.buckets.delete",
+      "resource": "bucket/prod-ledger",
+      "expect": "DENY",
+      "explain": "Habilite a política Deny explícita: Deny sempre prevalece sobre Allow."
+    },
+    {
+      "label": "Ler objetos em prod-ledger",
+      "subject": "group:platform-ops",
+      "action": "storage.objects.get",
+      "resource": "bucket/prod-ledger",
+      "expect": "ALLOW",
+      "explain": "Deny direcionado bloqueia exclusão sem interromper leituras."
+    }
+  ]
+}
+```
+
+## Pontos de atenção operacionais
 
 - **Usar rótulos em condições do IAM.** Eles não são suportados. Use tags.
 - **Esquecer que a negação substitui a permissão.** Uma exceção precisa ser listada explicitamente.
@@ -129,19 +207,18 @@ Os VPC Service Controls (tema do curso PCA) criam um **perímetro** em volta de 
 - **Nenhum alerta sobre `SetIamPolicy`.** Concessões perigosas passam despercebidas.
 - **Trancar-se para fora com uma negação ampla.** Mantenha uma exceção de emergência e teste com um escopo pequeno.
 
-## Foco do exame
+:::warning Uma política explícita de negação sempre prevalece sobre qualquer permissão Allow
+Mesmo que um usuário herde `roles/owner` ou `roles/editor` de uma pasta ou organização, uma **política IAM Deny** correspondente bloqueia a permissão negada sem exceção. Defina o escopo das políticas de negação com cuidado, usando **IAM Conditions** ou **exceções de principal**, para que contas de emergência break-glass mantenham acesso de recuperação.
+:::
 
+:::predict Um prestador precisa de `roles/compute.instanceAdmin.v1` em um projeto estritamente durante uma janela de migração de fim de semana. O acesso deve expirar automaticamente na segunda-feira às 09:00 UTC, sem limpeza manual. Qual recurso do IAM aplica esse prazo?
+Associe o papel IAM a uma **IAM Condition** com uma expressão temporal (`request.time < timestamp("2027-01-01T09:00:00Z")`) para que o acesso expire automaticamente no horário configurado.
+:::
+
+:::exam-lens O que o exame testa
 - Adicione uma condição limitada por tempo ou por recurso a uma vinculação de papel.
 - Explique negação primeiro e depois permissão, e quando as políticas de negação são a ferramenta certa.
 - Distinga tags (segurança) de rótulos (organização e custo).
 - Audite as alterações de IAM pelos logs Admin Activity e pelo Policy Analyzer.
 - Coloque a política da organização e os perímetros por cima do IAM.
-
-## Resumo
-
-- As condições restringem um papel por tempo, nome do recurso, tipo ou tag.
-- As políticas de negação substituem a permissão e impõem barreiras com exceções.
-- As tags podem controlar o acesso; os rótulos não.
-- Os logs Admin Activity registram cada alteração de IAM e podem alimentar alertas.
-- O Policy Analyzer mostra o acesso efetivo em toda a hierarquia.
-- Combine o IAM com a política da organização e os perímetros para defesa em profundidade.
+:::

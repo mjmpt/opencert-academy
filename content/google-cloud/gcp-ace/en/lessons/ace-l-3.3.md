@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 The retailer now has twelve projects across three departments, and each created its own VPC. Overlapping ranges block a planned peering, firewall rules differ by team, and the network engineer cannot see traffic across projects. Leadership wants one centrally managed network that application teams use without owning it, plus a private connection to a partner's service.
+:::
 
-## What you need to know
+## Shared VPC, peering and Private Service Connect
 
 ### Shared VPC
 
@@ -74,7 +74,7 @@ Subnet-level `networkUser` grants are the least-privilege design: the finance te
 
 **Network Intelligence Center** includes Connectivity Tests, Network Topology and Performance Dashboard. VPC Flow Logs, firewall rules logging and packet mirroring give evidence for troubleshooting and security.
 
-## How it works in practice
+## Connect projects without overlapping CIDRs
 
 Create the host project and attach two service projects. You need the Shared VPC Admin role at the organization or folder:
 
@@ -146,7 +146,70 @@ The retailer cannot flip a switch. A realistic plan has four steps. First, inven
 
 Centralization also changes responsibilities. The network team owns subnets, routes and firewall rules, so application teams must ask for a rule to open a port. Solve that with a self-service process: a repository of Terraform for firewall rules reviewed by the network team, with service-account targets so that teams open ports only for their own workloads. Use organization policy constraints such as `compute.restrictSharedVpcSubnetworks` and `compute.restrictVpcPeering` to stop projects from creating unplanned connections.
 
-## Common pitfalls
+```oca-walkthrough
+{
+  "id": "ace-l-3-3-shared-vpc-psc",
+  "mode": "flow",
+  "platform": "Google Cloud VPC",
+  "title": "Shared VPC host/service project routing flow",
+  "caption": "How a central host project shares subnets with multiple service projects while keeping firewall governance centralized.",
+  "trademark": "Illustrative browser simulation based on Google Cloud documentation. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage, and Cloud IAM are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google.",
+  "nodes": [
+    {
+      "id": "host",
+      "label": "Host Project",
+      "sub": "net-hub-prod (VPC + FW)"
+    },
+    {
+      "id": "sub",
+      "label": "Shared Subnet",
+      "sub": "europe-west1 /22"
+    },
+    {
+      "id": "svc",
+      "label": "Service Project",
+      "sub": "ecom-web-prod-4821"
+    },
+    {
+      "id": "psc",
+      "label": "Private Service Connect",
+      "sub": "Private Google/Partner APIs"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Central Host Project",
+      "note": "Network admins own VPCs, subnets, Cloud Router, Cloud NAT, and Firewall rules in one host project.",
+      "activeNodes": [
+        "host"
+      ]
+    },
+    {
+      "label": "2. Share Subnets",
+      "note": "Grant compute.networkUser on specific subnets to each service project's team or service agents.",
+      "activeNodes": [
+        "sub"
+      ]
+    },
+    {
+      "label": "3. Deploy Workloads",
+      "note": "Application teams deploy VMs and GKE clusters inside their own service project attached to the shared subnet.",
+      "activeNodes": [
+        "svc"
+      ]
+    },
+    {
+      "label": "4. Reach Managed APIs",
+      "note": "Private Service Connect provides private endpoint IPs to Google or third-party services without VPC peering transitivity limits.",
+      "activeNodes": [
+        "psc"
+      ]
+    }
+  ]
+}
+```
+
+## Operational gotchas to watch for
 
 - **Assuming peering is transitive.** Connect every pair or use a hub with proxy or VPN.
 - **Granting `networkUser` on the whole host project.** Prefer subnet-level grants.
@@ -155,19 +218,20 @@ Centralization also changes responsibilities. The network team owns subnets, rou
 - **Using Shared VPC without an organization.** It is not available.
 - **Missing GKE service agent roles.** Cluster creation fails with permission errors in the host project.
 
-## Exam focus
+:::warning VPC Network Peering is non-transitive
+If VPC A peers with VPC B, and VPC B peers with VPC C, VMs in VPC A **cannot** reach VMs in VPC C through VPC B automatically. Either peer A directly with C, use **Private Service Connect** for managed APIs, or route through a dedicated network appliance/hub architecture.
+:::
 
+:::predict Five application teams each need their own Google Cloud project for clean IAM and billing separation, yet one central network team wants full control over all subnets, Cloud NAT, and firewall rules. Which architecture matches?
+**Shared VPC**. Create a central **host project** holding the VPC and subnets, attach each team's project as a **service project**, and grant `roles/compute.networkUser` only on the specific subnets each team needs.
+:::
+
+Remember that VPC peering requires **non-overlapping CIDR blocks** across connected networks. Document subnet assignments in a shared IPAM sheet before creating new development or staging VPCs.
+
+:::exam-lens What the exam tests
 - Choose Shared VPC, peering or Private Service Connect from the requirement.
 - Name the roles for Shared VPC administration and for subnet use.
 - State peering limits: overlap, non-transitivity and two-sided creation.
 - Troubleshoot reachability with routes, firewalls and Connectivity Tests.
 - Recognise when Private Google Access or PSC replaces public paths.
-
-## Summary
-
-- Shared VPC centralizes network control while projects keep their own resources and billing.
-- Peering links two networks privately but is not transitive and needs unique ranges.
-- Private Service Connect publishes services without exposing whole networks.
-- Subnet-level IAM keeps shared networks least-privilege.
-- Network Intelligence Center and flow logs provide evidence.
-- Plan address space before any connection.
+:::

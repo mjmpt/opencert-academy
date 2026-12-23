@@ -1,16 +1,36 @@
 ---
 id: ace-l-3.4b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.4]
 lang: pt-br
 title: "Cloud Logging: buckets de logs, sinks, logs de auditoria e consultas"
 summary: "Encontre e roteie logs: consulte com a linguagem de consulta do Logging, roteie com sinks e entenda os tipos de logs de auditoria, a retenção e as exclusões."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/logging/docs/routing/overview
+    title: "Routing and storage overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["sink"]
+  - url: https://cloud.google.com/logging/docs/audit
+    title: "Cloud Audit Logs overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["admin activity"]
+  - url: https://cloud.google.com/logging/docs/analyze/query-and-view
+    title: "Query and view logs (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["log"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 A segurança pergunta quem excluiu um bucket na última terça-feira e quer que todos os logs de auditoria sejam mantidos por um ano fora dos projetos de produção. A equipe de plataforma quer que os logs de aplicação sejam enviados ao BigQuery para análise, e as finanças percebem que os logs de depuração de um serviço custam mais do que o próprio serviço. Você usa o Logging para encontrar a resposta e para rotear e reduzir os dados.
+:::
 
-## O que você precisa saber
+## Buckets, sinks, audit logs e consultas
 
 ### Como os logs fluem
 
@@ -51,7 +71,7 @@ A **retenção** é definida por bucket. Aumentar a retenção custa mais. Os **
 
 O **Logs Explorer** usa a **linguagem de consulta do Logging**: campos com operadores, por exemplo `resource.type="gce_instance" AND severity>=ERROR AND timestamp>="2026-11-18T00:00:00Z"`. O **Log Analytics** atualiza um bucket para que você possa executar SQL sobre os logs, e vinculá-lo ao BigQuery. O IAM controla quem pode ver quais logs: `roles/logging.viewer`, `roles/logging.privateLogViewer` (para os logs Data Access) e `roles/logging.admin`. As **visualizações de logs** restringem o acesso a parte de um bucket.
 
-## Como funciona na prática
+## Rotear e filtrar fluxos de logs
 
 Descubra quem excluiu o bucket:
 
@@ -101,7 +121,7 @@ Ative os logs de auditoria Data Access para o Cloud Storage editando a configura
 
 ```bash
 gcloud projects get-iam-policy ecom-web-prod-4821 --format=json > policy.json
-# adicione uma entrada auditConfigs para storage.googleapis.com com DATA_READ e DATA_WRITE, depois:
+# add an auditConfigs entry for storage.googleapis.com with DATA_READ and DATA_WRITE, then:
 gcloud projects set-iam-policy ecom-web-prod-4821 policy.json
 ```
 
@@ -124,7 +144,7 @@ Entenda os fatores de custo. A ingestão é cobrada por volume nos buckets de lo
 
 Por fim, proteja a privacidade. Os logs podem conter dados pessoais, tokens e senhas escritos por código descuidado. O Sensitive Data Protection pode inspecionar e desidentificar os logs, e as visualizações de logs limitam quem pode ler campos sensíveis. Os desenvolvedores nunca devem registrar o corpo completo das requisições de fluxos de pagamento ou de saúde.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Esquecer a permissão da identidade de gravação.** O sink existe, mas nada chega.
 - **Esperar logs Data Access por padrão.** Eles estão desativados para a maioria dos serviços e são cobrados.
@@ -133,19 +153,18 @@ Por fim, proteja a privacidade. Os logs podem conter dados pessoais, tokens e se
 - **Presumir que `_Required` pode ser encurtado.** Ele é fixo em 400 dias.
 - **Conceder `logging.admin` a todos.** Use os papéis de visualizador e as visualizações de logs.
 
-## Foco do exame
+:::warning As categorias de Cloud Audit Logs têm retenção e custos diferentes
+Os logs de auditoria de **Admin Activity** estão sempre ativados e não têm custo adicional. Eles registram quem criou, excluiu ou modificou IAM e recursos. Os logs de auditoria de **Data Access** vêm desativados por padrão, exceto no BigQuery, pois o registro de leituras em alto volume pode gerar custos de ingestão significativos. Ative os logs de Data Access seletivamente para buckets ou secrets sensíveis.
+:::
 
+:::predict A equipe de segurança precisa exportar todas as alterações de IAM em produção e os logs de atividade administrativa para um projeto de arquivo imutável, separado e pertencente à equipe de segurança, pelo período de cinco anos. Como encaminhar esses logs automaticamente?
+Crie um **log sink** com um filtro de inclusão que corresponda aos logs de auditoria desejados e defina como destino um **bucket do Cloud Storage** com Retention Lock ou um **dataset do BigQuery** no projeto central de segurança. Conceda à identidade de gravação do sink as permissões necessárias no destino.
+:::
+
+:::exam-lens O que o exame testa
 - Descubra quem fez o quê com os logs de auditoria Admin Activity.
 - Crie um sink com o filtro e o destino certos, e conceda permissão à sua identidade de gravação.
 - Conheça os buckets padrão, a retenção e quais logs de auditoria vêm ativados por padrão.
 - Reduza o custo com exclusões e retenção menor.
 - Escolha um destino de logs de acordo com a finalidade.
-
-## Resumo
-
-- O Log Router envia as entradas para buckets e sinks conforme os filtros.
-- Os logs Admin Activity estão sempre ativos; os logs Data Access precisam ser ativados.
-- Os sinks agregados centralizam os logs de uma pasta ou organização.
-- Os sinks precisam de uma identidade de gravação com permissão no destino.
-- As exclusões e as configurações de retenção controlam o custo.
-- As consultas usam a linguagem de consulta do Logging, e o Log Analytics acrescenta SQL.
+:::

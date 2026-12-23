@@ -1,16 +1,40 @@
 ---
 id: ace-l-3.2b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.2]
 lang: es
 title: "Gestionar bases de datos: copias de seguridad, réplicas, conmutación por error y operaciones de BigQuery"
 summary: "Opere Cloud SQL, Spanner, Firestore y BigQuery: copias de seguridad, recuperación a un momento concreto, réplicas, mantenimiento, exportación y controles de coste."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/sql/docs/mysql/backup-recovery/backups
+    title: "Cloud SQL backups overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["backup"]
+  - url: https://cloud.google.com/sql/docs/mysql/replication
+    title: "Cloud SQL replication (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["read replica"]
+  - url: https://cloud.google.com/sql/docs/mysql/high-availability
+    title: "Cloud SQL high availability (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["high availability"]
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["bigquery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Un desarrollador de aplicaciones ejecutó un `UPDATE` sin cláusula `WHERE` en la base de datos de pedidos a las 14:05. Tiene que restaurar los datos tal como estaban a las 14:04 sin perder el resto del día. Más tarde en la misma semana, las consultas pesadas del equipo de informes ralentizan la aplicación, se simula una caída de zona y la factura de BigQuery sube. Use copias de seguridad, réplicas, pruebas de conmutación por error y controles de consulta.
+:::
 
-## Lo que necesita saber
+## Respaldos, réplicas y operación de BigQuery
 ### Copia de seguridad y recuperación en Cloud SQL
 
 Cloud SQL tiene dos mecanismos de protección:
@@ -39,7 +63,7 @@ Cloud SQL aplica las actualizaciones en una **ventana de mantenimiento** que eli
 
 BigQuery tiene **viaje en el tiempo** (consultar una tabla tal como estaba en un momento de los últimos siete días por defecto, ajustable) y un periodo de protección posterior para la recuperación dirigida por Google. Para controlar el coste, use columnas de **partición** y de **agrupación en clústeres**, seleccione solo las columnas necesarias, aplique `LIMIT` con cuidado (no reduce los bytes analizados en tablas sin clústeres), defina los **bytes máximos facturados** por consulta, use **ejecuciones en seco** para estimar, y elija entre precio bajo demanda o por capacidad (ranuras). Los conjuntos de datos tienen controles de acceso y ajustes de **caducidad de tablas** para eliminar automáticamente los datos obsoletos.
 
-## Cómo funciona en la práctica
+## Proteger el estado y controlar costos
 
 Recupere los datos de pedidos. Clone la instancia a un punto justo antes del error:
 
@@ -105,7 +129,7 @@ Cualquier plan de recuperación parte de dos cifras. El **objetivo de punto de r
 
 La seguridad forma parte de las operaciones. Restrinja con IAM quién puede borrar copias e instancias, active la **protección contra eliminación** en la instancia de producción para que un borrado accidental falle, y use claves de cifrado gestionadas por el cliente si la política lo exige. Los registros de auditoría recogen acciones de administración como `cloudsql.instances.delete` y `cloudsql.instances.restoreBackup`. Cree alertas sobre ellas en producción, y verá una acción peligrosa en minutos en lugar de descubrirla por la queja de un usuario.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Restaurar sobre producción.** Pierde las escrituras buenas hechas después del error. Clone primero.
 - **No tener PITR.** Una copia diaria puede dejar hasta un día de datos perdidos.
@@ -114,19 +138,18 @@ La seguridad forma parte de las operaciones. Restrinja con IAM quién puede borr
 - **Consultas de BigQuery sin límites.** Añade filtros de partición y un máximo de bytes facturados.
 - **Probar la conmutación por error por primera vez durante un incidente.** Practique en una ventana.
 
-## Enfoque del examen
+:::warning La facturación bajo demanda de BigQuery se basa en los bytes escaneados
+Ejecutar `SELECT *` en una tabla ancha de escala de petabytes lee todas las columnas y puede generar cargos inesperados de inmediato. Use tablas **particionadas** por fecha u hora y **agrupadas** en clústeres, seleccione solo las columnas necesarias y revise la estimación de bytes del validador de consultas (o use `--dry_run`) antes de ejecutar consultas ad hoc.
+:::
 
+:::predict Una instancia de producción de **Cloud SQL** está en una zona de `us-central1` y debe conmutar automáticamente si esa zona falla. ¿Qué cambio de configuración proporciona alta disponibilidad regional?
+Habilite **Cloud SQL High Availability (HA)** para mantener una **instancia en espera** síncrona en una segunda zona de la misma región. Las **réplicas de lectura** descargan tráfico de lectura de forma asíncrona y no sustituyen a la conmutación automática de alta disponibilidad.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Elija copias de seguridad, PITR, HA o réplicas para un fallo concreto.
 - Restaure a un momento en el tiempo sin sobrescribir datos buenos.
 - Configure las ventanas de mantenimiento y sepa qué provoca reinicios.
 - Controle el coste de BigQuery con particiones, ejecuciones en seco y límites de bytes.
 - Conoce el viaje en el tiempo y la caducidad de tablas.
-
-## Resumen
-
-- Las copias automáticas más PITR dan una recuperación detallada; HA cubre la pérdida de una zona.
-- Las réplicas de lectura alivian la carga y ayudan en la recuperación regional mediante promoción manual.
-- Clone a una instancia nueva antes de tocar datos de producción.
-- Las ventanas de mantenimiento y los periodos de denegación mantienen los reinicios lejos de las puntas.
-- Los controles de BigQuery son el particionado, la agrupación en clústeres, las ejecuciones en seco y los límites de bytes.
-- Practique la conmutación por error y las restauraciones antes de necesitarlas.
+:::

@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 The operations lead cannot answer whether the shop was slow on Friday. CPU graphs exist in the console, but nobody sees memory or disk use on the VMs, the application's request counts are missing and each team's dashboards live in a different project. You set up a monitoring structure that shows all projects in one place and collects the missing data.
+:::
 
-## What you need to know
+## Cloud Monitoring metrics and the Ops Agent
 
 ### What Cloud Monitoring collects
 
@@ -58,7 +58,7 @@ You can emit application metrics through the Cloud Monitoring API, through OpenT
 
 An **uptime check** probes a public URL, TCP port or Cloud resource from locations around the world on an interval, and records success, latency and certificate expiry. Alert policies can fire on failed checks.
 
-## How it works in practice
+## Instrument VMs and build readable dashboards
 
 Install the Ops Agent on a VM and confirm it runs:
 
@@ -138,7 +138,70 @@ The three tools answer different questions. Metrics are cheap numbers over time,
 
 Retention differs too. Metrics are kept for 24 months at various resolutions, with finer resolution for recent data. If you must hold performance history for years or join metrics with business data, export them or use Managed Service for Prometheus with long-term storage, and send key aggregates to BigQuery. Keep dashboards in code with JSON files in a repository and apply them with `gcloud monitoring dashboards create`, so that a project rebuilt from Terraform gets its charts back.
 
-## Common pitfalls
+```oca-walkthrough
+{
+  "id": "ace-l-3-4-monitoring-ops",
+  "mode": "flow",
+  "platform": "Google Cloud Observability",
+  "title": "Ops Agent telemetry pipeline to dashboards and alerts",
+  "caption": "Collecting OS metrics and application logs from Compute Engine VMs into Cloud Monitoring and Cloud Logging.",
+  "trademark": "Illustrative browser simulation based on Google Cloud documentation. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage, and Cloud IAM are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google.",
+  "nodes": [
+    {
+      "id": "vm",
+      "label": "Compute Engine VM",
+      "sub": "Ops Agent installed"
+    },
+    {
+      "id": "mon",
+      "label": "Cloud Monitoring",
+      "sub": "Memory, disk & custom metrics"
+    },
+    {
+      "id": "log",
+      "label": "Cloud Logging",
+      "sub": "System & app log streams"
+    },
+    {
+      "id": "alert",
+      "label": "Alerting Policy",
+      "sub": "Slack / PagerDuty / Email"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Ops Agent",
+      "note": "Hypervisor metrics miss memory and disk usage; install the Ops Agent on VMs to capture OS-level telemetry.",
+      "activeNodes": [
+        "vm"
+      ]
+    },
+    {
+      "label": "2. Metrics Ingest",
+      "note": "Cloud Monitoring stores time-series metrics and powers dashboards across scoped projects.",
+      "activeNodes": [
+        "mon"
+      ]
+    },
+    {
+      "label": "3. Logs Ingest",
+      "note": "Cloud Logging collects structured logs routed to buckets, BigQuery, Pub/Sub, or Cloud Storage.",
+      "activeNodes": [
+        "log"
+      ]
+    },
+    {
+      "label": "4. Incident Alerting",
+      "note": "Alert policies evaluate metric thresholds or log-based metrics and notify on-call channels cleanly.",
+      "activeNodes": [
+        "alert"
+      ]
+    }
+  ]
+}
+```
+
+## Operational gotchas to watch for
 
 - **Expecting memory graphs without the agent.** They do not exist until it is installed.
 - **Agent without permission.** The VM service account needs writer roles, or data does not arrive.
@@ -147,19 +210,26 @@ Retention differs too. Metrics are kept for 24 months at various resolutions, wi
 - **Custom metrics with unbounded labels.** User IDs as labels explode cost.
 - **Forgetting the retention limits of metrics.** Long-term analysis may need export to BigQuery.
 
-## Exam focus
+:::warning Default hypervisor metrics omit VM memory and disk utilization
+Google Cloud Monitoring collects CPU and network stats from the hypervisor automatically, but it **cannot** see inside the guest OS for RAM usage, swap, or free filesystem space until you install the **Ops Agent** on the VM.
+:::
 
+:::predict An ops team wants one central Cloud Monitoring dashboard displaying CPU and error rates across twelve production projects without granting everyone separate project dashboards. What Cloud Monitoring feature handles this?
+Configure a **Monitoring metrics scope** inside a dedicated central observability project and add all twelve production projects as **monitored projects**.
+:::
+
+Use labels consistently on dashboards and charts so on-call engineers can slice latency and error spikes by `env`, `region`, or `service` in seconds during active incidents.
+
+Pair VM dashboards with clear threshold annotations representing normal daytime traffic patterns so on-call engineers immediately recognize true anomalies rather than chasing expected weekly batch spikes.
+
+Validate that the Ops Agent starts automatically on reboot across custom VM images so telemetry gaps never appear silently after routine OS patching windows.
+
+Review dashboard widget query costs and retention settings quarterly so high-cardinality custom metrics stay performant and remain well within Cloud Monitoring budgets.
+
+:::exam-lens What the exam tests
 - Know what is collected automatically and what needs the Ops Agent.
 - Use a metrics scope to monitor several projects together.
 - Build charts with filters, aligners and reducers.
 - Choose log-based metrics for signals only found in logs.
 - Use uptime checks for external availability.
-
-## Summary
-
-- Google services report metrics automatically; guest memory and disk need the Ops Agent.
-- A scoping project aggregates monitored projects into one view.
-- Dashboards use filtered, aggregated time series and can be stored as JSON.
-- Log-based and custom metrics fill gaps.
-- Uptime checks measure what users experience from outside.
-- Give agents the right service account roles.
+:::

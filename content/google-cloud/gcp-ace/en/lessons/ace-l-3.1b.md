@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A VM that hosts a legacy reporting tool ran out of disk space on Monday, and on Wednesday a bad update corrupted its configuration. Nobody had a backup. The security team also wants every Linux VM patched monthly with a report. You set up resizing, scheduled snapshots, a golden image and automated patching.
+:::
 
-## What you need to know
+## Disk snapshots, custom images and VM patching
 
 ### Snapshots
 
@@ -56,7 +56,7 @@ An **image** is a boot disk template. You create a custom image from a disk, sna
 
 **VM Manager** includes **OS Patch Management**. The **OS Config agent** runs on each VM, and a **patch deployment** schedules updates across VMs selected by zone, label or name. You can run one-time patch jobs or recurring deployments, set reboot behavior, add pre and post patch scripts, and get a report on compliance. Windows and Linux are supported. VM Manager needs the OS Config API enabled and metadata `enable-osconfig=TRUE` on the project or VMs.
 
-## How it works in practice
+## Back up, resize and patch VMs safely
 
 Resize the full disk without stopping the VM:
 
@@ -134,7 +134,7 @@ Combine the tools into a routine. Snapshot schedules run daily and keep 14 days.
 
 Costs add up quietly. Snapshots of many large disks with long retention are a common line item, and orphaned snapshots from deleted disks remain unless the schedule was created with the `delete-auto-snapshots` behavior for source-disk deletion. Review the snapshot list by age monthly, label snapshots by owner and set the retention to what policy requires rather than what feels safe.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Relying on a regional disk as a backup.** It replicates writes, including corruption. Snapshots give point-in-time recovery.
 - **Forgetting to grow the file system.** The disk is bigger but the OS still shows the old size.
@@ -143,19 +143,26 @@ Costs add up quietly. Snapshots of many large disks with long retention are a co
 - **Patching all VMs at once.** Use zone-by-zone rollouts with a disruption budget.
 - **Deleting an image that templates still reference.** New VMs then fail to create.
 
-## Exam focus
+:::warning Shrinking a persistent disk is not supported in place
+You can **grow** a Compute Engine persistent disk online without downtime (then extend the guest OS filesystem), but you cannot shrink an existing disk directly. To downsize, create a smaller disk, copy required data over, verify integrity, and swap the mount cleanly.
+:::
 
+:::predict A team needs to patch 40 Linux VMs across two projects every Sunday night with automatic pre-patch tracking and controlled rollout waves. Which built-in Compute Engine capability helps?
+**VM Manager** (OS Patch Management) schedules patch deployments across groups of labeled VMs using disruption budgets and tracks patch compliance directly in the console.
+:::
+
+Before resizing a VM machine type or swapping a boot disk, take an **on-demand disk snapshot** so rollback takes minutes if an OS driver or application config misbehaves after restart. Keep **snapshot schedules** configured on stateful disks and tag snapshots with retention rules so stale backups do not bloat monthly storage bills.
+
+Audit orphaned persistent disks and forgotten snapshots quarterly to eliminate unnecessary storage charges after retired VMs are deleted, keeping project billing clean across every department.
+
+Verify cross-region snapshot replication rules match your disaster recovery objectives (RPO and RTO) so a regional outage never takes both live disks and backups offline together.
+
+Record every boot-disk resize and custom image promotion inside the change ticket so operators know which exact OS image version underpins each production VM fleet.
+
+:::exam-lens What the exam tests
 - Choose snapshots, images or machine images from the recovery or cloning need.
 - Configure a snapshot schedule with retention.
 - Resize disks and machine types and know which need downtime.
 - Use VM Manager patch deployments with labels and rollout limits.
 - Know that disks can grow but not shrink.
-
-## Summary
-
-- Snapshots are incremental and global; schedules automate them with retention.
-- Images create consistent new VMs; machine images capture a whole VM.
-- Disks grow online, never shrink, and the guest file system must be extended.
-- Machine type changes need a stop.
-- VM Manager patches fleets on a schedule with rollout and reboot controls.
-- Regional disks protect from zone loss, not from corruption.
+:::

@@ -1,16 +1,36 @@
 ---
 id: ace-l-2.2c
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.2]
 lang: pt-br
 title: "Pub/Sub e Dataflow: movendo e processando dados"
 summary: "Planeje mensageria com tópicos e assinaturas do Pub/Sub e processamento em lote ou por streaming com Dataflow e BigQuery."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "Pub/Sub overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["pub/sub", "subscription"]
+  - url: https://cloud.google.com/dataflow/docs/overview
+    title: "Dataflow overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["dataflow", "apache beam"]
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["bigquery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 O varejista quer que os eventos de pedidos cheguem a três consumidores ao mesmo tempo: o sistema do armazém, um serviço de e-mail e um pipeline de análise. Os picos de pedidos durante as promoções não podem fazer eventos se perderem, e a equipe de análise quer os eventos no BigQuery em até um minuto. Um job noturno separado precisa limpar um arquivo grande no Cloud Storage e carregá-lo no BigQuery. Você desenha o fluxo com serviços gerenciados.
+:::
 
-## O que você precisa saber
+## Mensageria Pub/Sub e pipelines Dataflow
 
 ### Pub/Sub
 
@@ -47,7 +67,7 @@ O **Dataflow** é um serviço gerenciado que executa pipelines do **Apache Beam*
 | Cloud Composer | Orquestrar muitas tarefas com Apache Airflow |
 | Cloud Run functions | Processamento leve por mensagem |
 
-## Como funciona na prática
+## Conectar uma ingestão orientada a eventos
 
 Crie o tópico e três assinaturas, uma por consumidor. A assinatura de análise grava diretamente no BigQuery:
 
@@ -95,10 +115,10 @@ Para verificar a saúde do streaming, acompanhe a métrica **idade da mensagem m
 ### Juntando tudo
 
 ```
-Serviço de pedidos --publica--> tópico Pub/Sub "orders"
-                               |-- assinatura pull --> workers do armazém
-                               |-- assinatura push --> serviço Cloud Run de e-mail
-                               |-- assinatura BigQuery --> clickstream.orders
+Order service --publish--> Pub/Sub topic "orders"
+                               |-- pull sub --> warehouse workers
+                               |-- push sub --> email Cloud Run service
+                               |-- BigQuery sub --> clickstream.orders
 ```
 
 Os tópicos de mensagens mortas e o monitoramento completam o desenho. Esse padrão é integração orientada a eventos, que escala sem nenhuma mudança no serviço de pedidos quando um quarto consumidor é adicionado.
@@ -113,7 +133,7 @@ Compare com as alternativas. Uma chamada direta do serviço de pedidos para cada
 
 Custo e localização também importam. O Pub/Sub é cobrado pelo volume de dados publicados e entregues, e as mensagens ficam na rede do Google. Você pode restringir onde as mensagens são armazenadas para atender às regras de residência. O Dataflow cobra pelos recursos de worker usados por segundo, então jobs de streaming que rodam o dia inteiro precisam de workers bem dimensionados e de limites de autoscaling.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Presumir entrega exatamente uma vez por padrão.** Planeje para duplicatas com handlers idempotentes ou IDs de mensagem.
 - **Não definir um tópico de mensagens mortas.** Uma mensagem malformada pode ser tentada para sempre.
@@ -122,19 +142,18 @@ Custo e localização também importam. O Pub/Sub é cobrado pelo volume de dado
 - **Escrever um pipeline personalizado quando já existe um template.** Use os templates primeiro.
 - **Ignorar o backlog da assinatura.** Crie alertas para a idade da mensagem mais antiga não confirmada.
 
-## Foco do exame
+:::warning O Pub/Sub garante entrega pelo menos uma vez
+Durante novas tentativas ou reinicializações de workers, os assinantes downstream podem receber a mesma mensagem Pub/Sub mais de uma vez. Projete handlers do Cloud Run e pipelines do **Dataflow** para serem **idempotentes**, por exemplo, usando um event ID exclusivo ou uma chave de upsert, para que entregas duplicadas nunca cobrem duas vezes nem insiram linhas repetidas.
+:::
 
+:::predict Um serviço de relatórios espera que cada evento publicado acione, de forma independente, tanto um pipeline de arquivamento no BigQuery quanto um serviço de alertas em tempo real no Slack. Como estruturar o Pub/Sub?
+Associe **duas subscriptions separadas** ao mesmo **tópico Pub/Sub**: uma para o pipeline de arquivamento e outra para o handler de alertas. Cada subscription recebe sua própria cópia independente de toda mensagem publicada no tópico.
+:::
+
+:::exam-lens O que o exame testa
 - Escolha o Pub/Sub para mensageria desacoplada, assíncrona e de distribuição em vários consumidores.
 - Escolha pull ou push conforme quem controla o ritmo.
 - Reconheça o Dataflow como o serviço gerenciado de Beam para lote e streaming.
 - Escolha uma assinatura do BigQuery ou um template do Dataflow para levar streams ao BigQuery.
 - Leia as métricas de backlog e de idade para diagnosticar consumidores lentos.
-
-## Resumo
-
-- Os tópicos distribuem para assinaturas independentes, cada uma com a sua própria cópia das mensagens.
-- A entrega é pelo menos uma vez, então projete consumidores idempotentes e use tópicos de mensagens mortas.
-- O push serve para endpoints HTTP; o pull serve para workers; as assinaturas do BigQuery dispensam código.
-- O Dataflow executa pipelines Beam sem servidores, com templates prontos.
-- O Dataproc serve para jobs Spark e Hadoop existentes; o Composer serve para orquestração.
-- Monitore o backlog das assinaturas para ver problemas cedo.
+:::

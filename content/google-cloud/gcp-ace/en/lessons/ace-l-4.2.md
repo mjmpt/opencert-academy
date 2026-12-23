@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A nightly job on a VM exports data to Cloud Storage, and it works because the VM uses the default Compute Engine service account, which holds the Editor role on the project. A scan flagged the account as over-privileged, and a developer's laptop contains a downloaded JSON key for it. You replace the setup with a dedicated service account, minimal roles and no keys.
+:::
 
-## What you need to know
+## Service account types and workload attachment
 
 ### What a service account is
 
@@ -42,7 +42,7 @@ Types:
 |---|---|
 | User-managed | Created by you. Best practice for workloads |
 | Default | Created automatically for some services (Compute Engine, App Engine). Often has Editor by default, depending on the organization policy settings |
-| Google-managed (service agents) | Used by Google services to act on your behalf, with names like `service-PROJECT_NUMBER@...`. Managed by Google |
+| Google-managed (service agents) | Used by Google services to act on your behalf, with names like `service-PROJECT_NUMBER@ etc.`. Managed by Google |
 
 ### Attaching a service account
 
@@ -69,7 +69,7 @@ Disable instead of delete when unsure: a disabled account stops working, and can
 
 Give each service account a clear name and description that say which workload uses it and who owns it, for example "orders-api runtime, owner: payments team". Use one service account per workload rather than sharing one across many services, so permissions stay narrow and audit logs show which workload acted. Disable service accounts that are no longer used before deleting them, which lets you check for breakage first.
 
-## How it works in practice
+## Bind dedicated identities to compute
 
 Create a dedicated account for the export job and give it one narrow role:
 
@@ -145,7 +145,7 @@ Keep this ownership information in the service account's description and in the 
 
 Owners should confirm this once a year.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Keeping the default Compute Engine service account with Editor.** Replace it with a dedicated one.
 - **Using one service account for many workloads.** A compromise then reaches everything. Use one per workload.
@@ -154,19 +154,26 @@ Owners should confirm this once a year.
 - **Deleting a service account still in use.** Workloads fail. Disable first and watch.
 - **Treating service agents as yours to edit.** Google manages them, and removing their roles breaks services.
 
-## Exam focus
+:::warning Never rely on the default Compute Engine service account in production
+Default Compute Engine and App Engine service accounts historically received the overly broad **Editor (`roles/editor`)** role automatically (unless disabled via organization policy). Always create a **dedicated, user-managed service account** per workload with only the exact predefined roles that application requires.
+:::
 
+:::predict A web VM needs to read files from a single Cloud Storage bucket (`gs://app-static-eu`) and write logs. What is the cleanest identity setup?
+Create a dedicated service account (e.g., `web-reader@PROJECT.iam.gserviceaccount.com`), attach it to the VM, and grant `roles/storage.objectViewer` **on that bucket only** plus `roles/logging.logWriter` on the project.
+:::
+
+Remember to grant `roles/iam.serviceAccountUser` **on the target service account** (not project-wide) when allowing a developer or CI pipeline to attach that service account to a VM or Cloud Run service.
+
+Review **IAM Recommender** insights monthly for service accounts running across Compute Engine, GKE, and Cloud Run so unused permissions are stripped cleanly without disrupting active production traffic. Keep a short inventory mapping every workload service account email to its owning application team, attached compute resources, and granted predefined roles so rotations and audits run fast.
+
+Verify workload identity bindings and IAM conditions regularly so retired services cannot leave dangling service account impersonation paths active across shared projects. Enforce unique workload-specific accounts even in staging environments so permission bugs surface well before production rollouts.
+
+Verify service account display names and descriptions clearly identify each owning team and workload so security responders can act quickly during incident triage.
+
+:::exam-lens What the exam tests
 - Create a service account and grant narrowly scoped roles.
 - Attach service accounts to VMs, Cloud Run and GKE, and know the roles required to attach.
 - Explain why keys are risky and what replaces them.
 - Differentiate default, user-managed and service agent accounts.
 - Use organization policy to block key creation.
-
-## Summary
-
-- A service account is both a principal and a resource.
-- Attach user-managed accounts to workloads, one per workload, with least privilege.
-- `roles/iam.serviceAccountUser` controls who may attach and run as an account.
-- Avoid keys; if unavoidable, rotate, store safely and monitor.
-- Organization policy can stop key creation and expiry.
-- Disable before deleting to test for hidden dependencies.
+:::

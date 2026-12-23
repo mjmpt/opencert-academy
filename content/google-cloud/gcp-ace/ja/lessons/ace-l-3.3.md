@@ -1,16 +1,36 @@
 ---
 id: ace-l-3.3
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.3]
 lang: ja
 title: "ネットワークの管理: 共有 VPC、ピアリング、Private Service Connect"
 summary: "共有 VPC を使用してプロジェクト間でネットワークを共有し、VPC ピアリングで接続し、サービスをプライベートに公開し、接続のトラブルシューティングを行います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vpc/docs/shared-vpc
+    title: "Shared VPC (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["shared vpc", "host project"]
+  - url: https://cloud.google.com/vpc/docs/vpc-peering
+    title: "VPC Network Peering (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["peering"]
+  - url: https://cloud.google.com/vpc/docs/private-google-access
+    title: "Private Google Access (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["private google access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 この小売企業には現在 3 つの部門にわたる 12 のプロジェクトがあり、それぞれが独自の VPC を作成しました。IP 範囲の重複により計画していたピアリングが妨げられ、ファイアウォール ルールはチームごとに異なり、ネットワーク エンジニアはプロジェクト間のトラフィックを把握できません。経営陣は、アプリケーション チームが所有せずに利用できる 1 つの集中管理されたネットワークと、パートナーのサービスへのプライベート接続を求めています。
+:::
 
-## 押さえておくべきこと
+## Shared VPC、ピアリング、Private Service Connect
 
 ### 共有 VPC
 
@@ -54,7 +74,7 @@ summary: "共有 VPC を使用してプロジェクト間でネットワーク�
 
 **Network Intelligence Center** には、Connectivity Tests、Network Topology、Performance Dashboard が含まれます。VPC フロー ログ、ファイアウォール ルール ロギング、パケット ミラーリングは、トラブルシューティングとセキュリティの証跡を提供します。
 
-## 実際の仕組み
+## CIDR を重複させずプロジェクトを接続する
 
 ホスト プロジェクトを作成し、2 つのサービス プロジェクトをアタッチします。組織またはフォルダーでの共有 VPC 管理者ロールが必要です。
 
@@ -126,7 +146,70 @@ gcloud compute routes list --filter="network:retail-vpc" --format="table(name,de
 
 集中管理によって責任分担も変わります。ネットワーク チームがサブネット、ルート、ファイアウォール ルールを所有するため、アプリケーション チームはポートを開放するためのルールを依頼する必要があります。これにはセルフサービス プロセスを導入します。ファイアウォール ルール用の Terraform リポジトリを用意してネットワーク チームがレビューし、サービス アカウントをターゲットにすることで各チームが自身のワークロードに対してのみポートを開放できるようにします。`compute.restrictSharedVpcSubnetworks` や `compute.restrictVpcPeering` などの組織ポリシー制約を使用して、プロジェクトが計画外の接続を作成しないようにします。
 
-## よくある落とし穴
+```oca-walkthrough
+{
+  "id": "ace-l-3-3-shared-vpc-psc",
+  "mode": "flow",
+  "platform": "Google Cloud VPC",
+  "title": "Shared VPC のホスト/サービスプロジェクト通信フロー",
+  "caption": "中央ホストプロジェクトがファイアウォールを一元管理しつつ複数サービスプロジェクトへサブネットを共有する流れ。",
+  "trademark": "Google Cloud ドキュメントに基づくシミュレーションです。Google Cloud、gcloud、Compute Engine、GKE、Cloud Storage、Cloud IAM は Google LLC の商標です。OpenCert Academy は Google と提携または推奨されていません。",
+  "nodes": [
+    {
+      "id": "host",
+      "label": "Host Project",
+      "sub": "net-hub-prod (VPC + FW)"
+    },
+    {
+      "id": "sub",
+      "label": "共有サブネット",
+      "sub": "europe-west1 /22"
+    },
+    {
+      "id": "svc",
+      "label": "Service Project",
+      "sub": "ecom-web-prod-4821"
+    },
+    {
+      "id": "psc",
+      "label": "Private Service Connect",
+      "sub": "プライベート API"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 中央 Host Project",
+      "note": "ネットワーク管理者が VPC、サブネット、Cloud Router、Cloud NAT、ファイアウォールを集中管理します。",
+      "activeNodes": [
+        "host"
+      ]
+    },
+    {
+      "label": "2. サブネット共有",
+      "note": "各サービスプロジェクトへ対象サブネット単位で compute.networkUser を付与します。",
+      "activeNodes": [
+        "sub"
+      ]
+    },
+    {
+      "label": "3. ワークロード配置",
+      "note": "アプリチームは自身のサービスプロジェクト内に VM や GKE を作成し共有サブネットへ接続します。",
+      "activeNodes": [
+        "svc"
+      ]
+    },
+    {
+      "label": "4. マネージド API 到達",
+      "note": "Private Service Connect が VPC ピアリングの非推移制約なしでプライベート接続を提供します。",
+      "activeNodes": [
+        "psc"
+      ]
+    }
+  ]
+}
+```
+
+## 運用上の注意点
 
 - **ピアリングが推移的であると思い込む。** すべてのペアを直接接続するか、プロキシまたは VPN を備えたハブを使用します。
 - **ホスト プロジェクト全体に `networkUser` を付与する。** サブネット レベルの付与を優先します。
@@ -135,19 +218,20 @@ gcloud compute routes list --filter="network:retail-vpc" --format="table(name,de
 - **組織なしで共有 VPC を使おうとする。** 利用できません。
 - **GKE サービス エージェントのロールが不足している。** ホスト プロジェクトでの権限エラーによりクラスタ作成が失敗します。
 
-## 試験のポイント
+:::warning VPC Network Peeringは推移的に経路を作らない
+VPC AがVPC Bとpeeringし、VPC BがVPC Cともpeeringしていても、VPC AのVMからVPC B経由でVPC CのVMへ自動的に到達することは**ありません**。AとCを直接peeringする、managed APIには**Private Service Connect**を使う、または専用network applianceやhub architectureを通してrouteします。
+:::
 
+:::predict 5つのapplication teamがIAMとbillingを分けるために各自のGoogle Cloud projectを必要としています。一方、中央network teamはすべてのsubnet、Cloud NAT、firewall ruleを一元管理したいと考えています。どのarchitectureが合いますか。
+**Shared VPC**です。VPCとsubnetを持つ中央の**host project**を作り、各teamのprojectを**service project**として接続します。teamごとに必要なsubnetだけで`roles/compute.networkUser`を付与します。
+:::
+
+VPC peeringでは接続するnetwork間で**CIDR blockが重複しないこと**が必要です。新しいdevelopmentまたはstaging VPCを作成する前に、subnet割り当てを共有IPAM表に記録します。
+
+:::exam-lens 試験で問われるポイント
 - 要件に応じて共有 VPC、ピアリング、または Private Service Connect を選択します。
 - 共有 VPC の管理およびサブネット利用に必要なロールを挙げます。
 - ピアリングの制限 (重複不可、非推移性、両側での作成) を説明します。
 - ルート、ファイアウォール、Connectivity Tests を使って到達可能性をトラブルシューティングします。
 - 限定公開の Google アクセスまたは PSC がパブリック経路を置き換えるケースを見分けます。
-
-## まとめ
-
-- 共有 VPC はネットワーク制御を一元化しつつ、各プロジェクトが独自のリソースと請求を保持できます。
-- ピアリングは 2 つのネットワークをプライベートに接続しますが、推移的ではなく重複しない範囲が必要です。
-- Private Service Connect はネットワーク全体を公開せずにサービスを公開します。
-- サブネット レベルの IAM により共有ネットワークを最小権限に保ちます。
-- Network Intelligence Center とフロー ログがトラブルシューティングの証跡を提供します。
-- あらゆる接続を行う前にアドレス空間を計画します。
+:::

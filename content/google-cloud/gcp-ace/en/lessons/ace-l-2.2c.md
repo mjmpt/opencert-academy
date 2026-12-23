@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 The retailer wants order events to reach three consumers at the same time: the warehouse system, an email service and an analytics pipeline. Order spikes during sales must not lose events, and the analytics team wants the events in BigQuery within a minute. A separate nightly job must clean a large file in Cloud Storage and load it into BigQuery. You design the flow with managed services.
+:::
 
-## What you need to know
+## Pub/Sub messaging and Dataflow pipelines
 
 ### Pub/Sub
 
@@ -67,7 +67,7 @@ Key behaviors:
 | Cloud Composer | Orchestrating many tasks with Apache Airflow |
 | Cloud Run functions | Light per-message processing |
 
-## How it works in practice
+## Wire an event-driven ingestion flow
 
 Create the topic and three subscriptions, one per consumer. The analytics subscription writes directly to BigQuery:
 
@@ -133,7 +133,7 @@ Compare this with alternatives. A direct call from the order service to each con
 
 Cost and location matter as well. Pub/Sub is billed on the volume of data published and delivered, and messages stay in Google's network, which keeps it regional-aware by default through message storage policies. You can restrict where messages are stored to meet residency rules. Dataflow bills for the worker resources used per second, so streaming jobs that run all day need right-sized workers and autoscaling limits.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Assuming exactly-once by default.** Plan for duplicates with idempotent handlers or message IDs.
 - **Not setting a dead-letter topic.** One malformed message can be retried forever.
@@ -142,19 +142,20 @@ Cost and location matter as well. Pub/Sub is billed on the volume of data publis
 - **Writing a custom pipeline when a template exists.** Use the templates first.
 - **Ignoring subscription backlog.** Alert on oldest unacked message age.
 
-## Exam focus
+:::warning Pub/Sub guarantees at-least-once delivery
+Downstream subscribers can occasionally receive the same Pub/Sub message more than once during retries or worker restarts. Design Cloud Run handlers and **Dataflow** pipelines to be **idempotent** (for example, using a unique event ID or upsert key) so duplicate deliveries never double-charge or double-insert rows.
+:::
 
+:::predict A reporting service expects every published event to trigger both a BigQuery archival pipeline and a real-time Slack alert service independently. How should you structure Pub/Sub?
+Attach **two separate subscriptions** to the same **Pub/Sub topic** (one for the archival pipeline, one for the alerting handler). Every subscription receives its own independent copy of every message published to that topic.
+:::
+
+When troubleshooting stuck ingestion pipelines, check subscription **backlog size** and **oldest unacked message age** in Cloud Monitoring first, and attach a **dead-letter topic** so poison-pill messages that fail repeatedly are captured for inspection instead of looping forever.
+
+:::exam-lens What the exam tests
 - Choose Pub/Sub for decoupled, asynchronous, fan-out messaging.
 - Choose pull or push by who controls the pace.
 - Recognise Dataflow as the managed Beam service for batch and streaming.
 - Pick a BigQuery subscription or a Dataflow template to land streams in BigQuery.
 - Read backlog and age metrics to diagnose slow consumers.
-
-## Summary
-
-- Topics fan out to independent subscriptions, each with its own copy of messages.
-- Delivery is at least once, so design idempotent consumers and use dead-letter topics.
-- Push suits HTTP endpoints; pull suits workers; BigQuery subscriptions skip code.
-- Dataflow runs Beam pipelines without servers, with ready-made templates.
-- Dataproc is for existing Spark and Hadoop jobs, Composer is for orchestration.
-- Monitor subscription backlog to see problems early.
+:::

@@ -1,16 +1,36 @@
 ---
 id: ace-l-2.3
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
 lang: pt-br
 title: "Redes VPC, sub-redes e endereçamento IP"
 summary: "Desenhe e crie redes VPC em modo personalizado e sub-redes, reserve endereços IP e use o Private Google Access."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vpc/docs/vpc
+    title: "VPC networks (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["auto mode", "custom mode"]
+  - url: https://cloud.google.com/vpc/docs/private-google-access
+    title: "Private Google Access (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["private google access"]
+  - url: https://cloud.google.com/compute/docs/regions-zones
+    title: "Regions and zones (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["region", "zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Um novo ambiente de produção precisa de uma rede. A empresa tem um intervalo local de 10.0.0.0/8 parcialmente em uso, planeja executar cargas de trabalho em duas regiões e quer VMs sem IP público que ainda consigam alcançar as APIs do Google. A rede padrão do novo projeto usa sub-redes criadas automaticamente, que se sobrepõem a partes do intervalo local. Você a substitui por um desenho planejado.
+:::
 
-## O que você precisa saber
+## Design de VPC, sub-redes e endereçamento IP
 
 ### Noções básicas de VPC
 
@@ -40,7 +60,7 @@ Uma VM sem IP externo não consegue alcançar as APIs do Google pela internet. A
 
 Planeje os intervalos em uma tabela antes de criar qualquer coisa. Mantenha os intervalos sem sobreposição com a rede local, com outras VPCs com as quais você possa fazer peering e entre si. Deixe espaço para crescer: um /24 comporta cerca de 250 VMs, e um cluster GKE pode precisar de intervalos secundários de /14 ou maiores, dependendo do número de Pods.
 
-## Como funciona na prática
+## Criar sub-redes em modo personalizado
 
 Crie a VPC personalizada e duas sub-redes regionais com Private Google Access, logs de fluxo e um intervalo secundário para o GKE:
 
@@ -112,7 +132,7 @@ Para o GKE, use clusters nativos de VPC com intervalos secundários nomeados na 
 
 Os logs de fluxo merecem uma menção. Ativar os VPC Flow Logs em uma sub-rede gera amostras de registros de tráfego para solução de problemas e análise de segurança, com um custo proporcional ao volume. Ative-os em sub-redes sensíveis com uma taxa de amostragem e escolhas de metadados que equilibrem custo e detalhe, e envie-os para um destino que a sua equipe de segurança controle.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Manter a rede default.** Ela tem regras amplas e intervalos sobrepostos. Substitua-a.
 - **Usar o modo automático em produção.** A sobreposição com a rede local quebra as ligações híbridas.
@@ -121,19 +141,18 @@ Os logs de fluxo merecem uma menção. Ativar os VPC Flow Logs em uma sub-rede g
 - **Presumir que as sub-redes são globais.** As sub-redes são regionais, enquanto a VPC é global.
 - **Liberar um IP estático reservado que está em uso por um registro de DNS.** Acompanhe as reservas.
 
-## Foco do exame
+:::warning As redes VPC são globais; as sub-redes são regionais
+Uma única VPC do Google Cloud abrange o mundo inteiro automaticamente, sem appliances de roteamento adicionais entre regiões. Cada sub-rede pertence a **uma região** e hospeda VMs em qualquer zona dessa região. Planeje intervalos CIDR sem sobreposição entre todas as sub-redes que possam vir a se conectar por peering com redes locais ou outras VPCs.
+:::
 
+:::predict Duas equipes criam VPCs em modo personalizado usando o intervalo de sub-rede padrão `10.128.0.0/20` em `us-central1`, pois parecia inofensivo nas anotações do laboratório. Mais tarde, tentam configurar **VPC Network Peering**. O que acontece?
+O peering falha imediatamente porque os intervalos IP das sub-redes **não podem se sobrepor** entre VPCs conectadas por peering. Renumere uma VPC antes de criar o peering ou reserve blocos CIDR exclusivos e sem sobreposição em uma planilha central de IPAM antes de criar sub-redes.
+:::
+
+:::exam-lens O que o exame testa
 - Escolha o modo personalizado em vez do automático e explique por quê.
 - Saiba que as VPCs são globais e as sub-redes são regionais.
 - Use o Private Google Access para que VMs sem IP externo alcancem as APIs do Google.
 - Crie redes, sub-redes e endereços reservados com o gcloud.
 - Planeje intervalos sem sobreposição para cenários híbridos e de peering.
-
-## Resumo
-
-- Uma VPC é global, e as sub-redes são regionais, com intervalos expansíveis.
-- Use o modo personalizado para produção e planeje os intervalos antes de criá-los.
-- Os IPs internos vêm das sub-redes; os IPs externos são opcionais e cobrados.
-- O Private Google Access dá às VMs privadas uma rota para as APIs do Google.
-- Os intervalos secundários dão suporte aos Pods e Services do GKE.
-- Remova a rede default quando a política permitir.
+:::

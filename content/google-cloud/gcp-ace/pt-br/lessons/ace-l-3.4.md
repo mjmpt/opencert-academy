@@ -1,16 +1,36 @@
 ---
 id: ace-l-3.4
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.4]
 lang: pt-br
 title: "Cloud Monitoring: métricas, painéis e o Ops Agent"
 summary: "Colete métricas do Google Cloud e das VMs, use escopos de métricas, crie painéis e entenda o que o Ops Agent acrescenta."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/monitoring/agent/ops-agent
+    title: "Ops Agent overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["ops agent"]
+  - url: https://cloud.google.com/monitoring/alerts
+    title: "Alerting overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["alerting polic"]
+  - url: https://cloud.google.com/monitoring/uptime-checks
+    title: "Uptime checks (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["uptime check"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 O líder de operações não consegue responder se a loja ficou lenta na sexta-feira. Os gráficos de CPU existem no console, mas ninguém vê o uso de memória ou de disco das VMs, as contagens de requisições da aplicação não existem e os painéis de cada equipe ficam em projetos diferentes. Você monta uma estrutura de monitoramento que mostra todos os projetos em um único lugar e coleta os dados que faltam.
+:::
 
-## O que você precisa saber
+## Métricas do Cloud Monitoring e Ops Agent
 
 ### O que o Cloud Monitoring coleta
 
@@ -38,7 +58,7 @@ Você pode emitir métricas de aplicação pela API do Cloud Monitoring, pelo Op
 
 Uma **verificação de disponibilidade** sonda uma URL pública, uma porta TCP ou um recurso da nuvem a partir de locais ao redor do mundo, em intervalos, e registra sucesso, latência e a data de expiração do certificado. As políticas de alerta podem disparar quando as verificações falham.
 
-## Como funciona na prática
+## Instrumentar VMs e criar painéis claros
 
 Instale o Ops Agent em uma VM e confirme que ele está rodando:
 
@@ -118,7 +138,70 @@ As três ferramentas respondem a perguntas diferentes. As métricas são número
 
 A retenção também é diferente. As métricas são mantidas por 24 meses em várias resoluções, com resolução mais fina para os dados recentes. Se você precisar manter o histórico de desempenho por anos ou cruzar métricas com dados de negócio, exporte-as ou use o Managed Service for Prometheus com armazenamento de longo prazo, e envie os agregados principais para o BigQuery. Mantenha os painéis em código, com arquivos JSON em um repositório, e aplique-os com `gcloud monitoring dashboards create`, para que um projeto reconstruído a partir do Terraform receba de volta os seus gráficos.
 
-## Armadilhas comuns
+```oca-walkthrough
+{
+  "id": "ace-l-3-4-monitoring-ops",
+  "mode": "flow",
+  "platform": "Google Cloud Observability",
+  "title": "Pipeline de telemetria com Ops Agent para painéis e alertas",
+  "caption": "Coleta de métricas de SO e logs de aplicação das VMs para Cloud Monitoring e Cloud Logging.",
+  "trademark": "Simulação ilustrativa baseada na documentação do Google Cloud. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage e Cloud IAM são marcas comerciais da Google LLC. A OpenCert Academy não é afiliada nem endossada pelo Google.",
+  "nodes": [
+    {
+      "id": "vm",
+      "label": "VM Compute Engine",
+      "sub": "Ops Agent instalado"
+    },
+    {
+      "id": "mon",
+      "label": "Cloud Monitoring",
+      "sub": "Memória, disco e métricas"
+    },
+    {
+      "id": "log",
+      "label": "Cloud Logging",
+      "sub": "Logs de sistema e app"
+    },
+    {
+      "id": "alert",
+      "label": "Política de alerta",
+      "sub": "Slack / PagerDuty / Email"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Ops Agent",
+      "note": "Métricas do hipervisor não mostram memória nem disco; instale o Ops Agent para telemetria do SO.",
+      "activeNodes": [
+        "vm"
+      ]
+    },
+    {
+      "label": "2. Ingestão de métricas",
+      "note": "O Cloud Monitoring armazena séries temporais para painéis entre projetos monitorados.",
+      "activeNodes": [
+        "mon"
+      ]
+    },
+    {
+      "label": "3. Ingestão de logs",
+      "note": "O Cloud Logging coleta logs estruturados e os envia para buckets, BigQuery, Pub/Sub ou Cloud Storage.",
+      "activeNodes": [
+        "log"
+      ]
+    },
+    {
+      "label": "4. Alertas de incidente",
+      "note": "Políticas avaliam limites ou métricas de log e notificam o canal de plantão.",
+      "activeNodes": [
+        "alert"
+      ]
+    }
+  ]
+}
+```
+
+## Pontos de atenção operacionais
 
 - **Esperar gráficos de memória sem o agente.** Eles não existem até que o agente seja instalado.
 - **Agente sem permissão.** A conta de serviço da VM precisa de papéis de gravação, ou os dados não chegam.
@@ -127,19 +210,18 @@ A retenção também é diferente. As métricas são mantidas por 24 meses em v�
 - **Métricas personalizadas com rótulos sem limite.** IDs de usuário como rótulos fazem o custo explodir.
 - **Esquecer os limites de retenção das métricas.** A análise de longo prazo pode exigir exportação para o BigQuery.
 
-## Foco do exame
+:::warning As métricas padrão do hypervisor não incluem uso de memória e disco da VM
+O Google Cloud Monitoring coleta automaticamente estatísticas de CPU e rede do hypervisor, mas **não** consegue acessar o sistema operacional convidado para medir uso de RAM, swap ou espaço livre no sistema de arquivos até que você instale o **Ops Agent** na VM.
+:::
 
+:::predict Uma equipe de operações quer um painel central do Cloud Monitoring com CPU e taxas de erro de doze projetos de produção, sem conceder a todos acesso a painéis separados de cada projeto. Qual recurso do Cloud Monitoring atende a isso?
+Configure um **Monitoring metrics scope** em um projeto central dedicado à observabilidade e adicione os doze projetos de produção como **monitored projects**.
+:::
+
+:::exam-lens O que o exame testa
 - Saiba o que é coletado automaticamente e o que precisa do Ops Agent.
 - Use um escopo de métricas para monitorar vários projetos juntos.
 - Monte gráficos com filtros, alinhadores e redutores.
 - Escolha métricas baseadas em logs para sinais que existem apenas nos logs.
 - Use verificações de disponibilidade para a disponibilidade externa.
-
-## Resumo
-
-- Os serviços do Google informam métricas automaticamente; a memória e o disco do convidado precisam do Ops Agent.
-- Um projeto de escopo agrega os projetos monitorados em uma única visão.
-- Os painéis usam séries temporais filtradas e agregadas, e podem ser guardados como JSON.
-- Métricas baseadas em logs e métricas personalizadas preenchem as lacunas.
-- As verificações de disponibilidade medem o que os usuários sentem de fora.
-- Dê aos agentes os papéis corretos da conta de serviço.
+:::

@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A media company keeps product photos that are read all day, monthly invoices that are read rarely and legal records that must be kept for years. An agency also needs to upload a few files for one week without having a Google account. You choose locations and storage classes, set access, and give the agency a safe way to upload.
+:::
 
-## What you need to know
+## Storage classes, locations and access control
 
 ### Buckets and objects
 
@@ -75,7 +75,7 @@ For temporary access without a Google account use a **signed URL**, which grants
 
 Data is encrypted at rest by default with Google-managed keys. You can use **customer-managed encryption keys (CMEK)** from Cloud KMS when policy requires control of the key.
 
-## How it works in practice
+## Create and secure a Cloud Storage bucket
 
 Create three buckets for the three data types, with uniform access and public access prevention:
 
@@ -152,7 +152,7 @@ Consider the agency upload. A signed URL for a single object is fine for one fil
 
 Cost thinking also belongs here. Storage charges per GB-month, operations such as reads and writes cost per thousand, and data leaving Google Cloud to the internet or to another continent has a network charge. A bucket in `EU` that serves a US audience through a CDN will cost more in egress than the storage saves, so Cloud CDN or a closer location may be the better design. Reading data from compute in the same region is free of egress charges, which is one more reason to keep buckets and workloads together.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Choosing a location by guesswork.** It cannot be changed. Decide on residency and latency first.
 - **Putting frequently read data into Archive.** Retrieval charges and minimum durations make it expensive.
@@ -161,19 +161,10 @@ Cost thinking also belongs here. Storage charges per GB-month, operations such a
 - **Treating prefixes as folders.** Renaming a "folder" copies every object under it.
 - **Forgetting that bucket names are global.** Names can be taken, and a deleted name may not be immediately reusable by you.
 
-## Exam focus
-
+:::exam-lens What the exam tests
 - Match a data access pattern to a storage class and a location type.
 - Recognize that uniform bucket-level access removes ACLs and that IAM roles then decide.
 - Provide temporary access with a signed URL.
 - Use `gcloud storage` commands for create, copy, list and IAM changes.
 - Know that bucket location and name are immutable.
-
-## Summary
-
-- Buckets have a permanent location and name, and objects are immutable.
-- All classes are equally fast to read; cost and minimum duration differ.
-- Autoclass and lifecycle rules reduce manual class management.
-- Uniform bucket-level access and public access prevention keep control in IAM.
-- Signed URLs give short-lived access without an account.
-- Choose the transfer tool by dataset size and source.
+:::

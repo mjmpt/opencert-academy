@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 The operations team clicks through the console to find which VMs have no labels, and last week someone stopped the wrong VM because two browser tabs pointed at different projects. You are asked to give the team a repeatable, scriptable way to inspect and change resources, with safe defaults and a way to run jobs from a pipeline without a person signing in.
+:::
 
-## What you need to know
+## gcloud configurations, Cloud Shell and automation
 
 ### Tools for programmatic access
 
@@ -60,7 +60,7 @@ The caller needs `roles/iam.serviceAccountTokenCreator` on that service account.
 
 gcloud has a consistent grammar: `gcloud <service> <resource> <verb>`, for example `gcloud compute instances list`. Properties come from the active configuration or from flags such as `--project`. Output is controlled by `--format` (table, json, yaml, value, csv) and trimmed with `--filter`, which runs on the client after retrieval, and `--limit` and `--sort-by`.
 
-## How it works in practice
+## Script reliable multi-project queries
 
 Make the right project impossible to confuse. Create a configuration per environment, and show it in the prompt:
 
@@ -126,7 +126,66 @@ Quotas and rate limits also apply to API calls. A script that loops over hundred
 
 Decide early where an operation should live. A one-time fix belongs in a script you review and then throw away. A recurring task such as nightly VM shutdown belongs in a managed schedule like the instance schedule above, Cloud Scheduler or a Cloud Run job, not on someone's laptop crontab. A change to long-lived infrastructure belongs in Terraform so that the next apply does not undo it. Mixing these, for example editing a Terraform-managed VM with a script, is how drift begins.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ace-l-2-4-gcloud-cli",
+  "type": "terminal",
+  "title": "Manage gcloud configurations, filters, and formatting",
+  "prompt": "List gcloud configurations, switch to prod, list running VMs using a filter, and print only instance names and zones.",
+  "trademark": "Illustrative browser simulation based on Google Cloud documentation. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage, and Cloud IAM are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google.",
+  "promptText": "ops$",
+  "hostTitle": "gcloud CLI automation lab",
+  "envBadge": "gcloud CLI simulation",
+  "welcome": "Practice multi-environment gcloud configurations and structured --filter/--format flags.",
+  "helpText": "Use Hint for exact commands supported in this simulated console.",
+  "commands": {
+    "gcloud config configurations list": "NAME     IS_ACTIVE  ACCOUNT               PROJECT\ndefault  True       ops@retail.example    ecom-web-dev-4822\nprod     False      ops@retail.example    ecom-web-prod-4821",
+    "gcloud config configurations activate prod": "Activated [prod].",
+    "gcloud compute instances list --filter=\"status=RUNNING\"": "NAME       ZONE            MACHINE_TYPE   STATUS\nweb-eu-1   europe-west1-b  e2-medium      RUNNING\nweb-eu-2   europe-west1-c  e2-medium      RUNNING",
+    "gcloud compute instances list --format=\"value(name,zone)\"": "web-eu-1\teurope-west1-b\nweb-eu-2\teurope-west1-c"
+  },
+  "tasks": [
+    {
+      "id": "cfgs",
+      "prompt": "List available gcloud named configurations.",
+      "hint": "gcloud config configurations list",
+      "accept": [
+        "^gcloud config configurations list$"
+      ],
+      "success": "Both default (dev) and prod configurations are listed."
+    },
+    {
+      "id": "activate",
+      "prompt": "Activate the prod gcloud configuration.",
+      "hint": "gcloud config configurations activate prod",
+      "accept": [
+        "^gcloud config configurations activate prod$"
+      ],
+      "success": "Switched active context to prod (ecom-web-prod-4821)."
+    },
+    {
+      "id": "filter",
+      "prompt": "List running Compute Engine VMs with a status filter.",
+      "hint": "gcloud compute instances list --filter=\"status=RUNNING\"",
+      "accept": [
+        "^gcloud compute instances list --filter=\"status=RUNNING\"$"
+      ],
+      "success": "Two running EU web VMs returned."
+    },
+    {
+      "id": "fmt",
+      "prompt": "Output only VM names and zones with --format=\"value(name,zone)\".",
+      "hint": "gcloud compute instances list --format=\"value(name,zone)\"",
+      "accept": [
+        "^gcloud compute instances list --format=\"value\\(name,zone\\)\"$"
+      ],
+      "success": "Clean scriptable output ready for automation pipes."
+    }
+  ]
+}
+```
+
+## Operational gotchas to watch for
 
 - **Running scripts in whatever configuration happens to be active.** Set `--project` explicitly in scripts or use named configurations.
 - **Using `--filter` and expecting server-side filtering.** It runs after the data comes back, so very large listings are still slow.
@@ -135,19 +194,24 @@ Decide early where an operation should live. A one-time fix belongs in a script 
 - **Treating Cloud Shell as a server.** It is per-user, temporary compute with limited persistence.
 - **Pasting commands without reading flags.** A missing `--zone` prompts or picks defaults you did not intend.
 
-## Exam focus
+:::warning Always confirm active gcloud configuration before mutating resources
+Running `gcloud compute instances delete` inside a forgotten production configuration can cause an immediate outage. Use named configurations (`gcloud config configurations activate <name>`) and pass `--project` explicitly inside shared scripts and runbooks.
+:::
 
+:::predict You need to run a quick `gcloud` check against 30 projects in an automated shell script without modifying your local active `gcloud` configuration. What flag keeps the command isolated?
+Pass `--project=PROJECT_ID` (and `--format="value(name)"` for clean parsing) directly on each `gcloud` invocation rather than calling `gcloud config set project` repeatedly in the loop.
+:::
+
+Leverage **Cloud Shell** when working from a fresh laptop: it ships pre-authenticated with `gcloud`, `kubectl`, `terraform`, and a 5 GB persistent home directory, though remember its VM itself resets after inactivity.
+
+Commit shared `gcloud` helper scripts alongside README usage examples so new engineers run read-only diagnostics reliably without accidentally targeting the wrong project or default zone.
+
+Test every automation flag with `--dry-run` or read-only `list` filters first before piping resource IDs into state-changing `delete` or `update` commands.
+
+:::exam-lens What the exam tests
 - Choose the right tool for an interactive, scripted or application task.
 - Select an authentication method for each environment: user, attached service account, federation or impersonation.
 - Create and switch gcloud configurations safely.
 - Use `--format` and `--filter` to answer operational questions.
 - Know what Cloud Shell and Cloud Code provide.
-
-## Summary
-
-- Use gcloud, `gcloud storage`, `bq` and `kubectl` for scripted work, and the console for exploring.
-- Authenticate with attached service accounts on Google Cloud and federation outside it.
-- Configurations keep account, project and region together and avoid wrong-project mistakes.
-- `--format`, `--filter` and `--log-http` make gcloud scriptable and transparent.
-- Cloud Shell and Cloud Code bring tools to the browser and the IDE.
-- Avoid key files; impersonate or federate.
+:::

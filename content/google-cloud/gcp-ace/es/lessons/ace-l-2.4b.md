@@ -1,16 +1,32 @@
 ---
 id: ace-l-2.4b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.4]
 lang: es
 title: "Infraestructura como código con Terraform e Infrastructure Manager"
 summary: "Describa la infraestructura en Terraform, ejecute plan y apply con seguridad usando estado remoto, y entiende cómo encajan Infrastructure Manager y Config Connector."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/docs/terraform/get-started-with-terraform
+    title: "Get started with Terraform on Google Cloud (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["terraform"]
+  - url: https://cloud.google.com/infrastructure-manager/docs/overview
+    title: "Infrastructure Manager overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["infrastructure manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Tres entornos se construyeron a mano y se desviaron entre sí: en staging hay una regla de cortafuegos que no tiene producción, lo que ocultó un error hasta la publicación. Le piden definir la red, una VM y un bucket como código, revisar los cambios en pull requests y aplicar la misma definición a los tres entornos con tamaños distintos.
+:::
 
-## Lo que necesita saber
+## Flujos Terraform e Infrastructure Manager
 ### Por qué infraestructura como código
 
 La **infraestructura como código (IaC)** mantiene el estado deseado de los recursos en archivos bajo control de versiones. Revisiones, historial, repetibilidad y la capacidad de reconstruir un entorno se derivan de ello. Google Cloud admite varios enfoques.
@@ -40,7 +56,7 @@ Terraform se autentica con ADC. En las canalizaciones, usa Workload Identity Fed
 
 **Infrastructure Manager** toma una configuración de Terraform desde un bucket de Cloud Storage o un repositorio Git, la ejecuta con una cuenta de servicio que usted especifica y registra el **despliegue** con sus revisiones y su estado. Ofrece una forma nativa de Google Cloud para aplicar Terraform sin ejecutar su propio ejecutor, y admite previsualizaciones.
 
-## Cómo funciona en la práctica
+## Planificar, aplicar y revisar desviaciones
 
 Una configuración pequeña para un entorno:
 
@@ -153,7 +169,7 @@ Añada comprobaciones automáticas a la canalización. `terraform validate` dete
 
 Google publica los módulos de **Cloud Foundation Toolkit**, por ejemplo para proyectos, VPC y GKE. Codifican ajustes recomendados y ahorran escribir todo desde cero. Lea las entradas y los valores predeterminados de un módulo antes de usarlo, porque un valor predeterminado puede no coincidir con su política. Cuando solo necesita un recurso, un bloque de recurso normal es más claro que un módulo.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Guardar el estado en un portátil.** Use un backend remoto, con bloqueo y acceso restringido.
 - **Editar recursos en la consola después de que Terraform los creara.** Eso crea desviación.
@@ -162,19 +178,18 @@ Google publica los módulos de **Cloud Foundation Toolkit**, por ejemplo para pr
 - **Aplicar sin leer el plan.** El reemplazo de una base de datos o de un disco puede destruir datos.
 - **Usar credenciales de propietario amplias en la canalización.** Dé al desplegador solo los roles que necesita.
 
-## Enfoque del examen
+:::warning Proteja el estado de Terraform como si fueran credenciales de producción
+Los archivos de estado de Terraform pueden contener metadatos sensibles, ID de recursos e incluso secretos generados. Guarde el estado de forma remota en un bucket de Cloud Storage **cifrado y con versiones**, con acceso IAM restringido y bloqueo del estado habilitado. No lo guarde en una carpeta local del portátil ni en un repositorio Git público.
+:::
 
+:::predict Dos ingenieros ejecutan `terraform apply` al mismo tiempo contra un archivo de estado local, crean subredes duplicadas y dejan el estado desviado. ¿Qué función de Google Cloud ayuda a evitarlo en un flujo de equipo?
+Use un **backend remoto de GCS** (o la ejecución administrada de **Infrastructure Manager**) con bloqueo habilitado. Así las aplicaciones concurrentes se serializan y todos planifican sobre una única fuente de verdad.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Explique el flujo init, plan, apply y el papel del estado.
 - Elija Terraform o Infrastructure Manager para un aprovisionamiento repetible en lugar de scripts improvisados.
 - Lea un plan buscando reemplazos y desviaciones.
 - Mantenga el estado remoto y las credenciales sin claves.
 - Reconoce Config Connector como la opción de estilo Kubernetes.
-
-## Resumen
-
-- La IaC hace que los entornos sean repetibles, revisables y auditables.
-- Terraform planifica los cambios frente al estado registrado; para los equipos es obligatorio un estado remoto con bloqueo.
-- Infrastructure Manager ejecuta Terraform como servicio gestionado por Google.
-- Las variables y los módulos reutilizan una misma definición en varios entornos.
-- Importar trae los recursos existentes bajo gestión.
-- Revise los planes y evite las ediciones manuales para que no entre la desviación.
+:::

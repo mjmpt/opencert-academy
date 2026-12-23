@@ -1,16 +1,44 @@
 ---
 id: ace-l-3.1c
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.1]
 lang: pt-br
 title: "Operando GKE e Cloud Run em produção"
 summary: "Atualize clusters, escale e diagnostique cargas de trabalho e gerencie revisões, tráfego e configuração do Cloud Run."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler
+    title: "Horizontal Pod autoscaling (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["horizontal pod autoscaler"]
+  - url: https://cloud.google.com/run/docs/managing/revisions
+    title: "Managing revisions (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["revision"]
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/choose-cluster-mode
+    title: "Compare GKE Autopilot and Standard (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["autopilot", "standard"]
+  - url: https://docs.cloud.google.com/artifact-registry/docs/analysis
+    title: "Artifact Analysis for container images"
+    checked: 2026-12-23
+    expect: ["vulnerability scanning"]
+  - url: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler
+    title: "About GKE cluster autoscaling"
+    checked: 2026-12-23
+    expect: ["node pools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Um Pod do GKE fica reiniciando depois de uma versão, um pool de nós precisa de máquinas maiores antes de uma promoção, e a API de formulários no Cloud Run retorna erros para 5 por cento das requisições depois de uma implantação. Você precisa de um método para encontrar a causa rapidamente, de uma forma segura de alterar a capacidade e de uma maneira de voltar para a última versão boa.
+:::
 
-## O que você precisa saber
+## Operação diária de GKE e Cloud Run
 
 ### Lendo o estado de uma carga de trabalho Kubernetes
 
@@ -38,7 +66,7 @@ O GKE atualiza primeiro o plano de controle e depois os nós. Os **canais de lan
 
 Toda implantação cria uma **revisão**. O serviço envia tráfego para a **revisão mais recente** ou para uma porcentagem fixa entre várias. Você pode marcar uma revisão para dar a ela uma URL privada para testes antes que ela receba tráfego. Alterar uma variável de ambiente ou um limite de memória também cria uma nova revisão. Os logs e as métricas são por revisão, e é assim que você compara um canário com a versão estável. As principais métricas incluem contagem de requisições, latência de requisições, número de instâncias de contêiner e utilização de CPU e memória.
 
-## Como funciona na prática
+## Implantar, inspecionar e recuperar workloads
 
 Diagnostique o Pod que está travando:
 
@@ -107,7 +135,66 @@ Use o Google Cloud Observability para as duas plataformas. Por padrão, o GKE en
 
 Os alertas devem refletir a experiência do usuário: uma taxa de erro acima de um limite, uma latência no percentil 95 acima de um valor, ou um aumento no número de reinicializações dos Pods. Associe uma política de alerta a um canal de notificação para a equipe de plantão. Durante uma versão, observe a nova revisão ou o ReplicaSet por dez minutos antes de mover todo o tráfego, porque muitas falhas só aparecem sob carga real. Documente o comando de rollback ao lado do comando de implantação no runbook, para que a pessoa de plantão não precise procurá-lo sob pressão.
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "ace-l-3-1c-gke-kubectl",
+  "type": "terminal",
+  "title": "Diagnosticar um rollout travado no GKE",
+  "prompt": "Verifique o status do rollout, liste Pods em checkout, leia os logs anteriores e reverta a revisão.",
+  "trademark": "Simulação ilustrativa baseada na documentação do Google Cloud. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage e Cloud IAM são marcas comerciais da Google LLC. A OpenCert Academy não é afiliada nem endossada pelo Google.",
+  "promptText": "gke-admin$",
+  "hostTitle": "Laboratório kubectl no GKE",
+  "envBadge": "Simulação kubectl / GKE",
+  "welcome": "Um rollout travou no namespace checkout. Inspecione as evidências antes de reverter.",
+  "helpText": "Use Hint para os comandos exatos suportados neste console.",
+  "commands": {
+    "kubectl -n checkout rollout status deployment/cart": "Waiting for deployment \"cart\" rollout to finish: 1 old replicas are pending termination...",
+    "kubectl -n checkout get pods -l app=cart": "NAME                    READY   STATUS             RESTARTS   AGE\ncart-6c9d8f4b2-k8x2p    1/1     Running            0          3d\ncart-7b4f9c1d5-m9p4q    0/1     CrashLoopBackOff   4          3m",
+    "kubectl -n checkout logs cart-7b4f9c1d5-m9p4q --previous": "Error: missing required env var PAYMENT_API_URL",
+    "kubectl -n checkout rollout undo deployment/cart": "deployment.apps/cart rolled back"
+  },
+  "tasks": [
+    {
+      "id": "status",
+      "prompt": "Verifique o status do rollout de deployment/cart em checkout.",
+      "hint": "kubectl -n checkout rollout status deployment/cart",
+      "accept": [
+        "^kubectl -n checkout rollout status deployment/cart$"
+      ],
+      "success": "O rollout aguarda porque a nova réplica não está pronta."
+    },
+    {
+      "id": "pods",
+      "prompt": "Liste Pods com label app=cart em checkout.",
+      "hint": "kubectl -n checkout get pods -l app=cart",
+      "accept": [
+        "^kubectl -n checkout get pods -l app=cart$"
+      ],
+      "success": "O novo Pod está em CrashLoopBackOff enquanto o antigo segue Running."
+    },
+    {
+      "id": "logs",
+      "prompt": "Leia os logs anteriores do Pod cart-7b4f9c1d5-m9p4q.",
+      "hint": "kubectl -n checkout logs cart-7b4f9c1d5-m9p4q --previous",
+      "accept": [
+        "^kubectl -n checkout logs cart-7b4f9c1d5-m9p4q --previous$"
+      ],
+      "success": "Variável de ambiente ausente PAYMENT_API_URL identificada."
+    },
+    {
+      "id": "undo",
+      "prompt": "Reverta deployment/cart no namespace checkout.",
+      "hint": "kubectl -n checkout rollout undo deployment/cart",
+      "accept": [
+        "^kubectl -n checkout rollout undo deployment/cart$"
+      ],
+      "success": "Deployment revertido enquanto o ConfigMap é corrigido."
+    }
+  ]
+}
+```
+
+## Pontos de atenção operacionais
 
 - **Depurar antes de reverter.** Em produção, restaure o serviço primeiro e investigue depois.
 - **Não ter uma sondagem de prontidão.** O tráfego chega a Pods que não estão prontos, e as primeiras requisições falham.
@@ -116,19 +203,22 @@ Os alertas devem refletir a experiência do usuário: uma taxa de erro acima de 
 - **Presumir que uma mudança de variável de ambiente no Cloud Run não é uma implantação.** Ela cria uma revisão e pode alterar o comportamento.
 - **Ignorar os PodDisruptionBudgets durante as atualizações.** Todas as réplicas podem ser removidas juntas.
 
-## Foco do exame
+:::warning Verifique a revisão do Cloud Run antes de transferir todo o tráfego
+Uma implantação no Cloud Run cria uma revisão imutável. Envie uma pequena parte do tráfego, por exemplo 10%, para a revisão nova. Verifique a taxa de erros e a latência p95 por revisão antes da promoção. Mantenha a revisão anterior disponível para reversão.
+:::
 
+:::predict Um Deployment no GKE com maxUnavailable em zero recebe uma imagem que falha na inicialização. Por que as réplicas anteriores ainda atendem requisições?
+A verificação de prontidão mantém os Pods com falha fora do tráfego do Service. A atualização gradual preserva as réplicas disponíveis enquanto as novas não atingem o estado Ready. Use `kubectl` para examinar eventos e logs anteriores. Depois de confirmar que a atualização causou a falha, use `kubectl rollout undo` para voltar à última versão funcional.
+:::
+
+Ajuste as solicitações de CPU e memória às necessidades dos Pods. Horizontal Pod Autoscaling ajusta a quantidade de réplicas. No GKE Standard, o escalonamento automático do cluster pode redimensionar os pools de nós de acordo com as solicitações dos Pods. No Autopilot, o GKE gerencia o provisionamento e a capacidade dos nós. Verifique se o Cloud Logging recebe stdout e stderr. Registre o Deployment ou a revisão afetada.
+
+Use tempos medidos de inicialização para configurar as sondas e compare os limites de instâncias do Cloud Run com a capacidade de conexão do banco. Durante a implantação, registre a taxa de erros e a latência p95. Inclua no runbook os comandos de reversão, os painéis e os contatos de plantão. Armazene as imagens no Artifact Registry, habilite a verificação de vulnerabilidades pelo Artifact Analysis e analise os resultados antes da implantação.
+
+:::exam-lens O que o exame testa
 - Diagnostique estados de Pods e escolha a ação corretiva.
 - Redimensione ou substitua pools de nós sem perder disponibilidade.
 - Reverta uma implantação ou direcione o tráfego do Cloud Run para uma revisão anterior.
 - Saiba o que as sondagens fazem e por que a prontidão importa.
 - Use logs e métricas por revisão para comparar versões.
-
-## Resumo
-
-- Use get, describe e logs para descobrir por que um Pod se comporta mal.
-- As sondagens decidem prontidão e reinicializações; os PodDisruptionBudgets protegem a capacidade durante as atualizações.
-- Os tipos de máquina de um pool de nós são trocados criando um novo pool e esvaziando o antigo.
-- Os canais de lançamento e as janelas de manutenção definem o momento das atualizações.
-- As revisões do Cloud Run tornam o rollback uma mudança de tráfego.
-- Reverta primeiro e depois investigue com logs e métricas.
+:::

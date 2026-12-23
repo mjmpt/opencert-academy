@@ -1,16 +1,36 @@
 ---
 id: ace-l-3.3
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.3]
 lang: es
 title: "Gestionar redes: Shared VPC, peering y Private Service Connect"
 summary: "Comparta redes entre proyectos con Shared VPC, conecte VPC con peering, publica servicios de forma privada y diagnostica la conectividad."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vpc/docs/shared-vpc
+    title: "Shared VPC (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["shared vpc", "host project"]
+  - url: https://cloud.google.com/vpc/docs/vpc-peering
+    title: "VPC Network Peering (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["peering"]
+  - url: https://cloud.google.com/vpc/docs/private-google-access
+    title: "Private Google Access (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["private google access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 El minorista tiene ahora doce proyectos repartidos en tres departamentos, y cada uno creó su propia VPC. Los rangos solapados bloquean un peering previsto, las reglas de cortafuegos difieren entre equipos y el ingeniero de red no puede ver el tráfico entre proyectos. La dirección quiere una red gestionada de forma centralizada que los equipos de aplicaciones usen sin ser sus propietarios, además de una conexión privada con el servicio de un socio.
+:::
 
-## Lo que necesita saber
+## Shared VPC, peering y Private Service Connect
 ### Shared VPC
 
 **Shared VPC** permite que una organización conecte recursos de varios proyectos a una misma red VPC que vive en un **proyecto host**. Los proyectos que la usan son **proyectos de servicio**. Las subredes pertenecen a la red del proyecto host, y los recursos de los proyectos de servicio, como VM y clústeres de GKE, obtienen IP internas de esas subredes. Los ingenieros centrales de red y seguridad gestionan las subredes, las reglas de cortafuegos, las rutas y la VPN en el proyecto host, y los equipos de aplicaciones crean recursos en sus propios proyectos de servicio, con su propia facturación, IAM y cuotas.
@@ -53,7 +73,7 @@ Las concesiones `networkUser` a nivel de subred son el diseño de mínimo privil
 
 **Network Intelligence Center** incluye Connectivity Tests, Network Topology y el panel de rendimiento. Los registros de flujo de VPC, el registro de reglas de cortafuegos y el duplicado de paquetes ofrecen evidencias para la resolución de problemas y la seguridad.
 
-## Cómo funciona en la práctica
+## Conectar proyectos sin solapar CIDRs
 
 Cree el proyecto host y asocie dos proyectos de servicio. Necesita el rol Shared VPC Admin en la organización o en la carpeta:
 
@@ -86,7 +106,7 @@ Conecte por peering dos VPC independientes. El comando debe ejecutarse en ambos 
 gcloud compute networks peerings create to-partner --network=retail-vpc \
   --peer-project=partner-prod-1 --peer-network=partner-vpc \
   --import-custom-routes --export-custom-routes
-# el socio ejecuta el comando espejo desde su proyecto
+# the partner runs the mirror command from their project
 gcloud compute networks peerings list --network=retail-vpc
 ```
 
@@ -125,7 +145,70 @@ El minorista no puede cambiar de golpe. Un plan realista tiene cuatro pasos. Pri
 
 La centralización también cambia las responsabilidades. El equipo de red es propietario de las subredes, las rutas y las reglas de cortafuegos, así que los equipos de aplicaciones deben pedir una regla para abrir un puerto. Resuélvalo con un proceso de autoservicio: un repositorio de Terraform para las reglas de cortafuegos revisado por el equipo de red, con destinos por cuenta de servicio para que cada equipo abra puertos solo para sus propias cargas. Use restricciones de política de organización como `compute.restrictSharedVpcSubnetworks` y `compute.restrictVpcPeering` para impedir que los proyectos creen conexiones no planificadas.
 
-## Errores comunes
+```oca-walkthrough
+{
+  "id": "ace-l-3-3-shared-vpc-psc",
+  "mode": "flow",
+  "platform": "Google Cloud VPC",
+  "title": "Flujo de enrutamiento con Shared VPC y proyectos de servicio",
+  "caption": "Cómo un proyecto host central comparte subredes con varios proyectos de servicio manteniendo el firewall centralizado.",
+  "trademark": "Simulación ilustrativa basada en documentación de Google Cloud. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage y Cloud IAM son marcas comerciales de Google LLC. OpenCert Academy no está afiliada ni respaldada por Google.",
+  "nodes": [
+    {
+      "id": "host",
+      "label": "Proyecto host",
+      "sub": "net-hub-prod (VPC + FW)"
+    },
+    {
+      "id": "sub",
+      "label": "Subred compartida",
+      "sub": "europe-west1 /22"
+    },
+    {
+      "id": "svc",
+      "label": "Proyecto de servicio",
+      "sub": "ecom-web-prod-4821"
+    },
+    {
+      "id": "psc",
+      "label": "Private Service Connect",
+      "sub": "APIs privadas"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Proyecto host central",
+      "note": "El equipo de red administra VPCs, subredes, Cloud Router, Cloud NAT y firewall en un proyecto central.",
+      "activeNodes": [
+        "host"
+      ]
+    },
+    {
+      "label": "2. Compartir subredes",
+      "note": "Conceda compute.networkUser en subredes específicas a cada proyecto de servicio.",
+      "activeNodes": [
+        "sub"
+      ]
+    },
+    {
+      "label": "3. Desplegar cargas",
+      "note": "Los equipos crean VMs y clústeres GKE en su propio proyecto de servicio conectado a la subred compartida.",
+      "activeNodes": [
+        "svc"
+      ]
+    },
+    {
+      "label": "4. Alcanzar APIs gestionadas",
+      "note": "Private Service Connect expone endpoints privados sin límites de transitividad del peering VPC.",
+      "activeNodes": [
+        "psc"
+      ]
+    }
+  ]
+}
+```
+
+## Puntos críticos operativos
 
 - **Suponer que el peering es transitivo.** Conecte cada pareja o use un concentrador con proxy o VPN.
 - **Conceder `networkUser` sobre todo el proyecto host.** Prefiere las concesiones a nivel de subred.
@@ -134,19 +217,18 @@ La centralización también cambia las responsabilidades. El equipo de red es pr
 - **Usar Shared VPC sin una organización.** No está disponible.
 - **Faltan los roles del agente de servicio de GKE.** La creación del clúster falla con errores de permisos en el proyecto host.
 
-## Enfoque del examen
+:::warning VPC Network Peering no es transitivo
+Si la VPC A tiene peering con la VPC B y la VPC B tiene peering con la VPC C, las VM de A **no pueden** llegar automáticamente a las VM de C a través de B. Conecte A directamente con C, use **Private Service Connect** para API administradas o enrute mediante un dispositivo de red o una arquitectura de hub dedicada.
+:::
 
+:::predict Cinco equipos de aplicaciones necesitan un proyecto de Google Cloud propio para separar IAM y facturación, pero un equipo central de redes debe controlar todas las subredes, Cloud NAT y las reglas de firewall. ¿Qué arquitectura encaja?
+**Shared VPC**. Cree un **proyecto host** central que contenga la VPC y sus subredes, adjunte cada proyecto de equipo como **proyecto de servicio** y conceda `roles/compute.networkUser` solo en las subredes que necesita cada equipo.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Elija Shared VPC, peering o Private Service Connect a partir del requisito.
 - Nombre los roles de administración de Shared VPC y de uso de subredes.
 - Enuncie los límites del peering: solapamiento, no transitividad y creación en ambos lados.
 - Diagnostique la accesibilidad con rutas, cortafuegos y Connectivity Tests.
 - Reconoce cuándo Private Google Access o PSC sustituyen a las rutas públicas.
-
-## Resumen
-
-- Shared VPC centraliza el control de la red mientras los proyectos conservan sus recursos y su facturación.
-- El peering conecta dos redes de forma privada, pero no es transitivo y necesita rangos únicos.
-- Private Service Connect publica servicios sin exponer redes enteras.
-- El IAM a nivel de subred mantiene las redes compartidas con mínimo privilegio.
-- Network Intelligence Center y los registros de flujo aportan evidencias.
-- Planifique el espacio de direcciones antes de cualquier conexión.
+:::

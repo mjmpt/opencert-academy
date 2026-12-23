@@ -1,16 +1,36 @@
 ---
 id: ace-l-2.1b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.1]
 lang: es
 title: "Google Kubernetes Engine: Autopilot, Standard y cargas de trabajo"
 summary: "Planifique y cree clústeres de GKE, elija Autopilot o Standard, y despliegue y exponga una carga de trabajo con kubectl."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/choose-cluster-mode
+    title: "Compare GKE Autopilot and Standard (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["autopilot", "standard"]
+  - url: https://cloud.google.com/kubernetes-engine/docs/how-to/creating-an-autopilot-cluster
+    title: "Create an Autopilot cluster (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud container clusters create-auto"]
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler
+    title: "Horizontal Pod autoscaling (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["horizontal pod autoscaler"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 El servicio de catálogo de un minorista está empaquetado como contenedor y necesita ejecutar varias réplicas, publicar nuevas versiones sin tiempo de inactividad y escalar durante las rebajas. El equipo tiene poca experiencia con Kubernetes y no quiere gestionar nodos. Tiene que elegir un modo de GKE, crear el clúster, desplegar el servicio y exponerlo a internet mediante un balanceador de carga.
+:::
 
-## Lo que necesita saber
+## GKE Autopilot, Standard y cargas principales
 ### Lo que le ofrece GKE
 
 **Google Kubernetes Engine (GKE)** ejecuta Kubernetes por usted. Google opera el **plano de control** (servidor de API, planificador, etcd). Sus contenedores se ejecutan en **Pods** dentro de **nodos**, que son VM de Compute Engine. Describe el estado deseado en YAML (Deployments, Services, ConfigMaps) y Kubernetes lo mantiene: sustituye los Pods que fallan, despliega las versiones y escala las réplicas.
@@ -43,7 +63,7 @@ Autopilot es el valor predeterminado recomendado para la mayoría de las cargas.
 
 Existen tres niveles. El HPA escala los Pods. En modo Standard, el **cluster autoscaler** añade o quita nodos de un grupo cuando los Pods no pueden planificarse. En Autopilot, los nodos aparecen automáticamente cuando se planifican los Pods. Un **Vertical Pod Autoscaler** ajusta las solicitudes de recursos de un Pod.
 
-## Cómo funciona en la práctica
+## Desplegar y exponer una carga en GKE
 
 Cree un clúster Autopilot en una región:
 
@@ -104,7 +124,7 @@ Cuando el Service muestra una IP externa, el balanceador de carga está listo. P
 ```bash
 kubectl set image deployment/catalog catalog=europe-west4-docker.pkg.dev/ecom-web-dev-4822/apps/catalog:1.5.0
 kubectl rollout status deployment/catalog
-kubectl rollout undo deployment/catalog     # si la nueva versión falla
+kubectl rollout undo deployment/catalog     # if the new version misbehaves
 ```
 
 Para un clúster Standard, el comando de creación define los ajustes de nodo, y puede añadir grupos especializados:
@@ -131,7 +151,70 @@ GKE actualiza el plano de control y los nodos por usted. Un **canal de versión*
 
 Los equipos suelen preguntar por qué ejecutar GKE si Cloud Run es más sencillo. La respuesta honesta es el control. GKE encaja con cargas que necesitan muchos servicios que colaboran entre sí con sidecars, una política de red personalizada, StatefulSets con volúmenes persistentes, GPU planificadas entre grupos, o una cadena de herramientas de Kubernetes ya existente (gráficos de Helm, operadores). Si el servicio es un contenedor sin estado que responde peticiones HTTP, Cloud Run suele exigir menos esfuerzo. En el examen, un requisito que nombra objetos de Kubernetes, grupos de nodos o kubectl apunta a GKE, y un requisito de no gestionar infraestructura y de escalar a cero apunta a Cloud Run.
 
-## Errores comunes
+```oca-walkthrough
+{
+  "id": "ace-l-2-1b-gke-deployment",
+  "mode": "flow",
+  "platform": "Google Kubernetes Engine (GKE)",
+  "title": "Flujo de despliegue en GKE: Deployment, ReplicaSet, Pod y Service",
+  "caption": "Cómo un Deployment declarativo gestiona ReplicaSets y Pods detrás de un Service en GKE Autopilot o Standard.",
+  "trademark": "Simulación ilustrativa basada en documentación de Google Cloud. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage y Cloud IAM son marcas comerciales de Google LLC. OpenCert Academy no está afiliada ni respaldada por Google.",
+  "nodes": [
+    {
+      "id": "dep",
+      "label": "Deployment",
+      "sub": "Réplicas e imagen"
+    },
+    {
+      "id": "rs",
+      "label": "ReplicaSet",
+      "sub": "Plantilla versionada"
+    },
+    {
+      "id": "pod",
+      "label": "Pods",
+      "sub": "Programados en nodos GKE"
+    },
+    {
+      "id": "svc",
+      "label": "Service / LB",
+      "sub": "Enrutamiento estable"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Aplicar Deployment",
+      "note": "Actualizar la imagen del contenedor crea una nueva revisión en el Deployment.",
+      "activeNodes": [
+        "dep"
+      ]
+    },
+    {
+      "label": "2. Crear ReplicaSet",
+      "note": "El controlador crea un nuevo ReplicaSet y lo escala manteniendo sanos los Pods anteriores.",
+      "activeNodes": [
+        "rs"
+      ]
+    },
+    {
+      "label": "3. Programar Pods",
+      "note": "GKE programa los Pods (Autopilot aprovisiona cómputo automáticamente) y espera los readiness probes.",
+      "activeNodes": [
+        "pod"
+      ]
+    },
+    {
+      "label": "4. Enrutar por Service",
+      "note": "Solo los Pods Ready ingresan al EndpointSlice del Service para un cambio sin tiempo de inactividad.",
+      "activeNodes": [
+        "svc"
+      ]
+    }
+  ]
+}
+```
+
+## Puntos críticos operativos
 
 - **Omitir las solicitudes de recursos en Autopilot.** Autopilot aplica valores predeterminados y factura según las solicitudes. Solicitudes ausentes o bajas provocan limitaciones y sorpresas.
 - **Elegir un clúster zonal para producción.** Un fallo de zona detiene el plano de control y los nodos. Use clústeres regionales en producción.
@@ -140,19 +223,18 @@ Los equipos suelen preguntar por qué ejecutar GKE si Cloud Run es más sencillo
 - **Olvidar que `--num-nodes` es por zona en los clústeres regionales.** Coste y cuota se multiplican.
 - **Exponer servicios directamente con LoadBalancer cuando hay muchos.** Un único Ingress o Gateway puede servir a muchos hosts.
 
-## Enfoque del examen
+:::warning Autopilot aplica automáticamente prácticas recomendadas de seguridad y recursos
+En **GKE Autopilot**, Google administra los nodos de trabajo, el escalado, los parches y la seguridad del sistema operativo de los nodos. Se paga por la CPU, memoria y almacenamiento efímero solicitados por los Pods. Se restringen los contenedores privilegiados y ciertas personalizaciones del host. Elija **GKE Standard** solo si las cargas requieren explícitamente grupos de nodos personalizados, módulos de kernel especializados o ajuste directo de los nodos.
+:::
 
+:::predict Una carga de GKE en modo **Autopilot** permanece en `Pending` tras el despliegue, aunque el YAML haya superado las comprobaciones de sintaxis. ¿Qué explicación conviene comprobar primero?
+Ejecute `kubectl describe pod` para inspeccionar los eventos de programación. En Autopilot, las cargas que solicitan proporciones de recursos incompatibles, opciones de host no admitidas o que superan las cuotas de CPU/GPU del proyecto pueden permanecer en `Pending` hasta ajustar las solicitudes o liberar capacidad.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Elija Autopilot o Standard según el requisito de control de nodos, esfuerzo y modelo de coste.
 - Cree un clúster, obtenga las credenciales y despliegue un Deployment y un Service con kubectl.
 - Elija regional frente a zonal para la disponibilidad.
 - Distingue el HPA (Pods) del cluster autoscaler (nodos).
 - Use los comandos de despliegue progresivo y de reversión ante una versión defectuosa.
-
-## Resumen
-
-- GKE ejecuta el plano de control de Kubernetes por usted; Autopilot también ejecuta los nodos.
-- Autopilot factura según las solicitudes de Pods y viene reforzado por defecto; Standard da control sobre los nodos.
-- Use clústeres regionales para la disponibilidad en producción.
-- Deployments, Services y HPA cubren los despliegues, la exposición y el escalado.
-- Identifique las cargas con Workload Identity Federation for GKE, no con claves guardadas.
-- Revierte con `kubectl rollout undo` cuando falla una versión.
+:::

@@ -24,17 +24,25 @@ sources:
     title: "Rolling out updates to MIGs (Google Cloud)"
     checked: 2026-11-23
     expect: ["rolling"]
+  - url: https://docs.cloud.google.com/compute/docs/instance-groups/regional-migs
+    title: "About regional managed instance groups"
+    checked: 2026-12-23
+    expect: ["remaining zones"]
+  - url: https://docs.cloud.google.com/compute/docs/instance-groups/about-repair
+    title: "About repairing Compute Engine VMs"
+    checked: 2026-12-23
+    expect: ["original zone"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 The shop's web VMs were created by hand. During the last campaign two of them ran out of CPU while others idled, one crashed and stayed down for an hour, and a patch took the site down because all VMs restarted together. You replace them with a managed instance group that scales by load, replaces unhealthy VMs and updates a few at a time.
+:::
 
-## What you need to know
+## Instance templates, MIGs and autoscaling
 
 ### Instance templates
 
@@ -61,7 +69,7 @@ An **unmanaged instance group** is just a bag of VMs you add yourself, with none
 | Cloud Monitoring metric (per instance or per group) | Queue depth, custom load |
 | Schedules | Known daily or weekly peaks |
 
-The autoscaler uses a **target** (for example 60 percent CPU), a **minimum** and **maximum** number of instances, and a **cool-down period** that tells it how long a new VM needs to initialize before its metrics count. Scale-in can be slowed with a **scale-in control** to avoid thrashing. Setting the minimum to 2 or more in a regional group keeps availability.
+The autoscaler uses a **target** (for example 60 percent CPU), a **minimum** and **maximum** number of instances, and a **cool-down period** that tells it how long a new VM needs to initialize before its metrics count. Scale-in can be slowed with a **scale-in control** to avoid thrashing. Choose a distribution shape that spreads the VMs across zones. Set the minimum so that the surviving zones can carry the required load after one zone fails.
 
 ### Autohealing
 
@@ -80,7 +88,7 @@ A **rolling update** moves a MIG to a new template. You choose:
 
 A **canary update** uses two templates with a target size for the new one, so only a portion of VMs get the new version first.
 
-## How it works in practice
+## Scale and self-heal VM fleets
 
 Create the template, with a startup script that installs the app and no external IP:
 
@@ -144,7 +152,7 @@ Exam and real designs both start from numbers. Suppose one VM handles 200 reques
 
 Also decide the **update policy** and the **instance redistribution** behavior. When a zone recovers, a regional MIG can redistribute VMs to rebalance, which briefly deletes and recreates some. For stateful applications turn redistribution off. Finally, pair the MIG with a **named port** so that a load balancer backend service knows which port to use, and tag the VMs for firewall rules that allow health check ranges.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Editing a VM by hand in a MIG.** Changes are lost when the VM is recreated. Change the template instead.
 - **Short initial delay on autohealing.** The group kills VMs that are still booting.
@@ -153,19 +161,24 @@ Also decide the **update policy** and the **instance redistribution** behavior. 
 - **Setting max-unavailable high.** A rolling update then removes too much capacity.
 - **A zonal MIG for production.** A zone outage takes everything. Use a regional MIG.
 
-## Exam focus
+:::warning Instance templates are immutable once created
+To change a machine type, image, startup script, or service account on a **Managed Instance Group (MIG)**, create a **new instance template** and perform a **rolling update** on the MIG rather than trying to edit an existing template in place.
+:::
 
+:::predict A stateless web tier sits inside a **regional MIG** spanning three zones in `europe-west1`. One zone suffers an outage. How does the MIG react?
+Healthy instances in the other zones continue serving. During the outage, a regional MIG without autoscaling does not add or redistribute instances. Repair normally recreates a failed VM in its original zone. If you have enabled repair in alternate zones, check capacity and quota there. Measure whether the surviving zones can carry the workload before counting on a replacement.
+:::
+
+Pair every MIG with an **application-level health check** (HTTP/HTTPS endpoint checking real service readiness, not just VM ping) so autohealing replaces wedged application processes cleanly. Remember to set **cooldown periods** matching actual application boot time so autoscaling does not spin up duplicate VMs prematurely during slow startups.
+
+Rehearse a single MIG rolling replacement inside a staging environment whenever you update startup scripts so boot errors are caught by the health check before touching live customer capacity.
+
+Review MIG autoscaling metric targets alongside application latency metrics to avoid scaling purely on CPU when memory or request queue depth drives bottlenecks.
+
+:::exam-lens What the exam tests
 - Explain templates, MIGs, autoscaling and autohealing and when to use each.
 - Choose an autoscaling signal and the min and max values from a requirement.
 - Select a rolling update strategy that keeps capacity or tests a canary.
 - Identify why autohealing recreates healthy VMs.
 - Choose regional MIGs for availability.
-
-## Summary
-
-- Templates are immutable; update a fleet by moving to a new template.
-- MIGs add autoscaling, autohealing, multi-zone spread and rolling updates.
-- Autoscalers use a target, min, max and cool-down period.
-- Autohealing needs an application-level check and a realistic initial delay.
-- Use max-surge and max-unavailable to protect capacity during updates.
-- Prefer regional groups behind a load balancer for production.
+:::

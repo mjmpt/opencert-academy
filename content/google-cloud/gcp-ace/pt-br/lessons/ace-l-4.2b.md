@@ -1,16 +1,36 @@
 ---
 id: ace-l-4.2b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.2]
 lang: pt-br
 title: "Personificação, Workload Identity Federation e autenticação sem chaves"
 summary: "Substitua chaves de contas de serviço por personificação e Workload Identity Federation para CI/CD, outras nuvens e Pods do GKE."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/iam/docs/impersonating-service-accounts
+    title: "Service account impersonation (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["impersonat"]
+  - url: https://cloud.google.com/iam/docs/workload-identity-federation
+    title: "Workload Identity Federation (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["workload identity federation"]
+  - url: https://cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys
+    title: "Best practices for managing service account keys (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["key"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Um pipeline do GitHub Actions faz implantações no Google Cloud usando uma chave de conta de serviço guardada como segredo do repositório. A chave tem dois anos e tem Editor na produção. Outra equipe roda um serviço na AWS que precisa ler um bucket do Cloud Storage, e um engenheiro de plataforma quer rodar o Terraform como uma conta de implantação sem nunca ter a chave dela. Você migra os três para autenticação sem chaves.
+:::
 
-## O que você precisa saber
+## Impersonation e Workload Identity Federation
 
 ### Por que sem chaves
 
@@ -38,7 +58,7 @@ Diferente dos anteriores, o **Workforce Identity Federation** permite que usuár
 
 Quando uma carga de trabalho recebe "permission denied", primeiro confirme com qual identidade ela roda. No Compute Engine, os detalhes da instância mostram a conta de serviço associada; no Cloud Run, as configurações da revisão do serviço mostram a conta; no GKE com o Workload Identity Federation, verifique o mapeamento da conta de serviço do Kubernetes. Depois use o Policy Troubleshooter para esse principal e essa permissão. Muitos chamados de acesso surgem porque a carga usa uma identidade padrão em vez da pretendida.
 
-## Como funciona na prática
+## Trocar chaves estáticas por tokens curtos
 
 Execute o Terraform como a conta de implantação, por personificação, sem chave:
 
@@ -118,7 +138,55 @@ Registre no chamado a identidade que você encontrou e a permissão que faltava,
 
 Depois, feche o chamado com a correção.
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "ace-l-4-2b-keyless-auth",
+  "type": "branch",
+  "title": "Escolher autenticação sem chaves em vez de chaves de conta de serviço",
+  "prompt": "Selecione o mecanismo recomendado de autenticação no Google Cloud para cada carga de trabalho.",
+  "trademark": "Simulação ilustrativa baseada na documentação do Google Cloud. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage e Cloud IAM são marcas comerciais da Google LLC. A OpenCert Academy não é afiliada nem endossada pelo Google.",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "Um pipeline GitHub Actions implanta serviços Cloud Run no Google Cloud. Como deve autenticar sem armazenar chaves JSON permanentes?",
+      "choices": [
+        {
+          "label": "Workload Identity Federation (troca de tokens OIDC)",
+          "next": "s2",
+          "verdict": "best",
+          "outcome": "Sem chaves estáticas",
+          "explain": "O Workload Identity Federation troca tokens OIDC curtos do GitHub por credenciais temporárias."
+        },
+        {
+          "label": "Baixar uma chave JSON de conta de serviço e colar em secrets",
+          "verdict": "avoid",
+          "outcome": "Risco de credencial permanente",
+          "explain": "Chaves estáticas não expiram por padrão e aumentam o risco de vazamento."
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "Um desenvolvedor precisa executar temporariamente um terraform plan local com permissões de uma conta de deploy. Qual a opção mais segura?",
+      "choices": [
+        {
+          "label": "Impersonation de conta de serviço (--impersonate-service-account)",
+          "verdict": "best",
+          "outcome": "Credenciais temporárias auditadas",
+          "explain": "Conceda roles/iam.serviceAccountTokenCreator na conta alvo para impersonar sem baixar chaves."
+        },
+        {
+          "label": "Compartilhar um arquivo JSON de chave via chat",
+          "verdict": "avoid",
+          "outcome": "Difícil de revogar",
+          "explain": "Compartilhar chaves estáticas quebra a auditoria e facilita vazamentos."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Pontos de atenção operacionais
 
 - **Federação sem condição de atributo.** Qualquer repositório no mesmo emissor poderia pedir tokens. Restrinja por repositório, branch ou assunto.
 - **Conceder Token Creator a todos.** Isso equivale às permissões da conta de serviço. Conceda de forma restrita.
@@ -127,19 +195,18 @@ Depois, feche o chamado com a correção.
 - **Usar o nome do pool no lugar do número do projeto.** Os identificadores de principal usam o número do projeto.
 - **Tempo de vida longo para tokens federados.** Mantenha os padrões e sessões curtas.
 
-## Foco do exame
+:::warning Aplique iam.disableServiceAccountKeyCreation em toda a organização
+Chaves JSON de contas de serviço gerenciadas pelo usuário não expiram por padrão e são uma fonte frequente de vazamento de credenciais quando são enviadas por engano ao Git ou compartilhadas em conversas. Aplique a restrição de política da organização `iam.disableServiceAccountKeyCreation` no nível da organização ou da pasta de produção e adote alternativas sem chaves.
+:::
 
+:::predict Um cluster Kubernetes existente que roda na AWS precisa ler datasets no Google BigQuery sem baixar uma chave JSON permanente do Google Cloud. Qual recurso do Google Cloud permite o acesso seguro entre nuvens?
+Use **Workload Identity Federation**. Configure um Workload Identity Pool e um provider da AWS que confie no papel do AWS IAM; depois, associe esse principal federado a uma conta de serviço do Google Cloud com privilégio mínimo usando `roles/iam.workloadIdentityUser`.
+:::
+
+:::exam-lens O que o exame testa
 - Substitua chaves de contas de serviço por personificação ou federação.
 - Saiba o papel necessário para personificar e o papel para associar.
 - Configure o Workload Identity Federation com uma condição de atributo.
 - Escolha a federação de Workforce ou de Workload conforme quem ou o que se autentica.
 - Use o Workload Identity Federation do GKE para os Pods.
-
-## Resumo
-
-- Chaves são segredos de longa duração; tokens de curta duração são mais seguros.
-- A personificação usa Token Creator e deixa uma trilha de auditoria do chamador real.
-- O Workload Identity Federation troca credenciais externas por tokens do Google.
-- As condições de atributo limitam quem pode usar um provedor de federação.
-- Os Pods do GKE podem se autenticar com identidades do Kubernetes e sem arquivos de chave.
-- Exclua as chaves antigas e impeça a criação de novas com a política da organização.
+:::

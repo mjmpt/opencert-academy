@@ -1,16 +1,36 @@
 ---
 id: ace-l-2.3
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
 lang: ja
 title: "VPC ネットワーク、サブネット、および IP アドレス指定"
 summary: "カスタムモードの VPC ネットワークとサブネットを設計および作成し、IP アドレスを予約し、限定公開の Google アクセスを使用します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vpc/docs/vpc
+    title: "VPC networks (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["auto mode", "custom mode"]
+  - url: https://cloud.google.com/vpc/docs/private-google-access
+    title: "Private Google Access (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["private google access"]
+  - url: https://cloud.google.com/compute/docs/regions-zones
+    title: "Regions and zones (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["region", "zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 新しい実稼働環境にはネットワークが必要です。同社は 10.0.0.0/8 のオンプレミス範囲を部分的に使用しており、2 つのリージョンでワークロードを実行することを想定しており、Google API にアクセスできるパブリック IP なしの VM を望んでいます。新しいプロジェクトのデフォルト ネットワークは、オンプレミス範囲の一部と重複する自動作成されたサブネットを使用します。それを計画されたデザインに置き換えます。
+:::
 
-## 押さえておくべきこと
+## VPC 設計、サブネット、IP アドレス計画
 
 ### VPC の基本
 
@@ -40,7 +60,7 @@ summary: "カスタムモードの VPC ネットワークとサブネットを�
 
 何かを作成する前に、IP 範囲を表として計画します。範囲は、オンプレミス、ピアリングする可能性のある他の VPC、および相互の間で重複しないようにしてください。拡張の余地を残しておきます。/24 は約 250 台の VM を収容でき、GKE クラスターでは Pod 数に応じて /14 以上のセカンダリ範囲が必要になる場合があります。
 
-## 実際の仕組み
+## カスタムモードサブネットを構築する
 
 カスタム VPC と、プライベート Google アクセス、フロー ログ、GKE のセカンダリ範囲を備えた 2 つのリージョン サブネットを作成します。
 
@@ -112,7 +132,7 @@ GKE では、サブネット内に名前付きのセカンダリ範囲を持つ 
 
 フロー ログも押さえておきましょう。サブネットで VPC フロー ログを有効にすると、トラブルシューティングやセキュリティ分析のためにトラフィック レコードがサンプリングされ、データ量に比例した料金が発生します。機密性の高いサブネットではコストと詳細度のバランスが取れたサンプリング レートとメタデータ設定で有効化し、セキュリティ チームが所有するシンクへ送信します。
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **default ネットワークを残したままにすること。** 緩やかなルールと重複しやすい範囲を持っています。置き換えてください。
 - **本番環境にオート モードを使用すること。** オンプレミスとの範囲重複によりハイブリッド接続ができなくなります。
@@ -121,19 +141,20 @@ GKE では、サブネット内に名前付きのセカンダリ範囲を持つ 
 - **サブネットがグローバルだと思い込むこと。** VPC はグローバルですが、サブネットはリージョン単位です。
 - **DNS レコードで使用中の予約済み静的 IP を解放すること。** 予約状況を適切に管理してください。
 
-## 試験のポイント
+:::warning VPC networkはglobal、subnetはregional
+Google CloudのVPCは追加routing applianceなしで全世界に広がります。一方、subnetは**1つのregion**に属し、そのregion内のどのzoneにもVMを配置できます。on-premises networkや他VPCと将来peeringする可能性のあるすべてのsubnetで、CIDR rangeが重ならないよう計画します。
+:::
 
+:::predict 2つのteamがlab noteの既定値をそのまま使い、`us-central1`に`10.128.0.0/20`のsubnetを持つcustom-mode VPCをそれぞれ作りました。後から**VPC Network Peering**を設定しようとするとどうなりますか。
+peered VPC network間ではsubnet IP rangeを**重複させられない**ため、peeringは失敗します。peering前に一方のVPCを再採番するか、subnet作成前に中央IPAM表で重複しないCIDR blockを確保します。
+:::
+
+**auto-mode VPC**はprototypeでは手軽ですが、各regionで同じ既定rangeを割り当てるため、企業環境ではCIDR衝突の危険があります。実環境には**custom-mode VPC**を選び、GKE PodとService用に予約するsecondary IP rangeも記録します。
+
+:::exam-lens 試験で問われるポイント
 - オート モードではなくカスタム モードを選択し、その理由を説明できるようにします。
 - VPC はグローバルであり、サブネットはリージョンであることを押さえます。
 - 外部 IP を持たない VM が Google API にアクセスできるように限定公開の Google アクセスを使用します。
 - gcloud を使用してネットワーク、サブネット、予約アドレスを作成します。
 - ハイブリッド接続やピアリングに向けて重複しない IP 範囲を計画します。
-
-## まとめ
-
-- VPC はグローバルであり、サブネットは拡張可能な IP 範囲を持つリージョン リソースです。
-- 本番環境ではカスタム モードを使用し、作成前に IP 範囲を計画します。
-- 内部 IP はサブネットから割り当てられ、外部 IP はオプションかつ課金対象です。
-- 限定公開の Google アクセスはプライベート VM に Google API への経路を提供します。
-- セカンダリ範囲は GKE の Pod と Service をサポートします。
-- ポリシーが許す限り `default` ネットワークは削除してください。
+:::

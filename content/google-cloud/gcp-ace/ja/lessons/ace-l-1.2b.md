@@ -1,16 +1,48 @@
 ---
 id: ace-l-1.2b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.2]
 lang: ja
 title: "予算、アラート、請求のエクスポート"
 summary: "アラートしきい値を含む予算を作成し、通知をルーティングし、分析のために請求データを BigQuery にエクスポートします。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/budgets
+    title: "Create, edit, or delete budgets and budget alerts (Google Cloud)"
+    checked: 2026-12-12
+    expect: ["budget", "threshold"]
+  - url: https://cloud.google.com/billing/docs/how-to/notify
+    title: "Manage programmatic budget alert notifications (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["pub/sub"]
+  - url: https://cloud.google.com/billing/docs/how-to/export-data-bigquery
+    title: "Set up Cloud Billing data export to BigQuery (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["bigquery"]
+  - url: https://docs.cloud.google.com/billing/docs/how-to/modify-project
+    title: "Enable, disable, or change billing for a project"
+    checked: 2026-12-23
+    expect: ["24 hours"]
+  - url: https://docs.cloud.google.com/run/docs/write-functions
+    title: "Write Cloud Run functions"
+    checked: 2026-12-23
+    expect: ["cloud_event.data"]
+  - url: https://docs.cloud.google.com/billing/docs/how-to/budgets-programmatic-notifications
+    title: "Set up programmatic budget notifications"
+    checked: 2026-12-23
+    expect: ["alertThresholdExceeded"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 データ サイエンス チームは週末に長時間のトレーニング ジョブを実行しましたが、毎月の請求書が届くまで誰も気づきませんでした。財務部門は、月次金額の 50、90、100 パーセントでのアラート、チーム リーダーへの電子メール、ダッシュボードのラベルごとにサービスあたりのコストを確認する方法を求めています。3 つすべてを構築し、予算で実現できないものについても説明します。
+:::
 
-## 押さえておくべきこと
+## 予算ルール、アラート、BigQuery エクスポート
 
 ### 予算
 
@@ -19,6 +51,8 @@ summary: "アラートしきい値を含む予算を作成し、通知をルー�
 **アラートのみの予算**は費用を追跡して通知を送信しますが、使用量や課金を自動的に止めるものではありません。Google Cloud には、対応サービスで利用できる**支出上限予算**もあります。これは別に構成し、プロジェクト レベルで使用量を制限します。利用する前に対象サービスが現在対応しているか確認してください。
 
 その他のコスト管理アクションでは、プログラム通知を Pub/Sub 経由で独自の自動化に送ります。たとえば Cloud Run 関数で非本番環境プロジェクトの請求を無効にしたり、ワークロードをゼロにスケールしたりできます。この処理は別の仕組みであり、実行に時間がかかることもあるため、確実な支出上限として扱わないでください。請求を無効にすると実行中のサービスも停止します。
+
+請求先のリンクを解除すると、課金対象のサービスが停止します。請求を再開しても、リソースの復旧まで最大24時間かかることがあります。一部のサービスは手動で再起動します。本番環境の予算アラートは FinOps と当番の担当者に送り、自動停止は破棄できる検証用プロジェクトに限定します。
 
 予算フィルターを使用すると、環境ごと、チーム ラベルごと、またはプロダクトごとに予算のスコープを設定できます。クレジットを予算計算に含めるか除外するかによってアラートの動作が変わるため、予算を作成する際は設定オプションを確認してください。
 
@@ -46,7 +80,7 @@ summary: "アラートしきい値を含む予算を作成し、通知をルー�
 
 クォータは特定のリソースを制限し、支出上限予算は対応サービスの使用量を制限します。どちらも監視やコストレビューの代わりにはなりません。
 
-## 実際の仕組み
+## コスト可視化とアラートを構成する
 
 データ プロジェクトのしきい値アラートを含む月次予算を作成します。
 
@@ -64,15 +98,32 @@ gcloud billing budgets create \
 
 `--notifications-rule-pubsub-topic` フラグは、アラートを Pub/Sub にパブリッシュします。請求先アカウントのメール通知も、無効にしない限り送信されます。
 
-小規模な Cloud Run 関数でそのトピックをサブスクライブし、メッセージ内の `costAmount` と `budgetAmount` を読み取ることができます。90 パーセントでチャットに投稿し、サンドボックス プロジェクトに限り 100 パーセントで請求リンクを解除する構成にできます。
+Cloud Run functions では、Pub/Sub の通知を CloudEvent として受信できます。以下の Python 例は Functions Framework を使い、実際の利用額が設定済みの90%以上のしきい値を超えた場合に構造化ログを出力します。この処理はログ出力だけを行います。
 
 ```python
-import base64, json
-def on_budget(event, context):
-    data = json.loads(base64.b64decode(event["data"]))
-    if data["costAmount"] >= data["budgetAmount"]:
-        print("Budget reached for", data["budgetDisplayName"])
+import base64
+import json
+
+import functions_framework
+
+
+@functions_framework.cloud_event
+def on_budget(cloud_event):
+    message = cloud_event.data["message"]
+    budget = json.loads(base64.b64decode(message["data"], validate=True))
+    threshold = budget.get("alertThresholdExceeded", 0)
+
+    if threshold >= 0.9:
+        print(json.dumps({
+            "budgetDisplayName": budget["budgetDisplayName"],
+            "costAmount": budget["costAmount"],
+            "budgetAmount": budget["budgetAmount"],
+            "currencyCode": budget["currencyCode"],
+            "alertThresholdExceeded": threshold,
+        }))
 ```
+
+予測の通知では、`alertThresholdExceeded` を含まず `forecastThresholdExceeded` を含むことがあります。この関数は実績額のフィールドを確認します。Pub/Sub の再配信で同じログが出る場合があります。後から外部操作を加える場合は、再実行しても安全に処理できる設計にします。
 
 コンソールでエクスポートを有効にします: [お支払い]、[課金データのエクスポート] を選択し、標準および詳細使用コスト用の BigQuery データセットを選択します。次に、クエリを実行します。
 
@@ -96,7 +147,7 @@ Pub/Sub メッセージは JSON オブジェクトです。最もよく使用す
 
 月次のコスト レビュー習慣で全体像が完成します。月に 1 回、Recommender ページでアイドル状態のリソースを確認し、ラベルごとのコストと予算を比較して、クォータを下げる必要があるかどうかを判断します。これを実施するチームでは、アラート、クォータ、レビューのそれぞれが異なる種類のミスを捉えるため、想定外の請求書に遭遇することはほとんどありません。
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **予算を設定すれば課金が止まると思い込むこと。** 予算は支出を止めません。支出を制限できるのは、独自の自動化またはクォータだけです。
 - **実際の支出のみを監視すること。** 予測しきい値により、急速に増加する請求額について早期に警告を得られます。
@@ -105,19 +156,16 @@ Pub/Sub メッセージは JSON オブジェクトです。最もよく使用す
 - **本番環境で課金のリンクを解除すること。** 自動停止スイッチはサンドボックス向けです。本番環境ではコストの問題がシステム障害に変わります。
 - **リソースにラベルを設定しないこと。** エクスポートにはラベル列がありますが、チームがラベルを設定していなければ空になります。
 
-## 試験のポイント
+:::warning Budget alertだけでは自動的に支出は止まらない
+Cloud Billing budgetは、実支出または予測支出がthreshold (例: 50%、90%、100%) を超えるとemailまたはPub/Sub messageで関係者へ通知します。Pub/Sub subscriber (Cloud Run functionなど) を通知に連携して動作させない限り、budget自体がusageを制限したりVMを自動shutdownしたりすることはありません。
+:::
 
+billing linkを解除するとbillable serviceが停止します。billingを復旧してもresourceの再起動まで最大24時間かかることがあり、一部serviceは手動restartが必要です。本番budget anomalyはFinOpsとon-call engineerへ通知します。自動shutdownは破棄可能なtrainingまたはsandbox projectに限定します。
+
+:::exam-lens 試験で問われるポイント
 - アラートのみの予算と、対応サービスで利用可能な支出上限予算を区別します。
 - 予算によって自動化をトリガーする必要がある場合は、Pub/Sub を選択します。
 - 詳細でクエリ可能なコスト分析を行うには、BigQuery への課金データのエクスポートを選択します。
 - コスト防止とクリーンアップには、クォータと Recommender を選択します。
 - しきい値ルールでは実際の支出または予測支出を使用できることを把握します。
-
-## まとめ
-
-- 予算は支出を設定金額と比較し、設定したしきい値で通知します。
-- デフォルトでは通知のみであり、自動対処には Pub/Sub を介した自動化が必要です。
-- BigQuery への課金データ エクスポートにより、有効化した日以降の詳細かつラベル対応のデータを取得できます。
-- クォータ、ラベル、Recommender は、予算と組み合わせて使う実践的なコスト管理手段です。
-- 適切な担当者がアラートを受信できるよう、予算のスコープをプロジェクトやラベルで絞り込みます。
-- 運用で頼る前に、サンドボックス プロジェクトで自動化をテストしてください。
+:::

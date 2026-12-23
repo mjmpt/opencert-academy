@@ -1,16 +1,36 @@
 ---
 id: ace-l-1.2
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.2]
 lang: pt-br
 title: "Contas de faturamento e vinculação de projetos"
 summary: "Entenda as contas de faturamento, os perfis de pagamento, os papéis necessários para vincular projetos e como os custos são associados aos projetos."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/billing/docs/concepts
+    title: "Billing concepts (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["billing account", "payments profile"]
+  - url: https://cloud.google.com/billing/docs/how-to/modify-project
+    title: "Enable, disable, or change billing for a project (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["billing account"]
+  - url: https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+    title: "Resource hierarchy (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["resource hierarchy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 As finanças perguntam por que um projeto novo não consegue criar nenhuma VM: o console diz que o faturamento não está ativado. Na mesma reunião, eles querem saber qual departamento causou o pico do mês passado e quem tem permissão para mover projetos entre as duas contas de faturamento da empresa. Você precisa explicar como as contas de faturamento se relacionam com os projetos e quem pode alterar essa relação.
+:::
 
-## O que você precisa saber
+## Tipos de conta de faturamento e vínculos
 
 ### Conta de faturamento e perfil de pagamento
 
@@ -40,7 +60,7 @@ O fato-chave para o exame: para associar um projeto a uma conta de faturamento, 
 
 As cobranças são registradas no projeto que usou o serviço e na conta de faturamento que pagou. Os relatórios podem então ser agrupados por projeto, serviço, SKU, local e **rótulos**. Os rótulos são pares chave-valor definidos nos recursos, e eles entram nos dados de faturamento, o que permite dividir os custos entre equipes dentro de um único projeto ou entre vários.
 
-## Como funciona na prática
+## Vincular e auditar o faturamento do projeto
 
 Resolva a reunião com as finanças em quatro etapas.
 
@@ -96,7 +116,7 @@ Suponha que Dana seja Project Owner de `ecom-web-dev-4822` e queira movê-lo da 
 
 As subcontas, usadas por revendedores, existem, mas estão fora do escopo deste exame. O que você deve lembrar é a forma: organização, conta de faturamento, projetos, com papéis de faturamento concedidos na conta de faturamento e papéis de projeto concedidos no projeto.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Presumir que o Project Owner pode configurar o faturamento.** Sem um papel de faturamento na conta, o vínculo falha.
 - **Conceder Billing Account Administrator de forma ampla.** Esse papel também controla o IAM da conta. Dê a maioria das pessoas Billing Account User ou Viewer.
@@ -105,19 +125,14 @@ As subcontas, usadas por revendedores, existem, mas estão fora do escopo deste 
 - **Encerrar uma conta de faturamento com projetos ainda vinculados.** Esses projetos perdem o acesso a serviços pagos. Mova-os antes.
 - **Não usar rótulos.** Sem rótulos, um único projeto compartilhado por várias equipes não pode ser dividido nos relatórios de custo.
 
-## Foco do exame
+:::predict A área financeira divide uma conta de faturamento em duas subcontas para separar unidades de negócio, mantendo o mesmo payments profile principal. Mover um projeto existente entre contas de faturamento apaga as VMs em execução?
+Não. Vincular o projeto a uma nova conta ativa do Cloud Billing muda para onde os custos de uso futuro são lançados, sem parar as VMs em execução nem excluir o armazenamento. Desativar o faturamento por completo, ou deixar o projeto sem uma conta ativa, suspende os serviços faturáveis e pode levar ao desligamento.
+:::
 
+:::exam-lens O que o exame testa
 - Cite os papéis necessários para vincular um projeto a uma conta de faturamento e explique por que duas permissões estão envolvidas.
 - Explique que um projeto se vincula a uma conta de faturamento por vez.
 - Diagnostique "billing is not enabled" como um vínculo ausente ou inativo.
 - Escolha o papel de faturamento com o menor privilégio para as equipes de finanças, plataforma e auditoria.
 - Use rótulos e a estrutura de projetos para atribuir custos.
-
-## Resumo
-
-- Uma conta de faturamento paga pelos projetos e é separada do perfil de pagamento que guarda os dados de pagamento.
-- Um projeto tem no máximo uma conta de faturamento, e alterar o vínculo é uma ação deliberada e com permissão.
-- Vincular exige um papel no projeto e Billing Account User ou Administrator na conta.
-- O custo pode ser agrupado por projeto, serviço, SKU, local e rótulo.
-- Use `gcloud billing projects describe` e `link` para consultar e alterar a relação.
-- Mantenha os papéis de faturamento restritos, porque eles controlam os gastos.
+:::

@@ -1,16 +1,48 @@
 ---
 id: ace-l-1.2b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.2]
 lang: es
 title: "Presupuestos, alertas y exportación de facturación"
 summary: "Cree presupuestos con umbrales de alerta, enrute las notificaciones y exporte los datos de facturación a BigQuery para analizarlos."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/budgets
+    title: "Create, edit, or delete budgets and budget alerts (Google Cloud)"
+    checked: 2026-12-12
+    expect: ["budget", "threshold"]
+  - url: https://cloud.google.com/billing/docs/how-to/notify
+    title: "Manage programmatic budget alert notifications (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["pub/sub"]
+  - url: https://cloud.google.com/billing/docs/how-to/export-data-bigquery
+    title: "Set up Cloud Billing data export to BigQuery (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["bigquery"]
+  - url: https://docs.cloud.google.com/billing/docs/how-to/modify-project
+    title: "Enable, disable, or change billing for a project"
+    checked: 2026-12-23
+    expect: ["24 hours"]
+  - url: https://docs.cloud.google.com/run/docs/write-functions
+    title: "Write Cloud Run functions"
+    checked: 2026-12-23
+    expect: ["cloud_event.data"]
+  - url: https://docs.cloud.google.com/billing/docs/how-to/budgets-programmatic-notifications
+    title: "Set up programmatic budget notifications"
+    checked: 2026-12-23
+    expect: ["alertThresholdExceeded"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Un equipo de ciencia de datos ejecutó un trabajo largo de entrenamiento durante un fin de semana y nadie se dio cuenta hasta la factura mensual. Finanzas pide una alerta al 50, 90 y 100 por ciento de un importe mensual, un correo al responsable del equipo y una forma de ver el coste por servicio y etiqueta en un panel. Va a construir las tres cosas y además explicar lo que un presupuesto no hace.
+:::
 
-## Lo que necesita saber
+## Presupuestos, alertas y exportación a BigQuery
 ### Presupuestos
 
 Un **presupuesto** controla el gasto frente a un importe que define para una cuenta de facturación, opcionalmente filtrado por proyectos, servicios, etiquetas o periodo de tiempo. El importe puede ser fijo o puede establecerse igual al **gasto del periodo anterior**. Asocia **reglas de umbral**: porcentajes del presupuesto, evaluados sobre el gasto real o previsto. Cuando se supera un umbral, Cloud Billing envía una notificación.
@@ -45,7 +77,7 @@ El conjunto de datos de exportación está en un proyecto y una ubicación que e
 
 Las cuotas limitan recursos concretos; los presupuestos con límite de gasto limitan el uso de servicios compatibles. Ninguno sustituye la supervisión y la revisión de costes.
 
-## Cómo funciona en la práctica
+## Configurar visibilidad de costos y alertas
 
 Cree el presupuesto mensual con alertas de umbral para el proyecto de datos:
 
@@ -63,15 +95,34 @@ gcloud billing budgets create \
 
 La marca `--notifications-rule-pubsub-topic` publica las alertas en Pub/Sub. El correo de la cuenta del presupuesto se envía igualmente, a menos que lo desactive.
 
-Una pequeña función de Cloud Run puede suscribirse a ese tema y leer `costAmount` y `budgetAmount` del mensaje. Podría publicar en el chat al 90 por ciento y, solo para un proyecto de sandbox, desvincular la facturación al 100 por ciento:
+Desvincular la facturación detiene los servicios facturables. Al restablecerla, los recursos pueden tardar hasta 24 horas en volver a funcionar y algunos servicios requieren un reinicio manual. Envíe las anomalías de presupuesto de producción a FinOps y a la persona de guardia. Reserve la detención automática para proyectos de prueba que se puedan descartar.
+
+Una función de Cloud Run puede recibir la notificación de Pub/Sub como CloudEvent. El ejemplo de Python usa Functions Framework y escribe un registro estructurado cuando el gasto real supera un umbral configurado de al menos el 90 %. El ejemplo solo escribe registros.
 
 ```python
-import base64, json
-def on_budget(event, context):
-    data = json.loads(base64.b64decode(event["data"]))
-    if data["costAmount"] >= data["budgetAmount"]:
-        print("Budget reached for", data["budgetDisplayName"])
+import base64
+import json
+
+import functions_framework
+
+
+@functions_framework.cloud_event
+def on_budget(cloud_event):
+    message = cloud_event.data["message"]
+    budget = json.loads(base64.b64decode(message["data"], validate=True))
+    threshold = budget.get("alertThresholdExceeded", 0)
+
+    if threshold >= 0.9:
+        print(json.dumps({
+            "budgetDisplayName": budget["budgetDisplayName"],
+            "costAmount": budget["costAmount"],
+            "budgetAmount": budget["budgetAmount"],
+            "currencyCode": budget["currencyCode"],
+            "alertThresholdExceeded": threshold,
+        }))
 ```
+
+Una previsión puede incluir `forecastThresholdExceeded` sin `alertThresholdExceeded`. Esta función consulta el campo de gasto real. Pub/Sub puede volver a entregar un mensaje y duplicar el registro. Si después conecta una acción externa, diseñe la operación para que pueda reintentarse con seguridad.
 
 Habilite la exportación en la consola: Facturación, Exportación de facturación, y después seleccione el conjunto de datos de BigQuery para el coste de uso estándar y el detallado. Luego consúltelo:
 
@@ -95,7 +146,7 @@ Planifique también el acceso a la exportación. Las personas que leen los datos
 
 Un hábito de revisión de costes completa el cuadro. Una vez al mes, abra la página de Recommender para ver recursos inactivos, compare el coste por etiqueta con el presupuesto y decida si alguna cuota debe reducirse. Los equipos que hacen esto rara vez tienen una sorpresa en la factura, porque la alerta, la cuota y la revisión detectan cada una un tipo distinto de error.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Tratar un presupuesto de solo alertas como un límite de gasto.** Solo notifica. Use un presupuesto con límite de gasto para un servicio compatible o automatización cuidadosamente diseñada para otras respuestas.
 - **Vigilar solo el gasto real.** Un umbral previsto da un aviso más temprano cuando la factura crece rápido.
@@ -104,19 +155,14 @@ Un hábito de revisión de costes completa el cuadro. Una vez al mes, abra la p�
 - **Desvincular la facturación en producción.** Un interruptor automático de emergencia sirve para sandboxes. En producción convierte un problema de costes en una caída del servicio.
 - **No tener etiquetas en los recursos.** La exportación tiene una columna de etiquetas, pero está vacía si los equipos nunca las definen.
 
-## Enfoque del examen
+:::warning Las alertas de presupuesto no detienen el gasto automáticamente
+Cloud Billing notifica a los responsables por correo electrónico o mensaje de Pub/Sub cuando el gasto real o previsto supera umbrales, como el 50 %, el 90 % o el 100 %. **Nunca** limita el uso ni apaga VM automáticamente, salvo que usted conecte de forma intencionada un suscriptor de Pub/Sub, como una función de Cloud Run, para actuar ante la notificación.
+:::
 
+:::exam-lens Qué evalúa el examen
 - Distinga los presupuestos de solo alertas de los presupuestos con límite de gasto, disponibles únicamente para servicios compatibles.
 - Elija Pub/Sub cuando un presupuesto deba activar automatización.
 - Elija la exportación de facturación a BigQuery para un análisis de costes detallado y consultable.
 - Seleccione cuotas y Recommender para la prevención de costes y la limpieza.
 - Sabe que las reglas de umbral pueden usar gasto real o previsto.
-
-## Resumen
-
-- Un presupuesto compara el gasto con un importe y notifica en los umbrales que defina.
-- Por defecto es solo informativo; la automatización mediante Pub/Sub es lo que permite actuar sobre él.
-- La exportación de facturación a BigQuery ofrece datos detallados y sensibles a las etiquetas desde el día en que se habilita.
-- Las cuotas, las etiquetas y Recommender son los controles de coste prácticos que rodean a los presupuestos.
-- Acote los presupuestos a proyectos o etiquetas para que el responsable correcto reciba la alerta.
-- Pruebe la automatización en un proyecto de sandbox antes de confiar en ella.
+:::

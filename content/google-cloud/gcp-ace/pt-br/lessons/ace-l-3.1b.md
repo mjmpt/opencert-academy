@@ -1,16 +1,36 @@
 ---
 id: ace-l-3.1b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.1]
 lang: pt-br
 title: "Gerenciando VMs: snapshots, imagens, redimensionamento e correções"
 summary: "Faça backup e restauração de discos com snapshots e imagens, redimensione VMs e discos e mantenha os sistemas operacionais atualizados com o VM Manager."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/compute/docs/disks/snapshots
+    title: "Disk snapshots (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["snapshot", "schedule"]
+  - url: https://cloud.google.com/compute/docs/images
+    title: "Images (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["image"]
+  - url: https://cloud.google.com/compute/docs/os-patch-management
+    title: "OS patch management (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["patch", "vm manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Uma VM que hospeda uma ferramenta de relatórios legada ficou sem espaço em disco na segunda-feira, e na quarta-feira uma atualização ruim corrompeu a configuração dela. Ninguém tinha um backup. A equipe de segurança também quer que toda VM Linux seja corrigida todo mês, com um relatório. Você configura o redimensionamento, os snapshots agendados, uma imagem de referência e as correções automatizadas.
+:::
 
-## O que você precisa saber
+## Snapshots, imagens e patches de VM
 
 ### Snapshots
 
@@ -36,7 +56,7 @@ Uma **imagem** é um template de disco de inicialização. Você cria uma imagem
 
 O **VM Manager** inclui o **OS Patch Management**. O **agente OS Config** roda em cada VM, e uma **implantação de correções** agenda atualizações nas VMs selecionadas por zona, rótulo ou nome. Você pode executar jobs de correção pontuais ou implantações recorrentes, definir o comportamento de reinicialização, adicionar scripts de pré e pós-correção e obter um relatório de conformidade. Windows e Linux são suportados. O VM Manager exige que a API do OS Config esteja ativada e que o metadado `enable-osconfig=TRUE` esteja definido no projeto ou nas VMs.
 
-## Como funciona na prática
+## Fazer backup, redimensionar e aplicar patches
 
 Redimensione o disco inteiro sem parar a VM:
 
@@ -114,7 +134,7 @@ Combine as ferramentas em uma rotina. Os agendamentos de snapshots rodam todo di
 
 Os custos se acumulam discretamente. Snapshots de muitos discos grandes com retenção longa são um item comum na fatura, e snapshots órfãos de discos excluídos permanecem, a menos que o agendamento tenha sido criado com o comportamento `delete-auto-snapshots` para a exclusão do disco de origem. Revise a lista de snapshots por idade todo mês, rotule os snapshots por responsável e defina a retenção conforme a política exige, e não conforme parece seguro.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Depender de um disco regional como backup.** Ele replica as gravações, inclusive a corrupção. Os snapshots dão recuperação para um ponto no tempo.
 - **Esquecer de aumentar o sistema de arquivos.** O disco ficou maior, mas o sistema operacional ainda mostra o tamanho antigo.
@@ -123,19 +143,18 @@ Os custos se acumulam discretamente. Snapshots de muitos discos grandes com rete
 - **Corrigir todas as VMs ao mesmo tempo.** Use implantações zona por zona com um orçamento de interrupção.
 - **Excluir uma imagem que os templates ainda referenciam.** Novas VMs então falham ao ser criadas.
 
-## Foco do exame
+:::warning Não é possível reduzir um Persistent Disk no próprio lugar
+É possível **aumentar** um Persistent Disk do Compute Engine online, sem indisponibilidade, e depois estender o sistema de arquivos do sistema operacional convidado. Porém, não é possível reduzir diretamente um disco existente. Para diminuir o tamanho, crie um disco menor, copie os dados necessários, verifique a integridade e troque o mount de forma controlada.
+:::
 
+:::predict Uma equipe precisa aplicar patches em 40 VMs Linux de dois projetos todo domingo à noite, com acompanhamento automático antes do patch e ondas de implantação controladas. Qual recurso integrado do Compute Engine ajuda?
+O **VM Manager** (OS Patch Management) agenda implantações de patches em grupos de VMs identificadas por labels, usando orçamentos de interrupção, e acompanha a conformidade dos patches diretamente no console.
+:::
+
+:::exam-lens O que o exame testa
 - Escolha snapshots, imagens ou imagens de máquina conforme a necessidade de recuperação ou de clonagem.
 - Configure um agendamento de snapshots com retenção.
 - Redimensione discos e tipos de máquina e saiba quais exigem indisponibilidade.
 - Use implantações de correção do VM Manager com rótulos e limites de implantação.
 - Saiba que os discos podem crescer, mas não encolher.
-
-## Resumo
-
-- Os snapshots são incrementais e globais; os agendamentos os automatizam com retenção.
-- As imagens criam novas VMs consistentes; as imagens de máquina capturam uma VM inteira.
-- Os discos crescem online, nunca encolhem, e o sistema de arquivos do convidado precisa ser estendido.
-- Mudanças de tipo de máquina exigem parar a VM.
-- O VM Manager corrige frotas em um cronograma, com controles de implantação e de reinicialização.
-- Discos regionais protegem contra a perda de zona, não contra a corrupção.
+:::

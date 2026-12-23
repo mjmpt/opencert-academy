@@ -1,16 +1,40 @@
 ---
 id: ace-l-3.4c
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.4]
 lang: ja
 title: "アラート、インシデント、稼働時間チェック、アプリケーション診断"
 summary: "アラート ポリシーと通知チャンネルを作成し、稼働時間チェック、SLO の考え方、エラー・トレース・プロファイリング ツールを使って障害を特定します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/monitoring/alerts
+    title: "Alerting overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["alerting polic"]
+  - url: https://cloud.google.com/monitoring/uptime-checks
+    title: "Uptime checks (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["uptime check"]
+  - url: https://cloud.google.com/error-reporting/docs
+    title: "Error Reporting (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["error reporting"]
+  - url: https://cloud.google.com/trace/docs/overview
+    title: "Cloud Trace overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["trace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 先月、チェックアウト サービスが 2 時間にわたり低速になっていましたが誰も気づきませんでした。既存のアラートは CPU を監視しており、その間ずっと正常値だったためです。ユーザーが体感する事象に基づいてアラートを発し、オンコール エンジニアに通知し、瞬間的なスパイクで人を起こさないようにし、さらに開発者が遅いコードを特定できるツールを提供することが求められています。
+:::
 
-## 押さえておくべきこと
+## アラートポリシー、稼働時間チェック、診断
 
 ### アラート ポリシー
 
@@ -47,7 +71,7 @@ summary: "アラート ポリシーと通知チャンネルを作成し、稼働
 
 Trace は OpenTelemetry 計装と連携して動作します。適切なライブラリを組み込んだ Cloud Run、App Engine、GKE はトレースを出力します。サンプリングによってコストを抑えられます。
 
-## 実際の仕組み
+## 通知を対応可能なインシデントに変える
 
 チェックアウトのレイテンシ用に通知チャンネルとアラート ポリシーを作成します。まずチャンネルを作成します。
 
@@ -114,7 +138,7 @@ pip install google-cloud-profiler
 
 パブリック URL を持たない内部サービスには、プライベート稼働時間チェックや Cloud Run ジョブから実行する外形監視 (synthetic monitor) を使ってログインやチェックアウトを含むユーザー経路をテストできます。外形監視は、決済リダイレクトの破損などコンポーネント単位のメトリクスが見逃す障害を検知します。チェックは小規模に保ち、テスト アカウントを使用し、異なる 2 拠点から連続して 2 回失敗した場合にのみアラートを発するようにします。
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **インフラ メトリクスだけでアラートを設定する。** ユーザーは CPU を直接体感しません。エラーとレイテンシに対してアラートを設定します。
 - **継続期間 (Duration) を設定しない。** たった 1 回の遅いリクエストで夜中に呼び出しが発生します。
@@ -123,19 +147,22 @@ pip install google-cloud-profiler
 - **1 人だけの通知チャンネル 1 つで運用する。** ローテーションと予備のチャンネルを用意します。
 - **あらゆるものにアラートを設定する。** ノイズが多すぎると担当者がアラートを無視するようになります。
 
-## 試験のポイント
+:::warning 一時的なノイズではなく症状にalertする
+alerting policyに意味のある**duration window**を設定します。たとえばerror rateが2%超で5分間続く条件にすれば、03:00にhealth probeが1回失敗しただけでon-call engineerを起こさずに済みます。runbookと関連dashboardへ直接つながる簡潔な**documentation block**も付けます。
+:::
 
+:::predict Europeの利用者に外部marketing siteがHTTP `503`を返していますが、内部VMのCPU metricは5%でほぼ変わりません。Cloud Monitoringで外からすぐ検出するには何を使いますか。
+複数のglobal regionからpublic HTTPS endpointをprobeする**Cloud Monitoring Uptime Check**を設定し、uptime check失敗へalert policyを直接関連付けます。
+:::
+
+月ごとにalert fatigueを確認します。人の対応が不要だったalert policyを特定し、threshold、duration window、notification channelを調整します。
+
+setup ticketを閉じる前に、新しいnotification channelを制御されたsynthetic alertでend-to-end試験します。critical pagingが現在のon-call engineerへすぐ届くことを確認します。
+
+:::exam-lens 試験で問われるポイント
 - 適切な条件、継続期間、チャンネルを備えたアラート ポリシーを作成します。
 - 症状に応じて稼働時間チェック、ログ一致アラート、またはメトリクス アラートを選択します。
 - 診断の問いに応じて Error Reporting、Trace、Profiler を使い分けます。
 - SLO とエラー バジェット消費 (バーン) アラートを基本レベルで説明します。
 - スヌーズを使って計画メンテナンス中の通知を停止します。
-
-## まとめ
-
-- アラート ポリシーは条件と継続期間に基づいてインシデントと通知を生成します。
-- 症状に対してアラートを設定し、レイテンシにはパーセンタイルを使用します。
-- 稼働時間チェックは複数の拠点から外部の可用性を測定します。
-- Error Reporting は例外をグループ化し、Trace はリクエストの遅延箇所を示し、Profiler は負荷の高いコードを示します。
-- 優れたアラートにはドキュメントと Runbook へのリンクが含まれます。
-- SLO とバーン レート アラートは長期的なユーザーへの影響に着目します。
+:::
