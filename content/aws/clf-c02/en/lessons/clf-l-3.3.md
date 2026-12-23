@@ -38,127 +38,104 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Media Platform Compute Modernization
+A media company is retiring aging servers hosting three very different workloads: a web front end whose traffic triples every lunchtime and drops near zero overnight, a 2-hour nightly CPU-intensive video transcoding batch, and a short script that resizes editor image uploads a few hundred times a day. Matching each workload to the right **Amazon EC2** family, **Auto Scaling + Elastic Load Balancing**, **Containers/Fargate**, or **AWS Lambda** removes late-night server pages and idle compute spend.
+:::
 
-A media company runs three workloads on old servers. A web front end has traffic that triples every day at lunchtime and falls to almost nothing at night. A nightly video transcoding job needs strong CPUs for about two hours. A small piece of code resizes each image that editors upload, a few hundred times a day. The servers are due for replacement, and the architect has a ticket: "Pick the right AWS compute option for each workload, and make the web front end survive a server failure without anyone being paged."
+## How Elastic Load Balancing, EC2 Auto Scaling, and Lambda work together
 
-## What you need to know
-
-### Amazon EC2
-
-**Amazon Elastic Compute Cloud (Amazon EC2)** gives you virtual servers called **instances**. You choose an **Amazon Machine Image (AMI)** with the operating system, an **instance type** with the CPU and memory, storage, a network and a security group. You manage the operating system and everything on it. EC2 fits workloads that need full control, a specific OS, or software that expects a server.
-
-### Instance families
-
-Instance types are grouped into families by what they are good at.
-
-| Family | Strength | Typical workloads |
-|---|---|---|
-| **General purpose** | Balance of CPU, memory and network | Web servers, small databases, development |
-| **Compute optimized** | High CPU performance | Batch processing, video encoding, game servers, scientific modelling |
-| **Memory optimized** | Large memory for data sets held in memory | In-memory databases, real-time big data analytics |
-| **Storage optimized** | High, fast local disk I/O | Data warehouses, log processing, large transactional databases |
-| **Accelerated computing** | GPUs or other hardware accelerators | Machine learning, graphics rendering, video processing |
-
-The transcoding job fits a compute optimized instance. The web front end fits general purpose.
-
-### Containers
-
-A container packages an application with its libraries so it runs the same everywhere. AWS offers:
-
-- **Amazon Elastic Container Service (Amazon ECS)**: AWS's own container orchestration service.
-- **Amazon Elastic Kubernetes Service (Amazon EKS)**: managed Kubernetes, for teams that already use Kubernetes or want its ecosystem.
-- **AWS Fargate**: a serverless compute engine for containers on ECS and EKS. You define CPU and memory for each task and do not manage the EC2 instances underneath.
-- **Amazon Elastic Container Registry (Amazon ECR)**: stores container images.
-
-With ECS or EKS you can run containers on EC2 instances you manage, or on Fargate where AWS manages the servers.
-
-### Serverless compute: AWS Lambda
-
-**AWS Lambda** runs your code without provisioning or managing servers. A function starts when an event arrives, such as a file upload to S3, an API call or a schedule. Lambda scales by running more copies in parallel, and you pay for the number of requests and the compute time used. A single invocation can run for up to 15 minutes, so Lambda suits short tasks rather than long jobs. The image resize code is a classic Lambda case: it runs a few hundred times a day and costs nothing when idle.
-
-### Comparing compute options
-
-| Option | You manage | Scaling | Best for |
-|---|---|---|---|
-| **EC2** | OS, patches, runtime, app | Auto Scaling groups | Full control, long-running servers |
-| **ECS or EKS on EC2** | Instances and containers | Cluster and service scaling | Containers with control over hosts |
-| **Fargate** | Containers only | Per task | Containers without servers to manage |
-| **Lambda** | Code only | Automatic, per request | Short, event-driven tasks |
-
-### Amazon EC2 Auto Scaling
-
-An **Auto Scaling group** keeps a set number of healthy instances running. You set a minimum, a maximum and a desired capacity. If an instance fails a health check, the group replaces it. **Scaling policies** add or remove instances, for example to keep average CPU near 50 percent. A **launch template** tells the group which AMI, instance type and security group to use.
-
-### Elastic Load Balancing
-
-**Elastic Load Balancing (ELB)** spreads incoming traffic across healthy targets in several Availability Zones.
-
-| Load balancer | Layer | Use |
-|---|---|---|
-| **Application Load Balancer** | HTTP and HTTPS (layer 7) | Web apps; routing by path or host name |
-| **Network Load Balancer** | TCP and UDP (layer 4) | Very high performance, static IPs, non-HTTP protocols |
-| **Gateway Load Balancer** | Network traffic to appliances | Third-party firewalls and inspection tools |
-
-Auto Scaling and ELB work as a pair: the group adds and replaces instances, and the load balancer sends traffic only to the healthy ones.
-
-### Simpler platform options
-
-- **AWS Elastic Beanstalk**: you upload application code, and it provisions and manages the instances, load balancer and Auto Scaling for you. You can still see and change the underlying resources.
-- **Amazon Lightsail**: simple virtual servers with a fixed monthly bundle, for small websites and simple apps.
-- **AWS Batch**: runs batch computing jobs at any scale and manages the compute for you.
-
-## How it works in practice
-
-The architect writes the compute plan.
-
-```text
-Workload            Choice                                Why
-Web front end       EC2 general purpose in an Auto        Lunchtime peak, must survive
-                    Scaling group, min 2, max 10,          an instance or AZ failure
-                    behind an Application Load Balancer
-Video transcoding   EC2 compute optimized, started by     Two hours of heavy CPU a night
-                    schedule, terminated after the job
-Image resize        AWS Lambda triggered by S3 upload     Short, event driven, idle most of the day
+```oca-walkthrough
+{
+  "id": "clf-l-3-3-compute-flow",
+  "mode": "flow",
+  "platform": "AWS Elastic & Serverless Compute",
+  "title": "Pairing Application Load Balancer with EC2 Auto Scaling and event-driven AWS Lambda",
+  "caption": "ELB routes web traffic only to healthy instances across AZs while Auto Scaling adjusts capacity automatically, and S3 uploads invoke serverless AWS Lambda with zero idle cost.",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    { "id": "alb", "role": "Layer 7 HTTP/HTTPS", "label": "Application Load Balancer" },
+    { "id": "asg", "role": "Min 2 / Max 10", "label": "EC2 Auto Scaling (Multi-AZ)" },
+    { "id": "s3", "role": "Event Trigger", "label": "S3 Upload Bucket" },
+    { "id": "lam", "role": "Serverless (<=15m)", "label": "AWS Lambda Resize" }
+  ],
+  "edges": [
+    { "from": "alb", "to": "asg", "label": "healthy targets only" },
+    { "from": "asg", "to": "s3", "label": "editor uploads image" },
+    { "from": "s3", "to": "lam", "label": "event invocation" }
+  ],
+  "steps": [
+    {
+      "label": "1. Route HTTP traffic across healthy targets (Elastic Load Balancing)",
+      "note": "An Application Load Balancer (Layer 7 HTTP/HTTPS) routes by host/path only to healthy EC2 targets across multiple AZs. Use Network Load Balancer (Layer 4 TCP/UDP) for ultra-high performance/static IPs, or Gateway Load Balancer for third-party network appliances.",
+      "activeNodes": ["alb"],
+      "states": { "alb": "Health checks active" },
+      "badge": "ELB spreads traffic; Auto Scaling changes instance count"
+    },
+    {
+      "label": "2. Scale out at lunchtime and auto-heal failures (EC2 Auto Scaling)",
+      "note": "Defined from a Launch Template across 2+ AZs (min 2, max 10), target-tracking CPU at 50% adds instances during lunchtime peaks, removes them overnight, and replaces unhealthy servers automatically.",
+      "activeNodes": ["alb", "asg"],
+      "activeEdge": "alb->asg",
+      "states": { "asg": "2 -> 8 -> 2 instances" },
+      "badge": "Nobody gets paged when one EC2 server fails"
+    },
+    {
+      "label": "3. Run short event-driven tasks with zero servers (AWS Lambda)",
+      "note": "Every uploaded editor photo triggers AWS Lambda automatically. Lambda scales per request, runs up to 15 minutes per invocation, needs zero OS patching, and bills $0 when idle.",
+      "activeNodes": ["s3", "lam"],
+      "activeEdge": "s3->lam",
+      "states": { "lam": "Pay per request & ms" },
+      "badge": "Jobs exceeding 15 minutes belong on EC2, Fargate, or AWS Batch"
+    }
+  ]
+}
 ```
 
-### Building the web tier
+## Choosing the right EC2 Instance Family
 
-1. Create a launch template with the web AMI, a general purpose instance type and the web security group.
-2. Create an Auto Scaling group across two Availability Zones with minimum 2, desired 2 and maximum 10.
-3. Add a target tracking policy: keep average CPU at 50 percent.
-4. Create an Application Load Balancer in public subnets and attach the group's target group.
+| EC2 Instance Family | Hardware strength | Classic CLF-C02 workloads |
+|---|---|---|
+| **General purpose** | Balanced CPU, memory, and networking | Web servers, small databases, dev/test |
+| **Compute optimized** | High-performance CPUs | Batch processing, **video transcoding**, game servers, scientific modeling |
+| **Memory optimized** | Massive RAM-to-CPU ratio | In-memory databases, real-time big-data analytics |
+| **Storage optimized** | High sequential read/write local NVMe/SSD IOPS | Data warehouses, log processing, heavy transactional local DBs |
+| **Accelerated computing** | Hardware **GPUs** / specialized accelerators | Machine learning training/inference, 3D graphics rendering |
 
-```text
-aws autoscaling create-auto-scaling-group --auto-scaling-group-name web-asg --launch-template LaunchTemplateName=web-lt --min-size 2 --max-size 10 --desired-capacity 2 --vpc-zone-identifier "subnet-0aa1,subnet-0bb2" --target-group-arns arn:aws:elasticloadbalancing:eu-west-1:111122223333:targetgroup/web-tg/0123456789abcdef
+## Containers, Serverless, and Managed Platform shortcuts
+
+| Service | What it does | Who manages underlying servers? |
+|---|---|---|
+| **Amazon ECS** | AWS's native container orchestrator | Customer (on EC2) OR AWS (on **Fargate**) |
+| **Amazon EKS** | Managed **Kubernetes** control plane | Customer (on EC2) OR AWS (on **Fargate**) |
+| **AWS Fargate** | **Serverless compute engine** for containers on ECS and EKS (NOT a separate orchestrator) | **AWS** (you define task CPU/RAM only) |
+| **Amazon ECR** | Managed private container image registry | **AWS** |
+| **AWS Lambda** | Serverless event-driven functions (**15-minute max** per invocation) | **AWS** (you provide code only) |
+| **AWS Elastic Beanstalk** | Managed PaaS: upload code and AWS provisions EC2, ELB, and Auto Scaling automatically while letting you inspect underlying resources | AWS automates orchestration; underlying resources stay visible |
+| **Amazon Lightsail** | Predictable flat-monthly-bundle virtual servers | Simple websites & small apps |
+| **AWS Batch** | Managed dynamic batch compute scheduling at scale | AWS provisions/scales compute per batch job |
+
+```bash
+# Attach a multi-AZ Auto Scaling group to an ALB target group
+aws autoscaling create-auto-scaling-group \
+  --auto-scaling-group-name web-asg \
+  --launch-template LaunchTemplateName=web-lt \
+  --min-size 2 --max-size 10 --desired-capacity 2 \
+  --vpc-zone-identifier "subnet-0aa1,subnet-0bb2" \
+  --target-group-arns arn:aws:elasticloadbalancing:eu-west-1:111122223333:targetgroup/web-tg/0123456789abcdef
 ```
 
-At lunchtime the CPU rises, the policy adds instances, and the load balancer starts sending traffic to each new instance once it passes health checks. At night the group shrinks back to two. If an instance fails, the group replaces it and nobody is paged.
+:::predict Predict before checking: a team wants to run containerized microservices using **Amazon ECS** without provisioning, patching, or right-sizing underlying EC2 host instances. Which AWS compute engine should they pair with ECS?
+**AWS Fargate.** Fargate is the **serverless compute engine** for containers running on **Amazon ECS** or **Amazon EKS**: you specify container CPU and memory per task and AWS manages all host infrastructure underneath.
+:::
 
-### The image function
+:::warning Common compute exam traps
+- **Putting a 45-minute video encode into one AWS Lambda call**: Lambda caps single invocations at **15 minutes**; use Compute-Optimized EC2, Fargate, or AWS Batch.
+- **Confusing Auto Scaling with Elastic Load Balancing**: **Auto Scaling** adds/removes/replaces instances; **ELB** distributes incoming traffic across healthy instances.
+- **Calling Fargate an orchestrator**: **ECS** and **EKS** orchestrate containers; **Fargate** is the serverless compute engine that runs their containers without EC2 hosts.
+:::
 
-The Lambda function is connected to the upload bucket with an S3 event notification. Each upload runs the function once. There is no server to patch, and the monthly cost is a few hundred short invocations.
-
-## Common pitfalls
-
-- **Running short, event-driven code on an always-on EC2 instance.** Lambda costs nothing when idle and needs no patching.
-- **Putting a job longer than 15 minutes in one Lambda invocation.** Use EC2, Fargate, AWS Batch or split the work.
-- **Confusing Auto Scaling with load balancing.** Auto Scaling changes the number of instances. ELB spreads traffic over them.
-- **Thinking Fargate is a separate container orchestrator.** Fargate is the serverless compute engine for ECS and EKS.
-- **Placing all instances in one Availability Zone.** Spread the Auto Scaling group across at least two AZs for high availability.
-
-## Exam focus
-
-- Match a workload to an EC2 instance family.
-- Choose between EC2, containers on ECS or EKS, Fargate and Lambda for a described need.
-- Explain how Auto Scaling groups give elasticity and replace failed instances.
-- Describe what Elastic Load Balancing does and when to use an Application or Network Load Balancer.
-- Recognize Elastic Beanstalk and Lightsail as simpler ways to run applications.
-
-## Summary
-
-- EC2 gives virtual servers grouped into families: general purpose, compute, memory, storage and accelerated.
-- ECS and EKS run containers; Fargate runs them without servers to manage.
-- Lambda runs event-driven code for up to 15 minutes per invocation, with no servers.
-- Auto Scaling adjusts and heals instance counts; ELB spreads traffic over healthy targets.
-- Elastic Beanstalk and Lightsail simplify running an app when you do not need full control.
+:::exam-lens CLF-C02 Domain 3 (clf-3.3) checkpoints
+- Match all **five EC2 families**: General purpose, Compute optimized, Memory optimized, Storage optimized, Accelerated computing (GPUs).
+- Distinguish **ECS** (AWS container orchestrator), **EKS** (managed Kubernetes), **Fargate** (serverless container compute engine), **ECR** (image registry), and **Lambda** (serverless code, <=15 min).
+- Separate **Application Load Balancer** (L7 HTTP/HTTPS), **Network Load Balancer** (L4 TCP/UDP, static IPs), and **Gateway Load Balancer** (third-party inspection appliances), plus **Elastic Beanstalk**, **Lightsail**, and **AWS Batch**.
+:::

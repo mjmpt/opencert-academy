@@ -22,122 +22,97 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Fintech Security Audit Kickoff
+An external auditor asks a fintech startup three sharp questions: *Who patches the Linux OS on your Amazon EC2 web servers? Who patches the PostgreSQL engine on Amazon RDS? Who controls whether your customer-statements Amazon S3 bucket is public?* Answering "AWS handles security" fails immediately; every answer flows directly from the **AWS Shared Responsibility Model**.
+:::
 
-An auditor reviewing a fintech startup asks three questions in the kickoff meeting. Who patches the operating system on your EC2 web servers? Who patches the database engine behind your Amazon RDS instance? Who decides whether the S3 bucket with customer statements is public? The startup's security lead has a week to send written answers, and the auditor has made clear that "AWS handles security" is not an answer. The lead needs to draw the line between AWS and the startup for each service the company uses.
+## Security OF the Cloud (AWS) versus Security IN the Cloud (Customer)
 
-## What you need to know
+AWS divides cloud security cleanly into two halves:
+- **AWS owns Security OF the Cloud**: physical datacenter guards and environmental controls, hardware servers/disks/routers, global infrastructure (Regions, AZs, Edge locations), virtualization hypervisors, and managed-service software layers.
+- **The Customer owns Security IN the Cloud**: customer data classification and encryption choices, **IAM** users/roles/MFA, network firewall rules (Security Groups and Network ACLs), guest operating systems on EC2, application code, and public-access settings.
 
-### Two sides of one model
-
-AWS splits security and compliance into two parts:
-
-- **AWS is responsible for security of the cloud.** That covers the infrastructure that runs all AWS services: the facilities, the physical hosts, the network, the virtualization layer, and the software that runs the managed parts of each service.
-- **The customer is responsible for security in the cloud.** That covers what you put on AWS and how you configure it: your data, identity and access settings, operating systems you manage, network rules, application code and encryption choices.
-
-The model reduces the work of the customer, because AWS takes on the physical and infrastructure layers. It does not remove the customer's work. A misconfigured bucket is a customer problem even though it runs on AWS hardware.
-
-### What AWS covers
-
-- **Physical security** of datacenters: access control, guards, cameras, environmental controls.
-- **Hardware and infrastructure**: servers, storage devices, network equipment, and their maintenance and disposal.
-- **Global infrastructure**: Regions, Availability Zones and edge locations.
-- **Virtualization layer**: the hypervisor that separates one customer's instances from another's.
-- **Managed service software**: for example the database engine patching on Amazon RDS or the runtime on AWS Lambda.
-
-### What the customer covers
-
-- **Customer data**: what is stored, who can read it, and whether it is encrypted.
-- **Identity and access management**: users, roles, policies, MFA.
-- **Guest operating systems** and software on instances you manage, including patches.
-- **Network and firewall configuration**: security groups, network ACLs, routes.
-- **Client-side and server-side encryption choices**, and protection of network traffic.
-
-### The line moves with the service
-
-The more AWS manages, the more of the stack it takes on. The customer side never shrinks to zero.
-
-| Service | AWS handles | Customer handles |
-|---|---|---|
-| **Amazon EC2** (infrastructure as a service) | Physical host, hypervisor, network | Guest OS patches, installed software, security groups, IAM, data |
-| **Amazon RDS** (managed database) | Host, OS, database engine patching, automated backups | Database users and permissions, network access, encryption settings, data |
-| **AWS Lambda** (serverless) | Servers, OS, runtime patching, scaling | Function code, function permissions, the data it handles |
-| **Amazon S3** (object storage) | Storage infrastructure, durability | Bucket policies, Block Public Access settings, encryption choice, data |
-
-### Shared controls
-
-Some controls have a part on each side. AWS calls these shared controls:
-
-- **Patch management**: AWS patches the infrastructure; you patch your guest operating systems and applications.
-- **Configuration management**: AWS configures its infrastructure devices; you configure your operating systems, databases and applications.
-- **Awareness and training**: AWS trains its employees; you train yours.
-
-There are also **inherited controls**, which the customer takes over fully from AWS, such as physical and environmental controls. The customer does not test datacenter door locks; it relies on AWS compliance reports for those.
-
-### Always the customer's
-
-Whatever the service, three things stay with the customer: the **data**, who has **access** to it, and the decision to **encrypt** it when the service offers the choice. This is the shortest way to remember the model.
-
-## How it works in practice
-
-The security lead writes the answers for the auditor as a responsibility matrix.
-
-```text
-Responsibility matrix: statements platform
-
-Control                         EC2 web tier   RDS database   S3 statements
-Physical datacenter security    AWS            AWS            AWS
-Host hardware and hypervisor    AWS            AWS            AWS
-Operating system patching       Startup        AWS            n/a
-Database engine patching        n/a            AWS            n/a
-Maintenance window choice       n/a            Startup        n/a
-Network rules (security groups) Startup        Startup        n/a
-Public access to data           Startup        Startup        Startup
-Encryption at rest setting      Startup        Startup        Startup
-IAM users, roles, MFA           Startup        Startup        Startup
-Data classification             Startup        Startup        Startup
+```oca-walkthrough
+{
+  "id": "clf-l-2-1-shared-resp-flow",
+  "mode": "flow",
+  "platform": "AWS Shared Responsibility Model",
+  "title": "How Security OF the Cloud vs Security IN the Cloud shifts across AWS services",
+  "caption": "As you move from Amazon EC2 to RDS to Lambda and S3, AWS manages more of the stack, yet Customer Data, IAM Access, and Encryption choices ALWAYS remain the customer's responsibility.",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    { "id": "ec2", "role": "Infrastructure (IaaS)", "label": "Amazon EC2" },
+    { "id": "rds", "role": "Managed DB", "label": "Amazon RDS" },
+    { "id": "lam", "role": "Serverless", "label": "AWS Lambda" },
+    { "id": "s3", "role": "Abstracted Storage", "label": "Amazon S3" }
+  ],
+  "edges": [
+    { "from": "ec2", "to": "rds", "label": "AWS takes OS + DB engine" },
+    { "from": "rds", "to": "lam", "label": "AWS takes runtime + scaling" },
+    { "from": "lam", "to": "s3", "label": "AWS takes storage layer" }
+  ],
+  "steps": [
+    {
+      "label": "1. Amazon EC2: Customer patches the guest OS and configures Security Groups",
+      "note": "AWS secures the physical datacenter, host hardware, and hypervisor. The customer patches the Linux/Windows guest OS, configures Security Groups, manages IAM, and encrypts data.",
+      "activeNodes": ["ec2"],
+      "states": { "ec2": "Guest OS = Customer" },
+      "badge": "Most flexible, highest customer operational share"
+    },
+    {
+      "label": "2. Amazon RDS: AWS patches host OS and DB engine inside your window",
+      "note": "AWS manages host OS, database engine patching, and automated backups. The customer chooses the maintenance window, manages DB users, Security Groups, encryption settings, and data.",
+      "activeNodes": ["ec2", "rds"],
+      "activeEdge": "ec2->rds",
+      "states": { "rds": "DB Engine = AWS" },
+      "badge": "Customer still owns DB firewall rules, encryption, and users"
+    },
+    {
+      "label": "3. AWS Lambda: AWS runs servers, OS, and runtime patching",
+      "note": "For serverless functions, AWS patches the underlying OS and execution runtime. The customer secures application code, least-privilege IAM execution roles, and processed data.",
+      "activeNodes": ["rds", "lam"],
+      "activeEdge": "rds->lam",
+      "states": { "lam": "Code & IAM = Customer" },
+      "badge": "No servers to patch, yet code and IAM permissions stay yours"
+    },
+    {
+      "label": "4. Amazon S3: Customer owns Bucket Policies, Block Public Access, and Data",
+      "note": "AWS provides underlying storage durability. The customer configures S3 Block Public Access, bucket policies, encryption choices, and data classification.",
+      "activeNodes": ["lam", "s3"],
+      "activeEdge": "lam->s3",
+      "states": { "s3": "Data & Access = ALWAYS Customer" },
+      "badge": "Data, Access (IAM), and Encryption choices NEVER transfer to AWS"
+    }
+  ]
+}
 ```
 
-### Answering the three questions
+## Inherited, Shared, and Customer-Specific controls
 
-1. **EC2 operating system patches**: the startup. It uses an automated patch baseline and a weekly change window, and keeps the report as evidence.
-2. **RDS engine patches**: AWS applies them inside the maintenance window that the startup chooses. The startup's part is picking the window and keeping the engine version supported.
-3. **S3 bucket access**: the startup. Block Public Access is on at the account level, and the bucket policy allows reads only from the statements application role.
+| Control category | Meaning | Concrete AWS exam examples |
+|---|---|---|
+| **Inherited controls** | Controls the customer inherits 100% from AWS (evidenced via **AWS Artifact** reports) | Physical datacenter access badges, guards, HVAC, physical media disposal |
+| **Shared controls** | Both AWS and the customer apply the control at their respective layers | **Patch management** (AWS patches hosts; you patch EC2 guest OS), **Configuration management**, **Awareness & training** |
+| **Customer-specific controls** | Owned solely by the customer inside their application and account | Service-specific data classification, S3 Block Public Access, IAM policies, application code security |
 
-### Checking the S3 setting
+Verify account-level S3 public access protection cleanly for audit evidence:
 
-The S3 console shows Block Public Access at account and bucket level. From the CLI the lead captures the account setting for the evidence folder:
-
-```text
+```bash
 aws s3control get-public-access-block --account-id 111122223333
 ```
 
-The output shows four settings, all set to true. Turning them on is a customer decision, which is the shared responsibility model in one command.
+:::predict Predict before checking: an engineer deploys an **Amazon EC2** instance running Ubuntu and an **Amazon RDS** instance running PostgreSQL. Who is responsible for applying Linux security patches to the EC2 instance, and who applies PostgreSQL engine patches to the RDS instance?
+**1. Customer** patches the Ubuntu guest OS on **Amazon EC2** (Security *in* the Cloud). **2. AWS** applies PostgreSQL engine patches on **Amazon RDS** during the customer-selected maintenance window (Security *of* the Cloud).
+:::
 
-### Using AWS evidence for AWS controls
+:::warning Shared Responsibility Model exam traps
+- **Thinking AWS patches EC2 guest operating systems**: AWS stops at the hypervisor on EC2; guest OS patching is always customer-owned.
+- **Assuming S3 public access defaults are AWS's liability**: bucket policies and Block Public Access settings are strictly customer configuration.
+- **Forgetting Shared Controls**: **Patch management**, **Configuration management**, and **Awareness & training** always span both AWS and the customer.
+:::
 
-For the AWS side of the matrix, the lead downloads the relevant AWS compliance reports from AWS Artifact and attaches them. The auditor accepts these for physical and infrastructure controls, which are inherited from AWS.
-
-## Common pitfalls
-
-- **Thinking AWS patches EC2 guest operating systems.** On EC2, the OS is yours. AWS patches only the host and hypervisor.
-- **Thinking a managed service moves data responsibility to AWS.** Data, access and encryption choices stay with the customer in every service.
-- **Treating S3 public access as an AWS setting.** Bucket policies and Block Public Access are customer configuration.
-- **Forgetting shared controls.** Patching, configuration and training each have an AWS part and a customer part.
-- **Assuming the split is the same for every service.** It moves: EC2 leaves more to you than RDS, and RDS more than Lambda.
-
-## Exam focus
-
-- Assign a task to AWS or to the customer, for example physical security to AWS and security group rules to the customer.
-- Explain how responsibility shifts between EC2, RDS, Lambda and S3.
-- Recognize shared controls such as patch management and configuration management.
-- Know that customer data, IAM and encryption choices always remain with the customer.
-- Use the phrases security of the cloud and security in the cloud correctly.
-
-## Summary
-
-- AWS secures the cloud: facilities, hardware, network, hypervisor and managed service software.
-- The customer secures what it puts in the cloud: data, identities, configuration, guest OS and code.
-- The more managed the service, the more AWS takes on, but never the customer's data or access decisions.
-- Patch management, configuration management and training are shared controls.
-- AWS compliance reports in AWS Artifact cover the controls customers inherit from AWS.
+:::exam-lens CLF-C02 Domain 2 (clf-2.1) checkpoints
+- Use exact phrases: **AWS = Security OF the Cloud** (physical, hardware, global infra, hypervisor, managed service layer); **Customer = Security IN the Cloud** (data, IAM, guest OS, Security Groups/NACLs, encryption choices).
+- Know the **three shared controls**: **Patch management**, **Configuration management**, and **Awareness and training**.
+- Remember **Customer Data**, **IAM Access**, and **Encryption choices** remain customer responsibilities across every AWS service.
+:::

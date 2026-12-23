@@ -26,106 +26,58 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief German Online Bank Infrastructure Decision
+A German digital bank is deploying its customer portal on AWS under three strict requirements: customer records must remain inside the EU, the portal must survive a datacenter fire without manual intervention, and customers in Brazil must stop waiting several seconds for static images and public brochures to load. Choosing the right **Region**, **Multi-AZ** layout, and **Edge Location** delivery answers all three without breaking EU data residency.
+:::
 
-A German online bank plans a new customer portal on AWS. The legal team says customer data must stay in the European Union. The board wants the portal to keep running if a datacenter has a fire or a power failure. The marketing team reports that customers in Brazil, where the bank has a small business, wait several seconds for images and statements to load. The architect has three decisions to write up before the design review: which Region, how many Availability Zones, and how to speed up content for distant users without moving data out of the EU.
+## Selecting an AWS Region in priority order
 
-## What you need to know
+An **AWS Region** (such as Europe Frankfurt, `eu-central-1`) is an isolated geographic cluster of datacenters. Data placed in a Region stays strictly inside that Region unless you explicitly replicate or move it. Evaluate candidate Regions in four exact steps:
 
-### Regions
+1. **Compliance and data residency (First filter)**: legal or regulatory mandates (such as EU residency) immediately eliminate ineligible Regions.
+2. **Proximity / Latency**: choose the compliant Region closest to the majority of your users.
+3. **Service and feature availability**: verify every needed AWS service and EC2 family is already launched in that Region.
+4. **Pricing**: compare regional unit rates once compliance, latency, and service fit are satisfied.
 
-A **Region** is a physical location in the world where AWS has a cluster of datacenters, such as Europe (Frankfurt), code `eu-central-1`. Each Region is designed to be isolated from the other Regions, which limits the effect of a failure. Data you store in a Region stays there unless you choose to copy or move it. Most services are Regional: an EC2 instance, an RDS database or a VPC lives in one Region.
+## Availability Zones versus Edge Locations, Local Zones, Wavelength, and Outposts
 
-### How to choose a Region
+| Infrastructure layer | What it physically is | Primary purpose | Bank / enterprise use case |
+|---|---|---|---|
+| **Availability Zone (AZ)** | One or more discrete datacenters inside a Region with independent power, cooling, and low-latency private networking | **High availability** inside one Region by deploying across **two or more AZs** | Run EC2 Auto Scaling + RDS Multi-AZ across `eu-central-1a/1b/1c` to survive a datacenter fire |
+| **Edge Location** | Global network of caching/edge sites in many more cities than Regions | Powers **Amazon CloudFront** (CDN), **Route 53**, and **AWS Global Accelerator** | Cache public images/scripts near Brazilian users while uncached EU account data stays in Frankfurt |
+| **AWS Local Zones** | AWS compute/storage placed directly inside major metropolitan areas | Single-digit millisecond latency for metro media, gaming, or real-time workloads | Low-latency trading or rendering in a specific metro city |
+| **AWS Wavelength** | AWS infrastructure embedded inside **telecom 5G carrier networks** | Ultra-low latency for mobile and 5G connected devices | Real-time 5G connected vehicles or mobile AR |
+| **AWS Outposts** | AWS-managed hardware racks/servers installed **inside your own on-premises datacenter** | Local data processing/residency using native AWS APIs and services | Factory floor or hospital systems that must stay physically on premises |
 
-AWS guidance lists four main factors. Work through them in this order:
+Note a subtle detail on AZ naming: logical names like `eu-central-1a` map differently across AWS accounts to balance load, whereas **AZ IDs** (such as `euc1-az1`) identify the exact same physical zone across every account:
 
-1. **Compliance and data residency.** Laws, regulators or contracts may require data to stay in a country or area. This filter comes first, because it removes options.
-2. **Latency.** Pick a Region close to most users.
-3. **Service and feature availability.** New services and features do not reach every Region at the same time. Check that what you need exists there.
-4. **Pricing.** The same service can cost different amounts in different Regions.
-
-### Availability Zones
-
-An **Availability Zone (AZ)** is one or more discrete datacenters with redundant power, networking and connectivity inside a Region. Each Region has several AZs. They are physically separated, often by many kilometres, so a fire, flood or power event in one does not affect the others. The AZs in a Region are linked with high-bandwidth, low-latency networking, so an application can run across them as one system. Placing copies of an application in **two or more AZs** is the standard way to get high availability.
-
-AZ names such as `eu-central-1a` map to physical zones differently in each account. AWS also publishes **AZ IDs**, such as `euc1-az1`, which are the same for everyone.
-
-### Edge locations and Amazon CloudFront
-
-**Edge locations** are AWS sites in many more cities than there are Regions. **Amazon CloudFront**, the content delivery network (CDN), caches images, video, files and web pages at edge locations so users get them from a nearby site. Requests that are not in the cache go back to the **origin**, such as an S3 bucket or a load balancer in the bank's Region. Route 53 DNS and AWS Global Accelerator also use the edge network.
-
-### Infrastructure closer to users or on premises
-
-| Option | What it is | Use case |
-|---|---|---|
-| **AWS Local Zones** | AWS compute, storage and other services placed in a large metro area close to users | Single-digit millisecond latency for media, gaming or real-time apps in that city |
-| **AWS Wavelength** | AWS infrastructure inside telecom providers' 5G networks | Ultra-low latency for mobile and connected devices |
-| **AWS Outposts** | AWS-managed racks or servers installed in your own datacenter | Workloads that must stay on premises but use AWS APIs and services |
-
-### High availability patterns
-
-| Pattern | Protects against | Cost and effort |
-|---|---|---|
-| **Single AZ** | Nothing beyond one instance failing | Lowest; fine for test |
-| **Multi-AZ** | Failure of a datacenter or a zone | Moderate; the default for production |
-| **Multi-Region** | A Region-wide event; also serves users on other continents | Highest; data replication and failover design needed |
-
-## How it works in practice
-
-The architect writes the infrastructure decision record.
-
-```text
-Decision record: customer portal infrastructure
-
-Region:            eu-central-1 (Frankfurt)
-  Reason:          EU data residency (legal), close to most customers,
-                   all required services available
-Availability:      Multi-AZ, three AZs
-  Web tier:        Auto Scaling group across eu-central-1a, 1b, 1c
-  Database:        Amazon RDS Multi-AZ, standby in a second AZ
-Content delivery:  Amazon CloudFront in front of the portal
-  Cached:          images, scripts, public PDFs
-  Not cached:      account data (served from Frankfurt, encrypted)
-Not chosen:        Multi-Region (cost; revisit if regulator requires)
+```bash
+aws ec2 describe-availability-zones \
+  --region eu-central-1 \
+  --query "AvailabilityZones[].[ZoneName,ZoneId]" \
+  --output table
 ```
 
-### Checking the Region's zones
+## Comparing Single-AZ, Multi-AZ, and Multi-Region resilience
 
-```text
-aws ec2 describe-availability-zones --region eu-central-1 --query "AvailabilityZones[].[ZoneName,ZoneId]" --output table
-```
+| Pattern | Survives | Typical fit |
+|---|---|---|
+| **Single-AZ** | Single process restart only | Low-cost dev/test environments |
+| **Multi-AZ** | Complete datacenter / AZ fire or power outage | **Production default** (Auto Scaling + RDS Multi-AZ) |
+| **Multi-Region** | Rare whole-Region event; also lowers global user latency | Mission-critical global apps willing to fund cross-Region replication and failover |
 
-The table lists each zone's name and ID. The architect uses the IDs in the design so other teams can match the same physical zones.
+:::predict Predict before checking: a hospital must keep sensitive patient telemetry physically inside its own building while still provisioning EC2 and EBS using standard AWS APIs. Meanwhile, a telecom startup needs ultra-low latency inside a mobile carrier's 5G network. Which two AWS infrastructure extensions fit?
+**1. AWS Outposts** (AWS-managed hardware installed directly in the hospital's own datacenter). **2. AWS Wavelength** (AWS compute/storage embedded inside telecom providers' 5G networks).
+:::
 
-### Testing the design against the board's question
+:::warning Global infrastructure exam traps
+- **Picking a Region by lowest price before checking compliance**: **compliance and data residency** always come first.
+- **Confusing Availability Zones with Edge Locations**: workloads run in **AZs** inside a Region; **Edge Locations** cache and accelerate traffic (CloudFront, Route 53, Global Accelerator).
+- **Mixing up Local Zones, Wavelength, and Outposts**: **Local Zones** = major metro cities; **Wavelength** = 5G telecom carrier edge; **Outposts** = racks inside your own datacenter.
+:::
 
-If a datacenter in one AZ fails, the load balancer stops sending traffic to instances there, Auto Scaling launches replacements in the remaining AZs, and RDS fails over to the standby. Customers may see a short pause during database failover, then the portal continues.
-
-### Fixing slow images in Brazil
-
-CloudFront serves cached images from an edge location in South America. The first request in a city goes to Frankfurt; later requests come from the edge. Customer data is not cached and stays in the EU, so the legal requirement holds while the slow loading problem goes away.
-
-## Common pitfalls
-
-- **Choosing a Region by latency before compliance.** Data residency rules come first; they remove options.
-- **Confusing Availability Zones with edge locations.** AZs run your workloads inside a Region. Edge locations cache content and run edge services.
-- **Thinking one AZ is enough for production.** A single AZ is a single point of failure at the datacenter level.
-- **Assuming every service exists in every Region.** Check availability before you commit.
-- **Picking Outposts for low latency in a city.** Outposts put AWS in your datacenter; Local Zones put AWS near a metro area.
-
-## Exam focus
-
-- Describe Regions, Availability Zones and edge locations and how they relate.
-- Choose a Region using compliance, latency, service availability and price.
-- Explain how multiple AZs give high availability and when multi-Region is justified.
-- Know that CloudFront uses edge locations to cache content near users.
-- Match Local Zones, Wavelength and Outposts to their use cases.
-
-## Summary
-
-- A Region is an isolated geographic area with several Availability Zones.
-- Availability Zones are separate datacenter groups with their own power and networking, linked by fast networks.
-- Choose a Region by compliance first, then latency, service availability and price.
-- Run production across at least two AZs; use multi-Region for Region-level events or global users.
-- CloudFront edge locations cache content near users; Local Zones, Wavelength and Outposts extend AWS closer to where it is needed.
+:::exam-lens CLF-C02 Domain 3 (clf-3.2) checkpoints
+- Rank the four **Region selection factors**: **Compliance/residency -> Latency -> Service availability -> Pricing**.
+- Know that **Multi-AZ** (2+ Availability Zones with independent power/networking) is the standard high-availability design inside a Region.
+- Match edge/hybrid infrastructure cleanly: **CloudFront Edge Locations** (CDN caching), **Local Zones** (metro single-digit ms), **Wavelength** (5G telecom networks), **Outposts** (AWS racks in your own datacenter).
+:::

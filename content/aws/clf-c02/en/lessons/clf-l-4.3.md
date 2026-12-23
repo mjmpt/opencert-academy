@@ -34,111 +34,58 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief 03:00 Checkout Outage & Support Upgrade
+A retail chain running its store checkout database on AWS Basic Support lost four hours of card payments at 03:00 because Basic includes zero technical support cases. Ahead of the holiday peak, the CTO needs 24x7 technical escalation, a designated **Technical Account Manager (TAM)** for pre-holiday architecture reviews, automated alerts when AWS-side events hit their Regions, and a clear self-help escalation checklist for engineers.
+:::
 
-A retail chain runs its checkout system on AWS. Last month a database problem at 3 a.m. had to wait until morning, because the company only had Basic Support and nobody at AWS could be reached for a technical case. Stores lost four hours of card payments. The CTO now wants round-the-clock technical help for production, a named contact at AWS for architecture reviews before the holiday season, a way to see AWS-side incidents that affect the company's resources, and a list of where engineers should look before they open a case. The cloud manager gets the ticket.
+## Current AWS Support Plans (lowest plan that meets each need)
 
-## What you need to know
+Note that legacy **Developer**, **Business**, and **Enterprise On-Ramp** plans are scheduled for discontinuation on **January 1, 2027**. Learn the current four-tier lineup cleanly:
 
-### AWS Support plans (current lineup)
+| AWS Support Plan | Key entitlements | Lowest plan for this requirement |
+|---|---|---|
+| **Basic** (Included free) | Account & billing support, service quota increases, AWS Docs/Whitepapers, AWS re:Post, **core** Trusted Advisor checks, **AWS Health Dashboard** | Account/billing questions and quota increases only (NO technical support cases) |
+| **AWS Business Support+** | **24x7 technical support** (AI-powered environment-aware help + AWS engineers), **full Trusted Advisor checks**, **AWS Support API** access | 24x7 production technical cases and full Trusted Advisor checks |
+| **AWS Enterprise Support** | Everything above + designated **Technical Account Manager (TAM)**, faster response for business-critical outages, proactive architecture reviews, and **AWS Security Incident Response** included | Designated **TAM** and proactive holiday architecture reviews |
+| **AWS Unified Operations** | Highest tier with deepest operational engagement | Mission-critical enterprise operations |
 
-| Plan | Main features |
-|---|---|
-| **Basic** | Included for every account. Account and billing help, service quota increases, documentation, whitepapers, AWS re:Post, core Trusted Advisor checks, AWS Health Dashboard |
-| **AWS Business Support+** | 24x7 technical support with AI-powered help that knows your environment and access to AWS engineers. Full Trusted Advisor checks |
-| **AWS Enterprise Support** | Everything above plus a designated **technical account manager (TAM)**, faster response for business-critical cases, and AWS Security Incident Response included |
-| **AWS Unified Operations** | The highest tier, for mission-critical operations with the closest engagement |
+## Trusted Advisor, AWS Health, Self-Help Resources, Partners, and Abuse Reporting
 
-AWS has announced that the older **Developer**, **Business** and **Enterprise On-Ramp** plans end on January 1, 2027. Older study material that lists those plans is out of date for new customers.
+| Resource / Service | Exact purpose | Exam differentiator |
+|---|---|---|
+| **AWS Trusted Advisor** | Inspects **your AWS configuration** across **Cost Optimization, Performance, Security, Fault Tolerance, Service Limits (Quotas), and Operational Excellence** | Recommends how YOU can save money or close security gaps (core checks on Basic; full checks on Business Support+ and higher) |
+| **AWS Health** | Reports **AWS-side events** affecting your specific account/Regions (outages, scheduled maintenance, required actions) via **AWS Health Dashboard** and **AWS Health API** (integrates with EventBridge) | Answers *"Is AWS experiencing an outage or maintenance impacting my resources?"* |
+| **AWS Prescriptive Guidance** | Proven strategies, guides, and architectural patterns for migrations and modernization | Step-by-step tested patterns |
+| **AWS Knowledge Center** | Curated answers to the most frequent technical support questions | First stop for specific error messages |
+| **AWS re:Post** | Official community Q&A forum with AWS experts participating | Community troubleshooting |
+| **AWS Partner Network (APN)** | **System Integrators (SI)** (consulting/migration/managed ops) and **Independent Software Vendors (ISVs)** (software products running on AWS) | External consulting & software ecosystem |
+| **AWS Marketplace** | Curated digital catalog to discover, buy, and deploy **third-party software, data, and services** billed directly on your AWS invoice | Third-party firewalls, appliances, SaaS billed via AWS |
+| **AWS Professional Services** | AWS's own specialist consulting teams for large enterprise transformations | Direct AWS consulting engagements |
+| **AWS Trust and Safety team** | Dedicated team for reporting **abuse** (spam, port scanning, DDoS, illegal content) originating from AWS resources | Always route abuse reports here, never via routine billing tickets |
 
-### Picking a plan
-
-| Need | Lowest plan that fits |
-|---|---|
-| Billing questions and quota increases only | Basic |
-| 24x7 technical cases for production | Business Support+ |
-| A designated TAM and proactive reviews | Enterprise Support |
-| Mission-critical operations with the closest engagement | Unified Operations |
-
-### AWS Trusted Advisor
-
-**AWS Trusted Advisor** inspects your AWS environment and makes recommendations when there are opportunities to save money, improve system availability and performance, or help close security gaps. Categories include cost optimization, performance, security, fault tolerance, service limits (quotas) and operational excellence. Basic includes a core set of checks; Business Support+ and higher get all checks and can use them through the AWS Support API.
-
-### AWS Health
-
-**AWS Health** gives ongoing visibility into the state of your resources and the AWS services you use. The **AWS Health Dashboard** shows events that affect your account, such as an outage in one AZ, scheduled maintenance or a required action, and general service status. The **AWS Health API** lets you automate responses, for example sending events to Amazon EventBridge and on to a chat channel.
-
-### Finding answers before opening a case
-
-| Resource | What it offers |
-|---|---|
-| **AWS documentation** and **whitepapers** | Official reference for every service, and architecture guidance |
-| **AWS Prescriptive Guidance** | Tested strategies, guides and patterns for migrations and architectures |
-| **AWS Knowledge Center** | Answers to the most frequent support questions |
-| **AWS re:Post** | Community questions and answers, with AWS experts taking part |
-| **AWS blogs** and **AWS Skill Builder** | News, examples and training |
-
-### Partners and Marketplace
-
-- The **AWS Partner Network (APN)** includes **system integrators**, consulting partners that design, migrate and run workloads, and **independent software vendors (ISVs)** that sell software that runs on or integrates with AWS. Partners get training, certification and other benefits.
-- **AWS Marketplace** is a curated digital catalog of third-party software, data and services that you can find, buy, deploy and manage on AWS. Charges appear on your AWS bill, and it offers tools for cost management, governance and entitlement.
-- **AWS Professional Services** and **AWS solutions architects** are AWS's own experts for larger engagements and design guidance.
-
-### Reporting abuse
-
-If AWS resources are used for abuse, such as spam, port scanning, denial of service or illegal content, you report it to the **AWS Trust and Safety team**, whether the resources are yours or another customer's.
-
-## How it works in practice
-
-The cloud manager writes the support decision.
-
-```text
-Requirement                              Answer
-24x7 technical help for checkout         AWS Business Support+ (minimum)
-Named contact for architecture reviews   AWS Enterprise Support (TAM)
-AWS-side incidents for our resources     AWS Health Dashboard, events to EventBridge
-Health checks on cost, security, limits  Trusted Advisor, full checks with paid plan
-Decision: Enterprise Support on the production account
+```bash
+# Programmatically open an urgent technical case via AWS Support API (requires paid Support plan)
+aws support create-case \
+  --subject "RDS checkout DB unreachable" \
+  --service-code amazon-rds \
+  --severity-code urgent \
+  --category-code connectivity \
+  --communication-body "Production checkout database not accepting connections since 03:05 UTC."
 ```
 
-### Opening a case at 3 a.m.
+:::predict Predict before checking: an engineer wants (1) an alert sent to Slack whenever AWS schedules hardware maintenance on one of their RDS hosts, and (2) an automated check flagging unencrypted S3 buckets and idle EC2 instances. Which two distinct AWS services answer these two needs?
+**1. AWS Health** (via the **AWS Health API** routed through Amazon EventBridge) alerts on AWS-side maintenance and service events affecting your resources. **2. AWS Trusted Advisor** inspects your own resource configuration for security, cost, fault tolerance, performance, and service-limit recommendations.
+:::
 
-With the new plan, the on-call engineer opens the **Support Center**, chooses technical support, the service (Amazon RDS) and the severity that matches production impact. The case can also be opened from the CLI:
+:::warning Common Support and Resources exam traps
+- **Expecting 24x7 technical cases on Basic Support**: Basic handles account/billing inquiries and quota increases only; technical cases require **Business Support+** or higher.
+- **Expecting a designated TAM on Business Support+**: a designated **Technical Account Manager (TAM)** starts at **AWS Enterprise Support**.
+- **Confusing Trusted Advisor with AWS Health**: **Trusted Advisor** audits *your configuration*; **AWS Health** notifies you about *AWS service events and maintenance*.
+- **Reporting malicious port scanning from an AWS IP to standard Billing Support**: abuse reports always go to the **AWS Trust and Safety team**.
+:::
 
-```text
-aws support create-case --subject "RDS checkout DB unreachable" --service-code amazon-rds --severity-code urgent --category-code connectivity --communication-body "Production checkout database not accepting connections since 03:05 UTC."
-```
-
-The AWS Support API used by this command requires a paid support plan.
-
-### Routing AWS Health events
-
-The team creates an EventBridge rule that matches AWS Health events for RDS and EC2 and sends them to an SNS topic for the on-call channel. When AWS schedules maintenance on a database host, the team sees it days ahead instead of during the incident.
-
-### The engineers' first stop list
-
-Before opening a case, engineers check the AWS Health Dashboard for an AWS-side event, then the Knowledge Center and AWS documentation for the error message, then re:Post. The holiday architecture review is booked with the TAM, who also arranges a review of Trusted Advisor findings.
-
-## Common pitfalls
-
-- **Expecting technical cases on Basic.** Basic covers account and billing help; technical support needs a paid plan.
-- **Expecting a TAM on Business Support+.** A designated TAM comes with Enterprise Support and above.
-- **Using old plan names.** Developer, Business and Enterprise On-Ramp are ending; learn the current lineup.
-- **Confusing Trusted Advisor with AWS Health.** Trusted Advisor checks your configuration; AWS Health reports AWS events that affect you.
-- **Reporting abuse through a support case only.** Abuse reports go to the AWS Trust and Safety team.
-
-## Exam focus
-
-- Compare the current AWS Support plans and pick the lowest one that meets a need.
-- Know what Trusted Advisor checks and which plans get the full set.
-- Recognize the AWS Health Dashboard and AWS Health API for events that affect your resources.
-- Identify documentation, Prescriptive Guidance, Knowledge Center and re:Post as self-help resources.
-- Explain the roles of the APN, system integrators, ISVs, AWS Marketplace and the Trust and Safety team.
-
-## Summary
-
-- Current plans: Basic, Business Support+, Enterprise Support and Unified Operations.
-- Business Support+ adds 24x7 technical help; Enterprise Support adds a designated TAM.
-- Trusted Advisor recommends changes for cost, performance, security, fault tolerance and limits.
-- AWS Health shows AWS events that affect your account and can feed automation.
-- Partners, Marketplace, documentation, re:Post and the Trust and Safety team round out the resources.
+:::exam-lens CLF-C02 Domain 4 (clf-4.3) checkpoints
+- Know the current Support lineup (**Basic**, **AWS Business Support+**, **AWS Enterprise Support**, **AWS Unified Operations**) and the exact breakpoints (24x7 tech + full Trusted Advisor -> **Business Support+**; designated **TAM** -> **Enterprise Support**).
+- Separate **AWS Trusted Advisor** (best-practice recommendations across cost, security, performance, fault tolerance, quotas) from **AWS Health** (AWS-side outages and scheduled maintenance).
+- Know **AWS Marketplace** (3rd-party software billed on AWS invoice), **APN** (System Integrators vs ISVs), **Prescriptive Guidance / Knowledge Center / re:Post**, and **AWS Trust and Safety team** (abuse reporting).
+:::
