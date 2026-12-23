@@ -1,16 +1,44 @@
 ---
 id: ace-l-2.2b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.2]
 lang: ja
 title: "データベースの選択: Cloud SQL、Spanner、Firestore、Bigtable、BigQuery"
 summary: "データ要件を適切なマネージド データベースまたは分析サービスと照合し、最初のインスタンスを作成します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/sql/docs/mysql/high-availability
+    title: "Cloud SQL high availability (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["high availability"]
+  - url: https://cloud.google.com/spanner/docs/overview
+    title: "Spanner overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["spanner"]
+  - url: https://cloud.google.com/firestore/docs/overview
+    title: "Firestore overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["firestore"]
+  - url: https://cloud.google.com/bigtable/docs/overview
+    title: "Bigtable overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["bigtable"]
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["bigquery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 4 つのチームが同じ週にデータベースを要求します。Orders には、1 つの地域で実行される Web ショップのトランザクションを含むリレーショナル データベースが必要です。グローバル台帳には、大陸間での強い一貫性が必要です。モバイル アプリには、オフライン同期を備えた柔軟なドキュメントが必要です。分析グループは SQL を使用して 20 TB のクリックストリーム ログをクエリしたいと考えています。また、IoT チームは 1 秒あたり数百万のセンサー書き込みを取り込み、それらをキーで読み取る必要があります。それぞれにサービスを選択する必要があります。
+:::
 
-## 押さえておくべきこと
+## Google Cloud データベースサービスの比較
 
 ### 1 つの表による選定基準
 
@@ -45,7 +73,7 @@ summary: "データ要件を適切なマネージド データベースまたは
 
 **BigQuery** はストレージとコンピューティングを分離しており、保存データ量とクエリ処理量 (処理バイト数に応じたオンデマンドまたは予約スロット容量) に対して課金され、標準 SQL を実行します。データをバッチ読み込みしたり、ストリーミングしたり、外部テーブルを使って Cloud Storage 上のままクエリしたりできます。**パーティショニング** (通常は日付単位) と **クラスタリング** によりスキャンされるデータ量を削減でき、これが主なコスト管理手段になります。
 
-## 実際の仕組み
+## 要件に合うデータベースを選ぶ
 
 プライベート IP を使用して、高可用性構成の Cloud SQL for PostgreSQL インスタンスとして注文データベースを作成します。
 
@@ -106,7 +134,73 @@ cbt -instance=iot-sensors createfamily readings m
 
 最後に、ライセンスとコンプライアンスにも注意してください。Cloud SQL 上の SQL Server は料金にライセンスが含まれていますが、Compute Engine に既存ライセンスを持ち込む場合、規約によってはソールテナント ノードの使用が必要になります。ポリシーで鍵の制御が必要な場合は、Cloud SQL、Spanner、Bigtable、Firestore、BigQuery のいずれでも顧客管理の暗号鍵 (CMEK) で保存データを保護できます。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "ace-l-2-2b-db-choice",
+  "type": "branch",
+  "title": "適切な Google Cloud データベース・分析サービスを選択する",
+  "prompt": "各ワークロード要件に合致するマネージドデータサービスを選んでください。",
+  "trademark": "Google Cloud ドキュメントに基づくシミュレーションです。Google Cloud、gcloud、Compute Engine、GKE、Cloud Storage、Cloud IAM は Google LLC の商標です。OpenCert Academy は Google と提携または推奨されていません。",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "prompt": "複数大陸にまたがる決済台帳で、リレーショナル SQL、強い ACID 一貫性、水平方向の書き込みスケールが必要です。どれが適しますか。",
+      "choices": [
+        {
+          "label": "Cloud Spanner",
+          "next": "q2",
+          "verdict": "best",
+          "outcome": "強いグローバル一貫性",
+          "explain": "Spanner はリレーショナル SQL と外部一貫性・マルチリージョン水平スケールを両立します。"
+        },
+        {
+          "label": "Cloud SQL",
+          "verdict": "avoid",
+          "outcome": "リージョン単位の書込上限",
+          "explain": "Cloud SQL はリージョン型でありグローバルな水平書き込みシャーディングを持ちません。"
+        }
+      ]
+    },
+    "q2": {
+      "prompt": "分析チームがペタバイト規模の Parquet 出力に対し、クエリ課金のサーバーレス SQL を実行したい場合、どれが適しますか。",
+      "choices": [
+        {
+          "label": "BigQuery",
+          "next": "q3",
+          "verdict": "best",
+          "outcome": "サーバーレス分析基盤",
+          "explain": "BigQuery はストレージとコンピュートを分離した大規模 OLAP SQL 基盤です。"
+        },
+        {
+          "label": "Cloud Bigtable",
+          "verdict": "avoid",
+          "outcome": "低レイテンシ NoSQL 向け",
+          "explain": "Bigtable は高スループット時系列/KV 向けであり、アドホック SQL BI 向けではありません。"
+        }
+      ]
+    },
+    "q3": {
+      "prompt": "IoT 機器群が毎秒 200,000 件のセンサー値を送信し、デバイス ID と時刻で数ミリ秒の参照が必要です。どれが適しますか。",
+      "choices": [
+        {
+          "label": "Cloud Bigtable",
+          "verdict": "best",
+          "outcome": "低レイテンシのワイドカラム規模",
+          "explain": "Bigtable は大規模時系列・IoT 取り込みで数ミリ秒の応答性能を発揮します。"
+        },
+        {
+          "label": "Firestore",
+          "verdict": "avoid",
+          "outcome": "アプリ文書同期向け",
+          "explain": "Firestore は Web/モバイルのドキュメントデータ向けです。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## 運用上の注意点
 
 - **グローバル スケールが必須要件なのに Cloud SQL を選ぶこと。** 単一プライマリには限界があります。水平スケーリングできるリレーショナルの選択肢は Spanner です。
 - **BigQuery をアプリケーション データベースとして使うこと。** BigQuery は分析用であり、1 秒あたり数千回の単一行更新向けには作られていません。
@@ -115,19 +209,10 @@ cbt -instance=iot-sensors createfamily readings m
 - **パーティション分割されていない BigQuery テーブルを使うこと。** フルスキャンになりコストも処理時間も増大します。
 - **データベースにパブリック IP を付与すること。** プライベート IP と Cloud SQL Auth Proxy またはコネクタを優先してください。
 
-## 試験のポイント
-
+:::exam-lens 試験で問われるポイント
 - ワークロードの種類、規模、一貫性要件、クエリ形式から適切なデータベースを選択します。
 - HA オプションでできることと、リード レプリカではできないことを把握します。
 - パーティショニング、クラスタリング、クエリ上限設定で BigQuery のコストを抑える方法を理解します。
 - Bigtable のパフォーマンスの鍵が行キー設計であることを認識します。
 - 基本的な gcloud、bq、cbt コマンドでインスタンスを作成できるようにします。
-
-## まとめ
-
-- トランザクション データには Cloud SQL、AlloyDB、Spanner、Firestore を、分析には BigQuery を使用します。
-- Cloud SQL はスケールアップと読み取り向けスケールアウトを行い、Spanner は水平方向およびグローバルにスケールします。
-- Firestore はドキュメントやモバイル向け、Bigtable は高スループットや時系列向けです。
-- 高可用性、バックアップ、プライベート IP は作成時に構成します。
-- BigQuery テーブルはパーティショニングとクラスタリングを行ってコストを制御します。
-- 認証情報は Secret Manager に保存します。
+:::

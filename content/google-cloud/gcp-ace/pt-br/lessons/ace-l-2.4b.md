@@ -1,16 +1,32 @@
 ---
 id: ace-l-2.4b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.4]
 lang: pt-br
 title: "Infraestrutura como código com Terraform e Infrastructure Manager"
 summary: "Descreva a infraestrutura em Terraform, execute plan e apply com segurança usando estado remoto, e saiba como se encaixam o Infrastructure Manager e o Config Connector."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/docs/terraform/get-started-with-terraform
+    title: "Get started with Terraform on Google Cloud (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["terraform"]
+  - url: https://cloud.google.com/infrastructure-manager/docs/overview
+    title: "Infrastructure Manager overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["infrastructure manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Três ambientes foram criados à mão e se desencontraram: o staging tem uma regra de firewall que a produção não tem, e isso escondeu um bug até o lançamento. Pedem a você que defina a rede, uma VM e um bucket como código, que revise as mudanças em pull requests e que aplique a mesma definição nos três ambientes, com tamanhos diferentes.
+:::
 
-## O que você precisa saber
+## Fluxos Terraform e Infrastructure Manager
 
 ### Por que infraestrutura como código
 
@@ -41,7 +57,7 @@ O Terraform se autentica com ADC. Nos pipelines, use Workload Identity Federatio
 
 O **Infrastructure Manager** pega uma configuração do Terraform de um bucket do Cloud Storage ou de um repositório Git, executa-a com uma conta de serviço que você especifica e registra o **deployment** com revisões e estado. Ele oferece uma forma nativa do Google Cloud de aplicar o Terraform sem executar o seu próprio runner, e suporta visualizações prévias.
 
-## Como funciona na prática
+## Planejar, aplicar e revisar drift
 
 Uma pequena configuração para um ambiente:
 
@@ -154,7 +170,7 @@ Adicione verificações automatizadas ao pipeline. O `terraform validate` pega p
 
 O Google publica os módulos do **Cloud Foundation Toolkit**, por exemplo para projetos, VPCs e GKE. Eles codificam configurações recomendadas e poupam a escrita de tudo do zero. Leia as entradas e os padrões de um módulo antes de usá-lo, já que um padrão pode não coincidir com a sua política. Quando você precisa de apenas um recurso, um bloco de recurso simples é mais claro do que um módulo.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Manter o estado em um notebook.** Use um backend remoto, com bloqueio e acesso restrito.
 - **Editar recursos no console depois que o Terraform os criou.** Isso cria drift.
@@ -163,19 +179,18 @@ O Google publica os módulos do **Cloud Foundation Toolkit**, por exemplo para p
 - **Aplicar sem ler o plano.** A substituição de um banco de dados ou de um disco pode destruir dados.
 - **Usar credenciais de proprietário amplas no pipeline.** Dê ao implantador apenas os papéis de que ele precisa.
 
-## Foco do exame
+:::warning Proteja o estado do Terraform como credenciais de produção
+Arquivos de estado do Terraform podem conter metadados sensíveis, IDs de recursos e até segredos gerados. Armazene o estado remotamente em um **bucket do Cloud Storage com versionamento e criptografia**, acesso IAM restrito e bloqueio de estado ativado. Nunca o mantenha em uma pasta local do laptop nem em um repositório Git público.
+:::
 
+:::predict Dois engenheiros executam `terraform apply` ao mesmo tempo usando um arquivo de estado local, criando sub-redes duplicadas e divergência no estado. Qual recurso do Google Cloud evita isso em fluxos de equipe?
+Use um **backend remoto do GCS** (ou a execução gerenciada do **Infrastructure Manager**) com bloqueio ativado, para que aplicações simultâneas sejam serializadas e todos planejem a partir de uma única fonte de verdade.
+:::
+
+:::exam-lens O que o exame testa
 - Explique o fluxo init, plan, apply e o papel do estado.
 - Escolha Terraform ou Infrastructure Manager para um provisionamento repetível, e não scripts ad hoc.
 - Leia um plano em busca de substituições e drift.
 - Mantenha o estado remoto e as credenciais sem chaves.
 - Reconheça o Config Connector como a opção no estilo Kubernetes.
-
-## Resumo
-
-- A IaC torna os ambientes repetíveis, revisáveis e auditáveis.
-- O Terraform planeja as mudanças contra o estado registrado; o estado remoto com bloqueio é exigido para equipes.
-- O Infrastructure Manager executa o Terraform como um serviço gerenciado pelo Google.
-- Variáveis e módulos reutilizam uma mesma definição entre ambientes.
-- A importação coloca recursos existentes sob gerenciamento.
-- Revise os planos e evite edições manuais para manter o drift fora.
+:::

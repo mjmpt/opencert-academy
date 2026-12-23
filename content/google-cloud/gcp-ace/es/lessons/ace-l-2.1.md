@@ -1,16 +1,40 @@
 ---
 id: ace-l-2.1
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.1]
 lang: es
 title: "Compute Engine: tipos de máquina, discos, imágenes y VM Spot"
 summary: "Planifique y cree VM de Compute Engine: elija una familia de máquinas, el disco de arranque, la configuración de red, la cuenta de servicio y el modelo de aprovisionamiento."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/compute/docs/instances/create-start-instance
+    title: "Create and start a Compute Engine instance (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud compute instances create"]
+  - url: https://cloud.google.com/compute/docs/machine-resource
+    title: "Compute Engine machine families and types (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["machine"]
+  - url: https://cloud.google.com/compute/docs/instances/spot
+    title: "Spot VMs (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["spot"]
+  - url: https://cloud.google.com/compute/docs/disks
+    title: "Compute Engine disks (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["persistent disk", "hyperdisk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Un equipo de finanzas necesita una VM Linux sin Windows para un lote nocturno de conciliación que dura unas tres horas, puede reiniciarse si se interrumpe y lee un conjunto de datos de 300 GB. Un segundo equipo necesita una VM pequeña y siempre encendida para una herramienta web interna que debe conservar su IP privada. Le piden elegir los tipos de máquina, los discos y las opciones de aprovisionamiento para cada uno, y crearlos desde la línea de comandos.
+:::
 
-## Lo que necesita saber
+## Fundamentos de Compute Engine y opciones de VM
 ### Compute Engine en un párrafo
 
 **Compute Engine** ofrece máquinas virtuales sobre la infraestructura de Google. Una VM se crea en una **zona** (por ejemplo `europe-west4-a`) dentro de una **región**. Tiene un tipo de máquina que define las vCPU y la memoria, un disco de arranque, discos adicionales opcionales, una o más interfaces de red en una subred de VPC y una cuenta de servicio asociada. Paga mientras la VM está en ejecución (las VM detenidas no pagan cómputo, pero los discos y las direcciones reservadas sí tienen coste).
@@ -45,7 +69,7 @@ También puede elegir una **acción de terminación** para las VM Spot (detener 
 
 Al crear la VM elija la red y la subred, si la VM recibe una **IP externa** y la **cuenta de servicio** que usa para llamar a las API de Google. Prefiera una cuenta de servicio gestionada por el usuario con solo los roles que necesita la carga de trabajo, en lugar de la cuenta de servicio predeterminada de Compute Engine, que históricamente tiene un rol de Editor muy amplio. Para las VM sin IP externa, el acceso saliente pasa por Cloud NAT (lección 2.3b) y el acceso de administración por el reenvío TCP de IAP.
 
-## Cómo funciona en la práctica
+## Aprovisionar una VM ajustada
 
 Cree la VM de la herramienta web, siempre encendida, con una IP interna reservada y sin dirección externa:
 
@@ -112,7 +136,7 @@ resource "google_compute_instance" "recon" {
 | Debe sobrevivir a la pérdida de una zona | Disco persistente regional o un grupo de instancias gestionado entre zonas |
 | Necesita espacio temporal muy rápido | SSD local, con una copia en otro sitio |
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Poner un servicio crítico único en una VM Spot.** Puede expropiarse y no tiene tiempo máximo de ejecución. Para los servicios, use VM estándar o un grupo.
 - **Dejar la cuenta de servicio predeterminada con ámbitos amplios.** Cree una cuenta dedicada y use el ámbito `cloud-platform`, con los roles de IAM limitando de verdad.
@@ -121,19 +145,18 @@ resource "google_compute_instance" "recon" {
 - **Olvidar que las VM detenidas siguen generando coste por los discos y las direcciones estáticas.** Elimine lo que no necesita.
 - **Pensar en `latest` con las imágenes.** Una familia de imágenes avanza. Fije un nombre de imagen concreto cuando necesite compilaciones repetibles.
 
-## Enfoque del examen
+:::warning Las VM Spot pueden expropiarse con poco aviso
+Las VM Spot ofrecen grandes descuentos frente a las VM estándar bajo demanda y resultan adecuadas para trabajos por lotes sin estado, ejecutores de CI y grupos de trabajadores tolerantes a fallos. No ejecute una base de datos de un solo nodo ni un servicio singleton con estado en una VM Spot, porque Google Cloud puede terminarla cuando necesite capacidad para otros usos.
+:::
 
+:::predict Un equipo necesita 8 vCPU y 64 GB de RAM en una sola VM de Compute Engine para una caché analítica en memoria, pero ningún tamaño estándar `e2-standard` coincide con esa proporción. ¿Qué opción evita pagar por núcleos que no se usan?
+Use un **tipo de máquina personalizado** (por ejemplo, E2 o N2 personalizado) para asignar la proporción exacta de vCPU y memoria que requiere la carga. Así reduce el desperdicio sin forzar cambios en la aplicación.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Asocie una carga de trabajo con una familia de máquinas y decida entre tipos predefinidos y personalizados.
 - Elija entre aprovisionamiento estándar y Spot según la tolerancia de la carga a las interrupciones.
 - Elija los tipos de disco según la necesidad de rendimiento y durabilidad, y reconozca que el SSD local es efímero.
 - Cree una VM con la red correcta, las etiquetas y una cuenta de servicio dedicada desde la CLI.
 - Sabe que una VM no necesita IP externa cuando usa acceso privado y Cloud NAT.
-
-## Resumen
-
-- Las VM viven en una zona, tienen un tipo de máquina, un disco de arranque y una interfaz de red, y se ejecutan con una cuenta de servicio.
-- Los tipos predefinidos encajan en la mayoría de los casos; los personalizados resuelven proporciones inusuales.
-- Las VM Spot son baratas y expropiables, así que solo son adecuadas para trabajos por lotes tolerantes a fallos.
-- Persistent Disk e Hyperdisk son duraderos; el SSD local no lo es.
-- Use familias de imágenes para compilaciones nuevas e imágenes personalizadas para las repetibles.
-- Mantenga las VM privadas, etiquetadas y asociadas a cuentas de servicio de mínimo privilegio.
+:::

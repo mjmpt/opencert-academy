@@ -1,16 +1,36 @@
 ---
 id: ace-l-4.2b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.2]
 lang: ja
 title: "偽装、Workload Identity Federation、およびキーレス認証"
 summary: "CI/CD、他のクラウド、GKE ポッドのサービス アカウント キーを偽装と Workload Identity Federation に置き換えます。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/iam/docs/impersonating-service-accounts
+    title: "Service account impersonation (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["impersonat"]
+  - url: https://cloud.google.com/iam/docs/workload-identity-federation
+    title: "Workload Identity Federation (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["workload identity federation"]
+  - url: https://cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys
+    title: "Best practices for managing service account keys (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["key"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 GitHub Actions パイプラインは、リポジトリ シークレットとして保存されているサービス アカウント キーを使用して Google Cloud にデプロイされます。キーは 2 年前に作成されたもので、本番環境に対する Editor ロールを持っています。別のチームは、Cloud Storage バケットを読み取る必要があるサービスを AWS で実行しています。また、プラットフォーム エンジニアは、キーを保持せずに Terraform をデプロイメント サービス アカウントとして実行したいと考えています。3 つすべてをキーレス認証に移行します。
+:::
 
-## 押さえておくべきこと
+## 権限借用と Workload Identity Federation
 
 ### なぜキーレスなのか
 
@@ -38,7 +58,7 @@ GKE 内では、同じ考え方により、Kubernetes サービス アカウン�
 
 ワークロードが「アクセス許可が拒否されました」になった場合は、まずワークロードがどの ID として実行されているかを確認します。Compute Engine では、インスタンスの詳細に、接続されたサービス アカウントが表示されます。Cloud Run では、サービスのリビジョン設定でそれが表示されます。Workload Identity Federation を使用する GKE で、Kubernetes サービス アカウントのマッピングを確認します。次に、そのプリンシパルと権限に対してポリシー トラブルシューティング ツールを使用します。多くのアクセス チケットは、意図した ID ではなくデフォルトの ID をワークロードが使用していることが原因で発生しています。
 
-## 実際の仕組み
+## 長期キーを短期トークンへ置き換える
 
 キーを使用せずに、偽装を通じて Terraform をデプロイヤ アカウントとして実行します。
 
@@ -118,7 +138,55 @@ gcloud projects add-iam-policy-binding ecom-web-prod-4821 \
 
 次に、修正を加えてチケットを閉じます。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "ace-l-4-2b-keyless-auth",
+  "type": "branch",
+  "title": "サービスアカウントキーの代わりにキーレス認証を選ぶ",
+  "prompt": "各ワークロードに推奨される Google Cloud 認証方式を選んでください。",
+  "trademark": "Google Cloud ドキュメントに基づくシミュレーションです。Google Cloud、gcloud、Compute Engine、GKE、Cloud Storage、Cloud IAM は Google LLC の商標です。OpenCert Academy は Google と提携または推奨されていません。",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "GitHub Actions CI が Cloud Run をデプロイします。長期 JSON キーを保存せずに認証する方法は？",
+      "choices": [
+        {
+          "label": "Workload Identity Federation (OIDC トークン交換)",
+          "next": "s2",
+          "verdict": "best",
+          "outcome": "静的キー保存ゼロ",
+          "explain": "GitHub の短期 OIDC トークンを一時的な Google Cloud 認証情報へ交換します。"
+        },
+        {
+          "label": "SA JSON キーをダウンロードして secrets に貼る",
+          "verdict": "avoid",
+          "outcome": "長期認証情報リスク",
+          "explain": "静的キーは既定で失効せず漏えいリスクが高まります。"
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "開発者がローカルで 1 回だけデプロイ用 SA 権限で terraform plan を実行します。最も安全な方法は？",
+      "choices": [
+        {
+          "label": "サービスアカウント権限借用 (--impersonate-service-account)",
+          "verdict": "best",
+          "outcome": "監査可能な短期認証情報",
+          "explain": "対象 SA 上で roles/iam.serviceAccountTokenCreator を付与すればキー不要で借用できます。"
+        },
+        {
+          "label": "チャットで JSON キーファイルを共有する",
+          "verdict": "avoid",
+          "outcome": "失効・追跡が困難",
+          "explain": "静的 JSON キーの共有は監査性を壊し漏えいを招きます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## 運用上の注意点
 
 - **属性条件のないフェデレーション** 同じ発行者の任意のリポジトリがトークンをリクエストできます。リポジトリ、ブランチ、またはサブジェクトごとに制限します。
 - **Token Creator を全員に付与します。** これはサービス アカウントの権限と同等です。狭い範囲で許可します。
@@ -127,19 +195,24 @@ gcloud projects add-iam-policy-binding ecom-web-prod-4821 \
 - **プロジェクト番号の代わりにプール名を使用します。** プリンシパル識別子はプロジェクト番号を使用します。
 - **フェデレーション トークンの有効期間が長くなります。** デフォルトと短いセッションを維持します。
 
-## 試験のポイント
+:::warning organization全体でiam.disableServiceAccountKeyCreationを強制する
+user-managed service account JSON keyには既定の有効期限がなく、誤ってGitへcommitしたりchatで共有したりするとcloud credential漏えいの大きな原因になります。organizationまたはproduction folder levelで`iam.disableServiceAccountKeyCreation` organization policy constraintを強制し、keyless方式へ移行します。
+:::
 
+:::predict AWS上で稼働している既存Kubernetes clusterが、永続的なGoogle Cloud JSON keyをdownloadせずにGoogle BigQueryのdatasetを読み取る必要があります。安全なcross-cloud accessを実現するGoogle Cloud機能は何ですか。
+**Workload Identity Federation**を使います。Workload Identity PoolとAWS providerを構成し、AWS IAM roleを信頼させます。そのfederated principalを、least-privilegeのGoogle Cloud service accountへ`roles/iam.workloadIdentityUser`でbindingします。
+:::
+
+local admin testでは**service account impersonation** (`gcloud compute instances list --impersonate-service-account=SA_EMAIL`)を優先します。短期tokenが発行され、Cloud Audit Logsには人間のcallerとimpersonateされたservice accountの両方が記録されます。
+
+**Workload Identity Pool**のattribute conditionは、正確なrepository owner、branch、AWS account IDに絞ります。無関係なforkやtest accountのexternal tokenがproduction Google Cloud credentialへ交換されないようにします。Cloud Monitoringで**Service Account Key**利用metricを毎月監査し、production projectで旧式static JSON keyが使われていないことを確認します。
+
+高権限service accountで予期しない`GenerateAccessToken` spikeが起きていないかCloud Audit Logsを監視します。不審なimpersonation patternを早期にsecurity reviewへ回し、lateral movementを防ぎます。
+
+:::exam-lens 試験で問われるポイント
 - サービス アカウント キーを偽装またはフェデレーションに置き換えます。
 - 偽装に必要なロールとアタッチするロールを理解します。
 - 属性条件を使用して Workload Identity Federation を構成します。
 - 誰が、または何を認証するかによって、ワークフォース フェデレーションとワークロード フェデレーションを選択します。
 - ポッドには GKE Workload Identity Federation を使用します。
-
-## まとめ
-
-- キーは長期間有効な秘密です。有効期間の短いトークンの方が安全です。
-- なりすましは Token Creator を使用し、実際の呼び出し者の監査証跡を残します。
-- Workload Identity Federation は、外部認証情報を Google トークンと交換します。
-- 属性条件により、フェデレーション プロバイダーを使用できるユーザーが制限されます。
-- GKE ポッドは、キー ファイルを使用せずに、Kubernetes ID を使用して認証できます。
-- 古いキーを削除し、組織のポリシーで新しいキーを禁止します。
+:::

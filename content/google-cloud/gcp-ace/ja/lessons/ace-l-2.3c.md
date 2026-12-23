@@ -1,16 +1,44 @@
 ---
 id: ace-l-2.3c
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
 lang: ja
 title: "負荷分散、DNS、ハイブリッド接続"
 summary: "ロードバランサのタイプを選択し、ヘルスチェックされたバックエンドを作成し、Cloud DNS で名前を公開し、VPN または Interconnect でオンプレミスに接続します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+    title: "Cloud Load Balancing overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["load balancer"]
+  - url: https://cloud.google.com/load-balancing/docs/health-checks
+    title: "Health checks overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["health check"]
+  - url: https://cloud.google.com/dns/docs/overview
+    title: "Cloud DNS overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["cloud dns"]
+  - url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+    title: "Cloud VPN overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["ha vpn"]
+  - url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+    title: "Cloud Interconnect overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["interconnect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 ショップの Web 層は、2 つのリージョンのマネージド インスタンス グループで実行されています。世界中の顧客が `shop.retail.example` を利用しており、会社は最も近い健全なリージョンが応答し、TLS がエッジで終端され、内部サービスは VPC 内からのみ到達できるようにしたいと考えています。一方で、データセンターはまず暗号化されたリンクで VPC に接続し、後から専用回線で接続する必要があります。
+:::
 
-## 押さえておくべきこと
+## ロードバランサ、Cloud DNS、ハイブリッド接続
 
 ### Cloud Load Balancing
 
@@ -46,7 +74,7 @@ Application Load Balancer の構成要素は、IP アドレスを持つ **転送
 
 **VPC ネットワーク ピアリング**は 2 つの VPC をプライベートに接続します。ピアリングは推移的ではなく、IP 範囲は重複してはなりません。**共有 VPC** は、ホスト プロジェクトからサービス プロジェクトへ 1 つのネットワークを共有します (レッスン 3.3)。
 
-## 実際の仕組み
+## 外部・オンプレミス通信をルーティングする
 
 `europe-west4` の既存マネージド インスタンス グループ `web-mig` の前面にグローバル外部 Application Load Balancer を作成します。
 
@@ -109,7 +137,7 @@ gcloud compute vpn-tunnels create tun0 --region=europe-west4 --vpn-gateway=ha-gw
 
 Cloud DNS のプライベート DNS ゾーンは VPC ネットワークに関連付けられるため、`db.internal.retail.example` は内部でのみ名前解決されます。Google Cloud からオンプレミスの名前を解決するには、`corp.example` へのクエリを VPN または Interconnect 経由でオンプレミスの DNS サーバーへ送信する **転送ゾーン** を作成します。オンプレミスのホストが Google Cloud のプライベート名を解決できるようにするには、クエリ先の内部アドレスを提供する **受信サーバー ポリシー** を作成します。また、移行や切り替え前にはクライアントが変更をすぐ認識できるよう、1 日前などに TTL を 60 秒程度へ低く設定しておきます。
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **ヘルスチェック用ファイアウォール ルールを忘れること。** ロードバランサーが正常なバックエンドなしと報告します。
 - **非 HTTP トラフィックに HTTP(S) ロードバランサーを選ぶこと。** TCP または UDP には Network Load Balancer を使用してください。
@@ -118,19 +146,20 @@ Cloud DNS のプライベート DNS ゾーンは VPC ネットワークに関連
 - **Interconnect トラフィックが自動で暗号化されていると思い込むこと。** MACsec またはオーバーレイ VPN を追加してください。
 - **マネージド証明書の発行待ちで止まること。** Google マネージド証明書は DNS がロードバランサーを指した後にプロビジョニングされます。
 
-## 試験のポイント
+:::warning load balancerのscopeとprotocolをclientの場所・要件に合わせる
+URL mapとCloud Armor WAFを使ったglobal HTTP/HTTPS routingには**external Application Load Balancer**を選びます。private VPC内のHTTP workloadには**regional internal Application Load Balancer**を使います。client側でsource IPを維持する必要がある場合や、HTTP以外のTCP/UDP protocolを使う場合は**passthrough Network Load Balancer**を選びます。
+:::
 
+:::predict オンプレミスのdata centerからGoogle Cloud VPCへ、public internet経由で暗号化したprivate接続を2時間以内に用意し、pilot testを行う必要があります。最も早く導入できるhybrid接続はどれですか。
+**Cloud VPN** (HA VPN)ならpublic internet上にIPsec tunnelを使い、数分でdeployできます。高帯域、低latency、安定したprivate circuitが必要で、provisionに時間をかけられる場合に**Cloud Interconnect** (DedicatedまたはPartner)を使います。
+:::
+
+**Cloud DNS** private zoneは許可されたVPC networkだけにattachされていることを確認します。また、healthy backendが不必要に`UNHEALTHY`にならないよう、**health check** firewall ruleでGoogle Cloud probe range (`35.191.0.0/16`、`130.211.0.0/22`) を許可します。
+
+:::exam-lens 試験で問われるポイント
 - プロトコル、スコープ、クライアント IP 保持の要件からロードバランサーを選択します。
 - HTTP(S) ロードバランサーの構成要素とヘルスチェックの仕組みを説明します。
 - パブリックまたはプライベートの Cloud DNS ゾーンを選択します。
 - HA VPN、Dedicated Interconnect、Partner Interconnect から適切な接続方式を選びます。
 - ピアリングは推移的ではなく、IP 範囲が重複できないことを理解します。
-
-## まとめ
-
-- Google のロードバランサーはマネージド サービスであり、グローバルまたはリージョン、外部または内部を選択できます。
-- ヘルスチェックと許可されたファイアウォール範囲によって、どのバックエンドがトラフィックを受け取るかが決まります。
-- Cloud DNS は転送オプションを備えたパブリック ゾーンとプライベート ゾーンを提供します。
-- HA VPN は迅速で暗号化されており、Interconnect は専用回線で高速です。
-- BGP を備えた Cloud Router がハイブリッド ルートを最新の状態に保ちます。
-- ピアリングはプライベート接続ですが推移的ではありません。
+:::

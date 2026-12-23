@@ -1,16 +1,36 @@
 ---
 id: ace-l-4.2
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.2]
 lang: pt-br
 title: "Contas de serviço: tipos, papéis e como associá-las às cargas de trabalho"
 summary: "Crie e use contas de serviço corretamente: contas gerenciadas pelo usuário e contas padrão, associação a VMs, Cloud Run e GKE, e concessão de papéis com menor privilégio."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/iam/docs/service-account-overview
+    title: "Service accounts overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["service account"]
+  - url: https://cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys
+    title: "Best practices for managing service account keys (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["key"]
+  - url: https://cloud.google.com/iam/docs/roles-overview
+    title: "Roles and permissions (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["basic", "predefined"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Um job noturno em uma VM exporta dados para o Cloud Storage, e funciona porque a VM usa a conta de serviço padrão do Compute Engine, que tem o papel de Editor no projeto. Uma varredura sinalizou a conta como superprivilegiada, e o notebook de um desenvolvedor contém uma chave JSON baixada dela. Você substitui a configuração por uma conta de serviço dedicada, com papéis mínimos e sem chaves.
+:::
 
-## O que você precisa saber
+## Tipos de contas de serviço e vinculação
 
 ### O que é uma conta de serviço
 
@@ -49,7 +69,7 @@ Desative em vez de excluir quando não tiver certeza: uma conta desativada para 
 
 Dê a cada conta de serviço um nome e uma descrição claros, que digam qual carga de trabalho a usa e quem é o responsável, por exemplo "runtime da orders-api, responsável: equipe de pagamentos". Use uma conta de serviço por carga de trabalho, em vez de compartilhar uma entre muitos serviços, para que as permissões fiquem restritas e os logs de auditoria mostrem qual carga agiu. Desative as contas de serviço que não são mais usadas antes de excluí-las, o que permite verificar antes se algo vai quebrar.
 
-## Como funciona na prática
+## Associar identidades dedicadas ao compute
 
 Crie uma conta dedicada para o job de exportação e dê a ela um único papel restrito:
 
@@ -125,7 +145,7 @@ Mantenha essa informação de responsabilidade na descrição da conta de servi�
 
 Os responsáveis devem confirmar isso uma vez por ano.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Manter a conta de serviço padrão do Compute Engine com Editor.** Substitua-a por uma dedicada.
 - **Usar uma conta de serviço para muitas cargas de trabalho.** Um comprometimento então alcança tudo. Use uma por carga de trabalho.
@@ -134,19 +154,18 @@ Os responsáveis devem confirmar isso uma vez por ano.
 - **Excluir uma conta de serviço ainda em uso.** As cargas de trabalho falham. Desative primeiro e observe.
 - **Tratar os agentes de serviço como se fossem seus para editar.** O Google os gerencia, e remover os papéis deles quebra os serviços.
 
-## Foco do exame
+:::warning Nunca dependa da conta de serviço padrão do Compute Engine em produção
+Historicamente, as contas de serviço padrão do Compute Engine e do App Engine recebiam automaticamente o papel **Editor (`roles/editor`)**, amplo demais, a menos que uma política da organização desativasse esse comportamento. Sempre crie uma **conta de serviço dedicada e gerenciada pelo usuário** para cada carga de trabalho e conceda somente os papéis predefinidos necessários à aplicação.
+:::
 
+:::predict Uma VM web precisa ler arquivos de um único bucket do Cloud Storage (`gs://app-static-eu`) e gravar logs. Qual é a configuração de identidade mais simples e adequada?
+Crie uma conta de serviço dedicada, por exemplo, `web-reader@PROJECT.iam.gserviceaccount.com`, associe-a à VM e conceda `roles/storage.objectViewer` **somente nesse bucket**, além de `roles/logging.logWriter` no projeto.
+:::
+
+:::exam-lens O que o exame testa
 - Crie uma conta de serviço e conceda papéis com escopo restrito.
 - Associe contas de serviço a VMs, Cloud Run e GKE, e saiba os papéis necessários para associar.
 - Explique por que as chaves são arriscadas e o que as substitui.
 - Diferencie contas padrão, gerenciadas pelo usuário e de agentes de serviço.
 - Use a política da organização para bloquear a criação de chaves.
-
-## Resumo
-
-- Uma conta de serviço é ao mesmo tempo um principal e um recurso.
-- Associe contas gerenciadas pelo usuário às cargas de trabalho, uma por carga, com menor privilégio.
-- `roles/iam.serviceAccountUser` controla quem pode associar uma conta e executar como ela.
-- Evite chaves; se for inevitável, faça a rotação, guarde-as com segurança e monitore.
-- A política da organização pode impedir a criação e definir a expiração de chaves.
-- Desative antes de excluir, para testar dependências ocultas.
+:::

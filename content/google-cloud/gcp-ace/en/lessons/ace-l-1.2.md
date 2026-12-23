@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 Finance asks you why a new project cannot create any VMs: the console says billing is not enabled. In the same meeting they want to know which department caused last month's spike and who is allowed to move projects between their two billing accounts. You need to explain how billing accounts relate to projects and who may change that relationship.
+:::
 
-## What you need to know
+## Billing account types and project links
 
 ### Billing account and payments profile
 
@@ -60,7 +60,7 @@ The key exam fact: to attach a project to a billing account, you need a role wit
 
 Charges are recorded against the project that used the service and against the billing account that paid. Reports can then be grouped by project, service, SKU, location and **labels**. Labels are key-value pairs set on resources, and they flow into billing data so you can split costs across teams inside one project or across several.
 
-## How it works in practice
+## Link and audit project billing
 
 Resolve the finance meeting in four steps.
 
@@ -116,7 +116,7 @@ Suppose Dana is Project Owner on `ecom-web-dev-4822` and wants to move it from t
 
 Subaccounts, which resellers use, exist but are out of scope for this exam. What you should recall is the shape: organization, billing account, projects, with billing roles granted on the billing account and project-level roles granted on the project.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Assuming Project Owner can set billing.** Without a billing role on the account, the link fails.
 - **Granting Billing Account Administrator broadly.** It also controls IAM on the account. Give most people Billing Account User or Viewer.
@@ -125,19 +125,16 @@ Subaccounts, which resellers use, exist but are out of scope for this exam. What
 - **Closing a billing account with projects still linked.** Those projects lose paid service access. Move them first.
 - **No labels.** Without labels, a single project shared by several teams cannot be split in cost reports.
 
-## Exam focus
+:::predict Finance splits one billing account into two subaccounts for separate business units while keeping the same parent payments profile. Does moving an existing project between billing accounts delete running VMs?
+No. Relinking a project to a new active Cloud Billing account changes where future usage charges accrue without stopping running VMs or deleting storage. Only disabling billing entirely (or leaving a project without an active billing account) suspends billable services and risks shutdown.
+:::
 
+Document every project's billing account ID, owning cost center, and label taxonomy (`env`, `team`, `cost-center`) in your provisioning checklist so monthly cost allocation stays transparent across departments.
+
+:::exam-lens What the exam tests
 - Name the roles needed to link a project to a billing account and why two permissions are involved.
 - Explain that a project links to one billing account at a time.
 - Diagnose "billing is not enabled" as a missing or inactive link.
 - Choose the least-privilege billing role for finance, platform and auditing staff.
 - Use labels and project structure to attribute cost.
-
-## Summary
-
-- A billing account pays for projects and is separate from the payments profile that stores payment details.
-- A project has at most one billing account, and changing the link is a deliberate permissioned action.
-- Linking needs a role on the project and Billing Account User or Administrator on the account.
-- Cost can be grouped by project, service, SKU, location and label.
-- Use `gcloud billing projects describe` and `link` to inspect and change the relationship.
-- Keep billing roles narrow because they control spend.
+:::

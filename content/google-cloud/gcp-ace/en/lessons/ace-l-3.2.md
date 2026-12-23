@@ -24,17 +24,21 @@ sources:
     title: "Soft delete (Google Cloud)"
     checked: 2026-11-23
     expect: ["soft delete"]
+  - url: https://docs.cloud.google.com/sdk/gcloud/reference/storage/buckets/update
+    title: "gcloud storage buckets update reference"
+    checked: 2026-12-23
+    expect: ["lifecycle-file"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 An intern deleted a folder of invoices from a bucket, and the finance team learned there is no recycle bin. At the same time, audit requires that signed contracts be kept for seven years and not be deletable by anyone, and storage cost for old logs is climbing. You protect data from accidents, enforce retention and lower cost with automation.
+:::
 
-## What you need to know
+## Versioning, lifecycle rules and retention locks
 
 ### Protection layers
 
@@ -62,7 +66,7 @@ A **retention policy** states a period, such as seven years. Objects cannot be d
 
 Bucket-level audit logging records admin activity by default, and **Data Access** audit logs for object reads and writes are optional and cost more. **Requester pays** moves download cost to the requester. **Uniform bucket-level access** keeps IAM as the single access path.
 
-## How it works in practice
+## Automate bucket hygiene and transfers
 
 Restore the intern's deleted objects using soft delete. List soft-deleted objects, then restore them:
 
@@ -71,7 +75,7 @@ gcloud storage ls --soft-deleted gs://retail-invoices-prod/2026/10/
 gcloud storage restore --all-versions gs://retail-invoices-prod/2026/10/*
 ```
 
-Turn on versioning and set a lifecycle policy that keeps only the three newest noncurrent versions, moves old logs to colder classes and deletes them after a year:
+Enable versioning and set a lifecycle configuration. The first rule schedules deletion of a noncurrent version when at least three newer versions exist, including the live version if present. The log rules transition objects by age and schedule deletion after a year. Review the full file because the update sets the bucket lifecycle configuration.
 
 ```bash
 gcloud storage buckets update gs://retail-invoices-prod --versioning
@@ -126,11 +130,96 @@ The credentials file contains secrets, so keep it out of source control and dele
 
 ### Designing the retention for the three data types
 
-For invoices, finance needs undo for a month, so soft delete at 30 days plus versioning with a three-version limit covers deletion and overwrites. For contracts, the retention policy is the control: seven years, locked, with Bucket Lock only after counsel agrees, because the bucket cannot be emptied early even by a project owner. For logs, the lifecycle policy above keeps cost low and ends in deletion at a year. Where the audit asks who deleted something, the Data Access audit log for the bucket provides the actor and the time, and you must enable it before the event, as logs are not created retroactively.
+For invoices, finance needs undo for a month, so soft delete at 30 days plus versioning with a cleanup rule covers deletion and overwrites. For contracts, the retention policy is the control: seven years, locked, with Bucket Lock only after counsel agrees, because the bucket cannot be emptied early even by a project owner. For logs, the lifecycle policy above keeps cost low and ends in deletion at a year. Where the audit asks who deleted something, the Data Access audit log for the bucket provides the actor and the time, and you must enable it before the event, as logs are not created retroactively.
 
 Be careful about combining features. Object holds and retention policies interact: a hold blocks deletion even after retention ends. Versioning with a retention policy keeps each noncurrent version under retention. A lifecycle delete rule that tries to remove an object still under retention is blocked until the age is reached, so it does not break compliance, but it may leave cost you did not plan. Test combinations in a scratch bucket with short periods, then apply the real values.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ace-l-3-2-gcloud-storage",
+  "type": "terminal",
+  "title": "Enable versioning and inspect lifecycle on Cloud Storage",
+  "prompt": "Describe the training bucket, enable versioning in the simulation, check its value, and inspect lifecycle.json before applying it.",
+  "trademark": "Illustrative browser simulation based on Google Cloud documentation. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage, and Cloud IAM are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google.",
+  "promptText": "storage-ops$",
+  "hostTitle": "gcloud storage operations lab",
+  "envBadge": "gcloud CLI simulation",
+  "welcome": "Operate gs://retail-eu-invoices using the modern gcloud storage CLI.",
+  "helpText": "All bucket changes here are simulated. Use Hint for the supported commands and read lifecycle.json to check its rules.",
+  "commands": {
+    "gcloud storage buckets describe gs://retail-eu-invoices": "default_storage_class: STANDARD\nlocation: EU\nname: retail-eu-invoices\nuniform_bucket_level_access: true\nversioning_enabled: false",
+    "gcloud storage buckets update gs://retail-eu-invoices --versioning": "Updating gs://retail-eu-invoices/...",
+    "gcloud storage buckets describe gs://retail-eu-invoices --format=\"value(versioning_enabled)\"": "True",
+    "gcloud storage buckets update gs://retail-eu-invoices --lifecycle-file=lifecycle.json": "Updating gs://retail-eu-invoices/...",
+    "gcloud storage buckets update gs://retail-eu-invoices --lifecycle-file=missing.json": "ERROR: lifecycle file missing.json was not found (simulated)."
+  },
+  "tasks": [
+    {
+      "id": "desc",
+      "prompt": "Describe gs://retail-eu-invoices to check current versioning status.",
+      "hint": "gcloud storage buckets describe gs://retail-eu-invoices",
+      "accept": [
+        "^gcloud storage buckets describe gs://retail-eu-invoices$"
+      ],
+      "success": "Versioning is currently disabled on the EU invoice bucket."
+    },
+    {
+      "id": "ver",
+      "prompt": "Enable object versioning on gs://retail-eu-invoices.",
+      "hint": "gcloud storage buckets update gs://retail-eu-invoices --versioning",
+      "accept": [
+        "^gcloud storage buckets update gs://retail-eu-invoices --versioning$"
+      ],
+      "success": "Object versioning enabled to protect against accidental overwrites."
+    },
+    {
+      "id": "check",
+      "prompt": "Verify versioning_enabled returns True.",
+      "hint": "gcloud storage buckets describe gs://retail-eu-invoices --format=\"value(versioning_enabled)\"",
+      "accept": [
+        "^gcloud storage buckets describe gs://retail-eu-invoices --format=\"value\\(versioning_enabled\\)\"$"
+      ],
+      "success": "Verified versioning_enabled=True."
+    },
+    {
+      "id": "review",
+      "prompt": "Read lifecycle.json and identify the noncurrent-version deletion rule before applying it.",
+      "hint": "cat lifecycle.json",
+      "accept": [
+        "^cat lifecycle\\.json$"
+      ],
+      "success": "The file includes the version-count rule plus transitions and deletion scoped to logs/.",
+      "diagnostics": [
+        {
+          "match": "^gcloud storage buckets update gs://retail-eu-invoices --lifecycle-file=lifecycle\\.json$",
+          "why": "Read lifecycle.json before sending an update."
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "prompt": "Apply lifecycle.json to gs://retail-eu-invoices.",
+      "hint": "gcloud storage buckets update gs://retail-eu-invoices --lifecycle-file=lifecycle.json",
+      "accept": [
+        "^gcloud storage buckets update gs://retail-eu-invoices --lifecycle-file=lifecycle\\.json$"
+      ],
+      "success": "The simulated update sets the lifecycle configuration. Rules take effect asynchronously.",
+      "diagnostics": [
+        {
+          "match": "^gcloud storage buckets update gs://retail-eu-invoices --lifecycle-file=missing\\.json$",
+          "why": "The supported file is lifecycle.json. Check the directory and filename before retrying."
+        }
+      ]
+    }
+  ],
+  "cwd": "/home/storage-ops",
+  "files": {
+    "/home/storage-ops/lifecycle.json": "{\n  \"rule\": [\n    { \"action\": {\"type\": \"Delete\"},\n      \"condition\": {\"numNewerVersions\": 3, \"isLive\": false} },\n    { \"action\": {\"type\": \"SetStorageClass\", \"storageClass\": \"NEARLINE\"},\n      \"condition\": {\"age\": 30, \"matchesPrefix\": [\"logs/\"]} },\n    { \"action\": {\"type\": \"SetStorageClass\", \"storageClass\": \"COLDLINE\"},\n      \"condition\": {\"age\": 90, \"matchesPrefix\": [\"logs/\"]} },\n    { \"action\": {\"type\": \"Delete\"},\n      \"condition\": {\"age\": 365, \"matchesPrefix\": [\"logs/\"]} }\n  ]\n}\n"
+  }
+}
+```
+
+## Operational gotchas to watch for
 
 - **Locking a retention policy by mistake.** It cannot be undone. Test with a policy that is not locked yet.
 - **Versioning without cleanup rules.** Cost grows without bound.
@@ -139,19 +228,26 @@ Be careful about combining features. Object holds and retention policies interac
 - **Expecting lifecycle to act immediately.** It runs periodically.
 - **Giving broad delete rights.** Use `objectUser` or `objectCreator` roles and avoid `storage.admin` for routine users.
 
-## Exam focus
+:::warning Bucket Lock on Retention Policies is permanent once locked
+A **Bucket Lock** on a Cloud Storage **Retention Policy** prevents even Project Owners or Organization Admins from shortening the retention window or deleting objects before the retention period expires. Test retention durations thoroughly in a non-production bucket before locking production compliance data.
+:::
 
+:::predict An archive bucket receives millions of daily log files that are queried actively for 15 days, rarely touched for the next 75 days, and deleted after one year. How do you minimize storage cost without running cron scripts?
+Configure an **Object Lifecycle Management** policy on the bucket to transition objects to **Nearline** (or **Coldline**) after 15 to 30 days and add a **Delete** action after 365 days.
+:::
+
+When migrating multi-terabyte datasets from AWS S3, Azure Blob, or HTTP sources into Cloud Storage, use **Storage Transfer Service** instead of downloading and re-uploading through a workstation. Keep **object versioning** paired with a lifecycle rule that deletes noncurrent versions after a defined count or age so deleted overwrites never grow storage costs indefinitely.
+
+Double-check **Uniform bucket-level access** and **Public access prevention** across every newly created bucket so IAM policies stay clean, predictable, and safe against accidental anonymous reads.
+
+Review bucket soft-delete retention windows alongside object versioning policies so accidental deletions remain recoverable within your compliance window without inflating inactive storage charges unnecessarily.
+
+Document bucket location choices (regional, dual-region, or multi-region) alongside egress expectations so cross-region transfer charges never catch application teams off guard.
+
+:::exam-lens What the exam tests
 - Choose between soft delete, versioning, retention policy and Bucket Lock.
 - Write lifecycle rules for class transitions and deletion.
 - Know that locking a retention policy is permanent.
 - Choose Storage Transfer Service or Transfer Appliance by source and size.
 - Restore deleted or overwritten objects.
-
-## Summary
-
-- Soft delete and versioning protect against mistakes; retention and Bucket Lock enforce compliance.
-- Lifecycle rules automate class changes and deletion, with delays and minimum durations in mind.
-- Storage Transfer Service handles scheduled, verified copies at scale.
-- Locking is irreversible, so plan and test first.
-- Pair every protection with a cost control.
-- Use IAM and audit logs to control and record deletions.
+:::

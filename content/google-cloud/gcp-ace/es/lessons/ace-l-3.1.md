@@ -1,16 +1,48 @@
 ---
 id: ace-l-3.1
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.1]
 lang: es
 title: "Grupos de instancias gestionados, plantillas y autoescalado"
 summary: "Gestione flotas de VM sin estado con plantillas de instancia y grupos de instancias gestionados, configure el autoescalado y la autorreparación, y despliegue actualizaciones."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/compute/docs/instance-templates
+    title: "Instance templates (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["instance template"]
+  - url: https://cloud.google.com/compute/docs/instance-groups
+    title: "Instance groups (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["managed instance group"]
+  - url: https://cloud.google.com/compute/docs/autoscaler
+    title: "Autoscaling groups of instances (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["autoscal"]
+  - url: https://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups
+    title: "Rolling out updates to MIGs (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["rolling"]
+  - url: https://docs.cloud.google.com/compute/docs/instance-groups/regional-migs
+    title: "About regional managed instance groups"
+    checked: 2026-12-23
+    expect: ["remaining zones"]
+  - url: https://docs.cloud.google.com/compute/docs/instance-groups/about-repair
+    title: "About repairing Compute Engine VMs"
+    checked: 2026-12-23
+    expect: ["original zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Las VM web de la tienda se crearon a mano. Durante la última campaña, dos de ellas se quedaron sin CPU mientras las demás estaban ociosas, una se cayó y permaneció apagada durante una hora, y un parche tumbó el sitio porque todas las VM se reiniciaron a la vez. Las sustituyes por un grupo de instancias gestionado que escala según la carga, reemplaza las VM no saludables y actualiza unas pocas cada vez.
+:::
 
-## Lo que necesita saber
+## Plantillas de instancia, MIGs y autoescalado
 ### Plantillas de instancia
 
 Una **plantilla de instancia** es una definición inmutable de una VM: tipo de máquina, imagen de arranque, discos, red, etiquetas, cuenta de servicio, metadatos y script de inicio. No edita una plantilla. Para cambiar una flota, cree una plantilla nueva y apunte el grupo a ella. Las plantillas son recursos globales, salvo que las restrinja a una región.
@@ -36,7 +68,7 @@ Un **grupo de instancias no gestionado** es solo un conjunto de VM que añade us
 | Métrica de Cloud Monitoring (por instancia o por grupo) | Profundidad de cola, carga personalizada |
 | Programaciones | Picos diarios o semanales conocidos |
 
-El autoescalador usa un **objetivo** (por ejemplo, 60 por ciento de CPU), un número **mínimo** y **máximo** de instancias y un **periodo de enfriamiento** que indica cuánto tarda una VM nueva en inicializarse antes de que sus métricas cuenten. La reducción de escala puede frenarse con un **control de reducción** para evitar oscilaciones. Fijar el mínimo en 2 o más en un grupo regional mantiene la disponibilidad.
+El autoescalador usa un **objetivo** (por ejemplo, 60 por ciento de CPU), un número **mínimo** y **máximo** de instancias y un **periodo de enfriamiento** que indica cuánto tarda una VM nueva en inicializarse antes de que sus métricas cuenten. La reducción de escala puede frenarse con un **control de reducción** para evitar oscilaciones. Elija una distribución que reparta las VM entre zonas. Fije un mínimo que permita a las zonas restantes atender la carga requerida tras perder una zona.
 
 ### Autorreparación
 
@@ -55,7 +87,7 @@ Una **actualización progresiva** mueve un MIG a una plantilla nueva. Elija:
 
 Una **actualización canario** usa dos plantillas con un tamaño objetivo para la nueva, de modo que solo una parte de las VM recibe primero la versión nueva.
 
-## Cómo funciona en la práctica
+## Escalar y autorreparar flotas de VM
 
 Cree la plantilla, con un script de inicio que instala la aplicación y sin IP externa:
 
@@ -88,14 +120,14 @@ Despliega una plantilla nueva al 25 por ciento primero (canario) y luego a todas
 
 ```bash
 gcloud compute instance-templates create web-tpl-v2 --source-instance-template=web-tpl-v1 \
-  --metadata-from-file=startup-script=install-web-v2.sh   # o recrear con nuevas marcas
+  --metadata-from-file=startup-script=install-web-v2.sh   # or recreate with new flags
 
 gcloud compute instance-groups managed rolling-action start-update web-mig --region=europe-west4 \
   --version=template=web-tpl-v1 \
   --canary-version=template=web-tpl-v2,target-size=25% \
   --max-surge=3 --max-unavailable=0
 
-# Tras comprobar las tasas de error y la latencia:
+# After checking error rates and latency:
 gcloud compute instance-groups managed rolling-action start-update web-mig --region=europe-west4 \
   --version=template=web-tpl-v2 --max-surge=3 --max-unavailable=0
 ```
@@ -119,7 +151,7 @@ Los ejercicios de examen y los diseños reales parten de números. Suponga que u
 
 Decide también la **política de actualización** y el comportamiento de **redistribución de instancias**. Cuando una zona se recupera, un MIG regional puede redistribuir las VM para reequilibrar, lo que borra y recrea algunas brevemente. En aplicaciones con estado, desactiva la redistribución. Por último, empareja el MIG con un **puerto con nombre** para que el servicio de backend del balanceador sepa qué puerto usar, y etiqueta las VM para las reglas de cortafuegos que permiten los rangos de comprobación de estado.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Editar a mano una VM dentro de un MIG.** Los cambios se pierden cuando la VM se recrea. Cambie la plantilla.
 - **Un retardo inicial corto en la autorreparación.** El grupo mata las VM que todavía se están arrancando.
@@ -128,19 +160,18 @@ Decide también la **política de actualización** y el comportamiento de **redi
 - **Poner un max-unavailable alto.** Una actualización progresiva elimina entonces demasiada capacidad.
 - **Un MIG zonal para producción.** Una caída de zona lo tumba todo. Use un MIG regional.
 
-## Enfoque del examen
+:::warning Las plantillas de instancia no se pueden modificar después de crearlas
+Para cambiar el tipo de máquina, la imagen, el script de inicio o la cuenta de servicio de un **Managed Instance Group (MIG)**, cree una **plantilla de instancia nueva** y aplique una **actualización gradual** al MIG. No intente modificar una plantilla existente.
+:::
 
+:::predict Una capa web sin estado está en un **MIG regional** distribuido entre tres zonas de `europe-west1`. Una zona deja de estar disponible. ¿Cómo responde el MIG?
+Las instancias que siguen funcionando en las zonas disponibles pueden continuar atendiendo tráfico. Sin autoscaling, el MIG no agrega ni redistribuye instancias automáticamente; la reparación de una VM fallida normalmente intenta recrearla en su zona original. Si configuró la reparación en zonas alternativas, compruebe su cuota y capacidad. Mida si las zonas restantes pueden sostener la carga antes de contar con un reemplazo.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Explique las plantillas, los MIG, el autoescalado y la autorreparación, y cuándo usar cada uno.
 - Elija una señal de autoescalado y los valores mínimo y máximo a partir de un requisito.
 - Seleccione una estrategia de actualización progresiva que mantenga la capacidad o pruebe un canario.
 - Identifique por qué la autorreparación recrea VM sanas.
 - Elija MIG regionales para la disponibilidad.
-
-## Resumen
-
-- Las plantillas son inmutables; actualice una flota pasando a una plantilla nueva.
-- Los MIG añaden autoescalado, autorreparación, distribución entre zonas y actualizaciones progresivas.
-- Los autoescaladores usan un objetivo, un mínimo, un máximo y un periodo de enfriamiento.
-- La autorreparación necesita una comprobación a nivel de aplicación y un retardo inicial realista.
-- Use max-surge y max-unavailable para proteger la capacidad durante las actualizaciones.
-- Prefiera grupos regionales detrás de un balanceador de carga para producción.
+:::

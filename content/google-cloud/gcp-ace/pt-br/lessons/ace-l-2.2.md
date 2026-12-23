@@ -1,16 +1,40 @@
 ---
 id: ace-l-2.2
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.2]
 lang: pt-br
 title: "Buckets do Cloud Storage, classes e controle de acesso"
 summary: "Crie buckets com a localização e a classe de armazenamento certas e escolha entre acesso uniforme no nível do bucket, IAM e URLs assinadas."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Storage classes (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["standard", "nearline", "coldline", "archive"]
+  - url: https://cloud.google.com/storage/docs/creating-buckets
+    title: "Create buckets (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud storage buckets create"]
+  - url: https://cloud.google.com/storage/docs/uniform-bucket-level-access
+    title: "Uniform bucket-level access (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["uniform bucket-level access"]
+  - url: https://cloud.google.com/storage/docs/discover-object-storage-gcloud
+    title: "Discover object storage with the gcloud CLI (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud storage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Uma empresa de mídia guarda fotos de produtos que são lidas o dia inteiro, faturas mensais que quase não são lidas e registros jurídicos que precisam ser mantidos por anos. Uma agência também precisa enviar alguns arquivos durante uma semana sem ter uma conta Google. Você escolhe as localizações e as classes de armazenamento, define o acesso e dá à agência uma forma segura de enviar os arquivos.
+:::
 
-## O que você precisa saber
+## Classes, locais e controle de acesso
 
 ### Buckets e objetos
 
@@ -51,7 +75,7 @@ Para acesso temporário sem uma conta Google, use uma **URL assinada**, que conc
 
 Os dados são criptografados em repouso por padrão com chaves gerenciadas pelo Google. Você pode usar **chaves de criptografia gerenciadas pelo cliente (CMEK)** do Cloud KMS quando a política exigir controle sobre a chave.
 
-## Como funciona na prática
+## Criar e proteger um bucket do Cloud Storage
 
 Crie três buckets para os três tipos de dados, com acesso uniforme e prevenção de acesso público:
 
@@ -128,7 +152,7 @@ Considere o envio da agência. Uma URL assinada para um único objeto serve para
 
 Também cabe aqui pensar no custo. O armazenamento é cobrado por GB-mês, as operações como leituras e gravações são cobradas por mil, e os dados que saem do Google Cloud para a internet ou para outro continente têm uma cobrança de rede. Um bucket em `EU` que atende um público dos Estados Unidos por meio de uma CDN vai gerar mais custo de saída do que o armazenamento economiza, então o Cloud CDN ou uma localização mais próxima pode ser o melhor desenho. Ler dados de uma computação na mesma região não gera cobrança de saída, mais um motivo para manter buckets e cargas de trabalho juntos.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Escolher a localização por palpite.** Ela não pode ser alterada. Decida primeiro sobre residência e latência.
 - **Colocar dados lidos com frequência no Archive.** As cobranças de recuperação e as durações mínimas o tornam caro.
@@ -137,19 +161,10 @@ Também cabe aqui pensar no custo. O armazenamento é cobrado por GB-mês, as op
 - **Tratar prefixos como pastas.** Renomear uma "pasta" copia todos os objetos dentro dela.
 - **Esquecer que os nomes dos buckets são globais.** Um nome pode já estar em uso, e um nome excluído pode não poder ser reutilizado por você de imediato.
 
-## Foco do exame
-
+:::exam-lens O que o exame testa
 - Associe um padrão de acesso aos dados a uma classe de armazenamento e a um tipo de localização.
 - Reconheça que o acesso uniforme no nível do bucket remove as ACLs e que os papéis do IAM passam a decidir.
 - Conceda acesso temporário com uma URL assinada.
 - Use os comandos `gcloud storage` para criar, copiar, listar e alterar o IAM.
 - Saiba que a localização e o nome do bucket são imutáveis.
-
-## Resumo
-
-- Os buckets têm localização e nome permanentes, e os objetos são imutáveis.
-- Todas as classes são igualmente rápidas para leitura; custo e duração mínima diferem.
-- O Autoclass e as regras de ciclo de vida reduzem a gestão manual de classes.
-- O acesso uniforme no nível do bucket e a prevenção de acesso público mantêm o controle no IAM.
-- As URLs assinadas dão acesso de curta duração sem precisar de conta.
-- Escolha a ferramenta de transferência pelo tamanho do conjunto de dados e pela origem.
+:::

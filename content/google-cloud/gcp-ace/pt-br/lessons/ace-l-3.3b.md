@@ -1,16 +1,36 @@
 ---
 id: ace-l-3.3b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.3]
 lang: pt-br
 title: "Operações de DNS e de balanceadores de carga"
 summary: "Opere balanceadores de carga e DNS: alterações de backends, ajuste de verificações de integridade, certificados, Cloud CDN, logs e falhas comuns."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/load-balancing/docs/health-checks
+    title: "Health checks overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["health check"]
+  - url: https://cloud.google.com/dns/docs/overview
+    title: "Cloud DNS overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["cloud dns"]
+  - url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+    title: "Cloud Load Balancing overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["load balancer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Depois da versão de sexta-feira, os clientes veem erros 502 intermitentes na loja. O balanceador de carga mostra um grupo de backends como não saudável, um certificado está para expirar, e a equipe de marketing mudou o site para um novo IP, mas reclama que alguns usuários ainda chegam ao antigo. Você precisa ler o estado do balanceador de carga, corrigir a causa e fazer as mudanças de DNS sem indisponibilidade.
+:::
 
-## O que você precisa saber
+## Operação de Cloud DNS e balanceadores
 
 ### Lendo a integridade do balanceador de carga
 
@@ -44,7 +64,7 @@ O **Cloud CDN** armazena conteúdo em cache nos pontos de borda do Google para u
 
 No Cloud DNS, você edita **conjuntos de registros** em uma **zona gerenciada**. O **TTL** (tempo de vida) controla por quanto tempo os resolvedores guardam uma resposta em cache. Planeje as mudanças: reduza o TTL para 60 segundos um dia antes da mudança, troque o registro e aumente o TTL depois. As **políticas de roteamento** permitem ponderar ou geolocalizar as respostas, e as políticas de failover apontam para um backup quando uma verificação de integridade falha. As alterações são aplicadas em **transações**, para que vários registros mudem juntos.
 
-## Como funciona na prática
+## Verificar health checks, certificados e rotas
 
 Descubra quais backends estão não saudáveis, e por quê:
 
@@ -107,7 +127,7 @@ Um Application Load Balancer externo global envia cada requisição para o backe
 
 Para os Application Load Balancers internos, lembre-se da sub-rede somente-proxy e do escopo regional. Para os Network Load Balancers passthrough, o IP do cliente é preservado e a resposta vai direto do backend, então o backend precisa aceitar o tráfego para o IP do balanceador de carga, e as regras de firewall devem ter como alvo os intervalos reais dos clientes. Um item comum de prova contrasta o caso de proxy, em que o backend vê o endereço do proxy e o IP real do cliente chega no cabeçalho `X-Forwarded-For`, com o caso passthrough.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Verificação de integridade na página raiz que depende de um banco de dados.** Uma falha momentânea do banco remove todos os backends. Use uma verificação leve.
 - **Mudar o DNS com um TTL longo.** A reversão leva horas.
@@ -116,19 +136,14 @@ Para os Application Load Balancers internos, lembre-se da sub-rede somente-proxy
 - **Afinidade de sessão em todo lugar.** Ela desbalanceia a carga e esconde problemas de desenho com estado.
 - **Remover um backend de imediato.** Sem drenagem de conexões, as requisições em andamento falham.
 
-## Foco do exame
+:::warning Erros HTTP 502 do balanceador geralmente apontam para backends ou health checks
+Quando um Application Load Balancer retorna HTTP `502` ou marca todo um pool de backends como `UNHEALTHY`, verifique se as regras de firewall permitem as sondas de health check do Google Cloud (`35.191.0.0/16` e `130.211.0.0/22`), se o backend está realmente ouvindo na **named port** configurada e se o caminho da solicitação de health check retorna HTTP `200`.
+:::
 
+:::exam-lens O que o exame testa
 - Diagnostique backends não saudáveis a partir das verificações de integridade e das regras de firewall.
 - Ajuste verificações de integridade, tempos limite e drenagem de conexões.
 - Entenda o provisionamento de certificados gerenciados e a dependência do DNS.
 - Planeje as mudanças de DNS usando TTLs.
 - Leia os logs do balanceador de carga para encontrar as causas dos erros 5xx.
-
-## Resumo
-
-- A integridade dos backends segue os resultados das sondagens; os intervalos do firewall precisam permitir as sondagens.
-- A drenagem de conexões e limites sensatos evitam erros durante as mudanças.
-- Os certificados gerenciados dependem de um DNS correto e são renovados automaticamente.
-- Reduza os TTLs antes de uma mudança de DNS e mantenha o destino antigo ativo até que os caches expirem.
-- Ative o log nos serviços de backend para encontrar os motivos dos erros.
-- O Cloud CDN e o Cloud Armor são associados aos serviços de backend para cache e proteção.
+:::

@@ -1,16 +1,36 @@
 ---
 id: ace-l-4.2
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.2]
 lang: es
 title: "Cuentas de servicio: tipos, roles y cómo asociarlas a cargas de trabajo"
 summary: "Cree y use cuentas de servicio correctamente: cuentas gestionadas por el usuario y predeterminadas, asociación a VM, Cloud Run y GKE, y concesión de roles de mínimo privilegio."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/iam/docs/service-account-overview
+    title: "Service accounts overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["service account"]
+  - url: https://cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys
+    title: "Best practices for managing service account keys (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["key"]
+  - url: https://cloud.google.com/iam/docs/roles-overview
+    title: "Roles and permissions (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["basic", "predefined"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Un trabajo nocturno en una VM exporta datos a Cloud Storage, y funciona porque la VM usa la cuenta de servicio predeterminada de Compute Engine, que tiene el rol de Editor en el proyecto. Un análisis marcó la cuenta como con privilegios excesivos, y el portátil de un desarrollador contiene una clave JSON descargada de ella. Sustituyes la configuración por una cuenta de servicio dedicada, con roles mínimos y sin claves.
+:::
 
-## Lo que necesita saber
+## Tipos de cuentas de servicio y asignación
 ### Qué es una cuenta de servicio
 
 Una **cuenta de servicio** es una identidad para una aplicación o una carga de trabajo, no para una persona. Tiene un correo como `export-job@PROJECT_ID.iam.gserviceaccount.com`. Dos cosas importan: la cuenta de servicio es un **principal** (le concede roles sobre recursos) y es un **recurso** (concede a personas roles sobre ella, como permiso para ejecutar cargas como ella o para suplantarla).
@@ -48,7 +68,7 @@ Desactive en lugar de eliminar cuando tenga dudas: una cuenta desactivada deja d
 
 Dé a cada cuenta de servicio un nombre y una descripción claros que digan qué carga la usa y quién es su responsable, por ejemplo "entorno de ejecución de orders-api, responsable: equipo de pagos". Use una cuenta de servicio por carga de trabajo en lugar de compartir una entre muchos servicios, para que los permisos sigan siendo estrechos y los registros de auditoría muestren qué carga actuó. Desactive las cuentas de servicio que ya no se usan antes de eliminarlas, lo que le permite comprobar primero si algo se rompe.
 
-## Cómo funciona en la práctica
+## Vincular identidades dedicadas a cómputo
 
 Cree una cuenta dedicada para el trabajo de exportación y concédale un único rol restringido:
 
@@ -124,7 +144,7 @@ Guarde esta información de responsabilidad en la descripción de la cuenta de s
 
 Los responsables deben confirmarlo una vez al año.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Mantener la cuenta predeterminada de Compute Engine con Editor.** Sustitúyala por una dedicada.
 - **Usar una sola cuenta de servicio para muchas cargas.** Un compromiso alcanza entonces a todo. Use una por carga.
@@ -133,19 +153,18 @@ Los responsables deben confirmarlo una vez al año.
 - **Eliminar una cuenta de servicio que todavía se usa.** Las cargas fallan. Desactive primero y vigile.
 - **Tratar los agentes de servicio como si fueran suyos para editarlos.** Google los gestiona, y quitar sus roles rompe servicios.
 
-## Enfoque del examen
+:::warning No dependa de la cuenta de servicio predeterminada de Compute Engine en producción
+Históricamente, las cuentas de servicio predeterminadas de Compute Engine y App Engine recibían automáticamente el rol **Editor (`roles/editor`)**, salvo que una política de organización lo deshabilitara. Cree siempre una **cuenta de servicio dedicada y gestionada por el usuario** para cada carga de trabajo, con solo los roles predefinidos exactos que requiere la aplicación.
+:::
 
+:::predict Una VM web necesita leer archivos de un único bucket de Cloud Storage (`gs://app-static-eu`) y escribir registros. ¿Cuál es la configuración de identidad más clara?
+Cree una cuenta de servicio dedicada, por ejemplo `web-reader@PROJECT.iam.gserviceaccount.com`, asígnela a la VM y conceda `roles/storage.objectViewer` **solo en ese bucket**, además de `roles/logging.logWriter` en el proyecto.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Cree una cuenta de servicio y conceda roles de alcance estrecho.
 - Asocie cuentas de servicio a VM, Cloud Run y GKE, y conozca los roles necesarios para asociarlas.
 - Explique por qué las claves son arriesgadas y qué las sustituye.
 - Distingue las cuentas predeterminadas, las gestionadas por el usuario y las de agentes de servicio.
 - Use la política de organización para bloquear la creación de claves.
-
-## Resumen
-
-- Una cuenta de servicio es a la vez un principal y un recurso.
-- Asocie cuentas gestionadas por el usuario a las cargas de trabajo, una por carga, con mínimo privilegio.
-- `roles/iam.serviceAccountUser` controla quién puede asociar una cuenta y ejecutar como ella.
-- Evite las claves; si son inevitables, rótelas, guárdelas con seguridad y monitorícelas.
-- La política de organización puede impedir la creación de claves y fijar su caducidad.
-- Desactive antes de eliminar para comprobar si hay dependencias ocultas.
+:::

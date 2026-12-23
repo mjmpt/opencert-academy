@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A consultant needs access to production logs for exactly two weeks. The security team wants to guarantee that nobody, not even a project Owner, can delete the central audit bucket. A support group should only be able to restart VMs that carry the label `tier=web`. After a mistaken grant last month, you also need a way to see every IAM change in the past 30 days. You use conditions, deny policies and audit logs.
+:::
 
-## What you need to know
+## IAM Conditions, deny policies and audit logs
 
 ### IAM Conditions
 
@@ -70,7 +70,7 @@ For a request, IAM checks, in order: organization policy (for configuration rule
 
 Conditions and deny policies are powerful, so review them like any other access. Policy Intelligence tools such as the IAM recommender suggest removing roles that principals have not used, and Policy Troubleshooter explains why a principal has or lacks a permission. Schedule a quarterly review of high-privilege roles and of every deny policy, and record changes in the change log.
 
-## How it works in practice
+## Layer time-bound and explicit-deny guardrails
 
 Grant the consultant log viewing for two weeks. The condition expires the binding automatically:
 
@@ -144,7 +144,61 @@ gcloud asset analyze-iam-policy --organization=ORG_ID \
 
 VPC Service Controls (lesson in the PCA course) create a **perimeter** around services such as BigQuery and Cloud Storage so that data cannot be copied to projects outside it, even by users with valid IAM.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ace-l-4-1b-iam-deny",
+  "type": "policy",
+  "title": "IAM Deny policy precedence evaluation",
+  "prompt": "Ensure production bucket deletion is blocked by an explicit Deny policy even when a broad allow role exists, while keeping object reads allowed.",
+  "trademark": "Illustrative browser simulation based on Google Cloud documentation. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage, and Cloud IAM are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google.",
+  "rules": [
+    {
+      "id": "allow-proj-editor",
+      "effect": "ALLOW",
+      "subject": "group:platform-ops",
+      "action": "storage.buckets.delete",
+      "resource": "bucket/prod-ledger",
+      "enabled": true
+    },
+    {
+      "id": "deny-prod-delete",
+      "effect": "DENY",
+      "subject": "group:platform-ops",
+      "action": "storage.buckets.delete",
+      "resource": "bucket/prod-ledger",
+      "enabled": false
+    },
+    {
+      "id": "allow-read-ledger",
+      "effect": "ALLOW",
+      "subject": "group:platform-ops",
+      "action": "storage.objects.get",
+      "resource": "bucket/prod-ledger",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "Delete prod-ledger bucket",
+      "subject": "group:platform-ops",
+      "action": "storage.buckets.delete",
+      "resource": "bucket/prod-ledger",
+      "expect": "DENY",
+      "explain": "Enable the explicit Deny policy: Deny always overrides Allow in Cloud IAM."
+    },
+    {
+      "label": "Read objects in prod-ledger bucket",
+      "subject": "group:platform-ops",
+      "action": "storage.objects.get",
+      "resource": "bucket/prod-ledger",
+      "expect": "ALLOW",
+      "explain": "Targeted Deny blocks bucket deletion without breaking read operations."
+    }
+  ]
+}
+```
+
+## Operational gotchas to watch for
 
 - **Using labels in IAM conditions.** They are not supported. Use tags.
 - **Forgetting that deny overrides allow.** An exception must be listed explicitly.
@@ -153,19 +207,28 @@ VPC Service Controls (lesson in the PCA course) create a **perimeter** around se
 - **No alert on `SetIamPolicy`.** Dangerous grants go unseen.
 - **Locking yourself out with a wide deny.** Keep a break-glass exception and test with a small scope.
 
-## Exam focus
+:::warning Explicit Deny always overrides every Allow binding
+Even if a user inherits `roles/owner` or `roles/editor` from a folder or organization, a matching **IAM Deny policy** blocks the denied permission unconditionally. Scope deny policies carefully with **IAM Conditions** or **principal exemptions** so emergency break-glass accounts keep recovery access.
+:::
 
+:::predict A contractor needs `roles/compute.instanceAdmin.v1` on a project strictly for one weekend migration window, expiring automatically Monday at 09:00 UTC without manual cleanup. Which IAM feature enforces this?
+Attach an **IAM Condition** using a temporal expression (`request.time < timestamp("2027-01-01T09:00:00Z")`) to the IAM role binding so access expires automatically at the configured timestamp.
+:::
+
+Pair **IAM Conditions** (resource name prefixes, tags, time windows) with **Cloud Audit Logs** reviews to maintain verifiable least privilege across sensitive production folders.
+
+Document every active **IAM Deny policy** and **IAM Condition** alongside its business owner, expiration date, and exemption group so on-call responders never lose minutes guessing why an authorized admin command failed. Review temporary time-bound conditions monthly to confirm expired grants were cleaned up from policy files and Terraform state cleanly.
+
+Always keep a documented, MFA-protected break-glass exemption group for critical IAM Deny policies so emergency responders can recover a misconfigured production project without waiting for policy edits.
+
+Test every new IAM Condition or Deny policy against a non-production staging folder first so unexpected denial rules never interrupt live customer workloads or CI pipelines during deployment windows. Keep the exact JSON/YAML policy definitions under version control alongside pull-request approvals for auditability.
+
+Confirm any IAM policy adjustment inside a non-production project first and save the verified policy snapshot inside your change ticket for easy rollback.
+
+:::exam-lens What the exam tests
 - Add a time-limited or resource-limited condition to a role binding.
 - Explain deny first, then allow, and when deny policies are the right tool.
 - Distinguish tags (security) from labels (organization and cost).
 - Audit IAM changes through Admin Activity logs and Policy Analyzer.
 - Layer organization policy and perimeters on top of IAM.
-
-## Summary
-
-- Conditions narrow a role by time, resource name, type or tag.
-- Deny policies override allow and enforce guardrails with exceptions.
-- Tags can drive access control; labels cannot.
-- Admin Activity logs record each IAM change and can feed alerts.
-- Policy Analyzer shows effective access across the hierarchy.
-- Combine IAM with organization policy and perimeters for defense in depth.
+:::

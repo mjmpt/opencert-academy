@@ -1,16 +1,40 @@
 ---
 id: ace-l-4.1
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-4.1]
 lang: ja
 title: "IAM の基本: プリンシパル、ロール、ポリシー、最小権限"
 summary: "許可ポリシーを使用してアクセスを付与する方法として、プリンシパル、基本ロール、事前定義ロール、カスタム ロール、継承、ポリシーの読み取りと変更のコマンドを学びます。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/iam/docs/overview
+    title: "IAM overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["policy", "principal"]
+  - url: https://cloud.google.com/iam/docs/roles-overview
+    title: "Roles and permissions (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["basic", "predefined", "custom"]
+  - url: https://cloud.google.com/iam/docs/granting-changing-revoking-access
+    title: "Grant, change and revoke access (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["policy"]
+  - url: https://cloud.google.com/iam/docs/recommender-overview
+    title: "IAM Recommender overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["recommender"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 新しいデータ アナリストが、1 つのプロジェクトでクエリを実行し、1 つのバケットからファイルを読み取る必要があります。マネージャーからの最初の依頼は「とりあえず編集者 (Editor) にしてほしい」というものでした。先四半期の監査では、本番環境にオーナー (Owner) 権限を持つ人が 6 人おり、退職後 8 か月経ってもアクセス権を保持したままの業務委託者が 1 人いたことが判明しました。アナリストに必要な権限だけを正確に付与し、監査で指摘されない運用パターンを確立します。
+:::
 
-## 押さえておくべきこと
+## プリンシパル、IAM ロール、ポリシー継承
 
 ### IAM モデル
 
@@ -49,7 +73,7 @@ Identity and Access Management は、**誰が**、**どのリソース**に対�
 
 IAM 許可ポリシーは、組織、フォルダー、プロジェクト、および Cloud Storage バケットや Pub/Sub トピックなど多くの個別リソース レベルでアタッチできます。ポリシーは下位に継承されるため、フォルダーに付与されたロールはその中のすべてのプロジェクトに適用されます。要件を満たす最も低いレベルで付与し、入社や退職を 1 か所で管理できるよう、個人ユーザーよりもグループを優先します。
 
-## 実際の仕組み
+## 階層全体へ最小権限を付与する
 
 アナリストには、1 つのプロジェクトでの BigQuery クエリ権限と 1 つのバケットへの読み取りアクセス権のみを付与します。次のアナリストが入社した際にポリシーを変更せずグループに追加するだけで済むよう、グループを使用します。
 
@@ -123,7 +147,85 @@ Terraform では、`google_project_iam_binding` (ロールの全メンバーを�
 
 後のレビューでなぜグループがそのロールを保持し誰が承認したかを確認できるよう、各付与をチケット参照とともに記録します。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "ace-l-4-1-iam-least-priv",
+  "type": "policy",
+  "title": "Cloud IAM 最小権限ロール監査",
+  "prompt": "CI グループに staging バケット読取とログ閲覧だけを許可し、削除と setIamPolicy を拒否する最小設定にしてください。",
+  "trademark": "Google Cloud ドキュメントに基づくシミュレーションです。Google Cloud、gcloud、Compute Engine、GKE、Cloud Storage、Cloud IAM は Google LLC の商標です。OpenCert Academy は Google と提携または推奨されていません。",
+  "rules": [
+    {
+      "id": "iam-obj-viewer",
+      "effect": "ALLOW",
+      "subject": "group:ci-readers",
+      "action": "storage.objects.get",
+      "resource": "bucket/staging-artifacts",
+      "enabled": true
+    },
+    {
+      "id": "iam-log-viewer",
+      "effect": "ALLOW",
+      "subject": "group:ci-readers",
+      "action": "logging.logEntries.list",
+      "resource": "project/ecom-dev",
+      "enabled": false
+    },
+    {
+      "id": "iam-legacy-admin",
+      "effect": "ALLOW",
+      "subject": "group:ci-readers",
+      "action": "storage.objects.delete",
+      "resource": "bucket/staging-artifacts",
+      "enabled": true
+    },
+    {
+      "id": "iam-deny-owner",
+      "effect": "DENY",
+      "subject": "group:ci-readers",
+      "action": "resourcemanager.projects.setIamPolicy",
+      "resource": "project/ecom-dev",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "staging バケットの成果物読取",
+      "subject": "group:ci-readers",
+      "action": "storage.objects.get",
+      "resource": "bucket/staging-artifacts",
+      "expect": "ALLOW",
+      "explain": "Storage Object Viewer で読取を許可します。"
+    },
+    {
+      "label": "Cloud Logging エントリー閲覧",
+      "subject": "group:ci-readers",
+      "action": "logging.logEntries.list",
+      "resource": "project/ecom-dev",
+      "expect": "ALLOW",
+      "explain": "診断用に Logs Viewer (logging.logEntries.list) を有効化します。"
+    },
+    {
+      "label": "staging バケットの成果物削除",
+      "subject": "group:ci-readers",
+      "action": "storage.objects.delete",
+      "resource": "bucket/staging-artifacts",
+      "expect": "DENY",
+      "explain": "過度に広い旧削除権限を外します。"
+    },
+    {
+      "label": "プロジェクト IAM ポリシー変更",
+      "subject": "group:ci-readers",
+      "action": "resourcemanager.projects.setIamPolicy",
+      "resource": "project/ecom-dev",
+      "expect": "DENY",
+      "explain": "読取専用グループへ setIamPolicy は付与しません。"
+    }
+  ]
+}
+```
+
+## 運用上の注意点
 
 - **ブロック解除のために安易に Editor を付与する。** ほぼすべてのサービスに及ぶため、特定の事前定義ロールを探します。
 - **必要なのが 1 プロジェクトだけなのに組織レベルで付与する。** 継承によりすべてに権限が広がります。
@@ -132,19 +234,28 @@ Terraform では、`google_project_iam_binding` (ロールの全メンバーを�
 - **ロール バインディング全体を置き換えてしまう。** `set-iam-policy` や Terraform の `binding` リソースは、記述し忘れたメンバーを削除してしまいます。
 - **古い権限のままのカスタム ロール。** サービスが変化したときに見直します。
 
-## 試験のポイント
+:::warning 基本role (Owner、Editor、Viewer)はproduction向けには広すぎる
+必要なresourceまたはprojectにscopeした**predefined role** (例: `roles/storage.objectViewer`、`roles/logging.logWriter`)を優先します。predefined roleで要件を満たせない狭い例外に限って**custom role**を使い、個々のuser emailではなく**Google Groups**へIAM roleを付与します。
+:::
 
+:::predict あるdeveloperがfolder levelで`roles/viewer`を持ち、そのfolder配下のprojectにある開発用bucket 1つで`roles/storage.objectAdmin`を付与されました。このbucketで有効になるpermissionは何ですか。
+IAM allow policyは**加算され、下位へ継承**されます。このdeveloperはfolderから継承した`roles/viewer`と、そのbucketで付与された`roles/storage.objectAdmin`を合わせて持ちます。
+:::
+
+監査を終える前に**Policy Troubleshooter**または`gcloud asset analyze-iam-policy`でIAM変更を検証します。team再編時には古い直接user bindingも削除します。
+
+folderとproject ownerと四半期ごとにIAM access reviewを行います。inactive group memberを外し、広すぎるpredefined roleを絞り、旧基本role (`Owner`、`Editor`、`Viewer`)を対象を限定したleast-privilege grantへ置き換えます。高権限の変更は**Cloud Audit Logs**で確認し、承認ticket IDをIAM binding descriptionまたはchange recordに記録して監査に備えます。
+
+userから予想外のaccessやdeny requestの報告があれば、Policy Troubleshooterでorganization、folder、project、resourceの全階層におけるeffective IAM permissionを確認します。Google Groupsにpredefined roleを付与し、Cloud Identityでonboarding/offboardingを一元管理します。
+
+Google Cloud IAM groupとidentity provider teamの対応関係を正確に保ちます。退職者をgroupから外した時点でcloud accessも自動的に失効します。
+
+IAM policy変更はnon-production projectで先に確認し、rollbackしやすいよう検証済みpolicy snapshotをchange ticketに保存します。
+
+:::exam-lens 試験で問われるポイント
 - 要件を満たす最も狭い事前定義ロールを選択します。
 - 階層内で権限を付与すべき適切なレベルを判断します。
 - 継承とポリシーの和集合の仕組みを説明します。
 - Policy Troubleshooter と Recommender を使ってアクセスを理解し削減します。
 - 適合する事前定義ロールがない場合にのみカスタム ロールを選択します。
-
-## まとめ
-
-- 許可ポリシーはリソース上でロールとプリンシパルを結び付け、ポリシーは下位に継承されます。
-- 基本ロールは広範すぎるため通常は事前定義ロールを選び、カスタム ロールには保守が必要です。
-- 要件を満たす最も低いレベルでグループに権限を付与します。
-- Recommender、Troubleshooter、Analyzer が最小権限と監査を支援します。
-- グループ メンバーシップで権限を取り消し、一時的なアクセスには時間条件を使用します。
-- ポリシー全体を置き換えるコマンドや Terraform リソースには注意します。
+:::

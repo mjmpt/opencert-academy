@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A retailer's catalog service is packaged as a container and needs to run several replicas, roll out new versions without downtime and scale during sales. The team has little Kubernetes experience and does not want to manage nodes. You must pick a GKE mode, create the cluster, deploy the service and expose it to the internet through a load balancer.
+:::
 
-## What you need to know
+## GKE Autopilot, Standard and core workloads
 
 ### What GKE gives you
 
@@ -64,7 +64,7 @@ Autopilot is the recommended default for most workloads. Choose Standard when yo
 
 Three levels exist. The HPA scales Pods. In Standard mode the **cluster autoscaler** adds or removes nodes in a node pool when Pods cannot be scheduled. In Autopilot, nodes appear automatically as Pods are scheduled. A **Vertical Pod Autoscaler** adjusts requests for a Pod's resources.
 
-## How it works in practice
+## Deploy and expose a GKE workload
 
 Create an Autopilot cluster in a region:
 
@@ -152,7 +152,70 @@ GKE upgrades the control plane and nodes for you. A **release channel** (Rapid, 
 
 Teams often ask why they should run GKE when Cloud Run is simpler. The honest answer is control. GKE suits workloads that need many cooperating services with sidecars, custom networking policy, StatefulSets with persistent volumes, GPUs scheduled across pools, or an existing Kubernetes toolchain (Helm charts, operators). If the service is a stateless container that answers HTTP requests, Cloud Run usually costs less effort. On the exam, a requirement that names Kubernetes objects, node pools or kubectl points to GKE, and a requirement for no infrastructure management and scale to zero points to Cloud Run.
 
-## Common pitfalls
+```oca-walkthrough
+{
+  "id": "ace-l-2-1b-gke-deployment",
+  "mode": "flow",
+  "platform": "Google Kubernetes Engine (GKE)",
+  "title": "GKE Deployment, ReplicaSet, Pod, and Service rollout flow",
+  "caption": "How a declarative Deployment manages ReplicaSets and Pods behind a Service in GKE Autopilot or Standard.",
+  "trademark": "Illustrative browser simulation based on Google Cloud documentation. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage, and Cloud IAM are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google.",
+  "nodes": [
+    {
+      "id": "dep",
+      "label": "Deployment",
+      "sub": "Desired replicas & image"
+    },
+    {
+      "id": "rs",
+      "label": "ReplicaSet",
+      "sub": "Versioned pod template"
+    },
+    {
+      "id": "pod",
+      "label": "Pods",
+      "sub": "Scheduled on GKE nodes"
+    },
+    {
+      "id": "svc",
+      "label": "Service / LB",
+      "sub": "Stable endpoint routing"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Apply Deployment",
+      "note": "Updating the container image creates a new revision in the Deployment object.",
+      "activeNodes": [
+        "dep"
+      ]
+    },
+    {
+      "label": "2. Spin Up ReplicaSet",
+      "note": "The Deployment controller creates a new ReplicaSet and scales it up while keeping old Pods healthy.",
+      "activeNodes": [
+        "rs"
+      ]
+    },
+    {
+      "label": "3. Schedule & Probe Pods",
+      "note": "GKE schedules Pods (Autopilot provisions compute automatically) and waits for readiness probes to pass.",
+      "activeNodes": [
+        "pod"
+      ]
+    },
+    {
+      "label": "4. Route via Service",
+      "note": "Only Ready Pods join the Service EndpointSlice, ensuring zero-downtime traffic shift.",
+      "activeNodes": [
+        "svc"
+      ]
+    }
+  ]
+}
+```
+
+## Operational gotchas to watch for
 
 - **Omitting resource requests on Autopilot.** Autopilot sets defaults and bills on requests. Missing or low requests cause throttling and surprises.
 - **Choosing a zonal cluster for production.** A zone failure stops the control plane and nodes. Use regional clusters for production.
@@ -161,19 +224,24 @@ Teams often ask why they should run GKE when Cloud Run is simpler. The honest an
 - **Forgetting that `--num-nodes` is per zone in regional clusters.** Cost and quota multiply.
 - **Exposing services directly with LoadBalancer when many exist.** One Ingress or Gateway can serve many hosts.
 
-## Exam focus
+:::warning Autopilot enforces security and resource best practices automatically
+In **GKE Autopilot**, Google manages worker nodes, scaling, patching, and node OS security, and you pay per requested Pod CPU/memory/ephemeral storage. Privileged containers and certain host-level customizations are restricted. Choose **GKE Standard** only when workloads explicitly require custom node pools, specialized kernel modules, or direct node-level tuning.
+:::
 
+:::predict A GKE workload in **Autopilot** mode sits in `Pending` after deployment even though the YAML passed syntax checks. What is the fastest explanation to check first?
+Run `kubectl describe pod` to inspect scheduling events. In Autopilot, workloads requesting incompatible resource ratios, unsupported host options, or hitting project CPU/GPU quotas remain `Pending` until requests are adjusted or capacity limits cleared.
+:::
+
+When preparing a GKE cluster for production traffic, verify **VPC-native (alias IP)** networking is enabled, turn on **Workload Identity Federation for GKE** so Pods authenticate securely without node-level service account keys, and enable **private nodes** so worker VMs never hold public IP addresses. Keep `kubectl` context cleanly pinned per cluster when switching between staging and production.
+
+Review GKE release channels (`Rapid`, `Regular`, `Stable`) during cluster creation so control plane and node pool upgrades happen predictably with tested Kubernetes minor versions rather than unexpected emergency jumps.
+
+Monitor GKE node pool utilization and bin-packing efficiency monthly so over-provisioned workloads are right-sized before cluster autoscaler hits project quotas.
+
+:::exam-lens What the exam tests
 - Choose Autopilot or Standard from the requirement for node control, effort and cost model.
 - Create a cluster, fetch credentials and deploy a Deployment and Service with kubectl.
 - Pick regional over zonal for availability.
 - Distinguish HPA (Pods) from the cluster autoscaler (nodes).
 - Use roll-out and rollback commands for a bad release.
-
-## Summary
-
-- GKE runs the Kubernetes control plane for you; Autopilot also runs the nodes.
-- Autopilot bills on Pod requests and hardens by default; Standard gives node control.
-- Use regional clusters for production availability.
-- Deployments, Services and HPAs cover roll-outs, exposure and scaling.
-- Identify workloads with Workload Identity Federation for GKE, not stored keys.
-- Roll back with `kubectl rollout undo` when a release fails.
+:::

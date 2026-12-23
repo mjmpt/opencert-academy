@@ -1,16 +1,36 @@
 ---
 id: ace-l-2.1c
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.1]
 lang: ja
 title: "Cloud Run とサーバーレス ワークロード向けの Cloud Run functions"
 summary: "コンテナと関数を Cloud Run にデプロイし、スケーリング、Ingress、認証を設定し、サーバーレスと VM または GKE ホスティングのどちらを選択するかを判断します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/run/docs/deploying
+    title: "Deploying to Cloud Run (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud run deploy"]
+  - url: https://cloud.google.com/run/docs/configuring/min-instances
+    title: "Set minimum instances for services (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["minimum"]
+  - url: https://cloud.google.com/functions/docs/concepts/overview
+    title: "Cloud Run functions overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["cloud run functions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 マーケティング チームは、フォームの送信を受信して保存し、確認メールを送信する小さな API を必要としています。トラフィックは夜間にほぼゼロになりますが、キャンペーン後に急増します。サーバーへのパッチ適用などは行いたくないという方針です。また別の要件として、ファイルがバケットに配置された際に、短いコードでファイルのサイズを変更する必要があります。それぞれのホスト方法とデプロイ方法を決定します。
+:::
 
-## 押さえておくべきこと
+## Cloud Run サービスと関数の構成
 
 ### Cloud Run
 
@@ -40,7 +60,7 @@ summary: "コンテナと関数を Cloud Run にデプロイし、スケーリ�
 
 サーバーレス プラットフォームには制約があります。リクエストのタイムアウト、永続的なローカル ディスクがないこと、コンテナが `PORT` で指定されたポートでリッスンする必要がある点などです。これらに反する要件には VM または GKE が必要です。
 
-## 実際の仕組み
+## サーバーレスコンテナを展開する
 
 フォーム API をソースからデプロイします。Cloud Run はコンテナを構築します。
 
@@ -117,7 +137,7 @@ gcloud run services update form-api --region=europe-west4 \
 
 最後に、サーバーレスであっても障害に備えた設計は必要であることを覚えておいてください。イベントは複数回配信される可能性があるため、ハンドラーは **冪等** に設計する必要があります。同じファイルを 2 回処理しても、2 回の課金や 2 通のメール送信ではなく同じ結果になるようにします。再試行させたい失敗では非成功ステータスを返し、破棄したいメッセージでは成功ステータスを返します。
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **デフォルトで未認証アクセスを許可すること。** 最初はプライベートで開始し、意図的に公開するサービスにのみ `allUsers` を追加してください。
 - **ローカル ディスクに書き込んで永続化を期待すること。** インスタンスは一時的です。データは Cloud Storage またはデータベースに保存してください。
@@ -126,19 +146,20 @@ gcloud run services update form-api --region=europe-west4 \
 - **デフォルトのサービス アカウントを使用すること。** 各サービスには必要最小限のロールを持つ専用アカウントを割り当ててください。
 - **コンテナが `PORT` でリッスンする必要があることを忘れること。** Cloud Run がポート番号 (通常は 8080) を環境変数として注入します。
 
-## 試験のポイント
+:::warning Cloud Run instanceはstatelessで一時的
+Cloud Run containerのlocal filesystemへ書いたfileは、instanceがscale to zeroになったりrestartしたりすると失われます。upload fileは**Cloud Storage**、構造化stateは**Cloud SQL**または**Firestore**、session tokenはmanaged cache serviceへ保存します。
+:::
 
+:::predict 社内webhook receiverは夜間のrequestゼロから、営業時間中に同時400 requestまで急増します。idle VMを24時間動かさずにCloud Run cold-start latencyを下げるにはどうしますか。
+peak経路では`min-instances`を`1`に設定します。急がない非同期handlerでは`0`のままにできます。**concurrency**も設定し、warm container 1つで複数の同時HTTP requestを効率よく処理できるようにします。
+:::
+
+試験ガイドに記載された現行名称を使います。event-driven serverless functionは**Cloud Run functions** (旧Cloud Functions)です。Cloud Run serviceとCloud Run functionsはいずれも自動scaleし、EventarcおよびPub/Subと連携できます。private endpointを保護するにはIAM invoker bindingを設定します。
+
+:::exam-lens 試験で問われるポイント
 - ワークロード特性から Cloud Run、Cloud Run functions、GKE、Compute Engine のいずれかを選択します。
 - イメージまたはソースからサービスをデプロイし、スケーリングを設定してパブリックまたはプライベートにします。
 - リビジョンとトラフィック分割によるロールアウトとロールバックを行います。
 - 完了して終了する作業には Cloud Run ジョブを、起動トリガーには Cloud Scheduler または Eventarc を選択します。
 - 正しい呼び出し元に `roles/run.invoker` を付与します。
-
-## まとめ
-
-- Cloud Run はステートレス コンテナを実行してゼロまでスケールし、functions は同じ基盤上でイベント駆動コードを実行します。
-- リビジョンは不変であるため、カナリア デプロイと高速なロールバックが可能です。
-- 認証はデフォルトで有効になっており、`roles/run.invoker` が呼び出し元を制御します。
-- 最小インスタンスと最大インスタンスで、レイテンシとコストおよび下流システムの保護のバランスを取ります。
-- ジョブと Cloud Scheduler はバッチ処理を、Eventarc トリガーはイベント処理を担います。
-- ステートレスな作業にはまずサーバーレスを選択し、詳細な制御が必要な場合は VM または GKE を選択します。
+:::

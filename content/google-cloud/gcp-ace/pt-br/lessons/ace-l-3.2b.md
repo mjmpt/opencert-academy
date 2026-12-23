@@ -1,16 +1,40 @@
 ---
 id: ace-l-3.2b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.2]
 lang: pt-br
 title: "Gerenciando bancos de dados: backups, réplicas, failover e operações do BigQuery"
 summary: "Opere Cloud SQL, Spanner, Firestore e BigQuery: backups, recuperação em um ponto no tempo, réplicas, manutenção, exportação e controles de custo."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/sql/docs/mysql/backup-recovery/backups
+    title: "Cloud SQL backups overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["backup"]
+  - url: https://cloud.google.com/sql/docs/mysql/replication
+    title: "Cloud SQL replication (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["read replica"]
+  - url: https://cloud.google.com/sql/docs/mysql/high-availability
+    title: "Cloud SQL high availability (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["high availability"]
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["bigquery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Um desenvolvedor de aplicação executou um `UPDATE` ruim sem a cláusula `WHERE` no banco de dados de pedidos às 14:05. Você precisa restaurar os dados como estavam às 14:04 sem perder o restante do dia. Mais tarde, na mesma semana, as consultas pesadas da equipe de relatórios deixam a aplicação lenta, uma falha de zona é simulada e a fatura do BigQuery sobe. Você usa backups, réplicas, testes de failover e controles de consulta.
+:::
 
-## O que você precisa saber
+## Backups, réplicas e operação do BigQuery
 
 ### Backup e recuperação no Cloud SQL
 
@@ -40,7 +64,7 @@ O **Spanner** oferece backups, recuperação em um ponto no tempo por meio de le
 
 O BigQuery tem o **time travel** (consultar uma tabela como estava em um horário dentro dos últimos sete dias por padrão, ajustável) e um período de proteção depois disso, para recuperação conduzida pelo Google. Para controlar o custo, use as colunas de **partição** e de **clusterização**, selecione apenas as colunas necessárias, use `LIMIT` com cuidado (ele não reduz os bytes varridos em tabelas sem clusterização), defina o **máximo de bytes cobrados** por consulta, use **execuções de teste (dry runs)** para estimar e escolha entre preço sob demanda ou por capacidade (slots). Os conjuntos de dados têm controles de acesso e configurações de **expiração de tabela** para remover dados antigos automaticamente.
 
-## Como funciona na prática
+## Proteger estado e controlar custos
 
 Recupere os dados de pedidos. Clone a instância para um ponto logo antes do erro:
 
@@ -106,7 +130,7 @@ Todo plano de recuperação parte de dois números. O **ponto objetivo de recupe
 
 A segurança faz parte das operações. Restrinja com IAM quem pode excluir backups e instâncias, ative a **proteção contra exclusão** na instância de produção para que uma exclusão acidental falhe, e use chaves de criptografia gerenciadas pelo cliente se a política exigir. Os logs de auditoria registram ações administrativas como `cloudsql.instances.delete` e `cloudsql.instances.restoreBackup`. Crie alertas sobre elas em produção, e você verá uma ação perigosa em minutos, em vez de descobri-la por uma reclamação de usuário.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Restaurar sobre a produção.** Você perde as boas gravações feitas depois do erro. Clone primeiro.
 - **Não ter PITR.** Um backup diário deixa até um dia de dados perdidos.
@@ -115,19 +139,18 @@ A segurança faz parte das operações. Restrinja com IAM quem pode excluir back
 - **Consultas do BigQuery sem limite.** Adicione filtros de partição e um máximo de bytes cobrados.
 - **Testar o failover pela primeira vez durante um incidente.** Pratique em uma janela de manutenção.
 
-## Foco do exame
+:::warning O preço on-demand do BigQuery é cobrado pelos bytes verificados
+Executar `SELECT *` em uma tabela ampla de escala petabyte verifica todas as colunas e pode gerar cobranças inesperadas imediatamente. Use tabelas **particionadas** por data ou timestamp e **clusterizadas**, selecione apenas as colunas necessárias e confira a estimativa de bytes no validador de consultas (ou use `--dry_run`) antes de executar consultas ad hoc.
+:::
 
+:::predict Uma instância de produção do **Cloud SQL** está em uma zona de `us-central1` e precisa de failover automático se essa zona falhar. Qual alteração de configuração fornece alta disponibilidade regional?
+Ative o **Cloud SQL High Availability (HA)** para manter uma **instância standby** síncrona em uma segunda zona da mesma região. **Read replicas** descarregam tráfego de leitura de forma assíncrona e não substituem o failover automático de HA.
+:::
+
+:::exam-lens O que o exame testa
 - Escolha backups, PITR, HA ou réplicas para uma falha descrita.
 - Restaure para um ponto no tempo sem sobrescrever dados bons.
 - Defina janelas de manutenção e saiba o que provoca reinício.
 - Controle o custo do BigQuery com partições, execuções de teste e limites de bytes.
 - Conheça o time travel e a expiração de tabelas.
-
-## Resumo
-
-- Backups automáticos somados ao PITR dão recuperação detalhada; a HA cobre a perda de zona.
-- As réplicas de leitura aliviam a carga e ajudam na recuperação regional com promoção manual.
-- Clone para uma nova instância antes de tocar nos dados de produção.
-- As janelas de manutenção e os períodos de negação mantêm os reinícios longe dos picos.
-- Os controles do BigQuery são particionamento, clusterização, execuções de teste e limites de bytes.
-- Pratique failover e restaurações antes de precisar deles.
+:::

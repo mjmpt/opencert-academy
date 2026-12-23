@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 The shop's web tier runs in a managed instance group in two regions. Customers worldwide use `shop.retail.example`, and the company wants the nearest healthy region to answer, TLS terminated at the edge, and an internal service reachable only from within the VPC. Meanwhile the data center has to connect to the VPC with encrypted links now and a dedicated link later.
+:::
 
-## What you need to know
+## Load balancers, Cloud DNS and hybrid links
 
 ### Cloud Load Balancing
 
@@ -74,7 +74,7 @@ All use **Cloud Router**, which exchanges routes with the on-premises router ove
 
 **VPC Network Peering** connects two VPCs privately. Peering is not transitive, and ranges must not overlap. **Shared VPC** shares one network from a host project to service projects (lesson 3.3).
 
-## How it works in practice
+## Route external and on-premises traffic
 
 Create a global external Application Load Balancer in front of an existing managed instance group `web-mig` in `europe-west4`:
 
@@ -137,7 +137,7 @@ Attach a **Cloud Armor** security policy to the backend service to filter by IP 
 
 Private DNS zones in Cloud DNS attach to VPC networks, so `db.internal.retail.example` resolves only inside. To resolve on-premises names from Google Cloud, create a **forwarding zone** that sends queries for `corp.example` to the on-premises DNS servers over the VPN or Interconnect. To let on-premises hosts resolve Google Cloud private names, create an **inbound server policy** that gives an internal address to query. Also keep TTLs low before a migration or cutover, for example 60 seconds a day ahead, so that clients pick up a change quickly.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Forgetting health check firewall rules.** The load balancer reports no healthy backends.
 - **Choosing an HTTP(S) balancer for non-HTTP traffic.** Use a Network Load Balancer for TCP or UDP.
@@ -146,19 +146,20 @@ Private DNS zones in Cloud DNS attach to VPC networks, so `db.internal.retail.ex
 - **Assuming Interconnect traffic is encrypted.** Add MACsec or an overlay VPN.
 - **Waiting on a managed certificate.** Google-managed certificates provision after DNS points to the load balancer.
 
-## Exam focus
+:::warning Match load balancer scope and protocol to client location
+Choose an **external Application Load Balancer** for global HTTP/HTTPS routing with URL maps and Cloud Armor WAF, a **regional internal Application Load Balancer** for private VPC HTTP workloads, and a **passthrough Network Load Balancer** when clients must preserve source IP or use non-HTTP TCP/UDP protocols.
+:::
 
+:::predict An on-premises data center requires encrypted private connectivity to a Google Cloud VPC over the public internet within two hours for a pilot test. Which hybrid option ships fastest?
+**Cloud VPN** (HA VPN) deploys in minutes over the public internet using IPsec tunnels. Reserve **Cloud Interconnect** (Dedicated or Partner) for high-bandwidth, low-latency, consistent private circuits that take longer to provision.
+:::
+
+Always verify **Cloud DNS** private zones are attached strictly to authorized VPC networks and confirm **health check** firewall rules permit Google Cloud probe ranges (`35.191.0.0/16` and `130.211.0.0/22`) so healthy backends are never marked `UNHEALTHY` unnecessarily.
+
+:::exam-lens What the exam tests
 - Select a load balancer from protocol, scope and client IP needs.
 - Describe the building blocks of an HTTP(S) load balancer and its health checks.
 - Choose public or private Cloud DNS zones.
 - Pick between HA VPN, Dedicated and Partner Interconnect.
 - Know that peering is not transitive and ranges cannot overlap.
-
-## Summary
-
-- Google load balancers are managed, global or regional, external or internal.
-- Health checks and their firewall ranges decide which backends receive traffic.
-- Cloud DNS offers public and private zones with forwarding options.
-- HA VPN is quick and encrypted; Interconnect is dedicated and faster.
-- Cloud Router with BGP keeps hybrid routes current.
-- Peering is private but not transitive.
+:::

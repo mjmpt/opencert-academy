@@ -1,16 +1,40 @@
 ---
 id: ace-l-2.2
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.2]
 lang: es
 title: "Buckets de Cloud Storage, clases y control de acceso"
 summary: "Cree buckets con la ubicación y la clase de almacenamiento adecuadas, y elija entre acceso uniforme a nivel de bucket, IAM y URL firmadas."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Storage classes (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["standard", "nearline", "coldline", "archive"]
+  - url: https://cloud.google.com/storage/docs/creating-buckets
+    title: "Create buckets (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud storage buckets create"]
+  - url: https://cloud.google.com/storage/docs/uniform-bucket-level-access
+    title: "Uniform bucket-level access (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["uniform bucket-level access"]
+  - url: https://cloud.google.com/storage/docs/discover-object-storage-gcloud
+    title: "Discover object storage with the gcloud CLI (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud storage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Una empresa de medios guarda fotos de productos que se leen todo el día, facturas mensuales que se leen poco y registros legales que deben conservarse durante años. Una agencia también necesita subir algunos archivos durante una semana sin tener una cuenta de Google. Usted elige las ubicaciones y las clases de almacenamiento, configura el acceso y da a la agencia una forma segura de subir los archivos.
+:::
 
-## Lo que necesita saber
+## Clases, ubicaciones y control de acceso
 ### Buckets y objetos
 
 **Cloud Storage** guarda **objetos** (archivos más metadatos) dentro de **buckets**. Los nombres de los buckets son únicos a nivel global y no se pueden cambiar. No hay carpetas reales: una ruta como `2026/11/invoice.pdf` es solo parte del nombre del objeto, aunque la consola y las herramientas la muestren como carpetas. Los objetos son inmutables. Para cambiar uno escribe un objeto nuevo, por eso el versionado (lección 3.2) es una red de seguridad útil.
@@ -50,7 +74,7 @@ Para acceso temporal sin cuenta de Google use una **URL firmada**, que concede a
 
 Los datos se cifran en reposo por defecto con claves gestionadas por Google. Puede usar **claves de cifrado gestionadas por el cliente (CMEK)** de Cloud KMS cuando la política exige controlar la clave.
 
-## Cómo funciona en la práctica
+## Crear y asegurar un bucket de Cloud Storage
 
 Cree tres buckets para los tres tipos de datos, con acceso uniforme y prevención de acceso público:
 
@@ -127,7 +151,7 @@ Considere la subida de la agencia. Una URL firmada para un solo objeto sirve par
 
 Aquí también cuenta el pensamiento sobre el coste. El almacenamiento se cobra por GB-mes, las operaciones como lecturas y escrituras cuestan por cada mil, y los datos que salen de Google Cloud hacia internet o hacia otro continente tienen un cargo de red. Un bucket en `EU` que sirve a una audiencia de Estados Unidos a través de una CDN costará más en salida de datos de lo que ahorra en almacenamiento, así que Cloud CDN o una ubicación más cercana pueden ser el mejor diseño. Leer datos desde cómputo en la misma región no tiene cargo de salida, otra razón más para mantener juntos los buckets y las cargas de trabajo.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Elegir la ubicación a ojo.** No se puede cambiar. Decida primero la residencia y la latencia.
 - **Poner datos que se leen con frecuencia en Archive.** Los cargos de recuperación y las duraciones mínimas lo hacen caro.
@@ -136,19 +160,10 @@ Aquí también cuenta el pensamiento sobre el coste. El almacenamiento se cobra 
 - **Tratar los prefijos como carpetas.** Renombrar una "carpeta" copia cada objeto que contiene.
 - **Olvidar que los nombres de los buckets son globales.** Un nombre puede estar ocupado, y un nombre borrado puede no volver a estar disponible para usted de inmediato.
 
-## Enfoque del examen
-
+:::exam-lens Qué evalúa el examen
 - Asocie un patrón de acceso a los datos con una clase de almacenamiento y un tipo de ubicación.
 - Reconoce que el acceso uniforme a nivel de bucket elimina las ACL y que entonces deciden los roles de IAM.
 - Concede acceso temporal con una URL firmada.
 - Use los comandos de `gcloud storage` para crear, copiar, listar y cambiar IAM.
 - Sabe que la ubicación y el nombre del bucket son inmutables.
-
-## Resumen
-
-- Los buckets tienen una ubicación y un nombre permanentes, y los objetos son inmutables.
-- Todas las clases se leen con la misma velocidad; el coste y la duración mínima difieren.
-- Autoclass y las reglas de ciclo de vida reducen la gestión manual de clases.
-- El acceso uniforme a nivel de bucket y la prevención de acceso público mantienen el control en IAM.
-- Las URL firmadas dan acceso de corta duración sin necesidad de cuenta.
-- Elija la herramienta de transferencia según el tamaño y el origen del conjunto de datos.
+:::

@@ -1,16 +1,32 @@
 ---
 id: ace-l-2.4b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.4]
 lang: ja
 title: "Terraform と Infrastructure Manager を使用した Infrastructure as Code"
 summary: "Terraform でインフラストラクチャを記述し、リモート state を用いて安全に plan と apply を実行し、Infrastructure Manager と Config Connector の位置づけを理解します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/docs/terraform/get-started-with-terraform
+    title: "Get started with Terraform on Google Cloud (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["terraform"]
+  - url: https://cloud.google.com/infrastructure-manager/docs/overview
+    title: "Infrastructure Manager overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["infrastructure manager"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 3 つの環境が手動で構築され、構成のズレが生じています。ステージング環境には本番環境にないファイアウォール ルールがあり、リリースまでバグが隠れていました。ネットワーク、VM、バケットをコードとして定義し、プル リクエストで変更をレビューし、サイズを変えつつ同じ定義を 3 つの環境すべてに適用するように求められます。
+:::
 
-## 押さえておくべきこと
+## Terraform ワークフローと Infrastructure Manager
 
 ### Infrastructure as Code を使用する理由
 
@@ -41,7 +57,7 @@ Terraform は ADC で認証します。パイプラインではキー ファイ�
 
 **Infrastructure Manager** は Cloud Storage バケットまたは Git リポジトリから Terraform 構成を取得し、指定したサービス アカウントで実行し、リビジョンと state を伴う **デプロイメント** として記録します。独自のランナーを運用することなく Google Cloud ネイティブに Terraform を適用でき、プレビュー機能も備えています。
 
-## 実際の仕組み
+## 宣言的に計画・適用・ドリフト確認する
 
 1 つの環境の小規模な構成:
 
@@ -154,7 +170,7 @@ CI で `terraform fmt` と `terraform validate` を実行し、すべてのプ�
 
 Google はプロジェクト、VPC、GKE など向けに **Cloud Foundation Toolkit** モジュールを公開しています。推奨設定が組み込まれており、すべてを一から書く手間を省けます。ただしデフォルト値が自社のポリシーと一致しない場合があるため、使用前に入力とデフォルト値を確認してください。必要なリソースが 1 つだけの場合は、モジュールより通常のリソース ブロックを直接記述する方が明確です。
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **ノート PC 上に state を保持すること。** アクセス制限されたロック対応のリモート バックエンドを使用してください。
 - **Terraform で作成した後にコンソールでリソースを編集すること。** これによりドリフトが発生します。
@@ -163,19 +179,24 @@ Google はプロジェクト、VPC、GKE など向けに **Cloud Foundation Tool
 - **プランを確認せずに apply を実行すること。** データベースやディスクの置換によってデータが失われる可能性があります。
 - **パイプラインに広範なオーナー資格情報を使用すること。** デプロイ担当アカウントには必要なロールのみを付与してください。
 
-## 試験のポイント
+:::warning Terraform stateをproduction credentialと同じように保護する
+Terraform state fileには機微なmetadata、resource ID、生成されたsecretが含まれる場合があります。stateはversioningと暗号化を有効にした**Cloud Storage remote bucket**に保管し、IAM accessを制限してstate lockingを有効にします。個人laptop内やpublic Git repositoryへ置かないでください。
+:::
 
+:::predict 2人のengineerがlocal state fileに対して同時に`terraform apply`を実行し、重複subnetを作ってstateがずれています。team workflowでこれを防ぐGoogle Cloudの機能は何ですか。
+lockingを有効にした**remote GCS backend**または**Infrastructure Manager**のmanaged executionを使います。これにより同時applyを順番に実行し、全員が1つの信頼できるstateを基準にplanできます。
+:::
+
+productionでapplyする前に、pull request check内で`terraform plan` (またはInfrastructure Manager preview)を実行します。stateful resource (Cloud SQL instance、VPC subnet、KMS key ring) が予期せずdestroy-and-recreateされるplanは、reviewを止めて確認します。
+
+Terraform configuration全体でmoduleのowner、backend bucket名、version pinningを明確にします。Google providerのupgradeをproduction障害ではなく、予測可能なpull requestで行えます。`terraform plan`をconsole stateと定期的に比べ、手作業によるout-of-band変更が修復困難なdriftになる前に見つけます。
+
+各root moduleでTerraform required_versionとprovider constraintをpinし、CI runnerとdeveloper workstationがreview時に同じresource schemaを評価するようにします。read-only plan artifactをpull request logへ保存し、承認者がmerge前に追加、更新、削除の内容を確認できるようにします。
+
+:::exam-lens 試験で問われるポイント
 - init、plan、apply のワークフローと state の役割を説明します。
 - 反復可能なプロビジョニングには、アドホック スクリプトではなく Terraform または Infrastructure Manager を選択します。
 - 置換やドリフトがないかプランを読み取ります。
 - state をリモートに保ち、認証情報をキーレスに保ちます。
 - Config Connector を Kubernetes スタイルの選択肢として認識します。
-
-## まとめ
-
-- IaC により、環境を再現可能、レビュー可能、監査可能にできます。
-- Terraform は記録された state との差分から変更を計画します。チーム運用にはロック付きのリモート state が必要です。
-- Infrastructure Manager は Google マネージド サービスとして Terraform を実行します。
-- 変数とモジュールを使うことで、単一の定義を環境間で再利用できます。
-- import により、既存のリソースを管理下に置けます。
-- ドリフトを防ぐため、プランをレビューして手動編集を避けます。
+:::

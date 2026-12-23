@@ -1,16 +1,36 @@
 ---
 id: ace-l-2.4
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.4]
 lang: ja
 title: "gcloud、Cloud Shell、API、自動化の操作"
 summary: "gcloud を効果的に使用します: 構成、出力形式、フィルター、スクリプト、自動化のための認証、Cloud Shell および Cloud Code ツール。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/sdk/docs/cheatsheet
+    title: "gcloud CLI cheat sheet (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud"]
+  - url: https://cloud.google.com/shell/docs
+    title: "Cloud Shell documentation (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["cloud shell"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/config/configurations/create
+    title: "gcloud config configurations create (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["configurations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 運用チームはコンソールをクリックしてラベルのない VM を見つけましたが、先週、ブラウザーの 2 つのタブが異なるプロジェクトを指していたため、誰かが間違った VM を停止しました。安全なデフォルトを使用して、リソースを検査および変更する反復可能でスクリプト可能な方法と、サインインせずにパイプラインからジョブを実行する方法をチームに提供することが求められます。
+:::
 
-## 押さえておくべきこと
+## gcloud 構成、Cloud Shell、自動化
 
 ### プログラムによるアクセスのためのツール
 
@@ -40,7 +60,7 @@ gcloud compute instances list --impersonate-service-account=ops-sa@ecom-web-prod
 
 gcloud には一貫した文法 `gcloud <service> <resource> <verb>` (例: `gcloud compute instances list`) があります。プロパティはアクティブな構成、または `--project` などのフラグから取得されます。出力形式は `--format` (table、json、yaml、value、csv) で制御し、取得後にクライアント側で実行される `--filter`、および `--limit` や `--sort-by` で絞り込みます。
 
-## 実際の仕組み
+## 複数プロジェクトのクエリをスクリプト化する
 
 対象プロジェクトを取り違えないようにします。環境ごとに構成を作成し、プロンプトに表示します。
 
@@ -106,7 +126,66 @@ API 呼び出しにもクォータとレート制限が適用されます。数�
 
 処理をどこに配置するかを早い段階で決めます。1 回限りの修正は、レビューして使い捨てるスクリプトに書きます。夜間の VM 停止のような定期タスクは、誰かのノート PC の crontab ではなく、上記のインスタンス スケジュール、Cloud Scheduler、または Cloud Run ジョブのようなマネージド スケジュールに配置します。長期間維持するインフラストラクチャへの変更は Terraform に記述し、次回の apply で上書きされないようにします。これらを混在させること (たとえば Terraform 管理下の VM をスクリプトで変更すること) がドリフトの原因になります。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "ace-l-2-4-gcloud-cli",
+  "type": "terminal",
+  "title": "gcloud の構成、フィルター、フォーマットを操作する",
+  "prompt": "gcloud 構成一覧を表示し、prod を有効化し、稼働中 VM を絞り込んで名前とゾーンだけを出力してください。",
+  "trademark": "Google Cloud ドキュメントに基づくシミュレーションです。Google Cloud、gcloud、Compute Engine、GKE、Cloud Storage、Cloud IAM は Google LLC の商標です。OpenCert Academy は Google と提携または推奨されていません。",
+  "promptText": "ops$",
+  "hostTitle": "gcloud CLI 自動化ラボ",
+  "envBadge": "gcloud CLI シミュレーション",
+  "welcome": "複数環境の gcloud 構成と --filter / --format を練習します。",
+  "helpText": "このコンソールで使えるコマンドは Hint を確認してください。",
+  "commands": {
+    "gcloud config configurations list": "NAME     IS_ACTIVE  ACCOUNT               PROJECT\ndefault  True       ops@retail.example    ecom-web-dev-4822\nprod     False      ops@retail.example    ecom-web-prod-4821",
+    "gcloud config configurations activate prod": "Activated [prod].",
+    "gcloud compute instances list --filter=\"status=RUNNING\"": "NAME       ZONE            MACHINE_TYPE   STATUS\nweb-eu-1   europe-west1-b  e2-medium      RUNNING\nweb-eu-2   europe-west1-c  e2-medium      RUNNING",
+    "gcloud compute instances list --format=\"value(name,zone)\"": "web-eu-1\teurope-west1-b\nweb-eu-2\teurope-west1-c"
+  },
+  "tasks": [
+    {
+      "id": "cfgs",
+      "prompt": "名前付き gcloud 構成を一覧表示します。",
+      "hint": "gcloud config configurations list",
+      "accept": [
+        "^gcloud config configurations list$"
+      ],
+      "success": "default (dev) と prod の構成が表示されました。"
+    },
+    {
+      "id": "activate",
+      "prompt": "prod 構成を有効化します。",
+      "hint": "gcloud config configurations activate prod",
+      "accept": [
+        "^gcloud config configurations activate prod$"
+      ],
+      "success": "prod (ecom-web-prod-4821) へ切り替えました。"
+    },
+    {
+      "id": "filter",
+      "prompt": "RUNNING 状態の Compute Engine VM を一覧表示します。",
+      "hint": "gcloud compute instances list --filter=\"status=RUNNING\"",
+      "accept": [
+        "^gcloud compute instances list --filter=\"status=RUNNING\"$"
+      ],
+      "success": "EU の稼働中 VM が 2 台返りました。"
+    },
+    {
+      "id": "fmt",
+      "prompt": "--format=\"value(name,zone)\" で名前とゾーンのみ出力します。",
+      "hint": "gcloud compute instances list --format=\"value(name,zone)\"",
+      "accept": [
+        "^gcloud compute instances list --format=\"value\\(name,zone\\)\"$"
+      ],
+      "success": "スクリプト連携に適した出力を得ました。"
+    }
+  ]
+}
+```
+
+## 運用上の注意点
 
 - **たまたまアクティブになっている構成でスクリプトを実行すること。** スクリプト内では明示的に `--project` を指定するか、名前付き構成を使用してください。
 - **`--filter` でサーバー側のフィルタリングを期待すること。** データ取得後にクライアント側で実行されるため、非常に大きな一覧は依然として時間がかかります。
@@ -115,19 +194,24 @@ API 呼び出しにもクォータとレート制限が適用されます。数�
 - **Cloud Shell をサーバーのように扱うこと。** ユーザー単位の一時的な環境であり、永続性には制限があります。
 - **フラグを確認せずにコマンドを貼り付けること。** `--zone` が抜けていると入力を求められたり、意図しないデフォルトが使われたりします。
 
-## 試験のポイント
+:::warning resourceを変更する前にactive gcloud configurationを必ず確認する
+忘れたままのproduction configurationで`gcloud compute instances delete`を実行すると、すぐ障害につながることがあります。project名を付けたconfiguration (`gcloud config configurations activate <name>`) を使い、共有scriptとrunbookでは`--project`を明示します。
+:::
 
+:::predict activeなローカル`gcloud` configurationを変えずに、自動shell scriptから30 projectへ簡単な`gcloud`確認を実行します。各commandを分離して実行するflagは何ですか。
+loop内で何度も`gcloud config set project`を呼ぶ代わりに、各`gcloud` commandへ`--project=PROJECT_ID`を直接渡します。解析しやすい出力には`--format="value(name)"`も指定します。
+:::
+
+新しいlaptopで作業するときは**Cloud Shell**を使えます。`gcloud`、`kubectl`、`terraform`が認証済みで、5 GBの永続home directoryを利用できます。ただし、一定時間操作しないとCloud ShellのVM自体はresetされます。
+
+共有`gcloud` helper scriptにはREADME形式の使い方も添えて管理し、新しいengineerが誤ったprojectやdefault zoneへ向けずにread-only診断できるようにします。
+
+resource IDをstate-changing `delete`や`update`へ渡す前に、すべてのautomation flagを`--dry-run`またはread-only `list` filterで試します。
+
+:::exam-lens 試験で問われるポイント
 - 対話的操作、スクリプト処理、アプリケーション処理のそれぞれに適したツールを選択します。
 - 各環境に適した認証方式 (ユーザー、アタッチされたサービス アカウント、フェデレーション、権限借用) を選択します。
 - gcloud 構成を安全に作成して切り替えます。
 - 運用上の質問に答えるために `--format` と `--filter` を使用します。
 - Cloud Shell と Cloud Code が提供する機能を把握します。
-
-## まとめ
-
-- スクリプト作業には gcloud、`gcloud storage`、`bq`、`kubectl` を、探索にはコンソールを使用します。
-- Google Cloud 内ではアタッチされたサービス アカウントで、外部ではフェデレーションで認証します。
-- 構成によってアカウント、プロジェクト、リージョンをまとめて管理し、プロジェクト取り違えを防ぎます。
-- `--format`、`--filter`、`--log-http` により、gcloud をスクリプト化しやすく透明性の高いツールとして活用できます。
-- Cloud Shell と Cloud Code により、ブラウザや IDE からこれらのツールを利用できます。
-- キー ファイルの使用は避け、権限借用またはフェデレーションを使用します。
+:::

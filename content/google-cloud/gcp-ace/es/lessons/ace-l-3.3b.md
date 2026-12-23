@@ -1,16 +1,36 @@
 ---
 id: ace-l-3.3b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.3]
 lang: es
 title: "Operaciones de DNS y balanceadores de carga"
 summary: "Opere balanceadores de carga y DNS: cambios de backends, ajuste de comprobaciones de estado, certificados, Cloud CDN, registro y fallos habituales."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/load-balancing/docs/health-checks
+    title: "Health checks overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["health check"]
+  - url: https://cloud.google.com/dns/docs/overview
+    title: "Cloud DNS overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["cloud dns"]
+  - url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+    title: "Cloud Load Balancing overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["load balancer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Tras la publicación del viernes, los clientes ven errores 502 intermitentes en la tienda. El balanceador de carga muestra un grupo de backends como no saludable, un certificado está a punto de caducar, y el equipo de marketing trasladó el sitio a una IP nueva, pero algunos usuarios siguen llegando a la antigua. Tiene que leer el estado del balanceador, corregir la causa y gestionar los cambios de DNS sin tiempo de inactividad.
+:::
 
-## Lo que necesita saber
+## Operación de Cloud DNS y balanceadores
 ### Leer el estado de salud del balanceador
 
 Cada servicio de backend muestra cuántos backends están sanos. Un backend se marca como **no saludable** cuando las sondas fallan más veces que el **umbral de no saludable**, y vuelve a estar sano tras suficientes respuestas correctas. Ajustes que puede afinar en una comprobación de estado:
@@ -43,7 +63,7 @@ Un **certificado gestionado por Google** se emite y se renueva automáticamente 
 
 En Cloud DNS edite los **conjuntos de registros** dentro de una **zona gestionada**. El **TTL** (tiempo de vida) controla cuánto tiempo guardan los resolutores una respuesta en caché. Planifique los cambios: baje el TTL a 60 segundos un día antes del cambio, cambie el registro y suba el TTL después. Las **políticas de enrutamiento** permiten ponderar o geolocalizar las respuestas, y las **políticas de conmutación por error** apuntan a un respaldo cuando falla una comprobación de estado. Los cambios se aplican en **transacciones**, para que varios registros cambien juntos.
 
-## Cómo funciona en la práctica
+## Verificar sondeos, certificados y enrutamiento
 
 Encuentre qué backends no están sanos, y por qué:
 
@@ -106,7 +126,7 @@ Un Application Load Balancer externo global envía cada petición al backend má
 
 En los Application Load Balancer internos, recuerda la subred solo-proxy y el ámbito regional. En los Network Load Balancer de paso directo, la IP del cliente se conserva y la respuesta sale directamente del backend, así que el backend debe aceptar el tráfico dirigido a la IP del balanceador, y las reglas de cortafuegos deben apuntar a los rangos reales de los clientes. Un ejercicio habitual de examen contrasta el caso del proxy, donde el backend ve la dirección del proxy y la IP real del cliente llega en la cabecera `X-Forwarded-For`, con el caso del paso directo.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Comprobación de estado en la página raíz que necesita una base de datos.** Un solo fallo de la base de datos retira todos los backends. Use una comprobación ligera.
 - **Cambiar el DNS con un TTL largo.** Revertir el cambio tarda horas.
@@ -115,19 +135,14 @@ En los Application Load Balancer internos, recuerda la subred solo-proxy y el á
 - **Afinidad de sesión en todas partes.** Desequilibra la carga y oculta problemas de diseño con estado.
 - **Quitar un backend de golpe.** Sin drenaje de conexiones, las peticiones en curso fallan.
 
-## Enfoque del examen
+:::warning Los errores 502 del balanceador suelen apuntar a backends o comprobaciones de estado
+Si un Application Load Balancer devuelve HTTP `502` o marca como `UNHEALTHY` todo un grupo de backends, compruebe que las reglas de firewall permiten las sondas de estado de Google Cloud (`35.191.0.0/16` y `130.211.0.0/22`), que el backend escucha en el **puerto con nombre** configurado y que la ruta de solicitud de la comprobación devuelve HTTP `200`.
+:::
 
+:::exam-lens Qué evalúa el examen
 - Diagnostique backends no sanos a partir de las comprobaciones de estado y las reglas de cortafuegos.
 - Ajuste comprobaciones de estado, tiempos de espera y drenaje de conexiones.
 - Entienda el aprovisionamiento de certificados gestionados y su dependencia del DNS.
 - Planifique los cambios de DNS usando TTL.
 - Lea los registros del balanceador para encontrar las causas de los 5xx.
-
-## Resumen
-
-- La salud de los backends sigue los resultados de las sondas; los rangos del cortafuegos deben permitir las sondas.
-- El drenaje de conexiones y los umbrales razonables evitan errores durante los cambios.
-- Los certificados gestionados dependen de un DNS correcto y se renuevan automáticamente.
-- Baje los TTL antes de un traslado de DNS y mantenga vivo el destino antiguo hasta que caduquen las cachés.
-- Active el registro en los servicios de backend para encontrar los motivos de error.
-- Cloud CDN y Cloud Armor se asocian a los servicios de backend para caché y protección.
+:::

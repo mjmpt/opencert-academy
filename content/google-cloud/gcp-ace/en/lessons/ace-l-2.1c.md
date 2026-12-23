@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A marketing team needs a small API that receives form submissions, stores them and sends a confirmation email. Traffic is near zero overnight and spikes after campaigns. They have no appetite for patching servers. A separate requirement: when a file lands in a bucket, a short piece of code must resize it. You decide how to host each piece and deploy them.
+:::
 
-## What you need to know
+## Cloud Run services and functions architecture
 
 ### Cloud Run
 
@@ -60,7 +60,7 @@ Important properties:
 
 Serverless platforms have limits: request timeouts, no persistent local disk, and a container that must listen on the port in `PORT`. Anything that violates these needs a VM or GKE.
 
-## How it works in practice
+## Deploy serverless containers and triggers
 
 Deploy the form API from source. Cloud Run builds the container for you:
 
@@ -137,7 +137,7 @@ For event-driven designs there are three common triggers. **Eventarc** routes ev
 
 Finally, remember that serverless does not remove the need to design for failure. Events can be delivered more than once, so handlers should be **idempotent**: processing the same file twice should give the same result, not two charges or two emails. Return a non-success status for failures you want retried, and a success status for messages you want to drop.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Allowing unauthenticated access by default.** Start private and add `allUsers` only for intentionally public services.
 - **Writing to local disk and expecting it to persist.** Instances are ephemeral. Store data in Cloud Storage or a database.
@@ -146,19 +146,20 @@ Finally, remember that serverless does not remove the need to design for failure
 - **Using the default service account.** Give each service its own account with narrow roles.
 - **Forgetting that a container must listen on `PORT`.** Cloud Run injects the port number, usually 8080.
 
-## Exam focus
+:::warning Cloud Run instances are stateless and ephemeral
+Any file written to a Cloud Run container's local filesystem vanishes when the instance scales to zero or restarts. Persist uploaded files in **Cloud Storage**, structured state in **Cloud SQL** or **Firestore**, and session tokens in managed cache services.
+:::
 
+:::predict An internal webhook receiver spikes from zero requests at night to 400 concurrent requests during business hours. How can you cut cold-start latency on Cloud Run without running idle VMs 24 hours a day?
+Set `min-instances` to `1` during peak paths (or keep `0` for non-urgent async handlers) and configure **concurrency** so a single warm container handles multiple simultaneous HTTP requests efficiently.
+:::
+
+Remember the modern naming captured in the exam guide: event-driven serverless functions are branded **Cloud Run functions** (formerly Cloud Functions). Both Cloud Run services and Cloud Run functions scale automatically, integrate natively with Eventarc and Pub/Sub, and accept IAM invoker bindings to protect private endpoints.
+
+:::exam-lens What the exam tests
 - Choose between Cloud Run, Cloud Run functions, GKE and Compute Engine from workload traits.
 - Deploy a service from an image or source, set scaling and make it public or private.
 - Roll out and roll back with revisions and traffic splitting.
 - Pick Cloud Run jobs for work that ends, and Scheduler or Eventarc triggers for starts.
 - Grant `roles/run.invoker` to the correct caller.
-
-## Summary
-
-- Cloud Run runs stateless containers and scales to zero; functions run event-driven code on the same base.
-- Revisions are immutable, allowing canaries and fast rollback.
-- Authentication is on by default, and `roles/run.invoker` controls callers.
-- Min and max instances trade latency against cost and downstream safety.
-- Jobs and Scheduler handle batch work; Eventarc triggers handle events.
-- Pick serverless first for stateless work, and VMs or GKE when you need control.
+:::

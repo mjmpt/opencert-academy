@@ -1,16 +1,40 @@
 ---
 id: ace-l-2.1
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.1]
 lang: pt-br
 title: "Compute Engine: tipos de máquina, discos, imagens e VMs spot"
 summary: "Planeje e crie VMs do Compute Engine: escolha uma família de máquinas, o disco de inicialização, as configurações de rede, a conta de serviço e o modelo de provisionamento."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/compute/docs/instances/create-start-instance
+    title: "Create and start a Compute Engine instance (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud compute instances create"]
+  - url: https://cloud.google.com/compute/docs/machine-resource
+    title: "Compute Engine machine families and types (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["machine"]
+  - url: https://cloud.google.com/compute/docs/instances/spot
+    title: "Spot VMs (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["spot"]
+  - url: https://cloud.google.com/compute/docs/disks
+    title: "Compute Engine disks (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["persistent disk", "hyperdisk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Uma equipe de finanças precisa de uma VM Linux para um lote noturno de conciliação que leva cerca de três horas, pode ser reiniciado se for interrompido e lê um conjunto de dados de 300 GB. Uma segunda equipe precisa de uma VM pequena e sempre ligada para uma ferramenta web interna, que deve manter o seu IP privado. Você deve escolher os tipos de máquina, os discos e as opções de provisionamento para cada uma e criá-las pela linha de comando.
+:::
 
-## O que você precisa saber
+## Fundamentos do Compute Engine e opções de VM
 
 ### O Compute Engine em um parágrafo
 
@@ -46,7 +70,7 @@ Você também pode escolher uma **ação de término** para VMs Spot (parar ou e
 
 Na criação, você escolhe a rede e a sub-rede, se a VM recebe um **IP externo** e a **conta de serviço** que ela usa para chamar as APIs do Google. Prefira uma conta de serviço gerenciada pelo usuário, com apenas os papéis que a carga de trabalho precisa, em vez da conta de serviço padrão do Compute Engine, que historicamente tem um papel de Editor amplo. Para VMs sem IP externo, o acesso de saída passa pelo Cloud NAT (lição 2.3b) e o acesso administrativo pelo encaminhamento TCP do IAP.
 
-## Como funciona na prática
+## Provisionar uma VM ajustada
 
 Crie a VM sempre ligada da ferramenta web com um IP interno reservado e sem endereço externo:
 
@@ -113,7 +137,7 @@ resource "google_compute_instance" "recon" {
 | Precisa sobreviver à perda de uma zona | Disco persistente regional ou um grupo de instâncias gerenciado entre zonas |
 | Precisa de armazenamento temporário muito rápido | Local SSD, com uma cópia em outro lugar |
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Colocar um serviço crítico único em uma VM Spot.** Ela pode ser interrompida e não há tempo máximo de execução. Use VMs padrão, ou um grupo, para serviços.
 - **Deixar a conta de serviço padrão com escopos amplos.** Crie uma conta dedicada e use o escopo `cloud-platform`, deixando os papéis do IAM fazerem a limitação real.
@@ -122,19 +146,18 @@ resource "google_compute_instance" "recon" {
 - **Esquecer que VMs paradas continuam gerando custo com discos e endereços estáticos.** Exclua o que não precisa.
 - **Achar que as imagens avançam sozinhas.** Uma família de imagens avança para a versão mais nova. Fixe um nome de imagem específico quando precisar de builds repetíveis.
 
-## Foco do exame
+:::warning VMs Spot podem ser preemptadas com pouco aviso
+As VMs Spot têm descontos expressivos em relação às VMs on-demand padrão e são adequadas para jobs em lote sem estado, executores de CI e pools de workers tolerantes a falhas. Não execute um banco de dados de nó único nem um serviço singleton com estado em uma VM Spot, pois o Google Cloud pode encerrá-la quando precisar da capacidade em outro lugar.
+:::
 
+:::predict Uma equipe precisa de 8 vCPUs e 64 GB de RAM em uma única VM do Compute Engine para um cache de análise em memória, mas nenhum tamanho padrão `e2-standard` corresponde exatamente a essa proporção. Qual opção evita pagar por núcleos não utilizados?
+Use um **tipo de máquina personalizado** (por exemplo, E2 ou N2 custom) para definir proporções exatas de vCPU e memória de acordo com a carga, reduzindo desperdício sem exigir mudanças na aplicação.
+:::
+
+:::exam-lens O que o exame testa
 - Associe uma carga de trabalho a uma família de máquinas e decida entre tipos predefinidos e personalizados.
 - Escolha entre provisionamento padrão e Spot conforme a tolerância da carga de trabalho a interrupções.
 - Escolha os tipos de disco por necessidade de desempenho e durabilidade, e reconheça que o Local SSD é efêmero.
 - Crie uma VM com a rede certa, os rótulos e uma conta de serviço dedicada pela CLI.
 - Saiba que uma VM não precisa de IP externo quando usa acesso privado e Cloud NAT.
-
-## Resumo
-
-- As VMs ficam em uma zona, têm um tipo de máquina, um disco de inicialização e uma interface de rede, e rodam como uma conta de serviço.
-- Os tipos predefinidos servem para a maioria dos casos; os tipos personalizados tratam proporções incomuns.
-- As VMs Spot são baratas e podem ser interrompidas, então servem apenas para trabalhos em lote tolerantes a falhas.
-- O Persistent Disk e o Hyperdisk são duráveis; o Local SSD não é.
-- Use famílias de imagens para builds novos e imagens personalizadas para builds repetíveis.
-- Mantenha as VMs privadas, com rótulos e ligadas a contas de serviço com o menor privilégio possível.
+:::

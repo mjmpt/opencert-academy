@@ -1,16 +1,36 @@
 ---
 id: ace-l-1.1
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.1]
 lang: es
 title: "Jerarquía de recursos, proyectos y políticas de organización"
 summary: "Diseñe la estructura de organización, carpetas y proyectos, aplique barreras con la política de organización y entienda qué significa la herencia para el acceso."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+    title: "Resource hierarchy (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["resource hierarchy", "folders", "inherit"]
+  - url: https://cloud.google.com/resource-manager/docs/organization-policy/overview
+    title: "Introduction to the Organization Policy Service (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["constraints", "organization policy"]
+  - url: https://cloud.google.com/resource-manager/docs/creating-managing-projects
+    title: "Creating and managing projects (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["project id", "project number"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 Un minorista se está mudando a Google Cloud. Tiene tres departamentos (comercio electrónico, finanzas y datos), y cada uno necesita un entorno de desarrollo y uno de producción. Seguridad fija tres reglas: ninguna VM de producción puede tener una IP externa, los recursos solo se pueden crear en regiones de la UE, y cada ingeniero inicia sesión con una identidad corporativa. Usted es el primer ingeniero de nube del proyecto y tiene que convertir esas reglas en una estructura y un conjunto de barreras antes de que alguien cree una VM.
+:::
 
-## Lo que necesita saber
+## Árbol de recursos y política de organización
 ### La jerarquía de recursos
 
 Cada recurso de Google Cloud vive en un árbol. En la parte superior está el nodo **organización**, que está vinculado a un dominio de Cloud Identity o de Google Workspace. Debajo hay **carpetas** opcionales, que pueden anidarse. Debajo de ellas están los **proyectos**, y dentro de los proyectos están los propios recursos: VM, buckets, conjuntos de datos, temas y demás.
@@ -70,7 +90,7 @@ Restricciones que debe reconocer por su finalidad y su nombre:
 
 Las restricciones son **booleanas** (activadas o desactivadas) o de **lista** (valores permitidos o denegados). También existen restricciones gestionadas y restricciones personalizadas, pero a nivel de asociado necesita conocer la idea y los nombres habituales.
 
-## Cómo funciona en la práctica
+## Aplicar controles paso a paso
 
 Este es el conjunto de reglas del minorista, aplicado paso a paso.
 
@@ -130,7 +150,70 @@ Después de estos pasos, un desarrollador en un proyecto de producción que ejec
 
 La herencia funciona hacia abajo y se acumula. Si una carpeta concede `roles/viewer` a un grupo y el proyecto concede `roles/editor` al mismo grupo, el grupo tiene ambos roles en ese proyecto. No puede quitar un permiso heredado en un nivel inferior simplemente omitiéndolo. Lo restringe con una **política de denegación** (lección 4.1b) o, en el caso de reglas de configuración, con una política de organización. En la política de organización, un hijo puede heredar la política del padre, combinarse con ella o reemplazarla, según cómo esté escrita la política.
 
-## Errores comunes
+```oca-walkthrough
+{
+  "id": "ace-l-1-1-resource-hierarchy",
+  "mode": "flow",
+  "platform": "Google Cloud Resource Manager",
+  "title": "Herencia en nodos de organización, carpeta y proyecto",
+  "caption": "Cómo fluyen hacia abajo las políticas IAM allow y las restricciones de política de organización.",
+  "trademark": "Simulación ilustrativa basada en documentación de Google Cloud. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage y Cloud IAM son marcas comerciales de Google LLC. OpenCert Academy no está afiliada ni respaldada por Google.",
+  "nodes": [
+    {
+      "id": "org",
+      "label": "Organización",
+      "sub": "retail.example"
+    },
+    {
+      "id": "folder",
+      "label": "Carpeta",
+      "sub": "ecommerce / prod"
+    },
+    {
+      "id": "proj",
+      "label": "Proyecto",
+      "sub": "ecom-web-prod-4821"
+    },
+    {
+      "id": "res",
+      "label": "Recursos",
+      "sub": "VMs, Buckets, Datasets"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Control en Organización",
+      "note": "Restricciones como gcp.resourceLocations=in:eu-locations en la Organización aplican a todas las carpetas y proyectos inferiores.",
+      "activeNodes": [
+        "org"
+      ]
+    },
+    {
+      "label": "2. Agrupación en Carpetas",
+      "note": "Las carpetas prod aplican compute.vmExternalIpAccess=DENY y agrupan roles IAM por departamento.",
+      "activeNodes": [
+        "folder"
+      ]
+    },
+    {
+      "label": "3. Límite de Proyecto",
+      "note": "Los proyectos alojan APIs habilitadas, cuotas y vínculos de facturación. El Project ID es único y permanente.",
+      "activeNodes": [
+        "proj"
+      ]
+    },
+    {
+      "label": "4. Política efectiva",
+      "note": "Cada VM o bucket hereda los roles allow y políticas de organización superiores; verifique con --effective.",
+      "activeNodes": [
+        "res"
+      ]
+    }
+  ]
+}
+```
+
+## Puntos críticos operativos
 
 - **Intentar renombrar el ID del proyecto.** El ID es permanente. Si eligió uno malo, cree un proyecto nuevo y migre. El nombre del proyecto se puede editar en cualquier momento.
 - **Resolver un problema de política con IAM.** Si la creación de una VM falla por una violación de restricción, añadir roles no ayuda. Necesita un administrador de políticas de organización para cambiar la política o una excepción basada en etiquetas.
@@ -139,19 +222,10 @@ La herencia funciona hacia abajo y se acumula. Si una carpeta concede `roles/vie
 - **Conceder roles a personas concretas.** Use grupos, para que la gente entre y salga sin editar políticas. Las políticas tienen un límite de tamaño y una lista larga de usuarios es difícil de auditar.
 - **Olvidar el periodo de cierre.** Un proyecto eliminado no desaparece de inmediato. Se puede restaurar durante la ventana de recuperación, lo que es a la vez una red de seguridad y una cuestión de cumplimiento normativo.
 
-## Enfoque del examen
-
+:::exam-lens Qué evalúa el examen
 - Dado un requisito, decide si lo resuelve IAM (quién puede actuar) o la política de organización (qué puede existir).
 - Coloque una barrera o un rol en el nivel adecuado: organización para reglas de toda la empresa, carpeta para departamento o entorno, proyecto para una sola carga de trabajo.
 - Conoce qué identificadores de proyecto son permanentes y cuáles pueden cambiar.
 - Reconoce las restricciones habituales por su finalidad: IP externas, ubicaciones de recursos, claves de cuenta de servicio, OS Login.
 - Explique cómo la herencia afecta a la política efectiva de un proyecto.
-
-## Resumen
-
-- La jerarquía es organización, carpetas, proyectos y recursos, y las políticas fluyen hacia abajo.
-- Un proyecto es el contenedor de recursos, API, cuotas y el vínculo de facturación, y su ID es permanente.
-- La política de organización restringe la configuración sin importar los roles de IAM.
-- Defina las barreras en lo alto del árbol para que cada proyecto nuevo las herede.
-- Use grupos para los accesos y mantenga los servicios compartidos en sus propios proyectos.
-- Verifique la política efectiva con `--effective` antes de explicar a un equipo por qué falló una solicitud.
+:::

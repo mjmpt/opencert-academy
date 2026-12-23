@@ -1,16 +1,36 @@
 ---
 id: ace-l-2.2c
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.2]
 lang: es
 title: "Pub/Sub y Dataflow: mover y procesar datos"
 summary: "Planifique la mensajería con temas y suscripciones de Pub/Sub, y el procesamiento por lotes o en streaming con Dataflow y BigQuery."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "Pub/Sub overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["pub/sub", "subscription"]
+  - url: https://cloud.google.com/dataflow/docs/overview
+    title: "Dataflow overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["dataflow", "apache beam"]
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["bigquery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 El minorista quiere que los eventos de pedidos lleguen a tres consumidores a la vez: el sistema del almacén, un servicio de correo y una canalización de análisis. Los picos de pedidos durante las rebajas no deben perder eventos, y el equipo de análisis quiere los eventos en BigQuery en menos de un minuto. Un trabajo nocturno aparte debe limpiar un archivo grande de Cloud Storage y cargarlo en BigQuery. Tiene que diseñar el flujo con servicios gestionados.
+:::
 
-## Lo que necesita saber
+## Mensajería Pub/Sub y canalizaciones Dataflow
 ### Pub/Sub
 
 **Pub/Sub** es un servicio de mensajería global y gestionado. Los publicadores envían **mensajes** a un **tema**. Cada **suscripción** conectada al tema recibe su propia copia de cada mensaje, así que añadir un consumidor no afecta a los demás. Pub/Sub desacopla a los emisores de los receptores y absorbe las ráfagas.
@@ -46,7 +66,7 @@ Comportamientos clave:
 | Cloud Composer | Orquestar muchas tareas con Apache Airflow |
 | Funciones de Cloud Run | Procesamiento ligero por mensaje |
 
-## Cómo funciona en la práctica
+## Conectar una ingestión basada en eventos
 
 Cree el tema y tres suscripciones, una por consumidor. La suscripción de análisis escribe directamente en BigQuery:
 
@@ -94,10 +114,10 @@ Para comprobar el estado del streaming, vigile la métrica **antigüedad del men
 ### Juntando todo
 
 ```
-Servicio de pedidos --publicar--> Tema de Pub/Sub "orders"
-                               |-- suscripción pull --> workers del almacén
-                               |-- suscripción push --> servicio de correo en Cloud Run
-                               |-- suscripción BigQuery --> clickstream.orders
+Order service --publish--> Pub/Sub topic "orders"
+                               |-- pull sub --> warehouse workers
+                               |-- push sub --> email Cloud Run service
+                               |-- BigQuery sub --> clickstream.orders
 ```
 
 Los temas de mensajes fallidos y la monitorización completan el diseño. Este patrón es una integración basada en eventos, que escala sin cambiar el servicio de pedidos cuando se añade un cuarto consumidor.
@@ -112,7 +132,7 @@ Compárelo con las alternativas. Una llamada directa del servicio de pedidos a c
 
 El coste y la ubicación también importan. Pub/Sub se factura por el volumen de datos publicados y entregados, y los mensajes permanecen en la red de Google, lo que lo hace consciente de la región por defecto mediante las políticas de almacenamiento de mensajes. Puede restringir dónde se guardan los mensajes para cumplir las reglas de residencia. Dataflow factura los recursos de worker usados por segundo, así que las tareas de streaming que funcionan todo el día necesitan workers bien dimensionados y límites de autoescalado.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Suponer exactamente una vez por defecto.** Prevé los duplicados con manejadores idempotentes o identificadores de mensaje.
 - **No definir un tema de mensajes fallidos.** Un solo mensaje malformado puede reintentarse para siempre.
@@ -121,19 +141,18 @@ El coste y la ubicación también importan. Pub/Sub se factura por el volumen de
 - **Escribir una canalización personalizada cuando existe una plantilla.** Use primero las plantillas.
 - **Ignorar el acumulado de la suscripción.** Configure una alerta sobre la antigüedad del mensaje más antiguo sin confirmar.
 
-## Enfoque del examen
+:::warning Pub/Sub garantiza una entrega al menos una vez
+Durante los reintentos o el reinicio de un trabajador, los suscriptores posteriores pueden recibir el mismo mensaje de Pub/Sub más de una vez. Diseñe los manejadores de Cloud Run y los pipelines de **Dataflow** para que sean **idempotentes**. Por ejemplo, use un ID de evento único o una clave de actualización para que una entrega duplicada nunca cobre dos veces ni inserte filas repetidas.
+:::
 
+:::predict Un servicio de informes espera que cada evento publicado active, de forma independiente, tanto un pipeline de archivo en BigQuery como un servicio de alertas de Slack en tiempo real. ¿Cómo debe estructurar Pub/Sub?
+Asocie **dos suscripciones independientes** al mismo **tema de Pub/Sub**: una para el pipeline de archivo y otra para el manejador de alertas. Cada suscripción recibe su propia copia independiente de todos los mensajes publicados en ese tema.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Elija Pub/Sub para mensajería desacoplada, asíncrona y de difusión a varios destinos.
 - Elija pull o push según quién controla el ritmo.
 - Reconoce Dataflow como el servicio gestionado de Beam para lotes y streaming.
 - Elija una suscripción de BigQuery o una plantilla de Dataflow para llevar streams a BigQuery.
 - Lea las métricas de acumulado y de antigüedad para diagnosticar consumidores lentos.
-
-## Resumen
-
-- Los temas se reparten entre suscripciones independientes, cada una con su propia copia de los mensajes.
-- La entrega es al menos una vez, así que diseña consumidores idempotentes y usa temas de mensajes fallidos.
-- Push encaja con endpoints HTTP; pull encaja con workers; las suscripciones de BigQuery no necesitan código.
-- Dataflow ejecuta canalizaciones de Beam sin servidores, con plantillas listas para usar.
-- Dataproc es para trabajos existentes de Spark y Hadoop, y Composer es para la orquestación.
-- Monitorice el acumulado de la suscripción para ver los problemas pronto.
+:::

@@ -1,16 +1,44 @@
 ---
 id: ace-l-2.2b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.2]
 lang: pt-br
 title: "Escolhendo um banco de dados: Cloud SQL, Spanner, Firestore, Bigtable e BigQuery"
 summary: "Associe um requisito de dados ao banco de dados gerenciado ou ao serviço de análise corretos e crie a primeira instância."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/sql/docs/mysql/high-availability
+    title: "Cloud SQL high availability (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["high availability"]
+  - url: https://cloud.google.com/spanner/docs/overview
+    title: "Spanner overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["spanner"]
+  - url: https://cloud.google.com/firestore/docs/overview
+    title: "Firestore overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["firestore"]
+  - url: https://cloud.google.com/bigtable/docs/overview
+    title: "Bigtable overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["bigtable"]
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["bigquery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Quatro equipes pedem um banco de dados na mesma semana. Pedidos precisa de um banco relacional com transações para uma loja online que roda em uma única região. Um livro-razão global precisa de consistência forte entre continentes. Um aplicativo móvel precisa de documentos flexíveis com sincronização offline. Um grupo de análise quer consultar 20 TB de logs de cliques com SQL, e a equipe de IoT precisa ingerir milhões de gravações de sensores por segundo e lê-las por chave. Você precisa escolher um serviço para cada uma.
+:::
 
-## O que você precisa saber
+## Comparando serviços de banco de dados
 
 ### A decisão em uma tabela
 
@@ -45,7 +73,7 @@ O **Bigtable** é um armazenamento NoSQL esparso de colunas largas, com latênci
 
 O **BigQuery** separa o armazenamento da computação, cobra pelos dados armazenados e pelo processamento das consultas (sob demanda, por bytes processados, ou por capacidade reservada), e executa SQL padrão. Você carrega os dados em lotes, transmite-os por streaming ou consulta-os no lugar, a partir do Cloud Storage, com tabelas externas. O **particionamento** (normalmente por data) e o **agrupamento (clustering)** reduzem os dados que uma consulta varre, que é o principal controle de custo.
 
-## Como funciona na prática
+## Combinar cada carga ao banco adequado
 
 Crie o banco de dados de pedidos como uma instância do Cloud SQL para PostgreSQL com alta disponibilidade e IP privado:
 
@@ -106,7 +134,73 @@ Quando as equipes perguntam sobre mover um banco existente, trate isso como uma 
 
 Por fim, lembre-se do licenciamento e da conformidade. O SQL Server no Cloud SQL inclui a licença no preço, enquanto trazer a sua própria licença para o Compute Engine usa nós sole-tenant em algumas regras. As chaves gerenciadas pelo cliente protegem os dados em repouso no Cloud SQL, no Spanner, no Bigtable, no Firestore e no BigQuery, se a política exigir controle seu sobre a chave.
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "ace-l-2-2b-db-choice",
+  "type": "branch",
+  "title": "Escolher o serviço de banco de dados ou analytics correto",
+  "prompt": "Associe cada requisito de carga de trabalho ao serviço gerenciado recomendado no Google Cloud.",
+  "trademark": "Simulação ilustrativa baseada na documentação do Google Cloud. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage e Cloud IAM são marcas comerciais da Google LLC. A OpenCert Academy não é afiliada nem endossada pelo Google.",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "prompt": "Um livro-razão global de pagamentos exige SQL relacional, consistência ACID forte entre continentes e escrita horizontal. Qual serviço atende?",
+      "choices": [
+        {
+          "label": "Cloud Spanner",
+          "next": "q2",
+          "verdict": "best",
+          "outcome": "Consistência global forte",
+          "explain": "O Spanner combina SQL relacional com consistência externa e escala horizontal multirregião."
+        },
+        {
+          "label": "Cloud SQL",
+          "verdict": "avoid",
+          "outcome": "Limite regional de escrita",
+          "explain": "O Cloud SQL é relacional regional sem particionamento horizontal global de escrita."
+        }
+      ]
+    },
+    "q2": {
+      "prompt": "Uma equipe de analytics quer rodar SQL em petabytes de arquivos Parquet com cobrança serverless por consulta. Qual serviço atende?",
+      "choices": [
+        {
+          "label": "BigQuery",
+          "next": "q3",
+          "verdict": "best",
+          "outcome": "Data warehouse serverless",
+          "explain": "O BigQuery foi criado para OLAP SQL em larga escala separando armazenamento e computação."
+        },
+        {
+          "label": "Cloud Bigtable",
+          "verdict": "avoid",
+          "outcome": "Focado em NoSQL de baixa latência",
+          "explain": "O Bigtable atende séries temporais chave-valor de alta vazão, não BI SQL ad-hoc."
+        }
+      ]
+    },
+    "q3": {
+      "prompt": "Uma frota IoT envia 200.000 leituras por segundo exigindo latência de milissegundos por ID e timestamp. Qual serviço atende?",
+      "choices": [
+        {
+          "label": "Cloud Bigtable",
+          "verdict": "best",
+          "outcome": "Escala colunar de baixa latência",
+          "explain": "O Bigtable se destaca em ingestão massiva de séries temporais e IoT."
+        },
+        {
+          "label": "Firestore",
+          "verdict": "avoid",
+          "outcome": "Voltado a documentos de app",
+          "explain": "O Firestore prioriza dados de documentos para apps web/móveis, não vazão extrema IoT."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Pontos de atenção operacionais
 
 - **Usar o Cloud SQL quando a escala global é um requisito rígido.** Um primário único tem limites. O Spanner é a opção relacional escalável horizontalmente.
 - **Usar o BigQuery como banco de dados de aplicação.** Ele foi feito para análise, não para milhares de atualizações de uma linha por segundo.
@@ -115,19 +209,10 @@ Por fim, lembre-se do licenciamento e da conformidade. O SQL Server no Cloud SQL
 - **Tabelas do BigQuery sem particionamento.** Varreduras completas custam mais e rodam mais devagar.
 - **IP público em um banco de dados.** Prefira o IP privado e o Cloud SQL Auth Proxy ou os conectores.
 
-## Foco do exame
-
+:::exam-lens O que o exame testa
 - Escolha um banco de dados a partir do tipo de carga, da escala, da consistência e do estilo de consulta.
 - Saiba o que a opção de HA faz e o que uma réplica de leitura não faz.
 - Saiba como reduzir o custo do BigQuery com particionamento, agrupamento e limites de consulta.
 - Reconheça o projeto da chave de linha do Bigtable como a chave do desempenho.
 - Crie instâncias com comandos básicos de gcloud, bq e cbt.
-
-## Resumo
-
-- Dados transacionais vão para Cloud SQL, AlloyDB, Spanner ou Firestore, e a análise vai para o BigQuery.
-- O Cloud SQL escala para cima e para fora nas leituras; o Spanner escala horizontalmente e globalmente.
-- O Firestore serve para documentos e aplicações móveis; o Bigtable serve para vazão e séries temporais.
-- Alta disponibilidade, backups e IP privado são escolhas feitas na criação.
-- Particione e agrupe as tabelas do BigQuery para controlar o custo.
-- Guarde as credenciais no Secret Manager.
+:::

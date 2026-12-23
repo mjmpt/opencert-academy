@@ -1,16 +1,48 @@
 ---
 id: ace-l-3.1
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.1]
 lang: pt-br
 title: "Grupos de instâncias gerenciados, templates e autoscaling"
 summary: "Execute frotas de VMs sem estado com templates de instância e grupos de instâncias gerenciados, configure autoscaling e autohealing e faça a implantação de atualizações."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/compute/docs/instance-templates
+    title: "Instance templates (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["instance template"]
+  - url: https://cloud.google.com/compute/docs/instance-groups
+    title: "Instance groups (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["managed instance group"]
+  - url: https://cloud.google.com/compute/docs/autoscaler
+    title: "Autoscaling groups of instances (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["autoscal"]
+  - url: https://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups
+    title: "Rolling out updates to MIGs (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["rolling"]
+  - url: https://docs.cloud.google.com/compute/docs/instance-groups/regional-migs
+    title: "About regional managed instance groups"
+    checked: 2026-12-23
+    expect: ["remaining zones"]
+  - url: https://docs.cloud.google.com/compute/docs/instance-groups/about-repair
+    title: "About repairing Compute Engine VMs"
+    checked: 2026-12-23
+    expect: ["original zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 As VMs web da loja foram criadas à mão. Durante a última campanha, duas delas ficaram sem CPU enquanto as outras ficavam ociosas, uma travou e ficou fora do ar por uma hora, e uma correção derrubou o site porque todas as VMs reiniciaram juntas. Você as substitui por um grupo de instâncias gerenciado que escala conforme a carga, substitui as VMs não saudáveis e atualiza algumas por vez.
+:::
 
-## O que você precisa saber
+## Templates de instância, MIGs e autoscaling
 
 ### Templates de instância
 
@@ -37,7 +69,7 @@ Um **grupo de instâncias não gerenciado** é apenas um conjunto de VMs que voc
 | Métrica do Cloud Monitoring (por instância ou por grupo) | Profundidade de fila, carga personalizada |
 | Agendamentos | Picos diários ou semanais conhecidos |
 
-O autoscaler usa um **alvo** (por exemplo, 60 por cento de CPU), um número **mínimo** e **máximo** de instâncias e um **período de resfriamento (cool-down)**, que informa quanto tempo uma nova VM precisa para inicializar antes que as suas métricas contem. A redução de escala pode ser desacelerada com um **controle de redução de escala**, para evitar oscilações. Definir o mínimo como 2 ou mais em um grupo regional mantém a disponibilidade.
+O autoscaler usa um **alvo** (por exemplo, 60 por cento de CPU), um número **mínimo** e **máximo** de instâncias e um **período de resfriamento (cool-down)**, que informa quanto tempo uma nova VM precisa para inicializar antes que as suas métricas contem. A redução de escala pode ser desacelerada com um **controle de redução de escala**, para evitar oscilações. Escolha uma distribuição que espalhe as VMs entre zonas. Defina um número mínimo que permita às zonas restantes atender à carga necessária se uma zona falhar.
 
 ### Autohealing
 
@@ -56,7 +88,7 @@ Uma **atualização contínua** move um MIG para um novo template. Você escolhe
 
 Uma **atualização canário** usa dois templates, com um tamanho alvo para o novo, de modo que apenas uma parte das VMs receba a nova versão primeiro.
 
-## Como funciona na prática
+## Escalar e autorreparar frotas de VM
 
 Crie o template, com um script de inicialização que instala a aplicação e sem IP externo:
 
@@ -89,14 +121,14 @@ Leve um novo template para 25 por cento primeiro (canário), depois para todas a
 
 ```bash
 gcloud compute instance-templates create web-tpl-v2 --source-instance-template=web-tpl-v1 \
-  --metadata-from-file=startup-script=install-web-v2.sh   # ou recrie com as novas flags
+  --metadata-from-file=startup-script=install-web-v2.sh   # or recreate with new flags
 
 gcloud compute instance-groups managed rolling-action start-update web-mig --region=europe-west4 \
   --version=template=web-tpl-v1 \
   --canary-version=template=web-tpl-v2,target-size=25% \
   --max-surge=3 --max-unavailable=0
 
-# Depois de verificar as taxas de erro e a latência:
+# After checking error rates and latency:
 gcloud compute instance-groups managed rolling-action start-update web-mig --region=europe-west4 \
   --version=template=web-tpl-v2 --max-surge=3 --max-unavailable=0
 ```
@@ -120,7 +152,7 @@ Tanto as provas quanto os desenhos reais partem de números. Suponha que uma VM 
 
 Também defina a **política de atualização** e o comportamento de **redistribuição de instâncias**. Quando uma zona se recupera, um MIG regional pode redistribuir as VMs para rebalancear, o que exclui e recria algumas brevemente. Para aplicações com estado, desative a redistribuição. Por fim, associe o MIG a uma **porta nomeada**, para que o serviço de backend do balanceador de carga saiba qual porta usar, e marque as VMs para as regras de firewall que permitem os intervalos de verificação de integridade.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Editar uma VM à mão dentro de um MIG.** As alterações se perdem quando a VM é recriada. Altere o template.
 - **Atraso inicial curto no autohealing.** O grupo derruba VMs que ainda estão iniciando.
@@ -129,19 +161,18 @@ Também defina a **política de atualização** e o comportamento de **redistrib
 - **Definir max-unavailable alto.** Uma atualização contínua então remove capacidade demais.
 - **Um MIG zonal em produção.** Uma falha de zona derruba tudo. Use um MIG regional.
 
-## Foco do exame
+:::warning Templates de instância são imutáveis depois de criados
+Para alterar tipo de máquina, imagem, startup script ou conta de serviço de um **Managed Instance Group (MIG)**, crie um **novo template de instância** e faça uma **atualização gradual** do MIG. Não tente editar um template existente no próprio lugar.
+:::
 
+:::predict Uma camada web sem estado está em um **MIG regional** que abrange três zonas em `europe-west1`. Uma zona sofre uma interrupção. Como o MIG reage?
+As instâncias saudáveis nas outras zonas continuam atendendo. Durante a interrupção, um MIG regional sem autoscaling não adiciona nem redistribui instâncias. Normalmente, o reparo recria uma VM com falha na zona original. Se o reparo em zonas alternativas estiver ativado, verifique a capacidade e a cota nelas. Meça se as zonas sobreviventes conseguem suportar a carga antes de contar com uma substituição.
+:::
+
+:::exam-lens O que o exame testa
 - Explique templates, MIGs, autoscaling e autohealing e quando usar cada um.
 - Escolha um sinal de autoscaling e os valores mínimo e máximo a partir de um requisito.
 - Selecione uma estratégia de atualização contínua que mantenha a capacidade ou teste um canário.
 - Identifique por que o autohealing recria VMs saudáveis.
 - Escolha MIGs regionais para disponibilidade.
-
-## Resumo
-
-- Os templates são imutáveis; atualize uma frota migrando para um novo template.
-- Os MIGs acrescentam autoscaling, autohealing, distribuição multizona e atualizações contínuas.
-- Os autoscalers usam alvo, mínimo, máximo e período de resfriamento.
-- O autohealing precisa de uma verificação no nível da aplicação e de um atraso inicial realista.
-- Use max-surge e max-unavailable para proteger a capacidade durante as atualizações.
-- Prefira grupos regionais atrás de um balanceador de carga em produção.
+:::

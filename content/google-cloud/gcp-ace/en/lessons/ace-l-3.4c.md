@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 Last month the checkout service was slow for two hours before anyone noticed. The alert that existed fired on CPU, which was normal throughout. You are asked to alert on what users feel, notify the on-call engineer, avoid waking people for blips and give developers the tools to find the slow code.
+:::
 
-## What you need to know
+## Alert policies, uptime checks and diagnostics
 
 ### Alert policies
 
@@ -71,7 +71,7 @@ An **uptime check** sends requests to a public endpoint from several regions on 
 
 Trace works with OpenTelemetry instrumentation. Cloud Run, App Engine and GKE with proper libraries emit traces. Sampling keeps cost down.
 
-## How it works in practice
+## Turn noisy signals into actionable incidents
 
 Create a notification channel and an alert policy for checkout latency. First the channel:
 
@@ -138,7 +138,7 @@ Use **multiple conditions** to cut false positives: for example, page only if th
 
 For internal services without public URLs, a private uptime check or a synthetic monitor run from a Cloud Run job can test the user path, including login and checkout. Synthetic checks catch failures that component metrics miss, such as a broken payment redirect. Keep the checks small, use test accounts, and alert only after two consecutive failures from different locations.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Alerting only on infrastructure metrics.** Users do not feel CPU. Alert on errors and latency.
 - **No duration.** One slow request pages someone at night.
@@ -147,19 +147,22 @@ For internal services without public URLs, a private uptime check or a synthetic
 - **One notification channel with one person.** Use rotations and a second channel.
 - **Alerting on everything.** Noise trains people to ignore alerts.
 
-## Exam focus
+:::warning Alert on symptoms, not noisy transient blips
+Configure alerting policies with a meaningful **duration window** (for example, 5 minutes sustained error rate above 2%) so a single dropped health probe at 03:00 never wakes the on-call engineer. Attach a concise **documentation block** linking straight to the runbook and relevant dashboard.
+:::
 
+:::predict An external marketing site returns HTTP `503` for users in Europe while internal VM CPU metrics stay flat at 5%. Which Cloud Monitoring tool catches this immediately from the outside?
+Configure a **Cloud Monitoring Uptime Check** probing the public HTTPS endpoint from multiple global regions and tie an alert policy directly to uptime check failures.
+:::
+
+Review alert fatigue monthly: track which alert policies fired without requiring human action and tune thresholds, duration windows, or notification channels accordingly.
+
+Test every new notification channel end to end with a controlled synthetic alert before closing the setup ticket so critical paging reaches the active on-call engineer immediately.
+
+:::exam-lens What the exam tests
 - Create an alert policy with the right condition, duration and channel.
 - Choose uptime checks, log-match alerts or metric alerts from the symptom.
 - Use Error Reporting, Trace and Profiler for the right diagnostic question.
 - Explain SLOs and error budget burn alerts at a basic level.
 - Silence planned maintenance with snoozes.
-
-## Summary
-
-- Alert policies turn a condition and duration into an incident and a notification.
-- Alert on symptoms and use percentiles for latency.
-- Uptime checks measure availability from outside, from several locations.
-- Error Reporting groups exceptions; Trace shows request latency; Profiler shows hot code.
-- Good alerts include documentation and a runbook link.
-- SLO and burn-rate alerts focus on user impact over time.
+:::

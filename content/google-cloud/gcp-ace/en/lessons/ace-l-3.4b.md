@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 Security asks who deleted a bucket last Tuesday and wants all audit logs kept for a year outside the production projects. The platform team wants application logs sent to BigQuery for analysis, and finance notices that debug logs from one service cost more than the service itself. You use Logging to find the answer and to route and trim the data.
+:::
 
-## What you need to know
+## Log buckets, sinks, audit logs and queries
 
 ### How logs flow
 
@@ -71,7 +71,7 @@ Sinks have a **writer identity** (a service account) that must be granted permis
 
 The **Logs Explorer** uses the **Logging query language**: fields with operators, for example `resource.type="gce_instance" AND severity>=ERROR AND timestamp>="2026-11-18T00:00:00Z"`. **Log Analytics** upgrades a bucket so that you can run SQL over logs, and link it to BigQuery. IAM controls who can see which logs: `roles/logging.viewer`, `roles/logging.privateLogViewer` (for Data Access logs) and `roles/logging.admin`. **Log views** restrict access to part of a bucket.
 
-## How it works in practice
+## Route and filter operational log streams
 
 Find out who deleted the bucket:
 
@@ -144,7 +144,7 @@ Understand cost drivers. Ingestion is billed by volume into log buckets, with a 
 
 Finally, protect privacy. Logs can contain personal data, tokens and passwords written by careless code. Sensitive Data Protection can inspect and de-identify logs, and log views limit who can read sensitive fields. Developers should never log full request bodies for payment or health flows.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Forgetting the writer identity permission.** The sink exists but nothing arrives.
 - **Expecting Data Access logs by default.** They are off for most services and billable.
@@ -153,19 +153,22 @@ Finally, protect privacy. Logs can contain personal data, tokens and passwords w
 - **Assuming `_Required` can be shortened.** It is fixed at 400 days.
 - **Granting `logging.admin` to everyone.** Use viewer roles and log views.
 
-## Exam focus
+:::warning Cloud Audit Logs categories have different retention and cost profiles
+**Admin Activity** audit logs are always enabled at no extra charge (tracking who created, deleted, or modified IAM/resources). **Data Access** audit logs are disabled by default (except for BigQuery) because high-volume read logging can generate significant ingestion costs. Enable Data Access logs selectively for sensitive buckets or secrets.
+:::
 
+:::predict Security requires exporting all production IAM changes and admin activity logs to a separate immutable archive project owned by the security team for five years. How do you route those logs automatically?
+Create a **log sink** with an inclusion filter matching the target audit logs and set its destination to a **Cloud Storage bucket** (with Retention Lock) or **BigQuery dataset** inside the central security project, granting the sink's writer identity permissions on the destination.
+:::
+
+Remember to apply **exclusion filters** thoughtfully to noisy debug logs inside `_Default` sinks while **never** excluding Admin Activity or System Event audit logs needed for incident reconstruction.
+
+Verify log sink writer identity permissions whenever creating a sink to a cross-project destination so audit logs never drop silently due to missing write access.
+
+:::exam-lens What the exam tests
 - Find who did what with Admin Activity audit logs.
 - Create a sink with the right filter and destination, and grant its writer identity.
 - Know default buckets, retention and which audit logs are on by default.
 - Reduce cost with exclusions and shorter retention.
 - Choose a log destination by purpose.
-
-## Summary
-
-- The Log Router sends entries to buckets and sinks according to filters.
-- Admin Activity logs are always on; Data Access logs must be enabled.
-- Aggregated sinks centralize logs across a folder or organization.
-- Sinks need a writer identity with permission on the destination.
-- Exclusions and retention settings control cost.
-- Queries use the Logging query language, and Log Analytics adds SQL.
+:::

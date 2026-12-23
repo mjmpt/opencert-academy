@@ -1,16 +1,44 @@
 ---
 id: ace-l-3.1c
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.1]
 lang: ja
 title: "本番環境での GKE と Cloud Run の運用"
 summary: "クラスタのアップグレード、ワークロードのスケーリングとトラブルシューティング、Cloud Run のリビジョン、トラフィック、構成の管理を行います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler
+    title: "Horizontal Pod autoscaling (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["horizontal pod autoscaler"]
+  - url: https://cloud.google.com/run/docs/managing/revisions
+    title: "Managing revisions (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["revision"]
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/choose-cluster-mode
+    title: "Compare GKE Autopilot and Standard (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["autopilot", "standard"]
+  - url: https://docs.cloud.google.com/artifact-registry/docs/analysis
+    title: "Artifact Analysis for container images"
+    checked: 2026-12-23
+    expect: ["vulnerability scanning"]
+  - url: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler
+    title: "About GKE cluster autoscaling"
+    checked: 2026-12-23
+    expect: ["node pools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 リリース後に GKE Pod が再起動を繰り返し、セール前にノード プールにより大きなマシンが必要になり、さらにデプロイ後に Cloud Run のフォーム API がリクエストの 5% でエラーを返しています。原因を迅速に特定する方法、安全にキャパシティを変更する方法、および直前の正常なバージョンに戻す方法が必要です。
+:::
 
-## 押さえておくべきこと
+## GKE と Cloud Run の Day-2 運用
 
 ### Kubernetes ワークロードの状態の確認
 
@@ -38,7 +66,7 @@ GKE は最初にコントロール プレーンをアップグレードし、次
 
 デプロイごとに**リビジョン**が作成されます。サービスは**最新のリビジョン**、または複数のリビジョンに固定の割合でトラフィックを送信します。リビジョンにタグを付けると、本番トラフィックを受ける前にテスト用のプライベート URL を付与できます。環境変数やメモリ制限を変更した場合も新しいリビジョンが作成されます。ログとメトリクスはリビジョンごとに記録されるため、カナリアと安定版を比較できます。主なメトリクスには、リクエスト数、リクエスト レイテンシ、コンテナ インスタンス数、CPU とメモリの使用率があります。
 
-## 実際の仕組み
+## 展開・調査・復旧を実施する
 
 クラッシュしている Pod を診断します。
 
@@ -107,7 +135,66 @@ gcloud run services update form-api --region=europe-west4 --max-instances=40 --c
 
 アラートは、しきい値を超えるエラー率、上限を超える 95 パーセンタイル レイテンシ、Pod 再起動回数の増加など、ユーザー体験を反映させる必要があります。オンコール チームの通知チャンネルにアラート ポリシーをアタッチします。リリース時は、多くの障害が実際の負荷のもとでのみ発生するため、すべてのトラフィックを移行する前に新しいリビジョンまたは ReplicaSet を 10 分間監視します。オンコール担当者が緊迫した状況で調べる必要がないよう、Runbook のデプロイ コマンドの横にロールバック コマンドを記載しておきます。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "ace-l-3-1c-gke-kubectl",
+  "type": "terminal",
+  "title": "停止した GKE Deployment ロールアウトを診断する",
+  "prompt": "checkout Namespace でロールアウト状態、Pod 一覧、失敗ログを確認し、リビジョンをロールバックしてください。",
+  "trademark": "Google Cloud ドキュメントに基づくシミュレーションです。Google Cloud、gcloud、Compute Engine、GKE、Cloud Storage、Cloud IAM は Google LLC の商標です。OpenCert Academy は Google と提携または推奨されていません。",
+  "promptText": "gke-admin$",
+  "hostTitle": "GKE Day-2 kubectl ラボ",
+  "envBadge": "kubectl / GKE シミュレーション",
+  "welcome": "checkout Namespace でロールアウトが停止しています。ロールバック前に証拠を確認してください。",
+  "helpText": "このコンソールで使えるコマンドは Hint を確認してください。",
+  "commands": {
+    "kubectl -n checkout rollout status deployment/cart": "Waiting for deployment \"cart\" rollout to finish: 1 old replicas are pending termination...",
+    "kubectl -n checkout get pods -l app=cart": "NAME                    READY   STATUS             RESTARTS   AGE\ncart-6c9d8f4b2-k8x2p    1/1     Running            0          3d\ncart-7b4f9c1d5-m9p4q    0/1     CrashLoopBackOff   4          3m",
+    "kubectl -n checkout logs cart-7b4f9c1d5-m9p4q --previous": "Error: missing required env var PAYMENT_API_URL",
+    "kubectl -n checkout rollout undo deployment/cart": "deployment.apps/cart rolled back"
+  },
+  "tasks": [
+    {
+      "id": "status",
+      "prompt": "checkout の deployment/cart のロールアウト状態を確認します。",
+      "hint": "kubectl -n checkout rollout status deployment/cart",
+      "accept": [
+        "^kubectl -n checkout rollout status deployment/cart$"
+      ],
+      "success": "新レプリカが未準備のため待機中です。"
+    },
+    {
+      "id": "pods",
+      "prompt": "checkout でラベル app=cart の Pod を一覧表示します。",
+      "hint": "kubectl -n checkout get pods -l app=cart",
+      "accept": [
+        "^kubectl -n checkout get pods -l app=cart$"
+      ],
+      "success": "新 Pod は CrashLoopBackOff、旧 Pod は Running です。"
+    },
+    {
+      "id": "logs",
+      "prompt": "cart-7b4f9c1d5-m9p4q の前回コンテナログを読みます。",
+      "hint": "kubectl -n checkout logs cart-7b4f9c1d5-m9p4q --previous",
+      "accept": [
+        "^kubectl -n checkout logs cart-7b4f9c1d5-m9p4q --previous$"
+      ],
+      "success": "環境変数 PAYMENT_API_URL の不足が特定できました。"
+    },
+    {
+      "id": "undo",
+      "prompt": "checkout の deployment/cart をロールバックします。",
+      "hint": "kubectl -n checkout rollout undo deployment/cart",
+      "accept": [
+        "^kubectl -n checkout rollout undo deployment/cart$"
+      ],
+      "success": "ConfigMap 修正までの間安全にロールバックしました。"
+    }
+  ]
+}
+```
+
+## 運用上の注意点
 
 - **ロールバックする前にデバッグを始める。** 本番環境では、まずサービスを復旧させ、その後に調査します。
 - **readiness プローブがない。** 準備が整っていない Pod にもトラフィックが到達し、最初のリクエストが失敗します。
@@ -116,19 +203,22 @@ gcloud run services update form-api --region=europe-west4 --max-instances=40 --c
 - **Cloud Run の環境変数変更をデプロイではないと思い込む。** 新しいリビジョンが作成され、動作が変わる可能性があります。
 - **アップグレード時に PodDisruptionBudget を無視する。** すべてのレプリカが同時に強制排除される可能性があります。
 
-## 試験のポイント
+:::warning Cloud Run のトラフィックをすべて切り替える前にリビジョンを確認する
+Cloud Run のデプロイでは変更できないリビジョンが作られます。新しいリビジョンには、まず10%など少量のトラフィックだけを送ります。全体に広げる前に、リビジョンごとのエラー率と p95 レイテンシを確認します。問題が起きたときに戻せるよう、以前のリビジョンを残します。
+:::
 
+:::predict maxUnavailable がゼロの GKE Deployment で、新しいイメージが起動に失敗しました。以前のレプリカが応答を続けられるのはなぜですか？
+準備状態の判定により、起動に失敗した Pod には Service のトラフィックが届きません。ローリング更新では、新しい Pod が Ready になるまで利用可能な既存のレプリカを維持します。`kubectl` で Pod のイベントと前回のログを調べます。更新が原因だと確認してから `kubectl rollout undo` で正常だった版に戻します。
+:::
+
+Pod に必要な CPU とメモリを考慮してリソースを要求します。Horizontal Pod Autoscaling が調整するのはレプリカ数です。GKE Standard では、クラスタの自動スケーリングで Pod の要求に応じてノードプールの規模を調整できます。Autopilot クラスタでは GKE がノードの準備と容量調整を管理します。Cloud Logging にコンテナの stdout と stderr が届くことを確認し、影響を受けた Deployment またはリビジョンを記録します。
+
+実測した起動時間に合わせてプローブを設定し、Cloud Run のインスタンス上限をデータベースの接続枠と照合します。更新時のエラー率と p95 レイテンシを記録し、切り戻しコマンド、ダッシュボード、当番の連絡先を手順書に残します。イメージは Artifact Registry に格納し、Artifact Analysis で脆弱性スキャンを有効にして公開前に結果を確認します。
+
+:::exam-lens 試験で問われるポイント
 - Pod の状態を診断し、適切な是正アクションを選択します。
 - 可用性を失わずにノード プールのサイズ変更または置き換えを行います。
 - Deployment をロールバックするか、Cloud Run のトラフィックを以前のリビジョンに切り替えます。
 - 各プローブの役割と、readiness が重要な理由を理解します。
 - リビジョンごとのログとメトリクスを使用してリリースを比較します。
-
-## まとめ
-
-- `get`、`describe`、`logs` を使用して Pod が正常に動作しない原因を特定します。
-- プローブは準備完了状態と再起動を制御し、PodDisruptionBudget はアップグレード中のキャパシティを保護します。
-- ノード プールのマシン タイプを変更するには、新しいプールを作成して古いプールをドレインします。
-- リリース チャンネルとメンテナンス ウィンドウによってアップグレードのタイミングが決まります。
-- Cloud Run のリビジョンにより、トラフィックの変更だけでロールバックできます。
-- まずロールバックし、その後ログとメトリクスを使って調査します。
+:::

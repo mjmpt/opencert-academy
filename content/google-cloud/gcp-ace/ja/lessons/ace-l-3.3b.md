@@ -1,16 +1,36 @@
 ---
 id: ace-l-3.3b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.3]
 lang: ja
 title: "DNS とロード バランサーの運用"
 summary: "ロード バランサーと DNS の運用として、バックエンドの変更、ヘルス チェックの調整、証明書、Cloud CDN、ロギング、一般的な障害対応を学びます。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/load-balancing/docs/health-checks
+    title: "Health checks overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["health check"]
+  - url: https://cloud.google.com/dns/docs/overview
+    title: "Cloud DNS overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["cloud dns"]
+  - url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+    title: "Cloud Load Balancing overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["load balancer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 金曜日のリリース後、顧客がショップで断続的な 502 エラーを目にしています。ロード バランサーでは 1 つのバックエンド グループが異常と表示され、証明書はまもなく期限切れになり、さらにマーケティング チームがサイトを新しい IP に移行したにもかかわらず、一部のユーザーがまだ古い IP にアクセスしていると訴えています。ロード バランサーの状態を読み取り、原因を修正し、ダウンタイムなしで DNS の変更を処理する必要があります。
+:::
 
-## 押さえておくべきこと
+## Cloud DNS とロードバランサの運用
 
 ### ロード バランサーの健全性の確認
 
@@ -44,7 +64,7 @@ summary: "ロード バランサーと DNS の運用として、バックエン�
 
 Cloud DNS では、**マネージド ゾーン**内の**レコード セット**を編集します。**TTL** (Time to Live) は、リゾルバーが回答をキャッシュする時間を制御します。変更を計画するときは、変更の 1 日前に TTL を 60 秒に下げ、レコードを切り替え、後で TTL を元に戻します。**ルーティング ポリシー**を使うと回答の重み付けや位置情報ベースのルーティングができ、フェイルオーバー ポリシーではヘルス チェック失敗時にバックアップへ向けられます。変更は**トランザクション**で適用されるため、複数のレコードをまとめて変更できます。
 
-## 実際の仕組み
+## ヘルスチェック、証明書、ルートを確認する
 
 どのバックエンドが異常なのか、その理由を確認します。
 
@@ -107,7 +127,7 @@ gcloud logging read 'resource.type="http_load_balancer" AND httpRequest.status=5
 
 内部 Application Load Balancer では、プロキシ専用サブネットとリージョン スコープを忘れないようにします。パススルー ネットワーク ロード バランサーでは、クライアント IP が保持され、戻りトラフィックがバックエンドから直接返されるため、バックエンドはロード バランサー IP 宛てのトラフィックを受け入れる必要があり、ファイアウォール ルールでは実際のクライアント範囲を対象にする必要があります。試験ではよく、バックエンドがプロキシのアドレスを認識し、実際のクライアント IP が `X-Forwarded-For` ヘッダーで渡されるプロキシ型と、パススルー型との対比が問われます。
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **データベースに依存するルート ページでヘルス チェックする。** データベースが一瞬不調になるだけで全バックエンドが除外されます。軽量なチェックを使用します。
 - **長い TTL のまま DNS を変更する。** ロールバックに数時間かかります。
@@ -116,19 +136,16 @@ gcloud logging read 'resource.type="http_load_balancer" AND httpRequest.status=5
 - **あらゆる場面でセッション アフィニティを使う。** 負荷が偏り、ステートフル設計の問題が隠れてしまいます。
 - **バックエンドを即座に切り離す。** 接続ドレインがないと、処理中のリクエストが失敗します。
 
-## 試験のポイント
+:::warning Load balancerの502はbackendまたはhealth checkを示すことが多い
+Application Load BalancerがHTTP `502`を返す、またはbackend pool全体を`UNHEALTHY`とする場合、まずGoogle Cloud health check probe (`35.191.0.0/16`、`130.211.0.0/22`) をfirewall ruleが許可しているか確認します。backendが設定済みの**named port**で実際にlistenしていること、health checkのrequest pathがHTTP `200`を返すことも確認します。
+:::
 
+cutover前に**Cloud DNS**のTTLを確認します。計画移行の1日前などにTTLを60秒程度へ下げると、clientが新しいtarget IPを早く取得できます。切替後はresolver trafficを減らすためTTLを上げます。DNSをproduction trafficの新frontend IPへ向ける前に、**SSL/TLS managed certificate**のstatusが`ACTIVE`であることを確認します。
+
+:::exam-lens 試験で問われるポイント
 - ヘルス チェックとファイアウォール ルールから異常なバックエンドの原因を診断します。
 - ヘルス チェック、タイムアウト、接続ドレインを調整します。
 - マネージド証明書のプロビジョニングと DNS への依存関係を理解します。
 - TTL を活用して DNS 変更を計画します。
 - ロード バランサーのログを読み取って 5xx エラーの原因を特定します。
-
-## まとめ
-
-- バックエンドの健全性はプローブ結果に従うため、ファイアウォール範囲でプローブを許可する必要があります。
-- 接続ドレインと適切なしきい値により、変更時のエラーを回避できます。
-- マネージド証明書は正しい DNS 設定に依存し、自動的に更新されます。
-- DNS を移行する前に TTL を下げ、キャッシュが切れるまで古いターゲットを生かしておきます。
-- エラー原因を特定するためにバックエンド サービスでロギングを有効にします。
-- キャッシュと保護のために Cloud CDN と Cloud Armor をバックエンド サービスにアタッチします。
+:::

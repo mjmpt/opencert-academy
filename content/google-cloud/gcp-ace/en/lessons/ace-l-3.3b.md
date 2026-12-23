@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 After Friday's release, customers see intermittent 502 errors from the shop. The load balancer shows one backend group as unhealthy, a certificate is due to expire, and the marketing team moved the site to a new IP and complains that some users still reach the old one. You need to read the load balancer's state, fix the cause and handle DNS changes without downtime.
+:::
 
-## What you need to know
+## Operating Cloud DNS and load balancers
 
 ### Reading load balancer health
 
@@ -64,7 +64,7 @@ A **Google-managed certificate** is issued and renewed automatically for domains
 
 In Cloud DNS you edit **record sets** in a **managed zone**. **TTL** (time to live) controls how long resolvers cache an answer. Plan changes: lower the TTL to 60 seconds a day before the change, switch the record, then raise the TTL later. **Routing policies** let you weight or geolocate answers, and failover policies point to a backup when a health check fails. Changes are applied in **transactions** so that several records change together.
 
-## How it works in practice
+## Check health probes, certificates and routing
 
 Find which backends are unhealthy, and why:
 
@@ -127,7 +127,7 @@ A global external Application Load Balancer sends each request to the closest ba
 
 For internal Application Load Balancers, remember the proxy-only subnet and the regional scope. For passthrough Network Load Balancers, the client IP is preserved and return traffic goes straight from the backend, so the backend must accept traffic to the load balancer IP and firewall rules must target the real client ranges. A common exam item contrasts the proxy case, where the backend sees the proxy address and the real client IP arrives in the `X-Forwarded-For` header, with the passthrough case.
 
-## Common pitfalls
+## Operational gotchas to watch for
 
 - **Health check on the root page that needs a database.** One database blip removes every backend. Use a light check.
 - **Changing DNS with a long TTL.** Rollback takes hours.
@@ -136,19 +136,16 @@ For internal Application Load Balancers, remember the proxy-only subnet and the 
 - **Session affinity everywhere.** It unbalances load and hides stateful design problems.
 - **Removing a backend instantly.** Without connection draining, requests in flight fail.
 
-## Exam focus
+:::warning Load balancer 502 errors usually point to backends or health checks
+When an Application Load Balancer returns HTTP `502` or marks an entire backend pool `UNHEALTHY`, verify firewall rules permit Google Cloud health check probes (`35.191.0.0/16` and `130.211.0.0/22`), check that the backend actually listens on the configured **named port**, and confirm the health check request path returns HTTP `200`.
+:::
 
+Check **Cloud DNS** TTL values ahead of cutovers: lower TTLs (for example, 60 seconds) a day before a planned migration so clients pick up new target IPs quickly, then raise them afterward to reduce resolver traffic. Verify **SSL/TLS managed certificate** status stays `ACTIVE` well before DNS points production traffic to a new frontend IP.
+
+:::exam-lens What the exam tests
 - Diagnose unhealthy backends from health checks and firewall rules.
 - Tune health checks, timeouts and connection draining.
 - Understand managed certificate provisioning and DNS dependence.
 - Plan DNS changes using TTLs.
 - Read load balancer logs to find 5xx causes.
-
-## Summary
-
-- Backend health follows probe results; firewall ranges must allow probes.
-- Connection draining and sensible thresholds avoid errors during change.
-- Managed certificates depend on correct DNS and renew automatically.
-- Lower TTLs before a DNS move and keep the old target alive until caches expire.
-- Enable logging on backend services to find error reasons.
-- Cloud CDN and Cloud Armor attach to backend services for caching and protection.
+:::

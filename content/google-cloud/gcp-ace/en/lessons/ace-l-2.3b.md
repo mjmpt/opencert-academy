@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A web tier in `app-eu4` must accept HTTPS from the internet through a load balancer, the database tier must accept connections only from the web tier, and administrators must reach VMs without public IPs. The private VMs also need to download OS updates. A security review found a rule that allows SSH from `0.0.0.0/0`. You rebuild the rules and add outbound access.
+:::
 
-## What you need to know
+## Firewall evaluation, routes and Cloud NAT
 
 ### VPC firewall rules
 
@@ -58,7 +58,7 @@ A VM without an external IP cannot reach the internet for updates or external AP
 
 **Identity-Aware Proxy (IAP) TCP forwarding** lets administrators reach SSH and RDP on private VMs after IAP checks their identity. The firewall must allow ingress from the IAP range `35.235.240.0/20` on the port. OS Login ties SSH access to IAM roles instead of manually managed keys.
 
-## How it works in practice
+## Trace ingress, egress and private outbound traffic
 
 Remove the dangerous rule and create the targeted ones:
 
@@ -127,7 +127,77 @@ Egress deserves the same care. The implied allow-all egress is often replaced in
 
 Hierarchical firewall policies add a second layer for security teams. A policy at the organization can allow IAP ranges everywhere and deny known-bad ranges, with a `goto_next` action to hand other traffic to the VPC rules. This lets administrators enforce a baseline without editing rules in every project, while project teams manage the application rules within it.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ace-l-2-3b-firewall-policy",
+  "type": "policy",
+  "title": "VPC Firewall ingress priority and network-tag audit",
+  "prompt": "Configure the minimum rules so HTTPS reaches web-tier VMs, SSH works only from the IAP proxy range, and public SSH (0.0.0.0/0) stays denied.",
+  "trademark": "Illustrative browser simulation based on Google Cloud documentation. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage, and Cloud IAM are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google.",
+  "rules": [
+    {
+      "id": "fw-allow-https",
+      "effect": "ALLOW",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:443",
+      "resource": "tag:web",
+      "enabled": true
+    },
+    {
+      "id": "fw-allow-ssh-iap",
+      "effect": "ALLOW",
+      "subject": "35.235.240.0/20",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "enabled": false
+    },
+    {
+      "id": "fw-legacy-ssh-any",
+      "effect": "ALLOW",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "enabled": true
+    },
+    {
+      "id": "fw-deny-ssh-public",
+      "effect": "DENY",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "Public client connects on HTTPS 443",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:443",
+      "resource": "tag:web",
+      "expect": "ALLOW",
+      "explain": "Public HTTPS ingress to web-tagged VMs is allowed."
+    },
+    {
+      "label": "Admin SSH via Identity-Aware Proxy (IAP)",
+      "subject": "35.235.240.0/20",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "expect": "ALLOW",
+      "explain": "Enable the IAP range rule (35.235.240.0/20) for secure SSH forwarding."
+    },
+    {
+      "label": "Public internet attempts direct SSH 22",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "expect": "DENY",
+      "explain": "Disable the legacy 0.0.0.0/0 SSH rule and block public SSH."
+    }
+  ]
+}
+```
+
+## Operational gotchas to watch for
 
 - **Believing the VPC allows all internal traffic by default.** Only the `default` network ships with such a rule. Custom VPCs start with deny ingress.
 - **Using tags for security boundaries.** Anyone who can edit an instance can add a tag. Use service accounts for sensitive tiers.
@@ -136,19 +206,10 @@ Hierarchical firewall policies add a second layer for security teams. A policy a
 - **Expecting Cloud NAT to allow inbound.** It only handles outbound-initiated flows.
 - **Same priority for allow and deny.** At equal priority, deny wins, so keep an intentional gap.
 
-## Exam focus
-
+:::exam-lens What the exam tests
 - Write a rule from requirements: direction, priority, target, source and ports.
 - Know the implied rules and the effect of priority.
 - Choose service-account targets for stronger isolation than tags.
 - Provide outbound access to private VMs with Cloud NAT, and admin access with IAP.
 - Use Connectivity Tests and firewall logs to diagnose blocked traffic.
-
-## Summary
-
-- Firewall rules are stateful, ordered by priority, and default to deny ingress and allow egress.
-- Targets by service account are harder to tamper with than network tags.
-- Routes decide the path; the most specific destination wins.
-- Cloud NAT gives outbound-only internet access without public IPs.
-- IAP TCP forwarding and OS Login replace open SSH.
-- Log and test rules before blaming the application.
+:::

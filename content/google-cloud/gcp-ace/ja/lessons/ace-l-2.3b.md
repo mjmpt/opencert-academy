@@ -1,16 +1,40 @@
 ---
 id: ace-l-2.3b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
 lang: ja
 title: "ファイアウォール ルール、ルート、Cloud NAT"
 summary: "VPC ファイアウォール ルールとタグまたはサービス アカウントを使用してトラフィックを制御し、ルーティングを理解し、Cloud NAT を使用してプライベート VM に送信アクセスを提供します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vpc/docs/firewalls
+    title: "VPC firewall rules (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["implied", "priority"]
+  - url: https://cloud.google.com/vpc/docs/routes
+    title: "Routes (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["routes"]
+  - url: https://cloud.google.com/nat/docs/overview
+    title: "Cloud NAT overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["cloud nat"]
+  - url: https://cloud.google.com/vpc/docs/using-firewalls
+    title: "Use VPC firewall rules (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud compute firewall-rules create"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 `app-eu4` の Web 層はロード バランサーを介してインターネットから HTTPS を受け入れる必要があり、データベース層は Web 層からの接続のみを受け入れる必要があり、管理者はパブリック IP なしで VM にアクセスできる必要があります。プライベート VM も OS アップデートをダウンロードする必要があります。セキュリティ レビューで `0.0.0.0/0` からの SSH を許可するルールが見つかりました。ルールを再構築し、送信アクセスを追加します。
+:::
 
-## 押さえておくべきこと
+## ファイアウォール評価、ルート、Cloud NAT
 
 ### VPC ファイアウォール ルール
 
@@ -34,7 +58,7 @@ VPC ファイアウォール ルールは、VM インターフェイスとの間
 
 **Identity-Aware Proxy (IAP) TCP 転送** を使用すると、IAP が ID を検証した後に管理者がプライベート VM の SSH や RDP へアクセスできます。ファイアウォールでは IAP 範囲 `35.235.240.0/20` から対象ポートへの上り通信を許可する必要があります。OS Login は、手動管理の SSH 鍵の代わりに SSH アクセスを IAM ロールに結び付けます。
 
-## 実際の仕組み
+## 入出力とプライベート送信を追う
 
 危険なルールを削除し、対象となるルールを作成します。
 
@@ -103,7 +127,77 @@ Web 層がデータベースに到達できない場合は、パケットの視�
 
 階層型ファイアウォール ポリシーは、セキュリティ チームに 2 つ目の防御層を提供します。組織レベルのポリシーで全社的に IAP 範囲を許可し既知の不正範囲を拒否したうえで、`goto_next` アクションを使って残りのトラフィックを VPC ルールへ渡せます。これにより管理者は全プロジェクトのルールを個別に編集することなくベースラインを強制でき、各プロジェクト チームはその範囲内でアプリケーション ルールを管理できます。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "ace-l-2-3b-firewall-policy",
+  "type": "policy",
+  "title": "VPC ファイアウォール優先度とネットワークタグ監査",
+  "prompt": "web タグ VM への HTTPS、IAP 範囲からのみ SSH を許可し、公開 SSH (0.0.0.0/0) を拒否する最小ルールを設定してください。",
+  "trademark": "Google Cloud ドキュメントに基づくシミュレーションです。Google Cloud、gcloud、Compute Engine、GKE、Cloud Storage、Cloud IAM は Google LLC の商標です。OpenCert Academy は Google と提携または推奨されていません。",
+  "rules": [
+    {
+      "id": "fw-allow-https",
+      "effect": "ALLOW",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:443",
+      "resource": "tag:web",
+      "enabled": true
+    },
+    {
+      "id": "fw-allow-ssh-iap",
+      "effect": "ALLOW",
+      "subject": "35.235.240.0/20",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "enabled": false
+    },
+    {
+      "id": "fw-legacy-ssh-any",
+      "effect": "ALLOW",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "enabled": true
+    },
+    {
+      "id": "fw-deny-ssh-public",
+      "effect": "DENY",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "公開クライアントが HTTPS 443 で接続",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:443",
+      "resource": "tag:web",
+      "expect": "ALLOW",
+      "explain": "web タグ VM への公開 HTTPS 受信は許可されます。"
+    },
+    {
+      "label": "Identity-Aware Proxy (IAP) 経由の管理者 SSH",
+      "subject": "35.235.240.0/20",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "expect": "ALLOW",
+      "explain": "安全な SSH 転送のため IAP 範囲ルール(35.235.240.0/20)を有効化します。"
+    },
+    {
+      "label": "公開インターネットから直接 SSH 22 接続",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "expect": "DENY",
+      "explain": "旧 0.0.0.0/0 SSH 許可を無効化し公開 SSH を遮断します。"
+    }
+  ]
+}
+```
+
+## 運用上の注意点
 
 - **VPC がデフォルトですべての内部トラフィックを許可すると思い込むこと。** そのようなルールが最初からあるのは `default` ネットワークだけです。カスタム VPC は上り全拒否から始まります。
 - **セキュリティ境界にネットワーク タグを使うこと。** インスタンスを編集できる人なら誰でもタグを追加できます。機密性の高い層にはサービス アカウントを使用してください。
@@ -112,19 +206,10 @@ Web 層がデータベースに到達できない場合は、パケットの視�
 - **Cloud NAT が受信トラフィックも許可すると期待すること。** Cloud NAT は送信開始のフローのみを処理します。
 - **許可と拒否に同じ優先度を使うこと。** 同じ優先度では拒否が優先されるため、意図的に間隔を空けて設定してください。
 
-## 試験のポイント
-
+:::exam-lens 試験で問われるポイント
 - 要件 (方向、優先度、ターゲット、送信元、ポート) からルールを作成します。
 - 暗黙のルールと優先度の影響を理解します。
 - タグより強固な分離を実現するために、サービス アカウントをターゲットに選択します。
 - プライベート VM の送信アクセスには Cloud NAT、管理者アクセスには IAP を提供します。
 - Connectivity Tests とファイアウォール ログを使用して、ブロックされたトラフィックを診断します。
-
-## まとめ
-
-- ファイアウォール ルールはステートフルで優先度順に評価され、デフォルトは上り拒否・下り許可です。
-- サービス アカウントによるターゲット指定は、ネットワーク タグよりも改ざんされにくくなります。
-- ルートは経路を決定し、最も具体的な宛先が優先されます。
-- Cloud NAT は、パブリック IP なしで送信専用のインターネット アクセスを提供します。
-- IAP TCP 転送と OS Login は、インターネットに開いた SSH を置き換えます。
-- アプリケーションの問題と決めつける前に、ルールをログ記録およびテストして確認します。
+:::

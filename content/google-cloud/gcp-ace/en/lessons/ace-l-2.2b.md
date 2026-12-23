@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 Four teams ask for a database in the same week. Orders needs a relational database with transactions for a web shop that runs in one region. A global ledger needs strong consistency across continents. A mobile app needs flexible documents with offline sync. An analytics group wants to query 20 TB of clickstream logs with SQL, and an IoT team needs to ingest millions of sensor writes per second and read them by key. You have to pick a service for each.
+:::
 
-## What you need to know
+## Comparing Google Cloud database services
 
 ### The decision in one table
 
@@ -73,7 +73,7 @@ A useful first split: is the workload **transactional (OLTP)** or **analytical (
 
 **BigQuery** separates storage from compute, charges for stored data and for query processing (on-demand per bytes processed or by reserved capacity), and runs standard SQL. You load data in batches, stream it, or query it in place from Cloud Storage with external tables. **Partitioning** (usually by date) and **clustering** reduce the data a query scans, which is the main cost control.
 
-## How it works in practice
+## Match workload traits to the right database
 
 Create the orders database as a highly available Cloud SQL for PostgreSQL instance with a private IP:
 
@@ -134,7 +134,73 @@ When teams ask about moving an existing database, treat it as a separate decisio
 
 Finally, remember licensing and compliance. SQL Server on Cloud SQL includes the license in its price, while bringing your own license to Compute Engine uses sole-tenant nodes for some rules. Customer-managed keys protect data at rest in Cloud SQL, Spanner, Bigtable, Firestore and BigQuery if policy needs your control of the key.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ace-l-2-2b-db-choice",
+  "type": "branch",
+  "title": "Select the right Google Cloud database or analytics service",
+  "prompt": "Match each workload requirement to the recommended Google Cloud managed data service.",
+  "trademark": "Illustrative browser simulation based on Google Cloud documentation. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage, and Cloud IAM are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google.",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "prompt": "A global payments ledger needs relational SQL schemas, strong ACID consistency across multiple continents, and horizontal write scaling. Which service fits?",
+      "choices": [
+        {
+          "label": "Cloud Spanner",
+          "next": "q2",
+          "verdict": "best",
+          "outcome": "Strong global consistency",
+          "explain": "Spanner combines relational SQL with external consistency and horizontal multi-region scaling."
+        },
+        {
+          "label": "Cloud SQL",
+          "verdict": "avoid",
+          "outcome": "Single-region write limit",
+          "explain": "Cloud SQL is regional relational SQL without global horizontal write sharding."
+        }
+      ]
+    },
+    "q2": {
+      "prompt": "An analytics team wants to run petabyte-scale SQL queries over historical sales Parquet exports with serverless pay-per-query billing. Which service fits?",
+      "choices": [
+        {
+          "label": "BigQuery",
+          "next": "q3",
+          "verdict": "best",
+          "outcome": "Serverless analytics warehouse",
+          "explain": "BigQuery is designed for large-scale OLAP SQL analytics with separated storage and compute."
+        },
+        {
+          "label": "Cloud Bigtable",
+          "verdict": "avoid",
+          "outcome": "Built for low-latency HBase/NoSQL",
+          "explain": "Bigtable serves high-throughput key-value time-series workloads, not ad-hoc SQL BI analytics."
+        }
+      ]
+    },
+    "q3": {
+      "prompt": "An IoT fleet streams 200,000 sensor readings per second requiring single-digit millisecond key lookups by device ID and timestamp. Which service fits?",
+      "choices": [
+        {
+          "label": "Cloud Bigtable",
+          "verdict": "best",
+          "outcome": "Low-latency wide-column scale",
+          "explain": "Bigtable excels at massive time-series and IoT ingestion with single-digit millisecond latency."
+        },
+        {
+          "label": "Firestore",
+          "verdict": "avoid",
+          "outcome": "Better for app document sync",
+          "explain": "Firestore targets mobile/web document data models rather than extreme IoT wide-column throughput."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Operational gotchas to watch for
 
 - **Using Cloud SQL when global scale is a hard requirement.** A single primary has limits. Spanner is the horizontally scalable relational option.
 - **Using BigQuery as an application database.** It is built for analysis, not for thousands of single-row updates per second.
@@ -143,19 +209,10 @@ Finally, remember licensing and compliance. SQL Server on Cloud SQL includes the
 - **Unpartitioned BigQuery tables.** Full scans cost more and run slower.
 - **Public IP on a database.** Prefer private IP and the Cloud SQL Auth Proxy or connectors.
 
-## Exam focus
-
+:::exam-lens What the exam tests
 - Choose a database from workload type, scale, consistency and query style.
 - Know what the HA option does and what a read replica does not do.
 - Know how to cut BigQuery cost with partitioning, clustering and query limits.
 - Recognise Bigtable row-key design as the key to performance.
 - Create instances with basic gcloud, bq and cbt commands.
-
-## Summary
-
-- Transactional data goes to Cloud SQL, AlloyDB, Spanner or Firestore, and analytics goes to BigQuery.
-- Cloud SQL scales up and out for reads; Spanner scales horizontally and globally.
-- Firestore suits documents and mobile; Bigtable suits throughput and time series.
-- High availability, backups and private IP are choices you make at creation.
-- Partition and cluster BigQuery tables to control cost.
-- Store credentials in Secret Manager.
+:::

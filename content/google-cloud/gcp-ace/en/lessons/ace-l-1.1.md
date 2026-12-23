@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A retailer is moving to Google Cloud. It has three departments (e-commerce, finance and data), and each needs a development and a production environment. Security sets three rules: no VM in production may have an external IP, resources may only be created in EU regions, and every engineer signs in with a company identity. You are the first cloud engineer on the project and you have to turn those rules into a structure and a set of guardrails before anyone creates a VM.
+:::
 
-## What you need to know
+## Resource tree and organization policy
 
 ### The resource hierarchy
 
@@ -91,7 +91,7 @@ Constraints you should recognise by purpose and name:
 
 Constraints are either **boolean** (on or off) or **list** (allowed or denied values). Managed constraints and custom constraints exist too, but at associate level you need to know the idea and the common names.
 
-## How it works in practice
+## Apply guardrails step by step
 
 Here is the retailer's rule set, applied step by step.
 
@@ -151,7 +151,70 @@ After these steps a developer in a prod project who runs `gcloud compute instanc
 
 Inheritance works downward and it accumulates. If a folder grants `roles/viewer` to a group and the project grants `roles/editor` to the same group, the group holds both on that project. You cannot remove an inherited allow at a lower level by omitting it. You restrict it with a **deny policy** (lesson 4.1b) or, for configuration rules, an organization policy. For organization policy, a child can inherit the parent's policy, merge with it, or replace it, depending on how the policy is written.
 
-## Common pitfalls
+```oca-walkthrough
+{
+  "id": "ace-l-1-1-resource-hierarchy",
+  "mode": "flow",
+  "platform": "Google Cloud Resource Manager",
+  "title": "Inheritance across organization, folder, and project nodes",
+  "caption": "How IAM allow policies and Organization Policy constraints flow downward through the resource tree.",
+  "trademark": "Illustrative browser simulation based on Google Cloud documentation. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage, and Cloud IAM are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google.",
+  "nodes": [
+    {
+      "id": "org",
+      "label": "Organization",
+      "sub": "retail.example"
+    },
+    {
+      "id": "folder",
+      "label": "Folder",
+      "sub": "ecommerce / prod"
+    },
+    {
+      "id": "proj",
+      "label": "Project",
+      "sub": "ecom-web-prod-4821"
+    },
+    {
+      "id": "res",
+      "label": "Resources",
+      "sub": "VMs, Buckets, Datasets"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Organization Guardrail",
+      "note": "Constraints like gcp.resourceLocations=in:eu-locations placed at the Organization apply to every folder and project below.",
+      "activeNodes": [
+        "org"
+      ]
+    },
+    {
+      "label": "2. Folder Grouping",
+      "note": "Production folders enforce compute.vmExternalIpAccess=DENY and group department IAM roles cleanly.",
+      "activeNodes": [
+        "folder"
+      ]
+    },
+    {
+      "label": "3. Project Boundary",
+      "note": "Projects hold enabled APIs, quotas, and billing account links. Project IDs are globally unique and permanent.",
+      "activeNodes": [
+        "proj"
+      ]
+    },
+    {
+      "label": "4. Effective Policy",
+      "note": "Every VM or bucket inside the project inherits all allow roles and org policies above it; check with --effective.",
+      "activeNodes": [
+        "res"
+      ]
+    }
+  ]
+}
+```
+
+## Operational gotchas to watch for
 
 - **Trying to rename the project ID.** The ID is permanent. If you picked a bad one, you create a new project and migrate. The project name can be edited at any time.
 - **Fixing a policy problem with IAM.** If a VM create fails with a constraint violation, adding roles will not help. You need an organization policy administrator to change the policy or a tag-based exception.
@@ -160,19 +223,10 @@ Inheritance works downward and it accumulates. If a folder grants `roles/viewer`
 - **Granting roles to individuals.** Use groups, so that people join and leave without policy edits. Policies have a size limit and a long list of users is hard to audit.
 - **Forgetting the shutdown period.** A deleted project is not gone immediately. It can be restored during the recovery window, which is both a safety net and a compliance question.
 
-## Exam focus
-
+:::exam-lens What the exam tests
 - Given a requirement, decide whether it is solved by IAM (who may act) or by organization policy (what may exist).
 - Place a guardrail or role at the right node: organization for company-wide rules, folder for department or environment, project for a single workload.
 - Know which project identifiers are permanent and which can change.
 - Recognise common constraints by purpose: external IPs, resource locations, service account keys, OS Login.
 - Explain how inheritance affects the effective policy of a project.
-
-## Summary
-
-- The hierarchy is organization, folders, projects, resources, and policies flow downward.
-- A project is the container for resources, APIs, quotas and billing linkage, and its ID is permanent.
-- Organization policy constrains configuration regardless of IAM roles.
-- Set guardrails high in the tree so every new project inherits them.
-- Use groups for access and keep shared services in their own projects.
-- Verify the effective policy with `--effective` before telling a team why a request failed.
+:::

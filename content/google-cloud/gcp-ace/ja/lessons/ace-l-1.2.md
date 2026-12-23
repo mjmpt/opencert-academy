@@ -1,16 +1,36 @@
 ---
 id: ace-l-1.2
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.2]
 lang: ja
 title: "請求先アカウントとプロジェクトのリンク"
 summary: "請求先アカウント、支払いプロファイル、プロジェクトをリンクするために必要なロール、およびコストがプロジェクトにどのようにマッピングされるかを理解します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/billing/docs/concepts
+    title: "Billing concepts (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["billing account", "payments profile"]
+  - url: https://cloud.google.com/billing/docs/how-to/modify-project
+    title: "Enable, disable, or change billing for a project (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["billing account"]
+  - url: https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+    title: "Resource hierarchy (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["resource hierarchy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 財務部門は、新しいプロジェクトで VM を作成できない理由を尋ねてきました。コンソールには、課金が有効になっていないと表示されます。同じ会議で、先月の急増の原因となった部門と、2 つの請求先アカウント間でプロジェクトを移動できるのは誰かを知りたいと考えています。請求先アカウントがプロジェクトにどのように関係しているのか、またその関係を誰が変更できるのかを説明する必要があります。
+:::
 
-## 押さえておくべきこと
+## 請求先アカウント種別とプロジェクト紐付け
 
 ### 請求先アカウントと支払いプロファイル
 
@@ -40,7 +60,7 @@ summary: "請求先アカウント、支払いプロファイル、プロジェ�
 
 料金は、サービスを使用したプロジェクトおよび支払った請求先アカウントに対して記録されます。レポートは、プロジェクト、サービス、SKU、場所、**ラベル**ごとにグループ化できます。ラベルはリソースに設定するキーと値のペアであり、請求データに反映されるため、1 つのプロジェクト内または複数のプロジェクト間でコストをチームごとに分割できます。
 
-## 実際の仕組み
+## プロジェクト請求を紐付けて監査する
 
 財務部門の質問には 4 つのステップで対処します。
 
@@ -96,7 +116,7 @@ Dana が `ecom-web-dev-4822` のプロジェクト オーナーであり、`reta
 
 再販業者が使用するサブアカウントも存在しますが、この試験の範囲外です。覚えておくべき構造は、組織、請求先アカウント、プロジェクトという構成であり、請求ロールは請求先アカウントに、プロジェクト レベルのロールはプロジェクトに付与されるという点です。
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **プロジェクト オーナーが請求先を設定できると想定すること。** 請求先アカウント側の請求ロールがなければ、リンクは失敗します。
 - **請求先アカウント管理者を広範囲に付与すること。** このロールはアカウント上の IAM も制御します。ほとんどの人には請求先アカウント ユーザーまたは閲覧者を付与してください。
@@ -105,19 +125,16 @@ Dana が `ecom-web-dev-4822` のプロジェクト オーナーであり、`reta
 - **プロジェクトがリンクされたままの請求先アカウントを閉鎖すること。** 該当プロジェクトは有料サービスへのアクセスを失います。先にプロジェクトを移動してください。
 - **ラベルを設定しないこと。** ラベルがないと、複数チームで共有される 1 つのプロジェクトの費用をコスト レポートで分割できません。
 
-## 試験のポイント
+:::predict 財務部門が同じparent payments profileを保ったまま、1つのbilling accountを事業部別の2 accountに分けます。既存projectをaccount間で移動すると、稼働中VMは削除されますか。
+いいえ。projectを新しい有効なCloud Billing accountへ再linkしてもVMは停止せず、storageも削除されません。link変更後の利用料金は新accountへ計上されます。billing自体を無効にする、またはprojectに有効なbilling accountがない場合はbillable serviceが停止し、shutdownの危険があります。
+:::
 
+各projectのbilling account ID、費用を所有するcost center、label分類 (`env`、`team`、`cost-center`) をprovisioning checklistに記録します。月次の部門別cost allocationが明確になります。
+
+:::exam-lens 試験で問われるポイント
 - プロジェクトを請求先アカウントにリンクするために必要なロールを挙げ、2 つの権限が関与する理由を説明します。
 - プロジェクトは一度に 1 つの請求先アカウントにのみリンクされることを説明します。
 - 「課金が有効になっていません」という状態を、リンクの欠落または非アクティブ状態として診断します。
 - 財務、プラットフォーム、監査スタッフに対して、最小権限の請求ロールを選択します。
 - ラベルとプロジェクト構造を使用してコストを帰属させます。
-
-## まとめ
-
-- 請求先アカウントはプロジェクトの支払いを受け持ち、支払い詳細を保存する支払いプロファイルとは別個のリソースです。
-- プロジェクトには最大 1 つの請求先アカウントが紐づき、リンクの変更は明示的な権限を必要とする操作です。
-- リンクには、プロジェクトに対するロールと、請求先アカウントに対する請求先アカウント ユーザーまたは管理者の両方が必要です。
-- コストは、プロジェクト、サービス、SKU、場所、ラベルごとにグループ化できます。
-- 関係を検査して変更するには、`gcloud billing projects describe` と `link` を使用します。
-- 支出を制御するため、請求ロールの付与範囲は狭く保ってください。
+:::

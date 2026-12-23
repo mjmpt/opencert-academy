@@ -1,16 +1,40 @@
 ---
 id: ace-l-2.1
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.1]
 lang: ja
 title: "Compute Engine: マシンタイプ、ディスク、イメージ、スポット VM"
 summary: "Compute Engine VM の計画と作成: マシン ファミリー、ブート ディスク、ネットワーク設定、サービス アカウント、プロビジョニング モデルを選択します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/compute/docs/instances/create-start-instance
+    title: "Create and start a Compute Engine instance (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud compute instances create"]
+  - url: https://cloud.google.com/compute/docs/machine-resource
+    title: "Compute Engine machine families and types (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["machine"]
+  - url: https://cloud.google.com/compute/docs/instances/spot
+    title: "Spot VMs (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["spot"]
+  - url: https://cloud.google.com/compute/docs/disks
+    title: "Compute Engine disks (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["persistent disk", "hyperdisk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 財務チームは、夜間の調整バッチに Windows フリーの Linux VM を必要としています。このバッチには約 3 時間かかり、中断された場合でも再起動でき、300 GB のデータ セットを読み取ります。2 番目のチームには、プライベート IP を保持する必要がある内部 Web ツール用の小規模な常時稼働 VM が必要です。マシンタイプ、ディスク、それぞれのプロビジョニングオプションを選択し、コマンドラインから作成するように求められます。
+:::
 
-## 押さえておくべきこと
+## Compute Engine の基本と VM オプション
 
 ### Compute Engine の概要
 
@@ -46,7 +70,7 @@ VM は、**イメージ**から作成された **ブート ディスク** から
 
 作成時には、ネットワークとサブネット、VM に **外部 IP** を付与するかどうか、Google API の呼び出しに使用する **サービス アカウント** を選択します。従来、広範な編集者ロールを持っていたデフォルトの Compute Engine サービス アカウントではなく、ワークロードに必要なロールのみを持つユーザー管理サービス アカウントを優先します。外部 IP を持たない VM の場合、送信アクセスは Cloud NAT (レッスン 2.3b) を経由し、管理アクセスは IAP TCP 転送を経由します。
 
-## 実際の仕組み
+## Compute Engine VM を構築する
 
 予約された内部 IP を使用し、外部アドレスを持たない常時稼働の Web ツール VM を作成します。
 
@@ -113,7 +137,7 @@ resource "google_compute_instance" "recon" {
 | ゾーン障害が発生しても維持する必要がある | リージョン永続ディスク、または複数ゾーンにまたがるマネージド インスタンス グループ |
 | 非常に高速なスクラッチ領域が必要 | ローカル SSD (別の場所にもコピーを保持) |
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **単一の重要なサービスをスポット VM に配置すること。** 最大実行時間なしでプリエンプトされる可能性があります。サービスには標準 VM またはインスタンス グループを使用してください。
 - **広範なスコープを持つデフォルトのサービス アカウントのままにすること。** 専用のアカウントを作成し、`cloud-platform` スコープを使用したうえで、実際の制限制御は IAM ロールで行ってください。
@@ -122,19 +146,24 @@ resource "google_compute_instance" "recon" {
 - **停止した VM でもディスクと静的アドレスに課金されることを忘れること。** 不要なものは削除してください。
 - **イメージを `latest` の感覚で扱うこと。** イメージ ファミリは常に更新されます。再現可能なビルドが必要な場合は、特定のイメージ名を固定してください。
 
-## 試験のポイント
+:::warning Spot VMは短い予告でpreemptされることがある
+Spot VMはstandard on-demand VMより大幅に安く、stateless batch job、CI runner、障害に耐えるworker poolに向きます。Google Cloudは他の場所でcapacityが必要になると任意の時点で終了できるため、single-node databaseやstateful singleton serviceをSpot VMで稼働させないでください。
+:::
 
+:::predict in-memory analytics cache用に、1台のCompute Engine VMで8 vCPUと64 GB memoryが必要です。しかし標準の `e2-standard` sizeに同じ比率がありません。使わないcoreへの支払いを避ける選択肢は何ですか。
+**custom machine type** (E2またはN2 customなど) を使い、workloadに合うvCPU数とmemory比率を指定します。applicationを変更せず、不要なcapacityを減らせます。
+:::
+
+本番VMを起動する前に、運用上の既定値を3つ確認します。default Compute Engine service accountではなく、専用のcustomer-managed least-privilege service accountをattachします。Cloud NATとIAPでoutboundおよびSSH accessを処理する場合はexternal IPを無効にします。FinOps追跡用にresource labelを付けます。diskが遅い場合は、Persistent Disk (`pd-standard`、`pd-balanced`、`pd-ssd`) とHyperdiskを容量上限とIOPS上限の両方で比較します。
+
+すべてのCompute Engine VMがproduction instance groupへ参加する前に、承認済みOS hardening patch、Ops Agent、統一logging設定を含むgolden image pipelineを文書化します。
+
+workloadのCPUとmemory baselineが連続する四半期で安定してから、committed-use discount (CUD) とon-demand billingを比較します。
+
+:::exam-lens 試験で問われるポイント
 - ワークロードをマシン ファミリに対応付け、事前定義マシン タイプとカスタム マシン タイプのどちらを選ぶか判断します。
 - ワークロードの中断許容度に応じて、標準プロビジョニングとスポット プロビジョニングのどちらかを選択します。
 - パフォーマンスと耐久性のニーズに応じてディスクの種類を選択し、ローカル SSD が一時的なものであることを認識します。
 - CLI から適切なネットワーク、ラベル、専用のサービス アカウントを持つ VM を作成します。
 - VM が限定公開の Google アクセスと Cloud NAT を使用する場合、外部 IP は不要であることを理解します。
-
-## まとめ
-
-- VM はゾーン内に配置され、マシン タイプ、ブート ディスク、ネットワーク インターフェイスを持ち、サービス アカウントとして実行されます。
-- ほとんどの場合は事前定義タイプが適合し、特殊な比率にはカスタム タイプを使用します。
-- スポット VM は安価でプリエンプトされる可能性があるため、フォールト トレラントなバッチ作業にのみ適しています。
-- 永続ディスクと Hyperdisk には耐久性がありますが、ローカル SSD にはありません。
-- 新しい環境構築にはイメージ ファミリを、再現可能なビルドにはカスタム イメージを使用します。
-- VM はプライベートに保ち、ラベルを付け、最小権限のサービス アカウントを関連付けます。
+:::

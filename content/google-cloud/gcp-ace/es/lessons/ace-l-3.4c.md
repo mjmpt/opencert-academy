@@ -1,16 +1,40 @@
 ---
 id: ace-l-3.4c
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.4]
 lang: es
 title: "Alertas, incidentes, comprobaciones de disponibilidad y diagnóstico de aplicaciones"
 summary: "Cree políticas de alerta y canales de notificación, use comprobaciones de disponibilidad, piense en SLO y use las herramientas de errores, trazas y perfilado para encontrar fallos."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/monitoring/alerts
+    title: "Alerting overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["alerting polic"]
+  - url: https://cloud.google.com/monitoring/uptime-checks
+    title: "Uptime checks (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["uptime check"]
+  - url: https://cloud.google.com/error-reporting/docs
+    title: "Error Reporting (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["error reporting"]
+  - url: https://cloud.google.com/trace/docs/overview
+    title: "Cloud Trace overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["trace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 El mes pasado el servicio de pago fue lento durante dos horas antes de que nadie lo notara. La alerta que existía se disparaba con la CPU, que fue normal en todo momento. Le piden alertar sobre lo que sienten los usuarios, avisar al ingeniero de guardia, evitar despertar a la gente por fallos puntuales y dar a los desarrolladores las herramientas para encontrar el código lento.
+:::
 
-## Lo que necesita saber
+## Alertas, uptime checks y diagnósticos
 ### Políticas de alerta
 
 Una **política de alerta** vigila una condición y abre un **incidente** cuando se cumple. Una política tiene una o más **condiciones**, **canales de notificación** y una documentación opcional que indica al responsable qué hacer. Tipos de condición:
@@ -46,7 +70,7 @@ Una **comprobación de disponibilidad** envía peticiones a un endpoint público
 
 Trace funciona con la instrumentación de OpenTelemetry. Cloud Run, App Engine y GKE con las bibliotecas adecuadas emiten trazas. El muestreo mantiene bajo el coste.
 
-## Cómo funciona en la práctica
+## Convertir señales en incidentes accionables
 
 Cree un canal de notificación y una política de alerta para la latencia del pago. Primero el canal:
 
@@ -94,7 +118,7 @@ Use Error Reporting para ver un grupo de excepciones nuevo después de una publi
 
 ```bash
 pip install google-cloud-profiler
-# en el código de arranque de la aplicación: googlecloudprofiler.start(service="checkout", service_version="1.5.0")
+# in application start-up code: googlecloudprofiler.start(service="checkout", service_version="1.5.0")
 ```
 
 ### De la alerta a la resolución
@@ -113,7 +137,7 @@ Use **varias condiciones** para reducir los falsos positivos: por ejemplo, avisa
 
 Para servicios internos sin URL pública, una comprobación de disponibilidad privada o un monitor sintético ejecutado desde un trabajo de Cloud Run puede probar el recorrido del usuario, incluidos el inicio de sesión y el pago. Las comprobaciones sintéticas detectan fallos que las métricas de componentes no ven, como una redirección de pago rota. Mantenga las comprobaciones pequeñas, use cuentas de prueba y avise solo después de dos fallos consecutivos desde ubicaciones distintas.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Alertar solo sobre métricas de infraestructura.** Los usuarios no sienten la CPU. Alerte sobre errores y latencia.
 - **No tener duración.** Una sola petición lenta despierta a alguien por la noche.
@@ -122,19 +146,18 @@ Para servicios internos sin URL pública, una comprobación de disponibilidad pr
 - **Un solo canal de notificación con una sola persona.** Use turnos rotativos y un segundo canal.
 - **Alertar sobre todo.** El ruido enseña a la gente a ignorar las alertas.
 
-## Enfoque del examen
+:::warning Configure alertas para síntomas, no para picos transitorios ruidosos
+Configure las políticas de alertas con una **ventana de duración** significativa, por ejemplo, una tasa de error superior al 2 % sostenida durante cinco minutos. Así, una sola sonda de estado perdida a las 03:00 no despierta al responsable de guardia. Añada un bloque de **documentación** conciso con enlaces directos al runbook y al panel pertinente.
+:::
 
+:::predict Un sitio externo de marketing devuelve HTTP `503` a usuarios de Europa, mientras las métricas internas de CPU de las VM se mantienen estables en el 5 %. ¿Qué herramienta de Cloud Monitoring detecta de inmediato el problema desde el exterior?
+Configure una **comprobación de disponibilidad de Cloud Monitoring (Uptime Check)** que sondee el endpoint HTTPS público desde varias regiones globales y vincule una política de alertas a los fallos de esas comprobaciones.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Cree una política de alerta con la condición, la duración y el canal adecuados.
 - Elija comprobaciones de disponibilidad, alertas de coincidencia en registros o alertas de métricas según el síntoma.
 - Use Error Reporting, Trace y Profiler para la pregunta de diagnóstico correcta.
 - Explique los SLO y las alertas de consumo del presupuesto de errores a nivel básico.
 - Silencia los mantenimientos planificados con silenciados.
-
-## Resumen
-
-- Las políticas de alerta convierten una condición y una duración en un incidente y una notificación.
-- Alerte sobre síntomas y use percentiles para la latencia.
-- Las comprobaciones de disponibilidad miden la disponibilidad desde fuera, desde varias ubicaciones.
-- Error Reporting agrupa excepciones; Trace muestra la latencia de las peticiones; Profiler muestra el código caliente.
-- Las buenas alertas incluyen documentación y un enlace al runbook.
-- Las alertas de SLO y de tasa de consumo se centran en el impacto para el usuario a lo largo del tiempo.
+:::

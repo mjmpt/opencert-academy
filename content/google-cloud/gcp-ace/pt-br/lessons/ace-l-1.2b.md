@@ -1,16 +1,48 @@
 ---
 id: ace-l-1.2b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-1.2]
 lang: pt-br
 title: "Orçamentos, alertas e exportação de faturamento"
 summary: "Crie orçamentos com limites de alerta, encaminhe notificações e exporte os dados de faturamento para o BigQuery para análise."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/billing/docs/how-to/budgets
+    title: "Create, edit, or delete budgets and budget alerts (Google Cloud)"
+    checked: 2026-12-12
+    expect: ["budget", "threshold"]
+  - url: https://cloud.google.com/billing/docs/how-to/notify
+    title: "Manage programmatic budget alert notifications (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["pub/sub"]
+  - url: https://cloud.google.com/billing/docs/how-to/export-data-bigquery
+    title: "Set up Cloud Billing data export to BigQuery (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["bigquery"]
+  - url: https://docs.cloud.google.com/billing/docs/how-to/modify-project
+    title: "Enable, disable, or change billing for a project"
+    checked: 2026-12-23
+    expect: ["24 hours"]
+  - url: https://docs.cloud.google.com/run/docs/write-functions
+    title: "Write Cloud Run functions"
+    checked: 2026-12-23
+    expect: ["cloud_event.data"]
+  - url: https://docs.cloud.google.com/billing/docs/how-to/budgets-programmatic-notifications
+    title: "Set up programmatic budget notifications"
+    checked: 2026-12-23
+    expect: ["alertThresholdExceeded"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 Uma equipe de ciência de dados executou um longo treinamento de modelo durante o fim de semana e ninguém percebeu até a fatura mensal chegar. As finanças pedem um alerta em 50, 90 e 100 por cento de um valor mensal, um e-mail para o líder da equipe e uma forma de ver o custo por serviço e por rótulo em um painel. Você vai construir os três e também explicar o que um orçamento não faz.
+:::
 
-## O que você precisa saber
+## Orçamentos, alertas e exportação ao BigQuery
 
 ### Orçamentos
 
@@ -19,6 +51,8 @@ Um **orçamento** acompanha os gastos em relação a um valor definido para uma 
 Um **orçamento apenas de alertas** acompanha os custos e envia notificações; ele não interrompe o uso nem o faturamento. O Google Cloud também oferece **orçamentos com limite de gastos** para serviços compatíveis. Eles são configurados separadamente e limitam o uso no nível do projeto. Verifique o suporte atual do serviço antes de depender desse recurso.
 
 Para outras ações de controle, encaminhe as notificações programáticas pelo Pub/Sub para sua própria automação. Por exemplo, uma Cloud Run function pode desvincular o faturamento de um projeto que não seja de produção ou reduzir uma carga de trabalho a zero. Essa resposta separada pode demorar para ser executada e não garante um limite rígido de gastos. Desvincular o faturamento também interrompe os serviços em execução.
+
+Desvincular o faturamento interrompe os serviços faturáveis. Depois de reativá-lo, os recursos podem levar até 24 horas para voltar a funcionar e alguns serviços exigem reinício manual. Encaminhe as anomalias de orçamento da produção para FinOps e para a pessoa de plantão. Reserve o desligamento automático para projetos de treinamento ou sandbox descartáveis.
 
 Os filtros do orçamento permitem definir o escopo: um orçamento por ambiente, por rótulo de equipe ou por produto. Os créditos podem ser incluídos ou excluídos do cálculo do orçamento, o que muda o comportamento dos alertas, então leia essa opção ao criar o orçamento.
 
@@ -46,7 +80,7 @@ O conjunto de dados da exportação fica em um projeto e em um local que você e
 
 As cotas limitam recursos específicos; orçamentos com limite de gastos limitam o uso de serviços compatíveis. Nenhum substitui o monitoramento e a revisão de custos.
 
-## Como funciona na prática
+## Configurar visibilidade de custos e alertas
 
 Crie o orçamento mensal com alertas de limite para o projeto de dados:
 
@@ -64,15 +98,32 @@ gcloud billing budgets create \
 
 A flag `--notifications-rule-pubsub-topic` publica os alertas no Pub/Sub. O e-mail do administrador do orçamento é enviado de qualquer forma, a menos que você o desative.
 
-Uma pequena Cloud Run function pode assinar esse tópico e ler `costAmount` e `budgetAmount` na mensagem. Ela pode publicar no chat aos 90 por cento e, somente em um projeto de sandbox, desvincular o faturamento aos 100 por cento:
+Uma função do Cloud Run pode receber a notificação do Pub/Sub como um CloudEvent. O exemplo em Python usa o Functions Framework e escreve um log estruturado quando o gasto real supera um limite configurado de pelo menos 90%. O exemplo só grava logs.
 
 ```python
-import base64, json
-def on_budget(event, context):
-    data = json.loads(base64.b64decode(event["data"]))
-    if data["costAmount"] >= data["budgetAmount"]:
-        print("Budget reached for", data["budgetDisplayName"])
+import base64
+import json
+
+import functions_framework
+
+
+@functions_framework.cloud_event
+def on_budget(cloud_event):
+    message = cloud_event.data["message"]
+    budget = json.loads(base64.b64decode(message["data"], validate=True))
+    threshold = budget.get("alertThresholdExceeded", 0)
+
+    if threshold >= 0.9:
+        print(json.dumps({
+            "budgetDisplayName": budget["budgetDisplayName"],
+            "costAmount": budget["costAmount"],
+            "budgetAmount": budget["budgetAmount"],
+            "currencyCode": budget["currencyCode"],
+            "alertThresholdExceeded": threshold,
+        }))
 ```
+
+Uma previsão pode incluir `forecastThresholdExceeded` sem `alertThresholdExceeded`. Esta função verifica o campo de gasto real. O Pub/Sub pode entregar uma mensagem novamente e repetir o log. Se você conectar uma ação externa no futuro, prepare a operação para aceitar novas tentativas com segurança.
 
 Ative a exportação no console: Billing, Billing export, depois selecione o conjunto de dados do BigQuery para o custo de uso padrão e detalhado. Em seguida, consulte:
 
@@ -96,7 +147,7 @@ Planeje também o acesso à exportação. As pessoas que leem os dados de custo 
 
 Um hábito de revisão de custos completa o quadro. Uma vez por mês, abra a página do Recommender para recursos ociosos, compare o custo por rótulo com o orçamento e decida se alguma cota deve ser reduzida. Equipes que fazem isso raramente têm uma surpresa na fatura, porque o alerta, a cota e a revisão pegam tipos diferentes de erro.
 
-## Armadilhas comuns
+## Pontos de atenção operacionais
 
 - **Tratar um orçamento apenas de alertas como limite de gastos.** Ele só notifica. Use um orçamento com limite de gastos para serviços compatíveis ou uma automação cuidadosamente projetada para outras respostas.
 - **Acompanhar apenas o gasto real.** Um limite de gasto previsto dá aviso mais cedo em uma fatura que cresce rápido.
@@ -105,19 +156,14 @@ Um hábito de revisão de custos completa o quadro. Uma vez por mês, abra a pá
 - **Desvincular o faturamento em produção.** Um interruptor automático de emergência combina com sandboxes. Em produção, ele transforma um problema de custo em uma interrupção de serviço.
 - **Recursos sem rótulos.** A exportação tem uma coluna de rótulos, mas ela fica vazia se as equipes nunca definirem rótulos.
 
-## Foco do exame
+:::warning Alertas de orçamento não interrompem os gastos automaticamente
+Os budgets do Cloud Billing notificam as partes interessadas por e-mail ou mensagem Pub/Sub quando os gastos reais ou previstos ultrapassam os limites configurados, por exemplo, 50%, 90% ou 100%. Eles **nunca** limitam o uso nem desligam VMs automaticamente, a menos que você conecte intencionalmente um assinante Pub/Sub, como uma Cloud Run function, para agir após a notificação.
+:::
 
+:::exam-lens O que o exame testa
 - Diferencie orçamentos apenas de alertas de orçamentos com limite de gastos, disponíveis somente para serviços compatíveis.
 - Escolha o Pub/Sub quando um orçamento precisar disparar automação.
 - Escolha a exportação do faturamento para o BigQuery para uma análise de custos detalhada e consultável.
 - Selecione cotas e o Recommender para prevenção de custos e limpeza.
 - Saiba que as regras de limite podem usar gasto real ou gasto previsto.
-
-## Resumo
-
-- Um orçamento compara os gastos com um valor e notifica nos limites que você definiu.
-- Por padrão ele é apenas informativo; a automação via Pub/Sub é a forma de agir sobre ele.
-- A exportação do faturamento para o BigQuery oferece dados detalhados e sensíveis a rótulos desde o dia em que é ativada.
-- Cotas, rótulos e o Recommender são os controles práticos de custo em torno dos orçamentos.
-- Defina o escopo dos orçamentos por projetos ou rótulos para que o responsável certo receba o alerta.
-- Teste a automação em um projeto de sandbox antes de depender dela.
+:::

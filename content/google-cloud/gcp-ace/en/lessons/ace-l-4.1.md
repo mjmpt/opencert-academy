@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Operational scenario
 A new data analyst needs to run queries in one project and read files from one bucket. The first request from their manager is "just make them Editor". An audit last quarter found six people with Owner on production and a contractor who still had access eight months after leaving. You grant exactly what the analyst needs and set a pattern that avoids the audit findings.
+:::
 
-## What you need to know
+## Principals, IAM roles and policy inheritance
 
 ### The IAM model
 
@@ -73,7 +73,7 @@ Policies **inherit downward**: a role granted at an organization applies to ever
 
 IAM allow policies can be attached at the organization, folder, project and many individual resource levels, such as a Cloud Storage bucket or a Pub/Sub topic. Policies are inherited downward: a role granted on a folder applies to every project in it. Grant at the lowest level that meets the need, and prefer groups over individual users so that joiners and leavers are handled in one place.
 
-## How it works in practice
+## Grant least privilege across the hierarchy
 
 Give the analyst only BigQuery query rights in one project and read access to one bucket. Use a group, so the next analyst joins the group instead of changing policy:
 
@@ -147,7 +147,85 @@ In Terraform, prefer `google_project_iam_member` (adds one member) over `google_
 
 Record each grant with a ticket reference, so later reviews can see why a group holds a role and who approved it.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ace-l-4-1-iam-least-priv",
+  "type": "policy",
+  "title": "Cloud IAM least-privilege role audit",
+  "prompt": "Enable only the minimum IAM bindings so the CI group can read objects in the staging bucket and view logs, while blocking object deletion and Project Owner.",
+  "trademark": "Illustrative browser simulation based on Google Cloud documentation. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage, and Cloud IAM are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google.",
+  "rules": [
+    {
+      "id": "iam-obj-viewer",
+      "effect": "ALLOW",
+      "subject": "group:ci-readers",
+      "action": "storage.objects.get",
+      "resource": "bucket/staging-artifacts",
+      "enabled": true
+    },
+    {
+      "id": "iam-log-viewer",
+      "effect": "ALLOW",
+      "subject": "group:ci-readers",
+      "action": "logging.logEntries.list",
+      "resource": "project/ecom-dev",
+      "enabled": false
+    },
+    {
+      "id": "iam-legacy-admin",
+      "effect": "ALLOW",
+      "subject": "group:ci-readers",
+      "action": "storage.objects.delete",
+      "resource": "bucket/staging-artifacts",
+      "enabled": true
+    },
+    {
+      "id": "iam-deny-owner",
+      "effect": "DENY",
+      "subject": "group:ci-readers",
+      "action": "resourcemanager.projects.setIamPolicy",
+      "resource": "project/ecom-dev",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "Read artifact from staging bucket",
+      "subject": "group:ci-readers",
+      "action": "storage.objects.get",
+      "resource": "bucket/staging-artifacts",
+      "expect": "ALLOW",
+      "explain": "Storage Object Viewer allows reading objects in staging-artifacts."
+    },
+    {
+      "label": "View Cloud Logging entries",
+      "subject": "group:ci-readers",
+      "action": "logging.logEntries.list",
+      "resource": "project/ecom-dev",
+      "expect": "ALLOW",
+      "explain": "Enable Logs Viewer (logging.logEntries.list) for troubleshooting."
+    },
+    {
+      "label": "Delete artifact in staging bucket",
+      "subject": "group:ci-readers",
+      "action": "storage.objects.delete",
+      "resource": "bucket/staging-artifacts",
+      "expect": "DENY",
+      "explain": "Remove the overly broad legacy delete binding to preserve least privilege."
+    },
+    {
+      "label": "Modify project IAM policy",
+      "subject": "group:ci-readers",
+      "action": "resourcemanager.projects.setIamPolicy",
+      "resource": "project/ecom-dev",
+      "expect": "DENY",
+      "explain": "Never grant setIamPolicy to reader groups."
+    }
+  ]
+}
+```
+
+## Operational gotchas to watch for
 
 - **Granting Editor to unblock someone.** It spans nearly every service. Find the specific predefined role.
 - **Granting at the organization when the need is one project.** Inheritance spreads the grant to everything.
@@ -156,19 +234,28 @@ Record each grant with a ticket reference, so later reviews can see why a group 
 - **Replacing a whole role binding.** `set-iam-policy` and Terraform bindings can drop members you forgot.
 - **Custom roles with stale permissions.** Review them when services change.
 
-## Exam focus
+:::warning Basic roles (Owner, Editor, Viewer) are overly broad for production
+Prefer **predefined roles** (such as `roles/storage.objectViewer` or `roles/logging.logWriter`) scoped to the exact resource or project needed. Reserve **custom roles** for narrow exceptions where no predefined role matches, and grant IAM roles to **Google Groups** rather than individual user emails.
+:::
 
+:::predict A developer holds `roles/viewer` at the folder level and receives `roles/storage.objectAdmin` on one development bucket inside a project under that folder. What effective permissions do they hold on that bucket?
+IAM allow policies are **additive and inherited downward**. They hold the union of `roles/viewer` (inherited from the folder) plus `roles/storage.objectAdmin` (on that bucket).
+:::
+
+Always verify IAM changes using **Policy Troubleshooter** or `gcloud asset analyze-iam-policy` before concluding an audit, and remove stale direct user bindings whenever teams reorganize.
+
+Run quarterly IAM access reviews with folder and project owners to prune inactive group members, tighten overly broad predefined roles, and replace legacy basic roles (`Owner`, `Editor`, `Viewer`) with targeted least-privilege grants. Verify every high-privilege change against **Cloud Audit Logs** and record the approving ticket ID inside the IAM binding description or change record so compliance audits stay straightforward.
+
+Check effective IAM permissions across the full hierarchy (organization, folders, project, and resource) using Policy Troubleshooter whenever a user reports unexpected access or a denied request. Pair predefined roles with Google Groups rather than individual accounts so onboarding and offboarding updates stay centralized in Cloud Identity.
+
+Keep an accurate mapping between Google Cloud IAM groups and your identity provider teams so departing staff lose cloud access automatically the moment they leave the group.
+
+Confirm any IAM policy adjustment inside a non-production project first and save the verified policy snapshot inside your change ticket for easy rollback.
+
+:::exam-lens What the exam tests
 - Choose the narrowest predefined role that satisfies a requirement.
 - Decide the right level in the hierarchy for a grant.
 - Explain inheritance and the union of policies.
 - Use Policy Troubleshooter and Recommender to understand and reduce access.
 - Choose custom roles only when no predefined role fits.
-
-## Summary
-
-- An allow policy binds roles to principals on a resource, and policies inherit downward.
-- Basic roles are broad; predefined roles are the normal choice; custom roles need maintenance.
-- Grant to groups, at the lowest level that works.
-- Recommender, Troubleshooter and Analyzer support least privilege and audits.
-- Revoke by group membership and use time conditions for temporary access.
-- Be careful with commands and Terraform resources that replace whole policies.
+:::

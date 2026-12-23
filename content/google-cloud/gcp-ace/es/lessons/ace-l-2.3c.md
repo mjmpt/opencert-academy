@@ -1,16 +1,44 @@
 ---
 id: ace-l-2.3c
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
 lang: es
 title: "Balanceo de carga, DNS y conectividad híbrida"
 summary: "Elija un tipo de balanceador de carga, cree backends con comprobaciones de estado, publique nombres con Cloud DNS y conecte las instalaciones locales con VPN o Interconnect."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+    title: "Cloud Load Balancing overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["load balancer"]
+  - url: https://cloud.google.com/load-balancing/docs/health-checks
+    title: "Health checks overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["health check"]
+  - url: https://cloud.google.com/dns/docs/overview
+    title: "Cloud DNS overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["cloud dns"]
+  - url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+    title: "Cloud VPN overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["ha vpn"]
+  - url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+    title: "Cloud Interconnect overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["interconnect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario operativo
 El nivel web de la tienda se ejecuta en un grupo de instancias gestionado en dos regiones. Los clientes de todo el mundo usan `shop.retail.example`, y la empresa quiere que responda la región sana más cercana, que el TLS termine en el borde y que un servicio interno solo sea accesible desde dentro de la VPC. Mientras tanto, el centro de datos tiene que conectarse a la VPC con enlaces cifrados ahora y con un enlace dedicado más adelante.
+:::
 
-## Lo que necesita saber
+## Balanceadores, Cloud DNS y conectividad híbrida
 ### Cloud Load Balancing
 
 Los balanceadores de carga de Google son servicios gestionados, no VM que usted ejecute. Elija según el **tipo de tráfico** (HTTP(S), TCP/SSL, UDP), el **ámbito** (externo o interno) y el **alcance de despliegue** (global o regional). La denominación de los productos se hace por función, por ejemplo **Application Load Balancer externo global**, **Application Load Balancer interno regional**, **Network Load Balancer externo de paso directo** y **Network Load Balancer interno de paso directo**.
@@ -45,7 +73,7 @@ Todas usan **Cloud Router**, que intercambia rutas con el router local mediante 
 
 **VPC Network Peering** conecta dos VPC de forma privada. El peering no es transitivo, y los rangos no pueden solaparse. **Shared VPC** comparte una red desde un proyecto host con proyectos de servicio (lección 3.3).
 
-## Cómo funciona en la práctica
+## Enrutar tráfico externo y local
 
 Cree un Application Load Balancer externo global delante de un grupo de instancias gestionado existente `web-mig` en `europe-west4`:
 
@@ -108,7 +136,7 @@ Asocie una política de seguridad de **Cloud Armor** al servicio de backend para
 
 Las zonas DNS privadas de Cloud DNS se asocian a redes VPC, así que `db.internal.retail.example` solo se resuelve dentro. Para resolver nombres locales desde Google Cloud, cree una **zona de reenvío** que envíe las consultas de `corp.example` a los servidores DNS locales a través de la VPN o de Interconnect. Para que los equipos locales resuelvan nombres privados de Google Cloud, cree una **política de servidor de entrada** que ofrezca una dirección interna a la que consultar. Además, mantenga los TTL bajos antes de una migración o de un corte, por ejemplo 60 segundos un día antes, para que los clientes recojan un cambio con rapidez.
 
-## Errores comunes
+## Puntos críticos operativos
 
 - **Olvidar las reglas de cortafuegos de las comprobaciones de estado.** El balanceador informa de que no hay backends sanos.
 - **Elegir un balanceador HTTP(S) para tráfico que no es HTTP.** Use un Network Load Balancer para TCP o UDP.
@@ -117,19 +145,18 @@ Las zonas DNS privadas de Cloud DNS se asocian a redes VPC, así que `db.interna
 - **Suponer que el tráfico de Interconnect va cifrado.** Añade MACsec o una VPN superpuesta.
 - **Esperar a un certificado gestionado.** Los certificados gestionados por Google se aprovisionan después de que el DNS apunte al balanceador.
 
-## Enfoque del examen
+:::warning Adapte el alcance y el protocolo del balanceador a la ubicación del cliente
+Use un **Application Load Balancer externo** para el enrutamiento HTTP/HTTPS global con mapas de URL y el WAF de Cloud Armor, un **Application Load Balancer interno regional** para cargas HTTP privadas de VPC, y un **Network Load Balancer passthrough** cuando los clientes deban conservar la IP de origen o utilizar protocolos TCP/UDP que no sean HTTP.
+:::
 
+:::predict Un centro de datos local necesita conectividad privada cifrada con una VPC de Google Cloud a través de internet público en un plazo de dos horas para una prueba piloto. ¿Qué opción híbrida se puede desplegar más rápido?
+**Cloud VPN** (HA VPN) puede desplegarse en minutos sobre internet público mediante túneles IPsec. Reserve **Cloud Interconnect** (Dedicated o Partner) para circuitos privados coherentes, de alto ancho de banda y baja latencia, que tardan más en aprovisionarse.
+:::
+
+:::exam-lens Qué evalúa el examen
 - Elija un balanceador de carga según el protocolo, el ámbito y las necesidades de IP del cliente.
 - Describa los bloques de construcción de un balanceador HTTP(S) y sus comprobaciones de estado.
 - Elija zonas de Cloud DNS públicas o privadas.
 - Elija entre HA VPN, Dedicated y Partner Interconnect.
 - Sabe que el peering no es transitivo y que los rangos no pueden solaparse.
-
-## Resumen
-
-- Los balanceadores de carga de Google son gestionados, globales o regionales, externos o internos.
-- Las comprobaciones de estado y los rangos de sus cortafuegos deciden qué backends reciben tráfico.
-- Cloud DNS ofrece zonas públicas y privadas con opciones de reenvío.
-- HA VPN es rápida y cifrada; Interconnect es dedicada y más rápida.
-- Cloud Router con BGP mantiene actualizadas las rutas híbridas.
-- El peering es privado pero no transitivo.
+:::

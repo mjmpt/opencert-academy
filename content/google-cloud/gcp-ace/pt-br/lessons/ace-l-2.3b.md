@@ -1,16 +1,40 @@
 ---
 id: ace-l-2.3b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.3]
 lang: pt-br
 title: "Regras de firewall, rotas e Cloud NAT"
 summary: "Controle o tráfego com regras de firewall da VPC, tags ou contas de serviço, entenda o roteamento e dê acesso de saída às VMs privadas com o Cloud NAT."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vpc/docs/firewalls
+    title: "VPC firewall rules (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["implied", "priority"]
+  - url: https://cloud.google.com/vpc/docs/routes
+    title: "Routes (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["routes"]
+  - url: https://cloud.google.com/nat/docs/overview
+    title: "Cloud NAT overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["cloud nat"]
+  - url: https://cloud.google.com/vpc/docs/using-firewalls
+    title: "Use VPC firewall rules (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud compute firewall-rules create"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário operacional
 A camada web em `app-eu4` precisa aceitar HTTPS da internet por meio de um balanceador de carga, a camada de banco de dados deve aceitar conexões apenas da camada web, e os administradores precisam alcançar VMs sem IP público. As VMs privadas também precisam baixar atualizações do sistema operacional. Uma revisão de segurança encontrou uma regra que permite SSH de `0.0.0.0/0`. Você refaz as regras e adiciona o acesso de saída.
+:::
 
-## O que você precisa saber
+## Avaliação de firewall, rotas e Cloud NAT
 
 ### Regras de firewall da VPC
 
@@ -34,26 +58,26 @@ Uma VM sem IP externo não consegue acessar a internet para atualizações ou AP
 
 O **encaminhamento TCP do Identity-Aware Proxy (IAP)** permite que administradores alcancem SSH e RDP em VMs privadas depois que o IAP verifica a identidade deles. O firewall deve permitir a entrada a partir do intervalo do IAP `35.235.240.0/20` na porta. O OS Login vincula o acesso SSH aos papéis do IAM, em vez de chaves gerenciadas manualmente.
 
-## Como funciona na prática
+## Rastrear tráfego de entrada, saída e privado
 
 Remova a regra perigosa e crie as regras específicas:
 
 ```bash
 gcloud compute firewall-rules delete allow-ssh-anywhere -q
 
-# HTTPS dos Google Front Ends e dos intervalos de verificação de integridade para as VMs web (intervalos do balanceador de carga)
+# HTTPS from Google Front Ends and health check ranges to web VMs (load balancer ranges)
 gcloud compute firewall-rules create allow-lb-to-web \
   --network=retail-vpc --direction=INGRESS --action=ALLOW --rules=tcp:443 \
   --source-ranges=130.211.0.0/22,35.191.0.0/16 \
   --target-service-accounts=web-sa@ecom-web-prod-4821.iam.gserviceaccount.com
 
-# Camada web para a camada de banco de dados apenas
+# Web tier to database tier only
 gcloud compute firewall-rules create allow-web-to-db \
   --network=retail-vpc --direction=INGRESS --action=ALLOW --rules=tcp:5432 \
   --source-service-accounts=web-sa@ecom-web-prod-4821.iam.gserviceaccount.com \
   --target-service-accounts=db-sa@ecom-web-prod-4821.iam.gserviceaccount.com
 
-# Acesso administrativo pelo IAP
+# Admin access through IAP
 gcloud compute firewall-rules create allow-iap-ssh \
   --network=retail-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 \
   --source-ranges=35.235.240.0/20 --target-tags=admin-ssh
@@ -103,7 +127,77 @@ A saída merece o mesmo cuidado. A regra implícita de permitir toda a saída co
 
 As políticas de firewall hierárquicas adicionam uma segunda camada para equipes de segurança. Uma política na organização pode permitir os intervalos do IAP em todos os lugares e negar intervalos conhecidos como maliciosos, com uma ação `goto_next` para passar o restante do tráfego para as regras da VPC. Isso permite que os administradores imponham uma linha de base sem editar regras em cada projeto, enquanto as equipes dos projetos gerenciam as regras da aplicação dentro dela.
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "ace-l-2-3b-firewall-policy",
+  "type": "policy",
+  "title": "Auditoria de prioridades e tags de firewall VPC",
+  "prompt": "Configure as regras mínimas para liberar HTTPS às VMs web, SSH somente da faixa IAP e manter SSH público (0.0.0.0/0) bloqueado.",
+  "trademark": "Simulação ilustrativa baseada na documentação do Google Cloud. Google Cloud, gcloud, Compute Engine, GKE, Cloud Storage e Cloud IAM são marcas comerciais da Google LLC. A OpenCert Academy não é afiliada nem endossada pelo Google.",
+  "rules": [
+    {
+      "id": "fw-allow-https",
+      "effect": "ALLOW",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:443",
+      "resource": "tag:web",
+      "enabled": true
+    },
+    {
+      "id": "fw-allow-ssh-iap",
+      "effect": "ALLOW",
+      "subject": "35.235.240.0/20",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "enabled": false
+    },
+    {
+      "id": "fw-legacy-ssh-any",
+      "effect": "ALLOW",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "enabled": true
+    },
+    {
+      "id": "fw-deny-ssh-public",
+      "effect": "DENY",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "Cliente público conecta em HTTPS 443",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:443",
+      "resource": "tag:web",
+      "expect": "ALLOW",
+      "explain": "HTTPS público para VMs com tag web está permitido."
+    },
+    {
+      "label": "SSH administrativo via Identity-Aware Proxy (IAP)",
+      "subject": "35.235.240.0/20",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "expect": "ALLOW",
+      "explain": "Habilite a regra da faixa IAP (35.235.240.0/20) para encaminhamento SSH seguro."
+    },
+    {
+      "label": "Internet pública tenta SSH direto 22",
+      "subject": "0.0.0.0/0",
+      "action": "tcp:22",
+      "resource": "tag:web",
+      "expect": "DENY",
+      "explain": "Desabilite a regra legada 0.0.0.0/0 de SSH e bloqueie acesso público."
+    }
+  ]
+}
+```
+
+## Pontos de atenção operacionais
 
 - **Acreditar que a VPC permite todo o tráfego interno por padrão.** Apenas a rede `default` traz essa regra. As VPCs personalizadas começam com negação de entrada.
 - **Usar tags como fronteiras de segurança.** Qualquer pessoa que pode editar uma instância pode adicionar uma tag. Use contas de serviço para as camadas sensíveis.
@@ -112,19 +206,10 @@ As políticas de firewall hierárquicas adicionam uma segunda camada para equipe
 - **Esperar que o Cloud NAT permita entrada.** Ele trata apenas fluxos iniciados de dentro para fora.
 - **Mesma prioridade para permissão e negação.** Em prioridade igual, a negação vence, então mantenha uma diferença intencional.
 
-## Foco do exame
-
+:::exam-lens O que o exame testa
 - Escreva uma regra a partir dos requisitos: direção, prioridade, alvo, origem e portas.
 - Conheça as regras implícitas e o efeito da prioridade.
 - Escolha alvos por conta de serviço para um isolamento mais forte do que o de tags.
 - Dê acesso de saída às VMs privadas com o Cloud NAT, e acesso administrativo com o IAP.
 - Use os Connectivity Tests e os logs de firewall para diagnosticar tráfego bloqueado.
-
-## Resumo
-
-- As regras de firewall são com estado, ordenadas por prioridade, e têm como padrão negar a entrada e permitir a saída.
-- Alvos por conta de serviço são mais difíceis de adulterar do que as tags de rede.
-- As rotas decidem o caminho; vence o destino mais específico.
-- O Cloud NAT dá acesso à internet somente de saída, sem IPs públicos.
-- O encaminhamento TCP do IAP e o OS Login substituem o SSH aberto.
-- Registre e teste as regras antes de culpar a aplicação.
+:::

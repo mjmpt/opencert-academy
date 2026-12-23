@@ -1,16 +1,36 @@
 ---
 id: ace-l-3.4b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-3.4]
 lang: ja
 title: "Cloud Logging: ログ バケット、シンク、監査ログ、クエリ"
 summary: "ログの検索とルーティングとして、Logging クエリ言語での検索、シンクによるルーティング、監査ログの種類、保持期間と除外設定を理解します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/logging/docs/routing/overview
+    title: "Routing and storage overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["sink"]
+  - url: https://cloud.google.com/logging/docs/audit
+    title: "Cloud Audit Logs overview (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["admin activity"]
+  - url: https://cloud.google.com/logging/docs/analyze/query-and-view
+    title: "Query and view logs (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["log"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 セキュリティ チームは先週の火曜日に誰がバケットを削除したかを尋ねており、すべての監査ログを本番プロジェクトの外で 1 年間保管することを求めています。プラットフォーム チームは分析のためにアプリケーション ログを BigQuery へ送信することを望んでおり、財務部門はあるサービスのデバッグ ログがサービス本体より高くついていることに気づきました。Logging を使用して答えを見つけ、データのルーティングと削減を行います。
+:::
 
-## 押さえておくべきこと
+## ログバケット、シンク、監査ログ、クエリ
 
 ### ログの流れ
 
@@ -51,7 +71,7 @@ summary: "ログの検索とルーティングとして、Logging クエリ言�
 
 **ログ エクスプローラー**は、演算子付きフィールドを使う **Logging クエリ言語** (例: `resource.type="gce_instance" AND severity>=ERROR AND timestamp>="2026-11-18T00:00:00Z"`) を使用します。**Log Analytics** はバケットをアップグレードしてログに対して SQL を実行し、BigQuery にリンクできるようにします。誰がどのログを閲覧できるかは IAM で制御します (`roles/logging.viewer`、Data Access ログ用の `roles/logging.privateLogViewer`、`roles/logging.admin`)。**ログ ビュー**はバケットの一部へのアクセスを制限します。
 
-## 実際の仕組み
+## ログストリームを振り分け・抽出する
 
 誰がバケットを削除したかを調べます。
 
@@ -124,7 +144,7 @@ gcloud projects set-iam-policy ecom-web-prod-4821 policy.json
 
 最後にプライバシーを保護します。ログには不注意なコードによって書き込まれた個人データ、トークン、パスワードが含まれることがあります。Sensitive Data Protection でログを検査および匿名化でき、ログ ビューで機密フィールドを閲覧できるユーザーを制限できます。開発者は決済や医療などのフローでリクエスト ボディ全体をログに出力しないようにします。
 
-## よくある落とし穴
+## 運用上の注意点
 
 - **ライター ID への権限付与を忘れる。** シンクは存在してもログが一切届きません。
 - **デフォルトで Data Access ログが記録されていると思い込む。** ほとんどのサービスではオフであり、有効化すると課金されます。
@@ -133,19 +153,22 @@ gcloud projects set-iam-policy ecom-web-prod-4821 policy.json
 - **`_Required` の保持期間を短縮できると思い込む。** 400 日で固定されています。
 - **全員に `logging.admin` を付与する。** 閲覧用ロールとログ ビューを使用します。
 
-## 試験のポイント
+:::warning Cloud Audit Logsはcategoryごとに保持と費用が異なる
+**Admin Activity** audit logは常に有効で追加料金がかかりません。IAMやresourceを誰が作成、削除、変更したかを記録します。**Data Access** audit logは既定では無効です (BigQueryを除く)。読み取りlogは大量になりingestion費用が大きくなるため、機密bucketやsecretに絞って有効にします。
+:::
 
+:::predict Security teamはproduction IAM変更とadmin activity logをすべて、security teamが所有する別のimmutable archive projectへ5年間exportするよう求めています。logを自動転送するにはどうしますか。
+対象audit logに一致するinclude filterを持つ**log sink**を作り、destinationを中央security project内の**Cloud Storage bucket** (Retention Lock付き) または**BigQuery dataset**にします。sinkのwriter identityにdestinationへのpermissionを付与します。
+:::
+
+`_Default` sink内のdebug logのような大量logには**exclusion filter**を慎重に適用します。incident再構成に必要なAdmin ActivityとSystem Event audit logは除外しません。
+
+projectをまたぐdestinationへのsink作成時はwriter identityのpermissionを確認します。write access不足でaudit logが気付かれずに落ちるのを防ぎます。
+
+:::exam-lens 試験で問われるポイント
 - Admin Activity 監査ログを使用して「誰が何をしたか」を特定します。
 - 適切なフィルターと宛先でシンクを作成し、そのライター ID に権限を付与します。
 - デフォルト バケット、保持期間、およびデフォルトで有効な監査ログの種類を把握します。
 - 除外設定と保持期間の短縮でコストを削減します。
 - 目的に応じて適切なログ宛先を選択します。
-
-## まとめ
-
-- ログ ルーターはフィルターに従ってエントリをバケットやシンクへ送信します。
-- Admin Activity ログは常に有効であり、Data Access ログは明示的な有効化が必要です。
-- 集約シンクはフォルダーや組織全体のログを一元化します。
-- シンクには宛先に対する権限を持つライター ID が必要です。
-- 除外フィルターと保持期間の設定によってコストを制御します。
-- クエリには Logging クエリ言語を使用し、Log Analytics を使うと SQL で分析できます。
+:::

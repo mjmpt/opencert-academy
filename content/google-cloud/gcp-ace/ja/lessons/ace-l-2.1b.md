@@ -1,16 +1,36 @@
 ---
 id: ace-l-2.1b
 exam: gcp-ace
+exam_version: "exam guide current on 2026-11-22 (PDF carries no date)"
+objective_ids: [ace-2.1]
 lang: ja
 title: "Google Kubernetes Engine: Autopilot、Standard、およびワークロード"
 summary: "GKE クラスタを計画して作成し、Autopilot または Standard を選択し、kubectl を使用してワークロードをデプロイして公開します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/choose-cluster-mode
+    title: "Compare GKE Autopilot and Standard (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["autopilot", "standard"]
+  - url: https://cloud.google.com/kubernetes-engine/docs/how-to/creating-an-autopilot-cluster
+    title: "Create an Autopilot cluster (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["gcloud container clusters create-auto"]
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler
+    title: "Horizontal Pod autoscaling (Google Cloud)"
+    checked: 2026-11-23
+    expect: ["horizontal pod autoscaler"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 運用シナリオ
 小売業者のカタログ サービスはコンテナとしてパッケージ化されており、複数のレプリカを実行し、ダウンタイムなしで新しいバージョンを展開し、販売中に拡張する必要があります。チームには Kubernetes の経験がほとんどなく、ノードの管理を望んでいません。GKE モードを選択し、クラスタを作成し、サービスをデプロイして、ロードバランサを通じてインターネットに公開する必要があります。
+:::
 
-## 押さえておくべきこと
+## GKE Autopilot、Standard、主要ワークロード
 
 ### GKE が提供するもの
 
@@ -44,7 +64,7 @@ Autopilot は、ほとんどのワークロードで推奨されるデフォル�
 
 3 つのレベルが存在します。HPA は Pod をスケーリングします。Standard モードでは、Pod をスケジュールできない場合に **クラスター オートスケーラー** がノード プール内のノードを追加または削除します。Autopilot では、Pod がスケジュールされるとノードが自動的にプロビジョニングされます。**Vertical Pod Autoscaler** は、Pod のリソース リクエストを調整します。
 
-## 実際の仕組み
+## GKE ワークロードを展開して公開する
 
 リージョンに Autopilot クラスターを作成します。
 
@@ -132,7 +152,70 @@ GKE はコントロール プレーンとノードを自動でアップグレー
 
 Cloud Run の方がシンプルなのに、なぜ GKE を実行する必要があるのかとよく質問されます。端的な答えは制御性です。GKE は、サイドカーを伴う多数の連携サービス、カスタム ネットワーク ポリシー、永続ボリュームを備えた StatefulSet、プール全体でスケジュールされる GPU、または既存の Kubernetes ツールチェーン (Helm チャート、オペレーター) を必要とするワークロードに適しています。HTTP リクエストに応答するステートレス コンテナであれば、通常は Cloud Run の方が手間がかかりません。試験では、Kubernetes オブジェクト、ノード プール、または kubectl に言及する要件は GKE を示し、インフラストラクチャ管理不要やゼロへのスケーリングを求める要件は Cloud Run を示します。
 
-## よくある落とし穴
+```oca-walkthrough
+{
+  "id": "ace-l-2-1b-gke-deployment",
+  "mode": "flow",
+  "platform": "Google Kubernetes Engine (GKE)",
+  "title": "GKE ロールアウトフロー: Deployment、ReplicaSet、Pod、Service",
+  "caption": "GKE Autopilot/Standard で宣言的 Deployment が ReplicaSet と Pod を管理し Service 背後で公開する流れ。",
+  "trademark": "Google Cloud ドキュメントに基づくシミュレーションです。Google Cloud、gcloud、Compute Engine、GKE、Cloud Storage、Cloud IAM は Google LLC の商標です。OpenCert Academy は Google と提携または推奨されていません。",
+  "nodes": [
+    {
+      "id": "dep",
+      "label": "Deployment",
+      "sub": "レプリカ数とイメージ"
+    },
+    {
+      "id": "rs",
+      "label": "ReplicaSet",
+      "sub": "バージョン管理テンプレート"
+    },
+    {
+      "id": "pod",
+      "label": "Pods",
+      "sub": "GKE ノード上に配置"
+    },
+    {
+      "id": "svc",
+      "label": "Service / LB",
+      "sub": "安定した転送"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Deployment 適用",
+      "note": "コンテナイメージ更新により Deployment に新しいリビジョンが作成されます。",
+      "activeNodes": [
+        "dep"
+      ]
+    },
+    {
+      "label": "2. ReplicaSet 起動",
+      "note": "既存 Pod を健全なまま維持しながら新 ReplicaSet を作成してスケールします。",
+      "activeNodes": [
+        "rs"
+      ]
+    },
+    {
+      "label": "3. Pod 配置と検証",
+      "note": "GKE が Pod を配置し(Autopilot は計算資源を自動確保)、readiness probe 成功を待ちます。",
+      "activeNodes": [
+        "pod"
+      ]
+    },
+    {
+      "label": "4. Service 経由転送",
+      "note": "Ready な Pod のみが EndpointSlice に加わり、無停止でトラフィックが移行します。",
+      "activeNodes": [
+        "svc"
+      ]
+    }
+  ]
+}
+```
+
+## 運用上の注意点
 
 - **Autopilot でリソース リクエストを省略すること。** Autopilot はデフォルト値を設定し、リクエストに基づいて課金します。リクエストが欠落しているか小さすぎると、スロットリングや予期しない結果につながります。
 - **本番環境にゾーン クラスターを選択すること。** ゾーン障害が発生するとコントロール プレーンとノードの両方が停止します。本番環境にはリージョン クラスターを使用してください。
@@ -141,19 +224,24 @@ Cloud Run の方がシンプルなのに、なぜ GKE を実行する必要が�
 - **リージョン クラスターで `--num-nodes` がゾーンあたりの数であることを忘れること。** コストとクォータがゾーン数倍に増えます。
 - **多数のサービスがある場合にすべて LoadBalancer で直接公開すること。** 1 つの Ingress または Gateway で複数のホストを提供できます。
 
-## 試験のポイント
+:::warning Autopilotはsecurityとresourceのベストプラクティスを自動適用する
+**GKE Autopilot**ではGoogleがworker node、scaling、patch、node OS securityを管理します。料金は要求したPodのCPU、memory、ephemeral storageに基づきます。privileged containerや一部のhost-level customizationには制限があります。custom node pool、専用kernel module、node単位の直接調整がworkloadに明確に必要な場合に**GKE Standard**を選びます。
+:::
 
+:::predict **Autopilot** modeのGKE workloadをdeployすると、YAMLのsyntax checkは通ったのにPodが`Pending`のままです。最初に何を確認すれば、原因を早く絞れますか。
+`kubectl describe pod`を実行し、scheduling eventを調べます。Autopilotでは互換性のないresource比率、未対応のhost option、projectのCPU/GPU quota超過があると、requestの修正またはcapacity上限の解消までworkloadが`Pending`になります。
+:::
+
+production trafficに向けてGKE clusterを準備するときは、**VPC-native (alias IP)** networkingを有効にします。Podがnode-level service account keyなしで安全に認証できるよう**Workload Identity Federation for GKE**も有効にし、worker VMがpublic IPを持たないよう**private node**を使います。stagingとproduction間を移るとき、`kubectl` contextをclusterごとに明確に切り替えます。
+
+cluster作成時にGKE release channel (`Rapid`、`Regular`、`Stable`)を確認し、control planeとnode poolのupgradeを、試験済みKubernetes minor versionに沿って予測可能に進めます。想定外の緊急upgradeを避けます。
+
+毎月GKE node poolのutilizationとbin-packing効率を確認します。cluster autoscalerがproject quotaに当たる前に、過剰provisionされたworkloadを適正化します。
+
+:::exam-lens 試験で問われるポイント
 - ノード制御、運用負荷、コスト モデルの要件から Autopilot と Standard のいずれかを選択します。
 - クラスターを作成し、認証情報を取得して、kubectl で Deployment と Service をデプロイします。
 - 可用性を確保するため、ゾーンではなくリージョンを選択します。
 - HPA (Pod) とクラスター オートスケーラー (ノード) を区別します。
 - 問題のあるリリースに対してロールアウトおよびロールバック コマンドを使用します。
-
-## まとめ
-
-- GKE は Kubernetes コントロール プレーンを管理し、Autopilot はノードも管理します。
-- Autopilot は Pod のリクエストに基づいて課金され、デフォルトでセキュリティが強化されています。Standard はノードの細かな制御を提供します。
-- 本番環境の可用性を確保するには、リージョン クラスターを使用します。
-- Deployment、Service、HPA でロールアウト、公開、スケーリングをカバーできます。
-- 保存されたキーではなく、Workload Identity Federation for GKE でワークロードを認証します。
-- リリースが失敗した場合は、`kubectl rollout undo` でロールバックします。
+:::
