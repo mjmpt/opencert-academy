@@ -65,7 +65,7 @@ T 패밀리 인스턴스는 유휴 상태일 때 CPU 크레딧을 적립하고 �
 
 유전체학 연구소를 개선하는 절차는 다음과 같습니다.
 
-1. 인메모리 분석: `m6i.4xlarge`에서 `r7i.8xlarge` 또는 `x2idn` 인스턴스로 이동합니다. CloudWatch 에이전트로 측정한 결과 CPU는 20%인데 메모리 사용률이 95%였다면 메모리 병목을 의미합니다.
+1. 인메모리 분석: `m6i.4xlarge`에서 `r7i.24xlarge` 인스턴스로 이동합니다. CloudWatch 에이전트로 측정한 결과 CPU는 20%인데 메모리 사용률이 95%였다면 메모리 병목을 의미합니다. 768 GiB 메모리로 600 GB 데이터세트와 필요한 여유 공간을 확보할 수 있는지 확인합니다.
 2. 시뮬레이션: 클러스터 배치 그룹을 생성하고 단일 AZ에 EFA를 갖춘 64개의 `hpc7a` 또는 `c7gn` 인스턴스를 시작합니다. 공유 데이터에는 FSx for Lustre를 사용합니다.
 3. 포털: Auto Scaling 그룹에서 `t4g.medium` 인스턴스(Graviton, 버스트 가능)를 사용하고, 07:30에 최소 용량을 높이는 예약 작업과 CPU 45% 대상 추적 정책을 설정합니다.
 4. 매달 Compute Optimizer 결과를 검토합니다.
@@ -79,7 +79,7 @@ aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --c
 시작하기 전에 다음 명령으로 인스턴스 세부 정보를 확인하십시오.
 
 ```bash
-aws ec2 describe-instance-types --instance-types r7i.8xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+aws ec2 describe-instance-types --instance-types r7i.24xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
 ```
 
 인스턴스 유형이나 크기 조정 정책을 변경한 후에는 이전과 동일한 부하 테스트를 사용해 결과를 측정하여 성능 향상이 실제인지 확인하십시오.

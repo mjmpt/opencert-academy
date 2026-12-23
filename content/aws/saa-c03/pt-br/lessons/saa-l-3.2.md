@@ -65,7 +65,7 @@ Os grupos do Auto Scaling, vistos antes, adicionam e removem capacidade. Para de
 
 Corrigindo o laboratório de genômica:
 
-1. Análise em memória: migre de `m6i.4xlarge` para uma instância `r7i.8xlarge` ou `x2idn`. Meça com o agente do CloudWatch: o uso de memória estava em 95%, enquanto a CPU estava em 20%, o que mostra um gargalo de memória.
+1. Análise em memória: migre de `m6i.4xlarge` para uma instância `r7i.24xlarge`. Meça com o agente do CloudWatch: o uso de memória estava em 95%, enquanto a CPU estava em 20%, o que mostra um gargalo de memória. Confirme se os 768 GiB dão folga suficiente para os 600 GB de dados em memória.
 2. Simulação: crie um grupo de posicionamento em cluster e lance 64 instâncias `hpc7a` ou `c7gn` com EFA em uma única AZ. Use o FSx for Lustre para os dados compartilhados.
 3. Portal: use instâncias `t4g.medium` (Graviton, de rajada) em um grupo do Auto Scaling, com uma ação programada que eleve a capacidade mínima às 07:30 e rastreamento de alvo na CPU de 45%.
 4. Revise as recomendações do Compute Optimizer todo mês.
@@ -79,7 +79,7 @@ aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --c
 Confira os detalhes da instância antes de lançar com:
 
 ```bash
-aws ec2 describe-instance-types --instance-types r7i.8xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+aws ec2 describe-instance-types --instance-types r7i.24xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
 ```
 
 Meça o resultado após qualquer mudança de tipo de instância ou de política de escalonamento, usando o mesmo teste de carga de antes, para saber que o ganho é real.

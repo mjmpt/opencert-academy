@@ -17,13 +17,13 @@ El rendimiento del almacenamiento tiene varias dimensiones: **IOPS** (operacione
 
 ### Amazon EBS
 
-EBS proporciona volúmenes de bloques conectados por red para EC2 en una zona de disponibilidad, con replicación duradera dentro de esa AZ y instantáneas para copias de seguridad. Familias de volúmenes:
+EBS proporciona almacenamiento en bloques para EC2. Los volúmenes de una sola AZ replican los datos dentro de esa AZ. Los volúmenes gp3 e io2 Multi-AZ compatibles replican de forma síncrona a una AZ de espera. La réplica en espera admite lecturas y escrituras después de la conmutación por error. Las instantáneas ofrecen puntos de recuperación.
 
 | Tipo | Soporte | Punto fuerte | Uso |
 |---|---|---|---|
-| gp3 | SSD | Base de 3.000 IOPS y 125 MiB/s, IOPS y rendimiento configurables de forma independiente del tamaño, hasta 16.000 IOPS | Opción por defecto para la mayoría de cargas, volúmenes de arranque |
+| gp3 | SSD | Base de 3.000 IOPS y 125 MiB/s. Hasta 80.000 IOPS y 2.000 MiB/s con el tamaño y aprovisionamiento requeridos en las Regiones de AWS. Outposts tiene límites propios. | Opción por defecto para la mayoría de cargas, volúmenes de arranque |
 | gp2 | SSD | IOPS ligadas al tamaño (créditos de ráfaga), más antiguo | Heredado, migrar a gp3 |
-| io2 e io2 Block Express | SSD | IOPS aprovisionadas, máxima durabilidad, latencia de submilisegundos, io2 hasta 64.000 IOPS (Block Express más) | Bases de datos críticas con IOPS sostenidas |
+| io2 Block Express | SSD | Todos los volúmenes io2 usan Block Express. En instancias Nitro compatibles alcanzan hasta 256.000 IOPS y 4.000 MiB/s según la configuración. | Bases de datos críticas con IOPS sostenidas |
 | io1 | SSD | IOPS aprovisionadas, más antiguo | Heredado |
 | st1 | HDD | Bajo coste, optimizado para rendimiento | Big data, procesamiento de registros, secuencial |
 | sc1 | HDD | HDD en frío de menor coste | Acceso poco frecuente, secuencial de gran tamaño |
@@ -94,7 +94,7 @@ Compare el rendimiento con una herramienta como `fio` que coincida con el tamañ
 - **Guardar datos importantes en almacenamiento de instancia.** Desaparecen con la instancia.
 - **Usar HDD para E/S aleatoria.** st1 y sc1 están diseñados para rendimiento secuencial.
 - **Seguir en gp2 por costumbre.** gp3 suele ser más barato y más predecible.
-- **Pensar en una sola AZ.** Un volumen EBS vive en una AZ. Comparta datos entre AZ con EFS o FSx Multi-AZ, o replíquelos en la capa de aplicación.
+- **Planificar la conmutación de la aplicación.** Con un volumen EBS Multi-AZ, verifique la instancia, el sistema de archivos y el arranque en la segunda AZ. Para compartir archivos simultáneamente entre AZ, evalúe EFS o FSx.
 
 ## Enfoque del examen
 
@@ -110,5 +110,5 @@ Compare el rendimiento con una herramienta como `fio` que coincida con el tamañ
 - El almacenamiento de instancia es rápido pero efímero.
 - EFS es un sistema NFS compartido y elástico. FSx cubre las necesidades de Windows, Lustre, ONTAP y OpenZFS.
 - Los límites de la instancia limitan el rendimiento de EBS.
-- EBS es por AZ. Use EFS o FSx para el acceso compartido entre AZ.
+- Use EFS o FSx para el acceso simultáneo a archivos entre varias AZ.
 - Asocie el almacenamiento al patrón de acceso y, después, mida.

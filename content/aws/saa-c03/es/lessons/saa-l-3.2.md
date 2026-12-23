@@ -64,7 +64,7 @@ Los grupos de Auto Scaling, vistos antes, añaden y quitan capacidad. Para el re
 
 Corrección del laboratorio de genómica:
 
-1. Análisis en memoria: pase de `m6i.4xlarge` a una instancia `r7i.8xlarge` o `x2idn`. Mida con el agente de CloudWatch: el uso de memoria era del 95 por ciento mientras la CPU estaba al 20 por ciento, lo que muestra un cuello de botella de memoria.
+1. Análisis en memoria: pase de `m6i.4xlarge` a una instancia `r7i.24xlarge`. Mida con el agente de CloudWatch: el uso de memoria era del 95 por ciento mientras la CPU estaba al 20 por ciento, lo que muestra un cuello de botella de memoria. Compruebe que sus 768 GiB dejan margen sobre los 600 GB de datos en memoria.
 2. Simulación: cree un grupo de ubicación de tipo cluster y lance 64 instancias `hpc7a` o `c7gn` con EFA en una sola AZ. Use FSx para Lustre para los datos compartidos.
 3. Portal: use instancias `t4g.medium` (Graviton, de ráfagas) en un grupo de Auto Scaling con una acción programada que suba la capacidad mínima a las 07:30 y un seguimiento de destino sobre la CPU del 45 por ciento.
 4. Revise las recomendaciones de Compute Optimizer cada mes.
@@ -78,7 +78,7 @@ aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --c
 Compruebe los detalles de la instancia antes de lanzar con:
 
 ```bash
-aws ec2 describe-instance-types --instance-types r7i.8xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+aws ec2 describe-instance-types --instance-types r7i.24xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
 ```
 
 Mida el resultado después de cualquier cambio de tipo de instancia o de política de escalado, con la misma prueba de carga que antes, para saber que la mejora es real.

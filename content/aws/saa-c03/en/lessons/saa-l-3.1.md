@@ -5,135 +5,108 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-3.1]
 lang: en
 title: "High-performing block and file storage: EBS, instance store, EFS and FSx"
-summary: "Match block and file storage to performance needs: EBS volume types, instance store, EFS throughput modes and the FSx family."
+summary: "Separate IOPS, throughput, latency, sharing and failure requirements before choosing block or file storage."
 origin: ai-draft
 sources:
-  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
     title: "Amazon EBS volume types"
-    checked: 2026-11-23
-    expect: ["gp3", "io2", "st1", "sc1"]
+    checked: 2026-12-23
+    expect: ["80,000", "256,000", "st1", "sc1"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html
+    title: "Amazon EBS General Purpose SSD volumes"
+    checked: 2026-12-23
+    expect: ["125 mib/s", "500 iops per gib"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html
+    title: "Amazon EBS Provisioned IOPS SSD volumes"
+    checked: 2026-12-23
+    expect: ["block express", "april 30, 2025"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "synchronously replicates"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-volumes.html
+    title: "AWS CLI reference: ec2 describe-volumes"
+    checked: 2026-12-23
+    expect: ["volume-id", "throughput"]
   - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html
     title: "Amazon EC2 instance store"
-    checked: 2026-11-23
-    expect: ["instance store"]
+    checked: 2026-12-23
+    expect: ["instance store", "temporary"]
   - url: https://docs.aws.amazon.com/efs/latest/ug/performance.html
     title: "Amazon EFS performance"
-    checked: 2026-11-23
-    expect: ["bursting", "elastic", "provisioned"]
+    checked: 2026-12-23
+    expect: ["elastic", "provisioned", "bursting"]
   - url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html
     title: "What is Amazon FSx for Windows File Server?"
-    checked: 2026-11-23
-    expect: ["fsx"]
+    checked: 2026-12-23
+    expect: ["smb", "active directory"]
+  - url: https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html
+    title: "What is Amazon FSx for Lustre?"
+    checked: 2026-12-23
+    expect: ["lustre", "amazon s3"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief The team has four distinct storage requests
+An analytics company runs a PostgreSQL database on EC2. Its small random writes require stable latency during peak demand. Batch workers need throughput for large sequential files. Linux application servers in several AZs need to mount one report directory concurrently. A Windows team needs SMB access controlled by Active Directory. The purchasing request calls all four workloads fast storage. The change ticket needs a separate performance and access target for each.
+:::
 
-A trading analytics company runs a PostgreSQL database on EC2 that needs steady, very low latency disk I/O. Its batch jobs write large log files sequentially. Twenty application servers in three AZs need a shared directory for reports, and a Windows team needs an SMB file share with Active Directory permissions. A single "fast disk" answer does not cover all four needs, and you must choose a storage type for each.
+## Define the unit of performance and the sharing model
 
-## What you need to know
+IOPS counts operations per second. Throughput measures bytes per second. Latency measures how long an operation takes. If an application issues 18,000 operations per second with an average size of 16 KiB, the bandwidth is about 281 MiB/s under that simplified workload. Check both numbers because hitting one limit can result in fewer completed operations than the application expects. At a different request size, the same number of operations can move more or less data. Measure the read and write mix, queue depth and percentile latency.
 
-### Characteristics that drive the choice
+A block device presents a volume to an operating system. A file service exposes a shared set of paths through a protocol such as NFS or SMB. Decide whether processes on different machines need concurrent read and write access to one directory. Attaching a block volume is a different operation and does not create shared file semantics. Even a clustered system that supports a shared block device needs coordination appropriate for its file system and workload.
 
-Storage performance has several dimensions: **IOPS** (operations per second, important for small random reads and writes such as databases), **throughput** (MB/s, important for large sequential transfers such as logs and analytics), **latency** (time per operation) and **scalability** (how large and how many clients). Access type matters too: block (one host, raw volume), file (shared, POSIX or SMB semantics) and object (HTTP, covered next lesson).
-
-### Amazon EBS
-
-EBS provides network-attached block volumes for EC2 in one AZ, with durable replication within that AZ and snapshots for backup. Volume families:
-
-| Type | Medium | Strength | Use |
-|---|---|---|---|
-| gp3 | SSD | Baseline 3,000 IOPS and 125 MiB/s, IOPS and throughput configurable independently of size, up to 16,000 IOPS | Default for most workloads, boot volumes |
-| gp2 | SSD | IOPS tied to size (burst credits), older | Legacy, migrate to gp3 |
-| io2 and io2 Block Express | SSD | Provisioned IOPS, highest durability, sub-millisecond latency, io2 up to 64,000 IOPS (Block Express more) | Critical databases with sustained IOPS |
-| io1 | SSD | Provisioned IOPS, older | Legacy |
-| st1 | HDD | Low-cost throughput-optimized | Big data, log processing, sequential |
-| sc1 | HDD | Lowest cost cold HDD | Infrequent access, large sequential |
-
-Rules of thumb: choose gp3 unless you can show a need for more than the gp3 maximum IOPS or for Multi-Attach, then io2. Choose st1 for streaming sequential workloads, and sc1 only for cold data. HDD volumes cannot be boot volumes. Performance is also capped by the **instance**: an EC2 instance has its own EBS bandwidth and IOPS limits, so a fast volume on a small instance is wasted. **EBS-optimized** instances give dedicated bandwidth. You can modify volume type, size and IOPS on a live volume (Elastic Volumes). **Multi-Attach** on io1 and io2 lets several Nitro instances in the same AZ attach one volume for clustered applications. Snapshots are incremental, and **Fast Snapshot Restore** removes the first-access latency when creating volumes from snapshots.
-
-### EC2 instance store
-
-Instance store is disk physically attached to the host. It offers very high IOPS and throughput at no extra charge (NVMe SSD on storage optimized instances), but the data is **ephemeral**: it is lost if the instance stops, hibernates or the hardware fails. Use it for caches, buffers, scratch space and replicated data stores such as Cassandra or Kafka where the application tolerates the loss of a node. Never use it as the only copy of important data.
-
-### Amazon EFS
-
-Amazon EFS is a managed, elastic NFS file system for Linux, shared by thousands of clients across AZs. It grows and shrinks automatically. Key choices:
-
-- **Throughput modes**: **Elastic** (automatically scales throughput with the workload, the recommended default for spiky or unpredictable patterns), **Provisioned** (you set throughput independent of size) and **Bursting** (throughput scales with the size of data stored).
-- **Performance mode**: General Purpose (lowest latency, recommended) and Max I/O for highly parallel workloads, in older configurations.
-- **Storage classes**: Standard, Standard-IA, Archive and One Zone variants, with lifecycle management to move cold files.
-- Mount with the `efs` mount helper over TLS, with mount targets in each AZ and security groups.
-
-EFS works with EC2, containers on ECS and EKS, and Lambda. It has higher latency per operation than EBS, so a database engine on EFS is usually the wrong choice.
-
-### Amazon FSx
-
-FSx provides fully managed file systems built on popular technologies:
-
-| Service | Protocol and feature | Choose when |
+| Workload | Candidate | What the team should test |
 |---|---|---|
-| FSx for Windows File Server | SMB, Active Directory, DFS, Windows ACLs, Multi-AZ | Windows applications, user shares, SQL Server shared storage |
-| FSx for Lustre | Parallel file system, sub-millisecond latency, hundreds of GB/s throughput, links to S3 | HPC, machine learning, media rendering |
-| FSx for NetApp ONTAP | NFS, SMB, iSCSI, snapshots, cloning, tiering | Migrating NetApp workloads, multi-protocol |
-| FSx for OpenZFS | NFS, snapshots, cloning, low latency | Migrating ZFS or Linux file servers |
+| EC2 boot disk or general block workload | EBS gp3 | Volume and instance IOPS and throughput limits |
+| Sustained transaction I/O with a tight latency target | EBS io2 Block Express on a compatible instance | Write latency and throughput at the tested queue depth |
+| Large sequential files on EBS | EBS st1 if the throughput profile fits | Performance across the whole run, including burst balance |
+| Temporary scratch data that can be regenerated | EC2 instance store | Rebuild time and behavior when a worker disappears |
+| Concurrent access to a Linux report directory across AZs | Regional Amazon EFS | NFS mounting, operation latency and throughput mode |
+| Windows users sharing files with directory identities | Amazon FSx for Windows File Server | SMB path, Active Directory permissions and required availability |
+| Distributed compute files with a Lustre interface and S3 integration | Amazon FSx for Lustre | Throughput during parallel processing and how output is persisted |
 
-### Choosing
+## Compare EBS configurations with the real instance limits
 
-| Requirement | Pick |
-|---|---|
-| Boot volume, general database | EBS gp3 |
-| Highest sustained IOPS, mission-critical database | EBS io2 |
-| Large sequential throughput at low cost | EBS st1 |
-| Temporary very fast scratch | Instance store |
-| Shared Linux file system across AZs | EFS |
-| Windows SMB with AD | FSx for Windows File Server |
-| HPC scratch tied to S3 | FSx for Lustre |
-| Mixed NFS, SMB and iSCSI from NetApp | FSx for ONTAP |
+The [EBS gp3 reference](https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html) lists 3,000 baseline IOPS and 125 MiB/s baseline throughput. The current AWS Region maxima can reach 80,000 IOPS and 2,000 MiB/s with sufficient volume size and the required provisioning ratios. AWS Outposts has separate limits. Raising provisioned performance is separate from enlarging the logical disk, subject to those limits. For example, at 500 IOPS per GiB, the full 80,000 IOPS ceiling requires at least 160 GiB of capacity. The rule helps the team spot when a very small test volume cannot reach the requested value.
 
-## How it works in practice
+AWS documents that all io2 volumes, including earlier volumes, use the Block Express architecture. On compatible Nitro-based instances, io2 can support up to 256,000 IOPS and 4,000 MiB/s under the documented conditions. The [EBS volume type table](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) also distinguishes older gp2 and io1 limits. Use instance bandwidth and IOPS ceilings in the design. Adding more provisioned volume performance cannot make a smaller instance deliver beyond its EBS limits. Test the database and any adjacent volumes together if they share the instance's EBS bandwidth.
 
-For the analytics company:
+A single-AZ volume stores its data redundantly within its AZ. Where supported, gp3 and io2 Multi-AZ volumes synchronously replicate to a separate standby AZ. The standby replica cannot be used for reads or writes until failover. Provision and rehearse the application and instance recovery path in the standby AZ. Measure write latency from the cross-AZ copy path, and use snapshots or other recovery points for logical data loss. An active and standby volume pair serves a different purpose from an EFS file system accessed concurrently by EC2 clients in both AZs.
 
-1. Put the PostgreSQL data on an io2 volume sized for the working set, with 20,000 provisioned IOPS, on an EBS-optimized instance whose EBS limits are above that number. Put WAL on a separate gp3 volume.
-2. Put batch logs on an st1 volume attached to the batch instance, since writes are large and sequential.
-3. Create an EFS file system with Elastic throughput and mount targets in three AZs. Mount it on all 20 servers for shared reports.
-4. Create an FSx for Windows File Server Multi-AZ file system joined to the company Active Directory for the SMB share.
-5. Use instance store on the cache nodes for temporary query results and rebuild it from the database on failure.
+## Inspect the EBS configuration used in the test
+
+The [AWS CLI describe-volumes examples](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-volumes.html#examples) include selecting volumes and projecting output fields. This read-only version uses the volume ID directly to inspect the provisioned IOPS, throughput and attachment zone. Replace the illustrative volume ID and Region with a sandbox resource.
 
 ```bash
-aws ec2 create-volume --availability-zone eu-west-1a --volume-type io2 --size 500 --iops 20000 --encrypted
-aws ec2 modify-volume --volume-id vol-0abc1234 --volume-type gp3 --iops 6000 --throughput 250
-sudo mount -t efs -o tls fs-0123456789abcdef0:/ /mnt/reports
+aws ec2 describe-volumes --region eu-west-1 \
+  --volume-ids vol-0123456789abcdef0 \
+  --query 'Volumes[0].{Type:VolumeType,SizeGiB:Size,IOPS:Iops,ThroughputMiBs:Throughput,AZ:AvailabilityZone}' \
+  --output json
 ```
 
-Benchmark with a tool such as `fio` that matches the application's block size and queue depth, and watch the CloudWatch metrics `VolumeQueueLength` and `BurstBalance` (gp2 and HDD) to see saturation.
+This simulated gp3 configuration illustrates an intentionally under-provisioned setup for the stated I/O rate. If the application needs 18,000 IOPS and about 281 MiB/s, the observed workload exceeds both provisioned settings below.
 
-## Common pitfalls
+```json
+{"Type": "gp3", "SizeGiB": 256, "IOPS": 12000, "ThroughputMiBs": 250, "AZ": "eu-west-1a"}
+```
 
-- **Buying IOPS the instance cannot deliver.** Check the instance's EBS limits.
-- **Using EFS for a transactional database.** Latency per operation is too high.
-- **Putting important data on instance store.** It disappears with the instance.
-- **Using HDD for random I/O.** st1 and sc1 are built for sequential throughput.
-- **Staying on gp2 out of habit.** gp3 is usually cheaper and more predictable.
-- **Single-AZ thinking.** An EBS volume lives in one AZ. Share data across AZs with EFS or FSx Multi-AZ, or replicate at the application layer.
+Before paying for io2, compare a properly sized gp3 configuration with io2 using the same representative test. Check whether each meets the latency requirement as well as the operation rate. Run the test against a disposable training volume with the relevant read and write mix. Store the observed percentile latency, operation count, bandwidth and the EC2 instance type with the result. Add a check with the other attached volumes active so the team can see contention at the instance level.
 
-## Exam focus
+For a batch process that streams large blocks, record throughput over the entire input instead of the strongest minute. Compare the sustained rate with the time needed to finish processing. Suppose the team reads 1,024 GiB and puts one hour aside for that transfer. The disk path needs an average of around 291 MiB/s just to read the input. If reading and writing share the same path, add the amount written and leave time for application work. Compare the result after warming the file cache and with data large enough to expose slower storage behavior. The two results answer different questions about the workload.
 
-- Select the EBS volume type from IOPS, throughput, latency and cost needs.
-- Identify when instance store, EFS, FSx for Windows or FSx for Lustre fits.
-- Know the limits of EBS attached to a single AZ and instance performance caps.
-- Choose EFS throughput mode for spiky workloads (Elastic).
-- Recognize storage that can scale to meet future needs.
+## Verify the file path and failure behavior
 
-## Summary
+For the Linux report directory, place a Regional Amazon EFS mount target in each AZ with clients. Choose Elastic throughput when the activity varies and the team wants throughput to follow demand, or assess provisioned or bursting throughput when the usage pattern fits their operating model. Mount the directory from two different subnets and check whether both can read and write an expected report. Verify ownership and permissions using the application identity. If the report clients are Windows and authentication relies on Active Directory, test the intended SMB access with FSx for Windows File Server.
 
-- gp3 is the default SSD, io2 serves sustained high IOPS, st1 and sc1 serve sequential and cold data.
-- Instance store is fast but ephemeral.
-- EFS is a shared elastic NFS system. FSx covers Windows, Lustre, ONTAP and OpenZFS needs.
-- Instance limits cap EBS performance.
-- EBS is per AZ. Use EFS or FSx for multi-AZ shared access.
-- Match storage to the access pattern, then measure.
+Record the time to open a report and the time to read its contents. A large file transfer measures throughput, while listing and opening many small reports also exercises metadata operations.
+
+Instance store is a temporary block device attached to the host. A scratch workspace can use it when the application can reconstruct its outputs from durable input. A scheduled copy at the end of a run is insufficient if the worker can disappear before that point and the business needs the intermediate state. Use an application-level checkpoint in durable storage and rehearse the restart. For a distributed job that needs a shared high-throughput parallel file system and associated S3 data, evaluate FSx for Lustre with the expected number of clients and test how to save the resulting data.
+
+:::exam-lens Match I/O and access requirements to the storage type
+Check IOPS, throughput and latency independently on the volume and the instance. Use block storage for a block device and EFS or a suitable FSx service when the clients need concurrent access to shared files. Verify AZ resilience separately from concurrent access and point-in-time recovery.
+:::

@@ -65,7 +65,7 @@ T 系列執行個體在閒置時累積 CPU 點數，並在負載時消耗點數�
 
 針對基因體實驗室的調整如下：
 
-1. 記憶體內分析：從 `m6i.4xlarge` 移轉至 `r7i.8xlarge` 或 `x2idn` 執行個體。使用 CloudWatch 代理程式量測：記憶體使用率達 95% 而 CPU 僅 20%，這明確顯示存在記憶體瓶頸。
+1. 記憶體內分析：從 `m6i.4xlarge` 移轉至 `r7i.24xlarge` 執行個體。使用 CloudWatch 代理程式量測：記憶體使用率達 95% 而 CPU 僅 20%，這明確顯示存在記憶體瓶頸。 確認 768 GiB 記憶體能容納 600 GB 的資料集及額外的工作空間。
 2. 模擬作業：建立叢集置放群組，並在單一 AZ 內啟動 64 個支援 EFA 的 `hpc7a` 或 `c7gn` 執行個體。搭配 FSx for Lustre 作為共用資料存放區。
 3. 入口網站：在 Auto Scaling 群組中使用 `t4g.medium` 執行個體（Graviton、可突發），設定排程動作於 07:30 提高最小容量，並針對 CPU 45% 設定目標追蹤擴展。
 4. 每月檢視一次 Compute Optimizer 的分析建議。
@@ -79,7 +79,7 @@ aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --c
 啟動前先使用以下指令檢查執行個體詳細規格：
 
 ```bash
-aws ec2 describe-instance-types --instance-types r7i.8xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+aws ec2 describe-instance-types --instance-types r7i.24xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
 ```
 
 在變更任何執行個體類型或擴展政策後，請使用與先前相同的負載測試重新量測結果，確認效能提升是否真實有效。

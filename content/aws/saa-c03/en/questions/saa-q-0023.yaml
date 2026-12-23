@@ -17,14 +17,22 @@ answer: [a]
 explanation:
   correct: "EFS is a managed NFS file system that many Linux instances across AZs can mount at once."
   wrong:
-    b: "EBS volumes attach to instances in one AZ; multi-attach is limited."
+    b: "A gp3 volume does not support EBS Multi-Attach. A gp3 Multi-AZ standby cannot read or write the data until failover, so it cannot provide simultaneous shared file access."
     c: "Local and temporary."
     d: "That is SMB for Windows clients."
 sources:
   - url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
     title: "What is Amazon Elastic File System?"
-    checked: 2026-11-22
+    checked: 2026-12-23
     expect: ["elastic file system"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-12-23
+    expect: ["multi-attach", "gp3"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "fail over"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

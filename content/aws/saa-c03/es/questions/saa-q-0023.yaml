@@ -11,6 +11,6 @@ options:
 explanation:
   correct: "EFS es un sistema de archivos NFS administrado que muchas instancias Linux en varias AZ pueden montar a la vez."
   wrong:
-    b: "Los volúmenes EBS se conectan a instancias de una AZ; el multi-attach es limitado."
+    b: "Los volúmenes gp3 no admiten EBS Multi-Attach. En un volumen gp3 Multi-AZ, la réplica en espera no puede leer ni escribir datos hasta la conmutación por error, de modo que no ofrece acceso simultáneo a los archivos."
     c: "Locales y temporales."
     d: "Es SMB para clientes Windows."

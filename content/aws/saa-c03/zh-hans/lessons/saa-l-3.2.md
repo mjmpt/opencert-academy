@@ -65,7 +65,7 @@ T 系列实例在空闲时赚取 CPU 积分，并在高负载时消耗积分。�
 
 改进该基因组学实验室：
 
-1. 内存分析：从 `m6i.4xlarge` 迁移到 `r7i.8xlarge` 或 `x2idn` 实例。使用 CloudWatch 代理进行测量：内存使用率达 95%，而 CPU 仅为 20%，这表明存在内存瓶颈。
+1. 内存分析：从 `m6i.4xlarge` 迁移到 `r7i.24xlarge` 实例。使用 CloudWatch 代理进行测量：内存使用率达 95%，而 CPU 仅为 20%，这表明存在内存瓶颈。 验证 768 GiB 内存能否容纳 600 GB 数据集及所需的额外工作空间。
 2. 模拟计算：创建一个集群置放群组，并在单个 AZ 中启动 64 个启用 EFA 的 `hpc7a` 或 `c7gn` 实例。使用 FSx for Lustre 提供共享数据。
 3. 门户网站：在 Auto Scaling 组中使用 `t4g.medium` 实例（Graviton、可突发性能），配置定时操作在 07:30 提高最小容量，并针对 45% 的 CPU 利用率设置目标跟踪策略。
 4. 每月审查 Compute Optimizer 的分析结果。
@@ -79,7 +79,7 @@ aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --c
 启动前可使用以下命令检查实例详情：
 
 ```bash
-aws ec2 describe-instance-types --instance-types r7i.8xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+aws ec2 describe-instance-types --instance-types r7i.24xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
 ```
 
 每次更改实例类型或扩展策略后，使用与之前相同的负载测试测量结果，以确保性能提升真实有效。

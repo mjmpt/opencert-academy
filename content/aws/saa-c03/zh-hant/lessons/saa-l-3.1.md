@@ -18,13 +18,13 @@ summary: "依據效能需求搭配區塊與檔案儲存：EBS 磁碟區類型、
 
 ### Amazon EBS
 
-EBS 在單一 AZ 內為 EC2 提供網路連接的區塊磁碟區，並在該 AZ 內進行耐用性複寫，同時支援快照備份。磁碟區系列如下：
+單一 AZ EBS 磁碟區在該 AZ 內複寫資料。支援的 gp3 和 io2 Multi-AZ 磁碟區會將資料同步複寫到待命 AZ。待命複本在容錯移轉後才能讀寫。
 
 | 類型 | 介質 | 優勢 | 用途 |
 |---|---|---|---|
-| gp3 | SSD | 基準 3,000 IOPS 與 125 MiB/s，IOPS 與吞吐量可獨立於容量外進行設定，最高 16,000 IOPS | 大多數工作負載的預設選擇、開機磁碟區 |
+| gp3 | SSD | 基準 3,000 IOPS 與 125 MiB/s，IOPS 與吞吐量可獨立於容量外進行設定。 在 AWS 區域，符合磁碟區容量和佈建條件時最高可達 80,000 IOPS 和 2,000 MiB/s。Outposts 有個別限制。 | 大多數工作負載的預設選擇、開機磁碟區 |
 | gp2 | SSD | IOPS 與容量掛鉤（高載點數），較舊世代 | 舊版磁碟區，建議遷移至 gp3 |
-| io2 與 io2 Block Express | SSD | 佈建 IOPS、最高耐用性、亞毫秒級延遲，io2 最高 64,000 IOPS（Block Express 更高） | 需要持續高 IOPS 的關鍵資料庫 |
+| io2 Block Express | SSD | 相容的 Nitro 執行個體可依設定支援最高 256,000 IOPS 和 4,000 MiB/s | 需要持續高 IOPS 的關鍵資料庫 |
 | io1 | SSD | 佈建 IOPS，較舊世代 | 舊版磁碟區 |
 | st1 | HDD | 低成本、針對吞吐量最佳化 | 大數據、日誌處理、循序存取 |
 | sc1 | HDD | 最低成本的冷儲存 HDD | 不常存取、大型循序資料 |
@@ -95,7 +95,7 @@ sudo mount -t efs -o tls fs-0123456789abcdef0:/ /mnt/reports
 - **將重要資料存放在執行個體儲存體上。** 資料會隨執行個體消失。
 - **將 HDD 用於隨機 I/O。** st1 與 sc1 是專為循序吞吐量設計的。
 - **出於習慣繼續使用 gp2。** gp3 通常更便宜且效能更可預測。
-- **單一 AZ 的思維。** EBS 磁碟區只存在於單一 AZ 內。若要跨 AZ 共用資料，請使用 EFS 或 FSx Multi-AZ，或在應用程式層進行複寫。
+- **單一 AZ 的思維。** 單一 AZ EBS 磁碟區在該 AZ 內複寫資料。支援的 gp3 和 io2 Multi-AZ 磁碟區會將資料同步複寫到待命 AZ。待命複本在容錯移轉後才能讀寫。 若需要跨 AZ 同時共用檔案，請評估 EFS 或 FSx。
 
 ## 考試重點
 
@@ -111,5 +111,5 @@ sudo mount -t efs -o tls fs-0123456789abcdef0:/ /mnt/reports
 - 執行個體儲存體速度極快但屬於暫時性。
 - EFS 是共用的彈性 NFS 系統。FSx 則涵蓋 Windows、Lustre、ONTAP 與 OpenZFS 需求。
 - 執行個體上限會限制 EBS 的實際效能。
-- EBS 為單一 AZ 資源。跨 AZ 共用存取請使用 EFS 或 FSx。
+- 若需要跨 AZ 同時共用檔案，請評估 EFS 或 FSx。
 - 根據存取模式選擇合適的儲存類型，然後進行量測。

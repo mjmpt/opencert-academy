@@ -18,13 +18,13 @@ Les performances de stockage comportent plusieurs dimensions : les **IOPS** (op�
 
 ### Amazon EBS
 
-EBS fournit des volumes de stockage bloc attachés par le réseau pour EC2 dans une seule AZ, avec une réplication durable au sein de cette AZ et des instantanés pour la sauvegarde. Familles de volumes :
+EBS fournit du stockage bloc pour EC2. Les volumes mono-AZ répliquent les données dans une même AZ. Les volumes gp3 et io2 Multi-AZ pris en charge répliquent les données de façon synchrone dans une AZ de secours. La réplique de secours ne peut être utilisée qu'après le basculement. Les instantanés fournissent des points de reprise.
 
 | Type | Support | Point fort | Usage |
 |---|---|---|---|
-| gp3 | SSD | Base de 3 000 IOPS et 125 Mio/s, IOPS et débit configurables indépendamment de la taille, jusqu'à 16 000 IOPS | Par défaut pour la plupart des charges de travail, volumes de démarrage |
+| gp3 | SSD | Base de 3 000 IOPS et 125 Mio/s. Jusqu'à 80 000 IOPS et 2 000 Mio/s avec la taille et la configuration requises dans les Régions AWS. Outposts a ses propres limites. | Par défaut pour la plupart des charges de travail, volumes de démarrage |
 | gp2 | SSD | IOPS liés à la taille (crédits de rafale), plus ancien | Hérité, migrer vers gp3 |
-| io2 et io2 Block Express | SSD | IOPS provisionnées, durabilité maximale, latence inférieure à la milliseconde, io2 jusqu'à 64 000 IOPS (Block Express davantage) | Bases de données critiques avec IOPS soutenues |
+| io2 Block Express | SSD | Tous les volumes io2 utilisent Block Express. Jusqu'à 256 000 IOPS et 4 000 Mio/s sur les instances Nitro compatibles selon la configuration. | Bases de données critiques avec IOPS soutenues |
 | io1 | SSD | IOPS provisionnées, plus ancien | Hérité |
 | st1 | HDD | Optimisé pour le débit à faible coût | Big data, traitement de journaux, séquentiel |
 | sc1 | HDD | HDD froid au coût le plus bas | Accès peu fréquent, gros volumes séquentiels |
@@ -95,7 +95,7 @@ Effectuez des tests de performance avec un outil tel que `fio` qui correspond à
 - **Placer des données importantes sur instance store.** Elles disparaissent avec l'instance.
 - **Utiliser des disques HDD pour des E/S aléatoires.** st1 et sc1 sont conçus pour le débit séquentiel.
 - **Rester sur gp2 par habitude.** gp3 est généralement moins cher et plus prévisible.
-- **Raisonner en mono-AZ.** Un volume EBS réside dans une seule AZ. Partagez les données entre AZ avec EFS ou FSx Multi-AZ, ou répliquez au niveau applicatif.
+- **Planifier le basculement de l'application.** Pour un volume EBS Multi-AZ, vérifiez l'instance, le système de fichiers et le démarrage de l'application dans l'AZ de secours. Pour un partage de fichiers simultané entre AZ, évaluez EFS ou FSx.
 
 ## Points clés de l'examen
 
@@ -111,5 +111,5 @@ Effectuez des tests de performance avec un outil tel que `fio` qui correspond à
 - Instance store est rapide mais éphémère.
 - EFS est un système NFS partagé et élastique. FSx couvre les besoins Windows, Lustre, ONTAP et OpenZFS.
 - Les limites de l'instance plafonnent les performances EBS.
-- EBS est propre à une AZ. Utilisez EFS ou FSx pour l'accès partagé multi-AZ.
+- Utilisez EFS ou FSx pour le partage simultané de fichiers entre AZ.
 - Adaptez le stockage au schéma d'accès, puis mesurez.
