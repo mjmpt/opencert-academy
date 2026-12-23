@@ -1,16 +1,37 @@
 ---
 id: netp-l-2.4
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.4]
 lang: es
 title: "Instalaciones físicas: racks, cableado, energía y entorno"
 summary: "Lo que importa al instalar equipos de red: salas MDF e IDF, unidades de rack y flujo de aire, paneles de parcheo y gestión de cables, energía (SAI, PDU, circuitos), monitorización ambiental, extinción de incendios y seguridad física."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/af/
+    title: "IEEE 802.3af DTE Power via MDI (IEEE 802.3 WG)"
+    checked: 2026-11-24
+    expect: ["power"]
+  - url: https://csrc.nist.gov/glossary/term/availability
+    title: "Availability (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["availability"]
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Armario IDF se sobrecalienta tras instalar switches PoE en rack cerrado
 Un bufete de abogados en crecimiento ocupa una segunda planta. El plan dice "ponga los conmutadores en el armario de la limpieza". Durante el recorrido, el técnico de red encuentra que no hay refrigeración, una sola toma de pared compartida con una aspiradora, una tubería de agua que cruza el techo y una puerta sin cerradura. El año pasado la sala de servidores principal se sobrecalentó en agosto y fallaron dos conmutadores. El socio responsable pregunta qué necesita una instalación adecuada y cuánto costará. Esta lección cubre el lado físico de las redes, que causa más caídas que la mayoría de los errores de configuración.
+:::
 
-## Lo que necesita saber
+## Planificar flujo de aire, cableado, energía UPS y puesta a tierra
+
 ### Salas y distribución
 
 - El **marco principal de distribución (MDF)** es la sala central donde suelen estar los circuitos de Internet, los conmutadores de núcleo, los cortafuegos y los servidores.
@@ -57,7 +78,7 @@ Cierre con llave salas y armarios, controle el acceso con tarjetas y registros, 
 
 Cada instalación necesita un pequeño conjunto de documentos guardados junto al rack y en la wiki de TI: un **alzado de rack** (qué hay en cada U), un **mapa de puertos** desde el panel de parcheo hasta la toma de pared, un **mapa de energía** (qué dispositivo está en qué PDU, SAI y circuito), y los datos de contacto y los identificadores de circuito del proveedor en el demarc. Cuando llaman a un técnico de noche, estos documentos deciden si la reparación lleva diez minutos o dos horas. Actualícelos como parte de cada cambio, no después.
 
-## Cómo funciona en la práctica
+## Auditar instalaciones físicas de refrigeración y capacidad eléctrica
 
 La recomendación del técnico para la nueva planta:
 
@@ -67,38 +88,44 @@ La recomendación del técnico para la nueva planta:
 4. **Energía**: un SAI de rack line-interactive de 1500 VA. Cálculo de carga:
 
 ```
-2 x conmutador PoE (base)      2 x 60 W  = 120 W
-Dispositivos PoE: 20 teléfonos x 6 W     = 120 W
-                  6 APs x 15 W           =  90 W
-Luces del panel de parcheo, sensor       =  10 W
+2 x PoE switch (base)          2 x 60 W  = 120 W
+PoE devices: 20 phones x 6 W            = 120 W
+             6 APs x 15 W               =  90 W
+Patch panel lights, sensor               =  10 W
 Total                                    ≈ 340 W
-SAI 1500 VA / 1000 W -> carga de unos 34 %; la tabla del fabricante indica unos 25 minutos de autonomía
+UPS 1500 VA / 1000 W -> about 34 % load; vendor chart gives about 25 minutes runtime
 ```
 
 5. **Documentación**: diagrama de alzado del rack, mapa de puertos y etiquetas (`IDF2-PP1-24` en el panel, la misma en la toma de pared).
 
 El socio aprueba la conversión de la oficina tras ver que el plan del armario habría repetido el fallo del verano pasado.
 
-## Errores comunes
+Calcule presupuestos PoE incluidos picos de arranque y verifique alimentaciones duales A/B.
 
+:::predict ¿Por qué los racks se disponen frente a frente y espalda con espalda en pasillos fríos y calientes?
+Alinear admisión y escape evita que el aire caliente recircule hacia las entradas de equipos vecinos.
+:::
+
+:::warning Evitar sobrecargar un solo circuito UPS con switches núcleo de doble fuente
 - **Armarios sin refrigeración.** Los conmutadores y las baterías del SAI fallan pronto con el calor. Planifique la refrigeración desde el primer día.
 - **Compartir circuitos con otras cargas.** Un hervidor o una aspiradora disparan el interruptor. Use un circuito dedicado.
 - **Ignorar el límite de 100 m del cobre.** Los tramos largos causan errores que parecen problemas de software. Añada un IDF o use fibra.
 - **Sin etiquetas.** Cada cambio se convierte en seguir cables a mano. Etiquete los dos extremos.
 - **Direcciones de flujo de aire mezcladas.** Conmutadores de atrás a delante en un rack de delante a atrás envían aire caliente a la toma. Iguale el flujo.
 - **Salas de red abiertas.** El acceso físico anula la mayoría de los controles lógicos de seguridad de red.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Verificar estándares físicos, flujo de aire, energía y etiquetado
 - Explique MDF, IDF, demarc y la diferencia entre cableado troncal y horizontal.
 - Planifique racks: unidades de rack, flujo de aire, pasillos caliente y frío, gestión de cables y etiquetado.
 - Elija componentes de energía: circuitos dedicados, SAI, PDU, fuentes redundantes, generadores y presupuesto PoE.
 - Explique los controles ambientales (temperatura, humedad, extinción de incendios) y la seguridad física.
 
-## Resumen
+Puntos clave:
 
 - El MDF alberga el equipo de núcleo; los IDF dan servicio a las plantas mediante enlaces troncales.
 - Los racks necesitan un flujo de aire planificado, gestión de cables y etiquetas.
 - Los circuitos dedicados, los SAI, las PDU y las fuentes redundantes mantienen estable la energía.
 - Monitorice la temperatura y la humedad, y use una extinción de incendios adecuada.
 - Cierre con llave las salas de red; el acceso físico salta los controles lógicos.
+:::

@@ -1,16 +1,45 @@
 ---
 id: netp-l-3.3
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.3]
 lang: es
 title: "Recuperación ante desastres: RPO, RTO, sitios de recuperación y alta disponibilidad"
 summary: "Conceptos de recuperación ante desastres y disponibilidad para redes: RPO, RTO, MTTR y MTBF, sitios fríos, templados y calientes, diseños activo-activo y activo-pasivo, copias de seguridad y pruebas de recuperación."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/recovery_point_objective
+    title: "Recovery point objective (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["recovery point objective"]
+  - url: https://csrc.nist.gov/glossary/term/recovery_time_objective
+    title: "Recovery time objective (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["recovery time objective"]
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1, Contingency Planning Guide"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+  - url: https://csrc.nist.gov/glossary/term/hot_site
+    title: "Hot site (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["hot site"]
+  - url: https://csrc.nist.gov/glossary/term/warm_site
+    title: "Warm site (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["warm site"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Fallo de almacenamiento pone a prueba la velocidad de restauración frente a RTO
 Una oficina regional de seguros perdió su edificio durante tres días después de que una tubería rota inundara la planta baja, incluida la sala de servidores y de red. El personal no podía atender llamadas de clientes ni abrir los expedientes de las pólizas. La aseguradora tenía copias de seguridad, pero estaban en un NAS en la misma sala. El consejo pregunta ahora al responsable de TI: cuánto tiempo podemos estar caídos, cuántos datos podemos perder y cuánto costaría hacerlo mejor. Esta lección ofrece el vocabulario y las opciones para responder a esa pregunta.
+:::
 
-## Lo que necesita saber
+## Comparar RPO, RTO, MTBF, MTTR y sitios frío, tibio y caliente
+
 ### Las cifras clave
 
 - **Objetivo de punto de recuperación (RPO)**: la cantidad máxima de datos, medida en tiempo, que el negocio acepta perder. Un RPO de 4 horas significa copias de seguridad o replicación al menos cada 4 horas.
@@ -59,7 +88,7 @@ Registre los tiempos reales de recuperación y compárelos con el RTO.
 
 Un **plan de continuidad de negocio (BCP)** mantiene el negocio en marcha durante una interrupción (personas, procesos, lugares de trabajo alternativos); un **plan de recuperación ante desastres (DRP)** restaura los sistemas de TI. Ambos enumeran contactos, funciones, autoridad para decidir, plantillas de comunicación y runbooks paso a paso. Guarde copias impresas o sin conexión, porque los documentos deben estar disponibles cuando la red no lo está.
 
-## Cómo funciona en la práctica
+## Ajustar replicación y clústeres HA a los SLA del negocio
 
 El responsable de TI hace un BIA rápido con los jefes de departamento:
 
@@ -80,8 +109,13 @@ Recomendaciones:
 
 El consejo acepta el coste tras compararlo con los tres días de caída, que costaron más en negocio perdido que todo el presupuesto anual de recuperación.
 
-## Errores comunes
+Realice simulacros cronometrados de restauración al menos dos veces al año.
 
+:::predict ¿Qué métrica define la antigüedad máxima aceptable de datos perdidos durante una interrupción?
+El objetivo de punto de recuperación (RPO) define cuánta pérdida de datos tolera el negocio.
+:::
+
+:::warning Evitar confiar en respaldos sin probar o réplicas en una sola región
 - **Copias de seguridad en la misma sala que producción.** Una inundación o un incendio destruye las dos. Guarde una copia fuera de la sede o en la nube.
 - **No probar nunca las restauraciones.** Las copias pueden estar incompletas o corruptas. Restaure con regularidad.
 - **Dos circuitos por la misma trayectoria física.** Una excavadora corta los dos. Pida diversidad de trayectos.
@@ -89,18 +123,19 @@ El consejo acepta el coste tras compararlo con los tres días de caída, que cos
 - **RTO fijado sin contar con el negocio.** Las suposiciones de TI no coinciden con las necesidades del negocio. Use un BIA.
 - **Olvidar las configuraciones de los dispositivos de red.** Reconstruir un cortafuegos de memoria retrasa la recuperación. Haga copias de ellas.
 - **Olvidar a las personas y los accesos en el plan.** El personal necesita saber adónde ir, cómo conectarse y a quién llamar. Un plan que cubre los servidores pero no la capacidad de VPN, los portátiles y las listas de contactos falla la primera mañana de un desastre.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Calcular niveles de sitios de recuperación y disponibilidad
 - Defina RPO, RTO, MTD, MTBF y MTTR y aplíquelos en un escenario.
 - Compare los sitios de recuperación fríos, templados, calientes y en la nube.
 - Explique los diseños activo-activo y activo-pasivo, y la redundancia en cada capa.
 - Explique los tipos de copia de seguridad, el enfoque 3-2-1 y los métodos de prueba de DR.
 
-## Resumen
+Puntos clave:
 
 - El RPO limita la pérdida de datos; el RTO limita la inactividad; ambos salen de un análisis de impacto en el negocio.
 - Los sitios de recuperación equilibran coste y tiempo de recuperación: frío, templado, caliente, nube.
 - Los componentes redundantes y diversos, y los pares de alta disponibilidad, eliminan los puntos únicos de fallo.
 - Las copias de seguridad necesitan copias fuera de la sede o inmutables, y pruebas de restauración periódicas.
 - Pruebe el plan y compare los tiempos reales de recuperación con los objetivos.
+:::

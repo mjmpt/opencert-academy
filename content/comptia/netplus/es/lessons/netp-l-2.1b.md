@@ -1,17 +1,49 @@
 ---
 id: netp-l-2.1b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.1]
 lang: es
 title: "Selección de rutas, NAT en routers y redundancia del primer salto"
 summary: "Cómo los routers eligen entre rutas competidoras, cómo se configuran NAT y PAT, y cómo HSRP y VRRP mantienen activa una puerta de enlace predeterminada."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9568
+    title: "RFC 9568, Virtual Router Redundancy Protocol Version 3 for IPv4 and IPv6 (IETF)"
+    checked: 2026-12-23
+    expect: ["Active Router"]
+  - url: https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/network-services/network-services/m_fhp-hsrp-0.html
+    title: "Configuring HSRP (Cisco IOS XE)"
+    checked: 2026-12-23
+    expect: ["First Hop Redundancy Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc2663
+    title: "RFC 2663, IP Network Address Translator Terminology and Considerations (IETF)"
+    checked: 2026-12-23
+    expect: ["nat"]
+  - url: https://www.rfc-editor.org/rfc/rfc5880
+    title: "RFC 5880, Bidirectional Forwarding Detection (BFD) (IETF)"
+    checked: 2026-12-23
+    expect: ["bidirectional forwarding detection"]
+  - url: https://www.rfc-editor.org/rfc/rfc1812
+    title: "RFC 1812, Requirements for IP Version 4 Routers (IETF)"
+    checked: 2026-12-23
+    expect: ["router"]
+  - url: https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_iadnat-stateful-int-chass.html
+    title: "Configuring Stateful Interchassis Redundancy (Cisco IOS XE)"
+    checked: 2026-12-23
+    expect: ["NAT sessions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Escenario
-
+:::brief Conmutación de router causa 45 segundos de corte sin FHRP
 A las 03:12 el router principal de una sucursal pierde la alimentación. Los teléfonos del servicio de asistencia empiezan a sonar: nadie puede llegar a Internet, aunque hay un segundo router instalado junto al primero. Los hosts tienen `192.168.10.1` configurada como puerta de enlace predeterminada, y esa dirección vivía en el router averiado. El segundo router está sano, pero inactivo. La sucursal necesita una dirección de puerta de enlace que se mueva automáticamente, y mientras el ingeniero está allí, la regla de sobrecarga de NAT del equipo averiado debe reproducirse en el equipo de reserva.
+:::
 
-## Lo que necesita saber
+## Configurar redundancia de gateway con HSRP, VRRP y grupos NAT
+
 ### Selección de rutas en orden
 
 Cuando un router tiene más de un candidato para un destino, aplica estas pruebas en orden:
@@ -67,7 +99,7 @@ Los hosts tienen una única dirección de puerta de enlace predeterminada y no p
 | Protocolo | Estándar | Roles | Notas |
 |---|---|---|---|
 | HSRP | Propietario de Cisco | Activo, en espera | La versión 2 admite IPv6 |
-| VRRP | Abierto (RFC 5798) | Master, backup | Multifabricante, protocolo IP 112 |
+| VRRP | Abierto (RFC 9568) | Activo, backup | Multifabricante, protocolo IP 112 |
 | GLBP | Propietario de Cisco | Gateway virtual activo más reenviadores | Reparte la carga dando distintas MAC virtuales |
 
 La prioridad decide el router activo (gana el más alto, por defecto 100). La **preempción** permite que un router con mayor prioridad recupere el papel tras recuperarse. Los hosts mantienen la misma IP y MAC de puerta de enlace, así que sus cachés ARP siguen siendo válidas.
@@ -79,7 +111,7 @@ La prioridad decide el router activo (gana el más alto, por defecto 100). La **
 - **IP SLA o seguimiento (tracking)** elimina una ruta estática cuando un destino remoto deja de responder, de modo que una ruta flotante puede tomar el relevo (el enlace puede estar "arriba" mientras el proveedor está caído).
 - **BFD** (RFC 5880) detecta fallos en milisegundos y avisa a los protocolos de enrutamiento.
 
-## Cómo funciona en la práctica
+## Evitar enrutamiento asimétrico y rutas de retorno perdidas
 
 El ingeniero configura VRRP en los dos routers de la sucursal con la IP virtual `192.168.10.1`. Las direcciones reales de las interfaces pasan a ser `.2` y `.3`.
 
@@ -110,7 +142,7 @@ C:\> arp -a 192.168.10.1
   192.168.10.1   00-00-5e-00-01-0a   dynamic
 ```
 
-La MAC `00-00-5e-00-01-0a` es la MAC virtual de VRRP (el grupo 10 es 0x0a), y se mueve con el papel. El PC conserva su entrada de puerta de enlace, así que solo se pierden los paquetes en tránsito.
+La MAC `00-00-5e-00-01-0a` es la MAC virtual IPv4 de VRRP para el grupo 10. Los clientes conservan la puerta de enlace virtual mientras el router de respaldo pasa a estar activo. El tráfico puede interrumpirse durante la detección del fallo y la transición. Mide ese intervalo y comprueba si se mantienen las sesiones NAT existentes.
 
 La configuración de NAT también se copia a R2, y se usa una ruta estática con seguimiento para el enlace con el proveedor:
 
@@ -135,27 +167,37 @@ Si el siguiente salto del proveedor deja de responder a los pings durante el per
 | ¿Qué desencadena la conmutación? | Falta de mensajes Hello o de anuncios, o fallo de un objeto con seguimiento |
 | ¿Cómo preferir un router? | Mayor prioridad, con preempción |
 
-## Errores comunes
+Vincule temporizadores HSRP/VRRP a la alcanzabilidad real del enlace ascendente y pruebe tablas NAT durante la conmutación.
 
+### Verificar la conmutación de todo el recorrido, no solo el estado del gateway
+
+Durante la prueba en la sucursal, registre los roles activo y en espera antes del cambio y vuelva a comprobarlos después de que falle la sonda de salida. En IOS, `show standby brief` o `show vrrp brief` identifica quién posee el gateway; `show track` y `show ip route 0.0.0.0` muestran si cambiaron la ruta predeterminada y el seguimiento del enlace ascendente. Un router puede seguir apareciendo activo si su interfaz LAN está operativa aunque la ruta del proveedor haya caído. Por eso, supervise una condición real del enlace ascendente y configure la reducción de prioridad o retirada de ruta que admita la plataforma. Haga la prueba en una ventana programada y no dependa de desconectar un cable durante la jornada. Desde un cliente de prueba, verifique DNS y una aplicación externa aprobada; después inspeccione `show ip nat translations` para confirmar que las sesiones nuevas usan la política de traducción del router promovido. Las sesiones PAT existentes pueden reiniciarse si no se configuró y validó la sincronización de estado de traducciones. Revise también el tráfico de retorno y el estado del firewall: una solicitud saliente correcta con una respuesta fallida puede indicar una ruta asimétrica. Registre duración del corte, cambios de estado, flujos de prueba correctos y fallidos, y condiciones de reversión. Si el router en espera asume el rol pero no reenvía tráfico, mantenga aislada la ruta anterior hasta corregir la ruta de retorno y la política NAT.
+
+:::predict ¿Cuál es el objetivo principal de protocolos FHRP como HSRP y VRRP?
+Comparten una IP virtual de gateway entre dos o más routers para mantener la conectividad si falla el activo.
+:::
+
+:::warning Evitar olvidar rutas de retorno o reglas NAT en el router en espera
 - **Apuntar los hosts a la dirección física de un router.** Usa la IP virtual, o la conmutación no servirá de nada.
 - **Sin preempción ni seguimiento.** El router con el enlace ascendente caído puede seguir activo y descartar el tráfico.
 - **Olvidar NAT en el equipo de reserva.** La conmutación funciona, pero el acceso a Internet sigue fallando.
 - **Suponer que las sesiones NAT sobreviven a la conmutación.** Sin sincronización de estado se reinician.
 - **Empates de prioridad.** Gana el router con la IP de interfaz más alta, lo que quizá no era lo que se pretendía.
 - **Mezclar HSRP y VRRP.** No son interoperables. Use VRRP entre distintos fabricantes.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Diagnosticar transiciones FHRP, preemption y comportamiento NAT
 - Aplique el orden de prefijo más largo, distancia administrativa y métrica.
 - Describa cómo un protocolo de redundancia del primer salto mantiene disponible una puerta de enlace predeterminada.
 - Distingue HSRP, VRRP y GLBP y su terminología.
 - Lea una configuración sencilla de NAT e identifica las direcciones inside local e inside global.
 - Describa la finalidad del seguimiento y de BFD.
 
-## Resumen
+Puntos clave:
 
 - Un router elige primero el prefijo más específico, luego la AD más baja y después la métrica más baja.
 - La sobrecarga de NAT asigna muchos hosts internos a una sola dirección pública mediante puertos.
 - Los FHRP comparten una IP y una MAC virtuales entre routers, para que el fallo de una puerta de enlace no deje aislados a los hosts.
 - VRRP es el estándar abierto; HSRP y GLBP son protocolos de Cisco.
 - El seguimiento y BFD hacen que la conmutación reaccione rápido ante problemas reales de la ruta.
+:::

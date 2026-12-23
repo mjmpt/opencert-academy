@@ -1,16 +1,36 @@
 ---
 id: netp-l-5.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.1]
 lang: ja
 title: "トラブルシューティングの手法"
 summary: "ネットワークの7段階トラブルシューティング手法：問題の特定、原因の仮説立案と検証、対応計画と実施、完全な機能確認、調査結果の文書化と、各段階の実践的テクニックを解説します。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/baseline
+    title: "Baseline (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["baseline"]
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Configuration management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["ipconfig"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 緩んだパッチケーブル確認前にコアスイッチを再起動してしまう
 月曜日の8時30分、ヘルプデスクに10分間で15件の「インターネットにつながらない」というチケットが届きました。若手技術者がコアスイッチの再起動を始めたため、建物内のすべての電話通話が切断されてしまい、問題も解決しません。シニアエンジニアが作業を止めさせ、体系的な手順を順に確認します。正確に影響を受けているのは誰か、何か変更はあったか、証拠は何を示しているか、最も影響の少ないテストは何かを整理します。結果として、原因は夜間にディスク容量が枯渇したDNSサーバーであることが判明しました。このレッスンでは、当て推量を避ける体系的な手法を学びます。
+:::
 
-## 押さえておくべきこと
+## CompTIAトラブルシューティングの7ステップに従う
 
 ### 7つのステップ
 
@@ -59,12 +79,60 @@ CompTIAのネットワーク向けトラブルシューティング手法は、�
 
 「何か変更しましたか？」という質問には「いいえ」と返されがちです。より良い質問をすることで正確な情報が得られます。何かをインストールまたは更新しましたか？席を移動したり新しい機器を接続したりしましたか？再起動、停電、悪天候の後に始まりましたか？特定の時間帯に発生しますか？自宅でも起きますか？回答を同じ時間帯の変更ログ、更新履歴、監視グラフと組み合わせます。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "netp-l-5-1-troubleshooting-steps",
+  "type": "branch",
+  "title": "CompTIAトラブルシューティング手法を適用する",
+  "prompt": "朝のパッチ適用後、財務端末から請求ポータルへ接続できなくなりました。",
+  "trademark": "CompTIA Network+ (N10-009) 試験領域のトピックに基づくブラウザシミュレーションラボです。CompTIA および Network+ は CompTIA, Inc. の登録商標です。OpenCert Academy は CompTIA と提携していません。",
+  "start": "identify",
+  "nodes": {
+    "identify": {
+      "prompt": "スイッチやファイアウォール設定を変える前に何をしますか。",
+      "choices": [
+        {
+          "label": "問題範囲を特定し利用者へ確認し直近変更を調べる",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "1サブネットのみ変更後にDNSを失ったと判明",
+          "explain": "ステップ1で仮説の前に事実と範囲を集めます。"
+        },
+        {
+          "label": "状況確認せず直ちにコアルーターを再起動する",
+          "verdict": "avoid",
+          "outcome": "影響拡大と揮発ログの消失を招く",
+          "explain": "特定を飛ばすと不要な停止を引き起こします。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "修正適用後にポータルが開きました。チケットをどう締めますか。",
+      "choices": [
+        {
+          "label": "全体機能を確認し再発防止策を講じ内容を文書化する",
+          "verdict": "best",
+          "outcome": "回帰を防ぎ根本原因がチームに共有される",
+          "explain": "最終ステップで復旧確認と知識蓄積を行います。"
+        },
+        {
+          "label": "他端末の確認をせずそのままクローズする",
+          "verdict": "avoid",
+          "outcome": "部分修正で別ホストが障害のまま残る",
+          "explain": "必ず全体動作を確認し記録してください。"
+        }
+      ]
+    }
+  }
+}
+```
 
-月曜日の障害に対するシニアエンジニアの手順は次のとおりです。
+## Establish theories, isolate variables, and document fixes
 
-1. **特定**：チケットはすべてのVLANのユーザーから届いています。ユーザーはWebページが読み込めないと言いますが、Teams通話は機能しています。監視画面ではインターネット回線の使用率は通常通りです。週末の変更ログに記録はありませんが、DNSサーバーのディスクアラートが3時12分に発報していました。
-2. **仮説**：（以前に取得したIPアドレスを使う）通話が機能し、Web閲覧が失敗しているため、名前解決が有力な原因です。レイヤー3とレイヤー7で分割統治を行います。
+The senior engineer's walk-through of Monday's outage:
+
+1. **Identify**: tickets come from users in all VLANs. Users say web pages do not load but Teams calls work. Monitoring shows the internet link at normal utilization. The change log shows nothing for the weekend, but the DNS server's disk alert fired at 03:12.
+2. **Theory**: since calls (which use IP addresses learned earlier) work and web browsing fails, name resolution is a likely cause. Divide and conquer at layer 3 and 7:
 
 ```
 C:\> ping 8.8.8.8
@@ -83,8 +151,13 @@ C:\> nslookup www.example.com 10.0.5.10
 
 コアスイッチを再起動していたら、本当の原因に触れることなく新たな障害を引き起こしていたところでした。
 
-## よくある落とし穴
+1回の変更で1つの仮説だけを検証し、症状と結果を記録してください。
 
+:::predict システム全体の正常動作を確認した後の最終ステップは何ですか。
+知見を残し次回以降の迅速な対応につなげるため、調査結果・対応内容・結果を文書化します。
+:::
+
+:::warning 複数の設定項目を同時に変更しない
 - **いきなり修正に飛ぶこと。** 仮説を立てずに再起動や設定変更を行うと新たな問題を引き起こします。
 - **何が変更されたか尋ねないこと。** ほとんどの障害は変更作業、アップデート、または何らかのイベントに続いて起きます。
 - **一度に複数の変更を試すこと。** どれが効いたのか分からなくなります。変更は一度に1つずつ行ってください。
@@ -92,18 +165,19 @@ C:\> nslookup www.example.com 10.0.5.10
 - **文書化しないこと。** 同じ問題が再発した際、次の技術者がゼロから調査し直すことになります。
 - **エスカレーションが遅すぎる、または情報なしで渡すこと。** 収集した証拠を添えてエスカレーションしてください。
 - **表面的な症状だけ直してチケットを閉じること。** サービスを再起動すれば今日は復旧しても、ディスク満杯やメモリリークなどの根本原因が残っていれば翌週再発します。原因が完全に取り除かれていない場合は予防措置を記録し、問題管理レコードを起票してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens トラブルシューティング手順を順序立て拙速な再起動を防ぐ
 - 7つのトラブルシューティングステップを正しい順序で並べ、説明された作業がどのステップに該当するか特定できること。
 - シナリオに応じてトップダウン、ボトムアップ、分割統治のいずれかを選択できること。
 - 問題のスコープを絞る質問や変更点を見つける適切な質問を特定できること。
 - 確認作業、予防措置、文書化について説明できること。
 
-## まとめ
+主なポイント:
 
 - 問題の特定、仮説立案、検証、計画、実施またはエスカレーション、確認、文書化の順で進めます。
 - 誰に、何が、いつから、何が変わったかという観点でスコープを絞ります。
 - OSIベースのアプローチまたは分割統治を用いて原因を絞り込みます。
 - 変更は一度に1つずつ行い、ユーザー環境で確認します。
 - 修復内容と教訓が残るように文書化します。
+:::

@@ -1,16 +1,36 @@
 ---
 id: netp-l-1.7b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.7]
 lang: ja
 title: "実践的な IPv4: NAT、サブネット計画、および IPv6 アドレッシング"
 summary: "NAT と経路集約を用いた実践的なアドレス計画と、試験で求められる IPv6 アドレスの種類、表記法、および自動構成について解説します。"
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4291
+    title: "RFC 4291, IP Version 6 Addressing Architecture (IETF)"
+    checked: 2026-11-23
+    expect: ["link-local"]
+  - url: https://www.rfc-editor.org/rfc/rfc4862
+    title: "RFC 4862, IPv6 Stateless Address Autoconfiguration (IETF)"
+    checked: 2026-11-23
+    expect: ["stateless address autoconfiguration"]
+  - url: https://www.rfc-editor.org/rfc/rfc3022
+    title: "RFC 3022, Traditional IP Network Address Translator (IETF)"
+    checked: 2026-11-23
+    expect: ["network address translator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 買収統合でRFC 1918サブネットの重複が発生
 前のレッスンの企業は、ISP が IPv6 の提供を開始したこと、および取引先が IPv6 でのみ接続を受け付けることを知らされました。エンジニアは既存の IPv4 設計と並行して IPv6 計画を策定し、プライベートアドレスを持つ IPv4 ホストがなぜインターネットに到達できるのかを説明し、ホストがどのように IPv6 アドレスを取得するかを決定しなければなりません。その過程で、同僚から「なぜ 2 つの支店を接続できないのか」という質問を受けます。原因は、両方の支店が `192.168.1.0/24` を使用しているためでした。
+:::
 
-## 押さえておくべきこと
+## VLSM設計、NAT変換、IPv6アドレッシングを計画する
 
 ### NAT と PAT
 
@@ -81,11 +101,48 @@ Neighbor Discovery（ICMPv6 を使用）が ARP を置き換えます。Neighbor
 | トンネリング | IPv4 のみの経路を通過させるため IPv6 パケットを IPv4 内にカプセル化する |
 | NAT64 / DNS64 | IPv6 のみのクライアントが IPv4 のみのサーバーへ到達できるようにする |
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "netp-l-1-7b-subnet-28",
+  "type": "subnet",
+  "title": "VLSM /28サーバーブロックを計算する",
+  "prompt": "NAT設定前に14ホスト規模のDMZサブネット境界を確認してください。",
+  "trademark": "CompTIA Network+ (N10-009) 試験領域のトピックに基づくブラウザシミュレーションラボです。CompTIA および Network+ は CompTIA, Inc. の登録商標です。OpenCert Academy は CompTIA と提携していません。",
+  "cidr": "10.20.30.16/28",
+  "questions": [
+    {
+      "field": "mask",
+      "label": "サブネットマスク（ドット区切り10進）",
+      "answer": "255.255.255.240",
+      "explain": "ホスト部4ビット(ブロック16): 256から16を引き240。"
+    },
+    {
+      "field": "first",
+      "label": "最初の利用可能ホストIP",
+      "answer": "10.20.30.17",
+      "explain": "ネットワークID 10.20.30.16 の次です。"
+    },
+    {
+      "field": "last",
+      "label": "最後の利用可能ホストIP",
+      "answer": "10.20.30.30",
+      "explain": "ブロードキャスト 10.20.30.31 の手前です。"
+    },
+    {
+      "field": "broadcast",
+      "label": "ブロードキャストアドレス",
+      "answer": "10.20.30.31",
+      "explain": "次の/28ブロックは.32から始まります。"
+    }
+  ]
+}
+```
 
-**重複の解決**: 両支店とも `192.168.1.0/24` を使用しています。恒久的な修正は、片方の支店を `192.168.2.0/24` にリナンバリングすることです。リナンバリングできない場合は、本社が支店間で NAT を実行し、支店 B が支店 A から `10.99.2.0/24` として見えるようにできます。エンジニアはリナンバリングを選択し、メンテナンスウィンドウを計画します。
+## Compare private ranges, PAT, and IPv6 prefix structure
 
-**クライアントでの IPv6 表示**: ISP が `2001:db8:a100::/48` を委任した後、エンジニアは従業員 VLAN に `2001:db8:a100:10::/64` を割り当てます。その VLAN 上のホストでは次のように表示されます。
+**Solving the overlap.** Both branches use `192.168.1.0/24`. The permanent fix is to renumber one branch to `192.168.2.0/24`. If renumbering is not possible, the head office can run NAT between them, so branch B appears as `10.99.2.0/24` to branch A. The engineer picks renumbering and plans a change window.
+
+**Showing IPv6 on a client.** After the ISP delegates `2001:db8:a100::/48`, the engineer assigns `2001:db8:a100:10::/64` to the staff VLAN. A host on that VLAN shows:
 
 ```
 C:\> ipconfig
@@ -96,9 +153,9 @@ Ethernet adapter Ethernet:
    Default Gateway . . . . . . . . . : fe80::1%7
 ```
 
-確認すべき点として、グローバルアドレスは `/64` プレフィックスを共有しています。一時アドレスは発信接続に使用される変化するプライバシーアドレスです。リンクローカルアドレスは `fe80` で始まり、ゾーン `%7` はインターフェースを識別します。デフォルトゲートウェイがリンクローカルアドレスになっているのは正常な動作です。
+Observations. The global address shares the `/64` prefix. The temporary address is a privacy address that changes and is used for outgoing connections. The link-local address begins with `fe80` and the zone `%7` identifies the interface. The default gateway is a link-local address, which is normal.
 
-Linux の場合は次のとおりです。
+On Linux:
 
 ```
 $ ip -6 addr show dev eth0
@@ -121,27 +178,33 @@ $ ping -6 -c 2 2001:db8:a100:10::1
 | ヘッダー | 可変長、チェックサムあり | 固定 40 バイト、チェックサムなし |
 | NAT の必要性 | 高い | 不要 |
 
-## よくある落とし穴
+すべてのCIDR割り当て、予約、NATプールを単一のIPAM台帳で一元管理してください。
 
+:::predict IPv6アドレス `2001:0db8:0000:0000:0000:ff00:0042:8329` の最短圧縮表記は何ですか。
+先頭ゼロを省き最長の連続ゼロを1回だけ圧縮すると `2001:db8::ff00:42:8329` になります。
+:::
+
+:::warning 同じIPv6アドレス内で `::` を2回使わない
 - **`::` を 2 回使用すること**: 1 つのアドレス内で `::` を使用できるのは 1 回だけです。
 - **LAN で /64 以外のプレフィックスを使用すること**: SLAAC には /64 が必要です。
 - **NAT をファイアウォールだと思い込むこと**: ホストがグローバルアドレスを取得するため、IPv6 でもステートフルファイアウォールを導入してください。
 - **リンクローカルアドレスにゾーンが必要なことを忘れること**: マルチインターフェースホストでは、インターフェース（`%7`、`%eth0`）を指定してください。
 - **問題を「修正」するために IPv6 を無効化すること**: 機能が壊れたり、本来の障害原因が隠れたりします。適切にトラブルシューティングを行ってください。
 - **拠点間でのアドレス範囲の重複**: 割り当て済みのすべてのプレフィックスを記録する IP アドレス管理（IPAM）台帳を維持してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens VLSM、NAT/PAT、IPv6表記ルールを確実に適用する
 - プレフィックスから IPv6 アドレスの種類を識別できるようにしてください。
 - IPv6 アドレスを正しく省略または展開できるようにしてください。
 - SLAAC、DHCPv6、および Router Advertisement の役割を説明できるようにしてください。
 - スタティック NAT、ダイナミック NAT、および PAT を区別できるようにしてください。
 - 連続したサブネットを集約し、デュアルスタック、トンネリング、および NAT64 を認識できるようにしてください。
 
-## まとめ
+主なポイント:
 
 - PAT により、多数のプライベートホストが異なる送信元ポートを使用して 1 つのパブリックアドレスを共有できます。
 - 連続したサブネットを集約すると、ルーティングテーブルが小さくなります。
 - IPv6 は 128 ビットアドレスを持ち、ブロードキャストがなく、通常のサブネットとして /64 を使用します。
 - リンクローカル、ユニークローカル、およびグローバルユニキャストが覚えておくべきアドレス種別です。
 - ホストは SLAAC または DHCPv6 で構成され、Neighbor Discovery が ARP を置き換えます。
+:::

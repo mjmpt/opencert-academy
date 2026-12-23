@@ -1,16 +1,40 @@
 ---
 id: netp-l-2.3
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.3]
 lang: de
 title: "Drahtlose Geräte und Technologien: 802.11-Standards, Kanäle, Antennen und Sicherheit"
 summary: "Auswahl und Konfiguration von WLAN: 802.11-Generationen, 2,4-, 5- und 6-GHz-Bänder, Kanalbreite und -planung, Antennen, autonome und Controller-basierte Access Points, WPA2 und WPA3 sowie Enterprise-Authentifizierung."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/11/
+    title: "IEEE 802.11 Wireless LAN Working Group"
+    checked: 2026-11-24
+    expect: ["802.11"]
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi security (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wpa3"]
+  - url: https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-6
+    title: "Wi-Fi CERTIFIED 6 (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wi-fi 6"]
+  - url: https://csrc.nist.gov/glossary/term/wpa3
+    title: "WPA3 (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["wpa3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Konferenzraum-AP leidet unter Gleichkanalstörungen auf 2,4 GHz
 Eine Zahnarztpraxis beklagt, dass das WLAN in den Behandlungsräumen jeden Nachmittag abbricht und das Gastnetz im Wartezimmer "dasselbe wie unseres" sei. Eine Vor-Ort-Begehung zeigt einen einzelnen Consumer-Router im Büro auf Kanal 6 im 2,4-GHz-Band mit 40 MHz Breite, ein an die Wand gedrucktes gemeinsames WPA2-Passwort sowie eine Mikrowelle in der Personalküche direkt daneben. Die Praxisleitung wünscht zuverlässige Abdeckung für Tablets in fünf Räumen, ein getrenntes Gastnetz und bessere Sicherheit. Die Technik muss die WLAN-Komponenten auswählen und konfigurieren.
+:::
 
-## Was Sie wissen müssen
+## 802.11-Standards, Kanäle, Antennen und WPA3-Sicherheit vergleichen
 
 ### 802.11-Generationen
 
@@ -55,7 +79,7 @@ Die Signalstärke wird in dBm gemessen (näher an 0 ist stärker; etwa -67 dBm i
 
 Clients und nicht die Access Points entscheiden, wann ein Roaming stattfindet. Ein Laptop bleibt oft mit einem entfernten AP verbunden, bis das Signal sehr schwach ist, was als **Sticky Client** bezeichnet wird. Drei Erweiterungen helfen: **802.11k** gibt Clients eine Liste der Nachbar-APs, **802.11v** lässt das Netz einen besseren AP vorschlagen, und **802.11r** (Fast BSS Transition) verkürzt die erneute Authentifizierung, damit Sprachanrufe beim Wechsel nicht abbrechen. Setzen Sie eine sinnvolle **Mindestdatenrate**, damit weit entfernte Clients zu näheren APs wechseln, und lassen Sie Funkzellen um etwa 15 bis 20 Prozent überlappen, sodass immer ein nächster AP bereitsteht. Testen Sie Roaming im Gehen während eines aktiven Sprachanrufs.
 
-## So funktioniert es in der Praxis
+## Überlappende Funkzellen ohne Überlastung der Airtime planen
 
 Der Plan der Technik für die Praxis:
 
@@ -74,26 +98,32 @@ Der Plan der Technik für die Praxis:
 
 Nach der Installation liegt das Signal in jedem Raum zwischen -55 und -63 dBm, und die Abbrüche am Nachmittag bleiben aus: Die Mikrowelle stört zwar weiterhin 2,4 GHz, doch die Tablets nutzen nun 5 GHz.
 
-## Häufige Fehler
+Nutzen Sie in dichten Büros vorrangig 5 GHz und 6 GHz mit moderater Sendeleistung sowie WPA3-Enterprise (802.1X).
 
+:::predict Welche drei überlappungsfreien Kanäle sollten benachbarte 2,4-GHz-Access-Points verwenden?
+Die Kanäle 1, 6 und 11 überlappen sich bei 20 MHz im 2,4-GHz-Band nicht.
+:::
+
+:::warning Sendeleistung in dichten Innenraum-WLANs nicht pauschal auf Maximum stellen
 - **40-MHz-Kanäle bei 2,4 GHz.** Sie überlappen fast das gesamte Band. Nutzen Sie dort 20 MHz.
 - **Andere Kanäle als 1, 6 und 11 bei 2,4 GHz.** Teilüberlappung verursacht mehr Störungen als das Teilen eines Kanals.
 - **Überall maximale Sendeleistung.** Clients bleiben an entfernten APs hängen und roamen schlecht. Passen Sie die Leistung anhand der Site Survey an.
 - **Ein gemeinsames Passwort für Mitarbeitende.** Ausscheidende Personen behalten Zugriff. Nutzen Sie 802.1X oder gerätespezifische Schlüssel.
 - **Gast-SSID im internen VLAN.** Besuchende erreichen interne Systeme. Trennen und isolieren Sie diese.
 - **Die Site Survey überspringen.** Wände, Glas, Metall und Wasser verändern die Abdeckung. Messen Sie vorher und nachher.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Funkbänder, Kanalbreiten, Antennen und Authentifizierung wählen
 - Vergleichen von 802.11-Standards, Bändern und Kanalbreiten sowie Auswahl für ein Szenario.
 - Planen von Kanälen (1, 6, 11 bei 2,4 GHz), Sendeleistung und AP-Platzierung auf Basis einer Site Survey.
 - Auswählen von Antennen und AP-Typen: autonom, Controller-basiert, Mesh.
 - Konfigurieren von SSIDs, VLAN-Zuordnung, WPA2 und WPA3 Personal und Enterprise, Gast-Isolation und Captive Portals.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Wi-Fi 6, 6E und 7 erhöhen Effizienz und Spektrum; 6 GHz erfordert WPA3.
 - 2,4 GHz bietet drei saubere Kanäle; 5 und 6 GHz liefern mehr Kapazität bei geringerer Reichweite.
 - Site Surveys, Antennenwahl und Leistungsanpassung bestimmen die reale Abdeckung.
 - Controller-basierte APs zentralisieren Konfiguration und Roaming.
 - Setzen Sie WPA3 oder 802.1X Enterprise ein, ordnen Sie SSIDs VLANs zu und isolieren Sie Gäste.
+:::

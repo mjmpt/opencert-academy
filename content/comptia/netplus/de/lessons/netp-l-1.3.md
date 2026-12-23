@@ -1,16 +1,36 @@
 ---
 id: netp-l-1.3
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.3]
 lang: de
 title: "Cloud-Konzepte: Modelle, Dienste und virtuelle Netzwerke"
 summary: "Bereitstellungs- und Dienstmodelle, virtualisierte Netzwerkfunktionen und die virtuellen Netzwerkbausteine eines Cloud-Anbieters."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/cloud_computing
+    title: "Cloud computing (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["cloud"]
+  - url: https://www.rfc-editor.org/rfc/rfc1918
+    title: "RFC 1918, Address Allocation for Private Internets (IETF)"
+    checked: 2026-11-23
+    expect: ["private internets"]
+  - url: https://www.rfc-editor.org/rfc/rfc7348
+    title: "RFC 7348, VXLAN (IETF)"
+    checked: 2026-11-23
+    expect: ["virtual extensible"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Lift-and-Shift-Migration legt Fehlkonfigurationen in öffentlichen Subnetzen offen
 Ein Einzelhändler möchte in sechs Wochen einen saisonalen Webshop starten. Server zu kaufen, in Racks einzubauen und auf eine Leitung zu warten, würde zwölf Wochen dauern. Der Architekt schlägt vor, den Shop in einer Public Cloud zu betreiben, die Kundendatenbank vorerst vor Ort (On-Premises) zu belassen und beide Seiten privat zu verbinden. Der Netzwerktechniker muss das Vokabular dieses Entwurfs verstehen: Um welches Modell handelt es sich, wer betreibt welche Schicht und wie sieht ein virtuelles Netzwerk beim Anbieter aus.
+:::
 
-## Was Sie wissen müssen
+## IaaS, PaaS, SaaS und Cloud-Bereitstellungsmodelle vergleichen
 
 ### Die NIST-Definition
 
@@ -64,7 +84,7 @@ Cloud-Anbieter verwenden ähnliche Objekte unter unterschiedlichen Namen:
 
 Die Adressplanung nutzt private Bereiche nach RFC 1918 (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`). Überschneidungen mit den lokalen Bereichen verhindern hybrides Routing, planen Sie daher zuerst eindeutige Blöcke. Innerhalb des Rechenzentrums transportieren Overlay-Technologien wie VXLAN (RFC 7348) Layer-2-Segmente über ein Layer-3-Netzwerk und erlauben weit mehr Segmente als die 4094 VLANs von 802.1Q.
 
-## So funktioniert es in der Praxis
+## VPC-Subnetze, Security Groups und Routingtabellen entwerfen
 
 Für den Webshop entwirft der Architekt Folgendes:
 
@@ -102,27 +122,33 @@ Ein öffentliches Subnetz unterscheidet sich von einem privaten Subnetz nur durc
 | Benutzer benötigen E-Mail ohne Infrastrukturaufwand | SaaS |
 | Daten müssen vor Ort bleiben, aber Lastspitzen sollen abgefedert werden | Hybrid |
 
-## Häufige Fehler
+Kennzeichnen Sie jedes Subnetz und jede Routingtabelle mit dem Verantwortlichen und trennen Sie öffentliche Ingress-Zonen strikt von privaten Datenbank-Subnetzen.
 
+:::predict Was unterscheidet in einer Cloud-VPC eine zustandsbehaftete Security Group von einer zustandslosen NACL?
+Eine Security Group merkt sich den Verbindungszustand und erlaubt Rückverkehr automatisch; eine zustandslose NACL prüft ein- und ausgehend getrennt.
+:::
+
+:::warning Nicht annehmen, dass Standard-Subnetze Managementports blockieren
 - **Überlappende Adressräume.** Zwei Standorte mit `10.0.0.0/16` können ohne NAT nicht zueinander geroutet werden.
 - **Annehmen, der Anbieter sichere alles ab.** Fehlkonfigurierte Security Groups und offen stehender Speicher liegen in der Verantwortung des Kunden.
 - **Glauben, ein privates Subnetz sei allein durch seinen Namen privat.** Allein die Routingtabelle entscheidet.
 - **Zustandsbehaftete und zustandslose Filter verwechseln.** Security Groups verfolgen Verbindungen; Network ACLs tun dies nicht und benötigen Rückregeln.
 - **Scale-up einsetzen, wenn Scale-out benötigt wird.** Eine größere VM bietet noch keine Hochverfügbarkeit.
 - **Egress-Kosten und Latenz ignorieren.** Daten, die den Anbieter verlassen, werden meist berechnet, und Entfernung erhöht die Verzögerung.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Cloud-Servicemodelle mit dem Shared-Responsibility-Modell abgleichen
 - Ordnen Sie einer Beschreibung das richtige Bereitstellungs- und Dienstmodell zu.
 - Wissen Sie, was NFV und SDN im Vergleich zu dedizierten Appliances verändern.
 - Benennen Sie Bausteine von Cloud-Netzwerken (VPC, Subnetz, Gateway, Security Group, ACL) und deren Aufgaben.
 - Erklären Sie Elastizität, Skalierbarkeit und Mandantenfähigkeit mit eigenen Worten.
 - Wenden Sie das Prinzip der geteilten Verantwortung auf eine Fehlkonfiguration an.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Public, Private, Hybrid und Community beschreiben, wo die Cloud läuft; IaaS, PaaS und SaaS beschreiben, wie viel Sie selbst verwalten.
 - Der Kunde bleibt stets für die Zugriffskonfiguration auf seine eigenen Ressourcen verantwortlich.
 - NFV virtualisiert Appliances, und SDN trennt Steuerung von Weiterleitung.
 - Eine VPC ist ein isolierter Adressraum mit Subnetzen, Routingtabellen, Gateways und Filtern.
 - Eine eindeutige, überschneidungsfreie Adressplanung ist der erste Schritt in jedem hybriden Design.
+:::

@@ -1,16 +1,36 @@
 ---
 id: netp-l-1.5b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.5]
 lang: de
 title: "Stecker, Transceiver und Anschlussstandards"
 summary: "Kupfer- und Glasfaserstecker, Transceiver der SFP-Familie, Verdrahtungsstandards T568A und T568B sowie Ethernet-Bezeichnungen."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group (IEEE)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3 Standard for Ethernet (IEEE)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["internet protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Neuer 10G-Uplink verbindet nicht wegen unpassender SFP-Optiken
 Ein Techniker soll 24 Kabel in einem Verteilerraum auflegen und Optiken für einen neuen Switch bestellen. Das Patchpanel ist mit T568B beschriftet, die vorhandenen Wanddosen sind nach T568A verdrahtet, und auf der Bestellliste stehen "SFP, SFP+, QSFP, LC, SC, MPO". Der Techniker muss wissen, welchem Standard er folgt, worin sich ein Straight-Through- von einem Crossover-Kabel unterscheidet und welcher Stecker sowie Transceiver zu welcher Verbindung passt. Eine falsche Wahl verursacht keinen Brand, kann aber einen ganzen Tag Fehlersuche kosten.
+:::
 
-## Was Sie wissen müssen
+## Kupferstecker, Glasfaserferrulen und SFP-Transceiver erkennen
 
 ### Kupferstecker
 
@@ -79,7 +99,7 @@ Die Standards **TIA/EIA-568** legen die Reihenfolge der acht Adern in einem 8P8C
 - **Demarcation Point (Demarc)**: der Übergabepunkt, an dem die Zuständigkeit des Anbieters endet und die des Kunden beginnt.
 - **MDF** (Main Distribution Frame) und **IDF** (Intermediate Distribution Frame): Haupt- und Unterverteilerräume.
 
-## So funktioniert es in der Praxis
+## T568A- und T568B-Belegungsstandards konsequent einhalten
 
 **Eine Strecke auflegen.** Folgen Sie dem einen im Gebäude durchgängig genutzten Standard (hier T568B), denn das Mischen der Standards auf einer Strecke erzeugt ein Split Pair mit starkem Übersprechen.
 
@@ -123,27 +143,33 @@ Te1/1/1   uplink   connected   trunk full    10G    10GBase-SR
 | 40G- oder 100G-Parallelglasfaser | MPO/MTP |
 | Rückreflexion bei PON oder CATV minimieren | APC (grün) |
 
-## Häufige Fehler
+Lagern Sie beschriftete Ersatz-SFP-Optiken nach Wellenlänge, Reichweite und Fasertyp in jedem Verteilerschrank.
 
+:::predict Warum müssen Wellenlänge und Fasertyp auf beiden Seiten eines SFP-Links übereinstimmen?
+Eine Single-Mode-Optik mit 1310 nm arbeitet nicht zuverlässig mit einer Multi-Mode-Optik mit 850 nm zusammen.
+:::
+
+:::warning T568A und T568B nicht unbeabsichtigt an gegenüberliegenden Enden mischen
 - **T568A und T568B an einem Kabel mischen.** Das Ergebnis ist ein Crossover-Kabel und bei einer Wandleitung eine Fehlanpassung zum Patchpanel.
 - **Zu weit entdrillen.** Das erhöht das Übersprechen. Halten Sie die Verdrillung bis direkt an den Stecker heran bei.
 - **Nicht unterstützte Dritthersteller-Module verwenden.** Manche Switches weisen unbekannte Optiken ab. Prüfen Sie die Herstellerkompatibilität.
 - **APC- mit UPC-Steckern verbinden.** Das führt zu Beschädigungen und hoher Dämpfung.
 - **Faserenden nicht reinigen.** Ein Staubkorn verursacht bereits deutlichen Signalverlust. Prüfen und reinigen Sie vor jedem Stecken.
 - **Annehmen, SFP+ funktioniere in beide Richtungen in SFP-Schächten.** Ein SFP+-Modul in einem reinen 1-Gbit/s-SFP-Schacht baut keinen 10G-Link auf.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Stecker, optische Transceiver und Verdrahtungsstandards erkennen
 - Erkennen Sie Stecker anhand eines Bildes oder einer Beschreibung (LC, SC, ST, MPO, RJ11, 8P8C, F-Stecker, BNC).
 - Ordnen Sie Transceiver-Formfaktoren den passenden Geschwindigkeiten zu.
 - Wenden Sie T568A und T568B sowie Straight-Through und Crossover korrekt an.
 - Lesen Sie eine Ethernet-Standardbezeichnung (zum Beispiel `10GBASE-LR`) und schließen Sie auf Geschwindigkeit und Medium.
 - Benennen Sie Abschlusshardware und Werkzeuge (Auflegewerkzeug, Patchpanel, Demarc).
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - 8P8C-Ethernet-Stecker folgen T568A oder T568B, wobei identische Enden ein Straight-Through-Kabel ergeben.
 - LC und SC sind die verbreiteten Duplex-Glasfaserstecker, und MPO bündelt viele Fasern für 40G und 100G.
 - SFP steht für 1G, SFP+ für 10G, SFP28 für 25G, QSFP+ für 40G und QSFP28 für 100G.
 - Ethernet-Bezeichnungen wie `10GBASE-SR` kodieren Geschwindigkeit, Signalisierung und Medium.
 - Legen Sie durchgängig nach einem Standard auf, beschriften Sie beide Enden und prüfen Sie die Strecke mit einem Kabeltester.
+:::

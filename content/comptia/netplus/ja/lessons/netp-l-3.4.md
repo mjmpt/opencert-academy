@@ -1,16 +1,44 @@
 ---
 id: netp-l-3.4
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.4]
 lang: ja
 title: "IPv4およびIPv6ネットワークサービス：DHCP、DNS、NTPとアドレス割り当て"
 summary: "コアネットワークサービスの実装方法：DHCPスコープ、オプション、予約とリレー、SLAACおよびDHCPv6、DNSレコード、ゾーンとセキュリティ、NTP時刻同期について解説します。"
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol"
+    checked: 2026-11-24
+    expect: ["dynamic host configuration protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc4862
+    title: "RFC 4862, IPv6 Stateless Address Autoconfiguration"
+    checked: 2026-11-24
+    expect: ["stateless address autoconfiguration"]
+  - url: https://www.rfc-editor.org/rfc/rfc1035
+    title: "RFC 1035, Domain names: implementation and specification"
+    checked: 2026-11-24
+    expect: ["domain names"]
+  - url: https://www.rfc-editor.org/rfc/rfc5905
+    title: "RFC 5905, Network Time Protocol Version 4"
+    checked: 2026-11-24
+    expect: ["network time protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc8415
+    title: "RFC 8415, Dynamic Host Configuration Protocol for IPv6 (DHCPv6)"
+    checked: 2026-11-24
+    expect: ["dhcpv6"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 遠隔拠点クライアントが169.254.x.xのAPIPAアドレスを取得
 ある企業で、ユーザー150名、IP電話機40台、プリンター20台、およびゲスト用Wi-Fiネットワークを備えた新しいオフィスフロアを開設しました。初日から、新しいノートPCには169.254の範囲のアドレスが割り当てられ、電話機はコールサーバーを見つけられず、特定のVLAN上のユーザーは社内ホスト名を名前解決できません。さらに、スイッチの時刻がずれているため、ドメインコントローラーに認証エラーが記録されています。それぞれの症状はコアネットワークサービスに起因しています。技術者はIPv4とIPv6の両方に対してDHCP、DNS、NTPを適切に設定する必要があります。
+:::
 
-## 押さえておくべきこと
+## DHCP DORA、DNSレコード、NTP同期、IPv6 SLAACを運用する
 
 ### IPv4におけるDHCP
 
@@ -56,12 +84,75 @@ summary: "コアネットワークサービスの実装方法：DHCPスコープ
 
 ネットワークが拡大すると、スプレッドシートによるアドレス管理はすぐに最新の状態ではなくなります。**IPAM**ツールはサブネット、DHCPスコープ、予約、DNSレコードを一元的に追跡し、多くの場合DHCPサーバーやDNSサーバーと連携して空きアドレスを可視化します。これによりアドレス競合を防ぎ、新しいVLANの計画を迅速化できます。
 
-## 実際の仕組み
+```oca-walkthrough
+{
+  "id": "netp-l-3-4-dhcp-dora",
+  "mode": "flow",
+  "platform": "DHCPv4リース手順",
+  "title": "DHCP DORAの4ステップアドレス割当",
+  "caption": "クライアントは4パケットでIP未割当からリース稼働状態へ移行します。",
+  "trademark": "CompTIA Network+ (N10-009) 試験領域のトピックに基づく図解です。CompTIA および Network+ は CompTIA, Inc. の登録商標です。OpenCert Academy は CompTIA と提携していません。",
+  "nodes": [
+    {
+      "id": "disc",
+      "label": "D: Discover",
+      "sub": "クライアント通知"
+    },
+    {
+      "id": "off",
+      "label": "O: Offer",
+      "sub": "サーバー提案"
+    },
+    {
+      "id": "req",
+      "label": "R: Request",
+      "sub": "クライアント要求"
+    },
+    {
+      "id": "ack",
+      "label": "A: Acknowledge",
+      "sub": "リース確立"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. DHCPDISCOVER",
+      "note": "UDP 67でブロードキャスト送信（ルーター越えはリレー転送）。",
+      "activeNodes": [
+        "disc"
+      ]
+    },
+    {
+      "label": "2. DHCPOFFER",
+      "note": "UDP 68でIP、マスク、リース期間を提案します。",
+      "activeNodes": [
+        "off"
+      ]
+    },
+    {
+      "label": "3. DHCPREQUEST",
+      "note": "選択した提案を正式要求します。",
+      "activeNodes": [
+        "req"
+      ]
+    },
+    {
+      "label": "4. DHCPACK",
+      "note": "ゲートウェイやDNS情報と合わせてリースを確定します。",
+      "activeNodes": [
+        "ack"
+      ]
+    }
+  ]
+}
+```
 
-技術者は新フロア（ユーザー用VLAN 10、電話機用VLAN 20、プリンター用VLAN 30、ゲスト用VLAN 40）向けにサービスを設定します。
+## Deploy relay agents and redundant service infrastructure
 
-1. **DHCPスコープ**：中央サーバー上にVLANごとに1つずつスコープを作成し、先頭20個のアドレスを除外します。リース期間はユーザー向けに8日間、ゲスト向けに4時間とします。プリンターにはMACアドレスによる予約を設定し、電話機用スコープにはコールサーバーのオプションを追加します。
-2. **リレー**：DHCPサーバーがデータセンター内にあるため、レイヤー3スイッチでリレーを設定します。
+The technician sets up services for the new floor (VLAN 10 users, VLAN 20 phones, VLAN 30 printers, VLAN 40 guests):
+
+1. **DHCP scopes** on the central server, one per VLAN, with exclusions for the first 20 addresses. Lease 8 days for users, 4 hours for guests. Printer reservations by MAC address. Phone scope with the call server option.
+2. **Relay** on the layer 3 switch, because the DHCP server is in the data center:
 
 ```
 interface Vlan10
@@ -72,11 +163,11 @@ interface Vlan20
  ip helper-address 10.0.5.10
 ```
 
-VLAN 10でリレーが未設定だったことが、169.254アドレスが割り当てられた原因でした。
+The missing relay on VLAN 10 was the cause of the 169.254 addresses.
 
-3. **IPv6**：プレフィックス`2001:db8:10:10::/64`とOフラグを設定したRouter Advertisementを送信し、ステートレスDHCPv6でDNSサーバーを配布します。
-4. **DNS**：社内ゾーン`corp.example`にサーバー用のAおよびAAAAレコードを登録し、逆引きゾーンにPTRレコードを、Active DirectoryによりSRVレコードを作成します。ゲストVLANではパブリックリゾルバーのみを使用させます。
-5. **NTP**：2台の社内NTPサーバーがパブリックのstratum 1およびstratum 2ソースと同期し、すべてのスイッチとサーバーはそれらを参照するように設定します。
+3. **IPv6**: Router Advertisements with the prefix `2001:db8:10:10::/64`, the O flag set, and stateless DHCPv6 handing out DNS servers.
+4. **DNS**: internal zone `corp.example` with A and AAAA records for servers, PTR records in the reverse zones, SRV records created by Active Directory. The guest VLAN uses public resolvers only.
+5. **NTP**: two internal NTP servers sync to public stratum 1 and 2 sources; all switches and servers point to them:
 
 ```
 ntp server 10.0.5.20
@@ -84,7 +175,7 @@ ntp server 10.0.5.21
 clock timezone UTC 0
 ```
 
-クライアント側からの動作確認は次のとおりです。
+Testing from a client:
 
 ```
 ipconfig /all          (address, gateway, DNS from DHCP)
@@ -93,27 +184,33 @@ nslookup 10.0.5.30     (reverse lookup)
 w32tm /query /status   (time source and offset)
 ```
 
-## よくある落とし穴
+別セグメントのDHCPサーバーへ届けるためルーターにリレー（`ip helper-address`）を設定してください。
 
+:::predict IPv4 DHCPリース取得を完了する4つのメッセージを順に答えてください。
+Discover、Offer、Request、Acknowledge（DORA）です。
+:::
+
+:::warning 静的インフラIPを除外せずにDHCPプールを作成しない
 - **新しいVLANにDHCPリレーを設定し忘れる。** クライアントがAPIPAアドレスにフォールバックします。ヘルパーアドレスを設定してください。
 - **静的アドレスと重複するスコープを作成する。** IPアドレス競合が発生します。静的割り当て範囲を除外してください。
 - **PTRレコードが不足している。** 一部のアプリケーションやログは逆引き参照に依存します。逆引きゾーンを作成してください。
 - **移行前にDNSのTTLが長いままになっている。** クライアントが数時間古いアドレスを保持し続けます。事前にTTLを短くしてください。
 - **NTPを設定していないデバイスがある。** 認証が失敗し、ログの突合ができなくなります。すべての機器を同じ時刻源に向けてください。
 - **不正DHCPサーバーの存在。** 持ち込まれた家庭用ルーターなどが誤ったアドレスを配布します。スイッチでDHCPスヌーピングを有効にしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens DHCPリレー、DNSレコード種別、IPv6割当を診断する
 - DHCPスコープ、除外、予約、リース期間、オプション、リレーを設定できるようになること。
 - SLAAC、ステートレスおよびステートフルDHCPv6、リンクローカルアドレスについて説明できること。
 - DNSレコードの種類、ゾーンの種類、DNSセキュリティオプション（DNSSEC、DoH、DoT）を選択できること。
 - NTP、stratumレベル、時刻同期が重要である理由を説明できること。
 - APIPAアドレスや名前解決の失敗などの症状を識別できること。
 
-## まとめ
+主なポイント:
 
 - DHCPはDORAの仕組みでIPv4設定を配布し、リレーエージェントがルーターを越えて要求を転送します。
 - IPv6ホストはSLAAC、ステートレスDHCPv6、またはステートフルDHCPv6を使用します。
 - DNSレコードは名前とアドレスやサービスを対応付け、ゾーン、TTL、DNSSECが動作と信頼性を制御します。
 - NTPは認証、ログ、証明書のために時刻を一致させます。
 - 導入初日の問題の多くは、リレー、DNSレコード、または時刻源の設定漏れが原因です。
+:::

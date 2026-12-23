@@ -1,16 +1,44 @@
 ---
 id: netp-l-4.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.1]
 lang: de
 title: "Grundlegende Netzwerksicherheitskonzepte: CIA, Authentifizierung, Verschlüsselung und Segmentierung"
 summary: "Die Sicherheitsprinzipien hinter dem Netzwerkdesign: Vertraulichkeit, Integrität und Verfügbarkeit, Authentifizierung, Autorisierung und Accounting, MFA, Verschlüsselung bei Übertragung und Speicherung, PKI, Least Privilege, Defense in Depth, Segmentierung, Zero Trust und Compliance."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/defense_in_depth
+    title: "Defense in depth (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["defense"]
+  - url: https://csrc.nist.gov/glossary/term/least_privilege
+    title: "Least privilege (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["least privilege"]
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "NIST SP 800-207, Zero Trust Architecture"
+    checked: 2026-11-24
+    expect: ["zero trust"]
+  - url: https://csrc.nist.gov/glossary/term/multi_factor_authentication
+    title: "Multi-factor authentication (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["authentication"]
+  - url: https://www.rfc-editor.org/rfc/rfc8446
+    title: "RFC 8446, The Transport Layer Security (TLS) Protocol Version 1.3"
+    checked: 2026-11-24
+    expect: ["transport layer security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Gemeinsames Admin-Passwort verhindert die Nachverfolgung einer Konfig-Löschung
 Eine Steuerkanzlei mit 60 Mitarbeitern betreibt ein flaches Netzwerk: Jeder PC, Drucker, Server und das WLAN teilen sich ein Subnetz, alle nutzen dasselbe WLAN-Passwort, Admin-Konten werden geteilt, und der Dateiserver mit Mandantendaten ist aus dem Gäste-WLAN erreichbar. Der Sicherheitsfragebogen eines Mandanten fragt nach, wie die Kanzlei Vertraulichkeit und Integrität schützt, wer auf Mandantendateien zugreifen darf, wie Zugriffe protokolliert werden und ob Daten verschlüsselt sind. Die Büroleitung bittet den IT-Dienstleister um eine verständliche Erklärung und einen Maßnahmenplan.
+:::
 
-## Was Sie wissen müssen
+## CIA-Triade, Zero Trust, MFA, Segmentierung und Verschlüsselung anwenden
 
 ### Die CIA-Triade
 
@@ -72,7 +100,7 @@ Gesetze und Standards legen Anforderungen an die Netzwerksicherheit fest: **PCI 
 
 Eine **Schwachstelle (Vulnerability)** ist ein Fehler oder eine Lücke; eine **Bedrohung (Threat)** ist etwas, das sie ausnutzen könnte; ein **Exploit** ist die Methode; **Risiko** kombiniert Eintrittswahrscheinlichkeit und Auswirkung. Sicherheitskontrollen senken das Risiko, beseitigen es aber selten vollständig, weshalb Überwachung und Reaktion unverzichtbar bleiben.
 
-## So funktioniert es in der Praxis
+## Least Privilege und Nichtabstreitbarkeit im Team durchsetzen
 
 Der Maßnahmenplan des Dienstleisters für die Kanzlei:
 
@@ -88,37 +116,47 @@ Der Maßnahmenplan des Dienstleisters für die Kanzlei:
 Beispielhafter Firewall-Regelsatz zwischen den Zonen (vereinfacht):
 
 ```
-Allow  STAFF   -> SERVERS   TCP 445, 443      (Dateifreigaben, Webanwendungen)
+Allow  STAFF   -> SERVERS   TCP 445, 443      (file shares, web apps)
 Allow  STAFF   -> PRINTERS  TCP 9100, 631
-Allow  MGMT    -> ALL       TCP 22, 443       (nur Administratoren)
+Allow  MGMT    -> ALL       TCP 22, 443       (admins only)
 Allow  GUEST   -> INTERNET  any
 Deny   GUEST   -> any internal
-Deny   any     -> any       (Protokollierung)
+Deny   any     -> any       (log)
 ```
 
 Die Antworten für das Audit werden konkret: Segmentierung und Zugriffsgruppen schützen die Vertraulichkeit, Protokollierung und Änderungskontrolle schützen die Integrität, und Redundanz sowie Backups sichern die Verfügbarkeit.
 
-## Häufige Fehler
+Ersetzen Sie lokale Gemeinschaftskonten durch persönliche TACACS+- oder RADIUS-Logins mit MFA.
 
+Prüfe für das Audit zunächst einige Zugriffsrechte, bevor du das ganze Büro umstellst. Benenne zuerst die Ressource und halte dann fest, welche Rolle sie aus welchem Grund benötigt. Mitarbeitende brauchen die Kundenfreigaben und genehmigte Webanwendungen. Drucker benötigen Druckverkehr aus dem Mitarbeiter- und Managementnetz, aber keine Verbindung zum Dateiserver. Gäste benötigen DNS und Internetzugang, jedoch keine Route in interne Subnetze. Netzwerkadministratoren benötigen Managementzugriff von einer kontrollierten Admin-Workstation mit individuellen Konten und MFA. Ein protokollierter Deny-Eintrag für einen Zugriff aus dem Gästenetz auf den Server ist ein nützlicher Nachweis. Eine erfolgreiche Verbindung würde zeigen, dass die Grenze noch falsch konfiguriert ist. Dokumentiere Testgerät, Quell- und Zielzone, Regelergebnis, Zeitstempel und Change-Ticket. So wird die Erreichbarkeit mit genehmigten Testkonten geprüft, ohne unbekannte Systeme zu sondieren oder Produktionsdaten zu ändern.
+
+Wenn ein Auftragnehmer ausscheidet, sollte der Identity Provider das individuelle Konto deaktivieren, unterstützte aktive Sitzungen widerrufen und die Gruppenmitgliedschaften entfernen. Das Netzwerkteam prüft zusätzlich lokale Switch-Konten und VPN-Zugänge, da diese nicht automatisch der Cloud-Identität folgen müssen. Teste mit einem genehmigten Konto, das nun abgewiesen werden muss, und bestätige den Deny-Eintrag im zentralen Log. Bewahre Freigabe, Testergebnis und Logereignis gemeinsam auf. So lässt sich die Prüfung wiederholen und eine gesperrte Anfrage von einer fehlenden Route oder einem fehlgeschlagenen Login unterscheiden.
+
+:::predict Welches Sicherheitskonzept prüft jede Anfrage unabhängig davon, ob sie aus dem LAN oder WAN stammt?
+Zero Trust beseitigt implizites Standortvertrauen und prüft Identität, Gerätestatus und Autorisierung bei jeder Verbindung.
+:::
+
+:::warning Standardpasswörter auf Switches, APs oder Kameras nie belassen
 - **Flache Netzwerke.** Ein infizierter PC erreicht jeden Server. Segmentieren und filtern Sie das Netz.
 - **Gemeinsame Admin-Konten.** Keine Nachvollziehbarkeit und Passwörter verbreiten sich. Nutzen Sie persönliche und getrennte Admin-Konten.
 - **Zwei Passwörter als MFA bezeichnen.** Beide gehören zur Kategorie „etwas, das Sie wissen“. Fügen Sie einen zweiten Faktortyp hinzu.
 - **Abgelaufene Zertifikate.** Dienste fallen aus und Benutzer gewöhnen sich daran, Warnungen wegzuklicken. Überwachen Sie Ablaufdaten.
 - **Verschlüsselung nur bei der Übertragung.** Ein gestohlener Laptop legt alles offen. Verschlüsseln Sie auch im Ruhezustand.
 - **Zero Trust als reines Produkt betrachten.** Es ist ein Architekturansatz: Prüfung von Identität, Gerätezustand und Kontext bei jedem Zugriff.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Sicherheitsgrundlagen mit konkreten Netzwerkarchitekturen verbinden
 - CIA-Triade und AAA auf Szenarien anwenden sowie RADIUS, TACACS+, LDAP, Kerberos und SAML kennen.
 - MFA-Faktortypen identifizieren.
 - Verschlüsselung bei der Übertragung und im Ruhezustand, symmetrisch versus asymmetrisch, PKI und Zertifikate erklären.
 - Least Privilege, Defense in Depth, Segmentierung und Zero Trust anwenden.
 - Compliance-Treiber wie PCI DSS und DSGVO (GDPR) erkennen.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Vertraulichkeit, Integrität und Verfügbarkeit sind die Schutzziele; AAA steuert und protokolliert den Zugriff.
 - MFA nutzt unterschiedliche Faktortypen und verhindert die meisten Angriffe mit gestohlenen Passwörtern.
 - Verschlüsseln Sie bei der Übertragung und im Ruhezustand; PKI macht öffentliche Schlüssel vertrauenswürdig.
 - Least Privilege, Defense in Depth, Segmentierung und Zero Trust prägen sichere Netzwerkdesigns.
 - Compliance-Vorgaben übersetzen diese Prinzipien häufig in verbindliche Anforderungen.
+:::

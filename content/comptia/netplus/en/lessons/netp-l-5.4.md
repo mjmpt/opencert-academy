@@ -24,17 +24,25 @@ sources:
     title: "Discover Wi-Fi (Wi-Fi Alliance)"
     checked: 2026-11-24
     expect: ["wi-fi"]
+  - url: https://www.rfc-editor.org/rfc/rfc6349
+    title: "RFC 6349, Framework for TCP Throughput Testing"
+    checked: 2026-12-23
+    expect: ["TCP Throughput Testing"]
+  - url: https://software.es.net/iperf/invoking.html
+    title: "ESnet iperf3 command reference"
+    checked: 2026-12-23
+    expect: ["reverse", "parallel", "5201"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Nightly backups saturate WAN link causing VoIP jitter
 A design agency moved to a new office. Since the move, video calls freeze in the afternoon, large file uploads to the cloud storage provider crawl, and users on the far side of the open floor say Wi-Fi is "unusable". The managing director asks whether they need a faster internet plan. The network engineer must measure before buying and find where the performance is lost.
+:::
 
-## What you need to know
+## Diagnose congestion, jitter, packet loss, latency, and QoS
 
 ### The four numbers of performance
 
@@ -80,7 +88,45 @@ A design agency moved to a new office. Since the move, video calls freeze in the
 
 A short set of tests separates network problems from application problems: ping the gateway and a nearby server (latency inside the site), ping a public address (latency to the internet), run iperf3 between two of your own hosts (real throughput on the path), check interface utilization and drops on each hop, and compare results at quiet and busy times. If all of these are good, the slowness is likely in the application or the server.
 
-## How it works in practice
+For a repeatable ticket, first record the path, test window, MTU, endpoint operating systems, and expected link rate. On the far endpoint, start `iperf3 -s` (the default server port is TCP 5201), then test from the client with `iperf3 -c 192.0.2.30 -t 30`; use `iperf3 -c 192.0.2.30 -t 30 -R` for the reverse direction. `iperf3 -c 192.0.2.30 -t 30 -P 4` compares four parallel streams with a single stream, but use it only if the approved test plan allows that load. These commands create test traffic, so schedule them on a managed path and avoid saturating a production link. A simulated result of 285 Mbit/s from a 300 Mbit/s circuit may be reasonable after overhead; 72 Mbit/s in one direction and 286 Mbit/s in the other points toward a directional queue, host limitation, or path asymmetry. RFC 6349 emphasizes recording test conditions and separating network impairment from TCP endpoint limits, so a lone speed-test number is not enough to blame the carrier.
+
+Then compare idle and busy-period latency, interface utilization, queue drops, and application reports. If delay rises only while the backup link is full, shape or reschedule the backup and place latency-sensitive traffic in the configured queue. If utilization stays low but one AP has high channel use and poor signal, investigate airtime, placement, and roaming instead of buying WAN capacity. Re-run the same measurements after the change and attach the before/after values to the ticket. Keep DSCP marking within the organization's policy and verify that each managed hop preserves and maps the class as intended; a client marking alone does not guarantee priority end to end.
+
+```oca-lab
+{
+  "id": "netp-l-5-4-perf-terminal",
+  "type": "terminal",
+  "title": "Diagnose WAN latency and route symptoms",
+  "prompt": "Measure round-trip latency and inspect the numeric hop path to the voice gateway.",
+  "trademark": "Simulated browser lab aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "cwd": "/home/netops",
+  "tasks": [
+    {
+      "id": "ping",
+      "prompt": "Measure RTT and loss to the voice gateway 192.0.2.10.",
+      "hint": "ping -n -c 4 192.0.2.10",
+      "accept": [
+        "^ping\\s+-n\\s+-c\\s+4\\s+192\\.0\\.2\\.10\\s*$"
+      ],
+      "output": "PING 192.0.2.10 (192.0.2.10) 56(84) bytes of data.\\n64 bytes from 192.0.2.10: icmp_seq=1 ttl=63 time=18.2 ms\\n64 bytes from 192.0.2.10: icmp_seq=2 ttl=63 time=61.4 ms\\n64 bytes from 192.0.2.10: icmp_seq=3 ttl=63 time=116.7 ms\\n64 bytes from 192.0.2.10: icmp_seq=4 ttl=63 time=182.1 ms\\n\\n--- 192.0.2.10 ping statistics ---\\n4 packets transmitted, 4 received, 0% packet loss, time 3004ms\\nrtt min/avg/max/mdev = 18.2/94.6/182.1/63.4 ms"
+    },
+    {
+      "id": "trace",
+      "prompt": "Trace the numeric route to 192.0.2.10, with one probe per hop.",
+      "hint": "traceroute -n -q 1 192.0.2.10",
+      "accept": [
+        "^traceroute\\s+-n\\s+-q\\s+1\\s+192\\.0\\.2\\.10\\s*$"
+      ],
+      "output": "traceroute to 192.0.2.10 (192.0.2.10), 30 hops max, 60 byte packets\\n 1  10.10.1.1  1.2 ms\\n 2  198.51.100.1  168.4 ms\\n 3  192.0.2.10  172.0 ms"
+    }
+  ],
+  "hostTitle": "netops@wan-lab:~ - bash (SSH)",
+  "promptText": "[netops@wan-lab ~]$",
+  "envBadge": "RHEL 9 | simulated read-only CLI"
+}
+```
+
+## Separate wireless airtime contention from WAN bottlenecks
 
 The engineer measures for one week:
 
@@ -88,11 +134,11 @@ The engineer measures for one week:
 2. **Latency under load**:
 
 ```
-Idle:   ping 1.1.1.1  avg 9 ms   jitter 1 ms
-14:30:  ping 1.1.1.1  avg 212 ms jitter 65 ms  loss 3 %
+Idle:   ping 1.1.1.1  avg 9 ms   mdev 1 ms
+14:30:  ping 1.1.1.1  avg 212 ms mdev 65 ms loss 3 %
 ```
 
-Video calls freeze because voice and video packets wait behind the backup traffic.
+Linux `ping` reports `mdev`, a summary of variation among its round-trip samples. It is a useful symptom, but it is not the same measurement as application-level RTP jitter. Video calls freeze because voice and video packets wait behind the backup traffic.
 
 3. **MTU**: uploads to the storage provider hang on large files. A test with the don't-fragment bit:
 
@@ -110,8 +156,15 @@ The new provider's link has a lower MTU (PPPoE), and ICMP "fragmentation needed"
 
 After the changes, afternoon latency stays under 25 ms, calls are clean, and the director keeps the current internet plan.
 
-## Common pitfalls
+Capture baseline interface utilization graphs during healthy business hours so you can immediately quantify congestion spikes, queuing drops, and bufferbloat during outage reports.
 
+A slow reply from one intermediate hop alone does not prove end-to-end impact. Some routers rate-limit TTL-expired replies; compare later hops with destination latency and packet loss before opening a carrier ticket.
+
+:::predict Which metric measures the variation in packet arrival delay that degrades real-time voice calls?
+Jitter measures delay variance; even with moderate average latency, high jitter causes choppy audio and dropped voice frames.
+:::
+
+:::warning Avoid assuming raw bandwidth upgrades fix high-latency satellite or wireless links
 - **Buying bandwidth before measuring.** The problem may be a scheduled job, MTU or Wi-Fi.
 - **Measuring at idle only.** Problems appear under load; test then.
 - **Blocking all ICMP.** Path MTU discovery breaks and large transfers hang.
@@ -119,18 +172,19 @@ After the changes, afternoon latency stays under 25 ms, calls are clean, and the
 - **Maximum AP power.** Clients roam poorly. Tune power with a survey.
 - **Ignoring legacy clients.** Old devices slow the whole cell.
 - **Blaming Wi-Fi for every slowness.** Wired tests from the same place tell you whether the problem is the radio or the network behind it. Test both before changing channels or buying access points.
+:::
 
-## Exam focus
-
+:::exam-lens Tie performance symptoms to congestion, buffering, and QoS fixes
 - Distinguish bandwidth, throughput, latency, jitter and packet loss, and how each affects applications.
 - Identify congestion, bottlenecks, duplex and MTU mismatches, loops and bufferbloat.
 - Diagnose wireless performance issues: interference, signal, SNR, channel overlap, client density, roaming.
 - Explain QoS: classification, DSCP and CoS marking, queuing, policing and shaping.
 
-## Summary
+Key takeaways:
 
 - Measure utilization, latency, jitter and loss, especially under load.
 - Congestion and bottlenecks are the most common causes of slowness.
 - MTU problems make large transfers hang; keep path MTU discovery working.
 - Wi-Fi performance depends on signal, channels, interference and client density.
 - QoS protects real-time traffic on congested links but does not add capacity.
+:::

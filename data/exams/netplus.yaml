@@ -9,6 +9,7 @@ exams:
     vendor: CompTIA
     name: "CompTIA Network+"
     code: N10-009
+    archetype: net-sec
     version: "V9 (N10-009), launched 2024-06-20"
     target_for_content: true
     exam_languages: [en, de, ja, pt, es]

@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Storage failure tests backup restore speed against RTO targets
 A regional insurance office lost its building for three days after a burst pipe flooded the ground floor, including the server and network room. Staff could not take customer calls or open policy files. The insurer had backups, but they were on a NAS in the same room. The board now asks the IT manager: how long can we be down, how much data can we lose, and what would it cost to do better? This lesson gives the vocabulary and the options for that answer.
+:::
 
-## What you need to know
+## Compare RPO, RTO, MTBF, MTTR, and cold/warm/hot sites
 
 ### The key numbers
 
@@ -88,7 +88,7 @@ Record actual recovery times and compare them with the RTO.
 
 A **business continuity plan (BCP)** keeps the business running during a disruption (people, processes, alternate work locations); a **disaster recovery plan (DRP)** restores IT systems. Both list contacts, roles, decision authority, communication templates and step-by-step runbooks. Keep printed or offline copies, because the documents must be reachable when the network is not.
 
-## How it works in practice
+## Match replication and HA clusters to business continuity SLAs
 
 The IT manager runs a quick BIA with department heads:
 
@@ -109,8 +109,13 @@ Recommendations:
 
 The board accepts the cost after comparing it with the three-day outage, which cost more in lost business than the yearly DR budget.
 
-## Common pitfalls
+Conduct timed restore drills at least twice a year; discovering that a tape or cloud snapshot takes eight hours to restore defeats a two-hour RTO promise.
 
+:::predict Which metric specifies the maximum acceptable age of data lost during an outage?
+Recovery Point Objective (RPO) defines how much recent data loss the business can tolerate, driving backup and replication frequency.
+:::
+
+:::warning Avoid relying on unverified backups or single-region replicas
 - **Backups in the same room as production.** One flood or fire destroys both. Keep a copy off-site or in the cloud.
 - **Never testing restores.** Backups may be incomplete or corrupt. Restore regularly.
 - **Two circuits on the same physical path.** One excavator cuts both. Ask for path diversity.
@@ -118,18 +123,19 @@ The board accepts the cost after comparing it with the three-day outage, which c
 - **RTO set without the business.** IT guesses do not match business needs. Use a BIA.
 - **Forgetting network device configurations.** Rebuilding a firewall from memory delays recovery. Back them up.
 - **Forgetting people and access in the plan.** Staff need to know where to go, how to connect and whom to call. A plan that covers servers but not VPN capacity, laptops and contact lists fails on the first morning of a disaster.
+:::
 
-## Exam focus
-
+:::exam-lens Calculate recovery site tiers and availability trade-offs
 - Define RPO, RTO, MTD, MTBF and MTTR and apply them in a scenario.
 - Compare cold, warm, hot and cloud recovery sites.
 - Explain active-active and active-passive designs and redundancy at each layer.
 - Explain backup types, the 3-2-1 approach and DR testing methods.
 
-## Summary
+Key takeaways:
 
 - RPO limits data loss; RTO limits downtime; both come from a business impact analysis.
 - Recovery sites trade cost against recovery time: cold, warm, hot, cloud.
 - Redundant, diverse components and HA pairs remove single points of failure.
 - Backups need off-site or immutable copies and regular restore tests.
 - Test the plan and compare real recovery times with the targets.
+:::

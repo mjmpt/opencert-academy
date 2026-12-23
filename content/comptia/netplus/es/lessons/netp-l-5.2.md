@@ -1,16 +1,45 @@
 ---
 id: netp-l-5.2
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.2]
 lang: es
 title: "Resolución de problemas de cableado e interfaces físicas"
 summary: "Cómo encontrar y arreglar problemas de capa 1: fallos de cable y categorías, atenuación, diafonía e interferencias, problemas de fibra, incompatibilidades de transceptores, contadores de interfaz (CRC, runts, giants), problemas de PoE y estado de los puertos."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3 Standard for Ethernet"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+  - url: https://www.ieee802.org/3/bt/
+    title: "IEEE 802.3bt DTE Power via MDI over 4-Pair (IEEE 802.3 WG)"
+    checked: 2026-11-24
+    expect: ["4-pair"]
+  - url: https://www.man7.org/linux/man-pages/man8/ethtool.8.html
+    title: "ethtool(8), Linux manual page"
+    checked: 2026-12-23
+    expect: ["ethtool"]
+  - url: https://man7.org/linux/man-pages/man8/ip.8.html
+    title: "ip(8), Linux manual page"
+    checked: 2026-12-23
+    expect: ["statistics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Estación cae a 100 Mbps half-duplex con errores CRC crecientes
 Una oficina de un almacén informa de que tres PC cerca de la zona de carga "se caen de la red" durante el día, y una nueva cámara de seguridad en la pared del muelle no se enciende. El conmutador muestra que los puertos de los PC suben y bajan. El responsable del almacén dice que los cables "han funcionado bien durante años", pero el mes pasado se movieron las carretillas elevadoras y se instaló un nuevo motor de cinta transportadora. El técnico sospecha de problemas físicos y tiene que demostrarlo.
+:::
 
-## Lo que necesita saber
+## Diagnosticar circuitos abiertos, cortos, atenuación, duplex y diafonía
+
 ### Señales de un problema de capa 1
 
 - Luces de enlace apagadas, ámbar o parpadeando.
@@ -65,11 +94,57 @@ Probadores de cable y **certificadores** (mapa de hilos, longitud, NEXT, aprobad
 
 Antes de las pruebas más profundas: compruebe la luz de enlace y el estado del puerto; vuelva a encajar ambos extremos; pruebe un latiguillo que sepa que funciona; pruebe otro puerto del conmutador; compruebe la velocidad y el dúplex; lea y borre los contadores de error; en fibra, inspeccione y limpie los dos conectores y confirme que los tipos de transceptor coinciden. Estas comprobaciones tardan minutos y resuelven una gran parte de los problemas físicos.
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "netp-l-5-2-phy-terminal",
+  "type": "terminal",
+  "title": "Diagnosticar una interfaz física degradada",
+  "prompt": "Inspecciona la velocidad/duplex del enlace y los contadores de errores de eth0 para aislar un problema de cableado o de duplex. Resultados simulados. Estos comandos solo leen el estado de la interfaz; no cambian la configuración del enlace.",
+  "trademark": "Laboratorio simulado en el navegador alineado con los temas del examen CompTIA Network+ (N10-009). CompTIA y Network+ son marcas registradas de CompTIA, Inc. OpenCert Academy no está afiliada a CompTIA.",
+  "cwd": "/home/netops",
+  "tasks": [
+    {
+      "id": "ethtool",
+      "prompt": "Comprueba la velocidad negociada, el duplex y la detección del enlace en eth0.",
+      "hint": "ethtool eth0",
+      "accept": [
+        "^ethtool\\s+eth0\\s*$"
+      ],
+      "output": "Settings for eth0:\n  Speed: 100Mb/s\n  Duplex: Half\n  Auto-negotiation: off\n  Link detected: yes",
+      "diagnostics": [
+        {
+          "match": "ping",
+          "why": "Inspecciona los parámetros físicos con ethtool eth0 antes de hacer pruebas de capa 3."
+        }
+      ]
+    },
+    {
+      "id": "iplink",
+      "prompt": "Inspecciona los errores agregados RX/TX y las colisiones de eth0.",
+      "hint": "ip -s link show eth0",
+      "accept": [
+        "^ip\\s+-s\\s+link\\s+show\\s+eth0\\s*$"
+      ],
+      "output": "2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    RX: bytes packets errors dropped missed mcast\n    9482100 10122 412 0 0 0\n    TX: bytes packets errors dropped carrier collsns\n    4819900 9911 0 0 0 289",
+      "diagnostics": [
+        {
+          "match": "^ip\\s+addr",
+          "why": "Inspecciona los parámetros físicos con ethtool eth0 antes de hacer pruebas de capa 3."
+        }
+      ]
+    }
+  ],
+  "hostTitle": "netops@phy-lab:~ - bash (SSH)",
+  "promptText": "[netops@phy-lab ~]$",
+  "envBadge": "RHEL 9 | CLI simulado de solo lectura"
+}
+```
 
-La investigación del técnico:
+## Use cable testers, OTDRs, loopbacks, and interface counters
 
-1. **Contadores de interfaz** en los tres puertos de los PC:
+The technician's investigation:
+
+1. **Interface counters** on the three PC ports:
 
 ```
 switch# show interfaces GigabitEthernet1/0/14 counters errors
@@ -80,12 +155,12 @@ switch# show logging | include 1/0/14
 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/14, changed state to up
 ```
 
-Errores FCS altos y oscilaciones en los tres puertos, que comparten una misma bandeja de cables.
+High FCS errors and flaps on all three ports, which share one cable tray.
 
-2. **Seguir el recorrido**: la bandeja pasa ahora durante 8 metros junto al cable de alimentación del nuevo motor de la cinta transportadora. Los cables son Cat 5e sin apantallar.
-3. **Probar**: un certificador de cable muestra valores de NEXT fuera de rango en dos de los tres tramos. Una prueba TDR en el tercero muestra un fallo a 63 m, donde una carretilla elevadora aplastó la bandeja.
-4. **Arreglar**: pasar los cables por una bandeja separada a al menos 30 cm de la línea de alimentación del motor, sustituir el tramo dañado por Cat 6A, volver a terminarlo siguiendo T568B en ambos extremos, y después recertificar los tres.
-5. **Cámara**: `show power inline` muestra que el puerto entrega 15,4 W (clase 802.3af), pero la cámara necesita PoE+ de unos 25 W. El puerto se traslada a un conmutador compatible con PoE+.
+2. **Walk the path**: the tray now runs alongside the new conveyor motor's power cable for 8 meters. The cables are unshielded Cat 5e.
+3. **Test**: a cable certifier shows failing NEXT values on two of the three runs. A TDR test on the third shows a fault at 63 m, where a forklift crushed the tray.
+4. **Fix**: reroute the cables in a separate tray at least 30 cm from the motor power line, replace the damaged run with Cat 6A, re-terminate following T568B at both ends, then recertify all three.
+5. **Camera**: `show power inline` shows the port giving 15.4 W (802.3af class), but the camera needs PoE+ at about 25 W. The port is moved to a PoE+ capable switch.
 
 ```
 switch# show power inline GigabitEthernet1/0/22
@@ -95,8 +170,30 @@ Gi1/0/22  auto   faulty 0.0    n/a     n/a    15.4
 
 6. **Verificar**: contadores borrados, ningún error nuevo tras una jornada laboral completa, cámara transmitiendo.
 
-## Errores comunes
+Compare siempre ambos extremos en paralelo: velocidad, dúplex, autonegociación y potencia óptica RX.
 
+En un endpoint Linux, las dos primeras comprobaciones son de solo lectura y proporcionan una referencia antes de volver a conectar o sustituir el hardware:
+
+```
+$ ethtool eth0
+Speed: 100Mb/s
+Duplex: Half
+Auto-negotiation: off
+Link detected: yes
+$ ip -s link show dev eth0
+RX: bytes packets errors dropped missed mcast
+   9482100 10122 412 0 0 0
+TX: bytes packets errors dropped carrier collsns
+   4819900 9911 0 0 0 289
+```
+
+Esta es una muestra simulada de un ticket, no un formato obligatorio para todos los drivers. El enlace está físicamente activo, pero half-duplex y los contadores crecientes de errores y colisiones justifican revisar el puerto del switch y todo el canal de cableado. Compara `ethtool eth0` en ambos extremos cuando el otro endpoint también sea Linux, y revisa el duplex y los contadores negociados del switch. No fuerces full-duplex en un solo lado como solución rápida: una configuración desigual puede causar más colisiones. Si ambos extremos negocian correctamente y los errores continúan, prueba los latiguillos y el tendido de pared con un certificador; después inspecciona el entorno en busca de daños o EMI. Registra los valores iniciales y compara un intervalo nuevo. Evita interpretar totales históricos como una avería actual.
+
+:::predict ¿Qué suele causar colisiones tardías y errores FCS/CRC crecientes en un puerto de cobre?
+Incompatibilidad de dúplex (full frente a half) o daño físico en cable / EMI.
+:::
+
+:::warning Evitar ignorar contadores CRC o errores de entrada en enlaces aparentemente activos
 - **Sustituir conmutadores antes de probar los cables.** La mayoría de los enlaces que oscilan se deben a problemas de cable o de conector.
 - **Ignorar los contadores antiguos.** Bórrelos y mida los errores nuevos.
 - **Cables de datos junto a cables de energía o motores.** Mantenga la separación o use cable apantallado con una puesta a tierra correcta.
@@ -104,19 +201,20 @@ Gi1/0/22  auto   faulty 0.0    n/a     n/a    15.4
 - **Tipos de transceptor mezclados.** Los dos extremos de un enlace de fibra deben usar ópticas y tipo de fibra compatibles.
 - **Puertos PoE insuficientes.** Compruebe la clase del dispositivo y el estándar PoE del puerto.
 - **Olvidar el latiguillo y el extremo del dispositivo.** Los técnicos suelen probar el enlace permanente en la pared y se saltan los latiguillos cortos y la NIC del dispositivo. Pruebe el canal completo desde el puerto del conmutador hasta el dispositivo, y cambie primero los latiguillos porque son los que más fallan.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Relacionar síntomas físicos con cables, ópticas y herramientas de prueba
 - Interprete el estado de las interfaces y sus contadores: CRC, runts, giants, colisiones tardías, descartes y oscilaciones.
 - Identifique problemas de cobre: límites de categoría y de longitud, atenuación, diafonía, EMI, pinout incorrecto, daños.
 - Identifique problemas de fibra: conectores sucios, radio de curvatura, TX/RX invertidos, transceptores y tipos de fibra incompatibles.
 - Diagnostique los desajustes de presupuesto y de estándar de PoE.
 - Elija la herramienta adecuada: certificador, probador, tonificador, TDR, OTDR, medidor de luz.
 
-## Resumen
+Puntos clave:
 
 - Los problemas de capa 1 se manifiestan como enlaces que oscilan, velocidades bajas y contadores de error.
 - El cobre falla por longitud, categoría, diafonía, interferencias y terminaciones defectuosas.
 - La fibra falla por suciedad, curvaturas, hilos invertidos y ópticas incompatibles.
 - Los problemas de PoE proceden de presupuestos y estándares.
 - Pruebe con la herramienta adecuada antes de sustituir hardware.
+:::

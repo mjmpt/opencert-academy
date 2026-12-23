@@ -1,16 +1,41 @@
 ---
 id: netp-l-2.3
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.3]
 lang: es
 title: "Dispositivos y tecnologías inalámbricas: estándares 802.11, canales, antenas y seguridad"
 summary: "Cómo elegir y configurar Wi-Fi: generaciones 802.11, bandas de 2,4, 5 y 6 GHz, anchura de canal y planificación, antenas, puntos de acceso autónomos y gestionados por controlador, WPA2 y WPA3, y autenticación empresarial."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/11/
+    title: "IEEE 802.11 Wireless LAN Working Group"
+    checked: 2026-11-24
+    expect: ["802.11"]
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi security (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wpa3"]
+  - url: https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-6
+    title: "Wi-Fi CERTIFIED 6 (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wi-fi 6"]
+  - url: https://csrc.nist.gov/glossary/term/wpa3
+    title: "WPA3 (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["wpa3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief AP de sala de juntas sufre interferencia cocanal en 2,4 GHz
 Una clínica dental se queja de que el Wi-Fi de las salas de tratamiento se corta cada tarde, y de que la red de invitados de la sala de espera es "igual que la nuestra". Una visita al local muestra un único router de consumo en la oficina, configurado en el canal 6 de 2,4 GHz con anchura de 40 MHz, una contraseña WPA2 compartida escrita en la pared y un microondas en la cocina del personal, justo al lado. La propietaria quiere una cobertura fiable para las tabletas en cinco salas, una red de invitados separada y mejor seguridad. El técnico debe elegir y configurar el equipo inalámbrico.
+:::
 
-## Lo que necesita saber
+## Comparar estándares 802.11, canales, antenas y seguridad WPA3
+
 ### Generaciones 802.11
 
 | Estándar | Nombre Wi-Fi | Bandas | Notas |
@@ -54,7 +79,7 @@ La potencia de la señal se mide en dBm (cuanto más cerca de 0, más fuerte; un
 
 Son los clientes, no los puntos de acceso, quienes deciden cuándo cambiar de AP. Un portátil a menudo sigue conectado a un AP lejano hasta que la señal es muy débil, lo que se llama **cliente pegajoso (sticky client)**. Tres enmiendas ayudan: **802.11k** da a los clientes una lista de APs vecinos, **802.11v** permite que la red sugiera un AP mejor, y **802.11r** (transición rápida de BSS) acorta la reautenticación para que las llamadas de voz sobrevivan al cambio. Configure una **velocidad mínima de datos** razonable para que los clientes lejanos se desplacen a APs más cercanos, y mantenga las celdas solapadas en torno al 15 a 20 por ciento para que siempre haya un siguiente AP al que moverse. Pruebe la itinerancia caminando con una llamada de voz activa.
 
-## Cómo funciona en la práctica
+## Planificar cobertura solapada sin saturar el tiempo aire
 
 El plan del técnico para la clínica:
 
@@ -73,26 +98,32 @@ El plan del técnico para la clínica:
 
 Tras la instalación, la señal en cada sala está entre -55 y -63 dBm, y los cortes de la tarde desaparecen: el microondas sigue afectando a 2,4 GHz, pero ahora las tabletas usan 5 GHz.
 
-## Errores comunes
+Priorice 5 GHz y 6 GHz con potencia moderada en oficinas densas y use WPA3-Enterprise (802.1X).
 
+:::predict ¿Qué tres canales no solapados deben asignarse a puntos de acceso 2,4 GHz adyacentes?
+Los canales 1, 6 y 11 no se solapan en operación de 20 MHz en 2,4 GHz.
+:::
+
+:::warning Evitar fijar máxima potencia de transmisión en despliegues interiores densos
 - **Canales de 40 MHz en 2,4 GHz.** Se solapan con casi toda la banda. Use 20 MHz allí.
 - **Canales distintos de 1, 6 y 11 en 2,4 GHz.** El solapamiento parcial causa más interferencia que compartir canal.
 - **Potencia de transmisión máxima en todas partes.** Los clientes se quedan pegados a APs lejanos y cambian mal de punto. Ajuste la potencia con el estudio.
 - **Una sola contraseña compartida para el personal.** Quien se marcha conserva el acceso. Use 802.1X o claves por dispositivo.
 - **SSID de invitados en la VLAN interna.** Los visitantes llegan a los sistemas internos. Sepárelos y aíslelos.
 - **Saltarse el estudio de cobertura.** Las paredes, el cristal, el metal y el agua cambian la cobertura. Mida antes y después.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Elegir bandas inalámbricas, anchos de canal, antenas y autenticación
 - Compare los estándares 802.11, las bandas y las anchuras de canal, y elíjalos para un escenario.
 - Planifique canales (1, 6, 11 en 2,4 GHz), potencia y ubicación de los APs a partir de un estudio de cobertura.
 - Elija antenas y tipos de AP: autónomo, gestionado por controlador, malla.
 - Configure SSID, asignación a VLAN, WPA2 y WPA3 Personal y Enterprise, aislamiento de invitados y portales cautivos.
 
-## Resumen
+Puntos clave:
 
 - Wi-Fi 6, 6E y 7 añaden eficiencia y espectro; 6 GHz exige WPA3.
 - 2,4 GHz tiene tres canales limpios; 5 y 6 GHz ofrecen más capacidad con menor alcance.
 - Los estudios de cobertura, la elección de antenas y el ajuste de potencia determinan la cobertura real.
 - Los APs gestionados por controlador centralizan la configuración y la itinerancia.
 - Use WPA3 o 802.1X Enterprise, asigne los SSID a VLAN y aísle a los invitados.
+:::

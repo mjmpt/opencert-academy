@@ -1,16 +1,44 @@
 ---
 id: netp-l-3.5
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.5]
 lang: pt-br
 title: "Métodos de acesso e gerenciamento de rede: VPNs, acesso remoto e gerenciamento fora de banda"
 summary: "Como usuários e administradores alcançam as redes: VPNs site a site e de cliente, túneis completo e dividido, desktop remoto, SSH, APIs e consoles, jump boxes e gerenciamento in-band versus fora de banda."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/virtual_private_network
+    title: "Virtual private network (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["virtual private network"]
+  - url: https://csrc.nist.gov/pubs/sp/800/77/r1/final
+    title: "NIST SP 800-77 Rev. 1, Guide to IPsec VPNs"
+    checked: 2026-12-23
+    expect: ["ipsec"]
+  - url: https://www.rfc-editor.org/rfc/rfc4253
+    title: "RFC 4253, The Secure Shell (SSH) Transport Layer Protocol"
+    checked: 2026-12-23
+    expect: ["secure shell"]
+  - url: https://csrc.nist.gov/glossary/term/ssh
+    title: "SSH (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["secure shell"]
+  - url: https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening
+    title: "Cisco IOS XE Software Hardening Guide (Cisco)"
+    checked: 2026-12-23
+    expect: ["transport input ssh"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Regra de firewall errada bloqueia engenheiros fora do roteador core
 Uma empresa industrial tem uma sede, duas fábricas e 80 vendedores remotos. Hoje, as redes das fábricas se conectam pela Internet, sem criptografia, a um servidor de arquivos; os vendedores usam uma porta de desktop remoto exposta à Internet; e os engenheiros de rede gerenciam os switches por Telnet na rede de produção. Quando um switch core falhou no mês passado, os engenheiros perderam o acesso a todos os outros dispositivos, porque o tráfego de gerenciamento passava por esse switch. A revisão de segurança pede conexões seguras e um projeto de gerenciamento que funcione mesmo durante uma falha.
+:::
 
-## O que você precisa saber
+## Comparar SSH, HTTPS, consoles, jump hosts e acesso out-of-band
 
 ### VPNs site a site
 
@@ -65,7 +93,7 @@ O método depende de quem precisa de acesso, a quê e de onde:
 
 O **zero trust network access (ZTNA)** é uma alternativa mais nova às VPNs de cliente: em vez de colocar o dispositivo na rede, um intermediário conecta o usuário a uma aplicação por vez, depois de verificar a identidade e a saúde do dispositivo. Qualquer que seja o método, aplique menor privilégio, registre as sessões e revise os acessos regularmente, porque os caminhos de acesso remoto estão entre os primeiros lugares que os atacantes tentam.
 
-## Como funciona na prática
+## Isolar planos de gerência do tráfego de usuários
 
 O novo projeto da empresa:
 
@@ -88,26 +116,36 @@ ip access-list standard MGMT-ONLY
 4. **Jump box**: os engenheiros se conectam a um host reforçado com MFA; os logs de sessão vão para o SIEM.
 5. **Fora de banda**: um servidor de console em cada rack do site está cabeado às portas de console do switch core, do firewall e do roteador, acessível por um roteador celular com a própria VPN. Quando o switch core falhar de novo, os engenheiros ainda alcançam o console de todos os dispositivos.
 
-## Armadilhas comuns
+Isole interfaces de gerência em VLAN dedicada acessível apenas por jump host com MFA.
 
+### Ensaiar a recuperação antes da próxima interrupção
+
+O chamado de mudança deve distinguir a VPN dos usuários, o túnel site a site, o caminho de gerenciamento dos dispositivos e o caminho de console de emergência. Em caso de falha do túnel, verifique a associação de segurança IKE, os contadores IPsec, o alcance do peer e a tabela de rotas a partir do host administrativo aprovado. No IOS XE, `show crypto ikev2 sa`, `show crypto ipsec sa` e `show ip route` fornecem evidências úteis de estado. Elas não comprovam que a aplicação remota está acessível, portanto faça também um teste aprovado contra um serviço conhecido. Confirme as sub-redes protegidas esperadas e se os contadores crescem nos dois sentidos. Se o túnel estiver estabelecido, mas uma rota ou política não incluir a sub-rede da aplicação, corrija a configuração aprovada em vez de ampliar o acesso a todas as redes. Para gerenciamento dos dispositivos, verifique que o jump host alcança SSH ou HTTPS e que uma VLAN de usuários não consegue alcançá-los. Teste o servidor de console e sua VPN celular separada durante um exercício planejado. Registre quem consegue acessá-lo e como o acesso é auditado. Guarde a credencial OOB e as instruções de recuperação no repositório controlado da equipe de plantão, nunca no próprio chamado. Depois do exercício, revogue o acesso temporário, confirme que as interfaces de gerenciamento continuam fora do caminho público e anexe ao registro de mudança o resultado do teste e qualquer ação corretiva.
+
+:::predict Por que uma rede de gerência out-of-band celular ou serial é essencial em quedas?
+Ela segue acessível mesmo quando LAN ou WAN de produção caem ou ficam bloqueadas por ACL incorreta.
+:::
+
+:::warning Evitar expor SSH ou interfaces web administrativas direto na internet
 - **Gerenciamento por Telnet e HTTP.** As credenciais viajam em texto claro. Use SSH e HTTPS.
 - **RDP aberto para a Internet.** É um ponto de entrada frequente de ransomware. Coloque-o atrás de uma VPN ou de um gateway com MFA.
 - **Gerenciamento somente in-band.** Uma falha tranca você do lado de fora. Adicione acesso fora de banda para os dispositivos críticos.
 - **Túnel dividido sem outros controles.** Os dispositivos navegam na Internet sem a proteção da empresa. Use proteção de endpoint ou escolha o túnel completo.
 - **Contas administrativas compartilhadas.** Sem responsabilização. Use contas individuais com autenticação centralizada (RADIUS ou TACACS+).
 - **Túneis IPsec com configurações incompatíveis.** Propostas da fase 1 ou da fase 2 que não batem impedem o túnel de subir. Documente e combine os parâmetros.
+:::
 
-## Foco do exame
-
+:::exam-lens Escolher fluxos seguros de gerência in-band e out-of-band
 - Comparar VPNs site a site e de cliente, túneis completo e dividido, VPNs IPsec e SSL/TLS.
 - Escolher métodos de gerenciamento: SSH, RDP, VNC, GUI HTTPS, APIs e console.
 - Explicar os jump boxes e por que eles reduzem o risco.
 - Diferenciar o gerenciamento in-band do fora de banda e quando cada um é necessário.
 
-## Resumo
+Pontos principais:
 
 - VPNs site a site conectam redes; VPNs de cliente conectam dispositivos; IPsec e TLS são os protocolos comuns.
 - Túneis completos dão controle; túneis divididos economizam banda.
 - Use SSH, HTTPS e APIs com autenticação forte; evite Telnet e RDP exposto.
 - Jump boxes centralizam e registram o acesso administrativo.
 - O gerenciamento fora de banda mantém o acesso aos dispositivos durante falhas de rede.
+:::

@@ -1,17 +1,36 @@
 ---
 id: netp-l-1.1b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.1]
 lang: pt-br
 title: "Modelo TCP/IP, encapsulamento e formato no fio"
 summary: "Como os dados são empacotados ao descer pela pilha, como o modelo TCP/IP se mapeia no OSI, e o que os cabeçalhos de um quadro capturado contêm."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["fragment"]
+  - url: https://www.rfc-editor.org/rfc/rfc768
+    title: "RFC 768, User Datagram Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["datagram"]
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["handshake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Captura de pacotes revela fragmentação de MTU e flags de reset
 Um analista de segurança pergunta a um técnico júnior por que uma regra de firewall que bloqueia a "porta 445" também parece afetar um tráfego que o técnico achava ser "só IP". O técnico abre uma captura de pacotes e vê um quadro Ethernet contendo um pacote IPv4, que contém um segmento TCP, que carrega uma mensagem SMB. Para explicar o comportamento do firewall, o técnico precisa ler o aninhamento de fora para dentro. Esta lição mostra como esse aninhamento é construído e como o modelo TCP/IP se relaciona com as sete camadas do OSI.
+:::
 
-## O que você precisa saber
+## Seguir o encapsulamento na pilha TCP/IP de quatro camadas
 
 ### O modelo TCP/IP
 
@@ -68,9 +87,72 @@ Se um pacote for maior que o MTU do enlace, o IPv4 pode fragmentá-lo (a RFC 791
 
 O TCP inicia uma conexão com SYN, SYN-ACK, ACK. O cliente envia um SYN com um número de sequência inicial. O servidor responde com SYN-ACK. O cliente envia ACK e os dados podem fluir. O encerramento da conexão usa FIN e ACK de cada lado, e um RST encerra a conexão de forma abrupta. O UDP não tem handshake.
 
-## Como funciona na prática
+```oca-walkthrough
+{
+  "id": "netp-l-1-1b-tcp-handshake",
+  "mode": "flow",
+  "platform": "Camada de transporte TCP/IP",
+  "title": "Handshake TCP de três vias antes da transferência",
+  "caption": "Sincronizar números de sequência garante entrega confiável e ordenada.",
+  "trademark": "Diagrama ilustrativo alinhado aos tópicos do exame CompTIA Network+ (N10-009). CompTIA e Network+ são marcas registradas da CompTIA, Inc. A OpenCert Academy não é afiliada à CompTIA.",
+  "nodes": [
+    {
+      "id": "syn",
+      "label": "1. SYN",
+      "sub": "Cliente -> Servidor"
+    },
+    {
+      "id": "synack",
+      "label": "2. SYN-ACK",
+      "sub": "Servidor -> Cliente"
+    },
+    {
+      "id": "ack",
+      "label": "3. ACK",
+      "sub": "Cliente -> Servidor"
+    },
+    {
+      "id": "est",
+      "label": "ESTABLISHED",
+      "sub": "Dados fluem"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Cliente envia SYN",
+      "note": "Solicita conexão e propõe o número de sequência inicial (ISN).",
+      "activeNodes": [
+        "syn"
+      ]
+    },
+    {
+      "label": "2. Servidor responde SYN-ACK",
+      "note": "Confirma ISN+1 do cliente e propõe sua sequência.",
+      "activeNodes": [
+        "synack"
+      ]
+    },
+    {
+      "label": "3. Cliente envia ACK",
+      "note": "Confirma ISN+1 do servidor concluindo o handshake.",
+      "activeNodes": [
+        "ack"
+      ]
+    },
+    {
+      "label": "4. Sessão ESTABLISHED",
+      "note": "Ambos os lados controlam bytes, janelas e retransmissões.",
+      "activeNodes": [
+        "est"
+      ]
+    }
+  ]
+}
+```
 
-Veja uma captura simplificada de um cliente abrindo uma página web, no formato que uma ferramenta como o `tcpdump` mostra:
+## Inspect headers, flags, and MTU boundaries on the wire
+
+Here is a simplified capture of a client opening a web page, shown the way a tool such as `tcpdump` prints it:
 
 ```
 10:02:11.104 IP 192.168.1.50.51514 > 93.184.216.34.443: Flags [S],  seq 1000, win 64240, length 0
@@ -78,11 +160,11 @@ Veja uma captura simplificada de um cliente abrindo uma página web, no formato 
 10:02:11.131 IP 192.168.1.50.51514 > 93.184.216.34.443: Flags [.],  ack 7001, win 64240, length 0
 ```
 
-Lendo: o cliente usa uma porta de origem efêmera (51514) e a porta de destino conhecida 443. `[S]` é SYN, `[S.]` é SYN-ACK e `[.]` é ACK. O número de ACK do cliente é o número de sequência do servidor mais um.
+Reading it: the client uses an ephemeral source port (51514) and the well-known destination port 443. `[S]` is SYN, `[S.]` is SYN-ACK and `[.]` is ACK. The client's ACK number is the server's sequence number plus one.
 
-Para ver o encapsulamento em um host Windows, você pode usar `pktmon`, ou, no Wireshark, expandir a árvore do pacote. Ela lista Frame, Ethernet II, Internet Protocol Version 4, Transmission Control Protocol e, depois, o protocolo da aplicação, exatamente na ordem do encapsulamento.
+To see the encapsulation on a Windows host you can use `pktmon`, or in Wireshark expand the packet tree. It lists Frame, Ethernet II, Internet Protocol Version 4, Transmission Control Protocol and then the application protocol, exactly in encapsulation order.
 
-Para verificar o MTU no caminho, use um ping com não fragmentação. No Windows, o payload é 28 bytes menor que o MTU (20 de IP mais 8 de ICMP):
+To check the MTU on the path, use a do-not-fragment ping. On Windows the payload is 28 bytes smaller than the MTU (20 IP plus 8 ICMP):
 
 ```
 C:\> ping -f -l 1472 www.example.com
@@ -103,27 +185,33 @@ Logo, o MTU do caminho é 1500 (1472 + 28). No Linux, o equivalente é `ping -M 
 | Sessão e apresentação | Camadas separadas | Parte da aplicação |
 | Usado para | Ensino e nomenclatura de camadas | Conjunto de protocolos em operação |
 
-## Armadilhas comuns
+Ao investigar lentidão intermitente em túneis VPN, verifique o bit Don't Fragment e mensagens ICMP Packet Too Big.
 
+:::predict No handshake TCP de três vias, quais flags voltam do servidor para o cliente no segundo pacote?
+O servidor responde com SYN e ACK ativos (SYN-ACK), confirmando a sequência do cliente mais um e enviando sua própria sequência inicial.
+:::
+
+:::warning Evitar misturar confiabilidade TCP com baixo overhead do UDP
 - **Esperar que o MAC de destino seja o do host final.** Para hosts remotos, o MAC do quadro é o do gateway.
 - **Esquecer o overhead dos cabeçalhos.** Com MTU de 1500 bytes e cabeçalhos de 20 bytes, sobram 1480 para o payload IP e 1460 para dados TCP. Cabeçalhos de VPN e túneis reduzem esse valor ainda mais.
 - **Chamar toda unidade de pacote.** A prova pode pedir especificamente "segmento", "quadro" ou "datagrama".
 - **Achar que o UDP não serve para nada.** DNS, DHCP, voz, NTP e streaming dependem dele. É rápido, e a aplicação trata as perdas.
 - **Ler o número de ACK como o último byte recebido.** Ele é o próximo byte que o receptor espera.
 - **Bloquear ICMP em todo lugar.** Bloquear as mensagens ICMP "fragmentation needed" quebra o path MTU discovery e causa travamentos.
+:::
 
-## Foco do exame
-
+:::exam-lens Rastrear encapsulamento, campos de cabeçalho e estados do handshake
 - Mapear as camadas OSI nas quatro camadas do TCP/IP.
 - Descrever o encapsulamento e nomear a PDU em cada etapa.
 - Identificar em qual campo do cabeçalho ficam as informações de MAC, IP e porta, e quais delas mudam salto a salto.
 - Explicar o handshake de três vias do TCP e a diferença em relação ao UDP.
 - Reconhecer um problema de MTU a partir dos sintomas.
 
-## Resumo
+Pontos principais:
 
 - O TCP/IP tem as camadas Aplicação, Transporte, Internet e Enlace, que agrupam as sete camadas do OSI.
 - Os dados são empacotados como segmento, pacote, quadro e bits na descida, e desempacotados na subida.
 - Os endereços MAC são reescritos a cada salto de roteador, enquanto os endereços IP permanecem os mesmos de ponta a ponta.
 - O MTU padrão da Ethernet é de 1500 bytes, e túneis e VPNs reduzem o tamanho útil.
 - O TCP usa SYN, SYN-ACK, ACK para iniciar; o UDP não tem handshake e usa apenas um cabeçalho de 8 bytes.
+:::

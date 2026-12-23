@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Conference room AP suffers co-channel interference on 2.4 GHz
 A dental clinic complains that Wi-Fi in the treatment rooms drops every afternoon, and the guest network in the waiting room is "the same as ours". A site visit shows one consumer router in the office, set to channel 6 on 2.4 GHz with 40 MHz width, a shared WPA2 password printed on the wall, and a microwave in the staff kitchen next to it. The owner wants reliable coverage for tablets in five rooms, a separate guest network and better security. The technician must choose and configure the wireless equipment.
+:::
 
-## What you need to know
+## Compare 802.11 standards, channels, antennas, and WPA3 security
 
 ### 802.11 generations
 
@@ -79,7 +79,7 @@ Signal strength is measured in dBm (closer to 0 is stronger; about -67 dBm is a 
 
 Clients, not access points, decide when to roam. A laptop often stays connected to a distant AP until the signal is very weak, which is called a **sticky client**. Three amendments help: **802.11k** gives clients a list of neighbor APs, **802.11v** lets the network suggest a better AP, and **802.11r** (fast BSS transition) shortens re-authentication so voice calls survive the move. Set a sensible **minimum data rate** so far-away clients are pushed to closer APs, and keep cells overlapping by about 15 to 20 percent so there is always a next AP to move to. Test roaming by walking with a voice call active.
 
-## How it works in practice
+## Plan overlapping cell coverage without saturating airtime
 
 The technician's plan for the clinic:
 
@@ -98,26 +98,32 @@ The technician's plan for the clinic:
 
 After installation, signal in every room is between -55 and -63 dBm, and the afternoon drops stop: the microwave still affects 2.4 GHz, but the tablets now use 5 GHz.
 
-## Common pitfalls
+Prefer 5 GHz and 6 GHz channels with moderate transmit power for high-density offices, verify WPA3-Enterprise (802.1X) for corporate SSIDs, and isolate guest Wi-Fi on a separate VLAN.
 
+:::predict Which three non-overlapping channels should you assign across adjacent 2.4 GHz access points?
+Channels 1, 6, and 11 do not overlap in 20 MHz 2.4 GHz operation, minimizing adjacent-channel interference.
+:::
+
+:::warning Avoid setting maximum transmit power on dense indoor AP deployments
 - **40 MHz channels on 2.4 GHz.** They overlap almost the whole band. Use 20 MHz there.
 - **Channels other than 1, 6 and 11 on 2.4 GHz.** Partial overlap causes more interference than sharing a channel.
 - **Maximum transmit power everywhere.** Clients stick to distant APs and roam poorly. Tune power with the survey.
 - **One shared password for staff.** Leavers keep access. Use 802.1X or per-device keys.
 - **Guest SSID on the internal VLAN.** Visitors reach internal systems. Separate and isolate.
 - **Skipping the site survey.** Walls, glass, metal and water change coverage. Measure before and after.
+:::
 
-## Exam focus
-
+:::exam-lens Select wireless bands, channel widths, antennas, and auth methods
 - Compare 802.11 standards, bands and channel widths, and choose them for a scenario.
 - Plan channels (1, 6, 11 on 2.4 GHz), power and AP placement from a site survey.
 - Choose antennas and AP types: autonomous, controller-based, mesh.
 - Configure SSIDs, VLAN mapping, WPA2 and WPA3 Personal and Enterprise, guest isolation and captive portals.
 
-## Summary
+Key takeaways:
 
 - Wi-Fi 6, 6E and 7 add efficiency and spectrum; 6 GHz needs WPA3.
 - 2.4 GHz has three clean channels; 5 and 6 GHz offer more capacity at shorter range.
 - Site surveys, antenna choice and power tuning decide real coverage.
 - Controller-based APs centralize configuration and roaming.
 - Use WPA3 or 802.1X Enterprise, map SSIDs to VLANs and isolate guests.
+:::

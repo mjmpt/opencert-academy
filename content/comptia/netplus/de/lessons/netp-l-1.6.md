@@ -1,16 +1,36 @@
 ---
 id: netp-l-1.6
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.6]
 lang: de
 title: "Netzwerktopologien, Architekturen und Netzwerktypen"
 summary: "Physische und logische Topologien, Three-Tier- und Spine-Leaf-Designs, Verkehrsflüsse sowie die gängigen Netzwerktypen von PAN bis WAN."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7348
+    title: "RFC 7348, VXLAN (IETF)"
+    checked: 2026-11-23
+    expect: ["virtual extensible"]
+  - url: https://www.ieee802.org/1/pages/802.1w.html
+    title: "IEEE 802.1w Rapid Spanning Tree (IEEE)"
+    checked: 2026-11-23
+    expect: ["spanning"]
+  - url: https://csrc.nist.gov/glossary/term/software_defined_networking
+    title: "Software-defined networking (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["software"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Core-Switch-Ausfall trennt drei Gebäude in einer alten Stern-Topologie
 Ein Unternehmen ist aus seinem einzelnen Verteiler-Switch herausgewachsen. Es verfügt nun über drei Stockwerke, ein Rechenzentrum mit 40 Servern und zwei Außenstellen. Der CIO wünscht ein Design, das den Ausfall eines beliebigen einzelnen Switches übersteht, Kapazität ohne Umbau des Grundkonzepts erweitert und den Ost-West-Verkehr zwischen Servern schnell hält. Der Netzwerkingenieur wägt ein hierarchisches Campus-Design für Benutzer gegen eine Spine-Leaf-Fabric für Server ab und muss den physischen sowie logischen Aufbau für die Geschäftsführung verständlich erklären.
+:::
 
-## Was Sie wissen müssen
+## Stern, Mesh, Ring, Bus, Spine-Leaf und WAN-Topologien vergleichen
 
 ### Physische und logische Topologie
 
@@ -75,7 +95,7 @@ Weitere Kategorien, die Sie kennen sollten: **SD-WAN** wählt Pfade pro Anwendun
 
 Redundante Verbindungen in einem Layer-2-Netzwerk erzeugen Schleifen. Spanning Tree (IEEE 802.1D, schnelle Variante Rapid Spanning Tree 802.1w) blockiert bestimmte Ports, um einen schleifenfreien Baum zu erhalten, und gibt sie bei einem Ausfall frei. Geroutete Designs vermeiden Schleifen durch das Routingprotokoll und die TTL.
 
-## So funktioniert es in der Praxis
+## Architekturen ohne Single Point of Failure wählen
 
 Für die Anforderung des CIO wählt der Ingenieur:
 
@@ -106,27 +126,33 @@ Kapazitätsrechnung für die Fabric: Bei vier Leafs mit jeweils zwei 40-Gbit/s-U
 | Viele Filialen, zentrale Dienste | Hub-and-Spoke oder SD-WAN |
 | Maximale Ausfallsicherheit zwischen wenigen kritischen Standorten | Full oder Partial Mesh |
 
-## Häufige Fehler
+Ergänzen Sie Topologiediagramme um explizite Failover-Pfade, Bandbreiten und getrennte Stromkreise.
 
+:::predict Warum bevorzugen moderne Rechenzentren Spine-Leaf statt klassischer Drei-Schichten-Bäume?
+Spine-Leaf hält Ost-West-Latenz planbar (höchstens zwei Hops zwischen Leaves) und skaliert horizontal durch weitere Spine-Switches.
+:::
+
+:::warning Ost-West-Verkehr in virtualisierten Clustern nicht übersehen
 - **Physische und logische Topologie verwechseln.** Ein Hub macht einen physischen Stern logisch zu einem Bus.
 - **Einen Single Point of Failure stehen lassen.** Ein einzelner Distribution-Switch oder eine einzelne WAN-Leitung macht die Redundanz an anderer Stelle zunichte.
 - **Layer-2-Schleifen ohne Spanning Tree zulassen.** Ein Broadcast-Sturm kann das Netzwerk innerhalb von Sekunden lahmlegen.
 - **Überbuchung (Oversubscription) ignorieren.** Zu viele Access-Ports pro Uplink führen zu Engpässen.
 - **Three-Tier im Rechenzentrum einsetzen.** Server-zu-Server-Verkehr über den Core erzeugt ungleichmäßige Verzögerungen.
 - **Ein Vollmaschennetz für große Netzwerke planen.** Die Anzahl der Verbindungen steigt quadratisch mit der Anzahl der Knoten.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Physische und logische Topologien nach Ausfallsicherheit auswählen
 - Erkennen Sie Topologien und ihr Ausfallverhalten anhand eines Diagramms oder einer Beschreibung.
 - Beschreiben Sie die Rollen von Access, Distribution und Core sowie einen Collapsed Core.
 - Erklären Sie Spine-Leaf und warum sich diese Architektur für Ost-West-Verkehr eignet.
 - Unterscheiden Sie LAN, WAN, MAN, PAN, SAN und WLAN und erkennen Sie SD-WAN sowie MPLS.
 - Berechnen Sie die Anzahl der Verbindungen in einem Vollmaschennetz.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Sterntopologien dominieren kabelgebundene LANs, und Vermaschung erhöht die Ausfallsicherheit bei höheren Kosten.
 - Three-Tier-Designs bedienen Campus-Umgebungen, während Spine-Leaf Rechenzentren abdeckt.
 - Ost-West-Verkehr bevorzugt gleich lange Pfade, und Nord-Süd-Verkehr überquert den Netzwerkrand.
 - Spanning Tree blockiert redundante Layer-2-Pfade, während Routing alle Pfade nutzt.
 - Netzwerktypen werden nach ihrer räumlichen Ausdehnung benannt, von PAN bis WAN.
+:::

@@ -1,17 +1,40 @@
 ---
 id: netp-l-2.2
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.2]
 lang: pt-br
 title: "Tecnologias de comutação: VLANs, troncos, spanning tree e configurações de porta"
 summary: "Como os switches encaminham quadros, como VLANs e troncos 802.1Q separam o tráfego, como o spanning tree evita loops e quais configurações de porta (velocidade, duplex, MTU, agregação de links, PoE) importam em instalações reais."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/1/pages/802.1Q.html
+    title: "IEEE 802.1Q Bridges and Bridged Networks (IEEE 802.1 WG)"
+    checked: 2026-11-24
+    expect: ["802.1q"]
+  - url: https://www.ieee802.org/1/pages/802.1w.html
+    title: "IEEE 802.1w Rapid Reconfiguration of Spanning Tree (IEEE 802.1 WG)"
+    checked: 2026-11-24
+    expect: ["spanning tree"]
+  - url: https://csrc.nist.gov/glossary/term/vlan
+    title: "VLAN (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["virtual local area network"]
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Incompatibilidade de VLAN nativa bloqueia STP no novo trunk
 A equipe de rede de uma escola recebe um chamado na segunda-feira de manhã: "O segundo andar inteiro caiu, as luzes dos switches piscam sem parar". No fim de semana, uma professora ligou um pequeno switch de mesa em duas tomadas de parede para "ganhar velocidade". Ao mesmo tempo, o responsável de TI quer que os notebooks dos alunos, os PCs da equipe e os telefones IP fiquem separados, para que um aluno não alcance o servidor de arquivos da equipe, mas o prédio tem apenas uma linha de cabo para cada sala de aula. Os dois problemas são de comutação: um loop que o spanning tree deveria ter bloqueado, e a necessidade de VLANs e troncos.
+:::
 
-## O que você precisa saber
+## Configurar VLANs, trunks 802.1Q, STP, LACP e segurança de porta
 
 ### Como um switch encaminha quadros
 
@@ -42,9 +65,57 @@ Links redundantes entre switches criam **loops**. Os quadros Ethernet não têm 
 | Power over Ethernet (802.3af, at, bt) | Energia para telefones, APs e câmeras | Orçamento de energia excedido, dispositivos reiniciam |
 | Port security | Limita os endereços MAC por porta | Um dispositivo legítimo bloqueado após trocar a estação de encaixe do notebook |
 
-## Como funciona na prática
+```oca-lab
+{
+  "id": "netp-l-2-2-vlan-triage",
+  "type": "branch",
+  "title": "Diagnosticar trunk VLAN com falha entre dois switches",
+  "prompt": "Hosts na VLAN 20 não alcançam o gateway padrão pelo uplink após a mudança.",
+  "trademark": "Laboratório simulado no navegador alinhado aos tópicos do exame CompTIA Network+ (N10-009). CompTIA e Network+ são marcas registradas da CompTIA, Inc. A OpenCert Academy não é afiliada à CompTIA.",
+  "start": "trunk",
+  "nodes": {
+    "trunk": {
+      "prompt": "Logs indicam divergência de VLAN nativa e ausência da VLAN 20 no uplink. O que checar primeiro?",
+      "choices": [
+        {
+          "label": "Conferir listas de VLANs permitidas e IDs de VLAN nativa nos dois lados do trunk 802.1Q",
+          "next": "stp",
+          "verdict": "best",
+          "outcome": "A divergência nativa e a poda da VLAN 20 são identificadas",
+          "explain": "As duas pontas do trunk precisam concordar em VLAN nativa e VLANs permitidas."
+        },
+        {
+          "label": "Desativar Spanning Tree globalmente nos switches",
+          "verdict": "avoid",
+          "outcome": "Loops de camada 2 podem gerar tempestade de broadcast",
+          "explain": "Nunca desative STP para depurar trunks."
+        }
+      ]
+    },
+    "stp": {
+      "prompt": "VLAN 20 está liberada e as VLANs nativas batem. O que confirma o funcionamento?",
+      "choices": [
+        {
+          "label": "Verificar estado forwarding no STP e MACs aprendidos na VLAN 20",
+          "verdict": "best",
+          "outcome": "Tráfego flui sem loops e os hosts alcançam o gateway",
+          "explain": "STP forwarding e aprendizado MAC validam o trunk."
+        },
+        {
+          "label": "Converter ambos os trunks em portas access VLAN 1",
+          "verdict": "avoid",
+          "outcome": "Segmentação quebra e outras VLANs caem",
+          "explain": "Uplinks multi-VLAN devem continuar como trunks 802.1Q."
+        }
+      ]
+    }
+  }
+}
+```
 
-**Corrigindo o loop.** O switch de mesa conectou duas tomadas de parede, o que criou um loop pelo switch do andar. O switch do andar estava com o spanning tree desabilitado "para economizar tempo no boot". A equipe habilita o RSTP em todos os switches, configura o switch core como raiz e ativa o PortFast e o BPDU guard nas portas das salas de aula:
+## Prevent switching loops and unauthorized access-port swaps
+
+**Fixing the loop.** The desk switch connected two wall ports, which created a loop through the floor switch. The floor switch had spanning tree disabled "to save time at boot". The team enables RSTP on all switches, sets the core switch as root, and turns on PortFast and BPDU guard on classroom ports:
 
 ```
 spanning-tree mode rapid-pvst
@@ -54,9 +125,9 @@ interface range GigabitEthernet1/0/1 - 44
  spanning-tree bpduguard enable
 ```
 
-Se alguém conectar outro switch novamente, a porta entra em estado error-disabled, em vez de derrubar o andar.
+If anyone plugs in a switch again, the port goes into an error-disabled state instead of taking down the floor.
 
-**Separando o tráfego com VLANs.** O plano: VLAN 10 para a equipe, VLAN 20 para os alunos, VLAN 30 para voz e VLAN 99 para gerenciamento. As portas das salas de aula passam a ser portas de acesso com uma VLAN de voz; o uplink passa a ser um trunk:
+**Separating traffic with VLANs.** The plan: VLAN 10 staff, VLAN 20 students, VLAN 30 voice, VLAN 99 management. Classroom ports become access ports with a voice VLAN; the uplink becomes a trunk:
 
 ```
 vlan 10
@@ -77,26 +148,32 @@ interface GigabitEthernet1/0/48
 
 O switch core de Camada 3 tem SVIs para cada VLAN e uma access list que bloqueia a VLAN 20 de alcançar a sub-rede do servidor de arquivos da equipe. A equipe verifica com `show vlan brief`, `show interfaces trunk` e `show spanning-tree`, e depois testa, a partir de um notebook de aluno, se o servidor de arquivos deixou de responder.
 
-## Armadilhas comuns
+Desative portas livres, tire a VLAN nativa da VLAN 1 e habilite BPDU Guard nas portas de borda.
 
+:::predict Por que o Spanning Tree Protocol (STP) bloqueia links redundantes entre switches?
+Sem STP, links redundantes de camada 2 geram tempestades de broadcast e loops de MAC; o STP elege a root bridge e bloqueia loops.
+:::
+
+:::warning Evitar deixar portas não usadas ativas em VLANs de produção
 - **Desabilitar o spanning tree.** Parece inofensivo até alguém criar um loop. Mantenha o RSTP ligado e proteja as portas de borda com BPDU guard.
 - **Incompatibilidade de VLAN nativa.** Os quadros caem na VLAN errada e os switches registram erros. Combine a VLAN nativa nas duas pontas.
 - **Permitir todas as VLANs em todos os troncos.** Broadcasts e riscos viajam mais longe do que o necessário. Restrinja os troncos às VLANs em uso.
 - **Esperar que as VLANs bloqueiem o tráfego sozinhas entre sub-redes.** Um switch de Camada 3 roteia entre SVIs por padrão. Adicione access lists para bloquear o que não deve passar.
 - **Fixar velocidade e duplex em apenas um dos lados.** O outro lado pode cair para half duplex. Use auto-negociação nos dois lados ou configure os dois.
 - **Exceder o orçamento de PoE.** Verifique a potência total do switch e a classe de cada dispositivo antes de adicionar câmeras e access points.
+:::
 
-## Foco do exame
-
+:::exam-lens Diagnosticar marcação VLAN, pruning de trunk, papéis STP e LACP
 - Explicar o aprendizado de MAC, o flooding, os domínios de broadcast e os domínios de colisão.
 - Configurar portas de acesso, troncos, a VLAN nativa, VLANs de voz e a tag 802.1Q em um cenário.
 - Explicar os papéis do spanning tree, os estados de porta, o RSTP e os recursos de proteção como o BPDU guard.
 - Escolher configurações de porta: velocidade, duplex, MTU, agregação de links, PoE e port security.
 
-## Resumo
+Pontos principais:
 
 - Switches aprendem endereços MAC e fazem flooding de quadros desconhecidos e de broadcast dentro de uma VLAN.
 - As VLANs separam domínios de broadcast; os troncos transportam várias VLANs com tags 802.1Q.
 - O spanning tree bloqueia caminhos redundantes para impedir loops; o RSTP converge rapidamente.
 - Os recursos de porta de borda (PortFast, BPDU guard) protegem as portas de acesso.
 - Velocidade, duplex, MTU, agregação de links e configurações de PoE precisam combinar com o dispositivo conectado.
+:::

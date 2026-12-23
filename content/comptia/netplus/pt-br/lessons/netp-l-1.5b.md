@@ -1,17 +1,36 @@
 ---
 id: netp-l-1.5b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.5]
 lang: pt-br
 title: "Conectores, transceptores e padrões de terminação"
 summary: "Conectores de cobre e de fibra, transceptores da família SFP, padrões de fiação T568A e T568B e os padrões Ethernet pelo nome."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group (IEEE)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3 Standard for Ethernet (IEEE)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["internet protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Novo uplink 10G não fecha link por módulos SFP incompatíveis
 Um técnico precisa terminar 24 cabos em um armário de telecomunicações e encomendar ópticas para um novo switch. O patch panel está identificado como T568B, as tomadas de parede existentes estão fiadas em T568A, e a lista de compras diz "SFP, SFP+, QSFP, LC, SC, MPO". O técnico precisa saber qual padrão seguir, em que um cabo direto se diferencia de um cruzado e qual conector e transceptor pertencem a cada link. Uma escolha errada não causa incêndio, mas pode custar um dia de troubleshooting.
+:::
 
-## O que você precisa saber
+## Identificar conectores de cobre, fibra e transceptores SFP
 
 ### Conectores de cobre
 
@@ -80,7 +99,7 @@ Os padrões **TIA/EIA-568** definem a ordem dos oito fios em um plugue 8P8C. T56
 - **Ponto de demarcação (demarc)**: onde termina a responsabilidade do provedor e começa a do cliente.
 - **MDF** (main distribution frame) e **IDF** (intermediate distribution frame): as salas de fiação principal e secundárias.
 
-## Como funciona na prática
+## Aplicar padrões T568A e T568B de forma consistente
 
 **Terminando um trecho.** Siga o único padrão usado em todo o prédio (T568B aqui), porque misturar padrões em um mesmo trecho gera um par dividido com crosstalk alto.
 
@@ -124,27 +143,33 @@ Te1/1/1   uplink   connected   trunk full    10G    10GBase-SR
 | Fibra paralela de 40G ou 100G | MPO/MTP |
 | Eliminar a reflexão de retorno em PON ou CATV | APC (verde) |
 
-## Armadilhas comuns
+Mantenha pares SFP/SFP+ sobressalentes identificados por comprimento de onda, alcance e tipo de fibra em cada rack.
 
+:::predict Por que comprimento de onda e tipo de fibra devem coincidir nos dois lados de um link SFP?
+Uma óptica monomodo de 1310 nm não opera de forma confiável com uma multimodo de 850 nm.
+:::
+
+:::warning Evitar misturar T568A de um lado e T568B do outro sem intenção
 - **Misturar T568A e T568B em um mesmo cabo.** O resultado é um cruzado e, se estiver dentro da parede, um descasamento com o patch panel.
 - **Destorcer demais.** Isso aumenta o crosstalk. Mantenha as torções até o conector.
 - **Usar módulos de terceiros não suportados.** Alguns switches rejeitam ópticas desconhecidas. Verifique a compatibilidade com o fabricante.
 - **Encaixar conectores APC em UPC.** Causa danos e perda alta.
 - **Não limpar as pontas da fibra.** Um grão de poeira causa perda. Inspecione e limpe antes de cada encaixe.
 - **Presumir que o SFP+ encaixa nas duas direções em gaiolas SFP.** Um módulo SFP+ em uma gaiola SFP apenas de 1 Gbps não negocia 10G.
+:::
 
-## Foco do exame
-
+:::exam-lens Reconhecer conectores, ópticas e padrões de pinagem
 - Identificar conectores pela imagem ou descrição (LC, SC, ST, MPO, RJ11, 8P8C, tipo F, BNC).
 - Associar formatos de transceptor às velocidades.
 - Aplicar T568A e T568B, cabo direto e cruzado corretamente.
 - Ler um nome de padrão Ethernet (por exemplo, 10GBASE-LR) e inferir velocidade e meio.
 - Nomear o hardware e as ferramentas de terminação (punch-down, patch panel, demarc).
 
-## Resumo
+Pontos principais:
 
 - Plugues Ethernet 8P8C seguem T568A ou T568B; pontas com o mesmo padrão formam um cabo direto.
 - LC e SC são os conectores duplex de fibra comuns, e o MPO transporta muitas fibras para 40G e 100G.
 - SFP é 1G, SFP+ é 10G, SFP28 é 25G, QSFP+ é 40G e QSFP28 é 100G.
 - Nomes Ethernet como 10GBASE-SR codificam velocidade, sinalização e meio.
 - Termine com um único padrão, identifique as duas pontas e teste com um testador de cabos.
+:::

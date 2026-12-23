@@ -1,16 +1,44 @@
 ---
 id: netp-l-4.2
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.2]
 lang: de
 title: "Netzwerkangriffe und ihre Auswirkungen"
 summary: "Welche Angriffe ein Netzwerkadministrator erkennen muss: DoS und DDoS, On-Path-Angriffe, ARP- und DNS-Poisoning, VLAN-Hopping, MAC-Flooding, Rogue-DHCP und Rogue-APs, Evil Twins, Phishing und weiteres Social Engineering sowie Malware."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/denial_of_service
+    title: "Denial of service (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["denial"]
+  - url: https://csrc.nist.gov/glossary/term/man_in_the_middle_attack
+    title: "Man-in-the-middle attack (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["attack"]
+  - url: https://csrc.nist.gov/glossary/term/spoofing
+    title: "Spoofing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["spoofing"]
+  - url: https://csrc.nist.gov/glossary/term/social_engineering
+    title: "Social engineering (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["social engineering"]
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol"
+    checked: 2026-11-24
+    expect: ["address resolution protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief ARP-Spoofing fängt Datenverkehr im ungeschützten Gastbereich ab
 Am selben Dienstag gehen beim Netzwerkteam einer Universität drei Tickets ein. Die Bibliothek meldet, dass Studierende im WLAN beim Aufruf des Studierendenportals Zertifikatswarnungen sehen. Das Finanzbüro berichtet, der Switch in ihrem Gebäudeflügel sei langsam geworden und jemand habe Datenverkehr von Finanz-PCs auf dem Laptop eines Studierenden beobachtet. Zudem ist die öffentliche Website nicht mehr erreichbar, weil sie mehrere Gigabit pro Sekunde an Datenmüll empfängt. Jedes Ticket beschreibt einen anderen Angriff. Diese Lektion behandelt die Netzwerkangriffe, die Sie erkennen müssen, was sie bewirken und wie sie gestoppt werden.
+:::
 
-## Was Sie wissen müssen
+## DDoS, ARP-/DNS-Poisoning, VLAN-Hopping und Phishing erkennen
 
 ### Verfügbarkeitsangriffe
 
@@ -61,7 +89,7 @@ Viren, Würmer (verbreiten sich selbstständig über das Netzwerk), Trojaner, Ra
 
 Die meisten Angriffe hinterlassen Spuren in bereits vorhandenen Werkzeugen: Switch-Logs zu Port-Security-Verstößen und MAC-Sprüngen, Verwerfungszähler von DHCP-Snooping und ARP-Inspection, Rogue-AP-Berichte des Wireless Controllers, Firewall- und Flow-Logs für Fluten sowie DNS-Logs für ungewöhnliche Anfragen.
 
-## So funktioniert es in der Praxis
+## Jeden Angriffsvektor seiner OSI-Schicht und Auswirkung zuordnen
 
 Das Universitätsteam bearbeitet die drei Tickets:
 
@@ -86,26 +114,32 @@ interface GigabitEthernet1/0/48
 
 Jeder Vorfall wird mit Angriffsname, Belegen und hinzugefügter Schutzmaßnahme dokumentiert.
 
-## Häufige Fehler
+Kombinieren Sie DHCP Snooping, DAI und Port Security auf Access-Switches mit Edge-Flow-Monitoring.
 
+:::predict Welche Switch-Funktion wehrt ARP-Spoofing mithilfe der DHCP-Snooping-Tabelle ab?
+Dynamic ARP Inspection (DAI) verwirft gefälschte ARP-Pakete, die nicht zur vertrauenswürdigen Snooping-Bindung passen.
+:::
+
+:::warning DHCP Snooping auf Benutzer-Access-Switches nicht deaktiviert lassen
 - **Zertifikatswarnungen ignorieren.** Sie sind oft das einzige sichtbare Anzeichen eines On-Path-Angriffs.
 - **Access-Ports im dynamischen Trunk-Modus belassen.** Das ermöglicht Switch Spoofing. Konfigurieren Sie den Access-Modus explizit.
 - **Kein DHCP-Snooping.** Jedes Gerät kann als DHCP-Server auftreten. Aktivieren Sie es und vertrauen Sie nur Uplinks.
 - **Offene DNS-Resolver oder NTP-Server betreiben.** Sie werden zur Verstärkung von Angriffen auf andere missbraucht. Schränken Sie den Zugriff ein.
 - **Phishing als reines Benutzerproblem abtun.** Ergänzen Sie Filterung und MFA, damit ein einzelner Klick nicht das Netzwerk kompromittiert.
 - **Flache Netzwerke.** Würmer und Ransomware breiten sich überall aus. Segmentieren Sie das Netz.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Angriffssignaturen, Zielschichten und erste Gegenmaßnahmen erkennen
 - DoS-, DDoS-, Amplification- und Reflection-Angriffe sowie deren Abwehr erkennen.
 - On-Path-Angriffe identifizieren: ARP-Poisoning, DNS-Poisoning, Rogue-DHCP, Evil Twin, Rogue-AP.
 - MAC-Flooding und VLAN-Hopping sowie die Switch-Funktionen zu deren Abwehr erklären.
 - Social-Engineering- und Passwortangriffe sowie die Auswirkungen von Malware auf Netzwerke einordnen.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - DDoS-Angriffe erschöpfen Bandbreite, Verbindungstabellen oder Anwendungen; nutzen Sie vorgelagerten Schutz.
 - On-Path-Angriffe missbrauchen Vertrauen in ARP, DNS, DHCP und WLAN; Switch- und WLAN-Schutzfunktionen blockieren sie.
 - MAC-Flooding und VLAN-Hopping zielen auf Switches; Port Security und strikte Port-Modi stoppen sie.
 - Social Engineering und Passwortangriffe richten sich gegen Menschen; MFA und Schulungen senken das Risiko.
 - Segmentierung begrenzt, wie weit sich Malware ausbreiten kann.
+:::

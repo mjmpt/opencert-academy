@@ -1,16 +1,48 @@
 ---
 id: netp-l-5.4
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.4]
 lang: ja
 title: "パフォーマンス問題のトラブルシューティング：輻輳、遅延、無線LAN、QoS"
 summary: "ネットワークの遅延を診断する方法：帯域飽和、遅延、ジッターとパケットロス、ボトルネック、デュプレックスとMTUの問題、無線の干渉、ローミングとカバレッジ、音声や映像を保護するQoSについて解説します。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/latency
+    title: "Latency (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["latency"]
+  - url: https://csrc.nist.gov/glossary/term/jitter
+    title: "Jitter (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["jitter"]
+  - url: https://www.rfc-editor.org/rfc/rfc2474
+    title: "RFC 2474, Definition of the Differentiated Services Field (DS Field)"
+    checked: 2026-11-24
+    expect: ["differentiated services"]
+  - url: https://www.wi-fi.org/discover-wi-fi
+    title: "Discover Wi-Fi (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wi-fi"]
+  - url: https://www.rfc-editor.org/rfc/rfc6349
+    title: "RFC 6349, Framework for TCP Throughput Testing"
+    checked: 2026-12-23
+    expect: ["TCP Throughput Testing"]
+  - url: https://software.es.net/iperf/invoking.html
+    title: "ESnet iperf3 command reference"
+    checked: 2026-12-23
+    expect: ["reverse", "parallel", "5201"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 夜間バックアップがWAN帯域を占有しVoIPにジッターが発生
 あるデザイン会社が新しいオフィスへ移転しました。移転後、午後になるとビデオ通話が固まり、クラウドストレージへの大容量ファイルアップロードが極端に遅くなり、ワンフロアの奥側にいる社員はWi-Fiが「使いものにならない」と言います。社長はより高速なインターネット回線プランが必要かどうか尋ねています。ネットワークエンジニアは契約を増やす前に実測を行い、どこでパフォーマンスが失われているかを突き止める必要があります。
+:::
 
-## 押さえておくべきこと
+## 輻輳、ジッター、パケットロス、遅延、QoSを診断する
 
 ### パフォーマンスの主要指標
 
@@ -56,21 +88,61 @@ summary: "ネットワークの遅延を診断する方法：帯域飽和、遅�
 
 短い一連のテストによって、ネットワークの問題とアプリケーションの問題を切り分けられます。ゲートウェイと近隣サーバーへのping（拠点内の遅延）、パブリックアドレスへのping（インターネットまでの遅延）、管理下の2ホスト間でのiperf3実行（経路上の実効スループット）、各ホップのインターフェース使用率とドロップの確認、そして閑散時と混雑時の結果比較を行います。これらすべてが良好であれば、遅延の原因はアプリケーションまたはサーバー側にある可能性が高いと言えます。
 
-## 実際の仕組み
+再現可能なチケットにするため、最初に経路、テスト時間帯、MTU、両端のOS、想定リンク速度を記録します。遠端で `iperf3 -s` を起動します（サーバーの既定ポートはTCP 5201です）。クライアントから `iperf3 -c 192.0.2.30 -t 30` を実行し、逆方向は `iperf3 -c 192.0.2.30 -t 30 -R` で測定します。`iperf3 -c 192.0.2.30 -t 30 -P 4` は単一ストリームと4本の並列ストリームを比較しますが、承認済みのテスト計画で負荷が許可されている場合だけ実行します。これらのコマンドはテストトラフィックを生成するため、管理対象の経路で実施時刻を調整し、本番リンクを飽和させないようにします。300 Mbit/sの回線で285 Mbit/sというシミュレーション値は、オーバーヘッドを考えると妥当な場合があります。一方向が72 Mbit/s、逆方向が286 Mbit/sなら、方向別のキュー、ホスト制約、非対称経路などを調べます。RFC 6349はテスト条件を記録し、ネットワークの問題とTCPエンドポイントの制約を切り分けることを重視しています。速度テストの数値だけで通信事業者の責任とは判断できません。
 
-エンジニアは1週間にわたり測定を行います。
+次に、利用者の少ない時間帯と混雑時の遅延、インターフェース使用率、キュー破棄、アプリケーションの報告を比較します。バックアップリンクが満杯のときだけ遅延が増えるなら、バックアップをシェーピングするか時間を変更し、遅延に敏感な通信を設定済みのキューへ割り当てます。リンク使用率が低くてもAPのチャネル使用率が高く電波が弱いなら、WAN帯域を購入する前にairtime、設置場所、ローミングを調べます。変更後も同じ測定を繰り返し、前後の値をチケットに添付します。DSCPマーキングは組織のポリシーに従い、管理下の各ホップで意図したクラスとして保持・処理されることを確認します。クライアント側のマーキングだけではエンドツーエンドの優先制御は保証されません。
 
-1. **WAN使用率**：グラフを見ると、300 Mbpsのインターネット回線が14時から17時まで使用率98％に達しています。フローデータから原因が判明しました。移転後に14時へスケジュール変更されたレンダーサーバーのクラウドバックアップです。
-2. **負荷時の遅延**：
+```oca-lab
+{
+  "id": "netp-l-5-4-perf-terminal",
+  "type": "terminal",
+  "title": "WAN遅延と経路の症状を診断する",
+  "prompt": "音声ゲートウェイまでの往復遅延と数値経路を確認します。出力はシミュレーションであり、このブラウザーラボはパケットを送信しません。",
+  "trademark": "CompTIA Network+（N10-009）試験のトピックに沿ったブラウザー内シミュレーションラボです。CompTIAおよびNetwork+はCompTIA, Inc.の登録商標です。OpenCert AcademyはCompTIAと提携していません。",
+  "cwd": "/home/netops",
+  "tasks": [
+    {
+      "id": "ping",
+      "prompt": "音声ゲートウェイ192.0.2.10までのRTTとロスを測定する。",
+      "hint": "ping -n -c 4 192.0.2.10",
+      "accept": [
+        "^ping\\s+-n\\s+-c\\s+4\\s+192\\.0\\.2\\.10\\s*$"
+      ],
+      "output": "PING 192.0.2.10 (192.0.2.10) 56(84) bytes of data.\\n64 bytes from 192.0.2.10: icmp_seq=1 ttl=63 time=18.2 ms\\n64 bytes from 192.0.2.10: icmp_seq=2 ttl=63 time=61.4 ms\\n64 bytes from 192.0.2.10: icmp_seq=3 ttl=63 time=116.7 ms\\n64 bytes from 192.0.2.10: icmp_seq=4 ttl=63 time=182.1 ms\\n\\n--- 192.0.2.10 ping statistics ---\\n4 packets transmitted, 4 received, 0% packet loss, time 3004ms\\nrtt min/avg/max/mdev = 18.2/94.6/182.1/63.4 ms"
+    },
+    {
+      "id": "trace",
+      "prompt": "192.0.2.10までの数値経路を各ホップ1プローブで追跡する。",
+      "hint": "traceroute -n -q 1 192.0.2.10",
+      "accept": [
+        "^traceroute\\s+-n\\s+-q\\s+1\\s+192\\.0\\.2\\.10\\s*$"
+      ],
+      "output": "traceroute to 192.0.2.10 (192.0.2.10), 30 hops max, 60 byte packets\\n 1  10.10.1.1  1.2 ms\\n 2  198.51.100.1  168.4 ms\\n 3  192.0.2.10  172.0 ms"
+    }
+  ],
+  "hostTitle": "netops@wan-lab:~ - bash (SSH)",
+  "promptText": "[netops@wan-lab ~]$",
+  "envBadge": "RHEL 9 | simulated read-only CLI"
+}
+```
+
+## Separate wireless airtime contention from WAN bottlenecks
+
+The engineer measures for one week:
+
+1. **WAN utilization**: graphs show the 300 Mbps internet link at 98 percent from 14:00 to 17:00. Flow data shows the cause: cloud backup of the render server, scheduled at 14:00 after the move.
+2. **Latency under load**:
 
 ```
 Idle:   ping 1.1.1.1  avg 9 ms   jitter 1 ms
 14:30:  ping 1.1.1.1  avg 212 ms jitter 65 ms  loss 3 %
 ```
 
-バックアップのトラフィックの後ろに音声・映像パケットが待たされるため、ビデオ通話が固まっていたのです。
+Video calls freeze because voice and video packets wait behind the backup traffic.
 
-3. **MTU**：ストレージプロバイダーへの大きなファイルアップロードがハングします。Don't-Fragment（DF）ビット付きでテストします。
+Linuxの `ping` は `mdev` として往復時間サンプルのばらつきを要約します。症状を把握するには役立ちますが、アプリケーション層のRTPジッターと同じ測定値ではありません。バックアップ通信が音声・動画パケットより先にキューへ入り、ビデオ通話が停止します。
+
+3. **MTU**: uploads to the storage provider hang on large files. A test with the don't-fragment bit:
 
 ```
 C:\> ping -f -l 1472 storage.example.net
@@ -86,8 +158,15 @@ Reply from 203.0.113.50: bytes=1400 time=22ms
 
 変更後、午後の遅延は25 ms未満に収まり、通話はクリアになり、社長は現在のインターネット回線プランを維持することにしました。
 
-## よくある落とし穴
+平常時のベースライングラフと現在値を比較してボトルネックを数値で把握してください。
 
+中継ホップの応答が遅いだけでは、宛先までの通信に影響があるとは限りません。ルーターによってはTTL切れ応答をレート制限します。通信事業者へチケットを出す前に、その後のホップと宛先の遅延、パケットロスを比較します。
+
+:::predict パケット到着間隔の揺らぎを測り音声品質低下を示す指標はどれですか。
+ジッター（遅延変動）が高くなると音声が途切れやすくなります。
+:::
+
+:::warning 衛星や無線の高遅延を帯域増速だけで解決すると思い込まない
 - **測定せずに帯域を買い増すこと。** 本当の原因は定期ジョブ、MTU、あるいはWi-Fiかもしれません。
 - **アイドル時にのみ測定すること。** 問題は負荷時に現れます。混雑時にテストしてください。
 - **すべてのICMPを遮断すること。** Path MTU Discoveryが壊れ、大きなデータ転送が停止します。
@@ -95,18 +174,19 @@ Reply from 203.0.113.50: bytes=1400 time=22ms
 - **APの出力を最大にすること。** クライアントのローミングが悪化します。サーベイ結果に基づいて出力を調整してください。
 - **レガシークライアントを放置すること。** 古い端末がセル全体の速度を落とします。
 - **あらゆる遅延をWi-Fiのせいにすること。** 同じ場所から有線でテストすれば、問題が電波側か背後のネットワーク側かが分かります。チャネルを変えたりAPを購入したりする前に、有線と無線の両方をテストしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 性能症状を輻輳、バッファリング、QoS改善へ結び付ける
 - 帯域幅、スループット、遅延、ジッター、パケットロスを区別し、それぞれがアプリケーションにどう影響するか理解すること。
 - 輻輳、ボトルネック、デュプレックスおよびMTUの不一致、ループ、バッファーブロートを特定できること。
 - 無線パフォーマンスの問題（干渉、信号強度、SNR、チャネル重複、クライアント密度、ローミング）を診断できること。
 - QoS（分類、DSCPおよびCoSマーキング、キューイング、ポリシングとシェーピング）を説明できること。
 
-## まとめ
+主なポイント:
 
 - 特に高負荷時における使用率、遅延、ジッター、ロスを測定します。
 - 輻輳とボトルネックは速度低下の最も一般的な原因です。
 - MTUの問題は大きな転送を停止させます。Path MTU Discoveryが動作する状態を保ってください。
 - Wi-Fiの性能は信号強度、チャネル、干渉、クライアント密度に左右されます。
 - QoSは輻輳したリンク上でリアルタイム通信を保護しますが、回線容量そのものを増やすわけではありません。
+:::

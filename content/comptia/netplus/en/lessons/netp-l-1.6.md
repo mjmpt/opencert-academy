@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Core switch outage isolates three buildings in a legacy star
 A company has outgrown its single closet switch. It now has three floors, a data center with 40 servers and two remote sites. The CIO asks for a design that survives the failure of any one switch, adds capacity without redesign and keeps east-west server traffic fast. The engineer weighs a hierarchical campus design for users against a spine-leaf fabric for servers, and needs to explain the physical and logical layout in terms the board can follow.
+:::
 
-## What you need to know
+## Compare star, mesh, ring, bus, spine-leaf, and WAN topologies
 
 ### Physical versus logical topology
 
@@ -96,7 +95,7 @@ Other categories to recognize: **SD-WAN** chooses paths per application over sev
 
 Redundant links in a Layer 2 network create loops. Spanning Tree (IEEE 802.1D, rapid version 802.1w) blocks some ports to leave a loop-free tree and unblocks them on failure. Routed designs avoid loops with the routing protocol and TTL.
 
-## How it works in practice
+## Select architectures that eliminate single points of failure
 
 For the CIO's requirement the engineer chooses:
 
@@ -127,27 +126,33 @@ Capacity maths for the fabric: with four leaves each having two 40 Gbps uplinks,
 | Many branches, central services | Hub and spoke or SD-WAN |
 | Maximum resilience between a few critical sites | Full or partial mesh |
 
-## Common pitfalls
+Pair topology diagrams with explicit failover paths and link speeds. A dual-star diagram looks redundant on paper yet fails instantly if both distribution links terminate on the same chassis or power circuit.
 
+:::predict Why do modern data centers favor spine-leaf over classic three-tier trees?
+Spine-leaf keeps east-west latency predictable (at most two hops between any two leaves) and scales bandwidth horizontally by adding spine switches.
+:::
+
+:::warning Avoid overlooking east-west traffic patterns in virtualized clusters
 - **Confusing physical and logical topology.** A hub makes a star behave as a bus.
 - **Leaving a single point of failure.** One distribution switch or one WAN link defeats the redundancy elsewhere.
 - **Using Layer 2 loops without spanning tree.** A broadcast storm can take down the network in seconds.
 - **Ignoring oversubscription.** Too many access ports per uplink causes congestion.
 - **Applying three-tier to a data center.** Server-to-server traffic crossing the core creates uneven delay.
 - **Using a full mesh for large networks.** The link count rises with the square of the node count.
+:::
 
-## Exam focus
-
+:::exam-lens Match physical and logical topologies to resilience and traffic flow
 - Identify topologies and their failure behaviour from a diagram or description.
 - Describe access, distribution and core roles and a collapsed core.
 - Explain spine-leaf and why it suits east-west traffic.
 - Distinguish LAN, WAN, MAN, PAN, SAN and WLAN, and recognize SD-WAN and MPLS.
 - Calculate the number of links in a full mesh.
 
-## Summary
+Key takeaways:
 
 - Star topologies dominate wired LANs and mesh adds resilience at a price.
 - Three-tier designs serve campuses, and spine-leaf serves data centers.
 - East-west traffic prefers equal-length paths, and north-south traffic crosses the edge.
 - Spanning tree blocks redundant Layer 2 paths, routing uses all of them.
 - Network types are named by scope, from PAN to WAN.
+:::

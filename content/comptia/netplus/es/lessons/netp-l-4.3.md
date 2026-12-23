@@ -1,16 +1,45 @@
 ---
 id: netp-l-4.3
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.3]
 lang: es
 title: "Funciones de seguridad de red y técnicas de defensa"
 summary: "Cómo aplicar las defensas de red: endurecimiento de dispositivos, listas de control de acceso y reglas de cortafuegos, NAC y 802.1X, seguridad de puerto, subredes filtradas, IDS e IPS, filtrado de contenidos, seguridad VPN e inalámbrica, y gestión segura."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/hardening
+    title: "Hardening (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["hardening"]
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy"
+    checked: 2026-11-24
+    expect: ["firewall"]
+  - url: https://csrc.nist.gov/glossary/term/network_access_control
+    title: "Network access control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["network access control"]
+  - url: https://www.ieee802.org/1/pages/802.1x-2010.html
+    title: "IEEE 802.1X Port-Based Network Access Control (IEEE 802.1 WG)"
+    checked: 2026-11-24
+    expect: ["port-based network access control"]
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems"
+    checked: 2026-11-24
+    expect: ["intrusion detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief El orden de reglas ACL bloquea HTTPS antes de la línea de permiso
 Un grupo de consultas médicas con cuatro clínicas ha pasado una evaluación de riesgos con una lista de hallazgos: los conmutadores siguen usando contraseñas por defecto y ejecutan servicios que no se usan, cualquier dispositivo conectado a una toma de pared obtiene acceso a la red, el servidor del portal público de pacientes está en la red interna, no hay detección de intrusiones y el personal puede navegar por cualquier sitio. El proveedor de TI debe convertir estos hallazgos en defensas concretas sin interrumpir las clínicas.
+:::
 
-## Lo que necesita saber
+## Aplicar firewalls, ACL, IDS/IPS, NAC, VPN y honeypots
+
 ### Endurecimiento de dispositivos
 
 - Cambie las **credenciales por defecto**, use cuentas individuales con AAA centralizado (RADIUS o TACACS+) y exija contraseñas fuertes y MFA cuando el dispositivo lo admita.
@@ -65,12 +94,83 @@ WPA3 o WPA2-Enterprise con 802.1X, aislamiento de invitados, detección de APs n
 
 Las bases de reglas de los cortafuegos crecen con los años. Revise las bases de reglas al menos una vez al año: elimine las reglas sin coincidencias, sustituya las reglas amplias (cualquier origen, cualquier puerto) por otras específicas, compruebe que cada regla tiene un responsable y una referencia de ticket, y confirme que el registro está activado para el tráfico denegado. Aplique también el mínimo privilegio al acceso de gestión: los ingenieros reciben el rol mínimo que necesitan en cada clase de dispositivo.
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "netp-l-4-3-acl-first-match",
+  "type": "policy",
+  "evaluation": "first-match",
+  "title": "Corregir sombreado first-match de ACL en la DMZ",
+  "prompt": "Asegure que internet alcance HTTPS (TCP 443) en dmz/web mientras SSH (TCP 22) y BD (TCP 5432) quedan bloqueados.",
+  "trademark": "Laboratorio simulado en navegador alineado con los temas del examen CompTIA Network+ (N10-009). CompTIA y Network+ son marcas registradas de CompTIA, Inc. OpenCert Academy no está afiliada a CompTIA.",
+  "rules": [
+    {
+      "id": "deny-all-shadow",
+      "effect": "DENY",
+      "subject": "internet",
+      "action": "*",
+      "resource": "dmz/web",
+      "enabled": true
+    },
+    {
+      "id": "allow-web-https",
+      "effect": "ALLOW",
+      "subject": "internet",
+      "action": "tcp:443",
+      "resource": "dmz/web",
+      "enabled": true
+    },
+    {
+      "id": "deny-ssh-dmz",
+      "effect": "DENY",
+      "subject": "internet",
+      "action": "tcp:22",
+      "resource": "dmz/web",
+      "enabled": true
+    },
+    {
+      "id": "deny-db-direct",
+      "effect": "DENY",
+      "subject": "internet",
+      "action": "tcp:5432",
+      "resource": "internal/db",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "Usuario de internet accede a HTTPS en dmz/web",
+      "subject": "internet",
+      "action": "tcp:443",
+      "resource": "dmz/web",
+      "expect": "ALLOW",
+      "explain": "Desactive deny-all-shadow encima de allow-web-https."
+    },
+    {
+      "label": "Usuario de internet intenta SSH en dmz/web",
+      "subject": "internet",
+      "action": "tcp:22",
+      "resource": "dmz/web",
+      "expect": "DENY",
+      "explain": "SSH desde internet sigue bloqueado por deny-ssh-dmz."
+    },
+    {
+      "label": "Usuario de internet intenta PostgreSQL en internal/db",
+      "subject": "internet",
+      "action": "tcp:5432",
+      "resource": "internal/db",
+      "expect": "DENY",
+      "explain": "El acceso directo a BD sigue bloqueado por deny-db-direct."
+    }
+  ]
+}
+```
 
-El despliegue del proveedor, clínica por clínica:
+## Evaluate first-match rules and explicit deny placement
 
-1. **Endurecimiento**: nueva base para conmutadores y cortafuegos; se eliminan las cuentas locales de administrador salvo una cuenta de emergencia guardada en una bóveda; TACACS+ para los ingenieros; solo SSH; SNMPv3; los puertos sin uso se apagan y se pasan a la VLAN 999.
-2. **802.1X en las tomas de pared** con RADIUS, en **modo de monitorización** durante dos semanas para ver qué dispositivos fallan, y después en modo de aplicación. Los dispositivos médicos que no pueden usar 802.1X usan MAB con perfilado y acaban en una VLAN restringida.
+The provider's rollout, clinic by clinic:
+
+1. **Hardening**: new baseline for switches and firewalls, local admin accounts removed except one emergency account in a vault, TACACS+ for engineers, SSH only, SNMPv3, unused ports shut and moved to VLAN 999.
+2. **802.1X on wall ports** with RADIUS, in **monitor mode** for two weeks to see which devices fail, then enforcement. Medical devices that cannot do 802.1X use MAB with profiling and land in a restricted VLAN.
 
 ```
 aaa new-model
@@ -83,7 +183,7 @@ interface range GigabitEthernet1/0/1 - 40
  dot1x pae authenticator
 ```
 
-3. **Subred filtrada**: el portal de pacientes pasa a una zona de cortafuegos separada. Reglas:
+3. **Screened subnet**: the patient portal moves to a separate firewall zone. Rules:
 
 ```
 Allow  INTERNET -> PORTAL     TCP 443
@@ -97,8 +197,13 @@ Deny   INTERNET -> INTERNAL   any (log)
 
 La evaluación de seguimiento cierra los cinco hallazgos.
 
-## Errores comunes
+Ordene siempre las entradas ACL de lo más específico a lo más general y pruebe desde un cliente aislado.
 
+:::predict En una ACL de arriba abajo, ¿qué ocurre si un `DENY ANY` amplio aparece antes de `PERMIT HTTPS`?
+Como la ACL se detiene en la primera coincidencia, el DENY descarta todo el tráfico antes de evaluar el PERMIT.
+:::
+
+:::warning Evitar colocar reglas deny amplias antes de excepciones allow específicas
 - **Aplicar 802.1X el primer día.** Las impresoras y los dispositivos médicos pierden el acceso. Empiece en modo de monitorización y cree excepciones.
 - **ACL con la denegación por encima de los permisos.** Gana la primera coincidencia, así que el tráfico se bloquea de forma inesperada. Ordene las reglas con cuidado.
 - **Reglas temporales "any any".** Se vuelven permanentes. Use reglas específicas con caducidad y revisión.
@@ -106,19 +211,20 @@ La evaluación de seguimiento cierra los cinco hallazgos.
 - **IPS en modo de bloqueo sin ajustar.** Los falsos positivos bloquean los sistemas de la clínica. Ajuste primero en modo de detección.
 - **Endurecer una vez y no volver a hacerlo.** Los dispositivos derivan. Compárelos con la base de forma continua.
 - **Confiar demasiado en la omisión de autenticación MAC.** Las direcciones MAC son fáciles de copiar. Ponga los dispositivos MAB en VLAN restringidas con solo el acceso que necesitan, y use el perfilado de dispositivos para detectar un portátil que se hace pasar por una impresora.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Ordenar reglas ACL correctamente y elegir defensa en capas
 - Aplique el endurecimiento de dispositivos: credenciales, servicios, parcheo, protocolos seguros.
 - Lea y ordena las reglas de ACL y de cortafuegos, incluida la denegación implícita.
 - Explique NAC, los roles de 802.1X, MAB, las comprobaciones de postura y la seguridad de puerto.
 - Diseñe subredes filtradas y segmentación.
 - Elija IDS o IPS, detección por firma o por anomalía, y filtrado de contenidos.
 
-## Resumen
+Puntos clave:
 
 - Los dispositivos endurecidos no tienen valores por defecto, no ejecutan servicios innecesarios y solo usan protocolos seguros.
 - Las ACL y los cortafuegos filtran el tráfico en orden con una denegación implícita.
 - 802.1X y NAC deciden qué dispositivos y usuarios obtienen acceso.
 - Las subredes filtradas aíslan los servicios públicos de las redes internas.
 - IDS, IPS y el filtrado de contenidos detectan y bloquean las amenazas.
+:::

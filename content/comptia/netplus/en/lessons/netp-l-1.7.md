@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief New floor runs out of IPv4 addresses after a flat /24 fills up
 A growing company has been given the block `192.168.10.0/24` for its office and needs four separate networks: 50 staff, 25 servers and printers, 12 guests and a management network with 6 devices. The network engineer must split the single `/24` into subnets of the right sizes without overlap, and leave room to grow. Getting this wrong means devices that cannot reach each other or a block that runs out in six months.
+:::
 
-## What you need to know
+## Calculate IPv4 subnet masks, CIDR blocks, and usable hosts
 
 ### The anatomy of an IPv4 address
 
@@ -83,7 +82,44 @@ For any prefix length `n`:
 
 To find the network, broadcast and range for a host such as `192.168.10.77/26`: the block size is 64, so subnets start at 0, 64, 128 and 192. 77 falls in the block starting at 64. The network address is `192.168.10.64`, the broadcast is `192.168.10.127` (next block minus 1), and the usable range is `.65` to `.126`.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "netp-l-1-7-subnet-26",
+  "type": "subnet",
+  "title": "Calculate an IPv4 /26 branch subnet",
+  "prompt": "Compute the subnet mask, network address, broadcast address, and usable host count for the target CIDR block.",
+  "trademark": "Simulated browser lab aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "cidr": "192.168.10.64/26",
+  "questions": [
+    {
+      "field": "mask",
+      "label": "Subnet mask (dotted decimal)",
+      "answer": "255.255.255.192",
+      "explain": "26 network bits put 2 bits in the last octet: 128 + 64 = 192."
+    },
+    {
+      "field": "network",
+      "label": "Network address",
+      "answer": "192.168.10.64",
+      "explain": "Block size is 64, so .64 starts the second /26 subnet."
+    },
+    {
+      "field": "broadcast",
+      "label": "Broadcast address",
+      "answer": "192.168.10.127",
+      "explain": "Next subnet starts at .128, so broadcast is .127."
+    },
+    {
+      "field": "hosts",
+      "label": "Usable host addresses",
+      "answer": "62",
+      "explain": "64 total addresses minus network (.64) and broadcast (.127) equals 62."
+    }
+  ]
+}
+```
+
+## Verify network IDs, broadcast addresses, and host ranges
 
 Sort the requirements from largest to smallest and give each the smallest block that fits (variable length subnet masking, VLSM).
 
@@ -130,27 +166,33 @@ A quick formula for the number of subnets: borrowing `b` bits from the host port
 
 Notice the second row: with /23 the blocks are 4.0 to 5.255, 6.0 to 7.255, so 5.10 and 6.10 are in different subnets despite looking close. Always compute the block, never guess.
 
-## Common pitfalls
+Double-check the block size (256 minus the interesting octet value) on paper before touching DHCP scopes. One wrong mask boundary causes overlapping subnets and asymmetric return routing.
 
+:::predict How many usable IPv4 host addresses fit inside a /26 subnet?
+A /26 leaves 6 host bits (64 total addresses). Subtracting the network address and broadcast address yields 62 usable host addresses.
+:::
+
+:::warning Avoid assigning the network or broadcast address to a server interface
 - **Forgetting to subtract two.** The network and broadcast addresses cannot be assigned to hosts (except /31 point-to-point).
 - **Overlapping subnets.** Allocate largest first and check that each block starts at a multiple of its size.
 - **Using the wrong gateway.** The gateway must be inside the host's subnet.
 - **Sizing for today.** Plan 25 to 50 percent growth.
 - **Mixing up private and APIPA addresses.** A `169.254.x.x` address means DHCP failed, not that the network is private by design.
 - **Misreading masks.** `255.255.255.224` is /27, not /28. Memorize the table or count bits.
+:::
 
-## Exam focus
-
+:::exam-lens Perform fast, error-free CIDR and usable-host calculations
 - Determine network, broadcast, first and last usable address from an IP and mask.
 - Choose a subnet mask for a given number of hosts or subnets.
 - Recognize RFC 1918, APIPA, loopback and multicast addresses.
 - Decide whether two hosts are on the same subnet.
 - Convert between dotted decimal masks and CIDR notation.
 
-## Summary
+Key takeaways:
 
 - An IPv4 address has 32 bits, split by the mask into network and host portions.
 - Usable hosts equal 2^host bits minus 2, and the block size equals 256 minus the interesting octet of the mask.
 - RFC 1918 defines 10/8, 172.16/12 and 192.168/16 as private space.
 - VLSM gives each network the smallest block that fits, largest first.
 - `169.254.0.0/16` signals a failed DHCP, and 127.0.0.0/8 is loopback.
+:::

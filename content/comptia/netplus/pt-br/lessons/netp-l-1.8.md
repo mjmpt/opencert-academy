@@ -1,17 +1,48 @@
 ---
 id: netp-l-1.8
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.8]
 lang: pt-br
 title: "Ambientes de rede modernos: SDN, SASE, IoT e automação"
 summary: "Redes definidas por software, infraestrutura como código, zero trust, SASE, IoT e tecnologia operacional, VXLAN e outras tendências que mudam a forma como as redes são construídas."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/software_defined_networking
+    title: "Software-defined networking (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["software"]
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "SP 800-207, Zero Trust Architecture (NIST)"
+    checked: 2026-12-23
+    expect: ["zero trust"]
+  - url: https://www.rfc-editor.org/rfc/rfc6241
+    title: "RFC 6241, NETCONF (IETF)"
+    checked: 2026-12-23
+    expect: ["netconf"]
+  - url: https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_checkmode.html
+    title: "Validating tasks: check mode and diff mode (Ansible Community Documentation)"
+    checked: 2026-12-23
+    expect: ["check mode", "diff mode"]
+  - url: https://docs.ansible.com/projects/ansible/latest/collections/cisco/ios/ios_config_module.html
+    title: "Ansible Cisco IOS configuration module"
+    checked: 2026-12-23
+    expect: ["Apply templated configuration using content parameter", "set of commands"]
+  - url: https://docs.ansible.com/projects/ansible/latest/network/user_guide/platform_ios.html
+    title: "Ansible Cisco IOS platform connection settings"
+    checked: 2026-12-23
+    expect: ["network_cli", "cisco.ios.ios"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Expansão de filiais automatiza políticas VLAN com SDN e SASE
 Um varejista abre dez lojas novas por mês. Cada loja precisa de um roteador, Wi-Fi, leitores de cartão, câmeras e sensores inteligentes de prateleira. Configurar cada site à mão leva um técnico um dia e produz pequenas diferenças que causam interrupções. O responsável por TI quer que as lojas novas entrem no ar a partir de um modelo, que os leitores de cartão fiquem isolados das câmeras e que a equipe das lojas acesse aplicações em nuvem sem precisar de VPN para a sede. As ferramentas são os tópicos de "rede moderna": SDN e automação, zero trust, SASE e segmentação de IoT.
+:::
 
-## O que você precisa saber
+## Comparar SDN, SD-WAN, SASE, IaC e redes IoT segmentadas
 
 ### Redes definidas por software (SDN)
 
@@ -63,7 +94,7 @@ Dispositivos da Internet das Coisas (câmeras, sensores, painéis inteligentes, 
 | SASE | Backhaul e proliferação de ferramentas | Rede e segurança entregues pela nuvem |
 | Segmentação de IoT | Dispositivos fracos | Isolar e restringir por política |
 
-## Como funciona na prática
+## Manter dispositivos OT e IoT isolados da LAN corporativa
 
 O varejista monta um modelo de loja.
 
@@ -78,16 +109,38 @@ vlans:
   - { id: 30, name: guest,    subnet: 10.4.12.128/25 }
 ```
 
-2. Um modelo gera a configuração do roteador e do switch, e uma ferramenta de automação a envia. Uma tarefa simplificada do Ansible:
+2. Um modelo gera a configuração do roteador e do switch, e uma ferramenta de automação a envia. Use `inventory.yml` para selecionar o equipamento IOS XE canário. Forneça as credenciais do dispositivo de laboratório separadamente nas configurações do inventário. O exemplo usa `cisco.ios` 11.7.1 e a coleção de conexão `ansible.netcommon`.
 
 ```yaml
-- name: Push store configuration
-  hosts: store_routers
+stores:
+  hosts:
+    S0412:
+      ansible_host: 192.0.2.12
+  vars:
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_network_os: cisco.ios.ios
+```
+
+Salve o playbook como `check.yml` e a configuração curta do IOS XE abaixo como `templates/store.j2`. O exemplo altera uma descrição. Mantenha a atribuição de VLAN existente na porta.
+
+```yaml
+- name: Review the POS access port configuration
+  hosts: stores
   gather_facts: false
   tasks:
-    - name: Apply rendered config
+    - name: Compare intended template to the device configuration
       cisco.ios.ios_config:
-        src: templates/store.j2
+        content: "{{ lookup('ansible.builtin.template', 'templates/store.j2') }}"
+      register: proposed
+    - name: Show proposed commands in check mode
+      ansible.builtin.debug:
+        var: proposed.commands
+      when: ansible_check_mode
+```
+
+```text
+interface GigabitEthernet1/0/20
+ description POS checkout
 ```
 
 3. Com o **ZTP**, o roteador busca seu arquivo no primeiro boot, então nenhum técnico precisa fazer login.
@@ -96,35 +149,51 @@ vlans:
 6. **Verificação** da política pretendida:
 
 ```
-$ ansible-playbook check.yml --check --diff
-changed: [S0412] => (diff shows 2 lines differ on interface Vlan20)
+$ ansible-playbook -i inventory.yml check.yml --limit S0412 --check
+changed: [S0412]
+ok: [S0412] => {
+    "proposed.commands": [
+        "interface GigabitEthernet1/0/20",
+        "description POS checkout"
+    ]
+}
 ```
 
-Um diff no modo check mostra o desvio sem alterar nada. O varejista roda o comando todas as noites e abre um chamado para qualquer diferença.
+Este resultado simulado mostra os comandos de configuração planejados. A tarefa oferece suporte ao modo check e não aplica os comandos nesse modo. Se a revisão da mudança exigir um diff entre a configuração atual e a pretendida, adicione uma comparação separada configurada explicitamente para isso. O varejista abre um chamado quando aparecem alterações planejadas inesperadas.
 
 Quando se descobriu uma câmera conversando com a Internet, a segmentação transformou o problema em uma correção de uma linha: adicionar a regra de negação na VLAN `cameras` e enviá-la a todas as lojas em minutos.
 
-## Armadilhas comuns
+Versione templates IaC, teste em laboratório e exija revisão por pares antes de aplicar em produção.
 
+### Preparar a implantação automatizada e manter um caminho de reversão
+
+Para cada implantação em lojas, o chamado de mudança deve identificar a revisão do modelo, os locais afetados, a pessoa responsável, a janela de manutenção, as VLANs esperadas e o commit de recuperação. Uma pessoa revisora confere a configuração renderizada antes de ela chegar à produção. Execute `ansible-playbook -i inventory.yml check.yml --syntax-check` e depois use o modo check em uma única loja canário. Limite as mudanças à interface prevista e revise os comandos apresentados antes de aplicá-los. A execução em modo check não deve ser a única verificação. Após a aprovação, aplique a mudança no canário. Confirme que o segmento POS alcança o gateway de pagamento na TCP 443, que as câmeras alcançam somente o gravador e que as duas zonas não conseguem se comunicar entre si. Depois do envio, confira a saúde do controlador e a configuração do dispositivo. Se surgir uma rota inesperada ou uma regra de permissão ampla, interrompa o lote e restaure o último modelo revisado pelo processo normal de mudança. Amplie a implantação em pequenos grupos somente depois que o canário passar. Anexe o diff, os resultados dos testes, a aprovação e a revisão de reversão ao chamado para que as próximas lojas usem a mesma base validada.
+
+:::predict Qual mudança arquitetural separa plano de controle e plano de dados para programação central?
+Software-defined networking (SDN) centraliza o plano de controle enquanto os equipamentos encaminham pacotes.
+:::
+
+:::warning Evitar ligar sensores IoT sem gerência diretamente em VLANs de usuários ou servidores
 - **Automatizar um projeto ruim.** A automação multiplica erros tão rápido quanto multiplica boas mudanças. Teste primeiro em laboratório ou com o modo check.
 - **Tratar o zero trust como um produto único.** É uma estratégia construída com identidade, postura do dispositivo, segmentação e monitoramento.
 - **Deixar a IoT na VLAN principal.** Uma câmera comprometida passa então a alcançar a rede do ponto de venda.
 - **Expor o controlador.** Um controlador SDN com senha fraca controla a rede inteira. Proteja-o com MFA e uma rede de gerenciamento.
 - **Ignorar as credenciais de API.** Guarde os tokens em um cofre, e não em scripts.
 - **Presumir que o SASE dispensa o SD-WAN ou um bom projeto local.** Ele complementa esses elementos.
+:::
 
-## Foco do exame
-
+:::exam-lens Identificar paradigmas modernos de rede e ganhos de automação
 - Explicar os planos de controle, de dados e de gerenciamento, e onde fica um controlador SDN.
 - Citar usos do VXLAN, da infraestrutura como código, do ZTP e da detecção de desvio.
 - Descrever o zero trust e diferenciá-lo da segurança de perímetro.
 - Reconhecer os componentes SASE, SSE, ZTNA e CASB.
 - Escolher a segmentação para dispositivos de IoT e OT.
 
-## Resumo
+Pontos principais:
 
 - A SDN centraliza as decisões em um controlador e programa os dispositivos por APIs.
 - A infraestrutura como código e o ZTP tornam as mudanças de rede repetíveis e auditáveis.
 - O zero trust verifica cada requisição e limita o acesso à aplicação.
 - O SASE entrega WAN e segurança a partir da nuvem, perto dos usuários.
 - Dispositivos de IoT e OT devem ficar em segmentos isolados, com acesso mínimo.
+:::

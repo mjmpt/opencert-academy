@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Arp spoofing intercepts traffic on an unprotected guest floor
 On the same Tuesday, three tickets reach the network team of a university. The library says students on Wi-Fi are seeing certificate warnings on the student portal. The finance office reports that the switch in their wing "went slow" and someone noticed traffic from finance PCs on a student's laptop. And the public website is unreachable because it is receiving several gigabits per second of junk traffic. Each ticket is a different attack. This lesson covers the network attacks you must recognize, what they do and what stops them.
+:::
 
-## What you need to know
+## Recognize DDoS, ARP/DNS poisoning, VLAN hopping, and phishing
 
 ### Availability attacks
 
@@ -89,7 +89,7 @@ Viruses, worms (self-spreading over the network), trojans, ransomware, spyware, 
 
 Most attacks leave traces in the tools you already have: switch logs for port security violations and MAC moves, DHCP snooping and ARP inspection drop counters, wireless controller rogue AP reports, firewall and flow logs for floods, and DNS logs for unusual queries.
 
-## How it works in practice
+## Map each attack vector to its OSI layer and impact
 
 The university team works the three tickets:
 
@@ -114,26 +114,32 @@ interface GigabitEthernet1/0/48
 
 Each incident is written up with the attack name, the evidence and the control added.
 
-## Common pitfalls
+Combine DHCP snooping, Dynamic ARP Inspection, and port security on access switches while monitoring DNS query logs and edge flow data for volumetric anomalies.
 
+:::predict Which switch feature mitigates ARP spoofing by validating IP-to-MAC bindings against DHCP snooping?
+Dynamic ARP Inspection (DAI) drops forged ARP packets that do not match the trusted DHCP snooping binding table.
+:::
+
+:::warning Avoid leaving DHCP snooping disabled on user-facing access switches
 - **Ignoring certificate warnings.** They are often the only visible sign of an on-path attack.
 - **Access ports left in dynamic trunk mode.** It enables switch spoofing. Configure access mode explicitly.
 - **No DHCP snooping.** Any device can become a DHCP server. Enable it and trust only uplinks.
 - **Running open DNS resolvers or NTP servers.** They are used to amplify attacks on others. Restrict them.
 - **Treating phishing as only a user problem.** Add filtering and MFA so one click does not compromise the network.
 - **Flat networks.** Worms and ransomware spread everywhere. Segment.
+:::
 
-## Exam focus
-
+:::exam-lens Identify attack signatures, layer targets, and first mitigations
 - Identify DoS, DDoS, amplification and reflection attacks and their defenses.
 - Recognize on-path attacks: ARP poisoning, DNS poisoning, rogue DHCP, evil twin, rogue AP.
 - Explain MAC flooding and VLAN hopping and the switch features that stop them.
 - Identify social engineering and password attacks, and the impact of malware on networks.
 
-## Summary
+Key takeaways:
 
 - DDoS attacks exhaust bandwidth, connection tables or applications; use upstream protection.
 - On-path attacks abuse ARP, DNS, DHCP and Wi-Fi trust; switch and wireless features block them.
 - MAC flooding and VLAN hopping target switches; port security and strict port modes stop them.
 - Social engineering and password attacks target people; MFA and training reduce the risk.
 - Segmentation limits how far malware can spread.
+:::

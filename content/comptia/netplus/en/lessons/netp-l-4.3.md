@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief ACL rule ordering accidentally blocks HTTPS before the permit line
 A medical practice group with four clinics passed a risk assessment with a list of findings: switches still use default passwords and run unused services, any device plugged into a wall port gets network access, the public patient portal server sits on the internal network, there is no intrusion detection, and staff can browse any site. The IT provider must turn these findings into concrete defenses without disrupting clinics.
+:::
 
-## What you need to know
+## Apply firewalls, ACLs, IDS/IPS, NAC, VPNs, and honeypots
 
 ### Device hardening
 
@@ -94,7 +94,78 @@ WPA3 or WPA2-Enterprise with 802.1X, guest isolation, rogue AP detection; VPNs w
 
 Firewall rule bases grow over the years. Review them at least yearly: remove rules with zero hits, replace broad rules (any source, any port) with specific ones, check that each rule has an owner and a ticket reference, and confirm that logging is on for denied traffic. Apply least privilege to management access too: engineers get the minimum role they need on each device class.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "netp-l-4-3-acl-first-match",
+  "type": "policy",
+  "evaluation": "first-match",
+  "title": "Fix ACL first-match shadowing on the DMZ boundary",
+  "prompt": "Ensure external users can reach HTTPS (TCP 443) on dmz/web while blocking SSH (TCP 22) and database traffic (TCP 5432).",
+  "trademark": "Simulated browser lab aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "rules": [
+    {
+      "id": "deny-all-shadow",
+      "effect": "DENY",
+      "subject": "internet",
+      "action": "*",
+      "resource": "dmz/web",
+      "enabled": true
+    },
+    {
+      "id": "allow-web-https",
+      "effect": "ALLOW",
+      "subject": "internet",
+      "action": "tcp:443",
+      "resource": "dmz/web",
+      "enabled": true
+    },
+    {
+      "id": "deny-ssh-dmz",
+      "effect": "DENY",
+      "subject": "internet",
+      "action": "tcp:22",
+      "resource": "dmz/web",
+      "enabled": true
+    },
+    {
+      "id": "deny-db-direct",
+      "effect": "DENY",
+      "subject": "internet",
+      "action": "tcp:5432",
+      "resource": "internal/db",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "Internet user hits HTTPS on dmz/web",
+      "subject": "internet",
+      "action": "tcp:443",
+      "resource": "dmz/web",
+      "expect": "ALLOW",
+      "explain": "Disable deny-all-shadow above allow-web-https so first-match reaches the HTTPS permit rule."
+    },
+    {
+      "label": "Internet user tries SSH on dmz/web",
+      "subject": "internet",
+      "action": "tcp:22",
+      "resource": "dmz/web",
+      "expect": "DENY",
+      "explain": "SSH from the internet stays blocked by deny-ssh-dmz."
+    },
+    {
+      "label": "Internet user tries PostgreSQL on internal/db",
+      "subject": "internet",
+      "action": "tcp:5432",
+      "resource": "internal/db",
+      "expect": "DENY",
+      "explain": "Direct database exposure stays blocked by deny-db-direct."
+    }
+  ]
+}
+```
+
+## Evaluate first-match rules and explicit deny placement
 
 The provider's rollout, clinic by clinic:
 
@@ -126,8 +197,13 @@ Deny   INTERNET -> INTERNAL   any (log)
 
 The follow-up assessment closes all five findings.
 
-## Common pitfalls
+Always order ACL entries from most specific to most general, log unexpected denies at the bottom, and test policy changes from an isolated client before closing the change ticket.
 
+:::predict In a standard top-down ACL, what happens if a broad `DENY ANY` rule sits above a narrower `PERMIT HTTPS` rule?
+Because ACLs stop at the first match, the broad DENY drops all traffic before the engine ever evaluates the narrower PERMIT line below it.
+:::
+
+:::warning Avoid placing broad deny statements before specific allow exceptions
 - **Enforcing 802.1X on day one.** Printers and medical devices lose access. Start in monitor mode and build exceptions.
 - **ACLs with the deny rule above the permits.** The first match wins, so traffic is blocked unexpectedly. Order rules carefully.
 - **"Any any" temporary rules.** They become permanent. Use specific rules with expiry and review.
@@ -135,19 +211,20 @@ The follow-up assessment closes all five findings.
 - **IPS in blocking mode without tuning.** False positives block clinic systems. Tune in detection mode first.
 - **Hardening once and never again.** Devices drift. Compare against the baseline continuously.
 - **Trusting MAC authentication bypass too much.** MAC addresses are easy to copy. Put MAB devices in restricted VLANs with only the access they need, and use device profiling to spot a laptop pretending to be a printer.
+:::
 
-## Exam focus
-
+:::exam-lens Order ACL rules correctly and pick layered defense technologies
 - Apply device hardening: credentials, services, patching, secure protocols.
 - Read and order ACL and firewall rules, including the implicit deny.
 - Explain NAC, 802.1X roles, MAB, posture checks and port security.
 - Design screened subnets and segmentation.
 - Choose IDS or IPS, signature or anomaly detection, and content filtering.
 
-## Summary
+Key takeaways:
 
 - Hardened devices have no defaults, no unused services and only secure protocols.
 - ACLs and firewalls filter traffic in order with an implicit deny.
 - 802.1X and NAC decide which devices and users get access.
 - Screened subnets isolate public services from internal networks.
 - IDS, IPS and content filtering detect and block threats.
+:::

@@ -1,16 +1,45 @@
 ---
 id: netp-l-3.4
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.4]
 lang: es
 title: "Servicios de red IPv4 e IPv6: DHCP, DNS, NTP y asignación de direcciones"
 summary: "Cómo implementar los servicios básicos de red: ámbitos DHCP, opciones, reservas y relé, SLAAC y DHCPv6, registros DNS, zonas y seguridad, y sincronización horaria con NTP."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol"
+    checked: 2026-11-24
+    expect: ["dynamic host configuration protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc4862
+    title: "RFC 4862, IPv6 Stateless Address Autoconfiguration"
+    checked: 2026-11-24
+    expect: ["stateless address autoconfiguration"]
+  - url: https://www.rfc-editor.org/rfc/rfc1035
+    title: "RFC 1035, Domain names: implementation and specification"
+    checked: 2026-11-24
+    expect: ["domain names"]
+  - url: https://www.rfc-editor.org/rfc/rfc5905
+    title: "RFC 5905, Network Time Protocol Version 4"
+    checked: 2026-11-24
+    expect: ["network time protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc8415
+    title: "RFC 8415, Dynamic Host Configuration Protocol for IPv6 (DHCPv6)"
+    checked: 2026-11-24
+    expect: ["dhcpv6"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Equipos de sucursal obtienen direcciones APIPA 169.254.x.x
 Una empresa abre una nueva planta de oficinas con 150 usuarios, 40 teléfonos IP, 20 impresoras y una red Wi-Fi de invitados. El primer día, los portátiles nuevos obtienen direcciones del rango 169.254, los teléfonos no encuentran su servidor de llamadas, los usuarios de una VLAN no pueden resolver los nombres internos, y el controlador de dominio registra errores de autenticación porque los conmutadores muestran una hora incorrecta. Cada síntoma apunta a un servicio básico de red. El técnico debe configurar DHCP, DNS y NTP correctamente, tanto para IPv4 como para IPv6.
+:::
 
-## Lo que necesita saber
+## Operar DHCP DORA, registros DNS, NTP y SLAAC en IPv6
+
 ### DHCP para IPv4
 
 El **Protocolo de Configuración Dinámica de Host (DHCP)** asigna la configuración IP de forma automática. El intercambio es **DORA**: **Discover** (el cliente envía un broadcast), **Offer** (el servidor propone una dirección), **Request** (el cliente la solicita) y **Acknowledge** (el servidor la confirma). Los clientes usan UDP 68 y los servidores UDP 67.
@@ -55,12 +84,75 @@ El **Protocolo de Tiempo de Red (NTP, UDP 123)** sincroniza los relojes. El **es
 
 A medida que las redes crecen, las hojas de cálculo de direcciones quedan obsoletas. Una herramienta **IPAM** controla en un solo lugar las subredes, los ámbitos DHCP, las reservas y los registros DNS, a menudo integrándose con los servidores DHCP y DNS, y muestra qué direcciones están libres. Ayuda a evitar conflictos y acelera la planificación de nuevas VLAN.
 
-## Cómo funciona en la práctica
+```oca-walkthrough
+{
+  "id": "netp-l-3-4-dhcp-dora",
+  "mode": "flow",
+  "platform": "Flujo de concesión DHCPv4",
+  "title": "Asignación de direcciones en cuatro pasos DHCP DORA",
+  "caption": "Los clientes pasan de no tener IP a una configuración activa en cuatro paquetes.",
+  "trademark": "Diagrama ilustrativo alineado con los temas del examen CompTIA Network+ (N10-009). CompTIA y Network+ son marcas registradas de CompTIA, Inc. OpenCert Academy no está afiliada a CompTIA.",
+  "nodes": [
+    {
+      "id": "disc",
+      "label": "D: Discover",
+      "sub": "Broadcast del cliente"
+    },
+    {
+      "id": "off",
+      "label": "O: Offer",
+      "sub": "Oferta del servidor"
+    },
+    {
+      "id": "req",
+      "label": "R: Request",
+      "sub": "Confirmación cliente"
+    },
+    {
+      "id": "ack",
+      "label": "A: Acknowledge",
+      "sub": "Concesión activa"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. DHCPDISCOVER",
+      "note": "El cliente envía broadcast a 255.255.255.255 en UDP 67 (el relay reenvía por unicast).",
+      "activeNodes": [
+        "disc"
+      ]
+    },
+    {
+      "label": "2. DHCPOFFER",
+      "note": "El servidor ofrece IP, máscara, duración y opciones en UDP 68.",
+      "activeNodes": [
+        "off"
+      ]
+    },
+    {
+      "label": "3. DHCPREQUEST",
+      "note": "El cliente solicita formalmente la oferta seleccionada.",
+      "activeNodes": [
+        "req"
+      ]
+    },
+    {
+      "label": "4. DHCPACK",
+      "note": "El servidor confirma la concesión junto con gateway y DNS.",
+      "activeNodes": [
+        "ack"
+      ]
+    }
+  ]
+}
+```
 
-El técnico configura los servicios para la nueva planta (usuarios en la VLAN 10, teléfonos en la VLAN 20, impresoras en la VLAN 30, invitados en la VLAN 40):
+## Deploy relay agents and redundant service infrastructure
 
-1. **Ámbitos DHCP** en el servidor central, uno por VLAN, con exclusiones para las primeras 20 direcciones. Concesión de 8 días para los usuarios y de 4 horas para los invitados. Reservas de impresoras por dirección MAC. Ámbito de teléfonos con la opción del servidor de llamadas.
-2. **Relé** en el conmutador de capa 3, porque el servidor DHCP está en el centro de datos:
+The technician sets up services for the new floor (VLAN 10 users, VLAN 20 phones, VLAN 30 printers, VLAN 40 guests):
+
+1. **DHCP scopes** on the central server, one per VLAN, with exclusions for the first 20 addresses. Lease 8 days for users, 4 hours for guests. Printer reservations by MAC address. Phone scope with the call server option.
+2. **Relay** on the layer 3 switch, because the DHCP server is in the data center:
 
 ```
 interface Vlan10
@@ -71,11 +163,11 @@ interface Vlan20
  ip helper-address 10.0.5.10
 ```
 
-El relé que faltaba en la VLAN 10 era la causa de las direcciones 169.254.
+The missing relay on VLAN 10 was the cause of the 169.254 addresses.
 
-3. **IPv6**: Router Advertisements con el prefijo `2001:db8:10:10::/64`, con la bandera O activada, y DHCPv6 sin estado entregando los servidores DNS.
-4. **DNS**: zona interna `corp.example` con registros A y AAAA para los servidores, registros PTR en las zonas inversas, y registros SRV creados por Active Directory. La VLAN de invitados usa solo resolutores públicos.
-5. **NTP**: dos servidores NTP internos se sincronizan con fuentes públicas de estrato 1 y 2; todos los conmutadores y servidores apuntan a ellos:
+3. **IPv6**: Router Advertisements with the prefix `2001:db8:10:10::/64`, the O flag set, and stateless DHCPv6 handing out DNS servers.
+4. **DNS**: internal zone `corp.example` with A and AAAA records for servers, PTR records in the reverse zones, SRV records created by Active Directory. The guest VLAN uses public resolvers only.
+5. **NTP**: two internal NTP servers sync to public stratum 1 and 2 sources; all switches and servers point to them:
 
 ```
 ntp server 10.0.5.20
@@ -83,7 +175,7 @@ ntp server 10.0.5.21
 clock timezone UTC 0
 ```
 
-Pruebe desde un cliente:
+Testing from a client:
 
 ```
 ipconfig /all          (dirección, puerta de enlace y DNS desde DHCP)
@@ -92,27 +184,33 @@ nslookup 10.0.5.30     (búsqueda inversa)
 w32tm /query /status   (fuente de tiempo y desfase)
 ```
 
-## Errores comunes
+Configure agentes relay DHCP (`ip helper-address`) en routers remotos para reenviar solicitudes broadcast como unicast.
 
+:::predict ¿Qué cuatro mensajes completan en orden una concesión DHCPv4 estándar?
+Discover, Offer, Request y Acknowledge (DORA).
+:::
+
+:::warning Evitar crear grupos DHCP sin excluir IP estáticas de infraestructura
 - **Sin relé DHCP en una VLAN nueva.** Los clientes recurren a direcciones APIPA. Configure la dirección helper.
 - **Ámbitos que solapan direcciones estáticas.** Aparecen conflictos de direcciones. Excluye los rangos estáticos.
 - **Registros PTR que faltan.** Algunas aplicaciones y registros dependen de las búsquedas inversas. Cree las zonas inversas.
 - **TTL de DNS largos antes de una migración.** Los clientes conservan las direcciones antiguas durante horas. Baje los TTL con antelación.
 - **Dispositivos sin NTP.** La autenticación falla y los registros no pueden correlacionarse. Apunte todo a las mismas fuentes de tiempo.
 - **Servidores DHCP no autorizados.** Un router doméstico conectado reparte direcciones erróneas. Active DHCP snooping en los conmutadores.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Diagnosticar relays DHCP, tipos de registro DNS y asignación IPv6
 - Configure ámbitos DHCP, exclusiones, reservas, tiempos de concesión, opciones y relé.
 - Explique SLAAC, DHCPv6 con y sin estado, y el direccionamiento de enlace local.
 - Elija tipos de registro DNS, tipos de zona y opciones de seguridad DNS (DNSSEC, DoH, DoT).
 - Explique NTP, los niveles de estrato y por qué importa la sincronización horaria.
 - Reconoce síntomas como las direcciones APIPA y los fallos de resolución de nombres.
 
-## Resumen
+Puntos clave:
 
 - DHCP asigna la configuración IPv4 mediante DORA; los agentes de relé llevan las solicitudes a través de los routers.
 - Los hosts IPv6 usan SLAAC, DHCPv6 sin estado o DHCPv6 con estado.
 - Los registros DNS asocian nombres con direcciones y servicios; las zonas, los TTL y DNSSEC controlan el comportamiento y la confianza.
 - NTP mantiene los relojes alineados para la autenticación, los registros y los certificados.
 - Muchos problemas del primer día se deben a relés, registros o fuentes de tiempo que faltan.
+:::

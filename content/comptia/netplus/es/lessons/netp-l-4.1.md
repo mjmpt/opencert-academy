@@ -1,16 +1,45 @@
 ---
 id: netp-l-4.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.1]
 lang: es
 title: "Conceptos básicos de seguridad de red: CIA, autenticación, cifrado y segmentación"
 summary: "Las ideas de seguridad detrás del diseño de redes: confidencialidad, integridad y disponibilidad, autenticación, autorización y contabilidad, MFA, cifrado en tránsito y en reposo, PKI, mínimo privilegio, defensa en profundidad, segmentación, confianza cero y cumplimiento normativo."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/defense_in_depth
+    title: "Defense in depth (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["defense"]
+  - url: https://csrc.nist.gov/glossary/term/least_privilege
+    title: "Least privilege (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["least privilege"]
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "NIST SP 800-207, Zero Trust Architecture"
+    checked: 2026-11-24
+    expect: ["zero trust"]
+  - url: https://csrc.nist.gov/glossary/term/multi_factor_authentication
+    title: "Multi-factor authentication (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["authentication"]
+  - url: https://www.rfc-editor.org/rfc/rfc8446
+    title: "RFC 8446, The Transport Layer Security (TLS) Protocol Version 1.3"
+    checked: 2026-11-24
+    expect: ["transport layer security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Contraseña administrativa compartida impide rastrear un borrado de configuración
 Un despacho de contabilidad con 60 empleados tiene una red plana: cada PC, impresora, servidor y el Wi-Fi comparten una sola subred, todos tienen la misma contraseña de Wi-Fi, las cuentas de administrador se comparten, y el servidor de archivos de clientes es accesible desde el Wi-Fi de invitados. El cuestionario de auditoría de un cliente pregunta cómo protege la firma la confidencialidad y la integridad, quién puede acceder a los archivos de los clientes, cómo se registra el acceso y si los datos están cifrados. La responsable de oficina pide al contratista de TI una explicación clara y un plan.
+:::
 
-## Lo que necesita saber
+## Aplicar tríada CIA, zero trust, MFA, segmentación y cifrado
+
 ### La tríada CIA
 
 - **Confidencialidad**: solo las personas autorizadas pueden leer los datos. Herramientas: cifrado, control de acceso, segmentación.
@@ -71,7 +100,7 @@ El **inicio de sesión único (SSO)** permite que los usuarios inicien sesión u
 
 Una **vulnerabilidad** es una debilidad; una **amenaza** es algo que podría explotarla; un **exploit** es el método; el **riesgo** combina probabilidad e impacto. Los controles de seguridad reducen el riesgo; rara vez lo eliminan, por eso la monitorización y la respuesta siguen siendo necesarias.
 
-## Cómo funciona en la práctica
+## Imponer privilegio mínimo y no repudio en los equipos
 
 El plan del contratista para el despacho:
 
@@ -87,9 +116,9 @@ El plan del contratista para el despacho:
 Ejemplo de conjunto de reglas de cortafuegos entre zonas (simplificado):
 
 ```
-Allow  STAFF   -> SERVERS   TCP 445, 443      (recursos compartidos, aplicaciones web)
+Allow  STAFF   -> SERVERS   TCP 445, 443      (file shares, web apps)
 Allow  STAFF   -> PRINTERS  TCP 9100, 631
-Allow  MGMT    -> ALL       TCP 22, 443       (solo administradores)
+Allow  MGMT    -> ALL       TCP 22, 443       (admins only)
 Allow  GUEST   -> INTERNET  any
 Deny   GUEST   -> any internal
 Deny   any     -> any       (log)
@@ -97,27 +126,37 @@ Deny   any     -> any       (log)
 
 Las respuestas de la auditoría se vuelven concretas: la segmentación y los grupos de acceso protegen la confidencialidad, el registro y el control de cambios protegen la integridad, y la redundancia y las copias de seguridad protegen la disponibilidad.
 
-## Errores comunes
+Sustituya cuentas locales compartidas por accesos nominales TACACS+ o RADIUS con MFA.
 
+Para la auditoría, haz una revisión pequeña de accesos antes de cambiar toda la oficina. Identifica primero el recurso y después indica qué función necesita acceder y por qué. El personal necesita los recursos compartidos de clientes y las aplicaciones web aprobadas. Las impresoras necesitan tráfico de impresión desde el personal y administración, pero ninguna conexión al servidor de archivos. Los dispositivos invitados necesitan DNS e Internet, pero ninguna ruta a las subredes internas. Los administradores de red necesitan acceso de gestión desde una estación administrativa controlada, con cuentas individuales y MFA. Un registro de denegación para un intento desde invitados al servidor es una evidencia útil; una conexión exitosa demostraría que el límite sigue mal configurado. Registra el dispositivo de prueba, las zonas de origen y destino, el resultado de la regla, la hora y el ticket de cambio. El plan valida el acceso con cuentas de prueba autorizadas, sin sondear sistemas desconocidos ni modificar datos de producción.
+
+Cuando un contratista se va, el proveedor de identidad debe deshabilitar la cuenta individual, revocar sesiones activas cuando sea posible y quitar la pertenencia a grupos. El equipo de red también debe revisar las cuentas locales de los switches y el acceso VPN, porque quizá no sigan automáticamente los cambios de identidad en la nube. Prueba el resultado con una cuenta autorizada que ahora deba ser denegada y confirma que la denegación aparezca en el registro central. Guarda juntos la aprobación, el resultado de prueba y el evento de registro para repetir la revisión y distinguir entre una solicitud bloqueada, una ruta ausente y un inicio de sesión fallido.
+
+:::predict ¿Qué concepto de seguridad verifica cada solicitud sin importar si proviene de la LAN o WAN?
+Zero trust elimina la confianza implícita por ubicación y valida identidad, dispositivo y autorización en cada conexión.
+:::
+
+:::warning Evitar mantener credenciales predeterminadas del fabricante en switches, AP o cámaras
 - **Redes planas.** Un PC infectado llega a todos los servidores. Segmente y filtre.
 - **Cuentas de administrador compartidas.** Sin responsabilidad y con contraseñas que se propagan. Use cuentas de administración individuales y separadas.
 - **Llamar MFA a dos contraseñas.** Ambas son "algo que sabe". Añada un segundo tipo de factor.
 - **Certificados caducados.** Los servicios fallan y los usuarios aprenden a aceptar las advertencias. Controle las fechas de caducidad.
 - **Cifrado solo en tránsito.** Un portátil robado expone todo. Cifre también en reposo.
 - **Tratar la confianza cero como un producto.** Es un enfoque: comprobaciones de identidad, estado del dispositivo y contexto en cada acceso.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Conectar principios de seguridad con arquitecturas reales de red
 - Aplique la tríada CIA y AAA a escenarios, y conozca RADIUS, TACACS+, LDAP, Kerberos y SAML.
 - Identifique los tipos de factor de MFA.
 - Explique el cifrado en tránsito y en reposo, simétrico frente a asimétrico, PKI y certificados.
 - Aplique el mínimo privilegio, la defensa en profundidad, la segmentación y la confianza cero.
 - Reconoce los factores de cumplimiento como PCI DSS y RGPD.
 
-## Resumen
+Puntos clave:
 
 - La confidencialidad, la integridad y la disponibilidad son los objetivos; los controles y registros AAA regulan y documentan el acceso.
 - MFA usa distintos tipos de factor y detiene la mayoría de los ataques con contraseñas robadas.
 - Cifre en tránsito y en reposo; PKI hace fiables las claves públicas.
 - El mínimo privilegio, la defensa en profundidad, la segmentación y la confianza cero dan forma a los diseños seguros.
 - Las normas de cumplimiento suelen convertir estos principios en requisitos.
+:::

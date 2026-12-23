@@ -1,17 +1,36 @@
 ---
 id: netp-l-1.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.1]
 lang: pt-br
 title: "O modelo OSI, camada por camada"
 summary: "O que cada uma das sete camadas faz, quais dispositivos e protocolos ficam em cada uma, e como usar o modelo para localizar uma falha."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["internet protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["transmission control protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Chamado: transferências expiram mesmo com LED de link verde
 Às 09:10, um escritório filial informa que "a internet caiu". A central de suporte tem três relatos para separar. Um usuário não vê a luz de link no notebook. Outro consegue abrir `https://10.20.0.5`, mas não consegue abrir `https://intranet`. Um terceiro consegue fazer ping no gateway, mas uma aplicação web dá timeout. São três sintomas diferentes, em três camadas diferentes. O modelo de referência Open Systems Interconnection (OSI) dá à equipe um vocabulário comum para dizer "isso é um problema da Camada 1" ou "parece Camada 7" e passar para a ferramenta certa em menos de um minuto.
+:::
 
-## O que você precisa saber
+## Acompanhar as responsabilidades das sete camadas OSI
 
 ### Por que existe um modelo em camadas
 
@@ -61,12 +80,87 @@ Na prática, as três camadas superiores costumam ser tratadas como um único bl
 
 Uma camada do remetente monta uma protocol data unit (PDU), e a camada correspondente do destinatário a lê. A PDU da Camada 4 é um segmento (TCP) ou um datagrama (UDP); na Camada 3 é um pacote; na Camada 2, um quadro; na Camada 1, bits. A próxima lição mostra como os cabeçalhos são adicionados e removidos (encapsulamento e desencapsulamento).
 
-## Como funciona na prática
+```oca-walkthrough
+{
+  "id": "netp-l-1-1-osi-encap",
+  "mode": "flow",
+  "platform": "Pilha OSI de 7 camadas",
+  "title": "Encapsulamento dos dados da aplicação até bits físicos",
+  "caption": "Cada camada envolve a carga superior com seu cabeçalho (e trailer na camada 2) antes do envio.",
+  "trademark": "Diagrama ilustrativo alinhado aos tópicos do exame CompTIA Network+ (N10-009). CompTIA e Network+ são marcas registradas da CompTIA, Inc. A OpenCert Academy não é afiliada à CompTIA.",
+  "nodes": [
+    {
+      "id": "l7",
+      "label": "Dados L7 a L5",
+      "sub": "Carga HTTP / DNS"
+    },
+    {
+      "id": "l4",
+      "label": "Segmento L4",
+      "sub": "Portas TCP / UDP"
+    },
+    {
+      "id": "l3",
+      "label": "Pacote L3",
+      "sub": "IP origem / destino"
+    },
+    {
+      "id": "l2",
+      "label": "Quadro L2",
+      "sub": "MAC + FCS"
+    },
+    {
+      "id": "l1",
+      "label": "Bits L1",
+      "sub": "Cobre / fibra / RF"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Criar carga da aplicação",
+      "note": "Camadas 7, 6 e 5 preparam os dados do usuário para transporte.",
+      "activeNodes": [
+        "l7"
+      ]
+    },
+    {
+      "label": "2. Adicionar cabeçalho L4",
+      "note": "TCP ou UDP adiciona portas de origem e destino.",
+      "activeNodes": [
+        "l4"
+      ]
+    },
+    {
+      "label": "3. Adicionar cabeçalho IP L3",
+      "note": "A camada de rede adiciona endereços IP lógicos para roteamento.",
+      "activeNodes": [
+        "l3"
+      ]
+    },
+    {
+      "label": "4. Formar quadro local",
+      "note": "A camada de enlace adiciona MACs, tag VLAN se houver e FCS.",
+      "activeNodes": [
+        "l2"
+      ]
+    },
+    {
+      "label": "5. Transmitir como sinais",
+      "note": "A camada física codifica bits em pulsos elétricos, luz ou rádio.",
+      "activeNodes": [
+        "l1"
+      ]
+    }
+  ]
+}
+```
 
-Use o modelo como uma checklist de baixo para cima. Comece pelo escritório filial do cenário.
+## Isolate faults layer by layer during an outage
 
-1. **Usuário 1: sem luz de link.** Verifique a Camada 1. Troque o cabo de rede, teste outra tomada de parede, observe o LED da porta do switch. Um cabo trocado restabelece o link.
-2. **Usuário 2: `https://10.20.0.5` funciona, `https://intranet` não.** O caminho IP (Camadas 1 a 4) claramente funciona, porque a página carrega pelo endereço. A falha está na resolução de nomes, na Camada 7. Confirme com:
+Use the model as a bottom-up checklist. Start with the branch office from the scenario.
+
+1. **User 1: no link light.** Check Layer 1. Swap the patch cable, try another wall port, look at the switch port LED. A replaced cable restores link.
+2. **User 2: `https://10.20.0.5` works, `https://intranet` does not.** The IP path (Layers 1 to 4) clearly works, because the page loads by address. The failure is name resolution at Layer 7. Confirm with:
 
 ```
 C:\> nslookup intranet
@@ -76,9 +170,9 @@ Address:  10.20.0.2
 *** UnKnown can't find intranet: Non-existent domain
 ```
 
-O servidor DNS interno não tem o registro, ou o cliente está com o sufixo DNS errado. A correção é um registro DNS, não um cabo.
+The internal DNS server has no record, or the client has the wrong DNS suffix. The fix is a DNS record, not a cable.
 
-3. **Usuário 3: faz ping no gateway, mas a aplicação web dá timeout.** As Camadas 1 a 3 funcionam até o gateway. Teste a porta de transporte diretamente:
+3. **User 3: can ping the gateway, web app times out.** Layers 1 to 3 work as far as the gateway. Test the transport port directly:
 
 ```
 PS C:\> Test-NetConnection app.example.internal -Port 443
@@ -102,27 +196,33 @@ Um segundo hábito é identificar a camada pela ferramenta que informa o erro. "
 | Firewall stateful, balanceador de carga (por porta) | 4 | IP e porta |
 | Proxy, web application firewall, filtro de conteúdo | 7 | URL, cabeçalhos, conteúdo |
 
-## Armadilhas comuns
+Durante incidentes, cite tanto o número da camada quanto a PDU (bits, quadros, pacotes, segmentos, dados) para alinhar as equipes.
 
+:::predict Um switch descarta quadros porque uma porta está na VLAN errada. Qual camada OSI toma essa decisão?
+A camada 2 (Enlace) gerencia quadros Ethernet, endereços MAC e tags VLAN 802.1Q.
+:::
+
+:::warning Evitar confundir portas de transporte com endereços de rede
 - **Confundir o modelo OSI com o modelo TCP/IP.** O OSI tem sete camadas; o TCP/IP tem quatro ou cinco. Na prova, "Camada 3" sempre significa a numeração OSI.
 - **Colocar um switch na Camada 3.** Um switch básico encaminha por endereços MAC e é Camada 2. Só um switch multicamada (Camada 3) roteia.
 - **Tratar "a aplicação" como Camada 7.** O navegador não é a Camada 7. A Camada 7 é o protocolo HTTP que ele fala.
 - **Pular a Camada 1.** Uma parcela grande das falhas reais é de cabos, SFPs e energia. Verifique o caminho físico antes de mudar a configuração.
 - **Misturar os nomes das PDUs.** Um segmento TCP fica dentro de um pacote IP, que fica dentro de um quadro Ethernet. Não chame tudo de pacote quando a questão pede a unidade da Camada 2.
 - **Culpar a rede por um erro da Camada 7.** Se você recebe um código de erro HTTP, os pacotes estão circulando. Olhe o servidor ou a aplicação.
+:::
 
-## Foco do exame
-
+:::exam-lens Relacionar sintomas, PDUs e equipamentos às camadas OSI exatas
 - Saiba o número de cada camada, sua função e sua PDU.
 - Posicione um dispositivo (hub, switch, roteador, firewall, proxy) ou um protocolo (ARP, IP, ICMP, TCP, UDP, TLS, HTTP) na camada correta.
 - A partir de um sintoma, decida qual camada é a mais provável para a falha.
 - Diferencie um endereço MAC (Camada 2) de um endereço IP (Camada 3) e de uma porta (Camada 4).
 - Saiba que o encapsulamento desce pela pilha no remetente, e o desencapsulamento sobe no destinatário.
 
-## Resumo
+Pontos principais:
 
 - O OSI tem sete camadas: Física, Enlace de dados, Rede, Transporte, Sessão, Apresentação, Aplicação.
 - A Camada 1 trata sinais, a Camada 2 trata quadros locais e endereços MAC, a Camada 3 trata endereçamento e roteamento IP, a Camada 4 trata portas e confiabilidade.
 - As PDUs são bits, quadros, pacotes, segmentos ou datagramas, e depois os dados.
 - Hubs são Camada 1, switches Camada 2, roteadores Camada 3, e proxies e web firewalls Camada 7.
 - Faça o troubleshooting de baixo para cima ou pelo sintoma, e deixe a mensagem de erro indicar a camada.
+:::

@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Engineer reboots core switch before checking a loose patch cable
 On Monday at 08:30, the help desk receives 15 tickets in ten minutes: "Internet not working". A junior technician starts rebooting the core switch, which drops every phone call in the building and does not fix the problem. The senior engineer stops him and walks through a method: who exactly is affected, what changed, what the evidence says, and what the least disruptive test is. The problem turns out to be a DNS server that ran out of disk space overnight. This lesson covers the structured method that avoids guesswork.
+:::
 
-## What you need to know
+## Follow the seven-step CompTIA troubleshooting methodology
 
 ### The seven steps
 
@@ -79,7 +79,55 @@ CompTIA's troubleshooting methodology for networks follows these steps, in order
 
 "Has anything changed?" often gets the answer "no". Better questions get better answers: Did you install or update anything? Did you move your desk or plug in a new device? Did the problem start after a reboot, a power cut or a storm? Does it happen at a certain time of day? Does it happen at home too? Combine the answers with the change log, update history and monitoring graphs for the same time window.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "netp-l-5-1-troubleshooting-steps",
+  "type": "branch",
+  "title": "Apply the CompTIA troubleshooting methodology",
+  "prompt": "A finance workstation loses connectivity to the billing portal right after a morning patch cycle.",
+  "trademark": "Simulated browser lab aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "start": "identify",
+  "nodes": {
+    "identify": {
+      "prompt": "What should you do before editing any switch or firewall settings?",
+      "choices": [
+        {
+          "label": "Identify the problem scope, question users, and check recent changes",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "You discover only one subnet lost DNS after the morning change",
+          "explain": "Step 1 gathers facts and scope before forming theories."
+        },
+        {
+          "label": "Reboot the core router immediately without gathering facts",
+          "verdict": "avoid",
+          "outcome": "Wider outage occurs and volatile logs are wiped",
+          "explain": "Skipping identification risks unnecessary disruption."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "You applied a targeted fix and the billing portal loads again. What finishes the ticket properly?",
+      "choices": [
+        {
+          "label": "Verify full system functionality, implement preventive measures, and document findings",
+          "verdict": "best",
+          "outcome": "Regression is ruled out and the team records the root cause",
+          "explain": "Final steps confirm recovery and preserve institutional knowledge."
+        },
+        {
+          "label": "Close the ticket without testing other affected workstations",
+          "verdict": "avoid",
+          "outcome": "Partial fixes leave other hosts silently broken",
+          "explain": "Always verify full functionality and document the outcome."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Establish theories, isolate variables, and document fixes
 
 The senior engineer's walk-through of Monday's outage:
 
@@ -103,8 +151,13 @@ C:\> nslookup www.example.com 10.0.5.10
 
 Rebooting the core switch would have caused a new outage without touching the real cause.
 
-## Common pitfalls
+Record the exact baseline symptom and test one hypothesis per change. Changing a VLAN, DNS server, and MTU together hides the true root cause even if the ticket temporarily clears.
 
+:::predict After verifying full system functionality, what is the final step in the CompTIA troubleshooting methodology?
+Document findings, actions taken, and outcomes so the team retains institutional knowledge and speeds future triage.
+:::
+
+:::warning Avoid changing multiple configuration items at the same time
 - **Skipping straight to a fix.** Rebooting or reconfiguring without a theory can create new problems.
 - **Not asking what changed.** Most outages follow a change, an update or an event.
 - **Testing several changes at once.** You will not know which one helped. Change one thing at a time.
@@ -112,18 +165,19 @@ Rebooting the core switch would have caused a new outage without touching the re
 - **No documentation.** The same problem returns and the next technician starts from zero.
 - **Escalating too late or with no information.** Escalate with the evidence you collected.
 - **Fixing the symptom and closing the ticket.** Restarting a service may restore it today while the cause, such as a full disk or a memory leak, returns next week. Record preventive actions and open a problem record when the cause is not fully removed.
+:::
 
-## Exam focus
-
+:::exam-lens Sequence troubleshooting steps and prevent premature resets
 - Put the seven troubleshooting steps in order and identify which step a described action belongs to.
 - Choose top-to-bottom, bottom-to-top or divide and conquer for a scenario.
 - Identify good questions to scope a problem and to find what changed.
 - Explain verification, preventive measures and documentation.
 
-## Summary
+Key takeaways:
 
 - Identify the problem, theorize, test, plan, implement or escalate, verify, document.
 - Scope the problem: who, what, since when, what changed.
 - Use OSI-based approaches or divide and conquer to narrow the cause.
 - Change one thing at a time and verify with the users.
 - Document so the fix and the lessons survive.
+:::

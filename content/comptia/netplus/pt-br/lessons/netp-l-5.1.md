@@ -1,16 +1,36 @@
 ---
 id: netp-l-5.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.1]
 lang: pt-br
 title: "A metodologia de solução de problemas"
 summary: "O método de solução de problemas de rede em sete etapas: identificar o problema, estabelecer e testar uma hipótese, planejar e aplicar a correção, verificar o funcionamento completo e documentar o que foi encontrado, com técnicas práticas para cada etapa."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/baseline
+    title: "Baseline (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["baseline"]
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Configuration management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["ipconfig"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Técnico reinicia switch core antes de checar cabo de patch solto
 Na segunda-feira, às 08:30, a central de suporte recebe 15 chamados em dez minutos: "A Internet não funciona". Um técnico júnior começa a reiniciar o switch central, o que derruba todas as ligações telefônicas do prédio e não resolve o problema. O engenheiro sênior o interrompe e conduz um método: quem exatamente está afetado, o que mudou, o que as evidências mostram e qual é o teste menos disruptivo. O problema acaba sendo um servidor DNS que ficou sem espaço em disco durante a noite. Esta lição trata do método estruturado que evita o palpite.
+:::
 
-## O que você precisa saber
+## Seguir os sete passos da metodologia CompTIA
 
 ### As sete etapas
 
@@ -59,12 +79,60 @@ A metodologia de solução de problemas da CompTIA para redes segue estas etapas
 
 "Algo mudou?" costuma receber a resposta "não". Perguntas melhores geram respostas melhores: você instalou ou atualizou algo? Mudou de mesa ou conectou um dispositivo novo? O problema começou depois de uma reinicialização, de uma queda de energia ou de uma tempestade? Acontece em determinado horário do dia? Acontece também em casa? Cruze as respostas com o registro de mudanças, o histórico de atualizações e os gráficos de monitoramento da mesma janela de tempo.
 
-## Como funciona na prática
+```oca-lab
+{
+  "id": "netp-l-5-1-troubleshooting-steps",
+  "type": "branch",
+  "title": "Aplicar a metodologia de diagnóstico CompTIA",
+  "prompt": "Uma estação do financeiro perde acesso ao portal de cobrança após patches matinais.",
+  "trademark": "Laboratório simulado no navegador alinhado aos tópicos do exame CompTIA Network+ (N10-009). CompTIA e Network+ são marcas registradas da CompTIA, Inc. A OpenCert Academy não é afiliada à CompTIA.",
+  "start": "identify",
+  "nodes": {
+    "identify": {
+      "prompt": "O que fazer antes de alterar configurações de switch ou firewall?",
+      "choices": [
+        {
+          "label": "Identificar o escopo, ouvir usuários e checar mudanças recentes",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Você descobre que só uma sub-rede perdeu DNS após a mudança",
+          "explain": "O passo 1 reúne fatos antes de formular hipóteses."
+        },
+        {
+          "label": "Reiniciar imediatamente o roteador core sem coletar dados",
+          "verdict": "avoid",
+          "outcome": "Causa queda maior e apaga logs voláteis",
+          "explain": "Pular a identificação gera indisponibilidade desnecessária."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Após a correção pontual, o portal voltou. Como encerrar o chamado?",
+      "choices": [
+        {
+          "label": "Verificar funcionamento total, aplicar prevenção e documentar achados",
+          "verdict": "best",
+          "outcome": "Regressões são descartadas e a causa raiz fica registrada",
+          "explain": "Passos finais confirmam recuperação e preservam conhecimento."
+        },
+        {
+          "label": "Fechar o chamado sem testar outros equipamentos afetados",
+          "verdict": "avoid",
+          "outcome": "Correções parciais deixam hosts ainda sem acesso",
+          "explain": "Verifique sempre a operação completa e documente."
+        }
+      ]
+    }
+  }
+}
+```
 
-A análise da interrupção de segunda-feira, feita pelo engenheiro sênior:
+## Establish theories, isolate variables, and document fixes
 
-1. **Identificar**: os chamados vêm de usuários de todas as VLANs. Os usuários dizem que as páginas web não carregam, mas as chamadas do Teams funcionam. O monitoramento mostra o link de Internet com uso normal. O registro de mudanças não mostra nada no fim de semana, mas o alerta de disco do servidor DNS disparou às 03:12.
-2. **Hipótese**: como as chamadas (que usam endereços IP aprendidos anteriormente) funcionam e a navegação web falha, a resolução de nomes é uma causa provável. Dividir para conquistar nas camadas 3 e 7:
+The senior engineer's walk-through of Monday's outage:
+
+1. **Identify**: tickets come from users in all VLANs. Users say web pages do not load but Teams calls work. Monitoring shows the internet link at normal utilization. The change log shows nothing for the weekend, but the DNS server's disk alert fired at 03:12.
+2. **Theory**: since calls (which use IP addresses learned earlier) work and web browsing fails, name resolution is a likely cause. Divide and conquer at layer 3 and 7:
 
 ```
 C:\> ping 8.8.8.8
@@ -83,8 +151,13 @@ C:\> nslookup www.example.com 10.0.5.10
 
 Reiniciar o switch central teria causado uma nova interrupção sem tocar na causa real.
 
-## Armadilhas comuns
+Teste apenas uma hipótese por mudança para identificar a causa raiz real.
 
+:::predict Após verificar o funcionamento total do sistema, qual é o último passo da metodologia CompTIA?
+Documentar achados, ações tomadas e resultados para futuras ocorrências.
+:::
+
+:::warning Evitar alterar vários parâmetros de configuração ao mesmo tempo
 - **Pular direto para a correção.** Reiniciar ou reconfigurar sem uma hipótese pode criar novos problemas.
 - **Não perguntar o que mudou.** A maioria das interrupções segue uma mudança, uma atualização ou um evento.
 - **Testar várias mudanças ao mesmo tempo.** Você não saberá qual delas ajudou. Mude uma coisa por vez.
@@ -92,18 +165,19 @@ Reiniciar o switch central teria causado uma nova interrupção sem tocar na cau
 - **Ausência de documentação.** O mesmo problema volta e o próximo técnico começa do zero.
 - **Escalar tarde demais ou sem informações.** Escale com as evidências que você coletou.
 - **Corrigir o sintoma e fechar o chamado.** Reiniciar um serviço pode restaurá-lo hoje, enquanto a causa, como um disco cheio ou um vazamento de memória, volta na semana seguinte. Registre as ações preventivas e abra um registro de problema quando a causa não for totalmente eliminada.
+:::
 
-## Foco do exame
-
+:::exam-lens Ordenar passos de diagnóstico e evitar reinícios precipitados
 - Coloque as sete etapas de solução de problemas em ordem e identifique a qual etapa pertence uma ação descrita.
 - Escolha entre a abordagem de cima para baixo, de baixo para cima ou dividir para conquistar para um cenário.
 - Identifique boas perguntas para delimitar um problema e descobrir o que mudou.
 - Explique a verificação, as medidas preventivas e a documentação.
 
-## Resumo
+Pontos principais:
 
 - Identifique o problema, formule uma hipótese, teste, planeje, aplique ou escale, verifique e documente.
 - Delimite o problema: quem, o quê, desde quando, o que mudou.
 - Use abordagens baseadas em OSI ou dividir para conquistar para reduzir a causa.
 - Mude uma coisa por vez e verifique com os usuários.
 - Documente para que a correção e as lições sobrevivam.
+:::

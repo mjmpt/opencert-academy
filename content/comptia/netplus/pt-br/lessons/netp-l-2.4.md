@@ -1,17 +1,36 @@
 ---
 id: netp-l-2.4
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.4]
 lang: pt-br
 title: "Instalações físicas: racks, cabeamento, energia e ambiente"
 summary: "O que importa na instalação de equipamentos de rede: salas IDF e MDF, unidades de rack e fluxo de ar, patch panels e organização de cabos, energia (UPS, PDU, circuitos), monitoramento ambiental, supressão de incêndio e segurança física."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/af/
+    title: "IEEE 802.3af DTE Power via MDI (IEEE 802.3 WG)"
+    checked: 2026-11-24
+    expect: ["power"]
+  - url: https://csrc.nist.gov/glossary/term/availability
+    title: "Availability (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["availability"]
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Armário IDF superaquece após adicionar switches PoE em rack fechado
 Um escritório de advocacia em crescimento ocupa um segundo andar. O plano diz "coloque os switches no armário de limpeza". Durante a vistoria, o técnico de rede encontra ausência de refrigeração, uma única tomada de parede dividida com um aspirador de pó, um cano de água passando pelo teto e uma porta sem fechadura. No ano passado, a sala de servidores principal superaqueceu em agosto e dois switches queimaram. O sócio responsável pergunta o que uma instalação adequada exige e quanto ela custará. Esta lição trata do lado físico das redes, que causa mais interrupções do que a maioria dos erros de configuração.
+:::
 
-## O que você precisa saber
+## Planejar fluxo de ar, cabeamento, energia UPS e aterramento
 
 ### Salas e distribuição
 
@@ -59,7 +78,7 @@ Tranque salas e armários, controle o acesso com crachás e registros, use câme
 
 Toda instalação precisa de um pequeno conjunto de documentos guardado junto ao rack e na wiki de TI: uma **elevação do rack** (o que fica em cada U), um **mapa de portas** do patch panel até a tomada de parede, um **mapa de energia** (qual dispositivo fica em qual PDU, UPS e circuito), e os contatos e IDs de circuito do provedor no demarc. Quando um técnico é chamado à noite, esses documentos decidem se o conserto leva dez minutos ou duas horas. Atualize-os como parte de cada mudança, e não depois.
 
-## Como funciona na prática
+## Auditar instalações físicas quanto a resfriamento e carga elétrica
 
 A recomendação do técnico para o novo andar:
 
@@ -69,38 +88,44 @@ A recomendação do técnico para o novo andar:
 4. **Energia**: um UPS de rack line-interactive de 1500 VA. Cálculo de carga:
 
 ```
-2 x switch PoE (base)          2 x 60 W  = 120 W
-Dispositivos PoE: 20 telefones x 6 W     = 120 W
-                  6 APs x 15 W           =  90 W
-Luzes do patch panel, sensor             =  10 W
+2 x PoE switch (base)          2 x 60 W  = 120 W
+PoE devices: 20 phones x 6 W            = 120 W
+             6 APs x 15 W               =  90 W
+Patch panel lights, sensor               =  10 W
 Total                                    ≈ 340 W
-UPS 1500 VA / 1000 W -> cerca de 34 % de carga; a tabela do fabricante indica cerca de 25 minutos de autonomia
+UPS 1500 VA / 1000 W -> about 34 % load; vendor chart gives about 25 minutes runtime
 ```
 
 5. **Documentação**: diagrama de elevação do rack, mapa de portas e identificação (`IDF2-PP1-24` no panel, a mesma no espelho da tomada de parede).
 
 O sócio aprova a conversão do armário em IDF depois de ver que o plano do armário repetiria a falha do verão passado.
 
-## Armadilhas comuns
+Dimensione o orçamento PoE com pico de inicialização e alimentações A/B separadas.
 
+:::predict Por que racks ficam frente a frente e costas com costas em corredores frios e quentes?
+Alinhar entradas e saídas impede que o ar quente retorne às entradas de equipamentos vizinhos.
+:::
+
+:::warning Evitar ligar switches com fontes duplas no mesmo circuito de UPS
 - **Armários sem refrigeração.** Switches e baterias de UPS falham cedo com o calor. Planeje a refrigeração desde o primeiro dia.
 - **Compartilhar circuitos com outras cargas.** Uma chaleira ou um aspirador desarmam o disjuntor. Use um circuito dedicado.
 - **Ignorar o limite de 100 m do cobre.** Trechos longos causam erros que parecem problemas de software. Adicione um IDF ou use fibra.
 - **Falta de identificação.** Cada mudança vira uma caça manual aos cabos. Identifique as duas pontas.
 - **Direções de fluxo de ar misturadas.** Switches trás para frente em um rack frente para trás jogam ar quente na entrada. Combine o fluxo de ar.
 - **Salas de rede deixadas abertas.** O acesso físico anula a maioria dos controles de segurança de rede.
+:::
 
-## Foco do exame
-
+:::exam-lens Conferir padrões físicos, fluxo de ar, orçamento elétrico e identificação
 - Explicar MDF, IDF, demarc e a diferença entre cabeamento de backbone e horizontal.
 - Planejar racks: unidades de rack, fluxo de ar, corredores quente e frio, organização de cabos e identificação.
 - Escolher componentes de energia: circuitos dedicados, UPS, PDU, fontes redundantes, geradores e orçamento de PoE.
 - Explicar os controles ambientais (temperatura, umidade, supressão de incêndio) e a segurança física.
 
-## Resumo
+Pontos principais:
 
 - O MDF concentra os equipamentos de core; os IDFs atendem os andares por links de backbone.
 - Racks precisam de fluxo de ar planejado, organização de cabos e identificação.
 - Circuitos dedicados, UPS, PDUs e fontes redundantes mantêm a energia estável.
 - Monitore temperatura e umidade e use supressão de incêndio adequada.
 - Tranque as salas de rede; o acesso físico contorna os controles lógicos.
+:::

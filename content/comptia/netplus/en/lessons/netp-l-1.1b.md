@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Packet capture reveals MTU fragmentation and reset flags
 A security engineer asks a junior technician why a firewall rule that blocks "port 445" also seems to affect traffic the technician thought was "just IP". The technician opens a packet capture and sees an Ethernet frame holding an IPv4 packet holding a TCP segment holding an SMB message. To explain the firewall behaviour, the technician has to read the nesting from the outside in. This lesson shows how that nesting is built and how the TCP/IP model relates to the seven OSI layers.
+:::
 
-## What you need to know
+## Follow encapsulation down the four-layer TCP/IP stack
 
 ### The TCP/IP model
 
@@ -88,7 +87,70 @@ If a packet is larger than the link MTU, IPv4 may fragment it (RFC 791 defines t
 
 TCP starts a connection with SYN, SYN-ACK, ACK. The client sends SYN with an initial sequence number. The server replies SYN-ACK. The client sends ACK and data can flow. Connection teardown uses FIN and ACK from each side, and a RST abruptly resets. UDP has no handshake.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "netp-l-1-1b-tcp-handshake",
+  "mode": "flow",
+  "platform": "TCP/IP Transport Layer",
+  "title": "TCP three-way handshake before data transfer",
+  "caption": "Synchronizing sequence numbers ensures reliable, ordered delivery before application bytes flow.",
+  "trademark": "Illustrative schematic aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "nodes": [
+    {
+      "id": "syn",
+      "label": "1. SYN",
+      "sub": "Client -> Server"
+    },
+    {
+      "id": "synack",
+      "label": "2. SYN-ACK",
+      "sub": "Server -> Client"
+    },
+    {
+      "id": "ack",
+      "label": "3. ACK",
+      "sub": "Client -> Server"
+    },
+    {
+      "id": "est",
+      "label": "ESTABLISHED",
+      "sub": "Data flows"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Client sends SYN",
+      "note": "Client requests a connection and proposes its initial sequence number (ISN).",
+      "activeNodes": [
+        "syn"
+      ]
+    },
+    {
+      "label": "2. Server replies SYN-ACK",
+      "note": "Server acknowledges client ISN+1 and proposes its own sequence number.",
+      "activeNodes": [
+        "synack"
+      ]
+    },
+    {
+      "label": "3. Client sends ACK",
+      "note": "Client acknowledges server ISN+1, completing the three-way handshake.",
+      "activeNodes": [
+        "ack"
+      ]
+    },
+    {
+      "label": "4. Session ESTABLISHED",
+      "note": "Both endpoints track bytes, window sizes, and retransmissions.",
+      "activeNodes": [
+        "est"
+      ]
+    }
+  ]
+}
+```
+
+## Inspect headers, flags, and MTU boundaries on the wire
 
 Here is a simplified capture of a client opening a web page, shown the way a tool such as `tcpdump` prints it:
 
@@ -123,27 +185,33 @@ So the path MTU is 1500 (1472 + 28). On Linux the equivalent is `ping -M do -s 1
 | Session and presentation | Separate layers | Part of application |
 | Used for | Teaching, naming layers | Actual protocol suite |
 
-## Common pitfalls
+When troubleshooting intermittent slowness across VPN tunnels, inspect the IP Don't Fragment bit and ICMP Packet Too Big messages; tunnel headers shrink effective payload MTU and cause silent stalls when blocked.
 
+:::predict During a TCP three-way handshake, which flags travel from server back to client on packet 2?
+The server replies with SYN and ACK set (SYN-ACK), acknowledging the client sequence number plus one and sending its own initial sequence number.
+:::
+
+:::warning Avoid mixing up TCP reliability with UDP low overhead
 - **Expecting the destination MAC to match the destination host.** For remote hosts, the frame's MAC is the gateway's.
 - **Forgetting header overhead.** A 1500 byte MTU leaves 1480 for IP payload and 1460 for TCP data with 20-byte headers. VPN and tunnel headers shrink this further.
 - **Calling every unit a packet.** The exam may ask for "segment", "frame" or "datagram" specifically.
 - **Believing UDP is unusable.** DNS, DHCP, voice, NTP and streaming rely on it. It is fast and the application handles loss.
 - **Reading the ACK number as the last byte received.** It is the next byte the receiver expects.
 - **Dropping ICMP everywhere.** Blocking ICMP "fragmentation needed" messages breaks path MTU discovery and causes hangs.
+:::
 
-## Exam focus
-
+:::exam-lens Trace encapsulation, header fields, and handshake state
 - Map OSI layers onto the four TCP/IP layers.
 - Describe encapsulation and name the PDU at each step.
 - Identify which header field holds MAC, IP and port information, and which change hop by hop.
 - Explain the TCP three-way handshake and the difference from UDP.
 - Recognize an MTU problem from its symptoms.
 
-## Summary
+Key takeaways:
 
 - TCP/IP has Application, Transport, Internet and Link layers that fold the seven OSI layers.
 - Data is wrapped as segment, packet, frame and bits on the way down, and unwrapped on the way up.
 - MAC addresses are rewritten at each router hop, while the IP addresses stay the same end to end.
 - Ethernet's standard MTU is 1500 bytes, and tunnels and VPNs reduce the usable size.
 - TCP uses SYN, SYN-ACK, ACK to start, UDP has no handshake and only an 8-byte header.
+:::

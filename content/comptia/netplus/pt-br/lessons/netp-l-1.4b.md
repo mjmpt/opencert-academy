@@ -1,17 +1,36 @@
 ---
 id: netp-l-1.4b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.4]
 lang: pt-br
 title: "Protocolos de serviço e tipos de tráfego"
 summary: "Protocolos de diretório, arquivos, e-mail, acesso remoto e banco de dados em contexto, e os tipos de tráfego unicast, multicast, broadcast e anycast."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["lease"]
+  - url: https://www.rfc-editor.org/rfc/rfc4291
+    title: "RFC 4291, IP Version 6 Addressing Architecture (IETF)"
+    checked: 2026-11-23
+    expect: ["link-local"]
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424, The Syslog Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["severity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Tempestade de broadcast ligada a vídeo multicast mal configurado
 Três chamados chegam na mesma manhã. Um notebook novo não encontra uma impressora que funciona no notebook antigo. Um streaming de vídeo para uma sala de treinamento envia os mesmos dados para 40 receptores e satura o switch de acesso. Os servidores de nomes de um provedor de DNS respondem a partir de data centers diferentes, conforme a localização dos usuários. As causas são tipos de tráfego diferentes: uma descoberta por broadcast que para no roteador, um multicast que é inundado porque ninguém o gerencia, e o roteamento anycast. Esta lição posiciona os serviços em seus protocolos e explica os quatro tipos de tráfego.
+:::
 
-## O que você precisa saber
+## Comparar tráfego unicast, broadcast, multicast e anycast
 
 ### Tipos de tráfego
 
@@ -58,7 +77,7 @@ Microsoft SQL Server 1433, Oracle 1521, MySQL 3306, PostgreSQL 5432.
 
 O ICMP oferece diagnósticos (echo request e reply, destination unreachable, time exceeded). O ARP mapeia IPv4 para MAC. No IPv6, o Neighbor Discovery (ICMPv6) substitui o ARP e também anuncia roteadores.
 
-## Como funciona na prática
+## Mapear protocolos de serviço aos padrões de tráfego
 
 **Chamado 1: a impressora.** O notebook antigo descobre a impressora por um protocolo baseado em broadcast (como a consulta de nomes NetBIOS ou o multicast mDNS). O notebook novo está em outra VLAN. Broadcasts e multicast link-local não atravessam o roteador, então a descoberta falha. A correção é usar o IP ou o nome DNS da impressora, ou configurar um relay de descoberta.
 
@@ -92,9 +111,9 @@ Uma consulta com dig confirma a identidade do servidor que respondeu, se o prove
 Em um cliente que acabou de entrar na rede, os quatro passos DORA aparecem assim em uma captura. Repare que as duas primeiras mensagens são broadcasts, porque o cliente ainda não tem endereço:
 
 ```
-1 0.0.0.0        > 255.255.255.255  DHCP Discover  (MAC do cliente aa:bb:cc:00:11:22)
-2 10.10.10.2     > 255.255.255.255  DHCP Offer     (oferece 10.10.10.55, concessão de 8 horas)
-3 0.0.0.0        > 255.255.255.255  DHCP Request   (solicita 10.10.10.55)
+1 0.0.0.0        > 255.255.255.255  DHCP Discover  (client MAC aa:bb:cc:00:11:22)
+2 10.10.10.2     > 255.255.255.255  DHCP Offer     (offers 10.10.10.55, lease 8 hours)
+3 0.0.0.0        > 255.255.255.255  DHCP Request   (asks for 10.10.10.55)
 4 10.10.10.2     > 255.255.255.255  DHCP ACK       (gateway 10.10.10.1, DNS 10.10.10.2)
 ```
 
@@ -109,27 +128,33 @@ Se o servidor DHCP estiver em outra rede, o roteador precisa de um **DHCP relay*
 | Enviar um fluxo para muitos | Multicast |
 | Alcançar o mais próximo entre várias réplicas | Anycast |
 
-## Armadilhas comuns
+Em redes sem fio lentas, procure protocolos ruidosos como mDNS, NetBIOS e SSDP consumindo airtime.
 
+:::predict Por que o IPv6 substitui broadcasts do IPv4 por grupos multicast?
+O multicast entrega pacotes apenas aos nós inscritos em vez de interromper todos os hosts da sub-rede.
+:::
+
+:::warning Evitar encaminhar multicast irrestrito por enlaces WAN lentos
 - **Esperar broadcasts entre VLANs.** Cada VLAN é um domínio de broadcast. Roteadores param os broadcasts.
 - **Multicast sem IGMP snooping.** Ele se comporta como broadcast nos switches.
 - **Procurar broadcast no IPv6.** O IPv6 o substituiu por multicast.
 - **Escolher POP3 para usuários com vários dispositivos.** O IMAP mantém uma única visão entre os dispositivos.
 - **Enviar credenciais por Telnet, FTP ou HTTP.** Use SSH, SFTP ou FTPS, e HTTPS.
 - **Tratar o anycast como balanceamento de carga de sessões.** Uma mudança de rota no meio da sessão pode levar uma conexão TCP para outra instância; por isso o anycast serve a trocas curtas e sem estado.
+:::
 
-## Foco do exame
-
+:::exam-lens Distinguir tipos de entrega de tráfego e serviços de rede
 - Identificar unicast, broadcast, multicast e anycast a partir de uma descrição e dar um exemplo.
 - Associar um protocolo à sua finalidade e porta, incluindo as alternativas seguras.
 - Explicar o que fazem o DORA do DHCP, o IGMP snooping e o ARP.
 - Prever se a descoberta por broadcast ou por multicast funciona entre VLANs e roteadores.
 - Escolher entre POP3 e IMAP, ou entre RADIUS e TACACS+, a partir de um requisito.
 
-## Resumo
+Pontos principais:
 
 - Unicast é um para um, broadcast é um para todos no segmento, multicast é um para um grupo e anycast é um para o mais próximo.
 - O IPv6 usa multicast e não tem broadcast.
 - O DHCP usa DORA, o DNS resolve nomes, o NTP sincroniza o horário, o SNMP monitora e o syslog coleta logs.
 - Protocolos seguros (SSH, HTTPS, LDAPS, SNMPv3, IMAPS) substituem os de texto claro.
 - O IGMP snooping impede que o multicast seja inundado em todas as portas do switch.
+:::

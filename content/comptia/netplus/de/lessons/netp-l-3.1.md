@@ -1,16 +1,40 @@
 ---
 id: netp-l-3.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.1]
 lang: de
 title: "Organisatorische Prozesse: Dokumentation, Änderungsmanagement und Lebenszyklus"
 summary: "Prozesse, die Netze stabil halten: Dokumentation (Diagramme, Inventare, Baselines), Change Management, Konfigurationsmanagement, Asset- und Lebenszyklusmanagement sowie Richtlinien wie AUP und SLAs."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Configuration management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+  - url: https://csrc.nist.gov/pubs/sp/800/128/final
+    title: "NIST SP 800-128, Security-Focused Configuration Management"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+  - url: https://csrc.nist.gov/glossary/term/baseline
+    title: "Baseline (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["baseline"]
+  - url: https://csrc.nist.gov/glossary/term/service_level_agreement
+    title: "Service level agreement (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["service level agreement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Nicht genehmigte Änderung am Freitagnachmittag verursacht zwei Stunden Ausfall
 Ein Logistikunternehmen hatte am vergangenen Freitag einen vierstündigen Ausfall. Um 15:00 Uhr änderte jemand aus der Technik eine Routing-Einstellung auf dem Core-Switch, um ein kleines Problem zu beheben, informierte niemanden, und die Änderung unterbrach die Verbindung zum Lager. Niemand sonst wusste, was geändert worden war, die letzte gesicherte Konfiguration war acht Monate alt, und das Netzwerkdiagramm zeigte noch eine Firewall, die längst ersetzt worden war. Die Nachbesprechung fordert Prozesse, damit so etwas nicht wieder geschieht. Diese Lektion behandelt die organisatorische Seite des Netzwerkbetriebs.
+:::
 
-## Was Sie wissen müssen
+## Diagramme, Baselines, SOPs und Change Management pflegen
 
 ### Dokumentation
 
@@ -73,7 +97,7 @@ Vorfälle decken häufig fehlende Dokumentation oder nicht erfasste Änderungen 
 
 Eine **Sicherheits-Baseline** ist der Mindestsatz an Einstellungen, den jedes Gerät eines Typs aufweisen muss: deaktivierte ungenutzte Dienste, sichere Management-Protokolle, Protokollierung an einen zentralen Server, Banner-Text sowie Passwort- und AAA-Einstellungen. Werkzeuge für das Konfigurationsmanagement vergleichen jedes Gerät mit seiner Baseline und melden Abweichungen, was Richtlinien täglich überprüfbar macht.
 
-## So funktioniert es in der Praxis
+## Anlagenlebenszyklen von Beschaffung bis Außerbetriebnahme verfolgen
 
 Das Unternehmen führt einen schlanken Prozess ein:
 
@@ -95,8 +119,13 @@ Der Fehler vom Freitag wäre innerhalb von Minuten als dieser einzeilige Diff au
 5. **Dokumentationsverantwortung** pro Standort, mit vierteljährlicher Überprüfung der Diagramme und nach jeder größeren Änderung.
 6. **Baselines**: Das Monitoring bewahrt 90 Tage an Schnittstellenauslastung und Latenz auf, sodass "ist es langsam?" eine konkrete Vergleichszahl hat.
 
-## Häufige Fehler
+Planen Sie riskante Firmware-Updates in Wartungsfenstern mit geprüften Config-Backups und Rauchtests.
 
+:::predict Warum muss jedes Change-Ticket vor Freigabe einen dokumentierten Rollback-Plan enthalten?
+Ein Rollback-Plan bietet einen getesteten Rückweg in den letzten funktionsfähigen Zustand bei unerwarteten Fehlern.
+:::
+
+:::warning Dokumentationsaktualisierung nach Notfall-Hotfixes nicht auslassen
 - **Änderungen ohne Rollback-Plan.** Wenn etwas ausfällt, improvisieren Beteiligte unter Druck. Schreiben Sie zuerst das Rollback.
 - **Diagramme, die nie aktualisiert werden.** Falsche Dokumentation ist schlimmer als keine. Machen Sie die Aktualisierung zum Teil des Abschlusses einer Änderung.
 - **Keine Konfigurations-Backups.** Der Neuaufbau aus dem Gedächtnis dauert Stunden. Sichern Sie automatisch.
@@ -104,18 +133,19 @@ Der Fehler vom Freitag wäre innerhalb von Minuten als dieser einzeilige Diff au
 - **End-of-Support-Daten ignorieren.** Ungepatchte Geräte bleiben jahrelang im Netz. Verfolgen Sie Termine und planen Sie Ablösungen.
 - **Keine Baseline.** Sie können normal nicht von ungewöhnlich unterscheiden. Erfassen Sie Leistungsdaten kontinuierlich.
 - **Prozesse, die so schwerfällig sind, dass sie umgangen werden.** Wenn eine triviale Änderung eine Woche an Freigaben benötigt, nehmen Fachkräfte Änderungen am Prozess vorbei vor. Halten Sie Standardänderungen vorab genehmigt und schnell, und investieren Sie Prüfzeit nur in riskante Änderungen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens CAB-Schritte, SOPs und Lifecycle-Prozesse anwenden
 - Identifizieren von Dokumentationstypen: physische und logische Diagramme, Rack-Diagramme, IPAM, Inventare, Baselines, SOPs.
 - Erklären der Schritte des Change Managements, der Freigaben, Wartungsfenster und des Rollbacks.
 - Erklären von Konfigurationsmanagement, Golden Configurations, Backups und Drift.
 - Beschreiben des Lebenszyklusmanagements (EOL, EOS, Updates, Außerbetriebnahme) und von Richtlinien wie AUP, SLA, MOU und NDA.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Dokumentation hält fest, was existiert, wie es verbunden ist und wie der Normalzustand aussieht.
 - Change Management macht Änderungen geplant, genehmigt, terminiert und umkehrbar.
 - Konfigurationsmanagement hält Geräte in einem genehmigten, gesicherten und versionierten Zustand.
 - Lebenszyklusmanagement begleitet Geräte von der Beschaffung bis zur sicheren Entsorgung.
 - Richtlinien und Vereinbarungen legen Regeln und messbare Zusagen fest.
+:::

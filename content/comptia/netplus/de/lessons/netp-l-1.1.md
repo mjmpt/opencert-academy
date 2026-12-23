@@ -1,16 +1,36 @@
 ---
 id: netp-l-1.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.1]
 lang: de
 title: "Das OSI-Modell, Schicht für Schicht"
 summary: "Was jede der sieben Schichten leistet, welche Geräte und Protokolle dort arbeiten und wie Sie das Modell zur Fehlerlokalisierung nutzen."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["internet protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["transmission control protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Ticket: Dateiübertragungen laufen trotz grüner Link-LEDs in einen Timeout
 Um 09:10 Uhr meldet eine Außenstelle, dass "das Internet ausgefallen ist". Der Helpdesk muss drei Meldungen sortieren. Ein Benutzer sieht keine Link-LED an seinem Laptop. Ein anderer kann `https://10.20.0.5` öffnen, aber nicht `https://intranet`. Ein dritter kann das Gateway pingen, doch eine Webanwendung läuft in ein Timeout. Drei verschiedene Symptome, drei verschiedene Schichten. Das Referenzmodell Open Systems Interconnection (OSI) gibt dem Team ein gemeinsames Vokabular, sodass es "das ist ein Layer-1-Problem" oder "das klingt nach Layer 7" sagen und innerhalb einer Minute zum richtigen Werkzeug greifen kann.
+:::
 
-## Was Sie wissen müssen
+## Aufgaben aller sieben OSI-Schichten nachverfolgen
 
 ### Warum es ein Schichtenmodell gibt
 
@@ -60,12 +80,87 @@ In der Praxis werden die oberen drei Schichten oft als ein Block betrachtet. In 
 
 Eine Schicht auf dem Sender erstellt eine Protocol Data Unit (PDU), und die entsprechende Partnerschicht auf dem Empfänger liest sie aus. Die PDU auf Layer 4 ist ein Segment (TCP) oder Datagramm (UDP), auf Layer 3 ein Paket, auf Layer 2 ein Frame und auf Layer 1 Bits. Die nächste Lektion behandelt, wie Header hinzugefügt und wieder entfernt werden (Encapsulation und De-encapsulation).
 
-## So funktioniert es in der Praxis
+```oca-walkthrough
+{
+  "id": "netp-l-1-1-osi-encap",
+  "mode": "flow",
+  "platform": "OSI-7-Schichten-Stack",
+  "title": "Kapselung von Anwendungsdaten bis zu physischen Bits",
+  "caption": "Jede Schicht versieht die Nutzdaten der oberen Schicht vor der Übertragung mit einem eigenen Header (und Trailer auf Schicht 2).",
+  "trademark": "Beispielhafte Darstellung ausgerichtet an den Themen des CompTIA Network+ (N10-009) Prüfungsplans. CompTIA und Network+ sind eingetragene Marken von CompTIA, Inc. OpenCert Academy ist nicht mit CompTIA verbunden.",
+  "nodes": [
+    {
+      "id": "l7",
+      "label": "L7 bis L5 Daten",
+      "sub": "HTTP / DNS Nutzdaten"
+    },
+    {
+      "id": "l4",
+      "label": "L4 Segment",
+      "sub": "TCP / UDP Ports"
+    },
+    {
+      "id": "l3",
+      "label": "L3 Paket",
+      "sub": "Quell-/Ziel-IP"
+    },
+    {
+      "id": "l2",
+      "label": "L2 Frame",
+      "sub": "MAC + FCS"
+    },
+    {
+      "id": "l1",
+      "label": "L1 Bits",
+      "sub": "Kupfer / Glasfaser / Funk"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Anwendungsdaten erzeugen",
+      "note": "Schichten 7, 6 und 5 bereiten Benutzerdaten für den Transport vor.",
+      "activeNodes": [
+        "l7"
+      ]
+    },
+    {
+      "label": "2. L4-Transportheader anfügen",
+      "note": "TCP oder UDP verpackt die Daten mit Quell- und Zielports.",
+      "activeNodes": [
+        "l4"
+      ]
+    },
+    {
+      "label": "3. L3-IP-Header anfügen",
+      "note": "Die Netzwerkschicht ergänzt logische IP-Adressen für das Routing.",
+      "activeNodes": [
+        "l3"
+      ]
+    },
+    {
+      "label": "4. Frame für lokalen Link bilden",
+      "note": "Die Sicherungsschicht fügt MAC-Adressen, ggf. VLAN-Tag und FCS hinzu.",
+      "activeNodes": [
+        "l2"
+      ]
+    },
+    {
+      "label": "5. Als Signal senden",
+      "note": "Die Bitübertragungsschicht kodiert Bits als Strompulse, Licht oder Funkwellen.",
+      "activeNodes": [
+        "l1"
+      ]
+    }
+  ]
+}
+```
 
-Nutzen Sie das Modell als Checkliste von unten nach oben. Beginnen Sie mit den drei Meldungen aus der Außenstelle im Szenario.
+## Isolate faults layer by layer during an outage
 
-1. **Benutzer 1: Keine Link-LED.** Prüfen Sie Layer 1. Tauschen Sie das Patchkabel, testen Sie eine andere Netzwerkdose und kontrollieren Sie die Port-LED am Switch. Ein neues Kabel stellt den Link wieder her.
-2. **Benutzer 2: `https://10.20.0.5` funktioniert, `https://intranet` nicht.** Der IP-Pfad (Layer 1 bis 4) funktioniert offensichtlich, weil die Seite über die IP-Adresse lädt. Der Fehler liegt bei der Namensauflösung auf Layer 7. Bestätigen Sie dies mit:
+Use the model as a bottom-up checklist. Start with the branch office from the scenario.
+
+1. **User 1: no link light.** Check Layer 1. Swap the patch cable, try another wall port, look at the switch port LED. A replaced cable restores link.
+2. **User 2: `https://10.20.0.5` works, `https://intranet` does not.** The IP path (Layers 1 to 4) clearly works, because the page loads by address. The failure is name resolution at Layer 7. Confirm with:
 
 ```
 C:\> nslookup intranet
@@ -75,9 +170,9 @@ Address:  10.20.0.2
 *** UnKnown can't find intranet: Non-existent domain
 ```
 
-Dem internen DNS-Server fehlt der Eintrag, oder der Client hat das falsche DNS-Suffix. Die Lösung ist ein DNS-Eintrag, kein neues Kabel.
+The internal DNS server has no record, or the client has the wrong DNS suffix. The fix is a DNS record, not a cable.
 
-3. **Benutzer 3: Kann das Gateway pingen, aber die Webanwendung läuft in ein Timeout.** Layer 1 bis 3 funktionieren bis zum Gateway. Testen Sie den Transport-Port direkt:
+3. **User 3: can ping the gateway, web app times out.** Layers 1 to 3 work as far as the gateway. Test the transport port directly:
 
 ```
 PS C:\> Test-NetConnection app.example.internal -Port 443
@@ -101,27 +196,33 @@ Eine zweite hilfreiche Gewohnheit besteht darin, die Schicht direkt aus der Fehl
 | Stateful Firewall, Load Balancer (portbasiert) | 4 | IP-Adresse und Port |
 | Proxy, Web Application Firewall, Content Filter | 7 | URL, Header, Inhalt |
 
-## Häufige Fehler
+Nennen Sie in Störungsrunden sowohl die Schichtnummer als auch die PDU (Bits, Frames, Packets, Segments, Data), damit Verkabelungs- und Anwendungsteams präzise zusammenarbeiten.
 
+:::predict Ein Switch verwirft Frames, weil ein Port im falschen VLAN liegt. Welche OSI-Schicht trifft diese Entscheidung?
+Schicht 2 (Data Link) verwaltet Ethernet-Frames, MAC-Adressen und 802.1Q-VLAN-Tags.
+:::
+
+:::warning Transportports nicht mit Netzwerkadressen verwechseln
 - **Das OSI-Modell mit dem TCP/IP-Modell verwechseln.** OSI hat sieben Schichten, TCP/IP hat vier oder fünf. In der Prüfung bezieht sich "Layer 3" immer auf die OSI-Nummerierung.
 - **Einen Switch auf Layer 3 einordnen.** Ein einfacher Switch leitet anhand von MAC-Adressen weiter und arbeitet auf Layer 2. Nur ein Multilayer-Switch (Layer-3-Switch) führt Routing durch.
 - **"Die Anwendung" als Layer 7 ansehen.** Der Webbrowser ist nicht Layer 7. Das HTTP-Protokoll, das er spricht, ist Layer 7.
 - **Layer 1 überspringen.** Ein großer Teil realer Ausfälle geht auf Kabel, SFPs und Stromversorgung zurück. Prüfen Sie den physischen Pfad, bevor Sie Konfigurationen ändern.
 - **PDU-Namen durcheinanderbringen.** Ein TCP-Segment steckt in einem IP-Paket, und dieses steckt in einem Ethernet-Frame. Nennen Sie nicht alles Paket, wenn die Frage nach der Einheit auf Layer 2 fragt.
 - **Das Netzwerk für einen Layer-7-Fehler verantwortlich machen.** Wenn Sie einen HTTP-Fehlercode erhalten, fließen Pakete bereits. Prüfen Sie Server oder Anwendung.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Symptome, PDUs und Geräte den richtigen OSI-Schichten zuordnen
 - Nennen Sie Nummer, Aufgabe und PDU jeder Schicht.
 - Ordnen Sie Geräte (Hub, Switch, Router, Firewall, Proxy) und Protokolle (ARP, IP, ICMP, TCP, UDP, TLS, HTTP) der richtigen Schicht zu.
 - Bestimmen Sie anhand eines Symptoms die wahrscheinlichste Schicht einer Störung.
 - Unterscheiden Sie MAC-Adresse (Layer 2), IP-Adresse (Layer 3) und Port (Layer 4).
 - Wissen Sie, dass Encapsulation beim Sender nach unten durch den Stack läuft und De-encapsulation beim Empfänger nach oben.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - OSI umfasst sieben Schichten: Physical, Data Link, Network, Transport, Session, Presentation und Application.
 - Layer 1 kümmert sich um Signale, Layer 2 um lokale Frames und MAC-Adressen, Layer 3 um IP-Adressierung und Routing, Layer 4 um Ports und Zuverlässigkeit.
 - Die PDUs lauten Bits, Frames, Pakete, Segmente oder Datagramme und anschließend Daten.
 - Hubs arbeiten auf Layer 1, Switches auf Layer 2, Router auf Layer 3 sowie Proxys und Web-Firewalls auf Layer 7.
 - Beheben Sie Fehler von unten nach oben oder anhand der Symptome, und lassen Sie die Fehlermeldung die betroffene Schicht benennen.
+:::

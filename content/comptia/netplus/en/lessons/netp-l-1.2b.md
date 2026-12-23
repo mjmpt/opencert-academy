@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Voice calls clip until QoS prioritizes real-time traffic
 After a move to IP telephony, users complain that calls sound choppy at 10:00 when the finance team uploads backups to a cloud provider. The uplink is not down. It is full. The network team has to decide whether to buy more bandwidth or to apply quality of service. At the same time, a remote worker needs secure access, and the logs from two switches show timestamps that are three minutes apart. All three problems belong to the same objective: the functions that network devices provide beyond simple forwarding.
+:::
 
-## What you need to know
+## Compare VPN, QoS, NTP, proxy, caching, and CDN services
 
 ### Virtual private networks
 
@@ -83,7 +82,7 @@ Shaping is deliberately delaying packets to match a contracted rate. ISPs common
 | Geofencing | Allows or blocks by geography or location |
 | Wake on LAN | Powers a PC on by a magic packet |
 
-## How it works in practice
+## Tune supporting network functions for reliability
 
 **Fixing the call quality.** The team classifies SIP and RTP voice traffic and marks it EF at the access switch, then trusts the marking only from the phones' VLAN. On the WAN edge router they create a priority queue for EF and a smaller queue for backup traffic. A simplified Cisco-style policy looks like this:
 
@@ -131,27 +130,33 @@ After this, syslog from all devices sorts correctly in the SIEM.
 | Clientless SSL/TLS | Browser to selected apps | Contractor portal |
 | Always-on | Device auto-connects | Managed laptops |
 
-## Common pitfalls
+Document DSCP queues end to end across switches, routers, and WAN handoffs. Marking VoIP traffic EF at the access port helps little if an upstream queue ignores or remarks those bits.
 
+:::predict Why do Kerberos authentication and security log correlation both fail when NTP drifts by more than five minutes?
+Kerberos rejects tickets outside its clock-skew window, and drifted timestamps break cross-device timeline reconstruction in SIEM logs.
+:::
+
+:::warning Avoid applying QoS marking without trusting it across trunks
 - **Treating QoS as extra bandwidth.** It only chooses who waits. If the link is chronically full, buy capacity.
 - **Marking without trust boundaries.** Users can mark their own packets as EF. Re-mark at the edge.
 - **Using full tunnel for everything.** It overloads the VPN concentrator and slows video calls. Use split tunnel where policy allows.
 - **Ignoring time sync.** Kerberos tolerates only small skew (five minutes by default) and log correlation fails otherwise.
 - **Confusing the two TTLs.** IP TTL counts hops, DNS TTL counts seconds of caching.
 - **Shaping and policing mixed up.** Shaping delays, policing drops.
+:::
 
-## Exam focus
-
+:::exam-lens Select the network service that solves each operational gap
 - Match a requirement (secure remote access, priority for voice, synchronized logs, offloading static content) to the right function.
 - Explain the difference between site-to-site, client-to-site, full tunnel and split tunnel VPNs.
 - Describe what QoS classification, marking and queuing do and which metrics voice needs.
 - Explain TTL and the NTP stratum hierarchy.
 - Identify the function of NAT, port mirroring and link aggregation in a scenario.
 
-## Summary
+Key takeaways:
 
 - VPNs protect traffic across untrusted networks, in site-to-site or client-to-site form.
 - QoS classifies, marks and queues traffic so latency-sensitive flows go first during congestion.
 - TTL stops loops and enables traceroute, while NTP strata distribute accurate time.
 - CDNs and caches put content near users and reduce load on the origin.
 - Port mirroring, link aggregation and NAT are common supporting functions to recognize.
+:::

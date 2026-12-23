@@ -1,17 +1,36 @@
 ---
 id: netp-l-1.2
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.2]
 lang: pt-br
 title: "Dispositivos e appliances de rede"
 summary: "Roteadores, switches, firewalls, access points, load balancers, proxies e outros appliances: o que cada um faz e onde fica."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/firewall
+    title: "Firewall (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["firewall"]
+  - url: https://csrc.nist.gov/glossary/term/router
+    title: "Router (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["router"]
+  - url: https://csrc.nist.gov/glossary/term/switch
+    title: "Switch (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["switch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Expansão de filial substitui hubs planos por switches gerenciáveis e firewalls
 Uma empresa se muda para um novo andar com 60 mesas, uma sala de reunião, uma exigência de Wi-Fi para visitantes e uma pequena aplicação web hospedada em dois servidores. O técnico de rede recebe um orçamento com um roteador, um switch core, quatro switches de acesso, dois firewalls, access points wireless, um controlador e um load balancer. O gerente do escritório pergunta por que são necessárias tantas caixas. O técnico precisa explicar o que cada dispositivo faz, em qual camada ele trabalha e o que acontece se ele for retirado do projeto.
+:::
 
-## O que você precisa saber
+## Comparar roteadores, switches, firewalls, APs e balanceadores
 
 ### Switches
 
@@ -58,14 +77,14 @@ Um **IDS** inspeciona cópias do tráfego e gera alertas. Um **IPS** fica em lin
 | Conversor de mídia | Une cobre e fibra |
 | Telefone VoIP, câmera, impressora | Endpoints que precisam de endereços, VLANs e PoE |
 
-## Como funciona na prática
+## Posicionar cada equipamento na camada corporativa adequada
 
 O novo andar pode ser montado assim:
 
 ```
-Internet --- modem do ISP --- [Par de firewalls] --- [Switch core L3] --- [Switch de acesso x4] --- mesas, APs
+Internet --- ISP modem --- [Firewall pair] --- [Core L3 switch] --- [Access switch x4] --- desks, APs
                                 |                      |
-                          DMZ: [Load balancer] ---- servidor web 1, servidor web 2
+                          DMZ: [Load balancer] ---- web server 1, web server 2
 ```
 
 1. O **firewall** é a única conexão com o ISP e aplica a política. A VLAN 10 da equipe pode navegar para fora, a VLAN 30 de visitantes só alcança a Internet, e a DMZ aceita apenas TCP 443 vindo de fora.
@@ -105,27 +124,33 @@ Vlan    Mac Address       Type        Ports
 | Ocultar usuários, fazer cache ou filtrar a web | Proxy | 7 |
 | Detectar ou bloquear ataques | IDS ou IPS | 3 a 7 |
 
-## Armadilhas comuns
+Documente antes da compra se o local exige gerência out-of-band, orçamento PoE para APs e telefones e fontes redundantes.
 
+:::predict Qual dispositivo inspeciona dados da camada 7 e mantém tabelas de sessão com estado entre zonas?
+Um firewall de próxima geração (NGFW) rastreia sessões ativas e inspeciona tráfego de aplicação.
+:::
+
+:::warning Evitar usar switches de camada 2 onde há necessidade de roteamento
 - **Usar um hub ou um switch não gerenciável onde são necessárias VLANs.** Switches não gerenciáveis não conseguem marcar nem separar o tráfego.
 - **Tratar o firewall como a única segurança.** Segmente também dentro da rede.
 - **Colocar um IDS onde ele não enxerga o tráfego.** Um IDS precisa de uma porta espelhada ou de um tap no caminho que deve monitorar.
 - **Pontos únicos de falha.** Um firewall, um switch core ou um load balancer únicos derrubam o site inteiro. Implante em pares.
 - **Confundir forward proxy com reverse proxy.** O forward atende clientes que saem; o reverse protege servidores que recebem conexões.
 - **Esquecer o orçamento de PoE.** Um switch tem um limite total de potência. Some os watts dos telefones, câmeras e APs.
+:::
 
-## Foco do exame
-
+:::exam-lens Associar appliances e funções aos requisitos do negócio
 - Escolher o appliance correto para um requisito e nomear a camada OSI dele.
 - Diferenciar firewalls stateless, stateful e de próxima geração.
 - Saber a diferença entre IDS (alerta) e IPS (bloqueio), e entre forward e reverse proxy.
 - Explicar o que um controlador acrescenta aos access points e o que um switch de Camada 3 acrescenta a um switch de Camada 2.
 - Explicar como um load balancer melhora a disponibilidade.
 
-## Resumo
+Pontos principais:
 
 - Switches conectam hosts dentro de uma rede por endereço MAC; roteadores conectam redes por endereço IP.
 - Firewalls aplicam política, e os tipos stateful e de próxima geração acompanham conexões e aplicações.
 - Access points estendem a LAN pelo rádio, e controladores gerenciam muitos deles.
 - Load balancers distribuem requisições e removem servidores com falha usando verificações de saúde.
 - Proxies trabalham na Camada 7, e o IDS detecta enquanto o IPS bloqueia em linha.
+:::

@@ -1,16 +1,36 @@
 ---
 id: netp-l-5.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.1]
 lang: de
 title: "Die Methodik zur Fehlerbehebung"
 summary: "Die siebenschrittige Methode zur Netzwerkfehlerbehebung: Problem identifizieren, Theorie aufstellen und testen, Lösung planen und umsetzen, volle Funktionalität prüfen sowie Erkenntnisse dokumentieren, mit praktischen Techniken für jeden Schritt."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/baseline
+    title: "Baseline (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["baseline"]
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Configuration management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["ipconfig"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Techniker startet Core-Switch neu, bevor ein loses Patchkabel geprüft wurde
 Am Montag um 08:30 Uhr erhält der Helpdesk innerhalb von zehn Minuten 15 Tickets mit der Meldung „Internet funktioniert nicht“. Ein Junior-Techniker beginnt sofort, den Core-Switch neu zu starten, wodurch jedes Telefongespräch im Gebäude unterbrochen wird und das Problem dennoch bestehen bleibt. Der Senior-Ingenieur stoppt ihn und geht methodisch vor: Wer genau ist betroffen, was hat sich geändert, was sagen die Belege und welcher Test verursacht die geringste Störung. Als Ursache stellt sich ein DNS-Server heraus, dem über Nacht der Speicherplatz ausgegangen ist. Diese Lektion behandelt das strukturierte Vorgehen, das Rätselraten vermeidet.
+:::
 
-## Was Sie wissen müssen
+## Sieben Schritte der CompTIA-Troubleshooting-Methodik befolgen
 
 ### Die sieben Schritte
 
@@ -59,12 +79,60 @@ Die CompTIA-Methodik zur Fehlerbehebung in Netzwerken folgt diesen Schritten in 
 
 Auf „Hat sich etwas geändert?“ lautet die Antwort oft „Nein“. Gezieltere Fragen liefern bessere Antworten: Haben Sie etwas installiert oder aktualisiert? Haben Sie den Schreibtisch umgestellt oder ein neues Gerät eingesteckt? Begann das Problem nach einem Neustart, einem Stromausfall oder einem Unwetter? Tritt es zu einer bestimmten Tageszeit auf? Tritt es im Homeoffice ebenfalls auf? Kombinieren Sie diese Antworten mit dem Change-Log, dem Update-Verlauf und Monitoring-Graphen aus demselben Zeitfenster.
 
-## So funktioniert es in der Praxis
+```oca-lab
+{
+  "id": "netp-l-5-1-troubleshooting-steps",
+  "type": "branch",
+  "title": "CompTIA-Troubleshooting-Methodik anwenden",
+  "prompt": "Eine Finanz-Workstation verliert nach dem morgendlichen Patch-Zyklus den Zugriff auf das Abrechnungsportal.",
+  "trademark": "Simuliertes Browser-Labor ausgerichtet an den Themen des CompTIA Network+ (N10-009) Prüfungsplans. CompTIA und Network+ sind eingetragene Marken von CompTIA, Inc. OpenCert Academy ist nicht mit CompTIA verbunden.",
+  "start": "identify",
+  "nodes": {
+    "identify": {
+      "prompt": "Was tun Sie vor dem Ändern von Switch- oder Firewall-Einstellungen?",
+      "choices": [
+        {
+          "label": "Problemumfang klären, Benutzer befragen und letzte Änderungen prüfen",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Sie erkennen, dass nur ein Subnetz DNS nach dem Update verlor",
+          "explain": "Schritt 1 sammelt Fakten und Umfang vor Hypothesen."
+        },
+        {
+          "label": "Core-Router sofort ohne Analyse neu starten",
+          "verdict": "avoid",
+          "outcome": "Größerer Ausfall und Verlust flüchtiger Logs",
+          "explain": "Überspringen der Eingrenzung riskiert unnötige Ausfälle."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Nach der gezielten Korrektur lädt das Portal wieder. Wie schließen Sie das Ticket ab?",
+      "choices": [
+        {
+          "label": "Volle Funktion prüfen, Prävention umsetzen und Befunde dokumentieren",
+          "verdict": "best",
+          "outcome": "Regression wird ausgeschlossen und Ursache festgehalten",
+          "explain": "Die letzten Schritte sichern Betrieb und Wissen."
+        },
+        {
+          "label": "Ticket schließen, ohne weitere Arbeitsplätze zu prüfen",
+          "verdict": "avoid",
+          "outcome": "Teillösungen lassen andere Hosts unbemerkt gestört",
+          "explain": "Immer Gesamtfunktion prüfen und dokumentieren."
+        }
+      ]
+    }
+  }
+}
+```
 
-Der Ablauf des Senior-Ingenieurs beim Ausfall am Montag:
+## Establish theories, isolate variables, and document fixes
 
-1. **Identifizieren**: Tickets kommen von Benutzern aus allen VLANs. Benutzer berichten, dass Webseiten nicht laden, Teams-Anrufe aber funktionieren. Das Monitoring zeigt normale Auslastung der Internetleitung. Das Change-Log weist am Wochenende keine Änderungen aus, jedoch hat um 03:12 Uhr ein Festplattenalarm auf dem DNS-Server ausgelöst.
-2. **Theorie**: Da Anrufe (die zuvor aufgelöste IP-Adressen nutzen) funktionieren und Web-Browsing fehlschlägt, ist die Namensauflösung eine wahrscheinliche Ursache. Divide-and-Conquer auf Layer 3 und 7:
+The senior engineer's walk-through of Monday's outage:
+
+1. **Identify**: tickets come from users in all VLANs. Users say web pages do not load but Teams calls work. Monitoring shows the internet link at normal utilization. The change log shows nothing for the weekend, but the DNS server's disk alert fired at 03:12.
+2. **Theory**: since calls (which use IP addresses learned earlier) work and web browsing fails, name resolution is a likely cause. Divide and conquer at layer 3 and 7:
 
 ```
 C:\> ping 8.8.8.8
@@ -83,8 +151,13 @@ C:\> nslookup www.example.com 10.0.5.10
 
 Ein Neustart des Core-Switches hätte einen neuen Ausfall verursacht, ohne die eigentliche Ursache zu berühren.
 
-## Häufige Fehler
+Testen Sie immer genau eine Hypothese pro Änderung und halten Sie Ausgangssymptom und Ergebnis schriftlich fest.
 
+:::predict Was ist nach der Überprüfung der vollen Systemfunktion der letzte Schritt der CompTIA-Methodik?
+Dokumentieren Sie Befunde, durchgeführte Maßnahmen und Ergebnisse für künftige Störungsfälle.
+:::
+
+:::warning Nicht mehrere Konfigurationsparameter gleichzeitig ändern
 - **Direkt zur Lösung springen.** Neustarts oder Umkonfigurationen ohne Theorie können neue Probleme verursachen.
 - **Nicht nach Änderungen fragen.** Die meisten Ausfälle folgen auf eine Änderung, ein Update oder ein Ereignis.
 - **Mehrere Änderungen gleichzeitig testen.** Sie wissen dann nicht, welche geholfen hat. Ändern Sie immer nur eine Sache auf einmal.
@@ -92,18 +165,19 @@ Ein Neustart des Core-Switches hätte einen neuen Ausfall verursacht, ohne die e
 - **Fehlende Dokumentation.** Dasselbe Problem kehrt zurück und der nächste Techniker beginnt wieder bei null.
 - **Zu spät oder ohne Informationen eskalieren.** Eskalieren Sie stets zusammen mit den gesammelten Belegen.
 - **Nur das Symptom beheben und das Ticket schließen.** Der Neustart eines Dienstes stellt ihn heute wieder her, während die Ursache wie eine volle Festplatte oder ein Speicherleck nächste Woche zurückkehrt. Halten Sie präventive Maßnahmen fest und eröffnen Sie einen Problem-Datensatz, wenn die Ursache noch nicht vollständig beseitigt ist.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Troubleshooting-Schritte korrekt reihen und voreilige Resets vermeiden
 - Die sieben Schritte der Fehlerbehebung in die richtige Reihenfolge bringen und erkennen, zu welchem Schritt eine beschriebene Maßnahme gehört.
 - Top-to-bottom, Bottom-to-top oder Divide-and-Conquer passend zu einem Szenario wählen.
 - Gute Fragen zur Eingrenzung eines Problems und zum Aufdecken von Änderungen identifizieren.
 - Verifizierung, präventive Maßnahmen und Dokumentation erklären.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Problem identifizieren, Theorie aufstellen, testen, planen, umsetzen oder eskalieren, prüfen, dokumentieren.
 - Problem eingrenzen: wer, was, seit wann, was hat sich geändert.
 - OSI-basierte Ansätze oder Divide-and-Conquer nutzen, um die Ursache einzuengen.
 - Immer nur eine Änderung gleichzeitig vornehmen und mit den Benutzern verifizieren.
 - Dokumentieren, damit Lösung und Erkenntnisse erhalten bleiben.
+:::

@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Remote branch clients pull 169.254.x.x APIPA addresses
 A company opens a new office floor with 150 users, 40 IP phones, 20 printers and a guest Wi-Fi network. On day one, new laptops get addresses in the 169.254 range, phones cannot find their call server, users on one VLAN cannot resolve internal names, and the domain controller logs authentication errors because the switches show the wrong time. Each symptom points to a core network service. The technician must set up DHCP, DNS and NTP properly for IPv4 and IPv6.
+:::
 
-## What you need to know
+## Operate DHCP DORA, DNS records, NTP sync, and IPv6 SLAAC
 
 ### DHCP for IPv4
 
@@ -84,7 +84,70 @@ The **Network Time Protocol** (UDP **123**) synchronizes clocks. **Stratum** des
 
 As networks grow, spreadsheets of addresses go out of date. An **IPAM** tool tracks subnets, DHCP scopes, reservations and DNS records in one place, often by integrating with the DHCP and DNS servers, and shows which addresses are free. It helps avoid conflicts and speeds up planning new VLANs.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "netp-l-3-4-dhcp-dora",
+  "mode": "flow",
+  "platform": "DHCPv4 Lease Workflow",
+  "title": "DHCP DORA four-step address assignment",
+  "caption": "Clients move from no IP address to a leased configuration in four packets.",
+  "trademark": "Illustrative schematic aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "nodes": [
+    {
+      "id": "disc",
+      "label": "D: Discover",
+      "sub": "Client broadcast"
+    },
+    {
+      "id": "off",
+      "label": "O: Offer",
+      "sub": "Server IP proposal"
+    },
+    {
+      "id": "req",
+      "label": "R: Request",
+      "sub": "Client confirms"
+    },
+    {
+      "id": "ack",
+      "label": "A: Acknowledge",
+      "sub": "Lease active"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. DHCPDISCOVER",
+      "note": "Client broadcasts to 255.255.255.255 on UDP 67 asking for a DHCP server (relays forward unicast across routers).",
+      "activeNodes": [
+        "disc"
+      ]
+    },
+    {
+      "label": "2. DHCPOFFER",
+      "note": "Server offers an available IP, mask, lease duration, and options on UDP 68.",
+      "activeNodes": [
+        "off"
+      ]
+    },
+    {
+      "label": "3. DHCPREQUEST",
+      "note": "Client formally requests the chosen offer so other DHCP servers withdraw theirs.",
+      "activeNodes": [
+        "req"
+      ]
+    },
+    {
+      "label": "4. DHCPACK",
+      "note": "Server confirms the lease along with default gateway and DNS server addresses.",
+      "activeNodes": [
+        "ack"
+      ]
+    }
+  ]
+}
+```
+
+## Deploy relay agents and redundant service infrastructure
 
 The technician sets up services for the new floor (VLAN 10 users, VLAN 20 phones, VLAN 30 printers, VLAN 40 guests):
 
@@ -121,27 +184,33 @@ nslookup 10.0.5.30     (reverse lookup)
 w32tm /query /status   (time source and offset)
 ```
 
-## Common pitfalls
+When DHCP servers live in a central data center, configure a DHCP relay (`ip helper-address`) on every remote router interface so broadcast Discover packets convert to unicast.
 
+:::predict Which four messages complete a standard IPv4 DHCP lease negotiation in order?
+Discover, Offer, Request, and Acknowledge (DORA).
+:::
+
+:::warning Avoid configuring DHCP pools without excluding static infrastructure IPs
 - **No DHCP relay on a new VLAN.** Clients fall back to APIPA addresses. Configure the helper address.
 - **Scopes that overlap static addresses.** Address conflicts appear. Exclude static ranges.
 - **Missing PTR records.** Some applications and logs depend on reverse lookups. Create reverse zones.
 - **Long DNS TTLs before a migration.** Clients keep old addresses for hours. Lower TTLs in advance.
 - **Devices without NTP.** Authentication fails and logs cannot be correlated. Point everything to the same time sources.
 - **Rogue DHCP servers.** A home router plugged in hands out wrong addresses. Enable DHCP snooping on switches.
+:::
 
-## Exam focus
-
+:::exam-lens Troubleshoot DHCP relays, DNS record types, and IPv6 assignment
 - Configure DHCP scopes, exclusions, reservations, lease times, options and relay.
 - Explain SLAAC, stateless and stateful DHCPv6 and link-local addressing.
 - Choose DNS record types, zone types and DNS security options (DNSSEC, DoH, DoT).
 - Explain NTP, stratum levels and why time synchronization matters.
 - Recognize symptoms such as APIPA addresses and name resolution failures.
 
-## Summary
+Key takeaways:
 
 - DHCP assigns IPv4 settings through DORA; relay agents carry requests across routers.
 - IPv6 hosts use SLAAC, stateless DHCPv6 or stateful DHCPv6.
 - DNS records map names to addresses and services; zones, TTLs and DNSSEC control behavior and trust.
 - NTP keeps clocks aligned for authentication, logs and certificates.
 - Many day-one problems are missing relays, records or time sources.
+:::

@@ -1,16 +1,44 @@
 ---
 id: netp-l-4.2
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.2]
 lang: ja
 title: "ネットワーク攻撃とその影響"
 summary: "ネットワーク管理者が把握すべき攻撃手法：DoSおよびDDoS、オンパス攻撃、ARPおよびDNSポイズニング、VLANホッピング、MACフラッディング、不正DHCPや不正アクセスポイント、Evil Twin、フィッシングなどのソーシャルエンジニアリング、マルウェアを解説します。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/denial_of_service
+    title: "Denial of service (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["denial"]
+  - url: https://csrc.nist.gov/glossary/term/man_in_the_middle_attack
+    title: "Man-in-the-middle attack (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["attack"]
+  - url: https://csrc.nist.gov/glossary/term/spoofing
+    title: "Spoofing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["spoofing"]
+  - url: https://csrc.nist.gov/glossary/term/social_engineering
+    title: "Social engineering (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["social engineering"]
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol"
+    checked: 2026-11-24
+    expect: ["address resolution protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 無保護ゲストフロアでARPスプーフィングによる盗聴が発生
 ある火曜日の同じ日に、大学のネットワークチームへ3件のチケットが届きました。図書館からは、Wi-Fi上の学生が学生ポータルで証明書警告を見ているとの報告がありました。経理課からは、その棟のスイッチが「急に遅くなった」うえに、学生のノートPC上で経理PCのトラフィックが見えたという報告がありました。そして公開Webサイトには毎秒数ギガビットの不要なトラフィックが押し寄せ、到達不能になっています。それぞれのチケットは異なる攻撃によるものです。このレッスンでは、認識すべきネットワーク攻撃、その動作、および阻止する対策を解説します。
+:::
 
-## 押さえておくべきこと
+## DDoS、ARP/DNSポイズニング、VLANホッピング、フィッシングを識別する
 
 ### 可用性への攻撃
 
@@ -61,7 +89,7 @@ summary: "ネットワーク管理者が把握すべき攻撃手法：DoSおよ�
 
 ほとんどの攻撃は既存のツールに痕跡を残します。ポートセキュリティ違反やMAC移動を記録したスイッチログ、DHCPスヌーピングやARPインスペクションのドロップカウンター、無線コントローラーの不正APレポート、フラッドを示すファイアウォールやフローのログ、異常なクエリを示すDNSログなどです。
 
-## 実際の仕組み
+## 各攻撃ベクトルをOSI層と影響範囲へ対応付ける
 
 大学のチームは3件のチケットに対応します。
 
@@ -86,26 +114,32 @@ interface GigabitEthernet1/0/48
 
 各インシデントについて、攻撃名、証跡、追加した制御策を記録として残します。
 
-## よくある落とし穴
+DHCPスヌーピング、DAI、ポートセキュリティに加え、DNSログと境界フロー監視を組み合わせてください。
 
+:::predict DHCPスヌーピング結合表を使ってARPスプーフィングを防ぐスイッチ機能はどれですか。
+Dynamic ARP Inspection（DAI）が信頼できない偽造ARPパケットを破棄します。
+:::
+
+:::warning 利用者向けアクセススイッチでDHCPスヌーピングを無効のままにしない
 - **証明書警告を無視すること。** オンパス攻撃における唯一の目に見える兆候である場合が多くあります。
 - **アクセスポートを動的トランクモードのままにすること。** スイッチスプーフィングを許してしまいます。アクセスモードを明示的に設定してください。
 - **DHCPスヌーピングを設定しないこと。** どの端末でもDHCPサーバーになり得ます。機能を有効化し、アップリンクのみを信頼設定にしてください。
 - **オープンDNSリゾルバーやNTPサーバーを稼働させること。** 他者への増幅攻撃に悪用されます。アクセスを制限してください。
 - **フィッシングをユーザーだけの問題として扱うこと。** 1回のクリックでネットワーク全体が侵害されないよう、フィルタリングとMFAを導入してください。
 - **フラットなネットワーク。** ワームやランサムウェアが隅々まで広がります。セグメンテーションを行ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 攻撃兆候、標的層、初期緩和策を識別する
 - DoS、DDoS、増幅攻撃、反射攻撃およびそれらの防御策を識別できること。
 - オンパス攻撃（ARPポイズニング、DNSポイズニング、不正DHCP、Evil Twin、不正AP）を認識できること。
 - MACフラッディングとVLANホッピング、およびそれらを阻止するスイッチ機能を説明できること。
 - ソーシャルエンジニアリングやパスワード攻撃、およびマルウェアがネットワークに与える影響を識別できること。
 
-## まとめ
+主なポイント:
 
 - DDoS攻撃は帯域、接続テーブル、またはアプリケーションを枯渇させます。上流での保護を利用してください。
 - オンパス攻撃はARP、DNS、DHCP、Wi-Fiの信頼を悪用します。スイッチや無線の機能で遮断します。
 - MACフラッディングとVLANホッピングはスイッチを標的にします。ポートセキュリティと厳格なポートモード設定で防ぎます。
 - ソーシャルエンジニアリングとパスワード攻撃は人を標的にします。MFAと教育訓練でリスクを低減します。
 - セグメンテーションはマルウェアが拡散できる範囲を制限します。
+:::

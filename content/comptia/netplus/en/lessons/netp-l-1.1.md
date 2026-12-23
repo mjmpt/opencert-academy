@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Ticket: File transfers time out despite green link lights
 At 09:10 a branch office reports that "the internet is down". The help desk has three claims to sort out. One user sees no link light on the laptop. Another can open `https://10.20.0.5` but not `https://intranet`. A third can ping the gateway but a web app times out. Three different symptoms, three different layers. The Open Systems Interconnection (OSI) reference model gives the team a shared vocabulary so they can say "that is a Layer 1 problem" or "that sounds like Layer 7" and move to the right tool within a minute.
+:::
 
-## What you need to know
+## Trace responsibilities across all seven OSI layers
 
 ### Why a layered model exists
 
@@ -81,7 +80,82 @@ In practice the top three layers are often treated as one block. The exam still 
 
 A layer on the sender builds a protocol data unit (PDU) and the peer layer on the receiver reads it. The Layer 4 PDU is a segment (TCP) or datagram (UDP); at Layer 3 it is a packet; at Layer 2 a frame; at Layer 1 bits. The next lesson covers how headers are added and removed (encapsulation and de-encapsulation).
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "netp-l-1-1-osi-encap",
+  "mode": "flow",
+  "platform": "OSI 7-Layer Stack",
+  "title": "Encapsulation from application data to physical bits",
+  "caption": "Each layer wraps the upper-layer payload with its own header (and trailer at Layer 2) before transmission.",
+  "trademark": "Illustrative schematic aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "nodes": [
+    {
+      "id": "l7",
+      "label": "L7 to L5 Data",
+      "sub": "HTTP / DNS payload"
+    },
+    {
+      "id": "l4",
+      "label": "L4 Segment",
+      "sub": "TCP / UDP ports"
+    },
+    {
+      "id": "l3",
+      "label": "L3 Packet",
+      "sub": "Src / Dst IP"
+    },
+    {
+      "id": "l2",
+      "label": "L2 Frame",
+      "sub": "MAC + FCS"
+    },
+    {
+      "id": "l1",
+      "label": "L1 Bits",
+      "sub": "Copper / Fiber / RF"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Create application payload",
+      "note": "Application, Presentation, and Session layers prepare user data for transport.",
+      "activeNodes": [
+        "l7"
+      ]
+    },
+    {
+      "label": "2. Add L4 transport header",
+      "note": "TCP or UDP wraps the data into a segment or datagram with source and destination ports.",
+      "activeNodes": [
+        "l4"
+      ]
+    },
+    {
+      "label": "3. Add L3 IP header",
+      "note": "Network layer adds logical source and destination IP addresses for end-to-end routing.",
+      "activeNodes": [
+        "l3"
+      ]
+    },
+    {
+      "label": "4. Frame for local link",
+      "note": "Data Link layer adds next-hop MAC addresses, VLAN tag if trunked, and an FCS checksum.",
+      "activeNodes": [
+        "l2"
+      ]
+    },
+    {
+      "label": "5. Transmit as signals",
+      "note": "Physical layer encodes frame bits as electrical pulses, light, or radio waves.",
+      "activeNodes": [
+        "l1"
+      ]
+    }
+  ]
+}
+```
+
+## Isolate faults layer by layer during an outage
 
 Use the model as a bottom-up checklist. Start with the branch office from the scenario.
 
@@ -122,27 +196,33 @@ A second habit is to read the layer from the tool that reports the error. "Desti
 | Stateful firewall, load balancer (port based) | 4 | IP and port |
 | Proxy, web application firewall, content filter | 7 | URL, headers, content |
 
-## Common pitfalls
+During incident bridges, cite both the layer number and the protocol data unit (bits, frames, packets, segments, data) so cabling teams and application teams isolate responsibility without talking past each other.
 
+:::predict A switch drops frames because a port is on the wrong VLAN. Which OSI layer owns that decision?
+Layer 2 (Data Link) owns Ethernet framing, MAC addresses, and 802.1Q VLAN tags.
+:::
+
+:::warning Avoid confusing transport ports with network addresses
 - **Confusing the OSI model with the TCP/IP model.** OSI has seven layers, TCP/IP has four or five. On the exam, "Layer 3" always means OSI numbering.
 - **Placing a switch at Layer 3.** A basic switch forwards on MAC addresses and is Layer 2. Only a multilayer (Layer 3) switch routes.
 - **Treating "the application" as Layer 7.** The browser is not Layer 7. The HTTP protocol it speaks is.
 - **Skipping Layer 1.** A large share of real outages are cables, SFPs and power. Check the physical path before changing configuration.
 - **Mixing up PDU names.** A TCP segment sits inside an IP packet, which sits inside an Ethernet frame. Do not call everything a packet when the question asks for the Layer 2 unit.
 - **Blaming the network for a Layer 7 error.** If you receive an HTTP error code, packets are flowing. Look at the server or application.
+:::
 
-## Exam focus
-
+:::exam-lens Map symptoms, PDUs, and devices to exact OSI layers
 - Name each layer's number, its job and its PDU.
 - Place a device (hub, switch, router, firewall, proxy) or protocol (ARP, IP, ICMP, TCP, UDP, TLS, HTTP) at the right layer.
 - Decide from a symptom which layer is the likeliest location of a fault.
 - Distinguish a MAC address (Layer 2) from an IP address (Layer 3) from a port (Layer 4).
 - Know that encapsulation moves down the stack on the sender and de-encapsulation moves up on the receiver.
 
-## Summary
+Key takeaways:
 
 - OSI has seven layers: Physical, Data link, Network, Transport, Session, Presentation, Application.
 - Layer 1 handles signals, Layer 2 local frames and MAC addresses, Layer 3 IP addressing and routing, Layer 4 ports and reliability.
 - PDUs are bits, frames, packets, segments or datagrams, then data.
 - Hubs are Layer 1, switches Layer 2, routers Layer 3, and proxies and web firewalls Layer 7.
 - Troubleshoot bottom up or by symptom, and let the error message name the layer.
+:::

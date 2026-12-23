@@ -1,17 +1,48 @@
 ---
 id: netp-l-2.1b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.1]
 lang: pt-br
 title: "Seleção de rotas, NAT em roteadores e redundância de primeiro salto"
 summary: "Como os roteadores escolhem entre rotas concorrentes, como o NAT e o PAT são configurados e como o HSRP e o VRRP mantêm vivo um gateway padrão."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9568
+    title: "RFC 9568, Virtual Router Redundancy Protocol Version 3 for IPv4 and IPv6 (IETF)"
+    checked: 2026-12-23
+    expect: ["Active Router"]
+  - url: https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/network-services/network-services/m_fhp-hsrp-0.html
+    title: "Configuring HSRP (Cisco IOS XE)"
+    checked: 2026-12-23
+    expect: ["First Hop Redundancy Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc2663
+    title: "RFC 2663, IP Network Address Translator Terminology and Considerations (IETF)"
+    checked: 2026-12-23
+    expect: ["nat"]
+  - url: https://www.rfc-editor.org/rfc/rfc5880
+    title: "RFC 5880, Bidirectional Forwarding Detection (BFD) (IETF)"
+    checked: 2026-12-23
+    expect: ["bidirectional forwarding detection"]
+  - url: https://www.rfc-editor.org/rfc/rfc1812
+    title: "RFC 1812, Requirements for IP Version 4 Routers (IETF)"
+    checked: 2026-12-23
+    expect: ["router"]
+  - url: https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_iadnat-stateful-int-chass.html
+    title: "Configuring Stateful Interchassis Redundancy (Cisco IOS XE)"
+    checked: 2026-12-23
+    expect: ["NAT sessions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Failover de roteador gera queda de 45 segundos sem FHRP
 Às 03:12, o roteador principal de uma filial perde energia. O telefone do helpdesk começa a tocar: ninguém alcança a Internet, mesmo com um segundo roteador instalado ao lado. Os hosts têm `192.168.10.1` configurado como gateway padrão, e esse endereço estava no roteador que morreu. O segundo roteador está saudável, mas ocioso. A filial precisa de um endereço de gateway que se mova automaticamente, e, já que o engenheiro está no local, a regra de NAT overload do equipamento com falha precisa ser reproduzida no equipamento de standby.
+:::
 
-## O que você precisa saber
+## Configurar redundância de gateway com HSRP, VRRP e pools NAT
 
 ### A ordem de seleção de rotas
 
@@ -80,7 +111,7 @@ A prioridade decide o roteador ativo (vence o maior, padrão 100). O **preemptio
 - **IP SLA ou tracking** remove uma rota estática quando um alvo remoto para de responder, para que uma rota flutuante possa assumir (o link pode estar "up" enquanto o ISP está fora).
 - **BFD** (RFC 5880) detecta falhas em milissegundos e avisa os protocolos de roteamento.
 
-## Como funciona na prática
+## Evitar roteamento assimétrico e perda de rotas de retorno
 
 O engenheiro configura o VRRP nos dois roteadores da filial, com o IP virtual `192.168.10.1`. Os endereços reais das interfaces passam a ser `.2` e `.3`.
 
@@ -111,7 +142,7 @@ C:\> arp -a 192.168.10.1
   192.168.10.1   00-00-5e-00-01-0a   dynamic
 ```
 
-O MAC `00-00-5e-00-01-0a` é o MAC virtual do VRRP (o grupo 10 corresponde a 0x0a), e ele acompanha o papel. O PC mantém a entrada do gateway, então só os pacotes em trânsito são perdidos.
+O MAC `00-00-5e-00-01-0a` é o MAC virtual IPv4 do VRRP para o grupo 10. Os clientes mantêm o gateway virtual enquanto o equipamento de standby assume. O tráfego pode ser interrompido durante a detecção da falha e a convergência. Meça esse intervalo e verifique se as sessões NAT existentes sobrevivem.
 
 A configuração de NAT também é copiada para o R2, e uma rota estática com tracking é usada para o link do ISP:
 
@@ -136,27 +167,37 @@ Se o próximo salto do ISP parar de responder a pings pelo período configurado,
 | O que dispara o failover? | Ausência de mensagens Hello ou de anúncios, ou falha de um objeto rastreado |
 | Como preferir um roteador? | Prioridade mais alta, com preemption |
 
-## Armadilhas comuns
+Associe o rastreamento HSRP/VRRP ao uplink real e teste tabelas NAT em falhas programadas.
 
+### Verificar o failover pelo caminho inteiro, não apenas pelo estado do gateway
+
+Durante o teste da filial, registre os papéis ativo e standby antes da mudança e confira-os novamente depois que a sonda de upstream falhar. No IOS, `show standby brief` ou `show vrrp brief` identifica quem controla o gateway; `show track` e `show ip route 0.0.0.0` mostram se o caminho monitorado e a rota padrão mudaram como esperado. Um roteador pode continuar informando um estado FHRP ativo quando a interface LAN está ativa, mas o caminho do provedor caiu. Por isso, acompanhe uma condição real de upstream e configure a redução de prioridade ou a retirada de rota compatível com a plataforma. Teste isso numa janela programada, sem depender de desconectar um cabo durante o expediente. Em um cliente de teste, verifique o DNS e uma aplicação externa aprovada. Depois consulte `show ip nat translations` para confirmar que as novas sessões usam a política de tradução do roteador promovido. Sessões PAT existentes podem ser reiniciadas, a menos que a plataforma tenha sincronização de tradução com estado configurada e validada. Confira também o tráfego de retorno e o estado do firewall: uma solicitação de saída que funciona mas não recebe resposta pode indicar uma rota assimétrica. Registre a duração da interrupção, as transições de estado, os fluxos de teste que falharam e passaram e as condições de reversão. Se o standby assumir mas não conseguir encaminhar, mantenha o caminho antigo isolado até corrigir a rota de retorno e a política NAT.
+
+:::predict Qual é o objetivo principal de protocolos FHRP como HSRP e VRRP?
+Compartilhar um IP virtual de gateway entre roteadores para manter a rede ativa se o principal falhar.
+:::
+
+:::warning Evitar esquecer rotas de retorno ou regras NAT no roteador standby
 - **Apontar os hosts para o endereço físico de um roteador.** Use o IP virtual, ou o failover não ajuda.
 - **Sem preemption ou tracking.** O roteador com o uplink morto pode continuar ativo e descartar tráfego em silêncio.
 - **Esquecer o NAT no standby.** O failover funciona, mas o acesso à Internet continua falhando.
 - **Presumir que as sessões NAT sobrevivem ao failover.** Sem sincronização de estado, elas são reiniciadas.
 - **Empate de prioridade.** Vence o roteador com o maior IP de interface, o que pode não ser o desejado.
 - **Misturar HSRP e VRRP.** Eles não interoperam. Use VRRP em ambientes multifabricante.
+:::
 
-## Foco do exame
-
+:::exam-lens Diagnosticar transições FHRP, preempção e comportamento NAT
 - Aplicar a ordem de prefixo mais longo, distância administrativa e métrica.
 - Descrever como um protocolo de redundância de primeiro salto mantém um gateway padrão disponível.
 - Diferenciar HSRP, VRRP e GLBP e a terminologia de cada um.
 - Ler uma configuração simples de NAT e identificar endereços inside local e inside global.
 - Descrever a finalidade do tracking e do BFD.
 
-## Resumo
+Pontos principais:
 
 - Um roteador escolhe primeiro o prefixo mais específico, depois a menor AD e, por fim, a menor métrica.
 - O NAT overload mapeia muitos hosts internos para um único endereço público usando portas.
 - Os FHRPs compartilham um IP e um MAC virtuais entre roteadores, para que a falha de um gateway não deixe os hosts isolados.
 - O VRRP é o padrão aberto, e o HSRP e o GLBP são protocolos Cisco.
 - Tracking e BFD fazem o failover reagir rapidamente a problemas reais no caminho.
+:::

@@ -1,16 +1,36 @@
 ---
 id: netp-l-2.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.1]
 lang: ja
 title: "ルーティング技術: 静的、動的、およびプロトコルの種類"
 summary: "ルーターがどのようにルーティングテーブルを構築して使用するか、またスタティックルート、RIP、OSPF、EIGRP、および BGP がどのように異なるかを解説します。"
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-11-23
+    expect: ["link-state"]
+  - url: https://www.rfc-editor.org/rfc/rfc4271
+    title: "RFC 4271, A Border Gateway Protocol 4 (IETF)"
+    checked: 2026-11-23
+    expect: ["autonomous system"]
+  - url: https://www.rfc-editor.org/rfc/rfc2453
+    title: "RFC 2453, RIP Version 2 (IETF)"
+    checked: 2026-11-23
+    expect: ["distance vector"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 静的デフォルトルート障害でバックアップISP通信が停止
 ある企業には本社と 3 つの支店があります。各支店のルーターは本社へのデフォルトルートを持ち、本社ルーターは各支店 LAN へのスタティックルートを持っています。事業拡大に伴い、4 番目の支店と 2 本目の WAN リンクを追加しました。新しいリンクが開通した後、支店 2 宛てのトラフィックが支店 3 を経由するようになり、ユーザーからファイルアクセスが遅いという苦情が寄せられました。スタティックルートではトポロジーの変化に追従できなくなっています。エンジニアは、さらにスタティックルートを追加するか、動的ルーティングプロトコルを導入するかを選択し、そのうえで適切なプロトコルを選ぶ必要があります。
+:::
 
-## 押さえておくべきこと
+## 静的ルーティング、ディスタンスベクター、リンクステート、パスベクターを比較する
 
 ### ルーターの判断方法
 
@@ -71,9 +91,72 @@ OSPF ルーターは、リンク上で Hello パケット（マルチキャス�
 
 BGP は TCP ポート 179 を使用してピアリングします。**eBGP** は異なる自律システム間を接続し、**iBGP** は単一の自律システム内で動作します。ポリシー制御には AS パス長やローカルプリファレンスなどの属性を使用します。中小企業では主に 2 つの ISP への接続（マルチホーミング）やクラウドプロバイダーとの接続に BGP を使用します。
 
-## 実際の仕組み
+```oca-walkthrough
+{
+  "id": "netp-l-2-1-route-selection",
+  "mode": "flow",
+  "platform": "IPv4転送エンジン",
+  "title": "ルーターが最適経路を選ぶ手順",
+  "caption": "プレフィックス長が管理距離に優先し、管理距離がメトリックに優先します。",
+  "trademark": "CompTIA Network+ (N10-009) 試験領域のトピックに基づく図解です。CompTIA および Network+ は CompTIA, Inc. の登録商標です。OpenCert Academy は CompTIA と提携していません。",
+  "nodes": [
+    {
+      "id": "lpm",
+      "label": "1. 最長一致",
+      "sub": "/24 は /16 に勝つ"
+    },
+    {
+      "id": "ad",
+      "label": "2. 管理距離(AD)",
+      "sub": "小さい値が勝つ"
+    },
+    {
+      "id": "metric",
+      "label": "3. メトリック",
+      "sub": "コスト / ホップ数"
+    },
+    {
+      "id": "fwd",
+      "label": "4. パケット転送",
+      "sub": "ネクストホップ"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. プレフィックス長を先に比較",
+      "note": "プロトコルに関係なく /24 は /16 に常に勝ちます。",
+      "activeNodes": [
+        "lpm"
+      ]
+    },
+    {
+      "label": "2. 同長ならADで比較",
+      "note": "Static(AD 1)はOSPF(AD 110)やRIP(AD 120)より優先されます。",
+      "activeNodes": [
+        "ad"
+      ]
+    },
+    {
+      "label": "3. 同一プロトコル内でメトリック比較",
+      "note": "最小コストや最少ホップの経路が選ばれます。",
+      "activeNodes": [
+        "metric"
+      ]
+    },
+    {
+      "label": "4. 登録して転送",
+      "note": "選出経路をFIBに登録してパケットを送出します。",
+      "activeNodes": [
+        "fwd"
+      ]
+    }
+  ]
+}
+```
 
-エンジニアは決定を下す前に会社のルーティングテーブルを確認します。
+## Trace route selection with longest prefix match and AD
+
+For the company the engineer reviews the routing table before making a decision:
 
 ```
 R-HQ# show ip route
@@ -83,7 +166,7 @@ C    10.1.0.0/24 is directly connected, GigabitEthernet0/1
 S*   0.0.0.0/0 [1/0] via 198.51.100.1
 ```
 
-新しいリンクを追加すると、すべてのルーターに複数のスタティックルートを追加し、リンク障害時にそれらを削除する計画まで必要になります。代わりに、5 台すべてのルーターで OSPF を有効化します。
+With a new link the engineer would need several more static routes on every router, plus a plan to remove them if a link fails. Instead OSPF is enabled on all five routers:
 
 ```
 router ospf 1
@@ -93,14 +176,14 @@ router ospf 1
  passive-interface GigabitEthernet0/1
 ```
 
-`passive-interface` は、ネットワークを広告しつつユーザー LAN 側への Hello パケット送出を停止します。収束後、テーブルには学習したルートが表示されます。
+`passive-interface` stops Hellos on the user LAN while still advertising the network. After convergence the table shows learned routes:
 
 ```
 O    10.2.0.0/24 [110/20] via 192.0.2.2, 00:02:14, GigabitEthernet0/0
 O    10.3.0.0/24 [110/30] via 192.0.2.6, 00:02:14, GigabitEthernet0/2
 ```
 
-`O` は OSPF ルートを示し、`110` がアドミニストレーティブディスタンス、`20` がコストです。エンジニアは直接リンクの合計コストが低くなるようにインターフェースコストを設定し、遅い迂回経路を修正します。Linux のホストやサーバーでも同様の論理を確認できます。
+`O` marks OSPF routes, `110` is the administrative distance and `20` the cost. The engineer corrects the slow path by setting the interface cost so the direct link has the lower total. On Linux hosts and servers you verify the same logic:
 
 ```
 $ ip route
@@ -110,7 +193,7 @@ $ ip route get 10.3.0.15
 10.3.0.15 via 10.1.0.1 dev eth0 src 10.1.0.25
 ```
 
-セカンダリ ISP へのバックアップデフォルトルートとして、エンジニアは AD 250 のフローティングスタティックルートを追加します。
+For a backup default route to a secondary ISP the engineer adds a floating static route with AD 250:
 
 ```
 ip route 0.0.0.0 0.0.0.0 203.0.113.1 250
@@ -128,27 +211,33 @@ ip route 0.0.0.0 0.0.0.0 203.0.113.1 250
 | 非常に小規模、レガシー環境 | RIP v2 |
 | ISP やクラウドへの接続、ポリシー適用 | BGP |
 
-## よくある落とし穴
+OSPFネイバーがFULLにならない場合はエリアID、認証鍵、hello/deadタイマーを確認してください。
 
+:::predict ルーターがOSPFで `10.10.0.0/16`、RIPで `10.10.4.0/24` を学習しました。`10.10.4.55` にはどちらが選ばれますか。
+プレフィックス長が異なる場合、管理距離より最長一致が常に優先されるため `/24` のRIP経路が選ばれます。
+:::
+
+:::warning プレフィックス長より先に管理距離だけで判断しない
 - **戻りルートの設定漏れ**: パケットは宛先に届いても、応答パケットの戻り経路が存在しません。
 - **AD とメトリックの混同**: AD は情報源を順位付けし、メトリックは経路を順位付けします。
 - **到達不能なネクストホップを指すスタティックルート**: ネクストホップは直接接続されたネットワーク上で到達可能でなければなりません。
 - **重複または未集約のプレフィックス**: ロンゲストプレフィックスマッチにより、より具体的なルートが選ばれ、意図しない方向にトラフィックが引き寄せられることがあります。
 - **ユーザーポート上でのルーティングプロトコル稼働**: 不正なネイバーの確立を防ぐため、パッシブインターフェースと認証を使用してください。
 - **RIP が大規模環境に対応できると思い込むこと**: ホップ数上限 15 によりネットワークの規模が制限されます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 動的ルーティング方式、メトリック、選択ルールを区別する
 - ロンゲストプレフィックスマッチ、デフォルトルート、およびルーティングテーブルの情報源を説明できるようにしてください。
 - スタティックルーティングと動的ルーティングを比較し、フローティングスタティックルートの用途を挙げられるようにしてください。
 - RIP、OSPF、EIGRP、および BGP をディスタンスベクター、リンクステート、パスベクター、ならびに IGP または EGP に分類できるようにしてください。
 - アドミニストレーティブディスタンスとメトリックを用いて、どのルートがテーブルに登録されるか予測できるようにしてください。
 - シナリオ内で OSPF エリアと BGP 自律システムを識別できるようにしてください。
 
-## まとめ
+主なポイント:
 
 - ルーターはロンゲストプレフィックスマッチで転送先を決め、一致しない場合はデフォルトルートにフォールバックします。
 - スタティックルートはシンプルですが障害に適応せず、動的プロトコルは適応する反面、設計が必要です。
 - OSPF はコストを使用するリンクステート IGP であり、BGP は自律システム間で動作するパスベクター EGP です。
 - アドミニストレーティブディスタンスがプロトコルを選び、メトリックが経路を選びます。
 - フローティングスタティックルートは、より高いディスタンス値を設定したバックアップ経路です。
+:::

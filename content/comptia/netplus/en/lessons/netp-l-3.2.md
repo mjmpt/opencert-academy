@@ -10,23 +10,23 @@ origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc3411
     title: "RFC 3411, An Architecture for Describing SNMP Management Frameworks"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["snmp"]
   - url: https://www.rfc-editor.org/rfc/rfc5424
     title: "RFC 5424, The Syslog Protocol"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["syslog"]
   - url: https://www.rfc-editor.org/rfc/rfc7011
     title: "RFC 7011, IPFIX Protocol Specification"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["ipfix"]
   - url: https://csrc.nist.gov/glossary/term/jitter
     title: "Jitter (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["jitter"]
   - url: https://csrc.nist.gov/glossary/term/siem
     title: "SIEM (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["security information and event management"]
 review:
   expert: { by: "", date: "" }
@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Silent fiber flap escapes notice until users call the help desk
 A call center reports "choppy voice every morning between 09:00 and 10:00". The network team has no monitoring beyond ping checks that show everything "up". The manager asks the team to find the cause and set up monitoring so they hear about problems before agents do. This lesson covers the tools that make a network observable and the numbers that explain user complaints.
+:::
 
-## What you need to know
+## Collect SNMP metrics, Syslog events, flow records, and baselines
 
 ### What to measure
 
@@ -93,7 +93,7 @@ Monitoring creates far more data than people can read, so decide what deserves a
 
 Every alert needs an owner and a documented first action. Alerts that nobody acts on should be tuned or removed, because they teach people to ignore the alerting system. Dashboards, reports and capacity trends cover everything that is useful but not urgent.
 
-## How it works in practice
+## Distinguish normal utilization spikes from anomalies
 
 The team sets up monitoring and investigates:
 
@@ -118,8 +118,17 @@ Top flow:    10.1.20.33 -> update CDN, 410 Mbps, TCP 443
 
 The flow data shows a software update server pulling large updates for all agent PCs at 09:00, saturating the WAN link. Voice packets queue behind them, causing jitter and loss. The fix: move the update schedule to 02:00, and add a **QoS** policy that prioritizes voice. Alerts now fire when WAN utilization stays above 80 percent for 10 minutes or jitter exceeds 30 ms.
 
-## Common pitfalls
+Enforce SNMPv3 with authentication and encryption, synchronize Syslog timestamps with NTP, and alert on interface CRC errors and packet discards before users report slow applications.
 
+### Turn a symptom into a bounded monitoring test
+
+For the call-center ticket, keep the reported window, site, application, and user impact together. Compare a five-minute baseline from a quiet period with the 09:00 to 10:00 interval. The flow collector identifies the update server and destination CDN, while interface counters show sustained WAN utilization and increasing discards. Synthetic voice probes provide the jitter and loss measurements that match the callers’ reports. A single high graph point is not enough to page someone; the agreed threshold is sustained utilization above 80 percent for ten minutes or jitter above 30 ms, and the alert names the on-call owner and first action. After the schedule change, compare the same metrics for the same time window on the next business day. Confirm the software distribution job completed, voice quality returned to baseline, and the alert cleared. Keep SNMP polling and notifications on a protected management path with SNMPv3 authPriv; restrict read/write access to the monitoring role. Store logs centrally with synchronized time and protect packet captures because they may contain user or application data. If a link flap repeats, use a short SPAN capture only on the approved monitoring port and stop when the evidence is sufficient. Attach the graph, flow record, configuration change, and post-change comparison to the ticket.
+
+:::predict Which SNMP mechanism allows a switch to alert a monitoring server immediately on link down?
+An SNMP trap (or inform) pushes an event proactively to the NMS instead of waiting for the next periodic poll.
+:::
+
+:::warning Avoid using SNMPv1 or SNMPv2c community strings on routed networks
 - **Only ping monitoring.** A device can answer ping while its links are saturated or erroring. Monitor utilization, errors, latency and jitter.
 - **SNMPv2c with the default "public" community.** Anyone on the network can read device data. Use SNMPv3 with authentication and privacy.
 - **Logs kept only on devices.** They are lost on reboot and hard to search. Send them to a central server.
@@ -127,18 +136,19 @@ The flow data shows a software update server pulling large updates for all agent
 - **Alerts on every spike.** Teams start ignoring them. Alert on sustained thresholds and important events.
 - **No baseline.** Without history you cannot tell whether 60 percent utilization is normal.
 - **Monitoring the monitoring system from itself.** If the monitoring server or its network path fails, nobody gets alerts. Add an external heartbeat check, such as a cloud service that expects a message every few minutes and alerts when it stops arriving.
+:::
 
-## Exam focus
-
+:::exam-lens Pick monitoring protocols and metrics for proactive visibility
 - Choose monitoring tools for a scenario: SNMP (versions, MIB, OID, traps), syslog, SIEM, flow data, packet capture, port mirroring.
 - Know ports: SNMP 161/162, syslog 514.
 - Interpret metrics: utilization, throughput, latency, jitter, loss and interface errors.
 - Explain alerting, baselines and dashboards.
 
-## Summary
+Key takeaways:
 
 - Monitor availability, utilization, errors, latency, jitter and loss, not just ping.
 - SNMPv3 reads device data securely; traps send alerts.
 - Syslog and SIEM centralize and correlate events.
 - NetFlow and IPFIX show who talks to whom; packet capture with SPAN or TAP shows the details.
 - Baselines and sensible alert thresholds turn data into early warnings.
+:::

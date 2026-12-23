@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Branch expansion replaces flat hubs with managed switching and firewalls
 A company moves into a new floor with 60 desks, a meeting room, a guest Wi-Fi requirement and a small web application hosted on two servers. The network technician receives a quote listing a router, a core switch, four access switches, two firewalls, wireless access points, a controller and a load balancer. The office manager asks why so many boxes are needed. The technician has to explain what each device does, at which layer it works and what happens if it is left out.
+:::
 
-## What you need to know
+## Compare routers, switches, firewalls, APs, and load balancers
 
 ### Switches
 
@@ -78,7 +77,7 @@ An **IDS** inspects copies of traffic and alerts. An **IPS** sits in line and ca
 | Media converter | Joins copper and fiber |
 | VoIP phone, camera, printer | Endpoints that need addresses, VLANs and PoE |
 
-## How it works in practice
+## Position each appliance in the right enterprise tier
 
 The new floor can be built like this:
 
@@ -125,27 +124,33 @@ Vlan    Mac Address       Type        Ports
 | Hide users, cache or filter web | Proxy | 7 |
 | Detect or block attacks | IDS or IPS | 3 to 7 |
 
-## Common pitfalls
+Before purchasing new rack hardware, document whether the site needs dedicated out-of-band management, inline PoE budgets for APs and phones, and redundant power supplies to avoid single points of failure.
 
+:::predict Which device inspects Layer 7 application payloads and maintains stateful session tables across zones?
+A next-generation firewall (NGFW) tracks active sessions and inspects application-layer traffic, unlike a Layer 2 switch that forwards by MAC address.
+:::
+
+:::warning Avoid deploying Layer 2 switches where routing boundaries are needed
 - **Using a hub or an unmanaged switch where VLANs are needed.** Unmanaged switches cannot tag or separate traffic.
 - **Treating the firewall as the only security.** Segment inside the network too.
 - **Putting an IDS where it cannot see traffic.** An IDS needs a mirror port or tap on the path it must watch.
 - **Single points of failure.** One firewall, one core switch or one load balancer takes the whole site down. Deploy pairs.
 - **Confusing forward and reverse proxies.** Forward serves clients going out, reverse protects servers coming in.
 - **Forgetting PoE budget.** A switch has a total power limit. Count watts for phones, cameras and APs.
+:::
 
-## Exam focus
-
+:::exam-lens Match appliances and deployment roles to business requirements
 - Select the correct appliance for a requirement and name its OSI layer.
 - Distinguish stateless, stateful and next-generation firewalls.
 - Know the difference between IDS (alert) and IPS (block), and a forward versus reverse proxy.
 - Explain what a controller adds to access points and what a Layer 3 switch adds to a Layer 2 switch.
 - Explain how a load balancer improves availability.
 
-## Summary
+Key takeaways:
 
 - Switches connect hosts within a network by MAC address, routers connect networks by IP address.
 - Firewalls enforce policy, and stateful and next-generation types track connections and applications.
 - Access points extend the LAN over radio and controllers manage many of them.
 - Load balancers share requests and remove failed servers using health checks.
 - Proxies work at Layer 7, and IDS detects while IPS blocks inline.
+:::
