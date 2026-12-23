@@ -30,9 +30,9 @@ explanation:
     d: Bash reads applicable startup files according to invocation mode; it does not require /etc/profile in the
       current directory.
 sources:
-- url: https://www.gnu.org/software/bash/manual/html_node/Environment.html
-  title: Bash Reference Manual, Environment
-  checked: '2026-12-13'
+- url: https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html#environment
+  title: Ubuntu 24.04 LTS Bash environment manual
+  checked: '2026-12-23'
   expect:
   - marking it for export to child processes
   - Executed commands inherit the environment

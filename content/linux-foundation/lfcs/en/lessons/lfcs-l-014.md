@@ -22,6 +22,11 @@ sources:
   expect:
   - Forward Packets between interfaces
   - 'Default: 0 (disabled)'
+- url: https://man7.org/linux/man-pages/man8/ip-route.8.html#COMMANDS
+  title: "iproute2 route lookup and source selection"
+  checked: '2026-12-23'
+  expect:
+  - "exactly as the kernel sees it"
 review:
   expert:
     by: ''
@@ -32,11 +37,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief A new subnet needs a specific route
 A warehouse server was moved to a new subnet, and the operations team reports that one application network is unreachable from the monitoring host. The default gateway still handles internet traffic, so replacing it would interrupt unrelated services. You need to inspect route selection, add a narrow route through the correct router, and arrange persistence using the system's network configuration owner.
+:::
 
-## What you need to know
+## Prefix selection and policy routing
 
 ### A route describes a destination and a path
 
@@ -65,7 +70,7 @@ Prefer a narrow destination prefix over a default route. A narrow route affects 
 | Default route | Destinations without a more specific match | Send general outbound traffic to an upstream router |
 | Policy table route | Packets selected by rules | Separate paths by source, mark, or routing domain |
 
-## How it works in practice
+## Confirm the path to the remote network
 
 A monitoring host uses `192.0.2.25/24` on `ens192`. The router at `192.0.2.1` provides access to the application network `198.51.100.0/24`. The host already has a default route through that router, but the desired route is being added explicitly so the change is limited and visible. First inspect the address, all routes, and the kernel's chosen route to a representative target.
 
@@ -101,7 +106,36 @@ ip route show
 
 Use the exact attributes shown by `ip route show` when removing a route. If a network manager owns the route, remove or revert its persistent setting too. Otherwise it may reinstall the entry and create confusion during the next incident. Confirm that the default route and unrelated connected networks remain unchanged after rollback.
 
-## Common pitfalls
+The iproute2 manual's `ip route get` command resolves a destination using kernel route selection. Include `from` when the test must represent an application bound to a specific local address and source-based routing rules may apply. The selected path is evidence about the lookup, so confirm traffic and return reachability separately. The terminal output below is simulated for an already provisioned teaching network.
+
+```oca-lab
+{
+  "id": "lfcs-014-route-check",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Resolve the approved remote route",
+  "prompt": "Read-only route lookup simulation.",
+  "promptText": "[learner@route-check ~]$",
+  "hostTitle": "learner@route-check:~",
+  "envBadge": "Simulation",
+  "welcome": "Read-only route lookup simulation.",
+  "tasks": [
+    {
+      "id": "route-for-app",
+      "prompt": "Look up 198.51.100.42 using 192.0.2.20 as the source.",
+      "hint": "Use ip route get DESTINATION from SOURCE.",
+      "accept": [
+        "^ip\\s+route\\s+get\\s+198\\.51\\.100\\.42\\s+from\\s+192\\.0\\.2\\.20$"
+      ]
+    }
+  ],
+  "commands": {
+    "ip route get 198.51.100.42 from 192.0.2.20": "198.51.100.42 from 192.0.2.20 via 192.0.2.1 dev ens192 uid 1000\n    cache"
+  }
+}
+```
+
+## Next-hop, metric and rollback errors
 
 - **Replacing the default route for one missing subnet.** Add a specific prefix so unrelated destinations keep their existing path.
 - **Choosing an unreachable next hop.** Verify that the gateway is on a connected link or intentionally configured as on-link.
@@ -110,15 +144,15 @@ Use the exact attributes shown by `ip route show` when removing a route. If a ne
 - **Confusing routing with forwarding.** A server's own route does not enable it to route traffic for other hosts.
 - **Ignoring the return path.** Confirm the destination network has a route back to the original source.
 
-## Exam focus
-
+:::exam-lens Configured routes and resolved destinations
 - Read a route and identify its destination, next hop, interface, and metric.
 - Select a narrow route instead of changing the default path unnecessarily.
 - Use route lookup output to confirm the kernel's selected path for a destination.
 - Distinguish a temporary kernel route from persistent network-manager configuration.
 - Check policy routing and return reachability when a route appears correct but traffic fails.
+:::
 
-## Summary
+## Verify the route and service
 
 - Routes associate destination prefixes with a next hop or output device.
 - The longest matching prefix generally provides the most specific destination match.

@@ -7,11 +7,11 @@ summary: Verwenden Sie gerätebezogene Zähler mit Intervall, um anhaltenden Spe
   zu unterscheiden.
 ---
 
-## Szenario
-
+:::brief Backups bremsen einen Speicher-Host
 Ein regionaler Gehaltsabrechnungsdienst meldet langsame Exporte während des morgendlichen Abschlusses. Die virtuelle Maschine hat zwei Blockgeräte, eines für das Betriebssystem und eines für Datenbankdateien. Der diensthabende Administrator muss feststellen, welches Gerät ausgelastet ist und ob der Druck anhält, bevor er eine Speicheränderung anfordert.
+:::
 
-## Was Sie wissen müssen
+## Blockzähler, Latenz und Intervallmessung
 
 ### Raten beobachten, nicht nur Summen
 
@@ -44,7 +44,7 @@ Die Kernel-Dokumentation erläutert die Felder und weist darauf hin, dass Zähle
 | `/sys/block/DEVICE/stat` | Überwachung einer kleinen, bekannten Gruppe von Geräten | Das Auslesen vieler Dateien verursacht gerätebezogenen Mehraufwand |
 | Latenzmetriken der Anwendung | Bestätigung der Auswirkungen für Benutzer | Identifizieren für sich genommen nicht das Blockgerät |
 
-## So funktioniert es in der Praxis
+## I/O-Daten während des Backups sammeln
 
 Ordnen Sie zuerst die eingehängten Dateisysteme den Blockgeräten zu. Wenn der Datenbankpfad ein logisches Volume ist, untersuchen Sie den Gerätestapel, bevor Sie die zu überwachende Schicht auswählen. Erfassen Sie dann während des Meldezeitraums eine Stichprobe mit Intervall:
 
@@ -63,7 +63,13 @@ Geben Sie bei der Prüfung einer Änderung die Beobachtung präzise wieder: „Z
 
 Halten Sie die Beobachtung während der Diagnose schreibgeschützt. Vermeiden Sie synthetische Schreibbenchmarks auf einem Produktionsdateisystem, um eine Beschwerde nachzustellen. Ein Benchmark kann zusätzliche Last erzeugen, Caches verändern und die gemessene Arbeitslast beeinträchtigen. Verwenden Sie zuerst vorhandene Zähler und Anwendungs-Traces. Wenn ein kontrollierter Benchmark erforderlich ist, planen Sie ihn für ein Wartungsfenster, vereinbaren Sie ein sicheres Testziel und holen Sie die Genehmigung des Dienstverantwortlichen ein.
 
-## Häufige Fehler
+Das sysstat-Handbuch zu `iostat` dokumentiert `-y`, um bei mehreren Intervallberichten den ersten Bericht mit Werten seit dem Booten auszulassen. Nutze dies für ein kurzes aktuelles Zeitfenster und speichere Messzeit sowie Geräteidentität mit dem Bericht. Ein Anstieg von `await` kann Warte- und Bearbeitungszeit einschließen. Vergleiche ihn mit den Zeitmessungen der Anwendung aus demselben Fenster und verwende eine ruhige Phase als Referenz.
+
+```console
+$ iostat -yxz 2 6
+```
+
+## Durchschnittswerte, Auslastung und Geräteschichten
 
 - **Kumulative Summen als aktuelle Raten lesen.** Vergleichen Sie zeitlich getrennte Stichproben oder verwenden Sie eine Intervallausgabe.
 - **Nur den ersten Bericht von `iostat` verwenden.** Betrachten Sie ihn als Ansicht seit dem Systemstart und prüfen Sie spätere Intervalle.
@@ -72,14 +78,14 @@ Halten Sie die Beobachtung während der Diagnose schreibgeschützt. Vermeiden Si
 - **Resets nach erneutem Einbinden eines Geräts ignorieren.** Erkennen Sie einen niedrigeren Zählerstand und legen Sie eine neue Ausgangsbasis fest.
 - **Allein aus einem Zusammenhang auf einen Hardwarefehler schließen.** Bestätigen Sie den Speicherpfad und die Anwendungsbelege vor einer Eskalation.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Bedeutung der Messgrößen erklären
 - Kernel-Blockstatistiken finden und ein intervallorientiertes Berichtswerkzeug identifizieren.
 - Vorgänge, Durchsatz, Warteschlange, Wartezeit und Auslastung als zusammenhängende Signale vergleichen.
 - Erklären, warum kumulative Zähler eine mit Zeitstempel versehene Ausgangsbasis benötigen.
 - Die Geräteschicht auswählen, die dem untersuchten Speicherpfad entspricht.
+:::
 
-## Zusammenfassung
+## Datenträgermessungen mit Anfragen abgleichen
 
 - Kernel-Blockstatistiken sind über `/proc/diskstats` und sysfs verfügbar.
 - Intervallmessungen zeigen das aktuelle Verhalten deutlicher als Gesamtwerte über die gesamte Laufzeit.

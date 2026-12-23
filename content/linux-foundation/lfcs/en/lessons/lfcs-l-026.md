@@ -35,17 +35,17 @@ sources:
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Appointments slow down during a work shift
 A regional clinic reports that its appointment service responds slowly each morning. The service remains active, and restarting it only helps briefly. The administrator must identify whether CPU scheduling, memory pressure, blocked I/O, or a single process is responsible before changing the service or host configuration.
+:::
 
-## What you need to know
+## Process, CPU, memory and disk indicators
 
 Performance commands answer different questions and observe different time windows. `uptime` and `top` show load averages, but a load average is not a CPU utilization percentage. On Linux, runnable tasks and tasks in uninterruptible sleep contribute to load. Compare load with the number of available CPU cores and inspect CPU state and process state before concluding that the processors are saturated. A high load with substantial idle CPU can indicate many tasks waiting on I/O.
 
 `top` gives a changing summary and process list. Its CPU fields distinguish user work, kernel work, idle time, I/O wait, and virtual-machine steal time when available. The process area can identify a CPU-heavy process or tasks in states such as running, sleeping, uninterruptible sleep, stopped, or zombie. Memory fields need care: virtual size is not the same as resident physical memory. `RES` describes resident memory, while `VIRT` includes address space that may be reserved or mapped. System memory pressure should be assessed with available memory and paging activity, not by treating low free memory alone as an emergency.
 
-`vmstat` samples process queues, memory, paging, block I/O, and CPU activity. Its first report is an average since boot; later reports cover the interval between samples. A command such as `vmstat 2 6` provides six reports two seconds apart. Interpret the repeated rows for current behavior rather than mistaking a long-running average for a recent incident. Sustained nonzero swap-in and swap-out activity can support a memory-pressure diagnosis, but swapping may be normal in some workloads. Correlate it with latency and available memory.
+`vmstat` samples process queues, memory, paging, block I/O, and CPU activity. Its first rate report covers time since boot. Later rate reports cover the interval between samples. A command such as `vmstat 2 6` provides six reports two seconds apart. Interpret the repeated rows for current behavior rather than mistaking a long-running average for a recent incident. Sustained nonzero swap-in and swap-out activity can support a memory-pressure diagnosis, but swapping may be normal in some workloads. Correlate it with latency and available memory.
 
 `iostat` reports CPU and device I/O statistics. Use `iostat -xz 2 5` for extended device statistics at repeated intervals where the installed sysstat version supports those flags. The first report generally covers the period since boot; later reports cover each interval. Device utilization and latency-related fields help identify a busy or slow storage path. A high utilization number alone does not prove that a particular application is blocked, and virtualized storage may expose metrics with different meanings. Correlate with process behavior and the service's own request timing.
 
@@ -59,7 +59,7 @@ Process inspection can narrow the source. `ps -eo pid,ppid,stat,%cpu,%mem,comm -
 | Requests pause during storage activity | `iostat` | Device activity and interval trends | Match device findings to application timings |
 | Service says active but users see errors | `systemctl`, `journalctl` | Manager state and recent application output | Test the service endpoint and dependencies |
 
-## How it works in practice
+## Sample the incident window and compare
 
 The clinic reports a slowdown at 09:00. First record a baseline and repeat measurements during the symptom window. Avoid installing tools or changing process limits before determining what the host is doing. If `sysstat` is already installed, collect short interval samples:
 
@@ -73,7 +73,7 @@ systemctl status appointments.service
 journalctl -u appointments.service --since "09:00" --no-pager
 ```
 
-The first `vmstat` row summarizes since boot, so interpret the next five interval rows for the slowdown. Imagine the later rows show a persistent blocked-process count and CPU idle time, while device reports show one volume continuously busy. That combination points toward an I/O path worth investigating. It does not yet prove the appointment process is the cause. Check whether the service process is in an uninterruptible sleep state, inspect the relevant mount and storage health using the platform's approved tools, and correlate the device with application logs.
+The first `vmstat` row rate columns summarize time since boot. Interpret the next five intervals for the slowdown. Imagine the later rows show a persistent blocked-process count and CPU idle time, while device reports show one volume continuously busy. That combination points toward an I/O path worth investigating. It does not yet prove the appointment process is the cause. Check whether the service process is in an uninterruptible sleep state, inspect the relevant mount and storage health using the platform's approved tools, and correlate the device with application logs.
 
 If instead one process consumes nearly all available CPU across repeated samples, record its PID, command, and parent. Confirm it belongs to the expected service with `systemctl status` and process details. Inspect application logs for a request loop or repeated work. Do not terminate a process solely because it ranks first: a short legitimate batch can briefly dominate a sample. If it is safe and the incident procedure permits, capture evidence before taking corrective action.
 
@@ -81,23 +81,29 @@ If memory pressure is suspected, compare `MemAvailable` with swap-in and swap-ou
 
 Keep the incident record reproducible: capture the time, exact commands, intervals, host CPU count, service name, and a small set of representative outputs. Performance is time-dependent, so a single snapshot after the issue clears is weak evidence. Repeat the same sampling during a quiet period for comparison. Then make one targeted change through the change process and measure again. This separates an actual improvement from a coincidental change in workload.
 
-## Common pitfalls
+The procps-ng `vmstat` manual describes `-y` to omit the initial report. In the default view, the first report contains since-boot averages for counters that are reported as rates. The process and memory fields are instantaneous, including on the first row. The `-t` switch records timestamps to align later samples with the request log. Capture and compare equivalent intervals before interpreting a change in paging or CPU wait.
+
+```console
+$ vmstat -yt 2 6
+```
+
+## Wrong conclusions from one sample
 
 - **Reading load average as CPU percentage.** Load includes tasks waiting in uninterruptible sleep. Compare it with CPU state and blocked tasks.
-- **Treating the first `vmstat` row as a live sample.** It is a since-boot average. Use subsequent interval rows for the current period.
+- **Treating the initial `vmstat` rates as current.** Use subsequent rate samples for the incident window.
 - **Equating `VIRT` with physical RAM.** Inspect resident and available memory values and verify pressure with paging trends.
 - **Diagnosing a disk from one `iostat` report.** The first report covers a longer period. Use interval reports and correlate with the affected service.
 - **Restarting an active but slow service first.** A restart destroys useful process evidence and may hide a storage or dependency problem. Capture measurements before remediation.
 - **Assuming the top-ranked process is at fault.** A snapshot can catch a brief batch. Compare several intervals and confirm process ownership and behavior.
 
-## Exam focus
-
+:::exam-lens Separate snapshots from interval statistics
 - Match each tool to the evidence it reports: process snapshot, live view, virtual memory intervals, or device I/O.
 - Read repeated samples and separate since-boot values from current interval values.
 - Correlate load, CPU state, memory pressure, and storage activity instead of inferring cause from one metric.
 - Use systemd status and logs to examine a service without confusing active state with healthy performance.
+:::
 
-## Summary
+## Measure before and after the change
 
 - Establish when the symptom occurs and collect repeatable samples during that window.
 - Load average, CPU utilization, free memory, and device utilization describe different conditions.

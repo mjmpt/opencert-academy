@@ -7,11 +7,11 @@ summary: SSH-Client- und Daemon-Einstellungen gezielt anwenden, ihr tatsächlich
   einer Serveränderung schützen.
 ---
 
-## Szenario
-
+:::brief SSH-Richtlinienänderung mit überprüftem Rückweg
 Ein Team für Gesundheitssoftware stellt den Administratorzugriff auf Konten mit benannten Benutzern und öffentlichen Schlüsseln um. Ein Änderungsantrag verlangt außerdem, dass sich ein Dienstkonto über einen Bastion-Host an einem nicht standardmäßigen Port verbindet. Der Linux-Administrator muss beide Seiten der Verbindung konfigurieren, die tatsächlich wirksamen Einstellungen überprüfen und vermeiden, dass die einzige aktive Wartungssitzung gesperrt wird.
+:::
 
-## Was Sie wissen müssen
+## Client- und Serverrichtlinien, Identitäten und Regelgeltung
 
 ### Client- und Serverrichtlinien sind getrennt
 
@@ -55,7 +55,7 @@ Verwenden Sie die auf dem Host installierte OpenSSH-Version und dessen Dienstver
 
 Eine Syntaxprüfung ist notwendig, beweist aber nicht, dass eine Firewall den Port freigibt, der Dienst an der vorgesehenen Adresse lauscht oder der Schlüssel des Benutzers autorisiert ist. Bestätigen Sie den tatsächlichen Namen der Daemon-Unit und das Neuladeverhalten der Distribution. Lassen Sie eine bestehende Sitzung geöffnet, während Sie eine zweite Sitzung aus dem tatsächlichen Administrationsnetzwerk testen. Schlägt der Test fehl, stellen Sie die vorherige Datei wieder her oder verwenden Sie den dokumentierten Wiederherstellungspfad über die Konsole.
 
-## So funktioniert es in der Praxis
+## Wirksame Serverrichtlinie vor dem Reload prüfen
 
 Das Team hat Port 2222 auf einem Bastion-Host und schlüsselbasierten Zugriff ausschließlich für die Gruppe `ssh-admins` genehmigt. Prüfen Sie zuerst die Gruppenmitgliedschaft und den aktuellen Zugriff über die Konsole oder einen zweiten Administrator. Sichern Sie die Daemon-Datei entsprechend dem Änderungsverfahren des Hosts. Prüfen Sie vorhandene Direktiven `Include` und Drop-ins, bevor Sie die Richtlinie ergänzen. Auf einem Host, dessen Konfiguration in `/etc/ssh/sshd_config` verwaltet wird, könnte eine gezielte Grundkonfiguration so aussehen:
 
@@ -96,7 +96,9 @@ Sobald der neue Zugriffspfad funktioniert, laden Sie den richtigen Dienst mit de
 
 Verwenden Sie für Automatisierung ein separates Konto und einen eigenen Schlüssel. Kopieren Sie niemals den privaten Schlüssel eines menschlichen Administrators auf einen Dienst. Testen Sie erzwungene Befehle oder Weiterleitungsbeschränkungen vor der Bereitstellung und entfernen Sie das Konto nach der Stilllegung über das reguläre Zugriffsverzeichnis.
 
-## Häufige Fehler
+Das OpenSSH-Handbuch unterscheidet `-t` und `-T`. Mit `-t` werden Syntax und Hostschlüssel geprüft. Der erweiterte Testmodus `-T` zeigt zusätzlich die wirksame Konfiguration. Gib mit `-C` die vorgesehene Benutzeridentität und Quelladresse an, damit die passende Regel im Test greift. Vergleiche das für die Änderung zugelassene Konto mit den Verbindungsparametern der tatsächlichen Sitzung. Prüfe alle von der Richtlinie betroffenen Authentifizierungsmethoden. Keyboard-interactive und Passwort sind unterschiedliche Optionen. Auch nach erfolgreichem Konfigurationstest ist ein zweiter Anmeldeversuch im Wartungsfenster erforderlich.
+
+## Risiken bei SSH-Regeln und Sitzungen
 
 - **Nur den Client bearbeiten, obwohl der Server die Anfrage ablehnt.** Clientvorgaben gewähren keine serverseitige Autorisierung.
 - **Nur den Server bearbeiten, obwohl der Client die falsche Identität oder den falschen Port verwendet.** Prüfen Sie die ausgewertete Clientkonfiguration mit `ssh -G`.
@@ -105,14 +107,14 @@ Verwenden Sie für Automatisierung ein separates Konto und einen eigenen Schlüs
 - **Eine Hostschlüsselwarnung ignorieren.** Prüfen Sie den Ersatzfingerabdruck anhand eines unabhängigen, vertrauenswürdigen Eintrags.
 - **Sich allein auf die Syntaxprüfung verlassen.** Prüfen Sie Listener, Firewallpfad, Kontoautorisierung und eine neue Anmeldung.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Auswahl der OpenSSH-Konfiguration
 - Clientkonfiguration von der Server-Daemon-Konfiguration unterscheiden.
 - Ziel, Port, Benutzer und Identitätsauswahl in einem Client-Hostabschnitt konfigurieren.
 - Serverauthentifizierung und Kontobeschränkungen unter Berücksichtigung der Reihenfolge von Direktiven und des Geltungsbereichs von `Match` anwenden.
 - Syntax und wirksame Einstellungen vor dem Neuladen prüfen und anschließend eine neue Verbindung testen.
+:::
 
-## Zusammenfassung
+## Zugelassene Anmeldung prüfen
 
 - `ssh`-Clienteinstellungen und `sshd`-Servereinstellungen lösen unterschiedliche Teile eines Zugriffsproblems.
 - Die Reihenfolge der Clientkonfiguration und der Serverdirektiven kann den wirksamen Wert beeinflussen.

@@ -27,6 +27,17 @@ sources:
   expect:
   - dnf upgrade
   - repoquery
+- url: https://manpages.debian.org/bookworm/apt/apt-get.8.en.html
+  title: "Debian bookworm apt-get manual"
+  checked: '2026-12-23'
+  expect:
+  - "No action"
+  - "upgrades for already installed packages only"
+- url: https://packages.ubuntu.com/jammy/libssl3
+  title: "Ubuntu Jammy libssl3 package"
+  checked: '2026-12-23'
+  expect:
+  - "Package: libssl3"
 review:
   expert:
     by: ''
@@ -38,11 +49,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Patch two distribution families
 A regional logistics company has Ubuntu web nodes and Fedora build servers. A security ticket requests a patched library, while an application owner asks that a database client remain at its tested version until a weekend change window. The administrator must identify the right package source, inspect the proposed transaction, and leave an auditable record of what changed.
+:::
 
-## What you need to know
+## Package selection, repositories and holds
 
 ### Package database, indexes, and repositories
 
@@ -82,7 +93,7 @@ A patch window should include a recovery path. Confirm backups or snapshots wher
 | Hold a package temporarily | `apt-mark hold name` | Use the distribution-supported version lock or policy | Exception owner and review date |
 | Remove software | `apt remove name` or `apt purge name` | `dnf remove name` | Dependents, configuration, and service impact |
 
-## How it works in practice
+## Review Ubuntu and Fedora transactions
 
 For the Ubuntu web node, the ticket names `libssl3` as the package to update. First confirm the host release and package state, then refresh metadata and inspect available updates. A read-only query helps explain the selected version before the change:
 
@@ -120,7 +131,13 @@ Review the proposed transaction, especially package replacements, removals, and 
 
 For a vendor-supplied `.deb`, do not treat `dpkg -i` as equivalent to `apt install`. Confirm the vendor signature or checksum through the vendor's official distribution channel, install only when the package is approved for the OS release, then use APT to resolve any dependency state. If dependencies cannot be satisfied from trusted repositories, stop and resolve repository compatibility rather than mixing arbitrary releases.
 
-## Common pitfalls
+The Ubuntu example targets Ubuntu 22.04 LTS (Jammy), where the Ubuntu archive lists `libssl3`. On an Ubuntu release that uses a different binary package name, read the installed package name and candidate from that release first. The APT manual defines `--only-upgrade` for `install`; it limits the request to upgrades of installed packages. Use `--simulate` before the actual transaction. Read the resulting solver plan with the same configuration and privileges intended for the real change. The simulation disables locking, so a later execution can see a different system state.
+
+```console
+$ sudo apt-get --simulate install --only-upgrade libssl3
+```
+
+## Where package changes go wrong
 
 - **Confusing index refresh with upgrade.** `apt update` refreshes metadata. It does not install the available versions. Follow it with the reviewed upgrade operation.
 - **Using `dpkg` as a full dependency resolver.** It handles package archives but does not download and install missing dependencies. Use APT for repository resolution.
@@ -129,15 +146,15 @@ For a vendor-supplied `.deb`, do not treat `dpkg -i` as equivalent to `apt insta
 - **Running broad upgrades during a narrow patch window.** Check the proposed package set and removals. Limit the transaction to the approved scope where possible.
 - **Treating a successful install as service validation.** Check application health, service restarts, logs, and reboot needs after package changes.
 
-## Exam focus
-
+:::exam-lens Package manager behavior
 - Distinguish package index refresh from package installation and upgrade.
 - Choose APT or DNF based on the distribution and understand `dpkg`'s narrower role.
 - Inspect repository configuration and candidate origin before trusting a package source.
 - Explain the operational effect of a package hold and why it needs review.
 - Review dependency changes, removals, and service impact before confirming a transaction.
+:::
 
-## Summary
+## Package change evidence
 
 - Repository metadata informs package candidates, while installed-package databases record current state.
 - APT and DNF resolve repository packages and dependencies; `dpkg` does not fetch missing dependencies.

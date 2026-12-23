@@ -7,11 +7,11 @@ summary: Libvirt-Domains untersuchen, definieren, starten, stoppen und Fehler be
   Speicher geschützt werden.
 ---
 
-## Szenario
-
+:::brief Build-Gast fehlt nach dem Neustart
 Ein Softwareunternehmen betreibt eine kleine Build-Farm auf einem Linux-Virtualisierungshost, der mit libvirt verwaltet wird. Während eines Vorfalls wurde ein Gast aus einer XML-Datei gestartet, verschwand jedoch nach dem Neustart des Hosts. Die Systemadministration muss den vorgesehenen persistenten Gast wiederherstellen, seine virtuelle Hardware und Speicheranbindung überprüfen und vermeiden, die falsche Domain zu ändern.
+:::
 
-## Was Sie wissen müssen
+## Verbindungen, Definitionen und Gastlebenszyklus
 
 ### Libvirt-Verbindung und Domain-Lebenszyklus
 
@@ -39,7 +39,7 @@ Wenn ein laufender Gast nicht erreichbar ist, überprüfen Sie vor einem Neustar
 
 Vergleichen Sie bei Speicherproblemen die XML-Quelle mit dem Host-Speicherbestand und den aktuellen Protokollen. Fehlt eine Festplattenquelle, sollten Sie keine Ersatzquelle mit demselben Gastziel definieren, bevor die Daten bestätigt wurden. Nach einer Änderung des hostseitigen Pfads kann ein Gast im Wiederherstellungsmodus starten. Ein erfolgreicher Domain-Start allein belegt jedoch nicht, dass die richtige Festplatte angebunden ist. Halten Sie Domain-Name, UUID, Quelle und vorgesehene Änderung im Vorfallbericht fest.
 
-## So funktioniert es in der Praxis
+## Dauerhaften Build-Gast wiederherstellen
 
 Der Gast der Build-Farm wurde während eines Ausfalls von einem Operator mithilfe einer XML-Datei erstellt. Die aktuelle Administration überprüft vor Änderungen zunächst die Verbindung und den Bestand:
 
@@ -93,7 +93,13 @@ Erfordert ein Notfall den sofortigen Stopp, sollten Sie zunächst die Anwendungs
 | `destroy` | Ja, bei einer persistenten Domain | Wird sofort gestoppt | Dringender Stopp, wenn ein ordnungsgemäßes Herunterfahren nicht infrage kommt |
 | `undefine` | Entfernt die persistente Definition | Bedeutet nicht, dass die Festplattendaten sicher gelöscht werden können | Domain nach Prüfung von Speicher und Metadaten außer Betrieb nehmen |
 
-## Häufige Fehler
+Libvirt dokumentiert einen lokalen Testtreiber zur Übung von Befehlen. Er hält den simulierten Gastzustand im Arbeitsspeicher. `test:///default` stellt eine Verbindung zur integrierten Konfiguration her. Verwende für Übungen zum Gastlebenszyklus eine interaktive Sitzung mit `virsh -c test:///default`, damit die Verbindung zwischen Befehlen offen bleibt. Der Testtreiber startet keinen QEMU-Gast und greift nicht auf dessen Datenträger zu. Übe damit den Zusammenhang zwischen `uri`, `list --all` und der ausgewählten Verbindung, bevor du reale Gäste verwaltest.
+
+```console
+$ virsh -c test:///default list --all
+```
+
+## Domain-Auswahl und Risiken beim Stoppen
 
 - **Falsche Verbindungs-URI verwenden.** Bestätigen Sie URI und Berechtigungen, bevor Sie entscheiden, dass eine Domain fehlt, oder Lebenszyklusbefehle ausführen.
 - **Aktiv mit persistent verwechseln.** Prüfen Sie sowohl den Laufzeitstatus als auch, ob eine Definition für den Hoststart erhalten bleibt.
@@ -102,15 +108,15 @@ Erfordert ein Notfall den sofortigen Stopp, sollten Sie zunächst die Anwendungs
 - **`destroy` als normales Herunterfahren verwenden.** Damit wird sofort gestoppt, wodurch Schreibvorgänge oder Aufträge des Gasts unterbrochen werden können.
 - **Speicher nach dem Aufheben der Domain-Definition löschen.** Prüfen Sie Datenverantwortung, Sicherungen und Aufbewahrung getrennt vom Entfernen der libvirt-Definition.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Dauerhafte und transiente Domains
 - Unterscheiden Sie zwischen dem Definieren einer persistenten Domain und dem Erstellen eines temporären Laufzeitgasts.
 - Verwenden Sie `virsh`-Befehle zur Prüfung der ausgewählten Verbindung und des Domainstatus.
 - Lesen Sie die Domain-XML, um die Konfiguration von Arbeitsspeicher, CPU, Festplatten und Netzwerk zu prüfen.
 - Wählen Sie je nach Vorfall und Datenrisiko ein ordnungsgemäßes Herunterfahren oder einen sofortigen Stopp.
 - Erklären Sie, warum die XML-Validierung nicht nachweist, dass die Hostressourcen bereit sind.
+:::
 
-## Zusammenfassung
+## Gast und Dienst prüfen
 
 - Bestätigen Sie die libvirt-Verbindung, bevor Sie Gäste untersuchen oder ändern.
 - Persistente Definition und aktiver Laufzeitstatus sind voneinander unabhängige Eigenschaften.

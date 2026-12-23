@@ -27,6 +27,11 @@ sources:
   expect:
   - recommended to use systemctl daemon-reload
   - Each filesystem is described on a separate line
+- url: https://www.freedesktop.org/software/systemd/man/257/systemd-escape.html
+  title: "systemd-escape manual, systemd 257"
+  checked: '2026-12-23'
+  expect:
+  - "Appends the specified unit type suffix"
 review:
   expert:
     by: ''
@@ -38,11 +43,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Avoid waiting for network storage during boot
 A design studio keeps archived project files on an NFS server that is sometimes offline during maintenance. Workstations should mount the archive only when a user opens its directory, rather than delaying every boot while the server is unavailable. You configure a systemd automount point and make sure the first access triggers the corresponding mount.
+:::
 
-## What you need to know
+## Automount trigger, backing mount and dependencies
 
 ### Automount behavior
 
@@ -74,7 +79,7 @@ An idle timeout can let systemd attempt to unmount an idle filesystem. It is dis
 | systemd automount | First access to the path | Optional or infrequently used data |
 | Manual `mount` command | Administrator runs command | Short diagnostic or temporary use |
 
-## How it works in practice
+## Check the trigger and the resulting NFS mount
 
 For a simple NFS archive, an fstab record can ask systemd to create an automount unit. Confirm the NFS client tools, server export, access policy and network route independently. The example uses a documentation address and a dedicated mount directory; replace them with values approved for the environment.
 
@@ -109,7 +114,14 @@ The first status check may show the mount inactive because no access has trigger
 
 For a native unit design, ensure the `.automount` and `.mount` files use the exact same `Where=/srv/archive` target and escaped names. Enable or start the automount unit, not the mount unit, when deferred activation is the intent. Check `systemd-escape --path --suffix=automount /srv/archive` when deriving unfamiliar names.
 
-## Common pitfalls
+The systemd 257 automount manual requires the mount and automount units to be named after the path they control. Use `systemd-escape --path --suffix=automount` to derive a name when the path contains characters whose escaped forms are easy to miss. With `/srv/archive` the example produces `srv-archive.automount`. Derive the paired mount with `--suffix=mount`. Check the status of both before touching the directory because access to the path can trigger the NFS attempt.
+
+```console
+$ systemd-escape --path --suffix=automount /srv/archive
+srv-archive.automount
+```
+
+## Premature triggers and dependency loops
 
 - **Starting only the mount unit.** That mounts immediately; start the automount unit for access-triggered behavior.
 - **Mismatching the unit name and path.** Derive names from the absolute mount point and confirm `Where=`.
@@ -118,14 +130,14 @@ For a native unit design, ensure the `.automount` and `.mount` files use the exa
 - **Letting background probes trigger mounts unexpectedly.** Identify services that inspect the path and account for their waits.
 - **Using automount for mandatory boot data.** Required services need explicit availability handling and health checks.
 
-## Exam focus
-
+:::exam-lens Separate an automount from its mount
 - Explain how an automount unit activates its paired mount on access.
 - Match a mount path to the escaped `.automount` and `.mount` unit names.
 - Choose between boot-time and on-demand mounting based on service requirements.
 - Diagnose activation with unit status, logs and mount-table tools.
+:::
 
-## Summary
+## Record pre-access and post-access state
 
 - systemd automount units defer a mount until path access.
 - Each automount needs a matching mount unit for the same path.

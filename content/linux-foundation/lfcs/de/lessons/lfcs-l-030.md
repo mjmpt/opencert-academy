@@ -7,11 +7,11 @@ summary: Lokale Kontoänderungen anwenden und dabei Erwartungen an primäre und 
   berücksichtigen.
 ---
 
-## Szenario
-
+:::brief Ein Konto mit zwei freigegebenen Rollen
 Ein kleines Forschungslabor nimmt eine Analystin oder einen Analysten auf, die oder der eine persönliche Anmeldung und Lesezugriff auf ein gemeinsam genutztes Geräteprotokoll benötigt. Die Person soll ein eigenes Home-Verzeichnis besitzen, die standardmäßige interaktive Shell verwenden und der vorhandenen Gruppe `lab-readers` beitreten, ohne die für das Home-Verzeichnis verwendete primäre Gruppe zu ändern. Sie erstellen das Konto, gewähren die ergänzende Gruppenmitgliedschaft und überprüfen die resultierende Identität, bevor sich die Person anmeldet.
+:::
 
-## Was Sie wissen müssen
+## UIDs, Primärgruppen und Zusatzgruppen
 
 ### Lokale Kontodatensätze und numerische Identität
 
@@ -43,7 +43,7 @@ Numerische IDs sind bei gemeinsam genutztem Speicher und Sicherungen wichtig. Or
 | Home-Verzeichnis | `-m` erstellt es während `useradd` | Pfad, Anfangsdateien, Eigentümer und Berechtigungen müssen überprüft werden |
 | Anmelde-Shell | `-s` wählt das Programm aus, das bei der interaktiven Anmeldung gestartet wird | Bestimmt die übliche Befehlsumgebung des Benutzers |
 
-## So funktioniert es in der Praxis
+## Neues Konto anlegen und prüfen
 
 Das Ticket bestätigt, dass `lab-readers` eine lokale Gruppe ist, und verlangt das Konto `rchen`. Prüfen Sie zuerst, ob der Anmeldename oder die Gruppe bereits vorhanden ist. `getent` fragt die konfigurierte Name-Service-Ansicht ab. Das ist nützlich, wenn lokale Dateien nicht die einzige Quelle sind. Prüfen Sie jedes vorhandene Konto, bevor Sie versuchen, es zu erstellen.
 
@@ -86,7 +86,36 @@ Der Benutzer muss eine neue Anmeldesitzung starten, damit die aktualisierte List
 
 Klären Sie beim Offboarding vor dem Entfernen eines Kontos, ob Dateien aufbewahrt, übertragen oder archiviert werden müssen. Durch das Löschen eines Benutzers werden nicht automatisch alle Dateien auf allen eingehängten Dateisystemen gefunden und bereinigt. Suchen und dokumentieren Sie Eigentumsverhältnisse gemäß der Aufbewahrungsrichtlinie. Erzwingen Sie die Löschung nicht allein deshalb, weil für das Konto laufende Prozesse existieren. Ermitteln Sie die Workloads und beenden Sie sie über ihre üblichen Steuerungsmechanismen.
 
-## Häufige Fehler
+GNU coreutils dokumentiert einen Unterschied bei `id`. Mit einem Benutzernamen fragt es das genannte Konto ab. Ohne Namen gibt es die Zugangsdaten des laufenden Prozesses aus. Prüfe nach Ergänzung der Gruppenmitgliedschaft zuerst das Konto anhand seines Namens. Führe `id` danach in einer neuen Sitzung aus, um die Prozessgruppen zu prüfen. Eine ältere Shell kann noch die früheren Zugangsdaten besitzen.
+
+```oca-lab
+{
+  "id": "lfcs-030-account-check",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Beide Zusatzgruppen prüfen",
+  "prompt": "Schreibgeschützte Terminalsimulation nach Ergänzung der zweiten Gruppe.",
+  "promptText": "[learner@account-check ~]$",
+  "hostTitle": "learner@account-check:~",
+  "envBadge": "Simulation",
+  "welcome": "Schreibgeschützte Terminalsimulation nach Ergänzung der zweiten Gruppe.",
+  "tasks": [
+    {
+      "id": "lookup-groups",
+      "prompt": "UID, Primärgruppe und Zusatzgruppen des Kontos rchen anzeigen.",
+      "hint": "id mit dem Benutzernamen ausführen.",
+      "accept": [
+        "^id\\s+rchen$"
+      ]
+    }
+  ],
+  "commands": {
+    "id rchen": "uid=1204(rchen) gid=100(users) groups=100(users),1301(lab-readers),1302(lab-audit)"
+  }
+}
+```
+
+## Ersetzte Gruppen und alte Sitzungen
 
 - **Ergänzende Gruppen versehentlich ersetzen.** `usermod -G` legt die vollständige Liste fest. Verwenden Sie `-aG`, wenn eine Gruppe hinzugefügt und die bestehende Mitgliedschaft beibehalten werden soll.
 - **Annehmen, dass der Home-Pfad existiert.** Im Kontodatensatz kann ein Home-Verzeichnis eingetragen sein, das nicht erstellt wurde. Verwenden Sie `-m`, wenn die Erstellung erforderlich ist, und prüfen Sie das Verzeichnis anschließend.
@@ -95,15 +124,15 @@ Klären Sie beim Offboarding vor dem Entfernen eines Kontos, ob Dateien aufbewah
 - **Annehmen, dass Gruppenmitgliedschaft allein Zugriff gewährt.** Prüfen Sie den Verzeichniszugriff und die Dateimodi oder ACLs entlang des gesamten Pfads.
 - **Das Konto löschen, bevor die Dateien geprüft wurden.** Dateien außerhalb des Home-Verzeichnisses können weiterhin der UID gehören. Wenden Sie zuerst die Verfahren zur Aufbewahrung und Übertragung der Eigentümerschaft an.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Identitätsdatensatz und aktive Prozessrechte
 - Lesen Sie die Kontofelder in Passwd und unterscheiden Sie UID, primäre GID, Home-Verzeichnis und Shell.
 - Wählen Sie Optionen für die Erstellung des Home-Verzeichnisses sowie für primäre Gruppe und ergänzende Mitgliedschaften aus.
 - Behalten Sie bestehende ergänzende Gruppen bei, wenn eine neue Mitgliedschaft hinzugefügt wird.
 - Überprüfen Sie ein Konto über die Name-Service-Abfrage und Werkzeuge für numerische Identitäten.
 - Erklären Sie, warum eine Gruppenänderung eine neue Anmeldesitzung erfordern kann und warum sie die Dateieigentümerschaft nicht ändert.
+:::
 
-## Zusammenfassung
+## Tatsächlichen Kontozugriff überprüfen
 
 - Linux-Zugriffskontrollen verwenden numerische UIDs und GIDs, während Kontodatenbanken diese IDs Namen zuordnen.
 - Eine primäre Gruppe und ergänzende Gruppen erfüllen unterschiedliche Zwecke und werden mit unterschiedlicher Absicht geändert.

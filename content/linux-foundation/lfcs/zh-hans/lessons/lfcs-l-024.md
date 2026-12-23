@@ -6,11 +6,11 @@ title: 安全地使用 Git 检查并保留系统更改
 summary: 检查仓库状态、暂存选定路径，并恢复已跟踪文件而不丢弃无关工作。
 ---
 
-## 场景
-
+:::brief 暂存一项已批准的服务变更
 一名 Linux 管理员正在维护一个包含服务配置和辅助脚本的小型仓库。一项更改请求更新一个 systemd 单元，而另一项未提交的编辑则调整一份部署说明。在提交之前，管理员必须确定发生了哪些更改，只暂存获准的单元，并在出错时恢复内容而不擦除另一项编辑。
+:::
 
-## 需要了解的内容
+## 工作树、暂存区和仓库历史
 
 ### 仓库状态有三个有用区域
 
@@ -44,7 +44,7 @@ Git 会在 `HEAD` 中跟踪一个已提交快照、在索引中保存一个拟�
 | `git restore --staged FILE` | 从索引中移除一个路径 | 保留工作树编辑 |
 | `git restore FILE` | 用索引内容替换工作副本 | 可能丢弃未暂存的编辑 |
 
-## 实际操作方式
+## 提交前检查服务变更
 
 从仓库根目录开始并记录当前状态：
 
@@ -74,7 +74,36 @@ git restore --staged systemd/report.service
 
 当补丁意外为空时，检查文件是否被忽略、是否已暂存，或是否位于仓库之外。当状态报告重命名时，检查原路径和新路径。当状态报告存在未合并路径时，不要试图绕过冲突进行提交：检查相互竞争的版本，并有意解决文件冲突。解决后，暂存已解决的路径并检查暂存结果，以便索引记录解决后的内容。
 
-## 常见陷阱
+Git status 手册区分普通路径状态的两列。在模拟结果中，`M  systemd/report.service` 代表暂存区变更，` M deployment-notes.md` 代表未暂存的工作树变更。自动化流程需要稳定的格式时使用 `git status --porcelain=v1`，然后按路径查看暂存差异，核对准备提交的内容。
+
+```oca-lab
+{
+  "id": "lfcs-024-config-repo",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "读取暂存和未暂存状态",
+  "prompt": "只读终端模拟，两个状态列各有一个普通修改文件。",
+  "promptText": "[learner@config-repo ~]$",
+  "hostTitle": "learner@config-repo:~",
+  "envBadge": "模拟",
+  "welcome": "只读终端模拟，两个状态列各有一个普通修改文件。",
+  "tasks": [
+    {
+      "id": "porcelain-status",
+      "prompt": "打印稳定的版本 1 porcelain 状态。",
+      "hint": "使用 git status --porcelain=v1。",
+      "accept": [
+        "^git\\s+status\\s+\\-\\-porcelain=v1$"
+      ]
+    }
+  ],
+  "commands": {
+    "git status --porcelain=v1": " M deployment-notes.md\nM  systemd/report.service"
+  }
+}
+```
+
+## 可能丢弃变更的 Git 命令
 
 - **混淆已暂存和未暂存的更改。** 比较 `git diff` 和 `git diff --cached`。
 - **未经检查便暂存所有路径。** 只添加工单要求的路径或代码块。
@@ -83,14 +112,14 @@ git restore --staged systemd/report.service
 - **认为提交成功就验证了服务行为。** 应单独验证配置和服务健康状况。
 - **将仓库视为唯一备份。** 为系统数据保留经过批准的备份和恢复流程。
 
-## 考试重点
-
+:::exam-lens 选择工作树或暂存区操作
 - 阅读简短状态输出，并区分索引状态和工作树状态。
 - 使用适当的 diff 命令检查未暂存和已暂存的补丁。
 - 暂存选定文件并验证生成的索引。
 - 根据需要保留哪个副本，选择取消暂存或恢复路径。
+:::
 
-## 总结
+## 验证暂存的补丁
 
 - Git 将已提交内容、索引和工作树文件分开管理。
 - `git status` 和 `git diff` 的两种形式回答不同的问题。

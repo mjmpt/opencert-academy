@@ -6,11 +6,11 @@ title: Datenverkehr an einem Linux-Gateway filtern und übersetzen
 summary: Erstellen Sie eine minimale nftables-Richtlinie für weitergeleiteten Datenverkehr, Portumleitung und ausgehende Adressübersetzung.
 ---
 
-## Szenario
-
+:::brief Kontrollierter Verkehr über ein Standort-Gateway
 Ein kleines Verteilzentrum hat ein Linux-Gateway zwischen seinem Workstation-VLAN und einem Uplink. Workstations können das Gateway erreichen, aber keinen freigegebenen Software-Mirror. Im Änderungsauftrag soll das Gateway außerdem einen internen Statusdienst auf TCP-Port 8443 bereitstellen. Sie müssen den Paketpfad ermitteln, nur die erforderliche Weiterleitung erlauben und die Änderungen überprüfbar machen, bevor Sie sie laden.
+:::
 
-## Was Sie wissen müssen
+## Weiterleitung, Filterung und Übersetzung
 
 ### Filtern und Übersetzen lösen unterschiedliche Probleme
 
@@ -38,7 +38,7 @@ Die sysctl-Einstellung ist nicht die Firewall-Richtlinie. Durch Aktivieren der W
 
 Bei einer eingehenden Verbindung zu einem weitergeleiteten Dienst erreicht das Paket zunächst die Eingangschnittstelle des Gateways. Eine prerouting-NAT-Kette kann sein Ziel ändern. Die Routenabfrage wählt dann die interne Schnittstelle aus. Die forward-Filterkette entscheidet, ob dieses geroutete Paket passieren darf. Eine postrouting-Regel kann seine Quelle ändern, falls das Design dies erfordert. Die Antwort kehrt über das Gateway zurück, wo die Verbindungsverfolgung die Übersetzung rückgängig macht.
 
-Bei ausgehendem Workstation-Datenverkehr empfängt das Gateway das Paket an der LAN-Schnittstelle. Die forward-Kette erlaubt das ausgewählte Ziel und Protokoll. Eine Route wählt den Uplink aus. Anschließend kann Masquerading in postrouting die private Quelladresse durch die Uplink-Adresse ersetzen. Der empfangende Dienst sieht die übersetzte Adresse. Ist die Route falsch, kann NAT keine Erreichbarkeit herstellen. Verwirft der Filter den Datenstrom, kann NAT ihn nicht zulässig machen.
+Bei ausgehendem Workstation-Datenverkehr empfängt das Gateway das Paket an der LAN-Schnittstelle. Eine Routensuche wählt den Uplink aus. Die Forward-Kette prüft die gewählte Schnittstelle, das Ziel und das Protokoll. Anschließend kann Masquerading in Postrouting die private Quelladresse durch die Uplink-Adresse ersetzen. Der empfangende Dienst sieht die übersetzte Adresse. Ist die Route falsch, kann NAT keine Erreichbarkeit herstellen. Verwirft der Filter den Datenstrom, kann NAT ihn nicht zulässig machen.
 
 | Anforderung | Mechanismus | Typischer Hook oder Einstellung |
 |---|---|---|
@@ -49,7 +49,7 @@ Bei ausgehendem Workstation-Datenverkehr empfängt das Gateway das Paket an der 
 | Die aktuelle Quelladresse des Uplinks verwenden | Masquerade | NAT-Kette `postrouting` |
 | IPv4-Pakete zwischen Schnittstellen zulassen | Kernel-Einstellung für die Weiterleitung | `net.ipv4.ip_forward` |
 
-## So funktioniert es in der Praxis
+## Freigegebenes Gateway-Regelwerk prüfen
 
 Angenommen, `lan0` ist `10.24.8.0/24`, `wan0` ist der Uplink und der interne Statusserver ist `10.24.8.40`. Prüfen Sie zuerst Schnittstellen, Routen, aktuelle Regeln und den Weiterleitungsstatus. Speichern Sie den aktuellen Regelsatz im Änderungsprotokoll, bevor Sie ihn bearbeiten. Eine Regeldatei lässt sich sicherer überprüfen als eine Folge undokumentierter Einzelbefehle.
 
@@ -67,7 +67,8 @@ Ein minimales Beispiel veranschaulicht die Objekte und ihre Reihenfolge. Der tat
    chain forward {
      type filter hook forward priority filter; policy drop;
      iifname "lan0" oifname "wan0" ip saddr 10.24.8.0/24 ct state established,related accept
-     iifname "lan0" oifname "wan0" ip saddr 10.24.8.0/24 tcp dport 443 ct state new accept
+     iifname "wan0" oifname "lan0" ip daddr 10.24.8.0/24 ct state established,related accept
+     iifname "lan0" oifname "wan0" ip saddr 10.24.8.0/24 ip daddr 198.51.100.60 tcp dport 443 ct state new accept
      iifname "wan0" oifname "lan0" ip daddr 10.24.8.40 tcp dport 8443 ct state new accept
    }
  }
@@ -94,7 +95,13 @@ nft list table inet site_filter
 nft list table ip site_nat
 ```
 
-## Häufige Fehler
+Das Netfilter-Handbuch dokumentiert `nft --check` zur Prüfung von Befehlen ohne Anwendung der Änderung. Die Regel für neue ausgehende HTTPS-Verbindungen ist auf den freigegebenen Mirror unter der Dokumentationsadresse `198.51.100.60` begrenzt. Die Established-Regeln für beide Richtungen lassen weitere Pakete einer zugelassenen Verbindung passieren. Die Routenauswahl bestimmt den Ausgang, bevor der Forward-Filter das Paket prüft. Wende die geprüften Regeln über den zuständigen Firewall-Manager an und teste eine neue Verbindung zum Mirror und zum veröffentlichten Statusdienst samt Antwortpfad. Prüfe zusätzlich ein nicht zugelassenes Ziel.
+
+```console
+$ sudo nft --check --file site-gateway.nft
+```
+
+## Reihenfolge der Routenauswahl und Antwortverkehr
 
 - **Masquerading in der forward-Kette platzieren.** Es ist eine NAT-Aktion für postrouting. Platzieren Sie sie nach der Routenauswahl auf dem Ausgangspfad.
 - **Annehmen, dass eine accept-Regel das Routing aktiviert.** Die Kernel-Einstellung für die Weiterleitung muss IPv4-Weiterleitung ebenfalls erlauben.
@@ -103,14 +110,14 @@ nft list table ip site_nat
 - **Die Rückroute vergessen.** Die Antwort muss über das übersetzende Gateway zurückkommen, damit conntrack die Zuordnung rückgängig machen kann.
 - **Einen verwalteten Regelsatz ersetzen.** Ermitteln Sie zuerst den zuständigen Verwalter. Ein firewalld-Neuladen oder ein Netzwerkmanager kann manuell eingefügte Regeln überschreiben.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Passenden Paket-Hook wählen
 - Ermitteln Sie den Paket-Hook, der einer Filter- oder Übersetzungsanforderung entspricht.
 - Unterscheiden Sie DNAT, SNAT, Masquerade und Redirect anhand der geänderten Adresse und des Zielorts.
 - Erklären Sie, warum IP-Weiterleitung und eine Freigabe in der forward-Kette getrennte Steuerungen sind.
 - Lesen Sie den Paketpfad der Reihenfolge nach und ermitteln Sie, ob eine Route, ein Filter oder eine Übersetzung fehlt.
+:::
 
-## Zusammenfassung
+## Erlaubte und abgewiesene Verbindungen belegen
 
 - Filter erlauben oder verwerfen Datenverkehr; NAT schreibt Paketadressen oder -ports um.
 - DNAT ändert normalerweise ein Ziel vor dem Routing, während SNAT und Masquerade beim Verlassen des Systems wirken.

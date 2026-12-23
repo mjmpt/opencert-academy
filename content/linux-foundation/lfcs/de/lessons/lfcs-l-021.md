@@ -6,11 +6,11 @@ title: Swap sicher erstellen und aktivieren
 summary: Bereiten Sie eine Swap-Datei vor, aktivieren Sie sie und machen Sie die Konfiguration dauerhaft.
 ---
 
-## Szenario
-
+:::brief Begrenzte Swap-Kapazität für den Buchhaltungs-Host
 Ein kleiner Buchhaltungsserver meldet während seines Monatsabschluss-Exports Speicherdruck. Das Team hat eine dedizierte 2-GiB-Swap-Datei auf dem Root-Dateisystem als temporäre Kapazität genehmigt, bis eine RAM-Aufrüstung geplant werden kann. Sie müssen die Datei initialisieren, sie ohne Neustart aktivieren und sicherstellen, dass beim nächsten Systemstart dieselbe Datei verwendet wird.
+:::
 
-## Was Sie wissen müssen
+## Swap-Bereiche, Aktivierung und Prioritäten
 
 ### Zweck und Grenzen von Swap
 
@@ -47,7 +47,7 @@ Linux kann mehrere Swap-Bereiche verwenden. Die Option `pri=` in fstab oder ein 
 | Temporäre Aktivierung | Sofortiger Test oder Reaktion auf einen Vorfall | Nach einem Neustart verloren, sofern nicht dauerhaft konfiguriert |
 | fstab-Eintrag | Erneute Aktivierung beim Systemstart | Syntax überprüfen und mit `swapon -a` testen |
 
-## So funktioniert es in der Praxis
+## Backing-Datei und aktiven Swap prüfen
 
 Der Administrator prüft zuerst, ob auf dem vorgesehenen Dateisystem ausreichend Speicherplatz vorhanden und der Pfad noch nicht belegt ist. Die folgenden Befehle verwenden einen dedizierten Pfad und eine Größe von 2 GiB. Sie erfordern Root-Berechtigungen. Die Methode `fallocate` wird auf geeigneten Dateisystemen häufig unterstützt. Prüfen Sie vor der Verwendung dennoch die Anforderungen des lokalen Dateisystems.
 
@@ -80,7 +80,13 @@ Falls die Aktivierung einen Fehler meldet, prüfen Sie den genauen Pfad und die 
 
 Um die temporäre Kapazität später zu entfernen, ermitteln Sie zuerst, ob der Swap-Bereich verwendet wird. Deaktivieren Sie ihn, entfernen Sie den fstab-Eintrag, laden Sie die systemd-Konfiguration neu und löschen Sie die zugrunde liegende Datei erst, nachdem Sie bestätigt haben, dass der Eintrag entfernt wurde. Diese Reihenfolge verhindert einen späteren Systemstartfehler durch einen veralteten Verweis.
 
-## Häufige Fehler
+Laut util-linux-Handbuch zu `swapon` werden Swap-Dateien mit Löchern zurückgewiesen. Einige Dateisysteme behandeln vorab zugewiesene Bereiche als Löcher. Verwende auf Copy-on-Write-Speicher das dateisystemspezifische Swapfile-Verfahren oder ein freigegebenes Swap-Gerät. Bestimme vor der Wahl der Methode den Dateisystemtyp. Restriktive Dateirechte behandeln einen separaten Schutzaspekt. Gib bei der Änderungsdokumentation die Berichtsspalten ausdrücklich an.
+
+```console
+$ swapon --show=NAME,TYPE,SIZE,USED,PRIO
+```
+
+## Dateilayout und Speicherdruck
 
 - **`mkswap` mit der Aktivierung gleichsetzen.** Der Befehl bereitet nur die Metadaten vor. Führen Sie `swapon` aus und überprüfen Sie den aktiven Zustand.
 - **Auf das falsche Ziel schreiben.** Prüfen Sie vor der Initialisierung die genaue Datei oder das genaue Blockgerät.
@@ -89,14 +95,14 @@ Um die temporäre Kapazität später zu entfernen, ermitteln Sie zuerst, ob der 
 - **Annehmen, dass mehr Swap anhaltenden Speicherdruck behebt.** Prüfen Sie auch den Speicherverbrauch der Arbeitslast und die Speicherlatenz.
 - **Aktiven Swap unbedacht entfernen.** Prüfen Sie die aktuelle Nutzung und den verfügbaren RAM, bevor Sie `swapoff` ausführen.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Swap initialisieren, aktivieren und dauerhaft einrichten
 - Unterscheiden Sie die Initialisierung eines Swap-Bereichs von seiner Laufzeitaktivierung.
 - Konfigurieren Sie einen dauerhaften Swap-Eintrag mit den richtigen fstab-Feldern.
 - Überprüfen Sie nach einer Konfigurationsänderung den aktiven Swap mit Systemwerkzeugen.
 - Bewerten Sie das Risiko, bevor Sie einen Bereich deaktivieren, der aktive Seiten enthalten könnte.
+:::
 
-## Zusammenfassung
+## Aktiven Swap-Eintrag überprüfen
 
 - Swap kann über eine Datei oder ein Blockgerät bereitgestellt werden.
 - `mkswap` bereitet einen Bereich vor, `swapon` aktiviert ihn.

@@ -7,11 +7,11 @@ summary: Mit Live-Ereignisüberwachung sowie gezielten Prüfungen von Schnittste
   eingrenzen.
 ---
 
-## Szenario
-
+:::brief Schnittstelle ist aktiv, aber Verkehr scheitert
 Ein regionales Lager meldet, dass ein Linux-Bestandsserver zeitweise für jeweils einige Sekunden den Zugriff auf ein Subnetz verliert. Die Verbindung bleibt aktiv, und ein manueller erneuter Versuch ist oft erfolgreich. Die Bereitschaftsadministration muss den sich ändernden Netzwerkstatus des Kernels erfassen und feststellen, ob die Ursache bei der Schnittstelle, der Nachbarauflösung oder der Routenauswahl liegt.
+:::
 
-## Was Sie wissen müssen
+## Link-, Adress-, Routing- und Neighbor-Status
 
 ### Erstellen Sie ein mehrschichtiges Bild, bevor Sie etwas ändern
 
@@ -44,7 +44,7 @@ Verweist eine Route auf ein Gateway im lokalen Ethernet, prüfen Sie den Nachbar
 | Der Nachbareintrag hat den Status `FAILED` | Die Auflösung im lokalen Link hat den Nachbarn nicht bestätigt | VLAN, Peer-Adresse, doppelte Adresse und L2-Pfad |
 | Route und Nachbar sehen plausibel aus, TCP schlägt fehl | Lokale Pfadauswahl und Auflösung des nächsten Hops erscheinen plausibel | Firewall-Zähler, Paketerfassung, Listener und Rückroute |
 
-## So funktioniert es in der Praxis
+## Den fehlerhaften Pfad Schicht für Schicht prüfen
 
 Angenommen, der Bestandsserver verwendet `ens192`, hat die Adresse `198.51.100.18/24` und erreicht eine API unter `192.0.2.44` über das Gateway `198.51.100.1`. Laut Meldung treten die Ausfälle während einer nächtlichen Synchronisierung auf. Erfassen Sie den Status, bevor Sie die Synchronisierung starten:
 
@@ -77,7 +77,36 @@ Verwenden Sie für einen dienstspezifischen Test das tatsächliche Protokoll und
 
 Halten Sie die Belege eng begrenzt und zeitlich eingeordnet. Erfassen Sie Zähler vor und nach der Synchronisierung mit `ip -s link show dev ens192`; die Zählernamen und ihre Aussagekraft hängen vom Treiber ab. Vergleichen Sie Änderungen, statt einen hohen Gesamtzähler als Beweis für den aktuellen Vorfall zu behandeln. Bewahren Sie die Befehlsausgabe, UTC-Zeitstempel und das genaue Ziel auf. Reproduzieren Sie den Fehler einmal, wenn dies sicher ist, und beenden Sie dann die Überwachung, damit kein unbegrenztes Terminalprotokoll entsteht.
 
-## Häufige Fehler
+Das iproute2-Handbuch zu Neighbor-Einträgen definiert `FAILED` als ausgeschöpfte Neighbor-Probes. Der Status allein zeigt nicht, welches Gerät die Anfragen verworfen hat. Verwende nach `ip route get` für ein direkt erreichbares Ziel oder einen Next Hop `ip neigh get ADDRESS dev DEVICE`, um den konkreten Eintrag zu prüfen. Dokumentiere Route, Schnittstelle und Zeitstempel, bevor du den Cache änderst. In der Simulation wählt die Route `ens192`. Der Neighbor-Cache zeigt eine fehlgeschlagene Prüfung des direkt angeschlossenen Ziels.
+
+```oca-lab
+{
+  "id": "lfcs-011-link-check",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Fehlgeschlagenen Neighbor-Eintrag prüfen",
+  "prompt": "Schreibgeschützte Terminalsimulation. Die Route hat bereits ens192 ausgewählt.",
+  "promptText": "[learner@link-check ~]$",
+  "hostTitle": "learner@link-check:~",
+  "envBadge": "Simulation",
+  "welcome": "Schreibgeschützte Terminalsimulation. Die Route hat bereits ens192 ausgewählt.",
+  "tasks": [
+    {
+      "id": "read-neighbor",
+      "prompt": "Neighbor-Eintrag für 192.0.2.44 auf ens192 lesen.",
+      "hint": "ip neigh get ADDRESS dev DEVICE verwenden.",
+      "accept": [
+        "^ip\\s+neigh\\s+get\\s+192\\.0\\.2\\.44\\s+dev\\s+ens192$"
+      ]
+    }
+  ],
+  "commands": {
+    "ip neigh get 192.0.2.44 dev ens192": "192.0.2.44 dev ens192 FAILED"
+  }
+}
+```
+
+## Fehlschlüsse bei Carrier, Routen und Nachbarn
 
 - **`UP` als Beweis für eine funktionierende Verbindung behandeln.** Der Trägersignalstatus sagt wenig über Routing, Namensauflösung, Filterung oder die Remoteanwendung aus.
 - **Nur den endgültigen Host mit ping testen.** ICMP kann gefiltert werden, und eine erfolgreiche Antwort testet weder den Anwendungsport noch das Anwendungsprotokoll.
@@ -86,14 +115,14 @@ Halten Sie die Belege eng begrenzt und zeitlich eingeordnet. Erfassen Sie Zähle
 - **Annehmen, dass der Remotehost einen lokalen MAC-Eintrag hat.** Bei einem gerouteten Pfad wird der nächste Hop im lokalen Segment aufgelöst.
 - **Eine manuelle Routenänderung vornehmen, obwohl ein Manager die Konfiguration verwaltet.** Korrigieren Sie die dauerhafte Quelle und dokumentieren Sie temporäre Wiederherstellungsmaßnahmen.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Erreichbarkeit auf jeder Schicht belegen
 - Verwenden Sie Beobachtungen mit `ip`, um Probleme mit Schnittstelle, Adresse, Route und Nachbar voneinander abzugrenzen.
 - Überwachen Sie relevante Kernel-Ereignisse während eines intermittierenden Ausfalls und vergleichen Sie die Zeitstempel.
 - Erklären Sie, was Nachbarstatus anzeigen und was sie nicht beweisen.
 - Wählen Sie einen Test auf Protokollebene, der zum gemeldeten Dienst passt.
+:::
 
-## Zusammenfassung
+## Betroffenen Hop dokumentieren
 
 - Beginnen Sie mit der schreibgeschützten Statuserfassung auf den Ebenen Schnittstelle, Adresse, Route und Nachbar.
 - `ip monitor` erfasst Statusänderungen, die bei einer einmaligen Abfrage übersehen werden können.

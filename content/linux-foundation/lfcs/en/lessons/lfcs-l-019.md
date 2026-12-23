@@ -33,6 +33,11 @@ sources:
   expect:
   - mount and umount
   - /etc/fstab
+- url: https://man7.org/linux/man-pages/man8/e2fsck.8.html
+  title: "e2fsprogs e2fsck manual"
+  checked: '2026-12-23'
+  expect:
+  - "results printed by e2fsck are not valid"
 review:
   expert:
     by: ''
@@ -44,11 +49,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief A new disk for shipping manifests
 A regional food distributor adds a dedicated volume for scanned delivery manifests. The change ticket names a new virtual disk, but the host also has a database disk with similar capacity. You must identify the correct device, create a filesystem, mount it at the application path, and leave evidence that it will return after reboot.
+:::
 
-## What you need to know
+## Device identity, filesystem format and mount settings
 
 ### A filesystem is a structure on a device
 
@@ -80,7 +85,7 @@ A mount failure can come from several layers. The device may be absent, the file
 
 A journal helps a filesystem recover structural consistency after an unclean shutdown by recording metadata updates. It is not a backup and does not guarantee that recent application data is intact. Application-level consistency still depends on the application and its write behavior. A filesystem that mounts after recovery may still need database or application checks.
 
-## How it works in practice
+## Prepare and verify the manifests filesystem
 
 The administrator first checks the request against the live block inventory. Assume the approved device is `/dev/vdb`, with no partitions and a capacity matching the ticket. These commands are read-only inspection steps:
 
@@ -118,7 +123,7 @@ If `mount -a` reports an error, correct the entry before reboot. Do not proceed 
 
 If a later boot reports a filesystem problem, capture the device name, UUID, kernel messages, and service impact. Check whether the filesystem is mounted and whether the system has made it read-only. For a suspected ext4 issue, schedule an offline check and use the filesystem-specific documentation to choose repair options. Keep the device unmounted while performing a conventional repair. Afterward, review the checker result, mount the filesystem, and validate both capacity and application data.
 
-## Comparison
+### Comparison
 
 | Task | Appropriate tool or evidence | Operational concern |
 |---|---|---|
@@ -129,7 +134,13 @@ If a later boot reports a filesystem problem, capture the device name, UUID, ker
 | Check space | `df -h`, `df -i` | Blocks and inodes are different resources |
 | Check filesystem consistency | Filesystem-specific checker | Mount state and filesystem type govern safe procedure |
 
-## Common pitfalls
+The e2fsprogs manual documents a read-only check for ext filesystems using `e2fsck -n`. Run the check on an unmounted ext4 volume or an offline copy. Results collected while the filesystem is mounted can be invalid even if the command opens the device read-only. Substitute the verified volume path and record the tool's exit status and reported conditions before deciding whether a repair is warranted.
+
+```console
+$ sudo e2fsck -n /dev/vdb
+```
+
+## Format and repair hazards
 
 - **Formatting by capacity alone.** Similar-sized disks can serve unrelated applications. Match serial, attachment, UUID, and ticket data before writing.
 - **Using a changing device path in persistent configuration.** Prefer a verified UUID or label and confirm it identifies the intended filesystem.
@@ -138,14 +149,14 @@ If a later boot reports a filesystem problem, capture the device name, UUID, ker
 - **Treating a journal as an application backup.** Validate application data and use a separate backup strategy.
 - **Checking only free blocks.** Also inspect inode use when file creation fails despite apparently available capacity.
 
-## Exam focus
-
+:::exam-lens Create, mount and check
 - Select and verify a block device before creating a filesystem.
 - Distinguish filesystem creation, mounting, persistent configuration, and consistency checking.
 - Diagnose failed mounts using device, signature, mount point, and kernel evidence.
 - Choose block or inode checks based on the reported capacity symptom.
+:::
 
-## Summary
+## Record filesystem identity
 
 - `mkfs.<type>` creates filesystem structures and can overwrite data on the chosen target.
 - Verify device identity and signatures before formatting.

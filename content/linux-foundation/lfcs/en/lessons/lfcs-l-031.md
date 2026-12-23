@@ -8,18 +8,17 @@ title: Predicting and controlling a user's shell environment
 summary: Trace login and interactive startup files, then apply environment settings at the layer that owns them.
 origin: ai-draft
 sources:
-- url: https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html
-  title: Bash Reference Manual, Bash Startup Files
-  checked: '2026-12-13'
+- url: https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html#invocation
+  title: "Ubuntu 24.04 LTS Bash invocation manual"
+  checked: '2026-12-23'
   expect:
-  - "When Bash is invoked as an interactive login shell"
-  - "Invoked as an interactive non-login shell"
-- url: https://man7.org/linux/man-pages/man1/bash.1.html
-  title: bash(1), Invocation
-  checked: '2026-12-13'
-  expect:
-  - "After reading that file, it looks for"
   - "the first one that exists and is readable"
+  - "if that file exists"
+- url: https://man7.org/linux/man-pages/man1/bash.1.html#INVOCATION
+  title: "GNU Bash noninteractive startup"
+  checked: '2026-12-23'
+  expect:
+  - "looks for the variable BASH_ENV"
 review:
   expert:
     by: ''
@@ -31,11 +30,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief A maintenance shell cannot find OPS_BIN
 A regional support team reports that `OPS_BIN` is available after a console login but missing in commands run from a scheduled maintenance shell. The workstation image uses Bash, while a few service accounts use `/bin/sh`. The administrator needs to identify the shell startup path and place each setting where its intended sessions will read it.
+:::
 
-## What you need to know
+## Login startup, environment inheritance and exports
 
 ### Environment and profiles
 
@@ -67,7 +66,7 @@ Bash startup rules are not universal shell rules. A user whose login shell is `d
 | Service environment | Unit `Environment=` or an environment file | Applies to that service, independent of an administrator's shell |
 | Script requirement | Script assignment or caller environment | Explicit and repeatable; avoids profile assumptions |
 
-## How it works in practice
+## Reproduce the two launch environments
 
 The support team confirms that the interactive terminal runs Bash. The administrator checks the account and tests both shell modes as the affected user:
 
@@ -96,7 +95,14 @@ For a service, put the setting in that service’s configuration instead. An adm
 
 When a value appears in one session but not another, compare the process type, shell, login status, parent process, and environment. Check whether a setting is exported, whether a later file overwrites it, and whether the session was started after the edit. For a scheduled task, inspect its own configuration and command rather than adding interactive setup to every user profile. This narrows the fix to the component that owns the environment.
 
-## Common pitfalls
+The GNU Bash manual documents how a noninteractive shell looks for `BASH_ENV` in its inherited environment and can read the identified file. The diagnostic below removes the inherited `OPS_BIN` and `BASH_ENV` for one command, keeping the rest of the environment. Compare that baseline with the scheduled job's approved invocation. Do not copy interactive login setup into a job simply to make the two environments look similar. Put the required variable in the job's controlled configuration or wrapper.
+
+```console
+$ env -u OPS_BIN -u BASH_ENV bash -c 'printf "%s\n" "${OPS_BIN-unset}"'
+unset
+```
+
+## Files that apply to other shell modes
 
 - **Editing `.bash_profile` and expecting every terminal to read it.** Many terminal emulators start interactive non-login shells, which read `.bashrc`. Check the shell mode and connect the files intentionally if needed.
 - **Assuming all three Bash login files are cumulative.** Bash uses the first readable file in the documented order. Consolidate or deliberately source settings rather than scattering duplicate definitions.
@@ -105,14 +111,14 @@ When a value appears in one session but not another, compare the process type, s
 - **Expecting a running shell to reload automatically.** Startup files are read when a shell starts. Open a new session or source the appropriate file, then verify.
 - **Treating Bash rules as rules for every shell.** Inspect the account shell and program invocation before selecting a startup file.
 
-## Exam focus
-
+:::exam-lens Select the intended startup context
 - Distinguish a login shell from an interactive non-login shell and identify the Bash files each reads.
 - Explain why exporting a variable matters when a child process needs it.
 - Choose between user profiles, system-wide login configuration, service configuration, and explicit script settings.
 - Verify a change in a newly launched process rather than relying on the file contents alone.
+:::
 
-## Summary
+## Verify a new process sees the value
 
 - Bash startup behavior depends on whether the shell is a login shell, interactive, or invoked as `sh`.
 - A login Bash reads `/etc/profile` and then the first readable user login file in its search order.

@@ -7,11 +7,11 @@ summary: Wählen Sie cron oder systemd-Timer anhand der Laufzeitanforderungen de
   der Umgebung und der Protokollierungsanforderungen aus.
 ---
 
-## Szenario
-
+:::brief Ein wöchentlicher Export mit verpasstem Termin
 Ein Unternehmen für medizinische Abrechnungen erhält jede Nacht einen Export von einem Partner. Der Auftrag muss als eingeschränktes Dienstkonto ausgeführt werden, Protokolle für das Bereitschaftsteam schreiben und nach einem Neustart während Wartungsarbeiten wieder anlaufen. Der vorherige Administrator hat einen Befehl in die Crontab von root eingetragen, doch er schlug unbemerkt fehl, weil er von einer Variablen der interaktiven Shell und einem relativen Pfad abhängig war.
+:::
 
-## Was Sie wissen müssen
+## Zeitpläne mit Cron und systemd-Timern
 
 ### Einen Scheduler für den Auftrag auswählen
 
@@ -47,7 +47,7 @@ Der Auftrag sollte Startzeit, Abschlussstatus und genügend Kontext protokollier
 | Ausführungsstatus prüfen | Cron-Protokolle und befehlsspezifische Ausgabe | `systemctl`, Dienststatus und Journal |
 | Intervall nach Aktivierung oder Systemstart | Üblicherweise mit Kalenderfeldern dargestellt | Monotone Timer-Direktiven wie `OnBootSec=` |
 
-## So funktioniert es in der Praxis
+## Nächsten Exporttermin prüfen
 
 Erstellen Sie für einen wöchentlichen Partnerexport zunächst ein Skript, das absolute Pfade verwendet, die Eingabe überprüft, in eine temporäre Ausgabe schreibt und die fertige Datei atomar umbenennt. Führen Sie das Skript vor der Zeitplanung als vorgesehenes Konto aus. Wenn Sie cron verwenden, bearbeiten Sie die Crontab dieses Kontos, statt eine undokumentierte Zeile in den Zeitplan von root einzufügen:
 
@@ -101,7 +101,15 @@ $ journalctl -u partner-export.service --since today
 
 Der manuelle Dienststart prüft die Ausführung, aber nicht den Kalenderausdruck. Mithilfe der Timer-Auflistung lässt sich der nächste Auslöser prüfen. Sehen Sie sich nach dem tatsächlichen geplanten Lauf das Journal an und überprüfen Sie den entstandenen Export mit der Anwendung, die ihn verarbeitet. Wenn ein verpasstes Zeitfenster keinen verspäteten Export auslösen soll, lassen Sie das Nachholverhalten weg und dokumentieren Sie diese Entscheidung. Wenn jedes Intervall wichtig ist, speichern Sie den Arbeitsstatus in der Anwendung, statt anzunehmen, dass ein Scheduler jedes verstrichene Zeitintervall erneut ausführt.
 
-## Häufige Fehler
+Prüfe den Zeitplan mit der Kalenderanalyse aus systemd 257, ohne eine Woche zu warten oder den Auftrag zu starten. Die ausdrückliche Angabe von UTC und ein fester Bezugspunkt machen den nächsten Termin im Beispiel eindeutig. Das Beispiel zeigt zwei Zeilen der Ausgabe. Die obige Timer-Datei nutzt Ortszeit, weil der Ausdruck keine Zeitzone angibt. Ist die Partnerfrist in UTC vereinbart, hänge auch im `OnCalendar=`-Ausdruck des Timers UTC an und überprüfe die geladene Konfiguration separat.
+
+```console
+$ systemd-analyze calendar --base-time='2026-12-23 00:00:00 UTC' 'Mon *-*-* 02:15:00 UTC'
+Normalized form: Mon *-*-* 02:15:00 UTC
+    Next elapse: Mon 2026-12-28 02:15:00 UTC
+```
+
+## Fehler bei Zeitplanung und Ausführung
 
 - **Annehmen, dass cron die interaktive Umgebung hat.** Möglicherweise verwendet cron ein eingeschränktes `PATH` und `/bin/sh`. Verwenden Sie absolute Pfade und legen Sie erforderliche Werte explizit fest.
 - **Tagesfelder falsch auslegen.** Eingeschränkte Felder für den Tag des Monats und den Wochentag können mit ODER-Verhalten übereinstimmen. Prüfen Sie die tatsächliche Ausführungshäufigkeit.
@@ -110,15 +118,15 @@ Der manuelle Dienststart prüft die Ausführung, aber nicht den Kalenderausdruck
 - **`Persistent=true` als Wiederholung jedes verpassten Laufs behandeln.** Es löst nach einem verpassten Kalenderereignis eine Aktivierung aus, erzeugt aber keinen Rückstand aus allen verpassten Ereignissen.
 - **Die Fehlerbenachrichtigung nicht testen.** Führen Sie den Auftrag unter dem Zielkonto aus und überprüfen Sie Protokolle, Alarme, Berechtigungen und Ausgabeprüfung.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Cron-Umgebung und Timer-Aktivierung
 - Einen angeforderten Zeitplan in die korrekten Cron-Felder oder einen systemd-Kalenderausdruck übertragen.
 - Eine Benutzer-Crontab von einer systemweiten Crontab unterscheiden, die ein Benutzernamefeld enthält.
 - Erklären, warum Cron-Befehle eine explizite Umgebung und absolute Pfade benötigen.
 - systemd-Timer auswählen, wenn die Ausführung als Dienst dargestellt und überwacht werden soll.
 - Das Nachholverhalten und die Genauigkeitsgrenzen von Kalender-Timern beschreiben.
+:::
 
-## Zusammenfassung
+## Zeitpunkt des Exports dokumentieren
 
 - Cron und systemd-Timer planen Befehle, doch der Auftrag muss weiterhin Fehler, Überschneidungen und unvollständige Ausführungen handhaben.
 - Cron führt Befehle mit einer festgelegten Ausführungsidentität und einer eingeschränkten Umgebung aus. Legen Sie Pfade und erforderliche Variablen daher explizit fest.

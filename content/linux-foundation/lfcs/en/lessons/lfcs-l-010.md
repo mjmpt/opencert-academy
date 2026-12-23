@@ -11,11 +11,13 @@ summary: Configure the host's approved time service, diagnose unsynchronized sou
 origin: ai-draft
 sources:
 - url: https://chrony-project.org/doc/4.6/chronyc.html
-  title: chronyc command reference
-  checked: 2026-12-13
+  title: chronyc command reference, chrony 4.6
+  checked: 2026-12-23
   expect:
   - The system clock is synchronised to the NTP clock
   - This command displays information about the current time sources
+  - maximum allowed remaining correction
+  - maximum allowed skew
 - url: https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html
   title: timedatectl manual
   checked: 2026-12-13
@@ -32,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Audit timestamps diverge
 A regional logistics company reports that a Linux file server's audit timestamps differ from a trusted source by several minutes. The system uses chrony, but a recent firewall change may have blocked its time sources. You must check synchronization, restore access to an approved source, and avoid a disruptive clock jump while active jobs are running.
+:::
 
-## What you need to know
+## Wall clock, time sources and synchronization
 
 ### Clock, timezone, and synchronization are distinct
 
@@ -76,7 +78,7 @@ Use approved organizational sources, such as internal NTP servers, when policy r
 
 Time synchronization also depends on network policy. A source may resolve but be unreachable, or packets may leave without replies. Check resolver state, route selection, host firewall, network firewall, and service logs in that order. Avoid opening broad firewall access; allow only the approved time traffic and source scope specified by the network team.
 
-## How it works in practice
+## Measure chrony recovery
 
 A maintenance ticket identifies `ntp01.office.example` and `ntp02.office.example` as approved sources. The host runs chrony. Begin with current state and service status:
 
@@ -110,7 +112,13 @@ For a system using systemd-timesyncd instead, inspect `timedatectl timesync-stat
 
 Finally, record the source and observed status in the ticket. Compare a UTC timestamp from the host with an independent trusted reference. Keep timezone changes separate: if the clock is synchronized but users see an unexpected local display, correct the timezone policy rather than changing the synchronization sources.
 
-## Common pitfalls
+The chrony 4.6 command reference documents `waitsync` for checking synchronization against limits. This example makes up to 30 checks at a two-second interval, allows at most 50 milliseconds of remaining correction, and leaves the skew limit unset with zero. Its failure exit status tells the automation that the synchronization requirement was not met. Pair it with `chronyc sources -v` to confirm that the selected source is approved. Choose the correction limit to match the service's acceptance criteria.
+
+```console
+$ chronyc waitsync 30 0.05 0 2
+```
+
+## Clock jumps and source misdiagnosis
 
 - **Changing timezone to fix drift.** Timezone alters local display; it does not synchronize the system clock.
 - **Assuming an active daemon is synchronized.** Confirm a selected source and tracking status.
@@ -119,15 +127,15 @@ Finally, record the source and observed status in the ticket. Compare a UTC time
 - **Adding public sources against site policy.** Use the approved internal source list.
 - **Restarting repeatedly without checking the path.** Resolve DNS, routing, firewall, and service evidence in sequence.
 
-## Exam focus
-
+:::exam-lens Interpret time correction evidence
 - Determine which time synchronization service manages the clock.
 - Read source selection and synchronization status using the daemon's tools.
 - Separate time drift from timezone display errors.
 - Choose gradual correction or a controlled step based on operational risk.
 - Verify source reachability and synchronization after configuration changes.
+:::
 
-## Summary
+## Record synchronization after the change
 
 - A timezone changes presentation, while NTP synchronization disciplines the clock.
 - Identify the active daemon before changing time configuration.

@@ -20,6 +20,12 @@ sources:
   expect:
   - aggregating multiple network interfaces
   - either hot standby or load balancing services
+- url: https://www.kernel.org/doc/html/v6.12/networking/bonding.html
+  title: "Linux 6.12 Ethernet bonding guide"
+  checked: '2026-12-23'
+  expect:
+  - "miimon only checks for the device"
+  - "/proc/net/bonding"
 review:
   expert:
     by: ''
@@ -31,11 +37,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Keep a host connected when an uplink fails
 A regional warehouse runs two Linux virtualization hosts, each with two Ethernet ports connected to managed switches. A maintenance ticket asks for guest machines to share a Layer 2 segment and for a cable failure not to isolate the host. The administrator must decide which links belong in a bridge, which belong in a bond, and how to prove the change before closing the window.
+:::
 
-## What you need to know
+## Bridging, bonding and failure detection
 
 ### A bridge forwards Ethernet frames
 
@@ -71,7 +77,7 @@ Commands such as `ip link` can inspect or change live interfaces. A distribution
 | Require switch aggregation configuration | Not for ordinary local bridging, though topology still matters | Required for modes such as 802.3ad |
 | Carry host IP configuration | Possible on the bridge interface | Possible on the bond if it is not attached under a bridge |
 
-## How it works in practice
+## Build and verify a bridged bond
 
 A virtualization host uses `enp2s0` and `enp3s0` for a redundant uplink. The network team confirms active-backup behavior on two switch ports. The bridge `br0` will connect the host and guest interfaces to the warehouse VLAN. First inspect names and ownership. On a system using NetworkManager, examine its active connections and device status with `nmcli`; do not assume an interface name based on another host.
 
@@ -81,7 +87,7 @@ For a disposable or console-accessible lab, the live topology can be represented
 ip -br link
 ip -br address
 ip route
-ip link add bond0 type bond mode active-backup
+ip link add bond0 type bond mode active-backup miimon 100
 ip link set enp2s0 master bond0
 ip link set enp3s0 master bond0
 ip link set bond0 up
@@ -98,7 +104,13 @@ Verify the bridge membership with `bridge link show`. Verify the bond mode, acti
 
 During the approved window, disconnect one member link or administratively disable its switch port with the network team's coordination. Check that the bond selects the expected surviving member and that a guest retains service. Restore the link, verify recovery, and record timestamps. Do not perform a failure test on a production uplink without a maintenance approval and an independent management path.
 
-## Common pitfalls
+The Linux 6.12 bonding guide documents the carrier monitor configured by `miimon`. The exercise sets a 100 millisecond interval. A cable removal can drop carrier, while an upstream switching failure can leave carrier up. Observe active member selection and use an authorized end-to-end check during the cutover. The bonding driver reports member information in `/proc/net/bonding/bond0` once the bond exists.
+
+```console
+$ cat /proc/net/bonding/bond0
+```
+
+## Layer 2 loops and failover limits
 
 - **Putting the host address on a bridge member.** Move Layer 3 settings to the bridge when the host participates on that bridged segment.
 - **Treating a bond as a bridge.** A bond combines links; guest attachment and Layer 2 forwarding still need a bridge.
@@ -107,14 +119,14 @@ During the approved window, disconnect one member link or administratively disab
 - **Changing remote management links without rollback.** Arrange console access or a tested rollback before moving addresses.
 - **Trusting a saved profile without checking live state.** Inspect the active device, routes, bridge membership, and bond status after activation.
 
-## Exam focus
-
+:::exam-lens Select a bridge or bond
 - Identify a Linux bridge as a Layer 2 frame-forwarding device.
 - Choose a bond when multiple physical links must appear as one logical interface.
 - Distinguish failover modes from aggregation modes and account for switch requirements.
 - Diagnose the live relationship among physical ports, bond, bridge, host address, and guest interfaces.
+:::
 
-## Summary
+## Capture the failover evidence
 
 - A bridge connects Layer 2 ports and forwards Ethernet frames.
 - A bond combines physical links according to a configured mode.

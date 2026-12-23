@@ -6,11 +6,11 @@ title: 安全地构建和扩展 LVM 数据卷
 summary: 沿 PV、VG 和 LV 各层追踪磁盘，确认容量和设备身份后，再扩展已挂载的文件系统。
 ---
 
-## 场景
-
+:::brief 扩展归档卷
 一家小型托管公司收到警报，提示 `/srv/archive` 已使用 92%。它是虚拟磁盘上的 LVM 逻辑卷，存储团队已为虚拟机连接了第二块磁盘。变更单要求你增加容量，同时不影响现有文件系统，也不选错磁盘。
+:::
 
-## 需要了解的内容
+## LVM 设备、extent 和文件系统
 
 ### LVM 各层
 
@@ -42,7 +42,7 @@ LVM 元数据备份不是数据备份。应继续使用系统常规的文件系�
 | LV | `lvs`、`lvdisplay` | `lvcreate`、`lvextend` |
 | 文件系统和挂载 | `findmnt`、`df -hT` | 文件系统专用扩容操作 |
 
-## 实际操作
+## 分阶段扩展已挂载归档
 
 假设存储团队确认 `/dev/disk/by-id/virtio-data-02` 是一块全新的空白 80 GiB 磁盘。当前的 `/srv/archive` 文件系统是位于 `/dev/vg_archive/lv_archive` 上的 XFS。以下步骤会在每个破坏性操作边界前暂停。初始化或修改磁盘的命令需要 root 权限，只有在确认设备身份后才能运行。
 
@@ -85,7 +85,36 @@ findmnt --target /srv/archive
 
 如果 LV 扩展成功但文件系统扩容失败，不要盲目重复之前的步骤。额外的 LV 容量仍然已分配，可以继续调查。检查文件系统类型、挂载状态、工具是否可用以及内核消息。如果 PV 操作失败，请检查设备和 LVM 报告，再考虑尝试强制选项。如果担心选错磁盘，请停止所有修改操作，并将稳定 ID 与虚拟化清单核对。
 
-## 常见问题
+LVM 的 `lvs` 手册介绍报表字段及 `devices` 列。在模拟清单中，一个逻辑卷跨越 `/dev/vdb` 和 `/dev/vdc`。同一个 LV 的不同输出行可以表示不同的分段。使用 `--segments` 并指定 `seg_size` 查看每段大小。比较块分配与已挂载文件系统时，只记录一次 LV 总大小。
+
+```oca-lab
+{
+  "id": "lfcs-017-archive",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "读取归档 LV 的物理映射",
+  "prompt": "只读终端模拟。括号中的数字表示物理 extent 偏移量。",
+  "promptText": "[learner@archive ~]$",
+  "hostTitle": "learner@archive:~",
+  "envBadge": "模拟",
+  "welcome": "只读终端模拟。括号中的数字表示物理 extent 偏移量。",
+  "tasks": [
+    {
+      "id": "segments",
+      "prompt": "列出 vg_archive/lv_archive 的分段大小和设备。",
+      "hint": "使用 lvs --segments 和 -o lv_name,seg_size,devices。",
+      "accept": [
+        "^lvs\\s+\\-\\-segments\\s+\\-o\\s+lv_name,seg_size,devices\\s+vg_archive/lv_archive$"
+      ]
+    }
+  ],
+  "commands": {
+    "lvs --segments -o lv_name,seg_size,devices vg_archive/lv_archive": "  LV         SSize   Devices\n  lv_archive 100.00g /dev/vdb(0)\n  lv_archive  60.00g /dev/vdc(0)"
+  }
+}
+```
+
+## 设备误选与扩展不完整
 
 - **初始化第一块陌生磁盘。** 在运行 `pvcreate` 之前，先核对稳定 ID、容量、签名和挂载情况。
 - **以为 VG 会扩展 LV。** `vgextend` 会增加存储池容量。`lvextend` 会将容量分配给逻辑卷。
@@ -94,14 +123,14 @@ findmnt --target /srv/archive
 - **将 VG 当作冗余机制。** 将磁盘合并成存储池本身并不能保护数据免受成员磁盘故障的影响。
 - **使用强制标志来忽略意外警告。** 继续操作前，先查明设备为何显示为已初始化或正忙。
 
-## 考试重点
-
+:::exam-lens PV、VG、LV 和文件系统层的空间
 - 沿文件系统、LV、VG、PV 和块设备追踪已挂载目录。
 - 判断容量在 VG 中是否可用，还是必须先通过其他 PV 添加容量。
 - 区分扩展 LV 与扩展其上的文件系统。
 - 执行会写入 LVM 元数据的命令前，先检查目标设备。
+:::
 
-## 总结
+## 验证新容量与挂载
 
 - PV 向 VG 提供区段，LV 为文件系统或其他块设备使用方分配区段。
 - 添加 PV 会增加 VG 容量，但不会扩展现有 LV。

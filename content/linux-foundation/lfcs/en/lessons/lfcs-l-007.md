@@ -20,6 +20,12 @@ sources:
   expect:
   - podman volume is a set of subcommands that manage volumes
   - Create a new volume.
+- url: https://docs.podman.io/en/v5.4.2/markdown/podman-inspect.1.html
+  title: "podman inspect reference, Podman 5.4.2"
+  checked: '2026-12-23'
+  expect:
+  - "ImageName"
+  - "low-level information"
 review:
   expert:
     by: ''
@@ -31,11 +37,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Persist data for a rootless status service
 A small hosting provider needs to run a new status dashboard on a Linux server that already hosts customer services. The dashboard must restart after maintenance and retain its database when the container is replaced. The change ticket also requires the service to run without broad host privileges and provides a rollback path.
+:::
 
-## What you need to know
+## Container storage, privileges and lifecycle
 
 ### Container engine and image
 
@@ -61,7 +67,7 @@ Run an application as its intended non-root user when the image supports it. Avo
 | Bind mount | A specific host directory must be shared | Confirm path, write access, label and backup scope |
 | Container writable layer | Disposable cache or temporary runtime files | Expect data to disappear when the container is removed |
 
-## How it works in practice
+## Run and inspect the status container
 
 The hosting provider first creates a dedicated service account and confirms that rootless Podman works on the host. A rootless service may need subordinate UID and GID mappings on the distribution. The operator tests these prerequisites before the change window instead of discovering them during outage recovery.
 
@@ -101,7 +107,41 @@ If the health endpoint fails, compare logs, port mapping, volume permissions, an
 
 For an update, pull and review the intended image, then recreate the container using the same volume. Keep the prior image identifier and change record until the service is accepted. A rollback recreates the container from the previous approved image while preserving the database volume. Back up the volume using a tested procedure before a database migration, because retaining the volume does not protect it from application-level schema changes or corruption.
 
-## Common pitfalls
+The Podman 5.4.2 inspect reference includes a Go template example for `ImageName`. Apply that field to the status service and compare the reported reference with the intended source. A matching mutable tag still cannot identify exact image content. Record the approved image identifier or digest separately when precise rollback matters. Use a typed inspection command when a volume and a container share the same name. The output below is simulated for the illustrative registry and service name.
+
+```console
+$ podman container inspect --format '{{.ImageName}}' status-ui
+registry.example.net/ops/status-ui:2.4
+```
+
+```oca-lab
+{
+  "id": "lfcs-007-status",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Check the container image source",
+  "prompt": "Read-only terminal simulation for Podman 5.4.2.",
+  "promptText": "[learner@status ~]$",
+  "hostTitle": "learner@status:~",
+  "envBadge": "Simulation",
+  "welcome": "Read-only terminal simulation for Podman 5.4.2.",
+  "tasks": [
+    {
+      "id": "inspect-image",
+      "prompt": "Inspect status-ui and print only the image name.",
+      "hint": "Use podman container inspect with --format and the ImageName field shown above.",
+      "accept": [
+        "^podman\\s+container\\s+inspect\\s+--format\\s+(?:'\\{\\{\\.ImageName\\}\\}'|\\\"\\{\\{\\.ImageName\\}\\}\\\")\\s+status-ui$"
+      ]
+    }
+  ],
+  "commands": {
+    "podman container inspect --format {{.ImageName}} status-ui": "registry.example.net/ops/status-ui:2.4"
+  }
+}
+```
+
+## Host paths, labels and port binding
 
 - **Writing persistent data only into the container layer.** Removing or recreating the container discards that layer. Mount a named volume or a deliberate host directory for state.
 - **Publishing a port on all interfaces by habit.** Bind to the required address and verify firewall policy. A local reverse proxy often needs only loopback access.
@@ -110,15 +150,15 @@ For an update, pull and review the intended image, then recreate the container u
 - **Assuming image tags never change.** Record the selected version or digest and re-review image provenance before an update.
 - **Deleting an old container before recording its configuration.** Inspect the settings and retain the image and run configuration needed for recovery.
 
-## Exam focus
-
+:::exam-lens Image, container and persistent data
 - Distinguish an image from a container and identify which data persists after container removal.
 - Choose between named volumes and bind mounts based on ownership and host administration requirements.
 - Inspect container state, logs, ports, and configuration to locate a startup failure.
 - Reduce exposure by using least privilege and limiting published ports and host mounts.
 - Describe an update and rollback that preserve application data while changing the image.
+:::
 
-## Summary
+## Prove the service and its storage are correct
 
 - Containers isolate processes and filesystems while sharing the host kernel.
 - A named volume or bind mount preserves data beyond the container writable layer.

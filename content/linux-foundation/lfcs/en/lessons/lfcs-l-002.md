@@ -25,6 +25,11 @@ sources:
   checked: '2026-12-13'
   expect:
   - report a snapshot of the current processes
+- url: https://www.freedesktop.org/software/systemd/man/257/systemctl.html
+  title: "systemctl manual, systemd 257"
+  checked: '2026-12-23'
+  expect:
+  - "start rate limit counter"
 review:
   expert:
     by: ''
@@ -36,11 +41,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief A failed payroll service and a surviving helper
 A regional payroll application stops accepting connections shortly after a planned configuration update. The service unit reports a failure, while a helper process remains visible and consumes CPU. The administrator must determine whether the unit failed to start, whether its main process exited, and whether a safe restart will preserve useful diagnostic evidence.
+:::
 
-## What you need to know
+## Unit state and process evidence
 
 ### A service is more than a process
 
@@ -73,7 +78,7 @@ The systemd service `Type=` setting tells the manager when startup has reached i
 
 Before a restart, preserve a useful status snapshot and relevant journal interval. Confirm whether the service is stateful and whether a restart interrupts active work. Inspect `Restart=`, start limits, dependencies, and recent configuration edits. If the binary exits immediately, repeated restarts can create noise and obscure the first useful error. Resolve the cause, then restart once and verify both manager state and application behavior.
 
-## How it works in practice
+## Follow the payroll failure through the journal
 
 The payroll ticket names `payroll-api.service` and reports failure at 14:05 UTC. The administrator first captures unit state and recent messages:
 
@@ -109,7 +114,45 @@ The configuration error is corrected and validated using the application’s own
 
 The final ticket records the first failure message, the configuration correction, the process cleanup, the restart time, and the health check result. This order matters. If an operator restarts first and gathers evidence later, transient logs may rotate or the failure condition may disappear. A concise evidence record helps distinguish a successful recovery from a temporary green state followed by another crash.
 
-## Common pitfalls
+The systemd 257 manual distinguishes the configured unit files from the unit configuration loaded in the manager. After a unit definition or drop-in changes, `systemctl daemon-reload` reloads the definitions and rebuilds dependencies. A change to the application's own configuration follows the application reload or restart procedure. In the payroll ticket, compare `systemctl cat` with `systemctl show` before assuming the manager has read the on-disk files. If start throttling blocks a restart, use `systemctl reset-failed` only after preserving the original failure and correcting the cause. That command resets the per-unit start rate and service restart counters.
+
+```oca-lab
+{
+  "id": "lfcs-002-payroll",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Inspect a stopped systemd service",
+  "prompt": "Read-only terminal simulation. A failed payroll start left a nonzero result and no tracked main PID.",
+  "promptText": "[learner@payroll ~]$",
+  "hostTitle": "learner@payroll:~",
+  "envBadge": "Simulation",
+  "welcome": "Read-only terminal simulation. A failed payroll start left a nonzero result and no tracked main PID.",
+  "tasks": [
+    {
+      "id": "show",
+      "prompt": "Display the service properties ActiveState, SubState, MainPID and Result.",
+      "hint": "Use systemctl show with -p before each property, in the order listed.",
+      "accept": [
+        "^systemctl\\s+show\\s+payroll\\-api\\.service\\s+\\-p\\s+ActiveState\\s+\\-p\\s+SubState\\s+\\-p\\s+MainPID\\s+\\-p\\s+Result$"
+      ]
+    },
+    {
+      "id": "journal",
+      "prompt": "Read messages for payroll-api.service from the current boot without a pager.",
+      "hint": "Use journalctl -u payroll-api.service -b --no-pager.",
+      "accept": [
+        "^journalctl\\s+\\-u\\s+payroll\\-api\\.service\\s+\\-b\\s+\\-\\-no\\-pager$"
+      ]
+    }
+  ],
+  "commands": {
+    "systemctl show payroll-api.service -p ActiveState -p SubState -p MainPID -p Result": "MainPID=0\nResult=exit-code\nActiveState=failed\nSubState=failed",
+    "journalctl -u payroll-api.service -b --no-pager": "Dec 23 14:05:07 payroll payroll-api[2481]: config: missing backend_url\nDec 23 14:05:07 payroll systemd[1]: payroll-api.service: Failed with result 'exit-code'."
+  }
+}
+```
+
+## Service signals and escalation
 
 - **Treating a process name as identity.** Confirm PID, executable, user, parent, and unit ownership before acting.
 - **Using `SIGKILL` first.** Try the manager’s stop path or graceful termination so the application can clean up.
@@ -118,14 +161,14 @@ The final ticket records the first failure message, the configuration correction
 - **Ignoring `Type=`.** Read the unit type before deciding whether a short-lived or forked process is abnormal.
 - **Restarting before saving evidence.** Capture status and the relevant journal window before changing the service state.
 
-## Exam focus
-
+:::exam-lens Process control and readiness
 - Inspect a service’s active state, main PID, result, unit definition, and logs.
 - Relate process hierarchy and resource usage to a failed or degraded service.
 - Choose a manager operation or signal appropriate to the target and recovery stage.
 - Distinguish process existence from service readiness and application health.
+:::
 
-## Summary
+## Prove the payroll service has recovered
 
 - A systemd unit tracks lifecycle state; `ps` inspects process snapshots.
 - Unit state, main PID, process tree, and logs should be read together.

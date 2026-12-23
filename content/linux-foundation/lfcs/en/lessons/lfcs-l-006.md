@@ -23,6 +23,12 @@ sources:
   - domain XML
   - memory
   - disk
+- url: https://libvirt.org/drvtest.html
+  title: "Libvirt test driver documentation"
+  checked: '2026-12-23'
+  expect:
+  - "test:///default"
+  - "state in memory"
 review:
   expert:
     by: ''
@@ -34,11 +40,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief A build guest disappears after reboot
 A software company runs a small build farm on a Linux virtualization host managed by libvirt. A guest was started from an XML file during an incident, but it disappeared after the host rebooted. The systems administrator must restore the intended persistent guest, check its virtual hardware and storage attachment, and avoid changing the wrong domain.
+:::
 
-## What you need to know
+## Connections, definitions and guest lifecycle
 
 ### Libvirt connection and domain lifecycle
 
@@ -66,7 +72,7 @@ When a running guest is unavailable, inspect its console, virtual NIC, bridge or
 
 For storage faults, compare the XML source with host storage inventory and recent logs. If a disk source is missing, avoid defining a replacement source with the same guest target without confirming the data. A guest may boot into recovery after a host-side path change, but a successful domain start alone does not establish that the correct disk is attached. Record the domain name, UUID, source, and intended change in the incident record.
 
-## How it works in practice
+## Restore the persistent build guest
 
 The build farm guest was created during an outage by an operator using an XML file. The current administrator checks the connection and inventory before changing anything:
 
@@ -120,7 +126,13 @@ If an emergency requires immediate stopping, first consider application consiste
 | `destroy` | Yes for a persistent domain | Stops immediately | Urgent stop when graceful shutdown is not viable |
 | `undefine` | Removes persistent definition | Does not itself mean disk data is safe to delete | Retire a domain after reviewing storage and metadata |
 
-## Common pitfalls
+Libvirt documents a local test driver for command practice. The driver maintains mock guest state in memory and `test:///default` connects to its built-in configuration. For lifecycle practice use the interactive `virsh -c test:///default` session so its connection stays open between commands. This upstream driver does not boot a QEMU guest or operate on a real disk. Use it to learn the relationship between `uri`, `list --all`, and the selected connection before running real guest administration commands.
+
+```console
+$ virsh -c test:///default list --all
+```
+
+## Domain selection and stop risks
 
 - **Using the wrong connection URI.** Confirm the URI and permissions before deciding a domain is missing or issuing lifecycle commands.
 - **Confusing active with persistent.** Check both runtime state and whether a definition is retained for host startup.
@@ -129,15 +141,15 @@ If an emergency requires immediate stopping, first consider application consiste
 - **Using `destroy` as a normal shutdown.** It is an immediate stop and can interrupt guest writes or jobs.
 - **Deleting storage after undefining a guest.** Confirm data ownership, backups, and retention separately from removing the libvirt definition.
 
-## Exam focus
-
+:::exam-lens Persistent and transient domains
 - Distinguish defining a persistent domain from creating a transient runtime guest.
 - Use `virsh` inspection commands to check the selected connection and domain state.
 - Read domain XML for memory, CPU, disk, and network configuration.
 - Choose graceful shutdown or immediate stop based on the incident and data risk.
 - Explain why XML validation does not establish that host resources are ready.
+:::
 
-## Summary
+## Verify the guest and its service
 
 - Confirm the libvirt connection before inspecting or changing guests.
 - Persistent definition and active runtime state are independent properties.

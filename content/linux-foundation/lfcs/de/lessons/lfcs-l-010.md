@@ -7,11 +7,11 @@ summary: Den zugelassenen Zeitdienst des Hosts konfigurieren, nicht synchronisie
   von der Anzeige der Zeitzone unterscheiden.
 ---
 
-## Szenario
-
+:::brief Abweichende Audit-Zeitstempel
 Ein regionales Logistikunternehmen meldet, dass die Audit-Zeitstempel eines Linux-Dateiservers um mehrere Minuten von einer vertrauenswürdigen Quelle abweichen. Das System verwendet chrony, aber möglicherweise hat eine kürzlich vorgenommene Firewall-Änderung dessen Zeitquellen blockiert. Sie müssen die Synchronisierung prüfen, den Zugriff auf eine zugelassene Quelle wiederherstellen und einen störenden Zeitsprung vermeiden, während aktive Aufträge ausgeführt werden.
+:::
 
-## Was Sie wissen müssen
+## Systemzeit, Zeitquellen und Synchronisierung
 
 ### Uhr, Zeitzone und Synchronisierung sind unterschiedliche Dinge
 
@@ -51,7 +51,7 @@ Verwenden Sie zugelassene Quellen der Organisation, etwa interne NTP-Server, wen
 
 Die Zeitsynchronisierung hängt auch von den Netzwerkrichtlinien ab. Eine Quelle kann aufgelöst, aber nicht erreichbar sein, oder Pakete können das System verlassen, ohne dass Antworten eintreffen. Prüfen Sie in dieser Reihenfolge den Resolverstatus, die Routenauswahl, die Host-Firewall, die Netzwerk-Firewall und die Dienstprotokolle. Öffnen Sie die Firewall nicht pauschal. Lassen Sie nur den zugelassenen Zeitverkehr und den vom Netzwerkteam festgelegten Quellbereich zu.
 
-## Praktische Vorgehensweise
+## Synchronisierung mit chrony messen
 
 Ein Wartungsticket weist `ntp01.office.example` und `ntp02.office.example` als zugelassene Quellen aus. Der Host verwendet chrony. Beginnen Sie mit dem aktuellen Status und dem Dienststatus:
 
@@ -85,7 +85,13 @@ Prüfen Sie bei einem System mit systemd-timesyncd stattdessen `timedatectl time
 
 Dokumentieren Sie abschließend die Quelle und den beobachteten Status im Ticket. Vergleichen Sie einen UTC-Zeitstempel des Hosts mit einer unabhängigen, vertrauenswürdigen Referenz. Behandeln Sie Änderungen der Zeitzone getrennt: Wenn die Uhr synchronisiert ist, Nutzer aber eine unerwartete Ortszeit sehen, korrigieren Sie die Zeitzonenrichtlinie, statt die Synchronisierungsquellen zu ändern.
 
-## Häufige Fehler
+Die Befehlsreferenz von chrony 4.6 dokumentiert `waitsync` zur Prüfung der Synchronisierung gegen Grenzwerte. Das Beispiel prüft bis zu 30-mal in Abständen von zwei Sekunden. Es erlaubt höchstens 50 Millisekunden verbleibende Zeitkorrektur und lässt die Grenze für die Frequenzunsicherheit mit Null ungesetzt. Ein Fehlerstatus zeigt einer Automatisierung, dass die Synchronisierungsanforderung nicht erfüllt wurde. Prüfe mit `chronyc sources -v`, ob die gewählte Quelle zugelassen ist. Der Grenzwert für die Zeitkorrektur muss zum Abnahmekriterium des Dienstes passen.
+
+```console
+$ chronyc waitsync 30 0.05 0 2
+```
+
+## Zeitsprünge und falsch eingeordnete Zeitquellen
 
 - **Zeitzone ändern, um eine Abweichung zu korrigieren.** Die Zeitzone verändert die Anzeige der Ortszeit, synchronisiert aber nicht die Systemuhr.
 - **Annehmen, ein aktiver Daemon sei synchronisiert.** Bestätigen Sie eine ausgewählte Quelle und den Nachführungsstatus.
@@ -94,15 +100,15 @@ Dokumentieren Sie abschließend die Quelle und den beobachteten Status im Ticket
 - **Öffentliche Quellen entgegen den Standortrichtlinien hinzufügen.** Verwenden Sie die zugelassene Liste interner Quellen.
 - **Wiederholt neu starten, ohne den Netzwerkpfad zu prüfen.** Klären Sie nacheinander DNS, Routing, Firewall und Dienststatus.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Nachweise zur Zeitkorrektur auswerten
 - Ermitteln, welcher Zeitsynchronisierungsdienst die Uhr steuert.
 - Quellenauswahl und Synchronisierungsstatus mit den Werkzeugen des Daemons ablesen.
 - Zeitabweichungen von Fehlern bei der Anzeige der Zeitzone unterscheiden.
 - Das Risiko für den Betrieb berücksichtigen und zwischen allmählicher Korrektur und kontrolliertem Zeitsprung wählen.
 - Nach Konfigurationsänderungen die Erreichbarkeit der Quelle und die Synchronisierung überprüfen.
+:::
 
-## Zusammenfassung
+## Synchronisierung nach der Änderung festhalten
 
 - Eine Zeitzone ändert die Darstellung, während die NTP-Synchronisierung die Uhr steuert.
 - Den aktiven Daemon ermitteln, bevor Sie die Zeitkonfiguration ändern.

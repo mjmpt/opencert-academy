@@ -6,11 +6,11 @@ title: Einen systemd-Dienst erstellen und Fehler beheben
 summary: Eine Service-Unit erstellen und aktivieren sowie Startfehler anhand des systemd-Status und der Journal-Ausgabe nachverfolgen.
 ---
 
-## Szenario
-
+:::brief Inventar-Empfänger als Dienst verwalten
 Ein regionaler Lebensmittelhändler betreibt auf einem Linux-Server einen kleinen Wareneingangsdienst. Der Dienst funktioniert, wenn ein Mitarbeiter ihn über eine Shell startet, kehrt nach einem Neustart jedoch nicht zurück, und seine Fehlerausgabe verschwindet, sobald die Sitzung geschlossen wird. Das Betriebsteam benötigt laut Ticket einen verwalteten Dienst mit einem klaren Startergebnis und aussagekräftigen Fehlerdaten.
+:::
 
-## Was Sie wissen müssen
+## Diensttyp, Start und Installation
 
 Eine Service-Unit beschreibt, wie systemd einen Prozess startet und überwacht. Die Unit-Datei nennt die ausführbare Datei, bei Bedarf deren Arbeitsverzeichnis und Identität, Abhängigkeiten sowie das Verhalten nach dem Beenden. Für ein herkömmliches, dauerhaft laufendes Programm, das im Vordergrund bleibt, ist `Type=exec` nützlich, da systemd einen Startfehler meldet, wenn bereits die Ausführung der Binärdatei fehlschlägt. `Type=simple` geht davon aus, dass der Prozess unmittelbar nach dem Start ausgeführt wird, bevor systemd bestätigt hat, dass der Aufruf von `execve()` erfolgreich war. Verwenden Sie einen Typ, der die Bereitschaft berücksichtigt, nur wenn das Programm das Benachrichtigungsprotokoll implementiert. Ein Daemon, der sich selbst in den Hintergrund verschiebt, benötigt möglicherweise `Type=forking`, doch ein Vordergrundmodus lässt sich im Allgemeinen einfacher überwachen.
 
@@ -28,7 +28,7 @@ Dass eine Unit-Datei vorhanden ist, bedeutet nicht, dass systemd sie geladen hat
 | Zustand prüfen | Geladenen Zustand und aktuellen Status anzeigen | `systemctl status inventory-receiver.service` |
 | Unit-Protokolle lesen | Dienstmeldungen untersuchen | `journalctl -u inventory-receiver.service` |
 
-## Praktische Funktionsweise
+## Receiver-Unit prüfen und starten
 
 Der Wareneingangsdienst ist unter `/opt/inventory/bin/receiver` installiert, liest Dateien aus `/var/lib/inventory/incoming` und läuft unter einem dedizierten Konto `inventory`. Der Paketadministrator hat dieses Konto bereits erstellt und ihm Zugriff auf das Datenverzeichnis gewährt. Eine lokale Unit kann wie folgt erstellt werden:
 
@@ -66,7 +66,38 @@ Starten Sie bei einem Fehler den Dienst nicht wiederholt neu, bevor Sie Belege g
 
 Wenn ein Dienst nach wiederholten Fehlern sein Startlimit erreicht hat, löscht `systemctl reset-failed inventory-receiver.service` den gespeicherten Fehlerzustand und den Zähler für die Startrate. Die Ursache wird dadurch nicht behoben. Korrigieren Sie zuerst den Binärdateipfad, die Konfiguration, Berechtigungen oder Abhängigkeit und setzen Sie anschließend den Zustand zurück und starten Sie den Dienst. Verwenden Sie `systemctl disable`, um die Aktivierung beim Systemstart zu entfernen. Das Deaktivieren stoppt einen aktuell laufenden Dienst nicht, sofern es nicht mit `--now` kombiniert wird.
 
-## Häufige Fehler
+Die Dokumentation von systemd 257 beschreibt `systemd-analyze verify` zur Prüfung von Unit-Dateien vor der Installation. Der Befehl kann unbekannte Direktiven, fehlende erforderliche Units und fehlende oder nicht ausführbare Programme melden. Führe ihn auf einem repräsentativen Test-Host mit dem vorgesehenen Receiver-Programm und seinen Unit-Abhängigkeiten aus. Teste danach den Dienst unter seinem konfigurierten Konto. Die Prüfung der Datei belegt weder Zugriff auf das Eingangsverzeichnis noch die Verarbeitung einer Beispieldatei. Vergleiche den simulierten Vorabfehler mit dem Pfad in `ExecStart=`.
+
+```oca-lab
+{
+  "id": "lfcs-025-inventory",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Fehlendes ExecStart-Programm finden",
+  "prompt": "Terminalsimulation einer Testkonfiguration mit fehlendem Programm. Es wird keine Unit installiert oder gestartet.",
+  "promptText": "[learner@inventory ~]$",
+  "hostTitle": "learner@inventory:~",
+  "envBadge": "Simulation",
+  "welcome": "Terminalsimulation einer Testkonfiguration mit fehlendem Programm. Es wird keine Unit installiert oder gestartet.",
+  "tasks": [
+    {
+      "id": "verify-unit",
+      "prompt": "Vorabprüfung auf der lokalen Kopie ausführen.",
+      "hint": "systemd-analyze verify ./inventory-receiver.service verwenden.",
+      "accept": [
+        "^systemd\\-analyze\\s+verify\\s+\\./inventory\\-receiver\\.service$"
+      ]
+    }
+  ],
+  "scripts": {
+    "systemd-analyze": {
+      "stderr": "inventory-receiver.service: Command /opt/inventory/bin/receiver is not executable: No such file or directory"
+    }
+  }
+}
+```
+
+## Ausführungssyntax und Neustartgrenzen
 
 - **`daemon-reload` vergessen.** Der Manager verwendet möglicherweise weiterhin seine zuvor geladene Definition. Laden Sie die Definition nach jeder Änderung an der Unit-Datei neu.
 - **Aktivieren und Starten verwechseln.** Die Aktivierung betrifft den künftigen Start beim Systemstart. Starten fordert die sofortige Aktivierung an. Verwenden Sie `enable --now`, wenn beides gewünscht ist.
@@ -75,14 +106,14 @@ Wenn ein Dienst nach wiederholten Fehlern sein Startlimit erreicht hat, löscht 
 - **Automatische Neustarts hinzufügen, ohne die Protokolle zu prüfen.** Neustartschleifen können den ersten aussagekräftigen Fehler verschleiern und Startratenbegrenzungen auslösen. Untersuchen Sie den ersten Fehler, bevor Sie es erneut versuchen.
 - **`After=` als Abhängigkeit behandeln.** Die Reihenfolge steuert den Ablauf nur, wenn beide Units Teil der Transaktion sind. Fügen Sie die Abhängigkeit separat hinzu, falls erforderlich.
 
-## Prüfungsfokus
-
+:::exam-lens Unit laden und Anwendung auf Bereitschaft prüfen
 - Unterscheiden Sie zwischen der Installation einer Unit, dem Neuladen des Managers, dem sofortigen Start und der Aktivierung beim Systemstart.
 - Wählen Sie den Diensttyp danach aus, ob die Anwendung im Vordergrund bleibt, einen Fork ausführt oder ihre Bereitschaft meldet.
 - Verwenden Sie Status und auf die Unit gefilterte Journal-Ausgaben, um Startfehler einzugrenzen.
 - Beachten Sie, dass eine Neustartrichtlinie bei der Wiederherstellung nach einem Fehler hilft, aber keine fehlerhafte ausführbare Datei, Berechtigungen oder Konfiguration korrigiert.
+:::
 
-## Zusammenfassung
+## Nachweise aus Unit und Anwendung
 
 - Eine systemd-Service-Unit legt fest, wie ein Prozess gestartet wird und wie der Manager ihn überwacht.
 - `daemon-reload` liest geänderte Definitionen ein; `start` und `enable` haben unterschiedliche Auswirkungen.

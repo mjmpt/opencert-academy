@@ -7,11 +7,11 @@ summary: Einen nächsten Hop auswählen, eine Route sicher einrichten und den vo
   Hosts dauerhaft konfigurieren.
 ---
 
-## Szenario
-
+:::brief Neues Subnetz benötigt eine spezifische Route
 Ein Warehouse-Server wurde in ein neues Subnetz verschoben, und das Betriebsteam meldet, dass ein Anwendungsnetzwerk vom Überwachungshost aus nicht erreichbar ist. Das Standardgateway verarbeitet weiterhin den Internetverkehr, daher würde sein Austausch andere Dienste unterbrechen. Sie müssen die Routenauswahl untersuchen, eine spezifische Route über den richtigen Router hinzufügen und sie mithilfe des für die Netzwerkkonfiguration des Systems zuständigen Dienstes dauerhaft einrichten.
+:::
 
-## Was Sie wissen müssen
+## Präfixauswahl und Policy Routing
 
 ### Eine Route beschreibt ein Ziel und einen Pfad
 
@@ -40,7 +40,7 @@ Bevorzugen Sie ein spezifisches Zielpräfix gegenüber einer Standardroute. Eine
 | Standardroute | Ziele ohne spezifischere Übereinstimmung | Allgemein ausgehenden Verkehr an einen vorgelagerten Router senden |
 | Route in einer Richtlinientabelle | Durch Regeln ausgewählte Pakete | Pfade nach Quelle, Markierung oder Routingdomäne trennen |
 
-## So funktioniert es in der Praxis
+## Pfad zum entfernten Netz prüfen
 
 Ein Überwachungshost verwendet `192.0.2.25/24` auf `ens192`. Der Router unter `192.0.2.1` ermöglicht den Zugriff auf das Anwendungsnetzwerk `198.51.100.0/24`. Der Host hat bereits eine Standardroute über diesen Router, aber die gewünschte Route wird ausdrücklich hinzugefügt, damit die Änderung begrenzt und sichtbar bleibt. Prüfen Sie zuerst die Adresse, alle Routen und den vom Kernel gewählten Pfad zu einem repräsentativen Ziel.
 
@@ -76,7 +76,36 @@ ip route show
 
 Verwenden Sie beim Entfernen einer Route genau die von `ip route show` angezeigten Attribute. Ist der Netzwerkmanager für die Route zuständig, entfernen Sie auch dessen dauerhafte Einstellung oder setzen Sie sie zurück. Andernfalls kann er den Eintrag erneut installieren und beim nächsten Vorfall Verwirrung verursachen. Vergewissern Sie sich nach dem Rollback, dass die Standardroute und nicht zugehörige verbundene Netzwerke unverändert geblieben sind.
 
-## Häufige Fehler
+Der iproute2-Befehl `ip route get` ermittelt den Pfad zu einem Ziel mit der Routenauswahl des Kernels. Gib `from` an, wenn der Test eine Anwendung mit fester lokaler Adresse darstellen soll und quellbasierte Regeln greifen können. Der gewählte Pfad belegt den Lookup. Prüfe Datenverkehr und Rückweg separat. Die Terminalausgabe unten ist für ein bereits eingerichtetes Schulungsnetz simuliert.
+
+```oca-lab
+{
+  "id": "lfcs-014-route-check",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Route zum freigegebenen Ziel auflösen",
+  "prompt": "Schreibgeschützte Simulation des Routing-Lookups.",
+  "promptText": "[learner@route-check ~]$",
+  "hostTitle": "learner@route-check:~",
+  "envBadge": "Simulation",
+  "welcome": "Schreibgeschützte Simulation des Routing-Lookups.",
+  "tasks": [
+    {
+      "id": "route-for-app",
+      "prompt": "Route zu 198.51.100.42 mit der Quelle 192.0.2.20 ermitteln.",
+      "hint": "ip route get DESTINATION from SOURCE verwenden.",
+      "accept": [
+        "^ip\\s+route\\s+get\\s+198\\.51\\.100\\.42\\s+from\\s+192\\.0\\.2\\.20$"
+      ]
+    }
+  ],
+  "commands": {
+    "ip route get 198.51.100.42 from 192.0.2.20": "198.51.100.42 from 192.0.2.20 via 192.0.2.1 dev ens192 uid 1000\n    cache"
+  }
+}
+```
+
+## Fehler bei Next Hop, Metrik und Rücknahme
 
 - **Die Standardroute wegen eines einzelnen fehlenden Subnetzes ersetzen.** Fügen Sie ein spezifisches Präfix hinzu, damit nicht zugehörige Ziele ihren bestehenden Pfad beibehalten.
 - **Einen nicht erreichbaren nächsten Hop auswählen.** Prüfen Sie, ob sich das Gateway auf einer verbundenen Verbindung befindet oder absichtlich als On-Link konfiguriert ist.
@@ -85,15 +114,15 @@ Verwenden Sie beim Entfernen einer Route genau die von `ip route show` angezeigt
 - **Routing mit Weiterleitung verwechseln.** Die eigene Route eines Servers aktiviert nicht das Routing von Verkehr für andere Hosts.
 - **Den Rückweg ignorieren.** Vergewissern Sie sich, dass das Zielnetzwerk eine Route zurück zur ursprünglichen Quelle hat.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Konfigurierte Routen und Pfad zum Ziel
 - Eine Route lesen und Ziel, nächsten Hop, Schnittstelle und Metrik bestimmen.
 - Eine spezifische Route auswählen, statt den Standardpfad unnötig zu ändern.
 - Die Ausgabe der Routensuche verwenden, um den vom Kernel ausgewählten Pfad zu einem Ziel zu bestätigen.
 - Eine vorübergehende Kernelroute von der dauerhaften Konfiguration des Netzwerkmanagers unterscheiden.
 - Policy Routing und Erreichbarkeit des Rückwegs prüfen, wenn eine Route korrekt erscheint, der Verkehr aber fehlschlägt.
+:::
 
-## Zusammenfassung
+## Route und Dienst überprüfen
 
 - Routen ordnen Zielpräfixen einen nächsten Hop oder ein Ausgabegerät zu.
 - Im Allgemeinen liefert das längste passende Präfix die spezifischste Übereinstimmung für ein Ziel.

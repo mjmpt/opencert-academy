@@ -6,11 +6,11 @@ title: 诊断进程并管理 systemd 服务
 summary: 从单元状态追踪服务的进程、日志、资源使用情况和受控恢复。
 ---
 
-## 场景
-
+:::brief 薪资服务故障与残留的辅助进程
 一次计划中的配置更新后不久，某区域工资核算应用停止接受连接。服务单元报告失败，但一个辅助进程仍然可见并消耗 CPU。管理员必须确定单元是否启动失败、主进程是否已退出，以及安全重启是否会保留有用的诊断证据。
+:::
 
-## 需要了解的内容
+## 服务单元状态和进程证据
 
 ### 服务不只是一个进程
 
@@ -43,7 +43,7 @@ systemd 服务的 `Type=` 设置告知管理器，启动何时达到定义的里
 
 重启前，先保存有用的状态快照和相关时间段的日志。确认服务是否为有状态服务，以及重启是否会中断正在进行的工作。检查 `Restart=`、启动限制、依赖项和最近的配置修改。如果二进制文件立即退出，反复重启会产生大量干扰信息，并掩盖第一个有用的错误。找出原因并解决后，再重启一次，并验证管理器状态和应用行为。
 
-## 实际操作
+## 用 journal 跟踪薪资服务故障
 
 工资核算工单标明服务名称为 `payroll-api.service`，并报告其于 14:05 UTC 发生故障。管理员首先捕获单元状态和最近的消息：
 
@@ -79,7 +79,45 @@ $ systemctl status payroll-api.service
 
 最终工单记录了第一条故障消息、配置修正、进程清理、重启时间和健康检查结果。这个顺序很重要。如果操作员先重启、之后才收集证据，临时日志可能会轮转，或故障状态可能已经消失。简明的证据记录有助于区分真正成功的恢复与暂时变绿后再次崩溃的情况。
 
-## 常见误区
+systemd 257 手册区分磁盘上的服务单元文件与服务管理器中加载的配置。更改服务单元定义或 drop-in 后，`systemctl daemon-reload` 会重新加载定义并重建依赖关系。应用自身配置的变更应按该应用的重载或重启流程执行。在薪资服务工单中，对照 `systemctl cat` 和 `systemctl show`，确认管理器是否已读取磁盘文件。如果启动频率限制阻止重启，先保存原始故障信息并修正原因，再使用 `systemctl reset-failed`。该命令重置服务单元的启动频率和服务重启计数器。
+
+```oca-lab
+{
+  "id": "lfcs-002-payroll",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "检查已停止的 systemd 服务",
+  "prompt": "只读终端模拟。薪资服务启动失败，留下异常结果，且没有受跟踪的主进程 PID。",
+  "promptText": "[learner@payroll ~]$",
+  "hostTitle": "learner@payroll:~",
+  "envBadge": "模拟",
+  "welcome": "只读终端模拟。薪资服务启动失败，留下异常结果，且没有受跟踪的主进程 PID。",
+  "tasks": [
+    {
+      "id": "show",
+      "prompt": "显示服务的 ActiveState、SubState、MainPID 和 Result 属性。",
+      "hint": "用 systemctl show，按所列顺序为每个属性指定 -p。",
+      "accept": [
+        "^systemctl\\s+show\\s+payroll\\-api\\.service\\s+\\-p\\s+ActiveState\\s+\\-p\\s+SubState\\s+\\-p\\s+MainPID\\s+\\-p\\s+Result$"
+      ]
+    },
+    {
+      "id": "journal",
+      "prompt": "不通过分页器读取本次启动中 payroll-api.service 的消息。",
+      "hint": "使用 journalctl -u payroll-api.service -b --no-pager。",
+      "accept": [
+        "^journalctl\\s+\\-u\\s+payroll\\-api\\.service\\s+\\-b\\s+\\-\\-no\\-pager$"
+      ]
+    }
+  ],
+  "commands": {
+    "systemctl show payroll-api.service -p ActiveState -p SubState -p MainPID -p Result": "MainPID=0\nResult=exit-code\nActiveState=failed\nSubState=failed",
+    "journalctl -u payroll-api.service -b --no-pager": "Dec 23 14:05:07 payroll payroll-api[2481]: config: missing backend_url\nDec 23 14:05:07 payroll systemd[1]: payroll-api.service: Failed with result 'exit-code'."
+  }
+}
+```
+
+## 服务信号与升级处理
 
 - **把进程名称当作身份标识。** 操作前确认 PID、可执行文件、用户、父进程和单元归属。
 - **先使用 `SIGKILL`。** 先尝试管理器的 stop 操作或平滑终止，让应用有机会完成清理。
@@ -88,14 +126,14 @@ $ systemctl status payroll-api.service
 - **忽略 `Type=`。** 在判断短时运行或派生出的进程是否异常前，先读取单元类型。
 - **保存证据前就重启。** 更改服务状态前，先捕获状态和相关时间段的日志。
 
-## 考试重点
-
+:::exam-lens 进程控制与就绪状态
 - 检查服务的活动状态、主 PID、结果、单元定义和日志。
 - 将进程层级和资源使用情况与服务故障或性能下降联系起来。
 - 根据目标对象和恢复阶段，选择合适的管理器操作或信号。
 - 区分进程存在、服务就绪和应用运行正常。
+:::
 
-## 总结
+## 验证薪资服务已恢复
 
 - systemd 单元跟踪生命周期状态；`ps` 检查进程快照。
 - 应结合查看单元状态、主 PID、进程树和日志。

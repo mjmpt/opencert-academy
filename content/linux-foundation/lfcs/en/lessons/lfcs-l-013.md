@@ -21,6 +21,11 @@ sources:
   expect:
   - "ip_forward"
   - "Forward Packets between interfaces"
+- url: https://netfilter.org/projects/nftables/manpage.html
+  title: "Netfilter nftables command manual"
+  checked: '2026-12-23'
+  expect:
+  - "without actually applying the changes"
 review:
   expert:
     by: ''
@@ -31,11 +36,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Controlled traffic through a site gateway
 A small distribution center has a Linux gateway between its workstation VLAN and an uplink. Workstations can reach the gateway, but they cannot reach an approved software mirror. The change ticket also asks the gateway to publish an internal status service on TCP port 8443. You need to identify the packet path, allow only the required forwarding, and make the changes inspectable before loading them.
+:::
 
-## What you need to know
+## Forwarding, filtering and translation
 
 ### Filtering and translation solve different problems
 
@@ -63,7 +68,7 @@ The sysctl setting is not the firewall policy. Enabling forwarding allows the ke
 
 For an incoming connection to a forwarded service, the packet first reaches the gateway's ingress interface. A prerouting NAT chain can change its destination. The route lookup then selects the internal interface. The forward filter chain decides whether this routed packet may pass. A postrouting rule can change its source if the design requires it. The reply returns through the gateway, where connection tracking reverses the translation.
 
-For outbound workstation traffic, the gateway receives the packet on the LAN interface. The forward chain allows the selected destination and protocol. A route selects the uplink, then postrouting masquerade can replace the private source with the uplink address. The receiving service sees the translated address. If the route is wrong, NAT cannot create reachability. If the filter drops the flow, NAT cannot make it permissible.
+For outbound workstation traffic, the gateway receives the packet on the LAN interface. A route lookup selects the uplink. The forward chain evaluates the selected interface, destination and protocol. Postrouting masquerade can then replace the private source with the uplink address. The receiving service sees the translated address. If the route is wrong, NAT cannot create reachability. If the filter drops the flow, NAT cannot make it permissible.
 
 | Requirement | Mechanism | Typical hook or setting |
 |---|---|---|
@@ -74,7 +79,7 @@ For outbound workstation traffic, the gateway receives the packet on the LAN int
 | Use the uplink's current source address | Masquerade | NAT `postrouting` chain |
 | Allow IPv4 packets to cross interfaces | Kernel forwarding setting | `net.ipv4.ip_forward` |
 
-## How it works in practice
+## Check the approved gateway ruleset
 
 Assume `lan0` is `10.24.8.0/24`, `wan0` is the uplink, and the internal status server is `10.24.8.40`. First inspect interfaces, routes, current rules, and forwarding state. Save the current ruleset in the change record before editing. A rules file is safer to review than a sequence of undocumented one-off commands.
 
@@ -92,7 +97,8 @@ A minimal example illustrates the objects and order. The actual service port, ad
    chain forward {
      type filter hook forward priority filter; policy drop;
      iifname "lan0" oifname "wan0" ip saddr 10.24.8.0/24 ct state established,related accept
-     iifname "lan0" oifname "wan0" ip saddr 10.24.8.0/24 tcp dport 443 ct state new accept
+     iifname "wan0" oifname "lan0" ip daddr 10.24.8.0/24 ct state established,related accept
+     iifname "lan0" oifname "wan0" ip saddr 10.24.8.0/24 ip daddr 198.51.100.60 tcp dport 443 ct state new accept
      iifname "wan0" oifname "lan0" ip daddr 10.24.8.40 tcp dport 8443 ct state new accept
    }
  }
@@ -119,7 +125,13 @@ nft list table inet site_filter
 nft list table ip site_nat
 ```
 
-## Common pitfalls
+The Netfilter manual documents `nft --check` for validating commands without applying them. In this example the initial outbound HTTPS allowance is scoped to the approved mirror at the documentation address `198.51.100.60`. The two directional established rules allow subsequent packets after an approved flow starts. A route lookup selects the egress before the forward filter sees the packet. After applying reviewed rules through the authorized firewall manager, test a new connection to the mirror and a new connection to the published status service, including the reply path. Check an unapproved destination as a negative control.
+
+```console
+$ sudo nft --check --file site-gateway.nft
+```
+
+## Route order and reply traffic
 
 - **Putting masquerade in the forward chain.** It is a NAT action for postrouting. Place it after route selection on the egress path.
 - **Assuming an accept rule enables routing.** The kernel forwarding setting must permit IPv4 forwarding as well.
@@ -128,14 +140,14 @@ nft list table ip site_nat
 - **Forgetting the return route.** The reply must return through the translating gateway for conntrack to reverse the mapping.
 - **Replacing a managed ruleset.** Identify the owner first. A firewalld reload or network manager may overwrite manually inserted rules.
 
-## Exam focus
-
+:::exam-lens Choose the packet hook
 - Identify the packet hook that matches a filtering or translation requirement.
 - Distinguish DNAT, SNAT, masquerade, and redirect by the address changed and target location.
 - Explain why IP forwarding and a forward-chain allowance are separate controls.
 - Read a packet path in order and locate whether a route, filter, or translation is missing.
+:::
 
-## Summary
+## Prove allowed and denied flows
 
 - Filtering permits or rejects traffic; NAT rewrites packet addresses or ports.
 - DNAT normally changes a destination before routing, while SNAT and masquerade act on egress.

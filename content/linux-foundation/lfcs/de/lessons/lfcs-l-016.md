@@ -6,11 +6,11 @@ title: Einen Reverse-Proxy und Load Balancer vor Services platzieren
 summary: Clientanfragen über einen Proxy leiten, auf Backends verteilen und Zustand sowie Anfrageverarbeitung überprüfen.
 ---
 
-## Szenario
-
+:::brief Shop hinter einem redundanten Zugang betreiben
 Ein kleiner Onlinehändler hat zwei Anwendungsserver hinter einem öffentlichen Linux-Gateway. Während des Mittagsgeschäfts benötigen die Betreiber einen einzigen Client-Endpunkt, eine Möglichkeit, HTTP-Anfragen zu verteilen, und eine Möglichkeit, eine ausgefallene Anwendungsinstanz außer Betrieb zu nehmen. Der Administrator muss die Weiterleitung von Anfragen konfigurieren, ohne Backend-Ports direkt offenzulegen, und einen Reverse-Proxy von einem Router auf Netzwerkebene unterscheiden.
+:::
 
-## Was Sie wissen müssen
+## Reverse Proxy, Lastverteilung und Upstream-Zustand
 
 ### Der Proxy ist der Anwendungsendpunkt des Clients
 
@@ -41,7 +41,7 @@ Aktive Prüfungen testen Server regelmäßig; passive Prüfungen beobachten Fehl
 | TCP-Integritätsprüfung | Bestätigt werden soll, dass ein Backend-Port Verbindungen annimmt | Die Anwendung kann trotzdem außerstande sein, Anfragen korrekt zu verarbeiten |
 | HTTP-Integritätsprüfung | Ein Anwendungsendpunkt validiert werden soll | Endpunkt und Schwellenwerte müssen die tatsächliche Bereitschaft abbilden |
 
-## So funktioniert es in der Praxis
+## nginx-Konfiguration und Backend-Pfad prüfen
 
 Die Services des Händlers lauschen auf `10.20.4.21:8080` und `10.20.4.22:8080`. Der Proxy hat eine öffentliche Schnittstelle und eine private Schnittstelle im Backend-Subnetz. Die Firewall lässt Clientdatenverkehr zum Proxy zu und erlaubt Backend-Datenverkehr ausschließlich vom Proxy-Host. In diesem Beispiel enthält die Proxy-Konfiguration eine Upstream-Gruppe und einen Weiterleitungsstandort.
 
@@ -81,7 +81,13 @@ Prüfen Sie anschließend den privaten Pfad vom Proxy zu jedem Backend. Bestäti
 
 Wenn ein Backend ausfällt, während das andere funktioniert, vergleichen Sie Anwendungsversionen, Konfiguration, Zertifikate und den Zugriff auf Abhängigkeiten. Fallen beide aus, liegt möglicherweise ein gemeinsames Problem vor, etwa ein Proxy-Konfigurationsfehler, eine DNS-Auflösung auf dem Proxy oder ein gemeinsamer Datenbankausfall. Bewahren Sie Zeitstempel und Anfragekennungen auf, damit das Anwendungsteam die Protokolle abgleichen kann. Wiederholen Sie zustandsändernde Anfragen nicht wiederholt, denn eine Client-Zeitüberschreitung beweist nicht, dass das Backend den Vorgang nicht abgeschlossen hat.
 
-## Häufige Fehler
+Das nginx-Upstream-Modul dokumentiert die passive Behandlung fehlgeschlagener Kommunikation mit `max_fails` und `fail_timeout`. Bei zwei Upstream-Servern setzt `max_fails=3 fail_timeout=30s` die Schwelle auf drei Fehler in 30 Sekunden. Nach Erreichen der Schwelle gilt der Server 30 Sekunden als nicht verfügbar. Die Next-Upstream-Einstellungen legen fest, welche Fehler gezählt werden. Der obige Block zeigt den `http`-Teil einer größeren nginx-Konfiguration und muss in diesen Kontext integriert werden. Verwende für `nginx -t` die vollständige Konfiguration und prüfe die Bereitschaft mit einem dokumentierten Anwendungsendpunkt zusätzlich zum passiven Status.
+
+```console
+$ sudo nginx -t
+```
+
+## Fehlerhafte Zustandsnachweise und Proxy-Grenzen
 
 - **Weiterleitung an eine öffentliche Backend-Adresse.** Verwenden Sie einen kontrollierten privaten Pfad und Firewall-Regeln, die den Backend-Zugriff beschränken.
 - **Annahme, der Proxy validiere jeden Weiterleitungsheader.** Ersetzen Sie Client-Metadaten oder vertrauen Sie ihnen nur an einer festgelegten Proxy-Grenze.
@@ -90,14 +96,14 @@ Wenn ein Backend ausfällt, während das andere funktioniert, vergleichen Sie An
 - **Integritätsprüfungen zu aggressiv einstellen.** Stimmen Sie Intervalle und Schwellenwerte auf normale Latenz und Wiederherstellungsverhalten ab.
 - **Ungeprüfte Konfiguration neu laden.** Führen Sie vor der Aktivierung die Syntaxprüfung aus und bewahren Sie einen Rücksetzungsweg auf.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Proxy-Routing und Backend-Bereitschaft unterscheiden
 - Eine Clientanfrage über einen Reverse-Proxy zu einem von mehreren Backend-Servern zurückverfolgen.
 - Round-Robin, Auswahl der wenigsten Verbindungen und IP-Hash anhand der Anforderungen der Arbeitslast vergleichen.
 - Erklären, was eine TCP- oder HTTP-Integritätsprüfung bestätigt und was sie nicht bestätigen kann.
 - Proxy, Firewall, Backend-Listener, Header und Anwendung als getrennte Ebenen diagnostizieren.
+:::
 
-## Zusammenfassung
+## Proxy- und Dienstprüfungen dokumentieren
 
 - Ein Reverse-Proxy nimmt Anfragen für Backend-Services entgegen und leitet sie weiter.
 - Ein Load Balancer wählt anhand einer konfigurierten Methode zwischen Upstream-Servern aus.

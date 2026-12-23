@@ -7,11 +7,11 @@ summary: Zertifikatsidentität, Gültigkeit und Fehler in der Vertrauenskette di
   durchgeführt wird.
 ---
 
-## Szenario
-
+:::brief TLS-Erneuerung für den Payroll-Dienst vorab prüfen
 Ein regionaler Gehaltsabrechnungsdienstleister erhält ein Ticket, weil das Mitarbeiterportal nach einer geplanten Zertifikatsrotation eine Zertifikatswarnung anzeigt. Der Listener präsentiert ein Zertifikat, aber das Team hat noch nicht festgestellt, ob das Problem auf einen Ablauf, eine Abweichung beim Hostnamen oder ein fehlendes Ausstellerzertifikat zurückzuführen ist. Sie untersuchen die bereitgestellte Datei und validieren deren Kette, bevor Sie die Dienstkonfiguration ändern.
+:::
 
-## Was Sie wissen müssen
+## Zertifikatsidentität, Gültigkeit und Vertrauenskette
 
 ### Ein Zertifikat ist mehr als ein Datum
 
@@ -42,7 +42,7 @@ Eine Zertifikatsrotation umfasst mindestens drei getrennte Prüfungen: Identitä
 | Vertrauenskette | `openssl verify -CAfile roots.pem -untrusted intermediates.pem site.pem` | Ob sich aus dieser Eingabe eine Kette bis zur angegebenen Vertrauensdatei bilden lässt |
 | Laufender Dienst | TLS-Client-Prüfung nach dem Neustart | Was der Listener einem Client derzeit präsentiert |
 
-## So funktioniert es in der Praxis
+## Erneuertes Zertifikat separat validieren
 
 Das Gehaltsteam hat drei Dateien: `portal-leaf.pem`, `issuer-chain.pem` und die genehmigte Datei `org-roots.pem`. Im Ticket wird `payroll.example.net` genannt. Beginnen Sie mit einer nicht verändernden Untersuchung und notieren Sie den genauen Pfad und Fingerabdruck, damit der Änderungsdatensatz die Kandidatendatei von der bereitgestellten Datei unterscheiden kann.
 
@@ -75,7 +75,14 @@ Der Befehl gibt einen Status ungleich null zurück, wenn das Zertifikat innerhal
 
 Vergleichen Sie vor einem Neustart den Fingerabdruck des Kandidaten mit dem genehmigten Bereitstellungsartefakt und prüfen Sie in der Dienstkonfiguration die Pfade zum Zertifikat und Schlüssel. Verwenden Sie das dokumentierte Validierungs- und Neustartverfahren des Daemons. Fragen Sie anschließend den aktiven Listener unter Verwendung des Diensthostnamens ab und überprüfen Sie das tatsächlich präsentierte Zertifikat. Wenn ein Reverse Proxy TLS beendet, untersuchen Sie dessen Endpunkt und nicht ein Anwendungs-Backend, das kein TLS bereitstellt. Halten Sie im Ticket den beobachteten Fingerabdruck, die Uhrzeit, den Hostnamen, die verwendete Vertrauensquelle für die Überprüfung und das Ergebnis des Neustarts fest.
 
-## Häufige Fehler
+OpenSSL 3.5 kann bei der Zertifikatspfadprüfung die vorgesehene TLS-Server-Verwendung und den Hostnamen prüfen. Gib die zugelassenen Produktions-Vertrauensanker mit `-CAfile` an und übergib Zwischenzertifikate mit `-untrusted` als Material für den Kettenaufbau. Das Beispiel prüft lokale Zertifikatsdateien für einen Dokumentations-Hostnamen. Teste nach der Installation den Dienst von einem freigegebenen Client, um die für diesen Namen gelieferte Kette zu bestätigen.
+
+```console
+$ openssl verify -purpose sslserver -verify_hostname payroll.example.net \
+    -CAfile org-roots.pem -untrusted issuer-chain.pem portal-leaf.pem
+```
+
+## Unvollständige Host- und Vertrauensprüfung
 
 - **Nur das Ablaufdatum prüfen.** Ein aktueller Gültigkeitszeitraum belegt weder eine Übereinstimmung mit dem Hostnamen noch eine vertrauenswürdige Kette. Führen Sie alle drei Prüfungen durch.
 - **Eine lesbare PEM-Datei für gültig halten.** Erfolgreiches Einlesen bedeutet nur, dass OpenSSL die Eingabe dekodiert hat. Überprüfen Sie Kette und erwartete Identität getrennt.
@@ -84,15 +91,15 @@ Vergleichen Sie vor einem Neustart den Fingerabdruck des Kandidaten mit dem gene
 - **Lokale Validierung mit dem Live-Zustand verwechseln.** Eine Offline-Prüfung der Datei zeigt nicht, was ein laufender Listener derzeit bereitstellt. Prüfen Sie nach dem kontrollierten Neustart.
 - **Zum Debuggen eines Zertifikats einen privaten Schlüssel weitergeben.** Für die Untersuchung eines Zertifikats und die Überprüfung seiner Kette muss der private Schlüssel nicht offengelegt werden.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Zertifikat lesen, vergleichen und verifizieren
 - Zwischen der Anzeige von Zertifikatsfeldern und der Überprüfung einer Zertifikatskette unterscheiden.
 - Mit einer Hostnamenprüfung eine Identitätsabweichung diagnostizieren und mit Datumsfeldern die Gültigkeit untersuchen.
 - Den Unterschied zwischen einer Eingabe mit vertrauenswürdigen CAs und nicht vertrauenswürdigen Zwischenzertifikaten erklären.
 - Prüfgrundlagen bewusst auswählen und ein erfolgreiches Ergebnis innerhalb des jeweiligen Vertrauenskontexts interpretieren.
 - Nach einer Konfigurationsänderung das vom laufenden Dienst präsentierte Zertifikat bestätigen.
+:::
 
-## Zusammenfassung
+## Identitäts- und Kettenprüfung erfassen
 
 - `openssl x509` untersucht Zertifikatsfelder und kann Hostidentität und Ablaufzeiträume prüfen.
 - `openssl verify` validiert eine Kette anhand ausdrücklich ausgewählter Vertrauenseingaben.

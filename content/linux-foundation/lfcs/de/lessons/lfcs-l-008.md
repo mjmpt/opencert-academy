@@ -7,11 +7,11 @@ summary: Zugriffsverweigerungen diagnostizieren und dauerhafte SELinux-Labels un
   Durchsetzung zu deaktivieren.
 ---
 
-## Szenario
-
+:::brief Webinhalte nach Verzeichniswechsel nicht erreichbar
 Eine Registratur verlegt die Dokumente einer Webanwendung aus dem Web-Stammverzeichnis der Distribution nach `/srv/records-site`. Unix-Eigentümerschaft und Modusbits sehen korrekt aus, aber der Webdienst gibt nach dem Umzug Berechtigungsfehler zurück. Der Änderungsantrag verlangt, dass der neue Pfad auch nach einer erneuten Kennzeichnung und einem Neustart verwendbar bleibt, während SELinux im Enforcing-Modus bleibt.
+:::
 
-## Was Sie wissen müssen
+## SELinux-Kontexte, dauerhafte Regeln und Auditdaten
 
 ### Obligatorische Zugriffskontrolle und Kontexte
 
@@ -40,7 +40,7 @@ Beginnen Sie mit dem genauen Zeitpunkt des Dienstausfalls und prüfen Sie die Au
 
 Richtlinien-Bools schalten festgelegtes Richtlinienverhalten ein oder aus. Fragen Sie einen relevanten Bool ab, bevor Sie ihn ändern, und lesen Sie seine Beschreibung. Eine dauerhafte Bool-Änderung wirkt sich über die Lebensdauer des aktuellen Prozesses hinaus aus. Vermeiden Sie es, nicht zugehörige Bools versuchsweise umzuschalten. Erstellen und installieren Sie ebenso wenig eine lokale Allow-Regel, nur weil ein Audit-Werkzeug eine solche anbietet. Eine solche Regel kann mehr Verhalten zulassen als beabsichtigt. Bestätigen Sie zunächst, dass die versuchte Operation legitim ist und dass Kennzeichnungen oder dokumentierte Richtlinieneinstellungen nicht die eigentliche Ursache sind.
 
-## So funktioniert es in der Praxis
+## Erwarteten Kontext für Webinhalte wiederherstellen
 
 Der Administrator reproduziert den Fehler mit einer Testanfrage und prüft Dienst- und Audit-Protokoll auf denselben Zeitstempel. Der Dienst läuft in seiner erwarteten Domäne, aber der neue Inhaltspfad hat eine allgemeine Kennzeichnung. Das Team prüft den dokumentierten Web-Inhaltstyp der Distributionsrichtlinie und bestätigt, dass der Pfad für schreibgeschützte Websitedateien vorgesehen ist.
 
@@ -61,7 +61,13 @@ Wenn eine Verweigerung trotz der erwarteten Kennzeichnung bestehen bleibt, vergl
 
 Ein sicherer Abschluss umfasst die Bestätigung, dass SELinux weiterhin im Enforcing-Modus läuft, die Zustandsprüfung der Anwendung erfolgreich ist, die Kennzeichnungen der vorgesehenen Regel entsprechen und die Änderung dokumentiert wurde. Zu den nützlichen Prüfungen zählen `getenforce`, `ausearch` auf Systemen mit Audit-Werkzeugen sowie Status und Anfrageprotokolle des Dienstes. Der genaue Protokollbefehl hängt von der Distribution ab. Ordnen Sie die Nachweise dem Wartungszeitfenster zu, damit eine alte Verweigerung nicht für eine neue gehalten wird.
 
-## Häufige Fehler
+Das Handbuch der SELinux-Userspace-Werkzeuge beschreibt passive Prüfungen mit `restorecon`. Lege die geprüfte Kontextregel auf dem Test-Host an und zeige vorab an, welche Labels eine rekursive Änderung betreffen würde. `-n` lässt die Labels unverändert. `-v` gibt die betroffenen Pfade aus. Vergleiche diese Vorschau vor dem Anwenden mit dem freigegebenen Verzeichnisbaum. Falls ein unerwartetes Upload- oder Protokollverzeichnis auftaucht, prüfe die betroffene lokale Regel und passe sie gezielt an. Überprüfe nach der Änderung eine zulässige Anfrage und die Audit-Einträge des entsprechenden Zeitfensters.
+
+```console
+$ sudo restorecon -nRv /srv/records-site
+```
+
+## Risiken bei Labels und Richtlinien
 
 - **`chcon` als dauerhafte Lösung für einen benutzerdefinierten Pfad verwenden.** Eine erneute Kennzeichnung kann sie zurücksetzen. Definieren Sie eine dauerhafte Dateikontextzuordnung und wenden Sie sie mit `restorecon` an.
 - **SELinux deaktivieren, wenn ein Dienst ausfällt.** Stellen Sie zunächst den Zusammenhang zwischen dem Fehler und einem AVC her und prüfen Sie Quell- und Zielkontexte. Lassen Sie die Durchsetzung aktiv, sofern eine genehmigte Diagnoseprozedur nichts anderes vorgibt.
@@ -70,15 +76,15 @@ Ein sicherer Abschluss umfasst die Bestätigung, dass SELinux weiterhin im Enfor
 - **Eine automatisch vorgeschlagene Allow-Regel ungeprüft installieren.** Bestätigen Sie das beabsichtigte Verhalten und beschränken Sie die Regel auf den genau erforderlichen Zugriff.
 - **Unix-Berechtigungen ignorieren, weil SELinux aktiviert ist.** Sowohl die benutzerdefinierten Berechtigungen als auch die SELinux-Richtlinie müssen den Zugriff erlauben.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Erwartete Labels und Belege für Ablehnungen
 - Erklären, wie die SELinux-Richtlinie Zugriffsentscheidungen über Dateimodusbits hinaus ergänzt.
 - Einen Kontext lesen und eine Prozessdomäne einem Objekttyp zuordnen.
 - `restorecon` zum Wiederherstellen der von der Richtlinie definierten Kennzeichnungen und eine dauerhafte Dateikontextregel für einen benutzerdefinierten Pfad auswählen.
 - Audit-Nachweise verwenden, um eine Verweigerung mit einer bestimmten Dienstoperation zu verknüpfen.
 - Den Enforcing-Modus beibehalten und gezielt beschränkte Änderungen gegenüber breit angelegten Permissive-Behelfslösungen bevorzugen.
+:::
 
-## Zusammenfassung
+## Label und Anfrage prüfen
 
 - SELinux setzt die Richtlinie zusätzlich zu den gewöhnlichen Prüfungen von Eigentümerschaft und Modus durch.
 - Die erwartete Kennzeichnung einer Datei hängt von der aktiven Richtlinie und deren Pfadregeln ab.

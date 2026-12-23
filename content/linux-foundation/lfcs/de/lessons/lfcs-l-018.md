@@ -7,11 +7,11 @@ summary: Verwenden Sie die VFS-Ansicht von Dateien und Einhängungen, um Überla
   Pseudo-Dateisysteme zu untersuchen und eine genehmigte Einhängung dauerhaft einzurichten.
 ---
 
-## Szenario
-
+:::brief Dateien scheinen unter einem Mount zu verschwinden
 Ein Softwareteam meldet, dass nach einem Wartungsfenster Dateien unter `/srv/releases` verschwunden sind. Das Verzeichnis ist vorhanden und die Berechtigungen scheinen korrekt zu sein, aber die erwarteten Daten sind nicht sichtbar. Die Systemadministration vermutet, dass ein Dateisystem über dem Verzeichnis eingehängt wurde oder dass die vorgesehene Einhängung einen Neustart nicht überstanden hat.
+:::
 
-## Was Sie wissen müssen
+## VFS, Mount-Namespaces und Mount-Tabellen
 
 ### Die Sicht des virtuellen Dateisystems
 
@@ -43,7 +43,7 @@ Eine dauerhaft eingerichtete Einhängung erfordert normalerweise eine gültige Q
 
 Ein fehlerhafter Einhängungseintrag für den Systemstart kann ihn je nach Systemkonfiguration verzögern oder stören. Überprüfen Sie Änderungen vor einem Neustart. `findmnt --verify --verbose` prüft die Syntax und Quellen von fstab, während ein kontrollierter Einhängeversuch betriebliche Fehler aufdecken kann. Sorgen Sie bei Remote-Systemen für einen Wiederherstellungsweg und stimmen Sie Änderungen ab, die kritische Dienstverzeichnisse betreffen könnten.
 
-## So funktioniert es in der Praxis
+## Wirksames Dateisystem mit fstab vergleichen
 
 Beginnen Sie bei den fehlenden Release-Dateien mit einer schreibgeschützten Untersuchung. Prüfen Sie die aktive Einhängung über dem Pfad, den konfigurierten Eintrag und die übergeordnete Verzeichniskette:
 
@@ -76,7 +76,40 @@ Geben Sie bei einem absichtlich temporären Dateisystem Zweck und Lebenszyklus k
 
 Eine saubere Diagnose trennt drei Fragen: Was ist konfiguriert, was ist jetzt eingehängt und was kann der Prozess sehen? `findmnt --fstab` behandelt die Konfiguration. Die aktuelle Einhängeausgabe beschreibt den aktiven Baum für den aufrufenden Prozess. Bei einem Dienst, der in einem anderen Einhängungs-Namespace läuft, kann eine Untersuchung des Prozesskontexts erforderlich sein. Wenn Sie diese drei Beobachtungen dokumentieren, lässt sich der Vorfall nachvollziehen und es wird unwahrscheinlicher, dass eine Notlösung zu unerklärtem Verhalten beim Systemstart wird.
 
-## Häufige Fehler
+Das util-linux-Handbuch erklärt den Unterschied zwischen `findmnt --target` und `findmnt --mountpoint`. Der erste Befehl kann im Pfad nach oben suchen und das enthaltende Dateisystem melden. Der zweite sucht den exakten Mountpoint. Liegt `/srv/releases` derzeit im Root-Dateisystem und hat keinen eigenen Mount, bleibt die exakte Suche leer. So lässt sich ein fehlender Release-Mount trotz eines intakten übergeordneten Dateisystems erkennen.
+
+```console
+$ findmnt --mountpoint /srv/releases --output TARGET,SOURCE,FSTYPE,OPTIONS
+```
+
+```oca-lab
+{
+  "id": "lfcs-018-release-mount",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Exakten Release-Mountpoint prüfen",
+  "prompt": "Schreibgeschützte Terminalsimulation nach Einhängen des vorgesehenen Datendateisystems.",
+  "promptText": "[learner@release-mount ~]$",
+  "hostTitle": "learner@release-mount:~",
+  "envBadge": "Simulation",
+  "welcome": "Schreibgeschützte Terminalsimulation nach Einhängen des vorgesehenen Datendateisystems.",
+  "tasks": [
+    {
+      "id": "mountpoint",
+      "prompt": "Exakten Mountpoint mit Ziel, Quelle, Typ und Optionen anzeigen.",
+      "hint": "Das obige findmnt-Beispiel verwenden.",
+      "accept": [
+        "^findmnt\\s+\\-\\-mountpoint\\s+/srv/releases\\s+\\-\\-output\\s+TARGET,SOURCE,FSTYPE,OPTIONS$"
+      ]
+    }
+  ],
+  "commands": {
+    "findmnt --mountpoint /srv/releases --output TARGET,SOURCE,FSTYPE,OPTIONS": "TARGET        SOURCE    FSTYPE OPTIONS\n/srv/releases /dev/vdb1 ext4   rw,relatime"
+  }
+}
+```
+
+## Verdeckte Dateien und Namespace-Annahmen
 
 - **Anzunehmen, ein leerer Einhängepunkt bedeute, dass Daten gelöscht wurden.** Ein eingehängtes Dateisystem kann die Inhalte des zugrunde liegenden Verzeichnisses ausblenden.
 - **`/etc/fstab` als Liste der aktiven Einhängungen zu behandeln.** Vergleichen Sie konfigurierte Einträge mit dem aktuellen Einhängungsstatus.
@@ -85,14 +118,14 @@ Eine saubere Diagnose trennt drei Fragen: Was ist konfiguriert, was ist jetzt ei
 - **Wiederherstellungsdaten in tmpfs zu speichern.** Es ist temporärer Laufzeitspeicher und kein dauerhafter Archivspeicher.
 - **Während eines Vorfalls eine unbekannte Quelle auszuhängen.** Ermitteln Sie Eigentümer und Arbeitslast, bevor Sie den Einhängungsbaum ändern.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Pfadsuche und exakter Mountpoint
 - Dauerhafte Dateisysteme von procfs, sysfs, tmpfs und Bind-Einhängungen unterscheiden.
 - Konfigurierte Einhängungen mithilfe geeigneter Prüfwerkzeuge mit aktiven Einhängungen vergleichen.
 - Erklären, warum das Einhängen über einem Verzeichnis vorhandene zugrunde liegende Dateien ausblendet.
 - Die Sichtbarkeit von Pfaden unter Berücksichtigung von Einhängungs-Namespaces diagnostizieren.
+:::
 
-## Zusammenfassung
+## Aktive Quelle und Mountpoint erfassen
 
 - Das VFS stellt Anwendungen eine einheitliche Pfadschnittstelle über verschiedene Dateisystemimplementierungen hinweg bereit.
 - Eine Einhängung ändert, welches Dateisystem ein Prozess unterhalb eines Einhängepunkts sieht.

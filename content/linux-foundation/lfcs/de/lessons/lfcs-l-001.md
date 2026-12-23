@@ -7,11 +7,11 @@ summary: Wähle Methoden zur Laufzeit, zur dauerhaften Konfiguration und für de
   und überprüfe anschließend den wirksamen Wert.
 ---
 
-## Szenario
-
+:::brief IPv4-Weiterleitung nach Neustart
 Ein Hostinganbieter erhält nach einer Dienstmigration ein Änderungs-Ticket, da IPv4-Weiterleitung auf einem Linux-Gateway benötigt wird. Der Administrator im Bereitschaftsdienst aktiviert die Weiterleitung testweise, doch nach einem Neustart ist der Wert wieder null. Die Änderung muss Neustarts überstehen, leicht zu überprüfen sein und darf keine anderen Netzwerkeinstellungen verändern.
+:::
 
-## Was du wissen musst
+## Kernelparameter und ihre Geltungsdauer
 
 ### Laufzeitsteuerung und dauerhafte Konfiguration
 
@@ -43,7 +43,7 @@ Kernel-Einstellungen können sich auf jeden Prozess und jede Netzwerkschnittstel
 | `/etc/sysctl.d/*.conf` | Unterstützter Wert, der beim Booten angewendet werden muss | Dauerhafte Konfiguration; neu laden und überprüfen, dann nach dem Neustart erneut überprüfen |
 | Kernel-Befehlszeile des Bootloaders | Option für den frühen Bootvorgang oder dokumentierter Kernelparameter | Wirkt beim nächsten Neustart; prüfe `/proc/cmdline` und das resultierende Verhalten |
 
-## So funktioniert es in der Praxis
+## Weiterleitung am Gateway anwenden
 
 Das Ticket für das Gateway fordert IPv4-Weiterleitung an und nennt das Wartungsfenster. Halte zunächst den aktuellen Zustand fest und suche nach widersprüchlichen Zuweisungen:
 
@@ -77,7 +77,36 @@ Bei einer reinen Bootoption prüfst du die konfigurierte Befehlszeile des Bootlo
 
 Der Abschlussvermerk nennt den wirksamen Wert, die Quelldatei oder Bootoption, die ihn festlegt, die durchgeführte Überprüfung und alle abgeschlossenen Netzwerkprüfungen. Ein hilfreicher Vermerk nennt außerdem die Datei für das Zurücksetzen oder den vorherigen Wert. Das beschleunigt die nächste Störungsbehebung, weil Administratoren Konfigurationsabweichungen von einer fehlgeschlagenen Anwendung der Änderung unterscheiden können.
 
-## Häufige Fehler
+Die Linux-Kernel-Dokumentation beschreibt einen besonderen Nebeneffekt von Änderungen an `net.ipv4.ip_forward`. Der Wechsel setzt IPv4-Parameter auf die Standardwerte für Hosts oder Router zurück. Halte auf dem Test-Gateway die relevanten IPv4-Werte sowie die Weiterleitungs- und Firewallregeln fest. Prüfe nach dem Laden der Datei die vom Gateway benötigten Einstellungen, etwa den Reverse Path Filter. Teste danach einen erlaubten Transitfluss. Auch das Zurücksetzen des Weiterleitungswerts kann erneut Standardwerte laden. Wende die dokumentierten lokalen Einstellungen in der auf dem Test-Host geprüften Reihenfolge an. Die Werte im Gateway-Beispiel und in der Terminalübung sind simuliert.
+
+```oca-lab
+{
+  "id": "lfcs-001-gateway",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Aktuellen Weiterleitungswert lesen",
+  "prompt": "Schreibgeschützte Terminalsimulation. Die Ausgabe zeigt den Zustand nach dem Laden der lokalen Einstellungen.",
+  "promptText": "[learner@gateway ~]$",
+  "hostTitle": "learner@gateway:~",
+  "envBadge": "Simulation",
+  "welcome": "Schreibgeschützte Terminalsimulation. Die Ausgabe zeigt den Zustand nach dem Laden der lokalen Einstellungen.",
+  "tasks": [
+    {
+      "id": "read-live",
+      "prompt": "Nur den aktuellen IPv4-Weiterleitungswert ausgeben.",
+      "hint": "sysctl -n net.ipv4.ip_forward verwenden.",
+      "accept": [
+        "^sysctl\\s+\\-n\\s+net\\.ipv4\\.ip_forward$"
+      ]
+    }
+  ],
+  "commands": {
+    "sysctl -n net.ipv4.ip_forward": "1"
+  }
+}
+```
+
+## Risiken der Weiterleitungsregeln
 
 - **Einen Laufzeitwert ändern und annehmen, dass er dauerhaft erhalten bleibt.** Lege unterstützte, langfristige Einstellungen in der passenden Konfigurationsdatei ab und überprüfe sie nach einem Neustart.
 - **Eine Datei bearbeiten, ohne sie anzuwenden.** Lade die Einstellung mit dem dokumentierten Werkzeug neu und lies dann den aktiven Wert aus.
@@ -86,14 +115,14 @@ Der Abschlussvermerk nennt den wirksamen Wert, die Quelldatei oder Bootoption, d
 - **Weiterleitung aktivieren, ohne die Paketfilterrichtlinie zu prüfen.** Bestätige Routing- und Firewall-Änderungen gemeinsam im genehmigten Geltungsbereich.
 - **Annehmen, ein erfolgreicher Schreibvorgang beweise den fehlerfreien Dienstbetrieb.** Überprüfe das gewünschte Verhalten unabhängig vom Kernelwert.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Laufzeit, dauerhafte Einstellung oder Bootvorgang
 - Unterscheide sofortige Änderungen zur Laufzeit von dauerhaften Einstellungen, die beim Booten geladen werden.
 - Wähle eine Kernel-Befehlszeilenoption, wenn sie für die frühe Initialisierung erforderlich ist.
 - Lies und setze einen Kernelparameter mit `sysctl` und überprüfe den resultierenden Wert.
 - Erkenne, dass die Konfigurationspriorität dazu führen kann, dass eine Zuweisung eine andere überschreibt.
+:::
 
-## Zusammenfassung
+## Nachweise für die Gateway-Änderung
 
 - `sysctl` stellt unterstützte Steuerwerte zur Laufzeit unter `/proc/sys` bereit.
 - Eine Änderung zur Laufzeit erstellt nicht automatisch eine dauerhafte Konfiguration.

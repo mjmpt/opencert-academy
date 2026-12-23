@@ -6,11 +6,11 @@ title: 在 Linux 网关上过滤并转换流量
 summary: 为转发流量、端口重定向和出站地址转换构建最小 nftables 策略。
 ---
 
-## 场景
-
+:::brief 通过站点网关控制流量
 某小型配送中心在工作站 VLAN 与上行链路之间部署了一台 Linux 网关。工作站可以访问网关，但无法访问获准的软件镜像站。变更工单还要求网关在 TCP 端口 8443 上发布内部状态服务。你需要确定数据包的传输路径，仅允许所需的转发流量，并在加载规则前确保变更内容可供检查。
+:::
 
-## 需要了解的内容
+## 转发、过滤和地址转换
 
 ### 过滤和转换解决不同的问题
 
@@ -38,7 +38,7 @@ sysctl 设置不是防火墙策略。启用转发后，内核可以路由符合�
 
 对于发往转发服务的入站连接，数据包首先到达网关的入口接口。prerouting NAT 链可以更改其目标地址。随后进行路由查询，并选择内部接口。forward 过滤链决定是否允许该路由数据包通过。如果设计需要，postrouting 规则可以更改其源地址。回复会经由网关返回，连接跟踪会在此反向应用转换。
 
-对于工作站的出站流量，网关会在 LAN 接口上收到数据包。forward 链允许发往选定目标且使用指定协议的流量。路由选择上行链路后，postrouting 伪装可以将私有源地址替换为上行链路地址。接收服务看到的是转换后的地址。如果路由错误，NAT 无法建立可达性。如果过滤器丢弃该流量，NAT 也无法使其变为允许流量。
+对于工作站的出站流量，网关会在 LAN 接口上收到数据包。路由查询选择上行链路。forward 链检查所选接口、目标和协议。之后，postrouting 伪装可将私有源地址替换为上行链路地址。接收服务看到的是转换后的地址。如果路由错误，NAT 无法建立可达性。如果过滤器丢弃该流量，NAT 也无法使其变为允许流量。
 
 | 要求 | 机制 | 典型钩子或设置 |
 |---|---|---|
@@ -49,7 +49,7 @@ sysctl 设置不是防火墙策略。启用转发后，内核可以路由符合�
 | 使用上行链路当前的源地址 | 伪装 | NAT `postrouting` 链 |
 | 允许 IPv4 数据包跨接口传输 | 内核转发设置 | `net.ipv4.ip_forward` |
 
-## 实际操作方式
+## 检查已批准的网关规则集
 
 假设 `lan0` 是 `10.24.8.0/24`，`wan0` 是上行链路，而内部状态服务器是 `10.24.8.40`。首先检查接口、路由、当前规则和转发状态。编辑前，将当前规则集保存到变更记录中。规则文件比一系列没有文档记录的临时命令更便于审核。
 
@@ -67,7 +67,8 @@ sysctl net.ipv4.ip_forward
    chain forward {
      type filter hook forward priority filter; policy drop;
      iifname "lan0" oifname "wan0" ip saddr 10.24.8.0/24 ct state established,related accept
-     iifname "lan0" oifname "wan0" ip saddr 10.24.8.0/24 tcp dport 443 ct state new accept
+     iifname "wan0" oifname "lan0" ip daddr 10.24.8.0/24 ct state established,related accept
+     iifname "lan0" oifname "wan0" ip saddr 10.24.8.0/24 ip daddr 198.51.100.60 tcp dport 443 ct state new accept
      iifname "wan0" oifname "lan0" ip daddr 10.24.8.40 tcp dport 8443 ct state new accept
    }
  }
@@ -94,7 +95,13 @@ nft list table inet site_filter
 nft list table ip site_nat
 ```
 
-## 常见问题
+Netfilter 手册介绍了用 `nft --check` 验证命令且不应用变更的方法。示例仅允许发往文档地址 `198.51.100.60` 上已获准镜像站的出站新建 HTTPS 连接。当获准的流已建立后，两条分别匹配两个方向的 established 规则会允许后续数据包。路由查询先选择出口，再由 forward 过滤器检查数据包。通过获准的防火墙管理工具应用已审核规则后，分别测试到镜像站和发布的状态服务的新连接，包括回复路径。还需用未获准的目标验证拒绝结果。
+
+```console
+$ sudo nft --check --file site-gateway.nft
+```
+
+## 路由顺序和回复流量
 
 - **将伪装放在 forward 链中。** 这是用于 postrouting 的 NAT 操作。应在出口路径上路由选择之后放置。
 - **以为 accept 规则会启用路由。** 内核转发设置也必须允许 IPv4 转发。
@@ -103,14 +110,14 @@ nft list table ip site_nat
 - **忘记返回路由。** 回复必须经由执行转换的网关返回，conntrack 才能反向应用映射。
 - **替换由其他程序管理的规则集。** 首先确定管理者。firewalld 重新加载或网络管理器可能会覆盖手动插入的规则。
 
-## 考试重点
-
+:::exam-lens 选择适当的数据包 hook
 - 根据过滤或转换要求，确定匹配的数据包钩子。
 - 根据地址变化的位置和目标位置，区分 DNAT、SNAT、伪装和 redirect。
 - 说明为何 IP 转发设置与 forward 链放行规则是两个独立的控制项。
 - 按顺序分析数据包路径，并判断缺失的是路由、过滤规则还是转换规则。
+:::
 
-## 总结
+## 验证允许和拒绝的流量
 
 - 过滤会允许或拒绝流量；NAT 会重写数据包的地址或端口。
 - DNAT 通常在路由之前更改目标地址，而 SNAT 和伪装在出站时起作用。

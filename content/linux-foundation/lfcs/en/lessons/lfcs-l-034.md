@@ -22,6 +22,23 @@ sources:
   expect:
   - "the configuration file for SSSD"
   - "The file has an ini-style syntax and consists of sections and parameters"
+- url: https://sssd.io/troubleshooting/basics.html
+  title: "SSSD identity and authentication troubleshooting"
+  checked: '2026-12-23'
+  expect:
+  - "getent passwd"
+  - "caches identity information"
+- url: https://man7.org/linux/man-pages/man1/getent.1.html
+  title: "glibc getent NSS selection"
+  checked: '2026-12-23'
+  expect:
+  - "Override all databases with the specified service"
+- url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_authentication_and_authorization_in_rhel/configuring-sssd-to-use-ldap-and-require-tls-authentication_configuring-authentication-and-authorization-in-rhel
+  title: "Red Hat Enterprise Linux 9 SSSD with LDAP and TLS"
+  checked: '2026-12-23'
+  expect:
+  - "authselect select sssd with-mkhomedir"
+  - "ldap_id_use_start_tls"
 review:
   expert:
     by: ''
@@ -32,12 +49,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Directory identities are missing on one build host
 A regional engineering company has added six Linux build servers and wants staff to use centrally managed LDAP accounts. The help desk can resolve a directory username on one host but not the others, and an administrator proposes copying `/etc/passwd` entries between systems. That would create divergent local identities and make account removal unreliable. The change request is to configure a supported client identity service, verify user and group lookups, and keep directory transport protected.
+:::
 
-## What you need to know
+## NSS, LDAP, SSSD and authentication
 
 ### Identity lookup is distinct from authentication
 
@@ -67,7 +83,7 @@ Use the distribution's supported authentication configuration tool to connect SS
 | PAM and access policy | Determines authentication and login authorization | Test a controlled login and inspect policy configuration |
 | Filesystem | Applies ownership and permission checks to numeric IDs | Check `stat`, groups, and access on a test path |
 
-## How it works in practice
+## Verify identity resolution on the new host
 
 Assume the LDAP server is `ldap-id.example.net`, the directory base is `dc=example,dc=net`, and the CA certificate is installed at `/etc/openldap/cacerts/company-ca.pem`. These are sample names; use values confirmed by the directory team. A minimal SSSD LDAP domain can resemble the following. Exact package and profile commands vary by distribution, so follow its current integration guide:
 
@@ -104,7 +120,13 @@ For a user who resolves but cannot authenticate, keep troubleshooting at the aut
 
 If directory data changed but the client still shows an old group list, first confirm the directory entry and the client domain status. Then use the supported SSSD cache management operation for that system, or allow the configured cache policy to refresh. Re-run `id` and `getent`. Record the host, user, timestamp, and before/after result so the directory team can compare client observations with its own logs. In a fleet rollout, pilot one host and one test account before selecting the profile on production systems.
 
-## Common pitfalls
+SSSD troubleshooting guidance uses a keyed passwd lookup to check the client resolver. On a client with several identity sources, glibc's `getent -s sss` can select only the SSSD NSS service. Compare the result with a normal `getent passwd builduser` query to identify a possible local collision or source-order issue. A result from the SSSD path may come from its cache. Check domain status and verify any login through the approved PAM service after confirming the resolved UID and groups.
+
+```console
+$ getent -s sss passwd builduser
+```
+
+## Stale cache and inconsistent identity sources
 
 - **Treating identity lookup as proof of login access.** Test NSS resolution and authentication policy as separate steps.
 - **Copying remote users into local account files.** Keep one authoritative identity source and resolve collisions through account ownership.
@@ -113,15 +135,15 @@ If directory data changed but the client still shows an old group list, first co
 - **Editing generated PAM configuration by hand.** Use the distribution's supported profile management workflow.
 - **Assuming directory changes appear immediately.** Check cache behavior and verify refreshed group data with `id`.
 
-## Exam focus
-
+:::exam-lens Trace identity, authentication and authorization
 - Identify SSSD as the system service that connects Linux identity lookups to remote providers.
 - Distinguish identity, authentication, and access provider responsibilities.
 - Configure LDAP URI, search base, and TLS trust in the appropriate SSSD domain.
 - Verify users and groups through NSS tools such as `getent` and `id`.
 - Diagnose mapping and cache problems without creating conflicting local accounts.
+:::
 
-## Summary
+## Record the domain and numeric identity
 
 - NSS applications obtain account and group records through configured name services.
 - SSSD connects a Linux host to remote identity providers and can cache their data.

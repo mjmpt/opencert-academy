@@ -21,6 +21,12 @@ sources:
   expect:
   - The value in this file determines the behaviour of the kernel on a panic
   - panic_on_oops
+- url: https://www.freedesktop.org/software/systemd/man/257/journalctl.html
+  title: "journalctl manual, systemd 257"
+  checked: '2026-12-23'
+  expect:
+  - "underneath the specified directory"
+  - "the last boot"
 review:
   expert:
     by: ''
@@ -32,11 +38,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Boot failure with disk timeouts
 A regional food distributor reports that its inventory server rebooted twice overnight and now pauses during startup. The storage controller logged timeouts, while the console shows a filesystem check request and an earlier kernel Oops. The on-call administrator must restore service while preserving evidence and avoiding writes to a potentially failing disk.
+:::
 
-## What you need to know
+## Boot, filesystem and kernel evidence
 
 ### Classify the failure before choosing a repair
 
@@ -62,7 +68,7 @@ The kernel's documentation describes panic controls under `/proc/sys/kernel`. A 
 
 Before changing panic settings, understand how the host captures a dump and returns to service. Record the current value and any change. Persistent sysctl configuration is separate from a temporary write to `/proc/sys`. A taint indicator can help explain conditions present during a kernel problem, but interpret it with the boot log and platform history.
 
-## How it works in practice
+## Read the installed host journal from rescue media
 
 The distributor's server is still reachable through its management console, but the application is down. The administrator first records the displayed error and checks the out-of-band storage alert. The console reports an I/O timeout on the virtual disk backing the root filesystem. This evidence changes the plan: do not repeatedly force normal boots or run repair tools against a mounted volume.
 
@@ -97,7 +103,13 @@ The values help explain behavior but do not identify a failed component by thems
 | Panic and automatic reboot | Kernel failure policy and crash capture | Inspect logs and panic settings, verify dump handling |
 | Filesystem checker reports metadata damage | Filesystem state, possibly secondary to hardware | Repair offline after backup and storage health checks |
 
-## Common pitfalls
+A rescue environment has its own journal. After stabilizing the disk and mounting the installed system at `/mnt/recovered`, systemd 257 supports reading the installed host's persistent journal with `--root=`. List the available boots first and use a boot ID from that list. When reading another machine's journal, `-b -1` selects the boot before its most recent recorded boot. Inspecting only that offset can skip the failed boot you need. If the required boot never reached persistent journal storage, use the previously captured console or remote logs. The example runs only the boot inventory against a mounted copy. The mount itself and any filesystem-specific precautions belong to the recovery plan.
+
+```console
+$ sudo journalctl --root=/mnt/recovered --list-boots
+```
+
+## Actions that can damage recovery evidence
 
 - **Running repair on a mounted filesystem.** Confirm mount state and use the filesystem's supported offline procedure.
 - **Treating a filesystem warning as the root cause.** Check the device, controller, and storage service for underlying failures first.
@@ -106,15 +118,15 @@ The values help explain behavior but do not identify a failed component by thems
 - **Changing panic behavior without checking dump handling.** A shorter reboot delay can discard useful evidence, while an indefinite wait can extend an outage.
 - **Calling a successful boot a complete repair.** Verify data, logs, hardware status, and recurrence after service returns.
 
-## Exam focus
-
+:::exam-lens Recovery order and data protection
 - Distinguish an Oops from a panic and identify what evidence each leaves.
 - Select a recovery environment when the installed operating system cannot safely repair itself.
 - Check device identity and mount state before filesystem maintenance.
 - Separate a filesystem symptom from a hardware or storage-path cause.
 - Explain how panic settings affect reboot behavior without confusing them with a repair.
+:::
 
-## Summary
+## Close the boot recovery incident
 
 - Classify the fault and preserve logs before changing the host.
 - Protect a failing storage device before attempting filesystem repair.

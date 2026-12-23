@@ -27,6 +27,11 @@ sources:
   expect:
   - MemoryHigh= as the main control mechanism
   - MemoryMax= as the last line of defense
+- url: https://www.freedesktop.org/software/systemd/man/257/systemd.exec.html
+  title: "systemd execution process limits, version 257"
+  checked: '2026-12-23'
+  expect:
+  - "colon-separated pair"
 review:
   expert:
     by: ''
@@ -38,11 +43,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Set different limits for shells and build workers
 A build account launches many compiler workers during a nightly job, and an interactive user occasionally opens too many files. The service owner asks for a reliable ceiling without changing unrelated users or mistaking a shell-session limit for a service-wide memory control. The administrator must choose the policy layer, apply it through the system's supported mechanism, and test a newly created process.
+:::
 
-## What you need to know
+## PAM session limits and systemd service controls
 
 ### What a resource limit controls
 
@@ -72,7 +77,7 @@ Systemd service resource control is a separate mechanism. Unit settings such as 
 | Cap tasks created by a service | systemd `TasksMax=` | Unit process tree, with inherited controls |
 | Limit a user's CPU share or quota | systemd CPU controls or scheduler policy | Service/cgroup workload, not `ulimit -u` |
 
-## How it works in practice
+## Compare interactive and managed processes
 
 The build account needs a soft open-file limit for new PAM sessions. First inspect active policy and verify PAM integration for the login service. Then add a dedicated fragment, for example `/etc/security/limits.d/60-build.conf`:
 
@@ -106,7 +111,9 @@ After saving the drop-in, run `systemctl daemon-reload`, restart the service whe
 
 Test a new rule with a disposable account or service, inspect its effective value, and exercise a harmless workload near the boundary. Record expected behavior and a rollback step.
 
-## Common pitfalls
+The systemd 257 execution manual documents the soft and hard pair form for `LimitNOFILE=`. A service may use `LimitNOFILE=4096:8192` when its requirements and application support justify those values. This sets process limits for the service on its next start. It does not impose a shared total of open descriptors across all processes. Read the actual worker's limits after the managed restart and verify the service's representative workload.
+
+## Limits applied at the wrong launch boundary
 
 - **Editing limits.conf and checking an old shell.** Existing processes keep the limits they inherited. Test with a new session or newly launched service process.
 - **Assuming PAM limits affect every entry point.** The relevant PAM session stack must call `pam_limits`; inspect the configuration used by the actual login method.
@@ -115,14 +122,14 @@ Test a new rule with a disposable account or service, inspect its effective valu
 - **Using a user profile to constrain a system service.** Services are launched by the service manager. Put service-wide controls in the unit or an appropriate slice.
 - **Treating a memory cap as a graceful throttle.** `MemoryMax` is an absolute safeguard and may trigger an OOM kill. Use `MemoryHigh` as the main pressure control where suitable and observe the workload.
 
-## Exam focus
-
+:::exam-lens Resource limits and cgroup controls
 - Read the selector, soft or hard type, resource item, and value in a limits rule.
 - Explain why PAM configuration and a fresh session are required for session limits to take effect.
 - Distinguish process limits such as `nofile` and `nproc` from cgroup controls for service CPU, memory, or tasks.
 - Verify effective values on the process or unit that actually runs the workload.
+:::
 
-## Summary
+## Verify the launched process values
 
 - Process limits are inherited when a child is created and do not change retroactively for existing processes.
 - `pam_limits` applies resource limits during configured PAM sessions, using limits.conf and fragments.
