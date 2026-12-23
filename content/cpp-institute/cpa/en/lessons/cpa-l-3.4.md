@@ -1,7 +1,7 @@
 ---
 id: cpa-l-3.4
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-3.4]
 lang: en
 title: "Passing arguments by value and by reference"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["A function is a block of code", "parameter list"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A helper mutates a caller value unexpectedly
 
 A tally routine must add an amount to a caller counter, while a reporting routine must read a long message without copying it and must never alter it. A first design passes everything by value, so the tally never changes the caller counter and the report copies a large string on every call. The repair passes the tally target by mutable reference and the message by const reference, making the mutation contract visible in the parameter types.
-## What you need to know
+## Value and reference parameter objects
 ### Pass by value: independent copies
 
 Pass by value initialises each parameter as a new object copied from its argument. Assignments to the parameter modify only that copy, and the caller object is unchanged when the function returns. Copying can be expensive for large class objects such as long strings and vectors, although copy elision and move semantics soften the cost in return paths. Value parameters are the right default for small scalar inputs, for inputs the function needs to own and modify privately, and for types intended to be handed over permanently. The classic exam trace calls a function that increments its parameter and then prints the caller variable unchanged, and the unchanged print is the signature of value semantics.
@@ -43,7 +43,7 @@ Contract first, mechanism second is the selection discipline. A function that on
 
 The practice program implements the tally and the report from the scenario with the two reference forms, plus a value helper that proves caller invariance by contrast. The counter increments through the reference name and the caller prints the new total. The length reporter reads a constructed string through a const reference and returns its size without copying. The value helper increments its private copy while the caller variable stays fixed. Three parameter types, three observable contracts, one printed trace that separates them without any ambiguous wording.
 
-## How it works in practice
+## Compare a returned copy with an in-place update
 
 The program updates a counter through a mutable reference, reads a string through a const reference, and contrasts both with a value parameter whose increments stay private.
 
@@ -92,7 +92,38 @@ The program prints:
 
 Read the parameter type as the contract sentence: value means private copy, mutable reference means caller mutation by alias, and const reference means read only access without a copy. The mutation visibility in a trace confirms which sentence was operative.
 
-## Common pitfalls
+## Apply the same adjustment to a copy and to an alias
+
+The [Microsoft Learn references example](https://learn.microsoft.com/en-us/cpp/cpp/references-cpp) describes references as alternate names for objects. The [functions reference](https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp) discusses parameter passing. This fixture compares adjusted values while checking which integer changed in the caller.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int adjusted(int units)
+{
+    return ++units;
+}
+
+void adjust_in_place(int& units)
+{
+    ++units;
+}
+
+int main()
+{
+    int original{5};
+    const int result = adjusted(original);
+    assert(result == 6 && original == 5);
+    adjust_in_place(original);
+    assert(original == 6);
+    std::cout << result << ' ' << original << '\n';
+}
+```
+
+The first parameter is a local copy. The second refers to the caller's integer. Both calculations eventually show six in this fixture, so the intermediate check is the evidence that distinguishes their effects. For a read-only parameter that borrows an existing object, a const reference can document the intent to avoid mutation through it. Verify the behavior actually promised to the caller, including whether the argument is changed.
+
+## Make ownership and mutating intent visible
 
 - Passing a tally target by value and expecting the caller variable to change.
 - Binding a literal to a non const lvalue reference parameter.
@@ -101,7 +132,7 @@ Read the parameter type as the contract sentence: value means private copy, muta
 - Forgetting that const reference forbids writes through the parameter name.
 - Returning a reference to a local parameter copy and handing back a dangling alias.
 
-## Exam focus
+## Recognize pass-by-value and reference behavior
 
 - Predict caller state after mutation through a reference parameter.
 - State that references must be initialised and cannot be reseated.
@@ -109,7 +140,7 @@ Read the parameter type as the contract sentence: value means private copy, muta
 - Explain why temporaries cannot bind to a mutable lvalue reference.
 - Contrast value copy invisibility with reference alias visibility.
 
-## Summary
+## Check caller state as well as result
 
 - Pass by value copies each argument into a fresh parameter object.
 - Pass by lvalue reference binds the parameter directly to the caller object.

@@ -1,7 +1,7 @@
 ---
 id: cpa-l-5.5
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-5.5]
 lang: en
 title: "Inheritance: single and multiple, visibility and access levels"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/inheritance-cpp
     title: "Inheritance (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["Single inheritance", "Multiple base classes"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## Multiple inheritance creates an ambiguous shared component
 
 A report family shares an identity block from a common base, adds a hardware base on one branch, and restricts a legacy branch so its inherited interface stays internal. The first draft inherits privately by default and outside callers lose the base interface, while a diamond branch makes an owner name ambiguous for the compiler. The repair states the inheritance access explicitly per branch, qualifies ambiguous members, and documents which base subobject each path reaches.
-## What you need to know
+## Base classes, access levels, and virtual inheritance
 ### Single inheritance mechanics
 
 A derived class definition lists its base classes after a colon, each with an inheritance access specifier and the base class name, as in `class TempSensor : public Sensor`. Public inheritance preserves the access level of base members in the derived interface: public stays public, protected stays protected, and private base members remain inaccessible to the derived class even though the derived object contains a base subobject holding them. The derived constructor initialises the base subobject through its member initialiser list, calling the chosen base constructor before the derived body runs, a rule the constructor source page demonstrates with container examples. Derived objects can be used where base objects are expected under public inheritance, which is the substitutability contract that makes the access word public meaningful.
@@ -43,7 +43,7 @@ Multiple inheritance lists several base classes, and the derived object contains
 
 Construction order for multiple bases follows declaration order in the base list, with virtual bases constructed before the direct bases that contain them under the standard rules. Destruction reverses construction order. Base constructor selection happens in the most derived constructor initialiser list, and intermediate constructors that name a virtual base constructor are honoured only when that intermediate is the most derived class. Those order facts let traces predict constructor and destructor print sequences in multiple inheritance stems, which the casting lesson reuses for cross casts between sibling subobject paths. The practice program keeps to single inheritance with one protected and one public branch contrasted, leaving diamond tracing as a recognition skill stated in this section.
 
-## How it works in practice
+## Verify two paths to one virtual base
 
 The program derives a public branch that preserves the base interface and a protected branch that hides it from outside code, then traces member access and construction through each branch.
 
@@ -108,7 +108,93 @@ The program prints:
 
 Transform access by lookup: inheritance specifier rows act on base member columns, and the accessing scope then decides reachability. Private base members form the inaccessible column under every specifier.
 
-## Common pitfalls
+## Verify with addresses that a virtual base is shared
+
+The [Microsoft Learn inheritance reference](https://learn.microsoft.com/en-us/cpp/cpp/inheritance-cpp) describes multiple inheritance and access control. Its [multiple base classes discussion](https://learn.microsoft.com/en-us/cpp/cpp/multiple-base-classes) covers virtual bases. The fixture observes a shared identifier record through two public inheritance paths.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+struct Identity { int number{7}; };
+struct Readable : virtual Identity {};
+struct Writable : virtual Identity {};
+struct Record : Readable, Writable {};
+
+int main()
+{
+    Record record;
+    const Identity* from_read = static_cast<const Readable*>(&record);
+    const Identity* from_write = static_cast<const Writable*>(&record);
+    assert(from_read == from_write);
+    assert(from_read->number == 7);
+    std::cout << from_read->number << '\n';
+}
+```
+
+Each path converts through a different immediate base, then reaches the shared virtual Identity subobject. Pointer comparison verifies that the observed state is the same object rather than two equal fields. Without virtual inheritance those two paths would lead to distinct base subobjects. If the class only needs to coordinate services rather than represent an actual subtype relationship, composition may give a simpler ownership model.
+
+```oca-walkthrough
+{
+  "id": "cpa-l-5-5-flow",
+  "platform": "C++ associate programming",
+  "mode": "flow",
+  "title": "Verify that both public paths share a virtual base",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Follow the Readable path"
+    },
+    {
+      "id": "step1",
+      "label": "Follow the Writable path"
+    },
+    {
+      "id": "step2",
+      "label": "Compare the subobject addresses"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Follow the Readable path",
+      "note": "The first conversion reaches the Identity virtual base through Readable.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Follow the Writable path",
+      "note": "The second conversion reaches Identity through the other immediate base.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Compare the subobject addresses",
+      "note": "The addresses compare equal because the complete object has one shared virtual base.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep class design aligned with the intended relationships
 
 - Omitting the inheritance specifier in a class and silently privatising the base interface.
 - Expecting derived code to access private base members through the base subobject.
@@ -117,7 +203,7 @@ Transform access by lookup: inheritance specifier rows act on base member column
 - Forgetting that a derived overload hides base overloads of the same name.
 - Assuming a repeated diamond ancestor is automatically a single shared subobject.
 
-## Exam focus
+## Trace base access and ambiguity for the exam
 
 - Transform base access through public, protected and private inheritance.
 - State the default inheritance access for class and struct.
@@ -125,7 +211,7 @@ Transform access by lookup: inheritance specifier rows act on base member column
 - Qualify ambiguous members in multiple inheritance paths.
 - Trace base construction before derived construction in a chain.
 
-## Summary
+## Inspect whether inherited state is shared or duplicated
 
 - A derived class inherits accessible members from its base classes.
 - Public inheritance preserves the base access of inherited members.

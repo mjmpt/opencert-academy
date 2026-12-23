@@ -1,7 +1,7 @@
 ---
 id: cpa-l-2.3
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-2.3]
 lang: en
 title: "The return statement as a function exit"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["A function is a block of code", "parameter list"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## An early return bypasses a later report action
 
 A validation helper checks a record field by field and must stop at the first bad field, while a dispatcher must hand a computed score back to its caller. A draft lets execution continue past the first failure and overwrite the verdict, and a second function reaches its closing brace without producing the promised score. The repair uses early returns as guards and gives every path of a typed function exactly one meaning: return a value or do not fall through.
-## What you need to know
+## Return paths and value construction
 ### return with a value
 
 In a function whose return type is not void, `return expression;` evaluates the expression, converts the result to the declared return type, destroys local objects as the function exits, and resumes execution in the caller with the converted value. The conversion follows the same rules as assignment to a variable of the return type, including truncation when a double expression returns from an int function. A return statement may appear in several places in one function, and the first one executed wins because it ends the call. Multiple returns are natural in guard style code where each check either proves an early verdict or passes control to the next check. The value expression is evaluated exactly once at the moment the return executes.
@@ -43,7 +43,7 @@ Statements after a return in the same execution path never run, because control 
 
 Destruction order on return unwinds locals in reverse construction order before the caller resumes. Observable output from destructors therefore appears immediately after the return point in execution order, which class oriented traces rely on. The return value expression itself is evaluated before those destructors for locals that are not part of the returned object, under the sequenced rules for the return statement. For associate level tracing, the operational rule is simple: evaluate the return expression, destroy locals in reverse order, then continue in the caller. Early return guards that skip later processing must still respect that order, and writing guards before side effects that need cleanup keeps the order effortless.
 
-## How it works in practice
+## Check the early fallback against a normal result
 
 The program returns a verdict from a typed helper at the first bad field, exits early from a void reporter on a zero count, and shows a statement after a conditional return running only on the passing path.
 
@@ -97,7 +97,37 @@ empty full -2 7
 
 At each return, name three things: the value handed over or the absence of one, the locals destroyed during exit, and the statement where the caller resumes. A trace that names all three cannot confuse early exits with branch skips.
 
-## Common pitfalls
+## Separate returning a fallback from constructing the normal result
+
+The [Microsoft Learn return statement reference](https://learn.microsoft.com/en-us/cpp/cpp/return-statement-cpp) describes transfer of control and the result expression. The sample tracks a side effect that should occur only for a valid report count.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int eligible(int count, int& accepted)
+{
+    if (count <= 0) {
+        return 0;
+    }
+    ++accepted;
+    return count;
+}
+
+int main()
+{
+    int accepted{0};
+    assert(eligible(0, accepted) == 0);
+    assert(accepted == 0);
+    assert(eligible(4, accepted) == 4);
+    assert(accepted == 1);
+    std::cout << accepted << '\n';
+}
+```
+
+The early return produces the fallback without changing accepted. The valid path advances the count before returning its value. Testing only the return would miss an update moved before the guard. If the function later owns a local resource whose lifetime ends at return, normal scope exit destroys that local object. Design the cleanup contract so the caller does not need to infer it from which return statement ran.
+
+## Trace cleanup on a regular function exit
 
 - Letting a typed function fall off its end on a zero iteration path.
 - Continuing processing after a failed guard because the early return was omitted.
@@ -106,7 +136,7 @@ At each return, name three things: the value handed over or the absence of one, 
 - Forgetting that the return expression converts to the declared return type.
 - Expecting locals to survive the return that destroys them during exit.
 
-## Exam focus
+## Predict the returned value and skipped block
 
 - Trace first executed return wins behaviour in guard style helpers.
 - State the consequence of falling off a non void function.
@@ -114,7 +144,7 @@ At each return, name three things: the value handed over or the absence of one, 
 - Recognise unreachable statements after an unconditional return.
 - Name the caller resumption point after each kind of return.
 
-## Summary
+## Verify results and the number of completed actions
 
 - return ends a value returning function and supplies the result to the caller.
 - A bare return ends a void function and may appear as an early guard exit.

@@ -1,7 +1,7 @@
 ---
 id: cpa-l-4.4
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-4.4]
 lang: en
 title: "Dynamic memory with new, delete and delete[]"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["pointer is a variable that stores the memory address"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A dynamic array's cleanup must match its allocation
 
 A report builds a table whose row count arrives at run time, allocates it with a scalar form, and later frees it with the array form after a refactor, corrupting the heap on some runs. A second leak appears when a retry loop overwrites the only pointer to a fresh allocation before freeing the previous one. The repair matches allocation and release forms pair by pair, nulls pointers after release, and uses container types where ownership can be automatic.
-## What you need to know
+## Array allocation, lifetime, and ownership
 ### new for single objects and new[] for arrays
 
 The new expression allocates raw storage, constructs an object or array of objects in it, and returns a pointer to the first constructed object. The scalar form `new int` creates one int, initialising it to zero in the value initialisation spelling `new int()` or leaving it indeterminate in the plain spelling. The array form `new int[count]` creates count default initialised elements and requires a run time convertible count. A failed scalar allocation throws std::bad_alloc by default in modern code rather than returning null, a behaviour difference from the oldest C style forms that exam items may still probe by recognition. Dynamic objects have no scope block lifetime: they live until an explicit delete or program termination reclaims the storage, whichever the contract intends.
@@ -43,7 +43,7 @@ A memory leak occurs when allocated storage becomes unreachable with no pointer 
 
 Prevention patterns are mechanical. Allocate into a local handle, release the old block before overwriting the handle, reset to nullptr after release, and place releases on every exit path including early returns. Containers such as vector and string, and smart pointers such as unique_ptr in modern code, move the release into destructors that run on every exit path automatically. The practice program allocates a scalar int and a three element array, writes through both, releases each with its matching form, resets both handles to nullptr, and prints only values read before release plus the null tests after reset. That trace separates reachable storage from freed storage without ever printing address numbers.
 
-## How it works in practice
+## Count destruction on a matching delete expression
 
 The program allocates one int and one three element array with the matching new forms, reads values through both, releases each with its matching delete form, resets the handles to nullptr, and prints the null tests.
 
@@ -89,7 +89,97 @@ The program prints:
 
 Pair forms structurally before tracing values: scalar with scalar, array with brackets, and object pointer with its destructor. Then follow handles: every release is followed by a reset, and every dereference precedes its release.
 
-## Common pitfalls
+## Confirm complete cleanup of a three-element allocation
+
+The [Microsoft Learn new and delete operators reference](https://learn.microsoft.com/en-us/cpp/cpp/new-and-delete-operators) distinguishes single-object and array forms. The local fixture counts three destructor calls from a matched allocation and release.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+struct Record {
+    static int destroyed;
+    int id{};
+    ~Record() { ++destroyed; }
+};
+
+int Record::destroyed = 0;
+
+int main()
+{
+    Record* owned = new Record[3]{};
+    owned[0].id = 14;
+    assert(owned[0].id == 14);
+    delete[] owned;
+    owned = nullptr;
+    assert(Record::destroyed == 3 && owned == nullptr);
+    std::cout << Record::destroyed << '\n';
+}
+```
+
+The valid access occurs only during the allocation lifetime. Matching delete[] destroys all initialized elements, releases their storage, and the sole local owner is then set to null. Other aliases would not be updated by that assignment. For application state that needs automatic cleanup across regular and exceptional exits, prefer an owning container such as vector or a matching smart pointer. The raw fixture here tests the exam's allocation and release forms directly without running an invalid variant.
+
+```oca-walkthrough
+{
+  "id": "cpa-l-4-4-flow",
+  "platform": "C++ associate programming",
+  "mode": "flow",
+  "title": "Track cleanup from a matched array release",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Allocate three records"
+    },
+    {
+      "id": "step1",
+      "label": "Use only the live range"
+    },
+    {
+      "id": "step2",
+      "label": "Release every element"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Allocate three records",
+      "note": "The array form creates and initializes three objects.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Use only the live range",
+      "note": "The report assigns its sample ID to the first valid element.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Release every element",
+      "note": "delete[] destroys the three records and releases the allocation.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep borrowed and owning pointers distinct
 
 - Releasing an array allocation with scalar delete or the reverse pairing.
 - Overwriting the sole pointer to a live allocation and leaking the block.
@@ -98,7 +188,7 @@ Pair forms structurally before tracing values: scalar with scalar, array with br
 - Deleting the address of a stack object that never came from the allocator.
 - Skipping release on an early return path and leaking on that exit only.
 
-## Exam focus
+## Recognize new, delete, and delete[] for the exam
 
 - Match new with delete and new[] with delete[] by structure.
 - State that delete on nullptr is defined and does nothing.
@@ -106,7 +196,7 @@ Pair forms structurally before tracing values: scalar with scalar, array with br
 - Trace reachable allocation counts through overwrite sequences.
 - Name constructor and destructor runs paired with allocation and release.
 
-## Summary
+## Verify cleanup without exercising invalid memory use
 
 - new allocates storage and constructs an object, returning a pointer to it.
 - delete destroys the object and releases its storage for reuse.

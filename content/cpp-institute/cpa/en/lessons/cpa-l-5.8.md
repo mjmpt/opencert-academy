@@ -1,7 +1,7 @@
 ---
 id: cpa-l-5.8
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-5.8]
 lang: en
 title: "Friend classes and friend functions"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
     title: "Constructors (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["member initializer list", "explicit"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A comparison helper needs narrow access to internal state
 
 A measurement class must print its private units in a stream operator and total two private counters in a free helper, while unrelated code must stay locked out. Making the fields public would satisfy the helper and betray every other caller. The repair grants friendship to exactly the stream operator and the helper, keeps the fields private, and documents that the grant does not extend to derived classes of a friend or to functions the friend chooses to call.
-## What you need to know
+## Friend functions, friend classes, and encapsulation
 ### Granting access outside the member set
 
 A friend declaration inside a class grants the named function or class the same access to private and protected members as a member function enjoys. The declaration appears in any access section and does not change its own visibility. A free friend function is defined at namespace scope like any function, with its declaration inside the class acting as a hidden declaration that argument dependent lookup can find for operator calls. Friendship must be declared; there is no implicit access for functions that merely operate on the class type in their signatures. The grant is the class author trading a named slice of encapsulation for a named need, and disciplined headers keep the friend list short and purposeful.
@@ -43,7 +43,7 @@ Binary operators between a class object and a foreign type, or between two class
 
 Friendship changes nothing about overload resolution, operator purity expectations, or return type design from the operator lesson. A symmetric arithmetic operator defined as a friend still returns a new object by value and still cannot change built in precedence. Access is the only new ingredient: the friend body may name private members that a free non friend body could not. Exam items that ask why a particular operator must be a friend point to operand order or private access, and items that ask whether a friend operator can modify operands point back to its parameter types. The practice program prints through a friend stream operator so the access grant and the chaining return are both observable in the output.
 
-## How it works in practice
+## Use one friend without exposing mutable fields
 
 The program keeps measurement fields private, grants friendship to a free total helper and a stream insertion operator, and prints through both granted functions while main uses only the public interface.
 
@@ -97,7 +97,40 @@ The program prints:
 
 Check the friend list in the class text for the exact accessing function or class. Related purposes, inheritance from a friend, and calls made by a friend confer no access, and the declaration presence is the whole test.
 
-## Common pitfalls
+## Grant access to one comparison function
+
+The [Microsoft Learn friend reference](https://learn.microsoft.com/en-us/cpp/cpp/friend-cpp) describes a nonmember function whose declaration grants access to private class members. The sample uses only that narrow grant to compare two counts.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+class Count {
+public:
+    explicit Count(int value) : value_(value) {}
+
+private:
+    int value_;
+    friend bool lower(const Count& left, const Count& right);
+};
+
+bool lower(const Count& left, const Count& right)
+{
+    return left.value_ < right.value_;
+}
+
+int main()
+{
+    const Count smaller{3};
+    const Count larger{7};
+    assert(lower(smaller, larger) && !lower(larger, smaller));
+    std::cout << lower(smaller, larger) << '\n';
+}
+```
+
+Lower can read both private fields because the class explicitly names this nonmember function as a friend. The declaration leaves other callers with the normal public interface. The fixture tests both comparison directions and keeps mutation outside the granted operation. When adding a friend, identify the exact collaboration it serves so the access relationship stays reviewable.
+
+## Keep friendship direction and scope explicit
 
 - Making fields public to satisfy one helper instead of granting friendship narrowly.
 - Expecting a derived class of a friend class to inherit the access grant.
@@ -106,7 +139,7 @@ Check the friend list in the class text for the exact accessing function or clas
 - Defining a friend operator for a stream type that cannot receive a member function.
 - Granting friendship to a whole class when one function grant would suffice.
 
-## Exam focus
+## Recognize friend declarations for the exam
 
 - Name the access granted by a friend function declaration.
 - Name the broader access granted by a friend class declaration.
@@ -114,7 +147,7 @@ Check the friend list in the class text for the exact accessing function or clas
 - Define a friend stream operator returning the stream reference.
 - Keep private reads inside the granted function body.
 
-## Summary
+## Test the specified collaboration, not public access
 
 - A friend declaration grants a function or class access to private members.
 - Friendship is not inherited, reciprocal, or transitive.

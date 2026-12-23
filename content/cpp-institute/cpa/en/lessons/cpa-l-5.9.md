@@ -1,7 +1,7 @@
 ---
 id: cpa-l-5.9
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-5.9]
 lang: en
 title: "Namespaces, aliases, anonymous namespaces and scope resolution"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/namespaces-cpp
     title: "Namespaces (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["prevent name collisions", "anonymous namespace"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## Two libraries expose the same short helper name
 
 Two libraries both define a load function, a report module wraps a very long vendor namespace name, and a private helper must stay invisible to other files in the same build. Unqualified calls pick the wrong load or fail as ambiguous, and the long name makes every call site error prone. The repair qualifies names at the boundary, imports single names where brevity is safe, aliases the long namespace, and confines the helper in an anonymous namespace.
-## What you need to know
+## Named namespaces, aliases, and internal linkage
 ### Named namespaces and qualified lookup
 
 A namespace is a declarative region grouping related identifiers under one name, and the same namespace may be opened in several blocks and files with members joining into one logical namespace. Names outside can be reached by qualified lookup with the scope resolution operator, as in `vendor::load()`, which needs no import of any kind. Standard library names live in namespace std and follow the same rule, so std::cout and a user namespace member are reached by one uniform mechanism. Nested namespaces qualify through each level, and the global namespace is reached by a leading :: with no name before it when a local or imported name hides a global one. Collision prevention is the purpose: two libraries may both own a load function because their qualified names differ.
@@ -43,7 +43,7 @@ An unnamed or anonymous namespace groups declarations that are visible within th
 
 Qualified lookup still works inside an anonymous namespace for its own members, and members of an anonymous namespace are usable unqualified in the same translation unit as if the namespace were transparent for lookup in that file. That transparency is a lookup convenience, not a linkage grant to other files. Exam items ask whether a helper defined in an anonymous namespace in one file can be called from another file that declares it in a named namespace, and the answer is no by internal linkage. Items also ask for the modern spelling that replaces a static free function, and the anonymous namespace block is that spelling. The practice program keeps its trace helper inside an anonymous namespace while the vendor simulations live in a named aliased namespace, separating private from published names in one file.
 
-## How it works in practice
+## Resolve two public names while keeping private helpers separate
 
 The program simulates two vendor namespaces with a colliding function name, aliases a long namespace name, imports one name with a using declaration, and calls a helper confined in an anonymous namespace.
 
@@ -94,7 +94,46 @@ The program prints:
 
 Name the lookup mechanism at each call site before evaluating the call. Qualification always reaches the named member, imports reach only within their scope, aliases rename the qualifier, and anonymous members never leave the file.
 
-## Common pitfalls
+## Use an alias while hiding a translation-unit helper
+
+The [Microsoft Learn namespaces reference](https://learn.microsoft.com/en-us/cpp/cpp/namespaces-cpp) describes named namespaces, aliases, and unnamed namespaces. The scratch files use separate translation units with local helpers that share a spelling.
+
+```cpp
+// reports.cpp
+namespace north {
+namespace {
+int units() { return 4; }
+}
+int count() { return units(); }
+}
+
+namespace south {
+namespace {
+int units() { return 7; }
+}
+int count() { return units(); }
+}
+```
+
+```cpp
+// driver.cpp
+#include <cassert>
+#include <iostream>
+
+namespace north { int count(); }
+namespace south { int count(); }
+namespace selected = south;
+
+int main()
+{
+    assert(north::count() == 4 && selected::count() == 7);
+    std::cout << selected::count() << '\n';
+}
+```
+
+Compile and link both files. The caller uses the public qualified function names, including the alias for south. The local helpers can remain implementation details rather than declarations in the caller's interface. A namespace alias denotes the same namespace and does not create another copy of function state. Verify both qualified calls to catch a reference accidentally pointed at the wrong namespace.
+
+## Avoid exporting unnecessary using declarations
 
 - Placing a using directive in a header and polluting every including file.
 - Calling an imported name ambiguously after two directives bring colliding names together.
@@ -103,7 +142,7 @@ Name the lookup mechanism at each call site before evaluating the call. Qualific
 - Confusing a using declaration for one name with a directive for a whole namespace.
 - Forgetting that a leading :: reaches the global namespace past a hiding local name.
 
-## Exam focus
+## Trace scope resolution for the exam
 
 - Reach namespace members by qualified lookup with ::.
 - Distinguish using declarations from using directives by import size and scope.
@@ -111,7 +150,7 @@ Name the lookup mechanism at each call site before evaluating the call. Qualific
 - Confine a helper with an anonymous namespace for internal linkage.
 - State the header discipline against using directives in headers.
 
-## Summary
+## Verify public results across translation units
 
 - A namespace groups related names and prevents collisions between libraries.
 - Qualified names with :: reach members without any using directive.

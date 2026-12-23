@@ -1,7 +1,7 @@
 ---
 id: cpa-l-5.4
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-5.4]
 lang: en
 title: "Overloading member functions and operators"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["A function is a block of code", "parameter list"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A class gets an additional query and a meaningful operator
 
 A measurement class needs a readable print form, a way to add two measurements, and a comparison for ordering a report table. The first attempt overloads by return type only, then defines addition as a free function that cannot touch private state cleanly, then breaks chaining by returning the object by value. The repair overloads members by parameters including a const variant, defines addition as a member that returns a new object by value, and defines ordering through the less than operator with equality derived consistently.
-## What you need to know
+## Member overload sets and user-defined operators
 ### Member function overloading including const
 
 Member functions of one class form an overload set resolved by the same argument matching rules as free functions, with the implicit object argument added for non static members. A const member function and its non const twin can coexist because the cv qualification of the implicit object parameter differs, and overload resolution prefers the const twin for const objects and the non const twin for mutable objects. Static member functions overload among themselves and with non static members by declared parameters, since no implicit object participates for the static candidates. Return type again never selects an overload on its own. Exam items declare a value getter pair in const and non const forms and ask which twin runs for a const object, a mutable object read context, and a mutable object write context.
@@ -43,7 +43,7 @@ A minimal coherent set for an ordered value type defines equality comparison and
 
 The practice program defines addition returning a new measurement by value, equality and less than as const members, and a prefix increment returning a reference to the incremented object for chaining. The trace adds two measurements without modifying either operand, compares results for ordering, and increments through the returned reference twice in one chain. Each printed value verifies one design rule: purity of addition, bool results from comparisons, and reference return from prefix increment. Exam stems present candidate operator declarations and ask which compile, which placement is legal for a given symbol, and what a chained expression yields. Arity counting plus result type naming answer those stems mechanically.
 
-## How it works in practice
+## Call separate overloads and compare an operator result
 
 The program defines deterministic addition, equality and less than operators plus a prefix increment returning a reference, then traces a pure addition, two comparisons and a chained increment.
 
@@ -106,7 +106,40 @@ The program prints:
 
 Count operands before reading bodies: the implicit object supplies one operand for members, explicit parameters supply the rest, and the dummy int parameter marks postfix form. Result type naming then predicts chaining behaviour.
 
-## Common pitfalls
+## Verify overload selection and addition for a value object
+
+The [Microsoft Learn function overloading reference](https://learn.microsoft.com/en-us/cpp/cpp/function-overloading) describes selecting an overload from its parameter list. The [operator overloading examples](https://learn.microsoft.com/en-us/cpp/cpp/operator-overloading) show operators implemented with functions. The fixture defines an independent value and adds two without changing either operand.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+struct Units {
+    int amount;
+
+    int value() const { return amount; }
+    int value(int multiplier) const { return amount * multiplier; }
+
+    Units operator+(const Units& right) const
+    {
+        return Units{amount + right.amount};
+    }
+};
+
+int main()
+{
+    const Units first{3};
+    const Units second{5};
+    const Units total = first + second;
+    assert(first.value() == 3 && first.value(2) == 6);
+    assert(total.value() == 8 && second.value() == 5);
+    std::cout << total.value() << '\n';
+}
+```
+
+Calling value with an extra integer selects the second member even though both return int. The addition expression calls the overloaded member on first with second as the right operand. Both inputs remain unchanged. A future overload of a compound assignment operator could intentionally update its left operand, so tests should check both results and operand state against the documented operation contract.
+
+## Keep operator meaning consistent with the value type
 
 - Overloading member functions by return type difference alone.
 - Returning an addition result by reference to a local temporary object.
@@ -115,7 +148,7 @@ Count operands before reading bodies: the implicit object supplies one operand f
 - Writing postfix increment without the dummy int parameter that marks the form.
 - Calling a const twin on a mutable object in a write context and losing the mutation.
 
-## Exam focus
+## Resolve overloaded members and operators for the exam
 
 - Count implicit and explicit operands for member and friend operators.
 - State that precedence and arity cannot be changed by overloading.
@@ -123,7 +156,7 @@ Count operands before reading bodies: the implicit object supplies one operand f
 - Return references from assignment and prefix increment for chaining.
 - Select const member overloads for const objects.
 
-## Summary
+## Check that addition returns a new result
 
 - Member functions overload by parameter list like free functions in the same class.
 - A const member function participates in overload selection for const objects.

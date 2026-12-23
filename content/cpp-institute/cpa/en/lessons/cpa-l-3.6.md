@@ -1,7 +1,7 @@
 ---
 id: cpa-l-3.6
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-3.6]
 lang: en
 title: "Conventions for the main function"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args
     title: "main function and command-line arguments (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["main function", "argc"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A command-line utility must report usage before reading input
 
 A command line tool must accept an optional mode word, print whether it received one, and report success through its exit status. A draft declares main as void, overloads a second main for the argument form, and calls main recursively to restart processing. All three choices break the entry point rules. The repair uses one standard int form with the argc and argv parameters, checks the count before indexing, and returns an explicit status value.
-## What you need to know
+## Hosted main signatures, argv, and exit status
 ### Standard signatures of main
 
 The main function is the program entry point in the global namespace, and an executable program must define exactly one of its standard forms. The two portable forms are `int main()` and `int main(int argc, char* argv[])`, with equivalent spellings such as `char** argv` and the parameter names left free for the programmer to choose. Variants with a third environment parameter exist as common extensions and are not portable standard forms. The return type int is part of the standard form, and declaring main as void is a non standard extension accepted by some compilers for convenience. Overloading main is forbidden outright, which is why the restart draft with two signatures cannot compile in any case.
@@ -43,7 +43,7 @@ Reaching the closing brace of main without a return statement is defined in mode
 
 Program termination through return from main and through reaching its end both trigger destruction of static objects and flushing of standard streams under the runtime rules. Calling exit functions from helpers, covered in libraries beyond this syllabus core, skips local destructors in the active call chain and is therefore a sharper tool than return. For this objective the tracing skills are signature recognition, argc and argv counting for a stated invocation, and the return zero equivalence at the closing brace. The practice program prints the count and the first user argument under an explicit guard, then returns zero visibly.
 
-## How it works in practice
+## Verify launch with an argument and without one
 
 The program uses the portable two parameter form, guards the first argument access with an argc test, prints the count and the guarded element, and returns zero explicitly.
 
@@ -80,7 +80,28 @@ The program prints:
 
 Count words including the program name, then subtract one to get user arguments. Guard every argv index with an argc test, and treat argv[argc] as the null terminator rather than as a readable string.
 
-## Common pitfalls
+## Test the argument check as a separate outcome
+
+The [Microsoft Learn main and command-line argument reference](https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args) documents the standard two-argument main form and the argument vector convention. The fixture requires one user-supplied label in a normal shell invocation.
+
+```cpp
+#include <cstdlib>
+#include <iostream>
+
+int main(int argc, char* argv[])
+{
+    if (argc != 2) {
+        std::cerr << "Provide a report label.\n";
+        return EXIT_FAILURE;
+    }
+    std::cout << "Report " << argv[1] << '\n';
+    return EXIT_SUCCESS;
+}
+```
+
+Run the program with `run-14` and expect one success output line. Run it without a label and check that it sends the usage line to standard error and reports failure. The runtime exposes the count first, so the program checks it before reading position one. Checking only printed text can miss a program that prints the correct usage but exits with a success status. A shell pipeline can use that status to decide whether to continue.
+
+## Check argument count before reading a slot
 
 - Reading argv[1] without first testing that argc exceeds one.
 - Counting user arguments as argc instead of argc minus one for the program name.
@@ -89,7 +110,7 @@ Count words including the program name, then subtract one to get user arguments.
 - Expecting a void main declaration to be a portable standard form.
 - Forgetting that falling off main returns zero while ordinary typed functions may not fall through.
 
-## Exam focus
+## Recognize portable entry point forms
 
 - Recognise the two portable main signatures and their int return.
 - Compute argc and named argv elements for a stated invocation.
@@ -97,7 +118,7 @@ Count words including the program name, then subtract one to get user arguments.
 - State the return zero equivalence at the closing brace of main.
 - Name the restrictions that make main unlike an ordinary function.
 
-## Summary
+## Check stderr, stdout, and process status
 
 - Every executable program has exactly one main function as its entry point.
 - The standard forms return int and take no parameters or the argc and argv pair.

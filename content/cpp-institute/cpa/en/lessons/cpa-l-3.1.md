@@ -1,7 +1,7 @@
 ---
 id: cpa-l-3.1
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-3.1]
 lang: en
 title: "Defining, declaring and invoking functions"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["A function is a block of code", "parameter list"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A caller compiles but cannot link to the helper
 
 A growing utility splits into a helper file and a main file, and the main file calls a helper before the compiler has seen any truthful statement about it. The build fails at the call site, not at the helper, which confuses the author. The repair separates declaration from definition, puts a visible prototype before the call, and keeps exactly one definition in exactly one translation unit.
-## What you need to know
+## Function declarations, definitions, and calls
 ### Anatomy of a declaration and a definition
 
 A function declaration consists of a return type, a function name, and a parameter list in parentheses, optionally followed by qualifiers and a semicolon. Parameter names in a declaration are optional because callers match by type and position, while the definition usually names its parameters because the body uses them. A definition adds a compound statement body after the declaration head. The declaration may appear many times across a program, provided the statements agree, while the definition must appear exactly once in the whole program under the one definition rule. A header file conventionally holds declarations for other files, and one source file holds each definition.
@@ -43,7 +43,7 @@ A function defined in one translation unit and declared in another is linked by 
 
 The practice program mirrors the two file world inside one file for readability: a prototype appears before main, the definition appears after main, and main calls the function freely because the prototype made the signature visible first. That layout is legal C++ in a single translation unit and teaches the exact visibility rule that matters when files multiply. Exam stems use the same layout trick, placing the definition below the call and relying on the prototype above it. Recognising the prototype as the licence to call is the expected skill, and recognising its absence as the compile error is the negative half of the same skill.
 
-## How it works in practice
+## Compile one interface with a separate definition
 
 The program declares a helper before main, defines it after main, and calls it twice with different arguments so the return values prove the declaration licence and the conversion at each call.
 
@@ -83,7 +83,35 @@ The program prints:
 
 Diagnose a function failure by stage: a compiler complaint at a call usually means a missing visible declaration, while a linker complaint after compilation usually means a missing or duplicated definition.
 
-## Common pitfalls
+## Use a declaration and definition in separate files
+
+The [Microsoft Learn functions reference](https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp) distinguishes declarations from definitions and illustrates declaring an interface before calling it. Save the two blocks as the indicated files in one scratch directory.
+
+```cpp
+// report.cpp
+#include <cassert>
+#include <iostream>
+
+int normalize_units(int measured);
+
+int main()
+{
+    assert(normalize_units(3) == 6);
+    std::cout << normalize_units(3) << '\n';
+}
+```
+
+```cpp
+// normalize.cpp
+int normalize_units(int measured)
+{
+    return measured * 2;
+}
+```
+
+Compile and link both with `g++ -std=c++17 report.cpp normalize.cpp -o report`. The caller can compile with the declaration alone, but linking the executable requires the matching definition from normalize.cpp. A real shared interface usually places its declaration in a header that both files include, so a change can be checked at both compile sites. The native run should print six. Testing source compilation without the link stage would miss an omitted translation unit.
+
+## Keep signatures consistent across translation units
 
 - Calling a function in a file that has seen no declaration of it yet.
 - Defining the same free function in two translation units and meeting the linker multiple definition error.
@@ -92,7 +120,7 @@ Diagnose a function failure by stage: a compiler complaint at a call usually mea
 - Treating an empty parameter list and a void parameter list as different calls to pass one argument.
 - Declaring a return type in the definition that disagrees with the prototype callers compiled against.
 
-## Exam focus
+## Trace compile and link roles for the exam
 
 - Name the parts of a function declaration and of a definition.
 - State where a prototype must appear so a call compiles.
@@ -100,7 +128,7 @@ Diagnose a function failure by stage: a compiler complaint at a call usually mea
 - Trace argument to parameter matching at a call site.
 - Recall the one definition rule for a free function.
 
-## Summary
+## Verify the call through the delivered binary
 
 - A declaration introduces a function name, return type and parameter types for callers.
 - A definition supplies the body and may appear only once in a program.

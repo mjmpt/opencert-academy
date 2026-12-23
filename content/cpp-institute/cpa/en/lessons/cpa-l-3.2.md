@@ -1,7 +1,7 @@
 ---
 id: cpa-l-3.2
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-3.2]
 lang: en
 title: "Typed and void functions with return statements"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["A function is a block of code", "parameter list"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A helper prints a value that the caller expects to receive
 
 A scoring helper is declared to return int while one branch returns a double average and another branch falls through a loop that may run zero times. Callers store the result confidently and receive truncated or indeterminate values depending on the path. The repair aligns the declared type with every return expression, gives the zero iteration path its own return, and separates a purely reporting void routine from the typed helpers that feed it values.
-## What you need to know
+## Typed returns and void side effects
 ### The return type as a contract
 
 A typed function declares a non void return type, and every executed return supplies an expression that converts to that type. Callers are entitled to use that value as an expression of the declared type, so the declaration is a contract about both presence and kind of result. Returning a double from an int function truncates the fraction toward zero during the conversion to the return type. Returning an int from a double function widens it upward. Returning a string literal through a function declared to return std::string materialises a string object from the literal. The contract is checked at every return statement by the compiler, which is why a single mismatched branch fails the whole translation unit even when tests never take that branch.
@@ -43,7 +43,7 @@ Executing a return statement evaluates the return expression first, then convert
 
 A function may contain many return statements, and the first one executed determines the delivered value. Guard style helpers exploit that freedom, returning a verdict at the first failed check and reserving the final return for the all passed path. The cost is path auditing, which the contract idea makes systematic: list every path, name its return or prove it cannot reach the end. The practice program shows one guard return and one final return in a typed helper, plus a void reporter with a bare return, all in one trace so the three mechanics sit side by side.
 
-## How it works in practice
+## Verify numeric return and a separate output action
 
 The program combines a typed helper with a guard return and a final return, and a void reporter with a bare early return, printing the delivered values and the reporting sequence together.
 
@@ -94,7 +94,43 @@ zero positive 0 4
 
 Read the declared return type before tracing any body. The declaration decides whether a value exists at the call site, which return spellings are legal, and whether a missing return is a contract breach.
 
-## Common pitfalls
+## Reuse a returned amount before displaying it
+
+The [Microsoft Learn return reference](https://learn.microsoft.com/en-us/cpp/cpp/return-statement-cpp) describes returning an expression or using a bare return in a void function. The fixture verifies a returned number separately from formatting output.
+
+```cpp
+#include <cassert>
+#include <iostream>
+#include <sstream>
+
+int remaining(int capacity, int reserved)
+{
+    return capacity - reserved;
+}
+
+void emit(std::ostream& out, int units)
+{
+    if (units == 0) {
+        return;
+    }
+    out << units;
+}
+
+int main()
+{
+    const int available = remaining(12, 4);
+    std::ostringstream line;
+    emit(line, 0);
+    assert(line.str().empty());
+    emit(line, available);
+    assert(available == 8 && line.str() == "8");
+    std::cout << line.str() << '\n';
+}
+```
+
+The typed function returns a value that the caller can reuse. The void operation writes that value only when the fixture's policy says to emit it. If the calculator printed the number instead of returning it, the caller could not use that printed text as an integer expression. The test for zero confirms that the bare return prevents any output on that path.
+
+## Keep computation distinct from display formatting
 
 - Letting one branch of a typed function reach the closing brace without returning.
 - Storing the result of a void call as if a value had been delivered.
@@ -103,7 +139,7 @@ Read the declared return type before tracing any body. The declaration decides w
 - Forgetting that locals are destroyed during return unwinding before the caller resumes.
 - Auditing only the happy path returns and missing the zero iteration fall through path.
 
-## Exam focus
+## Classify function return forms for the exam
 
 - State the contract made by a declared return type.
 - Audit every path of a typed function for a delivered value.
@@ -111,7 +147,7 @@ Read the declared return type before tracing any body. The declaration decides w
 - Trace conversion of a return expression to the declared type.
 - Identify call contexts that a void function cannot appear in.
 
-## Summary
+## Test output and returned values independently
 
 - The return type promises the type of value a typed function delivers to each caller.
 - A void function promises no value and uses bare return only for early exit.

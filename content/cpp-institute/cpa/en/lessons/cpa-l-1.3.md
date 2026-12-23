@@ -1,7 +1,7 @@
 ---
 id: cpa-l-1.3
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-1.3]
 lang: en
 title: "Applying the ternary conditional operator"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/conditional-operator-q
     title: "Conditional Operator (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["ternary operator", "Only one of the last two operands is evaluated"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A status expression mixes a missing value with a new label
 
 A pricing screen shows a label that depends on stock level: the word Low for a small quantity, the word Ready for a normal quantity, and the word Bulk for a large quantity. A first attempt strings three conditional expressions together and a reviewer cannot tell which branch the middle test belongs to. The team also needs the branch choice to stay cheap, with no function call running in a branch that was not selected.
-## What you need to know
+## Conditional operands and result types
 ### Form and short-circuit branch choice
 
 The conditional operator has the form `condition ? valueWhenTrue : valueWhenFalse` and is the only ternary operator in C++. The condition is converted to bool, and then exactly one of the other two operands is evaluated. That single branch rule is the point most often tested: the unused operand does not run, its function calls do not happen, and its side effects do not occur. The phrase sometimes used in teaching is that the operator short-circuits between its result operands, in the same spirit as logical operators skipping a right operand. An exam item may place an increment or a function call in the unused branch and ask for the printed value, and the correct trace simply never executes that branch.
@@ -43,7 +43,7 @@ The type of a conditional expression is a common type derived from the second an
 
 A practical consequence is that storing a conditional result into a narrower variable converts after the common type is chosen. Writing `double price = stock>10 ? 12 : 9;` stores 12.0 because the target type converts the integer result, while writing a print of a conditional whose branches are int and double prints with floating formatting. Tracing the common type first and the store second prevents most surprises. The practice program keeps branch types uniform for labels and uses one numeric conditional, so the trace stays focused on branch selection and associativity.
 
-## How it works in practice
+## Verify that only one result expression is evaluated
 
 The sample selects a stock label with a chained conditional and a fee with a single conditional, while a helper counter proves that only the selected branch of a function call based conditional runs.
 
@@ -88,7 +88,30 @@ Ready 5 2 1 Normal
 
 Use the table at design time: if every row in a branch needs its own block, the if form has already won. If the branch is a single value, the ternary form keeps the selection where the value is used.
 
-## Common pitfalls
+## Corroborate which operand ran in a conditional expression
+
+The [Microsoft Learn conditional operator reference](https://learn.microsoft.com/en-us/cpp/cpp/conditional-operator-q) describes evaluating the second or third operand after the condition, depending on its value. This controlled counter fixture exposes the selected operand directly.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    int queries{0};
+    const auto refresh = [&queries]() { ++queries; return 75; };
+    const int saved{42};
+    const bool cached = true;
+    const int first = cached ? saved : refresh();
+    const int second = !cached ? saved : refresh();
+    assert(first == 42 && second == 75 && queries == 1);
+    std::cout << first << ' ' << second << ' ' << queries << '\n';
+}
+```
+
+The first expression uses the existing value without calling refresh. The next expression chooses the third operand and executes refresh once. Its side effect is deliberately counted in the fixture, independent of the chosen value. A conditional whose alternatives compute different types can involve conversions before the resulting value is used. Here both alternatives are ints, leaving the branch selection easy to observe. Prefer a named decision when several nested conditions obscure which action a report actually takes.
+
+## Keep conversions and deferred work visible
 
 - Assuming both result operands run and only then a winner is picked.
 - Reading a chained conditional with left grouping and attaching the middle test to the wrong operands.
@@ -97,7 +120,7 @@ Use the table at design time: if every row in a branch needs its own block, the 
 - Forgetting parentheses around a nested conditional in the false branch during a busy edit.
 - Placing a required update in the unused branch and wondering why the total never changes.
 
-## Exam focus
+## Trace ternary branches for the exam
 
 - Predict which branch of a conditional runs for a given condition value.
 - Group a chained conditional using right associativity with explicit parentheses.
@@ -105,7 +128,7 @@ Use the table at design time: if every row in a branch needs its own block, the 
 - Determine the common type of a conditional from its second and third operands.
 - Choose between a ternary expression and if statements by branch complexity.
 
-## Summary
+## Check both branches with sentinel inputs
 
 - The conditional operator tests one condition and evaluates exactly one of its two result operands.
 - Its associativity is right to left, which supports chained alternatives without extra nesting at the start.

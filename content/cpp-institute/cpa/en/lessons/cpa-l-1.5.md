@@ -1,7 +1,7 @@
 ---
 id: cpa-l-1.5
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-1.5]
 lang: en
 title: "Literals in decimal, octal, hexadecimal, binary and character forms"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
     title: "Built-in types (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["Built-in types", "integral"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A copied configuration literal has an unexpected base
 
 A configuration file parser reads a device address written as 0177 and also accepts a mask written in hexadecimal. A junior developer treats 0177 as one hundred seventy seven and the mask logic fails on the bench. The team needs a precise account of how literal spelling selects the base and type before any assignment or conversion happens, so parser tests can name the exact value each spelling produces.
-## What you need to know
+## Integer bases, suffixes, and character forms
 ### Integer literals and bases
 
 An integer literal without a prefix is decimal, unless it begins with a single zero followed by digits, in which case it is octal. The literal 0177 is therefore octal for the decimal value 127, because the leading zero selects base eight and digits eight and nine would be invalid inside it. A literal beginning with 0x or 0X is hexadecimal, with digits 0 to 9 and letters a to f in either case, so 0x7f is also 127. A literal beginning with 0b or 0B is binary in C++14 and later, so 0b1111111 is 127 as well. Digit separators written as single apostrophes between digits, such as 1'000'000, are ignored by the compiler and exist only to make long literals readable. A separator cannot appear at the start, at the end, next to a prefix, or doubled.
@@ -43,7 +43,7 @@ A character literal encloses one character or one escape sequence in single quot
 
 The bool literals are true and false, and they convert to integer 1 and 0 when used in arithmetic after promotion. A string literal in double quotes has array type with a terminating null character appended by the compiler, and adjacent string literals concatenate at compile time. A char literal cannot hold a whole word, and a string literal cannot be stored in a single char without narrowing to its first element semantics through indexing only. Wide and UTF prefixed literals such as L'a', u'a', U'a', u8'a' and their string forms exist for other encodings and name distinct types. Exam items test prefix recognition and the single quote versus double quote boundary most often.
 
-## How it works in practice
+## Use equivalent numeric literals with different spellings
 
 The program prints the same decimal value reached through three bases, then shows the effect of suffixes and character literals on type and stored value.
 
@@ -92,7 +92,29 @@ A 7 1
 
 Read the prefix and suffix before the digits. The base is chosen by the opening characters and the type is refined by the closing suffix, and both decisions happen before any conversion to a variable.
 
-## Common pitfalls
+## Show four notations with the same numeric meaning
+
+The [Microsoft Learn numeric literals examples](https://learn.microsoft.com/en-us/cpp/cpp/numeric-boolean-and-pointer-literals-cpp) describe the radix prefixes and type suffixes. The report fixture writes the same small unsigned value using four spellings.
+
+```cpp
+#include <iostream>
+#include <type_traits>
+
+int main()
+{
+    constexpr auto decimal = 26u;
+    constexpr auto octal = 032u;
+    constexpr auto hex = 0x1Au;
+    constexpr auto binary = 0b11010u;
+    static_assert(decimal == octal && octal == hex && hex == binary);
+    static_assert(std::is_same_v<decltype(binary), const unsigned int>);
+    std::cout << decimal << ' ' << octal << ' ' << hex << ' ' << binary << '\n';
+}
+```
+
+The literal spellings guide source parsing and do not prescribe later stream formatting. All four values print as decimal 26 with default stream flags. The unsigned suffix and the small representable value make the literal type unsigned int, and the constexpr variable's declaration adds const. A leading zero without an explicit hexadecimal or binary prefix can instead select octal. A source change that appears to add display padding can therefore change the compiled value.
+
+## Distinguish source notation from displayed representation
 
 - Reading 0177 as decimal 177 because the leading zero was treated as decoration.
 - Using digits 8 or 9 inside an octal literal, which the compiler rejects.
@@ -101,7 +123,7 @@ Read the prefix and suffix before the digits. The base is chosen by the opening 
 - Confusing the character literal for digit seven with the integer value seven.
 - Writing a word in single quotes and expecting a string type to result.
 
-## Exam focus
+## Infer literal values and types for the exam
 
 - Convert a literal among decimal, octal, hexadecimal and binary spellings.
 - Name the type selected by common suffixes on integer and floating literals.
@@ -109,7 +131,7 @@ Read the prefix and suffix before the digits. The base is chosen by the opening 
 - Apply a decimal exponent to obtain the floating value of a literal.
 - Recognise valid and invalid digit separator placement.
 
-## Summary
+## Check values after parsing and before formatting
 
 - A leading zero selects octal and 0x selects hexadecimal while 0b selects binary in modern C++.
 - Suffixes such as u, l and f adjust the literal type after the digit sequence is read.

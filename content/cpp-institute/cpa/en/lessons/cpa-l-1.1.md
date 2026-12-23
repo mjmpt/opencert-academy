@@ -1,7 +1,7 @@
 ---
 id: cpa-l-1.1
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-1.1]
 lang: en
 title: "Unary, binary and ternary operators: precedence and associativity"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
     title: "C++ built-in operators, precedence, and associativity (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["precedence", "associativity"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A grouped maintenance calculation produces a different total
 
 A billing tool computes a late fee from a count, a rate and a discount flag in one long return statement. Review shows the fee is sometimes calculated with the discount applied to the count instead of the total, and nobody can tell from reading the line which operator runs first. The team needs a rule based explanation they can apply to any mixed expression, plus a rewritten version whose grouping is obvious at a glance during a code review.
-## What you need to know
+## Operator forms, precedence, and associativity
 ### Three operand shapes
 
 A unary operator takes exactly one operand, as in negating a balance with `-balance` or flipping a flag with `!ready`. A binary operator takes two operands, as in `price*quantity` or `total+tax`. The conditional operator `condition ? first : second` is ternary because it takes three operands, and it is the only ternary operator in the language. The shape matters because it decides where operands can appear. A binary operator needs a value on each side, so `5+` is incomplete, while a unary minus needs only the value to its right. In an exam expression, counting operands is a fast first check: if an operator is written with the wrong number of neighbouring values, the expression is ill formed before any precedence question arises. It also tells you what kind of result to expect, since a unary logical negation yields a bool value of 0 or 1, while a binary arithmetic operator yields a numeric result whose type follows the usual conversions.
@@ -43,7 +43,7 @@ When two operators share the same precedence level, associativity fixes the grou
 
 Evaluation order and grouping are related but not identical ideas. Precedence and associativity define the parse tree, which fixes the value of a correct expression. The order in which independent subexpressions happen to be evaluated is a separate concern, and code that depends on side effects inside one full expression is fragile. The practical rule is to let precedence build the tree and to avoid hiding two modifications of the same variable in one expression. If a line changes a counter and also tests it, split the line. The rewritten billing return uses named intermediate values for the subtotal and the discounted total, so the tree is visible in the variable names rather than recovered from operator ranks.
 
-## How it works in practice
+## Trace grouping without assuming operand evaluation order
 
 The billing fix replaces one dense return with named steps. The program below keeps the arithmetic small enough to trace by hand, and each printed line isolates one grouping rule so the reader can check the tree against the output.
 
@@ -90,7 +90,90 @@ The program prints:
 
 Use the table as a trace pattern: name the tightest operator first, then the next level, rather than reading the line from left to right. If two readings give different values, the table row for that operator family decides the answer.
 
-## Common pitfalls
+## Compute the same inputs with two explicitly different groupings
+
+The [Microsoft Learn built-in operator table](https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity) places prefix negation above multiplication or division and places those operators above binary addition and subtraction. The fixture uses the same three operands to distinguish grouping from operand values.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    const int pool{24};
+    const int reserve{8};
+    const int buckets{2};
+    const int partial = pool - reserve / buckets;
+    const int distribute = (pool - reserve) / buckets;
+    const int display = distribute > 0 ? distribute : -distribute;
+    assert(partial == 20 && distribute == 8 && display == 8);
+    std::cout << partial << ' ' << distribute << ' ' << display << '\n';
+}
+```
+
+The division inside partial binds before binary subtraction, while the parentheses in distribute make the subtraction the numerator. The final declaration uses the ternary only after the amount has been computed. On its alternate branch the minus sign is a unary operation. The output shows why grammar and policy both need review. Precedence tells the compiler how the operators are grouped. An independent expectation from the change request is what distinguishes a valid computation of twenty from the intended distribution of eight.
+
+```oca-walkthrough
+{
+  "id": "cpa-l-1-1-flow",
+  "platform": "C++ associate programming",
+  "mode": "flow",
+  "title": "Trace grouping in a capacity expression",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Bind division first"
+    },
+    {
+      "id": "step1",
+      "label": "Apply the grouped numerator"
+    },
+    {
+      "id": "step2",
+      "label": "Select a display value"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Bind division first",
+      "note": "The ungrouped reserve division produces four before subtraction from the pool.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Apply the grouped numerator",
+      "note": "Parentheses make the full pool minus reserve the numerator.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Select a display value",
+      "note": "The conditional displays the positive distributed value of eight.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Check the meaning of consecutive operators
 
 - Reading a flat expression strictly from left to right and ignoring that multiplication binds tighter than addition.
 - Assuming subtraction and division group from the right because assignment groups from the right.
@@ -98,7 +181,7 @@ Use the table as a trace pattern: name the tightest operator first, then the nex
 - Reading `a=-b` as subtraction when the minus sign is unary negation applied to one operand.
 - Hiding a counter change and a test of that counter in one expression, then guessing the order from the layout.
 
-## Exam focus
+## Read unary, binary, and conditional expressions for the exam
 
 - Trace a mixed arithmetic expression by precedence levels before assigning any value.
 - Decide whether equal precedence operators group from the left or from the right.
@@ -106,7 +189,7 @@ Use the table as a trace pattern: name the tightest operator first, then the nex
 - Recognise that assignment and the conditional operator associate from right to left.
 - Predict the effect of parentheses on the parse tree of a short expression.
 
-## Summary
+## Verify syntax grouping against known results
 
 - An operator value depends on its operands and on the grouping fixed by precedence and associativity.
 - Unary operators act on one operand, binary operators on two, and the ternary operator on three.

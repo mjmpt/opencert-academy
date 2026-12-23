@@ -1,7 +1,7 @@
 ---
 id: cpa-l-2.2
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-2.2]
 lang: en
 title: "Multiple selection with switch, case and default"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["A function is a block of code", "parameter list"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A matched dispatch status runs another case unintentionally
 
 A command menu dispatches on a one letter code for print, save, load and quit, with any other code rejected as unknown. A draft without breaks runs the save and quit actions after a print request, destroying work the operator meant to keep. The repair needs labelled groups, a guaranteed break or exit per group, and a default that catches mistyped codes loudly instead of silently doing nothing.
-## What you need to know
+## Switch labels, default selection, and break
 ### Controlling value and case labels
 
 A switch statement evaluates its controlling expression once, promotes it as required, and compares the result with each case constant in order. Case labels are converted constant expressions, typically integer literals, character literals, or enumerators, and duplicate constant values in one switch are a compile error. The labels do not form a sequence of nested tests in the if sense; control jumps directly to the matching label anywhere inside the switch block. Statements before the first label are unreachable by normal entry, though they can be reached by falling through only when placed after a label, which is why disciplined code contains none. The controlling type is an integral or enumeration type after promotion, and floating controlling values are ill formed.
@@ -43,7 +43,7 @@ The default label is entered when no case constant matches the controlling value
 
 Case constants for a scoped enum are written with the enum qualifier, because enumerators do not leak into scope. The controlling expression and the case constants must have compatible integral or enumeration types after promotion. Character codes such as 'p' for print are integral constants and work as labels directly. Variables, function calls, and input values can never be case labels, because the dispatch table is fixed at compile time. An exam item that offers a run time variable as a case label is testing that compile time rule, and an item that offers duplicate constants is testing the uniqueness rule.
 
-## How it works in practice
+## Route known and unknown status codes
 
 The program dispatches two menu codes through a switch with one break per group and a default group, then shows which statements run when those breaks are removed in a second tracing pass described in the walkthrough.
 
@@ -97,7 +97,60 @@ p 1 2 9
 
 Trace a switch by jumping to the matching label first and then reading downward. That two phase reading order, jump then fall, replaces the if chain habit of testing every condition in sequence.
 
-## Common pitfalls
+## Preserve the first case's assigned result
+
+The [Microsoft Learn switch example](https://learn.microsoft.com/en-us/cpp/cpp/switch-statement-cpp) shows case labels, break, and default. This fixture uses an enum class to make the dispatcher's allowed symbols explicit.
+
+```cpp
+#include <cassert>
+#include <iostream>
+#include <string>
+
+enum class State { ready, delayed, unknown };
+
+std::string disposition(State state)
+{
+    std::string action;
+    switch (state) {
+        case State::ready: action = "release"; break;
+        case State::delayed: action = "hold"; break;
+        default: action = "review"; break;
+    }
+    return action;
+}
+
+int main()
+{
+    assert(disposition(State::ready) == "release");
+    assert(disposition(State::delayed) == "hold");
+    assert(disposition(State::unknown) == "review");
+    std::cout << disposition(State::ready) << '\n';
+}
+```
+
+If the first break disappears, ready falls into delayed and the assignment overwrites release. Testing delayed by itself would miss that defect. The default covers the enum value the fixture does not name as a case. In the editor, the pattern exercise checks statement placement rather than executing the compiled program. Run the complete native example to confirm the selected outputs.
+
+```oca-lab
+{
+  "id": "cpa-l-2-2-switch-code",
+  "type": "code",
+  "lang": "cpp",
+  "file": "dispatch.cpp",
+  "title": "Prevent an accidental switch fall-through",
+  "prompt": "Add break; after the first assignment so the ready case cannot fall through. This browser exercise validates statement placement with a source pattern.",
+  "trademark": "Source validation exercise. Microsoft is a registered trademark of Microsoft Corporation.",
+  "starter": "switch (state) {\n    case State::ready: action = \"release\";\n    case State::delayed: action = \"hold\"; break;\n    default: action = \"review\"; break;\n}",
+  "hint": "Insert break; after action = \"release\"; and before case State::delayed:.",
+  "tests": [
+    {
+      "name": "Ready exits before the delayed label",
+      "mustMatch": "case\\s+State::ready\\s*:\\s*action\\s*=\\s*\\\"release\\\"\\s*;\\s*break\\s*;\\s*case\\s+State::delayed\\s*:"
+    }
+  ]
+}
+```
+
+## Mark deliberate fall-through distinctly
 
 - Forgetting break and letting a finished case group fall into the next group.
 - Using a run time variable as a case label instead of a constant expression.
@@ -106,7 +159,7 @@ Trace a switch by jumping to the matching label first and then reading downward.
 - Expecting break inside a switch to also break an enclosing loop.
 - Placing statements before the first label and expecting them to run on entry.
 
-## Exam focus
+## Follow executed labels for the exam
 
 - Jump to the matching case and then trace downward until an exit.
 - Predict fallthrough results when a break is missing.
@@ -114,7 +167,7 @@ Trace a switch by jumping to the matching label first and then reading downward.
 - Explain the role of default for unmatched controlling values.
 - Distinguish a switch break from a loop break in nested code.
 
-## Summary
+## Verify individual cases and default
 
 - A switch tests one controlling value against constant case labels.
 - Execution falls through case groups until a break or another exit intervenes.

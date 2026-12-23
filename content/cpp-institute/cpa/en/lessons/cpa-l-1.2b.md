@@ -1,7 +1,7 @@
 ---
 id: cpa-l-1.2b
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-1.2]
 lang: en
 title: "Bitwise operators, compound assignment and increment/decrement"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
     title: "C++ built-in operators, precedence, and associativity (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["precedence", "associativity"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A packed report flag update changes the wrong bit
 
 A device driver packs three status flags into one integer and clears one flag without disturbing the others. A second bug appears in a retry loop where a postfix increment inside a print statement makes the log line show the previous attempt number while the loop variable has already moved on. The maintainer needs to separate bit manipulation from value returning increments, then rewrite both spots so the printed trace and the stored state agree.
-## What you need to know
+## Bit masks, compound assignment, and increment operators
 ### Bitwise AND, OR, XOR and complement
 
 Bitwise operators read integers as sequences of bits. AND keeps a bit only when both operands have it set, OR keeps a bit when either operand has it set, XOR keeps a bit when exactly one operand has it set, and unary complement flips every bit in the operand width. Flags are therefore tested with AND against a mask, set with OR against a mask, cleared with AND against the complement of a mask, and toggled with XOR against a mask. The mask value must be built in the same integer width as the flags, and a literal such as 4 sets bit position two when bits are counted from zero at the right. Exam items count bits from the right starting at zero, so a mask of 8 tests the fourth bit from the right. Signed negative values use a two complement representation on modern implementations, so complement and shift results for negative operands must be traced with the actual width in mind.
@@ -43,7 +43,7 @@ The increment operator adds one and the decrement operator subtracts one, in pre
 
 An increment inside a larger expression is a side effect that must be traced with care. The language leaves the exact sequencing of independent subexpressions unspecified in several such cases, so `x++ + x` has no portable promised value and must not appear in real code or be predicted in an exam answer. Professional code isolates the increment in its own statement and then uses the variable in the next statement. The practice program follows that rule: each increment is a separate statement, and the yielded values are stored in named variables before printing. That style turns a guessing exercise into a deterministic trace.
 
-## How it works in practice
+## Trace a selective flag update and a cursor advance
 
 The program packs flags with bitwise operators, updates a total with compound assignment, and then shows prefix and postfix increments as separate statements with named result variables.
 
@@ -93,7 +93,34 @@ The program prints:
 
 Keep the two families apart in your notes: bitwise rows describe stored bit patterns, while increment rows describe the value an expression yields. Most wrong answers in this area come from applying a rule from the wrong family.
 
-## Common pitfalls
+## Combine a flag mask and a separately observed cursor result
+
+The [Microsoft Learn bitwise inclusive OR reference](https://learn.microsoft.com/en-us/cpp/cpp/bitwise-inclusive-or-operator-pipe) describes setting the positions present in either operand. Its [prefix increment and decrement reference](https://learn.microsoft.com/en-us/cpp/cpp/prefix-increment-and-decrement-operators-increment-and-decrement) contrasts old and updated values. The test exercises those effects on two unrelated pieces of state.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    constexpr unsigned ready = 1u << 0;
+    constexpr unsigned checked = 1u << 1;
+    unsigned flags = ready;
+    flags |= checked;
+    assert(flags == 3u);
+    flags &= ~ready;
+    assert(flags == checked);
+    unsigned cursor{2};
+    const unsigned prior = cursor++;
+    const unsigned current = ++cursor;
+    assert(prior == 2u && current == 4u && cursor == 4u);
+    std::cout << flags << ' ' << cursor << '\n';
+}
+```
+
+The bit operations affect the flag word. Postincrement then captures the old cursor before advancing it from two to three. Preincrement advances it to four before yielding a value. Separate the state effects so a reviewer can check which quantity is being changed. For the mask example, compare the full expected flag word along with individual checks when the requirement is to avoid changing other positions.
+
+## Keep unsigned masks and tested shift widths explicit
 
 - Testing a flag with logical AND instead of bitwise AND against a mask.
 - Clearing a flag with `flags&=mask` and removing every other flag as well.
@@ -102,7 +129,7 @@ Keep the two families apart in your notes: bitwise rows describe stored bit patt
 - Placing two modifications of one variable inside a single larger expression.
 - Forgetting that compound assignment applies the whole right expression before storing.
 
-## Exam focus
+## Read bit operations and increment results for the exam
 
 - Predict flag state after set, clear and toggle operations on a small mask.
 - Trace a shift result inside the representable range of the operand type.
@@ -110,7 +137,7 @@ Keep the two families apart in your notes: bitwise rows describe stored bit patt
 - Expand a compound assignment into its operation plus store for tracing.
 - Recognise expressions whose sequencing is not portable and reject them.
 
-## Summary
+## Verify both affected and unaffected positions
 
 - Bitwise operators act on the binary representation of integer operands.
 - Shifts move bits within the operand width and can create overflow in signed types.

@@ -1,7 +1,7 @@
 ---
 id: cpa-l-3.7
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-3.7]
 lang: en
 title: "Conditional compilation with preprocessor directives"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/preprocessor/preprocessor-directives
     title: "Preprocessor directives (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["Preprocessor directives", "#define"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A report build has two feature configurations
 
 One source file must build for a bench rig with a sensor attached and for a field unit without it, selecting diagnostics only in a debug build. Commenting code in and out by hand for each target produced a matrix of stale copies. The repair moves target selection into conditional compilation groups keyed by defined macros, so one file carries both variants and the preprocessor keeps exactly the group each build needs.
-## What you need to know
+## Preprocessor conditions and selected source branches
 ### How directives shape tokens before parsing
 
 The preprocessor processes directives line by line before the compiler proper parses C++ grammar. Inclusion directives splice header text into the file, definition directives create macros, and conditional directives keep or discard whole groups of lines. Discarded groups are not tokenised into the program, so they may contain unfinished statements, unknown identifiers, or alternate syntax without affecting compilation. Kept groups must then parse as ordinary valid code in context. That two stage picture explains why a syntax error in a disabled branch is invisible, and why an enabled branch that leaves unbalanced braces fails even though every visible line looks plausible in isolation.
@@ -43,7 +43,7 @@ Build variants are selected by defining macros such as DEBUG, SENSOR_PRESENT, or
 
 The practice program defines one macro in the source, tests it with ifdef, tests an undefined name with ifndef, evaluates an if with a defined test in an elif chain, and keeps a discarded group containing deliberately invalid tokens that would not compile if they survived. The printed output lists only the values from kept groups. That output is the flat token stream after preprocessing, read as an ordinary program. The same reading method answers exam items that print values, ask which declaration survives, or ask whether a discarded syntax error matters.
 
-## How it works in practice
+## Compile both macro configurations independently
 
 The program defines a feature macro, selects kept groups with ifdef, ifndef and an if with a defined test, and leaves an invalid discarded group that proves skipped text never reaches the compiler proper.
 
@@ -96,7 +96,86 @@ The program prints:
 
 Reduce the file to its kept lines before reading any C++ meaning. Undefined names in a bare if expression count as zero, while defined and ifdef test existence itself, and that distinction decides several exam traces.
 
-## Common pitfalls
+## Verify both forms of a compile-time report option
+
+The [Microsoft Learn conditional compilation reference](https://learn.microsoft.com/en-us/cpp/preprocessor/hash-if-hash-elif-hash-else-and-hash-endif-directives-c-cpp) specifies the branches controlled by preprocessor conditions. This fixture changes only the report label at build time.
+
+```cpp
+#include <iostream>
+
+int main()
+{
+#if defined(REPORT_DETAIL) && REPORT_DETAIL
+    std::cout << "detail\n";
+#else
+    std::cout << "summary\n";
+#endif
+}
+```
+
+Build first with no definition and expect summary. Compile again with `g++ -std=c++17 -DREPORT_DETAIL=1 report.cpp -o report-detail` and expect detail. Checking defined and then the macro value distinguishes an absent setting or a value of zero from an enabled setting. Only the selected branch enters the corresponding compilation. A local test that compiles a single configuration cannot establish that the ignored branch would build in a supported configuration.
+
+```oca-walkthrough
+{
+  "id": "cpa-l-3-7-flow",
+  "platform": "C++ associate programming",
+  "mode": "flow",
+  "title": "Compile separate binaries for each feature setting",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Build without the definition"
+    },
+    {
+      "id": "step1",
+      "label": "Build with REPORT_DETAIL=1"
+    },
+    {
+      "id": "step2",
+      "label": "Run both binaries"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Build without the definition",
+      "note": "The preprocessor selects the summary branch.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Build with REPORT_DETAIL=1",
+      "note": "The condition enables the alternative detail branch.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Run both binaries",
+      "note": "The different expected output confirms which branch each build included.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Test for definition or value as the build policy requires
 
 - Expecting a syntax error inside a discarded group to fail the build.
 - Using a bare undefined macro name in #if and expecting a definedness test.
@@ -105,7 +184,7 @@ Reduce the file to its kept lines before reading any C++ meaning. Undefined name
 - Placing the guard define after the header body instead of before it in a header guard.
 - Adding a semicolon after a directive and expecting terminator grammar to absorb it.
 
-## Exam focus
+## Trace preprocessor evaluation for the exam
 
 - Reduce a file through conditional groups to its kept token stream.
 - Distinguish #if arithmetic, defined tests, and ifdef existence tests.
@@ -113,7 +192,7 @@ Reduce the file to its kept lines before reading any C++ meaning. Undefined name
 - Recognise the header guard triple in a header file.
 - Apply the undefined name as zero rule inside #if expressions.
 
-## Summary
+## Check the binary built for each supported setting
 
 - Preprocessor directives run before compilation proper and shape the token stream.
 - #if tests a constant expression while #ifdef tests whether a macro is defined.

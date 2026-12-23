@@ -1,7 +1,7 @@
 ---
 id: cpa-l-1.9
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-1.9]
 lang: en
 title: "Declaration modifiers: signed, unsigned, static and const"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
     title: "Built-in types (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["Built-in types", "integral"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A report unexpectedly retains its call count
 
 A settings module needs a counter that must survive between calls without becoming visible to other files, a limit that no function may change, and a loop variable that must never wrap below zero. The first draft makes the counter a global, the limit a plain variable, and the loop variable signed, inviting edits from the wrong places. The fix uses the four declaration modifiers in their four precise jobs, each in the scope where that job is defined.
-## What you need to know
+## Signedness, const qualifiers, and static storage
 ### signed and unsigned as range selectors
 
 The keywords signed and unsigned qualify integer types. Unsigned types represent zero and positive values and wrap modulo one more than the maximum on overflow, which is defined behaviour. Signed types represent negative, zero and positive values, and signed arithmetic overflow is undefined behaviour. Plain signed alone means signed int, plain unsigned alone means unsigned int, and the modifier may appear on either side of short, long and long long spellings. Character types have their own signedness rules: signed char is always signed, unsigned char is always unsigned, and plain char follows the target default while remaining a distinct type from both. Converting between signed and unsigned types of matching width preserves bits and changes interpretation, as traced in the conversion lesson.
@@ -43,7 +43,7 @@ The const qualifier makes an object read only after initialisation. A const int 
 
 Const also applies to member functions in the classes block, where it promises not to modify the object on which the function runs. At this objective level the essential facts are init once and read only thereafter, the three pointer const placements, and the use of const reference parameters for read only access to large objects. A const variable whose initialiser depends on run time input is still const, because constness governs assignment after initialisation rather than compile time known values. constexpr is a separate stronger promise about constant evaluation and is not required here, and treating the two keywords as synonyms is a recognised distractor pattern.
 
-## How it works in practice
+## Observe a static local value across repeated calls
 
 The program keeps a persistent call counter with a block scope static, protects a limit with const, counts with an unsigned variable, and prints values through both pointer const arrangements.
 
@@ -94,7 +94,34 @@ The program prints:
 
 Name the context before the effect: which scope holds the declaration decides whether static changes visibility, lifetime, or class sharing. The same habit separates the two pointer const positions by asking which object the qualifier guards.
 
-## Common pitfalls
+## Observe a static local without confusing it with automatic state
+
+The [Microsoft Learn storage classes reference](https://learn.microsoft.com/en-us/cpp/cpp/storage-classes-cpp) describes a static local's lifetime. The [const reference](https://learn.microsoft.com/en-us/cpp/cpp/const-cpp) explains a read-only object declaration. The fixture checks which state survives two short calls.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+unsigned visit()
+{
+    static unsigned calls{0};
+    const unsigned step{1};
+    calls += step;
+    return calls;
+}
+
+int main()
+{
+    const unsigned first = visit();
+    const unsigned second = visit();
+    assert(first == 1u && second == 2u);
+    std::cout << first << ' ' << second << '\n';
+}
+```
+
+The static local persists between calls. The automatic const step is available during each call and is not modified. The fixture is single-threaded and intentionally tests one increment per call. If a counter in production can be used concurrently, define the concurrency and ownership policy independently; the static modifier alone does not make increments atomic.
+
+## Read modifiers in the context of their declaration
 
 - Describing namespace scope static as lifetime extension when its job is internal linkage.
 - Expecting a block scope static initialiser to run on every call.
@@ -103,7 +130,7 @@ Name the context before the effect: which scope holds the declaration decides wh
 - Letting an unsigned counter decrement below zero and expecting a negative value.
 - Confusing const with constexpr as if both promised compile time evaluation.
 
-## Exam focus
+## Trace storage lifetime and mutability for the exam
 
 - State the range and wrap behaviour of an unsigned type.
 - Name the visibility and lifetime effect of static in each context.
@@ -111,7 +138,7 @@ Name the context before the effect: which scope holds the declaration decides wh
 - Recognise that a const object must be initialised at declaration.
 - Predict a persistent counter trace built on a block scope static.
 
-## Summary
+## Test separate calls before relying on persisted state
 
 - signed and unsigned select the value range interpretation of an integer type.
 - static at namespace or block scope changes linkage or lifetime according to context.

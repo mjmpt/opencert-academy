@@ -1,7 +1,7 @@
 ---
 id: cpa-l-3.8
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-3.8]
 lang: en
 title: "Macros: parameterised and non-parameterised expansion"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/preprocessor/preprocessor-directives
     title: "Preprocessor directives (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["Preprocessor directives", "#define"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A macro expansion changes grouping at the call site
 
 A legacy header defines a square macro and a maximum style macro, and a report computes a value by passing an incrementing counter to the square macro. The result is not the square of the final counter because the argument text is pasted twice and evaluated twice. A second call passes a comma inside a function argument and breaks the macro argument split. The team needs the textual expansion model stated exactly, then replaces the arithmetic macros with typed functions where evaluation discipline matters.
-## What you need to know
+## Object-like and function-like macro replacement
 ### Object-like macros and textual replacement
 
 A non-parameterised macro, also called an object-like macro, is created by `#define NAME replacement`. Every later occurrence of NAME as a preprocessing token is replaced by the replacement token sequence before parsing begins. The replacement may be a single literal, a type name, or a whole declaration fragment. Because replacement is textual, the macro name has no scope, no type, and no linkage in the language sense: it does not exist after preprocessing. Renaming collisions therefore happen at the token level, and a macro named like a type or a variable rewrites otherwise correct code in surprising places. `#undef NAME` removes the definition from that point onward and is the standard way to stop a macro leaking into included headers.
@@ -43,7 +43,7 @@ Macros retain legitimate jobs that functions cannot do: conditional compilation 
 
 The practice program expands a square macro on a plain variable, where double textual mention is harmless because the argument has no side effect, and then shows the increment trace that exposes double evaluation when the argument does have a side effect. A parenthesised body is defined for the safe precedence shape, separating the two failure modes from each other. The printed values distinguish the harmless case from the harmful case by the final counter value, which is the observable a learner can predict from expansion alone without running anything.
 
-## How it works in practice
+## Compare a grouped expansion with a typed function
 
 The program expands an object-like macro, a parenthesised square macro on a side effect free argument, and the same macro on an incrementing argument to expose double evaluation.
 
@@ -85,7 +85,34 @@ The program prints:
 
 Expand a macro invocation by hand into plain tokens before reading any meaning into it. Evaluation count, grouping and type errors all become visible in the expanded form, and the function call intuition can then be compared token by token.
 
-## Common pitfalls
+## Test grouping around a harmless macro argument
+
+The [Microsoft Learn define directive reference](https://learn.microsoft.com/en-us/cpp/preprocessor/hash-define-directive-c-cpp) explains how a function-like macro substitutes actual argument tokens. Use pure arithmetic arguments in this fixture and compare the result with a typed helper.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+#define REPORT_BASE 4
+#define TWICE(value) (2 * (value))
+
+constexpr int twice(int value)
+{
+    return 2 * value;
+}
+
+int main()
+{
+    const int sample = TWICE(REPORT_BASE + 1);
+    assert(sample == 10);
+    assert(sample == twice(REPORT_BASE + 1));
+    std::cout << sample << '\n';
+}
+```
+
+The inner parentheses keep the argument addition together before multiplication. The outer parentheses protect grouping when the resulting macro expression is embedded elsewhere. A typed function accepts a value as its argument and avoids text-level surprises. Before relying on an existing function-like macro, inspect how many times it expands each argument. Use a typed expression with intentional evaluation behavior if inputs can have side effects.
+
+## Keep macros free of repeated side effects
 
 - Spacing a function-like macro definition so it becomes an object-like definition instead.
 - Mentioning a side effect argument twice in a macro body and evaluating it twice.
@@ -94,7 +121,7 @@ Expand a macro invocation by hand into plain tokens before reading any meaning i
 - Letting a macro leak into headers without an undef strategy for other files.
 - Splitting a macro argument at a comma that belongs to a nested function call.
 
-## Exam focus
+## Trace macro substitution for the exam
 
 - Expand object-like and parameterised macros into token sequences.
 - Count side effect evaluations from parameter mentions in a macro body.
@@ -102,7 +129,7 @@ Expand a macro invocation by hand into plain tokens before reading any meaning i
 - Distinguish the whitespace rule at a function-like definition.
 - Choose const or function abstractions over arithmetic macros by evaluation need.
 
-## Summary
+## Test arithmetic only after checking replacement structure
 
 - A non-parameterised macro replaces its name with a fixed token sequence.
 - A parameterised macro substitutes argument token sequences into its body.

@@ -1,7 +1,7 @@
 ---
 id: cpa-l-4.2
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-4.2]
 lang: en
 title: "Dereferencing pointers and the address-of operator"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["pointer is a variable that stores the memory address"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A helper should update a member in a caller-owned record
 
 A settings routine receives the address of a caller setting and must update the setting itself, but a first version updates only its local address copy and the caller setting never changes. A second version dereferences a handle after the target object has gone out of scope and prints garbage. The repair separates handle assignment from pointee assignment, guards the null case from the pointer lesson pattern, and keeps every dereference aimed at a live object.
-## What you need to know
+## Address-of, indirection, and pointer lifetime
 ### Address-of: from object to handle
 
 The unary address-of operator, written as an ampersand before one operand, yields a pointer value that designates that operand object. Its operand must be an lvalue designating an object or a function, because only entities with storage addresses can be pointed at. The result type is a pointer to the operand type, so `&stored` for an int stored has type pointer to int. Taking the address of a temporary or of a literal is ill formed for ordinary objects, which is why pointer parameters that need mutation require caller variables with homes. The address value itself is an implementation specific number or no number at all in the abstract machine, and correct code compares addresses for equality and difference without printing or interpreting the raw numeric form.
@@ -43,7 +43,7 @@ A pointer binding is only as good as the pointee lifetime behind it. When a bloc
 
 Safe pointer practice therefore pairs every binding with a lifetime argument: the pointee outlives every use through the handle, or the handle is reset to nullptr at the moment the pointee dies. The nullptr test pattern from the passing lesson is the runtime half of that discipline. Escape analysis in review asks one question per handle: which object, declared where, ending when. The practice program keeps every pointee alive in main scope for the whole trace, updates the pointee through dereference, reseats only the handle in a separate variable, and prints pointee values rather than addresses, so each inverse law application is observable without depending on representation numbers.
 
-## How it works in practice
+## Trace a controlled update through a live address
 
 The program binds handles to live objects in main, updates pointees through dereference, accesses a struct through arrow syntax, and shows the inverse cancellation in a nested expression.
 
@@ -91,7 +91,37 @@ The program prints:
 
 Expand arrow and subscript forms into dereference during a trace, then apply the inverse cancellations. The assignment target after expansion names the object that actually changes, which resolves most pointer write questions.
 
-## Common pitfalls
+## Update a live object through a borrowed pointer
+
+The [Microsoft Learn indirection operator reference](https://learn.microsoft.com/en-us/cpp/cpp/indirection-operator-star) documents using an object pointer to refer to its target. The adapted fixture defines a null-aware update with a single live record.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+bool mark(int* address)
+{
+    if (address == nullptr) {
+        return false;
+    }
+    *address = 9;
+    return true;
+}
+
+int main()
+{
+    int record{3};
+    int* chosen = &record;
+    assert(mark(chosen));
+    assert(chosen == &record && record == 9);
+    assert(!mark(nullptr));
+    std::cout << record << '\n';
+}
+```
+
+An address-of expression obtains the location of record. The assignment through the indirection expression updates that object without rebinding chosen. The fixture also tests absence separately so a caller does not assume every pointer has a target. A nonnull pointer still requires a valid lifetime. In this example the local record lives for the full duration of both tested operations.
+
+## Keep the pointer assignment distinct from its target
 
 - Assigning to the pointer variable while expecting the pointee value to change.
 - Dereferencing a null or uninitialised handle and expecting a recoverable error.
@@ -100,7 +130,7 @@ Expand arrow and subscript forms into dereference during a trace, then apply the
 - Reading arrow access as two unrelated operators instead of dereference plus member selection.
 - Printing an address numeric value and treating its digits as portable information.
 
-## Exam focus
+## Read pointer expressions for the exam
 
 - Apply the address-of and dereference inverse laws in nested expressions.
 - State the assignment target difference between handle and pointee writes.
@@ -108,7 +138,7 @@ Expand arrow and subscript forms into dereference during a trace, then apply the
 - Name undefined behaviour cases for null and dangling dereference.
 - Bind a pointer with ampersand to objects of scalar, array and struct types.
 
-## Summary
+## Verify the pointed-to value and the address separately
 
 - The address-of operator yields a pointer to its operand object.
 - Dereference yields the object stored at the pointed to address.

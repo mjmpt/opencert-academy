@@ -1,7 +1,7 @@
 ---
 id: cpa-l-5.7
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-5.7]
 lang: en
 title: "Virtual functions, overriding and const members"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/virtual-functions
     title: "Virtual Functions (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["virtual function", "derived class"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A const caller must reach the intended override
 
 A shape report calls a draw operation through base pointers and each derived shape must print its own letter, while a base pointer delete must run the derived cleanup before the base cleanup. The first draft declares the base function without virtual, so every call prints the base letter, and a derived function with an added parameter hides the base name instead of overriding it. The repair marks the base operation virtual, matches signatures exactly, adds a virtual destructor, and const qualifies the read only report operations.
-## What you need to know
+## Virtual member signatures and const access
 ### Virtual dispatch through base handles
 
 Declaring a member function virtual in a base class makes calls through a pointer or reference to that base dispatch to the override in the dynamic type of the complete object. The static type of the handle decides which functions are visible at the call site, while the dynamic type decides which body runs for virtual functions among those visible functions. Non virtual calls always resolve to the body of the static handle type, which is the behaviour the scenario draft exhibits. Every override of a virtual function is itself virtual whether or not the keyword repeats in the derived declaration, and repeating virtual or adding override states the intent and enables compiler checking of the match. The override specifier turns a signature mismatch from silent hiding into a compile error, which is the recommended modern spelling.
@@ -43,7 +43,7 @@ Declaring a member function const qualifies its implicit this parameter as a poi
 
 Const correctness composes upward: a const member function may call only const member functions on its object, may pass the object by const reference safely, and returns values that cannot be used to mutate the object unless a mutable member or an explicit cast escapes the discipline. Base handlers that take const base references therefore call const virtual operations safely on every derived variant. The practice program marks every read operation const, stores objects as mutable locals, calls them normally, and deletes a derived object through a base pointer whose virtual destructor guarantee is stated in the walkthrough rather than printed. The printed letters prove dispatch, and the destructor rule protects the same program pattern at cleanup time.
 
-## How it works in practice
+## Verify dispatch through a const base reference
 
 The program dispatches a virtual letter operation through base pointers to two derived overrides, deletes one derived object through its base pointer, and marks the read operations const.
 
@@ -98,7 +98,101 @@ CSC
 
 Classify a derived declaration by signature equality first: exact match overrides, different parameters hide, and the override keyword converts a mismatch into a compile error. Then name the handle static type and the object dynamic type for every call trace.
 
-## Common pitfalls
+## Confirm that a const override is selected through the base
+
+The [Microsoft Learn virtual functions reference](https://learn.microsoft.com/en-us/cpp/cpp/virtual-functions) describes runtime dispatch. Its [override specifier reference](https://learn.microsoft.com/en-us/cpp/cpp/override-specifier) describes checking that a declaration actually overrides a base virtual member. The fixture calls through a const reference.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+struct Reader {
+    virtual ~Reader() = default;
+    virtual int count() const { return 1; }
+};
+
+struct Buffered : Reader {
+    int count() const override { return 4; }
+};
+
+int inspect(const Reader& reader)
+{
+    return reader.count();
+}
+
+int main()
+{
+    const Reader baseline;
+    const Buffered buffered;
+    assert(inspect(baseline) == 1);
+    assert(inspect(buffered) == 4);
+    std::cout << inspect(buffered) << '\n';
+}
+```
+
+The virtual member is callable on the const reference, and its const-qualified override dispatches to Buffered as expected. Omitting const on the derived declaration would change its signature. With override present, the compiler diagnoses that mismatch. The native assertions verify both the baseline behavior and the case where the caller holds the base interface for a derived object.
+
+```oca-walkthrough
+{
+  "id": "cpa-l-5-7-flow",
+  "platform": "C++ associate programming",
+  "mode": "flow",
+  "title": "Dispatch a const virtual member through its base interface",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Bind the const base reference"
+    },
+    {
+      "id": "step1",
+      "label": "Match the const-qualified override"
+    },
+    {
+      "id": "step2",
+      "label": "Check the runtime result"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Bind the const base reference",
+      "note": "The same caller accepts either a Reader or a Buffered object.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Match the const-qualified override",
+      "note": "Buffered uses the exact const signature and the override specifier verifies the relation.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Check the runtime result",
+      "note": "The derived object returns four even through the Reader interface.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Match const qualifiers when overriding methods
 
 - Forgetting virtual in the base and expecting derived bodies through base handles.
 - Adding a parameter to a derived function and calling the result an override.
@@ -107,7 +201,7 @@ Classify a derived declaration by signature equality first: exact match override
 - Expecting virtual dispatch to reach the final derived type during base construction.
 - Omitting override and letting a signature typo degrade into silent hiding.
 
-## Exam focus
+## Recognize overriding and overloading for the exam
 
 - Trace virtual dispatch by dynamic type through base handles.
 - Classify override versus hiding by signature matching.
@@ -115,7 +209,7 @@ Classify a derived declaration by signature equality first: exact match override
 - Apply const member qualification to read only operations.
 - Recognise pure virtual functions and abstract base classes.
 
-## Summary
+## Test polymorphic behavior through a base interface
 
 - A virtual base function dispatches to the derived override for the dynamic object type.
 - An overriding function must match the base signature to override it.
