@@ -6,92 +6,74 @@ title: "StorageClass 与动态配置"
 summary: "通过 StorageClass、provisioner、参数和绑定模式动态配置存储。"
 ---
 
-## 场景
+:::brief 报表缓存的 PVC 一直没有绑定卷
+报表团队新建了名为 `report-cache` 的 PVC。它一直处于 Pending，也没有管理员手动准备可匹配的 PersistentVolume。平台提供分可用区的存储，团队确认这份缓存可以重建。工单要求确认 PVC 采用了哪个 StorageClass，说明卷何时应当出现，并区分正常的延迟绑定和驱动故障。
+:::
 
-开发人员创建的 PVC 会 Pending 数小时，因为没有人为每个申请预先创建 volume。平台引入由 CSI driver 支持的 StorageClass，让 PVC 按需申请不同性能等级的 volume。动态配置省去了手动维护 PV 的工作，是 CKA 重点考查的现代存储模式。
+## 读取 API 实际保存的 PVC
 
-## 需要了解的内容
+`StorageClass` 描述集群怎样提供一类存储。应用在 PersistentVolumeClaim（PVC）的 `spec.storageClassName` 中填写类名。StorageClass 选择 provisioner，还可以传入该驱动专用的参数。PVC 另外提出应用需要的容量和访问模式等要求。动态 provisioner 根据请求在驱动支持的环境中创建后端存储，Kubernetes 用 PersistentVolume（PV）记录该存储。静态 PV 对应已经存在的存储资源。控制平面可以将符合条件的静态或动态 PV 绑定给 PVC。
 
-### StorageClass 描述存储类别
+如果应用没有填写类名，先读取服务器保存的 PVC。控制平面可以为它分配默认 StorageClass。多个类同时标记为默认时，Kubernetes 选用其中最近创建的类。看到重复默认设置时，要确认它是不是迁移的一部分。显式填写 `storageClassName: ""` 则要求使用无类 PV，系统不会为这个 PVC 分配默认类。满足容量等条件的无类静态 PV 可以绑定它。PVC 指定了类名时，绑定的卷也要有匹配的类。
 
-StorageClass 会指定 provisioner driver 名称、传递给 driver 的参数、reclaimPolicy、volumeBindingMode 和允许的拓扑。开发人员在 PVC 的 spec.storageClassName 中引用类别名称，无需了解底层云磁盘类型。磁盘类型、IOPS 等级和文件系统类型等参数，可组成 fast-ssd 或 bulk-hdd 等平台类别。默认 StorageClass annotation 会指定 PVC 未填写该字段时使用的类别。场景中，团队把 gold 类别设为 production 默认值，把 silver 用于 staging 以控制成本。
+不同集群可以给相同类名赋予不同的存储特性。遇到叫 `fast-ssd` 的类时，先查实际定义，再判断容量、复制或持久性。把 provisioner 全名记进工单，平台管理员才能找到对应 controller 和参数文档。同时记录命名空间、PVC 名和类名。两个命名空间中同名的 PVC 仍然可能选择不同的 StorageClass。
 
-StorageClass 表示平台提供的存储产品。PVC 使用类别，而不是直接指定磁盘。
+| 字段或现象 | 能说明什么 | 接下来确认什么 |
+|---|---|---|
+| PVC 有类名 | 请求选择了这个类 | 该类的 provisioner 和绑定模式 |
+| PVC 的类名显式为空 | 请求无类 PV | 候选卷的容量、访问模式和 selector |
+| 类使用 `Immediate` | 创建 PVC 后就可以开始绑定或配置卷 | 卷的位置是否会约束后续调度 |
+| 类使用 `WaitForFirstConsumer` | 消费 Pod 的调度参与存储选择 | Pod 是否引用此 PVC 并经过 scheduler |
+| 类允许扩容 | 支持扩容的驱动可以处理 PVC 扩容请求 | 驱动支持情况和 PVC 的 resize conditions |
 
-### CSI Provisioner 按需创建 Volume
+## 对照 EBS 驱动示例与上游本地存储示例
 
-动态配置会调用 CSI controller provisioner，按 PVC 请求的大小创建 volume，再将 claim 绑定到 volume。Provisioner Pod 通常运行在 kube-system 或 driver 专属命名空间。若 PVC Pending 并出现 provisioner 事件，通常是 driver 或参数故障。专门场景仍可手动创建 PV，静态配置也受支持。场景中，管理员查看事件后发现 gold 类别中存在无效参数，修正参数并等待绑定完成。理解 provisioner 可将存储工单定位到 driver 配置。
-
-Pending claim 的事件会指出 provisioner 故障。先读事件。
-
-### 绑定模式决定何时创建 Volume
-
-volumeBindingMode 为 Immediate 时，PVC 出现后便立即配置 volume。WaitForFirstConsumer 会推迟配置，直到使用该 claim 的 Pod 被调度，从而能根据拓扑在工作负载附近配置存储。延迟绑定可避免针对可用区部署的 driver 在错误区域创建 volume。场景因跨区附加失败而使用 WaitForFirstConsumer。考试会根据 PVC 状态时序检查你是否理解绑定模式。对拓扑无关的 driver，默认 Immediate 可能更合适。
-
-WaitForFirstConsumer 用较晚配置换取正确的节点和区域位置。
-
-### 扩容依赖 Driver 能力
-
-若 CSI driver 支持调整大小，且 StorageClass 设置 allowVolumeExpansion: true，就允许扩展 PVC。许多云盘可在线扩展，但仍可能需要节点端扩展操作。不支持扩展的类别会拒绝增长请求，工作负载可能需要迁移。场景中管理员先确认扩容能力，再向开发人员承诺。参数和策略字段共同描述应用依赖的存储类别能力。了解这些属性可避免假设 driver 支持实际不具备的功能。
-
-扩容是类别的能力，不是所有存储都默认支持。检查 allowVolumeExpansion。
-
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。检查一直 Pending 的 claim 后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
-
-把长期 Pending 的 claim 处理视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-提供 gold 和 silver 存储类别，并验证动态配置。
-
-1. 为高速和大容量等级创建带 CSI provisioner 名称的 StorageClass。
-2. 使用 annotation 将 production 类别设为默认值。
-3. 为需要拓扑感知的类别设置 WaitForFirstConsumer。
-4. 在各类别中创建 PVC，并验证动态绑定。
-5. 使用错误参数重现 provisioner 事件，再修复问题。
+第一份资源沿用 [AWS EBS CSI 驱动上游示例](https://github.com/kubernetes-sigs/aws-ebs-csi-driver/blob/master/examples/kubernetes/dynamic-provisioning/manifests/storageclass.yaml)的绑定模式，类名改为报表场景的名称。它依赖已经安装且具备建卷权限的标准 Amazon EBS CSI 驱动。[Amazon EKS 驱动指南](https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html)区分了标准驱动和 EKS Auto Mode 的 provisioner。第二份资源来自 [Kubernetes StorageClass 文档](https://v1-37.docs.kubernetes.io/docs/concepts/storage/storage-classes/#local)中的本地存储模式，类名同样做了改动。可以用它们做配置对比，或在你管理的练习环境中试验。考试集群提供的类可能不同。
 
 ```yaml
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
-  name: fast-ssd
-  annotations: {storageclass.kubernetes.io/is-default-class: "true"}
+  name: report-ebs
 provisioner: ebs.csi.aws.com
-parameters: {type: gp3, encrypted: "true"}
-reclaimPolicy: Delete
 volumeBindingMode: WaitForFirstConsumer
-allowVolumeExpansion: true
+reclaimPolicy: Delete
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: report-local
+provisioner: kubernetes.io/no-provisioner
+volumeBindingMode: WaitForFirstConsumer
 ```
 
-StorageClass 指定 CSI provisioner，传递磁盘类型和加密参数，并用 reclaim policy 决定 claim 删除后的卷处理方式。它等待第一个 consumer 决定调度位置，并允许扩容。默认 annotation 让未指定 storageClassName 的 PVC 使用该类别。考试可通过绑定时机和事件检查每个字段造成的可见行为。
+第一种类可以由驱动在调度找到合适位置后创建卷。第二种类依赖管理员预先提供的本地 PV，scheduler 比较各静态候选卷的 node affinity。相同的绑定模式没有规定两者使用相同的后端或配置流程。这两个例子都没有设置默认类注解。EBS 示例显式选择 Delete，因为缓存可以重建。如果其他数据在 PVC 删除后仍需恢复，应先核对回收策略。
 
-| 字段 | 控制内容 | 配置错误的表现 |
-|---|---|---|
-| provisioner | 创建 volume 的 driver | PVC Pending，出现 provisioner 事件 |
-| parameters | Driver 专属选项 | 错误事件中指出参数名称 |
-| volumeBindingMode | 配置的时机 | Volume 落在错误可用区 |
-| reclaimPolicy | 删除 claim 后的卷处理方式 | 数据丢失或留下孤立磁盘 |
+类中的参数由指定驱动解释。Kubernetes API 接受 StorageClass，并不能证明驱动也接受这些参数。消费 Pod 出现后，配置事件才可能给出参数错误。遇到驱动错误时，对照驱动文档，找到它实际部署的命名空间，检查 controller。修订配置时可以先用新类名单独验证，再让未来的 PVC 采用它。如果已有 PVC 承载数据，另行制定存储迁移计划。
 
-## 常见错误
+:::predict PVC 采用 WaitForFirstConsumer，状态为 Pending，目前没有 Pod 使用它。事件记录能帮助确认什么？
+:::
 
-- **认为每个 PVC 都必须手动创建 PV。** 动态配置可自动管理。优先使用 StorageClass。
-- **Provisioner 名称拼错。** Claim 会一直 Pending。事件会指出故障。
-- **可用区 Driver 使用 Immediate 绑定。** Volume 可能落在错误区域。考虑 WaitForFirstConsumer。
-- **意外的默认类别。** 未指定 StorageClass 时会自动选择。慎重设置默认 annotation。
-- **没有确认能力就承诺扩容。** Claim 可能拒绝扩展。先检查 allowVolumeExpansion。
+## 从调度追踪到挂载
 
-## 考试重点
+以下只读命令采用工单里的资源名称。操作顺序参照 [Kubernetes 动态配置指南](https://v1-37.docs.kubernetes.io/docs/concepts/storage/dynamic-provisioning/)和 [PV 绑定流程](https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/#binding)。
 
-- 使用 provisioner 和参数定义 StorageClass。
-- 根据 PVC 请求动态配置 volume。
-- 按拓扑需求选择 volumeBindingMode。
-- 检查 provisioner 事件和绑定结果。
+```bash
+kubectl get pvc report-cache -n reporting -o yaml
+kubectl get storageclass report-ebs -o yaml
+kubectl describe pvc report-cache -n reporting
+kubectl describe pod report-worker -n reporting
+kubectl get pv
+```
 
-## 小结
+Pod 建立之前，等待第一个消费者可以是正常现象。Pod 出现后，确认它引用的 PVC，再读调度事件。scheduler 会综合考虑节点选择、资源和存储拓扑等条件。如果没有合适的可用区，随手创建一个卷可能仍然无法让 Pod 使用它。检查 workload 和 StorageClass 中的拓扑约束。延迟绑定需要 scheduler 参与，应采用受支持的调度约束。给 Pod 直接设置 `nodeName` 会绕过 scheduler，PVC 可能一直处于 Pending。
 
-- 处理长期 Pending 的 claim 前，先读取当前集群状态，再做变更。
-- **StorageClass 描述存储类别：** StorageClass 指定 provisioner 名称、参数、reclaimPolicy、volumeBindingMode 和允许拓扑。
-- **CSI Provisioner 按需创建 Volume：** 动态配置会调用 CSI controller provisioner 创建符合 PVC 请求大小的 volume，并完成绑定。
-- **绑定模式决定何时创建 Volume：** Immediate 会在 PVC 出现后立即配置 volume。
-- **扩容依赖 Driver 能力：** allowVolumeExpansion: true 允许支持调整大小的 CSI driver 扩展 PVC。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+调度找到合适的位置后，运行正常的 provisioner 会为动态请求创建 PV。PVC 应显示 Bound，且 `spec.volumeName` 指向预期 PV。再检查 PV 的类名、claim reference 和拓扑限制。随后检查 Pod 的事件，确认需要的卷附加和挂载都已完成。如果 PVC 已经 Bound，而 Pod 报挂载错误，排查应转到 Pod、节点或存储后端。挂载后还要查 Pod 是否就绪，并确认容器里的目标路径。
+
+把两个时序分别写进工单。Immediate 模式下，PVC 可能早于 Pod 绑定。如果先得到一个分可用区的卷，后续 Pod 的运行位置就可能受限。WaitForFirstConsumer 模式下，可在有授权的测试命名空间用测试 PVC 和采用相同调度条件的 Pod，检查可用区、StorageClass 和挂载能否配合。若测试命名空间应用的策略不同，关闭原工单前，再对实际报表 workload 重做读取检查。
+
+如果工单还要求扩容，先查 StorageClass 的 `allowVolumeExpansion` 和已安装驱动的扩容支持情况，再增加 PVC 的容量请求。观察 PVC conditions 和确认后的容量，必要时在容器内核对文件系统容量。直接改 PV 记录的容量可能干扰正常的扩容流程。
+
+:::exam-lens 根据证据解释 Pending
+依次读取保存的类名和事件，区分还没有消费者、调度限制和 provisioner 故障。问题解决后检查绑定，也检查挂载。
+:::

@@ -6,90 +6,74 @@ title: "StorageClassと動的provisioning"
 summary: "StorageClass、provisioner、parameter、binding modeを使ってstorageを動的にprovisionします。"
 ---
 
-## シナリオ
+:::brief レポート用のPVCにボリュームが割り当てられない
+レポート担当チームが `report-cache` というPVCを作りました。状態はPendingのままで、管理者も対応するPersistentVolumeを手動で用意していません。基盤ではゾーン単位のストレージを提供しており、このキャッシュは再作成できます。どのStorageClassが選ばれたかを確認し、ボリュームが現れるタイミングを説明して、正常な遅延バインドとドライバー障害を見分けます。
+:::
 
-developerがPVCを作成しても、claimごとのvolumeを事前作成する担当者がいないため、何時間もPendingのままです。platformはCSI driverを基盤とするStorageClassを導入し、classごとのperformance tierに応じてclaim作成時にvolumeをprovisionします。動的provisioningによりPVの手動管理が不要になり、CKAで問われる現代的なstorageの標準パターンになります。
+## APIに保存されたPVCを読む
 
-## 押さえておく知識
+`StorageClass` は、クラスターがどのようにストレージを提供するかを記述するリソースです。アプリケーションはPersistentVolumeClaim（PVC）の `spec.storageClassName` にクラス名を指定します。StorageClassはprovisionerを選び、必要に応じてドライバー固有のパラメーターを渡します。PVCには容量やアクセスモードなど、アプリケーション側の要件を記述します。動的provisioningでは、ドライバーが対応する環境で背後のストレージが作られ、KubernetesがPersistentVolume（PV）として記録します。静的PVは既存のストレージを表します。コントロールプレーンは、どちらの場合も条件に合うPVをPVCへバインドできます。
 
-### StorageClassはvolumeのclassを記述する
+アプリケーションがクラスを省略した場合は、保存後のPVCを確認します。コントロールプレーンがデフォルトのクラスを設定することがあります。複数のクラスが同時にデフォルトに指定されていると、Kubernetesはそのうち最も新しく作成されたクラスを使います。この状態が移行中のものか確認します。`storageClassName: ""` を明示したPVCはクラスのないPVを要求します。この場合はデフォルトが割り当てられません。ほかの条件も満たせばクラスのない静的PVがバインドされます。クラス名を指定したPVCには、そのクラスに適合するボリュームが必要です。
 
-StorageClassはprovisioner driver名、driverに渡すparameter、reclaimPolicy、volumeBindingMode、許可するtopologyを関連付けます。developerはcloud diskの種類を知らなくても、PVCのspec.storageClassNameでclass名を指定できます。disk type、IOPS tier、filesystem typeなどのparameterにより、fast-ssdやbulk-hddのような名前付きclassとしてplatformの提供内容を表現します。default StorageClass annotationは、PVCでfieldを省略した場合に使用するclassを示します。このシナリオでは、production向けgold classをdefaultにし、stagingではコスト管理用のsilverを使います。
+クラスの名前が同じでも、クラスター間で提供される機能は異なります。`fast-ssd` という名前から容量、複製方式、耐久性を判断せず、実際の定義を読み取ります。チケットにはprovisionerの完全な名前も残します。基盤チームが対応するコントローラーとパラメーターの資料を特定するためです。PVCのnamespace、名前、クラスを併記します。異なるnamespaceにある同名のPVCが別のクラスを選ぶこともあります。
 
-classは製品の提供単位です。PVCが利用するのはdiskそのものではなくclassです。
+| フィールドまたは状態 | 読み取れること | 次に確認する項目 |
+|---|---|---|
+| PVCにクラス名がある | そのクラスを要求している | クラスのprovisionerとバインドモード |
+| PVCのクラスが明示的に空 | クラスのないPVを要求している | 候補PVの容量、アクセスモード、selector |
+| クラスが `Immediate` | PVC作成後にバインドまたはprovisioningを開始できる | ボリュームの配置が後のスケジューリングを制約するか |
+| クラスが `WaitForFirstConsumer` | 利用するPodのスケジューリングがストレージ選択に関与する | PodのPVC参照とschedulerを通ること |
+| クラスが拡張を許可する | 対応ドライバーでPVCの拡張要求を処理できる | ドライバーの対応状況とPVCの拡張条件 |
 
-### CSI provisionerは要求に応じてvolumeを作成する
+## EBSドライバーのクラスと上流のローカルストレージ例を比べる
 
-動的provisioningではCSI controller provisionerを呼び出し、PVCの要求サイズに合わせたvolumeを作成してからclaimをvolumeにbindします。provisioner podはkube-systemまたはdriver namespaceで動作します。provisioner eventを伴うPending PVCから、driverまたはparameterの失敗を特定できます。特殊な用途では手動PVによるstatic provisioningも引き続き利用できます。管理者はgold classの無効なparameterを示すeventからPending claimを診断し、parameterを修正してbindingの完了を確認します。provisionerの知識があれば、storage ticketをdriver parameterの確認として処理できます。
-
-Pending claimのeventにはprovisionerの障害が記録されます。最初にeventを読みます。
-
-### Binding modeでvolumeが作られる時点を決める
-
-volumeBindingModeがImmediateの場合、PVCが作成されるとすぐにvolumeをprovisionします。WaitForFirstConsumerでは、そのclaimを使うpodがscheduleされるまでprovisioningを遅らせます。これによりworkloadの近くでtopologyを考慮してprovisionできます。遅延bindingは、zoneに固定されたdriverで誤ったzoneにvolumeが作られるのを防ぎます。このシナリオではzoneをまたぐattach失敗でvolumeが使えなくなったため、WaitForFirstConsumerを採用します。試験ではPVCの作成からprovisionまでのタイミングでbinding modeを見分けます。topologyに依存しないdriverなら、defaultのImmediateが適切です。
-
-WaitForFirstConsumerは即時性と引き換えに正しい配置を実現します。
-
-### Expansionはdriverの機能に依存する
-
-allowVolumeExpansionがtrueのStorageClassでは、CSI driverがresizeをサポートする場合にPVCの拡張要求を許可します。多くのcloud diskでは通常onlineで拡張でき、node側の拡張処理が続く場合があります。拡張不可のclassでは容量拡大が拒否されるため、workloadの移行が必要です。このシナリオではdeveloperに拡張を約束する前に、拡張機能を確認します。parameterとpolicyを合わせてclassの機能を定義し、applicationが依存します。class属性を理解すれば、driverが提供しない機能を前提にclaimを設計せずに済みます。
-
-拡張はclassの機能であり、常に許可される権利ではありません。allowVolumeExpansionを確認します。
-
-検証では、実行したapplyを記憶に頼るのではなく、2つ目のcommandでcluster stateを読み返します。Pending claimが続く場合はkubectl getとkubectl describeでobjectを確認し、採点対象のfield、たとえばimage、replica数、ready数、endpoint、binding、conditionを調べます。APIが受け付けたからといってclusterが収束したと決めつけず、rolloutとreadinessが落ち着くまで確認します。controllerは非同期にreconcileし、試験のsnapshotはready stateを待つためです。関連objectも確認します。selectorが誤ったService、誤ったPVにbindされたPVC、誤ったpodを選択するNetworkPolicyは、applyに成功しても期待する動作になりません。performance試験ではcontrollerから見えるstateだけが証拠となり、graderが修正後の挙動をsimulateするため、timestamp付きのkubectl出力をticketに記録します。Pending claimが延々と続く場合、単一commandではなく収束の問題として扱います。API serverがmanifestを受け付けたのは開始の合図であり、完了ではありません。望ましいstateが観測可能な挙動になるまで、controller、kubelet、cloud integrationがそれぞれreconciliationを行う必要があります。objectの種類に合わせて、別の情報源を使った確認を組み立てます。DeploymentはReplicaSet数とrollout statusで収束を確認します。ServiceはService YAMLだけで判断せず、DNS応答とEndpointSliceで確かめます。storage claimはBound statusとpod mountの成功を順に確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。情報源が食い違う場合は、設定上の意図よりcontrollerから見えるruntime stateを優先し、誤った表示を生んでいるsource layerを修正します。timestamp付きcommand出力をticketに記録し、説明を聞かなくてもpeerが同じ確認を再現できるようにしてから完了を宣言します。この手順により、偶然成功したapplyを根拠ある運用に変えられます。また時間制限のあるperformance試験では、前のtaskが収束していないのに次へ進むという最も大きな失敗を防げます。時間が限られているときは、まず短時間でできるread-onlyの確認を実施し、次に時間のかかる収束の監視を行います。これにより、時間配分を決める前に部分的な進捗を証拠として残せます。
-
-## 実務での使い方
-
-高速tierと大容量tierのStorageClassを用意し、動的provisioningを確認します。
-
-1. fast tierとbulk tier用にCSI provisioner名を指定したStorageClassを作成します。
-2. annotationでproduction classをdefaultにします。
-3. topologyを考慮するclassにWaitForFirstConsumerを設定します。
-4. 各classでPVCを作り、動的bindingを確認します。
-5. 意図的に無効なparameterを指定してprovisioner eventを調べ、修正します。
+最初のマニフェストは [AWS EBS CSIドライバーの公式例](https://github.com/kubernetes-sigs/aws-ebs-csi-driver/blob/master/examples/kubernetes/dynamic-provisioning/manifests/storageclass.yaml)のバインドモードを使い、クラス名をレポート用に変更しています。標準のAmazon EBS CSIドライバーがインストール済みで、作成権限を持つ環境が必要です。[Amazon EKSのドライバーガイド](https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html)は標準版とEKS Auto Modeのprovisionerを区別しています。2番目は [Kubernetes StorageClassの公式資料](https://v1-37.docs.kubernetes.io/docs/concepts/storage/storage-classes/#local)にあるローカル用の構成で、クラス名を変更しています。構成の比較や、自分が管理する練習環境で使えます。試験環境で提供されるクラスは異なる場合があります。
 
 ```yaml
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
-  name: fast-ssd
-  annotations: {storageclass.kubernetes.io/is-default-class: "true"}
+  name: report-ebs
 provisioner: ebs.csi.aws.com
-parameters: {type: gp3, encrypted: "true"}
-reclaimPolicy: Delete
 volumeBindingMode: WaitForFirstConsumer
-allowVolumeExpansion: true
+reclaimPolicy: Delete
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: report-local
+provisioner: kubernetes.io/no-provisioner
+volumeBindingMode: WaitForFirstConsumer
 ```
 
-このStorageClassはCSI provisionerを指定し、typeと暗号化のparameterを渡します。reclaim policyに従ってclaim削除時にvolumeを削除し、最初のconsumerの配置を待ち、拡張を許可します。default annotationにより、storageClassNameを省略したPVCはこのclassを使います。各fieldはPVCの挙動に対応し、試験ではbindingのタイミングやeventから確認します。
+1番目は、スケジューリングで適切な配置先が判明すると、ドライバーがボリュームを作成できます。2番目は、管理者がローカルPVを用意します。schedulerは静的PV候補のnode affinityを考慮します。同じバインドモードでも、ストレージ基盤とprovisioningの仕組みは異なります。どちらの例にもデフォルトのannotationはありません。EBSの例では、再作成できるキャッシュ用にDeleteを明示しています。PVC削除後も回復が必要なデータに同じクラスを使う場合は、回収ポリシーを確認します。
 
-| Field | 制御する内容 | 誤りがある場合の症状 |
-|---|---|---|
-| provisioner | volumeを作成するdriver | PVCがPendingになりprovisioner eventが出る |
-| parameters | driver固有のoption | parameterを示すprovision errorが出る |
-| volumeBindingMode | provisioningを行う時点 | 誤ったzoneのvolumeが使えなくなる |
-| reclaimPolicy | claim削除時のvolumeの扱い | data lossまたはdiskの残存 |
+パラメーターは指定されたドライバーが解釈します。Kubernetes APIがStorageClassを受理しても、ドライバーがパラメーターを拒否することがあります。消費Podの作成後にprovisioningのイベントからエラーが見つかる場合があります。ドライバーの公式資料を参照し、実際に配置されたnamespaceでコントローラーを確認します。パラメーターを修正するなら、新しいクラス名で先に動作を確認してから今後のPVCを切り替えられます。データが入った既存PVCを変更する場合は、別途移行計画が必要です。
 
-## よくある落とし穴
+:::predict クラスがWaitForFirstConsumerの新規PVCがPendingです。まだ参照するPodはありません。イベントから何を確認できますか？
+:::
 
-- **すべてのPVCに手動PVが必要だと思い込む。** 動的provisioningを使います。classを優先します。
-- **provisioner名のtypo。** claimがPendingのままになります。eventに失敗が記録されます。
-- **zonal driverにImmediate bindingを使う。** 別zoneにvolumeが作られて使えません。WaitForFirstConsumerを使います。
-- **default classを不用意に設定する。** fieldを省略したPVCが意図しないclassを使います。defaultを明示的に指定します。
-- **機能を確認せず拡張を約束する。** claimの拡張が拒否されます。allowVolumeExpansionを確認します。
+## スケジューリングからマウントまで追跡する
 
-## 試験のポイント
+読み取り専用の各コマンドはチケットで使う名前を参照します。[Kubernetesの動的provisioningガイド](https://v1-37.docs.kubernetes.io/docs/concepts/storage/dynamic-provisioning/)と [PVのバインド手順](https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/#binding)に沿った確認です。
 
-- provisionerとparameterを指定してStorageClassを定義する。
-- PVCの要求からvolumeを動的にprovisionする。
-- topology要件に応じてvolumeBindingModeを選ぶ。
-- provisioner eventとbinding結果を検証する。
+```bash
+kubectl get pvc report-cache -n reporting -o yaml
+kubectl get storageclass report-ebs -o yaml
+kubectl describe pvc report-cache -n reporting
+kubectl describe pod report-worker -n reporting
+kubectl get pv
+```
 
-## まとめ
+Podがまだないときは、最初の利用者を待つのが正常な場合があります。Podが存在するなら、そのPVC名とスケジューリングのイベントを読みます。schedulerはnode selection、リソース、ストレージのトポロジーなどを評価します。条件に合うゾーンがないと、ボリュームを別に作ってもPodで使えないことがあります。ワークロードとStorageClassのトポロジー制約を比べます。遅延バインドでは、schedulerが扱える配置条件を使います。Podに `nodeName` を設定するとschedulerを迂回するため、PVCがPendingのままになり得ます。
 
-- まず長時間Pendingになっているclaimを含め、変更前のcluster stateを読み取ります。
-- **StorageClassはvolumeのclassを記述する。** StorageClassはprovisioner driver名、driverに渡すparameter、reclaimPolicy、volumeBindingMode、許可するtopologyを関連付けます。
-- **CSI provisionerは要求に応じてvolumeを作成する。** 動的provisioningではCSI controller provisionerを呼び出し、PVCの要求サイズに合わせたvolumeを作成してからclaimをvolumeにbindします。
-- **Binding modeでvolumeが作られる時点を決める。** volumeBindingModeがImmediateの場合、PVCが作成されるとすぐにvolumeをprovisionします。
-- **Expansionはdriverの機能に依存する。** allowVolumeExpansionがtrueのStorageClassでは、CSI driverがresizeをサポートする場合にPVCの拡張要求を許可します。多くのcloud diskでは通常onlineで拡張でき、node側の拡張処理が続く場合があります。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見えるstateを証明します。
+適切な配置が決まると、正常なprovisionerは動的な要求に対してPVを作成します。PVCがBoundになり、`spec.volumeName` が該当のPVを示すことを確認します。PVではクラス、claim reference、トポロジー制約を読みます。その後、Podのイベントで、必要なアタッチとマウントが完了したか確認します。Boundになってからマウントエラーが出る場合、調査対象はマッチングからPod、ノード、ストレージ基盤へ移ります。マウント後はPodのReady状態とコンテナ内の対象パスを調べます。
+
+2つのタイミングをチケットに分けて記録します。ImmediateではPodより先にPVCがバインドされ、ゾーン固定のボリュームが後のPodの配置を制約することがあります。WaitForFirstConsumerでは、許可された検証namespaceで一時的なPVCとレポート用Podと同じ制約のPodを用意し、ゾーンとクラスの組み合わせでマウントを試せます。検証namespaceの適用ポリシーが本番と異なる場合は、実際のレポート用ワークロードでも読み取り確認をしてからチケットを閉じます。
+
+拡張の依頼がある場合は、PVCの要求容量を増やす前に、クラスの `allowVolumeExpansion` とドライバーの対応を確認します。PVCのconditionと確定容量を監視し、必要ならコンテナでファイルシステム容量も確認します。PVに記録された容量を直接変更すると、通常の拡張処理が妨げられることがあります。
+
+:::exam-lens Pendingの根拠を示す
+保存されたクラスとイベントを読み、未作成の利用Pod、配置制約、provisionerの障害を見分けます。解決後はバインドとマウントをそれぞれ確認します。
+:::

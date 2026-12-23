@@ -6,83 +6,57 @@ title: "Volume type、access mode、reclaim policy"
 summary: "access mode、reclaim policy、data安全性への影響を考慮してvolume typeを正しく設定します。"
 ---
 
-## シナリオ
+:::brief メンテナンスで3種類のストレージを扱う
+レポートサービスは処理途中のファイルを保存します。別のワークロードは複数ノードのレプリカから完成した参照データセットを読みます。さらに管理者はデータベースの移行時に既存のボリュームを保持する必要があります。Podの入れ替え後も必要なデータ、同時アクセスが必要なワークロード、PVCの削除後まで必要なストレージをそれぞれ整理します。
+:::
 
-databaseのclaimには単一nodeからのread-write mountが必要で、共有cacheには複数nodeからのread-writeが必要です。管理者はどちらのworkloadもdeployする前に、CSI driverの機能、access mode、reclaim policyを確認します。volume type、access mode、reclaim policyが一致しなければ、bindingまたはmount時にstorageが失敗します。この3属性はCKAの明示的なstorage objectiveであり、厳密な失敗条件があります。
+## 保持したい期間からボリュームを選ぶ
 
-## 押さえておく知識
+Pod内の複数コンテナで `emptyDir` を共有して中間ファイルを保存できます。KubernetesはPodの割り当て先のノードにディレクトリを作ります。同じPod内でコンテナが再起動しても、ファイルは読み取れます。Podがそのノードから取り除かれると、`emptyDir` のデータは削除されます。レポート用のPodは結果を再生成できるため、この作業領域を利用できます。一方、ロールアウトやevictionでPodが入れ替わることがあるので、参照データの唯一のコピーには適しません。
 
-### Volume sourceは根本的に異なる
+PVCはPodと独立したライフサイクルを持つストレージを参照します。データセットとデータベースはそれぞれ、ワークロードの条件を満たすストレージのPVをPVCで利用できます。PVCはPodの入れ替えへの対策になります。PVC自体が削除された際の扱いは、回収ポリシーが決めます。いずれの設定であっても、バックアップの記録とストレージ障害時の回復確認は別に必要です。
 
-PersistentVolumeはCSI storageやNFS shareを使用できます。ConfigMapやSecretを投影するpod volumeは、persistent claimを使わずに設定を提供します。block volumeは単一writerのattach方式を必要とするdatabaseに適しています。network filesystemの中には複数nodeからのaccessをサポートするものがあり、別のdriverでは異なる機能を提供します。共有accessを前提にする前にCSI driverとstorage backendのdocumentationを確認します。このシナリオではdatabaseにCSI block volume、共有cacheにfile storageが必要です。source typeの不一致は後続のすべての層に影響します。block storageを共有filesystemのように使おうとしても、access modeでは解決できません。
+ボリュームモードはPodに提供されるインターフェースを指定します。既定の `Filesystem` では、コンテナ内のパスにファイルシステムをマウントできます。`Block` は、ソフトウェアが直接操作するraw blockデバイスを提供できます。Podでは、それぞれ `volumeMounts` と `volumeDevices` で参照します。実際のアプリケーションの構成とドライバーの対応を確認します。FilesystemかBlockかを選んでも、ほかのノードから同時に使えるかは決まりません。
 
-storage driverの機能を確認します。backendのlabelだけではaccess modeのサポートを証明できません。
+## クライアントの使い方とドライバーの機能を対応させる
 
-### Access modeは共有機能を宣言する
+先に、そのボリュームを同時に使用するノードの数と、各クライアントが書き込むかどうかを確認します。Podの数だけでは判断を誤ることがあります。ドライバーとストレージ基盤が対応するアクセスモードを調べます。[KubernetesのPV資料](https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes)は各モードを説明し、モード名だけでは判断できないマウント時の挙動も示しています。
 
-ReadWriteOnceは、一度に1つのnodeからread-write mountできることを示します。driverとworkloadによっては、同じnode上の複数podがvolumeを使えます。ReadWriteOncePodは、対応するCSI volumeをcluster全体で単一podに限定します。ReadOnlyManyは複数readerを許可します。ReadWriteManyはstorage driverがその機能をサポートするときに限り、複数nodeからのread-write mountを許可します。blockまたはfileというlabelだけから機能を推測してはいけません。modeはPVが提供可能な機能として宣言し、PVCが要求します。bindingには互換性が必要です。ReadWriteManyを要求するclaimは、互換modeを宣言していないvolumeにはbindできません。正しいmodeを宣言すれば、後続のscheduleやmountの失敗を防げます。
+| PVCのアクセスモード | 想定するマウント | 確認する項目 |
+|---|---|---|
+| `ReadWriteOnce` | 1ノードから読み書き | そのノードで2つのPodが動作する可能性 |
+| `ReadOnlyMany` | 複数ノードから読み取り | 基盤が共有と読み取り専用制御に対応するか |
+| `ReadWriteMany` | 複数ノードから読み書き | 基盤とアプリケーションが同時書き込みに対応するか |
+| `ReadWriteOncePod` | クラスター内の1つのPodだけがマウント | CSIの配置構成が単一Podモードに対応するか |
 
-access modeはdriverの機能とworkloadの共有要件に合わせます。
+`ReadWriteOnce` が扱う単位はノードです。同じノードの複数Podからそのボリュームを使える場合があります。単一のPodに制限するには、対応するCSIボリュームで `ReadWriteOncePod` を使い、CSIコンポーネントが公式資料の要件を満たすことを確認します。更新時に、終了中のPodと後継Podが同時に存在する場合にこの違いが関係します。アクセスモードはデータベースが必要とする調停や整合性の仕組みの代わりにはなりません。
 
-### Reclaim policyでdataの扱いを決める
+アクセスモードはPVCとPVの照合に使われます。`ReadOnlyMany` を指定しただけで、マウント後の書き込みが必ず禁止されるわけではありません。読み取りだけのコンテナではマウントに `readOnly: true` を設定します。個々のコンテナに依存せず書き込みを防ぐ要件がある場合は、基盤側の権限や読み取り専用のエクスポートも使います。利用予定の場所と実際の利用者権限でアクセスを検証します。1ノードでのアタッチ成功から分かるのは、その回の結果です。
 
-PVCを削除すると、bind済みPVはreclaimPolicyに従います。Deleteはclaimとともにcloud volume上のdataを削除します。Retainはvolumeとdataを残して手動処理に委ね、状態をReleasedにします。RecycleはNFSの古い消去方式で、現在はほぼobsoleteです。Deleteは一時的なworkloadやコスト管理に適しています。Retainはforensic recoveryの期間が必要なdatabaseに適しています。このシナリオでは、誤ってclaimを削除して唯一のcopyを失いかけたため、database classにRetainを設定します。reclaim policyはStorageClassに記述するdata安全性のpolicyです。
+:::predict ReadWriteOnceのデータベースに対して、更新中の2つのPodが同じノードに配置されました。互換性のあるストレージで単一Podに制限する設定はどれですか？
+:::
 
-Retainはdatabaseを保護します。Deleteはwalletを守ります。意図して選びます。
+## 移行前に回収ポリシーを読み取り、必要なら変更する
 
-### 一時用途のvolume typeも異なる
+動的に作成されるPVはStorageClassの回収ポリシーを引き継ぎます。クラスでポリシーを指定しなければ既定値は `Delete` です。対応するストレージでDeleteが使われる場合、回収処理によりPVと背後のストレージが削除されます。`Retain` はストレージを管理者の処理に委ねます。PVCが削除されると、PVは前のデータを保持したままReleasedになることがあります。Releasedは新規PVCを受け付けられるAvailableとは異なります。
 
-emptyDirはpodの存続期間中使えるscratch領域で、pod内のcontainer間で共有します。configMapとsecret volumeは小規模なdataを投影します。downwardAPIはpod metadataを公開します。これらの一時volume typeにはPVが不要で、podとともに消えます。一時storageを永続dataに使うと、pod再作成時にdataが失われます。これは試験scenarioに仕込まれる設計上の誤りです。管理者はrestart後も残す必要があるcacheにemptyDirを使っていないか監査し、PVCへ移行します。volume typeの知識はpersistentとephemeralの両方に及びます。
+既存のボリュームではPV自身の設定を確認します。今後作られるボリューム用にStorageClassの設定を変えても、すでに作成されたPVの設定は変わりません。[Kubernetesの回収ポリシー変更手順](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/change-pv-reclaim-policy/)ではPVに直接patchを適用します。ここではチケットのPVC名とnamespaceからPVを特定し、公式のpatchを実行します。変更操作は、自分が管理し、バインド済みで保持する予定の練習用ボリュームでだけ行います。
 
-ephemeral volumeはpodとともに消えます。永続dataにはPVCを使います。
-
-検証では、実行したapplyを記憶に頼るのではなく、2つ目のcommandでcluster stateを読み返します。bindできない共有cacheの場合、kubectl getとkubectl describeでobjectを確認し、採点対象のfield、たとえばimage、replica数、ready数、endpoint、binding、conditionを調べます。APIが受け付けたからといってclusterが収束したと決めつけず、rolloutとreadinessが落ち着くまで確認します。controllerは非同期にreconcileし、試験のsnapshotはready stateを待つためです。関連objectも確認します。selectorが誤ったService、誤ったPVにbindされたPVC、誤ったpodを選択するNetworkPolicyは、applyに成功しても期待する動作になりません。performance試験ではcontrollerから見えるstateだけが証拠となり、graderが修正後の挙動をsimulateするため、timestamp付きのkubectl出力をticketに記録します。bindできない共有cacheを単一commandではなく収束の問題として扱います。API serverがmanifestを受け付けたのは開始の合図であり、完了ではありません。望ましいstateが観測可能な挙動になるまで、controller、kubelet、cloud integrationがそれぞれreconciliationを行う必要があります。objectの種類に合わせて、別の情報源を使った確認を組み立てます。DeploymentはReplicaSet数とrollout statusで収束を確認します。ServiceはService YAMLだけで判断せず、DNS応答とEndpointSliceで確かめます。storage claimはBound statusとpod mountの成功を順に確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。情報源が食い違う場合は、設定上の意図よりcontrollerから見えるruntime stateを優先し、誤った表示を生んでいるsource layerを修正します。timestamp付きcommand出力をticketに記録し、説明を聞かなくてもpeerが同じ確認を再現できるようにしてから完了を宣言します。この手順により、偶然成功したapplyを根拠ある運用に変えられます。また時間制限のあるperformance試験では、前のtaskが収束していないのに次へ進むという最も大きな失敗を防げます。時間が限られているときは、まず短時間でできるread-onlyの確認を実施し、次に時間のかかる収束の監視を行います。これにより、時間配分を決める前に部分的な進捗を証拠として残せます。
-
-## 実務での使い方
-
-databaseと共有cacheを適切なvolume typeとmodeに対応させます。
-
-1. databaseとcache workloadに使うblockまたはfile backendを特定します。
-2. 1 nodeでのattachが適切なdatabase PVCではReadWriteOnceを要求します。
-3. storage driverが複数nodeからのread-write mountをサポートする場合のみReadWriteManyを宣言します。
-4. database classにはRetain、ephemeral classにはDeleteを設定します。
-5. stagingで互換modeによるclaimのbindingとreclaim時の挙動を確認します。
+3件の要件をそれぞれ確認します。レポートは元の入力から再実行できるので、一時的な書き込みはPodとともに失われても構いません。基盤担当が提供する読み取り専用データセットは、アプリケーション側がエクスポートを変更できない場合もPodの入れ替え後に残せます。データベースの場合はバインド情報から既存ストレージを特定し、PVCを変更する前に所有者と保存方針を確認します。回復に使えるコピーと、そのコピーがどのトランザクションや回復時点を示すかもアプリケーション担当者に確認します。どちらのデータもPodの入れ替え後に残り得ますが、移行時に必要な検証は異なります。
 
 ```bash
-kubectl get pv,pvc -A
-kubectl describe pv pv-db-01 | grep -E "Access Modes|Reclaim|StorageClass"
-kubectl get sc fast-ssd bulk-nfs -o yaml | grep -E "name:|reclaimPolicy|provisioner"
+pv_name="$(kubectl get pvc database-data -n reporting -o jsonpath='{.spec.volumeName}')"
+if [ -n "$pv_name" ]; then
+  kubectl get pv "$pv_name"
+  kubectl patch pv "$pv_name" -p '{"spec":{"persistentVolumeReclaimPolicy":"Retain"}}'
+  kubectl get pv "$pv_name" -o jsonpath='{.spec.persistentVolumeReclaimPolicy}{"\n"}'
+fi
 ```
 
-PVのdescribe出力にはbindingとvolumeの扱いを決めるaccess modeとreclaim policyが表示されます。StorageClassの一覧で、動的provisioningされたvolumeがclassから継承するreclaim policyを確認します。一覧にあるPVC statusから、podがmountする前のbinding段階でmodeの互換性を証明できます。
+業務用クラスターで変更する前には、PV名とclaim referenceを記録します。patchに成功すれば、最後のコマンドは `Retain` を表示します。該当のPVが意図したPVCを参照したままであることも確認します。この例が変えるのはポリシーだけです。設定を調べるためにPVCを削除する必要はありません。実際の業務用PVCを削除すると、書き込みが停止したり、既存のポリシーに従ってデータが失われたりする可能性があります。実際の解放と回復の練習は、許可された環境で既知のテストデータを使います。
 
-| Mode | 意味 | 適したbackend |
-|---|---|---|
-| ReadWriteOnce | 1 nodeからのread-write mount。同じnode上なら複数podが使える場合がある | 単一node用block volumeで一般的 |
-| ReadOnlyMany | 複数reader | 共有read dataset |
-| ReadWriteMany | 複数nodeからのread-write mount | このmodeを明示的にサポートするdriver |
-| ReadWriteOncePod | 対応時にcluster全体で単一pod | 厳密に単一podで使うvolume |
+保持したPVが後でReleasedになった場合、ほかの用途に割り当てる前に、ストレージと所有者を確認します。回復用コピーは別途検証し、複製、消去、廃止には基盤の手順を使います。追加のストレージオブジェクトや費用が発生するドライバーもあるので、チケット上で保管と最終的な後処理の担当者を定めます。回収ポリシーで保持されたボリュームでも基盤が故障する可能性があるため、回復用コピーの検証が必要です。
 
-## よくある落とし穴
-
-- **backendが対応していないReadWriteManyを要求する。** claimがbindまたはmountできない場合があります。最初にdriverの機能を確認します。
-- **代替できないdataにDelete reclaimを使う。** claimを誤って削除するとcopyが失われます。databaseにはRetainを使います。
-- **消えてはいけないdataにemptyDirを使う。** pod終了時にdataを失います。永続化にはPVCを使います。
-- **classから継承するreclaim policyを見落とす。** 動的PVの扱いはclassから継承されます。classを監査します。
-- **access modeは希望どおりになると考える。** bindingには機能の一致が必要です。実態に即して宣言します。
-
-## 試験のポイント
-
-- workload要件に合わせてvolume sourceを選ぶ。
-- backendと互換性のあるaccess modeを宣言する。
-- data安全性の判断としてreclaim policyを設定する。
-- ephemeral volume typeとPVCを使ったstorageを区別する。
-
-## まとめ
-
-- まずbindできない共有cacheを含め、変更前のcluster stateを読み取ります。
-- **Volume sourceは根本的に異なる。** PersistentVolumeはCSI storageやNFS shareを使用できます。ConfigMapやSecretを投影するpod volumeは、persistent claimを使わずに設定を提供します。
-- **Access modeは共有機能を宣言する。** ReadWriteOnceは、一度に1つのnodeからread-write mountできることを示します。driverとworkloadによっては、同じnode上の複数podがvolumeを使えます。ReadWriteOncePodは、対応するCSI volumeをcluster全体で単一podに限定します。
-- **Reclaim policyでdataの扱いを決める。** PVCを削除すると、bind済みPVはreclaimPolicyに従います。Deleteはclaimとともにcloud volume上のdataを削除し、Retainはvolumeとdataを残して手動処理に委ね、状態をReleasedにします。RecycleはNFSの古い消去方式で、現在はほぼobsoleteです。
-- **一時用途のvolume typeも異なる。** emptyDirはpodの存続期間中使えるscratch領域で、pod内のcontainer間で共有します。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見えるstateを証明します。
+:::exam-lens ライフサイクル、接続方式、アクセス、回収の要件を整理する
+作業データはPodの寿命を考慮し、アクセスモードはドライバーの機能で選びます。PVC削除後の動作はバインド先PVの回収ポリシーが決めます。対象PVからその設定を確認します。
+:::
