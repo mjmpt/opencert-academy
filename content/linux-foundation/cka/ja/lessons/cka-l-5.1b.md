@@ -6,83 +6,94 @@ title: "Node incidentの実践: pressure、eviction、回復"
 summary: "memoryとdisk pressureによるevictionに対処し、nodeを回復してworkloadが正しく再配置されたことを確認します。"
 ---
 
-## シナリオ
+:::brief ワーカーノードでローカルストレージが逼迫した
+取り込み処理のピーク時に `worker-east-2` から複数の報告用 Pod が消え、代替 Pod が別のノードで起動しました。元のノードには `DiskPressure` が残っています。一方、別ノードのサービスで `OOMKilled` が記録されました。リソースの種類としきい値、Pod またはコンテナに起きたことをそれぞれ確認します。
+:::
 
-disk pressure下のnodeがincident中にpodをevictし、memory pressureはAPI tierを脅かしています。防げるlog rotation failureによってdiskがlogで埋まっています。管理者はimage cacheを解放し、log rotationを修正し、memory requestとpod priorityを確認して、workloadが正常なnodeに再配置される様子を監視します。node回復の操作により、cluster conditionを扱うtroubleshootingと対になります。
+## 退避を引き起こしたシグナルを特定する
 
-## 押さえておく知識
+kubelet は使用可能なメモリ、ディスク容量、inode、PID などを監視します。[Kubernetes のノードプレッシャーによる退避](https://v1-37.docs.kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)には、しきい値に達した場合の回収と退避が説明されています。`DiskPressure` は空きバイト数と空き inode のいずれかが不足した結果として発生します。小さいファイルが多い場合、容量に空きがあっても inode が先に不足することがあります。ログ、ランタイム、ローカルボリュームが実際に置かれているファイルシステムを識別し、両方を測ります。
 
-### Pressure conditionによってkubeletがevictする
+コンテナの上限に達した結果として `OOMKilled` が記録されるとき、ノードに `MemoryPressure` が出るとは限りません。コンテナの前回終了状態、設定上限、使用量の履歴を確認します。kubelet がノード逼迫により Pod を退避した場合は、Pod の状態とイベントに証拠が残ります。コントローラーが作成した代替 Pod には別の識別子が付きます。その Pod の再起動回数がゼロでも、元のノードの逼迫が解消したかは別に確認します。
 
-memory pressureがあると、kubeletはusageがrequestを超えているか、pod Priority、requestに対するusageをもとに対象podの順序を決めます。QoS classは参考になりますが、すべての状況でBestEffortがすべてのBurstable podより先にevictされるとは限りません。DiskPressureは空き容量不足または空きinode不足を示します。disk容量の場合は、どのfilesystemがthresholdを超えたか確認します。各podに計上されるstorageはfilesystemの構成によって異なります。inodeやPIDが枯渇した場合は、podの相対priorityが順序を決めます。QoSだけからevict対象の順を推測する前に、node-pressure evictionのdocumentationを確認します。このシナリオでは、rotationされていないcontainer logと古いimageがnodefsを消費してdisk pressureを引き起こしました。eviction eventをpod statusで読めば、controllerを疑うよりもpodが消えた理由が分かります。
+kubelet が退避前に回収できる対象はファイルシステムの構成によります。イメージの削除で空く領域とログが占める領域は別のことがあります。[ログのローテーション](https://v1-37.docs.kubernetes.io/docs/concepts/cluster-administration/logging/#log-rotation)と、アプリケーションがボリュームに書くデータを分けて確認します。退避順にはリソース要求に対する使用量や Pod Priority が関係します。inode や PID には Pod の要求量がないため Priority が基準になります。QoS クラスだけで個別の退避結果を決めつけず、イベントを確認します。
 
-evictionの順序を予想する前に、どのresourceが不足しているかを特定します。pod statusにeviction理由が記録されます。
+ソフトしきい値は設定された猶予時間を超えると効きます。ハードしきい値にはその猶予がありません。実際の kubelet 設定を参照し、どの計測項目がどの値を超えたか記録します。容量、保持期間、ファイル増加の原因を調べてから修復方法を決めます。
 
-### 回復では期待ではなく実際のresourceを解放する
+## API の記録とホストの証拠を突き合わせる
 
-diskを回復するには、crictlなどruntimeのtoolで未使用imageを削除し、logをrotationまたは容量制限し、所有者を確認してから不要dataを削除します。memoryを回復するにはworkloadの適正化またはnode capacityの変更が必要です。imageとcontainerのkubelet garbage collection thresholdは自動で動作しますが、無制限に増えるlogは解決できません。管理者は増加を許していたlog rotation設定を修正してからcacheを削除します。thresholdを下回るとconditionが解除され、回復を客観的に確認できます。
-
-nodeにpressureを起こしたresourceを解放します。conditionの解除が回復の証拠になります。
-
-### 再配置先はdisruption budget内に収める
-
-controller管理下のevicted podは別nodeに再作成されます。自発的な移動ではPodDisruptionBudgetが守られますが、availabilityがすでに損なわれるような強制evictionには適用されません。配置の速さは、残ったnodeのcapacityで決まります。回復中はcordonし、問題のあるnodeへの再配置を防ぎます。このシナリオではdisk回復後、API replicaがPDBの範囲内で正常なnodeへ再収束する様子を確認します。node conditionがReadyであることと、Deploymentのavailability目標を満たすことを合わせて検証します。
-
-controllerがevicted podを再配置します。budgetが制限するのは自発的なdisruptionであり、障害ではありません。
-
-### Incident後のhardeningで再発を防ぐ
-
-containerごとのlog rotation上限、image garbage collection threshold、pressure conditionのnode alert、usageに基づくrequestの調整は、incident対応から得られる対策です。管理者は修正と同じ厳密さでhardening変更を起票します。CKA scenarioでは即時回復が採点されますが、実務では予防対応も記録します。node incident reviewからfleet全体のresilience改善につなげます。troubleshootingには組織的な再発防止まで含まれます。
-
-incidentはdashboardが緑になるだけで終わりません。hardening ticketを作成します。
-
-検証では、実行したapplyを記憶に頼るのではなく、2つ目のcommandでcluster stateを読み返します。disk pressureによるevictionが続く場合、kubectl getとkubectl describeでobjectを確認し、採点対象のfield、たとえばimage、replica数、ready数、endpoint、binding、conditionを調べます。APIが受け付けたからといってclusterが収束したと決めつけず、rolloutとreadinessが落ち着くまで確認します。controllerは非同期にreconcileし、試験のsnapshotはready stateを待つためです。関連objectも確認します。selectorが誤ったService、誤ったPVにbindされたPVC、誤ったpodを選択するNetworkPolicyは、applyに成功しても期待する動作になりません。performance試験ではcontrollerから見えるstateだけが証拠となり、graderが修正後の挙動をsimulateするため、timestamp付きのkubectl出力をticketに記録します。disk pressureによるevictionを単一commandではなく収束の問題として扱います。API serverがmanifestを受け付けたのは開始の合図であり、完了ではありません。望ましいstateが観測可能な挙動になるまで、controller、kubelet、cloud integrationがそれぞれreconciliationを行う必要があります。objectの種類に合わせて、別の情報源を使った確認を組み立てます。DeploymentはReplicaSet数とrollout statusで収束を確認します。ServiceはService YAMLだけで判断せず、DNS応答とEndpointSliceで確かめます。storage claimはBound statusとpod mountの成功を順に確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。情報源が食い違う場合は、設定上の意図よりcontrollerから見えるruntime stateを優先し、誤った表示を生んでいるsource layerを修正します。timestamp付きcommand出力をticketに記録し、説明を聞かなくてもpeerが同じ確認を再現できるようにしてから完了を宣言します。この手順により、偶然成功したapplyを根拠ある運用に変えられます。また時間制限のあるperformance試験では、前のtaskが収束していないのに次へ進むという最も大きな失敗を防げます。時間が限られているときは、まず短時間でできるread-onlyの確認を実施し、次に時間のかかる収束の監視を行います。これにより、時間配分を決める前に部分的な進捗を証拠として残せます。
-
-## 実務での使い方
-
-disk pressureのnodeを回復し、workloadが再収束したことを確認します。
-
-1. pressure conditionとreason付きのevicted podを特定します。
-2. nodeのimage cacheを解放し、無制限に増えるlogを修正します。
-3. describe node出力でpressure conditionが解除される様子を確認します。
-4. evicted workloadがavailability目標の範囲で再配置されたことを確認します。
-5. rotation、threshold、alertのhardening対応を起票します。
+[Kubernetes のクラスタ診断手順](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/)に沿って、退避された Pod とノードを確認します。Pod やイベントが消える前に記録を保存します。ホスト側のコマンドは承認済みの対象ノードで、実際のパスとランタイム接続先を確認してから実行します。[CRI の診断手順](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/crictl/)も参照できます。
 
 ```bash
-kubectl describe node node3 | grep -A10 Conditions
-kubectl get pods -A --field-selector=status.phase=Failed
-ssh node3 df -h && ssh node3 crictl images | head
-kubectl get nodes -w
+kubectl describe node worker-east-2
+kubectl -n reporting describe pod report-worker-7d9c
+kubectl get pods -A --field-selector spec.nodeName=worker-east-2 -o wide
 ```
 
-conditionからevictionの引き金がdisk pressureだったと確認できます。Failed podの調査ではkubeletが記録したeviction理由が分かります。nodeのdiskとimage一覧で、node内のresource問題を数値で捉えます。回復中にnodeをwatchしてconditionの解除を確認し、全体の手順ではDeployment statusから別nodeでreplicaが再収束したことを確認します。
+```bash
+df -h /var/log /var/lib/kubelet
+df -i /var/log /var/lib/kubelet
+sudo crictl ps -a
+```
 
-| Pressure | 対象の順序 | 回復策 |
-|---|---|---|
-| MemoryPressure | request超過、Priority、request比のusage | workloadを適正化またはcapacity追加 |
-| DiskPressure | 監視filesystemの空き容量またはinode不足 | image、log、不要dataの整理 |
-| PIDPressure | 利用可能なprocess IDが少ない | leakを起こすworkloadの特定 |
+二つの `df` 出力を比較して、ログと kubelet のデータが同じファイルシステムにあるか確認します。`crictl ps -a` は停止済みコンテナも表示します。ストレージ使用量はファイルシステム上で別に調べます。
 
-## よくある落とし穴
+## 次に行う確認を選ぶ
 
-- **evicted podを問題のnode上でrestartする。** 再びpressureでevictされます。回復までcordonします。
-- **rotationを直さずlogを削除する。** 数時間で増加が再発します。logを生成する仕組みに上限を設けます。
-- **evictionをcontrollerのせいにする。** conditionに応じてkubeletが処理しています。pod statusのreasonを読みます。
-- **eviction対象の判断でQoSを無視する。** QoSは順序決定の手掛かりの1つです。request値、Priority、usageを確認します。
-- **hardeningせずincidentを終了する。** 防げたpressureが再発します。予防策を起票します。
+```oca-lab
+{
+  "id": "cka-l-5-1b-pressure-evidence",
+  "type": "branch",
+  "title": "DiskPressure の原因となったリソースを見つける",
+  "prompt": "報告用のワーカーに DiskPressure が出ています。シグナルから原因を特定し、復旧を確認します。",
+  "trademark": "Kubernetes 公式ドキュメントに基づくブラウザーシミュレーションです。Kubernetes は The Linux Foundation の商標です。OpenCert Academy は The Linux Foundation と提携していません。",
+  "start": "pressure",
+  "nodes": {
+    "pressure": {
+      "prompt": "ノードの空きバイト数には余裕がありますが DiskPressure が出ています。次に何を調べますか。",
+      "choices": [
+        {
+          "label": "ランタイムとログのファイルシステムで空き inode を調べる",
+          "next": "recovery",
+          "verdict": "best",
+          "outcome": "ログのファイルシステムで inode が不足しています。",
+          "explain": "DiskPressure は空きバイト数と空き inode の両方を対象にします。該当するマウントを特定し、多数のファイルを作成している処理を探します。"
+        },
+        {
+          "label": "Pod のメモリ上限を引き上げる",
+          "verdict": "avoid",
+          "outcome": "ディスクの状態は変わりません。",
+          "explain": "メモリの上限を変えてもディスク容量や inode は増えません。"
+        }
+      ]
+    },
+    "recovery": {
+      "prompt": "担当者が対象ファイルシステムでローテーションを修正しました。どの証拠で復旧を確認しますか。",
+      "choices": [
+        {
+          "label": "inode、スケジューリング状態、代替 Pod の Ready 状態を確認する",
+          "verdict": "best",
+          "outcome": "逼迫が解消し、サービスにアクセスできました。",
+          "explain": "ファイルシステムの余裕とノード条件を確認します。Service 経由の要求で代替 Pod が応答することも確かめます。"
+        },
+        {
+          "label": "クリーンアップの終了直後にチケットを閉じる",
+          "verdict": "avoid",
+          "outcome": "ノードとアプリケーションの復旧が未確認です。",
+          "explain": "処置コマンドの終了結果は、ノード条件やサービスの挙動を示しません。"
+        }
+      ]
+    }
+  }
+}
+```
 
-## 試験のポイント
+## 逼迫の原因を解消してからノードを戻す
 
-- pressure conditionとeviction理由を解釈する。
-- nodeのresourceを実際に消費している原因を解消する。
-- workloadの再配置とavailabilityの回復を確認する。
-- incident後に再発を防ぐnodeのhardeningを行う。
+業務上必要な場合は[安全なノードのドレイン手順](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)に従います。事前に PodDisruptionBudget、DaemonSet、ローカルまたは一時ボリューム上のデータを確認します。PodDisruptionBudget は自発的な中断を制限します。kubelet のノード逼迫による退避は別の処理です。
 
-## まとめ
+ローテーションを修正した後、代表的な負荷で空き inode とバイト数を測り、ノード条件の変化を確認します。必要な承認を得て cordon を解除したら、代替 Pod の配置と Ready 状態、Service を介した要求の成功を確認します。ログ保持や転送の要件を確認し、一時データを消すときはアプリケーションの担当者と対象パスを照合します。別サービスのメモリ再起動については、同じ種類の負荷で終了理由とリソース使用量を確認し、Pod が置き換わっても配置条件を満たすことを確かめます。
 
-- まずdisk pressureによるevictionが続いている状態を含め、変更前のcluster stateを読み取ります。
-- **Pressure conditionによってkubeletがevictする。** memory pressureがあると、kubeletはusageがrequestを超えているか、pod Priority、requestに対するusageをもとに対象podの順序を決めます。QoS classは参考になりますが、すべての状況でBestEffortがすべてのBurstable podより先にevictされるとは限りません。
-- **回復では期待ではなく実際のresourceを解放する。** diskを回復するには、crictlなどruntimeのtoolで未使用imageを削除し、logをrotationまたは容量制限し、所有者を確認してから不要dataを削除します。
-- **再配置先はdisruption budget内に収める。** controller管理下のevicted podは別nodeに再作成されます。自発的な移動ではPodDisruptionBudgetが守られますが、availabilityがすでに損なわれるような強制evictionには適用されません。
-- **Incident後のhardeningで再発を防ぐ。** containerごとのlog rotation上限、image garbage collection threshold、pressure conditionのnode alert、usageに基づくrequestの調整は、incident対応から得られる対策です。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見えるstateを証明します。
+:::exam-lens ノードの逼迫とコンテナの上限を区別する
+実際に発生したシグナルと、Pod またはコンテナの終了状態を確認します。容量を回復したら、代替 Pod とアプリケーションの正常性を個別に検証します。
+:::

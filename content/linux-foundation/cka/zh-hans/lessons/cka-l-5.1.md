@@ -6,85 +6,44 @@ title: "排查集群与节点：conditions 和事件"
 summary: "根据 describe 输出和事件诊断节点 NotReady、kubelet 故障及集群健康状况。"
 ---
 
-## 场景
+:::brief 发布过程中一个工作节点停止上报
+报表应用的新副本迟迟未能启动。监控中 `worker-east-2` 显示 NotReady，相邻节点仍能处理流量，`kubectl` 也能列出 Node。重启服务之前，收集最后一次心跳、工作负载受影响的范围以及指向故障组件的证据。
+:::
 
-多个 Pod 一直 Pending，其中一个节点间歇性地变为 NotReady。节点路由和 kubelet 重启问题交替出现。管理员在处理工作负载前，会读取节点 conditions、kubelet journal 错误和集群事件。集群与节点排查是 CKA 权重最高的领域之一，与相关任务合计占百分之三十。
+## 区分上报异常和停止上报
 
-## 需要了解的内容
+先确认终端使用的 context 和节点名称。在同一环境选一个正常节点进行比较。若 API 请求普遍失败，先检查连接目标和控制平面。确认是一个节点状态陈旧，还是类似配置的多个节点都不再上报。
 
-### 节点 conditions 描述节点健康状况
+参考[Node 状态文档](https://v1-37.docs.kubernetes.io/docs/reference/node/node-status/)，查看 `Ready` 条件的详情。`True` 表示节点正常并具备接收 Pod 的能力，`False` 表示节点正在报告异常。`Unknown` 可能表示控制平面没有及时收到心跳。结合原因、消息和转换时间判断。kubelet 故障或节点与 API 服务器间连接中断均可导致心跳停滞。
 
-kubectl describe node 会报告 Ready、MemoryPressure、DiskPressure、PIDPressure 和 NetworkUnavailable 等 conditions，并附带原因、消息和最近转换时间。Ready 为 Unknown 或 False，且 kubelet 心跳停止，通常指向节点或 kubelet 故障。DiskPressure 可解释镜像垃圾回收压力和 Pod 驱逐。场景中的节点显示 NetworkUnavailable 为 True，这将 Pod 网络故障定位到该节点的 CNI。Condition 是结构化的健康状态陈述，比根据工作负载症状猜测更可靠。
+kubelet 通过 `kube-node-lease` 命名空间下同名 [Lease 的 `spec.renewTime`](https://v1-37.docs.kubernetes.io/docs/concepts/architecture/leases/#node-heartbeats)记录节点心跳。对比正常节点，再过一段时间重新读取。续约只说明近期能够向 API 上报。若 Lease 正常更新但 `Ready=False`，根据条件消息检查容器运行时或其他故障组件。
 
-带有原因的 condition 比 Pod 症状更快定位节点故障。
+`SchedulingDisabled` 是 `spec.unschedulable` 的显示标记，可以与 `Ready=True` 同时出现。应另行查看污点。控制平面可对 `Ready=Unknown` 加上 `node.kubernetes.io/unreachable`，或对 `Ready=False` 加上 `node.kubernetes.io/not-ready`。污点效果与 Pod 容忍度决定调度或驱逐行为。发现 `DiskPressure` 等条件时，继续核对所涉资源和用量。
 
-### 应检查 Kubelet 这个节点代理
+## 在工单指定的工作节点上收集证据
 
-每个节点都运行 kubelet，它负责管理 Pod、探针、镜像拉取，并向 API 报告状态。journalctl -u kubelet 可显示 runtime、CNI 和探针故障。Kubelet 配置和证书会影响 API 连接。若 kubelet 故障后节点变为 NotReady，恢复 kubelet 并重新报告状态后，节点会恢复为 Ready。管理员会先查看受影响节点的 kubelet 日志，再考虑重启其他组件。考试环境会在预设集群中模拟节点故障，考查读取 condition 和查看日志的规范流程。
-
-Kubelet 日志会指出各节点上的 CNI、runtime 和探针故障。
-
-### 事件按时间记录集群行为
-
-事件会记录调度决策、拉取失败、探针故障和绑定结果，并在各对象上带有时间戳。事件期间查看集群范围的事件列表，可以按顺序梳理因果关系。场景中的事件显示网络插件错误早于 Pod 故障，帮助按正确顺序调查。事件保留时间有限，因此应在故障发生后尽快读取。kubectl get events --sort-by=.metadata.creationTimestamp 是生成故障时间线的命令。综合判断组件健康状况时，应结合事件、conditions 和日志。
-
-事件时间线能按顺序展示原因和结果。故障发生时应尽早读取。
-
-### 使用 cordon 安全隔离故障节点
-
-节点运行异常时，可以先 cordon，阻止新工作负载调度到该节点，同时继续诊断；若决定撤离工作负载，再使用 drain。节点修复决策需要权衡工作负载中断和故障扩散。场景中，CNI 修复期间先 cordon 反复故障的节点，避免新 Pod 落到网络异常的节点上。CKA 排查任务会同时评估隔离措施和诊断结果。安装课程中学到的节点生命周期操作，在这里成为故障处理工具。
-
-节点异常时先 cordon。继续诊断，避免产生新的受害工作负载。
-
-验证时，应通过第二条命令重新读取集群状态，而不是只凭记忆判断刚才执行的 apply。对于反复变为 NotReady 的节点，使用 kubectl get 和 kubectl describe 查看对象，再检查评分所需字段：image、replicas、就绪数量、endpoints、binding 或 condition。观察 rollout 和 readiness 直到状态收敛，不要假设 API 接受请求就代表集群已经收敛，因为控制器会异步协调，考试环境也会等待就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC，或选择了错误 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见状态才是有效证据，评分器模拟的是修复后的实际行为。应把反复变为 NotReady 的节点当作收敛问题，而不是单条命令的问题：API server 接受清单只是起点，控制器、kubelet 和云集成组件都需要分别完成协调，期望状态才会成为可观察行为。按对象类型设计第二来源验证。Deployment 通过 ReplicaSet 数量和 rollout 状态收敛。Service 要用 DNS 查询和 EndpointSlice 验证，不能只看 Service YAML。存储 claim 要检查 Bound 状态，并依次确认 Pod 挂载成功。Node 要检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果两个来源结果不一致，应以控制器可见的运行时状态为准，并在产生错误视图的配置源处修复。把命令输出和时间戳写入工单，让同事无需听你讲解也能复现检查，然后再宣布完成。这样可以将偶然成功的 apply 变成有依据的运维操作；在限时性能考试中，也能避免代价最高的失误：上一项任务始终没有收敛，你却已经转去做下一项。时间紧迫时，先运行最快的只读验证，再观察较慢的收敛过程，这样即使时钟迫使你重新分配精力，也能先保存已取得的证据。
-
-## 实际操作
-
-根据 conditions、kubelet 日志和事件诊断 NotReady 节点。
-
-1. 查看节点 conditions，找出故障原因。
-2. 在节点上检查 kubelet journal 中的 CNI 或 runtime 错误。
-3. 围绕故障时间段整理事件时间线。
-4. 对节点执行 cordon，在修复期间阻止新工作负载调度。
-5. 修复故障原因，并确认 Ready condition 恢复。
+以下只读命令以[Kubernetes 工作节点排障示例](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/#example-debugging-a-downunreachable-node)为基础，增加了 Lease 和工作负载位置的查询。
 
 ```bash
-kubectl describe node node3 | grep -A12 Conditions
-kubectl get events -A --sort-by=.metadata.creationTimestamp | tail -30
-ssh node3 journalctl -u kubelet -n 80 --no-pager
-kubectl cordon node3
-kubectl get nodes
+kubectl config current-context
+kubectl get nodes -o wide
+kubectl describe node worker-east-2
+kubectl -n kube-node-lease get lease worker-east-2 -o jsonpath='{.spec.renewTime}{"\n"}'
+kubectl get pods -A --field-selector spec.nodeName=worker-east-2 -o wide
 ```
 
-节点 conditions 会在访问主机前指出故障类别。事件时间线可以按顺序对照插件故障与 Pod 症状，确认先后关系。节点上的 kubelet journal 能揭示 condition 背后的机制。Cordon 可在修复期间保护待调度工作负载，节点列表则用于确认隔离情况和最终恢复状态。
+Node 的 `describe` 结果包含条件、污点、可分配资源和最近事件。字段筛选找到分配给该节点的 Pod。若某个 Pending Pod 尚未分配节点，应查看该 Pod 的调度事件，同时核查请求量、选择器、亲和性、容忍度与数据卷。控制器创建的替代副本可能落到另一节点，通过所有者与就绪状态确认它确实承担了原来的工作。
 
-| 信号 | 来源 | 可能指向 |
-|---|---|---|
-| Condition 原因 | describe node | 压力或网络故障 |
-| Kubelet journal | 节点主机日志 | Runtime、CNI、探针错误 |
-| 事件时间线 | API 对象 | 调度和拉取失败 |
-| Pod 症状 | 工作负载状态 | 结果，而非原因 |
+节点不可达时，API 中保存的容器状态可能落后于实际状态。涉及持久存储或单写入者要求时，在采取强制处置前查清旧实例是否仍在运行。记录条件转换、Lease 最后续约和监控告警的三个时间点，这些记录分别反映不同的现象，可用于判断观察到的先后顺序。
 
-## 常见错误
+:::warning 在重启前保留证据
+重启获准的节点服务前收集 Node 条件、最后一次心跳和限定时间范围的日志。如果用 systemd 管理 kubelet，查看节点日志与相应 unit 的配置。
+:::
 
-- **节点故障时只重启 Pod。** 根因仍然存在。先读取 conditions。
-- **忽略压力 condition。** DiskPressure 会驱逐 Pod，且有原因记录。应有计划地释放磁盘空间。
-- **太晚才查看事件。** 事件保留期会使证据过期。尽早整理时间线。
-- **根因未修复就 uncordon。** 新 Pod 仍会落到故障节点。先确认 condition 已恢复。
-- **远程猜测主机状态。** Kubelet 日志能定位故障机制。应读取节点 journal。
+## 分别验证节点恢复和应用恢复
 
-## 考试重点
+确认 Lease 继续更新、节点变为 `Ready=True` 且不再报告原来的故障。如果节点曾被 cordon，按维护计划恢复调度。再次观察该节点和健康参照节点，确认故障没有扩散。随后检查控制器能否调度替代副本并使其达到 Ready。如果应用经过 Service 对外提供服务，核对可用端点，并在原报表客户端发出代表性请求。若心跳恢复后 Pod 仍无法启动，通过 Pod 事件检查运行时或 CNI。将原始条件、最后心跳、修复和恢复验证的时间一并写入工单。
 
-- 读取节点 conditions 和压力信号。
-- 根据 kubelet 日志解释节点本地故障。
-- 在故障期间整理事件时间线。
-- 通过 cordon 和 drain 决策隔离故障节点。
-
-## 小结
-
-- 优先处理反复变为 NotReady 的节点：变更前读取当前集群状态。
-- **节点 conditions 描述节点健康状况：** kubectl describe node 会报告 Ready、MemoryPressure、DiskPressure、PIDPressure 和 NetworkUnavailable 等 conditions，并附带原因、消息和最近转换时间。
-- **应检查 Kubelet 这个节点代理：** kubelet 在每个节点运行，负责管理 Pod、探针、镜像拉取，并向 API 报告状态。
-- **事件按时间记录集群行为：** 事件会记录各对象的调度决策、拉取失败、探针故障和绑定结果，并附带时间戳。
-- **使用 cordon 安全隔离故障节点：** 节点异常时，cordon 会在诊断期间阻止新工作负载调度；若决定撤离工作负载，则使用 drain。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不能只凭 apply 成功判断。
+:::exam-lens 用故障对应的证据验证恢复
+用 Node 条件与 Lease 判断节点是无法上报还是正在报告异常。结合调度事件、就绪状态及客户端实际请求，证明工作负载受到的影响及恢复情况。
+:::
