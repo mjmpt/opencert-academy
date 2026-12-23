@@ -16,7 +16,7 @@ summary: "為批次、分析與事件工作負載選擇受管運算服務，並�
 
 | 工作負載型態 | 服務 | 原因 |
 |---|---|---|
-| 短時間、事件觸發、具突發性、低於 15 分鐘 | AWS Lambda | 無伺服器、依請求自動擴展 |
+| 短時間、事件觸發、具突發性、隨需 Event Functions 最長 30 分鐘 | AWS Lambda | 無伺服器、依請求自動擴展 |
 | 長期執行的容器服務 | ECS 或 EKS on Fargate | 免管理節點、無執行時間限制 |
 | 由許多獨立作業、容器或腳本組成的佇列，需要批次排程器 | AWS Batch | 作業佇列、排程與容量管理 |
 | 大數據框架（Spark、Hive、Presto、Hadoop） | Amazon EMR | 受管叢集、EMR Serverless、EMR on EKS |
@@ -76,7 +76,7 @@ aws emr-serverless start-job-run --application-id 00abc123 --execution-role-arn 
 
 ## 常見誤區
 
-- **在 Lambda 上執行長時間作業。** 執行時間上限為 15 分鐘。請改用 Batch、Fargate 或 EMR。
+- **在 Lambda 上執行長時間作業。** 隨需 Lambda Event Functions 每次呼叫最多執行 30 分鐘。在 Lambda Managed Instances 上，符合條件的非同步呼叫和事件來源對應呼叫最多執行 90 分鐘。需要更長連續執行時間的工作，可以比較 Batch、Fargate 和 EMR。
 - **保留預設的 128 MB 記憶體。** 這同時會限制 CPU 效能。請測試較大的規格。
 - **為夜間作業維持常駐的 EMR 叢集。** 請使用暫時性叢集或 EMR Serverless。
 - **忽略並行限制。** 突發的大量事件可能會耗盡帳戶並行額度，導致其他函式遭到節流。

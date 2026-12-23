@@ -16,7 +16,7 @@ summary: "배치, 분석 및 이벤트 워크로드에 맞는 관리형 컴퓨�
 
 | 워크로드 형태 | 서비스 | 이유 |
 |---|---|---|
-| 짧고, 이벤트로 트리거되며, 트래픽이 불규칙하고, 15분 미만인 작업 | AWS Lambda | 서버 관리 불필요, 요청별 확장 |
+| 짧고, 이벤트로 트리거되며, 트래픽이 불규칙하고, 온디맨드 Event Functions에서 최대 30분 | AWS Lambda | 서버 관리 불필요, 요청별 확장 |
 | 장시간 실행되는 컨테이너 서비스 | ECS 또는 EKS on Fargate | 노드 관리 불필요, 실행 시간 제한 없음 |
 | 수많은 독립 작업 큐, 컨테이너 또는 스크립트, 배치 스케줄러 | AWS Batch | 작업 큐, 스케줄링 및 용량 관리 |
 | 빅데이터 프레임워크(Spark, Hive, Presto, Hadoop) | Amazon EMR | 관리형 클러스터, EMR Serverless, EMR on EKS |
@@ -76,7 +76,7 @@ aws emr-serverless start-job-run --application-id 00abc123 --execution-role-arn 
 
 ## 흔한 실수
 
-- **Lambda에서 장시간 작업을 실행하는 것.** 제한 시간은 15분입니다. Batch, Fargate 또는 EMR을 사용하십시오.
+- **Lambda에서 장시간 작업을 실행하는 것.** 온디맨드 Lambda Event Functions는 호출당 최대 30분 실행할 수 있습니다. Lambda Managed Instances의 적격 비동기 호출과 이벤트 소스 매핑 호출은 최대 90분 실행할 수 있습니다. 연속 실행 시간이 더 긴 작업은 Batch, Fargate, EMR을 비교하십시오.
 - **기본값 128 MB 메모리를 그대로 두는 것.** CPU 성능도 함께 제한됩니다. 더 큰 크기를 테스트하십시오.
 - **야간 작업에 영구 EMR 클러스터를 유지하는 것.** 일시적 클러스터 또는 EMR Serverless를 사용하십시오.
 - **동시성 한도를 잊는 것.** 이벤트가 폭주하면 계정 동시성을 고갈시켜 다른 함수까지 스로틀링될 수 있습니다.

@@ -20,18 +20,18 @@ Un servicio sin servidor no tiene servidores que aprovisionar o parchear, escala
 Lambda ejecuta su código en respuesta a eventos, en funciones. Propiedades clave:
 
 - **Desencadenadores**: eventos de S3, API Gateway, SQS, SNS, EventBridge, DynamoDB Streams, Kinesis y más.
-- **Configuración**: memoria de 128 MB a 10.240 MB. La CPU se asigna en proporción a la memoria, así que una función limitada por CPU suele ser más rápida y a veces más barata con más memoria. Tiempo de espera de hasta 15 minutos. Almacenamiento efímero de hasta 10.240 MB en `/tmp`.
+- **Configuración**: memoria de 128 MB a 10.240 MB. La CPU se asigna en proporción a la memoria, así que una función limitada por CPU suele ser más rápida y a veces más barata con más memoria. Las Lambda Event Functions bajo demanda admiten hasta 30 minutos por invocación. Lambda Managed Instances admite hasta 90 minutos para invocaciones asíncronas y de asignaciones de orígenes de eventos compatibles. Almacenamiento efímero de hasta 10.240 MB en `/tmp`.
 - **Concurrencia**: cada solicitud simultánea necesita un entorno de ejecución. Una cuenta tiene una cuota regional de concurrencia por defecto (1.000 por Región, que puede aumentarse). La **concurrencia reservada** garantiza y limita la parte de una función. La **concurrencia aprovisionada** mantiene los entornos inicializados para eliminar la latencia del arranque en frío.
 - **Arranques en frío**: la primera solicitud en un entorno nuevo paga un retraso de inicialización. Reduzca el retraso con paquetes más pequeños, entornos de ejecución más ligeros, concurrencia aprovisionada o SnapStart en los entornos compatibles.
 - **Tipos de invocación**: síncrona (API Gateway espera), asíncrona (S3 y SNS, con reintentos y una DLQ o un destino en caso de fallo) y asignación de origen de eventos (Lambda consulta SQS, Kinesis y DynamoDB Streams).
 - **Acceso desde VPC**: una función puede conectarse a subredes privadas para llegar a una base de datos RDS. Use RDS Proxy para no agotar las conexiones a la base de datos.
 - **Capas e imágenes de contenedor** empaquetan las dependencias. Las funciones Lambda no tienen estado, así que el estado vive en DynamoDB, S3 o ElastiCache.
 
-Lambda encaja con trabajos cortos, dirigidos por eventos y con picos. No encaja con procesos de larga duración de más de 15 minutos, con trabajos de gran volumen y constantes donde un contenedor o una instancia sale más barato, ni con cargas de trabajo que necesitan hardware especializado.
+Lambda encaja con trabajos cortos, dirigidos por eventos y con picos. Para procesos que necesitan una ejecución continua más larga, compare el tiempo permitido por el modo de invocación con el de una tarea de Fargate.
 
 ### AWS Fargate
 
-Fargate es un motor de cómputo sin servidor para contenedores en ECS y EKS. Defina la CPU y la memoria por tarea o pod, y AWS lo ejecuta sin que gestione instancias EC2. Encaja con servicios de larga duración, con tareas que superan los límites de Lambda, y con equipos que ya usan contenedores. Fargate no tiene el límite de 15 minutos.
+Fargate es un motor de cómputo sin servidor para contenedores en ECS y EKS. Defina la CPU y la memoria por tarea o pod, y AWS lo ejecuta sin que gestione instancias EC2. Encaja con servicios de larga duración, con tareas que superan los límites de Lambda, y con equipos que ya usan contenedores.
 
 ### Amazon API Gateway
 
@@ -98,7 +98,7 @@ aws lambda update-function-configuration --function-name thumbnailer --memory-si
 
 ## Errores comunes
 
-- **Usar Lambda para un trabajo que tarda una hora.** El límite es de 15 minutos. Use Fargate o Batch.
+- **Usar Lambda para un trabajo que tarda una hora.** Compruebe el límite de tiempo de la modalidad de invocación antes de asignar un trabajo de larga duración. Fargate y Batch son opciones para trabajos que superan ese límite.
 - **Dejar que Lambda escale hasta saturar una base de datos.** Miles de conexiones simultáneas pueden desbordar RDS. Use RDS Proxy o concurrencia reservada.
 - **Guardar estado en la función.** Los entornos se reutilizan o se descartan cuando quieren. Use DynamoDB o S3.
 - **Encadenar funciones con llamadas directas.** Usa Step Functions o colas.
@@ -116,7 +116,7 @@ aws lambda update-function-configuration --function-name thumbnailer --memory-si
 ## Resumen
 
 - Los servicios sin servidor escalan automáticamente, no necesitan parches y cobran por uso.
-- Lambda ejecuta código corto dirigido por eventos: hasta 15 minutos, hasta 10.240 MB, controles de concurrencia.
+- Lambda ejecuta código corto dirigido por eventos: hasta 30 minutos por invocación bajo demanda, hasta 10.240 MB, controles de concurrencia.
 - Fargate ejecuta contenedores sin servidores y no tiene un límite de tiempo corto.
 - API Gateway publica APIs REST, HTTP y WebSocket con limitación de tasa, caché y autorizadores.
 - Step Functions coordina pasos con reintentos y manejo de errores.

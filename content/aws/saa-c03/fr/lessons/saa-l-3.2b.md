@@ -16,7 +16,7 @@ Une société d'analyse marketing possède quatre charges de travail : un traite
 
 | Forme de la charge | Service | Pourquoi |
 |---|---|---|
-| Courte, déclenchée par événement, avec pics, moins de 15 minutes | AWS Lambda | Aucun serveur, mise à l'échelle par requête |
+| Courte, déclenchée par événement, avec pics, jusqu'à 30 minutes avec Event Functions à la demande | AWS Lambda | Aucun serveur, mise à l'échelle par requête |
 | Services conteneurisés de longue durée | ECS ou EKS sur Fargate | Aucune gestion de nœud, aucune limite de durée |
 | File de nombreuses tâches indépendantes, conteneurs ou scripts, ordonnanceurs par lots | AWS Batch | Files de tâches, planification et gestion de capacité |
 | Frameworks big data (Spark, Hive, Presto, Hadoop) | Amazon EMR | Clusters gérés, EMR Serverless, EMR sur EKS |
@@ -76,7 +76,7 @@ Mesurez la fonction Lambda à 512, 1 024, 2 048 et 3 008 Mo. Si la durée à 2 0
 
 ## Pièges courants
 
-- **Exécuter des tâches longues sur Lambda.** La limite est de 15 minutes. Utilisez Batch, Fargate ou EMR.
+- **Exécuter des tâches longues sur Lambda.** Une invocation Lambda Event Functions à la demande peut durer jusqu'à 30 minutes. Sur Lambda Managed Instances, les invocations asynchrones et celles des mappages de sources d'événements compatibles peuvent durer jusqu'à 90 minutes. Pour les tâches continues plus longues, comparez Batch, Fargate et EMR.
 - **Laisser la mémoire par défaut à 128 Mo.** Cela limite également le CPU. Testez des tailles plus grandes.
 - **Clusters EMR persistants pour des tâches nocturnes.** Utilisez des clusters transitoires ou EMR Serverless.
 - **Oublier les limites de concurrence.** Une rafale d'événements peut épuiser la concurrence du compte et limiter d'autres fonctions.

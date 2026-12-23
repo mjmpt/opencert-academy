@@ -21,18 +21,18 @@ summary: "決定何時使用無伺服器運算，並使用 Lambda、API Gateway 
 Lambda 會以函式形式回應事件並執行您的程式碼。主要特性如下：
 
 - **觸發程序**：S3 事件、API Gateway、SQS、SNS、EventBridge、DynamoDB Streams、Kinesis 等。
-- **組態設定**：記憶體可設定為 128 MB 至 10,240 MB。CPU 會依記憶體比例分配，因此受限於 CPU 的函式在配置更多記憶體後，通常執行速度更快，有時甚至更便宜。逾時時間最長可達 15 分鐘。`/tmp` 目錄的暫時性儲存空間（ephemeral storage）最高可達 10,240 MB。
+- **組態設定**：記憶體可設定為 128 MB 至 10,240 MB。CPU 會依記憶體比例分配，因此受限於 CPU 的函式在配置更多記憶體後，通常執行速度更快，有時甚至更便宜。隨需 Lambda Event Functions 每次呼叫最多執行 30 分鐘。在 Lambda Managed Instances 上，符合條件的非同步呼叫和事件來源對應呼叫最多執行 90 分鐘。`/tmp` 目錄的暫時性儲存空間（ephemeral storage）最高可達 10,240 MB。
 - **並行（Concurrency）**：每個同時發生的請求都需要一個執行環境。帳戶具有預設的區域並行配額（每個區域 1,000 個，可申請提高）。**保留並行（Reserved concurrency）**可保證並限制特定函式的配額份額。**佈建並行（Provisioned concurrency）**可預先維持初始化完成的環境，以消除冷啟動延遲。
 - **冷啟動（Cold starts）**：新執行環境中的第一個請求需要支付初始化延遲。可透過縮減套件大小、選用較輕量的執行時期、使用佈建並行或在支援的執行時期啟用 SnapStart 來降低冷啟動影響。
 - **叫用類型**：同步叫用（API Gateway 會等待回應）、非同步叫用（S3 與 SNS，具備重試與 DLQ 或失敗時目的地）、以及事件來源映射（Lambda 主動輪詢 SQS、Kinesis、DynamoDB Streams）。
 - **VPC 存取**：函式可連接至私有子網路以存取 RDS 資料庫。請使用 RDS Proxy 以避免耗盡資料庫連線數。
 - **層（Layers）與容器映像**用於封裝相依套件。Lambda 函式是無狀態的，因此狀態須存放於 DynamoDB、S3 或 ElastiCache 中。
 
-Lambda 適合短時間、事件驅動且具突發性的工作。它不適合執行超過 15 分鐘的長時間執行程序、容器或執行個體更划算的穩定高流量工作，以及需要特殊硬體的工作負載。
+Lambda 適合短時間、事件驅動且具突發性的工作。對於需要長時間連續執行的工作，請比較呼叫模式的時限與 Fargate 任務所需的執行時間。
 
 ### AWS Fargate
 
-Fargate 是適用於 ECS 與 EKS 上容器的無伺服器運算引擎。您只需為每個任務（task）或 Pod 定義 CPU 與記憶體，AWS 便會代為執行，無需您管理 EC2 執行個體。它適合長時間執行的服務、超出 Lambda 限制的任務，以及已經使用容器的團隊。Fargate 沒有 15 分鐘的執行時間限制。
+Fargate 是適用於 ECS 與 EKS 上容器的無伺服器運算引擎。您只需為每個任務（task）或 Pod 定義 CPU 與記憶體，AWS 便會代為執行，無需您管理 EC2 執行個體。它適合長時間執行的服務、超出 Lambda 限制的任務，以及已經使用容器的團隊。
 
 ### Amazon API Gateway
 
@@ -99,7 +99,7 @@ aws lambda update-function-configuration --function-name thumbnailer --memory-si
 
 ## 常見誤區
 
-- **將 Lambda 用於執行時間長達一小時的工作。** Lambda 上限為 15 分鐘。請改用 Fargate 或 Batch。
+- **將 Lambda 用於執行時間長達一小時的工作。** 分配長時間工作之前，請確認呼叫模式的時限。工作時間若超過該上限，可以考慮 Fargate 或 Batch。
 - **任由 Lambda 擴展並壓垮資料庫。** 數千個並行連線可能會使 RDS 承受過大負荷。請使用 RDS Proxy 或保留並行。
 - **將狀態儲存在函式內。** 執行環境會隨時被重複使用或捨棄。請使用 DynamoDB 或 S3。
 - **透過直接呼叫串連函式。** 請改用 Step Functions 或佇列。
@@ -117,7 +117,7 @@ aws lambda update-function-configuration --function-name thumbnailer --memory-si
 ## 總結
 
 - 無伺服器服務可自動擴展、無需修補且依實際用量計費。
-- Lambda 執行短時間的事件驅動程式碼：最長 15 分鐘、最高 10,240 MB 記憶體，並具備並行控制。
+- Lambda 執行短時間的事件驅動程式碼：隨需呼叫最長 30 分鐘、最高 10,240 MB 記憶體，並具備並行控制。
 - Fargate 無需伺服器即可執行容器，且沒有短時間執行上限。
 - API Gateway 發佈具備節流、快取與授權者功能的 REST、HTTP 與 WebSocket API。
 - Step Functions 協調各個步驟並提供重試與錯誤處理。

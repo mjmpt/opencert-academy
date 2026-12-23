@@ -5,101 +5,77 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-2.1]
 lang: en
 title: "Serverless architectures: Lambda, Fargate, API Gateway and Step Functions"
-summary: "Decide when to use serverless compute and design APIs and workflows with Lambda, API Gateway and Step Functions."
+summary: "Separate request handling from asynchronous media processing and verify retry behavior in a Step Functions workflow."
 origin: ai-draft
 sources:
-  - url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
-    title: "What is AWS Lambda?"
-    checked: 2026-11-23
-    expect: ["lambda", "serverless"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+    title: "Lambda quotas"
+    checked: 2026-12-23
+    expect: ["30 minutes", "90 minutes", "10,240 mb"]
   - url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
     title: "Understanding Lambda function scaling"
-    checked: 2026-11-23
+    checked: 2026-12-23
     expect: ["reserved concurrency", "provisioned concurrency"]
-  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
-    title: "What is Amazon API Gateway?"
-    checked: 2026-11-23
-    expect: ["api gateway", "rest api"]
-  - url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
-    title: "What is Step Functions?"
-    checked: 2026-11-23
-    expect: ["state machine", "workflow"]
   - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
     title: "AWS Fargate for Amazon ECS"
-    checked: 2026-11-23
-    expect: ["fargate"]
+    checked: 2026-12-23
+    expect: ["fargate", "task"]
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
+    title: "Choose between REST APIs and HTTP APIs"
+    checked: 2026-12-23
+    expect: ["jwt", "api keys"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html
+    title: "Choosing workflow type in Step Functions"
+    checked: 2026-12-23
+    expect: ["at-most-once", "at-least-once"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+    title: "Handling errors in Step Functions workflows"
+    checked: 2026-12-23
+    expect: ["maxdelayseconds", "backoffrate"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html
+    title: "Invoke an AWS Lambda function with Step Functions"
+    checked: 2026-12-23
+    expect: ["lambda:invoke", "payload"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/stepfunctions/validate-state-machine-definition.html
+    title: "AWS CLI reference: stepfunctions validate-state-machine-definition"
+    checked: 2026-12-23
+    expect: ["--definition", "diagnostics"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Uploads arrive faster than the workers can process them
+A small media team accepts photo uploads. After a campaign, the backend times out while it creates thumbnails and scans images. The team needs users to see a durable upload with a pending status, then see the result when processing finishes. It must handle repeats and inspect failed jobs without maintaining a fleet of web servers.
+:::
 
-A startup builds a photo-sharing backend. Traffic is spiky: nearly nothing at night and large bursts after marketing emails. The team of four has no operations staff. Uploaded photos must be resized, scanned and indexed, and a new user signup flow includes several steps that can fail and must be retried. They want no servers to patch, costs that follow usage and a design that scales without capacity planning.
+## Decide when the browser can leave
 
-## What you need to know
+The user requests permission to upload, sends the object to S3 using the returned presigned URL, then asks the API for processing status. Store status durably with a stable upload ID. The service can acknowledge storage while showing that processing is pending. A worker can consume an upload notification or a queued job and use the ID to avoid creating multiple public records. Before kicking off another job after a timeout, the worker can inspect which steps are already recorded.
 
-### What serverless means
+Use an Amazon API Gateway HTTP API for a simple status API with a JWT authorizer and a Lambda integration. If the requirement includes API Gateway usage plans with API keys, a managed API cache or features available only on REST APIs, choose a REST API. API keys identify clients for usage plans and an authorizer controls access. Use a WebSocket API if the application needs a two-way connection for live progress updates. Polling a status endpoint is an alternative if the team does not need a persistent connection.
 
-A serverless service has no servers for you to provision or patch, scales automatically with demand, has built-in high availability and charges for use rather than for idle capacity. The main serverless building blocks on AWS are Lambda (compute), Fargate (containers), API Gateway (APIs), Step Functions (workflows), DynamoDB, S3, SQS, SNS, EventBridge and Aurora Serverless.
+Plan where the client learns about backpressure. API Gateway can throttle incoming requests. A caller that receives HTTP 429 can wait and retry with a limit. A queue gives the system a separate place to hold accepted work until workers are ready. Keep the queue age and failure metrics visible to the team. A successful response from the upload API does not prove that the queued scan progressed.
 
-### AWS Lambda
+## Set boundaries for bursty and long-running work
 
-Lambda runs your code in response to events, in functions. Key properties:
-
-- **Triggers**: S3 events, API Gateway, SQS, SNS, EventBridge, DynamoDB Streams, Kinesis and more.
-- **Configuration**: memory from 128 MB to 10,240 MB. CPU is allocated in proportion to memory, so a CPU-bound function is often faster and sometimes cheaper with more memory. Timeout up to 15 minutes. Ephemeral storage up to 10,240 MB in `/tmp`.
-- **Concurrency**: each simultaneous request needs one execution environment. An account has a default Regional concurrency quota (1,000 per Region, which can be raised). **Reserved concurrency** guarantees and caps a function's share. **Provisioned concurrency** keeps environments initialized to remove cold start latency.
-- **Cold starts**: the first request in a new environment pays an initialization delay. Reduce it with smaller packages, lighter runtimes, provisioned concurrency or SnapStart on supported runtimes.
-- **Invocation types**: synchronous (API Gateway waits), asynchronous (S3 and SNS, with retries and a DLQ or on-failure destination) and event source mapping (Lambda polls SQS, Kinesis, DynamoDB Streams).
-- **VPC access**: a function can attach to private subnets to reach an RDS database. Use RDS Proxy to avoid exhausting database connections.
-- **Layers and container images** package dependencies. Lambda functions are stateless, so state lives in DynamoDB, S3 or ElastiCache.
-
-Lambda fits short, event-driven, spiky work. It is a poor fit for long-running processes over 15 minutes, for steady high-volume jobs where a container or instance is cheaper, and for workloads that need specialized hardware.
-
-### AWS Fargate
-
-Fargate is a serverless compute engine for containers on ECS and EKS. You define CPU and memory per task or pod, and AWS runs it without you managing EC2 instances. It suits long-running services, tasks beyond Lambda's limits, and teams that already use containers. Fargate has no 15-minute limit.
-
-### Amazon API Gateway
-
-API Gateway creates, publishes and secures APIs at any scale.
-
-| Type | Use |
-|---|---|
-| REST API | Full feature set: API keys, usage plans, request validation, caching, WAF, resource policies, private APIs |
-| HTTP API | Lower cost and latency, JWT authorizers, simpler features |
-| WebSocket API | Two-way communication, chat and live dashboards |
-
-It integrates with Lambda, HTTP backends, other AWS services and VPC resources through VPC links. Features to know: throttling (default account-level limit with per-stage and per-method overrides), a response **cache** for REST APIs, stages and canary releases, authorizers (IAM, Cognito, Lambda), and request and response transformation. API Gateway returns HTTP 429 when throttled.
-
-### AWS Step Functions
-
-Step Functions orchestrates workflows as **state machines** defined in Amazon States Language. States include Task, Choice, Parallel, Map, Wait, Pass, Succeed and Fail. Built-in retry and catch, error handling and visual execution history remove the need for custom coordination code. Two workflow types exist:
-
-| Type | Duration | Typical use |
+| Work | AWS option | Design boundary |
 |---|---|---|
-| Standard | Up to one year, exactly-once workflow execution | Long-running business processes, human approval |
-| Express | Up to five minutes, at-least-once, very high rates | Streaming data processing, IoT, high-volume event handling |
+| Resize a thumbnail in seconds | Lambda | Choose memory, timeout and concurrency from the measured work |
+| Transcode a batch that can take 100 minutes | Fargate task with ECS | Size CPU and memory and observe task completion |
+| Wait for multiple steps and record failures | Step Functions | Choose workflow type and define task retry and catch behavior |
+| Hold jobs when the downstream service is saturated | SQS | Track the backlog and make the worker safe to repeat |
 
-Step Functions integrates directly with more than 200 AWS services, so many steps need no Lambda code. Use it rather than chaining Lambda functions that call each other, which creates coupling and hides failures.
+An on-demand Lambda Event Function invocation can run for up to 30 minutes. Lambda Managed Instances also supports up to 30 minutes for synchronous invocations and up to 90 minutes for eligible asynchronous and event source mapping invocations. Amazon MQ and Amazon DocumentDB event source mappings are exceptions to the 90-minute limit. For on-demand functions, configured memory also determines CPU allocation. Try a larger memory setting in a training environment, then compare duration and compute cost for the same input set before choosing it. Temporary storage can hold intermediate files during processing. Write final records and derived objects durably so an execution environment can be replaced without losing application state.
 
-### Other managed building blocks
+Reserved Lambda concurrency both sets aside a share of the account's concurrency for a function and caps how many concurrent executions that function can have. Use it to protect a database or another dependency once you have measured an appropriate concurrency level. Provisioned concurrency initializes environments in advance for predictable startup needs and incurs a capacity cost. If the API needs fast photo status responses but thumbnail work arrives in bursts, they can be different functions with distinct concurrency settings. Confirm account and Region quotas before configuring reservations.
 
-AWS Transfer Family offers managed SFTP, FTPS and FTP endpoints backed by S3 or EFS, so a legacy partner integration needs no server. Amazon Cognito handles sign-in. AWS AppSync provides managed GraphQL. Choosing **purpose-built managed services** removes operational work: use DynamoDB rather than a self-managed key-value store, SQS rather than a self-run broker.
+Fargate supplies compute for containers in services such as Amazon ECS. The team supplies the image and task requirements, such as CPU and memory, and AWS operates the underlying compute. A 100-minute uninterrupted transcoding job can run as an ECS task because it exceeds the longest single Event Function invocation described above. Keep application logs and job state outside the container. Decide how the caller knows a Fargate task stopped, how intermediate results are written and which failed jobs may be retried.
 
-## How it works in practice
+## Adapt the vendor's bounded retry example
 
-Photo pipeline:
-
-1. The mobile app uploads a photo to S3 with a presigned URL.
-2. The S3 event invokes a Lambda function that creates thumbnails (memory set to 1,024 MB after testing).
-3. A Step Functions Standard workflow runs: scan the image with Amazon Rekognition, branch on the result with a Choice state, write metadata to DynamoDB and notify the user through SNS. Each task has a retry with exponential backoff and a Catch that routes to a failure handler.
-4. API Gateway (HTTP API with a JWT authorizer from Cognito) exposes the photo list from a Lambda function that reads DynamoDB.
-5. Reserved concurrency of 200 on the thumbnail function protects the database and other functions from a flood.
-
-An excerpt of a state machine with retry:
+The AWS Step Functions guide includes a [Retry with MaxDelaySeconds example](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html) and an [optimized Lambda invocation example](https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html). Combine those patterns in a sample JSONPath workflow. The sample function name and upload workflow are illustrative. Give a real workflow permission to call its specific Lambda function and verify the function's response contract before deploying it.
 
 ```json
 {
@@ -108,45 +84,56 @@ An excerpt of a state machine with retry:
     "ScanImage": {
       "Type": "Task",
       "Resource": "arn:aws:states:::lambda:invoke",
-      "Parameters": { "FunctionName": "scan-image", "Payload.$": "$" },
-      "Retry": [{ "ErrorEquals": ["States.TaskFailed"], "IntervalSeconds": 2, "MaxAttempts": 3, "BackoffRate": 2 }],
-      "Catch": [{ "ErrorEquals": ["States.ALL"], "Next": "NotifyFailure" }],
-      "Next": "SaveMetadata"
+      "Parameters": {
+        "FunctionName": "scan-image-training",
+        "Payload.$": "$"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "MaxDelaySeconds": 5
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.scanError",
+          "Next": "ProcessingFailed"
+        }
+      ],
+      "End": true
     },
-    "SaveMetadata": { "Type": "Succeed" },
-    "NotifyFailure": { "Type": "Fail" }
+    "ProcessingFailed": {
+      "Type": "Fail",
+      "Error": "ScanFailed"
+    }
   }
 }
 ```
 
-Set memory and timeout from the CLI:
+If Lambda throttles the call on every attempt, the waits before retries are two, four and five seconds. The retry budget is three additional attempts after the initial invocation. When retries are exhausted, the catcher stores the error output at `scanError` on an object-shaped input and transfers control to `ProcessingFailed`. A successful function response ends this sample. In the complete system, connect its successful result to a step that decides what to do with the scan and sets the relevant status. A malformed image that will always fail validation is a different case from temporary throttling. Additional retries on a permanent failure consume time without recovering the job.
+
+To check the definition without creating a state machine, save the JSON as `photo-scan.asl.json` and use the [documented validation command](https://docs.aws.amazon.com/cli/latest/reference/stepfunctions/validate-state-machine-definition.html). Use configured AWS CLI v2 credentials in your sandbox and its Region.
 
 ```bash
-aws lambda update-function-configuration --function-name thumbnailer --memory-size 1024 --timeout 60
+aws stepfunctions validate-state-machine-definition --region eu-west-1 \
+  --type STANDARD --definition file://photo-scan.asl.json \
+  --severity WARNING
 ```
 
-## Common pitfalls
+Inspect the result and diagnostic messages. An `OK` result can still contain warnings. A successful syntax validation does not test the execution role, the real function or its response. In an isolated exercise, test the successful result and a controlled temporary failure. Confirm that duplicate events for one upload do not publish multiple records. Use the same upload ID through each step so a retry can identify any completed operation.
 
-- **Using Lambda for a job that runs for an hour.** The limit is 15 minutes. Use Fargate or Batch.
-- **Letting Lambda scale into a database.** Thousands of concurrent connections can overwhelm RDS. Use RDS Proxy or reserved concurrency.
-- **Storing state in the function.** Environments are reused or discarded at will. Use DynamoDB or S3.
-- **Chaining functions with direct calls.** Use Step Functions or queues.
-- **Treating API keys as authentication.** Use authorizers.
-- **Ignoring cold starts for latency-critical paths.** Use provisioned concurrency or a different compute model.
+Use a known training object and record the time the API accepts its upload, the time the first workflow task starts and the time the application shows a final status. During the failure exercise, retain the input upload ID, the error name and the attempt timing. That lets an operator distinguish a slow backlog from retry delays after the workflow has started. If the operator replays a job, reuse its ID and ensure a completed thumbnail or metadata record can be recognized. For example, a thumbnail can use a key based on the input object version and selected dimensions. Check that the retry does not overwrite a newer output when a user uploaded a replacement image.
 
-## Exam focus
+The sample catches errors it can handle at the task level. Review the documented error matching rules before using `States.ALL` as a general fallback. Keep an alarm for executions that terminate without writing a final application status.
 
-- Decide when serverless fits, and when containers or instances fit better.
-- Size Lambda with memory, timeout and concurrency, and know its limits.
-- Select the API Gateway type and an authorization method.
-- Choose Step Functions for orchestration, with Standard versus Express.
-- Use Transfer Family and other managed services instead of self-run servers.
+## Choose a workflow type around the business process
 
-## Summary
+Step Functions Standard provides durable execution history, supports workflows up to one year and can wait for activities such as a review. Standard workflow execution has exactly-once semantics, while configured retries can intentionally invoke a task again. Design external operations that can recognize repeated work. Express workflows run up to five minutes. Asynchronous Express provides at-least-once execution. Synchronous Express provides at-most-once execution. Their retry, logging and integration requirements deserve a separate check before switching workflow types. Select the workflow type from the maximum duration, integration pattern and business effect of repetition.
 
-- Serverless services scale automatically, need no patching and charge for use.
-- Lambda runs short event-driven code: up to 15 minutes, up to 10,240 MB, concurrency controls.
-- Fargate runs containers without servers and has no short time limit.
-- API Gateway publishes REST, HTTP and WebSocket APIs with throttling, caching and authorizers.
-- Step Functions coordinates steps with retry and error handling.
-- Use managed, purpose-built services to reduce operations.
+:::exam-lens Match processing, orchestration and admission to separate requirements
+A request can return while downstream work continues. A Lambda function executes a task, Step Functions coordinates steps, and a queue buffers work. A job that cannot meet the Lambda time limit needs an execution environment that supports its duration. When a question asks for reliable retries, verify what a repeat would do to data already written.
+:::

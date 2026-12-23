@@ -8,122 +8,106 @@ title: "High availability foundations: Regions, Availability Zones, Route 53 and
 summary: "Design architectures that survive component and Availability Zone failures using multiple AZs, load balancing, health checks and Route 53 routing."
 origin: ai-draft
 sources:
-  - url: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html
-    title: "Reliability Pillar (AWS Well-Architected Framework)"
-    checked: 2026-11-23
-    expect: ["reliability"]
-  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
-    title: "Configuring DNS failover (Amazon Route 53)"
-    checked: 2026-11-23
-    expect: ["health check", "failover"]
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html
+    title: "REL10-BP01 Deploy the workload to multiple locations"
+    checked: 2026-12-23
+    expect: ["availability zones", "multiple locations"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+    title: "Health checks for Application Load Balancer target groups"
+    checked: 2026-12-23
+    expect: ["fails open", "target.responsecodemismatch"]
+  - url: https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html
+    title: "Route 53 AliasTarget API reference"
+    checked: 2026-12-23
+    expect: ["evaluatetargethealth", "target groups"]
   - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
-    title: "Choosing a routing policy (Amazon Route 53)"
-    checked: 2026-11-23
+    title: "Choosing a routing policy"
+    checked: 2026-12-23
     expect: ["latency", "weighted", "geolocation"]
-  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html
-    title: "What is Elastic Load Balancing?"
-    checked: 2026-11-23
-    expect: ["application load balancer"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html
+    title: "How Amazon Route 53 chooses records when health checking is configured"
+    checked: 2026-12-23
+    expect: ["evaluate target health", "secondary record"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-target-health.html
+    title: "AWS CLI reference: elbv2 describe-target-health"
+    checked: 2026-12-23
+    expect: ["--target-group-arn", "targethealthdescriptions"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+    title: "Regional NAT gateways for automatic multi-AZ expansion"
+    checked: 2026-12-23
+    expect: ["regional nat gateway", "automatic mode"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "synchronously replicates"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief A claims portal lost its only Availability Zone
+An insurer runs its portal and MySQL database on one EC2 instance. A power incident takes the portal offline for five hours. The change ticket asks the team to keep customers submitting claims if a single Availability Zone fails. The business targets 99.95 percent annual availability. Adjusters also need a clear way to tell whether a claim submitted around the time of a failure was recorded.
+:::
 
-A regional insurer runs its claims portal on one EC2 instance with a local MySQL database in a single Availability Zone. Last month the AZ had a power event and the portal was down for five hours. The business now states a target of 99.95 percent availability for the portal and asks you to list every single point of failure and design them out, without moving to a second cloud.
+## Follow the claim from the browser to durable storage
 
-## What you need to know
+A Region contains multiple Availability Zones (AZs). An EC2 instance and a single-AZ EBS volume each live in one AZ. A subnet belongs to one AZ, so choosing two subnets from the same AZ gives two network ranges inside the same fault boundary. An Application Load Balancer (ALB) and an EC2 Auto Scaling group can cover subnets in different AZs. On the data path, an RDS Multi-AZ DB instance deployment provides a standby in another AZ. Use the database endpoint rather than storing the current instance address. Keep uploads in an appropriate S3 storage class that redundantly stores data across AZs. For a self-managed service that relies on block storage, EBS also offers Multi-AZ volumes in supported configurations. Plan compute and application recovery separately from the volume failover.
 
-### Availability and fault tolerance
+The portal has to survive at the level of a claim, including a document upload and the corresponding database record. A customer who loses the HTTP response after the database commits may try again. A client-generated submission ID lets the application look up the first attempt instead of opening a duplicate claim. Session state also needs to survive a change of target. If a browser can reconnect to any instance, that instance must find the existing session in a shared store or validate the session from the client's request.
 
-**Availability** is the share of time a system is working. It is often stated as a percentage: 99.9 percent allows about 8.8 hours of downtime a year, 99.95 percent about 4.4 hours and 99.99 percent about 53 minutes. **High availability (HA)** means the system keeps working, perhaps with a brief interruption, when a component fails. **Fault tolerance** goes further: the system continues with no interruption and no data loss, usually at higher cost. **Resilience** includes recovering from failure and from disasters. The expected availability of a system built from components in series is the product of their availabilities, so every extra dependency in the request path lowers it. Redundant components in parallel raise it.
+Look for dependencies that sit outside the obvious browser-to-database path. The portal may have to reach an external address verification service, for example. With zonal public NAT gateways, give each AZ its own gateway and a route to the local gateway. Alternatively, where Regional NAT gateway fits the design, one Regional gateway ID can provide egress across AZs. In automatic mode the gateway expands to AZs with workload presence. The [VPC user guide](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html) explains both modes and their routing layouts. Test outbound calls from each surviving subnet and account for any downstream allowlist of source addresses.
 
-### AWS global infrastructure
+## Reserve capacity before the fault
 
-A **Region** is a geographic area with multiple, isolated **Availability Zones (AZs)**. An AZ is one or more data centers with independent power, cooling and networking, connected to the other AZs of the Region with low latency links. Most designs spread a workload across at least two AZs in one Region, and across Regions only when the business requires regional disaster recovery or global latency. **Local Zones** and **Wavelength Zones** extend to cities and telecom networks. Some services are zonal (an EC2 instance, an EBS volume, a subnet, a NAT gateway), some are Regional by design and span AZs for you (S3, DynamoDB, SQS, Lambda, ELB), and some are global (IAM, Route 53, CloudFront).
+Suppose load testing shows that claim submissions peak at 180 requests per second and that the team can safely use 90 requests per second from the targets in each of three AZs. The fleet normally carries 60 requests per second per AZ. When one AZ stops serving, the two healthy AZs can each handle 90. That covers the peak exactly under the assumptions. Add margin for uneven traffic, a simultaneous deployment and database connection contention. Aim to keep serving from existing healthy capacity while the impaired AZ stops contributing. A new instance launch could take longer than the application can tolerate.
 
-### Single points of failure to look for
+At 99.95 percent annual availability, the illustrative budget is about 4 hours and 23 minutes in a 365-day year. The five-hour incident already exceeds it. A rough calculation for independent series dependencies with 99.99 percent web-tier availability and 99.95 percent database-tier availability gives about 99.94 percent overall. Those numbers illustrate why improving a tier that rarely fails can have little effect if the slowest recovery is the database. A product service level agreement is measured under its own terms. To track the portal target, count successful claim transactions from an external probe and production telemetry over the defined measurement period.
 
-| Component | Weak design | Resilient design |
-|---|---|---|
-| Compute | One instance | ASG across 2 or more AZs behind a load balancer |
-| Database | Single-AZ instance | Multi-AZ RDS, Aurora with replicas, DynamoDB |
-| Load balancer | Self-managed single proxy | ELB (managed, multi-AZ) |
-| Outbound path | One NAT gateway | One NAT gateway per AZ |
-| DNS | Single DNS server | Route 53 |
-| Storage | Instance store or one EBS volume | S3, EFS (multi-AZ) or replicated block data |
-| Connectivity | One VPN or Direct Connect link | Two links, ideally in separate locations |
-| People and process | Manual recovery steps | Automated, tested runbooks |
+:::predict A three-AZ fleet needs 180 requests per second at peak. Each AZ can handle 75. Can it lose one AZ at peak?
+The surviving two AZs can handle a combined 150 requests per second. Increase pre-provisioned capacity per AZ, reduce the peak load or allow a defined degraded mode that brings demand within capacity.
+:::
 
-### Elastic Load Balancing and health checks
+## Inspect the target group during the change
 
-A load balancer sends traffic only to healthy targets in the enabled AZs. If an AZ fails, the load balancer stops using its targets, and the Auto Scaling group launches replacements in the remaining AZs. Make sure the remaining AZs have enough capacity to absorb the load: with two AZs, each should be able to carry 100 percent of peak, or use three AZs and run each at about 67 percent. Health checks should test dependencies shallowly: a check that calls the database can cause a cascading failure if the database slows down, while a check that only confirms the process is up can keep sending traffic to a broken instance. Choose with care.
-
-### Amazon Route 53
-
-Route 53 is a highly available DNS service with health checks. Routing policies:
-
-| Policy | Behavior | Use |
-|---|---|---|
-| Simple | One record, one or more values | Single resource |
-| Weighted | Splits traffic by proportion | Gradual migrations, blue/green, A/B tests |
-| Latency | Routes to the Region with the lowest latency | Global applications with Regional stacks |
-| Failover | Active-passive. Primary while healthy, else secondary | Disaster recovery, static fallback site |
-| Geolocation | By user location | Content localization, compliance |
-| Geoproximity | By distance, with bias | Shifting load between Regions |
-| Multivalue answer | Up to eight healthy records | Simple client-side distribution |
-| IP-based | By client CIDR | Routing by ISP or corporate network |
-
-**Health checks** monitor endpoints, other health checks or CloudWatch alarms. **Alias records** point to AWS resources (ELB, CloudFront, S3 website, API Gateway) at no query charge and work at the zone apex. A low TTL speeds failover, because resolvers cache answers for the TTL. Route 53 Application Recovery Controller adds routing controls and readiness checks for complex failovers.
-
-### Designing for failure
-
-Assume components fail. Use timeouts, retries with exponential backoff and jitter, circuit breakers and graceful degradation (serve cached or reduced content). Use **static stability**: a system that keeps operating without needing to call control plane APIs during a failure, for example by having capacity already running in each AZ rather than depending on launching new instances in an emergency. Practice with game days and, where suitable, AWS Fault Injection Service.
-
-## How it works in practice
-
-Redesign of the claims portal:
-
-1. Create two additional private subnets in two more AZs and a launch template for the application.
-2. Place an ASG across three AZs (min 3, max 9), registered with an ALB target group. Set the load balancer health check to a lightweight `/health` path.
-3. Replace the local MySQL with RDS Multi-AZ (next lesson). Store uploaded documents in S3.
-4. Create a NAT gateway in each AZ and one route table per AZ pointing to its own NAT gateway.
-5. Create an alias record in Route 53 to the ALB. Create a second record set for a static maintenance site on S3 as the failover secondary, tied to a Route 53 health check on the ALB.
-6. Run a game day: stop all instances in one AZ and confirm the portal stays up and the ASG rebalances.
-
-A Route 53 failover health check from the CLI:
+Adapt the first [AWS CLI target-health example](https://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-target-health.html#examples) for a claims listener in a sandbox. The command is read-only. Substitute the target group ARN from the sandbox and use its Region. The training account number and resource identifiers are illustrative.
 
 ```bash
-aws route53 create-health-check --caller-reference portal-2026-11 \
-  --health-check-config Type=HTTPS,FullyQualifiedDomainName=portal.example.com,ResourcePath=/health,RequestInterval=30,FailureThreshold=3
+target_group_arn='arn:aws:elasticloadbalancing:eu-west-1:111122223333:targetgroup/claims-training/73e2d6bc24d8a067'
+aws elbv2 describe-target-health --region eu-west-1 \
+  --target-group-arn "$target_group_arn" \
+  --query 'TargetHealthDescriptions[].{Target:Target.Id,State:TargetHealth.State,Reason:TargetHealth.Reason}' \
+  --output json
 ```
 
-Estimating availability: if the web tier (three AZs) is 99.99 percent, the database tier (Multi-AZ) 99.95 percent, and they are in series, the combined availability is about 99.94 percent. That is why the database tier decides the result here.
+The simulated output below projects the target ID, state and reason from the response schema. Healthy targets have no reason code. The second target returned a response code outside the configured success matcher.
 
-## Common pitfalls
+```json
+[
+  {"Target": "i-0123456789abcdef0", "State": "healthy", "Reason": null},
+  {"Target": "i-0fedcba9876543210", "State": "unhealthy", "Reason": "Target.ResponseCodeMismatch"}
+]
+```
 
-- **Two AZs sized at 60 percent each.** If one fails, the other has to take 120 percent. Plan capacity for the loss of an AZ.
-- **A shared dependency hidden in the request path.** One NAT gateway, one license server or one DNS forwarder cancels the redundancy.
-- **Health checks that are too deep or too shallow.** Tune them to detect real failure without causing cascades.
-- **High DNS TTL on failover records.** Clients keep the old answer for minutes or hours.
-- **Multi-Region by default.** It adds cost and complexity. Use it when the requirements demand it.
-- **Never testing failover.** Untested recovery plans usually fail.
+If newly deployed targets all return a redirect on the health path, check whether you are probing the intended port and path and which status codes the matcher accepts. Confirm that the path tests readiness to handle a request. Probe the complete claim transaction separately so a database fault remains visible to operators. If every target in a target group is unhealthy across the enabled AZs, ALB can fail open and route to those targets. Seeing requests arrive on an unhealthy target during a fleet-wide failure is therefore possible. Diagnose the response codes rather than widening the matcher simply to get a green dashboard.
 
-## Exam focus
+## Choose a DNS decision for each endpoint
 
-- Identify single points of failure and propose the managed, multi-AZ replacement.
-- Pick a Route 53 routing policy for failover, latency, weighted or geographic needs.
-- Decide between multi-AZ (availability) and multi-Region (disaster recovery or latency).
-- Relate availability targets to the architecture.
-- Size capacity to survive the loss of an AZ.
+Target checks answer whether an ALB should send a request to a specific backend. Route 53 selects a DNS answer. When a Route 53 alias points to an ALB and enables `EvaluateTargetHealth`, each associated target group with registered targets must have a healthy target, and an associated target group with no registered targets is unhealthy. Before attaching a target group during a rollout, review the alias consequences of any empty group. For a failover pair, keep a healthy secondary and test its health configuration separately from the ALB's individual targets.
 
-## Summary
+A recursive resolver may continue returning a previously cached answer after Route 53 changes its choice. The application also needs to handle retries and existing connections. Measure from both a client using its normal resolver and a fresh DNS lookup during the exercise. A maintenance endpoint must tell the customer whether claims can be accepted. A healthy page with that message can reduce confusion during a Regional outage, while meeting the claim submission objective requires a working recovery stack.
 
-- Availability is the share of time a system works. Series dependencies lower it, redundancy raises it.
-- Regions contain isolated AZs. Spread tiers across at least two, preferably three.
-- ELB with health checks and an Auto Scaling group replaces failed targets automatically.
-- Route 53 provides health-checked failover, weighted, latency and geographic routing.
-- Create one NAT gateway per AZ and remove other hidden single points of failure.
-- Test failures regularly.
+| DNS requirement | Route 53 policy | Operational decision |
+|---|---|---|
+| Use a backup endpoint when the primary becomes unhealthy | Failover | Verify behavior when the primary fails, including what happens if the secondary also fails |
+| Shift a share of DNS answers during a change | Weighted | Confirm actual request rates because DNS caching separates answer weights from request volume |
+| Prefer the Region with lower latency from the user's location | Latency | Deploy ready application stacks in the candidate Regions |
+| Map users to an endpoint by geographic location | Geolocation | Provide a default record for locations without a more specific match |
+
+## Run the one-AZ acceptance test
+
+Use an approved exercise in an isolated environment to take the application targets in one AZ out of service. Record healthy targets by AZ, the claim success rate, the time to recover and the identifiers of the test claims. Compare upload and database results for each accepted claim. Include an outbound verification call so the test detects a route dependency that survived the architecture review. Then restore the AZ and confirm that healthy capacity returns before testing the next fault. Regional disaster recovery needs a separate exercise with its own acceptance criteria.
+
+:::exam-lens Match the deployment boundary to the outage
+Several instances in one AZ improve instance redundancy. Surviving an AZ loss requires ready capacity and a surviving data path in another AZ. ALB health controls target selection while Route 53 health controls DNS selection. Choose the routing policy and recovery mechanism for the failure described in the question.
+:::

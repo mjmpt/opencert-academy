@@ -21,18 +21,18 @@ summary: "判断何时使用无服务器计算，并使用 Lambda、API Gateway 
 Lambda 以函数形式响应事件并运行您的代码。核心特性如下：
 
 - **触发器**：S3 事件、API Gateway、SQS、SNS、EventBridge、DynamoDB Streams、Kinesis 等。
-- **配置**：内存从 128 MB 到 10,240 MB。CPU 按内存比例分配，因此对于受 CPU 限制的函数，分配更多内存通常运行更快，有时甚至更便宜。超时时间最长为 15 分钟。`/tmp` 中的临时存储空间最大为 10,240 MB。
+- **配置**：内存从 128 MB 到 10,240 MB。CPU 按内存比例分配，因此对于受 CPU 限制的函数，分配更多内存通常运行更快，有时甚至更便宜。按需 Lambda Event Functions 每次调用最多运行 30 分钟。在 Lambda Managed Instances 上，符合条件的异步调用和事件源映射调用最多运行 90 分钟。`/tmp` 中的临时存储空间最大为 10,240 MB。
 - **并发**：每个同时处理的请求都需要一个执行环境。账户具有默认的区域级并发配额（每个区域 1,000，可申请提高）。**预留并发**可保证并限制某个函数的并发份额。**预置并发**可保持环境处于已初始化状态，从而消除冷启动延迟。
 - **冷启动**：新环境中的第一个请求会产生初始化延迟。可通过缩小代码包体积、使用更轻量的运行时、启用预置并发或在支持的运行时上使用 SnapStart 来减少延迟。
 - **调用类型**：同步调用（API Gateway 会等待响应）、异步调用（S3 和 SNS，带有重试机制以及 DLQ 或失败目标）以及事件源映射（Lambda 轮询 SQS、Kinesis、DynamoDB Streams）。
 - **VPC 访问**：函数可以附加到私有子网以访问 RDS 数据库。请使用 RDS Proxy 以避免耗尽数据库连接。
 - **层与容器镜像**用于打包依赖项。Lambda 函数是无状态的，因此状态应存储在 DynamoDB、S3 或 ElastiCache 中。
 
-Lambda 适合简短、事件驱动、具有突发性的工作负载。它不适合运行超过 15 分钟的长时间进程、使用容器或实例更划算的稳定高流量作业，以及需要专用硬件的工作负载。
+Lambda 适合简短、事件驱动、具有突发性的工作负载。对于需要连续运行较长时间的作业，请比较调用模式的时限与 Fargate 任务所需的运行时间。
 
 ### AWS Fargate
 
-Fargate 是面向 ECS 和 EKS 容器的无服务器计算引擎。您只需为每个任务或 Pod 定义 CPU 和内存，AWS 就会运行它，无需您管理 EC2 实例。它适合长时间运行的服务、超出 Lambda 限制的任务以及已经使用容器的团队。Fargate 没有 15 分钟的运行时间限制。
+Fargate 是面向 ECS 和 EKS 容器的无服务器计算引擎。您只需为每个任务或 Pod 定义 CPU 和内存，AWS 就会运行它，无需您管理 EC2 实例。它适合长时间运行的服务、超出 Lambda 限制的任务以及已经使用容器的团队。
 
 ### Amazon API Gateway
 
@@ -99,7 +99,7 @@ aws lambda update-function-configuration --function-name thumbnailer --memory-si
 
 ## 常见误区
 
-- **将 Lambda 用于运行一小时的作业。** 限制为 15 分钟。请改用 Fargate 或 Batch。
+- **将 Lambda 用于运行一小时的作业。** 分配长时作业之前，请检查所选调用模式的时限。如果作业需要超出该时限的运行时间，可以考虑 Fargate 或 Batch。
 - **放任 Lambda 扩展并直接冲击数据库。** 数千个并发连接会压垮 RDS。请使用 RDS Proxy 或预留并发。
 - **在函数中存储状态。** 执行环境会被随意重用或销毁。请使用 DynamoDB 或 S3。
 - **使用直接调用串联函数。** 请改用 Step Functions 或队列。
@@ -117,7 +117,7 @@ aws lambda update-function-configuration --function-name thumbnailer --memory-si
 ## 总结
 
 - 无服务器服务能够自动扩展、无需修补且按使用量收费。
-- Lambda 运行简短的事件驱动代码：最长 15 分钟、最高 10,240 MB 内存、具备并发控制。
+- Lambda 运行简短的事件驱动代码：按需调用最长 30 分钟、最高 10,240 MB 内存、具备并发控制。
 - Fargate 无需服务器即可运行容器，且没有短暂的时间限制。
 - API Gateway 发布具有节流、缓存和授权方功能的 REST、HTTP 和 WebSocket API。
 - Step Functions 协调带有重试和错误处理的工作步骤。
