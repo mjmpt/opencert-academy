@@ -1,7 +1,7 @@
 id: saa-q-0017
 exam: saa-c03
 lang: fr
-scenario: "Une étape de traitement vidéo prend environ 40 minutes par fichier. L'équipe souhaite éviter de gérer des serveurs."
+scenario: "Le transcodage d'une vidéo exige environ 100 minutes sans interruption par fichier. L'équipe souhaite exécuter son image de conteneur sans gérer d'instances EC2."
 question: "Quelle option de calcul convient?"
 options:
   - { id: a, text: "AWS Lambda" }
@@ -9,8 +9,8 @@ options:
   - { id: c, text: "Amazon API Gateway" }
   - { id: d, text: "Amazon SNS" }
 explanation:
-  correct: "Fargate exécute des conteneurs sans serveurs et n'a pas de limite de 15 minutes; il convient donc aux tâches de longue durée."
+  correct: "Une tâche Amazon ECS sur Fargate peut exécuter le conteneur pendant la durée requise sans que l'équipe gère d'instances EC2."
   wrong:
-    a: "Les fonctions Lambda s'exécutent au maximum pendant 15 minutes."
+    a: "Une invocation Lambda Event Functions à la demande peut durer jusqu'à 30 minutes. Sur Lambda Managed Instances, les invocations asynchrones et celles des mappages de sources d'événements compatibles peuvent durer jusqu'à 90 minutes. Ces limites sont inférieures à la durée requise."
     c: "API Gateway expose des API; il n'exécute pas de tâches longues."
     d: "SNS distribue des messages."

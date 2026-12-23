@@ -5,121 +5,104 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-2.2]
 lang: en
 title: "Immutable infrastructure, automation, quotas and monitoring for reliability"
-summary: "Keep infrastructure consistent with code and automation, manage service quotas, and use monitoring and tracing to detect failures early, including for legacy applications."
+summary: "Release a reproducible fleet and verify the replacement, the standby Region's capacity and the application's health."
 origin: ai-draft
 sources:
-  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
-    title: "What is AWS CloudFormation?"
-    checked: 2026-11-23
-    expect: ["stack", "template"]
-  - url: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
-    title: "What is AWS X-Ray?"
-    checked: 2026-11-23
-    expect: ["x-ray", "trace"]
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+    title: "Update CloudFormation stacks using change sets"
+    checked: 2026-12-23
+    expect: ["change set", "update"]
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+    title: "Detect unmanaged configuration changes with drift detection"
+    checked: 2026-12-23
+    expect: ["not_checked", "drift detection"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/start-instance-refresh.html
+    title: "Start an instance refresh"
+    checked: 2026-12-23
+    expect: ["instance warmup", "cloudwatch alarms"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_service-quotas_code_examples.html
+    title: "Service Quotas examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-service-quota", "l-1216c47a"]
   - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
     title: "What is Amazon CloudWatch?"
-    checked: 2026-11-23
-    expect: ["alarm"]
-  - url: https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html
-    title: "What is Service Quotas?"
-    checked: 2026-11-23
-    expect: ["quota"]
+    checked: 2026-12-23
+    expect: ["alarm", "metrics"]
+  - url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html
+    title: "X-Ray SDK and Daemon Support timeline"
+    checked: 2026-12-23
+    expect: ["maintenance mode", "opentelemetry"]
   - url: https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html
     title: "What is AWS Health?"
-    checked: 2026-11-23
-    expect: ["health"]
+    checked: 2026-12-23
+    expect: ["health dashboard", "events"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html
+    title: "Automatic instance recovery"
+    checked: 2026-12-23
+    expect: ["simplified automatic recovery", "cloudwatch"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Nobody can reproduce the production checkout fleet
+Engineers patched three checkout servers independently and left them running different library versions. A release rolls back only after two hours because the team has to reconstruct old package versions. In a separate exercise, the standby Region cannot launch the planned replacement fleet. The next change must prove a repeatable deployment, an achievable standby capacity and a checkout alarm that detects customer impact.
+:::
 
-A software company's production fleet has drifted: three servers run slightly different library versions because engineers patched them by hand. A failed deployment last week took the application down, rollback took two hours, and the monitoring alarm fired only after customers called. In a drill, the standby Region could not launch its instances because the account quota for that instance family was only 5. You are asked to make the platform repeatable, observable and ready to scale in an emergency.
+## Make instances replaceable and capture the change
 
-## What you need to know
+Build an Amazon Machine Image (AMI) from a versioned recipe, test it and record its image ID and build manifest. EC2 Image Builder can manage the image build. For an Auto Scaling group, point a numbered launch template version at that AMI. Separate application configuration and durable data from the instance image. A replacement should discover the correct environment settings without inheriting a forgotten local edit. A previous healthy launch template and its AMI let the team reconstruct that release. A database schema change needs its own rollback plan because replacing application instances does not revert transactions or schema changes.
 
-### Immutable infrastructure
+Put the network, load balancer, group and alarms in CloudFormation so reviewers can compare the declared stack with the change request. Use a change set to see whether a resource is added, modified, deleted or requires replacement before executing the update. A replacement for a database or network component deserves a separate operational check for downtime and data handling. A change set previews resource changes. The update can still fail if a resource cannot be created or the service rejects a change. Check stack events and application health during execution.
 
-In **mutable** infrastructure you change servers in place: patch, edit, restart. Over time they drift and become unique "snowflakes". In **immutable** infrastructure you never modify a running server. You build a new image, launch new instances from it and delete the old ones. Benefits: identical environments, easy rollback (keep the previous image), no configuration drift and tested artifacts. On AWS this means golden AMIs built with EC2 Image Builder, container images in ECR, and launch templates referenced by Auto Scaling groups. A new version rolls out with an ASG **instance refresh**, with blue/green deployment (CodeDeploy, Elastic Beanstalk, ECS) or with weighted DNS and canary releases. Rolling back means returning to the earlier image.
+Use drift detection to identify supported resource properties that differ from expected values. Set properties that matter explicitly and check the coverage of the specific resource. A status of `NOT_CHECKED` means the check did not establish the current configuration for that resource. OS packages are a separate layer. Compare the instance's actual version or manifest with the approved image. After an emergency manual fix, update the source definition and build a replacement, preserving the approved change in the next release.
 
-### Infrastructure as code and automation
+## Set a stop condition for replacement
 
-**AWS CloudFormation** creates, updates and deletes **stacks** from templates in JSON or YAML. It handles dependencies, supports change sets to preview updates, rollback on failure and **drift detection** to find manual changes. **StackSets** deploy stacks across accounts and Regions. The AWS CDK generates templates from programming languages. Other automation tools: AWS Systems Manager (Automation runbooks, Patch Manager, State Manager, Session Manager), AWS Config remediation, and Auto Scaling self-healing. Automating the build and recovery of infrastructure ensures integrity: environments in primary and DR Regions come from the same template, so they match.
+An EC2 Auto Scaling instance refresh replaces instances in a series. A desired configuration can pin a new launch template version. Minimum and maximum healthy percentages govern how much capacity the refresh keeps or adds. Instance warmup gives a new target time to stabilize before continuing. Choose it from observations such as registration, application startup and cache loading time. Attach a meaningful CloudWatch alarm and verify it sees fresh data. Auto rollback requires a compatible desired configuration and a supported launch template version. The [instance refresh procedure](https://docs.aws.amazon.com/autoscaling/ec2/userguide/start-instance-refresh.html) describes the configuration and prerequisites.
 
-### Service quotas and throttling
+For example, the team has ten targets and can safely serve peak traffic with nine when all nine are warm. A minimum healthy percentage of 90 represents nine of ten at this group size. That leaves no spare capacity at the stated peak if a separate instance fails during the change. Plan a lower-risk change window or provision headroom first. Check how the maximum healthy percentage affects extra instance launches and whether the subnet has available addresses. Test a new version on a small set of instances and compare a representative checkout request before rolling forward.
 
-Every AWS service has **quotas** (formerly limits) per account and Region, some adjustable and some fixed. Examples: EC2 vCPU quotas by instance family group, VPCs per Region, Elastic IPs, Lambda concurrency. **Service Quotas** lets you view and request increases and set CloudWatch alarms on usage. Services also **throttle** API calls and requests, responding with errors such as HTTP 429 or `ThrottlingException`. Reliable designs request quotas in advance, especially in a standby Region where you expect to scale only during a disaster, use retries with exponential backoff and jitter, and use queues or caching to smooth bursts. AWS SDKs retry automatically with backoff.
+Keep ALB target health and the business alarm separate. Target health decides whether a particular target should receive new requests. A checkout canary decides whether an external client can complete sign-in, add a training item and record its order. A successful health path with failing checkouts points to a dependency or behavior that the smoke check does not exercise. Use a dedicated test identity and sandbox data to avoid placing customer orders.
 
-### Monitoring and workload visibility
+## Read the applied quota in the standby Region
 
-Reliability needs measurements and alerts.
-
-- **Amazon CloudWatch** collects metrics, logs and events and raises **alarms**. Use composite alarms to cut noise, dashboards for operations views, Logs Insights for queries, and metric filters to turn log patterns into metrics. Synthetics **canaries** run scripted checks against endpoints, and RUM and Application Signals add real user and service-level views.
-- **AWS X-Ray** traces requests across services, showing a service map, latency per segment and errors. It finds which downstream call is slow. OpenTelemetry-based tracing is also supported.
-- **AWS CloudTrail** records API activity. **AWS Config** tracks configuration.
-- **AWS Health** and the Health Dashboard show events affecting your resources, such as scheduled maintenance. Trusted Advisor gives checks, including service quotas and fault tolerance recommendations.
-- **Metrics based on business goals**: choose indicators that match what the business cares about, such as order success rate, p99 latency, queue age or error budget burn, and not only CPU.
-
-### Improving reliability of legacy applications
-
-When you cannot change the application, wrap it with AWS services:
-
-| Problem | Option |
-|---|---|
-| Single server cannot be scaled | Auto Scaling group of size 1 with a launch template to self-heal, plus EBS snapshots |
-| Needs a fixed IP | Network Load Balancer with Elastic IPs, or an Elastic IP re-associated on failover |
-| Needs shared files | EFS or FSx |
-| Database connection failures at failover | RDS Proxy |
-| No high availability built in | Elastic Disaster Recovery, EC2 auto recovery, or Windows Server Failover Clustering on FSx or EC2 across AZs |
-| Hard-coded on-premises dependency | VPN or Direct Connect, Storage Gateway, Route 53 Resolver |
-
-EC2 **auto recovery** restarts an impaired instance on other hardware with the same instance ID, IP addresses and attached EBS volumes. It is configured with a CloudWatch alarm action on the system status check.
-
-## How it works in practice
-
-Make the platform repeatable and observable:
-
-1. Define the VPC, ASG, ALB and alarms in a CloudFormation template stored in Git. Review changes through change sets in the pipeline.
-2. Build a golden AMI weekly with EC2 Image Builder. Update the launch template version, then start an ASG instance refresh with a minimum healthy percentage of 90.
-3. Use CodeDeploy blue/green for the application. If the new environment fails its health checks, traffic never moves.
-4. Turn on drift detection and a Config rule that flags instances launched outside the ASG.
-5. In the standby Region, request quota increases for the vCPU family you will need, and add a Service Quotas alarm at 80 percent usage.
-6. Add CloudWatch alarms on business metrics (checkout success rate) and ALB 5xx, and X-Ray tracing on the API tier.
+The [AWS CLI Service Quotas example](https://docs.aws.amazon.com/cli/latest/userguide/cli_service-quotas_code_examples.html) uses `get-service-quota` with the EC2 Standard On-Demand quota code. Run this read-only adaptation in the recovery account and recovery Region. The training Region is Ireland. If using a different instance category or purchase option, find the relevant quota before using a code.
 
 ```bash
-aws autoscaling start-instance-refresh --auto-scaling-group-name web-asg \
-  --preferences '{"MinHealthyPercentage":90,"InstanceWarmup":120}'
-
-aws service-quotas request-service-quota-increase --service-code ec2 \
-  --quota-code L-1216C47A --desired-value 256
+aws service-quotas get-service-quota --region eu-west-1 \
+  --service-code ec2 --quota-code L-1216C47A \
+  --query 'Quota.{Name:QuotaName,AppliedLimit:Value,UsageResource:UsageMetric.MetricDimensions.Resource,Adjustable:Adjustable}' \
+  --output json
 ```
 
-The last command raises the Running On-Demand Standard instances quota (check the code in the console or with `list-service-quotas`).
+The example below illustrates a projected sandbox result. The quota counts vCPUs. The CLI's `Value` is the applied quota, while current use is a separate measurement.
 
-## Common pitfalls
+```json
+{
+  "Name": "Running On-Demand Standard (A, C, D, H, I, M, R, T, Z) instances",
+  "AppliedLimit": 64.0,
+  "UsageResource": "vCPU",
+  "Adjustable": true
+}
+```
 
-- **Patching servers by hand.** They drift. Bake an image and replace the servers.
-- **Forgetting quotas in the DR Region.** A recovery that cannot launch instances is no recovery.
-- **Alarms on infrastructure only.** Customers feel errors and latency. Alarm on those too.
-- **Retries without backoff.** They amplify an outage. Use exponential backoff and jitter.
-- **Deploying templates without change sets.** An update can replace a database. Preview changes.
-- **No tracing in microservices.** Without it, finding the slow dependency takes hours.
+Suppose existing instances consume 40 vCPUs and the exercise requires eight additional four-vCPU instances in this quota category. The plan needs 32 vCPUs and the remaining quota is 24. Record the shortfall of eight vCPUs and include extra headroom for refresh surges or a second workload. An approved service quota increase changes the allowed usage. If the plan needs guaranteed EC2 capacity in a specific AZ, assess an appropriate capacity reservation and verify the instance attributes and capacity separately. Also check related constraints such as free subnet IPs, load balancer quotas and dependency capacity.
 
-## Exam focus
+Repeat the quota check with the same account and Region immediately before the exercise. The primary environment may have consumed years of quota increases that do not exist in a newer recovery environment. If the release can keep old and new targets running together, include both sets in the peak capacity calculation. Record the request ID for any planned quota change and keep the status open until you verify the applied value. If your application uses both Standard and another instance quota category, calculate the demand and headroom for each category separately.
 
-- Choose immutable deployments (new AMI or image, blue/green) over in-place changes.
-- Use CloudFormation, Systems Manager and Config to keep infrastructure consistent.
-- Plan quotas and throttling handling for standby environments.
-- Choose CloudWatch, X-Ray, CloudTrail and Health for visibility, and define metrics from business needs.
-- Improve legacy applications with Auto Scaling of one, auto recovery, EFS, NLB and RDS Proxy.
+## Work from the alarm to the dependency
 
-## Summary
+* Use Amazon CloudWatch metrics and alarms to detect rising checkout errors, latency or missing successful transactions. Include the dimensions that distinguish the production service and Region.
+* Use CloudWatch Logs Insights and distributed traces to find the operation contributing to the delay. New instrumentation can send traces to AWS X-Ray with OpenTelemetry. The X-Ray SDKs and daemon entered maintenance mode in February 2026, so new instrumentation should use the supported migration path described by AWS.
+* Use AWS CloudTrail API activity and CloudFormation stack events to identify changes near the alarm time. Use AWS Health events to check for relevant AWS service events or account-specific scheduled changes.
+* For quota throttling during normal traffic, use measured backoff with jitter and cap retry time at the business deadline. Spread independent worker requests through a queue where the application can process them asynchronously.
 
-- Immutable infrastructure replaces servers instead of changing them, which gives repeatability and quick rollback.
-- CloudFormation and Systems Manager automate creation, patching and drift detection.
-- Quotas and throttling must be planned, particularly for recovery Regions.
-- CloudWatch alarms, X-Ray traces and AWS Health give early warning.
-- Define reliability metrics from business goals.
-- Legacy applications gain reliability from wrapping services without code changes.
+A legacy application that permits only one active server can still launch a replacement from a known image with an Auto Scaling group sized to one. Expect a wait for launch and readiness. Supported EC2 instances can also use automatic recovery for an underlying hardware impairment. AWS distinguishes simplified automatic recovery from recovery configured as a CloudWatch action. Both address an instance-level failure. Recovering a zonal workload after losing the AZ still requires usable capacity and data elsewhere. During the drill, measure the alarm time, replacement time and first successful checkout separately.
+
+In the release record, store the image ID, launch template version, timestamps and the synthetic order ID. Test the rollback with that record in hand. A successful instance refresh and an alarm that stays healthy are stronger release evidence when a checkout actually succeeds after the replacement.
+
+:::exam-lens Tie each tool to the evidence it produces
+Use a change set to inspect planned CloudFormation changes, drift detection to compare supported deployed properties, and a repeatable image to replace application nodes. Check the applied quota and actual utilization in the target Region before a recovery exercise. Use a customer workflow metric to prove recovery and trace or event evidence to explain the timing.
+:::

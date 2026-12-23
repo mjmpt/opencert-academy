@@ -3,96 +3,125 @@ id: saa-l-2.2b
 exam: saa-c03
 lang: fr
 title: "Stratégies de reprise après sinistre : RPO, RTO et les quatre modèles de DR"
-summary: "Sélectionnez une stratégie de reprise après sinistre à partir des objectifs de temps et de point de reprise, et concevez la sauvegarde et restauration, le pilot light, la veille tiède et l'actif-actif."
+summary: "Choisir une stratégie et vérifier le point de reprise et le délai de restauration lors d’un exercice de panne Régionale."
 ---
 
-## Scénario
+:::brief Le service de rendez-vous a une heure pour se rétablir
+Un groupe hospitalier gère ses rendez-vous à Francfort. En cas de panne Régionale, le groupe fixe un objectif de point de reprise de cinq minutes et un objectif de délai de reprise d'une heure. La sauvegarde nocturne reste à Francfort. Le responsable doit choisir une stratégie, essayer un rendez-vous sur le système restauré et indiquer à l'accueil quand accepter de nouvelles réservations.
+:::
 
-Un groupe hospitalier exploite son système de planification des patients dans la Région de Francfort. Après un exercice sur table, le conseil d'administration pose trois questions : quelle quantité de données pouvons-nous nous permettre de perdre, combien de temps la planification peut-elle être indisponible et combien coûte chaque niveau de protection ? Le directeur informatique fixe un objectif : ne perdre au maximum que cinq minutes de données et rétablir le service en moins d'une heure. Le plan actuel repose sur une sauvegarde nocturne copiée dans la même Région.
+## Définir les deux durées avant de concevoir le site de reprise
 
-## Ce qu'il faut savoir
+L'objectif de point de reprise (RPO) indique la perte de données acceptable, exprimée en temps avant l'interruption. Si la panne simulée débute à 14:00 UTC, l'objectif de cinq minutes impose de récupérer les modifications faites au moins jusqu'à 13:55. Un rendez-vous créé à 13:57 dans la base de reprise est une preuve si les transactions antérieures sont conservées. Ajoutez des enregistrements ordonnés aux données de test. Vérifiez le dernier point récupérable et recherchez les éventuels manques. Prenez en compte les détails des rendez-vous et les événements nécessaires à leur traitement.
 
-### RPO et RTO
+L'objectif de délai de reprise (RTO) est le délai maximal entre l'interruption et le retour au niveau de service convenu. Démarrez le chronomètre à 14:00, même si l'opérateur découvre l'alarme à 14:06. Le délai comprend la détection, la décision, la préparation des ressources, les tests de l'application et le retour du service au client. Notez le premier rendez-vous correctement enregistré dans la Région de reprise sous la charge prévue. Une base de données disponible constitue une étape de ce parcours.
 
-L'**objectif de point de reprise (RPO)** est la quantité maximale acceptable de perte de données mesurée en temps. Il détermine la fréquence à laquelle les données doivent être sauvegardées ou répliquées. Un RPO de cinq minutes signifie que la copie la plus récente peut avoir au plus cinq minutes de retard. L'**objectif de temps de reprise (RTO)** est la durée maximale acceptable entre la panne et le rétablissement du service. Il détermine la part de la reprise qui doit être automatisée et la capacité déjà en cours d'exécution. Le RPO et le RTO sont des décisions métier. Des valeurs plus basses coûtent plus cher. Une charge de travail peut avoir des objectifs différents selon ses composants.
+Précisez le périmètre de chaque objectif. Le service peut différer les rappels pendant une demi-journée et disposer d'une seule heure pour remettre les réservations en ligne. La file d'attente des rappels a alors son propre objectif et sa procédure de retraitement. Conservez la définition de l'infrastructure, l'image de l'application, la configuration des identités et le runbook dans un emplacement accessible depuis l'environnement de reprise.
 
-Les sinistres incluent les catastrophes naturelles, les pannes majeures d'électricité ou de réseau, les erreurs humaines (un mauvais déploiement ou des données supprimées), les actes malveillants tels que les rançongiciels et les dégradations de service régionales. Les conceptions multi-AZ protègent contre les pannes d'AZ. La reprise après sinistre vers une autre Région protège contre les incidents régionaux. Les sauvegardes immuables protègent contre la suppression et les rançongiciels.
+## Déterminer ce qui doit déjà être actif
 
-### Les quatre stratégies de DR
+Le [livre blanc AWS sur les options de reprise](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html) compare quatre stratégies. Le RTO et le RPO réels dépendent de la charge de travail. Utilisez les mesures des exercices pour vérifier si l'implémentation respecte les objectifs.
 
-Le livre blanc AWS sur la reprise après sinistre décrit quatre modèles, par ordre de coût croissant et de temps de reprise décroissant.
+| Stratégie | État avant le sinistre | Travail pour rétablir le service |
+|---|---|---|
+| Sauvegarde et restauration | Données récupérables et moyens de recréer l'environnement | Restaurer les données, déployer l'environnement et tester l'application avant d'y rediriger les utilisateurs |
+| Pilot light | Données répliquées et composants essentiels pour les recevoir | Déployer ou démarrer l'application, rendre les données récupérées accessibles et augmenter la capacité |
+| Warm standby | Environnement complet en service à capacité réduite | Adapter l'accès aux données au scénario de reprise et augmenter la capacité selon la demande |
+| Multisite actif-actif | Plusieurs sites servent déjà le trafic de production | Adapter la capacité et le trafic en suivant le modèle d'écriture et de cohérence prévu |
 
-| Stratégie | Ce qui tourne dans la Région de DR | RPO et RTO typiques | Coût |
-|---|---|---|---|
-| Backup and restore (sauvegarde et restauration) | Rien hormis les sauvegardes (et l'infrastructure en tant que code) | RPO en heures, RTO de 24 heures ou plus | Le plus bas |
-| Pilot light | Données répliquées et services centraux tels que les bases de données en cours d'exécution. Serveurs applicatifs arrêtés ou non déployés | RPO en minutes, RTO de quelques dizaines de minutes à quelques heures | Bas |
-| Warm standby (veille tiède) | Une copie à échelle réduite mais entièrement fonctionnelle tournant en permanence | RPO en secondes ou minutes, RTO en minutes | Moyen |
-| Multi-site active-active (actif-actif) | Capacité complète dans les deux Régions, toutes deux servant du trafic | RPO proche de zéro, RTO proche de zéro | Le plus élevé |
+Un pilot light nécessite d'activer des composants de l'application avant de servir des requêtes. Un warm standby peut déjà en traiter à capacité réduite. Dans une base de données avec un seul writer, le site de secours peut traiter des lectures et des vérifications pendant que les écritures restent dans la Région principale. Vérifiez comment les écritures requises pourront être réalisées. Si une réplique doit être promue avant d'accepter un rendez-vous, mesurez cette étape. En actif-actif, l'application doit attribuer la responsabilité des écritures ou utiliser une couche de données compatible avec les écritures concurrentes. Répartir le trafic entre deux Régions ne règle pas à lui seul les modifications simultanées d'un même rendez-vous.
 
-Au moment du basculement, le pilot light doit démarrer (ou mettre à l'échelle) les serveurs applicatifs. Le warm standby n'a qu'à augmenter l'échelle. L'actif-actif n'a qu'à détourner le trafic de la Région défaillante.
+Comparez le coût du site de secours avec le temps mesuré pour un pilot light. Si l'équipe a déjà répliqué les données et déploie des ressources en vingt minutes lors d'un test, mesurez aussi la suite. Dix minutes de décision, dix minutes de reprise des données et vingt minutes de vérification côté client aboutissent à une heure. Consignez ces délais dans le runbook et désignez le responsable de chaque décision. Si les activations du pilot light sont lentes ou irrégulières, envisagez un site actif à capacité réduite.
 
-### Briques de construction pour la DR
+AWS Elastic Disaster Recovery réplique en continu les données des serveurs vers une zone de préparation et peut lancer des instances de reprise. Cet outil convient lorsque le serveur constitue l'unité de reprise. Mesurez l'accès des serveurs restaurés aux services partagés et la remise en place du trafic. AWS Backup peut automatiser les sauvegardes planifiées et les opérations de copie ou de restauration prises en charge. La réplication actualise les copies et peut propager une suppression accidentelle. Les points de reprise permettent de vérifier et de restaurer un état antérieur.
 
-- **Réplication des données** : S3 Cross-Region Replication, réplicas en lecture RDS inter-Régions, Aurora Global Database (délai de réplication typique inférieur à la seconde et basculement régional géré), tables globales DynamoDB (réplication multi-active), copies d'instantanés EBS, réplication EFS, réplication FSx.
-- **Sauvegardes** : AWS Backup avec copie inter-Régions et intercompte et un coffre verrouillé.
-- **Réplication de serveurs** : **AWS Elastic Disaster Recovery (DRS)** réplique en continu des serveurs (physiques, virtuels ou EC2) vers une zone de transit à faible coût et lance des instances de reprise à la demande, avec un RPO en secondes et un RTO en minutes. Il prend en charge les migrations sur site vers AWS et de Région à Région.
-- **Infrastructure en tant que code** : CloudFormation ou Terraform pour recréer l'environnement rapidement. StackSets déploie dans de nombreux comptes et Régions.
-- **Gestion du trafic** : routage Route 53 de basculement, pondéré ou par latence avec contrôles d'intégrité. Global Accelerator peut basculer le trafic entre Régions sans attendre les TTL DNS. Route 53 Application Recovery Controller coordonne le basculement.
-- **Configuration et secrets** : répliquez les AMI, les paramètres, les secrets (réplicas multi-Régions Secrets Manager) et les clés KMS (clés multi-Régions).
+## Lire le test de restauration et vérifier l'application
 
-### Choisir une stratégie
-
-Partez du RPO et du RTO, puis vérifiez le coût. Si le RTO est en heures et le RPO d'une journée, la sauvegarde et restauration peut suffire. Si le RPO est en minutes et le RTO inférieur à une heure, le pilot light ou le warm standby avec réplication de base de données convient. Si l'activité ne tolère même pas quelques minutes, utilisez l'actif-actif en acceptant la complexité de la cohérence des données (par exemple tables globales DynamoDB ou Aurora Global Database avec transfert d'écritures). Tenez également compte des **quotas de service** dans la Région de DR : vous devez disposer des quotas et de la capacité, c'est pourquoi certaines équipes utilisent des réservations de capacité à la demande dans la Région de DR.
-
-### Tests
-
-Un plan non testé est un espoir. Effectuez régulièrement des exercices de basculement, testez les restaurations depuis les sauvegardes, mesurez le RTO et le RPO réels, et conservez les procédures dans un endroit qui reste accessible lorsque la Région primaire est indisponible. Automatisez le retour à la normale (failback).
-
-## Comment cela fonctionne en pratique
-
-Pour le groupe hospitalier (RPO 5 minutes, RTO 1 heure), choisissez **pilot light ou warm standby**. Une conception cohérente :
-
-1. Dans la Région primaire (Francfort), conservez l'architecture sur trois AZ.
-2. Dans une deuxième Région (Irlande), créez un cluster secondaire Aurora Global Database, une réplique du compartiment S3 avec CRR, une copie des AMI et la pile définie avec CloudFormation.
-3. Maintenez un warm standby minimal : une petite instance applicative et l'ALB en Irlande, avec le groupe Auto Scaling à un minimum de 1 et un modèle de lancement prêt.
-4. Créez un enregistrement de basculement Route 53 avec un contrôle d'intégrité sur l'ALB primaire, et une procédure pour promouvoir la base de données.
-5. En cas de panne : promouvez le cluster Aurora secondaire, passez l'ASG à la taille de production (augmentez le minimum) et laissez Route 53 acheminer le trafic vers l'Irlande.
+Les [tests de restauration d'AWS Backup](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html) peuvent restaurer des points de reprise de ressources prises en charge selon un calendrier. Le service enregistre les travaux et leur heure de fin. Une validation facultative peut consigner le résultat des contrôles sur les données. Pour examiner un travail de test existant, utilisez sa Région dans un environnement isolé. La commande en lecture seule sélectionne certains champs de la [référence AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/backup/describe-restore-job.html). Remplacez l'identifiant d'exemple par celui du travail.
 
 ```bash
-# promote the Aurora secondary Region during a disaster
-aws rds failover-global-cluster --global-cluster-identifier scheduling-global \
-  --target-db-cluster-identifier arn:aws:rds:eu-west-1:111122223333:cluster:scheduling-ie \
-  --allow-data-loss
-
-# scale up the standby application tier
-aws autoscaling update-auto-scaling-group --auto-scaling-group-name sched-ie \
-  --min-size 6 --desired-capacity 6
+restore_job_id='11111111-2222-4333-8444-555555555555'
+aws backup describe-restore-job --region eu-west-1 \
+  --restore-job-id "$restore_job_id" \
+  --query '{Status:Status,ValidationStatus:ValidationStatus,CreationDate:CreationDate,CompletionDate:CompletionDate}' \
+  --output json
 ```
 
-Copiez également les sauvegardes vers un coffre verrouillé dans un compte distinct, car la réplication copie les erreurs et les rançongiciels aussi fidèlement que les données saines. Organisez un game day chaque trimestre et consignez le RTO mesuré.
+Notez les heures de création et de fin du travail, puis examinez le résultat de validation lorsqu'il est disponible. Effectuez les contrôles sur une ressource restaurée isolée avant la fin de la fenêtre de validation et le nettoyage possible de cette ressource. Utilisez des rendez-vous de test. Vérifiez que les enregistrements attendus existent, que l'application peut les ouvrir et que vous pouvez créer puis relire un rendez-vous jetable lorsque la ressource le permet. Notez l'heure du point de reprise et celle de la réservation terminée.
 
-## Pièges courants
+Si le travail réussit et que la validation échoue, vérifiez la sélection des données, les dépendances et la configuration de l'application. Si le travail échoue avant le contrôle de l'application, récupérez l'erreur de restauration. Comparez les propriétés exigées de la ressource et le point de reprise avant de relancer le test.
 
-- **Traiter la réplication comme une sauvegarde.** Un enregistrement supprimé ou chiffré est répliqué lui aussi. Conservez des sauvegardes à un instant donné.
-- **Négliger les quotas dans la Région de DR.** Vous ne pouvez pas lancer 200 instances si le quota est de 20.
-- **Dépendre d'étapes manuelles dans la console lors d'un sinistre.** Automatisez et testez les procédures.
-- **Choisir l'actif-actif sans stratégie de données.** Les écritures conflictuelles nécessitent des règles claires.
-- **Fixer le RPO et le RTO au hasard.** Obtenez-les auprès du métier avec les arbitrages de coût.
-- **Oublier les dépendances.** Le DNS, l'identité, les secrets et les certificats doivent également exister dans la Région de DR.
+## Mesurer un exercice de panne Régionale
 
-## Points clés de l'examen
+Cette simulation applique les stratégies AWS au cas de l'hôpital. Les horaires sont des observations fictives. Pour connaître les délais de votre système, mesurez un exercice adapté à sa charge de travail.
 
-- Déterminez quelle stratégie de DR correspond à un RPO, un RTO et un budget donnés.
-- Reconnaissez les services de chaque modèle : AWS Backup, Elastic Disaster Recovery, Aurora Global Database, tables globales DynamoDB, S3 CRR, Route 53.
-- Distinguez sauvegarde, réplication et haute disponibilité.
-- Planifiez les quotas, la capacité et les tests dans la Région de reprise.
-- Retenez que le pilot light maintient les données et services centraux actifs, tandis que le warm standby maintient une copie complète à échelle réduite.
+```oca-walkthrough
+{
+  "id": "saa-l-2-2b-dr-exercise",
+  "mode": "flow",
+  "platform": "AWS",
+  "title": "Mesurer les deux objectifs de reprise",
+  "caption": "Exercice hospitalier simulé à partir du livre blanc AWS sur la reprise après sinistre.",
+  "trademark": "AWS est une marque commerciale d'Amazon.com, Inc. ou de ses sociétés affiliées. OpenCert Academy n'est pas affiliée à AWS.",
+  "nodes": [
+    {
+      "id": "outage",
+      "label": "Interruption",
+      "sub": "14:00 UTC"
+    },
+    {
+      "id": "data",
+      "label": "Vérifier le point de reprise",
+      "sub": "13:56 UTC"
+    },
+    {
+      "id": "ready",
+      "label": "Ouvrir le point de terminaison de reprise",
+      "sub": "14:46 UTC"
+    },
+    {
+      "id": "client",
+      "label": "Terminer une réservation depuis le client",
+      "sub": "14:52 UTC"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Démarrer la mesure du RTO",
+      "note": "L'interruption débute à 14:00 UTC. Incluez le temps de détection et d'approbation.",
+      "activeNodes": [
+        "outage"
+      ]
+    },
+    {
+      "label": "Mesurer les données récupérées",
+      "note": "Le point de reprise vérifié est à 13:56 UTC. L'écart de quatre minutes permet de respecter le RPO de cinq minutes.",
+      "activeNodes": [
+        "data"
+      ]
+    },
+    {
+      "label": "Vérifier le point de terminaison de reprise",
+      "note": "À 14:46 UTC, l'équipe vérifie une écriture dans la Région de reprise et autorise la bascule du trafic.",
+      "activeNodes": [
+        "ready"
+      ]
+    },
+    {
+      "label": "Mesurer la restauration du service",
+      "note": "À 14:52 UTC, la sonde externe termine une réservation au niveau de service convenu. Le RTO de 52 minutes respecte l'objectif d'une heure.",
+      "activeNodes": [
+        "client"
+      ]
+    }
+  ]
+}
+```
 
-## Résumé
+Avant la bascule du trafic, vérifiez le point de reprise, le point de terminaison en écriture et les dépendances opérationnelles. Testez la modification Route 53 avec un client qui utilise son résolveur DNS normal. Certains clients peuvent conserver en cache une réponse précédente. Vérifiez comment empêcher les écritures vers l'ancien site primaire après l'interruption. Réconciliez les écritures déjà acceptées avant de rétablir le trafic vers ce site. Vérifiez la capacité, les quotas Régionaux et les accès de partenaires dans l'environnement de reprise.
 
-- Le RPO mesure la perte de données tolérable. Le RTO mesure le temps d'indisponibilité tolérable.
-- Les quatre modèles sont la sauvegarde et restauration, le pilot light, le warm standby et l'actif-actif.
-- Un RPO et un RTO plus bas exigent une réplication plus continue et davantage de capacité active, et coûtent plus cher.
-- Elastic Disaster Recovery réplique les serveurs en continu pour une reprise rapide.
-- Les sauvegardes dans un compte et une Région distincts protègent contre la suppression et les rançongiciels.
-- Testez régulièrement le basculement et le retour arrière.
+Si l'exercice suivant restaure le service en 43 minutes avec un point de reprise de 13:52, le RTO d'une heure est respecté et le RPO de cinq minutes est dépassé de trois minutes. Examinez l'intervalle entre la dernière copie disponible et l'interruption. Augmenter la capacité web peut accélérer la remise en service. Réduire la perte de données demande de revoir leur capture et leur récupération.
+
+:::exam-lens Relier le coût et le travail de reprise aux exigences
+Si le scénario permet plusieurs heures pour recréer un environnement, vérifiez si les points de reprise planifiés répondent à la perte de données admise. Pour un délai plus court, identifiez les composants déjà actifs et ceux à démarrer ou à redimensionner. Comparez les données récupérées et une opération client terminée à leurs objectifs respectifs.
+:::

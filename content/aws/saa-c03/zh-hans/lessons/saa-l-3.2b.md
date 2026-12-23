@@ -16,7 +16,7 @@ summary: "为批处理、分析与事件驱动工作负载选择合适的托管�
 
 | 工作负载形态 | 服务 | 原因 |
 |---|---|---|
-| 短时、事件触发、突发、15 分钟以内 | AWS Lambda | 无需管理服务器，按请求扩展 |
+| 短时、事件触发、突发、按需 Event Functions 最长 30 分钟 | AWS Lambda | 无需管理服务器，按请求扩展 |
 | 长期运行的容器服务 | 基于 Fargate 的 ECS 或 EKS | 无需管理节点，无运行时长限制 |
 | 由大量独立作业、容器或脚本组成的队列，需批处理调度 | AWS Batch | 提供作业队列、调度与容量管理 |
 | 大数据框架（Spark、Hive、Presto、Hadoop） | Amazon EMR | 托管集群、EMR Serverless、EMR on EKS |
@@ -76,7 +76,7 @@ aws emr-serverless start-job-run --application-id 00abc123 --execution-role-arn 
 
 ## 常见误区
 
-- **在 Lambda 上运行长时作业。** Lambda 的执行上限为 15 分钟。请改用 Batch、Fargate 或 EMR。
+- **在 Lambda 上运行长时作业。** 按需 Lambda Event Functions 每次调用最多运行 30 分钟。在 Lambda Managed Instances 上，符合条件的异步调用和事件源映射调用最多运行 90 分钟。对于需要更长时间连续运行的作业，可以比较 Batch、Fargate 和 EMR。
 - **沿用默认的 128 MB 内存。** 这同时会限制 CPU 性能。请测试更大的内存规格。
 - **为夜间作业维持常驻 EMR 集群。** 请使用瞬态集群或 EMR Serverless。
 - **忽略并发限制。** 事件突发可能会耗尽账户级并发配额并导致其他函数遭到限流。

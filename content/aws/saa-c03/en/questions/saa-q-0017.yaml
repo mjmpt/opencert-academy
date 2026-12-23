@@ -6,7 +6,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A video processing step takes about 40 minutes per file. The team wants to avoid managing servers."
+scenario: "A video transcode takes about 100 uninterrupted minutes per file. The team wants to run its existing container image without managing EC2 instances."
 question: "Which compute option fits?"
 options:
   - { id: a, text: "AWS Lambda" }
@@ -15,16 +15,20 @@ options:
   - { id: d, text: "Amazon SNS" }
 answer: [b]
 explanation:
-  correct: "Fargate runs containers without servers and has no 15-minute limit, so it fits long-running jobs."
+  correct: "An ECS task on Fargate can run the video container for the required duration without the team managing EC2 instances."
   wrong:
-    a: "Lambda functions run for at most 15 minutes."
+    a: "On-demand Lambda Event Functions can run for up to 30 minutes per invocation. Eligible asynchronous and event source mapping invocations on Lambda Managed Instances can run for up to 90 minutes. Both limits are below the required duration."
     c: "API Gateway fronts APIs; it does not run long jobs."
     d: "SNS delivers messages."
 sources:
   - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
     title: "AWS Fargate for Amazon ECS"
-    checked: 2026-11-22
+    checked: 2026-12-23
     expect: ["fargate"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+    title: "Lambda quotas"
+    checked: 2026-12-23
+    expect: ["30 minutes", "90 minutes"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

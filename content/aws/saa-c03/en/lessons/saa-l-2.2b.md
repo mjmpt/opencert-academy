@@ -5,118 +5,115 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-2.2]
 lang: en
 title: "Disaster recovery strategies: RPO, RTO and the four DR patterns"
-summary: "Select a disaster recovery strategy from recovery time and recovery point objectives, and design backup and restore, pilot light, warm standby and active-active."
+summary: "Choose a recovery strategy and verify its recovery point and service restoration time during a Regional exercise."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html
     title: "Disaster recovery options in the cloud"
-    checked: 2026-11-23
+    checked: 2026-12-23
     expect: ["pilot light", "warm standby", "backup and restore"]
+  - url: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html
+    title: "Business continuity plan (BCP)"
+    checked: 2026-12-23
+    expect: ["recovery time objective", "recovery point objective"]
   - url: https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html
     title: "What is AWS Elastic Disaster Recovery?"
-    checked: 2026-11-23
-    expect: ["disaster recovery"]
-  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
-    title: "What is AWS Backup?"
-    checked: 2026-11-23
-    expect: ["backup plan", "vault"]
+    checked: 2026-12-23
+    expect: ["disaster recovery", "recovery instances"]
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html
+    title: "AWS Backup restore testing"
+    checked: 2026-12-23
+    expect: ["restore testing plan", "validation"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/backup/describe-restore-job.html
+    title: "AWS CLI reference: backup describe-restore-job"
+    checked: 2026-12-23
+    expect: ["--restore-job-id", "validationstatus"]
   - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
     title: "Configuring DNS failover"
-    checked: 2026-11-23
-    expect: ["failover"]
+    checked: 2026-12-23
+    expect: ["health check", "failover"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief The scheduling service has one hour to recover
+A hospital group runs appointment scheduling in Frankfurt. The business sets a recovery point objective of five minutes and a recovery time objective of one hour for a Regional outage. The current backup runs nightly and remains in Frankfurt. The recovery owner must select a strategy, measure one restored appointment from end to end and tell reception staff when accepting new bookings is safe.
+:::
 
-A hospital group runs its patient scheduling system in the Frankfurt Region. After a table-top exercise, the board asks three questions: how much data can we afford to lose, how long can scheduling be down, and what does each level of protection cost. The IT director gives a target: lose no more than five minutes of data and be back within one hour. The current plan is a nightly backup copied to the same Region.
+## Define the two clocks before designing the recovery site
 
-## What you need to know
+The recovery point objective (RPO) is the amount of data loss the business can tolerate, expressed as time before the disruption. If the simulated outage begins at 14:00 UTC, the five-minute target calls for recovering changes through at least 13:55. A record created at 13:57 in the recovery database is useful evidence only if earlier transactions are intact too. Put ordered markers in the training data, then check the latest recoverable point and look for gaps. Include both appointment details and any related events needed to finish an appointment.
 
-### RPO and RTO
+The recovery time objective (RTO) is the allowable elapsed time from interruption to restoration of an agreed level of service. Start its clock at 14:00 in the same example, even if an operator only notices the alarm at 14:06. The recovery time includes detection, decision, resource preparation, application checks and the client's return to service. Record the first time that an agreed booking workflow completes from the recovery Region under the required load. A database marked available is one step on that timeline.
 
-**Recovery point objective (RPO)** is the maximum acceptable amount of data loss measured in time. It determines how often data must be backed up or replicated. An RPO of five minutes means the latest copy can be at most five minutes old. **Recovery time objective (RTO)** is the maximum acceptable time between the outage and the restoration of service. It determines how much of the recovery must be automated and how much capacity is already running. RPO and RTO are business decisions. Lower values cost more. A workload may have different targets for different components.
+Write down the scope of each objective. A booking service may be allowed to defer reminder emails for half a day, while it has only an hour to restore appointments. The reminder queue then has its own recovery requirement and replay procedure. For a Regional outage, the recovery team also needs a copy of the infrastructure definition, application image, identity configuration and runbook that is available from the recovery environment.
 
-Disasters include natural events, large power or network failures, human error (a bad deployment or deleted data), malicious activity such as ransomware and Regional service impairments. Multi-AZ designs protect against AZ failures. Disaster recovery to another Region protects against Regional events. Backups with immutability protect against deletion and ransomware.
+## Decide how much must already be running
 
-### The four DR strategies
+Use the [AWS disaster recovery whitepaper](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html) to compare four arrangements. Actual RTO and RPO depend on the workload. Use measurements from exercises to decide whether the implementation meets the targets.
 
-The AWS disaster recovery whitepaper describes four patterns, in order of increasing cost and decreasing recovery time.
+| Strategy | What is present before the incident | Work required to serve users |
+|---|---|---|
+| Backup and restore | Recoverable data and a way to recreate the stack | Restore data, deploy the environment and test the application before directing users to it |
+| Pilot light | Replicated data and the core infrastructure needed to receive it | Deploy or start the application components, make the recovered data available, and scale |
+| Warm standby | A complete environment running at reduced capacity | Adapt data access for the recovery scenario and scale capacity for production demand |
+| Multi-site active/active | Multiple sites already handle production traffic | Redirect capacity and traffic as required, using the established write and consistency design |
 
-| Strategy | What runs in the DR Region | Typical RPO and RTO | Cost |
-|---|---|---|---|
-| Backup and restore | Nothing but backups (and infrastructure as code) | RPO hours, RTO 24 hours or more | Lowest |
-| Pilot light | Data replicated and core services such as databases running. Application servers off or not deployed | RPO minutes, RTO tens of minutes to hours | Low |
-| Warm standby | A scaled-down but fully functional copy running all the time | RPO seconds to minutes, RTO minutes | Medium |
-| Multi-site active-active | Full capacity in both Regions, both serving traffic | RPO near zero, RTO near zero | Highest |
+A pilot light leaves application components that must be activated before the site can process requests. A warm standby can already handle requests at reduced capacity. In a single-writer database design, the standby may be able to run reads and health checks with the normal writer still in the primary Region. When classifying the complete standby, check how the workload's required write path will be available. A replica that must be promoted before any booking can be accepted is still a recovery dependency worth timing. Multi-site active/active requires explicit ownership of writes or a data layer that supports the application's concurrency model. Sending traffic to two Regions by itself does not solve concurrent changes to the same appointment.
 
-At failover time, pilot light needs to start (or scale up) application servers. Warm standby needs only to scale up. Active-active only needs to shift traffic away from the failed Region.
+For the hospital, compare the cost of the standby fleet with the timing evidence from pilot light. If the team has already replicated data and can deploy capacity in 20 minutes during a practice run, time the rest of the workflow as well. A ten-minute decision, a ten-minute data recovery and twenty minutes of client checks leave the exercise at exactly one hour. Flow those timings into a runbook with an owner for each decision. Keep a reduced-capacity standby if the pilot light activation behaves too slowly or inconsistently in repeated rehearsals.
 
-### Building blocks for DR
+AWS Elastic Disaster Recovery continuously replicates source server data into a staging area and can launch recovery instances when needed. It helps when the recovery unit is a server. Measure the dependencies of the recovered server stack, including its access to shared services and how traffic reaches it. AWS Backup can automate scheduled backup and supported copy or restore operations. Replication keeps copies current, which can also propagate a mistaken deletion. Recovery points provide a historical state for the team to inspect and restore.
 
-- **Data replication**: S3 Cross-Region Replication, RDS cross-Region read replicas, Aurora Global Database (typical replication lag under a second and managed Regional failover), DynamoDB global tables (multi-active replication), EBS snapshot copies, EFS replication, FSx replication.
-- **Backups**: AWS Backup with cross-Region and cross-account copy and a locked vault.
-- **Server replication**: **AWS Elastic Disaster Recovery (DRS)** continuously replicates servers (physical, virtual or EC2) to a low-cost staging area and launches recovery instances on demand, with an RPO in seconds and an RTO in minutes. It supports on-premises to AWS and Region to Region.
-- **Infrastructure as code**: CloudFormation or Terraform to recreate the environment quickly. StackSets deploy to many accounts and Regions.
-- **Traffic management**: Route 53 failover, weighted or latency routing with health checks. Global Accelerator can shift traffic across Regions without waiting for DNS TTLs. Route 53 Application Recovery Controller coordinates failover.
-- **Configuration and secrets**: replicate AMIs, parameters, secrets (Secrets Manager multi-Region replicas) and KMS keys (multi-Region keys).
+## Read the restore test record and check the application
 
-### Choosing a strategy
-
-Start from the RPO and RTO, then check the cost. If the RTO is hours and the RPO is a day, backup and restore may be enough. If the RPO is minutes and the RTO under an hour, pilot light or warm standby with database replication fits. If the business cannot tolerate even minutes, use active-active, accepting the complexity of data consistency (for example DynamoDB global tables or Aurora Global Database with write forwarding). Also consider **service quotas** in the DR Region: you must have quota and capacity, which is why some teams use On-Demand Capacity Reservations in the DR Region.
-
-### Testing
-
-A plan not tested is a hope. Run regular failover exercises, test restores from backup, measure the actual RTO and RPO, and keep runbooks in a place that stays available when the primary Region is down. Automate failback.
-
-## How it works in practice
-
-For the hospital group (RPO 5 minutes, RTO 1 hour) choose **pilot light or warm standby**. A sensible design:
-
-1. In the primary Region (Frankfurt) keep the three-AZ architecture.
-2. In a second Region (Ireland) create an Aurora Global Database secondary cluster, a replica of the S3 bucket with CRR, a copy of AMIs and the stack defined with CloudFormation.
-3. Keep a minimal warm standby: one small application instance and the ALB in Ireland, with the Auto Scaling group at a minimum of 1 and a prepared launch template.
-4. Create a Route 53 failover record with a health check on the primary ALB, and a runbook for promoting the database.
-5. On failure: promote the secondary Aurora cluster, scale the ASG to production size (raise the minimum), and let Route 53 send traffic to Ireland.
+AWS Backup [restore testing](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html) can schedule restores from recovery points for supported resources. It records the jobs and their completion times. Separate optional validation can report whether the restored data passed your checks. If you have an existing restore testing job in a sandbox, use the same Region as the job to inspect it. The command below uses the [AWS CLI reference](https://docs.aws.amazon.com/cli/latest/reference/backup/describe-restore-job.html) and projects selected fields. Replace the illustrative job ID. This is a read-only operation.
 
 ```bash
-# promote the Aurora secondary Region during a disaster
-aws rds failover-global-cluster --global-cluster-identifier scheduling-global \
-  --target-db-cluster-identifier arn:aws:rds:eu-west-1:111122223333:cluster:scheduling-ie \
-  --allow-data-loss
-
-# scale up the standby application tier
-aws autoscaling update-auto-scaling-group --auto-scaling-group-name sched-ie \
-  --min-size 6 --desired-capacity 6
+restore_job_id='11111111-2222-4333-8444-555555555555'
+aws backup describe-restore-job --region eu-west-1 \
+  --restore-job-id "$restore_job_id" \
+  --query '{Status:Status,ValidationStatus:ValidationStatus,CreationDate:CreationDate,CompletionDate:CompletionDate}' \
+  --output json
 ```
 
-Also copy backups to a locked vault in a separate account, because replication copies mistakes and ransomware as faithfully as good data. Run a game day each quarter and record the measured RTO.
+Record the job creation and completion timestamps. Then inspect the validation result, when one was submitted, alongside the actual data checks. Run those checks against the isolated restored resource before the validation window ends and the test resources become eligible for cleanup. Use synthetic appointment data. Confirm that known marker records are present, that the scheduling application can open them, and that a disposable booking can be created and read back if the test resource supports that operation. Keep the recovered record timestamp and the time of the successful booking in the exercise record.
 
-## Common pitfalls
+If the job succeeds and validation fails, use the validation evidence to decide whether the problem is data selection, a missing dependency or application configuration. A test job can also fail before any application check runs. In that case, gather the restore job error and compare the required resource configuration and recovery point with the next attempt.
 
-- **Treating replication as backup.** A deleted or encrypted record replicates too. Keep point-in-time backups.
-- **Skipping quotas in the DR Region.** You cannot launch 200 instances if the quota is 20.
-- **Relying on console steps during a disaster.** Automate and test runbooks.
-- **Choosing active-active without a data strategy.** Conflicting writes need clear rules.
-- **Setting RPO and RTO by guess.** Get them from the business with cost trade-offs.
-- **Forgetting dependencies.** DNS, identity, secrets and certificates must exist in the DR Region too.
+## Calculate the result of a Regional exercise
 
-## Exam focus
+This simulated exercise applies the AWS disaster recovery patterns to the hospital ticket. The timestamps represent observations from one fictional rehearsal. They do not predict AWS service recovery times.
 
-- Compute which DR strategy matches a given RPO and RTO and budget.
-- Recognize the services for each pattern: AWS Backup, Elastic Disaster Recovery, Aurora Global Database, DynamoDB global tables, S3 CRR, Route 53.
-- Distinguish backup, replication and high availability.
-- Plan for quotas, capacity and testing in the recovery Region.
-- Know that pilot light keeps data and core services running, warm standby keeps a scaled-down full copy.
+```oca-walkthrough
+{
+  "id": "saa-l-2-2b-dr-exercise",
+  "mode": "flow",
+  "platform": "AWS",
+  "title": "Measure the two recovery objectives",
+  "caption": "Simulated hospital rehearsal based on the AWS disaster recovery whitepaper.",
+  "trademark": "AWS is a trademark of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "nodes": [
+    {"id": "outage", "label": "Outage", "sub": "14:00 UTC"},
+    {"id": "data", "label": "Verify recovery point", "sub": "13:56 UTC"},
+    {"id": "ready", "label": "Open recovery endpoint", "sub": "14:46 UTC"},
+    {"id": "client", "label": "Complete client booking", "sub": "14:52 UTC"}
+  ],
+  "steps": [
+    {"label": "Start the RTO clock", "note": "The interruption begins at 14:00 UTC. Keep detection and approval time in the measurement.", "activeNodes": ["outage"]},
+    {"label": "Measure the recovered data", "note": "The verified recovery point is 13:56 UTC. The four-minute gap meets the five-minute RPO.", "activeNodes": ["data"]},
+    {"label": "Check the recovery endpoint", "note": "At 14:46 UTC the team verifies a write in the recovery Region and enables traffic cutover.", "activeNodes": ["ready"]},
+    {"label": "Measure restoration", "note": "At 14:52 UTC the external probe completes a booking at the agreed service level. The 52-minute RTO meets the one-hour objective.", "activeNodes": ["client"]}
+  ]
+}
+```
 
-## Summary
+Before routing users, check the selected point in time, the writable endpoint and the surviving dependencies. Rehearse the Route 53 change from a client that uses its normal DNS resolver. Some clients can have their previous DNS answer cached. Also review how operators will prevent appointment writes to the former primary after the outage and reconcile any already accepted writes before routing traffic back. Site readiness includes application capacity, relevant Regional service quotas and any partner access controls on the recovery path.
 
-- RPO measures tolerable data loss. RTO measures tolerable downtime.
-- The four patterns are backup and restore, pilot light, warm standby and active-active.
-- Lower RPO and RTO need more continuous replication and running capacity, and cost more.
-- Elastic Disaster Recovery replicates servers continuously for fast recovery.
-- Backups in a separate account and Region protect against deletion and ransomware.
-- Test failover and failback regularly.
+If a later exercise restores service in 43 minutes with a recovered point at 13:52, the result meets the one-hour RTO and misses the five-minute RPO by three minutes. The team should investigate the gap between the latest available copy and the outage. Buying more web capacity could improve the time to serve traffic, while the stale recovery point calls for work on data capture and recovery instead.
+
+:::exam-lens Match cost and recovery work to the requirements
+When the question permits hours to recreate a stack, identify whether scheduled recovery points meet the data loss target. For a tighter service target, ask which components already run at the recovery site and which must start or scale. Measure the recovered data and a completed client workflow against their separate objectives.
+:::

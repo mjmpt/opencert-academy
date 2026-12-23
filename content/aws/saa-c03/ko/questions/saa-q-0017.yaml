@@ -1,7 +1,7 @@
 id: saa-q-0017
 exam: saa-c03
 lang: ko
-scenario: "비디오 처리 단계는 파일당 약 40분이 걸립니다. 팀은 서버 관리를 피하고 싶습니다."
+scenario: "동영상 트랜스코딩에는 파일마다 약 100분의 연속 실행이 필요합니다. 팀은 EC2 인스턴스를 관리하지 않고 기존 컨테이너 이미지를 실행하려고 합니다."
 question: "어느 컴퓨팅 옵션이 적합합니까?"
 options:
   - { id: a, text: "AWS Lambda" }
@@ -9,8 +9,8 @@ options:
   - { id: c, text: "Amazon API Gateway" }
   - { id: d, text: "Amazon SNS" }
 explanation:
-  correct: "Fargate는 서버 없이 컨테이너를 실행하며 15분 제한이 없으므로 장기 실행 작업에 적합합니다."
+  correct: "Fargate의 Amazon ECS 태스크는 팀이 EC2 인스턴스를 관리하지 않아도 필요한 시간 동안 동영상 처리 컨테이너를 실행할 수 있습니다."
   wrong:
-    a: "Lambda 함수는 최대 15분 동안만 실행됩니다."
+    a: "온디맨드 Lambda Event Functions는 호출당 최대 30분 실행할 수 있습니다. Lambda Managed Instances의 적격 비동기 호출과 이벤트 소스 매핑 호출은 최대 90분 실행할 수 있습니다. 두 한도 모두 필요한 실행 시간보다 짧습니다."
     c: "API Gateway는 API 앞단에 위치할 뿐 장기 실행 작업을 수행하지 않습니다."
     d: "SNS는 메시지를 전달합니다."

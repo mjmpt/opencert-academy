@@ -5,120 +5,94 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-2.2]
 lang: en
 title: "Resilient data tier: RDS Multi-AZ, Aurora, DynamoDB, S3 durability and RDS Proxy"
-summary: "Choose the database and storage options that keep data available and durable across failures, and use proxies to protect the database during failover."
+summary: "Choose data protection and failover options, then verify that the application can reconnect and protect committed orders."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
-    title: "Multi-AZ DB instance deployments"
-    checked: 2026-11-23
+    title: "Configuring and managing a Multi-AZ deployment for Amazon RDS"
+    checked: 2026-12-23
     expect: ["multi-az", "standby"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html
+    title: "High availability for Amazon Aurora"
+    checked: 2026-12-23
+    expect: ["six storage nodes", "replica"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html
+    title: "Amazon Aurora endpoint connections"
+    checked: 2026-12-23
+    expect: ["reader endpoint", "describe-db-clusters"]
   - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html
     title: "Using Amazon Aurora Global Database"
-    checked: 2026-11-23
-    expect: ["global database"]
+    checked: 2026-12-23
+    expect: ["global database", "switchover"]
   - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html
-    title: "Global tables (DynamoDB)"
-    checked: 2026-11-23
-    expect: ["global tables"]
+    title: "DynamoDB global tables"
+    checked: 2026-12-23
+    expect: ["multi-region eventual consistency", "multi-region strong consistency"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html
+    title: "Enable point-in-time recovery in DynamoDB"
+    checked: 2026-12-23
+    expect: ["recoveryperiodindays", "35 days"]
   - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
     title: "Amazon RDS Proxy"
-    checked: 2026-11-23
-    expect: ["rds proxy"]
+    checked: 2026-12-23
+    expect: ["rds proxy", "pinning"]
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html
-    title: "Data protection and durability in Amazon S3"
-    checked: 2026-11-23
-    expect: ["durab"]
+    title: "Data protection in Amazon S3"
+    checked: 2026-12-23
+    expect: ["99.999999999%", "availability"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "synchronously replicates"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Orders stayed offline after the database restarted
+A retailer has a stateless web tier and a single RDS for MySQL database. During maintenance the database restarts. Web servers open connections at once and checkout stays unavailable for 20 minutes. The team must shorten recovery from a database instance failure while preserving committed orders. It also needs to prove that a later restore can recover from a mistaken bulk update.
+:::
 
-An e-commerce platform has a stateless application tier that scales well, but the order database is a single RDS MySQL instance. During a maintenance event the database restarted and the application opened thousands of new connections, which kept it down for 20 minutes. Order history is in S3 and a session table in DynamoDB. The team wants failover in about a minute without manual action and no loss of committed orders.
+## Give each data store a recovery requirement
 
-## What you need to know
+An order row represents a transaction that must survive a failed database host. A session can have a different recovery requirement if the customer can sign in again. An invoice object needs durable retention and a way to retrieve a previous version when an operator overwrites it. Start with a separate loss and recovery expectation for each item. This makes it possible to compare a storage policy with the actual behavior expected by the business.
 
-### Durability versus availability
+Durability concerns whether the stored bytes survive. Availability concerns whether a request for those bytes succeeds when it is made. Amazon S3 Standard is designed for 99.999999999 percent durability and 99.99 percent availability over a year. S3 Standard can sustain the loss of an entire AZ. S3 One Zone-IA stores data redundantly within one AZ and fits data the team can recreate if that AZ is lost. For the retailer's invoice history, choose a class that meets the AZ requirement and enable S3 Versioning if the team needs older versions after an overwrite. Test how an operator locates and restores a previous version. Retention and deletion controls are separate choices based on what the invoice archive must preserve.
 
-**Durability** is the chance that stored data survives. **Availability** is whether you can access it right now. Amazon S3 is designed for 99.999999999 percent (11 nines) durability by storing data redundantly across multiple devices and at least three AZs for most storage classes (S3 One Zone-IA uses one AZ). Availability designs are different per class. EBS volumes are replicated within their AZ, so an AZ failure can still make a volume unreachable. Use snapshots (stored in S3) and multi-AZ designs for resilience.
+An EC2 instance with a single-AZ EBS volume remains subject to that volume's AZ boundary. A snapshot provides a recovery point that the team can use to create another volume. Mounting a volume from a snapshot does not replay orders created after that recovery point. Supported gp3 and io2 Multi-AZ volumes can synchronously replicate to a standby AZ. The [EBS Multi-AZ volume guide](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html) explains how to fail over the volume, mount it on a standby instance and restart the application. The standby replica cannot be used for reads or writes until failover. If several instances need live shared files across AZs, evaluate a Regional Amazon EFS file system or an appropriate Multi-AZ Amazon FSx deployment for the protocol the application supports.
 
-### RDS Multi-AZ
+## Select the database layout and the endpoint
 
-In an RDS **Multi-AZ instance deployment** a primary instance has a **synchronous** standby in another AZ. Writes are committed on both, there is no replication lag and failover happens automatically on instance failure, AZ failure, OS patching or a storage problem. The DNS endpoint flips to the standby, usually within a couple of minutes. The standby does not serve reads in this mode, it exists for availability. There is also a **Multi-AZ DB cluster** deployment (for MySQL and PostgreSQL) with one writer and two readable standbys in different AZs, which offers faster failover and read scaling. Backups and point-in-time restore protect against logical errors, which Multi-AZ does not.
+An RDS Multi-AZ DB instance deployment has one synchronous standby in a different AZ. RDS can fail over to that standby. Application reads use the primary database because the standby exists for failover. If the requirement includes serving reads from standby instances, an RDS Multi-AZ DB cluster for supported engines provides a writer and two readable standbys in three AZs. Check the engine, version and Region before choosing that option. An asynchronous read replica is another way to offload reads, with its own replication lag and promotion behavior.
 
-### Amazon Aurora
+Aurora replicates the cluster volume across storage nodes in multiple AZs even if the cluster has only one DB instance. For compute failover, place an Aurora Replica in a different AZ from the writer. Aurora can promote an existing replica. Without one it may need to create a replacement DB instance, which takes longer. Use the cluster endpoint for order writes. It connects to the current writer and allows applications to reconnect with the same endpoint after a promotion. Use the reader endpoint for reporting that can tolerate replica lag. It balances connections to replicas, so a client holding one persistent connection should not expect every query to move to a different replica.
 
-Aurora stores data in a shared cluster volume that is replicated six ways across three AZs and self-heals. Instances (one writer and up to many Aurora Replicas) attach to the volume. If the writer fails, an Aurora Replica is promoted, typically in under a minute, and with no replicas Aurora creates a new instance, which takes longer. Applications use the **cluster endpoint** for writes and the **reader endpoint** for load-balanced reads. **Aurora Global Database** replicates to up to several secondary Regions with typical lag under a second, supports cross-Region failover and local reads in each Region. **Aurora Serverless v2** scales capacity in fine steps for variable workloads. **Backtrack** (for Aurora MySQL) rewinds a database in place without restoring from a backup.
+An Aurora Global Database adds secondary Regions for reads and disaster recovery. Replication from the primary Region is asynchronous. A planned switchover and an unplanned failover are different operations. For an outage exercise, determine the latest recovered transaction and time to resume writes in the selected Region. A storage design that provides high availability inside the primary Region has a different failure boundary from this cross-Region design.
 
-### Amazon DynamoDB
+## Inspect the connection configuration before testing failover
 
-DynamoDB replicates data across three AZs in a Region automatically and offers a high availability SLA. **Point-in-time recovery** restores a table to any second in the last 35 days. **On-demand backups** keep full copies. **Global tables** replicate across Regions with multi-active writes (last writer wins), which gives low-latency local access and Regional resilience with an RPO of about a second. **Streams** capture item changes. For caching, DAX sits in front.
-
-### RDS Proxy and connection management
-
-A database has a finite number of connections, and each connection uses memory. When many application instances or Lambda functions open connections at once, the database can run out. **RDS Proxy** is a managed connection pooler between the application and RDS or Aurora. It keeps a pool of established connections and multiplexes application sessions on them. During a failover the proxy keeps application connections open and reconnects to the new primary, reducing failover time and avoiding the connection storm. It integrates with Secrets Manager and IAM authentication and can require TLS. It is placed in the same VPC and applications connect to the proxy endpoint. Use it for Lambda and for apps with many short-lived connections.
-
-### Storage and file resilience
-
-- **EFS** stores data across multiple AZs in a Region (or in one AZ with One Zone classes), and can replicate to another Region.
-- **FSx** offers Multi-AZ file systems for Windows File Server, ONTAP and OpenZFS options.
-- **EBS** snapshots can be copied across Regions. Multi-Attach (io1 and io2 volumes) lets a few Nitro instances in the same AZ share a volume for clustered applications.
-- **S3**: versioning, replication (CRR and SRR) and Object Lock add protection against deletion, and the multi-AZ storage classes give resilience to an AZ loss.
-
-### Choosing
-
-| Requirement | Option |
-|---|---|
-| Relational, automatic AZ failover, same engine | RDS Multi-AZ |
-| Faster failover, higher read scale, cloud-native | Aurora with replicas |
-| Cross-Region relational DR with low RPO | Aurora Global Database or cross-Region read replica |
-| Key-value, multi-Region active-active | DynamoDB global tables |
-| Many short-lived connections or Lambda | RDS Proxy |
-| Shared file system across AZs | EFS or FSx Multi-AZ |
-
-## How it works in practice
-
-Fix the e-commerce database:
-
-1. Convert the MySQL instance to Aurora MySQL with a writer in AZ a and one reader in AZ b (use a snapshot restore or an Aurora read replica of the RDS instance and promote it).
-2. Create an RDS Proxy for the cluster with the credentials in Secrets Manager. The application connects to the proxy endpoint with TLS.
-3. Point read-only reports at the reader endpoint.
-4. Enable point-in-time backup retention of 14 days and copy snapshots to another Region with AWS Backup.
-5. Enable DynamoDB point-in-time recovery on the session table, and convert it to a global table if sessions must survive a Regional loss.
-6. Test failover from the console or CLI during a quiet window and measure the recovery time:
+The [Aurora endpoint guide](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html#Aurora.Endpoints.Viewing) shows how to retrieve endpoint attributes using `describe-db-clusters`. This read-only version limits the inspection to one sandbox cluster and selects its endpoints and members. Replace `orders-training` and the Region with the values from the sandbox.
 
 ```bash
-aws rds failover-db-cluster --db-cluster-identifier orders-cluster
-aws dynamodb update-continuous-backups --table-name sessions \
-  --point-in-time-recovery-specification PointInTimeRecoveryEnabled=true
+aws rds describe-db-clusters --region eu-west-1 \
+  --db-cluster-identifier orders-training \
+  --query 'DBClusters[0].{Endpoint:Endpoint,ReaderEndpoint:ReaderEndpoint,Members:DBClusterMembers[].{Instance:DBInstanceIdentifier,Writer:IsClusterWriter}}' \
+  --output json
 ```
 
-The application should reconnect with retries and exponential backoff, so a failover is a short pause instead of an outage.
+Record the member marked as the writer and the endpoints before the exercise. After an approved failover in the sandbox, inspect the output again. Check that the selected member now has the writer role and that the application's connection configuration still uses the cluster endpoint or its intended proxy. Record which instance and AZ hosted each member. The member list alone cannot establish that the database instances were placed in separate AZs or that the customer-facing checkout recovered.
 
-## Common pitfalls
+RDS Proxy pools and reuses database connections. This can prevent a burst of short-lived application connections from exhausting the database and can reduce disruption when connections need to move to a new writer. Some application behaviors pin a client session to a database connection. Measure the connection count and pinning behavior with the real driver and query pattern before assuming that every request can share a small pool. A transaction that was interrupted can still return an error. When its outcome is uncertain, look up the order's stable client submission ID before retrying. Keep a database constraint to prevent two orders with the same submission ID.
 
-- **Treating Multi-AZ standby as a read replica.** In the instance deployment it serves no reads.
-- **Expecting Multi-AZ to cover accidental deletes.** Use backups, point-in-time recovery and snapshots.
-- **Hardcoding instance endpoints.** Use the cluster, reader and proxy endpoints so failover is transparent.
-- **Letting Lambda connect directly to a small database.** Use RDS Proxy.
-- **Confusing durability with availability.** Eleven nines of durability does not mean the data is reachable during an outage.
-- **Ignoring replication lag in cross-Region designs.** It sets your real RPO.
+Consider a checkout that records the order and then loses its database connection before the driver receives the commit acknowledgement. If the retry uses the same submission ID, the service can verify whether the order exists and return that result to the shopper. If the reporting replica is behind, a lookup there can miss the newly committed order. Use the writer endpoint for the outcome check. Instrument errors separately for connection acquisition and transaction execution so the exercise shows whether the application is being delayed by a connection pool, a promotion or a busy query.
 
-## Exam focus
+## Separate failover, replication and point-in-time recovery
 
-- Choose RDS Multi-AZ, Aurora and DynamoDB global tables for stated availability and RPO needs.
-- Distinguish Multi-AZ (availability) from read replicas (performance).
-- Use RDS Proxy to handle connection storms and shorten failover impact.
-- Know the S3 durability design and when replication or versioning is needed.
-- Recognize point-in-time recovery windows and backup features.
+For DynamoDB sessions that need access in multiple Regions, decide on the consistency mode for global tables at creation. Multi-Region eventual consistency (MREC) replicates asynchronously and resolves concurrent changes to an item with last-writer-wins behavior. Multi-Region strong consistency (MRSC) is a distinct option with requirements for the replica arrangement and Regions. Verify supported Regions and ensure the application's operations and latency budget fit the selected mode. A single-Region session table can still use DynamoDB point-in-time recovery (PITR). Configure a recovery window from 1 to 35 days. When restoring to a new table, test how the application will reach the new table and confirm its required settings before serving requests.
 
-## Summary
+A bad SQL update can be reflected in the redundant database copies almost immediately. Rehearse restoring a known point before an intentionally bad training update in an isolated database. Compare a sample of order IDs and totals with the expected values. In the separate failover exercise, capture the time of the last successfully acknowledged order, the first reconnection, the first successful post-failure write and the number of duplicate submissions. This produces separate evidence for the infrastructure recovery, the data recovery and the customer's experience.
 
-- RDS Multi-AZ gives synchronous standby and automatic failover. It does not serve reads in the instance mode.
-- Aurora uses a six-copy shared volume, fast replica promotion and Global Database for Regional DR.
-- DynamoDB is multi-AZ by default, with point-in-time recovery for 35 days and multi-active global tables.
-- RDS Proxy pools connections and smooths failovers.
-- S3 durability is eleven nines. Versioning and replication protect against logical loss.
-- Use endpoints that follow failover, and retry with backoff.
+:::exam-lens Choose the mechanism for the failure described
+Use a standby deployment for automatic failover, a readable replica or reader endpoint for read traffic, and a recovery point for logical data loss. Add RDS Proxy when connection pressure is part of the failure. Ask whether the desired resilience must span AZs or whole Regions before choosing the database mode.
+:::

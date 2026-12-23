@@ -5,124 +5,128 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-2.1]
 lang: en
 title: "Scaling and load balancing: Auto Scaling, ELB types and scaling strategies"
-summary: "Choose horizontal or vertical scaling, configure Auto Scaling policies and pick the right Elastic Load Balancing type."
+summary: "Choose a scaling signal and load balancer, then verify that new capacity arrives before a ticket sale needs it."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
     title: "What is Amazon EC2 Auto Scaling?"
-    checked: 2026-11-23
-    expect: ["auto scaling group"]
-  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html
-    title: "Dynamic scaling for Amazon EC2 Auto Scaling"
-    checked: 2026-11-23
-    expect: ["target tracking", "step scaling"]
-  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html
-    title: "What is Elastic Load Balancing?"
-    checked: 2026-11-23
-    expect: ["application load balancer", "network load balancer", "gateway load balancer"]
-  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html
-    title: "What is an Application Load Balancer?"
-    checked: 2026-11-23
-    expect: ["target group"]
+    checked: 2026-12-23
+    expect: ["desired capacity", "auto scaling group"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+    title: "Target tracking scaling policies for Amazon EC2 Auto Scaling"
+    checked: 2026-12-23
+    expect: ["albrequestcountpertarget", "resourcelabel"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/examples-scaling-policies.html
+    title: "Example scaling policies for the AWS CLI"
+    checked: 2026-12-23
+    expect: ["put-scaling-policy", "disablescalein"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html
+    title: "Set the default instance warmup for an Auto Scaling group"
+    checked: 2026-12-23
+    expect: ["health check grace period", "instance warmup"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html
+    title: "Scheduled scaling for Amazon EC2 Auto Scaling"
+    checked: 2026-12-23
+    expect: ["scheduled action", "desired capacity"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html
+    title: "How Elastic Load Balancing works"
+    checked: 2026-12-23
+    expect: ["cross-zone load balancing", "availability zone"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html
+    title: "What is a Network Load Balancer?"
+    checked: 2026-12-23
+    expect: ["static ip address", "elastic ip"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Ticket demand arrives before new servers are ready
+A concert ticket site stops responding at the start of a sale. Its single EC2 instance is saturated. The release ticket asks for multiple instances and enough capacity before customers arrive. The same company also runs a TCP game service whose partners need fixed addresses. The teams must choose a load balancer for each workload and test the scaling behavior against arrival times.
+:::
 
-A ticketing application runs on a single large EC2 instance. During on-sales the CPU hits 100 percent and the site stalls. An engineer proposes buying an even larger instance. The architect proposes several smaller instances behind a load balancer that add themselves when load rises and disappear when it falls, without a customer ever seeing an error page. A second requirement: a real-time gaming service on the same platform needs a load balancer that handles millions of TCP connections with static IP addresses.
+## Scale where a new copy can accept work
 
-## What you need to know
+Increasing an instance's size gives one server more CPU or memory. That can help a workload requiring a single process or a larger memory space. It leaves the instance as a single failure boundary. A stateless web tier can scale horizontally, adding targets across different AZs. Keep sessions or other state in shared services if a user must be able to move between targets. Check the downstream systems before increasing the maximum fleet size. More web instances can create more concurrent database connections and calls to the ticket inventory service.
 
-### Vertical and horizontal scaling
+An EC2 Auto Scaling group manages instance count between its minimum and maximum capacities. It tries to reach the desired capacity using the selected subnets and launch configuration. Use a launch template to define the AMI, instance type and configuration. Attach a target group to register instances with the load balancer, and enable the appropriate additional health checks if the group should replace instances that fail ELB health checks. Setting desired capacity to twelve is a request to bring the fleet there. It takes time to launch and prepare the instances, and AWS can encounter constraints such as capacity, quotas and unavailable subnet addresses.
 
-**Vertical scaling** (scale up) means a bigger instance: more CPU, memory or storage. It is simple but has an upper limit, requires a stop and start for most changes and leaves a single point of failure. **Horizontal scaling** (scale out) adds more copies of a component behind a load balancer. It has almost no ceiling, improves availability across AZs and works best for stateless tiers. Databases are the usual exception: they scale up first, and out through read replicas, sharding or distributed engines.
-
-### Amazon EC2 Auto Scaling
-
-An **Auto Scaling group (ASG)** maintains a fleet of EC2 instances between a minimum and maximum size, around a desired capacity. It replaces unhealthy instances, spreads them across the subnets (AZs) you choose and registers them with load balancer target groups. It launches from a **launch template**, which defines the AMI, instance type, security groups and user data. A mixed instances policy combines On-Demand and Spot capacity and several instance types.
-
-Scaling policies:
-
-| Policy | How it works | Use |
+| Need | Policy or action | What to measure |
 |---|---|---|
-| Target tracking | Keeps a metric near a target, such as 50 percent average CPU or 1,000 requests per target | The default choice, simplest to run |
-| Step scaling | Adds or removes capacity in steps depending on alarm size | Fine control over reactions |
-| Simple scaling | One adjustment per alarm, with a cooldown | Legacy, use the others |
-| Scheduled scaling | Changes capacity at set times | Predictable peaks such as a Monday morning |
-| Predictive scaling | Uses machine learning on history to scale ahead of demand | Regular daily or weekly cycles |
+| Maintain traffic per target near a tested level | Target tracking | Requests per target and request success as targets arrive |
+| Add more capacity for larger alarm breaches | Step scaling | Alarm thresholds, adjustment sizes and time to recover |
+| Start preparing for a sale at a known time | Scheduled scaling | Ready targets before customers arrive |
+| Prepare for a recurring load pattern based on history | Predictive scaling | Forecast quality, with dynamic controls for unexpected demand |
 
-Useful settings: **health checks** (EC2 status by default, ELB health checks when the group sits behind a load balancer), **warm-up** time so a new instance does not count toward metrics before it is ready, **cooldown** periods, **instance refresh** for rolling replacement after an AMI change, **lifecycle hooks** to run actions at launch or termination, and **warm pools** of pre-initialized instances for faster scale out. Good scaling metrics are CPU utilization, request count per target (`ALBRequestCountPerTarget`), and for queue workers the backlog per instance based on SQS queue depth.
+## Match the load balancer to the traffic
 
-Other services scale with **Application Auto Scaling**: ECS services, DynamoDB capacity, Aurora replicas, Lambda provisioned concurrency and more.
+Use an Application Load Balancer for an HTTP checkout that routes requests by hostname or path. It can forward checkout and inventory requests to different target groups. Use a Network Load Balancer for the TCP game traffic that requires stable addresses. An internet-facing NLB can use an Elastic IP address per enabled AZ. For a virtual network appliance which requires a Gateway Load Balancer integration, evaluate GWLB separately from the application and TCP service. Classic Load Balancer is a legacy option for existing deployments.
 
-### Elastic Load Balancing
+Cross-zone load balancing changes which targets an individual load balancer node can select. When it is disabled, that node only selects registered targets in its AZ. ALB enables cross-zone load balancing at the load balancer level, with target group settings that can override it for applicable groups. For NLB, inspect the setting and ensure availability and capacity in each enabled AZ. In either design, test the failure of one AZ at the traffic level the remaining targets must carry. Use the normal service DNS name for the test so the observed client path includes DNS and caching behavior.
 
-Elastic Load Balancing distributes traffic across targets in multiple AZs and checks their health. There are four types.
+## Apply a request count policy in a training group
 
-| Type | Layer | Strengths | Typical use |
-|---|---|---|---|
-| Application Load Balancer (ALB) | 7 (HTTP, HTTPS, gRPC) | Path and host routing, header and query rules, redirects, authentication with Cognito or OIDC, WebSockets, Lambda targets, WAF | Web apps, microservices, containers |
-| Network Load Balancer (NLB) | 4 (TCP, UDP, TLS) | Very high throughput and low latency, one static IP or Elastic IP per AZ, preserves the client IP, PrivateLink | Games, IoT, non-HTTP protocols, fixed IPs |
-| Gateway Load Balancer (GWLB) | 3 (IP packets, GENEVE) | Transparent insertion of third-party virtual appliances such as firewalls and inspection | Security appliances |
-| Classic Load Balancer | 4 and 7 | Legacy | Existing workloads only |
+Example 3 in the [AWS CLI scaling policy guide](https://docs.aws.amazon.com/autoscaling/ec2/userguide/examples-scaling-policies.html) uses `ALBRequestCountPerTarget` and disables scale-in for that policy. This adaptation uses a training target of 500 requests per minute per target. Use a load test to determine the appropriate value for the actual application. Save the JSON as `ticket-target-tracking.json` and replace the sample load balancer and target group parts in `ResourceLabel` with the corresponding ARN suffixes from the same existing ALB attachment.
 
-Features common to the family: **cross-zone load balancing** (on by default for ALB, optional for NLB, with possible data transfer charges), **connection draining** (deregistration delay) to finish in-flight requests, **sticky sessions** using cookies (use only when state cannot be externalized), TLS termination with ACM certificates and **health checks** at the target group level.
-
-### Scaling principles that make it work
-
-- Keep application servers **stateless**. Put sessions in ElastiCache or DynamoDB, files in S3 or EFS.
-- Scale on a metric that reflects the real bottleneck.
-- Spread across at least two AZs. Set the ASG to use subnets in each.
-- Test scale-in as carefully as scale-out. Termination must be graceful.
-- Remember downstream limits: databases and third-party APIs also need protection from a growing fleet.
-
-## How it works in practice
-
-For the ticketing application:
-
-1. Create a launch template from a golden AMI with the application installed and a user data script that starts it.
-2. Create an ALB across three public subnets with an HTTPS listener, an ACM certificate, and a target group with a health check on `/health`.
-3. Create an ASG across three private subnets: min 3, desired 3, max 30, attached to the target group, using ELB health checks.
-4. Add a target tracking policy on average CPU of 50 percent and another on `ALBRequestCountPerTarget` of 500.
-5. Add a scheduled action that raises the minimum to 12 thirty minutes before the known on-sale time.
-6. Create an NLB with Elastic IPs for the gaming service, TCP listener on the game port, and a target group of game servers.
-
-```bash
-aws autoscaling put-scaling-policy --auto-scaling-group-name tickets-asg \
-  --policy-name cpu50 --policy-type TargetTrackingScaling \
-  --target-tracking-configuration '{"PredefinedMetricSpecification":{"PredefinedMetricType":"ASGAverageCPUUtilization"},"TargetValue":50.0}'
-
-aws autoscaling put-scheduled-update-group-action --auto-scaling-group-name tickets-asg \
-  --scheduled-action-name onsale --start-time 2026-12-01T08:30:00Z --min-size 12
+```json
+{
+  "TargetValue": 500.0,
+  "PredefinedMetricSpecification": {
+    "PredefinedMetricType": "ALBRequestCountPerTarget",
+    "ResourceLabel": "app/ticket-training/778d41231b141a0f/targetgroup/ticket-web/943f017f100becff"
+  },
+  "DisableScaleIn": true
+}
 ```
 
-During a surge the ALB request count rises, target tracking adds instances, they pass the health check after warm-up and receive traffic. When the surge ends, scale-in removes instances after the deregistration delay.
+The following command creates or updates the policy in a sandbox. Use a group that already has the target group attached. Keep a cleanup or rollback record for the policy if the group is shared with another exercise.
 
-## Common pitfalls
+```bash
+aws autoscaling put-scaling-policy --region eu-west-1 \
+  --auto-scaling-group-name tickets-training \
+  --policy-name ticket-requests-scale-out \
+  --policy-type TargetTrackingScaling \
+  --target-tracking-configuration file://ticket-target-tracking.json
+```
 
-- **Scaling on the wrong metric.** CPU is meaningless for an I/O bound or queue-bound tier. Use request count or queue backlog.
-- **Sticky sessions as the state strategy.** An instance loss drops sessions and uneven load results.
-- **Using an ALB when static IPs are required.** ALB IPs change. Use NLB (or Global Accelerator in front).
-- **A single AZ in the ASG.** One AZ failure removes all capacity.
-- **Aggressive scale-in.** Short cooldowns cause flapping. Use target tracking and sensible warm-up.
-- **No instance warm-up or health grace period.** New instances are marked unhealthy and replaced in a loop.
+The ResourceLabel identifies the load balancer and its target group. A total request count cannot fall simply because the group doubled in size. Requests per target can fall when the group adds targets while total demand stays the same, which makes the metric suitable for target tracking when request work is reasonably uniform. If few requests are cheap and a small set performs expensive seat searches, compare how the metrics correlate with latency before choosing one. For queue workers, the age of the oldest job measures user wait while a metric such as backlog per running worker can reflect scaling pressure.
 
-## Exam focus
+Compare the target value with a capacity estimate. With a steady arrival rate of 6,000 requests per minute and twelve equally loaded, healthy targets, the average is 500 requests per minute per target. If three targets become unavailable, the remaining nine receive about 667 requests per minute each under the same simplifying assumptions. Choosing a target count of twelve therefore covers the average normal case. If the use case must survive three targets failing at the same time while keeping each surviving target near 500, provision at least fifteen before the failure. Check the estimate against observed distribution across AZs and the latency of the busiest endpoints.
 
-- Choose horizontal scaling for stateless tiers and know where vertical scaling remains.
-- Select the correct policy: target tracking, step, scheduled or predictive.
-- Match the load balancer type to the requirement: layer 7 routing, TCP with static IPs, appliance insertion.
-- Combine ASG, ELB health checks and multiple AZs for availability.
-- Scale workers on queue depth and keep tiers stateless.
+## Measure readiness before and after the peak
 
-## Summary
+This walkthrough is an illustrative sale rehearsal based on EC2 Auto Scaling target tracking and scheduled scaling. It shows a pre-sale capacity change followed by a response to actual demand.
 
-- Scale out stateless tiers and scale up databases until you need replicas or sharding.
-- Auto Scaling groups keep capacity between a minimum and maximum, across AZs, from a launch template.
-- Target tracking is the default policy. Scheduled and predictive scaling handle known patterns.
-- ALB routes at layer 7, NLB at layer 4 with static IPs, GWLB inserts appliances.
-- Use ELB health checks, warm-up and connection draining.
-- Pick scaling metrics that reflect the real bottleneck.
+```oca-walkthrough
+{
+  "id": "saa-l-2-1d-sale-capacity",
+  "mode": "flow",
+  "platform": "Amazon EC2 Auto Scaling",
+  "title": "Arrive at the on-sale time with ready targets",
+  "caption": "Simulated timeline using the AWS Auto Scaling scheduled scaling and target tracking guides.",
+  "trademark": "Amazon EC2 and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "nodes": [
+    {"id": "schedule", "label": "Schedule", "sub": "08:30 UTC"},
+    {"id": "ready", "label": "Verify healthy targets", "sub": "08:37 UTC"},
+    {"id": "sale", "label": "Tickets go on sale", "sub": "09:00 UTC"},
+    {"id": "drain", "label": "Drain after the sale", "sub": "11:00 UTC"}
+  ],
+  "steps": [
+    {"label": "Raise planned capacity", "note": "The scheduled action raises minimum and desired capacity before the known surge.", "activeNodes": ["schedule"]},
+    {"label": "Verify traffic readiness", "note": "The team confirms the warm targets can handle a synthetic checkout, then checks the capacity across AZs.", "activeNodes": ["ready"]},
+    {"label": "Track actual demand", "note": "The request metric can trigger additional scale-out up to the configured group limit.", "activeNodes": ["sale"]},
+    {"label": "Restore baseline carefully", "note": "The example policy only scales out. Lower the scheduled floor and use the planned capacity reduction after demand subsides.", "activeNodes": ["drain"]}
+  ]
+}
+```
+
+A target can pass its health check before it has completed every startup activity. Measure time from launch to stable performance, then set the default instance warmup accordingly. Grace periods and warmup cover different concerns. The health check grace period protects a new instance from premature replacement after entering service. Warmup affects how dynamic scaling incorporates new instances and can protect against premature scale-in. Confirm that targets become healthy and that the checkout stays within its latency budget during the transition.
+
+When the surge ends, verify that the scale-in plan preserves active work. A target group deregistration delay gives in-flight traffic time to finish. Check long connections and any background operations the server owns. Since the sample policy disables scale-in, the team needs a separate capacity reduction plan after the event. Changing the minimum later permits reduction. It does not by itself force the current fleet back to that minimum. Record who or what will set the new desired capacity and attend the post-sale checks.
+
+In the rehearsal record, include the requested desired capacity, the number of registered healthy targets and the result of a completed ticket transaction. These observations distinguish a delayed instance launch from an unhealthy application target and from a saturated downstream inventory service. Capture them at the same timestamps during scale-out and after the planned reduction. Change one scaling setting at a time so the next run shows whether it improved the readiness interval or the customer response.
+
+:::exam-lens Choose a scaling signal, a timing model and a protocol
+A schedule prepares for a known event. Target tracking adjusts to observed demand per unit of capacity. Select ALB for HTTP routing and NLB for the stated static-address TCP requirement. Verify usable targets, surviving AZ capacity and a completed customer request before deciding the design solved the incident.
+:::

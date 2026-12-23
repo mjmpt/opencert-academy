@@ -1,7 +1,7 @@
 id: saa-q-0017
 exam: saa-c03
 lang: zh-hans
-scenario: "一个视频处理步骤每个文件大约需要 40 分钟。团队希望避免管理服务器。"
+scenario: "每个视频文件的转码需要连续运行约 100 分钟。团队希望运行现有的容器镜像，无需管理 EC2 实例。"
 question: "哪种计算选项合适？"
 options:
   - { id: a, text: "AWS Lambda" }
@@ -9,8 +9,8 @@ options:
   - { id: c, text: "Amazon API Gateway" }
   - { id: d, text: "Amazon SNS" }
 explanation:
-  correct: "Fargate 无需管理服务器即可运行容器，且没有 15 分钟的时间限制，因此适合长时间运行的任务。"
+  correct: "Amazon ECS 可以在 Fargate 上运行视频容器任务，满足所需的运行时间，团队也无需管理 EC2 实例。"
   wrong:
-    a: "Lambda 函数单次最多只能运行 15 分钟。"
+    a: "按需 Lambda Event Functions 每次调用最多运行 30 分钟。在 Lambda Managed Instances 上，符合条件的异步调用和事件源映射调用最多运行 90 分钟。两个上限均低于所需时间。"
     c: "API Gateway 用于托管 API 前端，而不用于运行长时间任务。"
     d: "SNS 用于投递消息。"

@@ -16,7 +16,7 @@ Uma empresa de análise de marketing tem quatro cargas de trabalho: o processame
 
 | Formato da carga | Serviço | Por quê |
 |---|---|---|
-| Curta, disparada por eventos, irregular, abaixo de 15 minutos | AWS Lambda | Sem servidores, escala por requisição |
+| Curta, disparada por eventos, irregular, até 30 minutos com Event Functions sob demanda | AWS Lambda | Sem servidores, escala por requisição |
 | Serviços de contêiner de execução longa | ECS ou EKS no Fargate | Sem gestão de nós, sem limite de tempo |
 | Fila de muitos trabalhos independentes, em contêineres ou scripts, com agendadores de lote | AWS Batch | Filas de trabalhos, agendamento e gestão de capacidade |
 | Frameworks de big data (Spark, Hive, Presto, Hadoop) | Amazon EMR | Clusters gerenciados, EMR Serverless, EMR no EKS |
@@ -76,7 +76,7 @@ Meça a função Lambda em 512, 1.024, 2.048 e 3.008 MB. Se a duração em 2.048
 
 ## Armadilhas comuns
 
-- **Rodar trabalhos longos no Lambda.** O limite é de 15 minutos. Use Batch, Fargate ou EMR.
+- **Rodar trabalhos longos no Lambda.** As Lambda Event Functions sob demanda podem executar por até 30 minutos por invocação. No Lambda Managed Instances, invocações assíncronas e de mapeamentos de origem de eventos elegíveis podem durar até 90 minutos. Para trabalhos contínuos mais longos, compare Batch, Fargate ou EMR.
 - **Manter a memória padrão de 128 MB.** Ela também limita a CPU. Teste tamanhos maiores.
 - **Clusters EMR persistentes para trabalhos noturnos.** Use clusters transitórios ou o EMR Serverless.
 - **Esquecer os limites de concorrência.** Uma rajada de eventos pode esgotar a concorrência da conta e limitar outras funções.
