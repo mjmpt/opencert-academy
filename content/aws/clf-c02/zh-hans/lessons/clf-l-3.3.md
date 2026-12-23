@@ -43,7 +43,7 @@ summary: "EC2 实例系列、何时使用容器或无服务器、Auto Scaling �
 
 ### 无服务器计算：AWS Lambda
 
-**AWS Lambda** 无需预置或管理服务器即可运行您的代码。当事件到达时（例如 S3 文件上传、API 调用或定时计划），函数会自动启动。Lambda 通过并行运行更多副本实现扩展，您只需按请求次数和实际消耗的计算时间付费。单次调用最长可运行 15 分钟，因此 Lambda 适合短时任务而非长时作业。图片缩放代码正是典型的 Lambda 场景：每天运行几百次，空闲时零费用。
+**AWS Lambda** 无需预置或管理服务器即可运行您的代码。当事件到达时（例如 S3 文件上传、API 调用或定时计划），函数会自动启动。Lambda 通过并行运行更多副本实现扩展，您只需按请求次数和实际消耗的计算时间付费。按需 Lambda Event Functions 单次调用最长 30 分钟。Lambda Managed Instances 的异步调用和符合条件的 event source mapping 最长支持 90 分钟，Amazon MQ 和 Amazon DocumentDB 的映射不适用此延长限制。同步调用最长 30 分钟。图片缩放代码正是典型的 Lambda 场景：每天运行几百次，此处按需函数按请求量和执行时间计费。
 
 ### 计算选项对比
 
@@ -109,8 +109,8 @@ Lambda 函数通过 S3 事件通知与上传存储桶相连。每次上传都会
 
 ## 常见误区
 
-- **在常年运行的 EC2 实例上执行短时、事件驱动的代码。** Lambda 空闲时不收费，且无需打补丁。
-- **把超过 15 分钟的任务塞进单次 Lambda 调用。** 应改用 EC2、Fargate、AWS Batch 或拆分任务。
+- **在常年运行的 EC2 实例上执行短时、事件驱动的代码。** AWS 管理 Lambda 服务器。启用 Provisioned Concurrency 会产生单独的费用。
+- **在单次调用中执行两小时的视频转码。** 应改用 EC2、Fargate、AWS Batch 或拆分任务。
 - **混淆 Auto Scaling 与负载均衡。** Auto Scaling 调整实例数量。ELB 在实例之间分发流量。
 - **以为 Fargate 是独立的容器编排器。** Fargate 是供 ECS 和 EKS 使用的无服务器计算引擎。
 - **把所有实例放在同一个 Availability Zone 中。** 应将 Auto Scaling 组分布在至少两个 AZ 中以实现高可用。
@@ -127,6 +127,6 @@ Lambda 函数通过 S3 事件通知与上传存储桶相连。每次上传都会
 
 - EC2 提供虚拟服务器，分为通用型、计算优化型、内存优化型、存储优化型和加速计算型系列。
 - ECS 和 EKS 运行容器；Fargate 无需管理服务器即可运行容器。
-- Lambda 无需服务器即可运行事件驱动代码，单次调用最长 15 分钟。
+- Lambda 运行事件驱动代码。检查所用调用类型的最长运行时间。
 - Auto Scaling 调节并自愈实例数量；ELB 将流量分发给健康目标。
 - 当不需要底层完全控制时，Elastic Beanstalk 和 Lightsail 可简化应用部署与运维。

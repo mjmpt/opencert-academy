@@ -43,7 +43,7 @@ Mit ECS oder EKS können Sie Container auf selbst verwalteten EC2-Instances betr
 
 ### Serverless Compute: AWS Lambda
 
-**AWS Lambda** führt Ihren Code aus, ohne dass Sie Server bereitstellen oder verwalten müssen. Eine Funktion startet, wenn ein Ereignis eintrifft, etwa ein Datei-Upload in S3, ein API-Aufruf oder ein Zeitplan. Lambda skaliert, indem mehr Kopien parallel ausgeführt werden, und Sie zahlen für die Anzahl der Anfragen sowie die genutzte Rechenzeit. Ein einzelner Aufruf kann bis zu 15 Minuten dauern, weshalb sich Lambda für kurze Aufgaben statt für lang laufende Jobs eignet. Der Code zur Bildgrößenanpassung ist ein klassischer Lambda-Anwendungsfall: Er läuft einige hundert Mal am Tag und kostet im Leerlauf nichts.
+**AWS Lambda** führt Ihren Code aus, ohne dass Sie Server bereitstellen oder verwalten müssen. Eine Funktion startet, wenn ein Ereignis eintrifft, etwa ein Datei-Upload in S3, ein API-Aufruf oder ein Zeitplan. Lambda skaliert, indem mehr Kopien parallel ausgeführt werden, und Sie zahlen für die Anzahl der Anfragen sowie die genutzte Rechenzeit. Bei bedarfsgesteuerten Lambda Event Functions beträgt die maximale Ausführungszeit 30 Minuten pro Aufruf. Bei Lambda Managed Instances sind für asynchrone Aufrufe und geeignete Event Source Mappings bis zu 90 Minuten möglich. Ausgenommen sind Mappings für Amazon MQ und Amazon DocumentDB. Für synchrone Aufrufe gelten maximal 30 Minuten. Der Code zur Bildgrößenanpassung ist ein klassischer Lambda-Anwendungsfall: Er läuft einige hundert Mal am Tag und wird in dieser On-Demand-Konfiguration nach Anfragen und Ausführungszeit abgerechnet.
 
 ### Vergleich der Compute-Optionen
 
@@ -109,8 +109,8 @@ Die Lambda-Funktion ist über eine S3-Ereignisbenachrichtigung mit dem Upload-Bu
 
 ## Häufige Fehler
 
-- **Kurzen, ereignisgesteuerten Code auf einer dauerhaft laufenden EC2-Instance ausführen.** Lambda kostet im Leerlauf nichts und erfordert kein Patching.
-- **Einen Job mit mehr als 15 Minuten Laufzeit in einen einzelnen Lambda-Aufruf packen.** Nutzen Sie EC2, Fargate, AWS Batch oder teilen Sie die Arbeit auf.
+- **Kurzen, ereignisgesteuerten Code auf einer dauerhaft laufenden EC2-Instance ausführen.** AWS verwaltet die Server. Für aktivierte Provisioned Concurrency fallen separate Kosten an.
+- **Eine zweistündige Videotranscodierung in einen einzigen Aufruf packen.** Nutzen Sie EC2, Fargate, AWS Batch oder teilen Sie die Arbeit auf.
 - **Auto Scaling mit Load Balancing verwechseln.** Auto Scaling ändert die Anzahl der Instances. ELB verteilt den Datenverkehr auf sie.
 - **Fargate für einen eigenen Container-Orchestrator halten.** Fargate ist die Serverless-Compute-Engine für ECS und EKS.
 - **Alle Instances in einer einzigen Availability Zone platzieren.** Verteilen Sie die Auto Scaling Group für hohe Verfügbarkeit auf mindestens zwei AZs.
@@ -127,6 +127,6 @@ Die Lambda-Funktion ist über eine S3-Ereignisbenachrichtigung mit dem Upload-Bu
 
 - EC2 bietet virtuelle Server in Familien: General purpose, Compute, Memory, Storage und Accelerated.
 - ECS und EKS betreiben Container; Fargate führt sie ohne Serververwaltung aus.
-- Lambda führt ereignisgesteuerten Code bis zu 15 Minuten pro Aufruf ohne Server aus.
+- Lambda führt ereignisgesteuerten Code aus. Prüfen Sie die Zeitgrenze für die verwendete Aufrufart.
 - Auto Scaling passt die Instance-Anzahl an und ersetzt fehlerhafte Instances; ELB verteilt Datenverkehr auf fehlerfreie Ziele.
 - Elastic Beanstalk und Lightsail vereinfachen den Betrieb einer Anwendung, wenn keine volle Kontrolle erforderlich ist.
