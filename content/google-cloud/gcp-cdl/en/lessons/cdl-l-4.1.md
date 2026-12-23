@@ -38,95 +38,131 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Closing two server rooms within twenty-four months
+A manufacturing enterprise operates 220 servers spread across two aging server rooms: its core ERP platform, a forgotten shop-floor reporting tool untouched for over a year, a ten-year-old monolithic order portal, nightly batch rendering machines, and a legacy mainframe handling payroll. With a signed mandate to exit both server rooms in twenty-four months, the migration lead receives one clear opening ticket: "Inventory every workload and agree on its migration disposition using shared cloud vocabulary across finance, IT, and partners."
+:::
 
-A manufacturing company has 220 servers in two old server rooms. Some run the ERP system, some run a shop-floor reporting tool nobody has opened in a year, and some run a custom order portal written ten years ago. The CIO has signed a plan to leave the server rooms within two years. The migration lead's first ticket reads: "Inventory every workload and decide what happens to each one. Use the same words as the cloud provider so finance and the partner understand us."
+## Workloads, discovery, and the six migration approaches
 
-## What you need to know
+Migration plans operate per **workload** (an application paired with its databases, storage, network links, and business owners), never server by server. **Discovery and assessment** comes first: catalog active apps, measure real CPU/memory/storage demand, map hidden dependencies, and estimate cloud run cost. On Google Cloud, **Migration Center** automates asset discovery, performance sizing, and total-cost-of-ownership (TCO) estimation before a single VM moves.
 
-### Workloads and discovery
-
-A **workload** is an application or service together with the resources it needs, such as its servers, databases and storage. Migration plans are made per workload, not per server.
-
-**Discovery and assessment** is the first phase. You find every workload, measure how it is used, map its dependencies (which apps talk to which databases), and estimate cost and effort in the cloud. On Google Cloud, **Migration Center** helps collect inventory data, analyze it, and estimate the cost of running it on Google Cloud. Skipping this step causes surprises later, such as a forgotten app that depends on a server you just shut down.
-
-### The migration approaches
-
-The exam guide lists the terms below. Learn what each one means and when it fits.
-
-- **Retire**: switch the workload off because nobody needs it. The unused reporting tool is a candidate. It saves money immediately.
-- **Retain**: keep the workload where it is for now, because it cannot or should not move yet (a regulator rule, a contract, a mainframe).
-- **Rehost (lift and shift)**: move the workload to cloud VMs with minimal or no changes. Fastest way out of a datacenter. You get cloud infrastructure but few new benefits.
-- **Replatform (move and improve)**: move with some optimization to use cloud services, such as moving the database to a managed service, without rewriting the app.
-- **Refactor**: change the application's code and architecture to use cloud-native features, such as breaking it into services or containers.
-- **Reimagine**: rethink the business process and rebuild it with modern cloud, data and AI services, sometimes replacing the app entirely.
-
-Note a naming difference: Google's Cloud Architecture Center describes replatform as "lift and optimize" and uses "move and improve" for refactor. The exam guide pairs "move and improve" with replatform. On the exam, follow the guide's wording; in real projects, agree the definitions with your partner up front.
-
-| Approach | Change to the app | Speed | Cloud benefit |
+| Migration approach | What changes inside the app | Speed to execute | Cloud business benefit |
 |---|---|---|---|
-| Retire | Turned off | Immediate | Cost saved |
-| Retain | None, stays put | n/a | None yet |
-| Rehost | Little or none | Fast | Low to medium |
-| Replatform | Some components swapped for managed services | Medium | Medium |
-| Refactor | Code and architecture change | Slower | High |
-| Reimagine | Process and app redesigned | Slowest | Highest |
+| **Retire** | Turned off completely (data archived) | Immediate | Instant cost and risk savings |
+| **Retain** | Left on premises temporarily | N/A | Zero change yet (compliance/mainframe) |
+| **Rehost** (lift and shift) | Minimal or zero code changes onto cloud VMs | Fast | Low to medium (exits datacenter quickly) |
+| **Replatform** (move and improve) | Swap components for managed services (e.g., Cloud SQL) | Medium | Medium (less patching/backup toil) |
+| **Refactor** | Restructure code into microservices/containers | Slower | High (elastic scale, faster releases) |
+| **Reimagine** | Redesign business process with cloud, data, and AI | Slowest | Highest (transformative new value) |
 
-### Compute terms
+*Note on naming*: Google's Cloud Architecture Center labels replatform as "lift and optimize" and uses "move and improve" for refactoring; the Cloud Digital Leader exam guide pairs "move and improve" with replatform. Confirm exact terminology early in partner statements of work.
 
-- **Virtual machine (VM)**: a software computer with its own operating system, running on a physical host. Compute Engine provides VMs.
-- **Containers and containerization**: packaging an application with its dependencies into a lightweight, portable unit that shares the host's operating system kernel. Containers start fast and run the same on a laptop, on premises or in the cloud.
-- **Applications and microservices**: a monolithic application is one large unit. A microservices architecture splits it into small, independent services that communicate through APIs and can be deployed and scaled separately.
-- **Serverless computing**: you run code or containers without managing servers. The provider handles provisioning and scaling, often down to zero, and you pay for what you use. Cloud Run is an example.
-- **Spot VMs**: VMs offered at significant discounts from spare capacity. Compute Engine can preempt (stop or delete) them at any time to reclaim capacity, so they fit fault-tolerant work such as batch jobs and rendering, not a database that must always be up.
-- **Kubernetes**: an open source system for deploying, scaling and managing containers. Google Kubernetes Engine (GKE) is Google's managed Kubernetes service.
-- **Autoscaling**: automatically adding or removing resources based on load. Managed instance groups can add VMs when CPU use rises and remove them when it falls.
-- **Load balancing**: spreading incoming traffic across many backends, and sending traffic only to healthy ones. Cloud Load Balancing does this.
-- **Managed services**: services where the provider runs the infrastructure, patching, backups and scaling, such as Cloud SQL or BigQuery. Your team focuses on using them.
-
-## How it works in practice
-
-After four weeks of discovery with Migration Center, the migration lead presents the plan.
-
-```text
-Workload                  Users  Decision     Target
-Shop-floor reports (old)  0      Retire       none, archive data to Cloud Storage
-Mainframe payroll         HR     Retain       review in year 2
-ERP (vendor certified)    600    Rehost       Compute Engine VMs
-ERP database              ERP    Replatform   Cloud SQL (managed)
-Order portal (monolith)   2,000  Refactor     containers on GKE, split into services
-Quote process (email+xls) sales  Reimagine    new app on Cloud Run + Gemini drafting
-Nightly batch renders     eng    Rehost       Spot VMs in a managed instance group
+```oca-walkthrough
+{
+  "id": "cdl-4-1-migration-flow",
+  "mode": "flow",
+  "title": "Google Cloud migration lifecycle",
+  "caption": "Step through the four structured phases recommended for moving enterprise workloads safely off aging datacenters.",
+  "trademark": "Illustrative migration lifecycle based on Google Cloud Architecture Center guidance. Google Cloud and Migration Center are trademarks of Google LLC. OpenCert Academy is not affiliated with Google.",
+  "nodes": [
+    { "id": "assess", "label": "1. Assess" },
+    { "id": "plan", "label": "2. Plan" },
+    { "id": "deploy", "label": "3. Deploy" },
+    { "id": "optimize", "label": "4. Optimize" }
+  ],
+  "steps": [
+    {
+      "label": "1. Assess with Migration Center",
+      "note": "Discover workloads, collect real utilization metrics, map hidden dependencies, and estimate Google Cloud TCO before touching production.",
+      "activeNodes": ["assess"],
+      "badge": "Discovery"
+    },
+    {
+      "label": "2. Plan foundation and waves",
+      "note": "Build IAM, networking, billing budgets, and security guardrails. Group workloads into waves starting with low-risk pilots.",
+      "activeNodes": ["assess", "plan"],
+      "activeEdge": "assess->plan",
+      "badge": "Landing zone"
+    },
+    {
+      "label": "3. Deploy wave by wave",
+      "note": "Execute rehost, replatform, or refactor cutovers inside agreed maintenance windows with documented rollback triggers.",
+      "activeNodes": ["plan", "deploy"],
+      "activeEdge": "plan->deploy",
+      "badge": "Cutover"
+    },
+    {
+      "label": "4. Optimize cost and operations",
+      "note": "Rightsize VMs, adopt Spot VMs or committed discounts, modernize databases, and automate SLO monitoring.",
+      "activeNodes": ["deploy", "optimize"],
+      "activeEdge": "deploy->optimize",
+      "badge": "FinOps & SRE"
+    }
+  ]
+}
 ```
 
-### Why these decisions
+## Essential compute vocabulary for modern migrations
 
-The ERP vendor supports only specific operating systems, so rehosting is safest. Moving its database to Cloud SQL removes patching and backup work with no code change: that is the "improve" part. The order portal has busy seasons and frequent releases, so splitting it into containerized services on GKE lets each part scale and ship on its own. The quote process is slow and manual, so the team redesigns it rather than copying it. Batch renders can restart if interrupted, so Spot VMs cut their cost.
+- **Virtual machine (VM)**: isolated software computer running a full guest OS atop physical host hardware (**Compute Engine**).
+- **Containers and containerization**: lightweight, portable application packages sharing the host OS kernel, launching identically on laptops, on premises, and in the cloud.
+- **Microservices**: splitting large monolithic codebases into small, independently deployable services communicating via APIs.
+- **Serverless computing**: running code or containers without managing servers or clusters; platforms scale automatically (often to zero) and bill strictly for usage (**Cloud Run**).
+- **Spot VMs**: deeply discounted spare Compute Engine capacity that Google can **preempt** (stop or reclaim) on short notice. Ideal for fault-tolerant batch jobs, rendering, and stateless testing; unsuitable for always-on databases.
+- **Kubernetes**: open-source container orchestration platform (**Google Kubernetes Engine / GKE**).
+- **Autoscaling**: automatically adding or removing compute instances based on CPU, memory, or request load via **managed instance groups**.
+- **Load balancing**: distributing incoming traffic across healthy backend instances (**Cloud Load Balancing**).
+- **Managed services**: cloud offerings where Google operates patching, replication, backups, and availability (**Cloud SQL**, **BigQuery**).
 
-### Waves
+## Disposition plan after four weeks with Migration Center
 
-The lead groups workloads into waves: easy rehosts first to build skills and confidence, then replatforms, then the refactor and reimagine projects. Each wave has a rollback plan and a cutover window agreed with the business.
+```text
+Workload                   Users   Disposition   Target architecture
+-------------------------  ------  ------------  ----------------------------------------
+Shop-floor reports (old)   0       Retire        Decommission; archive to Cloud Storage
+Mainframe payroll          HR      Retain        Keep on premises; reassess Year 2
+Vendor-certified ERP       600     Rehost        Compute Engine VMs (certified OS image)
+ERP relational database    ERP     Replatform    Cloud SQL (managed patching & backups)
+Monolithic order portal    2,000   Refactor      Microservices containers on GKE
+Manual quote spreadsheets  Sales   Reimagine     Cloud Run web app + Gemini drafting
+Nightly batch renders      Eng     Rehost        Spot VMs inside managed instance group
+```
 
-## Common pitfalls
+Sequencing waves smartly builds confidence: low-risk rehosts move first to validate IAM, VPCs, and billing alerts, followed by managed database replatforms, and finally high-value refactor and reimagine initiatives.
 
-- **Skipping discovery.** Unknown dependencies break apps after cutover. Inventory first.
-- **Migrating everything as is.** Some workloads should be retired; some deserve a redesign.
-- **Using Spot VMs for critical, always-on systems.** They can be preempted at any time.
-- **Thinking containers and VMs are the same.** Containers share the host kernel and are lighter; VMs each have a full operating system.
-- **Expecting big benefits from pure rehosting.** It is fast but changes little; plan later optimization.
+## Building a cloud landing zone before wave one
 
-## Exam focus
+Before migrating even one production server, platform teams establish a repeatable **Google Cloud landing zone** inside the resource hierarchy. This baseline configures four shared pillars once so every later wave inherits consistent guardrails automatically:
 
-- Define workload and explain discovery and assessment.
-- Choose retire, retain, rehost, replatform, refactor or reimagine for a described workload.
-- Define VMs, containers, microservices, serverless, Spot VMs, Kubernetes, autoscaling, load balancing and managed services.
-- Explain the tradeoff between speed of migration and cloud benefit.
+- **Identity and IAM**: federated SSO synced to corporate HR groups, MFA/2SV enforced globally, zero standing basic `Owner` bindings for day-to-day engineers.
+- **Networking and connectivity**: planned non-overlapping VPC CIDR ranges, Private Google Access, Cloud VPN or Interconnect links back to on premises, and default-deny ingress firewall policies.
+- **Billing and FinOps**: linked billing accounts, folder-level budgets with 50%/90%/100% alerts, mandatory `owner` and `cost-center` labels, and billing export to BigQuery.
+- **Logging and posture**: centralized Cloud Audit Logs routed to an immutable archive project plus Organization Policies enforcing allowed regions and blocking public storage buckets.
 
-## Summary
+## Balancing speed versus technical debt across migration waves
 
-- Plan migrations per workload, starting with discovery and assessment.
-- Retire and retain decide what not to move; rehost, replatform, refactor and reimagine decide how to move.
-- More change takes longer but gives more cloud benefit.
-- Containers are light and portable; Kubernetes and GKE run them at scale.
-- Spot VMs are cheap but can be preempted; use them for fault-tolerant work.
-- Autoscaling and load balancing keep apps responsive and resilient.
+Many enterprises run into **double-bubble costs** during migrations because they pay both legacy datacenter leases and new cloud bills simultaneously until old racks power off. Retiring dead applications early and **rehosting** vendor-locked servers first shrinks exit risk quickly before the lease expires. Crucially, assign a **post-migration optimization sprint** right after datacenter exit so teams rightsizing oversized lift-and-shift VMs, move batch jobs to **Spot VMs**, and convert eligible apps toward managed **Cloud SQL**, **GKE**, or **Cloud Run**.
+
+## Measuring wave readiness and rollback criteria
+
+Treat every migration wave like a formal change ticket with explicit go/no-go gates: complete dependency testing, verified backup restoration inside the target region, updated monitoring dashboards, load-balancer health checks, and a clear **rollback trigger** specifying how DNS or routing reverts cleanly to on premises if latency or error thresholds breach. Rehearsing cutovers on non-critical workloads turns high-stakes exits into predictable, calm engineering weekends.
+
+## Training people and managing partner governance during migrations
+
+Even technically sound **Migration Center** plans stall when internal teams remain unprepared to operate new cloud tooling. Schedule role-based training alongside wave execution so operations engineers learn IAM, VPC firewall rules, Cloud Monitoring, and FinOps dashboards *before* production workloads land on their shift. Define clear partner RACI boundaries inside every statement of work: confirm who owns cutover verification, hypercare support, runbook handoff, and post-exit security reviews so knowledge stays securely inside your organization long after external migration consultants wrap up.
+
+## Tracking business value beyond datacenter exit day
+
+Measure migration success using outcomes executives care about: **percentage of legacy racks retired on schedule**, **incident recovery speed**, **monthly deployment frequency**, and **unit infrastructure cost** after rightsizing. Celebrating each retired server room alongside clean cost and reliability metrics sustains momentum across engineering, finance, and operations through the final refactoring wave and confirms expected cloud benefits materialized on schedule. Document lessons learned after each wave so subsequent cutovers proceed faster, safer, and with fewer surprises.
+
+:::predict An engineer proposes running the company's primary production ERP database on Spot VMs to save 70% on monthly compute charges. Why does architecture review reject that plan?
+**Spot VMs can be preempted at any moment** when Google needs spare capacity back. Databases requiring continuous availability need standard persistent VMs (paired with committed use discounts for steady 24x7 loads) or managed **Cloud SQL**. Reserve Spot VMs strictly for interruptible, fault-tolerant batch jobs.
+:::
+
+:::warning Skipping discovery breaks hidden dependencies during cutover
+Decommissioning a "quiet" server without mapping upstream callers causes silent outages Monday morning. Always run **Migration Center** discovery and dependency mapping before locking wave schedules.
+:::
+
+:::exam-lens What Cloud Digital Leader tests on cdl-4.1
+Distinguish **retire, retain, rehost, replatform, refactor, and reimagine**, explain the value of **discovery and assessment** (**Migration Center**), and define **VMs, containers, microservices, serverless, Spot VMs, Kubernetes, autoscaling, load balancing, and managed services** in plain business terms.
+:::

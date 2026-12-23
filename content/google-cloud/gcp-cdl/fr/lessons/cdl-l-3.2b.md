@@ -1,70 +1,72 @@
 ---
 id: cdl-l-3.2b
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.2]
 lang: fr
 title: "Construire avec vos propres données : Gemini Enterprise Agent Platform, Agent Studio, AutoML et BigQuery ML"
 summary: "Ce que fait Gemini Enterprise Agent Platform, comment Agent Studio et AutoML permettent aux équipes de construire des modèles et des agents sur leurs propres données, et comment BigQuery ML exécute le machine learning avec SQL."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vertex-ai/docs/start/introduction-unified-platform
+    title: "Introduction to machine learning on Gemini Enterprise Agent Platform (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Gemini Enterprise Agent Platform", "AutoML"]
+  - url: https://cloud.google.com/vertex-ai/docs/beginner/beginners-guide
+    title: "Beginner's guide to AutoML (Gemini Enterprise Agent Platform documentation)"
+    checked: 2026-11-24
+    expect: ["AutoML"]
+  - url: https://cloud.google.com/bigquery/docs/bqml-introduction
+    title: "Introduction to AI and ML in BigQuery (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["SQL", "BigQuery ML"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Garder les membres d'une salle de sport grâce au SQL existant
+Une chaîne régionale de salles de sport perd des membres chaque janvier après les fortes inscriptions du Nouvel An. Chaque visite, réservation de cours, paiement et réclamation se trouve déjà dans **BigQuery**. Les analystes métier maîtrisent SQL, mais pas les bibliothèques ML Python. Le marketing veut aussi un assistant web répondant aux questions sur la base des politiques officielles et des horaires de cours. Le directeur des opérations fixe une contrainte : livrer vite les deux fonctions sans embaucher une nouvelle équipe de science des données.
+:::
 
-Une chaîne de clubs de fitness perd des adhérents chaque mois de janvier. L'équipe des adhésions conserve toutes les données des membres dans BigQuery : visites, cours, paiements et réclamations. Les analystes maîtrisent bien le SQL, mais n'ont jamais entraîné de modèle. L'équipe marketing souhaite par ailleurs un assistant qui répond aux questions des membres sur les horaires des cours et les règles d'adhésion, à partir des documents de politique du club. Le directeur des opérations ouvre une demande de projet : « Prédire qui va résilier pour pouvoir l'appeler en premier, et offrir aux membres un assistant qui connaît nos règles. Sans nouvelle équipe de data science. »
+## Gemini Enterprise Agent Platform et Agent Studio
 
-## Ce qu'il faut savoir
+**Gemini Enterprise Agent Platform** réunit le cycle de vie IA et ML de Google Cloud dans un environnement gouverné, au lieu d'assembler des outils isolés :
 
-### Gemini Enterprise Agent Platform
+- **Accès aux modèles avec Model Garden** : choisir Gemini, des modèles de fondation partenaires ou ouverts à travers une API cohérente.
+- **Agents et applications génératives** : concevoir des invites, ancrer les réponses dans les documents ou bases de l'entreprise, relier des outils et tester le comportement.
+- **Entraînement personnalisé** : créer des modèles prédictifs avec **AutoML** à faible code ou entraîner avec PyTorch et TensorFlow.
+- **Déploiement et service** : exposer des points de prédiction gérés et évolutifs, protégés par IAM et les contrôles VPC.
+- **Cycle MLOps** : automatiser les pipelines, versions de registre de modèles, surveillance de dérive et gouvernance.
 
-**Gemini Enterprise Agent Platform** est la plateforme unifiée de Google Cloud pour construire, déployer et gérer des modèles de machine learning, des applications d'IA générative et des agents d'IA. Au lieu d'outils distincts pour chaque étape, une seule plateforme couvre tout le cycle de vie :
+Dans cette plateforme, **Agent Studio** fournit un espace visuel où développeurs, analystes et responsables produit prototypent des invites, comparent les réponses des modèles, relient des sources de connaissance pour l'**ancrage** et évaluent le comportement avant de publier un assistant.
 
-- **Accès aux modèles** : Gemini et de nombreux autres modèles Google, partenaires et open source, disponibles via Model Garden.
-- **Construction d'agents et d'applications génératives** : concevoir des prompts, ancrer les réponses dans les données de l'entreprise, connecter des outils et tester les agents.
-- **Entraînement de modèles personnalisés** : avec AutoML en low-code, ou avec du code personnalisé dans des frameworks populaires.
-- **Déploiement et service** : faire tourner les modèles derrière des points d'accès qui passent à l'échelle.
-- **Opérations (MLOps)** : pipelines, supervision, évaluation et gouvernance des modèles en production.
+## AutoML et BigQuery ML
 
-Les cas d'usage métier comprennent les agents de service client, le traitement de documents, les recommandations personnalisées, la prévision de la demande, la détection de fraude et les assistants de connaissances internes.
+Deux voies accessibles permettent aux organisations sans grande équipe ML de créer des modèles prédictifs à partir de leurs propres données :
 
-### Agent Studio
+| Capacité | **Agent Studio (Gemini)** | **AutoML** | **BigQuery ML** | **Entraînement personnalisé** |
+|---|---|---|---|---|
+| Constructeur principal | Développeurs et produit | Analystes, développeurs | **Analystes SQL** | Ingénieurs ML |
+| Emplacement des données | Documents et bases connectés | Jeux de Agent Platform | Directement dans **BigQuery** | Toute source de stockage |
+| Adapté à | Assistants et agents de connaissance | ML tabulaire ou image avec peu de code | Attrition et prévisions par SQL | Architectures nouvelles |
+| Code requis | Faible, visuel et invites | Très faible, interface ou API | SQL standard seulement | Python et frameworks complets |
 
-**Agent Studio**, sur Agent Platform, est l'espace de travail où les équipes conçoivent, testent et affinent les prompts, les modèles et les agents. Une équipe peut essayer différents modèles, donner des instructions à un agent, le connecter aux sources de données de l'entreprise pour que ses réponses soient ancrées dans les documents du club, et évaluer les résultats avant la mise en service. Comme il est en grande partie visuel et fondé sur des prompts, les équipes produit et métier peuvent y participer, et pas seulement les ingénieurs.
+**AutoML** automatise l'ingénierie des caractéristiques, le choix d'algorithme et le réglage des hyperparamètres pour trois objectifs : **classification** (catégorie, par exemple « annulera » ou « restera »), **régression** (valeur continue, comme les dépenses du mois prochain) et **prévision** (série temporelle future, comme la demande hebdomadaire de cours). La qualité dépend toujours de données d'entraînement propres et étiquetées.
 
-### AutoML
+**BigQuery ML** évite les déplacements inutiles de données. Les analystes créent, évaluent et exécutent des modèles dans l'entrepôt avec du **SQL** (`CREATE MODEL`, `ML.PREDICT`). Les tables client sensibles restent dans le périmètre de gouvernance BigQuery. L'expérimentation passe de semaines à quelques heures et le risque de conformité diminue. Les équipes peuvent aussi appeler **Gemini** depuis SQL pour résumer de grands volumes de commentaires.
 
-**AutoML**, sur Agent Platform, entraîne des modèles personnalisés sur vos propres données étiquetées avec peu ou pas de code. Vous fournissez un jeu de données et la cible à prédire ; AutoML gère la création de variables, la sélection du modèle et le réglage. Les objectifs courants sont :
+## Pourquoi MLOps reste nécessaire après le lancement
 
-- **Classification** : prédire une catégorie, comme « va résilier » ou « va rester ».
-- **Régression** : prédire un nombre, comme les dépenses du mois suivant.
-- **Prévision** : prédire une série de valeurs futures, comme la demande quotidienne sur trois mois.
+Un modèle prédictif n'est pas « terminé » quand l'entraînement initial s'achève. Les habitudes saisonnières, changements de prix et concurrents peuvent dégrader sa précision, phénomène appelé **dérive de modèle**. **MLOps** applique les pratiques d'ingénierie de production à l'IA : versionner jeux de données et artefacts, automatiser le réentraînement planifié, suivre la qualité des prédictions en direct et revenir à un modèle précédent si le nouveau se dégrade. Chaque modèle en production a un propriétaire responsable de sa précision et de son coût.
 
-AutoML convient aux équipes disposant de bonnes données et d'une cible claire, mais d'une expertise ML limitée. La qualité du résultat dépend toujours de la qualité et de la taille des données d'entraînement.
+## Évaluer les annulations de la salle directement dans BigQuery
 
-### BigQuery ML
-
-**BigQuery ML** permet de créer, entraîner et exécuter des modèles de machine learning directement dans BigQuery, avec le **SQL** standard. Les données n'ont pas besoin d'être exportées vers un autre outil, ce qui fait gagner du temps et réduit les déplacements de données ainsi que le risque de gouvernance associé. Les analystes qui connaissent le SQL peuvent :
-
-- Entraîner des modèles tels que la régression linéaire et logistique, le clustering, les arbres boostés et la prévision de séries temporelles.
-- Évaluer les modèles et produire des prédictions avec des fonctions SQL.
-- Appeler Gemini et d'autres modèles depuis le SQL pour des tâches comme résumer le texte d'une colonne.
-
-La liberté d'expérimenter est un avantage clé : un analyste peut tester un modèle en un après-midi, le comparer à un autre et itérer sans déplacer les données.
-
-| Option | Qui l'utilise | Où vivent les données | Idéal pour |
-|---|---|---|---|
-| Gemini avec ancrage (Agent Studio) | Développeurs, équipes métier | Vos documents et bases de données | Assistants et agents sur la connaissance de l'entreprise |
-| AutoML | Analystes, développeurs | Jeux de données d'Agent Platform | Prédiction personnalisée avec peu de code |
-| BigQuery ML | Analystes SQL | BigQuery | ML rapide sur les données d'entrepôt, sans export |
-| Entraînement personnalisé | Ingénieurs ML | N'importe lequel | Contrôle total, architectures de modèles uniques |
-
-### MLOps en termes simples
-
-Un modèle n'est pas terminé une fois entraîné. Le comportement des clients évolue, donc un modèle de résiliation entraîné l'année précédente se dégrade lentement. Le MLOps est la pratique qui consiste à exploiter les modèles en production comme n'importe quel autre système : versionner les données et les modèles, réentraîner selon un calendrier, surveiller la qualité des prédictions et revenir en arrière en cas de mauvais modèle. Agent Platform inclut des pipelines, un registre de modèles et une supervision pour cela. Pour la chaîne de fitness, un pipeline de réentraînement mensuel et un tableau de bord de la précision des prédictions suffisent à garder le modèle utile. Les responsables métier doivent demander qui possède le modèle après sa mise en service, tout comme ils demandent qui possède une application.
-
-## Comment cela fonctionne en pratique
-
-Les analystes construisent le modèle de résiliation dans BigQuery ML.
+Les analystes SQL entraînent et évaluent un modèle de désabonnement par régression logistique, sans exporter un seul CSV :
 
 ```sql
--- Train a model that predicts cancellation
+-- Entraîner un classifieur de désabonnement dans BigQuery
 CREATE OR REPLACE MODEL `clubs.churn_model`
 OPTIONS (model_type = 'logistic_reg',
          input_label_cols = ['cancelled']) AS
@@ -73,43 +75,41 @@ SELECT visits_last_30d, classes_booked, months_member,
 FROM `clubs.member_history`
 WHERE snapshot_date < '2026-10-01';
 
--- Score current members
+-- Évaluer les membres actuellement actifs
 SELECT member_id, predicted_cancelled_probs
 FROM ML.PREDICT(MODEL `clubs.churn_model`,
   (SELECT * FROM `clubs.members_current`));
 ```
 
-### Transformer le score en action
+Chaque matin, les identifiants à haut risque alimentent la liste d'appels des responsables. Un tableau Looker suit l'effet sur la rétention. En parallèle, le marketing connecte Gemini dans **Agent Studio** aux politiques PDF et horaires officiels, teste cinquante questions réalistes et vérifie que les litiges de facturation passent à un humain avant de publier l'assistant. Plus tard, **AutoML** peut classifier des photos de tapis de course cassés, tâche adaptée à des images non structurées plutôt qu'à des tables SQL.
 
-Chaque matin, les membres dont la probabilité prédite de résiliation est élevée apparaissent sur une liste d'appels pour le responsable du club. Un tableau de bord Looker suit combien de membres appelés restent. Le modèle est réentraîné chaque mois à mesure que de nouvelles données arrivent.
+## Gouvernance, sécurité et évaluation dans Agent Platform
 
-### Construire l'assistant des membres
+Les responsables évaluent la confidentialité, les accès et la traçabilité, pas seulement une démonstration de modèle. Dans **Gemini Enterprise Agent Platform**, les données restent gouvernées dans les limites du projet Google Cloud selon les privilèges minimaux **IAM**, **VPC Service Controls** et **Cloud Audit Logs**. Les points de terminaison de modèle, connecteurs de connaissance ancrée et appels d'outils héritent des contrôles d'entreprise au lieu de créer des API invisibles aux équipes IT.
 
-L'équipe marketing utilise Agent Studio. Elle choisit un modèle Gemini, rédige les instructions (« répondre uniquement à partir des politiques du club, être amical, transmettre les litiges de facturation au personnel »), connecte les documents de politique et l'horaire des cours comme sources de données, et teste cinquante questions courantes. Après validation par le service juridique, l'assistant est mis en ligne sur le site du club.
+Avant publication, les prototypes d'**Agent Studio** passent des suites d'évaluation structurées :
 
-### Quand ils choisiraient plutôt AutoML
+- **Ancrage factuel** : réponses fondées sur les politiques vérifiées et refus d'inventer une règle ou réduction inexistante.
+- **Sécurité et conformité** : essais contre les tentatives de contournement, contenus offensants et demandes d'extraction de données personnelles.
+- **Budgets de latence et coût** : mesure du temps médian et des jetons par conversation pour maîtriser les campagnes de forte audience.
+- **Transfert humain clair** : litige de facturation, menace de résiliation ou colère déclenche le transfert à une personne avec un résumé concis.
 
-Si l'équipe des opérations veut plus tard classer des photos d'équipements de salle de sport endommagés signalés par les membres, le SQL n'est pas le bon outil. La classification d'images avec AutoML, entraînée sur des photos étiquetées, conviendrait mieux.
+## Relier MLOps aux résultats métier mesurables
 
-## Pièges courants
+Attribuez à chaque modèle déployé un tableau de bord d'**indicateurs métier**, revu chaque mois avec les mesures de précision. Prédire les annulations n'aide que si les appels sauvent des abonnements. Associer les prédictions **BigQuery ML** au suivi de rétention **Looker** montre si les appels justifient leur coût de main-d'œuvre et signale les changements saisonniers qui demandent un nouvel entraînement.
 
-- **Exporter les données de l'entrepôt juste pour entraîner un modèle simple.** BigQuery ML entraîne là où les données se trouvent déjà.
-- **Supposer qu'AutoML ne nécessite pas de bonnes données.** Il réduit le code, mais pas le besoin de données propres, étiquetées et représentatives.
-- **Affiner ou entraîner un modèle alors que l'ancrage suffit.** Pour répondre à partir de documents d'entreprise, ancrer un modèle de fondation est en général plus rapide et plus facile à garder à jour.
-- **Mettre un agent en production sans évaluation.** Testez les questions courantes et les cas délicats, et définissez les transferts vers des personnes.
-- **Considérer la plateforme comme réservée aux data scientists.** Agent Platform sert aussi les développeurs, les analystes et les équipes métier.
+## Mettre en pratique les transferts d'agents et les retours continus
 
-## Points clés de l'examen
+Traitez les invites, index d'ancrage et définitions de modèle comme des **logiciels de production** : gardez les modèles d'invites et requêtes SQL dans Git, exigez une revue par les pairs avant toute modification des instructions client, versionnez les instantanés de données et prévoyez un retour en un clic si la précision baisse. Quand un modèle BigQuery ML signale un faux positif ou qu'un assistant Agent Studio transmet une question inconnue, ajoutez le cas à un jeu d'évaluation. Chaque version mensuelle devient ainsi plus sûre et mieux alignée. Un propriétaire de modèle et des alertes automatiques de précision et latence évitent une dégradation invisible. Pour tout besoin de réseau neuronal personnalisé, commencez par l'option simple : SQL dans **BigQuery ML**, **AutoML** à faible code ou invites ancrées dans **Agent Studio**.
 
-- Décrire ce que fait Gemini Enterprise Agent Platform sur l'ensemble du cycle de vie de l'IA, et nommer des cas d'usage.
-- Expliquer comment Agent Studio et AutoML aident à construire des modèles et des agents sur les données de l'entreprise.
-- Expliquer comment BigQuery ML entraîne et exécute des modèles avec le SQL standard dans BigQuery.
-- Choisir entre l'ancrage d'un modèle de fondation, AutoML, BigQuery ML et l'entraînement personnalisé.
+:::predict Une analyste veut prévoir le chiffre d'affaires du trimestre à partir de tables historiques propres déjà dans BigQuery, sans apprendre Python ni déplacer les données personnelles des clients. Quel outil choisir ?
+**BigQuery ML.** Les analystes entraînent, évaluent et prédisent dans BigQuery avec du **SQL** standard. Cela évite les exports et conserve les règles de gouvernance.
+:::
 
-## Résumé
+:::warning AutoML et Agent Studio réduisent le code, pas le besoin d'évaluation
+Un outil à faible code n'excuse ni des étiquettes médiocres ni l'absence de tests. Avant d'ouvrir un agent génératif aux clients, évaluez cas limites, politiques de sécurité et règles de **transfert à une personne**.
+:::
 
-- Gemini Enterprise Agent Platform unifie les modèles, les agents, l'entraînement, le service et le MLOps.
-- Agent Studio est l'endroit où les équipes conçoivent, ancrent et testent les prompts et les agents.
-- AutoML entraîne des modèles personnalisés sur vos données avec peu de code.
-- BigQuery ML crée et exécute des modèles en SQL là où vivent les données.
-- Choisissez l'option qui correspond à vos compétences, à l'emplacement de vos données et au caractère unique de votre besoin.
+:::exam-lens Ce que l'examen Cloud Digital Leader évalue sur cdl-3.2b
+Expliquez comment **Gemini Enterprise Agent Platform** réunit modèles, agents, entraînement, service et **MLOps**. Distinguez **Agent Studio**, pour les invites visuelles et l'ancrage, **AutoML**, pour classification, régression et prévisions à faible code, **BigQuery ML**, pour le SQL dans l'entrepôt sans export, et l'entraînement personnalisé.
+:::

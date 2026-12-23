@@ -1,130 +1,130 @@
 ---
 id: cdl-l-3.1
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.1]
 lang: fr
 title: "Fondamentaux de l'IA et du ML : définitions, IA agentique, valeur métier, qualité des données et IA responsable"
 summary: "En quoi l'IA, le ML, l'IA générative, l'analytique de données et la business intelligence diffèrent, où l'IA agentique transforme le travail, quels problèmes le ML résout, pourquoi la qualité des données décide de la réussite, et pourquoi une IA explicable et responsable compte."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/learn/what-is-artificial-intelligence
+    title: "What is artificial intelligence (AI)? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["machine learning", "generative"]
+  - url: https://cloud.google.com/learn/what-is-machine-learning
+    title: "What is machine learning? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["machine learning"]
+  - url: https://cloud.google.com/discover/what-is-agentic-ai
+    title: "What is agentic AI? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["agentic AI"]
+  - url: https://cloud.google.com/responsible-ai
+    title: "Responsible AI (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["responsible"]
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud, launched 2026-08-12)"
+    checked: 2026-11-24
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Revue du comité : remplacer 400 règles fragiles de prêt
+Une banque commerciale de taille moyenne accorde des prêts aux petites entreprises avec un ancien moteur de 400 règles `if/then` écrites à la main. Ces règles ratent de nouvelles formes de fraude, refusent des jeunes entreprises qualifiées qui ne franchissent pas des seuils rigides et frustrent les analystes incapables d'expliquer des interactions contradictoires. La direction demande d'« ajouter de l'IA », mais la conformité craint des décisions injustes et l'équipe de données indique que la moitié des dossiers historiques n'a pas de chiffre d'affaires. Avant d'investir, le comité demande des règles claires sur les problèmes que l'IA peut résoudre et les conditions de confiance.
+:::
 
-Une banque de taille moyenne accorde des prêts aux petites entreprises à l'aide d'un recueil de 400 règles écrites à la main. Les règles ne détectent pas les nouvelles formes de fraude, rejettent de bons clients qui ne rentrent pas dans les anciennes catégories, et personne ne comprend vraiment comment elles interagissent. Le responsable des prêts veut « utiliser l'IA », le responsable de la conformité craint des décisions injustes, et l'équipe data indique que la moitié des dossiers de demande ont des champs manquants. Un comité de pilotage se réunit avec un seul point à l'ordre du jour : « Que peut réellement faire l'IA pour les prêts, et que faut-il qu'il soit vrai avant de lui faire confiance ? »
+## Distinguer cinq notions évaluées à l'examen
 
-Cet objectif couvre le vocabulaire, les cas d'usage métier, la qualité des données et l'IA responsable. Il porte sur le jugement, pas sur les mathématiques.
+Un vocabulaire précis évite d'acheter la mauvaise solution ou de présenter un tableau BI comme de l'IA :
 
-## Ce qu'il faut savoir
+- **Intelligence artificielle (IA)** : discipline générale de création de logiciels capables de tâches qui demandent une intelligence proche de celle des humains, comme comprendre une langue, interpréter une image ou raisonner entre plusieurs options.
+- **Machine learning (ML, apprentissage automatique)** : sous-domaine de l'IA où des algorithmes apprennent des tendances prédictives à partir de données historiques au lieu de suivre des règles codées à la main. En leur montrant cinq ans de demandes de prêt et de remboursements, un modèle peut apprendre des liens subtils avec le risque.
+- **IA générative** : IA qui crée du nouveau contenu, comme du texte, des résumés, des images, du son ou du code, à partir de motifs appris sur de grands corpus. La famille Gemini de Google en est un exemple.
+- **Analyse des données** : étude de jeux historiques ou en direct pour trouver des tendances et répondre à des questions, comme « quelles régions voient augmenter les retards de paiement ? »
+- **Informatique décisionnelle (BI)** : plateformes et pratiques qui transforment des données préparées en rapports périodiques, indicateurs et tableaux interactifs pour les décideurs, par exemple avec Looker.
 
-### Cinq termes que l'examen distingue
+Test opérationnel rapide : **rédiger un résumé = IA générative** ; **prédire une probabilité ou une catégorie à partir de données apprises = ML** ; **visualiser des tendances dans un tableau de bord = analyse ou BI**.
 
-- **Intelligence artificielle (IA)** : le vaste domaine qui consiste à construire des systèmes capables d'accomplir des tâches qui exigent normalement l'intelligence humaine, comme comprendre le langage, reconnaître des images ou prendre des décisions.
-- **Apprentissage automatique (machine learning, ML)** : un sous-ensemble de l'IA dans lequel les systèmes apprennent des régularités à partir des données, au lieu de suivre des règles écrites par une personne. Vous montrez au système des milliers de prêts passés et leurs issues, et il apprend quelles régularités prédisent le remboursement.
-- **IA générative (gen AI)** : IA qui crée de nouveaux contenus, comme du texte, des images, du code ou de l'audio, à partir de régularités apprises sur de grandes quantités de données. Les grands modèles de langage comme Gemini sont génératifs.
-- **Analytique de données** : examiner des données pour trouver des régularités et répondre à des questions, comme « quelles régions ont le plus de retards de paiement ? ». Elle décrit et explique ; elle n'apprend pas forcément et ne prédit pas nécessairement.
-- **Business intelligence (BI)** : les outils et pratiques qui transforment les données en rapports et tableaux de bord pour les décideurs, comme un tableau de bord hebdomadaire des prêts dans Looker.
+## Comment l'IA agentique transforme le travail quotidien
 
-Un test rapide : si un système rédige un résumé, c'est de l'IA générative. S'il prédit un nombre ou une catégorie à partir de régularités apprises, c'est du ML. Si une personne construit un graphique pour répondre à une question, c'est de l'analytique et de la BI.
+L'**IA agentique** va au-delà d'une réponse à une seule invite. Elle poursuit des objectifs en plusieurs étapes avec une autonomie encadrée : planifier, appeler des outils et API approuvés, évaluer les résultats et transmettre les exceptions à des personnes. Son impact touche six fonctions métier :
 
-### Comment l'IA agentique transforme le travail
+- **Productivité des équipes** : rédiger des propositions, résumer des réunions et organiser des formulaires.
+- **Assistance client** : vérifier une commande, diagnostiquer un problème courant et confier un litige complexe à un agent humain.
+- **Expérience commerciale** : rechercher des comptes potentiels et adapter le contexte d'une prise de contact.
+- **Innovation produit** : accélérer le prototypage, les simulations et les tests de code.
+- **Opérations** : trier des alertes de supervision, ouvrir des tickets structurés et exécuter des procédures approuvées.
+- **Recherche** : synthétiser de grands corpus de documents internes et de dossiers réglementaires.
 
-Les systèmes d'**IA agentique** poursuivent des objectifs avec une certaine autonomie : ils planifient des étapes, utilisent des outils et des données, et agissent, sous la supervision d'humains. Le guide de l'examen cite les domaines où les agents changent le travail :
+Google Cloud regroupe cinq atouts derrière ces capacités : **AI Hypercomputer** avec GPU et TPU, un **cloud de données prêt pour l'IA** comme BigQuery, les modèles de pointe de Google (**Gemini**), la plateforme unifiée **Gemini Enterprise Agent Platform**, ainsi que des applications et agents IA préconstruits.
 
-- **Productivité des équipes** : les agents rédigent des documents, résument des réunions et remplissent des formulaires.
-- **Support client** : les agents répondent aux questions, vérifient l'état d'un compte et transmettent les cas complexes à des personnes.
-- **Expériences de vente** : les agents recherchent des prospects et personnalisent les offres.
-- **Innovation produit** : les agents aident les équipes à prototyper et tester des idées plus vite.
-- **Opérations** : les agents surveillent les systèmes, ouvrent des tickets et exécutent les corrections de routine.
-- **Recherche** : les agents cherchent, lisent et comparent de grands volumes d'informations.
+## Quand le ML crée de la valeur et les six dimensions de qualité
 
-À la banque, un agent de prise en charge des demandes de prêt pourrait collecter les documents auprès du demandeur, vérifier qu'ils sont complets, et préparer un dossier pour l'analyste de risque.
+Le machine learning est pertinent pour **remplacer des règles fragiles**, **extraire des tendances de très grands jeux structurés ou non structurés** ou **appliquer de façon cohérente des décisions répétées** à des milliers de requêtes par heure.
 
-### Avantages des offres d'IA de Google Cloud
+Même le meilleur algorithme répète les défauts de ses données d'entraînement. Évaluez six **dimensions de qualité** :
 
-Le guide énumère les atouts que Google revendique : la meilleure infrastructure pour l'IA (AI Hypercomputer, avec GPU et TPU), un cloud de données prêt pour l'IA (BigQuery et services associés), des modèles de première partie (1P) évolués comme Gemini, une plateforme de développement d'IA tout-en-un (Gemini Enterprise Agent Platform), et des agents et applications d'IA préconstruits.
-
-### Problèmes que le ML peut résoudre
-
-Le ML apporte de la valeur lorsque les règles sont difficiles à écrire ou lorsque les données sont trop volumineuses pour des personnes :
-
-- **Remplacer ou simplifier les systèmes à base de règles** : les 400 règles de prêt deviennent un seul modèle qui apprend des issues et est réentraîné quand les régularités changent.
-- **Tirer des informations de grands jeux de données**, structurés (transactions) et non structurés (courriels, documents numérisés, images).
-- **Passer à l'échelle des décisions métier** : un modèle peut évaluer des milliers de demandes par heure avec une logique constante.
-
-De bons candidats au ML ont un objectif clair, assez de données historiques pertinentes, et une décision qui se répète souvent.
-
-### La qualité des données fait la réussite
-
-Un modèle apprend ce que montrent les données, y compris leurs erreurs. Le guide cite six dimensions de la qualité des données :
-
-| Dimension | Question posée | Exemple de problème dans les prêts |
+| Dimension | Question de contrôle | Exemple de prêt |
 |---|---|---|
-| Complétude | Toutes les données requises sont-elles présentes ? | La moitié des demandes n'ont pas de chiffre d'affaires annuel |
-| Unicité | Chaque enregistrement est-il consigné une seule fois ? | Le même demandeur apparaît trois fois |
-| Actualité | Les données sont-elles assez récentes ? | Les scores de crédit ont un an |
-| Validité | Les données suivent-elles le format et les règles attendus ? | Dates dans trois formats, montants de prêt négatifs |
-| Exactitude | Les données reflètent-elles la réalité ? | Codes sectoriels erronés saisis à la main |
-| Cohérence | Les données concordent-elles entre les systèmes ? | Le CRM et le système de prêt affichent des adresses différentes |
+| **Complétude** | Tous les champs obligatoires sont-ils remplis ? | La moitié des demandes n'indique pas le revenu annuel |
+| **Unicité** | Chaque entité est-elle enregistrée une seule fois ? | Un demandeur apparaît dans trois dossiers |
+| **Actualité** | Les données sont-elles assez récentes pour la décision ? | Le score du bureau de crédit date de 12 mois |
+| **Validité** | Les valeurs respectent-elles les formats et règles attendus ? | Dates au format variable ou montant négatif |
+| **Exactitude** | La valeur enregistrée correspond-elle à la réalité ? | Code sectoriel saisi incorrectement |
+| **Cohérence** | Les systèmes s'accordent-ils sur la valeur ? | CRM et grand livre indiquent des adresses différentes |
 
-Une mauvaise qualité conduit à de mauvaises prédictions, à des résultats injustes et à une perte de confiance. Corriger les données prend souvent plus de temps que construire le modèle, et cela en vaut la peine.
+Corriger la qualité prend souvent plus de temps que l'entraînement initial et apporte une meilleure valeur métier.
 
-### IA explicable et IA responsable
+## IA explicable et responsable dans les secteurs réglementés
 
-- **IA explicable** : les personnes peuvent comprendre pourquoi un modèle est arrivé à un résultat, comme les facteurs qui ont fait monter ou baisser un score de prêt. Les régulateurs, les clients et le personnel ont souvent besoin de cette explication.
-- **IA responsable** : concevoir et utiliser une IA équitable, sûre, responsable, respectueuse de la vie privée et transparente. Google publie des principes d'IA et des pratiques d'IA responsable à cet effet.
+- **IA explicable** : indique *quelles caractéristiques d'entrée* ont guidé une prédiction. Elle peut faire ressortir le ratio dette-revenu et l'historique de retards à l'origine d'un score, pour que l'analyste, l'auditeur et le demandeur puissent vérifier le raisonnement.
+- **IA responsable** : gouverne l'équité, la sécurité, la confidentialité, la transparence et la responsabilité pendant la conception, les essais et la surveillance en production.
 
-Les conséquences pour l'entreprise sont concrètes. Un modèle injuste ou inexplicable peut entraîner des amendes réglementaires, des procès, une atteinte à la réputation et une perte de confiance des clients. Une démarche responsable comprend des tests de biais, la présence d'humains dans la boucle pour les décisions à fort impact, la documentation des données et des modèles, et le suivi des résultats après la mise en production.
+Omettre l'explicabilité ou les tests de biais crée des conséquences concrètes : amendes, procès pour discrimination, atteinte à la réputation et perte de confiance. Les déploiements responsables testent les groupes protégés quand la loi le permet, gardent un **humain dans la boucle** pour les décisions défavorables avec voie d'appel claire, documentent la provenance des données et suivent la **dérive du modèle** quand l'économie change.
 
-## Comment cela fonctionne en pratique
+:::predict Une analyste crée dans Looker un tableau qui calcule le taux de défaut mensuel par région et l'appelle « notre nouveau modèle IA de crédit ». En quoi cela diffère-t-il du vrai ML ?
+Un tableau résume des faits passés selon des formules déterministes : c'est de **l'analyse ou de la BI**. Le **machine learning** entraîne un algorithme sur des résultats antérieurs pour prédire automatiquement les probabilités de remboursement de nouveaux demandeurs.
+:::
 
-Le comité de pilotage rédige une liste de contrôle de préparation avant de construire un modèle.
+## Liste de préparation IA de la banque avant l'entraînement
 
 ```text
-Préparation à l'IA : prêts aux petites entreprises
-Objectif    Prédire le risque de non-remboursement pour aider (sans remplacer) les analystes de risque
-Type        Classification ML (remboursé / défaut) ; IA générative pour les résumés de dossiers
-Données     5 ans de demandes + issues
-Corrections de qualité avant l'entraînement
-  complétude    reconstituer le chiffre d'affaires à partir des documents fiscaux, ou exclure le champ
-  unicité       fusionner les demandeurs en double par numéro fiscal
-  actualité     rafraîchir les données de crédit au moment de la demande
-  validité      imposer un seul format de date, rejeter les montants négatifs
-  cohérence     le CRM fait référence pour les adresses
-IA responsable
-  test de biais par région, ancienneté de l'entreprise, profil des dirigeants (lorsque la loi le permet)
-  explication des principaux facteurs présentée à l'analyste pour chaque score
-  décision humaine pour tous les refus ; voie de recours pour les demandeurs
-  suivi mensuel de la dérive
-Réussite    moins de défauts, décisions plus rapides, pas de hausse des réclamations
+Initiative : aide à la décision pour les prêts aux petites entreprises
+Portée : score de risque ML (remboursement ou défaut) et résumé gen AI du dossier
+Données : 5 ans de demandes associées à des résultats de remboursement vérifiés
+
+Qualité des données avant entraînement :
+  Complétude  -> compléter le revenu depuis les déclarations fiscales ou exclure le champ
+  Unicité     -> dédupliquer les demandeurs par identifiant fiscal
+  Actualité   -> actualiser le bureau de crédit lors de la demande
+  Validité    -> normaliser les dates ISO et rejeter les montants négatifs
+  Cohérence   -> désigner le CRM comme source de référence pour les adresses
+
+Garde-fous d'IA responsable :
+  Tester l'équité par région et ancienneté d'entreprise
+  Afficher les facteurs principaux avec chaque score d'analyste
+  Un agent humain approuve ou refuse chaque demande, voie d'appel documentée
+  Suivi mensuel de la dérive de précision et des réclamations
 ```
 
-### Ce qui change pour la banque
+Les analystes reçoivent plus vite un score cohérent et un résumé concis, tout en gardant la responsabilité de la décision de crédit finale.
 
-Les analystes de risque reçoivent un score de risque avec les principales raisons, ainsi qu'un résumé généré de chaque dossier. Ils prennent toujours la décision. Les approbations des cas clairs se font plus vite ; les cas limites reçoivent davantage d'attention humaine. La conformité peut montrer aux régulateurs comment les décisions sont prises.
+## Relier directement la qualité des données au retour et à la conformité
 
-### Pourquoi la liste de contrôle vient en premier
+Les dirigeants sous-estiment souvent l'effet cumulatif des défauts de données en production. Les revenus manquants (**complétude**) biaisent les scores contre de jeunes entreprises. Les lignes en double (**unicité**) faussent les taux de défaut. Les relevés de crédit anciens (**actualité**) cachent une difficulté récente. Les adresses différentes (**cohérence**) déclenchent de faux signaux de fraude. Corriger les six dimensions aide déjà les tableaux BI et rapports réglementaires, avant même l'entraînement ML.
 
-Le comité résiste à la pression de « simplement essayer un modèle ». Si les données ont des lacunes, le modèle les apprendra. Si personne ne peut expliquer un refus, la banque ne peut pas le défendre. Faire ce travail d'abord est ce qui distingue un projet d'IA utile d'une expérience coûteuse.
+Un **comité de revue IA responsable** réunissant responsables produit, conformité, sécurité et données rend la gouvernance pratique. Avant le lancement, chaque modèle à fort impact ou flux **d'IA agentique** passe quatre contrôles : objectif et limites documentés, qualité et provenance des données vérifiées, équité et explicabilité évaluées, surveillance en direct de la dérive, des escalades et des appels.
 
-## Pièges courants
+Enfin, investissez dans la **gestion du changement**. Les analystes de crédit, agents de support et cliniciens font confiance aux recommandations seulement s'ils comprennent pourquoi un score est signalé et gardent un moyen simple de le remplacer par leur jugement métier. Le retour sur chaque prédiction remplacée aide à repérer biais cachés, règles périmées et évolution des profils clients. Une documentation claire sur les entrées, limites et voies d'escalade rassure direction et régulateurs lors d'un déploiement progressif.
 
-- **Utiliser IA et ML comme synonymes.** Le ML est une partie de l'IA ; l'IA générative en est un type.
-- **Appeler IA un tableau de bord.** Les rapports et les graphiques relèvent de l'analytique et de la BI, sauf si un modèle apprend ou génère.
-- **Entraîner un modèle sur des données sales.** Des enregistrements manquants, dupliqués ou périmés produisent des résultats faux et injustes.
-- **Sauter l'explication pour les décisions à fort impact.** Prêts, recrutement et santé exigent des décisions que les personnes peuvent expliquer.
-- **Laisser des agents agir sans supervision.** Gardez des humains dans la boucle là où les erreurs coûtent cher.
+:::warning Ne vous précipitez pas vers l'entraînement sur des données incorrectes ou l'automatisation de décisions défavorables
+Un entraînement sur des dossiers incomplets, dupliqués ou périmés inscrit les erreurs historiques dans le logiciel de production. Gardez une **supervision humaine** pour les approbations ou refus importants, le recrutement et les recommandations médicales.
+:::
 
-## Points clés de l'examen
-
-- Distinguer IA, ML, IA générative, analytique de données et business intelligence.
-- Reconnaître comment l'IA agentique transforme la productivité, le support, la vente, l'innovation, les opérations et la recherche.
-- Identifier de bons cas d'usage du ML : remplacer des règles, tirer des informations de grands volumes de données, passer à l'échelle des décisions.
-- Citer les six dimensions de la qualité des données et expliquer pourquoi elles comptent.
-- Expliquer le risque métier d'une IA qui n'est ni explicable ni responsable.
-
-## Résumé
-
-- L'IA est le vaste domaine ; le ML apprend à partir des données ; l'IA générative crée du contenu.
-- L'analytique et la BI décrivent et rapportent ; elles n'ont pas besoin d'apprendre.
-- L'IA agentique planifie et agit vers des objectifs, sous supervision humaine.
-- Le ML remplace des règles complexes, trouve des informations dans de grandes données et passe à l'échelle des décisions.
-- Qualité des données : complétude, unicité, actualité, validité, exactitude, cohérence.
-- Une IA responsable et explicable protège les clients, la confiance et la conformité.
+:::exam-lens Ce que l'examen Cloud Digital Leader évalue sur cdl-3.1
+Distinguez **IA**, **ML**, **IA générative**, **analyse des données** et **BI**. Reconnaissez les domaines où l'**IA agentique** transforme productivité, assistance, vente, innovation, opérations et recherche. Mémorisez les six dimensions de qualité (**complétude, unicité, actualité, validité, exactitude, cohérence**) et expliquez les enjeux métier de l'**IA explicable et responsable**.
+:::

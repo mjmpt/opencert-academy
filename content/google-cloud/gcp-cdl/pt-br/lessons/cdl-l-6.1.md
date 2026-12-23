@@ -1,129 +1,172 @@
 ---
 id: cdl-l-6.1
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-6.1]
 lang: pt-br
 title: "Controlando custos de nuvem: de CapEx para OpEx, governança financeira, a hierarquia de recursos e controles de consumo"
 summary: "Como a ida para a nuvem troca CapEx por OpEx e muda o TCO, quem deve gerenciar os custos de nuvem, como pessoas, processos e tecnologia mantêm os gastos sob controle, como a hierarquia de recursos ajuda e quais ferramentas controlam o consumo."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+    title: "Resource hierarchy (Resource Manager documentation)"
+    checked: 2026-11-24
+    expect: ["organization", "folders", "projects"]
+  - url: https://cloud.google.com/billing/docs/how-to/budgets
+    title: "Create, edit, or delete budgets and budget alerts (Cloud Billing documentation)"
+    checked: 2026-12-12
+    expect: ["threshold", "forecasted"]
+  - url: https://cloud.google.com/docs/quotas/overview
+    title: "Cloud Quotas overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["quota"]
+  - url: https://cloud.google.com/billing/docs/reports
+    title: "View your Cloud Billing reports and cost trends (Cloud Billing documentation)"
+    checked: 2026-11-24
+    expect: ["reports"]
+  - url: https://cloud.google.com/compute/docs/instances/spot
+    title: "Spot VMs (Compute Engine documentation)"
+    checked: 2026-11-24
+    expect: ["Spot VMs"]
+  - url: https://cloud.google.com/blog/products/compute/introducing-dynamic-workload-scheduler
+    title: "Introducing Dynamic Workload Scheduler (Google Cloud blog)"
+    checked: 2026-11-24
+    expect: ["Dynamic Workload Scheduler", "Flex Start"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief E-mail da diretoria: "Quem é o dono da conta da nuvem?"
+Uma empresa de educação online recebeu uma fatura 40% acima do orçamento por falta de donos, VMs de teste ligadas no fim de semana e GPUs sem limite. O CFO pediu um plano de governança financeira com **pessoas, processos e tecnologia**.
+:::
 
-Seis meses depois de ir para o Google Cloud, uma empresa de educação online recebe uma conta 40% maior que o planejado. Finanças não consegue dizer qual equipe causou isso. Um ambiente de teste rodou VMs grandes o fim de semana inteiro. Um projeto de ciência de dados treinou modelos em GPUs caras sem data para terminar. Ninguém recebeu aviso. O CFO manda um e-mail ao CTO com o assunto "Quem é dono da conta de nuvem?" e pede um plano de controle de custos para a próxima reunião do comitê.
+## Mudando de CapEx para OpEx e entendendo TCO
 
-## O que você precisa saber
+**CapEx** compra hardware antecipadamente; **OpEx** cobra pelo uso mensal. O **TCO** compara o ciclo de vida completo.
 
-### De CapEx para OpEx
-
-**Despesa de capital (CapEx)** é o dinheiro gasto antecipadamente em ativos de longa duração, como servidores, armazenamentos e espaço em datacenter. Você compra para o pico esperado e deprecia os ativos ao longo dos anos. **Despesa operacional (OpEx)** é o gasto contínuo com serviços à medida que você os usa, como uma conta mensal de nuvem.
-
-Ir para a nuvem troca a maior parte do gasto de TI de CapEx para OpEx. Isso traz benefícios claros: nada de grandes compras, nada de pagar por capacidade ociosa e um gasto que pode acompanhar a demanda. Também traz um risco novo: gastar é fácil de começar e fácil de esquecer. Em um datacenter, um projeto precisava de um pedido de compra de hardware. Na nuvem, um engenheiro pode iniciar um recurso caro em um minuto.
-
-### Custo total de propriedade (TCO)
-
-O **TCO** é o custo completo de rodar uma carga ao longo do tempo, não apenas o preço dos servidores. No local, o TCO inclui hardware, licenças de software, energia, refrigeração, espaço, pessoal, manutenção e ciclos de renovação. Na nuvem, boa parte disso está no preço do serviço, e os custos restantes são seu uso, as licenças e as pessoas que operam e otimizam. Uma comparação justa conta tudo isso dos dois lados. O TCO na nuvem costuma ser menor, mas só quando o uso é gerenciado.
-
-### Governança financeira na nuvem
-
-O Google recomenda tratar o custo como uma responsabilidade compartilhada, com donos claros:
-
-- **Identificar quem gerencia os custos de nuvem**: normalmente uma equipe central (muitas vezes chamada de FinOps ou equipe de custos de nuvem) que define políticas e ferramentas, com finanças, tecnologia e donos de negócio responsáveis cada um pela sua parte. Cada projeto deve ter um dono que responda por seu gasto.
-- **Usar as ferramentas de gestão de custos do Google Cloud**: relatórios do Cloud Billing, orçamentos e alertas, exportação do faturamento para o BigQuery para análise detalhada, rótulos (labels) para marcar custos por equipe ou produto e recomendações para recursos ociosos ou superdimensionados.
-
-### Pessoas, processos e tecnologia
-
-O controle de custos precisa dos três:
-
-- **Pessoas**: engenheiros que veem o custo de suas escolhas, parceiros de finanças que entendem os preços de nuvem e líderes que patrocinam o esforço. Treinamento e metas compartilhadas importam.
-- **Processos**: revisões regulares de custo, orçamentos por equipe, regras de rótulos, aprovação para recursos caros e limpeza de recursos sem uso.
-- **Tecnologia**: as ferramentas que impõem e relatam, como orçamentos, cotas, rótulos e relatórios.
-
-Uma ferramenta sem processo é ignorada. Um processo sem pessoas que se importam é uma checklist que ninguém segue.
-
-### A hierarquia de recursos
-
-O Google Cloud organiza os recursos em uma hierarquia pai e filho:
-
-- **Nó da organização**: a raiz, ligada ao domínio da empresa.
-- **Pastas**: grupos opcionais, muitas vezes por departamento, unidade de negócio ou ambiente. Pastas podem conter pastas.
-- **Projetos**: a unidade básica para ativar serviços, gerenciar recursos e faturar. Todo recurso pertence a um projeto.
-- **Recursos**: VMs, buckets, bancos de dados e assim por diante.
-
-Benefícios que o exame cita:
-
-- **Controle de acesso**: conceder papéis do IAM no nível adequado.
-- **Herança e propagação**: políticas definidas na organização ou em uma pasta descem para tudo abaixo, então uma regra definida uma vez vale em todo lugar.
-- **Segurança e conformidade**: políticas da organização (como regiões permitidas) se aplicam de forma consistente.
-- **Visibilidade e auditoria**: custos e logs podem ser vistos por projeto ou pasta, o que mostra quem gasta o quê.
-
-### Controlando o consumo
-
-| Ferramenta | O que faz | Exemplo |
-|---|---|---|
-| Cotas de recursos | Limitam quanto de um recurso um projeto pode usar; o Google usa cotas para manter o uso justo e reduzir picos, e você pode reduzi-las | Limitar GPUs no projeto sandbox |
-| Orçamento apenas de alertas | Notifica quando os gastos reais ou previstos ultrapassam um limite | Alertas em 50%, 90% e 100% (padrões) |
-| Orçamento com limite de gastos (serviços compatíveis) | Limita o uso do projeto quando o limite é atingido | Reduz o uso de serviços compatíveis |
-| Relatórios do Cloud Billing | Mostram tendências de custo por projeto, serviço, SKU e rótulo | Encontrar o pico de VMs do fim de semana |
-| Dynamic Workload Scheduler | Obtém capacidade escassa de GPU e TPU para um job, com os modos Flex Start e Calendar | Agendar treinamento de modelos com eficiência |
-| Spot VMs | VMs com grande desconto que podem ser preemptadas | Jobs em lote e testes que podem recomeçar |
-
-Orçamentos apenas de alertas notificam; não interrompem o uso nem o faturamento. Orçamentos com limite de gastos são um recurso separado para serviços compatíveis e limitam o uso do projeto. Para outras ações automáticas, as equipes podem conectar notificações a automações pelo Pub/Sub. Não trate uma automação personalizada como garantia de um limite rígido de gastos.
-
-## Como funciona na prática
-
-O CTO apresenta um plano de controle de custos ao comitê.
-
-```text
-Hierarchy
-  Organization: example-edu.com
-    Folder: production   -> projects per product
-    Folder: non-prod     -> dev, test projects
-    Folder: data-science -> one project per experiment
-Ownership
-  every project has an owner label and a cost-center label
-  FinOps lead (finance + platform) runs a monthly cost review
-Budgets
-  per folder; alerts at 50%, 90%, 100% actual, and 110% forecasted
-  alerts go to the project owner and the FinOps lead
-Quotas
-  data-science: GPU quota set to what the approved plan needs
-  non-prod: lower CPU quota than production
-Process
-  non-prod VMs stop at 20:00 and on weekends (scheduled)
-  GPU training: plan through Dynamic Workload Scheduler; Spot VMs for retryable jobs
-Reporting
-  Cloud Billing reports by label; billing export to BigQuery for dashboards
+```oca-walkthrough
+{
+  "id": "cdl-6-1-resource-hierarchy-flow",
+  "mode": "flow",
+  "title": "Hierarquia de recursos e herança no Google Cloud",
+  "caption": "Políticas, IAM e restrições organizacionais fluem para baixo desde a Organização até cada recurso cobrado.",
+  "trademark": "Esquema ilustrativo da hierarquia para Google Cloud Digital Leader. Google Cloud e Resource Manager são marcas comerciais de Google LLC. OpenCert Academy não é afiliada ao Google.",
+  "nodes": [
+    { "id": "org", "label": "Nó Organização" },
+    { "id": "folder", "label": "Pastas (Depto / Amb.)" },
+    { "id": "proj", "label": "Projetos (Billing)" },
+    { "id": "res", "label": "Recursos (VMs / BDs)" }
+  ],
+  "steps": [
+    {
+      "label": "1. Raiz da organização",
+      "note": "Ligada ao domínio (example-edu.com). Defina regras globais uma vez, como regiões permitidas e bloqueio de buckets públicos.",
+      "activeNodes": ["org"],
+      "badge": "Global root"
+    },
+    {
+      "label": "2. Pastas estruturais",
+      "note": "Agrupe departamentos ou ambientes (production, non-prod, data-science). Pastas propagam IAM automaticamente.",
+      "activeNodes": ["org", "folder"],
+      "activeEdge": "org->folder",
+      "badge": "Inheritance"
+    },
+    {
+      "label": "3. Projetos isolam cobrança e APIs",
+      "note": "Cotas, APIs e atribuição de custos pertencem a um projeto. Labels marcam dono e centro de custo.",
+      "activeNodes": ["folder", "proj"],
+      "activeEdge": "folder->proj",
+      "badge": "Owner & budget"
+    },
+    {
+      "label": "4. Recursos individuais",
+      "note": "VMs, buckets, datasets e GPUs residem em um único projeto e herdam todas as políticas acima.",
+      "activeNodes": ["proj", "res"],
+      "activeEdge": "proj->res",
+      "badge": "Full audit trail"
+    }
+  ]
+}
 ```
 
-### Encontrando as causas do mês passado
+## Hierarquia de recursos do Google Cloud
 
-Os relatórios do Cloud Billing filtrados por projeto mostram o pico de fim de semana do projeto de teste. O projeto de ciência de dados não tinha orçamento nem cota. Os dois agora têm donos, orçamentos e limites.
+| Ferramenta | Função | Exemplo |
+|---|---|---|
+| **Quotas** | Limita uso máximo por projeto | Teto de GPUs no sandbox |
+| **Orçamentos só alerta** | Alerta em uso real ou **previsto** | **50%, 90% e 100%** |
+| **Spend cap budgets** | Limita serviços compatíveis no teto | Frear APIs compatíveis |
+| **Cloud Billing reports** | Tendências por projeto, SKU e **label** | Achar picos de fim de semana |
+| **Dynamic Workload Scheduler** | Agenda GPUs/TPUs (**Flex Start**, **Calendar**) | Treino ML previsível |
+| **Spot VMs** | Capacidade ociosa barata e preemptível | Jobs batch tolerantes |
 
-### O mês seguinte
+```text
+Hierarchy:   example-edu.com -> folders: production, non-prod, data-science
+Labels:      mandatory owner + cost-center label on every project
+Budgets:     50%, 90%, 100% actual + 110% forecasted -> notify owner + FinOps lead
+Quotas:      lowered GPU quota on data-science; tight CPU cap on non-prod
+Scheduling:  stop non-prod VMs automatically at 20:00 and weekends
+Compute:     Dynamic Workload Scheduler + Spot VMs for retryable ML jobs
+Visibility:  Cloud Billing reports by label + BigQuery export for dashboards
+```
 
-Os alertas de 50% chegam ao líder de ciência de dados no meio do mês. A equipe pausa um experimento de baixo valor. As VMs fora de produção param à noite. A conta fecha a menos de 5% do plano, e finanças consegue explicar cada linha importante.
 
-## Armadilhas comuns
+## Comparando ferramentas de controle do consumo
 
-- **Achar que OpEx é automaticamente mais barato.** Uso sem gestão pode custar mais que o datacenter antigo.
-- **Tratar um orçamento apenas de alertas como limite de gastos.** Use orçamentos com limite quando o serviço for compatível, ou cotas e automação cuidadosamente projetada para outros limites.
-- **Nenhum dono por projeto.** Gasto sem dono é gasto que ninguém controla.
-- **Pular os rótulos.** Sem rótulos, você não consegue dividir o custo por equipe ou produto.
-- **Usar Spot VMs para trabalhos que não podem ser interrompidos.** Elas podem ser preemptadas a qualquer momento.
-- **Ignorar a herança.** Defina políticas comuns no nível da organização ou da pasta, em vez de projeto a projeto.
+Em um datacenter tradicional, uma organização compra servidores, rede e espaço antes de saber quanto cada aplicação vai usar. Essa compra é **CapEx**, ou investimento de capital. Na nuvem, muitos serviços são cobrados conforme o consumo, o que desloca parte do gasto para **OpEx**, ou despesa operacional. O modelo pode reduzir uma compra inicial, mas não garante economia por si só. Recursos esquecidos ou superdimensionados ainda geram fatura.
 
-## Foco do exame
+O **custo total de propriedade (TCO)** considera mais do que o preço mensal da infraestrutura. Inclua a equipe que administra hardware, eletricidade, instalações, manutenção, disponibilidade, licenças, migração e eventual saída. Uma solução gerenciada pode custar mais por unidade de recurso e menos quando o tempo de operação e o risco são considerados. A comparação deve usar um período e uma carga de trabalho coerentes.
 
-- Explicar como a nuvem troca CapEx por OpEx e o que isso faz com o TCO.
-- Descrever a governança financeira na nuvem: quem gerencia os custos e quais ferramentas ajudam.
-- Reconhecer o papel de pessoas, processos e tecnologia no controle de custos.
-- Descrever a hierarquia de recursos (organização, pastas, projetos, recursos) e seus benefícios.
-- Escolher cotas, limites de orçamento, relatórios do Billing, Dynamic Workload Scheduler ou Spot VMs para controlar o consumo.
+## Incorporando FinOps a pessoas, processos e tecnologia
 
-## Resumo
+A hierarquia de recursos organiza políticas e responsabilidade: **Organização -> Pastas -> Projetos -> Recursos**. A organização pode representar o domínio corporativo. Pastas agrupam unidades de negócio ou ambientes, como produção e desenvolvimento. Projetos agrupam APIs, recursos e atribuição de cobrança. Uma VM, um bucket ou um dataset pertence a um projeto.
 
-- A nuvem transforma grandes gastos antecipados de CapEx em OpEx pago conforme o uso.
-- O TCO compara todos os custos ao longo do tempo, não apenas o hardware.
-- Dê a cada projeto um dono e faça revisões de custo regulares.
-- A hierarquia faz políticas e acessos descerem e mostra o custo por pasta e projeto.
-- Cotas limitam recursos específicos, orçamentos apenas de alertas notificam e orçamentos com limite limitam o uso de serviços compatíveis.
-- Dynamic Workload Scheduler e Spot VMs tornam o gasto com computação mais eficiente.
+Políticas de IAM e restrições organizacionais podem ser herdadas ao longo dessa hierarquia. Uma regra definida no nível superior pode alcançar pastas e projetos descendentes. Isso ajuda a padronizar regiões permitidas ou restringir recursos públicos. Ainda assim, a equipe deve confirmar o escopo antes de aplicar uma política, pois uma regra ampla pode afetar serviços legítimos.
+
+Projetos também facilitam a atribuição de custos e a separação de permissões. Labels como `owner` e `cost-center` ajudam a explicar quem responde por uma despesa. Não substituem o projeto e a hierarquia, mas melhoram relatórios por aplicação, departamento ou centro de custo.
+
+
+Quotas limitam o consumo máximo de certos recursos em um projeto. Elas são úteis para impedir que um ambiente de teste crie mais GPUs ou CPUs do que o planejado. Orçamentos e alertas acompanham valores reais ou previstos e notificam responsáveis. Um orçamento padrão de alertas não interrompe automaticamente o consumo. Trate o aviso como sinal para investigar e agir.
+
+Alguns serviços permitem configurar spend cap budgets que restringem uso quando um limite definido é alcançado. A disponibilidade depende do serviço. Quotas, agendamentos e automação também podem limitar consumo, mas cada um cobre uma parte diferente do problema. Cloud Billing reports ajudam a localizar tendências por projeto, serviço, SKU e label. Exporte dados de cobrança para BigQuery se precisar de análises próprias e dashboards no Looker.
+
+Spot VMs usam capacidade sobressalente com desconto e podem ser interrompidas. São adequadas a tarefas tolerantes a interrupção, como jobs batch que podem ser repetidos ou builds de CI. Não use capacidade Spot para uma função que precisa permanecer disponível sem interrupção. Dynamic Workload Scheduler ajuda a programar acesso a GPUs e TPUs quando os horários de treinamento são previsíveis, incluindo modos Flex Start e Calendar conforme a oferta documentada.
+
+## Como a hierarquia melhora segurança e clareza de custos
+
+Pastas agrupam produção, ambientes de teste e ciência de dados. Uma política na organização pode limitar regiões ou restringir buckets públicos e ser herdada por descendentes. Projetos isolam APIs, cobrança e acesso de cada aplicação. Essa separação ajuda a equipe de segurança a aplicar limites coerentes e permite que finanças identifique a origem de um aumento. Antes de aplicar uma política no nível superior, teste seu efeito para não bloquear um workload autorizado.
+
+FinOps alinha as equipes que controlam o uso e pagam pelos serviços. **Pessoas** incluem analistas financeiros, engenharia e responsáveis pelo produto. Todos precisam entender o efeito de uma decisão arquitetural no custo e no resultado entregue. Um painel simples e frequente ajuda a equipe a descobrir um aumento antes do fechamento da fatura.
+
+**Processos** definem revisões periódicas, donos para projetos, aprovação de workloads caros e encerramento de ambientes temporários. Um calendário de desligamento para VMs de desenvolvimento evita pagar pelo tempo em que ninguém as usa. Uma rotina também pode procurar discos desconectados, IPs reservados sem uso e snapshots antigos. Mudanças precisam preservar retenção, auditoria e requisitos de recuperação.
+
+**Tecnologia** fornece relatórios, labels, quotas e recomendações de dimensionamento. Configure alertas de orçamento para valores atuais e previstos, com responsáveis identificados. Use limites mais conservadores em sandboxes do que em produção. Uma recomendação automática de rightsizing deve ser avaliada contra a necessidade da aplicação, e não aplicada sem análise.
+
+## Escolhendo preços para computação previsível e com picos
+
+Cobrança on-demand oferece flexibilidade para experimentos e tráfego ainda desconhecido. Committed use discounts podem reduzir o preço quando há uma necessidade estável e uma equipe entende o compromisso de uso. Spot VMs são apropriadas para tarefas interrompíveis. O Dynamic Workload Scheduler organiza recursos aceleradores escassos conforme a janela disponível. Nenhuma opção é universalmente mais barata; compare o perfil, a tolerância à interrupção e o horizonte da carga.
+
+Métricas de unidade ajudam a entender se o investimento acompanha o negócio. Se os custos crescerem 20% enquanto o número de alunos ativos dobrar, o custo por aluno pode ter caído. Uma API pode acompanhar custo por solicitação e um marketplace, custo por pedido. Compartilhe essa leitura com finanças, produto e engenharia para evitar cortes baseados apenas no total da fatura.
+
+## Revendo economia por unidade em vez do total mensal
+
+A equipe pode organizar pastas de produção, não produção e ciência de dados. Cada projeto recebe dono e centro de custo. Alertas em diferentes faixas informam o dono e a equipe FinOps. Quotas menores controlam GPUs de laboratório, e VMs de desenvolvimento param fora do expediente. Jobs de ML repetíveis podem usar Spot VMs ou agendamento quando a interrupção é aceitável.
+
+No mês seguinte, um alerta intermediário permite que o responsável pause um experimento de baixo valor antes do fechamento. O relatório por label indica quanto custou cada departamento. A organização pode então ajustar a capacidade ou o processo com base em dados, sem impor um corte geral que prejudique serviços de clientes.
+
+## Colocando o plano de FinOps em prática na empresa de educação
+
+A organização pode agrupar produção, não produção e ciência de dados em pastas. Cada projeto recebe um responsável e uma label `cost-center`. Um alerta de gasto encaminha a notificação ao responsável e à pessoa de FinOps. Quotas reduzem a quantidade de GPUs no sandbox e controlam CPU nos ambientes de desenvolvimento. Um agendamento para VMs não produtivas encerra capacidade fora do expediente. Relatórios de Billing por label ajudam a verificar o efeito dessas medidas no ciclo seguinte.
+:::predict Um orçamento só alerta de 10.000 USD desliga as VMs sozinho ao atingir o valor?
+**Não.** Orçamentos só alerta **apenas notificam**. Use **quotas**, agendamentos ou **spend cap budgets** em serviços compatíveis.
+:::
+
+:::warning Nunca deixe projetos sem dono ou labels
+Sem `owner` e `cost-center`, a fatura vira custo órfão inexplicável.
+:::
+
+:::exam-lens O que o Cloud Digital Leader avalia em cdl-6.1
+Contraste **CapEx/OpEx/TCO**, **Organização -> Pasta -> Projeto -> Recurso**, **quotas**, **budgets**, **Billing reports**, **Dynamic Workload Scheduler** e **Spot VMs**.
+:::

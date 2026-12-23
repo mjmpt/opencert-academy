@@ -16,10 +16,10 @@ sources:
     title: "What is a data warehouse? (Google Cloud)"
     checked: 2026-11-24
     expect: ["data warehouse"]
-  - url: https://cloud.google.com/dataplex/docs/introduction
-    title: "Dataplex Universal Catalog overview (Google Cloud documentation)"
-    checked: 2026-11-24
-    expect: ["Dataplex", "governance"]
+  - url: https://docs.cloud.google.com/knowledge-catalog/docs/metadata-overview
+    title: "About metadata in Knowledge Catalog (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["Knowledge Catalog", "formerly Dataplex Universal Catalog"]
   - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
     title: "Cloud Digital Leader certification exam guide (Google Cloud, launched 2026-08-12)"
     checked: 2026-11-24
@@ -29,120 +29,95 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Data project ticket: four conflicting definitions of "total sales"
+A grocery chain operating 300 stores collects rich data everywhere: point-of-sale registers write transactions to store databases, the mobile loyalty app logs customer clicks separately, marketing buys weather and demographic datasets externally, and delivery trucks stream GPS telemetry. Yet every department brings a different spreadsheet to Monday's review showing conflicting "total sales" numbers. The new Chief Data Officer opens a foundational modernization ticket: "Build one trusted, governed data view enabling accurate demand forecasting and AI-powered restocking."
+:::
 
-A grocery chain with 300 stores has data everywhere. Point-of-sale systems keep sales in one database. The loyalty app stores customer profiles in another. Marketing buys weather data and demographic data from outside vendors. Delivery trucks send GPS pings. Each team has its own spreadsheet version of "total sales", and the numbers do not match. The new chief data officer opens a project ticket: "Build one trusted view of the business so we can forecast demand and train AI models."
+## Four ways enterprise data creates business value
 
-This objective is about why data has value and how an organization organizes, moves and governs it.
+Raw storage creates cost; well-organized data creates measurable competitive advantage across four areas:
 
-## What you need to know
+- **Real-time business insights**: spotting sudden stockouts (for instance, sandwich bread running low across urban stores before noon) while managers can still act.
+- **Trend identification**: detecting shifting customer preferences over months (rising plant-based demand or seasonal promotions).
+- **Informed strategic decisions**: backing expansion plans, pricing changes, and supplier negotiations with verifiable evidence rather than intuition.
+- **Fueling AI and machine learning**: predictive models and generative AI ground their answers in enterprise data; noisy, siloed, or incomplete datasets guarantee unreliable AI outcomes.
 
-### Why data is valuable
+## Databases, data warehouses, data lakes, and lakehouses
 
-The exam guide lists four reasons. Data lets you:
+Choosing the right data repository prevents forcing one tool to perform poorly at conflicting jobs:
 
-- **Generate real-time business insights**, such as seeing which stores are running out of bread right now.
-- **Identify trends**, such as rising demand for plant-based products.
-- **Inform strategic decisions**, such as where to open the next store.
-- **Fuel AI**, because machine learning models learn from data. Poor or scattered data means poor models.
-
-### Databases, data warehouses and data lakes
-
-These three stores serve different purposes.
-
-- A **database** (operational or transactional) stores current data for an application and handles many small reads and writes. The point-of-sale system records each sale in a database.
-- A **data warehouse** stores cleaned, structured data from many sources, organized for analysis and reporting. It answers questions like "sales by region by week for three years". BigQuery is Google Cloud's data warehouse.
-- A **data lake** stores large amounts of raw data in its native format, structured or not, at low cost. Data scientists explore it and pick what to refine. On Google Cloud, data lakes usually sit on Cloud Storage.
-
-| Store | Holds | Optimized for | Typical user |
+| Repository type | What it holds | Primary optimization | Typical consumer |
 |---|---|---|---|
-| Database | Current, structured records | Fast transactions for an app | Application |
-| Data warehouse | Cleaned, structured history | Analysis, reports, dashboards | Analyst, BI user |
-| Data lake | Raw data of any type | Cheap storage, exploration, ML | Data engineer, data scientist |
+| **Operational database** | Current, structured transactional records | High-speed small reads/writes with consistency | Live applications (POS, ERP, booking) |
+| **Data warehouse** | Cleaned, curated, structured historical data | Complex analytical queries and BI dashboards (**BigQuery**) | Analysts, executives, BI teams |
+| **Data lake** | Raw structured, semi-structured, and unstructured files | Low-cost durable storage and open exploration (**Cloud Storage**) | Data engineers, data scientists, ML |
+| **Lakehouse** | Unified architecture spanning raw lake and curated warehouse | Single governed query plane across open table formats | Both BI analysts and AI teams |
 
-Many organizations now combine the lake and warehouse ideas in a "lakehouse", where one platform can query both raw and curated data.
+Transactional databases power day-to-day business operations (`INSERT` a receipt, `UPDATE` inventory count). Analytical warehouses aggregate millions or billions of historical rows (`SUM` weekly sales by region over five years). Data lakes store raw JSON logs, CCTV frames, PDFs, and sensor dumps affordably until teams decide how to transform them.
 
-### Types of data
+## Classifying data by origin and by structure
 
-**By source:**
+Data leaders classify datasets along **two independent dimensions** so contracts, privacy controls, and storage choices align automatically:
 
-- **First-party data**: collected directly by the organization from its own customers and systems. Loyalty app activity and sales records.
-- **Second-party data**: another organization's first-party data, shared with you directly under an agreement. A supplier sharing its delivery data.
-- **Third-party data**: collected by an outside party that is not the original collector and sold or shared broadly. Purchased demographic data.
+**By source (origin):**
 
-**By structure:**
+- **First-party data**: collected directly by your organization from its own customers, apps, and sensors (POS receipts, loyalty app taps). Highest relevance and ownership clarity.
+- **Second-party data**: another organization's first-party data shared directly with you under a trusted partnership agreement (a bakery supplier sharing store delivery schedules).
+- **Third-party data**: aggregated and sold broadly by external brokers who did not originally generate the raw interaction (purchased demographic or macro weather feeds).
 
-- **Structured**: fits rows and columns with a fixed schema. Sales transactions.
-- **Semi-structured**: has some organization, such as tags or keys, but no fixed table schema. JSON from the loyalty app, log files.
-- **Unstructured**: no predefined model. Images, audio, video, free text such as customer reviews.
+**By structure (format):**
 
-Most data in a typical organization is unstructured, and AI is what makes it useful at scale.
+- **Structured data**: adheres to rigid tables with defined columns and data types (financial ledgers, inventory SKUs, sales transactions).
+- **Semi-structured data**: uses flexible keys, tags, or nested hierarchies without fixed table columns (JSON mobile telemetry, XML invoices, server logs).
+- **Unstructured data**: lacks any predefined schema (product photos, customer review text, call-center audio, PDF contracts). Most enterprise data today is unstructured, making modern AI essential for extracting value from it.
 
-### The data supply chain
+## The six-stage data supply chain and activation
 
-The guide describes data moving through stages:
+Data generates business ROI only when it flows all the way to **activation**:
 
-1. **Data genesis**: data is created, by a sale, a sensor or a customer action.
-2. **Data collection**: it is captured and brought in, for example streamed from stores.
-3. **Data processing**: it is cleaned, transformed and joined.
-4. **Data storage**: it is kept in the right store, such as a lake or warehouse.
-5. **Data analysis**: people and models query it for insight.
-6. **Data activation**: insight drives action, such as an automatic reorder or a personalized offer in the app.
+1. **Data genesis**: created at the moment a sale rings up, a truck broadcasts GPS coordinates, or a shopper taps a mobile screen.
+2. **Data collection**: ingested reliably through batch uploads or real-time streaming pipelines.
+3. **Data processing**: cleaned, deduplicated, validated, enriched, and transformed into usable schemas.
+4. **Data storage**: persisted inside the appropriate repository (raw lake on Cloud Storage, curated warehouse on BigQuery).
+5. **Data analysis**: queried via SQL, BI dashboards, forecasting models, or AI agents to extract patterns.
+6. **Data activation**: converted into concrete operational action (triggering automated bakery restock orders or sending targeted loyalty coupons).
 
-Activation is where value appears. Data that is stored and analyzed but never acted on is a cost, not an asset.
+Data that sits safely stored and analyzed on unused dashboards creates overhead rather than value. **Activation** closes the loop.
 
-### Data governance
+:::predict A retail team builds a modern cloud data lake holding five years of POS receipts and sends weekly PDF charts to managers, yet store stockouts stay unchanged. Which stage of the data supply chain is missing?
+**Data activation.** Collecting, storing, and even visualizing insights delivers zero operational payoff until automated workflows or clear human processes **act** on those insights (for example, adjusting automated replenishment quantities directly inside inventory software).
+:::
 
-**Data governance** is the set of policies, roles and processes that make data trustworthy, secure and used correctly. It covers who owns each dataset, who may access it, how quality is measured, how long data is kept, and how privacy rules are met. Good governance is why the chain can finally have one definition of "total sales". On Google Cloud, Dataplex Universal Catalog helps discover, catalog and govern data across lakes and warehouses.
+## Data governance, Knowledge Catalog, and openness
 
-### Openness and interoperability
+**Data governance** combines policies, assigned roles, quality rules, and access guardrails ensuring enterprise data stays accurate, compliant, and trustworthy. It defines **who owns each dataset**, **who may read or export it**, **which quality checks run automatically**, **how long records are retained**, and **how privacy obligations are honored**. On Google Cloud, **Knowledge Catalog (formerly Dataplex Universal Catalog)** centralizes metadata discovery, lineage, quality monitoring, and unified governance policies across both data lakes and warehouses.
 
-Data **silos** form when each team stores data in its own tool that cannot talk to others. **Vendor lock-in** happens when data sits in a proprietary format that is costly to move. Open formats and interoperable platforms, such as open table formats and standard SQL, let data flow between tools and clouds. That removes silos and keeps future options open.
+Equally critical is **openness and interoperability**. **Data silos** arise when individual departments lock valuable records inside disconnected tools that cannot share schemas. **Vendor lock-in** traps data inside proprietary binary formats that cost a fortune to export later. Adopting open formats (such as Parquet, Apache Iceberg, and standard SQL) lets data move cleanly across analytics engines, AI models, and multicloud environments.
 
-## How it works in practice
-
-The chief data officer maps the chain's data onto the supply chain.
+## Resolving the grocery chain's "total sales" conflict
 
 ```text
-Stage        Grocery example                       Store / tool
-Genesis      sale at till, app tap, truck GPS ping  POS, app, sensors
-Collection   events streamed every few seconds      streaming ingestion
-Processing   remove duplicates, convert currencies  pipeline jobs
-Storage      raw events -> data lake (Cloud Storage)
-             curated sales -> data warehouse (BigQuery)
-Analysis     dashboards, demand forecast model      BI tool, ML
-Activation   auto reorder bread; app coupon         store systems, app
-Governance   owner per dataset, access by role, quality checks, retention
+Stage        Grocery chain implementation                    Platform / tool
+-----------  ----------------------------------------------  ----------------------
+Genesis      POS checkout scan, app tap, truck GPS ping      Store systems, sensors
+Collection   Real-time event ingestion per store             Streaming pipeline
+Processing   Deduplicate receipts, normalize tax/currency    Managed ETL jobs
+Storage      Raw JSON/files -> lake; curated -> warehouse    Cloud Storage, BigQuery
+Analysis     Single executive dashboard + demand forecast    Looker, BigQuery ML
+Activation   Automated bread reorder + personalized coupon   Inventory & app APIs
+Governance   1 owner for "total sales", quality SLAs, RBAC   Knowledge Catalog
 ```
 
-### Fixing the "total sales" problem
+Governance teams enforce automated quality gates before publishing numbers to dashboards: zero missing store IDs, zero duplicate receipt hashes, and maximum 15-minute ingestion lag. Those identical checks protect downstream AI models from learning distorted demand signals.
 
-The team agrees on one owner for the sales dataset and one definition. Curated sales land in the warehouse. Each team's dashboard reads from that single table. Spreadsheets stop being the source of truth.
+## Building data literacy and overcoming organizational silos
 
-### Measuring quality
+Technology platforms alone never fix fragmented reporting. Most enterprises discover that **data silos reflect org-chart boundaries**, not technical limits: marketing guards campaign exports, finance recalculates revenue offline, and store operations maintains private spreadsheets. Appointing clear **data owners** for core business domains (customers, orders, inventory), publishing canonical metrics inside **Knowledge Catalog**, and giving analysts governed self-service access eliminates duplicate reconciliation work and builds executive confidence before launching advanced AI pilots. Pair catalog policies with automated lineage tracking so finance and legal teams trace every dashboard KPI directly back to its raw store-register source table. Clear retention schedules and automated access expiry keep storage lean, protect customer privacy commitments, and prevent stale duplicate datasets from quietly driving expensive, inconsistent business decisions.
 
-The governance group publishes quality checks: no missing store IDs, no duplicate receipts, data no older than fifteen minutes. These checks matter even more once AI models train on the data, because models repeat the errors they learn from.
+:::warning Do not confuse data lakes with warehouses or governance with security
+A **data lake** accepts raw, mixed formats cheaply for exploration and ML; a **data warehouse** holds cleaned, structured tables optimized for SQL analytics. And **data governance** extends far beyond access security: it includes business ownership, shared definitions (like "total sales"), lineage, data quality, and retention lifecycles.
+:::
 
-## Common pitfalls
-
-- **Calling a data lake a warehouse.** A lake holds raw data of any type; a warehouse holds structured, cleaned data for analysis.
-- **Confusing second-party and third-party data.** Second-party is shared directly by the organization that collected it; third-party comes from an outside aggregator.
-- **Stopping before activation.** Insight that nobody acts on brings no value.
-- **Treating governance as only security.** It also covers ownership, quality, definitions and retention.
-- **Choosing closed formats for convenience.** It creates silos and lock-in that cost more later.
-
-## Exam focus
-
-- Explain why data is valuable: insight, trends, decisions and AI.
-- Tell databases, data warehouses and data lakes apart by purpose and user.
-- Classify data as first-, second- or third-party and as structured, semi-structured or unstructured.
-- Put the stages of the data supply chain in order and explain activation.
-- Explain why governance and openness prevent silos and lock-in.
-
-## Summary
-
-- Data drives insight, trend spotting, strategy and AI.
-- Database: current app data. Warehouse: curated analytics. Lake: raw data of any type.
-- Data comes from first, second or third parties and can be structured, semi-structured or unstructured.
-- The supply chain runs from genesis to activation.
-- Governance makes data trustworthy; openness prevents silos and lock-in.
+:::exam-lens What Cloud Digital Leader tests on cdl-2.1
+Match business scenarios to **database vs. warehouse vs. lake**, classify data as **first-, second-, or third-party** and **structured, semi-structured, or unstructured**, order the **six stages of the data supply chain** (especially **activation**), and explain why **governance** (**Knowledge Catalog**) and **open formats** eliminate silos and vendor lock-in.
+:::

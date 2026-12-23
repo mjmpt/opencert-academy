@@ -22,114 +22,91 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Turning emailed weather files into a paid live API product
+A national weather forecasting firm distributes data to television stations each morning via emailed CSV files. Airlines, agriculture startups, and delivery apps now demand live programmatic access inside their own software. Sales wants usage-based pricing; security fears scrapers and denial-of-service abuse; engineering refuses to let external partners query internal databases directly. The product manager captures the mandate succinctly: "Package forecasts as a secure, self-service API product earning predictable revenue per call."
+:::
 
-A national weather service company sells forecasts to TV stations by emailing files every morning. Airlines, farms and delivery apps keep asking for live forecast data inside their own systems. The sales director wants to charge by usage, the security team is worried about scrapers and abuse, and engineering fears that partners will hit the forecast database directly and slow it down. The product manager writes the goal: "Turn forecasts into a product that partners plug into, safely, and that earns money per call."
+## What an API is and why it drives digital business value
 
-## What you need to know
+An **application programming interface (API)** defines a stable contract letting one software system request data or trigger actions inside another (for example, `GET /v1/forecast?lat=40.4&lon=-3.7` returning clean JSON weather data). Crucially, APIs **decouple consumers from internal implementation**: the provider can swap databases or migrate compute from VMs to Cloud Run behind the scenes without breaking partner integrations as long as the API contract stays intact.
 
-### What an API is
+APIs transform internal IT capabilities into growth engines across five dimensions:
 
-An **application programming interface (API)** is a defined way for one piece of software to request data or actions from another. The API states what you can ask for, how to ask, and what comes back. A delivery app might send `GET /forecast?lat=..&lon=..` and receive the next 24 hours of weather as JSON.
+- **New revenue streams (API monetization)**: charge partners per call, by tiered monthly subscriptions, revenue sharing, or freemium developer tiers.
+- **New partner channels and ecosystems**: external developers embed your service into their own apps, multiplying reach without extra sales headcount.
+- **Faster internal reuse**: product teams compose shared identity, pricing, and notification APIs instead of rebuilding integrations repeatedly.
+- **Legacy modernization**: wrap aging mainframe or ERP code behind clean REST APIs so modern mobile apps integrate safely without risky rewrites.
+- **Safe AI agent tooling**: modern **agentic AI** systems act on enterprise systems by calling APIs; well-governed APIs let both internal and partner agents interact safely under strict quotas and authentication.
 
-The API hides the internal systems. Partners do not need to know which database or service produces the forecast. That separation lets the provider change its back end without breaking partners, as long as the API contract stays the same.
+Organizations typically govern three distinct API audiences: **private (internal)** APIs connecting internal teams, **partner** APIs shared under contract with vetted suppliers, and **public** APIs open to third-party developers with self-service onboarding.
 
-### Why APIs create business value
+## Apigee API Management: proxy security, traffic, portal, and revenue
 
-APIs turn internal capabilities into products and connections:
+Exposing backend servers straight to external traffic invites scraping, sudden outages, and manual billing errors. **Apigee** is Google Cloud's full-lifecycle **API management platform**, sitting transparently between external callers and internal backends as a managed **API proxy**:
 
-- **New revenue**: charge partners for access, per call or by subscription. This is **API monetization**.
-- **New channels and partners**: other companies build your service into their apps, reaching customers you could not reach alone.
-- **Faster internal delivery**: teams reuse existing APIs instead of building the same integration again.
-- **Ecosystems**: a public API can attract developers who build products on your platform.
-- **Modernization**: APIs can wrap legacy systems so new apps use them without changes to the old code.
-
-Banks expose payment APIs, retailers expose product catalogs to marketplaces, and logistics firms expose tracking. In each case the API is how the business plugs into others.
-
-### Why APIs need management
-
-Opening an API to the world raises questions. Who is calling? How many calls may they make? What happens if a partner sends too much traffic? How do you bill? How do developers learn to use it? An **API management platform** answers these questions in one place.
-
-### Apigee API Management
-
-**Apigee** is Google Cloud's API management platform. It sits between API consumers and your back-end services as an **API proxy**, so you can add control without changing the back end. Key capabilities:
-
-- **Security**: authenticate callers with API keys or OAuth tokens, block threats and protect back ends.
-- **Traffic management**: rate limits, quotas and spike arrest so one partner cannot overwhelm the system; caching to reduce back-end load.
-- **Analytics**: see who calls which APIs, how often, how fast and with what errors.
-- **Developer portal**: a site where partners discover APIs, read documentation, get keys and test calls.
-- **Monetization**: define rate plans and bill developers for API usage.
-- **Mediation and versioning**: transform requests and responses, and run several API versions side by side.
-
-| Without API management | With Apigee |
+| Without API management | With **Apigee** API Management |
 |---|---|
-| Partners connect to back ends directly | Partners call a managed API proxy |
-| No limit per partner | Quotas and rate limits per app or plan |
-| Manual onboarding by email | Self-service developer portal |
-| Billing done by hand | Monetization rate plans |
-| Little insight into use | Analytics dashboards on traffic and errors |
+| External callers hit backend servers directly | Managed **API proxy** shields and abstracts backends |
+| Unlimited bursts overwhelm core databases | **Rate limits, quotas, spike arrest**, and caching absorb surges |
+| Shared static credentials mailed manually | **API keys, OAuth 2.0**, threat protection, and access control |
+| Manual partner onboarding via support tickets | Self-service **developer portal** (docs, sandboxes, instant keys) |
+| Zero visibility into caller trends or errors | Real-time **API analytics** tracking usage, latency, and errors |
+| Manual spreadsheets for partner invoicing | Integrated **monetization** rate plans and usage billing |
 
-### Public, partner and private APIs
+Apigee also simplifies **mediation and versioning** (transforming legacy XML responses into modern JSON and running `/v1` beside `/v2` concurrently so existing partners migrate gracefully without sudden breakage).
 
-Not every API is open to the world. Organizations usually run three kinds:
-
-- **Private (internal) APIs** connect the organization's own systems and teams. They speed up reuse.
-- **Partner APIs** are shared with selected business partners under an agreement, such as a supplier checking stock levels.
-- **Public APIs** are open to outside developers, often with self-service sign-up, and may be monetized.
-
-The same management platform can govern all three, with different security and limits for each audience.
-
-### Monetization models
-
-Common ways to earn money from APIs include pay per call, tiered subscription plans with a quota of calls per month, revenue sharing with partners who sell through the API, and freemium plans that give a small free quota to attract developers. The right model depends on how partners get value from the data. A free tier lowers the barrier to trying the API; paid tiers capture value from heavy users.
-
-### APIs and AI agents
-
-AI agents act by calling tools, and most tools are APIs. An organization with well-documented, secured and managed APIs can let its own agents, and partners' agents, use its services safely. Managing those APIs with the same controls (keys, quotas, analytics) matters even more when the caller is an automated agent.
-
-## How it works in practice
-
-The product manager designs the forecast API product in Apigee.
+## Launching the `forecast-api` product on Apigee
 
 ```text
-API product: forecast-api
-  Proxy base path: /v1/forecast  -> back end: forecast service (internal)
-  Security: API key per partner app; OAuth for premium plan
-  Traffic:
-    free plan     1,000 calls/day, spike arrest 10/sec
-    pro plan      100,000 calls/day
-    premium plan  custom, cached responses 5 min
-  Monetization: pro and premium billed per 1,000 calls
-  Developer portal: docs, sample code, sign-up, keys
-  Analytics: calls by partner, latency, error rate, top endpoints
+API Product: forecast-api
+  Proxy endpoint:   /v1/forecast -> internal Cloud Run forecast service
+  Authentication:   API key (free tier), OAuth 2.0 (pro / enterprise plans)
+  Traffic policies:
+    Free tier       -> 1,000 calls/day, spike arrest 10 req/sec
+    Pro tier        -> 100,000 calls/day
+    Premium tier    -> custom SLA + 5-minute response caching at proxy
+  Monetization:     automated billing per 1,000 calls above included tier
+  Developer portal: interactive OpenAPI docs, sample code, self-service keys
+  Analytics:        top partners, p95 latency, error ratios, endpoint demand
 ```
 
-### Launch week
+During launch week, an agriculture startup grabs a free sandbox key and validates integration in one afternoon without emailing engineering. When an aggressive scraper suddenly hammers `/v1/forecast` at 500 requests per second using a free key, **spike arrest** drops excess traffic immediately at the Apigee edge while the backend database never even registers load.
 
-An agriculture app signs up on the developer portal, gets a free key and tests the API in an afternoon. A large airline moves to the premium plan. When a scraper starts calling 500 times a second with a free key, spike arrest blocks it and the forecast database never notices. Analytics show which endpoints partners use most, so the team knows where to invest.
+## Designing monetization models and strong developer experience
 
-### The business result
+Turning an internal capability into a successful commercial API requires **product management** discipline alongside engineering:
 
-Forecasts that used to be emailed files are now a product with usage-based revenue. New partners onboard themselves. The back end is protected, and the company knows exactly how its data is used.
+- **Freemium tiers**: grant a modest daily quota free of charge so independent developers and partner engineers test live calls without procurement friction.
+- **Tiered subscriptions**: bundle predictable monthly call allocations with stronger SLAs, priority support, and dedicated OAuth credentials for mid-sized businesses.
+- **Pay-as-you-go / overage metering**: bill transparently per thousand calls above committed thresholds so seasonal customer demand scales revenue naturally alongside infrastructure consumption.
+- **Revenue sharing**: split transaction proceeds with partner marketplaces or booking platforms driving incremental orders through your API.
 
-## Common pitfalls
+Developer adoption hinges equally on **frictionless onboarding**. An **Apigee developer portal** delivers interactive OpenAPI specifications, live "try it now" sandboxes, copy-paste SDK snippets, automated API-key self-service, and clear status dashboards. Every minute saved during integration converts curious evaluators into paying production partners faster.
 
-- **Exposing back ends directly to partners.** Put an API management layer in front for security and limits.
-- **Treating APIs as only a technical concern.** APIs are products with customers, pricing and roadmaps.
-- **No quotas per consumer.** One partner's spike can slow everyone down.
-- **Skipping the developer experience.** Without good docs and a portal, partners do not adopt the API.
-- **Breaking the contract.** Change APIs through versioning so existing partners keep working.
+## Securing APIs for both human apps and AI agents
 
-## Exam focus
+Public and partner APIs increasingly serve automated **AI agents** alongside traditional mobile apps. Agentic workflows can accidentally loop dozens of calls per second when reasoning hits ambiguity. Applying **per-consumer quotas, OAuth 2.0 scopes, spike arrest, threat-protection policies, and granular analytics** at the **Apigee proxy** keeps both malicious scrapers and runaway automated agents safely contained while giving security teams one complete audit trail showing exactly which identity invoked which backend resource.
 
-- Define an API and explain how it separates consumers from back-end systems.
-- Describe how exposing and monetizing public APIs creates new business opportunities.
-- Describe the business value of Apigee: security, traffic control, analytics, developer portal and monetization.
+## Managing versioning and deprecation without breaking partners
 
-## Summary
+Treat published API contracts like binding customer promises. Never rename JSON fields or alter response semantics inside `/v1/forecast` silently. Launch breaking changes under `/v2/forecast`, monitor active `/v1` consumers via **Apigee analytics**, send proactive migration guides months in advance, and retire legacy versions only after live traffic drops to zero.
 
-- An API is a contract for how software asks another system for data or actions.
-- APIs open new revenue, partners and ecosystems, and speed up internal reuse.
-- API management adds security, limits, analytics, onboarding and billing.
-- Apigee is Google Cloud's API management platform, acting as a proxy in front of back ends.
-- Monetization turns API usage into revenue through rate plans.
+## Connecting API programs to executive governance and business metrics
+
+Successful API platforms measure commercial adoption alongside technical uptime. Track four crisp scorecard metrics quarterly: **active consuming partner apps**, **time to first successful sandbox call** (measuring developer-portal friction), **p95 proxy latency and error ratio**, and **monthly monetized API revenue**. Reviewing those four numbers together keeps engineering, sales, and security aligned on growing reliable ecosystem revenue without exposing internal databases to unmanaged risk.
+
+## Operationalizing API security reviews and partner lifecycle
+
+Before promoting any new **Apigee proxy** to production, complete a quick five-point checklist: verify authentication (`API key` or `OAuth 2.0`), attach **spike arrest and quota limits**, strip sensitive internal headers from error responses, enable structured analytics logging, and confirm developer-portal documentation matches live schemas. When partner contracts end, revoke API keys immediately at the proxy so retired integrations lose access cleanly without modifying backend application code, keeping audit logs clear and billing statements accurate. Review published API catalogs regularly to retire unused legacy endpoints and focus investment on high-demand partner products.
+
+:::predict A partner's marketing campaign unexpectedly sends 10x normal API traffic, threatening to knock out an internal inventory database. Which Apigee feature shields the backend immediately?
+**Traffic management controls (rate limits, quotas, and spike arrest)** enforced at the **Apigee proxy**, optionally paired with response caching so repeated read requests never touch the internal database at all.
+:::
+
+:::warning Treat public APIs as managed products, not disposable integration scripts
+Never expose raw internal databases or unversioned endpoints straight to partners. Always place an **API management proxy** (**Apigee**) in front, enforce per-consumer quotas, publish clear developer documentation, and evolve contracts using explicit API versioning (`/v1`, `/v2`).
+:::
+
+:::exam-lens What Cloud Digital Leader tests on cdl-4.3
+Explain how **APIs** decouple callers from backends, enable **ecosystems and monetization**, and power **AI agent** tool calls. Recall every pillar of **Apigee API Management**: **API proxy security**, **traffic management (rate limits/quotas/spike arrest)**, **analytics**, **developer portal**, **versioning/mediation**, and **monetization**.
+:::

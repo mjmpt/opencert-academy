@@ -1,126 +1,122 @@
 ---
 id: cdl-l-5.1
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.1]
 lang: ja
 title: "クラウドセキュリティの基礎: 脅威、クラウドとオンプレミスのセキュリティの違い、CIA トライアド、暗号化"
 summary: "よくある脅威とそのビジネスへの影響、クラウドでセキュリティの責任がどう変わるか、制御、コンプライアンス、機密性、完全性、可用性、主要なセキュリティ用語、保存時、転送時、使用中の暗号化を説明します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/docs/security/encryption/default-encryption
+    title: "Default encryption at rest (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["at rest"]
+  - url: https://cloud.google.com/docs/security/encryption-in-transit
+    title: "Encryption in transit (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["in transit"]
+  - url: https://cloud.google.com/confidential-computing/docs/confidential-computing-overview
+    title: "Confidential Computing overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["in use"]
+  - url: https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview
+    title: "Sensitive Data Protection overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Sensitive Data Protection"]
+  - url: https://cloud.google.com/learn/what-is-zero-trust
+    title: "What is zero trust security? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 薬局処方data移行を前にした取締役会のsecurity review
+地域の薬局chainは昨年、phishing emailから支店workstationへransomwareが広がり、店舗が2日間停止しました。処方platformをGoogle Cloudへ移す前に、取締役会は新CISOへ問います。「事業に実害をもたらす脅威は何か。cloudは施錠したserver roomより本当に安全か。保存、転送、処理中の機密patient dataをどう守るのか。」
+:::
 
-ある地域の薬局チェーンが、処方箋システムを Google Cloud に移そうとしています。前の年、フィッシングメールが原因で店舗の PC にランサムウェアが感染し、薬局は2日間閉店しました。取締役会は、移行を承認する前に、新しい CISO に3つの質問をします。「私たちは実際にどのような脅威に直面しているのか。クラウドはサーバールームより安全なのか、それともリスクが高いのか。そして、顧客データは保存されているとき、送信されているとき、使用されているときに、どのように保護されるのか」
+## よくあるcloud threatと事業への実害
 
-## 押さえておくべきこと
+cloud leaderは攻撃用語だけでなく運用上の影響で脅威を評価します。
 
-### 脅威とそのビジネスへの影響
-
-試験ガイドでは、クラウドのリーダーが認識すべき脅威が挙げられています。それぞれについて、技術的な影響だけでなく、ビジネス上の影響を考えてください。
-
-| 脅威 | 内容 | ビジネスへの影響 |
+| Threat | 何が起こるか | 主な事業影響 |
 |---|---|---|
-| DDoS | 大量のトラフィックでサービスを溢れさせ、実際の利用者がアクセスできなくする | 売上の損失、停止、評判の低下 |
-| ランサムウェア | データを暗号化し、支払いを要求するマルウェア | ダウンタイム、身代金、データの損失 |
-| クリプトマイニング | 攻撃者があなたのコンピューティングを使って暗号資産を採掘する | 予期しない高額な請求、システムの低速化 |
-| マルウェアとウイルス | 盗み、破壊、スパイを行う悪意のあるソフトウェア | データの盗難、不正、後始末のコスト |
-| フィッシング | 偽のメッセージで、人に認証情報を渡させたり、マルウェアを実行させたりする | アカウントの乗っ取り、ランサムウェアの侵入口 |
-| 設定ミス | 公開されたストレージバケットなど、リソースを露出させる設定 | データ漏えい、罰金 |
-| 安全でないサードパーティのシステム | サプライヤーの脆弱なシステムが、自社の侵入口になる | サプライチェーンを経由した侵害 |
-| 物理的な損害 | 火災、洪水、盗難によってハードウェアが影響を受ける | 停止、データの損失 |
-| LLM への攻撃 | プロンプトインジェクション、データ漏えい、AI モデルの悪用 | 誤った、または有害な AI の出力、データの露出 |
+| **DDoS** | 公開endpointへ偽requestを大量送信 | service停止、売上減、brandへの損害 |
+| **Ransomware** | 重要file / systemを暗号化し金銭を要求 | 長期停止、復旧費、data漏えい |
+| **Cryptomining** | 盗まれたcompute keyでcoinを採掘 | 想定外のcloud請求、app性能低下 |
+| **Malware / virus** | 悪意ある実行物がdataを盗む・壊す | 詐欺、修復費、service停止 |
+| **Phishing** | 偽の誘導でuser credentialを窃取 | account takeover、ransomware侵入口 |
+| **Misconfiguration** | 過剰なACLや公開storage bucket | accidental breach、規制罰則 |
+| **保護の弱いthird party** | supplier / partner portalを侵入口に再利用 | supply chain侵害 |
+| **Physical damage** | 火災、洪水、停電、hardware盗難 | hardware停止、data破壊 |
+| **LLM / AI attack** | prompt injection、data leakage、model abuse | PII露出、有害な自動response |
 
-クラウドでの侵害の多くは、プロバイダーのインフラストラクチャを破ることではなく、設定ミスと盗まれた認証情報から生じています。
+多くのcloud breachはGoogleのphysical data centerを破るのではなく、customer misconfigurationやcredential侵害に起因します。
 
-### クラウドのセキュリティとオンプレミスのセキュリティ
+## shared security、CIA triad、基本用語
 
-オンプレミスでは、組織がすべてに責任を負います。建物、ハードウェア、ネットワーク、オペレーティングシステム、アプリケーション、データ、人です。クラウドでは、責任は**共有**されます。提供者は、基盤となるインフラストラクチャ（データセンター、ハードウェア、グローバルネットワーク、提供するサービス）を保護します。顧客は、クラウドに置いたものと、その設定方法を保護します。具体的には、ID とアクセス、データ、アプリケーションのコード、サービスの設定です。
+オンプレミスでは組織が柵、発電機、switch、hypervisor、OS patch、app、user accessまで守ります。Google Cloudでは責任を**shared**します。境界は選んだserviceによって異なります。managed serviceでも顧客のuser、IAM binding、data classification、application behaviorへの責任は残ります。役割をRACIで具体化し、誰が設定を変更しfindingを修正するか決めておくと、incident中の責任の空白を減らせます。Googleはfacility、custom hardware、global fiber、managed service platformを保護し、customerは**identity、IAM permission、configuration、application code、data governance**を担います。software-defined guardrailで複数projectへ一貫したpolicyを適用し、監査記録を残せます。
 
-クラウドは、ツールも変えます。制御はソフトウェアで定義され、すべてのプロジェクトに一貫して適用でき、既定でログが記録されます。提供者は大規模なセキュリティチームを抱え、インフラストラクチャに継続的にパッチを適用します。その裏返しとして、1つの誤った設定でデータがインターネットに露出することがあります。そのため、設定の規律がこれまで以上に重要です。
+securityの会話では次の5要素を区別します。
 
-### 制御、コンプライアンス、CIA トライアド
+- **Control**: 誰がresourceへaccessし、recordをどこへ置き、encryption keyをどう管理するかを決める。
+- **Compliance**: law、privacy mandate、industry standardを検証可能な証拠とともに満たす。
+- **Confidentiality**: 許可された主体だけが機密recordを読めるようにする。
+- **Integrity**: dataが正確で改変されない状態を保つ。処方量変更は患者に直接害を及ぼし得る。
+- **Availability**: authorized staffやcustomerが必要時にserviceを使えるようにする。
 
-ガイドでは、クラウドのセキュリティモデルを定義する5つの考え方が挙げられています。
+**Data loss prevention（DLP）**はSensitive Data Protectionで機密patternを検出・保護します。**Privileged access**は監視が必要な高影響admin role、**least privilege**は仕事に必要な最小権限です。**Zero-trust architecture**はnetwork locationだけを信頼せず、requestごとにidentity、device、contextを検証します。その他の用語にはsecurity by default、security posture、cyber resilience、firewall、encryptionがあります。
 
-- **制御**: 組織が、誰が何にアクセスできるか、データがどこにあるか、鍵をどう管理するかを決めること。
-- **コンプライアンス**: 法律、規制、標準を満たし、それを証明できること。たとえば、処方箋に関する健康情報のプライバシー規則などです。
-- **機密性**: 認可された人とシステムだけが、データを読めること。
-- **完全性**: データが正確で、承認なしに変更されていないこと。処方量が改ざんされてはなりません。
-- **可用性**: 必要なときに、システムとデータが使えること。停止中の薬局は、処方箋を出せません。
+## 3つのstateすべてでdataを保護する
 
-機密性、完全性、可用性を合わせて、**CIA トライアド**と呼びます。
-
-### 主要な用語
-
-- **データ損失防止（DLP）**: 機密データを検出し、分類し、漏えいしないように保護すること。Google Cloud の Sensitive Data Protection がこれを行います。
-- **特権アクセス**: 管理者など、強力な権限を持つアカウント。最も強力な保護と、最も綿密な監視が必要です。
-- **最小権限**: 各人またはサービスに、その作業に必要なアクセスだけを与え、それ以上は与えないこと。
-- **ゼロトラストアーキテクチャ**: ネットワークの内側から来たというだけでリクエストを信頼しないこと。すべてのリクエストについて、ID、デバイス、コンテキストを検証します。
-- **既定でのセキュリティ**: 製品は、暗号化などのセキュアな設定が最初から有効になった状態で提供されるため、顧客は追加の手順なしに保護されます。
-- **セキュリティ態勢**: 制御、設定、既知のリスクを含む、組織全体のセキュリティの状態。
-- **サイバーレジリエンス**: 攻撃の最中や攻撃の後も、業務を続け、迅速に回復できる能力。
-- **ファイアウォール**: ルールに基づいてネットワークトラフィックを許可またはブロックする制御。
-- **暗号化**は、鍵を使って読める形式のデータ（平文）を、読めない暗号文に変換します。**復号**は、正しい鍵を使ってそれを元に戻します。
-
-### 3つの状態の暗号化
-
-- **保存時**: ディスクやデータベースに保存されているデータ。Google Cloud は、顧客データを保存時に既定で暗号化します。操作は不要です。顧客は、たとえば Cloud Key Management Service を使って、自分の鍵を管理することもできます。
-- **転送時**: ネットワークを移動しているデータ。Google は、Google が管理する物理的な境界を出るときに、1つ以上のネットワークの層でデータを暗号化し、認証します。また、Google のサービスへのトラフィックには TLS を使います。
-- **使用中**: メモリで処理されているデータ。**Confidential Computing** は、ハードウェアによる保護を使い、処理されている間もデータを暗号化された状態に保ちます。そのため、ホストでさえデータを読めません。
-
-| 状態 | 例 | Google Cloud での保護 |
+| Data state | どこにあるか | Google Cloudの既定または追加保護 |
 |---|---|---|
-| 保存時 | Cloud SQL の処方箋の記録 | 保存時の既定の暗号化。顧客管理の鍵は任意 |
-| 転送時 | 処方箋を送信する店舗のアプリ | TLS と、Google の転送時の暗号化 |
-| 使用中 | 記録を処理する分析ジョブ | Confidential Computing |
+| **At rest** | Persistent Disk、Cloud Storage、BigQuery、Cloud SQL | 既定で自動encryption。任意でCloud KMSのcustomer-managed key |
+| **In transit** | user、app、Google site間のnetwork上 | Google Cloud serviceへのHTTPSはTLS。applicationとbackend linkは別に制御 |
+| **In use** | computation中にCPU / RAMへ読み込まれた状態 | Confidential Computingが対応VMのmemoryを保護するhardware機能を使う |
 
-## 実際の仕組み
+薬局portalでは各connectionを別々に確認します。public HTTPSがload balancerで終端しても、load balancerからapplicationへの経路にはそれ自体の保護と検証が必要です。TLSの終端点、backend protocol、certificate validation、service間のtrust boundaryをdiagramに記します。Google Cloud serviceへのTLSが使われることと、customer構成の全backend linkが自動的に暗号化・認証されることは同じではありません。endpoint、protocol、certificateのownerを記録し、public側TLSがbackend linkまで自動的に保護すると仮定しません。
 
-CISO は、1ページのリスクマップを使って取締役会に答えます。
+## 薬局boardのrisk mapをGoogle Cloud safeguardへ対応づける
 
 ```text
-リスク                      制御                                      担当者
-フィッシング -> ランサムウェア  全社員の2段階認証、メールのフィルタリング、  IT
-                            バックアップを別に保管
-設定ミスのバケット           組織のポリシー: 公開アクセスをブロック。       クラウドチーム
-                            Security Command Center の検出結果を確認
-盗まれた鍵によるクリプトマイニング 最小権限、長期間有効な鍵は使わない、      クラウドチーム
-                            急な支出に対して予算アラート
-患者ポータルへの DDoS         エッジで Cloud Armor                        クラウドチーム
-処方箋データの漏えい         Sensitive Data Protection のスキャン、        データ責任者
-                            保存時の暗号化（既定）
-物理的な損害                 複数ゾーンへのデプロイ、別のリージョンへのバックアップ  クラウドチーム
-プロンプトインジェクション（チャットボット） プロンプトと出力を審査する Model Armor  AI チーム
+Risk                         Primary Google Cloud safeguard              Owner
+---------------------------  ------------------------------------------  -------------
+Phishing -> ransomware       2-step verification, mail filtering, DR     IT / SecOps
+Public storage bucket        Org Policy blocks public access + SCC       Cloud team
+Cryptomining on leaked keys  Least privilege, no static keys, budgets    Cloud team
+DDoS on patient portal       Cloud Armor at Google's global edge         Cloud team
+Prescription data leakage    Sensitive Data Protection + default crypt   Data owner
+Physical datacenter disaster Multi-zone HA + cross-region backups        Cloud team
+Chatbot prompt injection     Model Armor prompt/output screening         AI team
 ```
 
-### クラウドは安全なのか
+CISOは、Google Cloudが地域server room単独より強いphysical security、速いpatch、既定encryptionを提供すると説明します。ただし薬局がidentity、MFA、configurationの役割を一貫して果たして初めて、移行後のsecurityは実際に強まります。
 
-CISO の答えは率直です。提供者のインフラストラクチャは、薬局のサーバールームよりも保護されており、暗号化も既定で有効です。ただし、ID、アクセス、設定の責任は依然として薬局にあります。これらの顧客の責任をうまく果たせば移行はより安全になり、無視すればリスクは高くなります。
+## security概念を日々の運用習慣にする
 
-### CIA トライアドの適用
+- **deploy前にmisconfigurationを防ぐ**: rootまたはfolderのOrganization Policyで公開Cloud Storage bucket、internal DBのexternal IP、許可外regionへのdeployを制限し、危険な操作を安全に失敗させます。
+- **encryption keyを意図的に保護する**: at-rest encryptionはGoogle-managed keyで既定有効です。強い暗号制御や独立したkey revocationが必要な規制分野では、Cloud KMS内のCMEKまたはexternal key management（EKM）を選びます。
+- **cryptominingとcredential窃取を防ぐ**: service accountへleast privilegeを適用し、長期JSON keyを避け、MFA / 2-step verificationを強制します。Cloud Billing budget alertでGPUやVM費用の急増を月末請求前に調査します。
+- **generative AI workloadを守る**: promptとretrieved documentを信頼できないinputとして扱い、Model Armorでprompt injectionと機密data漏えいを検査します。connected AI agentには最小限のAPI scopeだけを付けます。model responseを確認する仕組みに加え、toolが実行できるoperationを限定し、重要な変更には承認を要求します。logには必要な監査情報を残しつつ、promptやpatient dataを不要に複製しないようretentionも決めます。
 
-処方箋では、完全性が極めて重要です。変更された量は患者に害を与えることがあります。監査ログがすべての変更を記録し、薬剤師だけが記録を書き込めるようにします。可用性も重要です。システムは複数のゾーンで動作します。機密性は、暗号化と最小権限によって守られます。
+## control、compliance、cyber resilienceの均衡を取る
 
-## よくある落とし穴
+securityを「攻撃が一切ない」と主張せず、**cyber resilience**で評価します。anomalyを早期検出し、侵害されたidentityをlateral movement前に封じ、test済みのmulti-region immutable backupを保ち、合意した復旧目標内に薬局処方serviceを復旧できるか確認します。
 
-- **提供者がすべてを保護すると考える。** 顧客は依然として、ID、アクセス、データ、設定に責任を持ちます。
-- **設定ミスを無視する。** これはクラウドでの侵害の最も一般的な原因の一つです。
-- **完全性と機密性を混同する。** 機密性は誰が読めるかに関するものであり、完全性はデータが変更されたかどうかに関するものです。
-- **使用中のデータを忘れる。** 保存時と転送時の暗号化は、メモリ内のデータを保護しません。それを保護するのは Confidential Computing です。
-- **ゼロトラストをプロダクトだと考える。** それはアプローチです。毎回、すべてのリクエストを検証することです。
-- **AI を脅威モデルから外す。** チャットボットやエージェントは、プロンプトインジェクションなどのリスクを加えます。
+executive RACIでshared responsibilityのownerを明確にします。ITはIAM privilege、developerはcontainer dependency scan、data ownerはregulated PII repository分類、leadershipは全店舗でのphishingとrecovery drillを担当します。encryptionとkey rotationの基準を文書化し、Security Command Center findingを毎週確認します。自動posture checkと定期的なtabletop復旧演習を組み合わせ、実際のincident時に迅速に動けるようにします。recovery targetを記録し、backupから実際に復元できるか定期的に試します。担当者と連絡経路を演習で確認し、復旧時に必要な手順へすぐアクセスできる状態を保ちます。
 
-## 試験のポイント
+:::predict healthcare teamがCloud SQLのpatient recordをat restで暗号化し、in transitはTLSを使っています。規制担当者はVM memoryで分析処理中も保護を求めています。この3番目のstateを補うGoogle Cloud機能は何ですか？
+**Confidential Computing**です。hardware-backed memory encryptionがCPUで処理中の**data in use**を保護し、computationを続けながらunderlying hostから隔離するのを支援します。
+:::
 
-- LLM への攻撃を含む、よくある脅威と、そのビジネスへの影響を認識できるようにする。
-- クラウドとオンプレミスで、セキュリティの責任がどう違うかを説明できるようにする。
-- 制御、コンプライアンス、機密性、完全性、可用性を定義できるようにする。
-- DLP、特権アクセス、最小権限、ゼロトラスト、既定でのセキュリティ、態勢、レジリエンス、ファイアウォール、暗号化を定義できるようにする。
-- 保存時、転送時、使用中の暗号化を説明できるようにする。
+:::warning at-rest encryptionだけではmisconfigured public bucketを防げない
+既定encryptionは盗まれたphysical diskへの保護になりますが、IAM policyで `allUsers` にHTTPS経由のobject downloadを許す設定までは防ぎません。encryptionにleast privilege、Organization Policy、Security Command Center monitoringを組み合わせます。
+:::
 
-## まとめ
-
-- 脅威は、DDoS やランサムウェアから、設定ミスや LLM への攻撃にまで及びます。
-- クラウドでは、提供者がインフラストラクチャを保護し、顧客がデータ、アクセス、設定を保護します。
-- CIA トライアドは、機密性、完全性、可用性です。それに制御とコンプライアンスが加わります。
-- 最小権限とゼロトラストは、攻撃者が到達できる範囲を制限します。
-- Google Cloud は、保存時のデータを既定で暗号化し、転送時のデータを保護します。
-- Confidential Computing は、処理中のデータを保護します。
+:::exam-lens cdl-5.1で問われること
+cryptomining、misconfiguration、LLM attackを含むcloud threat、オンプレミスとshared cloud securityの責任差、confidentiality・integrity・availabilityを識別します。default encryption（at rest）、TLS（in transit）、Confidential Computing（in use）を対応づけます。
+:::

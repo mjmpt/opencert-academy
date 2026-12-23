@@ -1,114 +1,124 @@
 ---
 id: cdl-l-1.2b
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.2]
 lang: pt-br
 title: "A rede global do Google: endereços IP, DNS, latência, largura de banda, regiões, zonas e pontos de borda"
 summary: "As palavras de rede que o exame usa e como regiões, zonas e pontos de borda do Google Cloud trabalham juntos para dar velocidade e disponibilidade."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/docs/geography-and-regions
+    title: "Geography and regions (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["regions", "zones", "edge"]
+  - url: https://cloud.google.com/compute/docs/regions-zones
+    title: "Regions and zones (Compute Engine documentation)"
+    checked: 2026-11-24
+    expect: ["regions", "zones"]
+  - url: https://cloud.google.com/dns/docs/overview
+    title: "Cloud DNS overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["DNS", "domain"]
+  - url: https://cloud.google.com/vpc/docs/ip-addresses
+    title: "IP addresses (VPC documentation)"
+    checked: 2026-11-24
+    expect: ["IP address", "external"]
+  - url: https://cloud.google.com/cdn/docs/overview
+    title: "Cloud CDN overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Cloud CDN", "cache"]
+  - url: https://docs.cloud.google.com/load-balancing/docs/application-load-balancer
+    title: "Application Load Balancer overview (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["healthy backend", "capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Ticket da liquidação: páginas lentas na UE e risco de datacenter único
+Um varejista brasileiro passa a vender em Portugal e na Espanha. Clientes europeus reclamam que páginas de produto levam mais de quatro segundos para abrir. O gerente de operações pergunta: "Por que o site está lento na UE com nosso link de 10 Gbps, e o que ocorre se o único datacenter cair durante a promoção?"
+:::
 
-Um varejista online com sede no Brasil começa a vender em Portugal e na Espanha. Clientes europeus reclamam que as páginas de produto levam quatro segundos para carregar. A fila do suporte enche de chamados durante uma promoção de feriado, e o gerente de operações abre um incidente: "Site lento para clientes da UE. E o que acontece se o datacenter que hospeda a loja cair durante a promoção?"
+## Termos de rede, regiões, zonas e pontos de borda
 
-Para responder, o gerente precisa das palavras básicas de rede e de uma visão clara de como a rede do Google Cloud é construída: regiões, zonas e pontos de borda.
+Responder dúvidas de desempenho geográfico começa por quatro conceitos essenciais:
 
-## O que você precisa saber
+- **Endereços IP**: identificadores numéricos únicos usados para entregar pacotes ao destino (`203.0.113.10` no IPv4; espaço muito maior no IPv6). Dentro de redes **VPC** do Google Cloud, **IPs internos (privados)** conectam VMs sem sair para a internet, enquanto **IPs externos (públicos)** expõem balanceadores aos compradores. Podem ser **efêmeros** (temporários) ou **estáticos** (reservados).
+- **Cloud DNS**: traduz nomes legíveis como `shop.example.com` em IPs com zonas gerenciadas autoritativas distribuídas globalmente.
+- **Latência**: atraso de ida e volta entre usuário e servidor em milissegundos. A distância física domina a latência: pacotes cruzando o Atlântico entre Lisboa e São Paulo acumulam atraso inevitável.
+- **Largura de banda**: volume máximo de dados que um link transporta por segundo (como 1 Gbps ou 10 Gbps). Pense em uma rodovia: **largura de banda** é o número de faixas; **latência** é o tempo de viagem. Subir de 1 Gbps para 10 Gbps alarga a pista sem encurtar o oceano.
 
-### Endereços IP
-
-Um **endereço IP** é um rótulo numérico que identifica um dispositivo ou serviço em uma rede, para que o tráfego saiba para onde ir. Endereços IPv4 se parecem com `203.0.113.10`. Endereços IPv6 são mais longos e oferecem muito mais endereços.
-
-No Google Cloud há dois tipos que importam para o exame:
-
-- **Endereços IP internos (privados)** são usados dentro de uma rede VPC. Os recursos conversam entre si por eles sem passar pela internet.
-- **Endereços IP externos (públicos)** são acessíveis pela internet. Um balanceador de carga web recebe um para que os clientes cheguem à loja.
-
-Os endereços podem ser **efêmeros** (atribuídos durante a vida de um recurso) ou **estáticos** (reservados e mantidos até você liberá-los).
-
-### DNS
-
-O **Domain Name System (DNS)** traduz nomes amigáveis como `shop.example.com` em endereços IP. Sem DNS, os clientes teriam de digitar números. O **Cloud DNS** é o serviço de DNS autoritativo e gerenciado do Google Cloud. Você cria **zonas gerenciadas** que guardam os registros dos seus domínios, e o Google responde às consultas DNS a partir de sua rede global.
-
-### Latência e largura de banda
-
-- **Latência** é o tempo que uma requisição leva para ir da origem ao destino e voltar, normalmente medido em milissegundos. A distância é um fator grande. Uma requisição de Lisboa para um servidor em São Paulo atravessa um oceano e volta.
-- **Largura de banda** é quanto dado um link consegue transportar por segundo, como 1 Gbps. Um cano largo não ajuda se cada requisição precisa viajar muito longe. Por isso a reclamação europeia é sobretudo um problema de latência.
-
-Uma comparação simples: largura de banda é o número de faixas de uma estrada; latência é quanto tempo dura a viagem.
-
-### Regiões e zonas
-
-O Google Cloud agrupa seus datacenters em **regiões** e **zonas**.
-
-- Uma **região** é um local geográfico específico, como `europe-southwest1` (Madri) ou `southamerica-east1` (São Paulo).
-- Uma **zona** é uma área de implantação dentro de uma região, como `europe-southwest1-a`. As zonas de uma região são isoladas entre si, para que a falha de uma não afete as outras, e são ligadas por conexões rápidas.
-
-Os recursos têm um escopo. Uma VM e seu disco são **zonais**. Alguns recursos são **regionais**, distribuídos entre zonas, como um grupo regional de instâncias gerenciadas. Alguns são **multirregionais** ou **globais**, como buckets do Cloud Storage em um local multirregional ou um balanceador de carga externo global.
-
-A documentação do Google dá a regra de projeto: para sobreviver à perda de uma zona, use recursos regionais ou distribua entre zonas; para sobreviver à perda de uma região inteira, replique dados para outra região ou use serviços multirregionais, e seja capaz de subir a aplicação em outro lugar.
-
-### Pontos de borda e a rede global
-
-O Google opera uma rede global privada de fibra que conecta suas regiões. **Pontos de borda** (pontos de presença) são locais onde a rede do Google encontra os provedores de internet, perto dos usuários. O tráfego entra na rede do Google perto do usuário e percorre a maior parte do caminho pelo backbone do Google, em vez da internet pública.
-
-O **Cloud CDN** usa esses pontos de borda para colocar conteúdo em cache, como imagens de produtos e folhas de estilo, perto dos usuários. Um cliente em Lisboa recebe as imagens de um cache de borda próximo, e não de São Paulo.
-
-| Componente | O que é | O que oferece |
+| Componente | Definição | Valor principal |
 |---|---|---|
-| Região | Área geográfica com várias zonas | Escolha do local dos dados, proximidade dos usuários |
-| Zona | Área de implantação isolada em uma região | Isolamento de falhas dentro da região |
-| Ponto de borda | Ponto de entrada da rede perto dos usuários | Menor latência, cache com Cloud CDN |
-| Rede global | Backbone privado do Google | Caminhos rápidos e consistentes entre regiões |
+| **Região** | Área geográfica com múltiplas zonas (`europe-southwest1`, `southamerica-east1`) | Baixa latência e **residência de dados** |
+| **Zona** | Área isolada dentro de uma região (`europe-southwest1-a`) | Isolamento de falhas, energia e rede próprias |
+| **Ponto de borda (PoP)** | Entrada na rede privada de fibra do Google | Cache com **Cloud CDN** próximo aos usuários |
+| **Rede privada global** | Backbone próprio submarino e terrestre | Tráfego rápido fora da internet pública |
 
-## Como funciona na prática
+Os recursos operam em três **escopos**: **zonais** (uma única zona, como VM e disco persistente), **regionais** (múltiplas zonas na mesma região, como managed instance group regional) e **multirregionais ou globais** (Cloud Storage multi-region, Spanner multi-region, Cloud DNS e global external Application Load Balancer).
 
-A equipe de operações redesenha a loja em quatro passos.
+Regra arquitetural: **distribua em múltiplas zonas** para alta disponibilidade zonal e **replique entre regiões** para recuperação regional contra desastres. Ao escolher regiões, pondere quatro critérios: **latência até os usuários**, **residência de dados e conformidade**, **disponibilidade e preços de serviços** e **pegada de carbono** regional publicada pelo Google.
+
+## Acelerando tráfego global com Cloud CDN e balanceamento
+
+As solicitações de um comprador em Madri entram na rede do Google por um ponto de presença próximo, por meio do provedor de internet. O **Cloud CDN** pode servir imagens ou folhas de estilo do cache de borda. Uma resposta ausente no cache ou uma solicitação dinâmica de pagamento pode chegar à origem. Neste exemplo, o **global external Application Load Balancer** usa Premium Tier e pode escolher um backend próximo, saudável e com capacidade. Se o mais próximo não puder atender, pode usar outra região configurada.
+
+## Redesenho da loja em duas regiões
 
 ```text
-1. DNS
-   shop.example.com  A  ->  global external load balancer IP (static)
-2. Load balancing
-   Global external Application Load Balancer
-     backend: managed instance group, southamerica-east1 (zones a, b, c)
-     backend: managed instance group, europe-southwest1  (zones a, b, c)
-   Users are sent to the closest healthy backend
-3. Caching
-   Cloud CDN on: product images, CSS, JS cached at edge locations
-4. Data
-   Product catalog replicated to both regions; orders in a multi-region database
+1. DNS (Cloud DNS):
+   shop.example.com  A  ->  single global static external IP address
+
+2. Routing (Global external Application Load Balancer):
+   Backend 1: southamerica-east1 (managed instance group across zones a, b, c)
+   Backend 2: europe-southwest1  (managed instance group across zones a, b, c)
+   Policy: prefer nearby healthy regional backends with available capacity
+
+3. Edge caching (Cloud CDN):
+   Cache product images, CSS, JS, and fonts at nearby edge PoPs
+
+4. Data layer:
+   Catalog replicated across both regions; global orders on multi-region DB
 ```
 
-### Verificando o resultado
+Evite pontos únicos de falha em uma única zona e prefira **IPs estáticos** ligados a balanceadores gerenciados. Conecte escritórios à VPC via **Cloud VPN** ou **Cloud Interconnect**, e teste failovers drenando uma zona trimestralmente.
 
-Um cliente em Madri agora resolve o nome da loja para um único endereço IP global. O tráfego entra na rede do Google ali perto, e o balanceador de carga o envia para o backend de Madri. As imagens vêm do cache de borda. O tempo de carregamento cai porque a longa ida e volta pelo oceano desapareceu.
+## Entendendo escopos de recursos e continuidade de negócios
 
-### Verificando a resiliência
+No Google Cloud, cada serviço opera em um escopo específico que determina tanto seu desempenho quanto sua tolerância a falhas:
 
-Se uma zona em Madri falhar, o grupo regional de instâncias continua rodando nas outras duas zonas. Se a região de Madri inteira tiver um problema, o balanceador global envia os usuários europeus para São Paulo. Eles veem páginas mais lentas, mas a promoção continua.
+- **Recursos zonais**: vivem em uma única zona (por exemplo, uma VM do **Compute Engine** ou um disco persistente zonal). Se aquela zona sofrer falha de energia ou rede, o recurso fica indisponível até a recuperação. Para proteger aplicações críticas, execute múltiplas réplicas em zonas distintas atrás de um balanceador de carga.
+- **Recursos regionais**: replicam automaticamente entre várias zonas dentro da mesma região (por exemplo, um managed instance group regional ou um bucket regional do Cloud Storage). Uma falha isolada de zona não derruba o serviço.
+- **Recursos multirregionais e globais**: abrangem várias regiões geográficas ao mesmo tempo (como **Cloud DNS**, **global external Application Load Balancer**, **Cloud Storage multi-region** e **Spanner multi-region**). Mesmo diante de um desastre regional completo, usuários continuam acessando a aplicação com mínimo impacto.
 
-### Por que isso importa para o negócio
+## Como escolher a região certa para cada carga
 
-O varejista não comprou datacenters na Europa. Escolheu uma região em minutos. Esse é o valor de negócio que o exame quer que você ligue à rede: alcance global e alta disponibilidade sem construir instalações físicas.
+Ao implantar um novo serviço no Google Cloud, a escolha da região impacta diretamente experiência do usuário, conformidade e custo mensal:
 
-## Armadilhas comuns
+1. **Proximidade com os usuários**: reduza a **latência** posicionando backends perto da maior concentração de clientes. Para o varejista que vende no Brasil e na Península Ibérica, atender tráfego europeu em `europe-southwest1` corta o atraso transatlântico pela metade ou mais.
+2. **Residência de dados e regulações**: leis locais (como LGPD ou GDPR) frequentemente determinam onde dados pessoais podem ser armazenados e processados. Regiões e configurações multirregionais específicas ajudam a manter conformidade verificável.
+3. **Disponibilidade de serviços e preços**: nem todos os recursos (como determinados aceleradores GPU/TPU) existem em todas as regiões, e as tarifas variam conforme energia, impostos e infraestrutura local.
+4. **Sustentabilidade**: o Google publica indicadores de energia livre de carbono (CFE) por região, permitindo alinhar escolhas técnicas às metas ambientais da empresa.
 
-- **Tratar largura de banda como a cura para lentidão.** Se os usuários estão longe, a latência domina. Leve o processamento para perto ou use cache na borda.
-- **Rodar produção em uma só zona.** Uma falha zonal então para o serviço. Distribua entre zonas para ter disponibilidade.
-- **Confundir zona com região.** Uma região contém zonas; uma zona não é uma geografia separada.
-- **Esquecer regras de localização de dados.** Escolher uma região também decide onde os dados ficam, o que importa para residência e conformidade.
-- **Achar que os pontos de borda rodam o app inteiro.** Eles fazem cache e roteiam tráfego; a aplicação continua rodando nas regiões.
+## Rede privada do Google e boas práticas de operação
 
-## Foco do exame
+Ao contrário de provedores que devolvem tráfego à internet pública o tempo todo, o Google opera uma ampla rede privada de fibra óptica terrestre e submarina. Quando uma requisição entra por um **ponto de borda (PoP)** próximo ao cliente, o **Cloud CDN** entrega arquivos estáticos do cache local e encaminha requisições dinâmicas pelo backbone privado do Google até o backend regional saudável e com capacidade disponível.
 
-- Definir endereço IP, DNS, latência e largura de banda em termos de negócio.
-- Explicar regiões, zonas e pontos de borda e como trabalham juntos.
-- Escolher várias zonas contra falha zonal e várias regiões contra desastres regionais.
-- Ligar a rede global do Google e o cache na borda a menor latência e alcance global.
+Para equipes de operação, três hábitos simples evitam incidentes em datas de pico: reserve **IPs externos estáticos** para balanceadores e gateways DNS; use **Cloud DNS** com TTLs curtos durante migrações planejadas; e execute testes periódicos de failover simulando a indisponibilidade de uma zona completa. Assim, a arquitetura global deixa de ser apenas um diagrama no papel e se torna resiliência comprovada durante liquidações reais.
 
-## Resumo
+Além disso, monitore métricas de latência por região e taxa de acerto do cache (**cache hit ratio**) do **Cloud CDN** após cada grande campanha. Quedas no acerto de cache geralmente indicam cabeçalhos HTTP mal configurados ou excesso de parâmetros variáveis nas URLs, que obrigam o tráfego a atravessar novamente até o backend regional e elevam tanto o tempo de resposta quanto o custo de rede.
 
-- Um endereço IP identifica um recurso; o DNS associa nomes a endereços IP.
-- Latência é atraso; largura de banda é capacidade. A distância determina a latência.
-- Uma região é uma área geográfica; zonas são áreas isoladas dentro dela.
-- Distribua entre zonas para alta disponibilidade; replique entre regiões para recuperação de desastres.
-- Os pontos de borda levam a rede e os caches do Google para perto dos usuários.
+:::predict O time sugere subir o link em São Paulo de 1 Gbps para 10 Gbps para acelerar acessos em Lisboa. Isso resolve?
+**Não.** Isso aumenta **largura de banda**, não **latência**. Implante um backend na Europa (`europe-southwest1`) atrás de um balanceador global e ative **Cloud CDN**.
+:::
+
+:::warning Pontos de borda não executam todo o seu aplicativo
+Pontos de borda fazem cache (**Cloud CDN**) e terminam conexões. Computação dinâmica e bancos de dados continuam rodando em **regiões e zonas**.
+:::
+
+:::exam-lens O que o Cloud Digital Leader avalia em cdl-1.2b
+Explique **IP**, **Cloud DNS**, **latência vs. largura de banda**, **regiões, zonas e pontos de borda**. Lembre: **multizona = HA zonal**, **multirregião = DR regional** e **Cloud CDN = cache próximo ao usuário**.
+:::

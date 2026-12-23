@@ -196,6 +196,7 @@ exams:
     vendor: Google Cloud
     name: Cloud Digital Leader
     code: not stated
+    archetype: cloud-ops
     version: "exam guide launched 2026-08-12"
     target_for_content: true
     exam_languages: [en, ja, es, pt, fr]

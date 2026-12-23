@@ -1,127 +1,126 @@
 ---
 id: cdl-l-5.1
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.1]
 lang: fr
 title: "Bases de la sécurité cloud : menaces, sécurité cloud contre sécurité sur site, triade CIA et chiffrement"
 summary: "Menaces courantes et leur impact métier, comment les responsabilités de sécurité changent dans le cloud, contrôle, conformité, confidentialité, intégrité et disponibilité, termes clés de la sécurité, et chiffrement au repos, en transit et en cours d'utilisation."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/docs/security/encryption/default-encryption
+    title: "Default encryption at rest (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["at rest"]
+  - url: https://cloud.google.com/docs/security/encryption-in-transit
+    title: "Encryption in transit (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["in transit"]
+  - url: https://cloud.google.com/confidential-computing/docs/confidential-computing-overview
+    title: "Confidential Computing overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["in use"]
+  - url: https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview
+    title: "Sensitive Data Protection overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Sensitive Data Protection"]
+  - url: https://cloud.google.com/learn/what-is-zero-trust
+    title: "What is zero trust security? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Revue sécurité avant de migrer les prescriptions d'une pharmacie
+Une chaîne régionale de pharmacies a dû fermer ses magasins deux jours l'an dernier après qu'un courriel d'hameçonnage a installé un rançongiciel sur un poste. Avant d'approuver la migration de la plateforme de prescription vers Google Cloud, le conseil pose trois questions à la nouvelle RSSI : « Quelles menaces font du tort à l'activité ? Le cloud est-il réellement plus sûr que notre salle de serveurs verrouillée ? Comment protéger les données patient lorsqu'elles sont stockées, transmises et traitées ? »
+:::
 
-Une chaîne régionale de pharmacies migre son système de prescriptions vers Google Cloud. L'an dernier, un courriel d'hameçonnage a conduit à un rançongiciel sur un ordinateur de magasin, et les pharmacies ont été fermées pendant deux jours. Le conseil d'administration pose maintenant trois questions au nouveau RSSI avant d'approuver la migration : « Quelles menaces affrontons-nous réellement ? Le cloud est-il plus sûr ou plus risqué que notre salle serveur ? Et comment les données des clients sont-elles protégées lorsqu'elles sont stockées, envoyées et utilisées ? »
+## Menaces cloud fréquentes et conséquences métier
 
-## Ce qu'il faut savoir
+Les responsables cloud évaluent les menaces selon leurs conséquences opérationnelles :
 
-### Menaces et leur impact métier
-
-Le guide de l'examen énumère les menaces qu'un responsable cloud doit savoir reconnaître. Pour chacune, pensez à l'effet métier, et pas seulement à l'effet technique.
-
-| Menace | Ce que c'est | Impact métier |
+| Menace | Mode d'action | Effet métier principal |
 |---|---|---|
-| DDoS | Inonde un service de trafic pour que les vrais utilisateurs ne puissent plus l'atteindre | Ventes perdues, panne, atteinte à la réputation |
-| Rançongiciel (ransomware) | Logiciel malveillant qui chiffre les données et exige un paiement | Indisponibilité, rançon, perte de données |
-| Cryptominage | Les attaquants utilisent votre capacité de calcul pour miner des cryptomonnaies | Factures énormes et imprévues, systèmes ralentis |
-| Logiciels malveillants et virus | Logiciels qui volent, endommagent ou espionnent | Vol de données, fraude, coût de nettoyage |
-| Hameçonnage (phishing) | De faux messages incitent les personnes à donner leurs identifiants ou à exécuter un logiciel malveillant | Prise de contrôle de comptes, porte d'entrée pour un rançongiciel |
-| Mauvaise configuration | Paramètres qui exposent des ressources, comme un bucket de stockage public | Fuite de données, amendes |
-| Systèmes tiers non sécurisés | Le système faible d'un fournisseur devient votre point d'entrée | Violation par la chaîne d'approvisionnement |
-| Dommages physiques | Incendie, inondation ou vol touchant le matériel | Panne, perte de données |
-| Attaques contre les LLM | Injection de prompt, fuite de données ou usage détourné des modèles d'IA | Sorties d'IA erronées ou nuisibles, données exposées |
+| **DDoS** | Submerge un point public de fausses requêtes | Panne du site, perte de revenus, atteinte à l'image |
+| **Rançongiciel** | Chiffre des fichiers ou systèmes critiques contre rançon | Interruption, coût de reprise, fuite de données |
+| **Cryptomining** | Détourne des clés de calcul pour miner des cryptomonnaies | Factures cloud surprises et applications ralenties |
+| **Malware ou virus** | Logiciel nuisible qui vole ou altère des données | Fraude, coût de correction, interruption de service |
+| **Hameçonnage** | Message trompeur qui vole des identifiants | Prise de compte, entrée courante du rançongiciel |
+| **Mauvaise configuration** | ACL trop permissives ou bucket public | Fuite accidentelle et amende réglementaire |
+| **Tiers mal sécurisé** | Portail fournisseur faible utilisé comme voie d'entrée | Compromission de la chaîne d'approvisionnement |
+| **Dommage physique** | Incendie, inondation, panne électrique ou vol | Panne matérielle et destruction de données |
+| **Attaque LLM ou IA** | Injection d'invite, fuite de données ou abus de modèle | Exposition de données personnelles ou réponse automatisée nuisible |
 
-De nombreuses violations dans le cloud proviennent de mauvaises configurations et d'identifiants volés, et non d'une attaque contre l'infrastructure du fournisseur.
+La plupart des fuites cloud réelles découlent d'une **mauvaise configuration client ou d'identifiants compromis**, et non d'une attaque réussie contre les centres physiques de Google.
 
-### Sécurité cloud contre sécurité sur site
+## Sécurité partagée, triade CIA et vocabulaire essentiel
 
-Sur site, l'organisation est responsable de tout : bâtiments, matériel, réseaux, systèmes d'exploitation, applications, données et personnes. Dans le cloud, la responsabilité est **partagée**. Le fournisseur sécurise l'infrastructure sous-jacente (centres de données, matériel, réseau mondial et services qu'il exécute). Le client sécurise ce qu'il place dans le cloud et la façon dont il le configure : identités et accès, données, code des applications et paramètres des services.
+Sur site, l'organisation protège tout : clôtures, générateurs, commutateurs, hyperviseurs, systèmes, applications et accès. Dans Google Cloud, la sécurité est **partagée**. Google protège les installations, le matériel personnalisé, la fibre mondiale et les plateformes gérées. Le client garde la responsabilité des **identités, autorisations IAM, configurations, code applicatif et gouvernance des données**. Les garde-fous définis par logiciel rendent les règles cohérentes entre projets et produisent des journaux d'audit immuables.
 
-Le cloud change aussi les outils. Les contrôles sont définis dans le logiciel, peuvent être appliqués de façon cohérente à chaque projet, et sont journalisés par défaut. Le fournisseur emploie de grandes équipes de sécurité et corrige son infrastructure en continu. Revers de la médaille : un seul mauvais paramètre peut exposer des données à Internet ; la discipline de configuration compte donc davantage.
+Cinq piliers structurent les discussions de sécurité cloud :
 
-### Contrôle, conformité et triade CIA
+- **Contrôle** : décider qui accède aux ressources, où les dossiers résident et comment les clés de chiffrement sont gérées.
+- **Conformité** : répondre aux lois, exigences de confidentialité et standards sectoriels avec des preuves vérifiables.
+- **Confidentialité** : réserver la lecture des dossiers sensibles aux entités autorisées.
+- **Intégrité** : garder les données exactes et non modifiées. Un dosage d'ordonnance changé peut nuire directement au patient.
+- **Disponibilité** : garder les systèmes réactifs pour le personnel autorisé et les clients.
 
-Le guide cite cinq notions qui définissent un modèle de sécurité cloud :
+Les termes opérationnels comprennent **prévention des pertes de données (DLP)** avec **Sensitive Data Protection**, **accès privilégié** pour les rôles d'administration à forte incidence, **moindre privilège** pour accorder seulement les droits nécessaires, **architecture zero trust** qui vérifie identité, appareil et contexte à chaque requête, **sécurité par défaut**, **posture de sécurité**, **cyberrésilience**, **pare-feu** et **chiffrement**.
 
-- **Contrôle** : l'organisation décide qui peut accéder à quoi, où résident les données et comment les clés sont gérées.
-- **Conformité** : respecter les lois, les réglementations et les normes, comme les règles de confidentialité de santé pour les prescriptions, et être capable de le prouver.
-- **Confidentialité** : seules les personnes et les systèmes autorisés peuvent lire les données.
-- **Intégrité** : les données sont exactes et n'ont pas été modifiées sans autorisation. La posologie d'une prescription ne doit pas être altérée.
-- **Disponibilité** : les systèmes et les données sont utilisables quand on en a besoin. Une pharmacie ne peut pas délivrer d'ordonnances pendant une panne.
+## Protéger les données dans leurs trois états
 
-La confidentialité, l'intégrité et la disponibilité, prises ensemble, forment la **triade CIA**.
-
-### Termes clés
-
-- **Prévention de la perte de données (DLP)** : découvrir, classer et protéger les données sensibles pour qu'elles ne fuient pas. Sensitive Data Protection de Google Cloud le fait.
-- **Accès privilégié** : comptes disposant de droits puissants, comme les administrateurs. Ils exigent la protection la plus forte et la surveillance la plus étroite.
-- **Moindre privilège** : n'accorder à chaque personne ou service que l'accès nécessaire à sa tâche, et rien de plus.
-- **Architecture zero trust** : ne jamais faire confiance à une requête du seul fait qu'elle vient de l'intérieur du réseau ; vérifier l'identité, l'appareil et le contexte pour chaque requête.
-- **Sécurité par défaut** : les produits sont livrés avec des paramètres sécurisés déjà activés, comme le chiffrement, si bien que les clients sont protégés sans étapes supplémentaires.
-- **Posture de sécurité** : l'état de sécurité global d'une organisation, y compris ses contrôles, ses configurations et ses risques connus.
-- **Cyber-résilience** : la capacité à continuer de fonctionner et à se rétablir rapidement pendant et après une attaque.
-- **Pare-feu** : un contrôle qui autorise ou bloque le trafic réseau selon des règles.
-- **Chiffrement** : transforme des données lisibles (texte clair) en données illisibles (texte chiffré) à l'aide d'une clé. Le **déchiffrement** inverse l'opération avec la bonne clé.
-
-### Chiffrement dans ses trois états
-
-- **Au repos** : données stockées sur disque ou dans une base de données. Google Cloud chiffre par défaut les données client au repos, sans action requise. Les clients peuvent aussi gérer leurs propres clés, par exemple avec Cloud Key Management Service.
-- **En transit** : données qui circulent sur un réseau. Google chiffre et authentifie les données en transit sur une ou plusieurs couches réseau lorsqu'elles quittent les limites physiques que Google contrôle, et utilise TLS pour le trafic vers les services Google.
-- **En cours d'utilisation** : données traitées en mémoire. Le **Confidential Computing** garde les données chiffrées même pendant leur traitement, grâce à une protection matérielle, si bien que même l'hôte ne peut pas les lire.
-
-| État | Exemple | Protection sur Google Cloud |
+| État | Où les données se trouvent | Protection Google Cloud par défaut ou ajoutée |
 |---|---|---|
-| Au repos | Dossiers de prescription dans Cloud SQL | Chiffrement au repos par défaut ; clés gérées par le client en option |
-| En transit | L'application du magasin envoie une prescription | TLS et chiffrement en transit de Google |
-| En cours d'utilisation | Tâche d'analyse qui traite les dossiers | Confidential Computing |
+| **Au repos** | Disques persistants, Cloud Storage, BigQuery, Cloud SQL | **Chiffrement par défaut** ; clés gérées par le client (Cloud KMS) en option |
+| **En transit** | Réseau entre utilisateurs, applications et sites Google | **TLS** pour HTTPS vers les services, contrôles distincts pour liens applicatifs et backend |
+| **En cours d'utilisation** | Mémoire CPU et RAM pendant le calcul | **Confidential Computing** protège la mémoire des VM compatibles pendant le traitement |
 
-## Comment cela fonctionne en pratique
+Pour le portail de pharmacie, vérifiez chaque connexion séparément. HTTPS public peut se terminer sur un équilibreur. Le trajet entre cet équilibreur et l'application exige sa propre protection. Notez le point de terminaison, le protocole et l'équipe responsable de chaque certificat.
 
-Le RSSI répond au conseil avec une carte des risques d'une page.
+## Traduire la carte de risques du conseil de la pharmacie
 
 ```text
-Risque                      Contrôle                                  Responsable
-Hameçonnage -> rançongiciel vérification en deux étapes pour tout le personnel, IT
-                            filtrage des courriels, sauvegardes conservées à part
-Bucket mal configuré        politique d'organisation : bloquer l'accès public ;  Équipe cloud
-                            résultats de Security Command Center examinés
-Cryptominage avec clés volées moindre privilège, pas de clés de longue durée, Équipe cloud
-                            alertes budgétaires en cas de dépense soudaine
-DDoS sur le portail patients Cloud Armor en périphérie                    Équipe cloud
-Fuite de données de prescriptions analyses Sensitive Data Protection,     Propriétaire des données
-                            chiffrement au repos (par défaut)
-Dommages physiques          déploiement multizone, sauvegardes dans        Équipe cloud
-                            une autre région
-Injection de prompt (chatbot) Model Armor filtre les prompts et les réponses  Équipe IA
+Risque                        Protection Google Cloud principale            Responsable
+----------------------------  --------------------------------------------  -------------
+Hameçonnage vers rançongiciel  Validation en deux étapes, filtrage, reprise  IT et SecOps
+Bucket de stockage public     Org Policy bloque le public et SCC             Équipe cloud
+Cryptomining avec clé volée   Moindre privilège, pas de clé statique, budget Équipe cloud
+DDoS du portail patient       Cloud Armor en périphérie mondiale              Équipe cloud
+Fuite de prescriptions        Sensitive Data Protection et chiffrement      Propriétaire des données
+Panne physique de centre      HA multizone et sauvegardes interrégions       Équipe cloud
+Injection dans le chatbot     Filtrage prompt et sortie Model Armor          Équipe IA
 ```
 
-### Le cloud est-il plus sûr ?
+La RSSI peut donner une réponse honnête : Google Cloud offre une sécurité physique, des correctifs rapides et un chiffrement par défaut que peu de salles régionales peuvent égaler seules. La migration n'est réellement plus sûre **que si** la pharmacie assume aussi ses responsabilités d'identité, MFA et configuration.
 
-La réponse du RSSI est honnête : l'infrastructure du fournisseur est mieux protégée que la salle serveur de la pharmacie, et le chiffrement est activé par défaut. La pharmacie reste responsable des identités, des accès et de la configuration. La migration est plus sûre si ces devoirs du client sont bien remplis, et plus risquée s'ils sont ignorés.
+## Transformer les concepts en habitudes opérationnelles
 
-### Appliquer la triade CIA
+Les cadres de sécurité deviennent utiles quand ils s'appliquent à des gestes concrets :
 
-Pour les prescriptions, l'intégrité est critique : une posologie modifiée peut nuire à un patient. Les journaux d'audit enregistrent chaque modification, et seuls les pharmaciens peuvent écrire des dossiers. La disponibilité est tout aussi critique : le système fonctionne sur plusieurs zones. La confidentialité est protégée par le chiffrement et le moindre privilège.
+- **Prévenir les erreurs avant le déploiement** : appliquer des **Organization Policies** à l'organisation ou au dossier pour bloquer les buckets publics, refuser les IP externes sur les bases internes et limiter les régions. Une faute de frappe échoue ainsi en sécurité au lieu d'exposer un dossier.
+- **Gérer les clés de chiffrement intentionnellement** : Google chiffre automatiquement les données au repos avec des clés Google, soit la **sécurité par défaut**. Les secteurs réglementés peuvent exiger des **clés de chiffrement gérées par le client (CMEK)** dans **Cloud Key Management Service (Cloud KMS)** ou une gestion externe des clés pour garder le contrôle de révocation.
+- **Combattre le cryptomining et le vol d'identifiants** : imposer le **moindre privilège** aux comptes de service, supprimer les clés JSON statiques de longue durée sur les ordinateurs, activer **MFA ou validation en deux étapes** et configurer des alertes de budget **Cloud Billing**. Une pointe de GPU ou VM déclenche une enquête en heures, avant la facture mensuelle.
+- **Sécuriser l'IA générative** : traiter invites et documents récupérés comme des entrées non fiables, appliquer **Model Armor** contre l'injection et les fuites sensibles, et limiter les agents aux portées API minimales.
 
-## Pièges courants
+## Équilibrer contrôle, conformité et cyberrésilience
 
-- **Supposer que le fournisseur sécurise tout.** Les clients restent responsables des identités, des accès, des données et de la configuration.
-- **Ignorer les mauvaises configurations.** C'est l'une des causes les plus fréquentes des violations dans le cloud.
-- **Confondre intégrité et confidentialité.** La confidentialité concerne qui peut lire ; l'intégrité concerne la modification des données.
-- **Oublier les données en cours d'utilisation.** Le chiffrement au repos et en transit ne protège pas les données en mémoire ; le Confidential Computing le fait.
-- **Traiter le zero trust comme un produit.** C'est une approche : vérifier chaque requête, à chaque fois.
-- **Laisser l'IA hors du modèle de menaces.** Les chatbots et les agents ajoutent des risques, comme l'injection de prompt.
+Le succès ne signifie pas promettre zéro attaque. Il se mesure à la **cyberrésilience** : détecter vite les anomalies, isoler les identités compromises avant leur propagation, maintenir des sauvegardes immuables multirégionales testées et restaurer les services essentiels, comme la délivrance de prescriptions, dans les délais convenus.
 
-## Points clés de l'examen
+Une matrice RACI de **responsabilité partagée** élimine les ambiguïtés avant l'incident. Vérifiez chaque année que les équipes IT révisent les droits IAM, que les développeurs analysent les dépendances des conteneurs, que les propriétaires classent les données personnelles réglementées et que la direction finance des exercices d'hameçonnage et de reprise.
 
-- Reconnaître les menaces courantes, y compris les attaques contre les LLM, et leur impact métier.
-- Expliquer en quoi la responsabilité de sécurité diffère entre le cloud et le sur site.
-- Définir contrôle, conformité, confidentialité, intégrité et disponibilité.
-- Définir DLP, accès privilégié, moindre privilège, zero trust, sécurité par défaut, posture, résilience, pare-feu et chiffrement.
-- Expliquer le chiffrement au repos, en transit et en cours d'utilisation.
+Des règles concrètes de chiffrement, rotation de clés et moindre privilège transforment les engagements du conseil en routines vérifiables. Examinez chaque semaine les constats de **Security Command Center** pour que les nouveaux projets gardent les mêmes protections par défaut. Complétez les contrôles automatiques par des exercices de reprise : le personnel saura réagir lors d'un vrai incident et d'un audit de continuité.
 
-## Résumé
+:::predict Une équipe de santé chiffre les dossiers patient au repos dans Cloud SQL et utilise TLS en transit. Le régulateur demande aussi une protection pendant que l'analyse s'exécute dans la mémoire d'une VM. Quelle capacité couvre ce troisième état ?
+**Confidential Computing.** Le chiffrement mémoire appuyé par le matériel protège les **données en cours d'utilisation** pendant le calcul et aide à les isoler de l'hôte.
+:::
 
-- Les menaces vont des attaques DDoS et des rançongiciels aux mauvaises configurations et aux attaques contre les LLM.
-- Dans le cloud, le fournisseur sécurise l'infrastructure ; le client sécurise ses données, ses accès et ses paramètres.
-- La triade CIA : confidentialité, intégrité, disponibilité ; s'ajoutent le contrôle et la conformité.
-- Le moindre privilège et le zero trust limitent ce qu'un attaquant peut atteindre.
-- Google Cloud chiffre les données au repos par défaut et protège les données en transit.
-- Le Confidential Computing protège les données pendant leur traitement.
+:::warning Le chiffrement au repos ne protège pas un bucket public mal configuré
+Le chiffrement par défaut protège contre le vol d'un disque physique, **pas** contre une règle IAM `allUsers` qui autorise les téléchargements HTTPS. Associez chiffrement, **moindre privilège**, **Organization Policies** et surveillance **Security Command Center**.
+:::
+
+:::exam-lens Ce que l'examen Cloud Digital Leader évalue sur cdl-5.1
+Reconnaissez les **menaces cloud**, notamment **cryptomining**, **mauvaise configuration** et **attaques LLM**. Comparez sécurité **sur site et partagée dans le cloud**, distinguez **confidentialité, intégrité, disponibilité** et associez **chiffrement par défaut au repos**, **TLS en transit** et **Confidential Computing en cours d'utilisation**.
+:::

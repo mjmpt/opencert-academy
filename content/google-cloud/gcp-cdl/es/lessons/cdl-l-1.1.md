@@ -1,121 +1,120 @@
 ---
 id: cdl-l-1.1
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.1]
 lang: es
 title: "Por qué la nube cambia la forma de trabajar de las empresas"
 summary: "Términos clave (nube, IA agéntica, infraestructura, transformación digital, código abierto, estándar abierto), los beneficios que impulsan el cambio, los obstáculos y riesgos, y lo que distingue a Google Cloud."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/learn/what-is-cloud-computing
+    title: "What is cloud computing? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+  - url: https://cloud.google.com/learn/what-is-digital-transformation
+    title: "What is digital transformation? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["digital transformation"]
+  - url: https://cloud.google.com/discover/what-is-agentic-ai
+    title: "What is agentic AI? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["agentic AI"]
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud, launched 2026-08-12)"
+    checked: 2026-11-24
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Ticket de junta directiva: renovar el centro de datos o modernizar
+Una aseguradora regional opera su sistema principal de reclamos dentro de un centro de datos de colocación arrendado cuyo contrato de hardware vence en dieciocho meses. Cada nueva función digital solicitada por los equipos de producto espera casi un trimestre entero para la compra y el cableado de servidores. Mientras tanto, una aseguradora competidora lanzó una aplicación móvil de reclamos que resuelve choques menores en un día analizando fotografías con IA. En la revisión trimestral, la junta directiva le pregunta directamente al director de TI: "Renovamos el arrendamiento del centro de datos o migramos a la nube, y qué valor de negocio medible obtenemos?"
+:::
 
-Una aseguradora regional ejecuta su sistema de siniestros en un centro de datos alquilado. El contrato de alquiler del hardware vence en dieciocho meses. Cada nueva idea de producto del negocio tarda un trimestre en conseguir servidores. Un competidor acaba de lanzar una app de siniestros que liquida siniestros pequeños en un día, usando IA para leer fotos de daños en autos. El consejo hace una pregunta directa al director de TI en la revisión trimestral: "¿Renovamos el contrato del centro de datos o pasamos a la nube, y qué ganamos realmente?"
+## Vocabulario fundamental para líderes de nube orientados al negocio
 
-El director de TI debe responder en términos de negocio, no en especificaciones de servidores. Eso es lo que evalúa este objetivo: debe explicar por qué la nube cambia la forma de trabajar de una empresa, qué palabras se usan para ello, qué lo frena y por qué una organización podría elegir Google Cloud.
+Responder preguntas ejecutivas con claridad exige vocabulario de negocio en lugar de especificaciones crudas de servidores:
 
-## Lo que necesita saber
-### Los términos principales
+- **Cloud computing (computación en la nube)**: acceso bajo demanda a recursos informáticos (servidores, almacenamiento, bases de datos, redes, analítica y servicios de IA) entregados por internet y facturados por consumo en lugar de comprarse con años de anticipación.
+- **Infraestructura**: la base física y virtual que sostiene las aplicaciones, abarcando centros de datos, servidores, arreglos de almacenamiento, refrigeración, energía y redes de fibra. En la nube, el proveedor posee y mantiene el hardware físico mientras los clientes consumen capacidad como servicio.
+- **Transformación digital**: aplicar tecnología digital moderna para rediseñar procesos empresariales, cultura organizacional y productos para el cliente. Mover una máquina virtual antigua a una región en la nube es migración; rediseñar la recepción de reclamos para que los asegurados reciban pagos verificados por foto en minutos es transformación digital.
+- **IA agéntica (agentic AI)**: sistemas de IA capaces de perseguir objetivos de varios pasos con autonomía acotada. Un agente planifica pasos, invoca herramientas y APIs empresariales aprobadas, evalúa respuestas y escala los casos ambiguos al personal humano para su revisión.
+- **Código abierto (open source)**: software cuyo código fuente se publica bajo una licencia que permite a cualquiera inspeccionarlo, usarlo, modificarlo y redistribuirlo (como Kubernetes, PostgreSQL y TensorFlow).
+- **Estándar abierto (open standard)**: una especificación técnica documentada públicamente que cualquier fabricante puede implementar para que sistemas independientes interoperen con claridad (como SQL, HTTP y las imágenes de contenedores OCI).
 
-- **Nube** (computación en la nube): acceso bajo demanda a recursos de computación por internet, como servidores, almacenamiento, bases de datos, redes, software y servicios de IA. Alquila capacidad a un proveedor y paga por lo que usa, en lugar de comprar y operar hardware propio.
-- **Infraestructura**: la base física y virtual donde corren las aplicaciones. Centros de datos, servidores, almacenamiento, redes, energía y refrigeración. En la nube, el proveedor es dueño de la capa física y la opera, y usted la consume como servicio.
-- **Transformación digital**: usar tecnología digital moderna para cambiar cómo trabaja la organización y cómo entrega valor a los clientes. Es más que mover servidores. Cambia procesos, cultura y productos. Un banco que permite abrir una cuenta desde el celular en cinco minutos transformó un proceso, no solo su hardware.
-- **IA agéntica**: sistemas de IA que pueden perseguir un objetivo con cierta autonomía. Un agente puede planificar pasos, llamar herramientas y otros sistemas y actuar según los resultados, con supervisión humana. Un agente de siniestros podría leer una foto, revisar la póliza, redactar una decisión y derivar los casos especiales a un ajustador humano.
-- **Código abierto (open source)**: software cuyo código fuente se publica bajo una licencia que permite a cualquiera usarlo, estudiarlo, cambiarlo y compartirlo. Kubernetes, TensorFlow y PostgreSQL son ejemplos.
-- **Estándar abierto**: una especificación pública que cualquier proveedor puede implementar, como SQL, HTTP o el formato de imagen de contenedor. Los estándares abiertos permiten que productos de distintos proveedores funcionen juntos.
+## Beneficios de negocio, impulsores y obstáculos reales de adopción
 
-### Por qué las organizaciones migran: los beneficios
+Las organizaciones migran cuando convergen **impulsores de negocio** concretos: los clientes esperan experiencias móviles instantáneas, los competidores ágiles publican funciones cada semana, los volúmenes de datos superan los arreglos heredados, la IA abre modelos de servicio nuevos o los contratos de hardware llegan al final de su vida útil.
 
-La guía del examen enumera los beneficios que se esperan de la nube. Apréndalos como conjunto y sea capaz de asociar cada uno con una necesidad de negocio.
-
-| Beneficio | Qué significa para el negocio |
+| Beneficio de la nube | Resultado concreto de negocio |
 |---|---|
-| Escalabilidad | Agregar o quitar capacidad en minutos cuando cambia la demanda, como una tormenta que triplica los siniestros |
-| Rentabilidad | Pagar por uso en lugar de comprar para el pico; sin hardware ocioso |
-| Agilidad y velocidad | Los equipos prueban ideas en días porque no esperan hardware |
-| Flexibilidad | Elegir entre muchos servicios, regiones y modelos de precios |
-| Seguridad reforzada | Usar los grandes equipos de seguridad del proveedor, el cifrado por defecto y los controles administrados |
-| Alcance global y alta disponibilidad | Ejecutar cerca de los clientes en muchas regiones y sobrevivir a la pérdida de una zona |
-| Información basada en datos | Reunir datos en una plataforma y analizarlos a escala, también con IA |
-| Valor estratégico y enfoque | El personal dedica tiempo a productos que ven los clientes en lugar de parchear servidores |
+| Escalabilidad | Ampliar capacidad de cómputo en minutos cuando una tormenta dispara los reclamos, y reducirla después |
+| Rentabilidad | Pagar únicamente por la capacidad consumida en lugar de mantener hardware ocioso once meses al año |
+| Agilidad y velocidad | Probar pilotos de nuevos productos en días sin esperar cotizaciones ni envíos de hardware |
+| Flexibilidad | Elegir entre diversas regiones, servicios administrados, motores open source y modelos de compromiso |
+| Seguridad mejorada | Aprovechar equipos dedicados de seguridad en la nube, cifrado por defecto y controles administrados |
+| Alcance global y alta disponibilidad | Desplegar cerca de los clientes en todo el mundo y sobrevivir a fallos aislados de centros de datos |
+| Perspectivas basadas en datos | Consolidar registros en silos dentro de plataformas unificadas de analítica e IA a escala empresarial |
+| Valor estratégico y enfoque | Redirigir al personal de TI hacia innovación para el cliente en lugar de instalar servidores y cambiar discos |
 
-La última fila es la que más importa a los ejecutivos. Operar un centro de datos rara vez es lo que hace especial a una aseguradora. Liquidar siniestros más rápido sí.
+Ese último beneficio pesa más en las salas de juntas. Los asegurados rara vez eligen a una aseguradora porque mantiene bastidores ordenados; la eligen porque resuelve reclamos con rapidez, precisión y transparencia.
 
-### Impulsores y obstáculos
+Al mismo tiempo, los líderes realistas anticipan **obstáculos de adopción** antes de migrar la primera carga de trabajo:
 
-Los **impulsores** son las fuerzas que empujan a una organización a cambiar. Los clientes esperan un servicio digital e inmediato. Los competidores y los nuevos actores avanzan rápido. Los volúmenes de datos crecen y la IA crea nuevas posibilidades. El hardware llega al final de su vida útil, y los contratos de alquiler y de soporte terminan.
+- **Brechas de habilidades**: el personal actual domina virtualización tradicional y almacenamiento local, pero no IAM en la nube, IaC ni servicios administrados.
+- **Acoplamiento de aplicaciones heredadas**: los mainframes o sistemas antiguos fuertemente acoplados resisten migraciones simples lift-and-shift.
+- **Cultura y ansiedad por el rol**: los equipos dudan cuando sus responsabilidades pasan de mantener hardware a gobernar plataformas automatizadas.
+- **Ambigüedad en la propiedad de costos**: sin presupuestos claros, etiquetas ni alertas de facturación, los equipos descentralizados generan facturas sorpresa.
+- **Dudas de seguridad, cumplimiento y residencia**: los responsables legales y de auditoría necesitan respuestas verificadas sobre cifrado, límites de acceso y ubicación regional de los datos.
 
-Los **obstáculos** son lo que frena el cambio. Los más comunes son:
+Ignorar la adopción en la nube también conlleva un **costo de oportunidad**. Postergar la modernización inmoviliza capital en servidores que se deprecian, frena los ciclos de entrega frente a competidores nativos de la nube, dificulta contratar talento moderno y bloquea iniciativas de IA que requieren cómputo elástico.
 
-- Brechas de habilidades: el personal conoce la plataforma antigua y no la nueva.
-- Aplicaciones heredadas difíciles de mover o cambiar.
-- Cultura y miedo al cambio, incluida la preocupación por los puestos de trabajo.
-- Responsabilidad poco clara sobre los costos de la nube, lo que genera facturas sorpresa.
-- Preguntas de seguridad, cumplimiento y residencia de datos que nadie ha respondido aún.
+:::predict La junta argumenta que "mover las VMs de reclamos a Google Cloud completa la transformación digital". Cómo debe responder usted?
+Aclare que **la migración es un paso, mientras que la transformación es el resultado de negocio**. Rehospedar VMs idénticas cambia al propietario del centro de datos, pero la velocidad de liquidación de reclamos apenas mejora hasta que el equipo adopta bases de datos administradas, APIs orientadas a eventos, analítica unificada y flujos asistidos por IA que rediseñan la experiencia del cliente.
+:::
 
-### El riesgo de no adoptar la nube
+## Qué diferencia a Google Cloud para la adopción empresarial
 
-No hacer nada también tiene un costo. Una organización que se queda quieta puede quedar atrás de competidores que lanzan más rápido, gastar capital en hardware que envejece, tener más dificultad para contratar personas que quieren herramientas modernas y perder las oportunidades de datos e IA que requieren computación elástica. El examen puede describir una empresa que posterga el cambio y preguntar cuál es el riesgo de negocio. La respuesta suele ser pérdida de competitividad y de agilidad, no una falla técnica.
+Cuando los ejecutivos comparan grandes proveedores, la guía del examen Cloud Digital Leader destaca seis diferenciadores clave de Google Cloud:
 
-### Diferenciadores de Google Cloud
+- **Innovación empresarial en IA**: modelos de frontera propios (como Gemini) basados en décadas de investigación fundamental, junto con plataformas flexibles de desarrollo y fundamentación empresarial (grounding).
+- **Apertura e interoperabilidad**: profundo compromiso con el código abierto (Google creó originalmente Kubernetes), los estándares abiertos y las herramientas híbridas o multicloud que reducen el riesgo de dependencia de un solo fabricante.
+- **AI Hypercomputer**: arquitectura integrada de supercómputo que combina TPUs propias, GPUs de alto rendimiento, pilas de software optimizadas y modelos de consumo flexibles para entrenamiento e inferencia a escala.
+- **Plataforma de datos lista para IA**: BigQuery y servicios unificados de gobernanza que conectan datos por lotes, streaming y no estructurados directamente con analítica y modelos de IA.
+- **Infraestructura segura desde el diseño**: chips de seguridad propios, cifrado por defecto, Google Threat Intelligence y Security Command Center protegiendo cargas en cada capa.
+- **Red privada global de fibra**: una de las redes privadas más grandes del mundo conectando regiones y ubicaciones perimetrales para lograr baja latencia y rendimiento constante.
 
-La guía menciona varios aspectos que distinguen a Google Cloud:
+## Redactar el memorando de decisión para cada parte interesada
 
-- **IA líder a nivel mundial**: los modelos propios de Google, como Gemini, y décadas de investigación en IA.
-- **Apertura e interoperabilidad**: soporte para código abierto (Kubernetes nació en Google), estándares abiertos y productos multicloud, para que los clientes eviten quedar atados a un proveedor.
-- **AI Hypercomputer**: un sistema integrado de hardware (GPU y TPU de Google), software y modelos de consumo diseñado para cargas de IA.
-- **Plataforma de datos lista para IA**: BigQuery y servicios relacionados que reúnen datos e IA.
-- **Seguridad**: una infraestructura segura desde el diseño y servicios como Google Threat Intelligence y Security Command Center.
-- **Red global**: la red privada de fibra de Google que conecta sus regiones y ubicaciones perimetrales.
-
-## Cómo funciona en la práctica
-
-El director de TI escribe un memorando de una página para el consejo. Vincule cada objetivo de negocio con un beneficio de la nube y asigne un responsable a cada obstáculo.
+Un buen líder de nube traduce el mismo plan de modernización a las métricas exactas que cada ejecutivo gestiona:
 
 ```text
-Board memo: datacenter lease decision
-Goal 1: launch a mobile claims app in 6 months
-  Benefit: agility and speed (managed services, no hardware wait)
-Goal 2: survive claim spikes after storms
-  Benefit: scalability (scale out in minutes, scale back after)
-Goal 3: use AI to assess photo claims
-  Benefit: data-driven insights, Google AI models
-Goal 4: stop buying hardware every 5 years
-  Benefit: cost-effectiveness (pay per use, CapEx -> OpEx)
-Hurdles and owners
-  Skills gap        -> HR + IT: training plan, certifications
-  Legacy mainframe  -> Architecture: retain for now, review in year 2
-  Cost control      -> Finance: budgets and alerts from day one
-  Data residency    -> Legal: confirm allowed regions
-Recommendation: do not renew; migrate in phases over 18 months
+Board memo: datacenter lease decision (18-month phased plan)
+
+Goal 1: Launch mobile photo-claims app in 6 months
+  Cloud benefit: agility and speed (managed services, zero hardware wait)
+Goal 2: Absorb sudden post-storm claims spikes smoothly
+  Cloud benefit: scalability (elastic auto-scaling, scale back post-event)
+Goal 3: Automate damage triage with human-in-the-loop review
+  Cloud benefit: data-driven insights and Google Cloud AI models
+Goal 4: Eliminate 5-year hardware refresh spikes
+  Cloud benefit: cost-effectiveness (consumption pricing, CapEx to OpEx)
+
+Hurdles and assigned owners:
+  Skills gap        -> HR + IT: role-based training and certification tracks
+  Legacy mainframe  -> Architecture: retain temporarily; reassess in Year 2
+  Cost governance   -> Finance + FinOps: budgets, labels, and alerts Day 1
+  Data residency    -> Legal: approve target regions prior to data copy
 ```
 
-### Hablar con cada audiencia
+Observe cómo cada ejecutivo escucha lo que importa para su mandato: el **CFO** se enfoca en reemplazar compras de capital irregulares por gasto operativo predecible; el **director de reclamos** se enfoca en acelerar pagos; el **CISO** valora el cifrado por defecto, los registros de auditoría y el control centralizado con IAM. Anclar cada propuesta a resultados de negocio medibles (menor tiempo de resolución, mayor disponibilidad en picos, menor costo por póliza) asegura respaldo ejecutivo continuo mucho mejor que debatir especificaciones de servidores. Establezca puntos de revisión trimestrales claros para que negocio y TI sigan el avance real juntos.
 
-El mismo cambio se ve distinto para cada parte interesada. Al CFO le importan un gasto predecible y el fin de las grandes compras de hardware. Al responsable de siniestros le importa liquidar más rápido. Al CISO le importa quién puede acceder a los datos de los clientes. Un buen líder de nube explica el beneficio en los términos de cada persona. Esa es la habilidad central que verifica el examen Cloud Digital Leader.
+:::warning Evite tratar código abierto y estándar abierto como sinónimos
+**Código abierto** significa código fuente publicado con licencia para usarse, inspeccionarse y modificarse (por ejemplo, Kubernetes). Un **estándar abierto** es una especificación pública que cualquier fabricante puede implementar de forma independiente (por ejemplo, SQL o HTTP). Y recuerde que la **IA agéntica** nunca elimina la responsabilidad humana; mantenga personas en el ciclo para reclamos regulados, pagos financieros y decisiones de alto impacto.
+:::
 
-### La transformación es más que la migración
-
-Mover el sistema de siniestros a máquinas virtuales en Google Cloud ahorra algo de costo de hardware. No cambia la velocidad con que se liquidan los siniestros. La transformación ocurre cuando la aseguradora usa bases de datos administradas, analítica e IA para rediseñar el propio proceso de siniestros. Tenga presente la diferencia: la migración es un paso, la transformación es el resultado.
-
-## Errores comunes
-
-- **Tratar la transformación digital como un proyecto de hardware.** Mover servidores, por sí solo, rara vez cambia la forma en que la empresa atiende a los clientes. Vincule el cambio a un proceso o producto.
-- **Confundir código abierto con estándar abierto.** El código abierto es código publicado que puede cambiar. Un estándar abierto es una especificación publicada que cualquier proveedor puede implementar.
-- **Mencionar solo el costo como beneficio.** El ahorro es real, pero a menudo es menor que las ganancias en velocidad, escala e información. Los ejecutivos responden a resultados de negocio.
-- **Ignorar la cultura y las habilidades.** Muchos programas de nube se estancan porque las personas no se capacitaron o no confiaron en el cambio. Planifique capacitación y comunicación.
-- **Suponer que la IA agéntica significa ausencia de personas.** Los agentes actúan con cierta autonomía, pero las organizaciones mantienen personas en el circuito para supervisar y para decisiones de alto impacto.
-
-## Enfoque del examen
-
-- Definir nube, infraestructura, transformación digital, IA agéntica, código abierto y estándar abierto con palabras simples.
-- Asociar una necesidad de negocio (picos, velocidad, clientes globales, información) con el beneficio de la nube que la atiende.
-- Reconocer impulsores y obstáculos comunes y el riesgo de negocio de no adoptar la nube.
-- Nombrar diferenciadores de Google Cloud como IA, apertura, AI Hypercomputer, una plataforma de datos lista para IA, seguridad y la red global.
-
-## Resumen
-
-- La computación en la nube es computación bajo demanda por internet, pagada por uso.
-- La transformación digital cambia procesos y productos; la migración es solo un paso.
-- Los beneficios incluyen escalabilidad, rentabilidad, agilidad, flexibilidad, seguridad, alcance global e información.
-- Los obstáculos incluyen habilidades, sistemas heredados, cultura, responsabilidad de costos y preguntas de cumplimiento.
-- No cambiar tiene su propio riesgo: quedar atrás de la competencia.
-- Google Cloud se destaca por IA, apertura, AI Hypercomputer, su plataforma de datos, seguridad y su red.
+:::exam-lens Qué evalúa Cloud Digital Leader en cdl-1.1
+Espere escenarios breves de negocio que le pidan definir **transformación digital**, **IA agéntica**, **open source** y **open standard**, asociar necesidades empresariales (picos de tráfico, lanzamientos lentos, datos en silos) al **beneficio de la nube** adecuado, reconocer el **riesgo de no actuar** y distinguir los **diferenciadores de Google Cloud** (AI Hypercomputer, apertura, datos e IA unificados, red global privada e infraestructura segura desde el diseño).
+:::

@@ -30,7 +30,7 @@ sources:
     expect: ["Cloud Profiler"]
   - url: https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring
     title: "Concepts in service monitoring (Google Cloud Observability documentation)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["slo", "error budget"]
   - url: https://cloud.google.com/architecture/framework/reliability
     title: "Well-Architected Framework: Reliability pillar (Google Cloud)"
@@ -42,127 +42,100 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Forty-minute Saturday outage at peak dinner hour
+A food-delivery application suffers a 40-minute outage during peak Saturday dinner traffic, igniting customer complaints online. The on-call engineer spent the first 25 minutes simply hunting down *which* microservice broke because logs sat scattered across separate VMs with zero shared dashboard. Following the incident, the VP of Engineering mandates three concrete goals: detect issues before customers tweet, set agreed reliability targets, and engineer services so a single failure never halts orders.
+:::
 
-A food delivery app goes down for 40 minutes on a Saturday evening, its busiest hour. Customers complain on social media. The on-call engineer spent the first 25 minutes just finding which service had failed, because logs were on separate servers and nobody had a dashboard. In the post-incident review, the VP of engineering writes three actions: "See problems before customers do. Agree how reliable we must be. Design so one failure does not stop orders."
+## Google Cloud Observability: five complementary tools
 
-## What you need to know
+**Google Cloud Observability** consolidates metrics, logs, traces, profiles, and errors into one unified operations platform:
 
-### Google Cloud Observability
-
-**Google Cloud Observability** (formerly called the operations suite) is the set of tools for watching and understanding systems running on Google Cloud and elsewhere:
-
-- **Cloud Monitoring**: collects metrics, shows dashboards, and sends alerts when a condition is met, such as error rate above 2% for five minutes. It also supports uptime checks and service monitoring with SLOs.
-- **Cloud Logging**: collects, stores, searches and analyzes logs from Google Cloud services and applications in one place.
-- **Cloud Trace**: follows requests across services and shows where time is spent, so you can find latency bottlenecks.
-- **Cloud Profiler**: continuously samples CPU and memory use of running applications with low overhead, showing which code uses the most resources.
-- **Error Reporting**: groups application errors and crashes, counts them and notifies the team when new errors appear.
-
-| Tool | Question it answers |
-|---|---|
-| Cloud Monitoring | Is the system healthy right now? Should someone be paged? |
-| Cloud Logging | What exactly happened, and when? |
-| Cloud Trace | Where is the request slow? |
-| Cloud Profiler | Which code uses the most CPU or memory? |
-| Error Reporting | Which errors are new or growing? |
-
-Modernizing operations means moving from checking individual servers by hand to central, automated observability.
-
-### Core operations terms
-
-- **Operational excellence**: running and improving systems efficiently, with automation, clear processes and learning from incidents.
-- **Reliability**: the ability of a system to perform its intended function consistently, as users expect.
-- **High availability**: designing a system to stay accessible with minimal downtime, usually by removing single points of failure.
-
-### Designing resilient infrastructure and processes
-
-- **Redundancy**: duplicate critical components, such as running instances in several zones, so one failure is covered.
-- **Replication**: keep copies of data in more than one place, such as a database replica in another zone or region.
-- **Scalable infrastructure**: autoscaling and load balancing so the system handles spikes instead of falling over.
-- **Backups**: regular, tested copies of data kept separately, so you can recover from deletion, corruption or ransomware. Replication alone copies mistakes too.
-
-Processes matter as much as infrastructure: runbooks, on-call rotations, incident reviews without blame, and practicing recovery.
-
-### Measuring performance and reliability: the four golden signals
-
-Google's SRE practice recommends four signals for any user-facing service:
-
-- **Latency**: how long requests take. Track slow successful requests and slow errors separately.
-- **Traffic**: how much demand the system gets, such as requests per second.
-- **Errors**: the rate of failed requests.
-- **Saturation**: how full the system is, such as CPU, memory or queue depth near its limit.
-
-If you can watch only four things, watch these.
-
-### DevOps and Site Reliability Engineering
-
-**DevOps** is a culture and set of practices that brings development and operations together to deliver changes quickly and reliably. **Site Reliability Engineering (SRE)** is Google's way of running production: it applies software engineering to operations problems and uses measurable reliability targets.
-
-- **Service level indicator (SLI)**: a measurement of performance, such as the percentage of order requests that succeed within 500 ms.
-- **Service level objective (SLO)**: the target for an SLI over a period, such as 99.9% of requests good over 30 days. A useful SLO is below 100%, because the gap defines the **error budget**: the amount of unreliability you accept. While budget remains, teams ship features; when it runs out, they focus on reliability.
-- **Service level agreement (SLA)**: a contract with customers that states the promised level of service and the consequences, such as credits, if it is missed. SLAs are usually looser than internal SLOs, so the team gets warning before breaking a promise.
-
-| Term | What it is | Audience |
+| Observability tool | Diagnostic question answered | Practical incident use |
 |---|---|---|
-| SLI | The measured value | Engineering |
-| SLO | The internal target | Engineering and product |
-| SLA | The contractual promise with consequences | Customers and legal |
+| **Cloud Monitoring** | Is the service healthy right now? Should we page? | Dashboards, uptime checks, **SLO alerting** |
+| **Cloud Logging** | What exact event occurred, and when? | Centralized searchable logs across all services |
+| **Cloud Trace** | *Where* inside distributed calls is latency hiding? | Pinpointing slow external payment API hop |
+| **Cloud Profiler** | Which code functions burn CPU or memory? | Continuous low-overhead hotspot optimization |
+| **Error Reporting** | Which crashes are brand new or spiking? | Grouping stack traces and alerting regressions |
 
-## How it works in practice
+## Reliability, resilience, and the four golden signals
 
-The engineering team writes its new reliability plan.
+**Operational excellence** improves systems continuously through automation, clean runbooks, and blameless post-incident learning. **Reliability** means delivering expected user functionality consistently; **high availability** minimizes downtime by removing single points of failure.
+
+Four technical patterns build resilient infrastructure: **redundancy** (running across multiple zones), **replication** (maintaining standby copies across zones or regions), **scalable infrastructure** (load balancing + autoscaling absorbing bursts), and **tested separate backups** (surviving deletions, corruption, or ransomware where replication copies mistakes too).
+
+Google's **Site Reliability Engineering (SRE)** practice measures user-facing services using **four golden signals**:
+
+- **Latency**: duration required to serve requests (track successful vs. failed request latency separately).
+- **Traffic**: volume of incoming demand (requests per second, concurrent checkouts).
+- **Errors**: proportion of failed requests (HTTP 5xx, timeouts, wrong payloads).
+- **Saturation**: how close a critical resource sits to its limit (CPU, memory, disk I/O, queue depth).
+
+## DevOps, SRE, SLIs, SLOs, SLAs, and error budgets
+
+**DevOps** aligns development and operations around rapid, reliable delivery; **SRE** applies software engineering directly to operations problems using explicit quantitative reliability agreements:
+
+| Term | Plain-language meaning | Primary audience | Delivery example |
+|---|---|---|---|
+| **SLI** (Indicator) | Quantitative measurement of service health | Engineering | `%` of HTTP 2xx order calls finishing `< 500 ms` |
+| **SLO** (Objective) | Internal reliability target over a rolling window | Engineering + product | 99.9% of eligible order requests meet the indicator over the latest 30 days |
+| **SLA** (Agreement) | External **customer contract** with remedies/credits | Customers + legal | 99.5% of eligible order requests meet the same indicator over 30 days |
+
+Setting an SLO intentionally **below 100%** defines the **error budget** (the acceptable slice of downtime or failed calls, e.g., `0.1%`). While budget remains, teams ship new product features rapidly; once major outages burn the budget dry, engineering pauses risky launches and invests directly in reliability fixes.
+
+## Using observability tools together during live incidents
+
+In real production outages, engineers rarely open just one telemetry pane. Each **Google Cloud Observability** service answers the next logical triage question rapidly:
+
+1. **Cloud Monitoring** triggers the initial alert when a **golden signal** or **SLO burn rate** crosses threshold, confirming real customer impact and paging the on-call engineer.
+2. **Error Reporting** clusters thousands of identical stack traces immediately, revealing whether a single new exception spiked right after the latest deployment.
+3. **Cloud Trace** maps distributed request timing across microservices, databases, and external APIs so responders pinpoint *which exact hop* added seconds of latency.
+4. **Cloud Logging** supplies exact structured event payloads, request IDs, and IAM audit context needed to confirm root cause.
+5. **Cloud Profiler** runs continuously at low overhead to spot hidden CPU-heavy loops or memory leaks driving slowness and inflated cloud bills during peak hours.
+
+Moving logs off individual VMs into centralized **Cloud Logging** saves precious incident minutes because engineers query every service simultaneously from one console instead of SSH-ing into dozens of separate servers.
+
+## Designing resilience into both architecture and team culture
+
+Technical redundancy handles hardware faults: spreading stateless compute across **multiple zones** survives single-zone failures, replicating databases across **zones or regions** protects availability, and combining **Cloud Load Balancing with autoscaling** absorbs sudden traffic surges smoothly. Yet **replication alone never replaces backups**: if an engineer runs an accidental `DROP TABLE` or ransomware corrupts live rows, synchronous replicas copy the mistake immediately. Always maintain separate, automated, **periodically restore-tested backups**.
+
+Equally critical are **operational processes**: concise **runbooks** linked directly inside every paging alert (telling sleepy 03:00 on-call responders exact mitigation commands), sustainable **on-call rotations**, controlled **staged rollouts** (canary/blue-green releases), and **blameless post-incident reviews** focused strictly on systemic improvements (better alerts, safer defaults, missing retries) rather than pointing fingers at individuals.
+
+## Understanding why error budgets align product and engineering
+
+Use the same unit for the indicator and the budget. A time-based availability target of 99.9% over 30 days could permit about 43 minutes of downtime. A request-based target of 99.9% allows 0.1% of eligible requests to miss the indicator. Traffic is rarely constant, so eight minutes during a peak may consume more of that request budget than a longer breach overnight. Agree on the response before the window runs out of budget.
+
+Documenting one shared **reliability dashboard** visible to engineering, product, and executive leadership removes guesswork during weekly release planning. Everyone sees live **SLI trends**, remaining **30-day error budget**, active **golden-signal alerts**, and open follow-up items from recent **blameless post-incident reviews** inside one calm operational view. Pairing shared visibility with quarterly failover drills and scheduled runbook refreshes turns **operational excellence** into a durable competitive advantage supporting faster, safer product releases year round.
+
+## Rebuilding `order-api` observability and resilience
 
 ```text
 Service: order-api
-SLI   good requests = HTTP 2xx and latency < 500 ms
-SLO   99.9% good over rolling 30 days  (error budget = 0.1%, about 43 min)
-SLA   99.5% monthly to restaurant partners, with service credits
-Golden signal alerts (Cloud Monitoring)
-  latency  p95 > 800 ms for 5 min      -> page on-call
-  errors   5xx rate > 1% for 5 min      -> page on-call
-  traffic  drop > 50% vs last week      -> page (possible outage upstream)
-  saturation  CPU > 85% or queue depth high -> ticket, scale review
-Tools
-  logs from all services in Cloud Logging, saved queries per service
-  Cloud Trace on checkout path; Error Reporting notifies on new errors
-  Cloud Profiler on order-api to find hot code paths
-Resilience
-  order-api in 3 zones behind a load balancer, autoscaling on
-  database with a standby in another zone; daily backups, restore tested monthly
-Process
-  blameless review within 48 h of any page; runbook per alert
+  SLI:  Eligible order requests returning HTTP 2xx in < 500 ms / all eligible order requests
+  SLO:  At least 99.9% meet that indicator over the latest 30 days
+  SLA:  At least 99.5% meet the same indicator over 30 days
+
+Golden signal alerting (Cloud Monitoring):
+  Latency    p95 > 800 ms for 5 min     -> page on-call
+  Errors     5xx > 1% for 5 min         -> page on-call
+  Traffic    drop > 50% vs. last week   -> page on-call (possible upstream outage)
+  Saturation CPU > 85% or deep queue    -> ticket for scaling review
+
+Resilience:
+  3-zone load-balanced deployment with autoscaling; standby DB + tested daily backups
+  Blameless post-incident review within 48 hours of every page
 ```
 
-### The next incident
+One month later, payment latency rose. An alert paged the on-call engineer, **Cloud Trace** identified the slow payment provider, and the engineer switched to the fallback provider. The incident lasted eight minutes and added 800 slow or failed orders. The rolling window contained 2,000,000 eligible requests, so the 99.9% SLO allowed 2,000 misses. With 1,000 misses already recorded, this incident left room for 200 more. Record both the incident duration and the affected request count. Only the request count enters this error budget.
 
-A month later, latency on the payment step rises. An alert pages the on-call engineer within five minutes. Cloud Trace shows the delay is in a call to an external payment provider. The team switches to a backup provider using the runbook. Total customer impact: eight minutes, inside the error budget.
+:::predict A product owner asks to set the internal SLO to 100.0% uptime and match the external SLA exactly to the SLO. Why do SRE teams avoid both choices?
+**100% reliability is impossible and halts feature velocity** because every release carries risk. And **keeping the SLA looser than the internal SLO** gives engineering an early warning buffer to fix problems before triggering contractual financial penalties.
+:::
 
-### Using the error budget
+:::warning Alerting on noisy metrics hides real customer outages
+Page on-call engineers strictly on **user-impacting golden signals and SLO burn rates**, never minor background CPU blips. And never skip **monthly restore tests** for backups; untested backups routinely fail when needed most.
+:::
 
-The 40-minute outage had consumed most of the month's budget, so the team spent the next sprint on reliability work. When the budget recovers, feature work resumes. The SLO turns "how reliable is reliable enough?" into a number everyone agreed on.
-
-## Common pitfalls
-
-- **Aiming for 100% reliability.** It is unrealistic and blocks change; set an SLO below 100% with an error budget.
-- **Confusing SLO and SLA.** The SLO is the internal target; the SLA is the contract with consequences.
-- **Treating replication as backup.** Replicas copy deletions and corruption; keep separate backups.
-- **Alerting on everything.** Too many alerts hide real problems; alert on golden signals and SLOs.
-- **Logs on individual servers.** Centralize logs so they can be searched during an incident.
-- **Skipping restore tests.** A backup that has never been restored may not work.
-
-## Exam focus
-
-- Describe Google Cloud Observability: Cloud Monitoring, Cloud Logging, Cloud Trace, Cloud Profiler and Error Reporting.
-- Define operational excellence, reliability and high availability.
-- Recognize resilient design: redundancy, replication, scalable infrastructure and backups.
-- Name the four golden signals: latency, traffic, errors, saturation.
-- Distinguish SLI, SLO and SLA, and explain the error budget.
-
-## Summary
-
-- Observability tools show health, logs, traces, profiles and errors in one place.
-- Reliability and high availability come from removing single points of failure.
-- Resilience uses redundancy, replication, autoscaling and tested backups.
-- The golden signals are latency, traffic, errors and saturation.
-- SLIs measure, SLOs set targets, SLAs promise customers.
-- Error budgets balance feature speed against reliability.
+:::exam-lens What Cloud Digital Leader tests on cdl-6.2
+Distinguish all five **Google Cloud Observability** tools (**Monitoring, Logging, Trace, Profiler, Error Reporting**), name the **four golden signals** (**latency, traffic, errors, saturation**), contrast **SLI, SLO, SLA**, and explain how **error budgets** balance feature speed against reliability.
+:::

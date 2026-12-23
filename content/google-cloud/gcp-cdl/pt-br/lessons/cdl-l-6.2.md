@@ -1,132 +1,153 @@
 ---
 id: cdl-l-6.2
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-6.2]
 lang: pt-br
 title: "Operações modernas: observabilidade, confiabilidade, resiliência, golden signals e SRE"
-summary: "As ferramentas do Google Cloud Observability, excelência operacional, confiabilidade e alta disponibilidade, como desenhar infraestrutura e processos resilientes, os quatro golden signals e SLIs, SLOs e SLAs."
+summary: "As ferramentas do Google Cloud Observability, excelencia operacional, confiabilidade e alta disponibilidade, como desenhar infraestrutura e processos resilientes, os quatro golden signals e SLIs, SLOs e SLAs."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/stackdriver/docs
+    title: "Google Cloud Observability documentation"
+    checked: 2026-11-24
+    expect: ["Observability"]
+  - url: https://cloud.google.com/monitoring/docs/monitoring-overview
+    title: "Cloud Monitoring overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Cloud Monitoring"]
+  - url: https://cloud.google.com/logging/docs/overview
+    title: "Cloud Logging overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Cloud Logging"]
+  - url: https://cloud.google.com/trace/docs/overview
+    title: "Cloud Trace overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["latency"]
+  - url: https://cloud.google.com/profiler/docs/about-profiler
+    title: "About Cloud Profiler (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Cloud Profiler"]
+  - url: https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring
+    title: "Concepts in service monitoring (Google Cloud Observability documentation)"
+    checked: 2026-12-23
+    expect: ["slo", "error budget"]
+  - url: https://cloud.google.com/architecture/framework/reliability
+    title: "Well-Architected Framework: Reliability pillar (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["reliability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Queda de quarenta minutos no sábado à noite
+Um app de delivery ficou 40 minutos fora do ar no pico de sábado porque logs estavam espalhados em VMs sem dashboard central. A diretoria exige ver falhas antes dos clientes, acordar metas de confiabilidade e eliminar pontos únicos de falha.
+:::
 
-Um app de entrega de comida fica fora do ar por 40 minutos em um sábado à noite, seu horário de maior movimento. Os clientes reclamam nas redes sociais. O engenheiro de plantão gastou os primeiros 25 minutos só para descobrir qual serviço tinha falhado, porque os logs estavam em servidores separados e ninguém tinha um dashboard. Na revisão pós-incidente, o VP de engenharia escreve três ações: "Ver os problemas antes dos clientes. Combinar o quanto precisamos ser confiáveis. Desenhar para que uma falha não pare os pedidos."
 
-## O que você precisa saber
+Ferramentas do **Google Cloud Observability**: **Cloud Monitoring** (métricas e alertas SLO), **Cloud Logging** (logs centralizados), **Cloud Trace** (latência distribuída), **Cloud Profiler** (CPU/memória) e **Error Reporting** (agrupamento de erros).
 
-### Google Cloud Observability
-
-O **Google Cloud Observability** (antes chamado de operations suite) é o conjunto de ferramentas para acompanhar e entender sistemas rodando no Google Cloud e em outros lugares:
-
-- **Cloud Monitoring**: coleta métricas, mostra dashboards e envia alertas quando uma condição é atendida, como taxa de erros acima de 2% por cinco minutos. Também oferece verificações de disponibilidade (uptime checks) e monitoramento de serviços com SLOs.
-- **Cloud Logging**: coleta, armazena, pesquisa e analisa logs de serviços do Google Cloud e de aplicações em um só lugar.
-- **Cloud Trace**: segue requisições entre serviços e mostra onde o tempo é gasto, para você encontrar gargalos de latência.
-- **Cloud Profiler**: amostra continuamente o uso de CPU e memória de aplicações em execução, com baixa sobrecarga, mostrando qual código usa mais recursos.
-- **Error Reporting**: agrupa erros e falhas de aplicações, conta-os e avisa a equipe quando surgem erros novos.
-
-| Ferramenta | Pergunta que responde |
-|---|---|
-| Cloud Monitoring | O sistema está saudável agora? Alguém deve ser acionado? |
-| Cloud Logging | O que exatamente aconteceu, e quando? |
-| Cloud Trace | Onde a requisição está lenta? |
-| Cloud Profiler | Qual código usa mais CPU ou memória? |
-| Error Reporting | Quais erros são novos ou estão crescendo? |
-
-Modernizar as operações significa sair da verificação manual de servidores individuais para uma observabilidade central e automatizada.
-
-### Termos centrais de operações
-
-- **Excelência operacional**: operar e melhorar sistemas com eficiência, com automação, processos claros e aprendizado com incidentes.
-- **Confiabilidade**: a capacidade de um sistema executar sua função de forma consistente, como os usuários esperam.
-- **Alta disponibilidade**: desenhar um sistema para continuar acessível com o mínimo de indisponibilidade, normalmente eliminando pontos únicos de falha.
-
-### Desenhando infraestrutura e processos resilientes
-
-- **Redundância**: duplicar componentes críticos, como rodar instâncias em várias zonas, para que uma falha seja coberta.
-- **Replicação**: manter cópias dos dados em mais de um lugar, como uma réplica de banco de dados em outra zona ou região.
-- **Infraestrutura escalável**: escalonamento automático e balanceamento de carga para que o sistema aguente picos em vez de cair.
-- **Backups**: cópias regulares e testadas dos dados, guardadas separadamente, para recuperar de exclusões, corrupção ou ransomware. A replicação sozinha copia os erros também.
-
-Os processos importam tanto quanto a infraestrutura: runbooks, escalas de plantão, revisões de incidentes sem culpados e prática de recuperação.
-
-### Medindo desempenho e confiabilidade: os quatro golden signals
-
-A prática de SRE do Google recomenda quatro sinais para qualquer serviço voltado ao usuário:
-
-- **Latência**: quanto tempo as requisições levam. Acompanhe separadamente requisições bem-sucedidas lentas e erros lentos.
-- **Tráfego**: quanta demanda o sistema recebe, como requisições por segundo.
-- **Erros**: a taxa de requisições com falha.
-- **Saturação**: quão cheio o sistema está, como CPU, memória ou profundidade da fila perto do limite.
-
-Se você só puder acompanhar quatro coisas, acompanhe estas.
-
-### DevOps e Site Reliability Engineering
-
-**DevOps** é uma cultura e um conjunto de práticas que une desenvolvimento e operações para entregar mudanças com rapidez e confiabilidade. **Site Reliability Engineering (SRE)** é a forma do Google de operar produção: aplica engenharia de software a problemas de operações e usa metas de confiabilidade mensuráveis.
-
-- **Indicador de nível de serviço (SLI)**: uma medida de desempenho, como a porcentagem de requisições de pedido que dão certo em menos de 500 ms.
-- **Objetivo de nível de serviço (SLO)**: a meta para um SLI em um período, como 99,9% de requisições boas em 30 dias. Um SLO útil fica abaixo de 100%, porque a diferença define o **orçamento de erro (error budget)**: a quantidade de falta de confiabilidade que você aceita. Enquanto sobra orçamento, as equipes lançam recursos; quando ele acaba, focam em confiabilidade.
-- **Acordo de nível de serviço (SLA)**: um contrato com os clientes que define o nível de serviço prometido e as consequências, como créditos, se não for cumprido. SLAs costumam ser mais folgados que os SLOs internos, para que a equipe seja avisada antes de quebrar uma promessa.
-
-| Termo | O que é | Público |
-|---|---|---|
-| SLI | O valor medido | Engenharia |
-| SLO | A meta interna | Engenharia e produto |
-| SLA | A promessa contratual com consequências | Clientes e jurídico |
-
-## Como funciona na prática
-
-A equipe de engenharia escreve seu novo plano de confiabilidade.
+Os quatro **golden signals** são: **latência**, **tráfico**, **erro** e **saturação**. Em **SRE**: **SLI** mede o desempenho, **SLO** define a meta interna (gerando o **error budget**) e **SLA** é o contrato externo com consequências financeiras.
 
 ```text
 Service: order-api
-SLI   good requests = HTTP 2xx and latency < 500 ms
-SLO   99.9% good over rolling 30 days  (error budget = 0.1%, about 43 min)
-SLA   99.5% monthly to restaurant partners, with service credits
-Golden signal alerts (Cloud Monitoring)
-  latency  p95 > 800 ms for 5 min      -> page on-call
-  errors   5xx rate > 1% for 5 min      -> page on-call
-  traffic  drop > 50% vs last week      -> page (possible outage upstream)
-  saturation  CPU > 85% or queue depth high -> ticket, scale review
-Tools
-  logs from all services in Cloud Logging, saved queries per service
-  Cloud Trace on checkout path; Error Reporting notifies on new errors
-  Cloud Profiler on order-api to find hot code paths
-Resilience
-  order-api in 3 zones behind a load balancer, autoscaling on
-  database with a standby in another zone; daily backups, restore tested monthly
-Process
-  blameless review within 48 h of any page; runbook per alert
+  SLI:  Eligible order requests returning HTTP 2xx in < 500 ms / all eligible order requests
+  SLO:  At least 99.9% meet that indicator over the latest 30 days
+  SLA:  At least 99.5% meet the same indicator over 30 days
+
+Golden signal alerting (Cloud Monitoring):
+  Latency    p95 > 800 ms for 5 min     -> page on-call
+  Errors     5xx > 1% for 5 min         -> page on-call
+  Traffic    drop > 50% vs. last week   -> page on-call (possible upstream outage)
+  Saturation CPU > 85% or deep queue    -> ticket for scaling review
+
+Resilience:
+  3-zone load-balanced deployment with autoscaling; standby DB + tested daily backups
+  Blameless post-incident review within 48 hours of every page
 ```
 
-### O próximo incidente
 
-Um mês depois, a latência na etapa de pagamento sobe. Um alerta aciona o engenheiro de plantão em cinco minutos. O Cloud Trace mostra que o atraso está em uma chamada a um provedor de pagamentos externo. A equipe muda para um provedor reserva usando o runbook. Impacto total para os clientes: oito minutos, dentro do orçamento de erro.
+## Google Cloud Observability: cinco ferramentas complementares
 
-### Usando o orçamento de erro
+Observabilidade reúne sinais que ajudam a entender o comportamento de um sistema. As ferramentas do Google Cloud respondem a perguntas diferentes. **Cloud Monitoring** acompanha métricas, dashboards, verificações de disponibilidade e alertas. A equipe pode receber um alerta quando uma meta de serviço se aproxima de ser violada. **Cloud Logging** centraliza registros de eventos e permite pesquisar por serviço, horário, severidade e campos estruturados.
 
-A indisponibilidade de 40 minutos tinha consumido a maior parte do orçamento do mês, então a equipe passou o sprint seguinte em trabalho de confiabilidade. Quando o orçamento se recupera, o trabalho em recursos volta. O SLO transforma "quão confiável é confiável o bastante?" em um número com que todos concordaram.
+**Cloud Trace** mostra a duração das etapas de uma solicitação distribuída. Se uma chamada passa por um serviço de pedidos, um banco e um gateway de pagamento, o trace ajuda a localizar o trecho que introduziu latência. **Cloud Profiler** ajuda a investigar consumo de CPU ou memória dentro do código. **Error Reporting** agrupa erros semelhantes para que uma equipe perceba uma nova exceção sem contar manualmente linhas repetidas de log.
 
-## Armadilhas comuns
+| Ferramenta | Pergunta de diagnóstico | Uso durante incidente |
+|---|---|---|
+| **Cloud Monitoring** | O serviço está saudável agora? É hora de paginar alguém? | Dashboard, uptime check e alerta de SLO |
+| **Cloud Logging** | Qual evento ocorreu e quando? | Pesquisa centralizada em logs de vários serviços |
+| **Cloud Trace** | Em qual etapa da chamada está a latência? | Localizar um salto lento até um serviço externo |
+| **Cloud Profiler** | Qual função consome CPU ou memória? | Investigar hotspots no código |
+| **Error Reporting** | Quais falhas novas estão se repetindo? | Agrupar traces de stack e identificar regressões |
 
-- **Mirar em 100% de confiabilidade.** É irreal e trava as mudanças; defina um SLO abaixo de 100% com um orçamento de erro.
-- **Confundir SLO com SLA.** O SLO é a meta interna; o SLA é o contrato com consequências.
-- **Tratar replicação como backup.** Réplicas copiam exclusões e corrupção; mantenha backups separados.
-- **Alertar sobre tudo.** Alertas demais escondem os problemas reais; alerte sobre golden signals e SLOs.
-- **Logs em servidores individuais.** Centralize os logs para que possam ser pesquisados durante um incidente.
-- **Pular testes de restauração.** Um backup que nunca foi restaurado pode não funcionar.
+Nenhuma dessas ferramentas, sozinha, explica todo incidente. Um alerta em Monitoring pode indicar impacto, Logging oferece os eventos, Trace revela a sequência de chamadas e Profiler ajuda a encontrar trabalho excessivo no processo. A combinação reduz a necessidade de entrar por SSH em cada VM e procurar arquivos isolados.
 
-## Foco do exame
+## Confiabilidade, resiliência e quatro golden signals
 
-- Descrever o Google Cloud Observability: Cloud Monitoring, Cloud Logging, Cloud Trace, Cloud Profiler e Error Reporting.
-- Definir excelência operacional, confiabilidade e alta disponibilidade.
-- Reconhecer o desenho resiliente: redundância, replicação, infraestrutura escalável e backups.
-- Citar os quatro golden signals: latência, tráfego, erros, saturação.
-- Diferenciar SLI, SLO e SLA, e explicar o orçamento de erro.
+Confiabilidade é a capacidade de entregar a função esperada de forma consistente. Alta disponibilidade busca reduzir o tempo em que o serviço fica inacessível. Resiliência descreve como o sistema continua ou se recupera diante de falhas. Uma aplicação pode ter disponibilidade razoável e ainda ser frágil se uma única falha causar perda de dados ou exigir recuperação manual longa.
 
-## Resumo
+Quatro padrões ajudam a limitar impacto. **Redundância** distribui componentes por mais de uma zona, removendo um ponto único de falha. **Replicação** mantém cópias de dados ou serviços, em zonas ou regiões conforme a arquitetura. **Escalabilidade** combina balanceamento de carga e capacidade ajustável para absorver crescimento de demanda. **Backups separados e testados** permitem recuperar dados apagados ou corrompidos. Réplicas podem copiar uma exclusão acidental ou corrupção, portanto não substituem backups.
 
-- As ferramentas de observabilidade mostram saúde, logs, traces, perfis e erros em um só lugar.
-- Confiabilidade e alta disponibilidade vêm da eliminação de pontos únicos de falha.
-- A resiliência usa redundância, replicação, escalonamento automático e backups testados.
-- Os golden signals são latência, tráfego, erros e saturação.
-- SLIs medem, SLOs definem metas, SLAs prometem aos clientes.
-- Os orçamentos de erro equilibram velocidade de recursos e confiabilidade.
+A prática de Site Reliability Engineering usa quatro **golden signals** para acompanhar a experiência do usuário:
+
+- **Latência** mede quanto tempo uma solicitação leva. Compare respostas bem-sucedidas e falhas, pois uma falha rápida pode esconder lentidão nas chamadas que funcionam.
+- **Tráfego** representa a demanda, como solicitações por segundo ou checkouts simultâneos.
+- **Erros** mostram a proporção de solicitações que falham, incluindo respostas HTTP 5xx, timeouts e resultados incorretos.
+- **Saturação** indica quão perto um recurso está do limite, como CPU, memória, I/O de disco ou profundidade de fila.
+
+Uma métrica isolada pode induzir a uma resposta ruim. CPU elevada em um processo sem impacto ao cliente pode virar um alerta informativo, enquanto aumento de latência e erros deve levar a uma investigação imediata. Defina limites com base no efeito percebido pelos usuários e na capacidade real dos componentes.
+
+## DevOps, SRE, SLI, SLO, SLA e error budget
+
+DevOps aproxima desenvolvimento e operações para entregar mudanças com segurança e frequência. SRE aplica engenharia de software aos problemas de operação e explicita acordos quantitativos de confiabilidade. Os termos SLI, SLO e SLA ajudam produto, engenharia e clientes a conversar sobre o mesmo serviço.
+
+| Termo | Significado simples | Público principal | Exemplo de delivery |
+|---|---|---|---|
+| **SLI** (indicador) | Medida quantitativa da saúde do serviço | Engenharia | Percentual de chamadas de pedido HTTP 2xx concluídas em menos de 500 ms |
+| **SLO** (objetivo) | Meta interna em uma janela móvel | Engenharia e produto | 99,9% das solicitações válidas atendem ao indicador nos últimos 30 dias |
+| **SLA** (acordo) | Compromisso contratual externo com possíveis créditos | Clientes e jurídico | 99,5% das solicitações válidas atendem ao mesmo indicador em 30 dias |
+
+Use a mesma unidade para o indicador e para o orçamento. Uma meta de 99,9% medida pelo tempo de disponibilidade admite cerca de 43 minutos de indisponibilidade em 30 dias. Uma meta de 99,9% por solicitação admite que 0,1% das solicitações válidas não atendam ao indicador. Oito minutos durante o pico podem consumir mais desse orçamento que uma falha mais longa de madrugada.
+
+Enquanto o orçamento de erro está saudável, a equipe pode continuar entregando recursos dentro do risco acordado. Se incidentes consumirem o orçamento, produto e engenharia podem priorizar confiabilidade, testes e correções antes de aprovar lançamentos arriscados. O SLA não precisa ser igual ao SLO. Uma meta interna mais rigorosa dá à equipe espaço para detectar e corrigir problemas antes de alcançar o compromisso contratual.
+
+## Usando sinais juntos durante um incidente
+
+Em uma falha real, a pessoa de plantão segue as evidências em sequência. Primeiro, **Cloud Monitoring** identifica mudança em um golden signal ou no burn rate do SLO e sinaliza possível impacto. **Error Reporting** agrupa exceções repetidas e ajuda a verificar se uma implantação recente introduziu um erro. **Cloud Trace** mostra qual chamada distribuída acrescentou segundos à resposta. **Cloud Logging** fornece payloads estruturados, IDs de requisição e contexto de auditoria. **Cloud Profiler** pode revelar um loop de CPU ou uso crescente de memória.
+
+A ordem não é uma receita rígida. Se os logs indicarem uma negação de permissão, a equipe pode começar por Logging e IAM. Se o sistema estiver lento, Trace pode mostrar que o gateway de pagamento é o salto mais demorado. O objetivo é seguir uma hipótese testável e relacionar cada sinal com o impacto observado, sem trocar configurações às cegas.
+
+## Projetando resiliência na arquitetura e no trabalho da equipe
+
+Distribua computação sem estado por várias zonas para continuar atendendo durante uma falha zonal. Use replicação de banco quando os requisitos de disponibilidade justificarem a complexidade e o custo. Combine Cloud Load Balancing com escalabilidade para lidar com picos. Mantenha backups automáticos separados e faça restaurações de teste em intervalos definidos. Um backup que nunca foi restaurado ainda não provou que atende ao plano de recuperação.
+
+Processos de operação também importam. Um runbook curto ligado ao alerta pode indicar a mitigação segura para quem está de plantão às três da manhã. Uma rotação sustentável reduz fadiga. Lançamentos graduais, como canary ou blue-green, limitam o impacto de uma versão defeituosa. Depois do incidente, uma revisão sem culpa procura causas sistêmicas: alerta que faltou, padrão de retry perigoso ou configuração insegura. O objetivo é evitar repetição, não apontar uma pessoa.
+
+## Como error budgets alinham produto e engenharia
+
+Sem SLOs compartilhados, produto pode pedir recursos continuamente enquanto operações solicita congelamentos sem prazo. Um error budget transforma o debate em uma decisão observável. As equipes podem combinar uma meta, a janela de medição e a resposta quando o orçamento se esgota. Se a disponibilidade está dentro do objetivo, a equipe pode liberar mudanças com controles adequados. Se um incidente consumir a margem, a prioridade passa a ser estabilizar o serviço, automatizar testes e corrigir falhas recorrentes.
+
+Um dashboard acessível a engenharia, produto e liderança mostra tendências de SLI, orçamento restante, alertas dos golden signals e ações de revisões anteriores. Revisões periódicas de runbooks e exercícios de failover tornam o plano operacional mais confiável. A métrica só é útil quando leva a uma decisão combinada, não quando vira um número sem responsável.
+
+## Plano de observabilidade para o order-api
+
+O exemplo abaixo usa metas ilustrativas. Cada serviço deve escolher indicadores e limites coerentes com sua função e com o compromisso feito ao cliente.
+
+
+
+Um mês depois, **Cloud Trace** indica demora no provedor de pagamentos. A pessoa de plantão segue o runbook e muda para o provedor alternativo. O incidente dura oito minutos e acrescenta 800 pedidos lentos ou com erro. A janela tem dois milhões de solicitações válidas. A meta de 99,9% admite 2.000 solicitações fora do indicador. Como 1.000 já haviam sido registradas, restam 200. Registre o tempo do incidente e o número de pedidos afetados. O cálculo deste orçamento usa a quantidade de solicitações.
+
+:::predict Por que evitar SLO de 100% e manter SLA mais folgado que o SLO?
+**100% paralisa entregas.** O **SLA mais folgado** dá aviso antecipado para agir antes de pagar multas contratuais.
+:::
+
+:::warning Alertas ruidosos escondem falhas reais
+Alerte sobre **golden signals e SLOs**, e faça testes mensais de restauração de backups.
+:::
+
+:::exam-lens O que o Cloud Digital Leader avalia em cdl-6.2
+Diferencie **Monitoring, Logging, Trace, Profiler e Error Reporting**, os **golden signals** e **SLI, SLO, SLA e error budget**.
+:::

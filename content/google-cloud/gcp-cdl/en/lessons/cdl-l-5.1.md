@@ -34,122 +34,93 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Board security review before migrating pharmacy prescriptions
+A regional pharmacy chain suffered a two-day store shutdown last year after a phishing email unleashed ransomware on a branch workstation. Before approving migration of the core prescription platform to Google Cloud, the board poses three blunt questions to the new CISO: "Which threats pose real business harm? Is the cloud genuinely safer than our locked server room? And how is sensitive patient data protected while stored, transmitted, and actively processed?"
+:::
 
-A regional chain of pharmacies is moving its prescription system to Google Cloud. Last year a phishing email led to ransomware on a store PC, and the pharmacies were closed for two days. The board now asks the new CISO three questions before approving the move: "What threats are we really facing? Is the cloud safer or riskier than our server room? And how is customer data protected when it is stored, sent and used?"
+## Common cloud threats and their real business impact
 
-## What you need to know
+Cloud leaders evaluate threats by operational consequence rather than abstract exploit jargon:
 
-### Threats and their business impact
-
-The exam guide lists threats a cloud leader should recognize. For each, think about the business effect, not only the technical one.
-
-| Threat | What it is | Business impact |
+| Threat | How it strikes | Primary business impact |
 |---|---|---|
-| DDoS | Floods a service with traffic so real users cannot reach it | Lost sales, outage, reputation damage |
-| Ransomware | Malware that encrypts data and demands payment | Downtime, ransom, data loss |
-| Cryptomining | Attackers use your compute to mine cryptocurrency | Huge unexpected bills, slower systems |
-| Malware and viruses | Malicious software that steals, damages or spies | Data theft, fraud, cleanup cost |
-| Phishing | Fake messages trick people into giving credentials or running malware | Account takeover, entry point for ransomware |
-| Misconfiguration | Settings that expose resources, such as a public storage bucket | Data breach, fines |
-| Unsecured third-party systems | A supplier's weak system becomes your entry point | Breach through the supply chain |
-| Physical damage | Fire, flood or theft affecting hardware | Outage, data loss |
-| LLM attacks | Prompt injection, data leakage or misuse of AI models | Wrong or harmful AI output, exposed data |
+| **DDoS** | Floods public endpoints with bogus requests | Site outages, lost revenue, brand harm |
+| **Ransomware** | Encrypts critical files/systems for extortion | Extended downtime, recovery expense, data leaks |
+| **Cryptomining** | Hijacks stolen compute keys to mine coins | Surprise cloud bills, degraded app performance |
+| **Malware / viruses** | Malicious executables stealing or damaging data | Fraud, remediation cost, service interruption |
+| **Phishing** | Deceptive lures capturing user credentials | Account takeover, common ransomware entry point |
+| **Misconfiguration** | Over-permissive ACLs or public storage buckets | Accidental data breach, regulatory fines |
+| **Unsecured third parties** | Weak supplier/partner portal reused as entry path | Supply-chain compromise |
+| **Physical damage** | Fire, flood, power loss, hardware theft | Hardware outage and data destruction |
+| **LLM / AI attacks** | Prompt injection, data leakage, model abuse | Exposed PII or harmful automated responses |
 
-Many breaches in the cloud come from misconfiguration and stolen credentials, not from breaking the provider's infrastructure.
+Notice that most real-world cloud breaches stem from **customer misconfiguration or compromised credentials**, not attacks breaking Google's physical datacenters.
 
-### Cloud security versus on-premises security
+## Shared security, the CIA triad, and essential terminology
 
-On premises, the organization is responsible for everything: buildings, hardware, networks, operating systems, applications, data and people. In the cloud, responsibility is **shared**. The provider secures the underlying infrastructure (datacenters, hardware, the global network and the services it runs). The customer secures what it puts in the cloud and how it configures it: identities and access, data, application code and service settings.
+On premises, your organization secures *everything*: fences, generators, switches, hypervisors, OS patches, apps, and user access. In Google Cloud, security is **shared**: Google defends physical facilities, custom hardware, global fiber networks, and managed service platforms, while customers own **identities, IAM permissions, configurations, application code, and data governance**. Software-defined cloud security strengthens consistency: guardrails apply automatically across hundreds of projects and emit immutable audit logs by default.
 
-The cloud also changes the tools. Controls are defined in software, can be applied consistently to every project, and are logged by default. The provider employs large security teams and patches infrastructure continuously. The flip side is that a single wrong setting can expose data to the internet, so configuration discipline matters more.
+Five pillars frame every cloud security conversation:
 
-### Control, compliance and the CIA triad
+- **Control**: retaining authority over who accesses resources, where records reside, and how encryption keys are managed.
+- **Compliance**: satisfying laws, privacy mandates, and sector standards with verifiable evidence.
+- **Confidentiality**: ensuring only authorized entities read sensitive records.
+- **Integrity**: guaranteeing data stays accurate and unaltered (a modified prescription dosage harms patients directly).
+- **Availability**: keeping systems responsive whenever authorized staff and customers need them.
 
-The guide lists five ideas that define a cloud security model:
+Key operational terms that appear across exam scenarios include **data loss prevention (DLP)** (discovering and protecting sensitive patterns via **Sensitive Data Protection**), **privileged access** (high-impact admin roles requiring MFA and tight monitoring), **least privilege** (granting minimum access required for the job), **zero-trust architecture** (verifying identity, device, and context on every request regardless of network location), **security by default** (shipping protective settings turned on automatically), **security posture**, **cyber resilience**, **firewalls**, and **encryption**.
 
-- **Control**: the organization decides who can access what, where data lives and how keys are managed.
-- **Compliance**: meeting laws, regulations and standards, such as health privacy rules for prescriptions, and being able to prove it.
-- **Confidentiality**: only authorized people and systems can read the data.
-- **Integrity**: data is accurate and has not been changed without authorization. A prescription dose must not be altered.
-- **Availability**: systems and data are usable when needed. A pharmacy cannot fill prescriptions during an outage.
+## Protecting data across all three states
 
-Confidentiality, integrity and availability together are called the **CIA triad**.
-
-### Key terms
-
-- **Data loss prevention (DLP)**: discovering, classifying and protecting sensitive data so it does not leak. Google Cloud's Sensitive Data Protection does this.
-- **Privileged access**: accounts with powerful rights, such as administrators. They need the strongest protection and the closest monitoring.
-- **Least privilege**: give each person or service only the access needed for its task, and no more.
-- **Zero-trust architecture**: never trust a request just because it comes from inside the network; verify identity, device and context for every request.
-- **Security by default**: products ship with secure settings already on, such as encryption, so customers are protected without extra steps.
-- **Security posture**: the overall security status of an organization, including its controls, configurations and known risks.
-- **Cyber resilience**: the ability to keep operating and recover quickly during and after an attack.
-- **Firewall**: a control that allows or blocks network traffic based on rules.
-- **Encryption** turns readable data (plaintext) into unreadable ciphertext using a key. **Decryption** reverses it with the right key.
-
-### Encryption in three states
-
-- **At rest**: data stored on disk or in a database. Google Cloud encrypts customer data at rest by default, with no action needed. Customers can also manage their own keys, for example with Cloud Key Management Service.
-- **In transit**: data moving across a network. Google encrypts and authenticates data in transit at one or more network layers when it leaves physical boundaries Google controls, and uses TLS for traffic to Google services.
-- **In use**: data being processed in memory. **Confidential Computing** keeps data encrypted even while it is processed, using hardware-based protection, so not even the host can read it.
-
-| State | Example | Protection on Google Cloud |
+| Data state | Where it resides | Google Cloud default / added protection |
 |---|---|---|
-| At rest | Prescription records in Cloud SQL | Default encryption at rest; customer-managed keys optional |
-| In transit | Store app sending a prescription | TLS and Google's encryption in transit |
-| In use | Analytics job processing records | Confidential Computing |
+| **At rest** | Persistent disks, Cloud Storage, BigQuery, Cloud SQL | **Encrypted by default** automatically; optional customer-managed keys (Cloud KMS) |
+| **In transit** | Crossing networks between users, apps, or Google sites | **TLS** for HTTPS to Google Cloud services, with separate controls for application and backend links |
+| **In use** | Actively loaded inside CPU/RAM during computation | **Confidential Computing** uses hardware protection to help keep supported VM memory private during processing |
 
-## How it works in practice
+For the pharmacy portal, confirm each connection separately. The public HTTPS connection can terminate at a load balancer. The path from that load balancer to the application needs its own protection and verification. Record the endpoint, the protocol, and the team that owns each certificate.
 
-The CISO answers the board with a one-page risk map.
+## Translating the pharmacy board's risk map
 
 ```text
-Risk                        Control                                   Owner
-Phishing -> ransomware      2-step verification for all staff,        IT
-                            email filtering, backups kept separately
-Misconfigured bucket        org policy: block public access;          Cloud team
-                            Security Command Center findings reviewed
-Cryptomining on stolen keys least privilege, no long-lived keys,      Cloud team
-                            budget alerts on sudden spend
-DDoS on the patient portal  Cloud Armor at the edge                   Cloud team
-Data leak of prescriptions  Sensitive Data Protection scans,          Data owner
-                            encryption at rest (default)
-Physical damage             multi-zone deployment, backups in         Cloud team
-                            another region
-Prompt injection (chatbot)  Model Armor screening prompts and output  AI team
+Risk                         Primary Google Cloud safeguard              Owner
+---------------------------  ------------------------------------------  -------------
+Phishing -> ransomware       2-step verification, mail filtering, DR     IT / SecOps
+Public storage bucket        Org Policy blocks public access + SCC       Cloud team
+Cryptomining on leaked keys  Least privilege, no static keys, budgets    Cloud team
+DDoS on patient portal       Cloud Armor at Google's global edge         Cloud team
+Prescription data leakage    Sensitive Data Protection + default crypt   Data owner
+Physical datacenter disaster Multi-zone HA + cross-region backups        Cloud team
+Chatbot prompt injection     Model Armor prompt/output screening         AI team
 ```
 
-### Is the cloud safer?
+The CISO's honest summary lands well with directors: Google Cloud provides stronger physical security, faster patching, and default encryption than any regional server room can match alone, yet the migration becomes genuinely safer **only** when the pharmacy executes its own identity, MFA, and configuration duties consistently.
 
-The CISO's answer is honest: the provider's infrastructure is better protected than the pharmacy's server room, and encryption is on by default. The pharmacy still owns identities, access and configuration. The move is safer if those customer duties are done well, and riskier if they are ignored.
+## Turning security concepts into day-to-day operational habits
 
-### Applying the CIA triad
+Boards understand frameworks best when paired with concrete everyday actions that staff execute reliably:
 
-For prescriptions, integrity is critical: a changed dose can harm a patient. Audit logs record every change, and only pharmacists can write records. Availability is critical too: the system runs in multiple zones. Confidentiality is protected by encryption and least privilege.
+- **Preventing misconfiguration before deployment**: apply **Organization Policies** at the root or folder level (blocking public Cloud Storage buckets, prohibiting external IPs on internal databases, restricting deployments to approved geographic regions) so human typos fail safely instead of exposing sensitive records.
+- **Protecting encryption keys intentionally**: Google Cloud encrypts data at rest automatically using Google-managed keys (**security by default**). Regulated sectors needing tighter cryptographic control or independent key revocation adopt **customer-managed encryption keys (CMEK)** inside **Cloud Key Management Service (Cloud KMS)** or external key management (EKM).
+- **Defending against cryptomining and stolen credentials**: enforce **least privilege** across service accounts, eliminate static long-lived JSON keys downloaded to laptops, enforce **MFA / 2-step verification** everywhere, and configure **Cloud Billing budget alerts** so sudden unexpected GPU or VM spikes trigger instant investigation within hours rather than thirty days later on the monthly invoice.
+- **Securing generative AI workloads**: treat prompts and retrieved documents as untrusted user inputs, apply **Model Armor** to screen prompt-injection attempts and sensitive-data leaks, and restrict connected AI agents strictly to least-privilege API scopes.
 
-## Common pitfalls
+## Balancing control, compliance, and cyber resilience
 
-- **Assuming the provider secures everything.** Customers still own identities, access, data and configuration.
-- **Ignoring misconfiguration.** It is one of the most common causes of cloud breaches.
-- **Mixing up integrity and confidentiality.** Confidentiality is about who can read; integrity is about whether data was changed.
-- **Forgetting data in use.** Encryption at rest and in transit does not protect data in memory; Confidential Computing does.
-- **Treating zero trust as a product.** It is an approach: verify every request, every time.
-- **Leaving AI out of the threat model.** Chatbots and agents add risks such as prompt injection.
+Security teams measure success not by claiming zero attacks will ever occur, but by **cyber resilience**: detecting anomalies rapidly, containing compromised identities before lateral movement spreads, maintaining **tested multi-region immutable backups**, and restoring essential customer services (like pharmacy prescription fulfillment) swiftly inside agreed recovery targets.
 
-## Exam focus
+Assigning clear **shared-responsibility ownership** inside an executive RACI matrix removes ambiguity before incidents strike. Verify annually that IT teams review IAM privileges, developers scan container dependencies, data owners classify regulated PII repositories, and leadership sponsors ongoing phishing and recovery drills across every retail branch and corporate office.
 
-- Recognize common threats, including LLM attacks, and their business impact.
-- Explain how security responsibility differs between cloud and on premises.
-- Define control, compliance, confidentiality, integrity and availability.
-- Define DLP, privileged access, least privilege, zero trust, security by default, posture, resilience, firewall and encryption.
-- Explain encryption at rest, in transit and in use.
+Documenting concrete **encryption and key-rotation standards** alongside least-privilege policies turns abstract boardroom commitments into auditable operational routines. Reviewing **Security Command Center** findings weekly ensures newly launched projects inherit identical protective defaults from day one rather than drifting into risky configurations over time, keeping customer health records safely guarded against accidental exposure. Pair automated posture checks with regular tabletop recovery exercises so staff act decisively during genuine security events and scheduled disaster-recovery audits.
 
-## Summary
+:::predict A healthcare team encrypts patient records at rest in Cloud SQL and uses TLS in transit, yet regulators also require protection while sensitive analytics execute inside VM memory. Which Google Cloud capability closes that third state?
+**Confidential Computing.** Hardware-backed memory encryption protects **data in use** while actively processed by CPUs, helping isolate it from the underlying host while computation continues.
+:::
 
-- Threats range from DDoS and ransomware to misconfiguration and LLM attacks.
-- In the cloud, the provider secures the infrastructure; the customer secures its data, access and settings.
-- The CIA triad: confidentiality, integrity, availability; plus control and compliance.
-- Least privilege and zero trust limit what an attacker can reach.
-- Google Cloud encrypts data at rest by default and protects data in transit.
-- Confidential Computing protects data while it is processed.
+:::warning Encryption at rest never prevents a misconfigured public bucket
+Default encryption protects against stolen physical hard drives, **not** against an IAM policy granting `allUsers` permission to download objects via HTTPS. Pair encryption with **least privilege**, **Organization Policies**, and **Security Command Center** monitoring.
+:::
+
+:::exam-lens What Cloud Digital Leader tests on cdl-5.1
+Recognize **cloud threats** (including **cryptomining**, **misconfiguration**, and **LLM attacks**), contrast **on-premises vs. shared cloud security**, distinguish **confidentiality, integrity, and availability**, and map **default encryption (at rest)**, **TLS (in transit)**, and **Confidential Computing (in use)** cleanly.
+:::

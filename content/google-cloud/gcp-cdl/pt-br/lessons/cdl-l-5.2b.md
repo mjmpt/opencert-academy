@@ -1,113 +1,129 @@
 ---
 id: cdl-l-5.2b
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.2]
 lang: pt-br
 title: "Produtos de proteção de rede e de dados, e como o Google Cloud conquista confiança"
-summary: "O que Cloud VPC, firewalls, Cloud VPN, Cloud Interconnect, Cloud Armor, Identity-Aware Proxy, Certificate Manager, Cloud Logging, IAM, Sensitive Data Protection e Confidential Computing fazem, e como relatórios de transparência, auditorias, soberania e residência de dados constroem confiança."
+summary: "O que Cloud VPC, firewalls, Cloud VPN, Cloud Interconnect, Cloud Armor, Identity-Aware Proxy, Certificate Manager, Cloud Logging, IAM, Sensitive Data Protection e Confidential Computing fazem, e como relatórios de transparência, auditorias, soberania e residência de dados construem confiança."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vpc/docs/vpc
+    title: "VPC networks (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["VPC network", "firewall"]
+  - url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+    title: "Cloud VPN overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Cloud VPN", "IPsec"]
+  - url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+    title: "Cloud Interconnect overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Dedicated Interconnect", "Partner Interconnect"]
+  - url: https://cloud.google.com/armor/docs/cloud-armor-overview
+    title: "Cloud Armor overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["DDoS", "WAF"]
+  - url: https://cloud.google.com/iap/docs/concepts-overview
+    title: "Identity-Aware Proxy overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Identity-Aware Proxy"]
+  - url: https://cloud.google.com/certificate-manager/docs/overview
+    title: "Certificate Manager overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Certificate Manager"]
+  - url: https://cloud.google.com/security/compliance
+    title: "Compliance resource center (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["compliance", "Compliance Reports Manager"]
+  - url: https://cloud.google.com/assured-workloads/docs/overview
+    title: "Assured Workloads overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Assured Workloads", "data residency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Perguntas regulatórias antes de migrar uma seguradora alemã
+Uma seguradora precisa conectar a matriz com alta largura de banda privada, proteger o portal público contra DDoS e ataques web, liberar acesso interno sem VPN e provar conformidade com fronteiras da UE.
+:::
 
-Uma seguradora na Alemanha está movendo seu sistema de administração de apólices para o Google Cloud. O conselho de trabalhadores, o encarregado de proteção de dados e o regulador têm, cada um, suas perguntas. A equipe de rede precisa conectar o datacenter da sede. A equipe web precisa proteger o portal do cliente contra ataques. Os reguladores de sinistros que trabalham de casa precisam acessar um app interno sem uma VPN complicada. E o encarregado de proteção de dados pergunta: "Como sabemos que o Google faz o que diz, e podemos manter nossos dados na UE?"
+## Produtos de segurança de rede e conectividade híbrida
 
-## O que você precisa saber
-
-### Produtos de segurança de rede
-
-- **Cloud VPC (Virtual Private Cloud)**: uma rede privada, definida por software, para seus recursos do Google Cloud. As redes VPC são globais, com sub-redes nas regiões que você escolher. Os recursos conversam por endereços IP internos sem passar pela internet.
-- **Firewalls**: regras e políticas de firewall da VPC permitem ou negam tráfego de e para recursos com base em faixas de IP, protocolos, portas, tags e contas de serviço. Negar por padrão o tráfego de entrada, abrindo apenas as portas necessárias, segue o privilégio mínimo.
-- **Cloud VPN**: estende com segurança sua rede local até sua rede VPC por meio de um túnel **IPsec** criptografado pela internet. Rápida de configurar, boa para largura de banda moderada.
-- **Cloud Interconnect**: uma conexão privada e de alta largura de banda entre sua rede e a do Google, que não passa pela internet pública. O **Dedicated Interconnect** é um link físico direto em uma instalação de colocation; o **Partner Interconnect** conecta por meio de um provedor de serviços suportado.
-- **Cloud Armor**: protege aplicações expostas à internet atrás dos balanceadores de carga do Google contra ataques **DDoS** e, como **web application firewall (WAF)**, contra ataques web comuns, como injeção de SQL e cross-site scripting.
-- **Identity-Aware Proxy (IAP)**: controla o acesso a aplicações e VMs com base na identidade e no contexto do usuário, em vez da localização na rede. Uma forma zero trust de acessar apps internos sem VPN.
-- **Certificate Manager**: obtém, implanta e gerencia certificados TLS para seus serviços, incluindo renovação automática, para que conexões criptografadas não quebrem quando um certificado expira.
-
-| Necessidade | Produto |
-|---|---|
-| Rede privada para recursos de nuvem | Cloud VPC |
-| Permitir ou bloquear tráfego por regra | Regras e políticas de firewall |
-| Link criptografado com o escritório pela internet | Cloud VPN |
-| Link privado e de alta largura de banda com um datacenter | Cloud Interconnect |
-| Parar DDoS e ataques web na borda | Cloud Armor |
-| Acessar apps internos por identidade, sem VPN | Identity-Aware Proxy |
-| Gerenciar e renovar certificados TLS | Certificate Manager |
-
-### Produtos de dados, identidade e visibilidade
-
-- **IAM**: quem pode fazer o quê em qual recurso.
-- **Cloud Logging**: coleta, armazena e pesquisa logs, incluindo o Cloud Audit Logs, para investigação e evidências de conformidade.
-- **Sensitive Data Protection**: descobre, classifica e desidentifica dados sensíveis, como nomes, números fiscais ou dados de saúde, por exemplo mascarando-os em conjuntos de teste.
-- **Confidential Computing**: mantém os dados criptografados enquanto são processados.
-
-### Como o Google Cloud conquista e mantém a confiança
-
-A confiança se constrói com evidências, não com promessas. O guia do exame cita vários mecanismos:
-
-- **Relatórios de transparência**: o Google publica dados sobre solicitações governamentais de dados de usuários e como responde a elas, e documenta suas políticas para essas solicitações.
-- **Auditorias de terceiros**: auditores independentes verificam o Google Cloud em relação a normas como ISO/IEC 27001, SOC 1, SOC 2 e SOC 3, e PCI DSS.
-- **Recursos de conformidade**: o centro de recursos de conformidade lista certificações e regulamentos, e os clientes podem baixar relatórios de auditoria pelo **Compliance Reports Manager**.
-- **Soberania digital**: dar aos clientes controle sobre seus dados, operações e software, por exemplo sobre quem pode acessar os dados e onde as chaves ficam.
-- **Residência de dados**: escolher o local geográfico onde os dados são armazenados. O **Assured Workloads** ajuda a impor isso com limites de dados, por exemplo restringindo recursos a regiões da UE, junto com controles de acesso e de pessoal.
-
-| Pergunta de confiança | Mecanismo |
-|---|---|
-| O Google segue as próprias regras? | Auditorias e certificações de terceiros |
-| Conseguimos as evidências? | Compliance Reports Manager |
-| E as solicitações governamentais? | Relatórios de transparência e políticas publicadas |
-| Nossos dados podem ficar na UE? | Residência de dados com limites regionais (Assured Workloads) |
-| Mantemos o controle? | Opções de soberania: controle de chaves, controles de acesso |
-
-## Como funciona na prática
-
-O arquiteto de nuvem da seguradora escreve o desenho de segurança.
+- **Cloud VPC** e **firewalls** isolam e filtram tráfego L3/L4.
+- **Cloud VPN (IPsec)** usa a internet pública; **Cloud Interconnect** (**Dedicated** ou **Partner**) entrega link privado de alta capacidade.
+- **Cloud Armor** protege contra **DDoS** e **WAF**; **Identity-Aware Proxy (IAP)** entrega acesso zero trust sem VPN; **Certificate Manager** automatiza TLS.
+- **Sensitive Data Protection** mascara/tokeniza PII; **Confidential Computing** protege dados em uso.
+- Confiança apoiada em **auditorias de terceiros**, **Compliance Reports Manager**, **Transparency Reports**, **residência de dados** (**Assured Workloads**) e **soberania digital**.
 
 ```text
-Connectivity
-  head office  -> Partner Interconnect (2 links) to europe-west3
-  branch sites -> Cloud VPN (IPsec) as backup path
-Network
-  one VPC, subnets in europe-west3 and europe-west4
-  firewall: deny all ingress; allow 443 from load balancer ranges only
-Customer portal
-  external Application Load Balancer + Cloud Armor (DDoS, WAF rules)
-  certificates: Certificate Manager, auto renewal
-Adjuster app
-  behind Identity-Aware Proxy; group claims-adjusters; managed devices only
-Data
-  Sensitive Data Protection masks customer data in test projects
-  Cloud Logging keeps audit logs for 1 year
-Compliance
-  Assured Workloads folder with EU data boundary
-  download ISO 27001 and SOC 2 reports from Compliance Reports Manager
+Connectivity:
+  HQ datacenter   -> Partner Interconnect (redundant dual links to europe-west3)
+  Branch offices  -> Cloud VPN (IPsec failover path)
+
+Perimeter & networking:
+  1 global VPC; regional subnets strictly inside europe-west3 and europe-west4
+  Ingress firewall: deny all except HTTPS 443 from load balancer ranges
+  Public portal:    Application Load Balancer + Cloud Armor (DDoS + WAF)
+  TLS certs:        Certificate Manager with automated renewal
+
+Workforce & data:
+  Adjuster app:     Identity-Aware Proxy (managed devices + claims-adjusters group)
+  Non-prod data:    Sensitive Data Protection masks real policyholder PII
+  Audit & EU zone:  Cloud Logging (1-year archive) + Assured Workloads EU boundary
+                    ISO 27001 / SOC 2 reports pulled from Compliance Reports Manager
 ```
 
-### Respondendo ao encarregado de proteção de dados
 
-Os dados ficam em regiões da UE porque o limite do Assured Workloads bloqueia recursos em outros lugares. Relatórios de auditoria independentes mostram que os controles são testados. Os relatórios de transparência mostram como o Google trata solicitações governamentais. Os logs de auditoria mostram quem acessou o quê. O regulador recebe as mesmas evidências.
+## Como o Google Cloud conquista e comprova confiança
 
-### Respondendo aos reguladores de sinistros
+Uma rede Virtual Private Cloud, ou VPC, fornece uma rede lógica para recursos do Google Cloud. Sub-redes, rotas e regras de firewall definem onde recursos se comunicam. Regras de firewall filtram tráfego de rede em camadas como endereços, protocolos e portas. Elas não entendem por si só se uma solicitação HTTP contém uma injeção SQL ou um script malicioso.
 
-Eles abrem o app interno no navegador. O IAP verifica a identidade e se o dispositivo é gerenciado, e então libera o acesso. Sem cliente VPN, e o app nunca fica exposto à internet aberta.
+Cloud VPN cria túneis IPsec pela internet pública entre redes. É uma opção para conectividade híbrida quando a capacidade da internet atende ao requisito. Cloud Interconnect liga a rede local ao Google Cloud por uma conexão privada. Dedicated Interconnect e Partner Interconnect têm arranjos de conectividade diferentes. A escolha depende de capacidade, disponibilidade, locais atendidos e planejamento operacional. Links redundantes reduzem o risco de uma única conexão interromper o acesso.
 
-## Armadilhas comuns
+Para a seguradora, uma conexão privada de alta capacidade entre datacenter e nuvem favorece Interconnect. Escritórios menores podem usar VPN. Uma rota de contingência deve ser testada, pois uma conexão anunciada como backup que nunca foi exercitada pode não funcionar no incidente.
 
-- **Escolher VPN quando a necessidade é um link grande, privado e estável.** O Cloud Interconnect dá mais largura de banda e não usa a internet pública.
-- **Usar regras de firewall para parar ataques web.** Firewalls de rede filtram portas e endereços; o WAF do Cloud Armor inspeciona requisições web.
-- **Abrir apps internos à internet ou a uma VPN ampla.** O IAP dá acesso baseado em identidade.
-- **Deixar certificados expirarem.** O Certificate Manager automatiza a renovação.
-- **Confundir residência de dados com soberania.** Residência é onde os dados ficam armazenados; soberania é um controle mais amplo sobre dados, acessos e operações.
+## Escolhendo entre Cloud VPN e Cloud Interconnect
 
-## Foco do exame
+Cloud Armor oferece proteção contra DDoS e regras de Web Application Firewall para tráfego de aplicações web. Normalmente fica associado a um balanceador compatível. Ele ajuda a reduzir tráfego malicioso antes de chegar ao aplicativo, mas não substitui validação de entrada, autorização ou correções no código.
 
-- Associar Cloud VPC, firewalls, Cloud VPN, Cloud Interconnect, Cloud Armor, IAP e Certificate Manager a casos de uso.
-- Reconhecer os papéis de IAM, Cloud Logging, Sensitive Data Protection e Confidential Computing.
-- Descrever como relatórios de transparência, auditorias de terceiros, recursos de conformidade, soberania digital e residência de dados constroem a confiança dos clientes.
+Identity-Aware Proxy (IAP) controla o acesso a aplicações com base na identidade e no contexto, permitindo que usuários internos acessem recursos sem expor uma VPN ampla. A organização ainda precisa manter grupos, dispositivos e permissões atualizados. Certificate Manager administra certificados TLS usados por serviços suportados, ajudando a equipe a padronizar o ciclo de vida e a renovação.
 
-## Resumo
+Sensitive Data Protection ajuda a descobrir, classificar e transformar dados sensíveis, por exemplo mascarando ou tokenizando identificadores pessoais. Confidential Computing protege dados enquanto são processados em ambientes compatíveis. Esses controles atendem riscos diferentes: mascaramento trata exposição de valores, enquanto computação confidencial trata a proteção durante o uso. A política deve indicar quais dados podem ser copiados para ambientes de teste e quem pode consultar dados originais.
 
-- VPC e firewalls criam e protegem redes privadas na nuvem.
-- O Cloud VPN usa IPsec pela internet; o Cloud Interconnect é um link privado de alta largura de banda.
-- O Cloud Armor bloqueia DDoS e ataques web; o IAP dá acesso por identidade, sem VPN.
-- O Certificate Manager mantém os certificados TLS válidos.
-- O Sensitive Data Protection encontra e mascara dados sensíveis.
-- Auditorias, relatórios de transparência, relatórios de conformidade, soberania e residência de dados conquistam confiança.
+## Protegendo aplicativos públicos, consoles internos e dados sensíveis
+
+Clientes precisam de evidências para avaliar como um provedor protege sua infraestrutura. Google Cloud publica materiais de conformidade e relatórios que apoiam avaliações de controles. Compliance Reports Manager ajuda a localizar documentação relevante. Auditorias de terceiros e certificações não substituem a avaliação dos controles que o cliente configura na própria organização.
+
+Residência de dados descreve onde determinados dados são armazenados ou processados conforme a configuração e o serviço. Assured Workloads pode ajudar organizações a aplicar controles para requisitos de residência e conformidade em ambientes compatíveis. Soberania digital pode envolver requisitos legais, acesso administrativo, chaves e supervisão, além da localização. Não trate uma região escolhida como prova suficiente de conformidade. Verifique o serviço, a configuração e a regra aplicável.
+
+Transparency Reports fornecem informações sobre solicitações governamentais de dados e outras práticas de transparência. Para uma análise de risco, o DPO e o jurídico devem comparar os compromissos documentados com as obrigações da seguradora. O time técnico precisa registrar quais workloads usam cada fronteira, quais dados são sensíveis e como os acessos são auditados.
+
+## Construindo confiança de auditoria com Assured Workloads e transparência
+
+Um controle de segurança precisa continuar válido depois da implantação inicial. Antes de uma mudança de rede, revise origem, destino, protocolo, rota e responsável. Confirme se uma regra de firewall realmente precisa de amplo acesso. Antes de migrar um dataset, valide região e classificação dos dados. Registre exceções temporárias com data de expiração e dono.
+
+Durante uma janela de mudança, use logs para confirmar quem alterou a política e se a aplicação continuou disponível. Teste o acesso administrativo por IAP e valide a renovação dos certificados. Confirme que os relatórios de auditoria necessários estão acessíveis a quem prepara evidências. Uma revisão periódica encontra permissões e rotas antigas que sobreviveram à finalidade original.
+
+## Operacionalizando verificações de confiança durante mudanças
+
+No exemplo, a matriz usa Partner Interconnect redundante e escritórios usam Cloud VPN. O portal externo fica atrás de um balanceador com Cloud Armor. O acesso de ajustadores passa por IAP com grupos gerenciados. Sensitive Data Protection mascara dados reais em ambientes não produtivos. Assured Workloads e a configuração de região apoiam a análise dos requisitos europeus. Esses componentes formam um plano de arquitetura, mas a equipe ainda precisa verificar se cada serviço e configuração atende aos controles jurídicos e contratuais aplicáveis.
+
+A equipe documenta os fluxos de dados, as responsabilidades compartilhadas com o fabricante, os logs retidos e o processo de resposta a incidentes. Assim, perguntas de auditoria podem ser respondidas com uma configuração identificável e evidências, em vez de uma promessa genérica de que a nuvem é segura.
+
+## Desenhando a landing zone da seguradora alemã
+
+A seguradora pode começar com uma VPC definida, sub-redes nas regiões aprovadas e fluxos documentados. O portal público recebe HTTPS por um balanceador protegido por Cloud Armor. O acesso administrativo passa por IAP e grupos de ajustadores. Dados não produtivos são mascarados antes do uso. O desenho identifica os sistemas locais, a conexão redundante e os responsáveis por cada rota. Essa landing zone dá uma base revisável para novas aplicações, sem presumir que uma configuração inicial atende a toda obrigação regulatória.
+:::predict Um banco precisa de 20 Gbps privados sem passar pela internet pública. Cloud VPN ou Cloud Interconnect?
+**Cloud Interconnect** (**Dedicated** ou **Partner**).
+:::
+
+:::warning Firewalls de rede não bloqueiam SQLi nem XSS
+Use **Cloud Armor (WAF)** junto ao balanceador externo.
+:::
+
+:::exam-lens O que o Cloud Digital Leader avalia em cdl-5.2b
+Associe **VPC, firewalls, VPN, Interconnect, Cloud Armor, IAP, Certificate Manager, Sensitive Data Protection** e **Assured Workloads / Compliance Reports Manager**.
+:::

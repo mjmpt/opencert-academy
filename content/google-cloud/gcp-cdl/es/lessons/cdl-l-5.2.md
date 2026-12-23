@@ -1,114 +1,145 @@
 ---
 id: cdl-l-5.2
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.2]
 lang: es
 title: "Google como parte de su equipo de seguridad: defensa en profundidad, inteligencia de amenazas y seguridad de la IA"
-summary: "Cómo Google Cloud protege cada capa de la pila de IA, qué agregan Google Threat Intelligence, Security Command Center y Google Security Operations, el valor de una infraestructura segura desde el diseño y herramientas de seguridad de IA como Gemini en Google Security Operations, AI Protection y Model Armor."
+summary: "Cómo Google Cloud protege cada capa de la pila de IA, qué añaden Google Threat Intelligence, Security Command Center y Google Security Operations, el valor de la infraestructura segura desde el diseño y herramientas de seguridad de IA como Gemini in Google Security Operations, AI Protection y Model Armor."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/security/products/threat-intelligence
+    title: "Google Threat Intelligence (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["Mandiant", "VirusTotal"]
+  - url: https://cloud.google.com/security-command-center/docs/security-command-center-overview
+    title: "Security Command Center overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Security Command Center"]
+  - url: https://cloud.google.com/chronicle/docs/secops/secops-overview
+    title: "Google Security Operations overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Google Security Operations"]
+  - url: https://cloud.google.com/security-command-center/docs/model-armor-overview
+    title: "Model Armor overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Model Armor", "prompt injection"]
+  - url: https://cloud.google.com/docs/security/infrastructure/design
+    title: "Google infrastructure security design overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["infrastructure", "Titan"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Tres ingenieros de seguridad protegiendo una startup sanitaria con IA
+Una startup de salud en rápido crecimiento cuenta con apenas tres ingenieros de seguridad para resguardar expedientes clínicos y un nuevo chatbot Gemini para pacientes. Cada semana llegan 4,000 alertas y un bucket de pruebas quedó público brevemente durante un día. El CISO pregunta a la junta: "No podemos contratar un SOC de treinta personas de la noche a la mañana. Cómo actúan las capas integradas y plataformas de seguridad de Google Cloud como multiplicadores de fuerza para nuestro equipo?"
+:::
 
-Una startup de salud tiene tres ingenieros de seguridad y un entorno de Google Cloud que crece rápido. Está lanzando un chatbot para pacientes construido sobre Gemini, guarda historias clínicas que no puede filtrar y recibe miles de alertas de seguridad por semana que nadie tiene tiempo de leer. Después de un casi incidente, cuando un bucket de prueba con datos de pacientes de muestra estuvo público durante un día, el CISO escribe al consejo: "No podemos contratar un equipo de seguridad de 30 personas. ¿Qué partes de Google pueden funcionar como parte del nuestro?"
+## Defensa en profundidad en infraestructura y pila de IA
 
-## Lo que necesita saber
-### Defensa en profundidad
+La **defensa en profundidad** apila controles independientes para que un solo fallo no exponga datos críticos. Google diseña su propia **infraestructura segura desde el diseño**: centros físicos blindados, servidores y redes propios y chips criptográficos **Titan** que verifican integridad de arranque. Para cargas de IA extiende la protección a **cinco capas**: **infraestructura**, **datos**, **modelos**, **plataforma** y **agentes**.
 
-La **defensa en profundidad** significa muchas capas de protección, de modo que la falla de un control no expone todo. Google aplica esto desde el hardware hasta las aplicaciones, y la guía del examen destaca que se extiende a **cada capa de la pila de IA**:
-
-- **Infraestructura**: los centros de datos, chips y redes que entrenan y sirven los modelos.
-- **Datos**: datos de entrenamiento, prompts y respuestas, protegidos con cifrado, control de acceso y DLP.
-- **Modelos**: protección contra la manipulación, el robo y el mal uso.
-- **Plataforma**: los servicios usados para construir y ejecutar IA, como Gemini Enterprise Agent Platform, con IAM y registros.
-- **Agentes**: controles sobre lo que los agentes pueden acceder y hacer, y revisión de sus entradas y salidas.
-
-### Seguro desde el diseño
-
-Google construye y opera su propia **infraestructura central**: centros de datos propios con seguridad física en capas, **servidores y equipos de red diseñados a medida** y **hardware y software de seguridad propios**, como el chip de seguridad Titan, que ayuda a verificar que las máquinas arranquen solo código confiable. Los clientes heredan esta base. No tienen que diseñar ellos mismos la seguridad de la cadena de suministro del hardware, los controles de acceso físico ni la integridad del arranque.
-
-### Google Threat Intelligence
-
-**Google Threat Intelligence** da a las organizaciones una visión proactiva de quién ataca, cómo y con qué herramientas. Su análisis se alimenta de tres fuentes únicas:
-
-- **La enorme visibilidad global de Google** en sus productos y su red.
-- **La experiencia de primera línea en respuesta a incidentes de Mandiant**, obtenida investigando filtraciones reales.
-- **Los datos colaborativos de detección de amenazas de VirusTotal** sobre archivos, URLs y dominios maliciosos.
-
-El valor para el negocio es actuar antes de que llegue el ataque, por ejemplo bloqueando infraestructura ligada a un grupo conocido por atacar al sector salud.
-
-### Security Command Center
-
-**Security Command Center** ayuda a las organizaciones a descubrir, priorizar y corregir de forma proactiva los riesgos de seguridad y las configuraciones incorrectas en su entorno de Google Cloud. Encuentra problemas como buckets públicos, permisos de IAM demasiado amplios, software vulnerable y actividad sospechosa, y los ordena para que un equipo pequeño corrija primero lo más importante. El bucket de prueba público habría aparecido como un hallazgo de alta prioridad.
-
-### Google Security Operations
-
-**Google Security Operations** es una plataforma unificada de operaciones de seguridad. Ingiere grandes volúmenes de telemetría de seguridad (registros de sistemas de nube, endpoints, red e identidad), detecta amenazas y acelera la investigación y la respuesta con capacidades de SIEM y SOAR. En lugar de miles de alertas sueltas, los analistas trabajan casos con los eventos relacionados ya correlacionados.
-
-### Ofertas de seguridad asistidas por IA y centradas en IA
-
-- **Gemini en Google Security Operations**: ayuda de IA para los analistas, como buscar datos de seguridad en lenguaje natural, resumir casos y sugerir próximos pasos. Un equipo pequeño trabaja más rápido.
-- **AI Protection**: ayuda a las organizaciones a descubrir sus activos de IA, evaluar sus riesgos y proteger las cargas de IA durante todo su ciclo de vida.
-- **Model Armor**: revisa los prompts que se envían a los modelos y las respuestas que vuelven, para detectar intentos de inyección de prompts y jailbreak, contenido dañino y fugas de datos sensibles.
-
-| Necesidad | Oferta de Google | Valor para el negocio |
-|---|---|---|
-| Conocer a los atacantes antes de que ataquen | Google Threat Intelligence | Defensa proactiva |
-| Encontrar y corregir configuraciones incorrectas | Security Command Center | Menos filtraciones por errores |
-| Detectar y responder en todos los registros | Google Security Operations | Respuesta más rápida, menos ataques sin detectar |
-| Acelerar a los analistas | Gemini en Google Security Operations | Hacer más con un equipo pequeño |
-| Proteger las cargas de IA | AI Protection | Visibilidad y control sobre el riesgo de IA |
-| Revisar entradas y salidas de los modelos | Model Armor | Chatbots y agentes más seguros |
-
-### Por qué menos herramientas conectadas ayudan a un equipo pequeño
-
-Un equipo de seguridad pequeño pierde tiempo saltando entre muchas consolas separadas, cada una con sus propias alertas. Cuando los hallazgos de postura, la inteligencia de amenazas y los datos de detección se juntan, un hallazgo puede contrastarse con la actividad conocida de los atacantes y con los eventos de registro relacionados en un solo lugar. Eso acorta el tiempo entre la alerta y la decisión, que es la medida que más importa cuando solo hay tres personas de guardia.
-
-## Cómo funciona en la práctica
-
-El CISO presenta al consejo un plan en capas.
-
-```text
-Layer          Control                                    Tool
-Infrastructure inherited secure-by-design platform        Google Cloud
-Posture        continuous misconfiguration findings,      Security Command Center
-               "public bucket" = critical, fix in 4 hours
-Data           patient data classified and masked in      Sensitive Data Protection
-               test environments
-Model / agent  chatbot prompts and replies screened       Model Armor
-               AI assets inventoried and assessed         AI Protection
-Detection      cloud, endpoint and identity logs          Google Security Operations
-               correlated into cases
-Analysts       natural language search, case summaries    Gemini in Google SecOps
-Intelligence   indicators tied to healthcare attackers    Google Threat Intelligence
+```oca-walkthrough
+{
+  "id": "cdl-5-2-defense-in-depth-flow",
+  "mode": "flow",
+  "title": "Capas de defensa en profundidad y protección IA en Google Cloud",
+  "caption": "Siga cómo las amenazas enfrentan defensas independientes desde hardware Titan hasta postura SCC, Model Armor y detección correlacionada en SecOps.",
+  "trademark": "Arquitectura de seguridad ilustrativa para Google Cloud Digital Leader. Google Cloud, Titan, Security Command Center, Model Armor y Google Security Operations son marcas comerciales de Google LLC. OpenCert Academy no está afiliada con Google.",
+  "nodes": [
+    { "id": "infra", "label": "Hardware Titan e Infra" },
+    { "id": "posture", "label": "Security Command Center" },
+    { "id": "ai", "label": "Model Armor y AI Prot." },
+    { "id": "secops", "label": "Google SecOps + Gemini" }
+  ],
+  "steps": [
+    {
+      "label": "1. Base segura desde el diseño",
+      "note": "Centros de datos propios, redes dedicadas y chips Titan verifican integridad criptográfica de arranque bajo cada VM de cliente automáticamente.",
+      "activeNodes": ["infra"],
+      "badge": "Inherited base"
+    },
+    {
+      "label": "2. Gestión proactiva de postura",
+      "note": "Security Command Center detecta malas configuraciones (como buckets públicos o IAM excesivo) continuamente y prioriza el riesgo.",
+      "activeNodes": ["infra", "posture"],
+      "activeEdge": "infra->posture",
+      "badge": "Posture (SCC)"
+    },
+    {
+      "label": "3. Barreras en tiempo de ejecución IA",
+      "note": "AI Protection inventaría activos IA mientras Model Armor inspecciona prompts y respuestas para bloquear inyecciones y fugas de PII.",
+      "activeNodes": ["posture", "ai"],
+      "activeEdge": "posture->ai",
+      "badge": "AI safety"
+    },
+    {
+      "label": "4. Detección y respuesta unificadas",
+      "note": "Google SecOps correlaciona logs de nube, identidad y endpoint con Google Threat Intelligence; Gemini acelera el triaje y los resúmenes.",
+      "activeNodes": ["ai", "secops"],
+      "activeEdge": "ai->secops",
+      "badge": "SIEM / SOAR"
+    }
+  ]
+}
 ```
 
-### Una semana después
+## Google Threat Intelligence, SCC, SecOps y seguridad para IA
 
-Security Command Center marca un nuevo bucket público en minutos, y su dueño lo corrige el mismo día. Un probador intenta que el chatbot revele los datos de otro paciente; Model Armor bloquea el prompt. Google Security Operations agrupa 4,000 alertas en doce casos, y Gemini resume cada uno, así que los tres ingenieros revisan los importantes antes del almuerzo.
+| Necesidad de negocio | Oferta de Google Cloud | Valor clave entregado |
+|---|---|---|
+| Conocer atacantes antes del golpe | **Google Threat Intelligence** | Une **visibilidad global Google**, **Mandiant** y **VirusTotal** |
+| Hallar y priorizar malas configs | **Security Command Center (SCC)** | Detecta buckets públicos, IAM amplio, fallos y rutas de riesgo |
+| Correlacionar logs y responder | **Google Security Operations** | SIEM + SOAR unificado sobre nube, identidad, endpoint y red |
+| Acelerar equipos pequeños | **Gemini in Google SecOps** | Búsqueda natural, resúmenes de casos y pasos guiados |
+| Inventariar y gobernar IA | **AI Protection** | Descubre modelos/datasets y evalúa riesgos específicos de IA |
+| Bloquear inyección y fugas LLM | **Model Armor** | Filtra entradas y salidas frente a jailbreaks, inyección y PII |
 
-### Qué hace Google y qué no
+## Una semana después de activar el plan en capas
 
-Google aporta la plataforma, la inteligencia y las herramientas. La startup sigue decidiendo las políticas, corrigiendo los hallazgos y siendo dueña de sus datos y accesos. Hacer que Google sea parte del equipo significa usar su escala y su experiencia, no entregarle la responsabilidad.
+```text
+Monday   SCC flags a new public test bucket within minutes; owner fixes same day
+Tuesday  Red-team prompt asks patient bot for other records; Model Armor blocks it
+Friday   Google SecOps condenses 4,000 raw alerts into 12 correlated cases;
+         Gemini summarizes each case so all 3 engineers review before lunch
+```
 
-## Errores comunes
+## Por dentro de la infraestructura segura desde el diseño de Google
 
-- **Pensar que un solo control basta.** La defensa en profundidad supone que alguna capa fallará.
-- **Confundir Security Command Center con Google Security Operations.** El primero administra la postura y los riesgos en Google Cloud; el segundo detecta y responde a amenazas en muchas fuentes de registros.
-- **Olvidar los riesgos propios de la IA.** Los chatbots y los agentes necesitan revisión de entradas y salidas y visibilidad de los activos.
-- **Ignorar el valor de la inteligencia.** Conocer los métodos de los atacantes permite bloquearlos antes.
-- **Suponer que la IA reemplaza a los analistas.** Gemini acelera a los analistas; las personas siguen decidiendo.
+A diferencia de proveedores que ensamblan servidores genéricos en edificios alquilados, Google diseña y opera su propia pila completa:
 
-## Enfoque del examen
+- **Seguridad física en centros de datos**: perímetros escalonados, biometría, videovigilancia continua, detección por láser y escoltas estrictas.
+- **Silicio propio e integridad de arranque Titan**: chips criptográficos **Titan** establecen una raíz de confianza que verifica que servidores y firmware arranquen únicamente código firmado por Google sin alteraciones.
+- **Red global privada y cifrado entre servicios**: el tráfico entre centros viaja por fibra dedicada protegida con cifrado por capas e identidad criptográfica de servicios.
+- **Parches automatizados y recuperación rápida**: automatización a escala de flota aplica correcciones de kernel e hipervisor con impacto mínimo en cargas de clientes.
 
-- Reconoce cómo Google protege cada capa de la pila de IA: infraestructura, datos, modelos, plataforma y agentes.
-- Nombre las fuentes de Google Threat Intelligence: la visibilidad de Google, Mandiant y VirusTotal.
-- Explique el valor de Security Command Center y de una plataforma SecOps unificada como Google Security Operations.
-- Describa la infraestructura segura desde el diseño y las ofertas de seguridad de IA: Gemini en Google Security Operations, AI Protection y Model Armor.
+## Cómo Mandiant, VirusTotal y Google potencian Threat Intelligence
 
-## Resumen
+**Google Threat Intelligence** fusiona tres fuentes complementarias: la **visibilidad global de Google** (DNS, navegación segura, telemetría anti-phishing de Gmail), la **experiencia en primera línea de Mandiant** (miles de respuestas reales a brechas y perfiles de actores) y el **repositorio colaborativo de VirusTotal** (hashes maliciosos, URLs y análisis de malware). Integrar esos indicadores en **Google Security Operations** permite detectar campañas emergentes automáticamente sobre meses de registros históricos.
 
-- La defensa en profundidad pone controles en capas, desde el hardware hasta los agentes.
-- Los centros de datos, servidores, red y chips Titan propios de Google forman una base segura desde el diseño.
-- Google Threat Intelligence se apoya en Google, Mandiant y VirusTotal.
-- Security Command Center encuentra y prioriza riesgos y configuraciones incorrectas.
-- Google Security Operations ingiere telemetría y acelera la detección y la respuesta.
-- Model Armor y AI Protection protegen las cargas de IA; Gemini ayuda a los analistas.
+## Seguridad de IA generativa y hoja de ruta para equipos pequeños
+
+**AI Protection** inventaría modelos, datasets, notebooks y pipelines descubriendo endpoints públicos o permisos excesivos. **Model Armor** opera como firewall en tiempo de ejecución filtrando **prompts entrantes** (inyección, jailbreaks, URLs maliciosas) y **respuestas salientes** (fugas de PII o secretos). Junto a **Gemini in Google Security Operations**, un equipo de tres ingenieros mantiene cobertura empresarial consolidando postura, inteligencia, SIEM/SOAR y seguridad IA. Active primero **SCC** para cerrar malas configuraciones críticas, enrute logs hacia **Google SecOps**, añada **Model Armor** delante de cada chatbot Gemini y programe revisiones trimestrales informadas por amenazas. Recuerde que el cliente conserva siempre la propiedad de políticas, revisiones IAM y correcciones.
+
+## Valor empresarial de consolidar posture, inteligencia y SecOps
+
+Un equipo pequeño pierde horas valiosas alternando entre consolas aisladas con formatos de alerta incompatibles. Cuando los hallazgos de **Security Command Center**, los indicadores de **Google Threat Intelligence** y los eventos correlacionados de **Google Security Operations** convergen en un solo flujo, el tiempo desde la alerta hasta la decisión cae drásticamente. Sumar **Gemini in Google Security Operations** permite buscar en lenguaje natural y resumir casos complejos en minutos, mientras **AI Protection** y **Model Armor** resguardan chatbots y agentes frente a inyección de prompts y fugas de datos.
+
+Mida el retorno de la plataforma mediante cuatro indicadores sencillos: tiempo medio de detección (MTTD), tiempo medio de respuesta (MTTR), reducción de falsos positivos y porcentaje de malas configuraciones críticas cerradas dentro de SLA. Esas métricas demuestran ante la junta cómo aprovechar la escala de Google sin perder rendición de cuentas.
+
+En paralelo, capacite a desarrolladores y responsables de producto para que comprendan las fronteras de seguridad de sus propios modelos y agentes: nunca incruste secretos en prompts de sistema, aplique **Model Armor** antes de exponer endpoints **Gemini** al público y verifique regularmente hallazgos de **AI Protection** para mantener inventariados todos los activos generativos dentro de cada proyecto de Google Cloud. Complemente estas medidas con simulacros periódicos de respuesta a incidentes y revisiones ejecutivas de métricas clave para reforzar la preparación continua del equipo.
+
+:::predict Un ejecutivo pregunta la diferencia entre Security Command Center y Google Security Operations. Cómo lo resume en una frase?
+**Security Command Center** descubre y prioriza **riesgos y malas configuraciones de postura** dentro de Google Cloud, mientras **Google Security Operations** ofrece **SIEM y SOAR** unificados para detección y respuesta sobre logs de nube, endpoint, identidad y red.
+:::
+
+:::warning Los asistentes IA aceleran analistas sin reemplazar el criterio humano
+**Gemini in Google SecOps** resume alertas y redacta consultas rápido, pero los ingenieros humanos siguen validando contenciones y escalamientos críticos.
+:::
+
+:::exam-lens Qué evalúa Cloud Digital Leader en cdl-5.2
+Memorice las tres fuentes de **Google Threat Intelligence** (**Google, Mandiant y VirusTotal**), las **cinco capas de seguridad IA**, el hardware **Titan** y las diferencias entre **SCC**, **Google SecOps**, **Gemini in SecOps**, **AI Protection** y **Model Armor**.
+:::
