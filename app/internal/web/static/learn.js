@@ -406,6 +406,9 @@
     var hist = [];
     var histPos = -1;
     var initFiles = spec.files || {};
+    var commands = Object.keys(spec.commands || {}).map(function (key) {
+      return { key: tokenizeShell(key).join(" "), output: spec.commands[key] };
+    });
     var fs = {};
     var resetFS = function () {
       fs = {};
@@ -524,7 +527,7 @@
     };
 
     // Real single-stage evaluator operating over the virtual filesystem + stdin
-    var execStage = function (rawTokens, stdinText) {
+    var execStage = function (rawTokens, stdinText, taskOutput) {
       // Parse left-to-right redirections on this stage
       var argv = [];
       var stdoutFile = null, stdoutAppend = false;
@@ -696,29 +699,26 @@
         var uin = (stdinText || "").split("\n"), uout = [];
         uin.forEach(function (x, xi) { if (xi === 0 || x !== uin[xi - 1]) uout.push(x); });
         out = uout.join("\n");
-      } else if (spec.commands) {
+      } else {
         var fullLine = [cmd].concat(args).join(" ").trim();
-        var bestKey = "";
-        Object.keys(spec.commands).forEach(function (k) {
-          if (fullLine === k || fullLine.indexOf(k + " ") === 0 || cmd === k) {
-            if (k.length > bestKey.length) bestKey = k;
+        var best = null;
+        commands.forEach(function (fixture) {
+          var key = fixture.key;
+          if (key && (fullLine === key || fullLine.indexOf(key + " ") === 0)) {
+            if (!best || key.length > best.key.length) best = fixture;
           }
         });
-        if (bestKey) {
-          out = spec.commands[bestKey];
+        if (best) {
+          out = best.output;
         } else if (spec.scripts && Object.prototype.hasOwnProperty.call(spec.scripts, cmd)) {
-          var sc2 = spec.scripts[cmd];
-          out = sc2.stdout || "";
-          err = sc2.stderr || "";
+          var sc = spec.scripts[cmd];
+          out = sc.stdout || "";
+          err = sc.stderr || "";
+        } else if (typeof taskOutput === "string") {
+          out = taskOutput;
         } else {
           err = "bash: " + cmd + ": command not found";
         }
-      } else if (spec.scripts && Object.prototype.hasOwnProperty.call(spec.scripts, cmd)) {
-        var sc = spec.scripts[cmd];
-        out = sc.stdout || "";
-        err = sc.stderr || "";
-      } else {
-        err = "bash: " + cmd + ": command not found";
       }
 
       // Apply file descriptor redirections accurately
@@ -793,19 +793,21 @@
         else stages[stages.length - 1].push(t);
       });
 
+      var task = tasks[curIdx];
+      var accepted = task && matchesTask(task, rawCmd);
+      var taskOutput = accepted && stages.length === 1 ? task.output : undefined;
       var pipeData = null;
       var lastRes = null;
       for (var s = 0; s < stages.length; s++) {
         if (!stages[s].length) continue;
-        lastRes = execStage(stages[s], pipeData);
+        lastRes = execStage(stages[s], pipeData, taskOutput);
         if (lastRes.stderr) appendLine(lastRes.stderr, "is-err");
         pipeData = lastRes.stdout;
       }
       if (pipeData) appendLine(pipeData, "is-out");
 
       // Check active task objective against the real command & resulting state
-      var task = tasks[curIdx];
-      if (task && matchesTask(task, rawCmd)) {
+      if (accepted) {
         appendLine("[TASK " + (curIdx + 1) + " PASSED] " + (task.success || "Objective verified."), "is-ok");
         done[curIdx] = true;
         if (curIdx < tasks.length - 1) curIdx++;
@@ -1604,7 +1606,11 @@
     stage.appendChild(tbl);
     stage.appendChild(reqList);
 
-    var matchVal = function (pat, val) { return pat === "*" || pat === val; };
+    var matchVal = function (pattern, value) {
+      if (pattern === "*" || pattern === value) return true;
+      return typeof pattern === "string" && typeof value === "string" &&
+        pattern.endsWith("*") && value.startsWith(pattern.slice(0, -1));
+    };
     var firstMatch = spec.evaluation === "first-match";
 
     var evaluateAll = function () {
