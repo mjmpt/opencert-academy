@@ -16,6 +16,11 @@ sources:
     title: "ps manual page (man7.org)"
     checked: 2026-12-11
     expect: ["processes"]
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html#JOB_CONTROL
+    title: "GNU Bash job control reference"
+    checked: 2026-12-23
+    expect:
+      - "job control"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -57,7 +62,7 @@ Every interactive Bash shell maintains its own **job table**. A job suspended in
 | `fg %1` | Current shell | Brings job 1 back to the foreground |
 | `bg %1` | Current shell | Resumes stopped job 1 in the background |
 | `kill %1` / `kill -TERM <pid>` | Job or system PID | Sends graceful termination (`SIGTERM`, signal 15); use `-KILL` (9) only if process ignores `SIGTERM` |
-| `nohup cmd > out.log 2>&1 &` | Detached | Ignores `SIGHUP` so a long batch command keeps running after SSH closes |
+| `nohup cmd > out.log 2>&1 &` | Current shell | Ignores `SIGHUP`. A login session manager can still stop the process at logout. |
 
 Because `jobs` is shell-local, always pair it with a system-wide `ps` check before sending signals:
 
@@ -68,12 +73,15 @@ ps -eo user,pid,ppid,stat,%cpu,%mem,cmd --sort=-%cpu | head -n 15
 # 2. Inspect jobs belonging to your current shell
 jobs -l
 
-# 3. Terminate a confirmed runaway find job cleanly, then prove it exited
-kill -TERM 4821
-ps -p 4821 || echo "Process 4821 terminated"
+# 3. Rehearse cleanup on an owned child, then verify the shell collected its status
+sleep 60 &
+demo_pid=$!
+ps -p "$demo_pid" -o pid,ppid,pgid,stat,comm
+kill -TERM "$demo_pid"
+wait "$demo_pid"
 ```
 
-Note the `STAT` column in `ps`: `R` is runnable, `S` is sleeping, `D` is uninterruptible IO wait (common during heavy disk scans), `T` is stopped (suspended via `Ctrl+Z`), and `Z` is a zombie waiting on its parent process.
+The demonstration signals its own `sleep` child. In a real incident, verify the owner, parent and command immediately before acting. Read `STAT` in the process snapshot: `R` is runnable, `S` is sleeping, `D` is uninterruptible sleep, `T` is stopped and `Z` is an exited child that has yet to be collected by its parent.
 
 ## Reusing shell history without inheriting stale targets
 
@@ -95,9 +103,8 @@ ps -ef | grep '[f]ind /'
 # Check your own shell's suspended or background jobs
 jobs -l
 
-# Terminate the stray job cleanly and verify it disappeared
-kill %1
-ps -ef | grep '[f]ind /' || echo "No stray find remaining"
+# Compare each candidate before deciding which owned job to stop
+ps -eo user,pid,ppid,stat,args | grep '[f]ind /'
 
 # Inspect recent history, verify the target script exists, then execute with explicit path
 history | tail -n 5
@@ -106,6 +113,10 @@ ls -l /usr/local/bin/patch-report.sh
 ```
 
 Using `grep '[f]ind /'` is a classic Linux sysadmin idiom: the character class matches the literal string `find /` while preventing the `grep` process itself from matching its own command line.
+
+## Compare a shell job with its kernel process
+
+GNU Bash documents that the job table belongs to the interactive shell. Capture `jobs -l` in the session that launched the process and note its PID while the job is still present. A separate shell can inspect a process with `ps -p PID -o pid,ppid,pgid,stat,comm`, but has no access to the other shell's job table. A stopped process can still hold open files or a terminal, so decide how the job should finish using its documented workflow and the change ticket. When reconstructing the command from history, inspect every path, flag, and privilege change before running it again. The history record is evidence of input to a shell, not evidence that the earlier command completed successfully.
 
 :::predict Predict before checking: an admin presses `Ctrl+Z` on a long-running `rsync` job in SSH session A, then opens SSH session B as the same user and runs `jobs`. Why does `jobs` print nothing in session B?
 Job tables belong strictly to the individual interactive Bash process that spawned them. Session B has its own empty job table, even though the suspended `rsync` process (in `T` state) is visible globally via `ps -ef | grep rsync`.

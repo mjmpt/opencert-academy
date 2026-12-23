@@ -16,6 +16,11 @@ sources:
     title: "RHCSA exam EX200 (Red Hat)"
     checked: 2026-12-11
     expect: ["performance-based", "configurations must persist after reboot"]
+  - url: https://www.freedesktop.org/software/systemd/man/257/systemd.unit.html
+    title: "systemd unit conditions and dependencies, version 257"
+    checked: 2026-12-23
+    expect:
+      - "ConditionPathExists="
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -92,12 +97,28 @@ After reboot, verify `systemctl is-active httpd chronyd`, `systemctl is-enabled 
 | Add a safe local override | `sudo systemctl edit <unit>` |
 | Verify persistent boot target | `systemctl get-default` |
 
+## Check whether the installed unit can participate in startup
+
+The systemd unit reference distinguishes enablement, dependency selection, and conditions checked when the unit starts. A service can be enabled yet skipped when a documented `ConditionPathExists=` is false. A static service can start when another unit requires or wants it. Inspect the actual unit before trying to add a new enablement link. For packaged units, put local changes in the supported drop-in location with `systemctl edit`, and document any change to the startup contract.
+
+```console
+$ systemctl cat httpd.service
+$ systemctl show httpd.service -p FragmentPath -p DropInPaths -p UnitFileState -p ActiveState -p Result
+$ systemctl list-dependencies multi-user.target
+```
+
+The first view prints the files on disk and the second displays current manager properties. If the file changed during an incident, compare the affected property after reloading the manager. The final view helps locate the relationship that makes an enabled service available to the default target. It does not prove a specific service's configuration was valid or that a dependency completed successfully on the last boot.
+
+After enabling the approved services, confirm the normal default target and then verify the service's own logs within the relevant boot. If the restart was caused by a deployment, retain the first systemd error before repeating the attempt. Check any failed conditions and required filesystems or environment inputs with the service's identity. The next boot should confirm that the service was activated by the expected path without a one-off manual start.
+
+One change in a service's boot state should not be confused with a fleet-wide operational objective. Before masking an old unit, identify whether another package or timer expects it to be activatable. A mask prevents manual or dependency starts as well as startup from a normal target. If the requirement only removes routine boot activation, use the authorized disablement action and test the resulting dependencies.
+
 :::predict Predict before checking: you run `sudo systemctl disable oldtest.service`, confirm `is-enabled` reports `disabled`, and reboot. After reboot, `oldtest.service` is running again. Why, and how do you stop it permanently?
 A **disabled** unit is removed from its own target's `.wants/` directory, yet **another enabled unit can still pull it in** via `Wants=` or `Requires=` (or socket activation). Inspect callers with `systemctl list-dependencies --reverse oldtest.service`, and use **`sudo systemctl mask --now oldtest.service`** (linking it to `/dev/null`) when a unit must be prevented from starting by any trigger.
 :::
 
 :::warning Common service enablement and target pitfalls
-- **Running `systemctl start` without `enable`**: works during your session and vanishes immediately when the EX200 grader reboots the VM.
+- **Running `systemctl start` without `enable`**: starts the service for this boot. Check the unit's installation state to confirm it will start again under the intended boot target.
 - **Editing `/usr/lib/systemd/system/*.service` directly**: DNF package updates overwrite vendor unit files silently; always use `systemctl edit <unit>` drop-ins under `/etc/systemd/system/`.
 - **Assuming `After=network-online.target` automatically starts `network-online.target`**: `After=` sets ordering only; add `Wants=network-online.target` to pull it in.
 - **Forgetting to verify `systemctl get-default` after troubleshooting in `rescue.target`**: leaving the default target on rescue breaks subsequent boots.

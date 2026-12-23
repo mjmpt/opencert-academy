@@ -16,6 +16,11 @@ sources:
     title: "lsblk manual page (man7.org)"
     checked: 2026-12-11
     expect: ["list block devices", "tree"]
+  - url: https://man7.org/linux/man-pages/man8/mount.8.html#FILESYSTEM-SPECIFIC_MOUNT_OPTIONS
+    title: "Linux mount filesystem-specific options"
+    checked: 2026-12-23
+    expect:
+      - "fmask"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -97,6 +102,21 @@ Remember that mounting a filesystem over a **non-empty** directory temporarily *
 | Remount read-write | `mount -o remount,rw /srv/data` | `findmnt /srv/data` shows `rw` |
 | Find busy unmount holders | `lsof +f -- /srv/data` or `fuser -vm /srv/data` | Lists PID, user, command |
 | Verify active mount tree | `findmnt -t xfs,ext4,vfat` | Kernel ground truth |
+
+## Distinguish ownership on VFAT from Linux filesystem permissions
+
+RHEL 10 documents mounting removable VFAT volumes alongside ext4 and XFS. The same application check can produce different ownership behavior across these types. VFAT does not store ordinary Unix user and group permissions. The Linux client synthesizes them from mount options such as `uid`, `gid`, `fmask` and `dmask`. Choosing the right per-mount defaults is more appropriate for shared firmware media than repeatedly applying chmod after it is mounted.
+
+```console
+$ findmnt --mountpoint /mnt/firmware --output TARGET,SOURCE,FSTYPE,OPTIONS
+$ stat -c '%a %u %g %n' /mnt/firmware
+```
+
+Review the device identity, filesystem type and effective mount options in the same report. A successful mount on a test host does not guarantee that another host uses the intended masks. Where the firmware workflow is read-only, document both the mount option and the permitted operation before inserting the removable media. An application may only need to read directory entries and should not receive write access simply because it can mount the filesystem elsewhere.
+
+For ext4 and XFS, ordinary ownership and mode are evaluated with the user's active credentials and path permissions. A separate service can also be denied by mandatory access policy on RHEL even when the ordinary mode looks adequate. First isolate which filesystem and application identity were involved, then choose the appropriate test. If the mounted volume overlays data in the host directory, do not remove the apparent duplicate while it is still unclear which device holds the expected files.
+
+When unmounting, review active users of the mount and schedule the application's release of file references. Lazy unmount separates the mount from the namespace but does not guarantee that every pending reference is closed. For media that will be physically removed or reformatted, resolve the busy condition and verify the unmount completed normally before proceeding.
 
 :::predict Predict before checking: you format `/dev/sdc1` with `mkfs.vfat -n FIRMWARE /dev/sdc1`, mount it at `/mnt/firmware`, and run `chmod 600 /mnt/firmware/bios.bin` followed by `chown appuser /mnt/firmware/bios.bin`. Why does `chown` fail with `Operation not permitted`?
 VFAT (FAT32) has **no on-disk Unix ownership or permission metadata**. Ownership and permissions on a VFAT mount are virtual defaults controlled solely by mount options (`uid=`, `gid=`, `umask=`, `fmask=`, `dmask=`) passed to `mount` or `/etc/fstab`.

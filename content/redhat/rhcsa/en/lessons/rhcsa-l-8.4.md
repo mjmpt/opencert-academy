@@ -16,6 +16,11 @@ sources:
     title: "semanage manual page (man7.org)"
     checked: 2026-12-11
     expect: ["SELinux Policy Management", "semanage"]
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/using_selinux/troubleshooting-problems-related-to-selinux
+    title: "RHEL 10 SELinux denial troubleshooting"
+    checked: 2026-12-23
+    expect:
+      - "matchpathcon"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -28,11 +33,11 @@ After an operator moved `index.html` from `/root/staging/` into `/var/www/html/`
 
 ## SELinux modes: Enforcing, Permissive, and persistent boot config
 
-**Security-Enhanced Linux (SELinux)** implements **Mandatory Access Control (MAC)** inside the Linux kernel **after** standard Unix DAC (`rwx`) checks pass. Even if a file is `0644` or `0777`, SELinux denies access unless policy explicitly permits the **source process type** to perform the requested operation on the **target file/port type**.
+**Security-Enhanced Linux (SELinux)** implements **Mandatory Access Control (MAC)** within the Linux kernel alongside ordinary Unix access checks. Even if a file is `0644` or `0777`, SELinux denies access unless policy explicitly permits the **source process type** to perform the requested operation on the **target file/port type**.
 
 | SELinux mode | Enforcement behavior | Appropriate operational use |
 |---|---|---|
-| **Enforcing (`1`)** | Blocks unauthorized actions and logs AVC denials | **Mandatory production & EX200 end state** |
+| **Enforcing (`1`)** | Blocks unauthorized actions and logs AVC denials | Expected when enforcing mode is specified |
 | **Permissive (`0`)** | Allows actions while still logging AVC denials | Short-lived troubleshooting only |
 | **Disabled** | SELinux completely off (requires kernel boot param + full relabel on re-enable) | Avoid on RHEL 10 |
 
@@ -42,7 +47,7 @@ After an operator moved `index.html` from `/root/staging/` into `/var/www/html/`
 
 ## Reading SELinux security contexts (`user:role:type:level`)
 
-Every running process, file, directory, and network port carries a 4-field label (in RHEL's default `targeted` policy, the third field, **type** ending in `_t`, drives virtually all rules):
+SELinux uses contexts for processes, files, directories and policy port labels (in RHEL's default `targeted` policy, the third field, **type** ending in `_t`, drives virtually all rules):
 
 ```text
 system_u:object_r:httpd_sys_content_t:s0
@@ -58,7 +63,7 @@ Inspect labels directly across the system using the **`-Z`** flag:
 
 ### Why `mv` breaks SELinux labels while `cp` preserves policy
 
-This single rule explains 80% of real-world SELinux web outages:
+Use the resulting label to diagnose file deployment changes:
 - **`cp /root/staging/index.html /var/www/html/`** creates a **brand-new file** inside `/var/www/html/`, so it **inherits the destination directory's context** (`httpd_sys_content_t`).
 - **`mv /root/staging/index.html /var/www/html/`** moves the existing inode along with its **original label** (`admin_home_t`), which `httpd_t` is forbidden from reading. (Extracting `tar` archives with `--selinux` can similarly carry old source labels.)
 
@@ -109,6 +114,20 @@ sudo restorecon -Rv /var/www/html
 ls -Z /var/www/html/index.html
 curl -I http://localhost/index.html
 ```
+
+## Compare a specific file label with its path's policy default
+
+The Red Hat SELinux troubleshooting guide demonstrates `matchpathcon` when checking whether a web file has the type expected for its pathname. Look up both the effective label and the expected default before restoring the context. A copied file can receive the destination directory's applicable context, while moving an existing inode within one filesystem ordinarily retains its label. Copy flags, filesystem boundaries and existing destination files can change those details, so verify the resulting label rather than relying on the command name.
+
+```console
+$ ls -Z /var/www/html/index.html
+$ matchpathcon -V /var/www/html/index.html
+$ sudo restorecon -n -v /var/www/html/index.html
+```
+
+The last line previews the proposed relabel without changing it. Compare the reported context difference with the intended web server content path. If the site deliberately uses a custom tree, confirm the existing file-context rule before assuming the stock type is correct. If the verification finds no mismatch, inspect the process domain, ordinary path access and the exact operation in the audit record. A legitimate denial can be caused by an independent filter or policy even when the expected file type is present.
+
+Retest the authorized HTTP request with SELinux enforcing after the correction. Collect the timestamp and inspect the audit window for the specific process, path and permission that originally failed. The absence of a log line is only meaningful alongside successful access and working audit collection. Keep the change limited to the approved read-only content directory. A writable upload path can have a different file label and needs a separate policy review.
 
 :::predict Predict before checking: you create `/root/logo.png` (which receives `admin_home_t`), then run `mv /root/logo.png /var/www/html/logo.png` and `cp /root/logo.png /var/www/html/logo2.png` (assuming a second copy existed). Which file works immediately in Apache under SELinux Enforcing, and how do you fix the broken one?
 The **copied (`cp`)** file inherits `httpd_sys_content_t` from `/var/www/html` and works immediately. The **moved (`mv`)** file keeps `admin_home_t` and returns HTTP 403 until you run **`sudo restorecon -v /var/www/html/logo.png`**.

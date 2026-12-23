@@ -16,13 +16,18 @@ sources:
     title: "grep manual page (man7.org)"
     checked: 2026-12-11
     expect: ["searches for patterns", "input"]
+  - url: https://man7.org/linux/man-pages/man1/grep.1.html#EXIT_STATUS
+    title: "GNU grep exit status reference"
+    checked: 2026-12-23
+    expect:
+      - "exit status is 0 if a line is selected"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-:::brief 02:00 Production Outage Brief
+:::brief Runbook incident: overnight report failure
 A nightly cron job exits with a non-zero status and leaves no summary email. You log into the Linux server over SSH with no GUI and must reconstruct what failed from `/var/log/nightly.log`: separate normal output from errors, chain read-only filters to count failures, and extract matching lines cleanly without modifying the original log file.
 :::
 
@@ -43,7 +48,7 @@ Order is evaluated left to right by the shell. Writing `command 2>&1 >out.log` d
   "mode": "flow",
   "platform": "Bash Shell (Red Hat Enterprise Linux)",
   "title": "How Bash wires file descriptors in a redirected pipeline",
-  "caption": "Step-by-step data flow from file input through grep, stdout/stderr separation, and downstream pipe filters.",
+  "caption": "Trace the filtered standard output into the pipe. Standard error keeps its existing destination.",
   "trademark": "Illustrative shell flow schematic. Red Hat and Red Hat Enterprise Linux are trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
   "nodes": [
     { "id": "log", "role": "Input file", "label": "/var/log/nightly.log" },
@@ -97,25 +102,44 @@ A pipe (`|`) connects the stdout of the left command to the stdin of the right c
 - Character classes such as `[0-9]+` or `[A-Z][a-z]+` match structured timestamps and codes.
 - **Single quotes (`'...'`)** protect regex metacharacters from Bash expansion. **Double quotes (`"..."`)** preserve spaces while still expanding `$VAR` and command substitutions. Unquoted globs (`*`, `?`, `[...]`) expand against filenames in the current directory before `grep` ever sees them.
 
+## Keep an unsuccessful pipeline visible
+
+Bash reports the exit status of the last command in a pipeline unless `pipefail` is set. This distinction matters for the overnight incident. The line count can be zero because there were no matching events, or because the reader could not open the log. Running only a final count hides that distinction. GNU grep's documented exit statuses are 0 for at least one match, 1 for no match, and 2 for an error. Classify them at the command that actually read the file. The no-match case is normal for a healthy job log, while a permissions problem requires its own incident signal.
+
+```bash
+fixture=$(mktemp -d)
+printf '%s
+' 'started' 'ERROR destination unavailable' 'FAILED job=export' >"$fixture/nightly.log"
+grep -n -i 'error' "$fixture/nightly.log"
+grep -c '^FAILED ' "$fixture/nightly.log"
+```
+
+The example creates a disposable logfile using original teaching messages. The first search prints the line number with a case-insensitive match. The second anchors the match to lines that begin with the failure marker and a space. Unanchored `grep 'FAILED'` can overcount a message like `status=NOT_FAILED`. When the report parser has a documented schema, choose the marker and test both a positive fixture and a similar line that should be ignored. An explicit `grep -F` is preferable for a fixed identifier that contains characters such as dots or square brackets.
+
+To keep the job's error evidence separate from the query itself, route stdout and stderr independently. Capture the program's status immediately after it exits. When a later process looks at `job.log`, record whether that file contains original diagnostics or filtered output. Avoid using the same path for a pipeline's input and truncated output. The shell opens the output redirection before starting its command, so the file can be emptied before grep reads it. Write to a separate file during triage and compare its content before changing the evidence location.
+
+A second run in the test fixture should use a nonexistent input path. Compare the output, error stream and failure status against a run using an existing file without the search pattern. The output difference is observable even when both cases produce no matching lines. The lab terminal above models the original incident stream and does not change the local host.
+
 :::predict Predict before running: what does `run_job 2>&1 > /tmp/job.log` write to `/tmp/job.log`?
 Only stdout goes to `/tmp/job.log`. Because Bash processes redirections left to right, `2>&1` copies fd 1 while fd 1 still points to your terminal, and only then redirects fd 1 to `/tmp/job.log`. To send both streams to the file, write `run_job > /tmp/job.log 2>&1`.
 :::
 
 ## Hands-on RHEL 10 console: investigate `/var/log/nightly.log`
 
-Click anywhere inside the console below and type real Linux commands directly at the prompt (zero installation; supports `ls -la /var/log`, `cat`, `head`, `tail`, `grep`, `wc -l`, `systemctl status nightly-report`, `journalctl -u nightly-report`, real pipes `|`, `Tab` path completion, `Ctrl+L`, and live redirection into `/tmp/job.log` that you can inspect with `cat /tmp/job.log`).
+Use the browser console to explore the incident fixtures before changing the output destination. Try `ls -la /var/log`, `cat`, `head`, `tail`, `grep`, `wc -l`, `systemctl status nightly-report` and `journalctl -u nightly-report`. The console models pipes, `Tab` path completion, `Ctrl+L` and redirection to its virtual `/tmp/job.log`. Use `cat /tmp/job.log` to see which messages the simulated process put there.
 
 ```oca-lab
 {
   "id": "rhcsa-l-1-1-term",
   "type": "terminal",
-  "title": "RHEL 10 SSH Console: Redirection, Pipes, and grep",
-  "prompt": "Explore the server freely with real shell commands, then complete the three incident reconstruction tasks below.",
+  "title": "RHEL 10 incident console",
+  "prompt": "Inspect the fixture logs and capture both streams from the nightly job.",
   "trademark": "Browser-based RHEL 10 shell lab. Red Hat and Red Hat Enterprise Linux are trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with or endorsed by Red Hat, Inc.",
   "hostTitle": "admin@rhel10.lab.local: ~ (SSH)",
-  "envBadge": "RHEL 10.0 bash",
+  "envBadge": "RHEL 10 simulation",
   "promptText": "[admin@rhel10 ~]$",
   "cwd": "/home/admin",
+  "welcome": "RHEL 10 simulation. Inspect /var/log/nightly.log or try the first task.",
   "files": {
     "/var/log/nightly.log": "Dec 23 02:00:01 rhel10 nightly: START backup job\nDec 23 02:00:04 rhel10 nightly: INFO mounting /mnt/backup\nDec 23 02:00:07 rhel10 nightly: ERROR mount failed: permission denied\nDec 23 02:00:07 rhel10 nightly: FAILED stage=mount code=32\nDec 23 02:00:08 rhel10 nightly: ERROR skipping archive due to mount failure\nDec 23 02:00:08 rhel10 nightly: FAILED stage=archive code=1",
     "/var/log/messages": "Dec 23 02:00:01 rhel10 systemd[1]: Starting nightly-report.service...\nDec 23 02:00:08 rhel10 systemd[1]: nightly-report.service: Main process exited, code=exited, status=1/FAILURE\nDec 23 02:00:08 rhel10 systemd[1]: Failed to start nightly-report.service.",
@@ -137,11 +161,14 @@ Click anywhere inside the console below and type real Linux commands directly at
       "prompt": "Search /var/log/nightly.log case-insensitively for 'error' with line numbers (-n -i).",
       "hint": "Try: grep -n -i 'error' /var/log/nightly.log",
       "accept": [
-        "^grep\\s+.*(-ni|-in|-n\\s+-i|-i\\s+-n).*['\"]?error['\"]?\\s+/var/log/nightly\\.log$"
+        "^grep\\s+(?:-ni|-in|-n\\s+-i|-i\\s+-n)\\s+(?:'error'|\\\"error\\\"|error)\\s+/var/log/nightly\\.log$"
       ],
       "success": "Found both ERROR lines with line numbers while leaving /var/log/nightly.log untouched.",
       "diagnostics": [
-        { "match": "^grep\\s+.*error.*/var/log/nightly\\.log$", "why": "Include both -i (case-insensitive, since the log contains uppercase ERROR) and -n (line numbers)." }
+        {
+          "match": "^grep\\s+.*error.*/var/log/nightly\\.log$",
+          "why": "Include both -i (case-insensitive, since the log contains uppercase ERROR) and -n (line numbers)."
+        }
       ]
     },
     {
@@ -149,13 +176,16 @@ Click anywhere inside the console below and type real Linux commands directly at
       "prompt": "Count lines containing FAILED in /var/log/nightly.log (grep -c or pipe into wc -l).",
       "hint": "Try: grep -c 'FAILED' /var/log/nightly.log  OR  grep 'FAILED' /var/log/nightly.log | wc -l",
       "accept": [
-        "^grep\\s+.*-c.*['\"]?FAILED['\"]?\\s+/var/log/nightly\\.log$",
-        "^grep\\s+.*['\"]?FAILED['\"]?\\s+/var/log/nightly\\.log\\s*\\|\\s*wc\\s+-l$",
-        "^cat\\s+/var/log/nightly\\.log\\s*\\|\\s*grep\\s+.*['\"]?FAILED['\"]?\\s*\\|\\s*wc\\s+-l$"
+        "^grep\\s+-c\\s+(?:'FAILED'|\\\"FAILED\\\"|FAILED)\\s+/var/log/nightly\\.log$",
+        "^grep\\s+(?:'FAILED'|\\\"FAILED\\\"|FAILED)\\s+/var/log/nightly\\.log\\s*\\|\\s*wc\\s+-l$",
+        "^cat\\s+/var/log/nightly\\.log\\s*\\|\\s*grep\\s+(?:'FAILED'|\\\"FAILED\\\"|FAILED)\\s*\\|\\s*wc\\s+-l$"
       ],
       "success": "Confirmed 2 FAILED stages. Notice you can verify any pipeline stage interactively.",
       "diagnostics": [
-        { "match": "^grep\\s+.*failed.*/var/log/nightly\\.log", "why": "grep is case-sensitive by default: match uppercase FAILED or add -i." }
+        {
+          "match": "^grep\\s+.*failed.*/var/log/nightly\\.log",
+          "why": "grep is case-sensitive by default: match uppercase FAILED or add -i."
+        }
       ]
     },
     {
@@ -163,12 +193,19 @@ Click anywhere inside the console below and type real Linux commands directly at
       "prompt": "Run /usr/local/bin/nightly-job capturing BOTH stdout and stderr into /tmp/job.log (then check it with cat /tmp/job.log).",
       "hint": "Try: /usr/local/bin/nightly-job > /tmp/job.log 2>&1   (then run: cat /tmp/job.log)",
       "accept": [
-        "^/usr/local/bin/nightly-job\\s+(1?>|&>)\\s*/tmp/job\\.log(\\s+2>&1)?$"
+        "^/usr/local/bin/nightly-job\\s+(?:1?>)\\s*/tmp/job\\.log\\s+2>&1$",
+        "^/usr/local/bin/nightly-job\\s+&>\\s*/tmp/job\\.log$"
       ],
       "success": "Both stdout and stderr were written to /tmp/job.log. Run 'cat /tmp/job.log' to inspect the captured file.",
       "diagnostics": [
-        { "match": "2>&1\\s*>\\s*/tmp/job\\.log", "why": "Look above: stderr leaked to your console because '2>&1 > /tmp/job.log' ran 2>&1 BEFORE stdout pointed to /tmp/job.log. Put '> /tmp/job.log' first, then '2>&1'." },
-        { "match": "^/usr/local/bin/nightly-job\\s*>\\s*/tmp/job\\.log$", "why": "Look above: stdout went to /tmp/job.log, but stderr still printed to your console. Append '2>&1' after '> /tmp/job.log' to capture both." }
+        {
+          "match": "2>&1\\s*>\\s*/tmp/job\\.log",
+          "why": "Look above: stderr leaked to your console because '2>&1 > /tmp/job.log' ran 2>&1 BEFORE stdout pointed to /tmp/job.log. Put '> /tmp/job.log' first, then '2>&1'."
+        },
+        {
+          "match": "^/usr/local/bin/nightly-job\\s*>\\s*/tmp/job\\.log$",
+          "why": "Look above: stdout went to /tmp/job.log, but stderr still printed to your console. Append '2>&1' after '> /tmp/job.log' to capture both."
+        }
       ]
     }
   ]

@@ -16,6 +16,16 @@ sources:
     title: "systemctl manual page (man7.org)"
     checked: 2026-12-11
     expect: ["systemctl", "unit"]
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_monitoring_and_updating_the_kernel/configuring-kernel-command-line-parameters
+    title: "RHEL 10 kernel command-line management"
+    checked: 2026-12-23
+    expect:
+      - "grubby"
+  - url: https://www.freedesktop.org/software/systemd/man/257/kernel-command-line.html
+    title: "systemd 257 kernel startup options"
+    checked: 2026-12-23
+    expect:
+      - "systemd.show_status"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -32,8 +42,8 @@ DNF unifies installations across Red Hat CDN subscriptions, remote corporate HTT
 
 | Package source | Command pattern | Dependency & trust handling |
 |---|---|---|
-| **Red Hat CDN / subscribed repo** | `sudo dnf install -y <pkg>` | Resolves deps & checks Red Hat GPG key automatically |
-| **Standalone local RPM file** | `sudo dnf install -y ./patch.rpm` | Checks GPG signature (`rpm -K` first) and pulls missing deps from enabled repos |
+| **Red Hat CDN / subscribed repo** | `sudo dnf install <pkg>` | Resolves deps & checks Red Hat GPG key automatically |
+| **Standalone local RPM file** | `sudo dnf install ./patch.rpm` | Verify the approved signature with RPM before installation. DNF uses available sources for dependencies. |
 | **Temporary remote repo URL** | `sudo dnf --repofrompath=tmp,https://repo.example/el10 install <pkg>` | Installs without permanently adding a `.repo` file |
 | **Stage RPMs without installing** | `dnf download --resolve <pkg>` | Downloads package + dependencies for offline sneakernet transfer |
 
@@ -46,7 +56,7 @@ sha256sum ./patch.rpm
 rpm -K ./patch.rpm
 # Import vendor key if not yet trusted in RPM DB:
 # sudo rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-vendor
-sudo dnf install -y ./patch.rpm
+sudo dnf install ./patch.rpm
 rpm -q patchpkg
 ```
 
@@ -73,8 +83,8 @@ sudo grubby --default-index
 # Set a specific kernel permanently as the default
 sudo grubby --set-default=/boot/vmlinuz-6.12.0-55.el10.x86_64
 
-# Add a persistent kernel command-line argument to ALL kernels (and future installs)
-sudo grubby --update-kernel=ALL --args="net.ifnames=0"
+# Add a persistent kernel argument to all currently installed entries when approved
+sudo grubby --update-kernel=ALL --args="systemd.show_status=yes"
 
 # Remove an unwanted kernel argument
 sudo grubby --update-kernel=ALL --remove-args="quiet"
@@ -107,6 +117,23 @@ Note that `grub2-mkconfig` regenerates `/boot/grub2/grub.cfg` (add `--update-bls
 | Which kernel boots by default? | `sudo grubby --default-kernel` / `grub2-editenv list` |
 | What GRUB timeout and template defaults are saved? | `cat /etc/default/grub` |
 | What arguments did the **running** kernel actually boot with? | `cat /proc/cmdline` |
+
+## Change one approved kernel entry and retain the known-good option
+
+The RHEL 10 kernel documentation demonstrates `grubby` updates for all entries or for an individual kernel path. For a change intended to affect only the next test boot, first record the unchanged entries and the intended kernel using `grubby --info=ALL`. The chosen argument and expected running behavior must come from the applicable product guide. The example uses a status display argument, which can be safely verified on a training VM without renaming interfaces or altering storage identity.
+
+```bash
+candidate=$(sudo grubby --default-kernel)
+sudo grubby --info="$candidate"
+sudo grubby --update-kernel="$candidate" --args="systemd.show_status=yes"
+sudo grubby --info="$candidate"
+```
+
+If the test does not meet the approved outcome, use the unchanged console entry when appropriate and revert the same known argument on the same targeted entry. Record its previous value because blindly removing a parameter can revert a different preexisting policy. Confirm that the kernel or entry selected for verification is actually running before drawing conclusions from `/proc/cmdline`. Where the site relies on future kernel installs inheriting settings, confirm inheritance through the documented update path instead of assuming that an observed entry's state will apply to every generated entry.
+
+For the disconnected RPM installation, validate the entire dependency plan using the staged repository metadata. A trusted signature and matching digest tell you about the package file. They do not prove that the package targets your RHEL variant or that the required related builds are present on the disconnected host. Use the documented DNF transaction preview or confirmation summary and verify the actual installed versions before starting application tests. Keep the prior kernel available until the new running system demonstrates the required boot and workload behavior.
+
+Close the patch ticket with a record of the package version, selected kernel, saved args and live args. The bootloader source configuration can be correct while the machine used a different menu entry. The installed package can also be correct while older code remains active until reboot. These two observations are separate parts of the same maintenance result.
 
 :::predict Predict before checking: on RHEL 10, you edit `GRUB_CMDLINE_LINUX` in `/etc/default/grub` to append `audit=1`, run `grub2-mkconfig -o /boot/grub2/grub.cfg` (without `--update-bls-cmdline`), and reboot. Why might `cat /proc/cmdline` still lack `audit=1`?
 RHEL uses BLS drop-in files under `/boot/loader/entries/*.conf` whose `options` lines are NOT overwritten by a plain `grub2-mkconfig` unless you pass **`--update-bls-cmdline`** (or apply kernel args directly via **`grubby --update-kernel=ALL --args="audit=1"`**). Always prove kernel parameters with `cat /proc/cmdline` after reboot.

@@ -16,6 +16,16 @@ sources:
     title: "RHCSA exam EX200 (Red Hat)"
     checked: 2026-12-11
     expect: ["performance-based", "configurations must persist after reboot"]
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_file_systems/partition-operations-with-parted
+    title: "RHEL 10 GNU Parted partition operations"
+    checked: 2026-12-23
+    expect:
+      - "mkpart"
+  - url: https://manpages.ubuntu.com/manpages/noble/man8/parted.8.html
+    title: "GNU Parted alignment subcommand"
+    checked: 2026-12-23
+    expect:
+      - "align-check"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -64,8 +74,8 @@ sudo parted -s /dev/sdb mkpart appdata xfs 1MiB 100GiB
 # sudo parted -s /dev/sdb set 1 lvm on
 
 # 5. Notify the kernel of the updated partition table and verify the device node
-sudo udevadm settle
 sudo partprobe /dev/sdb
+sudo udevadm settle
 sudo parted -s /dev/sdb print free
 lsblk /dev/sdb
 ```
@@ -107,6 +117,19 @@ Although `parted -s` excels in repeatable scripts, RHEL 10 also ships `gdisk` an
 | Add aligned partition | `parted -s /dev/sdb mkpart name xfs 1MiB 100GiB` | New partition listed & `/dev/sdb1` present |
 | Refresh kernel table | `partprobe /dev/sdb` + `udevadm settle` | `lsblk /dev/sdb` shows new node |
 | Delete partition N | `parted -s /dev/sdb rm N` | Partition N removed from `print` |
+
+## Check the alignment and partition table before formatting
+
+Red Hat's RHEL 10 partition guide uses GNU Parted to create the table and explicitly distinguishes writing a new table from creating a filesystem. Use `print free` after creation to compare the partition boundaries with the requested geometry. A start at 1 MiB and an end at 100 GiB are boundary positions. Their difference, rather than the absolute end value, is the partition size. Specify exact IEC units when the task depends on geometry, and verify the resulting size in `lsblk` after the kernel finishes reading the partition table.
+
+```console
+$ sudo parted -s /dev/sdb unit MiB print free
+$ sudo parted -s /dev/sdb align-check optimal 1
+```
+
+The two inspection commands assume the reviewed lab device and partition number. If the alignment check does not succeed, read the device's reported topology and the desired boundary plan. A partition outside best alignment may remain usable, but extending or migrating actual data starts with backing up the current state and reviewing the filesystem geometry. Do not write a second partition table just to correct an unexpected output field.
+
+After `partprobe`, check whether the expected child node and its parent appear in `lsblk`. `udevadm settle` waits for queued udev processing and is appropriate after the kernel has been asked to re-read the table. On a device in use, the kernel may defer or refuse a partition table reread. In that case, stop and check where it is mounted or whether an LVM or device-mapper layer references it. The disk and partition identifiers in the change record provide an independent check before any formatting step. If a volume still needs rollback coverage, preserve its original partition information and verify the backup before deleting any old partition.
 
 :::predict Predict before checking: you run `parted -s /dev/sdb mkpart logs xfs 100GiB 120GiB`, see exit code `0`, and immediately run `mount /dev/sdb2 /mnt/logs`. Why does `mount` fail with `wrong fs type` or `bad superblock`?
 `parted mkpart` creates the GPT partition boundary and sets the partition type metadata hint only; it **never writes an XFS filesystem**. You must run `mkfs.xfs /dev/sdb2` before mounting `/dev/sdb2`.

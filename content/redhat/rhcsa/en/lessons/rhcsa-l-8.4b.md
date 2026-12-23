@@ -16,6 +16,11 @@ sources:
     title: "semanage manual page (man7.org)"
     checked: 2026-12-11
     expect: ["SELinux Policy Management", "semanage"]
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/using_selinux/troubleshooting-problems-related-to-selinux
+    title: "RHEL 10 SELinux ports and access"
+    checked: 2026-12-23
+    expect:
+      - "http_port_t"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -49,12 +54,12 @@ Always quote the path regex so Bash never expands `(` or `*` before `semanage` s
 
 When moving a service such as `httpd` or `sshd` to a non-standard port (`8081`, `2222`), **two separate security gates** must permit that port:
 
-1. **SELinux port label (`semanage port`)**: permits the daemon process (`httpd_t`) to call `bind()` on `8081/tcp` (`http_port_t`). If the port is already assigned to another SELinux type, use **`-m`** (modify) instead of `-a` (add).
-2. **`firewalld` (`firewall-cmd --permanent --add-port=8081/tcp && --reload`)**: permits remote network packets through kernel `nftables` to reach port `8081/tcp`.
+1. **SELinux port label (`semanage port`)**: permits the daemon process (`httpd_t`) to call `bind()` on `8081/tcp` (`http_port_t`). If the port belongs to another type, identify its policy owner before choosing a different port or approving a modification.
+2. **`firewalld` (`firewall-cmd --permanent --add-port=8081/tcp` followed by an approved reload)**: permits remote network packets through kernel `nftables` to reach port `8081/tcp`.
 
 ## Hands-on RHEL 10 SSH lab: persistent SELinux `fcontext`, `port`, and Boolean
 
-Configure all three persistent SELinux customizations directly in the RHEL 10 console below so `httpd` serves `/opt/appdata` on TCP port `8081` with outbound network access under SELinux Enforcing:
+Practice the three persistent SELinux changes in the simulated RHEL 10 console so `httpd` serves `/opt/appdata` on TCP port `8081` with outbound network access under SELinux Enforcing:
 
 ```oca-lab
 {
@@ -62,11 +67,12 @@ Configure all three persistent SELinux customizations directly in the RHEL 10 co
   "type": "terminal",
   "title": "RHEL 10 Console: Persistent semanage fcontext, port & setsebool -P",
   "prompt": "Apply all four persistent SELinux commands at the RHEL 10 prompt (try 'getenforce' or 'ls -Zd /opt/appdata' first).",
-  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "trademark": "Simulated Red Hat Enterprise Linux terminal. Red Hat and Red Hat Enterprise Linux are trademarks of Red Hat, Inc. OpenCert Academy is independent.",
   "hostTitle": "admin@rhel10: ~ - bash (SSH)",
-  "envBadge": "RHEL 10 bash",
+  "envBadge": "RHEL 10 simulation",
   "promptText": "[admin@rhel10 ~]$",
   "cwd": "/home/admin",
+  "welcome": "RHEL 10 simulation. Apply all four persistent SELinux commands at the RHEL 10 prompt (try 'getenforce' or 'ls -Zd /opt/appdata' first).",
   "files": {
     "/opt/appdata/index.html": "<h1>Custom RHEL 10 App on Port 8081</h1>\n"
   },
@@ -77,7 +83,36 @@ Configure all three persistent SELinux customizations directly in the RHEL 10 co
     "restorecon": "Relabeled /opt/appdata from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0\nRelabeled /opt/appdata/index.html from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0",
     "semanage port": "Added TCP port 8081 to SELinux port type http_port_t.",
     "setsebool": "Updated SELinux Boolean httpd_can_network_connect --> on (persisted across reboots).",
-    "getsebool": "httpd_can_network_connect --> on"
+    "getsebool": "httpd_can_network_connect --> on",
+    "semanage fcontext -a -t httpd_sys_content_t /opt/appdata(/.*)?": "Recorded persistent fcontext rule: /opt/appdata(/.*)? -> httpd_sys_content_t",
+    "semanage fcontext -t httpd_sys_content_t -a /opt/appdata(/.*)?": "Recorded persistent fcontext rule: /opt/appdata(/.*)? -> httpd_sys_content_t",
+    "restorecon -Rv /opt/appdata": "Relabeled /opt/appdata from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0\nRelabeled /opt/appdata/index.html from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0",
+    "restorecon -R /opt/appdata": "Relabeled /opt/appdata from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0\nRelabeled /opt/appdata/index.html from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0",
+    "restorecon -vR /opt/appdata": "Relabeled /opt/appdata from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0\nRelabeled /opt/appdata/index.html from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0",
+    "restorecon -R -v /opt/appdata": "Relabeled /opt/appdata from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0\nRelabeled /opt/appdata/index.html from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0",
+    "semanage port -a -t http_port_t -p tcp 8081": "Added TCP port 8081 to SELinux port type http_port_t.",
+    "semanage port -a -p tcp -t http_port_t 8081": "Added TCP port 8081 to SELinux port type http_port_t.",
+    "setsebool -P httpd_can_network_connect on": "Updated SELinux Boolean httpd_can_network_connect --> on (persisted across reboots).",
+    "setsebool -P httpd_can_network_connect 1": "Updated SELinux Boolean httpd_can_network_connect --> on (persisted across reboots).",
+    "setsebool -P httpd_can_network_connect true": "Updated SELinux Boolean httpd_can_network_connect --> on (persisted across reboots).",
+    "sudo getenforce": "Enforcing",
+    "sudo ls -Zd": "unconfined_u:object_r:usr_t:s0 /opt/appdata",
+    "sudo semanage fcontext": "Recorded persistent fcontext rule: /opt/appdata(/.*)? -> httpd_sys_content_t",
+    "sudo restorecon": "Relabeled /opt/appdata from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0\nRelabeled /opt/appdata/index.html from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0",
+    "sudo semanage port": "Added TCP port 8081 to SELinux port type http_port_t.",
+    "sudo setsebool": "Updated SELinux Boolean httpd_can_network_connect --> on (persisted across reboots).",
+    "sudo getsebool": "httpd_can_network_connect --> on",
+    "sudo semanage fcontext -a -t httpd_sys_content_t /opt/appdata(/.*)?": "Recorded persistent fcontext rule: /opt/appdata(/.*)? -> httpd_sys_content_t",
+    "sudo semanage fcontext -t httpd_sys_content_t -a /opt/appdata(/.*)?": "Recorded persistent fcontext rule: /opt/appdata(/.*)? -> httpd_sys_content_t",
+    "sudo restorecon -Rv /opt/appdata": "Relabeled /opt/appdata from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0\nRelabeled /opt/appdata/index.html from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0",
+    "sudo restorecon -R /opt/appdata": "Relabeled /opt/appdata from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0\nRelabeled /opt/appdata/index.html from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0",
+    "sudo restorecon -vR /opt/appdata": "Relabeled /opt/appdata from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0\nRelabeled /opt/appdata/index.html from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0",
+    "sudo restorecon -R -v /opt/appdata": "Relabeled /opt/appdata from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0\nRelabeled /opt/appdata/index.html from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0",
+    "sudo semanage port -a -t http_port_t -p tcp 8081": "Added TCP port 8081 to SELinux port type http_port_t.",
+    "sudo semanage port -a -p tcp -t http_port_t 8081": "Added TCP port 8081 to SELinux port type http_port_t.",
+    "sudo setsebool -P httpd_can_network_connect on": "Updated SELinux Boolean httpd_can_network_connect --> on (persisted across reboots).",
+    "sudo setsebool -P httpd_can_network_connect 1": "Updated SELinux Boolean httpd_can_network_connect --> on (persisted across reboots).",
+    "sudo setsebool -P httpd_can_network_connect true": "Updated SELinux Boolean httpd_can_network_connect --> on (persisted across reboots)."
   },
   "tasks": [
     {
@@ -85,12 +120,15 @@ Configure all three persistent SELinux customizations directly in the RHEL 10 co
       "prompt": "Add a persistent SELinux fcontext rule labeling '/opt/appdata(/.*)?' as httpd_sys_content_t.",
       "hint": "Try: sudo semanage fcontext -a -t httpd_sys_content_t '/opt/appdata(/.*)?'",
       "accept": [
-        "^(sudo\\s+)?semanage\\s+fcontext\\s+-a\\s+-t\\s+httpd_sys_content_t\\s+['\"]?/opt/appdata\\(/\\.\\*\\)\\?['\"]?$",
-        "^(sudo\\s+)?semanage\\s+fcontext\\s+-t\\s+httpd_sys_content_t\\s+-a\\s+['\"]?/opt/appdata\\(/\\.\\*\\)\\?['\"]?$"
+        "^(?:sudo\\s+)?semanage\\s+fcontext\\s+\\-a\\s+\\-t\\s+httpd_sys_content_t\\s+'/opt/appdata\\(/\\.\\*\\)\\?'$",
+        "^(?:sudo\\s+)?semanage\\s+fcontext\\s+\\-t\\s+httpd_sys_content_t\\s+\\-a\\s+'/opt/appdata\\(/\\.\\*\\)\\?'$"
       ],
       "success": "Added persistent fcontext mapping for /opt/appdata(/.*)? to file_contexts.local.",
       "diagnostics": [
-        { "match": "chcon", "why": "chcon changes labels temporarily and fails after restorecon or relabel. Use semanage fcontext -a -t httpd_sys_content_t '/opt/appdata(/.*)?'." }
+        {
+          "match": "chcon",
+          "why": "chcon changes labels temporarily and fails after restorecon or relabel. Use semanage fcontext -a -t httpd_sys_content_t '/opt/appdata(/.*)?'."
+        }
       ]
     },
     {
@@ -98,11 +136,17 @@ Configure all three persistent SELinux customizations directly in the RHEL 10 co
       "prompt": "Apply the newly recorded SELinux file contexts recursively to /opt/appdata with restorecon.",
       "hint": "Try: sudo restorecon -Rv /opt/appdata",
       "accept": [
-        "^(sudo\\s+)?restorecon\\s+-[RFv]*R[RFv]*\\s+/opt/appdata/?$"
+        "^(?:sudo\\s+)?restorecon\\s+\\-Rv\\s+/opt/appdata$",
+        "^(?:sudo\\s+)?restorecon\\s+\\-R\\s+/opt/appdata$",
+        "^(?:sudo\\s+)?restorecon\\s+\\-vR\\s+/opt/appdata$",
+        "^(?:sudo\\s+)?restorecon\\s+\\-R\\s+\\-v\\s+/opt/appdata$"
       ],
       "success": "Relabeled /opt/appdata and all files beneath it to httpd_sys_content_t.",
       "diagnostics": [
-        { "match": "^(sudo\\s+)?restorecon\\s+/opt/appdata", "why": "Add -R (or -Rv) so files inside /opt/appdata are relabeled recursively too." }
+        {
+          "match": "^(sudo\\s+)?restorecon\\s+/opt/appdata",
+          "why": "Add -R (or -Rv) so files inside /opt/appdata are relabeled recursively too."
+        }
       ]
     },
     {
@@ -110,12 +154,15 @@ Configure all three persistent SELinux customizations directly in the RHEL 10 co
       "prompt": "Label TCP port 8081 with SELinux type http_port_t so httpd can bind it.",
       "hint": "Try: sudo semanage port -a -t http_port_t -p tcp 8081",
       "accept": [
-        "^(sudo\\s+)?semanage\\s+port\\s+-a\\s+-t\\s+http_port_t\\s+-p\\s+tcp\\s+8081$",
-        "^(sudo\\s+)?semanage\\s+port\\s+-a\\s+-p\\s+tcp\\s+-t\\s+http_port_t\\s+8081$"
+        "^(?:sudo\\s+)?semanage\\s+port\\s+\\-a\\s+\\-t\\s+http_port_t\\s+\\-p\\s+tcp\\s+8081$",
+        "^(?:sudo\\s+)?semanage\\s+port\\s+\\-a\\s+\\-p\\s+tcp\\s+\\-t\\s+http_port_t\\s+8081$"
       ],
       "success": "Assigned TCP port 8081 to http_port_t in persistent SELinux policy.",
       "diagnostics": [
-        { "match": "firewall-cmd", "why": "firewall-cmd opens the firewall gate; here open the SELinux port label gate with: sudo semanage port -a -t http_port_t -p tcp 8081" }
+        {
+          "match": "firewall-cmd",
+          "why": "firewall-cmd opens the firewall gate; here open the SELinux port label gate with: sudo semanage port -a -t http_port_t -p tcp 8081"
+        }
       ]
     },
     {
@@ -123,11 +170,16 @@ Configure all three persistent SELinux customizations directly in the RHEL 10 co
       "prompt": "Persistently enable the SELinux Boolean httpd_can_network_connect using setsebool -P.",
       "hint": "Try: sudo setsebool -P httpd_can_network_connect on",
       "accept": [
-        "^(sudo\\s+)?setsebool\\s+-P\\s+httpd_can_network_connect\\s+(on|1|true)$"
+        "^(?:sudo\\s+)?setsebool\\s+\\-P\\s+httpd_can_network_connect\\s+on$",
+        "^(?:sudo\\s+)?setsebool\\s+\\-P\\s+httpd_can_network_connect\\s+1$",
+        "^(?:sudo\\s+)?setsebool\\s+\\-P\\s+httpd_can_network_connect\\s+true$"
       ],
       "success": "Persisted httpd_can_network_connect --> on across reboots under SELinux Enforcing.",
       "diagnostics": [
-        { "match": "^(sudo\\s+)?setsebool\\s+httpd_can_network_connect", "why": "Without -P, setsebool changes runtime only and resets on reboot! Use: sudo setsebool -P httpd_can_network_connect on" }
+        {
+          "match": "^(sudo\\s+)?setsebool\\s+httpd_can_network_connect",
+          "why": "Without -P, setsebool changes runtime only and resets on reboot! Use: sudo setsebool -P httpd_can_network_connect on"
+        }
       ]
     }
   ]
@@ -152,6 +204,25 @@ sudo ausearch -m avc -ts recent
 # sudo semanage port -d -t http_port_t -p tcp 8081
 # sudo setsebool -P httpd_can_network_connect off
 ```
+
+## Check the active policy and capture the minimal local change
+
+The RHEL 10 SELinux troubleshooting guide explains that a permitted web listener is governed by both the daemon configuration and the SELinux port type. Check the existing policy type for the candidate port before attempting to add a mapping. The default `http_port_t` list can differ by installed policy and local changes, so verify it on the target rather than assuming a reserved number is available. If another type owns the port, first identify its consumers and review an alternative port with the service owner. Changing an existing port label can disrupt another confined service.
+
+```console
+$ sudo semanage fcontext -l -C
+$ sudo semanage port -l -C
+$ sudo semanage boolean -l -C
+$ matchpathcon -V /opt/appdata/index.html
+```
+
+The first three lines inspect local policy customizations. For the port decision, review the full port listing as well, since the base policy can reserve ranges that are not displayed in the local-only report. For the path rule, compare the affected directory and a representative child path before creating a local regex. A local rule for an entire shared tree may override more specific packaged defaults. Keep the rule narrow and make the operation that applies the new label explicit. Before a recursive relabel, review a passive preview and confirm that the content and any writable directories match the approved design.
+
+Treat the Boolean as a separate permission decision. The sample Boolean enables general network connections for the web server domain. It is broader than permission for one application endpoint, so use it only if the outbound need is explicitly approved. Choose a narrower supported policy setting for a specific service role if the RHEL guide documents one that matches, and apply an authorized network policy for the intended destination. Check the Boolean's current and default values before persisting the change. Avoid changing the status of an unrelated Boolean simply because it has a similar name.
+
+After any approved configuration, perform an application check in enforcing mode. Confirm that the listening port actually belongs to the intended service, and verify a local or allowed client's request independently from the firewall outcome. For outbound behavior, test the approved dependency from inside the service via its normal application operation. A shell command run as root does not run in the daemon's SELinux domain and cannot prove that the daemon's access works.
+
+Retain the exact previous mapping, Boolean value and any configuration that opens the listening port. If rolling back a custom path rule, remove only the local expression belonging to this service and use the applicable restore operation so files take the correct policy default. Recheck the complete state after restarting the service and after an approved reboot when persistence is required.
 
 :::predict Predict before checking: you run `sudo semanage fcontext -a -t httpd_sys_content_t '/opt/appdata(/.*)?'`, verify it appears in `semanage fcontext -l -C`, and immediately restart `httpd`. Why does `curl http://localhost:8081/` still return `403 Forbidden`?
 `semanage fcontext -a` only records the rule in policy (`file_contexts.local`); it **never relabels existing files on disk**. You must follow it with **`sudo restorecon -Rv /opt/appdata`** so the files actually receive `httpd_sys_content_t`.

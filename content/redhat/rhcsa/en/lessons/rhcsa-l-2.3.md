@@ -16,19 +16,29 @@ sources:
     title: "grep manual page (man7.org)"
     checked: 2026-12-11
     expect: ["searches for patterns", "input"]
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html#EXPANSION
+    title: "GNU Bash command substitution reference"
+    checked: 2026-12-23
+    expect:
+      - "with any trailing newlines deleted"
+  - url: https://man7.org/linux/man-pages/man1/df.1.html
+    title: "GNU df selectable report columns"
+    checked: 2026-12-23
+    expect:
+      - "use the output format defined by FIELD_LIST"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-:::brief Automation Ticket: Morning Fleet Check Script
-Operations currently runs manual `ping` and `df` checks across ten RHEL hosts every morning. You are asked to replace that routine with `/usr/local/bin/morning-check.sh`: an executable Bash script that accepts an optional disk-threshold percentage as `$1` (defaulting to `85`), loops through every host without aborting when one host is unreachable, tests exit codes and numeric thresholds cleanly, and prints one predictable report line per host even when invoked from `cron` or a systemd timer.
+:::brief Automation Ticket: Morning Filesystem Check Script
+Operations checks filesystem usage on each RHEL host before morning batch jobs begin. Build a local executable `/usr/local/bin/morning-check.sh` that accepts a disk threshold, defaults to 85 percent, and checks each supplied path. A missing path must report an error and leave later checks running. The scheduler needs a predictable report and an exit status that reflects any problem encountered during the run.
 :::
 
 ## Script foundations: shebang, permissions, and safe quoting
 
-An EX200 grading script tests your shell script from an arbitrary working directory with a minimal `PATH`. Build four habits into every script from line 1:
+A noninteractive operator or scheduler can invoke this script from an arbitrary working directory with a reduced `PATH`. Build four habits into every script from line 1:
 
 1. **Explicit shebang**: start line 1 with `#!/bin/bash` so the kernel invokes Bash regardless of the caller's login shell.
 2. **Executable mode**: set `chmod 0755 /usr/local/bin/morning-check.sh` (or `0750` for ops-only scripts) and verify with `ls -l`.
@@ -64,41 +74,46 @@ Watch the classic Bash trap: `>` inside single brackets `[ "$USE" > "$LIMIT" ]` 
 - **`for` loops** iterate word lists, brace ranges (`for i in {1..10}`), file globs (`for f in /etc/yum.repos.d/*.repo`), or positional arguments (`for host in "$@"`).
 - **`while IFS= read -r line; do ... done < hosts.txt`** reads a file line by line safely without word-splitting spaces or mangling backslashes.
 
-Always isolate per-item failures inside the loop body so one unreachable server records `UNREACHABLE` and lets the remaining nine servers finish reporting.
+Handle each input inside the loop so an unreadable path does not prevent the remaining checks.
 
 ## Implementing and verifying `/usr/local/bin/morning-check.sh`
 
 ```bash
 #!/bin/bash
-# Purpose: Check reachability and root disk usage against a percentage threshold.
-# Usage: /usr/local/bin/morning-check.sh [limit_percent]
-
-HOSTS="srv1 srv2 srv3"
-LIMIT="${1:-85}"
-
-if ! [[ "$LIMIT" =~ ^[0-9]+$ ]] || [ "$LIMIT" -lt 1 ] || [ "$LIMIT" -gt 100 ]; then
-  echo "Usage: $0 [integer_percent_1_to_100]" >&2
+# Usage: morning-check.sh [limit_percent [path ...]]
+limit=${1:-85}
+if ! [[ $limit =~ ^[0-9]{1,3}$ ]] || (( 10#$limit < 1 || 10#$limit > 100 )); then
+  printf 'Usage: %s [integer_percent_1_to_100 [path ...]]\n' "$0" >&2
   exit 2
 fi
+if (( $# > 0 )); then
+  shift
+fi
+if (( $# == 0 )); then
+  set -- /
+fi
 
-FAILS=0
-for h in $HOSTS; do
-  if /usr/bin/ping -c 1 -W 2 "$h" >/dev/null 2>&1; then
-    USE=$(/usr/bin/df / --output=pcent | /usr/bin/tail -n 1 | /usr/bin/tr -dc '0-9')
-    if [ "$USE" -gt "$LIMIT" ]; then
-      echo "$h ALERT disk=${USE}% threshold=${LIMIT}%"
-      FAILS=$((FAILS + 1))
-    else
-      echo "$h OK disk=${USE}%"
-    fi
+failures=0
+for path in "$@"; do
+  if ! report=$(/usr/bin/df --output=pcent -- "$path") ||
+     ! [[ $report =~ ([0-9]+)%[[:space:]]*$ ]]; then
+    printf '%s ERROR reading usage\n' "$path" >&2
+    failures=$((failures + 1))
+    continue
+  fi
+  used=${BASH_REMATCH[1]}
+  if (( 10#$used > 10#$limit )); then
+    printf '%s ALERT disk=%s%% threshold=%s%%\n' "$path" "$used" "$limit"
+    failures=$((failures + 1))
   else
-    echo "$h UNREACHABLE"
-    FAILS=$((FAILS + 1))
+    printf '%s OK disk=%s%%\n' "$path" "$used"
   fi
 done
 
-echo "SUMMARY issues=$FAILS"
-exit 0
+printf 'SUMMARY issues=%s\n' "$failures"
+if (( failures > 0 )); then
+  exit 1
+fi
 ```
 
 Test syntax, edge cases, and non-interactive execution from `/tmp` before closing the ticket:
@@ -119,16 +134,33 @@ bash -n /usr/local/bin/morning-check.sh
 | `cd /tmp && /path/script` | Test from different CWD | Prove zero hidden relative-path dependencies |
 | `$?` check on bad args | Validate error path | Confirm stderr output and non-zero exit code |
 
+## Test input parsing and output handling with independent fixtures
+
+GNU Bash performs command substitution in a subshell and removes trailing newlines from its output. The disk-check script keeps each pathname as a separate quoted argument, then inspects one explicit `df` column. A query failure is checked before interpreting its text. Parsing an empty result as zero would report a path as healthy even when the filesystem query failed. The bounded numeric check also avoids Bash treating a leading zero as an octal base in an arithmetic expression.
+
+The first input sets a threshold. Remaining inputs are mounted filesystem paths on the host running the script. Pinning the column makes the parser independent of the width and position of other output fields. The unit reports one outcome for each input and preserves a nonzero overall result if any path could not be inspected or exceeded the threshold. This intentionally keeps a bad path from hiding the status of earlier or later paths.
+
+```console
+$ fixture=$(mktemp -d)
+$ mkdir "$fixture/report data"
+$ bash -n /usr/local/bin/morning-check.sh
+$ /usr/local/bin/morning-check.sh 100 "$fixture/report data" "$fixture/no-such-volume"
+```
+
+The example's first path should receive a valid usage report and the second should report an inspection error. Use a known authorized fixture filesystem when testing threshold behavior, and record the actual usage rather than assuming a workshop machine is empty. Malformed input should fail before querying any filesystem. A parser that branches on command status and a checked output format can later be adapted to a documented remote collector. Pinging a remote node and then running local `df` would measure the collector host and produce a misleading remote report.
+
+Keep a log of test inputs and expected actions. Exercise the script both from its file directory and from an unrelated path. Run it under the same identity and reduced environment as the scheduled service to prove it does not depend on aliases, additional privileges or login profile variables.
+
 :::predict Predict before checking: an EX200 candidate writes `if [ "$USE" > "$LIMIT" ]; then` inside a disk-check script and tests it with `USE=40` and `LIMIT=85`. What happens?
 Single brackets `[ ... ]` treat `>` as a shell **output redirection operator**, not a greater-than comparison. Bash creates a blank file named `85` in the current directory and evaluates `[ "40" ]`, which is a non-empty string and therefore evaluates to **true**, falsely firing the alert. Use `[ "$USE" -gt "$LIMIT" ]`.
 :::
 
 :::warning Common RHCSA shell scripting pitfalls
-- **Omitting `#!/bin/bash` or `chmod +x`**: scripts fail direct invocation by path during automated grading.
-- **Using `=` or `>` for numeric comparisons inside `[ ... ]`**: string comparison treats `"9"` as greater than `"85"`, and `>` redirects output to a file. Always use `-eq`, `-ne`, `-gt`, `-ge`, `-lt`, `-le`.
+- **Omitting `#!/bin/bash` or `chmod +x`**: direct invocation from the scheduler requires a declared interpreter and an executable file.
+- **Using `=` or `>` for numeric comparisons inside `[ ... ]`**: `=` tests string equality, so `09` and `9` compare unequal. An unquoted `>` redirects output to a file. Use `-eq`, `-ne`, `-gt`, `-ge`, `-lt` or `-le`.
 - **Leaving spaces out around `[` and `]`**: `[` is a command; `[ "$a" = "$b" ]` requires whitespace immediately inside both brackets.
 - **Forgetting absolute paths for cron/timer scripts**: non-interactive environments carry minimal `PATH`; verify with `env -i PATH=/usr/bin:/bin /usr/local/bin/script.sh`.
-- **Printing debug text to stdout**: automated graders compare exact stdout lines; write diagnostics to stderr (`>&2`).
+- **Printing debug text to stdout**: write script diagnostics to stderr (`>&2`) when stdout is a report consumed by another command.
 :::
 
 :::exam-lens EX200 objective rhc-2.3 shell scripting checklist

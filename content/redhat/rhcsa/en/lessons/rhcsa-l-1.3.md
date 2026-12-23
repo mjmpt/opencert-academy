@@ -16,6 +16,16 @@ sources:
     title: "bash manual page (man7.org)"
     checked: 2026-12-11
     expect: ["Bash", "shell"]
+  - url: https://man7.org/linux/man-pages/man1/ln.1.html
+    title: "GNU coreutils link semantics"
+    checked: 2026-12-23
+    expect:
+      - "interpreted in relation to its parent"
+  - url: https://man7.org/linux/man-pages/man1/diff.1.html
+    title: "GNU diff result status"
+    checked: 2026-12-23
+    expect:
+      - "Exit status is 0 if inputs are the same"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -40,7 +50,7 @@ A software vendor ships a hotfix bundle as `/var/tmp/hotfix.tar.gz`. Before touc
 
 Always inspect an unknown file's true format with `file hotfix.tar.gz` rather than trusting its extension alone. Standalone single-file compressors (`gzip`/`gunzip`, `bzip2`/`bunzip2`, `xz`/`unxz`) replace a single file in place unless `-k` (`--keep`) is passed.
 
-## File operations (`cp`, `mv`, `rm`) with path discipline
+## Verify paths before copying or moving files
 
 - **`cp -a src dst`** (archive mode, equivalent to `-dR --preserve=all`): copies directory trees recursively while preserving permissions, timestamps, ownership (when root), and symbolic links instead of dereferencing them.
 - **`mv src dst`**: performs an atomic inode rename when source and destination lie on the same filesystem, or falls back to copy-plus-delete across different filesystems.
@@ -48,19 +58,14 @@ Always inspect an unknown file's true format with `file hotfix.tar.gz` rather th
 
 ## Choosing hard links vs symbolic (soft) links
 
-| Property | Hard link (`ln target link`) | Symbolic / soft link (`ln -s target link`) |
-|---|---|---|
-| Underlying mechanism | Second directory entry pointing to the **exact same inode** | Small special file storing a **path string** to the target |
-| Link count (`ls -l` col 2) | Increments by 1; data survives until link count reaches `0` | Target link count unchanged |
-| Crosses filesystems? | **No** (inodes are unique per filesystem) | **Yes** (points across mounts and partitions) |
-| Links to directories? | **No** (disallowed for regular users) | **Yes** |
-| If original path is moved or deleted | Hard link **still reads intact data** | Soft link becomes a **dangling (broken) link** |
+- **Hard link.** `ln target link` gives the same inode another directory entry on the same filesystem. The new name still opens the original data after the first name is deleted or moved. Use `ls -li` to compare both inode numbers and `ls -l` to inspect the link count. Linux disallows ordinary hard links to directories. When the last name disappears, an open file descriptor can still keep the data available until it closes.
+- **Symbolic link.** `ln -s target link` stores a path. That path can refer to a directory, cross filesystem boundaries, or become dangling when the target moves. The original inode's hard-link count stays the same. A relative path begins at the link's directory. Resolve the link from the installed location when testing a staged configuration layout.
 
 Verify inode equality on hard links using `ls -li` (matching first-column inode numbers), and inspect symlink targets using `ls -l` or `readlink -f <link>`. When creating symbolic links, prefer **absolute target paths** (`ln -s /etc/myapp/shared.conf /etc/myapp2/shared.conf`) so moving the link or invoking it from another working directory never breaks resolution.
 
 ## Hands-on RHEL 10 SSH lab: archives and links
 
-Practice the exact staging and linking workflow directly in the RHEL 10 shell below:
+Practice the staging and linking sequence in the simulated RHEL 10 console. The commands operate on teaching fixtures.
 
 ```oca-lab
 {
@@ -68,11 +73,12 @@ Practice the exact staging and linking workflow directly in the RHEL 10 shell be
   "type": "terminal",
   "title": "RHEL 10 Console: Inspect tar, Extract to Staging & Link Config",
   "prompt": "Run the three tasks at the RHEL 10 prompt (try 'ls /var/tmp' or 'cat /etc/myapp/shared.conf' to explore first).",
-  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "trademark": "Simulated Red Hat Enterprise Linux terminal. Red Hat and Red Hat Enterprise Linux are trademarks of Red Hat, Inc. OpenCert Academy is independent.",
   "hostTitle": "admin@rhel10: ~ - bash (SSH)",
-  "envBadge": "RHEL 10 bash",
+  "envBadge": "RHEL 10 simulation",
   "promptText": "[admin@rhel10 ~]$",
   "cwd": "/home/admin",
+  "welcome": "RHEL 10 simulation. Run the three tasks at the RHEL 10 prompt (try 'ls /var/tmp' or 'cat /etc/myapp/shared.conf' to explore first).",
   "files": {
     "/var/tmp/hotfix.tar.gz": "[gzip compressed tar archive: etc/myapp/shared.conf, etc/myapp/patch.notes]",
     "/etc/myapp/shared.conf": "listen_port=8443\ntls_min=1.3\n",
@@ -87,7 +93,17 @@ Practice the exact staging and linking workflow directly in the RHEL 10 shell be
     "tar -czf": "Created gzip archive /var/tmp/myapp-backup.tar.gz",
     "tar -cvzf": "etc/myapp/shared.conf\nCreated gzip archive /var/tmp/myapp-backup.tar.gz",
     "ln -s": "Created symbolic link /etc/myapp2/shared.conf -> /etc/myapp/shared.conf",
-    "readlink": "/etc/myapp/shared.conf"
+    "readlink": "/etc/myapp/shared.conf",
+    "tar -tzf /var/tmp/hotfix.tar.gz": "etc/myapp/\netc/myapp/shared.conf\netc/myapp/patch.notes",
+    "tar -tvzf /var/tmp/hotfix.tar.gz": "etc/myapp/\netc/myapp/shared.conf\netc/myapp/patch.notes",
+    "tar -t -z -f /var/tmp/hotfix.tar.gz": "etc/myapp/\netc/myapp/shared.conf\netc/myapp/patch.notes",
+    "tar -tf /var/tmp/hotfix.tar.gz": "etc/myapp/\netc/myapp/shared.conf\netc/myapp/patch.notes",
+    "tar tzf /var/tmp/hotfix.tar.gz": "etc/myapp/\netc/myapp/shared.conf\netc/myapp/patch.notes",
+    "tar -xzf /var/tmp/hotfix.tar.gz -C /var/tmp/stage": "Extracted etc/myapp/shared.conf and etc/myapp/patch.notes into /var/tmp/stage",
+    "tar -C /var/tmp/stage -xzf /var/tmp/hotfix.tar.gz": "Extracted etc/myapp/shared.conf and etc/myapp/patch.notes into /var/tmp/stage",
+    "tar -xf /var/tmp/hotfix.tar.gz -C /var/tmp/stage": "Extracted etc/myapp/shared.conf and etc/myapp/patch.notes into /var/tmp/stage",
+    "tar -xzf /var/tmp/hotfix.tar.gz -C /var/tmp/stage/": "Extracted etc/myapp/shared.conf and etc/myapp/patch.notes into /var/tmp/stage",
+    "ln -s /etc/myapp/shared.conf /etc/myapp2/shared.conf": "Created symbolic link /etc/myapp2/shared.conf -> /etc/myapp/shared.conf"
   },
   "tasks": [
     {
@@ -95,13 +111,22 @@ Practice the exact staging and linking workflow directly in the RHEL 10 shell be
       "prompt": "List the contents of /var/tmp/hotfix.tar.gz without extracting it.",
       "hint": "Try: tar -tzf /var/tmp/hotfix.tar.gz",
       "accept": [
-        "^tar\\s+-?[tvz]*t[tvz]*f\\s+/var/tmp/hotfix\\.tar\\.gz$",
-        "^tar\\s+-t\\s+-z\\s+-f\\s+/var/tmp/hotfix\\.tar\\.gz$"
+        "^tar\\s+\\-tzf\\s+/var/tmp/hotfix\\.tar\\.gz$",
+        "^tar\\s+\\-tvzf\\s+/var/tmp/hotfix\\.tar\\.gz$",
+        "^tar\\s+\\-t\\s+\\-z\\s+\\-f\\s+/var/tmp/hotfix\\.tar\\.gz$",
+        "^tar\\s+\\-tf\\s+/var/tmp/hotfix\\.tar\\.gz$",
+        "^tar\\s+tzf\\s+/var/tmp/hotfix\\.tar\\.gz$"
       ],
       "success": "Inspected all archive members safely before touching the live filesystem.",
       "diagnostics": [
-        { "match": "^tar\\s+-?[xvz]*x", "why": "Do not extract (-x) yet! List contents first with -t (tar -tzf /var/tmp/hotfix.tar.gz)." },
-        { "match": "^tar\\s+-?[cz]*c", "why": "-c creates an archive; use -t to list members of an existing archive." }
+        {
+          "match": "^tar\\s+-?[xvz]*x",
+          "why": "Do not extract (-x) yet! List contents first with -t (tar -tzf /var/tmp/hotfix.tar.gz)."
+        },
+        {
+          "match": "^tar\\s+-?[cz]*c",
+          "why": "-c creates an archive; use -t to list members of an existing archive."
+        }
       ]
     },
     {
@@ -109,12 +134,17 @@ Practice the exact staging and linking workflow directly in the RHEL 10 shell be
       "prompt": "Extract /var/tmp/hotfix.tar.gz into the staging directory /var/tmp/stage using -C.",
       "hint": "Try: tar -xzf /var/tmp/hotfix.tar.gz -C /var/tmp/stage",
       "accept": [
-        "^tar\\s+-?[xvz]*x[xvz]*f\\s+/var/tmp/hotfix\\.tar\\.gz\\s+-C\\s+/var/tmp/stage/?$",
-        "^tar\\s+-C\\s+/var/tmp/stage/?\\s+-?[xvz]*x[xvz]*f\\s+/var/tmp/hotfix\\.tar\\.gz$"
+        "^tar\\s+\\-xzf\\s+/var/tmp/hotfix\\.tar\\.gz\\s+\\-C\\s+/var/tmp/stage$",
+        "^tar\\s+\\-C\\s+/var/tmp/stage\\s+\\-xzf\\s+/var/tmp/hotfix\\.tar\\.gz$",
+        "^tar\\s+\\-xf\\s+/var/tmp/hotfix\\.tar\\.gz\\s+\\-C\\s+/var/tmp/stage$",
+        "^tar\\s+\\-xzf\\s+/var/tmp/hotfix\\.tar\\.gz\\s+\\-C\\s+/var/tmp/stage/$"
       ],
       "success": "Extracted the hotfix cleanly into /var/tmp/stage without overwriting /etc/myapp.",
       "diagnostics": [
-        { "match": "^tar\\s+-?[xvz]*x[xvz]*f\\s+/var/tmp/hotfix\\.tar\\.gz\\s*$", "why": "Specify -C /var/tmp/stage so files unpack into staging instead of your current directory." }
+        {
+          "match": "^tar\\s+-?[xvz]*x[xvz]*f\\s+/var/tmp/hotfix\\.tar\\.gz\\s*$",
+          "why": "Specify -C /var/tmp/stage so files unpack into staging instead of your current directory."
+        }
       ]
     },
     {
@@ -122,12 +152,18 @@ Practice the exact staging and linking workflow directly in the RHEL 10 shell be
       "prompt": "Create a symbolic link at /etc/myapp2/shared.conf pointing to /etc/myapp/shared.conf.",
       "hint": "Try: ln -s /etc/myapp/shared.conf /etc/myapp2/shared.conf",
       "accept": [
-        "^(sudo\\s+)?ln\\s+-s\\s+/etc/myapp/shared\\.conf\\s+/etc/myapp2/shared\\.conf$"
+        "^ln\\s+\\-s\\s+/etc/myapp/shared\\.conf\\s+/etc/myapp2/shared\\.conf$"
       ],
       "success": "Created symbolic link /etc/myapp2/shared.conf -> /etc/myapp/shared.conf.",
       "diagnostics": [
-        { "match": "^(sudo\\s+)?ln\\s+/etc/myapp/shared\\.conf", "why": "Add -s to create a symbolic (soft) link rather than a hard link." },
-        { "match": "^(sudo\\s+)?ln\\s+-s\\s+/etc/myapp2/shared\\.conf\\s+/etc/myapp/shared\\.conf", "why": "Argument order is reversed: ln -s <existing-target> <new-link-path>." }
+        {
+          "match": "^(sudo\\s+)?ln\\s+/etc/myapp/shared\\.conf",
+          "why": "Add -s to create a symbolic (soft) link rather than a hard link."
+        },
+        {
+          "match": "^(sudo\\s+)?ln\\s+-s\\s+/etc/myapp2/shared\\.conf\\s+/etc/myapp/shared\\.conf",
+          "why": "Argument order is reversed: ln -s <existing-target> <new-link-path>."
+        }
       ]
     }
   ]
@@ -143,6 +179,27 @@ diff -ru /etc/myapp /var/tmp/stage/etc/myapp
 ls -li /etc/myapp/shared.conf /etc/myapp2/shared.conf
 readlink -f /etc/myapp2/shared.conf
 ```
+
+## Test link behavior in a disposable tree
+
+GNU coreutils documents that a relative symbolic link resolves starting from its own parent directory. This is different from treating the target as relative to the shell's working directory. A relative target can be useful when the link and its destination are moved together as one directory tree. An absolute target is suitable when the link should always point to the same installed path. Inspect the literal stored target with `readlink` and use `readlink -f` when you need the resolved pathname for an existing tree.
+
+```bash
+fixture=$(mktemp -d)
+mkdir -p "$fixture/live" "$fixture/consumer"
+printf '%s
+' 'listen_port=8443' >"$fixture/live/shared.conf"
+ln "$fixture/live/shared.conf" "$fixture/live/shared.hard"
+ln -s ../live/shared.conf "$fixture/consumer/shared.conf"
+stat -c '%d %i %h %n' "$fixture/live/shared.conf" "$fixture/live/shared.hard"
+readlink "$fixture/consumer/shared.conf"
+```
+
+The two hard link paths have the same device number, inode and link count. The symbolic link holds the literal text `../live/shared.conf`. Compare the parent of the link before moving it. If the consumer directory moves to a different level, the same relative text can resolve somewhere else. This teaches the cross-filesystem choice without needing to touch live configuration on the learner's machine.
+
+Also check how updates are deployed. If a program replaces `live/shared.conf` with an atomic rename, another hard link can still point to the old inode. A symbolic link to the original pathname will resolve the replacement when a reader opens it again. Which is right depends on whether the consumer is meant to follow a path or share one file identity. Confirm the application is opening the expected path after a promotion instead of assuming it reloads every changed file.
+
+For the archive step, make the staging directory unique and list all members before extracting a trusted bundle. In an authorized lab choose relative member names by creating from the intended root with `-C`. Review destinations, links and ownership in the extracted tree before comparing configuration. GNU diff uses status 1 for an ordinary difference and a higher status for a comparison error. See the change's acceptance criteria before using the difference output to decide which file to promote.
 
 :::predict Predict before checking: `/etc/myapp/shared.conf` lives on `/dev/sda2` (`/`) and `/var/app2` is mounted on a separate XFS volume `/dev/sdb1`. You run `ln /etc/myapp/shared.conf /var/app2/shared.conf`. Why does `ln` fail with `Invalid cross-device link`?
 Without `-s`, `ln` attempts to create a **hard link**, which requires both paths to share an inode on the **same filesystem**. Use a symbolic link (`ln -s`) whenever linking across separate filesystems or mount points.

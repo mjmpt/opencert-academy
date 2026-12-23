@@ -1,4 +1,4 @@
-# Red Hat Certified System Administrator (RHCSA), exam EX200. Facts read on the official EX200 exam page on 2026-12-11: performance based exam on Red Hat Enterprise Linux 10, single section lasting three hours, configurations must persist after reboot. The page read does not state a passing score.
+# RHCSA EX200. The official exam page reviewed on 2026-12-23 specifies performance based tasks on Red Hat Enterprise Linux 10 and persistence across reboot. Duration, language availability and passing score for this version require confirmation through Red Hat.
 # Only objective group titles are stored here. Lessons teach the tasks in our own words from Red Hat documentation.
 exams:
   - id: rhcsa
@@ -8,19 +8,19 @@ exams:
     code: EX200
     version: "EX200 on Red Hat Enterprise Linux 10 (official exam page read 2026-12-11)"
     target_for_content: true
-    version_notes: "The objectives below follow the EX200 objectives list read on 2026-12-11. That list has no container section, so container commands are not taught as exam objectives in this course."
+    version_notes: "The objectives follow the Red Hat EX200 study topics for RHEL 10, rechecked on 2026-12-23."
     exam_languages: [en]
-    language_notes: "The exam language offer is not stated on the pages read on 2026-12-11. Recorded as en only until the offer is confirmed on the vendor booking page; translations follow when the offer is confirmed. Only English content ships in this round."
+    language_notes: "The public EX200 page reviewed on 2026-12-23 does not list the available exam languages. English is the current course language. Confirm the exam language with Red Hat when booking."
     question_count: "to confirm (performance based tasks on a live system; no multiple choice count is published)"
     question_types: [performance based tasks]
-    duration_minutes: 180
+    duration_minutes: "to confirm"
     passing_score: "to confirm (not stated on the EX200 page read)"
     aliases: ["EX200", "RHCSA", "Red Hat Certified System Administrator"]
-    practice: { questions: 90, minutes: 180, scale_min: 0, scale_max: 300, pass: 210, estimated: ["questions", "pass"], note: "The real exam is graded on live system tasks, not multiple choice items. The 90 item simulation size and the 210 of 300 pass mark are our estimates, commonly reported for EX200 but not confirmed on the official page read." }
+    practice: { questions: 90, minutes: 180, scale_min: 0, scale_max: 300, pass: 210, estimated: ["questions", "minutes", "pass"], note: "Red Hat grades live system tasks. The 90 items, 180 minutes and passing threshold of 210 out of 300 belong to the Academy practice format." }
     price_usd: "to confirm (not shown on the pages read; varies by location)"
     retirement: "not stated"
     level: associate
-    checked: 2026-12-11
+    checked: 2026-12-23
     notes: "RHCSA is the required first step for the Red Hat Certified Engineer tracks in Enterprise Linux and Ansible (official EX200 page). Recommended preparation is RH124 plus RH134, or the RH199 rapid track, or comparable experience."
     sources:
       - https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
