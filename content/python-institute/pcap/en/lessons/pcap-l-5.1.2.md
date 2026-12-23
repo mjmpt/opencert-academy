@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/datastructures.html
     title: "Data Structures (Python tutorial)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Nested List Comprehensions", "Unpacking in Lists and List Comprehensions"]
   - url: https://docs.python.org/3/reference/expressions.html
     title: "Expressions (Python language reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Complex comprehensions", "the comprehension is executed in a separate implicitly nested scope"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Construct and interpret nested comprehensions"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A nested report scrambles the order of its rows
 
 A data team stores sales figures in a grid. Each row is one store and each column is one week. The Friday change window includes a report script. The script must do three things: list every daily figure in one flat list, pick the figures for one week across all stores, and list the stores that sold more than 100 units in a given week. The first draft uses three nested `for` loops with `append` calls. A reviewer asks for the same logic as comprehensions, and asks that you explain the order in which Python visits the rows and columns. This lesson covers the nested form and the reading order that the exam expects you to know.
 
-## What you need to know
+## Nested loops and nested comprehension clauses
 
 ### Several for clauses in one comprehension
 
@@ -56,7 +56,7 @@ An `if` clause after the loops filters each pair before it reaches the output ex
 
 Nested comprehensions are concise, but each extra `for` clause hides a loop. Two levels are usually clear. Three levels, or a nested comprehension with a conditional expression inside, are a sign to write a function with plain loops and name the intermediate steps.
 
-## How it works in practice
+## Trace flattening and transposition on the same matrix
 
 Start with a small grid. Row 0 is store A, row 1 is store B, and row 2 is store C. The columns are weeks 1 to 3.
 
@@ -122,7 +122,82 @@ The first comprehension drops week 0 for each of the two stores. It keeps weeks 
 | Readability | good for two levels | better for three levels or many steps |
 | Side effects | avoid them | allowed, for example printing |
 
-## Common pitfalls
+## Flatten rows and then transpose columns
+
+The [Python tutorial's nested comprehension example](https://docs.python.org/3/tutorial/datastructures.html#nested-list-comprehensions) transposes a rectangular matrix and spells out its equivalent loops. The [list comprehension section](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions) also demonstrates flattening. Adapt both patterns to a two-row sampling grid.
+
+```python
+grid = [[10, 11, 12], [20, 21, 22]]
+flattened = [value for row in grid for value in row]
+transposed = [[row[index] for row in grid] for index in range(3)]
+assert flattened == [10, 11, 12, 20, 21, 22]
+assert transposed == [[10, 20], [11, 21], [12, 22]]
+print(transposed)
+```
+
+The flat list follows the row loop and then the value loop. The transpose creates one inner list for each column index. Its inner row loop gathers the value at that index from both rows. A ragged input still works for flattening because each inner loop visits only existing values. The chosen transpose expression requires every row to provide the indexed column. Confirm that shape before using a configured number of columns. A report that silently truncates a row could otherwise hide a missing reading.
+
+```oca-walkthrough
+{
+  "id": "pcap-l-5-1-2-flow",
+  "platform": "Python standard language and library",
+  "mode": "flow",
+  "title": "Trace a rectangular matrix by column",
+  "caption": "Illustrative trace of the runnable CPython example.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Select column zero"
+    },
+    {
+      "id": "step1",
+      "label": "Select column one"
+    },
+    {
+      "id": "step2",
+      "label": "Select column two"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Select column zero",
+      "note": "Visit both rows for index zero to produce 10 and 20.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Select column one",
+      "note": "Visit both rows for index one to produce 11 and 21.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Select column two",
+      "note": "Visit both rows for index two to produce 12 and 22.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Preserve the expected shape and iteration order
 
 1. **Reversing the `for` clauses.** The outer loop is always the first `for` clause. Writing the loops in the wrong order changes the output order or raises a `NameError`.
 2. **Referring to a loop variable before its clause.** A filter can only use names defined by the `for` clauses to its left.
@@ -130,14 +205,14 @@ The first comprehension drops week 0 for each of the two stores. It keeps weeks 
 4. **Forgetting that the output is a flat list.** A nested comprehension returns one list per output expression. Add brackets around the output expression when you want a list of lists.
 5. **Using a deep nest for every task.** Three nested levels with a conditional expression are hard to read. Split the work into named steps.
 
-## Exam focus
+## Trace nested loops and nested comprehension clauses for the exam
 
 - Trace the output of a nested comprehension by writing out the equivalent nested loops, in the same order.
 - Predict the result of flattening a list of lists, including the order of the values.
 - Identify which `for` clause a filter can refer to, and recognise a `NameError` caused by a wrong order.
 - Explain how an inner comprehension in the output part depends on the outer loop variable.
 
-## Summary
+## Review the nested loops and nested comprehension clauses contract
 
 - A comprehension can hold several `for` clauses, and the first one is the outermost loop.
 - An `if` clause filters in the innermost loop, so names used in it must be defined by the clauses before it.

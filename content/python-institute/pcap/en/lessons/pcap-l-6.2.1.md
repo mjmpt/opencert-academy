@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://devguide.python.org/getting-started/git-boot-camp/
     title: "Git bootcamp and cheat sheet (Python Developer's Guide)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["CONFLICT", "git rebase main"]
   - url: https://devguide.python.org/getting-started/pull-request-lifecycle/
     title: "Lifecycle of a pull request (Python Developer's Guide)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Lifecycle of a pull request", "Resolving merge conflicts"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Coordinate development work using shared repositories and version control"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## Two branches change the same line of a report
 
 Two developers work on the same small Python project. One fixes a rule that rejects zero quantities in the order parser. The other changes the same function to report negative quantities with a clear message. Both work on the `main` branch of the shared repository, and both push on the same afternoon. The second push is rejected, because the remote branch has moved on. The developer pulls the changes and gets a merge conflict in the function. The change window closes in two hours. The team needs a way to keep each change separate, to propose it for review, and to resolve the overlap without losing either fix. This lesson covers the version control workflow that the syllabus asks for, using Git and the conventions of a shared repository.
 
-## What you need to know
+## Remotes, branch history, and merge evidence
 
 ### Shared repositories
 
@@ -58,7 +58,7 @@ A **merge conflict** happens when two branches change the same lines, and Git ca
 
 Conflicts can be prevented by keeping branches short, by updating your branch from `main` often, and by talking with the other contributors before you change the same function. The Developer's Guide shows a rebase onto `main` as one way to bring a branch up to date.
 
-## How it works in practice
+## Review both edits before staging a resolution
 
 The first step is to create a branch from the current `main` and make the change. The commands below are the standard Git commands for this workflow.
 
@@ -127,7 +127,90 @@ The rule `value < 1` rejects both zero and negative numbers, so it keeps both in
 | Pull request | a proposal to merge a branch | web interface | before the change reaches `main` |
 | Rebase onto main | replays your commits on top of the latest main | `git rebase main` | to update a branch and reduce conflicts |
 
-## Common pitfalls
+## Reproduce a conflict only in a disposable repository
+
+The [Python Developer's Guide conflict resolution](https://devguide.python.org/getting-started/pull-request-lifecycle/#resolving-merge-conflicts) walks through inspecting conflicting changes and marking a resolution. The local scenario uses a one-line report fixture. Run it in an empty scratch location with no remote, so the commands only affect the practice repository.
+
+```sh
+git init -b main
+git config user.email practice@example.invalid
+git config user.name "Python Practice"
+printf 'mode=standard\n' > report.conf
+git add report.conf
+git commit -m "Add report fixture"
+git switch -c detail
+printf 'mode=detailed\n' > report.conf
+git commit -am "Use detailed reports"
+git switch main
+printf 'mode=compact\n' > report.conf
+git commit -am "Use compact reports"
+git merge detail
+git status --short
+```
+
+The merge returns an error because both branches modified the same original line. The final status entry is `UU report.conf`, which marks the unresolved path. Inspect the base and both sides before choosing whether the combined change uses one mode or a new format. The existing change request should determine the value. Edit the fixture, run `git diff --check`, then stage the resolution and inspect the index before committing. A conflict-free index establishes that Git can record the merge. Check the report behavior as well before treating the selected mode as approved.
+
+```oca-walkthrough
+{
+  "id": "pcap-l-6-2-1-flow",
+  "platform": "Python development workflow",
+  "mode": "flow",
+  "title": "Follow a local merge conflict to its review",
+  "caption": "Illustrative trace of the runnable CPython example.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Identify the unresolved path"
+    },
+    {
+      "id": "step1",
+      "label": "Compare both edits"
+    },
+    {
+      "id": "step2",
+      "label": "Check the staged resolution"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Identify the unresolved path",
+      "note": "Git reports the unresolved report.conf path after both branches edit the same line.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Compare both edits",
+      "note": "Compare the main and detail mode edits against the agreed reporting behavior.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Check the staged resolution",
+      "note": "Inspect the selected content before recording the merge result.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Inspect the resolved changes before committing
 
 1. **Working directly on main.** Changes then reach the shared branch before review. Create a branch first.
 2. **Mixing unrelated changes in one commit.** Reviewers cannot approve part of a commit. Split the work.
@@ -135,14 +218,14 @@ The rule `value < 1` rejects both zero and negative numbers, so it keeps both in
 4. **Deleting conflict markers without reading both sides.** The two versions may both be needed. Read them, then decide.
 5. **Letting a branch fall far behind main.** The longer a branch waits, the more likely a conflict becomes. Update it often.
 
-## Exam focus
+## Trace remotes, branch history, and merge evidence for the exam
 
 - Describe how branches let several people change the same project without interfering.
 - Identify the parts of a conflict marker, and decide which version to keep or how to combine them.
 - Choose a commit message and branch name that describe one purpose clearly.
 - Explain why a pull request lets others review a change before it reaches the shared branch.
 
-## Summary
+## Review the remotes, branch history, and merge evidence contract
 
 - A shared repository is the agreed copy of the project, and each developer works on a local clone.
 - A branch isolates one change, and `main` holds the main line of the project.

@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str
     title: "Text Sequence Type: str (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["immutable sequences of Unicode code points"]
   - url: https://docs.python.org/3/library/stdtypes.html#str.upper
     title: "str.upper (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Return a copy of the string"]
   - url: https://docs.python.org/3/reference/expressions.html#value-comparisons
     title: "Value comparisons (Python Language Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Comparisons"]
 review:
   expert: { by: "", date: "" }
@@ -26,15 +26,15 @@ review:
 status: draft
 ---
 
-## Scenario
+## A cleanup call leaves the saved name untouched
 
 A reporting script cleans up customer names before it saves them. A developer writes `name.strip()` and `name.title()` and expects the stored value to change. The saved names still have the spaces and the wrong capitals. A second bug appears in the sorting of product codes: the list shows "B10" before "B9", and a manager asks why. Both problems come from two properties of Python strings. A string cannot be changed in place, so every operation produces a new string. Comparison operators compare the code points one position at a time. This lesson explains both properties, with the exact errors and results.
 
-## What you need to know
+## Immutability, equality, and code-point ordering
 
 ### Strings are immutable
 
-The Python documentation describes the `str` type as a sequence of Unicode code points, and it is immutable. Once a string object exists, its contents cannot change. Operations that look like changes create a new object and leave the original alone.
+The Python documentation describes the `str` type as a sequence of Unicode code points, and it is immutable. Once a string object exists, its contents cannot change. Operations that transform text return a string value and leave the original object's contents alone.
 
 The most common forms of this rule are:
 
@@ -63,9 +63,9 @@ The table shows the results for a few pairs.
 
 ### Case and comparison
 
-Because comparison uses code points, uppercase letters sort before all lowercase letters. A case-insensitive comparison needs a normalizing step. The method `str.casefold()` returns a form for caseless matching, and `str.lower()` is the usual choice for simple sorting.
+Because comparison uses code points, uppercase ASCII letters sort before lowercase ASCII letters. A case-insensitive comparison needs a normalizing step. The method `str.casefold()` returns a form for caseless matching, and `str.lower()` is the usual choice for simple sorting.
 
-## How it works in practice
+## Compare cleaned values and sort product codes
 
 The first example shows that a string method does not change the original.
 
@@ -127,7 +127,25 @@ print(sorted(codes, key=numeric_key))   # ['B2', 'B9', 'B10']
 
 Plain sorting compares characters, so `"B10"` comes before `"B2"`, because `"1"` is less than `"2"`. The key function converts the numeric part to an integer. The sort then compares numbers, not characters. This is the fix the manager needed.
 
-## Common pitfalls
+## Compare caseless text without overwriting the display label
+
+The [string casefold reference](https://docs.python.org/3/library/stdtypes.html#str.casefold) gives the German sharp S as an example where a caseless matching form differs from ordinary lowercasing. The Python [expression reference](https://docs.python.org/3/reference/expressions.html#value-comparisons) describes comparison by numerical code points. Adapt the vendor example to a help desk lookup that preserves the human-facing label.
+
+```python
+label = "Straße"
+query = "STRASSE"
+comparison_key = label.casefold()
+assert comparison_key == query.casefold()
+assert label.lower() != query.lower()
+assert label == "Straße"
+print(comparison_key)
+```
+
+The method returns a value for caseless matching, and the original label remains available for display. The casefolded strings compare equal. Lowercasing the two strings would yield different results because the letter sharp S remains in the lowercased label. A test with only ASCII words would not distinguish the two policies in this example. Tests for lookup and display should therefore exercise the differing pair and the unchanged original.
+
+Caseless comparison is separate from textual normalization. If the data source may represent the same accented character with combining marks, define a normalized form under the source contract before comparing. If a team stores human-facing names, avoid replacing the display label with a transformed comparison key. More than one input value can map to the same key. If those values identify distinct records, the lookup needs a policy for collisions or a separate stable ID. A successful equality check only establishes that the strings after transformation have equal code points.
+
+## Avoid identity checks for textual values
 
 - **Ignoring the return value of a string method.** `name.strip()` does nothing to `name`. Assign the result.
 - **Expecting item assignment to work.** Build a new string with slicing and concatenation, or use a list of characters when many changes are needed.
@@ -135,7 +153,7 @@ Plain sorting compares characters, so `"B10"` comes before `"B2"`, because `"1"`
 - **Sorting numbers stored as text.** The result is alphabetical, not numerical. Convert the numeric part before sorting.
 - **Expecting case-insensitive ordering.** Uppercase letters sort first. Normalize the case before comparing when you need caseless order. Normalizing a copy keeps the stored value unchanged, which is the safer choice for names and codes that users see.
 
-## Exam focus
+## Trace rebinding and comparison for the exam
 
 - Predict the result of a string method call, and state whether the original string changed.
 - Identify the `TypeError` raised by item assignment on a string.
@@ -143,7 +161,7 @@ Plain sorting compares characters, so `"B10"` comes before `"B2"`, because `"1"`
 - Predict the result of `==`, `<` and sorting for pairs of strings, including numbers stored as text.
 - Choose a key function that sorts text containing numbers in numeric order.
 
-## Summary
+## Check raw and cleaned values independently
 
 - A `str` is immutable. Item assignment raises `TypeError`.
 - String methods return a new string, and the original is unchanged. Assign the result.

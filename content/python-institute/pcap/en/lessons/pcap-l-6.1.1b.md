@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/unittest.html
     title: "unittest: Unit testing framework (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["The setUp() and tearDown() methods allow you", "Test Discovery"]
   - url: https://docs.python.org/3/library/doctest.html
     title: "doctest: Test interactive Python examples (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["The doctest module searches for pieces of text that look like interactive", "regression testing by verifying that interactive examples"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Explain the importance of test isolation"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## Two tests accidentally inherit state from each other
 
 A team maintains a small library that reads customer records from a CSV file. Each test needs a fresh copy of a sample record, and some tests write a temporary file. The first test suite shares one list between all tests. A test that appends to the list passes when run first, and fails when the test runner runs it after another test. The developer who wrote the suite spends a morning looking for a bug in the library. The real problem is shared state between tests. This lesson covers how to prepare each test in its own way, how to clean up after it, how to run a test module from the command line, and how doctest turns short examples into tests.
 
-## What you need to know
+## Per-test fixtures, cleanup, and executable examples
 
 ### Isolation between tests
 
@@ -54,7 +54,7 @@ The `doctest` reference says that the module searches for pieces of text that lo
 
 Calling `doctest.testmod()` runs the examples in the current module. Passing `verbose=True` gives a report for each example. A doctest does not replace unit tests, because it is best for short examples, and it is hard to read when the expected output is long.
 
-## How it works in practice
+## Set up isolated state and verify a documented return
 
 The first example uses `setUp` to create a fresh list of records for each test, and `tearDown` to remove a temporary file.
 
@@ -122,7 +122,40 @@ Trace the doctest run. `doctest.testmod()` finds the docstring of `total`. It ru
 | Best for | many rules, isolated tests | short examples that document behaviour |
 | Run from command line | `python -m unittest` | `python -m doctest` or `testmod()` |
 
-## Common pitfalls
+## Give each test an empty queue fixture
+
+The [unittest fixture reference](https://docs.python.org/3/library/unittest.html#organizing-test-code) shows setup before each test method and teardown afterward. The [doctest example](https://docs.python.org/3/library/doctest.html#simple-usage-checking-examples-in-docstrings) shows testing an interactive-style example in a docstring. This fixture uses both on a simple queue contract without external resources.
+
+```python
+import doctest
+import unittest
+
+def is_empty(queue):
+    '''
+    >>> is_empty([])
+    True
+    '''
+    return len(queue) == 0
+
+class QueueTests(unittest.TestCase):
+    def setUp(self):
+        self.queue = []
+
+    def test_adding_a_value(self):
+        self.queue.append("checked")
+        self.assertFalse(is_empty(self.queue))
+
+    def test_initial_state(self):
+        self.assertTrue(is_empty(self.queue))
+
+if __name__ == "__main__":
+    assert doctest.testmod().failed == 0
+    unittest.main()
+```
+
+Each test receives its own empty list, so mutation in one test does not change the initial conditions of the other. The doctest verifies the value printed by the documented call. If setup later starts a resource that must be closed, register appropriate cleanup with the test case rather than relying on a global fixture. The unittest documentation describes `addCleanup()` for actions that still run if setup fails after registration. Use independence tests for shared mutable resources and inspect the failing example text separately from the unit test assertion.
+
+## Keep cleanup reliable when a test fails
 
 1. **Creating shared data at class level.** Tests change it, and the next test sees the change. Create the data in `setUp`.
 2. **Relying on test order.** Each test must pass when run alone. Check this by running one test by name.
@@ -130,14 +163,14 @@ Trace the doctest run. `doctest.testmod()` finds the docstring of `total`. It ru
 4. **Writing long expected output in doctests.** Long output is hard to read and fragile. Use unit tests for those cases.
 5. **Assuming doctest runs without a call.** The examples run when `testmod()` or the doctest command runs. Importing the module alone does not run them.
 
-## Exam focus
+## Trace per-test fixtures, cleanup, and executable examples for the exam
 
 - Explain why a shared list or a global value makes tests depend on their order, and how `setUp` removes the dependency.
 - Predict when `setUp` and `tearDown` run for each test method.
 - Identify the command that runs a named test module, and the effect of `-v`.
 - Trace a doctest example and decide whether it passes, given the expected output.
 
-## Summary
+## Review the per-test fixtures, cleanup, and executable examples contract
 
 - Test isolation means that each test passes on its own and in any order.
 - `setUp` prepares fresh data before each test method, and `tearDown` cleans up after each one.

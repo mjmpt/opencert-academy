@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/modules.html#packages
     title: "Packages (Python Tutorial)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["__init__.py"]
   - url: https://docs.python.org/3/reference/import.html#packages
     title: "Packages (Python Language Reference, import system)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["regular package"]
   - url: https://docs.python.org/3/reference/import.html#package-relative-imports
     title: "Package relative imports (Python Language Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["relative"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A pipeline cleaner is missing at import time
 
 A data team has grown from one script to forty files. Their shared code now lives in a folder called `pipeline`, with separate files for reading CSV files, cleaning values and writing reports. A new hire imports the cleaning module with `import clean` and gets `ModuleNotFoundError`, because the cleaning file is inside the package. A reviewer also asks why one folder has an `__init__.py` file and another does not. This lesson explains how to group modules into packages, which files make a folder importable, and how modules inside a package refer to each other.
 
-## What you need to know
+## Package paths, initializers, and relative imports
 
 ### A package is a folder of modules
 
@@ -44,7 +44,7 @@ A **regular package** is a folder with an `__init__.py` file. When Python import
 
 ### Namespace packages
 
-A folder without `__init__.py` can still be imported as a **namespace package**. The namespace package is built from every folder with the same name that appears on the search path. Namespace packages are useful when one organization spreads one package over several separate folders or distributions. For a single project, a regular package with `__init__.py` is clearer, because its contents are obvious and it has one location.
+A folder without `__init__.py` can still be imported as a **namespace package**. When the import search finds namespace package portions and no regular package or module wins the lookup, it can assemble those portions under one package name. Namespace packages are useful when one organization spreads one package over several separate folders or distributions. For a single project, a regular package with `__init__.py` is clearer, because its contents are obvious and it has one location.
 
 ### Importing from packages
 
@@ -71,7 +71,7 @@ Relative imports work only inside a package. A script run directly cannot use th
 | Subpackage `pipeline/io/` | `pipeline.io` | yes | grouping inside a package |
 | Namespace package (no file) | the folder name | no | one package spread over several folders |
 
-## How it works in practice
+## Trace the pipeline package from initializer to writer
 
 The data team uses this layout.
 
@@ -96,7 +96,14 @@ from .clean import clean_value
 __all__ = ["clean_value"]
 ```
 
-The cleaning module uses a relative import to reach the reader module. The reader has no dependencies on the other files.
+The cleaning module uses a relative import to reach the reader module. The reader has no dependencies on the other files and reads a text file in UTF-8.
+
+```python
+# pipeline/reader.py
+def read_lines(path):
+    with open(path, encoding="utf-8") as source:
+        return source.readlines()
+```
 
 ```python
 # pipeline/clean.py
@@ -140,15 +147,78 @@ Walk through what Python does here:
 
 If `run_daily.py` used `import clean`, Python would raise `ModuleNotFoundError`, because `clean` is not a top-level name on the search path. The fix is `from pipeline import clean`.
 
-## Common pitfalls
+## Create a working package with a sibling import
+
+The [Python tutorial's sound package example](https://docs.python.org/3/tutorial/modules.html#packages) shows how a top-level package, subpackages, and modules share a dotted namespace. Its [intra-package references section](https://docs.python.org/3/tutorial/modules.html#intra-package-references) demonstrates relative imports. The files below apply those patterns to the report. Place them in a scratch directory with the layout indicated by each file comment.
+
+```python
+# reports/__init__.py
+from .render import headline
+```
+
+```python
+# reports/render.py
+from .labels import clean
+
+def headline(value):
+    return f"Report: {clean(value)}"
+```
+
+```python
+# reports/labels.py
+def clean(value):
+    return value.strip().upper()
+```
+
+```python
+# run_report.py
+from reports import headline
+
+assert headline(" lab ") == "Report: LAB"
+print(headline(" lab "))
+```
+
+With the interpreter started from the scratch directory, `python3 run_report.py` prints `Report: LAB`. First Python initializes `reports`. Its relative import loads `reports.render`, where the relative import of `labels` resolves as `reports.labels`. Once the initializer binds the `headline` function, the top-level script can import that function directly from `reports`.
+
+Running just `python3 reports/render.py` makes that file the main script instead of assigning the package context needed by its relative import. Try the failing command only in the scratch copy and compare the final exception with a misspelled function name. Both can surface as an import error, but one is about package context and the other is about a missing exported name. The package is regular because the directory contains `__init__.py`. A namespace package makes sense when several locations must contribute portions of one name. The regular package here gives the caller an explicit export location.
+
+```oca-walkthrough
+{
+  "id": "pcap-l-1-2-2-package-flow",
+  "mode": "flow",
+  "platform": "Python package imports",
+  "title": "Resolve the package and its sibling module",
+  "caption": "An illustrative trace of the runnable report package above.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {"id": "caller", "label": "run_report.py", "sub": "from reports import headline"},
+    {"id": "package", "label": "reports/__init__.py", "sub": "from .render import headline"},
+    {"id": "render", "label": "reports/render.py", "sub": "from .labels import clean"},
+    {"id": "labels", "label": "reports/labels.py", "sub": "Defines clean"}
+  ],
+  "edges": [
+    {"from": "caller", "to": "package", "label": "initialize reports"},
+    {"from": "package", "to": "render", "label": "load reports.render"},
+    {"from": "render", "to": "labels", "label": "load reports.labels"}
+  ],
+  "steps": [
+    {"label": "Initialize the package", "note": "The caller imports a name exported by the package initializer.", "activeNodes": ["package"], "activeEdge": "caller->package"},
+    {"label": "Load the function's module", "note": "The initializer resolves .render inside reports and prepares the headline binding.", "activeNodes": ["render"], "activeEdge": "package->render"},
+    {"label": "Resolve the sibling import", "note": "The render module resolves .labels as reports.labels and obtains clean.", "activeNodes": ["labels"], "activeEdge": "render->labels"},
+    {"label": "Call the exported function", "note": "After the imports finish, the caller uses headline and prints Report: LAB.", "activeNodes": ["caller"]}
+  ]
+}
+```
+
+## Resolve module names from the package location
 
 - **Writing `import clean` for a packaged module.** The name must include the package, for example `pipeline.clean`.
 - **Running a package module as a script.** A module that uses relative imports fails when executed directly, with an error that the relative import has no known parent package. Run it with `python -m pipeline.clean` from the project folder, or import it from another script.
 - **Forgetting `__init__.py` in a regular package.** Without the file, the folder becomes a namespace package. This can work, but it changes the search behaviour and hides mistakes.
 - **Confusing the dot levels.** One dot means the same package, and two dots mean the parent package. Count the levels from the current module.
-- **Putting heavy work in `__init__.py`.** The file runs whenever any module in the package is imported. Keep it to imports and small definitions.
+- **Putting heavy work in `__init__.py`.** The initializer runs when the package is first imported, including as a prerequisite to importing one of its submodules. Keep it to imports and small definitions.
 
-## Exam focus
+## Trace the package hierarchy for the exam
 
 - Build a package with a regular package folder, subpackages and an `__init__.py` file.
 - Predict whether an import statement works from a given location in the project.
@@ -156,7 +226,7 @@ If `run_daily.py` used `import clean`, Python would raise `ModuleNotFoundError`,
 - Write a relative import for a sibling module and for a module in the parent package.
 - Recognize that `__init__.py` runs before the modules inside the package are used.
 
-## Summary
+## Check which package names are bound
 
 - A package groups modules under a dotted name that matches the folder structure.
 - A regular package has an `__init__.py` file, which runs first when the package is imported.

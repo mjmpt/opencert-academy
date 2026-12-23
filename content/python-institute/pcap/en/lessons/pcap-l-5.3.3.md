@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["closure variable", "May be explicitly defined with the nonlocal keyword to allow write access"]
   - url: https://docs.python.org/3/reference/simple_stmts.html
     title: "Simple statements (Python language reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["The nonlocal statement", "If a name is not bound in any nonlocal scope"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Define and use closures"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## Two generated checkers need different stored limits
 
 A payment team calculates the total for an invoice with a value added tax rate. There are two rates in use: a standard rate and a reduced rate for books. The team wants one helper that is built once for each rate and then called for each line item. A developer writes a function that takes the amount and the rate every time, and passes the rate on every call. A reviewer suggests a function factory: a function that builds and returns a new function with the rate already fixed. This is a closure. The same review also finds a loop that builds several small functions and gives the wrong result for all of them. This lesson explains how closures work, how `nonlocal` changes a captured name, and how to avoid the loop trap.
 
-## What you need to know
+## Enclosing bindings and closure lifetime
 
 ### Nested functions and enclosing scopes
 
@@ -54,7 +54,7 @@ Use a factory when the same behaviour needs different fixed values, such as a ta
 
 A closure reads the variable of the enclosing scope, not a copy of its value at the time the inner function was created. If the outer variable changes later, the closure sees the new value. This matters in loops. When several lambdas or inner functions are created inside a loop and all of them refer to the loop variable, they all see the value that the variable has when they are called. The usual fix is to bind the current value as a default argument, or to create the closure in a separate function that receives the value as a parameter.
 
-## How it works in practice
+## Check a captured threshold after the factory returns
 
 The first example builds one function for each tax rate. The inner function uses `rate`, which belongs to the outer function.
 
@@ -129,7 +129,86 @@ In the wrong version, the lambdas share one `name` variable. The loop ends with 
 | Class with one method | instance attributes | several methods or a larger state | more code for a small job |
 | Default argument | the function's defaults | a value fixed at creation time | visible to callers, can be overwritten |
 
-## Common pitfalls
+## Create independent predicates with a factory
+
+The [Python tutorial's lambda example](https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions) returns a callable that references a parameter from its enclosing function. The [execution model](https://docs.python.org/3/reference/executionmodel.html#resolution-of-names) explains how free names resolve. Adapt the factory to a report with independently configured thresholds.
+
+```python
+def at_least(limit):
+    def accepts(value):
+        return value >= limit
+    return accepts
+
+review, urgent = at_least(10), at_least(20)
+assert review(12)
+assert not urgent(12)
+assert urgent(20)
+print(review(12), urgent(12))
+```
+
+Each factory call supplies a separate enclosing binding for limit. The functions continue reading those bindings after the calls that created them return. Both predicates can test the same input and take different branches. A comprehension that instead closes over a single shared iteration variable can produce callables that all see the final binding. Exercise two rules with a value between their thresholds to catch that defect. Also compare the rule's equality boundary rather than assuming it is strict.
+
+```oca-walkthrough
+{
+  "id": "pcap-l-5-3-3-flow",
+  "platform": "Python standard language and library",
+  "mode": "flow",
+  "title": "Trace a captured bound",
+  "caption": "Illustrative trace of the runnable CPython example.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Create the review predicate"
+    },
+    {
+      "id": "step1",
+      "label": "Create the urgent predicate"
+    },
+    {
+      "id": "step2",
+      "label": "Evaluate the same value"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Create the review predicate",
+      "note": "The first call creates a closure over the limit 10.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Create the urgent predicate",
+      "note": "The second call creates its own closure over the limit 20.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Evaluate the same value",
+      "note": "A value of 12 passes the review predicate and fails the urgent predicate.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Separate per-call closure state from loop bindings
 
 1. **Assigning to a captured name without nonlocal.** The assignment creates a local variable. Declare `nonlocal` first when you need to rebind the outer name.
 2. **Expecting the closure to keep the value at creation time.** A closure reads the enclosing variable when it is called. A later change to that variable is visible.
@@ -137,14 +216,14 @@ In the wrong version, the lambdas share one `name` variable. The loop ends with 
 4. **Using nonlocal for a global name.** `nonlocal` refers to an enclosing function scope. For module-level names, use `global`.
 5. **Using nonlocal at module level.** There is no enclosing function, so the statement is a `SyntaxError`.
 
-## Exam focus
+## Trace enclosing bindings and closure lifetime for the exam
 
 - Trace the value returned by a function factory, and show that each factory call creates an independent closure.
 - Predict the effect of a `nonlocal` statement on a counter or an accumulator.
 - Recognise the late-binding trap in closures created in a loop, and identify the correct fix.
 - Explain how a closure keeps access to names from an enclosing scope after that scope has returned.
 
-## Summary
+## Review the enclosing bindings and closure lifetime contract
 
 - A closure is an inner function that keeps access to names from an enclosing scope.
 - A function factory returns a configured closure, and each call creates an independent one.

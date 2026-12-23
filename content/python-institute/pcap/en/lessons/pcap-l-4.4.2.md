@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/reference/datamodel.html
     title: "The Python Language Reference: Data model"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["The tuple of classes that are considered when looking for base classes", "Whenever a class inherits from another class", "Each class keeps a list of weak references to its immediate subclasses"]
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["A class is considered a subclass of itself", "With one argument, return the type of an object"]
   - url: https://docs.python.org/3/howto/mro.html
     title: "The Python 2.3 Method Resolution Order"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["The Python 2.3 Method Resolution Order", "diamond"]
 review:
   expert: { by: "", date: "" }
@@ -26,13 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A class name alone leaves its inheritance unclear
 
 A plugin framework loads modules that define exporter classes. The framework must show a list of available exporters in the admin page, with each exporter's name and what it inherits from. It must also refuse any class that does not derive from the base `Exporter`. A developer writes a debug page, and it prints only the class names. A reviewer asks for the base classes, the lookup order, and a list of subclasses that is updated automatically when a plugin is loaded.
 
 Class objects carry this information as attributes and through a hook that runs when a subclass is created. This lesson shows which attributes exist, what each one contains, and how `__init_subclass__` records new subclasses.
 
-## What you need to know
+## Class identity, immediate bases, and the MRO
 
 ### Names of a class
 
@@ -62,7 +62,7 @@ The `__subclasses__()` method returns a list of the immediate subclasses that ar
 
 The `__init_subclass__()` method is called on the parent class whenever a class inherits from it. It lets a base class react to each new subclass without a metaclass. The method receives the new subclass as its first argument, so the base class can record it, validate it or set an attribute on it.
 
-## How it works in practice
+## Print the inheritance evidence needed by a reviewer
 
 The following example builds a small exporter framework. Each exporter registers itself when its class is defined. The class metadata then reports the inheritance information.
 
@@ -136,7 +136,29 @@ The order matters most when two bases define the same method. The MRO decides wh
 
 Subclass lists are a snapshot of the live classes. If a class is deleted and no other object refers to it, its weak reference disappears from `__subclasses__()`. A test that counts subclasses should create them at the start of the test and not rely on the order of garbage collection.
 
-## Common pitfalls
+## Compare direct bases with the complete resolution order
+
+The [Python data model](https://docs.python.org/3/reference/datamodel.html#custom-classes) exposes an immediate base tuple through `__bases__` and the search order through `__mro__`. The [Python MRO HOWTO](https://docs.python.org/3/howto/mro.html) shows how the linearization includes ancestors. Adapt the metadata checks to a chain of report types.
+
+```python
+class FileReport:
+    pass
+
+class NightlyReport(FileReport):
+    pass
+
+class ArchiveReport(NightlyReport):
+    pass
+
+assert ArchiveReport.__bases__ == (NightlyReport,)
+assert ArchiveReport.__mro__ == (ArchiveReport, NightlyReport, FileReport, object)
+assert ArchiveReport.mro() == list(ArchiveReport.__mro__)
+print([cls.__name__ for cls in ArchiveReport.__mro__])
+```
+
+The direct base tuple shows only the class named in the definition. The MRO includes the class itself, its inherited ancestors, and object. The method `mro()` returns a list in the same order here, while the attribute is a tuple. The account role or name supplied by someone in a ticket is not a class identity check. Inspect the actual class object and its order to explain inherited behavior. For classes used from several modules, include `__module__` in the report when two classes may use the same short name.
+
+## Use the MRO when explaining inherited behavior
 
 - **Confusing `__bases__` with `__mro__`.** `__bases__` lists only the direct bases. `__mro__` shows the full search order, including indirect bases.
 - **Reading `__base__` as the complete base list.** `__base__` names the layout-defining base, a CPython detail. Use `__bases__` for the declared bases.
@@ -144,14 +166,14 @@ Subclass lists are a snapshot of the live classes. If a class is deleted and no 
 - **Forgetting `super().__init_subclass__()`.** A hook that skips the call can break other classes in the hierarchy that depend on it.
 - **Expecting `type(obj)` to show inheritance.** `type(obj)` returns the exact class. Use `issubclass()` or `isinstance()` for inheritance checks.
 
-## Exam focus
+## Trace class identity, immediate bases, and the mro for the exam
 
 - Read `__name__`, `__bases__` and `__mro__` for a class and predict the result.
 - Explain why `__mro__` ends with `object` for ordinary classes.
 - Predict whether `issubclass()` returns `True` for a class and itself, or for an indirect subclass.
 - Explain the purpose of `__init_subclass__` and when it runs.
 
-## Summary
+## Review the class identity, immediate bases, and the mro contract
 
 - `__name__` and `__qualname__` identify a class, and `__module__` names where it was defined.
 - `__bases__` lists direct bases in declaration order.

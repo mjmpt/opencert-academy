@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/stdtypes.html#str.find
     title: "str.find (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Return -1 if sub is not found"]
   - url: https://docs.python.org/3/library/stdtypes.html#str.count
     title: "str.count (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["non-overlapping occurrences"]
   - url: https://docs.python.org/3/library/stdtypes.html#str.startswith
     title: "str.startswith (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Return True if string starts with the prefix"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A timeout scanner ignores a match at position zero
 
 A log-cleaning job reads a file of server messages and extracts the lines that report a timeout. The first version uses `index()` to find the word "timeout". On lines that do not contain the word, the job crashes with `ValueError`. The second version uses `find()` and then forgets that `-1` is a valid result, so it prints the text from the end of the line. The change ticket asks for a search that never crashes on a normal line, returns a clear answer when the word is missing, and sorts the output by the server name. This lesson covers the search methods of `str`, the results they return on failure, and the ordering that `sorted()` applies to the output.
 
-## What you need to know
+## Membership, positions, counting, and ordering
 
 ### Membership with the in operator
 
@@ -71,7 +71,7 @@ The methods `startswith(prefix)` and `endswith(suffix)` return `True` or `False`
 
 The function `sorted()` returns a new list of strings in ascending order. The order follows the rule from the previous objective: code points are compared one position at a time. The function accepts a `key` argument that changes what is compared. A key function returns the value to compare for each item, and the items keep their original text. The `reverse=True` argument reverses the result.
 
-## How it works in practice
+## Find timeout records without raising on absence
 
 The first program finds the timeout lines without crashing. It uses `in` for the test and `find()` only when it needs the position.
 
@@ -142,7 +142,47 @@ print(sorted(servers, key=server_number)) # ['web-1', 'web-2', 'web-10']
 
 The first output puts `web-10` second, because `"1"` is less than `"2"` at the first character that differs. The second output uses the numbers 1, 2 and 10, and the names keep their original text.
 
-## Common pitfalls
+## Distinguish the first position from absence
+
+The [find reference](https://docs.python.org/3/library/stdtypes.html#str.find) specifies the lowest matching position and a negative-one result when absent. It recommends membership when a position is unnecessary. The training fixtures below use ASCII text so the browser exercise and CPython agree on offsets.
+
+```python
+for line in ["timeout: retry", "db timeout", "ready"]:
+    offset = line.find("timeout")
+    if offset != -1:
+        print(offset)
+    else:
+        print("clear")
+```
+
+The output is `0`, `3`, and `clear` on separate lines. The first match starts immediately, so testing `if offset:` incorrectly enters the else suite for that fixture. An absent substring produces a truthy negative one and would take the match branch. Test both outcomes and a positive position. Doing so catches a guard that masks an absent search as well as a guard that drops a leading match.
+
+```oca-lab
+{
+  "id": "pcap-l-3-2-3-find-code",
+  "type": "code",
+  "lang": "python",
+  "file": "timeout_scan.py",
+  "title": "Keep matches at position zero",
+  "prompt": "Make the condition accept every found position and report clear when find returns -1. Keep the three original fixtures.",
+  "trademark": "Simulated Python exercise for ASCII strings. Python is a registered trademark of the Python Software Foundation.",
+  "starter": "for line in [\"timeout: retry\", \"db timeout\", \"ready\"]:\n    offset = line.find(\"timeout\")\n    if offset:\n        print(offset)\n    else:\n        print(\"clear\")",
+  "hint": "Test offset != -1 or offset >= 0 in the condition.",
+  "tests": [
+    {
+      "name": "Checks the missing-position sentinel and prints 0, 3, clear",
+      "mustMatch": "^\\s*if\\s+offset\\s*(?:!=\\s*-1|>=\\s*0|>\\s*-1)\\s*:",
+      "expectOutput": "0\n3\nclear",
+      "okMsg": "Zero and positive positions are accepted. A missing substring reports clear.",
+      "failMsg": "Make the if condition compare offset with -1 or 0, then print the three expected results."
+    }
+  ]
+}
+```
+
+The reported offset counts characters in these plain ASCII fixtures. The browser workbench operates on a limited subset, and its JavaScript implementation can produce different offsets for non-ASCII strings containing supplementary characters. Check the Unicode cases in CPython before applying the scanner to data with arbitrary text.
+
+## Handle the missing-position sentinel explicitly
 
 - **Using `index()` on input that may be missing the text.** It raises `ValueError`. Use `find()` or `in` for optional text.
 - **Forgetting the `-1` result of `find()`.** The value is truthy in a boolean test, so `if line.find("x"):` is wrong. Compare with `-1` or use `in`.
@@ -150,7 +190,7 @@ The first output puts `web-10` second, because `"1"` is less than `"2"` at the f
 - **Passing a list to `startswith()`.** It accepts a string or a tuple. A list raises `TypeError`.
 - **Sorting text that contains numbers.** The result is alphabetical. Use a key function to compare the numeric part.
 
-## Exam focus
+## Choose the search API for the exam
 
 - Predict the result of `find()`, `index()` and `in` for a substring that is present and one that is missing.
 - Explain why `find()` returning `-1` must not be treated as a position.
@@ -158,7 +198,7 @@ The first output puts `web-10` second, because `"1"` is less than `"2"` at the f
 - Use `startswith()` and `endswith()` with a tuple of candidates.
 - Predict the output of `sorted()` with and without a key function for strings that contain numbers.
 
-## Summary
+## Verify the search results at both boundaries
 
 - The `in` operator returns a Boolean and never raises an error.
 - `find()` returns the index or `-1`, and `index()` raises `ValueError` when the text is missing.

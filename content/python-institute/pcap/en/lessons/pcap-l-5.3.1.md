@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "More Control Flow Tools (Python tutorial)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Lambda Expressions", "syntactically restricted to a single expression"]
   - url: https://docs.python.org/3/reference/expressions.html
     title: "Expressions (Python language reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Lambda expressions (sometimes called lambda forms) are used to create anonymous", "cannot contain statements"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Define and use lambda functions"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## An inline sorting rule needs a precise key
 
 An online shop exports a price list as pairs of product name and price. The catalogue team needs the list sorted by price, from the most expensive to the cheapest, for a report due at the end of the change window. A developer adds a small helper function `def get_price(item): return item[1]` above the sort call. The helper is used only once. A reviewer suggests a lambda function, which is a short unnamed function written in place. The reviewer adds a second rule: if the logic grows beyond one expression, use a named `def` function instead. This lesson covers both sides of that rule.
 
-## What you need to know
+## Lambda expressions and function values
 
 ### What a lambda is
 
@@ -52,7 +52,7 @@ Use a lambda when the function is short, used in one place, and clear at a glanc
 
 Assigning a lambda to a variable is allowed. Many style guides discourage it, because a `def` statement with the same name is easier to read and document. The exam asks you to recognise both forms, so you should be able to trace either one.
 
-## How it works in practice
+## Sort by a calculated key with equal-key fixtures
 
 The first example sorts a list of pairs by the price in the second position. The lambda takes one item and returns its price.
 
@@ -121,7 +121,21 @@ The lambda in the first line works because its body is one conditional expressio
 | Typical use | short key or callback | reusable or documented logic |
 | Assignment to a name | possible, not recommended | the normal way |
 
-## Common pitfalls
+## Use a lambda to sort a queue by one field
+
+The [Python tutorial's lambda example](https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions) passes a lambda as a sort key for a list of pairs. Adapt the pair example to a queue with a text label and a priority number.
+
+```python
+tickets = [("scan", 3), ("load", 1), ("review", 3)]
+ordered = sorted(tickets, key=lambda ticket: ticket[1])
+assert ordered == [("load", 1), ("scan", 3), ("review", 3)]
+assert tickets[0] == ("scan", 3)
+print([label for label, priority in ordered])
+```
+
+The lambda returns the priority by indexing the input tuple. Every output still contains the original pair. It does not contain only the priority because the key function guides comparison rather than transforming the collection's members. The [sort stability note](https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts) explains why the scan and review rows retain their relative order when the keys are equal. A tie-breaker belongs in the key when the report instead requires a separate order among equal priorities. Keep a test with repeated keys to distinguish a preserved tie order from that policy change.
+
+## Keep the key distinct from the object being sorted
 
 1. **Putting a statement in a lambda.** Assignments, loops and `return` are not expressions. Use `def` when you need them.
 2. **Expecting a lambda to return something it does not compute.** The value of the lambda is the value of its one expression. If that expression is `print(...)`, the call prints the text and the lambda returns `None`.
@@ -129,14 +143,14 @@ The lambda in the first line works because its body is one conditional expressio
 4. **Using a lambda where the function is needed by name.** A lambda has no name, so code that reads `__name__` or uses a docstring needs a `def`.
 5. **Sorting and expecting the list to change.** `sorted` returns a new list. `list.sort` changes the list in place and returns `None`.
 
-## Exam focus
+## Trace lambda expressions and function values for the exam
 
 - Predict the output of a lambda used as a `key` argument, including the effect of `reverse=True`.
 - Recognise which code can be written as a lambda, and which needs statements and therefore a `def`.
 - Trace a function that returns a lambda and explain the value that the lambda remembers.
 - Choose between a lambda and a named function for a short or a complex task.
 
-## Summary
+## Review the lambda expressions and function values contract
 
 - A lambda is an anonymous function written as `lambda parameters: expression`.
 - Its body is one expression, and the function returns that value.

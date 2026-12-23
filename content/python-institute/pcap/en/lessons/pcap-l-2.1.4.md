@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement
     title: "The raise statement (Python Language Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["raise"]
   - url: https://docs.python.org/3/tutorial/errors.html#raising-exceptions
     title: "Raising Exceptions (Python Tutorial)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Raising Exceptions"]
   - url: https://docs.python.org/3/library/exceptions.html
     title: "Built-in Exceptions (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["BaseException"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## An invalid file row loses its context
 
 A payment service reads amounts from a CSV file. A helper function converts each text value to an integer. When a value is invalid, the helper raises a `ValueError` that says nothing about which file or which row it came from. The caller then logs only "invalid literal for int()", and the on-call engineer cannot find the bad row. The change request asks for two things: the error must name the bad value in plain words, and the original error must still be visible in the traceback, so no information is lost. The developer must choose between raising a new exception, re-raising the old one and chaining the two. This lesson explains the three forms of the `raise` statement and how an exception travels up the call stack.
 
-## What you need to know
+## Raise, re-raise, and chain errors
 
 ### The raise statement
 
@@ -72,7 +72,7 @@ The rule has a useful consequence. A helper function does not need to handle eve
 | `raise NewError("...") from err` | yes | yes, as `__cause__` | a clearer error that explains the first one |
 | `raise NewError("...") from None` | yes | hidden | the first error adds only noise |
 
-## How it works in practice
+## Trace exceptions from a parsing helper to the caller
 
 The payment helper raises a new error and chains the original one. The new message names the bad value.
 
@@ -149,7 +149,29 @@ except ZeroDivisionError as err:
 
 The output is `inner cleanup`, followed by `handled in the caller: division by zero`. The error passed through `inner` and `outer` without being handled, and the caller decided what to do.
 
-## Common pitfalls
+## Keep the lower-level conversion failure as the cause
+
+The [Python tutorial's exception chaining example](https://docs.python.org/3/tutorial/errors.html#exception-chaining) deliberately raises a higher-level exception with `from exc` after a lower-level operation fails. Adapt that pattern to a private fixture that reports the failed row. The ticket labels below are course data.
+
+```python
+def parse_rows(raw, number):
+    try:
+        return int(raw)
+    except ValueError as exc:
+        raise ValueError(f"invalid amount in row {number}") from exc
+
+try:
+    parse_rows("bad", 7)
+except ValueError as outer:
+    assert str(outer) == "invalid amount in row 7"
+    assert isinstance(outer.__cause__, ValueError)
+    assert outer.__cause__ is not outer
+    print(str(outer))
+```
+
+The application message identifies the row. The cause preserves the conversion exception separately. Although both instances have the same class in this simple exercise, they are distinct objects and carry different context. A test of only the outer message would continue to pass if a developer removed the explicit cause. The separate assertion catches that regression. To see the chained traceback, let the final exception escape in a scratch run. Compare it with a bare re-raise, which would propagate the original instance and retain its original message.
+
+## Preserve context when changing the reported error
 
 - **Using a bare `raise` outside an except clause.** There is no current exception, so Python raises `RuntimeError`.
 - **Hiding the cause.** Raising a new error without `from` loses the explicit link. Use `from err` when you wrap an error.
@@ -157,7 +179,7 @@ The output is `inner cleanup`, followed by `handled in the caller: division by z
 - **Handling an error only to re-raise it with less information.** A helper that catches and raises the same type without adding text makes the traceback longer and no clearer.
 - **Raising a class that does not derive from `BaseException`.** Python rejects it with `TypeError`. Raise exception classes, such as `ValueError` or your own subclass of `Exception`.
 
-## Exam focus
+## Identify the raised exception and its cause
 
 - Predict the exception type and message produced by a `raise` statement, including a raise of a class without arguments.
 - Explain what a bare `raise` re-raises, and why it fails outside an except clause.
@@ -165,7 +187,7 @@ The output is `inner cleanup`, followed by `handled in the caller: division by z
 - Trace an exception up the call stack and identify which function handles it.
 - Recognize that finally clauses run on the way up the stack.
 
-## Summary
+## Check what reaches the top-level handler
 
 - `raise` creates and throws an exception. A class is instantiated automatically.
 - A bare `raise` inside an except clause re-raises the exception being handled.

@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "The Python Tutorial: Classes"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Class Definition Syntax", "Class objects support two kinds of operations", "The only operations understood by instance objects are attribute references"]
   - url: https://docs.python.org/3/reference/datamodel.html
     title: "The Python Language Reference: Data model"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["A class has a namespace implemented by a dictionary object", "Every object has an identity, a type and a value"]
 review:
   expert: { by: "", date: "" }
@@ -22,13 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A class review confuses references with copies
 
 A hospital scheduling system stores patients, appointments and rooms. The first version keeps each appointment as a dictionary with copies of the patient name and phone number. When a patient changes phone number, the front desk updates the patient record, but old appointments still show the old number. A nurse calls the wrong person before a procedure.
 
 The fix is a model where an appointment refers to one patient object, instead of holding a copy of that patient's data. To review the fix, the developer must know which parts of a class are definitions, which parts belong to the class itself, and which parts belong to each object. This lesson covers those parts and the relationships between objects.
 
-## What you need to know
+## Attributes, methods, and object relationships
 
 ### The class definition
 
@@ -67,7 +67,7 @@ Python does not enforce ownership between objects. An object can hold a referenc
 
 A reference does not copy the referenced object. Two appointments that refer to the same patient object see the same phone number. Changing the patient once updates every appointment, which solves the nurse's problem.
 
-## How it works in practice
+## Follow a record through its owning object
 
 The following example models the appointment system. The appointment refers to a patient object, so the phone number is stored once.
 
@@ -131,7 +131,33 @@ Step by step:
 | Is-a | `class CreditNote(Invoice):` | Shared base code changes for every subclass object |
 | Has-a | `self.patient = patient` | Every object that refers to it sees the change |
 
-## Common pitfalls
+## Inspect a ticket that owns a mutable event list
+
+The [Python class tutorial](https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables) distinguishes class attributes from data initialized on individual instances. Its [objects discussion](https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects) explains that aliases to mutable objects observe the same changes. Use those rules to trace the record below.
+
+```python
+class Ticket:
+    def __init__(self, number, events):
+        self.number = number
+        self.events = list(events)
+
+    def label(self):
+        return f"T{self.number}:{len(self.events)}"
+
+events = ["open"]
+first = Ticket(12, events)
+alias = first
+second = Ticket(13, events)
+first.events.append("review")
+assert alias.label() == "T12:2"
+assert second.label() == "T13:1"
+assert events == ["open"]
+print(first.label(), second.label())
+```
+
+This design copies the incoming list onto each ticket, which separates the top-level lists. Assigning `alias = first` still binds another name to the same ticket. The output is `T12:2 T13:1`. Copying the list would not copy mutable member objects nested inside it. If events become dictionaries, test what happens when the contents of one event are edited. The ownership contract should state whether ticket events share nested objects or need their own independent data. The class defines the public method once, while each ticket receives a different initialized state.
+
+## Keep ownership and aliasing visible
 
 - **Copying data instead of referencing it.** Storing `self.phone = patient.phone` in the appointment creates a copy that does not update. Store the object when the data must stay current.
 - **Confusing the class with an instance.** `Patient` is the class object. `ada` is an instance. Calling a method on the class without passing an instance raises an error.
@@ -139,14 +165,14 @@ Step by step:
 - **Mixing up `is` and `==`.** `first.patient is second.patient` checks that both refer to the same object. Two different patients with equal field values are still different objects.
 - **Assuming a class body runs when an object is created.** The class body runs once, when the class is defined. Code that belongs to each object goes in `__init__`.
 
-## Exam focus
+## Trace attributes, methods, and object relationships for the exam
 
 - Identify class definitions, class attributes, instance attributes and methods in a short code sample.
 - Tell apart a class object from an instance object, and say which one an expression refers to.
 - Decide whether a relationship is inheritance (is-a) or reference (has-a), and explain the effect of each.
 - Predict what changes when a shared object is updated through one reference.
 
-## Summary
+## Review the attributes, methods, and object relationships contract
 
 - A class statement creates a class object once, when the definition runs.
 - Instances hold their own data, and methods are reached through the instance.

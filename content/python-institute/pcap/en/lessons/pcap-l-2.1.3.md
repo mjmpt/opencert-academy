@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/exceptions.html
     title: "Built-in Exceptions (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Exception hierarchy"]
   - url: https://docs.python.org/3/tutorial/errors.html
     title: "Errors and Exceptions (Python Tutorial)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Handling Exceptions"]
   - url: https://docs.python.org/3/library/exceptions.html#OSError
     title: "OSError (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["errno"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## Two file failures share a handler
 
 A data engineer reads a log of a nightly job. The job failed with `FileNotFoundError` on one run and `PermissionError` on another, and both were caught by a single handler that wrote "disk problem" to the log. A reviewer asks the engineer to explain why the two errors were grouped, which handler should run first, and why a handler for `Exception` did not catch the job's keyboard interrupt when an operator pressed Ctrl+C. Answering these questions requires knowing that the built-in exceptions form a tree of classes, and that each exception object carries attributes that describe the failure.
 
-## What you need to know
+## Hierarchy, matching order, and exception attributes
 
 ### The exception hierarchy is a tree of classes
 
@@ -69,7 +69,7 @@ Each exception object has attributes that describe it:
 - `__traceback__` holds the traceback object, which shows where the exception was raised.
 - `__cause__` and `__context__` link an exception to the one that led to it. They are set when an exception is raised while another is being handled, or when `raise ... from` is used.
 
-## How it works in practice
+## Classify specific file failures
 
 The first program checks the tree with `issubclass()` and prints the results.
 
@@ -131,7 +131,36 @@ except OSError as err:
 
 The `filename` attribute gives the path that failed, which is useful in a log line. The `errno` attribute holds a code that is the same on every run for the same failure type, so the log can use it for grouping.
 
-## Common pitfalls
+## Route two synthetic operating-system errors
+
+The [built-in OSError reference](https://docs.python.org/3/library/exceptions.html#OSError) defines structured fields for an operating-system error, and the [exception hierarchy](https://docs.python.org/3/library/exceptions.html#exception-hierarchy) places missing-file and permission failures under that class. Construct controlled exceptions from the [errno reference](https://docs.python.org/3/library/errno.html) to exercise handler selection without changing file permissions.
+
+```python
+import errno
+
+def route(error):
+    try:
+        raise error
+    except FileNotFoundError as failure:
+        return "missing", failure.filename
+    except PermissionError as failure:
+        return "permission", failure.filename
+    except OSError as failure:
+        return "other", failure.filename
+
+missing = OSError(errno.ENOENT, "fixture", "report.csv")
+denied = OSError(errno.EACCES, "fixture", "report.csv")
+assert isinstance(missing, FileNotFoundError)
+assert route(missing) == ("missing", "report.csv")
+assert route(denied) == ("permission", "report.csv")
+print(route(missing), route(denied))
+```
+
+The base `OSError` constructor selects certain subclasses based on the numeric error passed to it. The sample uses named constants instead of assuming platform-specific error numbers, and later retrieves the filename from the structured attribute. Switching the generic handler to the first position makes both synthetic cases produce `other`. That is valid Python, so the two assertions protect an application policy that a compile check would miss.
+
+An exception can inherit from more than one custom class, even though the familiar built-in hierarchy is often displayed as a tree. Use `issubclass()` to answer a relationship question for a declared class. Use an actual raised instance and a handler trace to verify which matching handler wins when several could apply.
+
+## Put specific handlers before their parents
 
 - **Grouping unrelated errors under one handler.** `FileNotFoundError` and `PermissionError` are both `OSError`, but they need different actions. Put the specific clauses first.
 - **Placing a parent class above a child class.** The child clause never runs. Read the except clauses from top to bottom and check the tree.
@@ -139,7 +168,7 @@ The `filename` attribute gives the path that failed, which is useful in a log li
 - **Reading `errno` from a non-OS exception.** Only `OSError` and its subclasses have `errno`. Other exception objects raise `AttributeError` for that name.
 - **Relying on the message text.** The message is for people. Use the type, `errno` or `args` for decisions.
 
-## Exam focus
+## Read inheritance and attributes for the exam
 
 - Draw or read the parts of the exception hierarchy that matter for a given scenario.
 - Predict which except clause runs when several clauses could match.
@@ -147,7 +176,7 @@ The `filename` attribute gives the path that failed, which is useful in a log li
 - Name the attributes of an exception object, including `args`, `errno` and `filename`.
 - Explain why `KeyboardInterrupt` is not caught by `except Exception`.
 
-## Summary
+## Use the exception object for triage
 
 - Built-in exceptions form a class tree with `BaseException` at the top.
 - `Exception` is the base of ordinary errors. `KeyboardInterrupt` and `SystemExit` are not `Exception` subclasses.

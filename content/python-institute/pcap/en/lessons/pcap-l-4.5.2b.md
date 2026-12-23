@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/howto/mro.html
     title: "The Python 2.3 Method Resolution Order"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Consider the hierarchy", "MRO conflict among bases Y, X", "The C3 Method Resolution Order"]
   - url: https://docs.python.org/3/reference/datamodel.html
     title: "The Python Language Reference: Data model"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["uses the C3 method resolution order", "behaves correctly even in the presence of"]
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "The Python Tutorial: Classes"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["In some cases multiple inheritance is not allowed", "The Python 2.3 Method Resolution Order"]
 review:
   expert: { by: "", date: "" }
@@ -26,13 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## Two base classes require incompatible lookup orders
 
 A reporting team builds a document model with several mixin classes. One mixin adds PDF export, another adds CSV export, and a third holds shared formatting rules. A developer writes a class that inherits from two mixins, and the import fails with a `TypeError` about the method resolution order. The developer tries the bases in a different order, and the error moves to a different class. The team lead asks for a clear explanation before the release. The lead wants to know what the error means, and how to tell in advance whether a set of bases is valid.
 
 The answer comes from the C3 merge. This lesson walks through the merge on a conflict example, shows where the process fails, and explains how to check a hierarchy before running the code.
 
-## What you need to know
+## Conflicting MRO constraints
 
 ### What the MRO has to satisfy
 
@@ -52,7 +52,7 @@ The HOWTO gives a hierarchy that cannot be linearized. It defines `X` and `Y` wi
 
 The lesson is that the conflict is in the relative order of two shared bases, not in the methods. The bodies of the methods can be correct, and the class still cannot be created.
 
-## How it works in practice
+## Isolate a class-creation ordering failure
 
 The next example reproduces the conflict. Read the class definitions first, then the merge, then the error.
 
@@ -109,7 +109,37 @@ A developer can check a candidate hierarchy without writing the full class. The 
 | Two branches order a shared pair differently | No head can be taken | `TypeError` at class creation |
 | Every branch orders the shared bases the same way | Each head can be taken | Class is created |
 
-## Common pitfalls
+## Catch an inconsistent class definition in isolation
+
+The [Python MRO HOWTO](https://docs.python.org/3/howto/mro.html#bad-method-resolution-orders) discusses incompatible method orders across parent classes. Adapt those conflicting orders to a report model, then keep the error inside the scratch test.
+
+```python
+class Read:
+    pass
+
+class Write:
+    pass
+
+class ReadFirst(Read, Write):
+    pass
+
+class WriteFirst(Write, Read):
+    pass
+
+assert ReadFirst.__mro__.index(Read) < ReadFirst.__mro__.index(Write)
+assert WriteFirst.__mro__.index(Write) < WriteFirst.__mro__.index(Read)
+try:
+    class Combined(ReadFirst, WriteFirst):
+        pass
+except TypeError:
+    print("cannot combine")
+else:
+    raise AssertionError("expected an inconsistent MRO")
+```
+
+Each parent class is valid by itself. Combining them would need to keep Read ahead of Write and Write ahead of Read simultaneously. Python reports a TypeError when building the Combined class, before any instance or method call. Trace both parent orders before changing the combined base tuple. Reversing the two parents in Combined fails because it does not resolve the incompatible inherited constraints. Test that the corrected design preserves required method order rather than simply replacing the exception with a different behavior.
+
+## Inspect both parent orders before changing bases
 
 - **Treating the error as a method problem.** The conflict is about the order of the classes, so changing method bodies does not help.
 - **Expecting the error at call time.** The error appears when the class statement runs, which is earlier.
@@ -117,14 +147,14 @@ A developer can check a candidate hierarchy without writing the full class. The 
 - **Copying the message text as an exam fact.** The HOWTO quotes a message for its example. Exam answers should describe the cause, not a particular wording.
 - **Forgetting the `object` class at the end.** Every linearization ends with `object` for ordinary classes, so it does not create a conflict by itself.
 
-## Exam focus
+## Trace conflicting mro constraints for the exam
 
 - Explain the two rules that the C3 order must satisfy.
 - Carry out the merge for a small hierarchy and decide whether a head can be taken.
 - Predict whether a class statement succeeds or raises an error, from the order of its bases.
 - Explain why a bad MRO is reported when the class is defined.
 
-## Summary
+## Review the conflicting mro constraints contract
 
 - The MRO keeps each class before its bases and keeps the order of the bases.
 - The merge takes the first head that is not in the tail of another list.

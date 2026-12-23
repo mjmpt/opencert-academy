@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "The Python Tutorial: Classes"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["standard features of Object Oriented Programming", "prefixed with an underscore", "minimum of new syntax and semantics", "Objects can contain arbitrary amounts and kinds of data"]
   - url: https://docs.python.org/3/reference/datamodel.html
     title: "The Python Language Reference: Data model"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Objects are Python", "Every object has an identity, a type and a value"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["duck-typing", "class variable"]
 review:
   expert: { by: "", date: "" }
@@ -26,13 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A mixed service queue needs one event interface
 
 Priya maintains an internal billing tool. It is a set of loose functions, and every function takes a dictionary with a fixed list of keys. Two months ago a new contract type arrived. A developer copied three functions and changed a few lines. A bug fix made in one copy never reached the others, and a customer received the wrong total for a month.
 
 In the change review, the team asks one question. Can invoices and credit notes be modelled once, so that each type changes only the parts that differ? Object-oriented programming gives one answer. This lesson explains the core ideas that Python uses for that job, and what the PCAP objective expects you to recognise in code.
 
-## What you need to know
+## Class responsibilities and object interfaces
 
 ### Classes and objects
 
@@ -67,7 +67,7 @@ Classes also make the code easier to read in a review. A reviewer can see the st
 
 Object-oriented programming does not make code correct by itself. A badly designed hierarchy can be harder to change than plain functions. A class with no state and one method is usually just a function in a different form. Python also lets any code read an attribute that starts with an underscore, so the convention depends on the team agreeing to follow it.
 
-## How it works in practice
+## Apply the object model to a dispatch report
 
 The following example keeps the shared tax rule in one base class and changes one method in a derived class.
 
@@ -127,7 +127,35 @@ If the team changes the tax rate in one place, both objects use the new value. I
 | Overriding | `def total(self):` in the derived class | Change only the rule that differs |
 | Internal data by convention | `self._note` | Signals internal use, does not lock the value |
 
-## Common pitfalls
+## Compare two message types at the call site
+
+The [class tutorial's inheritance example](https://docs.python.org/3/tutorial/classes.html#inheritance) describes overriding a base method, and its [discussion of names and objects](https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects) explains aliasing. Adapt those principles to two service event types. Labels and message text are course data.
+
+```python
+class Event:
+    def summary(self):
+        return "event"
+
+class Restart(Event):
+    def summary(self):
+        return "restart"
+
+class Inspection:
+    def summary(self):
+        return "inspection"
+
+events = [Restart(), Inspection()]
+assert [event.summary() for event in events] == ["restart", "inspection"]
+assert isinstance(events[0], Event)
+assert not isinstance(events[1], Event)
+print(", ".join(event.summary() for event in events))
+```
+
+The report iterates once per object and calls the same method name. Restart uses an override inherited through its class relationship. Inspection supplies the interface independently. Both calls return reportable text, so the caller can use the interface without checking the concrete class first. The subclass assertion checks the parent relationship separately from the supported operation.
+
+If another event implements `summary()` but prints a message without returning it, the call still exists yet breaks the report's return contract. Exercise each event through the same caller and check the returned text type. An inheritance check can establish a type relationship but does not validate the return semantics of an overridden method.
+
+## Keep one contract across service types
 
 - **Treating the underscore as protection.** `cn._note` still works. Use the underscore to show intent, and keep the important rules in the design, not in the naming.
 - **Writing a class that holds nothing.** A class with one method and no state is a function in a different form. Use a class when the state and the behaviour belong together.
@@ -135,14 +163,14 @@ If the team changes the tax rate in one place, both objects use the new value. I
 - **Overriding without keeping the base rule.** A derived method that replaces the base method must repeat the base logic or call `super()`. Otherwise the shared rule is lost for that subclass.
 - **Assuming a class attribute is per object.** `Invoice.tax_rate` is one value. Assigning `self.tax_rate = 0.25` on one object creates a new attribute for that object only, and the other invoices keep 0.20.
 
-## Exam focus
+## Trace class responsibilities and object interfaces for the exam
 
 - Name the standard features of object-oriented programming that Python provides: classes, objects with data, inheritance and overriding.
 - Decide whether a problem needs a class, based on whether state and behaviour belong together.
 - Explain that Python's privacy for attributes is a naming convention, not enforced access control.
 - Read a short class hierarchy and say which method runs for a given object.
 
-## Summary
+## Review the class responsibilities and object interfaces contract
 
 - A class is a blueprint, and an object is one instance built from it.
 - Objects combine state (attributes) and behaviour (methods).

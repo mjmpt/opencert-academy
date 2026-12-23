@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/reference/compound_stmts.html
     title: "Compound statements (Python language reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["The match statement is used for pattern matching", "Wildcard Patterns"]
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "More Control Flow Tools (Python tutorial)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["match Statements"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Perform structural pattern matching with"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A dispatcher needs to distinguish event shapes
 
 A chat bot for the operations team reads a line from a change-request channel and decides what to do. A line such as `move up` or `quit` must map to one action. A line that does not match any command must return a clear error. The first version of the bot is a long `if-elif-else` chain that repeats `command.split()` in every branch and checks the length of the list by hand. A review comment asks for a `match` statement, because the bot needs to check the shape of the command as well as its words. This lesson explains how `match-case` works, and where it is different from a chain of comparisons.
 
-## What you need to know
+## Subject values, patterns, and the first matching case
 
 ### The match statement
 
@@ -60,7 +60,7 @@ The `as` pattern binds the whole matched value to a name, for example `case ["mo
 
 An `if-elif-else` chain tests each condition as a Boolean expression. A `match` statement compares the structure of one subject. Two differences matter in practice. First, a sequence pattern checks the length and the items in one step, so you do not need `len()`. Second, a capture pattern can bind names during the test, so you do not need a separate assignment. A chain of comparisons is still better when the conditions have no shared subject, such as checking several unrelated flags.
 
-## How it works in practice
+## Exercise literal, sequence, and guarded patterns
 
 The bot splits the line into words and matches the list of words. Study the function below before you read the trace.
 
@@ -120,7 +120,92 @@ The first `match` prints `matched the variable`, because the capture pattern alw
 | Default | `case _:` must come last | `else:` must come last |
 | Best for | one value with several shapes | unrelated conditions |
 
-## Common pitfalls
+## Route empty, waiting, and active event records
+
+The [Python tutorial's match examples](https://docs.python.org/3/tutorial/controlflow.html#match-statements) demonstrate literal matching and point-style sequence patterns. Adapt the sequence and guard examples to a queue record.
+
+```python
+def route(event):
+    match event:
+        case ("work", count) if count > 0:
+            return f"dispatch {count}"
+        case ("work", 0):
+            return "waiting"
+        case ():
+            return "empty"
+        case _:
+            return "review"
+
+assert route(("work", 2)) == "dispatch 2"
+assert route(("work", 0)) == "waiting"
+assert route(()) == "empty"
+assert route(("other", 2)) == "review"
+print(route(("work", 2)))
+```
+
+A two-element record with the correct first field can match the sequence pattern, then undergo the guard. If the count is zero the guard is false and the following literal case can handle it. Here the order keeps the general fallback at the end and makes the zero count's policy visible. The language reference treats sequence-pattern support separately from generic iteration. A string is excluded even though it can be iterated. Check data types before pattern guards rely on comparisons such as `count > 0`. A malformed record may require a separate validation case rather than a guard that raises.
+
+```oca-walkthrough
+{
+  "id": "pcap-l-5-2-1-flow",
+  "platform": "Python standard language and library",
+  "mode": "flow",
+  "title": "Follow a guarded sequence pattern",
+  "caption": "Illustrative trace of the runnable CPython example.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Compare the subject shape"
+    },
+    {
+      "id": "step1",
+      "label": "Check the matching guard"
+    },
+    {
+      "id": "step2",
+      "label": "Choose the first selected suite"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Compare the subject shape",
+      "note": "The subject must match two fields with the literal work first.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Check the matching guard",
+      "note": "A positive captured count passes the guard. Zero falls through to the next case.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Choose the first selected suite",
+      "note": "The matching suite produces a dispatch label for two items, or waiting for zero.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep the fallback after specific cases
 
 1. **Writing a bare name for a constant.** A bare name captures the subject. Use a literal or a dotted name for comparison.
 2. **Putting the wildcard first.** `case _:` matches everything, so the cases after it can never run. Put it last.
@@ -128,14 +213,14 @@ The first `match` prints `matched the variable`, because the capture pattern alw
 4. **Forgetting the length in sequence patterns.** `["move", direction]` only matches lists of exactly two items. Use `*rest` to accept more.
 5. **Using match for unrelated flags.** When the conditions do not test one subject, an `if-elif-else` chain is clearer.
 
-## Exam focus
+## Trace subject values, patterns, and the first matching case for the exam
 
 - Trace which case runs for a given subject, including cases skipped because of a failed guard.
 - Recognise a capture pattern and explain why a bare name does not compare with a variable.
 - Predict the result of sequence patterns with star patterns and length checks.
 - Explain why the wildcard case must be last, and why the default case is optional.
 
-## Summary
+## Review the subject values, patterns, and the first matching case contract
 
 - A `match` statement evaluates its subject once and tries `case` clauses in source order.
 - The first matching clause runs. A guard after a pattern must also be true.

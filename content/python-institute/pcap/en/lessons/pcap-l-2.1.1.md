@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/errors.html
     title: "Errors and Exceptions (Python Tutorial)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Handling Exceptions"]
   - url: https://docs.python.org/3/reference/compound_stmts.html#the-try-statement
     title: "The try statement (Python Language Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["except"]
   - url: https://docs.python.org/3/library/exceptions.html
     title: "Built-in Exceptions (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["BaseException"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## An invalid spreadsheet cell stops the import
 
 A field team imports order quantities from a spreadsheet export. Most rows are clean numbers, but some cells contain text such as "twelve" or are empty. The import job currently stops at the first bad cell and writes nothing. The change ticket asks for a job that reports each bad row, keeps going, and logs the exact reason for each failure. To build that, the developer needs to catch the right exception types, read the exception object, and decide which errors to handle and which to let through.
 
-## What you need to know
+## Match and inspect exceptions from one conversion
 
 ### Exceptions and the try statement
 
@@ -73,7 +73,7 @@ The object gives you three useful things:
 - `err.args` is a tuple of the arguments the exception was created with. For most built-in errors, the first item is the message.
 - `str(err)` returns the message as text, which is the usual way to log the reason.
 
-The name `err` is local to the clause. The reference documentation states that the name is cleared at the end of the `except` clause. Using it after the clause raises `NameError`, so copy the value to another variable if you need it later.
+The exception target `err` is bound in the surrounding scope for the handler and cleared at the end of the clause. The reference documentation states that the name is cleared at the end of the `except` clause. Using it after the clause raises `NameError`, so copy the value to another variable if you need it later.
 
 ### Comparison of ways to catch
 
@@ -84,7 +84,7 @@ The name `err` is local to the clause. The reference documentation states that t
 | `except ValueError as err:` | the same, and binds the object | you need the message or type for logging |
 | `except:` | every exception, including system exits | almost never |
 
-## How it works in practice
+## Validate quantity cells one row at a time
 
 The job reads each row, converts the quantity, and records the failures. The first program handles one exception type and prints the object's details.
 
@@ -158,7 +158,34 @@ print(err)         # raises NameError: name 'err' is not defined
 
 Copying the message into `message` keeps the text available. The last line is the one that stops the program, because `err` was cleared at the end of the clause.
 
-## Common pitfalls
+## Record the failure category without losing the source row
+
+The [Python tutorial's exception example](https://docs.python.org/3/tutorial/errors.html#handling-exceptions) retries integer input after catching `ValueError`. It also demonstrates using `as` to access the exception object. The course adaptation below runs on a fixed sequence instead of an interactive prompt. It preserves row identity even when conversion fails.
+
+```python
+accepted = []
+rejected = []
+for number, quantity in enumerate(("4", "twelve", None, "8"), start=1):
+    try:
+        converted = int(quantity)
+    except (ValueError, TypeError) as problem:
+        rejected.append((number, type(problem).__name__, problem.args))
+    else:
+        accepted.append(converted)
+
+assert accepted == [4, 8]
+assert [(row, kind) for row, kind, args in rejected] == [
+    (2, "ValueError"),
+    (3, "TypeError"),
+]
+print(len(accepted), len(rejected))
+```
+
+The example prints 2 and 2. Row two is text of an accepted type with invalid contents, so it raises `ValueError`. Row three supplies `None` to a converter that cannot process it, so it raises `TypeError`. Both failures preserve the row number in the output data. Python clears the exception target at the end of the except clause. The stored tuple contains values evaluated while the target was live, so it stays usable after the handler.
+
+Separate the outcome from the diagnostic. The exception class and row number are stable inputs for assertions, while exact exception messages can vary by interpreter version or operation. The `else` suite records accepted values after the conversion succeeds. If the code that writes accepted results fails later, the failure belongs to the writer, and this narrow handler does not turn it into a bad quantity. For a real import, check a batch with a valid row after an invalid one and an entirely invalid batch. Those fixtures distinguish per-row recovery from accidental apparent success after every row was rejected.
+
+## Keep handlers specific to the expected failure
 
 - **Catching `Exception` or `BaseException` too early.** A broad clause hides bugs such as a misspelled attribute. Catch the types you expect.
 - **Matching on message text.** Message wording can change between Python versions. Match on the exception type.
@@ -166,7 +193,7 @@ Copying the message into `message` keeps the text available. The last line is th
 - **Reading `err` after the clause.** The name is cleared at the end of the clause. Copy the value you need first.
 - **Confusing the instance and the class.** `err` is the object, and `type(err)` or `ValueError` is the class. Use `isinstance(err, ValueError)` when you need an explicit check.
 
-## Exam focus
+## Identify the handler that matches
 
 - Predict which `except` clause runs for a given exception, including clauses that name a tuple of types.
 - Read the type, message and arguments from an exception object bound with `as`.
@@ -174,7 +201,7 @@ Copying the message into `message` keeps the text available. The last line is th
 - Recognize that the `as` name is not available after the `except` clause ends.
 - Identify the output of a loop that records failures and continues.
 
-## Summary
+## Preserve the exception information needed by the report
 
 - A `try` block runs code that may raise an exception. The first matching `except` clause handles it.
 - A clause matches the named class and its subclasses. A tuple of classes lists several types.

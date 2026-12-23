@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "The Python Tutorial: Classes"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Method Objects", "Usually, a method is called right after it is bound", "it is a method object"]
   - url: https://docs.python.org/3/reference/datamodel.html
     title: "The Python Language Reference: Data model"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Method Objects", "Typical implementations create a new instance of the class"]
 review:
   expert: { by: "", date: "" }
@@ -22,13 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## An instance method is called without a receiver
 
 A logistics company tracks parcels. The first version of the code has a function called `add_scan(parcel, location)` that appends a scan record to a list. Every caller must pass the parcel object in the right position, and the function has no clear home. A new developer writes `parcel.add_scan("Depot 4")` and gets a `TypeError` that says the function takes two arguments but received one. The developer asks why the parcel object is not passed in automatically.
 
 The answer is that the method is defined in the class, and Python passes the instance as the first argument when the method is called through the instance. This lesson explains how instance methods are defined, called and bound, so that the call in the logistics code works as intended.
 
-## What you need to know
+## Bound methods and explicit instance arguments
 
 ### Defining an instance method
 
@@ -71,7 +71,7 @@ Calling the method through the class passes the instance explicitly. `Parcel.add
 
 An instance method can have default parameters, like any function. A method returns `None` unless it has a `return` statement. Reviewers often look for missing returns, because a method that changes state and returns nothing can still be correct.
 
-## How it works in practice
+## Compare a bound call with the function on the class
 
 The following example follows the logistics case. It shows the instance call, the explicit class call and a bound method.
 
@@ -142,7 +142,29 @@ Inside `add_scan`, the expression `self.count()` finds `count` through the class
 
 The reviewer should check that the method name is spelled the same way in both places, and that the called method exists on the instance. A typo such as `self.cont()` is not caught until that line runs, so tests should exercise every method that calls another one.
 
-## Common pitfalls
+## Inspect receiver binding before invoking a method
+
+The [method objects tutorial](https://docs.python.org/3/tutorial/classes.html#method-objects) explains why calling an instance method as `x.f()` is equivalent to passing the instance to the function on the class. The [data model](https://docs.python.org/3/reference/datamodel.html#instance-methods) describes the bound receiver and underlying function. Apply both references to a status formatter.
+
+```python
+class Status:
+    def __init__(self, code):
+        self.code = code
+
+    def format(self, prefix):
+        return f"{prefix}:{self.code}"
+
+status = Status("READY")
+method = status.format
+assert method.__self__ is status
+assert method.__func__ is Status.format
+assert method("batch") == Status.format(status, "batch") == "batch:READY"
+print(method("batch"))
+```
+
+Retrieving `status.format` creates a bound method that remembers the receiver. Calling `method("batch")` passes that receiver automatically and uses the string as the second parameter. Calling the function through the class requires supplying the receiver explicitly. If a team stores a callback, check whether the API expects a bound method of no additional receiver argument or a function that still needs one. Confusing the two forms can produce a missing or unexpected argument error even when the method name exists.
+
+## Check how the instance is supplied
 
 - **Forgetting the first parameter in the definition.** `def add_scan(location):` inside a class lets the instance take the place of `location`, and the call then fails with a `TypeError`.
 - **Calling a method on the class without an instance.** `Parcel.add_scan("Depot 4")` fails, because no instance is passed as `self`.
@@ -150,14 +172,14 @@ The reviewer should check that the method name is spelled the same way in both p
 - **Forgetting to return a value.** A method that should return a count returns `None` by default. Check the expected result in tests.
 - **Assuming that `self` is a keyword.** The name `self` is a convention. Any name works, but every reader expects `self`, so keep it.
 
-## Exam focus
+## Trace bound methods and explicit instance arguments for the exam
 
 - Identify the first parameter of an instance method and the object it receives.
 - Predict the result of an instance call, a class call with an explicit instance, and a bound method call.
 - Explain the difference between reading a method and calling it.
 - Recognise a missing `self` parameter or a missing instance in a call that will raise an error.
 
-## Summary
+## Review the bound methods and explicit instance arguments contract
 
 - An instance method receives the instance as its first parameter.
 - Calling a method through an instance passes the instance automatically.

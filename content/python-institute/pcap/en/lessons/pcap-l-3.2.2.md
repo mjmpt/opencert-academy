@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/stdtypes.html#str.isalpha
     title: "str.isalpha (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["are alphabetic and there is at least one character"]
   - url: https://docs.python.org/3/library/stdtypes.html#str.isdigit
     title: "str.isdigit (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Digits include decimal characters and digits that need special handling"]
   - url: https://docs.python.org/3/library/stdtypes.html#str.isidentifier
     title: "str.isidentifier (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["valid identifier according to the language definition"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## Valid all-digit product codes are rejected
 
 A customer portal accepts a product code of exactly eight characters, made of uppercase letters and digits, and a quantity that must be a positive whole number. A tester sends the code "12345678" and the portal rejects it, although the team's specification allows it. Another tester sends an empty quantity, and the portal accepts it, then stores zero. Both defects come from the same place: the validation uses the `str` classification methods without knowing their exact rules. This lesson explains how each `is...()` method decides its answer, which results surprise people, and how to combine the checks into a validator.
 
-## What you need to know
+## Which characters satisfy each string classifier
 
 ### The classification methods
 
@@ -73,7 +73,7 @@ The method `isupper()` returns `True` only when the string has at least one case
 
 A validator usually combines several checks with `and`. Each check handles one rule, and the order matters: the length check comes first, so that later checks run only on strings of the right size. Use `isalnum()` for "letters and digits only", and add `isupper()` only when the code must contain at least one letter. The next section shows the complete validator.
 
-## How it works in practice
+## Apply classification to codes and quantities
 
 The first validator checks product codes against the rules. It treats uppercase as a requirement only for codes that contain letters.
 
@@ -137,7 +137,25 @@ for word in ["report_1", "1report", "class", "my name"]:
 
 The output is `report_1 True`, `1report False`, `class True` and `my name False`. The keyword `class` passes the check because it has the form of an identifier. It is still illegal as a variable name, so a validator for variable names must also check `keyword.iskeyword()`.
 
-## Common pitfalls
+## Check a decimal rule that accepts only ASCII digits
+
+The [string decimal reference](https://docs.python.org/3/library/stdtypes.html#str.isdecimal) uses Arabic-Indic digits to illustrate which Unicode characters the method accepts. The [ASCII predicate reference](https://docs.python.org/3/library/stdtypes.html#str.isascii) explains the independent ASCII test. The example combines both to enforce a training contract for an eight-digit external reference.
+
+```python
+def valid_reference(text):
+    return len(text) == 8 and text.isascii() and text.isdecimal()
+
+assert valid_reference("12345678") is True
+assert valid_reference("") is False
+assert "١٢٣٤٥٦٧٨".isdecimal() is True
+assert valid_reference("١٢٣٤٥٦٧٨") is False
+assert valid_reference("1234²678") is False
+print(valid_reference("00004210"))
+```
+
+The output is `True`, and the leading zeros remain in the identifier text. Length alone permits Unicode digits. Decimal classification alone also permits them. The combination checks the file format's specific alphabet and length. If the upstream system permits all Unicode decimal digits, omit the ASCII requirement and test the corresponding boundary. An identifier is distinct from a quantity. A numeric parser can accept digital values while removing leading zeros, which could break a lookup for textual references.
+
+## Make the accepted alphabet explicit
 
 - **Expecting `isupper()` to pass for digits.** It needs at least one cased character. Test the letters separately when letters are optional.
 - **Forgetting that the empty string fails most checks.** A validator must handle empty input before it relies on any check.
@@ -145,7 +163,7 @@ The output is `report_1 True`, `1report False`, `class True` and `my name False`
 - **Trusting `isidentifier()` for variable names.** Keywords such as `class` pass it. Check `keyword.iskeyword()` as well.
 - **Treating `isascii()` as a validity check for letters.** It returns `True` for the empty string and says nothing about letters.
 
-## Exam focus
+## Compare classifier results for the exam
 
 - Predict the result of an `is...()` method for a string with digits, letters, spaces or no characters at all.
 - Explain why `isupper()` is `False` for a string with digits only.
@@ -153,7 +171,7 @@ The output is `report_1 True`, `1report False`, `class True` and `my name False`
 - Recognize that keywords pass `isidentifier()`.
 - Write a validator that combines length, character-class and case checks in a safe order.
 
-## Summary
+## Test boundary characters and empty input
 
 - The `is...()` methods test the whole string and return `True` or `False`.
 - Most of them return `False` for the empty string, and `isascii()` returns `True` for it.

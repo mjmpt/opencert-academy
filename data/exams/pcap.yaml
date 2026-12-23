@@ -1,6 +1,7 @@
 # Python Institute (OpenEDG), exam PCAP-31-04. Facts read on 2026-12-05 from pythoninstitute.org/pcap and pythoninstitute.org/pcap-exam-syllabus.
 exams:
   - id: pcap
+    archetype: dev-code
     vendor: Python Institute (OpenEDG)
     name: "PCAP: Certified Associate Python Programmer"
     code: PCAP-31-04

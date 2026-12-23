@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/reference/compound_stmts.html
     title: "Compound statements (Python language reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["An OR pattern matches each of its subpatterns in turn", "A mapping pattern contains one or more key-value patterns", "A class pattern represents a class and its positional and keyword arguments"]
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "More Control Flow Tools (Python tutorial)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["match Statements"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Perform structural pattern matching with"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## Event records arrive through several compatible formats
 
 A platform team receives webhook events from the build server. Each event is a dictionary. A deploy event has a type, an environment and extra fields such as a build number. An alert event has a type and a level. The team needs one routing function that sends production and staging deploys to the release channel, sends critical alerts to the on-call pager, and ignores everything else. A second service sends typed point objects, and the team wants a quadrant check that uses the same `match` style. The first version uses nested `if` statements and `dict.get` calls. This lesson shows how mapping, OR, AS and class patterns replace that code, and which syntax rules the reference puts on them.
 
-## What you need to know
+## Mapping, OR, AS, and class pattern constraints
 
 ### Mapping patterns
 
@@ -56,7 +56,7 @@ A class pattern names a class and then lists its keyword or positional arguments
 
 Built-in types such as `int` and `str` accept one positional subpattern that matches the whole subject. This is a special case that the reference describes separately.
 
-## How it works in practice
+## Route known mapping records and capture fields
 
 The first example routes webhook events. It uses mapping patterns, an OR pattern with an AS pattern, and a double star pattern.
 
@@ -138,7 +138,27 @@ The following snippet shows two rules that are checked when the code is compiled
 | AS `p as name` | any value that matches `p` | `name` for the whole subject | keep the value and its parts |
 | Class `Cls(attr=p)` | an instance of `Cls` with the attributes | captures in subpatterns | typed objects |
 
-## Common pitfalls
+## Match a mapping with extra keys without losing the source
+
+The [Python matching reference](https://docs.python.org/3/reference/compound_stmts.html#mapping-patterns) specifies that a mapping pattern tests the listed keys. The [AS pattern rules](https://docs.python.org/3/reference/compound_stmts.html#as-patterns) let a successful pattern also bind the whole subject. Adapt those features to a record with additional metadata.
+
+```python
+def label(event):
+    match event:
+        case {"state": ("open" | "ready"), "id": number} as source:
+            return number, len(source)
+        case _:
+            return None
+
+assert label({"state": "ready", "id": 18, "owner": "ops"}) == (18, 3)
+assert label({"state": "closed", "id": 18}) is None
+assert label({"state": "ready"}) is None
+print(label({"state": "open", "id": 18}))
+```
+
+The first match captures the numeric identifier and the whole mapping, including the extra owner field. A mapping lacking the required ID fails the pattern. The state must satisfy one of the two literal alternatives, while the identifier is a capture even if its value has an unexpected type. If the application also requires an integer ID, add a guard or a suitable nested pattern and test that rule independently. Match success supports a known shape and value constraint. A general schema may require additional checks.
+
+## Verify what a successful mapping pattern captures
 
 1. **Expecting a mapping pattern to match an exact dictionary.** Extra keys are allowed. Use `**rest` only when you need the extra keys.
 2. **Binding different names in OR alternatives.** Each alternative must bind the same names, or the code will not compile.
@@ -146,14 +166,14 @@ The following snippet shows two rules that are checked when the code is compiled
 4. **Forgetting the attribute name in a class pattern.** `Point(0, 0)` uses positional arguments that depend on `__match_args__`. Keyword patterns such as `Point(x=0, y=0)` read the attributes directly and are easier to check.
 5. **Assuming a guard applies to every alternative.** A guard belongs to the whole case clause. It is evaluated after the full pattern matches, and it does not repeat for each OR alternative.
 
-## Exam focus
+## Trace mapping, or, as, and class pattern constraints for the exam
 
 - Decide whether a mapping pattern matches a given dictionary, including the rule about extra keys.
 - Trace an OR pattern with an AS pattern and show which value the name receives.
 - Recognise the `SyntaxError` for OR alternatives that bind different names, and for duplicate literal keys.
 - Predict the result of a class pattern with keyword arguments, including a failed guard.
 
-## Summary
+## Review the mapping, or, as, and class pattern constraints contract
 
 - A mapping pattern matches when every named key is present and its pattern matches. Extra keys are allowed.
 - A double star pattern collects the other keys. It must be last, and only one may appear.

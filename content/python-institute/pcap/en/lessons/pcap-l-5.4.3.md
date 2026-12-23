@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/pathlib.html
     title: "pathlib: Object-oriented filesystem paths (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["The slash operator helps create child paths", "If the argument is an absolute path, the previous path is ignored.", "The children are yielded in arbitrary order"]
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["'x' for exclusive creation, and 'a' for appending"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Navigate and manipulate the filesystem using pathlib"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A cleanup job needs predictable paths
 
 A backup script keeps one folder per day under a `reports` folder. Each day it writes a summary file and a binary image of the dashboard. A cleanup step must list the files that exist for the current month, read the summaries and print their first line. The first version builds paths by joining strings with `+` and `os.path.join` in several places. A bug appears when one configuration value starts with a slash. The path then points to the root of the disk, not to the `reports` folder, and the script writes a file in the wrong place. The team asks for a version that builds paths with `pathlib`, reads and writes text and bytes through path methods, and makes the relative and absolute cases clear.
 
-## What you need to know
+## Path objects and scoped filesystem operations
 
 ### Path objects
 
@@ -65,7 +65,7 @@ These methods open and close the file for you, so you do not need a `with` block
 
 The `mkdir()` method creates a directory. By default it raises `FileExistsError` if the directory already exists. With `exist_ok=True`, the call succeeds when the directory is already there.
 
-## How it works in practice
+## Create, replace, and inspect scratch files
 
 The first example creates a folder, writes a text summary, and reads it back.
 
@@ -136,7 +136,29 @@ The `lstrip` call removes the leading slash from the string before joining, so t
 | List a folder | `iterdir()` | arbitrary order, use `sorted()` |
 | Create a folder | `mkdir(exist_ok=True)` | fails on an existing folder unless `exist_ok` is true |
 
-## Common pitfalls
+## Verify the destination after a local rename
+
+The [pathlib basic-use examples](https://docs.python.org/3/library/pathlib.html#basic-use) use Path objects to navigate and read files. The [Path.rename reference](https://docs.python.org/3/library/pathlib.html#pathlib.Path.rename) gives the renamed Path return and documents destination behavior. Use a fresh directory for this move so nothing outside the example can be overwritten.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as work:
+    reports = Path(work) / "reports"
+    reports.mkdir()
+    candidate = reports / "candidate.txt"
+    candidate.write_text("verified", encoding="utf-8")
+    final = candidate.rename(reports / "approved.txt")
+    assert not candidate.exists()
+    assert final.read_text(encoding="utf-8") == "verified"
+    assert final.name == "approved.txt"
+    print(final.name)
+```
+
+This fixture avoids a collision by starting with an absent destination. It explicitly builds both paths under the same scratch directory. A relative rename target is interpreted relative to the process's working directory, so an unqualified destination name could land outside the intended reports folder. Building the target from `reports` preserves the known location. Before using a rename to replace a real file, establish the target platform's collision behavior or use the documented operation matching the replacement policy. The assertions compare both names and the new contents so a move to an unintended directory cannot appear successful.
+
+## Resolve path operations inside the intended directory
 
 1. **Joining a string that starts with a slash.** The result is absolute, and the base folder is ignored.
 2. **Expecting iterdir to be sorted.** The order is arbitrary. Sort the names when the output must be stable.
@@ -144,14 +166,14 @@ The `lstrip` call removes the leading slash from the string before joining, so t
 4. **Expecting mkdir to succeed silently.** Without `exist_ok=True`, an existing folder raises `FileExistsError`.
 5. **Mixing up name and stem.** `name` keeps the suffix, and `stem` removes only the final suffix.
 
-## Exam focus
+## Trace path objects and scoped filesystem operations for the exam
 
 - Predict the result of joining two paths with the slash operator, including an absolute right side.
 - Distinguish relative and absolute paths, and state which one `is_absolute()` reports as absolute.
 - Choose the right `pathlib` method for reading or writing text or bytes.
 - Trace the output of `name`, `suffix`, `stem` and `parent` for a given path.
 
-## Summary
+## Review the path objects and scoped filesystem operations contract
 
 - `Path` objects represent files and folders, and `/` joins path parts.
 - An absolute right side replaces the left side when joining.
