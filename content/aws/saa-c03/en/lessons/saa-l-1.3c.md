@@ -10,24 +10,36 @@ origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
     title: "Locking objects with Object Lock"
-    checked: 2026-11-23
+    checked: 2026-12-23
     expect: ["object lock", "compliance mode"]
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html
     title: "Retaining multiple versions of objects with S3 Versioning"
-    checked: 2026-11-23
+    checked: 2026-12-23
     expect: ["versioning"]
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
     title: "Replicating objects within and across Regions"
-    checked: 2026-11-23
+    checked: 2026-12-23
     expect: ["replication"]
   - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
     title: "What is AWS Backup?"
-    checked: 2026-11-23
+    checked: 2026-12-23
     expect: ["backup plan", "vault"]
   - url: https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html
     title: "What is AWS Artifact?"
-    checked: 2026-11-23
+    checked: 2026-12-23
     expect: ["compliance"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object-lock-configuration.html
+    title: "Get the Object Lock configuration with AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-object-lock-configuration", "defaultretention"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html
+    title: "Configuring S3 Object Lock"
+    checked: 2026-12-23
+    expect: ["existing s3 bucket", "object lock"]
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html
+    title: "Continuous backups and point-in-time recovery"
+    checked: 2026-12-23
+    expect: ["snapshot backups", "point-in-time recovery"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -64,7 +76,7 @@ S3 gives several layers that are evaluated together:
 | Governance | Users with a special permission (`s3:BypassGovernanceRetention`) | Internal retention rules with a way out |
 | Compliance | Nobody, including the root user. The retention period cannot be shortened. | Regulations that require immutability |
 
-A **legal hold** is separate from retention periods. It prevents deletion until it is removed, and has no expiry date. **S3 Glacier Vault Lock** gives a similar lock for S3 Glacier vaults. S3 **lifecycle rules** move and expire objects, so that data is deleted when the retention period ends.
+A **legal hold** is separate from retention periods. It prevents deletion until it is removed, and has no expiry date. **S3 Glacier Vault Lock** gives a similar lock for S3 Glacier vaults. S3 **lifecycle rules** can transition objects and expire eligible versions. Expiring a current version can create a delete marker. Protected versions stay recoverable by version ID until their retention and any legal hold permit deletion.
 
 ### Backup and replication
 
@@ -74,7 +86,7 @@ Service-native options also matter:
 
 - **RDS automated backups** give point-in-time recovery inside the retention period (1 to 35 days) and **manual snapshots** stay until deleted.
 - **EBS snapshots** are incremental and stored in S3 behind the scenes. Amazon Data Lifecycle Manager automates them.
-- **DynamoDB** has on-demand backups and point-in-time recovery for the last 35 days.
+- **DynamoDB** has on-demand backups and point-in-time recovery for a configurable 1-to-35-day window.
 - **S3 Replication**: Cross-Region Replication (CRR) and Same-Region Replication (SRR) copy new objects asynchronously and need versioning on both buckets. Existing objects are copied with Batch Replication. Replication Time Control adds a 15-minute target for replication of most objects.
 
 ### Meeting compliance requirements
@@ -85,26 +97,26 @@ AWS shares responsibility: AWS certifies the infrastructure, and you must config
 
 Design for the bank:
 
-1. Create a bucket with versioning and Object Lock enabled at creation time. Set a default retention of seven years in Compliance mode.
+1. Enable versioning and Object Lock on a new general purpose bucket, or evaluate the documented procedure for an existing bucket. Set a default retention of seven years in Compliance mode.
 2. Turn on Block Public Access, bucket-owner-enforced ownership and SSE-KMS with a customer managed key.
 3. Configure CRR to a bucket in a second Region, with a replica key in that Region.
-4. Add a lifecycle rule that moves objects to S3 Glacier Flexible Retrieval after 90 days and expires current versions after the retention period ends.
-5. Create an AWS Backup plan for the RDS database: daily backup with 35-day retention, a copy to a vault in another Region and a locked vault.
+4. Configure lifecycle transitions after 90 days and define noncurrent version expiry separately. Verify that retained versions and legal holds survive the lifecycle policy.
+5. Use continuous backup with 35-day retention for the supported source database. Add a daily snapshot backup rule and copy it to a locked vault in the recovery Region. Treat the copy as a discrete recovery point.
 6. Download the AWS SOC and PCI reports from AWS Artifact for the auditors and map the bank's own controls in Audit Manager.
 
-Default retention can be set from the CLI:
+Adapted from the AWS CLI `get-object-lock-configuration` example. Use a versioned general purpose training bucket that already has Object Lock enabled. Supply its actual account ID. The command displays the bucket default without changing retention or accessing individual objects.
 
 ```bash
-aws s3api put-object-lock-configuration --bucket loan-records-prod \
-  --object-lock-configuration '{"ObjectLockEnabled":"Enabled","Rule":{"DefaultRetention":{"Mode":"COMPLIANCE","Years":7}}}'
+aws s3api get-object-lock-configuration \
+  --bucket amzn-s3-demo-bucket \
+  --expected-bucket-owner 111122223333 \
+  --query 'ObjectLockConfiguration.{Enabled:ObjectLockEnabled,Mode:Rule.DefaultRetention.Mode,Years:Rule.DefaultRetention.Years}' \
+  --output json
 ```
 
-Point-in-time restore of the mistaken update:
+For the bank configuration, expect `Enabled`, `COMPLIANCE` and `7`. A missing default field means the reviewer must investigate the bucket rule. Verify an individual object version separately because explicit version-level settings can take precedence. Approve an enforcement change only after verifying the regulation, testing with short-lived data and confirming who controls the replica encryption key for the full retention period.
 
-```bash
-aws rds restore-db-instance-to-point-in-time --source-db-instance-identifier loans-db \
-  --target-db-instance-identifier loans-db-restore --restore-time 2026-11-20T09:15:00Z
-```
+In a recovery rehearsal, record the selected timestamp, the actual completion time and the first known-good transaction. If the copied snapshot is from 01:00 and the mistaken update happened at 14:00, use source continuous backup to restore to a valid time before 14:00 when that source is available. If the source Region is unavailable, the 01:00 copy has a different recovery point. Test both recovery paths and write down both measured outcomes.
 
 ## Common pitfalls
 
