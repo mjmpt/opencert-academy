@@ -1,16 +1,32 @@
 ---
 id: cc-l-5.4
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.4]
 lang: zh-hans
 title: "资产保护：资产清点、所有权、物理安全与安全处置"
 summary: "组织如何保护自身资产：建立并维护资产清单、指定资产所有者、评估资产价值与分类、实施物理防护（场地、机房、设备）以及从采购到报废的全程安全管控。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/asset
+    title: "Asset (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["asset"]
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-24
+    expect: ["cybersecurity framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 退役服务器硬盘等待安全销毁
 一家工程咨询公司无法回答客户在审计中提出的问题："究竟有多少台笔记本电脑存有我们的项目数据，它们现在在哪里？"财务部门有一份采购清单，IT 部门有一份电脑目录，而行政设施团队另有一份门禁卡名单。在审计期间，有人在出租车上捡到一台笔记本电脑却查不到属于谁，而机房的门还被一个灭火器顶着保持敞开。总经理要求安全官立即将资产保护工作纳入规范管理。
+:::
 
-## 核心知识
+## 通过资产清册、责任人、物理控制与处置保护资产
 
 ### 什么是资产
 
@@ -74,9 +90,57 @@ summary: "组织如何保护自身资产：建立并维护资产清单、指定�
 
 软件同样属于资产。跟踪已安装软件及其许可证有助于及时发现不再获得安全更新的未经授权或已停止支持的程序，同时避免因使用无证软件带来的法律风险。
 
-## 实践运作方式
+```oca-lab
+{
+  "id": "cc-l-5-4-asset-disposal",
+  "type": "branch",
+  "title": "为退役存储介质选择安全处置路径",
+  "prompt": "财务团队退役三块曾存放机密薪资记录的加密硬盘。请决定处置方案。",
+  "trademark": "依据 ISC2 Certified in Cybersecurity (CC) 考试大纲构建的浏览器模拟。ISC2 与 Certified in Cybersecurity 为 ISC2, Inc. 的商标。OpenCert Academy 与 ISC2 无关联。",
+  "start": "classify",
+  "nodes": {
+    "classify": {
+      "prompt": "硬盘含机密数据且不再复用。处置步骤应遵循什么？",
+      "choices": [
+        {
+          "label": "依据数据分类策略执行经批准的净化或物理销毁并保留证明",
+          "next": "inventory",
+          "verdict": "best",
+          "outcome": "机密数据变为不可恢复并形成可审计记录",
+          "explain": "处置强度必须匹配数据敏感度并产生可核验凭据。"
+        },
+        {
+          "label": "快速格式化硬盘后放入普通办公回收箱",
+          "verdict": "avoid",
+          "outcome": "机密薪资记录仍可能被恢复",
+          "explain": "普通格式化无法安全净化敏感存储介质。"
+        }
+      ]
+    },
+    "inventory": {
+      "prompt": "销毁服务商已出具销毁证明。如何闭环资产生命周期？",
+      "choices": [
+        {
+          "label": "更新资产清册记录并附上销毁证明留档备查",
+          "verdict": "best",
+          "outcome": "资产归属、处置状态与合规证据保持一致",
+          "explain": "准确的清册证明退役资产不再暴露或失控。"
+        },
+        {
+          "label": "在清册表格中继续将其标记为使用中",
+          "verdict": "avoid",
+          "outcome": "审计人员无法核对物理资产与书面记录",
+          "explain": "资产清册必须在整个退役过程中反映真实状态。"
+        }
+      ]
+    }
+  }
+}
+```
 
-安全官制定的管控方案如下：
+## Match sanitization method to media sensitivity and reuse
+
+The security officer's plan:
 
 ```text
 Inventory
@@ -103,25 +167,29 @@ Retirement: certified wipe or shredding; certificate linked to asset record
 
 通过每月对账核查，团队在网络上发现了 9 台未登记在册的设备，其中包括某个项目组私自购买用于共享大文件的个人 NAS。团队随后将其替换为受管且经批准的文件共享服务。
 
-## 常见误区
+:::predict 捐赠退役办公笔记本电脑前，为何只清空回收站是不够的？
+简单删除通常仍会在存储介质上保留可恢复数据，复用或废弃前必须执行净化或物理销毁。
+:::
 
+:::warning 避免仅凭简单文件删除就丢弃退役设备
 - **财务、IT 和行政各保留一套互不匹配的清单。**
 - **资产没有明确的责任所有者。**
 - **在资产盘点中遗漏云资源和软件资产。**
 - **数字控制严密但物理防护松懈**，例如机房门长期敞开。
 - **每年仅更新一次资产清单。**
+:::
 
-## 考试重点
-
+:::exam-lens 为每类资产选择合适的物理控制和处置方式
 - 说明为什么资产清单是安全基础，以及它应记录哪些字段。
 - 描述资产所有权、价值评估和分类分级机制。
 - 描述覆盖场地、机房和设备的物理安全控制措施。
 - 描述资产全生命周期（含丢失和报废处置）的安全管理要求。
 
-## 总结
+核心要点:
 
 - 资产涵盖硬件、软件、数据、云资源、设施和人员。
 - 准确、自动化且定期对账的资产清单是其他控制措施的基石。
 - 资产所有者负责决定密级分类并承担剩余风险。
 - 物理控制层层递进，覆盖周界、出入口、安全区域、环境和终端设备。
 - 从采购到经过验证的清理销毁，全程对资产实施安全管控。
+:::

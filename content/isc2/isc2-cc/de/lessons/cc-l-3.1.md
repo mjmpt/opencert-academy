@@ -1,16 +1,35 @@
 ---
 id: cc-l-3.1
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-3.1
 lang: de
-title: "Identitätslebenszyklus: Joiner, Mover, Leaver und Zugriffsüberprüfungen"
-summary: "Wie eine Identität über ihren gesamten Lebenszyklus hinweg erstellt, geprüft, bereitgestellt, geändert und entfernt wird (Joiner, Mover, Leaver), wie privilegierte und Dienstkonten verwaltet werden und warum regelmäßige Zugriffsüberprüfungen Lücken in den Prozessen aufdecken."
+title: 'Identitätslebenszyklus: Joiner, Mover, Leaver und Zugriffsüberprüfungen'
+summary: Wie eine Identität über ihren gesamten Lebenszyklus hinweg erstellt, geprüft, bereitgestellt, geändert und entfernt wird (Joiner, Mover, Leaver), wie privilegierte und Dienstkonten verwaltet werden und warum regelmäßige Zugriffsüberprüfungen Lücken in den Prozessen aufdecken.
+sources:
+- url: https://csrc.nist.gov/glossary/term/identity_proofing
+  title: Identity proofing (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - identity proofing
+- url: https://csrc.nist.gov/glossary/term/provisioning
+  title: Provisioning (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - provisioning
+- url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+  title: SP 800-63-4, Digital Identity Guidelines (NIST)
+  checked: 2026-11-24
+  expect:
+  - digital identity
 ---
 
-## Szenario
-
+:::brief Abteilungswechsel hinterlässt veraltete Admin-Rechte
 Die interne Revision eines Krankenhauses prüft eine Stichprobe von 50 Benutzerkonten. Sieben gehören Personen, die das Haus vor Monaten verlassen haben, darunter ein externer Dienstleister, dessen VPN-Konto noch letzte Woche verwendet wurde. Eine Pflegekraft, die von der Notaufnahme in die Radiologie gewechselt ist, hat weiterhin vollen Zugriff auf Patientenakten der Notaufnahme. Und niemand kann sagen, wem ein Konto namens „svc_lab_export“ mit Domänenadministratorrechten gehört. Der CIO beauftragt das Identitätsteam, den Identitätslebenszyklus vor dem externen Audit in drei Monaten durchgängig zu bereinigen.
+:::
 
-## Was Sie wissen müssen
+## Joiner, Mover, Leaver und Zugriffsüberprüfungen steuern
 
 ### Was ein Identitätslebenszyklus ist
 
@@ -86,7 +105,7 @@ Das Identitätsverzeichnis sollte alle Kontotypen erfassen, da jeder einen eigen
 
 Ein vierteljährlicher Bericht über jeden Typ mit Anzahl und Verantwortlichen zeigt schnell ungeplantes Wachstum.
 
-## So funktioniert es in der Praxis
+## Privilege Creep bei menschlichen und technischen Identitäten verhindern
 
 Der Plan des Identitätsteams:
 
@@ -117,25 +136,29 @@ Bevor die Automatisierung startet, führt das Team eine einmalige Bereinigung du
 
 Beim externen Audit zeigt das Team den HR-gesteuerten Ablauf, den Bereinigungsbericht und die erste vierteljährliche Zugriffsüberprüfung mit Freigaben der Führungskräfte. Eine Stichprobe von zehn Ausgetretenen belegt, dass alle Konten innerhalb einer Stunde nach dem Austritt deaktiviert wurden.
 
-## Häufige Fehler
+:::predict Eine Person wechselt von der Finanzabteilung ins Marketing. Was sollte mit ihren Finanzrechten geschehen?
+Nicht mehr benötigte Finanzrechte sollten umgehend entzogen werden, sobald die neuen Marketingrechte eingerichtet sind.
+:::
 
+:::warning Neue Rollenrechte nicht ohne Entzug alter Rechte vergeben
 - **Zugriffsrechte eines Kollegen kopieren**, wenn jemand neu startet, wodurch übermäßige Rechte weitergegeben werden.
 - **Alte Rechte bei internen Wechseln nicht entfernen.**
 - **Langsame Bearbeitung von Austritten**, besonders bei externen Dienstleistern.
 - **Dienstkonten ohne Verantwortlichen** und mit Administratorrechten.
 - **Zugriffsüberprüfungen blind abnicken**, statt sie sorgfältig zu prüfen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Lebenszykluslücken bei Wechsel und Austritt erkennen
 - Den Identitätslebenszyklus beschreiben: Identitätsprüfung, Provisioning, Änderungen und Deprovisioning.
 - Joiner, Mover, Leaver sowie Privilege Creep erklären.
 - Schutzmaßnahmen für privilegierte Konten und Dienstkonten beschreiben.
 - Den Zweck regelmäßiger Zugriffsüberprüfungen erklären.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - Identitäten werden erstellt, geprüft, bereitgestellt, geändert und wieder entfernt.
 - Das Prinzip der geringsten Rechte gilt ab dem ersten Tag.
 - Mover müssen alte Rechte verlieren; Leaver müssen zeitnah deaktiviert werden.
 - Privilegierte Konten und Dienstkonten brauchen Verantwortliche, MFA, enge Grenzen und regelmäßige Prüfungen.
 - Zugriffsüberprüfungen und HR-gesteuerte Automatisierung halten Berechtigungen dauerhaft korrekt.
+:::

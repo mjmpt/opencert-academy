@@ -10,19 +10,23 @@ origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/glossary/term/configuration_management
     title: "Configuration management (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["configuration management"]
   - url: https://csrc.nist.gov/glossary/term/patch_management
     title: "Patch management (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["patch management"]
   - url: https://csrc.nist.gov/glossary/term/log_management
     title: "Log management (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["log management"]
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-12-23
+    expect: ["enterprise patch management"]
   - url: https://csrc.nist.gov/glossary/term/security_information_and_event_management
     title: "Security information and event management (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["security information and event management"]
 review:
   expert: { by: "", date: "" }
@@ -30,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Unapproved firewall edit triggers an outage during peak hours
 A logistics company is hit by ransomware through a VPN appliance that had a known critical flaw. The patch had been available for seven weeks. During the investigation, the team finds that nobody knew which firmware the appliance ran, a colleague had changed its admin settings without a ticket, and the appliance's logs rotated after 24 hours, so the first days of the attack were lost. The new operations security lead is asked to fix the basics so the next attack is either stopped or visible.
+:::
 
-## What you need to know
+## Coordinate hardening, patching, change management, and logging
 
 ### Hardening
 
@@ -107,7 +111,7 @@ A **SIEM (security information and event management)** system collects logs from
 
 Security tools can fail silently. An agent stops sending logs, a scanner loses its credentials, a SIEM rule breaks after an update. Good operations teams watch the health of their own tools: alerts when a log source goes quiet for more than an hour, a weekly report of scanner coverage, and a check that every new server appears in the SIEM. Attackers often try to disable logging early, so a log source that suddenly goes quiet can itself be a sign of an incident.
 
-## How it works in practice
+## Preserve baselines and centralized audit trails
 
 The operations lead's program:
 
@@ -117,6 +121,7 @@ Hardening: baseline per type (Windows server, Linux, network appliance)
   - Defaults changed, unused services off, admin access from jump host only
   - Drift check weekly; alerts to the owner
 Patching SLAs
+  - These deadlines are this organization’s risk-based targets, not universal NIST deadlines
   - Critical + internet-facing or actively exploited: 72 hours (emergency change)
   - Critical internal: 14 days; High: 30 days; others: next monthly cycle
   - Verification scan after each cycle; exceptions need compensating control
@@ -137,26 +142,34 @@ With the inventory, the vulnerable VPN appliance would have been listed with its
 
 After two months, the time to patch critical internet-facing flaws drops from 49 days to 3. The drift tool finds 12 servers with old TLS settings, which are fixed through standard changes.
 
-## Common pitfalls
+Build a repeatable operational rhythm that links vulnerability discovery, patch testing, baseline drift checks, and change tickets. Before rolling out a risky update, verify that the rollback steps work and confirm how monitoring will detect unexpected errors immediately after deployment. Forward authentication, firewall, and configuration change logs to a tamper-resistant central platform with synchronized timestamps so investigators can reconstruct events reliably across hosts. Routine discipline in hardening, patching, and logging prevents many incidents outright and dramatically shortens investigation time when an unexpected failure occurs during production hours.
 
+For the VPN appliance, the security lead verifies the actual model and firmware against the vendor advisory before scheduling work; an inventory entry alone can be stale. The change ticket records the affected service, approved maintenance window, tested backup, recovery steps, business owner, and approver. The technician first applies the update to a representative non-production unit when available, then stages the production change and checks VPN availability, administrator access, and authentication logs. After deployment, confirm the reported firmware version, run the organization’s vulnerability check again, and compare the appliance’s configuration with its approved baseline. Confirm that its log source is still sending events with synchronized timestamps and that expected test events reach the SIEM. Keep the vendor release note, ticket, verification output, and any exception together. NIST SP 800-40 Rev. 4 describes enterprise patch management as identifying, prioritizing, acquiring, installing, and verifying patches; it does not prescribe one deadline for every organization. The 72-hour, 14-day, and 30-day values above are this company’s chosen targets and should be adjusted through documented risk decisions and applicable obligations.
+
+:::predict Why should security logs be forwarded to a centralized system instead of stored only on the local server?
+Centralized logging supports correlation across systems and protects logs from local deletion or tampering if a server is compromised.
+:::
+
+:::warning Avoid emergency changes without rollback plans or records
 - **No complete inventory**, so some systems are never patched.
 - **Patching without verifying** installation.
 - **Emergency changes with no record afterwards.**
 - **Logs kept only on the device**, where attackers can delete them.
 - **Collecting logs nobody reviews.**
+:::
 
-## Exam focus
-
+:::exam-lens Identify what strong change management prevents
 - Describe hardening and secure baselines.
 - Describe the patch management process and prioritization.
 - Explain configuration management and drift detection.
 - Describe change management steps and change types.
 - Explain log management good practice and the role of a SIEM.
 
-## Summary
+Key takeaways:
 
 - Hardening shrinks the attack surface using secure baselines.
 - Patch management needs inventory, prioritization, testing, deployment and verification.
 - Configuration management keeps systems at an approved baseline.
 - Change management assesses, approves and records changes.
 - Central, time-synced, protected logs feed a SIEM for detection and investigation.
+:::

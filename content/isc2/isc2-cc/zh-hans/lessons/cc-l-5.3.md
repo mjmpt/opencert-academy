@@ -1,16 +1,32 @@
 ---
 id: cc-l-5.3
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.3]
 lang: zh-hans
 title: "事件响应：准备、检测、遏制、恢复与经验总结"
 summary: "什么是安全事件，从准备、检测与分析、遏制、根除与恢复到事后复盘的事件响应生命周期，以及支撑事件响应运作的角色、沟通和证据处理。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/incident
+    title: "Incident (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["incident"]
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)"
+    checked: 2026-11-24
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 勒索软件告警触发协调事件响应
 周二上午 08:40，一家区域性保险经纪公司的服务台接到三个求助电话：共享文件夹中的文件出现了奇怪的扩展名，并且出现了一个索要赎金的文本文件。到 09:30，更多部门受到波及。现场无人知道由谁负责指挥，有人直接关闭了一台文件服务器（导致内存证据丢失），而 CEO 竟然是从客户口中才得知此事。系统恢复后，董事会要求安全负责人建立真正有效的事件响应能力。
+:::
 
-## 核心知识
+## 遵循准备、检测、遏制、恢复与复盘流程
 
 ### 事件与安全事件
 
@@ -77,9 +93,57 @@ NIST 指南（SP 800-61）如今将事件响应与网络安全框架（CSF）功
 
 那些险些演变为安全事件的异常情况（例如员工差一点就打开的钓鱼邮件）同样值得进行简短复盘。它们能够以零实际损失的代价暴露防护薄弱点。
 
-## 实践运作方式
+```oca-lab
+{
+  "id": "cc-l-5-3-ir-triage",
+  "type": "branch",
+  "title": "分诊处置活动中的终端失陷",
+  "prompt": "告警报告财务工作站出现可疑外联信标与快速文件加密。请选择事件响应步骤。",
+  "trademark": "依据 ISC2 Certified in Cybersecurity (CC) 考试大纲构建的浏览器模拟。ISC2 与 Certified in Cybersecurity 为 ISC2, Inc. 的商标。OpenCert Academy 与 ISC2 无关联。",
+  "start": "contain",
+  "nodes": {
+    "contain": {
+      "prompt": "加密可能向映射网络共享扩散。响应人员首先应做什么？",
+      "choices": [
+        {
+          "label": "在获得授权时保持开机以保留易失性证据，并将工作站隔离出网络",
+          "next": "lessons",
+          "verdict": "best",
+          "outcome": "阻止横向扩散同时保留供调查使用的取证数据",
+          "explain": "遏制可在不破坏根因分析所需证据的情况下限制损失。"
+        },
+        {
+          "label": "立即格式化硬盘并将笔记本电脑归还用户",
+          "verdict": "avoid",
+          "outcome": "取证信息丢失且入侵入口仍然敞开",
+          "explain": "过早抹除会掩盖攻击者进入方式以及其他主机是否受波及。"
+        }
+      ]
+    },
+    "lessons": {
+      "prompt": "根除并确认从干净备份恢复后，什么步骤完成事件生命周期？",
+      "choices": [
+        {
+          "label": "开展无指责复盘，更新安全控制和响应剧本",
+          "verdict": "best",
+          "outcome": "彻底关闭根因并提升未来响应就绪度",
+          "explain": "事后总结将发现转化为更强的预防和检测控制。"
+        },
+        {
+          "label": "既然系统已恢复上线，跳过复盘",
+          "verdict": "avoid",
+          "outcome": "相同弱点很可能再次引发事件",
+          "explain": "经验总结对持续改进安全能力至关重要。"
+        }
+      ]
+    }
+  }
+}
+```
 
-安全负责人建立的新响应体系如下：
+## Contain spread without destroying volatile forensic evidence
+
+The security lead's new setup:
 
 ```text
 IR plan approved by CEO; incident manager on call 24/7 (rota)
@@ -101,25 +165,29 @@ Out-of-band: phone tree and a separate messaging workspace
 
 六个月后，14:05 时 EDR 在一台 PC 上检测到勒索软件行为。SOC 于 14:12 远程隔离该终端并完成内存采集，事件经理于 14:40 向管理层通报情况。经查，入侵入口为一封钓鱼邮件附件，团队随即重置了该用户的密码并优化了邮件过滤规则。最终仅需重建这一台 PC，且经验总结报告将一种新的附件类型加入了拦截黑名单。
 
-## 常见误区
+:::predict 工作站正在发生勒索软件加密，第一步是否应立即擦除磁盘并重装系统？
+不是。应在清除与恢复前先隔离主机以遏制扩散，同时保留证据并评估影响范围。
+:::
 
+:::warning 避免在保全证据前抹除受感染主机
 - **第一时间直接断电关机**，导致易失性证据丢失，而实际上网络隔离就已足够。
 - **缺少明确的事件经理**，导致决策陷入僵局。
 - **从同样已被感染的备份中恢复系统。**
 - **系统恢复后便跳过经验总结阶段。**
 - **使用可能已被攻陷的企业邮箱协调应急响应。**
+:::
 
-## 考试重点
-
+:::exam-lens 在时间压力下正确排序事件响应步骤
 - 区分事件（event）、安全事件（incident）和数据泄露事件（breach）。
 - 排列事件响应各阶段的先后顺序，并掌握每个阶段的核心工作。
 - 描述遏制策略选择以及包括监管链在内的证据处理原则。
 - 识别事件响应中的各方角色以及沟通机制要求。
 
-## 总结
+核心要点:
 
 - 安全事件威胁 CIA 或违反安全策略，数据泄露事件则确认发生了未经授权的数据访问。
 - 响应阶段依次为：准备、检测与分析、遏制、根除、恢复和经验总结。
 - 在快速遏制的同时注意保全证据。
 - 角色分工、沟通路径和响应剧本必须在事件发生前就准备就绪。
 - 经验总结能将每一次事件转化为更完善的安全控制。
+:::

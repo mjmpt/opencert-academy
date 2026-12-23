@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Ransomware alert triggers a coordinated incident response
 At 08:40 on a Tuesday, the help desk of a regional insurance broker gets three calls: shared folders show files with a strange extension and a text file demanding payment. By 09:30 more departments are affected. Nobody knows who is in charge, someone switches off a file server (losing memory evidence), and the CEO hears about it from a customer. After recovery, the board asks the security lead to set up a real incident response capability.
+:::
 
-## What you need to know
+## Follow preparation, detection, containment, recovery, and lessons learned
 
 ### Events and incidents
 
@@ -93,7 +93,55 @@ Escalation rules say when an incident moves up a level, for example when a secon
 
 Events that almost became incidents, such as a phishing email that a user nearly opened, are worth a short review too. They show weaknesses without the cost of real damage.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "cc-l-5-3-ir-triage",
+  "type": "branch",
+  "title": "Triage an active endpoint compromise",
+  "prompt": "An alert reports suspicious outbound beaconing and rapid file encryption on a finance workstation. Choose the incident response steps.",
+  "trademark": "Browser simulation aligned to the ISC2 Certified in Cybersecurity (CC) exam outline. ISC2 and Certified in Cybersecurity are trademarks of ISC2, Inc. OpenCert Academy is not affiliated with ISC2.",
+  "start": "contain",
+  "nodes": {
+    "contain": {
+      "prompt": "Encryption may spread to mapped network shares. What should the responder do first?",
+      "choices": [
+        {
+          "label": "Isolate the workstation from the network while keeping it powered to preserve volatile evidence if authorized",
+          "next": "lessons",
+          "verdict": "best",
+          "outcome": "Lateral spread stops while forensic artifacts remain intact for investigation",
+          "explain": "Containment limits damage without destroying evidence needed to determine root cause."
+        },
+        {
+          "label": "Immediately format the drive and return the laptop to the user",
+          "verdict": "avoid",
+          "outcome": "Forensic evidence is lost and the entry vector stays open",
+          "explain": "Premature wiping hides how the attacker got in and whether other hosts are affected."
+        }
+      ]
+    },
+    "lessons": {
+      "prompt": "After eradication and verified recovery from clean backups, what completes the incident lifecycle?",
+      "choices": [
+        {
+          "label": "Run a blameless lessons-learned review and update controls and playbooks",
+          "verdict": "best",
+          "outcome": "The team closes root causes and improves future response readiness",
+          "explain": "Post-incident activity turns findings into stronger preventive and detective controls."
+        },
+        {
+          "label": "Skip the review since systems are back online",
+          "verdict": "avoid",
+          "outcome": "The same weakness remains likely to cause a repeat incident",
+          "explain": "Lessons learned are essential to continuous security improvement."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Contain spread without destroying volatile forensic evidence
 
 The security lead's new setup:
 
@@ -117,25 +165,31 @@ Out-of-band: phone tree and a separate messaging workspace
 
 Six months later, EDR flags ransomware behaviour on one PC at 14:05. The SOC isolates it remotely at 14:12, memory is captured, and the incident manager informs leadership by 14:40. The entry point was a phishing attachment; the user's password is reset and the mail filter rule improved. Only one PC is rebuilt, and the lessons-learned report adds a new attachment type to the block list.
 
-## Common pitfalls
+Keep incident response playbooks concise, accessible offline, and tested through tabletop exercises with legal, communications, and executive stakeholders. Define clear escalation criteria for high-impact scenarios such as ransomware, credential theft, or accidental AI data exposure so responders know when to notify leadership and external counsel. During an active event, maintain a timestamped decision log recording what was observed, which containment actions were taken, and who authorized them. Structured records protect both technical recovery and later regulatory reporting while giving the post-incident review factual evidence to strengthen controls.
 
+:::predict A workstation shows active ransomware encryption. Should the first step be erasing and reimaging the disk immediately?
+No. Isolate the host to contain spread while preserving evidence and assessing scope before eradication and recovery.
+:::
+
+:::warning Avoid wiping an infected host before preserving evidence
 - **Powering off systems first** and losing volatile evidence, when isolation would have been enough.
 - **No clear incident manager**, so decisions stall.
 - **Restoring from backups that are also infected.**
 - **Skipping lessons learned** once systems are back.
 - **Using compromised email** to coordinate the response.
+:::
 
-## Exam focus
-
+:::exam-lens Sequence incident response steps under time pressure
 - Distinguish events, incidents and breaches.
 - Put the incident response phases in order and know what each one does.
 - Describe containment choices and evidence handling, including chain of custody.
 - Identify incident response roles and communication needs.
 
-## Summary
+Key takeaways:
 
 - An incident threatens CIA or breaks policy; a breach confirms unauthorized data access.
 - Phases: preparation, detection and analysis, containment, eradication, recovery, lessons learned.
 - Contain quickly while preserving evidence.
 - Roles, communication paths and playbooks are set before incidents happen.
 - Lessons learned turn each incident into better controls.
+:::

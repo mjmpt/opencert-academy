@@ -1,16 +1,35 @@
 ---
 id: cc-l-2.3
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-2.3
 lang: de
-title: "Sicherheitsbewusstsein: Mitarbeitende schulen, Bedrohungen zu erkennen und zu melden"
-summary: "Warum Menschen sowohl Ziel als auch Verteidigungslinie sind, welche Social-Engineering-Techniken Angreifer nutzen (Phishing, Vishing, Pretexting, Tailgating und KI-generierte Fälschungen) und wie man ein Awareness-Programm aufbaut, das Verhalten ändert und messbar macht."
+title: 'Sicherheitsbewusstsein: Mitarbeitende schulen, Bedrohungen zu erkennen und zu melden'
+summary: Warum Menschen sowohl Ziel als auch Verteidigungslinie sind, welche Social-Engineering-Techniken Angreifer nutzen (Phishing, Vishing, Pretexting, Tailgating und KI-generierte Fälschungen) und wie man ein Awareness-Programm aufbaut, das Verhalten ändert und messbar macht.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+  title: SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program (NIST)
+  checked: 2026-11-24
+  expect:
+  - learning program
+- url: https://csrc.nist.gov/glossary/term/social_engineering
+  title: Social engineering (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - social engineering
+- url: https://csrc.nist.gov/glossary/term/phishing
+  title: Phishing (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - phishing
 ---
 
-## Szenario
-
+:::brief Deepfake-Anruf zielt auf eine Freigabe im Finanzbereich
 Eine Buchhaltungsmitarbeiterin eines Architekturbüros erhält einen Anruf von jemandem, der genau wie der geschäftsführende Partner klingt. Die Stimme erklärt, ein Kundenabschluss finde noch heute statt, und bittet um eine dringende Überweisung von 48.000 Euro auf ein neues Lieferantenkonto, „die Unterlagen folgen später“. Die Mitarbeiterin veranlasst die Zahlung. Die Stimme wurde mit einem KI-Werkzeug aus einem Konferenzvideo erzeugt. Das Büro verfügt über Virenschutz, eine Firewall und MFA, doch niemand hatte dem Personal erklärt, dass eine vertraute Stimme gefälscht sein kann. Die Partner bitten die IT-Sicherheitsleitung, ein Awareness-Programm aufzubauen, das diesen Vorfall verhindert hätte.
+:::
 
-## Was Sie wissen müssen
+## Security Awareness so gestalten, dass sich Verhalten ändert
 
 ### Warum Sicherheitsbewusstsein wichtig ist
 
@@ -79,7 +98,7 @@ Awareness wirkt am besten in Verbindung mit einfachen Verfahren, die Mitarbeiten
 
 Nicht jeder Angriff erfolgt über einen Bildschirm. Angreifer geben sich als Paketboten, Reinigungskräfte oder Handwerker aus, um in ein Gebäude zu gelangen, schauen beim Eingeben eines Passworts über die Schulter (**Shoulder Surfing**) oder durchsuchen Papiermüll nach Unterlagen (**Dumpster Diving**). Besucherverfahren, Ausweise, Clean-Desk-Richtlinien und Aktenvernichter bilden hier die Gegenmaßnahmen.
 
-## So funktioniert es in der Praxis
+## Schuldzuweisungsfreie Meldung von Phishing und AI-Ködern fördern
 
 Das Programm der Sicherheitsleitung:
 
@@ -105,25 +124,29 @@ Die erste Phishing-Simulation ergibt eine Klickrate von 21 % und eine Melderate 
 
 Als ein Architekt einräumt, auf einen echten Phishing-Link geklickt zu haben, bedankt sich die Sicherheitsleitung für die schnelle Meldung. Das Kontopasswort wird zurückgesetzt und das Gerät innerhalb einer Stunde überprüft. Schuldzuweisungen führen dazu, dass Menschen Fehler verbergen, was Angreifern mehr Zeit verschafft.
 
-## Häufige Fehler
+:::predict Warum sollten schnelle Meldungen verdächtiger Nachrichten auch bei Fehlalarm gelobt werden?
+Eine schuldzuweisungsfreie Meldekultur verkürzt die Erkennungszeit und verhindert, dass Angst echte Angriffe verbirgt.
+:::
 
+:::warning Strafende Schulungen vermeiden, die Meldungen unterdrücken
 - **Nur einmal im Jahr schulen und sonst nichts tun.** Kurze, häufige Erinnerungen sind wirksamer.
 - **Nur Klickraten messen** und das Meldeverhalten ignorieren.
 - **Mitarbeitende bloßstellen**, die bei Simulationen Fehler machen, was die Meldebereitschaft senkt.
 - **Kein Prüfverfahren** für Zahlungs- oder Datenanforderungen festlegen.
 - **Annehmen, dass eine vertraute Stimme oder ein Gesicht ein Beweis ist**, obwohl Deepfakes existieren.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Wirksame Awareness-Maßnahmen von Einmal-Präsentationen trennen
 - Social-Engineering-Techniken erkennen: Phishing, Spear Phishing, Whaling, Vishing, Smishing, Pretexting, Baiting und Tailgating.
 - Psychologische Druckmittel wie Dringlichkeit und Autorität erkennen.
 - Awareness, Training und Education voneinander abgrenzen.
 - Beschreiben, wie ein Awareness-Programm aufgebaut und gemessen wird.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - Social Engineering manipuliert Menschen; geschulte Mitarbeitende bilden eine zusätzliche Erkennungsebene.
 - Angreifer nutzen Dringlichkeit, Autorität, Angst und Vertrautheit.
 - Awareness richtet sich an alle, Training ist rollenbasiert und Education geht in die Tiefe.
 - Simulationen, einfache Meldewege und eine Kultur ohne Schuldzuweisungen fördern sichere Gewohnheiten.
 - Messen Sie Klickrate, Melderate sowie Zeit bis zur Meldung und prüfen Sie Anfragen über einen zweiten Kanal.
+:::

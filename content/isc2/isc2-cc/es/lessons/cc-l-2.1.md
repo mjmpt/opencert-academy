@@ -1,16 +1,31 @@
 ---
 id: cc-l-2.1
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-2.1
 lang: es
-title: "Planificación de gobierno, riesgo y cumplimiento (GRC)"
-summary: "Cómo una organización planifica el gobierno, el riesgo y el cumplimiento como un solo programa: definir roles y alcance, elegir un marco, relacionar los requisitos legales y contractuales con los controles, evaluar las brechas y registrar las evidencias para las auditorías."
+title: Planificación de gobierno, riesgo y cumplimiento (GRC)
+summary: 'Cómo una organización planifica el gobierno, el riesgo y el cumplimiento como un solo programa: definir roles y alcance, elegir un marco, relacionar los requisitos legales y contractuales con los controles, evaluar las brechas y registrar las evidencias para las auditorías.'
+sources:
+- url: https://www.nist.gov/cyberframework
+  title: Cybersecurity Framework (NIST)
+  checked: 2026-11-24
+  expect:
+  - cybersecurity framework
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)
+  checked: 2026-11-24
+  expect:
+  - risk assessments
 ---
 
-## Escenario
-
+:::brief Un nuevo asistente de AI activa una revisión GRC entre áreas
 Una farmacia en línea de tamaño mediano enfrenta tres exigencias en el mismo trimestre. Un regulador anuncia una inspección sobre cómo se protegen las recetas de los pacientes. El procesador de pagos con tarjeta envía su formulario anual de cumplimiento. Y la junta, tras leer sobre una filtración de un competidor, pregunta: "¿Cómo sabemos que somos lo bastante seguros?" Hoy, seguridad, legal y TI llevan cada uno sus propias hojas de cálculo, y el mismo control se describe de tres maneras distintas. Al nuevo analista de GRC se le pide planificar un solo programa que responda a las tres exigencias.
+:::
 
-## Lo que necesita saber
+## Integrar gobernanza, riesgo y cumplimiento en las operaciones
+
 ### Qué significa GRC
 
 **GRC** significa **gobierno, riesgo y cumplimiento** (en inglés, *governance, risk and compliance*). Las tres partes se planifican juntas porque dependen unas de otras:
@@ -78,7 +93,7 @@ Las nuevas regulaciones de IA y las preguntas de los clientes sobre el uso de la
 
 Los proveedores y los proveedores de nube también generan obligaciones y riesgos. Un programa de GRC incluye evaluaciones de proveedores antes de firmar contratos, cláusulas de seguridad y revisiones periódicas de los proveedores críticos.
 
-## Cómo funciona en la práctica
+## Gestionar excepciones, responsables y evidencias de cumplimiento
 
 El plan del analista de GRC:
 
@@ -108,25 +123,29 @@ Para el regulador, el analista exporta los controles relacionados con las normas
 
 Antes, el equipo de TI respondía tres veces al año la misma pregunta sobre cifrado, en tres formatos distintos. Ahora mantiene un solo elemento de evidencia para el control C-07 y lo actualiza cada trimestre. El tiempo ahorrado se dedica a corregir los 15 controles parciales.
 
-## Errores comunes
+:::predict Una empresa supera su auditoría anual, pero una herramienta de AI no aprobada filtra datos de clientes. ¿Qué brecha ilustra?
+El cumplimiento verifica una línea base en un momento dado, no la protección integral frente a riesgos emergentes ni herramientas no autorizadas.
+:::
 
+:::warning No equiparar listas de cumplimiento con seguridad completa
 - **Tratar el cumplimiento como seguridad.** Aprobar una auditoría no significa que la organización esté a salvo de las amenazas que enfrenta.
 - **Hojas de cálculo separadas para cada obligación**, lo que repite trabajo y genera respuestas contradictorias.
 - **No tener responsables nombrados** para los controles y los riesgos.
 - **Recoger evidencias solo antes de las auditorías**, lo que las vuelve obsoletas y estresantes.
 - **Olvidar los contratos** al listar las obligaciones.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Separar la supervisión de gobernanza de la ejecución diaria
 - Explicar cómo se relacionan el gobierno, la gestión de riesgos y el cumplimiento.
 - Describir los pasos para planificar un programa de GRC: alcance y roles, obligaciones, marco y controles, evaluación, monitoreo.
 - Explicar la relación de controles y por qué un solo control puede satisfacer muchos requisitos.
 - Reconocer el papel de las evidencias, las pruebas y los informes en el cumplimiento.
 
-## Resumen
+Puntos clave:
 
 - El GRC une el gobierno, la gestión de riesgos y el cumplimiento en un solo programa.
 - Empiece por el alcance, los roles y una lista de obligaciones.
 - Relacione los requisitos con un conjunto común de controles basado en un marco.
 - Evalúa riesgos y brechas, y luego remedia con responsables y fechas.
 - Mantenga las evidencias al día, pruebe los controles e informe a la dirección.
+:::

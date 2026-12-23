@@ -1,16 +1,40 @@
 ---
 id: cc-l-2.2
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.2]
 lang: zh-hans
 title: "冗余、业务连续性与灾难恢复"
 summary: "冗余与高可用性如何帮助系统抵御组件故障，以及业务影响分析、RTO、RPO、备份、恢复站点和经过测试的计划如何保障企业在重大中断下持续运营。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/high_availability
+    title: "High availability (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["high availability"]
+  - url: https://csrc.nist.gov/glossary/term/business_continuity_plan
+    title: "Business continuity plan (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["business continuity plan"]
+  - url: https://csrc.nist.gov/glossary/term/disaster_recovery_plan
+    title: "Disaster recovery plan (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["disaster recovery plan"]
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    title: "SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 主数据中心断电考验RTO与RPO目标
 某市应急调度中心将其呼叫路由系统运行在同一栋大楼内的两台服务器上。一个周日晚间，爆裂的水管淹没了机房，而备份副本正好存放在同一个房间内的 NAS 上。调度中心不得不依靠人工纸笔转接电话长达九个小时。在复盘会上，市政府主管要求 IT 安全团队拿出一套方案，确保下一次无论遇到磁盘故障、服务器宕机、大楼受损还是勒索软件攻击，都不会让这项拯救生命的服务中断。
+:::
 
-## 核心知识
+## 区分冗余、业务连续性（BC）与灾难恢复（DR）
 
 ### 冗余与高可用性
 
@@ -70,9 +94,57 @@ NIST 将这些统称为**应急规划（Contingency planning）**。
 - **并行测试（Parallel test）**：启动恢复系统并与生产系统同步并行运行。
 - **完全中断测试（Full interruption test）**：关闭生产环境，由恢复站点全面接管。最为真实，但风险也最高。
 
-## 实践运作方式
+```oca-lab
+{
+  "id": "cc-l-2-2-bcdr-triage",
+  "type": "branch",
+  "title": "在区域性中断期间选择正确的BC/DR响应",
+  "prompt": "主机房断电。核心订单平台的RPO为15分钟，RTO为1小时。请选择下一步措施。",
+  "trademark": "依据 ISC2 Certified in Cybersecurity (CC) 考试大纲构建的浏览器模拟。ISC2 与 Certified in Cybersecurity 为 ISC2, Inc. 的商标。OpenCert Academy 与 ISC2 无关联。",
+  "start": "outage",
+  "nodes": {
+    "outage": {
+      "prompt": "备用站点可切换，但预计8小时后才能恢复供电。事件负责人应启动什么？",
+      "choices": [
+        {
+          "label": "启动向温备/热备站点的灾难恢复故障转移",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "在1小时RTO目标内启动服务恢复",
+          "explain": "存在备用容量时等待8小时将违反已批准的RTO。"
+        },
+        {
+          "label": "等主电源恢复后再检查备份",
+          "verdict": "avoid",
+          "outcome": "中断超过1小时RTO并造成重大业务影响",
+          "explain": "BC/DR计划的存在正是为了及时维持或恢复核心业务。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "备用站点已上线。在宣布恢复完成前团队必须确认什么？",
+      "choices": [
+        {
+          "label": "核验数据是否符合15分钟RPO并测试关键业务流程",
+          "verdict": "best",
+          "outcome": "在完整性与可用性获验证后确认恢复",
+          "explain": "验证业务功能与数据新鲜度可证明已满足RTO和RPO。"
+        },
+        {
+          "label": "服务器一通电就立即关闭事件单",
+          "verdict": "avoid",
+          "outcome": "潜在的复制延迟或集成故障会被忽视",
+          "explain": "仅启动服务器并不能证明业务运营已恢复。"
+        }
+      ]
+    }
+  }
+}
+```
 
-团队为调度中心制定的方案如下：
+## Match recovery sites and backups to RTO and RPO
+
+The team's plan for dispatch:
 
 ```text
 BIA：呼叫路由       MTD 15 分钟  RTO 5 分钟   RPO 0（不允许丢失通话）
@@ -97,26 +169,30 @@ BIA：呼叫路由       MTD 15 分钟  RTO 5 分钟   RPO 0（不允许丢失�
 
 在年度测试中，主站点于凌晨 03:00 切断电源，呼叫路由在 3 分钟内成功切换至县属大楼站点，满足 RTO 要求。团队同时发现了一处隐患：第二站点的无线电调度台仍在使用旧配置。该问题随即得到修复，并被纳入每月例行检查表。
 
-## 常见误区
+:::predict 某服务可接受最多15分钟数据丢失且必须在2小时内恢复。哪个是15分钟，哪个是2小时？
+15分钟是恢复点目标（RPO），2小时是恢复时间目标（RTO）。
+:::
 
+:::warning 避免把未经测试的备份称为恢复计划
 - **把 RAID 或数据复制当作备份。** 两者都会瞬间把误操作和恶意软件加密传播到副本上。
 - **将备份存放在所保护系统的同一房间内。**
 - **未经过 BIA 就拍脑袋设定 RTO 和 RPO**，导致既不符合业务需求又脱离预算现实。
 - **从不测试备份恢复或故障转移。**
 - **认为 DR 涵盖一切。** 业务连续性还涉及人员、办公场地和外部供应商。
+:::
 
-## 考试重点
-
+:::exam-lens 在不同中断场景中权衡RTO与RPO
 - 解释冗余、单点故障、故障转移与高可用性。
 - 区分业务连续性、灾难恢复与事件响应。
 - 定义 MTD、RTO 与 RPO，并运用它们选择合适的解决方案。
 - 对比完全备份、增量备份和差异备份，以及 3-2-1 原则。
 - 对比热站、温站、冷站以及不同的计划测试类型。
 
-## 总结
+核心要点:
 
 - 冗余消除单点故障并支撑高可用性。
 - 业务连续性维持关键职能运转，灾难恢复在灾后重建 IT 系统。
 - BIA 为每项业务职能确定 MTD、RTO 和 RPO。
 - 备份需要异地与离线副本，并定期开展恢复测试。
 - 热站、温站和冷站在成本与恢复速度之间进行权衡。
+:::

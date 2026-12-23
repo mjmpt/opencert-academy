@@ -1,16 +1,32 @@
 ---
 id: cc-l-1.3
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.3]
 lang: zh-hans
 title: "治理：策略、标准、程序、指南、法规与框架"
 summary: "治理文档之间的协同关系（策略、标准、程序、指南），法律、法规与合同在其中的位置，以及 NIST Cybersecurity Framework 等框架如何为整个安全计划提供结构。"
+origin: ai-draft
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-12-23
+    expect: ["cybersecurity framework"]
+  - url: https://csrc.nist.gov/glossary/term/security_control
+    title: "Security control (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["security control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 审计揭示策略与日常步骤之间缺少衔接
 一家物流初创公司在一年内从 20 名员工扩张到 200 名员工。安全规则只存在于 CTO 的脑海和几条聊天记录里：有的团队使用 8 位密码，有的团队使用 16 位密码。一家大型零售商作为新客户发来了一份安全调查问卷，要求提供“贵公司的信息安全策略、密码标准和事件响应程序”。CTO 要求新任安全分析师尽快建立规范的治理文档体系，同时不要写出一本长达 200 页却无人阅读的文件汇编。
+:::
 
-## 核心知识
+## 区分策略、标准、规程、指南与法规
 
 ### 治理的含义
 
@@ -67,25 +83,25 @@ summary: "治理文档之间的协同关系（策略、标准、程序、指南�
 
 有时团队确实无法满足某项标准，例如一台老旧设备无法支持新的密码规则。规范的**例外（Exception）**审批流程应记录原因、涉及的风险、采取的补偿性控制、审批人以及到期时间。没有设定到期日的例外，往往会演变成永久性的安全漏洞。
 
-## 实践运作方式
+## 将内部治理文档与外部框架对应起来
 
 安全分析师起草了一套精简的文档体系：
 
 ```text
-信息安全策略（4 页，由 CEO 签署）
-  - 目的、范围、角色分工、风险方法、违规后果
-标准
-  - 密码与 MFA 标准：14 位及以上字符，所有远程及管理员访问均须启用 MFA
-  - 加密标准：传输中使用 TLS 1.2+，笔记本电脑启用全盘加密
-  - AI 可接受使用标准：已批准工具清单；严禁将客户数据输入公共工具
-程序
-  - 账户入职与离职管理程序
-  - 安全事件响应程序
-  - 补丁管理程序
-指南
-  - 如何设置密码短语；如何识别网络钓鱼
-框架映射
-  - NIST CSF 2.0 轮廓：对照各职能评估当前状态与目标状态
+Information Security Policy (4 pages, signed by CEO)
+  - Purpose, scope, roles, risk approach, consequences of violations
+Standards
+  - Password and MFA standard: 14+ characters, MFA on all remote and admin access
+  - Encryption standard: TLS 1.2+ in transit, full-disk encryption on laptops
+  - Acceptable use of AI standard: approved tools list; no customer data in public tools
+Procedures
+  - Account onboarding and offboarding
+  - Incident response procedure
+  - Patch management procedure
+Guidelines
+  - Choosing a passphrase; spotting phishing
+Framework mapping
+  - NIST CSF 2.0 profile: current vs target for each function
 ```
 
 ### 回复客户调查问卷
@@ -96,25 +112,35 @@ summary: "治理文档之间的协同关系（策略、标准、程序、指南�
 
 每份文档都明确了责任人和审查日期。策略每年审查一次，程序在工具变更时随时更新。新员工在入职时必须确认知悉安全策略，并留存确认记录。
 
-## 常见误区
+### 将外部要求追溯到证据
 
+客户问卷也能用来检验治理文档层级是否清晰。针对每项要求，分析师应指出获批策略如何确定方向、标准如何给出可衡量要求，以及规程如何指导员工执行。零售商询问密码和事件响应材料时，分析师可以提供密码标准和事件响应规程，而不必发送一批无关的内部文件。简明的对应表可以记录客户要求、匹配文档、责任人、批准日期、复查日期和未关闭的例外。
+
+框架映射是另一种辅助工具。CSF 画像描述当前和目标成果，帮助管理层查看差距并安排优先级；它不会为初创公司提供认证，也不能取代内部规则。例如，分析师可以标记公司已批准访问策略，再提供入职流程遵守该策略、且访问审查设有责任人的证据。如果规程中提到的工具已经更换，文档责任人应更新规程及相关培训。策略可以保持稳定，而技术标准和操作步骤则随工具变化。这样，治理文档既精简，又能让每项对外声明追溯到已获批准且能够证明的内容。
+
+:::predict 一份规定所有生产密码至少14位且API密钥每90天轮换的文档属于策略、标准还是指南？
+这属于标准（Standard），因为它制定了支持高层策略的强制性、可衡量的技术要求。
+:::
+
+:::warning 避免在高层策略中写入特定工具的操作步骤
 - **将分步操作细节写进策略中。** 策略应当简明且保持稳定。
 - **把指南当作强制规定**，或把标准当作可选项。
 - **编写未经领导层批准的策略。** 此类文档不具备约束效力。
 - **制定内部规则时忽视法律与合同义务。**
 - **认为安全框架就是法律。** 除非受到法规或合同强制要求，否则大多数框架均属自愿采用。
+:::
 
-## 考试重点
-
+:::exam-lens 区分强制性治理文档与建议性指南
 - 根据用途和是否具有强制性，区分策略、标准、程序与指南。
 - 识别法律、法规和合同作为外部强制要求的作用。
 - 描述 NIST CSF 与 ISO/IEC 27001 等框架的用途。
 - 明确治理文档由谁批准以及由谁遵守。
 
-## 总结
+核心要点:
 
 - 治理通过领导力与文档体系来指导和控制安全工作。
 - 策略阐明意图，标准设定具体强制规则，程序提供操作步骤，指南给出建议。
 - 法律和法规属于强制性的外部要求。
 - NIST CSF 等框架提供了六大职能结构：Govern、Identify、Protect、Detect、Respond、Recover。
 - 治理文档需要明确责任人、经过正式批准并定期审查。
+:::

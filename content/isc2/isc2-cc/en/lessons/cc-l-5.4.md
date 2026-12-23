@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Retired server drives await secure decommissioning
 An engineering consultancy cannot answer a client's audit question: "How many laptops hold our project data, and where are they?" Finance has a purchase list, IT has a directory of computers, and the facilities team has a separate list of building access badges. During the audit, a laptop is found in a taxi with no record of who it belonged to, and the server room door is propped open with a fire extinguisher. The managing director asks the security officer to bring asset protection under control.
+:::
 
-## What you need to know
+## Protect assets with inventory, ownership, physical controls, and disposal
 
 ### What an asset is
 
@@ -90,7 +90,55 @@ Assets can be compromised before they arrive. Buying hardware and software from 
 
 Software is an asset too. Tracking installed software and licences helps find unapproved or unsupported programs that no longer receive security updates, and avoids legal risk from unlicensed copies.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "cc-l-5-4-asset-disposal",
+  "type": "branch",
+  "title": "Select a secure disposal path for retired storage",
+  "prompt": "A finance team retires three encrypted drives that once held confidential payroll records. Decide how to handle them.",
+  "trademark": "Browser simulation aligned to the ISC2 Certified in Cybersecurity (CC) exam outline. ISC2 and Certified in Cybersecurity are trademarks of ISC2, Inc. OpenCert Academy is not affiliated with ISC2.",
+  "start": "classify",
+  "nodes": {
+    "classify": {
+      "prompt": "The drives contain confidential data and will never be reused. What should guide the disposal step?",
+      "choices": [
+        {
+          "label": "Follow the data classification policy with approved sanitization or physical destruction and retain proof",
+          "next": "inventory",
+          "verdict": "best",
+          "outcome": "Confidential data is rendered unrecoverable with an auditable record",
+          "explain": "Disposal strength must match data sensitivity and produce verifiable evidence."
+        },
+        {
+          "label": "Format the drives quickly and place them in standard office recycling",
+          "verdict": "avoid",
+          "outcome": "Confidential payroll records remain potentially recoverable",
+          "explain": "Standard formatting does not securely sanitize sensitive storage media."
+        }
+      ]
+    },
+    "inventory": {
+      "prompt": "The destruction vendor provides a certificate of destruction. What closes the asset lifecycle?",
+      "choices": [
+        {
+          "label": "Update the asset inventory record and attach the destruction certificate for audit retention",
+          "verdict": "best",
+          "outcome": "Asset ownership, disposal status, and compliance evidence stay aligned",
+          "explain": "Accurate inventory records prove retired assets are no longer exposed or unaccounted for."
+        },
+        {
+          "label": "Leave the drives marked Active in the inventory spreadsheet",
+          "verdict": "avoid",
+          "outcome": "Auditors cannot reconcile physical assets against documented records",
+          "explain": "Asset inventories must reflect the true lifecycle state through decommissioning."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Match sanitization method to media sensitivity and reuse
 
 The security officer's plan:
 
@@ -119,25 +167,31 @@ Two months later, the register shows 142 laptops, of which 37 have the client's 
 
 Reconciliation finds nine devices on the network that are not in the register, including a personal NAS a team bought to share large files. It is replaced by an approved, managed share.
 
-## Common pitfalls
+Treat portable media, loaner laptops, IoT sensors, and badge-access infrastructure as part of the same asset inventory as production servers. Attach clear ownership metadata, physical location, and data sensitivity classification so missing or stolen devices trigger the right response without delay. Combine physical barriers, visitor escort logs, and clean-desk habits with technical protections like full-disk encryption and remote wipe capability. Reconciling physical asset counts against directory and endpoint management records during routine audits catches forgotten equipment before it becomes an unmanaged entry point.
 
+:::predict Why is emptying the operating system recycle bin insufficient before donating a retired office laptop?
+Simple deletion usually leaves data recoverable on the storage medium; proper sanitization or destruction is required before reuse or disposal.
+:::
+
+:::warning Avoid discarding retired devices with simple file deletion
 - **Separate lists** in finance, IT and facilities that never match.
 - **Assets without owners.**
 - **Forgetting cloud and software assets** in the inventory.
 - **Strong digital controls but weak physical ones**, such as open server room doors.
 - **Updating the inventory only once a year.**
+:::
 
-## Exam focus
-
+:::exam-lens Pick physical controls and disposal methods for each asset
 - Explain why an asset inventory is foundational and what it records.
 - Describe asset ownership, valuation and classification.
 - Describe physical security controls for sites, rooms and devices.
 - Describe secure handling across the asset life cycle, including loss and disposal.
 
-## Summary
+Key takeaways:
 
 - Assets include hardware, software, data, cloud resources, facilities and people.
 - An accurate, automated, reconciled inventory underpins other controls.
 - Owners decide classification and accept risk.
 - Physical controls layer perimeter, entry, secure areas, environment and devices.
 - Handle assets securely from purchase to sanitized disposal.
+:::

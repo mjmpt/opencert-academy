@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Department transfer leaves contractor with stale admin rights
 A hospital's internal audit samples 50 user accounts. Seven belong to people who left months ago, including a contractor whose VPN account was used last week. A nurse who moved from the emergency department to radiology still has full access to emergency patient records. And nobody can say who owns an account called "svc_lab_export" with domain admin rights. The CIO asks the identity team to fix the identity life cycle end to end before the external audit in three months.
+:::
 
-## What you need to know
+## Manage joiner, mover, leaver, and access review stages
 
 ### What an identity life cycle is
 
@@ -106,7 +106,7 @@ The inventory of identities should include every type, because each one has its 
 
 A quarterly report of each type, with counts and owners, quickly shows growth that nobody planned.
 
-## How it works in practice
+## Prevent privilege creep across human and non-human identities
 
 The identity team's plan:
 
@@ -137,25 +137,31 @@ Before automation goes live, the team runs a one-time cleanup. They compare ever
 
 At the external audit, the team shows the HR-driven workflow, the cleanup report and the first quarterly access review with manager sign-offs. A sample of ten leavers shows all accounts disabled within an hour of departure.
 
-## Common pitfalls
+Extend identity life cycle reviews to non-human accounts, including service principals, API tokens, and automation bots that connect to AI models or data warehouses. Each non-human identity needs a named human owner, a documented business purpose, and a scheduled credential rotation date. During periodic access reviews, require managers to confirm whether permissions are still actively used rather than approving legacy entitlements by default. Promptly disabling dormant accounts and revoking expired tokens closes a common entry path while keeping audit evidence clean for compliance reviews.
 
+:::predict An employee moves from Finance to Marketing. What should happen to their Finance privileges during the transition?
+Finance privileges that are no longer needed for the new role should be promptly revoked when Marketing access is provisioned, preventing privilege creep.
+:::
+
+:::warning Avoid adding new role permissions without removing old ones
 - **Copying a colleague's access** for a new joiner, which spreads excess rights.
 - **Forgetting to remove old access** when people move.
 - **Slow leaver processing**, especially for contractors.
 - **Service accounts with no owner** and admin rights.
 - **Treating access reviews as a rubber stamp.**
+:::
 
-## Exam focus
-
+:::exam-lens Spot lifecycle gaps during role changes and offboarding
 - Describe the identity life cycle: proofing, provisioning, changes, deprovisioning.
 - Explain joiner, mover, leaver and privilege creep.
 - Describe controls for privileged and service accounts.
 - Explain the purpose of periodic access reviews.
 
-## Summary
+Key takeaways:
 
 - Identities are created, proofed, provisioned, changed and removed.
 - Least privilege applies from the first day.
 - Movers must lose old access; leavers must be disabled promptly.
 - Privileged and service accounts need owners, MFA, limits and review.
 - Access reviews and HR-driven automation keep access accurate.
+:::

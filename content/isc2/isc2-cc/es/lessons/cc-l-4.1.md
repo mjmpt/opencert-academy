@@ -1,16 +1,31 @@
 ---
 id: cc-l-4.1
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-4.1
 lang: es
-title: "Fundamentos de redes para la seguridad: modelos, direccionamiento, puertos y protocolos"
-summary: "Los conocimientos de redes que necesita un profesional de seguridad: los modelos OSI y TCP/IP, el direccionamiento IPv4 e IPv6, los puertos comunes y sus alternativas seguras, y la seguridad Wi-Fi, con el lugar que ocupan los cortafuegos y las VPN."
+title: 'Fundamentos de redes para la seguridad: modelos, direccionamiento, puertos y protocolos'
+summary: 'Los conocimientos de redes que necesita un profesional de seguridad: los modelos OSI y TCP/IP, el direccionamiento IPv4 e IPv6, los puertos comunes y sus alternativas seguras, y la seguridad Wi-Fi, con el lugar que ocupan los cortafuegos y las VPN.'
+sources:
+- url: https://csrc.nist.gov/glossary/term/firewall
+  title: Firewall (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - firewall
+- url: https://csrc.nist.gov/glossary/term/virtual_private_network
+  title: Virtual private network (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - virtual private network
 ---
 
-## Escenario
-
+:::brief Un cambio de firewall confunde puertos cifrados y sin cifrar
 Un nuevo analista del SOC en una cadena regional de venta en línea de electrónica recibe una alerta: "TCP saliente 23 desde 10.20.4.17 hacia 203.0.113.50". El analista senior le hace tres preguntas: qué protocolo usa ese puerto, si esa dirección es interna o externa y en qué capa bloquearía el tráfico un cortafuegos. El nuevo analista conoce bien los conceptos de seguridad, pero sabe poco de redes. El analista senior dedica una tarde a explicar los fundamentos de redes de los que depende cualquier puesto de seguridad.
+:::
 
-## Lo que necesita saber
+## Relacionar modelos de red, direccionamiento, puertos y protocolos
+
 ### Por qué importan las redes para la seguridad
 
 La mayoría de los ataques viajan por redes. Para leer alertas, escribir reglas de cortafuegos o entender un incidente, necesita saber cómo se mueven los datos: direcciones, puertos, protocolos y las capas a las que pertenecen.
@@ -93,7 +108,7 @@ Una **red privada virtual (VPN)** crea un túnel cifrado sobre una red no confia
 
 Dos protocolos de soporte importan para la seguridad. **DNS** (puerto 53) convierte nombres en direcciones, así que los atacantes lo abusan para dominios de phishing y para la exfiltración de datos. **NTP** (puerto 123) mantiene los relojes sincronizados, algo necesario para correlacionar registros durante una investigación.
 
-## Cómo funciona en la práctica
+## Verificar puertos y protocolos durante la resolución de incidencias
 
 El analista senior recorre la alerta:
 
@@ -119,26 +134,30 @@ Las reglas de salida permiten "cualquiera a cualquiera" en varios puertos por ra
 
 La revisión también encuentra conmutadores administrados por Telnet y SNMPv2c. Se pasan a SSH y SNMPv3 en un mes.
 
-## Errores comunes
+:::predict Si se permite TCP 80 en lugar de TCP 443 para un portal que exige TLS, ¿qué ocurre con los clientes HTTPS?
+El tráfico HTTPS por TCP 443 permanece bloqueado hasta que la regla coincida con el puerto y protocolo cifrado.
+:::
 
+:::warning No abrir rangos amplios de puertos para desbloquear una sola aplicación
 - **Confundir las capas OSI**: IP es de la capa 3; TCP/UDP y los puertos son de la capa 4.
 - **Pensar que las direcciones privadas son seguras.** Simplemente no se enrutan en internet.
 - **Olvidar IPv6** en las reglas del cortafuegos y en la monitorización.
 - **Permitir protocolos en texto plano** como Telnet, FTP y HTTP para datos sensibles.
 - **Tratar una VPN como protección total.** Cifra el túnel; los endpoints siguen necesitando seguridad.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Reconocer puertos y protocolos comunes en decisiones de seguridad
 - Nombrar las capas OSI y ubicar en ellas los dispositivos y protocolos comunes.
 - Comparar TCP y UDP y describir el triple saludo.
 - Reconocer los rangos IPv4 privados y los fundamentos de IPv6.
 - Relacionar los puertos comunes con sus protocolos y elegir alternativas seguras.
 - Describir los tipos de cortafuegos, las VPN y los estándares de seguridad Wi-Fi.
 
-## Resumen
+Puntos clave:
 
 - El modelo OSI tiene siete capas; TCP/IP tiene cuatro.
 - TCP es confiable y basado en conexión; UDP es rápido y sin conexión.
 - 10/8, 172.16/12 y 192.168/16 son los rangos IPv4 privados.
 - Prefiera SSH, HTTPS, SFTP, LDAPS y SNMPv3 frente a los protocolos en texto plano.
 - Los cortafuegos aplican reglas; las VPN cifran túneles; WPA3 protege el Wi-Fi.
+:::

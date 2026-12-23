@@ -1,16 +1,30 @@
 ---
 id: cc-l-5.4
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-5.4
 lang: de
-title: "Asset-Schutz: Inventar, Verantwortlichkeit, physische Sicherheit und sicherer Umgang"
-summary: "Wie eine Organisation ihre Assets schützt: ein Inventar aufbauen und pflegen, Verantwortliche benennen, Assets bewerten und klassifizieren, sie physisch schützen (Standorte, Räume, Geräte) und von der Beschaffung bis zur Entsorgung sicher damit umgehen."
+title: 'Asset-Schutz: Inventar, Verantwortlichkeit, physische Sicherheit und sicherer Umgang'
+summary: 'Wie eine Organisation ihre Assets schützt: ein Inventar aufbauen und pflegen, Verantwortliche benennen, Assets bewerten und klassifizieren, sie physisch schützen (Standorte, Räume, Geräte) und von der Beschaffung bis zur Entsorgung sicher damit umgehen.'
+sources:
+- url: https://csrc.nist.gov/glossary/term/asset
+  title: Asset (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - asset
+- url: https://www.nist.gov/cyberframework
+  title: Cybersecurity Framework (NIST)
+  checked: 2026-11-24
+  expect:
+  - cybersecurity framework
 ---
 
-## Szenario
-
+:::brief Ausgemusterte Serverlaufwerke warten auf sichere Entsorgung
 Eine Ingenieurberatung kann die Auditfrage eines Kunden nicht beantworten: „Wie viele Laptops enthalten unsere Projektdaten, und wo befinden sie sich?“ Die Finanzabteilung führt eine Einkaufsliste, die IT hat ein Verzeichnis von Computern, und das Gebäudemanagement pflegt eine eigene Liste für Zutrittsausweise. Während des Audits wird ein Laptop in einem Taxi gefunden, ohne dass festgehalten ist, wem er gehörte, und die Tür des Serverraums steht mit einem Feuerlöscher verkeilt offen. Die Geschäftsführung bittet die Sicherheitsbeauftragte, den Asset-Schutz unter Kontrolle zu bringen.
+:::
 
-## Was Sie wissen müssen
+## Assets mit Inventar, Eigentümerschaft, physischem Schutz und Entsorgung sichern
 
 ### Was ein Asset ist
 
@@ -74,7 +88,55 @@ Assets können schon vor ihrer Ankunft kompromittiert werden. Der Einkauf von Ha
 
 Auch Software ist ein Asset. Das Erfassen installierter Software und Lizenzen hilft, nicht genehmigte oder nicht mehr unterstützte Programme ohne Sicherheitsupdates zu erkennen, und vermeidet rechtliche Risiken durch unlizenzierte Kopien.
 
-## So funktioniert es in der Praxis
+```oca-lab
+{
+  "id": "cc-l-5-4-asset-disposal",
+  "type": "branch",
+  "title": "Sicheren Entsorgungsweg für ausgemusterte Datenträger wählen",
+  "prompt": "Die Finanzabteilung mustert drei Laufwerke mit vertraulichen Gehaltsdaten aus. Entscheiden Sie über das Vorgehen.",
+  "trademark": "Browser-Simulation gemäß dem ISC2 Certified in Cybersecurity (CC) Exam Outline. ISC2 und Certified in Cybersecurity sind Marken von ISC2, Inc. OpenCert Academy steht in keiner Verbindung zu ISC2.",
+  "start": "classify",
+  "nodes": {
+    "classify": {
+      "prompt": "Die Laufwerke enthalten vertrauliche Daten und werden nicht weiterverwendet. Was leitet die Entsorgung?",
+      "choices": [
+        {
+          "label": "Klassifizierungsrichtlinie mit freigegebener Bereinigung oder physischer Zerstörung samt Nachweis befolgen",
+          "next": "inventory",
+          "verdict": "best",
+          "outcome": "Daten sind nicht wiederherstellbar und der Vorgang ist prüffähig dokumentiert",
+          "explain": "Die Entsorgungsmethode muss der Datensensibilität entsprechen und Belege erzeugen."
+        },
+        {
+          "label": "Laufwerke schnell formatieren und in den normalen Elektroschrott geben",
+          "verdict": "avoid",
+          "outcome": "Vertrauliche Gehaltsdaten bleiben potenziell wiederherstellbar",
+          "explain": "Einfaches Formatieren bereinigt sensible Datenträger nicht sicher."
+        }
+      ]
+    },
+    "inventory": {
+      "prompt": "Der Dienstleister liefert ein Vernichtungszertifikat. Was schließt den Lebenszyklus ab?",
+      "choices": [
+        {
+          "label": "Asset-Inventar aktualisieren und das Vernichtungszertifikat für Audits ablegen",
+          "verdict": "best",
+          "outcome": "Bestandsdaten, Entsorgungsstatus und Nachweise stimmen überein",
+          "explain": "Ein gepflegtes Inventar belegt den Verbleib aller ausgemusterten Assets."
+        },
+        {
+          "label": "Die Laufwerke weiter als aktiv im Inventar führen",
+          "verdict": "avoid",
+          "outcome": "Prüfer können reale Bestände nicht mit den Aufzeichnungen abgleichen",
+          "explain": "Das Inventar muss den tatsächlichen Status bis zur Außerbetriebnahme spiegeln."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Bereinigungsmethode an Sensibilität und Weiterverwendung anpassen
 
 Der Plan der Sicherheitsbeauftragten:
 
@@ -103,25 +165,29 @@ Zwei Monate später weist das Register 142 Laptops aus, von denen 37 den Projekt
 
 Beim Abgleich fallen neun Geräte im Netzwerk auf, die nicht im Register stehen, darunter ein privates NAS, das ein Team zum Teilen großer Dateien gekauft hatte. Es wird durch eine genehmigte, verwaltete Freigabe ersetzt.
 
-## Häufige Fehler
+:::predict Warum reicht das Leeren des Papierkorbs vor einer Gerätespende nicht aus?
+Einfaches Löschen lässt Daten meist wiederherstellbar; vor Weiterverwendung oder Entsorgung ist sichere Bereinigung oder Zerstörung nötig.
+:::
 
+:::warning Ausgemusterte Geräte nicht nur durch einfaches Dateilöschen entsorgen
 - **Getrennte Listen** in Finanzen, IT und Gebäudemanagement, die nie übereinstimmen.
 - **Assets ohne Verantwortliche.**
 - **Cloud- und Software-Assets** im Inventar vergessen.
 - **Starke digitale Kontrollen bei schwachen physischen Kontrollen**, etwa offene Serverraumtüren.
 - **Das Inventar nur einmal im Jahr aktualisieren.**
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Passende physische Kontrollen und Entsorgungsarten wählen
 - Erklären, warum ein Asset-Inventar grundlegend ist und welche Angaben es enthält.
 - Asset-Verantwortlichkeit, Bewertung und Klassifizierung beschreiben.
 - Physische Sicherheitskontrollen für Standorte, Räume und Geräte beschreiben.
 - Sicheren Umgang über den gesamten Asset-Lebenszyklus einschließlich Verlust und Entsorgung beschreiben.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - Zu Assets zählen Hardware, Software, Daten, Cloud-Ressourcen, Gebäude und Menschen.
 - Ein genaues, automatisiertes und abgeglichenes Inventar bildet die Grundlage weiterer Kontrollen.
 - Verantwortliche legen die Klassifizierung fest und akzeptieren Risiken.
 - Physische Kontrollen verbinden Perimeter, Zutritt, Sicherheitsbereiche, Umgebung und Geräte in mehreren Schichten.
 - Gehen Sie von der Beschaffung bis zur bereinigten Entsorgung sicher mit Assets um.
+:::

@@ -1,16 +1,36 @@
 ---
 id: cc-l-2.3
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.3]
 lang: ja
 title: "セキュリティ意識向上: 脅威を見抜き報告するための従業員トレーニング"
 summary: "なぜ人が攻撃の標的であると同時に防御層にもなるのか、攻撃者が用いるソーシャルエンジニアリング手法（フィッシング、ビッシング、プリテキスティング、共連れ、AI による偽造）、そして行動を変え測定できる意識向上プログラムの構築方法を解説します。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+    title: "SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program (NIST)"
+    checked: 2026-11-24
+    expect: ["learning program"]
+  - url: https://csrc.nist.gov/glossary/term/social_engineering
+    title: "Social engineering (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["social engineering"]
+  - url: https://csrc.nist.gov/glossary/term/phishing
+    title: "Phishing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["phishing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ディープフェイク音声通話が経理の送金承認を狙う
 ある建築事務所の経理担当者に、代表パートナーとまったく同じ声の人物から電話がかかってきました。その声は「今日中に顧客との契約がまとまるので、新しいサプライヤーの口座へ 48,000 ユーロを緊急で振り込んでほしい。書類は後で回す」と指示しました。担当者は送金を実行してしまいました。その声は、カンファレンス動画をもとに AI ツールで生成されたものでした。事務所にはアンチウイルス、ファイアウォール、MFA が導入されていましたが、聞き慣れた声でさえ偽造され得ることをスタッフに誰も教えていませんでした。パートナーたちは IT セキュリティ責任者に対し、このような事態を防げる意識向上プログラムを構築するよう依頼しました。
+:::
 
-## 押さえておくべきこと
+## 実際の行動を変えるセキュリティ意識向上を設計する
 
 ### なぜ意識向上が重要なのか
 
@@ -79,20 +99,22 @@ NIST は段階的な学習の枠組みを示しています。
 
 すべての攻撃が画面越しに来るわけではありません。攻撃者は配達員、清掃員、工事業者を装って建物に侵入したり、肩越しにパスワードを盗み見たり（**ショルダーサーフィン**）、ゴミの中から文書を探したり（**トラッシング / ダンプスターダイビング**）します。来訪者管理手順、入館証、クリアデスク、シュレッダーボックスが防御策となります。
 
-## 実際の仕組み
+## フィッシングやAI誘導に対する非難のない報告体制を作る
 
 セキュリティ責任者が構築したプログラムは次のとおりです。
 
 ```text
-全スタッフ（四半期ごと）: ソーシャルエンジニアリングの心理的仕掛けに関する 10 分モジュール、
-  月 1 回の 1 ページヒント集、プリンターやドア付近へのポスター掲示
-経理部門（役割別トレーニング）:
-  - 支払先変更手順: 既知の番号へ折り返し確認、新規受取人または 5,000 EUR 超は二重承認
-  - BEC および AI 音声・映像偽造に関するセッション（デモ付き）
-受付: 来訪者記帳、共連れ禁止、見知らぬ人物への丁寧な声掛け
-シミュレーション: 毎月のフィッシング訓練（難易度を変化）、経理向け四半期ごとのビッシング訓練
-報告体制: メールクライアントの「フィッシング報告」ボタン、ホットライン、非難しない対応
-パートナーへの四半期指標: クリック率、報告率、報告までの時間
+All staff (quarterly): 10-minute module on social engineering levers;
+  monthly 1-page tip; posters near printers and doors
+Finance (role training):
+  - Payment change procedure: call back on known number, second approver
+    for any new payee or amount > 5,000 EUR
+  - Session on BEC and AI voice and video fakes, with demo
+Reception: visitor sign-in, no tailgating, challenge unknown people politely
+Simulations: monthly phishing tests, varied difficulty; one vishing test
+  per quarter for finance
+Reporting: "Report phishing" button in email client; hotline; no blame
+Metrics to partners each quarter: click rate, report rate, time to report
 ```
 
 ### 最初の数か月
@@ -103,25 +125,29 @@ NIST は段階的な学習の枠組みを示しています。
 
 ある建築士が本物のフィッシングリンクをクリックしてしまったことを正直に打ち明けた際、セキュリティ責任者は迅速な報告に対して感謝を伝えました。アカウントのパスワードはリセットされ、デバイスは 1 時間以内に調査されました。人を責めるとミスを隠すようになり、かえって攻撃者に時間を与えてしまいます。
 
-## よくある落とし穴
+:::predict 結果的に誤検知であっても、不審なメッセージを迅速に報告した従業員を評価すべきなのはなぜですか。
+迅速で非難のない報告を促すことで検知時間を短縮し、恐れによって本物のフィッシングやソーシャルエンジニアリングが隠されるのを防ぐためです。
+:::
 
+:::warning インシデント報告を萎縮させる懲罰的な研修を避ける
 - **年に 1 回研修を行うだけで、それ以外は何もしないこと。** 短く頻繁なリマインダーの方が効果的です。
 - **クリック率だけを測定し**、報告率を無視すること。
 - **訓練に引っかかった人を辱め**、報告を減らしてしまうこと。
 - **支払いやデータ提供の依頼に対する確認手順がないこと。**
 - **ディープフェイクの時代に、聞き慣れた声や見慣れた顔を本人確認の証拠だと思い込むこと。**
+:::
 
-## 試験のポイント
-
+:::exam-lens 一度きりのスライドより有効な意識向上策を見抜く
 - フィッシング、スピアフィッシング、ホエーリング、ビッシング、スミッシング、プリテキスティング、ベイティング、共連れといったソーシャルエンジニアリング手法を特定できること。
 - 緊急性や権威などの心理的圧力のてこを認識できること。
 - 意識向上、トレーニング、教育を区別できること。
 - 意識向上プログラムを構築し測定する方法を説明できること。
 
-## まとめ
+主なポイント:
 
 - ソーシャルエンジニアリングは人を操作する手法であり、トレーニングを受けたスタッフは検知層になります。
 - 攻撃者は緊急性、権威、恐怖、親近感を利用します。
 - 意識向上は全員向け、トレーニングは役割別、教育は深い専門学習です。
 - シミュレーション、報告のしやすさ、非難しない文化が望ましい習慣を育てます。
 - クリック率、報告率、報告までの時間を測定し、依頼は別のチャネルで確認します。
+:::

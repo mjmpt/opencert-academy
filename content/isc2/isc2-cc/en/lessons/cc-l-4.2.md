@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/glossary/term/demilitarized_zone
     title: "Demilitarized zone (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["demilitarized zone"]
   - url: https://csrc.nist.gov/pubs/sp/800/207/final
     title: "SP 800-207, Zero Trust Architecture (NIST)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["zero trust"]
   - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
     title: "SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["firewall"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Flat office network lets malware reach the finance VLAN
 A university runs one large flat network. Student laptops, staff PCs, lab instruments, building cameras, the payroll server and the public website all share the same address range. When a student's laptop is infected with a worm, it reaches the payroll server and two lab instruments within an hour. The incident review says the network design made a small infection a big one. The network security architect is asked to redesign the network so that one compromised device cannot reach everything.
+:::
 
-## What you need to know
+## Design segmentation, DMZs, VLANs, zero trust, and remote access
 
 ### Why architecture matters
 
@@ -96,7 +96,70 @@ The same ideas apply in the cloud: virtual networks, subnets, security groups an
 
 Network diagrams and data flow maps must be kept current so responders know what can reach what.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "cc-l-4-2-segmentation-zones",
+  "mode": "flow",
+  "platform": "Network Security Architecture",
+  "title": "Zone-based segmentation from internet to data tier",
+  "caption": "Layered network zones restrict blast radius and force explicit inspection at every boundary.",
+  "trademark": "Illustrative diagram aligned to the ISC2 Certified in Cybersecurity (CC) exam outline. ISC2 and Certified in Cybersecurity are trademarks of ISC2, Inc. OpenCert Academy is not affiliated with ISC2.",
+  "nodes": [
+    {
+      "id": "inet",
+      "label": "Untrusted Internet",
+      "sub": "External callers"
+    },
+    {
+      "id": "dmz",
+      "label": "DMZ / Screened Subnet",
+      "sub": "Public web proxies"
+    },
+    {
+      "id": "app",
+      "label": "Internal App Zone",
+      "sub": "Segmented VLAN"
+    },
+    {
+      "id": "data",
+      "label": "Restricted Data Tier",
+      "sub": "No direct internet"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. External request arrives",
+      "note": "Untrusted traffic enters only through approved perimeter defenses.",
+      "activeNodes": [
+        "inet"
+      ]
+    },
+    {
+      "label": "2. Terminate in DMZ",
+      "note": "Public-facing servers sit in the DMZ so a breach there does not grant direct internal LAN access.",
+      "activeNodes": [
+        "dmz"
+      ]
+    },
+    {
+      "label": "3. Forward to app zone",
+      "note": "Only explicitly permitted protocols cross into the internal application VLAN.",
+      "activeNodes": [
+        "app"
+      ]
+    },
+    {
+      "label": "4. Query restricted data",
+      "note": "The data tier accepts connections only from authorized application identities.",
+      "activeNodes": [
+        "data"
+      ]
+    }
+  ]
+}
+```
+
+## Enforce explicit trust boundaries between zones
 
 The architect's new design:
 
@@ -126,26 +189,34 @@ With the new design, an infected student laptop sits in VLAN 20. It can reach th
 
 The team migrates one zone per weekend change window, starting with cameras and lab instruments, which were easiest to isolate. Firewall rules are logged in "monitor" mode first, to find required flows before blocking.
 
-## Common pitfalls
+Apply segmentation principles to modern hybrid workloads, including containers, API gateways, and hosted AI inference endpoints. Use explicit ingress and egress rules so a compromised web frontend cannot open arbitrary connections to internal databases or management interfaces. Require authenticated, encrypted channels for remote administration and verify device posture before granting access to sensitive corporate zones. Document the intended data flows between segments in a simple architecture diagram and review it whenever a major application change introduces a new external dependency or shared integration path.
 
+Before a rule is approved, the network engineer records its source zone, destination, protocol and port, business owner, and reason. A rule such as “staff application subnet to payroll database on TCP 5432” is reviewable; “any internal network to any server” is not. The default remains deny, with exceptions tied to a ticket and an expiry or review date. During the change window, test a representative allowed flow and a prohibited one from each affected zone. Confirm the application still works, the firewall logs the expected decision, and rejected traffic does not have a different path through a second interface. Start in monitoring mode only when the platform supports it and the risk allows it, then enforce the approved rule and check the logs again. NIST firewall guidance emphasizes policy definition, testing, deployment, and ongoing management. Zero trust adds an identity and device check before access; an internal address alone is not proof of trust.
+
+:::predict Why does a zero trust architecture still verify requests coming from inside the corporate office network?
+Zero trust assumes no network location is inherently trustworthy and evaluates identity, device posture, and least privilege on every request.
+:::
+
+:::warning Avoid trusting traffic solely because it originates inside the LAN
 - **Flat networks** where every device can reach every other.
 - **VLANs without filtering between them.** Separation needs firewall or ACL rules.
 - **Allowing the DMZ broad access** to the internal network.
 - **Thinking zero trust is a single product.** It is an architecture and set of principles.
 - **Putting IoT devices on the staff network** with default passwords.
+:::
 
-## Exam focus
-
+:::exam-lens Place public and internal assets in the right network zone
 - Explain segmentation with subnets, VLANs and physical separation.
 - Describe the purpose and rules of a DMZ.
 - Describe micro-segmentation, NAC and zero trust.
 - Choose secure remote access: VPN, ZTNA, jump hosts.
 - Place IoT and OT devices in protected segments.
 
-## Summary
+Key takeaways:
 
 - Segmentation limits lateral movement after a compromise.
 - VLANs and subnets separate zones; firewalls control traffic between them.
 - A DMZ holds public services between the internet and internal network.
 - Zero trust checks identity and device for every access, not network location.
 - Isolate IoT and OT devices and use VPN, ZTNA or jump hosts for remote access.
+:::

@@ -1,16 +1,36 @@
 ---
 id: cc-l-3.1
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.1]
 lang: zh-hans
 title: "身份生命周期：入职、调岗、离职与访问权限审查"
 summary: "身份在其生命周期内如何被创建、核验、配置、变更与移除（入职、调岗、离职），特权账户与服务账户如何管控，以及定期访问审查为何能发现流程遗漏的权限。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/identity_proofing
+    title: "Identity proofing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["identity proofing"]
+  - url: https://csrc.nist.gov/glossary/term/provisioning
+    title: "Provisioning (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["provisioning"]
+  - url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+    title: "SP 800-63-4, Digital Identity Guidelines (NIST)"
+    checked: 2026-11-24
+    expect: ["digital identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 部门调动导致承包商保留过期管理员权限
 一家医院的内部审计抽查了 50 个用户账户。结果发现，其中 7 个账户属于数月前就已经离职的人员，甚至包括一名外包人员的 VPN 账户在上周仍有登录记录。一名从急诊科调往放射科的护士依然拥有查看急诊患者记录的完整权限。此外，没人能说清一个名为 `svc_lab_export` 且具备域管理员权限的账户究竟归谁负责。CIO 要求身份管理团队在三个月后的外部审计前，端到端修复整个身份生命周期管理流程。
+:::
 
-## 核心知识
+## 管理入职、转岗、离职及访问复核各阶段
 
 ### 什么是身份生命周期
 
@@ -86,27 +106,27 @@ summary: "身份在其生命周期内如何被创建、核验、配置、变更�
 
 每季度生成一份包含各类账户数量及责任人的报告，能够迅速揭示未经规划的账户膨胀。
 
-## 实践运作方式
+## 防范人员与非人类身份的权限蔓延
 
 身份管理团队制定的整改方案如下：
 
 ```text
-入职（Joiner）
-  - 以 HR 系统作为权威数据源；新员工入职事件自动触发创建账户
-  - 入职接待台完成身份核验（查验带照片身份证件并登记记录）
-  - 基于角色的访问权限包：“急诊科护士”、“放射科护士”、“检验技师”
-调岗（Mover）
-  - HR 岗位变更事件：分配新角色权限包，14 天后自动移除旧角色权限
-离职（Leaver）
-  - HR 离职事件：1 小时内禁用账户、VPN 及门禁卡
-  - 外包人员：强制填写结束日期，到期自动失效
-特权账户
-  - 独立管理员账户、强 MFA、PAM 凭据保险库、每季度审查
-服务账户
-  - 建立台账并指定责任人；将 svc_lab_export 从域管理员降权为
-    仅对实验室导出共享目录拥有只读权限
-访问权限审查
-  - 临床系统与管理员权限每季度审查一次；其他权限每年审查一次
+Joiner
+  - HR system is the source of truth; new hire event creates account
+  - Identity proofing at onboarding desk (photo ID checked, recorded)
+  - Role-based access packages: "ED nurse", "Radiology nurse", "Lab tech"
+Mover
+  - HR job change event: add new role package, remove old one after 14 days
+Leaver
+  - HR termination event: disable account, VPN and badge within 1 hour
+  - Contractors: end date mandatory; accounts expire automatically
+Privileged
+  - Separate admin accounts, MFA, PAM vault, quarterly review
+Service accounts
+  - Inventory; owner assigned; svc_lab_export reduced from domain admin
+    to read access on the lab export share
+Access reviews
+  - Quarterly for clinical systems and admins; yearly for others
 ```
 
 ### 清理历史遗留问题
@@ -117,25 +137,29 @@ summary: "身份在其生命周期内如何被创建、核验、配置、变更�
 
 在外部审计中，团队展示了由 HR 事件驱动的自动化工作流、历史账户清理报告以及首次附带经理签字确认的季度访问审查记录。对 10 名离职人员的抽样检查显示，所有账户均在离职后 1 小时内完成禁用。
 
-## 常见误区
+:::predict 员工从财务部调到市场部时，其原有财务权限应如何处理？
+在开通市场部权限的同时应及时撤销不再需要的财务权限，防止权限蔓延。
+:::
 
+:::warning 避免只添加新角色权限而不回收旧权限
 - **为新入职员工直接复制同事的访问权限**，这会不断扩散过剩权限。
 - **人员调岗时忘记移除旧权限。**
 - **离职处理滞后**，尤其是外包人员的账户清理不及时。
 - **服务账户既没有责任人，又拥有管理员权限。**
 - **把访问权限审查当作走过场式的盖章确认。**
+:::
 
-## 考试重点
-
+:::exam-lens 发现岗位变更和离职阶段的生命周期缺口
 - 描述身份生命周期的各个阶段：身份核验、权限配置、权限变更与去配置（移除）。
 - 解释入职、调岗、离职（JML）流程以及权限蔓延的概念。
 - 描述针对特权账户和服务账户的控制措施。
 - 解释定期访问权限审查的目的。
 
-## 总结
+核心要点:
 
 - 身份会经历创建、核验、配置、变更和移除的完整生命周期。
 - 最小权限原则应从入职第一天开始执行。
 - 调岗人员必须收回不再需要的旧权限，离职人员账户必须及时禁用。
 - 特权账户和服务账户需要明确责任人、强 MFA、权限限制与定期审查。
 - 访问权限审查与 HR 驱动的自动化机制共同确保权限始终准确。
+:::

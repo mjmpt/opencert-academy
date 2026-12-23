@@ -1,16 +1,44 @@
 ---
 id: cc-l-5.2
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.2]
 lang: ja
 title: "セキュリティ運用：ハードニング、パッチ管理、構成管理・変更管理、ロギング"
 summary: "システムの安全を維持する日常運用として、セキュアベースラインを用いたハードニング、パッチ管理、構成管理と変更管理、ログの収集・保護・レビュー、そしてそれらを統合する SIEM を解説します。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Configuration management (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["configuration management"]
+  - url: https://csrc.nist.gov/glossary/term/patch_management
+    title: "Patch management (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["patch management"]
+  - url: https://csrc.nist.gov/glossary/term/log_management
+    title: "Log management (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["log management"]
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)"
+    checked: 2026-12-23
+    expect: ["enterprise patch management"]
+  - url: https://csrc.nist.gov/glossary/term/security_information_and_event_management
+    title: "Security information and event management (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["security information and event management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 未承認のファイアウォール編集がピーク時間帯に障害を起こす
 ある物流企業が、既知の重大な脆弱性を抱えた VPN アプライアンスを経由してランサムウェアの被害に遭いました。そのパッチは 7 週間前から公開されていました。調査の過程で、そのアプライアンスがどのファームウェアバージョンで稼働しているか誰も把握していなかったこと、同僚がチケットなしで管理設定を変更していたこと、さらにアプライアンスのログが 24 時間でローテーションされて攻撃初日の記録が失われていたことが判明しました。新しい運用セキュリティ責任者は、次の攻撃を阻止するか少なくとも可視化できるよう、基本運用の立て直しを命じられました。
+:::
 
-## 押さえておくべきこと
+## 堅牢化、パッチ適用、変更管理、ログ記録を連携させる
 
 ### ハードニング
 
@@ -83,7 +111,7 @@ summary: "システムの安全を維持する日常運用として、セキュ�
 
 セキュリティツールは静かに停止することがあります。エージェントがログ送信を止めたり、スキャナーが認証情報を失ったり、更新後に SIEM ルールが壊れたりする場合があります。優れた運用チームは自らのツールの健全性も監視します。たとえば、ログソースが 1 時間以上無音になった際のアラート、スキャナーの網羅率に関する週次レポート、すべての新規サーバーが SIEM に登録されているかの確認などです。攻撃者は早い段階でロギングを無効化しようとするため、突然ログが途絶えたこと自体がインシデントの兆候になり得ます。
 
-## 実際の仕組み
+## ベースラインと集中監査証跡を保護する
 
 運用責任者が導入したプログラムは次のとおりです。
 
@@ -93,6 +121,7 @@ Hardening: baseline per type (Windows server, Linux, network appliance)
   - Defaults changed, unused services off, admin access from jump host only
   - Drift check weekly; alerts to the owner
 Patching SLAs
+  - These deadlines are this organization’s risk-based targets, not universal NIST deadlines
   - Critical + internet-facing or actively exploited: 72 hours (emergency change)
   - Critical internal: 14 days; High: 30 days; others: next monthly cycle
   - Verification scan after each cycle; exceptions need compensating control
@@ -113,26 +142,36 @@ Logging
 
 導入から 2 か月後、インターネットに公開された重大な脆弱性へのパッチ適用期間は 49 日から 3 日へと短縮されました。ドリフト検知ツールは古い TLS 設定が残っていた 12 台のサーバーを発見し、いずれも標準変更によって修正されました。
 
-## よくある落とし穴
 
+
+脆弱性の発見、パッチテスト、ベースラインからの逸脱確認、変更チケットを結ぶ、繰り返し可能な運用サイクルを作ります。リスクの高い更新を展開する前に、ロールバック手順が機能することを確かめ、展開直後の予期しないエラーを監視で検知できるか確認します。認証、ファイアウォール、構成変更のログを、時刻同期された改ざん耐性のある集中基盤へ転送します。これにより、複数ホストの出来事を調査担当者が確実に並べて再構成できます。ハードニング、パッチ適用、ロギングの定常運用は、多くのインシデントを未然に防ぎ、本番時間帯の予期しない障害も短時間で調査できるようにします。
+
+VPNアプライアンスでは、セキュリティ責任者が作業日程を決める前に、実際の機種とファームウェアをベンダーアドバイザリと照合します。インベントリの情報だけでは古い可能性があります。変更チケットには、影響するサービス、承認済みメンテナンス時間、テスト済みバックアップ、復旧手順、業務オーナー、承認者を記録します。可能なら代表的な非本番機器に先に更新を適用します。その後、本番変更を段階的に行い、VPNの可用性、管理者アクセス、認証ログを確認します。展開後は報告されたファームウェア版を確認し、組織の脆弱性チェックを再実行して、アプライアンス設定を承認済みベースラインと比較します。ログソースが時刻同期済みのイベントを送り続け、期待するテストイベントがSIEMへ届くことも確かめます。ベンダーのリリースノート、チケット、検証出力、例外記録をまとめて保管します。NIST SP 800-40 Rev. 4 は、企業のパッチ管理をパッチの特定、優先順位付け、取得、インストール、検証として説明しますが、すべての組織に共通する期限は定めていません。上記の72時間、14日、30日はこの会社が選んだ目標であり、文書化したリスク判断と適用される義務に基づいて調整します。
+
+:::predict セキュリティログをローカルサーバーだけでなく集中基盤へ転送すべきなのはなぜですか。
+集中ログによりシステム横断の相関分析が可能になり、サーバー侵害時のローカル削除や改ざんからログを守れるためです。
+:::
+
+:::warning ロールバック計画や記録のない緊急変更を避ける
 - **完全なインベントリがないため**、パッチが適用されないシステムが残ること。
 - **パッチ適用後に検証を行わないこと。**
 - **緊急変更の事後記録を残さないこと。**
 - 攻撃者が削除できる**機器ローカルにのみログを保存すること。**
 - **誰も確認しないログを収集するだけになること。**
+:::
 
-## 試験のポイント
-
+:::exam-lens 堅牢な変更管理が防げる問題を特定する
 - ハードニングとセキュアベースラインを説明する。
 - パッチ管理のプロセスと優先順位付けを説明する。
 - 構成管理とドリフト検知を説明する。
 - 変更管理の手順と変更の種類を説明する。
 - ログ管理の推奨事項と SIEM の役割を説明する。
 
-## まとめ
+主なポイント:
 
 - ハードニングはセキュアベースラインを用いて攻撃対象領域を縮小します。
 - パッチ管理にはインベントリ、優先順位付け、テスト、展開、検証が必要です。
 - 構成管理はシステムを承認済みのベースライン状態に保ちます。
 - 変更管理は変更を評価、承認、記録します。
 - 集約され、時刻同期され、保護されたログを SIEM へ送ることで検知と調査が可能になります。
+:::

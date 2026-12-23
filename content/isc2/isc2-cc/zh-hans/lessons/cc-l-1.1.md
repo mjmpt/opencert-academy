@@ -1,16 +1,44 @@
 ---
 id: cc-l-1.1
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.1]
 lang: zh-hans
 title: "网络安全概念：CIA 三元组、身份认证、不可否认性与隐私"
 summary: "每项安全控制所服务的三大核心目标（机密性、完整性、可用性），身份认证与不可否认性如何将操作关联到具体个人，以及隐私如何限制组织应当持有的个人数据范围。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/confidentiality
+    title: "Confidentiality (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["authorized restrictions"]
+  - url: https://csrc.nist.gov/glossary/term/integrity
+    title: "Integrity (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["improper information modification"]
+  - url: https://csrc.nist.gov/glossary/term/availability
+    title: "Availability (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["timely and reliable access"]
+  - url: https://csrc.nist.gov/glossary/term/non_repudiation
+    title: "Non-repudiation (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["non-repudiation"]
+  - url: https://csrc.nist.gov/glossary/term/multi_factor_authentication
+    title: "Multi-factor authentication (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["multi-factor authentication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 薪资门户泄露暴露CIA与不可否认性缺口
 一家牙科诊所一周内三次致电其 IT 承包商。周一，前台人员误将一份患者名单通过电子邮件发送到了错误的地址。周三，有人在计费系统中修改了某项治疗的价格，却无人能说清是谁改的。周五，预约系统由于唯一的一台服务器发生故障而停机四个小时。诊所老板向承包商提出了一个合理的问题：“这是三个独立的问题，还是同一个问题？”承包商的回答是：两者皆是。每一次求助都对应着一项未能守住的安全目标，而每一项都需要不同类型的改进措施。
+:::
 
-## 核心知识
+## 梳理CIA三要素、认证、不可否认性与隐私
 
 ### CIA 三元组
 
@@ -56,9 +84,84 @@ summary: "每项安全控制所服务的三大核心目标（机密性、完整�
 - 训练数据集遭到攻击者投毒，导致模型给出错误答案，这破坏了**完整性**。
 - 模型服务端点被大量高消耗请求淹没直至停止响应，这破坏了**可用性**。
 
-## 实践运作方式
+```oca-walkthrough
+{
+  "id": "cc-l-1-1-cia-assurance-flow",
+  "mode": "flow",
+  "platform": "ISC2 安全原则",
+  "title": "单笔交易中的核心安全属性",
+  "caption": "机密性、完整性、可用性与不可否认性分别保护企业请求的不同方面。",
+  "trademark": "依据 ISC2 Certified in Cybersecurity (CC) 考试大纲绘制的示意图。ISC2 与 Certified in Cybersecurity 为 ISC2, Inc. 的商标。OpenCert Academy 与 ISC2 无关联。",
+  "nodes": [
+    {
+      "id": "auth",
+      "label": "身份认证",
+      "sub": "核实身份"
+    },
+    {
+      "id": "conf",
+      "label": "机密性",
+      "sub": "防止泄露"
+    },
+    {
+      "id": "integ",
+      "label": "完整性",
+      "sub": "防止篡改"
+    },
+    {
+      "id": "avail",
+      "label": "可用性",
+      "sub": "保持可用"
+    },
+    {
+      "id": "nonrep",
+      "label": "不可否认性",
+      "sub": "操作证明"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 认证调用方",
+      "note": "授予访问前确认用户或服务确实是其宣称的身份。",
+      "activeNodes": [
+        "auth"
+      ]
+    },
+    {
+      "label": "2. 保护机密性",
+      "note": "通过加密和访问控制防止未授权方读取敏感数据。",
+      "activeNodes": [
+        "conf"
+      ]
+    },
+    {
+      "label": "3. 验证完整性",
+      "note": "使用哈希、签名或校验和检测数据或模型输入是否遭到未授权修改。",
+      "activeNodes": [
+        "integ"
+      ]
+    },
+    {
+      "label": "4. 保障可用性",
+      "note": "确保授权用户在需要时能够可靠访问服务。",
+      "activeNodes": [
+        "avail"
+      ]
+    },
+    {
+      "label": "5. 记录不可否认性",
+      "note": "保留签名日志或数字签名，使发送方无法可信地否认已执行的操作。",
+      "activeNodes": [
+        "nonrep"
+      ]
+    }
+  ]
+}
+```
 
-承包商为诊所编写了一页纸的整改计划，按安全目标对修复措施进行了分组：
+## 在事件复盘中应用安全属性
+
+The contractor writes a one-page plan for the clinic, grouping fixes by goal:
 
 ```text
 机密性（周一误发邮件事件）
@@ -85,26 +188,36 @@ summary: "每项安全控制所服务的三大核心目标（机密性、完整�
 
 三个月后，承包商进行了回访检查：未再收到患者邮件误发的报告，日志中每一笔价格变更都记录有审批人，且预约系统在人为关闭主服务器的测试中保持正常运行。至此，每个目标不仅停留在制度层面，还拥有了可核验的证据。
 
-## 常见误区
+### 用少量证据核验结果
 
+诊所应按目标选择相应证据来核验控制。核验机密性时，管理员可抽查少量外发患者名单邮件，确认使用了获批的安全渠道。核验完整性时，将抽样的治疗价格变更与经理审批记录及审计日志中的实名账户进行比对。核验可用性时，记录预定恢复测试的结果，并确认计划内故障切换后员工仍能访问预约服务。这些检查不能证明每一次操作都安全，只能说明控制在抽样路径上是否有效运行。
+
+审核人员应记录检查内容、日期、结果和控制责任人。如果日志只显示共享账户，即使系统记录了用户名，也无法可靠地将操作关联到某个人。如果恢复失败，团队就获得了可用性缺口的证据，可据此建立整改风险事项。隐私审查应单独进行：列出预约流程实际需要的患者字段，删除没有获批用途的字段，并为其余字段设定保留期限。保留这条证据链，负责人之后就能重新审视决定，而不必为了证明控制存在而收集额外的患者数据。
+
+:::predict 攻击者在未使账单不可读也未造成系统停机的情况下篡改了已签名发票金额。最先失效的是哪个属性？
+数据未经授权被修改，因此完整性（Integrity）最先失效。应复查不可否认性与认证控制以核实修改者。
+:::
+
+:::warning 避免将机密性与隐私或完整性混淆
 - **认为仅靠加密就能保护完整性。** 加密主要保护机密性，检测数据是否被篡改需要依赖哈希值与数字签名。
 - **把两个密码当成 MFA。** 认证因素必须属于不同的类型。
 - **混淆身份认证与不可否认性。** 不可否认性除了需要身份认证外，还需要可信且防篡改的记录。
 - **把隐私等同于安全。** 隐私还要追问这些数据最初是否应当被收集。
 - **因可用性看似运维问题而将其忽视。** 系统停机同样属于安全失效。
+:::
 
-## 考试重点
-
+:::exam-lens 根据事件症状识别核心网络安全概念
 - 能够按照机密性、完整性或可用性对安全事件和控制措施进行分类。
 - 区分身份识别、身份认证、授权与审计记录。
 - 识别真正的 MFA，并理解为何必须使用不同类型的认证因素。
 - 解释不可否认性所需的条件，以及为何共享账户会破坏不可否认性。
 - 理解隐私即对个人数据的控制，包括数据最小化原则。
 
-## 总结
+核心要点:
 
 - 机密性、完整性与可用性是三大核心安全目标。
 - 身份认证通过“您知道的”、“您拥有的”或“您本身的生物特征”三类因素来证明身份。
 - MFA 结合了至少两种不同类型的认证因素。
 - 不可否认性需要强身份认证加上防篡改的记录。
 - 隐私规范了收集哪些个人数据、为何收集以及保留多长时间。
+:::

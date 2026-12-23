@@ -1,16 +1,40 @@
 ---
 id: cc-l-2.2
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.2]
 lang: ja
 title: "冗長性、事業継続、ディザスタリカバリ"
 summary: "冗長性と高可用性がコンポーネント障害時にもシステムを稼働させ続ける仕組みと、ビジネスインパクト分析、RTO、RPO、バックアップ、復旧サイト、テスト済み計画がより大規模な中断を乗り越えて事業を継続させる仕組みを解説します。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/high_availability
+    title: "High availability (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["high availability"]
+  - url: https://csrc.nist.gov/glossary/term/business_continuity_plan
+    title: "Business continuity plan (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["business continuity plan"]
+  - url: https://csrc.nist.gov/glossary/term/disaster_recovery_plan
+    title: "Disaster recovery plan (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["disaster recovery plan"]
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    title: "SP 800-34 Rev. 1, Contingency Planning Guide (NIST)"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 主要データセンターの停電でRTOとRPOの目標が試される
 ある市の緊急指令センターは、1 つの建物内にある 2 台のサーバーで通話ルーティングシステムを稼働させていました。日曜日の夜、水道管が破裂してサーバールームが浸水しました。バックアップのコピーも、同じ部屋にある NAS に保存されていました。通話は 9 時間にわたり紙を使って手動で振り分けられました。事後の振り返りで、市長は IT セキュリティチームに対し、ディスク 1 台、サーバー 1 台、建物全体、あるいはランサムウェア攻撃のいずれの障害が起きても人命を救うサービスが止まらない計画を策定するよう求めました。
+:::
 
-## 押さえておくべきこと
+## 冗長性、事業継続（BC）、災害復旧（DR）を区別する
 
 ### 冗長性と高可用性
 
@@ -70,9 +94,57 @@ NIST はこれらをまとめて**コンティンジェンシープランニン�
 - **並行テスト（Parallel test）**: 本番環境と並行して復旧システムを立ち上げて稼働させます。
 - **完全中断テスト（Full interruption test）**: 本番環境を停止し、復旧サイトに完全に切り替えます。最も現実的ですが、リスクも最も高くなります。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "cc-l-2-2-bcdr-triage",
+  "type": "branch",
+  "title": "地域障害時に適切なBC/DR対応を選ぶ",
+  "prompt": "主サーバールームが停電しました。重要注文基盤のRPOは15分、RTOは1時間です。次の手順を選んでください。",
+  "trademark": "ISC2 Certified in Cybersecurity (CC) 試験概要に基づくブラウザシミュレーションです。ISC2 および Certified in Cybersecurity は ISC2, Inc. の商標です。OpenCert Academy は ISC2 と提携していません。",
+  "start": "outage",
+  "nodes": {
+    "outage": {
+      "prompt": "副サイトへのフェイルオーバーは可能ですが、復電見込みは8時間です。責任者は何を開始すべきですか。",
+      "choices": [
+        {
+          "label": "ウォーム/ホットスタンバイの副サイトへ災害復旧フェイルオーバーを発動する",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "RTOの1時間以内にサービス復旧を開始できる",
+          "explain": "待機系があるのに8時間待つと承認済みRTOに違反します。"
+        },
+        {
+          "label": "バックアップ確認前に主電源の復旧を待つ",
+          "verdict": "avoid",
+          "outcome": "停止がRTOの1時間を超過し大きな事業影響が出る",
+          "explain": "BC/DR計画は重要業務を迅速に維持・復旧するためにあります。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "待機サイトがオンラインになりました。復旧完了を宣言する前に何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "15分のRPOに対するデータ最新性と主要業務フローを検証する",
+          "verdict": "best",
+          "outcome": "完全性と可用性を確認した上で復旧完了とできる",
+          "explain": "業務機能とデータ鮮度の確認によってRTO/RPO達成を証明できます。"
+        },
+        {
+          "label": "サーバー起動と同時にインシデントを閉じる",
+          "verdict": "avoid",
+          "outcome": "レプリケーション漏れや連携不良を見逃す",
+          "explain": "サーバー起動だけでは業務復旧の証明になりません。"
+        }
+      ]
+    }
+  }
+}
+```
 
-チームが策定した指令センター向けの計画は次のとおりです。
+## Match recovery sites and backups to RTO and RPO
+
+The team's plan for dispatch:
 
 ```text
 BIA: 通話ルーティング  MTD 15 分   RTO 5 分    RPO 0（通話の取りこぼしゼロ）
@@ -97,26 +169,30 @@ BIA: 通話ルーティング  MTD 15 分   RTO 5 分    RPO 0（通話の取り
 
 年次テストでは、午前 3 時に主拠点を停止しました。ルーティングは 3 分で郡庁舎の拠点へ切り替わり、RTO 内に収まりました。一方で、第 2 拠点の無線コンソールが古い設定のままであったという 1 つのギャップが見つかりました。これは直ちに修正され、毎月のチェックリストに追加されました。
 
-## よくある落とし穴
+:::predict あるサービスは最大15分のデータ損失を許容し、2時間以内の復旧が必要です。15分と2時間はそれぞれどの指標ですか。
+15分が目標復旧時点（RPO）、2時間が目標復旧時間（RTO）です。
+:::
 
+:::warning テストされていないバックアップを復旧計画と呼ばない
 - **RAID やレプリケーションをバックアップとして扱うこと。** どちらも誤操作やマルウェアを即座に複製してしまいます。
 - **バックアップを保護対象のシステムと同じ部屋に保管すること。**
 - **BIA を行わずに RTO と RPO を設定し**、業務ニーズにも予算にも合わなくなること。
 - **リストアやフェイルオーバーのテストを一度も行わないこと。**
 - **DR がすべてをカバーすると思い込むこと。** 事業継続には人材、執務スペース、サプライヤーの手配も必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 停止シナリオでRTOとRPOのトレードオフを判断する
 - 冗長性、単一障害点、フェイルオーバー、高可用性を説明できること。
 - 事業継続、ディザスタリカバリ、インシデント対応を区別できること。
 - MTD、RTO、RPO を定義し、それらを用いて適切なソリューションを選択できること。
 - フル、増分、差分の各バックアップ方式と 3-2-1 ルールを比較できること。
 - ホット、ウォーム、コールドサイトと各種の計画テスト手法を比較できること。
 
-## まとめ
+主なポイント:
 
 - 冗長性は単一障害点を排除し、高可用性を支えます。
 - 事業継続は不可欠な事業機能を維持し、DR は災害後の IT を復旧します。
 - BIA は各機能の MTD、RTO、RPO を決定します。
 - バックアップにはオフサイトおよびオフラインのコピーと、定期的なリストアテストが必要です。
 - ホット、ウォーム、コールドサイトは、コストと復旧速度のトレードオフを表します。
+:::

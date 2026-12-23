@@ -6,6 +6,7 @@ exams:
     vendor: ISC2
     name: "Certified in Cybersecurity (CC)"
     code: CC
+    archetype: gov-mgmt
     version: "exam outline effective 2026-09-01"
     target_for_content: true
     version_notes: "The outline effective 2026-09-01 renamed and reordered the domains (Security Governance, IAM Concepts, Networking and Cloud Security Concepts) and spreads AI security topics across all five domains. Content is built for this outline only."

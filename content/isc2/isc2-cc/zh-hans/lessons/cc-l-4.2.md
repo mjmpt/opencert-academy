@@ -1,16 +1,36 @@
 ---
 id: cc-l-4.2
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.2]
 lang: zh-hans
 title: "网络安全架构：分段、DMZ、VLAN、零信任与安全远程访问"
 summary: "如何设计能够限制破坏范围的网络：使用子网和 VLAN 进行分段、为公共服务部署 DMZ、微隔离、网络访问控制、零信任原则、安全远程访问，以及 IoT 和 OT 设备的安置策略。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/demilitarized_zone
+    title: "Demilitarized zone (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["demilitarized zone"]
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "SP 800-207, Zero Trust Architecture (NIST)"
+    checked: 2026-12-23
+    expect: ["zero trust"]
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-23
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 扁平办公网使恶意软件触及财务VLAN
 一所大学运行着一个大型扁平网络。学生笔记本电脑、教职工 PC、实验室仪器、楼宇摄像头、薪资服务器以及公共网站全部共用同一个地址段。当一名学生的笔记本电脑感染蠕虫后，该蠕虫在一小时内就波及了薪资服务器和两台实验室仪器。事后复盘指出，正是网络设计将一次小规模感染演变成了重大事件。网络安全架构师受命重新设计网络，确保一台受攻陷的设备无法触及整个网络。
+:::
 
-## 核心知识
+## 设计分段、DMZ、VLAN、零信任与远程访问
 
 ### 为什么架构设计至关重要
 
@@ -76,9 +96,72 @@ summary: "如何设计能够限制破坏范围的网络：使用子网和 VLAN �
 
 网络拓扑图和数据流向图必须保持最新状态，以便响应人员在事件发生时清楚掌握各区域之间的连通关系。
 
-## 实践运作方式
+```oca-walkthrough
+{
+  "id": "cc-l-4-2-segmentation-zones",
+  "mode": "flow",
+  "platform": "网络安全架构",
+  "title": "从互联网到数据层的分区分段",
+  "caption": "分层网络区域限制爆炸半径，并在每个边界强制执行明确检查。",
+  "trademark": "依据 ISC2 Certified in Cybersecurity (CC) 考试大纲绘制的示意图。ISC2 与 Certified in Cybersecurity 为 ISC2, Inc. 的商标。OpenCert Academy 与 ISC2 无关联。",
+  "nodes": [
+    {
+      "id": "inet",
+      "label": "不可信互联网",
+      "sub": "外部调用方"
+    },
+    {
+      "id": "dmz",
+      "label": "DMZ / 隔离网段",
+      "sub": "公开Web代理"
+    },
+    {
+      "id": "app",
+      "label": "内部应用区域",
+      "sub": "分段VLAN"
+    },
+    {
+      "id": "data",
+      "label": "受限数据层",
+      "sub": "无直接外网"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 外部请求到达",
+      "note": "不可信流量仅能通过经批准的边界防御进入。",
+      "activeNodes": [
+        "inet"
+      ]
+    },
+    {
+      "label": "2. 在DMZ终结",
+      "note": "对外服务器位于DMZ，即使失陷也不能直接进入内部LAN。",
+      "activeNodes": [
+        "dmz"
+      ]
+    },
+    {
+      "label": "3. 转发至应用区域",
+      "note": "仅明确允许的协议可以进入内部应用VLAN。",
+      "activeNodes": [
+        "app"
+      ]
+    },
+    {
+      "label": "4. 查询受限数据",
+      "note": "数据层只接受来自受授权应用身份的连接。",
+      "activeNodes": [
+        "data"
+      ]
+    }
+  ]
+}
+```
 
-架构师的新设计方案如下：
+## 在网络区域之间执行明确的信任边界
+
+The architect's new design:
 
 ```text
 Internet
@@ -106,26 +189,36 @@ NAC: 802.1X for staff and student Wi-Fi; unknown devices to quarantine
 
 团队利用每个周末的变更窗口逐个区域迁移，首先从最容易隔离的摄像头和实验室仪器入手。防火墙规则先以"监控"模式记录日志，确认业务所需的数据流后再正式启用阻断。
 
-## 常见误区
+### 逐条验证边界规则
 
+将分段原则应用于现代混合工作负载，包括容器、API 网关和托管式 AI 推理端点。明确规定入口和出口流量，避免被攻陷的 Web 前端任意连接内部数据库或管理接口。远程管理必须使用经过身份验证和加密的通道；在允许访问敏感企业网段前，还要核验设备状态。用简明架构图记录网段之间预期的数据流；主要应用变更引入外部依赖或共享集成路径后，应重新审查。
+
+批准规则前，网络工程师应记录源区域、目标、协议和端口、业务责任人及理由。“员工应用子网到薪资数据库的 TCP 5432”可以审查；“任何内部网络到任何服务器”则不能。默认策略仍应为拒绝，例外规则必须关联变更单，并设定到期日或复查日期。在变更窗口内，从每个受影响区域测试一个代表性获准流量和一个禁止流量。确认应用仍正常、防火墙记录了预期决策，并且被拒绝的流量没有通过第二个接口走另一条路径。只有在平台支持且风险允许时，才先进入监控模式；随后执行获批规则并再次检查日志。NIST 防火墙指南强调策略定义、测试、部署和持续管理。零信任还会在允许访问前检查身份与设备；内部地址本身并不代表可信。
+
+:::predict 零信任架构为何仍要验证来自公司内网的请求？
+零信任假定任何网络位置都不天然可信，每次请求都要评估身份、设备状态和最小权限。
+:::
+
+:::warning 避免仅因流量来自LAN内部就予以信任
 - **采用扁平网络**，使每台设备都能访问其他所有设备。
 - **划分了 VLAN 却未在 VLAN 之间设置过滤。**真正的隔离需要配合防火墙或 ACL 规则。
 - **允许 DMZ 对内部网络拥有宽泛访问权限。**
 - **认为零信任只是单一产品。**它是一套架构理念与原则体系。
 - **将仍使用默认密码的 IoT 设备接入办公网络。**
+:::
 
-## 考试重点
-
+:::exam-lens 将公开与内部资产放入正确的网络区域
 - 说明如何使用子网、VLAN 和物理隔离实现网络分段。
 - 描述 DMZ 的用途与流量控制规则。
 - 描述微隔离、NAC 和零信任的概念。
 - 选择合适的安全远程访问方式：VPN、ZTNA、跳板机。
 - 将 IoT 和 OT 设备安置在受保护的独立网段中。
 
-## 总结
+核心要点:
 
 - 网络分段在系统遭攻陷后能够限制横向移动。
 - VLAN 和子网划分区域，防火墙控制区域间的通信流量。
 - DMZ 位于互联网和内网之间，专门承载面向公众的服务。
 - 零信任针对每次访问校验身份和设备状态，而不依赖网络位置。
 - 隔离 IoT 和 OT 设备，并使用 VPN、ZTNA 或跳板机实现安全远程访问。
+:::

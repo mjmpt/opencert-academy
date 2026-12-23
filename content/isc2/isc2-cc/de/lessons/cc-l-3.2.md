@@ -1,16 +1,45 @@
 ---
 id: cc-l-3.2
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-3.2
 lang: de
-title: "Logische Zugriffskontrollen: Least Privilege, Funktionstrennung, DAC, MAC und RBAC"
-summary: "Die Prinzipien, die begrenzen, was ein authentifizierter Benutzer tun darf (Need to Know, Least Privilege, Funktionstrennung), sowie die wichtigsten Zugriffskontrollmodelle (DAC, MAC, RBAC und ABAC) und wann welches Modell passt."
+title: 'Logische Zugriffskontrollen: Least Privilege, Funktionstrennung, DAC, MAC und RBAC'
+summary: Die Prinzipien, die begrenzen, was ein authentifizierter Benutzer tun darf (Need to Know, Least Privilege, Funktionstrennung), sowie die wichtigsten Zugriffskontrollmodelle (DAC, MAC, RBAC und ABAC) und wann welches Modell passt.
+sources:
+- url: https://csrc.nist.gov/glossary/term/least_privilege
+  title: Least privilege (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - least privilege
+- url: https://csrc.nist.gov/glossary/term/separation_of_duty
+  title: Separation of duty (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - separation of duty
+- url: https://csrc.nist.gov/glossary/term/role_based_access_control
+  title: Role-based access control (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - role-based access control
+- url: https://csrc.nist.gov/glossary/term/mandatory_access_control
+  title: Mandatory access control (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - mandatory access control
+- url: https://csrc.nist.gov/glossary/term/discretionary_access_control
+  title: Discretionary access control (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - discretionary access control
 ---
 
-## Szenario
-
+:::brief Helpdesk fragt nach weitreichenden Gehaltsexport-Rechten
 In einem Fertigungsunternehmen kann eine einzelne Sachbearbeiterin in der Kreditorenbuchhaltung einen neuen Lieferanten anlegen, Rechnungen erfassen und Zahlungen freigeben. Über 18 Monate zahlt sie 230.000 Euro an einen selbst angelegten Scheinlieferanten aus. Gleichzeitig erlaubt der Dateiserver der Entwicklungsabteilung jedem Benutzer, beliebige Ordner für beliebige Personen freizugeben, sodass vertrauliche Produktentwürfe in einem für „Jeder“ freigegebenen Ordner landen. Die neue Sicherheitsbeauftragte soll die logische Zugriffskontrolle so neu gestalten, dass keine Einzelperson allein Betrug begehen kann und sensible Dateien nur den Berechtigten zugänglich bleiben.
+:::
 
-## Was Sie wissen müssen
+## Least Privilege, Separation of Duties, DAC, MAC und RBAC anwenden
 
 ### Logischer gegenüber physischem Zugriff
 
@@ -67,7 +96,85 @@ Eine **Zugriffskontrollliste (Access Control List, ACL)** legt fest, welche Benu
 
 Zugriffskontrolle sollte von einem **impliziten Verbot (Implicit Deny)** ausgehen: Wenn keine Regel den Zugriff ausdrücklich erlaubt, wird er verweigert. So bleiben Konfigurationsfehler auf der sicheren Seite.
 
-## So funktioniert es in der Praxis
+```oca-lab
+{
+  "id": "cc-l-3-2-rbac-policy",
+  "type": "policy",
+  "title": "RBAC Least-Privilege- und Funktionstrennungsprüfung",
+  "prompt": "Aktivieren Sie die minimalen Regeln, damit payroll_clerk Abrechnungen vorbereitet, finance_approver Zahlungen freigibt und keine Rolle unzulässige Rechte besitzt.",
+  "trademark": "Browser-Simulation gemäß dem ISC2 Certified in Cybersecurity (CC) Exam Outline. ISC2 und Certified in Cybersecurity sind Marken von ISC2, Inc. OpenCert Academy steht in keiner Verbindung zu ISC2.",
+  "rules": [
+    {
+      "id": "allow-clerk-prepare",
+      "effect": "ALLOW",
+      "subject": "payroll_clerk",
+      "action": "payroll:PrepareBatch",
+      "resource": "corp/payroll/batches",
+      "enabled": true
+    },
+    {
+      "id": "allow-clerk-approve-legacy",
+      "effect": "ALLOW",
+      "subject": "payroll_clerk",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "enabled": true
+    },
+    {
+      "id": "allow-approver-approve",
+      "effect": "ALLOW",
+      "subject": "finance_approver",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "enabled": false
+    },
+    {
+      "id": "deny-clerk-ssn-export",
+      "effect": "DENY",
+      "subject": "payroll_clerk",
+      "action": "payroll:ExportSSN",
+      "resource": "corp/payroll/pii",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "payroll_clerk bereitet einen Gehaltslauf vor",
+      "subject": "payroll_clerk",
+      "action": "payroll:PrepareBatch",
+      "resource": "corp/payroll/batches",
+      "expect": "ALLOW",
+      "explain": "Die Vorbereitung gehört zur regulären Aufgabe der Rolle."
+    },
+    {
+      "label": "payroll_clerk versucht eine Zahlung freizugeben",
+      "subject": "payroll_clerk",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "expect": "DENY",
+      "explain": "Deaktivieren Sie allow-clerk-approve-legacy, um Separation of Duties durchzusetzen."
+    },
+    {
+      "label": "finance_approver gibt einen Gehaltslauf frei",
+      "subject": "finance_approver",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "expect": "ALLOW",
+      "explain": "Aktivieren Sie allow-approver-approve für die unabhängige Freigaberolle."
+    },
+    {
+      "label": "payroll_clerk versucht rohe SSN-Daten zu exportieren",
+      "subject": "payroll_clerk",
+      "action": "payroll:ExportSSN",
+      "resource": "corp/payroll/pii",
+      "expect": "DENY",
+      "explain": "Aktivieren Sie deny-clerk-ssn-export für Least Privilege."
+    }
+  ]
+}
+```
+
+## Rollenberechtigungen vor der Freigabe prüfen
 
 Die Neugestaltung durch die Sicherheitsbeauftragte:
 
@@ -93,25 +200,29 @@ Im neuen Modell kann die Sachbearbeiterin Rechnungen erfassen, aber weder Liefer
 
 Die Sicherheitsbeauftragte exportiert alle Rollenzuweisungen und führt eine SoD-Prüfung durch. Vier Personen besitzen noch widersprüchliche Rollen aus früheren Notfällen. Jeder Konflikt wird entfernt oder, wo die Teamgröße dies nicht zulässt, als Risikoausnahme mit einer kompensierenden Kontrolle dokumentiert: einer monatlichen Prüfung aller Zahlungen durch die Finanzleitung.
 
-## Häufige Fehler
+:::predict Welches Prinzip verhindert, dass eine einzelne Person einen Lieferanten anlegt und zugleich Zahlungen an ihn freigibt?
+Separation of Duties teilt sensible Abläufe auf mehrere Rollen auf, um Betrugs- und Fehlerrisiken zu senken.
+:::
 
+:::warning Keine dauerhaften Admin-Rechte für Routine-Tickets vergeben
 - **Weitreichende Rechte „vorübergehend“ vergeben** und nie wieder entfernen.
 - **Least Privilege mit Need to Know verwechseln.** Least Privilege begrenzt Rechte und Aktionen, Need to Know begrenzt den Zugang zu bestimmten Informationen.
 - **Glauben, SoD verhindere jeden Betrug.** Es erfordert Absprachen, was das Risiko deutlich senkt, aber nicht vollständig ausschließt.
 - **DAC für hochsensible Daten einsetzen**, bei denen Eigentümer frei teilen können.
 - **Berechtigungen einzelnen Personen zuweisen** statt Rollen oder Gruppen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Zugriffskontrollmodelle passenden Anforderungen zuordnen
 - Least Privilege, Need to Know und Funktionstrennung auf ein Szenario anwenden.
 - Dual Control, Job Rotation und Pflichturlaub erkennen.
 - DAC, MAC, RBAC, ABAC und regelbasierte Zugriffskontrolle voneinander unterscheiden.
 - Das passende Modell für ein Szenario wählen, etwa MAC für eingestufte Daten oder RBAC für Unternehmensrollen.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - Logische Zugriffskontrollen legen fest, was authentifizierte Benutzer tun dürfen.
 - Least Privilege und Need to Know begrenzen Rechte und Informationszugang.
 - Funktionstrennung teilt kritische Aufgaben auf, sodass Betrug Absprachen erfordert.
 - Bei DAC entscheiden Eigentümer, bei MAC Labels, bei RBAC Rollen und bei ABAC Attribute.
 - Verwalten Sie Zugriffe über Rollen und Gruppen und überprüfen Sie diese regelmäßig.
+:::

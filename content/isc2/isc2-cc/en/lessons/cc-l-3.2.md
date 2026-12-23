@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Help desk analyst requests broad payroll export rights
 At a manufacturing company, one accounts payable clerk can create a new supplier, enter invoices and approve payments. Over 18 months the clerk pays 230,000 euros to a fake supplier they set up. At the same time, the engineering file server lets every user share any folder with anyone, and confidential product designs end up in a folder shared with "Everyone". The new security officer is asked to redesign logical access so that no single person can commit fraud alone and sensitive files stay with the people who need them.
+:::
 
-## What you need to know
+## Apply least privilege, separation of duties, DAC, MAC, and RBAC
 
 ### Logical versus physical access
 
@@ -95,7 +95,85 @@ An **access control list (ACL)** lists which users or groups have which permissi
 
 Access control should start from **implicit deny**: if no rule grants access, access is refused. This keeps mistakes on the safe side.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "cc-l-3-2-rbac-policy",
+  "type": "policy",
+  "title": "RBAC least-privilege and separation of duties check",
+  "prompt": "Configure the minimum rules so payroll_clerk can prepare payroll, finance_approver can approve payment, and neither can hold conflicting duties or export raw SSN data.",
+  "trademark": "Browser simulation aligned to the ISC2 Certified in Cybersecurity (CC) exam outline. ISC2 and Certified in Cybersecurity are trademarks of ISC2, Inc. OpenCert Academy is not affiliated with ISC2.",
+  "rules": [
+    {
+      "id": "allow-clerk-prepare",
+      "effect": "ALLOW",
+      "subject": "payroll_clerk",
+      "action": "payroll:PrepareBatch",
+      "resource": "corp/payroll/batches",
+      "enabled": true
+    },
+    {
+      "id": "allow-clerk-approve-legacy",
+      "effect": "ALLOW",
+      "subject": "payroll_clerk",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "enabled": true
+    },
+    {
+      "id": "allow-approver-approve",
+      "effect": "ALLOW",
+      "subject": "finance_approver",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "enabled": false
+    },
+    {
+      "id": "deny-clerk-ssn-export",
+      "effect": "DENY",
+      "subject": "payroll_clerk",
+      "action": "payroll:ExportSSN",
+      "resource": "corp/payroll/pii",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "payroll_clerk prepares a payroll batch",
+      "subject": "payroll_clerk",
+      "action": "payroll:PrepareBatch",
+      "resource": "corp/payroll/batches",
+      "expect": "ALLOW",
+      "explain": "Allowing preparation lets the clerk perform the assigned job function."
+    },
+    {
+      "label": "payroll_clerk attempts to approve payment",
+      "subject": "payroll_clerk",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "expect": "DENY",
+      "explain": "Disable allow-clerk-approve-legacy to enforce separation of duties."
+    },
+    {
+      "label": "finance_approver approves a payroll batch",
+      "subject": "finance_approver",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "expect": "ALLOW",
+      "explain": "Enable allow-approver-approve so an independent role completes approval."
+    },
+    {
+      "label": "payroll_clerk attempts to export raw SSN data",
+      "subject": "payroll_clerk",
+      "action": "payroll:ExportSSN",
+      "resource": "corp/payroll/pii",
+      "expect": "DENY",
+      "explain": "Enable deny-clerk-ssn-export (or ensure no Allow exists) to enforce least privilege."
+    }
+  ]
+}
+```
+
+## Evaluate role permissions before approving access changes
 
 The security officer's redesign:
 
@@ -121,25 +199,31 @@ Under the new design, the clerk can enter invoices but cannot create suppliers o
 
 The officer exports role assignments and runs an SoD check. Four people hold conflicting roles from past emergencies. Each conflict is removed or, where staff numbers make it impossible, recorded as a risk exception with a compensating control: a monthly review of all payments by the finance director.
 
-## Common pitfalls
+When evaluating access to sensitive datasets or AI training pipelines, check both what a role can read and what actions it can chain together. Combining read access to customer PII with unrestricted external export creates far more risk than either permission alone. Prefer just-in-time elevation for infrequent administrative tasks, require approval logged in a ticket, and automatically expire privileged sessions after the change window closes. Periodic validation of effective permissions against the intended role matrix catches accidental drift before an auditor or attacker discovers it.
 
+:::predict Which principle ensures no single person can both create a vendor record and approve payment to that same vendor?
+Separation of duties splits sensitive workflows across multiple roles to reduce fraud and error risk.
+:::
+
+:::warning Avoid granting standing admin rights for routine tickets
 - **Granting broad access "temporarily"** and never removing it.
 - **Confusing least privilege with need to know.** Least privilege limits rights and actions; need to know limits which information.
 - **Thinking SoD prevents all fraud.** It requires collusion, which reduces but does not remove risk.
 - **Using DAC for highly sensitive data** where owners can share freely.
 - **Assigning permissions to individuals** instead of roles or groups.
+:::
 
-## Exam focus
-
+:::exam-lens Match access control models to real organizational needs
 - Apply least privilege, need to know and separation of duties to a scenario.
 - Recognize dual control, job rotation and mandatory vacations.
 - Distinguish DAC, MAC, RBAC, ABAC and rule-based access control.
 - Pick the right model for a scenario, such as MAC for classified data or RBAC for business roles.
 
-## Summary
+Key takeaways:
 
 - Logical access controls decide what authenticated users may do.
 - Least privilege and need to know limit rights and information.
 - Separation of duties splits critical tasks so fraud needs collusion.
 - DAC lets owners decide; MAC uses labels; RBAC uses roles; ABAC uses attributes.
 - Manage access through roles and groups, and review it regularly.
+:::

@@ -1,16 +1,32 @@
 ---
 id: cc-l-4.1
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.1]
 lang: zh-hans
 title: "安全视角下的网络基础：模型、寻址、端口与协议"
 summary: "安全从业人员必备的网络知识：OSI 和 TCP/IP 模型、IPv4 和 IPv6 寻址、常见端口及其安全替代方案、Wi-Fi 安全，以及防火墙和 VPN 的作用。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/firewall
+    title: "Firewall (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["firewall"]
+  - url: https://csrc.nist.gov/glossary/term/virtual_private_network
+    title: "Virtual private network (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["virtual private network"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 防火墙变更工单混淆加密端口与明文端口
 一家区域性互联网零售商的新任 SOC 分析师收到一条告警："Outbound TCP 23 from 10.20.4.17 to 203.0.113.50." 资深分析师提出了三个问题：该端口对应哪种协议、源地址和目的地址分别属于内部还是外部、防火墙应在哪一层拦截该流量？新分析师熟悉安全概念，但对网络知识了解不多。于是资深分析师花了一个下午的时间，系统讲解每个安全岗位都必须依赖的网络基础知识。
+:::
 
-## 核心知识
+## 关联网络模型、寻址、端口与协议
 
 ### 为什么网络知识对安全至关重要
 
@@ -94,7 +110,7 @@ RDP      3389                    RDP behind VPN or gateway, with MFA
 
 两个基础支撑协议对安全尤为重要。**DNS**（端口 53）将域名解析为 IP 地址，因此攻击者常滥用它来搭建钓鱼域名或进行数据外传。**NTP**（端口 123）保持各系统时钟同步，这是在事件调查期间关联分析日志的必要前提。
 
-## 实践运作方式
+## 在排障过程中核验服务端口与协议
 
 资深分析师逐步拆解这条告警：
 
@@ -120,26 +136,30 @@ Actions:
 
 此次审查还发现有交换机通过 Telnet 和 SNMPv2c 进行管理。团队在接下来的一个月内将它们全部迁移至 SSH 和 SNMPv3。
 
-## 常见误区
+:::predict 管理员为要求TLS的Web门户放行TCP 80而非TCP 443。HTTPS客户端会发生什么？
+除非规则匹配加密服务端口和协议，否则基于TCP 443的HTTPS流量仍会被阻断。
+:::
 
+:::warning 避免为了放行单个应用而开放宽泛端口范围
 - **混淆 OSI 层级**：IP 位于第 3 层，TCP/UDP 和端口位于第 4 层。
 - **认为私有地址本身就是安全的。**它们只是不会在互联网上路由而已。
 - **在防火墙规则和监控中遗忘 IPv6。**
 - **允许使用明文协议**（如 Telnet、FTP 和 HTTP）传输敏感数据。
 - **把 VPN 当作全面防护。**它只加密通信隧道，终端设备本身仍需要安全防护。
+:::
 
-## 考试重点
-
+:::exam-lens 在安全决策中识别常见端口与协议
 - 说出 OSI 七层的名称，并将常见设备和协议对应到相应层级。
 - 比较 TCP 与 UDP，并描述三次握手过程。
 - 识别私有 IPv4 地址范围以及 IPv6 的基本特点。
 - 将常见端口与对应协议匹配，并选择安全的替代协议。
 - 描述防火墙类型、VPN 以及 Wi-Fi 安全标准。
 
-## 总结
+核心要点:
 
 - OSI 有七层，TCP/IP 有四层。
 - TCP 可靠且面向连接，UDP 快速且无连接。
 - 10/8、172.16/12 和 192.168/16 是私有 IPv4 地址范围。
 - 优先使用 SSH、HTTPS、SFTP、LDAPS 和 SNMPv3，避免使用明文协议。
 - 防火墙执行流量规则，VPN 加密通信隧道，WPA3 保障 Wi-Fi 安全。
+:::

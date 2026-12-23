@@ -1,16 +1,36 @@
 ---
 id: cc-l-2.3
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.3]
 lang: zh-hans
 title: "安全意识：培训人员识别并报告威胁"
 summary: "为何人员既是攻击目标也是防线，攻击者使用的社会工程学手段（网络钓鱼、语音钓鱼、借口伪装、尾随以及 AI 伪造），以及如何建立能够改变行为并可衡量的安全意识计划。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+    title: "SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program (NIST)"
+    checked: 2026-11-24
+    expect: ["learning program"]
+  - url: https://csrc.nist.gov/glossary/term/social_engineering
+    title: "Social engineering (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["social engineering"]
+  - url: https://csrc.nist.gov/glossary/term/phishing
+    title: "Phishing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["phishing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 深度伪造语音电话针对财务汇款审批
 一家建筑设计事务所的财务文员接到一通来电，声音与执行合伙人一模一样。对方声称一笔客户交易今天即将完成，要求向一家新供应商账户紧急汇款 48,000 欧元，并称“书面手续随后补齐”。文员随即办理了转账。实际上，这段语音是攻击者利用一段公开会议视频通过 AI 工具合成的。事务所部署了防病毒软件、防火墙和 MFA，但从未告知员工熟悉的声音也可能被伪造。合伙人要求 IT 安全负责人建立一套本可以阻止此类事件的安全意识计划。
+:::
 
-## 核心知识
+## 设计真正改变行为的安全意识培训
 
 ### 安全意识为何重要
 
@@ -79,21 +99,22 @@ NIST 将学习过程划分为连续的三个层次：
 
 并非所有攻击都发生在屏幕前。攻击者可能假扮快递员、保洁人员或外包维修人员混入办公楼，或在他人输入密码时从背后偷窥（**肩窥 Shoulder surfing**），亦或在废弃物中翻找敏感文件（**翻找垃圾 Dumpster diving**）。访客登记制度、门禁工牌、桌面整洁规范以及碎纸机收集箱是应对这些威胁的防线。
 
-## 实践运作方式
+## 建立面向钓鱼与AI诱骗的无指责报告文化
 
 安全负责人设计了如下计划：
 
 ```text
-全体员工（每季度）：10 分钟关于社会工程学施压手段的微课；
-  每月一页安全提示；在打印机和门禁旁张贴海报
-财务部门（岗位专项培训）：
-  - 付款变更程序：使用档案中的已知号码回拨核实；新增收款方或金额超过
-    5,000 欧元时须经第二人审批
-  - 针对 BEC 及 AI 音视频伪造的专题演示课程
-前台接待：严格执行访客签到、禁止尾随、礼貌盘问陌生人员
-模拟演练：每月一次不同难度的钓鱼测试；财务部门每季度一次语音钓鱼测试
-事件上报：邮件客户端内置“报告钓鱼”按钮；设立安全热线；坚持无指责文化
-每季度向合伙人汇报指标：点击率、报告率、上报耗时
+All staff (quarterly): 10-minute module on social engineering levers;
+  monthly 1-page tip; posters near printers and doors
+Finance (role training):
+  - Payment change procedure: call back on known number, second approver
+    for any new payee or amount > 5,000 EUR
+  - Session on BEC and AI voice and video fakes, with demo
+Reception: visitor sign-in, no tailgating, challenge unknown people politely
+Simulations: monthly phishing tests, varied difficulty; one vishing test
+  per quarter for finance
+Reporting: "Report phishing" button in email client; hotline; no blame
+Metrics to partners each quarter: click rate, report rate, time to report
 ```
 
 ### 最初几个月的效果
@@ -104,25 +125,29 @@ NIST 将学习过程划分为连续的三个层次：
 
 当一名建筑师坦承自己误点了真实钓鱼链接时，安全负责人感谢其及时上报，并在一小时内完成了账户密码重置与设备检查。指责员工只会迫使他们隐瞒错误，从而给攻击者留下更多可乘之机。
 
-## 常见误区
+:::predict 即使最终证实是误报，组织为何仍应鼓励员工快速报告可疑消息？
+鼓励快速且无指责的报告能缩短检测时间，避免员工因恐惧而隐瞒真实的钓鱼或社工事件。
+:::
 
+:::warning 避免抑制事件报告的惩罚性培训
 - **一年只做一次培训，其余时间毫无提醒。** 简短而频繁的提示效果更好。
 - **只衡量点击率**而忽视主动报告率。
 - **羞辱模拟演练失败的员工**，这会打击上报积极性。
 - **对付款或数据索取请求缺乏核验程序。**
 - **在深度伪造时代仍将熟悉的声音或面孔视为身份证明。**
+:::
 
-## 考试重点
-
+:::exam-lens 识别比一次性幻灯片更有效的安全意识实践
 - 识别各类社会工程学手段：网络钓鱼、鱼叉式钓鱼、鲸钓、语音钓鱼、短信钓鱼、借口伪装、诱饵攻击、尾随。
 - 识别紧迫感、权威性等心理施压杠杆。
 - 区分安全意识、技能培训与专业教育。
 - 描述如何构建并度量安全意识计划。
 
-## 总结
+核心要点:
 
 - 社会工程学操纵人员行为，经过培训的员工本身就是一道检测层。
 - 攻击者常利用紧迫感、权威性、恐惧感和熟悉感施压。
 - 安全意识面向全员，技能培训面向岗位，专业教育面向深度学习。
 - 模拟演练、便捷的报告渠道与无指责文化能够培养良好习惯。
 - 持续追踪点击率、报告率和上报耗时，并通过第二渠道核验敏感请求。
+:::

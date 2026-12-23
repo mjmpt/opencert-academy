@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/145/final
     title: "SP 800-145, The NIST Definition of Cloud Computing (NIST)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["cloud computing", "essential characteristics"]
   - url: https://csrc.nist.gov/glossary/term/cloud_computing
     title: "Cloud computing (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["cloud computing"]
   - url: https://csrc.nist.gov/glossary/term/software_as_a_service
     title: "Software as a service (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["software"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Misconfigured cloud bucket exposes exported customer files
 A travel agency moves its booking system, email and file storage to the cloud over six months. A security researcher then emails them: a storage bucket with 80,000 passport scans is open to the internet. The cloud provider's support team replies that their platform is secure and the bucket settings were the customer's choice. The agency's managing director is confused: "I thought the cloud provider handled security." The new security officer is asked to explain who is responsible for what, and to stop it happening again.
+:::
 
-## What you need to know
+## Compare service models, deployment models, and shared responsibility
 
 ### What cloud computing is
 
@@ -70,7 +70,7 @@ The open bucket is the customer's responsibility: the provider built a secure st
 
 ### Common cloud risks
 
-- **Misconfiguration**: public storage, open management ports, disabled logging. The most common cause of cloud data exposure.
+- **Misconfiguration**: public storage, open management ports, disabled logging. A common cause of cloud data exposure.
 - **Weak identity and access management**: no MFA, overly broad roles, leaked access keys in code repositories.
 - **Insecure interfaces and APIs**: exposed APIs without authentication or rate limits.
 - **Data exposure and residency**: data stored in the wrong region or shared too widely.
@@ -93,7 +93,70 @@ The open bucket is the customer's responsibility: the provider built a secure st
 
 Contracts should state how data is returned and deleted if the organization leaves the provider, so the exit does not become a data risk of its own.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "cc-l-4-3-shared-responsibility",
+  "mode": "flow",
+  "platform": "Cloud Security Model",
+  "title": "Shifting control under the shared responsibility model",
+  "caption": "As teams move from IaaS to SaaS, the provider manages more infrastructure, while data and identity stay with the customer.",
+  "trademark": "Illustrative diagram aligned to the ISC2 Certified in Cybersecurity (CC) exam outline. ISC2 and Certified in Cybersecurity are trademarks of ISC2, Inc. OpenCert Academy is not affiliated with ISC2.",
+  "nodes": [
+    {
+      "id": "iaas",
+      "label": "IaaS",
+      "sub": "Customer patches OS and apps"
+    },
+    {
+      "id": "paas",
+      "label": "PaaS",
+      "sub": "Provider manages OS and runtime"
+    },
+    {
+      "id": "saas",
+      "label": "SaaS",
+      "sub": "Provider runs application"
+    },
+    {
+      "id": "cust",
+      "label": "Always Customer",
+      "sub": "Data, IAM, and classification"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. IaaS control scope",
+      "note": "The provider secures physical hosts and hypervisors; the customer configures OS patching, networks, and apps.",
+      "activeNodes": [
+        "iaas"
+      ]
+    },
+    {
+      "label": "2. PaaS control scope",
+      "note": "The provider handles OS and runtime maintenance; the customer secures application code and configuration.",
+      "activeNodes": [
+        "paas"
+      ]
+    },
+    {
+      "label": "3. SaaS control scope",
+      "note": "The provider operates the application platform; the customer configures tenants, roles, and sharing rules.",
+      "activeNodes": [
+        "saas"
+      ]
+    },
+    {
+      "label": "4. Constant customer duty",
+      "note": "Across every model, the customer owns data classification, user lifecycle, and access policies.",
+      "activeNodes": [
+        "cust"
+      ]
+    }
+  ]
+}
+```
+
+## Verify who secures data, identity, OS, and hardware
 
 The security officer's response:
 
@@ -105,7 +168,7 @@ Immediate
 Responsibility map (shared with management)
   Booking system (IaaS VMs): agency patches OS, configures firewall, data, IAM
   Email (SaaS): provider runs app; agency manages users, MFA, sharing settings
-  File storage (PaaS object storage): provider runs service; agency sets access
+  Managed object-storage service: provider runs infrastructure; agency sets access
 Ongoing controls
   - MFA for all cloud admins; remove 14 unused access keys
   - CSPM tool: daily scan, alerts for public storage or open ports
@@ -123,25 +186,33 @@ The officer draws a simple table: provider rows (buildings, hardware, platform s
 
 The CSPM tool flags two more risky settings in its first week: a database with a public IP address and logging turned off in one region. Both are fixed within a day.
 
-## Common pitfalls
+Before deploying sensitive records or enterprise AI assistants in a cloud tenant, confirm regional residency rules, customer-managed key options, and logging responsibilities in the provider agreement. Enable centralized audit logs for identity changes, storage policy updates, and public endpoint exposure so misconfigurations trigger alerts within minutes rather than staying hidden until a breach. Assign clear ownership for cloud security posture reviews between the platform team and security operations. Shared responsibility succeeds only when both sides know exactly which controls they operate and how they verify them continuously.
 
+For each service, make the shared-responsibility model operational with a small control record: the provider-managed layer, the customer setting or task, the accountable owner, and the evidence to review. For a managed object-storage service, that could mean confirming the provider operates the storage infrastructure while the customer controls identities, permissions, public-access settings, retention, and object classification. Before a production migration, test with a non-sensitive sample object: an approved test identity should read it, an unauthenticated request should be denied, and the access event should appear in the audit log. Check the actual console or API settings and retain a dated review record; do not infer safety from a provider’s general platform statement. If a sensitive bucket was exposed, preserve relevant logs and notify the privacy or incident-response owner so they can assess scope, legal duties, and notification decisions. The record should also name the provider assurance report and the data-return and deletion evidence required at contract exit.
+
+:::predict In a SaaS application, who typically manages data classification, user access permissions, and MFA enforcement policies?
+The customer remains accountable for their data, user identities, and access configuration even in SaaS.
+:::
+
+:::warning Avoid assuming the cloud provider secures your data configuration
 - **Believing the provider handles all security.** Data, access and configuration are always the customer's.
 - **Confusing service models.** In IaaS the customer patches the OS; in PaaS and SaaS they do not.
 - **Leaving default or public settings** on storage and databases.
 - **Storing access keys in code.**
 - **Ignoring contracts and exit plans** when choosing a provider.
+:::
 
-## Exam focus
-
+:::exam-lens Assign security responsibilities across IaaS, PaaS, and SaaS
 - Recall the NIST essential characteristics of cloud computing.
 - Distinguish IaaS, PaaS and SaaS and the deployment models.
 - Apply the shared responsibility model to a scenario.
 - Identify common cloud risks and the controls for them.
 
-## Summary
+Key takeaways:
 
 - Cloud computing is on-demand, network-accessed, pooled, elastic and metered.
 - IaaS, PaaS and SaaS shift more management to the provider in that order.
 - Public, private, community and hybrid are the NIST deployment models.
 - Customers always own their data, identities and configuration.
 - Misconfiguration and weak IAM are the top cloud risks; CSPM, MFA, encryption and logging reduce them.
+:::

@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://www.nist.gov/cyberframework
     title: "Cybersecurity Framework (NIST)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["cybersecurity framework"]
   - url: https://csrc.nist.gov/glossary/term/security_control
     title: "Security control (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["security control"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Audit highlights missing link between policy and daily steps
 A logistics startup grows from 20 to 200 employees in a year. Security rules exist only in the CTO's head and in a few chat messages. One team uses 8-character passwords, another uses 16. A new customer, a large retailer, sends a security questionnaire asking for "your information security policy, password standard and incident response procedure". The CTO asks the new security analyst to set up proper governance documents, fast, without writing a 200-page binder nobody reads.
+:::
 
-## What you need to know
+## Separate policies, standards, procedures, guidelines, and regulations
 
 ### What governance means
 
@@ -38,7 +38,7 @@ Governance documents form a hierarchy, from broad and stable to specific and cha
 
 - **Policies**: high-level statements of **intent and direction**, approved by senior management. They say **what** must be achieved and **why**, not how. Example: "All access to company systems must be authenticated and limited to business need." Policies are **mandatory** and change rarely.
 - **Standards**: **mandatory** specific requirements that support a policy. They define measurable rules. Example: "Passwords must be at least 14 characters; MFA is required for all remote access." Standards can also mean adopting an external standard, such as an industry encryption standard.
-- **Procedures**: **mandatory step-by-step instructions** for doing a task in line with policies and standards. Example: "How to onboard a new employee's account: step 1, receive HR ticket; step 2, create account in the directory..." Procedures change when tools change.
+- **Procedures**: **mandatory step-by-step instructions** for doing a task in line with policies and standards. Example: "How to onboard a new employee's account: step 1, receive HR ticket; step 2, create account in the directory, and assign baseline groups." Procedures change when tools change.
 - **Guidelines**: **recommended**, **non-mandatory** advice that helps people apply policies when no strict rule fits. Example: "Tips for creating memorable passphrases."
 - **Baselines** (often grouped with standards): a minimum configuration that systems must meet, such as a hardened server build.
 
@@ -83,7 +83,7 @@ Two terms often appear with governance. **Due diligence** is the work of underst
 
 Sometimes a team cannot meet a standard, for example an old machine that cannot support a new password rule. A formal **exception** process records the reason, the risk, any compensating control, the approver and an expiry date. Exceptions without an end date tend to become permanent gaps.
 
-## How it works in practice
+## Align internal governance documents to external frameworks
 
 The analyst drafts a lean set of documents:
 
@@ -112,25 +112,35 @@ The retailer's questionnaire now gets real answers: the policy (approved by the 
 
 Each document has an owner and a review date. Policies are reviewed yearly; procedures whenever tools change. New staff acknowledge the policy during onboarding, and the acknowledgment is recorded.
 
-## Common pitfalls
+### Trace an external request to evidence
 
+The questionnaire is a useful review test for the new hierarchy. For each request, the analyst should point to the approved policy that establishes the direction, the standard that gives a measurable requirement, and the procedure that tells staff how to follow it. The retailer asks for password and incident documents, so the analyst can identify the password standard and the incident response procedure without sending an unrelated collection of internal files. A short crosswalk can record the request, the matching document, its owner, approval date, review date, and any open exception.
+
+A framework mapping is a separate aid. The CSF profile describes current and target outcomes so leaders can see gaps and prioritize work; it does not certify the startup or replace its internal rules. For example, the analyst can mark that the company has an approved access policy, then show evidence that onboarding follows it and that access reviews have an owner. If a procedure names a tool that has since been replaced, the document owner updates that procedure and its linked training. The policy may remain stable while the technical standard or operating steps change. This keeps the governance set short and makes each external claim traceable to something the company has actually approved and can demonstrate.
+
+:::predict A document specifies that all production passwords must be at least 14 characters and rotates API keys every 90 days. Is that a policy, standard, or guideline?
+That is a standard because it sets mandatory, measurable technical requirements that support a higher-level policy.
+:::
+
+:::warning Avoid writing tool-specific steps inside high-level policies
 - **Putting step-by-step detail in a policy.** Policies should be short and stable.
 - **Treating guidelines as mandatory**, or standards as optional.
 - **Writing policies leadership has not approved.** They carry no authority.
 - **Ignoring laws and contracts** when writing internal rules.
 - **Thinking a framework is a law.** Most frameworks are voluntary unless required by regulation or contract.
+:::
 
-## Exam focus
-
+:::exam-lens Distinguish mandatory documents from advisory guidance
 - Distinguish policies, standards, procedures and guidelines by purpose and whether they are mandatory.
 - Recognize laws, regulations and contracts as external requirements.
 - Describe the purpose of frameworks such as NIST CSF and ISO/IEC 27001.
 - Identify who approves and who follows governance documents.
 
-## Summary
+Key takeaways:
 
 - Governance directs and controls security through leadership and documents.
 - Policies state intent; standards set specific mandatory rules; procedures give steps; guidelines advise.
 - Laws and regulations are mandatory external requirements.
 - Frameworks such as NIST CSF give a structure: Govern, Identify, Protect, Detect, Respond, Recover.
 - Documents need owners, approval and regular review.
+:::

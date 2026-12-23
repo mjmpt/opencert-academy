@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://www.isc2.org/ethics
     title: "ISC2 Code of Ethics"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["code of ethics", "protect society"]
   - url: https://www.isc2.org/about/governance/professional-conduct-committee
     title: "ISC2 Professional Conduct (Ethics) Committee"
-    checked: 2026-12-12
+    checked: 2026-12-23
     expect: ["ethical misconduct"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Manager asks analyst to suppress an audit finding before launch
 A junior security analyst at a payroll company finds that a colleague has been reading salary records of coworkers for no business reason. The same week, the analyst's manager asks them to sign off a vulnerability scan report as "clean" even though two critical findings remain open, because a client demo is tomorrow. The analyst holds the ISC2 CC certification and remembers agreeing to a code of ethics. They want to know what the code actually requires and in what order.
+:::
 
-## What you need to know
+## Apply the four ISC2 Code of Ethics canons in priority order
 
 ### Why a code of ethics
 
@@ -79,7 +79,7 @@ Security work exposes professionals to sensitive information: salary data, inves
 
 Canon 3 also asks for **competent** service. If a task is outside your skills, say so and get help instead of guessing. Keeping skills current through continuing education is part of that duty, which is one reason ISC2 certifications require continuing professional education credits.
 
-## How it works in practice
+## Resolve competing duties with documented ethical escalation
 
 The analyst works through both situations:
 
@@ -106,25 +106,35 @@ The analyst proposes a version of the report that is true and still helps the de
 
 The analyst keeps short notes of both conversations: dates, what was asked, what was done. If questions come later, there is a record that they acted in good faith.
 
-## Common pitfalls
+### Escalate with facts and protect the evidence
 
+The analyst's first duty is not to conduct a private investigation. Do not open the colleague's salary records to prove what happened, export more data, or circulate screenshots in a broad chat. Record only the facts already observed during authorized work: date and time, system, account shown by the approved audit view, and the exact request to falsify the scan result. Preserve the existing report and relevant records under the organization's evidence-handling process, and keep the notes restricted to people who need them to review the concern.
+
+Because the manager is involved in the false sign-off request, the analyst should use the designated alternate route, such as security leadership, compliance, or the reporting channel in the organization's policy. State what is known, what remains unverified, and what decision is requested. The report should list the two open findings and their status without calling the system clean. If management accepts the remaining risk, record the authorized risk owner and the decision in the approved workflow; the analyst should not present that acceptance as evidence that the findings were fixed. ISC2's canons guide professional judgment, while the employer's reporting process handles the workplace record. A factual, limited report protects confidentiality and gives the proper reviewers a fair basis to act.
+
+:::predict An employer asks a certified practitioner to delay disclosing a serious safety defect to protect stock price. Which canon takes priority?
+Protect society, the common good, necessary public trust and confidence, and the infrastructure comes first among the four canons.
+:::
+
+:::warning Avoid placing employer loyalty above public safety
 - **Putting the employer first** when the employer's request is dishonest or harms the public.
 - **Taking matters into your own hands**, such as investigating a colleague's account without authority.
 - **Using privileged access for curiosity.**
 - **Thinking the code only applies at work.** It covers professional conduct generally.
 - **Forgetting the canon order** when two duties conflict.
+:::
 
-## Exam focus
-
+:::exam-lens Rank ethics scenarios against the four canons
 - State the four canons and their order.
 - Apply the order to resolve a conflict between duties.
 - Recognize honest, legal and competent behaviour in a scenario.
 - Know that members agree to the code as a condition of certification and that complaints follow a formal process.
 
-## Summary
+Key takeaways:
 
 - Every ISC2 member agrees to the Code of Ethics.
 - Canon order: protect society; act honorably and legally; serve principals diligently; advance the profession.
 - Higher canons win when duties conflict.
 - Report concerns through proper channels with facts.
 - Privileged access brings a higher duty of care.
+:::

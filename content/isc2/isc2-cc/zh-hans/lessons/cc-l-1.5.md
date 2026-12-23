@@ -1,16 +1,32 @@
 ---
 id: cc-l-1.5
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.5]
 lang: zh-hans
 title: "职业与道德规范：ISC2 道德规范的实践应用"
 summary: "ISC2 道德规范的序言及四项准则的优先顺序，如何在真实工作困境中加以运用，以及专业人员应当如何报告可能的违规行为。"
+origin: ai-draft
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics"
+    checked: 2026-12-23
+    expect: ["code of ethics", "protect society"]
+  - url: https://www.isc2.org/about/governance/professional-conduct-committee
+    title: "ISC2 Professional Conduct (Ethics) Committee"
+    checked: 2026-12-12
+    expect: ["ethical misconduct"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 经理要求分析师在上线前隐瞒审计发现
 一家薪酬服务公司的初级安全分析师发现，一名同事在毫无业务需要的情况下一直查阅其他员工的薪资记录。同一周，分析师的经理要求其在漏洞扫描报告上签字确认“无问题”，尽管报告中仍有两项严重漏洞尚未修复，理由是明天就要向客户进行演示。该分析师持有 ISC2 CC 认证，记得自己曾签署同意遵守道德规范，希望了解该规范的具体要求以及各项条款之间的优先顺序。
+:::
 
-## 核心知识
+## 按优先级顺序应用ISC2道德准则的四条规范
 
 ### 为什么需要道德规范
 
@@ -63,23 +79,23 @@ ISC2 道德规范包含**四项准则（Canons）**。当准则之间发生冲�
 
 准则 3 还要求提供**胜任的（Competent）**服务。如果某项任务超出了您的技能范围，应当如实说明并寻求协助，而不是凭空猜测。通过继续教育保持技能与时俱进也是这项职责的一部分，这正是 ISC2 认证要求积累继续职业教育（CPE）学分的原因之一。
 
-## 实践运作方式
+## 通过有记录的道德升级处理职责冲突
 
 分析师逐一梳理了这两个困境：
 
 ```text
-情境 1：同事违规翻看薪资记录
-  涉及准则 2（诚实、合法）与准则 3（保护委托方机密数据）
-  行动：切勿私下调查或当众对质；整理客观事实（看到的内容、时间、涉及系统），
-        向经理或安全负责人报告
-  切忌：自己也去翻看记录“以作核实”，或在私下传播议论
+Situation 1: colleague browsing salary records
+  Canon 2 (honest, legal) and canon 3 (protect principal's confidential data)
+  Action: do not investigate alone or confront publicly; report to manager or
+          security lead with facts (what was seen, when, which system)
+  Do not: read the records yourself "to confirm"; share gossip
 
-情境 2：经理要求将扫描报告签字为“无问题”
-  准则 2（诚实）优先于准则 3（服务雇主）
-  若漏洞可能暴露客户薪资数据，则准则 1 也同样适用
-  行动：拒绝签署虚假报告；提供如实的报告版本：
-        “仍有两项严重漏洞未修复，附整改计划，并由 X 签署风险接受”
-  如果持续受到施压，则向更高级别的安全领导层升级汇报
+Situation 2: manager asks to sign off scan as "clean"
+  Canon 2 (honesty) outranks canon 3 (service to employer)
+  Canon 1 may apply if the flaws expose customer payroll data
+  Action: refuse to sign a false report; offer an honest one:
+          "two critical findings open, remediation plan, risk accepted by X"
+  Escalate to security leadership if pressure continues
 ```
 
 ### 提出诚实的替代方案
@@ -90,25 +106,35 @@ ISC2 道德规范包含**四项准则（Canons）**。当准则之间发生冲�
 
 分析师对这两次沟通都保留了简短的书面记录：日期、对方提出的要求以及自己采取的处理方式。日后若出现任何质疑，这些记录可以证明其一直秉持善意与职业操守行事。
 
-## 常见误区
+### 依据事实升级并保护证据
 
+分析师的首要职责不是自行秘密调查。不要为了证明同事的行为而打开其薪资记录、导出更多数据，或在大范围聊天中传播截图。只记录在获授权工作中已经观察到的事实：日期和时间、系统、获批审计界面显示的账户，以及要求伪造扫描结果的原话。按照组织的证据处理流程保存现有报告和相关记录，并限制笔记的访问范围，只让需要审查此事的人查看。
+
+由于经理参与了虚假签字请求，分析师应改用指定的替代渠道，例如安全负责人、合规部门或组织策略规定的举报渠道。说明已知事实、尚未核实的内容，以及希望对方作出的决定。报告应列出两项尚未解决的问题及其状态，不得称系统“干净”。如果管理层接受剩余风险，应在获批流程中记录有权负责的风险责任人及其决定；分析师不能把风险接受写成问题已修复的证据。ISC2 准则用于指导职业判断，雇主的报告流程则负责处理工作场所记录。内容准确且范围受限的报告可以保护机密性，并为适当的审查人员提供公平的判断依据。
+
+:::predict 雇主为保护股价要求持证人员推迟披露严重安全缺陷。哪条规范优先？
+保护社会、共同利益、必要的公众信任与信心以及基础设施位于四条规范之首。
+:::
+
+:::warning 避免将对雇主的忠诚置于公共安全之上
 - **当雇主的要求不诚实或危害公众时，仍将雇主利益置于首位。**
 - **擅自越权处置**，例如在未经授权的情况下自行调查同事的账户。
 - **出于好奇心使用特权访问权限。**
 - **认为道德规范仅在工作时间有效。** 它约束的是从业人员的整体职业行为。
 - **在两项职责发生冲突时忘记准则的优先顺序。**
+:::
 
-## 考试重点
-
+:::exam-lens 依据四条规范的优先级评估道德场景
 - 准确说出四项准则及其优先顺序。
 - 运用准则顺序解决不同职责之间的冲突。
 - 在具体场景中识别诚实、合法且专业胜任的行为。
 - 了解成为认证成员必须同意遵守该规范，且违规投诉遵循正式处理流程。
 
-## 总结
+核心要点:
 
 - 每位 ISC2 成员都同意遵守《ISC2 道德规范》。
 - 准则优先顺序为：保护社会；诚实合法行事；勤勉服务委托方；推动行业发展。
 - 当职责发生冲突时，排位更高的准则优先适用。
 - 发现问题应依据事实通过正规渠道报告。
 - 特权访问权限意味着更高的审慎注意义务。
+:::

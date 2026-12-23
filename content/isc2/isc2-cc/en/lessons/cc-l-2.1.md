@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief New AI assistant triggers a GRC review across departments
 A mid-sized online pharmacy faces three demands in the same quarter. A regulator announces an inspection of how patient prescriptions are protected. The card payment processor sends its yearly compliance form. And the board, after reading about a competitor's breach, asks: "How do we know we are secure enough?" Today, security, legal and IT each keep their own spreadsheets, and the same control is described three different ways. The new GRC analyst is asked to plan one program that answers all three.
+:::
 
-## What you need to know
+## Integrate governance, risk, and compliance into operations
 
 ### What GRC means
 
@@ -95,7 +95,7 @@ New AI regulations and customer questions about AI use are new obligations. A GR
 
 Suppliers and cloud providers also create obligations and risks. A GRC program includes vendor assessments before contracts, security clauses and regular reviews of critical suppliers.
 
-## How it works in practice
+## Track exceptions, owners, and compliance evidence
 
 The GRC analyst's plan:
 
@@ -124,25 +124,31 @@ For the regulator, the analyst exports the controls mapped to health data rules 
 
 Before, the IT team answered the same question about encryption three times a year in three formats. Now they keep one evidence item for control C-07 and refresh it each quarter. The time saved goes into fixing the 15 partial controls.
 
-## Common pitfalls
+During a governance review of generative AI tools, assign a named business owner before approving any pilot. Record what data classifications the tool may process, whether vendor prompts are retained for model training, and which regulatory obligations apply to the output. Link every approved exception to an expiration date and a compensating control so risk decisions remain auditable. When teams share this evidence across legal, privacy, and security reviewers, GRC shifts from a slow annual hurdle to a practical decision process that keeps new technology inside agreed boundaries.
 
+:::predict An organization passes its annual compliance audit, yet a new shadow AI tool leaks customer records. What gap does this illustrate?
+Compliance verifies adherence to a specific baseline at a point in time, not complete protection against emerging risks and unapproved tools.
+:::
+
+:::warning Avoid treating compliance checklists as complete security
 - **Treating compliance as security.** Passing an audit does not mean the organization is safe from the threats it faces.
 - **Separate spreadsheets for each obligation**, repeating work and creating conflicting answers.
 - **No named owners** for controls and risks.
 - **Collecting evidence only before audits**, which makes it stale and stressful.
 - **Forgetting contracts** when listing obligations.
+:::
 
-## Exam focus
-
+:::exam-lens Separate governance oversight from day-to-day execution
 - Explain how governance, risk management and compliance relate.
 - Describe the steps of planning a GRC program: scope and roles, obligations, framework and controls, assessment, monitoring.
 - Explain control mapping and why one control can satisfy many requirements.
 - Recognize the role of evidence, testing and reporting in compliance.
 
-## Summary
+Key takeaways:
 
 - GRC joins governance, risk management and compliance into one program.
 - Start with scope, roles and a list of obligations.
 - Map requirements to a common control set based on a framework.
 - Assess risks and gaps, then remediate with owners and dates.
 - Keep evidence current, test controls and report to leadership.
+:::
