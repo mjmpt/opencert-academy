@@ -30,131 +30,104 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Audit finding: controls without goals or fallback layers
+A regional insurance company failed part of an external audit. The auditor's finding reads: "Controls are listed by product name only. The organization cannot show which risks each control addresses or what happens if one fails." The new security manager opens ticket `SEC-1042`: rebuild the control inventory so every control has a category, a type, and a goal from the CIA triad, and propose how the company moves from a flat office network toward Zero Trust. She has three weeks before the follow-up review.
+:::
 
-A regional insurance company failed part of an external audit. The auditor's finding reads: "Controls are listed by product name only. The organization cannot show which risks each control addresses or what happens if one fails." The new security manager gets a ticket: rebuild the control inventory so every control has a category, a type and a goal from the CIA triad, and propose how the company moves from a flat office network toward Zero Trust. She has three weeks before the follow-up review.
+## Core properties: CIA triad, non-repudiation, and AAA
 
-## What you need to know
+Security decisions become much easier when you tie every tool and policy back to the property it protects. Most operational goals fall under three properties known as the **CIA triad**:
 
-### The CIA triad and non-repudiation
+- **Confidentiality**: only authorized people and systems can read the data. Encryption, access control, and data classification protect it. If a claims adjuster accidentally emails an unencrypted spreadsheet of policyholder records to the wrong domain, confidentiality fails.
+- **Integrity**: data and systems are not changed without authorization, and unauthorized changes can be detected. Hashing, digital signatures, database constraints, and change control protect it. If an attacker alters an account number inside a payment batch without triggering an alert, integrity fails.
+- **Availability**: systems and data are accessible when authorized users need them. Redundancy, backups, load balancing, and capacity planning protect it. If a misconfigured firewall rule blocks claims processing for four hours during peak hours, availability fails.
 
-Most security goals fall under three properties.
+**Non-repudiation** adds a fourth property that auditors ask for directly: someone who performed an action cannot credibly deny doing it. NIST defines it as protection against an individual falsely denying having performed a particular action. A digital signature created with a private key that only one person controls provides non-repudiation. A shared administrator password does not, because anyone who knows that password could have run the command.
 
-- **Confidentiality**: only authorized people and systems can read the data. Encryption, access control and data classification serve it.
-- **Integrity**: data and systems are not changed without authorization, and changes can be detected. Hashing, digital signatures and change control serve it.
-- **Availability**: systems and data are there when authorized users need them. Redundancy, backups and capacity planning serve it.
+Alongside CIA sits **AAA**, which structures how systems handle identity and accountability:
 
-**Non-repudiation** adds a fourth idea: someone who performed an action cannot credibly deny it. NIST describes it as protection against an individual falsely denying having performed a particular action. A digital signature made with a private key that only one person controls gives non-repudiation. A shared password does not, because anyone who knows it could have acted.
+- **Authentication** proves identity. A user enters a password and approves a phishing-resistant passkey prompt. A managed laptop presents a device certificate.
+- **Authorization** decides what the authenticated identity is allowed to do. A claims adjuster can read claim files but cannot raise payout limits or export the full database.
+- **Accounting** records what happened: who logged in, from which device and IP address, when the session began, and which objects changed. Logs make audits, chargebacks, and incident investigations possible.
 
-### Authentication, authorization and accounting (AAA)
+AAA applies to machine identities as well as humans. A network switch authenticates users via 802.1X against a RADIUS server, while administrators authenticating to network hardware often rely on TACACS+ for command-level authorization and accounting. Service accounts authenticate with certificates or short-lived tokens rather than static passwords whenever the platform supports them.
 
-- **Authentication** proves identity. A user types a password and approves a push prompt. A server presents a certificate.
-- **Authorization** decides what the authenticated identity may do. A claims adjuster can read claim files but not change payment limits.
-- **Accounting** records what happened: who logged in, from where, and what they changed. Logs make audits and investigations possible.
+## Measuring gaps and moving to Zero Trust
 
-AAA applies to people and to systems. A device can authenticate to the network with a certificate, and a service account can be authorized for one database. RADIUS and TACACS+ servers are classic AAA servers for network access.
+A **gap analysis** compares the current security posture against a target state, usually a framework such as NIST SP 800-53 or an internal policy standard. Every missing, weak, or undocumented control becomes a gap recorded with an owner, a priority, and a remediation timeline. The regional insurer's audit finding is a textbook trigger for a formal gap analysis because management knows what products it bought, not whether they cover required outcomes.
 
-### Gap analysis
+**Zero Trust** replaces the old assumption that anything inside the corporate LAN deserves implicit trust. As described in NIST SP 800-207, every access request to a resource is evaluated dynamically, and access is granted per session with least privilege. Being plugged into an office Ethernet jack or connected over a legacy VPN grants zero standing trust.
 
-A **gap analysis** compares the current state with a target state, usually a framework or a policy. The insurance company's target might be a set of controls from NIST SP 800-53. Each missing or weak control is a gap, and the result is a prioritized plan. The audit finding above is a typical trigger for one.
+The NIST SP 800-207 logical architecture separates decision-making from traffic forwarding across two planes:
 
-### Zero Trust
-
-Zero Trust assumes no implicit trust based on network location. Being on the office LAN does not make a request safe. NIST SP 800-207 describes an architecture where every access request to a resource is evaluated, and access is granted per session with least privilege.
-
-The model splits into two planes:
-
-- **Control plane**: the **policy engine** decides whether to grant access, using identity, device health, threat intelligence and other signals. The **policy administrator** carries out the decision by setting up or tearing down the session. Together they form the policy decision point.
-- **Data plane**: the **policy enforcement point** sits in the traffic path and allows, monitors and ends connections as the control plane instructs.
-
-Related ideas: **adaptive identity** (stronger checks when the risk is higher), **threat scope reduction** (small zones so a breach reaches little), and **policy-driven access control**.
-
-### Physical security and deception
-
-Physical controls protect buildings and hardware: **bollards** stop vehicles, **access control vestibules** (mantraps) allow one person through at a time, **fencing**, **lighting**, **security guards**, **video surveillance**, **access badges**, and **sensors** (infrared, pressure, microwave, ultrasonic).
-
-Deception and disruption technology lures attackers so you can detect them: a **honeypot** (a fake system), a **honeynet** (a network of them), a **honeyfile** (a tempting fake document that alerts when opened) and a **honeytoken** (fake credentials or records that should never be used, so any use is an alert).
-
-### Control categories
-
-The category says **how** a control is implemented.
-
-| Category | What it is | Examples |
+| Plane | Component | Responsibility |
 |---|---|---|
-| Technical | Enforced by hardware or software | Firewall rule, MFA, disk encryption |
-| Managerial | Decisions and oversight | Risk assessment, security policy, vendor review |
-| Operational | Carried out by people day to day | Security guard rounds, awareness training, log review |
-| Physical | Protects the physical environment | Fences, locks, badge readers, bollards |
+| Control plane | Policy engine (PE) | Evaluates identity, device posture, threat intelligence, and policy to decide allow or deny |
+| Control plane | Policy administrator (PA) | Establishes or terminates the communication path based on the PE decision (PE and PA form the PDP) |
+| Data plane | Policy enforcement point (PEP) | Sits in the traffic path, forwarding allowed sessions and blocking unauthorized requests |
 
-### Control types
+Three supporting concepts keep Zero Trust practical in day-to-day operations: **adaptive identity** (requiring stronger authentication or blocking access when risk signals rise), **threat scope reduction** (shrinking network and identity blast radius so a single compromised endpoint cannot move freely), and **policy-driven access control** (centralizing rules rather than scattering exceptions across dozens of appliances).
 
-The type says **what the control does** relative to an incident.
+:::predict Before reading the control table, classify these two items
+A physical turnstile at the data center entrance requires a badge scan and stops tailgating. A written Acceptable Use Policy forbids employees from connecting personal USB drives to workstations. For each one, identify its **category** (technical, managerial, operational, physical) and its **type** (preventive, deterrent, detective, corrective, compensating, directive).
 
-- **Preventive**: stops the event. A firewall blocks a port.
-- **Deterrent**: discourages the attempt. A warning banner or a visible camera.
-- **Detective**: finds the event during or after it. An IDS alert or a log review.
-- **Corrective**: limits damage and restores. Restoring from backup, reimaging a laptop.
-- **Compensating**: an alternative when the preferred control is not possible. Network isolation for a legacy system that cannot be patched.
-- **Directive**: tells people what to do. A policy or a sign that says "badge required".
+Turnstile: **Physical** category, **preventive** type (stops unauthorized physical entry). Acceptable Use Policy: **Managerial** category, **directive** type (tells staff what behavior is expected). A policy document is never a technical control; the endpoint software that blocks USB storage is the technical control.
+:::
 
-One control can have more than one type. A camera deters and detects. Defense in depth, as NIST describes it, layers several controls so that the failure of one does not expose the asset.
+## Classifying controls: category versus type
 
-## How it works in practice
+Auditors get frustrated when teams confuse **how** a control is implemented (its category) with **what** it does relative to an incident (its type). Separating the two axes lets you prove you have layered coverage, or **defense in depth**, so the failure of a single mechanism does not expose the asset.
 
-The security manager rebuilds the inventory as a table. Each row gets a category, a type, the CIA property it protects, and what backs it up.
+| Category | How it is implemented | Concrete examples |
+|---|---|---|
+| Technical | Enforced automatically by hardware, firmware, or software | Firewall rules, MFA, full-disk encryption, EDR |
+| Managerial | Driven by governance, risk decisions, and leadership oversight | Risk assessments, security policies, vendor reviews |
+| Operational | Executed by people in recurring day-to-day procedures | Guard patrols, log triage, quarterly access reviews |
+| Physical | Protects buildings, rooms, cabling, and physical assets | Bollards, fences, access control vestibules, badge readers |
+
+Control **types** describe the timing and purpose of the control:
+
+- **Preventive**: stops an event before it succeeds (firewall block rule, lock, least-privilege IAM policy).
+- **Deterrent**: discourages an attempt without physically stopping it (warning banner, visible camera, security signage).
+- **Detective**: identifies an event during or after it occurs (IDS alert, SIEM correlation rule, badge audit log).
+- **Corrective**: limits damage and restores normal state (restoring an immutable backup, reimaging an infected host, killing a malicious process).
+- **Compensating**: substitutes an alternative safeguard when the preferred control is impractical (isolating an unpatchable legacy server on its own VLAN behind a jump host with MFA).
+- **Directive**: states rules and guides human behavior (written policy, standard operating procedure, "Authorized personnel only" sign).
+
+One control often serves multiple types. A visible lobby camera acts as a deterrent to casual intruders and a detective control during an investigation.
+
+Physical security and deception tools round out the defense-in-depth toolkit. **Bollards** stop vehicle impacts, **access control vestibules** (mantraps) restrict entry to one person at a time, and **sensors** (infrared, pressure, microwave, ultrasonic) detect motion inside secured zones. Inside the network, deception technology lures attackers so defenders spot them early: a **honeypot** mimics a tempting target host, a **honeynet** links multiple decoys together, a **honeyfile** is a decoy document that alerts when opened, and a **honeytoken** is a fake credential or API key that has no legitimate use, meaning any attempt to authenticate with it signals compromise immediately.
+
+## Rebuilding the insurer's control inventory
+
+The security manager maps every major control into a single reviewable table so the auditor can trace each product to its category, type, CIA objective, and backup layer:
 
 ```text
-Control                         Category     Type          Protects  Backup layer
-------------------------------  -----------  ------------  --------  ------------------------
-Badge readers on server room    Physical     Preventive    C, I, A   Camera + guard rounds
-CCTV in lobby                   Physical     Deterrent,    C, A      Visitor log
-                                             detective
-EDR agent on laptops            Technical    Detective,    C, I      Network IDS
-                                             corrective
-Acceptable use policy           Managerial   Directive     C, I      Annual training
-Quarterly access review         Operational  Detective     C         Automatic deprovisioning
-Isolated VLAN for legacy claims Technical    Compensating  C, I      Jump host with MFA
-  server (cannot be patched)
-Nightly immutable backup        Technical    Corrective    A, I      Offsite copy
+Control                           Category     Type                  Protects  Backup layer
+--------------------------------  -----------  --------------------  --------  -------------------------
+Badge readers on server room      Physical     Preventive            C, I, A   CCTV + guard rounds
+CCTV in main lobby                Physical     Deterrent, detective  C, A      Signed visitor log
+EDR agent on corporate laptops    Technical    Detective, corrective C, I      Network IDS sensor
+Acceptable use policy             Managerial   Directive             C, I      Annual awareness training
+Quarterly user access review      Operational  Detective             C         Automated offboarding
+Isolated VLAN for legacy claims   Technical    Compensating          C, I      MFA-enforced jump host
+Nightly immutable backup          Technical    Corrective            A, I      Offline offsite replica
 ```
 
-### Mapping to the audit finding
+That final column answers the auditor's core question: what happens when one layer fails? If the badge reader fails open during a power fault, the camera feed and guard patrol still record who entered.
 
-The auditor asked what happens if one control fails. The "Backup layer" column answers it. If the badge reader fails open, the camera and the guard still detect entry. That is defense in depth in a form an auditor can check.
+To kick off the Zero Trust transition without breaking production claims processing, the team sequences three concrete steps:
 
-### Planning the move to Zero Trust
+1. Place the claims web application behind an identity-aware access proxy that serves as the **policy enforcement point (PEP)**.
+2. Configure the **policy engine** to evaluate MFA status, EDR device health posture, and risk score before allowing a session. Unmanaged devices are denied access to claims data.
+3. Retire the legacy firewall rule that permits any device on the office VLAN direct access to application servers. Network location no longer substitutes for identity and posture checks.
 
-The manager writes a three-step plan:
+Finally, she deploys a **honeytoken** service account named to resemble real batch accounts, with zero permissions and a high-severity SIEM alert on any logon attempt. Because no real workflow references it, a single hit reliably flags credential harvesting or lateral movement.
 
-1. Put the claims application behind an identity-aware access proxy. The proxy is the policy enforcement point.
-2. Feed the policy engine with identity (MFA status), device health from the EDR agent, and location. Unknown devices get no access to claims data.
-3. Remove the rule that trusts any device on the office VLAN. Being inside the building no longer grants access by itself.
+:::warning Avoid these classification mistakes during audits
+Do not label a written policy as a technical control: the document is managerial and directive, while the directory setting enforcing it is technical. Do not treat compensating controls as permanent fixes; document the accepted residual risk, assign an owner, and set a review date. Above all, eliminate shared administrator accounts because they destroy both accounting and non-repudiation.
+:::
 
-### Placing a honeytoken
-
-She also creates a fake service account named like the real ones, with no legitimate use, and adds an alert for any logon attempt with it. Any hit means someone is harvesting and testing credentials.
-
-## Common pitfalls
-
-- **Mixing up category and type.** "Physical" is a category. "Preventive" is a type. A badge reader is both a physical control and a preventive control.
-- **Calling a policy a technical control.** A password policy document is managerial or directive. The setting that enforces password length in the directory is technical.
-- **Treating compensating controls as permanent.** They cover a gap. Record the risk and a review date.
-- **Thinking Zero Trust is a product.** It is an architecture and a set of principles. Products implement parts of it.
-- **Forgetting that shared accounts break non-repudiation and accounting.** Use named accounts so actions trace to one person.
-
-## Exam focus
-
-- Classify a control by category (technical, managerial, operational, physical) and by type (preventive, deterrent, detective, corrective, compensating, directive).
-- Explain confidentiality, integrity, availability and non-repudiation, and pick the control that serves each.
-- Distinguish authentication, authorization and accounting in a scenario.
-- Identify the Zero Trust components: policy engine, policy administrator, policy enforcement point.
-- Recognize physical controls and deception tools such as honeypots and honeytokens.
-
-## Summary
-
-- CIA is confidentiality, integrity and availability. Non-repudiation stops credible denial of an action.
-- AAA is authentication, authorization and accounting.
-- Gap analysis compares the current state with a target framework and drives a plan.
-- Zero Trust removes trust based on location and checks each request through a policy decision point and an enforcement point.
-- Categories describe how a control works. Types describe what it does.
-- Defense in depth layers controls so one failure does not expose the asset.
+:::exam-lens What SY0-801 tests on sp8-1.1
+Expect short scenarios asking you to classify a single safeguard by **both** category and type, pick which CIA or non-repudiation property was violated, or distinguish authentication, authorization, and accounting. Know the three NIST SP 800-207 Zero Trust roles (policy engine, policy administrator, policy enforcement point) and remember that Zero Trust is an architecture, not a single vendor appliance.
+:::

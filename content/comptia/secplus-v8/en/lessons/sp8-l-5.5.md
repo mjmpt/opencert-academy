@@ -22,122 +22,98 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Preparing a payment software vendor for three annual reviews
+A B2B payment software vendor serves major banks. Its largest customer mandates both an annual independent audit report and an external penetration test. Meanwhile, the board's audit committee requests an internal self-assessment ahead of outside auditors so gaps close before formal testing begins. The security manager must coordinate all three engagements cleanly without disrupting production traffic during peak year-end processing.
+:::
 
-A payment software company sells to banks. Its largest customer requires an independent audit report every year and an annual penetration test. The board's audit committee also wants an internal self-assessment before the external auditors arrive, so there are no surprises. The security manager must plan all three: the internal assessment, the external audit, and a penetration test whose scope and type fit the customer's requirement, without disrupting production during the busy end-of-year period.
+## Attestation, internal assessments, and external audits
 
-## What you need to know
+Audits and assessments generate verifiable confidence that controls actually operate as claimed (**NIST SP 800-115**). An **attestation** is a formal assertion that a statement or control posture is accurate; its credibility rises sharply when validated by an independent third party rather than self-certified internally.
 
-### Why audits and assessments
+- **Internal assessments**: include **compliance assessments**, **self-assessments** (fast, inexpensive internal checklists, yet less independent), and oversight by the board's **audit committee** (which keeps internal auditors independent from IT management).
+- **External assessments**: include **regulatory examinations**, advisory **consultant reviews**, and **independent third-party audits** issuing formal customer-facing assurance reports.
 
-Audits and assessments give independent evidence that controls exist and work. Customers, regulators and boards rely on them because they cannot check everything themselves. NIST SP 800-115 describes the planning, techniques and reporting of security testing and assessment.
+Auditors collect traceable **data gathering** evidence through interviews, policy/document inspection, direct observation, statistical sampling of tickets and approvals, and technical testing.
 
-### Attestation
+## Penetration testing, knowledge levels, and reconnaissance
 
-An **attestation** is a formal statement that something is true. Management may attest that controls are in place. An independent auditor may attest to management's description after testing. The value of an attestation depends on who makes it and how much testing supports it.
+Penetration tests simulate real adversaries to uncover exploitable chained weaknesses across four focus styles: **physical** (doors, badges, tailgating), **offensive** (red team objective-driven testing), **defensive** (blue team detection and response validation), and **integrated** (purple team collaboration combining both sides to tighten alerts in real time).
 
-### Internal assessments
-
-- **Compliance assessments**: checking controls against a policy, standard or regulation.
-- **Audit committee**: a board committee that oversees internal and external audits and follows up on findings.
-- **Self-assessments**: teams review their own controls with a checklist or questionnaire. Cheap and frequent, but less independent.
-
-### External assessments
-
-- **Regulatory** audits and **examinations**: carried out by or for a regulator.
-- **Assessments** by consultants: may be advisory rather than formal.
-- **Independent third-party audit**: an outside auditor tests controls and issues a report that customers can rely on.
-
-### Data gathering
-
-Auditors collect evidence through interviews, document review, observation, sampling of records (such as access requests), and technical testing. Evidence should be traceable: what was tested, when, by whom, and the result.
-
-### Penetration testing
-
-A penetration test simulates an attack to find exploitable weaknesses.
-
-- **Physical**: testing doors, badges and reception procedures.
-- **Offensive**: red team style, attacking to reach goals.
-- **Defensive**: blue team view, testing detection and response.
-- **Integrated**: combining offensive and defensive teams, often called purple teaming, so findings improve defenses directly.
-
-By knowledge given to the testers:
-
-| Environment | Testers know | Pros | Cons |
+| Test knowledge level | What testers receive beforehand | Primary advantage | Key limitation |
 |---|---|---|---|
-| Known (white box) | Full details, credentials, diagrams | Thorough, efficient | Less like a real outsider |
-| Partially known (gray box) | Some details, such as a user account | Balances realism and depth | Scope must be clear |
-| Unknown (black box) | Nothing beyond the target name | Realistic outsider view | Slower, may miss deep issues |
+| **Known (white box)** | Full architecture docs, source code, credentials | Deepest coverage and high efficiency | Less realistic outsider perspective |
+| **Partially known (gray box)** | Limited context (e.g., standard user login + API spec) | Balances realism with focused depth | Requires clear boundary scoping |
+| **Unknown (black box)** | Target name only | Mirrors unassisted external attacker | Slower; may miss deeper flaws |
 
-### Reconnaissance
+Pre-engagement **reconnaissance** divides sharply into two modes:
 
-- **Passive reconnaissance**: gathering information without touching the target's systems: public records, DNS data, job ads, social media, certificate logs.
-- **Active reconnaissance**: interacting with the target: port scans, banner grabbing, vulnerability scans. Detectable, and needs authorization.
+- **Passive reconnaissance**: collects open-source intelligence without sending packets to target infrastructure (DNS records, certificate transparency logs, job listings, public code repos).
+- **Active reconnaissance**: directly probes target systems (port scanning, service banner grabbing, vulnerability scans). Detectable by defenders and requires written authorization.
 
-### Frameworks for testing
+Mapping discovered attack paths to **MITRE ATT&CK** tactics and techniques gives leadership standardized language showing exactly which adversary behaviors succeeded and which detections stayed silent.
 
-**MITRE ATT&CK** is a knowledge base of adversary tactics and techniques based on real-world observations. Testers use it to plan realistic attack paths, and defenders use it to map which techniques they can detect. Reports that map findings to ATT&CK techniques are easier to act on.
+Every engagement mandates signed **rules of engagement (RoE)** documenting in-scope/out-of-scope targets, testing windows, allowed methods, escalation contacts, data-handling rules, and hard stop conditions.
 
-### Rules of engagement
+## Preserving independence and avoiding audit conflicts of interest
 
-Every test needs written authorization: scope (in and out), dates and times, methods allowed, contacts, data handling, and stop conditions. SP 800-115 stresses planning and coordination before testing.
+Credible assurance depends on **organizational independence**. An IT administrator cannot credibly audit the firewall rules they wrote last week. Internal audit teams should report functionally to the **board's audit committee** rather than the CIO or IT director, enabling them to escalate uncomfortable gaps (such as missing MFA on executive accounts) without fear of retaliation. Schedule internal **self-assessments** one to two quarters ahead of formal external audits so engineering teams have realistic runway to remediate issues before formal opinions are issued.
 
-### Writing and using the report
+## Structuring actionable reports and driving remediation
 
-An audit or test report is only useful if people act on it. A good report has an executive summary in plain language, a clear scope, the methods used, and findings rated by risk with evidence and a recommended fix. Each finding should be reproducible, so the owner can confirm it and later prove it is fixed. Management responds to each finding with an owner, an action and a due date. The audit committee tracks open findings until they close. Findings that repeat from year to year are a governance problem, not a technical one, and the committee should ask why the earlier fix did not hold.
+An audit report or penetration test deliverable creates zero value if it sits unread inside a shared folder. High-impact reports organize findings into four crisp elements:
 
-### Timing and independence
+1. **Executive summary**: translates technical exposure into plain-language business impact for non-technical executives and the board.
+2. **Scope and methodology**: specifies tested assets, exclusions, time windows, knowledge tier (known, partially known, unknown), and reference framework (**MITRE ATT&CK**).
+3. **Reproducible risk-rated findings**: documents exact proof-of-concept steps, affected hosts/APIs, severity rating, and concrete root-cause remediation guidance.
+4. **Management response and retest tracking**: assigns each finding a named owner, target fix date, formal acceptance criteria, and scheduled independent **retest** date.
 
-Schedule assessments so that findings can be fixed before the formal audit, and keep testers independent from the teams they test. An internal auditor who reports to the audit committee, not to IT, can raise uncomfortable findings freely.
+Audit committees pay close attention to **repeat findings** appearing across consecutive years. Recurring gaps signal weak change management, missing ownership, or ineffective governance rather than isolated technical mistakes.
 
-## How it works in practice
+## Comparing data-gathering methods used by auditors
 
-The security manager's annual plan:
+Assessors combine multiple complementary collection techniques because any single method leaves blind spots:
+
+- **Interviews**: reveal how teams believe controls operate, uncovering informal workarounds and missing role clarity quickly.
+- **Document and artifact review**: examines policies, standards, signed approvals, change tickets, and vendor contracts for completeness and currency.
+- **Direct observation**: confirms physical badge enforcement, visitor sign-in procedures, clean-desk habits, and escorted server-room access live on site.
+- **Sampling**: inspects a representative subset of records (for example, 25 terminated employees chosen randomly) to verify offboarding SLAs held consistently all year rather than just last week.
+- **Technical testing**: executes active port scans, configuration checks, and controlled exploitation validating that technical controls block real attacks rather than existing only on paper.
+
+## Selecting the right engagement style for the business goal
+
+Align test design squarely with the question stakeholders need answered. Run **physical penetration tests** to stress-test doors, turnstiles, RFID badges, and reception scripts. Run **offensive (red team)** exercises to measure end-to-end detection and response against stealthy multi-stage intrusion goals. Run **defensive (blue team)** drills to validate SIEM rules, EDR containment speed, and playbook accuracy. Choose **integrated (purple team)** collaborations when the goal is rapid joint improvement: red team operators execute **MITRE ATT&CK** techniques live beside blue team engineers, tuning broken log pipelines and alerting rules immediately on the spot rather than waiting weeks for a static PDF report.
+
+Remember **NIST SP 800-115** emphasis on **safe execution**: confirm emergency deconfliction contacts, test backup integrity beforehand, restrict testing strictly outside high-revenue change freezes, and handle discovered sensitive data or credentials strictly under encrypted retention rules destroyed upon engagement closure. After remediation completes, require independent **retesting and sign-off** before closing High or Critical audit items so customer portals and regulatory filings reflect verified reality.
+
+Maintain a shared **audit evidence vault** indexed directly by control ID and collection date. Reusing validated Q3 internal artifacts and Q4 penetration test reports streamlines Q1 external audits dramatically while protecting engineering teams from answering identical evidence requests three times annually. Clear evidence naming and retention dates make annual audit cycles predictable and repeatable.
+
+## The vendor's coordinated annual assurance calendar
 
 ```text
-Q3  Internal self-assessment against customer control list (85 controls)
-    Owners answer + attach evidence; internal audit samples 20 controls
-    Result: 6 gaps -> remediation tickets, report to audit committee
-Q4  Penetration test (external firm)
-    Type: partially known; testers get 1 customer-level account and API docs
-    Scope in: payment API, customer portal, VPN
-    Scope out: production database direct access, third-party payment network
-    Window: weekdays 20:00-06:00 UTC, no testing 15 Dec to 5 Jan
-    Methods: active recon and exploitation; no DoS; no social engineering
-    Stop condition: any sign of production data change -> halt, call contact
-    Mapping: findings mapped to ATT&CK techniques
-Q1  Independent third-party audit; evidence from Q3/Q4 reused where accepted
+Q3  Internal self-assessment (85 customer controls)
+    Owners upload evidence; internal audit samples 20 controls independently.
+    Outcome: 6 gaps closed and tracked by the board audit committee.
+
+Q4  External penetration test (partially known / gray box)
+    Given: 1 customer-level account + API docs
+    In scope: payment API, customer portal, VPN
+    Out of scope: direct production DB access, third-party card network
+    Window: weekdays 20:00 to 06:00 UTC (freeze 15 Dec to 5 Jan)
+    Rules: active recon & exploitation allowed; no DoS; no social engineering
+    Stop condition: any sign of live data modification -> halt & call lead
+    Reporting: 11 findings mapped to MITRE ATT&CK techniques; 2 High fixed & retested
+
+Q1  Independent third-party audit (reuses clean Q3/Q4 artifacts where accepted)
 ```
 
-### Why partially known
+:::predict Why did the company pick a partially known (gray box) penetration test rather than an unknown (black box) test for its customer portal?
+The core business question was "what can an attacker do with one compromised customer account?" Granting one standard login and API specification focuses testing hours directly on authorization bypasses and API flaws rather than burning days guessing URLs.
+:::
 
-The customer wants to know what an attacker with a stolen customer login could do. A partially known test with one account fits that question better than an unknown test that might spend days on reconnaissance, or a fully known test that does not reflect an attacker's view.
+:::warning Active testing without signed RoE creates legal liability
+Never run port scans, exploitation scripts, or physical badge tests against production or third-party assets without explicit written authorization and clearly documented stop conditions. Repeat findings year after year signal a governance failure, not merely a technical bug.
+:::
 
-### Turning findings into action
-
-The pen test report lists eleven findings. Each is mapped to an ATT&CK technique and to a control in the customer's list. Two are high: an API endpoint that returns other customers' data when an ID is changed, and a missing rate limit on login. Both are fixed and retested before the external audit.
-
-## Common pitfalls
-
-- **Testing without written authorization.** Even internal testers need signed rules of engagement.
-- **Treating a self-assessment as independent.** Customers and regulators often require third-party evidence.
-- **Choosing the test type without a question in mind.** Decide what you want to learn, then pick known, partially known or unknown.
-- **Active reconnaissance against systems out of scope.** It may break contracts and laws.
-- **Filing the report without retesting fixes.** Validation closes the loop.
-
-## Exam focus
-
-- Distinguish attestation, internal assessments and external audits.
-- Explain the role of the audit committee and self-assessments.
-- Choose penetration test types: physical, offensive, defensive, integrated; known, partially known, unknown.
-- Compare passive and active reconnaissance.
-- Explain how MITRE ATT&CK supports testing and reporting.
-
-## Summary
-
-- Audits and assessments provide evidence that controls work.
-- Internal assessments prepare for external, independent audits.
-- Pen tests vary by approach and by how much testers know.
-- Passive recon does not touch the target. Active recon does and needs authorization.
-- ATT&CK maps findings to real attacker techniques.
-- Always test under written rules of engagement and retest fixes.
+:::exam-lens What SY0-801 tests on sp8-5.5
+Distinguish **attestation**, **internal self-assessments**, **audit committee oversight**, and **independent third-party audits**. Contrast **known/partially known/unknown** test types, **physical/offensive/defensive/integrated** modes, **passive vs. active recon**, and the role of **MITRE ATT&CK** and **rules of engagement**.
+:::

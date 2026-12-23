@@ -20,124 +20,143 @@ sources:
     title: "RFC 7011, IP Flow Information Export (IPFIX) (IETF)"
     checked: 2026-11-24
     expect: ["IP Flow Information Export"]
+  - url: https://man7.org/linux/man-pages/man1/sha256sum.1.html
+    title: "GNU Coreutils SHA-2 checksums"
+    checked: 2026-12-23
+    expect: ["sha256sum"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Confidential salary spreadsheet leaked online
+An HR director at a manufacturing firm discovers an internal salary spreadsheet posted on a public forum. Only six employees held read permissions on that network share. The security analyst must establish which account accessed the file, how it exited the corporate network, and whether additional records left with it. Legal insists every artifact remain court-admissible, HR expects objective facts, and local works-council rules require advance notice before inspecting any employee mailbox.
+:::
 
-An HR manager at a manufacturing company reports that a confidential salary spreadsheet appeared on a public forum. Only six people had access to the folder. The security analyst must find out who copied the file, how it left the company, and whether other files went with it. Legal wants the findings to be usable if the company goes to court, HR wants to know whether an employee is involved, and the works council must be informed before any employee's mailbox is searched. The analyst has the SIEM, EDR, the file server, the proxy and the firewall to work with.
+## Matching investigative questions to the right data source
 
-## What you need to know
+Strong investigations never rely on one log stream alone; corroborating multiple independent records builds defensible timelines aligned with **NIST SP 800-92**:
 
-### Why the data source matters
+| Investigative question | Best primary data source | What it proves |
+|---|---|---|
+| Who opened the file? | File server object access / application logs | Account ID, host, timestamp |
+| Did it copy to USB media? | EDR / endpoint device control logs | Removable device serial and write event |
+| Where was it uploaded? | Proxy, DLP, and firewall logs | Destination URL/domain, HTTP method, bytes |
+| Which host held IP `10.4.2.17` at 19:47? | DHCP lease logs | MAC address, hostname, lease window |
+| How much total traffic left that host? | **NetFlow / IPFIX (RFC 7011)** | Volume, endpoints, timing (no payload) |
+| Who created or edited the file? | File metadata & email headers | Author tags, created/modified timestamps |
+| Exact unencrypted packet bytes? | Full packet captures (PCAP) | Payload content (if captured in real time) |
 
-Each log answers some questions and not others. An investigation is faster when you know which source holds which answer, and stronger when the evidence from several sources agrees. NIST SP 800-92 covers how organizations generate, collect and keep logs so that they are available when needed.
+Supporting sources round out the view: **IDS/IPS alerts**, **OS security event logs** (Windows Event IDs / Linux auth logs), **vulnerability scan archives** (showing whether an old flaw existed), and **automated summary dashboards**.
 
-### Log types
+## Evidence integrity, forensic imaging, and stakeholders
 
-- **Firewall logs**: allowed and denied connections with source, destination, port and time. They show whether a host talked to a given address.
-- **Application logs**: what users did inside an application, such as opening, sharing or exporting a file.
-- **Endpoint logs**: EDR and OS records of processes, file operations, USB use and network connections per device.
-- **OS-specific security logs**: for example Windows Security event logs with logon events and object access auditing, or Linux auth logs.
-- **IDS/IPS logs**: alerts on known attack patterns or anomalies.
-- **Network logs**: proxy logs (URLs visited, uploads), DNS logs (names looked up), DHCP logs (which device had which IP and when).
-- **Metadata**: data about data: file author, timestamps, email headers, document properties, photo location data.
+**NIST SP 800-86** emphasizes repeatable handling so findings withstand scrutiny:
 
-### Other data sources
+- **Cryptographic hashing**: record a **SHA-256** digest of every exported log file or image at collection and verify it matches before analysis.
+- **Write blockers**: hardware or software blockers prevent accidental metadata writes to original storage media during acquisition.
+- **Forensic system images**: bit-for-bit copies of **RAM** (live processes, sockets) or **disk** (deleted files, slack space) analyzed strictly as duplicates.
+- **Chain of custody & UTC time sync**: track every handoff in writing and normalize timestamps to **UTC**, documenting any source clock offset explicitly.
 
-- **Vulnerability scans**: show whether the entry point was a known weakness.
-- **Automated reports** and **dashboards**: show trends and summaries, useful to spot when activity started.
-- **Packet captures**: full content of traffic, the most detailed source, but large and short-lived. Useful only if captured during the event.
-- **Flow records**: NetFlow or IPFIX summaries of conversations. RFC 7011 defines IPFIX. They show who talked to whom and how much, without content, and are often kept far longer than packet captures.
+Investigations extend well beyond IT: **Legal** (privilege, admissibility, legal holds, notification law), **HR** (employee policy and labor process), **Privacy / DPO** (data minimization and mailbox search limits), **employee representatives / works council** (where mandated), **executive leadership / communications**, and external **insurers or law enforcement**.
 
-### Integrity of evidence
+## Building a defensible UTC timeline and preserving metadata
 
-Evidence must be shown to be unchanged since collection:
+Raw logs rarely tell a coherent story until stitched into a unified chronological table normalized to **UTC**. Every row captures five columns: normalized UTC timestamp (plus documented clock offset if a host drifted), source system (`FileServer`, `EDR`, `Proxy`, `DHCP`, `NetFlow`), host/IP, account ID, and concise factual observation. Highlight unexplained **time gaps** directly so Legal and management immediately notice missing data or potential anti-forensic tampering.
 
-- **Hashing**: compute a hash (such as SHA-256) of every collected file or image at collection time and again before analysis. Matching hashes prove integrity.
-- **Write blockers**: hardware or software that prevents any write to the original media while it is copied.
-- **Chain of custody**: who held the evidence, when and why.
-- **Time synchronization**: logs from systems with wrong clocks mislead the timeline. Note clock offsets.
+**Metadata** often yields decisive context that file contents omit: Office document author tags and revision histories, email `Received:` headers tracing the true originating SMTP relay, PDF creation software identifiers, and EXIF geolocation tags inside photographs. Because viewing or editing a file on a live operating system can alter access (`atime`) or modification timestamps immediately, **always preserve originals untouched** and inspect forensic copies created behind verified **write blockers**.
 
-### System images
+## Knowing what packet captures and flows can and cannot answer
 
-A **forensic image** is a bit-for-bit copy of a disk or of memory. SP 800-86 describes collecting data with methods that preserve its integrity and examining copies rather than originals. Memory images capture running processes and connections. Disk images capture deleted files and slack space that a normal file copy misses.
+Defenders frequently expect full packet captures (`PCAP`) after every breach, yet storing raw payloads across gigabit links fills terabytes daily and typically rolls over within hours. **NetFlow / IPFIX (RFC 7011)** retains lightweight conversation metadata for months, revealing **who talked to whom, on which port, when, and how many bytes moved** without exposing sensitive payloads. Pair NetFlow with proxy/DNS logs and EDR process records to reconstruct exfiltration paths accurately long after short-term PCAP buffers have expired.
 
-### Stakeholders
+## Avoiding common evidence-handling failures during investigations
 
-Investigations involve more than IT:
+Even skilled analysts accidentally weaken otherwise airtight investigations through avoidable shortcuts:
 
-- **Legal**: privilege, admissibility, notification duties, legal hold.
-- **HR**: if an employee is involved, employment law and process.
-- **Privacy or data protection officer**: personal data rules, including limits on searching staff mailboxes.
-- **Employee representatives** where local law requires them to be informed.
-- **Management** and **communications**: decisions and public statements.
-- **Law enforcement** and **insurers**, depending on the case.
+- **Relying on volatile live commands without preservation**: running ad-hoc scripts directly on a compromised disk alters access times, overwrites unallocated clusters, and risks triggering anti-forensic traps. Capture memory images first, then mount disk images read-only behind verified write blockers.
+- **Forgetting ephemeral IP leases (DHCP and NAT)**: an internal firewall log showing `10.4.2.17` means nothing two days later once DHCP reassigns that address to another employee's laptop. Export matching DHCP lease tables and NAT translation logs spanning the exact incident window immediately.
+- **Over-collecting unrelated personal data**: pulling an entire employee's private messages or unrelated medical files violates privacy minimization principles. Work strictly within Legal/DPO-approved scope criteria (specific user accounts, date ranges, and keywords).
+- **Skipping clear chain-of-custody seals**: store physical evidence drives inside tamper-evident bags logged in a locked safe, and record digital exports with SHA-256 digests, collector names, UTC timestamps, and storage access logs at every transfer.
 
-| Question | Best source |
-|---|---|
-| Who opened the spreadsheet? | File server object access logs, application logs |
-| Did it go to a USB drive? | EDR or endpoint device control logs |
-| Was it uploaded to a website? | Proxy logs, DLP, firewall logs |
-| Which device had IP 10.4.2.17 at 14:03? | DHCP logs |
-| How much data left that host? | NetFlow or IPFIX records |
-| When was the file created and by whom? | File metadata |
+## Reporting facts objectively to diverse stakeholders
 
-### Building the timeline
+Tailor final deliverables to each audience without distorting underlying facts. **Legal** requires exact artifact hashes, custody chains, and neutral factual phrasing separating confirmed logs from hypotheses. **Executive leadership** needs business scope, data sensitivity impact, containment status, and remediation priorities. **IT operations** receives concrete IOCs, patch tickets, and detection tuning recommendations closing the root cause permanently. Recording exact collection commands, tool versions, and verification hashes inside an appendix lets outside counsel or independent investigators reproduce every analytical step months later without re-touching live corporate infrastructure.
 
-A timeline is the backbone of every investigation report. Put every relevant event from every source into one table with a normalized time (UTC is the usual choice), the source, the host, the account and a short description. Sort by time and look for gaps and for events that do not fit. Note the clock offset of any source that was not synchronized. A clear timeline lets Legal and management follow the story without reading raw logs, and it shows quickly where evidence is missing.
+When cases involve **cloud environments**, also preserve ephemeral IAM role policies, API Gateway access logs, and storage bucket snapshot metadata immediately before automated lifecycle rules rotate them away. Cloud control-plane logs often capture the decisive privilege change or bulk object read long after short-lived containers or serverless runtimes terminate automatically.
 
-## How it works in practice
-
-The analyst's investigation notes:
-
-```text
-1. Scope approval: Legal + DPO approve search of logs for 6 named users;
-   works council informed; mailbox search not yet approved.
-2. File server audit log (event 4663, object access):
-   salaries_2026.xlsx read by 6 users in last 30 days; user jdoe at
-   2026-11-18 19:42 from host PC-ENG-114
-3. EDR timeline PC-ENG-114: excel.exe opened file 19:42; at 19:47
-   browser process uploaded 2.1 MB to filedrop.example
-4. Proxy log: PC-ENG-114 -> https://filedrop.example/upload, POST, 2.1 MB, 19:47
-5. DHCP: PC-ENG-114 held 10.4.2.17 that evening (matches proxy source IP)
-6. NetFlow: 10.4.2.17 -> 198.51.100.23:443, 2.2 MB total, 19:47
-7. Badge system: jdoe badge in at 19:30 (consistent with presence)
-Evidence: exported logs hashed (SHA-256) and listed on custody form;
-disk image of PC-ENG-114 taken with write blocker, hash recorded.
+```oca-lab
+{
+  "id": "sp8-4-8-forensics-term",
+  "type": "terminal",
+  "title": "Read-only evidence hashing and log correlation drill",
+  "prompt": "Record the SHA-256 digest of the simulated proxy export and correlate its upload event with a DHCP lease.",
+  "trademark": "Simulated forensic evidence correlation output for OpenCert Academy Security+ (SY0-801) practice. CompTIA Security+ is a trademark of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "cwd": "/cases/inc-512",
+  "files": {
+    "/cases/inc-512/proxy.log": "2026-11-18T19:47:02Z POST https://filedrop.example/upload src=10.4.2.17 bytes=2148320\n2026-11-18T19:48:15Z GET https://intranet.example/home src=10.4.2.19 bytes=41200\n",
+    "/cases/inc-512/dhcp.log": "2026-11-18T18:00:00Z LEASE 10.4.2.17 -> PC-ENG-114 (user=jdoe)\n2026-11-18T18:05:00Z LEASE 10.4.2.19 -> PC-FIN-022 (user=msmith)\n"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Compute the SHA-256 hash of proxy.log to record in the chain-of-custody log.",
+      "hint": "Run sha256sum proxy.log or sha256sum /cases/inc-512/proxy.log",
+      "accept": [
+        "^sha256sum\\s+(/cases/inc-512/)?proxy\\.log$"
+      ],
+      "output": "a27b7b1fd44cf43d1be7fa5ceaa9ece420faed247d75d646722e1dd0d4020818  proxy.log"
+    },
+    {
+      "id": "t2",
+      "prompt": "Search proxy.log for the upload to filedrop.example.",
+      "hint": "Run grep filedrop proxy.log",
+      "accept": [
+        "^grep\\s+['\"]?filedrop(\\.example)?['\"]?\\s+(/cases/inc-512/)?proxy\\.log$"
+      ],
+      "output": "2026-11-18T19:47:02Z POST https://filedrop.example/upload src=10.4.2.17 bytes=2148320"
+    },
+    {
+      "id": "t3",
+      "prompt": "Check dhcp.log to resolve which workstation held 10.4.2.17.",
+      "hint": "Run grep 10.4.2.17 dhcp.log",
+      "accept": [
+        "^grep\\s+['\"]?10\\.4\\.2\\.17['\"]?\\s+(/cases/inc-512/)?dhcp\\.log$"
+      ],
+      "output": "2026-11-18T18:00:00Z LEASE 10.4.2.17 -> PC-ENG-114 (user=jdoe)"
+    }
+  ],
+  "commands": {
+    "sha256sum proxy.log": "a27b7b1fd44cf43d1be7fa5ceaa9ece420faed247d75d646722e1dd0d4020818  proxy.log",
+    "sha256sum /cases/inc-512/proxy.log": "a27b7b1fd44cf43d1be7fa5ceaa9ece420faed247d75d646722e1dd0d4020818  /cases/inc-512/proxy.log"
+  },
+  "welcome": "Case INC-512 evidence replay. Examine the synthetic working copies in /cases/inc-512.",
+  "hostTitle": "soc@evidence-workstation:~",
+  "promptText": "[soc@evidence-workstation ~]$"
+}
 ```
 
-### Corroboration
+## Corroborating the timeline without jumping to conclusions
 
-No single log proves the case. The file server shows who read the file, the EDR shows the upload process, the proxy shows the destination, DHCP links the IP to the device, NetFlow confirms the size, and the badge system places the person in the building. Together they tell a consistent story that does not depend on one source.
+```text
+19:30 UTC  Badge system  : jdoe entered main office lobby.
+19:42 UTC  File server   : salaries_2026.xlsx read by jdoe on PC-ENG-114 (Event 4663).
+19:47 UTC  EDR           : browser process on PC-ENG-114 uploaded 2.1 MB.
+19:47 UTC  Proxy & DHCP  : 10.4.2.17 (PC-ENG-114) POST -> filedrop.example/upload.
+19:47 UTC  NetFlow       : 2.2 MB outbound TLS session to 198.51.100.23:443.
+```
 
-### Caution before conclusions
+Six independent records align cleanly on account `jdoe` and workstation `PC-ENG-114`. Even then, the analyst reports **facts about an account and device**, never stating conclusively that the named human acted personally until Legal and HR complete their review (an account could have been left unattended or compromised).
 
-The evidence points to an account and a device, not yet to a person. The account may have been compromised. The analyst reports facts and lets HR and Legal decide on next steps with the employee.
+:::predict You hash a forensic disk image after copying it through a write blocker, then copy that image to an analyst workstation. Why hash it a second time?
+Compare the working copy with the recorded acquisition digest. A match supports byte integrity during transfer. The chain-of-custody record separately documents who handled the evidence, when they handled it, and why.
+:::
 
-## Common pitfalls
+:::warning Never search employee data without proper authorization
+Always obtain written approval from **Legal, HR, and Privacy/DPO** (and notify employee representatives where required) before inspecting personal mailboxes or private folders. Improper collection can render valid evidence legally unusable.
+:::
 
-- **Using one source as proof.** Corroborate across sources.
-- **Forgetting DHCP and time sync.** IP addresses change owners, and clocks drift.
-- **Analyzing original evidence.** Work on hashed copies.
-- **Searching employee data without approval.** Involve Legal, HR and the privacy officer first.
-- **Expecting packet captures after the fact.** They are rarely kept long. Flows and proxy logs usually are.
-- **Stating that a person did it** when the evidence only shows an account.
-
-## Exam focus
-
-- Match an investigation question to the right log type or data source.
-- Explain the value of metadata, packet captures and flow records.
-- Describe integrity measures: hashing, write blockers, chain of custody, time sync.
-- Identify the stakeholders who must be involved and why.
-
-## Summary
-
-- Firewall, application, endpoint, OS, IDS/IPS and network logs each answer different questions.
-- Metadata, scans, dashboards, packet captures and flow records add context.
-- Hash evidence and use write blockers to prove integrity.
-- System images capture memory and disk for deeper analysis.
-- Legal, HR, privacy and management are part of the investigation.
+:::exam-lens What SY0-801 tests on sp8-4.8
+Map forensic questions to **firewall, application, endpoint, OS, IDS/IPS, proxy, DNS, DHCP, NetFlow/IPFIX, PCAP, and metadata** sources. Recall **SHA-256 hashing**, **write blockers**, **bit-for-bit images**, **UTC normalization**, and **stakeholder roles** (Legal, HR, DPO, management).
+:::

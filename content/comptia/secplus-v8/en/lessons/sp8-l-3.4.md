@@ -30,123 +30,144 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Nine-hour core banking outage and backup fear
+A regional bank's core banking platform suffered a nine-hour outage when its primary storage controller crashed and the identical standby controller hit the exact same firmware bug. Branches halted account openings and call center agents lost customer visibility. Regulators demanded formal resilience targets. Simultaneously, the CISO flagged a peer bank's ransomware loss where attackers wiped online backups alongside production servers. The infrastructure director must deliver one recovery architecture addressing both hardware failure and destructive cyberattacks.
+:::
 
-A regional bank's core banking system went down for nine hours after a storage controller failed and the standby controller had a firmware bug. During the outage, branches could not open accounts and the call center had no customer data. The regulator asks for a resilience plan with recovery targets. At the same time, the CISO worries about ransomware, because last year a peer bank lost its backups along with its servers. The infrastructure director has to deliver one plan that covers both hardware failure and attack.
+## Resilience metrics, high availability, and recovery sites
 
-## What you need to know
+**Resilience** absorbs failures to keep services running; **recovery** restores operations after a disruption. **NIST SP 800-34 Rev. 1** anchors contingency planning for system faults and disasters, while **NIST SP 800-184** adds guidance for recovering from cyber incidents where an adversary may still hold persistence inside the environment.
 
-### Resilience versus recovery
+Four metrics translate business tolerances into engineering designs:
 
-**Resilience** keeps a service running through a failure. **Recovery** brings it back after it stops. You need both. NIST SP 800-34 covers contingency planning for system outages, and NIST SP 800-184 focuses on recovering from cybersecurity events, where the cause may still be present.
+- **Recovery time objective (RTO)**: maximum acceptable elapsed downtime from outage to restored service.
+- **Recovery point objective (RPO)**: maximum acceptable data loss measured as time elapsed since the last clean recovery point.
+- **Mean time to repair (MTTR)**: average elapsed time needed to diagnose and fix a failed component.
+- **Mean time between failures (MTBF)**: average operational time a component runs before failing.
 
-### Recovery metrics
+Business leaders set RTO and RPO because tighter targets require higher investment in **load balancing** (distributing active workload across multiple healthy nodes), **clustering** (coordinated nodes failing over automatically), and redundant power (**UPS** batteries bridging transfer to fuel-fed **generators**).
 
-- **Recovery time objective (RTO)**: the maximum acceptable time from outage to restored service. AWS defines it as the maximum acceptable delay between the interruption of service and restoration of service.
-- **Recovery point objective (RPO)**: the maximum acceptable amount of data loss, measured in time since the last good copy.
-- **Mean time to repair (MTTR)**: the average time to fix a failure.
-- **Mean time between failures (MTBF)**: the average time a component runs before it fails.
-
-These targets come from the business. A lower RTO or RPO costs more.
-
-### High availability
-
-- **Load balancing**: several active nodes share the work. If one fails, the others carry the load.
-- **Clustering**: nodes work together as one system, often active-passive, with automatic failover.
-- **Redundancy** at every layer: power supplies, network links, storage controllers, sites.
-
-### Site considerations
-
-| Site | Ready to run | Data | Cost | Typical RTO |
+| Site type | Infrastructure state | Data freshness | Relative cost | Typical RTO |
 |---|---|---|---|---|
-| Hot | Fully equipped and running | Near real time | Highest | Minutes to hours |
-| Warm | Hardware ready, needs setup and data | Recent backups | Medium | Hours to a day or more |
-| Cold | Space, power and network only | None on site | Lowest | Days to weeks |
+| Hot site | Fully powered, patched, running | Near real-time replication | Highest | Minutes to hours |
+| Warm site | Hardware installed, needs start/config | Periodic backups restored | Medium | Hours to 1+ day |
+| Cold site | Floor space, power, cooling, network | No live data on site | Lowest | Days to weeks |
 
-**Geographic dispersion** puts sites far enough apart that one regional event does not hit both.
+**Geographic dispersion** separates primary and secondary sites far enough that one storm, flood, or grid outage cannot impact both. **Platform diversity** avoids monoculture bugs (like identical dual storage controllers failing on the same firmware defect), while **multi-cloud** reduces single-provider dependency at higher operational complexity. **Continuity of operations (COOP)** documents manual workarounds to sustain critical functions, supported by **capacity planning** across people, technology, and facilities.
 
-### Diversity and capacity
+## Backup strategies, immutability, and cyber recovery
 
-- **Platform diversity**: different operating systems, vendors or technologies, so one flaw does not hit everything. The bank's identical standby controller shared the same firmware bug.
-- **Multi-cloud**: using more than one provider to avoid a single provider outage, at the cost of complexity.
-- **Continuity of operations (COOP)**: how the organization keeps essential functions going, including manual workarounds.
-- **Capacity planning**: enough **people**, **technology** and **infrastructure** to run in degraded mode and to recover.
+Keep backups resilient against both physical loss and ransomware:
 
-### Power
+- **Onsite vs. offsite**: local copies speed routine restores; offsite/offline copies survive building loss or network-wide wiper attacks.
+- **Frequency and encryption**: backup schedules must meet or beat the RPO, and backup archives require strong encryption with keys held separately.
+- **Snapshots vs. replication vs. journaling**: snapshots capture fast point-in-time volume states (often on the same array); replication copies live writes to another host (including **deletions and ransomware encryption**); journaling logs incremental write streams enabling fine-grained point-in-time rollback.
+- **Immutable backups**: enforce write-once-read-many (WORM) retention locks so even compromised domain administrators cannot delete recovery points prematurely (for example, Azure Backup's immutable vault locks recovery points during retention).
 
-- **Uninterruptible power supply (UPS)**: batteries that cover short outages and the gap until generators start.
-- **Generators**: run for hours or days with fuel.
+Testing validates assumptions before real crises strike: **tabletop exercises** walk stakeholders through paper scenarios cheaply; **simulations** rehearse tasks off-production; **failover tests** cut live workloads to secondary infrastructure; **parallel processing** runs recovery environments alongside production to compare output accuracy.
 
-### Backups
+## Designing cyber recovery differently from hardware failover
 
-- **Onsite and offsite**: onsite copies restore fast, offsite copies survive a site loss.
-- **Frequency**: set by the RPO.
-- **Encryption**: backups hold everything, so protect them like production.
-- **Snapshots**: point-in-time copies of volumes or VMs, fast but often on the same storage.
-- **Replication**: copies data continuously to another system. It also replicates deletions and encryption by ransomware.
-- **Journaling**: records changes so you can replay to a point in time.
-- **Immutable backups**: cannot be changed or deleted until retention ends. Azure Backup's immutable vault, for example, blocks operations that could lead to loss of recovery points. Immutability is the answer to ransomware that deletes backups.
+**NIST SP 800-184** highlights a crucial operational distinction: recovering from a failed power supply or broken storage array assumes your software, credentials, and backups remain trustworthy. Recovering from **ransomware or a nation-state intrusion** assumes the opposite. Attackers routinely dwell inside networks for days or weeks before triggering encryption, meaning yesterday's clean-looking snapshot may already contain web shells, scheduled tasks, or stolen administrator credentials.
 
-### Testing
+Consequently, cyber recovery plans enforce a **clean-room sequence** and publish separate, realistic RTO targets for cyber events:
 
-- **Tabletop exercise**: people talk through a scenario. Cheap, finds gaps in the plan.
-- **Simulation**: a realistic exercise without touching production.
-- **Failover test**: actually switch to the secondary system.
-- **Parallel processing**: run the recovery system alongside production and compare results.
+- **Confirm eradication before cutover**: rebuild compromised hypervisors and domain controllers from verified golden images rather than trusting infected operating systems.
+- **Rotate identities in waves**: reset krbtgt, domain admin, backup admin, API keys, and service account secrets so recovered hosts never accept stolen tokens.
+- **Select verified pre-compromise restore points**: cross-reference forensic timeline findings against backup catalogs to avoid re-importing encrypted or backdoored files.
+- **Validate network dependencies**: test DNS TTL propagation, certificate validity, firewall allow lists, and third-party payment links during annual failover drills so surprises appear in scheduled maintenance windows instead of real emergencies.
 
-### Recovering from an attack, not only a failure
+## Capacity planning and continuity of operations (COOP)
 
-Recovery from a cyberattack differs from recovery after a hardware fault. NIST SP 800-184 stresses that the cause may still be present. If you restore servers before you remove the attacker's access, you restore the attacker too. Recovery steps therefore include confirming the root cause is fixed, resetting credentials the attacker may hold, restoring from a backup taken before the compromise, scanning restored systems, and watching them closely afterwards. This is slower than a simple failover, so plans should state a separate, realistic RTO for a cyber event.
+Redundant hardware alone cannot sustain operations if staff burn out or lack workspace. **Capacity planning** budgets across three pillars: **people** (cross-trained on-call rotations and backup vendors), **technology** (compute headroom to absorb failover peaks without cascading collapse), and **infrastructure** (power, cooling fuel contracts, diverse ISP circuits from separate physical conduits). **COOP** documents manual fallback procedures (such as offline branch transaction vouchers) keeping essential customer services running while IT executes recovery.
 
-## How it works in practice
+Documented backup schedules should explicitly follow the **3-2-1-1-0 rule** adopted by enterprise resilience teams: maintain **3** total copies of critical data, store them on **2** distinct media types or platforms, keep **1** copy physically offsite, ensure **1** copy is **offline or immutable** against ransomware wiping, and confirm **0** unverified errors through automated restore validation tests. Keeping restore testing automated (spinning recovered VMs inside an isolated sandbox and verifying database checksums) prevents discovering corrupted backup chains during an actual outage.
 
-The director's plan, with targets agreed with the business:
+When presenting recovery tiers to executives, tie every minute of reduced RTO directly to its **cost of downtime**. A payroll application used twice monthly rarely justifies the expense of a real-time active-active hot site; warm capacity or automated cloud snapshots satisfy business expectations cleanly while freeing budget for payment gateways and core customer databases that lose thousands of dollars per minute offline.
 
-```text
-Service: Core banking       RTO 2 h   RPO 15 min
-  Primary DC: active-passive cluster, dual storage controllers from two vendors
-  Secondary DC (180 km away): hot site, synchronous DB replication not possible
-     at that distance -> async log shipping every 5 min
-  Backups: nightly full + 15-min log backups to immutable vault, 35-day retention
-           monthly copy to offline tape at third location
-  Power: UPS 30 min, generator 72 h fuel, monthly generator test
-Service: Online banking     RTO 1 h   RPO 5 min
-  Load-balanced web tier across both DCs
-Service: Internal HR app    RTO 3 days  RPO 24 h
-  Nightly backup only; restore to warm capacity
-Tests: tabletop each quarter; failover of core banking twice a year;
-       full restore from immutable backup once a year
+In practice, verify **power generator transfer switches and fuel contracts** during scheduled quarterly tests rather than assuming diesel starts cleanly during winter storms. Pair power checks with diverse telecom carrier paths entering opposite sides of the building so one backhoe cut never severs both primary and secondary WAN uplinks simultaneously.
+
+```oca-lab
+{
+  "id": "sp8-3-4-recovery-branch",
+  "type": "branch",
+  "title": "Decision tree: ransomware versus hardware outage recovery",
+  "prompt": "Core banking servers are offline and primary storage shows encrypted files. Choose the safest recovery path based on NIST SP 800-184 and RTO/RPO discipline.",
+  "trademark": "Illustrative recovery scenario aligned with NIST SP 800-34 and SP 800-184. OpenCert Academy is independent and not affiliated with NIST or CompTIA.",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "Primary core banking VMs report encrypted volumes. Replication to the DR hot site is active. What is your FIRST action?",
+      "choices": [
+        { "label": "Fail over immediately to the replicated DR hot site", "next": "bad_rep" },
+        { "label": "Pause replication, isolate affected hosts, and verify cyber root cause", "next": "s2" },
+        { "label": "Delete local snapshots and rebuild storage controllers", "next": "bad_del" }
+      ]
+    },
+    "bad_rep": {
+      "prompt": "Risk: synchronous or near-real-time replication likely copied the encrypted blocks and attacker foothold directly to DR.",
+      "choices": [
+        { "label": "Rewind to step 1 and isolate first", "next": "s1" },
+        { "label": "Accept outcome", "outcome": "Compromised failover", "verdict": "avoid", "explain": "Never fail over blindly during a suspected cyberattack. Replication faithfully mirrors destructive encryption." }
+      ]
+    },
+    "bad_del": {
+      "prompt": "Risk: wiping snapshots prematurely destroys forensic artifacts and potentially clean pre-attack restore points.",
+      "choices": [
+        { "label": "Rewind to step 1 and isolate first", "next": "s1" },
+        { "label": "Accept outcome", "outcome": "Evidence lost", "verdict": "avoid", "explain": "Preserve evidence and verify clean backups before wiping affected storage." }
+      ]
+    },
+    "s2": {
+      "prompt": "Containment is active and compromised admin credentials are rotated. Which restore source meets cyber recovery standards?",
+      "choices": [
+        { "label": "Restore from an immutable vault backup taken BEFORE the initial intrusion timestamp", "next": "s3" },
+        { "label": "Restore from yesterday's online backup sharing the same domain admin credentials", "next": "bad_online" }
+      ]
+    },
+    "bad_online": {
+      "prompt": "Risk: backups controlled by compromised production credentials may already be tampered with or deleted.",
+      "choices": [
+        { "label": "Choose the immutable pre-intrusion backup instead", "next": "s2" },
+        { "label": "Accept outcome", "outcome": "Re-infection risk", "verdict": "avoid", "explain": "Always verify backup separation and immutability before restoring after ransomware." }
+      ]
+    },
+    "s3": {
+      "prompt": "Clean data is restored to isolated recovery hosts. What must happen before reconnecting branch traffic?",
+      "choices": [
+        { "label": "Scan restored systems, confirm patches and persistence removal, then cut over and monitor closely", "outcome": "Safe NIST SP 800-184 recovery", "verdict": "best", "explain": "Correct! Cyber recovery confirms eradication, resets credentials, validates clean data integrity, and monitors post-cutover while logging actual RTO against target." },
+        { "label": "Reconnect immediately to shave 15 minutes off RTO", "outcome": "Premature cutover", "verdict": "partial", "explain": "Skipping verification risks putting unpatched vulnerabilities or residual backdoors right back into production." }
+      ]
+    }
+  }
+}
 ```
 
-### Checking the plan against both risks
+## Bank resilience blueprint and first failover test
 
-Hardware failure: the cluster fails over within the primary datacenter, and the controllers come from two vendors, so the same firmware bug cannot take out both. Site loss: the hot site takes over with at most a few minutes of data loss, within the RPO. Ransomware: replication may copy encrypted data, so recovery uses the immutable backups, which the attacker cannot delete even with admin rights.
+```text
+Core banking (RTO 2 h, RPO 15 min)
+  Primary DC:    active-passive cluster, diverse dual storage controller vendors
+  Secondary DC:  hot site 180 km away; async DB log shipping every 5 minutes
+  Backups:       nightly full + 15-min logs in immutable vault (35-day lock);
+                 monthly offline tape shipped offsite
+  Power:         UPS (30 min battery) + diesel generator (72 h fuel, monthly test)
 
-### Measuring the result
+Online banking (RTO 1 h, RPO 5 min) -> load-balanced across both datacenters
+Internal HR    (RTO 3 d, RPO 24 h)  -> nightly backup restored to warm capacity
+Testing:       quarterly tabletop, biannual failover, annual immutable full restore
+```
 
-After the first failover test, the team records the real recovery time: 1 h 40 min. That is within the RTO of 2 hours. The test also reveals that the DNS change took 25 minutes, so the team lowers the record's TTL ahead of the next test.
+The first live failover test achieved **1 h 40 min** actual recovery time, beating the 2-hour RTO while uncovering a 25-minute DNS TTL delay that engineering immediately shortened.
 
-## Common pitfalls
+:::predict Why is synchronous replication to a DR site dangerous as your sole defense against ransomware?
+Because **replication mirrors changes indiscriminately**: encrypted files, dropped database tables, and deleted records replicate instantly to the DR site. Only **immutable, offline, or air-gapped backups** protected by separate credentials give you a guaranteed clean restore point.
+:::
 
-- **Treating replication as backup.** Replication copies mistakes and encryption.
-- **Identical redundant components.** A shared bug or flaw takes out both. Use diversity for critical parts.
-- **Never testing restores.** A backup you have not restored is a hope, not a plan.
-- **Setting RTO and RPO in IT alone.** The business sets them and pays for them.
-- **Keeping backup admin accounts in the same domain as production.** Attackers who own the domain own the backups too. Use separate credentials and immutability.
+:::warning Separate backup admin accounts from production AD
+If an attacker takes over your production identity domain and backup consoles trust those exact same administrator accounts, they can wipe online backups before encrypting servers. Enforce separate MFA-protected backup accounts and WORM immutability.
+:::
 
-## Exam focus
-
-- Define RTO, RPO, MTTR and MTBF and use them in a scenario.
-- Compare hot, warm and cold sites and pick one for a given RTO and budget.
-- Distinguish load balancing from clustering.
-- Choose backup types and settings: offsite, frequency, snapshots, replication, journaling, immutability.
-- Select a test type: tabletop, simulation, failover, parallel processing.
-
-## Summary
-
-- Resilience keeps services up. Recovery brings them back.
-- RTO limits downtime. RPO limits data loss.
-- Hot, warm and cold sites trade cost against recovery speed.
-- Platform diversity avoids one flaw taking out every copy.
-- Immutable, offsite backups protect against ransomware.
-- Test plans with tabletop exercises, failovers and real restores.
+:::exam-lens What SY0-801 tests on sp8-3.4
+Distinguish **RTO** (downtime) from **RPO** (data loss), **MTTR** from **MTBF**, and **hot/warm/cold** sites by cost and speed. Recognize why **platform diversity** stops shared bugs, why **replication** is not a ransomware backup, and how **tabletop**, **simulation**, **failover**, and **parallel** tests differ.
+:::
