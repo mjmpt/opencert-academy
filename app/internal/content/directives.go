@@ -138,6 +138,8 @@ var validCodeLangs = map[string]bool{
 	"java":       true,
 	"sql":        true,
 	"yaml":       true,
+	"bicep":      true,
+	"kql":        true,
 	"hcl":        true,
 }
 
