@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/datastructures.html
     title: "Data Structures (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Sets"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Set Types", "hashable"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["hashable"]
 review:
   expert: { by: "", date: "" }
@@ -125,6 +125,37 @@ s.add(10)
 ```
 It raises **`AttributeError: 'dict' object has no attribute 'add'`**. `{}` creates an empty **`dict`**, not a `set`. Initialize an empty set with **`s = set()`**.
 :::
+
+## Compare a planned list of devices with a scan report
+
+The [Python tutorial's sets example](https://docs.python.org/3/tutorial/datastructures.html#sets) starts with duplicate entries in a basket and then demonstrates set differences and intersections. The device names below are course data. Use the same operators to reconcile observed devices against a planned inventory.
+
+```python
+planned = {"edge-a", "edge-b", "edge-c"}
+observed = set(["edge-a", "edge-a", "edge-c", "edge-d"])
+missing = planned - observed
+unexpected = observed - planned
+confirmed = planned & observed
+assert missing == {"edge-b"}
+assert unexpected == {"edge-d"}
+assert confirmed == {"edge-a", "edge-c"}
+print(sorted(confirmed))
+```
+
+Repeated observations of edge-a become one set member. That fits a question of whether a device was seen, even if the source produced more than one observation. The left operand of difference defines the starting set. Starting from the plan surfaces omissions, while starting from observations surfaces additions. Intersection keeps devices seen in both. The assertion compares membership, and sorting the confirmed members gives a repeatable display order. The set itself makes no promise about the order in which you will encounter members during iteration.
+
+| Question | Set expression | Result for this report |
+|---|---|---|
+| Planned but absent | `planned.difference(observed)` | edge-b |
+| Observed but outside the plan | `observed.difference(planned)` | edge-d |
+| Planned and observed | `planned.intersection(observed)` | edge-a and edge-c |
+| Present in either list | `planned.union(observed)` | edge-a, edge-b, edge-c, and edge-d |
+
+If the scanner stops partway through a shift, the observed set can be empty, and every planned device appears missing. That is correct for the collection comparison but does not by itself diagnose an outage. Record scan completeness separately before interpreting the result. If the report requires counts of repeated observations, keep those counts in a dictionary or preserve the original list. The conversion does not retain duplicates or their original positions.
+
+Run a second check with identical inventories and expect both directional differences to be empty. Test a new device that is already planned before using `remove()` to process it again. The [set types reference](https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset) distinguishes `remove()`, which raises `KeyError` for an absent member, from `discard()`, which leaves an absent member alone. Choose the one that matches whether a duplicate operation should be treated as an error.
+
+For the same reason, avoid validating a set by comparing its printed braces to a fixed text fixture. Compare membership or sort first when the members are comparable and display order matters.
 
 :::warning Common set pitfalls on PCEP-30-03
 - **Initializing an empty set with `{}`**: creates a `dict`; always write `set()`.

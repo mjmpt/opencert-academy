@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["str.lower", "str.upper", "str.find", "str.split", "str.join", "str.strip", "str.replace"]
   - url: https://docs.python.org/3/tutorial/introduction.html
     title: "An Informal Introduction to Python (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Strings"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["immutable"]
 review:
   expert: { by: "", date: "" }
@@ -127,6 +127,35 @@ print(word, "axbxa".strip("ax"), "a,,b".split(","))
 ```
 It prints **`disk b ['a', '', 'b']`**. `word.upper()` without assignment leaves `word` as `"disk"`. `"axbxa".strip("ax")` removes both `'a'` and `'x'` from either end until `'b'`. Splitting `"a,,b"` on explicit `","` preserves the empty string between consecutive commas.
 :::
+
+## Keep empty fields visible while normalizing a report
+
+The [built-in string methods reference](https://docs.python.org/3/library/stdtypes.html#str.split) demonstrates `'1,2,,3'.split(',')`, which retains an empty field between adjacent delimiters. It also shows splitting on whitespace with no explicit separator, where consecutive whitespace is treated as one separator. The course example below adapts the documented explicit separator behavior for a pipe-delimited report whose third field may be empty.
+
+```python
+raw = " E-42 | READY | "
+fields = raw.split("|")
+ticket = fields[0].strip()
+status = fields[1].strip().lower()
+owner = fields[2].strip()
+clean = "|".join([ticket, status, owner])
+assert clean == "E-42|ready|"
+assert clean.split("|") == ["E-42", "ready", ""]
+print(clean)
+```
+
+The first call produces three strings, including the third field with a space. Stripping that field removes the space and leaves an empty string. Lowercasing the status returns new text, which is stored in `status`. The record ID retains its original case. The final join preserves a separator after the status because the empty owner field still belongs to the record. The original `raw` is unchanged.
+
+| Input variation | What to verify |
+|---|---|
+| Last field is empty | Output retains the trailing pipe |
+| Owner name contains spaces | Strip edge spaces and preserve interior spaces |
+| Status uses mixed case | Store the value returned by `lower()` |
+| Fewer than three fields | Detect invalid shape before positional access |
+
+The exact input dialect matters. Bare whitespace splitting would discard edge whitespace and would leave pipe characters inside the tokens. It would also lose the positional meaning of intentionally empty fields. If the report represents quoted strings in which an embedded pipe is allowed, an ordinary split cannot determine which separators are outside quotes. Use the format's published parser rules. Test invalid shape before accessing the third field, which would otherwise raise `IndexError` when the delimiter is missing.
+
+Check the position returned by `find()` before using it as a condition. Zero means the search matched at the start, and negative one means that no match was found. A plain truth test would reverse those two expectations because zero is falsy and negative one is truthy. Compare the result to negative one, or use membership when you only need a yes-or-no answer. The browser workbench checks its specific normalization result. The sample here verifies the meaning of explicit delimiters and unaffected label casing with CPython.
 
 :::warning Common string method traps on PCEP-30-03
 - **Discarding the returned string**: `s.strip()` alone does nothing; always assign `s = s.strip()`.

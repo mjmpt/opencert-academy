@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/modules.html
     title: "Modules (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Modules", "import", "from"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["module"]
   - url: https://docs.python.org/3/reference/simple_stmts.html
     title: "Simple statements (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["import"]
 review:
   expert: { by: "", date: "" }
@@ -103,6 +103,39 @@ print(math.sqrt(16))
 ```
 Line 2 prints **`4.0`**, and line 3 raises **`NameError: name 'math' is not defined`**. Using `from math import sqrt as root` binds only the alias `root` in your namespace; neither `sqrt` nor `math` is bound.
 :::
+
+## Separate a reusable import from a command-line entry point
+
+The [Python tutorial's modules chapter](https://docs.python.org/3/tutorial/modules.html#more-on-modules) defines functions in a module, then imports that module and calls one of its functions by its qualified name. Its [modules-as-scripts example](https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts) uses `__name__` to decide whether to run command-line code. The capacity helper below uses the same vendor pattern in two files saved in an empty scratch directory. The function and numeric inputs are course examples.
+
+```python
+# capacity_tools.py
+def remaining(capacity, used):
+    return capacity - used
+
+if __name__ == "__main__":
+    print(remaining(100, 25))
+```
+
+```python
+# report.py
+import capacity_tools
+
+assert capacity_tools.remaining(80, 14) == 66
+print(capacity_tools.remaining(80, 14))
+```
+
+Run `python3 capacity_tools.py` from that directory to see 75. Running `python3 report.py` produces one output line, 66. During the second run, Python executes the module definition and defines its function. The `__name__` comparison inside the imported module is false because the module's name is `capacity_tools`. Its sample 75 does not print while importing. A report that printed both totals could mislead a reader even if only one count is current.
+
+| Action | Name used in the caller | Output in this exercise |
+|---|---|---|
+| Run `capacity_tools.py` | `__main__` within that run | 75 |
+| `import capacity_tools` | `capacity_tools.remaining` | No print from the helper module |
+| `from capacity_tools import remaining` | `remaining` | No print from the helper module |
+
+If the import fails, check the file name and the interpreter's module search path before changing the function. If the module loads but the requested function name does not exist, the diagnosis differs from a missing module. A qualified reference can make the origin of a name obvious in a large report. If an imported result is surprising, confirm which file supplied the module. Giving a local file the same name as a standard library module can change what an import resolves to. The [module search path section](https://docs.python.org/3/tutorial/modules.html#the-module-search-path) explains the inputs to that search.
+
+Keep code that prints output under the entry-point guard when other scripts may import your functions. A quick test of both entry points protects the helper's use on its own and the importer's single-line report.
 
 :::warning Common module import traps on PCEP-30-03
 - **Using `math.sqrt` after `from math import sqrt`**: raises `NameError` because `math` itself was never imported.

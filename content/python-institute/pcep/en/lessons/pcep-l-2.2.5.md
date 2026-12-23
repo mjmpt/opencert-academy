@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "More Control Flow Tools (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["break and continue", "pass Statements"]
   - url: https://docs.python.org/3/reference/simple_stmts.html
     title: "Simple statements (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["break", "continue", "pass"]
   - url: https://docs.python.org/3/reference/compound_stmts.html
     title: "Compound statements (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["while", "for"]
 review:
   expert: { by: "", date: "" }
@@ -138,6 +138,42 @@ else:
 ```
 It prints **`no break`**. Loop `else:` does **not** mean "ran at least once"; it means **"terminated normally without executing `break`"**. Because `range(0)` is empty, `break` never ran, so `else:` executes.
 :::
+
+## Scan until the first actionable report
+
+The [Python tutorial's loop else example](https://docs.python.org/3/tutorial/controlflow.html#else-clauses-on-loops) searches for a factor for each candidate integer. A successful search uses `break`; the else block runs when the search exhausts the candidates. Adapt that exact search pattern to a log processor. The labeled lines in this example are prepared training data.
+
+```python
+def scan(lines):
+    for line in lines:
+        if line.startswith("#"):
+            continue
+        if line.startswith("FATAL"):
+            print(line)
+            break
+        if line.startswith("WARNING"):
+            pass
+    else:
+        print("No fatal event")
+
+scan(["# notes", "WARNING retry", "FATAL disk", "FATAL later"])
+scan(["# notes", "WARNING retry"])
+scan([])
+```
+
+In the first call the comment triggers `continue`. Python skips all following checks for that visit and moves to the warning. The `pass` in the warning suite keeps it syntactically valid and performs no action. The next line prints `FATAL disk` and triggers `break`. The remaining fatal record is never visited, and the outer `else` suite is skipped. The second call exhausts the iterable after the warning and prints `No fatal event`. The empty iterable also exhausts immediately and prints the same result.
+
+| Input shape | Loop body visits | Else runs? |
+|---|---|---|
+| Comment, warning, fatal, fatal | Three, then break | No |
+| Comment and warning | Two, then exhaustion | Yes |
+| Empty file represented as an empty list | Zero | Yes |
+
+Read the alignment of the `else` header. Here it lines up with `for`, so it reflects how the search finishes. Aligning an else with the fatal check instead would create an ordinary conditional else. Such a branch could print an absence notice after a warning and before a later fatal line. This is a separate defect from ignoring comments or skipping a warning hook. Verify the last fatal position and the number of absence notices to separate the two.
+
+The [simple statement reference](https://docs.python.org/3/reference/simple_stmts.html#the-break-statement) specifies that a break targets the nearest enclosing loop. If the scanner gains an outer loop over files, the inner break will end the current file's scan, and the next file can still be searched. To stop the entire operation at the first event, a function can return the found event to the caller. Use separate tests for stopping per file and stopping across all files, since identical output from one file would miss the difference. A `return` or an uncaught exception also leaves a loop before normal completion, so the loop else does not run in those cases.
+
+An input that immediately matches the fatal condition should be part of the test as well. If it is found on the first visit, nothing before it is skipped and nothing after it is inspected. A separate input with only comments checks that repeated continues still lead to normal exhaustion. This pair distinguishes an early exit from a sequence of skipped iterations. The messages are examples of report policy and have no special meaning to Python.
 
 :::warning Common loop-control pitfalls on PCEP-30-03
 - **Thinking `pass` skips the rest of the iteration**: `pass` is a no-op; subsequent statements in the loop body still run. Use `continue` to skip.

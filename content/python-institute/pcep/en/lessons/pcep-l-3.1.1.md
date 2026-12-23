@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/introduction.html
     title: "An Informal Introduction to Python (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Lists", "slice"]
   - url: https://docs.python.org/3/tutorial/datastructures.html
     title: "Data Structures (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["More on Lists"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Sequence Types"]
 review:
   expert: { by: "", date: "" }
@@ -110,6 +110,26 @@ print(a[1], c[1], a[5:10])
 ```
 It prints **`99 20 []`**. `b` aliases `a`, so updating `b[1]` updates `a[1]` to `99`. `c` is a separate slice copy, so `c[1]` remains `20`. Finally, out-of-range slice `a[5:10]` safely trims to `[]` without raising `IndexError`.
 :::
+
+## Move an escalation to a preview queue
+
+The [Python tutorial's list example](https://docs.python.org/3/tutorial/introduction.html#lists) shows a list slice producing a separate list and shows two assigned names referring to the same mutable list. Adapt the separate-list example to a help desk preview whose order can change before approval. The ticket labels are course data.
+
+```python
+queue = ["B42", "A15", "D12", "C19"]
+preview = queue[:3]
+preview[0] = "E30"
+assert queue[0] == "B42"
+assert preview == ["E30", "A15", "D12"]
+assert queue[3:9] == ["C19"]
+print(preview[-1])
+```
+
+The slice takes positions zero, one, and two. It excludes position three, so the preview initially has three items. After assigning `"E30"` to position zero of the preview, the original still starts with `"B42"`. Position negative one refers to the last item in the preview and the script prints `D12`. Replacing a preview entry affects the preview's list slots. If the preview was declared as `preview = queue`, both names would refer to the same slots and the first assertion would fail.
+
+The slice ending beyond the queue is valid because sequence slicing clips those bounds to the available positions. An individual access at position nine would raise `IndexError`. Test with a queue of one item and with an empty queue. The preview slice stays valid for both. The expression `preview[-1]` itself needs a nonempty preview, so a report that prints the last pending item should check the list before indexing. An empty preview and a missing required position are different states.
+
+For this ticket each entry is an immutable string. If the tickets become mutable lists of fields, a slice still copies only the outer slots. Updating a shared inner record in place could affect both views. Decide whether the preview should be allowed to change order only or should also change ticket fields before approving the use of a shallow slice. The [standard sequence operations reference](https://docs.python.org/3/library/stdtypes.html#common-sequence-operations) is the place to verify the meaning of the index and bounds when you make that decision.
 
 :::warning Common list indexing and slicing pitfalls
 - **Assuming `hosts[1:4]` includes index `4`**: stop is always exclusive (returns `4-1 = 3` items: indexes `1, 2, 3`).

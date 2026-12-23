@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/reference/expressions.html
     title: "Expressions (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["precedence", "unary", "binary"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Numeric Types", "Boolean Operations"]
   - url: https://docs.python.org/3/tutorial/introduction.html
     title: "An Informal Introduction to Python (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Numbers", "floor division"]
 review:
   expert: { by: "", date: "" }
@@ -114,6 +114,41 @@ print(banner)      # ==========> start
 :::predict Predict before running: what does `print(-7 // 2, -7 % 2, 2 ** 3 ** 2)` output?
 It prints **`-4 1 512`**. `-7 // 2` rounds down to `-4`, `-7 % 2` is `1` because `(-4) * 2 + 1 == -7`, and `2 ** 3 ** 2` groups from right to left as `2 ** 9 == 512`.
 :::
+
+## Reconcile a capacity change with quotient and remainder
+
+In [Using Python as a Calculator](https://docs.python.org/3/tutorial/introduction.html#numbers), the Python tutorial divides 17 by 3. It shows a whole quotient of 5 with `//`, a remainder of 2 with `%`, and the reconstruction `5 * 3 + 2`. Start there to confirm how the operators relate. The following change-window check uses the same relationship with backup sizes.
+
+```python
+capacity = 1000
+reserved = 40
+copy_size = 48
+available = capacity - reserved
+copies = available // copy_size
+unused = available % copy_size
+assert copies * copy_size + unused == available
+assert 0 <= unused < copy_size
+print(copies, unused)
+```
+
+This revision subtracts the storage reserve before estimating how many copies fit. Its available capacity is 960, so the script prints `20 0`. The original workbench capacity of 1000 gives 20 copies and 40 remaining when there is no separate reserve. That makes these two cases especially useful in review: the copy count stays the same, and the remainder is the value that reveals whether the reserve was applied correctly.
+
+Check a capacity just under the boundary. With a capacity of 999, 40 reserved, and copies of 48, the available total is 959. The quotient is 19 and the remainder is 47. If the code rounds the result of `/` to the nearest integer, it may propose a copy that cannot fit. A zero-capacity plan should return zero copies and zero remainder. A zero copy size is an invalid planning input because the divisor would be zero. Check the divisor before using either operator in the production planner.
+
+Document where the reserve is applied. The formula `capacity-reserved // copy_size` divides only the reserve because floor division runs before subtraction. This computes a numeric result of the wrong kind and still runs. Write `(capacity-reserved) // copy_size` or assign the subtraction to a named intermediate as above. The intermediate can be printed during troubleshooting without duplicating arithmetic in two places.
+
+| Capacity scenario | Expression to check | Correct result |
+|---|---|---|
+| Exactly 960 available | `960 // 48`, `960 % 48` | 20 copies, 0 remaining |
+| One unit under a boundary | `959 // 48`, `959 % 48` | 19 copies, 47 remaining |
+| Reserve was omitted | `1000 // 48`, `1000 % 48` | 20 copies, 40 remaining |
+| Unrestricted division | `959 / 48` | A float between 19 and 20 |
+
+The [Python expression reference](https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations) specifies the quotient and remainder relationship for numbers. For signed adjustments, remember that floor means rounding down. An adjustment of negative one divided by 48 has a quotient of negative one and a positive remainder of 47 under Python's integer rules. A signed adjustment is different from usable capacity. The planner can reject negative available capacity to avoid presenting a count of negative copies. Use the signed case when practicing operator semantics and the nonnegative cases when testing whether a backup fits.
+
+Before the change goes in, write down the input field names and units. If the billing or storage export reports bytes and the capacity line uses gigabytes, a clean quotient can still describe the wrong number of copies. Convert to one unit before applying the calculation. Save the exact boundary inputs and expected remaining capacity in the ticket so the next reviewer can reproduce the result. A separate reserve case also confirms that it is subtracted once.
+
+Assignment itself stores the computed object under a name. Using `available -= copy_size` in a loop would intentionally change the amount tracked by the next iteration. For a one-time estimate, keeping `available` stable makes it easier to verify the reconstruction.
 
 :::warning Common numeric operator pitfalls on PCEP-30-03
 - **Assuming `/` returns `int` when numbers divide evenly**: `8 / 2` is always `4.0` (`float`).

@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/errors.html
     title: "Errors and Exceptions (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Handling Exceptions", "try", "except"]
   - url: https://docs.python.org/3/reference/compound_stmts.html
     title: "Compound statements (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["try", "except", "finally"]
   - url: https://docs.python.org/3/library/exceptions.html
     title: "Built-in Exceptions (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["ValueError", "ZeroDivisionError"]
 review:
   expert: { by: "", date: "" }
@@ -77,7 +77,7 @@ Run `safe_parse.py` below first to see it crash with `ValueError` on `"n/a"`. Th
   "prompt": "Wrap the int(item) conversion in try / except ValueError so bad readings ('n/a', 'x') are skipped and the final print(total) outputs 20.",
   "trademark": "Browser-based Python 3 practice workbench. Python is a registered trademark of the Python Software Foundation. OpenCert Academy is not affiliated with the Python Software Foundation or Python Institute.",
   "starter": "readings = [\"12\", \"n/a\", \"8\", \"x\"]\ntotal = 0\nfor item in readings:\n    total += int(item)\nprint(total)",
-  "hint": "Indent total += int(item) under try: and add except ValueError: with a fallback such as skipped = 1 (or print a note) inside the loop.",
+  "hint": "Indent total += int(item) under try: and add except ValueError: with a fallback such as skipped = 1 inside the loop. Keep the console output to the final total.",
   "diagnostics": [
     { "match": "^\\s*except\\s*:", "why": "Avoid bare except:. Name the specific exception: except ValueError:" }
   ],
@@ -133,6 +133,45 @@ for val in ["5", "0", "bad"]:
 ```
 It prints six lines: **`2`**, **`-`**, **`Z`**, **`-`**, **`V`**, **`-`**. For `"5"`, `else` runs (`2`) then `finally` (`-`). For `"0"`, `ZeroDivisionError` runs (`Z`), `else` is skipped, `finally` runs (`-`). For `"bad"`, `ValueError` runs (`V`), `else` is skipped, `finally` runs (`-`).
 :::
+
+## Record one result for every parse attempt
+
+The [Python tutorial's exception handler example](https://docs.python.org/3/tutorial/errors.html#handling-exceptions) retries an integer conversion after `ValueError`. A later file example uses `else` for operations that should happen only when the protected operation succeeds. The [try statement reference](https://docs.python.org/3/reference/compound_stmts.html#the-try-statement) defines how `finally` runs when the statement is left. The fixture below adapts those rules to a batch import. The example uses in-memory lists so it can be checked in CPython without touching a file.
+
+```python
+accepted = []
+rejected = []
+attempted = []
+for raw in ("8", "invalid", "0"):
+    try:
+        amount = int(raw)
+    except ValueError:
+        rejected.append(raw)
+    else:
+        accepted.append(amount)
+    finally:
+        attempted.append(raw)
+
+assert accepted == [8, 0]
+assert rejected == ["invalid"]
+assert attempted == ["8", "invalid", "0"]
+print(len(accepted), len(rejected), len(attempted))
+```
+
+The first conversion succeeds, so the except clause is skipped and the amount is appended in the else suite. The finally suite runs after that. The second conversion raises `ValueError`, so the except suite records the original text. The else suite is skipped. Finally still records the attempted value. The third conversion succeeds with zero, which is added to the accepted list because its validity depends on successful conversion rather than the truth value of the result. The printed counts are `2 1 3`.
+
+| Clause | Executes for this fixture | Purpose |
+|---|---|---|
+| `try` | Every row | Attempt one integer conversion |
+| `except ValueError` | The invalid text row | Keep the rejected source text |
+| `else` | The rows that convert successfully | Save converted amounts |
+| `finally` | Every attempted row | Record that the attempt finished |
+
+Scoping the try suite to the conversion means that a future error raised while storing accepted data is not misclassified as bad input. A separate storage error should retain its own context. If your source changes from strings to mixed values, `int(None)` would raise `TypeError`; this handler only catches `ValueError`, although its finally suite still runs before the exception propagates. The tests can exercise that difference without modifying the original data.
+
+A production cleanup step might close a resource or report that an attempt completed, leaving the underlying exception intact. Avoid putting a return into a cleanup suite just to force a success result. A return in this location can override a pending return or suppress a propagating exception. The vendor reference covers that control flow. This sample's finally suite only records an attempt. Test an entirely valid sequence, a malformed first row, and a valid row after an invalid one, then verify both the accepted values and the attempted count. The browser workbench checks a smaller subset of this logic and the full four-clause example runs in CPython.
+
+When a test deliberately raises a second exception in the else suite, the locally rejected count should stay the same because the conversion succeeded. In a larger queue the second exception might stop processing more rows; the surrounding system decides whether to retry or mark the current attempt failed. Separate counters expose that the importer completed a conversion before it failed to save a result. Verify the policy for partial runs by checking which result records were saved and which were only attempted, especially when an operator can retry the same file.
 
 :::warning Common `try`/`except` traps on PCEP-30-03
 - **Placing `except Exception:` above `except ValueError:`**: `Exception` is the parent class, so it catches `ValueError` first and makes the second branch unreachable.

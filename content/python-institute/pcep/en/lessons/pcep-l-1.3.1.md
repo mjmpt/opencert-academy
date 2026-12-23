@@ -10,19 +10,19 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/introduction.html
     title: "An Informal Introduction to Python (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Numbers", "Strings"]
   - url: https://docs.python.org/3/tutorial/floatingpoint.html
     title: "Floating-Point Arithmetic (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Floating-Point Arithmetic", "binary"]
   - url: https://docs.python.org/3/reference/lexical_analysis.html
     title: "Lexical analysis (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Identifiers and keywords", "String and Bytes literals"]
   - url: https://peps.python.org/pep-0008/
     title: "PEP 8, Style Guide for Python Code"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Naming Conventions", "lowercase"]
 review:
   expert: { by: "", date: "" }
@@ -124,6 +124,30 @@ print(type(x), x, y)
 ```
 It prints `<class 'float'> 100.0 16`. Scientific notation `1e2` always creates a **`float`** (`100.0`), while hexadecimal literal `0x10` equals `1 * 16 + 0 = 16` (`int`).
 :::
+
+## Store cent values and label each unit
+
+The [Python tutorial on floating-point arithmetic](https://docs.python.org/3/tutorial/floatingpoint.html) gives an example in which `0.1 + 0.1 + 0.1 == 0.3` is false. Use that comparison to test the budget script. The example below assigns integer cents to a ticket estimate. Its identifiers and prices are course examples, and the assertions can run in CPython.
+
+```python
+unit_price_cents = 110
+planned_units = 3
+projected_cents = unit_price_cents * planned_units
+assert projected_cents == 330
+paid_cents = projected_cents
+planned_units = 4
+assert paid_cents == 330
+assert unit_price_cents * planned_units == 440
+print(paid_cents)
+```
+
+The first two literals are integers. The result is also an integer and records an exact count of cents. Separately, `1.10` is a float literal, regardless of the written trailing zero. If a spreadsheet exports numeric-looking text, `"110"` is a string literal representing the exported characters. Before performing arithmetic with imported values, find which unit the column specifies and which type the importer supplies. Converting dollars and labeling them as cents introduces an entirely different error from floating-point approximation.
+
+Trace the names after the first assertion. Both `paid_cents` and `projected_cents` refer to the current integer result. Rebinding `planned_units` does not recompute the multiplication. If revised estimates should appear in the report, calculate an updated result explicitly. A test that checks both an unchanged payment and a revised projection protects the distinction.
+
+Choose an identifier that identifies its unit, for example `unit_price_cents`. It meets the syntax rules and follows the [PEP 8 function and variable naming convention](https://peps.python.org/pep-0008/#function-and-variable-names). An identifier can be syntactically valid and still communicate poorly. In a charge worksheet, `data` leaves reviewers to infer whether a value contains a quantity, a price, or a status.
+
+For measured values modeled as floats, a different comparison can be appropriate. The same Python tutorial demonstrates `math.isclose()` for values that are close enough for a stated tolerance. A cents-based bill has an exact integer requirement, while a sensor test can have an explicit tolerance derived from its measurement policy. Choose the representation and validation together, then cover the boundary in the test.
 
 :::warning Common literal and naming pitfalls
 - **Assuming `1e3` or `2.` is an `int`**: both produce `float` objects (`1000.0`, `2.0`).

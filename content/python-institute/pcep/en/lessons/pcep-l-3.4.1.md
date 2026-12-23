@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/datastructures.html
     title: "Data Structures (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Dictionaries", "Looping Techniques"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Mapping Types", "dict"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["mapping", "hashable"]
 review:
   expert: { by: "", date: "" }
@@ -120,6 +120,34 @@ print("ana" in laptop, "user" in laptop, laptop.get("phone", "N/A"))
 ```
 It prints **`False True N/A`**. First, duplicate key `"user"` keeps only the last value `"bruno"`. Second, `"ana" in laptop` checks **keys** (not values), returning `False`. Third, `get("phone", "N/A")` returns `"N/A"` without raising `KeyError`.
 :::
+
+## Distinguish an empty stock bin from a missing part record
+
+The [Python tutorial's telephone directory example](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) assigns and updates dictionary entries, then compares bracket lookup at a missing key with a call to `get()`. The tutorial's [looping examples](https://docs.python.org/3/tutorial/datastructures.html#looping-techniques) demonstrate unpacking keys and values from `items()`. Combine those patterns in a sample parts inventory. Names and counts are course data.
+
+```python
+stock = {"sfp": 0, "fiber": 5}
+stock["adapter"] = 2
+assert "sfp" in stock and stock["sfp"] == 0
+assert "tray" not in stock and stock.get("tray") is None
+for part, units in stock.items():
+    if units == 0:
+        print(part, "reorder")
+print(sum(stock.values()))
+```
+
+The small initial dictionary contains an SFP bin whose count is zero. It has no tray entry. Bracket lookup for SFP succeeds and yields its recorded count. A bracket lookup for a tray would raise `KeyError`. The `get()` call returns the missing default `None` and leaves the dictionary unchanged. When the report iterates over items it finds a zero stock entry and prints `sfp reorder`. Its second line prints 7, the sum of the three known values.
+
+| Inventory observation | Check | Meaning |
+|---|---|---|
+| SFP appears with zero units | `"sfp" in stock` | Record exists and needs replenishment |
+| Tray does not appear | `"tray" in stock` | False, no matching entry exists |
+| Tray is looked up with a default of zero | `stock.get("tray", 0)` | Returns zero and does not create an entry |
+| Existing part is assigned a later count | `stock["fiber"] = 9` | Replaces the value for that key |
+
+These cases matter when a count of zero triggers a purchase request and a missing record triggers a catalog investigation. The expression `if not stock.get(part):` treats missing and zero alike because both `None` and zero are falsy. A membership test separates them and preserves the report policy. If the stock system can store an explicit `None` for an unknown count, `get()` alone cannot distinguish that entry from a missing key with the default. Check membership before interpreting the count.
+
+Dictionary keys are unique. Repeating a part key in displayed inventory rows does not cause the dictionary to keep both values under that key. Define whether to replace with the latest reading or sum readings before assigning. Test repeated parts with two known input quantities so that a silent overwrite cannot pass as a correct total. The browser exercise models the total for an initialized dictionary. The CPython example adds separate checks for membership, absent keys, and zero quantities.
 
 :::warning Common dictionary pitfalls on PCEP-30-03
 - **Using `d[missing]` when a key might be absent**: raises `KeyError`; use `d.get(key, default)` or test `if key in d:`.

@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["print", "input", "sep", "end"]
   - url: https://docs.python.org/3/tutorial/inputoutput.html
     title: "Input and Output (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Formatted String Literals"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Numeric Types"]
 review:
   expert: { by: "", date: "" }
@@ -115,9 +115,35 @@ print(bool("False"), int(-3.9))
 It prints **`A-B:True -3`** on a single line. `end=":"` replaces the first newline with `:`, `bool("False")` is `True` because `"False"` is a **non-empty string**, and `int(-3.9)` truncates toward zero to `-3` (unlike `-39 // 10` which floors to `-4`).
 :::
 
+## Preserve a ticket ID while converting its duration
+
+Check the [built-in input reference](https://docs.python.org/3/library/functions.html#input) for the function's prompt and trailing newline behavior, and the [built-in print reference](https://docs.python.org/3/library/functions.html#print) for the `sep` and `end` defaults. The adapted help desk script below applies both documented interfaces. The input values and record layout are course examples.
+
+```python
+ticket = input("Ticket: ").strip()
+raw_minutes = input("Minutes: ")
+minutes = int(raw_minutes)
+hours = minutes // 60
+remaining = minutes % 60
+print(ticket, hours, remaining, sep="|", end="\n")
+```
+
+Enter `0042` and then ` 135 `. The last line of the output is `0042|2|15`. The ticket is a text identifier whose leading zeros are meaningful, even though its characters look numeric. The duration is a quantity used in arithmetic, so converting it to an integer makes sense. If you also passed the ticket through `int()`, the result would contain `42` and fail a lookup that expects the original ID. The explicit separator places a pipe between values, and the explicit end adds a newline after the last value.
+
+Now test a duration of `60` and expect one hour with zero minutes remaining. Test `59` and expect zero hours with 59 minutes remaining. These cases distinguish an hour boundary from an output formatting defect. The same script raises `ValueError` for `three` before it prints a record. If the input stream ends before a value is entered, `input()` raises `EOFError`; pressing Enter on an empty line gives the empty string instead. Both cases deserve separate tests when the script is used interactively or fed from a file.
+
+| Input field | Value supplied | Keep or convert | Reason |
+|---|---|---|---|
+| Ticket | `0042` | Keep as text | Preserve the identifier as entered |
+| Duration | ` 135 ` | Convert with `int()` | Calculate hours and remaining minutes |
+| Duration | `2.5` | Reject for whole minutes | This field requires integer text |
+| Ticket | Spaces only | Reject after stripping | The record requires an identifier |
+
+A conversion also does not enforce the business rule. `int("-1")` produces a valid integer, while a negative work duration may be invalid for the ticket. Before saving, validate that the ticket is nonempty and the duration lies in the permitted range. Those checks belong after formatting cleanup and conversion, so their messages can name the field and the violated rule.
+
 :::warning Common console I/O and conversion pitfalls
 - **Multiplying raw `input()` by a number**: `input() * 60` repeats the string 60 times instead of multiplying numerically.
-- **Calling `int("3.5")` directly**: raises `ValueError`; convert with `int(float("3.5"))`.
+- **Calling `int("3.5")` directly**: raises `ValueError`. Convert with `float()` if the field accepts fractional values, and truncate only if the requirement calls for truncation.
 - **Thinking `bool("0")` or `bool("False")` returns `False`**: every non-empty string is truthy in Python; only `""` is falsy.
 - **Expecting `int()` to round**: `int(3.9)` returns `3`, not `4`; use `round(3.9)` when rounding is intended.
 - **Concatenating strings and numbers with `+`**: `"Total: " + 5` raises `TypeError`; pass separate args to `print()` or convert via `str(5)`.

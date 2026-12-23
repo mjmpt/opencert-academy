@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/introduction.html
     title: "An Informal Introduction to Python (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Strings", "slicing", "immutable"]
   - url: https://docs.python.org/3/reference/lexical_analysis.html
     title: "Lexical analysis (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["String and Bytes literals", "escape sequence"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Sequence Types"]
 review:
   expert: { by: "", date: "" }
@@ -91,7 +91,7 @@ Strings are strictly **immutable**. Reassigning a character in place (`text[0] =
 - **Concatenation (`+`) and repetition (`*`)**: `"hi" + "!"` joins strings; `"=" * 5` repeats `"====="`; `"x" * 0` or `"x" * -2` yields `""`.
 - **Lexicographical comparisons & character codes**: Python compares strings character by character using **Unicode code points** returned by **`ord(ch)`** (inverse **`chr(code)`**). Because `ord("A") == 65`, `ord("Z") == 90`, and `ord("a") == 97`, **all uppercase ASCII letters sort before all lowercase ASCII letters**, making `"Zebra" < "apple"` evaluate to **`True`** and `"10" < "2"` evaluate to **`True`** (comparing `'1'` (49) against `'2'` (50)).
 
-## Parsing a real syslog line in Python 3
+## Parsing a sample log line in Python 3
 
 ```python
 line = "2026-12-05 ERROR disk=/dev/sda1 full"
@@ -127,6 +127,24 @@ print(len(s), s[::-1][0], "Z" < "a")
 ```
 It prints **`5 c True`**. The string `s` holds 5 characters (`'a'`, newline `'\n'`, `'b'`, single backslash `'\\'`, `'c'`). Reversing `s` puts `'c'` at index `0`. Finally, `ord('Z')` (90) is less than `ord('a')` (97), so `"Z" < "a"` is `True`.
 :::
+
+## Extract fixed-width labels from a sample reading
+
+The [Python tutorial's string slicing example](https://docs.python.org/3/tutorial/introduction.html#text) uses a labeled diagram to show that slice bounds sit between characters. It also shows how an out-of-range slice differs from an out-of-range index. Apply those rules to a fixed-width record for the ticket. The sample text uses an explicit record layout for teaching. Check the actual producer's format before using position-based parsing.
+
+```python
+record = "A14 READY"
+assert record[:3] == "A14"
+assert record[3] == " "
+assert record[4:] == "READY"
+assert record[-1] == "Y"
+assert record[9:12] == ""
+print(record[:3], record[4:], sep=":")
+```
+
+The identifier takes the first three positions, so its slice ends at position three without consuming the space stored at that position. The status begins at position four. Omitting its stop uses the remainder of the string. The final index returns the letter Y. The string contains nine characters, so a slice starting at nine is empty. Indexing directly at position nine would raise `IndexError`. The printed line is `A14:READY`.
+
+Now consider a malformed input with fewer than four characters. The identifier slice can still return a shorter substring, and the status slice may be empty without raising an error. Validate the minimum length and separator if the ticket contract requires both fields. Test a record with an unexpected separator, an empty line, and a status containing Unicode characters. Python `str` indexes Unicode code points. A visually accented letter may be represented by one code point or by a base letter and a combining mark. A protocol that defines offsets in encoded bytes needs byte-oriented parsing with the protocol's encoding. For this example the labels and space are ASCII and the positions are defined in characters.
 
 :::warning Common string literal and slicing traps on PCEP-30-03
 - **Unescaped matching quotes**: `'it's'` terminates early and raises `SyntaxError`; wrap in double quotes `"it's"` or escape `'it\'s'`.

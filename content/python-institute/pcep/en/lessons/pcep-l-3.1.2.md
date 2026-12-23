@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/datastructures.html
     title: "Data Structures (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["More on Lists", "append", "insert", "sort"]
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["sorted", "len"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Sequence Types"]
 review:
   expert: { by: "", date: "" }
@@ -133,6 +133,37 @@ print(res, out, data)
 ```
 It prints **`None None [1, 2, 3, 4]`**. Both `append()` and `sort()` mutate `data` in place and return `None`.
 :::
+
+## Maintain an intake record while sorting a handoff copy
+
+The [Python tutorial's list methods](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists) use a list of fruit names to demonstrate `count()`, `index()`, `append()`, `sort()`, and `pop()`. The [built-in sorted reference](https://docs.python.org/3/library/functions.html#sorted) shows how the function returns a new sorted list from an iterable. The following ticket queue adapts those methods and uses the textual labels only for this exercise.
+
+```python
+intake = ["queue-C", "queue-A", "queue-B", "queue-A"]
+intake.append("queue-D")
+handoff = sorted(intake)
+assert intake[0] == "queue-C"
+assert handoff.count("queue-A") == 2
+assert handoff.index("queue-A") == 0
+assert handoff.pop() == "queue-D"
+assert intake[-1] == "queue-D"
+print(handoff)
+```
+
+The first append extends the intake record in place. The call to `sorted()` creates a list whose order can differ, which preserves the arrival sequence if a ticket must be traced later. The count returns two occurrences because it tests every item. The index returns zero because it stops at the first matching item in the new order. The pop without an argument removes and returns the last handoff item, so it removes the one with label D from the sorted list, while the last intake item remains D. The printed handoff is `['queue-A', 'queue-A', 'queue-B', 'queue-C']`.
+
+| Need | Operation | What changes |
+|---|---|---|
+| Add an arrival to intake | `intake.append(label)` | Intake length increases |
+| Sort for handoff | `sorted(intake)` | New list is returned |
+| Count repeated entries | `handoff.count(label)` | No list slots change |
+| Remove and record the last member | `handoff.pop()` | Handoff loses one slot |
+
+A count of zero is a normal result and an index search for a missing label raises `ValueError`. Test for an absent label to confirm the caller has chosen the appropriate operation. Test an empty list before adding a removal. The list still sorts to an empty list, yet popping or indexing a missing position raises `IndexError`.
+
+Decide how duplicate labels should be handled before a handoff action. If two rows carry the same queue name, removing by value removes the first matching row. Additional identifiers can distinguish otherwise equal labels. If your task is to remove every resolved row, build a filtered list from the original entries and check the new length, as in the same tutorial's advice on changing a list during iteration. Removing the current item while iterating can shift the next item into an already visited position. CPython can exercise these method and boundary cases separately from the browser exercise's counting task.
+
+When a handoff needs to return one removed item to the operator, use the value returned by the removal method that matches its location. Calling a method that mutates the list and assigning its result back to the list name can replace a valid list reference with `None`. Check the return value separately from the changed list.
 
 :::warning Common list method pitfalls on PCEP-30-03
 - **Assigning `x = x.sort()`, `x = x.append(1)`, or `x = x.reverse()`**: replaces `x` with `None`; call in-place methods as standalone statements.
