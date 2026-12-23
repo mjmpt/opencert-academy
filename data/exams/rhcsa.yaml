@@ -2,6 +2,7 @@
 # Only objective group titles are stored here. Lessons teach the tasks in our own words from Red Hat documentation.
 exams:
   - id: rhcsa
+    archetype: systems-cli
     vendor: Red Hat
     name: "Red Hat Certified System Administrator (RHCSA)"
     code: EX200

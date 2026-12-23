@@ -92,6 +92,14 @@ func runStatic(args []string) error {
 	}
 	fmt.Printf("static site: %d pages, %d files, %.1f MB in %s (%s)\n", res.Pages, res.Files, float64(res.Bytes)/1e6, *out, time.Since(start).Round(time.Second))
 	fmt.Println(pagesSpace(res.Bytes))
+	const pagesWarnBytes = 800_000_000
+	const pagesFailBytes = 900_000_000
+	if res.Bytes > pagesFailBytes {
+		return fmt.Errorf("static site size %.1f MB exceeds the 900 MB safety ceiling (GitHub Pages limit is 1 GB)", float64(res.Bytes)/1e6)
+	}
+	if res.Bytes > pagesWarnBytes {
+		fmt.Fprintf(os.Stderr, "WARNING: static site size %.1f MB exceeds the 800 MB warning threshold\n", float64(res.Bytes)/1e6)
+	}
 	if len(res.Missing) > 0 {
 		for i, m := range res.Missing {
 			if i == 20 {

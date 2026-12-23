@@ -25,11 +25,14 @@ type Library struct {
 	Registry  Registry
 	Lessons   []*Lesson
 	Questions []*Question
+	Assets    []CourseAsset
 	Paths     *Paths // certification paths from data/paths.yaml; nil when the file is absent
 
 	// Read-only indices built after translation inheritance. Preserve the
 	// sorted input order for fallbacks, checkpoints and simulation seeding.
 	lessonsByExam map[string][]*Lesson
+	assetsByExam  map[string][]CourseAsset
+	assetByURL    map[string]CourseAsset
 	questionsByID map[string][]*Question
 	englishByExam map[string][]*Question
 	exams         map[string]*Exam
@@ -120,6 +123,16 @@ func LoadExams(root string, ids []string) (*Library, error) {
 			return nil
 		}
 		ext := strings.ToLower(path.Ext(rel))
+		// Shared per-exam visual assets live under content/<vendor>/<exam>/assets/<file>.
+		parts := strings.Split(rel, "/")
+		if len(parts) == 5 && parts[0] == "content" && parts[3] == "assets" {
+			raw, err := fs.ReadFile(tree, rel)
+			if err != nil {
+				return fmt.Errorf("%s: %w", rel, err)
+			}
+			lib.Assets = append(lib.Assets, CourseAsset{Exam: parts[2], Name: parts[4], Path: rel, Data: raw})
+			return nil
+		}
 		if ext != ".md" && ext != ".yaml" && ext != ".yml" {
 			return nil
 		}
@@ -162,8 +175,15 @@ func LoadExams(root string, ids []string) (*Library, error) {
 	sort.Slice(lib.Questions, func(i, j int) bool { return lib.Questions[i].ID < lib.Questions[j].ID })
 	lib.inheritTranslations()
 	lib.lessonsByExam = make(map[string][]*Lesson)
+	lib.assetsByExam = make(map[string][]CourseAsset)
+	lib.assetByURL = make(map[string]CourseAsset)
 	lib.questionsByID = make(map[string][]*Question)
 	lib.englishByExam = make(map[string][]*Question)
+	sort.Slice(lib.Assets, func(i, j int) bool { return lib.Assets[i].Path < lib.Assets[j].Path })
+	for _, a := range lib.Assets {
+		lib.assetsByExam[a.Exam] = append(lib.assetsByExam[a.Exam], a)
+		lib.assetByURL["/static/course/"+a.Exam+"/"+a.Name] = a
+	}
 	for _, l := range lib.Lessons {
 		lib.lessonsByExam[l.Exam] = append(lib.lessonsByExam[l.Exam], l)
 	}
@@ -282,6 +302,15 @@ func (lib *Library) index() {
 
 func (lib *Library) Exam(id string) *Exam { return lib.exams[id] }
 
+// CourseAssets lists the shared assets belonging to one exam.
+func (lib *Library) CourseAssets(exam string) []CourseAsset { return lib.assetsByExam[exam] }
+
+// CourseAssetByURL looks up a shared course asset by its /static/course/<exam>/<file> URL.
+func (lib *Library) CourseAssetByURL(u string) (CourseAsset, bool) {
+	a, ok := lib.assetByURL[u]
+	return a, ok
+}
+
 // DomainOf returns the domain ID an objective or skill belongs to, or "".
 func (lib *Library) DomainOf(objectiveID string) string { return lib.objectives[objectiveID].Domain }
 
@@ -399,14 +428,17 @@ func loadLesson(raw []byte, md goldmark.Markdown) (*Lesson, error) {
 	if i := bytes.LastIndex(body, []byte("\n## Sources\n")); i >= 0 && len(bytes.TrimSpace(body[i+len("\n## Sources\n"):])) < 80 {
 		body = body[:i+1]
 	}
-	var buf bytes.Buffer
 	// Without html.WithUnsafe, goldmark drops raw HTML and javascript:/vbscript:
 	// links, so lesson files cannot inject markup or script.
-	if err := md.Convert(body, &buf); err != nil {
+	rendered, err := renderLessonBody(body, md)
+	if err != nil {
 		return nil, err
 	}
-	l.HTML = template.HTML(calloutSections(buf.String())) // #nosec G203 -- goldmark output in safe mode, see above
-	l.Minutes = readingMinutes(string(body))
+	l.HTML = template.HTML(rendered.HTML) // #nosec G203 -- goldmark safe mode + escaped directive markup
+	l.HasInteractive = rendered.HasInteractive
+	l.FigureRefs = rendered.FigureRefs
+	l.WidgetProblems = rendered.Problems
+	l.Minutes = readingMinutes(rendered.PlainWords)
 	return l, nil
 }
 

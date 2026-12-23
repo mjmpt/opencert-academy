@@ -22,84 +22,188 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Service Desk Onboarding Ticket
+A new administrator joins the service desk and opens three browser tabs: development, test, and production. All three show the same menus and similar seeded records at first glance. The team lead asks for an environment guide that explains what an instance is, how platform services differ from applications and tables, and why a fix must never be typed into all three tabs by hand.
+:::
 
-A new administrator joins the service desk and opens three browser tabs: the development instance, the test instance, and production. All three show the same menus and the same seeded data at first glance. The team lead asks for a short note that explains what an instance is, what the platform does with tables and applications, and why the same change must never be typed three times by hand. The note has to name the environments correctly so the next person does not test a fix in production.
+## How an instance isolates data and configuration
 
-## What you need to know
+An instance is a single ServiceNow deployment with its own database, tables, user accounts, and configuration. Development, test, and production are separate instances that share the same platform code base but hold independent data and configuration changes. A record created in development never appears automatically in production.
 
-### An instance is one configured platform with its own data
+Because the screens look nearly identical, confirming the browser host name is the first step in every support ticket. When a caller reports that an incident form is broken in production only, checking the URL prevents you from investigating or editing the wrong environment. Record the exact instance host name in your ticket work notes so any colleague who picks up the ticket verifies the same system.
 
-An instance is a single ServiceNow deployment with its own database, tables, users, and configuration. Development, test, and production are separate instances that share the same application code base but hold different data and different configuration. A record created in development does not appear in production. That separation is why work moves between instances through update sets and imports instead of shared screens. When a ticket says the problem happens in production only, the administrator proves which instance the browser is connected to before opening any form, because identical screens on different instances are the commonest cause of wasted work.
+## Platform layer, applications, and system identifiers
 
-Name the instance URL in every ticket note. The host name is evidence, not decoration.
+ServiceNow organizes capabilities in distinct layers. Understanding where a requirement belongs prevents duplicate custom tables and upgrade headaches.
 
-### Applications provide capabilities on shared platform services
+### Shared platform services vs delivered applications
 
-The platform supplies shared services such as tables, lists, forms, users, roles, notifications, and search. Applications built on those services add capabilities for areas such as incidents, changes, knowledge, and catalog requests. Activating an application installs its tables, menus, and roles, and some applications depend on others being active first. The capabilities page describes extending the platform with additional applications and features, which matches the mental model: the platform is the base, applications are the delivered work modules, and configuration adapts them to one organisation. An administrator who thinks in those layers places each request at the right level instead of building a custom table where a delivered application already exists.
+The base platform supplies shared services used everywhere: tables, lists, forms, users, groups, roles, notifications, access controls, and search. Applications built on top of those services add domain capabilities such as Incident Management, Change Management, Knowledge Management, Service Catalog, and the Configuration Management Database (CMDB). Activating an application installs its tables, navigation menus, and security roles, and some applications require prerequisite plugins to be active first.
 
-Ask what the delivered application already provides before building anything new. Duplicated tables are costly to support.
+Before designing a custom table for a stakeholder request, check what a delivered application already provides. Extending or configuring a delivered application keeps reporting, security, and upgrades aligned with the platform.
 
-### Tables hold records and every record has a system identity
+### Tables, records, and why `sys_id` matters
 
-Data lives in tables. Incident work sits in the incident table, user accounts sit in the user table, and each row is a record with fields such as short description, state, and assignment group. Every record carries system fields that the platform maintains, including a globally unique sys_id and timestamps for creation and update. Administrators refer to records by number for humans, such as INC0012345, and by sys_id in links, integrations, and scripts. Confusing the display number with the sys_id breaks URLs and API calls, so precision about which identifier a tool expects is a daily skill.
+All operational data lives in tables. Incident records sit in the `incident` table, and user accounts sit in `sys_user`. Each row is a record with fields such as Short description, State, and Assignment group.
 
-Display values are for people. sys_id values are for links, APIs, and scripts.
+Every record carries system-maintained fields including creation timestamps, update timestamps, and a globally unique 32-character `sys_id`. Humans read and speak the display number (such as `INC0012345`), while URLs, REST APIs, and server-side scripts identify the exact row by `sys_id`.
 
-### Environments exist to prove changes before users meet them
+:::predict Before moving on: what breaks if a script looks up a record by display number instead of sys_id?
+Display numbers can be renumbered, prefixed differently across tables, or duplicated after an import, and direct platform URLs and reference fields resolve records by `sys_id`. Always pass `sys_id` in API calls, URLs, and reference fields, and keep the display number for human communication.
+:::
 
-The standard pattern uses a development instance for building, a test instance for verification with realistic data, and production for live work. Fixes are built in development, proven in test, and moved to production in a change window. Direct changes in production bypass that proof and leave no clean path to repeat them after an upgrade or clone. Cloning copies a production snapshot into a lower instance and overwrites its data, which is useful before upgrade testing and destructive if the target held work in progress. The exam expects the administrator to choose the environment that matches the task stage, not the environment that happens to be open in the browser.
+## Platform walkthrough: checking your instance and reading `sys_id`
 
-Build low, prove in test, promote with an update set. Production is for verified changes only.
+Watch how an administrator confirms the active environment, opens the incident list from the Filter Navigator, inspects a record's `sys_id` in the URL, and promotes verified work through an update set instead of retyping changes in production.
 
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the instance check and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
+```oca-walkthrough
+{
+  "id": "snowcsa-l-1-1-portal",
+  "mode": "portal",
+  "platform": "ServiceNow Platform UI",
+  "title": "Verify environment, inspect sys_id, and follow promotion order",
+  "caption": "Schematic walkthrough showing host verification, Filter Navigator lookup, sys_id inspection, and update set promotion.",
+  "trademark": "Illustrative workflow schematic. ServiceNow and the ServiceNow platform are proprietary products and trademarks of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "env": "DEV: dev12345.service-now.com",
+  "nav": ["All", "Incident", "Change", "CMDB", "System Update Sets", "System Diagnostics"],
+  "steps": [
+    {
+      "label": "1. Verify host name in the address bar",
+      "note": "Check the host prefix (dev12345) before opening any list or configuration form.",
+      "url": "https://dev12345.service-now.com/now/nav/ui/home",
+      "filter": "",
+      "activeNav": "All",
+      "highlight": "url",
+      "view": {
+        "heading": "Active Instance Check",
+        "rows": [
+          ["Host name", "dev12345.service-now.com"],
+          ["Environment", "Development (build only)"],
+          ["Database", "Isolated from test and production"]
+        ]
+      }
+    },
+    {
+      "label": "2. Navigate directly to the incident table",
+      "note": "Typing incident.list in the Filter Navigator opens the full list view for the incident table.",
+      "url": "https://dev12345.service-now.com/incident_list.do",
+      "filter": "incident.list",
+      "activeNav": "Incident",
+      "highlight": "filter",
+      "breadcrumb": "All > Incident > Open",
+      "view": {
+        "heading": "Incidents (table: incident)",
+        "rows": [
+          ["INC0012345", "VPN gateway timeout | State: In Progress | Group: Network Ops"],
+          ["INC0012346", "Printer offline on Floor 3 | State: New | Group: Service Desk"]
+        ]
+      },
+      "highlightRow": 0
+    },
+    {
+      "label": "3. Read sys_id from the record URL",
+      "note": "People reference INC0012345, while links, reference fields, and APIs target the 32-character sys_id.",
+      "url": "https://dev12345.service-now.com/incident.do?sys_id=9c573169c611228700193229fff72400",
+      "filter": "incident.list",
+      "activeNav": "Incident",
+      "highlight": "url",
+      "breadcrumb": "Incident > INC0012345",
+      "view": {
+        "heading": "Incident Record Form",
+        "rows": [
+          ["Number (human label)", "INC0012345"],
+          ["sys_id (system key)", "9c573169c611228700193229fff72400"],
+          ["State", "In Progress"]
+        ]
+      },
+      "highlightRow": 1,
+      "callout": "Use sys_id in URLs, scripts, and integrations; use Number in ticket updates."
+    },
+    {
+      "label": "4. Capture and promote changes via Update Sets",
+      "note": "Build in development, prove in test, and move the packaged update set into production during a change window.",
+      "url": "https://test12345.service-now.com/sys_remote_update_set_list.do",
+      "env": "TEST: test12345.service-now.com",
+      "filter": "update sets",
+      "activeNav": "System Update Sets",
+      "highlight": "env",
+      "breadcrumb": "System Update Sets > Retrieved Update Sets",
+      "view": {
+        "heading": "Promotion Pipeline",
+        "rows": [
+          ["Development", "Build configuration in named update set"],
+          ["Test", "Preview, resolve conflicts, and validate with test users"],
+          ["Production", "Commit approved update set inside change window"]
+        ]
+      },
+      "highlightRow": 2
+    }
+  ]
+}
+```
 
-## How it works in practice
+## Proving instance isolation with a read-only script
 
-Prove which instance you are on and read one capability end to end before changing anything.
-
-1. Open each instance tab and record the host name shown in the browser address bar.
-2. Open the incident list in the development instance and confirm the table name in the list title.
-3. Count active incidents with a short server script and note the result in the ticket.
-4. Open one incident record and identify its number, sys_id in the URL, state, and assignment group.
-5. State in the ticket which instance holds the change and how it will reach production.
+You can verify that two instances hold separate data without modifying any record by counting active incidents in a read-only background script on development and comparing the count against test:
 
 ```javascript
 var gr = new GlideRecord('incident');
 gr.addQuery('active', true);
 gr.query();
-gs.info('Active incidents: ' + gr.getRowCount());
+gs.info('Active incidents on this instance: ' + gr.getRowCount());
 ```
 
-The script runs against the incident table on the instance where it is executed, which is exactly why the host name matters. getRowCount after query reports rows matched by the filter. The same script in production and in development returns different numbers because the data differs, and that difference proves the instances are separate.
+Because `GlideRecord` queries only the database belonging to the current instance, running the exact same script on development and production returns completely different row counts. Notice that `getRowCount()` reports the rows matched by the active filter after `query()` executes.
 
-| Layer | Example | Where changes belong |
+| Architectural layer | Concrete examples | Where changes belong |
 |---|---|---|
-| Platform | Tables, lists, forms, roles | Base configuration used by every application |
-| Application | Incident Management, Knowledge | Activated capability with its own tables and menus |
-| Instance data | Incident records, user accounts | Rows that exist on one instance only |
-| Environment | Development, test, production | Build, prove, then promote in order |
+| Base platform | Tables, lists, forms, roles, ACLs, notifications | Global capabilities shared across every application |
+| Delivered application | Incident Management, Change, Knowledge, CMDB | Activated module with its own tables, menus, and roles |
+| Instance data | Incident rows, user records, CIs | Records scoped strictly to one instance database |
+| Environment lifecycle | Development, test, production | Build low, verify in test, promote by update set |
 
-## Common pitfalls
+## Promotion lifecycle and cloning behavior
 
-- **Assuming the three tabs share data.** Each instance holds its own records. Prove the host name first.
-- **Typing the same fix by hand in every instance.** Build once and promote. Hand copies drift apart silently.
-- **Using the record number where sys_id is required.** Links and APIs key on sys_id, not the display number.
-- **Testing in production because it is open.** Prove changes in test and promote in a change window.
-- **Building a custom table for a delivered capability.** Check the application catalogue first.
+The standard three-instance pipeline separates building, testing, and live operations:
 
-## Exam focus
+1. **Development**: administrators create or modify forms, business rules, and workflows inside an update set.
+2. **Test**: the team previews and commits the update set against production-like data and validates behavior under non-admin roles.
+3. **Production**: only approved, tested update sets are committed during an authorized change window.
 
-- Define an instance and explain why records do not move between instances by themselves.
-- Place a feature at platform, application, or data level before configuring it.
-- Use sys_id for links and scripts and the record number for human reference.
-- Choose development, test, or production according to the stage of the change.
+Cloning copies a snapshot from production down into a lower environment (such as test or development) to refresh realistic data before upgrade testing. Cloning overwrites data in the target instance, so any uncommitted work sitting only in the target environment is lost unless preserved or exported first.
 
-## Summary
+```oca-lab
+{
+  "id": "snowcsa-l-1-1-env-policy",
+  "type": "policy",
+  "title": "Environment change-control guardrails",
+  "prompt": "Toggle the rules below to enforce safe three-instance promotion: allow building in development, allow preview/commit in test, and block direct unapproved edits in production.",
+  "trademark": "Illustrative governance exercise. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with ServiceNow, Inc.",
+  "rules": [
+    { "id": "R1-dev-build", "effect": "ALLOW", "subject": "admin", "action": "edit_config", "resource": "dev_instance", "enabled": true },
+    { "id": "R2-test-promote", "effect": "ALLOW", "subject": "admin", "action": "commit_update_set", "resource": "test_instance", "enabled": true },
+    { "id": "R3-prod-direct", "effect": "ALLOW", "subject": "admin", "action": "edit_config", "resource": "prod_instance", "enabled": true },
+    { "id": "R4-prod-block", "effect": "DENY", "subject": "admin", "action": "edit_config", "resource": "prod_instance", "enabled": false }
+  ],
+  "requests": [
+    { "label": "Build form change in DEV", "subject": "admin", "action": "edit_config", "resource": "dev_instance", "expect": "ALLOW", "explain": "Configuration work starts in development." },
+    { "label": "Promote update set to TEST", "subject": "admin", "action": "commit_update_set", "resource": "test_instance", "expect": "ALLOW", "explain": "Test verifies packaged changes before production." },
+    { "label": "Hand-edit form directly in PROD", "subject": "admin", "action": "edit_config", "resource": "prod_instance", "expect": "DENY", "explain": "Enable R4-prod-block (or disable R3-prod-direct): explicit deny blocks direct production edits." }
+  ]
+}
+```
 
-- The instance check comes first: read the current state before changing anything.
-- **An instance is one configured platform with its own data**: An instance is a single ServiceNow deployment with its own database, tables, users, and configuration.
-- **Applications provide capabilities on shared platform services**: The platform supplies shared services such as tables, lists, forms, users, roles, notifications, and search.
-- **Tables hold records and every record has a system identity**: Data lives in tables.
-- **Environments exist to prove changes before users meet them**: The standard pattern uses a development instance for building, a test instance for verification with realistic data, and production for live work.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::warning Operational mistakes that cause environment drift
+- **Assuming open browser tabs share records**: each instance has its own database. Always verify the host name before acting.
+- **Retyping the same fix across dev, test, and prod**: manual copies drift silently and create distinct `sys_id` values across environments. Promote through update sets instead.
+- **Passing display numbers where `sys_id` is required**: integrations and direct links fail or match the wrong row when given `INC0012345` instead of its `sys_id`.
+- **Cloning over active development work**: cloning production down to a lower instance overwrites target records; back up or export in-progress update sets first.
+- **Creating custom tables for delivered features**: verify whether Incident, Catalog, or CMDB already provides the table before building a custom one.
+:::
+
+:::exam-lens What CSA objective snc-1.1 tests
+- Define an instance and explain why data and configuration stay isolated between development, test, and production.
+- Classify capabilities accurately across base platform services, delivered applications, and instance data.
+- Distinguish human-readable record numbers (`INC0012345`) from system `sys_id` identifiers used in URLs, scripts, and APIs.
+- Select the right environment and promotion mechanism (build in dev, verify in test, promote via update set; understand cloning impact).
+:::

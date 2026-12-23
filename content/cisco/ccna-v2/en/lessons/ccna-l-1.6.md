@@ -29,155 +29,168 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Help Desk Connectivity Alert
+A remote office user reports that "the network is down." Their laptop shows connected to corporate Wi-Fi, websites fail to load, and a colleague sitting at the next desk on the same SSID works normally. Within minutes you must isolate whether the fault is wireless authentication, DHCP/subnet settings, gateway reachability, DNS resolution, or the remote application across Windows, macOS, or Linux.
+:::
 
-A user calls the help desk: "The network is down." The laptop shows connected to Wi-Fi, the browser says the page cannot be found, and a colleague on the same SSID is fine. You must decide in a few minutes whether the fault is the wireless link, the IP settings, the gateway, DNS or the application. The user might run Windows, macOS or Linux, so you need the commands for all three.
+## Bottom-up isolation: prove each layer before testing the next
 
-## What you need to know
+Layered troubleshooting saves time because every successful test rules out everything underneath it:
 
-### Work up the layers
+1. **Physical and wireless link (L1/L2)**: interface UP, valid SSID, matching WPA2/WPA3 security type and cipher, valid client clock for 802.1X certificates.
+2. **IP addressing (L3 local)**: valid IPv4/IPv6 address, subnet mask, default gateway in the same subnet, and DNS server addresses (DHCP or static).
+3. **Gateway reachability (ARP + local ICMP)**: ARP resolves the gateway's MAC address and pings to the gateway succeed.
+4. **Remote IP reachability (L3 routed)**: pings to an external IP (such as `1.1.1.1`) succeed, proving routing and NAT work.
+5. **Name resolution (DNS)**: `nslookup` or `dig` turns hostnames into IP addresses.
+6. **Application / TCP port (L4 to L7)**: `Test-NetConnection host -Port 443` (Windows) or `nc -vz host 443` (macOS/Linux) confirms the service port is open.
 
-Start at the bottom and stop at the first thing that fails.
+```oca-walkthrough
+{
+  "id": "ccna-l-1-6-flow",
+  "mode": "flow",
+  "platform": "Cisco CCNA Client Connectivity Triage",
+  "title": "Tracing a real client fault from Wi-Fi link to DNS failure",
+  "caption": "Layered diagnostic sequence showing why pings to 1.1.1.1 prove L1 to L3 healthy and pinpoint DNS as the root cause.",
+  "trademark": "Illustrative network troubleshooting diagram. Cisco and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "nodes": [
+    { "id": "l2", "role": "Layer 1-2", "label": "Wi-Fi / Ethernet Link" },
+    { "id": "ip", "role": "Layer 3", "label": "IP + Mask + Gateway" },
+    { "id": "gw", "role": "Local Hop", "label": "ARP & Gateway Ping" },
+    { "id": "dns", "role": "Name Service", "label": "DNS Lookup (UDP/53)" }
+  ],
+  "edges": [
+    { "from": "l2", "to": "ip", "label": "DHCP lease" },
+    { "from": "ip", "to": "gw", "label": "10.20.8.1" },
+    { "from": "gw", "to": "dns", "label": "10.20.30.53" }
+  ],
+  "steps": [
+    {
+      "label": "1. Confirm link and DHCP lease",
+      "note": "ipconfig /all shows 10.20.8.77 / 255.255.255.0 with gateway 10.20.8.1. Not a 169.254.x.x APIPA address, so Wi-Fi and DHCP succeeded.",
+      "activeNodes": ["l2", "ip"],
+      "activeEdge": "l2->ip",
+      "states": { "l2": "Wi-Fi UP", "ip": "10.20.8.77/24" },
+      "badge": "DHCP lease valid -> skip radio/cable checks"
+    },
+    {
+      "label": "2. Verify gateway and external IP",
+      "note": "ping 10.20.8.1 (3 ms) and ping 1.1.1.1 (18 ms) both reply, proving ARP, default route, and upstream routing all work.",
+      "activeNodes": ["ip", "gw"],
+      "activeEdge": "ip->gw",
+      "states": { "gw": "Reply 3 ms" },
+      "badge": "L1 through L3 verified end to end"
+    },
+    {
+      "label": "3. Isolate DNS server timeout",
+      "note": "nslookup www.example.com times out against 10.20.30.53, but succeeds immediately when queried against secondary server 10.20.30.54.",
+      "activeNodes": ["gw", "dns"],
+      "activeEdge": "gw->dns",
+      "states": { "dns": "10.20.30.53 TIMEOUT" },
+      "badge": "Root cause confirmed: primary DNS server unreachable"
+    }
+  ]
+}
+```
 
-1. **Link**: is the interface up and connected, with the right SSID and security?
-2. **IP configuration**: address, mask, gateway, DNS. Is it from DHCP or static?
-3. **Local network**: can the host reach the gateway? Does ARP resolve the gateway?
-4. **Remote network**: can it reach an Internet address by IP?
-5. **Name resolution**: does a name resolve?
-6. **Application**: does the specific service respond?
+## Cross-platform command map (Windows, macOS, Linux)
 
-The point of the order is that each step proves the one below it. A name that fails to resolve while pings by IP work is a DNS fault and no amount of Wi-Fi work will fix it.
-
-### Command equivalents
-
-| Task | Windows | macOS | Linux |
+| Diagnostic task | Windows | macOS | Linux |
 |---|---|---|---|
 | Show IP configuration | `ipconfig /all` | `ifconfig` or `networksetup -getinfo Wi-Fi` | `ip address` or `nmcli device show` |
-| Renew DHCP | `ipconfig /release` then `/renew` | System Settings, or `sudo ipconfig set en0 DHCP` | `sudo dhclient -r` and `sudo dhclient`, or restart NetworkManager |
-| Show routes and gateway | `route print` | `netstat -rn` | `ip route` |
-| DNS servers | `ipconfig /all` | `scutil --dns` | `resolvectl status` or `cat /etc/resolv.conf` |
-| Test a name | `nslookup name` | `dig name` or `nslookup name` | `dig name` or `host name` |
-| Trace the path | `tracert` | `traceroute` | `traceroute` or `tracepath` |
-| ARP table | `arp -a` | `arp -a` | `ip neighbor` |
-| Wireless status | `netsh wlan show interfaces` | Wireless Diagnostics, `wdutil info` | `iw dev wlan0 link` or `nmcli device wifi` |
+| Renew DHCP lease | `ipconfig /release` then `ipconfig /renew` | `sudo ipconfig set en0 DHCP` | `sudo dhclient -r && sudo dhclient` or restart NetworkManager |
+| Show routing table | `route print` | `netstat -rn` | `ip route` |
+| Inspect DNS servers | `ipconfig /all` | `scutil --dns` | `resolvectl status` or `cat /etc/resolv.conf` |
+| Query a DNS name | `nslookup name` | `dig name` or `nslookup name` | `dig name` or `host name` |
+| Trace routing hops | `tracert` | `traceroute` | `traceroute` or `tracepath` |
+| Inspect ARP cache | `arp -a` | `arp -a` | `ip neighbor` |
+| Check Wi-Fi link | `netsh wlan show interfaces` | `wdutil info` | `iw dev wlan0 link` or `nmcli device wifi` |
 
-Interface names differ: Ethernet0 or Wi-Fi on Windows, en0 on macOS, eth0, enp3s0 or wlan0 on Linux.
+### Interpreting symptoms accurately
 
-### What each result tells you
-
-| Observation | Meaning |
+| Observed clue | Most likely fault |
 |---|---|
-| Address 169.254.x.x (or fe80 only) | DHCP failed, or the router does not send RAs |
-| Valid address, no gateway | Missing default route. Gateway never offered or typed wrongly |
-| Gateway not in the same subnet as the address | Wrong mask or wrong gateway |
-| Ping gateway fails | L2 problem, VLAN, wrong SSID or a port issue. Check ARP |
-| Ping 8.8.8.8 works, name fails | DNS settings or DNS server fault |
-| Name resolves but page fails | Firewall, proxy or application |
-| Duplicate address warning | Another host uses the address |
+| `169.254.x.x` IPv4 (or link-local `fe80::` only) | DHCP discovery failed or no router advertisements |
+| Valid IP, missing default gateway | DHCP option 3 missing or static entry omitted |
+| Gateway outside host's subnet | Wrong subnet mask or wrong gateway IP |
+| Ping gateway fails | L2 fault: wrong VLAN, bad cable, port shut, or ARP issue |
+| Ping `1.1.1.1` works, domain names fail | Wrong DNS server or DNS server unreachable |
+| DNS resolves, HTTPS fails | Firewall rule, proxy setting, VPN split-tunnel, or app outage |
 
-Do not use only ping for the application layer. Use a TCP test, such as `Test-NetConnection host -Port 443` on Windows or `nc -vz host 443` on macOS and Linux.
+## Verify subnet and gateway alignment (interactive lab)
 
-### Wireless security parameters on the client
+Before blaming a router or switch, verify whether a host's IP address and default gateway actually sit in the same subnet. Complete the calculation for a client assigned `10.20.8.77/26`.
 
-When the client cannot join, check:
-
-- **SSID** exactly right, including case.
-- **Security type** and cipher match the SSID (WPA2 or WPA3, personal or enterprise).
-- **Passphrase** correct, or for enterprise the right credentials and certificate trust.
-- **Band** supported by the adapter (some clients cannot use 6 GHz or certain DFS channels).
-- **Saved profile** old: if the SSID changed from WPA2 to WPA3 the old profile may need removal.
-- **Time and date** on the client: certificate checks fail when the clock is wrong.
-
-## How it works in practice
-
-Windows laptop, Wi-Fi connected, pages do not load.
-
+```oca-lab
+{
+  "id": "ccna-l-1-6-subnet",
+  "type": "subnet",
+  "title": "Check whether a client's gateway sits inside its /26 subnet",
+  "prompt": "A workstation is statically configured with 10.20.8.77/26 and default gateway 10.20.8.1. Compute the subnet boundaries to prove why the host cannot reach its gateway.",
+  "trademark": "Illustrative IPv4 subnetting drill. Cisco and CCNA are registered trademarks of Cisco Systems, Inc.",
+  "cidr": "10.20.8.77/26",
+  "questions": [
+    { "field": "mask", "label": "Subnet mask (dotted decimal)", "answer": "255.255.255.192", "explain": "/26 sets 2 bits in the fourth octet (128 + 64 = 192), giving blocks of 64 addresses." },
+    { "field": "network", "label": "Network address", "answer": "10.20.8.64", "explain": "77 falls inside the second /26 block (64 to 127), so the network ID is 10.20.8.64." },
+    { "field": "broadcast", "label": "Broadcast address", "answer": "10.20.8.127", "explain": "64 + 63 = 127 is the broadcast address; usable hosts are .65 through .126." },
+    { "field": "same", "label": "Is 10.20.8.1 in this subnet? (yes/no)", "answer": "no", "explain": "10.20.8.1 sits in 10.20.8.0/26, outside 10.20.8.64/26, so the host cannot ARP for its gateway." }
+  ]
+}
 ```
-C:\> ipconfig /all
-Wireless LAN adapter Wi-Fi:
-   DHCP Enabled. . . . . . . . . . . : Yes
-   IPv4 Address. . . . . . . . . . . : 10.20.8.77(Preferred)
-   Subnet Mask . . . . . . . . . . . : 255.255.255.0
-   Default Gateway . . . . . . . . . : 10.20.8.1
-   DNS Servers . . . . . . . . . . . : 10.20.30.53
 
-C:\> ping 10.20.8.1
-Reply from 10.20.8.1: bytes=32 time=3ms TTL=255
+## Real command output across OSes and switch verification
+
+On a Windows workstation with a broken primary DNS server:
+
+```text
+C:\> ipconfig /all
+   IPv4 Address . . . . . . : 10.20.8.77(Preferred)
+   Subnet Mask  . . . . . . : 255.255.255.0
+   Default Gateway  . . . . : 10.20.8.1
+   DNS Servers  . . . . . . : 10.20.30.53
 
 C:\> ping 1.1.1.1
 Reply from 1.1.1.1: bytes=32 time=18ms TTL=57
 
-C:\> nslookup www.example.com
-DNS request timed out.
-    timeout was 2 seconds.
-*** Request to UnKnown timed out
-```
-
-The gateway and the Internet reply, so layers 1 to 4 are fine. DNS fails. Check the DNS server from another host and, if the DNS server in DHCP is wrong, test a known good server:
-
-```
 C:\> nslookup www.example.com 10.20.30.54
 Name:    www.example.com
 Address: 93.184.216.34
 ```
 
-The second server answers, so the first one is down or unreachable. Change the DHCP option, or tell the DHCP server to hand out both. On Linux the equivalent checks:
+On Linux and macOS, check interfaces, routes, and resolvers with native commands:
 
-```
-$ ip -brief address
-wlan0   UP   10.20.8.91/24
-$ ip route
-default via 10.20.8.1 dev wlan0
-$ resolvectl status wlan0 | grep 'DNS Servers'
-         DNS Servers: 10.20.30.53
-$ dig +short www.example.com @10.20.30.54
+```bash
+ip -brief address
+ip route
+resolvectl status wlan0 | grep 'DNS Servers'
+dig +short www.example.com @10.20.30.54
 ```
 
-On macOS:
+If a wired client cannot ping its gateway at all, inspect the access switch port, MAC table, and DHCP snooping bindings:
 
-```
-% networksetup -getinfo Wi-Fi
-DHCP Configuration
-IP address: 10.20.8.62
-Subnet mask: 255.255.255.0
-Router: 10.20.8.1
-% scutil --dns | grep nameserver
-  nameserver[0] : 10.20.30.53
-```
-
-### When the wired port is the problem
-
-If the host is on Ethernet and cannot reach the gateway, move to the switch:
-
-```
+```text
 SW1# show interfaces status | include Gi1/0/8
 Gi1/0/8   user-205    connected    20         a-full a-1000 10/100/1000BaseTX
 SW1# show mac address-table interface Gi1/0/8
 SW1# show ip dhcp snooping binding
 ```
 
-An empty MAC table means no frames arrive: check cable and port. A MAC in the wrong VLAN means the access VLAN is wrong.
+An empty MAC table points to cable, NIC, or port state; a MAC learned in the wrong VLAN points to a misconfigured access VLAN.
 
-## Common pitfalls
+:::predict Predict before checking: a user gets IP `169.254.44.12` on corporate Wi-Fi. Which layer failed?
+DHCP failed after the wireless link associated. Because the host has a link-local APIPA address (`169.254.0.0/16`), Wi-Fi association succeeded, so check the VLAN mapping on the WLAN/switch port, DHCP relay (`ip helper-address`), or DHCP pool exhaustion.
+:::
 
-- **Starting with the browser.** You learn nothing about the layer that fails.
-- **Testing only by name.** A DNS fault looks like a total outage. Always ping an IP address too.
-- **Renewing the address before reading it.** First note the old address, gateway and DNS, then renew.
-- **Forgetting VPN and proxy settings.** A full-tunnel VPN client can change the default route and DNS.
-- **Assuming the wireless fault is radio.** If the client has an address, authentication and the radio are working.
-- **Using different commands on a different OS and misreading them.** `ifconfig` on Linux may be missing, use `ip`.
+:::warning Troubleshooting habits that waste time
+- **Starting at the browser**: browser errors hide whether DNS, routing, or Wi-Fi broke. Always test IP reachability first.
+- **Running `ipconfig /release` before reading the old lease**: capture the current IP, mask, gateway, and DNS before renewing so you preserve evidence.
+- **Overlooking client VPNs or proxies**: a full-tunnel VPN overrides the default route and DNS servers even when local Wi-Fi is healthy.
+- **Blaming Wi-Fi radio when a valid IP is already present**: receiving a DHCP lease proves L1/L2 wireless association and authentication worked.
+- **Forgetting wireless client security mismatches**: case-sensitive SSIDs, WPA2 vs WPA3 profile cache, unsupported 6 GHz bands, or skewed system clocks break enterprise Wi-Fi joins.
+:::
 
-## Exam focus
-
-- Choose the next command in a layered method and read its output.
-- Interpret `ipconfig /all`, `ip address` and `ifconfig` style output to find a missing gateway, wrong mask, DNS fault or 169.254 address.
-- Pick the right fix for a wireless join failure from the security parameters.
-- Recognize the equivalent command on Windows, macOS and Linux.
-
-## Summary
-
-- Troubleshoot bottom up: link, IP configuration, gateway, remote IP, DNS, application.
-- 169.254.x.x means DHCP failed.
-- Ping by IP and by name separately to split routing from DNS.
-- Windows, macOS and Linux have equivalent tools: ipconfig, ifconfig or networksetup, ip.
-- A client that has an IP address has passed wireless authentication.
+:::exam-lens CCNA 200-301 objective ccna2-1.6 criteria
+- Pick the next diagnostic command in a bottom-up sequence and interpret `ipconfig /all`, `ip address`, `ip route`, `nslookup`/`dig`, and `arp -a`/`ip neighbor` outputs.
+- Spot APIPA (`169.254.x.x`), missing default gateways, subnet/gateway mask mismatches, and DNS-only faults instantly.
+- Match equivalent diagnostic commands across Windows, macOS, and Linux.
+- Identify wireless client parameter mismatches (SSID, WPA2/WPA3 cipher, certificate clock skew, saved profile conflict).
+:::

@@ -26,63 +26,93 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Bug Report: Three Different Failures in `disk_report.py`
+A junior developer opens `disk_report.py` after a nightly monitoring script crashes. On run 1, Python fails before printing a single line. After fixing that line, run 2 prints half the report and crashes with a traceback. After fixing the traceback, run 3 finishes with no error at all, yet the total gigabytes are off by a factor of ten. Knowing why each failure strikes at a different stage is the foundation of Python execution.
+:::
 
-A junior developer on an operations team gets a ticket: "The nightly disk report script crashes. Please fix it." She opens `disk_report.py`, runs it, and sees an error before a single line of output appears. After she fixes that, the script starts, prints half of the report, and then stops with a different kind of error. After she fixes that too, the script runs to the end, but the totals are wrong by a factor of ten. Three different problems, three different moments, three different fixes. To work out why they appear at different times, you need to know what a programming language is made of and what happens between pressing Enter and seeing output.
+## Lexis, syntax, and semantics
 
-## What you need to know
+Every programming language rests on three layers of rules:
 
-### Lexis, syntax and semantics
+- **Lexis** is the vocabulary: valid keywords (`if`, `while`, `for`), identifiers, literals, operators (`+`, `/`), and punctuation (`:`, `(`). A stray character that does not belong to Python's vocabulary, such as `$` outside a string literal, violates lexis.
+- **Syntax** is the grammar: how valid tokens combine into statements. `print("hello")` is valid syntax; `print("hello"` leaves a parenthesis open and breaks grammar even though every symbol is valid.
+- **Semantics** is the meaning: what a syntactically valid statement actually does at runtime. `"5" + 3` is grammatically valid (value, operator, value), yet Python refuses to add a string and an integer because the operation has no defined meaning.
 
-Every programming language has three layers of rules.
-
-- **Lexis** is the vocabulary: the set of valid words and symbols. In Python the lexis includes keywords such as `if` and `while`, names you invent, numbers, strings, operators such as `+`, and punctuation such as `:` and `(`. A character that is not part of the language at all, for example a stray `$` in the middle of an expression, is a lexical problem.
-- **Syntax** is the grammar: how valid words may be combined. `print("hello")` follows the grammar of a function call. `print("hello"` is missing a closing parenthesis, so the words are valid but the sentence is not.
-- **Semantics** is the meaning: what a correct sentence actually does. `"5" + 3` is grammatically fine, because it is a value, an operator and a value. It still has no sensible meaning, because Python does not add text to a number.
-
-An English comparison helps. "Colourless green ideas sleep furiously" has valid words and valid grammar and still means nothing. "Ideas the sleep" has valid words and broken grammar. "Sleep ideas" with a symbol like `#@` in the middle has words that are not words at all.
-
-### The three kinds of errors
-
-Each layer produces its own kind of error, and they show up at different moments.
-
-| Error kind | What is wrong | When Python notices | Typical result |
+| Error layer | What went wrong | When Python detects it | Observable outcome |
 |---|---|---|---|
-| Lexical | A symbol or character that is not valid in the language | Before the program starts running | `SyntaxError` |
-| Syntactic | Valid words in an invalid order, such as a missing colon or bracket | Before the program starts running | `SyntaxError` |
-| Semantic | Valid code that cannot do what it says, or does the wrong thing | While the program runs (or never, if it just gives a wrong answer) | An exception such as `TypeError` or `ZeroDivisionError`, or a silent wrong result |
+| Lexical | Character or token not in Python's vocabulary (for example stray `$`) | Compile step, before line 1 executes | `SyntaxError` |
+| Syntactic | Valid tokens in invalid grammar (missing `:` or `)`) | Compile step, before line 1 executes | `SyntaxError` |
+| Semantic (runtime) | Valid grammar with an invalid operation at runtime (`"5" + 3`, `10 / 0`, undefined name) | While executing that exact line | Exception (`TypeError`, `ZeroDivisionError`, `NameError`) |
+| Semantic (logic) | Valid program that computes the wrong answer | Never flagged by Python | Wrong output with exit code `0` |
 
-Python reports lexical and syntactic errors in the same way, as a `SyntaxError`, and it reports them **before any line of your script runs**. This is why the junior developer saw no output at all the first time. The last kind is the dangerous one. An exception at least stops the program and prints a traceback that points at a line. A **logic error**, the factor-of-ten bug in the scenario, produces no message at all. The program does exactly what you wrote, and what you wrote was wrong.
+## Compilation, interpretation, and how CPython executes code
 
-### Interpretation and compilation
-
-A computer's processor only understands machine code. Source code written by people must be translated. There are two classic ways.
-
-- A **compiler** translates the whole program into machine code (or another low-level form) once, ahead of time. You then run the result. Examples of compiled languages are C and Go. The compiler finds many errors before the program ever starts, and the result usually runs fast.
-- An **interpreter** reads the program and carries it out directly, instruction by instruction, each time you run it. Changes take effect immediately, with no separate build step, which makes experimenting easy. The cost is usually slower execution.
+Processors run machine code, not source text. A **compiler** (such as C or Go) translates the full program ahead of time into a binary executable before you run it. An **interpreter** reads and executes source instructions directly without a separate manual build step.
 
 | Aspect | Compiled model | Interpreted model |
 |---|---|---|
-| Translation | Whole program, once, before running | Read and executed while running |
-| Build step | Required | Not required |
-| Distributing the program | Ship the compiled result | Ship the source, the user needs the interpreter |
-| Error discovery | Many errors found before running | Some errors found only when that line runs |
-| Speed | Usually faster | Usually slower |
+| Translation moment | Whole program once before execution | During execution |
+| Separate build step | Required | Not required |
+| Distribution | Ship compiled executable | Ship source; target machine needs interpreter |
+| Error discovery | Grammar and type errors found before run | Runtime errors appear when that line executes |
 
-### What Python actually does
+Python is classified as an interpreted language, and **CPython** (the reference implementation) uses a two-stage pipeline automatically under the hood: first it compiles your entire source file to **bytecode** (cached as `.pyc` files under `__pycache__` for imported modules), and then the Python Virtual Machine interprets that bytecode line by line.
 
-Python is usually called an interpreted language, and the Python glossary describes it that way. The reference implementation, **CPython**, is a bit more subtle, and the language reference names it as the original and most widely used implementation. CPython works in two steps. First it **compiles** your source text into **bytecode**, a compact set of instructions for a virtual machine. Then it **interprets** that bytecode in a loop. You never have to run the first step by hand. The glossary entry for bytecode explains that this intermediate form is what makes a second run of the same module faster, because Python can keep the compiled result in `.pyc` files inside a `__pycache__` folder.
+```oca-walkthrough
+{
+  "id": "pcep-l-1-1-1-cpython",
+  "mode": "flow",
+  "platform": "CPython Reference Interpreter",
+  "title": "How CPython moves from source text to runtime output",
+  "caption": "Why SyntaxError stops execution before line 1 while TypeError and NameError happen mid-run.",
+  "trademark": "Illustrative execution diagram. Python is a registered trademark of the Python Software Foundation. OpenCert Academy is not affiliated with the Python Software Foundation or Python Institute.",
+  "nodes": [
+    { "id": "src", "role": "Input", "label": "disk_report.py" },
+    { "id": "parse", "role": "Stage 1", "label": "Lexer & Parser" },
+    { "id": "bc", "role": "Intermediate", "label": "Bytecode (.pyc)" },
+    { "id": "pvm", "role": "Stage 2", "label": "Python Virtual Machine" }
+  ],
+  "edges": [
+    { "from": "src", "to": "parse", "label": "tokenize & parse" },
+    { "from": "parse", "to": "bc", "label": "compile" },
+    { "from": "bc", "to": "pvm", "label": "execute" }
+  ],
+  "steps": [
+    {
+      "label": "1. Lexical & syntax check across the whole file",
+      "note": "A missing colon or stray $ anywhere in the file triggers SyntaxError here. Line 1 never runs.",
+      "activeNodes": ["src", "parse"],
+      "activeEdge": "src->parse",
+      "states": { "parse": "SyntaxError check" },
+      "badge": "Zero output produced if Stage 1 fails"
+    },
+    {
+      "label": "2. Compile valid AST into bytecode",
+      "note": "Once grammar is valid, CPython compiles instructions into compact bytecode for its virtual machine.",
+      "activeNodes": ["parse", "bc"],
+      "activeEdge": "parse->bc",
+      "states": { "bc": "bytecode ready" },
+      "badge": "Imported modules cache bytecode in __pycache__/*.pyc"
+    },
+    {
+      "label": "3. Execute bytecode instruction by instruction",
+      "note": "Runtime exceptions (NameError, TypeError, ZeroDivisionError) happen only when execution reaches the offending line.",
+      "activeNodes": ["bc", "pvm"],
+      "activeEdge": "bc->pvm",
+      "states": { "pvm": "running statements" },
+      "badge": "Earlier print() calls succeed before a later line raises an exception"
+    }
+  ]
+}
+```
 
-The practical consequence: syntax errors are found during the compile step, before any of your code runs. Runtime errors are found only when the interpreter reaches the line that causes them. A script can print five lines of output and then fail on line six.
+You can interact with CPython in **interactive mode** (running `python` with no filename to test one statement at a time) or **script mode** (running `python disk_report.py` to execute a saved file top to bottom).
 
-You can use the interpreter in two ways. In **interactive mode** you start `python` with no file name and type one statement at a time, which is ideal for trying things out. In **script mode** you save statements in a file and run `python filename.py`, which is how real programs are run.
+## Annotated walkthrough of the three bugs
 
-## How it works in practice
-
-Take the disk report script from the scenario. This is the first version, with a syntax problem:
+First, a missing colon on the `for` header causes CPython's compile phase to stop with `SyntaxError` before `disks` or `total` is even assigned:
 
 ```python
-# disk_report.py, first version
 disks = {"sda": 120, "sdb": 480}
 total = 0
 for name in disks
@@ -90,10 +120,9 @@ for name in disks
 print("Total GB:", total)
 ```
 
-The `for` line has no colon at the end. Python compiles the whole file first, finds the grammar error, reports a `SyntaxError` that points at that line, and runs nothing. Not even the first two assignments happen. Add the colon:
+Second, adding the colon allows compilation to succeed. `Total GB: 600` prints normally, and only then does line 6 fail with `NameError` because `count` was never defined:
 
 ```python
-# disk_report.py, second version
 disks = {"sda": 120, "sdb": 480}
 total = 0
 for name in disks:
@@ -102,58 +131,52 @@ print("Total GB:", total)
 print("Average:", total / count)
 ```
 
-Now the file compiles. The first `print` runs and shows `Total GB: 600`. On the last line, Python reaches the name `count`, which was never defined, and raises a `NameError`. This is an error that appears at runtime, after output was already produced. The program also shows a traceback that names the file and the line.
+Third, once `count = len(disks)` is defined, the script exits cleanly. If the source units were tens of gigabytes instead of single gigabytes, Python has no way to detect that mismatch: only human verification or automated tests catch a **logic error**.
 
-Define `count = len(disks)` before that line and the script finishes. Suppose the report must show gigabytes, but the numbers in the dictionary are in tens of gigabytes. Python has no way to know that. The output `Total GB: 600` is a perfectly valid answer to the question that was coded. This is a **semantic or logic error**, and only a person who understands the problem, or a test that checks a known result, can find it.
+:::predict Predict before running: if line 1 is `print("ok")` and line 50 has `print("broken"`, what prints?
+Nothing prints. CPython parses the entire file before executing line 1, so the unclosed parenthesis on line 50 triggers a `SyntaxError` during compilation and line 1 never executes.
+:::
 
-You can watch the difference between compile time and run time in the interactive interpreter:
+## Browser code workbench: diagnose and fix real Python errors
 
-```python
->>> print("start")
-start
->>> print("oops"
-  File "<stdin>", line 1
-    print("oops"
-                ^
-SyntaxError: '(' was never closed
->>> 10 / 0
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-ZeroDivisionError: division by zero
+Edit the code below directly in your browser (zero local setup required) and click **Run & Check**. Observe how fixing the lexical/syntax bug reveals the runtime `TypeError`, and how converting types produces the expected output `600`.
+
+```oca-lab
+{
+  "id": "pcep-l-1-1-1-code",
+  "type": "code",
+  "lang": "python",
+  "title": "Fix lexical, syntax, and runtime type errors in a disk total script",
+  "prompt": "The snippet below has three bugs: a stray '$' lexical error, an unclosed parenthesis, and string-plus-int TypeError. Fix all three so the script prints 600.",
+  "trademark": "Browser-based Python syntax and runtime validator. Python is a registered trademark of the Python Software Foundation.",
+  "starter": "$sda = \"120\"\nsdb = 480\ntotal = sda + sdb\nprint(total",
+  "hint": "Remove '$', convert sda with int(sda) (or make sda = 120), and close the parenthesis on print(total).",
+  "diagnostics": [
+    { "match": "\\$", "why": "Lexical error: '$' is not a valid identifier character in Python. Remove '$' before sda." },
+    { "match": "print\\([^)\\n]*$", "why": "Syntax error: the opening '(' in print(total is never closed. Add ')' at the end." }
+  ],
+  "tests": [
+    {
+      "name": "No lexical or syntax errors and prints 600",
+      "expectOutput": "600",
+      "okMsg": "Clean compilation and runtime execution: printed 600.",
+      "failMsg": "Script must run cleanly with zero errors and print exactly 600."
+    }
+  ]
+}
 ```
 
-The exact wording of the message depends on the Python version, but the class names `SyntaxError` and `ZeroDivisionError` are stable. Notice that the `SyntaxError` arrives with the statement still unfinished, while `ZeroDivisionError` needs a complete, valid statement that fails when executed.
+:::warning Subtle traps on PCEP-30-03
+- **Calling every crash a syntax error**: `TypeError`, `NameError`, and `ZeroDivisionError` are runtime exceptions arising from syntactically valid code.
+- **Assuming syntax errors wait for their line to run**: a syntax error on the last line blocks line 1 from executing.
+- **Assuming "no traceback" means correct logic**: logic errors finish silently with exit status `0`.
+- **Reading a traceback top-down**: jump to the bottom line first to read the exception class and message, then trace upward to the offending line.
+- **Forgetting CPython's bytecode step**: Python is an interpreted language whose reference CPython runtime compiles source to bytecode before interpreting it.
+:::
 
-### Where each error is found
-
-| Moment | Error found | Fix by |
-|---|---|---|
-| Compile step, before any output | `SyntaxError` (lexical or syntactic) | Read the pointed line, fix the grammar |
-| Run step, after some output | Exception such as `NameError`, `TypeError`, `ZeroDivisionError` | Read the traceback from the bottom |
-| Never reported | Logic error, wrong result | Test with known inputs and outputs |
-
-## Common pitfalls
-
-- **Expecting a syntax error to appear only when its line runs.** Python checks the grammar of the entire file first. A typo on the last line of a 200-line script stops the whole script, and nothing runs.
-- **Calling every error "a syntax error".** Only broken grammar and invalid symbols are syntax errors. A `TypeError` or `ZeroDivisionError` is a runtime error and comes from valid syntax.
-- **Treating "no error message" as "correct program".** A program with a logic error finishes normally. Always compare output with a result you worked out by hand.
-- **Saying Python is only interpreted or only compiled.** CPython compiles to bytecode and then interprets it. On an exam, "interpreter" is the answer for who executes the code, and "compiled to bytecode first" is the detail that completes the picture.
-- **Reading a traceback from the top.** The most useful line is the last one: it names the error class and a short message. The lines above show the path of calls that led to it.
-- **Editing the script while it runs and expecting the change to apply.** The interpreter has already compiled the file. Save, then run it again.
-
-## Exam focus
-
-- Define lexis, syntax and semantics in your own words and match each one to an example of what can go wrong in it.
-- Tell lexical, syntactic and semantic errors apart, and say whether each is found before or while the program runs.
-- Explain the roles of an interpreter and a compiler, and compare the two models in terms of when translation happens.
-- Describe the path from source file to running program in CPython: source, compilation to bytecode, execution of the bytecode.
-- Recognize that a program with no error message can still be wrong.
-
-## Summary
-
-- Lexis is the vocabulary, syntax is the grammar and semantics is the meaning of a program.
-- Lexical and syntactic errors show up as `SyntaxError` before the program runs. Semantic errors show up as exceptions at run time, or as silently wrong results.
-- A compiler translates the whole program ahead of time. An interpreter executes the program while it reads it.
-- CPython compiles source code to bytecode and then runs the bytecode on a virtual machine.
-- Interactive mode runs one statement at a time. Script mode runs a saved file from top to bottom.
-- Reading the last line of a traceback is the fastest way to find out what failed.
+:::exam-lens PCEP objective 1.1.1 checklist
+- Distinguish lexis, syntax, and semantics and classify concrete errors into each layer.
+- Contrast ahead-of-time compilation with interpretation (build step, distribution, error discovery).
+- Trace CPython's two steps: source -> bytecode -> virtual machine execution.
+- Distinguish interactive mode from script mode and recognize silent logic errors.
+:::
