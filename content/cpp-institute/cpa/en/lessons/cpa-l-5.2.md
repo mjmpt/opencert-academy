@@ -1,7 +1,7 @@
 ---
 id: cpa-l-5.2
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-5.2]
 lang: en
 title: "Classes, access specifiers, scope resolution and the this pointer"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
     title: "Constructors (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["member initializer list", "explicit"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A fluent update must keep record state encapsulated
 
 A counter class grows a reset operation defined in a second file, a reporting function outside the class must read the count through the public interface, and a setter parameter shares the field name with the member it must assign. The first draft qualifies members incorrectly, tries to write the private field from a free function, and assigns the parameter to itself so the field never changes. The repair uses qualified definitions, respects the access sections, and disambiguates the parameter through this.
-## What you need to know
+## Class access, scope resolution, and this
 ### Class anatomy and access sections
 
 A class definition introduces a new type whose members are listed under access specifiers. The public section is reachable from everywhere, the private section is reachable only inside the class and its friends, and the protected section adds derived classes to the audience, a distinction the inheritance lessons develop. Members declared without any specifier in a class are private by default. Data members hold per object state, member functions operate on that state, and static data members hold one shared value for the whole class. A member function defined inside the class definition is implicitly inline in the classic model, while a declaration inside the class with a definition elsewhere is the multi file pattern the scenario needs.
@@ -43,7 +43,7 @@ Inside a non static member function, the keyword this is a pointer to const qual
 
 Static member functions have no this pointer because they are not called on an object, and using this inside one is ill formed. A const member function receives a this pointer to a const view of the object, forbidding member writes through it, which the const member lesson formalises. Comparing this with nullptr is a notorious trap: inside a member function reached through a null object pointer, this may compare equal to null in some implementations while dereferencing members through it remains undefined, so null guards belong at call sites on the handle. Exam items trace `this->member` assignments with same named parameters and ask which storage changed, answered by the alias rule alone.
 
-## How it works in practice
+## Define a member outside its class declaration
 
 The program defines a counter class with a qualified out of class reset definition, a this disambiguated setter, and a static member counter, printing the state after each operation.
 
@@ -103,7 +103,41 @@ The program prints:
 
 Name the accessing code before reading the access section. Qualified definitions count as inside code for access purposes, this selects the current object member against a same named parameter, and static members answer to the class rather than to an instance.
 
-## Common pitfalls
+## Return a reference to the same updated object
+
+The [Microsoft Learn this pointer reference](https://learn.microsoft.com/en-us/cpp/cpp/this-pointer) describes the implicit address available to a nonstatic member function. The [scope resolution reference](https://learn.microsoft.com/en-us/cpp/cpp/scope-resolution-operator) covers naming members outside the class. The adaptation keeps an integer private and returns the live receiver from its setter.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+class Budget {
+public:
+    Budget& set_limit(int limit);
+    int limit() const { return limit_; }
+
+private:
+    int limit_{0};
+};
+
+Budget& Budget::set_limit(int limit)
+{
+    this->limit_ = limit;
+    return *this;
+}
+
+int main()
+{
+    Budget budget;
+    Budget& result = budget.set_limit(7);
+    assert(&result == &budget && budget.limit() == 7);
+    std::cout << result.limit() << '\n';
+}
+```
+
+Scope resolution associates the definition with Budget. Inside the member, this points to the object receiving the call. Returning dereferenced this by reference preserves identity, making a chained call use the same object. The fixture checks the target address and final value. A caller retaining that reference still needs the Budget object to outlive its use.
+
+## Return the receiver only under a deliberate interface contract
 
 - Assigning a same named parameter to itself and leaving the member unchanged.
 - Omitting the class qualification in an out of class member definition.
@@ -112,7 +146,7 @@ Name the accessing code before reading the access section. Qualified definitions
 - Expecting two objects to hold separate copies of a static data member.
 - Testing this against nullptr inside a member reached through a null handle.
 
-## Exam focus
+## Recognize access and scoped members for the exam
 
 - State the audience of public, protected and private sections.
 - Write qualified out of class member definitions with ::.
@@ -120,7 +154,7 @@ Name the accessing code before reading the access section. Qualified definitions
 - State that static members are shared by the whole class.
 - Distinguish access for member bodies from access for outside code.
 
-## Summary
+## Verify which object a method updates
 
 - A class bundles data members and member functions under one type name.
 - Access specifiers public, protected and private gate each member section.

@@ -1,7 +1,7 @@
 ---
 id: cpa-l-1.6
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-1.6]
 lang: en
 title: "std::string objects, escape sequences and string operations"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/basic-concepts-cpp
     title: "Basic Concepts (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["main function and command-line arguments", "C++ type system"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A report parser takes a substring from an absent label
 
 A log formatter builds a line from a timestamp, a level word and a message, then extracts the level word back out for a summary counter. The first version reads past the end with raw indexing and prints a stray control character that breaks the log viewer. The maintainer must use checked access, correct escapes, and the standard substring and insertion operations to make the produced line and the extracted field agree byte for byte.
-## What you need to know
+## String storage, search positions, and controlled edits
 ### Creating strings and reading characters
 
 A std::string object stores a sequence of char values with its own size, and it can be default initialised to empty, initialised from a literal, built from a repeated character, or copied from another string. The member functions size and length both return the character count as a size_type value. The subscript operator returns a reference to the character at an index counted from zero, and it performs no bounds checking. The member function at returns the same kind of reference but throws std::out_of_range when the index is at or beyond size, with the single exception that at(size) on a string is defined to return the null character reference in the classic interface. Checked access is the professional default for input derived data, while raw indexing is reserved for indices already proven inside the range.
@@ -43,7 +43,7 @@ The member function compare compares two strings lexicographically by character 
 
 Concatenation with the plus operator builds a new string from two operands without modifying either one. Assignment replaces the whole content. Passing a string by value copies it, while passing by const reference reads it without a copy, a distinction the functions block develops in full. For this objective the operational core is enough: know the return type of each operation, know which object is modified, and know the index arithmetic for substr and insert. The practice program extracts a field with substr after finding its start with find, inserts a marker, compares two levels, and erases a trailing separator, printing each intermediate form.
 
-## How it works in practice
+## Verify a string insertion and a missing marker
 
 The program builds a formatted line, extracts the level by searching for the separator, inserts a marker, compares strings, and removes the separator with checked access where an index comes from input positions.
 
@@ -94,7 +94,32 @@ INFO 10:20 1 1
 
 For each operation name the modified object first. Half of the wrong answers in string questions come from believing that substr or compare changed the original string.
 
-## Common pitfalls
+## Keep an unmodified record when adding a display prefix
+
+The [Microsoft Learn basic_string reference](https://learn.microsoft.com/en-us/cpp/standard-library/basic-string-class#insert) describes positional insertion. Its [substr reference](https://learn.microsoft.com/en-us/cpp/standard-library/basic-string-class#substr) documents extracting part of a string from a known position. The example uses explicit copies to preserve a source row.
+
+```cpp
+#include <cassert>
+#include <iostream>
+#include <string>
+
+int main()
+{
+    const std::string original{"state=ready"};
+    std::string display = original;
+    display.insert(0, "R14 ");
+    const auto offset = display.find("state=");
+    assert(offset == 4);
+    assert(display.substr(offset + 6) == "ready");
+    assert(original == "state=ready");
+    assert(display.find("missing") == std::string::npos);
+    std::cout << display << '\n';
+}
+```
+
+The insert operates on the display copy. Searching the completed row identifies the start of the marker, and adding its length finds the state. In a function that handles unknown input, check for npos before using any offset arithmetic. A leading match at zero is valid, so a plain truth test would incorrectly reject that position. The test checks the unchanged source and the expected output independently.
+
+## Check search results before calculating offsets
 
 - Counting an escape sequence as two stored characters when it contributes one.
 - Using [] with an input derived index and replacing a checkable error with undefined behaviour.
@@ -103,7 +128,7 @@ For each operation name the modified object first. Half of the wrong answers in 
 - Comparing strings by length when the ordering is lexicographic by character codes.
 - Forgetting that a string literal gains a terminating null character beyond its visible glyphs.
 
-## Exam focus
+## Trace std::string operations for the exam
 
 - Compute size and extracted substrings with zero based index arithmetic.
 - Select at instead of [] when an index may be out of range.
@@ -111,7 +136,7 @@ For each operation name the modified object first. Half of the wrong answers in 
 - Predict insert, append and erase results on a short string.
 - Name the character produced by common escape sequences.
 
-## Summary
+## Test leading searches, absence, and unchanged inputs
 
 - std::string owns a sequence of char values and manages its storage automatically.
 - size, length, compare, substr, insert, append and erase cover the core syllabus operations.

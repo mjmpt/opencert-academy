@@ -1,7 +1,7 @@
 ---
 id: cpa-l-4.1
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-4.1]
 lang: en
 title: "Declaring and initialising pointers to variables, objects, functions and aggregates"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["pointer is a variable that stores the memory address"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A callback and a data field use different pointer types
 
 A registry keeps a handle to the currently selected record, an array walker starts at the first element, and a dispatcher chooses between two report functions by address. The first draft declares an untyped handle initialised to zero, prints a variable through the handle name instead of through dereference, and calls a function pointer as if it held the function name. The repair declares each pointer with its pointee type, initialises it from an address expression, and uses it according to whether the pointee is data or code.
-## What you need to know
+## Pointers to objects, aggregate members, and functions
 ### Pointer declarations and the pointee type
 
 A pointer declaration names a pointee type followed by a star and the pointer variable name, as in `int* ptr;`. The star in a declaration is part of the declarator spelling and does not dereference anything at declaration time. The pointee type is a compatibility contract: an int pointer may hold addresses of int objects, and storing an address of a different incompatible type without a cast is a compile error. The void pointer type is the generic address holder that can receive any object address implicitly and must be cast back before dereference. Pointer variables themselves are ordinary objects with size, lifetime and assignment rules of their own, distinct from the objects they point at. Initialising a pointer from the address of a named object with the ampersand operator is the fundamental binding act this objective tests.
@@ -43,7 +43,7 @@ A function has an address, and a function pointer variable stores that address w
 
 Function pointers enable dispatch tables and callbacks that the scenario dispatcher needs, and they convert to and from void pointers only through the cast rules that respect representation limits. Comparing function pointers for equality with nullptr and with the same named function is meaningful, while arithmetic on function pointers is not part of the language. A function pointer variable is uninitialised until assigned a function address or nullptr, and calling through an uninitialised or null function pointer is undefined behaviour. Exam items read the declaration spelling, assign two functions to one pointer variable in turn, and predict which body runs for each call through the variable.
 
-## How it works in practice
+## Invoke a function pointer with a live record
 
 The program binds a pointer to an int object, a pointer to the first array element, and a function pointer assigned two functions in turn, printing through each handle in the mode its pointee allows.
 
@@ -92,7 +92,99 @@ The program prints:
 
 For every pointer declaration, state the pointee type and the object bound at initialisation. The pointee kind then dictates the access syntax, and mismatched syntax is visible before any value tracing begins.
 
-## Common pitfalls
+## Use a typed function pointer with an aggregate record
+
+The [Microsoft Learn pointer reference](https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp) distinguishes pointers to object and function types. The [function pointers reference](https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp#function-pointers) shows the parentheses that bind a pointer declarator. The adapted report uses a callback to read an ordinary structure.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+struct Reading {
+    int units;
+};
+
+int inspect(const Reading& reading)
+{
+    return reading.units;
+}
+
+int main()
+{
+    using Inspector = int (*)(const Reading&);
+    const Reading reading{7};
+    const Reading* selected = &reading;
+    Inspector action = nullptr;
+    assert(action == nullptr);
+    action = &inspect;
+    assert(action(*selected) == 7);
+    std::cout << action(*selected) << '\n';
+}
+```
+
+The object pointer provides a live reading, and the function pointer designates code with a matching parameter and result type. The declaration's parentheses distinguish this type from a function declaration returning a pointer. On the null path the fixture checks presence without calling it. Treat function and object addresses according to their respective types. Neither null check substitutes for the lifetime contract of a borrowed object passed to the function.
+
+```oca-walkthrough
+{
+  "id": "cpa-l-4-1-flow",
+  "platform": "C++ associate programming",
+  "mode": "flow",
+  "title": "Use two different pointer roles for one report",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Select a live object"
+    },
+    {
+      "id": "step1",
+      "label": "Bind the matching callback"
+    },
+    {
+      "id": "step2",
+      "label": "Apply the callback"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Select a live object",
+      "note": "The Reading pointer refers to a local object that remains alive.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Bind the matching callback",
+      "note": "The Inspector function pointer receives the address of inspect.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Apply the callback",
+      "note": "Dereferencing the object supplies the argument to the validated callback.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Check pointer declarations before matching interfaces
 
 - Declaring a pointer without a pointee object or nullptr and then using its indeterminate address.
 - Printing the pointer variable while expecting the pointed to value to appear.
@@ -101,7 +193,7 @@ For every pointer declaration, state the pointee type and the object bound at in
 - Using zero as a modern null spelling in new code instead of nullptr.
 - Forgetting that array decay binds to element zero without an ampersand expression.
 
-## Exam focus
+## Recognize pointer declarations in short exam snippets
 
 - Match a pointer declaration to its pointee type and bound object.
 - State the value held by a nullptr initialised pointer variable.
@@ -109,7 +201,7 @@ For every pointer declaration, state the pointee type and the object bound at in
 - Read and assign a function pointer declaration with its parenthesised group.
 - Distinguish declaration stars from dereference stars by position.
 
-## Summary
+## Test a selected target and an unset target
 
 - A pointer variable stores the address of an object of a compatible type.
 - Initialisation with the address operator binds the pointer to a live object.

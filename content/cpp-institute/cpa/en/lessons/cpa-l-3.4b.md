@@ -1,7 +1,7 @@
 ---
 id: cpa-l-3.4b
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-3.4]
 lang: en
 title: "Passing arguments by pointer and comparing the three forms"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["pointer is a variable that stores the memory address"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## An optional address must not be dereferenced blindly
 
 An optional sensor reading is passed to a recorder that must store the value only when a reading exists, and a configuration routine must update a caller setting through the handle it receives. The first draft dereferences the handle without a presence test and crashes on the absent case, while a second fault reseats the local handle and expects the caller handle to move with it. The repair tests for null before every dereference and documents that only the pointee, never the caller pointer variable, is shared.
-## What you need to know
+## Pointer parameters, reference aliases, and local rebinding
 ### The pointer parameter mechanism
 
 A pointer parameter is a value parameter whose type is a pointer type. The caller evaluates an address, usually with the address operator, and that address value is copied into the callee parameter object. Inside the callee, dereferencing the parameter reaches the caller object, while assigning a new address to the parameter changes only the local copy. That asymmetry is the whole mechanism: shared pointee, private pointer variable. Passing a pointer to a function that writes through it is the classic output parameter pattern that predates references and remains necessary for optional arguments, arrays, and interfaces that must signal absence. The callee receives no automatic knowledge of the pointee lifetime, so contracts about validity travel in documentation and null tests.
@@ -43,7 +43,7 @@ The three mechanisms form one comparison the exam asks in several wordings. Pass
 
 Choosing among the forms is a contract decision with a performance footnote. Small scalars by value, large read only objects by const reference, mandatory caller objects by mutable reference, and optional or absent capable arguments by pointer cover most syllabus designs. A function that must reseat the caller pointer itself needs a pointer to pointer parameter, a level of indirection the syllabus mentions through pointer declarations without making it a core tracing skill. The practice program keeps to one indirection level and prints the pointee change beside the unchanged caller pointer arithmetic, so the shared pointee and private handle facts are both observable in one trace.
 
-## How it works in practice
+## Verify an optional pointed-to update
 
 The program passes a valid address to a recorder that adds through the pointer, then passes nullptr to the same recorder, which prints an absence marker without dereferencing.
 
@@ -90,7 +90,98 @@ absent 15 1
 
 Name the shared thing in every trace: nothing for value, the object for reference, and the pointee for pointer. The null test then sits naturally in the pointer column and nowhere else.
 
-## Common pitfalls
+## Return a successful update without reassigning the caller pointer
+
+The [Microsoft Learn functions reference](https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp) contrasts value and reference parameters. The [nullptr reference](https://learn.microsoft.com/en-us/cpp/cpp/nullptr) describes marking the absence of an object pointer. The example uses a pointer value copied into a helper and validates it before indirection.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+bool mark(int* selected)
+{
+    if (selected == nullptr) {
+        return false;
+    }
+    *selected += 2;
+    selected = nullptr;
+    return true;
+}
+
+int main()
+{
+    int units{7};
+    int* option = &units;
+    assert(mark(option));
+    assert(option == &units && units == 9);
+    assert(!mark(nullptr));
+    std::cout << units << '\n';
+}
+```
+
+The pointed-to update changes the caller's live integer. Assigning null to the local pointer parameter does not change option because the address was passed by value. Optional absence is handled before dereferencing. In a real interface, a non-null address still needs a lifetime guarantee from the caller. Test the absence path and a live value separately.
+
+```oca-walkthrough
+{
+  "id": "cpa-l-3-4b-flow",
+  "platform": "C++ associate programming",
+  "mode": "flow",
+  "title": "Trace a copied pointer and its target",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Copy the live address"
+    },
+    {
+      "id": "step1",
+      "label": "Modify the designated object"
+    },
+    {
+      "id": "step2",
+      "label": "Reassign the local pointer"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Copy the live address",
+      "note": "The pointer parameter receives a copy of the caller's address.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Modify the designated object",
+      "note": "Dereferencing the validated pointer updates the caller's units.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Reassign the local pointer",
+      "note": "Clearing the local pointer does not change the caller's pointer variable.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep a copied address separate from its target
 
 - Dereferencing a pointer parameter before a null test in the absent case.
 - Expecting a reseat of the callee pointer copy to move the caller pointer variable.
@@ -99,7 +190,7 @@ Name the shared thing in every trace: nothing for value, the object for referenc
 - Writing through a pointer to const parameter and expecting it to compile.
 - Printing a raw address as a trace value instead of the pointee state it reaches.
 
-## Exam focus
+## Recognize null and caller mutation for the exam
 
 - State that a pointer parameter is an address copied by value.
 - Guard every dereference with a null test for optional arguments.
@@ -107,7 +198,7 @@ Name the shared thing in every trace: nothing for value, the object for referenc
 - Choose pointer passing when absence must be representable.
 - Read const placement on pointer parameters by guarded object.
 
-## Summary
+## Check copied pointer state and pointed-to state
 
 - A pointer parameter receives an address copied by value into the callee.
 - Dereferencing the parameter reaches the caller object while the pointer itself stays local.

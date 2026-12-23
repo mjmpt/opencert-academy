@@ -1,7 +1,7 @@
 ---
 id: cpa-l-2.1b
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-2.1]
 lang: en
 title: "Loop control: do while, break, continue and goto"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/expressions-cpp
     title: "Expressions (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["Expressions", "precedence"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## An inner scan must skip placeholders and finish at a sentinel
 
 A menu keeps asking until the operator chooses quit, a search must stop at the first matching record in a nested table, and a validation routine must skip blank lines without skipping the read that loads the next line. Each job needs a different control exit: run once then test, leave the innermost loop at a match, and pass to the next iteration after skipping. The original draft used break for all three and either exited too early or spun on blank input.
-## What you need to know
+## Do while, break, continue, and local labels
 ### do while: body first, test after
 
 A do while loop executes its body once and only then evaluates its condition, repeating while the condition remains true. The body therefore runs at least once even when the condition starts false, which suits prompts and menus that must display and read before any exit test can be meaningful. The statement ends with a semicolon after the closing parenthesis, unlike the other loops, and omitting that semicolon is a compile error. Variables read by the condition must be assigned inside the body before the first test, because the test waits for the body. A do while that tests a variable never set in the body reads an indeterminate or stale value in exactly the way a while loop with a priming read avoids.
@@ -43,7 +43,7 @@ The goto statement transfers control unconditionally to a statement carrying a l
 
 A disciplined goto cleanup pattern declares the resources first, performs fallible steps in order, and jumps to a single cleanup label that releases in reverse order. That pattern predates modern resource classes and still appears in C style code bases. For associate level work the expected judgement is conservative: use loops with break and continue for iteration control, return for function exit, and reserve goto for jumping out of deeply nested validation when the cleanup label is clearly safer than duplicated checks. Any trace involving goto is followed literally from label to label with variable states carried along, exactly as loop traces are followed.
 
-## How it works in practice
+## Trace visited slots around a loop transfer
 
 The practice program runs a do while once on a failing first test, uses break to stop a search at the first match, and uses continue to skip a zero reading in a for loop.
 
@@ -103,7 +103,37 @@ The program prints:
 
 For every control keyword, name the landing spot and the statements skipped on the way. A trace that names the landing spot correctly cannot also miscount iterations, because the next executed statement is then forced.
 
-## Common pitfalls
+## Distinguish an early loop exit from a skipped visit
+
+The [Microsoft Learn continue reference](https://learn.microsoft.com/en-us/cpp/cpp/continue-statement-cpp) documents resuming the closest iteration, and the [break reference](https://learn.microsoft.com/en-us/cpp/cpp/break-statement-cpp) describes leaving the closest loop or switch. The fixture accepts positive labels until a negative status ends the scan.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    const int states[]{0, 3, -1, 8};
+    int visits{0};
+    int total{0};
+    for (int state : states) {
+        ++visits;
+        if (state == 0) {
+            continue;
+        }
+        if (state < 0) {
+            break;
+        }
+        total += state;
+    }
+    assert(visits == 3 && total == 3);
+    std::cout << visits << ' ' << total << '\n';
+}
+```
+
+A zero still increments visits, then skips the accumulation. The negative item increments visits and exits, so eight is never visited. Replacing break with continue would produce four visits and a total of eleven. The fixture's capture of both counts makes that review defect visible. In a nested scan, a break normally leaves only the nearest enclosing eligible construct.
+
+## Check the closest block before moving a control statement
 
 - Writing a do while without the semicolon that terminates the statement.
 - Expecting break in a nested loop to abandon the outer loop as well.
@@ -112,7 +142,7 @@ For every control keyword, name the landing spot and the statements skipped on t
 - Jumping with goto past an initialisation into a scope that needs the variable.
 - Forgetting that continue in a for loop still runs the iteration expression.
 
-## Exam focus
+## Determine the next statement for the exam
 
 - Count do while iterations when the first test is already false.
 - State that break exits only the innermost enclosing loop or switch.
@@ -120,7 +150,7 @@ For every control keyword, name the landing spot and the statements skipped on t
 - Recognise label and goto syntax within one function.
 - Choose the control keyword that matches a required exit pattern.
 
-## Summary
+## Count visits and accepted items independently
 
 - A do while loop runs its body once before the first test.
 - break exits the innermost enclosing loop or switch immediately.

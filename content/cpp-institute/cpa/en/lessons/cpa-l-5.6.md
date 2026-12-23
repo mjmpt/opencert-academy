@@ -1,7 +1,7 @@
 ---
 id: cpa-l-5.6
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-5.6]
 lang: en
 title: "Class compatibility, static_cast and dynamic_cast"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator
     title: "dynamic_cast Operator (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["dynamic_cast", "downcast"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A report holds heterogeneous objects behind a base pointer
 
 A report handler receives a base pointer that may hold either of two derived report objects and must recover the derived interface to print a variant footer. A first attempt casts blindly with a C style cast and calls derived operations on the wrong variant, while a second attempt uses the checked cast on a non polymorphic hierarchy and the build rejects it. The repair uses implicit upcasts for storing, dynamic_cast with a null test for recovering, and static_cast only where the hierarchy direction already guarantees the conversion.
-## What you need to know
+## Static conversions and checked polymorphic downcasts
 ### Compatibility along the hierarchy
 
 Under public inheritance, a pointer or reference to a derived object converts implicitly to a pointer or reference to an accessible unambiguous base. That upcast is the standard conversion that lets one handler accept every variant through the base interface. The reverse downcast, from base handle to derived handle, is never implicit, because the base handle may designate a pure base object with no derived part at all. Downcast spellings are static_cast, dynamic_cast, and in legacy code the C style cast, in increasing order of checking and decreasing order of blind trust for this purpose. Casting between unrelated sibling types and casting away constness belong to other named casts and must never be folded into hierarchy casts silently.
@@ -43,7 +43,7 @@ dynamic_cast works on polymorphic class types, meaning hierarchies with at least
 
 The practice program stores two derived objects through base pointers by implicit upcast, recovers the first with a successful dynamic_cast tested non null, attempts the second recovery against the wrong derived type and receives null, and uses one static_cast upcast explicitly to show the compile time form in its safe direction. The printed sequence separates success, guarded failure, and safe upcast in three tokens. That separation is the operational summary for the objective: upcasts implicit or static, downcasts dynamic with a test, and reference casts prepared for the bad_cast exception path.
 
-## How it works in practice
+## Test both eligible and ineligible derived cases
 
 The program upcasts two derived objects to base pointers, recovers one with a successful dynamic_cast, receives null from a wrong target cast, and shows a safe static_cast upcast for contrast.
 
@@ -101,7 +101,34 @@ The program prints:
 
 Direction plus knowledge decides the spelling: upward needs no check, downward needs either prior dynamic knowledge for static_cast or a dynamic_cast with its null or exception failure path handled. A cast that merely compiles is not a safe recovery.
 
-## Common pitfalls
+## Verify a checked pointer conversion through two actual types
+
+The [Microsoft Learn dynamic_cast reference](https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator) shows a runtime-checked cast and the null result for a failed pointer conversion. Its [static_cast reference](https://learn.microsoft.com/en-us/cpp/cpp/static-cast-operator) contrasts explicit conversions whose validity cannot generally be checked at runtime. The fixture uses standard public inheritance.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+struct Record { virtual ~Record() = default; };
+struct Detailed : Record { int count{8}; };
+struct Compact : Record {};
+
+int main()
+{
+    Detailed detailed;
+    Compact compact;
+    const Record* first = &detailed;
+    const Record* second = &compact;
+    const auto* matched = dynamic_cast<const Detailed*>(first);
+    assert(matched && matched->count == 8);
+    assert(dynamic_cast<const Detailed*>(second) == nullptr);
+    std::cout << matched->count << '\n';
+}
+```
+
+Both initial conversions go from a known derived object to its base. The tested downcast then evaluates the actual polymorphic object. The first pointer designates a Detailed object and succeeds, while the second yields null. Check the pointer before accessing the derived member. A static downcast is not a checked replacement where the actual object type varies at runtime.
+
+## Verify the result before selecting derived-only state
 
 - Downcasting with static_cast as the verification mechanism instead of a checked cast.
 - Calling members through a dynamic_cast result without a null test on pointers.
@@ -110,7 +137,7 @@ Direction plus knowledge decides the spelling: upward needs no check, downward n
 - Treating an upcast adjustment in multiple inheritance as a plain address copy.
 - Casting away constness or between unrelated types and calling it a hierarchy cast.
 
-## Exam focus
+## Read class compatibility and cast outcomes for the exam
 
 - State the implicit upcast rule for public inheritance handles.
 - Recover a derived handle with dynamic_cast and a null test.
@@ -118,7 +145,7 @@ Direction plus knowledge decides the spelling: upward needs no check, downward n
 - Predict bad_cast from a failed reference dynamic_cast.
 - Reserve static_cast downcasts for already verified dynamic types.
 
-## Summary
+## Check pointer conversion assumptions at runtime
 
 - A derived object binds to a base pointer or reference under public inheritance.
 - An upcast from derived to base is implicit and safe in the hierarchy direction.

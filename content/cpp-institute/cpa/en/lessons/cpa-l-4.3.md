@@ -1,7 +1,7 @@
 ---
 id: cpa-l-4.3
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-4.3]
 lang: en
 title: "Pointer arithmetic and pointer comparisons"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["pointer is a variable that stores the memory address"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A pointer loop needs a valid end boundary
 
 A buffer walker computes how many readings remain from the current position, then checks whether the walk has reached the end. A first version adds byte counts to the pointer and lands inside elements, while a second version subtracts pointers from different allocations and prints a meaningless number. The repair does all arithmetic in element units within one array, uses the one past end position as the sentinel, and compares pointers only where the language defines the comparison.
-## What you need to know
+## Within-array arithmetic and ordering
 ### Element units, not bytes
 
 Adding an integer to a pointer to an array element yields a pointer to the element offset by that many elements, not that many bytes. The result may designate any element of the same array object or the one past the last element position. Forming a pointer beyond the one past end position by arithmetic is undefined, even when the address computation itself looks harmless. Subtracting an integer moves the element index downward with the same bounds rule. Pointer arithmetic on a pointer that does not designate an array element produces undefined results except for the special single object treatment where the object behaves as an array of length one for these operations. Exam traces therefore track an index alongside every pointer variable and reject offsets that leave the array plus its end position.
@@ -43,7 +43,7 @@ Equality operators on pointers test whether both designate the same element, bot
 
 The one past end pointer is a sentinel value that may be formed and compared but must never be dereferenced. Loops that advance a walker pointer test against the end pointer before each dereference, exactly as index loops test against size. Dereferencing the end position reads outside the array object and is undefined. The practice program walks a four element array with a pointer and an end pointer, prints each element through dereference, reports the remaining count by subtraction before the walk and after one step, and prints the equality of the finished walker with the end sentinel. Every operation stays inside one array object, so every printed value is defined.
 
-## How it works in practice
+## Traverse a pointer range without using its sentinel as data
 
 The program walks a four element array with a pointer and an end pointer, printing elements by dereference, a difference count before and after one step, and the sentinel equality at the end.
 
@@ -92,7 +92,91 @@ The program prints:
 
 Carry an index shadow beside every pointer and convert each arithmetic step into index arithmetic. Differences become subtractions of indices, comparisons become index comparisons, and out of bounds steps become visible as indices outside the valid range.
 
-## Common pitfalls
+## Use the one-past pointer as a boundary only
+
+The [Microsoft Learn additive operators reference](https://learn.microsoft.com/en-us/cpp/cpp/additive-operators-plus-and) describes pointer addition and subtraction within an array. The fixture uses one-past as the end of a half-open range and checks its length without dereferencing it.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    const int readings[]{1, 4, 9};
+    const int* const start = readings;
+    const int* const end = start + 3;
+    int total{0};
+    for (const int* current = start; current != end; ++current) {
+        total += *current;
+    }
+    assert(end - start == 3 && total == 14);
+    std::cout << total << '\n';
+}
+```
+
+The loop reads three valid array elements and compares the cursor to the end sentinel before applying indirection. Subtracting these two pointers yields the number of array positions between them. The arithmetic assumption is that both address values refer into the same array or one past it. For separate objects do not infer a meaningful traversal order or byte length from subtracting their addresses. A test of the sum and range size preserves both pieces of the range contract.
+
+```oca-walkthrough
+{
+  "id": "cpa-l-4-3-flow",
+  "platform": "C++ associate programming",
+  "mode": "flow",
+  "title": "Trace a half-open array range",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Set both bounds"
+    },
+    {
+      "id": "step1",
+      "label": "Check before reading"
+    },
+    {
+      "id": "step2",
+      "label": "Stop at the sentinel"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Set both bounds",
+      "note": "Start points to the first element and end points one past the last.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Check before reading",
+      "note": "Each loop comparison precedes dereferencing the cursor.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Stop at the sentinel",
+      "note": "At end the condition is false, and the sentinel is never dereferenced.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Limit pointer differences to the owning array
 
 - Adding a byte count to a typed pointer and landing inside an element.
 - Dereferencing the one past end sentinel pointer at loop exit.
@@ -101,7 +185,7 @@ Carry an index shadow beside every pointer and convert each arithmetic step into
 - Expecting a difference result in bytes instead of in elements.
 - Using relational comparison across unrelated objects to order their addresses.
 
-## Exam focus
+## Evaluate valid pointer positions for the exam
 
 - Convert pointer arithmetic into element index arithmetic.
 - Compute pointer differences within one array as index gaps.
@@ -109,7 +193,7 @@ Carry an index shadow beside every pointer and convert each arithmetic step into
 - State that the sentinel may be compared but never dereferenced.
 - Reject arithmetic and difference across unrelated allocations.
 
-## Summary
+## Check where iteration stops and how many values it read
 
 - Pointer arithmetic steps between elements of one array object.
 - Adding an integer to a pointer offsets the element index by that amount.

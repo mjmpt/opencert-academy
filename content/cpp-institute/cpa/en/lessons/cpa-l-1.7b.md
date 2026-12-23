@@ -1,7 +1,7 @@
 ---
 id: cpa-l-1.7b
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-1.7]
 lang: en
 title: "Structures, unions and enumerations as aggregates"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
     title: "Built-in types (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["Built-in types", "integral"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A report needs to distinguish record fields from alternative values
 
 A configuration record must travel as one unit holding a port number, a retry count and an enabled flag, while a status code must be one of a small named set and a raw packet overlays an integer view on the same bytes as four individual bytes. The team needs the three aggregate tools separated: a struct for a bundle of values, an enum for named choices, and a union only for deliberate storage overlap.
-## What you need to know
+## Structures, active union members, and scoped enumerations
 ### Structures as named bundles
 
 A struct definition lists named members of possibly different types, and an object of that struct type holds one storage slot per member in declaration order with possible padding between members. Brace initialisation fills members in declaration order, and omitted trailing members are value initialised. Member access on an object uses the dot operator, as in `cfg.port`, while access through a pointer to the struct uses the arrow operator, as in `cfgPtr->port`, which is equivalent to dereferencing the pointer and then applying dot. A struct with only public members and no constructors behaves as a plain aggregate, and modern C++ allows member initialisers and member functions in structs as well, blurring the old structure versus class folklore. The syllabus distinction that matters operationally is the default member access: struct members are public by default, class members are private by default, a point the classes block develops fully.
@@ -43,7 +43,7 @@ An enumeration defines a type whose enumerators are named constants with integer
 
 Enumerations model a closed set of choices such as a status code, a direction, or a protocol level. Switch statements over an enum class are exhaustive in intent and the compiler can warn about a missing enumerator. Storing an enum in a variable and comparing it with another enumerator of the same type is the normal use, while printing it needs a cast to its underlying integer type unless an overload is provided. Underlying types can be fixed with a colon clause such as `: unsigned int` to pin the storage choice. Exam items assign enumerator values from an explicit starting value and from gaps, and they test the scope difference between plain and scoped forms.
 
-## How it works in practice
+## Read ordinary fields and tag a controlled variant
 
 The program bundles a configuration record in a struct, stores a status choice in a scoped enum, and overlays bytes through a union read through its character member.
 
@@ -98,7 +98,101 @@ The program prints:
 
 Ask the storage question first: simultaneous fields point to a struct, overlapping alternatives point to a union, and a closed choice set points to an enumeration. The access syntax then follows from whether the handle is an object or a pointer.
 
-## Common pitfalls
+## Verify a tagged union with simple active members
+
+The [Microsoft Learn union reference](https://learn.microsoft.com/en-us/cpp/cpp/unions) describes alternative members sharing storage. The [enumeration reference](https://learn.microsoft.com/en-us/cpp/cpp/enumerations-cpp) describes scoped enum values. The sample binds each displayed label to a discriminator and reads only the member that is active.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+enum class Kind { count, letter };
+
+union Value {
+    int count;
+    char letter;
+};
+
+struct Entry {
+    Kind kind;
+    Value value;
+};
+
+int main()
+{
+    Entry a{Kind::count, {7}};
+    Entry b{Kind::count, {0}};
+    b.value.letter = 'R';
+    b.kind = Kind::letter;
+    assert(a.kind == Kind::count && a.value.count == 7);
+    assert(b.kind == Kind::letter && b.value.letter == 'R');
+    std::cout << a.value.count << ' ' << b.value.letter << '\n';
+}
+```
+
+The initial union member in each aggregate is count. Assigning the simple implicit-lifetime scalar letter under the documented union member rules changes the second object's active member. The surrounding enum records which interpretation is valid. An enum value is a convention for this program and does not change union lifetime by itself. Test each tagged case and avoid reading inactive alternatives.
+
+```oca-walkthrough
+{
+  "id": "cpa-l-1-7b-flow",
+  "platform": "C++ associate programming",
+  "mode": "flow",
+  "title": "Track a union tag and active field together",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Initialize the first alternative"
+    },
+    {
+      "id": "step1",
+      "label": "Update the active member"
+    },
+    {
+      "id": "step2",
+      "label": "Read documented alternatives"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Initialize the first alternative",
+      "note": "Aggregate initialization initializes the count member of each union.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Update the active member",
+      "note": "Assigning the simple letter field in b activates that member. Set its kind to letter.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Read documented alternatives",
+      "note": "The count case reads an int and the letter case reads the active char.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Track which alternative is active before accessing it
 
 - Adding member sizes by hand and forgetting padding between struct members.
 - Reading an inactive union member of a different type and expecting a defined value.
@@ -107,7 +201,7 @@ Ask the storage question first: simultaneous fields point to a struct, overlappi
 - Mixing dot and arrow access so the wrong operator is applied to the handle in hand.
 - Expecting whole struct assignment to share storage instead of copying each member.
 
-## Exam focus
+## Recognize named types and aggregates for the exam
 
 - Trace struct field values after brace initialisation and pointer assignment.
 - State the storage rule that separates struct from union.
@@ -115,7 +209,7 @@ Ask the storage question first: simultaneous fields point to a struct, overlappi
 - Distinguish scoped enum class access from plain enum scope leakage.
 - Choose dot or arrow access from whether the handle is an object or a pointer.
 
-## Summary
+## Keep the discriminator aligned with the stored value
 
 - A struct groups named members of possibly different types into one aggregate object.
 - A union stores its members in overlapping storage and only one member is active at a time.

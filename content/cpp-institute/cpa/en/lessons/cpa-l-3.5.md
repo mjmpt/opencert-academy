@@ -1,7 +1,7 @@
 ---
 id: cpa-l-3.5
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-3.5]
 lang: en
 title: "Implementing recursion with base cases and call stacks"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["A function is a block of code", "parameter list"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A recursive traversal needs a trustworthy stopping rule
 
 A factorial helper multiplies its argument by a recursive call on one less, and a tree walker prints node labels in an order nobody predicted from the source layout. The first helper never terminates for zero input, and the walker output reverses the expected sequence because printing happens after the recursive calls. The repair names the base case for every input the contract allows and places the print deliberately before or after the recursive call to fix the output order.
-## What you need to know
+## Recursive calls, base cases, and frames
 ### The recursive pattern: reduce, delegate, combine
 
 A recursive function solves its problem by calling itself on a smaller instance and combining the returned subresult with the current step. Three parts make the pattern safe: a base case that answers directly without recursing, a reduction that moves every recursive argument toward the base case, and a combination step that uses the subresult. Factorial is the textbook shape: `n==0` returns 1, otherwise the function returns n times the call on n minus one. A summation helper follows the same skeleton with addition and a zero base. Removing any part breaks the pattern in a characteristic way: no base case means infinite descent, no reduction means the same call repeats, and no combination means the subproblem work is discarded.
@@ -43,7 +43,7 @@ Every recursive function needs a termination argument its callers can check: a m
 
 Mutual recursion, where two functions call each other, follows the same descent rules with the base case reachable through either entry. The stack table method still applies, with activation rows alternating between the two functions. Tracer exercises at associate level stay within direct recursion on integers, strings, and small trees, and they reward the table method over intuition. The practice program traces a factorial style product with a printed descent log from a separate countdown helper, keeping the arithmetic result and the order demonstration in distinct functions so each trace stays short enough to verify by hand.
 
-## How it works in practice
+## Trace a recursive sum across a short array
 
 The program computes a product recursively toward a base case at zero, prints a countdown on the descent phase, and returns an ascending sum built during unwinding.
 
@@ -100,7 +100,96 @@ The program prints:
 
 Draw one row per activation with its argument, its phase, and its return value. Descent rows fill top to bottom, unwinding rows resolve bottom to top, and any printed sequence must follow that table rather than source order.
 
-## Common pitfalls
+## Recurse over a bounded prefix without reading past it
+
+The [Microsoft Learn functions reference](https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp) explains ordinary function calls and returns. C++ Institute's [CPA syllabus](https://cppinstitute.org/cpa) includes implementing recursion. The adapted report demonstrates a clear base case followed by one smaller call.
+
+```cpp
+#include <cassert>
+#include <cstddef>
+#include <iostream>
+
+int prefix_total(const int* values, std::size_t count)
+{
+    if (count == 0) {
+        return 0;
+    }
+    return prefix_total(values, count - 1) + values[count - 1];
+}
+
+int main()
+{
+    const int values[]{2, 4, 8};
+    assert(prefix_total(values, 0) == 0);
+    assert(prefix_total(values, 1) == 2);
+    assert(prefix_total(values, 3) == 14);
+    std::cout << prefix_total(values, 3) << '\n';
+}
+```
+
+Each active call reduces count by one before recursion and reads only its valid last index. The zero case returns without accessing the array. This interface assumes that the supplied count does not exceed the underlying array's extent. For large production inputs, consider an iterative traversal that does not allocate a stack frame for each item. Test the base case and the final total to catch both a missing stop and loss of one return value.
+
+```oca-walkthrough
+{
+  "id": "cpa-l-3-5-flow",
+  "platform": "C++ associate programming",
+  "mode": "flow",
+  "title": "Trace a recursive prefix total",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Reduce the prefix length"
+    },
+    {
+      "id": "step1",
+      "label": "Return at zero"
+    },
+    {
+      "id": "step2",
+      "label": "Combine results"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Reduce the prefix length",
+      "note": "The calls with counts three, two, and one each ask for a smaller prefix.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Return at zero",
+      "note": "The empty prefix contributes zero and performs no indexing.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Combine results",
+      "note": "The waiting calls add their valid elements and return fourteen.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Verify progress and check input bounds
 
 - Omitting the base case so descent never stops and the stack is exhausted.
 - Recursing on the same argument value instead of a reduced measure.
@@ -109,7 +198,7 @@ Draw one row per activation with its argument, its phase, and its return value. 
 - Decrementing an unsigned measure past zero and wrapping to the largest value.
 - Expecting a return from deep in the stack to skip the combine steps on the way up.
 
-## Exam focus
+## Predict recursion and return order for the exam
 
 - Trace descent and unwinding phases with a per activation table.
 - Name the base case, reduction and combination parts of a recursive helper.
@@ -117,7 +206,7 @@ Draw one row per activation with its argument, its phase, and its return value. 
 - Compute a small recursive product or sum by unwinding multiplications.
 - State the stack exhaustion consequence of non terminating recursion.
 
-## Summary
+## Check empty and nonempty prefixes
 
 - A recursive function calls itself with a smaller argument toward a base case.
 - Each call owns fresh parameters and locals on the call stack.

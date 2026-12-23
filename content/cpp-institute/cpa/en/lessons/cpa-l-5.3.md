@@ -1,7 +1,7 @@
 ---
 id: cpa-l-5.3
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-5.3]
 lang: en
 title: "Constructors and destructors: default construction and cleanup"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp
     title: "Constructors (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["member initializer list", "explicit"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A scoped helper must clean up at the end of its lifetime
 
 A report object holds a title and a row count that must start at safe values, and a handful of temporary reports must release their buffers when their block ends. A first draft declares a two argument constructor and then tries to declare a plain report array, which fails because no default constructor exists any more. The repair gives the class an explicit default constructor, initialises members in the initialiser list, and writes a destructor whose trace proves automatic cleanup at scope exit.
-## What you need to know
+## Construction, default state, and destruction order
 ### Constructor basics and overload sets
 
 A constructor has the same name as its class, no return type, and a parameter list that selects among overloaded constructors at each creation point. The default constructor is the one callable with no arguments, either written with an empty parameter list or formed by parameters that all carry defaults. When a class declares no constructors at all, the compiler supplies an implicit default constructor that value initialises members in the classic model. Declaring any constructor, even a one argument form, suppresses that implicit default constructor, so the plain array declaration in the scenario fails until a default form is written or added by defaults. Brace initialisation and direct initialisation select constructors by the same overload rules as function calls, with initializer list constructors preferred in brace form when viable.
@@ -43,7 +43,7 @@ A destructor has the class name preceded by a tilde, takes no parameters, return
 
 Declaring a destructor changes the implicit generation of other special members in the classic model, a copy and move subtlety the split lesson develops. A class with a base subobject destroys the derived part first and then runs the base destructor, and virtual destructors in polymorphic bases extend that chain to the dynamic type, which the virtual lesson formalises. For this lesson the core skills are naming the destructor spelling, stating when it runs, ordering multiple destructions in reverse construction order, and diagnosing the suppressed default constructor after a first user constructor is added. Those four skills answer the majority of constructor and destructor items at associate level.
 
-## How it works in practice
+## Verify the counter before and after a nested scope
 
 The program constructs a report object by default and by arguments, destroys block scope objects in reverse order with destructor output, and keeps a heap object alive until its explicit delete.
 
@@ -103,7 +103,99 @@ made made made 0 9 gone gone 4 gone end
 
 Separate creation selection from lifetime timing. The creation spelling picks the constructor by overload rules, while the storage duration picks the destructor moment, and conflating the two moments is the usual source of order errors in traces.
 
-## Common pitfalls
+## Count live objects through automatic cleanup
+
+The [Microsoft Learn constructors reference](https://learn.microsoft.com/en-us/cpp/cpp/constructors-cpp) describes default constructors. Its [destructors reference](https://learn.microsoft.com/en-us/cpp/cpp/destructors-cpp) describes destruction of automatic objects at scope exit. This fixture uses a separate integer trace rather than a real external resource.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+struct ScopeReport {
+    static int live;
+    ScopeReport() { ++live; }
+    ~ScopeReport() { --live; }
+    ScopeReport(const ScopeReport&) = delete;
+};
+
+int ScopeReport::live = 0;
+
+int main()
+{
+    assert(ScopeReport::live == 0);
+    {
+        ScopeReport first;
+        ScopeReport second;
+        assert(ScopeReport::live == 2);
+    }
+    assert(ScopeReport::live == 0);
+    std::cout << ScopeReport::live << '\n';
+}
+```
+
+Each constructor records its creation and each destructor reverses that count. The objects created inside the block leave scope at its closing brace and are destroyed in reverse construction order. This fixture tests the final count rather than relying on a manually invoked destructor. Copying is explicitly disabled because the simple trace only counts normal construction calls. A real scope owner should similarly define how copying and moving affect its resource.
+
+```oca-walkthrough
+{
+  "id": "cpa-l-5-3-flow",
+  "platform": "C++ associate programming",
+  "mode": "flow",
+  "title": "Observe automatic construction and destruction",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Construct both guards"
+    },
+    {
+      "id": "step1",
+      "label": "Verify the active scope"
+    },
+    {
+      "id": "step2",
+      "label": "Leave the block"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Construct both guards",
+      "note": "The two declarations increment the class-wide live-object count.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Verify the active scope",
+      "note": "Both objects are still alive while control remains inside the block.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Leave the block",
+      "note": "The automatic objects are destroyed in reverse order and the live count returns to zero.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep destructor behavior non-throwing and observable
 
 - Expecting the implicit default constructor to survive after declaring any other constructor.
 - Writing `Report r();` and creating a function declaration instead of an object.
@@ -112,7 +204,7 @@ Separate creation selection from lifetime timing. The creation spelling picks th
 - Initialising const or reference members in the constructor body instead of the list.
 - Assuming member initialisation follows written list order rather than declaration order.
 
-## Exam focus
+## Trace construction and cleanup for the exam
 
 - Select constructors for declarations with and without arguments.
 - State the suppression rule for the implicit default constructor.
@@ -120,7 +212,7 @@ Separate creation selection from lifetime timing. The creation spelling picks th
 - Order destructions in reverse construction order.
 - Recognise the most vexing parse declaration trap.
 
-## Summary
+## Verify lifecycle without manual destruction
 
 - A constructor initialises a new object and shares the class name with no return type.
 - A default constructor can be called with no arguments.

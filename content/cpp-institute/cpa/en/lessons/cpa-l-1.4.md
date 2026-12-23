@@ -1,7 +1,7 @@
 ---
 id: cpa-l-1.4
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-1.4]
 lang: en
 title: "Predefined standard types, ranges and internal representations"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
     title: "Built-in types (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["Built-in types", "integral"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## An input record has a larger range than a desktop type assumption
 
 A telemetry logger stores a sensor count, a pressure reading and an on or off flag, and a port to another compiler changes the printed size of a long value. The team must explain which facts about types are promised by the language and which facts are properties of one implementation. The lesson goal is to separate guaranteed minima and relationships from platform sizes that code must query with sizeof instead of assuming.
-## What you need to know
+## Standard type guarantees and implementation details
 ### Integral types and guaranteed minima
 
 Integral types represent whole numbers and include bool, the character types, and the signed and unsigned integer types built from short, int, long and long long with optional signed or unsigned modifiers. The standard guarantees minimum ranges and a size ordering: char is at least 8 bits, short at least 16 bits, int at least 16 bits, long at least 32 bits, and long long at least 64 bits, with each type at least as wide as the previous one in the chain. Exact widths beyond those minima are implementation defined. On many desktop targets int is 32 bits and long is 32 bits on Windows but 64 bits on Linux, so code that prints a hardcoded long maximum is describing a platform, not the language. Exam answers that state a universal size for long or for pointers are distractors unless the question names an implementation.
@@ -43,7 +43,7 @@ For signed integers the current standard mandates a two complement representatio
 
 Several spellings name synonyms of one type. The groups include short and short int, int and signed and signed int, unsigned and unsigned int, and the corresponding long forms. Writing `unsigned bananas` declares an unsigned int variable named bananas, and writing plain `signed` declares a signed int. A variable cannot have type void, because void describes an empty set of values used for function returns and generic pointers. An exam item that lists type names and asks which pair names the same type is testing exactly this synonym table, and an item that asks which size is guaranteed is testing the minima rather than a remembered platform table.
 
-## How it works in practice
+## Inspect type properties through numeric limits
 
 The program stores a count, a flag and a fractional pressure in the three families, then prints only guaranteed representation facts, so the output is stable across compilers.
 
@@ -91,7 +91,28 @@ The program prints:
 
 Sort every type fact into one column before answering. Questions that name no implementation can only rely on the guaranteed column, and that sorting step removes most size based distractors.
 
-## Common pitfalls
+## Check the type's signedness and available value precision
+
+The [Microsoft Learn limits reference](https://learn.microsoft.com/en-us/cpp/standard-library/numeric-limits-class) documents properties including digits and is_signed for types with specialized limits. The [fundamental types reference](https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp) distinguishes supported arithmetic types. This fixture asks for portable properties rather than asserting the target has a particular int size.
+
+```cpp
+#include <iostream>
+#include <limits>
+
+int main()
+{
+    using Count = unsigned long long;
+    static_assert(!std::numeric_limits<Count>::is_signed);
+    static_assert(std::numeric_limits<Count>::digits >= 64);
+    static_assert(std::numeric_limits<int>::is_signed);
+    std::cout << std::numeric_limits<int>::digits << ' '
+              << std::numeric_limits<Count>::digits << '\n';
+}
+```
+
+Digits counts value bits for these integer types, excluding the sign bit for a signed type. The native output reports the local properties. The assertions use guarantees needed by the example, not a local byte count. A data format specifying an exact width should use a matching supported type and explicit encoding rules rather than assuming an ordinary type and native object representation match the format.
+
+## Separate portable minimums from local observations
 
 - Stating a universal byte size for long or for int beyond the guaranteed minima.
 - Expecting decimal fractions such as 0.1 to be stored exactly in float or double.
@@ -100,7 +121,7 @@ Sort every type fact into one column before answering. Questions that name no im
 - Assigning `0.1` computed through additions and then testing equality with a literal.
 - Printing a platform maximum from memory instead of querying the type with sizeof.
 
-## Exam focus
+## Read signedness and precision for the exam
 
 - Match a type name to its family: integral, floating point or void.
 - Recall guaranteed minimum widths and the size ordering between integer types.
@@ -108,7 +129,7 @@ Sort every type fact into one column before answering. Questions that name no im
 - Explain why 0.1 is approximate in binary floating point types.
 - State the result of converting a negative value to an unsigned type of equal width.
 
-## Summary
+## Check actual range requirements before choosing a type
 
 - Built in types fall into integral, floating point and void families defined by the standard.
 - Minimum ranges are guaranteed while exact sizes beyond char vary by implementation.

@@ -1,7 +1,7 @@
 ---
 id: cpa-l-2.1
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-2.1]
 lang: en
 title: "Conditionals and loops: if, else, while and for"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/expressions-cpp
     title: "Expressions (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["Expressions", "precedence"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A loop reports success for one invalid input
 
 A batch job processes readings until a sentinel value arrives, then a second job must process exactly the first ten records. The first draft uses one loop shape for both jobs and either misses the sentinel test or processes an eleventh record. The fix separates condition first loops from counted loops and makes the exit test readable in one line that a reviewer can check before the body runs.
-## What you need to know
+## If branches, counted loops, and accumulation
 ### if and else with block scope
 
 The if statement evaluates its condition, converts the result to bool, and runs the controlled statement only when that result is true. The controlled statement is one statement, which may be a compound block in braces, so several actions under one test need braces. Without braces only the first following statement is controlled, and the remaining lines run unconditionally, which is a classic indentation trap. An else branch runs when the condition is false. Variables declared inside a controlled block exist only within that block, so a value computed inside a branch cannot be read after the closing brace unless it was declared outside. Initialising a result variable before the branch and assigning inside it is the standard pattern when both branches contribute to one outcome.
@@ -43,7 +43,7 @@ A for loop has three parts inside its parentheses separated by semicolons: an in
 
 The three parts are ordinary statements and expressions, so clever packing is possible and usually unwise. Incrementing the index inside the body as well as in the iteration expression skips elements, and modifying the tested bound inside the body changes the trip count in ways a trace must follow literally. The reliable counting method is to list the test results in order: the loop runs once for each true test, and the first false test ends the loop without a body run. That method handles zero iterations, exact counts, and bounds mutated by the body with the same procedure, and it is the procedure the exam expects for every loop trace.
 
-## How it works in practice
+## Trace a filtered total over fixed inputs
 
 The program uses an if chain to classify a reading, a while loop that stops at a sentinel value of zero, and a for loop that visits exactly four array elements by index.
 
@@ -98,7 +98,34 @@ The program prints:
 
 Count test outcomes in written order. For branches, the first true test in a chain wins. For loops, the number of true tests is the iteration count, and the first false test is the exit that a trace must name explicitly.
 
-## Common pitfalls
+## Produce a total only from rows that meet the condition
+
+The [Microsoft Learn if-else example](https://learn.microsoft.com/en-us/cpp/cpp/if-else-statement-cpp) uses a test to select one statement group. The [for reference](https://learn.microsoft.com/en-us/cpp/cpp/for-statement-cpp) describes loop initialization, test, and increment. This report fixture accumulates positive counts and tracks rejected inputs.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    const int counts[]{2, 0, -1, 5};
+    int total{0};
+    int rejected{0};
+    for (int count : counts) {
+        if (count > 0) {
+            total += count;
+        } else {
+            ++rejected;
+        }
+    }
+    assert(total == 7 && rejected == 2);
+    std::cout << total << ' ' << rejected << '\n';
+}
+```
+
+Only the positive values enter the first branch. The other iterations still occur and contribute to the rejected count. The two results test different outcomes of the branch. A change that skipped nonpositive rows entirely could keep the total correct while losing the diagnostic count. Add a fixture in which every value is rejected to confirm that the total stays initialized to zero.
+
+## Separate range checks from aggregation
 
 - Omitting braces so only the first statement after if is controlled by the test.
 - Matching an else by indentation instead of by the nearest unmatched if rule.
@@ -107,7 +134,7 @@ Count test outcomes in written order. For branches, the first true test in a cha
 - Expecting a variable declared in a for initialisation to survive after the loop.
 - Reading a sentinel value as data because the processing ran before the loop test.
 
-## Exam focus
+## Predict branch choices and loop visits
 
 - Trace an if else if else chain with first true branch winning.
 - Predict iteration counts for while and for loops including zero runs.
@@ -115,7 +142,7 @@ Count test outcomes in written order. For branches, the first true test in a cha
 - State where a loop variable is in scope and where it is not.
 - Choose separate ifs versus a chain from whether branches are exclusive.
 
-## Summary
+## Verify a zero-result case and a mixed case
 
 - An if statement runs its branch only when the condition converts to true.
 - An else branch belongs to the nearest unmatched if in the dangling else rule.

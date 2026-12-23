@@ -1,7 +1,7 @@
 ---
 id: cpa-l-1.7
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-1.7]
 lang: en
 title: "Declaring and manipulating arrays and vectors"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: "Pointers (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["pointer is a variable that stores the memory address"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## An import grows beyond the original record array
 
 A sensor program reads a fixed block of seven calibration numbers, then later needs a growing list of readings whose length is known only while the program runs. The first version uses one mechanism for both jobs and fails when the count changes. The redesign uses a fixed array where the count is a compile time fact and a vector where the count is a run time fact, with the same zero based indexing rules in both places.
-## What you need to know
+## Array extents, vector size, and element operations
 ### Built in arrays: fixed size and contiguous storage
 
 A built in array declares a constant count of elements of one type, as in `int values[4];`, and every element occupies contiguous storage in order. The count must be a converted constant expression, with a literal or a const integer variable being the classic forms. Indexing uses square brackets with indices from zero to count minus one, and the subscript expression is equivalent to dereferencing a pointer offset from the first element. An array variable decays to a pointer to its first element in most expressions, which is why array names appear where pointers are expected. Assignment between whole arrays is not allowed, because an array is not an assignable object in this sense; elements are copied one by one or through loops and algorithms.
@@ -43,7 +43,7 @@ Index loops run while the index stays below size, which keeps the last element r
 
 Aggregate initialisation interacts with traversal in one more way. Omitting trailing elements in a brace list leaves them value initialised, which for numbers means zero, so a partially filled array read by a full loop still produces deterministic values. That fact surprises learners who expect garbage, and it is guaranteed for static storage and for brace initialised automatic arrays that list at least one element. A wholly uninitialised automatic array holds indeterminate values, so reading it before writing is undefined. The professional habit is to brace initialise or to assign every element before the first read.
 
-## How it works in practice
+## Build dynamic report rows from a bounded source
 
 The program fills a fixed array and a run time vector with the same four values, traverses the array by index and the vector by range, and prints the shared total plus the size before and after one append.
 
@@ -97,7 +97,32 @@ The program prints:
 
 Decide growth first: a count fixed at compile time points to an array, and a count discovered while the program runs points to a vector. Indexing rules are then identical, so the decision is about lifetime and size knowledge rather than syntax.
 
-## Common pitfalls
+## Verify vector membership after extending a fixed input range
+
+The [Microsoft Learn array reference](https://learn.microsoft.com/en-us/cpp/cpp/arrays-cpp) explains array extents and indexing. The [vector reference](https://learn.microsoft.com/en-us/cpp/standard-library/vector-class#push_back) describes appending and how capacity changes can invalidate references. Copy a bounded source into a vector and grow the resulting report.
+
+```cpp
+#include <cassert>
+#include <iostream>
+#include <iterator>
+#include <vector>
+
+int main()
+{
+    const int source[]{3, 5, 8};
+    std::vector<int> report(std::begin(source), std::end(source));
+    const auto saved_index = report.size() - 1;
+    report.push_back(13);
+    assert(report.size() == 4);
+    assert(report.at(saved_index) == 8);
+    assert(report.back() == 13);
+    std::cout << report.size() << ' ' << report.back() << '\n';
+}
+```
+
+The source array has three initialized positions. The vector copies that range and appends a fourth item. This fixture reuses a saved index rather than a pointer because appending may reallocate element storage. Appending does not shift the indices of existing elements. Other modifications such as insertion or removal can shift them, so use a durable record identifier instead if the application needs to track records through those changes.
+
+## Avoid stale element addresses across container mutation
 
 - Reading index equal to size and treating the one past end position as an element.
 - Expecting sizeof inside a callee to measure the caller array after decay to a pointer.
@@ -106,7 +131,7 @@ Decide growth first: a count fixed at compile time points to an array, and a cou
 - Using subscript with a run time index instead of the checked at for input driven positions.
 - Forgetting the vector header and treating push_back as a built in array operation.
 
-## Exam focus
+## Interpret fixed and dynamic sequences for the exam
 
 - State the valid index range for an array or vector of a given size.
 - Choose between a fixed array and a vector by when the count is known.
@@ -114,7 +139,7 @@ Decide growth first: a count fixed at compile time points to an array, and a cou
 - Select checked access with at for indices derived from input.
 - Trace totals from index loops and range loops over the same data.
 
-## Summary
+## Check the stored range after modifying a vector
 
 - A built in array has a fixed size fixed at declaration and stores elements contiguously.
 - A std::vector owns dynamic storage and tracks its size at run time.

@@ -1,7 +1,7 @@
 ---
 id: cpa-l-5.1
 exam: cpa
-exam_version: "exam version CPA-21-02 (Active); CPA-21-01 (Retired). Syllabus date not stated."
+exam_version: "CPA-21-02 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpa-5.1]
 lang: en
 title: "Object oriented principles: inheritance, encapsulation, polymorphism and abstraction"
@@ -10,21 +10,21 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpa
     title: "CPA: C++ Certified Associate Programmer (C++ Institute)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["CPA-21-02", "C++ Certified Associate Programmer"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/virtual-functions
     title: "Virtual Functions (Microsoft Learn)"
-    checked: 2026-12-10
+    checked: 2026-12-23
     expect: ["virtual function", "derived class"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
+## A service reporter needs more than one implementation
 
 A device driver family shares a reading operation across three hardware variants, guards calibration state from stray writes, and lets a logger treat every variant through one common handle. A first design copies ninety percent of code per variant and exposes raw fields to every caller. The redesign names each principle job separately: hide the state, inherit the shared part, dispatch the differing part polymorphically, and publish one abstract contract to callers.
-## What you need to know
+## Abstraction, state, and dynamic dispatch
 ### Encapsulation: state behind an interface
 
 Encapsulation bundles data members with the member functions that operate on them, and makes the data private by default in a class so outside code can reach state only through the declared interface. Invariants such as a calibration value staying inside a valid range are then enforceable in exactly the functions that change state, because no caller can write the field directly. The struct to class contrast from the aggregates lesson is the access default flip: struct members are public unless stated, class members are private unless stated. Encapsulation is therefore a visibility architecture, not an inheritance feature, and a class with no base at all can be fully encapsulated.
@@ -43,7 +43,7 @@ Polymorphism in this course means run time behaviour selection: a call through a
 
 Abstraction is the publishing decision that supports the other three: callers depend on an interface, a set of promised operations and invariants, while representation and variant mechanics stay hidden behind it. An abstract base class with pure virtual functions is the extreme form, where the base cannot be instantiated and exists purely as a contract derived classes must fulfil. Encapsulation hides one object state, abstraction hides a whole family of representations behind one contract, and exam stems test that scope difference. Naming the job in a stem, guard state, reuse a family, dispatch behaviour, or publish a contract, selects the principle the question is asking about.
 
-## How it works in practice
+## Call two implementations through one interface
 
 The program defines an encapsulated base sensor with a virtual reading, derives two variants with different readings, and calls both through base pointers to show dynamic dispatch over private state.
 
@@ -110,7 +110,44 @@ The program prints:
 
 Name the job before naming the principle. Four stems can share the same class diagram and differ only in the job emphasised, and the job phrase is the discriminating evidence in each stem.
 
-## Common pitfalls
+## Use one abstract interface with two report implementations
+
+The [Microsoft Learn virtual functions reference](https://learn.microsoft.com/en-us/cpp/cpp/virtual-functions) shows selecting a derived override through a base reference or pointer. The [abstract classes reference](https://learn.microsoft.com/en-us/cpp/cpp/abstract-classes-cpp) distinguishes pure virtual requirements. This native fixture applies that pattern to report widths.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+struct Report {
+    virtual ~Report() = default;
+    virtual int width() const = 0;
+};
+
+struct Compact : Report {
+    int width() const override { return 12; }
+};
+
+struct Detailed : Report {
+    int width() const override { return 24; }
+};
+
+int render_width(const Report& report)
+{
+    return report.width();
+}
+
+int main()
+{
+    const Compact compact;
+    const Detailed detailed;
+    assert(render_width(compact) == 12 && render_width(detailed) == 24);
+    std::cout << render_width(detailed) << '\n';
+}
+```
+
+The caller accepts the declared shared interface and asks the selected concrete object to supply a width. Dynamic dispatch chooses the implementation corresponding to the actual object. The fixture verifies both concrete results through the base reference rather than just invoking each method directly. A concrete class can satisfy the abstract signature and still provide the wrong policy, so retain independent expectations for each implementation.
+
+## Keep state and the caller contract separate
 
 - Calling private fields with public getters and setters that validate nothing encapsulation at all.
 - Using inheritance only to borrow unrelated code instead of a substitutable family contract.
@@ -119,7 +156,7 @@ Name the job before naming the principle. Four stems can share the same class di
 - Merging all four principles into one vague object oriented answer when a stem asks for one job.
 - Exposing representation fields publicly and calling the result abstraction.
 
-## Exam focus
+## Trace abstraction and polymorphism for the exam
 
 - Match a design job description to one of the four principles.
 - Recognise encapsulation by private state behind a validating interface.
@@ -127,7 +164,7 @@ Name the job before naming the principle. Four stems can share the same class di
 - Recognise polymorphism by virtual dispatch through a base handle.
 - Recognise abstraction by callers depending on an interface contract.
 
-## Summary
+## Verify behavior through the actual caller type
 
 - Encapsulation bundles state with the operations that guard it behind an interface.
 - Inheritance lets a derived class reuse and specialise a base class interface.
