@@ -1,106 +1,184 @@
 ---
 id: saa-l-2.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: ja
-title: "疎結合: SQS、SNS、EventBridge、イベント駆動設計"
-summary: "キュー、トピック、イベントバスでアプリケーションコンポーネントを疎結合にし、各部分が独立してスケール、障害対応、変更できるようにします。"
+title: "疎結合：SQS、SNS、EventBridge とイベント駆動設計"
+summary: "キュー、トピック、イベントバスでコンポーネントを分離し、拡張、障害対応、更新を独立して行えるようにします。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon SQS?"
+    checked: 2026-12-23
+    expect: ["amazon sqs", "queue"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html
+    title: "Using dead-letter queues in Amazon SQS"
+    checked: 2026-12-23
+    expect: ["dead-letter queue"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html
+    title: "Amazon SQS FIFO queues"
+    checked: 2026-12-23
+    expect: ["first-in-first-out", "exactly-once"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+    title: "What is Amazon SNS?"
+    checked: 2026-12-23
+    expect: ["amazon sns", "publish"]
+  - url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+    title: "What is Amazon EventBridge?"
+    checked: 2026-12-23
+    expect: ["eventbridge", "event bus"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_sqs_code_examples.html
+    title: "Amazon SQS examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["send-message", "receive-message", "delete-message"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/sqs/delete-message.html
+    title: "AWS CLI command reference: delete-message"
+    checked: 2026-12-23
+    expect: ["receipthandle", "most recent"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+    title: "Amazon SQS visibility timeout"
+    checked: 2026-12-23
+    expect: ["visibility timeout", "delete"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html
+    title: "Exactly-once processing in Amazon SQS"
+    checked: 2026-12-23
+    expect: ["deduplication interval", "message deduplication id"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering-scope.html
+    title: "Amazon SNS subscription filter policy scope"
+    checked: 2026-12-23
+    expect: ["messageattributes", "messagebody"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/subscribe-sqs-queue-to-sns-topic.html
+    title: "Subscribing an Amazon SQS queue to an Amazon SNS topic"
+    checked: 2026-12-23
+    expect: ["sqs:sendmessage", "access policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 注文処理の障害で請求書の作成が滞る
+オンラインショップは注文を受けると、請求書を作成して確認メールを送り、その後でブラウザーに応答していました。セール中に請求書のワーカーが不足し、タイムアウトを見た顧客が操作をやり直しました。決済担当は一部の注文に対して複数の決済試行を確認しました。変更チケットの要件は、注文を永続化した時点で応答し、後続の処理はワーカーに任せることです。確認画面には決済待ちか支払い済みかを表示します。
+:::
 
-あるオンラインショップは、単一のモノリシックなWebアプリケーションで注文を処理しています。決済プロバイダーの応答が遅いと、チェックアウトがハングします。マーケティングチームがセールを実施すると、ページをレンダリングしている同じサーバーが請求書生成やメール送信も行っているため、サーバーがダウンしてしまいます。請求書コードを変更するだけでも、アプリケーション全体のデプロイが必要になります。遅延や障害が発生したコンポーネントが他のコンポーネントを止めず、各部分が単独でスケールできるように注文フローを再構築することが求められています。
+## 注文の確定とバックグラウンド処理を分ける
 
-## 押さえておくべきこと
+注文内容の検証と受付判断はリクエストの処理中に行います。受け付けた注文は永続化します。決済承認を非同期で行う場合、承認が確認できるまでは決済待ちと表示します。決済が成功したら、請求書の作成とメール通知を別々に開始できます。
 
-### 密結合とその問題点
+注文の書き込みとイベントの発行は別の操作です。注文を書き込んだ後に発行が失敗すると、プロデューサーが再試行するまで後続のシステムに届きません。対策の一つが、注文とアウトボックスのレコードを同じトランザクションで書き込むことです。発行プロセスがイベントをメッセージングサービスに渡し、送信済みの状態を記録します。送信後、状態を記録する前に障害が起きると、再試行で同じイベントが配信されることがあります。コンシューマーは一貫した注文 ID やイベント ID を使って重複を識別します。サポート担当も、キューに依存せず永続レコードから注文の状態を調べられます。
 
-一方のコンポーネントが他方を直接呼び出して応答を待つ場合、2つのコンポーネントは**密結合**されています。呼び出し先が遅ければ、呼び出し元も遅くなります。呼び出し先がダウンすれば、呼び出し元も失敗します。両者を一緒にスケールさせる必要があります。**疎結合**は両者の間に仲介役を配置します。送信側はメッセージを渡して次の処理に進みます。受信側は処理できるときにそれを処理します。双方が独立して障害対応、スケール、デプロイ、置換を行えます。疎結合は、Well-Architected Frameworkにおける信頼性とパフォーマンスの中核的な原則です。
+## コンシューマーに合わせて受け渡し方法を選ぶ
 
-### キュー: Amazon SQS
-
-Amazon SQSはフルマネージドのメッセージキューです。プロデューサーがメッセージを送信し、コンシューマーがメッセージをポーリングして処理し、削除します。キューは複数のアベイラビリティーゾーン（AZ）にまたがってメッセージを永続的に保存します。主なポイントは以下のとおりです。
-
-- **標準キュー（Standard queues）**は、ほぼ無制限のスループット、少なくとも1回の配信（at-least-once）、およびベストエフォートの順序保証を提供します。メッセージが2回届く可能性があるため、コンシューマーはべき等（idempotent）である必要があります。
-- **FIFOキュー**はメッセージグループ内で順序を保持し、重複排除機能により1回限りの処理（exactly-once）をサポートしますが、標準キューよりスループットが低くなります。キュー名の末尾は `.fifo` です。
-- **可視性タイムアウト（Visibility timeout）**は、あるコンシューマーがメッセージを処理している間、他のコンシューマーからそのメッセージを隠します。コンシューマーが時間内に削除しない場合、メッセージは再び表示されます。処理時間より長く設定してください。
-- **ロングポーリング**（`ReceiveMessageWaitTimeSeconds` を最大20秒まで設定）は、空のレスポンスとコストを削減します。
-- **デッドレターキュー（DLQ）**は、設定された試行回数（`maxReceiveCount`）を超えて処理に失敗したメッセージを受信します。有害なメッセージ（poison messages）を隔離し、障害時にアラームを発報するために使用します。
-- **遅延キュー（Delay queues）**とメッセージタイマーは配信を延期します。保持期間は1分から14日間まで設定可能です。
-
-キューはバッファとしても機能します。プロデューサーがコンシューマーより速い場合、メッセージが蓄積して**キューの深さ（queue depth）**メトリクスが上昇します。Auto Scalingグループは、インスタンスあたりのメッセージ数に基づいてコンシューマーをスケールできます。
-
-### トピック: Amazon SNS
-
-Amazon SNSはパブリッシュ/サブスクライブ（Pub/Sub）サービスです。パブリッシャーが**トピック**に1つのメッセージを送信すると、SNSはSQSキュー、Lambda関数、HTTPエンドポイント、メール、SMS、モバイルプッシュなどのすべてのサブスクライバーにコピーをプッシュします。これが**ファンアウト（fan-out）**です。一般的なパターンはSNSから複数のSQSキューへ配信する構成であり、各ダウンストリームシステムが独自の永続バッファと独自の再試行動作を持てるようになります。**メッセージフィルタリング**を使用すると、サブスクライバーは自身のフィルターポリシーに一致する属性を持つメッセージのみを受信できます。SNS FIFOトピックは順序を保持し、FIFOキュー向けに重複排除を行います。
-
-### イベント: Amazon EventBridge
-
-EventBridgeはサーバーレスのイベントバスです。イベントはAWSサービス（例: EC2の状態変化やGuardDutyの検出結果）、独自のアプリケーション、およびSaaSパートナーから送信されます。**ルール**はパターンでイベントを照合し、ターゲット（Lambda、SQS、Step Functions、APIデスティネーションなど多数）へルーティングします。EventBridgeはさらに、cron形式や1回限りのジョブ向けの**Scheduler**と、フィルタリングやエンリッチメントを伴うポイントツーポイント統合向けの**Pipes**も提供します。イベント内容に基づくリッチなルーティング、多数のAWSサービスイベント、SaaS統合、またはスキーマが必要な場合はEventBridgeを選択し、同じメッセージを多数のエンドポイントへ高スループットでファンアウトする必要がある場合はSNSを選択してください。
-
-### サービスの比較
-
-| ニーズ | サービス | 理由 |
+| 要件 | サービス | 確認事項 |
 |---|---|---|
-| コンシューマーがスケールおよび再試行できるように作業をバッファリングする | SQS | プルモデル、永続性、バックログメトリクス |
-| 1つのメッセージを多数のサブスクライバーへブロードキャストする | SNS | プッシュモデル、ファンアウト、フィルタリング |
-| 内容でイベントをルーティングし、AWSやSaaSのイベントに反応する | EventBridge | ルール、ターゲット、スキーマレジストリ |
-| 厳密な順序保証と重複排除 | SQS FIFOまたはSNS FIFO | メッセージグループID |
-| リプレイ機能と複数のリーダーを持つストリーム | Kinesis Data Streams | データ取り込みのレッスンで解説 |
+| ワーカーが空くまで請求書のジョブを保持する | Amazon SQS | 処理に成功したワーカーがメッセージを削除する |
+| 請求と通知に同じイベントを個別に配信する | Amazon SNS と個別の SQS サブスクリプション | 各キューにイベントのコピーが届き、別々に再試行できる |
+| 倉庫のイベントをフィールドの値に応じて振り分ける | Amazon EventBridge | ルールのパターンに一致して目的のターゲットに届く |
 
-### イベント駆動アーキテクチャ
+実行順序が自由で、同じ注文 ID の処理を安全にやり直せる場合、SQS の標準キューが候補です。一つのキューに接続する複数のワーカーはジョブを取り合います。出荷とメールの両方にコピーが必要なら、各システムのキューを同じ SNS トピックにサブスクライブします。メールの処理が遅れても、そのキューだけに滞留します。複数のイベントフィールドで送信先を選ぶときは EventBridge が適します。たとえば注文と倉庫のイベントを別のルールで処理できます。
 
-イベント駆動設計では、コンポーネントが起きた出来事（「OrderPlaced」など）を表すイベントを発行し、他のコンポーネントがそれに反応します。プロデューサーは誰がイベントを消費するかを知りません。プロデューサーを変更せずに新しいコンシューマーを追加できます。トレードオフとしては、結果整合性（eventual consistency）、トレースの難しさ（X-Rayと相関IDを使用）、およびべき等なハンドラーの必要性が挙げられます。
+SNS のサブスクリプションでは、既定でメッセージ属性をフィルター処理します。JSON 本文に `total` がある場合、`FilterPolicyScope` を `MessageBody` に設定するか、`total` をメッセージ属性として発行します。SQS に直接メッセージを送るテストではコンシューマーを確認できます。サブスクリプション全体のテストでは SNS に発行し、特定のトピック ARN にキューポリシーで `sqs:SendMessage` を許可していることを確認します。
 
-## 実際の仕組み
+## キューに入った請求書ジョブを追う
 
-ショップを次のように再構築します。
+AWS CLI ユーザーガイドの [Amazon SQS の例](https://docs.aws.amazon.com/cli/latest/userguide/cli_sqs_code_examples.html) には、メッセージを送信、受信、削除するサンプルがあります。このウォークスルーはそれを請求書ジョブに適用します。名前と出力は説明用です。閲覧に AWS アカウントや CLI は不要です。
 
-1. Web層が注文を検証してDynamoDBに書き込み、`OrderPlaced` イベントをSNSトピックにパブリッシュしてから確認ページを返します。
-2. トピックは `payments`、`invoices`、`emails` の3つのSQSキューにファンアウトします。各キューには `maxReceiveCount` が5のDLQがあります。
-3. EC2インスタンス（またはLambda関数）のコンシューマーグループが各キューを読み取ります。請求書ワーカーはインスタンスあたりのバックログに基づいてスケールします。請求書処理が遅くても、チェックアウトは遅くなりません。
-4. CloudWatchアラームが各キューの `ApproximateAgeOfOldestMessage` とDLQの深さを監視します。
-5. EventBridgeが倉庫システムからの `OrderShipped` イベントをメール用キューと分析用Lambdaへルーティングします。
-
-CLIからDLQ付きでキューを作成します。
-
-```bash
-aws sqs create-queue --queue-name invoices-dlq
-aws sqs create-queue --queue-name invoices \
-  --attributes '{"VisibilityTimeout":"120","ReceiveMessageWaitTimeSeconds":"20","RedrivePolicy":"{\"deadLetterTargetArn\":\"arn:aws:sqs:eu-west-1:111122223333:invoices-dlq\",\"maxReceiveCount\":\"5\"}"}'
+```oca-walkthrough
+{
+  "id": "saa-l-2-1-sqs-receipt",
+  "mode": "flow",
+  "platform": "Amazon SQS",
+  "title": "請求書ジョブの送信、受信、確認",
+  "caption": "AWS CLI v2 の Amazon SQS サンプルに基づく操作例。",
+  "trademark": "Amazon SQS と AWS は Amazon.com, Inc. またはその関連会社の商標です。OpenCert Academy は AWS と提携していません。",
+  "nodes": [
+    {
+      "id": "send",
+      "label": "送信",
+      "sub": "send-message"
+    },
+    {
+      "id": "receive",
+      "label": "受信",
+      "sub": "receive-message"
+    },
+    {
+      "id": "commit",
+      "label": "請求書を保存",
+      "sub": "注文 ORD-1042"
+    },
+    {
+      "id": "delete",
+      "label": "確認",
+      "sub": "delete-message"
+    }
+  ],
+  "steps": [
+    {
+      "label": "ジョブを送る",
+      "note": "プロデューサーが注文 ID を送信します。SQS が MessageId を割り当てます。",
+      "activeNodes": [
+        "send"
+      ]
+    },
+    {
+      "label": "ジョブを受け取る",
+      "note": "本体、MessageId、今回の受信ハンドルが返ります。可視性タイムアウトの計測が始まります。",
+      "activeNodes": [
+        "receive"
+      ]
+    },
+    {
+      "label": "請求書を保存する",
+      "note": "ワーカーは注文 ID で請求書を保存します。再配信されても保存済みの請求書を照合できます。",
+      "activeNodes": [
+        "commit"
+      ]
+    },
+    {
+      "label": "今回のメッセージを削除する",
+      "note": "請求書が保存されたら、最新の受信ハンドルを delete-message に渡します。MessageId はメッセージの識別に使います。",
+      "activeNodes": [
+        "delete"
+      ]
+    }
+  ]
+}
 ```
 
-注文金額に基づくフィルター付きでキューをトピックにサブスクライブします。
+AWS サンドボックスで試す場合は、既存の標準キューの URL を `queue_url` に入れ、キューのリージョンを使用します。呼び出し元には、そのキューに対する三つの操作の権限が必要です。最後の操作でメッセージを削除するため、使い捨てのデータを使います。この注文番号はジョブの業務上の識別子を表します。
 
 ```bash
-aws sns subscribe --topic-arn arn:aws:sns:eu-west-1:111122223333:orders \
-  --protocol sqs --notification-endpoint arn:aws:sqs:eu-west-1:111122223333:invoices \
-  --attributes '{"FilterPolicy":"{\"total\":[{\"numeric\":[\">=\",100]}]}"}'
+queue_url='https://sqs.eu-west-1.amazonaws.com/111122223333/invoices-training'
+aws sqs send-message --queue-url "$queue_url" --message-body 'ORD-1042'
+aws sqs receive-message --queue-url "$queue_url" \
+  --max-number-of-messages 1 --wait-time-seconds 10 --visibility-timeout 60
 ```
 
-トピックがそのキューへメッセージを送信できるように、キューにはキューポリシーも必要です。
+最初のコマンドは `MessageId` を返します。次のコマンドは、利用可能なメッセージを最大一件返します。レスポンスには `Body` と `ReceiptHandle` が含まれます。他のワーカーが先に取得したときは、送信が成功していても応答は空です。一件の配信を追うには、別のコンシューマーがいないキューで実行します。十秒は受信要求の待機時間、六十秒は受け取ったメッセージの可視性タイムアウトです。クライアントの HTTP 応答タイムアウトはポーリングの待機時間より長く設定します。
 
-## よくある落とし穴
+請求書を保存したら、その受信結果の `ReceiptHandle` を使って確認します。再配信時には新しい受信ハンドルを使います。削除コマンドが成功しても出力はありません。古いハンドルを使うと、コマンドが成功したように見えてもメッセージが残ることがあります。
 
-- **可視性タイムアウトが処理時間より短いこと。** メッセージが再び表示され、2回処理されてしまいます。いずれにせよハンドラーはべき等にしておいてください。
-- **順序が重要なのにSQS標準キューを使用すること。** メッセージグループIDを指定してFIFOキューを使用し、スループットの低下を受け入れてください。
-- **デッドレターキューがないこと。** 1つの有害なメッセージが無限にループし、本当の問題を隠してしまいます。
-- **いたるところでショートポーリングを使用すること。** 空のレスポンスが返り、コストも高くなります。ロングポーリングを使用してください。
-- **「今回だけ」としてダウンストリームサービスを同期的に呼び出すこと。** 1回の同期呼び出しによって密結合が戻ってしまいます。
-- **SNS用のキューポリシーを忘れること。** サブスクリプションは存在しても、配信がサイレントに失敗します。
+```bash
+receipt_handle='<ReceiptHandle from the most recent receive response>'
+aws sqs delete-message --queue-url "$queue_url" --receipt-handle "$receipt_handle"
+```
 
-## 試験のポイント
+## 再配信を前提に調査する
 
-- 要件から疎結合サービスを特定できるようにします。バッファ（SQS）、ファンアウト（SNS）、イベントルーティング（EventBridge）。
-- 標準キューとFIFOキューを適切に選び、可視性タイムアウト、DLQ、ロングポーリングを正しく設定します。
-- 独立した再試行を伴うファンアウトにはSNSとSQSを組み合わせます。
-- CPUだけでなく、キューの深さを使ってコンシューマーをスケールさせます。
-- イベント駆動のメリットとべき等性の必要性を説明できるようにします。
+ワーカーが 10:00:00 に受信し、10:00:16 に請求書を保存した後、削除する前に停止したとします。可視性タイムアウトが切れる 10:01:00 頃になると、別のワーカーが同じジョブを受信できます。二番目のワーカーは注文 ID で保存済みの請求書を見つけ、自分の受信分を確認します。同時に保存を試みる場合は、データベースの一意キーで二重の書き込みを防ぎます。メールの送信にも、それ専用の重複対策が必要です。
 
-## まとめ
+FIFO キューはメッセージグループ内で配信順を維持します。同じ注文の更新を同じグループ ID に入れ、別の注文には別の ID を使用できます。五分間の重複排除間隔では繰り返し送信した内容を重複排除できます。ハンドルの紛失や処理後の障害では再配信が起こるため、請求書の処理も再試行に耐える必要があります。
 
-- 疎結合により、コンポーネントは独立して障害対応、スケール、デプロイできます。
-- SQSは作業をバッファリングします（プル型）。SNSはメッセージをファンアウトします（プッシュ型）。EventBridgeは内容でイベントをルーティングします。
-- 標準キューは少なくとも1回の配信で順序保証なしです。FIFOキューは順序保証と重複排除を行います。
-- デッドレターキューとアラームにより、障害を可視化できます。
-- キューの深さがコンシューマーのスケーリングを駆動します。
-- イベント駆動システムには、べき等なハンドラーと適切なトレーシングが必要です。
+何度も受信して処理できないジョブを調べるには、デッドレターキューを先に作成します。例として `maxReceiveCount` を五回にし、無効な顧客 ID を調べてから再処理します。一時的な障害からの回復に必要な受信回数を確保します。標準キューの場合、元の投入時刻を基準にメッセージが期限切れになるため、デッドレターキューの保持期間は送信元より長くします。
+
+障害時は最も古いジョブの待機時間と業務期限を比較し、処理所要時間とエラーを見ます。セール中に滞留が増え続けるならワーカーを増やす余地があります。一件だけが不正ならデータ修正を検討します。ロングポーリングは空の受信要求を減らします。保存前のタイムアウトを繰り返す処理は、ポーリング頻度を下げても解決しません。
+
+:::predict 保存後、`delete-message` の前にワーカーが停止すると、可視性タイムアウト後はどうなりますか？
+ジョブは再び受信できる状態になります。次のワーカーは注文 ID で保存済みの請求書を確認し、自分の受信ハンドルでメッセージを削除します。
+:::
+
+:::exam-lens 変えるべき受け渡しを選ぶ
+キューで処理を待たせ、トピックで各サブスクライバーにコピーを届け、イベントバスで内容に応じて振り分けます。可視性の設定で重複の副作用が消えるという選択肢がある場合、コンシューマーの冪等性を確認します。順序が条件なら、相対的な順序を維持すべきメッセージを特定してからグループを選びます。
+:::

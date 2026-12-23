@@ -1,106 +1,184 @@
 ---
 id: saa-l-2.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: zh-hans
-title: "松耦合：SQS、SNS、EventBridge 与事件驱动设计"
-summary: "使用队列、主题和事件总线对应用程序组件进行解耦，使每个部分都能独立扩展、容错和变更。"
+title: "松耦合：SQS、SNS、EventBridge 和事件驱动设计"
+summary: "使用队列、主题和事件总线解除组件间的依赖，让各组件独立扩容、处理故障和更新。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon SQS?"
+    checked: 2026-12-23
+    expect: ["amazon sqs", "queue"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html
+    title: "Using dead-letter queues in Amazon SQS"
+    checked: 2026-12-23
+    expect: ["dead-letter queue"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html
+    title: "Amazon SQS FIFO queues"
+    checked: 2026-12-23
+    expect: ["first-in-first-out", "exactly-once"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+    title: "What is Amazon SNS?"
+    checked: 2026-12-23
+    expect: ["amazon sns", "publish"]
+  - url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+    title: "What is Amazon EventBridge?"
+    checked: 2026-12-23
+    expect: ["eventbridge", "event bus"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_sqs_code_examples.html
+    title: "Amazon SQS examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["send-message", "receive-message", "delete-message"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/sqs/delete-message.html
+    title: "AWS CLI command reference: delete-message"
+    checked: 2026-12-23
+    expect: ["receipthandle", "most recent"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+    title: "Amazon SQS visibility timeout"
+    checked: 2026-12-23
+    expect: ["visibility timeout", "delete"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html
+    title: "Exactly-once processing in Amazon SQS"
+    checked: 2026-12-23
+    expect: ["deduplication interval", "message deduplication id"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering-scope.html
+    title: "Amazon SNS subscription filter policy scope"
+    checked: 2026-12-23
+    expect: ["messageattributes", "messagebody"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/subscribe-sqs-queue-to-sns-topic.html
+    title: "Subscribing an Amazon SQS queue to an Amazon SNS topic"
+    checked: 2026-12-23
+    expect: ["sqs:sendmessage", "access policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 结账故障：发票任务处理停滞
+一家网店收到订单后，要先生成发票并发送确认邮件，才向浏览器返回响应。促销期间，发票服务的工作进程全部繁忙。顾客遇到超时后再次下单，支付团队发现部分订单有两次支付尝试。变更工单要求，只要订单已持久保存，结账页面就能先返回确认，让后台工作进程继续处理积压任务。确认信息需要明确订单是待支付还是已付款。
+:::
 
-一家网上商店在一个单体 Web 应用程序中处理订单。当支付提供商响应缓慢时，结账流程就会卡住。当营销团队开展促销活动时，渲染页面的同一批服务器还要同时生成发票并发送电子邮件，导致服务器崩溃。对发票代码的任何修改都需要对整个应用程序进行完整部署。您受邀重构订单流程，使得单个组件的缓慢或故障不会拖垮其他组件，并且每个部分都能独立扩展。
+## 将订单决策和后台工作分开
 
-## 核心知识
+在请求路径上完成订单验证并决定是否接单。接受订单后，必须持久保存订单记录。若支付授权在后台进行，页面就显示待支付。待支付成功后，发票和邮件流程可以各自启动。确认页面必须等到支付结果返回，才能向顾客显示已付款。
 
-### 紧耦合及其危害
+写入订单和发布事件是两项操作。如果订单写入成功而发布失败，下游系统要等生产者重试才能看到订单。一种做法是在同一事务中写入订单和 outbox 记录。独立的发布程序将事件复制到消息服务，再记录发送结果。如果消息已经发出，程序却在记录成功前重试，事件可能再次送达。使用稳定的订单 ID 或事件 ID，便于消费者识别重复记录。客服也可以直接从持久保存的订单记录查询状态。
 
-当一个组件直接调用另一个组件并等待其响应时，这两个组件就是**紧耦合**的。如果被调用方响应缓慢，调用方也会变慢。如果被调用方宕机，调用方就会失败。两者必须一起扩展。**松耦合**在两者之间放置一个中介。发送方交出一条消息后即可继续处理后续任务，接收方在有能力时再处理该消息。每一方都可以独立地发生故障、扩展、部署和替换。松耦合是 Well-Architected Framework 中可靠性和性能的核心原则。
+## 按消费者的需求选择交接服务
 
-### 队列：Amazon SQS
-
-Amazon SQS 是一项完全托管的消息队列服务。生产者发送消息，消费者轮询消息、进行处理并删除消息。该队列会在多个可用区之间持久存储消息。核心概念如下：
-
-- **标准队列**提供几乎无限的吞吐量、至少一次传递以及尽力而为的排序。由于消息可能会到达两次，消费者必须具备幂等性。
-- **FIFO 队列**可在消息组内保持顺序，并支持精确一次处理（带去重功能），其吞吐量低于标准队列。队列名称以 `.fifo` 结尾。
-- **可见性超时**会在某个消费者处理消息期间，向其他消费者隐藏该消息。如果消费者未能在规定时间内删除它，消息会重新出现。请将其设置为长于处理时间。
-- **长轮询**（`ReceiveMessageWaitTimeSeconds` 最长 20 秒）可减少空响应并降低成本。
-- **死信队列 (DLQ)** 用于接收在达到设定的重试次数（`maxReceiveCount`）后仍然处理失败的消息。可使用它来隔离毒丸消息并对故障发出告警。
-- **延迟队列**和消息计时器可推迟消息的传递。保留时间可在 1 分钟到 14 天之间配置。
-
-队列同时也是一个缓冲区。当生产者的速度高于消费者时，消息会积压，**队列深度**指标会上升。Auto Scaling 组可以根据每个实例对应的消息数量来扩展消费者。
-
-### 主题：Amazon SNS
-
-Amazon SNS 是一项发布/订阅服务。发布者向**主题**发送一条消息，SNS 会向每个订阅方推送一份副本：SQS 队列、Lambda 函数、HTTP 端点、电子邮件、短信以及移动推送。这就是**扇出**模式。常见模式是将 SNS 连接到多个 SQS 队列，使每个下游系统都拥有自己的持久缓冲区和自己的重试行为。**消息过滤**允许订阅方仅接收其属性匹配过滤策略的消息。SNS FIFO 主题可为 FIFO 队列保持顺序并进行去重。
-
-### 事件：Amazon EventBridge
-
-EventBridge 是一种无服务器事件总线。事件可以来自 AWS 服务（例如 EC2 状态变更或 GuardDuty 发现项）、您的应用程序以及 SaaS 合作伙伴。**规则**使用模式匹配事件并将其路由到目标（Lambda、SQS、Step Functions、API 目标等）。EventBridge 还提供用于定时或一次性任务的 **Scheduler**，以及用于带过滤和丰富功能的点对点集成的 **Pipes**。当您需要根据事件内容进行丰富路由、处理大量 AWS 服务事件、集成 SaaS 或使用架构时，请选择 EventBridge；当您需要将同一条消息高并发扇出到许多端点时，请选择 SNS。
-
-### 服务对比
-
-| 需求 | 服务 | 原因 |
+| 需求 | 服务 | 验证内容 |
 |---|---|---|
-| 缓冲工作任务以便消费者能够扩展和重试 | SQS | 拉取模型、持久化、积压指标 |
-| 将一条消息广播给多个订阅方 | SNS | 推送模型、扇出、过滤 |
-| 按内容路由事件，响应 AWS 或 SaaS 事件 | EventBridge | 规则、目标、Schema Registry |
-| 严格顺序与去重 | SQS FIFO 或 SNS FIFO | 消息组 ID |
-| 支持重放和多读取方的流式数据 | Kinesis Data Streams | 将在数据摄取课程中介绍 |
+| 保存发票任务，等待工作进程接手 | Amazon SQS | 工作进程成功处理消息后明确删除它 |
+| 将同一事件分别交给账单和通知系统 | Amazon SNS，由不同的 SQS 队列订阅 | 各团队用自己的队列接收副本，处理各自的重试积压 |
+| 根据事件字段向不同目标发送仓库事件 | Amazon EventBridge | 只有匹配规则的事件才送到相应目标 |
 
-### 事件驱动架构
+如果发票作业无须按顺序处理，而且处理程序可以用同一个订单 ID 安全重试，就先考虑 SQS 标准队列。两个工作进程从同一个队列取件时，会竞争同一批任务。如果配送系统和邮件系统各自需要一份事件，就给它们分别创建队列，并订阅同一个 SNS 主题。这样邮件处理变慢时，积压留在邮件队列，配送仍可继续。如果要按多个字段选择去向，可使用 EventBridge。一条规则可以把某个应用的订单事件送到审核目标，另一条规则处理仓库事件。
 
-在事件驱动设计中，组件发出描述已发生事项的事件（例如 `OrderPlaced`），而其他组件对此作出反应。生产者不知道是谁在使用该事件。无需修改生产者即可添加新的消费者。其权衡在于最终一致性、更复杂的追踪（请使用 X-Ray 和关联 ID）以及对处理器幂等性的要求。
+SNS 订阅筛选默认检查消息属性。显式把 `FilterPolicyScope` 设成 `MessageBody` 后，才会按消息正文筛选。如果应用把 `total` 写进 JSON 正文，可以改用正文筛选，或者把相同字段作为消息属性发布。直接向 SQS 发送消息，只能验证队列和消费者。要验证订阅链路，需向 SNS 发布测试事件，确认队列策略允许指定主题 ARN 调用 `sqs:SendMessage`。
 
-## 实践运作方式
+## 跟踪发票消息的处理过程
 
-重构该网上商店：
+AWS CLI 用户指南的 [Amazon SQS 命令示例](https://docs.aws.amazon.com/cli/latest/userguide/cli_sqs_code_examples.html) 展示了发送、接收和删除消息。下面的演练用这三项操作模拟一条发票任务。资源名称和输出都是演示数据，查看演练无需 AWS 账户或安装 CLI。
 
-1. Web 层验证订单，将其写入 DynamoDB，向 SNS 主题发布一个 `OrderPlaced` 事件，然后返回确认页面。
-2. 该主题扇出到三个 SQS 队列：`payments`、`invoices` 和 `emails`。每个队列都配有一个 `maxReceiveCount` 为 5 的 DLQ。
-3. 一组 EC2 实例（或 Lambda 函数）作为消费者读取每个队列。发票工作进程根据每个实例的积压量进行扩展。发票处理变慢不再拖慢结账。
-4. CloudWatch 告警监控每个队列的 `ApproximateAgeOfOldestMessage` 以及 DLQ 的深度。
-5. EventBridge 将来自仓库系统的 `OrderShipped` 事件路由到电子邮件队列和一个分析 Lambda 函数。
-
-通过 CLI 创建带 DLQ 的队列：
-
-```bash
-aws sqs create-queue --queue-name invoices-dlq
-aws sqs create-queue --queue-name invoices \
-  --attributes '{"VisibilityTimeout":"120","ReceiveMessageWaitTimeSeconds":"20","RedrivePolicy":"{\"deadLetterTargetArn\":\"arn:aws:sqs:eu-west-1:111122223333:invoices-dlq\",\"maxReceiveCount\":\"5\"}"}'
+```oca-walkthrough
+{
+  "id": "saa-l-2-1-sqs-receipt",
+  "mode": "flow",
+  "platform": "Amazon SQS",
+  "title": "发送、接收并确认发票任务",
+  "caption": "按 AWS CLI v2 的 Amazon SQS 示例改编的操作流程。",
+  "trademark": "Amazon SQS 和 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无隶属关系。",
+  "nodes": [
+    {
+      "id": "send",
+      "label": "发送",
+      "sub": "send-message"
+    },
+    {
+      "id": "receive",
+      "label": "接收",
+      "sub": "receive-message"
+    },
+    {
+      "id": "commit",
+      "label": "保存发票",
+      "sub": "订单 ORD-1042"
+    },
+    {
+      "id": "delete",
+      "label": "确认",
+      "sub": "delete-message"
+    }
+  ],
+  "steps": [
+    {
+      "label": "发送任务",
+      "note": "生产者发送订单 ID。SQS 分配 MessageId。",
+      "activeNodes": [
+        "send"
+      ]
+    },
+    {
+      "label": "读取任务",
+      "note": "响应包含正文、MessageId 和本次交付的接收句柄。可见性超时开始计时。",
+      "activeNodes": [
+        "receive"
+      ]
+    },
+    {
+      "label": "保存发票记录",
+      "note": "工作进程按稳定的订单 ID 保存发票。如果本次接收超时，下一次交付可以查找已保存的发票。",
+      "activeNodes": [
+        "commit"
+      ]
+    },
+    {
+      "label": "删除本次交付的消息",
+      "note": "发票持久保存后，将最新的接收句柄传给 delete-message。MessageId 用于识别消息，确认时需要接收句柄。",
+      "activeNodes": [
+        "delete"
+      ]
+    }
+  ]
+}
 ```
 
-使用基于订单金额的过滤条件将队列订阅到主题：
+若要在 AWS 沙盒复现操作，使用一个已经存在的标准队列。将队列的 URL 填入 `queue_url`，并确认 CLI 使用队列所在的区域。调用方需要在该队列上执行三项操作的权限。最后一个命令会删除消息，请使用一次性测试记录。例子中的订单号代表任务使用的业务标识。
 
 ```bash
-aws sns subscribe --topic-arn arn:aws:sns:eu-west-1:111122223333:orders \
-  --protocol sqs --notification-endpoint arn:aws:sqs:eu-west-1:111122223333:invoices \
-  --attributes '{"FilterPolicy":"{\"total\":[{\"numeric\":[\">=\",100]}]}"}'
+queue_url='https://sqs.eu-west-1.amazonaws.com/111122223333/invoices-training'
+aws sqs send-message --queue-url "$queue_url" --message-body 'ORD-1042'
+aws sqs receive-message --queue-url "$queue_url" \
+  --max-number-of-messages 1 --wait-time-seconds 10 --visibility-timeout 60
 ```
 
-该队列还需要配置一条允许该主题向其发送消息的队列策略。
+第一个命令返回 `MessageId`。第二个命令最多返回一条可用消息，其中包含 `Body` 和 `ReceiptHandle`。其他工作进程可能更早取走任务，所以发送成功也可能收到空响应。若要只跟踪一次交付，可在无其他消费者的队列中重复练习。十秒等待时间用于接收请求，六十秒可见性超时用于本次返回的消息。将客户端的 HTTP 响应超时设置为长于轮询等待时间。
 
-## 常见误区
+发票保存成功后，从该次接收响应中复制 `ReceiptHandle` 来确认消息。如果任务再次送达，使用新一次交付的句柄。该命令成功时没有输出。使用旧句柄的请求可能看起来执行成功，但消息没有实际删除。
 
-- **可见性超时短于处理时间。** 消息会重新出现并被处理两次。无论如何都要让处理器具备幂等性。
-- **在顺序至关重要时使用了 SQS 标准队列。** 请使用带有消息组 ID 的 FIFO 队列，并接受较低的吞吐量。
-- **没有配置死信队列。** 一条毒丸消息会无限循环，并掩盖真正的问题。
-- **到处使用短轮询。** 这会返回空响应并增加成本。请使用长轮询。
-- **“仅此一次”同步调用下游服务。** 哪怕一次同步调用也会把耦合重新带回来。
-- **忘记为 SNS 配置队列策略。** 订阅虽然存在，但消息投递会静默失败。
+```bash
+receipt_handle='<ReceiptHandle from the most recent receive response>'
+aws sqs delete-message --queue-url "$queue_url" --receipt-handle "$receipt_handle"
+```
 
-## 考试重点
+## 处理重新投递，从队列边界排查问题
 
-- 根据需求识别解耦服务：缓冲 (SQS)、扇出 (SNS)、事件路由 (EventBridge)。
-- 选择标准队列或 FIFO 队列，并正确设置可见性超时、DLQ 和长轮询。
-- 结合使用 SNS 和 SQS 实现带独立重试的扇出。
-- 使用队列深度（而非仅靠 CPU）来扩展消费者。
-- 解释事件驱动的优势以及对幂等性的需求。
+假设工作进程在 10:00:00 接收订单，10:00:16 保存发票，却在发出删除请求前崩溃。到 10:01:00 左右，消息可见性超时结束，另一个工作进程可以接到同一任务。它用稳定的订单 ID 查找已完成的发票，然后确认自己收到的消息。如果两个工作进程同时尝试写入，数据库的唯一键可以防止生成两条发票记录。发送发票邮件等其他操作也需要各自的重复处理机制。
 
-## 总结
+FIFO 队列按消息组维持交付顺序。例如，同一订单的所有变更使用一个消息组 ID，其他订单使用不同的组 ID。FIFO 队列会在五分钟去重窗口内对重复发送进行去重。若消费者丢失接收句柄，或完成处理后未能删除消息，仍可能再次收到同一任务，因此发票保存操作依然需要支持安全重试。
 
-- 松耦合使组件能够独立发生故障、扩展和部署。
-- SQS 用于缓冲工作（拉取）。SNS 用于扇出消息（推送）。EventBridge 按内容路由事件。
-- 标准队列是至少一次传递且无序的。FIFO 队列是有序且去重的。
-- 死信队列和告警使故障可见。
-- 队列深度驱动消费者扩展。
-- 事件驱动系统需要幂等处理器和良好的追踪机制。
+如果团队需要查看多次收到却无法处理的作业，可以配置死信队列。先创建死信队列，然后为源队列设置合适的接收次数上限。例如把 `maxReceiveCount` 设为五次，调查客户标识无效的作业，修正后再重新处理。为瞬态故障留出恢复时间。对于标准队列，死信队列的保留时间应长于源队列，因为消息到期仍按最初进入队列的时间计算。
+
+出现故障时，将最早排队任务的等待时间与业务时限比较，再检查处理用时和错误。促销期间持续积压，可能需要增加工作进程。若只有一条无效记录，通常要修正数据。长轮询可以减少空接收请求。降低轮询频率无法解决工作进程在完成保存前反复超时的问题。
+
+:::predict 发票已保存，但工作进程在调用 `delete-message` 前崩溃。可见性超时后会发生什么？
+任务重新变得可接收。下一个工作进程用稳定的订单 ID 找到已保存的发票，再用自己收到的接收句柄删除消息。
+:::
+
+:::exam-lens 确定需要调整的交接边界
+用队列缓冲待处理的工作，用主题给独立订阅者分发副本，用事件总线按事件内容匹配目标。当选项声称只要修改可见性设置就能消除重复副作用时，要核对消费者如何实现幂等。若题目要求顺序，先找出哪些消息必须保持相对顺序，再选择消息组。
+:::
