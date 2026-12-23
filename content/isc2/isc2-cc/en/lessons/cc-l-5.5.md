@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Vendor schedules vulnerability scan and AI red team exercise
 A fintech startup is preparing for a bank partnership. The bank's due diligence asks for "your latest penetration test report, vulnerability management metrics and independent audit results". The startup has never tested itself. It is also launching an AI chatbot that answers customer questions about their accounts. The CTO asks the security engineer to set up a testing program and to make sure the chatbot cannot be tricked into revealing other customers' data.
+:::
 
-## What you need to know
+## Compare vulnerability scans, penetration tests, audits, and AI red teaming
 
 ### Why test
 
@@ -96,7 +96,7 @@ AI systems need testing for new kinds of weakness. The **OWASP Top 10 for Large 
 
 **AI red teaming** tries these attacks in a controlled way before and after launch, and checks that guardrails, access controls and monitoring work.
 
-## How it works in practice
+## Require written authorization and rules of engagement
 
 The security engineer's program:
 
@@ -125,25 +125,31 @@ The pen test finds an internal admin panel reachable from the internet with a de
 
 The bank receives the pen test report with retest results, three months of vulnerability metrics showing SLA compliance, and the SOC 2 readiness assessment with a plan for the audit.
 
-## Common pitfalls
+When scoping AI red teaming alongside traditional vulnerability scans and penetration tests, define explicit safety boundaries, test accounts, and success criteria in writing. Check for prompt injection, sensitive data disclosure, unauthorized tool calls, and excessive reliance on unverified outputs using representative business workflows. Track every validated finding through risk-prioritized remediation tickets and retest after fixes land rather than stopping at a PDF report. Combining automated continuous scanning, periodic human-led testing, and independent audits gives leadership an honest, layered picture of real security posture over time.
 
+:::predict What is the key difference between a vulnerability scan and a penetration test?
+A vulnerability scan identifies known weaknesses automatically, while a penetration test attempts authorized exploitation to verify real-world impact.
+:::
+
+:::warning Avoid running active tests against systems without explicit scope
 - **Testing without written authorization and scope.**
 - **Treating a vulnerability scan as a penetration test.**
 - **Ignoring false positives and negatives** in scanner results.
 - **Testing once and never retesting** after fixes.
 - **Assuming AI guardrails alone stop prompt injection.** Enforce access control outside the model.
+:::
 
-## Exam focus
-
+:::exam-lens Pick the testing method that answers the stated assurance question
 - Distinguish vulnerability scanning, vulnerability assessment and penetration testing.
 - Describe black, white and gray box testing and rules of engagement.
 - Distinguish audits and assessments, internal and external.
 - Recognize red, blue and purple teams and AI red teaming risks such as prompt injection.
 
-## Summary
+Key takeaways:
 
 - Testing checks that controls work and finds weaknesses first.
 - Scans find known flaws; pen tests prove exploitation and impact.
 - Rules of engagement and written authorization are mandatory.
 - Audits formally check compliance with a standard; assessments review posture.
 - AI red teaming tests risks such as prompt injection and data disclosure.
+:::

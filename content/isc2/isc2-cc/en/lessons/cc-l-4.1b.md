@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief IDS alerts on port scanning and suspicious outbound traffic
 On Black Friday, an online electronics shop's website slows to a crawl. Traffic is 40 times normal, from thousands of addresses. The same week, a sales rep at a hotel connects to free Wi-Fi called "Hotel_Guest_Free" and later finds their email password changed. And the endpoint tool on a warehouse PC reports a file encrypting shared drives. The security team must explain each attack to management and say which defenses would have stopped or detected it.
+:::
 
-## What you need to know
+## Distinguish DDoS, MitM, malware, IDS, and IPS behaviors
 
 ### Denial of service
 
@@ -90,7 +90,77 @@ Attackers use AI to write convincing phishing and to automate scanning. Defender
 
 Some attacks do not need malware. An attacker can plug a small device into a free network port in a meeting room, or install a rogue Wi-Fi access point. Port security, NAC and regular wireless scans detect or block these.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "cc-l-4-1b-firewall-policy",
+  "type": "policy",
+  "title": "Perimeter firewall rule evaluation",
+  "prompt": "Enable the minimum rules so external clients can reach HTTPS (443) on the web gateway, while blocking legacy Telnet (23) and unapproved database access (5432) from the internet.",
+  "trademark": "Browser simulation aligned to the ISC2 Certified in Cybersecurity (CC) exam outline. ISC2 and Certified in Cybersecurity are trademarks of ISC2, Inc. OpenCert Academy is not affiliated with ISC2.",
+  "rules": [
+    {
+      "id": "allow-https-web",
+      "effect": "ALLOW",
+      "subject": "internet_client",
+      "action": "tcp:443",
+      "resource": "dmz/web-gateway",
+      "enabled": true
+    },
+    {
+      "id": "allow-telnet-legacy",
+      "effect": "ALLOW",
+      "subject": "internet_client",
+      "action": "tcp:23",
+      "resource": "dmz/web-gateway",
+      "enabled": true
+    },
+    {
+      "id": "deny-telnet-edge",
+      "effect": "DENY",
+      "subject": "internet_client",
+      "action": "tcp:23",
+      "resource": "dmz/web-gateway",
+      "enabled": false
+    },
+    {
+      "id": "deny-direct-db",
+      "effect": "DENY",
+      "subject": "internet_client",
+      "action": "tcp:5432",
+      "resource": "internal/customer-db",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "External client connects to web gateway on TCP 443",
+      "subject": "internet_client",
+      "action": "tcp:443",
+      "resource": "dmz/web-gateway",
+      "expect": "ALLOW",
+      "explain": "HTTPS traffic is explicitly permitted to the DMZ web gateway."
+    },
+    {
+      "label": "External client attempts Telnet on TCP 23",
+      "subject": "internet_client",
+      "action": "tcp:23",
+      "resource": "dmz/web-gateway",
+      "expect": "DENY",
+      "explain": "Enable deny-telnet-edge (or disable allow-telnet-legacy) to block plaintext administration."
+    },
+    {
+      "label": "External client attempts direct database access on TCP 5432",
+      "subject": "internet_client",
+      "action": "tcp:5432",
+      "resource": "internal/customer-db",
+      "expect": "DENY",
+      "explain": "Direct internet traffic to internal databases must remain denied."
+    }
+  ]
+}
+```
+
+## Tune detection and blocking rules at the network edge
 
 The team's explanation to management:
 
@@ -115,25 +185,31 @@ The network team first runs the new system in IDS mode for a month. They tune ou
 
 They also run a planned test with their DDoS protection provider, confirming that traffic switches to the scrubbing service within minutes and that the shop stays reachable.
 
-## Common pitfalls
+Evaluate network detection coverage for encrypted traffic and automated attacks that blend into normal HTTPS requests. Place sensors where they can observe meaningful north-south and east-west boundaries without creating unmanageable alert fatigue. Tune high-volume rules carefully, document known benign scanners, and link critical alerts directly to response playbooks so analysts know whether to block, isolate, or investigate further. Combining inline prevention for known high-confidence threats with monitored detection for anomalous behavior gives the operations team both immediate protection and historical evidence for deeper investigation.
 
+:::predict What is the key operational difference between an IDS and an IPS?
+An IDS passively monitors and alerts on suspicious activity, while an IPS sits inline and can actively block or drop malicious traffic.
+:::
+
+:::warning Avoid confusing passive detection with active prevention
 - **Confusing IDS and IPS.** IDS alerts; IPS blocks inline.
 - **Thinking a firewall alone stops DDoS.** Large floods saturate the link before the firewall.
 - **Calling every malware a virus.** Know worm, trojan, ransomware and rootkit.
 - **Assuming HTTPS sites are always safe.** A phishing site can have a valid certificate too.
 - **Relying only on signatures**, which miss new attacks.
+:::
 
-## Exam focus
-
+:::exam-lens Choose the right defense for each network attack pattern
 - Describe DoS and DDoS attacks and their defenses.
 - Describe MITM attacks such as evil twin, ARP spoofing and DNS spoofing.
 - Identify malware types by behaviour.
 - Distinguish IDS from IPS, network-based from host-based, and signature from anomaly detection.
 
-## Summary
+Key takeaways:
 
 - DDoS uses many sources to overwhelm availability; cloud protection and CDNs help.
 - MITM attackers sit between parties; encryption and authentication defend.
 - Malware types differ by how they spread and what they do.
 - IDS detects; IPS prevents inline. Signature and anomaly methods complement each other.
 - A SIEM correlates logs from many sources into useful alerts.
+:::

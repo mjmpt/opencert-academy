@@ -1,16 +1,32 @@
 ---
 id: cc-l-2.1
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.1]
 lang: ja
 title: "ガバナンス、リスク、コンプライアンス（GRC）の計画"
 summary: "組織がガバナンス、リスク、コンプライアンスを 1 つのプログラムとしてどのように計画するか（役割と適用範囲の設定、フレームワークの選択、法的・契約的要件の統制へのマッピング、ギャップの評価、監査に向けた証拠の追跡）を解説します。"
+origin: ai-draft
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-24
+    expect: ["cybersecurity framework"]
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-11-24
+    expect: ["risk assessments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 新しいAIアシスタントが部門横断のGRC審査を引き起こす
 中規模のオンライン薬局が、同じ四半期に 3 つの要求に直面しました。規制当局が患者の処方箋の保護状況に関する検査を通知してきました。カード決済処理事業者からは年次のコンプライアンス確認書が送られてきました。さらに取締役会は、競合他社の情報侵害のニュースを読んだ後、「自社が十分に安全だとどうして分かるのか」と尋ねてきました。現在、セキュリティ、法務、IT の各部門はそれぞれ独自のスプレッドシートを管理しており、同じ統制策が 3 通りの異なる表現で記述されています。新任の GRC アナリストは、これら 3 つすべてに答えられる 1 つのプログラムを計画するよう求められました。
+:::
 
-## 押さえておくべきこと
+## ガバナンス、リスク、コンプライアンスを運用へ組み込む
 
 ### GRC とは何か
 
@@ -79,25 +95,25 @@ GRC 計画はまず次の事項を定義することから始めます。
 
 サプライヤーやクラウドプロバイダーも義務とリスクを生み出します。GRC プログラムには、契約前のベンダー評価、セキュリティ条項の盛り込み、重要サプライヤーの定期的なレビューが含まれます。
 
-## 実際の仕組み
+## 例外、オーナー、コンプライアンス証跡を追跡する
 
 GRC アナリストの計画は次のとおりです。
 
 ```text
-適用範囲（1 年目）: オンラインストア、処方箋 DB、決済フロー、サポートデスク
-役割: CEO が説明責任を負う。CISO がプログラムを運営。システムオーナーが統制を所有。
-      内部監査が年 2 回テストを実施。リスク委員会は毎月開催。
-義務登録簿:
-  - 医療データ規則（規制当局）           -> 18 要件
-  - カード業界基準（決済処理事業者）     -> 40 要件
-  - データ保護法                         -> 12 要件
-  - 顧客契約条項                         -> 9 要件
-共通統制セット: NIST CSF 2.0 にマッピングされた 65 の統制
-  例: C-12「すべてのリモートおよび管理者アクセスに MFA を適用」
-      3 つの義務にまたがる 6 つの要件を満たす
-ギャップアセスメント: 41 件が実装済み、15 件が一部実装、9 件が未実装
-是正計画: 24 項目、オーナーと期限を設定し、毎月追跡
-証拠: 統制ごとの共有リポジトリで管理し、四半期ごとに更新
+Scope (year 1): online store, prescription DB, payment flow, support desk
+Roles: CEO accountable; CISO runs program; system owners own controls;
+       internal audit tests twice a year; risk committee meets monthly
+Obligations register:
+  - Health data rules (regulator)      -> 18 requirements
+  - Card industry standard (processor) -> 40 requirements
+  - Data protection law                -> 12 requirements
+  - Client contract clauses            -> 9 requirements
+Common control set: 65 controls mapped to NIST CSF 2.0
+  Example: C-12 "MFA on all remote and admin access"
+           satisfies 6 requirements across 3 obligations
+Gap assessment: 41 in place, 15 partial, 9 missing
+Remediation: 24 items, owners and dates, tracked monthly
+Evidence: shared repository per control, refreshed each quarter
 ```
 
 ### 3 つの要求への回答
@@ -108,25 +124,29 @@ GRC アナリストの計画は次のとおりです。
 
 以前は、IT チームが暗号化に関する同じ質問に年に 3 回、3 通りの形式で回答していました。現在は統制 C-07 の証拠を 1 つ保管し、四半期ごとに更新するだけです。節約できた時間は、一部実装にとどまっていた 15 件の統制を完成させるために使われています。
 
-## よくある落とし穴
+:::predict 年次コンプライアンス監査に合格した直後、未承認のシャドーAIツールから顧客記録が流出しました。これはどのギャップを示しますか。
+コンプライアンスは特定時点での特定基準への適合を確認するものであり、新たなリスクや未承認ツールに対する完全な保護を保証しません。
+:::
 
+:::warning コンプライアンスのチェックリストを完全なセキュリティとみなさない
 - **コンプライアンスをセキュリティそのものだとみなすこと。** 監査に合格しても、組織が直面する脅威から安全であるとは限りません。
 - **義務ごとに別々のスプレッドシートを使い**、作業の重複や回答の矛盾を生むこと。
 - **統制やリスクに名前付きのオーナーを設定しないこと。**
 - **監査の直前になって初めて証拠を収集すること。** これでは情報が古くなり、大きな負担になります。
 - **義務を一覧化する際に契約上の義務を忘れること。**
+:::
 
-## 試験のポイント
-
+:::exam-lens ガバナンスの監督と日常の実行を切り分ける
 - ガバナンス、リスク管理、コンプライアンスがどのように関連しているかを説明できること。
 - GRC プログラム計画の手順（適用範囲と役割、義務、フレームワークと統制、評価、監視）を説明できること。
 - 統制マッピングとは何か、またなぜ 1 つの統制で多くの要件を満たせるのかを説明できること。
 - コンプライアンスにおける証拠、テスト、報告の役割を認識できること。
 
-## まとめ
+主なポイント:
 
 - GRC はガバナンス、リスク管理、コンプライアンスを 1 つのプログラムに統合します。
 - まず適用範囲、役割、および義務の一覧を定めることから始めます。
 - 要件をフレームワークに基づく共通統制セットにマッピングします。
 - リスクとギャップを評価し、オーナーと期限を定めて是正します。
 - 証拠を最新の状態に保ち、統制をテストし、経営層へ報告します。
+:::

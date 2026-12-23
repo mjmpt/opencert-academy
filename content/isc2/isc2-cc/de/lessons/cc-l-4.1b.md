@@ -1,16 +1,30 @@
 ---
 id: cc-l-4.1b
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-4.1
 lang: de
-title: "Netzwerkbedrohungen und Abwehr: DDoS, Man-in-the-Middle, Malware, IDS und IPS"
-summary: "Die häufigsten Angriffe auf Netzwerke und angeschlossene Systeme (Denial of Service, Man-in-the-Middle, Spoofing, Malware und physische Angriffe) sowie die Abwehrmaßnahmen zu ihrer Erkennung oder Verhinderung: IDS, IPS, Antimalware, Filterung und Monitoring."
+title: 'Netzwerkbedrohungen und Abwehr: DDoS, Man-in-the-Middle, Malware, IDS und IPS'
+summary: 'Die häufigsten Angriffe auf Netzwerke und angeschlossene Systeme (Denial of Service, Man-in-the-Middle, Spoofing, Malware und physische Angriffe) sowie die Abwehrmaßnahmen zu ihrer Erkennung oder Verhinderung: IDS, IPS, Antimalware, Filterung und Monitoring.'
+sources:
+- url: https://csrc.nist.gov/glossary/term/intrusion_detection_system
+  title: Intrusion detection system (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - intrusion detection system
+- url: https://csrc.nist.gov/glossary/term/firewall
+  title: Firewall (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - firewall
 ---
 
-## Szenario
-
+:::brief IDS meldet Portscans und verdächtigen ausgehenden Verkehr
 Am Black Friday wird die Website eines Online-Elektronikhändlers extrem langsam. Der Datenverkehr beträgt das 40-Fache des Normalwerts und stammt von Tausenden Adressen. In derselben Woche verbindet sich ein Vertriebsmitarbeiter im Hotel mit einem kostenlosen WLAN namens „Hotel_Guest_Free“ und stellt später fest, dass sein E-Mail-Passwort geändert wurde. Außerdem meldet das Endpunktwerkzeug auf einem Lager-PC eine Datei, die Netzlaufwerke verschlüsselt. Das Sicherheitsteam muss der Geschäftsleitung jeden Angriff erklären und darlegen, welche Abwehrmaßnahmen ihn verhindert oder erkannt hätten.
+:::
 
-## Was Sie wissen müssen
+## DDoS, MitM, Malware, IDS und IPS voneinander abgrenzen
 
 ### Denial of Service
 
@@ -74,7 +88,77 @@ Angreifer nutzen KI, um überzeugendes Phishing zu formulieren und Scans zu auto
 
 Manche Angriffe kommen ohne Malware aus. Ein Angreifer kann ein kleines Gerät an eine freie Netzwerkdose in einem Besprechungsraum anschließen oder einen unbefugten WLAN-Zugangspunkt (Rogue Access Point) installieren. Port Security, NAC und regelmäßige WLAN-Scans erkennen oder blockieren solche Angriffe.
 
-## So funktioniert es in der Praxis
+```oca-lab
+{
+  "id": "cc-l-4-1b-firewall-policy",
+  "type": "policy",
+  "title": "Bewertung von Perimeter-Firewall-Regeln",
+  "prompt": "Konfigurieren Sie die minimalen Regeln, damit externe Clients HTTPS (443) erreichen, während Telnet (23) und direkter Datenbankzugriff (5432) blockiert werden.",
+  "trademark": "Browser-Simulation gemäß dem ISC2 Certified in Cybersecurity (CC) Exam Outline. ISC2 und Certified in Cybersecurity sind Marken von ISC2, Inc. OpenCert Academy steht in keiner Verbindung zu ISC2.",
+  "rules": [
+    {
+      "id": "allow-https-web",
+      "effect": "ALLOW",
+      "subject": "internet_client",
+      "action": "tcp:443",
+      "resource": "dmz/web-gateway",
+      "enabled": true
+    },
+    {
+      "id": "allow-telnet-legacy",
+      "effect": "ALLOW",
+      "subject": "internet_client",
+      "action": "tcp:23",
+      "resource": "dmz/web-gateway",
+      "enabled": true
+    },
+    {
+      "id": "deny-telnet-edge",
+      "effect": "DENY",
+      "subject": "internet_client",
+      "action": "tcp:23",
+      "resource": "dmz/web-gateway",
+      "enabled": false
+    },
+    {
+      "id": "deny-direct-db",
+      "effect": "DENY",
+      "subject": "internet_client",
+      "action": "tcp:5432",
+      "resource": "internal/customer-db",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "Externer Client verbindet sich über TCP 443 mit dem Web-Gateway",
+      "subject": "internet_client",
+      "action": "tcp:443",
+      "resource": "dmz/web-gateway",
+      "expect": "ALLOW",
+      "explain": "HTTPS-Verkehr zum DMZ-Web-Gateway ist ausdrücklich erlaubt."
+    },
+    {
+      "label": "Externer Client versucht Telnet auf TCP 23",
+      "subject": "internet_client",
+      "action": "tcp:23",
+      "resource": "dmz/web-gateway",
+      "expect": "DENY",
+      "explain": "Aktivieren Sie deny-telnet-edge oder deaktivieren Sie allow-telnet-legacy."
+    },
+    {
+      "label": "Externer Client versucht direkten Datenbankzugriff auf TCP 5432",
+      "subject": "internet_client",
+      "action": "tcp:5432",
+      "resource": "internal/customer-db",
+      "expect": "DENY",
+      "explain": "Direkter Internetzugriff auf interne Datenbanken muss gesperrt bleiben."
+    }
+  ]
+}
+```
+
+## Erkennungs- und Blockierregeln am Netzwerkübergang abstimmen
 
 Die Erklärung des Teams für die Geschäftsleitung:
 
@@ -99,25 +183,29 @@ Das Netzwerkteam betreibt das neue System zunächst einen Monat lang im IDS-Modu
 
 Außerdem führt das Team einen geplanten Test mit dem DDoS-Schutzanbieter durch und bestätigt, dass der Verkehr innerhalb weniger Minuten zum Scrubbing-Dienst umgeleitet wird und der Shop erreichbar bleibt.
 
-## Häufige Fehler
+:::predict Was ist der wesentliche betriebliche Unterschied zwischen IDS und IPS?
+Ein IDS überwacht passiv und warnt, während ein IPS inline arbeitet und schädlichen Verkehr aktiv blockieren kann.
+:::
 
+:::warning Passive Erkennung nicht mit aktiver Blockierung verwechseln
 - **IDS und IPS verwechseln.** Ein IDS meldet, ein IPS blockiert inline.
 - **Annehmen, eine Firewall allein stoppe DDoS.** Große Datenfluten sättigen die Leitung bereits vor der Firewall.
 - **Jede Schadsoftware als Virus bezeichnen.** Kennen Sie Wurm, Trojaner, Ransomware und Rootkit.
 - **Voraussetzen, HTTPS-Websites seien immer sicher.** Auch eine Phishing-Seite kann ein gültiges Zertifikat besitzen.
 - **Sich nur auf Signaturen verlassen**, da diese neue Angriffe übersehen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Passende Abwehr für jedes Netzwerkangriffsmuster wählen
 - DoS- und DDoS-Angriffe sowie deren Abwehr beschreiben.
 - MITM-Angriffe wie Evil Twin, ARP-Spoofing und DNS-Spoofing beschreiben.
 - Malware-Arten anhand ihres Verhaltens unterscheiden.
 - IDS und IPS, netzwerk- und hostbasierte Systeme sowie Signatur- und Anomalieerkennung voneinander abgrenzen.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - DDoS nutzt viele Quellen, um die Verfügbarkeit zu überlasten; Cloud-Schutz und CDNs helfen.
 - MITM-Angreifer schalten sich zwischen Parteien; Verschlüsselung und Authentifizierung schützen.
 - Malware-Typen unterscheiden sich darin, wie sie sich verbreiten und wie sie wirken.
 - IDS erkennt, IPS verhindert inline; Signatur- und Anomalieverfahren ergänzen sich.
 - Ein SIEM korreliert Protokolle aus vielen Quellen zu aussagekräftigen Warnmeldungen.
+:::

@@ -1,16 +1,31 @@
 ---
 id: cc-l-5.4
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-5.4
 lang: es
-title: "Protección de activos: inventario, propiedad, seguridad física y manejo seguro"
-summary: "Cómo una organización protege sus activos: construir y mantener un inventario, asignar responsables, valorar y clasificar los activos, protegerlos físicamente (instalaciones, salas, dispositivos) y manejarlos de forma segura desde la compra hasta la baja."
+title: 'Protección de activos: inventario, propiedad, seguridad física y manejo seguro'
+summary: 'Cómo una organización protege sus activos: construir y mantener un inventario, asignar responsables, valorar y clasificar los activos, protegerlos físicamente (instalaciones, salas, dispositivos) y manejarlos de forma segura desde la compra hasta la baja.'
+sources:
+- url: https://csrc.nist.gov/glossary/term/asset
+  title: Asset (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - asset
+- url: https://www.nist.gov/cyberframework
+  title: Cybersecurity Framework (NIST)
+  checked: 2026-11-24
+  expect:
+  - cybersecurity framework
 ---
 
-## Escenario
-
+:::brief Discos retirados de servidores esperan una eliminación segura
 Una consultora de ingeniería no puede responder la pregunta de auditoría de un cliente: "¿Cuántas laptops contienen los datos de nuestros proyectos, y dónde están?" Finanzas tiene una lista de compras, TI tiene un directorio de computadoras, y el área de instalaciones tiene otra lista separada de credenciales de acceso al edificio. Durante la auditoría, se encuentra una laptop en un taxi sin registro de a quién pertenecía, y la puerta de la sala de servidores está abierta sostenida por un extintor. El director general le pide al responsable de seguridad poner bajo control la protección de activos.
+:::
 
-## Lo que necesita saber
+## Proteger activos con inventario, propiedad, seguridad física y baja
+
 ### Qué es un activo
 
 Un **activo** es cualquier cosa de valor para la organización: hardware (laptops, servidores, teléfonos, dispositivos de red), software y licencias, datos, recursos en la nube, instalaciones, personas e incluso la reputación. No se puede proteger lo que no se sabe que se tiene, así que la gestión de activos es la base de muchos otros controles. El Marco de Ciberseguridad de NIST ubica la gestión de activos al inicio de su función **Identificar**.
@@ -73,7 +88,55 @@ Los activos pueden verse comprometidos antes de llegar. Comprar hardware y softw
 
 El software también es un activo. Llevar el registro del software instalado y de las licencias ayuda a encontrar programas no aprobados o sin soporte que ya no reciben actualizaciones de seguridad, y evita riesgos legales por copias sin licencia.
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "cc-l-5-4-asset-disposal",
+  "type": "branch",
+  "title": "Seleccionar una ruta segura de eliminación de almacenamiento",
+  "prompt": "Finanzas retira tres discos cifrados que contuvieron registros confidenciales de nómina. Decida cómo gestionarlos.",
+  "trademark": "Simulación en navegador alineada con el esquema oficial del examen ISC2 Certified in Cybersecurity (CC). ISC2 y Certified in Cybersecurity son marcas comerciales de ISC2, Inc. OpenCert Academy no está afiliada a ISC2.",
+  "start": "classify",
+  "nodes": {
+    "classify": {
+      "prompt": "Los discos contienen datos confidenciales y no se reutilizarán. ¿Qué debe guiar la eliminación?",
+      "choices": [
+        {
+          "label": "Seguir la política de clasificación con saneamiento aprobado o destrucción física y conservar constancia",
+          "next": "inventory",
+          "verdict": "best",
+          "outcome": "Los datos quedan irrecuperables con registro auditable",
+          "explain": "La fuerza de la eliminación debe coincidir con la sensibilidad de los datos y generar evidencia."
+        },
+        {
+          "label": "Dar formato rápido y depositar los discos en el reciclaje estándar",
+          "verdict": "avoid",
+          "outcome": "Los registros confidenciales pueden seguir siendo recuperables",
+          "explain": "Un formato estándar no sanea de forma segura los soportes sensibles."
+        }
+      ]
+    },
+    "inventory": {
+      "prompt": "El proveedor entrega un certificado de destrucción. ¿Qué cierra el ciclo de vida del activo?",
+      "choices": [
+        {
+          "label": "Actualizar el inventario de activos y adjuntar el certificado para retención de auditoría",
+          "verdict": "best",
+          "outcome": "La propiedad, el estado de baja y la evidencia quedan alineados",
+          "explain": "Un inventario preciso demuestra que los activos retirados ya no están expuestos."
+        },
+        {
+          "label": "Dejar los discos marcados como activos en la hoja de inventario",
+          "verdict": "avoid",
+          "outcome": "Los auditores no pueden conciliar activos físicos con registros",
+          "explain": "El inventario debe reflejar el estado real hasta la desactivación final."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Ajustar el método de saneamiento a la sensibilidad y reutilización
 
 El plan del responsable de seguridad:
 
@@ -102,25 +165,29 @@ Dos meses después, el registro muestra 142 laptops, de las cuales 37 tienen sin
 
 La conciliación encuentra nueve dispositivos en la red que no están en el registro, entre ellos un NAS personal que un equipo compró para compartir archivos grandes. Se reemplaza por un recurso compartido aprobado y administrado.
 
-## Errores comunes
+:::predict ¿Por qué no basta vaciar la papelera del sistema operativo antes de donar un portátil retirado?
+El borrado simple suele dejar los datos recuperables en el disco; antes de reutilizar o desechar hace falta saneamiento o destrucción segura.
+:::
 
+:::warning No desechar dispositivos retirados con un borrado simple de archivos
 - **Listas separadas** en finanzas, TI e instalaciones que nunca coinciden.
 - **Activos sin responsable.**
 - **Olvidar los activos de nube y de software** en el inventario.
 - **Controles digitales fuertes pero controles físicos débiles**, como puertas de sala de servidores abiertas.
 - **Actualizar el inventario una sola vez al año.**
+:::
 
-## Enfoque del examen
-
+:::exam-lens Elegir controles físicos y métodos de eliminación por activo
 - Explicar por qué un inventario de activos es fundamental y qué registra.
 - Describir la propiedad, la valoración y la clasificación de los activos.
 - Describir los controles de seguridad física para instalaciones, salas y dispositivos.
 - Describir el manejo seguro a lo largo del ciclo de vida del activo, incluidas la pérdida y la eliminación.
 
-## Resumen
+Puntos clave:
 
 - Los activos incluyen hardware, software, datos, recursos en la nube, instalaciones y personas.
 - Un inventario preciso, automatizado y conciliado sustenta los demás controles.
 - Los responsables deciden la clasificación y aceptan el riesgo.
 - Los controles físicos se superponen: perímetro, acceso, áreas seguras, entorno y dispositivos.
 - Maneje los activos de forma segura desde la compra hasta la eliminación sanitizada.
+:::

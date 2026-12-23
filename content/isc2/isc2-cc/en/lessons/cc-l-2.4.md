@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Board asks for security metrics that prove risk reduction
 A software company's security team sends the board a monthly report with 40 numbers: firewall blocks, antivirus detections, emails scanned. The board chair says: "I read it every month and I still don't know if we are getting safer." Then a vulnerability that had been open for 200 days is exploited. The security manager is asked to redesign the report so it shows whether controls work and where the risk is rising, in one page.
+:::
 
-## What you need to know
+## Select meaningful KPIs, KRIs, and operational metrics
 
 ### Why measure
 
@@ -102,7 +102,7 @@ Dashboards often use red, amber and green against thresholds, but each colour ne
 
 Metrics work best when teams use them to find and fix problems. If a department is punished for a low phishing report rate, it may stop reporting at all. Present metrics as shared goals, discuss the reasons behind bad numbers and agree actions with owners.
 
-## How it works in practice
+## Tailor reporting to executives versus technical teams
 
 The security manager's new one-page report:
 
@@ -130,25 +130,31 @@ The chair sees that patching is improving but has not hit target, and that old c
 
 "Firewall blocks per month" is removed. It rose and fell with internet noise, and no decision ever depended on it. The detail stays available to the network team, who use it for tuning.
 
-## Common pitfalls
+Pair every lagging indicator, such as the number of security incidents closed last quarter, with a leading indicator that shows whether exposure is shrinking today. Examples include the percentage of internet-facing assets covered by automated scanning or the share of privileged accounts protected by phishing-resistant MFA. Document the data source, measurement window, and owner for each metric so debates focus on fixing risk rather than arguing over spreadsheets. Consistent definitions across quarters help executives spot real improvement trends and decide where the next security investment delivers measurable value.
 
+:::predict Which is more useful to measure patching effectiveness: total patches deployed or percentage of critical exposures patched within SLA?
+Percentage of critical exposures patched within SLA is stronger because it measures risk reduction against an agreed target, not raw activity volume.
+:::
+
+:::warning Avoid vanity metrics that hide unresolved exposure
 - **Reporting what is easy to count** instead of what shows risk or effectiveness.
 - **No targets or baselines**, so numbers have no meaning.
 - **Too many metrics** for executives.
 - **Collecting numbers nobody acts on.**
 - **Changing how a metric is measured** without noting it, breaking the trend.
+:::
 
-## Exam focus
-
+:::exam-lens Choose metrics that link controls to business outcomes
 - Distinguish measures, metrics, KPIs and KRIs.
 - Recognize implementation, effectiveness and impact measures.
 - Describe qualities of good metrics and the need for baselines and targets.
 - Choose suitable metrics and reports for different audiences.
 
-## Summary
+Key takeaways:
 
 - Measurement shows whether controls are in place, effective and worth their cost.
 - KPIs track performance; KRIs warn of rising risk.
 - Good metrics are specific, consistent, owned and linked to decisions.
 - Baselines, targets and trends give numbers meaning.
 - Report a few business-relevant metrics to leaders and details to teams.
+:::

@@ -10,19 +10,19 @@ origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/glossary/term/risk
     title: "Risk (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["risk"]
   - url: https://csrc.nist.gov/glossary/term/risk_assessment
     title: "Risk assessment (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["risk assessment"]
   - url: https://csrc.nist.gov/glossary/term/risk_tolerance
     title: "Risk tolerance (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["risk tolerance"]
   - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
     title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["risk assessments"]
 review:
   expert: { by: "", date: "" }
@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Unpatched vendor server forces a documented risk decision
 A regional bakery chain with 12 shops takes online orders through a web shop run on one rented server. The owner has a small IT budget and a long list of worries from a recent industry newsletter: ransomware, card fraud, a fire at the head office, a disgruntled employee, a failing laptop. The new IT coordinator cannot fix everything at once. They are asked to produce a ranked list for the next board meeting: which risks matter most, and what to do about each one.
+:::
 
-## What you need to know
+## Connect assets, threats, vulnerabilities, likelihood, and impact
 
 ### The vocabulary of risk
 
@@ -89,7 +89,55 @@ New AI tools add risks to the register: staff pasting confidential recipes into 
 
 Every risk in the register needs a **risk owner**: a manager with the authority and budget to decide on treatment. Security staff advise and measure, but the business owner of the asset decides. When the bakery's web shop risk is rated high, the head of online sales owns it, not the IT coordinator.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "cc-l-1-2-risk-treatment",
+  "type": "branch",
+  "title": "Select a risk treatment for an exposed legacy service",
+  "prompt": "A business unit relies on an unpatched reporting server with known high-impact vulnerabilities. Evaluate the risk treatment options.",
+  "trademark": "Browser simulation aligned to the ISC2 Certified in Cybersecurity (CC) exam outline. ISC2 and Certified in Cybersecurity are trademarks of ISC2, Inc. OpenCert Academy is not affiliated with ISC2.",
+  "start": "assess",
+  "nodes": {
+    "assess": {
+      "prompt": "The vendor patch is delayed by 60 days. Which option reduces likelihood immediately without halting payroll reporting?",
+      "choices": [
+        {
+          "label": "Mitigate with network isolation, restricted access, and enhanced monitoring",
+          "next": "residual",
+          "verdict": "best",
+          "outcome": "Exposure drops while payroll reporting continues during the transition",
+          "explain": "Mitigation applies compensating controls to reduce likelihood or impact."
+        },
+        {
+          "label": "Accept the risk informally without management sign-off",
+          "verdict": "avoid",
+          "outcome": "High-impact exposure stays undocumented and unapproved",
+          "explain": "Risk acceptance requires formal approval by authorized leadership against risk appetite."
+        }
+      ]
+    },
+    "residual": {
+      "prompt": "Compensating controls are active, but some risk remains. What must the team record next?",
+      "choices": [
+        {
+          "label": "Document residual risk, owner, and a review date for the patch",
+          "verdict": "best",
+          "outcome": "Leadership tracks the remaining risk and closure plan transparently",
+          "explain": "Residual risk always remains after controls and must be formally tracked."
+        },
+        {
+          "label": "Close the risk ticket permanently because a firewall rule was added",
+          "verdict": "avoid",
+          "outcome": "The team loses visibility of the unpatched vulnerability",
+          "explain": "Compensating controls reduce risk but do not remove the need to monitor and remediate."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Document risk treatment options and residual risk
 
 The IT coordinator builds a short risk register for the board:
 
@@ -112,25 +160,35 @@ The board asks why card data is "avoid" rather than "mitigate". The coordinator 
 
 Even after patching and backups, ransomware remains possible. The coordinator records the residual risk as medium and adds cyber insurance, then schedules a restore test to check the backups would really work.
 
-## Common pitfalls
+### Make the register reviewable
 
+A risk register is useful only when another manager can understand why a rating and treatment were chosen. For the bakery server, write the asset and business service first, then name the threat, the weakness, the period being considered, and the plausible harm. Add the evidence behind the likelihood rating, such as the vendor's patch notice or the last restore-test result. Separate observed facts from estimates. A high-impact rating should describe a consequence the business recognizes, such as an unavailable ordering service or exposure of customer details, rather than only saying “serious.”
+
+The risk owner should then record the decision and the residual risk. If isolation is the interim mitigation while a patch is unavailable, state which network paths are blocked, who approved the exception, when the patch will be reconsidered, and what event triggers an earlier review. A restore test checks whether the backup control works; an insurance policy covers only specified financial losses and does not restore service or remove the vulnerability. Review the register after a material system change, a failed test, a new vendor notice, or a business change that alters the asset's value. This turns the list into a decision record with evidence and a next step, not a one-time ranking exercise.
+
+:::predict A company buys cyber insurance to cover financial losses from a ransomware outage. Which risk treatment is that, and does it eliminate the vulnerability?
+That is risk transfer (sharing). It shifts part of the financial impact but does not eliminate the underlying vulnerability or operational disruption.
+:::
+
+:::warning Avoid treating risk acceptance as ignoring a finding
 - **Confusing threat and vulnerability.** The threat is the attacker or event. The vulnerability is the weakness.
 - **Thinking transfer removes the risk.** Insurance covers money, not reputation or downtime.
 - **Accepting by default.** Acceptance must be a documented decision by an authorized person.
 - **Aiming for zero risk.** Residual risk always remains.
 - **Doing one assessment and never updating it.**
+:::
 
-## Exam focus
-
+:::exam-lens Pick the risk treatment option that matches business appetite
 - Define asset, threat, vulnerability, likelihood, impact and risk.
 - Describe the steps of a risk assessment and qualitative versus quantitative methods.
 - Choose between mitigate, transfer, avoid and accept for a scenario.
 - Explain risk appetite, risk tolerance and residual risk.
 
-## Summary
+Key takeaways:
 
 - Risk combines likelihood and impact of a threat exploiting a vulnerability in an asset.
 - Assessments identify, rate and prioritize risks.
 - Treatments are mitigate, transfer, avoid and accept.
 - Appetite and tolerance, set by leadership, guide which risks need action.
 - Residual risk remains and is tracked in a risk register.
+:::

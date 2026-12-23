@@ -1,16 +1,30 @@
 ---
 id: cc-l-2.4
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-2.4
 lang: de
-title: "Wirksamkeit der Cybersicherheit messen: Metriken, KPIs und Berichterstattung"
-summary: "Wie Sie erkennen, ob Sicherheitskontrollen wirken: nützliche Metriken auswählen, den Unterschied zwischen Messwerten, KPIs und KRIs verstehen, Datenquellen nutzen, Zielwerte und Baselines setzen und Ergebnisse in Geschäftssprache an die Leitung berichten."
+title: 'Wirksamkeit der Cybersicherheit messen: Metriken, KPIs und Berichterstattung'
+summary: 'Wie Sie erkennen, ob Sicherheitskontrollen wirken: nützliche Metriken auswählen, den Unterschied zwischen Messwerten, KPIs und KRIs verstehen, Datenquellen nutzen, Zielwerte und Baselines setzen und Ergebnisse in Geschäftssprache an die Leitung berichten.'
+sources:
+- url: https://csrc.nist.gov/glossary/term/metrics
+  title: Metrics (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - metrics
+- url: https://csrc.nist.gov/pubs/sp/800/55/v1/final
+  title: SP 800-55 Vol. 1, Measurement Guide for Information Security (NIST)
+  checked: 2026-11-24
+  expect:
+  - measurement
 ---
 
-## Szenario
-
+:::brief Vorstand verlangt Sicherheitsmetriken, die Risikominderung belegen
 Das Sicherheitsteam eines Softwareunternehmens schickt dem Vorstand jeden Monat einen Bericht mit 40 Zahlen: Firewall-Blockierungen, Antivirus-Erkennungen, gescannte E-Mails. Die Vorstandsvorsitzende sagt: „Ich lese das jeden Monat und weiß immer noch nicht, ob wir sicherer werden.“ Kurz darauf wird eine Schwachstelle ausgenutzt, die seit 200 Tagen offen war. Der Sicherheitsmanager erhält den Auftrag, den Bericht so umzugestalten, dass er auf einer Seite zeigt, ob Kontrollen funktionieren und wo Risiken steigen.
+:::
 
-## Was Sie wissen müssen
+## Aussagekräftige KPIs, KRIs und Betriebsmetriken auswählen
 
 ### Warum gemessen wird
 
@@ -86,7 +100,7 @@ Dashboards nutzen oft Ampelfarben (Rot, Gelb, Grün) anhand von Schwellenwerten,
 
 Metriken wirken am besten, wenn Teams sie nutzen, um Probleme zu finden und zu lösen. Wird eine Abteilung für eine niedrige Phishing-Melderate bestraft, hört sie womöglich ganz auf zu melden. Stellen Sie Metriken als gemeinsame Ziele dar, besprechen Sie die Ursachen schwacher Werte und vereinbaren Sie Maßnahmen mit den Verantwortlichen.
 
-## So funktioniert es in der Praxis
+## Berichte für Leitungsebene und Technik passend zuschneiden
 
 Der neue einseitige Bericht des Sicherheitsmanagers:
 
@@ -114,25 +128,29 @@ Die Vorsitzende sieht, dass sich das Patching verbessert, das Ziel aber noch nic
 
 Die Kennzahl „Firewall-Blockierungen pro Monat“ wird gestrichen. Sie schwankte mit dem allgemeinen Hintergrundrauschen im Internet, und keine einzige Entscheidung hing jemals davon ab. Die Detaildaten bleiben für das Netzwerkteam verfügbar, das sie zur Feinabstimmung nutzt.
 
-## Häufige Fehler
+:::predict Was misst Patch-Wirksamkeit besser: Gesamtzahl installierter Patches oder Anteil kritischer Lücken innerhalb des SLA?
+Der Anteil kritischer Lücken innerhalb des SLA ist aussagekräftiger, weil er echte Risikominderung statt bloßer Aktivität misst.
+:::
 
+:::warning Aussagelose Kennzahlen vermeiden, die offene Risiken verdecken
 - **Das berichten, was leicht zu zählen ist**, statt das, was Risiko oder Wirksamkeit zeigt.
 - **Keine Zielwerte oder Baselines festlegen**, sodass Zahlen keine Aussagekraft haben.
 - **Zu viele Metriken** für die Geschäftsleitung präsentieren.
 - **Zahlen sammeln, auf die niemand reagiert.**
 - **Die Messmethode ändern**, ohne dies zu vermerken, wodurch der Trend unbrauchbar wird.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Metriken wählen, die Kontrollen mit Geschäftszielen verknüpfen
 - Messwerte, Metriken, KPIs und KRIs voneinander unterscheiden.
 - Umsetzungs-, Wirksamkeits- und Auswirkungsmesswerte erkennen.
 - Merkmale guter Metriken sowie die Bedeutung von Baselines und Zielwerten beschreiben.
 - Geeignete Metriken und Berichtsformen für unterschiedliche Zielgruppen auswählen.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - Messungen zeigen, ob Kontrollen vorhanden, wirksam und wirtschaftlich sind.
 - KPIs verfolgen die Leistung; KRIs warnen vor steigenden Risiken.
 - Gute Metriken sind spezifisch, konsistent, eindeutig zugeordnet und mit Entscheidungen verknüpft.
 - Baselines, Zielwerte und Trends verleihen Zahlen Bedeutung.
 - Berichten Sie wenige geschäftsrelevante Kennzahlen an die Leitung und Details an technische Teams.
+:::

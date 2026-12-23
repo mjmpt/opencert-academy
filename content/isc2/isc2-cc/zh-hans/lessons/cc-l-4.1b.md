@@ -1,16 +1,32 @@
 ---
 id: cc-l-4.1b
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.1]
 lang: zh-hans
 title: "网络威胁与防御：DDoS、中间人攻击、恶意软件、IDS 与 IPS"
 summary: "针对网络及其主机的常见攻击（拒绝服务、中间人攻击、欺骗、恶意软件与旁路手段），以及用于检测或阻断这些攻击的防御措施：IDS、IPS、反恶意软件、过滤与监控。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/intrusion_detection_system
+    title: "Intrusion detection system (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["intrusion detection system"]
+  - url: https://csrc.nist.gov/glossary/term/firewall
+    title: "Firewall (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief IDS对端口扫描和可疑外联发出告警
 在"黑色星期五"当天，一家在线电子产品商店的网站变得极其缓慢，访问流量达到了平时的 40 倍，且来自数千个不同地址。同一周，一名销售代表在酒店连接了名为 "Hotel_Guest_Free" 的免费 Wi-Fi，随后发现自己的邮箱密码遭到篡改。此外，仓库一台 PC 上的终端安全工具告警称，有文件正在加密共享驱动器。安全团队必须向管理层解释每起攻击的原理，并说明哪些防御措施本可以阻止或检测到这些攻击。
+:::
 
-## 核心知识
+## 区分DDoS、MitM、恶意软件、IDS与IPS行为
 
 ### 拒绝服务
 
@@ -74,9 +90,79 @@ summary: "针对网络及其主机的常见攻击（拒绝服务、中间人攻�
 
 有些攻击并不需要恶意软件。攻击者可以直接将小型设备插入会议室的空闲网络端口，或架设流氓 Wi-Fi 接入点。端口安全、NAC 以及定期无线扫描能够检测或阻断此类威胁。
 
-## 实践运作方式
+```oca-lab
+{
+  "id": "cc-l-4-1b-firewall-policy",
+  "type": "policy",
+  "title": "边界防火墙规则评估",
+  "prompt": "启用最小规则，使外部客户端能访问Web网关的HTTPS(443)，同时阻断旧版Telnet(23)和来自互联网的直接数据库访问(5432)。",
+  "trademark": "依据 ISC2 Certified in Cybersecurity (CC) 考试大纲构建的浏览器模拟。ISC2 与 Certified in Cybersecurity 为 ISC2, Inc. 的商标。OpenCert Academy 与 ISC2 无关联。",
+  "rules": [
+    {
+      "id": "allow-https-web",
+      "effect": "ALLOW",
+      "subject": "internet_client",
+      "action": "tcp:443",
+      "resource": "dmz/web-gateway",
+      "enabled": true
+    },
+    {
+      "id": "allow-telnet-legacy",
+      "effect": "ALLOW",
+      "subject": "internet_client",
+      "action": "tcp:23",
+      "resource": "dmz/web-gateway",
+      "enabled": true
+    },
+    {
+      "id": "deny-telnet-edge",
+      "effect": "DENY",
+      "subject": "internet_client",
+      "action": "tcp:23",
+      "resource": "dmz/web-gateway",
+      "enabled": false
+    },
+    {
+      "id": "deny-direct-db",
+      "effect": "DENY",
+      "subject": "internet_client",
+      "action": "tcp:5432",
+      "resource": "internal/customer-db",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "外部客户端通过TCP 443连接Web网关",
+      "subject": "internet_client",
+      "action": "tcp:443",
+      "resource": "dmz/web-gateway",
+      "expect": "ALLOW",
+      "explain": "明确允许访问DMZ Web网关的HTTPS流量。"
+    },
+    {
+      "label": "外部客户端尝试TCP 23上的Telnet连接",
+      "subject": "internet_client",
+      "action": "tcp:23",
+      "resource": "dmz/web-gateway",
+      "expect": "DENY",
+      "explain": "启用 deny-telnet-edge（或禁用 allow-telnet-legacy）以阻断明文管理访问。"
+    },
+    {
+      "label": "外部客户端尝试TCP 5432直连数据库",
+      "subject": "internet_client",
+      "action": "tcp:5432",
+      "resource": "internal/customer-db",
+      "expect": "DENY",
+      "explain": "必须继续拒绝来自互联网对内部数据库的直接访问。"
+    }
+  ]
+}
+```
 
-安全团队向管理层提交的说明如下：
+## Tune detection and blocking rules at the network edge
+
+The team's explanation to management:
 
 ```text
 Black Friday slowdown: application-layer DDoS from a botnet
@@ -99,25 +185,29 @@ Monitoring: IDS on the internet edge, IPS mode after tuning; SIEM rules
 
 团队还与 DDoS 防护服务商开展了计划内的演练，确认流量能够在数分钟内切换至清洗服务，且在线商店始终保持可访问状态。
 
-## 常见误区
+:::predict IDS与IPS在运行上的核心区别是什么？
+IDS被动监测并发出告警，IPS串联部署在流量路径上可主动阻断或丢弃恶意流量。
+:::
 
+:::warning 避免将被动检测与主动防御混淆
 - **混淆 IDS 与 IPS。**IDS 负责告警，IPS 负责串联阻断。
 - **认为仅靠防火墙就能阻止 DDoS。**大规模泛洪流量在到达防火墙之前就已经占满了链路带宽。
 - **把所有恶意软件都统称为病毒。**需要区分蠕虫、木马、勒索软件和 Rootkit。
 - **假设使用 HTTPS 的网站一定安全。**钓鱼网站同样可以拥有有效的数字证书。
 - **仅依赖特征检测**，这会导致漏掉新型攻击。
+:::
 
-## 考试重点
-
+:::exam-lens 为各类网络攻击模式选择合适的防御机制
 - 描述 DoS 与 DDoS 攻击及其防御措施。
 - 描述邪恶双胞胎、ARP 欺骗和 DNS 欺骗等 MITM 攻击。
 - 根据行为特征识别不同类型的恶意软件。
 - 区分 IDS 与 IPS、基于网络与基于主机，以及特征检测与异常检测。
 
-## 总结
+核心要点:
 
 - DDoS 利用大量攻击源耗尽可用性，云防护和 CDN 有助于抵御。
 - MITM 攻击者潜伏在通信双方之间，加密与身份认证是核心防御手段。
 - 不同类型的恶意软件在传播方式和破坏行为上各有差异。
 - IDS 负责检测，IPS 负责串联预防；特征检测与异常检测互为补充。
 - SIEM 关联多源日志，形成有价值的告警。
+:::

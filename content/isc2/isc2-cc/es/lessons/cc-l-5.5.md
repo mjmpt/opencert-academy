@@ -1,16 +1,41 @@
 ---
 id: cc-l-5.5
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-5.5
 lang: es
-title: "Pruebas de seguridad: escaneos de vulnerabilidades, pruebas de penetración, auditorías y red teaming de IA"
-summary: "Cómo comprueban las organizaciones que sus controles funcionan: evaluación y escaneo de vulnerabilidades, pruebas de penetración y sus reglas de compromiso, auditorías y evaluaciones, revisiones de código y configuración, y red teaming de sistemas de IA frente a riesgos como la inyección de instrucciones."
+title: 'Pruebas de seguridad: escaneos de vulnerabilidades, pruebas de penetración, auditorías y red teaming de IA'
+summary: 'Cómo comprueban las organizaciones que sus controles funcionan: evaluación y escaneo de vulnerabilidades, pruebas de penetración y sus reglas de compromiso, auditorías y evaluaciones, revisiones de código y configuración, y red teaming de sistemas de IA frente a riesgos como la inyección de instrucciones.'
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-24
+  expect:
+  - security testing
+- url: https://csrc.nist.gov/glossary/term/vulnerability_assessment
+  title: Vulnerability assessment (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - vulnerability assessment
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: Penetration testing (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - penetration testing
+- url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+  title: OWASP Top 10 for Large Language Model Applications
+  checked: 2026-11-24
+  expect:
+  - large language model
 ---
 
-## Escenario
-
+:::brief Un proveedor programa escaneo de vulnerabilidades y prueba AI red team
 Una startup de tecnología financiera se prepara para una alianza con un banco. La diligencia debida del banco pide "su último informe de prueba de penetración, métricas de gestión de vulnerabilidades y resultados de auditorías independientes". La startup nunca se ha probado a sí misma. Además, está lanzando un chatbot de IA que responde a los clientes sobre sus cuentas. El CTO le pide al ingeniero de seguridad que monte un programa de pruebas y se asegure de que el chatbot no pueda ser engañado para revelar los datos de otros clientes.
+:::
 
-## Lo que necesita saber
+## Comparar escaneos, pruebas de penetración, auditorías y AI red teaming
+
 ### Por qué probar
 
 Los controles pueden estar bien diseñados y aun así fallar en la práctica: una regla del cortafuegos es demasiado amplia, un parche no se instaló, un desarrollador dejó una página de depuración en línea. Las **pruebas de seguridad** comprueban si los controles funcionan y encuentran debilidades antes que los atacantes. NIST SP 800-115 describe métodos técnicos de prueba y evaluación, desde revisiones hasta pruebas dirigidas.
@@ -71,7 +96,7 @@ Los sistemas de IA necesitan pruebas para nuevos tipos de debilidad. El **OWASP 
 
 El **red teaming de IA** prueba estos ataques de forma controlada antes y después del lanzamiento, y comprueba que las barreras de protección, los controles de acceso y la monitorización funcionan.
 
-## Cómo funciona en la práctica
+## Exigir autorización escrita y reglas de actuación
 
 El programa del ingeniero de seguridad:
 
@@ -100,25 +125,29 @@ La prueba de penetración encuentra un panel de administración interno accesibl
 
 El banco recibe el informe de la prueba de penetración con los resultados de la repetición de pruebas, tres meses de métricas de vulnerabilidades que muestran el cumplimiento de los acuerdos de nivel de servicio, y la evaluación de preparación para SOC 2 con un plan para la auditoría.
 
-## Errores comunes
+:::predict ¿Cuál es la diferencia clave entre un escaneo de vulnerabilidades y una prueba de penetración?
+El escaneo identifica debilidades conocidas automáticamente, mientras que la prueba de penetración intenta explotarlas con autorización para validar el impacto real.
+:::
 
+:::warning No ejecutar pruebas activas sin un alcance explícito
 - **Probar sin autorización por escrito y sin alcance definido.**
 - **Tratar un escaneo de vulnerabilidades como una prueba de penetración.**
 - **Ignorar los falsos positivos y los falsos negativos** de los resultados del escáner.
 - **Probar una sola vez y nunca volver a probar** después de las correcciones.
 - **Suponer que las barreras de protección de la IA bastan para detener la inyección de instrucciones.** Aplique el control de acceso fuera del modelo.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Elegir el método de prueba que responde a cada pregunta de aseguramiento
 - Distinguir el escaneo de vulnerabilidades, la evaluación de vulnerabilidades y la prueba de penetración.
 - Describir las pruebas de caja negra, blanca y gris, y las reglas de compromiso.
 - Distinguir auditorías y evaluaciones, internas y externas.
 - Reconocer los equipos rojo, azul y púrpura, y los riesgos del red teaming de IA como la inyección de instrucciones.
 
-## Resumen
+Puntos clave:
 
 - Las pruebas comprueban que los controles funcionan y encuentran las debilidades primero.
 - Los escaneos encuentran fallas conocidas; las pruebas de penetración demuestran la explotación y el impacto.
 - Las reglas de compromiso y la autorización por escrito son obligatorias.
 - Las auditorías comprueban formalmente el cumplimiento de un estándar; las evaluaciones revisan la postura.
 - El red teaming de IA prueba riesgos como la inyección de instrucciones y la revelación de datos.
+:::

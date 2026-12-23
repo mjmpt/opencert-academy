@@ -1,16 +1,44 @@
 ---
 id: cc-l-3.2
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.2]
 lang: zh-hans
 title: "逻辑访问控制：最小权限、职责分离、DAC、MAC 与 RBAC"
 summary: "限制已认证用户可执行操作的原则（知其所需、最小权限、职责分离），以及主要访问控制模型（自主、强制、基于角色与基于属性）及其适用场景。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/least_privilege
+    title: "Least privilege (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["least privilege"]
+  - url: https://csrc.nist.gov/glossary/term/separation_of_duty
+    title: "Separation of duty (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["separation of duty"]
+  - url: https://csrc.nist.gov/glossary/term/role_based_access_control
+    title: "Role-based access control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["role-based access control"]
+  - url: https://csrc.nist.gov/glossary/term/mandatory_access_control
+    title: "Mandatory access control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["mandatory access control"]
+  - url: https://csrc.nist.gov/glossary/term/discretionary_access_control
+    title: "Discretionary access control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["discretionary access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 服务台分析师申请过宽的薪资导出权限
 在一家制造企业中，一名应付账款文员既可以创建新供应商，又可以录入发票并审批付款。在 18 个月内，该文员向其虚构设立的假供应商支付了 230,000 欧元。与此同时，工程文件服务器允许每名用户将任何文件夹共享给任何人，导致机密产品设计文件最终被放入了向 "Everyone" 共享的文件夹中。新任安全官受命重新设计逻辑访问控制，确保没有任何单个人能够独自实施欺诈，并确保敏感文件只保留在需要它们的人员手中。
+:::
 
-## 核心知识
+## 应用最小权限、职责分离、DAC、MAC与RBAC
 
 ### 逻辑访问与物理访问
 
@@ -67,9 +95,87 @@ summary: "限制已认证用户可执行操作的原则（知其所需、最小�
 
 访问控制应从**隐式拒绝（implicit deny）**出发：如果没有任何规则授予访问权限，则拒绝访问。这能确保出现配置失误时仍处于安全一侧。
 
-## 实践运作方式
+```oca-lab
+{
+  "id": "cc-l-3-2-rbac-policy",
+  "type": "policy",
+  "title": "RBAC最小权限与职责分离检查",
+  "prompt": "配置最小规则，使 payroll_clerk 可准备薪资批次，finance_approver 可批准付款，且两者都不能拥有冲突职责或导出原始SSN数据。",
+  "trademark": "依据 ISC2 Certified in Cybersecurity (CC) 考试大纲构建的浏览器模拟。ISC2 与 Certified in Cybersecurity 为 ISC2, Inc. 的商标。OpenCert Academy 与 ISC2 无关联。",
+  "rules": [
+    {
+      "id": "allow-clerk-prepare",
+      "effect": "ALLOW",
+      "subject": "payroll_clerk",
+      "action": "payroll:PrepareBatch",
+      "resource": "corp/payroll/batches",
+      "enabled": true
+    },
+    {
+      "id": "allow-clerk-approve-legacy",
+      "effect": "ALLOW",
+      "subject": "payroll_clerk",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "enabled": true
+    },
+    {
+      "id": "allow-approver-approve",
+      "effect": "ALLOW",
+      "subject": "finance_approver",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "enabled": false
+    },
+    {
+      "id": "deny-clerk-ssn-export",
+      "effect": "DENY",
+      "subject": "payroll_clerk",
+      "action": "payroll:ExportSSN",
+      "resource": "corp/payroll/pii",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "payroll_clerk 准备薪资批次",
+      "subject": "payroll_clerk",
+      "action": "payroll:PrepareBatch",
+      "resource": "corp/payroll/batches",
+      "expect": "ALLOW",
+      "explain": "允许准备操作使文员能够履行本职工作。"
+    },
+    {
+      "label": "payroll_clerk 尝试批准付款",
+      "subject": "payroll_clerk",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "expect": "DENY",
+      "explain": "禁用 allow-clerk-approve-legacy 以落实职责分离。"
+    },
+    {
+      "label": "finance_approver 批准薪资批次",
+      "subject": "finance_approver",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "expect": "ALLOW",
+      "explain": "启用 allow-approver-approve 以由独立角色完成审批。"
+    },
+    {
+      "label": "payroll_clerk 尝试导出原始SSN数据",
+      "subject": "payroll_clerk",
+      "action": "payroll:ExportSSN",
+      "resource": "corp/payroll/pii",
+      "expect": "DENY",
+      "explain": "启用 deny-clerk-ssn-export 以阻止导出敏感个人身份信息。"
+    }
+  ]
+}
+```
 
-安全官的重新设计方案如下：
+## Evaluate role permissions before approving access changes
+
+The security officer's redesign:
 
 ```text
 Finance (RBAC + SoD):
@@ -93,25 +199,29 @@ Quarterly access review: managers confirm role membership
 
 安全官导出角色分配情况并运行 SoD 检查，发现有四名员工因过往紧急情况而持有相互冲突的角色。对于每项冲突，团队均予以移除；若因人员数量限制确实无法拆分，则将其记录为风险例外，并配以补偿性控制：由财务总监每月对所有付款进行一次审查。
 
-## 常见误区
+:::predict 哪项原则确保同一人不能既创建供应商记录又批准向该供应商付款？
+职责分离（Separation of Duties）将敏感流程拆分给多个角色，以降低舞弊与失误风险。
+:::
 
+:::warning 避免为日常工单授予长期管理员权限
 - **"临时"授予宽泛权限**却从未收回。
 - **混淆最小权限与知其所需。**最小权限限制的是操作权限与行为范围；知其所需限制的是可接触的具体信息。
 - **认为 SoD 能阻止所有欺诈。**它使欺诈需要多人串通，从而降低风险，但并不能完全消除风险。
 - **对高度敏感的数据使用 DAC**，导致所有者可以自由共享。
 - **直接向个人分配权限**，而不是通过角色或组进行管理。
+:::
 
-## 考试重点
-
+:::exam-lens 为组织需求匹配合适的访问控制模型
 - 将最小权限、知其所需和职责分离原则应用于具体场景。
 - 识别双重控制、岗位轮换和强制休假的作用。
 - 区分 DAC、MAC、RBAC、ABAC 和基于规则的访问控制。
 - 为不同场景选择合适的模型，例如涉密数据选择 MAC，业务岗位管理选择 RBAC。
 
-## 总结
+核心要点:
 
 - 逻辑访问控制决定已认证用户可以执行哪些操作。
 - 最小权限和知其所需分别限制操作权限和信息范围。
 - 职责分离拆分关键任务，使欺诈必须依赖串通。
 - DAC 由所有者决定；MAC 使用标签；RBAC 使用角色；ABAC 使用属性。
 - 通过角色和组管理访问权限，并定期进行审查。
+:::

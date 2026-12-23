@@ -1,16 +1,32 @@
 ---
 id: cc-l-2.1
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.1]
 lang: zh-hans
 title: "规划治理、风险与合规（GRC）"
 summary: "组织如何将治理、风险与合规规划为一个整体项目：界定角色与范围、选择框架、将法律与合同要求映射至控制措施、评估差距并为审计追踪证据。"
+origin: ai-draft
+sources:
+  - url: https://www.nist.gov/cyberframework
+    title: "Cybersecurity Framework (NIST)"
+    checked: 2026-11-24
+    expect: ["cybersecurity framework"]
+  - url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+    title: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)"
+    checked: 2026-11-24
+    expect: ["risk assessments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 新AI助手引发跨部门GRC评审
 一家中型在线药店在同一季度面临三项要求：监管机构宣布将对患者处方的保护情况进行检查；银行卡支付处理商发来了年度合规表格；而董事会在看到竞争对手的数据泄露新闻后问道：“我们如何确定自己已经足够安全？”目前，安全、法务和 IT 团队各自维护着自己的电子表格，同一项控制措施竟然有三种不同的描述。新任 GRC 分析师受命规划一套统一的计划，同时满足这三方面的要求。
+:::
 
-## 核心知识
+## 将治理、风险与合规融入日常运营
 
 ### GRC 的含义
 
@@ -79,25 +95,25 @@ summary: "组织如何将治理、风险与合规规划为一个整体项目：�
 
 供应商和云服务提供商同样会带来义务与风险。GRC 计划应当包含签约前的供应商评估、合同安全条款以及对关键供应商的定期审查。
 
-## 实践运作方式
+## 跟踪例外审批、责任人与合规证据
 
 GRC 分析师制定的计划如下：
 
 ```text
-范围（第 1 年）：在线商城、处方数据库、支付流程、客服支持台
-角色：CEO 承担最终问责；CISO 负责项目运行；系统所有者拥有控制措施；
-      内部审计每年测试两次；风险委员会每月召开会议
-合规义务登记册：
-  - 医疗健康数据规则（监管机构）       -> 18 项要求
-  - 银行卡行业标准（支付处理商）       -> 40 项要求
-  - 数据保护法                         -> 12 项要求
-  - 客户合同条款                       -> 9 项要求
-通用控制集：映射至 NIST CSF 2.0 的 65 项控制措施
-  示例：C-12“所有远程及管理员访问均须启用 MFA”
-        同时满足跨越 3 项义务的 6 项要求
-差距评估：41 项已到位，15 项部分落实，9 项缺失
-整改计划：24 个待办项，明确责任人与日期，每月跟踪进度
-证据管理：按控制措施建立共享证据库，每季度刷新一次
+Scope (year 1): online store, prescription DB, payment flow, support desk
+Roles: CEO accountable; CISO runs program; system owners own controls;
+       internal audit tests twice a year; risk committee meets monthly
+Obligations register:
+  - Health data rules (regulator)      -> 18 requirements
+  - Card industry standard (processor) -> 40 requirements
+  - Data protection law                -> 12 requirements
+  - Client contract clauses            -> 9 requirements
+Common control set: 65 controls mapped to NIST CSF 2.0
+  Example: C-12 "MFA on all remote and admin access"
+           satisfies 6 requirements across 3 obligations
+Gap assessment: 41 in place, 15 partial, 9 missing
+Remediation: 24 items, owners and dates, tracked monthly
+Evidence: shared repository per control, refreshed each quarter
 ```
 
 ### 回应三方需求
@@ -108,25 +124,29 @@ GRC 分析师制定的计划如下：
 
 过去，IT 团队每年需要用三种不同格式三次回答关于加密的同一问题。如今，他们只需为控制编号 C-07 维护一份证据并每季度刷新一次。节省下来的时间则投入到修复那 15 项部分落实的控制措施上。
 
-## 常见误区
+:::predict 组织通过了年度合规审计，但新的影子AI工具却泄露了客户记录。这反映了什么差距？
+合规只验证特定时间点是否满足基线，不能确保针对新兴风险和未批准工具的全面防护。
+:::
 
+:::warning 避免将合规清单等同于完整安全
 - **把合规等同于安全。** 通过审计并不意味着组织就能抵御自身面临的真实威胁。
 - **为每项义务单独维护电子表格**，导致重复劳动并产生相互矛盾的答案。
 - **没有明确的控制与风险责任人。**
 - **仅在审计前临时收集证据**，导致证据陈旧且过程仓促混乱。
 - **梳理合规义务时遗漏合同条款。**
+:::
 
-## 考试重点
-
+:::exam-lens 区分治理监督与日常执行职责
 - 解释治理、风险管理与合规三者之间的关系。
 - 描述规划 GRC 项目的步骤：范围与角色、合规义务、框架与控制、评估、监控。
 - 解释控制映射的概念，以及为何一项控制可以满足多项要求。
 - 认识证据、测试和报告在合规中的作用。
 
-## 总结
+核心要点:
 
 - GRC 将治理、风险管理与合规整合为统一的计划。
 - 起点是明确范围、角色以及合规义务清单。
 - 基于框架将各类要求映射到通用控制集。
 - 评估风险与差距，随后在明确责任人与期限的前提下推进整改。
 - 保持证据实时更新，定期测试控制措施并向领导层汇报。
+:::

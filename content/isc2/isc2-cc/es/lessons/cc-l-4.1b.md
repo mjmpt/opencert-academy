@@ -1,16 +1,31 @@
 ---
 id: cc-l-4.1b
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-4.1
 lang: es
-title: "Amenazas y defensas de red: DDoS, hombre en el medio, malware, IDS e IPS"
-summary: "Los ataques comunes contra las redes y los equipos conectados a ellas (denegación de servicio, hombre en el medio, suplantación, malware y trucos de canal lateral), y las defensas que los detectan o los detienen: IDS, IPS, antimalware, filtrado y monitorización."
+title: 'Amenazas y defensas de red: DDoS, hombre en el medio, malware, IDS e IPS'
+summary: 'Los ataques comunes contra las redes y los equipos conectados a ellas (denegación de servicio, hombre en el medio, suplantación, malware y trucos de canal lateral), y las defensas que los detectan o los detienen: IDS, IPS, antimalware, filtrado y monitorización.'
+sources:
+- url: https://csrc.nist.gov/glossary/term/intrusion_detection_system
+  title: Intrusion detection system (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - intrusion detection system
+- url: https://csrc.nist.gov/glossary/term/firewall
+  title: Firewall (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - firewall
 ---
 
-## Escenario
-
+:::brief El IDS alerta sobre escaneo de puertos y tráfico saliente sospechoso
 El Black Friday, el sitio web de una tienda en línea de electrónica se vuelve muy lento. El tráfico es 40 veces el normal y proviene de miles de direcciones. La misma semana, un vendedor de un hotel se conecta a una red Wi-Fi gratuita llamada "Hotel_Guest_Free" y después descubre que su contraseña de correo fue cambiada. Y la herramienta de endpoints de una computadora del almacén informa de un archivo que está cifrando las unidades compartidas. El equipo de seguridad debe explicar cada ataque a la dirección y decir qué defensas lo habrían detenido o detectado.
+:::
 
-## Lo que necesita saber
+## Distinguir DDoS, MitM, malware, IDS e IPS
+
 ### Denegación de servicio
 
 Un ataque de **denegación de servicio (DoS)** intenta dejar un sistema no disponible saturándolo o explotando un fallo. Un ataque de **denegación de servicio distribuida (DDoS)** usa muchas fuentes, a menudo una **botnet** de dispositivos infectados, lo que dificulta bloquearlo por dirección. Tipos:
@@ -73,7 +88,77 @@ Los atacantes usan la IA para redactar phishing convincente y automatizar los es
 
 Algunos ataques no necesitan malware. Un atacante puede conectar un dispositivo pequeño a un puerto de red libre en una sala de reuniones, o instalar un punto de acceso Wi-Fi no autorizado. La seguridad de puertos, el NAC y los escaneos inalámbricos periódicos detectan o bloquean estos casos.
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "cc-l-4-1b-firewall-policy",
+  "type": "policy",
+  "title": "Evaluación de reglas de firewall perimetral",
+  "prompt": "Active las reglas mínimas para permitir HTTPS (443) desde clientes externos hacia la pasarela web, bloqueando Telnet (23) y acceso directo a base de datos (5432).",
+  "trademark": "Simulación en navegador alineada con el esquema oficial del examen ISC2 Certified in Cybersecurity (CC). ISC2 y Certified in Cybersecurity son marcas comerciales de ISC2, Inc. OpenCert Academy no está afiliada a ISC2.",
+  "rules": [
+    {
+      "id": "allow-https-web",
+      "effect": "ALLOW",
+      "subject": "internet_client",
+      "action": "tcp:443",
+      "resource": "dmz/web-gateway",
+      "enabled": true
+    },
+    {
+      "id": "allow-telnet-legacy",
+      "effect": "ALLOW",
+      "subject": "internet_client",
+      "action": "tcp:23",
+      "resource": "dmz/web-gateway",
+      "enabled": true
+    },
+    {
+      "id": "deny-telnet-edge",
+      "effect": "DENY",
+      "subject": "internet_client",
+      "action": "tcp:23",
+      "resource": "dmz/web-gateway",
+      "enabled": false
+    },
+    {
+      "id": "deny-direct-db",
+      "effect": "DENY",
+      "subject": "internet_client",
+      "action": "tcp:5432",
+      "resource": "internal/customer-db",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "Cliente externo se conecta a la pasarela web en TCP 443",
+      "subject": "internet_client",
+      "action": "tcp:443",
+      "resource": "dmz/web-gateway",
+      "expect": "ALLOW",
+      "explain": "El tráfico HTTPS está permitido explícitamente hacia la pasarela web en la DMZ."
+    },
+    {
+      "label": "Cliente externo intenta Telnet en TCP 23",
+      "subject": "internet_client",
+      "action": "tcp:23",
+      "resource": "dmz/web-gateway",
+      "expect": "DENY",
+      "explain": "Active deny-telnet-edge o desactive allow-telnet-legacy para bloquear administración en texto claro."
+    },
+    {
+      "label": "Cliente externo intenta acceder directamente a la base de datos en TCP 5432",
+      "subject": "internet_client",
+      "action": "tcp:5432",
+      "resource": "internal/customer-db",
+      "expect": "DENY",
+      "explain": "El acceso directo desde Internet hacia bases internas debe permanecer denegado."
+    }
+  ]
+}
+```
+
+## Ajustar reglas de detección y bloqueo en el perímetro de red
 
 La explicación del equipo a la dirección:
 
@@ -98,25 +183,29 @@ El equipo de red primero ejecuta el nuevo sistema en modo IDS durante un mes. El
 
 También realizan una prueba planificada con su proveedor de protección DDoS, confirmando que el tráfico pasa al servicio de limpieza en pocos minutos y que la tienda sigue accesible.
 
-## Errores comunes
+:::predict ¿Cuál es la diferencia operativa principal entre un IDS y un IPS?
+Un IDS monitoriza de forma pasiva y genera alertas, mientras que un IPS opera en línea y puede bloquear tráfico malicioso activamente.
+:::
 
+:::warning No confundir detección pasiva con prevención activa
 - **Confundir IDS e IPS.** El IDS avisa; el IPS bloquea en línea.
 - **Pensar que un cortafuegos por sí solo detiene un DDoS.** Las inundaciones grandes saturan el enlace antes de que actúe el cortafuegos.
 - **Llamar virus a todo el malware.** Hay que conocer el gusano, el troyano, el ransomware y el rootkit.
 - **Suponer que los sitios HTTPS siempre son seguros.** Un sitio de phishing también puede tener un certificado válido.
 - **Confiar solo en las firmas**, que no detectan los ataques nuevos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Elegir la defensa apropiada ante cada patrón de ataque de red
 - Describir los ataques DoS y DDoS y sus defensas.
 - Describir los ataques MITM como el wi-fi gemelo malvado, la suplantación ARP y la suplantación DNS.
 - Identificar los tipos de malware por su comportamiento.
 - Distinguir IDS de IPS, basado en red de basado en host, y detección por firmas de detección por anomalías.
 
-## Resumen
+Puntos clave:
 
 - El DDoS usa muchas fuentes para saturar la disponibilidad; la protección en la nube y las CDN ayudan.
 - Los atacantes MITM se sitúan entre las partes; el cifrado y la autenticación defienden.
 - Los tipos de malware se diferencian por cómo se propagan y qué hacen.
 - El IDS detecta; el IPS previene en línea. Los métodos por firmas y por anomalías se complementan.
 - Un SIEM correlaciona los registros de muchas fuentes en alertas útiles.
+:::

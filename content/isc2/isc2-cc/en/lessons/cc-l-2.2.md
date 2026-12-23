@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Primary data center power loss tests RTO and RPO targets
 A city's emergency dispatch centre runs its call-routing system on two servers in one building. A burst water pipe floods the server room on a Sunday night. The backup copies are on a NAS in the same room. Calls are routed by hand on paper for nine hours. In the review, the city manager asks the IT security team for a plan so that the next failure, whether a disk, a server, a building or a ransomware attack, does not stop the service that saves lives.
+:::
 
-## What you need to know
+## Distinguish redundancy, business continuity, and disaster recovery
 
 ### Redundancy and high availability
 
@@ -94,7 +94,55 @@ Plans must be tested. Types, from light to heavy:
 - **Parallel test**: recovery systems are brought up and run alongside production.
 - **Full interruption test**: production is switched off and the recovery site takes over. Most realistic, highest risk.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "cc-l-2-2-bcdr-triage",
+  "type": "branch",
+  "title": "Choose the right BC/DR response during a regional outage",
+  "prompt": "A primary server room loses power. The critical order platform has an RPO of 15 minutes and an RTO of 1 hour. Pick the next step.",
+  "trademark": "Browser simulation aligned to the ISC2 Certified in Cybersecurity (CC) exam outline. ISC2 and Certified in Cybersecurity are trademarks of ISC2, Inc. OpenCert Academy is not affiliated with ISC2.",
+  "start": "outage",
+  "nodes": {
+    "outage": {
+      "prompt": "Failover to the secondary site is available, but power restoration is estimated at 8 hours. What should the incident lead initiate?",
+      "choices": [
+        {
+          "label": "Activate the disaster recovery failover to the warm/hot standby site",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Service restoration begins inside the 1-hour RTO target",
+          "explain": "Waiting 8 hours violates the approved RTO when standby capacity exists."
+        },
+        {
+          "label": "Wait for primary power to return before checking backups",
+          "verdict": "avoid",
+          "outcome": "The outage exceeds the 1-hour RTO with major business impact",
+          "explain": "BC/DR plans exist to maintain or restore critical operations promptly."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The standby site is online. What must the team confirm before declaring recovery complete?",
+      "choices": [
+        {
+          "label": "Verify data currency against the 15-minute RPO and test critical user workflows",
+          "verdict": "best",
+          "outcome": "Recovery is confirmed with validated data integrity and availability",
+          "explain": "Confirmed service function and data freshness prove RTO and RPO were met."
+        },
+        {
+          "label": "Close the incident immediately once the servers power on",
+          "verdict": "avoid",
+          "outcome": "Hidden replication gaps or broken integrations remain unnoticed",
+          "explain": "Server startup alone does not prove business operations have recovered."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Match recovery sites and backups to RTO and RPO
 
 The team's plan for dispatch:
 
@@ -121,26 +169,32 @@ Call routing has no tolerance for downtime or data loss, so it gets a hot site a
 
 During the yearly test, the primary site is switched off at 03:00. Routing moves to the county site in 3 minutes, inside the RTO. The team finds one gap: the radio console at the second site uses an old configuration. It is fixed and added to the monthly checklist.
 
-## Common pitfalls
+Test recovery plans under realistic constraints rather than reading binders during calm periods. Verify that backup credentials, DNS changes, and vendor support contacts remain reachable when primary identity services are offline. Include AI-assisted workflows and automated ticketing pipelines in dependency maps so teams know which manual fallback steps are required during a severe outage. After each exercise, compare actual recovery time and data loss against the approved RTO and RPO, then assign concrete remediation tickets for every gap that delayed restoration or reduced confidence in failover.
 
+:::predict A service accepts up to 15 minutes of data loss and must be restored within 2 hours. Which metric is 15 minutes and which is 2 hours?
+15 minutes is the Recovery Point Objective (RPO), and 2 hours is the Recovery Time Objective (RTO).
+:::
+
+:::warning Avoid calling an untested backup a recovery plan
 - **Treating RAID or replication as backup.** Both copy mistakes and malware instantly.
 - **Keeping backups in the same room** as the systems they protect.
 - **Setting RTO and RPO without a BIA**, so they match neither business need nor budget.
 - **Never testing restores or failover.**
 - **Thinking DR covers everything.** Continuity also needs people, workspace and suppliers.
+:::
 
-## Exam focus
-
+:::exam-lens Calculate RTO and RPO trade-offs across outage scenarios
 - Explain redundancy, single points of failure, failover and high availability.
 - Distinguish business continuity, disaster recovery and incident response.
 - Define MTD, RTO and RPO and use them to choose solutions.
 - Compare full, incremental and differential backups and the 3-2-1 rule.
 - Compare hot, warm and cold sites and plan test types.
 
-## Summary
+Key takeaways:
 
 - Redundancy removes single points of failure and supports high availability.
 - Continuity keeps essential functions running; DR restores IT after disaster.
 - A BIA sets MTD, RTO and RPO for each function.
 - Backups need off-site and offline copies and regular restore tests.
 - Hot, warm and cold sites trade cost against recovery speed.
+:::

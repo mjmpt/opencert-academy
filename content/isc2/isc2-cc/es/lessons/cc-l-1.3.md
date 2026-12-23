@@ -1,16 +1,31 @@
 ---
 id: cc-l-1.3
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-1.3
 lang: es
-title: "Gobierno: políticas, estándares, procedimientos, guías, regulaciones y marcos"
-summary: "Cómo encajan entre sí los documentos de gobierno (políticas, estándares, procedimientos, guías), dónde entran las leyes, regulaciones y contratos, y cómo los marcos como el Marco de Ciberseguridad de NIST dan una estructura a todo el programa."
+title: 'Gobierno: políticas, estándares, procedimientos, guías, regulaciones y marcos'
+summary: Cómo encajan entre sí los documentos de gobierno (políticas, estándares, procedimientos, guías), dónde entran las leyes, regulaciones y contratos, y cómo los marcos como el Marco de Ciberseguridad de NIST dan una estructura a todo el programa.
+sources:
+- url: https://www.nist.gov/cyberframework
+  title: Cybersecurity Framework (NIST)
+  checked: 2026-12-23
+  expect:
+  - cybersecurity framework
+- url: https://csrc.nist.gov/glossary/term/security_control
+  title: Security control (NIST CSRC glossary)
+  checked: 2026-12-23
+  expect:
+  - security control
 ---
 
-## Escenario
-
+:::brief Una auditoría señala la falta de vínculo entre política y pasos diarios
 Una startup de logística crece de 20 a 200 empleados en un año. Las reglas de seguridad existen solo en la cabeza del CTO y en algunos mensajes de chat. Un equipo usa contraseñas de 8 caracteres y otro de 16. Un cliente nuevo, una cadena grande de tiendas, envía un cuestionario de seguridad que pide "su política de seguridad de la información, su estándar de contraseñas y su procedimiento de respuesta a incidentes". El CTO le pide al nuevo analista de seguridad que prepare documentos de gobierno adecuados, rápido, sin escribir un clasificador de 200 páginas que nadie leerá.
+:::
 
-## Lo que necesita saber
+## Separar políticas, estándares, procedimientos, guías y normativas
+
 ### Qué significa gobierno
 
 El **gobierno** es la forma en que una organización dirige y controla sus actividades: quién decide, qué reglas se aplican y cómo saben los líderes que las reglas se cumplen. El gobierno de la seguridad fija la dirección para proteger la información, asigna responsabilidades y verifica los resultados. Empieza por la dirección: sin el respaldo de la gerencia, las reglas de seguridad son solo sugerencias.
@@ -21,7 +36,7 @@ Los documentos de gobierno forman una jerarquía, desde los más amplios y estab
 
 - **Políticas**: declaraciones de alto nivel sobre **intención y dirección**, aprobadas por la alta gerencia. Dicen **qué** debe lograrse y **por qué**, no cómo. Ejemplo: "Todo acceso a los sistemas de la empresa debe autenticarse y limitarse a la necesidad del negocio." Las políticas son **obligatorias** y cambian poco.
 - **Estándares**: requisitos específicos y **obligatorios** que respaldan una política. Definen reglas medibles. Ejemplo: "Las contraseñas deben tener al menos 14 caracteres; la MFA es obligatoria para todo acceso remoto." Un estándar también puede consistir en adoptar un estándar externo, como un estándar de cifrado del sector.
-- **Procedimientos**: **instrucciones obligatorias paso a paso** para realizar una tarea de acuerdo con las políticas y los estándares. Ejemplo: "Cómo dar de alta la cuenta de un nuevo empleado: paso 1, recibir el ticket de RR. HH.; paso 2, crear la cuenta en el directorio..." Los procedimientos cambian cuando cambian las herramientas.
+- **Procedimientos**: **instrucciones obligatorias paso a paso** para realizar una tarea de acuerdo con las políticas y los estándares. Ejemplo: "Cómo dar de alta la cuenta de un nuevo empleado: paso 1, recibir el ticket de RR. HH.; paso 2, crear la cuenta en el directorio" Los procedimientos cambian cuando cambian las herramientas.
 - **Guías**: consejos **recomendados, no obligatorios**, que ayudan a aplicar las políticas cuando ninguna regla estricta encaja. Ejemplo: "Consejos para crear frases de contraseña fáciles de recordar."
 - **Líneas base** (a menudo agrupadas con los estándares): una configuración mínima que los sistemas deben cumplir, como una imagen de servidor reforzada.
 
@@ -66,7 +81,7 @@ Dos términos aparecen a menudo junto al gobierno. La **debida diligencia** es e
 
 A veces un equipo no puede cumplir un estándar, por ejemplo una máquina antigua que no admite una nueva regla de contraseñas. Un proceso formal de **excepción** registra el motivo, el riesgo, cualquier control compensatorio, quién lo aprueba y una fecha de vencimiento. Las excepciones sin fecha de fin tienden a convertirse en brechas permanentes.
 
-## Cómo funciona en la práctica
+## Alinear los documentos internos con marcos externos
 
 El analista redacta un conjunto ligero de documentos:
 
@@ -95,25 +110,35 @@ El cuestionario de la cadena ahora recibe respuestas reales: la política (aprob
 
 Cada documento tiene un responsable y una fecha de revisión. Las políticas se revisan cada año; los procedimientos, cada vez que cambian las herramientas. El personal nuevo acepta la política durante la incorporación, y esa aceptación queda registrada.
 
-## Errores comunes
+### Vincular una solicitud externa con sus evidencias
 
+El cuestionario sirve como prueba de revisión para la nueva jerarquía. Para cada solicitud, el analista debe señalar la política aprobada que establece la dirección, el estándar que define un requisito medible y el procedimiento que explica al personal cómo cumplirlo. El minorista solicita documentos sobre contraseñas e incidentes, así que el analista puede identificar el estándar de contraseñas y el procedimiento de respuesta a incidentes sin enviar una colección de archivos internos que no viene al caso. Una tabla breve registra la solicitud, el documento, su responsable, las fechas de aprobación y revisión, y las excepciones pendientes.
+
+La correspondencia con un marco es una ayuda distinta. El perfil del CSF muestra resultados actuales y previstos para detectar brechas y priorizar; no certifica la startup ni sustituye sus reglas internas. El analista puede señalar la política de acceso aprobada y mostrar que el alta de cuentas la sigue y que las revisiones tienen responsable. Si un procedimiento menciona una herramienta que ya se sustituyó, su responsable actualiza el procedimiento y la capacitación relacionada. Así, el conjunto sigue siendo breve y cada afirmación externa se vincula con algo aprobado y demostrable.
+
+:::predict Un documento exige contraseñas de producción de al menos 14 caracteres y rotación de claves API cada 90 días. ¿Qué tipo de documento es?
+Es un estándar porque establece requisitos técnicos obligatorios y medibles que respaldan una política superior.
+:::
+
+:::warning No incluir pasos de herramientas concretas en políticas de alto nivel
 - **Poner detalles paso a paso en una política.** Las políticas deben ser breves y estables.
 - **Tratar las guías como obligatorias**, o los estándares como opcionales.
 - **Escribir políticas que la dirección no ha aprobado.** No tienen autoridad.
 - **Ignorar las leyes y los contratos** al redactar las reglas internas.
 - **Pensar que un marco es una ley.** La mayoría de los marcos son voluntarios, salvo que una regulación o un contrato los exijan.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Distinguir documentos obligatorios de orientación consultiva
 - Distinguir políticas, estándares, procedimientos y guías por su propósito y por si son obligatorios.
 - Reconocer las leyes, regulaciones y contratos como requisitos externos.
 - Describir el propósito de marcos como el CSF de NIST y la ISO/IEC 27001.
 - Identificar quién aprueba y quién sigue los documentos de gobierno.
 
-## Resumen
+Puntos clave:
 
 - El gobierno dirige y controla la seguridad mediante el liderazgo y los documentos.
 - Las políticas expresan la intención; los estándares fijan reglas específicas y obligatorias; los procedimientos dan pasos; las guías aconsejan.
 - Las leyes y regulaciones son requisitos externos obligatorios.
 - Los marcos como el CSF de NIST dan una estructura: Gobernar, Identificar, Proteger, Detectar, Responder, Recuperar.
 - Los documentos necesitan responsables, aprobación y revisión periódica.
+:::

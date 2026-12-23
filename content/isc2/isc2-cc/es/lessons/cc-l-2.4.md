@@ -1,16 +1,31 @@
 ---
 id: cc-l-2.4
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-2.4
 lang: es
-title: "Medir la efectividad de la ciberseguridad: métricas, KPI e informes"
-summary: "Cómo saber si los controles de seguridad funcionan: elegir métricas útiles, la diferencia entre medidas, KPI y KRI, las fuentes de datos, fijar metas y líneas base, e informar los resultados a la dirección en términos de negocio."
+title: 'Medir la efectividad de la ciberseguridad: métricas, KPI e informes'
+summary: 'Cómo saber si los controles de seguridad funcionan: elegir métricas útiles, la diferencia entre medidas, KPI y KRI, las fuentes de datos, fijar metas y líneas base, e informar los resultados a la dirección en términos de negocio.'
+sources:
+- url: https://csrc.nist.gov/glossary/term/metrics
+  title: Metrics (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - metrics
+- url: https://csrc.nist.gov/pubs/sp/800/55/v1/final
+  title: SP 800-55 Vol. 1, Measurement Guide for Information Security (NIST)
+  checked: 2026-11-24
+  expect:
+  - measurement
 ---
 
-## Escenario
-
+:::brief La dirección exige métricas que demuestren reducción real del riesgo
 El equipo de seguridad de una empresa de software envía a la junta un informe mensual con 40 cifras: bloqueos del cortafuegos, detecciones del antivirus, correos analizados. El presidente de la junta dice: "Lo leo cada mes y todavía no sé si estamos más seguros." Luego, una vulnerabilidad que llevaba 200 días abierta es explotada. Al gerente de seguridad se le pide rediseñar el informe para que muestre, en una sola página, si los controles funcionan y dónde está subiendo el riesgo.
+:::
 
-## Lo que necesita saber
+## Seleccionar KPIs, KRIs y métricas operativas significativas
+
 ### Por qué medir
 
 El gasto y el esfuerzo en seguridad solo tienen sentido si reducen el riesgo. La medición responde preguntas como:
@@ -85,7 +100,7 @@ Los tableros suelen usar rojo, ámbar y verde frente a umbrales, pero cada color
 
 Las métricas funcionan mejor cuando los equipos las usan para encontrar y resolver problemas. Si a un departamento se le castiga por una tasa baja de reporte de phishing, puede dejar de reportar por completo. Presente las métricas como metas compartidas, discuta las razones detrás de los malos números y acuerde acciones con los responsables.
 
-## Cómo funciona en la práctica
+## Adaptar los informes para ejecutivos y equipos técnicos
 
 El nuevo informe de una página del gerente de seguridad:
 
@@ -113,25 +128,29 @@ El presidente ve que los parches están mejorando pero no han alcanzado la meta,
 
 "Bloqueos del cortafuegos por mes" se elimina. Subía y bajaba con el ruido de internet, y ninguna decisión dependía nunca de ella. El detalle sigue disponible para el equipo de redes, que lo usa para afinar la configuración.
 
-## Errores comunes
+:::predict ¿Qué mide mejor la eficacia del parcheo: total de parches instalados o porcentaje de fallos críticos parcheados dentro del SLA?
+El porcentaje de fallos críticos dentro del SLA es mejor porque refleja reducción real del riesgo en lugar de volumen de actividad.
+:::
 
+:::warning Evitar métricas de vanidad que oculten exposición pendiente
 - **Informar lo que es fácil de contar** en lugar de lo que muestra el riesgo o la efectividad.
 - **No tener metas ni líneas base**, de modo que los números no tienen significado.
 - **Demasiadas métricas** para los ejecutivos.
 - **Recoger cifras que nadie usa** para actuar.
 - **Cambiar la forma de medir una métrica** sin anotarlo, lo que rompe la tendencia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Elegir indicadores que vinculen controles con resultados de negocio
 - Distinguir medidas, métricas, KPI y KRI.
 - Reconocer las medidas de implementación, de efectividad y de impacto.
 - Describir las cualidades de las buenas métricas y la necesidad de líneas base y metas.
 - Elegir métricas e informes adecuados para distintas audiencias.
 
-## Resumen
+Puntos clave:
 
 - La medición muestra si los controles están implementados, si son efectivos y si valen su costo.
 - Los KPI siguen el desempeño; los KRI alertan sobre el riesgo creciente.
 - Las buenas métricas son específicas, consistentes, tienen dueño y están vinculadas a decisiones.
 - Las líneas base, las metas y las tendencias dan sentido a los números.
 - Informe a los líderes unas pocas métricas relevantes para el negocio, y a los equipos, el detalle.
+:::

@@ -1,16 +1,48 @@
 ---
 id: cc-l-5.1
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.1]
 lang: zh-hans
 title: "数据安全：分类分级、加密、哈希、保留与销毁"
 summary: "如何在数据全生命周期中实施保护：分类与标记、数据状态、对称与非对称加密、哈希与数字签名、数据防泄漏、保留策略以及介质的安全销毁。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/encryption
+    title: "Encryption (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["encryption"]
+  - url: https://csrc.nist.gov/glossary/term/hash_function
+    title: "Hash function (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["hash function"]
+  - url: https://csrc.nist.gov/glossary/term/digital_signature
+    title: "Digital signature (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["private key", "public key"]
+  - url: https://csrc.nist.gov/glossary/term/sanitization
+    title: "Sanitization (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["sanitization"]
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
+    title: "SP 800-88 Rev. 2, Guidelines for Media Sanitization (NIST)"
+    checked: 2026-12-23
+    expect: ["media sanitization"]
+  - url: https://csrc.nist.gov/glossary/term/data_loss_prevention
+    title: "Data loss prevention (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["data loss prevention"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 未加密备份盘导致财务记录暴露
 一家律师事务所将 60 台旧办公 PC 出售给翻新商。一个月后，一名记者打来电话：其中一台 PC 仍存有客户案件文件，通过简单的恢复删除工具即可读取。同一季度内，一名律师助理以"在家办公"为由，将包含客户银行账户信息的电子表格发送至个人邮箱，而律所根本无法说清成千上万份文档中究竟哪些属于机密文件。管理合伙人要求 IT 安全负责人制定一套覆盖从创建到销毁的数据安全方案。
+:::
 
-## 核心知识
+## 在分类、加密、哈希与销毁各阶段保护数据
 
 ### 数据生命周期
 
@@ -69,7 +101,7 @@ summary: "如何在数据全生命周期中实施保护：分类与标记、数�
 
 加密密钥和数字证书会过期、可能遭到泄露，因此必须及时更换。**公钥基础设施（PKI）**通过**证书颁发机构（CA）**签发证书并支持证书吊销。证书过期会导致业务中断，而密钥丢失则可能使数据永久无法恢复。
 
-## 实践运作方式
+## 根据要求选择哈希或加密
 
 IT 安全负责人的方案如下：
 
@@ -97,26 +129,32 @@ Disposal: drives purged (cryptographic erase) or shredded by a certified
 
 在启用后的第一个月，DLP 拦截了 11 次试图将 Restricted 级别电子表格通过外部邮件发出的操作。其中大多数属于无心之失，员工收到系统提示后改为使用安全客户门户进行传输。
 
-## 常见误区
+淘汰笔记本电脑时，资产责任人应先确认数据分类、是否处于法律保全状态、介质类型，以及设备将被重复使用、退还供应商还是销毁。记录管理人员随后依据组织的介质清理规程和设备制造商说明，选择获批的 Clear、Purge 或 Destroy 方法。重新格式化磁盘不能证明数据已不可恢复。只有在相关数据写入前已受到加密保护、加密实现符合要求，并且所有相关密钥副本都能可靠清理时，密码学擦除才适用。无法确认这些条件时，应使用其他获批方法或销毁介质。第二人应依据规程复核完成情况，并记录资产标识、方法、结果、日期、服务提供方或证明文件。NIST SP 800-88 Rev. 2 将验证和确认视为清理计划的一部分，因此设备离开保管链之前，工单应关联审批和完成证据。
 
+:::predict 团队需要保存用户密码以便验证登录且不能反向解密。应使用加密还是哈希？
+应使用带盐强哈希函数，因为验证只需单向匹配而不需要可逆解密。
+:::
+
+:::warning 避免在需要恢复原始数据时使用哈希
 - **以为删除文件或格式化就能彻底清除数据。**
 - **混淆哈希与加密。**哈希是单向的，用于验证完整性；加密则是可逆的，持有密钥即可解密。
 - **对密码进行加密存储**，而不是存储加盐哈希。
 - **对 SSD 使用消磁处理。**
 - **对数据进行了分类，却没有对不同级别施加差异化控制。**
+:::
 
-## 考试重点
-
+:::exam-lens 针对静态、传输中与使用中的数据匹配保护措施
 - 描述数据分类级别以及数据所有者和保管人的职责。
 - 区分静态数据、传输中数据和使用中数据。
 - 比较对称加密与非对称加密，并掌握各自的应用场景。
 - 解释哈希、加盐密码存储和数字签名的原理。
 - 描述 DLP、数据保留策略，以及 Clear、Purge 和 Destroy 三种清理级别。
 
-## 总结
+核心要点:
 
 - 对数据进行分类分级，使安全控制与数据敏感度相匹配。
 - 对称加密速度更快且使用单一密钥；非对称加密使用公钥和私钥对。
 - 哈希用于检测篡改，数字签名在此基础上增加真实性与不可否认性。
 - DLP 阻止敏感数据外流，保留策略明确数据留存期限。
 - 通过 Clear、Purge 或 Destroy 清理介质，并保留操作凭证。
+:::

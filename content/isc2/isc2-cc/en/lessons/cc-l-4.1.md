@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Firewall change ticket confuses encrypted and plaintext ports
 A new SOC analyst at a regional internet retailer receives an alert: "Outbound TCP 23 from 10.20.4.17 to 203.0.113.50." The senior analyst asks three questions: which protocol uses that port, is that address internal or external, and at which layer would a firewall block it? The new analyst knows security concepts well but networking only a little. The senior analyst spends an afternoon explaining the networking basics every security role depends on.
+:::
 
-## What you need to know
+## Connect network models, addressing, ports, and protocols
 
 ### Why networking matters for security
 
@@ -110,7 +110,7 @@ A **virtual private network (VPN)** creates an encrypted tunnel over an untruste
 
 Two support protocols matter for security. **DNS** (port 53) turns names into addresses, so attackers abuse it for phishing domains and data exfiltration. **NTP** (port 123) keeps clocks in sync, which is needed to correlate logs during an investigation.
 
-## How it works in practice
+## Verify service ports and protocols during troubleshooting
 
 The senior analyst walks through the alert:
 
@@ -136,26 +136,32 @@ The outbound rules allow "any to any" on several ports for historical reasons. T
 
 The review also finds switches managed over Telnet and SNMPv2c. These are moved to SSH and SNMPv3 within a month.
 
-## Common pitfalls
+When reviewing firewall or packet capture evidence during an incident, always check the transport protocol alongside the port number because TCP and UDP rules behave differently. Confirm whether the observed flow matches an approved baseline, including encrypted DNS, TLS certificate versions, and expected source subnets. Avoid copying unverified port numbers from old runbooks into production firewall tickets; confirm which socket the application actually listens on in the staging environment first. Clear documentation of business owner, direction, protocol, and port makes every network rule easier to audit and safely retire later.
 
+:::predict An administrator allows TCP port 80 instead of TCP port 443 for a web portal requiring TLS. What happens to HTTPS clients?
+HTTPS traffic over TCP 443 remains blocked unless the rule matches the encrypted service port and protocol.
+:::
+
+:::warning Avoid opening broad port ranges to fix one blocked app
 - **Mixing up OSI layers**: IP is layer 3, TCP/UDP and ports are layer 4.
 - **Thinking private addresses are secure.** They are just not routed on the internet.
 - **Forgetting IPv6** in firewall rules and monitoring.
 - **Allowing plain-text protocols** like Telnet, FTP and HTTP for sensitive data.
 - **Treating a VPN as full protection.** It encrypts the tunnel; endpoints still need security.
+:::
 
-## Exam focus
-
+:::exam-lens Recognize common ports and protocols in security decisions
 - Name the OSI layers and place common devices and protocols on them.
 - Compare TCP and UDP and describe the three-way handshake.
 - Recognize private IPv4 ranges and the basics of IPv6.
 - Match common ports to protocols and choose secure alternatives.
 - Describe firewall types, VPNs and Wi-Fi security standards.
 
-## Summary
+Key takeaways:
 
 - OSI has seven layers; TCP/IP has four.
 - TCP is reliable and connection-based; UDP is fast and connectionless.
 - 10/8, 172.16/12 and 192.168/16 are private IPv4 ranges.
 - Prefer SSH, HTTPS, SFTP, LDAPS and SNMPv3 over plain-text protocols.
 - Firewalls enforce rules; VPNs encrypt tunnels; WPA3 secures Wi-Fi.
+:::

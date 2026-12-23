@@ -1,16 +1,36 @@
 ---
 id: cc-l-4.2
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-4.2
 lang: es
-title: "Arquitectura de seguridad de red: segmentación, DMZ, VLAN, confianza cero y acceso remoto seguro"
-summary: "Cómo diseñar redes que limiten el daño: segmentación con subredes y VLAN, una DMZ para los servicios públicos, microsegmentación, control de acceso a la red, principios de confianza cero y acceso remoto seguro, además de dónde deben ubicarse los dispositivos IoT y OT."
+title: 'Arquitectura de seguridad de red: segmentación, DMZ, VLAN, confianza cero y acceso remoto seguro'
+summary: 'Cómo diseñar redes que limiten el daño: segmentación con subredes y VLAN, una DMZ para los servicios públicos, microsegmentación, control de acceso a la red, principios de confianza cero y acceso remoto seguro, además de dónde deben ubicarse los dispositivos IoT y OT.'
+sources:
+- url: https://csrc.nist.gov/glossary/term/demilitarized_zone
+  title: Demilitarized zone (NIST CSRC glossary)
+  checked: 2026-12-23
+  expect:
+  - demilitarized zone
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: SP 800-207, Zero Trust Architecture (NIST)
+  checked: 2026-12-23
+  expect:
+  - zero trust
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-12-23
+  expect:
+  - firewall
 ---
 
-## Escenario
-
+:::brief Una red plana permite que el malware alcance la VLAN financiera
 Una universidad tiene una sola red plana y grande. Las laptops de los estudiantes, las PC del personal, los instrumentos de laboratorio, las cámaras del edificio, el servidor de nóminas y el sitio web público comparten el mismo rango de direcciones. Cuando la laptop de un estudiante se infecta con un gusano, llega al servidor de nóminas y a dos instrumentos de laboratorio en menos de una hora. La revisión del incidente concluye que el diseño de la red convirtió una infección pequeña en una grande. Al arquitecto de seguridad de red se le pide rediseñar la red para que un solo dispositivo comprometido no pueda alcanzarlo todo.
+:::
 
-## Lo que necesita saber
+## Diseñar segmentación, DMZ, VLAN, Zero Trust y acceso remoto seguro
+
 ### Por qué importa la arquitectura
 
 Una **red plana** permite que cualquier dispositivo hable con cualquier otro. Si un dispositivo se ve comprometido, el atacante puede moverse libremente, lo que se llama **movimiento lateral**. La arquitectura de seguridad usa la **segmentación** y rutas controladas entre zonas para limitar lo que cada dispositivo puede alcanzar. Esto respalda la defensa en profundidad y el mínimo privilegio a nivel de red.
@@ -75,7 +95,70 @@ Las mismas ideas se aplican en la nube: redes virtuales, subredes, grupos de seg
 
 Los diagramas de red y los mapas de flujos de datos deben mantenerse actualizados para que quienes responden sepan qué puede alcanzar a qué.
 
-## Cómo funciona en la práctica
+```oca-walkthrough
+{
+  "id": "cc-l-4-2-segmentation-zones",
+  "mode": "flow",
+  "platform": "Network Security Architecture",
+  "title": "Segmentación por zonas desde Internet hasta la capa de datos",
+  "caption": "Las zonas aisladas reducen el radio de impacto y obligan a inspeccionar cada frontera.",
+  "trademark": "Diagrama ilustrativo alineado con el esquema oficial del examen ISC2 Certified in Cybersecurity (CC). ISC2 y Certified in Cybersecurity son marcas comerciales de ISC2, Inc. OpenCert Academy no está afiliada a ISC2.",
+  "nodes": [
+    {
+      "id": "inet",
+      "label": "Internet no confiable",
+      "sub": "Clientes externos"
+    },
+    {
+      "id": "dmz",
+      "label": "DMZ / Subred protegida",
+      "sub": "Proxys web públicos"
+    },
+    {
+      "id": "app",
+      "label": "Zona interna de apps",
+      "sub": "VLAN segmentada"
+    },
+    {
+      "id": "data",
+      "label": "Capa de datos restringida",
+      "sub": "Sin Internet directo"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Llega una solicitud externa",
+      "note": "El tráfico no confiable ingresa solo por controles perimetrales aprobados.",
+      "activeNodes": [
+        "inet"
+      ]
+    },
+    {
+      "label": "2. Terminación en DMZ",
+      "note": "Los servidores públicos residen en la DMZ para no exponer directamente la LAN interna.",
+      "activeNodes": [
+        "dmz"
+      ]
+    },
+    {
+      "label": "3. Reenvío a zona de apps",
+      "note": "Solo los protocolos autorizados cruzan hacia la VLAN interna de aplicaciones.",
+      "activeNodes": [
+        "app"
+      ]
+    },
+    {
+      "label": "4. Consulta a capa de datos",
+      "note": "La capa de datos acepta conexiones únicamente de identidades autorizadas.",
+      "activeNodes": [
+        "data"
+      ]
+    }
+  ]
+}
+```
+
+## Aplicar fronteras explícitas de confianza entre zonas
 
 El nuevo diseño del arquitecto:
 
@@ -105,26 +188,32 @@ Con el nuevo diseño, la laptop infectada de un estudiante está en la VLAN 20. 
 
 El equipo migra una zona por ventana de cambio de fin de semana, empezando por las cámaras y los instrumentos de laboratorio, que eran los más fáciles de aislar. Las reglas del cortafuegos primero se registran en modo "monitoreo", para encontrar los flujos necesarios antes de bloquear.
 
-## Errores comunes
+Antes de aprobar una regla, el ingeniero de red registra la zona de origen, el destino, el protocolo y el puerto, el responsable del negocio y la justificación. Una regla como «subred de aplicaciones del personal al servidor de nóminas por TCP 5432» se puede revisar; «cualquier red interna a cualquier servidor» no. La política predeterminada sigue siendo denegar, y cada excepción se vincula a un ticket y a una fecha de caducidad o revisión. Durante la ventana de cambio, pruebe un flujo permitido representativo y otro prohibido desde cada zona afectada. Confirme que la aplicación funciona, que el cortafuegos registra la decisión prevista y que el tráfico rechazado no encuentra otra ruta por una segunda interfaz. Use el modo de supervisión solo si la plataforma lo admite y el riesgo lo permite; después aplique la regla aprobada y vuelva a revisar los registros. La guía de NIST sobre cortafuegos destaca definir políticas, probarlas, desplegarlas y gestionarlas de forma continua. Zero Trust añade una comprobación de identidad y dispositivo antes del acceso; una dirección interna por sí sola no demuestra confianza.
 
+:::predict ¿Por qué una arquitectura Zero Trust sigue verificando solicitudes originadas dentro de la oficina?
+Zero Trust asume que ninguna ubicación de red es confiable por defecto y evalúa identidad, postura del dispositivo y mínimo privilegio en cada solicitud.
+:::
+
+:::warning No confiar en el tráfico solo porque procede de la red interna
 - **Redes planas** donde cualquier dispositivo puede alcanzar a cualquier otro.
 - **VLAN sin filtrado entre ellas.** La separación necesita reglas de cortafuegos o de ACL.
 - **Dar a la DMZ acceso amplio** a la red interna.
 - **Pensar que la confianza cero es un solo producto.** Es una arquitectura y un conjunto de principios.
 - **Colocar dispositivos IoT en la red del personal** con contraseñas predeterminadas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Ubicar activos públicos e internos en la zona correcta
 - Explicar la segmentación con subredes, VLAN y separación física.
 - Describir el propósito y las reglas de una DMZ.
 - Describir la microsegmentación, el NAC y la confianza cero.
 - Elegir un acceso remoto seguro: VPN, ZTNA, servidores de salto.
 - Ubicar los dispositivos IoT y OT en segmentos protegidos.
 
-## Resumen
+Puntos clave:
 
 - La segmentación limita el movimiento lateral tras un compromiso.
 - Las VLAN y las subredes separan zonas; los cortafuegos controlan el tráfico entre ellas.
 - Una DMZ aloja servicios públicos entre internet y la red interna.
 - La confianza cero verifica la identidad y el dispositivo en cada acceso, no la ubicación en la red.
 - Aísle los dispositivos IoT y OT y use VPN, ZTNA o servidores de salto para el acceso remoto.
+:::

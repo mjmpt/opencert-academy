@@ -1,16 +1,32 @@
 ---
 id: cc-l-2.4
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-2.4]
 lang: zh-hans
 title: "衡量网络安全有效性：指标、KPI 与报告"
 summary: "如何判断安全控制是否真正奏效：选择有价值的指标、度量值与指标/KPI/KRI 的区别、数据来源、设定基线与目标，以及如何用业务语言向领导层汇报结果。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/metrics
+    title: "Metrics (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["metrics"]
+  - url: https://csrc.nist.gov/pubs/sp/800/55/v1/final
+    title: "SP 800-55 Vol. 1, Measurement Guide for Information Security (NIST)"
+    checked: 2026-11-24
+    expect: ["measurement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
-
+:::brief 董事会要求提供证明风险降低的安全指标
 一家软件公司的安全团队每月向董事会提交一份包含 40 个数字的报告：防火墙拦截次数、防病毒检出数、已扫描邮件数。董事长表示：“我每个月都在看这份报告，但仍然不知道公司是否变得更安全。”不久后，一个已存在 200 天的漏洞遭到利用。安全经理受命重新设计这份报告，用一页纸清晰呈现控制措施是否有效以及风险正在何处上升。
+:::
 
-## 核心知识
+## 选择有意义的KPI、KRI与运维指标
 
 ### 为什么要开展度量
 
@@ -86,24 +102,24 @@ NIST 将度量分为以下三类：
 
 当团队把指标用于发现和解决问题时，度量才能发挥最大价值。如果某个部门因为钓鱼报告率低而受到惩罚，员工可能会干脆停止上报。应当将指标作为共同目标，分析不良数据背后的原因，并与责任人共同商定改进行动。
 
-## 实践运作方式
+## 面向高管与技术团队定制报告内容
 
 安全经理设计的新版一页纸报告如下：
 
 ```text
-董事会安全月报（10 月）
-KRI（风险敞口）
-  面向互联网系统存在 > 30 天的严重漏洞数    3     （目标 0）    趋势下降
-  未启用 MFA 的管理员账户数                  0     （目标 0）    保持稳定
-  已过复核期限的已批准风险例外数             2     （目标 0）    新增项
-KPI（控制绩效）
-  15 天内完成安装的严重补丁比例              91%   （目标 95%）  趋势上升
-  启用全盘加密的笔记本电脑比例               99%   （目标 100%）
-  钓鱼邮件报告率                             52%   （目标 50%）  趋势上升
-  安全事件平均检测时间                       3.2 小时（目标 < 4 小时）
-安全事件：1 起中等事件（员工中钓鱼，40 分钟内完成遏制）
-待决策事项：批准增设一名专职漏洞管理工程师的预算
-详细指标：见各部门经理附录
+Board security report, October
+KRIs (risk exposure)
+  Internet-facing criticals > 30 days old     3   (target 0)   trend down
+  Admin accounts without MFA                   0   (target 0)   steady
+  Approved risk exceptions past review date    2   (target 0)   new
+KPIs (control performance)
+  Critical patches installed within 15 days   91% (target 95%) trend up
+  Laptops with full-disk encryption           99% (target 100%)
+  Phishing report rate                         52% (target 50%) trend up
+  Mean time to detect incidents               3.2 h (target < 4 h)
+Incidents: 1 medium (phished account, contained in 40 min)
+Decisions needed: approve budget for second vulnerability engineer
+Detailed metrics: appendix for managers
 ```
 
 ### 董事会如今看到的信息
@@ -114,25 +130,29 @@ KPI（控制绩效）
 
 “每月防火墙拦截次数”被移除了。该数值随互联网背景噪声起起伏伏，从来没有任何管理决策依赖它。这些明细数据依然保留给网络团队用于策略调优。
 
-## 常见误区
+:::predict 衡量补丁有效性时，部署补丁总数和在SLA内修复关键暴露面的比例哪个更有用？
+SLA内修复关键暴露面的比例更有价值，因为它衡量相对于目标的风险降低，而非单纯活动量。
+:::
 
+:::warning 避免掩盖未解决暴露面的虚荣指标
 - **只汇报容易统计的数字**，而不是能反映风险或控制有效性的指标。
 - **没有目标值或基线**，使数字失去比较意义。
 - **向高管呈报过多指标**，淹没重点。
 - **收集无人据此采取行动的数据。**
 - **更改指标统计口径却不做说明**，导致历史趋势失去可比性。
+:::
 
-## 考试重点
-
+:::exam-lens 选择将控制措施与业务成果挂钩的指标
 - 区分度量值、指标、KPI 和 KRI。
 - 识别实施度量、有效性度量和影响度量。
 - 描述优质指标的特征，以及基线和目标的作用。
 - 为不同受众选择合适的指标与报告形式。
 
-## 总结
+核心要点:
 
 - 度量能够说明控制措施是否到位、是否有效以及是否物有所值。
 - KPI 跟踪控制绩效，KRI 预警风险上升。
 - 优质指标具备具体性、一致性、明确责任人并与决策挂钩。
 - 基线、目标和趋势赋予数字真正的含义。
 - 向领导层汇报少量与业务相关的指标，向执行团队提供操作明细。
+:::

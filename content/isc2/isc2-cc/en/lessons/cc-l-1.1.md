@@ -10,23 +10,23 @@ origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/glossary/term/confidentiality
     title: "Confidentiality (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["authorized restrictions"]
   - url: https://csrc.nist.gov/glossary/term/integrity
     title: "Integrity (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["improper information modification"]
   - url: https://csrc.nist.gov/glossary/term/availability
     title: "Availability (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["timely and reliable access"]
   - url: https://csrc.nist.gov/glossary/term/non_repudiation
     title: "Non-repudiation (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["non-repudiation"]
   - url: https://csrc.nist.gov/glossary/term/multi_factor_authentication
     title: "Multi-factor authentication (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["multi-factor authentication"]
 review:
   expert: { by: "", date: "" }
@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Payroll portal breach exposes gaps in CIA and non-repudiation
 A dental clinic calls its IT contractor three times in one week. On Monday a receptionist emailed a patient list to the wrong address. On Wednesday someone changed the price of a treatment in the billing system and nobody can say who. On Friday the booking system was down for four hours because its only server failed. The clinic owner asks the contractor a fair question: "Are these three separate problems, or one?" The contractor's answer is both. Each call is a different security goal that failed, and each needs a different kind of fix.
+:::
 
-## What you need to know
+## Map CIA triad, authentication, non-repudiation, and privacy
 
 ### The CIA triad
 
@@ -84,7 +84,82 @@ The 2026 outline spreads AI topics across all domains. The same three goals appl
 - A training data set that an attacker poisoned, so the model gives wrong answers, breaks **integrity**.
 - A model endpoint flooded with expensive requests until it stops responding breaks **availability**.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "cc-l-1-1-cia-assurance-flow",
+  "mode": "flow",
+  "platform": "ISC2 Security Principles",
+  "title": "Core security properties across a transaction",
+  "caption": "Confidentiality, integrity, availability, and non-repudiation protect distinct aspects of an enterprise request.",
+  "trademark": "Illustrative diagram aligned to the ISC2 Certified in Cybersecurity (CC) exam outline. ISC2 and Certified in Cybersecurity are trademarks of ISC2, Inc. OpenCert Academy is not affiliated with ISC2.",
+  "nodes": [
+    {
+      "id": "auth",
+      "label": "Authentication",
+      "sub": "Verify identity"
+    },
+    {
+      "id": "conf",
+      "label": "Confidentiality",
+      "sub": "Prevent disclosure"
+    },
+    {
+      "id": "integ",
+      "label": "Integrity",
+      "sub": "Prevent tampering"
+    },
+    {
+      "id": "avail",
+      "label": "Availability",
+      "sub": "Keep service usable"
+    },
+    {
+      "id": "nonrep",
+      "label": "Non-repudiation",
+      "sub": "Proof of action"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Authenticate the caller",
+      "note": "Confirm the user or service is who it claims to be before granting access.",
+      "activeNodes": [
+        "auth"
+      ]
+    },
+    {
+      "label": "2. Protect confidentiality",
+      "note": "Use encryption and access controls so unauthorized parties cannot read sensitive data.",
+      "activeNodes": [
+        "conf"
+      ]
+    },
+    {
+      "label": "3. Verify integrity",
+      "note": "Use hashes, signatures, or checksums to detect unauthorized changes to data or model inputs.",
+      "activeNodes": [
+        "integ"
+      ]
+    },
+    {
+      "label": "4. Maintain availability",
+      "note": "Ensure authorized users can reach the service reliably when they need it.",
+      "activeNodes": [
+        "avail"
+      ]
+    },
+    {
+      "label": "5. Record non-repudiation",
+      "note": "Retain signed logs or digital signatures so a sender cannot credibly deny performing an action.",
+      "activeNodes": [
+        "nonrep"
+      ]
+    }
+  ]
+}
+```
+
+## Apply assurance properties during incident review
 
 The contractor writes a one-page plan for the clinic, grouping fixes by goal:
 
@@ -113,26 +188,36 @@ When the owner asks why MFA is on the list, the contractor ties it to the triad.
 
 After three months the contractor checks: no misdirected patient emails reported, every price change has an approver in the log, and the booking system survived a test where the main server was switched off. Each goal now has evidence, not just a policy.
 
-## Common pitfalls
+### Verify the outcome with a small evidence sample
 
+The clinic should verify each goal with evidence that matches the goal. For confidentiality, the administrator can review a small sample of outbound patient-list messages and confirm that the approved secure channel was used. For integrity, compare a sample of treatment-price changes with the manager approval and the named account in the audit record. For availability, record the result of a scheduled restore test and confirm that staff can reach the booking service after a planned failover test. These checks do not prove that every event was safe; they show whether the controls operate on the sampled path.
+
+The reviewer should record what was checked, the date, the result, and the control owner. If a log shows a shared account, the clinic cannot reliably link an action to one person, even if the system recorded a username. If a restore fails, the team has evidence of an availability gap and can open a corrective risk item. Privacy review is separate: list the patient fields the booking process actually needs, remove fields without an approved purpose, and set a retention rule for the rest. The same evidence trail lets the owner revisit the decision without collecting extra patient data just to prove that a control exists.
+
+:::predict An attacker alters a signed invoice amount without making it unreadable or taking the billing system offline. Which property failed first?
+Integrity failed because the data was modified without authorization. Non-repudiation and authentication controls should be reviewed to verify who changed it.
+:::
+
+:::warning Avoid confusing confidentiality with privacy or integrity
 - **Thinking encryption protects integrity on its own.** Encryption mainly protects confidentiality. Hashes and signatures detect changes.
 - **Calling two passwords MFA.** The factors must be of different types.
 - **Confusing authentication with non-repudiation.** Non-repudiation also needs a trustworthy, tamper-evident record.
 - **Treating privacy as just security.** Privacy also asks whether the data should be collected at all.
 - **Ignoring availability** because it seems like an operations issue. An outage is a security failure too.
+:::
 
-## Exam focus
-
+:::exam-lens Distinguish each core cybersecurity concept by symptom
 - Classify an incident or control by confidentiality, integrity or availability.
 - Distinguish identification, authentication, authorization and accounting.
 - Recognize true MFA and why it uses different factor types.
 - Explain what non-repudiation needs and why shared accounts break it.
 - Explain privacy as control over personal data, including data minimization.
 
-## Summary
+Key takeaways:
 
 - Confidentiality, integrity and availability are the three core security goals.
 - Authentication proves identity with factors you know, have or are.
 - MFA combines at least two different factor types.
 - Non-repudiation needs strong authentication plus a tamper-evident record.
 - Privacy governs what personal data is collected, why, and for how long.
+:::

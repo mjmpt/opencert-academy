@@ -1,16 +1,31 @@
 ---
 id: cc-l-4.3
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.3]
 lang: de
-title: "Cloud-Sicherheit: Dienst- und Bereitstellungsmodelle, geteilte Verantwortung und häufige Risiken"
-summary: "Die NIST-Definition von Cloud-Computing (wesentliche Merkmale, Dienst- und Bereitstellungsmodelle), wer im Modell der geteilten Verantwortung was absichert, und die häufigsten Cloud-Risiken (Fehlkonfiguration, schwache Identitäten, Datenoffenlegung, KI-Dienste) samt ihren Kontrollen."
+title: 'Cloud-Sicherheit: Dienst- und Bereitstellungsmodelle, geteilte Verantwortung und häufige Risiken'
+summary: Die NIST-Definition von Cloud-Computing (wesentliche Merkmale, Dienst- und Bereitstellungsmodelle), wer im Modell der geteilten Verantwortung was absichert, und die häufigsten Cloud-Risiken (Fehlkonfiguration, schwache Identitäten, Datenoffenlegung, KI-Dienste) samt ihren Kontrollen.
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "SP 800-145, The NIST Definition of Cloud Computing (NIST)"
+    checked: 2026-12-23
+    expect: ["cloud computing", "essential characteristics"]
+  - url: https://csrc.nist.gov/glossary/term/cloud_computing
+    title: "Cloud computing (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["cloud computing"]
+  - url: https://csrc.nist.gov/glossary/term/software_as_a_service
+    title: "Software as a service (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["software"]
 ---
 
-## Szenario
-
+:::brief Fehlkonfigurierter Cloud-Bucket legt exportierte Kundendaten offen
 Ein Reisebüro verlagert innerhalb von sechs Monaten sein Buchungssystem, seine E-Mails und seine Dateiablage in die Cloud. Kurz darauf meldet sich ein Sicherheitsforscher per E-Mail: Ein Speicher-Bucket mit 80.000 Reisepass-Scans ist öffentlich im Internet zugänglich. Der Support des Cloud-Anbieters antwortet, die Plattform sei sicher und die Bucket-Einstellungen lägen in der Wahl des Kunden. Der Geschäftsführer ist irritiert: „Ich dachte, der Cloud-Anbieter kümmert sich um die Sicherheit.“ Die neue Sicherheitsbeauftragte wird gebeten zu erklären, wer wofür verantwortlich ist, und dafür zu sorgen, dass sich so etwas nicht wiederholt.
+:::
 
-## Was Sie wissen müssen
+## Dienstmodelle, Bereitstellungsmodelle und geteilte Verantwortung vergleichen
 
 ### Was Cloud-Computing ist
 
@@ -50,7 +65,7 @@ Der offene Bucket fällt in die Verantwortung des Kunden: Der Anbieter hat einen
 
 ### Häufige Cloud-Risiken
 
-- **Fehlkonfiguration**: öffentlicher Speicher, offene Verwaltungsports, deaktivierte Protokollierung. Die häufigste Ursache für Datenoffenlegungen in der Cloud.
+- **Fehlkonfiguration**: öffentlicher Speicher, offene Verwaltungsports, deaktivierte Protokollierung. Eine häufige Ursache für Datenexposition in der Cloud.
 - **Schwaches Identitäts- und Zugriffsmanagement**: fehlende MFA, zu weit gefasste Rollen, geleakte Zugriffsschlüssel in Code-Repositories.
 - **Unsichere Schnittstellen und APIs**: offengelegte APIs ohne Authentifizierung oder Ratenbegrenzung.
 - **Datenoffenlegung und Datenresidenz**: Daten werden in der falschen Region gespeichert oder zu breit freigegeben.
@@ -73,7 +88,70 @@ Der offene Bucket fällt in die Verantwortung des Kunden: Der Anbieter hat einen
 
 Verträge sollten festlegen, wie Daten zurückgegeben und gelöscht werden, wenn die Organisation den Anbieter verlässt, damit der Ausstieg nicht selbst zu einem Datenrisiko wird.
 
-## So funktioniert es in der Praxis
+```oca-walkthrough
+{
+  "id": "cc-l-4-3-shared-responsibility",
+  "mode": "flow",
+  "platform": "Cloud Security Model",
+  "title": "Verschiebung der Kontrolle im Modell geteilter Verantwortung",
+  "caption": "Von IaaS zu SaaS übernimmt der Anbieter mehr Infrastruktur, während Daten und Identität beim Kunden bleiben.",
+  "trademark": "Veranschaulichendes Diagramm gemäß dem ISC2 Certified in Cybersecurity (CC) Exam Outline. ISC2 und Certified in Cybersecurity sind Marken von ISC2, Inc. OpenCert Academy steht in keiner Verbindung zu ISC2.",
+  "nodes": [
+    {
+      "id": "iaas",
+      "label": "IaaS",
+      "sub": "Kunde patcht OS und Apps"
+    },
+    {
+      "id": "paas",
+      "label": "PaaS",
+      "sub": "Anbieter verwaltet OS"
+    },
+    {
+      "id": "saas",
+      "label": "SaaS",
+      "sub": "Anbieter betreibt App"
+    },
+    {
+      "id": "cust",
+      "label": "Immer Kunde",
+      "sub": "Daten, IAM und Klassifizierung"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Kontrollumfang bei IaaS",
+      "note": "Der Anbieter sichert physische Hosts; der Kunde pflegt OS-Patches, Netze und Anwendungen.",
+      "activeNodes": [
+        "iaas"
+      ]
+    },
+    {
+      "label": "2. Kontrollumfang bei PaaS",
+      "note": "Der Anbieter wartet OS und Laufzeitumgebung; der Kunde sichert Code und Konfiguration.",
+      "activeNodes": [
+        "paas"
+      ]
+    },
+    {
+      "label": "3. Kontrollumfang bei SaaS",
+      "note": "Der Anbieter betreibt die Plattform; der Kunde konfiguriert Mandanten, Rollen und Freigaben.",
+      "activeNodes": [
+        "saas"
+      ]
+    },
+    {
+      "label": "4. Ständige Kundenpflicht",
+      "note": "In jedem Modell verantwortet der Kunde Datenklassifizierung, Benutzerlebenszyklus und Zugriffsregeln.",
+      "activeNodes": [
+        "cust"
+      ]
+    }
+  ]
+}
+```
+
+## Zuständigkeiten für Daten, Identität, OS und Hardware prüfen
 
 Die Reaktion der Sicherheitsbeauftragten:
 
@@ -85,7 +163,7 @@ Sofortmaßnahmen
 Verantwortungsübersicht (mit der Geschäftsleitung geteilt)
   Buchungssystem (IaaS-VMs): Reisebüro patcht OS, konfiguriert Firewall, Daten, IAM
   E-Mail (SaaS): Anbieter betreibt App; Reisebüro verwaltet Benutzer, MFA, Freigabeeinstellungen
-  Dateiablage (PaaS-Objektspeicher): Anbieter betreibt Dienst; Reisebüro legt Zugriff fest
+  Verwalteter Objektspeicherdienst: Anbieter betreibt die Infrastruktur; Reisebüro legt Zugriff fest
 Laufende Kontrollen
   - MFA für alle Cloud-Admins; 14 ungenutzte Zugriffsschlüssel entfernen
   - CSPM-Tool: täglicher Scan, Alarme bei öffentlichem Speicher oder offenen Ports
@@ -103,25 +181,31 @@ Die Sicherheitsbeauftragte erstellt eine einfache Tabelle: Zeilen für den Anbie
 
 Das CSPM-Tool meldet bereits in der ersten Woche zwei weitere riskante Einstellungen: eine Datenbank mit öffentlicher IP-Adresse und eine in einer Region deaktivierte Protokollierung. Beide werden innerhalb eines Tages behoben.
 
-## Häufige Fehler
+Für jeden Dienst wird das Modell geteilter Verantwortung in einem kurzen Kontrollnachweis konkret: vom Anbieter verwaltete Ebene, Kundeneinstellung oder -aufgabe, verantwortliche Person und zu prüfender Beleg. Bei einem verwalteten Objektspeicherdienst betreibt der Anbieter beispielsweise die Speicherinfrastruktur, während der Kunde Identitäten, Berechtigungen, öffentlichen Zugriff, Aufbewahrung und Klassifizierung der Objekte steuert. Vor einer Produktionsmigration testen Sie mit einem nicht sensiblen Beispielobjekt: Ein genehmigtes Testkonto soll es lesen können, eine nicht authentifizierte Anfrage muss abgewiesen werden und das Zugriffsereignis muss im Audit-Protokoll erscheinen. Prüfen Sie die tatsächlichen Einstellungen in Konsole oder API und halten Sie das Datum der Prüfung fest. Eine allgemeine Aussage über die Plattform beweist nicht, dass die Kundeneinstellungen sicher sind. War ein sensibler Bucket offengelegt, sichern Sie relevante Protokolle und informieren Datenschutz oder Incident Response, damit Umfang, Pflichten und Benachrichtigungsentscheidungen bewertet werden. Der Nachweis benennt außerdem den geprüften Anbieterbericht sowie die erforderlichen Nachweise für Rückgabe und Löschung von Daten bei Vertragsende.
 
+:::predict Wer verwaltet bei einer SaaS-Anwendung typischerweise Datenklassifizierung, Zugriffsrechte und MFA-Richtlinien?
+Auch bei SaaS bleibt der Kunde für seine Daten, Benutzeridentitäten und Zugriffskonfigurationen verantwortlich.
+:::
+
+:::warning Nicht annehmen, der Cloud-Anbieter sichere Ihre Datenkonfiguration
 - **Annehmen, dass der Anbieter die gesamte Sicherheit übernimmt.** Daten, Zugriffe und Konfiguration liegen immer beim Kunden.
 - **Dienstmodelle verwechseln.** Bei IaaS patcht der Kunde das Betriebssystem, bei PaaS und SaaS nicht.
 - **Standard- oder öffentliche Einstellungen** bei Speicher und Datenbanken belassen.
 - **Zugriffsschlüssel im Quellcode speichern.**
 - **Verträge und Ausstiegspläne ignorieren**, wenn ein Anbieter ausgewählt wird.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Sicherheitsaufgaben zwischen IaaS, PaaS und SaaS zuordnen
 - Die wesentlichen Merkmale von Cloud-Computing nach NIST wiedergeben.
 - IaaS, PaaS und SaaS sowie die Bereitstellungsmodelle unterscheiden.
 - Das Modell der geteilten Verantwortung auf ein Szenario anwenden.
 - Häufige Cloud-Risiken und die passenden Kontrollen benennen.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - Cloud-Computing ist bedarfsgerecht, über das Netzwerk erreichbar, gepoolt, elastisch und messbar.
 - IaaS, PaaS und SaaS verlagern in dieser Reihenfolge immer mehr Verwaltungsaufgaben zum Anbieter.
 - Public, Private, Community und Hybrid sind die NIST-Bereitstellungsmodelle.
 - Kunden tragen immer die Verantwortung für ihre Daten, Identitäten und Konfigurationen.
 - Fehlkonfiguration und schwaches IAM sind die größten Cloud-Risiken; CSPM, MFA, Verschlüsselung und Protokollierung reduzieren sie.
+:::

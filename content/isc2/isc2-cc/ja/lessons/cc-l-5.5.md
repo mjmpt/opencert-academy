@@ -1,16 +1,40 @@
 ---
 id: cc-l-5.5
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-5.5]
 lang: ja
 title: "セキュリティテスト：脆弱性スキャン、ペネトレーションテスト、監査、AI レッドチーミング"
 summary: "コントロールが機能しているかを検証する手法として、脆弱性評価とスキャン、ペネトレーションテストと交戦規定、監査と評価、コードおよび構成レビュー、プロンプトインジェクションなどのリスクに対する AI レッドチーミングを解説します。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/115/final
+    title: "SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)"
+    checked: 2026-11-24
+    expect: ["security testing"]
+  - url: https://csrc.nist.gov/glossary/term/vulnerability_assessment
+    title: "Vulnerability assessment (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["vulnerability assessment"]
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "Penetration testing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["penetration testing"]
+  - url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    title: "OWASP Top 10 for Large Language Model Applications"
+    checked: 2026-11-24
+    expect: ["large language model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ベンダーが脆弱性スキャンとAIレッドチーム演習を計画する
 あるフィンテックのスタートアップ企業が銀行との提携に向けて準備を進めています。銀行側のデューデリジェンスでは「最新のペネトレーションテスト報告書、脆弱性管理メトリクス、独立した監査結果」の提出を求められました。このスタートアップはこれまで一度も自社テストを実施したことがありませんでした。さらに、口座に関する顧客の質問に回答する AI チャットボットの公開も控えています。CTO はセキュリティエンジニアに対し、テストプログラムを構築するとともに、チャットボットが騙されて他の顧客のデータを漏洩しないようにすることを求めました。
+:::
 
-## 押さえておくべきこと
+## 脆弱性スキャン、ペネトレーションテスト、監査、AIレッドチームを比較する
 
 ### なぜテストするのか
 
@@ -72,7 +96,7 @@ AI システムは新しい種類の弱点に対するテストが必要です�
 
 **AI レッドチーミング（AI red teaming）**は、公開前後を通じてこれらの攻撃を管理された方法で試し、ガードレール、アクセス制御、監視が機能しているかを確認します。
 
-## 実際の仕組み
+## 書面による承認と交戦規定を必須化する
 
 セキュリティエンジニアのプログラムは次のとおりです。
 
@@ -101,25 +125,29 @@ Purple team exercise twice a year with the SOC
 
 銀行には、再テスト結果を含むペネトレーションテスト報告書、SLA 遵守を示す 3 か月分の脆弱性メトリクス、そして本監査に向けた計画を添えた SOC 2 レディネス評価書が提出されました。
 
-## よくある落とし穴
+:::predict 脆弱性スキャンとペネトレーションテストの主な違いは何ですか。
+脆弱性スキャンは既知の弱点を自動で特定し、ペネトレーションテストは承認済み環境で悪用を試みて現実の影響を検証します。
+:::
 
+:::warning 明示的スコープのないシステムへ能動的テストを実施しない
 - **書面による認可とスコープ設定なしにテストを行うこと。**
 - **脆弱性スキャンをペネトレーションテストと同一視すること。**
 - スキャナー結果の**誤検知と検知漏れを無視すること。**
 - **1 回テストしただけで、修正後の再テストを行わないこと。**
 - **AI のガードレールだけでプロンプトインジェクションを止められると思い込むこと。** モデルの外側でアクセス制御を強制する必要があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 保証したい目的に合ったテスト手法を選ぶ
 - 脆弱性スキャン、脆弱性評価、ペネトレーションテストを区別する。
 - ブラックボックス、ホワイトボックス、グレーボックスのテストと交戦規定を説明する。
 - 監査と評価、および内部と外部を区別する。
 - レッド・ブルー・パープルチーム、およびプロンプトインジェクションなどの AI レッドチーミングのリスクを識別する。
 
-## まとめ
+主なポイント:
 
 - テストによりコントロールが機能しているかを確認し、先に弱点を発見できます。
 - スキャンは既知の欠陥を見つけ、ペネトレーションテストは悪用可能性と影響を証明します。
 - 交戦規定と書面による認可は必須です。
 - 監査は基準への準拠を公式に検証し、評価はセキュリティ態勢を確認します。
 - AI レッドチーミングは、プロンプトインジェクションやデータ漏洩などのリスクをテストします。
+:::

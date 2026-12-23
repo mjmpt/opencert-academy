@@ -10,23 +10,27 @@ origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/glossary/term/encryption
     title: "Encryption (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["encryption"]
   - url: https://csrc.nist.gov/glossary/term/hash_function
     title: "Hash function (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["hash function"]
+  - url: https://csrc.nist.gov/glossary/term/digital_signature
+    title: "Digital signature (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["private key", "public key"]
   - url: https://csrc.nist.gov/glossary/term/sanitization
     title: "Sanitization (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["sanitization"]
   - url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
     title: "SP 800-88 Rev. 2, Guidelines for Media Sanitization (NIST)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["media sanitization"]
   - url: https://csrc.nist.gov/glossary/term/data_loss_prevention
     title: "Data loss prevention (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["data loss prevention"]
 review:
   expert: { by: "", date: "" }
@@ -34,11 +38,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Unencrypted backup drive leaves finance records exposed
 A law firm sells 60 old office PCs to a refurbisher. A month later a journalist calls: one of the PCs still held client case files, readable after a simple undelete. In the same quarter, a paralegal emails a spreadsheet of client bank details to a personal address "to work from home", and the firm cannot tell which of its thousands of documents are actually confidential. The managing partner asks the IT security lead for a data security plan from creation to disposal.
+:::
 
-## What you need to know
+## Protect data across classification, encryption, hashing, and disposal
 
 ### The data life cycle
 
@@ -73,7 +77,7 @@ Use encryption at rest (full-disk encryption, database encryption) and in transi
 
 - A **hash function** turns input of any size into a fixed-size output (a digest). A tiny change in the input gives a completely different digest, and you cannot reverse a hash to get the input. Hashes support **integrity**: compare the digest before and after to detect changes. Examples: SHA-256, SHA-3. MD5 and SHA-1 are considered weak.
 - Passwords should be stored as **salted hashes** using slow, purpose-built algorithms, not encrypted or in plain text.
-- A **digital signature** is a hash of a message encrypted with the sender's **private key**. Anyone with the public key can verify that the message is unchanged (integrity) and came from the key owner (authenticity and **non-repudiation**).
+- A **digital signature** is created with the sender's **private key** over the data, commonly using a digest as part of the signing process. A verifier uses the corresponding public key to check the signature and detect changes. Depending on the system and certificate controls, this can support integrity and authentication of the key holder, and may support non-repudiation. A signature does not encrypt the message or provide confidentiality; use encryption when the contents must be kept secret.
 
 ### Data loss prevention
 
@@ -85,19 +89,19 @@ A **retention policy** sets how long each type of data is kept, based on laws, r
 
 ### Secure disposal
 
-Deleting a file or formatting a drive usually leaves data recoverable. **Media sanitization** makes data unrecoverable. NIST SP 800-88 describes three levels:
+Deleting a file or formatting a drive usually leaves data recoverable. **Media sanitization** makes data unrecoverable. NIST SP 800-88 Rev. 2 frames sanitization as a program that selects and verifies a method based on information sensitivity, media, and intended disposition. It uses three outcome categories:
 
-- **Clear**: overwrite data with standard read/write commands, protecting against simple recovery tools.
-- **Purge**: stronger techniques, such as cryptographic erase or firmware-based secure erase, protecting against laboratory recovery.
-- **Destroy**: physical destruction, such as shredding, disintegrating or incinerating, after which the media cannot be reused.
+- **Clear**: apply an approved logical sanitization method that protects against ordinary recovery and permits reuse.
+- **Purge**: apply an approved method that makes recovery infeasible with state-of-the-art laboratory techniques while allowing reuse where practical. Cryptographic erase is suitable only when the device encryption and key-management conditions are met.
+- **Destroy**: physically destroy the media when reuse is not appropriate or the sensitivity and media require it.
 
-Other methods include **degaussing** magnetic media (not effective on SSDs). Paper records are shredded or pulped. Keep a **certificate of sanitization or destruction** as evidence.
+Other methods include **degaussing** legacy magnetic media; it is not effective on SSDs or other non-magnetic flash storage. Paper records are shredded or pulped. Keep a **certificate of sanitization or destruction** as evidence.
 
 ### Key and certificate life cycle
 
 Encryption keys and digital certificates expire, get compromised and must be replaced. A **public key infrastructure (PKI)** issues certificates through a **certificate authority (CA)** and lets them be revoked. Expired certificates cause outages; lost keys can make data unrecoverable.
 
-## How it works in practice
+## Choose hashing versus encryption for the right requirement
 
 The security lead's plan:
 
@@ -125,26 +129,34 @@ The refurbisher got PCs that were only reformatted. With full-disk encryption an
 
 In the first month, DLP blocks 11 attempts to email Restricted spreadsheets outside the firm. Most were honest mistakes; staff get a prompt explaining the secure portal instead.
 
-## Common pitfalls
+Extend data classification and handling controls to prompts, embeddings, and exported files used by analytics or AI tools. Sensitive customer or intellectual property data placed into an unapproved external service leaves the organization's encryption and retention boundary immediately. Verify that automated retention schedules actually purge expired copies from backups and staging buckets according to legal and business requirements. Document the encryption algorithm, key management ownership, and approved disposal method in the data inventory so teams handle confidential records consistently from creation through final decommissioning.
 
+When retiring a laptop, the asset owner first confirms the data classification, legal-hold status, media type, and whether the device will be reused, returned to a vendor, or destroyed. The records manager then selects an approved Clear, Purge, or Destroy method from the organization’s sanitization procedure and the device manufacturer’s instructions. A reformatted disk is not evidence that the data is unrecoverable. Cryptographic erase is an option only if encryption covered the relevant data before it was written, the implementation is acceptable, and all copies of the relevant keys can be reliably sanitized. If those conditions cannot be established, use another approved method or destroy the media. A second person verifies the completed work against the procedure; record the asset identifier, method, result, date, and service provider or certificate. NIST SP 800-88 Rev. 2 treats verification and validation as part of the program, so the ticket should link the approval and completion evidence before the asset leaves custody.
+
+:::predict A team needs to store user passwords so they can verify logins without being able to decrypt the passwords. Should it use encryption or hashing?
+Use a strong salted hashing function because verification only needs one-way matching, not reversible decryption.
+:::
+
+:::warning Avoid using hashing when you must recover the original data
 - **Thinking delete or format removes data.**
 - **Confusing hashing and encryption.** Hashing is one-way for integrity; encryption is reversible with a key.
 - **Encrypting passwords** instead of storing salted hashes.
 - **Using degaussing on SSDs.**
 - **Classifying data but applying no different controls.**
+:::
 
-## Exam focus
-
+:::exam-lens Match data state protections to at-rest, in-transit, and in-use
 - Describe classification levels and the roles of owners and custodians.
 - Distinguish data at rest, in transit and in use.
 - Compare symmetric and asymmetric encryption and know where each is used.
 - Explain hashing, salted password storage and digital signatures.
 - Describe DLP, retention, and clear, purge and destroy.
 
-## Summary
+Key takeaways:
 
 - Classify data so controls match its sensitivity.
 - Symmetric encryption is fast with one key; asymmetric uses a public/private pair.
 - Hashes detect changes; signatures add authenticity and non-repudiation.
 - DLP stops sensitive data leaving; retention policies set how long to keep it.
 - Sanitize media by clearing, purging or destroying, and keep evidence.
+:::

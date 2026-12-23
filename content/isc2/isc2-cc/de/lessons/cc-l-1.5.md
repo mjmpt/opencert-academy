@@ -1,16 +1,27 @@
 ---
 id: cc-l-1.5
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-1.5]
 lang: de
-title: "Professionelles und ethisches Verhalten: der ISC2 Code of Ethics in der Praxis"
-summary: "Die Präambel des ISC2 Code of Ethics und seine vier Kanons in Rangfolge, wie sie auf reale Dilemmata im Arbeitsalltag angewendet werden und wie Fachkräfte einen möglichen Verstoß melden."
+title: 'Professionelles und ethisches Verhalten: der ISC2 Code of Ethics in der Praxis'
+summary: Die Präambel des ISC2 Code of Ethics und seine vier Kanons in Rangfolge, wie sie auf reale Dilemmata im Arbeitsalltag angewendet werden und wie Fachkräfte einen möglichen Verstoß melden.
+sources:
+  - url: https://www.isc2.org/ethics
+    title: "ISC2 Code of Ethics"
+    checked: 2026-12-23
+    expect: ["code of ethics", "protect society"]
+  - url: https://www.isc2.org/about/governance/professional-conduct-committee
+    title: "ISC2 Professional Conduct (Ethics) Committee"
+    checked: 2026-12-23
+    expect: ["ethical misconduct"]
 ---
 
-## Szenario
-
+:::brief Manager bittet Analysten, einen Audit-Befund vor dem Start zurückzuhalten
 Ein Junior-Sicherheitsanalyst in einem Lohnabrechnungsunternehmen entdeckt, dass ein Kollege ohne geschäftlichen Anlass die Gehaltsdaten von Mitarbeitenden eingesehen hat. In derselben Woche bittet die Vorgesetzte des Analysten darum, einen Schwachstellenscan-Bericht als „sauber“ abzuzeichnen, obwohl zwei kritische Befunde noch offen sind, weil am nächsten Tag eine Kundendemo stattfindet. Der Analyst besitzt die ISC2-CC-Zertifizierung und erinnert sich daran, einem Ethikkodex zugestimmt zu haben. Er möchte wissen, was der Kodex tatsächlich verlangt und in welcher Reihenfolge.
+:::
 
-## Was Sie wissen müssen
+## Die vier Kanons des ISC2 Code of Ethics in Rangfolge anwenden
 
 ### Warum ein Ethikkodex wichtig ist
 
@@ -63,7 +74,7 @@ Sicherheitsarbeit bringt Fachkräfte mit sensiblen Informationen in Kontakt: Geh
 
 Kanon 3 verlangt zudem **kompetente** Dienste. Wenn eine Aufgabe außerhalb Ihrer Fähigkeiten liegt, sagen Sie es offen und holen Sie Hilfe, statt zu raten. Die Kenntnisse durch Weiterbildung aktuell zu halten ist Teil dieser Pflicht, weshalb ISC2-Zertifizierungen fortlaufende Weiterbildungspunkte (CPEs) erfordern.
 
-## So funktioniert es in der Praxis
+## Konkurrierende Pflichten mit dokumentierter Eskalation lösen
 
 Der Analyst geht beide Situationen systematisch durch:
 
@@ -90,25 +101,35 @@ Der Analyst schlägt eine Version des Berichts vor, die wahrheitsgemäß ist und
 
 Der Analyst hält kurze Notizen zu beiden Gesprächen fest: Daten, was verlangt wurde und was unternommen wurde. Falls später Fragen aufkommen, liegt ein Nachweis dafür vor, dass er nach bestem Wissen und Gewissen gehandelt hat.
 
-## Häufige Fehler
+### Sachlich eskalieren und Belege schützen
 
+Die erste Pflicht der Analystin besteht nicht darin, selbst eine Untersuchung durchzuführen. Sie darf nicht die Gehaltsdaten der Kollegin öffnen, zusätzliche Daten exportieren oder Screenshots in einem großen Chat verbreiten, um den Vorfall zu beweisen. Sie dokumentiert nur Tatsachen aus bereits autorisierter Arbeit: Datum und Uhrzeit, System, im genehmigten Auditbereich angezeigtes Konto und die genaue Aufforderung, das Scanergebnis falsch darzustellen. Der bestehende Bericht und relevante Aufzeichnungen werden nach dem Beweisverfahren der Organisation gesichert. Notizen bleiben auf Personen beschränkt, die den Hinweis prüfen müssen.
+
+Da die Führungskraft an der Aufforderung zur Falschdarstellung beteiligt ist, nutzt die Analystin einen vorgesehenen alternativen Meldeweg, etwa Sicherheitsleitung, Compliance oder den Meldekanal der Richtlinie. Sie trennt bekannte Tatsachen von ungeprüften Punkten und benennt die erbetene Entscheidung. Der Bericht führt die beiden offenen Befunde mit ihrem Status auf und bezeichnet das System nicht als sauber. Akzeptiert die Leitung das verbleibende Risiko, werden befugte Risikoverantwortliche und Entscheidung im genehmigten Ablauf dokumentiert; die Analystin darf die Akzeptanz nicht als Beleg für eine Behebung darstellen. Die ISC2-Kanons leiten das berufliche Urteil, der Meldeprozess des Arbeitgebers dokumentiert den Vorgang. Ein sachlicher, begrenzter Bericht schützt Vertraulichkeit und gibt den zuständigen Prüfenden eine faire Entscheidungsgrundlage.
+
+:::predict Ein Arbeitgeber fordert dazu auf, eine schwere Sicherheitslücke zum Schutz des Aktienkurses zurückzuhalten. Welcher Kanon hat Vorrang?
+Der Schutz der Gesellschaft, des Gemeinwohls, des notwendigen öffentlichen Vertrauens und der Infrastruktur steht an erster Stelle.
+:::
+
+:::warning Loyalität gegenüber dem Arbeitgeber nicht über öffentliche Sicherheit stellen
 - **Den Arbeitgeber an erste Stelle setzen**, wenn dessen Wunsch unehrlich ist oder der Öffentlichkeit schadet.
 - **Die Sache selbst in die Hand nehmen**, etwa das Konto eines Kollegen ohne Befugnis zu untersuchen.
 - **Privilegierte Zugriffsrechte aus Neugier nutzen.**
 - **Glauben, der Kodex gelte nur am Arbeitsplatz.** Er gilt für das berufliche Verhalten insgesamt.
 - **Die Reihenfolge der Kanons vergessen**, wenn zwei Pflichten in Konflikt stehen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Ethik-Szenarien den vier Kanons zuordnen
 - Die vier Kanons und ihre Reihenfolge benennen.
 - Die Rangfolge anwenden, um einen Konflikt zwischen Pflichten zu lösen.
 - Ehrliches, rechtmäßiges und kompetentes Verhalten in einem Szenario erkennen.
 - Wissen, dass Mitglieder dem Kodex als Voraussetzung für die Zertifizierung zustimmen und Beschwerden einem formalen Verfahren folgen.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - Jedes ISC2-Mitglied verpflichtet sich zum Code of Ethics.
 - Reihenfolge der Kanons: Gesellschaft schützen; ehrenhaft und rechtmäßig handeln; Auftraggebern sorgfältig dienen; den Berufsstand fördern.
 - Bei Pflichtenkollisionen hat der höherrangige Kanon Vorrang.
 - Melden Sie Bedenken faktenbasiert über die vorgesehenen Kanäle.
 - Privilegierter Zugriff bringt eine erhöhte Sorgfaltspflicht mit sich.
+:::

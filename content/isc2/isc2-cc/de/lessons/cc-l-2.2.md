@@ -1,16 +1,40 @@
 ---
 id: cc-l-2.2
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-2.2
 lang: de
-title: "Redundanz, Business Continuity und Disaster Recovery"
-summary: "Wie Redundanz und Hochverfügbarkeit Systeme bei Komponentenausfällen am Laufen halten und wie Business Impact Analysis, RTO, RPO, Backups, Ausweichstandorte und getestete Pläne den Betrieb bei größeren Störungen sichern."
+title: Redundanz, Business Continuity und Disaster Recovery
+summary: Wie Redundanz und Hochverfügbarkeit Systeme bei Komponentenausfällen am Laufen halten und wie Business Impact Analysis, RTO, RPO, Backups, Ausweichstandorte und getestete Pläne den Betrieb bei größeren Störungen sichern.
+sources:
+- url: https://csrc.nist.gov/glossary/term/high_availability
+  title: High availability (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - high availability
+- url: https://csrc.nist.gov/glossary/term/business_continuity_plan
+  title: Business continuity plan (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - business continuity plan
+- url: https://csrc.nist.gov/glossary/term/disaster_recovery_plan
+  title: Disaster recovery plan (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - disaster recovery plan
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: SP 800-34 Rev. 1, Contingency Planning Guide (NIST)
+  checked: 2026-11-24
+  expect:
+  - contingency planning
 ---
 
-## Szenario
-
+:::brief Stromausfall im Hauptrechenzentrum prüft RTO- und RPO-Ziele
 Die Notrufzentrale einer Stadt betreibt ihr Anrufvermittlungssystem auf zwei Servern in einem einzigen Gebäude. An einem Sonntagabend überflutet ein geplatztes Wasserrohr den Serverraum. Die Sicherungskopien liegen auf einem NAS im selben Raum. Neun Stunden lang werden Notrufe manuell auf Papier vermittelt. In der Nachbesprechung fordert die Stadtdirektion vom IT-Sicherheitsteam einen Plan, damit der nächste Ausfall, ob durch eine Festplatte, einen Server, ein Gebäude oder einen Ransomware-Angriff, den lebensrettenden Dienst nicht mehr unterbricht.
+:::
 
-## Was Sie wissen müssen
+## Redundanz, Business Continuity und Disaster Recovery unterscheiden
 
 ### Redundanz und Hochverfügbarkeit
 
@@ -70,7 +94,55 @@ Pläne müssen regelmäßig getestet werden. Testarten von leicht bis umfassend:
 - **Paralleltest**: Ausweichsysteme werden hochgefahren und laufen parallel zum Produktivbetrieb.
 - **Vollunterbrechungstest (Full Interruption Test)**: Der Produktivbetrieb wird abgeschaltet und der Ausweichstandort übernimmt. Am realistischsten, aber mit dem höchsten Risiko verbunden.
 
-## So funktioniert es in der Praxis
+```oca-lab
+{
+  "id": "cc-l-2-2-bcdr-triage",
+  "type": "branch",
+  "title": "Richtige BC/DR-Reaktion bei einem regionalen Ausfall wählen",
+  "prompt": "Der Strom im Hauptserverraum fällt aus. Die Bestellplattform hat ein RPO von 15 Minuten und ein RTO von 1 Stunde. Wählen Sie den nächsten Schritt.",
+  "trademark": "Browser-Simulation gemäß dem ISC2 Certified in Cybersecurity (CC) Exam Outline. ISC2 und Certified in Cybersecurity sind Marken von ISC2, Inc. OpenCert Academy steht in keiner Verbindung zu ISC2.",
+  "start": "outage",
+  "nodes": {
+    "outage": {
+      "prompt": "Ein Failover auf den Zweitstandort ist möglich, die Stromwiederherstellung dauert aber 8 Stunden. Was leitet die Einsatzleitung ein?",
+      "choices": [
+        {
+          "label": "Disaster-Recovery-Failover auf den Warm/Hot-Standby-Standort auslösen",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Die Wiederherstellung startet innerhalb des 1-Stunden-RTO",
+          "explain": "8 Stunden zu warten verletzt das genehmigte RTO trotz verfügbarer Ausweichkapazität."
+        },
+        {
+          "label": "Auf die Rückkehr des Hauptstroms warten, bevor Backups geprüft werden",
+          "verdict": "avoid",
+          "outcome": "Der Ausfall überschreitet das 1-Stunden-RTO deutlich",
+          "explain": "BC/DR-Pläne sollen kritische Abläufe zügig aufrechterhalten oder wiederherstellen."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Der Ausweichstandort läuft. Was muss vor dem Abschluss bestätigt werden?",
+      "choices": [
+        {
+          "label": "Datenaktualität gegen das 15-Minuten-RPO prüfen und kritische Abläufe testen",
+          "verdict": "best",
+          "outcome": "Die Wiederherstellung ist mit geprüfter Integrität und Verfügbarkeit bestätigt",
+          "explain": "Bestätigte Funktion und Datenaktualität belegen die Einhaltung von RTO und RPO."
+        },
+        {
+          "label": "Den Vorfall sofort schließen, sobald die Server starten",
+          "verdict": "avoid",
+          "outcome": "Verdeckte Replikationslücken oder gestörte Schnittstellen bleiben unbemerkt",
+          "explain": "Ein Serverstart allein beweist keine wiederhergestellte Geschäftsfähigkeit."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Ausweichstandorte und Backups auf RTO und RPO abstimmen
 
 Der Plan des Teams für die Leitstelle:
 
@@ -97,26 +169,30 @@ Die Anrufvermittlung toleriert weder Ausfallzeiten noch Datenverlust und erhält
 
 Beim jährlichen Test wird der Hauptstandort um 03:00 Uhr abgeschaltet. Die Vermittlung wechselt innerhalb von 3 Minuten zum Kreisstandort und bleibt damit innerhalb der RTO. Das Team entdeckt eine Lücke: Die Funkkonsole am Zweitstandort nutzt eine veraltete Konfiguration. Sie wird korrigiert und in die monatliche Checkliste aufgenommen.
 
-## Häufige Fehler
+:::predict Ein Dienst toleriert höchstens 15 Minuten Datenverlust und muss binnen 2 Stunden wieder laufen. Welche Kennzahl ist was?
+15 Minuten ist das Recovery Point Objective (RPO), und 2 Stunden ist das Recovery Time Objective (RTO).
+:::
 
+:::warning Ein ungetestetes Backup nicht als Wiederherstellungsplan bezeichnen
 - **RAID oder Replikation als Backup betrachten.** Beide übertragen Fehler und Schadsoftware sofort.
 - **Backups im selben Raum aufbewahren** wie die geschützten Systeme.
 - **RTO und RPO ohne BIA festlegen**, sodass sie weder dem Geschäftsbedarf noch dem Budget entsprechen.
 - **Wiederherstellungen oder Failover nie testen.**
 - **Annehmen, dass DR alles abdeckt.** Business Continuity erfordert auch Personal, Arbeitsplätze und Lieferanten.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens RTO- und RPO-Zielkonflikte bei Ausfällen bewerten
 - Redundanz, Single Points of Failure, Failover und Hochverfügbarkeit erklären.
 - Business Continuity, Disaster Recovery und Incident Response voneinander abgrenzen.
 - MTD, RTO und RPO definieren und zur Auswahl geeigneter Lösungen anwenden.
 - Voll-, inkrementelle und differenzielle Backups sowie die 3-2-1-Regel vergleichen.
 - Hot, Warm und Cold Sites sowie die verschiedenen Testarten für Notfallpläne vergleichen.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - Redundanz beseitigt Single Points of Failure und unterstützt Hochverfügbarkeit.
 - Business Continuity hält wesentliche Funktionen aufrecht; DR stellt die IT nach einer Katastrophe wieder her.
 - Eine BIA legt MTD, RTO und RPO für jede Funktion fest.
 - Backups erfordern Kopien außer Haus und offline sowie regelmäßige Wiederherstellungstests.
 - Hot, Warm und Cold Sites wägen Kosten gegen Wiederherstellungsgeschwindigkeit ab.
+:::

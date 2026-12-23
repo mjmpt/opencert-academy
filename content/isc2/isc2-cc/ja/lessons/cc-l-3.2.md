@@ -1,16 +1,44 @@
 ---
 id: cc-l-3.2
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.2]
 lang: ja
 title: "論理アクセス制御：最小権限、職務分掌、DAC、MAC、RBAC"
 summary: "認証済みユーザーが実行できる操作を制限する原則（知る必要性、最小権限、職務分掌）と、主なアクセス制御モデル（任意、強制、ロールベース、属性ベース）、およびそれぞれの適した用途を解説します。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/least_privilege
+    title: "Least privilege (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["least privilege"]
+  - url: https://csrc.nist.gov/glossary/term/separation_of_duty
+    title: "Separation of duty (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["separation of duty"]
+  - url: https://csrc.nist.gov/glossary/term/role_based_access_control
+    title: "Role-based access control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["role-based access control"]
+  - url: https://csrc.nist.gov/glossary/term/mandatory_access_control
+    title: "Mandatory access control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["mandatory access control"]
+  - url: https://csrc.nist.gov/glossary/term/discretionary_access_control
+    title: "Discretionary access control (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["discretionary access control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ヘルプデスク担当者が広範な給与エクスポート権限を申請する
 ある製造業の企業では、1 人の買掛金担当者が新規取引先の登録、請求書の入力、支払いの承認をすべて実行できる状態になっていました。18 か月にわたり、その担当者は自ら作成した架空の取引先に対して 23 万ユーロを支払っていました。同時に、エンジニアリング部門のファイルサーバーでは、すべてのユーザーが任意のフォルダーを誰とでも共有できる設定になっており、機密性の高い製品設計書が「Everyone」と共有されたフォルダーに置かれていました。新しく就任したセキュリティ責任者は、1 人の人間だけで不正を実行できないようにし、機密ファイルを必要とする人だけに限定するため、論理アクセス制御を再設計するよう求められました。
+:::
 
-## 押さえておくべきこと
+## 最小権限、職務分離、DAC、MAC、RBACを適用する
 
 ### 論理アクセスと物理アクセス
 
@@ -67,9 +95,87 @@ summary: "認証済みユーザーが実行できる操作を制限する原則�
 
 アクセス制御は**暗黙の拒否（implicit deny）**を基本とすべきです。許可するルールが存在しない場合、アクセスは拒否されます。これにより、設定ミスがあっても安全側に倒れます。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "cc-l-3-2-rbac-policy",
+  "type": "policy",
+  "title": "RBAC最小権限と職務分離チェック",
+  "prompt": "payroll_clerk が給与バッチを作成でき、finance_approver が支払を承認でき、いずれも利益相反やSSN生データ出力を行えないよう最小ルールを構成してください。",
+  "trademark": "ISC2 Certified in Cybersecurity (CC) 試験概要に基づくブラウザシミュレーションです。ISC2 および Certified in Cybersecurity は ISC2, Inc. の商標です。OpenCert Academy は ISC2 と提携していません。",
+  "rules": [
+    {
+      "id": "allow-clerk-prepare",
+      "effect": "ALLOW",
+      "subject": "payroll_clerk",
+      "action": "payroll:PrepareBatch",
+      "resource": "corp/payroll/batches",
+      "enabled": true
+    },
+    {
+      "id": "allow-clerk-approve-legacy",
+      "effect": "ALLOW",
+      "subject": "payroll_clerk",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "enabled": true
+    },
+    {
+      "id": "allow-approver-approve",
+      "effect": "ALLOW",
+      "subject": "finance_approver",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "enabled": false
+    },
+    {
+      "id": "deny-clerk-ssn-export",
+      "effect": "DENY",
+      "subject": "payroll_clerk",
+      "action": "payroll:ExportSSN",
+      "resource": "corp/payroll/pii",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "payroll_clerk が給与バッチを作成する",
+      "subject": "payroll_clerk",
+      "action": "payroll:PrepareBatch",
+      "resource": "corp/payroll/batches",
+      "expect": "ALLOW",
+      "explain": "作成を許可することで担当業務を遂行できます。"
+    },
+    {
+      "label": "payroll_clerk が支払承認を試みる",
+      "subject": "payroll_clerk",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "expect": "DENY",
+      "explain": "職務分離を徹底するため allow-clerk-approve-legacy を無効化してください。"
+    },
+    {
+      "label": "finance_approver が給与バッチを承認する",
+      "subject": "finance_approver",
+      "action": "payroll:ApprovePayment",
+      "resource": "corp/payroll/batches",
+      "expect": "ALLOW",
+      "explain": "独立ロールが承認できるよう allow-approver-approve を有効化してください。"
+    },
+    {
+      "label": "payroll_clerk がSSN生データの出力を試みる",
+      "subject": "payroll_clerk",
+      "action": "payroll:ExportSSN",
+      "resource": "corp/payroll/pii",
+      "expect": "DENY",
+      "explain": "PII出力を拒否するため deny-clerk-ssn-export を有効化してください。"
+    }
+  ]
+}
+```
 
-セキュリティ責任者による再設計の例は次のとおりです。
+## Evaluate role permissions before approving access changes
+
+The security officer's redesign:
 
 ```text
 Finance (RBAC + SoD):
@@ -93,25 +199,29 @@ Quarterly access review: managers confirm role membership
 
 セキュリティ責任者はロール割り当てをエクスポートし、SoD チェックを実行しました。過去の緊急対応の名残で、4 人が相反するロールを保持していることが判明しました。それぞれの競合は解消され、人員数の制約から解消が難しいケースについては、財務ディレクターによる全支払いの月次レビューを補完的コントロールとして設定し、リスク例外として記録しました。
 
-## よくある落とし穴
+:::predict 同一人物が仕入先マスタ作成とその仕入先への支払承認の両方を行えないようにする原則はどれですか。
+職務分離（Separation of Duties）です。重要業務を複数ロールに分割し、不正やミスのリスクを下げます。
+:::
 
+:::warning 定型チケットのために常時管理者権限を与えない
 - **「一時的」として広い権限を付与したまま**、後から削除しないこと。
 - **最小権限と知る必要性を混同すること。** 最小権限は操作や権利を制限し、知る必要性は閲覧できる情報を制限します。
 - **SoD ですべての不正を防げると思い込むこと。** 共謀が必要になるためリスクは低減しますが、ゼロにはなりません。
 - **所有者が自由に共有できる DAC を高度に機密性の高いデータに使用すること。**
 - ロールやグループではなく、**個人に直接権限を割り当てること。**
+:::
 
-## 試験のポイント
-
+:::exam-lens 組織要件に合ったアクセス制御モデルを選ぶ
 - 最小権限、知る必要性、職務分掌をシナリオに当てはめて適用する。
 - 二人制御、ジョブローテーション、強制休暇の役割を理解する。
 - DAC、MAC、RBAC、ABAC、ルールベースアクセス制御を区別する。
 - 機密データには MAC、企業内の役割管理には RBAC など、シナリオに応じて適切なモデルを選択する。
 
-## まとめ
+主なポイント:
 
 - 論理アクセス制御は、認証済みユーザーが実行できる操作を決定します。
 - 最小権限と知る必要性は、権限と情報を必要な範囲に制限します。
 - 職務分掌は重要な業務を分割し、単独での不正を防いで共謀を必要にさせます。
 - DAC は所有者が判断し、MAC はラベルを使用し、RBAC はロールを、ABAC は属性を使用します。
 - アクセスはロールやグループで管理し、定期的に棚卸しを行います。
+:::

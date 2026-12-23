@@ -1,16 +1,36 @@
 ---
 id: cc-l-3.1
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-3.1]
 lang: ja
 title: "ID ライフサイクル: 入社、異動、退職、アクセス権レビュー"
 summary: "ID がそのライフサイクル（入社、異動、退職）を通じてどのように作成、本人確認、プロビジョニング、変更、削除されるか、特権アカウントやサービスアカウントがどう扱われるか、そしてなぜ定期的なアクセス権レビューがプロセス漏れを捉えるのかを解説します。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/identity_proofing
+    title: "Identity proofing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["identity proofing"]
+  - url: https://csrc.nist.gov/glossary/term/provisioning
+    title: "Provisioning (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["provisioning"]
+  - url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+    title: "SP 800-63-4, Digital Identity Guidelines (NIST)"
+    checked: 2026-11-24
+    expect: ["digital identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 異動により委託先の古い管理者権限が残る
 ある病院の内部監査で 50 件のユーザーアカウントが抽出調査されました。そのうち 7 件は数か月前に退職した人のもので、中には先週 VPN アカウントが使われていた業務委託者も含まれていました。救急部門から放射線科へ異動した看護師は、依然として救急患者の記録に対するフルアクセス権を保持していました。さらに、「svc_lab_export」というドメイン管理者権限を持つアカウントの所有者を誰も答えられませんでした。CIO は ID 管理チームに対し、3 か月後の外部監査までに ID ライフサイクルを端から端まで立て直すよう指示しました。
+:::
 
-## 押さえておくべきこと
+## 入社、異動、退職、アクセス棚卸しの各段階を管理する
 
 ### ID ライフサイクルとは何か
 
@@ -86,27 +106,27 @@ ID 台帳にはあらゆる種類のアカウントを含める必要があり�
 
 各種類の件数とオーナーをまとめた四半期レポートを見れば、誰も計画していなかったアカウントの増加にすぐ気づくことができます。
 
-## 実際の仕組み
+## 人間および非人間IDで権限の肥大化を防ぐ
 
 ID 管理チームの計画は次のとおりです。
 
 ```text
-入社（Joiner）
-  - HR システムを信頼できる唯一の情報源（Source of truth）とし、採用イベントでアカウントを作成
-  - オンボーディング窓口で身元確認（写真付き身分証を確認・記録）
-  - ロールベースのアクセスパッケージ: 「救急看護師」「放射線科看護師」「検査技師」
-異動（Mover）
-  - HR 異動イベント: 新しいロールパッケージを追加し、14 日後に旧パッケージを削除
-退職（Leaver）
-  - HR 退職イベント: 1 時間以内にアカウント、VPN、バッジを無効化
-  - 業務委託者: 終了日の設定を必須化し、アカウントを自動失効
-特権アカウント
-  - 管理者アカウントを分離、MFA、PAM ボールト、四半期ごとのレビュー
-サービスアカウント
-  - 台帳化、オーナー割り当て、svc_lab_export をドメイン管理者から
-    検査エクスポート共有フォルダの読み取り専用権限へ削減
-アクセス権レビュー
-  - 診療系システムと管理者は四半期ごと、その他は年次で実施
+Joiner
+  - HR system is the source of truth; new hire event creates account
+  - Identity proofing at onboarding desk (photo ID checked, recorded)
+  - Role-based access packages: "ED nurse", "Radiology nurse", "Lab tech"
+Mover
+  - HR job change event: add new role package, remove old one after 14 days
+Leaver
+  - HR termination event: disable account, VPN and badge within 1 hour
+  - Contractors: end date mandatory; accounts expire automatically
+Privileged
+  - Separate admin accounts, MFA, PAM vault, quarterly review
+Service accounts
+  - Inventory; owner assigned; svc_lab_export reduced from domain admin
+    to read access on the lab export share
+Access reviews
+  - Quarterly for clinical systems and admins; yearly for others
 ```
 
 ### 過去の整理
@@ -117,25 +137,29 @@ ID 管理チームの計画は次のとおりです。
 
 外部監査において、チームは HR 主導のワークフロー、棚卸し報告書、そしてマネージャーの承認署名が入った最初の四半期アクセス権レビューを提示します。10 名の退職者を抽出したサンプル調査でも、全員のアカウントが退職から 1 時間以内に無効化されていたことが確認されました。
 
-## よくある落とし穴
+:::predict 従業員が財務部からマーケティング部へ異動します。移行時に財務部の権限はどうすべきですか。
+新しい役割で不要になった財務部の権限は、マーケティング権限の付与と同時に速やかに剥奪し、権限の肥大化を防ぎます。
+:::
 
+:::warning 旧権限を削除せずに新ロール権限を追加しない
 - **新入社員に対して同僚のアクセス権をコピーし**、過剰な権限を拡散させてしまうこと。
 - **異動時に古いアクセス権を削除し忘れること。**
 - **退職処理が遅いこと**（特に業務委託者に対して）。
 - **オーナー不在で管理者権限を持ったままのサービスアカウントを放置すること。**
 - **アクセス権レビューを単なる形式的な承認作業（ラバースタンプ）として扱うこと。**
+:::
 
-## 試験のポイント
-
+:::exam-lens ロール変更と退職処理のライフサイクル不備を見つける
 - ID ライフサイクル（身元確認、プロビジョニング、変更、デプロビジョニング）を説明できること。
 - 入社（Joiner）、異動（Mover）、退職（Leaver）、および権限の肥大化を説明できること。
 - 特権アカウントとサービスアカウントに対する統制策を説明できること。
 - 定期的なアクセス権レビューの目的を説明できること。
 
-## まとめ
+主なポイント:
 
 - ID は作成され、身元確認とプロビジョニングを経て、変更され、削除されます。
 - 最小特権は初日から適用します。
 - 異動者からは古いアクセス権を取り除き、退職者のアカウントは速やかに無効化します。
 - 特権アカウントとサービスアカウントには、オーナー、MFA、制限、およびレビューが必要です。
 - アクセス権レビューと HR 主導の自動化によって、アクセス権の正確性を維持します。
+:::

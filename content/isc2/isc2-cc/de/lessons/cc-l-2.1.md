@@ -1,16 +1,30 @@
 ---
 id: cc-l-2.1
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-2.1
 lang: de
-title: "Governance, Risk und Compliance (GRC) planen"
-summary: "Wie eine Organisation Governance, Risikomanagement und Compliance als ein gemeinsames Programm plant: Rollen und Geltungsbereich festlegen, ein Framework wählen, rechtliche und vertragliche Anforderungen auf Kontrollen abbilden, Lücken bewerten und Nachweise für Audits pflegen."
+title: Governance, Risk und Compliance (GRC) planen
+summary: 'Wie eine Organisation Governance, Risikomanagement und Compliance als ein gemeinsames Programm plant: Rollen und Geltungsbereich festlegen, ein Framework wählen, rechtliche und vertragliche Anforderungen auf Kontrollen abbilden, Lücken bewerten und Nachweise für Audits pflegen.'
+sources:
+- url: https://www.nist.gov/cyberframework
+  title: Cybersecurity Framework (NIST)
+  checked: 2026-11-24
+  expect:
+  - cybersecurity framework
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)
+  checked: 2026-11-24
+  expect:
+  - risk assessments
 ---
 
-## Szenario
-
+:::brief Neuer AI-Assistent löst eine bereichsübergreifende GRC-Prüfung aus
 Eine mittelgroße Online-Apotheke sieht sich im selben Quartal mit drei Anforderungen konfrontiert. Eine Aufsichtsbehörde kündigt eine Prüfung an, wie Patientenrezepte geschützt werden. Der Zahlungsdienstleister für Kreditkarten schickt sein jährliches Compliance-Formular. Und der Vorstand fragt nach einem Bericht über eine Datenpanne bei einem Wettbewerber: „Woher wissen wir, ob wir sicher genug sind?“ Derzeit führen Sicherheit, Rechtsabteilung und IT jeweils eigene Tabellenkalkulationen, und dieselbe Kontrolle wird auf drei verschiedene Arten beschrieben. Der neue GRC-Analyst erhält den Auftrag, ein einheitliches Programm zu planen, das alle drei Anforderungen beantwortet.
+:::
 
-## Was Sie wissen müssen
+## Governance, Risk und Compliance in den Betrieb integrieren
 
 ### Was GRC bedeutet
 
@@ -79,7 +93,7 @@ Neue KI-Vorschriften und Kundenfragen zum Einsatz von KI stellen neue Verpflicht
 
 Lieferanten und Cloud-Anbieter bringen ebenfalls Verpflichtungen und Risiken mit sich. Ein GRC-Programm umfasst Lieferantenbewertungen vor Vertragsabschluss, Sicherheitsklauseln und regelmäßige Überprüfungen kritischer Dienstleister.
 
-## So funktioniert es in der Praxis
+## Ausnahmen, Verantwortliche und Compliance-Nachweise nachhalten
 
 Der Plan des GRC-Analysten:
 
@@ -109,25 +123,29 @@ Für die Aufsichtsbehörde exportiert der Analyst die Kontrollen, die auf die Vo
 
 Zuvor beantwortete das IT-Team dieselbe Frage zur Verschlüsselung dreimal im Jahr in drei verschiedenen Formaten. Jetzt pflegt es einen einzigen Nachweis für Kontrolle C-07 und aktualisiert ihn jedes Quartal. Die eingesparte Zeit fließt in die Behebung der 15 teilweise umgesetzten Kontrollen.
 
-## Häufige Fehler
+:::predict Ein Unternehmen besteht sein jährliches Compliance-Audit, dennoch verliert ein nicht genehmigtes AI-Tool Kundendaten. Welche Lücke zeigt sich?
+Compliance bestätigt nur die Einhaltung einer Basislinie zu einem Stichtag, nicht den vollständigen Schutz vor neuen Risiken und Schatten-IT.
+:::
 
+:::warning Compliance-Checklisten nicht mit vollständiger Sicherheit verwechseln
 - **Compliance mit Sicherheit gleichsetzen.** Ein bestandenes Audit bedeutet nicht, dass die Organisation vor realen Bedrohungen geschützt ist.
 - **Getrennte Tabellen für jede Verpflichtung führen**, was Arbeit verdoppelt und zu widersprüchlichen Antworten führt.
 - **Keine benannten Verantwortlichen** für Kontrollen und Risiken festlegen.
 - **Nachweise erst kurz vor Audits sammeln**, wodurch sie veraltet sind und unnötigen Druck erzeugen.
 - **Verträge vergessen**, wenn Verpflichtungen zusammengestellt werden.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Governance-Aufsicht von der täglichen Umsetzung trennen
 - Erklären, wie Governance, Risikomanagement und Compliance zusammenhängen.
 - Die Schritte zur Planung eines GRC-Programms beschreiben: Geltungsbereich und Rollen, Verpflichtungen, Framework und Kontrollen, Bewertung und Überwachung.
 - Kontroll-Mapping erklären und erläutern, warum eine Kontrolle mehrere Anforderungen erfüllen kann.
 - Die Rolle von Nachweisen, Tests und Berichterstattung für Compliance erkennen.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - GRC vereint Governance, Risikomanagement und Compliance in einem Programm.
 - Beginnen Sie mit Geltungsbereich, Rollen und einer Liste aller Verpflichtungen.
 - Bilden Sie Anforderungen auf einen gemeinsamen Kontrollkatalog auf Basis eines Frameworks ab.
 - Bewerten Sie Risiken und Lücken und beheben Sie diese mit klaren Verantwortlichen und Terminen.
 - Halten Sie Nachweise aktuell, testen Sie Kontrollen und berichten Sie an die Geschäftsleitung.
+:::

@@ -1,16 +1,36 @@
 ---
 id: cc-l-3.1
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-3.1
 lang: es
-title: "Ciclo de vida de las identidades: altas, cambios de puesto, bajas y revisiones de acceso"
-summary: "Cómo se crea, verifica, aprovisiona, modifica y elimina una identidad a lo largo de su vida (alta, cambio de puesto, baja), cómo se gestionan las cuentas privilegiadas y de servicio, y por qué las revisiones periódicas de acceso detectan los accesos que los procesos dejan pasar."
+title: 'Ciclo de vida de las identidades: altas, cambios de puesto, bajas y revisiones de acceso'
+summary: Cómo se crea, verifica, aprovisiona, modifica y elimina una identidad a lo largo de su vida (alta, cambio de puesto, baja), cómo se gestionan las cuentas privilegiadas y de servicio, y por qué las revisiones periódicas de acceso detectan los accesos que los procesos dejan pasar.
+sources:
+- url: https://csrc.nist.gov/glossary/term/identity_proofing
+  title: Identity proofing (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - identity proofing
+- url: https://csrc.nist.gov/glossary/term/provisioning
+  title: Provisioning (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - provisioning
+- url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+  title: SP 800-63-4, Digital Identity Guidelines (NIST)
+  checked: 2026-11-24
+  expect:
+  - digital identity
 ---
 
-## Escenario
-
+:::brief Un traslado interno deja privilegios administrativos obsoletos
 La auditoría interna de un hospital revisa una muestra de 50 cuentas de usuario. Siete pertenecen a personas que se fueron hace meses, entre ellas un contratista cuya cuenta de VPN se usó la semana pasada. Una enfermera que pasó de urgencias a radiología todavía tiene acceso completo a los historiales de los pacientes de urgencias. Y nadie puede decir quién es el dueño de una cuenta llamada "svc_lab_export" que tiene derechos de administrador de dominio. El CIO pide al equipo de identidad que corrija el ciclo de vida de las identidades de extremo a extremo antes de la auditoría externa, dentro de tres meses.
+:::
 
-## Lo que necesita saber
+## Gestionar altas, cambios, bajas y revisiones de acceso
+
 ### Qué es el ciclo de vida de una identidad
 
 Una **identidad** representa a una persona, un dispositivo o un servicio dentro de los sistemas de una organización. Tiene un ciclo de vida: se crea, se usa, se modifica y finalmente se elimina. La **gestión de identidades y accesos (IAM)** gobierna este ciclo para que cada identidad tenga el acceso correcto en el momento correcto, y ni uno más.
@@ -85,7 +105,7 @@ El inventario de identidades debe incluir todos los tipos, porque cada uno tiene
 
 Un informe trimestral de cada tipo, con cantidades y responsables, muestra rápidamente un crecimiento que nadie planificó.
 
-## Cómo funciona en la práctica
+## Prevenir la acumulación de privilegios en identidades humanas y no humanas
 
 El plan del equipo de identidad:
 
@@ -116,25 +136,29 @@ Antes de que la automatización entre en funcionamiento, el equipo hace una limp
 
 En la auditoría externa, el equipo muestra el flujo de trabajo impulsado por RR. HH., el informe de la limpieza y la primera revisión trimestral de accesos con las firmas de los gerentes. Una muestra de diez bajas muestra que todas las cuentas se deshabilitaron en menos de una hora desde la salida.
 
-## Errores comunes
+:::predict Una persona pasa de Finanzas a Marketing. ¿Qué debe ocurrir con sus privilegios de Finanzas?
+Deben revocarse de inmediato los privilegios que ya no necesite al mismo tiempo que se aprovisionan los de Marketing.
+:::
 
+:::warning No añadir nuevos permisos sin revocar los anteriores
 - **Copiar el acceso de un compañero** para una persona que se incorpora, lo que extiende derechos excesivos.
 - **Olvidar retirar el acceso antiguo** cuando las personas cambian de puesto.
 - **Procesar las bajas con lentitud**, sobre todo en el caso de los contratistas.
 - **Cuentas de servicio sin propietario** y con derechos de administrador.
 - **Tratar las revisiones de acceso como un trámite automático.**
+:::
 
-## Enfoque del examen
-
+:::exam-lens Detectar brechas del ciclo de vida en cambios de puesto y bajas
 - Describir el ciclo de vida de la identidad: verificación, aprovisionamiento, cambios, desaprovisionamiento.
 - Explicar el alta, el cambio de puesto, la baja y la acumulación de privilegios.
 - Describir los controles para las cuentas privilegiadas y de servicio.
 - Explicar el propósito de las revisiones periódicas de acceso.
 
-## Resumen
+Puntos clave:
 
 - Las identidades se crean, verifican, aprovisionan, modifican y eliminan.
 - El mínimo privilegio se aplica desde el primer día.
 - Quien cambia de puesto debe perder el acceso anterior; quien se va debe ser deshabilitado sin demora.
 - Las cuentas privilegiadas y de servicio necesitan propietarios, MFA, límites y revisión.
 - Las revisiones de acceso y la automatización impulsada por RR. HH. mantienen el acceso preciso.
+:::

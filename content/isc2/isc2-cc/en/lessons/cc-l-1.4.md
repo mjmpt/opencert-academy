@@ -8,17 +8,21 @@ title: "Security controls: technical, administrative and physical, and what each
 summary: "How to classify any security control by category (technical, administrative, physical) and by function (preventive, detective, corrective, deterrent, compensating, recovery), and how to layer controls for defense in depth."
 origin: ai-draft
 sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/111/final
+    title: "NIST Guide to Storage Encryption Technologies for End User Devices"
+    checked: 2026-12-23
+    expect: ["full disk encryption", "restrict access"]
   - url: https://csrc.nist.gov/glossary/term/security_control
     title: "Security control (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["security control"]
   - url: https://csrc.nist.gov/glossary/term/defense_in_depth
     title: "Defense-in-depth (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["defense"]
   - url: https://csrc.nist.gov/glossary/term/compensating_security_control
     title: "Compensating security control (NIST CSRC glossary)"
-    checked: 2026-11-24
+    checked: 2026-12-23
     expect: ["compensating"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Layered controls stop a badge tailgating and USB attempt
 A university's research lab stores sensitive clinical trial data. After a laptop with unencrypted data was stolen from an office, the auditors list twelve "control gaps" in their report. The lab manager, a scientist with no security background, asks the IT security officer to explain what a "control" actually is, why the auditors keep using words like "detective" and "compensating", and how to decide which gaps to close first.
+:::
 
-## What you need to know
+## Classify technical, administrative, and physical controls
 
 ### What a control is
 
@@ -83,7 +87,70 @@ Every control has a cost: purchase price, staff time, training, and friction for
 
 A control that exists on paper may not work in practice. Logs that nobody reads detect nothing. A backup that was never restored may be empty. Good programs test controls regularly: review log alerts, run restore tests, check door alarms, sample access reviews. Auditors call this testing **operating effectiveness**, as opposed to just **design**. A well designed control that is not operating gives a false sense of safety.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "cc-l-1-4-control-layers",
+  "mode": "flow",
+  "platform": "ISC2 Security Controls",
+  "title": "Defense-in-depth control functions across an incident",
+  "caption": "Combining deterrent, preventive, detective, and corrective controls reduces single-point failures.",
+  "trademark": "Illustrative diagram aligned to the ISC2 Certified in Cybersecurity (CC) exam outline. ISC2 and Certified in Cybersecurity are trademarks of ISC2, Inc. OpenCert Academy is not affiliated with ISC2.",
+  "nodes": [
+    {
+      "id": "deter",
+      "label": "Deterrent",
+      "sub": "Discourage misuse"
+    },
+    {
+      "id": "prevent",
+      "label": "Preventive",
+      "sub": "Block unauthorized action"
+    },
+    {
+      "id": "detect",
+      "label": "Detective",
+      "sub": "Alert and log events"
+    },
+    {
+      "id": "correct",
+      "label": "Corrective",
+      "sub": "Restore normal state"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Deterrence before entry",
+      "note": "Warning signs, cameras, and acceptable use policies discourage policy violations.",
+      "activeNodes": [
+        "deter"
+      ]
+    },
+    {
+      "label": "2. Prevention at the boundary",
+      "note": "MFA, firewalls, badge gates, and least privilege stop unauthorized attempts.",
+      "activeNodes": [
+        "prevent"
+      ]
+    },
+    {
+      "label": "3. Detection during activity",
+      "note": "SIEM alerts, IDS logs, and motion sensors identify suspicious behavior quickly.",
+      "activeNodes": [
+        "detect"
+      ]
+    },
+    {
+      "label": "4. Correction after impact",
+      "note": "Backups, patching, and incident response restore systems and close root causes.",
+      "activeNodes": [
+        "correct"
+      ]
+    }
+  ]
+}
+```
+
+## Combine preventive, detective, and corrective layers
 
 The security officer turns the audit gaps into a table:
 
@@ -100,31 +167,41 @@ Staff unaware of risks                 Annual training                Administra
 
 ### Prioritizing
 
-The officer ranks gaps by risk. Encryption comes first: it would have made the stolen laptop a hardware loss rather than a data breach. Logging and review come next, so the lab knows who accesses data. The compensating control for the old analyzer is documented and accepted by the lab manager, with a plan to replace the machine next year.
+The officer ranks gaps by risk. Encryption comes first. Full-disk encryption can protect data at rest on a powered-off laptop if the credentials and recovery key remain secure. Report the theft and confirm device state and protection before classifying any exposure. Logging and review come next, so the lab knows who accesses data. The compensating control for the old analyzer is documented and accepted by the lab manager, with a plan to replace the machine next year.
 
 ### Showing defense in depth
 
 To the lab manager, the officer explains the layers with one example. If a laptop is stolen again: the door alarm may detect the intrusion, the encryption prevents data access, the policy means the data should not have been on the laptop, and the logs show what was there. Four layers, four chances to stop the damage.
 
-## Common pitfalls
+### Verify the control's operation, not just its design
 
+The officer should turn each audit row into a test with an owner and evidence. A design check asks whether the rule or device could address the stated risk. An operating check asks whether it actually did so during a defined sample or test. For the access log, choose an authorized test account, open a designated sample file, and confirm that the expected event appears with the account, resource, and time. Do not inspect live clinical records beyond the approved test scope. For the door alarm, use an authorized test window and record whether the alert reached the assigned responder. For the backup control, restore a test copy to an isolated test location and have the data owner confirm that the expected files can be read.
+
+Record the test date, scope, result, reviewer, and any exception. A failed test becomes a new or updated risk item, with a responsible owner and a due date for the next action. The categories and functions remain separate when you write the result: an access log is a technical control, and its function is detective; a restore test may be an administrative process that verifies a recovery control. One label alone does not tell the auditor whether a safeguard is suitable or effective. Use the test result to adjust the layer, rather than marking a control “done” merely because a product was purchased or a policy was published.
+
+:::predict Security awareness training teaches employees how to spot phishing emails. What control category is training?
+It is an administrative control because it relies on people, policies, and training rather than hardware, software, or physical barriers.
+:::
+
+:::warning Avoid relying on a single control category for critical assets
 - **Mixing up category and function.** "Technical" is what it is; "preventive" is what it does.
 - **Calling a camera preventive.** Cameras deter and detect; they do not physically prevent.
 - **Using a compensating control without documenting it.** Auditors need to know why the primary control is missing.
 - **Relying on one strong control** instead of layers.
 - **Forgetting administrative controls** such as training and policies.
+:::
 
-## Exam focus
-
+:::exam-lens Classify controls by both implementation type and function
 - Classify controls as technical, administrative or physical.
 - Classify controls as preventive, detective, corrective, deterrent, recovery or compensating.
 - Explain defense in depth with layered controls.
 - Recognize when a compensating control is appropriate.
 
-## Summary
+Key takeaways:
 
 - Controls are safeguards that reduce risk to confidentiality, integrity and availability.
 - Categories: technical, administrative, physical.
 - Functions: preventive, detective, corrective, deterrent, recovery, compensating.
 - Defense in depth layers different controls so one failure does not expose the asset.
 - Choose controls by risk and check that they work in practice.
+:::

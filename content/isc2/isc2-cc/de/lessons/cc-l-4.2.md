@@ -1,16 +1,31 @@
 ---
 id: cc-l-4.2
 exam: isc2-cc
+exam_version: "exam outline effective 2026-09-01"
+objective_ids: [cc-4.2]
 lang: de
-title: "Netzwerksicherheitsarchitektur: Segmentierung, DMZ, VLANs, Zero Trust und sicherer Fernzugriff"
-summary: "Wie Sie Netzwerke so entwerfen, dass Schäden begrenzt bleiben: Segmentierung mit Subnetzen und VLANs, eine DMZ für öffentliche Dienste, Mikrosegmentierung, Netzwerkzugriffskontrolle, Zero-Trust-Prinzipien und sicherer Fernzugriff sowie die Einordnung von IoT- und OT-Geräten."
+title: 'Netzwerksicherheitsarchitektur: Segmentierung, DMZ, VLANs, Zero Trust und sicherer Fernzugriff'
+summary: 'Wie Sie Netzwerke so entwerfen, dass Schäden begrenzt bleiben: Segmentierung mit Subnetzen und VLANs, eine DMZ für öffentliche Dienste, Mikrosegmentierung, Netzwerkzugriffskontrolle, Zero-Trust-Prinzipien und sicherer Fernzugriff sowie die Einordnung von IoT- und OT-Geräten.'
+sources:
+  - url: https://csrc.nist.gov/glossary/term/demilitarized_zone
+    title: "Demilitarized zone (NIST CSRC glossary)"
+    checked: 2026-12-23
+    expect: ["demilitarized zone"]
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "SP 800-207, Zero Trust Architecture (NIST)"
+    checked: 2026-12-23
+    expect: ["zero trust"]
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)"
+    checked: 2026-12-23
+    expect: ["firewall"]
 ---
 
-## Szenario
-
+:::brief Flaches Büronetz lässt Malware bis ins Finanz-VLAN gelangen
 Eine Universität betreibt ein einziges großes flaches Netzwerk. Laptops von Studierenden, PCs von Mitarbeitenden, Laborgeräte, Gebäudekameras, der Gehaltsabrechnungsserver und die öffentliche Website teilen sich denselben Adressbereich. Als der Laptop eines Studierenden mit einem Wurm infiziert wird, erreicht dieser innerhalb einer Stunde den Gehaltsabrechnungsserver und zwei Laborgeräte. Die Vorfallsanalyse kommt zu dem Schluss, dass das Netzwerkdesign aus einer kleinen Infektion einen großen Vorfall gemacht hat. Die Netzwerksicherheitsarchitektin wird beauftragt, das Netzwerk so umzugestalten, dass ein einzelnes kompromittiertes Gerät nicht mehr alles erreichen kann.
+:::
 
-## Was Sie wissen müssen
+## Segmentierung, DMZ, VLANs, Zero Trust und Fernzugriff planen
 
 ### Warum Architektur wichtig ist
 
@@ -76,7 +91,70 @@ Dieselben Prinzipien gelten in der Cloud: virtuelle Netzwerke, Subnetze, Sicherh
 
 Netzwerkdiagramme und Datenflusspläne müssen aktuell gehalten werden, damit Einsatzkräfte wissen, welche Systeme welche anderen erreichen können.
 
-## So funktioniert es in der Praxis
+```oca-walkthrough
+{
+  "id": "cc-l-4-2-segmentation-zones",
+  "mode": "flow",
+  "platform": "Network Security Architecture",
+  "title": "Zonenbasierte Segmentierung vom Internet bis zur Datenschicht",
+  "caption": "Abgegrenzte Netzwerkzonen begrenzen Schäden und erzwingen Prüfungen an jeder Grenze.",
+  "trademark": "Veranschaulichendes Diagramm gemäß dem ISC2 Certified in Cybersecurity (CC) Exam Outline. ISC2 und Certified in Cybersecurity sind Marken von ISC2, Inc. OpenCert Academy steht in keiner Verbindung zu ISC2.",
+  "nodes": [
+    {
+      "id": "inet",
+      "label": "Nicht vertrauenswürdiges Internet",
+      "sub": "Externe Aufrufer"
+    },
+    {
+      "id": "dmz",
+      "label": "DMZ / Screened Subnet",
+      "sub": "Öffentliche Proxys"
+    },
+    {
+      "id": "app",
+      "label": "Interne App-Zone",
+      "sub": "Segmentiertes VLAN"
+    },
+    {
+      "id": "data",
+      "label": "Geschützte Datenschicht",
+      "sub": "Kein direkter Internetzugang"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Externe Anfrage trifft ein",
+      "note": "Nicht vertrauenswürdiger Verkehr passiert ausschließlich genehmigte Perimeterkontrollen.",
+      "activeNodes": [
+        "inet"
+      ]
+    },
+    {
+      "label": "2. Terminierung in der DMZ",
+      "note": "Öffentliche Server liegen in der DMZ, sodass ein Befall keinen direkten LAN-Zugriff eröffnet.",
+      "activeNodes": [
+        "dmz"
+      ]
+    },
+    {
+      "label": "3. Weiterleitung in die App-Zone",
+      "note": "Nur ausdrücklich freigegebene Protokolle erreichen das interne Anwendungs-VLAN.",
+      "activeNodes": [
+        "app"
+      ]
+    },
+    {
+      "label": "4. Zugriff auf die Datenschicht",
+      "note": "Die Datenschicht akzeptiert Verbindungen nur von autorisierten Anwendungsidentitäten.",
+      "activeNodes": [
+        "data"
+      ]
+    }
+  ]
+}
+```
+
+## Explizite Vertrauensgrenzen zwischen Zonen durchsetzen
 
 Das neue Design der Architektin:
 
@@ -106,26 +184,32 @@ Im neuen Design befindet sich ein infizierter Studierenden-Laptop in VLAN 20. Er
 
 Das Team migriert pro Wartungsfenster am Wochenende eine Zone und beginnt mit Kameras und Laborgeräten, da sich diese am einfachsten isolieren lassen. Firewall-Regeln werden zunächst im Überwachungsmodus protokolliert, um notwendige Verbindungen vor dem Blockieren zu erkennen.
 
-## Häufige Fehler
+Vor der Freigabe einer Regel erfasst der Netzwerkingenieur Quellzone, Ziel, Protokoll und Port, geschäftliche Verantwortung und Begründung. Eine Regel wie „Anwendungs-Subnetz der Mitarbeitenden zum Payroll-Datenbankserver über TCP 5432“ ist prüfbar; „jedes interne Netz zu jedem Server“ nicht. Standardmäßig wird der Verkehr verweigert. Ausnahmen sind an ein Ticket sowie ein Ablauf- oder Prüftermin gebunden. Im Änderungsfenster testen Sie aus jeder betroffenen Zone einen repräsentativen erlaubten und einen verbotenen Datenfluss. Prüfen Sie, ob die Anwendung funktioniert, die Firewall die erwartete Entscheidung protokolliert und abgewiesener Verkehr keinen anderen Weg über eine zweite Schnittstelle findet. Ein Überwachungsmodus ist nur dann sinnvoll, wenn die Plattform ihn unterstützt und das Risiko es zulässt. Danach wird die freigegebene Regel erzwungen und das Protokoll erneut geprüft. Die NIST-Leitlinie zu Firewalls betont Richtliniendefinition, Tests, Bereitstellung und laufende Verwaltung. Zero Trust ergänzt eine Identitäts- und Geräteprüfung vor dem Zugriff; eine interne Adresse allein ist kein Vertrauensnachweis.
 
+:::predict Warum prüft eine Zero-Trust-Architektur auch Anfragen aus dem internen Büronetz?
+Zero Trust vertraut keinem Netzwerkstandort pauschal und prüft bei jeder Anfrage Identität, Gerätezustand und Least Privilege.
+:::
+
+:::warning Verkehr nicht allein wegen interner Herkunft vertrauen
 - **Flache Netzwerke**, in denen jedes Gerät jedes andere erreichen kann.
 - **VLANs ohne Filterung dazwischen.** Eine wirksame Trennung erfordert Firewall- oder ACL-Regeln.
 - **Der DMZ breiten Zugriff** auf das interne Netzwerk gewähren.
 - **Zero Trust für ein einzelnes Produkt halten.** Es ist eine Architektur und ein Satz von Prinzipien.
 - **IoT-Geräte im Mitarbeiternetzwerk betreiben**, noch dazu mit Standardpasswörtern.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Öffentliche und interne Assets der passenden Zone zuordnen
 - Segmentierung mit Subnetzen, VLANs und physischer Trennung erklären.
 - Zweck und Regeln einer DMZ beschreiben.
 - Mikrosegmentierung, NAC und Zero Trust beschreiben.
 - Sicheren Fernzugriff auswählen: VPN, ZTNA, Jump-Hosts.
 - IoT- und OT-Geräte in geschützten Segmenten platzieren.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - Segmentierung begrenzt laterale Bewegungen nach einer Kompromittierung.
 - VLANs und Subnetze trennen Zonen; Firewalls steuern den Datenverkehr zwischen ihnen.
 - Eine DMZ nimmt öffentliche Dienste zwischen dem Internet und dem internen Netzwerk auf.
 - Zero Trust prüft bei jedem Zugriff Identität und Gerät statt des Netzwerkstandorts.
 - Isolieren Sie IoT- und OT-Geräte und nutzen Sie VPN, ZTNA oder Jump-Hosts für den Fernzugriff.
+:::

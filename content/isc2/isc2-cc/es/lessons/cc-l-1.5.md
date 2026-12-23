@@ -1,16 +1,32 @@
 ---
 id: cc-l-1.5
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-1.5
 lang: es
-title: "Conducta profesional y ética: el Código de Ética de ISC2 en la práctica"
-summary: "El preámbulo del Código de Ética de ISC2 y sus cuatro cánones en orden de prioridad, cómo aplicarlos a dilemas reales del trabajo, y cómo un profesional reporta una posible infracción."
+title: 'Conducta profesional y ética: el Código de Ética de ISC2 en la práctica'
+summary: El preámbulo del Código de Ética de ISC2 y sus cuatro cánones en orden de prioridad, cómo aplicarlos a dilemas reales del trabajo, y cómo un profesional reporta una posible infracción.
+sources:
+- url: https://www.isc2.org/ethics
+  title: ISC2 Code of Ethics
+  checked: 2026-12-23
+  expect:
+  - code of ethics
+  - protect society
+- url: https://www.isc2.org/about/governance/professional-conduct-committee
+  title: ISC2 Professional Conduct (Ethics) Committee
+  checked: 2026-12-23
+  expect:
+  - ethical misconduct
 ---
 
-## Escenario
-
+:::brief Un gerente pide ocultar un hallazgo de auditoría antes del lanzamiento
 Un analista de seguridad junior en una empresa de nóminas descubre que un compañero ha estado leyendo los registros salariales de otros empleados sin ninguna razón de negocio. La misma semana, el gerente del analista le pide que firme un informe de escaneo de vulnerabilidades como "limpio", aunque quedan abiertos dos hallazgos críticos, porque mañana hay una demostración para un cliente. El analista tiene la certificación CC de ISC2 y recuerda haber aceptado un código de ética. Quiere saber qué exige realmente el código y en qué orden.
+:::
 
-## Lo que necesita saber
+## Aplicar los cuatro cánones del ISC2 Code of Ethics en orden
+
 ### Por qué un código de ética
 
 Los profesionales de seguridad tienen acceso a sistemas e información sensibles, y sus recomendaciones afectan la seguridad y el dinero de otras personas. Un código de ética fija expectativas de conducta que van más allá de lo que exige la ley. Cada miembro de ISC2, incluidos los titulares de CC, acepta seguir el **Código de Ética de ISC2**. Incumplirlo puede llevar a una queja, a una revisión ética y a la pérdida de la certificación.
@@ -62,7 +78,7 @@ El trabajo de seguridad expone a los profesionales a información sensible: dato
 
 El canon 3 también exige un servicio **competente**. Si una tarea está fuera de sus habilidades, dilo y pide ayuda en lugar de adivinar. Mantener sus habilidades actualizadas mediante educación continua forma parte de ese deber, y por eso las certificaciones de ISC2 exigen créditos de educación profesional continua.
 
-## Cómo funciona en la práctica
+## Resolver deberes en conflicto mediante escalado ético documentado
 
 El analista trabaja las dos situaciones:
 
@@ -89,25 +105,35 @@ El analista propone una versión del informe que es verdadera y que aun así ayu
 
 El analista guarda notas breves de ambas conversaciones: fechas, qué se pidió y qué se hizo. Si surgen preguntas más adelante, hay un registro de que actuó de buena fe.
 
-## Errores comunes
+### Escalar con hechos y proteger las evidencias
 
+La primera obligación del analista no es realizar una investigación privada. No abra los registros salariales del compañero para demostrar lo ocurrido, no exporte más datos ni distribuya capturas en un chat amplio. Anote solo los hechos observados durante el trabajo autorizado: fecha y hora, sistema, cuenta que muestra la vista de auditoría aprobada y la solicitud exacta de falsear el resultado del escaneo. Conserve el informe existente y los registros pertinentes según el proceso de manejo de evidencias de la organización, y limite las notas a las personas que las necesitan para revisar la inquietud.
+
+Como el gerente participa en la solicitud de firmar un informe falso, el analista debe usar la vía alternativa designada, como la dirección de seguridad, cumplimiento o el canal de notificación de la política de la organización. Indique qué se sabe, qué sigue sin verificarse y qué decisión se solicita. El informe debe enumerar los dos hallazgos abiertos y su estado, sin declarar que el sistema está limpio. Si la dirección acepta el riesgo restante, registre a la persona autorizada para asumirlo y la decisión en el flujo de trabajo aprobado; el analista no debe presentar esa aceptación como prueba de que los hallazgos se corrigieron. Los cánones de ISC2 orientan el juicio profesional, mientras que el proceso de notificación del empleador gestiona el registro laboral. Un informe factual y limitado protege la confidencialidad y ofrece a las personas revisoras una base justa para actuar.
+
+:::predict Un empleador pide retrasar la divulgación de un fallo grave de seguridad para proteger el precio de la acción. ¿Qué canon prevalece?
+Proteger a la sociedad, el bien común, la confianza pública necesaria y la infraestructura tiene máxima prioridad.
+:::
+
+:::warning No anteponer la lealtad al empleador a la seguridad pública
 - **Poner primero al empleador** cuando su petición es deshonesta o daña al público.
 - **Tomar la justicia por propia mano**, por ejemplo investigar la cuenta de un compañero sin autoridad.
 - **Usar el acceso privilegiado por curiosidad.**
 - **Pensar que el código solo se aplica en el trabajo.** Cubre la conducta profesional en general.
 - **Olvidar el orden de los cánones** cuando dos deberes entran en conflicto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Evaluar escenarios éticos frente a los cuatro cánones
 - Enunciar los cuatro cánones y su orden.
 - Aplicar el orden para resolver un conflicto entre deberes.
 - Reconocer conductas honestas, legales y competentes en un escenario.
 - Saber que los miembros aceptan el código como condición de la certificación y que las quejas siguen un proceso formal.
 
-## Resumen
+Puntos clave:
 
 - Todo miembro de ISC2 acepta el Código de Ética.
 - Orden de los cánones: proteger a la sociedad; actuar con honor y legalidad; servir con diligencia a los mandantes; promover la profesión.
 - Los cánones superiores prevalecen cuando los deberes entran en conflicto.
 - Reporte las inquietudes por los canales adecuados y con hechos.
 - El acceso privilegiado conlleva un deber de cuidado mayor.
+:::

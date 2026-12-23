@@ -1,16 +1,40 @@
 ---
 id: cc-l-5.5
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-5.5
 lang: de
-title: "Sicherheitstests: Schwachstellenscans, Penetrationstests, Audits und KI-Red-Teaming"
-summary: "Wie Organisationen prüfen, ob Kontrollen funktionieren: Schwachstellenbewertungen und Scans, Penetrationstests und ihre Rules of Engagement, Audits und Assessments, Code- und Konfigurationsprüfungen sowie Red Teaming von KI-Systemen gegen Risiken wie Prompt Injection."
+title: 'Sicherheitstests: Schwachstellenscans, Penetrationstests, Audits und KI-Red-Teaming'
+summary: 'Wie Organisationen prüfen, ob Kontrollen funktionieren: Schwachstellenbewertungen und Scans, Penetrationstests und ihre Rules of Engagement, Audits und Assessments, Code- und Konfigurationsprüfungen sowie Red Teaming von KI-Systemen gegen Risiken wie Prompt Injection.'
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-24
+  expect:
+  - security testing
+- url: https://csrc.nist.gov/glossary/term/vulnerability_assessment
+  title: Vulnerability assessment (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - vulnerability assessment
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: Penetration testing (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - penetration testing
+- url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+  title: OWASP Top 10 for Large Language Model Applications
+  checked: 2026-11-24
+  expect:
+  - large language model
 ---
 
-## Szenario
-
+:::brief Dienstleister plant Schwachstellenscan und AI-Red-Team-Übung
 Ein Fintech-Startup bereitet eine Partnerschaft mit einer Bank vor. In der Due-Diligence-Prüfung fordert die Bank „Ihren aktuellen Penetrationstest-Bericht, Kennzahlen zum Schwachstellenmanagement und unabhängige Auditergebnisse“. Das Startup hat sich noch nie selbst getestet. Gleichzeitig startet es einen KI-Chatbot, der Kundenfragen zu ihren Konten beantwortet. Der CTO bittet den Sicherheitsingenieur, ein Testprogramm aufzubauen und sicherzustellen, dass sich der Chatbot nicht dazu verleiten lässt, Daten anderer Kunden preiszugeben.
+:::
 
-## Was Sie wissen müssen
+## Schwachstellenscans, Penetrationstests, Audits und AI Red Teaming vergleichen
 
 ### Warum getestet wird
 
@@ -72,7 +96,7 @@ KI-Systeme müssen auf neue Arten von Schwachstellen getestet werden. Die **OWAS
 
 **KI-Red-Teaming** erprobt solche Angriffe kontrolliert vor und nach dem Start und prüft, ob Leitplanken, Zugriffskontrollen und Überwachung greifen.
 
-## So funktioniert es in der Praxis
+## Schriftliche Genehmigung und Einsatzregeln einfordern
 
 Das Programm des Sicherheitsingenieurs:
 
@@ -101,25 +125,29 @@ Der Penetrationstest findet ein internes Admin-Panel, das mit einem Standardpass
 
 Die Bank erhält den Penetrationstest-Bericht samt Nachtest-Ergebnissen, drei Monate Schwachstellenkennzahlen mit nachgewiesener SLA-Einhaltung sowie das SOC-2-Readiness-Assessment samt Zeitplan für das Audit.
 
-## Häufige Fehler
+:::predict Was ist der zentrale Unterschied zwischen Schwachstellenscan und Penetrationstest?
+Ein Schwachstellenscan erkennt bekannte Schwächen automatisiert, während ein Penetrationstest sie autorisiert ausnutzt, um reale Auswirkungen zu prüfen.
+:::
 
+:::warning Keine aktiven Tests ohne klar abgestimmten Umfang starten
 - **Testen ohne schriftliche Genehmigung und klar definierten Umfang.**
 - **Einen Schwachstellenscan als Penetrationstest behandeln.**
 - **False Positives und False Negatives** in Scanner-Ergebnissen ignorieren.
 - **Einmal testen und nach Korrekturen nie erneut prüfen.**
 - **Annehmen, dass KI-Leitplanken allein Prompt Injection verhindern.** Setzen Sie Zugriffskontrollen außerhalb des Modells durch.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Die Prüfmethode wählen, die zur konkreten Fragestellung passt
 - Schwachstellenscan, Schwachstellenbewertung und Penetrationstest unterscheiden.
 - Black-, White- und Gray-Box-Tests sowie Rules of Engagement beschreiben.
 - Audits und Assessments sowie interne und externe Prüfungen unterscheiden.
 - Red, Blue und Purple Teams sowie Risiken im KI-Red-Teaming wie Prompt Injection erkennen.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - Tests prüfen, ob Kontrollen funktionieren, und decken Schwachstellen zuerst auf.
 - Scans finden bekannte Fehler; Penetrationstests weisen Ausnutzbarkeit und Auswirkung nach.
 - Rules of Engagement und eine schriftliche Genehmigung sind verpflichtend.
 - Audits prüfen formal die Einhaltung eines Standards; Assessments bewerten die Sicherheitslage.
 - KI-Red-Teaming prüft Risiken wie Prompt Injection und Datenoffenlegung.
+:::

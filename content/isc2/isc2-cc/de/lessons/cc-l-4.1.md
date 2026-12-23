@@ -1,16 +1,30 @@
 ---
 id: cc-l-4.1
 exam: isc2-cc
+exam_version: exam outline effective 2026-09-01
+objective_ids:
+- cc-4.1
 lang: de
-title: "Netzwerkgrundlagen für die Sicherheit: Modelle, Adressierung, Ports und Protokolle"
-summary: "Das Netzwerkwissen, das Sicherheitsfachkräfte brauchen: das OSI- und TCP/IP-Modell, IPv4- und IPv6-Adressierung, häufige Ports und ihre sicheren Alternativen sowie WLAN-Sicherheit, zusammen mit der Rolle von Firewalls und VPNs."
+title: 'Netzwerkgrundlagen für die Sicherheit: Modelle, Adressierung, Ports und Protokolle'
+summary: 'Das Netzwerkwissen, das Sicherheitsfachkräfte brauchen: das OSI- und TCP/IP-Modell, IPv4- und IPv6-Adressierung, häufige Ports und ihre sicheren Alternativen sowie WLAN-Sicherheit, zusammen mit der Rolle von Firewalls und VPNs.'
+sources:
+- url: https://csrc.nist.gov/glossary/term/firewall
+  title: Firewall (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - firewall
+- url: https://csrc.nist.gov/glossary/term/virtual_private_network
+  title: Virtual private network (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - virtual private network
 ---
 
-## Szenario
-
+:::brief Firewall-Ticket verwechselt verschlüsselte und unverschlüsselte Ports
 Ein neuer SOC-Analyst bei einem regionalen Online-Händler erhält eine Warnmeldung: „Ausgehendes TCP 23 von 10.20.4.17 an 203.0.113.50.“ Die erfahrene Analystin stellt drei Fragen: Welches Protokoll nutzt diesen Port, ist diese Adresse intern oder extern, und auf welcher Schicht würde eine Firewall den Verkehr blockieren? Der neue Analyst kennt Sicherheitskonzepte gut, Netzwerktechnik aber nur oberflächlich. Die erfahrene Analystin nimmt sich einen Nachmittag Zeit, um die Netzwerkgrundlagen zu erklären, auf denen jede Sicherheitsrolle aufbaut.
+:::
 
-## Was Sie wissen müssen
+## Netzwerkmodelle, Adressierung, Ports und Protokolle verbinden
 
 ### Warum Netzwerkwissen für die Sicherheit wichtig ist
 
@@ -94,7 +108,7 @@ Ein **Virtual Private Network (VPN)** baut einen verschlüsselten Tunnel über e
 
 Zwei Hilfsprotokolle sind für die Sicherheit besonders wichtig. **DNS** (Port 53) übersetzt Namen in Adressen, weshalb Angreifer es für Phishing-Domains und Datenabfluss missbrauchen. **NTP** (Port 123) hält Systemuhren synchron, was nötig ist, um Protokolle bei einer Untersuchung zeitlich korrekt zuzuordnen.
 
-## So funktioniert es in der Praxis
+## Dienstports und Protokolle bei der Fehlersuche prüfen
 
 Die erfahrene Analystin geht die Warnmeldung Schritt für Schritt durch:
 
@@ -120,26 +134,30 @@ Die ausgehenden Regeln erlauben aus historischen Gründen auf mehreren Ports „
 
 Die Prüfung entdeckt außerdem Switches, die noch über Telnet und SNMPv2c verwaltet werden. Diese werden innerhalb eines Monats auf SSH und SNMPv3 umgestellt.
 
-## Häufige Fehler
+:::predict Ein Administrator erlaubt TCP 80 statt TCP 443 für ein TLS-Portal. Was passiert mit HTTPS-Clients?
+HTTPS-Verkehr über TCP 443 bleibt blockiert, solange die Regel nicht zum verschlüsselten Port und Protokoll passt.
+:::
 
+:::warning Keine breiten Portbereiche für eine einzelne Anwendung öffnen
 - **OSI-Schichten verwechseln**: IP gehört zu Schicht 3, TCP/UDP und Ports zu Schicht 4.
 - **Private Adressen für sicher halten.** Sie werden lediglich im Internet nicht geroutet.
 - **IPv6 vergessen** in Firewall-Regeln und Überwachung.
 - **Klartextprotokolle erlauben**, wie Telnet, FTP und HTTP, wenn sensible Daten übertragen werden.
 - **Ein VPN als vollständigen Schutz ansehen.** Es verschlüsselt nur den Tunnel; die Endpunkte müssen weiterhin abgesichert werden.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Typische Ports und Protokolle sicher einordnen
 - Die OSI-Schichten benennen und gängige Geräte sowie Protokolle richtig zuordnen.
 - TCP und UDP vergleichen und den Drei-Wege-Handshake beschreiben.
 - Private IPv4-Bereiche und Grundlagen von IPv6 erkennen.
 - Gängige Ports den passenden Protokollen zuordnen und sichere Alternativen wählen.
 - Firewall-Arten, VPNs und WLAN-Sicherheitsstandards beschreiben.
 
-## Zusammenfassung
+Wichtige Erkenntnisse:
 
 - Das OSI-Modell hat sieben Schichten, das TCP/IP-Modell vier.
 - TCP ist zuverlässig und verbindungsorientiert; UDP ist schnell und verbindungslos.
 - 10/8, 172.16/12 und 192.168/16 sind private IPv4-Bereiche.
 - Bevorzugen Sie SSH, HTTPS, SFTP, LDAPS und SNMPv3 statt Klartextprotokollen.
 - Firewalls setzen Regeln durch, VPNs verschlüsseln Tunnel und WPA3 sichert WLANs.
+:::
