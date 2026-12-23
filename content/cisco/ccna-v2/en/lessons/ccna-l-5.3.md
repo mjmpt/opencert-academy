@@ -29,117 +29,112 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Architecture Review: Scaling VLAN Rollouts Across 300 Retail Stores Without Manual CLI Drift
+Rolling out a new payment VLAN across 300 stores (1,800 devices) by SSHing into each box took two weeks, missed two stores, and suffered a manual typo that took a store offline. The IT director needs an objective comparison of **device-based CLI**, **cloud-based dashboards**, **on-premises controllers**, **automation scripts**, and **declarative Infrastructure as Code (IaC)** using model-driven **NETCONF/RESTCONF/YANG** APIs.
+:::
 
-A retail chain manages 300 stores, each with a router, two switches and three access points. Today engineers SSH into each device to make changes. Last quarter a new VLAN for payment terminals took two weeks to roll out, two stores were missed, and one store got a typo that took its tills offline for a morning. The IT director asks the network team to compare four options before the next budget meeting: a cloud-managed platform, an on-premises controller, an automation toolchain, and infrastructure as code with configurations stored in Git. You write the comparison.
+## Comparing the five network management models
 
-## What you need to know
-
-### Five management approaches
-
-| Approach | How it works | Strengths | Weaknesses |
+| Management Approach | Mechanism & Example | Primary Strengths | Primary Trade-offs |
 |---|---|---|---|
-| **Device-based** | CLI or web GUI on each device, one at a time | Full control, nothing extra to run | Slow at scale, configuration drift, human error |
-| **Cloud-based** | Devices connect to a vendor's cloud dashboard, for example Cisco Meraki | Fast rollout, zero-touch provisioning, central view from anywhere | Depends on internet access and the vendor; less low-level control; subscription cost |
-| **Controller-based** | An on-premises or private controller, for example Cisco Catalyst Center, manages devices with central policies | Central policy, assurance, analytics, inventory | The controller is a critical system to run and protect |
-| **Automation-based** | Tools and scripts, such as Ansible or Python, push changes over SSH or APIs | Repeatable, fast, fewer manual mistakes | Needs skills, testing and source control |
-| **Infrastructure as code (IaC)** | The desired state lives in version-controlled files and a pipeline applies it | Peer review, history, rollback, consistency | Process change; a bad change spreads fast if review is skipped |
+| **Device-based** | Individual SSH CLI or local Web UI per box | Zero extra infrastructure; full low-level debug access | Slow at scale; high human error & **configuration drift** |
+| **Cloud-based** | Vendor cloud dashboard (e.g., Cisco Meraki) | Rapid zero-touch provisioning (ZTP), global single pane | Depends on Internet/cloud reachability & subscriptions; less granular CLI knobs |
+| **Controller-based** | On-premises / private SDN controller (e.g., Cisco Catalyst Center) | Central intent-based policy, assurance, analytics, inventory | Critical infrastructure to operate, patch, and secure |
+| **Automation-based** | Playbooks/scripts (Ansible, Python) pushing via SSH/APIs | Fast, repeatable, eliminates repetitive typing errors | Requires automation skills, testing, and version discipline |
+| **Infrastructure as Code (IaC)** | Version-controlled Git desired-state files applied via CI/CD pipeline | Peer pull-request review, audit history, automated drift detection, clean Git revert | Unreviewed pipeline bug can propagate to 300 stores instantly |
 
-These approaches combine. A team can use a controller and drive it from an IaC pipeline through the controller's API.
+## Controller APIs and model-driven programmability (NETCONF, RESTCONF, YANG)
 
-### Controller architecture
-
-A controller sits between people and devices:
-
-- **Northbound APIs** let applications, scripts and dashboards talk to the controller, usually as REST APIs over HTTPS.
-- **Southbound APIs** let the controller talk to devices, using protocols such as NETCONF, RESTCONF, SSH CLI and SNMP.
-
-The controller turns a policy, such as "payment VLAN in every store", into device configuration and checks the result.
-
-### Model-driven programmability
-
-Traditional automation sends CLI text and parses CLI output, which breaks when output formats change. Model-driven interfaces exchange **structured data** described by **YANG** models.
-
-| Protocol | Transport | Encoding | Notes |
-|---|---|---|---|
-| **NETCONF** | SSH | XML | Operations such as get-config and edit-config; supports candidate configurations and validation on platforms that offer them |
-| **RESTCONF** | HTTPS | JSON or XML | REST style: GET, POST, PUT, PATCH, DELETE on YANG-defined resources |
-
-**YANG** is a data modeling language. A YANG model describes, for example, what an interface configuration contains and which values are valid. Vendors publish native models, and standards bodies publish common models.
-
-### Imperative and declarative
-
-- **Imperative**: you list the steps. "Create VLAN 40, name it, add it to the trunk."
-- **Declarative**: you describe the end state. "VLAN 40 named PAY exists and is allowed on the uplink." The tool works out the steps and changes nothing if the state already matches.
-
-IaC is usually declarative and **idempotent**: applying the same files twice gives the same result.
-
-### Infrastructure as code workflow
-
-1. The desired state lives in a Git repository, for example YAML files per site.
-2. A change is proposed as a pull request.
-3. Automated checks validate syntax and policy, and a colleague reviews it.
-4. After approval, a pipeline applies it, often to a test site first.
-5. The repository history shows who changed what and when, and a revert rolls it back.
-
-### Configuration drift
-
-Drift is the slow gap that opens between how devices should be configured and how they really are. An engineer fixes one switch by hand during an outage and forgets to record it, or a store is skipped in a rollout. Device-based management makes drift likely, because nothing compares devices with a standard. Controllers, automation tools and IaC pipelines can all compare the running configuration with the intended state and report or correct the difference. Regular drift reports turn hidden differences into tickets before they cause the next outage.
-
-## How it works in practice
-
-### Enabling programmable interfaces on IOS XE
-
-```text
-netconf-yang
-restconf
-ip http secure-server
+```oca-walkthrough
+{
+  "id": "ccna-l-5-3-controller-flow",
+  "mode": "flow",
+  "title": "Controller Architecture: Northbound REST APIs, Southbound NETCONF/RESTCONF, and YANG",
+  "caption": "How Git IaC pipelines and apps push declarative intent into a controller over Northbound HTTPS APIs, and how the controller configures IOS XE devices over Southbound YANG-modeled protocols.",
+  "trademark": "Original OpenCert Academy instructional diagram based on IETF RFC 6241 (NETCONF), RFC 8040 (RESTCONF), and RFC 8199 (YANG). Cisco and CCNA are registered trademarks of Cisco Systems, Inc.",
+  "nodes": [
+    { "id": "iac", "label": "Git IaC / Apps", "sub": "Declarative YAML + PR Review" },
+    { "id": "nbi", "label": "Northbound API", "sub": "REST / JSON over HTTPS" },
+    { "id": "ctrl", "label": "SDN Controller", "sub": "Policy, Inventory & Assurance" },
+    { "id": "sbi", "label": "Southbound API", "sub": "NETCONF (SSH) / RESTCONF (HTTPS)" },
+    { "id": "dev", "label": "IOS XE Fleet", "sub": "YANG-Modeled Structured Config" }
+  ],
+  "edges": [
+    { "from": "iac", "to": "nbi" },
+    { "from": "nbi", "to": "ctrl" },
+    { "from": "ctrl", "to": "sbi" },
+    { "from": "sbi", "to": "dev" }
+  ],
+  "steps": [
+    {
+      "active": ["iac", "nbi"],
+      "label": "Step 1: Apps & IaC pipelines talk to the controller via Northbound APIs",
+      "note": "After peer pull-request review in Git, the CI/CD pipeline posts declarative intent (e.g., 'Payment VLAN 40 present in all 300 stores') to the controller's Northbound REST/HTTPS API."
+    },
+    {
+      "active": ["ctrl"],
+      "label": "Step 2: Controller translates intent and checks configuration drift",
+      "note": "The controller compares desired state against live inventory, detecting any store switches where manual edits caused configuration drift."
+    },
+    {
+      "active": ["ctrl", "sbi"],
+      "label": "Step 3: Controller pushes structured data over Southbound protocols",
+      "note": "Southbound APIs face the network devices: NETCONF (RFC 6241, SSH TCP 830, XML) or RESTCONF (RFC 8040, HTTPS TCP 443, JSON or XML) replace brittle CLI screen-scraping."
+    },
+    {
+      "active": ["dev"],
+      "label": "Step 4: IOS XE validates against YANG models and applies idempotently",
+      "note": "YANG (RFC 8199) defines the exact structured schema for interfaces, VLANs, and routes. Running the same declarative push twice changes nothing once desired state is already met."
+    }
+  ]
+}
 ```
 
-`netconf-yang` starts the NETCONF agent, and `restconf` with the HTTPS server enables RESTCONF. Access still needs a user with the right privilege, through local accounts or AAA.
+### Model-driven protocol summary (high-frequency exam table)
 
-### A RESTCONF read
+| Standard | RFC | Role | Transport & Port | Data Encoding |
+|---|---|---|---|---|
+| **YANG** | RFC 8199 | **Data modeling language** (schema defining valid config/state fields) | n/a (schema) | Modeled into XML or JSON |
+| **NETCONF** | RFC 6241 | Programmatic config protocol (`get-config`, `edit-config`, candidate datastore) | **SSH (TCP 830)** | **XML** |
+| **RESTCONF** | RFC 8040 | RESTful HTTP interface (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`) | **HTTPS (TCP 443)** | **JSON or XML** |
+
+### Imperative vs Declarative & Idempotency
+
+- **Imperative**: specifies *step-by-step commands* ("enter vlan 40, name PAY, enter Gi1/0/48, add 40").
+- **Declarative**: specifies *desired end state* ("VLAN 40 named PAY exists and is allowed on uplink"); the tool calculates the exact delta.
+- **Idempotent**: applying the exact same playbook or IaC manifest twice produces the exact same end state without duplicating lines or failing.
+
+### Enabling NETCONF & RESTCONF on Cisco IOS XE
+
+```text
+Router(config)# netconf-yang
+Router(config)# restconf
+Router(config)# ip http secure-server
+```
+
+Example RESTCONF structured `GET` request (no fragile CLI text parsing required):
 
 ```text
 GET https://10.10.1.1/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1
 Accept: application/yang-data+json
 ```
 
-The reply is JSON with the interface's name, description and enabled state, ready for a script to use without parsing CLI text.
+:::predict Distinguish before checking: which API direction and protocol pair match each need?
+1. A ticketing application queries Cisco Catalyst Center for switch health scores over HTTPS JSON.
+2. Catalyst Center pushes a validated XML interface configuration over SSH directly to a Catalyst 9300 switch.
+Requirement 1 uses a **Northbound API** (app <-> controller, REST/HTTPS/JSON). Requirement 2 uses a **Southbound API** (controller <-> device) running **NETCONF** over SSH (XML, structured by a YANG model).
+:::
 
-### The comparison for the director
+:::warning Common network management & programmability pitfalls
+- **Reversing Northbound and Southbound APIs**: **Northbound** points *upward* to applications, dashboards, and IaC pipelines; **Southbound** points *downward* to routers, switches, and APs.
+- **Swapping NETCONF and RESTCONF transports/encodings**: **NETCONF** uses **SSH + XML**; **RESTCONF** uses **HTTPS + JSON or XML**.
+- **Confusing YANG with a transport protocol**: YANG is strictly the **data modeling language** (schema), carried over NETCONF or RESTCONF.
+- **Equating IaC with ad-hoc Python scripts**: true IaC stores declarative desired state in **Git version control** with peer pull-request review, automated validation, and clean rollback.
+- **Skipping code review in an automated pipeline**: automation amplifies mistakes just as fast as fixes across 300 stores.
+:::
 
-```text
-Need                               Device  Cloud  Controller  Automation  IaC
-Roll out a VLAN to 300 stores fast  no      yes    yes         yes         yes
-Zero-touch new store deployment     no      yes    yes         partial     partial
-Review and history of every change  no      partial partial    partial     yes
-Works if the internet link is down  yes     limited yes        yes         yes
-Low-level troubleshooting           yes     limited yes        yes         n/a
-```
-
-The team recommends a central platform (cloud or controller) for zero-touch store deployment and assurance, with IaC on top so every change goes through review and has a history. Device CLI remains for troubleshooting. The payment VLAN rollout becomes one reviewed change applied to all stores in a single maintenance window.
-
-## Common pitfalls
-
-- **Confusing northbound and southbound.** Northbound faces applications; southbound faces devices.
-- **Mixing up NETCONF and RESTCONF transports.** NETCONF uses SSH; RESTCONF uses HTTPS.
-- **Thinking IaC is just scripts.** IaC means version-controlled desired state with review and repeatable application.
-- **Ignoring dependencies of cloud management.** Devices need a path to the cloud for management changes.
-- **Skipping review in a pipeline.** Automation applies a mistake to every site at once.
-
-## Exam focus
-
-- Describe device-based, cloud-based, controller-based, automation-based and IaC management.
-- Compare their strengths and weaknesses for a scenario.
-- Explain northbound and southbound APIs in a controller architecture.
-- Recognize NETCONF, RESTCONF and YANG and their transports.
-- Distinguish declarative from imperative approaches and explain idempotency.
-
-## Summary
-
-- Device-based CLI does not scale; central and automated approaches reduce errors and time.
-- Cloud-based management uses a vendor dashboard; controller-based uses an on-premises controller.
-- Controllers expose northbound APIs to applications and use southbound protocols to devices.
-- NETCONF over SSH and RESTCONF over HTTPS exchange structured data defined by YANG.
-- Infrastructure as code keeps desired state in version control with review, history and rollback.
+:::exam-lens CCNA 200-301 v2.0 objective 5.3 management & programmability checklist
+- Compare device-based, cloud-based, controller-based, automation-based, and IaC approaches (including configuration drift and zero-touch provisioning).
+- Distinguish Northbound vs Southbound controller APIs, **Imperative vs Declarative** models, and **Idempotency**.
+- Contrast **NETCONF** (SSH, XML, `netconf-yang`), **RESTCONF** (HTTPS, JSON/XML, HTTP verbs, `restconf` + `ip http secure-server`), and **YANG** data models.
+:::

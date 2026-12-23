@@ -21,80 +21,45 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Monitoring Security Audit: Retiring Cleartext `public` SNMPv2c and Unreliable Traps Across 200 Devices
+An audit flags 200 routers and switches running SNMPv2c with the default cleartext community string `public` and zero ACL restrictions, while last month's WAN outage missed several link-down alerts sent as unacknowledged traps. Migrating to **SNMPv3 `authPriv`**, restricting queries via an NMS ACL, and switching critical alerts from **Traps** to acknowledged **Informs** closes every finding cleanly.
+:::
 
-A company's monitoring system graphs bandwidth for every WAN link and alerts when an interface goes down. It uses SNMPv2c with the community string "public" on all 200 devices. A security audit flags three problems: the community is a default value, it travels in clear text, and any host on the network can query the devices. The audit also notes that some interface-down alerts never reached the monitoring server during last month's outage. The network team must move to SNMPv3, restrict access, make alerts reliable, and show that graphs still work.
+## SNMP architecture: Manager, Agent, MIB, and OID
 
-## What you need to know
+- **SNMP Manager (NMS)**: central monitoring server that polls metrics for graphs and listens for asynchronous event notifications.
+- **SNMP Agent**: daemon running on each router/switch that responds to polls and emits event notifications.
+- **MIB (Management Information Base)**: hierarchical tree schema defining every readable/writable variable (e.g., `IF-MIB` interface counters, using **64-bit high-capacity counters** in v2c/v3 so Gigabit/10G interface octet counters do not wrap around between 5-minute polls!).
+- **OID (Object Identifier)**: unique dot-separated numeric address of a single MIB variable.
 
-### What SNMP is for
+### Operations and exact UDP ports (memorize!)
 
-The Simple Network Management Protocol lets a central system read values from devices, such as interface counters, CPU load and temperature, and receive alerts when something happens. It is the classic foundation of network monitoring, and many tools still depend on it, even as streaming telemetry and APIs grow.
-
-### Components
-
-| Component | Role |
-|---|---|
-| **SNMP manager** (NMS) | The monitoring server that polls devices and receives notifications |
-| **SNMP agent** | Software on the device that answers queries and sends notifications |
-| **MIB** (Management Information Base) | The structured collection of variables a device exposes |
-| **OID** (object identifier) | The unique numeric address of each variable in the MIB tree |
-
-For example, interface counters are defined in the standard IF-MIB. A manager asks for an OID, and the agent returns the value.
-
-### Operations
-
-| Operation | Direction | Port | Use |
+| SNMP Operation | Direction | UDP Port | Role |
 |---|---|---|---|
-| **Get**, **GetNext**, **GetBulk** | Manager to agent | UDP 161 | Read values; GetBulk reads many at once (v2c and v3) |
-| **Set** | Manager to agent | UDP 161 | Change a value; rarely allowed in practice |
-| **Trap** | Agent to manager | UDP 162 | Unacknowledged notification, such as link down |
-| **Inform** | Agent to manager | UDP 162 | Acknowledged notification; the agent resends until confirmed |
+| **`Get` / `GetNext` / `GetBulk`** | Manager -> Agent | **UDP `161`** | Polls OID values (`GetBulk` fetches large tables efficiently in v2c/v3) |
+| **`Set`** | Manager -> Agent | **UDP `161`** | Modifies device config (avoid/disable in production unless strictly required) |
+| **`Trap`** | Agent -> Manager | **UDP `162`** | **Unacknowledged** fire-and-forget alert (lost silently during congestion) |
+| **`Inform`** | Agent -> Manager | **UDP `162`** | **Acknowledged** alert (agent retries until NMS confirms receipt; v2c/v3) |
 
-**Polling** builds graphs and trends: the manager asks every few minutes. **Notifications** give fast alerts: the device reports at once. A trap can be lost in a congested or failing network, and nobody knows. An inform is confirmed by the manager, which is why informs are more reliable for important alerts.
+## SNMP version comparison and SNMPv3 security levels
 
-### Versions
+| Version | Authentication | Encryption | Security Verdict |
+|---|---|---|---|
+| **SNMPv1** | Cleartext community string | None | Legacy; insecure |
+| **SNMPv2c** | Cleartext community string | None | Adds `GetBulk`, 64-bit counters, `Inform`; still cleartext |
+| **SNMPv3 `noAuthNoPriv`** | Username only (no hash) | None | Weak; avoid |
+| **SNMPv3 `authNoPriv`** | **Hash (SHA)** | None | Authenticates sender, payload still readable |
+| **SNMPv3 `authPriv`** | **Hash (SHA)** | **AES encryption** | **Production gold standard** (always pair with an NMS ACL) |
 
-| Version | Security | Notes |
-|---|---|---|
-| SNMPv1 | Community string, clear text | Legacy |
-| SNMPv2c | Community string, clear text | Adds GetBulk and informs |
-| **SNMPv3** | Users with authentication and encryption | Recommended |
+## Hardened IOS XE SNMPv3 `authPriv` configuration and verification
 
-A community string works like a shared password sent in clear text. Anyone who captures it can read, or with a read-write community change, the device.
-
-SNMPv3 defines **security levels**:
-
-| Level | Authentication | Encryption |
-|---|---|---|
-| noAuthNoPriv | No (username only) | No |
-| authNoPriv | Yes, for example SHA | No |
-| **authPriv** | Yes | Yes, for example AES |
-
-Use **authPriv**, and restrict which manager addresses may query each device with an ACL.
-
-### Polling interval and counter wrap
-
-Graphs come from repeated polls of counters that only grow, such as octets received on an interface. The manager subtracts one reading from the next and divides by the time between them to get a rate. Older 32-bit counters wrap around quickly on fast links, so a gigabit interface polled every five minutes can wrap between polls and produce wrong graphs. The IF-MIB defines 64-bit high-capacity counters for this reason, and SNMPv2c and SNMPv3 can read them. A shorter polling interval gives finer graphs but adds load on devices and the manager, so teams pick an interval per device role.
-
-## How it works in practice
-
-### The old configuration
-
-```text
-snmp-server community public RO
-snmp-server host 10.0.0.70 version 2c public
-snmp-server enable traps snmp linkdown linkup
-```
-
-No ACL, a default community, clear text, and unacknowledged traps.
-
-### The new SNMPv3 configuration
+Remove legacy cleartext communities, lock SNMP queries to the NMS IP with an ACL, create a MIB view, group (`v3 priv`), user (`auth sha ... priv aes 128`), and acknowledged `informs`:
 
 ```text
 no snmp-server community public RO
-access-list 20 remark NMS servers only
+access-list 20 remark NMS monitoring server only
 access-list 20 permit host 10.0.0.70
+
 snmp-server view ALL iso included
 snmp-server group MON v3 priv read ALL access 20
 snmp-server user nms MON v3 auth sha <auth-pass> priv aes 128 <priv-pass>
@@ -102,49 +67,30 @@ snmp-server host 10.0.0.70 informs version 3 priv nms
 snmp-server enable traps snmp linkdown linkup
 ```
 
-- The **view** defines which part of the MIB the group can see; `iso included` means everything.
-- The **group** sets the security level (`priv` means authPriv), the read view and the ACL.
-- The **user** belongs to the group and has its own authentication and privacy passwords.
-- The **host** line sends notifications as informs with SNMPv3 authPriv.
-
-SNMPv3 users do not appear in `show running-config`, because their keys are stored separately. Check them with:
+**Important IOS XE quirk**: **`snmp-server user` lines NEVER appear in `show running-config`** for security reasons. Always inspect active SNMPv3 users, groups, and error counters via dedicated `show` commands:
 
 ```text
-show snmp user
-show snmp group
-show snmp
+core-sw1# show snmp user
+core-sw1# show snmp group
+core-sw1# show snmp
 ```
 
-`show snmp` shows packet counters, including bad community names or unknown users, which help when the manager reports timeouts.
+`show snmp` exposes bad community/user counters immediately when the NMS reports polling timeouts.
 
-### Updating the manager
+:::predict Diagnose before checking: why did `show running-config | include snmp-server user` return zero lines right after configuring SNMPv3 user `nms`?
+IOS XE **intentionally hides `snmp-server user` definitions from `show running-config`** to protect authentication and privacy keys. Confirm the user exists and verify its auth/priv algorithms using **`show snmp user`**.
+:::
 
-On the monitoring server, each device entry changes to SNMPv3 with the same username, authentication protocol and password, and privacy protocol and password. The team migrates one site first, confirms the graphs continue without gaps, then rolls the change out with an automation tool.
+:::warning Common SNMP pitfalls on CCNA 200-301 v2.0
+- **Mixing up UDP 161 and UDP 162**: polling (`Get`/`GetBulk`/`Set`) targets agent **UDP 161**; notifications (`Trap`/`Inform`) target manager **UDP 162**.
+- **Assuming Traps guarantee alert delivery**: Traps are unacknowledged UDP packets; configure **`informs`** when guaranteed delivery matters.
+- **Configuring SNMPv3 `authNoPriv` thinking it encrypts traffic**: only **`authPriv`** (`v3 priv`) encrypts SNMP payloads (using AES).
+- **Leaving `public`/`private` or RW communities without an ACL**: exposes sensitive topology data and allows unauthorized modifications across the network.
+- **Polling 10 Gbps links with legacy 32-bit counters**: counters wrap around within seconds, corrupting bandwidth graphs; use v2c/v3 64-bit `IF-MIB` counters.
+:::
 
-### Testing alerts
-
-In a maintenance window the team shuts a test interface on a lab router. The manager receives the inform, and the router's counters show the inform was acknowledged. With informs, a notification sent during a brief network problem is retried instead of lost.
-
-## Common pitfalls
-
-- **Leaving default communities** such as public and private on devices.
-- **Allowing read-write access** with SNMP when no tool needs Set.
-- **No ACL on SNMP**, so any host can query devices.
-- **Expecting traps to be reliable.** Traps are not acknowledged; use informs for important alerts.
-- **Looking for SNMPv3 users in the running configuration.** Use `show snmp user`.
-
-## Exam focus
-
-- Describe the manager, agent, MIB and OID.
-- Know the operations and ports: Get and Set on UDP 161, traps and informs to UDP 162.
-- Explain the difference between traps and informs.
-- Compare SNMPv2c and SNMPv3 security, including the authPriv level.
-- Recognize a safe SNMPv3 configuration with a group, user, view and ACL.
-
-## Summary
-
-- SNMP lets a manager poll agents for MIB values identified by OIDs.
-- Polling uses UDP 161; notifications go to the manager on UDP 162.
-- Informs are acknowledged and resent; traps are fire and forget.
-- SNMPv2c uses clear-text community strings; SNMPv3 adds authentication and encryption.
-- Use SNMPv3 authPriv, restrict access with an ACL and remove default communities.
+:::exam-lens CCNA 200-301 v2.0 objective 5.4 SNMP checklist
+- Define Manager, Agent, MIB, and OID, and match operations to exact ports (`Get`/`GetNext`/`GetBulk`/`Set` on **UDP 161**; `Trap`/`Inform` on **UDP 162**).
+- Contrast unacknowledged **Traps** vs acknowledged **Informs**, and compare SNMPv1/v2c cleartext communities against SNMPv3 `noAuthNoPriv`, `authNoPriv`, and **`authPriv`**.
+- Read and build a hardened IOS XE SNMPv3 `authPriv` config (ACL, view, group, user, host `informs`) and verify via `show snmp user`, `show snmp group`, and `show snmp`.
+:::

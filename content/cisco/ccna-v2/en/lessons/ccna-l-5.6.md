@@ -21,140 +21,99 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief 02:13 AM Outage Forensics: Reconstructing a 4-Minute Branch Drop With Incomplete Central Logs
+A branch went offline from 02:13 to 02:17. The central syslog server captured `%LINK-3-UPDOWN` yet missed the `%LINEPROTO-5-UPDOWN` and `%OSPF-5-ADJCHG` lines sitting inside the router's local RAM buffer, and timestamps between two routers drifted by 4 minutes. Mastering the **8 syslog severity levels**, **IOS `%FACILITY-SEVERITY-MNEMONIC` syntax**, **`logging trap` filtering**, and **NTP synchronization** guarantees complete, correlatable audit trails.
+:::
 
-At 02:13 a branch went offline for four minutes, and the morning report asks whether the router failed. The router's log buffer holds hundreds of lines, and the central syslog server has only some of them. Timestamps on two devices disagree by several minutes, which makes it hard to line up events. The engineer must find the lines that explain the outage, decide which severity levels should go to the central server, and fix the configuration so the next investigation is easier.
-
-## What you need to know
-
-### What syslog is
-
-Syslog is the standard way network devices report events: interfaces going up and down, routing neighbors changing, configuration changes, logins, hardware warnings. Devices store messages locally and can send them to a central **syslog server**, by default over UDP port 514. Central collection keeps logs when a device reboots and lets you search across devices.
-
-### Reading an IOS message
+## Anatomy of a Cisco IOS XE syslog message
 
 ```text
 *Nov 22 02:13:07.412: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/0, changed state to down
 ```
 
-| Part | Value | Meaning |
+- **Leading `*` before timestamp**: indicates the device clock is **NOT synchronized** to an authoritative NTP source (`.` means NTP was configured yet lost sync; no prefix means NTP is synchronized).
+- **`%FACILITY-SEVERITY-MNEMONIC`**:
+  - **Facility (`LINEPROTO`, `LINK`, `OSPF`, `SYS`, `SPANTREE`)**: IOS subsystem generating the message. (Separately, the RFC 5424 syslog packet header carries a numeric protocol facility code, defaulting to **`local7`** on Cisco IOS, so central servers can sort network logs from Linux servers.)
+  - **Severity (`0` to `7`)**: urgency code.
+  - **Mnemonic (`UPDOWN`, `ADJCHG`, `RESTART`, `CONFIG_I`)**: concise event identifier.
+
+## The eight syslog severity levels (0 = most severe, 7 = debug)
+
+Memory aid: **"Every Awesome Cisco Engineer Will Need Ice cream Daily"**
+
+| Level | Keyword | Meaning & Classic IOS XE Example |
 |---|---|---|
-| Timestamp | `Nov 22 02:13:07.412` | When it happened, if time is set correctly |
-| Facility | `LINEPROTO` | The software component that generated the message |
-| Severity | `5` | Notice |
-| Mnemonic | `UPDOWN` | Short code for the event type |
-| Description | Line protocol ... down | What happened |
+| **`0`** | **Emergency** | System unusable |
+| **`1`** | **Alert** | Immediate action required |
+| **`2`** | **Critical** | Critical hardware / security failure (`%SPANTREE-2-BLOCK_BPDUGUARD`) |
+| **`3`** | **Error** | Error condition (`%LINK-3-UPDOWN` interface physical state change) |
+| **`4`** | **Warning** | Warning condition (`%PM-4-ERR_DISABLE`, `%SW_MATM-4-MACFLAP_NOTIF`) |
+| **`5`** | **Notification** | Normal but significant (`%LINEPROTO-5-UPDOWN`, `%OSPF-5-ADJCHG`, `%SYS-5-CONFIG_I`) |
+| **`6`** | **Informational** | Routine operational info (ACL `log` hits) |
+| **`7`** | **Debugging** | Verbose `debug` output |
 
-The format is `%FACILITY-SEVERITY-MNEMONIC: description`. An asterisk before the timestamp on many IOS releases means the clock is not synchronized to an authoritative time source.
+**Cumulative threshold rule (tested constantly on CCNA)**: configuring a severity level sends **that level AND EVERY LOWER NUMBER (more severe)**.
+- `logging trap errors` (level `3`) sends levels **`0, 1, 2, 3`**, which is why the branch sent `%LINK-3-UPDOWN` (`3`) yet dropped `%LINEPROTO-5-UPDOWN` (`5`) and `%OSPF-5-ADJCHG` (`5`).
+- Raising the trap threshold to **`logging trap notifications`** (`5`) captures levels **`0..5`**, including OSPF neighbor changes and config edits without flooding the server with level `6`/`7` noise.
 
-### The eight severity levels
+## Syslog destinations, UDP 514, NTP, and config-change logging
 
-| Level | Keyword | Example |
+| Destination | IOS XE Command | Operational Trade-off |
 |---|---|---|
-| 0 | Emergency | System unusable |
-| 1 | Alert | Immediate action needed |
-| 2 | Critical | Critical condition, such as a hardware failure |
-| 3 | Error | Error condition, such as an interface down (`%LINK-3-UPDOWN`) |
-| 4 | Warning | Warning condition |
-| 5 | Notice | Normal but significant, such as line protocol changes or OSPF neighbor changes |
-| 6 | Informational | Informational messages, such as ACL log hits |
-| 7 | Debug | Debug output |
+| **Console** | `logging console warnings` | Direct serial port; never set to `debugging` on busy routers (can stall CPU) |
+| **VTY / SSH Monitor** | `logging monitor informational` + EXEC `terminal monitor` | Live alerts in your SSH session |
+| **Local RAM Buffer** | `logging buffered 64000 informational` | Fast local triage (`show logging`), **erased upon reload** |
+| **Central Syslog Server** | `logging host 10.0.0.20` + `logging trap notifications` | Default **UDP port `514`**; survives reboots and enables cross-device search |
 
-A lower number is more severe. When you set a logging level, the device sends that level **and every more severe level**. `logging trap warnings` sends levels 0 to 4. `logging trap informational` sends 0 to 6. A common memory aid is "Every Awesome Cisco Engineer Will Need Ice cream Daily".
-
-### Facilities
-
-The word "facility" is used two ways:
-
-- In the IOS message, the facility is the component name, such as LINK, LINEPROTO, OSPF or SYS.
-- In the syslog protocol, each message also carries a **facility code** that tells the server what kind of source sent it. Network devices often use the local facilities local0 to local7, and IOS uses local7 by default. The server can file messages from different device types into different logs by facility.
-
-### Destinations
-
-| Destination | Command | Notes |
-|---|---|---|
-| Console | `logging console <level>` | Slows the device if many messages print; keep the level low |
-| Terminal sessions | `logging monitor <level>` plus `terminal monitor` in the session | For SSH users |
-| Local buffer | `logging buffered <size> <level>` | Lost at reload |
-| Syslog server | `logging host <address>` and `logging trap <level>` | Central, searchable |
-
-### Time matters
-
-Logs from several devices only line up if their clocks agree. Configure NTP on every device and add timestamps with milliseconds:
+### Complete production logging & NTP hardening template
 
 ```text
 ntp server 10.0.0.10
-service timestamps log datetime msec localtime show-timezone
-```
-
-`service sequence-numbers` adds a sequence number to each message, which shows when messages are missing.
-
-### Logging configuration changes
-
-IOS can also log every configuration change with the user who made it. The configuration change logger, under the `archive` configuration with `log config` and `logging enable`, records each command entered in configuration mode, and with `notify syslog` it sends those records to the syslog server. During an investigation this answers "what changed just before the outage" without guessing.
-
-## How it works in practice
-
-### Reading the outage
-
-```text
-Branch# show logging | include UPDOWN|ADJCHG
-Nov 22 02:13:07.412: %LINK-3-UPDOWN: Interface GigabitEthernet0/0/0, changed state to down
-Nov 22 02:13:07.415: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/0, changed state to down
-Nov 22 02:13:07.430: %OSPF-5-ADJCHG: Process 1, Nbr 10.255.0.1 on GigabitEthernet0/0/0 from FULL to DOWN, Neighbor Down: Interface down or detached
-Nov 22 02:17:11.902: %LINK-3-UPDOWN: Interface GigabitEthernet0/0/0, changed state to up
-Nov 22 02:17:11.905: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/0, changed state to up
-Nov 22 02:17:20.118: %OSPF-5-ADJCHG: Process 1, Nbr 10.255.0.1 on GigabitEthernet0/0/0 from LOADING to FULL, Loading Done
-```
-
-The WAN interface went down at 02:13:07 and came back at 02:17:11. OSPF followed it. There is no restart message such as `%SYS-5-RESTART`, so the router did not reload. This is a WAN link flap, and the next step is a ticket with the carrier, with these timestamps.
-
-### Why some lines were missing centrally
-
-```text
-Branch# show running-config | include logging
-logging host 10.0.0.20
-logging trap errors
-```
-
-`logging trap errors` sends only levels 0 to 3. The OSPF and line protocol messages are level 5, so they never reached the server. The interface down message is level 3, so it did.
-
-### The new configuration
-
-```text
 service timestamps log datetime msec localtime show-timezone
 service sequence-numbers
-ntp server 10.0.0.10
 logging buffered 64000 informational
 logging host 10.0.0.20
 logging trap notifications
 logging source-interface Loopback0
 logging facility local7
 logging console warnings
+archive
+ log config
+  logging enable
+  notify syslog
 ```
 
-Levels 0 to 5 now go to the server, which includes neighbor and line protocol changes without the volume of informational messages. The buffer keeps more detail locally. Using a loopback as the source interface makes the server see a stable address for each device.
+- **`service sequence-numbers`** numbers every log line sequentially so missing numbers immediately reveal dropped UDP 514 packets.
+- **`logging source-interface Loopback0`** ensures the SIEM always sees one stable management IP per router.
+- **`archive` -> `log config` -> `notify syslog`** logs every individual configuration command with the exact username directly to syslog.
 
-## Common pitfalls
+### Reconstructing the 02:13 AM incident cleanly
 
-- **Reading the level backwards.** 0 is the most severe; 7 is debug.
-- **Setting the trap level too high in severity**, such as errors, and missing notices like neighbor changes.
-- **Logging debug to the console on a busy device**, which can slow or stall it.
-- **Unsynchronized clocks**, which make events across devices impossible to order.
-- **Relying only on the local buffer.** It is lost at reload.
+```text
+Nov 22 02:13:07.412: %LINK-3-UPDOWN: Interface Gi0/0/0, changed state to down
+Nov 22 02:13:07.415: %LINEPROTO-5-UPDOWN: Line protocol on Interface Gi0/0/0, changed state to down
+Nov 22 02:13:07.430: %OSPF-5-ADJCHG: Nbr 10.255.0.1 on Gi0/0/0 from FULL to DOWN
+Nov 22 02:17:11.902: %LINK-3-UPDOWN: Interface Gi0/0/0, changed state to up
+Nov 22 02:17:20.118: %OSPF-5-ADJCHG: Nbr 10.255.0.1 on Gi0/0/0 from LOADING to FULL
+```
 
-## Exam focus
+Because there is no `%SYS-5-RESTART` entry, the router did **not** reload: the evidence proves a 4-minute physical WAN link flap on `Gi0/0/0` ready to attach directly to a carrier ticket.
 
-- Break an IOS message into timestamp, facility, severity, mnemonic and description.
-- Recall the eight severity levels and their numbers.
-- Predict which messages a configured level sends.
-- Know common destinations and commands for console, buffer, terminal and syslog server.
-- Explain why NTP and timestamps matter for log analysis.
+:::predict Determine which messages reach the central syslog server before checking:
+A router has `logging host 10.0.0.20` and `logging trap warnings`. Which of these three events arrive at `10.0.0.20`: (A) `%LINK-3-UPDOWN`, (B) `%PM-4-ERR_DISABLE`, (C) `%OSPF-5-ADJCHG`?
+**(A) and (B) arrive; (C) does NOT.** `warnings` is level **`4`**, so IOS XE forwards levels **`0` through `4`** (`3` Error and `4` Warning), while dropping level `5` (`Notification`) `%OSPF-5-ADJCHG`.
+:::
 
-## Summary
+:::warning Common syslog pitfalls on CCNA 200-301 v2.0
+- **Reversing the severity scale**: **`0` (Emergency) is MOST severe**; **`7` (Debug) is LEAST severe**.
+- **Forgetting that `logging trap <level>` is cumulative downward (`0..N`)**: `logging trap errors` (`3`) drops level `5` OSPF and line-protocol notices.
+- **Ignoring the leading `*` on an IOS timestamp**: `*Nov 22 ...` proves NTP is not synchronized, making multi-router timelines unreliable.
+- **Relying exclusively on `logging buffered`**: the local RAM buffer vanishes on reload, losing crash/power-failure evidence; always ship logs to a central **UDP 514** syslog host.
+- **Setting `logging console debugging` on a live switch**: serial console I/O is slow and can lock up the control plane under load.
+:::
 
-- IOS messages follow `%FACILITY-SEVERITY-MNEMONIC: description`.
-- Severity 0 Emergency is the most severe and 7 Debug the least.
-- A configured level includes that level and all more severe ones.
-- Syslog servers receive messages on UDP 514; the facility code helps sort them.
-- NTP, timestamps and sequence numbers make logs reliable evidence.
+:::exam-lens CCNA 200-301 v2.0 objective 5.6 syslog checklist
+- Parse `%FACILITY-SEVERITY-MNEMONIC` lines and explain leading `*`/`.` NTP timestamp indicators and `local7` syslog facility codes.
+- Memorize all 8 severity levels (`0` Emergency -> `7` Debug) and predict exact messages forwarded under `logging trap <level>`.
+- Configure central syslog (**UDP 514**), `logging buffered`, `logging source-interface`, `service timestamps log datetime msec`, `service sequence-numbers`, NTP, and `archive` config-change logging.
+:::

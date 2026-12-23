@@ -29,124 +29,79 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Escalation Stalemate: Server Team Blames the Firewall, Firewall Team Blames the Server
+Users report HTTPS timeouts to an internal portal (`10.100.5.20:443`). Both application and firewall teams insist their logs look clean. Taking **simultaneous packet captures** at the client and the server ends finger-pointing in minutes: the server capture proves TCP `SYN` arrives and `SYN-ACK` leaves cleanly, while the client capture shows zero `SYN-ACK` returning, pinning the drop strictly to the path in between.
+:::
 
-A web application times out for some users. The server team insists the server is fine, and the firewall team insists the firewall is fine. You get a capture taken on the client side and another taken on the server side. Reading them shows that the SYN packets leave the client, arrive at the server, and the SYN-ACK never comes back through the firewall. The capture ends the argument with evidence.
+## Choosing where and how to capture packets
 
-## What you need to know
+A packet capture records raw frames crossing a single observation point. Always capture **before and after** a suspected device (e.g., client + server, or inside + outside firewall interfaces) to prove exactly where packets vanish or mutate:
 
-### Where and how to capture
+- **Endpoint capture**: **Wireshark** (GUI) or **`tcpdump`** (CLI) directly on a client or server NIC.
+- **Catalyst switch port mirroring (SPAN)**: copies ingress (`rx`), egress (`tx`), or `both` directions from a source port or VLAN to a dedicated analyzer destination port:
+  ```text
+  SW-F3(config)# monitor session 1 source interface GigabitEthernet1/0/15 both
+  SW-F3(config)# monitor session 1 destination interface GigabitEthernet1/0/40
+  SW-F3# show monitor session 1
+  ```
+  While assigned as a SPAN destination, `Gi1/0/40` cannot carry normal host traffic; remove the session after triage (`no monitor session 1`).
+- **IOS XE Embedded Packet Capture (EPC)**: captures directly into router/switch memory without needing a free SPAN port (`monitor capture CAP interface Gi1/0/5 both`, `match any`, `start`, `show monitor capture CAP buffer brief`, export as `.pcap` for Wireshark).
 
-A capture records the frames that pass one point. Options:
+### Capture filters vs display filters
 
-- **On a host**: Wireshark (graphical) or `tcpdump` (command line) on the PC or server.
-- **On a switch**: use SPAN (a **monitor session**) to copy traffic from a port or VLAN to a port where an analyzer is connected: `monitor session 1 source interface Gi1/0/14 both`, `monitor session 1 destination interface Gi1/0/40`.
-- **On a router or firewall**: some platforms have an embedded packet capture tool, which writes to a buffer you can export.
+- **Capture filter** (BPF syntax, e.g., `host 10.40.0.114 and port 443`): applied **before writing to disk** so busy 10G links do not overflow buffers or drop packets.
+- **Display filter** (Wireshark syntax, e.g., `tcp.port == 443 && tcp.flags.syn == 1`, `dns`, `arp`): filters what is shown **after** capture while preserving all recorded frames intact.
 
-Always capture at two points if you can: before and after the suspect device. Differences show where packets are lost or changed.
+## High-frequency protocol signatures in Wireshark and `tcpdump`
 
-### Capture filters and display filters
-
-A **capture filter** limits what is recorded, to keep files small: `host 10.40.0.114 and port 443`. A **display filter** limits what is shown afterwards, such as `tcp.port == 443` or `dns` in Wireshark. Use capture filters on busy links.
-
-### What to read in a frame
-
-| Layer | Fields to check |
+| Captured packet pattern | Immediate diagnostic conclusion |
 |---|---|
-| Ethernet | Source and destination MAC, VLAN tag if present, type |
-| IP | Source and destination address, TTL, protocol, fragment flags |
-| TCP | Ports, flags (SYN, ACK, FIN, RST), sequence and acknowledgment numbers, window |
-| UDP | Ports, length |
-| Application | DNS query and answer, DHCP message type, HTTP request |
+| **ARP Request broadcast repeating, no Reply** | Target IP is down, wrong subnet/VLAN, or blocked at Layer 2 |
+| **DHCP Discover repeating, zero Offer** | Missing relay (`ip helper-address`), exhausted pool, or untrusted DHCP Snooping uplink |
+| **TCP `SYN` -> `SYN-ACK` -> `ACK`** | Clean 3-way handshake completed (L1..L4 connectivity healthy) |
+| **TCP `SYN` repeating (1 s, 2 s, 4 s backoff), no reply** | Silent drop by firewall/ACL, server down, or asymmetric return path |
+| **TCP `RST` (`[R.]`) immediately after `SYN`** | Server is reachable, **TCP port is closed** (daemon stopped) or active firewall reject |
+| **Duplicate ACKs + TCP Retransmissions** | Packet loss or congestion mid-path |
+| **TCP `ZeroWindow`** | Receiver application buffer is full (server CPU/disk bottleneck, not network loss) |
+| **ICMP Fragmentation Needed (`mtu 1400`)** | Path MTU smaller than sender's packet size (GRE/IPsec tunnel overhead) |
+| **DNS query with zero response** | DNS server unreachable or UDP 53 blocked |
 
-### Patterns worth recognizing
+## Reading the client vs server `tcpdump` evidence
 
-| Pattern | Meaning |
-|---|---|
-| ARP request broadcast, then ARP reply unicast | Normal address resolution (RFC 826). Requests without replies mean the host is absent or in another VLAN |
-| DHCP Discover, Offer, Request, ACK | Normal lease. Discover only, repeated: no server reachable |
-| TCP SYN, SYN-ACK, ACK | Normal three-way handshake. SYN repeated with no reply: the server or a firewall drops it |
-| TCP RST in reply to SYN | Port closed or a device rejects the connection |
-| Retransmissions with growing delay | Packet loss in the path |
-| Duplicate ACKs | A packet was lost and later ones arrive |
-| ICMP Destination Unreachable, fragmentation needed | MTU problem on the path |
-| DNS query without response | DNS server unreachable or blocked |
-| TCP zero window | The receiver is overloaded |
-
-### Capturing on the device itself
-
-When there is no free port for a laptop, many IOS XE switches and routers can capture packets themselves with Embedded Packet Capture. The general pattern is to define a capture point on an interface and direction, add a match filter, start it, stop it, and then view or export the buffer, for example `monitor capture CAP interface GigabitEthernet1/0/5 both`, `monitor capture CAP match any`, `monitor capture CAP start`, and later `show monitor capture CAP buffer brief`. The exact options differ between platforms and releases, so check the configuration guide for your device before relying on a specific keyword. The buffer can be exported as a pcap file and opened in Wireshark like any other capture.
-
-## How it works in practice
-
-The client side capture, in `tcpdump` style:
-
-```
+Client-side capture (`10.40.0.114`):
+```text
 $ tcpdump -n -i eth0 host 10.40.0.114 and port 443
 10:02:11.100 IP 10.40.0.114.51522 > 10.100.5.20.443: Flags [S], seq 1021, win 64240, length 0
 10:02:12.101 IP 10.40.0.114.51522 > 10.100.5.20.443: Flags [S], seq 1021, win 64240, length 0
 10:02:14.103 IP 10.40.0.114.51522 > 10.100.5.20.443: Flags [S], seq 1021, win 64240, length 0
 ```
 
-The client sends the SYN three times with growing gaps and gets nothing back. Now the server side capture:
-
-```
+Server-side capture (`10.100.5.20`):
+```text
 $ tcpdump -n -i ens192 port 443 and host 10.40.0.114
 10:02:11.102 IP 10.40.0.114.51522 > 10.100.5.20.443: Flags [S], seq 1021, win 64240, length 0
 10:02:11.102 IP 10.100.5.20.443 > 10.40.0.114.51522: Flags [S.], seq 7731, ack 1022, win 65535, length 0
-10:02:12.103 IP 10.40.0.114.51522 > 10.100.5.20.443: Flags [S], seq 1021, win 64240, length 0
-10:02:12.103 IP 10.100.5.20.443 > 10.40.0.114.51522: Flags [S.], seq 7731, ack 1022, win 65535, length 0
 ```
 
-The server receives the SYN and answers with SYN-ACK (the `S.` flags), so the server is fine. The answer never reaches the client, so something between them drops it: a firewall rule, an asymmetric path or a missing return route. The next step is to capture on each firewall interface. If the SYN-ACK appears on the server-side interface and not on the client side, the firewall is dropping it, and the firewall logs and policy show why.
+Notice `tcpdump` flag shorthand: `[S]` = `SYN`, `[S.]` = `SYN-ACK` (`.` means `ACK`), `[.]` = `ACK`, `[P.]` = `PSH-ACK`, `[F.]` = `FIN-ACK`, `[R]` = `RST`. Because the server receives `SYN` and emits `SYN-ACK` (`seq 7731, ack 1022`) within 0 ms yet the client never sees it, the server is exonerated completely: next capture the firewall's inside and outside interfaces to catch the exact policy drop or asymmetric route.
 
-### Mirroring a port on a switch
+Also recognize an **MTU blackhole** in `tcpdump`: a client sends a 1460-byte TCP segment (`Flags [P.], length 1460`), and router `172.16.0.2` answers with an ICMP Fragmentation Needed message (`need to frag, mtu 1400`). If a firewall strips that ICMP error, Path MTU Discovery breaks and TLS/file transfers freeze right after the handshake.
 
-To capture the printer traffic on a Catalyst switch:
+:::predict Diagnose before checking: what does this single capture exchange prove?
+Client `10.10.1.50.54102 > 10.20.5.10.22: Flags [S]` followed 1 ms later by `10.20.5.10.22 > 10.10.1.50.54102: Flags [R.], ack 1`.
+Layer 3 routing works cleanly in both directions (the reply returned in 1 ms!), yet **TCP port 22 is closed** on `10.20.5.10` (for example `sshd` is stopped or listening on another port) or an inline firewall actively sent a TCP Reset (`RST`). Unlike silent drops (`SYN` repeating), `RST` confirms the packet reached an active stack.
+:::
 
-```
-SW-F3(config)# monitor session 1 source interface GigabitEthernet1/0/15 both
-SW-F3(config)# monitor session 1 destination interface GigabitEthernet1/0/40
-SW-F3# show monitor session 1
-Session 1
----------
-Type                   : Local Session
-Source Ports           :
-    Both               : Gi1/0/15
-Destination Ports      : Gi1/0/40
-```
+:::warning Common packet capture pitfalls on CCNA 200-301 v2.0
+- **Capturing at only one endpoint**: proves packets left the client, not whether the server received them or whether the reply died mid-path.
+- **Running unfiltered captures on busy uplinks**: overwhelms CPU/disk and drops the exact frames you need; apply a BPF capture filter (`host ... and port ...`).
+- **Forgetting a SPAN destination port stops forwarding normal host traffic**: always clean up with `no monitor session 1`.
+- **Expecting Wireshark to display plaintext HTTP inside TLS (HTTPS)**: encrypted sessions expose TCP handshake, SNI/certificates, packet sizes, and timing, not decrypted application payloads without session keys.
+- **Comparing absolute timestamps across unsynchronized hosts**: compare relative sequence numbers and inter-packet deltas unless NTP is synchronized.
+:::
 
-The destination port no longer works as a normal port while the session runs. Remove the session afterwards with `no monitor session 1`.
-
-### Reading a fragmentation problem
-
-```
-10:15:01.400 IP 10.40.0.114.51600 > 10.100.5.20.443: Flags [P.], length 1460
-10:15:01.402 IP 172.16.0.2 > 10.40.0.114: ICMP 10.100.5.20 unreachable - need to frag (mtu 1400), length 556
-```
-
-The router in the path reports that the next link has an MTU of 1400. If this message is blocked by a firewall, the sender never learns the limit and the transfer hangs. The fix is a lower MSS or letting these ICMP messages pass.
-
-## Common pitfalls
-
-- **Capturing on one side only.** You see your packets leaving but not where they die.
-- **Capturing with no filter on a busy link.** The file is huge and the tool drops packets.
-- **Forgetting that SPAN copies only what the source port sees.** Traffic in another VLAN or on another port is missing.
-- **Trusting timestamps from unsynchronized clocks.** Compare the order of packets, not the absolute time.
-- **Capturing encrypted traffic and expecting content.** TLS shows handshake data and sizes, not the payload.
-- **Leaving a monitor session in place.** It consumes the destination port and may add load.
-
-## Exam focus
-
-- Read basic packet capture output and name the protocol event: handshake, reset, retransmission, DHCP, ARP, DNS.
-- Decide where to capture to localize a fault.
-- Recognize a half-open connection (SYN with no reply) and an MTU problem from a capture.
-- Know that SPAN mirrors traffic to an analyzer port.
-
-## Summary
-
-- A capture shows what really crossed one point of the network.
-- Two captures, before and after a device, show where a packet is lost.
-- A SYN with no SYN-ACK means the path or the server drops it.
-- TCP flags, ARP, DHCP and DNS patterns identify the layer of a fault.
-- SPAN copies traffic from a source port or VLAN to an analyzer port.
+:::exam-lens CCNA 200-301 v2.0 objective 2.4 packet capture checklist
+- Differentiate capture filters (pre-storage BPF) from display filters (Wireshark post-capture), and explain local SPAN (`monitor session`) and Embedded Packet Capture.
+- Interpret `tcpdump`/Wireshark traces for TCP handshakes (`[S]`, `[S.]`, `[.]`), port-closed resets (`[R]`), retransmissions, `ZeroWindow`, ARP, DHCP DORA, DNS, and ICMP Fragmentation Needed.
+- Design two-point captures (before and after a firewall/router) to isolate silent drops and asymmetric return paths definitively.
+:::

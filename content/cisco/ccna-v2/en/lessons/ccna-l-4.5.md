@@ -33,88 +33,84 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Retail WAN Redesign: Replacing Leased Lines Across 20 Stores and Securing Mobile Sales Laptops
+A retailer plans to link 20 branch stores to HQ over commodity Internet circuits while giving traveling sales reps encrypted access from hotels. Auditors mandate strict **confidentiality, integrity, peer authentication, and anti-replay** across every untrusted link. Selecting between **Site-to-Site IPsec**, **Remote-Access IPsec/TLS VPN**, **IKEv2**, **ESP vs AH**, and **Tunnel vs Transport mode** defines a clean, auditable architecture.
+:::
 
-A retailer wants to connect its 20 stores to headquarters over ordinary internet links instead of expensive leased lines. Its sales staff also need secure access to the order system from hotels and customer sites. The CFO has approved the budget, and the security officer has one condition: nothing crosses the internet unencrypted, and the design must be explainable to the auditors. The network lead asks you to write the VPN section of the design: which VPN type serves which need, which protocols do the work, and how the team will check that tunnels are healthy.
+## Site-to-Site VPN vs Remote-Access VPN
 
-## What you need to know
-
-### What a VPN provides
-
-A VPN builds a private, protected path across a network you do not control. IPsec, the IETF security architecture for IP, can provide:
-
-- **Confidentiality**: encryption so others cannot read the data.
-- **Integrity**: proof that data was not changed in transit.
-- **Authentication**: proof of who the peer is.
-- **Anti-replay**: protection against captured packets being sent again.
-
-### Two kinds of VPN
-
-| | Site-to-site VPN | Remote access VPN |
+| Characteristic | Site-to-Site VPN | Remote-Access VPN |
 |---|---|---|
-| Endpoints | Two gateways: routers or firewalls | A client on a user device and a VPN headend |
-| Who runs VPN software | Only the gateways; hosts behind them need nothing | Each user device runs a VPN client |
-| Lifetime | Always on, or brought up by traffic | Started by the user when needed |
-| Typical protocols | IPsec with IKEv2 | IPsec with IKEv2, or TLS-based VPN clients |
-| Retailer use | Stores to headquarters | Sales staff on the road |
+| **Endpoints** | Two network gateways (routers/firewalls) | Endpoint VPN client <-> HQ VPN headend/firewall |
+| **Client software needed on user PCs?** | **No** (transparent to branch hosts) | **Yes** (VPN agent on each laptop/phone) |
+| **Typical protocols** | **IPsec with IKEv2** (VTI / GRE over IPsec / DMVPN) | **TLS-based VPN** (TCP 443 passes hotel firewalls easily) or **IKEv2 IPsec** |
+| **Retailer use case** | Always-on encrypted links from 20 stores to HQ | On-demand encrypted sessions for traveling sales staff |
 
-Remote access VPNs often use TLS-based clients because TLS passes through almost every firewall and hotel network. IPsec remote access with IKEv2 is also common. Both protect the user's traffic to the headend.
+## IPsec security services, protocols, and modes
 
-### IPsec building blocks
+IPsec (RFC 4301) delivers four core guarantees: **Confidentiality** (AES-GCM / AES encryption; retire DES/3DES), **Integrity** (SHA-2 HMAC / AES-GCM; retire MD5), **Authentication** (X.509 certificates or pre-shared keys), and **Anti-replay** (monotonic sequence numbers).
 
-| Component | Protocol | Role |
+| Component | Protocol / Port | Exact Role |
 |---|---|---|
-| **IKE** (Internet Key Exchange) | UDP 500; UDP 4500 with NAT traversal | Authenticates the peers with pre-shared keys or certificates, and negotiates algorithms and keys |
-| **ESP** (Encapsulating Security Payload) | IP protocol 50 | Encrypts and authenticates the payload; the normal choice |
-| **AH** (Authentication Header) | IP protocol 51 | Authenticates and protects integrity, but does **not** encrypt; breaks when NAT changes the header |
+| **IKE / IKEv2** (RFC 7296) | **UDP 500** (or **UDP 4500** with NAT-T) | Authenticates peers, runs Diffie-Hellman key agreement, and establishes unidirectional **Security Associations (SAs)** (two-way traffic uses an SA pair) |
+| **ESP** (RFC 4303) | **IP Protocol `50`** | Provides **encryption (confidentiality)** + integrity + authentication + anti-replay; standard production choice |
+| **AH** | **IP Protocol `51`** | Provides integrity & authentication across outer IP headers, **NO encryption**, and **breaks across NAT** |
 
-**IKEv2** is the current version. It sets up a protected channel between the peers first, then creates the IPsec security associations that carry user traffic. IKEv1 did the same in two phases, often called phase 1 and phase 2, and you still meet those terms in older designs.
-
-### Security associations
-
-A **security association (SA)** is a one-way agreement between two peers on the algorithms, keys and lifetime used to protect traffic. Two-way traffic needs a pair of IPsec SAs. SAs expire and are renegotiated, so keys change regularly.
-
-### Tunnel mode and transport mode
-
-| Mode | What is protected | New IP header | Typical use |
+| IPsec Mode | What gets protected | New Outer IP Header? | Primary Deployment |
 |---|---|---|---|
-| **Tunnel mode** | The whole original IP packet | Yes, with the gateway addresses | Site-to-site and most remote access |
-| **Transport mode** | Only the payload; the original IP header stays | No | Host-to-host, or GRE over IPsec |
+| **Tunnel Mode** | **Entire original IP packet** (inner header + payload) | **Yes** (gateway public IPs) | **Site-to-site gateway VPNs** and remote-access VPNs |
+| **Transport Mode** | **Payload only** (original IP header stays exposed) | **No** | Host-to-host encryption or **GRE over IPsec** (when GRE already adds the tunnel header and carries OSPF multicast) |
 
-In tunnel mode, the store PC's packet to 10.0.0.50 is wrapped inside a new packet from the store router's public address to the headquarters router's public address. The internet sees only the two gateway addresses.
+## Animated Site-to-Site IPsec IKEv2 + ESP Tunnel Mode flow
 
-### Algorithms
-
-Current designs use AES for encryption, often AES-GCM, which also provides integrity, or AES with SHA-2 for integrity. Diffie-Hellman groups let the peers create shared keys without sending them. Older algorithms such as DES, 3DES and MD5 should not be used.
-
-### Related designs
-
-- **GRE over IPsec** carries multicast, such as routing protocol hellos, inside an IPsec-protected tunnel.
-- **Virtual tunnel interfaces** treat the IPsec tunnel as a routed interface, so normal routing decides what goes through it.
-- **DMVPN** builds dynamic tunnels between many sites, including direct spoke-to-spoke tunnels.
-
-## How it works in practice
-
-The design section for the retailer:
-
-```text
-Stores to HQ (site-to-site)
-  Gateways: store router <-> HQ router
-  Key exchange: IKEv2, certificates from the company CA
-  Protection: ESP in tunnel mode, AES-GCM
-  Routing: one tunnel interface per store, OSPF over the tunnel
-  Internet path: store traffic to HQ only; local internet breakout stays in the store
-
-Sales staff (remote access)
-  Client: company VPN client on managed laptops
-  Headend: HQ firewall
-  Authentication: user certificate plus MFA through the company identity provider
-  Split tunneling: only company networks go through the VPN
+```oca-walkthrough
+{
+  "id": "ccna-l-4-5-ipsec-flow",
+  "mode": "flow",
+  "title": "Site-to-Site IPsec IKEv2 Negotiation and ESP Tunnel Mode Encapsulation",
+  "caption": "Watch how Store and HQ gateways establish an IKEv2 control channel (UDP 500/4500), negotiate paired ESP SAs, and wrap private 10.x packets inside encrypted ESP Protocol 50 tunnel headers.",
+  "trademark": "Original OpenCert Academy instructional diagram based on RFC 4301/4303/7296 IPsec and Cisco IOS XE VTI architecture. Cisco and CCNA are registered trademarks of Cisco Systems, Inc.",
+  "nodes": [
+    { "id": "pos", "label": "Store POS Terminal", "sub": "10.20.1.50 -> 10.0.0.50" },
+    { "id": "st", "label": "Store Router", "sub": "198.51.100.20 (VTI Tunnel10)" },
+    { "id": "inet", "label": "Public Internet", "sub": "UDP 500/4500 + IP Proto 50" },
+    { "id": "hq", "label": "HQ Router", "sub": "203.0.113.10 (READY SA)" },
+    { "id": "srv", "label": "HQ Order Server", "sub": "10.0.0.50 (Plaintext LAN)" }
+  ],
+  "edges": [
+    { "from": "pos", "to": "st" },
+    { "from": "st", "to": "inet" },
+    { "from": "inet", "to": "hq" },
+    { "from": "hq", "to": "srv" }
+  ],
+  "steps": [
+    {
+      "active": ["st", "inet", "hq"],
+      "label": "Step 1: IKEv2 authenticates peers over UDP 500 (or UDP 4500 NAT-T)",
+      "note": "Store (198.51.100.20) and HQ (203.0.113.10) verify CA certificates, run Diffie-Hellman key exchange, and bring the IKEv2 SA to READY before negotiating paired inbound/outbound ESP SAs."
+    },
+    {
+      "active": ["pos", "st"],
+      "label": "Step 2: Store POS sends private packet into route-based Tunnel10",
+      "note": "POS sends 10.20.1.50 -> 10.0.0.50 with zero VPN client installed. Store Router routes 10.0.0.0/24 into Virtual Tunnel Interface Tunnel10 (protected by IPsec profile STORE-VPN)."
+    },
+    {
+      "active": ["st", "inet"],
+      "label": "Step 3: ESP Tunnel Mode encrypts whole packet and prepends outer IP header",
+      "note": "Store Router encrypts the entire inner IP packet with AES-GCM (ESP IP Protocol 50) and adds a new outer header (src 198.51.100.20 -> dst 203.0.113.10). Internet observers see only gateway IPs."
+    },
+    {
+      "active": ["hq", "srv"],
+      "label": "Step 4: HQ decrypts, verifies integrity, and delivers to 10.0.0.50",
+      "note": "HQ increments #pkts decaps / #pkts decrypt, strips the outer ESP tunnel header, and forwards the original private packet to HQ Order Server 10.0.0.50."
+    }
+  ]
+}
 ```
 
-### A tunnel interface on IOS
+## Reading IOS XE IPsec tunnel status and packet counters
 
-A route-based site-to-site tunnel on IOS uses a tunnel interface with IPsec protection. The IKEv2 proposal, policy, keyring and IPsec profile are defined separately and referenced by name. A simplified view of the tunnel part:
+A route-based **Virtual Tunnel Interface (VTI)** treats the IPsec tunnel like a normal routed interface (supporting OSPF across the VPN cleanly):
 
 ```text
 interface Tunnel10
@@ -125,9 +121,7 @@ interface Tunnel10
  tunnel protection ipsec profile STORE-VPN
 ```
 
-The full IKEv2 configuration has several parts whose exact options depend on the IOS XE release, so the team follows the platform configuration guide and tests the template in the lab before the first store.
-
-### Checking tunnel health
+Verify both control plane (`show crypto ikev2 sa`) and data plane (`show crypto ipsec sa`):
 
 ```text
 HQ# show crypto ikev2 sa
@@ -139,31 +133,23 @@ HQ# show crypto ipsec sa peer 198.51.100.20
     #pkts decaps: 15391, #pkts decrypt: 15391
 ```
 
-- IKEv2 status READY means the peers authenticated and agreed on keys.
-- Encrypt and decrypt counters both rising means traffic flows both ways.
-- Encrypt rising while decrypt stays at zero means packets leave but nothing returns: check routing or the far end.
-- No IKE SA at all points to reachability on UDP 500 or 4500, a key or certificate mismatch, or proposals that do not match.
+- **No IKEv2 SA (`READY` absent)**: firewall blocking **UDP 500/4500**, mismatched pre-shared key/certificate, or mismatched IKE encryption/integrity/DH proposals.
+- **`#pkts encrypt` rising while `#pkts decrypt` stays `0`**: one-way encryption succeeded, yet return traffic never comes back -> check far-end routing, NAT exemptions, or an upstream firewall blocking **IP Protocol 50 (ESP)**.
 
-## Common pitfalls
+:::predict Diagnose before checking: why does `AH` fail completely when the branch router sits behind an ISP NAT gateway?
+**AH (IP Protocol 51)** authenticates the **immutable fields of the outer IP header** (including source/destination IP) and provides **no encryption**. The instant an ISP NAT box rewrites the outer source IP, the AH integrity hash fails on the far end and every packet is dropped. Always deploy **ESP** (with **UDP 4500 NAT-T** when NAT is present).
+:::
 
-- **Choosing AH for confidentiality.** AH does not encrypt; use ESP.
-- **Mixing up the modes.** Tunnel mode adds a new outer header; transport mode keeps the original one.
-- **Blocking UDP 500 or 4500, or IP protocol 50**, on a firewall in the path.
-- **Mismatched proposals** between peers, such as different encryption or Diffie-Hellman settings.
-- **Thinking remote access means site-to-site.** Remote access serves individual devices with a client; site-to-site joins networks through gateways.
+:::warning Common IPsec VPN pitfalls on CCNA 200-301 v2.0
+- **Selecting AH when confidentiality/encryption is required**: AH authenticates only and sends payload in **cleartext**; always use **ESP** for encryption.
+- **Confusing Tunnel mode with Transport mode**: Tunnel mode encrypts the **entire original IP packet** inside a **new outer IP header** (site-to-site); Transport mode keeps the original IP header and encrypts only payload (host-to-host or GRE over IPsec).
+- **Forgetting IPsec ports and protocol numbers**: IKE = **UDP 500**, NAT-T = **UDP 4500**, ESP = **IP Protocol 50**, AH = **IP Protocol 51**.
+- **Ignoring asymmetric `encrypt > 0, decrypt == 0` counters**: proves outbound tunnel works while return path (routing, NAT, or firewall filtering ESP) is broken.
+- **Selecting legacy DES, 3DES, or MD5 proposals**: NIST SP 800-77 Rev. 1 deprecates them; use **AES / AES-GCM** with **SHA-2** and modern Diffie-Hellman groups.
+:::
 
-## Exam focus
-
-- Compare site-to-site and remote access VPNs and pick one for a scenario.
-- Describe the roles of IKE, ESP and AH, including which one encrypts.
-- Explain tunnel mode and transport mode.
-- Know the ports and protocols: UDP 500, UDP 4500 with NAT traversal, IP 50 and 51.
-- Interpret IKE and IPsec SA status and packet counters.
-
-## Summary
-
-- IPsec gives confidentiality, integrity, authentication and anti-replay for IP traffic.
-- Site-to-site VPNs join networks through gateways; remote access VPNs connect single devices.
-- IKE negotiates keys and authenticates peers; ESP encrypts; AH only authenticates.
-- Tunnel mode protects the whole packet with a new header; transport mode protects only the payload.
-- Rising encrypt counters with zero decrypts usually mean a problem on the return path.
+:::exam-lens CCNA 200-301 v2.0 objective 4.5 IPsec VPN checklist
+- Distinguish Site-to-Site (gateway-to-gateway, transparent to hosts) vs Remote-Access VPNs (endpoint client, TLS or IKEv2).
+- Compare IKEv2 (`UDP 500` / `UDP 4500` NAT-T), ESP (`IP 50`, encrypts + authenticates), and AH (`IP 51`, no encryption, breaks across NAT), plus Tunnel mode vs Transport mode.
+- Read `show crypto ikev2 sa` (`READY`) and `show crypto ipsec sa` (`#pkts encrypt` vs `#pkts decrypt`) to diagnose tunnel failures.
+:::

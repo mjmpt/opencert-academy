@@ -21,46 +21,44 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Audit Finding: Nightly Router Backups Sent Over Cleartext TFTP Across the WAN
+An internal security audit discovers that nightly router configuration backups (containing SNMP strings, password hashes, and TACACS+ keys) traverse the WAN over unauthenticated, unencrypted **TFTP**, while 30 branch routers also need a new IOS XE image staged before a weekend upgrade. Moving every backup and software transfer to **SCP/SFTP over SSH (TCP 22)** plus cryptographic hash verification closes the audit finding and protects upgrade integrity.
+:::
 
-An internal audit finds that switch configurations are backed up nightly with TFTP across the WAN. The backups include password hashes, SNMP settings and the TACACS+ key, all sent in clear text, and the TFTP server accepts writes from anyone. In the same quarter, a new IOS XE image must be copied to 30 branch routers before an upgrade window. The network lead opens a ticket: "Move every backup and image copy to encrypted transfer, prove the image files are intact, and give me a restore procedure."
+## Comparing legacy vs encrypted IOS XE file-transfer protocols
 
-## What you need to know
+| Protocol | Transport & Port | Authentication | Encryption | Security verdict |
+|---|---|---|---|---|
+| **TFTP** | **UDP 69** | **None** | **None (cleartext)** | Unacceptable for configs or images |
+| **FTP** | **TCP 21** (control) / 20 | Username/password in **cleartext** | **None (cleartext)** | Unacceptable across untrusted links |
+| **SCP** | **TCP 22 (SSH)** | SSH user / key | **Full session & payload encrypted** | Approved for direct encrypted copies |
+| **SFTP** | **TCP 22 (SSH)** | SSH user / key | **Full session & payload encrypted** | Approved; adds directory listing & resume |
 
-### Why TFTP and FTP are not acceptable
+### IOS XE configuration & storage locations
 
-| Protocol | Port | Authentication | Encryption |
-|---|---|---|---|
-| **TFTP** | UDP 69 | None | None |
-| **FTP** | TCP 21 (control) | Username and password in clear text | None |
-| **SCP** | TCP 22 (SSH) | SSH user | Yes, everything |
-| **SFTP** | TCP 22 (SSH) | SSH user | Yes, everything |
+- **`running-config`**: live configuration in volatile **RAM** (lost on reload unless saved).
+- **`startup-config`**: saved boot configuration in non-volatile **NVRAM** (`copy running-config startup-config` or `write memory`).
+- **`flash:` / `bootflash:`**: persistent storage holding IOS XE `.bin` images and archived `.cfg` files (always check free space first via **`dir flash:`** before copying a large image).
 
-SCP and SFTP both run over SSH, so the login and the file contents are encrypted. SCP is a simple copy. SFTP is a full file transfer protocol with directory listing and resume. For the exam, both are the secure choices.
+## Configuring Cisco IOS XE as SCP/SFTP Client vs SCP Server
 
-### Prerequisites on the device
+Both directions require working **SSHv2** (`hostname`, `ip domain name`, RSA keys, `ip ssh version 2`) and a **privilege 15** user account.
 
-Both directions need working SSH on the device: hostname, domain name, RSA keys, SSH version 2, and a user with privilege 15, local or through AAA.
+### 1. Device as SCP / SFTP Client (router pulls/pushes files)
 
-### Where configurations live
-
-- **running-config** is in RAM and is what the device uses now.
-- **startup-config** is in NVRAM and is loaded at boot.
-- `copy running-config startup-config`, or `write memory`, saves the running configuration.
-- Images and other files live in flash, shown as `flash:` or `bootflash:` depending on the platform.
-
-### Device as SCP client
-
-The device itself copies files to or from a server. The username goes in the URL, and the device prompts for the password. Do not put passwords in URLs or in the configuration.
+Never embed cleartext passwords inside the URL or config; supply only the username and let IOS XE prompt interactively (or use SSH keys in automation):
 
 ```text
-copy scp://netops@10.0.0.30/images/cat9k_iosxe.17.12.bin flash:
-copy running-config sftp://netops@10.0.0.30/backups/core-sw1.cfg
+! Pull an IOS XE image into flash over SCP
+core-sw1# copy scp://netops@10.0.0.30/images/cat9k_iosxe.17.12.bin flash:
+
+! Push running-config backup to an SFTP repository
+core-sw1# copy running-config sftp://netops@10.0.0.30/backups/core-sw1.cfg
 ```
 
-### Device as SCP server
+### 2. Device as SCP Server (admin laptop or Ansible pushes files to the switch)
 
-A management station pushes or pulls files to the device. The IOS SCP server uses AAA for login and for exec authorization, even when the users are local:
+On IOS XE, enabling the built-in SCP server **strictly requires AAA authentication AND exec authorization** (even for local accounts):
 
 ```text
 aaa new-model
@@ -69,43 +67,13 @@ aaa authorization exec default local
 ip scp server enable
 ```
 
-From a Linux or macOS workstation:
+From an admin workstation (always verify the device's SSH host key fingerprint via `show ip ssh` on first connect; a sudden unexpected host-key change signals potential MITM interception):
 
-```text
+```bash
 scp cat9k_iosxe.17.12.bin netops@10.0.0.11:flash:cat9k_iosxe.17.12.bin
 ```
 
-### Comparing the two directions
-
-| Need | Use |
-|---|---|
-| A central server collects backups from many devices on a schedule | Device as client (or the server pulls with device as SCP server) |
-| An engineer pushes one image from a laptop | Device as SCP server |
-| Automation tools copy images to many devices | Device as SCP server, driven by the tool |
-
-### Checking integrity
-
-A file can be corrupted in transit or tampered with. Before installing an image, compute its hash on the device and compare it with the value the vendor publishes:
-
-```text
-verify /md5 flash:cat9k_iosxe.17.12.bin
-```
-
-Many IOS XE releases also offer SHA-based options in `verify`; use `verify ?` to see what your release supports. Check free space with `dir flash:` before copying, because a copy that fills flash fails.
-
-### SSH host keys and trust
-
-The first time a workstation connects to a device over SSH, it shows the device's host key fingerprint and asks whether to trust it. Check the fingerprint against the device, for example with `show ip ssh` and the key display on the device, instead of accepting it blindly. If the key changes later without a known reason, such as a key regeneration during a planned change, stop and investigate, because a changed key can mean someone is intercepting the session. Automation tools should keep a known hosts list for the same reason.
-
-### Space and file names in flash
-
-Image files are large, and many devices keep the old image until the upgrade is confirmed. Before a copy, compare the file size with the free bytes in `dir flash:`. Use the exact file name the vendor publishes, so the hash check and later install commands refer to the same file.
-
-## How it works in practice
-
-### Nightly backups with the archive feature
-
-The `archive` feature writes a copy of the configuration to a remote path whenever the configuration is saved:
+### 3. Automated backups on every save with IOS `archive`
 
 ```text
 archive
@@ -113,53 +81,44 @@ archive
  write-memory
 ```
 
-`$h` inserts the hostname, so each device's backup has its own name. The team also schedules a pull from the backup server so devices that are rarely saved still get a nightly copy. The TFTP server is switched off at the end of the change.
+Whenever an engineer saves the configuration, IOS XE automatically uploads a timestamped backup over encrypted SFTP (`$h` expands to the device hostname).
 
-### Copying the image to 30 routers
+## Verifying image integrity and safe configuration restoration
 
-```text
-Step 1  On a test router: dir flash:   (check free space)
-Step 2  copy scp://netops@10.0.0.30/images/c8000v-17.12.bin flash:
-Step 3  verify /md5 flash:c8000v-17.12.bin   (compare with vendor value)
-Step 4  Record the hash in the change ticket
-Step 5  Repeat for the remaining routers with the automation tool
-Step 6  Upgrade inside the maintenance window, per the platform guide
-```
+### Hash verification before upgrading
 
-The upgrade itself follows the platform's documented process, for example install mode on many IOS XE devices. The CCNA objective is the secure transfer and the check, not the full upgrade.
-
-### Restoring a configuration
+Always compute the cryptographic hash of a staged image on the switch and match it character-for-character against Cisco's published checksum before rebooting:
 
 ```text
-copy sftp://netops@10.0.0.30/backups/core-sw1.cfg running-config
+core-sw1# dir flash:
+core-sw1# verify /md5 flash:cat9k_iosxe.17.12.bin
 ```
 
-Copying into running-config **merges** the file with the current configuration; it does not remove lines that are not in the file. For a full replacement, IOS offers `configure replace` with a file path, which makes the running configuration match the file and removes extra lines. After a restore, save with `copy running-config startup-config`.
+(Check `verify ?` on modern IOS XE releases for SHA-512 support as well.)
 
-### Evidence for the audit
+### Critical restore distinction: `copy` merges vs `configure replace` replaces
 
-The team attaches a sample of the SFTP server log, the archive configuration from five devices, and the hash records for the new image. The finding is closed when the TFTP service is confirmed stopped.
+| Restore command | Exact behavior on `running-config` |
+|---|---|
+| **`copy sftp://.../backup.cfg running-config`** | **MERGES** lines from the backup into the live config; **extra/unwanted lines already in RAM remain!** |
+| **`configure replace flash:backup.cfg`** | **REPLACES** `running-config` completely so it matches the backup file identically, removing stray commands |
 
-## Common pitfalls
+After verifying the restored running configuration, persist it to NVRAM with `copy running-config startup-config`.
 
-- **Keeping TFTP "just for images".** It still has no authentication or encryption.
-- **Enabling the SCP server without AAA authorization.** The IOS SCP server needs exec authorization configured.
-- **Typing a password into the URL.** Let the device prompt, or use keys in automation.
-- **Skipping the hash check.** A corrupted image can fail at boot during the upgrade window.
-- **Assuming copy to running-config replaces it.** It merges; use configure replace for a full replacement.
+:::predict Predict before executing: what happens if you accidentally configured a bad ACL line in RAM and then run `copy sftp://10.0.0.30/good.cfg running-config`?
+The bad ACL line **stays in `running-config`**. Copying a file into `running-config` **merges** commands rather than removing lines absent from the backup file. To roll back cleanly and remove unwanted commands, use **`configure replace`** (or overwrite `startup-config` and reload inside a maintenance window).
+:::
 
-## Exam focus
+:::warning Common SCP/SFTP and configuration management pitfalls
+- **Running `ip scp server enable` without `aaa new-model` and `aaa authorization exec`**: incoming `scp` transfers fail authentication/authorization even with a valid `privilege 15` local user.
+- **Using TFTP for IOS images thinking "only configs contain secrets"**: unauthenticated TFTP allows silent image tampering/corruption across the wire.
+- **Skipping `dir flash:` and `verify /md5` before an upgrade window**: running out of flash space aborts transfers, and booting a corrupted `.bin` drops the router into ROMMON.
+- **Embedding credentials inside `copy scp://user:pass@host/...` or `archive path`**: leaks passwords in command history, AAA accounting logs, and `show running-config`.
+- **Confusing `copy ... running-config` (merge) with `configure replace` (exact rollback)**: leaves stale or broken config lines behind during incident recovery.
+:::
 
-- Explain why SCP and SFTP are preferred over TFTP and FTP.
-- Know that SCP and SFTP use SSH on TCP 22.
-- Configure a device as SCP server and use it as SCP or SFTP client.
-- Back up and restore configurations, and know the difference between running and startup configuration.
-- Verify image integrity with a hash before installing.
-
-## Summary
-
-- TFTP and FTP send data, and FTP credentials, in clear text; SCP and SFTP encrypt everything over SSH.
-- The device can be an SCP client with `copy scp://` or an SCP server with `ip scp server enable`.
-- The archive feature can send backups to an SFTP path when the configuration is saved.
-- `verify /md5` checks an image against the vendor's published hash.
-- Copying a file into running-config merges; configure replace replaces.
+:::exam-lens CCNA 200-301 v2.0 objective 4.2 secure file transfer checklist
+- Compare TFTP (UDP 69, no auth/enc), FTP (TCP 21, cleartext creds/data), and SCP/SFTP (TCP 22 over SSH, encrypted auth + data).
+- Configure IOS XE both as SCP/SFTP client (`copy scp://... flash:`, `archive` SFTP backup) and as SCP server (`aaa new-model`, `aaa authorization exec`, `ip scp server enable`).
+- Verify flash capacity (`dir flash:`), verify image hashes (`verify /md5`), check SSH host fingerprints, and contrast `running-config` merge (`copy`) vs exact replacement (`configure replace`).
+:::

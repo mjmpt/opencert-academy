@@ -37,88 +37,101 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Campus Security Overhaul: Stopping Five Distinct Layer 2 Attacks in Correct Dependency Order
+Within 30 days, a university campus suffers five Layer 2 incidents that perimeter firewalls never saw: (1) a dorm student's home router hands out rogue DHCP leases, (2) a lab laptop runs ARP spoofing MITM, (3) a looped cable floods a building with broadcasts, (4) a rogue IPv6 Router Advertisement hijacks library traffic, and (5) unauthorized devices plug into lecture-hall jacks. Hardening access switches requires deploying all five Cisco Layer 2 defenses in strict **dependency order**.
+:::
 
-In one month at a university the network team handles five incidents. A student's home router plugged into a dorm port hands out wrong addresses, and a whole floor loses access. Someone runs an ARP spoofing tool in a lab to read other students' traffic. A looped cable under a desk floods a building with broadcasts. Laptops in the library pick up a rogue IPv6 router and send traffic to it. Unknown devices appear on lecture hall ports. The security manager asks for one change plan that prevents all five, with the features in the right order so one does not break another.
+## Mapping each Layer 2 attack to its exact switch defense
 
-## What you need to know
+| Layer 2 Threat | Switch Defense Feature | Core Mechanism |
+|---|---|---|
+| **Rogue DHCP server / starvation** | **DHCP Snooping** | All ports start **untrusted** (drop `DHCPOFFER`/`DHCPACK`); only uplink toward legit DHCP server is **`trust`**; builds **DHCP Snooping Binding Table** (MAC + IP + VLAN + Port + Lease) |
+| **ARP spoofing / MITM** | **Dynamic ARP Inspection (DAI)** | Validates ARP replies on **untrusted** ports against the **DHCP Snooping Binding Table** (and **ARP ACLs** for static-IP hosts); uplinks marked **`ip arp inspection trust`** |
+| **Broadcast / multicast / unknown-unicast flood** | **Storm Control** | Drops traffic exceeding a configured bandwidth percentage or PPS threshold; optional `action trap` or `action shutdown` |
+| **Rogue IPv6 Router Advertisements** | **IPv6 RA Guard (RFC 6105)** | Drops ICMPv6 RA messages arriving on `device-role host` access ports while permitting legitimate routers |
+| **Unauthorized MACs / CAM table flood** | **Port Security** | Caps allowed MAC addresses on static access/trunk ports (static, dynamic, or `sticky` saved into `running-config`) |
 
-### Why Layer 2 needs its own protection
+### Port Security violation modes (memorize all 3)
 
-Switches trust what hosts send by default. Any device on an access port can answer DHCP requests, send ARP replies, advertise itself as an IPv6 router or flood the VLAN. Firewalls and ACLs at Layer 3 do not see these problems, because the traffic never leaves the VLAN. Each attack has a switch feature that stops it.
-
-| Attack or fault | Feature |
-|---|---|
-| Rogue DHCP server | DHCP snooping |
-| ARP spoofing (man in the middle) | Dynamic ARP inspection |
-| Broadcast or multicast storm | Storm control |
-| Rogue IPv6 router advertisements | RA guard |
-| Unknown or too many devices on a port | Port security |
-
-### DHCP snooping
-
-DHCP snooping divides ports into **trusted** ports, toward real DHCP servers and uplinks, and **untrusted** ports, everything else. DHCP server messages such as Offer and Ack arriving on untrusted ports are dropped. Snooping also builds a **binding table** that records the MAC address, IP address, VLAN, port and lease time of each client. Other features use that table. A rate limit on untrusted ports stops a client from flooding DHCP requests.
-
-By default, Cisco switches with snooping insert DHCP option 82 into client requests. Some DHCP servers drop requests that carry option 82 from an untrusted relay. If clients stop getting addresses after snooping is turned on, `no ip dhcp snooping information option` is a common fix.
-
-### Dynamic ARP inspection
-
-**Dynamic ARP inspection (DAI)** checks ARP packets on untrusted ports. An ARP reply that claims an IP and MAC pair not found in the DHCP snooping binding table is dropped. DAI therefore depends on DHCP snooping. Hosts with static addresses need ARP ACLs, or they will be blocked. Uplinks toward other switches and routers are set as trusted. Untrusted ports also have a default ARP rate limit, and a port that exceeds it is err-disabled.
-
-### Storm control
-
-Storm control measures broadcast, multicast or unknown unicast traffic on a port. Above a threshold, given as a percentage of bandwidth or a packet rate, the switch drops the excess for the rest of the interval. With `storm-control action shutdown` it err-disables the port, and with `action trap` it also sends an SNMP trap.
-
-### RA guard
-
-IPv6 hosts learn their default gateway and prefixes from **Router Advertisements**. A device that sends false advertisements becomes a rogue router for everyone in the VLAN. **RA guard** blocks advertisements on ports facing hosts and allows them only on ports toward real routers.
-
-### Port security
-
-Port security limits which MAC addresses, and how many, can use an access port. Addresses can be static, learned dynamically, or **sticky**: learned and written into the running configuration.
-
-| Violation mode | Traffic from violating MAC | Log and counter | Port state |
+| Violation Mode | Drops Violating Frames? | Sends Syslog & Increments Counter? | Port State |
 |---|---|---|---|
-| **Protect** | Dropped | No | Stays up |
-| **Restrict** | Dropped | Yes | Stays up |
-| **Shutdown** (default) | Dropped | Yes | Err-disabled |
+| **`protect`** | Yes | **No** | Stays `up` |
+| **`restrict`** | Yes | **Yes** | Stays `up` |
+| **`shutdown`** (default) | Yes | **Yes** | Moves to **`err-disabled`** |
 
-### Basic hygiene that supports these features
+### Two critical operational dependencies
 
-The features above work best on top of simple access port hygiene. Shut down ports that are not in use and put them in an unused VLAN, so a cable plugged into an empty wall jack gives no access. Set host ports to `switchport mode access` and use `switchport nonegotiate` so they never form a trunk with a device that speaks DTP. Do not use VLAN 1 for users, and set the trunk native VLAN to a VLAN that carries no hosts. These steps cost nothing and close several easy attack paths.
+1. **DHCP Snooping MUST populate its binding table BEFORE enabling DAI**: turning on `ip arp inspection vlan 10,20` while the binding table is empty (or without ARP ACLs for static printers/servers) drops legitimate ARP traffic across the VLAN.
+2. **Option 82 caveat (`no ip dhcp snooping information option`)**: Cisco switches inject DHCP Option 82 by default on untrusted ports with `giaddr = 0.0.0.0`, which many DHCP relays/servers drop unless disabled on access switches.
 
-## How it works in practice
+## Interactive Cisco IOS XE CLI console: audit Layer 2 defenses on `SW-DORM#`
 
-The change plan applies features in dependency order: DHCP snooping first, then DAI, then the rest.
+Inspect active DHCP Snooping trust, client bindings, DAI drop statistics, and Port Security state directly on `SW-DORM#`:
+
+```oca-lab
+{
+  "id": "ccna-l-4-7-l2sec-cli",
+  "type": "terminal",
+  "title": "Audit DHCP Snooping, DAI, and Port Security on Access Switch SW-DORM",
+  "prompt": "SW-DORM#",
+  "welcome": "Catalyst 9200 Access Switch SW-DORM (lab console)\nUplink Te1/1/1 connects to Distribution Switch DS1; Gi1/0/1-48 serve dorm/lecture jacks.\nTry real IOS XE commands: show ip dhcp snooping, show ip dhcp snooping binding, show ip arp inspection statistics, show port-security interface Gi1/0/20",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show ip dhcp snooping": "Switch DHCP snooping is enabled\nDHCP snooping is configured on following VLANs: 10,20\nInsertion of option 82 is disabled\nInterface                  Trusted    Allow option    Rate limit (pps)\n-----------------------    -------    ------------    ----------------\nTenGigabitEthernet1/1/1    yes        yes             unlimited\nGigabitEthernet1/0/20      no         no              10",
+    "show ip dhcp snooping binding": "MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface\n------------------  ---------------  ----------  -------------  ----  --------------------\n00:50:56:AA:10:20   10.10.0.45       84210       dhcp-snooping  10    GigabitEthernet1/0/20\n00:50:56:BB:20:31   10.20.0.88       83900       dhcp-snooping  20    GigabitEthernet1/0/21",
+    "show ip arp inspection statistics": "Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops\n----      ---------        -------     ----------      ---------\n10             1420             17             17              0\n20              984              0              0              0",
+    "show port-security interface Gi1/0/20": "Port Security              : Enabled\nPort Status                : Secure-up\nViolation Mode             : Restrict\nAging Time                 : 0 mins\nMaximum MAC Addresses      : 2\nTotal MAC Addresses        : 1\nSticky MAC Addresses       : 1\nSecurity Violation Count   : 3",
+    "show port-security interface GigabitEthernet1/0/20": "Port Security              : Enabled\nPort Status                : Secure-up\nViolation Mode             : Restrict\nAging Time                 : 0 mins\nMaximum MAC Addresses      : 2\nTotal MAC Addresses        : 1\nSticky MAC Addresses       : 1\nSecurity Violation Count   : 3"
+  },
+  "tasks": [
+    {
+      "prompt": "Verify DHCP Snooping VLANs, Option 82 status, and trusted uplink Te1/1/1 using show ip dhcp snooping",
+      "accept": ["^show\\s+ip\\s+dhcp\\s+snooping$"],
+      "hint": "Run: show ip dhcp snooping",
+      "success": "Confirmed VLANs 10,20 snooped, Option 82 disabled, Te1/1/1 Trusted=yes, and host ports untrusted with 10 pps rate limit."
+    },
+    {
+      "prompt": "Inspect learned IP-to-MAC leases feeding DAI using show ip dhcp snooping binding",
+      "accept": ["^show\\s+ip\\s+dhcp\\s+snooping\\s+binding$"],
+      "hint": "Run: show ip dhcp snooping binding",
+      "success": "Verified active snooping bindings for VLAN 10 (Gi1/0/20) and VLAN 20 (Gi1/0/21)."
+    },
+    {
+      "prompt": "Check whether DAI dropped forged ARP frames using show ip arp inspection statistics",
+      "accept": ["^show\\s+ip\\s+arp\\s+inspection\\s+statistics$"],
+      "hint": "Run: show ip arp inspection statistics",
+      "success": "Confirmed DAI blocked 17 spoofed ARP packets on VLAN 10 via DHCP binding verification while forwarding 1,420 valid ARPs."
+    }
+  ]
+}
+```
+
+## Complete hardened access-switch template (in dependency order)
 
 ```text
-! 1. DHCP snooping
+! 1. DHCP Snooping (enable FIRST + trust uplink + disable Option 82 on L2 access)
 ip dhcp snooping
 ip dhcp snooping vlan 10,20
 no ip dhcp snooping information option
 interface TenGigabitEthernet1/1/1
- description Uplink to distribution
  ip dhcp snooping trust
 interface range GigabitEthernet1/0/1 - 48
  ip dhcp snooping limit rate 10
-!
-! 2. Dynamic ARP inspection (needs the snooping table)
+
+! 2. Dynamic ARP Inspection (depends on snooping bindings + trust uplink)
 ip arp inspection vlan 10,20
 interface TenGigabitEthernet1/1/1
  ip arp inspection trust
-!
-! 3. Storm control on access ports
-interface range GigabitEthernet1/0/1 - 48
- storm-control broadcast level 5.00
- storm-control action trap
-!
-! 4. RA guard on host ports
+
+! 3. Storm Control & IPv6 RA Guard on host-facing ports ONLY
 ipv6 nd raguard policy HOSTS
  device-role host
 interface range GigabitEthernet1/0/1 - 48
+ storm-control broadcast level 5.00
+ storm-control action trap
  ipv6 nd raguard attach-policy HOSTS
-!
-! 5. Port security on lecture hall ports
+
+! 4. Port Security (requires static switchport mode access first!)
 interface GigabitEthernet1/0/20
  switchport mode access
  switchport port-security
@@ -127,45 +140,22 @@ interface GigabitEthernet1/0/20
  switchport port-security violation restrict
 ```
 
-Port security requires the port to be a static access (or trunk) port, which is why `switchport mode access` comes first.
+Support all five controls with baseline Layer 2 hygiene: `shutdown` unused ports in a parking VLAN, enforce `switchport mode access` + `switchport nonegotiate` on host jacks, move users off VLAN 1, and align unused native VLANs on trunks.
 
-### Verifying
+:::predict Diagnose before checking: why did every client on VLAN 10 lose DHCP immediately after `ip dhcp snooping vlan 10` was applied?
+Because **every port starts untrusted by default**, and the engineer forgot **`ip dhcp snooping trust`** on uplink `Te1/1/1` (or left Option 82 enabled when the relay rejects `giaddr=0.0.0.0` Option 82 packets). Trusting the uplink toward the DHCP server/relay immediately allows `DHCPOFFER` and `DHCPACK` through.
+:::
 
-```text
-show ip dhcp snooping
-show ip dhcp snooping binding
-show ip arp inspection statistics
-show storm-control
-show port-security interface GigabitEthernet1/0/20
-show interfaces status err-disabled
-```
+:::warning Common Layer 2 security pitfalls on CCNA 200-301 v2.0
+- **Forgetting `ip dhcp snooping trust` / `ip arp inspection trust` on switch uplinks**: blocks legitimate DHCP offers and ARP traffic across the entire access switch.
+- **Enabling DAI on a VLAN containing static-IP servers without configuring ARP ACLs**: DAI drops every ARP from static hosts not listed in the DHCP snooping binding table.
+- **Enabling Port Security on a port still in `dynamic auto` mode**: IOS XE rejects `switchport port-security` until you explicitly configure `switchport mode access` (or `trunk`).
+- **Confusing Port Security `protect` vs `restrict` vs `shutdown`**: `protect` drops silently (no log/counter); `restrict` drops + logs/counts (port stays up); `shutdown` (default) drops + logs + **err-disables** the port.
+- **Applying IPv6 RA Guard (`device-role host`) on the uplink to the real IPv6 router**: blocks legitimate Router Advertisements and breaks SLAAC for the entire VLAN.
+:::
 
-The binding table should list each client before DAI is turned on in a VLAN. The team checks it on a pilot switch for a day before enabling DAI everywhere, so clients with long leases are learned first.
-
-### Recovering a port
-
-A port shut down by port security, DAI rate limiting or storm control shows as err-disabled. After removing the cause, the engineer enters `shutdown` and then `no shutdown` on the interface, or enables automatic recovery with `errdisable recovery cause` for that cause.
-
-## Common pitfalls
-
-- **Turning on snooping without trusting the uplink.** Every client loses DHCP.
-- **Enabling DAI before the binding table is populated**, or without ARP ACLs for static hosts.
-- **Forgetting option 82 behavior** when clients stop getting addresses.
-- **Applying RA guard to router-facing ports**, which blocks the real router.
-- **Expecting port security on a dynamic port.** Set the port mode first.
-
-## Exam focus
-
-- Match each Layer 2 attack to the feature that prevents it.
-- Explain trusted and untrusted ports and the DHCP snooping binding table.
-- Know that DAI depends on DHCP snooping.
-- Configure port security with maximum addresses, sticky learning and violation modes.
-- Verify features and recover err-disabled ports.
-
-## Summary
-
-- DHCP snooping blocks rogue DHCP servers and builds the binding table.
-- DAI uses the binding table to drop forged ARP packets.
-- Storm control limits broadcast, multicast and unknown unicast floods.
-- RA guard stops rogue IPv6 router advertisements on host ports.
-- Port security limits MAC addresses per port; the default violation mode err-disables the port.
+:::exam-lens CCNA 200-301 v2.0 objective 4.7 Layer 2 security checklist
+- Map rogue DHCP, ARP spoofing, broadcast storms, rogue IPv6 RAs, and unauthorized MACs to DHCP Snooping, DAI, Storm Control, RA Guard, and Port Security.
+- Explain trusted vs untrusted ports, Option 82 (`no ip dhcp snooping information option`), the DHCP Snooping -> DAI dependency (plus ARP ACLs for static hosts), and Port Security `sticky` + `protect`/`restrict`/`shutdown` modes.
+- Verify operation with `show ip dhcp snooping [binding]`, `show ip arp inspection statistics`, `show storm-control`, and `show port-security interface`.
+:::

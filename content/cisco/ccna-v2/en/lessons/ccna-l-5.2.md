@@ -21,121 +21,79 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Troubleshooting Escalation: Fixing a Flapping OSPF Link Without Leaking Router Secrets
+An engineer asks an approved enterprise AI assistant to help diagnose why an OSPF adjacency between `R1` and `R2` drops every few minutes. Attempt 1 (`"fix my OSPF"`) yields useless generic advice. Attempt 2 proposes pasting the entire raw `show running-config` (including `enable secret`, TACACS+ keys, and SNMP strings) into a free public chatbot, which the team lead halts immediately. Building an effective, policy-compliant operations prompt requires **five structured components** plus strict **data classification and sanitization**.
+:::
 
-An engineer wants help from the company's approved AI assistant to explain why two OSPF neighbors keep dropping every few minutes. The first attempt, "fix my OSPF", returns a page of generic advice that does not mention the devices at all. For the second attempt, a colleague suggests pasting the full running configuration of both routers into a free public chatbot, including enable secrets, the TACACS+ key and SNMP communities. The team lead stops that and asks the engineer to write a proper prompt, using only the data that policy allows, and to explain why it is better than both earlier attempts.
+## Five components of a high-precision network operations prompt
 
-## What you need to know
+CCNA v2.0 specifically asks candidates to construct and select optimal operational prompts based on these core building blocks:
 
-### Why the prompt matters
-
-A generative AI system answers from the instructions and data it receives. A vague prompt produces a vague answer. A prompt with the wrong data can leak secrets. The CCNA v2.0 objective asks you to select a prompt by looking at its components: data classification, output format, persona and instructions.
-
-### Prompt components
-
-| Component | What it does | Example for the OSPF case |
+| Prompt Component | Purpose | Strong IOS XE Example |
 |---|---|---|
-| **Persona** | Sets the role and level of expertise the answer should use | "You are a senior network engineer who troubleshoots Cisco IOS XE routers." |
-| **Instructions (task)** | Says exactly what to do | "Identify why the OSPF adjacency between R1 and R2 flaps. Rank the likely causes." |
-| **Context and data** | Gives the facts needed, and only those | `show ip ospf neighbor`, `show ip ospf interface Gi0/0/1` from both routers, and the matching log lines with timestamps |
-| **Constraints** | Limits the answer | "Only use commands valid on IOS XE 17. Do not suggest changes outside interface Gi0/0/1. Say if the data is not enough." |
-| **Output format** | Shapes the answer so it is usable | "Return a table with columns: cause, evidence from the output, verification command, fix." |
+| **1. Persona** | Establishes technical role, depth, and platform lens | *"You are a senior network engineer troubleshooting Cisco IOS XE 17 routers."* |
+| **2. Instructions (Task)** | Defines the exact objective clearly | *"Diagnose why the OSPF adjacency between R1 and R2 on Gi0/0/1 flaps from FULL to DOWN, and rank likely causes."* |
+| **3. Context & Sanitized Data** | Supplies focused, relevant command outputs only | Sanitized `show ip ospf neighbor`, `show ip ospf interface Gi0/0/1` (both peers), and `%OSPF-5-ADJCHG` syslog lines |
+| **4. Constraints** | Prevents out-of-scope or wrong-platform guesses | *"Use only valid IOS XE 17 commands. Limit fixes to Gi0/0/1. State explicitly if provided data is insufficient."* |
+| **5. Output Format** | Forces actionable, structured output | *"Return a 4-column table: Root Cause, Evidence From Output, Verification Command, Remediation."* |
 
-Some prompts also include an **example** of the expected answer format, which helps the model follow it.
+Including a brief **few-shot example** of one table row further locks down consistent formatting when integrating AI responses into incident tickets.
 
-### Data classification before you paste
+## Data classification and sanitization before pasting anything
 
-Most companies classify data, for example public, internal, confidential and restricted. Before sending anything to an AI system, decide which class it belongs to and whether the tool is approved for it.
+Before sending a single line to an AI assistant, classify every field and confirm the target AI service is contractually approved for that classification level:
 
-| Data | Typical class | What to do |
+| Network Artifact | Typical Data Class | Mandatory Pre-Prompt Handling |
 |---|---|---|
-| Passwords, enable secrets, pre-shared keys, private keys, SNMP communities, API tokens | Restricted | Never include; remove the lines |
-| Public IP addresses, internal hostnames, customer names, site names | Confidential or internal | Mask or replace unless the tool is approved for it |
-| Generic command output with masked identifiers | Internal | Usually fine in an approved tool |
-| Public documentation, protocol questions | Public | Fine |
+| `enable secret`, user hashes, TACACS+/RADIUS keys, IPsec PSKs, private certs, SNMP community strings, API tokens | **Restricted** | **NEVER send**; strip completely before pasting |
+| Real public IP blocks, internal hostnames, customer names, site addresses, topology diagrams | **Confidential / Internal** | **Mask with placeholders** (`PUBLIC_IP_1`, `SITE_A`, `R1`) unless using an approved private enterprise AI tenant |
+| Targeted `show` outputs with sanitized identifiers | **Internal** | Permitted inside company-approved AI tools |
+| Public RFC/protocol questions (`"How does OSPF DR election work?"`) | **Public** | Safe across standard tools |
 
-Masking means replacing real values with placeholders, such as `PUBLIC_IP_1` for 203.0.113.5 or `SITE_A` for a branch name, and keeping a private note of the mapping. Approved enterprise AI tools often have contractual data protections that public chat tools do not, which is why policy names specific tools.
+**Golden exam rule**: a prompt that leaks credentials or unapproved confidential data is **always the wrong answer**, regardless of how detailed or well-formatted the rest of the prompt is.
 
-### Choosing the best prompt
-
-On the exam and at work you may compare several prompts. The best one has:
-
-1. A persona that fits the task.
-2. A specific instruction, not "fix it".
-3. Only the relevant data, already sanitized.
-4. Constraints that match the platform and the change rules.
-5. A clear output format.
-
-A long prompt is not automatically better. A prompt that includes secrets is wrong however good the rest is.
-
-### Verifying the answer
-
-AI output can be fluent and wrong. Treat it as a hypothesis. Check commands against documentation or in a lab, and confirm each claimed cause with device output before changing anything in production.
-
-## How it works in practice
-
-### Three candidate prompts
+## Comparing three candidate prompts (exam selection pattern)
 
 ```text
-Prompt A
-  fix my ospf
+Candidate A (FAIL - underspecified):
+  "Fix my OSPF."
+  -> Zero persona, zero platform, zero device output, zero format.
 
-Prompt B
-  You are a network expert. Here is the full running-config of R1 and R2
-  (includes enable secret, tacacs key and snmp community). Why does OSPF drop?
+Candidate B (FAIL - severe security violation):
+  "You are a network expert. Here is the full running-config of R1 and R2
+   (including enable secret, TACACS+ key, SNMP community). Why does OSPF drop?"
+  -> Leaks RESTRICTED secrets and floods context with irrelevant config lines.
 
-Prompt C
-  Persona: You are a senior network engineer troubleshooting Cisco IOS XE 17.
-  Task: Explain why the OSPF adjacency between R1 and R2 on interface
-        Gi0/0/1 goes from FULL to DOWN every few minutes. Rank likely causes.
-  Data (sanitized, hostnames and IPs masked):
-        <show ip ospf neighbor, both routers>
-        <show ip ospf interface Gi0/0/1, both routers>
-        <log lines with %OSPF-5-ADJCHG and timestamps>
-  Constraints: Use only commands valid on IOS XE 17. Do not propose changes
-        outside Gi0/0/1. State when the data is not enough.
-  Output: A table with columns cause, evidence, verification command, fix.
+Candidate C (BEST CHOICE):
+  Persona: Senior network engineer troubleshooting Cisco IOS XE 17.
+  Task: Explain why OSPF between R1 and R2 on Gi0/0/1 flaps from FULL to DOWN; rank causes.
+  Data (masked): show ip ospf neighbor, show ip ospf interface Gi0/0/1 (both sides),
+                 and timestamped %OSPF-5-ADJCHG logs (all keys/secrets stripped).
+  Constraints: IOS XE 17 commands only; scope limited to Gi0/0/1; state missing evidence.
+  Output: Markdown table (Cause | Evidence | Verify Command | Fix).
 ```
 
-Prompt A has no persona, no data, no constraints and no format. Prompt B has a persona and a task, but it sends restricted data to an unapproved tool and includes far more than needed. Prompt C is the best choice: every component is present and the data is classified and masked.
+### Collecting focused evidence and verifying AI hypotheses
 
-### Collecting focused data
+Rather than dumping a 1,500-line running configuration, pull only scoped outputs (`show ip ospf neighbor`, `show ip ospf interface Gi0/0/1`, `show logging | include ADJCHG`), strip any authentication keys, mask real IPs, and then **treat every AI conclusion as a hypothesis**:
+- If the assistant ranks **Hello/Dead timer mismatch** #1 (`R1 Hello 10` vs `R2 Hello 5`), verify directly against raw `show ip ospf interface` before scheduling the fix.
+- If it ranks **MTU mismatch** #2, reject that hypothesis immediately if logs prove neighbors already reached `FULL` before dropping (MTU mismatches stall in `EXSTART`/`EXCHANGE`, not after `FULL`).
 
-Instead of the whole configuration, the engineer collects only what the question needs:
+:::predict Choose the best prompt option before checking:
+You must pick between (1) a 400-word prompt with persona, constraints, table format, and the complete unsanitized `running-config` pasted into a public chatbot, OR (2) a 90-word prompt in the approved enterprise AI tool containing persona, specific task, sanitized `show ip ospf interface` outputs, IOS XE constraints, and a requested table format.
+**Option 2 wins.** Prompt quality is measured by **specificity, data safety, and structure**, never raw word count. Pasting unsanitized secrets into a public chatbot immediately disqualifies Option 1.
+:::
 
-```text
-show ip ospf neighbor
-show ip ospf interface GigabitEthernet0/0/1
-show running-config interface GigabitEthernet0/0/1
-show logging | include ADJCHG
-```
+:::warning Common AI prompting pitfalls in network operations
+- **Writing vague one-liners (`"fix my VLAN"`)**: omits platform, topology, and `show` evidence, yielding generic guesses.
+- **Pasting complete `show running-config` dumps**: leaks restricted keys/hashes and buries the actual fault in noise.
+- **Omitting platform/version constraints**: causes models to output NX-OS, Junos, or deprecated IOS 12 syntax on an IOS XE 17 box.
+- **Skipping the output format specification**: produces walls of prose instead of copy-ready verification tables or pre/post-check lists.
+- **Blindly executing AI-generated commands**: always verify hypotheses against real device output and test in a lab before production change windows.
+:::
 
-Before pasting, the engineer removes any `key`, `secret` or `password` lines from the interface output and replaces addresses with placeholders.
-
-### Reading the answer
-
-The assistant returns a table. Its top cause is mismatched hello and dead timers, with the evidence that R1 shows hello 10 and R2 shows hello 5 in the interface output. The engineer confirms this in the real output, finds a timer change made during last week's test, and schedules the fix. The second cause the assistant lists, an MTU mismatch, does not fit, because the neighbors reach Full before dropping, so the engineer discards it.
-
-## Common pitfalls
-
-- **Writing a one-line prompt with no data.** The answer can only be generic.
-- **Pasting whole configurations with secrets**, or using an unapproved public tool for internal data.
-- **Leaving out the output format.** You get prose that is hard to act on.
-- **Forgetting platform constraints.** The model may suggest commands from another platform or release.
-- **Applying the answer without verification.** Check every claim against device output.
-
-## Exam focus
-
-- Identify persona, instructions, context, constraints and output format in a prompt.
-- Select the best prompt among several for a network operations task.
-- Apply data classification: exclude secrets and mask sensitive identifiers.
-- Explain why a defined output format makes answers usable.
-- Recognize that AI output must be verified before use.
-
-## Summary
-
-- A good prompt combines persona, specific instructions, relevant data, constraints and an output format.
-- Classify data before sending it; secrets never go into a prompt.
-- Mask hostnames, addresses and customer names unless the tool is approved for them.
-- Choose prompts by completeness and data safety, not by length.
-- Treat AI answers as hypotheses and confirm them with device output.
+:::exam-lens CCNA 200-301 v2.0 objective 5.2 AI prompting checklist
+- Construct and evaluate operational prompts across all five components: **Persona, Instructions/Task, Context/Data, Constraints, and Output Format**.
+- Apply **data classification** (`Public`, `Internal`, `Confidential`, `Restricted`), stripping all secrets/keys and masking sensitive identifiers before submission to approved tools.
+- Select the optimal candidate prompt among multiple options by balancing completeness, specificity, and data security, then validate AI output as a testable hypothesis.
+:::

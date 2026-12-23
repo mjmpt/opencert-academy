@@ -25,39 +25,80 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Edge Router Swap Incident: Only One PC Can Browse at a Time and Customer HTTPS Is Down
+After replacing an edge router over the weekend for an 80-PC office (`192.168.1.0/24`) with one WAN IP (`203.0.113.5`) plus one spare public IP (`203.0.113.6`) for the web server (`192.168.1.10`), browsing works for only one workstation at a time and external customers cannot reach the web server at all. Correcting `ip nat inside`/`outside`, adding **`overload`** for PAT, and configuring Static NAT resolves all three failures cleanly.
+:::
 
-A small company has 80 PCs on 192.168.1.0/24, a web server at 192.168.1.10 that customers must reach from the internet, and an ISP link with one public address on the router interface (203.0.113.5) plus one spare public address (203.0.113.6). After a router replacement last weekend, PCs can browse only intermittently and the web server cannot be reached from outside. The ticket asks you to configure NAT correctly on the new IOS XE router and leave the verification output.
+## The four Cisco NAT address terms (memorize exact meanings)
 
-## What you need to know
-
-### Why NAT exists
-
-Private IPv4 ranges from RFC 1918 (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) are not routed on the internet. NAT rewrites the source address of outgoing packets to a public address, and reverses the change for replies. **PAT** (also called NAT overload or NAPT) also rewrites ports, so many inside hosts share one public address.
-
-### The four address terms
-
-| Term | Meaning | Example |
+| NAT Term | Perspective & Exact Definition | Concrete Example |
 |---|---|---|
-| **Inside local** | Real address of the inside host | 192.168.1.25 |
-| **Inside global** | Public address that represents the inside host | 203.0.113.5 |
-| **Outside local** | How the outside host appears to inside hosts | 93.184.216.34 |
-| **Outside global** | Real address of the outside host | 93.184.216.34 |
+| **Inside Local** | Real RFC 1918 private IP of an internal host (seen from inside) | `192.168.1.25` |
+| **Inside Global** | Public IP representing that internal host on the Internet (seen from outside) | `203.0.113.5` |
+| **Outside Local** | IP by which internal hosts reach an external destination (normally equals Outside Global) | `93.184.216.34` |
+| **Outside Global** | Real public IP of the external Internet host | `93.184.216.34` |
 
-"Local" is the view from inside; "global" is the view from outside. In normal designs the outside local and outside global addresses are the same.
+Memory shortcut: **Inside / Outside** tells you *whose device* it is (yours vs the Internet's); **Local / Global** tells you *which side of the NAT router* you are looking from (inside private view vs outside public view).
 
-### Types of NAT
+## Tracing PAT (NAT Overload) and ACL order of operations
 
-| Type | Mapping | Use |
-|---|---|---|
-| **Static NAT** | One inside local to one inside global, permanent, both directions | Servers reachable from outside |
-| **Static PAT** (port forwarding) | One public address and port to one inside address and port | Publish one service without a spare public IP |
-| **Dynamic NAT** | Inside hosts take free addresses from a pool, one to one while in use | Rare today; pool runs out |
-| **PAT (overload)** | Many inside hosts to one public address, tracked by port | Internet access for a whole site |
+```oca-walkthrough
+{
+  "id": "ccna-l-4-3-nat-pat-flow",
+  "mode": "flow",
+  "title": "PAT (NAT Overload) Translation and Inbound ACL Order of Operations",
+  "caption": "Watch two private PCs share one public IP (203.0.113.5) via unique source TCP ports, and notice which IP an inside vs outside ACL evaluates.",
+  "trademark": "Original OpenCert Academy instructional diagram based on RFC 3022 NAPT and Cisco IOS XE NAT architecture. Cisco and CCNA are registered trademarks of Cisco Systems, Inc.",
+  "nodes": [
+    { "id": "pc", "label": "Inside Hosts (LAN)", "sub": "192.168.1.25 & .31 (Inside Local)" },
+    { "id": "in", "label": "Gi0/0/1 (ip nat inside)", "sub": "Inbound ACL sees PRIVATE IP" },
+    { "id": "nat", "label": "IOS XE PAT Table", "sub": "192.168.1.25:51000 <-> 203.0.113.5:1025" },
+    { "id": "out", "label": "Gi0/0/0 (ip nat outside)", "sub": "Outbound ACL sees PUBLIC IP" },
+    { "id": "web", "label": "Internet Server", "sub": "93.184.216.34:443 (Outside Global)" }
+  ],
+  "edges": [
+    { "from": "pc", "to": "in" },
+    { "from": "in", "to": "nat" },
+    { "from": "nat", "to": "out" },
+    { "from": "out", "to": "web" }
+  ],
+  "steps": [
+    {
+      "active": ["pc", "in"],
+      "label": "Step 1: Private packet enters Gi0/0/1 (ip nat inside)",
+      "note": "PC1 sends src 192.168.1.25:51000 -> dst 93.184.216.34:443. On inside-to-outside traffic, an inbound ACL on Gi0/0/1 runs BEFORE NAT and must match private IP 192.168.1.25."
+    },
+    {
+      "active": ["nat"],
+      "label": "Step 2: PAT translates source IP AND assigns a unique source port",
+      "note": "ACL 1 permits 192.168.1.0/24. With 'overload', IOS XE rewrites PC1 to 203.0.113.5:1025 and PC2 (192.168.1.31:49822) to 203.0.113.5:1026, allowing thousands of sessions per public IP."
+    },
+    {
+      "active": ["out", "web"],
+      "label": "Step 3: Translated packet exits Gi0/0/0 (ip nat outside)",
+      "note": "The Internet server sees source 203.0.113.5:1025 (Inside Global) and sends replies back to 203.0.113.5:1025."
+    },
+    {
+      "active": ["nat", "pc"],
+      "label": "Step 4: Return reply matches PAT table and translates back to PC1",
+      "note": "On outside-to-inside return traffic, NAT reverses 203.0.113.5:1025 back to 192.168.1.25:51000 and forwards onto the LAN. Dynamic entries expire automatically after idle timeouts; static entries persist permanently."
+    }
+  ]
+}
+```
 
-### Marking inside and outside
+## Comparing Static NAT, Static PAT, Dynamic NAT, and PAT (Overload)
 
-Every NAT configuration starts by telling the router which interfaces face inside and outside. Translation happens as packets move between them.
+| NAT Variant | IOS XE Configuration | Ratio & Direction | Best Fit |
+|---|---|---|---|
+| **Static NAT** | `ip nat inside source static 192.168.1.10 203.0.113.6` | 1:1 permanent, bidirectional | Public web/mail servers needing dedicated IP |
+| **Static PAT (Port Forward)** | `ip nat inside source static tcp 192.168.1.10 443 203.0.113.5 443` | 1:1 per TCP/UDP port | Publish one service sharing the router WAN IP |
+| **Dynamic NAT (Pool)** | `ip nat inside source list 1 pool PUB` | 1:1 temporary from pool (exhausts quickly!) | Legacy; fails once active hosts exceed pool size |
+| **PAT (NAT Overload)** | `ip nat inside source list 1 interface Gi0/0/0 overload` (or `pool PUB overload`) | Many:1 tracked by TCP/UDP port | **Standard enterprise Internet access** |
+
+## Fixing the edge router and reading `show ip nat translations`
+
+Three bugs broke the weekend cutover: `ip nat inside` and `ip nat outside` were swapped on the LAN/WAN interfaces, the 1-IP dynamic pool omitted **`overload`** (limiting the whole office to 1 simultaneous user), and static NAT for `192.168.1.10` was missing:
 
 ```text
 interface GigabitEthernet0/0/1
@@ -66,84 +107,13 @@ interface GigabitEthernet0/0/1
 interface GigabitEthernet0/0/0
  description ISP
  ip nat outside
-```
-
-### Static NAT
-
-```text
-ip nat inside source static 192.168.1.10 203.0.113.6
-```
-
-Static PAT for one port, sharing the interface address:
-
-```text
-ip nat inside source static tcp 192.168.1.10 443 203.0.113.5 443
-```
-
-### Dynamic NAT
-
-```text
-access-list 1 permit 192.168.1.0 0.0.0.255
-ip nat pool PUB 203.0.113.20 203.0.113.30 netmask 255.255.255.0
-ip nat inside source list 1 pool PUB
-```
-
-The ACL selects which inside addresses may be translated. When all pool addresses are in use, new hosts cannot get out until an entry times out.
-
-### PAT
-
-```text
-access-list 1 permit 192.168.1.0 0.0.0.255
-ip nat inside source list 1 interface GigabitEthernet0/0/0 overload
-```
-
-PAT can also use a pool: `ip nat inside source list 1 pool PUB overload`. Each session is tracked by its inside address and port and mapped to a unique port on the public address.
-
-### Translation timeouts
-
-Dynamic and PAT entries do not live forever. The router removes an entry after a period without traffic, with different default timeouts for TCP, UDP and DNS sessions. Static entries never time out. Timeouts explain why a dynamic NAT pool frees up again after users go idle, and why `show ip nat translations` looks different from one minute to the next. If a long-lived application session drops after a quiet period, a translation timeout is one thing to check.
-
-### NAT and the order of operations
-
-On an IOS router an inbound ACL on the inside interface is checked before translation, so it must match the private inside local addresses. An ACL on the outside interface sees the public inside global addresses. Writing the ACL for the wrong side of the translation is a common reason a correct NAT configuration still seems broken.
-
-## How it works in practice
-
-### What was wrong
-
-```text
-Router# show running-config | include ip nat
- ip nat outside
- ip nat inside
-ip nat inside source list 1 pool PUB
-ip nat pool PUB 203.0.113.5 203.0.113.5 netmask 255.255.255.252
-```
-
-Three faults:
-
-1. The `ip nat inside` and `ip nat outside` commands were on the wrong interfaces after the replacement: the LAN was outside and the ISP was inside.
-2. The PCs used dynamic NAT with a one-address pool and no `overload`, so only one PC at a time could translate. That explains "intermittent".
-3. There was no static NAT for the web server.
-
-### The corrected configuration
-
-```text
-interface GigabitEthernet0/0/1
- no ip nat outside
- ip nat inside
-interface GigabitEthernet0/0/0
- no ip nat inside
- ip nat outside
 !
-no ip nat inside source list 1 pool PUB
-no ip nat pool PUB
+access-list 1 permit 192.168.1.0 0.0.0.255
 ip nat inside source list 1 interface GigabitEthernet0/0/0 overload
 ip nat inside source static 192.168.1.10 203.0.113.6
 ```
 
-The ISP must route 203.0.113.6 to the router, which it does because both addresses are in the customer's assigned block.
-
-### Reading the translation table
+Verify active sessions and interface roles:
 
 ```text
 Router# show ip nat translations
@@ -154,32 +124,25 @@ tcp  203.0.113.5:1025    192.168.1.25:51000   93.184.216.34:443   93.184.216.34:
 tcp  203.0.113.5:1026    192.168.1.31:49822   93.184.216.34:443   93.184.216.34:443
 ```
 
-- The first line is the permanent static entry for the server.
-- The second is a customer session to the web server.
-- The last two are PAT: two PCs share 203.0.113.5 with different ports.
+- Row 1 (`---`) is the permanent **Static NAT** entry (never times out).
+- Rows 3 and 4 prove **PAT (`overload`)**: two private PCs (`.25` and `.31`) share `203.0.113.5` simultaneously on ports `1025` and `1026`.
+- Run **`show ip nat statistics`** to verify `Outside interfaces`, `Inside interfaces`, translation hits/misses, and pool exhaustion, and **`clear ip nat translation *`** to flush dynamic entries after changing NAT rules.
 
-`show ip nat statistics` shows hits, misses and the inside and outside interfaces, which is a quick way to confirm the interface roles. `clear ip nat translation *` clears dynamic entries after a change.
+:::predict Diagnose before checking: why does `show ip nat translations` stay completely empty even though ACL 1 matches `192.168.1.0/24` and `overload` is configured?
+Checking `show ip nat statistics` shows `Outside interfaces: Gi0/0/1` (LAN) and `Inside interfaces: Gi0/0/0` (ISP).
+**`ip nat inside` and `ip nat outside` are reversed**. IOS XE only evaluates `ip nat inside source ...` rules on packets crossing from an **`ip nat inside`** interface to an **`ip nat outside`** interface.
+:::
 
-## Common pitfalls
+:::warning Common NAT and PAT pitfalls on CCNA 200-301 v2.0
+- **Omitting the `overload` keyword**: turns PAT into 1:1 Dynamic NAT, exhausting a small pool and breaking browsing for all subsequent users.
+- **Reversing `ip nat inside` and `ip nat outside`**: produces zero translations; always verify interface roles in `show ip nat statistics`.
+- **Confusing Inside Local vs Inside Global in `show ip nat translations`**: **Inside Global** is the **public** IP (printed first!); **Inside Local** is the **private** RFC 1918 IP (printed second!).
+- **Writing an ACL on the wrong side of NAT**: an inbound ACL on the inside interface sees **Inside Local** (private) IPs; an outbound/inbound ACL on the outside interface sees **Inside Global** (public) IPs.
+- **Forgetting that PAT alone cannot accept unsolicited inbound sessions**: publish internal servers with Static NAT or Static PAT (port forwarding).
+:::
 
-- **Inside and outside reversed** on the interfaces. Check `show ip nat statistics`.
-- **ACL that does not match the inside hosts**, for example a wrong wildcard mask.
-- **Missing `overload`.** Dynamic NAT without overload gives one address per host.
-- **No return route** to the public address on the ISP side.
-- **Forgetting static NAT for servers.** PAT alone does not allow sessions started from outside.
-
-## Exam focus
-
-- Define inside local, inside global, outside local and outside global.
-- Configure static NAT, dynamic NAT with a pool, and PAT with overload on IOS XE.
-- Mark interfaces with `ip nat inside` and `ip nat outside`.
-- Read `show ip nat translations` and `show ip nat statistics`.
-- Troubleshoot translations that do not happen or that run out.
-
-## Summary
-
-- NAT maps private addresses to public ones; PAT adds port mapping so many hosts share one address.
-- Inside local is the real private address; inside global is the public address that represents it.
-- Static NAT publishes servers; PAT with overload gives a whole site internet access.
-- Interface roles and the ACL that selects inside hosts must be right.
-- The translation table and statistics show whether NAT works as designed.
+:::exam-lens CCNA 200-301 v2.0 objective 4.3 NAT & PAT checklist
+- Define Inside Local, Inside Global, Outside Local, and Outside Global accurately and identify each column in `show ip nat translations`.
+- Configure Static NAT, Static PAT, Dynamic NAT pools, and PAT (`overload`) on IOS XE with proper `ip nat inside` / `ip nat outside` markings and wildcard matching ACLs.
+- Troubleshoot empty translation tables, pool exhaustion, reversed interface roles (`show ip nat statistics`), and NAT/ACL order of operations.
+:::

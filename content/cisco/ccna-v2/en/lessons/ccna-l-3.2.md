@@ -25,56 +25,37 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Branch Failover Post-Mortem: Upstream Fiber Broke, Yet the Floating Static LTE Route Never Activated
+A branch router runs a primary static default route via fiber ISP and a floating static default route (AD 5) via backup LTE. Last Tuesday the ISP suffered an upstream core failure beyond the branch demarc: the local fiber Ethernet port stayed `up/up`, so the primary static route never withdrew and the branch sat offline for three hours. Auditing the router also uncovered a wrong partner mask, an unreachable host-route next hop, and an invalid IPv6 link-local static route.
+:::
 
-A branch router has a fiber link to the ISP and an LTE router as backup. Engineers configured a static default route via the fiber, a floating static default via LTE, a network route to a partner subnet and a host route to a monitoring server. Last week the fiber provider had an outage beyond the branch's own equipment. The fiber interface stayed up, traffic did not move to LTE, and the branch was offline for three hours. The incident review asks you to explain why, check the other static routes for hidden faults, and propose a fix for the next change window.
+## Four static route types across IPv4 and IPv6
 
-## What you need to know
+IPv4 static routes take **dotted-decimal masks** (`255.255.0.0`); IPv6 static routes take **prefix-length notation** (`/48`), and IPv6 forwarding requires **`ipv6 unicast-routing`** globally:
 
-### Why static routes still matter
+| Route type | IPv4 IOS XE syntax | IPv6 IOS XE syntax | Typical use |
+|---|---|---|---|
+| **Default** | `ip route 0.0.0.0 0.0.0.0 203.0.113.1` | `ipv6 route ::/0 2001:db8:f::1` | Gateway of last resort toward ISP/core |
+| **Network** | `ip route 10.80.0.0 255.255.0.0 10.1.1.2` | `ipv6 route 2001:db8:80::/48 2001:db8:1::2` | Reach a specific remote partner or stub subnet |
+| **Host** | `ip route 10.9.9.9 255.255.255.255 10.1.1.2` | `ipv6 route 2001:db8:9::9/128 2001:db8:1::2` | Pin traffic for one exact server (`/32` or `/128`) |
+| **Floating static** | `ip route 0.0.0.0 0.0.0.0 198.51.100.1 5` | `ipv6 route ::/0 2001:db8:e::1 5` | Backup route with higher AD than primary |
 
-Static routes are simple, predictable and use no protocol traffic. They are common for default routes toward an ISP, for stub sites with one exit, for backup paths and for host routes to specific servers. Their weakness is that they do not react to failures beyond the local interface unless you add tracking.
+### Choosing the Administrative Distance for a floating static
 
-### Types of static route
+A **floating static route** enters the RIB **only when the primary route disappears**. Its configured AD must strictly exceed the primary source's AD:
+- Backing up a **primary static route (AD 1)** -> set floating AD to `5` or `10`.
+- Backing up an **EIGRP route (AD 90)** -> set floating AD `> 90` (e.g., `100`).
+- Backing up an **OSPF route (AD 110)** -> set floating AD `> 110` (e.g., `120` or `200`).
 
-| Type | IPv4 example | IPv6 example |
+## Next-hop forms: recursive, directly attached, and fully specified
+
+| Next-hop style | Example | Exact router behavior |
 |---|---|---|
-| **Default** | `ip route 0.0.0.0 0.0.0.0 203.0.113.1` | `ipv6 route ::/0 2001:db8:f::1` |
-| **Network** | `ip route 10.80.0.0 255.255.0.0 10.1.1.2` | `ipv6 route 2001:db8:80::/48 2001:db8:1::2` |
-| **Host** | `ip route 10.9.9.9 255.255.255.255 10.1.1.2` | `ipv6 route 2001:db8:9::9/128 2001:db8:1::2` |
-| **Floating static** | `ip route 0.0.0.0 0.0.0.0 198.51.100.1 5` | `ipv6 route ::/0 2001:db8:e::1 5` |
+| **Next-hop IP only (recursive)** | `ip route 10.80.0.0 255.255.0.0 10.1.1.2` | Router resolves `10.1.1.2` via another route in the RIB; **silently not installed** if `10.1.1.2` is unreachable |
+| **Exit interface only** | `ip route 10.80.0.0 255.255.0.0 Serial0/1/0` | Fine on point-to-point serial links; **avoid on Ethernet** (causes excessive Proxy ARP lookups for every destination IP) |
+| **Fully specified (interface + next-hop IP)** | `ip route 10.80.0.0 255.255.0.0 Gi0/0/1 10.1.1.2` | Eliminates recursive lookup AND avoids Ethernet Proxy ARP; **MANDATORY for IPv6 `FE80::` link-local next hops** |
 
-IPv4 static routes use a dotted-decimal mask. IPv6 static routes use prefix length notation. The number at the end of a floating static is its administrative distance.
-
-### Floating static routes
-
-A **floating static** has a higher administrative distance than the primary route for the same prefix. While the primary is in the table, the floating route stays out. If the primary disappears, the floating route is installed. The AD must be higher than the primary's AD: above 1 for a primary static, above 110 if the primary is learned by OSPF.
-
-### Next hop forms
-
-| Form | Example | Notes |
-|---|---|---|
-| **Next-hop IP** | `ip route 10.80.0.0 255.255.0.0 10.1.1.2` | Router does a recursive lookup to find the exit interface |
-| **Exit interface** | `ip route 10.80.0.0 255.255.0.0 Serial0/1/0` | Fine on point-to-point links; on Ethernet it makes the router ARP for every destination |
-| **Fully specified** | `ip route 10.80.0.0 255.255.0.0 GigabitEthernet0/0/1 10.1.1.2` | Interface and next hop together |
-
-For IPv6, a **link-local** next hop is only meaningful on one link, so it must be fully specified, for example `ipv6 route ::/0 GigabitEthernet0/0/0 fe80::1`.
-
-### IPv6 prerequisites
-
-A router does not forward IPv6 packets until `ipv6 unicast-routing` is configured. Without it, IPv6 static routes may appear in the configuration but the router behaves like a host.
-
-### When a static route is installed
-
-A static route with a next-hop IP is installed if the next hop is reachable through another route. A static route with an exit interface is installed while that interface is up. Neither checks the path beyond the next device. That is the root cause of the branch outage: the fiber interface stayed up, so the primary default route stayed in the table, and the floating static never floated.
-
-### Tracking the real path
-
-The usual fix is to tie the primary route to a reachability test. On IOS this is done with IP SLA and object tracking. IP SLA sends probes, a track object follows the probe result, and the static route is removed when the track goes down. This goes a little beyond the CCNA objectives, but it explains the failure you troubleshoot.
-
-## How it works in practice
-
-You start with the configuration and the table.
+## Auditing four real static-route bugs on `Branch`
 
 ```text
 Branch# show running-config | include ip route|ipv6 route
@@ -83,73 +64,46 @@ ip route 0.0.0.0 0.0.0.0 198.51.100.1 5
 ip route 10.80.0.0 255.255.255.0 10.1.1.2
 ip route 10.9.9.9 255.255.255.255 10.1.1.6
 ipv6 route ::/0 fe80::1
-
-Branch# show ip route static
-S*    0.0.0.0/0 [1/0] via 203.0.113.1
-      10.0.0.0/8 is variably subnetted
-S        10.80.0.0/24 [1/0] via 10.1.1.2
 ```
 
-### Faults found
-
-1. **Default route never failed over.** Primary AD 1, floating AD 5 is correct, but nothing removes the primary when the ISP path fails beyond the interface.
-2. **Partner route has the wrong mask.** The partner owns 10.80.0.0/16, but the route uses 255.255.255.0, so only 10.80.0.0/24 is covered. Hosts in 10.80.1.0 and above fall to the default route.
-3. **Host route missing from the table.** 10.1.1.6 is not on any connected subnet, so the recursive lookup fails and the route is not installed. The correct next hop is 10.1.1.2.
-4. **IPv6 default route is invalid.** A link-local next hop without an exit interface is rejected or never usable. It needs the interface.
-
-### The corrected configuration
+Look closely at all four faults found in one audit:
+1. **Untracked primary default route**: because the local Ethernet link to the fiber CPE stayed `up/up` during the ISP upstream outage, `203.0.113.1` stayed reachable on the connected subnet, so the primary static route never withdrew and the floating LTE route (`AD 5`) stayed idle. Tying the primary route to **IP SLA + `track 1`** removes the primary route automatically whenever ICMP probes to an upstream target fail.
+2. **Wrong mask on partner route**: partner owns `10.80.0.0/16`, yet `255.255.255.0` covers only `10.80.0.0/24`; hosts in `10.80.1.x..10.80.255.x` fall through to the ISP default route.
+3. **Unreachable next hop on host route**: `10.1.1.6` is not in any connected subnet, so `10.9.9.9/32` silently fails to install in `show ip route static`. Fix next hop to `10.1.1.2`.
+4. **IPv6 link-local next hop missing exit interface**: `ipv6 route ::/0 fe80::1` is invalid because `fe80::1` can exist on every interface; must be **`ipv6 route ::/0 GigabitEthernet0/0/0 fe80::1`**.
 
 ```text
+! Corrected config with IP SLA object tracking for real failover
 ip sla 1
  icmp-echo 203.0.113.1 source-interface GigabitEthernet0/0/0
  frequency 10
 ip sla schedule 1 life forever start-time now
 track 1 ip sla 1 reachability
-!
-no ip route 0.0.0.0 0.0.0.0 203.0.113.1
+
 ip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1
 ip route 0.0.0.0 0.0.0.0 198.51.100.1 5
-no ip route 10.80.0.0 255.255.255.0 10.1.1.2
 ip route 10.80.0.0 255.255.0.0 10.1.1.2
-no ip route 10.9.9.9 255.255.255.255 10.1.1.6
 ip route 10.9.9.9 255.255.255.255 10.1.1.2
-no ipv6 route ::/0 fe80::1
 ipv6 route ::/0 GigabitEthernet0/0/0 fe80::1
 ```
 
-In a real network the probe target should be something beyond the ISP's first device, for example a server the provider agrees you may ping, so the test covers the path that failed.
+Verify installation with `show ip route static`, `show ipv6 route static`, `show ip route 10.80.1.5`, and `show track 1`. Remember also that routing is **bidirectional**: a perfect static route from Branch to HQ still fails if HQ lacks a return route back to the branch LAN.
 
-### Verifying
+:::predict Predict before checking: why does this floating static route immediately hijack primary OSPF traffic?
+`R1` learns `172.20.0.0/16` via OSPF (`AD 110`). An engineer adds a "backup" floating static route: `ip route 172.20.0.0 255.255.0.0 198.51.100.2 95`.
+Because AD **`95`** is **lower** than OSPF's default AD **`110`**, IOS XE prefers the static route immediately and drops the OSPF route from the RIB. To float cleanly behind OSPF, configure an AD strictly greater than `110` (for example `120` or `200`).
+:::
 
-```text
-show ip route static
-show ipv6 route static
-show ip route 10.80.1.5
-show track 1
-```
+:::warning Common static route pitfalls on CCNA 200-301 v2.0
+- **Setting a floating static AD `<=` primary AD**: replaces the primary route instead of acting as backup (`AD 5` beats OSPF `110`!).
+- **Assuming a static route detects remote upstream outages automatically**: stays installed as long as the local exit interface is `up/up` or next hop is resolvable; requires **IP SLA tracking** for remote path detection.
+- **Omitting the egress interface on an IPv6 `FE80::` link-local next hop**: `ipv6 route ::/0 fe80::1` fails; always specify `ipv6 route ::/0 Gi0/0/0 fe80::1`.
+- **Typing an unreachable next-hop IP**: IOS XE accepts the command into `running-config` yet silently omits it from `show ip route`.
+- **Forgetting the reverse return route on the remote router**: forward packets arrive cleanly while replies are dropped.
+:::
 
-During the next change window the team shuts the fiber interface on the ISP side in a test, watches `show track 1` go down, and confirms that `show ip route 0.0.0.0` now shows the LTE next hop with AD 5.
-
-## Common pitfalls
-
-- **Floating static with an AD lower than or equal to the primary.** It then competes with or replaces the primary.
-- **Expecting a static route to detect a remote failure.** It stays while its next hop is resolvable or its interface is up.
-- **Wrong mask.** The route installs, but for the wrong range, which is hard to spot without checking.
-- **Unreachable next hop.** The route silently does not install; check with `show ip route static`.
-- **IPv6 link-local next hop without an interface**, or forgetting `ipv6 unicast-routing`.
-
-## Exam focus
-
-- Configure and recognize default, network, host and floating static routes for IPv4 and IPv6.
-- Explain why a floating static needs a higher AD than the primary route.
-- Choose next-hop IP, exit interface or fully specified forms, including link-local IPv6 next hops.
-- Troubleshoot a static route that is configured but not installed or not used.
-- Remember that return routes are needed on the far side for two-way traffic.
-
-## Summary
-
-- Default routes use 0.0.0.0/0 or ::/0; host routes use /32 or /128.
-- A floating static has a higher AD and enters the table only when the primary leaves.
-- Static routes do not detect failures beyond the next hop unless you add tracking.
-- IPv6 link-local next hops must include the exit interface.
-- Check masks, next-hop reachability and return routes when a static route seems to do nothing.
+:::exam-lens CCNA 200-301 v2.0 objective 3.2 static routing checklist
+- Configure and verify IPv4 and IPv6 default, network, host (`/32`, `/128`), and floating static routes (choosing AD strictly higher than the primary protocol).
+- Contrast recursive next-hop IP, exit-interface-only (Ethernet Proxy ARP caveat), and fully specified routes (mandatory for IPv6 `FE80::` next hops).
+- Diagnose silent static-route failures (unreachable next hop, wrong mask, missing `ipv6 unicast-routing`, missing return route, and untracked upstream outages solved by IP SLA tracking).
+:::
