@@ -155,6 +155,8 @@ func TestCheckSourceURLVendorDomains(t *testing.T) {
 		"https://kyverno.io/docs/",
 		"https://docs.cilium.io/",
 		"https://opengitops.dev/",
+		"https://bind9.readthedocs.io/en/v9.20.19/manpages.html",
+		"https://software.es.net/iperf/invoking.html",
 	}
 	for _, raw := range allowed {
 		t.Run(raw, func(t *testing.T) {
@@ -172,6 +174,8 @@ func TestCheckSourceURLVendorDomains(t *testing.T) {
 		"https://sjsi.org.attacker.test/",
 		"https://isaca.org.attacker.test/",
 		"https://docs.github.com.attacker.test/",
+		"https://bind9.readthedocs.io.attacker.test/",
+		"https://software.es.net.attacker.test/",
 		"https://github.com/user/repo",
 		"https://github.com/GoogleContainerTools/distroless/issues/1",
 		"https://github.com/cncf/curriculum/blob/main/cks/README.md/../../other",

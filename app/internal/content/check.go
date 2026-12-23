@@ -67,6 +67,8 @@ var AllowedSourceDomains = []string{
 	"helm.sh", "gateway-api.sigs.k8s.io",
 	// RHCSA firewalld upstream man pages (docs.redhat.com answers the link checker with 403).
 	"firewalld.org",
+	// Network+ upstream manuals from ISC BIND and ESnet.
+	"bind9.readthedocs.io", "software.es.net",
 	// Certification bodies and official project documentation for new courses.
 	"scrum.org", "scrumguides.org", "istqb.org", "sjsi.org", "isaca.org", "docs.github.com", "cli.github.com",
 	"prometheus.io", "opentelemetry.io", "sre.google", "kyverno.io", "cilium.io", "opengitops.dev",
