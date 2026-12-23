@@ -22,81 +22,67 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Productivity ticket: speeding up repetitive Case replies inside the Case Feed
+Agents handling password resets and shipment tracking inquiries copy and paste the same four sentences into emails fifty times a day, occasionally forgetting to flip Case Status to `Waiting on Customer` or log the outbound message. The support lead wants the **Case Feed** streamlined inside the Service Console with **Quick Actions**, **Quick Text**, **Macros**, and clean **List Views** so agents resolve routine tickets in two clicks with zero missed field updates.
+:::
 
-Senior agents clear twice the cases of new starters on the same queue, and side by side comparison shows feeds buried below fields, list views missing the age column, and related lists collapsed by default. The administrator tunes layouts and views from the senior agents setup, governs the shared views, and measures completion time on the same queue before and after.
+## Streamline Case updates with the Case Feed
 
-## What you need to know
+In Lightning Experience, the **Case Feed** brings together every interaction on a Case in one chronological timeline: inbound and outbound emails, logged phone calls, internal Chatter posts, status changes, and text updates. Instead of scrolling down past 40 unrelated fields to find out what the customer wrote yesterday, agents read the full conversation story top to bottom.
 
-### Feed first layouts match how agents work
+Use the **Feed Filters** so agents can jump straight to **Emails**, **Internal Posts**, or **Call Logs** during escalated calls. Keep **Internal Chatter Posts** clearly separated from customer-facing **Email** actions so sensitive internal debugging notes are never accidentally sent to an external customer.
 
-Agents read the conversation thread before editing fields. Putting feed and comments at the top with key fields compact beside them mirrors senior agent habits. Object layouts built field first forced scrolling that newcomers described as the case being broken. Reordering publishing layouts per record type kept data entry intact while putting discussion and history where eyes land first.
+## Compare Quick Actions, Quick Text, and Macros
 
-Agents read conversations before fields. Layout order decides speed more than training slogans.
+Service Cloud offers three complementary productivity tools that admins configure declaratively. Picking the right tool keeps maintenance simple and adoption high:
 
-### Console list views are queue instruments
+| Productivity tool | What it automates | Typical support use case | Requires coding? |
+|---|---|---|---|
+| **Quick Text** | Reusable text snippets with merge fields | Standard greeting, refund policy snippet, troubleshooting links | No |
+| **Quick Action** | Single record create/update/email button with preset fields | "Escalate to Tier 2" button setting Priority and Owner in one click | No |
+| **Macro** | Multi-step recorded sequence across Case Feed actions | Send email template + insert Quick Text + set Status to `Closed` + log note | No |
+| **Split View List Views** | Persistent left-hand Case queue selector inside Console | Stepping through `My Open Priority Cases` without losing workspace tab | No |
 
-Pinned list views in the console show queue, age, priority, and owner columns agents scan to choose next work. A view without age hides ageing breaches until managers escalate. The rebuilt views added age and sla fields, sorted by priority then age, and filtered to open work only. Shared ownership with a named steward stopped the earlier drift where each team edited views into private dialects.
+**Quick Text** works inside Email composer, Chatter posts, Tasks, and Chat messages, supporting merge fields like Case Number and Contact First Name merge fields. Enable **Share Quick Text** in folders so regional support teams maintain approved phrasing centrally instead of each agent keeping inconsistent personal snippets.
 
-Queue views need age visible. Sorting by priority alone hides breaches until escalation day.
+**Macros** go one step further by chaining multiple UI steps into a single click. For example, a `Close Resolved Password Reset` macro can select the **Email** action, populate the `Password Reset Complete` template, send the reply (or pause for review), update `Status` to `Closed`, and save the record. Note that Macros require the **Macros** utility item on the Service Console **Utility Bar** (and appropriate Macro folder/CRUD permissions for agents).
 
-### Related lists carry customer context
+## Govern Case List Views and Pinned Lists
 
-Account history, open activities, entitlements, and assets beside the case answer the questions customers ask next. Collapsed related lists by default hide that context behind clicks agents skip under pressure. Expanding the critical lists and ordering by usefulness restored context without slowing the thread. Each list addition needs a stated customer question it answers, or the page grows into a slow scroll nobody finishes.
+Inside the Service Console, **Split View** lets agents pin a favorite List View (such as `Tier 1 Billing Queue` or `My Open SLA Cases`) along the left rail. Create a compact set of standardized, team-shared List Views with clear prefixes (`T1_`, `T2_`, `Escalated_`) and restrict **Manage Public List Views** so personal experiments do not crowd out official queues.
 
-Expand related lists that answer the next customer question. Collapse the rest deliberately.
+Configure **Compact Layouts** carefully on Case so the Highlights Panel and Split View rows show the four most useful identifiers at a glance: `CaseNumber`, `Subject`, `Status`, and `Priority` (or `Account`). Good Compact Layouts cut agent click-through time dramatically during peak call hours.
 
-### Productivity settings respect agent reality
+## Enable Knowledge lookup beside the Case Feed
 
-Macros, quick text, and default case team assignments remove repeated clicks for common work. Settings are only useful when the queue work matches them, so they were built from the top five repeated actions measured in the queue. New starters reached senior speeds on those actions within weeks. Unmeasured automation lists built from guesswork add clicks instead of removing them.
+When your org uses **Salesforce Knowledge**, place the **Knowledge** component in the right sidebar of the Service Console Record Page. Salesforce automatically searches published Knowledge articles matching the Case `Subject`, lets agents attach an article link directly to the Case, and even inserts article content straight into an outbound email reply.
 
-Build productivity tools from measured repeats. Guessed macros add work with confident names.
+:::warning Test Macro permissions and irreversibility before rollout
+An **Irreversible Macro** (one containing a `Send Email` or `Submit` action) executes immediately when run without giving the agent a chance to review or undo. Train agents clearly on which Macros save drafts versus send emails live, and restrict who can create **Bulk Macros** so an accidental run never emails hundreds of customers at once.
+:::
 
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the console productivity rebuild and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
+:::predict An agent clicks a newly built **Macro** inside the Service Console, and it completes successfully except the `Status` field never updates to `Waiting on Customer`. What is the most likely permission or layout gap?
+Either the agent's Profile or Permission Set lacks **Edit** permission on `Case.Status` (FLS), or the `Update Case` Quick Action referenced by the Macro is missing from the Case Page Layout / Lightning Record Page publisher actions. Macros perform only actions available to the running agent.
+:::
 
-## How it works in practice
+## Roll out console productivity with real agent timing
 
-Rebuild feeds, list views, and related lists from measured senior agent patterns.
+Before releasing new Quick Text folders and Macros org-wide, pilot them in a sandbox with two frontline agents processing ten realistic Cases. Measure clicks saved, verify internal Chatter notes stay private from customer emails, confirm Split View Queue lists return expected Cases, and gather feedback on missing merge fields. Document approved Macro names inside the team's onboarding guide.
 
-1. Measure the top repeated actions and completion times on the target queue.
-2. Reorder case layouts feed first with compact key fields for agents.
-3. Rebuild pinned console list views with age, priority, owner, and open only filters.
-4. Expand the related lists answering the next customer question and collapse others.
-5. Time new starters on the same queue after changes and compare with baseline.
+## Configure Service Console subtab rules and keyboard efficiency
 
-```sql
-SELECT OwnerId, COUNT(Id) open_cases, AVG(Age__c) avg_age FROM Case WHERE IsClosed = false GROUP BY OwnerId ORDER BY open_cases DESC LIMIT 15
-SELECT Id, CaseNumber, Subject, Priority, Age__c FROM Case WHERE IsClosed = false ORDER BY Priority DESC, Age__c DESC LIMIT 10
-```
+High-volume support teams measure productivity in seconds saved per Case. Inside **Lightning App Builder** and **App Manager**, configure three Console refinements that cut unnecessary clicks during live calls:
 
-The queries set the baseline the redesign must beat. Open cases per owner expose uneven distribution beside queue health. Priority and age ordering shows the exact work order the new list view presents. Comparing these counts after layout changes proves whether speed came from better tools or from cherry picked easy cases. Timing the same queue before and after is the honest productivity evidence.
+- **Navigation Rules**: set `Case` to open as a **subtab** of its parent `Account` so agents always keep customer contract context visible on the primary tab while juggling multiple related incidents.
+- **Related Record component**: place key `Account` and `Contact` fields right in the left sidebar of the Case page so agents can verify VIP tier or update a customer phone number without switching tabs.
+- **Custom Feed Filters**: create role-specific filter views (`Customer Facing Only`, `Internal Escalation Notes`) so agents onboarding onto a complex ticket scan critical updates in ten seconds.
 
-| Surface | Senior pattern | New starter trap |
-|---|---|---|
-| Feed layout | Thread first, fields compact | Scrolling past the conversation |
-| List view | Age plus priority visible | Priority only hides ageing |
-| Related lists | Customer context expanded | Collapsed history skipped |
-| Macros and quick text | Built from measured repeats | Guessed tools add clicks |
+When building **Macros** that serve multiple support queues, group them into shared **Macro Folders** (`Tier 1 Billing`, `Tier 2 Technical`) and grant `Viewer` access to agents while restricting `Editor` / `Manager` rights to team leads and admins. Review Macro usage monthly using a custom report on `MacroUsage` (where enabled) to retire outdated templates and spot repetitive manual clicks worth automating next with **Flow Builder**.
 
-## Common pitfalls
+## Review Case Feed governance and permission boundaries
 
-- **Designing layouts field first.** Agents read threads first. Feed first layouts match the work.
-- **Sorting queues without age.** Breaches surface late. Show age and sort priority then age.
-- **Expanding every related list.** Pages slow into scrolls. Expand only lists answering the next question.
-- **Building macros from guesses.** Unmeasured tools add clicks. Measure repeats first, then automate them.
-- **Letting shared views drift per team.** Dialects confuse cover work. Steward the shared views.
+As your support center scales, standardize which roles can author **Quick Text**, **Quick Actions**, and **Macros**. Grant frontline Tier 1 agents read/run access only to approved shared folders so messaging remains legally compliant and consistent across every channel. Give Tier 2 team leads and Support Operations admins `Edit` and `Share` permissions to iterate quickly on new phrasing when products launch or outages occur. Always test **Irreversible Macros** (such as Macros that send an email reply and close the Case simultaneously) inside a sandbox using test email addresses before sharing them with the wider support floor. Finally, audit **Split View** default List Views and **Compact Layouts** quarterly so agents never waste clicks hunting for Priority, Status, or Account context during live calls.
 
-## Exam focus
-
-- Place case feeds where agents read first with compact fields beside.
-- Pin console list views with age, priority, owner, and open work filters.
-- Expand related lists that answer the next customer question.
-- Build macros and quick text from measured repeated actions.
-
-## Summary
-
-- **Feed first layouts match how agents work**: Agents read the conversation thread before editing fields.
-- **Console list views are queue instruments**: Pinned list views in the console show queue, age, priority, and owner columns agents scan to choose next work.
-- **Related lists carry customer context**: Account history, open activities, entitlements, and assets beside the case answer the questions customers ask next.
-- **Productivity settings respect agent reality**: Macros, quick text, and default case team assignments remove repeated clicks for common work.
-- Prove the end state as an affected user and record before and after values in the ticket.
+:::exam-lens Distinguish Quick Text, Quick Actions, and Macros
+Exam scenarios regularly test: **Quick Text** inserts reusable snippets (with merge fields); **Quick Actions** pre-fill or create/update a single action; **Macros** chain **multiple** Feed/field actions in one click (and require the **Utility Bar** in a Console app); and **Irreversible Macros** (like sending emails) require extra care and permission control.
+:::

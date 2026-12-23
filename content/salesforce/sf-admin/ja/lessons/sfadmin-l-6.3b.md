@@ -1,87 +1,185 @@
 ---
 id: sfadmin-l-6.3b
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.3]
 lang: ja
-title: "レコード アクセスと共有失敗のトラブルシューティング"
-summary: "既定値、階層、ルール、フィールド アクセスの順に歩み、なぜユーザーがレコードを見られるか、見られないかを診断します。"
+title: "レコードアクセスと共有障害のトラブルシューティング"
+summary: "4 段階のアクセス診断手順、CRUD と共有の積集合ルール、Sharing Hierarchy、FLS、外部アクセス診断を解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/reports-dashboards-quick-look/learn-about-reports-and-dashboards
+    title: "Learn About Reports and Dashboards (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Learn About Reports and Dashboards", "running user"]
+  - url: https://help.salesforce.com/s/articleView?id=sf.admin_sharing.htm&language=en_US&type=5
+    title: "Set Your Internal Organization-Wide Sharing Defaults (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Sharing Settings", "Organization-Wide Defaults", "Private"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 「Accountを編集できずMargin項目も見えない」というアクセス障害
+四半期決算中に、2件のアクセスTicketがAdminキューへ入りました。Ticket A: 地域営業担当者はAcme CorpのAccountを開けますが、編集するとエラーになり、カスタム項目`Discount_Approval__c`も見えません。Ticket B: Partner Managerは同じ`Sales Team` Public Groupに所属する同僚のOpportunityを見られるはずだと主張しますが、検索やReportにDealが出てきません。**Sharing Hierarchy**、**Profile/Permission Set**、**FLS**を使ってレイヤーごとに診断します。
+:::
 
-ローンチ週の間、営業チームの半数が電話しなければならないローンチ Account を見ることができず、テスト ユーザーは先月離れたテリトリーの Account を見ます。管理者は名前付きレコードとユーザーのペアについてアクセス スタックを順序どおりに歩み、症状ごとに別の障害を見つけ、各障害を、ローンチのブロッカーをセキュリティ指摘と交換する広い設定を 1 つ開くのではなく、それぞれの層で修正します。
+## すべてのアクセスTicketに使う4段階の診断手順
 
-## 押さえておくべきこと
+Ticketを閉じるために無作為に`Modify All`を付けてはいけません。広いゲートから狭いゲートへ、次の順で確認します。
 
-### スタックを固定順序で歩く
+1. **Object CRUD（Profile + Permission Set）**: そのオブジェクトに`Read` / `Create` / `Edit` / `Delete`があるか。Profileと割り当てられたPermission Setすべてで`Edit`が無効なら、どのSharing Ruleを追加してもレコードは編集できません。
+2. **レコード共有（Sharing Hierarchy）**: Adminとして対象レコードを開き、Lightningで**Sharing Hierarchy**をクリックします。そのレコードにアクセスできるUserとGroup、その理由（`Owner`、`Role Hierarchy`、`Sharing Rule`、`Account Team`、`Manual Share`）を確認します。
+3. **Field-Level Security（FLS）とPage Layout / Dynamic Forms**: レコードを開けて編集できるのに特定項目だけが非表示またはRead Onlyなら、ProfileとPermission SetのFLS（`Read` / `Edit`）を調べます。次にPage LayoutのRead Only設定やDynamic Formsの表示条件を確認します。
+4. **Session / License / Record Type / Restriction Rule**: User Licenseが対象オブジェクトを許可するか、ProfileまたはPermission Setに対象**Record Type**が割り当てられているか、**Restriction Rule**がレコードを除外していないかを確認します。
 
-レコード アクセスは、所有権、組織全体の既定値、role 階層、共有ルール、手動共有、チームまたはテリトリー付与を通して解決され、親制御明細レコードは主レコードに従います。次にオブジェクト権限とフィールド権限が、可視レコード上の能力を決めます。1 人のユーザーと 1 つのレコードペアについてその順序で歩くことで、議論が指摘に変わります。ローンチ障害は階層アクセスを削除した role 移動であり、想定外のアクセスは誰も期限切れにしなかった手動共有でした。
+| 利用者の症状 | 最初に確認する項目 | 不足している可能性が高いGrant |
+|---|---|---|
+| 「オブジェクトのTabがない」「Insufficient Privileges」 | Object CRUD + Tab Settings | Profile/Permission Setの`Read`不足、またはTab Hidden |
+| 「他のDealは見えるが、このレコードだけ見えない」 | そのレコードの**Sharing Hierarchy** | Owner、Role、Sharing Rule、Team Membershipのいずれか不足 |
+| 「Accountは読めるのにEditが失敗する」 | 実効権限の積集合 | Object `Edit`不足、または共有が`Read Only` |
+| 「レコードは編集できるが項目がない、またはロックされている」 | **FLS** + Page Layout + Dynamic Forms | その項目の`Read` / `Edit` FLS不足 |
+| 「画面では項目が見えるのにReportでは空欄」 | FLSとReport Type | Custom Report Typeに項目がない、またはRead FLS不足 |
 
-固定順序の診断は設定ルーレットに勝ります。まずユーザーレコードペア、次に層、最後に変更です。
+## 実効Edit権限における積集合ルール
 
-### 見られないことと編集できないことは異なる障害である
+Salesforceの重要な原則は、**レコードに対する実効アクセスは、Object Permission（CRUD）とRecord-Level Sharingのうち、より制限の強い結果になる**ことです。
 
-可視性は共有から来ます。能力はオブジェクト権限とフィールド権限、それにページレイアウトから来ます。レコードは見えるが電話フィールドを編集できないユーザーにはフィールドレベルの修正が必要です。レコードを見つけられないユーザーには共有の修正が必要です。ローンチ週のチケットは両者を混ぜており、不可視レコードに対して編集権限を開いても監査リスク以外は何も変わりませんでした。各報告者が持つ障害を名指しすることで、修正リストが即座に半分になります。
+- **Profile / Permission Set**が`Read`だけ（`Edit`なし）で、**Sharing Rule**が`Read/Write`を付与しても、実効権限は**`Read Only`**です。
+- **Profile / Permission Set**に`Read/Edit`があり、OWDが`Public Read Only`で、さらに強い共有がない場合、Owner以外のレコードは**`Read Only`**です。
+- 保存できるのは、Object CRUDの`Edit`とRecord Sharingの`Read/Write`の**両方**が許可されている場合だけです。
 
-レコードを見ることとフィールドに対して行動することは別の層です。チケットが実際に報告している層を診断してください。
+## シミュレーションLabでレコードアクセスとFLSを監査する
 
-### 親制御レコードは主レコードに従う
+本番でアクセスを変更する前に、CRUD、Record Sharing、FLSがどのように連動するか確認します。
 
-主従関係の明細レコードは主レコードから共有を継承します。商談製品とカスタム明細子は親の商談または Account アクセスに従います。その兄弟は見えるのに明細行が見られないことに驚くユーザーは通常、独立した共有を持つ参照項目の子という異なるリレーションシップ型に出会っています。したがってリレーションシップ型は、ルール編集の前にアクセス評価に属します。
-
-明細アクセスは設計上、主レコードに従います。参照項目の子は単独で立ちます。まずリレーションシップを知ってください。
-
-### テリトリーとチームが対象を絞った付与を追加する
-
-テリトリー割り当てと Account チームは、販売構造に合ったレコード アクセスを名前付きグループに付与します。古いテリトリー メンバーシップは、移動した担当者に昨日のテリトリーを付与します。 想定外アクセスのユーザーは、再編成で削除すべきだったテリトリー割り当てに属していました。テリトリー レビューが role レビューと同じ理由でライフサイクル バッチに参加するのは、構造が付与よりも速く移動するためです。整合の習慣を誰かが所有しない限り、そのようになります。
-
-テリトリー付与にはライフサイクル レビューが必要です。そうしなければ、移動した担当者は古い地面への販売アクセスを保ち続けます。
-
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用でレコード アクセスのトラブルシューティングを再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
-
-## 実際の仕組み
-
-2 組のユーザーとレコードのペアについてアクセス スタックを歩み、各障害をその層で修正します。
-
-1. 正確なユーザー ID とレコード ID を持って、見られないペア 1 組と見てはいけないペア 1 組を選ぶ。
-2. 最初のペアについて既定値、階層、ルール、手動共有、リレーションシップ型を歩く。
-3. キュー内の編集できない症状について、オブジェクト権限とフィールド権限を個別に確認する。
-4. 想定外アクセスの背後にある期限切れ手動共有と古いテリトリー付与を削除する。
-5. 名前付きユーザーとして両方のペアを再テストし、セッション証拠をチケットに添付する。
-
-```sql
-SELECT Id, Name, OwnerId FROM Account WHERE Id = '001000000000001'
-SELECT Id, Name, UserRoleId FROM User WHERE Id IN ('005000000000001', '005000000000002')
-SELECT Id, OpportunityId, Product2Id FROM OpportunityLineItem WHERE OpportunityId IN (SELECT Id FROM Opportunity WHERE AccountId = '001000000000001') LIMIT 10
+```oca-lab
+{
+  "id": "sfadmin-l-6-3b-access-audit",
+  "type": "policy",
+  "title": "Account 編集と Field-Level Security アクセスの診断",
+  "prompt": "地域営業担当が Account を閲覧し担当 Account を編集でき、Margin_Percent__c を閲覧のみ(編集不可)でき、Delete は拒否される最小ルールを有効にしてください。",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce is a trademark of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "rules": [
+    {
+      "id": "crud-account-read",
+      "effect": "ALLOW",
+      "subject": "regional_rep",
+      "action": "account:Read",
+      "resource": "Account",
+      "enabled": true
+    },
+    {
+      "id": "share-account-rw",
+      "effect": "ALLOW",
+      "subject": "regional_rep",
+      "action": "account:Edit",
+      "resource": "Account/Owned",
+      "enabled": false
+    },
+    {
+      "id": "fls-margin-read",
+      "effect": "ALLOW",
+      "subject": "regional_rep",
+      "action": "field:Read",
+      "resource": "Account.Margin_Percent__c",
+      "enabled": false
+    },
+    {
+      "id": "legacy-delete-account",
+      "effect": "ALLOW",
+      "subject": "regional_rep",
+      "action": "account:Delete",
+      "resource": "Account",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "担当者が割当済み Account レコードを開く",
+      "subject": "regional_rep",
+      "action": "account:Read",
+      "resource": "Account",
+      "expect": "ALLOW",
+      "explain": "Object Read とレコードアクセスにより Account を開けます。"
+    },
+    {
+      "label": "担当者が割当済み Account の BillingPhone を編集する",
+      "subject": "regional_rep",
+      "action": "account:Edit",
+      "resource": "Account/Owned",
+      "expect": "ALLOW",
+      "explain": "Object Edit CRUD と Owner Read/Write 共有の両方が必要です。"
+    },
+    {
+      "label": "担当者が Account.Margin_Percent__c を閲覧する",
+      "subject": "regional_rep",
+      "action": "field:Read",
+      "resource": "Account.Margin_Percent__c",
+      "expect": "ALLOW",
+      "explain": "Edit FLS を付けずに Margin_Percent__c の Read FLS を有効化します。"
+    },
+    {
+      "label": "担当者が Account レコードを削除しようとする",
+      "subject": "regional_rep",
+      "action": "account:Delete",
+      "resource": "Account",
+      "expect": "DENY",
+      "explain": "担当者が Account を削除できないよう旧 Delete ルールを無効化します。"
+    }
+  ]
+}
 ```
 
-これらのクエリが評価の指針となります。Account 行がレコードと所有者を特定します。User 行が影響を受けたペアの role を特定します。明細は、主従関係の設計によりアクセスが親商談に従う明細レコードを示します。所有者と role が証拠として固定されれば、各共有層を順序どおりに確認または除外できます。ペアとスタックが書き留められれば、推測は止まります。
+## 暗黙共有、View All / Modify Allに注意する
 
-| 障害の層 | 症状 | 層での修正 |
-|---|---|---|
-| 既定値と階層 | レコードがチームに不可視 | role 移動または既定値レビュー |
-| 共有ルール | グループが基準レコードを見逃す | 境界基準テストと修正 |
-| 手動共有 | 古い人物がレコードを見る | 共有を期限切れにするか削除する |
-| フィールド権限 | レコードは見えるがフィールドを編集できない | 権限とレイアウトの修正 |
+監査時に起きる「不思議なアクセス」には、次の挙動が関係します。
 
-## よくある落とし穴
+- **Implicit Sharing**: 子の`Opportunity`または`Case`を所有する、あるいは共有されているUserは、その親`Account`に自動的に**Read**アクセスを得ることがあります。反対に、Role設定によってはAccount Ownerが子のContact、Opportunity、Caseにも自動アクセスできます。
+- オブジェクトレベルの**`View All` / `Modify All`**とシステムレベルの**`View All Data` / `Modify All Data`**は、OWD、Role Hierarchy、Sharing Rule、Teamの制御をすべて**迂回**します。System Administratorと審査済みIntegration Userだけに限定してください。
 
-- **可視性チケットのためにパブリック アクセスを開く。** ローンチの速度は指摘と交換されます。まずスタックを歩いてください。
-- **見られないことと編集できないことを混ぜる。** 層が異なります。設定を変更する前に報告者ごとに障害を名指ししてください。
-- **明細レコードのリレーションシップ型を無視する。** 明細共有は主レコードが制御します。ルールを追加する前に検証してください。
-- **手動共有とテリトリーを古いままにする。** 移動したユーザーがアクセスを保ちます。ライフサイクル バッチでレビューしてください。
-- **ペア証拠なしに設定を変更する。** まずレコードとユーザー ID を記録し、次に層を歩いてください。
+:::warning Login Asを使わないAdmin検証は実際の制限を確認できない
+自分のSystem Administrator Sessionでアクセス修正を検証しないでください。コンプライアンス上許可される場合は**Administrators Can Log in as Any User**を有効にし、対象Userの横にある**Login**をクリックします。失敗していた操作が成功することと、制限されるべき隣接操作が引き続き拒否されることの両方を確認します。
+:::
 
-## 試験のポイント
+:::predict RepのProfileにはOpportunityの`Read`と`Edit`があり、Opportunity OWDは`Private`です。Repは、同僚OwnerのEMEA Opportunityに`Read Only`を付ける**Sharing Rule**の対象です。このOpportunityを編集できますか。
+いいえ。実効権限はObject CRUDとRecord Sharingの積集合です。ProfileではOpportunityオブジェクトの`Edit`が許可されていますが、Sharing Ruleが対象レコードを`Read Only`として共有するため編集できません。
+:::
 
-- 所有権、既定値、階層、ルール、共有、リレーションシップを固定順序で歩いてください。
-- レコード可視性の障害とオブジェクトおよびフィールド権限の障害を分離してください。
-- 明細レコード アクセスの問いでは主従関係の継承を考慮してください。
-- ライフサイクル バッチで手動共有とテリトリー付与をレビューしてください。
+## Sharing Hierarchyの根拠を添えてTicketを閉じる
 
-## 要約
+Ticketには**Sharing Hierarchy**の理由、更新したPermission SetまたはGroup、Login Asで検証した時刻を記録します。証拠が残れば、次のSOC 2監査でも同じ調査をやり直さずに済みます。
 
-- **スタックを固定順序で歩く**: レコード アクセスは、所有権、組織全体の既定値、role 階層、共有ルール、手動共有、チームまたはテリトリー付与を通して解決され、親制御明細レコードは主レコードに従います。
-- **見られないことと編集できないことは異なる障害である**: 可視性は共有から来ます。
-- **親制御レコードは主レコードに従う**: 主従関係の明細レコードは主レコードから共有を継承します。
-- **テリトリーとチームが対象を絞った付与を追加する**: テリトリー割り当てと Account チームは、販売構造に合ったレコード アクセスを名前付きグループに付与します。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+## Sharing Tableの構造を確認し、過剰な修正を避ける
+
+決算中に急いでいるAdminは、Profileで`Modify All`を有効にしたり、必要なAccountだけでなくRoleを`VP of Sales`へ上げたりしたくなることがあります。どちらも避けます。
+
+- Accountに`Modify All`を与えると全Regionの顧客契約を削除、または一括編集でき、SOC 2監査に直ちに抵触します。
+- Repを**Role Hierarchy**で上げると、必要な1つのAccountだけでなく、階層下にある全員のPrivate Dealが見えるようになります。
+
+失敗したGateに合わせて修正します。
+
+- Object Tab / CRUD不足 → 対象を絞った**Permission Set**を追加します。
+- 単一項目の不足 → Permission Setで必要な`Read`（または`Edit`）**FLS**を付与します。
+- 特定Account/Opportunityだけアクセスできない → **Account/Opportunity Team**に加えるか、**Manual Share**します。
+- RegionやSegmentに該当する全レコードへアクセスできない → **Public Group**のMembershipまたは**Criteria-based Sharing Rule**を調整します。
+
+もう1つ、**Record Type**の症状があります。既存Opportunityは編集できるのに特定タイプのOpportunityを**New**で作成できない場合、ProfileとPermission Setの**Record Type Assignment**を調べます。
+
+## 外部アクセスとExperience Cloud共有を分けて確認する
+
+顧客やPartner Portal（**Experience Cloud**）を運用しているOrgでは、外部Userが自分のCaseやContractを見られないというTicketが発生します。**External Organization-Wide Defaults**は**Internal Organization-Wide Defaults**と別に管理されます。SetupのQuick Findで `Sharing Settings` を検索して **Sharing Settings** を開き、**Organization-Wide Defaults** で外部アクセスを確認します。オブジェクトを公開共有する明示的な要件がない限り、External OWDは`Private`を維持します。
+
+外部Userのレコードアクセスには**Sharing Set**（外部Userの`Contact.AccountId`とCaseまたはAssetの`AccountId`を対応付ける）、**Share Group**、**External Sharing Rule**を使うことがあります。Portal UserのTicketでは、**Community / Experience ProfileまたはPermission Set**、**External OWD**、**Sharing Set**の対応関係を確認します。Contact詳細から**Log in to Experience as User**を使って実際のUserとしてテストします。
+
+部署やTerritoryを最近移ったUserについては、古い**Public Group Membership**、**Queue Membership**、以前のRoleの**Permission Set Assignment**という3つの残存設定を確認します。古い権限を外し、新しいRoleに必要な範囲だけを残します。
+
+:::exam-lens Sharing HierarchyとCRUD + Sharingの積集合を使う
+アクセス障害では、Object CRUD（**Profile / Permission Set**）とRecord Sharing（**Sharing Hierarchy**）の**両方**を確認します。`View All` / `Modify All`は共有を迂回し、**Implicit Sharing**により子レコードOwnerが親AccountをReadできる場合があり、1項目だけ見えない問題は**FLS**が原因のことがあります。
+:::

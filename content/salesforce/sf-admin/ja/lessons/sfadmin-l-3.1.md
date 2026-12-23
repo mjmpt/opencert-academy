@@ -1,87 +1,93 @@
 ---
 id: sfadmin-l-3.1
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-3.1]
 lang: ja
-title: "Account、Contact、商談の営業機能"
-summary: "Account、Contact、商談、パスベースの営業を設定し、パイプラインが正直で予測可能である状態を保ちます。"
+title: "Account、Contact、Opportunity 向け Sales 機能"
+summary: "Sales Process、Record Type、Opportunity Contact Roles、Path、および Forecast Category を使った営業モデル構築を解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 設定チケット: 2 つの営業モーションに合わせて Account、Contact、Opportunity を整える
+成長中のソフトウェア企業が、直販のエンタープライズ向けサブスクリプションと短期サイクルのパートナー紹介案件の両方を販売しています。現在の営業チームは単一の Opportunity Stage 一覧に両方のモーションを混在させており、エンタープライズ案件で必要なディスカバリー項目が任意のままだったり、小口の紹介案件が停滞したりしています。営業 VP から、別々の **Sales Process** と **Record Type** を構成し、**Opportunity Contact Role** を有効化し、Lightning **Path** の **Guidance for Success** でフェーズごとの進め方を示すよう依頼されました。
+:::
 
-営業リーダーシップは、商談ステージが地域ごとに異なる意味を持ち、Contact が Account をまたいで重複し、Account チームが閲覧すべきレコードを編集してしまうため、予測できません。管理者はガイダンスを持ってステージ定義を揃え、Contact の衛生ルールを厳しくし、レコード アクセスと編集アクセスを分離します。次に、各マネージャーが信頼するリストビューとパイプライン レポートが一致することを証明します。
+## Sales Cloud の中核データモデル: Account、Contact、Opportunity
 
-## 押さえておくべきこと
+Sales Cloud は、密接に結びついた 3 つの標準オブジェクトを中心に構成されています。
 
-### Account と Contact が顧客の背骨を形成する
+- **Account**: 販売先や提携先の企業、世帯、組織を表します。**Account Hierarchy**(`Parent Account`)により、グローバル親会社の下に子会社をぶら下げて集計できます。
+- **Contact**: Account に所属する個人を表します。コンサルタントや役員など複数企業と関わる人物には **Contacts to Multiple Accounts** を有効にします。
+- **Opportunity**: **Amount**、**Close Date**、**Stage**、**Probability**、**Forecast Category** を持つ適格な収益商談を表します。
 
-Account は組織を表します。Contact はその Account の人物を表します。商談は Account に紐付き、多くの場合は主要な Contact にも紐付きます。同じ人物が 2 つの Account の下に存在すると重複が生じ、Account 別およびテリトリー別のレポートが壊れます。衛生管理は、Contact における必須の Account リンクと入力時の重複チェックから始まり、次に定期的な統合ガバナンスへ進みます。リード上の自由テキスト会社フィールドのような便利なショートカットはきれいに変換されなければならず、そうでなければ背骨は毎日重複を増やすことになります。
+カスタムオブジェクトと異なり、`Account`、`Contact`、`Opportunity` は Salesforce ネイティブの特別な挙動を共有します。たとえば Opportunity には組み込みの **Stage History** 追跡、**Forecast Category** 集計、および**暗黙の共有(implicit sharing)**(Opportunity へのアクセス権を得たユーザーに親 Account の Read アクセスを自動付与)があります。商談管理をカスタムオブジェクトで作り直すのではなく、必ずこれら標準リレーションを活用してください。
 
-顧客レコードは 1 本の背骨です。Contact を Account に慎重にリンクしてください。そうしなければレポートは静かに分岐します。
+## Sales Process、Record Type、Opportunity Stage
 
-### 商談ステージには共有された意味が必要である
+企業が 2 つの異なる営業モーション(直販エンタープライズとパートナー紹介)を運営するときは、**Sales Process** と **Record Type** を組み合わせて設定します。
 
-ステージはパイプライン レポート、フォーキャスト、自動化トリガーを駆動します。ローカルなステージ名を持つ地域バリエーションでは、組織全体の予測が無意味になります。ステージごとのパス ガイダンスと必須フィールドにより、変更の瞬間に入力が正直に保たれます。調整では 1 つの組織全体のステージ リストを維持し、地域のニュアンスをガイダンス テキストとフォーキャストが読み取らないサブステータス フィールドへ移しました。履歴が存在した後にステージ名を変更すると履歴レポートが壊れるため、その変更は営業リーダーシップの署名とともに一度だけ出荷されました。
+1. Setup > Feature Settings > Sales > Sales Processes で、モーションごとに **Sales Process** を作成します。Sales Process はどの `Stage` 選択リスト値をそのモーションへ含めるかを選択します(各ステージには `Open`、`Closed/Won`、`Closed/Lost` の **Type**、既定の **Probability %**、および `Pipeline`、`Best Case`、`Commit`、`Closed`、`Omitted` の **Forecast Category** を紐づけます)。
+2. 各 Sales Process に紐づく **Opportunity Record Type** を作成し、適切な Page Layout または Dynamic Forms 表示ルールを割り当て、Profile や Permission Set で Record Type 利用権限を付与します。
 
-フォーキャストごとにステージ リストは 1 つです。地域のニュアンスはステージ名ではなくガイダンスに属します。
-
-### 製品は商談明細を通じて紐付く
-
-Product と価格表 (price book) は、何を販売でき、いくら定価で販売できるかを定義します。商談製品 (opportunity products) は数量、価格、割引を保持し、設定された場合、その合計が商談金額に繰り上がります。見積書はそれらの明細を読み取ります。商談製品を無視するパイプラインは、ヘッダー金額がもっともらしく見えても収益を誤って表示します。監査中に大型商談への製品の紐付けを確認したところ、明細が一切なくスプレッドシートで価格設定された 3 件のディールが見つかりました。
-
-明細のないヘッダー金額は願望です。収益が重要な場合は商談製品から予測してください。
-
-### アクセスはチームごとに閲覧と編集を分ける
-
-Account チームにはコラボレーションのための可視性が必要ですが、編集権は狭く保たれます。共有設定はレコード アクセスを付与します。オブジェクト権限とフィールド権限は能力を付与します。苦情の混在はきれいに分離できました。マネージャーには共有を通じたより広い閲覧が必要で、担当者には権限を通じた編集保護が必要でした。1 つのチケットで両方の層を修正するには、設定を変更する前に、どの層がどの症状を所有しているかを述べる必要がありました。これは閲覧の問題を解決するために編集権を開くことを防ぐ習慣です。
-
-閲覧の問題と編集の問題では異なる層が必要です。Setup を開く前に層を指定してください。
-
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用で営業パイプラインの調整を再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
-
-## 実際の仕組み
-
-ステージ、Contact、アクセスを揃え、リストビューとフォーキャスト レポートを照合します。
-
-1. 営業リーダーシップとステージ リストを標準化し、地域の詳細をパス ガイダンスへ移します。
-2. 必須ステージ フィールドとガイダンスを設定し、ステージ変更に次の一歩を持たせます。
-3. Contact と Account のリンクを確認し、最悪の違反者に対して重複チェックを実行します。
-4. スプレッドシートで価格設定された 3 件の商談に製品を紐付け、合計を比較します。
-5. マネージャー閲覧のために共有を、担当者の編集のために権限を調整し、両方のビューを照合します。
-
-```sql
-SELECT StageName, COUNT(Id) opp_count, SUM(Amount) total_amount FROM Opportunity GROUP BY StageName ORDER BY StageName
-SELECT Id, Name, AccountId, Email FROM Contact WHERE AccountId = null LIMIT 20
-SELECT Id, Name, Amount FROM Opportunity WHERE Id IN (SELECT OpportunityId FROM OpportunityLineItem) LIMIT 5
-```
-
-これらのクエリは営業リーダーシップに調整の証拠を提供します。ステージのグループ化により、共有されたステージ語彙がパイプラインを集計するようになったかどうかが示されます。Account のない Contact は背骨の漏れを示します。商談製品のサンプルにより、ヘッダーの下に収益明細が存在することが証明されます。調整前後にステージのグループ化を実行することが予測の証明となります。マネージャーは、実行を確認したクエリから再現できる数値に署名するからです。
-
-| 営業オブジェクト | 所有するもの | 予測リスク |
+| 設定項目 | 制御する対象 | 本シナリオでの例 |
 |---|---|---|
-| Account | 組織と所有者 | 重複した Account が合計を分割する |
-| Contact | Account の人物 | リンクされていない Contact が Account ビューから消える |
-| Opportunity | ディールのステージと金額 | ステージの漂移が予測を壊す |
-| 製品明細 | 価格設定された収益詳細 | ヘッダーのみのディールが収益を誤って表示する |
+| **Sales Process** | Opportunity `Stage` 選択リスト値の部分集合 | 直販は `Security Review` を含み、紹介は `Proposal` へ直行 |
+| **Record Type** | Sales Process + Page Layout + 選択リスト値の組み合わせ | `Enterprise_Direct` と `Partner_Referral` |
+| **Lightning Path** | **Key Fields** と **Guidance for Success** を備えた横向き進捗バー | `Qualification` フェーズでディスカバリー確認項目を表示 |
+| **Opportunity Contact Roles** | 複数の Contact を役割・Primary フラグ付きで紐づけ | Economic Buyer、Champion、Technical Evaluator を追跡 |
 
-## よくある落とし穴
+新しいステージを追加するときに **Forecast Category** の設定を見落としてはいけません。たとえば `Pending Legal` というカスタムステージを作って誤って `Omitted` のままにしてしまうと、法務確認に入った商談がクローズするまで経営陣のフォーキャスト会議からすべて消えてしまいます。
 
-- **地域がステージ名を分岐させることを許す。** 予測は互換性のないステージを合計することになります。リストは 1 つに保ち、ローカルに案内してください。
-- **リンクされていない Contact を無視する。** Account レポートは静かに人物を失います。リンクを必須とし、繰り返しをクレンジングしてください。
-- **ヘッダー金額だけを信頼する。** スプレッドシートで価格設定されたディールは欠落した明細を隠します。製品の紐付けを確認してください。
-- **閲覧チケットを修正するために編集権を開く。** 共有は閲覧を付与し、権限は能力を付与します。分離してください。
-- **ステージ名を安易に変更する。** 履歴レポートが壊れます。名前変更は署名を記録して一度だけ出荷してください。
+## Contact Role と Opportunity Team で関係者を追跡する
 
-## 試験のポイント
+複雑な B2B 商談が 1 人の担当者だけで完結することは稀です。**Opportunity Contact Roles** を使えば、1 つの Opportunity に複数の Contact を紐づけ、`Decision Maker`、`Influencer`、`Technical Buyer` といった役割と 1 名の `Primary` 連絡先を記録できます。これにより正確なマルチタッチ帰属、メールアプローチ、Campaign Influence によるマーケティング ROI 分析が可能になります。
 
-- Account と Contact を 1 つのリンクされた顧客の背骨として設定してください。
-- 商談ステージをステージごとのガイダンスと必須フィールドとともに標準化してください。
-- 収益レポートが願望ではなく詳細を読むよう、製品と価格明細を紐付けてください。
-- すべてのチケットで、共有の閲覧問題と権限の編集問題を分離してください。
+また Account Executive、Solutions Engineer、Renewal Specialist など複数の社内メンバーが大型商談で協働する場合は、**Opportunity Teams**(必要に応じて **Account Teams**)を有効化します。組織全体の OWD を緩めることなく、チームメンバーごとに定義された役割と Read または Read/Write 権限を商談単位で付与できます。
 
-## 要約
+## Path と Validation Rule で実行をガイドする
 
-- **Account と Contact が顧客の背骨を形成する**: Account は組織を表します。
-- **商談ステージには共有された意味が必要である**: ステージはパイプライン レポート、フォーキャスト、自動化トリガーを駆動します。
-- **製品は商談明細を通じて紐付く**: Product と価格表は、何を販売でき、いくら定価で販売できるかを定義します。
-- **アクセスはチームごとに閲覧と編集を分ける**: Account チームにはコラボレーションのための可視性が必要ですが、編集権は狭く保たれます。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+Opportunity で **Lightning Path**(Setup > User Interface > Path Settings)を有効化し、ステージ全体の明確な進捗バーを提供します。各ステージでは最大 5 つの **Key Fields**(例: `Amount`、`CloseDate`、`NextStep`)を選び、次フェーズへ進む前に満たすべき終了条件を短い **Guidance for Success** 箇条書きで示します。
+
+絶対に譲れないゲート条件(例: `StageName = Closed Lost` のときに `Loss_Reason__c` を必須化)にはピンポイントの **Validation Rule** を組み合わせ、初期フェーズの通常項目は任意に保つことで営業担当が CRM を継続的に最新化できるようにします。
+
+:::warning Account Team と Opportunity Team は使用前に有効化が必要
+Account Team や Opportunity Team は、Setup で有効化して既定のチームアクセスルールを設定するまで Page Layout に現れません。チーム共有は加算的であり、Opportunity の OWD が `Private` でも Opportunity Team 経由で Solutions Engineer に Read/Write を付与できます。
+:::
+
+:::predict 営業担当が新しい Opportunity を作成したとき、自身のドロップダウンには Stage 値が 4 つしか出ないのに、エンタープライズチームの同僚には 8 つ表示されています。管理者は最初にどこを確認すべきですか。
+各 Opportunity に割り当てられた **Record Type** と、その Record Type に紐づく **Sales Process** を確認してください。どの `Stage` 選択リスト値が使えるかを制御するのは Sales Process です。
+:::
+
+## 実際の商談ウォークスルーで営業設定を検証する
+
+新しい Sales Process と Path 設定を本番展開する前に、Sandbox で標準営業担当として Enterprise 商談と Partner Referral 商談のテストレコードを `Qualification` から `Closed Won` まで通してください。各遷移で確率、Forecast Category、Path の Key Fields、Contact Role、Validation Rule が期待どおり動作し、パイプライン集計レポートに両モーションが正しく合算されることを確認します。
+
+## Opportunity 項目履歴、大型商談、分割クレジットを設定する
+
+成熟した営業組織では、Sales Process と Path に加えて 2 つの保護策をよく求められます。第 1 に、`Amount`、`CloseDate`、`StageName`、`ForecastCategoryName` で **Field History Tracking** を有効にし、Close Date が 3 四半期連続で後ろ倒しされた案件などを商談レビューで正確に把握できるようにします。
+
+第 2 に、大手企業グループへ販売する場合は早い段階で **Account Hierarchy** と **Partner Account** を整えます。`Parent Account` で地域子会社を紐づければ、請求エンティティを 1 つの肥大化した Account に統合せずとも傘下全体のオープンパイプラインを一覧できます。また複数担当者が共同で大型契約を受注し実績を 60/40 で分ける場合は、パイプライン総額を水増しする重複商談を作らずに **Opportunity Splits**(売上分割・オーバーレイ分割)を検討してください。
+
+あわせて **Lead から Opportunity への引き継ぎ規律** も定期的に見直し、`Qualification` を抜ける前に `CloseDate`、`Amount`、次アクションを必須化することで、金額ゼロのプレースホルダー案件がパイプラインに溜まるのを防ぎます。
+
+## 四半期レビューで Sales Process の整合性を監査する
+
+四半期に一度、営業責任者および財務部門とともに有効な **Opportunity Stage**、既定の **Probability**、**Forecast Category** を点検します。廃止製品の古いステージを整理し、各オープンステージの確率重み付けが現実的か確認し、**Path** の `Guidance for Success` が現在の適格基準と一致しているか検証してください。Change Set で **Sales Process** や **Record Type** の更新を展開するときは、変更した `StageName` 選択リスト値と新しい **Lightning Path** 設定も忘れず同梱し、ステージングと本番の完全な整合性を保ちます。
+
+:::exam-lens Sales Process、Record Type、Forecast Category を結びつける
+試験では、Opportunity(および Lead、Case、Solution)が **Record Type** へ紐づける前に **Process** オブジェクト(**Sales Process**)で `Stage` 選択リスト値を制御するルールが頻出します。**Opportunity Contact Roles** が帰属分析のために Contact を商談へ結びつけること、そして **Forecast Category** がパイプライン集計の正確性を決める点も押さえてください。
+:::

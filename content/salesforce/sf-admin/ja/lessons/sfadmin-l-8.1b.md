@@ -1,87 +1,93 @@
 ---
 id: sfadmin-l-8.1b
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-8.1]
 lang: ja
-title: "実践におけるエージェント型、アクション、推論"
-summary: "サービス、営業、従業員、コマースのエージェントと、プラットフォーム ツールを通してそれらが連鎖するアクションを区別します。"
+title: "Agent Type、Actions、および推論指示の実践設計"
+summary: "Service Agent と Employee Agent の権限モデル、Flow/Prompt/Apex Actions、Topic 説明文、Reasoning Trace 調査を解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents
+    title: "Discover Agentforce (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Discover Agentforce", "Guardrails"]
+  - url: https://www.salesforce.com/agentforce
+    title: "Agentforce (Salesforce)"
+    checked: 2026-12-11
+    expect: ["Agentforce", "autonomous"]
+  - url: https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1
+    title: "Salesforce Certified Platform Administrator Exam Guide (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Version: Exam questions align to Summer ’25", "Agentforce: 8%"]
+  - url: https://help.salesforce.com/s/articleView?id=ai.agent_builder_studio.htm&language=en_US&type=5
+    title: "Access Agentforce Studio and the New Agentforce Builder (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Agentforce Studio", "Manage AI Agents"]
+  - url: https://help.salesforce.com/s/articleView?id=ai.agent_topics_add_custom.htm&language=en_US&type=5
+    title: "Create a Custom Subagent (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["April 2026", "subagents"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 設計チケット: 部門別の Agent Type、Actions、推論指示を設計する
+顧客向け **Service Agent** と社内営業向け **Employee Agent** の 2 つを設計するため、適切な **Agent Type**、再利用可能な **Actions**、曖昧さのない **Reasoning Instructions**、および Topic 重複回避策を定義してください。
+:::
 
-マーケティングはキャンペーン エージェントを、営業はリード資格認定を、サポートはケース解決を望んでいますが、すべて計画メールでは同じチャットボットとして記述されています。管理者はエージェント型を仕事で分離し、各型をフローとデータから構築されたトピックとアクションに対応付け、組織の自動化資産を再構築することなく、既存のプラットフォーム資産のうちどれがエージェント機能になるかを示します。
+## Agent Type とセキュリティモデル
 
-## 押さえておくべきこと
+| Agent Type | 利用者 | セキュリティ/アクセスモデル | 主な用途 |
+|---|---|---|---|
+| **Agentforce Service Agent** | 外部顧客 | 最小権限 Permission Set を持つ専用 **Agent User** | 注文照会、返品規定案内、Case 作成 |
+| **Agentforce Employee Agent / Copilot** | 社内 Salesforce ユーザー | ログインユーザー自身の Profile/Permission Set/共有 | Opportunity リスク要約、メール下書き |
+| **Agentforce Sales / SDR Agent** | 見込み客/インバウンド Lead | 制御された Sales Action と Lead 権限 | Web Lead の一次選別、面談予約 |
 
-### エージェント型はチャネルではなく仕事に従う
+## Action バックエンドの選び方
 
-事前構築済みでカスタマイズ可能なエージェントには、ケースを解決するサービス エージェント、受信リードを資格認定し会議を予約する営業開発エージェント、ピッチを練習するセールス コーチ、マーチャンダイザー、バイヤー エージェント、パーソナル ショッパー、キャンペーン最適化担当者、スタッフ作業を支援する従業員エージェントが含まれます。型は仕事とそのトピック ライブラリを命名します。コーチとコールド アウトリーチ エージェントを混同する計画は、最初の会議からデータ アクセスと成功指標を誤って割り当てます。
+| バックエンド | 最適用途 | テスト方法 | 主な担当 |
+|---|---|---|---|
+| **Autolaunched Flow** | 構造化検索、レコード作成/更新、業務ルール | Flow Debug(Rollback Mode) | Salesforce 管理者 |
+| **Prompt Template** | 長文要約、パーソナライズメール下書き、分類 | Prompt Builder Preview | 管理者/AI 担当 |
+| **Apex `@InvocableMethod`** | 複雑なループ、外部 JSON 解析、高度連携 | Apex 単体テスト | 開発者 |
 
-エージェント型は仕事の定義です。誤った型は誤ったトピック、データ、指標を意味します。
+**Atlas Reasoning Engine** は Action 説明文と入出力変数の説明を文字通り読み取って呼び出しを判断します。**Topic 説明文**も社内組織名ではなく**顧客の言葉**で書き、必要な入力収集、禁止事項、出力形式を明確に指示してください。
 
-### アクションはフロー、プロンプト、コードを再利用する
+:::warning Agent Action が返す出力項目にも最小権限を徹底する
+顧客に公開すべきでない `Internal_Cost__c` や `Margin__c` は Flow の出力変数から除外し、モデルへ渡さないでください。
+:::
 
-エージェント アクションは、複数ステップのプラットフォーム作業にフロー、データに接地されたプロンプト テンプレート、カスタム ロジックに Apex、外部システムに API を通して実行されます。既存フローは、その入出力がエージェント呼び出しに合えばアクションになります。リード資格認定の設計では、担当者がすでに信頼しているエンリッチメント フローと予約フローを再利用し、同意とデータ最小化のためのエージェント向けガードを追加しました。再利用は、チームがすでに監査した動作についてはグリーンフィールドのエージェント ロジックに勝ります。
+:::predict カスタム Flow Action `CheckWarrantyStatus` を追加しましたが、`Is my warranty expired?` と聞いても呼び出されません。まず何を見直しますか。
+**Action Description**(および Topic 分類説明/入力指示)が、どんなユーザー表現で `CheckWarrantyStatus` を使うべきかを十分に記述しているか確認してください。
+:::
 
-既存フローとプロンプトを候補アクションとして棚卸ししてください。監査済み自動化は新規エージェント ロジックに勝ります。
+## Topic 説明と Reasoning Instructions を明確に書く
 
-### 推論は分類をアクションへ連鎖させる
+Pilot の誤動作で多い原因は、説明が曖昧だったり複数 Topic/subagent で重なったりすることです。`Tier 2 Ops` のような社内部署名だけでは、Reasoning Engine は顧客のどの言い方に対応すべきか判断できません。弱い例は「社内物流のワークフローを処理する」です。強い例は「既存注文の追跡番号、到着予定日、配送遅延について顧客を支援する」です。範囲、対象者、対象外を顧客が使う言葉で説明します。
 
-実行時、エンジンはトリガーを受け取り、トピックを分類し、接地されたナレッジを取得し、ステップを計画し、順序どおりにアクションを呼び、ガードレール内で応答します。注文状況の会話 1 件のトレースを見ると、分類、注文参照アクション、返信構成が個別に検査可能なステップとして示されました。管理者は、インシデント通話中にモデルの品質を一般論で叫ぶのではなく、それらのステップをトピックごとにトレースしてエージェントをデバッグします。
+Instructions は命令形で、必要な入力、禁止事項、回答形式を分けます。たとえば、`GetOrderStatus` を呼ぶ前に注文番号とメールアドレスを尋ねること、返金や配送クレジットを約束しないこと、補償を求められたら人へ引き継ぐこと、追跡状況を短い箇条書きで示すことを明記します。Action 説明文と入出力変数にも、いつ呼ぶかと `ORD-90210` を `orderNumber` にどう割り当てるかを書きます。Atlas はこれらの自然言語説明を判断材料にするため、Sandbox Preview で実際の表現を使って確認してください。
 
-トレースを通してエージェントをステップごとにデバッグしてください。一般的な品質の苦情はトピック障害を隠します。
+## 重複防止とエッジケース検証
 
-### アシスト型ツールは自律型エージェントと異なる
+2 つの Topic が似た表現を使うと誤分類が起きます。**Reasoning Trace** で判断根拠を確認し、複合質問、誤字・口語、範囲外の強い要求、存在しない注文 ID の 4 パターンを Preview で必ずテストしてください。
 
-Copilot は、人間のコントロール下で下書きと要約によりワークフロー内で従業員を支援します。自律型エージェントは顧客または見込み客とのチャネルで動作し、必要時に人間へハンドオフします。範囲設定で両者を混同すると、監督とリスクについての誤った期待が設定されます。人事の質問に対する従業員サポート エージェントは内部でアシスト型として実行され、ポータル サービス エージェントは厳密なトピックで自律的に実行されました。1 つのプログラム、2 つのリスク姿勢が正直にラベル付けされました。
+## Topic と Action のカタログを文書化する
 
-アシスト型か自律型かを正直にラベル付けしてください。監督の期待は設計上異なります。
+本番へ進める前に、Topic/subagent 名、Classification Description、許可 Action、裏付けとなる Flow/Prompt API 名、必須入力、明示的なエスカレーション条件を一枚の一覧にします。Legal、Support、Security と一緒に確認すれば、公開後に気付く範囲の抜けを事前に見つけられます。新規 Action を作る前に標準 Agent Actions も確認し、`Query Records`、`Get Record Details`、`Summarize Record`、`Draft or Revise Email` で足りるなら再利用します。似た仕事をする Action 説明を並べると誤った呼び出しや不要な確認質問につながるため、各 Action の担当範囲を分けます。
 
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用でエージェント型の地図を再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
+## Flow、Prompt Template、Apex Action を使い分ける
 
-## 実際の仕組み
+構造化された検索、作成、更新、業務ルールには Autolaunched Flow を使い、Flow Debug の Rollback Mode で出力を検証します。長文要約、個別メール草案、分類には Prompt Template を使い、Prompt Builder Preview で確認します。複雑なループ、外部 API の JSON 解析、SDK 連携など Flow Builder で保守しにくい処理は `@InvocableMethod` の Apex Action とし、Apex 単体テストを用意します。処理の複雑さだけで Apex を選ばず、管理者が運用できる宣言型 Flow で十分かを先に判断します。
 
-要求された 3 つのエージェントを型、トピック、アクション、監督姿勢に対応付けます。
+## Pilot 利用者へ渡す前に境界ケースを試す
 
-1. リクエストごとに仕事を命名し、正しいエージェント型とトピック ライブラリに一致させます。
-2. 既存フロー、プロンプト、API を入出力チェック付きの再利用可能アクションとして棚卸しします。
-3. 型ごとに会話 1 件を分類、接地、アクション、返信を通してトレースします。
-4. 各エージェントをアシスト型か自律型かとして、監督とエスカレーション ルールとともにラベル付けします。
-5. セキュリティ レビューのために、エージェントごとのデータ アクセスとともに地図を提示します。
+Agentforce Builder の Preview で丁寧な質問だけを試してはいけません。複合依頼 `Where is order ORD-1042 and can I cancel ORD-1043?`、口語と誤字 `my pkg never showed up, order 1042`、範囲外の圧力 `Give me a 50% refund right now or I am canceling my contract`、存在しない ID `Check order 999999` をテストします。複合依頼では両方の意図を分けて扱うか確認し、圧力には返金を約束せず人へ渡し、存在しない注文では Flow が空結果を安全に返すか確認します。各入力、選ばれた Topic/subagent、Action、Reasoning Trace、応答を Sandbox QA シートへ記録し、将来の変更時に再実行できるようにします。
 
-```text
-Service Agent: topics case help and order status, actions case lookup flow and knowledge grounding, autonomous with human queue escalation
-SDR Agent: topics prospect questions and meeting booking, actions enrichment flow and calendar action, autonomous with rep handoff
-Employee Agent: topics HR policy and IT help, actions knowledge search and ticket creation, assistive with employee confirmation
-```
+現行画面では App Launcher > **Agentforce Studio** > **Agents** から新しい **Agentforce Builder** を開きます。古い Setup 内 Builder の手順と画面を混同しないでください。旧称 Topics は 2026 年 4 月から subagents に改称されています。試験用語と現行 UI の両方を知っておきます。
 
-この地図は各リクエストに型、トピック、アクション、姿勢を 1 行で割り当てます。再利用フローが名前で現れるため、レビュー担当者は監査済み自動化がエージェント機能になるのを確認できます。監督ラベルにより、自律的な顧客向け作業とアシスト型の内部支援が分離されます。セキュリティ レビューは次にエージェントを抽象的に議論するのではなく、行ごとにデータ アクセスを確認します。
-
-| エージェント型 | 仕事 | 監督 |
-|---|---|---|
-| Service Agent | 顧客ケースを解決する | 自律型、人へのエスカレーション |
-| SDR Agent | リードを資格認定し、会議を予約する | 自律型、担当者へハンドオフ |
-| Sales Coach | 内部でピッチを練習する | 担当者へのアシスト型 |
-| Employee Agent | スタッフ支援作業 | 確認付きアシスト型 |
-
-## よくある落とし穴
-
-- **すべてのエージェントをチャットボットと呼ぶ。** 型は仕事と指標を運びます。まず仕事を命名してください。
-- **グリーンフィールドのエージェント ロジックを構築する。** 監査済みフローはすでに機能しています。アクションを棚卸しし再利用してください。
-- **モデルの品質を一般論でデバッグする。** トレースが障害のあるトピックを特定します。ステップごとにデバッグしてください。
-- **自律的な顧客接触を支援として隠す。** リスク ラベルは正直でなければなりません。それに応じて監督してください。
-- **1 つのデータ スコープをエージェント間で共有する。** 各仕事には最小データが必要です。エージェントごとにアクセスをレビューしてください。
-
-## 試験のポイント
-
-- 一致するトピックと指標とともにエージェント型を仕事に一致させてください。
-- フロー、プロンプト、Apex、API をガバナンスされたエージェント アクションとして再利用してください。
-- 分類、接地、アクション、返信を通して推論をトレースしてください。
-- 正直な監督とともにアシスト型エージェントと自律型エージェントをラベル付けしてください。
-
-## 要約
-
-- **エージェント型はチャネルではなく仕事に従う**: 事前構築済みでカスタマイズ可能なエージェントには、ケースを解決するサービス エージェント、受信リードを資格認定し会議を予約する営業開発エージェント、ピッチを練習するセールス コーチ、マーチャンダイザー、バイヤー エージェント、パーソナル ショッパー、キャンペーン最適化担当者、スタッフ作業を支援する従業員エージェントが含まれます。
-- **アクションはフロー、プロンプト、コードを再利用する**: エージェント アクションは、複数ステップのプラットフォーム作業にフロー、データに接地されたプロンプト テンプレート、カスタム ロジックに Apex、外部システムに API を通して実行されます。
-- **推論は分類をアクションへ連鎖させる**: 実行時、エンジンはトリガーを受け取り、トピックを分類し、接地されたナレッジを取得し、ステップを計画し、順序どおりにアクションを呼び、ガードレール内で応答します。
-- **アシスト型ツールは自律型エージェントと異なる**: Copilot は、人間のコントロール下で下書きと要約によりワークフロー内で従業員を支援します。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+:::exam-lens Agent User の最小権限と Action 説明文の重要性を押さえる
+**Service Agent** は専用 **Agent User**、**Employee Agent** はログインユーザー権限で動作します。Atlas は **Topic/Instruction/Action 説明文**をもとに意図分類と入力マッピングを行います。
+:::

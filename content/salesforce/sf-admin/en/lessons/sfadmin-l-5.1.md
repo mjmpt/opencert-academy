@@ -22,82 +22,79 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Collaboration ticket: reducing internal email noise with governed Chatter groups
+A cross-functional launch team sends 90 internal "FYI" emails a week with large slide decks attached, burying decisions across ten inbox threads and leaving new hires with zero context. Leadership asks you to roll out **Chatter** feeds, **Public/Private/Unlisted Groups**, and **Feed Tracking** on Opportunities and Cases, while ensuring external customers never see confidential internal pricing notes.
+:::
 
-Teams collaborate in email threads nobody can find later, customer sensitive discussion leaks into a broad group, and executives ask why Chatter looks empty despite heavy daily use. The administrator separates internal collaboration from customer channels, tightens group membership, and tunes feed visibility, proving sensitive topics stay in the right rooms while project work gains a searchable home.
+## Choose the right Chatter Group visibility
 
-## What you need to know
+Chatter groups act as focused collaboration channels around projects, territories, or products. Selecting the right group access type upfront prevents accidental data exposure:
 
-### Feeds follow people, records, and groups
+| Group type | Who can find it? | Who can see posts & files? | Who can join? | Typical use case |
+|---|---|---|---|---|
+| **Public** | All internal users | All internal users | Any internal user (click Join) | Company announcements, Release Notes, Admin Tips |
+| **Private** | All internal users (name/description only) | Members only | Must request & be approved by owner/manager | Regional deal desk, HR onboarding cohort |
+| **Unlisted** | Members & users with `Manage Unlisted Groups` | Members only | Invite only | M&A review, executive incident response |
+| **Private (Allow Customers)** | Internal users (with orange customer badge) | Members (including invited external guests) | Invite only | Collaborating directly with a partner/agency |
 
-Chatter feeds stream posts attached to users, records, and groups. Record feeds keep discussion beside the work. Group feeds keep project conversation together. User feeds aggregate follows. Empty executive views often mean the executive follows few sources, not that collaboration stopped. The fix tuned follow recommendations and pinned critical groups instead of mandating posting quotas that produced noise.
+Always enable **Customer** access on a Private group **only** when your governance policy explicitly authorizes external collaboration, and display clear naming conventions (for example, `EXT: Acme Implementation`) so employees never mistake a customer-facing group for an internal-only channel.
 
-Empty feeds usually mean thin follows, not silent teams. Fix follows and pins before quotas.
+## Configure Feed Tracking deliberately on objects
 
-### Groups need membership discipline
+**Feed Tracking** (Setup > Feature Settings > Chatter > Feed Tracking) turns field updates on records like Opportunity and Case into real-time Chatter feed posts. Track high-signal decision fields (for example, `StageName`, `Amount`, `CloseDate`, `OwnerId`, and `Status`). Avoid enabling Feed Tracking on noisy automated fields like `Last_Sync_Timestamp__c` or internal scoring numbers, which flood the feed and cause users to mute notifications completely.
 
-Public groups welcome everyone in the org. Private groups restrict visibility to members. Group owners manage membership and content. The sensitive leak came from a public group created for convenience holding pricing discussion. Converting sensitive collaboration to private groups with owners and removing broad membership restored safety. Group purpose and audience belong in the group description so future members read the room correctly.
+Note the platform limit: Salesforce allows tracking **up to 20 fields per object** in Chatter Feed Tracking.
 
-Public groups are org visible announcements. Sensitive work needs private groups with owners.
+## Boost signal with @mentions, Topics, Streams, and Files
 
-### Profiles and permissions bound the room
+Train teams to use built-in Chatter habits instead of scattering context across chat apps and email:
 
-Chatter permissions on profiles and permission sets decide who can post, comment, create groups, and send messages. Removing create group rights from broad profiles while keeping posting rights stopped group sprawl without silencing collaboration. Customer visible sharing has separate controls and must never ride on internal group convenience. The administrator charted each permission against team needs before changing any profile.
+- **`@mentions`** notify specific users or an entire Chatter group (avoid `@mentioning` giant all-company groups for niche questions).
+- **Hashtag `#Topics`** categorize posts and records across objects (for example, `#Q3Launch` or `#SecurityReview`) so executives can follow a topic feed instead of checking twenty separate Opportunities.
+- **Chatter Streams** combine up to 25 followed records, people, and groups into one custom newsfeed (for example, a manager's `Top 10 Renewal Deals` stream).
+- **Salesforce Files** store attachments with version control and sharing permissions (prefer uploading a File once and sharing its link instead of emailing five separate copies of `Pricing_v4.pdf`).
 
-Posting rights and group creation rights are separate decisions. Chart them per team before tightening.
+## Govern moderation, retention, and archival
 
-### Moderation keeps signal above noise
+Even a healthy Chatter rollout needs lightweight admin guardrails:
 
-Group owners and moderators remove off topic posts, merge duplicate threads, and pin answers. Without moderation, feeds fill with questions answered in email instead. The governance fix named moderators for the ten largest groups, pinned onboarding answers, and reviewed flag queues weekly. Collaboration quality is a gardening habit, and the exam tests picking moderation over more features when feeds feel empty or noisy.
+- Assign **Group Owners and Managers** for every active Private and Unlisted group (always keep at least two owners so PTO or departures never strand a group).
+- Review **Group Archival** settings to auto-archive inactive project groups after a defined period (for example, 90 days of inactivity) while retaining history for search and compliance.
+- Remind users that **Chatter record feeds strictly respect record-level sharing**. A user can follow or see posts on an Opportunity only if they have access to that Opportunity via OWD, Role Hierarchy, Sharing Rules, or Teams.
 
-Unmoderated groups decay into noise. Name moderators and pin answers that stop repeat questions.
+:::warning External users in customer-enabled groups cannot see CRM records
+Inviting an external client to a **Private (Allow Customers)** Chatter group lets them see posts and files shared **inside that group only**. It does **not** grant them access to Accounts, Opportunities, Cases, or reports in your org. Still, teach reps never to paste confidential internal margins or competitor notes into customer-enabled groups.
+:::
 
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the Chatter governance cleanup and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
+:::predict A sales rep creates a **Private** Chatter group for `EMEA Legal Reviews` and posts a link to a confidential Opportunity record. A colleague who belongs to the group clicks the link and receives an Insufficient Privileges error. Why?
+Membership in a Chatter group grants access to posts inside the group, **not** to linked CRM records. The colleague must still have Read access to that Opportunity through the Salesforce sharing model (OWD, Role Hierarchy, Sharing Rules, or Opportunity Team).
+:::
 
-## How it works in practice
+## Launch Chatter with a focused pilot
 
-Tighten group privacy and permissions, then seed follows and pins so feeds show real work. Executives judge the result in their own feed, so the proof session uses an executive account rather than the administrator account that already follows everything.
+Pilot Chatter with one active project team and one deal-desk group before announcing it org-wide. Verify Feed Tracking generates readable updates on Opportunity stage changes, confirm `All with access` versus `Company only` visibility flags work as expected, and confirm email digest defaults (**Daily Digest** instead of **Every Post**) protect users from inbox overload.
 
-1. Audit the largest groups for purpose, privacy, audience, and owner coverage.
-2. Move sensitive discussion to private groups and correct broad memberships.
-3. Chart Chatter permissions per profile and remove group creation where sprawl hurts.
-4. Name moderators, pin repeat answers, and clear the flagged queue with owners.
-5. Verify executive feeds show followed groups and record discussion as a standard user.
+## Manage Chatter approvals, announcements, and mobile habits
 
-```sql
-SELECT Id, Name, Type, OwnerId FROM CollaborationGroup WHERE IsArchived = false LIMIT 15
-SELECT Id, Name, IsActive FROM User WHERE IsActive = true LIMIT 5
-SELECT ParentId, COUNT(Id) posts FROM FeedItem GROUP BY ParentId ORDER BY posts DESC LIMIT 10
-```
+Chatter groups integrate cleanly with daily operational workflows beyond ad-hoc discussions. Enable **Group Announcements** so project leads and support managers can pin time-sensitive notices (such as `"Planned ERP Maintenance Saturday 02:00 UTC"`) to the top of a group feed with a clear expiration date, preventing critical updates from scrolling out of sight.
 
-The queries map the collaboration estate. Groups list type and owner, exposing public groups holding sensitive work and ownerless groups drifting. Active users sample the audience. FeedItem groupings by parent show where discussion actually concentrates. Governance then follows evidence: privacy fixes target the exposed groups, moderation targets the busy ones, and follow tuning targets the empty executive view.
+Use **Chatter Polls** for quick asynchronous team decisions (such as picking a rollout window or voting on FAQ wording) instead of bouncing twenty reply-all emails across departments. When running a **Salesforce Mobile App** rollout, remind field reps that Chatter lets them dictate quick post-meeting notes straight onto an Opportunity feed from a parking lot, triggering `@mentions` to their Solutions Engineer immediately while details are still fresh.
 
-| Chatter part | Audience rule | Governance habit |
-|---|---|---|
-| Record feed | Follows record visibility | Post on the record of work |
-| Public group | Whole org can see | Announcements only |
-| Private group | Members only | Sensitive project work |
-| Profile permissions | Capability per team | Chart before tightening |
+During quarterly **Chatter governance audits**, check three areas: verify **Unlisted Groups** are reviewed only by authorized `Manage Unlisted Groups` admins for compliance, verify departed employees have been removed from Private group ownership so active members can always approve join requests, and confirm **File Storage** consumption trends stay well within org limits (since uploading large duplicate videos or decks eats storage quickly).
 
-## Common pitfalls
+## Coach teams on Chatter etiquette versus Email and Cases
 
-- **Discussing pricing in public groups.** Org visible means org visible. Private groups with owners for sensitive work.
-- **Mandating posts to fill feeds.** Quotas breed noise. Fix follows, pins, and moderation instead.
-- **Leaving large groups ownerless.** Membership and content drift. Name owners and moderators.
-- **Removing posting rights to stop sprawl.** Creation rights cause sprawl. Separate the permissions.
-- **Mixing customer channels with internal feeds.** Audiences differ legally. Separate controls explicitly.
+Clear working agreements keep Chatter valuable over the long term instead of becoming a second noisy inbox. Publish a concise one-page collaboration guide clarifying which tool wins for each job:
 
-## Exam focus
+- **Customer-facing issue or SLA ticket**: always log and reply inside a **Case** so Entitlements, Escalation Rules, and reporting capture the work.
+- **Internal deal strategy, executive approval context, or quick team update**: post on the **Opportunity** Chatter feed or a scoped **Private Chatter Group** using `@mentions` for direct action requests.
+- **Formal external policy document or versioned contract**: upload once to **Salesforce Files** and share the secure link inside Chatter or email rather than scattering outdated attachments.
+- **Action item with a clear owner and due date**: create a **Task** so it appears cleanly in Home Page reminders and Activity reports.
 
-- Place discussion on records, in private groups, or in public announcements deliberately.
-- Govern groups with owners, membership discipline, and pinned answers.
-- Separate posting, commenting, and group creation permissions per profile.
-- Tune follows and moderation when feeds look empty or noisy.
+Reviewing those four habits during new-hire onboarding dramatically reduces duplicate communication and preserves searchable institutional memory inside Salesforce.
 
-## Summary
+Schedule a quick semi-annual review with department managers to archive completed launch groups, remove inactive users from Private group ownership, and confirm Customer-enabled groups contain only currently active external partners. Clean group hygiene protects sensitive internal conversations while keeping search results crisp for new employees.
 
-- **Feeds follow people, records, and groups**: Chatter feeds stream posts attached to users, records, and groups.
-- **Groups need membership discipline**: Public groups welcome everyone in the org.
-- **Profiles and permissions bound the room**: Chatter permissions on profiles and permission sets decide who can post, comment, create groups, and send messages.
-- **Moderation keeps signal above noise**: Group owners and moderators remove off topic posts, merge duplicate threads, and pin answers.
-- Prove the end state as an affected user and record before and after values in the ticket.
+:::exam-lens Know Public, Private, Unlisted, and sharing boundaries
+Exam questions frequently compare **Public**, **Private**, **Unlisted**, and **Customer-enabled Private** Chatter groups. Remember: **Unlisted** groups require `Manage Unlisted Groups` for admins to see/manage; **Chatter Feeds** respect underlying **record sharing**; **Feed Tracking** supports up to **20 fields per object**; and **email digests** prevent notification fatigue.
+:::

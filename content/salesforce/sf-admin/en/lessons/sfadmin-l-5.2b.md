@@ -22,83 +22,77 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Enablement ticket: standardizing email templates and connecting Outlook/Gmail calendars
+Account executives send follow-up emails from Gmail and Outlook using outdated attachments and inconsistent pricing boilerplate. Managers ask you to centralize **Lightning Email Templates**, explain **Enhanced Email** and **Email Log** troubleshooting, and guide the selection between **Einstein Activity Capture** and the **Outlook/Gmail Integration** add-in so emails and calendar events sync cleanly into Salesforce.
+:::
 
-Reps send near identical customer emails with drifting wording, template folders nobody owns, and calendar sync that double books travelling staff. The administrator inventories templates by owner and approval state, fixes activity defaults per team, and repairs sync settings, then proves one templated customer email lands in the record history with correct wording.
+## Build reusable Lightning Email Templates in shared folders
 
-## What you need to know
+**Lightning Email Templates** let sales and support teams send consistent, personalized emails in seconds using **merge fields** (for example, `{{{Recipient.FirstName}}}` and `{{{Sender.Name}}}` using Handlebars Merge Language, HML). Organize templates inside **Public** or role-shared **Email Template Folders** (`Sales Discovery`, `Renewal Outreach`, `Support Resolutions`) so every rep pulls from one approved library rather than personal drafts.
 
-### Templates need owners and approval states
+When a user reports "I cannot see the new `Q3 Renewal` Email Template," verify two things in order: is the user's Profile or Permission Set granted **Access Lightning Email Templates**, and is the **Folder** containing that template shared with their User, Role, or Public Group (with at least `Viewer` access)?
 
-Email templates store approved wording with merge fields for personalisation. Unowned folders accumulate stale offers and legal risk. The inventory found a discontinued discount template still sending from a personal folder. Assigning owners, archiving stale templates, and locking approved wording for regulated messages ended the drift. Drafts stay with builders until approval promotes them for team use.
+Note the difference between **Classic Email Templates** (Text, HTML, Custom, Visualforce) and **Lightning Email Templates**: Classic templates still power legacy Workflow/Approval email alerts and Web-to-Case Auto-Response rules, whereas Lightning templates give reps drag-and-drop **Email Template Builder** support and HML merge fields right inside Lightning composers.
 
-Unowned templates send stale promises. Owner and approval state per template, always.
+## Connect email and calendars: Integration vs Einstein Activity Capture
 
-### Merge fields personalise without rewriting
+Admins frequently confuse **Outlook/Gmail Integration** with **Einstein Activity Capture (EAC)**. Understanding both helps you give stakeholders an accurate architecture recommendation:
 
-Template merge fields pull contact, account, and opportunity values into the message at send time. Wrong object merge fields produce blank or embarrassing output. Testing each template with sample records from the affected objects catches field faults before customers do. The discount template failure was a merge field pointing at a renamed field, invisible until the blank value reached a customer mailbox.
-
-Test templates with real sample records. Renamed fields break merges silently.
-
-### Activity settings shape daily defaults
-
-Org and personal activity settings control reminder behaviour, calendar display, and default subjects. Team defaults reduce setup variance for new starters. Personal overrides then respect individual working styles without breaking shared visibility. The double booking fault traced to sync settings differing per laptop after a tool change, fixed by publishing team defaults and retesting travelling calendars.
-
-Publish team activity defaults. Personal laptops drift into conflicting sync states.
-
-### Integrations extend reach with governed connections
-
-Calendar sync, email clients, and productivity connectors need licensed users, correct accounts, and tested flows in both directions. Ungoverned connections duplicate events and lose mail. The administrator tested create, edit, and delete in each direction with a test colleague pair before declaring sync healthy. Integration proof is a round trip, not a connected badge in settings.
-
-Prove integrations with round trip tests. Connected badges hide one way failures.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the template and integration governance and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Inventory templates, fix merge fields, publish activity defaults, and round trip test integrations. Each inventory row needs an owner answer before the fix list is trustworthy, because unowned folders are where stale customer wording hides for years in plain sight.
-
-1. Inventory every template folder with owner, approval state, and last used date.
-2. Archive stale templates and lock approved wording for regulated messages.
-3. Test merge fields on sample records and repair fields broken by renames.
-4. Publish activity and calendar defaults per team and resync travelling users.
-5. Send one templated email to a test contact and verify record history and wording.
-
-```text
-Template inventory columns: folder, template, owner, approval state, last used
-Test: first name, account name, opportunity amount merge fields on sample records
-Defaults: reminders on, activity subject defaults per team, calendar sharing per team
-Round trip: create event in connector, edit in Salesforce, delete in connector, verify no duplicates remain
-```
-
-The checklist is the governance artefact. Inventory columns force owner and approval answers per template. The merge test line names the exact sample fields that break after renames. The round trip line defines integration health as create, edit, and delete behaving in both systems. Teams signing this checklist stop rediscovering template drift at customer expense.
-
-| Artefact | Owner needed | Failure if unowned |
+| Feature | Outlook / Gmail Integration (Add-In) | Einstein Activity Capture (EAC) |
 |---|---|---|
-| Email template | Named owner plus approver | Stale offers keep sending |
-| Merge fields | Tested per object | Blank values reach customers |
-| Activity defaults | Team publisher | Laptop drift and double bookings |
-| Integration | Round trip tester | One way sync hides loss |
+| **How it works** | Side panel inside Outlook or Gmail | Automated background sync between Salesforce & Microsoft 365 / Google |
+| **User effort** | Manual click to log specific emails/events | Automatic capture of emails, Events, and Contacts |
+| **Where emails live** | Stored as Salesforce `EmailMessage` / `Task` records (standard reporting) | Stored in AWS (visible in Activity Timeline; check edition/reporting limits) |
+| **Best suited for** | Teams wanting selective, permanent CRM email records | Teams wanting zero-click calendar sync and automatic timeline capture |
 
-## Common pitfalls
+Because **Einstein Activity Capture** lets users define **Excluded Addresses** (for example, `@company.com` internal emails, HR threads, or personal banking domains), always configure org-wide exclusion lists **before** rolling out EAC so sensitive internal discussions never appear on customer Account timelines.
 
-- **Letting template folders grow ownerless.** Stale wording keeps sending. Inventory, own, and archive.
-- **Trusting merge fields after field renames.** Blanks reach customers. Test with sample records.
-- **Leaving activity defaults to laptops.** Sync states conflict. Publish team defaults.
-- **Declaring integrations healthy on connection badges.** Round trips expose one way faults. Test create, edit, delete.
-- **Locking all templates equally.** Drafts need freedom, regulated wording needs locks. Tier governance by risk.
+## Enable Enhanced Email for richer tracking
 
-## Exam focus
+Enabling **Enhanced Email** (Setup > Feature Settings > Sales > Enhanced Email) stores sent and received emails as full **`EmailMessage`** objects rather than bare `Task` rows. Benefits include full HTML formatting preservation, CC/BCC/sender header fields, attachments, thread linking, and accurate email-based reporting and Flow triggers.
 
-- Own and approve email templates with archived stale wording removed.
-- Test merge fields against sample records after every field rename.
-- Publish activity and calendar defaults per team.
-- Prove integrations with bidirectional round trip tests.
+## Troubleshoot email delivery with Email Logs and Deliverability
 
-## Summary
+When a user opens a ticket saying "Salesforce never sent my Auto-Response or Approval alert email," follow a three-step diagnostic sequence before blaming the Email Template:
 
-- **Templates need owners and approval states**: Email templates store approved wording with merge fields for personalisation.
-- **Merge fields personalise without rewriting**: Template merge fields pull contact, account, and opportunity values into the message at send time.
-- **Activity settings shape daily defaults**: Org and personal activity settings control reminder behaviour, calendar display, and default subjects.
-- **Integrations extend reach with governed connections**: Calendar sync, email clients, and productivity connectors need licensed users, correct accounts, and tested flows in both directions.
-- Prove the end state as an affected user and record before and after values in the ticket.
+1. **Check Deliverability** (Setup > Email > Deliverability): sandboxes default to **System email only** (or **No access**), blocking all user-triggered and automation emails until switched to **All email** during testing.
+2. **Verify SPF / DKIM / Email Relay**: spoofed `From` domains without proper DKIM signing or SPF alignment get silently quarantined by corporate mail servers.
+3. **Request an Email Log** (Setup > Email > Email Log Files): download CSV delivery logs covering up to the last 30 days (up to 7 days per request window) to see exact SMTP status codes (`250 OK`, `550 Relay denied`, or soft bounce errors) between Salesforce and the recipient's mail server.
+
+:::warning Sandbox refreshes reset Email Deliverability
+After every Sandbox creation or refresh, Salesforce resets **Deliverability** to **System email only** intentionally so test automations never email real customers. Remember to re-enable **All email** only when testing with safe internal or `.invalid` addresses.
+:::
+
+:::predict A sales manager enables **Einstein Activity Capture** for a team of ten reps, and immediately asks for a standard Salesforce **Tasks and Events** report counting every captured email from Outlook. Why might emails be missing from that standard report?
+Einstein Activity Capture automatically syncs emails onto the Activity Timeline, but historically stores captured email data outside standard Salesforce `Task`/`EmailMessage` storage (unless using newer sync modes configured for CRM storage). Check **EAC Activity Metrics** or standard **Enhanced Email / Outlook Integration** logging when full CRM-stored email reporting is strictly required.
+:::
+
+## Audit templates and sync settings quarterly
+
+Review Email Template folders once a quarter to archive outdated pricing language, confirm **DKIM** keys remain active, and check **EAC Sync Status** dashboards for users whose OAuth connections expired after a corporate password reset. Keeping integration health visible prevents silent gaps in customer timelines.
+
+## Govern Email-to-CRM compliance and Sender verification
+
+Before enabling sales reps to send automated or templated emails through Salesforce, confirm three security and compliance controls are active under **Setup > Email**:
+
+1. **Test and Verify Email Address**: Salesforce requires reps to verify their return email address before sending emails through Salesforce servers (preventing spoofed `From` headers).
+2. **Bounce Management**: enable **Activate bounce management** and **Return bounced emails to sender** so invalid customer email addresses are visibly flagged right on Lead and Contact records (`IsEmailBounced`), keeping marketing sender reputation healthy.
+3. **Compliance BCC**: for regulated industries (financial services, healthcare) that must archive every outbound CRM email into an external compliance vault, configure **Compliance BCC Email** so Salesforce silently copies every outbound message to the immutable archive address.
+
+For **Einstein Activity Capture (EAC)** rollouts, document clearly which **Sync Direction** applies to Contacts and Events (`Both Directions`, `Salesforce to Exchange/Google`, or `Exchange/Google to Salesforce`). Setting the wrong sync direction during a pilot can accidentally duplicate personal contacts inside a rep's corporate Outlook address book or overwrite clean Salesforce phone numbers.
+
+## Build a repeatable email troubleshooting runbook for the helpdesk
+
+Save Tier 1 admins hours of guesswork by posting a concise email delivery runbook inside your internal wiki:
+
+1. **Template missing from composer**: verify the user has **Access Lightning Email Templates** permission and at least `Viewer` access on the **Email Template Folder**.
+2. **Merge field renders blank**: check Field-Level Security (**FLS**) on the referenced field for the sending user, and confirm the target record actually has a value populated.
+3. **Automation email never arrived in sandbox**: check **Setup > Email > Deliverability** and confirm it is set to **All email** (not `System email only`).
+4. **External recipient reports missing message**: request an **Email Log File** for the affected date window, inspect the SMTP response code, and verify **SPF**, **DKIM**, and corporate **Email Relay** settings with your mail-ops team.
+5. **Sensitive internal thread synced to an Account**: add the internal domain or mailbox to **Einstein Activity Capture Excluded Addresses** and remove the stray synced item immediately.
+
+When rotating corporate mail-server relays or updating sender authentication records with your IT messaging team, coordinate a quick sandbox and production send test afterward using a verified external test inbox so automated Case acknowledgments, Lead notifications, and Approval Alerts stay out of spam folders.
+
+:::exam-lens Know Deliverability, Email Logs, and EAC exclusions
+Remember three staple exam scenarios: sandbox emails failing because **Deliverability** is `System email only`; pulling **Email Log Files** (7-day windows, up to 30 days back) to diagnose SMTP delivery; and configuring **EAC Excluded Addresses** so private/internal emails stay off customer timelines.
+:::

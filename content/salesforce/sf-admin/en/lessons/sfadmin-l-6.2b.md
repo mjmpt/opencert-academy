@@ -16,87 +16,89 @@ sources:
     title: "Practice Data and Analytics Management (Trailhead)"
     checked: 2026-12-11
     expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://help.salesforce.com/s/articleView?id=sf.rd_folders_share_enhanced.htm&language=en_US&type=5
+    title: "Share a Lightning Report or Dashboard Folder (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Share a Lightning Report or Dashboard Folder", "Open the folders list", "folder access level"]
+  - url: https://help.salesforce.com/s/articleView?id=sf.analytics_folder_access_chart.htm&language=en_US&type=5
+    title: "Compare Access Levels for Report and Dashboard Folders"
+    checked: 2026-12-23
+    expect: ["Compare Access Levels", "View reports or dashboards in the folder", "Share a folder"]
+  - url: https://help.salesforce.com/s/articleView?id=000331273&language=en_US&type=1
+    title: "Resolve common errors for Dashboard Components"
+    checked: 2026-12-23
+    expect: ["Data Not Available", "Common with Dynamic Dashboards"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Analytics ticket: executive dashboard shows different numbers to two regional directors
+Two regional VPs open the exact same **Sales Executive Dashboard** at 09:00 Monday. The US VP sees `$4.2M` in Open Pipeline, while the EMEA VP sees `$1.8M`, or an error saying "You don't have access to the source report." Meanwhile, leadership asks for the dashboard to refresh automatically every Monday morning and land in their inbox. You need to explain **Dynamic Dashboards vs Running Users**, configure **Dashboard Filters**, set up **Dashboard Subscriptions**, and verify source **Report Folder** access.
+:::
 
-A dashboard shows the company total to every regional manager who opens it, then shows stale numbers after refresh complaints pile up. The administrator investigates the running user, rebuilds the dashboard with dynamic visibility where needed, and documents refresh timing, so each viewer sees correct data at a known freshness.
+## Running User decides whose data the Dashboard displays
 
-## What you need to know
+Every Salesforce Dashboard pulls its data from underlying **source reports** and executes those reports under a single security context called **View Dashboard As** (the **Running User**). This choice is the single biggest driver of dashboard behavior and security:
 
-### Dashboards visualise underlying reports
+| "View Dashboard As" mode | Security context used | Who sees the same numbers? | Platform limit note |
+|---|---|---|---|
+| **Me** (fixed user) | Dashboard creator's access | Everyone with folder access sees the **creator's** view | Unlimited standard dashboards |
+| **Another person** (fixed user) | Named executive/service user | Everyone with folder access sees **that named user's** view | Breaks if that user is **deactivated** |
+| **The dashboard viewer** (**Dynamic Dashboard**) | Each **logged-in viewer's** own access | Each user sees **only rows they have access to** | Edition-capped (for example, 5 Enterprise / 10 Unlimited) |
 
-Dashboard components read reports and display charts, metrics, and tables around a theme. Component filters can narrow a shared report per viewer context. A dashboard is only as correct as its source reports, populations, and freshness. The scandal total traced to a source report without territory filters displayed under an admin running user, not to a chart fault. Fix the reports first, then the dashboard tells the truth in colour.
+Think carefully about the security impact before choosing a **System Administrator** as a fixed Running User on a widely shared dashboard. Even if OWD on Opportunities is `Private`, **a fixed Admin Running User shows aggregated data from every deal in the org** to anyone who can view that Dashboard Folder (though clicking into a source report still enforces the viewer's own record sharing).
 
-Dashboard faults usually live in source reports. Reconcile components to queries before styling.
+When executives explicitly ask "show me global totals for the board, no drill-down leakage," use a fixed Running User with an appropriate role. When regional managers need "only my region's pipeline inside one shared dashboard," use a **Dynamic Dashboard** (`View Dashboard As: The dashboard viewer`) so one dashboard serves every region securely without cloning five copies.
 
-### Running user decides visible rows
+## Add Dashboard Filters instead of cloning dashboards
 
-Each dashboard runs as a running user whose access determines data shown to all viewers. An admin running user shows the whole org to every viewer, which leaked totals between regions. Dynamic dashboards instead run as the logged in user, so each viewer sees only permitted rows. Choosing dynamic costs refresh control and edition considerations, while a fixed running user needs deliberate trust in every viewer. The choice is a security decision with a performance price tag.
+Rather than maintaining separate `US Pipeline`, `EMEA Pipeline`, and `APAC Pipeline` dashboards, add up to **3 Dashboard Filters** (for example, `Billing Country`, `Segment`, or `Fiscal Quarter`) onto a single master dashboard. Users pick a filter value at runtime and every compatible chart recalculates immediately.
 
-Running user is a security choice. Admin running users leak by design to all viewers.
+Remember one practical quirk with **Dashboard Filters**: you cannot combine **Dynamic Dashboards** with **Scheduled Refreshes / Email Subscriptions** for other users in the same straightforward way, because a Dynamic Dashboard has no single Running User to compute a shared cached snapshot. Each viewer gets fresh data computed for their own security context when they open it.
 
-### Refresh timing decides freshness trust
+## Subscriptions, Refreshes, and Folder separation
 
-Dashboards hold a last refreshed timestamp and update when refreshed by entitled users or on schedules where available. stale dashboards drive confident wrong decisions in monday meetings. The rebuild added visible refresh guidance on the dashboard description and a morning refresh habit for the leadership copy. Component level freshness notes beat hoping viewers guess that last weeks chart still rules the quarter.
+Users subscribe themselves (or admins subscribe recipients with the right permissions) to **Report Subscriptions** and **Dashboard Subscriptions** to receive scheduled email snapshots (for example, every Monday at 07:00). Note that To share either folder in Lightning Experience, open the Reports or Dashboards tab, select the folder view in the left panel, find the folder, open its actions menu, and choose **Share**. Salesforce stores **Dashboard Folders** separately from **Report Folders**:
 
-Publish freshness with the dashboard. Stale numbers users trust are worse than missing numbers.
+- A fixed Running User’s permissions determine dashboard data. A viewer with access to the Dashboard Folder may see a chart but receive **Data Not Available** when opening it if they lack access to the source report folder.
+- However, if that user clicks **"View Report"** to drill down into underlying rows, Salesforce checks **Report Folder** access and blocks them if the source report lives in a private or unshared folder.
+- On a **Dynamic Dashboard**, the viewer **must** have access to **both** the Dashboard Folder and the underlying source Report Folders, or widgets render access errors. In the folder share dialog, use **Can view**, **Can edit**, or **Can manage**. These correspond to Viewer, Editor, and Manager access. Also confirm the user has permission to run or edit the report. Folder access controls the folder and works with those user permissions.
 
-### Subscriptions deliver dashboards to inboxes
+:::warning Deactivating a fixed Running User breaks scheduled dashboards immediately
+As noted in User Lifecycle governance, never deactivate a senior leader or departed admin without first running a quick check for dashboards using them as the **Running User**. A dashboard whose Running User is inactive cannot refresh until reassigned to an active user.
+:::
 
-Dashboard subscriptions email snapshots to chosen recipients on schedules. Subscription recipients see the running user data regardless of their own access in some configurations, which needs the same security review as running user choice. The administrator audited subscription lists against regional boundaries and removed cross region subscribers. Delivery convenience never outranks row visibility rules.
+:::predict An admin builds a dashboard with **View Dashboard As** set to `The dashboard viewer` (Dynamic Dashboard) and saves it inside the shared `Sales Leadership` Dashboard Folder. When regional reps open it, two charts fail to load with an insufficient access error. Why?
+On a **Dynamic Dashboard**, each viewer runs the underlying source reports under their own permissions. Those reps either lack `Viewer` access to the **Report Folder** holding those two source reports, or lack Read access to the underlying custom object/fields queried by those reports.
+:::
 
-Audit subscription recipients like running users. Mail leaks exactly like screen leaks.
+## Audit dashboards quarterly for freshness and limits
 
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the dashboard running user fix and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
+Once per quarter, review your active **Dynamic Dashboard** count against your edition limit (retiring unused drafts so teams stay under the cap), verify every fixed Running User is an active account (or dedicated reporting persona), and confirm stale dashboards that have not been viewed in 6 months are archived into a `Z_Archive` folder.
 
-## How it works in practice
+## Design dashboards executives actually read
 
-Rebuild the leadership dashboard with secure running user choice and published freshness rules. Two regional managers open the same dashboard side by side at the end, because row separation proof needs both sessions visible together for the sign off.
+Technical correctness gets you halfway; clear visual layout ensures leaders actually use the dashboard during forecast meetings. Follow three simple layout rules when building Lightning Dashboards:
 
-1. Reconcile each dashboard source report against its query before touching charts.
-2. Replace the admin running user with dynamic dashboards per region where appropriate.
-3. Audit subscription recipients against territory visibility rules.
-4. Publish refresh timing and owner guidance on the dashboard description.
-5. Verify the same dashboard as two regional managers and confirm row separation.
+- **Answer one question per row**: place top-level KPI **Metric** and **Gauge** tiles across Row 1 (`Open Pipeline`, `Win Rate %`, `Closed Won YTD`), trend **Line/Column** charts across Row 2, and operational drill-down **Lightning Tables** on Row 3.
+- **Limit components thoughtfully**: a clean dashboard with **6 to 9 components** loads quickly and tells one cohesive story. If leaders ask for 20 charts covering both Sales and Support, split them into two focused dashboards.
+- **Show consistent units and reference dates**: add a concise **Component Subtitle** (for example, `Converted USD | Current Fiscal Quarter`) so no regional director compares EUR against USD or QTD against YTD by mistake.
 
-```sql
-SELECT OwnerId, COUNT(Id) deals, SUM(Amount) pipeline FROM Opportunity WHERE IsClosed = false GROUP BY OwnerId ORDER BY pipeline DESC LIMIT 10
-SELECT StageName, SUM(Amount) pipe_by_stage FROM Opportunity WHERE IsClosed = false GROUP BY StageName LIMIT 10
-```
+Note also how **Joined Reports** behave on dashboards: a Joined Report can feed a single dashboard chart component (displaying up to one combined metric/grouping view), though it cannot feed every widget type such as complex Lightning Tables with mixed unrelated columns. Keep dashboards backed primarily by **Summary** and **Matrix** source reports for maximum flexibility.
 
-The queries are the dashboard truth test. Pipeline by owner shows what a dynamic dashboard should show each manager for their territory. Pipeline by stage without owner filtering shows what the old admin running user leaked to everyone. Comparing the two result sets explains the scandal total in one screen. Chart building follows only after running user and source report questions close.
+## Troubleshoot stale numbers and missing dashboard widgets
 
-| Dashboard choice | Viewer sees | Use when |
-|---|---|---|
-| Fixed running user | That users permitted rows | Trusted leadership audience |
-| Dynamic dashboard | Own permitted rows only | Regional managers self serve |
-| Admin as running user | Org wide rows for everyone | Almost never publicly |
-| Subscription mail | Running user snapshot | Recipients audited like viewers |
+When an executive opens a dashboard and pings the admin channel saying "this number is wrong," diagnose in four quick steps before editing any chart:
 
-## Common pitfalls
+1. **Check the "As of" refresh timestamp**: fixed-user dashboards display cached snapshots from the last refresh until someone clicks **Refresh** or the next scheduled run completes.
+2. **Check the "View Dashboard As" Running User**: confirm whether the dashboard uses a fixed Running User or **Dynamic Dashboard** (`The dashboard viewer`), and check if any Dashboard Filter is currently selected.
+3. **Click "View Report" on the questionable chart**: compare the chart's grouped total directly against the underlying source report's **Show Me** scope, **Date** range, and **Filters**.
+4. **Verify Folder Sharing and Object FLS**: if a Dynamic Dashboard shows an access error on one tile only, check that viewer's access to that specific source **Report Folder** and the fields displayed in that report.
 
-- **Trusting charts over source reports.** Components inherit report faults. Reconcile sources first.
-- **Running dashboards as admin for convenience.** Totals leak to every viewer. Choose dynamic or trusted fixed users.
-- **Hiding refresh timing.** Stale dashboards mislead confidently. Publish freshness and ownership.
-- **Subscribing cross region managers casually.** Mail leaks like screens. Audit recipients by territory.
-- **Troubleshooting viewers instead of running users.** Row mismatches follow running user choice. Check it first.
+Documenting your fix and verifying as the affected executive closes reporting escalations with zero guesswork.
 
-## Exam focus
-
-- Reconcile dashboard components to underlying report queries first.
-- Choose running users as security decisions, dynamic where rows must separate.
-- Publish refresh timing, freshness, and dashboard ownership.
-- Audit subscription recipients against visibility rules.
-
-## Summary
-
-- **Dashboards visualise underlying reports**: Dashboard components read reports and display charts, metrics, and tables around a theme.
-- **Running user decides visible rows**: Each dashboard runs as a running user whose access determines data shown to all viewers.
-- **Refresh timing decides freshness trust**: Dashboards hold a last refreshed timestamp and update when refreshed by entitled users or on schedules where available.
-- **Subscriptions deliver dashboards to inboxes**: Dashboard subscriptions email snapshots to chosen recipients on schedules.
-- Prove the end state as an affected user and record before and after values in the ticket.
+:::exam-lens Master Running User vs Dynamic Dashboard rules
+Exam scenarios almost always test three facts: **Fixed Running User** lets everyone see that user's data on the dashboard (watch out for Admin oversharing); **Dynamic Dashboard** (`The dashboard viewer`) enforces each viewer's own sharing and has strict **edition limits**; and **Dynamic Dashboards cannot be scheduled** for shared email snapshots to others.
+:::

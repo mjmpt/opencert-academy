@@ -22,82 +22,102 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Data quality ticket: stopping duplicate Contacts from marketing imports
+Sales reps report seeing three separate Contact records for the same VP of Engineering at Acme Corp, splitting email threads, Tasks, and Campaign responses across all three copies. Every time marketing uploads a trade-show CSV, more duplicates appear. You need to configure **Matching Rules** and **Duplicate Rules** to catch both exact email matches and fuzzy name-plus-company matches, choose **Allow** versus **Block** behavior, and set up **Duplicate Record Sets** and **Merge** cleanup for existing records.
+:::
 
-After the merger load, sales sees two accounts for flagship customers, contacts split across both, and reports double count revenue. The administrator tunes matching rules, merges the worst duplicates under governance, and blocks casual re-creation at entry. The cleanup protects opportunities attached to losing records by reparenting them before any merge completes.
+## Matching Rules define "what counts as a duplicate"
 
-## What you need to know
+Salesforce Duplicate Management splits data quality into two distinct building blocks:
 
-### Matching rules define sameness
+1. **Matching Rule**: defines the **comparison logic** (which fields are compared, using **Exact** or **Fuzzy** matching algorithms, plus **Match Blank Fields** settings).
+2. **Duplicate Rule**: defines the **action taken** when a Matching Rule flags a record (Allow with Alert/Report vs Block, on **Create** and/or **Edit**, plus any **Conditions** such as bypassing rules for a trusted Integration User).
 
-Duplicate matching rules compare fields such as name, email, phone, and website with fuzzy settings for spelling variation. Exact rules miss typos. Loose rules flag distinct customers who share generic names. The tuned set matched on normalised email for contacts and normalised account name plus website for accounts, with fuzzy thresholds reviewed against known duplicate pairs from the merger file.
+Think of the Matching Rule as the *detector* and the Duplicate Rule as the *enforcer*. You can reuse one Matching Rule across multiple Duplicate Rules (for example, alerting human reps while silently flagging records during API imports).
 
-Matching criteria encode what sameness means. Tune them against known pairs, not wishes.
-
-### Duplicate rules act at entry and on demand
-
-Rules can block saves that create duplicates or warn and allow with logging. Blocking suits customer objects where splits corrupt revenue. Warning suits early adoption while teams learn. Running rules on demand over existing records finds the backlog the merger created. The backlog report sized the cleanup at 340 account pairs, which set the merge marathon schedule realistically.
-
-On demand runs size the backlog. Entry rules stop the backlog regrowing.
-
-### Merges need child record governance
-
-Merging accounts reparent related opportunities, contacts, notes, and activities to the winning record and deletes the loser. Attachments and custom children follow rules per object. Merging without checking open opportunities strands ownership conversations. The administrator merged in revenue order with owners notified, verifying child counts on the winner after each batch and keeping a pre merge export for reversal questions.
-
-Merges move children. Verify counts on winners and warn owners before batches.
-
-### External IDs prevent duplicate regrowth
-
-Upsert keys and unique fields stop the same customer reappearing from the next import. Entry duplicate rules catch human creates. Together they close both doors the merger opened. Reporting then joins on single customer records, and revenue stops double counting. Data quality is a maintained state, and the exam tests the pair of controls together rather than either one alone.
-
-External ID upserts plus entry rules close both duplicate doors. One alone leaks.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the duplicate cleanup programme and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Tune matching, merge the backlog under governance, and block regrowth at entry and import. Owners verify their flagship pairs before each batch, because a wrong merge discovered after reparenting costs far more than a delayed batch ever would.
-
-1. Run matching rules on demand and size duplicate pairs per object.
-2. Tune criteria against known merger pairs and review false positive samples.
-3. Merge backlog in revenue order with child counts verified per winner.
-4. Enable entry duplicate rules with block or warn settings per object risk.
-5. Confirm flagship accounts are single and revenue reports no longer double count.
-
-```sql
-SELECT Name, COUNT(Id) dup_count FROM Account GROUP BY Name HAVING COUNT(Id) > 1 ORDER BY dup_count DESC LIMIT 15
-SELECT Email, COUNT(Id) dup_count FROM Contact WHERE Email != null GROUP BY Email HAVING COUNT(Id) > 1 LIMIT 15
-SELECT Id, Name, AnnualRevenue FROM Account WHERE Name LIKE '%Northwind%' LIMIT 10
+```oca-walkthrough
+{
+  "id": "sfadmin-l-6-1b-dup-rule-pipeline",
+  "mode": "flow",
+  "platform": "Salesforce Duplicate Management",
+  "title": "Matching Rule and Duplicate Rule evaluation flow",
+  "caption": "How Salesforce evaluates incoming records on Create/Edit, checks Matching Rules, and executes Allow/Alert/Report or Block actions.",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce is a trademark of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "nodes": [
+    {"id": "save", "label": "Record Create / Edit", "sub": "UI, API, or Import"},
+    {"id": "cond", "label": "Duplicate Rule Conditions", "sub": "Optional bypass logic"},
+    {"id": "match", "label": "Matching Rule", "sub": "Exact & Fuzzy scoring"},
+    {"id": "action", "label": "Alert / Report / Block", "sub": "Duplicate Record Set"}
+  ],
+  "steps": [
+    {"label": "1. Save Triggered", "note": "A rep creates a Contact in the UI or Data Loader upserts a trade-show CSV row.", "activeNodes": ["save"]},
+    {"label": "2. Evaluate Conditions", "note": "Salesforce checks optional Duplicate Rule conditions (for example, skip if Profile = Data Migration).", "activeNodes": ["cond"]},
+    {"label": "3. Run Matching Rule", "note": "The active Matching Rule compares Email (Exact), First/Last Name (Fuzzy), and Account Name to produce a match score.", "activeNodes": ["match"]},
+    {"label": "4. Take Action", "note": "Depending on configuration, Salesforce either Blocks the save or Allows it with an Alert and logs a Duplicate Record Set for steward review.", "activeNodes": ["action"]}
+  ]
+}
 ```
 
-The queries find duplication numerically. Account name groupings with counts above one list the split customers. Contact email groupings find people duplicated across surviving accounts. The Northwind sample proves the flagship now resolves to one account with one revenue figure. Merge governance then works from these lists, and owners verify their flagship pairs before batches run.
+## Choose Allow, Alert, and Report versus Block deliberately
 
-| Control | Acts when | Best setting |
-|---|---|---|
-| Matching rule | Comparison definition | Tuned on known pairs |
-| Duplicate rule block | Entry of new duplicates | Customer revenue objects |
-| Merge | Backlog cleanup | Revenue order with owner notice |
-| External ID upsert | Import loads | Stable governed key |
+| Duplicate Rule action | User experience on save | Creates Duplicate Record Set? | Best used when |
+|---|---|---|---|
+| **Block** | Save rejected immediately; shows matching records | No (record never saved) | High-confidence unique keys (exact `Email` on Contact) |
+| **Allow + Alert + Report** | Warning banner shown, user can click Save anyway | Yes | Fuzzy matches where legitimate exceptions occur (common names) |
+| **Allow + Report (no Alert)** | Silent save; background audit entry logged | Yes | Automated imports or Data Loader runs where alerts clutter UX |
 
-## Common pitfalls
+Always test a new **Matching Rule** in **Allow + Report** mode first for one or two weeks before switching it to **Block**. Aggressive fuzzy rules frequently produce false positives (such as flagging two legitimate employees who share the same last name at a huge enterprise Account). Checking generated **Duplicate Record Sets** via a custom report type shows your true precision before blocking sales reps from saving deals.
 
-- **Setting fuzzy matching loose without review.** Distinct customers merge wrongly. Sample pairs before enabling.
-- **Merging without child checks.** Opportunities strand on losers. Verify reparenting counts per winner.
-- **Blocking entry before users learn.** Warnings teach first. Tighten to block once habits form.
-- **Cleaning duplicates without upsert keys.** Imports regrow the backlog. Pair cleanup with keys.
-- **Merging silently.** Owners lose records without warning. Notify and export before batches.
+## Cross-object matching and sharing settings
 
-## Exam focus
+Duplicate Rules can even match **across objects** (for example, matching a newly entered **Lead** against an existing **Contact** or **Account** so SDRs do not cold-email an active customer).
 
-- Define sameness with matching rules tuned on known duplicate pairs.
-- Run rules on demand to size backlogs before merging.
-- Merge under governance with child record verification per winner.
-- Block regrowth with entry rules and external ID upserts together.
+Pay close attention to the **Record-Level Security** setting inside each Duplicate Rule:
 
-## Summary
+- **Enforce sharing rules**: the matching alert only lists duplicate records that the saving user already has permission to view.
+- **Bypass sharing rules**: detects duplicates across the entire org even if the user lacks Read access to the matching record, **without** exposing private field values of the hidden record. For private-OWD orgs where two regional teams accidentally prospect the same company, **Bypass sharing rules** prevents hidden duplication cleanly.
 
-- **Matching rules define sameness**: Duplicate matching rules compare fields such as name, email, phone, and website with fuzzy settings for spelling variation.
-- **Duplicate rules act at entry and on demand**: Rules can block saves that create duplicates or warn and allow with logging.
-- **Merges need child record governance**: Merging accounts reparent related opportunities, contacts, notes, and activities to the winning record and deletes the loser.
-- **External IDs prevent duplicate regrowth**: Upsert keys and unique fields stop the same customer reappearing from the next import.
-- Prove the end state as an affected user and record before and after values in the ticket.
+## Clean up existing duplicates with Potential Duplicates and Merge
+
+For duplicates that already exist in your org, place the **Potential Duplicates** component on Account, Contact, and Lead Lightning Record Pages. Sales reps and data stewards can click **View Duplicates**, select up to **three** records side by side, choose the surviving master record and winning field values, and click **Merge**.
+
+During a Salesforce **Merge**, child records (Opportunities, Cases, Activities, Notes, Attachments) are automatically reparented onto the surviving master record, while losing records move into the **Recycle Bin** for 15 days.
+
+:::warning Duplicate Rules evaluate only after Matching Rules are activated
+Creating a new Matching Rule leaves it in `Inactive` status. Wait for Salesforce to finish activating and generating match keys on existing records (you receive an email notification when ready) before activating the dependent Duplicate Rule.
+:::
+
+:::predict An organization uses `Private` OWD on Accounts. A West Coast rep tries to create an Account for `GlobalTech Inc.`, which already exists and is owned by the East Coast team. With the Duplicate Rule set to **Enforce sharing rules**, what happens?
+The Duplicate Rule fails to detect the existing East Coast Account for the West Coast rep because sharing rules hide it from them, allowing the duplicate to be created. Switching the rule's Record-Level Security setting to **Bypass sharing rules** detects org-wide duplicates without leaking private record details.
+:::
+
+## Build a quarterly data quality scorecard
+
+Combine **Report** logging from Duplicate Rules with a simple dashboard showing `Open Duplicate Record Sets`, `Top Duplicate Sources`, and `Contacts Missing Email`. Pair that with **Validation Rules** for formatting (like requiring valid phone/email formats or state codes) so clean data enters once and stays clean.
+
+## Understand fuzzy matching, Match Blank Fields, and API impacts
+
+When tuning custom **Matching Rules**, test every field combination against realistic messy CSV inputs before turning on `Block`:
+
+- **Exact vs Fuzzy algorithms**: use **Exact** on unique keys such as `Email`, `Tax_ID__c`, or `DUNS_Number__c`. Use **Fuzzy** (`First Name`, `Company Name`, `Street`) to catch typos, nicknames (`Bob` vs `Robert`), and legal suffix differences (`Inc.` vs `Incorporated`).
+- **Match Blank Fields**: leave **Match Blank Fields** unchecked on optional fields like `Phone` or `Website`; otherwise two completely unrelated Contacts that both happen to have a blank phone number score artificially closer together as duplicates.
+- **Matching Rule activation delay**: on orgs holding hundreds of thousands of Accounts or Contacts, Salesforce computes match keys asynchronously in the background when activating a new Matching Rule. Plan activation outside peak import windows.
+
+Finally, remind integration teams how **Duplicate Rules** interact with API clients. When a Duplicate Rule is set to **Block**, Data Loader and REST integrations receive a `DUPLICATES_DETECTED` error on matching rows (unless the rule's Conditions explicitly exclude the Integration User Profile or API clients send the `DuplicateRuleHeader.allowSave` option). Setting **Allow + Report** for bulk migration users keeps migrations moving smoothly while flagging potential duplicates cleanly inside `DuplicateRecordSet` reports for data stewards to review.
+
+## Train data stewards on safe Account and Contact merges
+
+Technology stops most incoming duplicates, but human judgment handles tricky historical merges safely. Establish a lightweight weekly **Duplicate Steward** routine reviewing newly logged **Duplicate Record Sets**:
+
+- Confirm **which record survives as master** (usually the older record linked to active Contracts, Invoices, or ERP External IDs).
+- Compare conflicting `Phone`, `Email`, `BillingAddress`, and `OwnerId` values carefully before clicking **Merge** so you never overwrite a newer verified customer phone number with an older bounced value.
+- Remember that **merging Accounts or Contacts can trigger Validation Rules and Flows** on the surviving record, and check **Field History** and **Related Lists** afterward to verify Opportunities, Cases, and Activities reparented cleanly.
+- If a rep ever merges two records by mistake, remember the losing record sits in the **Recycle Bin for 15 days**, though restoring child relationships manually requires the original backup details.
+
+Combining Duplicate Rules, clear stewardship playbooks, and periodic dashboards keeps CRM trust high across sales and support.
+
+Review `DuplicateRecordSet` exception rates monthly with Marketing Ops and Sales Ops so newly introduced web forms or partner feeds get tuned upstream at the source instead of flooding stewards with recurring cleanup work.
+
+:::exam-lens Separate Matching Rules from Duplicate Rules
+Exam questions regularly test the distinction: **Matching Rules** specify *how* records are compared (Exact vs Fuzzy); **Duplicate Rules** specify *what happens* (Allow/Alert/Report vs Block, Enforce vs Bypass sharing rules). Remember Salesforce merges up to **3 records at a time** natively and keeps losing records in the Recycle Bin for 15 days.
+:::

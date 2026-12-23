@@ -22,82 +22,65 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Audit ticket: records missing from global search after a bulk data migration
+Two hours after a Sunday night migration imported 45,000 legacy Warranty records into a custom object, support agents report that typing a warranty serial number into Global Search returns zero results. One agent suspects the migration dropped the data. Meanwhile, a security reviewer notices that a newly onboarded contractor can suddenly locate sensitive Account notes through search results they never saw before. You must determine whether records are missing from the org, missing from the search index, disabled for search, or newly exposed by sharing rules.
+:::
 
-Two companies merged their Salesforce orgs into one production org. Users from the acquired firm report that global search misses their legacy object, date formats differ between teams sitting together, and currency symbols appear wrong on quotes. An audit finding asks the administrator to document every org wide default that differs from the new company standard and to fix the defaults without breaking the records each team already created.
+## How Salesforce global search balances speed, relevance, and security
 
-## What you need to know
+Salesforce Global Search does not run a full table scan every time a user types a keyword. Instead, it maintains an asynchronous, tokenized **search index** across searchable objects and fields. When a record is created or updated through the UI, API, or bulk load, Salesforce queues that record for indexing so searches return results in milliseconds.
 
-### Defaults apply at creation, then records keep their values
+Two independent gates govern whether a user sees a record in Global Search results:
 
-A new record inherits org and user defaults at the moment it is created. Changing a default later does not rewrite existing records, which is why merged orgs contain mixed currencies and locales long after settings change. The audit therefore splits into two lists: defaults to fix for future records and existing records to cleanse deliberately. Reports that mix old and new formats need data fixes, not hope that a settings change will rewrite history.
+1. **Searchability and indexing**: the object must have Search Status enabled (on custom objects, the **Allow Search** checkbox on the object definition in Object Manager), the specific field type must be searchable (for example, formula fields and encrypted fields with deterministic/probabilistic rules have specific search restrictions), and the record must have been indexed since creation or edit.
+2. **Record access (sharing)**: Global Search **strictly enforces the Salesforce sharing model**. It never returns a record that the searching user cannot view through Organization-Wide Defaults (OWD), Role Hierarchy, Sharing Rules, Teams, or Manual Sharing.
 
-Write the two lists separately. Settngs fixes are instant. Record fixes need a data plan with counts.
-
-### Search coverage is an object level decision
-
-Each object has a searchable setting that governs whether its records appear in global search. Custom objects created for internal tracking sometimes arrive with search disabled, while standard objects users expect are always present. During the merger the legacy object was present in the database and visible in reports yet absent from search, which filled the ticket queue. Enabling search restores discovery, and the administrator confirms the index has caught up before declaring the fix complete.
-
-A record visible in a list view but absent from search points at the object search setting, then at index timing.
-
-### Locale and language defaults follow the user, with org guidance
-
-New users receive locale and language defaults from the org provisioning path, then personal settings override them. Grouping users by subsidiary and checking their actual locale values finds the pattern faster than interviewing everyone. Date format, number format, and time zone are locale driven. Interface language is a separate user choice. Recording both values per affected user prevents fixing dates for users whose real complaint was labels in another language.
-
-Collect locale and language as two columns. Mixed tickets usually mean two different settings share one complaint thread.
-
-### Audits need a baseline export before the fix
-
-Exporting the affected user rows and the currency table before changing anything gives the change window a measurable before state. After the fix, the same export proves which defaults moved and which records were intentionally left alone. Auditors accept exports plus dated screenshots. They rarely accept memory. Keep the baseline file with the ticket so a reviewer can recount the affected population without asking the administrator again.
-
-Export first, change second, export again. The pair of files is the audit evidence.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the merger defaults audit and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Run the merger audit and fix org wide defaults without rewriting history by accident.
-
-1. Export users with locale, language, and time zone values for the acquired subsidiary.
-2. Export CurrencyType rows and the fiscal year definition as the baseline.
-3. Enable search for the legacy object and confirm a known record appears in global search.
-4. Correct locale defaults for the affected users and leave existing record currencies untouched.
-5. Re-export both tables and attach the before and after pair to the audit ticket.
-
-```sql
-SELECT Id, Name, LocaleSidKey, LanguageLocaleKey, TimeZoneSidKey FROM User WHERE IsActive = true
-SELECT QualifiedApiName, IsSearchable FROM EntityDefinition WHERE QualifiedApiName IN ('LegacyOrder__c', 'Account', 'Opportunity')
-SELECT Id, IsoCode, ConversionRate FROM CurrencyType WHERE IsActive = true
-```
-
-The three queries give the audit its evidence. User rows carry locale, language, and time zone as separate fields, which separates date complaints from label complaints. EntityDefinition shows whether the legacy object is searchable. CurrencyType rows prove which rates were live before defaults changed. In a real org the administrator exports these rows to CSV and keeps the files. The queries here are the shape of that export.
-
-| Finding | Fix layer | Records need cleansing |
+| Search symptom | First layer to inspect | Typical root cause |
 |---|---|---|
-| Dates in wrong format for one team | User locale values | No, display only |
-| Legacy object missing from search | Object searchable setting | No, index catches up |
-| Quotes in mixed currencies | Currency defaults for new records | Yes, per record decision |
-| Labels in wrong language | User language setting | No, interface only |
+| No user (even Admin) can find a custom object in Global Search | Object Manager > Object Details | **Allow Search** is disabled on the custom object |
+| Records imported minutes ago are absent, older records appear | Import timestamp & record detail URL | Search indexing backlog after a large bulk data load |
+| Admin finds the record, but a standard user gets zero results | Sharing Settings, Role Hierarchy, Sharing Rules | The standard user lacks Read access to that record |
+| User finds records by Name, but not by a custom Serial Number field | Field type & External ID / Search settings | Unsearchable field type (such as formula field) |
+| Newly onboarded contractor finds unexpected records via search | Sharing Rules, Public Groups, Permission Sets | Overly broad sharing rule or `View All` permission |
 
-## Common pitfalls
+When diagnosing a "missing data" ticket from Global Search, always check a known record ID directly in the browser URL (or via a SOQL query as an administrator) before assuming the migration failed. Proving the record exists in the database immediately separates an indexing or search-configuration problem from a data-loss incident.
 
-- **Expecting settings changes to rewrite records.** Defaults govern new records. Existing rows keep their values.
-- **Merging locale and language into one fix.** Dates and labels are separate user settings with separate fixes.
-- **Enabling search and declaring victory instantly.** Confirm a known record through global search as a standard user.
-- **Skipping the baseline export.** Without before values the audit cannot prove what changed.
-- **Touching currencies during a locale fix.** Currency changes need finance. Locale fixes do not. Keep scopes separate.
+## Configure Search Settings and Search Layouts
 
-## Exam focus
+Under **Setup > Search > Search Settings**, administrators control org-wide search behaviors such as **Document Content Search**, **Auto-Complete**, **Search Optimization** (limiting results to records owned by the user in specific large objects), and the **Number of Search Results Displayed per Object**. Tuning result limits helps busy service desks find the right Case or Account on the first screen without scrolling through irrelevant matches.
 
-- Audit org wide defaults with exports before changing them.
-- Separate locale, language, time zone, and currency in every finding.
-- Fix search settings at object level and verify through global search.
-- Plan record cleansing separately from default changes.
+For each object, **Search Layouts** (configured inside Object Manager > Search Layouts) decide which columns display in Global Search results, lookup dialogs, and list view action buttons. Putting `Serial Number`, `Account`, and `Status` as the first three columns on the custom Warranty object saves agents from clicking into five identically named records during a live phone call. You can also configure **Lookup Filters** on lookup fields to restrict which records users can select (for example, showing only Active Accounts on new Orders), keeping bad associations out of transactional data while respecting searchability.
 
-## Summary
+Remember that custom objects created without a custom tab do not appear in the standard navigation bar, and if **Allow Search** was left unchecked during object creation, the object is completely invisible to Global Search regardless of permissions or tabs. Turning **Allow Search** on triggers indexing for the object, though large existing datasets take time to backfill.
 
-- **Defaults apply at creation, then records keep their values**: A new record inherits org and user defaults at the moment it is created.
-- **Search coverage is an object level decision**: Each object has a searchable setting that governs whether its records appear in global search.
-- **Locale and language defaults follow the user, with org guidance**: New users receive locale and language defaults from the org provisioning path, then personal settings override them.
-- **Audits need a baseline export before the fix**: Exporting the affected user rows and the currency table before changing anything gives the change window a measurable before state.
-- Prove the end state as an affected user and record before and after values in the ticket.
+## Understand Einstein Search enhancements
+
+In modern Lightning Experience orgs, **Einstein Search** powers personalization, instant results as you type, and actionable search results (showing quick actions directly in the preview panel on hover). Personalization boosts records the user owns, recently viewed, or collaborates on frequently, and filters results automatically based on the user's geographic or pipeline context.
+
+Crucially, Einstein Search personalization changes **ranking**, not **security**. A rep may notice a colleague's records appearing higher than before after collaborating on an Opportunity, or a contractor may discover records they technically always had Read access to under a broad `Public Read Only` OWD. Never treat a surprise search result as a search-engine bug; audit the underlying sharing configuration right away.
+
+:::warning Bulk loads introduce temporary search indexing lag
+Importing tens of thousands of records via Data Loader can cause a short delay before every new record appears in Global Search. Advise migration stakeholders to verify record counts through reports, list views, or SOQL queries immediately after a load rather than relying on Global Search within the first few minutes.
+:::
+
+## Pair search audits with Organization-Wide Defaults checks
+
+The contractor finding in the brief is a textbook security audit lesson. When a user reports seeing records in search that "should be hidden," trace access from the foundation upward:
+
+1. Check **Setup > Security > Sharing Settings** for the object's **Organization-Wide Defaults (OWD)**. If Account or Warranty OWD is `Public Read Only` or `Public Read/Write`, every internal user with object Read permission can locate those records through search, list views, and reports.
+2. Check whether the user's **Profile** or assigned **Permission Sets** grant `View All` on the object or `View All Data` system-wide. Those permissions bypass record-level sharing completely.
+3. Review **Public Group** membership and **Sharing Rules** to verify the contractor was not accidentally added to an `All Internal Users` rule or an overly broad regional group.
+
+:::predict An administrator imports 200 new `Warranty__c` records and immediately searches for one record's serial number in Global Search with no results. Using the record's 18-character ID in the URL opens the record cleanly, and an admin confirms `Allow Search` is checked. Why might search still return zero results?
+Either the search index has not finished processing the newly imported records yet, or the serial number field is a non-searchable type (such as a formula field) that Global Search ignores even when the record itself is indexed.
+:::
+
+## Run a repeatable locale and search verification checklist
+
+Whenever a regional launch or bulk data migration completes, document a two-perspective verification pass in the change ticket. First, confirm as a System Administrator that `Allow Search` is enabled, Search Layouts display key distinguishing columns, and total record counts match the migration log. Second, log in as a representative standard user (and separately as a restricted contractor or partner user) to confirm expected records appear cleanly in Global Search, sensitive records stay hidden, and columns render in the user's correct locale format.
+
+Keeping object search settings, Search Layouts, and OWD baselines documented together turns unpredictable "data vanished" or "data leaked" tickets into quick, structured audits.
+
+:::exam-lens Search respects sharing and requires Allow Search
+On the exam, whenever a user cannot find a custom object record in Global Search, check three things in order: is **Allow Search** enabled on the custom object, is the queried field searchable (and indexed), and does the user have Read access via the sharing model? Conversely, if a user finds records they should not see, fix OWD, Sharing Rules, or `View All` permissions rather than disabling search.
+:::

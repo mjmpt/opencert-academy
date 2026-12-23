@@ -5,6 +5,7 @@ exams:
     vendor: Salesforce
     name: "Salesforce Certified Platform Administrator"
     code: "to confirm (the exam guide read on 2026-12-11 states no code; the credential was formerly Salesforce Certified Administrator, ADM-201)"
+    archetype: cloud-ops
     version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
     target_for_content: true
     version_notes: "The current outline adds an Agentforce section at 8% and weights Data and Analytics Management highest at 17% (exam guide, read 2026-12-11). Content follows that outline only."

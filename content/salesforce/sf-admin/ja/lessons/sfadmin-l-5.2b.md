@@ -1,88 +1,98 @@
 ---
 id: sfadmin-l-5.2b
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-5.2]
 lang: ja
-title: "メール テンプレート、アクティビティ設定、生産性統合"
-summary: "メール テンプレート、アクティビティとカレンダーの設定、生産性統合を、コンプライアンスを壊さずにガバナンスします。"
+title: "Email Template、Activity 設定、および生産性連携"
+summary: "Lightning Email Template、Enhanced Email、EAC と Outlook/Gmail 連携比較、Deliverability、Email Log 調査を解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief イネーブルメントチケット: Email Template の標準化と Outlook / Gmail カレンダー連携
+アカウントエグゼクティブが Gmail や Outlook から古い添付資料と不統一な価格定型文でフォローアップメールを送っています。マネージャーから、**Lightning Email Template** を中央管理し、**Enhanced Email** と **Email Log** による切り分け手順を整理したうえで、メールと予定を Salesforce へきれいに同期するため **Einstein Activity Capture** と **Outlook / Gmail Integration** アドインの選択指針を示すよう依頼されました。
+:::
 
-担当者は文言が漂移するほぼ同一の顧客メールを送信し、テンプレート フォルダーは誰も所有せず、カレンダー同期は出張中のスタッフを二重予約します。管理者はテンプレートを所有者と承認状態ごとに棚卸しし、チームごとにアクティビティの既定値を修正し、同期設定を修復し、次にテンプレート化された顧客メール 1 件が正しい文言でレコード履歴に着地することを証明します。
+## 共有フォルダで再利用可能な Lightning Email Template を作る
 
-## 押さえておくべきこと
+**Lightning Email Template** を使うと、営業やサポートチームが Handlebars Merge Language(HML)の**差し込み項目**(例: `{{{Recipient.FirstName}}}`、`{{{Sender.Name}}}`)を用いて一貫したパーソナライズメールを数秒で送れます。テンプレートは **Public** またはロール共有された **Email Template Folders**(`Sales Discovery`、`Renewal Outreach`、`Support Resolutions`)に整理し、個人下書きではなく承認済みライブラリを使わせましょう。
 
-### テンプレートには所有者と承認状態が必要である
+ユーザーから「新しい `Q3 Renewal` Email Template が見えない」と報告されたら、Profile または Permission Set に **Access Lightning Email Templates** 権限があるか、そして対象テンプレートを含む **Folder** がその User、Role、または Public Group に少なくとも `Viewer` 権限で共有されているかの 2 点を順に確認します。
 
-メール テンプレートは、パーソナライゼーションのための差し込み項目を持つ承認済み文言を保存します。所有者のいないフォルダーは古いオファーと法務リスクを蓄積します。棚卸しでは、個人フォルダーから依然として送信されている廃止された割引テンプレートが見つかりました。オーナーの割り当て、古いテンプレートのアーカイブ、規制対象メッセージに対する承認済み文言のロックにより漂移が終わりました。下書きは、承認がチーム利用へ昇格させるまで構築者とともに留まります。
+なお **Classic Email Template**(Text、HTML、Custom、Visualforce)はレガシーの Workflow / Approval メールアラートや Web-to-Case 自動応答で引き続き使われる一方、**Lightning Email Template** はドラッグ＆ドロップの **Email Template Builder** と Lightning 作成画面での HML 差し込みに対応するという違いを押さえておいてください。
 
-所有者のいないテンプレートは古い約束を送信します。テンプレートごとに常にオーナーと承認状態が必要です。
+## メール・カレンダー連携: Integration アドインと Einstein Activity Capture
 
-### 差し込み項目は書き直さずにパーソナライズする
+管理者は **Outlook / Gmail Integration** と **Einstein Activity Capture(EAC)** を混同しがちです。両者の違いを理解して、関係者へ正確なアーキテクチャ提案を行いましょう。
 
-テンプレートの差し込み項目 (merge fields) は、送信時に Contact、Account、商談の値をメッセージに取り込みます。誤ったオブジェクトの差し込み項目は空白または恥ずかしい出力を生むため、影響を受けたオブジェクトのサンプル レコードで各テンプレートをテストすることで、顧客より前にフィールド障害が検出されます。割引テンプレートの失敗は、名前変更されたフィールドを指す差し込み項目であり、空白値が顧客メールボックスに届くまで不可視でした。
-
-テンプレートは実際のサンプル レコードでテストしてください。名前変更されたフィールドは差し込みを静かに壊します。
-
-### アクティビティ設定が日々の既定値を形作る
-
-組織と個人のアクティビティ設定は、リマインダー動作、カレンダー表示、既定の件名を制御します。チームの既定値により、新規入社者のセットアップのばらつきが減ります。個人の上書きは次に、共有の可視性を壊さずに個人の働き方を尊重します。二重予約の障害は、ツール変更後にノート PC ごとに異なる同期設定にたどり、チームの既定値を公開し、出張カレンダーを再テストすることで修正されました。
-
-チームのアクティビティ既定値を公開してください。個人のノート PC は競合する同期状態へ漂流します。
-
-### 統合はガバナンスされた接続でリーチを広げる
-
-カレンダー同期、メール クライアント、生産性コネクタには、ライセンスを持つユーザー、正しいアカウント、両方向でテストされたフローが必要です。ガバナンスされていない接続はイベントを重複させ、メールを失います。管理者は同期が健全であると宣言する前に、テスト同僚のペアで各方向の作成、編集、削除をテストしました。統合の証明は往復であり、設定内の接続バッジではありません。
-
-統合は往復テストで証明してください。接続バッジは一方向の失敗を隠します。
-
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用でテンプレートと統合のガバナンスを再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
-
-## 実際の仕組み
-
-テンプレートを棚卸しし、差し込み項目を修正し、アクティビティ既定値を公開し、統合を往復テストします。各棚卸し行には修正リストが信頼できるものになる前にオーナーの回答が必要です。所有者のいないフォルダーこそ、古い顧客文言が何年も目の前に隠れている場所だからです。
-
-1. すべてのテンプレートフォルダーを、オーナー、承認状態、最終使用日とともに棚卸しします。
-2. 古いテンプレートをアーカイブし、規制対象メッセージに対する承認済み文言をロックします。
-3. サンプル レコードで差し込み項目をテストし、名前変更で壊れたフィールドを修復します。
-4. チームごとにアクティビティとカレンダーの既定値を公開し、出張ユーザーを再同期します。
-5. テスト用 Contact にテンプレート化メールを 1 件送信し、レコード履歴と文言を検証します。
-
-```text
-Template inventory columns: folder, template, owner, approval state, last used
-Test: first name, account name, opportunity amount merge fields on sample records
-Defaults: reminders on, activity subject defaults per team, calendar sharing per team
-Round trip: create event in connector, edit in Salesforce, delete in connector, verify no duplicates remain
-```
-
-このチェックリストがガバナンスの成果物です。棚卸し列により、テンプレートごとにオーナーと承認の回答が強制されます。差し込みテスト行は、名前変更後に壊れる正確なサンプル フィールドを特定します。往復行は統合の健全性を、両システムで振る舞う作成、編集、削除として定義します。このチェックリストに署名するチームは、顧客の犠牲でテンプレートの漂移を再発見することを止めます。
-
-| 成果物 | 必要なオーナー | 所有されていない場合の失敗 |
+| 特徴 | Outlook / Gmail Integration(アドイン) | Einstein Activity Capture(EAC) |
 |---|---|---|
-| メール テンプレート | 名前付きオーナーと承認者 | 古いオファーが送信され続ける |
-| 差し込み項目 | オブジェクトごとにテスト済み | 空白値が顧客に届く |
-| アクティビティ既定値 | チームの公開者 | ノート PC の漂移と二重予約 |
-| 統合 | 往復テスター | 一方向同期が損失を隠す |
+| **動作方式** | Outlook / Gmail 内のサイドパネル | Salesforce と Microsoft 365 / Google 間の自動バックグラウンド同期 |
+| **ユーザー手間** | 特定メールや予定を手動クリックで記録 | メール、予定、連絡先の自動キャプチャ |
+| **メール保存先** | Salesforce の `EmailMessage` / `Task`(標準レポート可) | AWS 上に保管(Activity Timeline に表示。エディション・レポート制限に注意) |
+| **適したチーム** | 選択的かつ恒久的な CRM メール記録を求めるチーム | ゼロクリックの予定同期と自動タイムライン記録を求めるチーム |
 
-## よくある落とし穴
+**Einstein Activity Capture** では **Excluded Addresses**(例: `@company.com` の社内メール、人事スレッド、個人銀行ドメイン)を設定できるため、機密の社内議論が顧客 Account タイムラインに載らないよう展開**前に**必ず組織全体の除外リストを構成してください。
 
-- **テンプレート フォルダーを所有者なしで成長させる。** 古い文言が送信され続けます。棚卸しし、所有し、アーカイブしてください。
-- **フィールド名変更後に差し込み項目を信頼する。** 空白が顧客に届きます。サンプル レコードでテストしてください。
-- **アクティビティ既定値をノート PC に任せる。** 同期状態が競合します。チームの既定値を公開してください。
-- **接続バッジで統合が健全であると宣言する。** 往復により一方向の障害が明らかになります。作成、編集、削除をテストしてください。
-- **すべてのテンプレートを均等にロックする。** 下書きには自由が必要で、規制文言にはロックが必要です。リスクごとにガバナンスを階層化してください。
+## Enhanced Email を有効化して追跡精度を高める
 
-## 試験のポイント
+**Enhanced Email**(Setup > Feature Settings > Sales > Enhanced Email)を有効にすると、送受信メールが簡素な `Task` 行ではなく完全な **`EmailMessage`** オブジェクトとして保存されます。HTML 書式保持、CC/BCC/送信者ヘッダー項目、添付ファイル、スレッドリンク、高精度なメールベースレポートと Flow トリガーが利用できるようになります。
 
-- 古い文言のアーカイブとともにメール テンプレートを所有し承認してください。
-- フィールド名の変更のたびに、サンプル レコードに対して差し込み項目をテストしてください。
-- チームごとにアクティビティとカレンダーの既定値を公開してください。
-- 双方向の往復テストで統合を証明してください。
+## Email Log と Deliverability でメール配信トラブルを切り分ける
 
-## 要約
+ユーザーから「Salesforce から Auto-Response や承認アラートメールが届かない」とチケットが上がったら、Email Template を疑う前に次の 3 ステップを順に確認します。
 
-- **テンプレートには所有者と承認状態が必要である**: メール テンプレートは、パーソナライゼーションのための差し込み項目を持つ承認済み文言を保存します。
-- **差し込み項目は書き直さずにパーソナライズする**: テンプレートの差し込み項目は、送信時に Contact、Account、商談の値をメッセージに取り込みます。
-- **アクティビティ設定が日々の既定値を形作る**: 組織と個人のアクティビティ設定は、リマインダー動作、カレンダー表示、既定の件名を制御します。
-- **統合はガバナンスされた接続でリーチを広げる**: カレンダー同期、メール クライアント、生産性コネクタには、ライセンスを持つユーザー、正しいアカウント、両方向でテストされたフローが必要です。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+1. **Deliverability を確認**(Setup > Email > Deliverability): Sandbox は既定で **System email only**(または **No access**)になっており、テスト時に **All email** へ切り替えるまでユーザー操作や自動化のメールがすべてブロックされます。
+2. **SPF / DKIM / Email Relay を確認**: 適切な DKIM 署名や SPF 整合のない送信ドメインは、企業メールサーバー側で静かに隔離されます。
+3. **Email Log を取得**(Setup > Email > Email Log Files): 過去最大 30 日分(1 回の要求につき最大 7 日幅)の CSV 配信ログをダウンロードし、`250 OK` や `550 Relay denied` など Salesforce と受信側サーバー間の正確な SMTP ステータスを確認します。
+
+:::warning Sandbox リフレッシュで Email Deliverability はリセットされる
+Sandbox の作成やリフレッシュのたびに、テスト自動化が実顧客へ誤送信しないよう Salesforce は意図的に **Deliverability** を **System email only** へ戻します。安全な社内アドレスや `.invalid` アドレスで検証するときだけ **All email** へ戻してください。
+:::
+
+:::predict 営業マネージャーが 10 名のチームに **Einstein Activity Capture** を有効化し、直後に Outlook から取り込まれた全メールを数える標準の **Tasks and Events** レポートを求めました。なぜ標準レポートからメールが欠ける可能性があるのでしょうか。
+Einstein Activity Capture は Activity Timeline へ自動同期しますが、従来は取り込んだメールデータを標準の Salesforce `Task` / `EmailMessage` ストレージ外へ保管します(CRM ストレージ向けに構成された新しい同期モードを使用する場合を除く)。完全な CRM 保存ベースの評価レポートが必須なら、**EAC Activity Metrics** または **Enhanced Email / Outlook Integration** 記録を確認してください。
+:::
+
+## テンプレートと同期設定を四半期ごとに監査する
+
+四半期に一度 Email Template フォルダを点検して古い価格文言をアーカイブし、**DKIM** キーが有効のままか確認し、**EAC Sync Status** ダッシュボードでパスワード変更後に OAuth 接続が切れたユーザーを把握します。連携健全性を可視化しておけば顧客タイムラインの欠損を防げます。
+
+## Email-to-CRM コンプライアンスと送信者検証を統治する
+
+営業担当に Salesforce 経由で自動・テンプレートメール送信を許可する前に、**Setup > Email** で 3 つのセキュリティ・コンプライアンス制御が有効か確認してください。
+
+1. **メールアドレスのテストと確認**: なりすまし `From` ヘッダーを防ぐため、Salesforce サーバー経由で送信する前に返信先アドレスの確認が必須です。
+2. **Bounce Management**: **Activate bounce management** と **Return bounced emails to sender** を有効化し、無効な顧客メールアドレスを Lead / Contact 上(`IsEmailBounced`)で可視化して送信者レピュテーションを守ります。
+3. **Compliance BCC**: すべての送信 CRM メールを外部コンプライアンス保管庫へ保存する必要がある規制業界(金融・医療など)では、**Compliance BCC Email** を構成して全送信メールを自動コピーします。
+
+また **Einstein Activity Capture(EAC)** 展開時には、連絡先と予定の **Sync Direction**(`Both Directions`、`Salesforce to Exchange/Google`、`Exchange/Google to Salesforce`)を明確に文書化してください。誤った同期方向を選ぶと個人連絡先の重複や Salesforce の正しい電話番号の上書きにつながります。
+
+## ヘルプデスク向けの再現可能なメール切り分けランブックを作る
+
+Tier 1 管理者の当て推量をなくすため、社内 Wiki に簡潔な配信トラブルシュート手順を掲載しましょう。
+
+1. **作成画面にテンプレートが出ない**: **Access Lightning Email Templates** 権限と **Email Template Folder** の `Viewer` 以上アクセスを確認。
+2. **差し込み項目が空になる**: 送信ユーザーの該当項目 **FLS** と対象レコードの実値を確認。
+3. **Sandbox で自動メールが届かない**: **Setup > Email > Deliverability** が `System email only` ではなく **All email** か確認。
+4. **外部受信者に届かない**: 対象期間の **Email Log File** を取得して SMTP 応答コードを読み、**SPF**、**DKIM**、**Email Relay** をメール運用チームと確認。
+5. **機密の社内スレッドが Account へ同期された**: 社内ドメインやメールボックスを **EAC Excluded Addresses** に追加し、混入項目を直ちに削除。
+
+IT メッセージングチームとメールリレー更新や送信認証変更を行った後は、検証済み外部テスト受信箱を使って Sandbox と本番で素早く送信テストを行い、Case 受領メールや承認アラートが迷惑メールフォルダに落ちないことを確認してください。
+
+:::exam-lens Deliverability、Email Log、EAC 除外設定を押さえる
+試験で定番の 3 シナリオは、**Deliverability** が `System email only` で Sandbox メールが飛ばない問題、**Email Log Files**(1 回 7 日幅・過去 30 日まで)による SMTP 診断、そして私的・社内メールを顧客タイムラインから外す **EAC Excluded Addresses** です。
+:::

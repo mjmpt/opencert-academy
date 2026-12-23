@@ -16,89 +16,133 @@ sources:
     title: "Practice Data and Analytics Management (Trailhead)"
     checked: 2026-12-11
     expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1
+    title: "Salesforce Certified Platform Administrator Exam Guide (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Version: Exam questions align to Summer ’25", "Agentforce: 8%"]
+  - url: https://help.salesforce.com/s/articleView?id=000386954&language=en_US&type=1
+    title: "Unable to Add, Edit, Reorder or Delete Steps in an Active Salesforce Approval Process (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Clone the existing Approval Process", "deactivated"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.core_actions_recall_approval_submission.htm&language=en_US&type=5
+    title: "Recall Approval Submission Action (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Recall Approval Submission", "In Progress"]
+  - url: https://help.salesforce.com/s/articleView?id=approvals_create_recordeditability.htm&language=en_US&type=0
+    title: "Specify Who Can Edit Locked Records in a Classic Approval Process (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Modify All Records", "assigned approver and admins"]
+  - url: https://help.salesforce.com/s/articleView?id=approvals_create_submitters.htm&language=en_US&type=0
+    title: "Specify Who Can Submit Records to a Classic Approval Process (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Allow submitters to recall approval requests", "submitters can recall their approval requests"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.automate_automated_approvals_considerations_migrating_from_legacy_approval_processes.htm&language=en_US&type=5
+    title: "Considerations for Migrating from Approval Processes (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Approval Admin system permission", "in-progress approval"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Governance ticket: multi-tier discount approvals with locked Opportunity records
+Sales reps occasionally request discounts above 15% on enterprise renewals. Today, approvals happen over Slack messages, leaving zero audit trail for finance auditors and allowing reps to edit the discount field *after* a VP approves it. You need to build a two-step **Approval Process** (Manager approves 15% to 25%; VP of Sales also approves >25%), lock records while pending approval, and add clear **Email Templates** and date-based **SLA tracking formulas**.
+:::
 
-Discount approvals arrive at the wrong manager, approved deals keep draft pricing until someone retypes it, and a days open formula turns negative overnight for another region. The administrator rebuilds approval routing from amount criteria, adds final approval field updates, and rewrites the date formula with explicit day handling tested across regions.
+## Anatomy of a Salesforce Approval Process
 
-## What you need to know
+This lesson describes the **Classic Approval Process** model used in the Summer ’25 exam guide. Salesforce also documents **Flow Approval Processes**, a distinct newer workflow model. Do not copy Classic process controls, record-lock behavior, or recall settings into a Flow Approval Process without checking that process type’s documentation.
 
-### Approval processes route by criteria
+An **Approval Process** automates structured sign-off with complete audit history (`ProcessInstance` / Approval History related list). Every Approval Process moves through four distinct phases:
 
-An approval process defines entry criteria, approval steps with approvers, and final or recall actions. Amount thresholds route large discounts to finance while small ones stop at managers. Selection method and approver assignment decide whether one approver or any approver suffices. The wrong manager fault traced to criteria reading the owner manager field after a reorg, not to step design. Criteria fields need the same lifecycle reviews as roles.
-
-Criteria fields rot with reorganisations. Review routing fields whenever managers move.
-
-### Final approval actions close the loop
-
-Approval steps can update fields on approve, reject, or final approval, locking the approved values into the record. Without final actions, humans retype approved pricing and drift returns. The rebuild stamped approved discount and price book on final approval, and the quote flow read stamped values only. Approval behaviour users can verify on the record beats email folklore about what finance agreed in a thread.
-
-Stamp approved values on final approval. Downstream steps must read stamps, not memory.
-
-### Date formulas handle days deliberately
-
-Date and datetime formulas differ around time zones and partial days. TODAY minus a date field counts whole days between dates. Datetime differences need care with NOW and regional offsets. The negative days fault came from comparing a datetime in one zone to a date in another. Rewriting with explicit date extraction and testing records across regions fixed the ageing report that support staffing depends on.
-
-Dates and datetimes are different instruments. Test ageing formulas across representative regions.
-
-### Approvals and flows share governance
-
-Modern orgs route some approvals through flows while legacy processes still run others. Mixed estates confuse owners about which tool owns a decision. The administrator inventoried active processes and flows by object action, named one owner per decision, and documented escalation paths. Governance prevents double approvals where a flow and a process both stamp the same field with different values during the same save.
-
-One decision, one owning tool. Inventory flows and processes by object action together.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the approval routing rebuild and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Rebuild discount approval routing with final stamps and region tested date formulas.
-
-1. Inventory active approval processes and flows per object with owning tools named.
-2. Repoint criteria to current manager fields and test routing at threshold boundaries.
-3. Add final approval field updates stamping discount and price book values.
-4. Rewrite the days open formula with explicit date handling and regional tests.
-5. Run one approval from submission to quote and verify stamps and ageing values.
-
-```text
-Approval entry: Amount > 100000 AND DiscountPct__c > 0.15
-Steps: direct manager, then finance approver queue
-Final action: stamp ApprovedDiscount__c and ApprovedPriceBook__c, lock pricing fields by validation
-Date formula: TODAY()-DATEVALUE(CreatedDate) with regional test records
+```oca-walkthrough
+{
+  "id": "sfadmin-l-7-2b-approval-process",
+  "mode": "flow",
+  "platform": "Salesforce Approvals",
+  "title": "Multi-step Approval Process lifecycle",
+  "caption": "How an Opportunity moves through entry criteria, initial record lock, sequential approval steps, and final actions.",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce is a trademark of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "nodes": [
+    {"id": "entry", "label": "Entry Criteria", "sub": "Discount > 15%"},
+    {"id": "init", "label": "Initial Submission", "sub": "Lock record + Pending"},
+    {"id": "steps", "label": "Approval Steps", "sub": "Manager -> VP Sales"},
+    {"id": "final", "label": "Final Actions", "sub": "Approved / Rejected"}
+  ],
+  "steps": [
+    {"label": "1. Check Entry Criteria", "note": "When a rep clicks Submit for Approval (or a Flow submits it), Salesforce checks Entry Criteria (e.g., Discount__c > 0.15).", "activeNodes": ["entry"]},
+    {"label": "2. Initial Submission Actions", "note": "Salesforce locks the record from editing (default), sets Approval_Status__c = Pending, and notifies the first approver.", "activeNodes": ["init"]},
+    {"label": "3. Multi-Step Evaluation", "note": "Step 1 routes to the rep's Manager. If Discount > 25%, Step 2 routes to the VP of Sales; otherwise Step 2 is skipped automatically.", "activeNodes": ["steps"]},
+    {"label": "4. Final / Recall Actions", "note": "On final Approval, stamp Approved and optionally unlock. On Rejection, notify the rep and unlock so they can revise and resubmit.", "activeNodes": ["final"]}
+  ]
+}
 ```
 
-The entry criteria show threshold routing in testable form. Steps name manager then finance queue, matching the business escalation. Final actions stamp approved values so quotes read decisions instead of threads. The date formula extracts a date value before subtracting from today, avoiding datetime zone surprises. Boundary tests at exactly 100000 and across regions prove the expressions behave as the tickets require.
+Choose between two setup wizards in **Setup > Process Automation > Approval Processes**:
 
-| Approval part | Decision | Fault it prevents |
+- **Jump Start Wizard**: fast single-step approval process for simple workflows.
+- **Standard Setup Wizard**: full multi-step control with custom **Approval Assignment Email Templates**, **Delegated Approvers**, **Recall Actions**, and step-by-step **Else** routing (`Approve record`, `Reject record`, or `Go to next step`).
+
+## Lock records, handle Recalls, and avoid stuck approvals
+
+By default, Salesforce **locks** any record submitted for approval so neither the owner nor colleagues can alter `Amount` or `Discount__c` while approvers review it. By default, administrators with **Modify All Records** for the object or **Modify All Data** can edit the locked record. The process can also be configured to let the currently assigned approver edit it. Check the classic process record-editability setting rather than assuming every administrator-like profile has identical access.
+
+Configure all four action groups intentionally so nothing gets stuck in limbo:
+
+| Action group | When it fires | Typical action in our discount ticket |
 |---|---|---|
-| Entry criteria | Amount and discount thresholds | Wrong manager routing |
-| Approver steps | Sequence and selection method | Approvals lost in queues |
-| Final actions | Stamp approved values | Retyped pricing drift |
-| Date formula | Explicit date extraction | Negative ageing by region |
+| **Initial Submission Actions** | Immediately on Submit | Lock record, update `Approval_Status__c` to `Pending` |
+| **Step Approval / Rejection Actions** | After an individual step is decided | Update `Manager_Approved_Date__c` |
+| **Final Approval Actions** | After all required steps approve | Set `Approval_Status__c = Approved`, email rep, leave locked (or remove the lock) |
+| **Final Rejection Actions** | When any required step rejects | Set `Approval_Status__c = Rejected`, email rep, **remove the lock** for edits |
+| **Recall Actions** | When submitter withdraws request | Reset `Approval_Status__c = Draft`, **remove the lock** on the record |
 
-## Common pitfalls
+Always specify a **Next Automated Approver** field (commonly the hierarchical `Manager` lookup on User) **and** check what happens if that field is blank on a newly hired rep's User record; otherwise submitting the Opportunity fails immediately with `No applicable approval process was found` or `Missing Manager`.
 
-- **Letting criteria fields rot after reorgs.** Routing follows stale managers. Review criteria in lifecycle batches.
-- **Approving by email folklore.** Stamps on records are the decision. Update fields on final approval.
-- **Mixing dates and datetimes casually.** Zones create negative ageing. Extract dates deliberately.
-- **Running flows and processes on one decision.** Double stamps conflict. Name one owner tool per action.
-- **Testing thresholds from the middle.** Boundaries reveal off by errors. Test just above and below limits.
+## Track approval turnaround with Date and Date/Time Formulas
 
-## Exam focus
+Finance wants to measure how many days deals sit waiting for approval. Pair **Field Updates** (stamping `Submitted_Date__c = TODAY()` on Initial Submission and `Decided_Date__c = TODAY()` on Final Approval/Rejection) with simple **Formula Fields**:
 
-- Route approvals by maintained criteria fields with named approver steps.
-- Stamp approved values with final approval actions for downstream use.
-- Handle date and datetime formulas with explicit regional tests.
-- Govern flows and approval processes as one inventory per object action.
+- Calendar days waiting: `Decided_Date__c-Submitted_Date__c` (returns a `Number`).
+- Open pending age: `IF(ISPICKVAL(Approval_Status__c, "Pending"), TODAY()-Submitted_Date__c, NULL)`.
+- **Date vs Date/Time caution**: never subtract a `Date` directly from a `Date/Time` field; wrap the `Date/Time` value with `DATEVALUE(CreatedDate)` first so both sides share the `Date` data type.
 
-## Summary
+:::warning You cannot add or reorder Steps in an active Approval Process
+Once a classic Approval Process is **Active**, Salesforce locks its step structure. Deactivate the current process first, then **Clone** it and edit the inactive copy. Save and activate the new version after checking in-flight submissions, which continue under the old process definition.
+:::
 
-- **Approval processes route by criteria**: An approval process defines entry criteria, approval steps with approvers, and final or recall actions.
-- **Final approval actions close the loop**: Approval steps can update fields on approve, reject, or final approval, locking the approved values into the record.
-- **Date formulas handle days deliberately**: Date and datetime formulas differ around time zones and partial days.
-- **Approvals and flows share governance**: Modern orgs route some approvals through flows while legacy processes still run others.
-- Prove the end state as an affected user and record before and after values in the ticket.
+:::predict A sales rep submits an Opportunity for a 20% discount approval, and immediately realizes they accidentally entered the wrong customer email. They want to withdraw the request and fix it. Which option must the admin enable inside the Approval Process?
+Allow **Submitters to recall approval requests** (and define **Recall Actions** that remove the record lock and reset the status field back to `Draft`). Without submitter recall, a user with the **Approval Admin** permission can recall any in-progress request; ordinary submitters cannot use the submitter recall option.
+:::
+
+## Test every branch with a sandbox rep and approver
+
+Before enabling the discount Approval Process in production, run three sandbox test records as a standard sales rep: one at 12% (verify entry criteria blocks submission), one at 20% (verify Step 1 Manager approval succeeds and skips Step 2), and one at 30% (verify Step 1 + Step 2 sequential approval, email notifications, record lock, and date formula calculations). Record the approval route and field values in Approval History, including rejection and recall behavior, not only the success toast.
+
+
+## Handle multi-step routing, Approver Unavailability, and Audit History
+
+Enterprise discount approvals break most frequently when an assigned approver goes on vacation or leaves the company mid-quarter. Plan for availability up front:
+
+- Configure **Delegated Approver** on every Manager and VP User record so out-of-office leaders automatically route pending approval emails and queue items to a designated backup.
+- Assign **Queues** instead of individual Users for shared operational reviews (for example, `Legal Deal Desk Queue` or `Finance Discount Queue`). Any authorized member of the Queue can claim and approve the record without waiting on a single inbox.
+- Place the **Approval History** related list prominently on the Opportunity Lightning Record Page (and optionally use **Items to Approve** on the Home Page) so approvers see pending discounts with one-click Approve/Reject buttons as soon as they log in.
+
+For recurring audits, create a **Process Instance** report (or `Opportunities with Approval History`) listing every approved discount above 15%, who submitted it, who approved each step, and the calculated turnaround days from your date formula. Never let executives approve exceptions exclusively in chat threads when native Approval Processes deliver immutable compliance history automatically.
+
+## Integrate Approval Processes cleanly with Flow Builder
+
+Modern Salesforce orgs frequently combine **Flow Builder** and **Approval Processes** to deliver smooth user experiences without losing audit rigor. Instead of expecting sales reps to remember when to click the **Submit for Approval** button on an Opportunity with a 22% discount, build a guided **Screen Flow** (or conditional **After-Save Record-Triggered Flow**) that checks required justification fields, validates that `Manager` is populated on the submitter's User record, and automatically calls the **Submit for Approval** core Flow Action.
+
+Pair that with clear **Email Alerts** containing a direct record link so busy VPs can review deal context and approve or reject quickly from desktop or the **Salesforce Mobile App**. During sandbox QA, test **Rejection**, **Recall**, and **Out-of-Office Delegation** paths alongside the happy path: an Approval Process that only works when everyone approves on the first try will stall real deals the moment a manager travels.
+
+Before closing the ticket for any new **Approval Process**, review four final operational details with finance and sales ops: confirm **Email Approval Response** is tested if executives approve via email replies, confirm **Delegated Approvers** are set for key approvers, confirm the **Approval History** related list sits visibly on the Lightning Record Page (not hidden inside a rarely clicked tab), and confirm **Recall** notifications reach the approver promptly when a rep withdraws a request. Clear end-to-end documentation keeps multi-step discount governance smooth during high-pressure quarter-end negotiations.
+
+Also review **Process Instance** queue items weekly so no Opportunity sits stalled for days because an approver changed roles, went on extended leave, or forgot to configure a **Delegated Approver**. Pair automated approval reminders with clear SLA targets inside your sales operations handbook so executives review pending discounts promptly and deals keep moving cleanly toward signature.
+
+Re-check this configuration inside a sandbox after every major seasonal Salesforce release before promoting changes to production.
+
+:::exam-lens Know Record Locking, Recall, Cloning, and Date Formulas
+Exam questions regularly highlight: **Initial Submission Actions** lock records automatically; **Submitter Recall** must be enabled explicitly; **active Approval Processes must be cloned** to add/remove/reorder steps; **Manager** hierarchy fields drive automated approver routing; and **`DATEVALUE()`** converts `Date/Time` to `Date` for subtraction formulas.
+:::

@@ -22,82 +22,72 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Configuration ticket: aligning Accounts, Contacts, and Opportunities for two sales motions
+A growing software company sells both direct enterprise subscriptions and short-cycle partner referrals. Sales reps currently mix both deal motions inside a single Opportunity Stage list, leaving discovery fields optional for enterprise deals and slowing down small referral deals. The VP of Sales asks you to configure separate **Sales Processes** and **Record Types**, enable **Opportunity Contact Roles**, and enforce stage-by-stage **Guidance for Success** with Lightning **Path** so managers get clean pipeline forecasts.
+:::
 
-Sales leadership cannot forecast because opportunity stages mean different things per region, contacts duplicate across accounts, and account teams edit records they should only view. The administrator aligns stage definitions with guidance, tightens contact hygiene rules, and separates record access from edit access, then proves the pipeline report agrees with the list view each manager trusts.
+## Core Sales Cloud data model: Account, Contact, Opportunity
 
-## What you need to know
+Sales Cloud centers on three tightly connected standard objects:
 
-### Accounts and contacts form the customer spine
+- **Account**: represents a company, household, or organization you sell to or partner with. Supports **Account Hierarchies** (`Parent Account`) so reps can roll up subsidiaries under a global parent.
+- **Contact**: represents an individual person affiliated with an Account. (Enable **Contacts to Multiple Accounts** when a consultant, board member, or buyer works with more than one company.)
+- **Opportunity**: represents a qualified revenue deal with an **Amount**, **Close Date**, **Stage**, **Probability**, and **Forecast Category**.
 
-Accounts represent organisations. Contacts represent people at those accounts. Opportunities attach to accounts and often to primary contacts. Duplicates arise when the same person exists under two accounts, which breaks reporting by account and territory. Hygiene starts with required account linkage on contacts and duplicate checks at entry, then periodic merge governance. Handy shortcuts such as free text company fields on leads must convert cleanly or the spine grows duplicates daily.
+Unlike custom objects, `Account`, `Contact`, and `Opportunity` share special native behaviors in Salesforce. For example, Opportunity has built-in **Stage History** tracking, **Forecast Category** rollups, and **implicit sharing** (users who gain access to an Opportunity automatically gain Read access to its parent Account). Always leverage these standard relationships instead of rebuilding deal tracking on custom objects.
 
-Customer records are one spine. Link contacts to accounts deliberately or reporting forks quietly.
+## Sales Processes, Record Types, and Opportunity Stages
 
-### Opportunity stages need shared meaning
+When a company runs two distinct sales motions (Direct Enterprise versus Partner Referral), pair **Sales Processes** with **Record Types**:
 
-Stages drive pipeline reports, forecasts, and automation triggers. Regional variants with local stage names make org wide forecasting meaningless. Path guidance and required fields per stage keep entry honest at the moment of change. The alignment kept one org wide stage list and moved regional nuance into guidance text and substatus fields the forecast does not read. Renaming stages after history exists breaks historical reports, so the change shipped once with sales leadership sign off.
+1. Create a **Sales Process** under Setup > Feature Settings > Sales > Sales Processes for each motion. A Sales Process selects which `Stage` picklist values belong to that motion (and each stage maps to a **Type** such as `Open`, `Closed/Won`, or `Closed/Lost`, a default **Probability %**, and a **Forecast Category** such as `Pipeline`, `Best Case`, `Commit`, `Closed`, or `Omitted`).
+2. Create an **Opportunity Record Type** linked to each Sales Process, assign a tailored Page Layout or Dynamic Forms visibility rules, and grant Record Type availability via Profiles or Permission Sets.
 
-One stage list per forecast. Regional nuance belongs in guidance, not in stage names.
-
-### Products attach through opportunity line items
-
-Products and price books define what can be sold and at what list price. Opportunity products carry quantity, price, and discount, and totals roll into the opportunity amount when configured. Quotes read those lines. A pipeline that ignores opportunity products misstates revenue even when header amounts look plausible. Checking product attachment on large opportunities during the audit found three deals priced in spreadsheets with no line items at all.
-
-Header amounts without line items are wishes. Forecast from opportunity products where revenue matters.
-
-### Access splits viewing from editing per team
-
-Account teams need visibility for collaboration while edit rights stay narrow. Sharing settings grant record access. Object and field permissions grant capability. The complaint mix separated cleanly: managers needed broader view through sharing, reps needed edit protection through permissions. Fixing both layers in one ticket required stating which layer owned each symptom before any setting changed, a habit that prevents opening edit rights to solve a view problem.
-
-View problems and edit problems need different layers. Name the layer before opening Setup.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the sales pipeline alignment and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Align stages, contacts, and access, then reconcile list view against forecast report.
-
-1. Standardise the stage list with sales leadership and move regional detail into path guidance.
-2. Set required stage fields and guidance so stage changes carry next steps.
-3. Review contact account linkage and run duplicate checks on the worst offenders.
-4. Attach products to the three spreadsheet priced opportunities and compare totals.
-5. Adjust sharing for manager view and permissions for rep edit, then reconcile both views.
-
-```sql
-SELECT StageName, COUNT(Id) opp_count, SUM(Amount) total_amount FROM Opportunity GROUP BY StageName ORDER BY StageName
-SELECT Id, Name, AccountId, Email FROM Contact WHERE AccountId = null LIMIT 20
-SELECT Id, Name, Amount FROM Opportunity WHERE Id IN (SELECT OpportunityId FROM OpportunityLineItem) LIMIT 5
-```
-
-The queries give sales leadership its alignment evidence. Stage groupings show whether one shared stage vocabulary now aggregates the pipeline. Contacts without accounts show the spine leaks. Opportunity products samples prove revenue lines exist under headers. Running the stage grouping before and after alignment is the forecast proof, because managers sign numbers they can reproduce from a query they watched run.
-
-| Sales object | Owns | Forecast risk |
+| Configuration | Controls | Example in our scenario |
 |---|---|---|
-| Account | Organisation and owner | Duplicate accounts split totals |
-| Contact | Person at an account | Unlinked contacts vanish from account views |
-| Opportunity | Deal stage and amount | Stage drift breaks forecasts |
-| Product lines | Priced revenue detail | Header only deals misstate revenue |
+| **Sales Process** | Subset of Opportunity `Stage` picklist values | Direct uses `Security Review`; Referral skips straight to `Proposal` |
+| **Record Type** | Ties a Sales Process + Page Layout + Picklist values together | `Enterprise_Direct` vs `Partner_Referral` |
+| **Lightning Path** | Visual horizontal stage bar with **Key Fields** and **Guidance for Success** | Shows discovery checklist at `Qualification` stage |
+| **Opportunity Contact Roles** | Links multiple Contacts to an Opportunity with a role & Primary flag | Tracks Economic Buyer, Champion, and Technical Evaluator |
 
-## Common pitfalls
+Do **not** skip configuring **Forecast Categories** properly when adding new stages. If an admin creates a custom stage called `Pending Legal` and accidentally leaves its Forecast Category set to `Omitted`, every deal entering legal review vanishes from executive forecast calls until it closes.
 
-- **Letting regions fork stage names.** Forecasts then sum incompatible stages. Keep one list, guide locally.
-- **Ignoring unlinked contacts.** Account reporting silently loses people. Require linkage and cleanse repeats.
-- **Trusting header amounts alone.** Spreadsheet priced deals hide missing line items. Check product attachment.
-- **Opening edit rights to fix view tickets.** Sharing grants view. Permissions grant capability. Separate them.
-- **Renaming stages casually.** Historical reports break. Ship renames once with sign off recorded.
+## Track stakeholders with Contact Roles and Opportunity Teams
 
-## Exam focus
+Complex B2B deals rarely involve just one person. **Opportunity Contact Roles** let reps attach multiple Contacts to a single Opportunity, tag each person's role (`Decision Maker`, `Influencer`, `Technical Buyer`), and mark one `Primary` contact. That enables accurate multi-touch attribution, email outreach targeting, and marketing ROI reporting via Campaign Influence.
 
-- Configure accounts and contacts as one linked customer spine.
-- Standardise opportunity stages with per stage guidance and required fields.
-- Attach products and price lines so revenue reports read detail, not wishes.
-- Separate sharing view issues from permission edit issues in every ticket.
+When multiple internal employees collaborate on a major deal (for example, an Account Executive, a Solutions Engineer, and a Renewal Specialist), enable **Opportunity Teams** (and optionally **Account Teams**). Each team member receives a defined role and tailored Read or Read/Write access to the deal without loosening Organization-Wide Defaults for the entire sales floor.
 
-## Summary
+## Guide execution with Path and Validation Rules
 
-- **Accounts and contacts form the customer spine**: Accounts represent organisations.
-- **Opportunity stages need shared meaning**: Stages drive pipeline reports, forecasts, and automation triggers.
-- **Products attach through opportunity line items**: Products and price books define what can be sold and at what list price.
-- **Access splits viewing from editing per team**: Account teams need visibility for collaboration while edit rights stay narrow.
-- Prove the end state as an affected user and record before and after values in the ticket.
+Activate **Lightning Path** on Opportunity (under Setup > User Interface > Path Settings) to give reps a clear visual progress bar across stages. For each stage, pick up to five **Key Fields** (such as `Amount`, `CloseDate`, and `NextStep`) and write short, concrete **Guidance for Success** bullets that remind reps what exit criteria must be met before advancing.
+
+Pair Path guidance with targeted **Validation Rules** for non-negotiable gates (for example, requiring `Loss_Reason__c` whenever `StageName = Closed Lost`), keeping routine early-stage fields optional so reps actually keep the CRM up to date.
+
+:::warning Account Teams and Opportunity Teams must be enabled before use
+Neither Account Teams nor Opportunity Teams appear on Page Layouts until enabled in Setup (and default team access rules configured). Remind sales reps that team-based sharing is additive: granting a Solutions Engineer Read/Write via an Opportunity Team works even when Opportunity OWD is `Private`.
+:::
+
+:::predict A sales rep creates a new Opportunity and notices only four Stage values appear in the dropdown, whereas a colleague on the Enterprise team sees eight Stage values. Where should the admin look first?
+Check the **Record Type** assigned to each Opportunity and the **Sales Process** linked to that Record Type. Sales Processes control which `Stage` picklist values are available on each Opportunity Record Type.
+:::
+
+## Verify sales configuration with a real deal walkthrough
+
+Before rolling the new Sales Processes and Path settings to production, walk a test Enterprise Opportunity and a test Partner Referral Opportunity from `Qualification` through `Closed Won` inside a sandbox as a standard sales rep. Confirm that stage probabilities, Forecast Categories, Path Key Fields, Contact Roles, and Validation Rules fire cleanly at every transition, and verify both motions aggregate accurately inside a pipeline summary report.
+
+## Configure Opportunity Field History, Big Deals, and Split Credit
+
+Mature sales teams often ask for two additional safeguards alongside Sales Processes and Path. First, enable **Field History Tracking** on `Amount`, `CloseDate`, `StageName`, and `ForecastCategoryName` so sales managers can review exact slip-and-push timelines inside deal inspection meetings (for example, spotting an Opportunity whose Close Date was pushed out three consecutive quarters).
+
+Second, review **Account Hierarchies** and **Partner Accounts** early when selling into enterprise conglomerates. Linking regional subsidiaries via `Parent Account` enables executive Account Hierarchy views showing combined open pipeline across every division without merging distinct billing entities into one overcrowded Account. If multiple reps co-sell a major contract and need quota credit split 60/40, evaluate **Opportunity Splits** (revenue and overlay splits) rather than creating duplicate shadow Opportunities that inflate total pipeline numbers artificially.
+
+Remember also to review **Lead-to-Opportunity** handoff discipline regularly: requiring `CloseDate`, `Amount`, and a Next Step before moving past `Qualification` prevents cluttered pipelines full of zero-dollar placeholder deals.
+
+## Audit Sales Process alignment during quarterly reviews
+
+Once per quarter, review your active **Opportunity Stages**, default **Probabilities**, and **Forecast Categories** alongside sales leadership and finance. Remove unused stages that linger from discontinued product lines, confirm every open stage carries realistic probability weighting, and verify **Path** `Guidance for Success` bullets still match the team's current qualification checklist. When promoting updates to **Sales Processes** or **Record Types** via Change Sets, remember to include the modified `StageName` picklist values and any new **Lightning Path** configuration so staging and production stay completely aligned.
+
+:::exam-lens Connect Sales Process to Record Type and Forecast Category
+Exam questions frequently test the rule that **Opportunity** (along with Lead, Case, and Solution) uses a **Process** object (**Sales Process**) to control its `Stage` picklist values before linking to a **Record Type**. Remember **Opportunity Contact Roles** tie Contacts to deals for attribution, and **Forecast Categories** drive pipeline rollup accuracy.
+:::

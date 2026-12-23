@@ -1,88 +1,168 @@
 ---
 id: sfadmin-l-7.1b
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-7.1]
 lang: ja
-title: "フローのデバッグ、障害、スケジュール経路"
-summary: "サンプル データでフローをデバッグし、経路とアラートで障害を扱い、驚きなく作業をスケジュールします。"
+title: "Flow デバッグ、Fault Path、および Scheduled Paths"
+summary: "ツール選定判断、Rollback Mode デバッグ、Fault Path、Custom Error、Scheduled/Paused Flow Interviews を解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder
+    title: "Meet Flow Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Meet Flow Builder", "elements, connectors, and resources"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management
+    title: "Cert Prep Data and Automation (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+  - url: https://help.salesforce.com/s/articleView?id=sf.flow_test_debug.htm&language=en_US&type=5
+    title: "Test or Troubleshoot Flows with the Flow Builder Debugger (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Debug", "rollback mode", "Run flow as another user"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.flow_test_debug_as_another_user.htm&language=en_US&type=5
+    title: "Turn On Debugging and Testing Flows as Another User (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["sandbox environments", "Process Automation Settings", "Let admins debug flows as other users"]
+  - url: https://help.salesforce.com/s/articleView?id=sf.flow_considerations_troubleshooting.htm&language=en_US&type=5
+    title: "Flow Builder Debugger Considerations (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["rollback mode", "schedule-triggered flow", "Record-triggered flows always run in rollback mode"]
+  - url: https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_debug_failed_list_view.htm&language=en_US&release=232&type=5
+    title: "Find Failed Flows Faster (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Paused and Failed Flow Interviews", "Quick Find"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.automate_flow_test_mode_scenario.htm&language=en_US&type=5
+    title: "Set Up and Run a Test Scenario (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Test Mode", "record-triggered flow", "Run automation as another user", "Run automation in rollback mode"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.automate_flow_test_mode.htm&language=en_US&type=5
+    title: "Testing Your Flow in Test Mode (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["record-triggered flows", "Test Mode", "Expected Results"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.automate_flow_test_isolated_test_data_task.htm&language=en_US&type=5
+    title: "Test a Flow with Isolated Test Data (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["isolated test data", "rollback", "data silo"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief インシデントチケット: Opportunity 保存で Flow Fault が発生
+11:15、営業担当 3 名から、Opportunity を保存すると `An unhandled fault has occurred in this flow` という赤いエラーが出ると連絡がありました。管理者には詳細が分かりにくい Flow Interview エラーメールも届いています。実レコードを危険にさらさず **Flow Debug** で原因を絞り、**Fault Path** を追加し、**Scheduled Paths** と一時停止・失敗したインタビューを確認します。
+:::
 
-実フローが Account マネージャーの欠落したレコードで失敗し始め、スケジュールされたリマインダーが再試行後に二重送信され、誰もチケット内のキャンバス スクリーンショットからエラーを再現できません。管理者は失敗するサンプル データでデバッグ実行を使用し、所有者アラートを持つ障害経路を追加し、スケジュール作業を冪等にして再試行が 1 回だけ送信されるようにします。
+## 自動化ツールの選定と Flow Fault のトリアージ
 
-## 押さえておくべきこと
+まず、エラーが起きたからといって必ず Flow に置き換えるとは限りません。入力値そのものを保存前に拒否する要件なら Validation Rule が適しています。処理中の DML や Action が失敗する要件なら Fault Path を設計します。次の分岐を選び、なぜ他の選択肢が不適切か確認してください。
 
-### デバッグ実行はサンプル データを経路に再再生する
-
-デバッグは、選択した入力を最近保存されたバージョンに投入し、リソース値と分岐選択を示しながら要素を歩みます。欠落マネージャー ケースをデバッグで再現したことで、割り当て要素が空白の関連フィールドを読んでいたことが証明されました。成功経路のスクリーンショットは、まさに失敗が使用する分岐を隠します。デバッグの規律とは、チケット付録のために取得したハッピーパス実行を祝うことではなく、決定ごとに失敗ケースを設計することを意味します。
-
-失敗を意図的にデバッグしてください。ハッピーパス実行は本番についてほとんど何も証明しません。
-
-### 障害経路はエラーを所有されたアラートに変える
-
-データ要素とアクション要素は、レコード コンテキストとともに所有者に通知するアラート要素へ、障害コネクタを通して失敗をルーティングできます。障害経路がなければ、トランザクションのロールバックは一般的なエラーとしてエンド ユーザーに表面化し、管理者は腹立たしいチケットから学ぶことになります。再構築されたフローは、レコード、失敗した要素、欠落フィールドを命名するキュー投稿へ障害処理しました。障害処理はローンチ後のサポート儀式ではなく、構築中に設計される可観測性です。
-
-障害をコンテキストとともに所有者にルーティングしてください。静かなロールバックはユーザーを自動化への不信へ教えます。
-
-### スケジュール経路は時間と冪等性を尊重する
-
-時間ベース経路は実行中フロー インタビューの中で待つか、自動起動フローでスケジュールにより開始します。経路に送信済みフラグ チェックがない場合、再試行と編集により送信が重複する場合があります。リマインダー フローは現在、送信時にレコードにスタンプを押し、未スタンプ レコードのみに入るため、再試行は無害になります。冪等性のないスケジューリングは、顧客に重複メッセージを無視するよう訓練し、チームにフローを完全に無効化するよう訓練します。
-
-スケジュール送信にはスタンプと入口チェックが必要です。冪等なリマインダーは再試行を安全に生き残ります。
-
-### バージョンの規律が有効化を治める
-
-フローはバージョンとして保存されます。有効化はユーザーが出会うバージョンを選び、デバッグは有効であるかどうかを問わず最近保存されたバージョンを実行します。保存済みバージョンと有効なバージョンの混同により、テスト済み修正が非アクティブのまま留まり、旧バージョンが失敗し続けました。変更の儀式は現在、保存し、デバッグし、名前付きバージョンを有効化し、静かなウィンドウで実サンプル レコードで検証します。
-
-保存済み、デバッグ済み、有効は 3 つの状態です。名前付きバージョンを有効化し、実環境で証明してください。
-
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用でフロー障害とスケジュール修正を再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
-
-## 実際の仕組み
-
-失敗経路をデバッグし、所有された障害処理を追加し、スケジュール送信を冪等にします。
-
-1. 空白の関連データを使用するデバッグ実行で、欠落マネージャー障害を再現します。
-2. レコードと要素コンテキストとともにフロー所有者キューにアラートする障害経路を追加します。
-3. 送信時にレコードにスタンプを押し、スケジュール入口を未スタンプ レコードに制限します。
-4. 保存し、すべての経路をデバッグし、名前付きバージョンを有効化し、実サンプルで検証します。
-5. 最初のスケジュール実行を監視し、送信と対象レコードを比較します。
-
-```text
-Debug inputs: Opportunity with AccountId present, Manager lookup blank (failing case)
-Expected path: Assignment reads blank manager, Update skipped, Fault connector fires
-Fault action: Chatter post to owner queue with record Id and failed element name
-Schedule guard: ReminderSent__c stamped true on send, entry requires ReminderSent__c equals false
+```oca-lab
+{
+  "id": "sfadmin-l-7-1b-automation-triage",
+  "type": "branch",
+  "title": "自動化ツール選定と Flow Fault トリアージ",
+  "prompt": "各業務要件とエラー状況に最適な宣言的アプローチを選んでください。",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce and Flow Builder are trademarks of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "start": "tool",
+  "nodes": {
+    "tool": {
+      "prompt": "CloseDate が過去日のまま Opportunity を Closed Won で保存するのを阻止し、項目直下にエラーを表示したい場合、どのツールを作るべきですか。",
+      "choices": [
+        {
+          "label": "Validation Rule",
+          "next": "fault",
+          "verdict": "best",
+          "outcome": "不正保存をブロックする最適ツール",
+          "explain": "Validation Rule は保存前にインラインエラーでデータ整合性を宣言的に強制します。"
+        },
+        {
+          "label": "After-Save Record-Triggered Flow",
+          "verdict": "avoid",
+          "outcome": "過剰設計かつ低速",
+          "explain": "Validation Rule の方がシンプルで高速であり、項目エラー表示に最適化されています。"
+        }
+      ]
+    },
+    "fault": {
+      "prompt": "Opportunity クローズ時に子オンボーディング Task を作る After-Save Flow が Task の Validation Rule で失敗します。生クラッシュを防ぎ管理者に通知する Flow 機能はどれですか。",
+      "choices": [
+        {
+          "label": "Fault Path を追加してエラー記録/通知アクション(必要に応じ Custom Error)へ接続",
+          "verdict": "best",
+          "outcome": "安全なエラー処理を有効化",
+          "explain": "Fault Path は DML/Action 失敗を捕捉し、ログ記録、管理者通知、分かりやすい表示を行えます。"
+        },
+        {
+          "label": "本番で Task の Validation Rule を無効化",
+          "verdict": "avoid",
+          "outcome": "データ品質が低下",
+          "explain": "Flow のマッピング不備を隠すために入力規則を消すべきではありません。データ修正と Fault Path 追加を行います。"
+        }
+      ]
+    }
+  }
+}
 ```
 
-このシートは、失敗するデバッグ ケース、期待される障害経路、スケジューリング ガードをテスト可能な記述として記録します。レビュー担当者は空白マネージャー ケースを再実行し、障害コネクタの発火を確認できます。冪等性はフィールド スタンプと入口条件として表現され、再試行と編集を生き残ります。このように書かれたフローチケットは、キャンバス アートではなく証拠とともに閉じられます。
+## 本番データを変更せず Flow Debug で系統的に調べる
 
-| 失敗ポイント | 設計上の答え | 証明 |
+メールからFlow API名、Version、失敗Element、Record ID、例外名を控えます。`FIELD_CUSTOM_VALIDATION_EXCEPTION`なら入力規則、`UNABLE_TO_LOCK_ROW`なら同時更新、`MIXED_DML_OPERATION`なら設定オブジェクトと業務データの混在などを疑います。Autolaunched FlowとRecord-Triggered Flowは、Flow Builderの **Test Mode** で確認します。該当Flowを開いて **Test** をクリックします。
+
+1. 手動設定のtest scenarioを作成します。Record-Triggered Flowのテスト経路を選び、**Set Triggering Record** でSandboxの使い捨てOpportunityを指定します。**Updated** を選んでシミュレートする項目値を入力します。Salesforceの説明では、この値の変更はOrgに保存されません。**Run automation in rollback mode** は既定で有効であり、Record-Triggered Flowのscenarioでは解除できません。
+2. 利用者ごとのFLS、Object Permission、Sharingを再現する場合、SandboxのSetup Quick Findで `Process` を検索し、**Process Automation Settings** を開きます。**Let admins debug flows as other users** を有効にして保存します。管理者には **Manage Flow** と **View All Data** が必要です。手動Test Mode scenarioの実行オプションで **Run automation as another user** を選び、テストユーザーを指定してscenarioを実行します。この機能はSandboxでのみ利用できます。
+3. 期待する証拠は、Test ModeのDetailsに指定したユーザーと実行経路、エラーまたは成功結果が表示され、対象ユーザーの権限下で問題が再現することです。scenario後に対象Opportunityの値が変わっていないこと、テスト用の子Taskが残っていないことも確認します。Record-Triggered scenarioのrollbackはテスト実行によるSalesforceデータベース変更に適用されます。テスト対象は選択したFlowであり、他のRecord-Triggered自動化は実行しません。また外部側の副作用が取り消された証拠にはなりません。権限テストでは外部Actionを使わず、必要ならAction/Subflowのmock outputを設定して、連携を含む検証はSandboxで別に行います。
+4. Scheduled Pathを含むRecord-Triggered FlowもTest Modeではテスト経路を選んで確認できます。定期的に複数レコードを処理するSchedule-Triggered Flowとは実行対象や経路が異なるため、一件のrecord-triggered scenarioだけで全件処理や他のFlowまで検証できたとは判断しないでください。
+
+| Flow エラー | よくある原因 | まず行う修正 |
 |---|---|---|
-| 空白の関連フィールド | 割り当て前の決定分岐 | 空白入力でのデバッグ実行 |
-| 要素エラーが実環境で発生 | 所有者アラート付き障害経路 | 強制障害テスト レコード |
-| 重複したスケジュール送信 | スタンプと入口ガード | 再試行実行で 1 回送信 |
-| 誤ったバージョンが有効 | 名前付きバージョン有効化 | 実サンプル検証 |
+| `FIELD_CUSTOM_VALIDATION_EXCEPTION` | 入力規則が Flow の insert/update を拒否 | 必須項目を保存前に設定し、ユーザー入力と業務ルールを再確認 |
+| `Too many SOQL queries: 101` | Loop 内に `Get Records` がある | Query を Loop 外へ移し、必要なら Collection Filter を使う |
+| `Too many DML statements: 151` | Loop 内で Create/Update/Delete を実行 | 変更レコードを Collection に集め、Loop 後にまとめて DML |
+| `UNABLE_TO_LOCK_ROW` | 複数自動化や連携が同じ Account を同時更新 | Entry Conditions を絞り、急がない仕事は Async/Scheduled Path に分離 |
+| `CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY` | 再帰起動、または後続 Trigger の失敗 | `$Record__Prior` と `IsChanged` を使って同じ変更の再実行を防ぐ |
 
-## よくある落とし穴
+## DML と Action に Fault Path を用意する
 
-- **ハッピーパスのみをデバッグする。** 失敗は他の分岐を使用します。決定ごとに失敗ケースを設計してください。
-- **障害をユーザー エラーとして表面化させる。** 所有者はチケットから学ぶことになります。障害経路はコンテキストとともにアラートします。
-- **スタンプなしにスケジュールで送信する。** 再試行が顧客メールを重複させます。入口を冪等にガードしてください。
-- **保存済みと有効なバージョンを混同する。** 修正が非アクティブに座ります。名前で有効化し、実環境で検証してください。
-- **正午にだけスケジュールをテストする。** 時間経路は境界で振る舞います。日付の縁を意図的にテストしてください。
+レコードを作成・更新・削除する要素や外部 Action は失敗する可能性があります。各要素の **Add Fault Path** から、原因を記録し担当者へ伝える経路を作ります。
 
-## 試験のポイント
+- **Custom Error** は、保存を中止する Record-Triggered Flow でユーザーに理解しやすい説明を返す選択肢です。内部スタック情報だけを画面へ出さないでください。
+- **Create Records** で独自の `Automation_Error_Log__c` を作り、`$Flow.FaultMessage`、対象レコード、時刻、Flow API 名を保存できます。ログ自体の失敗も考慮し、無限にエラー処理を呼び出さない設計にします。
+- **Send Email** で監視されている管理者グループへ通知します。個人の退職後も通知が届く宛先か確認します。
 
-- 決定分岐ごとに失敗するサンプル データでフローをデバッグしてください。
-- レコード コンテキストを持つ所有アラート経路で障害を扱ってください。
-- スタンプと入口ガードでスケジュール経路を冪等にしてください。
-- 名前付きバージョンを有効化し、サンプル レコードで実検証してください。
+Fault Path は元の原因を直す代わりではありません。たとえば Task の Validation Rule が必須としている項目を Flow が渡していない場合、マッピングを修正したうえで、予期しない障害を記録できるよう Fault Path を残します。
 
-## 要約
+## Scheduled Paths と一時停止中の Flow Interview を監視する
 
-- **デバッグ実行はサンプル データを経路に再再生する**: デバッグは、選択した入力を最近保存されたバージョンに投入し、リソース値と分岐選択を示しながら要素を歩みます。
-- **障害経路はエラーを所有されたアラートに変える**: データ要素とアクション要素は、レコード コンテキストとともに所有者に通知するアラート要素へ、障害コネクタを通して失敗をルーティングできます。
-- **スケジュール経路は時間と冪等性を尊重する**: 時間ベース経路は実行中フロー インタビューの中で待つか、自動起動フローでスケジュールにより開始します。
-- **バージョンの規律が有効化を治める**: フローはバージョンとして保存されます。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+**Scheduled Path** はレコードの日付・日時からの相対時間で処理します。例として `CloseDate` の 3 日後や `Renewal_Date__c` の 24 時間前に通知できます。Start の Entry 条件で **Only when a record is updated to meet the condition requirements** を選ぶか `IsChanged` を条件に含めると、条件が成立した時点で予定処理をキューへ登録・取消できるようになります。
+
+一時停止中・失敗したInterviewは、SetupのQuick Findで `Flow` と入力し **Paused and Failed Flow Interviews** を選んで確認します。組織の拡張設定で項目が分かれていない場合は **Flows** を開き、そのページ内のpaused/failed interview一覧を使います。対象Flow、Interviewの状態、次回実行時刻を見ます。対象のFailed InterviewをFlow Builderで開いてDebug Detailsを調べられますが、すべての失敗を本番と同じトランザクションで再生できるとは限りません。不要なInterviewは後続処理が不要と確認してから削除します。
+
+:::warning Scheduled Path の条件変更は待機中の処理に影響する
+Flow の Version を切り替える、または Flow を削除する前に、Paused and Failed Flow Interviews を確認してください。不要な Interview を一括削除すると、顧客への更新通知など必要な後続処理も失われる可能性があります。時間ベースの処理は Default Workflow User の状態にも注意し、担当者が無効化された後の実行を確認します。
+:::
+
+:::predict Case を Escalated にする Flow が、必須の `Escalation_Reason__c` が空欄のため Validation Rule で失敗しています。実際の本番 Case を変更せずに修正案を試すにはどうしますか。
+Record-Triggered Flowを **Test Mode** で開き、**Test** をクリックして手動scenarioを作ります。**Set Triggering Record** で対象Caseを選び、**Updated** と `Escalation_Reason__c` のテスト値を設定して、テストユーザーで **Run automation in rollback mode** を有効にして実行します。Test Mode Detailsで想定した経路と入力規則の結果を確認します。シミュレーションした更新値はOrgに保存されません。scenario後にCaseの値と子レコードが変わっていないことも確認します。
+:::
+
+## 実行コンテキストを制御し、再帰を防ぐ
+
+Flow の実行コンテキストは、画面 Flow が利用者の権限で実行するのか、システム権限で処理するのかに関わります。Screen Flow は通常 **User Context** で動き、起動ユーザーの FLS とレコード共有を適用します。利用者が直接編集できない内部ルーティング項目を設定するなど、明確な業務要件がある場合に限り **System Context Without Sharing** を検討します。共有を迂回する範囲が広がるため、入力の検証、対象者の制限、セキュリティレビューを先に行います。
+
+After-Save Flow が同じ Opportunity を更新すると、更新で再び Flow が起動する場合があります。`$Record__Prior` と `IsChanged` を使って、値が実際に変わったときだけ処理します。たとえば `Priority_Flag__c` が既に `Urgent` なら同じ値を再設定しないようにします。単に別の要素を追加して回避するのではなく、再実行条件と各更新の目的を確認してください。
+
+旧 Process Builder や Workflow Rule を Flow に移行するときは Sandbox 回帰チェックリストを使います。旧自動化を Flow 有効化と別日に残すと Task やメールが二重に発生するため、同じデプロイ時間帯で切り替えます。リリースチケットには停止した自動化名と新 Flow Version を記録します。
+
+## Flow の稼働状況を監視し、管理者へ通知する
+
+営業担当から赤いエラーバナーの連絡を待つだけでなく、SetupのQuick Findで `Process Automation Settings` を検索して開き、Flowエラー通知先を監視されているApex Exception Email宛先または管理者配布リストへ設定します。退職した管理者の個人受信箱に通知が残らないよう、定期的に宛先を点検してください。
+
+`Automation_Error_Log__c` を Fault Path から記録する場合は、Flow API 名別の件数を Admin Health Dashboard に表示できます。月曜朝に Paused and Failed Flow Interviews を確認し、古い待機処理と `UNABLE_TO_LOCK_ROW` の再発を調べます。不要な inactive Version を整理するときは、直前の正常 Version を復旧用に残し、Version 数の上限も考慮します。
+
+重要な Record-Triggered Flow ごとに、業務責任者、Active Version、Fault Path の動作、復旧用 Version を短い Runbook にまとめます。四半期末に障害が起きても、担当者が Setup を探し回らずに状況判断できます。通知グループにも年 2 回テストメールを送り、無効化されたユーザーや未監視アドレスへの配送漏れを確認してください。Scheduled Path を持つ Flow にも明確なオーナーを割り当てます。
+
+:::exam-lens Debug rollback、Fault Path、Scheduled Path の役割を整理する
+Record-Triggered Flowの安全な検証は **Test Mode (rollback)**、DML/Action 失敗への経路は **Fault Path** と **Custom Error**、失敗実行の調査は **Paused and Failed Flow Interviews** が候補です。Scheduled Path では `Only when a record is updated to meet the condition requirements` または適切な `IsChanged` 条件を確認します。
+:::

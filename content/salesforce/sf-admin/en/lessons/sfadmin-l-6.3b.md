@@ -16,88 +16,170 @@ sources:
     title: "Learn About Reports and Dashboards (Trailhead)"
     checked: 2026-12-11
     expect: ["Learn About Reports and Dashboards", "running user"]
+  - url: https://help.salesforce.com/s/articleView?id=sf.admin_sharing.htm&language=en_US&type=5
+    title: "Set Your Internal Organization-Wide Sharing Defaults (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Sharing Settings", "Organization-Wide Defaults", "Private"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Escalation ticket: a sales rep says "I cannot edit this Account or see its Margin field"
+Two access tickets hit the admin queue during quarter close. Ticket A: a regional sales rep can open Acme Corp Account but gets an error trying to edit it (and cannot see the custom `Discount_Approval__c` field). Ticket B: a partner manager insists they should see a colleague's Opportunity because they sit in the same `Sales Team` Public Group, yet the deal does not appear in search or reports. You need to diagnose access **layer by layer** using **Sharing Hierarchy**, **Profile/Permission Sets**, and **FLS**.
+:::
 
-During a launch week, half the sales team cannot see launch accounts they must call, while a test user sees accounts from a territory they left last month. The administrator walks the access stack in order for a named record and user pair, finds separate faults per symptom, and fixes each at its own layer instead of opening one broad setting that trades a launch blocker for a security finding.
+## A four-step diagnostic sequence for every access ticket
 
-## What you need to know
+Never randomly grant `Modify All` to close an access ticket. Follow a repeatable four-step sequence from broadest gate to narrowest gate:
 
-### Walk the stack in fixed order
+1. **Check Object CRUD (Profile + Permission Sets)**: can the user `Read` / `Create` / `Edit` / `Delete` that object at all? If `Edit` is unchecked on the user's Profile and all assigned Permission Sets, **no sharing rule in the world will let them edit the record**.
+2. **Check Record-Level Sharing (Sharing Hierarchy)**: open the specific record as an Admin and click **Sharing Hierarchy** (available in Lightning). Salesforce displays every user and group with access to that exact record and explains *why* they have access (`Owner`, `Role Hierarchy`, `Sharing Rule`, `Account Team`, `Manual Share`).
+3. **Check Field-Level Security (FLS) & Page Layout / Dynamic Forms**: if the user can open and edit the record itself, yet one specific field is invisible or read-only, check FLS (`Read`/`Edit`) on their Profile and Permission Sets, then check whether the field is marked read-only on the Page Layout or hidden by a Dynamic Forms visibility rule.
+4. **Check Session / License / Record Type / Restriction Rules**: confirm the user's **User License** allows the object, their Profile/Permission Set grants the target **Record Type**, and no **Restriction Rule** filters out the record.
 
-Record access resolves through ownership, organisation wide defaults, role hierarchy, sharing rules, manual shares, and team or territory grants, with parent controlled detail records following masters. Object and field permissions then decide capability on visible records. Walking in that order for one user and one record pair turns arguments into findings. The launch fault was a role move that removed hierarchy access, while the stray access was a manual share nobody expired.
+| User symptom | Check first | Likely missing grant |
+|---|---|---|
+| "Object tab is completely missing or Insufficient Privileges" | Object CRUD + Tab Settings | Missing `Read` on Profile/Permission Set or Tab Hidden |
+| "I can see other deals, just not *this* specific deal" | **Sharing Hierarchy** on that record | Missing Owner, Role, Sharing Rule, or Team membership |
+| "I can read this Account, but the Edit button fails" | Effective Access (Intersection) | Object `Edit` missing **or** Sharing grants `Read Only` |
+| "I can edit the record, but one field is missing/locked" | **FLS** + Page Layout + Dynamic Forms | Missing `Read`/`Edit` FLS on that field |
+| "I can view the field on screen, why is it blank in my report?" | FLS vs Report Type | Field excluded from Custom Report Type or read-only FLS missing |
 
-Fixed order diagnosis beats setting roulette. User record pair first, layers second, change last.
+## Remember the intersection rule for effective edit access
 
-### Cannot see and cannot edit are different faults
+A crucial Salesforce principle catches many admins off guard: **effective access to a record is the MOST restrictive result between Object Permissions (CRUD) and Record-Level Sharing.**
 
-Visibility comes from sharing. Capability comes from object and field permissions plus page layouts. A user who sees a record but cannot edit the phone field needs field level fixes. A user who cannot find the record needs sharing fixes. Launch week tickets mixed both, and opening edit permissions for invisible records changed nothing except audit risk. Naming which fault each reporter has halves the fix list instantly.
+- If your **Profile/Permission Set** gives `Read` only (no `Edit`) and a **Sharing Rule** gives `Read/Write`, you get **`Read Only`**.
+- If your **Profile/Permission Set** gives `Read/Edit` and **OWD** is `Public Read Only` (no higher sharing), you get **`Read Only`** on records you do not own.
+- Only when **both** Object CRUD (`Edit`) **and** Record Sharing (`Read/Write`) allow editing can the user actually save changes.
 
-Seeing records and acting on fields are separate layers. Diagnose the layer the ticket actually reports.
+## Audit record access and FLS in a simulated policy lab
 
-### Parent controlled records obey masters
+Evaluate how CRUD, Record Sharing, and FLS interact together before modifying a user's access in production.
 
-Detail records in master detail relationships inherit sharing from their master record. Opportunity products and custom detail children follow the parent opportunity or account access. Users surprised that they cannot see a detail line while seeing its sibling usually met a different relationship type, a lookup child with independent sharing. Relationship type therefore belongs in the access walk before any rule edits.
-
-Detail access follows masters by design. Lookup children stand alone. Know the relationship first.
-
-### Territories and teams add targeted grants
-
-Territory assignment and account teams grant named groups record access aligned to selling structures. Stale territory membership grants yesterday territories to moved reps. The stray access user belonged to a territory assignment the reorg should have removed. Territory reviews join lifecycle batches for the same reason role reviews do: structures move faster than grants unless someone owns the alignment habit.
-
-Territory grants need lifecycle reviews. Moved reps otherwise keep selling access to old ground.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the record access troubleshooting and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Walk the access stack for two user and record pairs and fix each fault at its layer.
-
-1. Pick one cannot see pair and one should not see pair with exact user and record ids.
-2. Walk defaults, hierarchy, rules, manual shares, and relationship type for the first pair.
-3. Check object and field permissions separately for the cannot edit symptoms in the queue.
-4. Remove the expired manual share and stale territory grant behind the stray access.
-5. Retest both pairs as the named users and attach session evidence to the tickets.
-
-```sql
-SELECT Id, Name, OwnerId FROM Account WHERE Id = '001000000000001'
-SELECT Id, Name, UserRoleId FROM User WHERE Id IN ('005000000000001', '005000000000002')
-SELECT Id, OpportunityId, Product2Id FROM OpportunityLineItem WHERE OpportunityId IN (SELECT Id FROM Opportunity WHERE AccountId = '001000000000001') LIMIT 10
+```oca-lab
+{
+  "id": "sfadmin-l-6-3b-access-audit",
+  "type": "policy",
+  "title": "Troubleshoot Account Edit and Field-Level Security access",
+  "prompt": "Enable only the minimum access rules so the regional rep can read Accounts, edit their assigned Accounts, and read (not edit) Margin_Percent__c, while keeping Delete denied.",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce is a trademark of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "rules": [
+    {
+      "id": "crud-account-read",
+      "effect": "ALLOW",
+      "subject": "regional_rep",
+      "action": "account:Read",
+      "resource": "Account",
+      "enabled": true
+    },
+    {
+      "id": "share-account-rw",
+      "effect": "ALLOW",
+      "subject": "regional_rep",
+      "action": "account:Edit",
+      "resource": "Account/Owned",
+      "enabled": false
+    },
+    {
+      "id": "fls-margin-read",
+      "effect": "ALLOW",
+      "subject": "regional_rep",
+      "action": "field:Read",
+      "resource": "Account.Margin_Percent__c",
+      "enabled": false
+    },
+    {
+      "id": "legacy-delete-account",
+      "effect": "ALLOW",
+      "subject": "regional_rep",
+      "action": "account:Delete",
+      "resource": "Account",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "Rep opens an assigned Account record",
+      "subject": "regional_rep",
+      "action": "account:Read",
+      "resource": "Account",
+      "expect": "ALLOW",
+      "explain": "Object Read and record access allow opening the Account."
+    },
+    {
+      "label": "Rep edits BillingPhone on their assigned Account",
+      "subject": "regional_rep",
+      "action": "account:Edit",
+      "resource": "Account/Owned",
+      "expect": "ALLOW",
+      "explain": "Both Object Edit CRUD and Owner Read/Write sharing must be enabled."
+    },
+    {
+      "label": "Rep views Account.Margin_Percent__c",
+      "subject": "regional_rep",
+      "action": "field:Read",
+      "resource": "Account.Margin_Percent__c",
+      "expect": "ALLOW",
+      "explain": "Enable Read FLS on Margin_Percent__c without granting Edit FLS."
+    },
+    {
+      "label": "Rep attempts to delete an Account record",
+      "subject": "regional_rep",
+      "action": "account:Delete",
+      "resource": "Account",
+      "expect": "DENY",
+      "explain": "Disable the legacy Delete rule so Accounts cannot be deleted by reps."
+    }
+  ]
+}
 ```
 
-The queries anchor the walk. The account row names the record and owner. User rows name roles for the affected pair. Line items show detail records whose access follows the parent opportunity by master detail design. With owners and roles fixed in evidence, each sharing layer can be confirmed or cleared in order. Guessing stops when the pair and the stack are written down.
+## Watch out for implicit sharing and View All / Modify All
 
-| Fault layer | Symptom | Fix at layer |
-|---|---|---|
-| Defaults and hierarchy | Record invisible to team | Role moves or default review |
-| Sharing rules | Group misses criteria records | Boundary criteria test and fix |
-| Manual share | Stale person sees record | Expire or remove share |
-| Field permissions | Sees record, cannot edit field | Permission and layout fix |
+Two subtle behaviors explain "mystery access" during audits:
 
-## Common pitfalls
+- **Implicit sharing**: a user who owns or is shared on a child `Opportunity` or `Case` automatically receives **Read** access to its parent `Account`. Conversely, an Account owner may automatically receive access to child Contacts/Opportunities/Cases depending on Role settings.
+- **`View All` / `Modify All` (object-level) and `View All Data` / `Modify All Data` (system-level)**: these permissions **bypass OWD, Role Hierarchy, Sharing Rules, and Teams completely**. Reserve them strictly for System Administrators and vetted integration users.
 
-- **Opening public access for visibility tickets.** Launch speed trades for findings. Walk the stack first.
-- **Mixing cannot see with cannot edit.** Layers differ. Name the fault per reporter before changing settings.
-- **Ignoring relationship type for detail records.** Masters govern detail sharing. Verify before adding rules.
-- **Leaving manual shares and territories stale.** Moved users keep access. Review in lifecycle batches.
-- **Changing settings without pair evidence.** Record user and record ids first, then walk layers.
+:::warning Login As hides nothing, but Admin view hides everything
+Never verify an access fix using your own System Administrator session. Enable **Administrators Can Log in as Any User** (where permitted by compliance), click **Login** beside the affected user, and confirm both the exact failing action (now succeeding) and a restricted neighbor action (still blocked).
+:::
 
-## Exam focus
+:::predict A rep's Profile grants `Read` and `Edit` on `Opportunity`, and Opportunity OWD is `Private`. The rep belongs to a **Sharing Rule** granting `Read Only` on EMEA Opportunities. Can the rep edit an EMEA Opportunity owned by a colleague?
+No. Effective access is the intersection of Object CRUD and Record Sharing. Although their Profile allows `Edit` on the Opportunity object, the Sharing Rule opens that specific record as `Read Only`, blocking edits.
+:::
 
-- Walk ownership, defaults, hierarchy, rules, shares, and relationships in fixed order.
-- Separate record visibility faults from object and field permission faults.
-- Account for master detail inheritance in detail record access questions.
-- Review manual shares and territory grants in lifecycle batches.
+## Close access tickets with exact Sharing Hierarchy proof
 
-## Summary
+Record the `Sharing Hierarchy` reason line, the Permission Set or Group updated, and the Login As verification timestamp inside the ticket. Every clean audit makes the next SOC 2 review painless.
 
-- **Walk the stack in fixed order**: Record access resolves through ownership, organisation wide defaults, role hierarchy, sharing rules, manual shares, and team or territory grants, with parent controlled detail records following masters.
-- **Cannot see and cannot edit are different faults**: Visibility comes from sharing.
-- **Parent controlled records obey masters**: Detail records in master detail relationships inherit sharing from their master record.
-- **Territories and teams add targeted grants**: Territory assignment and account teams grant named groups record access aligned to selling structures.
-- Prove the end state as an affected user and record before and after values in the ticket.
+## Inspect Sharing Table anatomy and avoid over-privileged fixes
+
+When an admin is pressed for time during quarter close, the temptation to check `Modify All` on a Profile or bump someone's Role up to `VP of Sales` is real. Resist both shortcuts:
+
+- Granting `Modify All` on Account exposes every customer contract across every region to deletion and mass editing, failing SOC 2 audits immediately.
+- Bumping a rep up the **Role Hierarchy** grants them visibility into *every* subordinate's private deals across the entire tree, not just the single Account they needed.
+
+Instead, match the fix precisely to the failing gate:
+
+- Missing object tab/CRUD -> add the scoped **Permission Set**.
+- Missing single field -> grant `Read` (or `Edit`) **FLS** on a Permission Set.
+- Missing access to one specific Account/Opportunity -> add them to the **Account/Opportunity Team** or grant a **Manual Share**.
+- Missing access to all records matching a region or segment -> adjust the **Public Group** membership or **Criteria-based Sharing Rule**.
+
+Also remember a subtle **Record Type** symptom: if a user can edit existing Opportunities but cannot click **New** to create a specific type of Opportunity, check **Record Type assignments** on their Profile and Permission Sets.
+
+## Check External Access and Experience Cloud sharing separately
+
+In orgs hosting customer or partner portals (**Experience Cloud**), access tickets occasionally come from **external users** who cannot see their own Cases or Contracts. Salesforce maintains **External Organization-Wide Defaults** separately from **Internal Organization-Wide Defaults**. From Setup, enter `Sharing Settings` in Quick Find, open **Sharing Settings**, and review **Organization-Wide Defaults** before changing external access. Keep External OWD at `Private` unless an object has an explicit public-sharing requirement.
+
+External users typically gain record access through **Sharing Sets** (matching the external user's `Contact.AccountId` to the Case or Asset `AccountId`), **Share Groups**, or **External Sharing Rules**. When diagnosing a portal user's access ticket, verify their **Community/Experience Profile or Permission Set**, confirm the **External OWD**, check the **Sharing Set** mapping, and test using **Log in to Experience as User** directly from the Contact detail page.
+
+Whenever a ticket involves a user who recently switched departments or territories, verify **three stale carryovers** right away: old **Public Group** memberships, old **Queue** memberships, and old **Permission Set** assignments from their previous role. Removing stale privileges prevents silent access sprawl while keeping the user's new role focused cleanly on least privilege.
+
+:::exam-lens Use Sharing Hierarchy and remember the CRUD + Sharing intersection
+On troubleshooting questions, always check **both** Object CRUD (**Profile / Permission Sets**) and Record Sharing (**Sharing Hierarchy**). Remember that `View All`/`Modify All` bypass sharing, **implicit sharing** gives child-record owners Read access to parent Accounts, and **FLS** explains single-field visibility gaps.
+:::

@@ -1,89 +1,110 @@
 ---
 id: sfadmin-l-8.1
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-8.1]
 lang: ja
-title: "管理者が説明しなければならない Agentforce の概念"
-summary: "自律型エージェント、推論、ガードレール、チャネルを説明し、ビジネス チームが妥当な期待を設定できるようにします。"
+title: "管理者が説明すべき Agentforce の基本概念"
+summary: "自律型エージェント、Topics、Instructions、Actions、Grounding、Einstein Trust Layer、およびチャネル設計を解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents
+    title: "Discover Agentforce (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Discover Agentforce", "Guardrails"]
+  - url: https://www.salesforce.com/agentforce
+    title: "Agentforce (Salesforce)"
+    checked: 2026-12-11
+    expect: ["Agentforce", "autonomous"]
+  - url: https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1
+    title: "Salesforce Certified Platform Administrator Exam Guide (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Version: Exam questions align to Summer ’25", "Agentforce: 8%"]
+  - url: https://help.salesforce.com/s/articleView?id=ai.agent_setup_enable.htm&language=en_US&type=5
+    title: "Set Up Your Agent (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["November 2026", "Agentforce Studio"]
+  - url: https://help.salesforce.com/s/articleView?id=ai.agent_topics_add_custom.htm&language=en_US&type=5
+    title: "Create a Custom Subagent (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["April 2026", "subagents"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief ステークホルダー調整チケット: Agentforce パイロットの現実的な期待値設定
+経営層は導入初日からサポート窓口全体を **Agentforce** へ置き換えることを期待し、サポートマネージャーは誤った返金約束や契約回答を懸念しています。自律型エージェント、**Topics**、**Actions**、**Guardrails**、**Grounding**、**Einstein Trust Layer** を平易に説明し、小さく測定可能なパイロット範囲を定めてください。
+:::
 
-役員は Agentforce エージェントがローンチ日にサービス デスク全体を置き換えることを期待し、一方でサポートは契約に関する質問に推測で答えることを心配します。管理者は自律型エージェントとは何か、推論がトピックとアクションをどう選ぶか、ガードレールとエスカレーションが顧客をどこで保護するかを説明し、次に成功するほど狭く、擁護できるほど測定可能に最初のユースケースの範囲を定めます。
+## Agentforce と従来型メニューボットの違い
 
-## 押さえておくべきこと
+**Agentforce** エージェントは **Atlas Reasoning Engine** によって意図を理解し、承認済み **Topic** へ分類し、信頼できる CRM/Knowledge データに **Grounding** し、**Actions**(Flows、Prompt Templates、Apex、APIs)を実行し、範囲外は人間へエスカレーションします。
 
-### エージェントは境界内で自律的に行動する
-
-Agentforce エージェントは、トリガーを受け取り、大規模言語モデルでコンテキストを理解し、次のステップについて推論し、フロー、プロンプト、Apex、API を通してアクションを実行する自律型アプリケーションです。固定メニュー ボットとは異なり、エージェントはガードレール内で複数ステップの作業を計画し、リクエストがスコープを外れたときにエスカレーションします。役員は「自律的」と聞いて無制限を想像します。管理者は「境界内での自律的」と聞き、まず境界を設計します。これが最初のユースケースの会話全体です。
-
-自律的とは無制限の裁量ではなく、境界内での計画的行動を意味します。ローンチの話の前に境界を設計してください。
-
-### トピックは行動のために意図を分類する
-
-推論エンジンは会話を、説明、指示、許可されたアクションを持つトピックに分類します。注文状況の質問は参照アクションを持つ注文トピックにルーティングされます。請求の紛争は異なるデータ アクセスで別にルーティングされます。トピックの説明は分類器が読む指示であるため、曖昧で重なる説明は会話を誤ルーティングします。スコープ設定セッションでは、内部チーム名ではなく顧客の文としてトピック説明を書き直し、調整前に分類が改善しました。
-
-トピック説明が分類を操縦します。組織図ラベルではなく、顧客の言葉で書いてください。
-
-### ガードレールと信頼レイヤーが動作の境界を決める
-
-ガードレール (guardrails) は自然言語指示と Einstein Trust Layer の組み込み安全性機能であり、トピック、データ、トーン、エスカレーションを制限します。有害性と毒性検出は入力と出力を監視します。ナレッジ記事や CRM レコードなどの信頼できるデータで回答を接地 (grounding) すると、創作が減ります。契約に関する質問への懸念は、契約トピックを最初のエージェントから完全に除外することで答えられました。これはモデルの希望ではなく、ガードレールの決定です。
-
-トピックの除外は正当なガードレールです。接地と信頼機能により創作リスクの境界が決まります。
-
-### チャネルがエージェントと顧客の出会う場所を決める
-
-エージェントは Web、メッセージング、CRM 組み込みサーフェス、音声チャネルで、チャネル固有の動作を持って動作します。サービス ポータル向けサポート エージェントは、チャットで人事ポリシーの質問に答える内部従業員エージェントとは異なります。チャネルの選択は identity、データ アクセス、エスカレーション経路を駆動します。ポータル エージェントを先に範囲設定することで、より広いチャネルの前にチームが調整の規律を学ぶ間、identity とエスカレーションがシンプルに保たれました。
-
-チャネル優先の範囲設定により、identity とエスカレーションが正直に保たれます。ポータル、内部、音声のエージェントは異なります。
-
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用で最初のエージェント範囲を再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
-
-## 実際の仕組み
-
-トピック、ガードレール、接地、1 つのエスカレーション経路を持って最初のエージェントの範囲を狭く定めます。
-
-1. 最初のユースケースを境界付き文として書きます。誰が、どのトピック、どのアクション、どのデータか。
-2. 明示的な除外とともに、顧客の言葉でトピック説明の下書きを作成します。
-3. トーン、禁止トピック、データ接地、エスカレーション トリガーをカバーするガードレールを設定します。
-4. 既知の identity と人間の担当者へのハンドオフを持つ 1 つのチャネルを選びます。
-5. 測定可能な成功基準と除外トピックとともに範囲を両方の役員に提示します。
-
-```text
-Agent: Service portal agent v1
-Topics included: order status, password reset guidance, appointment reschedule
-Topics excluded: contracts, pricing negotiation, legal questions
-Grounding: knowledge articles plus order and case data through actions
-Escalation: human queue with full transcript and classified topic preserved
+```oca-walkthrough
+{
+  "id": "sfadmin-l-8-1-agentforce-grounding",
+  "mode": "flow",
+  "platform": "Salesforce Agentforce",
+  "title": "Agentforce 推論・Grounding・Einstein Trust Layer フロー",
+  "caption": "自律型 Agentforce エージェントが Topic、信頼データ Grounding、Guardrails の範囲内で安全に要求を処理する流れ。",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce, Agentforce, and Einstein Trust Layer are trademarks of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "nodes": [
+    {"id": "input", "label": "Customer Message", "sub": "Web, Chat, or Voice"},
+    {"id": "trust", "label": "Einstein Trust Layer", "sub": "Mask PII & Guardrails"},
+    {"id": "reason", "label": "Atlas Reasoning", "sub": "Select Topic & Plan"},
+    {"id": "action", "label": "Grounded Action", "sub": "Flow / Knowledge / Audit"}
+  ],
+  "steps": [
+    {"label": "1. 要求受信", "note": "顧客が Help Center メッセージングチャネルで注文状況を問い合わせます。", "activeNodes": ["input"]},
+    {"label": "2. Trust と PII 保護", "note": "Einstein Trust Layer が LLM 呼出前に PII マスク、プロンプトインジェクション防御、ゼロデータ保持を適用します。", "activeNodes": ["trust"]},
+    {"label": "3. Topic 分類と計画", "note": "Atlas が明確なスコープと自然言語指示に基づき Order Lookup Topic へ一致させ、除外された契約 Topic へは踏み込みません。", "activeNodes": ["reason"]},
+    {"label": "4. 実行と Grounding", "note": "ライブ CRM/Knowledge に裏付けられた Flow や Prompt Template を実行し、有害性/精度検証と監査ログ記録を行います。", "activeNodes": ["action"]}
+  ]
+}
 ```
 
-スコープ シートは設計上 1 画面に収まります。含まれるトピックと除外されるトピックの両方が書かれます。ガードレールは除外の中に宿るためです。接地情報源は、アクションを通して到達するナレッジと CRM データを命名します。エスカレーションは文字起こしとトピックを保持し、人間が会話を繰り返さずに継続できるようにします。役員は読める範囲に署名し、サポートは制限が書き留められたエージェントを信頼します。
+## 管理者が押さえるべき 5 つの概念
 
-| 概念 | 平易な意味 | 管理者の決定 |
+| 概念 | 関係者向けの平易な説明 | 管理者にとっての重要性 |
 |---|---|---|
-| 自律型エージェント | 境界内で計画し行動する | 境界とアクションを定義する |
-| トピック | 指示付き分類済み意図 | 顧客の言葉の説明 |
-| ガードレール | 制限と信頼機能 | ローンチ前に書かれた除外 |
-| チャネル | エージェントが動作する場所 | チャネルごとの identity とエスカレーション |
+| **Topics** | エージェントに許可する業務カテゴリ(例: `Order Status`) | 明確な説明文が意図分類の精度を左右 |
+| **Instructions** | Topic 内で「やること/避けること」を示す自然言語ガードレール | ポリシー違反の約束を防止 |
+| **Actions** | エージェントが呼べる承認済み処理(Flow、Prompt Template、Apex) | 既存自動化を再利用し権限を遵守 |
+| **Grounding** | 信頼できる CRM/Knowledge/Data Cloud 情報をプロンプトへ供給 | 事実に基づかない回答(幻覚)を抑制 |
+| **Einstein Trust Layer** | PII マスク、有害性検知、ゼロデータ保持、監査ログ | 顧客データ保護とコンプライアンス確保 |
 
-## よくある落とし穴
+:::warning 人間へのエスカレーション経路なしで公開しない
+範囲外や苦情エスカレーションは、会話履歴ごと **Omni-Channel** のサポート Queue へ確実に引き継ぐ設定にしてください。
+:::
 
-- **ローンチ時にデスク全体の置き換えを約束する。** 範囲設定された v1 トピックは測定可能に成功します。除外を書き留めてください。
-- **モデルに契約の答えを即興させる。** 除外トピックにはガードレール行が必要です。接地により創作が減ります。
-- **内部チーム名でトピックを命名する。** 分類器は説明を読みます。顧客の文を書いてください。
-- **一度にすべての場所へローンチする。** identity とエスカレーションが増倍します。まず 1 チャネルです。
-- **エスカレーション文字起こしを省略する。** 人間は腹立たしく会話を再開します。ハンドオフ時にコンテキストを保持してください。
+:::predict 顧客の `Case.Description` に含まれるメールや番号が外部 AI ベンダーの学習サーバーへ保存されるのではないか、という懸念をどの層が防ぎますか。
+**Einstein Trust Layer** です。PII をマスクし、外部モデルプロバイダーとのゼロデータ保持契約を適用し、有害性チェックと監査ログ記録を Salesforce 内で完結させます。
+:::
 
-## 試験のポイント
+## チャネルが ID、データアクセス、エスカレーションを決める
 
-- トピックとアクションを使用する境界付き自律アクターとしてエージェントを説明してください。
-- 明示的な除外とともに顧客の言葉でトピック説明を書いてください。
-- ローンチ前にガードレール、接地、信頼機能を設定してください。
-- identity と人へのエスカレーションが先に設計された状態でチャネルを範囲設定してください。
+利用チャネルは公開 Web Messaging、SMS/WhatsApp、Slack や社内 CRM Copilot、Voice などです。最初の試行ではチャネルを一つに絞り、対象者と認証方法を明記します。顧客向け Service Agent は注文詳細を返す前に顧客の本人確認を行い、公開済み Knowledge と用途を限定した Flow だけを使います。社内 Employee Agent はログイン中ユーザーの Profile、Permission Set、FLS、レコード共有の範囲で動くため、管理者権限のデータへ自動的にアクセスできるわけではありません。
 
-## 要約
+現在の作成画面は App Launcher から **Agentforce Studio** を開き、**Agents** で対象エージェントを選んで新しい **Agentforce Builder** を起動します。Setup 内に残る Legacy Agentforce Builder と混同しないでください。2026 年 4 月以降、旧称 **Topics** は **subagents** と呼ばれます。この教材では Summer ’25 試験ガイドの語彙も併記します。2026 年 11 月以降、Agentforce 利用権のある通常の org では Agentforce プラットフォームが既定で有効になり、Setup の Agentforce Agents 画面にあった有効化スイッチは削除されました。Government Cloud はこの変更の例外です。
 
-- **エージェントは境界内で自律的に行動する**: Agentforce エージェントは、トリガーを受け取り、大規模言語モデルでコンテキストを理解し、次のステップについて推論し、フロー、プロンプト、Apex、API を通してアクションを実行する自律型アプリケーションです。
-- **トピックは行動のために意図を分類する**: 推論エンジンは会話を、説明、指示、許可されたアクションを持つトピックに分類します。
-- **ガードレールと信頼レイヤーが動作の境界を決める**: ガードレールは自然言語指示と Einstein Trust Layer の組み込み安全性機能であり、トピック、データ、トーン、エスカレーションを制限します。
-- **チャネルがエージェントと顧客の出会う場所を決める**: エージェントは Web、メッセージング、CRM 組み込みサーフェス、音声チャネルで、チャネル固有の動作を持って動作します。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+## 測定できる最初の Pilot の範囲を決める
+
+高頻度で低リスクな用途を一つ選びます。例として `Order Status Lookup` や `Password Reset Guidance` を候補にし、含める Topic/subagent を 3 件、除外するものを 3 件、Grounding に使う Published Knowledge を決めます。成功指標は開始前に記録し、自己解決率だけに偏らないよう **resolution/deflection rate**、**CSAT**、エスカレーションの正確さ、ポリシー外の約束がゼロであることを一緒に測ります。
+
+「返品規定を案内する」範囲と「返金を承認する」権限は別です。エージェントが前者を説明できても、後者の Action が許可されていなければ実行できないようにします。最初は読み取り専用の注文照会と明確な人間への引継ぎから始め、評価が安定してから Case 作成などの書込み Action を追加します。サポート担当がいつ人に切り替えるかも含めて、Pilot の終了条件を合意してください。
+
+## データ準備と部門間合意
+
+AI エージェントは既存 CRM/Knowledge データの品質を増幅します。開始前に Knowledge 記事の整理、主要 CRM 項目の最新化、最小権限の計画、および Support/Legal/Security/Admin 間の合意形成を済ませ、読み取り専用 Topic から段階的に広げてください。季節リリース後は Sandbox で再確認を行います。
+
+## Build 前に Security、Legal、Support の合意を得る
+
+Agent Builder を開く前に 45 分の kickoff を設定し、部門ごとの承認事項を文書に残します。Support Operations は対象 Topic/subagent、目標解決率、CSAT の下限、Omni-Channel キューへの引継ぎを承認します。Legal & Compliance は契約、法的助言、請求紛争など高リスクな除外範囲と Grounding に利用する記事を確認し、Trust Layer のデータ保護を評価します。Security & IT は Agent User の最小権限、PII masking、チャネル認証を決めます。Salesforce Administrator は設計、Sandbox QA、Trace のレビュー、バージョン管理した調整を担当します。
+
+試行から段階拡張へ移る際は、読み取り専用の注文照会から始め、Grounding の正確さと引継ぎが QA を通った後に Case 作成を検討します。含む範囲、除外範囲、Knowledge カテゴリ、Omni-Channel キューを共通の Governance Brief に記録し、各スプリントで実際の顧客質問を踏まえて更新します。正確な回答、適切な引継ぎ、CSAT を確認せずに公開チャネルを拡張しないでください。
+
+:::exam-lens Topics、Actions、Grounding、Einstein Trust Layer を押さえる
+自律推論 vs 固定ボット、**Topics**、**Instructions**、**Actions**(Flow/Prompt/Apex)、**Grounding**、および **Einstein Trust Layer**(PII マスク、有害性検知、ゼロデータ保持、監査)を確実に理解してください。
+:::

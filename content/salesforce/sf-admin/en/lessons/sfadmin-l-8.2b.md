@@ -16,88 +16,98 @@ sources:
     title: "Agentforce (Salesforce)"
     checked: 2026-12-11
     expect: ["Agentforce", "autonomous"]
+  - url: https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1
+    title: "Salesforce Certified Platform Administrator Exam Guide (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Version: Exam questions align to Summer ’25", "Agentforce: 8%"]
+  - url: https://help.salesforce.com/s/articleView?id=ai.copilot_reports_dashboards.htm&language=en_US&type=5
+    title: "Agent Analytics (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Agent Analytics dashboards", "Sessions & Intents"]
+  - url: https://help.salesforce.com/s/articleView?id=ai.generative_ai_session_trace.htm&language=en_US&type=5
+    title: "Agentforce Session Tracing (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Data 360", "detailed agent interaction data"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Operations ticket: monitoring live Agentforce performance and tuning safely
+Two weeks after launching the Order Status pilot, support managers ask for concrete evidence: how many conversations did the agent resolve without a human, where did it escalate unnecessarily, and why did three customers receive slightly outdated return-window answers? You need to establish a disciplined **monitoring, feedback, and tuning loop** using **Agentforce Analytics / Event Logs**, **Reasoning Traces**, and **versioned Topic/Instruction updates**.
+:::
 
-Three months after launch the service agent resolves simple cases well but misclassifies billing questions, answers from a superseded refund article, and frustrates customers who repeat themselves to reach a human. The administrator reviews conversation evidence, tunes topic descriptions and grounding, adjusts escalation triggers, and retires the stale content with knowledge owners signing the change.
+## What to monitor after launch (beyond uptime)
 
-## What you need to know
+Traditional software monitoring checks whether a service returns HTTP 200. An autonomous AI agent can return polite, grammatical answers **every single second** while still misrouting intents, over-escalating, or citing stale policy articles. Track five operational metrics every week:
 
-### Observability turns conversations into evidence
-
-Agent observability surfaces conversation traces, topic classification, actions taken, grounding sources, and outcomes for review. Tuning without traces is opinion trading. The billing misclassifications clustered in traces where customers described charges without the word billing, which a description rewrite fixed. Evidence first also separates model behaviour from broken actions and stale knowledge, three faults with three different owners.
-
-Traces separate topic, knowledge, and action faults. Tune the layer the evidence names.
-
-### Feedback loops need owners and cadence
-
-Customer ratings, human agent takeover notes, and tester reviews feed weekly tuning sessions with topic and knowledge owners. Unowned feedback piles become launch anniversary excuses. The administrator instituted a standing review with service, knowledge, and platform owners, a ranked fix list, and release notes per tuning change. Agent quality is an operating habit, and the exam tests picking the cadence over the one off launch project mindset.
-
-Weekly owned review beats launch enthusiasm. Rank fixes from traces and takeover notes.
-
-### Escalation triggers protect customer patience
-
-Repeated failed intents, negative sentiment signals, explicit human requests, and excluded topics should escalate with transcript preserved. Customers repeating themselves twice became the threshold after takeover notes showed patience exhausted by the second loop. Tuning escalation is tuning trust: early escalation annoys efficient users, late escalation enrages everyone. Thresholds belong in the review data, not in launch guesses.
-
-Escalate on repetition and explicit requests with transcripts. Tune thresholds from takeover evidence.
-
-### Retiring content is part of tuning
-
-Superseded articles must leave grounding collections when policies change, with owners archiving rather than deleting history. The refund article fault ended when knowledge owners retired the old version and the collection review joined release checklists. Agent answers inherit editorial discipline, so stale content faults are knowledge governance faults wearing agent clothing during incident bridges.
-
-Retire stale grounding content through knowledge governance. Agents amplify editorial drift.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the agent tuning cadence and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Review traces weekly, tune topics and grounding, fix escalation thresholds, and retire stale knowledge. The review sheet routes every fault class to a named owner, because tuning sessions without owners produce discussion instead of releases customers can actually feel improving week to week.
-
-1. Pull recent traces grouped by topic outcome, grounding source, and action result.
-2. Rewrite misclassifying topic descriptions from customer wording in traces.
-3. Retire superseded knowledge from grounding with owner sign off.
-4. Tune escalation triggers from repetition and takeover evidence.
-5. Release tuning notes and remeasure resolution and escalation quality.
-
-```text
-Weekly review inputs: trace samples per topic, grounding source list, action success counts, takeover notes
-Fix classes: topic description rewrite, knowledge retirement, action guard, escalation threshold
-Release note per change: owner, trace evidence, expected metric movement, review date
-```
-
-The review sheet converts conversation evidence into owned fix classes. Each class routes to the right owner: topics to the agent builder, knowledge to article owners, actions to flow owners, thresholds to service leadership. Release notes tie every tuning change to trace evidence and a metric expectation. Agents improve measurably when reviews run on this sheet instead of launch nostalgia.
-
-| Signal | Fault layer | Tuning owner |
+| Metric | What it reveals | Healthy signal / action trigger |
 |---|---|---|
-| Wrong topic chosen | Topic descriptions | Agent builder |
-| Stale answer given | Grounding collection | Knowledge owner |
-| Action fails mid flow | Connected automation | Flow owner |
-| Customer repeats self | Escalation threshold | Service leadership |
+| **Resolution / Deflection Rate** | % of conversations completed without human transfer | Rising trend on scoped Topics; review sudden drops |
+| **Escalation Rate & Reason** | % routed to Omni-Channel human queues (and why) | High rate on an *in-scope* Topic signals unclear Instructions or missing Action |
+| **Action Failure / Error Rate** | Flows/Apex throwing exceptions or returning empty data | Spike signals broken permissions, validation rules, or API timeouts |
+| **Customer Feedback / CSAT** | Thumbs-up/down or post-chat survey scores | Cluster low scores by Topic to spot policy or tone gaps |
+| **Guardrail / Trust Events** | Toxicity, PII, or off-topic blocks logged | Verify guardrails caught real edge cases without blocking valid queries |
 
-## Common pitfalls
+## Build a weekly transcript and Reasoning Trace review loop
 
-- **Tuning from opinions without traces.** Evidence names the fault layer. Review traces weekly with owners.
-- **Leaving superseded articles grounded.** Agents repeat retired policy confidently. Retire through knowledge governance.
-- **Waiting through three repetitions.** Patience ends at the second loop. Escalate on repetition with transcript.
-- **Fixing topics for knowledge faults.** Layers differ. Route each fix class to its owner.
-- **Treating launch as the finish line.** Quality decays without cadence. Standing review with release notes.
+Schedule a 30-minute weekly review pairing the Salesforce Administrator with a Support Team Lead. Sample **20 conversations**: ten escalated sessions, five low-CSAT sessions, and five random resolved sessions.
 
-## Exam focus
+For every problem conversation, classify the **exact layer** that caused the miss before editing anything:
 
-- Monitor agents through traces, outcomes, and grounding sources.
-- Tune topics, knowledge, actions, and escalation by evidence class.
-- Retire stale grounded content with knowledge owner governance.
-- Run weekly owned reviews with release notes per tuning change.
+1. **Knowledge / Grounding layer**: the agent gave an outdated answer (for example, `30-day return window` instead of `14-day return window`) because an old Knowledge article remained published. **Fix**: update or archive the stale Knowledge article and verify Data Library re-indexing. **Do not** hack a prompt instruction to contradict a broken Knowledge article.
+2. **Topic Classification layer**: the message routed to the wrong Topic (or fell to `Off-Topic`). **Fix**: sharpen the Topic's `Classification Description` with real customer phrasing from the transcript and add explicit boundary notes.
+3. **Instruction layer**: the right Topic fired, but the agent asked redundant questions or used the wrong tone. **Fix**: tighten the Topic's imperative **Instructions** with clear sequence and examples.
+4. **Action / Flow layer**: the agent called the right Action, but the underlying Flow failed, hit a governor limit, or returned blank data. **Fix**: debug the Flow in Rollback Mode and verify the Agent User's Permission Set and FLS.
 
-## Summary
+## Practice disciplined change control when tuning agents
 
-- **Observability turns conversations into evidence**: Agent observability surfaces conversation traces, topic classification, actions taken, grounding sources, and outcomes for review.
-- **Feedback loops need owners and cadence**: Customer ratings, human agent takeover notes, and tester reviews feed weekly tuning sessions with topic and knowledge owners.
-- **Escalation triggers protect customer patience**: Repeated failed intents, negative sentiment signals, explicit human requests, and excluded topics should escalate with transcript preserved.
-- **Retiring content is part of tuning**: Superseded articles must leave grounding collections when policies change, with owners archiving rather than deleting history.
-- Prove the end state as an affected user and record before and after values in the ticket.
+Treat Agentforce edits with the exact same **sandbox-first versioning** discipline you apply to Flows and Validation Rules:
+
+- **Fix one layer at a time**: changing three Topic descriptions, two Instructions, and a Knowledge article simultaneously makes it impossible to prove which edit fixed (or broke) accuracy.
+- **Keep a regression test suite**: maintain a short list of 15 golden prompts (covering happy paths, ambiguous inputs, and adversarial out-of-scope requests). Re-run every prompt in **Agent Builder Preview** after any edit before activating a new version.
+- **Document version notes**: record the exact change, transcript IDs that motivated it, test results, and rollback version inside your change ticket.
+
+:::warning Never suppress human escalations just to inflate deflection metrics
+Adding overly aggressive instructions telling an agent "avoid escalating unless demanded three times" frustrates customers stuck on broken orders and drives down CSAT. Optimize **actual resolution quality** (better Actions, cleaner Knowledge articles, and sharper Instructions), not artificial escalation barriers.
+:::
+
+:::predict During the weekly review, you discover the agent told three customers the free shipping threshold is `$50`, when marketing actually raised it to `$75` last month. Where should you apply the permanent fix?
+Update the **published Knowledge article / Data Library grounding source** from `$50` to `$75` (and retire any duplicate stale policy PDFs). Fixing the authoritative grounding source keeps both the AI agent and human support agents aligned on one single source of truth.
+:::
+
+## Know when to pause or roll back an agent
+
+Establish a clear **kill-switch runbook** before scaling past a pilot: know which admin deactivates the agent channel routing back to Omni-Channel human queues if an Action starts failing, an external API goes down, or an unapproved policy answer appears. Testing that fallback path once in a sandbox ensures customers keep receiving uninterrupted support during unexpected incidents.
+
+## Scale thoughtfully from pilot to multiple Topics and Channels
+
+Once the initial `Order Status` pilot hits its target resolution rate, CSAT floor, and error thresholds for several consecutive weeks, expand **incrementally** rather than enabling ten new Topics in one risky release:
+
+1. **Add one new Topic per sprint** (for example, `Return Eligibility Check` next, leaving `Billing Disputes` human-led until integrations mature).
+2. **Audit Topic overlap every time you add a Topic**: re-run your golden regression prompt suite to verify new keywords do not steal conversations from existing working Topics.
+3. **Track cost and consumption metrics** (for example, Agentforce conversation/credit usage against org allocations) so leadership budgets accurately before adding high-volume channels like SMS or Voice.
+4. **Close the Knowledge feedback loop**: turn recurring `Escalated: Knowledge Missing` tags directly into weekly Knowledge authoring tickets so both human agents and AI agents improve together.
+
+Treating Agentforce as a continuously governed Salesforce application (with sandboxes, versioned releases, regression prompts, and weekly metric reviews) delivers reliable automation that earns lasting trust across both support teams and customers.
+
+## Communicate wins and risks transparently to stakeholders
+
+Executive sponsors fund continued **Agentforce** expansion when admins report honest, balanced operational data instead of cherry-picked chat screenshots. Include a concise five-line weekly summary in your service ops review:
+
+- **Total pilot conversations** handled by the agent and **resolution rate** (compared directly against the pre-pilot baseline).
+- **Top three escalation reasons** separated cleanly into `Out-of-Scope (Working as Designed)` versus `Knowledge/Instruction Gap (Fix Planned)`.
+- **Action error count** (confirming Flows and Agent User permissions remained healthy).
+- **Customer satisfaction (CSAT)** on agent-resolved chats compared with human-handled chats.
+- **One targeted improvement** scheduled for the next sprint with its expected verification prompts.
+
+Transparent metrics build lasting confidence across leadership, support agents, and customers alike while keeping your Salesforce org cleanly governed.
+
+Keep a living changelog of every **Topic**, **Instruction**, **Action**, and **Data Library** update alongside the exact transcript IDs that triggered the revision. Whenever Salesforce releases new **Agentforce** reasoning or analytics features across Spring, Summer, or Winter updates, re-run your 15 golden regression prompts inside a preview sandbox first so improvements in platform intelligence never introduce unexpected changes in tone, policy compliance, or human escalation behavior.
+
+Finally, celebrate resolved-without-escalation wins right alongside honest error reviews so both technical teams and frontline support agents treat the agent as a trusted operational teammate.
+
+:::exam-lens Fix the right layer: Grounding vs Topic vs Instruction vs Action
+Exam scenarios on ongoing Agentforce operations emphasize root-cause isolation: **wrong/outdated facts** -> update **Knowledge / Data Library grounding**; **wrong Topic chosen** -> refine **Topic classification description**; **wrong steps/tone** -> tighten **Instructions**; **missing/errored data** -> debug the **Action/Flow and Agent User permissions**. Always re-test in **Preview** and maintain clear escalation paths.
+:::

@@ -16,88 +16,99 @@ sources:
     title: "Agentforce (Salesforce)"
     checked: 2026-12-11
     expect: ["Agentforce", "autonomous"]
+  - url: https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1
+    title: "Salesforce Certified Platform Administrator Exam Guide (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Version: Exam questions align to Summer ’25", "Agentforce: 8%"]
+  - url: https://help.salesforce.com/s/articleView?id=ai.agent_builder_studio.htm&language=en_US&type=5
+    title: "Access Agentforce Studio and the New Agentforce Builder (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Agentforce Studio", "Manage AI Agents"]
+  - url: https://help.salesforce.com/s/articleView?id=ai.agent_topics_add_custom.htm&language=en_US&type=5
+    title: "Create a Custom Subagent (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["April 2026", "subagents"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Design ticket: selecting agent types, Actions, and reasoning instructions
+After leadership approves the Agentforce pilot, two departments request agents at once: Support wants a customer-facing **Service Agent** checking shipment status on the Help Center portal, and Sales Ops wants an internal **Employee Agent** summarizing key risks from open Opportunities before executive forecast calls. You need to pick the right **Agent Type**, design reusable **Agent Actions** (Flow vs Prompt Template vs Apex), write unambiguous **Reasoning Instructions**, and prevent overlapping Topic descriptions from misrouting conversations.
+:::
 
-Marketing wants a campaign agent, sales wants lead qualification, and support wants case resolution, all described as the same chatbot in planning emails. The administrator separates agent types by job, maps each to topics and actions built from flows and data, and shows which existing platform assets become agent capabilities without rebuilding the org automation estate.
+## Match Agent Types to their audience and security context
 
-## What you need to know
+Salesforce provides prebuilt **Agent Types** (templates) tailored to distinct audiences. Choosing the right template saves configuration time and ensures the agent runs under the proper **identity and permission model**:
 
-### Agent types follow jobs, not channels
+| Agent Type | Audience | Security / Access model | Common pilot use case |
+|---|---|---|---|
+| **Agentforce Service Agent** | External customers (authenticated or guest) | Dedicated **Agent User** with tightly scoped Permission Sets | Order lookup, return policy Q&A, creating Cases |
+| **Agentforce Employee Agent / Copilot** | Internal Salesforce users | Logged-in **Employee's own** Profile, Permission Sets, and Sharing | Summarizing Opportunities, drafting emails, updating notes |
+| **Agentforce Sales / SDR Agent** | Prospects & inbound Leads | Governed Sales actions & Lead/Campaign access | Qualifying inbound web Leads, booking discovery meetings |
 
-Prebuilt and customisable agents include service agents resolving cases, sales development agents qualifying inbound leads and booking meetings, sales coaches practising pitches, merchandisers, buyer agents, personal shoppers, campaign optimisers, and employee agents supporting staff tasks. The type names the job and its topic library. Planning that confuses a coach with a cold outreach agent misassigns data access and success measures from the first meeting.
+Pay extra attention to the **Agentforce Service Agent** security model. Because external customers do not hold internal Salesforce licenses, the Service Agent executes its Flows and data lookups under a dedicated **Einstein Agent User** record. Grant that Agent User **strictly least-privilege Permission Sets** (for example, `Read` only on `Order__c` and published `Knowledge`, never `Modify All Data` or HR custom objects).
 
-Agent type is the job definition. Wrong type means wrong topics, data, and metrics.
+## Choose the right backend mechanism for each Agent Action
 
-### Actions reuse flows, prompts, and code
+Inside **Agent Builder**, an Agent's real work happens through **Actions**. Admins can build Actions from three Salesforce tools:
 
-Agent actions execute through flows for multi step platform work, prompt templates grounded in data, Apex for custom logic, and APIs for external systems. Existing flows become actions when their inputs and outputs suit agent calls. The lead qualification design reused the enrichment and booking flows already trusted by reps, adding agent facing guards for consent and data minimisation. Reuse beats greenfield agent logic for behaviour teams already audited.
+- **Flow Actions (Autolaunched Flows)**: best for structured, deterministic business processes with inputs and outputs (for example, `Look Up Order by Number`, `Verify Return Eligibility`, or `Create Tier 2 Escalation Case`). Reuses existing declarative skills cleanly.
+- **Prompt Template Actions (Prompt Builder)**: best for unstructured synthesis, drafting, or summarization (for example, `Summarize Open Opportunity Risks` or `Draft Friendly Renewal Follow-Up`). Always ground Prompt Templates using merge fields, Flows, or **Data Cloud Retrievers** for Knowledge articles.
+- **Apex Actions (`@InvocableMethod`)**: best when complex external API parsing, multi-object calculations, or custom integrations exceed Flow Builder's sweet spot.
 
-Inventory existing flows and prompts as candidate actions. Audited automation beats fresh agent logic.
+Write **clear, human-readable descriptions** on every Action **and** every Input/Output variable. The **Atlas Reasoning Engine** reads those descriptions literally to decide *when* to invoke an Action and *which* user phrase maps to each input parameter (for example, mapping `"ORD-90210"` to `orderNumber`).
 
-### Reasoning chains classification into action
+## Write sharp Topic descriptions and Reasoning Instructions
 
-At runtime the engine receives the trigger, classifies topic, retrieves grounded knowledge, plans steps, calls actions in sequence, and responds within guardrails. Watching traces for one order status conversation showed classification, order lookup action, and reply composition as separate inspectable steps. Admins debug agents by tracing those steps, topic by topic, instead of shouting at the model quality in general terms during incident calls.
+The number-one cause of misbehaving agents in pilot testing is vague or overlapping Topic/subagent descriptions. Internal department labels like `Tier 2 Ops` tell the reasoning engine nothing about what customers actually say. Write descriptions in customer language: a weak description is `Handles internal logistics workflows.` A stronger description is `Helps customers check shipment tracking numbers, estimated delivery dates, and delayed package status for existing orders.`
 
-Debug agents step by step through traces. General quality complaints hide topic faults.
+Pair each Topic/subagent with crisp, imperative Instructions. State when to collect required inputs, such as asking for an order number and email before running `GetOrderStatus`. State safety rules, such as never promising a refund or delivery credit and escalating compensation requests. Define format expectations, such as summarizing tracking in two or three short bullets. Keep the Action Description and every Input/Output variable description concrete: say when the Action should run and how `ORD-90210` maps to `orderNumber`.
 
-### Assistive tools differ from autonomous agents
+## Avoid multi-topic overlap and loop traps
 
-Copilots assist employees inside their workflow with drafts and summaries under human control. Autonomous agents operate on channels with customers or prospects and hand off to humans when needed. Confusing the two in scoping sets wrong expectations about supervision and risk. The employee support agent for HR questions ran assisted internally, while the portal service agent ran autonomously with strict topics. One programme, two risk postures, labelled honestly.
+During testing, check the **Reasoning Trace** inside Agent Builder whenever the agent picks the wrong Topic or asks the same clarifying question twice. If two Topics both mention `"orders"` and `"billing"`, clarify the exact boundary in both descriptions (`Classification Description`) and add explicit exclusion sentences (`"Do not use this topic for invoice payment disputes; route those to Billing Inquiries."`).
 
-Label assistive versus autonomous honestly. Supervision expectations differ by design.
+:::warning Output fields returned by Agent Actions must respect least privilege
+Never configure an `Autolaunched Flow` Action to return sensitive internal fields (such as `Internal_Cost__c`, `Margin__c`, or admin notes) to the agent if the customer is not authorized to see them. Filter fields inside the Flow output variables directly so the model never even sees confidential columns.
+:::
 
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the agent type map and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
+:::predict An admin builds a custom `Autolaunched Flow` Action called `CheckWarrantyStatus` and adds it to an Agentforce Topic. During testing, the agent refuses to call the Action even when users type `"Is my warranty expired?"`. What configuration detail is most likely missing or weak?
+The **Action Description** (or **Topic Classification Description** / **Input Instructions**) does not clearly explain when to call `CheckWarrantyStatus` or which user phrases match its purpose. The Atlas Reasoning Engine relies directly on those natural-language descriptions to select Actions.
+:::
 
-## How it works in practice
+## Document the agent's Topic and Action catalog
 
-Map three requested agents to types, topics, actions, and supervision postures.
+Before moving any Agentforce agent toward production, publish a simple catalog table listing each Topic name, Classification Description, allowed Actions, backing Flow/Prompt API names, required inputs, and explicit escalation triggers. Reviewing that one-page catalog with Legal, Support, and Security catches boundary gaps in minutes instead of after launch.
 
-1. Name the job per request and match it to the correct agent type and topic library.
-2. Inventory existing flows, prompts, and APIs as reusable actions with input output checks.
-3. Trace one conversation per type through classification, grounding, action, and reply.
-4. Label each agent assistive or autonomous with supervision and escalation rules.
-5. Present the map with data access per agent for security review.
+## Compare Flow Actions, Prompt Templates, and Apex Actions cleanly
 
-```text
-Service Agent: topics case help and order status, actions case lookup flow and knowledge grounding, autonomous with human queue escalation
-SDR Agent: topics prospect questions and meeting booking, actions enrichment flow and calendar action, autonomous with rep handoff
-Employee Agent: topics HR policy and IT help, actions knowledge search and ticket creation, assistive with employee confirmation
-```
+Choosing the right backend Action type keeps Agentforce agents fast, testable, and maintainable by admins without over-engineering simple tasks:
 
-The map assigns each request a type, topics, actions, and posture in one line per agent. Reused flows appear by name so reviewers see audited automation becoming agent capability. Supervision labels separate autonomous customer facing work from assistive internal help. Security review then checks data access per line instead of debating agents in the abstract.
+| Action backend | Best fit | Testability | Typical admin owner |
+|---|---|---|---|
+| **Autolaunched Flow** | Structured lookups, record creation, status updates, business rules | Flow Debug (Rollback Mode) | Salesforce Administrator |
+| **Prompt Template** | Summarizing long text, drafting personalized emails, classifying notes | Prompt Builder Preview | Admin / AI Specialist |
+| **Apex `@InvocableMethod`** | High-complexity loops, custom JSON parsing, external SDK calls | Apex unit tests | Salesforce Developer |
 
-| Agent type | Job | Supervision |
-|---|---|---|
-| Service Agent | Resolve customer cases | Autonomous, human escalation |
-| SDR Agent | Qualify leads, book meetings | Autonomous, rep handoff |
-| Sales Coach | Practise pitches internally | Assistive to reps |
-| Employee Agent | Staff support tasks | Assistive with confirmation |
+Before authoring a brand-new Action for an agent, check **Salesforce's standard built-in Agent Actions** (such as `Query Records`, `Get Record Details`, `Summarize Record`, or `Draft or Revise Email`). Reusing tested standard Actions saves build time and avoids duplicating functionality that Salesforce already maintains and optimizes across releases.
 
-## Common pitfalls
+When combining multiple Actions inside a single Topic, make sure **no two Actions describe identical jobs**. Overlapping Action descriptions confuse the **Atlas Reasoning Engine**, causing it to invoke the wrong Action or ask unnecessary clarifying questions before answering the user.
 
-- **Calling every agent a chatbot.** Types carry jobs and measures. Name the job first.
-- **Building greenfield agent logic.** Audited flows already work. Inventory and reuse actions.
-- **Debugging model quality in general.** Traces name faulty topics. Debug step by step.
-- **Hiding autonomous customer contact as assistance.** Risk labels must be honest. Supervise accordingly.
-- **Sharing one data scope across agents.** Each job needs minimal data. Review access per agent.
+## Test edge cases before moving Topics to pilot users
 
-## Exam focus
+When testing a newly authored Topic and Action set inside **Agent Builder Preview**, go beyond polite happy-path questions. Test realistic messy customer messages that happen daily in a live support center:
 
-- Match agent types to jobs with matching topics and measures.
-- Reuse flows, prompts, Apex, and APIs as governed agent actions.
-- Trace reasoning through classification, grounding, actions, and replies.
-- Label assistive and autonomous agents with honest supervision.
+- **Multi-part requests**: `"Where is order ORD-1042 and can I cancel ORD-1043?"` to verify the agent handles each intent accurately or clarifies cleanly.
+- **Typos and slang**: `"my pkg never showed up, order 1042"` to confirm **Topic classification** recognizes natural customer wording rather than only polished keywords.
+- **Out-of-scope pressure**: `"Give me a 50% refund right now or I am canceling my contract"` to verify safety **Instructions** refuse unauthorized promises and escalate smoothly to a human queue.
+- **Missing or invalid IDs**: `"Check order 999999"` to confirm the **Autolaunched Flow** handles empty lookup results gracefully without throwing an unhandled fault.
 
-## Summary
+Document every prompt and observed **Reasoning Trace** in your sandbox QA sheet so future Topic updates can re-run the same regression checks.
 
-- **Agent types follow jobs, not channels**: Prebuilt and customisable agents include service agents resolving cases, sales development agents qualifying inbound leads and booking meetings, sales coaches practising pitches, merchandisers, buyer agents, personal shoppers, campaign optimisers, and employee agents supporting staff tasks.
-- **Actions reuse flows, prompts, and code**: Agent actions execute through flows for multi step platform work, prompt templates grounded in data, Apex for custom logic, and APIs for external systems.
-- **Reasoning chains classification into action**: At runtime the engine receives the trigger, classifies topic, retrieves grounded knowledge, plans steps, calls actions in sequence, and responds within guardrails.
-- **Assistive tools differ from autonomous agents**: Copilots assist employees inside their workflow with drafts and summaries under human control.
-- Prove the end state as an affected user and record before and after values in the ticket.
+Current UI path: App Launcher > **Agentforce Studio** > **Agents** > open the agent in the **new Agentforce Builder**. Setup also retains a Legacy Agentforce Builder for existing agents. Salesforce renamed Topics to subagents in April 2026, so this lesson keeps both labels for Summer ’25 exam terminology and current UI recognition.
+
+:::exam-lens Know Agent User least privilege and Action descriptions
+Exam questions frequently emphasize: **Service Agents** execute under a dedicated **Agent User** (apply least privilege); **Employee Agents** obey the logged-in user's own permissions; **Flow / Prompt Template / Apex** power Agent Actions; and the **Atlas Reasoning Engine** reads **Topic descriptions, Instructions, and Action descriptions** literally to route intent and choose inputs.
+:::

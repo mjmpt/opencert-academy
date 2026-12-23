@@ -16,88 +16,119 @@ sources:
     title: "Learn About Reports and Dashboards (Trailhead)"
     checked: 2026-12-11
     expect: ["Learn About Reports and Dashboards", "running user"]
+  - url: https://help.salesforce.com/s/articleView?id=sf.admin_sharing.htm&language=en_US&type=5
+    title: "Set Your Internal Organization-Wide Sharing Defaults (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Sharing Settings", "Organization-Wide Defaults", "Grant Access Using Hierarchies"]
+  - url: https://help.salesforce.com/s/articleView?id=sf.security_controlling_access_using_hierarchies.htm&language=en_US&type=5
+    title: "Controlling Access Using the Role Hierarchy (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["role hierarchy", "Sharing Settings", "custom objects"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.creating_and_editing_groups.htm&language=en_US&type=5
+    title: "Create and Edit Public Groups (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Public Groups", "Quick Find", "Grant Access Using Hierarchies"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Security design ticket: locking down customer Accounts without blocking collaboration
+An organization defaults to `Public Read/Write` on Accounts and Opportunities, meaning every employee across sales, support, and contracting can view and edit every customer deal. Ahead of a SOC 2 audit, the security lead mandates locking down records to **least privilege**: reps should edit only their own Opportunities, sales managers must see their entire team's pipeline automatically, Solutions Engineers need Read access on deals in their assigned region, and one-off deal specialists need temporary access without modifying Profiles. You need to architect **OWD**, **Role Hierarchy**, **Sharing Rules**, and **Manual/Team Sharing**.
+:::
 
-A security review finds account records visible to the whole org, support cases locked from the account owners who must see them, and a departed managers team still inheriting access. The administrator maps the sharing model from defaults through roles to rules and grants, then opens and closes access deliberately with before and after tests per role.
+## The Salesforce sharing model only opens access upward
 
-## What you need to know
+Salesforce record-level access starts with the **most restrictive** baseline (**Organization-Wide Defaults**) and progressively **opens** access through additive layers. **No sharing rule or role can ever take access away from what OWD already grants.**
 
-### Organisation wide defaults set the baseline
-
-Each object has a default sharing level: private, public read only, public read write, or controlled by parent. Private starts locked. Public starts open. The review found lead and account defaults wider than the business intended, inherited from an early setup nobody revisited. Defaults apply org wide instantly, so the administrator changed them in a window with role tests ready, not as a casual weekday click.
-
-Defaults are org wide baselines. Review them like production code, with tests ready.
-
-### Roles create the hierarchy grant path
-
-The role hierarchy grants users access to records owned by subordinates in the tree. Managers see team work without owning it. A stale hierarchy after reorganisations grants yesterday teams to today managers. The departed managers access traced to role assignment lagging the org chart. Role maintenance therefore belongs in joiner, mover, and leaver batches, with quarterly hierarchy reviews against the current chart.
-
-Role hierarchy is living structure. Reorgs without role updates grant stale access.
-
-### Sharing rules open precisely where defaults close
-
-Sharing rules grant additional view or edit access by owner criteria or record criteria, scoped to users, roles, groups, or territories. They widen access beyond defaults without changing the baseline for everyone else. The support case visibility fix used a rule by account owner team instead of flipping cases public. Criteria based rules need testing with criteria records at the boundary, not samples from the middle.
-
-Rules widen surgically. Test boundary records, not easy samples, before trusting criteria.
-
-### Manual sharing handles the exceptions
-
-Users with share rights can grant specific records to specific people or groups for a defined need. Manual shares solve named exceptions without bending org wide rules. They need expiry discipline, because exception shares become permanent access by forgetting. The administrator inventoried manual shares on sensitive objects and removed shares whose ticket justification had closed. Exceptions without reviews become the next audit finding.
-
-Manual shares are named exceptions needing expiry reviews. Unreviewed exceptions become findings.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the sharing model review and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Map defaults, hierarchy, rules, and manual shares, then fix access with role based proof.
-
-1. Export current organisation wide defaults per object with the business expectation beside each.
-2. Review role assignments against the current org chart and correct stale hierarchy grants.
-3. Replace over wide defaults or public settings with private plus targeted sharing rules.
-4. Inventory manual shares on sensitive objects and remove expired justifications.
-5. Test access as each affected role with owned, subordinate, and unrelated records.
-
-```sql
-SELECT Id, Name, OwnerId FROM Account WHERE OwnerId IN (SELECT Id FROM User WHERE UserRoleId != null) LIMIT 10
-SELECT Id, CaseNumber, OwnerId, AccountId FROM Case WHERE IsClosed = false LIMIT 10
-SELECT Id, Name, UserRoleId, ManagerId FROM User WHERE IsActive = true LIMIT 10
+```oca-walkthrough
+{
+  "id": "sfadmin-l-6-3-sharing-hierarchy",
+  "mode": "flow",
+  "platform": "Salesforce Sharing Model",
+  "title": "Layered record-access opening sequence",
+  "caption": "How Salesforce starts from restrictive Organization-Wide Defaults and widens record access through Role Hierarchy, Sharing Rules, and Manual/Team Sharing.",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce is a trademark of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "nodes": [
+    {"id": "owd", "label": "OWD Baseline", "sub": "Private / Public Read Only"},
+    {"id": "role", "label": "Role Hierarchy", "sub": "Vertical (managers above)"},
+    {"id": "rules", "label": "Sharing Rules", "sub": "Lateral (groups & roles)"},
+    {"id": "manual", "label": "Manual & Teams", "sub": "Ad-hoc record exceptions"}
+  ],
+  "steps": [
+    {"label": "1. Set OWD Baseline", "note": "Organization-Wide Defaults establish the strictest starting point: e.g., Private on Opportunity so reps see only deals they own.", "activeNodes": ["owd"]},
+    {"label": "2. Grant via Role Hierarchy", "note": "Role Hierarchy opens vertical access automatically so Sales Managers inherit visibility and edit rights to records owned by subordinates.", "activeNodes": ["role"]},
+    {"label": "3. Open via Sharing Rules", "note": "Owner-based or Criteria-based Sharing Rules open lateral access across sibling Roles or Public Groups (e.g., EMEA Sales to EMEA SEs).", "activeNodes": ["rules"]},
+    {"label": "4. Handle Exceptions", "note": "Account/Opportunity Teams, Case Teams, and Manual Sharing grant ad-hoc record-by-record access without weakening OWD.", "activeNodes": ["manual"]}
+  ]
+}
 ```
 
-The queries sample the sharing inputs. Accounts and cases show owners whose records hierarchy and rules act upon. Users with roles and managers show the tree the grants follow. Testing access questions means opening sessions as owners, managers, and unrelated users against these record sets. Sharing design is proven in sessions, while Setup screens only state intentions.
+## Choose Organization-Wide Defaults (OWD) carefully
 
-| Sharing layer | Grants | Review habit |
+From Setup, enter `Sharing Settings` in Quick Find and select **Sharing Settings**. In the **Organization-Wide Defaults** section, click **Edit** to configure **Internal Access** and **External Access** separately (for Experience Cloud portals):
+
+| OWD setting | What users (other than Owner) can do | When to choose it |
 |---|---|---|
-| Org wide default | Baseline for all records | Windowed changes with role tests |
-| Role hierarchy | Downward visibility | Quarterly chart alignment |
-| Sharing rule | Criteria based widening | Boundary record tests |
-| Manual share | Named exception | Expiry review per share |
+| **Private** | No access (unless opened by Hierarchy, Rules, Teams, or Manual Sharing) | Confidential Opportunities, HR records, competitive Accounts |
+| **Public Read Only** | View all records; edit only owned (or shared) records | Shared Account directory where reps collaborate without overwriting |
+| **Public Read/Write** | View and edit all records (rarely recommended for sensitive objects) | Truly open internal reference catalogs |
+| **Controlled by Parent** | Inherits access strictly from the Master-Detail parent record | Detail objects like `Invoice_Line__c` or `Contact` under Account |
 
-## Common pitfalls
+Remember the golden rule for OWD: **set OWD to the most restrictive access level that any single user in the org should have.** If even one contractor or junior rep must be blocked from reading other people's Opportunities, Opportunity OWD **must** be `Private`.
 
-- **Flipping defaults public to fix one team.** Everyone gains access. Use rules for surgical widening.
-- **Letting roles lag reorganisations.** Stale managers keep access. Align hierarchy in lifecycle batches.
-- **Testing rules on middle samples.** Boundaries break criteria. Test edge records deliberately.
-- **Forgetting manual shares.** Exceptions harden into findings. Review expiry per share.
-- **Proving sharing from Setup screens.** Sessions as roles are evidence. Test owned and unrelated records.
+## Extend access vertically with Role Hierarchy
 
-## Exam focus
+The **Role Hierarchy** mirrors **data access needs**, not necessarily the HR org chart. Anyone sitting above another role automatically inherits Read/Edit access to standard object records owned by users below them (and on custom objects, you control whether **Grant Access Using Hierarchies** is enabled or unchecked).
 
-- Set organisation wide defaults deliberately per object sensitivity.
-- Maintain role hierarchy alongside the org chart in lifecycle batches.
-- Widen access with criteria based sharing rules tested at boundaries.
-- Govern manual shares with expiry reviews and removal of stale exceptions.
+Note that **Roles do not grant object CRUD permissions**. A VP sitting at the top of the Role Hierarchy still needs `Read` on Opportunity via their Profile or Permission Set to view Opportunities. Role Hierarchy controls *which rows* they can reach; Profile/Permission Sets control *which objects and fields* they can touch.
 
-## Summary
+## Extend access laterally with Sharing Rules, Teams, and Manual Sharing
 
-- **Organisation wide defaults set the baseline**: Each object has a default sharing level: private, public read only, public read write, or controlled by parent.
-- **Roles create the hierarchy grant path**: The role hierarchy grants users access to records owned by subordinates in the tree.
-- **Sharing rules open precisely where defaults close**: Sharing rules grant additional view or edit access by owner criteria or record criteria, scoped to users, roles, groups, or territories.
-- **Manual sharing handles the exceptions**: Users with share rights can grant specific records to specific people or groups for a defined need.
-- Prove the end state as an affected user and record before and after values in the ticket.
+When peer teams on the same level of the hierarchy (for example, `EMEA Account Executives` and `EMEA Solutions Engineers`) need to collaborate, use **Sharing Rules**:
+
+- **Owner-based Sharing Rules**: share records *owned by* Role A / Group A with Role B / Group B (for example, share Opportunities owned by `EMEA Sales` with Public Group `EMEA SEs` as Read Only).
+- **Criteria-based Sharing Rules**: share records matching *field values* (for example, share Cases where `Region__c = EMEA` and `Priority = Critical` with Public Group `EMEA Incident Response`).
+
+For one-off collaborations on a single deal, enable **Opportunity Teams**, **Account Teams**, **Case Teams**, or **Manual Sharing** (the **Share** button on a record). Remember **Restriction Rules** if an edge case genuinely requires *filtering out* a narrow subset of records even after broader sharing applies (available on supported objects like Contracts, Tasks, Events, and custom objects).
+
+:::warning Remember sharing recalculations on large orgs
+Tightening OWD from `Public Read/Write` to `Private` on an object with millions of records triggers an org-wide **sharing recalculation** that can run asynchronously for minutes or hours. Always schedule major OWD tightening inside a planned maintenance window.
+:::
+
+:::predict A company's org chart puts the CFO above the Sales VP, so the CFO can read all Opportunities. Now the company adds a confidential custom `Executive_Bonus__c` object owned by HR and wants **no managers above HR** to inherit visibility via the Role Hierarchy. What single checkbox solves this on `Executive_Bonus__c`?
+In Setup Quick Find, enter `Sharing Settings`, select **Sharing Settings**, and click **Edit** in **Organization-Wide Defaults**. Uncheck **Grant Access Using Hierarchies** for `Executive_Bonus__c`. That stops vertical Role Hierarchy inheritance on that custom object (note: standard objects always keep Grant Access Using Hierarchies enabled).
+:::
+
+## Document the sharing blueprint clearly
+
+Maintain a concise one-page table listing every major object's Internal OWD, External OWD, active Sharing Rules, and any Public Groups used. Whenever an auditor asks "who can read `Opportunity` records?", you can trace the exact path from OWD upward in seconds.
+
+## Understand Public Groups, Queues, and Territory Management
+
+Building maintainable **Sharing Rules** starts with **Public Groups**. From Setup, enter `Public Groups` in Quick Find and select **Public Groups**. Instead of creating ten separate Sharing Rules naming individual users who change teams every quarter, group users once into a Public Group (nesting **Roles**, **Roles and Subordinates**, other **Public Groups**, or individual **Users**) and point Sharing Rules, Report Folders, List Views, and Calendar sharing at that single group.
+
+Keep **Public Groups** and **Queues** conceptually distinct:
+
+- **Public Groups** are used strictly for **sharing and visibility** (Sharing Rules, Folders, List Views, Manual Sharing). A Public Group can **never** own a record.
+- **Queues** are used for **record ownership and work routing** (Leads, Cases, Tasks, custom objects). Records sit owned by a Queue until a Queue member clicks **Change Owner** or accepts the work.
+
+For complex B2B sales organizations with matrixed accounts (for example, Enterprise Healthcare Northeast vs Federal Mid-Market), **Enterprise Territory Management** extends the sharing model further by grouping Accounts and Opportunities into geographic or industry territories independently of the Role Hierarchy.
+
+## Plan major OWD changes safely in a sandbox
+
+Tightening **Organization-Wide Defaults** (for example, moving `Account` and `Opportunity` from `Public Read/Write` to `Private`) is one of the highest-impact administrative changes in Salesforce. Before touching production Sharing Settings:
+
+1. **Inventory every integration and reporting dependency**: confirm headless API users, Middleware accounts, and Executive Dashboard **Running Users** keep access to the records they need after OWD tightens.
+2. **Build and test Sharing Rules in a Full Copy Sandbox**: create the required **Public Groups**, **Owner-based Sharing Rules**, and **Criteria-based Sharing Rules** in the sandbox first, then log in as every major persona (Sales Rep, Sales Manager, SE, Support Agent, Partner Manager) to verify both expected access and blocked access.
+3. **Communicate the maintenance window**: notify business leaders of expected **sharing recalculation** duration and verify key **Reports and Dashboards** after recalculation finishes.
+4. **Document the exact rollback path**: capture screenshots or metadata exports of prior OWD settings and Sharing Rules before executing the change ticket.
+
+Keep a simple annual **Access & Sharing Review** on the admin calendar where department heads sign off on every Public Group, Sharing Rule, and `View All` / `Modify All` Permission Set. Combining least-privilege OWD baselines with scheduled reviews keeps the org audit-ready across SOC 2, ISO, and customer security questionnaires.
+
+When onboarding a new regional subsidiary, reuse existing **Public Group** and **Sharing Rule** templates rather than inventing ad-hoc one-off grants for every role.
+
+:::exam-lens Separate CRUD/FLS from Record Sharing
+Always split access problems in two: **Profile / Permission Sets** govern *object CRUD and Field-Level Security* (what you can do to the object); **OWD / Role Hierarchy / Sharing Rules / Teams / Manual Sharing** govern *record-level visibility* (which specific rows you can see). Remember **OWD is additive-only** and **Grant Access Using Hierarchies** can be unchecked on custom objects only.
+:::

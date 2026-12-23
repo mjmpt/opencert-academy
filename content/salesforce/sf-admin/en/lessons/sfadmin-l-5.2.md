@@ -22,82 +22,77 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Sales ops ticket: unifying Tasks, Events, and Activity Timeline across teams
+Sales managers report they cannot tell which accounts received follow-up calls this week because half the team tracks to-dos in personal notebooks, a few log Tasks on Contacts instead of Opportunities, and calendar invites never appear inside Salesforce. You are asked to configure **Activity Settings**, standardize **Tasks** and **Events**, optimize the **Activity Timeline**, and enable **Roll up activities to a contact's primary account** so leaders get one accurate view of customer engagement.
+:::
 
-Follow ups slip because tasks sit in personal lists, calendar invites miss account context, and sent emails never reach the record timeline. The administrator standardises activity settings, task ownership rules, and email integration points, then demonstrates one customer path where calls, tasks, meetings, and emails all appear on the account timeline in order.
+## Distinguish Tasks, Events, and Logged Calls
 
-## What you need to know
+Salesforce models customer engagement using two core Activity objects:
 
-### Activities attach work to records
+| Activity type | Time shape | Typical use case | Key fields |
+|---|---|---|---|
+| **Task** | Point-in-time action item with a Due Date | Follow-up call, send contract, prepare demo | `Subject`, `ActivityDate` (Due Date), `Status`, `Priority`, `WhoId`, `WhatId` |
+| **Event** | Calendar entry with Start and End Date/Time | Discovery meeting, QBR, onsite workshop | `Subject`, `StartDateTime`, `EndDateTime`, `Location`, `Attendees` |
+| **Log a Call** | Completed Task pre-set to `Status = Completed` | Recording notes from a phone call that just happened | `CallOutcome`, `Comments`, `WhoId`, `WhatId` |
 
-Calls, tasks, events, and emails logged against records build the activity timeline teams trust. Logging discipline decides whether the next person sees history or repeats questions. The audit found calls logged as notes and emails sent from personal boxes, both invisible to colleagues. Requiring activity logging from the timeline with defaults for subject and related record restored shared memory without adding forms.
+Understand the two critical polymorphic lookup fields on every Task and Event:
 
-History off the timeline does not exist for the team. Log activities where the record lives.
+- **`WhoId` (Name)**: points exclusively to a **human** record (**Contact** or **Lead**).
+- **`WhatId` (Related To)**: points to a **non-human** record (**Account**, **Opportunity**, **Case**, **Campaign**, or custom object with **Allow Activities** enabled).
 
-### Tasks need owners, due dates, and visibility
+Knowing the difference between `WhoId` and `WhatId` explains why reps cannot put an `Opportunity` into the `Name` field: Opportunities belong in `Related To`. Note also that when linking a `Lead` in `WhoId`, Salesforce blocks populating `WhatId` because Leads stand independently prior to conversion.
 
-A task without an owner and due date is a wish. Assignment rules, list views filtered to overdue tasks, and notifications before due dates keep follow ups moving. Delegation during leave reassigns owned tasks in bulk instead of letting them age silently. The overdue report the administrator built became the Monday ritual item, because aged tasks surfaced in minutes instead of at customer escalation time.
+## Optimize Activity Settings and Rollups
 
-Tasks without owners and dates age invisibly. Overdue views plus delegation keep them honest.
+Open **Setup > Feature Settings > Sales > Activity Settings** to control org-wide productivity behaviors:
 
-### Calendar shows shared reality
+- **Enable Activity Reminders**: pops up browser reminder alerts for due Tasks and upcoming Events.
+- **Enable Group Tasks**: lets a manager assign a single Task to multiple users simultaneously, creating one independent copy per assignee (so everyone tracks their own completion).
+- **Allow Users to Relate Multiple Contacts to Tasks and Events (Shared Activities)**: lets reps associate up to **50 Contacts** with a single discovery call Event or follow-up Task instead of logging the same meeting ten times.
+- **Roll up activities to a contact's primary account**: displays Activities logged on a Contact or Opportunity right inside the parent Account's **Activity Timeline**, giving executives one complete engagement history on the Account page.
 
-Calendar sharing lets teams see availability without exposing private detail beyond settings chosen. Events linked to accounts and contacts carry context into meetings. Duplicate calendars and personal invites for customer meetings caused double bookings and missing context. The standardisation set default calendar sharing per team and required related records on customer events through layout guidance.
+## Configure the Lightning Activity Timeline
 
-Team calendars need agreed sharing. Customer events need related records for context.
+In Lightning Experience, the **Activity Timeline** separates **Next Steps** (upcoming open Tasks and Events) from **Past Activity** (completed Tasks, logged calls, sent emails, and past Events). Users can filter the timeline by activity type (`Calls`, `Emails`, `Events`, `Tasks`) or date range so busy renewal accounts remain readable.
 
-### Email tools connect messages to records
+If a team says "my Tasks tab shows completed items but the Activity Timeline on the custom object is missing," check two places: confirm **Allow Activities** is checked on the custom object in Object Manager, and confirm the **Activity** Lightning component is placed on that object's Lightning Record Page.
 
-Email to case, integrated email clients, and logged outgoing mail attach correspondence to records. Templates speed common replies with approved wording. Personal inbox habits outside the system break visibility and compliance searches. The rebuild logged integrated mail automatically where licensed and added approved templates for the top replies, then verified sent mail appears on the contact timeline.
+## Calendar sharing and recurring Tasks/Events
 
-Customer mail outside records is invisible at audit time. Integrate, template, and verify the timeline.
+Salesforce Calendars let users manage personal meetings alongside **Public Calendars** (for shared resources such as `HQ Demo Room` or `Customer Training Schedule`). Users control personal Calendar sharing with colleagues (`Hide Details`, `Show Details`, `Full Access`) under their personal Calendar settings.
 
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the activity timeline standard and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
+For regular account reviews, enable **Recurring Tasks** and **Recurring Events** (like a bi-weekly check-in call). Remind reps that editing a recurring series updates future occurrences consistently without leaving orphaned meetings after an Opportunity closes.
 
-## How it works in practice
+:::warning Activity archiving affects historical reports
+Salesforce automatically archives older closed Tasks (typically over 365 days past due/closed) and Events (over 365 days past end date) from standard queries and standard UI views to preserve platform performance. Archived activities remain viewable on the record's Activity Timeline and exportable via **Data Loader (Export All)** or `ALL ROWS` in SOQL, so plan compliance reports accordingly.
+:::
 
-Standardise activity logging, task ownership, calendar sharing, and email capture for one customer timeline.
+:::predict A sales rep creates a custom `Project__c` object and wants team members to log follow-up Tasks on it. When they open Lightning App Builder, the **Activity** component shows no `New Task` or `Log a Call` options. What setting on `Project__c` was missed?
+The **Allow Activities** checkbox on the `Project__c` custom object definition in Object Manager is unchecked. Checking **Allow Activities** enables Tasks, Events, and Activity Timeline components on the object.
+:::
 
-1. Set activity defaults so calls, tasks, and events log against the related record from the timeline.
-2. Build overdue and due soon task views with owner filters for the Monday review.
-3. Set team calendar sharing defaults and require related records on customer events.
-4. Enable integrated email logging and publish approved templates for top replies.
-5. Walk one customer path and verify calls, tasks, meetings, and emails in timeline order.
+## Verify activity hygiene across sales personas
 
-```sql
-SELECT Status, COUNT(Id) task_count FROM Task GROUP BY Status LIMIT 10
-SELECT Id, Subject, OwnerId, ActivityDate, Status FROM Task WHERE IsClosed = false ORDER BY ActivityDate ASC LIMIT 10
-SELECT Id, Subject, StartDateTime, AccountId FROM Event WHERE StartDateTime >= TODAY() LIMIT 10
-```
+In a sandbox, log a test Call on a Contact, schedule an Event linking three Contacts using **Shared Activities** plus an Opportunity, and create a due Task. Open the parent **Account** as a sales manager to confirm all three items roll up cleanly into the Activity Timeline, verify reminder notifications trigger, and verify reporting using an `Activities with Accounts` report type captures the engagement accurately.
 
-The queries expose follow up health. Task status groupings show what proportion of work still needs action. Open tasks by due date show the overdue edge teams must clear first. Upcoming events with account links show whether meetings carry customer context. Together they turn productivity complaints into dated lists with owners, which is the form in which managers actually fix follow ups.
+## Standardize Task Types, Priority picks, and Event visibility
 
-| Activity | Owns | Visibility trap |
-|---|---|---|
-| Call log | Conversation history | Notes fields hide calls from timelines |
-| Task | Owned follow up | Ownerless tasks age silently |
-| Event | Meeting context | Personal invites lack account links |
-| Email | Correspondence record | Personal inboxes invisible at audit |
+Out of the box, Salesforce provides simple `Task` Status (`Not Started`, `In Progress`, `Completed`, `Waiting on someone else`, `Deferred`) and `Priority` (`High`, `Normal`, `Low`) picklists. Customize the `Type` picklist (`Discovery Call`, `Renewal Follow-Up`, `Executive Check-In`, `Support Escalation`) so sales managers can report accurately on activity mix rather than counting all tasks together.
 
-## Common pitfalls
+Remember two **Activity Reporting** nuances that trip up new admins:
 
-- **Logging customer work in notes fields.** Timelines stay empty for the next person. Log activities properly.
-- **Creating ownerless tasks.** Wishes do not escalate. Assign owners and due dates always.
-- **Booking customer meetings personally.** Context and availability vanish. Share calendars and link records.
-- **Sending customer mail outside the system.** Audits find nothing. Integrate email and verify timelines.
-- **Skipping delegation for leave.** Tasks age while owners travel. Delegate in bulk before absence.
+- **Tasks vs Events filters**: inside standard `Tasks and Events` reports, always check the **Show** filter (`Open Activities`, `Completed Activities`, or `Open & Completed Activities`) and verify `Date` range boundaries.
+- **Event visibility and Private Events**: a user can mark a sensitive HR or personal medical meeting as **Private** on their Salesforce Calendar, hiding its subject and details from colleagues (even admins viewing the calendar UI directly) while blocking the time slot.
 
-## Exam focus
+Pair clear `Task` and `Event` conventions with lightweight **Lightning Quick Actions** (`New Discovery Call`, `Log Executive QBR`) that pre-populate `Type` and `Status` automatically. Removing tedious dropdown clicks is the fastest way to boost rep adoption and keep CRM timelines trustworthy.
 
-- Log calls, tasks, events, and emails on the related record timeline.
-- Assign every task an owner and due date with overdue views reviewed weekly.
-- Share team calendars deliberately and link customer events to records.
-- Integrate email capture and publish approved templates for common replies.
+## Plan Activity migration and archiving retention with Compliance
 
-## Summary
+When migrating legacy CRM activities into Salesforce during an acquisition or system consolidation, verify how **WhoId** (Contact/Lead) and **WhatId** (Account/Opportunity/Case) columns map before running Data Loader. Remember that **Tasks** and **Events** linked to `Lead` cannot also populate `WhatId`, and historical closed Activities older than 365 days automatically archive out of standard UI list views and standard reports after import. Coordinate with legal and compliance early to document how long archived Activities must remain queryable via **Data Loader (Export All)** or external archival warehouses, and keep **Allow Activities** enabled on any custom object requiring ongoing audit trails. Running a 20-row sandbox load first verifies `ActivityDate`, `Status`, `OwnerId`, and **Activity Timeline** rollups display accurately for end users.
 
-- **Activities attach work to records**: Calls, tasks, events, and emails logged against records build the activity timeline teams trust.
-- **Tasks need owners, due dates, and visibility**: A task without an owner and due date is a wish.
-- **Calendar shows shared reality**: Calendar sharing lets teams see availability without exposing private detail beyond settings chosen.
-- **Email tools connect messages to records**: Email to case, integrated email clients, and logged outgoing mail attach correspondence to records.
-- Prove the end state as an affected user and record before and after values in the ticket.
+Confirm during quarterly audits that **Shared Activities** reporting matches leadership expectations and that key Activity custom fields are included on standard `Activities with Accounts` and `Activities with Opportunities` report types. Clear, consistent activity logging powers trustworthy sales coaching and accurate account health tracking.
+
+:::exam-lens Know WhoId vs WhatId, Shared Activities, and Allow Activities
+Remember: **`WhoId` (Name)** = Lead or Contact (people); **`WhatId` (Related To)** = Account, Opportunity, Case, or custom object (records); **Shared Activities** allows up to **50 Contacts** per Task/Event; **Group Tasks** creates separate task copies per assignee; and custom objects require **Allow Activities** before hosting Tasks or Events.
+:::

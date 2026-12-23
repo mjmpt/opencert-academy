@@ -1,87 +1,165 @@
 ---
 id: sfadmin-l-1.2
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-1.2]
 lang: ja
-title: "維持できるユーザー、リストビュー、ホームページレイアウト"
-summary: "ユーザーレコード、共有リストビュー、ホームページレイアウトを管理し、チームが空白ページではなく役立つ作業に着地できるようにします。"
+title: "ユーザー、List View、Homepage レイアウトの構成"
+summary: "最小権限の User License、Profile、Permission Set 設計と、List View および Lightning Home Page の構成を学びます。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief プロビジョニングチケット: 最小権限で 12 名の新規サポートエージェントを追加する
+月曜日の朝に、繁忙期対応のサポートエージェント 12 名が着任します。サポートマネージャーからは、Case の閲覧、Account の電話番号編集、週次 SLA ダッシュボードの実行ができるよう「Sarah のユーザーレコードをコピーしてほしい」と依頼されました。しかし Sarah はチームリードであり、Permission Set によって Case の `Modify All` と `Export Reports` が付与されているため、そのまま複製するのは危険です。12 名全員に対して適切な Salesforce User License を割り当て、最小限のベース Profile を設定し、追加業務は Permission Set および Permission Set Group で付与したうえで、ログイン情報を渡す前に実効アクセスを検証する必要があります。
+:::
 
-営業チームが空のホームページにログインし、共有していたパイプラインのリストビューがクリーンアップ後に消え、新規入社者 3 名が自分が所有する Account を見つけられません。管理者は各苦情を異なる層にたどります。ホームページ コンポーネントの割り当て、リストビューの所有権と共有、role と profile を含むユーザーレコードのセットアップです。チケットは、標準ユーザー セッションでホームページ、リスト、所有レコードが一緒に表示されたときにのみ閉じられます。
+## User License、Profile、Permission Set は階層で機能する
 
-## 押さえておくべきこと
+Salesforce のすべてのユーザーレコードには、**User License を必ず 1 つ**(例: `Salesforce`、`Salesforce Platform`、`Identity`)と、**Profile を必ず 1 つ**割り当てる必要があります。User License は契約上そのユーザーがアクセスできる標準アプリケーションやオブジェクトを決定します。Profile はログイン時間、ログイン IP 範囲、デフォルトアプリケーション、Page Layout 割り当て、Record Type アクセスといったベースラインの既定値を定義します。
 
-### ユーザーレコードは identity、role、profile をまとめて保持する
+現代の Salesforce 管理におけるベストプラクティスは、**最小限の Profile と Permission Set の組み合わせ**です。Profile は数が少なく広い役割ベース(例: `Standard Support Base`)に保ち、具体的な機能権限は **Permission Set** と **Permission Set Group** で付与します。Permission Set は常に加算的に機能するため、似たような Profile を大量に作る(Profile sprawl)ことなく、1 人のユーザーへ複数の Permission Set を重ねて割り当てられます。もし繁忙期のメンバーだけに 1 四半期限定で Account の電話番号編集を許可したい場合、専用の Permission Set を割り当てれば他のユーザーに影響せず安全に付与と回収ができます。
 
-ユーザーレコードは、ログイン identity、マネージャーと role 階層における位置、profile 権限、ライセンス タイプを組み合わせます。role の割り当てが欠落すると、テリトリーと共有の期待が崩れます。誤った profile は過大または過小な権限を与えます。ライセンスの不一致は、影響を受けた機能へのログイン自体をブロックします。新規入社者に関するチケットはしたがって、パスワード リセットからではなく、プロビジョニング チェックリストと照合したユーザーレコードのフィールドごとの読み取りから始まります。role が、ログイン問題という見出しの裏にある本当の障害を隠していることがよくあります。
+| アクセス層 | ユーザーあたりの数 | 主な用途 |
+|---|---|---|
+| **User License** | 必ず 1 つ | 利用可能な Salesforce 機能(Sales、Service、Platform)の決定 |
+| **Profile** | 必ず 1 つ | ログイン時間、IP 範囲、デフォルトの Record Type、Page Layout、基本アプリ |
+| **Permission Set** | 0 個以上(加算) | 個別のオブジェクト CRUD、FLS、システム権限、アプリ例外 |
+| **Permission Set Group** | 0 個以上 | 複数の Permission Set を再利用可能な職務ペルソナへ束ねる |
+| **Muting Permission Set** | Permission Set Group 内 | 束ねた Permission Set から継承した特定権限を除外する |
 
-identity、role、profile、ライセンスを 1 行として読み取ってください。プロビジョニングの障害は通常その行にあります。
+冒頭のシナリオにおける典型的な落とし穴が、チームリードのアカウントをそのまま複製してしまうことです。Sarah の Permission Set 割り当てまでコピーすると、12 名の臨時エージェントに Case の `Modify All` と `Export Reports` が渡ってしまい、業務範囲を大きく超えて顧客データが露出します。
 
-### リストビューは所有者を持つ共有オブジェクトである
+## Permission Set で最小権限アクセスを評価する
 
-リストビュー (list view) は所有者に属し、フィルターと表示列を保持し、その設定に従って共有されます。所有ユーザーを削除したり譲渡したりすると、共有ビューが取り残される場合があります。名前変更されたフィールドを参照するフィルターは静かに行数が減り、ユーザーはデータが消えたと報告します。パイプラインのリストビューは削除されたように見えましたが、そのフィルターがもう誰も使用していないステージ値を指していました。所有者、共有範囲、フィルター値の順に確認すると、消えたビューに関するチケットのほとんどが解決します。
+12 名のサポートエージェントをオンボードする前に、加算的な Permission Set がオブジェクト権限とどのように作用するか確認しましょう。削除権限や大量レポートエクスポート権限を与えずに、Case の閲覧と Account 電話番号の更新だけを許可する最小ルールを有効にします。
 
-消えたリストビューは通常、フィルター、所有者、共有のいずれかの障害です。削除を想定する前にその 3 つを確認してください。
-
-### ホームページレイアウトは app と profile ごとにコンポーネントを割り当てる
-
-Lightning ホームページには、dashboard、task、report などのコンポーネントが表示され、app と profile の組み合わせごとに割り当てられます。1 つの profile で空白のホームページ、別の profile で充実したページが表示されるのは、データ障害ではなく割り当て障害です。管理者は、ユーザーが開く正確な app と profile に対する有効なホームページを確認し、そのユーザーのセッションでテストします。ページ内のコンポーネント表示設定が第二の層を加えるため、正しい割り当てでもチームが期待するチャートが隠れる場合があります。
-
-1 つの profile では空白、別の profile ではにぎやかな表示は割り当てを意味します。影響を受けた profile を有効にしてテストしてください。
-
-### 委任と所有権によって作業が継続する
-
-承認の委任 (approval delegation)、task の所有権、レコード所有権ルールにより、誰かが不在の際に誰が行動するかが決まります。所有するリストビューとレコードを譲渡せずにユーザーレコードを無効化すると、このシナリオの障害パターンが生じます。ユーザーをフリーズすると、調査のため割り当てを保持したままログインが停止します。無効化は所有権の譲渡後に行う必要があります。その順序が重要です。フリーズされたユーザーはレポートが集計するレコードを依然として所有しますが、無効化されたユーザーは作業を受け取っていない所有者を驚かせるからです。
-
-無効化する前に所有権を譲渡してください。調査のために本日ログインを停止する必要がある場合は、まずフリーズしてください。
-
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用で営業チームのランディング復旧を再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
-
-## 実際の仕組み
-
-営業チームのランディング体験を層ごとに復旧し、影響を受けたユーザーとして証明します。
-
-1. 新規入社者 3 名のレコードを、プロビジョニング チェックリストと照合しながらフィールドごとに読み取ります。
-2. パイプライン リストビューの所有者、共有範囲、フィルター値を確認し、古いステージ フィルターを修正します。
-3. 営業 app と営業 profile に対する有効なホームページ割り当てを確認します。
-4. そのホームページ内のパイプライン チャートのコンポーネント表示を確認します。
-5. 営業ユーザーとしてログインし、ホームページのコンテンツ、リストビューの行、所有 Account を一緒に検証します。
-
-```sql
-SELECT Id, Name, ProfileId, UserRoleId, IsActive FROM User WHERE Id IN ('005000000000001', '005000000000002')
-SELECT Id, DeveloperName, SobjectType, IsManaged FROM ListView WHERE DeveloperName = 'My_Pipeline'
-SELECT Id, Name, OwnerId FROM Account WHERE OwnerId IN ('005000000000001', '005000000000002') LIMIT 10
+```oca-lab
+{
+  "id": "sfadmin-l-1-2-user-license-access",
+  "type": "policy",
+  "title": "季節サポート担当者の最小権限ポリシー監査",
+  "prompt": "季節サポート担当者が Case を参照し Account.Phone を編集でき、Case 削除とレポート一括エクスポートを拒否する最小ルールだけを有効にしてください。",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce is a trademark of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "rules": [
+    {
+      "id": "base-read-cases",
+      "effect": "ALLOW",
+      "subject": "seasonal_agent",
+      "action": "case:Read",
+      "resource": "Case",
+      "enabled": true
+    },
+    {
+      "id": "ps-edit-account-phone",
+      "effect": "ALLOW",
+      "subject": "seasonal_agent",
+      "action": "account:Edit",
+      "resource": "Account.Phone",
+      "enabled": false
+    },
+    {
+      "id": "lead-delete-case",
+      "effect": "ALLOW",
+      "subject": "seasonal_agent",
+      "action": "case:Delete",
+      "resource": "Case",
+      "enabled": true
+    },
+    {
+      "id": "ps-deny-export-reports",
+      "effect": "DENY",
+      "subject": "seasonal_agent",
+      "action": "report:Export",
+      "resource": "Reports",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "担当者が割当済みサポート Case を参照する",
+      "subject": "seasonal_agent",
+      "action": "case:Read",
+      "resource": "Case",
+      "expect": "ALLOW",
+      "explain": "ベースサポート Permission Set が Case の Read 権限を付与します。"
+    },
+    {
+      "label": "確認中に担当者が Account.Phone を更新する",
+      "subject": "seasonal_agent",
+      "action": "account:Edit",
+      "resource": "Account.Phone",
+      "expect": "ALLOW",
+      "explain": "限定スコープの Account.Phone Edit Permission Set ルールを有効化します。"
+    },
+    {
+      "label": "担当者が Case レコードを削除しようとする",
+      "subject": "seasonal_agent",
+      "action": "case:Delete",
+      "resource": "Case",
+      "expect": "DENY",
+      "explain": "最小権限を徹底するため、クローンしたチームリードの Delete ルールを無効化します。"
+    },
+    {
+      "label": "担当者がレポート CSV データをエクスポートしようとする",
+      "subject": "seasonal_agent",
+      "action": "report:Export",
+      "resource": "Reports",
+      "expect": "DENY",
+      "explain": "顧客データの一括ダウンロードを防ぐため Export Reports を拒否します。"
+    }
+  ]
+}
 ```
 
-これらのクエリはチケットの順序で 3 つの層を読み取ります。User の行により新規入社者の profile と role が明らかになります。ListView の行により、パイプライン オブジェクトの共有ビューが依然として存在することが確認されます。Account の行により、所有レコードが新規入社者に追随したことが証明されます。これらを合わせると、identity の障害とビューの障害と割り当ての障害が分離されます。これはまさにキューを埋めた混乱そのものです。各行セットはチケットに貼り付けるのに十分小さいです。
+## ログインセキュリティ、Username の一意性、Password Policy を管理する
 
-| 層 | 所有者 | 典型的な苦情 |
-|---|---|---|
-| ユーザーレコード | 管理者のプロビジョニング | ログインできない、または誤ったアクセスが表示される |
-| リストビュー | ビュー所有者と共有 | 自分の行がリストから消えた |
-| ホームページ割り当て | app と profile | 1 つのチームでホームページが空白 |
-| コンポーネント表示 | ページデザイン | 正しいページ内でチャートが欠落している |
+Salesforce の **Username** は、自社組織内だけでなく**すべての Salesforce 本番組織全体でグローバルに一意**である必要があり、メールアドレス形式に従わなければなりません(Sandbox では実際のメールアドレスと一致していなくても構いません)。パスワードリセットや確認コード、各種通知はユーザーの **Email** 項目宛てに送信されます。
 
-## よくある落とし穴
+アクセスセキュリティは Profile の **Login IP Ranges** と **Login Hours** で制御します。Profile レベルで Login IP Ranges を設定すると、指定範囲内の認証では確認チャレンジを省略でき、範囲外からのログインは完全に拒否されます。これと混同しやすいのが Setup の **Network Access(Trusted IP Ranges)** です。Trusted IP Ranges は組織全体に適用され、既知 IP からの多要素認証や確認コードを省略する機能にすぎず、範囲外 IP からのログインをブロックすることはありません。
 
-- **プロビジョニング障害に対してパスワードをリセットする。** role、profile、ライセンスの障害はパスワード リセットでは解消されません。まずユーザーの行を読み取ってください。
-- **消えたリストビューが削除されたと想定する。** フィルター、所有者、共有でほとんどのケースが説明できます。3 つすべてを確認してください。
-- **ホームページを管理者としてのみテストする。** 割り当ては app と profile ごとです。影響を受けたユーザーとして検証してください。
-- **所有権の譲渡前にユーザーを無効化する。** ビューとレコードが静かに取り残されます。まず譲渡し、次に無効化してください。
-- **チケットの往復ごとに 1 つの層を修正する。** ホームページ、ビュー、ユーザーの障害は一緒に届きます。1 回のセッションで 3 つすべてを検証してください。
+## 整理された List View と Home Page レイアウトを設計する
 
-## 試験のポイント
+新規エージェントの業務の大半は **List View** と **Home Page** から始まります。`My Open Priority Cases` のように目的を絞ったチーム専用 List View を作成し、公開範囲を慎重に設定しましょう。作成中は **Only I can see this list view** を選び、全社共通のものだけ **All users can see this list view** にし、特定チーム向けは **Share list view with groups of users** で Role や Public Group を指定します。**Manage Public List Views** 権限を絞ることで、List View 一覧が雑然とするのを防げます。
 
-- ユーザーの identity、role、profile、ライセンスを 1 つのプロビジョニング行として読み取ってください。
-- リストビューは所有者、共有、フィルター値の順に診断してください。
-- ホームページの割り当てを app と profile ごとに検証し、次にコンポーネント表示を確認してください。
-- 無効化の前に所有権を譲渡し、調査が優先される場合はフリーズしてください。
+ここで見落としやすい仕様として、List View に表示されるのは共有モデル上で既にアクセス権を持つレコードだけである点を押さえてください。List View を共有するのは**フィルター条件と列レイアウト**だけであり、元レコードのアクセス権そのものを広げるわけではありません。
 
-## 要約
+**Home Page** については、Lightning App Builder で App と Profile ごとに最適な Lightning Home Page レイアウトを割り当てます。これにより、サポートエージェントはアクセス権のない営業パイプラインではなく、担当 Case チャートや最近の項目、SLA アラートにログイン直後から到達できます。
 
-- **ユーザーレコードは identity、role、profile をまとめて保持する**: ユーザーレコードは、ログイン identity、マネージャーと role 階層における位置、profile 権限、ライセンス タイプを組み合わせます。
-- **リストビューは所有者を持つ共有オブジェクトである**: リストビューは所有者に属し、フィルターと表示列を保持し、その設定に従って共有されます。
-- **ホームページレイアウトは app と profile ごとにコンポーネントを割り当てる**: Lightning ホームページには、dashboard、task、report などのコンポーネントが表示され、app と profile の組み合わせごとに割り当てられます。
-- **委任と所有権によって作業が継続する**: 承認の委任、task の所有権、レコード所有権ルールにより、誰かが不在の際に誰が行動するかが決まります。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+:::warning Profile の Login Hours は稼働中セッションも即座に遮断する
+Profile の Login Hours は単なる目安ではなく厳密に強制されます。ピーク対応や深夜跨ぎのシフトで許可時間帯を外れると、新規ログインが拒否されるだけでなく、次のページ更新時に操作がブロックされます。
+:::
+
+:::predict 新規オンボードのサポートエージェントが、オフィス外のカフェからログインを試みました。会社は Setup の **Trusted IP Ranges** にオフィス VPN だけを設定しています。何が起きますか。
+ログインはブロックされません。Trusted IP Ranges は既知 IP での本人確認チャレンジを省略するだけです。信頼されていない IP からは MFA や確認コードによる本人確認を求められ、確認を通過すればログインできます。
+:::
+
+## 月曜日の朝までに準備完了を確認する
+
+サポートマネージャーへプロビジョニング完了を報告する前に、**Company Information** でライセンス残数を確認し、予備バッファを割り込まずに 12 ライセンスを確保できたことを確かめてください。Setup で有効化されている場合は、新しく作成したユーザーの 1 人に対して **Login As** を実行し、意図した Home Page、タブ、List View が正しく表示されることと、Delete ボタンや Export Reports 操作が見えないことを確認します。今後の繁忙期メンバーも同じ手順で追加できるよう、割り当てた Permission Set Group と Role を記録して残してください。
+
+## 拡張性のために Permission Set Group と Muting Permission Set を使う
+
+チーム規模が 1 グループを超えると、入社手続きのたびに 5 つも 6 つも個別の Permission Set を割り当てる運用はミスを招きます。**Permission Set Group** を使えば、関連する Permission Set(例: `Case_Base`、`Account_Phone_Edit`、`SLA_Dashboard_Viewer`)を `Support_Agent_PSG` のような 1 つの職務ペルソナへまとめられます。グループを 1 つ割り当てるだけで、含まれるすべての権限が自動的に付与されます。
+
+ある特定の役割に Permission Set Group の 95% の権限が必要だが、カスタムオブジェクトの `Delete` や `Export Reports` のような機密操作 1 つだけは除外したい場合、グループを解体して似たような Permission Set を作り直す必要はありません。そのグループ内に **Muting Permission Set** を追加すれば、グループ割り当て対象ユーザーについて該当権限だけを抑止でき、元の Permission Set は他チーム向けにきれいなまま再利用できます。
+
+各 Permission Set Group について、担当業務チーム、四半期レビュー日、内包する Permission Set の一覧を組織のガバナンス表に記録しておきましょう。監査時に 20 個もの Setup 画面を行き来することなく、どのユーザーがなぜその権限を持つのか即座に追跡できます。
+
+次回以降のメンバー受け入れ前に Sandbox でリハーサルする際は、本番とまったく同じ License、Profile、Permission Set Group を割り当てたテストユーザーを 1 名作成します。そのユーザーでログインし、List View、Lightning Home Page、Report Folder、Case 編集が問題なく動作する一方で、削除アクション、レポートの一括エクスポート、Setup 画面が露出していないことを最後まで確認してください。
+
+:::exam-lens License、Profile、Permission Set、Trusted IP の違いを押さえる
+ユーザーごとに License と Profile は各 1 つです。Permission Set は加算式であり、Profile の複製よりも優先されます。**Muting Permission Set** は Permission Set Group 内で不要な継承権限を取り除きます。**Trusted IP Ranges** は確認チャレンジを省略するだけであり、範囲外ログインを完全に拒否するのは **Profile Login IP Ranges** です。
+:::
