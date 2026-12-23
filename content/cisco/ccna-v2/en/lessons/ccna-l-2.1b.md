@@ -25,99 +25,87 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Campus Trunk Incident: VLAN 30 Drops Across the Uplink While Syslog Screams Native VLAN Mismatch
+Right after linking Floor-2 switch `SW-F2` to the data-center distribution switch `SW-DC`, VLANs 10 and 20 work cleanly yet VLAN 30 users cannot reach any server, and `%CDP-4-NATIVE_VLAN_MISMATCH` fills syslog. Simultaneously, a remote branch needs Router-on-a-Stick subinterfaces for three VLANs. Reading the four output blocks of `show interfaces trunk` exposes every 802.1Q trunk fault in seconds.
+:::
 
-Two switches were connected on Monday. Since then, users in VLAN 30 on the second floor cannot reach the server in the data center, but VLAN 10 and 20 work. The syslog shows repeated messages about a native VLAN mismatch. A branch office also uses a single router link to route between three VLANs, and you must check that configuration too.
+## IEEE 802.1Q tagging, native VLAN, and allowed VLAN rules
 
-## What you need to know
+An **IEEE 802.1Q trunk** carries multiple VLANs over a single physical link by inserting a **4-byte 802.1Q header** (`TPID 0x8100` + 3-bit 802.1p CoS priority + 1-bit DEI + **12-bit VLAN ID** supporting usable VLANs `1..4094`: `1..1005` normal range, `1006..4094` extended range) into Ethernet frames, growing max Ethernet frame size from `1518` to `1522` bytes.
 
-### What a trunk does
+- **Native VLAN**: the single VLAN transmitted **untagged** across an 802.1Q trunk (default **VLAN 1**). Both ends **must match**; a mismatch causes silent **VLAN hopping/leakage** (frames sent untagged from VLAN 1 land inside VLAN 999 on the peer) and repeated `%CDP-4-NATIVE_VLAN_MISMATCH` and STP inconsistency warnings. Best practice: assign an unused dedicated native VLAN (such as `999`) identically on both ends.
+- **Allowed VLAN list**: trunks permit VLANs `1..4094` by default. Restricting with `switchport trunk allowed vlan 10,20,30,999` limits broadcast propagation. **Critical syntax rule**: when adding a new VLAN to an existing live trunk, always include the **`add`** keyword (`switchport trunk allowed vlan add 30`); omitting `add` overwrites the entire list and drops every other VLAN immediately.
 
-A **trunk** carries traffic for several VLANs over one link. IEEE 802.1Q inserts a 4-byte **tag** in the Ethernet frame header with a 12-bit VLAN ID (1 to 4094 usable, 1 to 1005 normal range, 1006 to 4094 extended range on IOS). The receiving switch reads the tag and puts the frame into the right VLAN.
+## DTP negotiation matrix (Cisco Dynamic Trunking Protocol)
 
-### Native VLAN
+| Switch A Mode | Switch B `trunk` | Switch B `dynamic desirable` | Switch B `dynamic auto` | Switch B `access` |
+|---|---|---|---|---|
+| **`trunk`** | Trunk | Trunk | Trunk | **Mismatch (broken)** |
+| **`dynamic desirable`** | Trunk | Trunk | Trunk | Access |
+| **`dynamic auto`** | Trunk | Trunk | **Access (no trunk)** | Access |
+| **`access`** | **Mismatch (broken)** | Access | Access | Access |
 
-One VLAN on a trunk can be **untagged**: the **native VLAN**. Frames in that VLAN cross the trunk without a tag, and untagged frames arriving on the trunk are placed in it. Default is VLAN 1. Both ends of a trunk must agree on the native VLAN. A mismatch causes:
+Hardening best practice: never rely on DTP. Explicitly configure **`switchport mode trunk`** + **`switchport nonegotiate`** on switch-to-switch trunks and **`switchport mode access`** on host ports so a rogue endpoint cannot negotiate a trunk. (Older Catalyst models supporting legacy ISL require `switchport trunk encapsulation dot1q` before `switchport mode trunk`.)
 
-- Frames from one VLAN landing in another (VLAN leakage).
-- CDP and spanning tree messages such as "native VLAN mismatch discovered" in the log.
+## Interactive Cisco IOS XE CLI console: diagnose the 4 blocks of `show interfaces trunk`
 
-Good practice: change the native VLAN to an unused one (for example 999) on every trunk, and do not use VLAN 1 for user traffic. Both ends must match.
+Inspect `SW-F2#` to verify trunk operational status, native VLAN alignment, allowed vs active VLANs, and STP forwarding across `Gi1/0/49`:
 
-### Allowed VLAN list and pruning
-
-By default a trunk allows all VLANs 1 to 4094. `switchport trunk allowed vlan` limits the list. This is used to cut unnecessary traffic and to control reach. Two classic faults:
-
-- A VLAN missing from the allowed list on one end: that VLAN does not cross the trunk.
-- Using `switchport trunk allowed vlan 30` instead of `switchport trunk allowed vlan add 30`. The first replaces the whole list.
-
-### Dynamic Trunking Protocol
-
-**DTP** is a Cisco protocol that negotiates trunking.
-
-| Mode | Behavior |
-|---|---|
-| `dynamic auto` | Becomes a trunk only if the other side asks |
-| `dynamic desirable` | Asks the other side to trunk |
-| `trunk` | Always trunk, still sends DTP frames |
-| `access` | Always access |
-| `nonegotiate` | Do not send DTP frames. Use with `trunk` or `access` |
-
-Two `dynamic auto` ports never form a trunk. Best practice is to configure `switchport mode trunk` and `switchport nonegotiate` explicitly on trunks, and `switchport mode access` on host ports, so no port negotiates anything.
-
-On platforms that support both ISL and 802.1Q, the command `switchport trunk encapsulation dot1q` is required before `switchport mode trunk`. Many current Catalyst switches support only 802.1Q and do not accept or need that command.
-
-### Router on a stick
-
-A router with a single trunk link can route between VLANs by using one **subinterface** per VLAN. The subinterface carries the VLAN tag and holds the gateway address.
-
-## How it works in practice
-
-Fix the data center trunk first. On both switches:
-
+```oca-lab
+{
+  "id": "ccna-l-2-1b-trunk-cli",
+  "type": "terminal",
+  "title": "Diagnose Missing VLAN 30 Across an 802.1Q Trunk on SW-F2",
+  "prompt": "SW-F2#",
+  "welcome": "Catalyst 9200 IOS XE Switch SW-F2 (lab console)\nTicket: VLAN 30 users cannot reach servers across uplink Gi1/0/49; CDP logs show native VLAN mismatch.\nTry real IOS XE commands: show interfaces trunk, show interfaces Gi1/0/49 switchport, show vlan brief",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show interfaces trunk": "Port        Mode         Encapsulation  Status        Native vlan\nGi1/0/49    on           802.1q         trunking      1\n\nPort        Vlans allowed on trunk\nGi1/0/49    10,20,30,999\n\nPort        Vlans allowed and active in management domain\nGi1/0/49    10,20,999\n\nPort        Vlans in spanning tree forwarding state and not pruned\nGi1/0/49    10,20,999",
+    "show int trunk": "Port        Mode         Encapsulation  Status        Native vlan\nGi1/0/49    on           802.1q         trunking      1\n\nPort        Vlans allowed on trunk\nGi1/0/49    10,20,30,999\n\nPort        Vlans allowed and active in management domain\nGi1/0/49    10,20,999\n\nPort        Vlans in spanning tree forwarding state and not pruned\nGi1/0/49    10,20,999",
+    "show interfaces Gi1/0/49 switchport": "Name: Gi1/0/49\nSwitchport: Enabled\nAdministrative Mode: trunk\nOperational Mode: trunk\nAdministrative Trunking Encapsulation: dot1q\nOperational Trunking Encapsulation: dot1q\nNegotiation of Trunking: Off\nTrunking Native Mode VLAN: 1 (default)\nTrunking VLANs Enabled: 10,20,30,999",
+    "show interfaces GigabitEthernet1/0/49 switchport": "Name: Gi1/0/49\nSwitchport: Enabled\nAdministrative Mode: trunk\nOperational Mode: trunk\nAdministrative Trunking Encapsulation: dot1q\nOperational Trunking Encapsulation: dot1q\nNegotiation of Trunking: Off\nTrunking Native Mode VLAN: 1 (default)\nTrunking VLANs Enabled: 10,20,30,999",
+    "show vlan brief": "VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    \n10   STAFF                            active    Gi1/0/1, Gi1/0/2\n20   VOICE                            active    Gi1/0/3\n999  NATIVE-UNUSED                    active"
+  },
+  "tasks": [
+    {
+      "prompt": "Display all four 802.1Q trunk verification tables using show interfaces trunk",
+      "accept": ["^show\\s+int(erfaces)?\\s+trunk$"],
+      "hint": "Run: show interfaces trunk",
+      "success": "Spotted TWO faults immediately: Native vlan is 1 (peer SW-DC uses 999), and VLAN 30 is in 'Vlans allowed' yet MISSING from 'Vlans allowed and active'!"
+    },
+    {
+      "prompt": "Check the local VLAN database with show vlan brief to confirm why VLAN 30 is missing from the active block",
+      "accept": ["^show\\s+vlan\\s+brief$"],
+      "hint": "Run: show vlan brief",
+      "success": "Confirmed VLAN 30 was never created in SW-F2's local VLAN database (creating 'vlan 30' brings it into active & forwarding blocks)."
+    },
+    {
+      "prompt": "Verify DTP negotiation status and native VLAN on Gi1/0/49 with show interfaces Gi1/0/49 switchport",
+      "accept": ["^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/49\\s+switchport$"],
+      "hint": "Run: show interfaces Gi1/0/49 switchport",
+      "success": "Confirmed Negotiation of Trunking: Off (nonegotiate set) and Native Mode VLAN: 1, ready to fix with switchport trunk native vlan 999."
+    }
+  ]
+}
 ```
+
+## Fixing the trunk and configuring Router-on-a-Stick (ROAS)
+
+```text
+! Hardened Catalyst switch trunk (identical native & allowed VLANs on both ends)
+SW-F2(config)# vlan 30
+SW-F2(config-vlan)# name SERVERS
+SW-F2(config-vlan)# exit
 SW-F2(config)# interface GigabitEthernet1/0/49
-SW-F2(config-if)# description TRUNK-TO-DC
 SW-F2(config-if)# switchport mode trunk
 SW-F2(config-if)# switchport nonegotiate
 SW-F2(config-if)# switchport trunk native vlan 999
 SW-F2(config-if)# switchport trunk allowed vlan 10,20,30,999
 ```
 
-Verify:
+For small branch sites without a multilayer switch, configure **Router-on-a-Stick** using 802.1Q subinterfaces on one physical trunk link (the physical parent interface stays `no shutdown` with **no IP address**):
 
-```
-SW-F2# show interfaces trunk
-Port        Mode         Encapsulation  Status        Native vlan
-Gi1/0/49    on           802.1q         trunking      999
-
-Port        Vlans allowed on trunk
-Gi1/0/49    10,20,30,999
-
-Port        Vlans allowed and active in management domain
-Gi1/0/49    10,20,30,999
-
-Port        Vlans in spanning tree forwarding state and not pruned
-Gi1/0/49    10,20,30,999
-```
-
-The four blocks answer four questions. Mode and native VLAN. Allowed list. Allowed and also existing in the VLAN database. And forwarding in spanning tree. VLAN 30 is missing from the third or fourth block when it is not created or when spanning tree blocks it.
-
-The earlier fault: the first switch allowed `10,20` only. Add VLAN 30:
-
-```
-SW-DC(config-if)# switchport trunk allowed vlan add 30
-```
-
-Check the other end with `show interfaces trunk`, and the native VLAN with `show interfaces GigabitEthernet1/0/49 switchport`. A mismatch also appears in CDP neighbor details and in the log:
-
-```
-%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/49 (1), with SW-DC GigabitEthernet1/0/1 (999).
-```
-
-### Router on a stick for the branch
-
-```
+```text
 BR1(config)# interface GigabitEthernet0/0/1
 BR1(config-if)# no shutdown
 BR1(config-if)# interface GigabitEthernet0/0/1.10
@@ -131,43 +119,22 @@ BR1(config-subif)# encapsulation dot1Q 99 native
 BR1(config-subif)# ip address 10.2.99.1 255.255.255.0
 ```
 
-The physical interface has no IP address. The `native` keyword on the subinterface handles untagged frames. The switch side is a trunk with the matching native VLAN and allowed list. Verify with `show ip interface brief` and `show vlans` on the router. All inter-VLAN traffic crosses the same physical link twice, so the link limits throughput.
+Verify ROAS gateways with `show ip interface brief` and `show vlans`. Note that every inter-VLAN packet traverses the single physical link twice (ingress + egress), capping throughput under heavy east-west load.
 
-### What the tag looks like
+:::predict Diagnose before checking: what breaks if you type `switchport trunk allowed vlan 40` on a trunk carrying VLANs 10, 20, and 30?
+Omitting **`add`** immediately **replaces** the entire allowed list with VLAN `40` alone, cutting off VLANs `10`, `20`, and `30` across the trunk (and potentially dropping your own SSH management session). Always type **`switchport trunk allowed vlan add 40`**.
+:::
 
-The 802.1Q tag adds a 2-byte tag protocol identifier (value 0x8100) and a 2-byte tag control field. The control field holds a 3-bit priority value (802.1p, used for QoS), 1 bit for drop eligibility and the 12-bit VLAN ID. The extra 4 bytes raise the maximum frame size from 1518 to 1522 bytes, which switches handle without any setting. A device that does not understand tags, such as an old NIC, sees the larger frame as a giant and may drop it, which is why a trunk must never be connected to an ordinary host port.
+:::warning Common 802.1Q trunk and ROAS pitfalls on CCNA 200-301 v2.0
+- **Forgetting `add` in `switchport trunk allowed vlan add <id>`**: wipes out every existing VLAN on the trunk.
+- **Expecting two `dynamic auto` ports to form a trunk**: both sides wait passively, so the link stays an **access** port.
+- **Missing `vlan <id>` in the local VLAN database**: the VLAN appears in `Vlans allowed on trunk` yet is missing from `Vlans allowed and active`, dropping all traffic.
+- **Omitting `no shutdown` on the parent physical interface in ROAS**: every subinterface stays `administratively down` until the parent interface is enabled.
+- **Forgetting `native` on the matching ROAS subinterface (`encapsulation dot1Q 99 native`)**: untagged frames in the native VLAN are dropped by the router.
+:::
 
-### Diagnosing a VLAN that does not cross
-
-Work through four questions, which mirror the four blocks of `show interfaces trunk`.
-
-1. Is the port trunking at all? `show interfaces trunk` lists only ports that are trunking. A missing port means the mode is wrong, or DTP has not agreed.
-2. Is the VLAN in the allowed list on this end and on the other end? Compare both switches.
-3. Does the VLAN exist on both switches? A VLAN that is allowed but not created shows in the second block and not in the third.
-4. Is spanning tree forwarding for that VLAN on the trunk? A blocked port is missing from the last block. See `show spanning-tree vlan 30`.
-
-The commands `show vlan id 30` and `show mac address-table vlan 30` close the loop: a MAC address learned on the trunk port in VLAN 30 proves frames are crossing.
-
-## Common pitfalls
-
-- **Replacing the allowed VLAN list by accident.** Use `add` and `remove` when you edit a live trunk.
-- **Leaving the native VLAN at 1 on one end.** Match both ends, and move away from VLAN 1.
-- **Leaving DTP to negotiate.** An attacker can ask a port to trunk. Use `switchport mode access` on hosts.
-- **Forgetting to create the VLAN.** A VLAN allowed on the trunk but absent from the database does not forward.
-- **Forgetting the subinterface native keyword.** Untagged traffic to the router is dropped.
-- **Using a router on a stick for heavy traffic.** The single link becomes the bottleneck.
-
-## Exam focus
-
-- Configure an 802.1Q trunk with native VLAN and allowed VLANs.
-- Interpret `show interfaces trunk` and find the VLAN that does not cross.
-- Identify the effect of a native VLAN mismatch and DTP mode combinations.
-- Configure a router on a stick with subinterfaces and `encapsulation dot1Q`.
-
-## Summary
-
-- A trunk tags frames with 802.1Q. The native VLAN is untagged and must match on both ends.
-- The allowed list limits VLANs. Use `add` to change it safely.
-- Configure trunks and access ports explicitly and turn DTP off with `nonegotiate`.
-- `show interfaces trunk` has four blocks that point at where a VLAN stops.
-- Router on a stick uses subinterfaces with `encapsulation dot1Q`.
+:::exam-lens CCNA 200-301 v2.0 objective 2.1 802.1Q trunking checklist
+- Configure 802.1Q trunks (`switchport mode trunk`, `switchport nonegotiate`, `switchport trunk native vlan`, `switchport trunk allowed vlan [add|remove]`) and predict DTP mode combinations.
+- Read all four output blocks of `show interfaces trunk` to distinguish missing allowed VLANs, uncreated VLANs, and STP-blocked VLANs.
+- Configure and troubleshoot Router-on-a-Stick subinterfaces (`encapsulation dot1Q <id> [native]`, parent `no shutdown`).
+:::

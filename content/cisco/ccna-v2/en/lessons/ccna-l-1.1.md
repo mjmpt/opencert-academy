@@ -25,81 +25,96 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Change-Window Incident: Finance Printer Stalls Under Large PDF Jobs
+Users in Finance report that single-page receipts print fine, yet multi-page PDF reports stall or time out. The switch port feeding the printer was left on auto-negotiation while the printer NIC was manually forced to `100 Mbps full duplex` months ago. You have a 10-minute maintenance window to read Cisco IOS XE interface counters, prove whether the root cause is a duplex mismatch or bad patch cord, and resolve the fault cleanly.
+:::
 
-A finance office complains that the shared printer is slow only when someone prints a large PDF. The switch port to the printer shows late collisions and CRC errors that climb during the print job. The printer was set by hand to 100 Mbps full duplex months ago, and the switch port was left on auto. You have a change window of ten minutes to prove the cause and fix it without touching the printer's firmware.
+## Reading interface status: Layer 1 line vs Layer 2 protocol
 
-## What you need to know
+Every Cisco IOS XE interface reports two states (`GigabitEthernet1/0/5 is up, line protocol is up`): the **line state** reflects Layer 1 physical carrier/signal, while the **line protocol state** reflects Layer 2 framing/keepalives:
 
-### Interface status: the first two words
-
-Every interface reports two states. The first is **line** (Layer 1): is a signal present? The second is **protocol** (Layer 2): are keepalives or frames being processed? `show interfaces` prints them as "GigabitEthernet1/0/5 is up, line protocol is up". The combinations point at different layers.
-
-| Status shown | Meaning | Typical cause |
+| Status pair | Layer implicated | Common root causes |
 |---|---|---|
-| up / up | Working | Nothing wrong at L1 or L2 |
-| up / down | Signal present, protocol not working | Encapsulation or clocking mismatch (serial), keepalive failure |
-| down / down | No signal | Unplugged, bad cable, far end shut down, wrong transceiver type |
-| administratively down | Shut by an administrator | `shutdown` is in the configuration |
-| err-disabled | The switch disabled the port itself | Port security, BPDU guard, loopback, link flap |
+| **`up / up`** | Healthy L1 & L2 | Link is operational (counters may still reveal duplex/cable errors) |
+| **`up / down`** | Layer 2 protocol | Encapsulation or clocking mismatch (serial), keepalive loss |
+| **`down / down`** | Layer 1 physical | Unplugged patch cord, damaged cable, remote port shut down, wrong SFP optic |
+| **`administratively down / down`** | Local configuration | `shutdown` configured directly on the interface |
+| **`err-disabled`** | Switch protection | Port security violation, BPDU Guard trigger, UDLD, loopback, or link flap |
 
-On a switch, `show interfaces status` prints one line per port with status, VLAN, duplex, speed and type. It is the fastest way to spot a port that negotiated 10 Mbps half duplex when its neighbors run 1000 full.
+Use **`show interfaces status`** on Catalyst switches for a fast single-line overview showing port state, VLAN, duplex, speed, and transceiver type (`a-half` / `a-100` means auto-negotiated; `full` / `100` without `a-` means manually forced).
 
-### Speed and duplex
+## IEEE 802.3 auto-negotiation and why duplex mismatches cripple load
 
-Ethernet over copper negotiates speed and duplex with auto-negotiation (defined in IEEE 802.3). Both ends advertise their abilities and pick the best common mode. Rules worth knowing:
+- **1000BASE-T (Gigabit copper) requires auto-negotiation**: both sides advertise capabilities and converge on the highest common mode.
+- **Mixed hard-set + auto rule**: if one end is manually hard-set to `100 / full` and the other stays on `auto`, the auto side detects **speed (`100`)** via parallel detection from physical link pulses, but receives **no duplex advertisement** and falls back to **half duplex (`a-half`)** per IEEE 802.3.
+- **Exact symptom signature**: light pings succeed cleanly, while heavy bidirectional transfers collapse because the full-duplex side transmits freely while the half-duplex side interprets simultaneous traffic as **late collisions** and **CRC errors**.
+- **Rule of thumb**: set **both** ends to `auto` (preferred), or manually match speed and duplex on **both** ends. Never mix.
 
-- Gigabit and faster copper requires auto-negotiation. You cannot disable it to force 1000 Mbps.
-- If one side is hard-set and the other is on auto, the auto side can usually detect **speed** from the signal but cannot detect **duplex**. It falls back to half duplex.
-- The result is a **duplex mismatch**: one side believes full duplex and transmits any time, while the half-duplex side expects to wait for a quiet wire. The half-duplex side sees collisions it did not cause. Throughput collapses under load, and small flows (ping) look fine.
-- Hard-set both sides to the same values, or leave both on auto. Never mix.
+## Mapping IOS XE error counters to root causes
 
-### Counters that matter
-
-`show interfaces <id>` lists counters. Learn what each one points to.
-
-| Counter | What it means | Usual cause |
+| Counter in `show interfaces` | What it counts | Primary fault signature |
 |---|---|---|
-| **CRC** | Frame arrived with a bad checksum | Bad cable, EMI, bad transceiver, duplex mismatch |
-| **runts** | Frame shorter than 64 bytes | Collisions, duplex mismatch |
-| **giants** | Frame larger than the allowed maximum | Jumbo frames or MTU mismatch, bad NIC |
-| **input errors** | Sum of runts, giants, CRC, frame, overrun, ignored | Start here, then look at each type |
-| **collisions** | Collision during transmit | Half duplex only. Expected in half duplex |
-| **late collisions** | Collision after the 512th bit time | Duplex mismatch or cable too long. Never normal |
-| **output drops** | Output queue full | Congestion on the egress port |
-| **interface resets** | Interface restarted | Keepalive loss, cable, carrier transitions |
+| **CRC** | Frames failing FCS checksum | Bad cable, EMI, dirty/failing optic, or duplex mismatch |
+| **runts** | Frames `< 64` bytes (with bad FCS) | Collisions on half-duplex link or duplex mismatch |
+| **giants** | Frames `> 1518` bytes (excluding 802.1Q tag) | MTU / jumbo-frame mismatch or faulty NIC |
+| **input errors** | Aggregate sum of runts, giants, CRC, frame, overrun, ignored | Starting headline counter; drill into sub-counters next |
+| **collisions** | CSMA/CD collisions during first 512 bit times | Normal on shared half-duplex; **never** expected on full-duplex |
+| **late collisions** | Collisions **after** the 512th bit time | **Duplex mismatch** or copper run **exceeding 100 m** |
+| **output drops** | Frames dropped because egress queue is full | Interface bandwidth congestion / microbursts |
+| **interface resets** | Controller hardware reinitializations | Carrier flaps, failing transceiver, or persistent keepalive loss |
 
-Do not clear counters and assume the problem is gone. Clear them (`clear counters`), generate traffic, then read again. A counter that keeps growing is a live problem. A large old number is history.
+Always **clear counters (`clear counters <id>`)**, pass live test traffic, and re-read before acting: large historical numbers from six months ago do not prove an active fault.
 
-### Distance, pin out and signal levels (introduction)
+## Interactive Cisco IOS XE CLI console: diagnose and fix `Gi1/0/5`
 
-A copper run over 100 m exceeds the Ethernet limit and produces CRC errors that grow with load. Crossed or split pairs, a bad crimp, or a cable that is Cat 5 where 1000BASE-T is expected cause errors too. The next lesson covers cabling, optics and signal levels in detail.
+Work through this Catalyst switch triage directly on `SW1#`: inspect port status, read detailed error counters on `GigabitEthernet1/0/5`, confirm the duplex mismatch, and clear counters after matching settings:
 
-## How it works in practice
-
-You connect to the access switch and look at the printer port.
-
+```oca-lab
+{
+  "id": "ccna-l-1-1-ios-cli",
+  "type": "terminal",
+  "title": "Cisco IOS XE Interface Counter Triage on SW1",
+  "prompt": "SW1#",
+  "welcome": "Catalyst 9300 IOS XE 17.9 (lab console)\nTicket: Finance printer on Gi1/0/5 stalls on large PDFs. Printer is hard-set to 100/full.\nTry real IOS XE commands: show interfaces status, show interfaces Gi1/0/5, show interfaces status err-disabled, clear counters Gi1/0/5",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show interfaces status err-disabled": "Port      Name               Status       Reason               Err-disabled Vlans\n(none currently err-disabled)",
+    "show interfaces status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/4   ap-finance     connected    10         a-full a-1000 10/100/1000BaseTX\nGi1/0/5   printer-3F     connected    20         a-half  a-100 10/100/1000BaseTX\nGi1/0/6   workstation-8  connected    20         a-full a-1000 10/100/1000BaseTX",
+    "show int status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/4   ap-finance     connected    10         a-full a-1000 10/100/1000BaseTX\nGi1/0/5   printer-3F     connected    20         a-half  a-100 10/100/1000BaseTX\nGi1/0/6   workstation-8  connected    20         a-full a-1000 10/100/1000BaseTX",
+    "show interfaces GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
+    "show interfaces Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
+    "show int Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
+    "clear counters GigabitEthernet1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5.",
+    "clear counters Gi1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5."
+  },
+  "tasks": [
+    {
+      "prompt": "List switch port speed and duplex summary with show interfaces status",
+      "accept": ["^show\\s+int(erfaces)?\\s+status$"],
+      "hint": "Run: show interfaces status",
+      "success": "Spotted Gi1/0/5 running at a-half / a-100 while neighboring ports run a-full / a-1000."
+    },
+    {
+      "prompt": "Inspect detailed error counters on GigabitEthernet1/0/5 (or Gi1/0/5)",
+      "accept": ["^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/5$"],
+      "hint": "Run: show interfaces Gi1/0/5",
+      "success": "Confirmed 1867 CRC errors and 812 late collisions on a Half-duplex 100Mb/s port: classic duplex mismatch."
+    },
+    {
+      "prompt": "Reset interface counters on Gi1/0/5 so you can verify zero live errors after matching duplex",
+      "accept": ["^clear\\s+counters\\s+(GigabitEthernet|Gi)1/0/5$"],
+      "hint": "Run: clear counters Gi1/0/5",
+      "success": "Counters reset. After matching speed 100 and duplex full on Gi1/0/5 (or returning the printer to auto), re-read to confirm 0 new CRC/late collisions."
+    }
+  ]
+}
 ```
-SW1# show interfaces status | include Gi1/0/5
-Gi1/0/5   printer-3F     connected    20         a-half   a-100  10/100/1000BaseTX
-```
 
-The `a-` prefix means the value was learned by auto-negotiation. The port negotiated half duplex. Now read the counters:
+## Resolving the mismatch and verifying zero recurring errors
 
-```
-SW1# show interfaces GigabitEthernet1/0/5
-GigabitEthernet1/0/5 is up, line protocol is up (connected)
-  Full-duplex? no. Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX
-  5 minute input rate 412000 bits/sec, 380 packets/sec
-     0 runts, 0 giants, 0 throttles
-     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored
-     0 output errors, 3411 collisions, 0 interface resets
-     812 late collision, 0 deferred
-```
+When the remote endpoint cannot be moved back to auto-negotiation, match both speed and duplex explicitly on the switch port, clear counters, generate test traffic, and confirm counters stay at `0`:
 
-The printer is full duplex and the switch is half duplex. Late collisions and CRC errors confirm a mismatch. You have two options. The better one is to set the printer back to auto-negotiation. If the printer cannot do it, hard-set both ends:
-
-```
+```text
 SW1# configure terminal
 SW1(config)# interface GigabitEthernet1/0/5
 SW1(config-if)# speed 100
@@ -108,38 +123,23 @@ SW1(config-if)# end
 SW1# clear counters GigabitEthernet1/0/5
 ```
 
-After a few minutes of printing, read the counters again. Late collisions and CRC must stay at zero. If CRC still rises with full duplex on both sides, replace the patch cable and test again before blaming the printer.
+If CRC errors continue climbing **after** both sides confirm full duplex (with zero collisions), move down to Layer 1: inspect cabling length (`<= 100 m`), replace the patch cord, clean/swap the SFP transceiver, and check `show logging` for link flaps. For an `err-disabled` port, always identify and resolve the underlying cause first using `show interfaces status err-disabled` before bouncing the port (`shutdown` followed by `no shutdown`).
 
-### A short troubleshooting order
+:::predict Diagnose before checking: what fault do these counters indicate?
+A port reports `Full-duplex, 1000Mb/s`, `0 collisions`, `0 late collisions`, `0 runts`, `0 giants`, and `4,210 CRC` errors climbing steadily every minute.
+Because collisions and late collisions are **`0`** on a full-duplex link, this is **not** a duplex mismatch. Steady CRC growth without collisions points straight to a **Layer 1 physical fault**: damaged or over-length (>100 m) copper cable, EMI interference, dirty fiber connector, or failing SFP transceiver.
+:::
 
-1. `show interfaces status` to see the state, speed and duplex of all ports.
-2. `show interfaces <id>` for counters and error types.
-3. Compare both ends of the link, not only one.
-4. Check configuration for `speed`, `duplex`, `shutdown`.
-5. Swap the cable, then the transceiver, then the port, one change at a time.
-6. `show logs` (or `show logging`) for link up/down and err-disable messages.
+:::warning Common Layer 1 / Layer 2 interface troubleshooting traps
+- **Hard-setting speed/duplex on only one side**: triggers parallel-detection fallback to `a-half` on the auto end, creating the exact duplex mismatch you wanted to prevent.
+- **Assuming old historical counters prove a live outage**: always run `clear counters`, pass traffic, and check whether counts keep climbing.
+- **Confusing CRC + late collisions with CRC alone**: CRC + late collisions/runts points to duplex mismatch or cable >100 m; CRC alone without collisions points to bad cabling, EMI, or optics.
+- **Bouncing an `err-disabled` port without fixing the trigger**: `shutdown` / `no shutdown` brings it up briefly before Port Security or BPDU Guard shuts it right back down.
+- **Forgetting that `giants` indicate MTU mismatch**: mismatched jumbo-frame settings between two switches produce incrementing giant counters.
+:::
 
-## Common pitfalls
-
-- **Hard-setting one end only.** This causes the mismatch you are trying to avoid. Change both ends or neither.
-- **Forcing speed on gigabit copper.** Gigabit copper needs auto-negotiation, so a forced 1000 Mbps setting can leave the link down or unreliable.
-- **Reading old counters.** Large counters from last year say nothing about now. Clear, wait, read.
-- **Treating collisions as errors on a full-duplex port.** Full-duplex links should never show collisions. Any collision count means half duplex somewhere.
-- **Ignoring err-disabled.** The switch shut the port on purpose. Find the cause with `show interfaces status err-disabled` before you run `shutdown` and `no shutdown`.
-- **Blaming the cable first.** CRC with late collisions points at duplex. CRC without collisions, growing on all speeds, points at the cable or transceiver.
-
-## Exam focus
-
-- Read `show interfaces` and `show interfaces status` output and name the fault: duplex mismatch, bad cable, wrong speed, disabled port.
-- Know which counters tie to which causes: late collisions to duplex or distance, CRC to the physical path, giants to MTU.
-- Decide the fix with the least risk: restore auto on both ends, or match fixed settings on both ends.
-- Recognize up/down, down/down, administratively down and err-disabled and what each says about the layer.
-
-## Summary
-
-- Interface status has a line part (Layer 1) and a protocol part (Layer 2).
-- Auto-negotiation sets speed and duplex. A hard-set end next to an auto end often causes a duplex mismatch.
-- Late collisions, runts and CRC together point at duplex or cable length.
-- Clear counters, generate traffic, and read again to find live errors.
-- Compare both ends. Swap cable, transceiver and port one at a time.
-- Err-disabled means the switch protected itself. Find the cause first.
+:::exam-lens CCNA 200-301 v2.0 objective 1.1 interface diagnostics checklist
+- Interpret `up/up`, `up/down`, `down/down`, `administratively down`, and `err-disabled` states across Layer 1 and Layer 2.
+- Read `show interfaces status` (`a-half`, `a-100`) and `show interfaces <id>` counters (CRC, runts, giants, collisions, late collisions, output drops) to pinpoint duplex mismatch vs physical cable/optic faults vs MTU mismatch.
+- Apply safe remediation (restore auto on both ends, or match speed/duplex on both ends; clear counters and re-test; inspect `show interfaces status err-disabled` before recovery).
+:::

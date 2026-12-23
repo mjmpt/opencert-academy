@@ -25,146 +25,123 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Uplink Capacity Upgrade: Adding Two Redundant Links Without Spanning Tree Blocking Half Your Bandwidth
+The 1 Gbps uplink from distribution switch `DS1` to `CORE1` saturates every morning at 09:00. Simply plugging in a second cable causes Spanning Tree to block it to prevent a Layer 2 loop. Bundling both links with **EtherChannel (IEEE 802.1AX LACP)** presents them to STP as **one single logical Port-Channel**, doubling aggregate capacity across multiple flows while delivering sub-second link failover.
+:::
 
-The link between a distribution switch and the core is a single 1 Gbps port that is saturated every morning. Two more ports are free and the core has two free ports. The team wants more capacity and resilience without a spanning tree redesign, and wants the change to be safe if a cable fails. You will create an EtherChannel with LACP.
+## EtherChannel protocols and valid mode combinations
 
-## What you need to know
+| Protocol | Standard | Valid forming pairs | Pairs that DO NOT form |
+|---|---|---|---|
+| **LACP** | **IEEE 802.1AX** (vendor-neutral, preferred) | `active` + `active`, `active` + `passive` | `passive` + `passive` |
+| **PAgP** | Cisco proprietary | `desirable` + `desirable`, `desirable` + `auto` | `auto` + `auto` |
+| **Static** | None (no negotiation packets) | `on` + `on` | `on` + `active`/`passive`/`desirable`/`auto` |
 
-### What an EtherChannel is
+Never mix `on` with LACP or PAgP: the `on` side bundles unconditionally while the dynamic side receives no LACPDUs and drops members to stand-alone `(I)`, risking Layer 2 loops or blackholed traffic. LACP supports up to **8 active member links** (plus up to 8 hot-standby links `(H)` chosen by lower `lacp system-priority` and `lacp port-priority`).
 
-An **EtherChannel** (also called a **port channel** or link aggregation group) bundles several physical links into one logical link. IEEE 802.1AX (formerly 802.3ad) defines the standard protocol, **LACP**. Benefits:
+### Mandatory parameter matching across all member interfaces
 
-- More bandwidth: the logical link has the sum of the member speeds, though a single flow uses one member.
-- Resilience: if one member fails, traffic continues on the others in under a second.
-- One logical link in spanning tree, so the member links are not blocked.
+Every physical interface in a `channel-group` must match identically on both ends, or IOS XE places mismatched members into **suspended `(s)`** state:
+- **Speed and duplex** (never mix 1G and 10G ports).
+- **Layer 2 vs Layer 3 mode** (`switchport` vs `no switchport`).
+- **Switchport mode** (all `access` or all `trunk`).
+- **Access VLAN** (if access), or **Native VLAN + Allowed VLAN list** (if trunk).
 
-### Negotiation protocols
+After adding physical ports to `channel-group N`, apply subsequent VLAN, description, and trunk edits on **`interface Port-channelN`** so all members stay synchronized automatically.
 
-| Protocol | Standard | Modes |
-|---|---|---|
-| **LACP** | IEEE 802.1AX | `active` (starts negotiation), `passive` (responds only) |
-| **PAgP** | Cisco proprietary | `desirable`, `auto` |
-| **Static** | None | `on` (no negotiation) |
+### Per-flow hash load balancing
 
-An EtherChannel forms when the modes are compatible: active with active, active with passive, desirable with desirable, desirable with auto. Passive with passive does not form. `on` only works with `on`. Use LACP with `active` on both ends as the standard choice because it is vendor-neutral and it detects misconfigurations that `on` would not.
+EtherChannel distributes frames **per flow** (computed via a global hash such as `port-channel load-balance src-dst-ip`), guaranteeing every packet of a single TCP stream stays on one physical member in strict order. A single large backup stream uses at most 1 Gbps of a 2 Gbps bundle; aggregate 2 Gbps throughput appears across multiple concurrent source/destination flows.
 
-### What must match
+## Interactive Cisco IOS XE CLI console: inspect `show etherchannel summary` flags on `DS1#`
 
-All member ports must have identical settings, or the bundle will not form or a port will be suspended:
+Audit Port-Channel `Po1` (L2 trunk to core) and `Po2` (L3 routed bundle) on `DS1#` to interpret every bundle and member flag accurately:
 
-- Speed and duplex.
-- Switchport mode (access or trunk), the access VLAN or the trunk allowed VLANs and native VLAN.
-- For routed bundles, the interface must be in the same Layer 3 mode.
-
-Limits: up to 8 active links in a bundle (LACP can keep up to 8 more in standby on many platforms). All links go to the same pair of devices unless the switches support a multi-chassis feature such as stacking or virtual switching.
-
-Configuration on the logical `interface port-channel N` applies to all members. Configure there, not on each member, after you have created the bundle.
-
-### Load balancing
-
-Traffic is hashed per flow, so a flow always uses one member, which preserves frame order. The hash input is set globally, for example `port-channel load-balance src-dst-ip`. With one big flow, one link carries it and the others stay idle. Choose a hash that varies for your traffic (IP addresses and ports when available).
-
-## How it works in practice
-
-Bundle Gi1/0/47 and Gi1/0/48 to the core as a trunk:
-
+```oca-lab
+{
+  "id": "ccna-l-2-1c-lacp-cli",
+  "type": "terminal",
+  "title": "Verify LACP Port-Channel Status, Member Flags, and STP Integration on DS1",
+  "prompt": "DS1#",
+  "welcome": "Catalyst 9300 Distribution Switch DS1 (lab console)\nTicket: Verify new LACP trunk Po1 and inspect why member Gi1/0/46 on Po2 is not bundled.\nTry real IOS XE commands: show etherchannel summary, show lacp neighbor, show spanning-tree interface Port-channel1, show etherchannel load-balance",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show etherchannel summary": "Flags:  D - down        P - bundled in port-channel\n        I - stand-alone s - suspended\n        H - Hot-standby (LACP only)\n        R - Layer3      S - Layer2\n        U - in use      f - failed to allocate aggregator\n\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+----------------------------------------\n1      Po1(SU)         LACP      Gi1/0/47(P)    Gi1/0/48(P)\n2      Po2(RU)         LACP      Gi1/0/45(P)    Gi1/0/46(I)",
+    "show etherchannel load-balance": "EtherChannel Load-Balancing Configuration:\n        src-dst-ip\n\nEtherChannel Load-Balancing Addresses Used Per-Protocol:\nNon-IP: Source XOR Destination MAC address\n  IPv4: Source XOR Destination IP address",
+    "show lacp neighbor": "Flags:  S - Device is requesting Slow LACPDUs  F - Device is requesting Fast LACPDUs\n        A - Device is in Active mode            P - Device is in Passive mode\n\nChannel group 1 neighbors\n                  LACP port                        Admin  Oper   Port        Port\nPort      Flags   Priority  Dev ID          Age    key    Key    Number      State\nGi1/0/47  SA      32768     0050.56bb.0100   12s   0x0    0x1    0x12F       0x3D\nGi1/0/48  SA      32768     0050.56bb.0100   12s   0x0    0x1    0x130       0x3D\nChannel group 2 neighbors\nGi1/0/45  SA      32768     0050.56cc.0200    8s   0x0    0x2    0x12D       0x3D",
+    "show spanning-tree interface Port-channel1": "Vlan                Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nVLAN0010            Root FWD 3         128.1001 P2p\nVLAN0020            Root FWD 3         128.1001 P2p\nVLAN0030            Root FWD 3         128.1001 P2p"
+  },
+  "tasks": [
+    {
+      "prompt": "Check bundle and member flags across all port-channels with show etherchannel summary",
+      "accept": ["^show\\s+etherchannel\\s+summary$"],
+      "hint": "Run: show etherchannel summary",
+      "success": "Verified Po1(SU) L2 trunk has both Gi1/0/47(P) and Gi1/0/48(P) bundled, while L3 Po2(RU) shows Gi1/0/46(I) stand-alone!"
+    },
+    {
+      "prompt": "Inspect LACP partner neighbors with show lacp neighbor to see why Gi1/0/46 is stand-alone (I)",
+      "accept": ["^show\\s+lacp\\s+neighbor$"],
+      "hint": "Run: show lacp neighbor",
+      "success": "Confirmed Gi1/0/46 receives ZERO LACPDUs from the peer (peer missing LACP config, set to static 'on', or patched to wrong switch)."
+    },
+    {
+      "prompt": "Verify Spanning Tree sees Po1 as one single forwarding logical link with show spanning-tree interface Port-channel1",
+      "accept": ["^show\\s+spanning-tree\\s+interface\\s+(Port-channel1|Po1)$"],
+      "hint": "Run: show spanning-tree interface Port-channel1",
+      "success": "Confirmed STP treats Po1 as one single FWD port with lower aggregate cost (3 vs 4 for a single 1G link)."
+    }
+  ]
+}
 ```
-DS1(config)# interface range GigabitEthernet1/0/47, GigabitEthernet1/0/48
+
+## Reading `show etherchannel summary` failure flags
+
+| Observed flag | Exact meaning | Root cause to investigate |
+|---|---|---|
+| **`Po1(SU)`** | Layer 2 (`S`) and in Use (`U`) | Healthy L2 EtherChannel |
+| **`Po2(RU)`** | Layer 3 (`R`) and in Use (`U`) | Healthy L3 routed EtherChannel (`no switchport`) |
+| **`Po1(SD)`** | Layer 2 (`S`) and Down (`D`) | All member links down or unbundled |
+| **`(P)`** | Bundled in Port-Channel | Member healthy and carrying traffic |
+| **`(s)`** | **Suspended** | Local/peer parameter mismatch (different allowed VLAN, native VLAN, speed, or duplex) |
+| **`(I)`** | **Stand-alone** | No LACPDUs received (peer not configured for LACP, `passive`/`passive`, or `on` mismatch) |
+| **`(H)`** | **Hot-standby** | LACP link > 8 active cap waiting for an active member to fail |
+
+### Layer 2 vs Layer 3 LACP configuration syntax
+
+```text
+! Layer 2 LACP Trunk Bundle
+DS1(config)# interface range GigabitEthernet1/0/47 - 48
 DS1(config-if-range)# switchport mode trunk
 DS1(config-if-range)# switchport trunk allowed vlan 10,20,30
 DS1(config-if-range)# channel-group 1 mode active
 DS1(config-if-range)# exit
 DS1(config)# interface Port-channel1
-DS1(config-if)# description UPLINK-TO-CORE
 DS1(config-if)# switchport trunk native vlan 999
-DS1(config)# port-channel load-balance src-dst-ip
-```
 
-Configure the other end with `channel-group 1 mode active` (or `passive`) and the same trunk settings. Verify:
-
-```
-DS1# show etherchannel summary
-Flags:  D - down        P - bundled in port-channel
-        I - stand-alone s - suspended
-        H - Hot-standby (LACP only)
-        R - Layer3      S - Layer2
-        U - in use      f - failed to allocate aggregator
-Number of channel-groups in use: 1
-Number of aggregators:           1
-
-Group  Port-channel  Protocol    Ports
-------+-------------+-----------+----------------------------------------
-1      Po1(SU)         LACP      Gi1/0/47(P)    Gi1/0/48(P)
-```
-
-Read the flags. `Po1(SU)`: Layer 2 and in use. `(P)` on a member: bundled. If a member shows `(s)` it is suspended because its settings differ from the others. `(I)` stand-alone means no LACP partner answered. `(D)` means down.
-
-More detail:
-
-```
-DS1# show etherchannel 1 detail
-DS1# show lacp neighbor
-DS1# show interfaces Port-channel1
-```
-
-`show lacp neighbor` lists the partner system and the state flags. If it is empty, the other end does not run LACP on that port or its mode is `on`.
-
-### Layer 3 port channel
-
-For a routed link between two L3 switches, configure the port channel as routed:
-
-```
+! Layer 3 Routed LACP Bundle
 DS1(config)# interface Port-channel2
 DS1(config-if)# no switchport
 DS1(config-if)# ip address 10.1.255.5 255.255.255.252
-DS1(config)# interface range GigabitEthernet1/0/45, GigabitEthernet1/0/46
+DS1(config)# interface range GigabitEthernet1/0/45 - 46
 DS1(config-if-range)# no switchport
 DS1(config-if-range)# channel-group 2 mode active
 ```
 
-### How LACP exchanges information
+:::predict Diagnose before checking: why does `Gi1/0/48` show `(s)` suspended while `Gi1/0/47` shows `(P)`?
+Both switches run `channel-group 1 mode active`, yet someone manually ran `switchport trunk native vlan 1` on `Gi1/0/48` while `Po1` uses native VLAN `999`.
+Because member ports must have **identical** speed, duplex, trunk mode, native VLAN, and allowed VLAN list, IOS XE immediately places mismatched member `Gi1/0/48` into **`(s)` suspended** state until its settings match `Port-channel1`.
+:::
 
-Each side sends LACP data units (LACPDUs) on every member port, by default every 30 seconds (slow) or every 1 second (fast). A LACPDU carries the system priority and MAC of the sender, the port priority and number, and flags such as "in sync" and "collecting". A port joins the bundle when both sides agree on the partner's identity, which is why all members must connect to the same neighbor. If the LACPDUs stop, the port is removed after three missed intervals, and traffic moves to the other members.
+:::warning Common EtherChannel & LACP pitfalls on CCNA 200-301 v2.0
+- **Configuring `passive` on both ends (or `auto` + `auto` for PAgP)**: neither side initiates LACPDUs/PAgP frames, so the bundle never forms.
+- **Mixing `mode on` with `mode active`**: incompatible; `on` only pairs with `on`.
+- **Confusing `(s)` suspended with `(I)` stand-alone**: `(s)` = parameter mismatch (VLAN/speed/duplex); `(I)` = no LACP partner answering.
+- **Editing individual physical members after bundling**: always apply trunk/VLAN changes on `interface Port-channelN`.
+- **Expecting a single TCP file transfer to hit 2 Gbps across two 1G links**: per-flow hashing pins one flow to one physical member to prevent out-of-order packets.
+:::
 
-The system with the lower system priority decides which ports are active when there are more than eight candidates. Normally you leave the priorities alone. When you do need to control it, `lacp system-priority` sets the system value and `lacp port-priority` the port value, and a lower number wins.
-
-### Typical failure patterns
-
-| Symptom in `show etherchannel summary` | Likely cause |
-|---|---|
-| Member flag `(I)` stand-alone | The other end sent no LACPDU: not configured, passive/`on` mismatch, or a cable that goes to a different switch |
-| Member flag `(s)` suspended | Its speed, duplex, VLAN or trunk setting differs from the other members or from the bundle |
-| Port channel flag `(SD)` | Layer 2 and down: all members are down or not bundled |
-| Port channel flag `(RU)` | Layer 3 and in use, as expected for a routed bundle |
-| `Po1(SU)` but only one member `(P)` | Second link down, or its partner port is not in the bundle |
-
-Another cause of silent trouble is **spanning tree with an inconsistent channel**. If the switches disagree about which ports are bundled, spanning tree sees the links as separate and blocks one, or a loop may form. This is why the `on` mode is risky. Use `show spanning-tree interface Port-channel1` to confirm that spanning tree sees a single port.
-
-### Edge hosts
-
-Servers and appliances with two NICs can also use LACP. The switch side uses `channel-group` on the host-facing ports with the same VLAN settings. The host must be configured for LACP (802.3ad) as well.
-
-## Common pitfalls
-
-- **Mismatched member settings.** One port with a different VLAN list gets suspended and the bundle runs short on bandwidth.
-- **Passive on both sides.** The channel never forms.
-- **Using `on` on one side and LACP on the other.** The bundle does not form, and a loop may appear when only one side bundles.
-- **Configuring the members after the bundle forms.** Changes should go on the port-channel interface.
-- **Expecting one flow to use all links.** A single flow stays on one member. Add flows or change the hash.
-- **Mixing speeds.** Members must run the same speed.
-
-## Exam focus
-
-- Configure LACP and choose compatible modes.
-- List the settings that must match across members.
-- Read `show etherchannel summary` flags (SU, P, s, D, I).
-- Explain why one flow does not use all members and how the load-balancing method affects distribution.
-
-## Summary
-
-- EtherChannel bundles links into one logical link and one spanning tree port.
-- LACP (IEEE 802.1AX) uses active and passive. PAgP uses desirable and auto. `on` is static.
-- Members must match in speed, duplex and switchport settings.
-- Traffic is balanced per flow with a hash chosen globally.
-- `show etherchannel summary` shows whether each member is bundled.
+:::exam-lens CCNA 200-301 v2.0 objective 2.1 EtherChannel checklist
+- Distinguish LACP (IEEE 802.1AX: `active`/`passive`), PAgP (Cisco: `desirable`/`auto`), and Static (`on`) and identify every valid and invalid mode pairing.
+- Configure L2 and L3 Port-Channels, list all mandatory matching member parameters, and explain global per-flow `port-channel load-balance` hashing.
+- Interpret `show etherchannel summary` flags (`SU`, `RU`, `SD`, `P`, `s`, `I`, `H`) and `show lacp neighbor`.
+:::

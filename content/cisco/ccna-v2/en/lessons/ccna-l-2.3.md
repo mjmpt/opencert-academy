@@ -25,133 +25,92 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Documentation Audit: Stale Rack Diagram and an Invisible Non-Cisco Switch
+During an infrastructure audit, the floor diagram claims `DS1` port `Gi1/0/24` feeds a small printer switch, yet traffic patterns suggest an entire floor uplink is attached there. Meanwhile, a newly installed Juniper switch on `Gi1/0/30` never appears in `show cdp neighbors`. Layer 2 neighbor discovery protocols (**CDP** and **LLDP**) let you map live physical cabling directly from the switches themselves without relying on outdated spreadsheets.
+:::
 
-An audit finds that the network diagram shows a printer switch on the third floor connected to port Gi1/0/24 of the distribution switch, but the port actually carries a trunk to an unmanaged site. A contractor also complains that a Juniper switch in the same rack does not show up as a CDP neighbor. You use neighbor discovery to rebuild an accurate picture and to decide where discovery should stay on.
+## How Layer 2 discovery works: CDP vs LLDP
 
-## What you need to know
+Both **CDP** and **LLDP** operate strictly at **Layer 2** using link-local multicast MAC addresses that bridges and routers **never forward**. That produces two critical exam properties:
+1. They work **even before IP addresses are configured** on the link.
+2. They reveal **only directly connected neighbors** (never devices two hops away behind a router or another managed switch).
 
-### Why discovery protocols exist
-
-Network diagrams and spreadsheets go stale. Discovery protocols let each device tell its directly connected neighbors who it is. They operate at **Layer 2**, so they work before any IP address exists and across links that have no IP at all. A neighbor table is the best way to check that cabling matches the documentation.
-
-### CDP and LLDP compared
-
-| Feature | CDP | LLDP |
+| Property | CDP (Cisco Discovery Protocol) | LLDP (Link Layer Discovery Protocol) |
 |---|---|---|
-| Origin | Cisco proprietary | IEEE 802.1AB, vendor-neutral |
-| Default on Cisco IOS XE | Enabled globally and on interfaces | Disabled |
-| Default timers | Advertise every 60 seconds, hold time 180 seconds | Advertise every 30 seconds, hold time 120 seconds |
-| Destination | Multicast 01:00:0C:CC:CC:CC | Multicast 01:80:C2:00:00:0E |
-| Information carried | Device ID, platform, capabilities, port, IP address, native VLAN, duplex, VTP domain | Chassis ID, port ID, system name and description, capabilities, management address, plus optional TLVs |
-| Phone support | Voice VLAN and power through CDP | LLDP-MED for voice VLAN, power and location |
+| Standard / Vendor | **Cisco proprietary** | **IEEE 802.1AB** (open, multi-vendor) |
+| Default state on Cisco IOS XE | **Enabled** globally & per interface | **Disabled** globally (must run `lldp run`) |
+| Advertise timer / Holdtime | **60 s** timer / **180 s** holdtime | **30 s** timer / **120 s** holdtime |
+| Destination Multicast MAC | `01:00:0C:CC:CC:CC` | `01:80:C2:00:00:0E` |
+| Information exchanged | Device ID, Platform, Capabilities, Local/Remote Port ID, Mgmt IP, IOS version, **Native VLAN**, **Duplex**, VTP domain | Chassis ID, System Name/Desc, Port ID, Capabilities, Mgmt IP, optional TLVs |
+| IP phone support | Native Cisco Voice VLAN & PoE | **LLDP-MED** (Voice VLAN, PoE, E911 location) |
 
-Both protocols send a frame to a reserved multicast address that switches do not forward, so only the directly attached device sees it. A device that is not directly connected never appears.
+## Essential IOS XE configuration and verification commands
 
-### CDP and LLDP commands
-
-| Task | CDP | LLDP |
+| Action | CDP command | LLDP command |
 |---|---|---|
-| Enable or disable globally | `cdp run` or `no cdp run` | `lldp run` or `no lldp run` |
-| Per interface | `cdp enable` or `no cdp enable` | `lldp transmit`, `lldp receive` or the `no` forms |
-| Neighbor list | `show cdp neighbors` | `show lldp neighbors` |
-| Full detail | `show cdp neighbors detail` | `show lldp neighbors detail` |
-| Timers | `cdp timer`, `cdp holdtime` | `lldp timer`, `lldp holdtime` |
-| Global info | `show cdp` | `show lldp` |
-| Per interface info | `show cdp interface` | `show lldp interface` |
+| Enable / disable globally | `cdp run` / `no cdp run` | `lldp run` / `no lldp run` |
+| Per-interface control | `cdp enable` / `no cdp enable` | `lldp transmit`, `lldp receive` (or `no` forms) |
+| Compact neighbor table | `show cdp neighbors` | `show lldp neighbors` |
+| Full detail (IP, version, native VLAN) | `show cdp neighbors detail` | `show lldp neighbors detail` |
+| Global / timer settings | `show cdp` (`cdp timer`, `cdp holdtime`) | `show lldp` (`lldp timer`, `lldp holdtime`) |
+| Clear stale entries after re-cabling | `clear cdp table` | `clear lldp table` |
 
-### Timers and what they mean for stale data
+Remember the holdtime caveat: right after moving a patch cord, the old neighbor stays in the table for up to 180 s (CDP) or 120 s (LLDP) until it expires or you run `clear cdp table` / `clear lldp table`.
 
-Both protocols send advertisements on a timer and keep each neighbor entry for a hold time. On Cisco devices the CDP defaults are a 60 second timer and a 180 second hold time, and LLDP uses a 30 second timer and a 120 second hold time. A cable that was moved a minute ago can therefore still show the old neighbor for a short while. When you validate documentation right after a change, wait for the hold time or clear the table with `clear cdp table` or `clear lldp table` before you trust the output.
+## Auditing live cabling and discovering the Juniper switch
 
-## How it works in practice
-
-List the CDP neighbors of the distribution switch:
-
-```
+```text
 DS1# show cdp neighbors
-Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
-                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone,
-                  D - Remote, C - CVTA, M - Two-port Mac Relay
-
 Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
 CORE1            Gig 1/0/47        150        R S I       C9500     Twe 1/0/1
 SW-F3            Gig 1/0/24        162        S I         C9200L    Gig 1/0/48
 AP-F3-02         Gig 1/0/12        140        R T         C9120AXI  Gig 0
 ```
 
-Each line answers: which device, on which local port, which port on the neighbor, what kind of device. Compare it with the diagram. The diagram says Gi1/0/24 goes to the printer switch SW-F3-P, but the neighbor is SW-F3 on its port Gi1/0/48. The diagram is wrong, and you correct the document, not the cable.
+Look closely at the columns tested frequently on CCNA:
+- **`Local Intrfce`**: the port on **this** switch (`DS1`'s `Gi1/0/24`).
+- **`Port ID`**: the port on the **remote neighbor** (`SW-F3`'s `Gi1/0/48`).
+- **`Capability`**: `R` = Router (or L3 switch), `S` = Switch, `P` = Phone, `T` = Trans Bridge (AP).
 
-For more detail:
+Running **`show cdp neighbors GigabitEthernet1/0/24 detail`** exposes the neighbor's management IP (`10.1.99.13`), Catalyst model, IOS XE version, **native VLAN (`999`)**, and **duplex (`full`)**, turning one command into both a topology audit and a native-VLAN/duplex mismatch check.
 
-```
-DS1# show cdp neighbors GigabitEthernet1/0/24 detail
--------------------------
-Device ID: SW-F3.corp.example
-Entry address(es):
-  IP address: 10.1.99.13
-Platform: cisco C9200L-48P-4G,  Capabilities: Switch IGMP
-Interface: GigabitEthernet1/0/24,  Port ID (outgoing port): GigabitEthernet1/0/48
-Holdtime : 162 sec
-Version :
-Cisco IOS Software [Cupertino], Catalyst L3 Switch Software ...
-native VLAN: 999
-Duplex: full
-```
+To see the non-Cisco Juniper switch on `Gi1/0/30`, enable **LLDP**:
 
-You also get the neighbor's management IP, platform, software version, native VLAN and duplex, so one command finds a native VLAN or duplex mismatch.
-
-The Juniper switch does not speak CDP, so enable LLDP on both sides:
-
-```
+```text
 DS1(config)# lldp run
 DS1(config)# interface GigabitEthernet1/0/30
 DS1(config-if)# lldp transmit
 DS1(config-if)# lldp receive
 
 DS1# show lldp neighbors
-Capability codes:
-    (R) Router, (B) Bridge, (T) Telephone, (C) DOCSIS Cable Device
-    (W) WLAN Access Point, (P) Repeater, (S) Station, (O) Other
 Device ID           Local Intf     Hold-time  Capability      Port ID
 jun-sw-12           Gi1/0/30       120        B,R             ge-0/0/10
-Total entries displayed: 1
 ```
 
-The Juniper device appears with its port name. On the Juniper side LLDP is configured with `set protocols lldp interface all` (Junos has it off by default on many platforms, so check the model).
+## Security hardening: where to disable CDP and LLDP
 
-### Turning discovery off where it does not belong
+Because discovery frames broadcast device hostnames, hardware models, software versions, management IPs, and native VLAN IDs in cleartext, attackers plugging into wall jacks or external ISP handoffs can harvest reconnaissance data effortlessly:
+- **Keep enabled** on switch-to-switch/router links and ports connecting IP phones or APs that require Voice VLAN / PoE negotiation.
+- **Disable per interface** on untrusted user ports, guest ports, and WAN/ISP-facing ports (`no cdp enable`, `no lldp transmit`, `no lldp receive`).
+- **Avoid disabling globally** on an access switch that relies on CDP/LLDP-MED for IP phone Voice VLAN discovery.
 
-Neighbor frames carry software versions and addresses. An attacker who connects to an access port can learn a lot. Good practice:
+Also note: if an unmanaged switch or hub sits between two managed switches, one port may show **multiple** neighbors at once; conversely, seeing zero neighbors does not automatically mean the link is down (the remote peer may simply have discovery disabled).
 
-- Keep CDP or LLDP on links between network devices, and on ports that connect phones and access points that need it.
-- Turn it off on ports toward users, guests and the Internet: `no cdp enable` and `no lldp transmit` / `no lldp receive`.
-- Do not disable it globally on a campus that depends on phones for the voice VLAN.
+:::predict Read this `show cdp neighbors` line carefully before answering:
+On `SW-A`, `show cdp neighbors` displays: `Device ID: SW-B | Local Intrfce: Gig 1/0/12 | Holdtme: 145 | Capability: S I | Platform: C9200L | Port ID: Gig 1/0/48`. Which switch owns port `Gig 1/0/48`?
+**`SW-B`** owns `Gig 1/0/48`, and **`SW-A`** owns `Gig 1/0/12`. Reversing `Local Intrfce` and `Port ID` is the most common mistake when sketching topology diagrams from CDP/LLDP tables.
+:::
 
-### What discovery does not show
+:::warning Common CDP and LLDP pitfalls on CCNA 200-301 v2.0
+- **Expecting Cisco IOS XE to run LLDP by default**: CDP is on by default; **LLDP is off** until you run `lldp run`.
+- **Expecting CDP to discover Juniper, Aruba, or Linux switches**: CDP is Cisco proprietary; use IEEE 802.1AB **LLDP** for multi-vendor links.
+- **Leaving CDP/LLDP enabled on ISP-facing WAN interfaces**: leaks router IOS versions and internal management IPs to untrusted external networks.
+- **Thinking discovery sees across a router hop**: both protocols are Layer 2 link-local multicast and stop at the directly connected peer.
+- **Confusing `Holdtme` counting down with a problem**: holdtime normally ticks down (e.g., 180 -> 121) and resets every 60 s when the next CDP frame arrives.
+:::
 
-A hub or an unmanaged switch between two devices hides the real neighbor, or shows several on one port. A device with discovery turned off is invisible. A missing neighbor is not proof of a fault. It may only mean the protocol is off on one end.
-
-## Common pitfalls
-
-- **Assuming CDP finds non-Cisco devices.** Use LLDP.
-- **Assuming LLDP is on by default.** On IOS XE it is off until `lldp run`.
-- **Reading holdtime as a fault.** It counts down and resets at each advertisement.
-- **Trusting an old diagram over the neighbor table.** The table reflects the cables today.
-- **Leaving CDP on toward untrusted ports.** It leaks platform, version and addresses.
-- **Forgetting that discovery stops at the first Layer 3 hop.** Frames are not routed.
-
-## Exam focus
-
-- Choose CDP or LLDP for a mixed-vendor network and know their defaults.
-- Read `show cdp neighbors` and `show lldp neighbors` and find the cabling error.
-- Use `detail` output to find the neighbor's IP address, native VLAN or platform.
-- Decide where to disable the protocols.
-
-## Summary
-
-- CDP is Cisco only and on by default. LLDP is IEEE 802.1AB and must be enabled on IOS XE.
-- Both are Layer 2 and reach only directly connected neighbors.
-- `show cdp neighbors` and `show lldp neighbors` list who is on the other end of each port.
-- `detail` shows management address, platform and native VLAN.
-- Turn the protocols off on ports that face users and untrusted networks.
+:::exam-lens CCNA 200-301 v2.0 objective 2.3 neighbor discovery checklist
+- Compare CDP (Cisco proprietary, default ON, 60 s / 180 s, `01:00:0C:CC:CC:CC`) vs LLDP (IEEE 802.1AB, default OFF on IOS XE, 30 s / 120 s, `01:80:C2:00:00:0E`).
+- Interpret `show cdp neighbors [detail]` and `show lldp neighbors [detail]` accurately (`Local Intrfce` vs remote `Port ID`, capabilities, management IP, native VLAN, duplex) to validate cabling diagrams.
+- Apply security hardening by disabling discovery per-interface on untrusted/ISP ports (`no cdp enable`, `no lldp transmit` / `no lldp receive`) while preserving phone/infrastructure links.
+:::

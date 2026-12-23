@@ -29,56 +29,89 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Security Audit Finding: 300 Employees Sharing One WPA2 Passphrase
+A compliance audit flags two critical findings: the corporate SSID uses WPA2-Personal with a single passphrase shared by 300 staff (never rotated after departures), and the guest SSID prints a 4-year-old static key on the lobby wall. Meanwhile, the warehouse still runs older handheld scanners that support only WPA2-AES. You must redesign all three SSIDs using WPA3-Enterprise (802.1X), Enhanced Open (OWE), and isolated legacy VLANs.
+:::
 
-During an audit, the security team finds the guest SSID uses a shared passphrase that has been the same for four years and is printed on the lobby wall, while the corporate SSID uses WPA2-Personal with a passphrase known by 300 employees. They ask you to propose security settings for both SSIDs and for a lab that still has old scanners that only support WPA2.
+## Authentication vs encryption across wireless generations
 
-## What you need to know
+Every wireless security profile governs two separate functions: **authentication** (proving who may join the BSS) and **encryption** (protecting over-the-air frames between client and AP):
 
-### Two jobs: authentication and encryption
-
-A wireless security protocol does two things. **Authentication** decides who may join. **Encryption** protects the data between the client and the AP. Different generations changed both.
-
-| Protocol | Encryption | Status |
+| Protocol | Cipher / Encryption | Current status & exam rule |
 |---|---|---|
-| **Open** | None | Anyone can join and anyone can read traffic. Use only with a captive portal and awareness |
-| **WEP** | RC4 with a short key | Broken. Do not use |
-| **WPA** | TKIP (RC4-based) | Deprecated. Kept for old clients only |
-| **WPA2** | AES-CCMP | Still common, acceptable with a strong passphrase or 802.1X |
-| **WPA3** | AES-CCMP or GCMP, mandatory protected management frames | Current. Required for 6 GHz |
+| **Open** | None (cleartext radio frames) | Anyone can sniff traffic; use only with captive portal (prefer **OWE** instead) |
+| **WEP** | RC4 with short 24-bit IV | **Completely broken** in minutes; never deploy |
+| **WPA** | TKIP (RC4 wrapper) | **Deprecated**; weak security and disables high 802.11n/ac/ax rates |
+| **WPA2** | **AES-CCMP** | Widely deployed baseline; safe with strong PSK or 802.1X Enterprise |
+| **WPA3** | **AES-CCMP / GCMP** + **mandatory PMF** | Current standard; **mandatory on 6 GHz** |
 
-### Personal and Enterprise modes
+### Key WPA3 upgrades tested on CCNA
 
-- **Personal (PSK)**: one shared passphrase. It is simple and fits a home or a small office. Its weaknesses are that everyone shares the key, you cannot remove one user without changing the key for all, and in WPA2 an attacker who captures the handshake can try passphrases offline.
-- **Enterprise (802.1X)**: each user or device authenticates with its own credentials or certificate against a RADIUS server through an EAP method (for example EAP-TLS or PEAP). The AP is the **authenticator**, the RADIUS server is the **authentication server**, the client is the **supplicant**. Keys are unique per session. Removing a user is a change on the server, not on the SSID.
+- **SAE (Simultaneous Authentication of Equals)**: replaces WPA2-Personal's vulnerable 4-way PSK handshake with a dragonfly key exchange that blocks **offline dictionary attacks** and adds **forward secrecy** (a later passphrase leak cannot decrypt past packet captures).
+- **Mandatory PMF (Protected Management Frames, IEEE 802.11w)**: cryptographically protects management frames, stopping forged deauthentication and disassociation floods.
+- **Enhanced Open (OWE, Opportunistic Wireless Encryption)**: encrypts individual client sessions automatically on open guest networks without requiring a shared password.
+- **WPA3-Enterprise 192-bit mode**: raises cryptographic strength for regulated high-security environments.
+- **Transition mode**: allows WPA2 and WPA3 clients on one SSID during migration (bounded by the security level of WPA2 clients).
 
-### WPA3 improvements
+## Personal (PSK/SAE) vs Enterprise (802.1X / RADIUS) architecture
 
-- **SAE (Simultaneous Authentication of Equals)** replaces the PSK handshake in WPA3-Personal. It resists offline dictionary attacks, so a captured handshake does not let an attacker test passphrases freely.
-- **Protected Management Frames (PMF, 802.11w)** are required, which stops simple deauthentication attacks.
-- **Forward secrecy**: a later passphrase leak does not decrypt old captures.
-- **Enhanced Open (OWE)** gives encryption on open networks, without authentication, for guest and public access.
-- **WPA3-Enterprise** can use a 192-bit security mode for sensitive environments.
+In **Personal mode**, every client shares one key: revoking one departing employee requires rekeying every device. In **Enterprise mode (IEEE 802.1X)**, each user or device authenticates individually via an **EAP** method (**EAP-TLS** with mutual client+server certificates is strongest; **PEAP** protects username/password inside a server-certificate TLS tunnel):
 
-**Transition mode** lets a network accept both WPA2 and WPA3 clients for a time, with the weaker mode being the limit.
-
-### Guest and policy
-
-Guest SSIDs should be isolated: separate VLAN, no access to internal subnets, client isolation between guests, rate limits and a captive portal if you need acceptance of terms. Use OWE or a rotating passphrase where policy allows.
-
-## How it works in practice
-
-Proposed design:
-
-| SSID | Use | Security |
-|---|---|---|
-| CORP | Employees and managed laptops | WPA3-Enterprise (or WPA2-Enterprise with AES) with 802.1X and EAP-TLS, VLAN 20 |
-| IOT-LAB | Old scanners | WPA2-Personal with AES, a long random passphrase, own VLAN 40, firewall limits to the required servers only |
-| GUEST | Visitors | Enhanced Open or WPA3-Personal with a portal, VLAN 99, internet only |
-
-On the switch side the AP trunk or access port must carry the VLANs for the SSIDs. For a lightweight AP in local mode the AP tunnels everything to the controller and a single VLAN is enough for the port. In FlexConnect or autonomous modes the port is a trunk:
-
+```oca-walkthrough
+{
+  "id": "ccna-l-1-5c-8021x-flow",
+  "mode": "flow",
+  "title": "IEEE 802.1X / RADIUS Enterprise Wireless Authentication Flow",
+  "caption": "How Supplicant, Authenticator (AP/WLC), and Authentication Server (RADIUS) negotiate EAP-TLS credentials, assign a dynamic VLAN, and derive unique per-session encryption keys.",
+  "trademark": "Original OpenCert Academy instructional diagram based on IEEE 802.11 / 802.1X wireless security standards. Cisco and CCNA are registered trademarks of Cisco Systems, Inc.",
+  "nodes": [
+    { "id": "supp", "label": "Supplicant", "sub": "Client Laptop / Phone" },
+    { "id": "auth", "label": "Authenticator", "sub": "AP + WLC (Port Blocked)" },
+    { "id": "rad", "label": "Authentication Server", "sub": "RADIUS (UDP 1812/1813)" },
+    { "id": "vlan", "label": "Authorized VLAN", "sub": "Unique Session Key Active" }
+  ],
+  "edges": [
+    { "from": "supp", "to": "auth" },
+    { "from": "auth", "to": "rad" },
+    { "from": "rad", "to": "auth" },
+    { "from": "auth", "to": "vlan" }
+  ],
+  "steps": [
+    {
+      "active": ["supp", "auth"],
+      "label": "Step 1: Client associates; only EAP frames permitted",
+      "note": "The client (Supplicant) associates to the CORP SSID. The AP/WLC (Authenticator) keeps the controlled port closed to normal IP traffic, allowing only EAPOL authentication frames."
+    },
+    {
+      "active": ["auth", "rad"],
+      "label": "Step 2: Authenticator relays EAP inside RADIUS (UDP 1812)",
+      "note": "The WLC encapsulates the client's EAP identity and certificate/credential exchange into RADIUS packets sent to the Authentication Server over UDP 1812 (accounting uses UDP 1813)."
+    },
+    {
+      "active": ["rad", "auth"],
+      "label": "Step 3: RADIUS validates credentials and returns Access-Accept",
+      "note": "For EAP-TLS, both server and client verify certificates. On success, RADIUS sends Access-Accept plus optional attributes (such as dynamic VLAN 20) and session key material."
+    },
+    {
+      "active": ["supp", "vlan"],
+      "label": "Step 4: Per-session AES keys installed and data port opens",
+      "note": "Client and AP derive unique per-session encryption keys and unblock normal IP traffic into VLAN 20. Offboarding a user later simply disables their directory account or revokes their certificate."
+    }
+  ]
+}
 ```
+
+## Segmented SSID design and switch port configuration
+
+| SSID | Audience | Recommended security & segmentation |
+|---|---|---|
+| **`CORP`** | Staff & managed laptops | **WPA3-Enterprise** (or WPA2-Enterprise AES) + 802.1X **EAP-TLS**, VLAN 20 |
+| **`IOT-LAB`** | Legacy WPA2-only scanners | Separate SSID, **WPA2-Personal (AES-CCMP)** strong random key, isolated VLAN 40 + strict firewall ACL |
+| **`GUEST`** | Visitors | **Enhanced Open (OWE)** + captive portal, client isolation, Internet-only VLAN 99 |
+
+For FlexConnect or autonomous APs switching multiple SSIDs locally onto separate VLANs, configure the switch port as an **802.1Q trunk** with the AP's management VLAN as the **native VLAN**:
+
+```text
 SW1(config)# interface GigabitEthernet1/0/22
 SW1(config-if)# description AP-FLEX-LOBBY
 SW1(config-if)# switchport mode trunk
@@ -86,52 +119,26 @@ SW1(config-if)# switchport trunk native vlan 50
 SW1(config-if)# switchport trunk allowed vlan 20,40,50,99
 ```
 
-The RADIUS server is reached from the controller. For 802.1X problems read the RADIUS server log first: it shows the user, the EAP method, the certificate and the reason for rejection.
+### Separating authentication faults from DHCP/VLAN faults
 
-### How the 802.1X exchange runs
+- Client **never finishes associating/joining** -> authentication or cipher failure (wrong key, untrusted RADIUS certificate, WPA3-only mismatch on legacy client, EAP timeout). Check **RADIUS server logs first**.
+- Client **joins the SSID cleanly yet shows `169.254.x.x` (no IP)** -> wireless security **passed**; troubleshoot SSID-to-VLAN mapping, AP trunk allowed VLANs, or DHCP relay.
 
-1. The client associates to the SSID. The AP allows only EAP traffic from it at this point and blocks everything else.
-2. The AP asks the client for its identity and relays EAP messages to the RADIUS server inside RADIUS packets (UDP 1812 for authentication, UDP 1813 for accounting).
-3. The server and the client run the EAP method. With EAP-TLS both sides present certificates. With PEAP the server presents a certificate and the user sends a name and password inside the protected tunnel.
-4. The server returns Access-Accept, and can include attributes such as the VLAN to place the user in. The client and the AP then derive session keys and open the port for normal traffic.
-5. A failed step returns Access-Reject and the client never gets network access.
+:::predict Diagnose before checking: is this a RADIUS failure or a switch trunk failure?
+A new employee connects to `CORP` (WPA3-Enterprise), sees "Connected, No Internet," and receives `169.254.18.92`. RADIUS logs show `Access-Accept` returning `VLAN 20`.
+Wireless authentication **succeeded** completely. The fault is downstream at Layer 2/3: check whether VLAN 20 is allowed on the FlexConnect AP switch trunk (or WLC interface) and whether VLAN 20 has a working DHCP relay/scope.
+:::
 
-This is the same 802.1X model used on wired switch ports. The only difference is that on Wi-Fi the "port" is the association between the client and the AP.
+:::warning Common wireless security pitfalls on CCNA 200-301 v2.0
+- **Keeping WEP or WPA-TKIP enabled on a corporate SSID for one legacy device**: compromises the SSID and throttles modern Wi-Fi speeds; isolate legacy hardware on its own WPA2-AES SSID and firewalled VLAN.
+- **Confusing the three 802.1X roles**: Client = **Supplicant**, AP/WLC = **Authenticator**, RADIUS = **Authentication Server**.
+- **Relying on "Hide SSID" as a security control**: client probe requests and management frames expose hidden SSIDs trivially to any Wi-Fi scanner.
+- **Forgetting to validate the RADIUS server certificate in PEAP/EAP-TLS**: allows rogue evil-twin APs to harvest user credentials.
+- **Putting guest Wi-Fi in the employee VLAN**: always isolate guests on a dedicated VLAN with client-to-client isolation and firewall rules blocking RFC 1918 internal networks.
+:::
 
-### Choosing between methods
-
-| Requirement | Choice |
-|---|---|
-| A few trusted devices, simple setup | WPA3-Personal, or WPA2-Personal with a long random passphrase |
-| Per-user accountability and fast offboarding | WPA2 or WPA3-Enterprise with 802.1X |
-| Managed laptops with a certificate authority | EAP-TLS, the strongest common method |
-| Public guest access without a shared secret | Enhanced Open (OWE) with a captive portal |
-| Legacy devices that cannot do WPA3 | Own SSID, WPA2-Personal with AES, separate VLAN |
-
-### Client side evidence
-
-A client that joins but gets no IP address has passed authentication, and the fault is the VLAN or DHCP. A client that never joins has an authentication or encryption mismatch. In a client log look for the phrase that names the failure: wrong passphrase, certificate not trusted, no common cipher or EAP timeout.
-
-## Common pitfalls
-
-- **Leaving WEP or TKIP on for one old device.** One weak SSID is a way into the network. Isolate legacy devices on their own SSID and VLAN.
-- **Using WPA2-Personal for employees.** A shared passphrase leaves with every departing employee.
-- **Turning on WPA3-only and wondering why scanners drop.** Old clients need transition mode or their own SSID.
-- **Ignoring certificate trust in 802.1X.** Clients that do not trust the RADIUS server certificate fail or, worse, accept a rogue one.
-- **Hiding the SSID as a security measure.** It does not hide anything from a radio scanner.
-- **Putting guests in the user VLAN.** Segment by VLAN and firewall.
-
-## Exam focus
-
-- Match each protocol (open, WEP, WPA, WPA2, WPA3) to its encryption and its status.
-- Choose Personal or Enterprise for a requirement and name the supplicant, authenticator and authentication server.
-- Name the WPA3 features: SAE, PMF, OWE, forward secrecy.
-- Diagnose a join failure as an authentication or encryption mismatch rather than a DHCP or VLAN fault.
-
-## Summary
-
-- Wireless security covers authentication and encryption. WEP and TKIP are obsolete.
-- WPA2 with AES is acceptable. WPA3 adds SAE, mandatory PMF and OWE for open networks.
-- Personal mode shares one key. Enterprise mode uses 802.1X and RADIUS with per-user keys.
-- Isolate guests and legacy clients on separate SSIDs and VLANs.
-- A client that associates but has no IP address has a VLAN or DHCP problem, not a security mismatch.
+:::exam-lens CCNA 200-301 v2.0 objective 1.5 wireless security checklist
+- Compare Open, WEP (RC4, broken), WPA (TKIP, deprecated), WPA2 (AES-CCMP), and WPA3 (SAE, mandatory PMF 802.11w, forward secrecy, OWE, 192-bit Enterprise).
+- Identify the 802.1X roles (Supplicant, Authenticator, Authentication Server / RADIUS UDP 1812/1813) and compare EAP-TLS (mutual certificates) vs PEAP.
+- Design segmented SSIDs (`CORP`, `IOT-LAB`, `GUEST`) and distinguish join/EAP failures from post-association VLAN/DHCP failures.
+:::

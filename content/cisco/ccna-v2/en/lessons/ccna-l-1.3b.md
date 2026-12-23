@@ -29,132 +29,105 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Branch Address Plan: Fitting Six Subnets Into One `/24` Without Overlap
+A new branch office is allocated `192.168.40.0/24` and needs six distinct subnets: Users (100 hosts), Voice (50 phones), Servers (20 hosts), Management (10 devices), and two point-to-point router links (2 hosts each). Equal-sized fixed subnets would waste space and fail to fit all six. Using the **interesting-octet block-size method** and **Variable-Length Subnet Masking (VLSM)** lets you divide the `/24` cleanly, keep every block aligned, and still summarize the entire branch as one route at HQ.
+:::
 
-A company receives 192.168.40.0/24 for a new branch. The branch needs a user network with 100 hosts, a voice network with 50 phones, a server network with 20 hosts, a management network with 10 devices and two point-to-point router links. Your task is to divide the /24 so that nothing overlaps and all networks fit, and to document each range so the help desk can use it.
+## The 5-step interesting-octet method (works for ANY prefix)
 
-## What you need to know
+Forget converting every octet to binary under exam time pressure. Locate the **interesting octet** (the single octet where the mask is neither `255` nor `0`):
 
-### The method
+1. Identify the interesting octet and its decimal mask value (`M`).
+2. Compute **block size** = `256-M` (256 minus the interesting-octet mask).
+3. **Network ID**: largest multiple of the block size `<=` the host's value in that octet (zero out all octets to the right).
+4. **Broadcast address**: `(network ID + block size-1)` in the interesting octet (set all octets to the right to `255`).
+5. **Usable host range**: `network ID + 1` through `broadcast-1`.
 
-Subnetting is arithmetic on the **interesting octet**, the octet where the mask stops being 255 or 0. Follow these steps for any address and prefix:
+| Prefix | Last-octet mask | Block size | Usable hosts (`2^h` minus `2`) | Typical role |
+|---|---|---|---|---|
+| **`/24`** | `0` | `256` | `254` | Standard campus VLAN |
+| **`/25`** | `128` | `128` | `126` | Half-`/24` user floor |
+| **`/26`** | `192` | `64` | `62` | Voice VLAN / mid-size department |
+| **`/27`** | `224` | `32` | `30` | Small server subnet |
+| **`/28`** | `240` | `16` | `14` | Management / printer VLAN |
+| **`/29`** | `248` | `8` | `6` | DMZ / small router transit |
+| **`/30`** | `252` | `4` | `2` | Traditional WAN point-to-point link |
+| **`/31`** | `254` | `2` | **`2`** (RFC 3021) | Point-to-point router link (no network/broadcast) |
+| **`/32`** | `255` | `1` | `1` | Loopback interface / host route |
 
-1. Write the prefix. Find the interesting octet.
-2. The **block size** is 256 minus the mask value in that octet.
-3. The **network address** is the largest multiple of the block size that is less than or equal to the address in that octet.
-4. The **broadcast address** is the network address plus block size minus 1 (in that octet).
-5. **Usable range**: network plus 1 up to broadcast minus 1.
+### Worked non-`/24` examples (exam favorites)
 
-Useful mask table for the last octet:
+- **`172.16.45.200/20`**: mask `255.255.240.0`, interesting octet = **3rd**, block size = `256-240 = 16`. Multiples of 16: `0, 16, 32, 48`. `45` sits in `32..47`. Network = `172.16.32.0`, broadcast = `172.16.47.255`, usable = `172.16.32.1` to `172.16.47.254`.
+- **`10.77.130.255/18`**: mask `255.255.192.0`, interesting octet = **3rd**, block size = `256-192 = 64`. `130` sits in `128..191`. Network = `10.77.128.0`, broadcast = `10.77.191.255`. Notice **`10.77.130.255` is a completely valid usable host address**, NOT a broadcast. Always check the full prefix range, never just the last octet.
 
-| Prefix | Mask (last octet) | Block size | Usable hosts |
-|---|---|---|---|
-| /24 | 0 | 256 | 254 |
-| /25 | 128 | 128 | 126 |
-| /26 | 192 | 64 | 62 |
-| /27 | 224 | 32 | 30 |
-| /28 | 240 | 16 | 14 |
-| /29 | 248 | 8 | 6 |
-| /30 | 252 | 4 | 2 |
-| /31 | 254 | 2 | 2 (point-to-point, RFC 3021) |
-| /32 | 255 | 1 | single host |
+## Interactive VLSM subnetting workbench: verify the Voice `/26` block
 
-### Example 1: find the subnet of a host
+In the branch VLSM plan below, Users (`100` hosts) takes `192.168.40.0/25` (`.0` through `.127`), so Voice (`50` phones) starts immediately at `192.168.40.128/26`. Calculate its exact boundaries for IP phone `192.168.40.155/26`:
 
-Host 172.16.45.200/20. A /20 mask is 255.255.240.0. The interesting octet is the third. Block size is 256 minus 240, which is 16. Multiples of 16: 32, 48. The third octet is 45, so the network is 172.16.32.0. The broadcast is 172.16.47.255. Usable range is 172.16.32.1 to 172.16.47.254.
-
-### Example 2: how many subnets and hosts
-
-Borrowing bits from a /24 to get at least 6 subnets: 2^3 = 8, so borrow 3 bits and use /27. Each subnet has 2^5 minus 2, which is 30 usable hosts.
-
-### Variable-length subnet masks (VLSM)
-
-**VLSM** means using different prefix lengths inside one block so each subnet is sized for its need. Procedure:
-
-1. List subnets by size, largest first.
-2. Choose the smallest block that holds each requirement plus the two reserved addresses.
-3. Assign blocks in order, starting at the beginning of the address space, each aligned on its block size.
-4. Stop and check nothing overlaps.
-
-Aligning matters: a /26 must start on a multiple of 64.
-
-## How it works in practice
-
-The branch plan from 192.168.40.0/24.
-
-| Network | Hosts needed | Prefix chosen | Block | Network address | Usable range | Broadcast |
-|---|---|---|---|---|---|---|
-| Users | 100 | /25 (126) | 128 | 192.168.40.0 | .1 to .126 | .127 |
-| Voice | 50 | /26 (62) | 64 | 192.168.40.128 | .129 to .190 | .191 |
-| Servers | 20 | /27 (30) | 32 | 192.168.40.192 | .193 to .222 | .223 |
-| Management | 10 | /28 (14) | 16 | 192.168.40.224 | .225 to .238 | .239 |
-| Link A | 2 | /30 | 4 | 192.168.40.240 | .241 and .242 | .243 |
-| Link B | 2 | /30 | 4 | 192.168.40.244 | .245 and .246 | .247 |
-
-Free space remains from 192.168.40.248 to .255 for growth. Every block starts on a multiple of its size, and each ends where the next one starts.
-
-Apply the plan on the branch router. The SVI for users takes the first usable address as the gateway:
-
+```oca-lab
+{
+  "id": "ccna-l-1-3b-vlsm-subnet",
+  "type": "subnet",
+  "title": "Calculate VLSM Boundaries for Branch Voice Subnet 192.168.40.155/26",
+  "prompt": "Compute the dotted-decimal mask, network ID, broadcast address, and usable host count for the branch Voice VLAN containing phone 192.168.40.155/26.",
+  "trademark": "Illustrative IPv4 VLSM subnetting drill. Cisco and CCNA are registered trademarks of Cisco Systems, Inc.",
+  "cidr": "192.168.40.155/26",
+  "questions": [
+    { "field": "mask", "label": "Subnet mask (dotted decimal)", "answer": "255.255.255.192", "explain": "/26 borrows 2 bits in the fourth octet (128 + 64 = 192), giving a block size of 256 - 192 = 64." },
+    { "field": "network", "label": "Network address", "answer": "192.168.40.128", "explain": "Multiples of 64 are 0, 64, 128, 192. 155 sits inside 128..191, so the network ID is 192.168.40.128." },
+    { "field": "broadcast", "label": "Broadcast address", "answer": "192.168.40.191", "explain": "128 + 64 - 1 = 191 is the directed broadcast; usable phone IPs run .129 through .190." },
+    { "field": "hosts", "label": "Usable host addresses", "answer": "62", "explain": "A /26 leaves 6 host bits: 2^6 - 2 = 62 usable addresses (plenty for 50 IP phones)." }
+  ]
+}
 ```
+
+## Designing the complete branch VLSM plan (largest to smallest)
+
+Always allocate **largest subnet first** so every block lands naturally on a multiple of its own block size with zero gaps or overlaps:
+
+| Subnet | Needed | Prefix | Block | Network ID | Usable range | Broadcast |
+|---|---|---|---|---|---|---|
+| Users | 100 | `/25` (126) | 128 | `192.168.40.0` | `.1` to `.126` | `.127` |
+| Voice | 50 | `/26` (62) | 64 | `192.168.40.128` | `.129` to `.190` | `.191` |
+| Servers | 20 | `/27` (30) | 32 | `192.168.40.192` | `.193` to `.222` | `.223` |
+| Management | 10 | `/28` (14) | 16 | `192.168.40.224` | `.225` to `.238` | `.239` |
+| WAN Link A | 2 | `/30` (2) | 4 | `192.168.40.240` | `.241` to `.242` | `.243` |
+| WAN Link B | 2 | `/30` (2) | 4 | `192.168.40.244` | `.245` to `.246` | `.247` |
+| *Spare growth* | n/a | `/29` free | 8 | `192.168.40.248` | `.249` to `.254` | `.255` |
+
+Because every branch subnet lives contiguously inside `192.168.40.0/24`, HQ only needs a single summary route (`192.168.40.0/24`) instead of six separate entries. Apply and verify on branch router `BR1`:
+
+```text
 BR1(config)# interface Vlan10
-BR1(config-if)# description USERS
 BR1(config-if)# ip address 192.168.40.1 255.255.255.128
 BR1(config-if)# interface Vlan20
-BR1(config-if)# description VOICE
 BR1(config-if)# ip address 192.168.40.129 255.255.255.192
 BR1(config-if)# interface GigabitEthernet0/0/1
-BR1(config-if)# description LINK-A-TO-HQ
 BR1(config-if)# ip address 192.168.40.241 255.255.255.252
 BR1(config-if)# no shutdown
-```
 
-Verify:
-
-```
-BR1# show ip interface brief | include Vlan|Gi0/0/1
-Vlan10             192.168.40.1    YES manual up     up
-Vlan20             192.168.40.129  YES manual up     up
-GigabitEthernet0/0/1 192.168.40.241 YES manual up    up
 BR1# show ip route connected
 C        192.168.40.0/25 is directly connected, Vlan10
 C        192.168.40.128/26 is directly connected, Vlan20
 C        192.168.40.240/30 is directly connected, GigabitEthernet0/0/1
 ```
 
-Summarization is the other side of the same method. If a router at HQ must advertise the whole branch, it advertises 192.168.40.0/24 as a single route because the plan keeps all branch networks inside one aligned block. Plans that scatter small subnets across many blocks defeat summarization.
+On router-to-router links where both peers support **RFC 3021**, a **`/31`** (`255.255.255.254`) saves half the IP space by eliminating network/broadcast addresses and giving both addresses (`.240` and `.241`) to the two peers.
 
-### Example 3: the same method with a shorter prefix
+:::predict Verify before answering: is `10.77.130.0/18` a network address or a usable host IP?
+It is a **usable host IP**. For `/18` (mask `255.255.192.0`, 3rd-octet block size `64`), the subnet starts at `10.77.128.0` and ends at `10.77.191.255`. Both `10.77.130.0` and `10.77.130.255` lie well inside the usable host range `10.77.128.1..10.77.191.254`.
+:::
 
-Host 10.77.130.9/18. The mask is 255.255.192.0, so the interesting octet is the third and the block size is 256 minus 192, which is 64. Multiples of 64 are 0, 64, 128, 192. The third octet 130 sits in the block that starts at 128. The network is 10.77.128.0, the broadcast is 10.77.191.255, and the usable range is 10.77.128.1 to 10.77.191.254. That is 2^14 minus 2, which is 16,382 hosts. Notice that the broadcast address ends in .255 and the third octet is 191, so a host at 10.77.191.255 is the broadcast, not a host. A common exam trick is to give an address ending in .255 or .0 that is still a valid host because the prefix is shorter than /24. In 10.77.130.255/18 the address is a normal host. Always check the whole range, not only the last octet.
+:::warning Common subnetting and VLSM pitfalls on CCNA 200-301 v2.0
+- **Allocating small `/30` links first**: breaks power-of-two alignment for larger `/25` or `/26` blocks; always allocate **largest to smallest**.
+- **Starting a `/26` at `.32`**: invalid because `32` is not a multiple of block size `64` (valid `/26` boundaries are `.0, .64, .128, .192`).
+- **Rejecting `.0` or `.255` as unusable on prefixes shorter than `/24`**: in `/23`, `/20`, or `/18` subnets, intermediate `.0` and `.255` addresses are valid hosts.
+- **Forgetting to add 2 (network + broadcast) when sizing a host count**: 30 hosts fit in a `/27` (32 minus 2 = 30), whereas 31 hosts require a `/26` (`62`).
+- **Deploying `/31` without checking peer support**: legacy firewalls or appliances may reject `/31`; use `/30` unless RFC 3021 support is confirmed on both ends.
+:::
 
-### Point-to-point links
-
-For a link between two routers a /30 wastes two addresses. RFC 3021 allows a /31, which has no network or broadcast address and gives exactly two usable addresses. In IOS XE it is configured as `ip address 192.168.40.240 255.255.255.254`. Use it only when you have confirmed both ends support it.
-
-### Checking an overlap quickly
-
-Two prefixes overlap if one contains the other. 192.168.40.128/26 covers .128 to .191. A host at 192.168.40.150 belongs to Voice. If someone configures 192.168.40.150/27 elsewhere, the ranges overlap and routing becomes ambiguous.
-
-## Common pitfalls
-
-- **Starting small subnets first.** Placing the /30 links first blocks alignment of larger blocks. Allocate largest to smallest.
-- **Unaligned blocks.** A /26 at .32 is invalid, because .32 is not a multiple of 64.
-- **Forgetting growth.** Size for the next two years, not the day-one count.
-- **Using /31 where the platform or peer does not support it.** Check both ends. /30 is always safe on point-to-point links.
-- **Wrong gateway convention.** Pick the first or last usable address and keep it consistent in all subnets.
-- **Misreading the interesting octet.** For /20 it is the third octet, not the fourth.
-
-## Exam focus
-
-- Compute network, broadcast and usable range for a given address and prefix, also for prefixes shorter than /24.
-- Choose the smallest prefix that fits a host count.
-- Build a VLSM plan with no overlap from a requirements list.
-- Spot a configuration with a wrong mask or an address that is not usable (network or broadcast).
-
-## Summary
-
-- Block size is 256 minus the mask in the interesting octet. Networks start at multiples of it.
-- Usable hosts equal 2^h minus 2, except /31 links and /32 hosts.
-- VLSM assigns the largest subnets first and aligns each block.
-- A plan kept in one aligned block summarizes into a single route.
-- Check for overlap before you commit a plan to devices.
+:::exam-lens CCNA 200-301 v2.0 objective 1.3 VLSM & subnetting checklist
+- Compute mask, block size, network ID, broadcast address, and usable host range rapidly for any prefix (both `/24`..`/32` and `/9`..`/23`).
+- Select the smallest prefix that satisfies a required host or subnet count (`2^h` minus `2`, plus RFC 3021 `/31` point-to-point links).
+- Build non-overlapping, properly aligned VLSM plans from largest to smallest subnet and spot overlapping or invalid host/broadcast assignments.
+:::

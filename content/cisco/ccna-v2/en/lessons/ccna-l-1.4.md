@@ -33,148 +33,118 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Campus Dual-Stack Rollout: Assigning a Provider `/48` and Explaining Automatic `FE80::` Addresses
+Your ISP delegates `2001:db8:acad::/48` for the campus IPv6 rollout. Before you finish assigning VLAN prefixes, a junior engineer asks why every router interface already shows an `FE80::` address and why hosts never receive IPv6 default gateways until one global command is added. Mastering IPv6 compression, address scopes, `/64` subnetting, Neighbor Discovery, and IOS XE verification eliminates every common IPv6 deployment stall.
+:::
 
-Your provider delivers a /48 IPv6 prefix. The security team wants IPv6 enabled on the campus routers, and a junior engineer asks why every interface already has an address starting with FE80 before anyone configured anything. You must explain the address types, pick prefix sizes for VLANs and links, and show the addresses on a router.
+## IPv6 notation, compression rules, and standard prefix sizing
 
-## What you need to know
+An IPv6 address is **128 bits**, represented as eight 16-bit hexadecimal groups (`hextets`) separated by colons. Two strict rules shorten notation:
+1. **Omit leading zeros** inside any hextet (`0db8` -> `db8`, `0000` -> `0`). Never drop trailing zeros (`1000` stays `1000`).
+2. **Replace one contiguous run of all-zero hextets with `::`**, **at most once** per address (using `::` twice makes the number of missing groups ambiguous and is illegal).
 
-### Notation
+Example: `2001:0db8:0000:0000:0000:0000:0000:0001` compresses to **`2001:db8::1`**.
 
-An IPv6 address is 128 bits, written as eight groups of four hexadecimal digits separated by colons. Two rules shorten it:
-
-- Leading zeros in each group can be dropped.
-- One run of all-zero groups can be replaced by `::`, once per address.
-
-`2001:0db8:0000:0000:0000:0000:0000:0001` becomes `2001:db8::1`. The documentation prefix is 2001:db8::/32 (RFC 3849) and appears in examples.
-
-### Structure and prefix length
-
-The prefix length works like CIDR: `2001:db8:10:1::/64` says the first 64 bits are the network. Usual planning:
-
-| Prefix | Use |
-|---|---|
-| /32 | Typical allocation to a service provider or large organization |
-| /48 | Typical allocation to a site |
-| /64 | One LAN or VLAN. Always /64 for SLAAC |
-| /127 | Point-to-point links (some use /64 for simplicity) |
-| /128 | A single host or loopback |
-
-A /48 contains 65,536 subnets of /64, which is why IPv6 has no need for VLSM on LANs. Fix the subnet at /64 and number subnets in the fourth group.
-
-### Address types
-
-| Type | Prefix | Scope and use |
+| Standard prefix length | Bits remaining | Typical operational allocation |
 |---|---|---|
-| **Global unicast (GUA)** | 2000::/3 | Routable on the Internet, like a public IPv4 address |
-| **Link-local** | FE80::/10 | One link only, never routed. Used by neighbor discovery and routing protocol next hops |
-| **Unique local (ULA)** | FC00::/7 (in practice FD00::/8) | Private use inside an organization (RFC 4193) |
-| **Multicast** | FF00::/8 | One to many. Replaces broadcast |
-| **Loopback** | ::1/128 | The local host |
-| **Unspecified** | ::/128 | "No address yet" during startup |
-| **Anycast** | From the unicast space | Same address on several devices, nearest one answers |
+| **`/32`** | 96 | ISP / regional allocation |
+| **`/48`** | 80 | Enterprise campus site (`65,536` standard `/64` VLAN subnets) |
+| **`/56`** or **`/60`** | 72 or 68 | Small office / branch delegation (`256` or `16` `/64` subnets) |
+| **`/64`** | 64 | **Every standard LAN / VLAN** (mandatory for SLAAC) |
+| **`/127`** | 1 | Point-to-point router links (RFC 6164; many teams also use `/64`) |
+| **`/128`** | 0 | Single host or router loopback interface |
 
-IPv6 has **no broadcast**. Functions that used broadcast now use multicast, such as FF02::1 (all nodes), FF02::2 (all routers) and FF02::5 and FF02::6 (OSPF routers, DRs).
+Each hex digit equals **4 bits**: inside a `/60` delegation such as `2001:db8:acad:1230::/60`, the first 60 bits lock the first 15 hex digits, leaving the 16th hex digit (`0` through `f`) to form **16 `/64` subnets** (`1230::/64` to `123f::/64`).
 
-### Link-local addresses
+## IPv6 address types and Neighbor Discovery (no broadcast)
 
-Every IPv6-enabled interface gets a link-local address automatically, unless you configure one. It is valid only on that link, so the same address can exist on many interfaces. When you ping a link-local address you must name the interface because the address alone is ambiguous. Routers use the neighbor's link-local address as the next hop in routing protocols and in static routes on multi-access links.
+| Address type | Prefix / Value | Scope & role |
+|---|---|---|
+| **Global Unicast (GUA)** | **`2000::/3`** (`2xxx` or `3xxx`) | Globally routable Internet unicast (like public IPv4) |
+| **Link-Local** | **`FE80::/10`** | Single link only; **never routed**; auto-created on every IPv6 interface; used for ND and routing next hops |
+| **Unique Local (ULA)** | **`FC00::/7`** (in practice **`FD00::/8`**) | Internal private addressing (RFC 4193); not routed on public Internet |
+| **Multicast** | **`FF00::/8`** | One-to-many delivery; **completely replaces IPv4 broadcast** |
+| **Loopback** | **`::1/128`** | Local host stack (equivalent to `127.0.0.1`) |
+| **Unspecified** | **`::/128`** | "No address yet" during startup/DAD (`::/0` is default route) |
+| **Anycast** | Assigned from unicast space | Same IP on multiple servers; routing delivers to nearest instance |
 
-### Neighbor discovery
+Key well-known link-local multicast groups (`FF02::/16`):
+- **`FF02::1`**: all IPv6 nodes on the local link (replaces broadcast).
+- **`FF02::2`**: all IPv6 routers on the local link.
+- **`FF02::5` / `FF02::6`**: OSPFv3 all routers / DRs.
+- **`FF02::1:FFxx:xxxx`**: **solicited-node multicast**, built from the last 24 bits of a unicast address and used by **ICMPv6 Neighbor Discovery (RFC 4861)** (NS/NA messages replace IPv4 ARP; RS/RA messages deliver prefix and default gateway).
 
-IPv6 replaces ARP with **Neighbor Discovery (ND)** over ICMPv6 (RFC 4861). Neighbor Solicitation and Neighbor Advertisement resolve addresses. Router Solicitation and Router Advertisement tell hosts the prefix, the gateway and flags. Solicitations go to the **solicited-node multicast** address (FF02::1:FFxx:xxxx) built from the last 24 bits of the target address.
+## Interactive Cisco IOS XE CLI console: verify IPv6 interfaces and routes on `R1#`
 
-## How it works in practice
+Inspect IPv6 addressing and connected/local routes on campus router `R1#` after deploying `2001:db8:acad:10::1/64` on `Vlan10`:
 
-Plan the campus from 2001:db8:acad::/48. Use the fourth group as the subnet number:
-
-| Subnet | Prefix |
-|---|---|
-| Users VLAN 10 | 2001:db8:acad:10::/64 |
-| Voice VLAN 20 | 2001:db8:acad:20::/64 |
-| Servers VLAN 30 | 2001:db8:acad:30::/64 |
-| Router link | 2001:db8:acad:ff00::/127 |
-
-Enable IPv6 routing and configure an SVI:
-
+```oca-lab
+{
+  "id": "ccna-l-1-4-ipv6-cli",
+  "type": "terminal",
+  "title": "Verify IPv6 Interfaces, Link-Local Addresses, and Connected Routes on R1",
+  "prompt": "R1#",
+  "welcome": "Cisco IOS XE 17.9 Router R1 (lab console)\nSite prefix: 2001:db8:acad::/48. Global command 'ipv6 unicast-routing' is enabled.\nTry real IOS XE commands: show ipv6 interface brief, show ipv6 route connected, show ipv6 neighbors",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show ipv6 interface brief": "GigabitEthernet0/0/0   [up/up]\n    FE80::1\n    2001:DB8:ACAD:FF00::\nVlan10                 [up/up]\n    FE80::1\n    2001:DB8:ACAD:10::1\nVlan20                 [up/up]\n    FE80::A2B4:39FF:FE12:3402\n    2001:DB8:ACAD:20::1",
+    "show ipv6 int brief": "GigabitEthernet0/0/0   [up/up]\n    FE80::1\n    2001:DB8:ACAD:FF00::\nVlan10                 [up/up]\n    FE80::1\n    2001:DB8:ACAD:10::1\nVlan20                 [up/up]\n    FE80::A2B4:39FF:FE12:3402\n    2001:DB8:ACAD:20::1",
+    "show ipv6 route connected": "IPv6 Routing Table - default - 6 entries\nC   2001:DB8:ACAD:10::/64 [0/0]\n     via Vlan10, directly connected\nL   2001:DB8:ACAD:10::1/128 [0/0]\n     via Vlan10, receive\nC   2001:DB8:ACAD:20::/64 [0/0]\n     via Vlan20, directly connected\nL   2001:DB8:ACAD:20::1/128 [0/0]\n     via Vlan20, receive\nC   2001:DB8:ACAD:FF00::/127 [0/0]\n     via GigabitEthernet0/0/0, directly connected",
+    "show ipv6 route local": "L   2001:DB8:ACAD:10::1/128 [0/0]\n     via Vlan10, receive\nL   2001:DB8:ACAD:20::1/128 [0/0]\n     via Vlan20, receive\nL   FF00::/8 [0/0]\n     via Null0, receive",
+    "show ipv6 neighbors": "IPv6 Address                              Age Link-layer Addr State Interface\nFE80::2                                     1 0050.56a1.0099  REACH Gi0/0/0\n2001:DB8:ACAD:10::55                        0 0050.56a1.0011  REACH Vl10"
+  },
+  "tasks": [
+    {
+      "prompt": "Display every IPv6-enabled interface alongside its FE80:: link-local and GUA addresses",
+      "accept": ["^show\\s+ipv6\\s+int(erface)?\\s+brief$"],
+      "hint": "Run: show ipv6 interface brief",
+      "success": "Verified both FE80:: link-local (notice FE80::1 can safely repeat on Gi0/0/0 and Vlan10) and 2001:DB8:ACAD:: GUA addresses."
+    },
+    {
+      "prompt": "Verify directly connected /64 prefixes and /128 local host routes in the IPv6 RIB",
+      "accept": ["^show\\s+ipv6\\s+route\\s+connected$"],
+      "hint": "Run: show ipv6 route connected",
+      "success": "Confirmed C (/64 connected) and L (/128 local) entries for Vlan10, Vlan20, and the /127 uplink."
+    },
+    {
+      "prompt": "Inspect the ICMPv6 Neighbor Discovery cache (IPv6 replacement for ARP)",
+      "accept": ["^show\\s+ipv6\\s+neighbors$"],
+      "hint": "Run: show ipv6 neighbors",
+      "success": "Verified REACHable Layer 2 MAC mappings learned via ICMPv6 Neighbor Solicitation / Advertisement."
+    }
+  ]
+}
 ```
+
+## Enabling IPv6 forwarding and manual link-local addresses
+
+On Cisco IOS XE, configuring `ipv6 address` on an interface is **not** enough to turn the device into an IPv6 router: you must enable **`ipv6 unicast-routing`** globally so the router forwards IPv6 packets and sends ICMPv6 Router Advertisements (RAs):
+
+```text
 R1(config)# ipv6 unicast-routing
 R1(config)# interface Vlan10
 R1(config-if)# ipv6 address 2001:db8:acad:10::1/64
-R1(config-if)# no shutdown
-R1(config-if)# end
-```
-
-Verify:
-
-```
-R1# show ipv6 interface brief
-Vlan10                 [up/up]
-    FE80::A2B4:39FF:FE12:3400
-    2001:DB8:ACAD:10::1
-GigabitEthernet0/0/0   [up/up]
-    FE80::A2B4:39FF:FE12:3401
-    2001:DB8:ACAD:FF00::
-```
-
-Two things to read. First, each interface has a link-local address (FE80::...) in addition to the global one. Second, `ipv6 unicast-routing` is what makes the device a router: it enables forwarding and sends Router Advertisements. Without it the device acts as a host and does not forward packets.
-
-You can set the link-local address by hand to make it readable:
-
-```
 R1(config-if)# ipv6 address FE80::1 link-local
+R1(config-if)# no shutdown
 ```
 
-Ping a neighbor's link-local address. IOS XE asks for the output interface because the address alone does not say which link to use:
+Because link-local addresses are valid only on a single link, reusing `FE80::1` on every router interface makes default gateways easy to read, and pinging any `FE80::` neighbor requires specifying the **exit interface** (`Output Interface: GigabitEthernet0/0/0`).
 
-```
-R1# ping FE80::2
-Output Interface: GigabitEthernet0/0/0
-```
+:::predict Diagnose before checking: why are LAN hosts failing to receive Router Advertisements?
+An engineer assigns `ipv6 address 2001:db8:acad:10::1/64` to `Vlan10` (`up/up`) on a fresh IOS XE router, yet clients on VLAN 10 never learn a global address or default gateway.
+The global command **`ipv6 unicast-routing`** was omitted. Without it, IOS XE behaves as an IPv6 host: it refuses to forward packets between interfaces and does **not** transmit ICMPv6 Router Advertisements.
+:::
 
+:::warning Common IPv6 addressing pitfalls on CCNA 200-301 v2.0
+- **Forgetting `ipv6 unicast-routing`**: interfaces show `[up/up]` with valid GUAs, yet forwarding and Router Advertisements remain disabled.
+- **Using `::` twice in one address (`2001:db8::1::5`)**: syntax error; `::` may appear at most **once**.
+- **Deploying a LAN subnet longer than `/64` (such as `/80` or `/96`)**: breaks SLAAC, which requires a 64-bit interface ID.
+- **Pinging an `FE80::` link-local address without specifying the egress interface**: ambiguous because `FE80::/10` exists on every link.
+- **Treating `FC00::/7` / `FD00::/8` ULA addresses as globally routable**: ULAs are private internal addresses analogous to RFC 1918.
+:::
 
-### Reading an address
-
-`2001:db8:acad:10::1/64`: network is `2001:db8:acad:10::` (first 64 bits), host part is `::1`. To find if two addresses share a /64, compare the first four groups.
-
-### Prefix lengths that are not on a group boundary
-
-Prefixes such as /56 or /60 appear in provider delegations. Each hexadecimal digit is 4 bits, so a /60 ends in the middle of the fourth group. Take 2001:db8:acad:1230::/60. The first 60 bits cover three full groups and the first digit of the fourth group, so the subnets inside it differ in the last hexadecimal digit of the fourth group: 2001:db8:acad:1230::/64 through 2001:db8:acad:123f::/64, sixteen /64 subnets. A /56 gives the last two digits of the fourth group, 256 subnets. When you split a prefix, count the bits you borrow in hex digits and write them in the right group.
-
-### Checking the routing table
-
-Connected and local routes appear for each address you configure. In IPv6 the routing table shows both the /64 and a /128 for the router's own address.
-
-```
-R1# show ipv6 route connected
-C   2001:DB8:ACAD:10::/64 [0/0]
-     via Vlan10, directly connected
-L   2001:DB8:ACAD:10::1/128 [0/0]
-     via Vlan10, receive
-```
-
-The code C is the connected network and L is the local address. A missing C route means the interface is down or has no address.
-
-## Common pitfalls
-
-- **Forgetting `ipv6 unicast-routing`.** The router has addresses but does not forward IPv6 or send Router Advertisements.
-- **Using prefixes other than /64 on LANs that use SLAAC.** SLAAC needs a 64-bit interface identifier.
-- **Compressing `::` twice.** Only one run of zeros can be replaced.
-- **Pinging a link-local address without the interface.** It fails because the link is unknown.
-- **Expecting IPv6 broadcast.** Use the all-nodes multicast address FF02::1 when you need to reach every host on a link.
-- **Treating ULA as routable on the Internet.** It is private, like RFC 1918.
-
-## Exam focus
-
-- Identify an address type from its first bits (2000::/3, FE80::/10, FC00::/7, FF00::/8).
-- Expand and compress addresses correctly and find the network portion for a given prefix length.
-- Choose prefix sizes: /64 for LANs, /48 per site, /127 or /64 for links.
-- Verify addresses with `show ipv6 interface brief` and explain the role of `ipv6 unicast-routing`.
-
-## Summary
-
-- IPv6 addresses are 128 bits. Drop leading zeros and replace one run of zeros with `::`.
-- LANs use /64. A /48 site gets 65,536 of them.
-- Link-local addresses are automatic and never routed. Global unicast addresses start with 2000::/3. ULA is FC00::/7.
-- Multicast replaces broadcast. Neighbor Discovery replaces ARP.
-- `ipv6 unicast-routing` turns the device into an IPv6 router.
+:::exam-lens CCNA 200-301 v2.0 objective 1.4 IPv6 addressing checklist
+- Compress and expand 128-bit IPv6 addresses accurately (dropping leading zeros and using `::` at most once) and calculate `/64` counts inside `/48`, `/56`, and `/60` delegations.
+- Classify GUA (`2000::/3`), Link-Local (`FE80::/10`), ULA (`FC00::/7`), Multicast (`FF00::/8`, `FF02::1`, `FF02::2`, `FF02::1:FFxx:xxxx`), Loopback (`::1`), Unspecified (`::`), and Anycast.
+- Configure `ipv6 unicast-routing` and interface addresses, and verify via `show ipv6 interface brief`, `show ipv6 route connected`, and `show ipv6 neighbors`.
+:::

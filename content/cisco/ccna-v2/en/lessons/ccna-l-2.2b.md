@@ -29,52 +29,31 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Hospital Wing Deployment: Four Completely Different Edge Devices on One Access Switch
+In one maintenance window, a hospital floor switch must onboard local-mode lightweight APs, a FlexConnect branch AP, a dual-NIC hypervisor host carrying three clinical VLANs, and legacy IoT infusion-pump monitors. Applying one generic access-port template breaks either the FlexConnect SSIDs or the hypervisor VMs, while leaving IoT sensors unsegmented violates clinical security policy.
+:::
 
-A hospital floor gets three new device types in one week: wireless access points managed by a controller, a hypervisor host for local systems, and a batch of IoT sensors for infusion pumps and badges. Each needs a different port. The security team insists that no sensor port may be able to reach the clinical servers directly and that no port may be left in the default VLAN.
+## Matching Cisco switchport templates to every edge device role
 
-## What you need to know
-
-### One port type per device role
-
-| Device | Port mode | VLANs | Typical extras |
+| Edge device category | Switchport mode | Required VLANs | Mandatory extras & guardrails |
 |---|---|---|---|
-| Desktop, printer | Access | One data VLAN | PortFast, BPDU guard, port security |
-| IP phone with PC | Access with voice VLAN | Data and voice | PortFast, PoE, QoS trust |
-| IoT sensor | Access | A separate IoT VLAN | PortFast, port security with a small limit, storm control |
-| **Lightweight AP, local mode** | Access | One management VLAN | PortFast, PoE. User traffic is tunneled to the controller |
-| **Lightweight AP, FlexConnect or autonomous AP** | Trunk | Management plus the SSID VLANs | PortFast trunk, PoE, native VLAN set |
-| **Hypervisor host** | Trunk (often a port channel) | All VM VLANs | PortFast trunk, LACP or load balancing by the hypervisor |
-| **Network appliance** (firewall, load balancer, controller) | Trunk or routed, often LACP | As designed | Matching LACP, jumbo frames if needed |
+| **Desktop / printer** | Static Access | 1 Data VLAN | `portfast`, `bpduguard`, Port Security |
+| **IP phone + PC** | Static Access + Voice | Data (untagged) + Voice (tagged) | `portfast`, `bpduguard`, PoE, CDP/LLDP-MED |
+| **IoT sensor / medical device** | Static Access | **Dedicated isolated IoT VLAN** | `portfast`, `bpduguard`, `port-security max 1`, `storm-control`, strict L3 ACL |
+| **Lightweight AP (Local Mode)** | **Static Access** | **1 AP Management VLAN** | `portfast`, PoE+ (`power inline auto`); all SSIDs tunnel via **CAPWAP** to WLC |
+| **Lightweight AP (FlexConnect) / Autonomous AP** | **802.1Q Trunk** | **Native = AP Mgmt** + allowed SSID VLANs | `spanning-tree portfast trunk`, PoE+, exact native VLAN match |
+| **Hypervisor host (ESXi/Hyper-V/KVM)** | **802.1Q Trunk** (often LACP Po) | **Identical cluster VM VLANs** | `spanning-tree portfast trunk`, **NO `port-security max 1`** |
+| **Network appliance (Firewall / WLC / LB)** | Trunk or Routed (often LACP) | Per appliance architecture | Matching LACP mode, identical allowed/native VLANs, MTU/jumbo if needed |
 
-### Access points
+### Why Local Mode APs vs FlexConnect APs use different switchports
 
-A **controller-based** AP builds a CAPWAP tunnel to its wireless LAN controller. In **local mode** all client traffic goes through the tunnel to the controller, so the AP only needs one VLAN for itself: an access port. The controller places clients in VLANs. In **FlexConnect** mode (or a standalone AP with several SSIDs), client traffic is switched locally at the AP and tagged, so the port must be a trunk with the SSID VLANs allowed and a native VLAN that matches the AP management VLAN.
+- **Local-Mode Lightweight AP**: tunnels 100% of client traffic inside **CAPWAP** straight back to the Wireless LAN Controller (WLC), where the WLC maps clients onto their VLANs. Therefore the access switch port only ever sees the AP's own IP in the **AP Management VLAN** -> configure a simple **access port**.
+- **FlexConnect (local switching) or Autonomous AP**: bridges wireless client frames directly onto the local switch tagged with each SSID's VLAN while keeping AP management untagged -> configure an **802.1Q trunk** with `switchport trunk native vlan <mgmt>` and `switchport trunk allowed vlan <mgmt,ssid1,ssid2>`.
 
-The AP needs DHCP and a way to find the controller: DHCP option 43, a DNS name, or a statically configured address.
+## Complete multi-role Catalyst configuration on `SW-H2`
 
-### Virtualized hosts
-
-A hypervisor host connects one or more uplinks carrying all VM VLANs (see the hypervisor lesson). Settings to remember:
-
-- Trunk with an allowed VLAN list that matches every host in the cluster.
-- `spanning-tree portfast trunk` so the port forwards immediately and VM tools do not time out.
-- A port channel only if the host is configured for LACP. Otherwise use separate ports and let the hypervisor balance by virtual port.
-- No port security with a low MAC limit, because the port learns every VM.
-
-### Network appliances
-
-Firewalls, load balancers and wireless controllers often use trunks or routed ports and often use LACP for capacity. Configure both sides identically: LACP mode, VLAN list and native VLAN. Some appliances want the switch ports as access ports in a single VLAN (for a management port). Read the appliance design guide for the mode.
-
-### IoT and printers
-
-IoT devices are often old, cannot be patched and cannot run security software. Keep them in their own VLAN with firewall rules that allow only the traffic they need. Add port-level limits with port security (small maximum, a violation mode of restrict or shutdown) and storm control to stop a faulty device from flooding the VLAN.
-
-## How it works in practice
-
-Three ports on the hospital floor switch.
-
-```
+```text
+! 1. Local-Mode Lightweight AP (single VLAN via CAPWAP)
 SW-H2(config)# interface GigabitEthernet1/0/10
 SW-H2(config-if)# description AP-LOCAL-H2-01
 SW-H2(config-if)# switchport mode access
@@ -82,6 +61,7 @@ SW-H2(config-if)# switchport access vlan 50
 SW-H2(config-if)# spanning-tree portfast
 SW-H2(config-if)# power inline auto
 
+! 2. FlexConnect AP (trunk with native management VLAN 50 + local SSID VLANs 60,70)
 SW-H2(config)# interface GigabitEthernet1/0/11
 SW-H2(config-if)# description AP-FLEX-H2-02
 SW-H2(config-if)# switchport mode trunk
@@ -90,6 +70,7 @@ SW-H2(config-if)# switchport trunk allowed vlan 50,60,70
 SW-H2(config-if)# spanning-tree portfast trunk
 SW-H2(config-if)# power inline auto
 
+! 3. Isolated IoT Medical Sensor (strict MAC cap + broadcast storm control)
 SW-H2(config)# interface GigabitEthernet1/0/12
 SW-H2(config-if)# description IOT-PUMP-ROOM-14
 SW-H2(config-if)# switchport mode access
@@ -100,71 +81,48 @@ SW-H2(config-if)# switchport port-security
 SW-H2(config-if)# switchport port-security maximum 1
 SW-H2(config-if)# switchport port-security violation restrict
 SW-H2(config-if)# storm-control broadcast level 5.00
-```
 
-The hypervisor host gets a two-port bundle, using the pattern from the EtherChannel lesson:
-
-```
-SW-H2(config)# interface range GigabitEthernet1/0/20, GigabitEthernet1/0/21
+! 4. Hypervisor Cluster Host (LACP trunk carrying identical cluster VLANs, NO max-1 MAC cap)
+SW-H2(config)# interface range GigabitEthernet1/0/20 - 21
 SW-H2(config-if-range)# switchport mode trunk
 SW-H2(config-if-range)# switchport trunk allowed vlan 110,120,130
 SW-H2(config-if-range)# spanning-tree portfast trunk
 SW-H2(config-if-range)# channel-group 5 mode active
 ```
 
-Verify the assignments and the learned addresses in one view each:
+Verify every role and confirm no unused ports remain active in VLAN 1 (unused ports should be placed in `shutdown` inside a blackhole/parking VLAN):
 
-```
+```text
 SW-H2# show interfaces status
 Port      Name              Status       Vlan   Duplex Speed Type
 Gi1/0/10  AP-LOCAL-H2-01    connected    50     a-full a-1000 10/100/1000BaseTX
 Gi1/0/11  AP-FLEX-H2-02     connected    trunk  a-full a-1000 10/100/1000BaseTX
 Gi1/0/12  IOT-PUMP-ROOM-14  connected    80     a-full a-100  10/100/1000BaseTX
 Po5       HYP-HOST-3        connected    trunk  a-full a-2000
-
-SW-H2# show port-security interface GigabitEthernet1/0/12
-Port Security              : Enabled
-Port Status                : Secure-up
-Violation Mode             : Restrict
-Maximum MAC Addresses      : 1
-Total MAC Addresses        : 1
 ```
 
-A real audit would also check that no access port remains in VLAN 1 and that unused ports are shut down and parked in an unused VLAN:
+### 4-step checklist when a new AP fails to join its WLC
 
-```
-SW-H2# show interfaces status | include  1
-```
+1. **PoE & VLAN**: confirm `Oper: on` in `show power inline` and matching management VLAN.
+2. **DHCP lease**: confirm the AP received an IP, mask, and gateway on VLAN 50.
+3. **WLC reachability**: verify routing and UDP 5246/5247 (CAPWAP) firewall rules between VLAN 50 and the WLC.
+4. **WLC discovery**: verify DHCP **Option 43**, DNS (`CISCO-CAPWAP-CONTROLLER`), or static WLC IP on the AP.
 
-### If the AP does not join the controller
+:::predict Diagnose before checking: why does the FlexConnect AP join the WLC fine, yet clients on the Guest SSID (VLAN 70) get `169.254.x.x`?
+An engineer configured `Gi1/0/11` as `switchport mode access` in VLAN 50 instead of a trunk.
+Because the AP's untagged management traffic sits in VLAN 50, the AP boots and registers with the WLC normally. However, when FlexConnect tags Guest client frames with **VLAN 70**, the access port drops every tagged frame. Switching `Gi1/0/11` to an 802.1Q trunk with `native vlan 50` and `allowed vlan 50,60,70` fixes Guest Wi-Fi immediately.
+:::
 
-1. The port gives power (`show power inline`) and the AP is on the right VLAN.
-2. The AP gets an address from DHCP in that VLAN (`show ip dhcp snooping binding` or the DHCP server).
-3. The AP can reach the controller: routing and any firewall between the management VLAN and the controller.
-4. The AP has a controller address from DHCP option 43 or DNS.
+:::warning Common edge-role configuration pitfalls on CCNA 200-301 v2.0
+- **Putting a FlexConnect or autonomous multi-SSID AP on an access port**: management works while locally switched SSID VLANs drop silently.
+- **Putting `switchport port-security maximum 1` on a hypervisor trunk**: shuts down the host uplink as soon as the second VM sends traffic.
+- **Placing unpatchable IoT devices in the corporate user VLAN**: gives a compromised sensor direct Layer 2 access to employee laptops.
+- **Leaving unused access ports `no shutdown` in VLAN 1**: always `shutdown` unused jacks and assign them to an unused parking VLAN.
+- **Enabling LACP on switch ports toward a hypervisor configured for static NIC teaming (route based on originating virtual port)**: LACP requires matching 802.3ad LACP on the hypervisor vSwitch/vDS.
+:::
 
-Only after these checks does the AP image or licensing matter.
-
-## Common pitfalls
-
-- **Access port for a FlexConnect AP.** Only the management VLAN works, and SSIDs mapped to other VLANs fail.
-- **Mismatched native VLAN on an AP trunk.** The AP management traffic lands in the wrong VLAN.
-- **Port security with maximum 1 on a hypervisor port.** The port shuts down when the second VM appears.
-- **IoT devices in the user VLAN.** One compromised sensor then reaches the user network.
-- **Leaving unused ports active in VLAN 1.** Shut them and move them to an unused VLAN.
-- **Not allowing the VM VLANs on every cluster port.** Migration moves a VM to a host that cannot reach its VLAN.
-
-## Exam focus
-
-- Choose access, trunk or port channel for each device type and name the VLANs it needs.
-- Distinguish local mode and FlexConnect AP ports.
-- Know which security features fit each port type and which break a virtualization host.
-- Verify with `show interfaces status`, `show interfaces trunk`, `show port-security` and `show power inline`.
-
-## Summary
-
-- Match the port mode to the device: access for single-VLAN devices, trunk for devices that carry several.
-- Local-mode APs use access ports. FlexConnect and autonomous APs use trunks.
-- Hypervisor hosts need identical trunks on every cluster port and no tight MAC limits.
-- IoT devices belong in their own VLAN with port-level limits.
-- Always set the VLAN, shut unused ports and verify with show commands.
+:::exam-lens CCNA 200-301 v2.0 objective 2.2 multi-role edge port checklist
+- Select access vs 802.1Q trunk vs LACP Port-Channel for Local-Mode APs, FlexConnect/Autonomous APs, hypervisor hosts, appliances, and IoT sensors.
+- Apply role-appropriate safeguards (`portfast`, `portfast trunk`, `bpduguard`, `port-security`, `storm-control`, PoE+, unused port parking) without breaking multi-MAC hosts.
+- Troubleshoot AP WLC-join failures (PoE -> DHCP -> routing/CAPWAP -> Option 43/DNS) using `show interfaces status`, `show power inline`, and `show port-security interface`.
+:::

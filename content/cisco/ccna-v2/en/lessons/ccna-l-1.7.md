@@ -29,60 +29,83 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Warehouse Cutover Alert: New VLAN 40 Scanners Stuck on `169.254.x.x`
+Warehouse VLAN 40 (`10.40.0.0/24`) just came online, yet every barcode scanner boots with a `169.254.x.x` APIPA address. The corporate DHCP server (`10.10.10.5`) lives in the central data center across a Layer 3 router boundary, and `Vlan40` has no relay configured. Meanwhile, a small branch router acting as its own DHCP server reports IP conflicts after someone gave a printer a static IP inside the dynamic pool.
+:::
 
-A new VLAN 40 for warehouse scanners goes live and the scanners show 169.254 addresses. The DHCP server sits in the data center on a different subnet. The switch has an SVI for VLAN 40 but nobody configured a relay. Another time, a small branch router acts as the DHCP server and runs out of addresses because a printer was given a static address inside the pool.
+## The 4-step DORA exchange and cross-subnet DHCP relay (`giaddr`)
 
-## What you need to know
+DHCPv4 (RFC 2131) uses **UDP port 67** (server and relay) and **UDP port 68** (client). Because a newly booted client broadcasts `DHCPDISCOVER` to `255.255.255.255` and **routers never forward Layer 3 broadcasts**, any remote DHCP server requires a **DHCP relay agent (`ip helper-address`)** on the client's gateway interface:
 
-### The DORA exchange
-
-DHCP (RFC 2131) uses UDP port 67 for servers and relays and port 68 for clients. A client with no address goes through four steps:
-
-| Step | Message | Direction | Notes |
-|---|---|---|---|
-| **D**iscover | DHCPDISCOVER | Client to broadcast | Looks for any server |
-| **O**ffer | DHCPOFFER | Server to client | Proposed address, mask, lease, options |
-| **R**equest | DHCPREQUEST | Client to broadcast | Accepts one offer, which also tells other servers |
-| **A**cknowledge | DHCPACK | Server to client | Confirms the lease |
-
-Because Discover is a broadcast, it does not cross a router. If the server is on another subnet, a **relay agent** on the router interface converts the broadcast to a unicast aimed at the server. The relay puts its own interface address into the **giaddr** field, so the server knows which pool to use.
-
-### Options and lease
-
-The server sends configuration as options, such as default gateway (option 3), DNS servers (6), domain name (15), lease time (51), and others for special devices (for example option 150 for IP phone provisioning and option 43 for access points to find a controller). The lease is renewed at half the lease time (T1) and rebinding starts at 87.5 percent (T2). On IOS the default lease is one day.
-
-### Configuring the IOS server
-
-A router or Layer 3 switch can be a DHCP server:
-
-- `ip dhcp excluded-address` removes addresses from the pool, such as the gateway, servers and printers with static addresses.
-- `ip dhcp pool NAME` defines the network, default router, DNS and lease.
-
-### Configuring the relay
-
-`ip helper-address <server>` on the client-facing interface forwards DHCP broadcasts as unicast. By default the command also forwards several other UDP broadcasts (such as TFTP, DNS, NetBIOS and TACACS). If you only need DHCP, consider limiting the forwarded protocols with `no ip forward-protocol udp <port>` globally. The relay option 82 (RFC 3046) lets the relay add information about the port or circuit, which some servers use for policy.
-
-### DHCP client on a router
-
-An IOS interface can be a client: `ip address dhcp`. This is common on a branch router that gets its WAN address from a provider.
-
-## How it works in practice
-
-Warehouse VLAN 40, with the DHCP server 10.10.10.5 in the data center:
-
+```oca-walkthrough
+{
+  "id": "ccna-l-1-7-dhcp-dora-flow",
+  "mode": "flow",
+  "title": "Relayed DHCPv4 DORA Exchange Across a Layer 3 Router",
+  "caption": "Watch how ip helper-address on Vlan40 converts a local broadcast DHCPDISCOVER into a unicast packet carrying giaddr=10.40.0.1 so the remote server selects the exact 10.40.0.0/24 scope.",
+  "trademark": "Original OpenCert Academy instructional diagram based on RFC 2131 DHCPv4 and Cisco IOS XE relay behavior. Cisco and CCNA are registered trademarks of Cisco Systems, Inc.",
+  "nodes": [
+    { "id": "cli", "label": "Scanner (VLAN 40)", "sub": "0.0.0.0 -> UDP 68" },
+    { "id": "rel", "label": "SW-CORE SVI Vlan40", "sub": "10.40.0.1 + helper-address" },
+    { "id": "srv", "label": "DHCP Server", "sub": "10.10.10.5 (UDP 67)" },
+    { "id": "lease", "label": "Active Lease", "sub": "10.40.0.37/24 + GW + DNS" }
+  ],
+  "edges": [
+    { "from": "cli", "to": "rel" },
+    { "from": "rel", "to": "srv" },
+    { "from": "srv", "to": "rel" },
+    { "from": "rel", "to": "lease" }
+  ],
+  "steps": [
+    {
+      "active": ["cli", "rel"],
+      "label": "1. D - Discover (Broadcast on VLAN 40)",
+      "note": "Client sends DHCPDISCOVER from 0.0.0.0 (UDP 68) to 255.255.255.255 (UDP 67). Without a relay, the router SVI would drop this broadcast."
+    },
+    {
+      "active": ["rel", "srv"],
+      "label": "2. Relay converts to Unicast & stamps giaddr = 10.40.0.1",
+      "note": "ip helper-address 10.10.10.5 rewrites dst IP to 10.10.10.5, sets src IP and the giaddr field to 10.40.0.1, so the server knows to allocate from the 10.40.0.0/24 pool."
+    },
+    {
+      "active": ["srv", "rel"],
+      "label": "3. O - Offer returned to relay (10.40.0.1)",
+      "note": "DHCP server checks giaddr, picks free address 10.40.0.37 + options (Option 3 gateway, Option 6 DNS, Option 51 lease), and unicasts DHCPOFFER back to 10.40.0.1, which delivers it onto VLAN 40."
+    },
+    {
+      "active": ["cli", "lease"],
+      "label": "4. R & A - Request (Broadcast) -> Acknowledge (Lease active)",
+      "note": "Client broadcasts DHCPREQUEST accepting 10.40.0.37 (informing any other DHCP servers it declined theirs); server confirms with DHCPACK. Renewal begins at 50% lease (T1) and rebind at 87.5% (T2)."
+    }
+  ]
+}
 ```
+
+Key DHCPv4 options to know for CCNA:
+- **Option 3**: Default router (gateway)
+- **Option 6**: DNS servers
+- **Option 15**: DNS domain name
+- **Option 43**: Wireless AP discovery of WLC IP
+- **Option 51**: Lease time (Cisco IOS default = **1 day**; T1 renew = **50%**, T2 rebind = **87.5%**)
+- **Option 82** (RFC 3046): Relay Agent Information (switch port/circuit ID)
+- **Option 150**: Cisco IP phone TFTP server IP
+
+## Configuring Cisco IOS XE as Relay, Server, and Client
+
+### 1. DHCP Relay (`ip helper-address` on the client-facing SVI)
+
+```text
 SW-CORE(config)# interface Vlan40
 SW-CORE(config-if)# ip address 10.40.0.1 255.255.255.0
 SW-CORE(config-if)# ip helper-address 10.10.10.5
 SW-CORE(config-if)# no shutdown
 ```
 
-The DHCP server needs a scope for 10.40.0.0/24 with router 10.40.0.1. The server picks that scope because of the giaddr value 10.40.0.1 in the relayed Discover.
+Note that `ip helper-address` forwards **eight** default UDP broadcast services (including DHCP 67/68, TFTP 69, DNS 53, NetBIOS 137/138, TACACS 49, Time 37); harden unused ports with `no ip forward-protocol udp <port>` if security policy requires DHCP-only forwarding.
 
-For the branch router that serves its own users:
+### 2. IOS XE Local DHCP Server (Exclusions FIRST, then Pool)
 
-```
+```text
 BR1(config)# ip dhcp excluded-address 192.168.40.1 192.168.40.20
 BR1(config)# ip dhcp pool USERS
 BR1(dhcp-config)# network 192.168.40.0 255.255.255.0
@@ -92,85 +115,46 @@ BR1(dhcp-config)# domain-name corp.example
 BR1(dhcp-config)# lease 3
 ```
 
-`lease 3` is three days. Now verify:
+For static printer reservations without risking pool conflicts, create a **manual host binding** (`host 192.168.40.15 255.255.255.0` + `hardware-address` or `client-identifier`). To make a router WAN interface acquire its own IP via DHCP, configure **`ip address dhcp`** on that interface.
 
-```
+### 3. Essential verification & conflict diagnostics
+
+```text
 BR1# show ip dhcp binding
 IP address      Client-ID/Hardware address   Lease expiration        Type
 192.168.40.21   0100.1a2b.3c4d.5e            Dec 02 2026 08:14 AM    Automatic
-192.168.40.22   0100.5056.a100.01            Dec 02 2026 09:02 AM    Automatic
 
 BR1# show ip dhcp pool USERS
-Pool USERS :
- Utilization mark (high/low)    : 100 / 0
- Subnet size (first/next)       : 0 / 0
- Total addresses                : 254
- Leased addresses               : 2
- Excluded addresses             : 20
- Pending event                  : none
- 1 subnet is currently in the pool :
- Current index        IP address range                    Leased/Excluded/Total
- 192.168.40.21        192.168.40.1 to 192.168.40.254    2     / 20     / 254
+ Total addresses : 254   Leased : 2   Excluded : 20
 
 BR1# show ip dhcp conflict
 ```
 
-The pool counts addresses leased, excluded and total. The conflict list shows addresses the server found in use by someone else, usually a static host inside the pool. The server tests addresses with ping before offering them, and records the conflict instead of offering it again.
+Before offering an IP, an IOS DHCP server pings it; if a static device replies, IOS logs the IP in **`show ip dhcp conflict`** and stops leasing it until cleared.
 
-### Reading a DHCP exchange on the wire
+## Systematic 5-point DHCP outage checklist
 
-A packet capture of a healthy exchange shows four packets. The addresses help you confirm where the exchange fails.
+1. **Access VLAN & trunk path**: `show vlan brief`, `show interfaces trunk` (does `DHCPDISCOVER` even reach the SVI?).
+2. **Relay placement**: `show running-config interface Vlan40` (is `ip helper-address` on the **client-facing** interface, not the uplink?).
+3. **Server scope & exhaustion**: `show ip dhcp pool` (matching scope for `giaddr`? free addresses left? `show ip dhcp conflict`?).
+4. **Routing back to `giaddr`**: does the remote DHCP server have a return route to `10.40.0.1`?
+5. **Hidden L2 blocker (DHCP Snooping)**: if DHCP Snooping is active on an access switch and the uplink port toward the DHCP server/relay was not marked **`ip dhcp snooping trust`**, the switch silently drops every `DHCPOFFER` and `DHCPACK`.
 
-```
-1 0.0.0.0        255.255.255.255  DHCP Discover  Transaction ID 0x3a1f09c2
-2 10.40.0.1      10.10.10.5       DHCP Discover  (relayed, giaddr 10.40.0.1)
-3 10.10.10.5     10.40.0.1        DHCP Offer     your IP 10.40.0.37
-4 10.40.0.1      10.40.0.37       DHCP Offer     (unicast to the client MAC)
-```
+:::predict Diagnose before checking: why does every scanner still get `169.254.x.x` after adding `ip helper-address`?
+You configured `ip helper-address 10.10.10.5` on `SW-CORE`'s uplink interface `Gi1/0/48` (facing the data center) instead of on `interface Vlan40`.
+`DHCPDISCOVER` broadcasts arrive on **`Vlan40`** and are dropped right there before ever reaching `Gi1/0/48`. Always configure **`ip helper-address`** on the **client-facing** router interface or SVI (`interface Vlan40`).
+:::
 
-If the capture on the server side shows only the relayed Discover and no Offer, the server has no pool for giaddr 10.40.0.1, or its scope is full. If the capture on the client VLAN shows Discover repeating and no relayed packet leaves the router, the relay is missing or the helper address has no route. If an Offer returns but the client never sends a Request, something on the access switch drops it, which points at DHCP snooping or a filter.
+:::warning Common DHCPv4 pitfalls on CCNA 200-301 v2.0
+- **Placing `ip helper-address` on the server-facing uplink**: it must live on the **client-facing** interface/SVI where broadcasts arrive.
+- **Forgetting `ip dhcp excluded-address` for gateways and static servers**: causes duplicate-IP outages and fills `show ip dhcp conflict`.
+- **Omitting `default-router` in an IOS DHCP pool**: clients receive valid IPs and ping local hosts, yet cannot reach any remote subnet.
+- **Overlooking untrusted uplinks under DHCP Snooping**: an untrusted trunk drops legitimate `DHCPOFFER` packets silently.
+- **Mixing up UDP 67 and UDP 68**: **Server = UDP 67**, **Client = UDP 68**.
+:::
 
-### Static addresses and manual bindings
-
-For devices that must always get the same address, configure a host pool with `host` and `client-identifier` or `hardware-address` instead of a static address on the device. This keeps all addressing in one place and avoids conflicts:
-
-```
-BR1(config)# ip dhcp pool PRINTER-3F
-BR1(dhcp-config)# host 192.168.40.15 255.255.255.0
-BR1(dhcp-config)# hardware-address 0021.5a3c.7788 ieee802
-BR1(dhcp-config)# default-router 192.168.40.1
-```
-
-### Troubleshooting order
-
-1. Does the client reach the VLAN? `show vlan brief`, `show interfaces trunk`.
-2. Is there a server or relay on that VLAN's gateway? `show running-config interface Vlan40`.
-3. Does the server have a pool for that subnet? Does it have free addresses? `show ip dhcp pool`.
-4. Does the traffic arrive? `debug ip dhcp server packet` on the server or `debug ip dhcp server events`. Debug only briefly, on a quiet system.
-5. Is anything blocking UDP 67 and 68? Access lists or DHCP snooping on the path (see the Layer 2 security lessons).
-
-DHCP snooping is a common hidden cause: when it is on and the uplink is not trusted, the switch drops the Offer, and every client fails.
-
-## Common pitfalls
-
-- **Missing `ip helper-address`.** The Discover never leaves the VLAN.
-- **Helper on the wrong interface.** It goes on the client-facing SVI or interface, not on the uplink.
-- **No exclusion for static hosts.** The server offers an address that a printer already uses, and users get conflicts.
-- **Pool too small.** A /26 pool with long leases and many guests runs out. Shorten the lease or enlarge the subnet.
-- **Two DHCP servers in one VLAN.** A rogue router at a desk hands out the wrong gateway. DHCP snooping stops this.
-- **Forgetting the default router in the pool.** Clients get an address but cannot leave the subnet.
-
-## Exam focus
-
-- Put the four DHCP messages in order and say which are broadcast.
-- Choose where to put `ip helper-address` and what giaddr does.
-- Configure an IOS pool with excluded addresses, default router and DNS.
-- Read `show ip dhcp binding` and `show ip dhcp pool` and explain a client with no address.
-
-## Summary
-
-- DORA: Discover, Offer, Request, Acknowledge. Clients use UDP 68 and servers UDP 67.
-- A relay turns the client's broadcast into a unicast to a remote server and sets giaddr.
-- An IOS pool needs a network, a default router and usually DNS. Exclude static addresses.
-- Check VLAN, relay, pool, free addresses and any filtering in that order.
-- DHCP snooping can silently block a valid server if the uplink is not trusted.
+:::exam-lens CCNA 200-301 v2.0 objective 1.7 DHCPv4 checklist
+- Trace the 4-step **DORA** sequence (Discover broadcast, Offer, Request broadcast, Ack), UDP ports (`67` server / `68` client), lease timers (`T1=50%`, `T2=87.5%`), and key options (`3, 6, 15, 43, 51, 82, 150`).
+- Configure IOS XE DHCP server (`ip dhcp excluded-address`, `ip dhcp pool`, `network`, `default-router`, `dns-server`), relay (`ip helper-address` + `giaddr` role), and client (`ip address dhcp`).
+- Diagnose failures using `show ip dhcp binding`, `show ip dhcp pool`, `show ip dhcp conflict`, trunk checks, and DHCP Snooping trust verification.
+:::

@@ -25,104 +25,82 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Branch Cutover Ticket: Two Uplinks Stuck at 100 Mbps and a Dark Fiber Link
+After a contractor terminates patch panels on a new branch floor, two gigabit copper uplinks negotiate at only `a-100` instead of `a-1000`, and a brand-new 10G fiber link to Building B stays `notconnect` even though continuity testing passed. Before dispatching technicians with ladders, you must separate copper pair/pin-out faults from fiber polarity, mode, and transceiver power issues directly from the Cisco IOS XE CLI.
+:::
 
-A branch office moves to a new floor. The patch panel work is done by a contractor, and two uplinks come up at 100 Mbps instead of 1 Gbps. A third link between buildings stays down although the fiber test shows glass is fine. You must decide which faults are copper pin out and category issues, and which are optics or mode mismatches, and you must do it from the switch CLI before anyone climbs a ladder.
+## Twisted-pair copper categories, 100 m limit, and PoE
 
-## What you need to know
+Twisting copper wire pairs cancels electromagnetic interference (EMI) and near-end crosstalk. Cable category governs maximum supported speed and distance:
 
-### Copper cable types
-
-Twisted-pair copper is the common edge medium. Twisting the pairs cancels most electromagnetic interference. The category of the cable sets the maximum speed.
-
-| Category | Typical use | Notes |
+| Cable category | Standard Ethernet speed & max distance | Notes |
 |---|---|---|
-| Cat 5e | 1000BASE-T up to 100 m | Minimum today for new gigabit work |
-| Cat 6 | 1000BASE-T, 10GBASE-T to about 55 m | Better crosstalk performance |
-| Cat 6A | 10GBASE-T up to 100 m | Thicker, shielded options exist |
+| **Cat 5e** | 1000BASE-T up to **100 m** | Baseline minimum for Gigabit Ethernet |
+| **Cat 6** | 1000BASE-T to 100 m; 10GBASE-T to ~37 to 55 m | Tighter twist & spline reduce crosstalk |
+| **Cat 6A** | **10GBASE-T up to 100 m** | Augmented 500 MHz bandwidth; thicker jacket |
 
-The limit for a copper Ethernet segment is **100 m** in total: up to 90 m of permanent link plus patch cords at the ends. Beyond that, CRC errors rise and the link may negotiate down or drop.
+Every twisted-pair copper Ethernet channel has a strict **100 m total limit** (up to 90 m permanent structured horizontal cabling plus up to 10 m combined patch cords). Stretching past 100 m causes rising CRC errors, speed down-shifts, and voltage drop for **Power over Ethernet (IEEE 802.3af/at/bt)** devices like APs and IP phones.
 
-### Pin out: straight-through and crossover
+## RJ-45 pin-out: straight-through, crossover, and Auto-MDIX
 
-An RJ-45 connector has eight pins. 10BASE-T and 100BASE-TX use two pairs: one transmits, one receives. 1000BASE-T uses all four pairs in both directions.
+- **10BASE-T and 100BASE-TX** use only **2 pairs** (pins `1, 2` and `3, 6`).
+- **1000BASE-T** uses **all 4 pairs** (`1,2`, `3,6`, `4,5`, `7,8`) simultaneously in both directions.
+  - **Classic diagnostic clue**: when a gigabit-capable port negotiates **`a-100`** on a fresh patch cable, one of the remaining two pairs (`4,5` or `7,8`) is usually open, broken, or mis-crimped.
+- **Straight-through** (`1->1, 2->2, 3->3, 6->6`): connects **unlike** device groups (PC/router/AP to switch/hub).
+- **Crossover** (`1->3, 2->6, 3->1, 6->2`): connects **like** device groups (switch to switch, router to router, PC to PC, or router directly to PC since both transmit on pins 1 and 2).
+- **Auto-MDIX (`mdix auto`)**: modern Cisco switches detect cable wiring and internally cross transmit/receive pairs automatically, so either cable works. Remember the exam caveat: on IOS XE switches, Auto-MDIX requires **auto-negotiation** (`speed auto` and `duplex auto`) to be enabled; forcing speed/duplex disables Auto-MDIX on many platforms.
 
-- **Straight-through**: pin 1 to pin 1 and so on. Used between unlike devices: PC to switch, router to switch, switch to access point.
-- **Crossover**: transmit pins on one end go to receive pins on the other (1 and 2 to 3 and 6). Used between like devices: switch to switch, PC to PC, router to router.
-- **Auto-MDIX**: most current switch ports detect the cable type and swap the pairs internally, so either cable works. The feature is on by default on many platforms and can be set with `mdix auto`. It works only when speed and duplex are on auto on the Cisco IOS XE platforms that document this behavior, so check the interface when you hard-set values.
+## Multimode vs single-mode fiber and optical polarity
 
-A pin out fault shows up in a specific way. A cable with a split pair (pins mixed between pairs) may still link at 10 or 100 Mbps and then show CRC errors, or negotiate only 100 Mbps. 1000BASE-T needs all four pairs correct. Two uplinks that come up at 100 Mbps often have a broken or mis-crimped second pair set.
+Fiber carries light pulses, eliminating EMI and extending reach far beyond 100 m:
 
-### Fiber
+| Property | Multimode Fiber (MMF) | Single-Mode Fiber (SMF) |
+|---|---|---|
+| Core diameter | **50 or 62.5 micron** (wider core, multiple light paths) | **9 micron** (narrow core, single straight path) |
+| Light source & wavelength | LED or VCSEL, typically **850 nm** (SR optics) | Laser, typically **1310 nm or 1550 nm** (LR/ER optics) |
+| Typical distance | Up to ~300 to 550 m (depends on OM3/OM4 grade & speed) | **Kilometers to tens of kilometers** (10 km+ for 10GBASE-LR) |
+| Typical deployment | Intra-building racks, IDF-to-MDF campus risers | Inter-building campus backbones, metro, WAN |
 
-Fiber carries light, so it is immune to electrical interference and reaches farther.
+Three operational rules prevent 90% of fiber outages:
+1. **Match mode and transceiver type on both ends**: never pair a `10GBASE-SR` (850 nm MMF) optic with a `10GBASE-LR` (1310 nm SMF) optic or run MMF optics over SMF glass.
+2. **Transmit must meet Receive (Tx -> Rx)**: duplex fiber uses two strands. If Tx feeds Tx and Rx feeds Rx, both ends show **`down/down` (`notconnect`)** with healthy Tx power and `-40 dBm` Rx power. Swap the two fiber connectors at **one** end.
+3. **Clean connectors before replacing optics**: microscopic dust on an LC ferrule is the top cause of degraded optical receive power and CRC errors.
 
-| Type | Core | Light source | Typical reach | Use |
-|---|---|---|---|---|
-| **Multimode (MMF)** | 50 or 62.5 micron | LED or VCSEL, 850 nm | Hundreds of meters, depends on speed and grade | Inside a building or campus |
-| **Single-mode (SMF)** | 9 micron | Laser, 1310 or 1550 nm | Kilometers to tens of kilometers | Between buildings, metro and WAN |
+## Reading Digital Optical Monitoring (DOM) from the switch CLI
 
-Rules for fiber:
-
-- Both ends must use the **same fiber type** and the **same wavelength**. A multimode optic on single-mode fiber (or the reverse) may link poorly or not at all.
-- A link uses two strands: transmit on one end is receive on the other. A swapped pair (transmit to transmit) gives **down/down**. Swap the two connectors on one end.
-- Dirty connectors are a leading cause of fiber errors. Clean before you replace anything.
-
-### Transceivers and signal levels
-
-Switches use pluggable transceivers (SFP, SFP+ and others). Many support **digital optical monitoring (DOM)**, which reports transmit power, receive power, temperature and voltage in dBm. A receive level that is too low means loss in the path (dirty connector, bend, long run). Too high means the receiver is overloaded (a short run with a long-range optic, fixed with an attenuator).
-
-### Power over Ethernet and copper cable
-
-PoE standards in IEEE 802.3 (af, at, bt) send power over the same copper pairs. Poor cable or very long runs lose power as well as data, which is one more reason the 100 m limit exists.
-
-## How it works in practice
-
-The two uplinks at 100 Mbps. Start with the status table:
-
-```
+```text
 SW2# show interfaces status
 Port      Name        Status       Vlan   Duplex  Speed  Type
 Gi1/0/47  to-IDF2     connected    trunk  a-full  a-100  10/100/1000BaseTX
 Gi1/0/48  to-IDF3     connected    trunk  a-full  a-100  10/100/1000BaseTX
 Te1/1/1   to-bldgB    notconnect   1      auto    auto   SFP-10GBase-LR
-```
 
-The two copper uplinks negotiated 100. Both are on the new patch panel, so the contractor's crimps are the suspect. A cable tester on the two links confirms pins 4,5,7,8 are open. Re-terminate those cables and the ports renegotiate at 1000 Mbps.
-
-The fiber port shows `notconnect` with an LR optic. Check the optic and light levels:
-
-```
 SW2# show interfaces transceiver detail
-                 Optical      Optical
-Port    Temp(C)  Tx Power(dBm)  Rx Power(dBm)
-Te1/1/1  36.2     -2.1          -40.0
+                 Optical         Optical
+Port    Temp(C)  Tx Power(dBm)   Rx Power(dBm)
+Te1/1/1  36.2     -2.1            -40.0
 ```
 
-A receive power of -40 dBm means no light arrives. Transmit is normal, so the local optic works. A technician finds the two fibers swapped at the building B patch panel. After swapping, the receive power reads about -4 dBm and the link goes up.
+Interpreting those two outputs solves both branch tickets immediately:
+- `Gi1/0/47` and `Gi1/0/48` linked at **`a-100`** on `10/100/1000BaseTX` ports -> inspect pins `4,5,7,8` on the contractor's terminations; re-terminating restores `a-1000`.
+- `Te1/1/1` shows healthy **`Tx Power -2.1 dBm`** (local SFP+ laser is firing) but **`Rx Power -40.0 dBm`** (floor value meaning **zero incoming light**). Swapping the reversed Tx/Rx strands at Building B raises Rx power to ~`-4.0 dBm` and brings `Te1/1/1` `up/up`.
+- Conversely, if **Rx Power is too high** (above the receiver overload threshold, for instance connecting two long-range ER/ZR lasers over a 2 m lab patch cord), insert an **optical attenuator** so you do not saturate or damage the receiver photodiode.
 
-## Common pitfalls
+:::predict Diagnose before checking: what should you inspect first?
+A newly installed link between Switch A (`SFP-10G-SR`) and Switch B (`SFP-10G-LR`) over yellow single-mode fiber stays `down/down`.
+Both **transceiver wavelength/mode mismatch** (`SR` 850 nm multimode vs `LR` 1310 nm single-mode) and fiber type mismatch prevent link establishment. Replace the `SFP-10G-SR` optic on Switch A with a matching `SFP-10G-LR` optic (and verify Tx/Rx polarity with `show interfaces transceiver detail`).
+:::
 
-- **Assuming a cable that links is a good cable.** A link at 100 Mbps on a gigabit-capable port is a symptom. Test all four pairs.
-- **Mixing multimode and single-mode.** The optic type and the fiber must match, including the wavelength.
-- **Stretching copper past 100 m.** Use fiber or add a switch in the middle.
-- **Forgetting auto-MDIX limits.** If you hard-set speed or duplex on an older platform, a wrong cable type may not link.
-- **Replacing optics before cleaning.** A lint-free wipe or a cleaning pen fixes most low receive levels.
-- **Ignoring the transceiver type in `show inventory` or the status table.** An LR optic against an SR optic at the other end will not work.
+:::warning Common cabling and optics troubleshooting traps
+- **Ignoring a gigabit uplink running at `a-100`**: a link that stays "up" at 100 Mbps is still a wiring fault (usually broken or split pairs on pins 4,5,7,8).
+- **Exceeding the 100 m copper limit**: causes rising CRC errors, dropped speeds, and unstable PoE power delivery.
+- **Connecting a router directly to a PC with a straight-through cable when Auto-MDIX is off**: routers and PCs both transmit on pins 1 & 2, so they are **like** devices requiring a **crossover** cable.
+- **Forgetting Auto-MDIX stops working when speed/duplex are hard-set**: verify `mdix auto` behavior before forcing interface speed.
+- **Replacing an SFP module before checking `show interfaces transceiver detail` and cleaning the fiber**: `-40 dBm` Rx usually means swapped strands, unplugged patch, or broken glass, not a dead local optic.
+:::
 
-## Exam focus
-
-- Choose straight-through or crossover for a pair of devices, and know that auto-MDIX removes the need on current ports.
-- Tell multimode from single-mode by use, light source and reach.
-- Read `show interfaces status` and optical power output and decide whether the fault is copper, fiber, optic or configuration.
-- Recognize the 100 m copper limit and the effect of exceeding it.
-- Match a symptom (down/down on fiber, 100 Mbps on gigabit copper, CRC on a long run) to a likely physical cause.
-
-## Summary
-
-- Cat 5e and above carry gigabit. Copper segments stop at 100 m.
-- Straight-through links unlike devices and crossover links like devices, unless auto-MDIX handles it.
-- Gigabit copper uses all four pairs, so one bad pair drops the link to 100 Mbps.
-- Multimode is for short reach and single-mode for long reach. Both ends must match.
-- Transmit and receive strands must cross. Clean connectors first.
-- DOM values in dBm show whether light arrives and how strong it is.
+:::exam-lens CCNA 200-301 v2.0 objective 1.1 cabling & optics checklist
+- Distinguish Cat 5e, Cat 6, and Cat 6A speeds, the 100 m copper limit, 2-pair (100M) vs 4-pair (1000M) wiring, and PoE (802.3af/at/bt) sensitivity.
+- Select straight-through vs crossover cables between device pairs and explain Auto-MDIX (`mdix auto`) dependency on auto-negotiation.
+- Compare MMF (50/62.5 um, 850 nm LED/VCSEL, short reach) vs SMF (9 um, 1310/1550 nm laser, long reach) and diagnose Tx/Rx polarity, dirty connectors, and high/low dBm power via `show interfaces transceiver detail`.
+:::
