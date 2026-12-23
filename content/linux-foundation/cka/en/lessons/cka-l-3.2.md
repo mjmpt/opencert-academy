@@ -8,105 +8,95 @@ title: "NetworkPolicies: selecting pods and allowing traffic"
 summary: "Define NetworkPolicies with pod and namespace selectors, ingress and egress rules, and port specifications."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
-    title: "Network Policies (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["NetworkPolicies allow you to specify rules for traffic flow"]
-  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
-    title: "Cluster Networking (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["networking"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/
+    title: "Network Policies (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Network policies do not conflict", "Targeting a Namespace by its name", "implicitly allowed"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+    title: "Declare Network Policy (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["access-nginx", "Define access label and test again"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Permit the billing API to use the database
+The billing database is running in `billing-data`. Its owner wants TCP 5432 reachable only by the billing API Pods in `billing-api`. Maintenance Pods in the API namespace and identically labelled Pods in a development namespace should remain outside the permitted source set. Design the policy and verify that the effective rules match those peers.
+:::
 
-Every pod currently reaches every database in the cluster, including development tools reaching production data. The security review demands least connectivity: only the API namespace may reach the database port, and nothing else egresses to it. NetworkPolicies declare that intent, and the administrator applies default deny plus explicit allows. Policy definition is a named CKA competency.
+## Identify the selected Pods and the isolated direction
 
-## What you need to know
+NetworkPolicy selects Pods in the namespace where the policy object exists. Its top-level `spec.podSelector` identifies the Pods whose traffic the policy controls. A selector with no labels selects every Pod in that namespace. If the desired control is ingress to the billing database, create the policy in the database namespace and select the database Pods. The source namespace selector belongs inside an ingress rule's peer definition.
 
-### Policies select pods in a namespace
+Ingress and egress isolation are separate. A Pod is isolated in a direction if any applicable NetworkPolicy declares that direction. An applicable ingress policy with no ingress rules contributes no allows. A different applicable policy may still allow the traffic. The effective allow set is the union of rules in the applicable policies for that direction. A policy created most recently has no priority over an existing allow. Inspect existing policies before using a new one to define an exclusive set of clients.
 
-A NetworkPolicy applies to pods selected by podSelector within the policy namespace. Empty podSelector selects all pods in the namespace. Policies are additive: placement rules from any selecting policy combine, there is no deny rule syntax. Enforcement depends on the CNI plugin supporting NetworkPolicy, such as Calico, Cilium, or kube-router. Without enforcement plugins, policies are inert YAML. The administrator first verifies the CNI enforces policies before writing rules, because curriculum tasks assume enforcing clusters and inert policies fake success in testing.
+For a new connection, evaluate the source's egress and the destination's ingress independently. If a direction is not isolated, NetworkPolicy places no restriction on that direction. For an isolated direction, at least one applicable rule must allow the connection. Reply packets for an allowed connection can return without a second allow rule solely for replies. A separate connection initiated by the database is a new decision in the opposite direction.
 
-Additive allows only. Verify the CNI actually enforces policies.
+This protection depends on a network plugin that enforces Kubernetes NetworkPolicy. Object acceptance and rule installation occur at different points. The policy controls network-layer peers and transport ports. Application authentication still enforces the database user's permissions after traffic arrives. The [Network Policies reference](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/) describes both isolation directions, enforcement prerequisites, and which transport behaviors Kubernetes defines.
 
-### Ingress and egress rules shape flows
+## Require the namespace and Pod labels together
 
-Ingress rules list allowed sources: pods by label, namespaces by label, combined pod-plus-namespace selectors, IP blocks, and ports. Egress mirrors directions for outbound traffic. A peer with both pod and namespace selectors matches pods in namespaces matching the namespace selector. Ports restrict protocol and port numbers. The scenario allows ingress to the database only from API pods in production namespace on port 5432. Default deny policies with empty rule lists form the baseline other policies then open deliberately.
-
-Peers combine selectors conjunctively. Ports narrow further.
-
-### Namespace selectors target whole teams
-
-Namespace selector peers match every pod in namespaces whose labels match. Combined with pod selectors, policies express cross namespace application flows cleanly. Label namespaces at creation so policies reference stable taxonomy rather than name lists. The administrator labels production namespace app=production and database policy selects it. Label discipline upstream makes policy authoring downstream predictable. Exam tasks check policy YAML selector composition precisely because peer semantics are subtle and commonly confused.
-
-Label namespaces by purpose. Policies reference labels, not folklore.
-
-### Default deny is a posture, not an accident
-
-Clusters without policies allow all pod traffic by default, the permissive baseline the scenario inherits. Security posture flips when default deny lands first, then application allows layer in. Rollout order matters: denies break flows until allows arrive. The administrator stages policies namespace by namespace with connectivity tests after each step. Policy simulation tools differ by CNI, but live curl probes from pods remain universal verification. CKA tasks define and enforce policies, expecting both YAML correctness and traffic proof.
-
-Deny first breaks flows. Stage policies with connectivity tests each step.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the open database reachability, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the open database reachability as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Restrict database access to the API namespace on the database port only.
-
-1. Verify CNI NetworkPolicy enforcement support on the cluster.
-2. Apply default deny ingress and egress in the database namespace.
-3. Add an allow policy for API pods in production on port 5432.
-4. Test allowed flow from API pod and denied flow from staging pod.
-5. Record policy selectors and test outcomes in the change ticket.
+The upstream [NetworkPolicy peer example](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/#behavior-of-to-and-from-selectors) puts a namespace selector and a Pod selector in one peer list item. The example below uses that structure and the documented namespace-name label. Place both selectors under the same peer entry. Confirm that the labels in the source Deployment's Pod template match the live label you intend to use.
 
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
-metadata: {name: db-allow-api, namespace: database}
+metadata:
+  name: allow-billing-api-to-db
+  namespace: billing-data
 spec:
-  podSelector: {matchLabels: {app: postgres}}
-  policyTypes: [Ingress]
+  podSelector:
+    matchLabels:
+      app: billing-db
+  policyTypes:
+    - Ingress
   ingress:
-  - from:
-    - namespaceSelector: {matchLabels: {team: production}}
-      podSelector: {matchLabels: {app: api}}
-    ports: [{protocol: TCP, port: 5432}]
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: billing-api
+          podSelector:
+            matchLabels:
+              app: billing-api
+      ports:
+        - protocol: TCP
+          port: 5432
 ```
 
-The policy selects postgres pods and allows ingress only from namespace labelled production containing api pods, on TCP 5432. Combined selectors require both namespace label and pod label to match, expressing application flow precisely. Default deny applied beforehand closes every other source. Verification curls from both allowed and forbidden pods prove enforcement rather than YAML intent.
+The `kubernetes.io/metadata.name` label is set on every Namespace by Kubernetes and is immutable. It provides a way to select by name using a label selector. Both predicates within the peer must match. A peer with only a Pod selector selects matching Pods in the policy's own namespace. A peer with only a namespace selector includes Pods in the namespaces matched by that selector. If you give the namespace and Pod selectors separate list items, the two peers become alternatives, expanding the intended rule.
 
-| Peer form | Matches | Surprise factor |
+The single ingress rule in this example combines its source and port constraints. The connection must come from the selected peer to TCP port 5432 on one of the selected database Pods. The port describes a destination listener. It does not match the client's ephemeral source port. This example assumes that the approved database route reaches the Pod on 5432 and the network implementation handles policy for its Service path as expected. Test the live Service path while preserving the database's normal TLS and authentication requirements.
+
+| Source in the isolated lab | Destination | What this rule adds |
 |---|---|---|
-| podSelector only | Pods in policy namespace | Same namespace only |
-| namespaceSelector only | All pods in matching namespaces | Broader than expected |
-| Both selectors | Intersection of both | Frequently misread |
-| ipBlock | External CIDRs | Node and pod ranges caution |
+| Pod labelled `app=billing-api` in `billing-api` | Selected database Pod on TCP 5432 | An ingress allow |
+| Pod with the same label in `development` | Selected database Pod on TCP 5432 | No ingress allow |
+| Maintenance Pod in `billing-api` with another label | Selected database Pod on TCP 5432 | No ingress allow |
+| Correct API Pod using a different TCP port | Selected database Pod on another port | No ingress allow |
 
-## Common pitfalls
+These rows show the contribution of the example rule. A separate ingress policy could allow one of the rows without an allow here. The selected database Pods can also receive traffic from their own node under the upstream ingress model. Run application comparison checks from ordinary workload Pods so node-local traffic is not inadvertently used as the control.
 
-- **Assuming policies enforce without CNI support.** Inert YAML fakes security. Verify enforcement plugins.
-- **Default deny everywhere at once.** Outages cascade before allows land. Stage per namespace.
-- **Misreading combined selectors.** Both must match. Test from each peer type.
-- **Forgetting egress direction.** Replies and DNS need egress allowance. Design both directions.
-- **Unlabelled namespaces.** Selector policies match nothing. Label taxonomy first.
+Record which other applications use the destination before introducing the first policy that isolates it. Even a narrow allow rule can change availability if those clients previously depended on unrestricted ingress. Find scheduled backup jobs, health probes from other Pods, and permitted maintenance clients in the staging design. If additional clients are required, capture their exact source labels and destination ports in the agreed policy set. Each added rule expands the allowed set for the selected server. A single ingress rule with no peer or port constraints permits every peer and port in that direction for the selected Pods. A policy which selects the server and provides no ingress rules contributes no allows. Those two manifest shapes have different effects.
 
-## Exam focus
+## Inspect the admitted policy and the relevant peers
 
-- Select pods for policy application correctly.
-- Write ingress and egress rules with peers and ports.
-- Combine namespace and pod selectors precisely.
-- Stage default deny with explicit allows.
+Use a staging cluster with enforcement and fixtures representing each source. Before saving the manifest, verify the expected source and destination labels. The upstream [Declare Network Policy task](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/#define-access-label-and-test-again) tests from one client without a label and another with it. Keep the approved port and procedure identical when comparing them. These commands show the labels and currently relevant policies without making changes.
 
-## Summary
+```bash
+kubectl get namespaces billing-api billing-data development --show-labels
+kubectl -n billing-data get pods -l app=billing-db --show-labels
+kubectl -n billing-api get pods -l app=billing-api --show-labels
+kubectl -n development get pods -l app=billing-api --show-labels
+kubectl -n billing-data get networkpolicies -o yaml
+kubectl -n billing-api get networkpolicies -o yaml
+```
 
-- The open database reachability comes first: read current cluster state before changing anything.
-- **Policies select pods in a namespace**: A NetworkPolicy applies to pods selected by podSelector within the policy namespace.
-- **Ingress and egress rules shape flows**: Ingress rules list allowed sources: pods by label, namespaces by label, combined pod-plus-namespace selectors, IP blocks, and ports.
-- **Namespace selectors target whole teams**: Namespace selector peers match every pod in namespaces whose labels match.
-- **Default deny is a posture, not an accident**: Clusters without policies allow all pod traffic by default, the permissive baseline the scenario inherits.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+After a reviewed staging apply, read the saved policy and test the expected database operation from the approved client. Test a new connection for the denied cases. The effect of a change on connections established before it is implementation-specific. Existing sessions can obscure enforcement. Record both an expected successful request and an expected failed transport test, then verify the database remains healthy according to its own metrics and application behavior. If the approved client cannot reach the database, identify whether its namespace already isolates egress and whether a policy in that namespace allows the destination. Preserve DNS and other established requirements for the API workload. Modify only the constraint whose scope the evidence supports.
+
+Compare the database Pod template with its admitted labels after the next rollout. If the server's top-level selector no longer matches the replacement Pods, this policy stops applying to them. Recheck the two expected denied cases during normal change validation. The retained evidence should show that the approved caller continued to work and that peers outside the agreed source set remained unable to open the tested connection.
+
+:::exam-lens Read the policy from the selected Pod outward
+Start with the object's namespace, top-level selector and direction. An ingress peer can combine namespace and Pod selectors in one item. Check the effective union on both sides when evaluating a connection.
+:::
