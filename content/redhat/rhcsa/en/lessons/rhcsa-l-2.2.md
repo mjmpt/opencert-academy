@@ -22,89 +22,96 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Workstation Pilot Ticket: Flatpak Remote & Clean Teardown
+A workstation engineering group needs a current graphical editor (`org.gimp.GIMP`) newer than the versions shipped in standard RHEL RPM repositories. On RHEL 10, EX200 explicitly includes **Flatpak** repository and package administration. You must register a system-wide Flatpak remote, install the application along with its required runtime, inspect its sandbox permissions, and cleanly remove both the application and orphaned runtimes when the pilot finishes.
+:::
 
-A workstation team needs a current graphics tool that the RHEL repositories do not carry at a suitable version. The administrator evaluates Flatpak as the distribution channel, adds the remote, installs the application with its runtime, and later removes the whole stack cleanly when the pilot ends. Flatpak introduces a second package universe with its own remotes, runtimes, and user or system installations, and confusing the two universes is the standard mistake.
+## How Flatpak differs from RPM/DNF
 
-## What you need to know
+Flatpak is a parallel application distribution and sandboxing system targeting desktop and graphical applications on RHEL without disturbing core OS libraries managed by DNF:
 
-### Remotes are the Flatpak repositories
+| Concept | Flatpak term | Role in RHEL 10 |
+|---|---|---|
+| Repository | **Remote** | URL + GPG metadata source (such as `flathub` or an internal corporate Flatpak repo) |
+| Base libraries | **Runtime** | Shared platform libraries (e.g., `org.gnome.Platform`) pulled automatically by apps |
+| Software bundle | **Application** | Reverse-DNS ID (e.g., `org.gimp.GIMP`) running inside an isolated bubblewrap sandbox |
+| Scope | **`--system` vs `--user`** | System-wide under `/var/lib/flatpak` (all users) vs per-user under `~/.local/share/flatpak` |
 
-Flatpak applications come from remotes, repository definitions such as Flathub or a corporate remote. Adding a remote with flatpak remote-add registers its URL and signing key. Listing remotes shows what the system and each user can install from. A missing application usually means a missing or disabled remote, mirroring the DNF repository lesson in different syntax. Corporate remotes can mirror approved applications with vetted runtimes. The administrator verifies remote names and URLs before installing, because a mistyped remote silently offers an empty catalogue.
+### Why installation scope trips up admins
 
-List remotes before searching for applications. Catalogue absence is usually remote absence.
+Both remotes and installed applications carry a scope (`--system` is the default when installing as root/with sudo; `--user` scopes to the invoking account only). If you add a remote or install an application with `--user` as `admin`, other workstation users logging into the same RHEL host will not see the remote or application at all. For shared workstations and graded EX200 tasks, specify **`--system`** explicitly unless a prompt explicitly requests a per-user install.
 
-### Applications depend on runtimes
+## Managing Flatpak remotes, apps, and runtimes
 
-A Flatpak application bundles its libraries but still requires a compatible runtime platform package providing the base libraries. Installing an application pulls its runtime automatically. Listing installations shows applications and runtimes separately, and removing an application does not remove a shared runtime that other applications still need. Orphaned runtimes accumulate when pilots end carelessly. Exam tasks may require removing an application and its now-unused runtime, graded by the final flatpak list output. Understanding the application and runtime split prevents both broken installs and leftover clutter.
-
-Track runtimes as shared dependencies. Removal completeness means checking what remains installed afterwards.
-
-### System and user installations differ in scope
-
-Flatpak supports system-wide installs in /var/lib/flatpak and per-user installs in the home directory. A package installed for one user is invisible to others, which surprises freshly provisioned workstations. Remote additions likewise scope per user or system. Administrators standardise on system installs for shared workstations and document that choice. Permissions granted to sandboxed applications, such as home directory access, are part of the install decision. Verifying with flatpak list --all and flatpak info shows scope, version, and permissions in one place.
-
-State the intended scope before installing. Invisible-to-others installs are a scope error, not a Flatpak fault.
-
-### Updates and removal follow the remote model
-
-Updating with flatpak update refreshes applications and runtimes from their remotes and reports what changed. Removal with flatpak uninstall requires specifying the installation scope when ambiguity exists. Unused runtimes can be removed after checking no installed application depends on them. Because Flatpak content arrives from remotes rather than the OS vendor repositories, version currency differs from DNF packages. The administrator documents provenance per application: remote, runtime, scope, and permissions, so audits can explain every installed bundle.
-
-Update and removal operations name scope explicitly. Verify the final list matches the intended catalogue.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the workstation Flatpak pilot cleanup and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Add a Flatpak remote and install then cleanly remove a workstation application.
-
-1. List current remotes and installations to establish the baseline.
-2. Add the application remote for the system installation.
-3. Search the remote and inspect the application and runtime versions.
-4. Install the application and confirm runtime installation.
-5. Remove the application, check for orphaned runtimes, and remove unused ones.
-6. Verify the final list shows neither application nor orphaned runtime.
+Before searching for an application, always list configured remotes (`flatpak remotes --show-details`). An empty `flatpak search` result almost always means the target remote has not been added or is disabled.
 
 ```bash
-flatpak remotes
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak search GIMP | head
-flatpak install -y flathub org.gimp.GIMP
+# 1. Inspect existing remotes and installed bundles across system and user scopes
+flatpak remotes --show-details
+flatpak list --all
+
+# 2. Add a system-wide Flatpak remote safely (idempotent with --if-not-exists)
+sudo flatpak remote-add --system --if-not-exists flathub \
+  https://dl.flathub.org/repo/flathub.flatpakrepo
+
+# 3. Search the remote and inspect application metadata before installing
+flatpak search GIMP
+flatpak remote-info flathub org.gimp.GIMP
+
+# 4. Install the application system-wide (pulls required runtime automatically)
+sudo flatpak install --system -y flathub org.gimp.GIMP
+
+# 5. Verify installed apps, runtimes, and sandbox permissions
 flatpak list --app
-flatpak uninstall -y org.gimp.GIMP
-flatpak uninstall --unused -y
-flatpak list
+flatpak list --runtime
+flatpak info --show-permissions org.gimp.GIMP
 ```
 
-The sequence mirrors DNF discipline inside the Flatpak universe: remotes first, inspect versions, install, then remove with orphan cleanup. The final list is the evidence. Application and runtime are verified separately because removing one does not imply removing the other.
+### Updating, launching, and cleaning up orphaned runtimes
 
-| Object | Role | Removal note |
-|---|---|---|
-| Remote | Repository of applications and runtimes | Remove when the source is retired |
-| Runtime | Shared base platform for applications | Remove only when no app uses it |
-| Application | User-facing bundle | Removing it leaves runtimes behind |
-| Installation scope | System or per user | Specify scope to avoid wrong-target errors |
+Keep Flatpak applications and shared runtimes current with `sudo flatpak update --system -y`. Launch an installed Flatpak from the CLI with `flatpak run org.gimp.GIMP`.
 
-## Common pitfalls
+Because multiple applications can share a single runtime, uninstalling an application **leaves its runtime installed**. When tearing down a pilot or satisfying an exam removal task, always follow `uninstall` with `--unused` to prune orphaned runtimes:
 
-- **Searching before adding remotes.** Empty catalogues mean missing remotes. Configure visibility first.
-- **Forgetting runtimes on removal.** Orphaned runtimes clutter the system. Check the unused list.
-- **Mixing user and system scope.** Installs invisible to colleagues cause phantom bugs. State scope always.
-- **Ignoring sandbox permissions.** Home access grants matter. Review info output before approving.
-- **Assuming Flatpak replaces DNF.** They are parallel universes with different provenance. Document both.
+```bash
+sudo flatpak uninstall --system -y org.gimp.GIMP
+sudo flatpak uninstall --system --unused -y
+flatpak list --all
+```
 
-## Exam focus
+If an entire temporary remote is being retired after a pilot, remove the remote definition as well (`sudo flatpak remote-delete --system flathub`) and verify `flatpak remotes` no longer lists it.
 
-- Add and list Flatpak remotes correctly.
-- Install applications with their runtimes and correct scope.
-- Remove applications and orphaned runtimes completely.
-- Verify final state with flatpak list output.
+### Auditing sandbox overrides and corporate Flatpak mirrors
 
-## Summary
+In enterprise RHEL 10 deployments, workstation teams rarely allow direct internet access to public Flathub. Instead, administrators configure an internal corporate Flatpak remote mirrored from Red Hat's Flatpak registry (`registry.redhat.io`) or a curated internal HTTP mirror, keeping GPG verification active. When an application requires narrower or broader sandbox access (for example restricting home-directory reads or granting read-only access to `/srv/assets`), inspect defaults with `flatpak info --show-permissions <app-id>` and adjust them cleanly via `flatpak override --system --nofilesystem=home <app-id>` rather than disabling sandboxing globally. Always check `flatpak history` or `flatpak list --columns=application,version,origin,installation` after changes to document exact provenance (remote, version, runtime, and installation scope) in your change ticket so compliance audits can trace every desktop bundle alongside RPM packages. Before finishing an exam task, verify that `flatpak remotes` lists every required remote with the exact requested scope and name, and run `flatpak list --app --runtime` to confirm neither missing runtimes nor leftover uninstalled bundles remain.
 
-- The workstation flatpak pilot cleanup comes first: read the current state before changing anything.
-- **Remotes are the Flatpak repositories**: Flatpak applications come from remotes, repository definitions such as Flathub or a corporate remote.
-- **Applications depend on runtimes**: A Flatpak application bundles its libraries but still requires a compatible runtime platform package providing the base libraries.
-- **System and user installations differ in scope**: Flatpak supports system-wide installs in /var/lib/flatpak and per-user installs in the home directory.
-- **Updates and removal follow the remote model**: Updating with flatpak update refreshes applications and runtimes from their remotes and reports what changed.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+## Quick reference: essential Flatpak commands
+
+| Operational task | Command |
+|---|---|
+| List remotes with URLs and scope | `flatpak remotes --show-details` |
+| Add a remote idempotently | `flatpak remote-add --if-not-exists <name> <url-or-.flatpakrepo>` |
+| Disable / remove a remote | `flatpak remote-modify --disable <name>` / `flatpak remote-delete <name>` |
+| Search & install an app | `flatpak search <term>` / `flatpak install -y <remote> <app-id>` |
+| List apps vs runtimes | `flatpak list --app` / `flatpak list --runtime` |
+| Inspect sandbox permissions | `flatpak info --show-permissions <app-id>` |
+| Update everything | `flatpak update -y` |
+| Remove app + orphaned runtimes | `flatpak uninstall -y <app-id> && flatpak uninstall --unused -y` |
+
+:::predict Predict before checking: you install `org.gimp.GIMP` on a shared RHEL 10 workstation using `flatpak install --user flathub org.gimp.GIMP`. When colleague `bob` logs in and runs `flatpak list --app`, why is GIMP missing?
+The `--user` flag installed the application and its runtime strictly under your personal `~/.local/share/flatpak` directory. Shared workstations require `--system` (storing bundles under `/var/lib/flatpak`) so every local account can launch the application.
+:::
+
+:::warning Common Flatpak administration mistakes
+- **Searching before registering the remote**: `flatpak search` queries only configured remotes; verify `flatpak remotes` first.
+- **Forgetting `flatpak uninstall --unused`**: removing the application leaves gigabytes of orphaned runtimes behind.
+- **Mixing `--user` and `--system` scopes**: a remote added with `--user` is invisible to `sudo flatpak install --system`. Keep remote and install scopes aligned.
+- **Ignoring sandbox permissions**: review `flatpak info --show-permissions` (filesystem, network, device access) before approving third-party apps on corporate workstations.
+- **Expecting `rpm -q` or `dnf list` to show Flatpak apps**: Flatpak operates independently of the RPM database; verify Flatpak state strictly with `flatpak list` and `flatpak info`.
+:::
+
+:::exam-lens EX200 objective rhc-2.2 Flatpak checklist
+- Add, list, modify, and delete Flatpak **remotes** (`flatpak remote-add`, `remotes`, `remote-delete`) with explicit `--system` vs `--user` scope.
+- Install, update, inspect, and uninstall Flatpak **applications** and prune orphaned **runtimes** (`flatpak uninstall --unused`).
+- Prove final state with `flatpak remotes`, `flatpak list --app`, and `flatpak list --runtime`.
+:::

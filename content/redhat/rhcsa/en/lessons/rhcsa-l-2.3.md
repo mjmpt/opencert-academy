@@ -22,91 +22,117 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Automation Ticket: Morning Fleet Check Script
+Operations currently runs manual `ping` and `df` checks across ten RHEL hosts every morning. You are asked to replace that routine with `/usr/local/bin/morning-check.sh`: an executable Bash script that accepts an optional disk-threshold percentage as `$1` (defaulting to `85`), loops through every host without aborting when one host is unreachable, tests exit codes and numeric thresholds cleanly, and prints one predictable report line per host even when invoked from `cron` or a systemd timer.
+:::
 
-The operations team checks ten servers every morning by hand: ping each host, test disk space, and print a one line verdict per host. The administrator automates it as a small Bash script with a host list variable, a loop, a disk threshold test, script inputs for the threshold, and clean output the team can paste into the morning report. Exam scripts are graded on behaviour, so the script must run from any directory, handle missing arguments gracefully, and produce predictable output.
+## Script foundations: shebang, permissions, and safe quoting
 
-## What you need to know
+An EX200 grading script tests your shell script from an arbitrary working directory with a minimal `PATH`. Build four habits into every script from line 1:
 
-### Scripts start with a shebang and executable permission
+1. **Explicit shebang**: start line 1 with `#!/bin/bash` so the kernel invokes Bash regardless of the caller's login shell.
+2. **Executable mode**: set `chmod 0755 /usr/local/bin/morning-check.sh` (or `0750` for ops-only scripts) and verify with `ls -l`.
+3. **Quote variable expansions (`"$VAR"`)**: unquoted variables split on whitespace and expand glob wildcards (`*`, `?`), breaking on filenames with spaces or empty strings.
+4. **Separate stdout from stderr**: send report lines to stdout (`echo`) and usage/error messages to stderr (`echo "Usage: $0 [threshold]" >&2`) followed by a non-zero exit code (`exit 2`).
 
-The first line names the interpreter, commonly #!/bin/bash on RHEL. Without it, execution depends on the invoking shell fallback. Making the script executable with chmod +x allows direct invocation by path. Scripts should use absolute paths for external commands in scheduled contexts, because cron and systemd environments carry minimal PATH values. Quoting variables prevents word splitting when values contain spaces, a failure that scales with the first filename containing a space. A two line header comment stating purpose and usage pays for itself at the first 02:00 debugging session.
+## Conditionals, test operators, and exit statuses
 
-Set the shebang, the executable bit, and absolute command paths before any logic. Invocation context is part of the script.
+Every Linux command finishes with an integer **exit status** stored in `$?`: `0` indicates success (true in Bash `if` statements) and `1` through `255` indicates failure (false). You can branch directly on a command's exit status (`if systemctl is-active --quiet sshd; then ... fi`) or evaluate conditions with `[ ... ]` (`test`) / `[[ ... ]]`:
 
-### Conditionals test exit codes and values
+| Category | Operator | Meaning |
+|---|---|---|
+| **Numeric** | `-eq`, `-ne`, `-gt`, `-ge`, `-lt`, `-le` | Compare integers (`[ "$USE" -gt "$LIMIT" ]`) |
+| **String** | `=`, `!=`, `-z`, `-n` | Equal, not equal, empty string (`-z`), non-empty string (`-n`) |
+| **File / path** | `-e`, `-f`, `-d`, `-r`, `-w`, `-x` | Exists, regular file, directory, readable, writable, executable |
+| **Logic** | `&&`, `||`, `!` | Logical AND, OR, negation |
 
-The test construct and its bracket form evaluate conditions: string equality, numeric comparison, file existence with -f, -d, and -e, and emptiness with -z. After any command, $? holds its exit status, and an if statement can branch on that status directly. A missing service check becomes if systemctl is-active --quiet service; then ... fi. Numeric thresholds need numeric comparison operators, not string equality, and missing variables break integer tests unless defaults are supplied. Conditionals turn scripts from command lists into small decision makers, which is the entire point of automation.
+Watch the classic Bash trap: `>` inside single brackets `[ "$USE" > "$LIMIT" ]` does **not** compare numbers; it creates an empty file named after `$LIMIT` via output redirection. Always use `-gt`, `-lt`, `-eq`, or `(( USE > LIMIT ))` for arithmetic comparisons.
 
-Branch on exit codes and explicit tests. Echo text is not a condition.
+## Positional inputs, command substitution, and loops
 
-### Loops iterate inputs and command output
+| Special variable | Meaning inside a Bash script |
+|---|---|
+| `$0` | Path/name used to invoke the script |
+| `$1`, `$2`, ... | First, second, ... positional arguments passed on the command line |
+| `$#` | Count of positional arguments supplied |
+| `"$@"` | Every positional argument preserved as a separate quoted word |
+| `$(cmd)` | **Command substitution**: captures stdout of `cmd` into a variable |
+| `${1:-85}` | Parameter default: uses `$1` if set and non-empty, otherwise `85` |
 
-for loops iterate word lists, ranges with brace expansion, or captured command output. Iterating over command substitution output word-splits by whitespace, which suits simple token lists such as hostnames. While loops suit line oriented processing with read. Each iteration should be self-contained: act, report, continue. The morning check loops over a HOSTS variable, tests each host, and prints one verdict line per host. A loop that aborts on the first failure produces the least useful report possible, so per-item failure handling inside the loop matters as much as the loop syntax itself.
+### Choosing `for` vs `while read` loops
 
-Design loops to complete the full iteration set. One bad host must not silence nine good reports.
+- **`for` loops** iterate word lists, brace ranges (`for i in {1..10}`), file globs (`for f in /etc/yum.repos.d/*.repo`), or positional arguments (`for host in "$@"`).
+- **`while IFS= read -r line; do ... done < hosts.txt`** reads a file line by line safely without word-splitting spaces or mangling backslashes.
 
-### Inputs and captured output connect script to administrator
+Always isolate per-item failures inside the loop body so one unreachable server records `UNREACHABLE` and lets the remaining nine servers finish reporting.
 
-Positional parameters $1, $2, and onward accept invocation values such as a disk threshold percentage. The $# count parameter enables usage validation when arguments are missing. Command substitution in backticks or parentheses captures output into variables for testing or reporting. Scripts should validate inputs, print usage to stderr with a nonzero exit when arguments are wrong, and keep stdout for the report itself. That discipline lets cron, systemd timers, and humans all consume the same script safely. Exam scripts fail on unhandled missing input and on output polluted by diagnostics, so the interface contract matters as much as the logic.
-
-Validate inputs, separate diagnostics from report output, and exit nonzero on misuse.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the ten-server morning check script and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Automate the morning ten-server check as a reusable script.
-
-1. Write the script with shebang, HOSTS variable, and threshold positional input with usage check.
-2. Loop over hosts, test reachability, and check disk use with df output parsed by awk.
-3. Print one verdict line per host and a summary count at the end.
-4. Make the script executable and run it with two different thresholds to compare behaviour.
-5. Run it from a different working directory and via cron environment rules to confirm absolute paths work.
+## Implementing and verifying `/usr/local/bin/morning-check.sh`
 
 ```bash
 #!/bin/bash
+# Purpose: Check reachability and root disk usage against a percentage threshold.
+# Usage: /usr/local/bin/morning-check.sh [limit_percent]
+
 HOSTS="srv1 srv2 srv3"
 LIMIT="${1:-85}"
+
+if ! [[ "$LIMIT" =~ ^[0-9]+$ ]] || [ "$LIMIT" -lt 1 ] || [ "$LIMIT" -gt 100 ]; then
+  echo "Usage: $0 [integer_percent_1_to_100]" >&2
+  exit 2
+fi
+
+FAILS=0
 for h in $HOSTS; do
-  if ping -c1 -W2 "$h" >/dev/null 2>&1; then
-    USE=$(df / --output=pcent | tail -1 | tr -d '%')
-    if [ "$USE" -gt "$LIMIT" ]; then echo "$h DISK ${USE}% over $LIMIT"; else echo "$h OK disk ${USE}%"; fi
+  if /usr/bin/ping -c 1 -W 2 "$h" >/dev/null 2>&1; then
+    USE=$(/usr/bin/df / --output=pcent | /usr/bin/tail -n 1 | /usr/bin/tr -dc '0-9')
+    if [ "$USE" -gt "$LIMIT" ]; then
+      echo "$h ALERT disk=${USE}% threshold=${LIMIT}%"
+      FAILS=$((FAILS + 1))
+    else
+      echo "$h OK disk=${USE}%"
+    fi
   else
     echo "$h UNREACHABLE"
+    FAILS=$((FAILS + 1))
   fi
 done
+
+echo "SUMMARY issues=$FAILS"
+exit 0
 ```
 
-The loop completes all hosts regardless of individual failures, because each test is contained. The threshold input defaults safely when omitted and is validated implicitly by the numeric comparison failing loudly on text. Command substitution captures only the percentage digits after filtering, and quoting protects hostnames and numbers throughout. Running from another directory proves no hidden relative-path dependency exists.
+Test syntax, edge cases, and non-interactive execution from `/tmp` before closing the ticket:
 
-| Construct | Purpose | Exam trap |
+```bash
+chmod 0755 /usr/local/bin/morning-check.sh
+bash -n /usr/local/bin/morning-check.sh
+(cd /tmp && /usr/local/bin/morning-check.sh 50)
+(cd /tmp && /usr/local/bin/morning-check.sh badarg; echo "exit=$?")
+```
+
+`bash -n` parses the entire script for syntax errors (missing `fi`, `done`, or unclosed quotes) without executing a single command.
+
+| Script element | Purpose | Exam verification habit |
 |---|---|---|
-| if [ ... ]; then | Branch on test result | String equality for numbers |
-| for x in list | Iterate tokens or captures | Aborting on first failure |
-| $1 and $# | Inputs and validation | Missing argument crashes |
-| $(command) | Capture output to variable | Unquoted splitting on spaces |
+| `bash -n script.sh` | Dry-run syntax check | Catch missing `then` / `fi` / `done` before running |
+| `bash -x script.sh` | Execution trace (`set -x`) | Inspect expanded variable values line by line |
+| `cd /tmp && /path/script` | Test from different CWD | Prove zero hidden relative-path dependencies |
+| `$?` check on bad args | Validate error path | Confirm stderr output and non-zero exit code |
 
-## Common pitfalls
+:::predict Predict before checking: an EX200 candidate writes `if [ "$USE" > "$LIMIT" ]; then` inside a disk-check script and tests it with `USE=40` and `LIMIT=85`. What happens?
+Single brackets `[ ... ]` treat `>` as a shell **output redirection operator**, not a greater-than comparison. Bash creates a blank file named `85` in the current directory and evaluates `[ "40" ]`, which is a non-empty string and therefore evaluates to **true**, falsely firing the alert. Use `[ "$USE" -gt "$LIMIT" ]`.
+:::
 
-- **Scripts without shebang or executable bit.** Invocation fails or falls back unpredictably. Set both explicitly.
-- **Unquoted variables.** Spaces split arguments and break commands. Quote expansions by default.
-- **Loops that abort early.** The report must cover every item. Contain failures per iteration.
-- **Diagnostics polluting stdout.** Reports and errors need separate streams. Send usage errors to stderr.
-- **Relative paths in scheduled scripts.** Cron starts elsewhere. Use absolute paths everywhere.
+:::warning Common RHCSA shell scripting pitfalls
+- **Omitting `#!/bin/bash` or `chmod +x`**: scripts fail direct invocation by path during automated grading.
+- **Using `=` or `>` for numeric comparisons inside `[ ... ]`**: string comparison treats `"9"` as greater than `"85"`, and `>` redirects output to a file. Always use `-eq`, `-ne`, `-gt`, `-ge`, `-lt`, `-le`.
+- **Leaving spaces out around `[` and `]`**: `[` is a command; `[ "$a" = "$b" ]` requires whitespace immediately inside both brackets.
+- **Forgetting absolute paths for cron/timer scripts**: non-interactive environments carry minimal `PATH`; verify with `env -i PATH=/usr/bin:/bin /usr/local/bin/script.sh`.
+- **Printing debug text to stdout**: automated graders compare exact stdout lines; write diagnostics to stderr (`>&2`).
+:::
 
-## Exam focus
-
-- Write executable scripts with shebang, quoting, and absolute paths.
-- Use conditionals on exit codes, file tests, and numeric thresholds.
-- Loop over inputs and captured output without early abort.
-- Validate positional inputs and separate report output from diagnostics.
-
-## Summary
-
-- The ten-server morning check script comes first: read the current state before changing anything.
-- **Scripts start with a shebang and executable permission**: The first line names the interpreter, commonly #!/bin/bash on RHEL.
-- **Conditionals test exit codes and values**: The test construct and its bracket form evaluate conditions: string equality, numeric comparison, file existence with -f, -d, and -e, and emptiness with -z.
-- **Loops iterate inputs and command output**: for loops iterate word lists, ranges with brace expansion, or captured command output.
-- **Inputs and captured output connect script to administrator**: Positional parameters $1, $2, and onward accept invocation values such as a disk threshold percentage.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-2.3 shell scripting checklist
+- Create executable Bash scripts (`#!/bin/bash`, `chmod +x`, syntax checked with `bash -n`) safe from any working directory.
+- Branch reliably using `if/elif/else/fi`, `case`, command exit codes (`$?`), file tests (`-f`, `-d`, `-e`), string tests (`-z`, `=`), and numeric tests (`-gt`, `-eq`).
+- Process positional arguments (`$1`, `$#`, `"$@"`), command substitution (`$(...)`), and `for` / `while read` loops cleanly.
+:::

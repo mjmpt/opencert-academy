@@ -22,86 +22,105 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Storage Provisioning Ticket: New 200 GiB GPT Data Disk
+A fresh 200 GiB virtual disk has been attached to a RHEL 10 application server. You must verify the exact empty block device without touching the OS disk, initialize a **GPT** partition table, carve a 100 GiB named data partition while reserving the remaining 100 GiB for future expansion, ensure the kernel registers the new partition node, and know how to delete a mis-sized partition safely if specs change.
+:::
 
-A new 200 GB disk arrives for a data volume. The administrator must partition it GPT style, create a first partition for the application data, and leave room for growth, then later remove a mis-sized partition without touching the others. Disk identity mistakes here are expensive: partitioning the wrong device destroys its contents at the first write. Enumeration before creation is the whole safety story.
+## Enumerating block devices before writing a single byte
 
-## What you need to know
-
-### Disks are enumerated before they are partitioned
-
-lsblk lists block devices with sizes, types, mountpoints, and tree relationships. Devices appear as sdX or nvmeXnY names with partition children indented beneath. GPT is the modern partitioning scheme using protective protective MBR compatibility plus a primary and backup header with CRC checks, supporting many partitions and large disks beyond legacy limits. parted prints the partition table with parted -s device print, showing free space, partition numbers, start and end sectors, filesystem type guesses, and names. Confirming device size and current contents from this listing prevents the catastrophic wrong-disk write that no undo reverses.
-
-Enumerate first, always. The device name you partition must be proven by size and role.
-
-### Creating partitions reserves space with intent
-
-parted mkpart creates a named partition between start and end positions, using units or percentages. Sizing decisions reserve growth room deliberately rather than consuming the disk on day one. Alignment to physical sector boundaries happens automatically in modern tools. Creating the partition table itself with mklabel gpt on a blank disk precedes any parts. Interactive parted sessions allow inspection between steps, while -s script mode suits repeatable exam sequences. After creation, partprobe or a reboot informs the kernel, and lsblk confirms the new device node before formatting touches it.
-
-Name partitions and reserve growth space at creation. Regretted layouts cost data movement later.
-
-### Removing partitions is surgical and final
-
-parted rm removes a numbered partition, leaving the rest of the table intact. Deleting the wrong number destroys the partition the task needed, and no undelete exists at this layer. Verification by listing after removal confirms the intended hole and surviving partitions. Filesystems on removed partitions become inaccessible even though bytes may linger, which is why backups precede restructuring. Exam tasks pair create and remove operations on GPT disks, grading the final table with print output, so exact numbers and names matter.
-
-Print before and after modifying tables. Numbers shift after deletions, so re-list rather than remembering.
-
-### Partition identity is device plus number
-
-Kernel names such as /dev/sda2 or /dev/nvme0n1p2 identify partitions for formatting and mounting. UUIDs from partitions arrive later with filesystems. Persistent references by filesystem UUID in fstab survive device name changes across hardware moves, a theme the mounting lessons develop. GPT partition GUIDs uniquely identify each partition globally, visible in parted output. Administrators distinguish disk identity, partition number, and filesystem identity as three different handles, choosing the stable one for configuration files. Confusing them is how mounts migrate to the wrong volume after hardware changes.
-
-Use stable identities in persistent config. Device names are enumeration artefacts, GUIDs and UUIDs endure.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the new data disk partitioning and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Partition a new GPT disk with a named data partition and growth reserve.
-
-1. Enumerate block devices and identify the new disk by size and empty status.
-2. Create a GPT partition table on the verified device.
-3. Create the named data partition sized to leave explicit growth reserve.
-4. Inform the kernel and confirm the new partition node with lsblk.
-5. Print the final table and record partition number, start, and end for later steps.
+Destroying the wrong disk has no undo. Always inspect the full block device tree with **`lsblk`** and confirm both disk size and absence of existing mountpoints before touching `parted` or `gdisk`:
 
 ```bash
-lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
-parted -s /dev/sdb print
-parted -s /dev/sdb mklabel gpt
-parted -s /dev/sdb mkpart data ext4 1MiB 100GiB
-parted -s /dev/sdb print
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+```
+
+- SATA/SCSI/VirtIO disks appear as `/dev/sda`, `/dev/sdb`, `/dev/vdb` (partitions `/dev/sdb1`, `/dev/sdb2`).
+- NVMe disks appear as `/dev/nvme0n1` (partitions `/dev/nvme0n1p1`, `/dev/nvme0n1p2`).
+
+### Why RHEL 10 standardizes on GPT over MBR
+
+| Property | Legacy MBR (`msdos`) | Modern GPT (`gpt`) |
+|---|---|---|
+| Maximum disk size | 2 TiB | Up to 8 ZiB (64-bit LBA) |
+| Partition limit | 4 primary (requires extended/logical workaround) | **128 partitions** standard (no extended/logical needed) |
+| Redundancy & integrity | Single partition table at sector 0 | **Primary + backup GPT header** with CRC32 checksums + protective MBR |
+| Identifiers | Disk signature + partition number | Unique **Partition GUID (`PARTUUID`)** per partition plus filesystem **`UUID`** after `mkfs` |
+
+## Creating, inspecting, and deleting GPT partitions with `parted`
+
+`parted` supports both interactive mode (`sudo parted /dev/sdb`) and repeatable script mode (`-s`). Unlike `fdisk`, **`parted` writes changes immediately to disk** without waiting for a final `w` confirmation command, so verify every device path and partition number before pressing Enter.
+
+```bash
+# 1. Inspect the disk first (errors cleanly with "unrecognised disk label" if blank)
+sudo parted -s /dev/sdb print
+
+# 2. Initialize a GPT partition table on the verified empty disk
+sudo parted -s /dev/sdb mklabel gpt
+
+# 3. Create a 100 GiB named partition starting at 1MiB (optimal 1 MiB sector alignment)
+sudo parted -s /dev/sdb mkpart appdata xfs 1MiB 100GiB
+
+# 4. Optional: set a partition flag such as lvm or swap when needed
+# sudo parted -s /dev/sdb set 1 lvm on
+
+# 5. Notify the kernel of the updated partition table and verify the device node
+sudo udevadm settle
+sudo partprobe /dev/sdb
+sudo parted -s /dev/sdb print free
 lsblk /dev/sdb
 ```
 
-Enumeration by size proves the target disk before any table write. The GPT label comes first, then a named partition with growth reserve left unallocated deliberately. Script mode keeps the sequence repeatable, and the final print plus lsblk confirm both table state and kernel visibility before formatting begins in later lessons.
+Note that the filesystem-type argument in `parted mkpart appdata xfs ...` sets only the GPT partition type hint; it does **not** format the filesystem (`mkfs.xfs` / `mkfs.ext4` happens in the next step!).
 
-| Operation | Command shape | Verify with |
+### Deleting a mis-sized partition safely
+
+If partition 2 was created with the wrong size, confirm it is **unmounted** (`findmnt /dev/sdb2`), print the table to confirm the exact number, remove it, and refresh kernel state:
+
+```bash
+sudo parted -s /dev/sdb print
+sudo parted -s /dev/sdb rm 2
+sudo partprobe /dev/sdb
+lsblk /dev/sdb
+```
+
+## Tracking three distinct storage identities
+
+| Layer | Example handle | Stability across reboots / hardware changes |
 |---|---|---|
-| List table | parted -s DEV print | Numbers, sizes, free space |
-| Create label | parted -s DEV mklabel gpt | Empty GPT table printed |
-| Add partition | parted -s DEV mkpart name fs start end | New numbered partition listed |
-| Remove partition | parted -s DEV rm NUMBER | Table without that number |
+| **Kernel device path** | `/dev/sdb1`, `/dev/nvme0n1p1` | **Volatile**: can shift if another disk is added or controller order changes |
+| **GPT Partition GUID** | `PARTUUID="a1b2c3..."` | Stable for the partition even before formatting |
+| **Filesystem UUID** | `UUID="8f41..."` (from `blkid`) | **Standard persistent handle for `/etc/fstab`** |
 
-## Common pitfalls
+Always inspect stable identifiers with `lsblk -f` or `sudo blkid /dev/sdb1` before writing `/etc/fstab` entries.
 
-- **Partitioning the wrong device.** Enumeration by size and role precedes all writes. There is no undo.
-- **Consuming the whole disk on day one.** Growth reserves are decided at creation. Regret is expensive.
-- **Trusting remembered partition numbers.** Numbers shift after deletions. Re-list before every edit.
-- **Forgetting kernel refresh.** New nodes may not appear until partprobe or reboot. Confirm with lsblk.
-- **Confusing partition GUID with filesystem UUID.** Different layers, different lifetimes. Choose per use.
+### Interactive `gdisk` / `fdisk` alternatives and verifying free space
 
-## Exam focus
+Although `parted -s` excels in repeatable scripts, RHEL 10 also ships `gdisk` and modern GPT-aware `fdisk` (`g` creates a GPT label, `n` adds a partition with `+100G` sizing, `t` sets partition type codes such as Linux LVM `8e00` or Linux swap `8200`, `p` previews changes in memory, and `w` writes the table). Unlike `parted`, `fdisk` and `gdisk` buffer edits until `w` is pressed, allowing you to quit safely with `q` if you spot a mistake. Regardless of tool choice, finish every partitioning task by running `parted -s /dev/sdb print free` alongside `lsblk -o NAME,SIZE,TYPE,PARTUUID /dev/sdb` to confirm alignment, exact partition size, and kernel device visibility.
 
-- Enumerate disks and prove the target device identity.
-- Create GPT labels and named partitions with growth reserves.
-- Remove partitions surgically with before and after listings.
-- Distinguish device, partition, and filesystem identities.
+## Quick reference: essential GPT partition commands
 
-## Summary
+| Task | Command | Proof to check |
+|---|---|---|
+| Enumerate disks & mounts | `lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS` | Confirm target disk has zero mounts |
+| Print GPT table + free gaps | `parted -s /dev/sdb print free` | Partition numbers, start/end, free space |
+| Create GPT label | `parted -s /dev/sdb mklabel gpt` | `Partition Table: gpt` |
+| Add aligned partition | `parted -s /dev/sdb mkpart name xfs 1MiB 100GiB` | New partition listed & `/dev/sdb1` present |
+| Refresh kernel table | `partprobe /dev/sdb` + `udevadm settle` | `lsblk /dev/sdb` shows new node |
+| Delete partition N | `parted -s /dev/sdb rm N` | Partition N removed from `print` |
 
-- The new data disk partitioning comes first: read the current state before changing anything.
-- **Disks are enumerated before they are partitioned**: lsblk lists block devices with sizes, types, mountpoints, and tree relationships.
-- **Creating partitions reserves space with intent**: parted mkpart creates a named partition between start and end positions, using units or percentages.
-- **Removing partitions is surgical and final**: parted rm removes a numbered partition, leaving the rest of the table intact.
-- **Partition identity is device plus number**: Kernel names such as /dev/sda2 or /dev/nvme0n1p2 identify partitions for formatting and mounting.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::predict Predict before checking: you run `parted -s /dev/sdb mkpart logs xfs 100GiB 120GiB`, see exit code `0`, and immediately run `mount /dev/sdb2 /mnt/logs`. Why does `mount` fail with `wrong fs type` or `bad superblock`?
+`parted mkpart` creates the GPT partition boundary and sets the partition type metadata hint only; it **never writes an XFS filesystem**. You must run `mkfs.xfs /dev/sdb2` before mounting `/dev/sdb2`.
+:::
+
+:::warning Common GPT partitioning mistakes
+- **Running `parted mklabel gpt` on a disk that already holds data**: `parted` applies writes immediately with no undo prompt; always prove the disk is blank via `lsblk` first.
+- **Starting partition 1 at `0` instead of `1MiB`**: triggers alignment warnings and degraded SSD/SAN IO; start at `1MiB` (or `2048s`).
+- **Forgetting `partprobe` / `udevadm settle`**: `/dev/sdb1` may not appear immediately for `mkfs` or `pvcreate` until the kernel reloads the partition table.
+- **Assuming `parted` numbers stay static after deleting partition 1**: always re-run `parted -s /dev/sdb print` before issuing a second `rm` or `mkfs`.
+:::
+
+:::exam-lens EX200 objective rhc-4.1 GPT partitioning checklist
+- Enumerate block devices safely (`lsblk`, `blkid`) before making table edits.
+- Initialize GPT tables (`parted mklabel gpt`), create aligned partitions (`mkpart`), set flags (`lvm`, `swap`), delete partitions (`rm`), and refresh kernel nodes (`partprobe`, `udevadm settle`).
+- Distinguish volatile `/dev/sdXN` device paths from persistent `PARTUUID` and filesystem `UUID` identifiers.
+:::

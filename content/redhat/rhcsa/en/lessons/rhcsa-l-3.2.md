@@ -22,87 +22,111 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Incident Ticket: Starved Database Host & Runaway Batch Job
+At 12:15, a RHEL 10 database server becomes sluggish as load averages spike past core count. Three user processes are consuming 95% CPU, including a runaway `reportgen` script starving PostgreSQL. You must pinpoint the exact CPU and memory hogs with live tooling, inspect parent-child trees and owners before acting, lower batch priority with `nice`/`renice`, and escalate signals safely (`SIGTERM` before `SIGKILL`) without disturbing the database daemon.
+:::
 
-A database host slows to a crawl at midday. Three processes compete for CPU, one is a runaway report job, and the database itself risks being starved. The administrator must identify the hogs by resource use, stop the runaway without killing the database, and lower the priority of batch work so interactive services win under load. Process literacy under pressure is a graded EX200 skill because the commands are unforgiving about targets.
+## Finding CPU and memory hogs accurately
 
-## What you need to know
+Never act on a stale PID copied from five minutes ago; Linux recycles PIDs under heavy fork churn. Always query live kernel state right before sending any signal:
 
-### ps and top rank resource consumption
-
-ps aux lists processes with CPU and memory columns, sortable by intensity. top and htop provide live ranked views where the %CPU and %MEM columns name the current hogs. Load average from uptime or /proc/loadavg summarises pressure across cores. Identifying the right target comes before any signal: the runaway report, the database daemon, and an innocent kernel thread can sit adjacent in listings. Exam tasks specify process names or users, and killing by guessed PID from a stale listing hits recycled PIDs. Fresh identification immediately before action is the professional habit.
-
-Identify immediately before acting. PIDs recycle, and stale listings aim signals at strangers.
-
-### Signals escalate from polite to final
-
-kill sends TERM by default, asking the process to shut down cleanly. A process ignoring TERM receives KILL after a measured interval, which cannot be caught and permits no cleanup. STOP pauses without killing, useful for freezing a hog while investigating. Mapping signals with kill -l avoids guessing numbers. Service processes should normally be stopped through systemctl so systemd restarts policies apply, reserving raw kill for runaways and user processes. Force-killing a database mid-write trades load relief for recovery work, so target selection matters more than signal strength.
-
-TERM first, verify, then KILL. Escalation is a sequence, not a reflex.
-
-### Nice values bias the scheduler toward interactive work
-
-Linux scheduling priority outside real-time classes uses nice values from -19 (highest priority, root only) to 19 (lowest). A new process inherits a default nice of 0. nice launches a command at a chosen niceness, and renice adjusts a running process. Batch reports at nice 10 yield CPU to interactive services under contention while still progressing when the system is idle. Priority changes apply per process, not per user, unless systemd CPUWeight or slice controls say otherwise. Exam tasks check priority with ps -o ni, so the verification command is part of the skill.
-
-Verify priority with ps output after renice. Intended nice is not applied nice.
-
-### Process ownership ties signals to accountability
-
-Every process runs as a user, and signals require permission: your own processes freely, others only as root through sudo. Killing another administrator's mystery process without identifying its owner and purpose recreates the incident it meant to solve. pstree shows parent-child relationships so killing a tree deliberately includes or excludes children as intended. The database starvation case resolves by identifying the report job owner, lowering its priority or stopping it with TERM, and confirming database CPU recovery in top. Process work is system intervention with names attached, not abstract percentages.
-
-Check owner and parent before signalling. Processes are colleagues' work made visible.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the starved database host relief and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Relieve a starved database host by identifying and reprioritising the runaway batch job.
-
-1. Rank processes by CPU and memory to name the hogs and the victim database.
-2. Confirm the runaway job owner, parent, and command line before acting.
-3. Lower the batch job priority with renice and observe CPU redistribution in top.
-4. Stop the job with TERM if priority alone is insufficient, verifying exit afterwards.
-5. Confirm database responsiveness recovered and no unintended process was harmed.
+- **`uptime` / `w` / `/proc/loadavg`**: inspect 1-, 5-, and 15-minute load averages alongside `nproc` (a load average of 8.0 on a 2-vCPU host indicates severe CPU/IO queuing; on a 16-vCPU host it is comfortable).
+- **`ps` with custom columns and sorting**:
 
 ```bash
-top -b -n 1 | head -15
-ps aux --sort=-%cpu | head
-pstree -p $(pgrep -f reportgen | head -1)
-renice -n 15 -p 4211
-ps -o pid,ni,pcpu,comm -p 4211
-kill 4211
-sleep 2; ps -p 4211
+# Top 10 CPU consumers with user, PID, PPID, nice value, CPU%, MEM%, and command
+ps -eo user,pid,ppid,ni,pcpu,pmem,stat,cmd --sort=-%cpu | head -n 11
+
+# Top 10 memory consumers
+ps -eo user,pid,ppid,ni,pcpu,pmem,rss,cmd --sort=-%mem | head -n 11
+
+# Find PIDs matching a process name or command string
+pgrep -af reportgen
+
+# Inspect parent-child hierarchy before terminating a process tree
+pstree -p $(pgrep -f reportgen | head -n 1)
 ```
 
-Ranking identifies the hog, pstree shows its tree, renice reduces contention without stopping useful batch progress, and ps confirms the applied niceness. The kill fallback uses TERM with a verification pause, because immediate KILL would deny the job its cleanup path. Each step checks state rather than assuming effect.
+- **`top` interactive triage**: press **`P`** to sort by `%CPU`, **`M`** to sort by `%MEM`, **`r`** to renice a PID live, **`k`** to signal a PID, **`c`** to toggle full command line arguments, and **`q`** to quit. For scripts or tickets, capture one non-interactive snapshot via `top -b -n 1 | head -n 20`.
 
-| Tool | Answers which question | Exam caution |
+## Escalating Linux signals cleanly
+
+Signals let the kernel notify or terminate processes. List every signal name and number with `kill -l`:
+
+| Signal | Number | Effect & when to use |
 |---|---|---|
-| top / ps aux | Who consumes CPU and memory now? | Stale listings aim at recycled PIDs |
-| pstree | Who spawned whom? | Kill trees deliberately, not accidentally |
-| renice | How do I bias priority? | Verify with ps -o ni afterwards |
-| kill TERM then KILL | How do I stop it cleanly first? | Services prefer systemctl stop |
+| `SIGHUP` | `1` | Hangup / **reload configuration** without dropping connections on supporting daemons |
+| `SIGINT` | `2` | Keyboard interrupt (`Ctrl+C`) |
+| `SIGKILL` | `9` | **Forced immediate termination** (cannot be caught or ignored; skips cleanup and flushing; last resort only) |
+| `SIGTERM` | `15` | **Default `kill` signal**: polite shutdown request allowing open files and locks to close cleanly |
+| `SIGSTOP` / `SIGCONT` | `19` / `18` | Freeze a runaway process in place to inspect state, then resume it later |
 
-## Common pitfalls
+Always follow the escalation rule:
 
-- **Killing from stale listings.** PIDs recycle within minutes under load. Re-identify right before signalling.
-- **KILL as the first signal.** Cleanup never runs. TERM, wait, verify, then escalate.
-- **Renicing without verification.** Applied niceness differs from intended when permissions bite. Read ps output.
-- **Stopping services with raw kill.** Systemd restart policy resurrects or orphans them. Use systemctl for services.
-- **Ignoring process ownership.** Signalling colleagues work blind recreates incidents. Identify owner and parent first.
+1. If the target is a **systemd service** (like `postgresql` or `httpd`), use `systemctl stop` or `systemctl reload`, **not** raw `kill` (systemd restart policies will simply respawn killed services).
+2. For user or batch processes, send **`SIGTERM`** first (`kill 4211`), wait two seconds, verify with `ps -p 4211`, and escalate to `kill -9 4211` only if the process ignores `SIGTERM`.
+3. `pkill -u <user> <pattern>` or `killall <name>` targets multiple processes by owner or name; preview matching PIDs with `pgrep -af` first.
 
-## Exam focus
+## Adjusting scheduling priority with `nice` and `renice`
 
-- Rank processes by CPU and memory use accurately.
-- Stop runaway processes with escalating signals correctly.
-- Adjust scheduling priority with nice and renice, verified by ps.
-- Confirm recovery of the starved service afterwards.
+Normal Linux processes use scheduling **niceness (`NI`)** ranging from **`-20`** (highest CPU priority) to **`+19`** (lowest CPU priority), defaulting to **`0`**:
 
-## Summary
+- **Regular users** can only **increase** niceness (make their own processes *nicer* / lower priority, e.g., `0 -> +10` or `+15`). They can never lower niceness back toward `0` or negative values.
+- **`root` (via `sudo`)** can assign any niceness from `-20` to `+19` on any process.
+- **`nice`** launches a **new** command with a chosen niceness; **`renice`** modifies one or more **already-running** processes (by PID `-p`, process group `-g`, or owning user `-u`).
 
-- The starved database host relief comes first: read the current state before changing anything.
-- **ps and top rank resource consumption**: ps aux lists processes with CPU and memory columns, sortable by intensity.
-- **Signals escalate from polite to final**: kill sends TERM by default, asking the process to shut down cleanly.
-- **Nice values bias the scheduler toward interactive work**: Linux scheduling priority outside real-time classes uses nice values from -19 (highest priority, root only) to 19 (lowest).
-- **Process ownership ties signals to accountability**: Every process runs as a user, and signals require permission: your own processes freely, others only as root through sudo.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+```bash
+# Start a new heavy compression batch at low priority (+15)
+nice -n 15 tar -czf /var/backups/archive.tar.gz /srv/reports
+
+# Lower priority of an already-running runaway job (PID 4211) to +15
+sudo renice -n 15 -p 4211
+
+# Raise priority of an urgent troubleshooting tool (root only, negative nice)
+sudo renice -n -5 -p 5120
+
+# Prove the applied niceness directly from the kernel
+ps -o pid,user,ni,pri,pcpu,comm -p 4211
+```
+
+## Step-by-step relief of the starved database host
+
+```bash
+# 1. Confirm CPU pressure and identify the runaway job vs PostgreSQL
+uptime && nproc
+ps -eo user,pid,ppid,ni,pcpu,pmem,cmd --sort=-%cpu | head -n 10
+
+# 2. Verify parent tree and lower reportgen priority first
+pstree -p 4211
+sudo renice -n 19 -p 4211
+ps -o pid,ni,pcpu,comm -p 4211
+
+# 3. If database latency persists, stop reportgen gracefully with SIGTERM and confirm exit
+sudo kill -TERM 4211
+sleep 2
+ps -p 4211 || echo "reportgen exited cleanly"
+```
+
+| Tool | Best operational question | Verification habit |
+|---|---|---|
+| `ps -eo ... --sort=-%cpu` | Snapshot of top CPU/RAM hogs | Always re-run immediately before signaling |
+| `pgrep -af` / `pstree -p` | Match PIDs & parent trees | Preview before `pkill` or `kill` |
+| `nice -n` / `renice -n` | Bias CPU scheduling (`-20` to `+19`) | Confirm `NI` column with `ps -o pid,ni,comm` |
+| `kill -TERM` -> `kill -KILL` | Terminate runaway non-service process | Confirm gone with `ps -p <pid>` |
+
+:::predict Predict before checking: non-root user `analyst` starts a script with `nice -n 10 ./report.sh`, realizes it is running slowly, and runs `renice -n 0 -p <pid>` to restore default priority. Does it succeed?
+No. Regular unprivileged users can only **increase** niceness (further lowering CPU priority, such as `10 -> 15`). Decreasing niceness back to `0` or into negative values (`-1` to `-20`) requires `root` privilege (`sudo renice`).
+:::
+
+:::warning Common process management pitfalls
+- **Defaulting straight to `kill -9`**: skips flush/cleanup handlers and can corrupt open data files or leave stale lockfiles behind; always try `SIGTERM` (15) first.
+- **Using raw `kill` on a systemd-managed daemon**: systemd may immediately respawn the service under `Restart=on-failure` or mark the unit failed; manage daemons via `systemctl`.
+- **Mixing up nice sign direction**: **`-20` is highest priority** (least nice to neighbors) and **`+19` is lowest priority** (nicest to neighbors).
+- **Forgetting to verify applied niceness**: always prove the new `NI` value with `ps -o pid,ni,comm -p <pid>`.
+:::
+
+:::exam-lens EX200 objective rhc-3.2 process & priority checklist
+- Identify CPU and memory hogs live with `ps` (`--sort=-%cpu`, `--sort=-%mem`), `top`, `pgrep`, and `pstree`.
+- Escalate signals properly (`SIGTERM` 15 before `SIGKILL` 9, `SIGHUP` 1 for reload) and use `systemctl` for managed services.
+- Launch processes with `nice -n` and adjust running processes with `renice -n` across `-20` to `+19`, confirming results via `ps -o pid,ni,comm`.
+:::

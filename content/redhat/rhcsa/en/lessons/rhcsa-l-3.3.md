@@ -22,88 +22,149 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Performance & Observability Ticket: Tuned Profile & Persistent Journal
+A latency-sensitive trading API shares a RHEL 10 host with periodic analytics jobs. You must switch the host to the appropriate **`tuned`** profile (matching either the recommended or workload-specific profile) so it persists across reboots, configure **`systemd-journald`** to store journals persistently under `/var/log/journal` so pre-reboot crash logs survive restarts, and filter errors for `myservice.service` quickly with `journalctl`.
+:::
 
-A latency sensitive service shares a host with batch analytics. Default tuning treats both alike, batch IO periodically stalls the service, and after the next reboot the pre-crash logs everyone needs have vanished because the journal lived only in memory. The administrator must apply a suitable tuned profile for the workload, read the journal with filters that isolate the service, and enable persistent journal storage so evidence survives the reboot that testing requires.
+## Selecting and persisting kernel profiles with `tuned`
 
-## What you need to know
+The **`tuned`** daemon applies curated sysctl, CPU governor, scheduler, and disk-elevator settings as named **profiles**, reapplying the selected profile automatically on every reboot:
 
-### Tuned profiles bias kernel settings for workloads
+| Common RHEL `tuned` profile | Workload bias |
+|---|---|
+| `throughput-performance` | Maximizes sustained disk/network throughput (batch, file, database servers) |
+| `latency-performance` | Disables power-saving C-states to minimize scheduling/network latency |
+| `virtual-guest` | Optimized default for RHEL virtual machines |
+| `balanced` | Compromise between power savings and responsiveness |
+| `powersave` | Minimizes electrical consumption |
 
-The tuned service applies collections of sysctl, scheduler, and device settings per profile. Listing profiles with tuned-adm list shows available choices such as throughput-performance for batch heavy hosts and latency-performance for interactive services, plus virtual-guest considerations. The active profile with tuned-adm active shows what is actually applied. Switching profiles changes settings immediately and records the choice for boot persistence through the tuned service. Profiles are workload decisions, not magic faster settings: a throughput profile can harm latency sensitive services sharing the host, which is the scenario tradeoff to reason about rather than blindly maximising benchmarks.
+Essential `tuned-adm` workflow:
+- `tuned-adm list`: list all installed profiles plus the currently active profile.
+- `tuned-adm active`: print the currently applied profile.
+- `tuned-adm recommend`: print the profile RHEL recommends for the detected hardware/hypervisor.
+- `sudo tuned-adm profile <name>`: apply `<name>` immediately and persist it across reboots (ensure `systemctl enable --now tuned` is active).
 
-Choose profiles by workload sensitivity. The fastest sounding profile is often the wrong one for neighbours.
+## Enabling persistent journal storage across reboots
 
-### The journal is the primary system log
+By default (when `Storage=auto` in `/etc/systemd/journald.conf` and `/var/log/journal` does not exist), `systemd-journald` writes logs only into volatile RAM under `/run/log/journal`, so **every journal entry disappears on reboot**.
 
-systemd services log to the journal, queryable with journalctl by unit, priority, time range, boot, and message filters. journalctl -u servicename isolates one service. journalctl -p err surfaces errors only. The -b flag restricts to the current boot, and -b -1 reaches the previous boot after a restart, which is how pre-reboot evidence is recovered when persistence is enabled. Verbose output includes _SYSTEMD_UNIT and priority fields machine readable records. Traditional text logs under /var/log remain for services that write files directly, and both sources belong in a serious investigation.
+To preserve journals across reboots (a high-frequency EX200 objective):
 
-Filter by unit, priority, and boot before reading volume. Unfiltered journals bury the signal.
+1. Either create `/var/log/journal` with proper `systemd-journal` group ownership and setgid permissions (`mkdir -p /var/log/journal && systemd-tmpfiles --create --prefix /var/log/journal`), or set `Storage=persistent` in `/etc/systemd/journald.conf` (or a drop-in under `/etc/systemd/journald.conf.d/persistent.conf`).
+2. Restart or flush journald (`systemctl restart systemd-journald` or `journalctl --flush`).
+3. Confirm `/var/log/journal/<machine-id>/` contains `.journal` files and `journalctl --list-boots` survives a reboot.
 
-### Persistent storage must be enabled deliberately
+## Querying `journalctl` and traditional `/var/log` files
 
-By default the journal may live only in volatile storage under /run/log/journal, vanishing at reboot. Creating /var/log/journal with proper ownership, or setting Storage=persistent in journald.conf, switches to disk backed storage under /var/log/journal that survives reboots. That detail matters less than the consequence: evidence preservation across the reboot your test requires. Disk quotas for journal storage live in the same configuration, preventing log floods from filling the filesystem. Exam tasks check for the directory and resulting persistence after reboot, so creating the directory before restarting logging services is the graded act.
+RHEL pairs **systemd-journald** (binary indexed logs) with **`rsyslog`** (plain-text files under `/var/log/` such as `/var/log/messages`, `/var/log/secure` for auth/sudo/SSH, `/var/log/cron`, and `/var/log/maillog`).
 
-Create /var/log/journal before the reboot whose logs you will need. Persistence after the fact is impossible.
+| `journalctl` flag | Filter behavior |
+|---|---|
+| `-u <unit>` | Show entries for one systemd unit (e.g., `-u sshd -u myservice`) |
+| `-p <prio>` | Filter by syslog priority (`emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug`) and higher |
+| `-b` / `-b -1` | Current boot only (`-b`) or **previous boot** (`-b -1`, requires persistent journal) |
+| `--since` / `--until` | Time window (`--since "2026-12-23 08:00:00"`, `--since "1 hour ago"`) |
+| `-f` / `-n 30` | Follow live log entries / show last 30 lines |
+| `--list-boots` | List all recorded boot indices and timestamps |
 
-### Log locations divide by writer, not by habit
+## Hands-on RHEL 10 SSH lab: `tuned-adm` and persistent `journald`
 
-Services logging through systemd appear in the journal. Services writing files appear under /var/log with names such as secure for authentication, maillog for mail, and cron for scheduled jobs. rsyslog forwards or files journal messages when configured. Knowing the writer decides the location: asking the filesystem for service messages the journal owns wastes the investigation. The administrator combines journalctl filters for service truth with targeted /var/log files for file-based writers, then cites precise timestamps in the ticket. Log fluency is really provenance fluency.
+Apply the latency profile, enable persistent journal storage, and isolate error logs for `myservice` directly in the RHEL 10 shell below:
 
-Ask who wrote the message to decide where it lives. Provenance beats habit.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the latency service journal preservation and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Apply a latency profile, enable persistent journals, and extract one service's errors.
-
-1. List tuned profiles and identify the active one.
-2. Apply the latency suitable profile and confirm with tuned-adm active.
-3. Create persistent journal storage and restart the journal service.
-4. Extract errors for the target service from the current boot with journalctl filters.
-5. Reboot and prove the previous boot journal survived with journalctl --list-boots.
-
-```bash
-tuned-adm list
-tuned-adm active
-tuned-adm profile latency-performance
-mkdir -p /var/log/journal
-systemd-tmpfiles --create --prefix /var/log/journal
-systemctl restart systemd-journald
-journalctl -u myservice -p err -b --no-pager | tail -30
-journalctl --list-boots | head
+```oca-lab
+{
+  "id": "rhcsa-l-3-3-tuned-journal-term",
+  "type": "terminal",
+  "title": "RHEL 10 Console: tuned Profiles & Persistent Journal Filtering",
+  "prompt": "Complete the three RHEL 10 tuning and journal tasks at the prompt (try 'tuned-adm active' or 'cat /etc/systemd/journald.conf' first).",
+  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "hostTitle": "admin@rhel10: ~ - bash (SSH)",
+  "envBadge": "RHEL 10 bash",
+  "promptText": "[admin@rhel10 ~]$",
+  "cwd": "/home/admin",
+  "files": {
+    "/etc/systemd/journald.conf": "[Journal]\n#Storage=auto\n#SystemMaxUse=\n"
+  },
+  "commands": {
+    "tuned-adm active": "Current active profile: virtual-guest",
+    "tuned-adm recommend": "virtual-guest",
+    "tuned-adm list": "Available profiles:\n- balanced\n- latency-performance\n- powersave\n- throughput-performance\n- virtual-guest\nCurrent active profile: virtual-guest",
+    "tuned-adm profile": "Applied profile: latency-performance (persisted via tuned.service).",
+    "mkdir": "Created directory /var/log/journal",
+    "systemd-tmpfiles": "Applied tmpfiles ownership (root:systemd-journal, mode 2755) to /var/log/journal.",
+    "systemctl restart": "Restarted systemd-journald.service (flushed runtime journal to /var/log/journal).",
+    "journalctl": "Dec 23 08:14:02 rhel10 myservice[1942]: [err] upstream timeout connecting to 10.10.2.5:5432\nDec 23 08:14:18 rhel10 myservice[1942]: [err] circuit breaker opened for db-pool"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Activate the latency-performance tuned profile.",
+      "hint": "Try: sudo tuned-adm profile latency-performance",
+      "accept": [
+        "^(sudo\\s+)?tuned-adm\\s+profile\\s+latency-performance$"
+      ],
+      "success": "Switched active tuned profile to latency-performance and persisted it for reboots.",
+      "diagnostics": [
+        { "match": "tuned-adm\\s+active", "why": "tuned-adm active only displays the current profile. Use 'sudo tuned-adm profile latency-performance' to switch." },
+        { "match": "tuned-adm\\s+recommend", "why": "recommend prints RHEL's default suggestion; apply latency-performance with 'sudo tuned-adm profile latency-performance'." }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Create the persistent journal directory /var/log/journal (using mkdir -p).",
+      "hint": "Try: sudo mkdir -p /var/log/journal",
+      "accept": [
+        "^(sudo\\s+)?mkdir\\s+(-p\\s+)?/var/log/journal/?$"
+      ],
+      "success": "Created /var/log/journal. Next, run systemd-tmpfiles --create --prefix /var/log/journal and restart systemd-journald on a real host.",
+      "diagnostics": [
+        { "match": "/run/log/journal", "why": "/run/log/journal is volatile tmpfs wiped on reboot. Persistent storage lives at /var/log/journal." }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Query current-boot error-level logs for unit myservice using journalctl (-u myservice, -p err, -b).",
+      "hint": "Try: journalctl -u myservice -p err -b",
+      "accept": [
+        "^(sudo\\s+)?journalctl\\s+.*-u\\s+myservice(\\.service)?.*-p\\s+(err|3).*(-b|--boot)",
+        "^(sudo\\s+)?journalctl\\s+.*-p\\s+(err|3).*-u\\s+myservice(\\.service)?.*(-b|--boot)",
+        "^(sudo\\s+)?journalctl\\s+.*(-b|--boot).*-u\\s+myservice(\\.service)?.*-p\\s+(err|3)"
+      ],
+      "success": "Filtered current-boot error entries for myservice cleanly.",
+      "diagnostics": [
+        { "match": "^(sudo\\s+)?journalctl\\s*$", "why": "Unfiltered journalctl dumps thousands of lines. Add -u myservice -p err -b." }
+      ]
+    }
+  ]
+}
 ```
 
-Profile listing precedes switching so the change is a decision rather than a guess. Creating the journal directory before restarting journald puts persistence in place for the coming reboot test. Filters by unit, priority, and boot turn a flood into evidence, and list-boots proves previous boot survival afterwards.
+## Proving persistence after reboot
 
-| Need | Command | Evidence |
-|---|---|---|
-| Active tuning profile | tuned-adm active | Current profile name |
-| Service errors this boot | journalctl -u unit -p err -b | Filtered error lines |
-| Previous boot errors | journalctl -b -1 -p err | Prior boot preserved on disk |
-| Persistent journal ready | ls /var/log/journal | Directory with machine ID subdir |
+```bash
+sudo mkdir -p /var/log/journal
+sudo systemd-tmpfiles --create --prefix /var/log/journal
+sudo systemctl restart systemd-journald
+ls -ld /var/log/journal /var/log/journal/*
+journalctl --list-boots
+tuned-adm active && systemctl is-enabled tuned
+```
 
-## Common pitfalls
+After a reboot, `journalctl --list-boots` shows both `-1` (previous boot) and `0` (current boot), proving pre-reboot evidence survived cleanly.
 
-- **Maximising benchmarks with the wrong profile.** Neighbour workloads pay. Choose by sensitivity.
-- **Assuming journals survive reboots.** Volatile storage vanishes. Create /var/log/journal first.
-- **Reading unfiltered journals.** Volume hides signal. Filter by unit, priority, and boot.
-- **Forgetting text log writers.** File-based services log under /var/log. Check provenance.
-- **Switching profiles without verification.** tuned-adm active is the proof. Query after changing.
+:::predict Predict before checking: you create `/var/log/journal` with `mkdir -p /var/log/journal`, do **not** run `systemd-tmpfiles` or restart `systemd-journald`, and immediately check `journalctl --disk-usage`. Why does journald still report logging only under `/run/log/journal`?
+`systemd-journald` checks for `/var/log/journal` on startup or flush (`systemctl restart systemd-journald` or `journalctl --flush`). Until journald restarts or flushes, it continues writing exclusively into volatile `/run/log/journal`.
+:::
 
-## Exam focus
+:::warning Common tuning and journal pitfalls
+- **Assuming `Storage=auto` persists journals without `/var/log/journal`**: if the directory does not exist, `auto` falls back to volatile RAM storage.
+- **Applying `tuned-adm profile` while `tuned.service` is disabled**: confirm `systemctl is-enabled tuned` so the chosen profile reapplies after reboot.
+- **Forgetting disk quotas on noisy servers**: cap persistent journal growth with `SystemMaxUse=500M` in `/etc/systemd/journald.conf` if logs grow rapidly.
+- **Reading raw unfiltered `journalctl`**: always narrow by `-u`, `-p`, `-b`, and `--since` to isolate incidents rapidly.
+:::
 
-- Apply and verify tuned profiles for the workload.
-- Locate and interpret logs and journals with precise filters.
-- Enable persistent journal storage before reboot tests.
-- Prove previous boot evidence survives with list-boots.
-
-## Summary
-
-- The latency service journal preservation comes first: read the current state before changing anything.
-- **Tuned profiles bias kernel settings for workloads**: The tuned service applies collections of sysctl, scheduler, and device settings per profile.
-- **The journal is the primary system log**: systemd services log to the journal, queryable with journalctl by unit, priority, time range, boot, and message filters.
-- **Persistent storage must be enabled deliberately**: By default the journal may live only in volatile storage under /run/log/journal, vanishing at reboot.
-- **Log locations divide by writer, not by habit**: Services logging through systemd appear in the journal.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-3.3 tuning & logging checklist
+- List, recommend, apply, and verify **`tuned`** profiles (`tuned-adm list / active / recommend / profile`) with `tuned.service` enabled.
+- Enable **persistent systemd journals** (`/var/log/journal` + `systemd-tmpfiles` + `systemctl restart systemd-journald`, or `Storage=persistent`) and confirm across reboots with `journalctl --list-boots` and `-b -1`.
+- Filter journals accurately (`-u`, `-p`, `-b`, `--since`, `--until`) and check traditional `/var/log/{messages,secure,cron}` logs when relevant.
+:::

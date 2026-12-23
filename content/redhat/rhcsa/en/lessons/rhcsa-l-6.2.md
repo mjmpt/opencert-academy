@@ -22,87 +22,108 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief DNS & Identity Ticket: Misresolved Hostname After Server Relocation
+After moving a RHEL 10 application server to a new subnet, remote clients connect by IP but fail by name, and the server resolves its own FQDN `appserver1.example.com` to its retired IP address. On Linux, name resolution flows through four stacked layers: the static hostname, `/etc/hosts`, the glibc Name Service Switch (`/etc/nsswitch.conf`), and NetworkManager-managed DNS servers in `/etc/resolv.conf`. You must repair every layer cleanly and prove resolution with layer-specific tools.
+:::
 
-Clients reach the server by IP but not by name, and the server resolves its own name to the wrong address after a move. Resolution involves the static hostname, the hosts file, DNS servers from NetworkManager, and glibc switching order. Each layer can silently override the others. The administrator must make local name, short name, and fully qualified name all resolve correctly for local processes and remote clients alike.
+## Setting the persistent static hostname with `hostnamectl`
 
-## What you need to know
+RHEL tracks three hostname forms, of which the **static hostname** (stored in `/etc/hostname`) is the persistent boot identity:
 
-### The static hostname anchors local identity
+- **`sudo hostnamectl set-hostname appserver1.example.com`** (or `hostnamectl hostname appserver1.example.com`): writes `/etc/hostname` and updates the live kernel hostname immediately.
+- Verify with `hostnamectl` (`Static hostname:`) and `cat /etc/hostname`.
+- Avoid running legacy `hostname appserver1.example.com` alone: it updates only the transient in-memory kernel name and reverts on reboot.
 
-hostnamectl set-hostname writes /etc/hostname, the static name read at boot. Short names and fully qualified domain names both derive from it. The name should be valid DNS label structure and match DNS records to avoid split-brain identity. Local processes, sudo, and mail tools embed the hostname in behaviour. Changing the hostname at runtime with the hostname command alone does not persist. Exam verification reads hostnamectl output and /etc/hostname together. A server that cannot name itself correctly breaks Kerberos, certificates, and cluster membership in ways that present as application faults.
+## Tracing the Linux name resolution order (`nsswitch.conf`)
 
-Static hostname persists in /etc/hostname. Runtime-only changes evaporate.
+When any Linux application resolves a hostname (via `getaddrinfo()`), glibc consults the **`hosts:`** line in **`/etc/nsswitch.conf`** from left to right:
 
-### /etc/hosts provides local overrides
-
-The hosts file maps names to addresses for local resolution before DNS in default switching order. Entries for the server's own FQDN and short name pointing at its primary address prevent slow or wrong self-resolution. The 127.0.0.1 localhost line and ::1 ip6-localhost conventions have their own semantics. Stale hosts entries after IP changes are a classic outage cause, overriding correct DNS with confident wrong answers. Verification uses getent hosts, which follows the same NSS paths applications use, rather than ping alone which may shortcut differently.
-
-Hosts entries override DNS locally. Stale lines beat fresh records every time.
-
-### NSS order decides which source wins
-
-The hosts line in /etc/nsswitch.conf orders sources such as files, dns, and mdns per database. Files before dns means local overrides win. myhostname synthesises local identity answers. Changing order changes resolution behaviour system-wide, a powerful and risky edit. getent hosts name demonstrates the effective order empirically. Exam tasks may plant resolution faults in hosts files or switching configuration, graded by getent output. Reading nsswitch before editing hosts prevents fixing the wrong layer.
-
-Order in nsswitch.conf decides winners. Read it before blaming records.
-
-### DNS settings flow from NetworkManager
-
-Connection profiles carry ipv4.dns and ipv6.dns servers into /etc/resolv.conf through NetworkManager management. resolvectl on systemd-resolved systems shows per-link DNS state where resolved is in play. Name resolution for the server's own services depends on these servers plus search domains. Testing with dig or host queries the DNS layer specifically, separated from hosts overrides. The complete fix sets hostname, hosts entries, DNS servers in the profile, and verifies each layer: getent for NSS path, dig for DNS truth, and remote client resolution for the published name.
-
-Test layers separately: getent for NSS, dig for DNS, remote query for publication.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the moved server name resolution and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Make a moved server resolve correctly locally and remotely.
-
-1. Set the static hostname correctly and verify with hostnamectl.
-2. Correct /etc/hosts entries for FQDN, short name, and localhost lines.
-3. Set DNS servers in the NetworkManager profile and apply.
-4. Verify with getent hosts, dig against the DNS server, and nsswitch order review.
-5. Confirm remote resolution of the published name from a client viewpoint.
-
-```bash
-hostnamectl set-hostname appserver1.example.com
-hostnamectl --static
-cat /etc/hosts
-getent hosts appserver1.example.com
-nmcli connection modify prod ipv4.dns "10.20.0.53 10.20.0.54"
-grep hosts /etc/nsswitch.conf
-resolvectl status | head -20
+```text
+hosts:      files dns myhostname
 ```
 
-Static hostname persistence is proven through hostnamectl reading /etc/hostname. Hosts entries are inspected for stale overrides before DNS is blamed. getent follows the NSS switching path applications actually use, while the profile DNS change feeds resolv.conf through NetworkManager. Layer by layer verification replaces hopeful single fixes.
-
-| Layer | Answers locally? | Change by |
+| Resolution layer | Configuration source | Operational behavior |
 |---|---|---|
-| Static hostname | Own identity yes | hostnamectl set-hostname |
-| /etc/hosts files | Yes, first by default | Edit entries, remove stale lines |
-| DNS servers | Via resolv.conf | NM profile dns fields |
-| NSS order | Decides winners | /etc/nsswitch.conf hosts line |
+| **`files`** | `/etc/hosts` | Local static IP-to-name table; overrides DNS whenever listed before `dns` |
+| **`dns`** | `/etc/resolv.conf` (generated by NetworkManager) | Queries configured DNS servers + `search` domains |
+| **`myhostname`** | Built-in `nss-myhostname` module | Synthesizes local host's own IP fallback if `/etc/hosts` lacks an entry |
 
-## Common pitfalls
+### Why `getent hosts` and `dig` can disagree
 
-- **Runtime hostname only.** Reboot restores /etc/hostname. Persist statically.
-- **Stale hosts entries overriding DNS.** Confident wrong answers beat fresh records. Audit the file.
-- **Blaming DNS for NSS faults.** getent and dig answer different layers. Test separately.
-- **Forgetting self-resolution entries.** Servers resolving their own FQDN wrong break Kerberos and TLS. Add both names.
-- **Editing resolv.conf directly.** NetworkManager regenerates it. Change DNS in the profile.
+- **`getent hosts <name>`** uses the exact **glibc NSS pipeline** (`/etc/nsswitch.conf` -> `/etc/hosts` -> DNS) that real applications use.
+- **`dig <name>`** and **`host <name>`** query **DNS servers directly**, completely **bypassing `/etc/hosts`**.
 
-## Exam focus
+That single distinction resolves half of all Linux DNS tickets in seconds: if `dig appserver1.example.com` returns the new IP `10.20.0.15` while `getent hosts appserver1.example.com` returns the old IP `10.10.0.15`, a stale line in **`/etc/hosts`** is overriding DNS.
 
-- Set static hostnames persistently with hostnamectl.
-- Manage /etc/hosts for local resolution overrides correctly.
-- Understand NSS order and verify with getent.
-- Configure DNS servers through connection profiles and verify per layer.
+## Managing `/etc/hosts` and NetworkManager DNS persistently
 
-## Summary
+### Cleaning `/etc/hosts`
 
-- The moved server name resolution comes first: read the current state before changing anything.
-- **The static hostname anchors local identity**: hostnamectl set-hostname writes /etc/hostname, the static name read at boot.
-- **/etc/hosts provides local overrides**: The hosts file maps names to addresses for local resolution before DNS in default switching order.
-- **NSS order decides which source wins**: The hosts line in /etc/nsswitch.
-- **DNS settings flow from NetworkManager**: Connection profiles carry ipv4.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+Keep loopback entries intact and update (or remove stale) local overrides cleanly:
+
+```text
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+10.20.0.15  appserver1.example.com appserver1
+```
+
+### Configuring DNS servers and search domains through `nmcli`
+
+Never hand-edit `/etc/resolv.conf` on a NetworkManager-managed host: NetworkManager overwrites `/etc/resolv.conf` automatically whenever a connection activates or DHCP renews. Configure DNS inside the NetworkManager connection profile instead:
+
+```bash
+# Set primary and secondary DNS servers plus search domain on profile 'prod'
+sudo nmcli connection modify prod ipv4.dns "10.20.0.53 10.20.0.54"
+sudo nmcli connection modify prod ipv4.dns-search "example.com"
+
+# If using DHCP (ipv4.method auto) but overriding DHCP-supplied DNS:
+# sudo nmcli connection modify prod ipv4.ignore-auto-dns yes
+
+# Apply changes immediately and verify generated /etc/resolv.conf
+sudo nmcli connection up prod
+cat /etc/resolv.conf
+```
+
+## Layer-by-layer verification workflow
+
+```bash
+# 1. Confirm persistent static hostname
+hostnamectl --static && cat /etc/hostname
+
+# 2. Check NSS lookup order
+grep '^hosts:' /etc/nsswitch.conf
+
+# 3. Check full application resolution path (NSS: /etc/hosts -> DNS)
+getent hosts appserver1.example.com
+getent hosts appserver1
+
+# 4. Query DNS directly (bypasses /etc/hosts)
+dig +short appserver1.example.com
+dig +short @10.20.0.53 appserver1.example.com
+```
+
+When troubleshooting across both IPv4 and IPv6 environments, remember that `getent ahosts appserver1.example.com` returns every resolved IPv4 and IPv6 address returned by glibc NSS, whereas `getent hosts` stops at the first address family match in some configurations. On RHEL 10 systems running `systemd-resolved`, inspect per-link DNS routing and cache state via `resolvectl status` and flush stale negative cache entries with `resolvectl flush-caches`. Always document the static hostname (`/etc/hostname`), any intentional `/etc/hosts` entries, and the NetworkManager profile DNS settings (`nmcli -f ipv4.dns,ipv4.dns-search con show prod`), then confirm both short-name and FQDN lookups still succeed after a full reboot so no transient `hostname` or manual `/etc/resolv.conf` edit slips past verification.
+
+| Diagnostic symptom | Most likely root cause | Verification command |
+|---|---|---|
+| `dig` shows right IP, `getent hosts` shows old IP | Stale override in `/etc/hosts` | `grep appserver1 /etc/hosts` |
+| `/etc/resolv.conf` resets after reboot | Edited `/etc/resolv.conf` directly instead of `nmcli` profile | `nmcli -f ipv4.dns,ipv4.ignore-auto-dns con show prod` |
+| Hostname reverts after reboot | Used `hostname` command instead of `hostnamectl` | `cat /etc/hostname` |
+| Short name `db01` fails, FQDN `db01.example.com` works | Missing `ipv4.dns-search example.com` in NM profile | `grep '^search' /etc/resolv.conf` |
+
+:::predict Predict before checking: on a RHEL 10 server using `ipv4.method auto` (DHCP), you run `nmcli connection modify prod ipv4.dns 10.20.0.53` and `nmcli con up prod`, yet `/etc/resolv.conf` still lists the DHCP server's old DNS IP alongside `10.20.0.53`. Why?
+With `ipv4.method auto`, NetworkManager merges DHCP-provided DNS servers unless you explicitly set **`ipv4.ignore-auto-dns yes`** on the connection profile and reactivate it with `nmcli connection up prod`.
+:::
+
+:::warning Common RHEL hostname and DNS pitfalls
+- **Editing `/etc/resolv.conf` directly**: NetworkManager regenerates `/etc/resolv.conf` on `nmcli con up` or reboot, wiping manual edits.
+- **Using `dig` alone to verify `/etc/hosts` changes**: `dig` ignores `/etc/hosts` completely; always test local overrides with **`getent hosts <name>`**.
+- **Leaving stale IP entries in `/etc/hosts` after subnet migrations**: because `files` precedes `dns` in `/etc/nsswitch.conf`, old `/etc/hosts` lines silently override authoritative DNS.
+- **Deleting the `127.0.0.1 localhost` line**: breaks local daemons, mail queues, and Kerberos/TLS loopback checks.
+:::
+
+:::exam-lens EX200 objective rhc-6.2 hostname resolution checklist
+- Set and verify persistent static hostnames with `hostnamectl set-hostname` and `/etc/hostname`.
+- Manage `/etc/hosts` overrides and read `/etc/nsswitch.conf` (`hosts: files dns myhostname`).
+- Configure persistent DNS servers (`ipv4.dns`, `ipv4.dns-search`, `ipv4.ignore-auto-dns`) through `nmcli connection modify` + `up`, and test NSS (`getent hosts`) separately from raw DNS (`dig` / `host`).
+:::

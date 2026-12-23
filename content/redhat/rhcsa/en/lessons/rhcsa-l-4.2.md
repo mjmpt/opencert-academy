@@ -22,89 +22,136 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Storage Build Ticket: Layered LVM Stack for Database Growth
+A PostgreSQL database needs a 50 GiB volume today and clean online expansion next quarter without migrating data across raw partitions. You must build the full **Logical Volume Manager (LVM)** stack on RHEL 10: initialize `/dev/sdb1` as a physical volume, pool it into volume group `vgdata` with the requested physical extent size, carve logical volume `lvdb`, format it with XFS, and verify each layer independently.
+:::
 
-A database volume needs 50 GB today and the ability to grow without downtime next quarter. The administrator builds the storage stack in layers: prepare a physical volume on a spare disk, pool it into a volume group, carve a logical volume for the database, and later delete an obsolete logical volume so its space returns to the pool. LVM layering is the point: each layer is managed independently and graded independently.
+## Understanding the three LVM storage layers
 
-## What you need to know
+LVM decouples logical filesystems from fixed disk partition boundaries by stacking three manageable layers:
 
-### Physical volumes label devices for LVM use
+| LVM layer | Build command | Inspect commands | Teardown command |
+|---|---|---|---|
+| **1. Physical Volume (PV)** | `pvcreate /dev/sdb1` | `pvs`, `pvdisplay` | `pvremove /dev/sdb1` |
+| **2. Volume Group (VG)** | `vgcreate [-s 16M] vgdata /dev/sdb1` | `vgs`, `vgdisplay` | `vgremove vgdata` |
+| **3. Logical Volume (LV)** | `lvcreate -n lvdb -L 50G vgdata` | `lvs`, `lvdisplay` | `lvremove /dev/vgdata/lvdb` |
 
-pvcreate initializes a disk or partition as an LVM physical volume with a metadata header. pvs lists physical volumes with their volume group, size, and free space. The PV layer abstracts the raw device so the volume group can span disks of any size. Removing a PV with pvremove requires it to be detached from its volume group or the group emptied first. Exam tasks check pvcreate results with pvs output, so verifying the PV appears with correct size precedes pooling. Writing the LVM header to a device with data destroys that data, which is why enumeration discipline from partitioning applies here with equal force.
+### Key extent arithmetic and path rules
 
-Confirm the device identity by size before pvcreate. The header write is immediate and final.
+- **Physical Extents (PE)**: every VG divides its storage into fixed chunks (default **4 MiB**; EX200 frequently specifies a custom extent size such as `vgcreate -s 16M vgdata /dev/sdb1`, which can only be chosen easily at `vgcreate` time).
+- **Sizing with `-L` vs `-l`**:
+  - `-L 50G` allocates by capacity (rounded up to whole extents).
+  - `-l 100` allocates an exact count of **100 extents** (for example `100 x 16 MiB = 1600 MiB`).
+  - `-l 100%FREE` consumes every remaining free extent in the VG.
+- **Canonical LV device paths**: LVM exposes every active LV via both `/dev/<vg>/<lv>` (e.g., `/dev/vgdata/lvdb`) and `/dev/mapper/<vg>-<lv>` (`/dev/mapper/vgdata-lvdb`). Both are symlinks to the same `/dev/dm-*` device-mapper node.
+- **Pool expansion**: add a second disk later with `pvcreate /dev/sdc1 && vgextend vgdata /dev/sdc1`.
 
-### Volume groups pool physical volumes
+## Hands-on RHEL 10 SSH lab: build an LVM stack end to end
 
-vgcreate pools one or more physical volumes into a named volume group with a shared extent size, traditionally 4 MiB extents. vgs shows total and free space in extents and gigabytes. Adding media later uses vgextend, which makes growth a pool operation rather than a partition operation. The volume group is the allocation domain: logical volumes draw extents from free pool space regardless of which physical device holds them. Removing a volume group with vgremove requires its logical volumes deleted first. Pool arithmetic, free extents versus total, decides how much new logical volume space can be promised.
+Initialize the PV, create `vgdata`, carve `lvdb`, and format it with XFS directly at the RHEL 10 console below:
 
-Read free space in the pool before promising logical volumes. Extent arithmetic is allocation arithmetic.
-
-### Logical volumes are the usable devices
-
-lvcreate carves a named logical volume from a volume group, sized directly or as a percentage of free space. lvs lists logical volumes with group, attributes, size, and path under /dev/VG/LV plus /dev/mapper aliases. Filesystems are created on logical volumes exactly as on partitions. Deleting with lvremove returns extents to the pool after filesystem teardown. Activation state matters: an inactive logical volume exists but is unavailable until activated. Exam sequences create, format, mount, and verify, so the LVM path must be traced from pool allocation to filesystem appearance without gaps.
-
-Trace LV path from lvs output into mkfs and mount steps. Names must match pool membership.
-
-### Removal order protects the stack
-
-Teardown runs reverse to construction: unmount and remove the filesystem use, delete the logical volume, then optionally remove the volume group, then pvremove the physical volume. Reversing the order with live mounts fails loudly, which is preferable to silent corruption. Removing a physical volume still holding extents is refused until its data migrates or is deleted. These refusals are safety rails, and exam tasks test whether candidates respect the layering rather than forcing removes. The obsolete volume cleanup in the scenario frees pool space precisely because the order was respected.
-
-Teardown in reverse layer order. Refusals are the stack protecting itself, not obstacles to defeat.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the database storage stack build and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Build the database storage stack from a spare disk to a formatted logical volume.
-
-1. Verify the spare disk identity and size with lsblk.
-2. Create the physical volume and confirm with pvs.
-3. Create the volume group from the PV and confirm free extents with vgs.
-4. Create the database logical volume at the requested size and confirm with lvs.
-5. Create the filesystem on the LV path and verify with blkid.
-
-```bash
-lsblk -o NAME,SIZE,TYPE
-pvcreate /dev/sdb1
-pvs
-vgcreate vgdata /dev/sdb1
-vgs
-lvcreate -n lvdb -L 50G vgdata
-lvs
-mkfs.xfs /dev/vgdata/lvdb
-blkid /dev/vgdata/lvdb
+```oca-lab
+{
+  "id": "rhcsa-l-4-2-lvm-term",
+  "type": "terminal",
+  "title": "RHEL 10 Console: Build LVM PV, VG, and LV Layers",
+  "prompt": "Build the LVM stack on /dev/sdb1 -> vgdata -> lvdb (50G) at the prompt (try 'lsblk' first to inspect attached disks).",
+  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "hostTitle": "admin@rhel10: ~ - bash (SSH)",
+  "envBadge": "RHEL 10 bash",
+  "promptText": "[admin@rhel10 ~]$",
+  "cwd": "/home/admin",
+  "files": {
+    "/etc/lvm/lvm.conf": "# RHEL 10 default LVM configuration\n"
+  },
+  "commands": {
+    "lsblk": "NAME          MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda             8:0    0   40G  0 disk\n|-sda1          8:1    0    1G  0 part /boot\n`-sda2          8:2    0   39G  0 part\n  `-rhel-root 253:0    0   39G  0 lvm  /\nsdb             8:16   0  100G  0 disk\n`-sdb1          8:17   0  100G  0 part",
+    "pvcreate": "  Physical volume \"/dev/sdb1\" successfully created.",
+    "pvs": "  PV         VG     Fmt  Attr PSize    PFree\n  /dev/sdb1  vgdata lvm2 a--  <100.00g <50.00g",
+    "vgcreate": "  Volume group \"vgdata\" successfully created",
+    "vgs": "  VG     #PV #LV #SN Attr   VSize    VFree\n  vgdata   1   1   0 wz--n- <100.00g <50.00g",
+    "lvcreate": "  Logical volume \"lvdb\" created.",
+    "lvs": "  LV   VG     Attr       LSize  Pool Origin\n  lvdb vgdata -wi-a----- 50.00g",
+    "mkfs.xfs": "meta-data=/dev/vgdata/lvdb isize=512 agcount=4, agsize=3276800 blks\ndata     =                 bsize=4096 blocks=13107200, imaxpct=25",
+    "blkid": "/dev/mapper/vgdata-lvdb: UUID=\"7c41f908-8c2e-4f10-91a3-2041f87a9012\" BLOCK_SIZE=\"512\" TYPE=\"xfs\""
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Initialize /dev/sdb1 as an LVM physical volume.",
+      "hint": "Try: sudo pvcreate /dev/sdb1",
+      "accept": [
+        "^(sudo\\s+)?pvcreate\\s+/dev/sdb1$"
+      ],
+      "success": "Initialized /dev/sdb1 with LVM physical volume metadata.",
+      "diagnostics": [
+        { "match": "pvcreate\\s+/dev/sda", "why": "Careful: /dev/sda holds the RHEL OS root filesystem. Target the spare partition /dev/sdb1." }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Create volume group vgdata containing /dev/sdb1.",
+      "hint": "Try: sudo vgcreate vgdata /dev/sdb1",
+      "accept": [
+        "^(sudo\\s+)?vgcreate\\s+(-s\\s+\\S+\\s+)?vgdata\\s+/dev/sdb1$"
+      ],
+      "success": "Created volume group vgdata backed by /dev/sdb1.",
+      "diagnostics": [
+        { "match": "vgcreate\\s+/dev/sdb1\\s+vgdata", "why": "Argument order is: vgcreate <vg_name> <pv_device> (vgcreate vgdata /dev/sdb1)." }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Create a 50G logical volume named lvdb inside vgdata.",
+      "hint": "Try: sudo lvcreate -n lvdb -L 50G vgdata",
+      "accept": [
+        "^(sudo\\s+)?lvcreate\\s+-n\\s+lvdb\\s+-L\\s+50[gG]\\s+vgdata$",
+        "^(sudo\\s+)?lvcreate\\s+-L\\s+50[gG]\\s+-n\\s+lvdb\\s+vgdata$"
+      ],
+      "success": "Allocated 50 GiB logical volume /dev/vgdata/lvdb ready for mkfs.xfs.",
+      "diagnostics": [
+        { "match": "lvcreate\\s+.*-l\\s+50[gG]", "why": "Lowercase -l counts physical extents (or percentages like 100%FREE). Use uppercase -L 50G for GiB sizes." }
+      ]
+    }
+  ]
+}
 ```
 
-Each layer is verified before the next builds on it: pvs proves the PV, vgs proves pool capacity, lvs proves allocation, and blkid proves the filesystem landed on the logical volume path. The order is the lesson: LVM grading checks every layer state, so skipping verification between layers hides the first failure until the last step.
+## Verifying every layer and tearing down in reverse order
 
-| Layer | Create command | Verify command |
-|---|---|---|
-| Physical volume | pvcreate DEVICE | pvs |
-| Volume group | vgcreate NAME PV... | vgs |
-| Logical volume | lvcreate -n NAME -L SIZE VG | lvs |
-| Filesystem | mkfs.xfs LVPATH | blkid LVPATH |
+Always prove each LVM layer independently before moving on:
 
-## Common pitfalls
+```bash
+sudo pvs && sudo vgs && sudo lvs
+sudo mkfs.xfs /dev/vgdata/lvdb
+sudo blkid /dev/vgdata/lvdb
+```
 
-- **Creating PVs on unidentified devices.** Header writes destroy data. Enumerate by size first.
-- **Promising LVs beyond free extents.** Pool arithmetic governs allocation. Read vgs free space.
-- **Removing layers in the wrong order.** Live mounts and allocated extents refuse, correctly. Teardown reverse.
-- **Forgetting activation state.** Inactive LVs exist but are unavailable. Check attributes in lvs.
-- **Confusing VG and LV names.** Pools and volumes are different objects. State group, then volume, always.
+When retiring an obsolete logical volume or decommissioning a volume group, always tear down **strictly in reverse order** (`umount` -> `lvremove` -> `vgremove` -> `pvremove`), updating `/etc/fstab` before unmounting:
 
-## Exam focus
+```bash
+# Safe retirement sequence (remove matching /etc/fstab line first)
+sudo umount /dbdata
+sudo lvremove -y /dev/vgdata/lvdb
+sudo vgremove vgdata
+sudo pvremove /dev/sdb1
+```
 
-- Create and verify physical volumes with pvcreate and pvs.
-- Pool physical volumes into volume groups and read free extents.
-- Create and delete logical volumes from the pool.
-- Verify each LVM layer independently before building upward.
+If you need to remove one physical volume from a multi-PV volume group without deleting LVs, first relocate its allocated extents to other PVs in the group with `pvmove /dev/sdb1`, then detach it cleanly with `vgreduce vgdata /dev/sdb1` and `pvremove /dev/sdb1`.
 
-## Summary
+:::predict Predict before checking: an EX200 prompt asks you to create a volume group `vg_app` with a **16 MiB** physical extent size and a logical volume `lv_app` containing **50 extents**. Which exact `vgcreate` and `lvcreate` flags satisfy both requirements?
+Run `vgcreate -s 16M vg_app /dev/sdb1` (`-s` sets the physical extent size to 16 MiB) followed by `lvcreate -n lv_app -l 50 vg_app` (lowercase `-l` specifies an exact count of 50 extents, giving 800 MiB). Verify `PE Size` and `Current LE` via `vgdisplay vg_app` and `lvdisplay /dev/vg_app/lv_app`.
+:::
 
-- The database storage stack build comes first: read the current state before changing anything.
-- **Physical volumes label devices for LVM use**: pvcreate initializes a disk or partition as an LVM physical volume with a metadata header.
-- **Volume groups pool physical volumes**: vgcreate pools one or more physical volumes into a named volume group with a shared extent size, traditionally 4 MiB extents.
-- **Logical volumes are the usable devices**: lvcreate carves a named logical volume from a volume group, sized directly or as a percentage of free space.
-- **Removal order protects the stack**: Teardown runs reverse to construction: unmount and remove the filesystem use, delete the logical volume, then optionally remove the volume group, then pvremove the physical volume.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::warning Common LVM build and teardown pitfalls
+- **Confusing `-L` (size in M/G) with `-l` (extent count or percentage)**: passing `-l 50` creates 50 extents (200 MiB at default 4 MiB PE), not 50 GiB.
+- **Forgetting `-s` on `vgcreate` when an extent size is requested**: confirm `PE Size` with `vgdisplay` immediately after creating the VG.
+- **Running `pvremove` or `vgremove` while LVs are still mounted or allocated**: LVM blocks unsafe teardown; unmount filesystems and delete LVs in reverse layer order first.
+- **Writing `/dev/sdb1` directly over the OS disk**: verify target partitions with `lsblk` before `pvcreate` wipes signatures.
+:::
+
+:::exam-lens EX200 objective rhc-4.2 LVM construction checklist
+- Initialize, inspect, and remove PVs (`pvcreate`, `pvs`, `pvdisplay`, `pvremove`), VGs (`vgcreate -s`, `vgextend`, `vgreduce`, `vgs`, `vgdisplay`, `vgremove`), and LVs (`lvcreate -L / -l`, `lvs`, `lvdisplay`, `lvremove`).
+- Relocate extents safely across PVs (`pvmove`) before shrinking a volume group.
+- Format and verify the resulting LV path (`/dev/vg/lv`) with `mkfs` and `blkid`.
+:::

@@ -22,84 +22,141 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Change Ticket: Safe Hotfix Unpacking & Shared Config Links
+A software vendor ships a hotfix bundle as `/var/tmp/hotfix.tar.gz`. Before touching production `/etc/myapp`, you must inspect the archive members, extract the archive safely into a staging directory `/var/tmp/stage`, create a compressed backup archive of `/etc/myapp`, and expose `/etc/myapp/shared.conf` at `/etc/myapp2/shared.conf` using the right link type so both services read one source of truth.
+:::
 
-A vendor delivers a hotfix as a compressed archive. The administrator must unpack it in a staging directory, inspect contents before overwriting anything, apply a configuration subset, and archive the evidence bundle for the ticket. Weeks later two services need the same configuration file at different paths. Links solve the duplication, but choosing hard links over soft links carelessly breaks when filesystems differ. Archive and link fluency is daily exam vocabulary.
+## Creating, inspecting, and extracting `tar` archives
 
-## What you need to know
+`tar` bundles directory trees into a single archive file while preserving filenames, permissions, and directory hierarchy. Pair one **mode flag** with optional **compression** and **target** flags:
 
-### tar archives directory trees with one command
+| `tar` flag | Meaning | Common exam usage |
+|---|---|---|
+| `-c` / `-x` / `-t` | **Create**, **extract**, or **list** archive contents | Always inspect third-party bundles with `-t` before `-x` |
+| `-f <file>` | Archive filename (must immediately precede the filename) | `tar -czf /root/backup.tar.gz /etc/myapp` |
+| `-z` / `-j` / `-J` | Filter through **gzip** (`.tar.gz`), **bzip2** (`.tar.bz2`), or **xz** (`.tar.xz`) | Match the exact format required by the exam prompt |
+| `-C <dir>` | Change to `<dir>` before extracting or archiving | `tar -xzf hotfix.tar.gz -C /var/tmp/stage` |
+| `-p` / `--selinux` / `--xattrs` | Preserve permissions, SELinux contexts, and extended attributes | Important when archiving/restoring system files |
 
-tar combines files and directories into a single archive, preserving structure. Creation uses -c with -f naming the archive file and -v for listing members as they are added. Extraction uses -x into the current directory or an explicit -C destination. Listing with -t inspects an archive before extraction, which is the safe first move with vendor media. Relative paths in archives matter: absolute path entries are stripped or warned about, and extracting over a tree can overwrite live files. Compression flags pair tar with gzip or bzip2, producing .tar.gz or .tar.bz2 bundles handled transparently by the same -x logic when the right flag is supplied.
+Always inspect an unknown file's true format with `file hotfix.tar.gz` rather than trusting its extension alone. Standalone single-file compressors (`gzip`/`gunzip`, `bzip2`/`bunzip2`, `xz`/`unxz`) replace a single file in place unless `-k` (`--keep`) is passed.
 
-List before extracting. The member list tells you paths, ownership assumptions, and overwrite risk.
+## File operations (`cp`, `mv`, `rm`) with path discipline
 
-### Compression trades size for CPU and clarity
+- **`cp -a src dst`** (archive mode, equivalent to `-dR --preserve=all`): copies directory trees recursively while preserving permissions, timestamps, ownership (when root), and symbolic links instead of dereferencing them.
+- **`mv src dst`**: performs an atomic inode rename when source and destination lie on the same filesystem, or falls back to copy-plus-delete across different filesystems.
+- **`rm -rf`**: deletes irreversibly with zero recycle bin. Always preview targets with `ls -ld` before running a recursive delete, and avoid unquoted variables (`rm -rf "$DIR"/`).
 
-gzip compresses single files quickly. bzip2 compresses smaller at greater CPU cost. tar already handles containers, so compression is usually a tar flag rather than a separate thinking step. Uncompression tools such as gunzip and bunzip2 restore single files, while tar extraction with the matching flag handles whole trees. Exam tasks specify the format by extension, and choosing the wrong decompressor wastes the attempt. Checking file type by content, not extension alone, prevents acting on misnamed bundles from vendor portals.
+## Choosing hard links vs symbolic (soft) links
 
-Match the tool to the actual format. Extensions are labels, contents are facts.
+| Property | Hard link (`ln target link`) | Symbolic / soft link (`ln -s target link`) |
+|---|---|---|
+| Underlying mechanism | Second directory entry pointing to the **exact same inode** | Small special file storing a **path string** to the target |
+| Link count (`ls -l` col 2) | Increments by 1; data survives until link count reaches `0` | Target link count unchanged |
+| Crosses filesystems? | **No** (inodes are unique per filesystem) | **Yes** (points across mounts and partitions) |
+| Links to directories? | **No** (disallowed for regular users) | **Yes** |
+| If original path is moved or deleted | Hard link **still reads intact data** | Soft link becomes a **dangling (broken) link** |
 
-### Copy, move, and delete need path discipline
+Verify inode equality on hard links using `ls -li` (matching first-column inode numbers), and inspect symlink targets using `ls -l` or `readlink -f <link>`. When creating symbolic links, prefer **absolute target paths** (`ln -s /etc/myapp/shared.conf /etc/myapp2/shared.conf`) so moving the link or invoking it from another working directory never breaks resolution.
 
-cp copies files and with -r whole trees, preserving or not preserving attributes depending on options such as -a for archive mode. mv moves within and across filesystems, becoming copy plus delete across devices. rm deletes irreversibly, and rm -r on the wrong directory is the classic administrator disaster. Tab completion, absolute paths, and listing targets before recursive deletion are professional habits, not hesitation. Exam graders check final trees, so a correct copy to the wrong directory or a recursive delete one level too high fails completely.
+## Hands-on RHEL 10 SSH lab: archives and links
 
-List the exact target set before recursive operations. rm has no undo and no recycle bin.
+Practice the exact staging and linking workflow directly in the RHEL 10 shell below:
 
-### Hard links and soft links solve different sharing problems
-
-A hard link is another name for the same inode, sharing content and link count. Editing through one name edits the other. Hard links cannot span filesystems and cannot point to directories in normal use. A symbolic link is a small file containing a path, which can cross filesystems and point anywhere, but breaks if the target moves. Configuration shared across services often uses soft links for flexibility or hard links for atomic replacement strategies. Choosing by sharing semantics rather than habit avoids subtle breakage when targets move or filesystems change.
-
-Decide by filesystem and relocation needs. Hard for same-filesystem identity, soft for path indirection.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the vendor hotfix staging and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Unpack a vendor hotfix safely, apply part of it, and share configuration with links.
-
-1. List the hotfix archive members and confirm compression format by inspecting file type.
-2. Extract into an empty staging directory rather than over the live tree.
-3. Diff staged configuration against live files and apply only the approved subset.
-4. Create the shared configuration link for the second service with the correct link type.
-5. Verify links resolve, targets exist, and permissions permit both services to read.
-
-```bash
-file hotfix.tar.gz
-tar -tzf hotfix.tar.gz | head -30
-mkdir -p /var/tmp/stage && tar -xzf hotfix.tar.gz -C /var/tmp/stage
-diff -r /etc/myapp /var/tmp/stage/etc/myapp | head -40
-ln -s /etc/myapp/shared.conf /etc/myapp2/shared.conf
-ls -l /etc/myapp2/shared.conf && cat /etc/myapp2/shared.conf | head -5
+```oca-lab
+{
+  "id": "rhcsa-l-1-3-tar-ln-term",
+  "type": "terminal",
+  "title": "RHEL 10 Console: Inspect tar, Extract to Staging & Link Config",
+  "prompt": "Run the three tasks at the RHEL 10 prompt (try 'ls /var/tmp' or 'cat /etc/myapp/shared.conf' to explore first).",
+  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "hostTitle": "admin@rhel10: ~ - bash (SSH)",
+  "envBadge": "RHEL 10 bash",
+  "promptText": "[admin@rhel10 ~]$",
+  "cwd": "/home/admin",
+  "files": {
+    "/var/tmp/hotfix.tar.gz": "[gzip compressed tar archive: etc/myapp/shared.conf, etc/myapp/patch.notes]",
+    "/etc/myapp/shared.conf": "listen_port=8443\ntls_min=1.3\n",
+    "/etc/myapp2/README": "Service 2 reads /etc/myapp2/shared.conf"
+  },
+  "commands": {
+    "file": "/var/tmp/hotfix.tar.gz: gzip compressed data, from Unix",
+    "tar -tzf": "etc/myapp/\netc/myapp/shared.conf\netc/myapp/patch.notes",
+    "tar -tvzf": "drwxr-xr-x root/root 0 2026-12-10 09:00 etc/myapp/\n-rw-r--r-- root/root 142 2026-12-10 09:00 etc/myapp/shared.conf\n-rw-r--r-- root/root 88 2026-12-10 09:00 etc/myapp/patch.notes",
+    "tar -xzf": "Extracted etc/myapp/shared.conf and etc/myapp/patch.notes into /var/tmp/stage",
+    "tar -xvzf": "etc/myapp/\netc/myapp/shared.conf\netc/myapp/patch.notes",
+    "tar -czf": "Created gzip archive /var/tmp/myapp-backup.tar.gz",
+    "tar -cvzf": "etc/myapp/shared.conf\nCreated gzip archive /var/tmp/myapp-backup.tar.gz",
+    "ln -s": "Created symbolic link /etc/myapp2/shared.conf -> /etc/myapp/shared.conf",
+    "readlink": "/etc/myapp/shared.conf"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "List the contents of /var/tmp/hotfix.tar.gz without extracting it.",
+      "hint": "Try: tar -tzf /var/tmp/hotfix.tar.gz",
+      "accept": [
+        "^tar\\s+-?[tvz]*t[tvz]*f\\s+/var/tmp/hotfix\\.tar\\.gz$",
+        "^tar\\s+-t\\s+-z\\s+-f\\s+/var/tmp/hotfix\\.tar\\.gz$"
+      ],
+      "success": "Inspected all archive members safely before touching the live filesystem.",
+      "diagnostics": [
+        { "match": "^tar\\s+-?[xvz]*x", "why": "Do not extract (-x) yet! List contents first with -t (tar -tzf /var/tmp/hotfix.tar.gz)." },
+        { "match": "^tar\\s+-?[cz]*c", "why": "-c creates an archive; use -t to list members of an existing archive." }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Extract /var/tmp/hotfix.tar.gz into the staging directory /var/tmp/stage using -C.",
+      "hint": "Try: tar -xzf /var/tmp/hotfix.tar.gz -C /var/tmp/stage",
+      "accept": [
+        "^tar\\s+-?[xvz]*x[xvz]*f\\s+/var/tmp/hotfix\\.tar\\.gz\\s+-C\\s+/var/tmp/stage/?$",
+        "^tar\\s+-C\\s+/var/tmp/stage/?\\s+-?[xvz]*x[xvz]*f\\s+/var/tmp/hotfix\\.tar\\.gz$"
+      ],
+      "success": "Extracted the hotfix cleanly into /var/tmp/stage without overwriting /etc/myapp.",
+      "diagnostics": [
+        { "match": "^tar\\s+-?[xvz]*x[xvz]*f\\s+/var/tmp/hotfix\\.tar\\.gz\\s*$", "why": "Specify -C /var/tmp/stage so files unpack into staging instead of your current directory." }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Create a symbolic link at /etc/myapp2/shared.conf pointing to /etc/myapp/shared.conf.",
+      "hint": "Try: ln -s /etc/myapp/shared.conf /etc/myapp2/shared.conf",
+      "accept": [
+        "^(sudo\\s+)?ln\\s+-s\\s+/etc/myapp/shared\\.conf\\s+/etc/myapp2/shared\\.conf$"
+      ],
+      "success": "Created symbolic link /etc/myapp2/shared.conf -> /etc/myapp/shared.conf.",
+      "diagnostics": [
+        { "match": "^(sudo\\s+)?ln\\s+/etc/myapp/shared\\.conf", "why": "Add -s to create a symbolic (soft) link rather than a hard link." },
+        { "match": "^(sudo\\s+)?ln\\s+-s\\s+/etc/myapp2/shared\\.conf\\s+/etc/myapp/shared\\.conf", "why": "Argument order is reversed: ln -s <existing-target> <new-link-path>." }
+      ]
+    }
+  ]
+}
 ```
 
-Listing before extracting turns vendor media into reviewed input. Staging extraction prevents accidental overwrite of live configuration, and diff shows exactly what applying the subset changes. The soft link choice tolerates the second service living on a path the first service does not control.
+## Verifying staging diffs and link resolution
 
-| Link type | Spans filesystems | Survives target move | Typical use |
-|---|---|---|---|
-| Hard link | No | Yes, same inode | Atomic config replacement, same tree |
-| Soft link | Yes | No, path breaks | Versioned tool paths, shared config |
+After extracting into `/var/tmp/stage` and creating the link, confirm differences and link health before promoting changes:
 
-## Common pitfalls
+```bash
+diff -ru /etc/myapp /var/tmp/stage/etc/myapp
+ls -li /etc/myapp/shared.conf /etc/myapp2/shared.conf
+readlink -f /etc/myapp2/shared.conf
+```
 
-- **Extracting vendor archives over live trees.** Staging first costs minutes and saves outages.
-- **Deleting recursively by habit.** rm -r with a vague path is irreversible. List targets first.
-- **Hard linking across filesystems.** It fails at creation or silently misleads. Check devices with df.
-- **Relative soft links that break.** A link resolves relative to its own directory. Verify with readlink and ls -l.
-- **Assuming extension equals format.** Misnamed bundles need the matching decompressor by content, not label.
+:::predict Predict before checking: `/etc/myapp/shared.conf` lives on `/dev/sda2` (`/`) and `/var/app2` is mounted on a separate XFS volume `/dev/sdb1`. You run `ln /etc/myapp/shared.conf /var/app2/shared.conf`. Why does `ln` fail with `Invalid cross-device link`?
+Without `-s`, `ln` attempts to create a **hard link**, which requires both paths to share an inode on the **same filesystem**. Use a symbolic link (`ln -s`) whenever linking across separate filesystems or mount points.
+:::
 
-## Exam focus
+:::warning Common archive and link mistakes
+- **Reversing `ln -s` arguments**: syntax is always `ln -s <target> <link_name>`, matching `cp <source> <dest>`.
+- **Creating relative symlinks from the wrong working directory**: relative symlinks resolve relative to the **link's own parent directory**, not your `pwd` when running `ln`; use absolute paths to avoid dangling links.
+- **Placing `-f` before another option letter (`tar -fcz ...`)**: the argument immediately following `-f` is interpreted as the archive filename, accidentally creating a file named `cz`. Always put `f` last (`-czf`, `-xjf`, `-tJf`).
+- **Extracting vendor tarballs directly inside `/`**: always inspect with `-t` and unpack into a staging directory with `-C` first.
+:::
 
-- Create, list, and extract tar archives with correct flags and destinations.
-- Copy, move, and delete files and directories with path discipline.
-- Choose hard versus soft links by filesystem and relocation semantics.
-- Verify archive contents and link targets before and after operations.
-
-## Summary
-
-- The vendor hotfix staging comes first: read the current state before changing anything.
-- **tar archives directory trees with one command**: tar combines files and directories into a single archive, preserving structure.
-- **Compression trades size for CPU and clarity**: gzip compresses single files quickly.
-- **Copy, move, and delete need path discipline**: cp copies files and with -r whole trees, preserving or not preserving attributes depending on options such as -a for archive mode.
-- **Hard links and soft links solve different sharing problems**: A hard link is another name for the same inode, sharing content and link count.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-1.3 archives & links checklist
+- Create, list, and extract `tar` archives with `gzip` (`-z`), `bzip2` (`-j`), and `xz` (`-J`) compression and `-C` target directories.
+- Copy (`cp -a`), move (`mv`), and remove (`rm`) trees cleanly with verified paths.
+- Choose **hard links** (same inode, same filesystem, survives target rename) vs **symbolic links** (`ln -s`, spans filesystems, links directories) and verify via `ls -li` and `readlink`.
+:::

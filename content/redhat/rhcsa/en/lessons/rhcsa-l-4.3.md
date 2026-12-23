@@ -22,88 +22,137 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Boot Persistence Ticket: UUID Mounts & Persistent Swap LV
+After a storage controller swap, a RHEL 10 server failed to mount `/dbdata` because `/etc/fstab` referenced `/dev/sdb1`, which shifted to `/dev/sdc1`. Meanwhile, a memory sizing audit requires adding a 2 GiB swap logical volume (`/dev/vgdata/lvswap`) that stays active across reboots. You must migrate persistent mounts to **`UUID=`** or **`LABEL=`**, validate `/etc/fstab` before rebooting, and initialize, activate, and persist swap cleanly.
+:::
 
-A server reboots after maintenance and the application fails because its data volume mounted late or not at all. Investigation shows the fstab entry used a device name that now resolves to a different disk after a controller change. The administrator rewrites persistent mounts by filesystem UUID, adds a swap logical volume the memory sizing review demanded, and proves both survive reboot. Boot persistence is where mount knowledge becomes exam grade.
+## Anatomy of `/etc/fstab` and stable filesystem identifiers
 
-## What you need to know
+Each non-comment line in `/etc/fstab` contains six whitespace-separated fields:
 
-### fstab references filesystems, not device guesses
-
-The /etc/fstab file lists one filesystem per line: device specification, mountpoint, type, options, dump flag, and pass number. Device names such as /dev/sdb1 are enumeration artefacts that shift with hardware changes. UUID= specifications reference the filesystem universally unique identifier printed by blkid, stable across device renames. LABEL= uses the filesystem label assigned at formatting. Boot processing reads fstab through local-fs-prepare and mount units, so an error here delays or fails boot depending on options such as nofail. Verifying entries with findmnt --verify or a test mount before reboot prevents self-inflicted unbootable systems.
-
-Reference UUID in fstab. Device names are hypotheses, UUIDs are identities.
-
-### Mount options control boot behaviour and runtime semantics
-
-Options such as defaults bundle rw, suid, dev, exec, auto, nouser, and async. nofail lets boot continue when the device is absent, essential for removable or network adjacent mounts. noauto skips boot mounting for manual use. relatime balances atime updates against performance. The x-systemd family extends fstab with systemd behaviour such as required-by ordering. A data mount that must exist for the application should not carry nofail casually, while a scratch mount that must never block boot should. Options are policy written in abbreviated form, and exam tasks grade them literally.
-
-Choose nofail deliberately per mount purpose. Boot resilience and data necessity pull in opposite directions.
-
-### Swap is a filesystem type in the same table
-
-Swap areas are created by formatting a partition or logical volume with mkswap, then referenced in fstab with type swap and options sw. Free memory and vm.swappiness govern how eagerly the kernel uses swap. Sizing is a workload decision: hibernation needs swap at least RAM sized, while general servers size for burst absorption. Adding swap online uses swapon by device path or UUID after formatting. The fstab entry then persists it. Exam tasks check both active swap from swapon --show and the persistent fstab line, because one without the other is half a configuration.
-
-Format, activate, persist. Three steps, three verifications, one complete swap configuration.
-
-### Labels aid humans, UUIDs aid machines
-
-Filesystem labels assigned with mkfs -n or tune2fs (ext) and xfs_admin (XFS) are short human names such as DATA01. LABEL= references suit console readability and small fleets. UUIDs suit automation and hardware churn. Both survive device reordering because they describe the filesystem, not its slot. Renaming labels with tune2fs or xfs_admin -L updates the identity fstab should reference. The administrator migrates the scenario fstab from /dev names to UUIDs, then reboots to prove the data mount lands correctly regardless of enumeration order, which is the entire point of the exercise.
-
-Labels for humans at the console, UUIDs for configuration that must survive hardware moves.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the post-maintenance mount failure and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Rewrite boot mounts by UUID and add swap that survives reboot.
-
-1. Record current filesystem UUIDs and labels with blkid.
-2. Rewrite fstab data entries from device paths to UUID specifications with deliberate options.
-3. Verify fstab syntax and test mount points without rebooting yet.
-4. Format the swap logical volume, activate it, and add the persistent fstab line.
-5. Reboot and prove the data mount and swap both appear correctly.
-
-```bash
-blkid /dev/vgdata/lvdb
-vim /etc/fstab  # UUID=... /dbdata xfs defaults,nofail 0 2
-findmnt --verify
-mount -a
-mkswap /dev/vgdata/lvswap
-swapon /dev/vgdata/lvswap
-swapon --show
-# fstab line: UUID=<uuid> none swap sw 0 0
+```text
+UUID=7c41f908-8c2e-4f10-91a3-2041f87a9012  /dbdata  xfs   defaults        0 0
+LABEL=BACKUP01                             /backup  ext4  defaults,nofail 0 2
+UUID=4e20b112-1c8a-4d55-a771-9012ab45ef01  none     swap  defaults        0 0
 ```
 
-blkid supplies the stable identities fstab needs. findmnt --verify catches syntax and target errors before reboot trusts the file. Mounting all entries proves runtime correctness, while swapon plus the fstab line completes the three step swap pattern. The reboot that follows is the actual grade: persistence, not session state.
-
-| Reference | Survives device renames | Best for |
+| Field | Meaning | Best practice on RHEL 10 |
 |---|---|---|
-| UUID= | Yes | fstab and automation |
-| LABEL= | Yes | Human readable small fleets |
-| /dev/sdX name | No | Temporary interactive mounts |
-| Swap type line | With UUID spec yes | Persistent swap activation |
+| 1. Device | `UUID=<id>`, `LABEL=<name>`, or `/dev/mapper/vg-lv` | Prefer **`UUID=`** (from `blkid` or `lsblk -f`); never rely on `/dev/sdXN` |
+| 2. Mount point | Existing directory path (or `none` for swap) | Create directory (`mkdir -p`) **before** mounting |
+| 3. FS type | `xfs`, `ext4`, `vfat`, `nfs`, `swap` | Match exact formatted type |
+| 4. Options | Comma-separated mount flags (`defaults`, `nofail`, `ro`, `noexec`, `_netdev`) | Add `nofail` only for optional/removable mounts; use `_netdev` for network mounts |
+| 5. Dump | Legacy backup utility flag (`0`) | Keep `0` |
+| 6. Pass (fsck) | Boot `fsck` order (`0` disabled/XFS/swap, `1` root ext4, `2` other ext4) | `0` for XFS and swap; `2` for secondary ext4 |
 
-## Common pitfalls
+### Updating systemd after editing `/etc/fstab`
 
-- **Device names in fstab.** Enumeration shifts break mounts. Use UUID specifications.
-- **nofail on critical data mounts.** Boot succeeds, application fails later confusingly. Match options to purpose.
-- **Swap formatted but not persisted.** swapon alone vanishes at reboot. Complete the fstab line.
-- **Editing fstab without verification.** findmnt --verify before reboot. Syntax errors delay boot.
-- **Assuming mount -a proves boot.** Runtime success differs from boot ordering. Reboot to prove persistence.
+On RHEL 10, `systemd-fstab-generator` translates `/etc/fstab` into dynamic `.mount` units at boot. Whenever you edit `/etc/fstab`, always run **`sudo systemctl daemon-reload`**, validate syntax with **`sudo findmnt --verify`**, and test mounting with **`sudo mount -a`** **before** rebooting so a typo never drops the host into `emergency.target`.
 
-## Exam focus
+## Creating, activating, and persisting swap space
 
-- Reference filesystems by UUID or label in fstab.
-- Choose mount options matching boot resilience needs.
-- Create, activate, and persist swap correctly.
-- Verify mounts and swap after a real reboot.
+Swap can be backed by a GPT partition (type code `swap` / `8200`), a logical volume (`/dev/vgdata/lvswap`), or a swap file. Completing swap on EX200 always takes three explicit steps:
 
-## Summary
+1. **Format**: `sudo mkswap /dev/vgdata/lvswap` (writes swap signature and prints its `UUID=`).
+2. **Persist in `/etc/fstab`**: add `UUID=<swap-uuid> none swap defaults 0 0` (or `sw` / `pri=10` options), then `sudo systemctl daemon-reload`.
+3. **Activate & verify**: `sudo swapon -a` (tests the exact `/etc/fstab` entry!) followed by `swapon --show` and `free -h`.
 
-- The post-maintenance mount failure comes first: read the current state before changing anything.
-- **fstab references filesystems, not device guesses**: The /etc/fstab file lists one filesystem per line: device specification, mountpoint, type, options, dump flag, and pass number.
-- **Mount options control boot behaviour and runtime semantics**: Options such as defaults bundle rw, suid, dev, exec, auto, nouser, and async.
-- **Swap is a filesystem type in the same table**: Swap areas are created by formatting a partition or logical volume with mkswap, then referenced in fstab with type swap and options sw.
-- **Labels aid humans, UUIDs aid machines**: Filesystem labels assigned with mkfs -n or tune2fs (ext) and xfs_admin (XFS) are short human names such as DATA01.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+## Hands-on RHEL 10 SSH lab: UUID lookup, `fstab` check, and swap
+
+Retrieve the UUID, format and activate `/dev/vgdata/lvswap`, and verify `/etc/fstab` syntax cleanly at the RHEL 10 console below:
+
+```oca-lab
+{
+  "id": "rhcsa-l-4-3-fstab-swap-term",
+  "type": "terminal",
+  "title": "RHEL 10 Console: Inspect UUIDs, Format Swap & Verify fstab",
+  "prompt": "Complete the three boot-mount and swap tasks below (try 'cat /etc/fstab' first to inspect current entries).",
+  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "hostTitle": "admin@rhel10: ~ - bash (SSH)",
+  "envBadge": "RHEL 10 bash",
+  "promptText": "[admin@rhel10 ~]$",
+  "cwd": "/home/admin",
+  "files": {
+    "/etc/fstab": "UUID=11a2b3c4-0001-4000-8000-000000000001 /       xfs  defaults 0 0\nUUID=7c41f908-8c2e-4f10-91a3-2041f87a9012 /dbdata xfs  defaults 0 0\n"
+  },
+  "commands": {
+    "blkid": "/dev/mapper/vgdata-lvdb: UUID=\"7c41f908-8c2e-4f10-91a3-2041f87a9012\" TYPE=\"xfs\"\n/dev/mapper/vgdata-lvswap: UUID=\"4e20b112-1c8a-4d55-a771-9012ab45ef01\" TYPE=\"swap\"",
+    "lsblk": "NAME            FSTYPE UUID\nvgdata-lvdb     xfs    7c41f908-8c2e-4f10-91a3-2041f87a9012\nvgdata-lvswap   swap   4e20b112-1c8a-4d55-a771-9012ab45ef01",
+    "mkswap": "Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)\nno label, UUID=4e20b112-1c8a-4d55-a771-9012ab45ef01",
+    "swapon": "NAME      TYPE      SIZE USED PRIO\n/dev/dm-2 partition   2G   0B   -2",
+    "findmnt": "Success, no errors or warnings detected",
+    "mount": "All /etc/fstab filesystems mounted cleanly."
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Display block device UUIDs and filesystem types for /dev/vgdata/lvdb using blkid.",
+      "hint": "Try: sudo blkid /dev/vgdata/lvdb (or sudo blkid)",
+      "accept": [
+        "^(sudo\\s+)?blkid(\\s+/dev/vgdata/lvdb)?$"
+      ],
+      "success": "Retrieved persistent UUID 7c41f908-8c2e-4f10-91a3-2041f87a9012 for /dev/vgdata/lvdb.",
+      "diagnostics": [
+        { "match": "^(sudo\\s+)?df", "why": "df does not display filesystem UUIDs. Use blkid (or lsblk -f)." }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Format /dev/vgdata/lvswap as Linux swap space.",
+      "hint": "Try: sudo mkswap /dev/vgdata/lvswap",
+      "accept": [
+        "^(sudo\\s+)?mkswap\\s+(-L\\s+\\S+\\s+)?/dev/vgdata/lvswap$"
+      ],
+      "success": "Formatted /dev/vgdata/lvswap as swap space and generated UUID=4e20b112-1c8a-4d55-a771-9012ab45ef01.",
+      "diagnostics": [
+        { "match": "mkfs\\.swap", "why": "Swap uses the dedicated mkswap command, not mkfs.swap." }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Validate /etc/fstab syntax and targets without rebooting using findmnt --verify.",
+      "hint": "Try: sudo findmnt --verify",
+      "accept": [
+        "^(sudo\\s+)?findmnt\\s+--verify(\\s+--verbose)?$"
+      ],
+      "success": "findmnt --verify confirmed /etc/fstab is free of syntax or target errors.",
+      "diagnostics": [
+        { "match": "^(sudo\\s+)?mount\\s+-a$", "why": "mount -a tests mounting, but run 'sudo findmnt --verify' first to catch subtle fstab warnings and syntax issues." }
+      ]
+    }
+  ]
+}
+```
+
+## Proving persistent mounts and swap cleanly
+
+```bash
+# Append swap entry using its UUID from mkswap/blkid, reload systemd, and test everything
+sudo systemctl daemon-reload
+sudo findmnt --verify
+sudo mount -a
+sudo swapon -a
+findmnt /dbdata
+swapon --show
+free -h
+```
+
+Note on filesystem **labels**: you can assign or rename human-friendly labels (`mkfs.xfs -L DATA01`, `xfs_admin -L DATA01 /dev/dev` while unmounted, `e2label /dev/dev DATA01`, or `mkswap -L SWAP01 /dev/dev`) and mount via `LABEL=DATA01` in `/etc/fstab` whenever an EX200 prompt specifically requests mounting by label.
+
+:::predict Predict before checking: you format `/dev/vgdata/lvswap` with `mkswap`, activate it with `swapon /dev/vgdata/lvswap`, and confirm `swapon --show` displays 2 GiB of swap. After rebooting, `swapon --show` is empty. Why?
+`swapon /dev/vgdata/lvswap` activates swap for the **current boot only**. Swap survives reboot only when an entry (`UUID=<uuid> none swap defaults 0 0`) is written to `/etc/fstab` (and tested with `swapon -a` after `swapoff`).
+:::
+
+:::warning Common `/etc/fstab` and swap pitfalls
+- **Rebooting without running `findmnt --verify` and `mount -a`**: a single typo in `/etc/fstab` halts boot in `emergency.target`.
+- **Forgetting `systemctl daemon-reload` after editing `/etc/fstab`**: systemd keeps using the previous generated `.mount` units until reloaded.
+- **Using `/dev/sdb1` instead of `UUID=` or `LABEL=`**: disk enumeration can change across reboots or hypervisor changes.
+- **Forgetting to create the mountpoint directory first**: `mount -a` fails if `/dbdata` does not exist on disk.
+- **Formatting a swap partition with `mkfs.xfs` instead of `mkswap`**: swap has its own header created strictly by `mkswap`.
+:::
+
+:::exam-lens EX200 objective rhc-4.3 boot mounts & swap checklist
+- Configure persistent `/etc/fstab` entries by **`UUID=`** or **`LABEL=`** (retrieved with `blkid` / `lsblk -f`), run `systemctl daemon-reload`, and validate with `findmnt --verify` + `mount -a` + reboot.
+- Format (`mkswap`), persist (`/etc/fstab` type `swap`), activate (`swapon -a`), and verify (`swapon --show`, `free -h`) swap partitions and logical volumes.
+- Choose mount options deliberately (`defaults`, `nofail`, `_netdev`, `ro`).
+:::

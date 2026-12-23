@@ -22,88 +22,130 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Network Outage Ticket: Broken Dual-Stack Addressing on Production NIC
+After a datacenter VLAN move, a RHEL 10 server lost production reachability. A previous operator ran `ip addr add` interactively, which restored ping temporarily until a reboot wiped it out. You must inspect live kernel addresses and routes, configure persistent static IPv4 (`10.20.0.15/24`, gateway `10.20.0.1`, DNS `10.20.0.53`) and static IPv6 (`2001:db8::15/64`) inside the NetworkManager connection profile `prod`, activate the profile cleanly, and verify dual-stack persistence across reboots.
+:::
 
-A server loses production connectivity after a network change. The administrator must inspect current addressing, correct the IPv4 address and gateway, add the required IPv6 address, and make the configuration survive reboot through NetworkManager connection profiles. Guessing gateways or editing runtime state only produces connectivity that evaporates at the next boot, which on a performance exam is scored identically to not configuring anything.
+## Runtime kernel inspection vs persistent NetworkManager profiles
 
-## What you need to know
+On RHEL 10, **`NetworkManager`** stores persistent keyfile connection profiles under **`/etc/NetworkManager/system-connections/*.nmconnection`**. Never rely on `ip addr add` or `ip route add` alone for permanent configuration: those modify kernel memory only and vanish at reboot.
 
-### nmcli manages persistent connection profiles
+| Layer | Inspection commands | Persistence |
+|---|---|---|
+| **Live kernel state** | `ip -br addr`, `ip route`, `ip -6 route` | Runtime only (lost on reboot) |
+| **NetworkManager device & profile state** | `nmcli device status`, `nmcli connection show`, `nmcli connection show prod` | Persistent across reboots (when `connection.autoconnect yes`) |
 
-NetworkManager stores connection profiles under /etc/NetworkManager/system-connections with addresses, gateways, DNS, and autoconnect behaviour. nmcli connection show lists profiles and their devices. nmcli connection modify changes ipv4.addresses, ipv4.gateway, ipv4.method, ipv6 settings, and dns servers persistently. nmcli connection up applies the profile at runtime. Editing runtime-only state with ip addr add proves reachability during diagnosis but vanishes at reboot, the central trap. Exam grading after reboot keys on profile correctness, so every runtime fix must be mirrored into the profile and reapplied.
+### Setting method and companion properties together
 
-Persist in the connection profile, then activate. Runtime-only fixes are rehearsal, not configuration.
+| Protocol family | Static (`manual`) settings | Dynamic (`auto`) settings |
+|---|---|---|
+| **IPv4** | `ipv4.method manual`, `ipv4.addresses 10.20.0.15/24`, `ipv4.gateway 10.20.0.1`, `ipv4.dns 10.20.0.53` | `ipv4.method auto` (DHCPv4) |
+| **IPv6** | `ipv6.method manual`, `ipv6.addresses 2001:db8::15/64`, `ipv6.gateway 2001:db8::1`, `ipv6.dns 2001:db8::53` | `ipv6.method auto` (SLAAC / DHCPv6), `link-local`, or `disabled` |
 
-### ip addr and ip route inspect the living state
+Use **`+ipv4.addresses`** (with a leading `+`) when **adding** a secondary IP to an existing profile without wiping the primary address, and `-ipv4.addresses` to remove one specific address. Remember that modifying a profile with `nmcli connection modify` writes to disk only: **changes do not take effect on the NIC until you run `nmcli connection up <name>`**.
 
-ip addr show displays interfaces, addresses, scopes, and flags for IPv4 and IPv6. ip route shows the routing table with defaults, gateways, and metrics. ip -6 route covers IPv6 destinations including link-local addresses. These read only views diagnose mismatches between profile intent and kernel reality faster than any configuration reading. A profile can be perfect while the device is down, disconnected, or bound to another profile. The scenario diagnosis reads addresses and routes first, names the discrepancy, then fixes the profile that owns it.
+### Understanding IPv6 link-local vs global scopes
 
-Read kernel truth with ip before editing profiles. Intent and reality diverge exactly here.
+Every IPv6-enabled interface automatically receives a link-local address in `fe80::/10` usable only on the local broadcast segment (requiring `%<iface>` when pinging, e.g., `ping -6 fe80::1%ens192`). Reaching remote subnets requires a **global unicast address** (such as `2001:db8::15/64`) paired with an IPv6 default route (`ip -6 route`).
 
-### Static and DHCPv4/DHCPv6 methods differ in rendering
+## Hands-on RHEL 10 SSH lab: configure persistent IPv4 & IPv6 with `nmcli`
 
-ipv4.method auto requests DHCPv4 addressing, dns handling, and routes. Manual method requires explicit addresses, gateway, and DNS servers. IPv6 method auto expects router advertisements with optional DHCPv6 for configuration, while manual, link-local only, and ignore are distinct registrations. Dual stack hosts commonly run IPv4 manual with IPv6 auto. Changing methods without setting the companion fields leaves half-configured profiles that activate partially. Exam tasks state the method implicitly through required addresses and gateways, which the administrator translates into complete profile settings rather than single field edits.
+Inspect the profile, configure static IPv4 + IPv6 persistently on connection `prod`, and activate it directly at the RHEL 10 console below:
 
-Set method and its companion fields together. Half-profiles activate partially and confuse grading.
-
-### Link-local and global scopes explain reachability
-
-IPv6 link-local addresses beginning fe80:: exist per interface without configuration and reach on-link neighbours only. Global unicast addresses route across the network through the default router learned from advertisements. IPv4 private ranges route within private networks through their gateways. Diagnosing reachability means matching address scope, route presence, and gateway reachability in order. Adding a global IPv6 address without a default route reaches nothing beyond the link. The scenario fix adds the address and confirms the IPv6 default route in the same change, then proves end to end ping to a global destination.
-
-Address without route reaches neighbours only. Verify the default route for each family.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the dual-stack connectivity loss and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Correct a server's broken dual-stack configuration persistently.
-
-1. Inspect addresses and routes for both families to localise the fault.
-2. Read the active connection profile and identify wrong or missing fields.
-3. Modify IPv4 manual settings and IPv6 address settings in the profile.
-4. Reactivate the connection and verify addresses and default routes.
-5. Reboot and prove addresses persist from the profile.
-
-```bash
-ip addr show
-ip route show
-ip -6 route show
-nmcli connection show
-nmcli connection show prod | grep -E "ipv4|ipv6" | head -20
-nmcli connection modify prod ipv4.addresses 10.20.0.15/24 ipv4.gateway 10.20.0.1 ipv4.method manual
-nmcli connection modify prod ipv6.addresses 2001:db8::15/64 ipv6.method manual
-nmcli connection up prod
+```oca-lab
+{
+  "id": "rhcsa-l-6-1-nmcli-term",
+  "type": "terminal",
+  "title": "RHEL 10 Console: Configure Dual-Stack Networking with nmcli",
+  "prompt": "Configure static IPv4 and IPv6 on NetworkManager profile 'prod' and activate it (try 'nmcli connection show' or 'ip -br addr' first).",
+  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "hostTitle": "admin@rhel10: ~ - bash (SSH)",
+  "envBadge": "RHEL 10 bash",
+  "promptText": "[admin@rhel10 ~]$",
+  "cwd": "/home/admin",
+  "files": {
+    "/etc/NetworkManager/system-connections/prod.nmconnection": "[connection]\nid=prod\ntype=ethernet\ninterface-name=ens192\nautoconnect=true\n"
+  },
+  "commands": {
+    "ip -br addr": "lo               UNKNOWN        127.0.0.1/8 ::1/128\nens192           UP             10.20.0.99/24 fe80::5054:ff:fe12:3456/64",
+    "ip addr": "2: ens192: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 10.20.0.99/24 brd 10.20.0.255 scope global ens192\n    inet6 fe80::5054:ff:fe12:3456/64 scope link",
+    "ip route": "default via 10.20.0.1 dev ens192 proto static metric 100\n10.20.0.0/24 dev ens192 proto kernel scope link src 10.20.0.15",
+    "nmcli connection show": "NAME  UUID                                  TYPE      DEVICE\nprod  8b12a0f4-3c91-4f22-8e1a-1234567890ab  ethernet  ens192",
+    "nmcli device status": "DEVICE  TYPE      STATE      CONNECTION\nens192  ethernet  connected  prod",
+    "nmcli connection modify": "Updated persistent keyfile /etc/NetworkManager/system-connections/prod.nmconnection.",
+    "nmcli con mod": "Updated persistent keyfile /etc/NetworkManager/system-connections/prod.nmconnection.",
+    "nmcli connection up": "Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/2)",
+    "nmcli con up": "Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/2)"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Modify connection 'prod' to set static IPv4 address 10.20.0.15/24, gateway 10.20.0.1, and ipv4.method manual.",
+      "hint": "Try: sudo nmcli connection modify prod ipv4.addresses 10.20.0.15/24 ipv4.gateway 10.20.0.1 ipv4.method manual",
+      "accept": [
+        "^(sudo\\s+)?nmcli\\s+con(nection)?\\s+mod(ify)?\\s+prod\\s+.*ipv4\\.addresses\\s+10\\.20\\.0\\.15/24.*ipv4\\.gateway\\s+10\\.20\\.0\\.1.*ipv4\\.method\\s+manual",
+        "^(sudo\\s+)?nmcli\\s+con(nection)?\\s+mod(ify)?\\s+prod\\s+.*ipv4\\.method\\s+manual.*ipv4\\.addresses\\s+10\\.20\\.0\\.15/24.*ipv4\\.gateway\\s+10\\.20\\.0\\.1"
+      ],
+      "success": "Saved static IPv4 address, gateway, and manual method into profile 'prod'.",
+      "diagnostics": [
+        { "match": "ip\\s+addr\\s+add", "why": "ip addr add is runtime-only and disappears on reboot. Persist it via nmcli connection modify prod ..." },
+        { "match": "ipv4\\.addresses\\s+10\\.20\\.0\\.15\\s", "why": "Include the CIDR prefix length (/24): ipv4.addresses 10.20.0.15/24." }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Modify connection 'prod' to configure static IPv6 address 2001:db8::15/64 and ipv6.method manual.",
+      "hint": "Try: sudo nmcli connection modify prod ipv6.addresses 2001:db8::15/64 ipv6.method manual",
+      "accept": [
+        "^(sudo\\s+)?nmcli\\s+con(nection)?\\s+mod(ify)?\\s+prod\\s+.*ipv6\\.addresses\\s+2001:db8::15/64.*ipv6\\.method\\s+manual",
+        "^(sudo\\s+)?nmcli\\s+con(nection)?\\s+mod(ify)?\\s+prod\\s+.*ipv6\\.method\\s+manual.*ipv6\\.addresses\\s+2001:db8::15/64"
+      ],
+      "success": "Saved static IPv6 address 2001:db8::15/64 and manual method into profile 'prod'.",
+      "diagnostics": [
+        { "match": "2001:db8::15\\s", "why": "Include the IPv6 prefix length (/64): ipv6.addresses 2001:db8::15/64." }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Activate connection profile 'prod' so both saved IPv4 and IPv6 changes apply to ens192 immediately.",
+      "hint": "Try: sudo nmcli connection up prod",
+      "accept": [
+        "^(sudo\\s+)?nmcli\\s+con(nection)?\\s+up\\s+prod$"
+      ],
+      "success": "Activated profile 'prod' cleanly on ens192.",
+      "diagnostics": [
+        { "match": "systemctl\\s+restart\\s+NetworkManager", "why": "Use 'sudo nmcli connection up prod' to reapply the modified profile cleanly without disrupting unrelated interfaces." }
+      ]
+    }
+  ]
+}
 ```
 
-Kernel views with ip come first so the fault is named in reality rather than guessed from configuration. Profile modification sets method and companion fields together for both families, activation applies them, and the reboot proof afterwards is the graded persistence evidence. The global address pairs with route verification in the same breath.
+## Proving dual-stack configuration and `nmtui` fallback
 
-| Question | Command | Proves |
-|---|---|---|
-| What addresses exist? | ip addr show | Kernel address state per interface |
-| What is the default route? | ip route show | Gateway and metric per family |
-| What will boot configure? | nmcli connection show NAME | Persistent profile fields |
-| Did reboot keep it? | ip addr after reboot | Profile persistence |
+In interactive console sessions, `sudo nmtui` offers a quick curses menu over the same NetworkManager keyfiles if you forget a property spelling. Always verify both layers afterward:
 
-## Common pitfalls
+```bash
+ip -br addr show ens192
+ip route show
+ip -6 route show
+nmcli -f connection.autoconnect,ipv4.method,ipv4.addresses,ipv4.gateway,ipv4.dns,ipv6.method,ipv6.addresses connection show prod
+ping -c 2 10.20.0.1
+```
 
-- **Runtime ip addr fixes only.** They vanish at reboot. Mirror into the NM profile.
-- **Address without gateway.** Local reachability masks global failure. Verify default routes both families.
-- **Method changed without companions.** Manual without addresses activates partially. Set fields together.
-- **Debugging profiles without kernel views.** ip shows reality profiles intend. Read both.
-- **Forgetting DNS fields.** Reachability without resolution fails applications. Configure DNS with addresses.
+:::predict Predict before checking: you run `sudo nmcli connection modify prod ipv4.addresses 10.20.0.15/24 ipv4.method manual` and immediately run `ip addr show ens192`. Why does `ens192` still display the old IP address `10.20.0.99/24`?
+`nmcli connection modify` writes the updated settings to `/etc/NetworkManager/system-connections/prod.nmconnection` on disk without applying them live. You must run **`sudo nmcli connection up prod`** to activate the modified profile on the interface immediately.
+:::
 
-## Exam focus
+:::warning Common RHEL networking pitfalls
+- **Forgetting the `/prefix` length in `ipv4.addresses` or `ipv6.addresses`**: omitting `/24` or `/64` defaults to `/32` or `/128`, breaking subnet routing.
+- **Using `ipv4.addresses` instead of `+ipv4.addresses` when adding a second IP**: without `+`, `nmcli` replaces all existing IPv4 addresses on the profile.
+- **Leaving `connection.autoconnect` set to `no`**: the connection works now after `nmcli con up` and comes up disconnected after reboot.
+- **Changing an IP over SSH without verifying the gateway**: modifying a remote host's active SSH interface to a wrong subnet locks you out; double-check CIDR and gateway before running `nmcli con up`.
+:::
 
-- Inspect IPv4 and IPv6 state with ip tools.
-- Configure addressing persistently through NetworkManager profiles.
-- Distinguish static, DHCP, and link-local behaviours per family.
-- Verify configuration survives reboot with kernel proof.
-
-## Summary
-
-- The dual-stack connectivity loss comes first: read the current state before changing anything.
-- **nmcli manages persistent connection profiles**: NetworkManager stores connection profiles under /etc/NetworkManager/system-connections with addresses, gateways, DNS, and autoconnect behaviour.
-- **ip addr and ip route inspect the living state**: ip addr show displays interfaces, addresses, scopes, and flags for IPv4 and IPv6.
-- **Static and DHCPv4/DHCPv6 methods differ in rendering**: ipv4.
-- **Link-local and global scopes explain reachability**: IPv6 link-local addresses beginning fe80:: exist per interface without configuration and reach on-link neighbours only.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-6.1 IPv4 & IPv6 checklist
+- Inspect live kernel networking (`ip -br addr`, `ip route`, `ip -6 route`, `nmcli device status`).
+- Create and modify persistent NetworkManager profiles (`nmcli connection add / modify / up`, `ipv4.*`, `ipv6.*`, `+ipv4.addresses`, `connection.autoconnect yes`, `nmtui`).
+- Verify addresses, gateways, DNS, and reboot persistence on both IPv4 and IPv6.
+:::

@@ -22,88 +22,89 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Dual Production Incident: Full Data LV & Broken Service Account Path
+Two urgent tickets land during the morning batch run on a RHEL 10 application host. First, `/data` (mounted on `/dev/vgdata/lvdata`) hit 98% utilization while `vgdata` still has unallocated free extents. Second, after weekend maintenance, `appuser` cannot list or read `/srv/app/conf/settings.ini` even though the file itself is mode `0640` owned by `root:appgroup`. You must expand the LV non-destructively online and trace every ancestor directory and effective permission layer to repair access cleanly.
+:::
 
-Two faults arrive together. A data logical volume fills during the morning batch while its volume group still holds free extents. Separately, a service account cannot read a configuration directory after a weekend of hasty chmod work. The administrator must grow storage online without data loss, then diagnose effective permissions across ownership, groups, and path traversal without opening the directory to everyone. Storage growth and permission diagnosis are paired exam themes because both punish guessing.
+## Non-destructive online LV and filesystem extension
 
-## What you need to know
-
-### Online extension needs free extents and fs growth
-
-vgs free space is the precondition. lvextend allocates, then the filesystem grows: xfs_growfs /mountpoint for XFS while mounted, resize2fs device for ext4 which can also run online. The application keeps running throughout for supported combinations, which is the operational point of LVM. Percentage forms such as -l +50%FREE consume half the remaining pool. Verification compares lvs size, filesystem size from df, and application headroom together. Extending beyond pool free space fails cleanly with a refusal, which is preferable to partial allocation surprises.
-
-Check free extents first. Grow device, then filesystem, then prove with df.
-
-### Permission diagnosis computes effective access
-
-For a given user and path, effective access is the first matching class: owner if the user owns the object, else group if a member, else others. Each path component directory needs execute for traversal. ACLs, where present, add named entries after the basic classes. The weekend chmod had granted group read on the directory but removed group execute, so members could list names in theory yet could not traverse. Diagnosis lists each component with ls -ld, computes the user's class per component, and fixes the single missing bit. Testing as the affected user with sudo -u confirms the computation.
-
-Compute per component for the affected user. The blocking class names the fix.
-
-### Ownership fixes complement mode fixes
-
-Some permission faults are ownership faults: files owned by the wrong user deny the service account regardless of modes. chown changes owner, chgrp changes group, and recursive forms must be scoped deliberately. Root created artifacts in user directories are the recurring example. Fix ownership to the service account where appropriate, then adjust modes for group sharing. Ownership and mode together determine the effective class, so changing modes alone on wrongly owned files leaves the fault intact. Verification as the affected user closes both.
-
-Wrong owner plus right mode still denies. Check ownership before mode surgery.
-
-### Non-destructive discipline protects live data
-
-Extensions and permission repairs happen on production systems with users attached. Online filesystem growth, targeted chmod clauses, and scoped chown minimise blast radius. Backups or snapshots precede structural changes where available. Staged verification after each small step replaces grand-bang fixes. The batch that filled the disk completes after extension without service restart for supported XFS growth. Exam grading mirrors production: final state must show grown capacity, correct modes, correct ownership, and untouched unrelated files.
-
-Small verified steps on live systems. Blast radius is a gradeable quantity.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the filled volume and locked directory and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Grow the filled data volume online and repair directory access for the service account.
-
-1. Confirm pool free extents and current LV, filesystem, and df sizes.
-2. Extend the logical volume and grow the filesystem online.
-3. List each directory component of the failing path with ownership and modes.
-4. Compute the service account effective class and fix the missing permission or ownership.
-5. Verify batch headroom and service access as the affected user.
+Before touching any live volume, capture before-state across three commands (`vgs`, `lvs`, `df -Th`):
 
 ```bash
-vgs
-lvs /dev/vgdata/lvdata
-df -h /data
-lvextend -l +100%FREE /dev/vgdata/lvdata
-xfs_growfs /data
-df -h /data
-ls -ld /srv /srv/app /srv/app/conf
-sudo -u appuser ls /srv/app/conf
+sudo vgs vgdata
+sudo lvs /dev/vgdata/lvdata
+df -Th /data
 ```
 
-Free extents are proven before extension, the device grows before the filesystem, and df confirms capacity in the same pass. Permission diagnosis walks each path component rather than staring at the final directory, because traversal faults hide in ancestors. Testing as the service account converts diagnosis into evidence.
+Choose the right extension syntax based on the ticket or EX200 prompt:
 
-| Fault layer | Symptom | Fix shape |
+| Prompt phrasing | Exact `lvextend` command (with automatic FS growth `-r`) |
+|---|---|
+| "Add 5 GiB to `lvdata`" | `sudo lvextend -r -L +5G /dev/vgdata/lvdata` |
+| "Extend `lvdata` to a total size of 30 GiB" | `sudo lvextend -r -L 30G /dev/vgdata/lvdata` |
+| "Extend `lvdata` using all remaining free space in `vgdata`" | `sudo lvextend -r -l +100%FREE /dev/vgdata/lvdata` |
+| "Extend `lvdata` by 50% of remaining free space" | `sudo lvextend -r -l +50%FREE /dev/vgdata/lvdata` |
+
+Using `-r` (`--resizefs`) invokes `xfs_growfs` (for XFS) or `resize2fs` (for ext4) immediately after growing the LV, ensuring the block device and mounted filesystem stay synchronized without unmounting or restarting the batch job. If `vgs` shows insufficient `VFree`, add another PV to `vgdata` first (`pvcreate /dev/sdc1 && vgextend vgdata /dev/sdc1`). Confirm completion with **both** `lvs /dev/vgdata/lvdata` and `df -h /data`.
+
+## Systematic Linux permission diagnosis across a full path
+
+When a user reports `Permission denied` on `/srv/app/conf/settings.ini`, never guess and never run `chmod 777`. Walk the **entire path from `/` downward** using `namei -l` and compute effective access for the affected user at every single hop:
+
+```bash
+# 1. Inspect every ancestor directory and target file in one command
+namei -l /srv/app/conf/settings.ini
+
+# 2. Check the affected user's UID and all supplementary groups
+id appuser
+
+# 3. Check for POSIX ACLs (+ suffix in ls -l) or SELinux context denials
+getfacl /srv/app/conf /srv/app/conf/settings.ini
+ls -Zd /srv/app/conf /srv/app/conf/settings.ini
+```
+
+### Five-layer effective access decision table
+
+| Access layer | How it blocks `appuser` | Diagnostic clue & surgical fix |
 |---|---|---|
-| Pool exhausted | lvextend refuses | Free space elsewhere or add PV |
-| Filesystem lagging device | df shows old size | Grow filesystem after LV |
-| Missing traversal x | Permission denied despite file modes | Add x on ancestor directories for the class |
-| Wrong owner | Access denied with open modes | chown to service account |
+| **1. Ancestor traversal (`x`)** | Missing `x` bit on `/srv`, `/srv/app`, or `/srv/app/conf` prevents reaching files inside | `namei -l` shows `drwxr-----` on `/srv/app/conf` -> `chmod g+x /srv/app/conf` |
+| **2. First-match DAC class (`u -> g -> o`)** | If `appuser` owns the file with mode `040`, owner bits (`---`) match first and deny access even if `appuser` is in the group | `ls -l` shows owner matches `appuser` -> `chmod u+r` or fix owner via `chown` |
+| **3. Wrong owner or group** | Root-created config left `root:root` instead of `root:appgroup`, or `appuser` is not in `appgroup` | Compare `ls -l` against `id appuser` -> `chown root:appgroup` or `usermod -aG appgroup appuser` |
+| **4. POSIX ACL mask** | An ACL `mask::r--` caps effective permissions for named users and groups even when `group::rwx` is set | `ls -l` ends with `+`; `getfacl` prints `#effective:r--` -> `setfacl -m m::rx` |
+| **5. SELinux / immutable attribute** | `lsattr` shows `i` (immutable) or `ausearch -m avc` shows SELinux denial | `chattr -i` or `restorecon -Rv` |
 
-## Common pitfalls
+## Resolving both incidents and proving end state
 
-- **Extending beyond free extents.** The pool refuses honestly. Free or add capacity first.
-- **Growing fs before device.** The device size caps the filesystem. Order is fixed.
-- **chmod by blanket mode.** Opening others access trades diagnosis for exposure. Fix the effective class.
-- **Ignoring ancestor directories.** Traversal failures hide above the target. Walk the whole path.
-- **Verifying as root.** Root bypasses checks. Test as the affected service user.
+```bash
+# Incident 1: Extend /dev/vgdata/lvdata online using all remaining VG free extents
+sudo lvextend -r -l +100%FREE /dev/vgdata/lvdata
+sudo lvs /dev/vgdata/lvdata && df -h /data
 
-## Exam focus
+# Incident 2: Inspect full path, repair missing group traversal bit on /srv/app/conf, and verify as appuser
+namei -l /srv/app/conf/settings.ini
+# Found: drwxr----- root appgroup conf (missing g+x traversal!)
+sudo chmod g+x /srv/app/conf
 
-- Extend logical volumes online from proven free extents.
-- Grow filesystems in the correct order after device extension.
-- Diagnose permission problems by effective class per path component.
-- Correct ownership and modes surgically, verified as the affected user.
+# Prove effective access strictly as appuser (never as root)
+sudo -u appuser ls -l /srv/app/conf/settings.ini
+sudo -u appuser head -n 3 /srv/app/conf/settings.ini
+```
 
-## Summary
+Notice how `namei -l` exposed the exact weekend mistake in one second: someone ran `chmod 640` or `g-x` on the `/srv/app/conf` directory, stripping the group execute (`x`) traversal bit while leaving `settings.ini` intact. Adding back `g+x` restored access immediately without loosening permissions for `others`. Always record the before-and-after outputs of `lvs`, `df -h`, `namei -l`, and the non-root `sudo -u appuser` verification test so an audit reviewer or exam grader can see that both the live storage expansion and the surgical permission fix hold cleanly without side effects on neighboring files.
 
-- The filled volume and locked directory comes first: read the current state before changing anything.
-- **Online extension needs free extents and fs growth**: vgs free space is the precondition.
-- **Permission diagnosis computes effective access**: For a given user and path, effective access is the first matching class: owner if the user owns the object, else group if a member, else others.
-- **Ownership fixes complement mode fixes**: Some permission faults are ownership faults: files owned by the wrong user deny the service account regardless of modes.
-- **Non-destructive discipline protects live data**: Extensions and permission repairs happen on production systems with users attached.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::predict Predict before checking: `/srv/app/conf` has mode `drwxrw----` (`root:appgroup`), `settings.ini` inside it has mode `-rw-r-----` (`root:appgroup`), and `appuser` belongs to `appgroup`. What happens when `appuser` runs `cat /srv/app/conf/settings.ini`?
+It fails with **`Permission denied`**. Because `/srv/app/conf` lacks the **execute (`x`)** bit for the group class (`rw-`), `appuser` cannot traverse into `/srv/app/conf` to resolve or open `settings.ini`, regardless of the file's own readable mode. Fixing it requires `chmod g+x /srv/app/conf`.
+:::
+
+:::warning Common live extension and permission-triage mistakes
+- **Growing the LV without growing the filesystem**: always pass `-r` to `lvextend` or run `xfs_growfs` / `resize2fs` immediately afterward, then prove the larger size with `df -h`.
+- **Inspecting only `ls -l /srv/app/conf/settings.ini`**: misses missing `x` bits on parent directories; always walk the full path with `namei -l`.
+- **Using `chmod -R 640 /srv/app/conf`**: strips the `x` bit from every subdirectory recursively, locking everyone out. Use `chmod -R g+rX` (capital `X`) or target directories (`find /srv/app/conf -type d -exec chmod 750 {} +`) and files separately.
+- **Confirming a fix as `root`**: `root` bypasses normal DAC bits; always prove effective access with `sudo -u <affected_user>`.
+:::
+
+:::exam-lens EX200 objective rhc-4.6 LV growth & permission triage checklist
+- Extend existing LVs non-destructively online (`lvextend -r -L +size` / `-l +100%FREE`), extending the VG first with `pvcreate` + `vgextend` if `VFree` is insufficient, and confirm via `lvs` + `df -h`.
+- Diagnose permission failures across the entire path (`namei -l`, `id`, `getfacl`, `ls -Zd`) covering ancestor `x` traversal, `u -> g -> o` first-match order, ownership, and ACL masks.
+- Verify repairs strictly as the complaining user via `sudo -u <user>`.
+:::

@@ -22,85 +22,154 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Automation Ticket: One-Shot Maintenance, Nightly Cron & Persistent Timers
+Operations has three distinct scheduling requests on a RHEL 10 server: queue a one-time reboot tonight at `02:00`, run `/usr/local/bin/nightly-report.sh` every morning at `01:15` under user `ops`, and trigger `certcheck.service` every six hours with automatic catch-up if the host was powered down during a scheduled run. Matching each task to **`at`**, **`cron`**, or **`systemd` timers** prevents silent missed runs and bare-environment script failures.
+:::
 
-Three jobs need scheduling. A firmware reboot happens once tonight at 02:00. A log rotation report runs nightly at 01:15. A certificate renewal check runs every six hours tied to a service unit. Each scheduler answers a different shape: at for one-shot, cron for calendar recurrence, and systemd timers for service integrated schedules with persistence and missed-run handling. Choosing by shape rather than habit is the skill.
+## Picking the right RHEL scheduler by job shape
 
-## What you need to know
+| Scheduler | Best workload shape | Persistence & missed-run behavior | Verification command |
+|---|---|---|---|
+| **`at`** (`atd.service`) | **One-shot** delayed command | Stored under `/var/spool/at`; runs once when `atd` is running | `atq`, `at -c <jobid>` |
+| **`cron`** (`crond.service`) | Classic **recurring calendar** jobs | Skips runs missed while system was off (use `anacron` / `/etc/cron.daily` for catch-up) | `crontab -l [-u user]`, `/etc/cron.d/*` |
+| **`systemd` timer** | **Service-coupled** recurring jobs | **`Persistent=true`** catches up missed runs on boot; native `journald` logging & `RandomizedDelaySec` | `systemctl list-timers --all` |
 
-### at executes once at a stated time
+### 1. One-shot scheduling with `at`
 
-The at command queues a job for a specified time, reading commands from stdin or a file. atq lists pending jobs, atrm removes them by number, and at -c displays a queued job definition. The atd service must run for jobs to fire. One-shot jobs suit maintenance windows and delayed actions. Output defaults to local mail unless redirected in the job definition. Exam tasks create an at job and verify it with atq, then optionally execute a near-term job to prove the mechanism. Timezone awareness matters: at uses local system time unless otherwise specified.
-
-Verify with atq before and after. A queued job nobody listed is a job nobody trusts.
-
-### cron expresses calendar recurrence compactly
-
-User crontabs edited with crontab -e carry five time fields for minute, hour, day of month, month, and weekday, followed by the command. System crontabs under /etc/cron.d add a user field. Preset directories such as cron.daily run scripts on schedules owned by system configuration. The crontab file format in man5 defines special strings such as @daily. Environment in cron is minimal, so absolute paths and explicit PATH or SHELL settings prevent the classic works interactively, fails scheduled bug. Logging goes to syslog or explicit files because cron mail handling varies.
-
-Absolute paths always in cron. The scheduled environment is bare by design.
-
-### Systemd timers schedule units natively
-
-A timer unit with OnCalendar expressions triggers a paired service unit, replacing cron where service integration matters. Persistent=true runs missed schedules after downtime, a behaviour cron lacks. Battery-friendly RandomizedDelaySec spreads load. Timers integrate with journal logging and systemctl list-timers verification. Calendar expressions such as daily, weekly, or *-*-* 01:15:00 express the nightly report elegantly. Exam tasks create timer plus service pairs and verify with list-timers and status output, persistence judged after reboot where relevant.
-
-Persistent timers catch up missed runs. Cron simply skips them. Choose per requirement.
-
-### Choosing the scheduler is a design decision
-
-One-shot maintenance maps to at or a delayed systemd invocation. Calendar recurrence maps to cron or timers. Service-coupled work with logging, ordering, and catch-up maps to timers. User-level convenience maps to user crontabs, guarded by crontab -l review. Each scheduler persists differently across reboots: at jobs survive if atd runs and spools persist, cron persists in user files, timers persist as enabled units. The CERT renewal check needs catch-up after downtime, which selects the timer. Naming the shape first prevents forcing every job into the familiar scheduler.
-
-Shape first, scheduler second. One-shot, calendar, and service-coupled are different shapes.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the three-job scheduling setup and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Schedule tonight's reboot, the nightly report, and the six-hourly certificate check.
-
-1. Queue the 02:00 one-shot reboot job with at and verify with atq.
-2. Install the nightly report in a user crontab with absolute paths and output redirection.
-3. Create the timer and service pair for the six-hourly check with persistence enabled.
-4. Enable and start the timer, then verify with list-timers and status.
-5. Dry-check each definition: cron syntax, timer calendar, and at job listing.
+Ensure `atd` is installed and active (`sudo systemctl enable --now atd`). Queue commands via stdin, inspect the queue with `atq`, view full job scripts with `at -c <id>`, and cancel with `atrm <id>`:
 
 ```bash
-echo 'shutdown -h now' | at 02:00
-atq
-crontab -l
-# 15 1 * * * /usr/local/bin/nightly-report.sh >> /var/log/nightly.log 2>&1
-systemctl list-timers --all | head
-systemctl status certcheck.timer --no-pager
+echo '/usr/sbin/systemctl reboot' | sudo at 02:00
+sudo atq
 ```
 
-The at queue proves the one-shot with atq rather than trusting submission. The crontab line uses absolute paths and explicit redirection because the scheduled environment provides neither conveniences. The timer pair is verified through list-timers, which shows next elapse and the paired unit. Scheduler choice follows job shape in each case.
+### 2. Recurring calendar jobs with `cron`
 
-| Scheduler | Shape | Persistence and catch-up |
-|---|---|---|
-| at | One-shot at a stated time | Queued spool, atd driven |
-| cron | Calendar recurrence | skips missed runs silently |
-| systemd timer | Service unit schedule | Persistent=true catches up |
+User crontabs (`crontab -e`, or `sudo crontab -u ops -e` as root) use five time fields followed by the command:
 
-## Common pitfalls
+```text
+# min  hour  dom  month  dow   command
+  15   1     *    *      *     /usr/local/bin/nightly-report.sh >> /var/log/nightly.log 2>&1
+  */5  9-17  *    *      1-5   /usr/bin/logger "workday heartbeat"
+```
 
-- **Relative paths in cron jobs.** Bare environments break them. Absolute paths everywhere shared.
-- **Cron for catch-up duty.** Missed runs vanish. Timers with Persistent cover downtime.
-- **Forgetting atd or timer enablement.** Definitions inert until enabled and started. Verify with listings.
-- **Output nowhere.** Default mail handling varies. Redirect job output explicitly.
-- **at jobs without atq checks.** Queued state is the proof before the hour strikes. List first.
+System drop-ins under `/etc/cron.d/<name>` insert a **sixth field (username)** right after day-of-week (`15 1 * * * ops /usr/local/bin/nightly-report.sh`). Always write **absolute paths** in cron jobs because `crond` runs with a minimal `PATH` (`/usr/bin:/bin`), and redirect output explicitly rather than relying on local mail delivery. Access control lives in `/etc/cron.allow` (if present, only listed users may create crontabs) and `/etc/cron.deny`.
 
-## Exam focus
+### 3. Service-coupled scheduling with `systemd` timers
 
-- Queue and verify one-off jobs with at and atq.
-- Write cron entries with absolute paths and deliberate output.
-- Create systemd timer and service pairs with persistence where needed.
-- Select schedulers by job shape, not habit.
+A systemd timer pairs two unit files sharing a base name under `/etc/systemd/system/`:
 
-## Summary
+- `/etc/systemd/system/certcheck.service` (`Type=oneshot`, `ExecStart=/usr/local/bin/certcheck.sh`, no `[Install]` needed because the timer activates it).
+- `/etc/systemd/system/certcheck.timer`:
 
-- The three-job scheduling setup comes first: read the current state before changing anything.
-- **at executes once at a stated time**: The at command queues a job for a specified time, reading commands from stdin or a file.
-- **cron expresses calendar recurrence compactly**: User crontabs edited with crontab -e carry five time fields for minute, hour, day of month, month, and weekday, followed by the command.
-- **Systemd timers schedule units natively**: A timer unit with OnCalendar expressions triggers a paired service unit, replacing cron where service integration matters.
-- **Choosing the scheduler is a design decision**: One-shot maintenance maps to at or a delayed systemd invocation.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+```ini
+[Unit]
+Description=Run certificate renewal check every 6 hours
+
+[Timer]
+OnCalendar=*-*-* 00/6:00:00
+Persistent=true
+RandomizedDelaySec=5m
+
+[Install]
+WantedBy=timers.target
+```
+
+Validate any `OnCalendar=` expression before enabling it using **`systemd-analyze calendar "*-*-* 00/6:00:00"`**, then run `systemctl daemon-reload` and `systemctl enable --now certcheck.timer`.
+
+## Hands-on RHEL 10 SSH lab: `at`, `crontab`, and `systemd` timers
+
+Verify queued `at` jobs, inspect `ops`'s crontab, and enable + verify `certcheck.timer` directly at the RHEL 10 console below:
+
+```oca-lab
+{
+  "id": "rhcsa-l-5-1-cron-timer-term",
+  "type": "terminal",
+  "title": "RHEL 10 Console: Manage at, User Crontabs & Systemd Timers",
+  "prompt": "Complete the three scheduling tasks at the RHEL 10 prompt (try 'cat /etc/systemd/system/certcheck.timer' first).",
+  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "hostTitle": "admin@rhel10: ~ - bash (SSH)",
+  "envBadge": "RHEL 10 bash",
+  "promptText": "[admin@rhel10 ~]$",
+  "cwd": "/home/admin",
+  "files": {
+    "/etc/systemd/system/certcheck.timer": "[Unit]\nDescription=Run certificate check every 6 hours\n\n[Timer]\nOnCalendar=*-*-* 00/6:00:00\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n"
+  },
+  "commands": {
+    "atq": "4\tThu Dec 24 02:00:00 2026 a root",
+    "crontab -u ops -l": "15 1 * * * /usr/local/bin/nightly-report.sh >> /var/log/nightly.log 2>&1",
+    "crontab -l": "no crontab for admin",
+    "systemd-analyze calendar": "  Original form: *-*-* 00/6:00:00\nNormalized form: *-*-* 00/6:00:00\n    Next elapse: Wed 2026-12-23 18:00:00 UTC",
+    "systemctl daemon-reload": "Reloaded systemd manager configuration.",
+    "systemctl enable": "Created symlink /etc/systemd/system/timers.target.wants/certcheck.timer -> /etc/systemd/system/certcheck.timer.\nStarted certcheck.timer.",
+    "systemctl list-timers": "NEXT                        LEFT       LAST PASSED UNIT            ACTIVATES\nWed 2026-12-23 18:00:00 UTC 1h 30m left n/a  n/a    certcheck.timer certcheck.service"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Display the crontab entries scheduled for user ops using crontab.",
+      "hint": "Try: sudo crontab -u ops -l",
+      "accept": [
+        "^(sudo\\s+)?crontab\\s+-u\\s+ops\\s+-l$",
+        "^(sudo\\s+)?crontab\\s+-l\\s+-u\\s+ops$"
+      ],
+      "success": "Verified ops crontab entry running /usr/local/bin/nightly-report.sh daily at 01:15.",
+      "diagnostics": [
+        { "match": "^(sudo\\s+)?crontab\\s+-l$", "why": "crontab -l without -u checks the current user (admin). Target ops with: sudo crontab -u ops -l" }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Enable and start certcheck.timer persistently in one systemctl command.",
+      "hint": "Try: sudo systemctl enable --now certcheck.timer",
+      "accept": [
+        "^(sudo\\s+)?systemctl\\s+enable\\s+--now\\s+certcheck\\.timer$",
+        "^(sudo\\s+)?systemctl\\s+enable\\s+certcheck\\.timer\\s+--now$"
+      ],
+      "success": "Enabled certcheck.timer under timers.target.wants and activated it immediately.",
+      "diagnostics": [
+        { "match": "certcheck\\.service", "why": "Enable the .timer unit (certcheck.timer), not the .service unit! The timer triggers certcheck.service on schedule." }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "List all active systemd timers to verify certcheck.timer's next trigger time.",
+      "hint": "Try: systemctl list-timers --all (or systemctl list-timers)",
+      "accept": [
+        "^(sudo\\s+)?systemctl\\s+list-timers(\\s+--all)?$"
+      ],
+      "success": "Confirmed certcheck.timer is active and scheduled to trigger certcheck.service.",
+      "diagnostics": [
+        { "match": "systemctl\\s+status", "why": "status checks one unit; run 'systemctl list-timers --all' to inspect next elapse times across all timers." }
+      ]
+    }
+  ]
+}
+```
+
+## Proving scheduled jobs work end to end
+
+```bash
+sudo systemctl is-enabled atd crond certcheck.timer
+sudo atq
+sudo crontab -u ops -l
+systemctl list-timers certcheck.timer
+journalctl -u certcheck.service -b
+```
+
+:::predict Predict before checking: you create `/etc/systemd/system/certcheck.service` and `/etc/systemd/system/certcheck.timer`, run `systemctl daemon-reload`, and run `systemctl enable --now certcheck.service` instead of `certcheck.timer`. What goes wrong?
+Enabling the `.service` unit runs it once at boot (if it had an `[Install]` section), while `certcheck.timer` remains inactive and disabled, so the six-hourly schedule never fires. Always enable and start the **`.timer`** unit (`systemctl enable --now certcheck.timer`).
+:::
+
+:::warning Common RHEL scheduling pitfalls
+- **Omitting the username column in `/etc/cron.d/*` files**: user crontabs (`crontab -e`) have 5 time fields + command; `/etc/cron.d/*` system files require 5 time fields + **`user`** + command.
+- **Using bare relative commands in cron**: write full paths (`/usr/bin/logger`, `/usr/local/bin/nightly-report.sh`) so cron's minimal `PATH` never breaks execution.
+- **Forgetting `systemctl daemon-reload` after writing a new `.timer`/`.service` pair**: systemd will not recognize new unit files until reloaded.
+- **Using `%` unescaped inside a crontab command**: cron interprets unescaped `%` as a newline; escape it as `\%` (for example `date +\%F`).
+:::
+
+:::exam-lens EX200 objective rhc-5.1 task scheduling checklist
+- Schedule and inspect one-shot tasks with `at`, `atq`, `atrm`, and `atd.service`.
+- Configure user crontabs (`crontab -u <user> -e / -l`) and system `/etc/cron.d/*` jobs with five-field schedules, absolute paths, and explicit redirection.
+- Author and activate paired `.service` + `.timer` systemd units (`OnCalendar=`, `Persistent=true`, `systemd-analyze calendar`, `systemctl enable --now *.timer`, `systemctl list-timers`).
+:::
