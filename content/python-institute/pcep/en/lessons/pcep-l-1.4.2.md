@@ -26,146 +26,105 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Help Desk Tool Bug: `"3" * 60` Prints Sixty Threes
+A support technician builds a quick console billing script: `hours = input("Hours: ")` followed by `print(hours * 60)`. Typing `3` prints `333333...` (sixty times) instead of `180`. After wrapping it in `float()`, typing `2,5` crashes with `ValueError`. Both bugs stem from Python's strict console I/O contract: `input()` **always** returns `str`, and Python **never** guesses numeric conversions silently.
+:::
 
-A help desk technician needs a small tool for the shared PC. It asks for a ticket number and for the hours worked, and then prints the amount to bill. The first version is `hours = input("Hours: ")` followed by `print(hours * 60)`. With the input `3` it prints the digit 3 sixty times in a row instead of `180`. The second version crashes with a `ValueError` when someone types `2,5`. Both problems come from the same fact: the console gives your program text, and your program has to convert it.
+## Controlling console output with `print()`, `sep`, and `end`
 
-## What you need to know
-
-### Output with print()
-
-The built-in `print()` function writes values to the console, followed by a new line. It accepts any number of values, separated by commas, and converts each of them to text.
+`print()` converts every positional argument to text, joins them using **`sep`** (default: one space `" "`), and terminates the output with **`end`** (default: newline `"\n"`):
 
 ```python
-print("Server", 12, True)
+print("Server", 12, True)                  # Server 12 True
+print("2026", "12", "23", sep="-")         # 2026-12-23
+print("Checking", end="")
+print("..", end="")
+print(" done")                             # Checking.. done
 ```
 
-This prints `Server 12 True`: the values are separated by one space. Two **keyword arguments** change the behavior.
+Calling `print()` with no arguments emits a blank line. Inside strings, `\n` inserts a newline and `\t` inserts a horizontal tab. Notice that passing multiple values to `print("Total:", amount)` avoids manual string conversion because `print()` calls `str()` on each argument automatically, whereas `"Total: " + amount` raises `TypeError` unless converted with `str(amount)`.
 
-- `sep` is the separator between values. The default is one space. `print("a", "b", "c", sep="-")` prints `a-b-c`.
-- `end` is what is printed after the last value. The default is a new line (`"\n"`). `print("Loading", end="...")` leaves the cursor on the same line, so the next `print` continues after it.
+## Why `input()` always returns `str`
 
-`print()` with no arguments prints an empty line. Use `\n` inside a string for a line break and `\t` for a tab.
+`input(prompt)` writes an optional prompt string, waits for the user to press Enter, strips the trailing newline, and **always returns a `str`**:
 
-### Input with input()
+- If the user types `42`, `input()` returns `"42"` (`<class 'str'>`).
+- `"42" + "1"` concatenates to `"421"`.
+- `"42" * 2` repeats to `"4242"`.
+- Pressing Enter with nothing typed returns the empty string `""` (falsy in `if not answer:`).
 
-`input()` waits for the user to type a line and press Enter. It returns what was typed **as a string**, without the final new line. An optional argument is the prompt text printed first.
+To perform math, convert immediately using Python's explicit conversion functions.
 
-```python
-name = input("Name: ")
-```
+## Explicit type conversion (`int`, `float`, `str`, `bool`) and exceptions
 
-If the user types `42`, the variable holds the **string** `"42"`, not the number. This is the most tested fact about `input()`. `"42" + "1"` is `"421"`, and `"42" * 2` is `"4242"`. To calculate, convert first.
-
-### Type conversion
-
-Python converts between types only when you ask, with a **conversion function** named after the type.
-
-| Function | Converts to | Examples | Result |
+| Conversion call | Result | Type | Critical behavior |
 |---|---|---|---|
-| `int()` | Whole number | `int("42")`, `int(3.9)`, `int(True)` | `42`, `3`, `1` |
-| `float()` | Float | `float("2.5")`, `float(3)` | `2.5`, `3.0` |
-| `str()` | Text | `str(42)`, `str(2.50)`, `str(True)` | `"42"`, `"2.5"`, `"True"` |
-| `bool()` | Boolean | `bool(0)`, `bool("a")` | `False`, `True` |
+| `int("42")` / `int(" 7 ")` | `42` / `7` | `int` | Ignores surrounding whitespace |
+| `int(3.9)` / `int(-3.9)` | `3` / `-3` | `int` | **Truncates toward zero** (does **not** round) |
+| `int("3.5")` / `int("abc")` / `int("")` | **`ValueError`** | Exception | Decimal string must go through `float()` first: `int(float("3.5"))` -> `3` |
+| `float("2.5")` / `float(3)` | `2.5` / `3.0` | `float` | Requires decimal point (`.`); `float("2,5")` raises `ValueError` |
+| `str(42)` / `str(True)` | `"42"` / `"True"` | `str` | Converts any object to text for `+` concatenation |
+| `bool(0)` / `bool("")` / `bool("0")` | `False` / `False` / **`True`** | `bool` | **Any non-empty string** (even `"False"` or `"0"`) is `True` |
 
-Rules to remember:
+Remember the two distinct exception classes tested on PCEP:
+- **`ValueError`**: the argument has the right **type** (`str`), but an invalid **value** (`int("abc")`, `float("2,5")`, `int("3.5")`).
+- **`TypeError`**: incompatible **types** combined in an operation (`"Total: " + 5`, `"5" * "2"`).
 
-- `int()` applied to a float **truncates toward zero**: `int(3.9)` is `3` and `int(-3.9)` is `-3`. It does not round.
-- `int("3.5")` is an error. A string with a decimal point must go through `float()` first: `int(float("3.5"))` gives `3`.
-- Text that does not look like a number raises a **`ValueError`**: `int("abc")`, `float("2,5")` and `int("")` all fail. Leading and trailing spaces are accepted, so `int(" 7 ")` is `7`.
-- Mixing types in arithmetic follows a simple rule. An `int` with a `float` gives a `float`. Text and number never mix, and `"3" + 4` raises a `TypeError`.
+## The four-step read-convert-process-print pattern
 
-### The standard program shape
-
-Most small console programs follow four steps: **read** text, **convert** it to the right type, **process** the numbers, **print** the result. Convert as early as possible, and keep the converted value in its own variable or overwrite the old one: `hours = float(input("Hours: "))`. Nested calls are evaluated from the inside out: `input` runs first, then `float` converts what it returned.
-
-### Cleaning and checking input before converting
-
-Text typed by people is untidy. A user may add spaces around a number, or press Enter without typing anything. Two habits keep a small program stable. First, `int()` and `float()` already ignore spaces at both ends, so `float(" 2.5 ")` works. Second, an empty answer is the empty string `""`, which is false in a condition, so a check such as `if answer == "":` can ask the question again before any conversion is attempted. The `strip()` method, covered in the string lessons, removes unwanted spaces and is a common first step.
-
-### Converting back to text for messages
-
-When you build a message from pieces, remember that `+` joins only text. `str()` turns a number into text, so `"Total: " + str(amount)` works, while `"Total: " + amount` fails with a `TypeError`. Passing the pieces to `print()` as separate arguments avoids the conversion, because `print()` converts every argument itself. Later lessons show f-strings, which are the cleanest way to put values into a sentence.
-
-## How it works in practice
-
-The fixed version of the billing tool:
+Structure small CLI scripts in four clean stages (nested calls evaluate inside-out: `input()` runs first, then `float()` converts its returned string):
 
 ```python
-ticket = input("Ticket number: ")
+# 1. Read & 2. Convert early
+ticket = input("Ticket number: ").strip()
 hours = float(input("Hours worked: "))
 rate = 60
 
+# 3. Process
 amount = hours * rate
+
+# 4. Print clearly
 print("Ticket", ticket, "amount:", amount)
 ```
 
-If the user types `T-481` and `2.5`, the output is:
+With inputs `T-481` and `2.5`, `ticket` stays `str` (it is an identifier, not a number), `hours` becomes `2.5`, `amount` becomes `150.0` (`float * int -> float`), and output is `Ticket T-481 amount: 150.0`.
 
-```
-Ticket T-481 amount: 150.0
-```
-
-The ticket stays a string because it is an identifier, not a number. The hours become a float, and `2.5 * 60` is `150.0`. The program prints a float because one of the operands is a float.
-
-To print a whole number, convert before the output:
+Combining `//`, `%`, and `sep=""` formats duration cleanly without stray spaces:
 
 ```python
-minutes = int(input("Minutes: "))
-hours = minutes // 60
-rest = minutes % 60
+minutes = int(input("Minutes: "))   # e.g., 135
+hours = minutes // 60               # 2
+rest = minutes % 60                 # 15
 print(hours, "h", rest, "min", sep="")
+# Output: 2h15min
 ```
 
-With the input `135`, the output is `2h15min`. The `sep=""` removes the spaces between pieces. The `//` and `%` operators from the previous lesson split the minutes.
+Later lessons add f-strings (`f"{hours}h{rest}min"`) and `try`/`except ValueError` blocks to catch malformed user entries like `2,5` gracefully without crashing.
 
-Handling the failure the technician hit: typing `2,5` makes `float("2,5")` raise a `ValueError`. For now the lesson is the cause: the string contains a comma, which is not a valid decimal separator in Python. A later lesson shows how to catch the exception with `try` and `except`.
+### Checking user input before converting
 
-Using `end` to build a line piece by piece:
+Text typed at a console is unpredictable: users add accidental spaces or press Enter without typing anything. Remember two protective habits before converting:
+1. Both `int()` and `float()` strip leading and trailing whitespace automatically (`float(" 2.5 ") == 2.5`), whereas calling `.strip()` explicitly keeps raw strings like ticket IDs clean before printing or comparing.
+2. Pressing Enter on an empty prompt produces `""` (falsy in `if not raw:`), so checking `if raw == "":` lets your script print a helpful message instead of crashing with `ValueError: invalid literal for int() with base 10: ''`. Comparing `str(7) + "1"` (`"71"`) against `int("7") + 1` (`8`) reinforces why knowing the exact runtime type at each step prevents silent formatting bugs and crashes alike.
 
+:::predict Predict before running: what does this two-line snippet print?
 ```python
-print("Checking", end="")
-print(".", end="")
-print(".", end="")
-print(" done")
+print("A", "B", sep="-", end=":")
+print(bool("False"), int(-3.9))
 ```
+It prints **`A-B:True -3`** on a single line. `end=":"` replaces the first newline with `:`, `bool("False")` is `True` because `"False"` is a **non-empty string**, and `int(-3.9)` truncates toward zero to `-3` (unlike `-39 // 10` which floors to `-4`).
+:::
 
-The output is the single line `Checking.. done`.
+:::warning Common console I/O and conversion pitfalls
+- **Multiplying raw `input()` by a number**: `input() * 60` repeats the string 60 times instead of multiplying numerically.
+- **Calling `int("3.5")` directly**: raises `ValueError`; convert with `int(float("3.5"))`.
+- **Thinking `bool("0")` or `bool("False")` returns `False`**: every non-empty string is truthy in Python; only `""` is falsy.
+- **Expecting `int()` to round**: `int(3.9)` returns `3`, not `4`; use `round(3.9)` when rounding is intended.
+- **Concatenating strings and numbers with `+`**: `"Total: " + 5` raises `TypeError`; pass separate args to `print()` or convert via `str(5)`.
+:::
 
-### Quick conversion table
-
-| Expression | Result | Type |
-|---|---|---|
-| `int("7") + 1` | `8` | `int` |
-| `"7" + "1"` | `"71"` | `str` |
-| `float("1.5") * 2` | `3.0` | `float` |
-| `str(7) + "1"` | `"71"` | `str` |
-| `int(7.9)` | `7` | `int` |
-| `int("7.9")` | `ValueError` | none |
-| `bool("")` | `False` | `bool` |
-
-## Common pitfalls
-
-- **Doing arithmetic on the result of `input()`.** `input("Hours: ") * 60` repeats the text 60 times. Convert first with `int()` or `float()`.
-- **Expecting `int()` to round.** It cuts off the fractional part. Use `round()` when you want rounding.
-- **Calling `int()` on a string with a decimal point.** `int("3.5")` raises `ValueError`. Use `int(float("3.5"))`.
-- **Joining text and numbers with `+`.** `print("Total: " + 5)` raises `TypeError`. Use `print("Total:", 5)` or `str(5)`.
-- **Forgetting that `print()` adds a new line.** Use `end=""` when you want to stay on the same line.
-- **Typing a decimal comma.** `float("2,5")` fails. Python expects a decimal point.
-
-## Exam focus
-
-- State that `input()` always returns a string, and predict what happens when the result is used in arithmetic without conversion.
-- Use `int()`, `float()` and `str()` and predict the result, including truncation by `int()`.
-- Predict the exact output of `print()` calls that use `sep` and `end`.
-- Recognize when a conversion raises `ValueError` and when an operation raises `TypeError`.
-- Put read, convert, process and print together in a short program and trace it with a given input.
-
-## Summary
-
-- `print()` accepts several values, separates them with `sep` (default one space) and finishes with `end` (default new line).
-- `input()` returns a string, whatever the user types.
-- `int()`, `float()` and `str()` convert between types on request, and Python does not convert text and numbers on its own.
-- `int()` truncates floats and rejects strings that are not whole numbers.
-- A bad conversion raises `ValueError`, and text mixed with numbers raises `TypeError`.
-- Small programs read, convert, process and print, in that order.
+:::exam-lens PCEP objective 1.4.2 I/O & conversion checklist
+- Predict exact output of `print()` combining multiple positional arguments, `sep=`, `end=`, `\n`, and `\t`.
+- Remember `input()` always returns `str`, trace read-convert-process-print pipelines, and distinguish `ValueError` (bad conversion value) from `TypeError` (incompatible types).
+- Evaluate `int()` (truncation toward zero, rejection of `"3.5"`), `float()`, `str()`, and `bool()` (non-empty strings always `True`).
+:::

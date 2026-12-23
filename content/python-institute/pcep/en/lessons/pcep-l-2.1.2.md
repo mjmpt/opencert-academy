@@ -26,81 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Bug Report: Unreachable "Distinction" Branch & Overwritten Ticket Priorities
+A helpdesk script labeling ticket severity (`P1` company outage, `P2` department, `P3` user, `P4` other) used four independent `if` statements so a `P1` incident got overwritten repeatedly. A teammate switched a separate grading function to `if-elif-else`, put `if score >= 50:` before `elif score >= 90:`, and broke distinction grades for every top student. Mastering evaluation order across `elif` chains, separate `if` statements, compound conditions, and nested blocks eliminates both classes of bugs.
+:::
 
-A helpdesk portal assigns a priority to each new ticket. Rules from the ticket template: an outage of the whole company is `P1`, an outage affecting one department is `P2`, a single user who cannot work is `P3`, and everything else is `P4`. A developer wrote four separate `if` statements, and tickets of the whole company get labeled `P1`, `P2` and `P4` one after another. A second developer rewrote the code as a chain with `elif`, but put the broadest test first, and now every ticket is `P2`. Both bugs come from not knowing how Python moves through multiple conditions.
+## First-match-wins evaluation in `if-elif-else` chains
 
-## What you need to know
-
-### The elif chain
-
-When there are more than two paths, add `elif` (short for "else if") between `if` and `else`:
-
-```python
-if condition_1:
-    ...
-elif condition_2:
-    ...
-elif condition_3:
-    ...
-else:
-    ...
-```
-
-Python evaluates the conditions **in order, from top to bottom**. At the first condition that is true, it runs that block and **skips all the remaining branches**, including later conditions that would also be true. The condition lines after the matching one are not even evaluated. If none is true, the `else` block runs, if there is one. The `else` branch is optional and must be last. An `if-elif` chain without `else` can run no block at all.
-
-You can have as many `elif` branches as you need. Each has its own condition, its own colon and its own indented block, written at the same level as the `if`.
-
-### Order matters
-
-Because the first match wins, the order of the branches is part of the logic. Two typical mistakes follow from it.
-
-- An **unreachable branch**: a later condition that can never be true because an earlier branch has already caught every case. With `if score >= 50:` first and `elif score >= 90:` second, the second branch never runs, because every value above 90 is also above 50.
-- A **redundant branch**: a test that repeats information the earlier branches have already settled. After `if x < 0:` and `elif x > 0:`, the final `else` already means `x == 0`, so a third test `elif x == 0:` followed by `else` is unnecessary.
-
-The rule of thumb: put the **most specific** condition first, or order ranges so that each condition is narrower than the previous ones.
-
-### if-elif versus separate if statements
-
-A chain with `elif` selects **at most one** branch. A series of independent `if` statements checks **every** condition, and several blocks can run:
-
-```python
-x = 15
-if x > 10:
-    print("A")
-if x > 5:
-    print("B")
-```
-
-This prints `A` and `B`. Written with `elif` instead of the second `if`, it prints only `A`. Use separate `if` statements when the checks are independent, and `elif` when the cases exclude each other.
-
-### Compound conditions
-
-A **compound condition** joins tests with `and`, `or` and `not`. `if age >= 18 and has_id:` requires both. `if day == "Sat" or day == "Sun":` requires either. Short-circuit evaluation applies, so the second test may not run. Parentheses can make the grouping obvious.
-
-### Nested conditionals
-
-An `if` statement can sit inside the block of another one. The inner decision is made only when the outer condition allowed the program to get there:
-
-```python
-if logged_in:
-    if role == "admin":
-        print("Admin panel")
-    else:
-        print("User page")
-else:
-    print("Please sign in")
-```
-
-Each level adds one level of indentation. The inner `else` belongs to the inner `if`, because it is at the same indentation as that `if`. Deep nesting is hard to read. Often a compound condition (`logged_in and role == "admin"`) or an `elif` chain says the same thing flatter, though the two are not always equivalent. In the example above, the inner `else` handles logged-in users who are not admins, and a flat version needs an extra branch to keep that meaning.
-
-### Tracing multi-branch code
-
-To trace, go down the chain with the real values, write down each condition's result and stop at the first `True`. For nested code, evaluate the outer condition first and enter the inner statement only if the outer block runs.
-
-## How it works in practice
-
-The ticket priority rules, written correctly:
+Python tests an `if-elif-else` chain strictly from **top to bottom**. The instant a condition evaluates to truthy, Python runs that block and **skips every remaining `elif` and `else` without even evaluating their conditions**:
 
 ```python
 scope = "department"
@@ -114,40 +46,55 @@ elif scope == "user":
 else:
     priority = "P4"
 
-print(priority)
+print(priority)   # P2
 ```
 
-The value `"department"` fails the first test, passes the second, and the chain stops. The output is `P2`. If the value were `"printer"`, no test would match and the `else` would set `P4`.
+Because **first match wins**, branch ordering is logic:
 
-Now the numeric version where order matters. A grading function with the tests in the wrong order:
+- **Unreachable branch**: placing a broader test (`score >= 50`) ahead of a narrower test (`score >= 90`) swallows `95` in the first branch so `elif score >= 90:` can never execute. Always order thresholds from **narrowest / most specific** to broadest.
+- **Redundant condition**: after `if x < 0:` and `elif x > 0:`, the final `else:` already guarantees `x == 0`; writing an extra `elif x == 0:` adds noise.
 
-```python
-score = 95
+## `if-elif` chains vs independent `if` statements
 
-if score >= 50:
-    grade = "pass"
-elif score >= 90:
-    grade = "distinction"
-else:
-    grade = "fail"
+| Code pattern | How many blocks can run? | When to choose it |
+|---|---|---|
+| `if` / `elif` / `else` | **At most one** (exactly one if `else` is present) | Mutually exclusive outcomes (`P1`..`P4`, grade bands) |
+| Separate `if` statements | **Zero, one, or all** of them | Independent flags or additive checks (for example checking both `if x > 10:` and `if x % 2 == 0:`) |
+| Nested `if` | Inner test runs **only** when outer test passes | Dependent follow-up checks (check `logged_in` before checking `role == "admin"`) |
 
-print(grade)
+## Interactive Python 3 workbench: fix unreachable `elif` order
+
+Run the starter `grade_band.py` below to observe `score = 95` printing `"pass"`, then reorder the `if`/`elif` conditions so `score = 95` prints `"distinction"` while preserving `"pass"` (`>= 50`) and `"fail"` (`< 50`):
+
+```oca-lab
+{
+  "id": "pcep-l-2-1-2-elif-code",
+  "type": "code",
+  "lang": "python",
+  "file": "grade_band.py",
+  "title": "Fix Unreachable elif Branch Ordering in grade_band.py",
+  "prompt": "Reorder the if and elif conditions so scores >= 90 print 'distinction', scores >= 50 print 'pass', and lower scores print 'fail'. Keep score = 95.",
+  "trademark": "Browser-based Python 3 practice workbench. Python is a registered trademark of the Python Software Foundation. OpenCert Academy is not affiliated with the Python Software Foundation or Python Institute.",
+  "starter": "score = 95\nif score >= 50:\n    grade = \"pass\"\nelif score >= 90:\n    grade = \"distinction\"\nelse:\n    grade = \"fail\"\nprint(grade)",
+  "hint": "Check the narrower threshold first: put 'if score >= 90:' before 'elif score >= 50:'.",
+  "diagnostics": [
+    { "match": "if\\s+score\\s*>=\\s*50", "why": "Testing score >= 50 first catches 95 immediately, making score >= 90 unreachable. Put score >= 90 first." }
+  ],
+  "tests": [
+    {
+      "name": "Tests >= 90 before >= 50 and prints 'distinction'",
+      "mustMatch": "if\\s+score\\s*>=\\s*90",
+      "expectOutput": "distinction",
+      "okMsg": "Narrow-before-broad ordering fixed: 95 now reaches 'distinction'.",
+      "failMsg": "Put 'if score >= 90:' before 'elif score >= 50:' so score = 95 prints distinction."
+    }
+  ]
+}
 ```
 
-The output is `pass`, even though 95 deserves a distinction, because `score >= 50` matched first and the second branch can never run. The fix is to test the narrow range first:
+## Nested conditionals vs flat compound conditions
 
-```python
-if score >= 90:
-    grade = "distinction"
-elif score >= 50:
-    grade = "pass"
-else:
-    grade = "fail"
-```
-
-Now `95` gives `distinction`, `70` gives `pass` and `20` gives `fail`.
-
-Nested decisions with a combined condition:
+Indentation determines which `if` owns every `else`:
 
 ```python
 age = 20
@@ -161,43 +108,44 @@ if age >= 18:
 else:
     price = 5
 
-print("Price:", price)
+print("Price:", price)   # Price: 8
 ```
 
-The outer test is true for 20, so the inner statement runs. `member` is `True`, so `price` is 8 and the output is `Price: 8`. A flat equivalent with `elif` is `if age < 18: price = 5`, then `elif member: price = 8`, then `else: price = 12`, which gives the same result for all inputs because the age is checked first.
+Deeply nested blocks quickly become hard to read. When equivalent, flatten into a single `if-elif-else` chain:
 
-### Choosing a structure
+```python
+if age < 18:
+    price = 5
+elif member:
+    price = 8
+else:
+    price = 12
+```
 
-| Situation | Use | Why |
-|---|---|---|
-| Mutually exclusive cases | `if` / `elif` / `else` | Only one branch runs |
-| Independent checks | Separate `if` statements | Each check may run |
-| A second decision that depends on the first | Nested `if` | Inner test runs only after the outer one passes |
-| Two tests that must both hold | `and` in one condition | Flatter than nesting |
-| A catch-all | Final `else` | Handles everything left over |
+Notice that both versions yield `5` for minors, `8` for adult members, and `12` for adult non-members, while the flattened chain stays one indentation level deep. When deciding between nested `if` blocks and a flat `elif` chain, ask whether a second check only makes sense after an outer gate passes (for example verifying `logged_in` before reading `user_role`) or whether all cases form one mutually exclusive partition. Trace every test input top-to-bottom across each condition and verify that no unreachable or redundant branch sits below a broader rule.
 
-## Common pitfalls
+:::predict Predict before running: what does this snippet print?
+```python
+x = 15
+if x > 10:
+    print("A")
+if x > 5:
+    print("B")
+elif x > 12:
+    print("C")
+```
+It prints **`A`** and then **`B`**. The first `if` is independent (`15 > 10` prints `A`). The second `if` starts a **new** `if-elif` chain where `15 > 5` matches immediately, prints `B`, and skips `elif x > 12:`.
+:::
 
-- **Using separate `if` statements for exclusive cases.** Several blocks run, and the last assignment wins. Use `elif`.
-- **Putting the broadest condition first.** Later branches become unreachable. Order from narrow to broad.
-- **Writing `elif` with no condition or `else` with a condition.** `elif` always needs a condition, and `else` never has one.
-- **Repeating a test that an earlier branch settled.** It adds noise and invites mistakes when the rules change.
-- **Misplacing an `else` in nested code.** The `else` pairs with the `if` at the same indentation, not with the nearest `if` above it in the text.
-- **Leaving the variable unassigned on one path.** If a chain has no `else`, a variable set in each branch may not exist. Add `else` or assign a default first.
+:::warning Common multi-branch and nesting pitfalls
+- **Putting a general threshold before a specific threshold**: renders later `elif` branches permanently unreachable.
+- **Using independent `if` statements for mutually exclusive buckets**: multiple blocks execute and the last one overwrites earlier results.
+- **Misreading which `if` an `else` pairs with**: an `else:` always belongs to the `if` aligned at the **exact same indentation column**, never to a more deeply indented `if` above it.
+- **Omitting `else:` when every path must assign a variable**: without a fallback `else:` (or initial default), an unmatched input causes `NameError` later.
+:::
 
-## Exam focus
-
-- Trace an `if-elif-else` chain and state which single branch runs for given values.
-- Explain that conditions are evaluated in order until a match is found, and that later branches are then skipped.
-- Spot unreachable, redundant or badly ordered branches in a snippet.
-- Rewrite nested conditions as compound conditions, and the reverse, where the meaning is the same.
-- Tell when separate `if` statements produce a different result from an `elif` chain.
-
-## Summary
-
-- `elif` adds more conditions between `if` and `else`, and only the first true branch runs.
-- Order matters: put specific tests before general ones.
-- `else` is optional, comes last and has no condition.
-- Separate `if` statements are all checked, so more than one block can run.
-- Conditions can be combined with `and`, `or` and `not`, and decisions can be nested by indenting an `if` inside a block.
-- Trace by going down the chain and stopping at the first true condition.
+:::exam-lens PCEP objectives 2.1.2 & 2.1.3 branching checklist
+- Trace `if-elif-else` top-down and stop at the first matching condition without evaluating later branches.
+- Detect unreachable and redundant conditions and reorder thresholds from narrowest to broadest.
+- Contrast independent `if` sequences with mutually exclusive `elif` chains, and translate between nested `if` blocks and flat compound conditions (`and`/`or`/`not`).
+:::

@@ -30,148 +30,111 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Bug Report: `3.3000000000000003` and Invalid Identifiers in `budget.py`
+An onboarding script multiplies `price = 1.1` by `qty = 3` and prints `3.3000000000000003`, prompting Finance to ask whether Python's math engine is broken. Worse, a teammate added variables named `2nd_laptop` and `Total Price`, causing `SyntaxError` before the script can even launch. Mastering Python's four basic literal types, binary floating-point behavior, object references, and PEP 8 naming rules resolves every issue cleanly.
+:::
 
-An onboarding script for new employees calculates a laptop budget. A teammate wrote `price = 1.1`, `qty = 3`, `total = price * qty`, and the report showed `3.3000000000000003` instead of `3.3`. The person reading the report asked whether the script was broken. In the same file a variable named `2nd_laptop` fails to run, and another called `Total Price` fails as well. All of these problems come from the same topic: which values Python can write directly in code, how a name is attached to a value, and which names are allowed.
+## Recognizing Python's four basic literal types
 
-## What you need to know
+A **literal** is a fixed value written directly in source code. Inspect any value's runtime type with `type(value)`:
 
-### Literals and the basic data types
-
-A **literal** is a value written directly in the source code. Python has four basic types you must be able to recognize from their literals.
-
-| Type | Meaning | Literal examples |
+| Type | Meaning | Valid literal forms |
 |---|---|---|
-| `int` | Whole numbers, positive, negative or zero | `0`, `42`, `-7`, `1_000_000` |
-| `float` | Numbers with a fractional part | `3.14`, `-0.5`, `2.`, `1e3`, `4.5e-2` |
-| `str` | Text, a sequence of characters | `"Ready"`, `'ok'`, `""` |
-| `bool` | Logical values | `True`, `False` |
+| `int` | Arbitrary-precision whole numbers | `0`, `42`, `-7`, `1_000_000`, `0b101` (`5`), `0o17` (`15`), `0xFF` (`255`) |
+| `float` | Binary floating-point numbers | `3.14`, `-0.5`, `2.`, `.5`, `1e3` (`1000.0`), `4.5e-2` (`0.045`) |
+| `str` | Immutable character sequence | `"Ready"`, `'ok'`, `""`, `"""multi\nline"""` |
+| `bool` | Logical truth values | `True`, `False` (capitalized keywords) |
 
-The built-in function `type()` tells you what Python thinks a value is: `type(42)` shows `<class 'int'>`, `type(3.14)` shows `<class 'float'>`, `type("a")` shows `<class 'str'>` and `type(True)` shows `<class 'bool'>`.
+Three literal details appear repeatedly on PCEP-30-03:
 
-**Integers** have no fixed size limit in Python, so `2 ** 100` works without overflow. You may use underscores to make large numbers readable: `1_000_000` is the same value as `1000000`. Prefixes give other bases: `0b101` is binary (value 5), `0o17` is octal (15) and `0xFF` is hexadecimal (255).
+- **Integer prefixes and underscores**: `0b` (binary), `0o` (octal), and `0x` (hexadecimal) all produce ordinary `int` values, and underscores (`1_000_000`) are purely visual separators ignored by the parser. Python integers have arbitrary precision, so `2 ** 100` never overflows.
+- **Scientific notation is always `float`**: `1e3` produces `1000.0` (`<class 'float'>`), even though mathematically it is a whole number. Similarly `2.` and `.5` are valid floats.
+- **String quotes and escapes**: single (`'...'`), double (`"..."`), and triple (`"""..."""`) quotes create identical `str` objects. Choosing `"It's fine"` or `'say "hi"'` avoids escaping quotes; backslashes introduce escape sequences (`\n` newline, `\t` tab, `\\` literal backslash, `\"`, `\'`).
+- **Booleans as a subclass of `int`**: `True` behaves as `1` and `False` as `0` in arithmetic (`True + True == 2`), though you should recognize this behavior rather than write arithmetic with booleans in production code.
 
-**Floats** use a decimal point or an exponent. `1e3` means 1 times ten to the third power, so the value is `1000.0`, and it is a `float` even though it looks like a round number. `3.` and `.5` are valid floats. `4.5e-2` equals `0.045`.
+## Why binary floating-point produces `3.3000000000000003`
 
-**Booleans** are exactly two values, `True` and `False`, spelled with a capital first letter. They are keywords. A `bool` behaves like a number in arithmetic: `True + True` gives `2`. That is a curiosity to recognize, not a style to use.
-
-### Floating-point accuracy
-
-Computers store floats in binary. Many decimal fractions, such as `0.1`, have no exact binary form, just like one third has no exact decimal form. Python shows the closest value it can store. The tutorial page on floating-point arithmetic explains that the stored value of `0.1` is slightly different from one tenth. The effect appears when you combine values:
-
-```python
-print(0.1 + 0.2)
-print(0.1 + 0.2 == 0.3)
-print(round(0.1 + 0.2, 2) == 0.3)
-```
-
-The three lines print `0.30000000000000004`, `False` and `True`. This is the behavior of binary floating-point, not a bug in Python. Practical rules:
-
-- Never compare two floats for exact equality when they came from calculations. Round them first or check that the difference is very small.
-- Money needs care. Real systems often keep integer cents (`1999` instead of `19.99`) or use the `decimal` module, which is beyond this exam.
-- Display with rounding for people, and keep the full value for calculations.
-
-### String literals
-
-A **string literal** is text between quotes. Single quotes, double quotes and triple quotes are all valid. `'ok'` and `"ok"` are the same value, and the choice lets you include the other quote character without trouble: `"It's fine"` and `'say "hi"'`. A backslash starts an **escape sequence**, for example `\n` for a new line, `\t` for a tab, `\\` for one backslash, and `\"` or `\'` for a quote. Triple quotes (`'''` or `"""`) allow a string to run across several lines. Strings get a full lesson later in the course.
-
-### Variables and names
-
-A **variable** is a name that refers to a value. The assignment statement `price = 1.1` creates the float value and makes the name `price` refer to it. Python has no separate declaration step and no type written next to the name. The name can later refer to a value of a different type:
+CPython stores `float` values in IEEE 754 **binary** floating-point format. Just as `1/3` cannot be written exactly in base 10 (`0.3333...`), base-10 fractions such as `0.1`, `0.2`, and `1.1` repeat infinitely in base 2 and are stored as their nearest binary approximation:
 
 ```python
-count = 5
-count = "five"
+print(0.1 + 0.2)                  # 0.30000000000000004
+print(0.1 + 0.2 == 0.3)           # False
+print(round(0.1 + 0.2, 2) == 0.3) # True
 ```
 
-Both lines are valid. The name is only a label. That also means two names can refer to the same value, and re-assigning one name never changes the other:
+Practical developer rules:
+- Never test computed floats with exact `==` equality; round first or check `abs(a-b) < 1e-9`.
+- Keep full precision during intermediate calculations and round only when formatting output for humans (or store financial totals in integer cents, such as `110` cents, or use Python's `decimal` module in production). Note also that `round(2.5)` in Python 3 uses banker's rounding (round half to even), so `round(2.5)` produces `2` while `round(3.5)` produces `4`. Understanding IEEE 754 representation alongside `round()` prevents surprises when comparing floating-point totals in reports or PCEP exam output questions.
+
+## Variables are dynamic references, not fixed boxes
+
+Assigning `price = 1.1` binds the name `price` to a `float` object in memory without requiring a type declaration. Rebinding the same name to another type (`count = 5; count = "five"`) is completely valid.
+
+Because assignment binds a **reference**, copying a name creates a second label pointing to the same object, and rebinding one label later never alters the other:
 
 ```python
 a = 10
 b = a
 a = 99
-print(a, b)
+print(a, b)   # 99 10
 ```
 
-The output is `99 10`. The line `b = a` made `b` refer to the same integer as `a`. Then `a = 99` moved only the name `a`.
+Python also supports chained assignment (`x = y = 0`) and tuple unpacking (`low, high = 1, 10`).
 
-### Valid identifiers
+## Valid identifiers and PEP 8 naming conventions
 
-An **identifier** is a name that you choose for a variable, function or other object. The rules:
+| Rule | Legal example | Illegal example & why |
+|---|---|---|
+| Letters, digits, underscores only | `server_01`, `_cache` | `server name` (space), `server-name` (minus operator) |
+| Cannot start with a digit | `laptop_2` | `2nd_laptop` (starts with `2`) |
+| Cannot be a keyword | `tier`, `Else` (legal but poor style) | `else`, `class`, `for` |
+| Case sensitive | `Total`, `total`, `TOTAL` are three distinct names | Typo `Total` when `total` was defined -> `NameError` |
 
-- It may contain letters, digits and the underscore.
-- It cannot start with a digit. `2nd_laptop` is invalid, `laptop_2` is valid.
-- It cannot contain spaces or symbols such as `-`, `$` or `.`. `Total Price` and `total-price` are invalid, `total_price` is valid.
-- It cannot be a keyword.
-- It is **case sensitive**: `Total`, `total` and `TOTAL` are three different names.
+**PEP 8 conventions** (readability, not syntax errors):
+- Variables and functions: **`snake_case`** (`unit_price`, `max_retries`, `elapsed_seconds`).
+- Constants: **`UPPER_SNAKE_CASE`** (`MAX_ORDER = 10`).
+- Internal/private hint: single leading underscore (`_cache`).
+- Avoid ambiguous single-letter names `l`, `O`, `I`, and surround assignment `=` with single spaces.
 
-### PEP 8 naming and assignment style
-
-PEP 8 is the official style guide. For variable names it recommends **lowercase words separated by underscores**, such as `unit_price` and `max_retries`. Names should say what the value is: `elapsed_seconds` is better than `x`. Constants are written in capital letters with underscores: `MAX_USERS = 50`. A single leading underscore marks a name as internal by convention. Put one space on each side of the `=` in an assignment, and avoid names that look like digits or are hard to tell apart, such as a lowercase `l` or capital `O`. Python also allows **multiple assignment** (`x = y = 0`) and **tuple unpacking** (`low, high = 1, 10`), which assign several names in one statement.
-
-## How it works in practice
-
-Rewrite the onboarding script with correct names and careful numeric handling:
+## Rewriting `budget.py` cleanly
 
 ```python
 unit_price = 1.1
 quantity = 3
 total_price = unit_price * quantity
-print(total_price)
-print(round(total_price, 2))
-print(type(total_price), type(quantity))
+
+print(total_price)                  # 3.3000000000000003
+print(round(total_price, 2))        # 3.3
+print(type(total_price), type(quantity))  # <class 'float'> <class 'int'>
 
 in_stock = True
 MAX_ORDER = 10
-print(quantity <= MAX_ORDER and in_stock)
+print(quantity <= MAX_ORDER and in_stock) # True
+
+# Cross-type equality check
+print(10 == 10.0)   # True (equal numeric value)
+print("10" == 10)   # False (str never equals int)
 ```
 
-`unit_price * quantity` is a `float` times an `int`, so the result is a `float`. The first `print` shows `3.3000000000000003`, which is exactly why the report used `round(total_price, 2)`, and the second `print` shows `3.3`. The `type` line shows `<class 'float'> <class 'int'>`. The last line prints `True`.
-
-Check an identifier quickly in your head with this list:
-
-| Name | Valid? | Reason |
-|---|---|---|
-| `server_01` | Yes | Letters, digits and underscore, starts with a letter |
-| `01_server` | No | Starts with a digit |
-| `server name` | No | Contains a space |
-| `server-name` | No | The hyphen is the minus operator |
-| `_cache` | Yes | May start with an underscore |
-| `else` | No | Keyword |
-| `Else` | Yes | Case sensitive, but poor style |
-
-And a short check of the types of different literals:
-
+:::predict Predict before running: what does this snippet print?
 ```python
-print(type(7), type(7.0), type("7"), type(True))
-print(10 == 10.0)
-print("10" == 10)
+x = 1e2
+y = 0x10
+print(type(x), x, y)
 ```
+It prints `<class 'float'> 100.0 16`. Scientific notation `1e2` always creates a **`float`** (`100.0`), while hexadecimal literal `0x10` equals `1 * 16 + 0 = 16` (`int`).
+:::
 
-The first line shows `<class 'int'> <class 'float'> <class 'str'> <class 'bool'>`. The second line prints `True`, because Python compares the numeric values. The third prints `False`, because a string is never equal to a number.
+:::warning Common literal and naming pitfalls
+- **Assuming `1e3` or `2.` is an `int`**: both produce `float` objects (`1000.0`, `2.0`).
+- **Comparing computed floats with `==`**: binary rounding makes `0.1 + 0.2 == 0.3` evaluate to `False`.
+- **Putting hyphens or spaces inside variable names**: `total-price` parses as `total` minus `price`; use `total_price`.
+- **Assuming `b = a` links `b` permanently to future reassignments of `a`**: rebinding `a = 99` leaves `b` referencing `10`.
+- **Confusing numeric equality with string equality**: `10 == 10.0` is `True`, whereas `"10" == 10` is `False`.
+:::
 
-## Common pitfalls
-
-- **Starting a name with a digit or using a space or hyphen in it.** Use letters, digits and underscores, and start with a letter or underscore.
-- **Assuming a float is exact.** `0.1 + 0.2` is not exactly `0.3`. Round for display, and never test floats for exact equality after a calculation.
-- **Forgetting that `1e3` is a float.** Scientific notation always produces a `float`, even when the value is a whole number.
-- **Mixing up `=` and `==`.** A single equals sign assigns a value to a name. Two equals signs compare two values.
-- **Thinking `b = a` copies the value for later changes.** It makes two names for the same value. Re-assigning `a` afterwards does not change `b`.
-- **Writing `true` or `none`.** The literals are `True`, `False` and `None`. Capital letters are required.
-
-## Exam focus
-
-- Name the type that a literal produces (`int`, `float`, `str` or `bool`) and recognize forms such as `1e3`, `0xFF` and `1_000`.
-- Explain why floating-point results can show small errors, and choose rounding instead of exact comparison.
-- Choose valid identifiers and reject invalid ones, including keywords and names that start with a digit.
-- Apply PEP 8 naming: lowercase with underscores for variables, capital letters for constants.
-- Trace what several names refer to after a sequence of assignments.
-
-## Summary
-
-- A literal is a value written in code. The four basic types are `int`, `float`, `str` and `bool`.
-- Floats are stored in binary, so some decimal fractions cannot be exact. Round before comparing or displaying.
-- Strings use single, double or triple quotes. A backslash starts an escape sequence.
-- A variable is a name that refers to a value. Assignment creates or moves the reference.
-- Identifiers use letters, digits and underscores, cannot start with a digit and are case sensitive.
-- PEP 8 prefers lowercase names with underscores and capital letters for constants.
+:::exam-lens PCEP objectives 1.3.1 & 1.3.2 checklist
+- Identify `int` (including `0b`, `0o`, `0x`, `_` separators), `float` (including `1e3`, `2.`, `.5`), `str` (quotes & escape sequences), and `bool` literals and their `type()`.
+- Explain binary floating-point imprecision (`0.1 + 0.2`) and safe rounding/comparison strategies.
+- Validate legal Python identifiers vs illegal names, trace dynamic variable rebinding, and apply PEP 8 `snake_case` and `UPPER_SNAKE_CASE` conventions.
+:::

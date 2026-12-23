@@ -947,23 +947,94 @@
         });
         return obj;
       }
-      // Comparisons (==, !=, >=, <=, >, <)
-      var cm = s.match(/^(.+?)\s*(==|!=|>=|<=|>|<)\s*(.+)$/);
-      if (cm && !/^["']/.test(s)) {
-        var ca = evalExpr(cm[1], lineNo), cb = evalExpr(cm[3], lineNo);
-        if (cm[2] === "==") return ca === cb;
-        if (cm[2] === "!=") return ca !== cb;
-        if (cm[2] === ">=") return ca >= cb;
-        if (cm[2] === "<=") return ca <= cb;
-        if (cm[2] === ">") return ca > cb;
-        if (cm[2] === "<") return ca < cb;
+      // Helper: split on top-level keyword/operator respecting (), [], {}, quotes
+      var splitTopOp = function (str, ops, rightToLeft) {
+        var depth = 0, q = "";
+        var found = -1, foundOp = "";
+        for (var k = 0; k < str.length; k++) {
+          var ch = str[k];
+          if (q) { if (ch === q && str[k - 1] !== "\\") q = ""; continue; }
+          if (ch === '"' || ch === "'") { q = ch; continue; }
+          if (ch === "(" || ch === "[" || ch === "{") { depth++; continue; }
+          if (ch === ")" || ch === "]" || ch === "}") { depth--; continue; }
+          if (depth !== 0) continue;
+          for (var oi = 0; oi < ops.length; oi++) {
+            var op = ops[oi];
+            if (str.slice(k, k + op.length) === op) {
+              if (/^[a-z]/.test(op)) {
+                var prevOk = k === 0 || !/[A-Za-z0-9_]/.test(str[k - 1]);
+                var nextOk = k + op.length >= str.length || !/[A-Za-z0-9_]/.test(str[k + op.length]);
+                if (!prevOk || !nextOk) continue;
+              }
+              if ((op === "+" || op === "-") && (k === 0 || /[+\-*/%(,=<>!:]\s*$/.test(str.slice(0, k)))) continue;
+              if (op === "*" && (str[k + 1] === "*" || str[k - 1] === "*")) continue;
+              if (op === "/" && (str[k + 1] === "/" || str[k - 1] === "/")) continue;
+              if (op === "=" && (str[k + 1] === "=" || str[k - 1] === "=" || str[k - 1] === "!" || str[k - 1] === "<" || str[k - 1] === ">")) continue;
+              if (rightToLeft) {
+                return [str.slice(0, k), op, str.slice(k + op.length)];
+              }
+              found = k; foundOp = op;
+              break;
+            }
+          }
+        }
+        if (found >= 0) return [str.slice(0, found), foundOp, str.slice(found + foundOp.length)];
+        return null;
+      };
+
+      // Strip outer balanced parentheses
+      if (s[0] === "(" && s[s.length - 1] === ")") {
+        var pd = 0, pq = "", balanced = true;
+        for (var pi = 0; pi < s.length - 1; pi++) {
+          var pc = s[pi];
+          if (pq) { if (pc === pq && s[pi - 1] !== "\\") pq = ""; continue; }
+          if (pc === '"' || pc === "'") { pq = pc; continue; }
+          if (pc === "(") pd++;
+          else if (pc === ")") { pd--; if (pd === 0) { balanced = false; break; } }
+        }
+        if (balanced && pd === 1) return evalExpr(s.slice(1, -1), lineNo);
       }
-      // Binary ops (+, -, *, /, //, %, **)
-      var bm = s.match(/^(.+?)\s*(\/\/|\*\*|[+\-*/%])\s*(.+)$/);
+
+      // Boolean or (lowest precedence, short-circuit)
+      var orSplit = splitTopOp(s, ["or"], false);
+      if (orSplit) {
+        var orL = evalExpr(orSplit[0], lineNo);
+        return orL ? orL : evalExpr(orSplit[2], lineNo);
+      }
+      // Boolean and (short-circuit)
+      var andSplit = splitTopOp(s, ["and"], false);
+      if (andSplit) {
+        var andL = evalExpr(andSplit[0], lineNo);
+        return andL ? evalExpr(andSplit[2], lineNo) : andL;
+      }
+      // Unary not
+      if (/^not\s+/.test(s)) {
+        return !Boolean(evalExpr(s.slice(4), lineNo));
+      }
+
+      // Comparisons (==, !=, >=, <=, >, <, in)
+      var cmpSplit = splitTopOp(s, ["==", "!=", ">=", "<=", ">", "<", "in"], false);
+      if (cmpSplit) {
+        var ca = evalExpr(cmpSplit[0], lineNo), cb = evalExpr(cmpSplit[2], lineNo);
+        if (cmpSplit[1] === "==") return ca === cb;
+        if (cmpSplit[1] === "!=") return ca !== cb;
+        if (cmpSplit[1] === ">=") return ca >= cb;
+        if (cmpSplit[1] === "<=") return ca <= cb;
+        if (cmpSplit[1] === ">") return ca > cb;
+        if (cmpSplit[1] === "<") return ca < cb;
+        if (cmpSplit[1] === "in") {
+          if (Array.isArray(cb)) return cb.indexOf(ca) !== -1;
+          if (typeof cb === "string") return cb.indexOf(String(ca)) !== -1;
+          if (cb && typeof cb === "object") return Object.prototype.hasOwnProperty.call(cb, String(ca));
+          return false;
+        }
+      }
+      // Binary ops respecting Python precedence: +/- then * / // % then ** (right-assoc)
+      var bm = splitTopOp(s, ["+", "-"], false) || splitTopOp(s, ["//", "*", "/", "%"], false) || splitTopOp(s, ["**"], true);
       if (bm) {
-        var a = evalExpr(bm[1], lineNo);
-        var op = bm[2];
-        var b = evalExpr(bm[3], lineNo);
+        var a = evalExpr(bm[0], lineNo);
+        var op = bm[1];
+        var b = evalExpr(bm[2], lineNo);
         if (op === "+") {
           if (typeof a === "string" && typeof b === "string") return a + b;
           if (typeof a === "number" && typeof b === "number") return a + b;
@@ -981,9 +1052,12 @@
         if (op === "*") return a * b;
         if (op === "/") return a / b;
         if (op === "//") return Math.floor(a / b);
-        if (op === "%") return a % b;
+        if (op === "%") return ((a % b) + b) % b;
         if (op === "**") return Math.pow(a, b);
       }
+      // Unary minus / plus
+      if (s[0] === "-" && s.length > 1) return -Number(evalExpr(s.slice(1), lineNo));
+      if (s[0] === "+" && s.length > 1) return +Number(evalExpr(s.slice(1), lineNo));
       // Subscript lookup: obj[key]
       var idxM = s.match(/^([A-Za-z_][A-Za-z0-9_]*)\[(.+)\]$/);
       if (idxM) {
@@ -1075,17 +1149,46 @@
         }
         var ifM = line.match(/^if\s+(.+):$/);
         if (ifM) {
+          var matched = false;
           var ifEnd = i + 1;
           while (ifEnd < endIdx && (!rawLines[ifEnd].trim() || rawLines[ifEnd].trim()[0] === "#" || indentOf(rawLines[ifEnd]) > ind)) ifEnd++;
-          var cond = Boolean(evalExpr(ifM[1], lineNo));
-          if (cond) execBlock(i + 1, ifEnd, ind + 1);
-          i = ifEnd;
-          if (i < endIdx && rawLines[i].trim() === "else:" && indentOf(rawLines[i]) === ind) {
-            var elseEnd = i + 1;
-            while (elseEnd < endIdx && (!rawLines[elseEnd].trim() || rawLines[elseEnd].trim()[0] === "#" || indentOf(rawLines[elseEnd]) > ind)) elseEnd++;
-            if (!cond) execBlock(i + 1, elseEnd, ind + 1);
-            i = elseEnd;
+          if (Boolean(evalExpr(ifM[1], lineNo))) {
+            matched = true;
+            execBlock(i + 1, ifEnd, ind + 1);
           }
+          i = ifEnd;
+          while (i < endIdx && indentOf(rawLines[i]) === ind) {
+            var nextTrim = rawLines[i].trim();
+            var elifM = nextTrim.match(/^elif\s+(.+):$/);
+            if (elifM) {
+              var elifEnd = i + 1;
+              while (elifEnd < endIdx && (!rawLines[elifEnd].trim() || rawLines[elifEnd].trim()[0] === "#" || indentOf(rawLines[elifEnd]) > ind)) elifEnd++;
+              if (!matched && Boolean(evalExpr(elifM[1], i + 1))) {
+                matched = true;
+                execBlock(i + 1, elifEnd, ind + 1);
+              }
+              i = elifEnd;
+              continue;
+            }
+            if (nextTrim === "else:") {
+              var elseEnd = i + 1;
+              while (elseEnd < endIdx && (!rawLines[elseEnd].trim() || rawLines[elseEnd].trim()[0] === "#" || indentOf(rawLines[elseEnd]) > ind)) elseEnd++;
+              if (!matched) execBlock(i + 1, elseEnd, ind + 1);
+              i = elseEnd;
+            }
+            break;
+          }
+          continue;
+        }
+        var whM = line.match(/^while\s+(.+):$/);
+        if (whM) {
+          var whEnd = i + 1;
+          while (whEnd < endIdx && (!rawLines[whEnd].trim() || rawLines[whEnd].trim()[0] === "#" || indentOf(rawLines[whEnd]) > ind)) whEnd++;
+          while (Boolean(evalExpr(whM[1], lineNo))) {
+            if (++steps > 2000) throw { line: lineNo, src: rawLines[i], kind: "RuntimeError", msg: "loop iteration limit exceeded" };
+            execBlock(i + 1, whEnd, ind + 1);
+          }
+          i = whEnd;
           continue;
         }
         var pm = line.match(/^print\((.*)\)$/);

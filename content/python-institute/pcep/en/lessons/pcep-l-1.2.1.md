@@ -26,42 +26,38 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Code Review Request: CI Failure on Line 14
+A teammate opens a pull request with the note "works locally," yet CI fails immediately with `IndentationError` on line 14. Opening the diff reveals three structural bugs: a variable is named `class`, mixed tabs and spaces break block alignment inside `discount()`, and an old calculation was "commented out" by wrapping it inside a bare triple-quoted string. Every comment you leave on the PR traces directly back to Python's lexical and block-structure rules.
+:::
 
-A teammate sends you a pull request with the note "this works on my machine". The reviewer's CI job fails with an indentation error on line 14. In the same file a variable is called `class` and another one `lambda`, and a block of old code has been "disabled" by wrapping it in a long string. You are asked to review the file. Everything you will say in the review comes from five basic rules of Python structure: keywords are reserved, code is made of expressions and statements, indentation defines blocks, indentation must be consistent, and comments exist for people and for temporarily switching code off.
+## Reserved keywords vs built-in names
 
-## What you need to know
+A **keyword** is reserved by Python's grammar and can **never** serve as a variable, function, or class identifier (`if`, `elif`, `else`, `for`, `while`, `in`, `def`, `return`, `class`, `import`, `try`, `except`, `pass`, `break`, `continue`, `and`, `or`, `not`, `lambda`, `True`, `False`, `None`). Assigning `class = "gold"` stops compilation with `SyntaxError` before line 1 executes.
 
-### Keywords
-
-A **keyword** is a word that Python reserves for its own grammar. It has a fixed meaning, and you cannot use it as the name of a variable, function or any other identifier. Examples are `if`, `else`, `elif`, `while`, `for`, `in`, `def`, `return`, `class`, `import`, `try`, `except`, `pass`, `break`, `continue`, `and`, `or`, `not`, `True`, `False` and `None`. The language reference lists them in the section on identifiers and keywords, and the `keyword` module can show the list for your exact version:
+Inspect your interpreter's exact reserved word list programmatically via the `keyword` module:
 
 ```python
 import keyword
-print(keyword.iskeyword("while"))
-print(keyword.iskeyword("total"))
+print(keyword.iskeyword("while"))   # True
+print(keyword.iskeyword("total"))   # False
+print(len(keyword.kwlist))
 ```
 
-The first call returns `True` and the second returns `False`. `keyword.kwlist` holds the whole list. Keywords are **case sensitive**: `True` is a keyword and `true` is just an ordinary, undefined name. If you try to assign to a keyword, as in `class = 5`, Python stops with a `SyntaxError` before running anything, because the grammar has no meaning for that sentence.
+Two exam-tested distinctions:
 
-Do not confuse keywords with built-in function names such as `print`, `len` or `input`. Those are ordinary names that Python provides for you. Technically you can overwrite them (`print = 3` is legal), but you should not, because you lose the function for the rest of the program.
+- **Case sensitivity**: keywords are case sensitive. `True`, `False`, and `None` are capitalized keywords; `true` or `LAMBDA` is an ordinary identifier (`true` triggers `NameError` if unassigned, whereas `LAMBDA = 0.5` is syntactically legal, though poor style).
+- **Keywords vs built-ins**: `print`, `len`, `int`, and `list` are **built-in names**, not keywords. Python technically permits `print = 3`, which silently shadows the built-in function and crashes the next `print(...)` call with `TypeError: 'int' object is not callable`. Never shadow built-ins.
 
-### Expressions and statements
+## Expressions vs statements
 
-An **expression** is anything that produces a value: `7`, `x + 1`, `len(names)`, `"a" * 3`, `price > 100`. An expression can appear wherever a value is needed, for example inside a call, on the right side of an assignment, or as an `if` condition.
+- An **expression** evaluates to a **value** (`7`, `x + 1`, `len(names)`, `"a" * 3`, `price > 100`) and can appear anywhere Python expects a value (inside `print(...)`, on the right side of `=`, or as an `if` condition).
+- A **statement** performs an **action** (`total = 0`, `import keyword`, `return price`, `if ...:`, `for ...:`). Statements contain expressions; plain expressions cannot contain statements.
 
-A **statement** is an instruction that does something. An assignment (`total = 0`), an `import`, a `return`, a `for` loop and an `if` block are all statements. A statement may contain expressions, but an expression by itself is not allowed to contain a statement. A simple statement normally fills one line. A compound statement such as `if` or `for` ends its first line with a colon and owns an indented block.
+Quick mental test: if you can place a piece of code directly inside `print(...)`, it is an expression.
 
-```python
-total = 10 + 5     # statement; "10 + 5" is the expression
-print(total * 2)   # statement made of a call expression
-```
+## Indentation defines block structure (and errors)
 
-A practical test: if you can put it inside `print( ... )`, it is an expression. If you cannot, it is a statement.
-
-### Indentation builds blocks
-
-Many languages mark blocks with braces. Python marks them with **indentation**: the spaces at the beginning of a line. After a line that ends in a colon, the following more-indented lines form the block, and the block ends at the first line that returns to the previous indentation level.
+Unlike brace-delimited languages (`{ ... }`), Python defines every compound block strictly through **leading whitespace** after a colon (`:`):
 
 ```python
 temperature = 31
@@ -71,41 +67,43 @@ if temperature > 30:
 print("Done")
 ```
 
-The two `print` calls that say "High" and "Check the cooling" belong to the `if`. The last line is outside the block and always runs. The syntax rules around this come with a few details:
+PEP 8 and language-reference rules every PCEP candidate must know:
 
-- The usual convention, from PEP 8, is **four spaces** per level.
-- All lines of one block must use the **same** indentation.
-- Mixing tabs and spaces in the same file is a trap. The language reference explains how tabs are converted and says that inconsistent use is rejected, because two people can see different widths for the same tab. Configure your editor to insert spaces when you press Tab.
-- A block cannot be empty. If you need a placeholder, write `pass`, which does nothing.
+- **Four spaces per indentation level** is the universal PEP 8 standard.
+- **Consistency within a block**: every statement belonging to the same block must align to the exact same column; dedenting returns control to an enclosing level that previously existed.
+- **No mixing tabs and spaces**: ambiguous tab/space mixes trigger **`TabError`** (a subclass of `IndentationError`, itself a subclass of `SyntaxError`), detected at compile time before line 1 runs.
+- **No empty blocks**: an `if` or `def` body containing only comments triggers `IndentationError`. Insert **`pass`** (the null no-op statement) as a valid placeholder.
 
-### Errors caused by indentation
+### Compile-time indentation errors vs silent logic bugs
 
-Python reports two typical problems. If a line is indented without a reason, such as after a line that does not open a block, you get an `IndentationError` with the message "unexpected indent". If a statement that needs a block has nothing indented under it, or a later line returns to a level that matches no earlier line, you get an `IndentationError` too. Mixing tabs and spaces so that the meaning would be ambiguous raises a `TabError`. All of them are found before the program runs, because they are part of the grammar.
+| Failure | Python behavior | Example cause |
+|---|---|---|
+| Unexpected indent / unindent mismatch | `IndentationError` at compile time | Line indented after a non-colon line, or dedent aligns with no prior block |
+| Mixed tabs and spaces | `TabError` at compile time | Editor inserted a `\t` on one line and 4 spaces on the next |
+| Valid indent at the **wrong** level | **No error raised** (silent logic bug) | `return` dedented out of an `if` block runs unconditionally |
 
-A related and more dangerous problem raises no error at all: a line that is indented one level too few or too many may still be valid, and it silently belongs to a different block. The structure of the program is the indentation, so a wrong level is a wrong program.
+## Comments and temporarily disabling code
 
-### Comments
+A **comment** starts with `#` (outside string literals) and extends to the end of the line. Write comments to explain **why** a business constraint exists (for example `# retry counter; upstream API caps at 3 attempts`), not to restate obvious syntax (`# add 1 to x`). PEP 8 recommends at least two spaces before an inline `#` comment and one space after `#`.
 
-A **comment** starts with `#` and runs to the end of the line. Python ignores it. Use comments to explain **why** something is done, not to repeat what the code already says. A comment can sit on its own line or after code on the same line. PEP 8 recommends at least two spaces before an inline comment and a single space after the `#`.
+Python has **no dedicated multi-line comment syntax**. To disable multiple lines temporarily during debugging, prefix each line with `#` (most editors toggle `#` across a selection with one shortcut). Wrapping code in an unassigned triple-quoted string (`""" ... """`) creates a string object literal rather than a true comment, breaks immediately if the disabled code already contains triple quotes, and can accidentally become a function's docstring when placed at the top of a `def` body.
 
-Comments are also the normal way to **temporarily disable** lines while debugging. Put `#` in front of each line, run the program, and take the `#` away again. Editors have a shortcut that comments out a selected block. Python has no special multi-line comment syntax. A triple-quoted string that is not assigned to anything is only a string value that nothing uses. It happens to be ignored at run time, but it is not a comment, and a block containing triple quotes inside it would break the trick.
+## Fixing the pull request step by step
 
-## How it works in practice
-
-Here is the file under review, with the problems numbered in comments:
+Original broken PR:
 
 ```python
-class = "gold"          # 1 invalid: class is a keyword
-LAMBDA = 0.5            # fine: names are case sensitive, this is not a keyword
+class = "gold"                    # SyntaxError: 'class' is a reserved keyword
+LAMBDA = 0.5                      # Legal (case sensitive), but misleading
 
 def discount(price):
     if price > 100:
         rate = 0.1
-      return price * (1 - rate)   # 2 inconsistent indentation
+      return price * (1 - rate)   # IndentationError: unindent does not match outer level
     return price
 ```
 
-Fix problem 1 by renaming the variable to something meaningful such as `tier`, and then problem 2 by aligning the `return` with the `if` block it belongs to. The right shape is:
+Clean, PEP 8 compliant revision:
 
 ```python
 tier = "gold"
@@ -116,53 +114,39 @@ def discount(price):
         return price * 0.9
     return price
 
-print(discount(200))
-print(discount(50))
+print(discount(200))   # 180.0
+# print(discount(50))  # temporarily disabled while testing VIP orders
 ```
 
-The output is `180.0` and then `50`. Notice that the first `return` is inside the `if` block, so it happens only for prices above 100, and the final `return price` is at function level, so it runs when the `if` was skipped. The two `return` statements sit at different indentation levels, and that difference is the whole logic of the function.
+Notice how the indentation level of each `return` encodes the entire branching logic: `return price * 0.9` executes only when `price > 100`, while `return price` executes at function scope whenever the `if` condition is false.
 
-To disable a line while testing, comment it out:
-
-```python
-print(discount(200))
-# print(discount(50))   # disabled while debugging
-```
-
-Only the first line runs now, and the output is `180.0`.
-
-### Quick reference
-
-| Concept | Rule | Typical mistake |
+| Construct | Core rule | Typical review bug |
 |---|---|---|
-| Keyword | Reserved, cannot be an identifier, case sensitive | Naming a variable `class` or `for` |
-| Expression | Produces a value, can sit inside another expression | Calling an assignment an expression |
-| Statement | Performs an action, occupies its own line | Writing a statement where a value is needed |
-| Block | Lines after a colon, indented equally | Mixed or uneven indentation |
-| Comment | `#` to the end of the line | Using a bare string as a "comment" |
+| Keyword | Reserved, case sensitive | Naming a variable `class`, `from`, `in`, or `lambda` |
+| Built-in name | Predefined, shadowable (do not shadow) | Writing `list = [1, 2]` or `print = 5` |
+| Expression vs statement | Produces a value vs performs action | Writing an assignment inside a plain `if` condition |
+| Indented block | 4 spaces after `:`, non-empty (`pass`) | Mixing tabs and spaces or dedenting a line too far |
+| Comment | `#` to end of line | Wrapping disabled code in bare `"""..."""` |
 
-## Common pitfalls
+:::predict Predict before running: what happens when Python executes the following snippet?
+```python
+flag = true
+if flag:
+    # TODO: alert team
+print("done")
+```
+It stops at **compile time** with **`IndentationError`** (expected an indented block after `if flag:`), **not** `NameError` for `true`. Because comments are stripped by the lexer, the `if` body is empty (needs `pass`), and syntax/indentation checks always finish across the entire file before line 1 runs `flag = true`.
+:::
 
-- **Using a keyword as a variable name.** `class`, `def`, `from`, `in`, `is` and `lambda` are common victims. Pick a descriptive name such as `category` or `source` instead.
-- **Capitalizing keywords.** `True`, `False` and `None` need their capital letter. `true` is only an undefined name, and the error appears later as a `NameError`.
-- **Mixing tabs and spaces.** The file looks fine in your editor and fails on the server. Use four spaces everywhere.
-- **Empty blocks.** An `if` with only a comment inside is invalid. Add `pass` to say "nothing here yet".
-- **Changing the indentation level by accident.** If two lines look aligned but one is inside a block and one is not, the program does something different from what you read.
-- **Commenting what instead of why.** `x = x + 1  # add one to x` adds nothing. A comment such as `# retry counter, the API allows three attempts` does.
+:::warning Common PCEP structure and indentation pitfalls
+- **Assuming `true`, `false`, or `none` are keywords**: only capitalized `True`, `False`, and `None` are Python keywords.
+- **Putting only a `#` comment inside an `if` or `def` block**: comments do not count as statements; add `pass`.
+- **Confusing `IndentationError` with a runtime error**: both `IndentationError` and `TabError` occur during compilation before line 1 executes.
+- **Treating an unassigned `"""..."""` string as a block comment**: it is a string literal, not a comment, and behaves as a docstring at the start of modules/functions.
+:::
 
-## Exam focus
-
-- Recognize which words are keywords and know why they cannot become identifiers.
-- Tell an expression (produces a value) from a statement (performs an action) in a short code sample.
-- Read a snippet and decide which lines belong to which block purely from the indentation.
-- Spot an indentation error, such as an unexpected indent or a missing block.
-- Use `#` to document or to temporarily disable code, and know that Python has no block comment syntax.
-
-## Summary
-
-- Keywords such as `if`, `while`, `def` and `class` are reserved. They cannot be identifiers, and they are case sensitive.
-- Expressions produce values. Statements perform actions and may contain expressions.
-- Python uses indentation to define blocks, with four spaces per level as the convention.
-- Inconsistent or unexpected indentation produces an `IndentationError` or `TabError` before the program runs.
-- A block cannot be empty. Use `pass` as a placeholder.
-- A comment starts with `#`. It documents the code or temporarily switches lines off.
+:::exam-lens PCEP objective 1.2.1 structural checklist
+- Identify Python keywords (`keyword.iskeyword`, `keyword.kwlist`), remember case sensitivity, and distinguish keywords from built-in names.
+- Classify expressions vs statements in short code snippets.
+- Trace block membership strictly from indentation, spot `IndentationError` / `TabError`, use `pass` for empty blocks, and use `#` comments properly.
+:::
