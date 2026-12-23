@@ -5,125 +5,96 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-3.3]
 lang: en
 title: "Choosing high-performing databases: engines, relational versus non-relational and purpose-built options"
-summary: "Select the database type, service and engine that fits the data model and access pattern."
+summary: "Match the data model, access pattern and freshness requirements to a database and verify the cost of a representative lookup."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
     title: "What is Amazon DynamoDB?"
-    checked: 2026-11-23
-    expect: ["dynamodb"]
-  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html
-    title: "What is Amazon Aurora?"
-    checked: 2026-11-23
-    expect: ["aurora"]
+    checked: 2026-12-23
+    expect: ["key-value", "document"]
   - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
-    title: "DynamoDB read and write capacity modes"
-    checked: 2026-11-23
+    title: "DynamoDB read/write capacity modes"
+    checked: 2026-12-23
     expect: ["on-demand", "provisioned"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+    title: "DynamoDB read and write operations"
+    checked: 2026-12-23
+    expect: ["4 kb", "strongly consistent", "one-half read unit"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_dynamodb_code_examples.html
+    title: "Amazon DynamoDB examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-item", "return-consumed-capacity"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html
+    title: "Quotas and constraints for Amazon Aurora"
+    checked: 2026-12-23
+    expect: ["256 tib", "128 tib", "storage size limits"]
+  - url: https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html
+    title: "What is Amazon MemoryDB?"
+    checked: 2026-12-23
+    expect: ["valkey", "redis oss"]
   - url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
     title: "What is Amazon Redshift?"
-    checked: 2026-11-23
-    expect: ["data warehouse"]
+    checked: 2026-12-23
+    expect: ["data warehouse", "serverless"]
+  - url: https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html
+    title: "Amazon Timestream for LiveAnalytics availability change"
+    checked: 2026-12-23
+    expect: ["close new customer access", "6/20/25"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief A gaming launch mixes four database workloads
+A mobile game needs profile lookups by player ID, an inventory ledger for purchased items, a leaderboard and a nightly retention report. The initial prototype puts all of them in one MySQL instance. The report scans enough data to delay profile requests during the evening peak. The architecture ticket needs a separate data model and a performance check for each flow.
+:::
 
-A mobile gaming company is building three new features: player profiles and inventory (millions of lookups by player ID with single-digit millisecond latency), a leaderboard that is updated constantly and read by everyone, and a nightly reporting job that joins billions of events to find retention trends. The team proposes one large MySQL database for all of it. You need to match each requirement to the right data store and engine.
+## Write the read and write contract first
 
-## What you need to know
+Describe what the application knows before it asks for data. A profile lookup knows the player ID and reads one item. A leaderboard queries the top hundred scores and accepts a short update delay. A purchase must record an order and an inventory change together. A retention report scans an event history, groups records and joins several data sets. Each operation has a different request shape and consistency requirement. Copying the schema of one operation into the other systems can make the new write and read paths expensive or hard to verify.
 
-### Start from the access pattern
+| Operation | Candidate | Reason to check it |
+|---|---|---|
+| Fetch or update one player by a stable identifier | DynamoDB | Direct item lookup and ability to distribute traffic across many player keys |
+| Record a purchase and reconcile related inventory | Amazon RDS or Amazon Aurora | Relational schema, joins, constraints and transaction semantics |
+| Rank scores with fast changes and reads from memory | ElastiCache with a compatible engine, or MemoryDB | Decide whether another store is the source of truth or a durable primary in-memory database is required |
+| Scan and aggregate retention history | Redshift or an analytics design using Athena and S3 | Analytical work can run independently from the profile and purchase path |
 
-Database choice follows the questions the application asks. Ask about:
+Amazon RDS supplies managed relational engines. Choose the engine for application compatibility, SQL features and migration requirements. Aurora offers MySQL- and PostgreSQL-compatible engines and a distributed cluster volume. The supported maximum cluster volume varies by engine version. Current AWS documentation lists up to 256 TiB for compatible versions and lower limits including 128 TiB for others. Verify support for extensions and size constraints with the exact engine version in the plan. Use the cluster writer for a read whose result needs to reflect the just-committed purchase.
 
-- **Data model**: tables with relationships and joins, documents, key-value, graph, time series, wide column.
-- **Access pattern**: read-intensive or write-intensive, point lookups or complex queries, OLTP (many small transactions) or OLAP (large analytical scans).
-- **Consistency and transactions**: strong consistency, ACID transactions across rows or tables.
-- **Scale and latency**: size, requests per second, global distribution.
-- **Operational model**: managed, serverless, compatibility with an existing engine.
+For a leaderboard, a sorted set can keep a score and provide rank operations. Check the behavior when two players have the same score and when an update arrives twice. Decide whether the ranking can be rebuilt from a durable set of match results. A rebuildable ranking can live behind a cache, whereas a stateful service that uses in-memory data structures as its primary database needs a durability design. Amazon MemoryDB offers Valkey and Redis OSS compatibility. Compare the chosen engine and command versions with the application client and use a representative rank query in the benchmark.
 
-### Relational: Amazon RDS and Aurora
+Specialized data stores can express other access patterns directly. Amazon Neptune fits a traversal across relationships. Amazon DocumentDB fits supported MongoDB-compatible document workloads after a feature compatibility assessment. Amazon OpenSearch Service fits search and log analytics. Assess a time-series offering for timestamped metrics. Amazon Timestream for LiveAnalytics closed access to new customers in June 2025, so check an available time-series option when designing a new deployment.
 
-**Amazon RDS** manages MySQL, MariaDB, PostgreSQL, Oracle Database, SQL Server and Db2: provisioning, patching, backups, Multi-AZ and read replicas. You choose an instance class and storage (gp3, io2 and so on). **Amazon Aurora** is the AWS cloud-native relational engine compatible with MySQL and PostgreSQL. It stores data in a distributed cluster volume that grows automatically in segments (up to 128 TiB), and provides up to several times the throughput of standard MySQL and PostgreSQL according to AWS. Aurora adds fast replica promotion, Aurora Replicas, Global Database, Serverless v2 and Aurora I/O-Optimized for I/O-heavy workloads. Use relational databases for structured data, joins and transactions.
+## Measure read capacity on a representative DynamoDB key
 
-**Engine selection**: MySQL versus PostgreSQL is mostly a question of existing skills and features (PostgreSQL has richer data types and extensions, such as PostGIS). Oracle and SQL Server are chosen for application compatibility or licensing. For **homogeneous migrations** (same engine, for example Oracle to RDS for Oracle) use native tools or AWS DMS. For **heterogeneous migrations** (Oracle to Aurora PostgreSQL) use the AWS Schema Conversion Tool or DMS Schema Conversion plus DMS to move data.
+Model the profile table around the key the service already knows. With a partition key of `playerId`, one request can get the item for that player. If the table also uses a sort key, supply both parts for `GetItem`. If support needs to list many players by a different key, create an appropriate query path and include its cost and write effects in the design. Avoid overloading a single key with every event from a busy day. A key with many distinct values helps only if the actual traffic spreads across them.
 
-### Non-relational: DynamoDB
-
-DynamoDB is a serverless key-value and document database that delivers single-digit millisecond latency at any scale, with automatic multi-AZ replication. Data is organized by a **partition key** (and optional sort key). Queries are efficient when they use the key. Design the table around access patterns, not around entities, and avoid hot partitions by choosing keys with high cardinality. Features: **capacity modes** (on-demand, which charges per request and suits unpredictable traffic, and provisioned with auto scaling for predictable traffic), global secondary indexes, local secondary indexes, **transactions**, TTL, Streams, global tables, **DAX** for microsecond reads and point-in-time recovery. DynamoDB is a poor fit for ad hoc joins and complex analytics.
-
-### Other purpose-built databases
-
-| Need | Service |
-|---|---|
-| In-memory caching, leaderboards, sessions, sub-millisecond latency | Amazon ElastiCache (Redis OSS or Valkey, Memcached), Amazon MemoryDB (durable, Redis-compatible primary database) |
-| Analytics, data warehouse over structured data | Amazon Redshift (columnar, massively parallel processing, Redshift Serverless, Spectrum for S3) |
-| Documents with MongoDB compatibility | Amazon DocumentDB |
-| Wide column, Cassandra-compatible | Amazon Keyspaces |
-| Graph relationships | Amazon Neptune |
-| Time series (IoT, metrics) | Amazon Timestream |
-| Search and log analytics | Amazon OpenSearch Service |
-
-### Matching the scenario
-
-- Player profiles by ID: **DynamoDB** (key-value, scales, low latency), possibly with DAX.
-- Leaderboard: a Redis **sorted set** in ElastiCache or MemoryDB, which ranks and updates in memory.
-- Retention reports: **Redshift** or Athena over data in S3. Heavy analytical queries do not belong on the transactional database.
-- Billing and purchases that need transactions and relational integrity: **Aurora** or RDS.
-
-### Database capacity planning
-
-For RDS and Aurora, choose the instance class (vCPU and memory), storage type and IOPS. Provisioned IOPS (io2 or io1) fits sustained heavy I/O. Aurora Serverless v2 measures capacity in Aurora Capacity Units (ACUs) that scale in small steps. For DynamoDB, capacity is measured in read and write **capacity units** (provisioned) or per request (on-demand). One RCU gives one strongly consistent read per second for items up to 4 KB, and one WCU gives one write per second for items up to 1 KB. Eventually consistent reads cost half. Plan for peak plus growth, and use auto scaling.
-
-## How it works in practice
-
-Design for the gaming company:
-
-1. Create a DynamoDB table `Players` with partition key `playerId`, on-demand mode for launch, point-in-time recovery enabled and TTL for temporary items.
-2. Put DAX in front if profile reads dominate and microsecond latency matters.
-3. Create a MemoryDB or ElastiCache for Redis cluster for the leaderboard. Use `ZADD` and `ZREVRANGE`.
-4. Stream game events to S3 through Kinesis Data Firehose and query with Redshift or Athena for retention analytics.
-5. Keep payments in Aurora PostgreSQL with Multi-AZ and a reader endpoint for reports that must be consistent with transactions.
+The [AWS CLI DynamoDB GetItem example](https://docs.aws.amazon.com/cli/latest/userguide/cli_dynamodb_code_examples.html) retrieves one item and reports its consumed read capacity. The following read-only adaptation assumes an existing training table with a string partition key `playerId` and no sort key. Substitute the table name, test player ID and Region. Use a disposable profile with a measured item size between 4 KB and 8 KB for the example calculation.
 
 ```bash
-aws dynamodb create-table --table-name Players \
-  --attribute-definitions AttributeName=playerId,AttributeType=S \
-  --key-schema AttributeName=playerId,KeyType=HASH --billing-mode PAY_PER_REQUEST
+aws dynamodb get-item --region eu-west-1 --table-name PlayersTraining \
+  --key '{"playerId":{"S":"player-991"}}' \
+  --consistent-read --return-consumed-capacity TOTAL \
+  --query 'ConsumedCapacity.{Table:TableName,Units:CapacityUnits}' \
+  --output json
 ```
 
-```text
-ZADD leaderboard 4200 player:991
-ZREVRANGE leaderboard 0 9 WITHSCORES
-```
+The [DynamoDB read and write guide](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html) describes reading items in 4 KB units. For an item of 6 KB, round up to two units. In this example a strongly consistent read consumes two units. An eventually consistent read of that same item consumes one, and a transactional read of equivalent size consumes four. In provisioned mode, an estimated 500 strongly consistent reads per second of such items require 1,000 read capacity units for those requests. Traffic elsewhere on the table or its indexes needs capacity too. The read-only command projects the actual consumption without printing the profile.
 
-Capacity example: an item of 6 KB read with strong consistency needs 2 RCUs per read (6 divided by 4, rounded up). At 500 reads per second that is 1,000 RCUs, or 500 RCUs with eventually consistent reads.
+On-demand capacity is useful when arrival patterns are hard to predict. It still has quotas and scaling behavior, so exercise the expected burst and monitor throttled requests and request latency. Provisioned mode makes it possible to define capacity for a stable demand pattern and use Auto Scaling. Model item size distribution, peak throughput and write amplification for indexes in either mode. A load test with only tiny profiles fails to represent a production table with large inventory attributes.
 
-## Common pitfalls
+For the inventory design, compare the cost of loading a single profile with all historical items against a key that retrieves only the active loadout. If limit checks and most gameplay screens need only that loadout, it may need a different item from archived cosmetics. Use actual serialized attribute sizes in the measurement. Check whether the player data is small enough to stay under the first read-unit boundary and what happens as players add items. Preserve the transaction or validation rules for changes that span items.
 
-- **One database for every workload.** Transactional, analytical and caching needs differ.
-- **Modeling DynamoDB like a relational schema.** Start from the access patterns.
-- **Hot partition keys.** A key such as date concentrates writes. Add suffixes or choose a spread key.
-- **Running analytics on the OLTP database.** It slows the application. Use Redshift, Athena or a replica.
-- **Choosing a migration tool without checking the engine change.** Different engines need schema conversion.
-- **Ignoring item size in capacity math.** Large items multiply capacity units.
+## Check service boundaries with transactions and analytics
 
-## Exam focus
+During the rehearsal, create a synthetic payment and inventory change and verify that the application records both together according to the agreed transaction contract. Verify a profile read with the appropriate consistency setting. Exercise the same match result twice and confirm that the ranking reflects the intended update policy. Run a small known event set through the retention query before testing production-sized input. Include the count of parsed and rejected records and the report cutoff time. That evidence lets the team check database and analytics behavior independently.
 
-- Choose between RDS, Aurora, DynamoDB, ElastiCache, Redshift and other purpose-built databases.
-- Decide on a database engine, including MySQL versus PostgreSQL and homogeneous versus heterogeneous migrations.
-- Plan capacity: instance classes, Provisioned IOPS, DynamoDB capacity modes and units.
-- Recognize data access patterns: read-heavy, write-heavy, key-value, analytical.
-- Select serverless database options for variable load.
+To compare the redesigned application with the old prototype, run the retention report during the same controlled player traffic used in the original benchmark. Measure report completion and profile request latency independently. Inspect whether a shared ingestion dependency is saturated before changing the profile database size. Check that the isolated nightly report still uses the expected purchase and player history when some arrivals are late.
 
-## Summary
+If a point lookup has a microsecond-scale latency target, measure what proportion of reads are repeated and can tolerate eventual consistency before choosing an accelerator. A cache miss or a strongly consistent read can require access to the underlying DynamoDB table. Compare the full mixed workload as well as cached requests. If one item grows much larger over time, separate data the profile path rarely uses so repeated reads can stay small when the access model supports that change.
 
-- Choose the database from the data model and access pattern, not from habit.
-- RDS and Aurora serve relational workloads. Aurora adds cloud-native scale and availability.
-- DynamoDB is the serverless key-value and document store for single-digit millisecond latency at scale.
-- ElastiCache and MemoryDB handle in-memory needs. Redshift handles analytics.
-- Homogeneous migrations use native tools or DMS. Heterogeneous migrations add schema conversion.
-- Plan capacity with instance classes, IOPS and capacity units.
+:::exam-lens Decide from the access pattern and correctness requirement
+Use relational storage for the transactions and joins that the application needs, DynamoDB for designed key access, and an analytics engine for large scans. Different workload shapes may use the same event history with different representations. Check consistency and item size before turning a request rate into a capacity estimate.
+:::

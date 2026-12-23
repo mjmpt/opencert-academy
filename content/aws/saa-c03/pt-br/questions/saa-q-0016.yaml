@@ -1,15 +1,15 @@
 id: saa-q-0016
 exam: saa-c03
 lang: pt-br
-scenario: "As transações bancárias de cada conta precisam ser processadas exatamente uma vez e na ordem em que foram enviadas."
+scenario: "As transações de cada conta precisam ser entregues em ordem. O produtor pode tentar o mesmo envio novamente em poucos minutos e o consumidor usa um identificador estável de transação para evitar processá-la duas vezes."
 question: "Que tipo de fila deve ser usado?"
 options:
   - { id: a, text: "Fila SQS standard" }
   - { id: b, text: "Tópico SNS standard" }
-  - { id: c, text: "Kinesis Data Firehose" }
+  - { id: c, text: "Amazon Data Firehose" }
   - { id: d, text: "Fila SQS FIFO com o ID da conta como message group ID" }
 explanation:
-  correct: "Filas FIFO oferecem processamento exatamente uma vez e ordem estrita dentro de cada grupo de mensagens."
+  correct: "Uma fila FIFO do SQS mantém a ordem dentro do grupo da conta e deduplica envios com o mesmo identificador de deduplicação durante cinco minutos. O consumidor ainda precisa tratar novas entregas sem duplicar o efeito."
   wrong:
     a: "Filas standard entregam pelo menos uma vez, com ordem de melhor esforço."
     b: "Tópicos standard não garantem ordem."

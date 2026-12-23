@@ -53,7 +53,7 @@ Flink procesa flujos con SQL, o con Java y Python, para calcular agregaciones po
 
 ### Dimensionado y capacidad
 
-Estime el rendimiento: registros por segundo por el tamaño del registro. Para la flota de contadores, 2 millones de dispositivos que envían una lectura de 500 bytes cada minuto son unos 33.333 registros por segundo y unos 16,7 MB por segundo. Con shards aprovisionados de 1 MB por segundo cada uno, necesite al menos 17 shards, con margen para los picos y para claves de partición desiguales. El modo bajo demanda lo gestiona sin planificación, a un precio unitario mayor. Use los identificadores de dispositivo como claves de partición (alta cardinalidad) para evitar shards calientes. Vigile `WriteProvisionedThroughputExceeded` y `GetRecords.IteratorAgeMilliseconds` para detectar retrasos.
+Estime el rendimiento: registros por segundo por el tamaño del registro. Para la flota de contadores, 2 millones de dispositivos que envían una lectura de 500 bytes cada minuto son unos 33.333 registros por segundo y unos 16,7 MB por segundo. Con shards aprovisionados, el límite de 1.000 registros por segundo por shard exige al menos 34 shards. El límite de 1 MB por segundo exige 17 por volumen, pero se aplica el mayor de ambos. Reserve margen para picos y distribución desigual. En modo bajo demanda compruebe igualmente las cuotas y las claves con mucha actividad. Vigile `WriteProvisionedThroughputExceeded` y `GetRecords.IteratorAgeMilliseconds` para detectar retrasos.
 
 ## Cómo funciona en la práctica
 

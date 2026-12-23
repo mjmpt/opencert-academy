@@ -34,7 +34,7 @@ Global Accelerator 提供两个静态 **anycast** IP 地址作为应用程序前
 
 ### Site-to-Site VPN
 
-AWS Site-to-Site VPN 通过互联网在您的网络与虚拟私有网关或传输网关之间建立 IPsec 隧道。每条连接包含位于不同 AZ 中的两条隧道以实现冗余。它部署快速且成本较低。单条隧道的吞吐量有限（标准隧道最高约 1.25 Gbps），且网络质量受限于互联网状况。配合传输网关使用时，**等价多路径（ECMP）**可以聚合多条隧道以获得更高带宽。路由支持 BGP（动态）或静态路由。**加速 VPN（Accelerated VPN）**通过 Global Accelerator 边缘站点传输隧道流量，以提供更佳性能。**AWS Client VPN** 则是面向个人用户的托管 VPN。
+AWS Site-to-Site VPN 通过互联网在您的网络与虚拟私有网关或传输网关之间建立 IPsec 隧道。每条连接包含位于不同 AZ 中的两条隧道以实现冗余。它部署快速且成本较低。单条隧道的吞吐量有限（标准隧道最高约 1.25 Gbps），且网络质量受限于互联网状况。配合传输网关使用时，**等价多路径（ECMP）**可以聚合多条隧道以获得更高带宽。路由支持 BGP（动态）或静态路由。**加速 VPN（Accelerated VPN）**通过 Global Accelerator 边缘站点传输隧道流量，以提供更佳性能。**AWS Client VPN** 则是面向个人用户的托管 VPN。 连接到 Transit Gateway 或 AWS Cloud WAN 的受支持 Large Bandwidth Tunnel 最高可达 5 Gbps。请测量链路的实际吞吐量。
 
 ### AWS Direct Connect
 
@@ -48,7 +48,7 @@ Direct Connect 提供从您的站点（或合作伙伴位置）到 AWS 的专用
 
 | 选项 | 部署时间 | 带宽 | 稳定性 | 加密 |
 |---|---|---|---|---|
-| Site-to-Site VPN | 数分钟至数小时 | 每条隧道最高约 1.25 Gbps | 不稳定（受互联网影响） | IPsec |
+| Site-to-Site VPN | 数分钟至数小时 | 标准隧道最高 1.25 Gbps，受支持的 Large Bandwidth Tunnel 最高 5 Gbps | 不稳定（受互联网影响） | IPsec |
 | Direct Connect | 数周 | 每条连接 1 至 100 Gbps | 稳定 | 可选（MACsec 或 VPN） |
 | Direct Connect 上的 VPN | 数周 | 受限于单隧道上限 | 稳定 | IPsec |
 

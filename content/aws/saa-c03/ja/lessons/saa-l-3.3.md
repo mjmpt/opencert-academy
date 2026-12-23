@@ -24,7 +24,7 @@ summary: "データモデルとアクセスパターンに適合するデータ�
 
 ### リレーショナル: Amazon RDSとAurora
 
-**Amazon RDS** はMySQL、MariaDB、PostgreSQL、Oracle Database、SQL Server、Db2を管理し、プロビジョニング、パッチ適用、バックアップ、Multi-AZ、リードレプリカを提供します。インスタンスクラスとストレージ（gp3、io2など）を選択します。**Amazon Aurora** はMySQLおよびPostgreSQLと互換性のあるAWSクラウドネイティブのリレーショナルエンジンです。セグメント単位で自動的に拡張する分散クラスターボリューム（最大128 TiB）にデータを保存し、AWSによると標準のMySQLやPostgreSQLと比べて最大数倍のスループットを提供します。Auroraは高速なレプリカ昇格、Auroraレプリカ、Global Database、Serverless v2、I/O負荷の高いワークロード向けのAurora I/O-Optimizedを追加します。構造化データ、結合、トランザクションにはリレーショナルデータベースを使用します。
+**Amazon RDS** はMySQL、MariaDB、PostgreSQL、Oracle Database、SQL Server、Db2を管理し、プロビジョニング、パッチ適用、バックアップ、Multi-AZ、リードレプリカを提供します。インスタンスクラスとストレージ（gp3、io2など）を選択します。**Amazon Aurora** はMySQLおよびPostgreSQLと互換性のあるAWSクラウドネイティブのリレーショナルエンジンです。セグメント単位で自動的に拡張する分散クラスターボリューム（対応バージョンでは最大256 TiB。上限はエンジンバージョンによって異なります）にデータを保存し、AWSによると標準のMySQLやPostgreSQLと比べて最大数倍のスループットを提供します。Auroraは高速なレプリカ昇格、Auroraレプリカ、Global Database、Serverless v2、I/O負荷の高いワークロード向けのAurora I/O-Optimizedを追加します。構造化データ、結合、トランザクションにはリレーショナルデータベースを使用します。
 
 **エンジンの選択**: MySQLとPostgreSQLの選択は、主に既存のスキルと機能（PostgreSQLにはPostGISなどのより豊富なデータ型や拡張機能があります）の問題です。OracleおよびSQL Serverは、アプリケーション互換性やライセンスのために選択されます。**同種移行**（同一エンジン、例: OracleからRDS for Oracle）にはネイティブツールまたはAWS DMSを使用します。**異種移行**（OracleからAurora PostgreSQL）にはAWS Schema Conversion ToolまたはDMS Schema Conversionに加えてデータ移動用のDMSを使用します。
 
@@ -41,7 +41,7 @@ DynamoDBは、自動的なマルチAZレプリケーションを備え、あら�
 | MongoDB互換のドキュメント | Amazon DocumentDB |
 | ワイドカラム、Cassandra互換 | Amazon Keyspaces |
 | グラフ関係 | Amazon Neptune |
-| 時系列（IoT、メトリクス） | Amazon Timestream |
+| 時系列（IoT、メトリクス） | Amazon Timestream for InfluxDB。Timestream for LiveAnalyticsは既存のお客様のみ利用できます。 |
 | 検索およびログ分析 | Amazon OpenSearch Service |
 
 ### シナリオとのマッチング
@@ -62,7 +62,7 @@ RDSおよびAuroraでは、インスタンスクラス（vCPUとメモリ）、�
 1. パーティションキー `playerId`、ローンチ向けのオンデマンドモード、ポイントインタイムリカバリ有効、一時項目用のTTLを設定したDynamoDBテーブル `Players` を作成します。
 2. プロフィール読み取りが大半を占めマイクロ秒レイテンシが重要な場合は、前面にDAXを配置します。
 3. リーダーボード用にMemoryDBまたはElastiCache for Redisクラスターを作成します。`ZADD` と `ZREVRANGE` を使用します。
-4. Kinesis Data Firehoseを通じてゲームイベントをS3へストリーミングし、リテンション分析のためにRedshiftまたはAthenaでクエリを実行します。
+4. Amazon Data Firehoseを通じてゲームイベントをS3へストリーミングし、リテンション分析のためにRedshiftまたはAthenaでクエリを実行します。
 5. 決済データはMulti-AZ構成のAurora PostgreSQLに保持し、トランザクションとの整合性が必要なレポートにはリーダーエンドポイントを使用します。
 
 ```bash

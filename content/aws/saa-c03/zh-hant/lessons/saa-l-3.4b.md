@@ -34,7 +34,7 @@ Global Accelerator 提供兩個靜態 **Anycast** IP 位址作為您應用程式
 
 ### Site-to-Site VPN
 
-AWS Site-to-Site VPN 會透過網際網路在您的網路與虛擬私有閘道或 Transit Gateway 之間建立 IPsec 通道。每個連線在不同可用區域中都有兩個通道以實現備援。它設定快速且成本低廉。每個通道的輸送量受限（標準通道最高約 1.25 Gbps），且連線品質取決於網際網路。搭配 Transit Gateway 時，**等價多路徑（ECMP）**可彙總多個通道以獲得更高頻寬。路由使用 BGP（動態）或靜態路由。**加速 VPN（Accelerated VPN）**會透過 Global Accelerator 邊緣節點傳送通道流量以獲得更佳效能。**AWS Client VPN** 則是面向個別使用者的受管 VPN。
+AWS Site-to-Site VPN 會透過網際網路在您的網路與虛擬私有閘道或 Transit Gateway 之間建立 IPsec 通道。每個連線在不同可用區域中都有兩個通道以實現備援。它設定快速且成本低廉。每個通道的輸送量受限（標準通道最高約 1.25 Gbps），且連線品質取決於網際網路。搭配 Transit Gateway 時，**等價多路徑（ECMP）**可彙總多個通道以獲得更高頻寬。路由使用 BGP（動態）或靜態路由。**加速 VPN（Accelerated VPN）**會透過 Global Accelerator 邊緣節點傳送通道流量以獲得更佳效能。**AWS Client VPN** 則是面向個別使用者的受管 VPN。 連接到 Transit Gateway 或 AWS Cloud WAN 的受支援 Large Bandwidth Tunnel 最高可達 5 Gbps。請測量連線實際輸送量。
 
 ### AWS Direct Connect
 
@@ -48,7 +48,7 @@ Direct Connect 提供從您的站點（或合作夥伴據點）到 AWS 的專用
 
 | 選項 | 設定時間 | 頻寬 | 穩定性 | 加密 |
 |---|---|---|---|---|
-| Site-to-Site VPN | 數分鐘至數小時 | 每個通道最高約 1.25 Gbps | 變動（網際網路） | IPsec |
+| Site-to-Site VPN | 數分鐘至數小時 | 標準通道最高 1.25 Gbps，受支援的 Large Bandwidth Tunnel 最高 5 Gbps | 變動（網際網路） | IPsec |
 | Direct Connect | 數週 | 每個連線 1 至 100 Gbps | 穩定 | 選用（MACsec 或 VPN） |
 | 透過 Direct Connect 的 VPN | 數週 | 受個別通道上限限制 | 穩定 | IPsec |
 

@@ -54,7 +54,7 @@ Flink traite les flux avec SQL ou Java et Python pour calculer des agrégations 
 
 ### Dimensionnement et capacité
 
-Estimez le débit : nombre d'enregistrements par seconde multiplié par la taille d'un enregistrement. Pour le parc de compteurs, 2 millions d'appareils envoyant chacun un relevé de 500 octets par minute représentent environ 33 333 enregistrements par seconde et environ 16,7 Mo par seconde. Avec des shards provisionnés à 1 Mo par seconde par shard, il vous faut au moins 17 shards, avec une marge pour les pics et les clés de partition inégales. Le mode à la demande gère cela sans planification, à un coût unitaire plus élevé. Utilisez les identifiants d'appareil comme clés de partition (cardinalité élevée) pour éviter les shards saturés. Surveillez `WriteProvisionedThroughputExceeded` et `GetRecords.IteratorAgeMilliseconds` pour détecter le retard.
+Estimez le débit : nombre d'enregistrements par seconde multiplié par la taille d'un enregistrement. Pour le parc de compteurs, 2 millions d'appareils envoyant chacun un relevé de 500 octets par minute représentent environ 33 333 enregistrements par seconde et environ 16,7 Mo par seconde. En mode provisionné, la limite de 1 000 enregistrements par seconde par shard exige au minimum 34 shards. La limite de 1 Mo par seconde en exige 17 pour le volume seul. Retenez le chiffre le plus élevé et prévoyez une marge pour les pics et la répartition des clés. En mode à la demande, vérifiez toujours les quotas et les clés très sollicitées. Surveillez `WriteProvisionedThroughputExceeded` et `GetRecords.IteratorAgeMilliseconds` pour détecter les retards.
 
 ## Comment cela fonctionne en pratique
 

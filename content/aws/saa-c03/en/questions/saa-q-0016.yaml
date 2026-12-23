@@ -6,16 +6,16 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "Bank transactions for each account must be processed exactly once and in the order they were sent."
+scenario: "An account's transactions must be delivered in order. The producer can retry the same send within a few minutes, and the worker uses a stable transaction ID to avoid posting it twice."
 question: "Which queue type should be used?"
 options:
   - { id: a, text: "SQS standard queue" }
   - { id: b, text: "SNS standard topic" }
-  - { id: c, text: "Kinesis Data Firehose" }
+  - { id: c, text: "Amazon Data Firehose" }
   - { id: d, text: "SQS FIFO queue with the account ID as message group ID" }
 answer: [d]
 explanation:
-  correct: "FIFO queues provide exactly-once processing and strict ordering within each message group."
+  correct: "An SQS FIFO queue preserves order within the account's message group and deduplicates sends with the same deduplication ID during the five-minute interval. The worker must still handle redelivery safely."
   wrong:
     a: "Standard queues are at-least-once with best-effort ordering."
     b: "Standard topics do not guarantee order."
@@ -23,8 +23,20 @@ explanation:
 sources:
   - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
     title: "What is Amazon SQS?"
-    checked: 2026-11-22
+    checked: 2026-12-23
     expect: ["queue"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html
+    title: "Exactly-once processing in Amazon SQS"
+    checked: 2026-12-23
+    expect: ["deduplication interval", "message deduplication id"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+    title: "Amazon SQS visibility timeout"
+    checked: 2026-12-23
+    expect: ["visibility timeout", "delete"]
+  - url: https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html
+    title: "What is Amazon Data Firehose?"
+    checked: 2026-12-23
+    expect: ["amazon data firehose"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

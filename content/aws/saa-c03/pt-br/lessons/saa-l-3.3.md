@@ -24,7 +24,7 @@ A escolha do banco de dados segue as perguntas que a aplicação faz. Pergunte s
 
 ### Relacional: Amazon RDS e Aurora
 
-O **Amazon RDS** gerencia MySQL, MariaDB, PostgreSQL, Oracle Database, SQL Server e Db2: provisionamento, patches, backups, Multi-AZ e réplicas de leitura. Você escolhe a classe de instância e o armazenamento (gp3, io2 e assim por diante). O **Amazon Aurora** é o motor relacional nativo da nuvem da AWS, compatível com MySQL e PostgreSQL. Ele armazena os dados em um volume de cluster distribuído, que cresce automaticamente em segmentos (até 128 TiB), e oferece, segundo a AWS, até várias vezes o throughput do MySQL e do PostgreSQL padrão. O Aurora acrescenta promoção rápida de réplicas, Aurora Replicas, Global Database, Serverless v2 e o Aurora I/O-Optimized para cargas com muita E/S. Use bancos relacionais para dados estruturados, junções e transações.
+O **Amazon RDS** gerencia MySQL, MariaDB, PostgreSQL, Oracle Database, SQL Server e Db2: provisionamento, patches, backups, Multi-AZ e réplicas de leitura. Você escolhe a classe de instância e o armazenamento (gp3, io2 e assim por diante). O **Amazon Aurora** é o motor relacional nativo da nuvem da AWS, compatível com MySQL e PostgreSQL. Ele armazena os dados em um volume de cluster distribuído, que cresce automaticamente em segmentos (até 256 TiB em versões compatíveis. O limite depende da versão do motor), e oferece, segundo a AWS, até várias vezes o throughput do MySQL e do PostgreSQL padrão. O Aurora acrescenta promoção rápida de réplicas, Aurora Replicas, Global Database, Serverless v2 e o Aurora I/O-Optimized para cargas com muita E/S. Use bancos relacionais para dados estruturados, junções e transações.
 
 **Escolha do motor**: MySQL ou PostgreSQL é uma questão principalmente de habilidades existentes e de recursos (o PostgreSQL tem tipos de dados e extensões mais ricos, como o PostGIS). Oracle e SQL Server são escolhidos por compatibilidade de aplicação ou por licenciamento. Para **migrações homogêneas** (mesmo motor, por exemplo, Oracle para RDS for Oracle), use ferramentas nativas ou o AWS DMS. Para **migrações heterogêneas** (Oracle para Aurora PostgreSQL), use o AWS Schema Conversion Tool ou o DMS Schema Conversion mais o DMS para mover os dados.
 
@@ -41,7 +41,7 @@ O DynamoDB é um banco de dados sem servidor de chave-valor e de documentos, que
 | Documentos com compatibilidade com MongoDB | Amazon DocumentDB |
 | Colunas largas, compatível com Cassandra | Amazon Keyspaces |
 | Relacionamentos em grafos | Amazon Neptune |
-| Séries temporais (IoT, métricas) | Amazon Timestream |
+| Séries temporais (IoT, métricas) | Amazon Timestream for InfluxDB. O Timestream for LiveAnalytics é restrito a clientes existentes. |
 | Busca e análise de logs | Amazon OpenSearch Service |
 
 ### Aplicando ao cenário
@@ -62,7 +62,7 @@ Projeto para a empresa de jogos:
 1. Crie uma tabela DynamoDB `Players` com chave de partição `playerId`, modo sob demanda para o lançamento, recuperação de ponto no tempo ativada e TTL para itens temporários.
 2. Coloque o DAX na frente se as leituras de perfil dominarem e a latência de microssegundos importar.
 3. Crie um cluster MemoryDB ou ElastiCache for Redis para o placar de líderes. Use `ZADD` e `ZREVRANGE`.
-4. Envie os eventos do jogo para o S3 pelo Kinesis Data Firehose e consulte com Redshift ou Athena para a análise de retenção.
+4. Envie os eventos do jogo para o S3 pelo Amazon Data Firehose e consulte com Redshift ou Athena para a análise de retenção.
 5. Mantenha os pagamentos no Aurora PostgreSQL com Multi-AZ e um endpoint de leitor para os relatórios que precisam ser consistentes com as transações.
 
 ```bash

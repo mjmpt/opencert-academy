@@ -14,7 +14,7 @@ Um site de reservas de viagens vê o banco relacional ficar lento no início de 
 
 ### Lendo os sintomas
 
-Encontre o gargalo antes de escolher a ferramenta. O CloudWatch e o Performance Insights mostram CPU, memória, IOPS, latência, número de conexões, eventos de espera e o SQL mais custoso. Se a CPU está alta por causa de leituras repetidas e idênticas, o cache ajuda. Se as leituras são muitas, mas diferentes entre si, as réplicas ajudam. Se o problema são as conexões, um proxy ajuda. Se uma única consulta lenta domina, um índice ou a reescrita da consulta ajuda primeiro. Aumentar a instância (uma classe maior) é a resposta vertical simples, e tem um limite máximo.
+Encontre o gargalo antes de escolher a ferramenta. O CloudWatch e o Database Insights mostram CPU, memória, IOPS, latência, número de conexões, eventos de espera e o SQL mais custoso. Se a CPU está alta por causa de leituras repetidas e idênticas, o cache ajuda. Se as leituras são muitas, mas diferentes entre si, as réplicas ajudam. Se o problema são as conexões, um proxy ajuda. Se uma única consulta lenta domina, um índice ou a reescrita da consulta ajuda primeiro. Aumentar a instância (uma classe maior) é a resposta vertical simples, e tem um limite máximo.
 
 ### Réplicas de leitura
 
@@ -42,7 +42,7 @@ Os bancos de dados lidam com um número limitado de conexões simultâneas. Fun�
 
 ### Ajuste de armazenamento e de instância
 
-Associe o armazenamento à E/S: gp3 para uso geral, com IOPS ajustável, e io2 para IOPS alto e sustentado. O armazenamento do Aurora escala automaticamente, e a configuração I/O-Optimized elimina as cobranças por operação de E/S em cargas intensas. Use classes de instância com memória suficiente para que o conjunto de trabalho caiba no pool de buffers. Ative o **Performance Insights** e o monitoramento aprimorado para visibilidade. Os grupos de parâmetros guardam as configurações do motor. Para o DynamoDB, desempenho significa um bom projeto de chaves, capacidade suficiente (ou sob demanda), evitar partições quentes e usar índices.
+Associe o armazenamento à E/S: gp3 para uso geral, com IOPS ajustável, e io2 para IOPS alto e sustentado. O armazenamento do Aurora escala automaticamente, e a configuração I/O-Optimized elimina as cobranças por operação de E/S em cargas intensas. Use classes de instância com memória suficiente para que o conjunto de trabalho caiba no pool de buffers. Ative o **Database Insights** e o monitoramento aprimorado para visibilidade. Os grupos de parâmetros guardam as configurações do motor. Para o DynamoDB, desempenho significa um bom projeto de chaves, capacidade suficiente (ou sob demanda), evitar partições quentes e usar índices.
 
 ### Migração com o AWS DMS e o SCT
 
@@ -52,7 +52,7 @@ O **AWS Database Migration Service (DMS)** move dados de uma origem para um dest
 
 Corrigindo o site de reservas:
 
-1. Ative o Performance Insights e confirme que a consulta de busca de tarifas representa 70% da carga.
+1. Ative o Database Insights e confirme que a consulta de busca de tarifas representa 70% da carga.
 2. Adicione um cluster ElastiCache for Redis com Multi-AZ. Armazene em cache os resultados de tarifas por 120 segundos, usando carregamento tardio.
 3. Crie duas Aurora Replicas e envie o tráfego de busca e de relatórios para o endpoint de leitor. Mantenha as leituras de confirmação de reserva no gravador.
 4. Coloque um RDS Proxy na frente do cluster. A aplicação e a função Lambda de alertas de preço se conectam ao endpoint do proxy.
@@ -94,7 +94,7 @@ if fare is None:
 
 ## Resumo
 
-- Diagnostique primeiro: o Performance Insights e o CloudWatch mostram onde o tempo é gasto.
+- Diagnostique primeiro: o Database Insights e o CloudWatch mostram onde o tempo é gasto.
 - Réplicas de leitura escalam leituras de forma assíncrona. As réplicas do Aurora compartilham o armazenamento e têm atraso baixo.
 - ElastiCache e DAX servem leituras repetidas a partir da memória.
 - O RDS Proxy agrupa conexões para o Lambda e para frotas grandes.

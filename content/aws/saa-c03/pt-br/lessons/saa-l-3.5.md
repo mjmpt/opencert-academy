@@ -54,7 +54,7 @@ O Flink processa streams com SQL, Java e Python para calcular agregações em ja
 
 ### Dimensionamento e capacidade
 
-Estime o throughput: registros por segundo multiplicados pelo tamanho do registro. Para a frota de medidores, 2 milhões de dispositivos enviando uma leitura de 500 bytes por minuto são cerca de 33.333 registros por segundo e cerca de 16,7 MB por segundo. Com shards provisionados de 1 MB por segundo cada, você precisa de pelo menos 17 shards, com folga para picos e para chaves de partição desiguais. O modo sob demanda lida com isso sem planejamento, a um preço unitário maior. Use IDs de dispositivo como chaves de partição (alta cardinalidade) para evitar shards quentes. Acompanhe `WriteProvisionedThroughputExceeded` e `GetRecords.IteratorAgeMilliseconds` para ver o atraso.
+Estime o throughput: registros por segundo multiplicados pelo tamanho do registro. Para a frota de medidores, 2 milhões de dispositivos enviando uma leitura de 500 bytes por minuto são cerca de 33.333 registros por segundo e cerca de 16,7 MB por segundo. No modo provisionado, o limite de 1.000 registros por segundo por shard exige pelo menos 34 shards. O limite de 1 MB por segundo exige 17 pelo volume de dados, mas é preciso atender aos dois. Reserve margem para picos e distribuição desigual de chaves. No modo sob demanda, verifique cotas e chaves que concentram tráfego. Acompanhe `WriteProvisionedThroughputExceeded` e `GetRecords.IteratorAgeMilliseconds` para ver o atraso.
 
 ## Como funciona na prática
 

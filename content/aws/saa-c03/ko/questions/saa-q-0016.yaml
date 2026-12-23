@@ -1,15 +1,15 @@
 id: saa-q-0016
 exam: saa-c03
 lang: ko
-scenario: "각 계좌의 은행 거래는 전송된 순서대로 정확히 한 번씩 처리되어야 합니다."
+scenario: "각 계좌의 거래는 전송 순서대로 전달되어야 합니다. 생산자는 몇 분 안에 같은 전송을 재시도할 수 있고, 작업자는 고정된 거래 ID를 사용해 중복 반영을 방지합니다."
 question: "어느 대기열 유형을 사용해야 합니까?"
 options:
   - { id: a, text: "SQS 표준 대기열" }
   - { id: b, text: "SNS 표준 주제" }
-  - { id: c, text: "Kinesis Data Firehose" }
+  - { id: c, text: "Amazon Data Firehose" }
   - { id: d, text: "계좌 ID를 메시지 그룹 ID로 사용하는 SQS FIFO 대기열" }
 explanation:
-  correct: "FIFO 대기열은 정확히 한 번 처리와 각 메시지 그룹 내의 엄격한 순서 지정을 제공합니다."
+  correct: "SQS FIFO 큐는 계좌별 메시지 그룹에서 순서를 유지하고 5분 동안 동일한 중복 제거 ID로 전송된 메시지를 중복 제거합니다. 작업자는 재전달도 안전하게 처리해야 합니다."
   wrong:
     a: "표준 대기열은 최소 한 번 전달과 최선형 순서 지정을 제공합니다."
     b: "표준 주제는 순서를 보장하지 않습니다."

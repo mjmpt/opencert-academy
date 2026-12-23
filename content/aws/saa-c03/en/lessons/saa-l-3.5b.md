@@ -4,142 +4,108 @@ exam: saa-c03
 exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-3.5]
 lang: en
-title: "Data lakes, transformation and analytics: S3, Glue, Lake Formation, Athena, EMR and QuickSight"
-summary: "Build and secure a data lake, transform data between formats, and choose the query and visualization services."
+title: "Data lakes, transformation and analytics: S3, Glue, Lake Formation, Athena, EMR and AWS Quick Sight"
+summary: "Transform a test data set in Athena, compare query results and verify what different analytics users can read."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html
     title: "What is AWS Lake Formation?"
-    checked: 2026-11-23
-    expect: ["data lake"]
+    checked: 2026-12-23
+    expect: ["fine-grained access", "data catalog"]
   - url: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
     title: "What is Amazon Athena?"
-    checked: 2026-11-23
-    expect: ["athena", "sql"]
-  - url: https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html
-    title: "What is AWS Glue?"
-    checked: 2026-11-23
-    expect: ["etl", "data catalog"]
+    checked: 2026-12-23
+    expect: ["standard sql", "amazon s3"]
+  - url: https://docs.aws.amazon.com/athena/latest/ug/ctas-examples.html
+    title: "Examples of Athena CTAS queries"
+    checked: 2026-12-23
+    expect: ["parquet", "write_compression"]
+  - url: https://docs.aws.amazon.com/athena/latest/ug/ctas-considerations-limitations.html
+    title: "Considerations and limitations for Athena CTAS queries"
+    checked: 2026-12-23
+    expect: ["external_location", "workgroup"]
+  - url: https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html
+    title: "Data discovery and cataloging in AWS Glue"
+    checked: 2026-12-23
+    expect: ["data catalog", "metadata"]
   - url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
     title: "What is Amazon Redshift?"
-    checked: 2026-11-23
-    expect: ["data warehouse"]
-  - url: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html
-    title: "What is Amazon EMR?"
-    checked: 2026-11-23
-    expect: ["emr"]
+    checked: 2026-12-23
+    expect: ["data warehouse", "serverless"]
+  - url: https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html
+    title: "What is Amazon EMR Serverless?"
+    checked: 2026-12-23
+    expect: ["spark", "hive"]
+  - url: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html
+    title: "What is AWS Quick?"
+    checked: 2026-12-23
+    expect: ["aws quick sight", "business intelligence"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Marketing needs sales totals without customer email addresses
+A retailer lands store and web transactions in S3. Analysts scan a year of CSV files to produce a daily dashboard. Marketing needs totals by store. Finance needs transaction details for reconciliation. The change ticket asks the team to reduce scanned data, preserve the original imports and prove that marketing cannot read unnecessary customer details from the shared data paths.
+:::
 
-A retail chain wants one place for sales data from stores, the website and its CRM. Today analysts copy CSV exports to their laptops. Queries over a year of CSV in S3 take minutes and cost a lot. The compliance team wants the finance data visible only to the finance group, and marketing must not see customer emails. You need to design a data lake with transformation, query and visualization layers.
+## Define the retained input and the analytical output
 
-## What you need to know
+Use a raw S3 location for files as received. Add a curated location for standardized records and a separate consumption layer for aggregates or restricted views. The raw copy lets the team reprocess data after a schema issue or failed transformation. Restrict its use to the appropriate people and jobs. Register the source schema, location and partitions in the AWS Glue Data Catalog. A crawler can infer definitions, but the team should test schema changes against expected types. For example, an identifier containing leading zeros can be accidentally inferred as numeric. Verify that representative values survive a conversion.
 
-### Data lake building blocks
+A columnar format such as Parquet groups values by column. Queries using a subset of columns can read less data than row-oriented CSV, depending on the format and storage layout. Partitioning by the day can let a query skip data for other days if the query filters on the partition key. Someone asking for the entire year still needs to read a larger footprint. Avoid creating a separate file for every transaction. Large numbers of very small objects can add planning and file access overhead. Measure performance with realistic file sizes and common query predicates.
 
-A **data lake** stores raw and processed data in its native form at any scale, usually in Amazon S3, and uses separate services for cataloging, transformation, governance, querying and visualization. Typical zones: raw (landing), cleaned or curated (conformed formats), and consumption (aggregates for reporting). S3 gives durability, low cost, storage classes and event notifications. Partition data by columns such as date, for example `s3://lake/sales/year=2026/month=11/`, so queries scan only what they need.
+| Analytics job | AWS option | Check |
+|---|---|---|
+| Catalog S3 files and create repeatable transformations | AWS Glue Data Catalog and AWS Glue jobs | Schema, partition registration, job results and output validation |
+| Run occasional SQL directly against S3 data | Amazon Athena | Scanned bytes, partition filters, workgroup and query results |
+| Run repeated concurrent analytical reporting | Amazon Redshift or Redshift Serverless | Query performance, workload concurrency and cost for the chosen configuration |
+| Apply a customized Spark or Hive transformation | Amazon EMR or EMR Serverless | Supported runtime, resource usage and output correctness |
+| Control access to cataloged lake data | AWS Lake Formation where supported | Access for each identity, columns, rows and the underlying S3 locations |
+| Present an analytics dashboard | AWS Quick Sight | Dataset permissions, viewer access and refresh timing |
 
-### Data formats
+## Adapt the vendor's Athena CTAS format example
 
-The format changes cost and speed. **CSV** and **JSON** are row oriented, readable and slow to scan. **Apache Parquet** and **ORC** are **columnar**, compressed formats that let a query read only the needed columns, which cuts scanned bytes and cost. Converting CSV to Parquet with compression and partitioning is the standard optimization. Avro suits row-based streaming and schema evolution. Table formats such as Apache Iceberg add ACID transactions, schema evolution and time travel over S3.
-
-### AWS Glue
-
-Glue is a serverless data integration service. Components:
-
-- **Glue Data Catalog**: a central metadata repository (databases, tables, schemas, partitions) used by Athena, Redshift Spectrum, EMR and Lake Formation.
-- **Crawlers**: scan data in S3 or databases, infer schemas and create or update catalog tables.
-- **ETL jobs**: Spark (Python or Scala) or Python shell jobs that extract, transform and load. Glue Studio and Glue DataBrew offer visual and no-code preparation. Job bookmarks track processed data so a job only reads new data.
-- **Workflows and triggers**, and **Glue Data Quality** rules.
-
-Use Glue for serverless ETL and cataloging. Use EMR for more control of Spark, Hive and Presto frameworks and custom clusters.
-
-### Amazon Athena
-
-Athena runs standard SQL directly on data in S3 with no servers, using the Glue Data Catalog. You pay per data scanned, so Parquet, compression and partitions reduce cost dramatically. It supports federated queries to other sources, workgroups for cost control and CTAS (create table as select) to convert formats. Choose Athena for ad hoc and occasional queries over a lake.
-
-### Amazon Redshift
-
-Redshift is a columnar, massively parallel data warehouse for fast complex SQL and many concurrent users, with Redshift Serverless, **Spectrum** to query S3 data and materialized views. Choose it for repeated, performance-critical analytics and BI. Athena suits ad hoc and infrequent queries, Redshift suits heavy, frequent, high-concurrency reporting.
-
-### AWS Lake Formation
-
-Lake Formation builds and secures data lakes. It registers S3 locations, and gives **fine-grained permissions** (database, table, column, row and cell level) through a central grant model rather than writing S3 and IAM policies per team. It supports tag-based access control and cross-account sharing, and it enforces permissions for Athena, Redshift Spectrum, EMR and Glue. Data filters hide sensitive columns, such as customer email, from marketing.
-
-### Amazon EMR
-
-EMR runs Spark, Hive, Presto and others at scale on clusters or serverless. Choose it for large custom processing, machine learning preparation and when you must tune the framework. Transient clusters save cost.
-
-### Visualization: Amazon Quick Suite and QuickSight
-
-Amazon Quick (the exam guide name; its business intelligence capability grew out of Amazon QuickSight) provides dashboards, embedded analytics and natural language queries, with data from Athena, Redshift, S3, RDS and others. **SPICE** is the in-memory engine for fast dashboards. Row-level security restricts what each viewer sees. Check the current name and features in the documentation when preparing.
-
-### Choosing
-
-| Need | Service |
-|---|---|
-| Catalog and serverless ETL | Glue |
-| Ad hoc SQL on S3 | Athena |
-| Heavy repeated BI queries, joins, many users | Redshift |
-| Large custom Spark, Hive, Presto | EMR |
-| Central permissions on a data lake | Lake Formation |
-| Dashboards and reports | Quick (QuickSight) |
-| Search and log analytics | OpenSearch Service |
-
-## How it works in practice
-
-Design for the retail chain:
-
-1. Land raw CSV in `s3://retail-lake/raw/sales/` through Firehose, DMS and DataSync, with SSE-KMS encryption and Block Public Access.
-2. Run a Glue crawler to register the raw table, then a Glue ETL job that converts CSV to partitioned Parquet in `curated/sales/`.
-3. Register the S3 location in Lake Formation. Grant the finance group access to the finance tables, and give marketing a data filter that excludes the `email` column.
-4. Analysts query with Athena through a workgroup with a per-query scan limit. Executive dashboards connect to Athena or Redshift Spectrum through Quick.
-5. Use S3 lifecycle rules to move raw data to cheaper classes after 90 days.
-
-CTAS to convert format with Athena:
+The Athena guide's [CTAS format and compression example](https://docs.aws.amazon.com/athena/latest/ug/ctas-examples.html) writes a derived table as Parquet with Snappy compression. This adaptation selects one day from a hypothetical raw sales table and projects a subset of data for a training export. The source schema uses `sale_day` as a string partition column and `gross_amount` as a decimal. The training database `curated` and raw table `raw.sales_csv` must exist before running the query. Use an Athena workgroup and test identity with appropriate permissions in a real sandbox. The command creates a new catalog table and writes derived data to S3.
 
 ```sql
-CREATE TABLE curated.sales
-WITH (format = 'PARQUET', external_location = 's3://retail-lake/curated/sales/',
-      partitioned_by = ARRAY['year','month'], write_compression = 'SNAPPY') AS
-SELECT order_id, store_id, amount, email, year, month
-FROM raw.sales_csv;
+CREATE TABLE curated.sales_day_training
+WITH (
+  format = 'PARQUET',
+  write_compression = 'SNAPPY'
+) AS
+SELECT order_id, store_id, gross_amount, sale_day
+FROM raw.sales_csv
+WHERE sale_day = '2026-12-22';
 ```
 
-Cost check: a query over 1 TB of CSV scans 1 TB. After converting to Parquet and selecting three of twenty columns for one month of twelve, it may scan well under 1 percent of that.
+The example leaves out `external_location` to fit a workgroup with an enforced query result location. Athena derives the location of the new table from the configured query results location. When the workgroup allows a caller-specified CTAS destination, use an empty prefix. Athena will not overwrite data at an existing nonempty `external_location`. A failed operation can leave files behind, so review the destination or start a retry with a dedicated table and clean path. Keep output separate from raw files and ensure the result location itself follows the team's access and retention rules.
 
-```bash
-aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=arn:aws:iam::111122223333:role/finance \
-  --permissions SELECT --resource '{"Table":{"DatabaseName":"curated","Name":"sales"}}'
+Compare counts and gross totals using the same filter. Use a known input fixture with an order that has a zero amount and a corrected transaction. Verify decimal values exactly in the comparison. The following SELECT statements are read-only and can be adapted after CTAS succeeds.
+
+```sql
+SELECT COUNT(*) AS order_count, SUM(gross_amount) AS gross_total
+FROM raw.sales_csv WHERE sale_day = '2026-12-22';
+
+SELECT COUNT(*) AS order_count, SUM(gross_amount) AS gross_total
+FROM curated.sales_day_training;
 ```
 
-## Common pitfalls
+Record Athena's scanned bytes and elapsed time for equivalent queries before and after the conversion. Do not compare a full-year raw scan with a single-day curated query as the only evidence for a format improvement. First compare equivalent data filters and projected columns, then measure the additional effect of partition elimination. A dashboard could read pre-aggregated sales totals, which changes both the query work and the freshness of the reported data. Record when the aggregate refreshes and what happens if an input arrives after the processing cutoff.
 
-- **Leaving data in CSV.** Convert to compressed, partitioned Parquet.
-- **Over-partitioning.** Millions of tiny partitions slow queries. Partition by columns that queries filter on.
-- **Managing access with a bucket policy per team.** Use Lake Formation for column and row control.
-- **Running a crawler on a huge bucket on every query.** Schedule it and use partition projection where suitable.
-- **Using Redshift for rare queries.** Athena costs nothing when idle.
-- **Forgetting to secure the lake.** Encrypt, block public access, log access and apply least privilege.
+Suppose a training fixture has two transactions for store S-05 that total 125.00, a third that was corrected to 0.00 and one transaction for store S-09. A total across both stores can look right even when one transaction is in the wrong store. Compare counts and decimal sums grouped by store, check one known order ID and inspect the schema change record. If one file is missing from the source, record that discrepancy separately from a transformation error. This gives the analyst a reproducible way to decide whether to publish a report or wait for the missing data.
 
-## Exam focus
+## Apply access controls where the data can be read
 
-- Build a data lake with S3, Glue Data Catalog, Lake Formation and Athena.
-- Transform data between formats, such as CSV to Parquet, with Glue or Athena CTAS.
-- Choose Athena, Redshift, EMR or Glue for the job.
-- Secure the lake with column and row level permissions.
-- Choose a visualization approach and secure it with row-level security.
+Lake Formation can apply fine-grained permissions for supported services and access paths using Glue Data Catalog metadata. Register sources as required and grant only the needed table, column or data filter access. Check hybrid access mode if the team is transitioning an existing IAM-based setup. Permissions on the raw S3 location and the Athena query result bucket still need review because a user may otherwise read files outside the intended governed query path.
 
-## Summary
+For the finance and marketing check, use distinct test identities with the roles the teams actually have. The finance identity can query the transaction data it requires. The marketing identity can query the curated totals and should receive a denied result when it attempts an operation outside its approved access. Verify that a denied raw query has no newly written output accessible to the test identity. Use synthetic customer records and keep protected columns out of the training export. Document what the test identity can query at the semantic layer and what S3 prefixes it can access directly.
 
-- A data lake keeps raw and curated data in S3 with separate services for each task.
-- Columnar compressed formats and partitions cut query cost and time.
-- Glue catalogs and transforms. Athena queries S3 serverlessly. Redshift serves heavy BI.
-- Lake Formation centralizes fine-grained permissions.
-- EMR serves large custom processing.
-- Quick (QuickSight) provides dashboards, with row-level security for viewers.
+AWS Quick Sight is the business intelligence capability of AWS Quick. Earlier material uses the name Amazon QuickSight. For a dashboard, set the dataset and viewer permissions and verify the access controls supported by the chosen sharing and data configuration. Check rows shown to an authorized finance viewer and to a marketing viewer, and confirm the dashboard's sources follow the same data boundaries. When using an imported dataset, measure refresh delay separately from the query performance of the source.
+
+Keep the analyst's intended read operation in the acceptance record. For example, finance may confirm one order ID and compare the gross daily total, while marketing compares sales counts by store. Capture the dashboard refresh time next to the Athena execution time. Consumers can then tie the number to a specific approved data snapshot.
+
+:::exam-lens Match the service to its role in the lake
+Use Glue to catalog and transform data, Athena for SQL over supported data sources, and Redshift when the analytics workload warrants a warehouse. Lake Formation can apply permissions for the supported cataloged data paths. Compare both query cost and access results before considering the data-lake change complete.
+:::

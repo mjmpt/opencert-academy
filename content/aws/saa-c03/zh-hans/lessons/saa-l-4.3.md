@@ -35,7 +35,7 @@ summary: "通过选择合适的数据库引擎、DynamoDB 容量模式、Aurora 
 
 ### 关系型数据库选项
 
-- 使用 CloudWatch 和 Performance Insights **合理配置**实例规格。
+- 使用 CloudWatch 和 Database Insights **合理配置**实例规格。
 - RDS 和 Aurora 的**预留实例（Reserved Instances）**为 1 年或 3 年的稳定使用提供折扣。
 - **Aurora Serverless v2** 以细粒度的 Aurora 容量单位（ACU）在最小值和最大值之间伸缩容量，让您按实际用量付费。适合波动负载和开发负载。
 - **只读副本（Read replicas）**可分担读取流量以便缩小主实例；但副本会产生费用，因此仅在存在真实读取负载时添加。
@@ -52,7 +52,7 @@ summary: "通过选择合适的数据库引擎、DynamoDB 容量模式、Aurora 
 
 ```text
 主 RDS PostgreSQL (db.r6g.4xlarge，CPU 20%)：
-  - Performance Insights：月末报表导致峰值
+  - Database Insights：月末报表导致峰值
   - 为报表添加一个只读副本；将 BI 工具指向该副本
   - 经测试后将主实例合理缩容至 db.r6g.2xlarge；为主实例购买 1 年期 RI
 DynamoDB 会话表（全天候 24/7 按峰值预置）：

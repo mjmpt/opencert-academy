@@ -2,7 +2,7 @@
 id: saa-l-3.5b
 exam: saa-c03
 lang: zh-hant
-title: "資料湖、轉換與分析：S3、Glue、Lake Formation、Athena、EMR 與 QuickSight"
+title: "資料湖、轉換與分析：S3、Glue、Lake Formation、Athena、EMR 與 AWS Quick Sight"
 summary: "建置並保護資料湖安全、在不同格式之間轉換資料，以及選擇查詢與視覺化服務。"
 ---
 
@@ -47,9 +47,9 @@ Lake Formation 負責建置並保護資料湖。它會註冊 S3 位置，並透�
 
 EMR 在叢集或無伺服器環境上大規模執行 Spark、Hive、Presto 等框架。當您需要大型自訂處理、機器學習資料準備以及微調框架時，請選擇它。暫時性叢集（transient clusters）可節省成本。
 
-### 視覺化：Amazon Quick Suite 與 QuickSight
+### 視覺化：AWS Quick Sight
 
-Amazon Quick（考試指南名稱；其商業智慧功能源自 Amazon QuickSight）提供儀表板、嵌入式分析與自然語言查詢，資料來源涵蓋 Athena、Redshift、S3、RDS 等。**SPICE** 是用於快速儀表板的記憶體內引擎。列層級安全性（row-level security）可限制每位檢視者看到的內容。準備考試時，請在文件中確認最新的名稱與功能。
+AWS Quick Sight 是 AWS Quick 的商業智慧功能，舊稱 Amazon QuickSight。它提供儀表板和嵌入式分析。SPICE 是記憶體內引擎。請確認資料集權限和檢視者的存取範圍。
 
 ### 服務選擇
 
@@ -60,7 +60,7 @@ Amazon Quick（考試指南名稱；其商業智慧功能源自 Amazon QuickSigh
 | 繁重且重複的 BI 查詢、聯結、大量使用者 | Redshift |
 | 大型自訂 Spark、Hive、Presto | EMR |
 | 資料湖上的集中式權限 | Lake Formation |
-| 儀表板與報表 | Quick (QuickSight) |
+| 儀表板與報表 | AWS Quick Sight |
 | 搜尋與日誌分析 | OpenSearch Service |
 
 ## 實務運作方式
@@ -114,4 +114,4 @@ aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=arn:
 - Glue 負責編目與轉換。Athena 以無伺服器方式查詢 S3。Redshift 服務繁重的 BI 工作負載。
 - Lake Formation 集中管理細粒度權限。
 - EMR 適用於大型自訂處理。
-- Quick (QuickSight) 提供儀表板，並為檢視者提供列層級安全性。
+- AWS Quick Sight 提供儀表板，並為檢視者提供列層級安全性。

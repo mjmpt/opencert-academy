@@ -2,7 +2,7 @@
 id: saa-l-3.5b
 exam: saa-c03
 lang: ko
-title: "데이터 레이크, 변환 및 분석: S3, Glue, Lake Formation, Athena, EMR 및 QuickSight"
+title: "데이터 레이크, 변환 및 분석: S3, Glue, Lake Formation, Athena, EMR 및 AWS Quick Sight"
 summary: "데이터 레이크를 구축하고 보호하며, 형식 간 데이터를 변환하고, 쿼리 및 시각화 서비스를 선택합니다."
 ---
 
@@ -47,9 +47,9 @@ Lake Formation은 데이터 레이크를 구축하고 보호합니다. S3 위치
 
 EMR은 클러스터 또는 서버리스에서 대규모로 Spark, Hive, Presto 등을 실행합니다. 대규모 사용자 지정 처리, 기계 학습 준비 및 프레임워크 튜닝이 필요할 때 선택합니다. 일시적(transient) 클러스터는 비용을 절감합니다.
 
-### 시각화: Amazon Quick Suite 및 QuickSight
+### 시각화: AWS Quick Sight
 
-Amazon Quick(시험 안내서 명칭으로, 비즈니스 인텔리전스 기능은 Amazon QuickSight에서 발전함)은 Athena, Redshift, S3, RDS 등의 데이터를 사용하여 대시보드, 임베디드 분석 및 자연어 쿼리를 제공합니다. **SPICE**는 빠른 대시보드를 위한 인메모리 엔진입니다. 행 수준 보안(Row-level security)은 각 뷰어가 보는 데이터를 제한합니다. 시험 준비 시 문서에서 최신 명칭과 기능을 확인하십시오.
+AWS Quick Sight는 AWS Quick의 비즈니스 인텔리전스 기능으로, 이전 이름은 Amazon QuickSight입니다. 대시보드와 임베디드 분석을 제공합니다. SPICE는 인메모리 엔진입니다. 데이터세트 권한과 뷰어의 액세스를 확인합니다.
 
 ### 서비스 선택
 
@@ -60,7 +60,7 @@ Amazon Quick(시험 안내서 명칭으로, 비즈니스 인텔리전스 기능�
 | 무겁고 반복적인 BI 쿼리, 조인, 다수 사용자 | Redshift |
 | 대규모 사용자 지정 Spark, Hive, Presto | EMR |
 | 데이터 레이크에 대한 중앙 권한 관리 | Lake Formation |
-| 대시보드 및 보고서 | Quick (QuickSight) |
+| 대시보드 및 보고서 | AWS Quick Sight |
 | 검색 및 로그 분석 | OpenSearch Service |
 
 ## 실무 작동 방식
@@ -114,4 +114,4 @@ aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=arn:
 - Glue는 카탈로그 작성 및 변환을 수행합니다. Athena는 서버리스로 S3를 쿼리합니다. Redshift는 무거운 BI를 처리합니다.
 - Lake Formation은 세분화된 권한을 중앙 집중화합니다.
 - EMR은 대규모 사용자 지정 처리를 수행합니다.
-- Quick(QuickSight)은 뷰어에 대한 행 수준 보안과 함께 대시보드를 제공합니다.
+- AWS Quick Sight은 뷰어에 대한 행 수준 보안과 함께 대시보드를 제공합니다.

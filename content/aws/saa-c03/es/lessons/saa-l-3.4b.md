@@ -33,7 +33,7 @@ Para el backend del sitio de marketing, un ALB con enrutamiento por ruta es lo a
 
 ### Site-to-Site VPN
 
-AWS Site-to-Site VPN crea túneles IPsec sobre internet entre su red y una puerta de enlace privada virtual o un transit gateway. Cada conexión tiene dos túneles en AZ distintas para la redundancia. Es rápida de configurar y de bajo coste. El rendimiento está limitado por túnel (un túnel estándar hasta unos 1,25 Gbps), y la calidad depende de internet. Con un transit gateway, el **enrutamiento multitrayecto de igual coste (ECMP)** puede agregar varios túneles para más ancho de banda. El enrutamiento usa BGP (dinámico) o rutas estáticas. **VPN acelerada** envía el túnel a través de las ubicaciones de borde de Global Accelerator para un mejor rendimiento. **AWS Client VPN** es una VPN gestionada para usuarios individuales.
+AWS Site-to-Site VPN crea túneles IPsec sobre internet entre su red y una puerta de enlace privada virtual o un transit gateway. Cada conexión tiene dos túneles en AZ distintas para la redundancia. Es rápida de configurar y de bajo coste. El rendimiento está limitado por túnel (un túnel estándar hasta unos 1,25 Gbps), y la calidad depende de internet. Con un transit gateway, el **enrutamiento multitrayecto de igual coste (ECMP)** puede agregar varios túneles para más ancho de banda. El enrutamiento usa BGP (dinámico) o rutas estáticas. **VPN acelerada** envía el túnel a través de las ubicaciones de borde de Global Accelerator para un mejor rendimiento. **AWS Client VPN** es una VPN gestionada para usuarios individuales. En conexiones mediante Transit Gateway o AWS Cloud WAN, un túnel Large Bandwidth Tunnel compatible admite hasta 5 Gbps. Compruebe el rendimiento real del enlace.
 
 ### AWS Direct Connect
 
@@ -47,7 +47,7 @@ Una **puerta de enlace de Direct Connect** se conecta a VPC de varias Regiones. 
 
 | Opción | Tiempo de configuración | Ancho de banda | Constancia | Cifrado |
 |---|---|---|---|---|
-| Site-to-Site VPN | Minutos a horas | Hasta unos 1,25 Gbps por túnel | Variable (internet) | IPsec |
+| Site-to-Site VPN | Minutos a horas | Hasta 1,25 Gbps por túnel estándar o 5 Gbps por Large Bandwidth Tunnel compatible | Variable (internet) | IPsec |
 | Direct Connect | Semanas | De 1 a 100 Gbps por conexión | Constante | Opcional (MACsec o VPN) |
 | VPN sobre Direct Connect | Semanas | Límites por túnel | Constante | IPsec |
 
