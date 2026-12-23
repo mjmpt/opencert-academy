@@ -22,7 +22,7 @@ summary: "Amazon Bedrock 모델 호출 로깅, CloudTrail 관리 및 데이터 �
 - **권한과 암호화**: S3 버킷은 버킷 ACL을 비활성화해야 하며, `aws:SourceAccount` 및 `aws:SourceArn` 조건으로 범위를 지정하여 `bedrock.amazonaws.com`에 `s3:PutObject`를 부여해야 합니다(SSE-KMS를 사용하는 경우 KMS 키에 대한 `kms:GenerateDataKey`도 필요합니다). CloudWatch Logs에는 `bedrock.amazonaws.com`이 신뢰하고 `logs:CreateLogStream` 및 `logs:PutLogEvents` 권한을 가진 IAM 역할이 필요합니다.
 - **모달리티 선택과 100 KB 페이로드 분할**: 기록할 모달리티(`Text`, `Image`, `Embedding`, `Video`)를 선택합니다. CloudWatch Logs와 S3는 각 `ModelInvocationLog` 항목 안에 최대 100 KB의 JSON 본문을 인라인으로 기록합니다. 이미지와 같은 바이너리 페이로드와 100 KB를 넘는 JSON 본문은 S3 `data` 접두사 아래 별도 객체로 업로드됩니다(따라서 큰 데이터나 바이너리 이미지 출력에는 S3 대상이 필요합니다).
 
-모든 로그 항목은 `ModelInvocationLog` JSON 스키마를 따르며, `timestamp`, `accountId`, `region`, `requestId`, `operation`, `modelId`, `identity.arn`(IAM 또는 STS 호출자 ARN이 자동으로 채워짐), `input.inputBodyJson`, `input.inputTokenCount`, `output.outputBodyJson`, `output.outputTokenCount`, 그리고 호출자가 제공하는 선택적 `requestMetadata` 키-값 쌍을 기록합니다. CloudWatch Logs Insights에서 `identity.arn`으로 그룹화하여 로그를 직접 조회하거나, Amazon Athena, S3 Select 또는 AWS Glue ETL을 사용하여 gzip 압축된 S3 JSON 배치를 쿼리할 수 있습니다.
+모든 로그 항목은 `ModelInvocationLog` JSON 스키마를 따르며, `timestamp`, `accountId`, `region`, `requestId`, `operation`, `modelId`, `identity.arn`(IAM 또는 STS 호출자 ARN이 자동으로 채워짐), `input.inputBodyJson`, `input.inputTokenCount`, `output.outputBodyJson`, `output.outputTokenCount`, 그리고 호출자가 제공하는 선택적 `requestMetadata` 키-값 쌍을 기록합니다. CloudWatch Logs Insights에서 `identity.arn`으로 그룹화하여 로그를 직접 조회하거나, Amazon Athena 또는 AWS Glue ETL을 사용하여 gzip 압축된 S3 JSON 배치를 쿼리할 수 있습니다.
 
 ### CloudTrail 관리 이벤트, 데이터 이벤트 및 스트림 완료 이벤트
 

@@ -12,6 +12,18 @@ sources:
     title: "Sharing objects with presigned URLs (Amazon S3)"
     checked: 2026-12-13
     expect: ["presigned"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html
+    title: "Amazon S3 multipart upload limits (Amazon S3)"
+    checked: 2026-12-23
+    expect: ["48.8 TiB", "maximum object size"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
+    title: "GetObject byte ranges (Amazon S3 API Reference)"
+    checked: 2026-12-23
+    expect: ["specified byte range"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects.html
+    title: "Querying data in place with Amazon S3 Select (Amazon S3)"
+    checked: 2026-12-23
+    expect: ["no longer available to new customers"]
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
     title: "Managing the lifecycle of objects (Amazon S3)"
     checked: 2026-12-13
@@ -56,12 +68,12 @@ A document portal lets users upload contracts of up to 2 GB, share a download li
 S3 stores **objects** (data plus metadata) in **buckets**, addressed by a **key**. There are no real folders, only keys with `/` in them. Strong read-after-write consistency applies to all operations.
 
 - **Presigned URLs**: a URL that carries a signature made with the credentials of the signer, so someone without AWS credentials can `GET` or `PUT` one object for a limited time. The URL is valid for the shorter of its configured expiry and the lifetime of the credentials that signed it. If you sign with a role's temporary credentials, the URL stops working when those credentials expire. A presigned URL is the standard way to let a browser **upload directly to S3**, so large files do not pass through your API or Lambda function (which have payload limits).
-- **Multipart upload**: splits a large object into parts uploaded in parallel and retried independently, then completed. Use it for large files (recommended from about 100 MB, required above 5 GB for a single `PUT`). The SDK transfer managers do it automatically (`upload_file` in boto3, `aws s3 cp` in the CLI). Incomplete uploads keep costing storage until aborted, so add a lifecycle rule to **abort incomplete multipart uploads**.
+- **Multipart upload** splits an object into parts that can be uploaded in parallel and retried individually. A single `PUT` accepts up to 5 GB. AWS lists a maximum object size of 48.8 TiB for multipart uploads. The SDK transfer managers can choose multipart automatically (`upload_file` in boto3, `aws s3 cp` in the CLI). Incomplete uploads keep costing storage until aborted, so configure an appropriate lifecycle rule to **abort incomplete multipart uploads**.
 - **Versioning**: when enabled on a bucket, every overwrite or delete keeps the old version. A delete adds a **delete marker** and the previous version can be restored. Versioning protects against accidental deletion and overwrite, and it is required for replication.
 - **Lifecycle rules**: automatically **transition** objects to cheaper storage classes (for example S3 Standard-IA, Glacier classes) after N days, **expire** them, expire old non-current versions and abort incomplete uploads.
 - **Event notifications**: S3 can send events (object created, removed) to Lambda, SQS, SNS or EventBridge, which starts processing when a file arrives.
 - **Encryption** is on by default (SSE-S3). SSE-KMS gives key control and an audit trail (see the security lessons).
-- **Select what you read**: `Range` header reads part of an object. S3 Select and similar features filter inside an object for some formats.
+- **Choose what you read.** `GetObject` with `Range` can read one byte range per request. S3 Select filters records inside a supported object and remains available to customers already using it.
 
 ### Relational databases: RDS and Aurora
 

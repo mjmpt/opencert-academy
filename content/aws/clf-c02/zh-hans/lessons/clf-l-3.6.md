@@ -43,7 +43,7 @@ summary: "对象存储、块存储与文件存储、S3 存储类与生命周期�
 
 ### Amazon EBS 与实例存储
 
-**Amazon Elastic Block Store (Amazon EBS)** 为 EC2 实例提供块存储卷。每个卷位于单个 Availability Zone 内，并附加到同一可用区的实例上。实例停止时，卷上的数据不会丢失。**快照（Snapshots）**是卷的时间点备份，由 AWS 存储，您也可以将其复制到其他 Region。卷类型在性能和价格上各有侧重，从通用型 SSD 到适用于高要求数据库的预置 IOPS SSD。
+**Amazon Elastic Block Store (Amazon EBS)** 为 EC2 实例提供块存储卷。Single-AZ 卷附加到同一可用区内的 EC2 实例。EBS Multi-AZ 可以把符合条件的 gp3 和 io2 卷同步复制到同一区域内的第二个可用区。备用副本在故障转移之后才能处理读写。实例停止时，卷上的数据不会丢失。**快照（Snapshots）**是卷的时间点备份，由 AWS 存储，您也可以将其复制到其他 Region。卷类型在性能和价格上各有侧重，从通用型 SSD 到适用于高要求数据库的预置 IOPS SSD。
 
 **实例存储（Instance store）** 是物理附加在宿主机上的临时磁盘。实例停止或终止时，其上的数据会丢失。请仅将其用于缓存和临时草稿数据。
 

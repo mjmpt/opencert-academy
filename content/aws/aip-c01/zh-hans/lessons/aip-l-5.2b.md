@@ -41,7 +41,7 @@ summary: "诊断检索分块异常、测试知识库查询、借助护栏跟踪�
 
 日志可以发布到 CloudWatch Logs、Amazon S3，或两者同时发布，前提是目标位于同一账户和同一区域。CloudWatch Logs 事件和 S3 经 gzip 压缩的 JSON 批次，会以内联方式存储最多 100 KB 的 JSON 正文；图像等二进制负载，或超过 100 KB 的 JSON 正文，则会作为独立对象上传到 S3 的 data 前缀下，并在日志条目中附带引用。S3 存储桶需要禁用 ACL，以使针对 `bedrock.amazonaws.com` 的存储桶策略（`s3:PutObject`，若使用 SSE-KMS 还需 `kms:GenerateDataKey`）生效；而 CloudWatch Logs 则需要一个授予 `logs:CreateLogStream` 和 `logs:PutLogEvents` 权限的服务角色。
 
-每条 `ModelInvocationLog` 记录（`schemaVersion` 为 `"1.0"`）都包含 `timestamp`、`requestId`、`operation`、`modelId`、`identity.arn`、可选的调用方提供的 `requestMetadata`、`input.inputBodyJson`、`input.inputTokenCount`、`output.outputBodyJson` 和 `output.outputTokenCount`。通过 CloudWatch Logs Insights 查询（按 `identity.arn` 分组或按令牌计数过滤），或借助 Amazon Athena 与 S3 Select 分析 S3 对象，可以发现格式错误的提示词、缺失的上下文或异常的调用方流量。
+每条 `ModelInvocationLog` 记录（`schemaVersion` 为 `"1.0"`）都包含 `timestamp`、`requestId`、`operation`、`modelId`、`identity.arn`、可选的调用方提供的 `requestMetadata`、`input.inputBodyJson`、`input.inputTokenCount`、`output.outputBodyJson` 和 `output.outputTokenCount`。通过 CloudWatch Logs Insights 查询（按 `identity.arn` 分组或按令牌计数过滤），或借助 Amazon Athena 分析 S3 对象，可以发现格式错误的提示词、缺失的上下文或异常的调用方流量。
 
 ## 实践运作方式
 
