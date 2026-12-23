@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Competing priorities stretch focus and commitment
 A subscription company is improving its account recovery flow after customers report that support calls take too long. During Sprint Planning, the Product Owner proposes a broad rewrite, while Developers believe a smaller change can test the main assumption. A sales leader also requests that the team add an unrelated promotion before the quarter ends. The team must preserve a useful focus while respecting new information and making a realistic plan together.
+:::
 
-## What you need to know
+## Balance all five Scrum values in daily choices
 
 ### Values can pull in different directions
 
@@ -64,7 +64,7 @@ The values also help a team respond to failure. Blaming the person who made a mi
 | Technical risk is disputed | Respect, Courage, Focus | Inspect the risk and test the smallest useful assumption |
 | A mistake recurs | Openness, Respect, Commitment | Examine conditions and follow through on an improvement |
 
-## How it works in practice
+## Keep self-management anchored to team purpose
 
 The account recovery team reviews support tickets and finds that customers most often fail at a confusing identity verification step. The Product Owner suggests rewriting the whole flow. Developers propose changing the wording and adding a clearer retry path first, then observing completion rates. The sales leader's promotion request is acknowledged, but the team asks the Product Owner to evaluate it against the current Product Goal and Product Backlog order.
 
@@ -85,25 +85,29 @@ Accountability: Who owns the decision and the next inspection?
 
 This structure is a practical aid, not a prescribed Scrum event or required template. It reminds participants to connect opinions with an outcome and evidence. It also makes clear when the conversation needs a Product Owner decision about value and ordering, or a Developers' decision about their plan and implementation. The Scrum Master can facilitate the discussion without taking the decision away from those accountabilities.
 
-## Common pitfalls
+:::predict Why can extreme focus without openness hurt a Scrum Team during a Sprint?
+If Developers keep heads down on planned tasks while hiding emerging blockers or changing evidence, the team loses its ability to adapt together.
+:::
 
+:::warning Avoid weaponizing one value against another
 - **Treating a value as a trump card.** Explain how the choice supports several values and the Scrum goal.
 - **Assuming self-management means no stakeholder input.** Make decisions visible and invite useful context while the team manages its work.
 - **Equating commitment with fixed scope.** Preserve the Sprint Goal and negotiate scope when learning changes the plan.
 - **Resolving disagreement by rank.** Clarify evidence, assumptions, and who owns the decision.
 - **Turning every retrospective idea into policy.** Choose an improvement, then inspect whether it helped.
+:::
 
-## Exam focus
-
+:::exam-lens Weigh focus, openness, courage, respect, and commitment together
 - Apply more than one Scrum value to a realistic team decision.
 - Identify the boundary between Product Owner and Developers' accountabilities.
 - Distinguish commitment to the Sprint Goal from fixed output.
 - Choose an open, respectful response to disagreement and new risk.
 
-## Summary
+Key takeaways:
 
 - Values guide behavior together and can be balanced in difficult choices.
 - Self-management gives the team authority over how it organizes work within Scrum accountabilities.
 - The Product Owner orders work; Developers create and adapt the Sprint plan.
 - New evidence can change scope while the Sprint Goal remains the focus.
 - A useful improvement is specific enough to inspect for effect later.
+:::

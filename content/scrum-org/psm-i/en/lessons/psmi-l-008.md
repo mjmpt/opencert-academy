@@ -34,13 +34,13 @@ status: draft
 exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
 ---
 
-## Scenario
-
+:::brief Stakeholder evidence reshapes the next Sprint plan
 A civic technology team receives a request from a neighborhood association to prioritize a dashboard feature. A finance director separately asks for a billing export, while customer support reports that users abandon the current renewal flow. The Scrum Team has one Product Owner, and stakeholders are unsure how their input reaches decisions. At the same time, a senior manager wants to estimate a release date from a fixed feature list. The team needs a transparent route from stakeholder evidence to product decisions and a responsible forecast.
+:::
 
-## What you need to know
+## Connect Sprint Review feedback to Product Backlog adaptation
 
-A product has a clear goal, stakeholders, and users, and its value is measurable. The Product Goal describes a future product state for the Scrum Team. It resides in the Product Backlog. The rest of the Product Backlog emerges to define what will fulfill that goal. The team should not confuse a list of requested features with a product goal. A goal provides direction for evaluating requests and learning.
+A product has a clear goal, stakeholders, and users, and its value is measurable. The Product Goal describes a future product state for the Scrum Team. Capture the goal in the Product Backlog. The other backlog items evolve as the team learns what work will achieve it. The team should not confuse a list of requested features with a product goal. A goal provides direction for evaluating requests and learning.
 
 The Product Backlog evolves as the team learns what can improve the product, and its ordering makes current priorities visible. It is the team's shared source for product work. The Product Owner continues to own its effective management: communicating the Product Goal, clarifying and ordering items, and keeping the backlog transparent and understood. The Product Owner may delegate tasks such as drafting items, but not that accountability. Stakeholders can influence choices with evidence and context; they do not create separate queues of binding work for the team.
 
@@ -54,7 +54,16 @@ Stakeholder collaboration is not limited to a presentation at the end of the Spr
 
 A useful stakeholder conversation starts with the problem and evidence. Ask who experiences it, how often, what outcome would improve, and what constraints apply. Then make the resulting backlog item understandable and place it in an order that reflects the Product Goal and value. The next Increment can test an assumption. If the dashboard feature does not improve the outcome, the team can learn before investing in a larger release. This is empirical product management: transparent work, inspection of results, and adaptation based on what is observed.
 
-## How it works in practice
+## Compare Sprint Review and Sprint Retrospective purposes
+
+| Situation | Scrum interpretation | Practical next step |
+|---|---|---|
+| Several stakeholders request competing features | Product Owner orders one Product Backlog | Make value evidence and ordering transparent |
+| An item is too large or unclear | Ongoing refinement | Improve description and split toward work that can be Done in one Sprint |
+| Sprint outcome changes understanding | Sprint Review | Inspect results and adjust future backlog decisions |
+| Leaders ask for a release date | Evidence-based forecast | State assumptions and update from observed results |
+
+## Turn live stakeholder observations into updated plans
 
 For the civic dashboard, the Product Owner first clarifies the Product Goal, for example, “Residents can resolve a service request without calling city staff.” The neighborhood association’s dashboard request, the finance export, and support’s renewal-flow evidence are considered in that context. The Product Owner makes an ordering decision and communicates it. Stakeholders can explain urgency and evidence, but an executive does not maintain a second mandatory backlog for the Scrum Team.
 
@@ -72,36 +81,31 @@ For a release forecast, show the assumptions: current ordering, recent delivery 
 
 A forecast should help stakeholders make decisions. If confidence is low, state what information is missing and what the next inspection point may reveal. Avoid hiding uncertainty behind a precise date or promising a fixed list before validating value. Scrum requires empirical decisions and transparent artifacts.
 
-## Comparison
+:::predict Who attends the Sprint Review, and why is it more than a slide presentation?
+The Scrum Team and key stakeholders attend to inspect the Sprint outcome and changes in the environment so they can collaboratively adapt the Product Backlog.
+:::
 
-| Situation | Scrum interpretation | Practical next step |
-|---|---|---|
-| Several stakeholders request competing features | Product Owner orders one Product Backlog | Make value evidence and ordering transparent |
-| An item is too large or unclear | Ongoing refinement | Improve description and split toward work that can be Done in one Sprint |
-| Sprint outcome changes understanding | Sprint Review | Inspect results and adjust future backlog decisions |
-| Leaders ask for a release date | Evidence-based forecast | State assumptions and update from observed results |
-
-## Common pitfalls
-
+:::warning Avoid treating Sprint Review as a one-way demo meeting
 - **Treating the Product Backlog as a stakeholder voting queue.** The Product Owner is accountable for ordering it, while stakeholders provide evidence and influence.
 - **Confusing a feature list with Product Goal.** The goal describes a future product state that guides planning.
 - **Assuming refinement is a formal event.** It is ongoing activity; Scrum prescribes no fixed cadence or item template.
 - **Letting managers size Developers’ work.** Developers who perform the work are responsible for sizing.
 - **Calling a forecast a guarantee.** Forecasts depend on what is known, past performance, capacity, and assumptions.
 - **Using Review as a presentation only.** Stakeholders and the Scrum Team use outcomes and changed conditions to agree on next steps.
+:::
 
-## Exam focus
-
+:::exam-lens Separate product inspection from team-process improvement
 - Explain how stakeholder evidence informs Product Backlog ordering.
 - Identify the Product Goal as the commitment of the Product Backlog.
 - Distinguish refinement from Sprint Planning and describe when items are ready for selection.
 - Explain why Developers size work they will perform.
 - Use Review outcomes and observed performance to adapt a forecast.
 
-## Summary
+Key takeaways:
 
 - The Product Backlog is the ordered, emergent source of Scrum Team work.
 - The Product Owner retains ownership for its management and ordering.
 - Refinement increases item transparency as ongoing work.
 - Reviews inspect outcomes and support future adaptation.
 - Forecasts should expose assumptions and change as evidence changes.
+:::

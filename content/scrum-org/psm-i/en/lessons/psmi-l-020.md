@@ -32,11 +32,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Conflicting stakeholder requests pull the roadmap apart
 A public benefits team releases a new application status page. At Sprint Review, case workers praise the faster view, applicants report that the labels are unclear, and the call center says the page omits appeals. A director asks the Scrum Master to collect one agreed requirement before the next Sprint.
+:::
 
-## What you need to know
+## Engage stakeholders to strengthen product decisions
 
 ### Stakeholders inform product choices
 
@@ -52,7 +52,7 @@ The Sprint Review gives the Scrum Team and key stakeholders a chance to examine 
 
 A useful review makes the Increment available for inspection and invites concrete feedback. “Do you like it?” often yields polite approval. Better prompts connect to observable work: “Can an applicant identify whether a document is still needed?” or “Which status wording led to a call?” If a stakeholder has no direct product access, use a representative flow or evidence from real operations while protecting private information. The purpose is to learn, not to stage a performance.
 
-Not every request should change the current Sprint. During a Sprint, no changes are made that would endanger the Sprint Goal. Scope may be clarified and renegotiated with the Product Owner as more is learned. A newly discovered issue can be discussed promptly. The Scrum Team considers whether it changes the Sprint Goal, how to respond, and what belongs in the Product Backlog. Only the Product Owner can cancel a Sprint, and only when its goal becomes obsolete.
+Not every request should change the current Sprint. While the Sprint runs, protect its goal. Developers and the Product Owner can agree on a scope change when evidence changes what work will support that goal. A newly discovered issue can be discussed promptly. The Scrum Team considers whether it changes the Sprint Goal, how to respond, and what belongs in the Product Backlog. Only the Product Owner can cancel a Sprint, and only when its goal becomes obsolete.
 
 ### Make collaboration accessible and purposeful
 
@@ -68,7 +68,7 @@ The Product Owner is one person, not a committee. Multiple stakeholders can expl
 | One stakeholder dominates | Invite missing user and operational perspectives | Scrum does not prescribe one research technique |
 | Sprint concern appears mid-cycle | Discuss impact on Sprint Goal with Product Owner | Scope may be renegotiated without endangering the goal |
 
-## How it works in practice
+## Keep Sprint Review collaboration focused and accessible
 
 For the benefits status page, the Scrum Master first clarifies the director’s request: “one agreed requirement” could hide meaningful differences in applicant, case worker, and compliance needs. The Scrum Master helps arrange a short session with representatives, but does not ask them to vote on the backlog. The Product Owner participates to understand outcomes and make product choices.
 
@@ -89,25 +89,29 @@ The outcome and question invite learning rather than dictate a design. The secur
 
 If the missing appeals information is found during an active Sprint, first inspect whether it endangers the Sprint Goal. The Product Owner and Developers can clarify or renegotiate scope while preserving the goal. The Scrum Master can facilitate the conversation and remove an organizational barrier, such as a blocked compliance contact. If the goal is obsolete, the Product Owner may cancel the Sprint. A stakeholder cannot cancel it by issuing a new request.
 
-## Common pitfalls
+:::predict Two executives give conflicting priorities during a Sprint Review. Who makes the final ordering decision for the Product Backlog?
+The Product Owner is accountable for effective Product Backlog management, including ordering items to maximize product value, informed by stakeholder input.
+:::
 
+:::warning Avoid letting the loudest stakeholder override backlog ordering
 - **Using Sprint Review as a demo and approval meeting.** Use the event to inspect outcomes with stakeholders and consider adaptations.
 - **Taking a requested solution at face value.** Understand the need and evidence before deciding what product change is useful.
 - **Letting a stakeholder direct Developers.** Stakeholders provide input; the Product Owner manages and orders the backlog.
 - **Promising a date during feedback.** Explain the next decision and let the team forecast through its Scrum work.
 - **Changing Sprint scope without considering the goal.** Clarify or renegotiate scope with the Product Owner while protecting the Sprint Goal.
+:::
 
-## Exam focus
-
+:::exam-lens Distinguish stakeholder input from Product Owner accountability
 - Explain how stakeholders and customers contribute evidence and feedback.
 - Identify Sprint Review as a collaborative inspection and adaptation event.
 - Distinguish the Scrum Master’s facilitation from the Product Owner’s accountability.
 - Decide how new information affects the Product Backlog and, during a Sprint, the Sprint Goal.
 
-## Summary
+Key takeaways:
 
 - Stakeholders bring distinct user, operational, governance, and business perspectives.
 - Product decisions use evidence about outcomes, not popularity votes.
 - Sprint Review inspects results and context and supports future adaptation.
 - The Product Owner retains ownership for backlog choices; the Scrum Master facilitates collaboration.
 - During a Sprint, discuss new information while protecting the Sprint Goal.
+:::

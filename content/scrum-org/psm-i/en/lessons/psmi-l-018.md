@@ -30,16 +30,16 @@ status: draft
 exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
 ---
 
-## Scenario
-
+:::brief Feature count climbs while customer outcomes stall
 A regional clinic network funds a patient appointment portal, but its backlog is dominated by requests from department heads. Usage has grown while missed appointments have not changed. The Product Owner needs to inspect whether the product is creating the intended value and decide what evidence should guide the next backlog choices.
+:::
 
-## What you need to know
+## Distinguish product outputs from measurable outcomes
 
 ### Value is a product decision informed by evidence
 A product exists to provide value to users and the organization. Scrum.org’s Professional Scrum Competencies describes a product as having a clear goal, stakeholders, and users, with value that is measurable. Managing value therefore starts with understanding who benefits and what change the product is intended to create. A large feature count or high activity metric does not by itself prove that users or the organization are better off.
 
-The Product Owner is accountable for maximizing the value of the product resulting from the work of the Scrum Team. That accountability includes developing and explicitly communicating the Product Goal, creating and communicating Product Backlog items, and ordering the backlog. The Product Owner may delegate work but remains accountable. Stakeholders contribute knowledge and feedback. They do not each own a separate product direction or dictate the Developers’ daily work.
+The Product Owner is accountable for obtaining the greatest product value from the Scrum Team’s work. That accountability includes developing and explicitly communicating the Product Goal, creating and communicating Product Backlog items, and ordering the backlog. The Product Owner may delegate work but remains accountable. Stakeholders contribute knowledge and feedback. They do not each own a separate product direction or dictate the Developers’ daily work.
 
 ### Distinguish outputs from outcomes
 An output is something produced, such as a reminder feature. An outcome is a change in behavior or condition, such as fewer missed appointments. A metric can help assess an outcome, but selecting the wrong measure can distort decisions. Discuss how the measure is collected and who may be missing from it. Data quality and access patterns affect the confidence you can place in a trend. Portal logins might increase while appointment attendance stays flat. The team should ask whether the metric is connected to the Product Goal and whether it can be interpreted alongside user and operational evidence.
@@ -56,7 +56,7 @@ Value can take time to appear. A release may need adoption, training, or operati
 
 For the clinic portal, the team could segment missed appointments by appointment type and compare the period before and after a reminder change, while checking for changes in clinic capacity or policy. This is not a controlled scientific proof. It is better evidence than counting shipped reminders alone. Patient interviews can explain why a quantitative trend changed or did not. The Product Owner can then adapt backlog ordering, revise the Product Goal if needed, or stop investing in an intervention that does not help.
 
-## How it works in practice
+## Make value trade-offs explicit with evidence
 
 The Product Owner first clarifies the desired patient and clinic outcome. The clinic network wants patients to attend appointments or cancel early enough for another patient to use the slot. The Product Goal is expressed as a future state, not as a list of requested screens. Department heads identify constraints and high-impact patient groups. The team reviews current attendance and cancellation information, checking its definitions and limitations with clinic operations.
 
@@ -71,26 +71,30 @@ After release, the Product Owner inspects use and attendance data with stakehold
 | Outcome trend | A result changed over time | That the product change caused the result |
 | User conversation | Reasons, barriers, and context | How common each reason is across all users |
 
-## Common pitfalls
+:::predict A team delivers 20 percent more features this quarter, yet customer retention drops. Is the product delivering more value?
+Not necessarily. Output volume does not prove value; value must be inspected through real customer and business outcomes.
+:::
 
+:::warning Avoid equating feature delivery speed with product value
 - **Equating shipped scope with value.** Connect work to a user or organizational outcome and inspect evidence.
 - **Treating the loudest stakeholder as the Product Owner.** Gather stakeholder input while preserving one accountable product direction.
 - **Choosing a metric because it is easy to count.** Check whether it reflects the intended outcome and its limitations.
 - **Claiming causation from a before-and-after trend.** Inspect other changes and use qualitative evidence to understand context.
 - **Waiting for perfect information.** Run proportionate experiments that reduce important uncertainty.
 - **Changing quality expectations to increase short-term output.** A usable Increment must meet the Definition of Done.
+:::
 
-## Exam focus
-
+:::exam-lens Connect Product Owner decisions to empirical value signals
 - Explain how Product Owner accountability connects product goals, backlog ordering, and value.
 - Distinguish output measures from evidence of outcomes for users and the organization.
 - Handle stakeholder requests through transparent trade-offs and product direction.
 - Use inspection and feedback to adapt the product while respecting uncertainty and quality.
 
-## Summary
+Key takeaways:
 
 - Product value concerns outcomes for users and the organization.
 - The Product Owner is accountable for maximizing product value and ordering the backlog.
 - Metrics need context and should connect to the Product Goal.
 - Stakeholders provide input, while the Product Owner maintains product direction.
 - Evidence supports adaptation but rarely removes all uncertainty.
+:::

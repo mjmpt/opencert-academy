@@ -6,6 +6,7 @@ exams:
     vendor: Scrum.org
     name: "Professional Scrum Master I (PSM I)"
     code: PSM I
+    archetype: gov-mgmt
     version: "Current PSM I assessment, based on the most recent English Scrum Guide"
     target_for_content: true
     version_notes: "Scrum.org's current assessment page defines the assessment by three Professional Scrum Competencies and their listed focus areas. Scrum.org states assessments use the most recent English Scrum Guide. The official Scrum Guide page currently provides the 2020 Guide; the competency page is the assessment outline used here."

@@ -1,16 +1,34 @@
 ---
-exam: psm-i
-lang: zh-hans
 id: psmi-l-010
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-5
+lang: zh-hans
 title: 产品待办列表和 Sprint 待办列表是不断演进的计划
 summary: 随着工作变化，使用产品目标和 Sprint 目标来解读待办列表内容。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: 2026-12-13
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - an emergent, ordered list
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: 2026-12-13
+  expect:
+  - Understanding and Applying the Scrum Framework
+  - Artifacts, Done
 ---
 
-## 场景
-
+:::brief 随着团队认知深入，待办列表持续演进
 某地区交通机构正在用线上流程取代纸质退款流程。Sprint 进行到一半时，一项新政策改变了哪些案例需要审核。产品负责人和开发人员必须检查待办列表信息，保留有意义的 Sprint 目标，并让下一步计划清晰可见，同时不把原始任务清单当作固定不变的安排。
+:::
 
-## 需要了解的内容
+## 对比涌现式的 Product Backlog 与 Sprint Backlog
 
 ### 产品待办列表是涌现且有序的
 产品待办列表是一个不断涌现的有序列表，列出改进产品所需的内容。它是 Scrum 团队开展工作的唯一来源。“涌现”很重要，因为随着用户、利益相关者和团队不断学习，对需求的理解也会不断深入。待办列表不是一份冻结了所有未来需求的签署合同。“有序”很重要，因为产品负责人会让排序清晰可见，使团队和利益相关者了解当前哪些事项最重要。
@@ -33,7 +51,7 @@ Sprint 目标是该 Sprint 的单一目标。开发人员承诺实现它，但�
 
 如果状态系统鼓励人们只报告已完成的工单，就可能降低透明度。相反，应检查团队当前的工作是否支持 Sprint 目标，以及产品待办列表是否反映了目前对如何改进产品的最佳理解。预测有助于开展讨论，但指南提醒，在复杂环境中，只有已经发生的事情才能支持面向未来的决策。过去的表现是证据，而非确定性。
 
-## 实践中的运作方式
+## 保持两份计划可见而不过早过度细化
 
 交通团队的产品目标是：让符合条件的乘客可以在线申请退款，并清楚地查看处理决定。在梳理过程中，团队明确了一个关于需要人工审核案例的待办列表条目，并针对新政策添加了示例。开发人员估算该条目的规模。由于政策即将生效，产品负责人将该条目与其他工作比较后确定其顺序。
 
@@ -48,25 +66,29 @@ Sprint 目标是该 Sprint 的单一目标。开发人员承诺实现它，但�
 | Sprint 目标和 Sprint 待办列表计划 | 开发人员制定并更新计划 | 计划会调整；只要目标仍未受威胁，就可以重新协商范围 |
 | 取消 Sprint | 产品负责人有权决定 | 仅当 Sprint 目标变得过时时 |
 
-## 常见误区
+:::predict Sprint 中途发现新的技术任务时，谁负责更新 Sprint Backlog？
+Developers 拥有 Sprint Backlog，并随着对实现 Sprint Goal 所需工作的了解深入而持续更新。
+:::
 
+:::warning 避免在 Sprint Planning 后冻结 Sprint Backlog
 - **把产品待办列表冻结成合同。** 保持其有序，并随着理解变化而调整。
 - **把梳理当作正式事件。** 它是一项持续进行的活动，不是 Scrum 事件之一。
 - **由产品负责人替开发人员估算。** 执行工作的开发人员负责估算规模。
 - **允许利益相关者在 Sprint 中途分配任务。** Sprint 待办列表计划由开发人员负责，范围变更应通过协作达成。
 - **因为某个条目延期就取消 Sprint。** 应评估 Sprint 目标是否已过时，而不是原定任务顺序是否得以保留。
+:::
 
-## 考试重点
-
+:::exam-lens 识别各自的所有者及变更方式
 - 说明产品目标如何引导不断涌现的产品待办列表。
 - 区分待办列表梳理与正式 Scrum 事件。
 - 判断由谁排列、估算并更新待办列表信息。
 - 在考虑范围变更或取消时应用 Sprint 目标规则。
 
-## 总结
+核心要点：
 
 - 产品待办列表是不断涌现且有序的产品工作来源。
 - 梳理会加深理解，并按需持续进行。
 - 开发人员制定并更新 Sprint 待办列表，将其作为可执行计划。
 - 当学习改变工作内容时，可以重新协商范围，前提是不危及 Sprint 目标。
 - 只有当 Sprint 目标变得过时时，产品负责人才能取消该 Sprint。
+:::

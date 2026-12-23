@@ -1,16 +1,35 @@
 ---
-exam: psm-i
-lang: zh-hans
 id: psmi-l-008
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-4
+lang: zh-hans
 title: 利用事件根据利益相关者证据调整产品计划
 summary: 将 Sprint 事件与产品检查、待办列表调整和基于证据的预测联系起来。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - an emergent, ordered list
+  - Product Backlog refinement is the act
+  - The purpose of the Sprint Review
+  - inspect the results and adjust for the next Sprint
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies
+  checked: '2026-12-13'
+  expect:
+  - Product Value
+  - Product Backlog Management
+  - Stakeholder & Customers
 ---
 
-## 情境
-
+:::brief 利益相关者证据重塑下一轮 Sprint 计划
 一个公民技术团队收到社区协会的请求，希望优先开发一项仪表板功能。财务总监另行要求提供账单导出功能，而客户支持团队报告称，用户会放弃当前的续订流程。Scrum Team 只有一位 Product Owner，利益相关者不清楚他们的意见如何影响决策。同时，一位高级经理希望根据固定的功能清单估算发布日期。团队需要一条透明的路径，将利益相关者证据转化为产品决策，并据此做出负责任的预测。
+:::
 
-## 需要了解的内容
+## 将 Sprint Review 反馈连接到 Product Backlog 适应
 
 产品有明确的目标、利益相关者和用户，且其价值可以衡量。Product Goal 描述 Scrum Team 所追求的产品未来状态。它位于 Product Backlog 中。Product Backlog 的其余内容逐步形成，以明确哪些工作能够实现该目标。团队不应将功能请求清单与产品目标混为一谈。目标为评估请求和学习提供方向。
 
@@ -26,7 +45,16 @@ Product Backlog refinement 是一项持续进行的活动。它通过有用的�
 
 有用的利益相关者对话从问题和证据入手。应询问谁遇到了问题、问题发生的频率、哪些结果能够改善情况，以及有哪些限制条件。然后让由此产生的待办条目易于理解，并按照其与 Product Goal 和价值的关联进行排序。下一个 Increment 可以用来检验一个假设。如果仪表板功能没有改善结果，团队就能在投入更大的发布之前吸取教训。这就是经验性产品管理：工作透明、检查结果，并根据观察到的情况进行调整。
 
-## 实践中的运作方式
+## 对比 Sprint Review 与 Sprint Retrospective 的目的
+
+| 情况 | Scrum 解读 | 实际的下一步 |
+|---|---|---|
+| 多位利益相关者提出相互竞争的功能请求 | Product Owner 对一个 Product Backlog 进行排序 | 让价值证据和排序过程透明 |
+| 条目过大或不清晰 | 持续进行 refinement | 改进描述并拆分条目，使其成为可在一个 Sprint 内完成的工作 |
+| Sprint 的结果改变了团队的理解 | Sprint Review | 检查结果并调整未来的待办列表决策 |
+| 领导者要求给出发布日期 | 基于证据的预测 | 说明假设，并根据观察到的结果更新预测 |
+
+## 把利益相关者现场观察转化为更新计划
 
 对于公民仪表板，Product Owner 首先明确 Product Goal，例如：“居民可以在不致电市政工作人员的情况下解决服务请求。”社区协会提出的仪表板请求、财务部门的导出请求以及客户支持提供的续订流程证据，都会结合这一目标加以考量。Product Owner 做出排序决策并将其传达给相关方。利益相关者可以说明紧迫性和证据，但高管不会为 Scrum Team 维护第二个强制待办列表。
 
@@ -44,36 +72,31 @@ Product Backlog refinement 是一项持续进行的活动。它通过有用的�
 
 预测应帮助利益相关者做出决策。如果把握不大，应说明缺少哪些信息，以及下一个检查节点可能揭示什么。不要用一个精确日期掩盖不确定性，也不要在验证价值之前承诺固定的功能清单。Scrum 要求依据经验做出决策，并保持工件透明。
 
-## 对比
+:::predict 谁参加 Sprint Review？为什么它不能只是幻灯片演示？
+Scrum Team 与关键利益相关者共同参与，以检验 Sprint 成果和环境变化，协作调整 Product Backlog。
+:::
 
-| 情况 | Scrum 解读 | 实际的下一步 |
-|---|---|---|
-| 多位利益相关者提出相互竞争的功能请求 | Product Owner 对一个 Product Backlog 进行排序 | 让价值证据和排序过程透明 |
-| 条目过大或不清晰 | 持续进行 refinement | 改进描述并拆分条目，使其成为可在一个 Sprint 内完成的工作 |
-| Sprint 的结果改变了团队的理解 | Sprint Review | 检查结果并调整未来的待办列表决策 |
-| 领导者要求给出发布日期 | 基于证据的预测 | 说明假设，并根据观察到的结果更新预测 |
-
-## 常见误区
-
+:::warning 避免将 Sprint Review 办成单向演示会
 - **把 Product Backlog 当作利益相关者投票队列。** Product Owner 有责任对其排序，而利益相关者提供证据并施加影响。
 - **把功能清单与 Product Goal 混为一谈。** 目标描述产品的未来状态，为规划提供指引。
 - **认为 refinement 是一个正式事件。** 它是一项持续进行的活动；Scrum 不规定固定频率或条目模板。
 - **让经理为 Developers 的工作估算规模。** 执行工作的 Developers 负责估算规模。
 - **把预测称为保证。** 预测取决于已知信息、过去的绩效、产能和假设。
 - **仅将 Review 用作演示。** 利益相关者和 Scrum Team 应结合成果和条件变化，协作决定下一步工作。
+:::
 
-## 考试重点
-
+:::exam-lens 区分产品检验与团队流程改进
 - 说明利益相关者证据如何影响 Product Backlog 的排序。
 - 识别 Product Goal 是 Product Backlog 的承诺。
 - 区分 refinement 与 Sprint Planning，并说明条目何时准备好供选择。
 - 解释为什么 Developers 要为自己将执行的工作估算规模。
 - 利用 Review 的结果和观察到的绩效来调整预测。
 
-## 总结
+核心要点：
 
 - Product Backlog 是经过排序、不断演进的 Scrum Team 工作来源。
 - Product Owner 仍负责管理和排序 Product Backlog。
 - refinement 作为持续进行的工作，能够提升条目的透明度。
 - Review 用于检查结果，并支持后续调整。
 - 预测应公开假设，并随证据变化而更新。
+:::

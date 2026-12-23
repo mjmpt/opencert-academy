@@ -29,11 +29,11 @@ status: draft
 exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
 ---
 
-## Scenario
-
+:::brief A repeated impediment calls for coaching, not rescuing
 A regional housing nonprofit has a Scrum Team that misses its Sprint Goal whenever its database specialist is away. In a retrospective, the developers ask the Scrum Master to assign backup duties and approve a rotation. The Scrum Master needs to help them see the pattern and choose an experiment without taking over their decisions.
+:::
 
-## What you need to know
+## Adopt a coaching stance grounded in observation
 
 ### Coaching as a stance
 Coaching helps people examine a situation, clarify what they want to improve, and find their own next step. It differs from directing, where one person prescribes an answer, and from teaching, where someone explains knowledge the learner lacks. A Scrum Master may use different stances as circumstances require, but should be deliberate. In this case, the developers understand their work better than an outside facilitator. A ready-made staffing plan could hide the causes of the dependency and make the team wait for approval next time.
@@ -55,7 +55,55 @@ These stances can overlap, but they serve different needs. If a team lacks knowl
 
 No stance is automatically superior. A safety incident may require clear direction under an established incident process. A learning conversation may call for questions and reflection. The Scrum Master should make the shift explicit: “I have a relevant safety requirement to explain, then we can decide how to incorporate it.” This protects trust because participants can distinguish a constraint from a suggestion.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "psmi-l-016-coaching-stance",
+  "type": "branch",
+  "title": "Choose a coaching stance for a recurring blocker",
+  "prompt": "For three Sprints in a row, external reviews delay finished work. A Developer asks the Scrum Master to take over chasing reviewers. Pick how to respond.",
+  "trademark": "Browser simulation based on The 2020 Scrum Guide (CC BY-SA 4.0). Scrum.org and Professional Scrum Master are trademarks of Scrum.org. OpenCert Academy is not affiliated with Scrum.org.",
+  "start": "blocker",
+  "nodes": {
+    "blocker": {
+      "prompt": "The team wants an immediate fix from the Scrum Master. What response builds long-term capability?",
+      "choices": [
+        {
+          "label": "Share the observed pattern and ask what options the team has to shorten the wait",
+          "next": "system",
+          "verdict": "best",
+          "outcome": "The team identifies ways to invite reviewers earlier and make the wait visible",
+          "explain": "Coaching helps people surface system patterns and build their own problem-solving capability."
+        },
+        {
+          "label": "Personally chase every reviewer every Sprint as a permanent service",
+          "verdict": "avoid",
+          "outcome": "The team becomes dependent and the underlying wait never improves",
+          "explain": "Rescuing hides the organizational impediment instead of addressing it."
+        }
+      ]
+    },
+    "system": {
+      "prompt": "The team realizes the review policy requires sign-off from a team outside their control. What should the Scrum Master do next?",
+      "choices": [
+        {
+          "label": "Make the delay transparent and partner with leaders to address the organizational constraint",
+          "verdict": "best",
+          "outcome": "The team learns while the systemic barrier gets addressed openly",
+          "explain": "Scrum Masters serve the organization by helping remove impediments beyond the team's immediate control."
+        },
+        {
+          "label": "Tell the team to ignore the review policy quietly",
+          "verdict": "avoid",
+          "outcome": "Hidden non-compliance creates serious governance and quality risk",
+          "explain": "Addressing systemic constraints openly preserves trust and organizational safety."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Distinguish coaching, mentoring, teaching, and facilitation
 
 At the retrospective, the Scrum Master says: “The last two Sprints had work blocked when one person was unavailable. Is it useful to examine that pattern?” The team agrees. The facilitator asks which work stopped, and the Developers identify database changes that only one person can review. They inspect the workflow board and find that review begins late in the Sprint.
 
@@ -71,26 +119,30 @@ At the next retrospective, the team inspects what happened. If the pairing helpe
 | Facilitation | Supports a group process | Participants need a fair structure for discussion |
 | Directing | Gives a clear instruction or constraint | Immediate safety, policy, or incident need requires it |
 
-## Common pitfalls
+:::predict How does coaching differ from teaching when a team repeatedly misses its Sprint Goal?
+Teaching shares new knowledge or practices directly, whereas coaching asks open questions grounded in observation so the team discovers and owns its own improvement.
+:::
 
+:::warning Avoid solving recurring problems on the team's behalf
 - **Giving the answer before understanding the problem.** Ask what the team has observed and what outcome matters first.
 - **Turning a leading question into disguised advice.** State advice plainly when needed, then let the team decide.
 - **Treating coaching as silence.** Share relevant facts, constraints, and expertise when they help the team act.
 - **Blaming the specialist.** Inspect workflow, access, and knowledge distribution as system conditions.
 - **Making the experiment the Scrum Master’s assignment.** Let the Developers select and inspect their own approach to the work.
 - **Expecting a single conversation to remove a structural impediment.** Track the issue and help the organization address barriers beyond the team’s control.
+:::
 
-## Exam focus
-
+:::exam-lens Pick the Scrum Master stance that builds lasting capability
 - Choose a coaching response that supports learning and preserves team ownership.
 - Distinguish coaching from teaching, mentoring, facilitation, and directing by the need in the situation.
 - Use observable evidence and open questions instead of assumptions about motivation.
 - Recognize when the Scrum Master should help remove an impediment while the team decides how to do its work.
 
-## Summary
+Key takeaways:
 
 - Coaching supports reflection and self-chosen action.
 - A concrete observation gives the conversation a neutral starting point.
 - Scrum Masters can shift stances when knowledge, facilitation, or direction is needed.
 - Developers decide how to manage their work and inspect experiments.
 - Organizational impediments may need action beyond the team.
+:::

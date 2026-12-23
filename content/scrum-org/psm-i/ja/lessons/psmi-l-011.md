@@ -1,16 +1,34 @@
 ---
-exam: psm-i
-lang: ja
 id: psmi-l-011
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-6
+lang: ja
 title: 共有された品質境界としての完成の定義
 summary: プロダクト全体に適用する完成の定義を用いて、何をインクリメントの一部として扱えるかを判断する。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: 2026-12-13
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - an emergent, ordered list
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: 2026-12-13
+  expect:
+  - Understanding and Applying the Scrum Framework
+  - Artifacts, Done
 ---
 
-## シナリオ
-
+:::brief リリース前に 2 チーム間で Done の意味が食い違った
 ヘルステクノロジーのチームが、スプリントレビューに向けて患者の予約機能の変更を準備しています。この機能は開発者環境では動作しますが、監査証跡のテストは実行されておらず、キーボード操作も確認されていません。プロダクトオーナーはリリース日を求めていますが、開発者は何が完了しているかについて透明性のある判断を必要としています。
+:::
 
-## 知っておくべきこと
+## 品質境界としての Definition of Done を確立する
 
 ### 完成の定義の意味
 完成の定義とは、プロダクトに必要な品質基準を満たしたときのインクリメントの状態を正式に記述したものです。これはインクリメントに伴うコミットメントです。プロダクトバックログアイテムが完成の定義を満たすと、インクリメントが生まれます。完成の定義を満たさない作業は、インクリメントの一部と見なすことはできません。
@@ -35,7 +53,70 @@ summary: プロダクト全体に適用する完成の定義を用いて、何�
 
 この定義を、個々のバックログアイテムに固有の受け入れ条件と混同してはいけません。プロダクトバックログアイテムには、その振る舞いを説明する例や条件が含まれることがあります。それらの詳細は、そのアイテムが何をするべきかを説明します。完成の定義は、インクリメントに含める作業全体に必要な品質状態を説明します。どちらも重要です。アイテム固有の受け入れ例に合格しても、完成の定義を満たさないことが許されるわけではありません。
 
-## 実践での進め方
+```oca-walkthrough
+{
+  "id": "psmi-l-011-dod-gate",
+  "mode": "flow",
+  "platform": "Scrum Framework",
+  "title": "Product Backlog 項目から Done の Increment まで",
+  "caption": "Definition of Done を満たさない作業はリリースも Done としての提示もできません。",
+  "trademark": "The 2020 Scrum Guide (CC BY-SA 4.0) に基づく説明図です。Scrum.org および Professional Scrum Master は Scrum.org の商標です。OpenCert Academy は Scrum.org と提携していません。",
+  "nodes": [
+    {
+      "id": "pbi",
+      "label": "Backlog 項目",
+      "sub": "Sprint で選択"
+    },
+    {
+      "id": "build",
+      "label": "統合された作業",
+      "sub": "Developers が作成"
+    },
+    {
+      "id": "dod",
+      "label": "Definition of Done",
+      "sub": "共有品質チェック"
+    },
+    {
+      "id": "inc",
+      "label": "Increment",
+      "sub": "利用可能な踏み石"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Sprint 向けに項目を選択",
+      "note": "Developers が Sprint Goal を支える Product Backlog 項目を選びます。",
+      "activeNodes": [
+        "pbi"
+      ]
+    },
+    {
+      "label": "2. 開発と統合",
+      "note": "Sprint 中に作業を継続的に開発、統合、テストします。",
+      "activeNodes": [
+        "build"
+      ]
+    },
+    {
+      "label": "3. Definition of Done で検証",
+      "note": "組織およびチームの品質基準をすべて満たしているか確認します。",
+      "activeNodes": [
+        "dod"
+      ]
+    },
+    {
+      "label": "4. Increment の誕生",
+      "note": "項目が Definition of Done を満たした瞬間に Increment が生まれ、Sprint Review で検査できます。",
+      "activeNodes": [
+        "inc"
+      ]
+    }
+  ]
+}
+```
+
+## 複数 Scrum Team 間で共通の最低基準を揃える
 
 ヘルステクノロジーのチームには、統合された変更がチームで定めた監査証跡とアクセシビリティのチェックに合格することを求める、共通の完成の定義があります。予約フローは開発者環境で動作しますが、監査証跡のテストは実行されておらず、キーボードで操作できるかも不明です。開発者は証拠を検査し、そのアイテムは完成の定義を満たしていないと結論付けます。そのアイテムはインクリメントに含めず、今後の検討に向けてプロダクトバックログに戻します。
 
@@ -56,25 +137,29 @@ summary: プロダクト全体に適用する完成の定義を用いて、何�
 | 使用可能なインクリメント | 統合された成果は価値を提供できるか | インクリメントが価値を提供するために必要 |
 | リリースの判断 | いつユーザーに価値を届けるか | スプリントレビューより前に行うことができる |
 
-## よくある落とし穴
+:::predict 複数の Scrum Team が同じプロダクトに取り組む場合、共通の Definition of Done が必要ですか。
+はい。相互に定義した同じ Definition of Done を順守する必要があります。個別チームが共通基準を弱めずに厳しい基準を追加することは可能です。
+:::
 
+:::warning Sprint 期限に合わせるために Definition of Done を下げない
 - **「コード完了」を完成と見なす。** 合意した品質基準を検査してください。
 - **組織の最低基準を免除する。** チームの完成の定義は、適用される組織標準より厳しくできますが、緩くすることはできません。
 - **1つのプロダクトに取り組むチーム間で異なる完成の定義を使う。** チームは同じ定義を相互に定め、それに従わなければなりません。
 - **完成とリリースを同じものと見なす。** 使用可能なインクリメントはスプリントレビューより前に提供できますが、リリースの時期は別の判断です。
 - **失敗したアイテムを救うためにチェックリストを変更する。** 改善は透明性を保って行い、過去の証拠に別のラベルを付けないでください。
+:::
 
-## 試験のポイント
-
+:::exam-lens Done、利用可能、リリース済み、組織基準の違いを区別する
 - 完成の定義が何を説明するのか、またなぜコミットメントなのかを述べる。
 - 必要な品質基準を満たしていない作業が、インクリメントに含まれるかを判断する。
 - 組織標準の最低基準と、複数チームで共有する定義のルールを説明する。
 - アイテムの受け入れ条件、完成の定義、使用可能性、リリース時期を区別する。
 
-## まとめ
+重要なポイント:
 
 - 完成の定義は、インクリメントに必要な品質状態を正式に記述する。
 - 完成の定義を満たさない作業は、インクリメントの一部ではない。
 - 組織標準が最低基準を定め、1つのプロダクトに取り組むチームは完成の定義を共有する。
 - 完成、使用可能、提示済み、リリース済みは関連しているが、それぞれ異なる。
 - 証拠と一貫した準拠によって、品質の透明性が保たれる。
+:::

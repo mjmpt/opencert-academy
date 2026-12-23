@@ -1,16 +1,33 @@
 ---
-exam: psm-i
-lang: zh-hans
 id: psmi-l-019
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-3
+lang: zh-hans
 title: 保持产品待办列表有用且有序
 summary: 帮助产品团队将相互竞争的请求转化为不断演进、透明且与产品目标相连的产品待办列表。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide, Product Backlog and Product Owner
+  checked: '2026-12-13'
+  expect:
+  - an emergent, ordered list
+  - The single source of work
+  - accountable for effective Product Backlog management
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: Professional Scrum Competencies, Managing Products with Agility
+  checked: '2026-12-13'
+  expect:
+  - Product Backlog Management
+  - stakeholders, and users
 ---
 
-## 场景
-
+:::brief 臃肿的 Product Backlog 拖慢计划并掩盖价值
 某地区交通机构在乘客反映票价调整令人困惑后，收到十几项请求。运营总监要求制作仪表板，客户支持团队希望收据更清晰，监管机构则需要一条可审计的更正路径。产品负责人必须让待办列表易于理解且顺序清晰，同时避免将其变成一串承诺。
+:::
 
-## 你需要了解的内容
+## 维护单一、有序且涌现的 Product Backlog
 
 ### 有序的产品工作单一来源
 
@@ -42,7 +59,7 @@ summary: 帮助产品团队将相互竞争的请求转化为不断演进、透�
 | Sprint 计划会议中的事项选择 | 对一个 Sprint 的预测和计划 | 开发人员与产品负责人共同讨论后选择事项 |
 | 利益相关者的意见 | 新证据和其他方案 | 产品负责人决定待办列表的更改 |
 
-## 实际工作方式
+## 恰到好处地细化条目以形成共同理解
 
 该机构以以上产品目标为起点，为每项请求记录简短的问题陈述、受影响的用户、现有证据和未知事项。产品负责人向支持团队询问来电类别，向运营团队询问更正失败案例，并向合规团队询问适用的审计要求。这些是用于探索的输入，并不意味着承诺实施每项所请求的解决方案。
 
@@ -70,25 +87,29 @@ Product Goal: Riders can understand and correct a fare charge without a call.
 
 在 Sprint 评审中检查某个增量后，利益相关者可能会发现，收据详情虽然减少了来电，却没有解决更正争议。产品负责人可以调整待办列表及其排序。团队不应仅仅因为某个过时的顺序曾出现在先前计划中，就继续保留它。产品目标提供连续性，而实现目标的路径仍会不断演进。
 
-## 常见误区
+:::predict 在 The 2020 Scrum Guide 中，Product Backlog 细化是带有时间盒的正式 Scrum 事件吗？
+否。它是将 Product Backlog 条目拆分并进一步定义为更小、更精确条目的持续性活动。
+:::
 
+:::warning 避免将细化视为强制性的正式事件
 - **把利益相关者的请求当作命令。** 记录需求和证据，然后由产品负责人作出排序决定。
 - **把待办列表变成固定合同。** 保持其不断演进，并在检查改变了已有认知时更新列表。
 - **让委员会负责优先级。** 欢迎他人提供建议，同时由一位产品负责人对管理和排序负责。
 - **让经理估算工作规模。** 实施工作的开发人员负责估算规模；产品负责人可以说明取舍。
 - **设立强制性的准备就绪关卡。** 持续梳理，并在 Sprint 计划会议中选择能够在一个 Sprint 内完成的事项。
+:::
 
-## 考试重点
-
+:::exam-lens 核查 Product Backlog 排序与细化规则
 - 识别产品负责人对产品目标、事项清晰度、排序和透明度所负的责任。
 - 区分持续梳理与正式活动或必需的关卡。
 - 认识到开发人员负责估算工作规模，并在 Sprint 计划会议期间与产品负责人共同选择事项。
 - 比较新请求和证据时运用产品目标。
 
-## 总结
+核心要点：
 
 - 产品待办列表是不断演进、有序的列表，也是 Scrum 团队工作的唯一来源。
 - 产品目标是产品待办列表的承诺，并指导待办列表不断演进，以描述相关事项。
 - 即使待办列表管理任务已委派，产品负责人仍承担责任。
 - 梳理持续补充细节，开发人员负责估算工作规模。
 - 利益相关者通过证据影响决策；产品负责人让排序清晰可见。
+:::

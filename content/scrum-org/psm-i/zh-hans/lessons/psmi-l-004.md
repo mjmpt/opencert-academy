@@ -1,16 +1,32 @@
 ---
-exam: psm-i
-lang: zh-hans
 id: psmi-l-004
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-2
+lang: zh-hans
 title: 在日常团队决策中平衡各项价值观
 summary: 识别价值观之间的张力，并将其转化为协作且各方负责的选择。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Scrum Team commits to achieving its goals
+  - members respect each other to be capable, independent people
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - self-management, and continual improvement
+  - The competencies and their Focus Areas apply to the Scrum Team
 ---
 
-## 情境
-
+:::brief 相互冲突的优先级拉扯着专注与承诺
 一家订阅服务公司正在改进账户恢复流程，此前客户反映支持电话耗时太长。在 Sprint 规划期间，产品负责人提议进行大范围重写，而开发人员认为可以通过较小的改动来验证主要假设。一位销售主管还要求团队在本季度结束前加入一项无关的促销活动。团队必须在尊重新信息、共同制定现实计划的同时，保持有价值的工作重点。
+:::
 
-## 需要了解的内容
+## 在日常决策中平衡五项 Scrum 价值观
 
 ### 价值观可能指向不同方向
 
@@ -39,7 +55,7 @@ Scrum 团队实行自我管理：团队内部决定谁做什么、何时做以�
 | 技术风险存在争议 | 尊重、勇气、专注 | 检查风险并验证最小且有用的假设 |
 | 同类错误再次发生 | 开放、尊重、承诺 | 检查相关条件并落实一项改进 |
 
-## 实践中的运作方式
+## 让自我管理锚定于团队目标
 
 账户恢复团队审查支持工单后发现，客户最常在一个令人困惑的身份验证步骤中失败。产品负责人建议重写整个流程。开发人员提议先修改措辞并增加更清晰的重试路径，然后观察完成率。团队会回应销售主管的促销请求，但请产品负责人根据当前产品目标和产品待办列表的排序来评估该请求。
 
@@ -60,25 +76,29 @@ Accountability: Who owns the decision and the next inspection?
 
 这一结构是一种实用辅助工具，并非规定的 Scrum 事件或必需模板。它提醒参与者将观点与结果和证据联系起来，也能明确何时需要产品负责人就价值和排序作出决定，或需要开发人员就其计划和实施作出决定。Scrum Master 可以引导讨论，但不取代这些责任归属方作出决定。
 
-## 常见误区
+:::predict 为什么缺乏开放的过度专注会在 Sprint 期间伤害 Scrum Team？
+如果 Developers 埋头任务而隐瞒新出现的阻塞或变化中的证据，团队就失去了共同适应的能力。
+:::
 
+:::warning 避免拿某一项价值观否定另一项价值观
 - **把某项价值观当成压倒一切的理由。** 说明这一选择如何支持多项价值观和 Scrum 目标。
 - **认为自我管理意味着不需要利益相关者提供意见。** 在团队管理自身工作的同时，让决策清晰可见，并邀请他人提供有用背景信息。
 - **把承诺等同于范围固定。** 保持 Sprint 目标不变，并在学习改变计划时协商范围。
 - **按职位高低解决分歧。** 明确证据、假设以及决策责任归属方。
 - **把回顾中的每个想法都变成政策。** 选定一项改进，然后检查它是否有帮助。
+:::
 
-## 考试重点
-
+:::exam-lens 综合权衡专注、开放、勇气、尊重与承诺
 - 将不止一项 Scrum 价值观应用于现实的团队决策。
 - 识别产品负责人和开发人员各自责任的边界。
 - 区分对 Sprint 目标的承诺与固定产出。
 - 选择以开放、尊重的方式回应分歧和新风险。
 
-## 总结
+核心要点：
 
 - 价值观共同引导行为，并且可以在艰难选择中加以平衡。
 - 自我管理赋予团队在 Scrum 各项责任范围内决定如何组织工作的权力。
 - 产品负责人负责排序工作；开发人员负责制定并调整 Sprint 计划。
 - 新证据可以改变范围，同时仍以 Sprint 目标为重点。
 - 有用的改进应足够具体，以便之后检查其效果。
+:::

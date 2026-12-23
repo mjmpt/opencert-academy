@@ -1,16 +1,33 @@
 ---
-exam: psm-i
-lang: zh-hans
 id: psmi-l-020
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-4
+lang: zh-hans
 title: 运用利益相关者的意见改进产品决策
 summary: 与客户和利益相关者合作，让检视产生证据、学习成果和有用的待办列表调整。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide, Sprint Review and Product Owner
+  checked: '2026-12-13'
+  expect:
+  - The purpose of the Sprint Review is to inspect the outcome
+  - inspect the outcome of the Sprint
+  - facilitating stakeholder collaboration
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: Professional Scrum Competencies, Managing Products with Agility
+  checked: '2026-12-13'
+  expect:
+  - stakeholders, and users
+  - The value of the product is measurable
 ---
 
-## 情景
-
+:::brief 利益相关者的冲突需求拉扯着路线图
 某公共福利团队发布了一个新的申请状态页面。在 Sprint 评审中，个案工作人员称赞页面显示更快，申请人反映标签不清楚，呼叫中心则表示页面没有提及申诉。一位主管要求 Scrum Master 在下一个 Sprint 开始前收集一项达成一致的需求。
+:::
 
-## 需要了解的内容
+## 让利益相关者参与以增强产品决策
 
 ### 利益相关者为产品选择提供信息
 
@@ -42,7 +59,7 @@ Sprint 评审旨在检视 Sprint 的成果并确定未来的调整。Scrum 团�
 | 一位利益相关者占据主导 | 邀请尚未表达的用户和运营视角 | Scrum 不规定某一种研究技巧 |
 | Sprint 进行到一半时出现问题 | 与产品负责人讨论对 Sprint 目标的影响 | 可以重新协商范围，但不能危及目标 |
 
-## 实际运作方式
+## 保持 Sprint Review 协作聚焦且易于参与
 
 对于福利状态页面，Scrum Master 首先澄清主管的请求：“一项达成一致的需求”可能掩盖申请人、个案工作人员和合规人员之间的重要需求差异。Scrum Master 帮助安排一次由相关代表参加的简短会议，但不会让他们对待办列表进行投票。产品负责人也会参与，以了解期望结果并作出产品选择。
 
@@ -63,25 +80,29 @@ Constraint: Do not expose case details to an unauthenticated visitor.
 
 如果在正在进行的 Sprint 中发现缺少申诉信息，应先检视这是否会危及 Sprint 目标。产品负责人和开发人员可以在保留目标的同时澄清或重新协商范围。Scrum Master 可以促进这场讨论，并消除组织层面的障碍，例如合规联系人无法参与。如果目标已过时，产品负责人可以取消 Sprint。利益相关者不能通过提出新请求来取消 Sprint。
 
-## 常见误区
+:::predict 两位高管在 Sprint Review 上给出了相互冲突的优先级。谁对 Product Backlog 做出最终排序决定？
+Product Owner 在听取利益相关者意见后，对包含排序在内的有效 Product Backlog 管理负最终责任，以最大化产品价值。
+:::
 
+:::warning 避免让嗓门最大的利益相关者凌驾于排序之上
 - **把 Sprint 评审当作演示和审批会议。** 应将其作为工作会议，检视结果并支持调整。
 - **不加分析地接受所请求的解决方案。** 在决定什么产品变更有用之前，先了解需求和证据。
 - **让利益相关者指挥开发人员。** 利益相关者提供意见；产品负责人管理待办列表并确定其排序。
 - **在反馈期间承诺日期。** 说明下一步决策，并让团队通过 Scrum 工作进行预测。
 - **不考虑目标就改变 Sprint 范围。** 在保护 Sprint 目标的同时，与产品负责人澄清或重新协商范围。
+:::
 
-## 考试重点
-
+:::exam-lens 区分利益相关者输入与 Product Owner 责任
 - 说明利益相关者和客户如何提供证据与反馈。
 - 将 Sprint 评审识别为协作式检视与调整事件。
 - 区分 Scrum Master 的促进职责与产品负责人的责任。
 - 判断新信息会如何影响产品待办列表，以及在 Sprint 期间会如何影响 Sprint 目标。
 
-## 总结
+核心要点：
 
 - 利益相关者带来不同的用户、运营、治理和业务视角。
 - 产品决策依据有关结果的证据，而非人气投票。
 - Sprint 评审会检视结果和背景，并支持未来的调整。
 - 产品负责人仍对待办列表的选择负责；Scrum Master 负责促进协作。
 - Sprint 期间，应在保护 Sprint 目标的同时讨论新信息。
+:::

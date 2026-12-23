@@ -1,16 +1,34 @@
 ---
-exam: psm-i
-lang: zh-hans
 id: psmi-l-011
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-6
+lang: zh-hans
 title: 将完成定义作为共享的质量边界
 summary: 对整个产品应用完成定义，以决定哪些内容可以计入增量。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: 2026-12-13
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - an emergent, ordered list
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: 2026-12-13
+  expect:
+  - Understanding and Applying the Scrum Framework
+  - Artifacts, Done
 ---
 
-## 场景
-
+:::brief 发布前两个团队对 Done 的含义产生分歧
 某医疗技术团队正在为一次 Sprint 评审准备一项患者排期变更。该功能在开发人员的环境中可以运行，但审计跟踪测试尚未执行，也尚未检查键盘导航。产品负责人希望确定发布日期，而开发人员需要对哪些内容已完成作出透明的判断。
+:::
 
-## 你需要了解的内容
+## 建立作为质量边界的 Definition of Done
 
 ### 完成定义的含义
 完成定义是对增量状态的正式描述，说明增量何时达到产品所要求的质量度量。它是与增量相关的承诺。当产品待办事项符合完成定义时，一个增量便由此产生。除非符合完成定义，否则工作不能被视为增量的一部分。
@@ -35,7 +53,70 @@ summary: 对整个产品应用完成定义，以决定哪些内容可以计入�
 
 不要将完成定义与单个待办事项的验收细节混淆。产品待办事项可能包含示例或条件来描述其行为。这些细节说明该事项应该如何运行。完成定义则描述计入增量的工作所需达到的质量状态。两者都可能很重要。通过某项专属的验收示例，并不能免除遵循完成定义的责任。
 
-## 实际工作方式
+```oca-walkthrough
+{
+  "id": "psmi-l-011-dod-gate",
+  "mode": "flow",
+  "platform": "Scrum Framework",
+  "title": "从 Product Backlog 条目到 Done 的 Increment",
+  "caption": "未满足 Definition of Done 的工作既不能发布也不能作为 Done 展示。",
+  "trademark": "基于 The 2020 Scrum Guide (CC BY-SA 4.0) 改编的示意图。Scrum.org 与 Professional Scrum Master 是 Scrum.org 的商标。OpenCert Academy 与 Scrum.org 无隶属关系。",
+  "nodes": [
+    {
+      "id": "pbi",
+      "label": "待办条目",
+      "sub": "Sprint 中选入"
+    },
+    {
+      "id": "build",
+      "label": "集成后的工作",
+      "sub": "Developers 构建"
+    },
+    {
+      "id": "dod",
+      "label": "Definition of Done",
+      "sub": "共享质量检查"
+    },
+    {
+      "id": "inc",
+      "label": "Increment",
+      "sub": "可用的阶段成果"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 为 Sprint 选入条目",
+      "note": "Developers 选出支撑 Sprint Goal 的 Product Backlog 条目。",
+      "activeNodes": [
+        "pbi"
+      ]
+    },
+    {
+      "label": "2. 构建与集成",
+      "note": "在 Sprint 期间持续完成开发、集成与测试。",
+      "activeNodes": [
+        "build"
+      ]
+    },
+    {
+      "label": "3. 对照 Definition of Done 核验",
+      "note": "确认工作满足组织与团队的所有质量标准。",
+      "activeNodes": [
+        "dod"
+      ]
+    },
+    {
+      "label": "4. 生成 Increment",
+      "note": "条目满足 Definition of Done 的那一刻即诞生 Increment，可在 Sprint Review 中检验。",
+      "activeNodes": [
+        "inc"
+      ]
+    }
+  ]
+}
+```
+
+## 让多个 Scrum Team 对齐共同的最低标准
 
 这支医疗技术团队的共同完成定义要求，集成后的变更必须通过团队规定的审计跟踪检查和无障碍检查。排期流程在开发人员的环境中可以运行，但审计跟踪测试尚未执行，键盘访问情况也不清楚。开发人员检查证据后，认定该事项不符合完成定义。该事项不计入增量，并回到产品待办事项列表，留待以后考虑。
 
@@ -56,25 +137,29 @@ summary: 对整个产品应用完成定义，以决定哪些内容可以计入�
 | 可用的增量 | 集成后的结果能否提供价值？ | 增量必须可用才能提供价值 |
 | 发布决策 | 何时向用户交付价值？ | 可以在 Sprint 评审之前进行 |
 
-## 常见误区
+:::predict 多个 Scrum Team 共同开发同一产品时，是否必须共享同一份 Definition of Done？
+是的，他们必须共同定义并遵守同一份 Definition of Done；各团队可在不削弱共同底线的前提下追加更严格标准。
+:::
 
+:::warning 避免为了赶 Sprint 日期而降低 Definition of Done
 - **把“代码完成”当作已完成。** 检查约定的质量度量。
 - **豁免组织的最低要求。** 团队的完成定义可以更严格，但不能低于适用的组织标准。
 - **同一产品的不同团队采用不同的完成定义。** 各团队必须共同制定并遵守同一份定义。
 - **将已完成等同于已发布。** 可用的增量可以在 Sprint 评审之前交付，但发布时机是另一回事。
 - **修改检查清单以挽救未通过的事项。** 透明地改进，不要重新标注过去的证据。
+:::
 
-## 考试重点
-
+:::exam-lens 区分 Done、可用、已发布与组织标准
 - 说明完成定义描述的内容，以及它为何是一项承诺。
 - 判断未达到所需质量度量的工作是否属于增量。
 - 说明组织标准最低要求以及多团队共享定义的规则。
 - 区分事项验收细节、完成定义、可用性和发布时间。
 
-## 总结
+核心要点：
 
 - 完成定义正式描述增量所需达到的质量状态。
 - 不符合完成定义的工作不属于增量。
 - 组织标准设定最低要求，同一产品的各团队共享一份完成定义。
 - 已完成、可用、已展示和已发布相互关联但彼此不同。
 - 通过证据和一致遵循定义，保持质量透明。
+:::

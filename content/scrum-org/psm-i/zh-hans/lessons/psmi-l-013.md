@@ -1,16 +1,30 @@
 ---
-exam: psm-i
-lang: zh-hans
 id: psmi-l-013
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-people-1
+lang: zh-hans
 title: 交付压力下的自我管理
 summary: 自我管理赋予团队在 Scrum 目标和约束范围内自行组织工作的权力
+sources:
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - they internally decide who does what, when, and how
+- url: https://www.scrum.org/resources/characteristics-self-managing-scrum-teams
+  title: Characteristics of Self-Managing Scrum Teams
+  checked: '2026-12-13'
+  expect:
+  - self-managing teams determine what to do, when and how the work should be done and who does it
 ---
 
-## 情境
-
+:::brief 交付压力诱使管理者收回决策权
 某区域医院的软件团队在一个 Sprint 还剩两天时，发现其身份提供方更改了 API 响应。医院部门主任要求 Scrum Master 分派剩余工作并承诺交付日期。团队必须根据新证据作出响应，同时保持 Sprint 目标，并对自己的计划负责。
+:::
 
-## 你需要了解的内容
+## 在清晰边界内支持自我管理
 
 ### 自我管理的含义
 
@@ -44,7 +58,7 @@ Daily Scrum 供开发人员检视 Sprint Goal 的进展并调整计划。它不�
 
 透明度很重要，因为状态标签可能掩盖风险。“进行中”并未说明身份提供方测试是否通过、Increment 是否符合 Definition of Done，或目标是否仍可实现。有用的更新会说明观察到的事实、它带来的影响，以及需要作出的下一项决策。这样可以进行检视，也让团队有空间调整，而不必为过时的承诺辩护。
 
-## 实际运作方式
+## 保护团队自主性同时保持风险可见
 
 在 Daily Scrum 上，开发人员检视 Sprint Goal，并发现了新的响应字段。他们更新 Sprint Backlog，列出一个用于复现变更的探查任务、一项结对完成的适配器任务，以及对现有身份验证流程的测试。他们询问 Product Owner，是否可以将可选的部门仪表板移出 Sprint，同时保留试点目标。Product Owner 确认仪表板优先级较低。团队自行决定由谁结对、何时运行测试，以及如何保持 Increment 可发布。Scrum Master 联系平台组，获取安全的测试租户，并帮助主任了解修订后的预测。团队报告风险和证据，而不是作出缺乏依据的保证。如果不降低质量就无法实现试点目标，他们会明确说明这一事实，并与 Product Owner 讨论选项。
 
@@ -54,24 +68,28 @@ Daily Scrum 供开发人员检视 Sprint Goal 的进展并调整计划。它不�
 | 价值较低的范围内容与目标发生冲突 | 开发人员和 Product Owner 协商 Sprint 范围 | 让目标和权衡保持可见 |
 | 安全规则限制部署 | 团队遵守约束并寻找合规方案 | 与组织协作处理阻碍进展的审查 |
 
-## 常见误区
+:::predict 在 Scrum Team 内部，由谁决定谁在何时如何完成工作？
+Scrum Team 是自我管理的，由团队内部自行决定谁在何时如何完成工作。
+:::
 
+:::warning 避免用指令式任务分配来“拯救”团队
 - 因为期限临近就给个人分派任务。让开发人员组织工作，并明确展示产能。
 - 认为 Sprint Backlog 在 Planning 后就固定不变。检视结果改变最佳计划时，应更新它。
 - 将自我管理误解为无需承担责任。让 Sprint Goal、Definition of Done 和 Product Goal 保持可见。
 - 允许利益相关者直接把紧急工作塞进开发人员的任务队列。将请求提交给 Product Owner，并讨论其影响。
 - 将个人利用率作为主要成功指标。检视成果、质量和目标进展。
+:::
 
-## 考试重点
-
+:::exam-lens 识别自我管理的 Scrum Team 在内部决定哪些事项
 - 区分团队自主决定由谁、何时以及如何工作的权力，与 Product Owner 对价值和工作排序的责任。
 - 选择能够培养团队自我管理能力的 Scrum Master 赋能式响应。
 - 运用 Sprint Goal 和 Definition of Done 推理团队在压力下如何调整。
 - 认识到开发人员会在 Sprint 期间更新 Sprint Backlog 计划。
 
-## 总结
+核心要点：
 
 - 自我管理赋予团队在 Scrum 目标和约束范围内自行组织工作的权力。
 - Product Owner 对工作进行排序并协作讨论范围；开发人员拥有 Sprint 计划。
 - Scrum Master 赋能团队提升效能并排除障碍，但不分派团队任务。
 - 可见的证据使团队能够在保持质量的同时作出调整。
+:::

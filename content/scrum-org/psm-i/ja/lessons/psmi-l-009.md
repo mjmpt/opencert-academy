@@ -1,16 +1,34 @@
 ---
-exam: psm-i
-lang: ja
 id: psmi-l-009
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-5
+lang: ja
 title: 3つの作成物、3つのコミットメント
 summary: 各Scrum作成物を対応するコミットメントに結び付け、検査の共通の参照点にします。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: 2026-12-13
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - an emergent, ordered list
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: 2026-12-13
+  expect:
+  - Understanding and Applying the Scrum Framework
+  - Artifacts, Done
 ---
 
-## シナリオ
-
+:::brief 作成物と確約が前提の食い違いを防ぐ
 公共部門の給付チームがSprintを終えましたが、運営グループには3種類の異なる状況報告が届いています。1つは更新リリースの準備ができているとし、別の報告は未完了の統合作業を数え、3つ目はリリースが完了したとしています。Scrum Masterは、次の検査の前に、作成物の情報とそのコミットメントをチームが理解できるよう支援します。
+:::
 
-## 知っておくべきこと
+## 各 Scrum 作成物を単一の公式な確約へ対応付ける
 
 ### 作成物によって作業と価値を検査できる
 Scrumでは、Product Backlog、Sprint Backlog、Incrementの3つを正式な作成物として定めています。これらは作業または価値を表し、重要な情報の透明性を最大化するように設計されています。ステークホルダーは、関連する作成物を確認し、個人的な状況説明に頼らず、その内容を理解できる必要があります。作成物は単なる文書やツールの画面ではありません。検査と適応の共通基盤を可能にする情報です。
@@ -35,7 +53,58 @@ Product Ownerは、Product Goalの策定と伝達を含む、効果的なProduct
 
 ステークホルダーから、ある機能がリリース可能かと尋ねられることがあります。確認すべきなのは、その作業が利用可能なIncrementに含まれ、Definition of Doneを満たしているかどうかです。開発者がカードを「完了」という列に移動したかどうかではありません。チームのDefinition of Doneを満たさない場合、その作業はIncrementの一部ではありません。今後の検討に向けてProduct Backlogに戻します。これはフレームワーク上のルールであり、状況報告を良く見せるために免除できるチーム独自の好みではありません。
 
-## 実務での適用
+```oca-walkthrough
+{
+  "id": "psmi-l-009-artifacts-commitments",
+  "mode": "flow",
+  "platform": "Scrum Framework",
+  "title": "Scrum の 3 つの作成物と 3 つの確約",
+  "caption": "各作成物は重要な情報の透明性を最大化するための情報を含みます。",
+  "trademark": "The 2020 Scrum Guide (CC BY-SA 4.0) に基づく説明図です。Scrum.org および Professional Scrum Master は Scrum.org の商標です。OpenCert Academy は Scrum.org と提携していません。",
+  "nodes": [
+    {
+      "id": "pb",
+      "label": "Product Backlog",
+      "sub": "Product Goal"
+    },
+    {
+      "id": "sb",
+      "label": "Sprint Backlog",
+      "sub": "Sprint Goal"
+    },
+    {
+      "id": "inc",
+      "label": "Increment",
+      "sub": "Definition of Done"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Product Backlog -> Product Goal",
+      "note": "プロダクト改善に必要なものの創発的で順序付けられた一覧です。Product Goal が長期目標です。",
+      "activeNodes": [
+        "pb"
+      ]
+    },
+    {
+      "label": "2. Sprint Backlog -> Sprint Goal",
+      "note": "Sprint Goal 達成のために Developers が計画する作業のリアルタイムな全体像です。",
+      "activeNodes": [
+        "sb"
+      ]
+    },
+    {
+      "label": "3. Increment -> Definition of Done",
+      "note": "Product Goal への具体的な踏み石です。Definition of Done を満たした作業のみ Increment に入ります。",
+      "activeNodes": [
+        "inc"
+      ]
+    }
+  ]
+}
+```
+
+## 確約を使って認識のずれを表面化させる
 
 給付チームのProduct Goalは、対象となる住民が電話をかけずにオンラインで更新手続きをできるようにすることです。Sprint Planningで、チームは更新申請者の本人確認の失敗を減らすことに合意します。Developersは、本人確認の再試行フローを改善するバックログ項目を選び、Sprint Backlogに実行可能な計画を記述します。Sprint中にタスクの順序を変えても、Sprint Goalは成果として維持されます。
 
@@ -49,25 +118,29 @@ Scrum Masterは、短時間の作成物の確認を進行できます。まず�
 | Sprint Backlog | Sprint Goal | このSprintの目標と現在の計画は何ですか？ |
 | Increment | Definition of Done | どの作業が利用可能で、求められる品質基準を満たしていますか？ |
 
-## よくある落とし穴
+:::predict Product Backlog に対する進捗測定の基準として透明性と集中をもたらす確約は何ですか。
+Product Goal が Product Backlog の確約です。Scrum Team の長期目標となるプロダクトの将来状態を表します。
+:::
 
+:::warning 責任を曖昧にする追加の作成物を増やさない
 - **ボード自体が作成物だと考える。** ボードが表している情報と、その情報が透明になっているかを検査します。
 - **Product GoalをSprintのタスクリストとして使う。** 長期的なプロダクトの目標と、Sprintの単一の目標を区別します。
 - **選択した項目のまとまりをSprint Goalと呼ぶ。** Sprintに価値がある理由を述べ、選択した作業は別に示します。
 - **部分的にしか検証されていない作業をIncrementに含める。** Definition of Doneを一貫して適用します。
 - **Sprint Reviewをリリース判定の関門だと考える。** Guideでは、利用可能なIncrementはSprint Reviewより前に提供してもよいとされています。
+:::
 
-## 試験のポイント
-
+:::exam-lens Product Backlog、Sprint Backlog、Increment の組み合わせを検証する
 - 3つの作成物それぞれに対応するコミットメントを答える。
 - 長期的なProduct GoalとSprint Goalを区別する。
 - コミットメントが透明性を高め、検査の基盤となる仕組みを説明する。
 - Definition of Doneを満たさない作業がIncrementに含まれるか判断する。
 
-## まとめ
+重要なポイント:
 
 - Scrumには3つの作成物があり、それぞれに異なるコミットメントがある。
 - Product GoalはProduct Backlogに含まれ、将来の状態を示す。
 - Sprint Goalは、そのSprintにおけるDevelopersの単一の目標である。
 - Definition of Doneは、Incrementに求められる状態を記述する。
 - 作成物の検査は、現在の根拠が意図した成果と異なる場合の適応を支える。
+:::
