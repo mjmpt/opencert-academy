@@ -11,6 +11,7 @@ exams:
     vendor: Microsoft
     name: "Microsoft Certified: Azure Fundamentals"
     code: AZ-900
+    archetype: cloud-ops
     version: "skills measured as of 2026-07-20"
     target_for_content: true
     exam_languages: [en, ja, zh-Hans, ko, es, de, fr, id, ar-SA, zh-Hant, it, pt-BR, ru]
