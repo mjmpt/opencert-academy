@@ -43,7 +43,7 @@ Con ECS o EKS si possono eseguire container su istanze EC2 gestite direttamente,
 
 ### Calcolo serverless: AWS Lambda
 
-**AWS Lambda** esegue il codice senza necessità di predisporre o gestire server. Una funzione si avvia quando arriva un evento, come il caricamento di un file su S3, una chiamata API o una pianificazione. Lambda scala eseguendo più copie in parallelo, e si paga in base al numero di richieste e al tempo di calcolo utilizzato. Una singola invocazione può durare fino a 15 minuti, quindi Lambda è adatto ad attività brevi e non a job lunghi. Il codice di ridimensionamento delle immagini è un caso tipico per Lambda: viene eseguito qualche centinaio di volte al giorno e non costa nulla quando è inattivo.
+**AWS Lambda** esegue il codice senza necessità di predisporre o gestire server. Una funzione si avvia quando arriva un evento, come il caricamento di un file su S3, una chiamata API o una pianificazione. Lambda scala eseguendo più copie in parallelo, e si paga in base al numero di richieste e al tempo di calcolo utilizzato. Le Lambda Event Functions on demand supportano fino a 30 minuti per invocazione. Con Lambda Managed Instances, le invocazioni asincrone e gli event source mapping compatibili supportano fino a 90 minuti, con l'eccezione dei mapping per Amazon MQ e Amazon DocumentDB. Il limite per le invocazioni sincrone è di 30 minuti. Il codice di ridimensionamento delle immagini è un caso tipico per Lambda: viene eseguito qualche centinaio di volte al giorno e in questa configurazione on demand si paga per le richieste e il tempo di esecuzione.
 
 ### Confronto tra le opzioni di calcolo
 
@@ -111,8 +111,8 @@ La funzione Lambda è collegata al bucket di caricamento tramite una notifica di
 
 ## Errori comuni
 
-- **Eseguire codice breve e guidato da eventi su un'istanza EC2 sempre accesa.** Lambda non costa nulla quando è inattivo e non richiede patch.
-- **Inserire un job di oltre 15 minuti in una singola invocazione Lambda.** Usare EC2, Fargate, AWS Batch oppure suddividere il lavoro.
+- **Eseguire codice breve e guidato da eventi su un'istanza EC2 sempre accesa.** AWS gestisce i server di Lambda. Provisioned Concurrency prevede un costo separato quando viene abilitata.
+- **Eseguire due ore di transcodifica video in una singola invocazione.** Usare EC2, Fargate, AWS Batch oppure suddividere il lavoro.
 - **Confondere Auto Scaling con il bilanciamento del carico.** Auto Scaling cambia il numero di istanze. ELB distribuisce il traffico tra di esse.
 - **Pensare che Fargate sia un orchestratore di container separato.** Fargate è il motore di calcolo serverless per ECS ed EKS.
 - **Collocare tutte le istanze in un'unica Availability Zone.** Distribuire il gruppo di Auto Scaling su almeno due AZ per l'alta disponibilità.
@@ -129,6 +129,6 @@ La funzione Lambda è collegata al bucket di caricamento tramite una notifica di
 
 - EC2 fornisce server virtuali raggruppati in famiglie: uso generico, calcolo, memoria, storage e calcolo accelerato.
 - ECS ed EKS eseguono container; Fargate li esegue senza server da gestire.
-- Lambda esegue codice guidato da eventi per un massimo di 15 minuti per invocazione, senza server.
+- Lambda esegue codice guidato da eventi. Verifica la durata massima per il tipo di invocazione in uso.
 - Auto Scaling regola e ripristina il numero di istanze; ELB distribuisce il traffico sui target integri.
 - Elastic Beanstalk e Lightsail semplificano l'esecuzione di un'app quando non serve il pieno controllo.
