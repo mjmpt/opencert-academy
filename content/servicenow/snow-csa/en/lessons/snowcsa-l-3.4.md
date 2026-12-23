@@ -22,85 +22,59 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Service Review Dispute: Why the Monthly P1 Report Missed Half of Last Month's Outages
+Leadership asks how many Priority 1 incidents **opened last month** per Assignment Group. The chart presented in the meeting filters on `Active is true`, counting only P1s still open *today* and completely omitting every P1 already resolved last month. Writing the exact operational question first, choosing the right chart type, reconciling totals against a matching list, and respecting `report_view` ACLs prevents misleading executive reporting.
+:::
 
-A service review asks how many P1 incidents opened last month per assignment group. The first report counts currently open P1s, which answers a different question and understates the month. The administrator rebuilds the report over opened date with group breakdown, checks the count against a list with the same conditions, and documents the question beside the chart so the next review does not reuse the wrong report.
+## Designing a report around one exact operational question
 
-## What you need to know
+Every ServiceNow report (or **Data Visualization** in Platform Analytics) rests on four explicit choices:
+1. **Data Source / Table**: pick the exact table (`incident`, or parent `task` when spanning mixed work types, or a reusable **Report Source**).
+2. **Filter Conditions**: match the **exact business question**:
+   - *"P1s opened last month"* -> `Opened on Last month AND Priority is 1` (includes resolved and closed tickets!).
+   - *"Current open P1 backlog"* -> `Active is true AND Priority is 1`.
+3. **Aggregation & Grouping (including Dot-Walking)**: count/sum/average grouped by a local field (`Assignment group`) or a **dot-walked reference field** (`Caller.Company`, `Assignment group.Manager`).
+4. **Visualization Type**: match chart family strictly to the analytical claim.
 
-### A report answers one question over one selection
+### Choosing the right visualization type for the message
 
-A report selects records from a table or view by conditions, then aggregates them by chosen fields. The question decides the selection: incidents opened last month is not incidents currently open, and the two reports differ even with identical colours. Administrators write the question, the table, the conditions, and the grouping into the report description. Without that contract, charts get quoted in meetings for purposes they never measured, and nobody can reconstruct the selection after filters, groups, or fields change.
+| Analytical Question | Best Visualization Type | Anti-Pattern to Reject |
+|---|---|---|
+| **Compare discrete categories** (P1 count per Assignment Group) | **Bar / Horizontal Bar** | Pie chart with 15 tiny unreadable slices |
+| **Track trend over time** (weekly incidents over a quarter) | **Line / Area / Trend** | Pie chart (cannot express chronological time order) |
+| **Part-to-whole share** (3 to 5 categories summing to 100%) | **Pie / Donut** (few slices only) | Using Pie when categories overlap or exceed ~6 items |
+| **One headline KPI right now** (currently open P1 count) | **Single Score** | Multi-column raw list widget |
+| **Cross-tabulate two dimensions** (Priority x Assignment Group) | **Pivot / Multilevel Pivot** | Unsorted flat list |
 
-Write the question into the report. A chart without its selection is an anecdote.
+## Access rules (`report_view`), sharing, and Interactive Filters
 
-### Chart type carries the message
-
-Bar charts compare categories such as groups or priorities. Line charts show movement over time. Pie style charts show share of a whole and mislead when categories multiply. Single score displays one number for dashboards. Choosing the chart is choosing the claim: trend claims need time axes, comparison claims need categories, and share claims need a defensible whole. The exam expects the administrator to reject a pie chart for monthly trend data and a table listing where a comparison chart was asked for, on message grounds rather than taste.
-
-Match chart type to claim: compare, trend, share, or single value.
-
-### Dot walking reaches fields on related records
-
-Reports can include fields from tables that extend the task table by starting with the parent table, and dot walking builds chains of field names to reach related record fields. An incident report grouped by the caller company uses a chained path from incident to user to company. Role requirements apply: report building needs the reporting roles the instance grants. Access rules still filter what the viewer may see, so a manager report and an agent report over the same table can legitimately differ in rows.
-
-Chained field paths reach related data. Access rules still decide visible rows.
-
-### Filters on dashboards change every widget that accepts them
-
-Interactive filters on dashboards let viewers filter reports dynamically without modifying the original reports. That power creates the review meeting classic: two people look at the same dashboard with different filter states and argue over different numbers. Dashboard owners document the default filter state and train presenters to state it aloud. Report builders separate the stored report definition from the viewer filter state when counts disagree.
-
-State the dashboard filter aloud before quoting numbers from it.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the monthly P1 report and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Build the monthly P1 by group report, prove the count with a matching list, and document the question.
-
-1. Write the review question and selection conditions into the ticket first.
-2. Build a bar report of incidents by assignment group for opened last month, priority 1.
-3. Run a list with identical conditions and compare the totals.
-4. Add the report to a test dashboard and apply an interactive filter to observe the change.
-5. Document question, conditions, and grouping beside the saved report.
+- **Row-level security still applies**: sharing a report (`Me`, `Groups and Users`, or `Everyone`) grants permission to *open the visualization*, yet ServiceNow still enforces table and **`report_view` ACLs** per viewer. An IT Director and a regional analyst opening the exact same report can legitimately see different totals because each only aggregates rows they are authorized to read.
+- **Reconcile against a list**: before presenting any new report to leadership, run `incident.list` with the **identical Condition Builder filter** and verify the total row count matches 100%.
+- **Interactive Filters on Dashboards**: allow viewers to slice multiple dashboard widgets dynamically (for example filtering by `Assignment group = Network`) without editing the saved report definitions. Always state active dashboard filter selections aloud during reviews so attendees do not argue over mismatched numbers.
 
 ```text
-Question: P1 incidents opened last month, by assignment group
-Table: Incident
-Conditions: Opened during last month AND Priority is 1
-Grouping: Assignment group (bar chart)
-Proof: list with same conditions returns the same total
+Documented Report Contract:
+  Question:   How many P1 incidents opened last month, broken down by Assignment group?
+  Table:      incident
+  Conditions: Opened on Last month AND Priority is 1 (Critical)
+  Type:       Horizontal Bar grouped by Assignment group
+  Audit:      Matched exact row count against incident.list with identical filter.
 ```
 
-The report contract block is the deliverable the meeting actually needs. Question, table, conditions, and grouping travel with the chart, so a later reader can rebuild the selection or reject the chart for a different question without guessing.
+:::predict Diagnose before checking: why does a shared report show `42` incidents for an `admin` and `18` incidents for a regional manager at the exact same second?
+ServiceNow evaluates **read and `report_view` ACLs** dynamically for the viewing user. The regional manager only has access to their region's rows (18), whereas `admin` sees all 42 rows across every region. Always test shared reports by impersonating each target audience role.
+:::
 
-| Question type | Chart family | Example |
-|---|---|---|
-| Trend over time | Line | Incidents per week this quarter |
-| Compare categories | Bar | P1 count by assignment group |
-| Share of a whole | Pie only with few categories | Resolved by category for one month |
-| One headline number | Single score | Open P1 count right now |
+:::warning Common ServiceNow reporting pitfalls
+- **Filtering on `Active is true` to answer a historical "opened last month" question**: silently excludes every ticket already resolved during that month.
+- **Using a Pie chart for time-series trends or 20 assignment groups**: use **Line** for time trends and **Bar** for multi-category comparisons.
+- **Publishing a report without checking `report_view` ACLs as a target user**: `admin` tests hide permission gaps where managers see zero or partial rows.
+- **Sharing a dashboard without communicating Interactive Filter defaults**: viewers compare unfiltered vs filtered numbers in the same meeting.
+- **Saving reports with generic names (`Incidents Report 2`) and blank descriptions**: teammates reuse the wrong selection for future reviews.
+:::
 
-## Common pitfalls
-
-- **Answering a monthly question with current open records.** Opened date and current state are different selections.
-- **Pie charts for trends or many categories.** Slice overload hides the message. Choose bar or line.
-- **Quoting dashboards without filter state.** Interactive filters change numbers silently. State them aloud.
-- **Assuming every viewer sees the same rows.** Access rules filter per user. Prove counts per audience.
-- **Saving reports without their question.** Undocumented charts get reused for the wrong decision.
-
-## Exam focus
-
-- State the question, table, conditions, and grouping for every report.
-- Choose chart type by claim: trend, comparison, share, or value.
-- Use dot walking to group by related record fields.
-- Reconcile report totals with a list using identical conditions.
-
-## Summary
-
-- The monthly p1 report comes first: read the current state before changing anything.
-- **A report answers one question over one selection**: A report selects records from a table or view by conditions, then aggregates them by chosen fields.
-- **Chart type carries the message**: Bar charts compare categories such as groups or priorities.
-- **Dot walking reaches fields on related records**: Reports can include fields from tables that extend the task table by starting with the parent table, and dot walking builds chains of field names to reach related record fields.
-- **Filters on dashboards change every widget that accepts them**: Interactive filters on dashboards let viewers filter reports dynamically without modifying the original reports.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-3.4 reporting checklist
+- Define report Data Source/Table, exact Condition Builder filters (historical `Opened on` vs live `Active`), grouping (including dot-walking across Reference fields), and matching chart types (Bar, Line, Pie, Single Score, Pivot).
+- Reconcile report totals against a matching list view and verify sharing visibility alongside row-level / `report_view` ACLs per audience.
+- Explain how **Interactive Filters** modify dashboard widgets at runtime without altering underlying report definitions.
+:::

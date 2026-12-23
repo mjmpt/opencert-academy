@@ -22,84 +22,97 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Major incident bridge at 03:00: the Payments checkout page is down, and engineering teams are arguing over which PostgreSQL instance backs it. Discovery created one Linux server CI while a manual spreadsheet import created a duplicate server CI with no relationship to the Payments application. Your task is to repair the CI relationship graph so Incident impact and Change risk assessments read directly from the CMDB.
+:::
 
-During an outage the bridge cannot agree which database serves the failing payments application. The CMDB shows the application CI, its hosting server CI, and the database relationship in separate places because discovery data and manual entries were never reconciled. The administrator repairs the relationship chain, deduplicates one server CI, and documents which classes the service uses so the next bridge starts from the map instead of from opinions.
+## Configuration Items (CIs), classes, and the relationship graph
 
-## What you need to know
+The **Configuration Management Database (CMDB)** stores logical and physical components required to deliver IT services as **Configuration Items (CIs)** across an extended table hierarchy rooted at `cmdb_ci`, plus typed dependency links stored in **`cmdb_rel_ci`**.
 
-### The CMDB stores configuration items with relationships
+A flat inventory list of servers cannot answer "what breaks if we patch this database tonight?" The value of the CMDB comes from the **relationship graph** connecting infrastructure up to business services.
 
-The Configuration Management Database creates and maintains logical configurations supporting the network infrastructure required for services. Configuration items are entities stored in the CMDB representing physical, logical, or conceptual elements such as computers, routers, database instances, or services. Each CI has attributes, relationships, and dependencies on other CIs, which provide insight into the impact of outages or changes. The value is the graph, not the inventory list: a flat list of servers answers no impact question during a bridge.
-
-The CMDB value is the relationship graph. A flat CI list answers nothing at 03:00.
-
-### CI classes place items in the hierarchy
-
-Configuration items sit in a class hierarchy extending the base CI table, with classes such as computer, database, application, and service types carrying their own fields. Class choice decides which fields exist, which parent queries find the record, and which relationships are valid. Putting a database instance in a generic server class loses its database fields and breaks service mapping that expects the database class. Administrators choose the most specific class the item truly is, guided by the class model rather than by the discovery tool default.
-
-Most specific true class wins. Generic classes lose fields and break mapping.
-
-### Relationships carry the impact story
-
-CI relationships stored in the CMDB relationship table connect items such as application runs on server, or service depends on database. Impact analysis walks those relationships to answer outage questions: what depends on the failed item, and what else shares it. Broken or missing relationships produce innocent looking bridges where each team defends its own partial map. Relationship audits therefore run before major incidents force the question, with orphans and duplicates cleaned as routine CMDB work.
-
-Audit relationships before bridges need them. Orphans surface during outages otherwise.
-
-### Incidents and changes consume the CMDB daily
-
-The CMDB tracks physical and logical states of service components, associating incidents to these states to aid trend analysis and problem reduction. Change impact assessment walks relationships from the items being changed. That daily consumption is the business case for data quality: a stale CMDB makes every impact assessment a work of fiction. Administrators tie CI quality tasks to incident and change processes, because the bridge team will trust the map exactly as much as the last reconciliation earned.
-
-Impact assessments are only as honest as the relationship data beneath them.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the payments service map repair and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Repair the payments service CI chain and prove impact walking from the database to dependent services.
-
-1. Open the configuration item for the database and list its relationships in test data.
-2. Walk relationships to the hosting server and to the payments application.
-3. Identify the duplicate server CI and merge or retire it per CMDB practice.
-4. Restore the missing application to server relationship and retest the walk.
-5. Record classes and relationships fixed in the ticket for the class model owner.
-
-```javascript
-var gr = new GlideRecord('cmdb_rel_ci');
-gr.addQuery('parent', 'PAYMENTS_APP_SYS_ID');
-gr.query();
-while (gr.next()) { gs.info('child=' + gr.getValue('child') + ' type=' + gr.getValue('type')); }
+```oca-walkthrough
+{
+  "id": "snowcsa-l-5-4-cmdb-flow",
+  "mode": "flow",
+  "title": "CMDB Dependency View: Walking Outage Impact",
+  "caption": "Tracing an outage from a failing PostgreSQL CI upward through cmdb_rel_ci relationships to the Payments API, hosting server, and Customer Checkout business service.",
+  "trademark": "Original OpenCert Academy architectural diagram based on ServiceNow CMDB documentation. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "nodes": [
+    { "id": "db", "label": "pay-db-01", "sub": "cmdb_ci_db_postgresql_instance" },
+    { "id": "srv", "label": "lnx-pay-04", "sub": "cmdb_ci_linux_server" },
+    { "id": "app", "label": "Payments API", "sub": "cmdb_ci_appl" },
+    { "id": "svc", "label": "Customer Checkout", "sub": "cmdb_ci_service" }
+  ],
+  "edges": [
+    { "from": "app", "to": "db" },
+    { "from": "app", "to": "srv" },
+    { "from": "svc", "to": "app" }
+  ],
+  "steps": [
+    {
+      "active": ["db"],
+      "label": "Start at the failing CI",
+      "note": "Monitoring opens an incident attached to pay-db-01 in its specific database class, giving responders database version, port, and owner fields."
+    },
+    {
+      "active": ["db", "app"],
+      "label": "Walk upstream Depends on links",
+      "note": "Reading cmdb_rel_ci reveals that Payments API depends on pay-db-01, immediately naming the impacted application tier."
+    },
+    {
+      "active": ["app", "srv"],
+      "label": "Check hosting infrastructure",
+      "note": "The Runs on relationship links Payments API to its deduplicated host lnx-pay-04, separating database failure from OS host failure."
+    },
+    {
+      "active": ["app", "svc"],
+      "label": "Surface affected Business Service",
+      "note": "Walking one hop further identifies Customer Checkout as impacted, feeding accurate scope directly into Major Incident and Change impact views."
+    }
+  ]
+}
 ```
 
-The relationship query lists children of the application CI with their relationship types, which is the machine readable form of the impact walk the bridge performed by eye. Type values distinguish hosting from dependency links that free text notes cannot.
+## Choosing the most specific CI class
 
-| CMDB part | Holds | Bridge question it answers |
-|---|---|---|
-| CI record | One configuration item with attributes | What is this thing and where is it? |
-| CI class | Fields for items of that kind | Which record shape should this use? |
-| Relationship | Typed link between two CIs | What depends on the failed item? |
-| Service CI | Logical service over components | Which services does the outage touch? |
+Because CMDB tables extend `cmdb_ci` (and intermediate classes like `cmdb_ci_hardware` -> `cmdb_ci_computer` -> `cmdb_ci_server` -> `cmdb_ci_linux_server`), every CI must live in the **most specific class that accurately describes it**:
 
-## Common pitfalls
+| CMDB building block | Core table | What it determines | Consequence if misconfigured |
+|---|---|---|---|
+| **Base CI table** | `cmdb_ci` | Shared attributes (name, operational status, support group, environment) | Parent queries span all classes, but lack class-specific technical columns |
+| **Specific CI class** | e.g., `cmdb_ci_linux_server`, `cmdb_ci_db_instance` | Technical attributes (CPU, OS version, instance port) and valid discovery/mapping rules | Putting a database in a generic server class loses DB fields and breaks service mapping |
+| **CI Relationship** | `cmdb_rel_ci` | Parent CI, Child CI, and Relationship Type (`Runs on::Runs`, `Depends on::Used by`) | Missing links hide downstream service outages during incident and change reviews |
+| **CMDB Class Manager** | Platform UI | Visualizes class hierarchy, identification rules, and reconciliation settings | Central console for keeping classes and identification keys consistent |
 
-- **Flat inventories passed off as CMDB value.** Impact needs relationships, not lists.
-- **Generic classes for specific items.** Specific classes carry the fields mapping expects.
-- **Duplicate CIs from multiple discovery sources.** Deduplicate before bridges trust the map.
-- **Missing relationships discovered during outages.** Audit orphans routinely, not in bridges.
-- **Personal spreadsheets beside the CMDB.** Two maps guarantee arguments. Fix the CMDB.
+## Inspecting relationships and keeping CMDB data healthy
 
-## Exam focus
+Both **Incident Management** (linking affected CIs for trend and problem analysis) and **Change Management** (calculating impacted services before approving a maintenance window) consume the CMDB daily. When multiple data sources (Discovery, cloud connectors, manual imports) write to the CMDB without identification and reconciliation rules, duplicate CIs split relationships in half.
 
-- Store CIs as classified entities with attributes.
-- Maintain typed relationships for impact walking.
-- Deduplicate and reconcile discovery data routinely.
-- Use the CMDB graph for incident and change impact.
+```javascript
+// Inspect direct relationships where Payments API is the parent CI
+var rel = new GlideRecord('cmdb_rel_ci');
+rel.addQuery('parent', 'PAYMENTS_APP_SYS_ID');
+rel.query();
+while (rel.next()) {
+  gs.info('child=' + rel.child.getDisplayValue() +
+    ' type=' + rel.type.getDisplayValue());
+}
+```
 
-## Summary
+Use **CMDB Health Dashboard** metrics (**Completeness**, **Compliance**, and **Correctness**: duplicate, orphan, and stale CIs) on a routine schedule so orphan CIs and duplicate servers are remediated before a 03:00 outage bridge exposes them.
 
-- The payments service map repair comes first: read the current state before changing anything.
-- **The CMDB stores configuration items with relationships**: The Configuration Management Database creates and maintains logical configurations supporting the network infrastructure required for services.
-- **CI classes place items in the hierarchy**: Configuration items sit in a class hierarchy extending the base CI table, with classes such as computer, database, application, and service types carrying their own fields.
-- **Relationships carry the impact story**: CI relationships stored in the CMDB relationship table connect items such as application runs on server, or service depends on database.
-- **Incidents and changes consume the CMDB daily**: The CMDB tracks physical and logical states of service components, associating incidents to these states to aid trend analysis and problem reduction.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::warning Never maintain a parallel spreadsheet CMDB
+When operations teams keep "the real server list" in a side spreadsheet because the CMDB had duplicates once, Incident and Change impact calculations stay blind forever. Fix the identification/reconciliation rules and deduplicate the CIs inside ServiceNow so every process reads one trusted graph.
+:::
+
+:::predict Predict the operational effect: an administrator imports 20 PostgreSQL databases into the generic `cmdb_ci` base class instead of the specific PostgreSQL database class, and omits `cmdb_rel_ci` links to the applications using them. What two capabilities break immediately?
+**1. Class-specific database fields and discovery matching are lost** (because the records sit in the generic base class instead of the specific database subclass). **2. Dependency Views and Change/Incident impact analysis cannot trace which applications or business services fail** if one of those databases goes offline.
+:::
+
+:::exam-lens CSA CMDB checkpoints
+- The CMDB models physical, logical, and conceptual **Configuration Items (CIs)** extending `cmdb_ci` plus typed relationships stored in **`cmdb_rel_ci`**.
+- Always classify each CI in the **most specific true class** using **CI Class Manager**.
+- **Dependency Views** visualize upstream and downstream relationships for Incident and Change impact assessment.
+- Monitor CMDB quality via **Completeness**, **Compliance**, and **Correctness** (orphans, duplicates, staleness) and reconcile multiple ingestion sources through Identification and Reconciliation rules.
+:::

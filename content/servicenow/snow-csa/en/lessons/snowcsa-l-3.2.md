@@ -22,84 +22,57 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Incident-Form Ticket: Resolution Code Vanished After Yesterday's Layout Edit
+Service desk analysts report that the **Resolution code** field disappeared from the Incident form right after a form cleanup, fearing historical resolution data was wiped. Inspecting **Configure > Form Layout** on the `Default view` shows the field was merely moved out of the `Resolution Information` section while every stored database value remains completely intact.
+:::
 
-Agents complain that the resolution code field vanished from the incident form after a layout change, while the data still exists on records. The administrator opens the form layout for the default view, finds the field removed from the section, and restores it beside the resolution notes. The ticket records view, section, and field so the next layout change can be reviewed against a known baseline.
+## Four distinct layers of a ServiceNow form
 
-## What you need to know
+| Form Layer | What It Controls | Stored Where | Impact of Editing |
+|---|---|---|---|
+| **Table Field (Dictionary)** | Underlying column, data type, max length, stored values (`sys_dictionary`) | Table database schema | Deleting a field from Dictionary deletes data; hiding it on a form **never** deletes data |
+| **Form View (`sys_ui_view`)** | Audience-specific layout (`Default view`, `Self Service`, `Major Incident`, `Workspace`) | UI View metadata | Editing `Default view` does **not** automatically change `Self Service` view |
+| **Form Sections** | Logical field groupings (`Notes`, `Related Records`, `Resolution Information`); render as **tabs** when Tabbed Forms are enabled | Form Section metadata | Controls reading order and agent completion flow |
+| **Related Lists** | Bottom-of-form child lists driven by **Reference fields** pointing back to the current record (e.g., Child Incidents, Affected CIs, Task SLAs) | Related List layout per view | Clicking **New** inside a Related List auto-populates the linking reference field on the child record |
+| **Form Annotations** | Read-only helper banners/dividers on the form | View definition only | **Stores zero data**; keep rare and concise so agents actually read warnings |
 
-### A form is a view over table fields
+## Form Design vs Form Layout vs Form Builder
 
-Form configuration involves changing the form layout and the related list layout. The form layout changes what appears on the form, while the fields themselves live on the table and keep their values whether shown or hidden. A view names one arrangement of fields and sections for a table, and different views serve different audiences. Removing a field from a view hides it on that view only. Diagnosing a missing field therefore starts with the view name, because the data question and the display question have different owners and different fixes.
+ServiceNow gives administrators three main editors for configuring forms (all captured inside Update Sets when edited in DEV):
+- **Configure > Form Design**: drag-and-drop canvas for arranging fields, creating new sections, adding field types directly onto a table, and switching between views cleanly.
+- **Configure > Form Layout**: classic slushbucket interface (`Available` <-> `Selected`), especially handy for **dot-walking** fields from referenced parent tables onto a form (e.g., pulling `Caller.Location` onto the Incident form) and creating new fields quickly.
+- **Form Builder** (Next Experience): modern visual workspace for editing both Core UI and Workspace views side by side.
+- **Configure > Related Lists**: separate slushbucket controlling which child tables appear at the bottom of the form (and **Configure > List Layout** inside a related list sets that related list's columns).
 
-Hidden on a view is not deleted from the table. Name the view first.
-
-### Sections group fields and become tabs when enabled
-
-Create sections on forms to help group related fields together, and when tabs are enabled each section appears on its own tab. Sections organise reading order: caller details first, work details next, resolution at the end. Field order inside a section guides agents through required information in a sensible sequence. Layout changes that move required fields below optional ones increase incomplete submissions, which is why layout review belongs with the process owner and not only with the administrator who can drag fields.
-
-Section order is instructions to the reader. Review it with the process owner.
-
-### Related lists show records that point back
-
-Related lists at the bottom of a form display records from other tables whose reference field points at the current record, such as incidents showing related problem or change entries. Related list layout chooses the columns shown there, independently of the main section fields. Creating a record from a related list applies the list filter and fills the linking reference automatically, which prevents orphan records that point nowhere. Administrators who cannot explain related lists cannot explain why child records inherit their parent link.
-
-Related lists are driven by reference fields on the child records.
-
-### Annotations guide without storing data
-
-Annotations are display text placed on a form to label areas or warn about a section. They hold no record data and submit nothing. Teams abuse annotations as a substitute for help text or training, which produces long warnings that agents stop reading. Used sparingly, one annotation explains a non obvious section. Used everywhere, annotations become noise and the real warning drowns. Layout work should budget annotation text like screen space, because it is screen space.
-
-Annotations explain layout. They store nothing and must stay rare.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the vanished resolution field and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Restore the resolution code field to the default incident view and prove values still exist on old records.
-
-1. Open the incident form layout control for the default view.
-2. Locate the resolution section and list the fields currently placed there.
-3. Add the resolution code field back beside the resolution notes field.
-4. Open a resolved incident in a fresh session and confirm field and value display.
-5. Record view, section, and field in the ticket for the next layout review.
+## Restoring `Resolution code` safely and verifying intact data
 
 ```text
-View: Default
-Section: Resolution
-Fields in order: Resolution code, Resolution notes
-Related list checked: Problem link still shows on resolved records
+1. Open an Incident record and confirm the active View name in the form header (Default view).
+2. Open Form Context Menu > Configure > Form Layout (or Form Design).
+3. Select Section: "Resolution Information" (verify View name is "Default view").
+4. Move "Resolution code" from Available back into Selected right beside "Resolution notes" -> Save.
+5. Open an older resolved Incident in a fresh session (and check incident.list) to confirm
+   stored values render immediately and Related Lists (e.g., Problem / Task SLAs) remain intact.
 ```
 
-The restored layout entry names view and section because the same field can be hidden on one view and present on another. The related list check proves the layout edit touched display only, while record linkage stayed intact.
+### Why field order and view selection matter operationally
 
-| Element | Stored where | Seen by |
-|---|---|---|
-| Field on a table | Record data | Views that include the field |
-| Form section | View definition | Users of that view |
-| Related list | Child table reference fields | Users of the parent view |
-| Annotation | View definition only | Users of that view |
+Placing required fields near the top of a section in the exact chronological sequence an analyst works (Caller -> Category/Service -> Assignment -> Work Notes -> Resolution) cuts incomplete submissions. Always coordinate section reordering with the **process owner** and record the exact **View name + Section name** in your change ticket so no one accidentally edits `Self Service` when analysts use `Default view` or `Workspace`.
 
-## Common pitfalls
+:::predict Diagnose before checking: if an administrator removes `Business service` from `Incident`'s `Default view` using Form Design, what happens to existing `Business service` values stored on 50,000 closed incidents?
+**Nothing is lost.** Removing a field from a form view only removes it from that visual layout; the column stays in `sys_dictionary`, all 50,000 database values remain intact, lists/reports still display them, and other views (such as `Major Incident` or `Workspace`) continue showing the field normally.
+:::
 
-- **Declaring data lost when a field is hidden.** Check the view layout before panicking about values.
-- **Moving required fields after optional ones.** Order drives completion. Agents follow the layout.
-- **Expecting related lists to filter themselves.** Child records appear through their reference fields.
-- **Wallpapering forms with annotations.** Long warnings stop being read. Keep guidance short.
-- **Editing the wrong view.** Views differ per audience. Confirm the view name in the ticket.
+:::warning Common form configuration pitfalls on ServiceNow CSA
+- **Panicking that data was deleted when a field disappears from a form**: check the **View name** and **Form Layout** first; hiding a field on a view never deletes table data.
+- **Editing the wrong View**: changes made to `Default view` do not fix a missing field inside `Self Service` or `Workspace` view.
+- **Expecting a Related List to exist without a Reference field (or M2M relationship)**: Related Lists work strictly because child records hold a Reference field pointing back to the parent record.
+- **Overusing Form Annotations**: annotations store no data; plastering long warning banners on every section creates banner blindness.
+- **Forgetting that Personalize Form (user icon) hides optional fields per user**: if only one agent is missing a non-mandatory field on a form, check their **Personalize Form** checkboxes before changing shared Form Layout.
+:::
 
-## Exam focus
-
-- Explain views, sections, fields, and related lists as separate layers.
-- Diagnose missing fields by view before questioning stored data.
-- Use related lists through child reference fields.
-- Keep annotations short and rare.
-
-## Summary
-
-- The vanished resolution field comes first: read the current state before changing anything.
-- **A form is a view over table fields**: Form configuration involves changing the form layout and the related list layout.
-- **Sections group fields and become tabs when enabled**: Create sections on forms to help group related fields together, and when tabs are enabled each section appears on its own tab.
-- **Related lists show records that point back**: Related lists at the bottom of a form display records from other tables whose reference field points at the current record, such as incidents showing related problem or change entries.
-- **Annotations guide without storing data**: Annotations are display text placed on a form to label areas or warn about a section.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-3.2 form anatomy checklist
+- Distinguish Table Dictionary fields (data storage), **Views** (audience layouts), **Sections** (field groupings / tabs), **Related Lists** (child records linked via Reference fields), and **Annotations** (display-only text).
+- Use **Form Design**, **Form Layout** (including dot-walking), **Form Builder**, and **Configure > Related Lists** cleanly inside the correct View.
+- Diagnose missing fields by checking Personalize Form (single user) vs View layout (all users in that view) vs UI Policy / ACL rules before questioning stored data.
+:::

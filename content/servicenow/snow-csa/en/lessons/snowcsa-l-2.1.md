@@ -22,85 +22,57 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Change-Window Request: Enabling Knowledge Feedback Tasks Without Breaking Production Entitlements
+The knowledge manager needs Knowledge Feedback Tasks enabled before next month's go-live. A teammate opens Production and finds the **Activate** button greyed out. Activating ServiceNow plugins and Store applications safely requires understanding **entitlement routes**, **prerequisite dependency chains**, **demo data hygiene**, and why plugin activation is **irreversible**.
+:::
 
-During a change window the team needs knowledge feedback tasks in the test instance before the go live. The administrator finds the required plugin, checks whether it needs a subscription or a support request, activates it in test, and only then repeats the request for production. A colleague had tried to activate the same plugin directly in production and hit a greyed out button. The difference is entitlement and environment, not effort.
+## How plugins and Store applications extend the platform
 
-## What you need to know
+**Plugins** and **ServiceNow Store applications** (managed under **All > System Applications > All Available Applications > All**) bundle new tables, roles, menus, business logic, and optional **demo data** into an instance:
 
-### Plugins add features to the platform
+- **Default active plugins**: ship already enabled on new instances.
+- **Self-service admin plugins**: administrators with `admin` role activate directly in sub-production (and production where entitled).
+- **Subscription / Support-gated plugins**: require a valid license entitlement; in Production, the **Activate** button is often unavailable and must be requested via **Now Support** so ServiceNow verifies subscription entitlement before modifying live schemas.
 
-You can activate most plugins to expand features and functionalities in the platform. Activation installs tables, roles, menus, and sometimes demo data. Some plugins activate by default, others wait for an administrator, and others need ServiceNow personnel through a support request. The deciding factors are the licence the organisation bought and whether the instance is production. An administrator reads the plugin description and its activation method before choosing a path, because the greyed out button in production is a policy control, not a fault to work around.
+| Scenario | Correct Action | Underlying Platform Rule |
+|---|---|---|
+| Entitled / free plugin in DEV or TEST | Activate via **All Available Applications > All** | Verify dependencies and optional demo data first |
+| Paid / greyed-out plugin in PROD | Submit activation request via **Now Support** | Greyed-out button is an entitlement/governance control, not a bug |
+| Feature activated by mistake or later retired | **Restrict access via roles, menus, and ACLs** | **Activated plugins CANNOT be disabled or deactivated** |
+| Plugin requires prerequisite plugins | Review & approve full dependency tree before confirming | Installing without dependencies yields half-working screens |
 
-Read the activation method first. Entitlement decides the route.
+## Four operational rules tested heavily on CSA
 
-### Dependencies activate with the plugin or block it
+1. **Irreversibility**: once a plugin is activated, **you cannot disable or deactivate it**. Always activate and validate in a **non-production instance (DEV/TEST) first**; if a capability must later be hidden, lock down its modules and tables using roles and ACLs (rollback contexts are emergency recovery tools, never a routine off switch).
+2. **Dependency cascades**: activating a plugin often automatically activates prerequisite partner plugins. Record **every** plugin touched in your change ticket so DEV, TEST, and PROD remain identical.
+3. **Demo data discipline**: many plugins offer a **"Load demo data"** checkbox. Demo records are useful in a sandbox or training instance, yet loading them into Production pollutes live incident queues, CMDB counts, and executive reports. Leave demo data unchecked in Production.
+4. **Functional verification beats status flags**: seeing `Installed` / `Active` in the application manager is only half the check. Prove real functionality by impersonating a **non-admin user holding the new application role** and completing an end-to-end task (opening the menu, creating a record in the new table, verifying related screens load cleanly).
 
-A plugin can depend on other plugins. When activation starts, the system notifies the administrator of dependencies before it completes, and continuing activates the required plugins as well. Some plugins install without features that depend on unmet plugins, which produces a half working capability that confuses support teams. Checking the dependency list in advance prevents the classic outcome where the main plugin is active and the screens that need its partner plugin are missing. The change record should list every plugin that activation touched.
-
-List dependencies before activation and record every plugin that changed state.
-
-### Activated plugins cannot simply be switched off
-
-After a plugin is activated, you cannot disable or deactivate it. Restricting access through roles and ACLs hides the functionality instead. Some plugins support rollback contexts, but rollback is recovery work, not a routine off switch. That irreversibility is why activation happens in a non production instance first, with the installed features tested there. In production, paid plugins that were not activated automatically are normally requested through support so the subscription is verified before tables are created in the live instance.
-
-Treat activation as permanent. Test in a lower instance and hide by role if needed.
-
-### Proof means using the new capability, not seeing active status
-
-Activation success is proven by using the feature: the menu appears for a test user with the right role, a record can be created in the new table, and dependent screens load. Status pages and plugin lists confirm the state, while a task based check confirms the value. Demo data installed by some plugins must be identified and removed or ignored deliberately, because leftover demo records pollute reports and confuse training. The ticket closes when a user with the intended role completes the intended task.
-
-Verify with a real task by a role holder. Active status alone proves little.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the plugin activation change and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Activate a plugin in the test instance, prove the capability, then request production activation correctly.
-
-1. Confirm the business need and the exact plugin name from the change record.
-2. Open System Applications and locate the plugin in All Available Applications.
-3. Read the description for subscription needs, dependencies, and demo data notes.
-4. Activate in the test instance and accept listed dependencies explicitly.
-5. Sign in as a test user with the new role and complete one real task end to end.
-6. File the production request through the support route if the button is unavailable there.
+## Safe activation checklist from TEST to PROD
 
 ```text
-All > System Applications > All Available Applications > All
-Find the plugin by name, read dependencies, then Activate
-Test instance: complete one task with a role holder account
-Production: request activation through Now Support when entitlement applies
+1. Navigate to All > System Applications > All Available Applications > All in TEST.
+2. Search exact plugin/application name; inspect description, licensing, and Dependencies list.
+3. Click Install / Activate; confirm whether "Load demo data" should stay UNCHECKED.
+4. Record the main plugin ID plus all dependent plugins activated in the change ticket.
+5. Impersonate a test user with the newly installed role and execute a real end-to-end record workflow.
+6. After UAT sign-off, activate in PROD during the change window (or request via Now Support if entitlement-gated).
 ```
 
-The path differs by instance on purpose. Test activation proves features and demo data effects where mistakes are cheap. Production activation through support proves entitlement before live tables change. Both routes end with the same evidence: a role holder completing a real task.
+:::predict Predict before clicking: an administrator accidentally activates an extra plugin in Production and wants to uninstall it cleanly five minutes later. What can they do?
+They **cannot disable or deactivate the plugin**. ServiceNow treats plugin activation as permanent schema installation. To hide the unwanted capability from users, restrict its application menus, modules, and tables using **roles and ACLs** (and ensure future tests always run in DEV/TEST first).
+:::
 
-| Situation | Correct route | Why |
-|---|---|---|
-| Free plugin, test instance | Activate from All Available Applications | Standard admin action with dependency notice |
-| Paid plugin, production | Request through Now Support | Subscription verified before live change |
-| Plugin already active | Use it and assign roles | Activation cannot be repeated or undone |
-| Feature must be hidden | Restrict by roles and ACLs | Deactivation is not available after activation |
+:::warning Common plugin and application activation pitfalls
+- **Activating a brand-new plugin directly in Production**: schema changes are permanent and cannot be switched off cleanly; always validate in DEV/TEST first.
+- **Checking "Load demo data" in Production**: injects fake users, CIs, and tasks directly into live reporting and queues.
+- **Treating a greyed-out Activate button in Production as a browser glitch**: it indicates license entitlement or Now Support activation requirements.
+- **Ignoring the prerequisite dependency notice**: leaves undocumented partner plugins enabled in TEST that are forgotten during the Production change window.
+- **Signing off solely as `admin` after seeing `Active`**: `admin` bypasses many role restrictions; always test end-to-end with an ordinary role holder.
+:::
 
-## Common pitfalls
-
-- **Activating straight in production.** Test first. Activation installs tables and cannot be undone cleanly.
-- **Ignoring the dependency notice.** Partner plugins arrive with your choice. Record them all.
-- **Leaving demo data unexamined.** Demo records distort lists and reports. Identify and handle them.
-- **Calling a greyed out button a bug.** It usually signals entitlement or production controls.
-- **Closing on active status.** Prove a real task with a role holder before closing.
-
-## Exam focus
-
-- Choose the activation route by entitlement and instance.
-- Read dependencies and demo data notes before activating.
-- Accept that activation is effectively permanent and hide features by role instead.
-- Prove the capability with a real task, not a status flag.
-
-## Summary
-
-- The plugin activation change comes first: read the current state before changing anything.
-- **Plugins add features to the platform**: You can activate most plugins to expand features and functionalities in the platform.
-- **Dependencies activate with the plugin or block it**: A plugin can depend on other plugins.
-- **Activated plugins cannot simply be switched off**: After a plugin is activated, you cannot disable or deactivate it.
-- **Proof means using the new capability, not seeing active status**: Activation success is proven by using the feature: the menu appears for a test user with the right role, a record can be created in the new table, and dependent screens load.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-2.1 plugin & application checklist
+- Locate and install plugins/applications via **All > System Applications > All Available Applications > All**, distinguishing self-service vs **Now Support** entitlement routes.
+- Explain plugin dependency cascades, when to avoid **Load demo data**, and the strict rule that **activated plugins cannot be deactivated** (hide via roles/ACLs instead).
+- Validate new capabilities functionally in non-production first by impersonating a target role holder rather than relying on `Active` status alone.
+:::

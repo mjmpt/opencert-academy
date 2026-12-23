@@ -26,86 +26,57 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Major-Incident Bridge Escalation: Missing Alerts, Double Sends, and a Reply That Created a Duplicate Ticket
+During an active P1 bridge, three stakeholders miss the major-incident email, one engineer receives it twice, and a manager's forwarded email reply spawns a brand-new duplicate incident instead of updating the active ticket. Following a strict four-stage triage sequence (**Generation -> Content -> Recipients -> Delivery**) alongside **Inbound Email Action** matching rules isolates every fault without blind configuration churn.
+:::
 
-During an outage bridge, three people miss the major incident email, one person gets it twice, and a reply email creates a duplicate incident. The administrator works the evidence in order: preferences for the three missing recipients, duplicate conditions for the double send, and inbound action rules for the accidental creation. Each symptom gets a different fix, and the bridge stops changing configuration blindly.
+## The 4-stage notification triage ladder
 
-## What you need to know
+Never guess at triggers or SMTP relays before reading evidence in strict order:
 
-### Preferences decide whether a generated email is wanted
+| Stage | Diagnostic Question | Exact Place to Check | What It Proves |
+|---|---|---|---|
+| **1. Generation** | Did ServiceNow create any `sys_email` row? | **System Logs > Emails (`sys_email.list`)** | Zero rows = Notification condition, inactive rule, or outbound email disabled; 2 rows = overlapping notifications or Flow + Notification duplicate |
+| **2. Content** | Did variables and subject render cleanly? | Open the generated `sys_email` record (`Body` / `Headers`) | Blank fields point to invalid `${variable}` names or missing schema columns |
+| **3. Recipients** | Why was a specific user included or skipped? | Notification **Who will receive** + user's `sys_user` email + **Notification Preferences** + **Preview Notification** | Single missing user while peers receive mail = personal preference opt-out, blank email, or `Send to event creator` unchecked |
+| **4. Delivery** | Did the message leave ServiceNow cleanly? | `sys_email` `Type` (`sent` vs `send-ready` vs `send-ignored`) & SMTP logs | `Type = sent` proves ServiceNow handed mail to SMTP; escalate to Exchange/Proofpoint/spam filtering |
 
-Notification preferences let each user enable or disable notification channels and subscribable notifications. An administrator can review them for a user, with impersonation where policy allows, which makes preference disputes provable instead of anecdotal. Preferences explain missing mail to one person while colleagues receive the same message normally. They never explain missing generation for everyone, which points back to trigger conditions. Reading preferences and the email log together separates personal filtering from instance failure in minutes.
-
-One user missing mail points at preferences. Everyone missing points at the trigger.
-
-### Duplicates come from overlapping definitions
-
-Two notifications with overlapping conditions, or one notification plus a flow email step, send twice for the same event. Duplicate reports therefore call for a definition inventory: which notifications exist on this table and state, and which fired into the log. The log shows each generated message separately, so the duplicate count is provable. Deleting one definition without checking the second leaves the behaviour half fixed, and disabling both loses the legitimate message the process needs.
-
-Count generated messages in the log, then inventory overlapping definitions.
-
-### Inbound email actions create or update records from mail
-
-Inbound email actions configure what happens when mail arrives, commonly creating a task or updating a record from a reply. Reply handling depends on markers and references in the mail, so forwarded mail and fresh mail can create new records instead of updating the intended one. That is how a reply during the bridge became a duplicate incident. Administrators test inbound actions with forwarded and reply samples in test, because production mailboxes are unforgiving classrooms.
-
-Replies update. Forwards often create. Test both shapes.
-
-### Diagnosis order prevents random configuration churn
-
-The reliable order is generation, content, recipients, then delivery. Generation is proven in the email log. Content is read on the generated record. Recipients are checked against definition fields and preferences. Delivery beyond the instance belongs to mail infrastructure evidence. Skipping to the last step is how teams rewrite working triggers during outages. The bridge habit is to name the current step, produce its evidence, and only then change the layer that evidence indicts.
-
-Generation, content, recipients, delivery. Work the order and stop at the guilty layer. Bridge notes record the step number beside each finding so the next shift resumes at the guilty layer instead of restarting suspicion from zero.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the outage bridge mail trace and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Trace the three outage mail symptoms to preferences, overlap, and inbound handling, then fix each layer once.
-
-1. Check recipient preferences for one missing recipient in the test instance.
-2. Query the email log for the major incident subject and count generated messages.
-3. Inventory notification definitions on the incident table with overlapping states.
-4. Send a forwarded test email to the inbound address and observe record creation.
-5. Apply one fix per layer and repeat the log check to prove single generation.
+### Counting duplicate generation cleanly in `sys_email`
 
 ```javascript
 var gr = new GlideRecord('sys_email');
 gr.addQuery('subject', 'CONTAINS', 'Major incident');
+gr.addQuery('type', 'sent');
 gr.query();
-var n = 0;
-while (gr.next()) { n++; }
-gs.info('Generated messages for subject: ' + n);
+gs.info('Sent messages matching Major incident: ' + gr.getRowCount());
 ```
 
-The count loop gives the bridge a number instead of an impression. Two generated records for one event prove overlap at generation layer, before preferences or mail delivery enter the discussion.
+If two distinct `sys_email` rows exist for the exact same state change, inventory **both** `sysevent_email_action` definitions on `incident` **and** any Workflow Studio Flow `Send Email` actions firing on that table.
 
-| Symptom | First evidence | Likely layer |
-|---|---|---|
-| One user receives nothing | Preferences for that user | Personal notification settings |
-| Everyone receives nothing | No sys_email record | Trigger condition or definition inactive |
-| Duplicate messages | Two log records per event | Overlapping notification definitions |
-| Reply creates new incident | Inbound action result | Inbound email action rules |
+## How Inbound Email Actions (`sysevent_in_email_action`) classify mail
 
-## Common pitfalls
+When email arrives in the instance mailbox, ServiceNow classifies it as **New**, **Reply**, or **Forward** before running matching **Inbound Email Actions** (evaluated in ascending **`Order`** until `Stop processing` is checked):
 
-- **Rewriting triggers during an outage without log evidence.** Generation first, opinions second.
-- **Blaming mail servers for personal opt outs.** Preferences filter per user. Read them.
-- **Deleting one duplicate definition blindly.** Inventory overlaps before removing anything.
-- **Testing inbound actions on live mailboxes.** Forwards create records. Use test samples.
-- **Mailing bridges from memory.** Recipient lists belong in the ticket, counted and named.
+- **Reply detection**: matches a **Watermark** (`Ref:MSG0012345` embedded in the email body) or a valid record number (`INC0012345`) plus `Re:` prefix -> routes to a **`Reply`** inbound action that appends the email text to `Comments` or `Work notes` on the existing record.
+- **Forward detection**: detects `Fw:` / `Fwd:` prefix -> often invokes a **`Forward`** inbound action configured to **create a brand-new record** rather than updating an existing ticket (which explains why forwarding an outage thread spawned a duplicate Incident!).
+- **New mail**: no watermark or matching record -> invokes a **`New`** inbound action (typically opening a new Incident).
 
-## Exam focus
+Modern instances can also use **Workflow Studio Inbound Email Triggers** for richer conditional routing and attachment handling. Always test `New`, `Reply`, and `Forward` email shapes inside a **sub-production test instance** before editing production inbound actions.
 
-- Trace generation in the sys_email log before changing definitions.
-- Check per user preferences for single recipient failures.
-- Inventory overlapping definitions for duplicates.
-- Test inbound actions with reply and forward samples.
+:::predict Diagnose before changing anything: an outbound `sys_email` row for `INC0012345` shows `Type = send-ignored` and `Recipients = (empty)` in TEST. Why?
+Either the recipient has **Notification disabled** on their `sys_user` record / personal **Notification Preferences**, their email address is empty, or the user triggered the update themselves with **`Send to event creator`** unchecked. Inspect the user's preferences and `Preview Notification` rather than rewriting the `When to send` condition.
+:::
 
-## Summary
+:::warning Common notification & inbound email triage pitfalls
+- **Rewriting working Notification triggers during an outage before reading `sys_email`**: always prove Generation first.
+- **Assuming `One user missing mail` and `Everyone missing mail` share one root cause**: one user missing points to personal Preferences / `sys_user.notification`; everyone missing points to trigger condition, `Active=false`, or disabled outbound email (`glide.email.smtp.active`).
+- **Disabling one overlapping notification without checking Workflow Studio Flows**: a Flow `Send Email` action can keep sending duplicates after you deactivate a Notification.
+- **Ignoring Watermarks and `Fwd:` prefixes on Inbound Email Actions**: forwarded emails frequently trigger `Create Incident` instead of updating the original ticket.
+- **Leaving sub-production outbound email misconfigured**: sub-prod instances normally route outbound mail to a single catch-all test address (`glide.email.test.user`) so tests never email real customers.
+:::
 
-- The outage bridge mail trace comes first: read the current state before changing anything.
-- **Preferences decide whether a generated email is wanted**: Notification preferences let each user enable or disable notification channels and subscribable notifications.
-- **Duplicates come from overlapping definitions**: Two notifications with overlapping conditions, or one notification plus a flow email step, send twice for the same event.
-- **Inbound email actions create or update records from mail**: Inbound email actions configure what happens when mail arrives, commonly creating a task or updating a record from a reply.
-- **Diagnosis order prevents random configuration churn**: The reliable order is generation, content, recipients, then delivery.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-3.5 notification diagnostics checklist
+- Execute the 4-stage triage ladder (**Generation -> Content -> Recipients -> Delivery**) using **`sys_email`** (`sent`, `send-ready`, `send-ignored`, `received`).
+- Diagnose single-user opt-outs (Preferences), universal misses (triggers/properties), and duplicate sends (overlapping Notifications + Flows).
+- Explain **Inbound Email Actions** (`New`, `Reply`, `Forward`), **Watermarks**, execution `Order`, `Stop processing`, and why forwards can create duplicate records.
+:::

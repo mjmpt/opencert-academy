@@ -22,84 +22,167 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Security escalation: Service Desk agents (`itil`) can open Incident records and edit `short_description`, yet the `work_notes` field renders read-only on every incident. Meanwhile, a custom report exposes internal HR cases to users who should not see them. Both defects live in **Access Control Lists (ACLs)** (`sys_security_acl`), and fixing them requires separating table-level row gates from field-level column gates.
+:::
 
-Agents can open incidents but cannot update the work notes field, while a report shows records the agents should never see. The administrator separates table level read access from field level write access, checks the operations each rule covers, and finds a field rule with no roles that blocks the update. The redesign lists every object, operation, and condition before saving anything.
+## How ServiceNow evaluates Access Control Lists (ACLs)
 
-## What you need to know
+Access control rules restrict access to data by requiring a user to pass a defined set of requirements for a specific **object** (table, field, UI page, scripted REST endpoint) and **operation** (`create`, `read`, `write`, `delete`, `execute`).
 
-### ACLs restrict access to data by requirements
+Inside a single ACL rule, all populated checks are **conjunctive (AND)**:
+1. **Requires role**: the user must hold at least one listed role (or satisfy the security attribute).
+2. **Condition**: the record must match the condition builder filter.
+3. **Script**: if Advanced is checked, the script must set `answer = true`.
 
-Access control lists restrict access to data by requiring users to pass a set of requirements before they can interact with it. An ACL targets an object such as a table, field, record, UI page, or scripted API, and an operation such as create, read, write, delete, or execute. To gain access, a user must pass all conditions listed in an access control for the matching object and operation. That conjunction is the core exam fact: one failing condition in the applicable rule set denies the interaction.
+If **any** populated check inside an ACL evaluates to false, that ACL fails. Conversely, if **multiple** ACLs match the same object and operation, passing **any one** matching ACL satisfies that level (OR across peer rules), unless an explicit **Deny-Unless** rule blocks access.
 
-Applicable ACL conditions are conjunctive. One failure denies access.
+## Table-level ACLs versus Field-level ACLs
 
-### Table rules gate the records, field rules gate the columns
+To interact with a field (such as writing to `incident.work_notes`), a user must pass **both** the **table-level** ACL and the **field-level** ACL for that operation. ServiceNow evaluates from **most specific to most general** at each level:
 
-Table level rules decide whether rows exist for the user at all, which affects lists, reports, and API results before any form opens. Field level rules decide whether a column can be read or written on records the user can already reach. The incident ticket had both layers involved: table read passed, field write failed for work notes. Administrators debug in that order, records first and columns second, because field symptoms on unreachable records send teams hunting in the wrong layer.
+| Evaluation layer | Target naming pattern | What it controls | Typical symptom when denied |
+|---|---|---|---|
+| **Table-level (row)** | `incident` (None) -> `task` (None) -> `*` (None) | Whether the user can see or modify rows at all in lists, forms, reports, and APIs | "Number of rows removed from this list by Security constraints" or form cannot save |
+| **Field-level (column)** | `incident.work_notes` -> `incident.*` -> `task.work_notes` -> `task.*` -> `*.*` | Whether the user can read or edit a specific column on rows they can already access | Record opens fine, but one specific field is hidden or read-only |
 
-Table ACLs decide row visibility. Field ACLs decide column rights on visible rows.
+Notice the debugging order: **check table-level access first, then field-level access**. If a user fails the table-level `write` ACL on `incident`, granting them a field-level `write` ACL on `incident.work_notes` still leaves the field locked.
 
-### Operations are separate gates
+## Interactive lab: debug an Incident ACL policy set
 
-Create, read, write, delete, and execute are distinct operations with distinct rules. A user can hold read without write, which produces the familiar form that opens read only. Delete rules deserve special care because broad delete grants turn mistakes into data loss. Execute rules govern UI pages and scripted endpoints that do not map to table CRUD. Ticket language should name the operation in failure: cannot create, cannot read, or cannot delete are three different fixes.
+Toggle the ACL rules below and run the access test suite. Observe why both table-level and field-level permissions matter, and why an overly broad rule leaks restricted data to callers.
 
-Name the failing operation. Read, write, and delete grants are independent decisions.
+```oca-lab
+{
+  "id": "snowcsa-l-5-2b-acl-policy",
+  "type": "policy",
+  "title": "ServiceNow ACL evaluation: Incident table and work_notes",
+  "prompt": "Toggle the ACL rules below so itil_agent can read and write incident records and update incident.work_notes, while caller can read their own incidents but is denied writing to incident.work_notes and denied deleting incidents.",
+  "trademark": "Simulated ServiceNow ACL policy exercise. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "rules": [
+    {
+      "id": "acl-inc-read-itil",
+      "effect": "ALLOW",
+      "subject": "itil_agent",
+      "action": "read",
+      "resource": "incident",
+      "enabled": true
+    },
+    {
+      "id": "acl-inc-read-caller",
+      "effect": "ALLOW",
+      "subject": "caller",
+      "action": "read",
+      "resource": "incident",
+      "enabled": true
+    },
+    {
+      "id": "acl-inc-write-itil",
+      "effect": "ALLOW",
+      "subject": "itil_agent",
+      "action": "write",
+      "resource": "incident",
+      "enabled": true
+    },
+    {
+      "id": "acl-worknotes-write-itil",
+      "effect": "ALLOW",
+      "subject": "itil_agent",
+      "action": "write",
+      "resource": "incident.work_notes",
+      "enabled": false
+    },
+    {
+      "id": "acl-worknotes-write-caller-leak",
+      "effect": "ALLOW",
+      "subject": "caller",
+      "action": "write",
+      "resource": "incident.work_notes",
+      "enabled": true
+    },
+    {
+      "id": "acl-inc-delete-admin",
+      "effect": "ALLOW",
+      "subject": "admin",
+      "action": "delete",
+      "resource": "incident",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "ITIL agent reads incident record",
+      "subject": "itil_agent",
+      "action": "read",
+      "resource": "incident",
+      "expect": "ALLOW",
+      "explain": "Table-level read ACL permits itil_agent to view incident rows."
+    },
+    {
+      "label": "ITIL agent updates incident.work_notes",
+      "subject": "itil_agent",
+      "action": "write",
+      "resource": "incident.work_notes",
+      "expect": "ALLOW",
+      "explain": "Enabling acl-worknotes-write-itil restores field-level write access for agents."
+    },
+    {
+      "label": "Caller reads their own incident",
+      "subject": "caller",
+      "action": "read",
+      "resource": "incident",
+      "expect": "ALLOW",
+      "explain": "Self-service callers keep table-level read access for their incidents."
+    },
+    {
+      "label": "Caller tries to write internal work_notes",
+      "subject": "caller",
+      "action": "write",
+      "resource": "incident.work_notes",
+      "expect": "DENY",
+      "explain": "Disabling acl-worknotes-write-caller-leak enforces deny-by-default on internal work notes."
+    },
+    {
+      "label": "ITIL agent tries to delete an incident",
+      "subject": "itil_agent",
+      "action": "delete",
+      "resource": "incident",
+      "expect": "DENY",
+      "explain": "Delete is an independent operation restricted strictly to admin under deny-by-default."
+    }
+  ]
+}
+```
 
-### Deny by default is the design posture
+## Operations, `security_admin`, and deny-by-default auditing
 
-Practical ACL guidance stresses deny by default policies, valid roles and conditions on every rule, and regular audits for invalid roles or security attributes. A rule with no effective condition grants everyone, which is the quiet breach behind many audit findings. Administrators inventory rules per table, remove empty grants, and test each rule with accounts that should pass and accounts that should fail. Negative testing is not optional: a rule never tested from the failing side is an assumption, not a control.
-
-Empty conditions mean open access. Audit for them and test the failing side.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the work notes ACL repair and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Repair work notes field access with a table then field rule pair and prove pass and fail accounts.
-
-1. List ACL rules for the incident table by operation and record conditions on each.
-2. List field rules for work notes and identify the empty or wrong role condition.
-3. Set the field write rule to the incident handling role with the intended condition.
-4. Impersonate an agent account and update work notes on a test incident.
-5. Impersonate an ordinary caller account and confirm the field stays read only or hidden by rule.
+- **Activate `security_admin` privilege first**: editing ACL records requires activating the **`security_admin`** role from the user menu for the current session.
+- **Operations are independent**: holding `read` never grants `write`; holding `write` never grants `delete`. Keep `delete` grants narrowest to prevent accidental data loss.
+- **Avoid empty ACL rules**: an ACL with no role, no condition, and no script passes for every authenticated user. Regularly audit `sys_security_acl` for blank rules and inactive/invalid roles.
+- **Use Debug Security Rules**: enable **System Security > Debugging > Debug Security Rules** in sub-production, then impersonate both a user who **should pass** and a user who **should fail**. Green checks and red X icons show the exact table and field rules evaluated.
 
 ```javascript
+// Audit active ACL rules targeting incident.work_notes by operation
 var acl = new GlideRecord('sys_security_acl');
 acl.addQuery('name', 'incident.work_notes');
 acl.query();
-while (acl.next()) { gs.info(acl.getValue('operation') + ' active=' + acl.getValue('active')); }
+while (acl.next()) {
+  gs.info('operation=' + acl.getValue('operation') +
+    ' active=' + acl.getValue('active') +
+    ' admin_overrides=' + acl.getValue('admin_overrides'));
+}
 ```
 
-The script lists rules protecting the work notes field by operation, which is the inventory the redesign started from. Reading operations beside active flags shows whether the blocking rule was inactive design or active policy, a distinction the ticket must preserve.
+:::warning Negative testing is mandatory
+Testing an ACL only with an account that should succeed proves half the requirement. Every ACL change must also be verified by impersonating an unauthorized account (such as a standard caller with no `itil` role) to prove that deny-by-default holds on lists, forms, reports, and APIs.
+:::
 
-| Rule layer | Decides | Symptom when wrong |
-|---|---|---|
-| Table read | Rows visible in lists and APIs | Records missing everywhere for the user |
-| Table write or create | Whether changes can save | Forms open but submission fails |
-| Field read or write | Column rights on visible rows | One field locked while others work |
-| Delete operation | Whether rows can be removed | Unexpected deletion or blocked cleanup |
+:::predict Predict the outcome: an administrator creates a field-level `write` ACL on `incident.work_notes` requiring the `itil` role, and leaves the condition and script blank. A user has the `itil` role, passes the `incident.work_notes` write rule, but FAILS the table-level `incident` (None) `write` ACL. Can the user edit `work_notes`?
+**No.** To write a field, the user must pass **both** the table-level (`incident` None) `write` ACL **and** the field-level (`incident.work_notes`) `write` ACL. Failing either level denies the write.
+:::
 
-## Common pitfalls
-
-- **Empty conditions granting everyone.** Audit for rules with no effective requirement.
-- **Debugging fields on rows the user cannot read.** Table access first, field access second.
-- **Treating read grants as write grants.** Operations are independent. Name the failing operation.
-- **Testing only accounts that should pass.** Controls need failing side proof too.
-- **Broad delete rules for convenience.** Delete grants deserve the narrowest scope in the design.
-
-## Exam focus
-
-- Target ACLs by object and operation explicitly.
-- Separate table visibility from field rights in diagnosis.
-- Apply deny by default with audited conditions.
-- Test pass and fail accounts by impersonation.
-
-## Summary
-
-- The work notes acl repair comes first: read the current state before changing anything.
-- **ACLs restrict access to data by requirements**: Access control lists restrict access to data by requiring users to pass a set of requirements before they can interact with it.
-- **Table rules gate the records, field rules gate the columns**: Table level rules decide whether rows exist for the user at all, which affects lists, reports, and API results before any form opens.
-- **Operations are separate gates**: Create, read, write, delete, and execute are distinct operations with distinct rules.
-- **Deny by default is the design posture**: Practical ACL guidance stresses deny by default policies, valid roles and conditions on every rule, and regular audits for invalid roles or security attributes.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens CSA Access Control List checkpoints
+- Inside one ACL rule, Role + Condition + Script are **AND** (all must pass). Across multiple matching ACLs for the same object and operation, passing one satisfies that level unless a deny rule blocks it.
+- Field access requires passing **both** table-level (`table` None) and field-level (`table.field` or `table.*`) checks, evaluated most-specific to most-general.
+- Modifying ACLs requires activating the **`security_admin`** role for the session.
+- Verify ACL changes with **Debug Security Rules** and impersonation of both passing and failing users.
+:::

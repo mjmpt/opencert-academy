@@ -22,84 +22,63 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Shift-Handover Request: One Shared Duty Queue Filter vs One Agent's Personal Watchlist
+A network team lead wants a single reusable duty-queue filter visible to all six engineers in `Network Operations`, while one analyst also wants a quick private marker on three tricky incidents she is watching across shifts. Choosing correctly among **personal saved filters**, **group-visible saved filters**, **shared list views**, and **Tags** prevents leaking private work queues to the team or accidentally hiding team tickets.
+:::
 
-A team lead wants the duty queue filter available to six agents, while one agent wants a private mark on records she is following across shifts. The administrator saves a group visible filter for the queue, keeps the personal follow list personal, and explains tags as private labels rather than shared filters. The ticket avoids the common error of broadcasting a personal view to a whole group by accident.
+## Comparing saved filters, shared views, personal columns, and tags
 
-## What you need to know
+| Platform Object | What It Stores | Visibility / Audience | Governance & Operational Limits |
+|---|---|---|---|
+| **Saved Filter (Me)** | Reusable query conditions (`sys_filter`) | **Creator only** | Private convenience; safe for personal triage |
+| **Saved Filter (Group / Everyone)** | Reusable query conditions (`sys_filter`) | Selected **Group** or **Everyone** (requires filter-admin / role rights) | Needs descriptive name + active owner; stale group IDs silently empty queues |
+| **List View (`sys_ui_view`)** | Shared column layout & form section arrangement | Users opening that named View | Controlled by administrators; affects layout, **not** filter conditions |
+| **Personal List Columns (Gear icon)** | Column order/selection (`sys_user_preference`) | **Signed-in user only** | Never edit shared List Layout to fix one user's column preference |
+| **Tags (`label` / `label_entry`)** | Lightweight text labels attached to individual records across tables | **Viewable by Me** (default), or optionally shared with specific users/groups | **Does NOT modify record fields, trigger notifications, or enforce ACL security** |
 
-### Saved filters persist conditions beyond one session
+## Choosing the right object for each team requirement
 
-You can apply saved filters and edit or delete them after saving. A saved filter stores its conditions under a name so the list can be restored exactly, instead of rebuilding conditions each shift. Saving is a visibility decision as well as a convenience decision. The author chooses whether the filter is private, available to a group, or shared more widely, and that choice decides who inherits the conditions. Filters saved in haste with leftover conditions become folklore that nobody dares to delete.
+### 1. Saved Filters: visibility is a publishing decision
 
-Saving a filter publishes its conditions to its audience. Name it for what it selects.
+After building and verifying a row count in the Condition Builder, clicking **Save...** asks for two critical fields:
+- **Save as (Name)**: name it for exactly what it selects (`Duty Queue: Network Open Unassigned`), never `My Test Filter`.
+- **Visible to**: **`Me`**, **`Group`** (pick `Network Operations`), or **`Everyone`**.
 
-### Shared views are owned objects with an owner
+Treat every Group or Global saved filter as an **owned operational asset**: assign a clear team owner and review after reorganizations so a retired group reference never silently hides incoming tickets.
 
-A shared filter or list view has an owner who can edit or delete it, and a visibility scope that limits who sees it. Handover matters: when the owner leaves, the team needs a new owner or a replacement view, or the duty queue loses its way. Administrators audit shared views during incidents, because a stale shared filter with a retired group value silently empties a queue. The safe pattern is one named owner per shared view, a name that states the selection, and a review date in the team backlog.
+### 2. Tags: flexible bookmarks, never a replacement for team queues
 
-Every shared view needs a living owner and a name that states its selection.
+**Tags** let a user label individual records across multiple tables (for instance tagging an Incident, a Problem, and a Change with `shift-handover-follow`) and retrieve them via **My Tagged Documents**. Key exam facts about Tags:
+- Tags are **metadata labels**, not fields on the underlying table.
+- Adding a tag **never grants read access** (if a shared tag is applied to a restricted HR or security record, users without ACL permission still cannot see that record).
+- Tags do **not** send email notifications or enforce SLA/assignment workflows; use a **Group Saved Filter** (or Assignment Group queue) for operational shift queues.
 
-### Tags label records for personal retrieval
-
-Tags are personal labels attached to records so the owning user can gather related items across tables and return to them later. A tag answers my list questions, while a shared filter answers our queue questions. Tags do not change the tagged record, do not notify anyone, and do not restrict access. Confusing a personal tag with a shared filter causes two failures: teammates cannot see the tagged set, and the owner expects a queue behaviour that a label never promised.
-
-Tags are private bookmarks with names. Filters are queries. Never substitute one for the other.
-
-### Personal list settings follow the user, views follow the owner
-
-Column choices and personal list preferences attach to the signed in user, while saved filters attach to their visibility scope. Supporting a colleague therefore starts by asking which object carries the symptom. Reproducing the list as that user separates the layers in minutes. Administrators who edit shared views to fix one persons columns have changed configuration for a whole team to solve a private preference, and the audit row for that mistake sits in the change log for months.
-
-Ask which object owns the symptom: user preference, saved filter, or shared view.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the duty queue view handover and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Publish the duty filter to the group, keep a personal tag list private, and hand over view ownership.
-
-1. Build the duty queue filter and check the matched row count.
-2. Save it with group visibility and a name that states the selection.
-3. Tag three followed records for one agent and confirm teammates cannot see the tag list.
-4. Transfer or confirm the owner of the shared view in the ticket.
-5. Sign in as a group member and apply the shared filter to prove visibility.
+## Step-by-step team setup & handover verification
 
 ```text
-Filter name: Duty queue: Network, unassigned or claimed
-Visibility: Group (Network Operations)
-Personal tag example: records followed by one agent across shifts
-Owner: duty lead role account, reviewed monthly
+1. Build & count-check condition: Assignment group is Network Operations AND Active is true.
+2. Click Save -> Name: "Duty Queue: Network Open" -> Visible to: Group -> Network Operations.
+3. Have the individual analyst add a private Tag ("watch-shift") to her three followed records.
+4. Impersonate a second Network Operations member in TEST:
+   - Confirm "Duty Queue: Network Open" appears under List Context Menu > Filters and returns exact rows.
+   - Confirm the analyst's private "watch-shift" tag is NOT visible to teammates.
+5. Document the filter owner in the team handover runbook.
 ```
 
-The saved view entry states selection, audience, and owner in one place. The tag sits beside it as a contrasting personal object. That contrast is the whole lesson: shared selection belongs to a filter with an owner, private following belongs to a tag.
+:::predict Predict before answering: if an analyst applies a shared tag called `network-review` to an HR case, can teammates in `Network Operations` open that HR case from the tag list?
+**No.** Tags **never override Access Control Lists (ACLs)**. Even when a tag itself is shared with a group, ServiceNow evaluates table and record ACLs on every read, so teammates without HR roles will not see the restricted record.
+:::
 
-| Object | Answers | Visible to |
-|---|---|---|
-| Saved personal filter | My usual selection | The saving user |
-| Shared group filter | Our queue selection | Group members in scope |
-| Tag | Items I am following | The tagging user only |
-| List personalisation | Columns and display choices | The signed in user |
+:::warning Common saved filter, view, and tag pitfalls
+- **Saving a personal filter with `Visible to: Everyone` by mistake**: clutters every user's filter dropdown with ad-hoc conditions; verify the audience radio button before saving.
+- **Using personal Tags as a shared shift queue**: teammates cannot see private tags, and tags do not route work or trigger SLA tracking.
+- **Orphaning shared filters when a team lead leaves**: assign ownership cleanly and audit shared filters whenever groups are renamed or retired.
+- **Confusing List Views with Saved Filters**: a **View** controls *which columns/form sections display*; a **Filter** controls *which rows match*.
+- **Assuming sharing a Tag grants access to tagged records**: ACLs always govern record visibility underneath.
+:::
 
-## Common pitfalls
-
-- **Broadcasting a personal filter by accident.** Visibility is part of saving. Read it before confirming.
-- **Using tags as team queues.** Tags are private. Teammates will not see your followed set.
-- **Orphaning shared views when owners leave.** Name a successor owner during handover.
-- **Editing shared views for one persons columns.** Preferences belong to the user account.
-- **Keeping stale filters with retired group names.** Audit shared views after every reorganisation.
-
-## Exam focus
-
-- Save filters with deliberate visibility and descriptive names.
-- Give every shared view a living owner.
-- Use tags for personal follow lists, never as shared queues.
-- Separate personal list settings from saved views in support tickets.
-
-## Summary
-
-- The duty queue view handover comes first: read the current state before changing anything.
-- **Saved filters persist conditions beyond one session**: You can apply saved filters and edit or delete them after saving.
-- **Shared views are owned objects with an owner**: A shared filter or list view has an owner who can edit or delete it, and a visibility scope that limits who sees it.
-- **Tags label records for personal retrieval**: Tags are personal labels attached to records so the owning user can gather related items across tables and return to them later.
-- **Personal list settings follow the user, views follow the owner**: Column choices and personal list preferences attach to the signed in user, while saved filters attach to their visibility scope.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-3.1 saved filters & tags checklist
+- Configure Saved Filters with accurate visibility (`Me`, `Group`, `Everyone`), clear naming, and owner governance.
+- Distinguish **Saved Filters** (reusable row queries), **List Views / List Layout** (shared column arrangement), **Personalize List** (per-user columns), and **Tags** (cross-table labels that never alter data or bypass ACLs).
+- Verify shared filter visibility and tag privacy by impersonating another group member in a test instance.
+:::

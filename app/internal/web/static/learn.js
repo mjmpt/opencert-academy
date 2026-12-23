@@ -270,23 +270,30 @@
     var renderFlow = function (st) {
       frame.textContent = "";
       var activeSet = {};
-      (st.activeNodes || []).forEach(function (id) { activeSet[id] = true; });
+      (st.activeNodes || st.active || []).forEach(function (id) { activeSet[id] = true; });
       var grid = el("div", "oca-fgrid");
       (spec.nodes || []).forEach(function (node, nIdx) {
         var box = el("div", "oca-fnode" + (activeSet[node.id] ? " is-active" : ""));
         if (node.role) box.appendChild(el("span", "oca-frole", node.role));
         box.appendChild(el("strong", "oca-flabel", node.label));
         if (st.states && st.states[node.id]) box.appendChild(el("code", "oca-fstate", st.states[node.id]));
+        else if (node.sub) box.appendChild(el("code", "oca-fstate", node.sub));
         grid.appendChild(box);
         if (nIdx < (spec.nodes || []).length - 1) {
+          var nextNode = spec.nodes[nIdx + 1];
           var edgeLabel = "";
           var edgeHi = false;
           (spec.edges || []).forEach(function (ed) {
-            if (ed.from === node.id && ed.to === spec.nodes[nIdx + 1].id) {
+            if (ed.from === node.id && ed.to === nextNode.id) {
               edgeLabel = ed.label || "";
-              if (st.activeEdge === (ed.from + "->" + ed.to)) edgeHi = true;
+              if (st.activeEdge === (ed.from + "->" + ed.to) || (!st.activeEdge && activeSet[ed.from] && activeSet[ed.to])) {
+                edgeHi = true;
+              }
             }
           });
+          if (!edgeHi && !st.activeEdge && activeSet[node.id] && activeSet[nextNode.id]) {
+            edgeHi = true;
+          }
           var arr = el("div", "oca-farrow" + (edgeHi ? " is-active" : ""));
           arr.appendChild(el("span", "oca-farrow-sym", "->"));
           if (edgeLabel) arr.appendChild(el("small", null, edgeLabel));

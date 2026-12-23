@@ -22,84 +22,61 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Form hygiene request: the Incident Management lead wants `resolution_code` and `resolution_notes` to stay hidden while an incident is New or In Progress, then immediately appear and become mandatory the moment an agent changes `state` to Resolved. Your job is to configure a declarative **UI Policy** with **UI Policy Actions**, verify its client-side recheck limits, and pair it with server-side enforcement for API and list-editor writes.
+:::
 
-The resolution code field must appear and become mandatory only when an incident is resolved, yet agents see it always and can submit without it. The administrator builds a UI policy on the state field with action rules for visibility and mandatory flags, tests the manual change path, and records the known limit that script driven changes do not retrigger policy evaluation.
+## Declarative form control with UI Policies and UI Policy Actions
 
-## What you need to know
+A **UI Policy** (`sys_ui_policy`) dynamically changes field behaviour on a form in the browser without requiring custom JavaScript. Administrators define a filter using the **Condition Builder** (for example, `State is Resolved`), then add **UI Policy Actions** (`sys_ui_policy_action`) in the related list to control specific fields:
 
-### UI policies react to field conditions on the form
+| UI Policy Action attribute | Options | Practical effect on the form |
+|---|---|---|
+| **Mandatory** | `True`, `False`, `Leave alone` | Prompts the user to populate the field before submitting the form |
+| **Visible** | `True`, `False`, `Leave alone` | Shows or hides the field on the form layout dynamically |
+| **Read only** | `True`, `False`, `Leave alone` | Prevents manual edits in the browser UI while keeping the value visible |
+| **Clear the field value** | Checkbox (`true` / `false`) | Empties the field whenever the action triggers |
 
-UI policies can make fields mandatory, read-only, visible, hidden, or cleared when certain conditions are met. Conditions are built with the condition builder and are rechecked when a user manually changes a field on a form. The policy definition states the condition, the actions in the policy actions related list, and whether scripts run. That structure suits declarative form behaviour that process owners can read without opening script. The exam expects the candidate to choose policies for simple conditional display and requirement rules.
+Two UI Policy settings prevent subtle bugs:
+- **Reverse if false**: when checked (default), ServiceNow automatically reverses the UI Policy Actions if the user changes `State` back from Resolved to In Progress, preventing stale mandatory flags from lingering.
+- **On load**: when checked, the condition evaluates immediately when an existing record loads, not only when a user edits a field.
+- **Global**: applies the policy across all form views unless you uncheck Global and target one specific View.
 
-Simple conditional form behaviour belongs in UI policies.
+## UI Policies versus Data Policies versus Client Scripts
 
-### Actions set five kinds of field state
+Knowing **where** a rule executes is one of the highest-yield CSA exam distinctions:
 
-Policy actions can set a field mandatory, optional, read only, visible, hidden, or cleared with a value, applied when conditions are true and reversed when false if configured so. Mandatory in a UI policy is a form level requirement that guides the user at entry time. It is not a security boundary, because the server must still validate submissions from APIs and imports. Administrators pair important mandatory rules with server side checks, a layering the exam repeatedly tests.
+| Mechanism | Execution side | Applies to forms? | Applies to List Editor / Import Sets / REST APIs? | Primary purpose |
+|---|---|---|---|---|
+| **UI Policy** | Client (browser) | Yes (no code required) | **No** | Dynamic form guidance: Mandatory, Visible, Read-only, Clear value |
+| **Client Script** | Client (browser) | Yes (JavaScript) | **No** (except `onCellEdit` for list cells) | Complex client logic, alerts, field messages, dynamic option filtering |
+| **Data Policy** | **Server** (and optionally client via "Use as UI Policy on client") | Optional (when checked) | **Yes** (enforced on imports, web services, list edits, mobile) | Data integrity enforcement for **Mandatory** and **Read-only** (cannot hide fields) |
+| **ACL** | **Server** | Yes | **Yes** | True security boundary controlling row and column access |
 
-Policy mandatory guides entry. Server validation enforces. Both layers matter.
+## Recheck limits and client-side boundaries
 
-### Recheck limits shape where policies work
+UI Policy conditions are evaluated in the browser when a user **manually changes a field on a form** (or on form load when configured). Two constraints follow directly:
 
-Conditions are only rechecked if a user manually changes a field on a form. If the change is made by a UI action, context menu action, or through the list editor, it is not evaluated. That single fact explains whole ticket classes where a policy seemed broken while behaving exactly as documented. Administrators test policies through the manual path users actually take and design around automatic changes with client scripts or server rules where instant reaction is required.
-
-Manual changes recheck policies. Automated changes do not. Design accordingly.
-
-### Scripts inside policies still run on the client
-
-Any scripts created for UI policies run on the client side, and client scripts are intended to optimise the user experience on a form, not to protect unwanted access to data. A policy script can show a message elegantly, but a determined user or an API call bypasses client logic entirely. Rules that protect data, money, or audit evidence therefore live on the server. Client layering is for guidance and convenience, a distinction the pitfalls section returns to because exam options probe it directly.
-
-Client scripts guide. Server rules protect. Never swap their jobs.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the resolution code policy and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Build the resolution code policy for resolved state and test manual versus automatic state changes.
-
-1. Create the UI policy on incident with condition state is Resolved in the test instance.
-2. Add actions: resolution code visible and mandatory when true, hidden when false.
-3. Manually set a test incident to Resolved and confirm the field appears as mandatory.
-4. Change state through a list editor edit and record that the policy did not recheck.
-5. Add a server side check for resolved submissions missing the code and retest both paths.
+1. **Non-form changes bypass UI Policies**: if a record's `state` is updated to Resolved via the **List Editor**, an **Import Set**, a **REST API**, or a server-side script, the UI Policy never runs. Pair required-data UI Policies with a **Data Policy** (or convert a UI Policy to a Data Policy) whenever data integrity must hold across all channels.
+2. **Client logic is never security**: even if you check **Run scripts** inside a UI Policy to display a `g_form.showFieldMsg` warning, hiding or locking a field in the browser never protects sensitive data. A user can inspect payloads or call table APIs directly unless a server-side **ACL** protects that field.
 
 ```javascript
+// Optional UI Policy "Execute if true" client script for extra user guidance
 function onCondition() {
-  g_form.setMandatory('resolution_code', true);
-  g_form.showFieldMsg('resolution_code', 'Required when resolved', 'error');
+  g_form.showFieldMsg('resolution_code', 'Select a resolution code before saving.', 'info');
 }
 ```
 
-The policy script example uses the client form API to set mandatory state and show a message, which is client side guidance behaviour. The server check added in the steps is what actually rejects an API submission without the code, proving the layering in practice.
+:::warning Order conflicts across multiple UI Policies
+If two UI Policies on `incident` evaluate to true at the same time and target the same field with opposite actions (one sets `resolution_code` mandatory=true, another sets mandatory=false), the policy with the **higher Order number executes last** and wins. Keep policies scoped cleanly and audit overlapping actions whenever a field behaves unexpectedly.
+:::
 
-| Behaviour | UI policy | Server rule |
-|---|---|---|
-| Show field only when resolved | Native strength | Not applicable on forms |
-| Require value for humans | Guides at entry | Still needed for APIs |
-| React to script set values | Does not recheck | Runs on save regardless |
-| Protect confidential data | Never sufficient | Required layer |
+:::predict Predict the gap: an administrator builds a UI Policy on `incident` making `resolution_code` mandatory when `State is Resolved`, and tests it manually on the Incident form. Later, an external monitoring tool resolves incidents through the Table REST API with `resolution_code` left blank, and ServiceNow accepts the records. Why did the UI Policy fail to stop the API call?
+**UI Policies run only in the user's browser on forms.** They do not execute on REST API writes, Import Sets, or server scripts. Enforcing mandatory `resolution_code` across both forms and APIs requires a server-side **Data Policy** (or a `before` Business Rule).
+:::
 
-## Common pitfalls
-
-- **Expecting policies to recheck on list editor edits.** Documented behaviour says they do not. Test the manual path.
-- **Using client mandatory as the only control.** APIs bypass forms. Enforce on the server too.
-- **Hiding sensitive fields by policy and calling it security.** Hidden is not protected. ACLs protect.
-- **Building complex logic in policy scripts.** Simple rules belong in policies. Complex reactions belong in client scripts or rules.
-- **Forgetting the false branch.** Actions need defined behaviour when conditions clear, or stale mandatory flags linger.
-
-## Exam focus
-
-- Apply UI policies by condition with explicit actions.
-- Know the manual change recheck limit cold.
-- Pair form guidance with server enforcement.
-- Keep policy scripts client side in purpose and power.
-
-## Summary
-
-- The resolution code policy comes first: read the current state before changing anything.
-- **UI policies react to field conditions on the form**: UI policies can make fields mandatory, read-only, visible, hidden, or cleared when certain conditions are met.
-- **Actions set five kinds of field state**: Policy actions can set a field mandatory, optional, read only, visible, hidden, or cleared with a value, applied when conditions are true and reversed when false if configured so.
-- **Recheck limits shape where policies work**: Conditions are only rechecked if a user manually changes a field on a form.
-- **Scripts inside policies still run on the client**: Any scripts created for UI policies run on the client side, and client scripts are intended to optimise the user experience on a form, not to protect unwanted access to data.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens CSA UI Policy checkpoints
+- Choose a **UI Policy** (no-code Condition Builder + UI Policy Actions) before writing a Client Script when you only need to set **Mandatory**, **Visible**, **Read-only**, or **Clear value** on a form.
+- Enable **Reverse if false** so field states reset cleanly when a user changes the trigger field back.
+- Remember that **UI Policies run client-side on forms only**; use **Data Policies** to enforce Mandatory and Read-only on the server across APIs, imports, and list edits.
+- Never treat hiding a field in a UI Policy as security; enforce confidentiality with **ACLs**.
+:::

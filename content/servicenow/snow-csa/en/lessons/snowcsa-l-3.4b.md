@@ -22,85 +22,53 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Executive Ops Request: One Live Duty Dashboard With Historical SLA Breach Trends
+Leadership wants a single Platform Analytics dashboard displaying (1) live open P1 count, (2) weekly SLA breach trends over the past 6 months, and (3) backlog by assignment group. Standard point-in-time reports cannot tell you how big your backlog *was* six weeks ago, whereas **Platform Analytics Indicators** capture scheduled time-series snapshots with targets and breakdowns.
+:::
 
-Leadership wants one page showing open P1s, breaches this week, and backlog by group, refreshed without manual exports. The administrator builds a dashboard from saved visualizations, adds indicator based scores for the breach measure, sets visibility for the duty management group, and proves the numbers against lists. Two months later the team changes the breach definition, and the dashboard history shows exactly when the line moved.
+## Dashboards vs Reports vs Platform Analytics Indicators
 
-## What you need to know
+| Capability | Standard Report / Live Data Visualization | Platform Analytics Indicator (Performance Analytics) |
+|---|---|---|
+| **Primary question answered** | *"What is the state of these records **right now**?"* | *"How has this KPI **trended over time** vs our target?"* |
+| **Data collection** | Queries live operational tables on page load | **Scheduled data-collection jobs** store periodic score snapshots from an **Indicator Source** |
+| **Historical backlog accuracy** | Cannot reconstruct past open-backlog snapshots accurately | **Exact historical snapshots** preserved day by day / week by week |
+| **Targets, Thresholds & Breakdowns** | Basic grouping | Native **Targets**, **Thresholds**, **Forecasts**, and **Breakdowns** (e.g., by Priority, Group) in **KPI Details** |
+| **Real-Time Scores option** | Always live | Optional **Real-time scores** toggle for outage bridges (trades higher instance load for live freshness) |
 
-### Dashboards organise visualizations for an audience
+## Governing dashboards, indicators, and audience visibility
 
-Dashboards are canvasses for organizing and sharing data visually. They contain data visualizations, filters, and other visual elements arranged for one audience and one set of questions. A dashboard is not a report with decorations: its widgets keep their own definitions, and the canvas adds arrangement, audience, and optional filters. Owners curate widgets ruthlessly, because a dashboard carrying retired measures trains leadership to distrust every number on the page, including the sound ones.
-
-A dashboard is an owned canvas. Curate widgets like configuration, with an owner.
-
-### Indicators turn definitions into tracked scores
-
-Indicator scores can be viewed or analyzed in Platform Analytics data visualizations and KPI Details. An indicator source is a filtered record set from one table or view, and the indicator computes a score such as a count over time with targets and breakdowns. That structure suits service level style measures where the definition must stay stable while scores accumulate. Changing the source filter rewrites history meaning, so definition changes are versioned decisions announced to dashboard consumers, not quiet edits by an analyst under deadline pressure.
-
-Indicator definitions are contracts over time. Change them announced, never quietly.
-
-### Visibility follows roles and access rules
-
-Dashboard visibility decides who may open the canvas, while table access rules decide which rows each viewer contributes to counts. A leadership dashboard can therefore show different totals to different viewers without any error. Report_view style access controls exist for exactly this sensitivity in some deployments. Administrators prove dashboards with ordinary accounts from each audience, not only with an administrator account that sees everything and flatters the design.
-
-Prove dashboards per audience account. Admin views hide access differences.
-
-### Real time scores trade freshness for load
-
-You can view some Platform Analytics scores in real time when real time scores are enabled, visible in KPI Details and some visualizations. Real time answers now questions during an outage, while scheduled collection answers trend questions at lower load. Choosing real time for every widget on a leadership page wastes capacity and still goes stale between page loads. The administrator matches freshness to the decision: outage bridges get live views, monthly reviews get collected history.
-
-Match freshness to the decision. Live scores for incidents, collected history for trends.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the duty management dashboard and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Build the duty management dashboard with one indicator score and prove it as two different audience users.
-
-1. List the three leadership questions and map each to a saved visualization or indicator.
-2. Create the breach indicator from its filtered source with a stated target.
-3. Assemble the dashboard canvas and set group visibility for duty managers.
-4. Open the dashboard as a duty manager test account and reconcile widget counts with lists.
-5. Open it as an ordinary agent account and record which widgets disappear or change.
+1. **Dashboards are owned canvases**: a Dashboard organizes Data Visualizations, Indicator widgets, Interactive Filters, and tabs for a specific audience (`Duty Managers`). Assign a living owner and retire dead widgets promptly so stale charts do not erode leadership trust.
+2. **Indicator definitions are historical contracts**: an Indicator reads a filtered **Indicator Source** (table + conditions) and applies an aggregation formula. Silently changing an Indicator Source filter mid-quarter shifts the baseline meaning of every future score against historical snapshots. Treat Indicator edits as versioned, announced change decisions.
+3. **Two separate security gates**:
+   - **Dashboard Sharing** controls *who can open the canvas* (and view/edit rights).
+   - **Table / `report_view` ACLs** control *which underlying records* contribute to live widgets for that viewer.
+   Always validate every dashboard by impersonating **each target audience role** (e.g., Duty Manager vs Tier-1 Agent), never solely as `admin`.
+4. **Match freshness to the operational need**: enable **Real-time scores** selectively on live incident bridge widgets (`Open P1 right now`), while keeping scheduled collection on weekly/monthly executive trends so you do not hammer database load needlessly.
 
 ```text
-Dashboard: Duty management overview
-Widget 1: Open P1 single score (live list definition)
-Widget 2: SLA breaches this week (indicator score)
-Widget 3: Backlog by assignment group (bar visualization)
-Visibility: duty managers group; rows filtered per viewer access
+Dashboard Governance Blueprint: Duty Management Overview
+  Widget 1: Open P1 Count            -> Live Single Score visualization (real-time bridge metric)
+  Widget 2: Weekly SLA Breaches      -> Automated Platform Analytics Indicator + Target line
+  Widget 3: Open Backlog by Group    -> Bar visualization + Interactive Assignment Group filter
+  Sharing:  Group "Duty Managers" (View); Platform Analytics Lead (Edit)
+  Validation: Verified via impersonation as Duty Manager AND standard ITIL Analyst.
 ```
 
-The canvas entry separates live definitions from collected indicator history. That separation tells the next administrator which widget to rebuild after an outage and which widget must never be redefined quietly because its history is the audit trail.
+:::predict Decide before building: an IT VP asks for a chart showing "how many open incidents were in the backlog on the 1st of every month for the past 12 months." Should you build a standard Report or a Platform Analytics Indicator?
+A **Platform Analytics Indicator**. A standard Report queries current live rows (which have since closed or changed state), whereas a Platform Analytics **Indicator** collects and stores historical point-in-time score snapshots on a schedule, enabling accurate backlog trend analysis with targets and breakdowns.
+:::
 
-| Element | Definition lives in | Change risk |
-|---|---|---|
-| Visualization | Report definition | Changes current view only |
-| Indicator | Source filter plus formula | Rewrites meaning of history |
-| Dashboard | Canvas arrangement and visibility | Audience trust in all widgets |
-| Interactive filter | Viewer session state | Meeting arguments over different numbers |
+:::warning Common dashboard and Platform Analytics pitfalls
+- **Modifying an Indicator Source filter quietly mid-year**: creates misleading jumps or drops against prior collected snapshots; announce definition changes clearly.
+- **Testing dashboards exclusively as `admin`**: hides broken widget permissions or ACL-filtered empty charts seen by managers and agents.
+- **Turning on Real-Time Scores for every widget on a 20-widget executive dashboard**: adds unnecessary live query load for metrics only reviewed weekly or monthly.
+- **Confusing Dashboard Sharing with underlying Table ACLs**: granting view access to a Dashboard does not grant read permission on restricted tables inside its widgets.
+- **Leaving retired or broken widgets on a leadership canvas**: one broken chart makes executives distrust every accurate metric beside it.
+:::
 
-## Common pitfalls
-
-- **Redefining an indicator quietly.** History changes meaning. Announce definition changes to consumers.
-- **Proving dashboards only as administrator.** Access rules differ per viewer. Test each audience.
-- **Stuffing retired widgets onto canvases.** Dead measures poison trust in live ones. Curate ruthlessly.
-- **Demanding real time for monthly reviews.** Freshness costs load. Match it to the decision.
-- **Confusing canvas sharing with row access.** Dashboard visibility and table ACLs are separate gates.
-
-## Exam focus
-
-- Build dashboards as owned canvases for a named audience.
-- Use indicators for stable measures with history and targets.
-- Prove visibility and row counts per audience account.
-- Announce indicator definition changes like policy changes.
-
-## Summary
-
-- The duty management dashboard comes first: read the current state before changing anything.
-- **Dashboards organise visualizations for an audience**: Dashboards are canvasses for organizing and sharing data visually.
-- **Indicators turn definitions into tracked scores**: Indicator scores can be viewed or analyzed in Platform Analytics data visualizations and KPI Details.
-- **Visibility follows roles and access rules**: Dashboard visibility decides who may open the canvas, while table access rules decide which rows each viewer contributes to counts.
-- **Real time scores trade freshness for load**: You can view some Platform Analytics scores in real time when real time scores are enabled, visible in KPI Details and some visualizations.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-3.4 dashboards & indicators checklist
+- Explain **Dashboards** as owned visual canvases combining live Data Visualizations, **Platform Analytics Indicators**, and Interactive Filters.
+- Contrast point-in-time **Reports** against scheduled **Platform Analytics Indicators** (**Indicator Sources**, **Breakdowns**, **Targets**, **KPI Details**, and **Real-time scores** trade-offs).
+- Separate **Dashboard Sharing** from underlying **Table / `report_view` ACLs** and verify dashboards across every target audience role.
+:::

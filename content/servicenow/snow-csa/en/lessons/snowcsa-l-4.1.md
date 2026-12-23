@@ -22,84 +22,98 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Service Desk Deflection Ticket: 40 Weekly Password-Reset Calls Driven by One Outdated Top-Ranked Article
+Agents answer the exact same VPN password-reset question 40 times every week because an outdated article with broken steps still ranks #1 in self-service search. Treating Knowledge Management as a governed lifecycle (**Draft -> Review -> Published -> Feedback -> Retire**) with structured categories, article templates, and Incident attachment turns support tickets into lasting self-service deflection.
+:::
 
-Agents answer the same password reset question forty times a week while an outdated article with wrong steps ranks first in search. The administrator rewrites the article, moves it through review and publish, retires nothing blindly, and sets feedback handling so wrong steps surface as tasks instead of silent frustration. The ticket treats knowledge as a maintained product with owners, not as a folder of documents.
+## Knowledge article lifecycle and the feedback deflection loop
 
-## What you need to know
-
-### Articles move through a review lifecycle
-
-Knowledge articles are created, reviewed, approved, and published, and they can be recalled for edits or retired when wrong. That lifecycle is the quality gate: unreviewed drafts do not serve callers, and published articles carry accountability. Creating an article from a resolved incident captures handling knowledge while the fix is fresh. Administrators who publish without review trade short term speed for wrong steps served confidently to hundreds of users, which costs more than the review would have.
-
-Draft, review, publish, retire. Unreviewed text must never serve callers.
-
-### Categories and templates keep articles findable
-
-Categories organise articles for browsing and search, while templates give recurring article types a consistent structure such as symptom, steps, and verification. Consistent structure helps search ranking and helps readers scan under pressure. A category change moves findability without touching content, which is why taxonomy cleanup is knowledge work in its own right. Articles dumped in a default category with free text headings decay into the unfindable pile that search results then punish.
-
-Structure is findability. Categories and templates are maintenance, not decoration.
-
-### Feedback turns readers into reviewers
-
-This feature enables users to view and contribute feedback on knowledge articles, including flagging content, rating articles, marking articles as helpful or not, and commenting. Feedback creates tasks for owners when articles are flagged or rated not helpful, on instances where that handling is configured. The feedback loop is how wrong steps get caught between reviews. Administrators monitor feedback tasks like ticket queues, because an unworked feedback task is a known wrong answer left in production.
-
-Feedback is a queue with owners. Unworked feedback tasks mean known wrong steps stay live.
-
-### Knowledge with incidents closes the deflection loop
-
-Creating knowledge from an incident or problem connects resolution detail to reusable guidance, and linking articles to records helps the next agent find the fix. The loop only works when the article is created at resolution time with steps a stranger can follow, not with internal shorthand. Deflection is then measurable: search sessions that end at a helpful article instead of a new ticket. Knowledge work without that loop produces document volume and no service improvement.
-
-Create knowledge at resolution time, written for a stranger, linked from the record.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the password reset article repair and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Rewrite the password reset article, publish it through review, and prove the feedback task path.
-
-1. Open the outdated article and record its rating, views, and linked incidents.
-2. Edit the steps against the current process and set the correct category.
-3. Submit for review, approve as a second user in the test instance, and publish.
-4. Flag the old guidance path in feedback on a test copy and confirm a feedback task appears.
-5. Link the published article to a test incident and confirm search finds it by symptom words.
-
-```text
-Article lifecycle in the ticket: Draft -> Review -> Published
-Category: Account access (password reset template)
-Feedback test: flag created a feedback task for the owner
-Link: article URL added to the test incident work notes
+```oca-walkthrough
+{
+  "id": "snowcsa-l-4-1-kb-lifecycle-flow",
+  "mode": "flow",
+  "title": "ServiceNow Knowledge Article Lifecycle and Actionable Feedback Loop",
+  "caption": "How an article moves from incident resolution or Draft through Knowledge Base approval workflows into Published search, and how user flagging automatically creates Feedback Tasks.",
+  "trademark": "Original OpenCert Academy instructional diagram based on ServiceNow Knowledge Management documentation. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "nodes": [
+    { "id": "draft", "label": "1. Draft", "sub": "Authored or created from Incident" },
+    { "id": "rev", "label": "2. Review", "sub": "KB Publish Workflow Approval" },
+    { "id": "pub", "label": "3. Published", "sub": "Indexed in Search & Attached to Tickets" },
+    { "id": "fb", "label": "4. Feedback Task", "sub": "Flag / Low Rating -> Owner Queue" },
+    { "id": "ret", "label": "5. Retired", "sub": "Pending Retirement -> Hidden from Search" }
+  ],
+  "edges": [
+    { "from": "draft", "to": "rev" },
+    { "from": "rev", "to": "pub" },
+    { "from": "pub", "to": "fb" },
+    { "from": "fb", "to": "draft" },
+    { "from": "pub", "to": "ret" }
+  ],
+  "steps": [
+    {
+      "active": ["draft"],
+      "label": "Step 1: Author Draft (manually, via template, or from a resolved Incident)",
+      "note": "Articles begin in Draft using an Article Template (Standard, FAQ, KCS, Known Error) and a clear Category inside a Knowledge Base. Drafts stay hidden from end-user search."
+    },
+    {
+      "active": ["draft", "rev"],
+      "label": "Step 2: Publish Workflow routes through Review & Approval",
+      "note": "Each Knowledge Base defines its Publish Workflow (e.g., Knowledge - Approval Publish vs Knowledge - Instant Publish). Approval catches wrong steps before hundreds of users see them."
+    },
+    {
+      "active": ["pub"],
+      "label": "Step 3: Published article serves self-service search & incident attach",
+      "note": "Published articles appear in Portal search and Agent Assist (Contextual Search), where agents attach the article directly to Incidents to deflect repeat calls."
+    },
+    {
+      "active": ["pub", "fb"],
+      "label": "Step 4: Reader flags or low ratings trigger actionable Feedback Tasks",
+      "note": "Users can flag an article, rate it (1 to 5 stars), mark Helpful (Yes/No), or comment. With Actionable Feedback enabled, flagging or low ratings generate a Knowledge Feedback Task routed to the article owner."
+    },
+    {
+      "active": ["ret"],
+      "label": "Step 5: Supersede or Retire obsolete articles cleanly",
+      "note": "Obsolete guidance moves through Pending Retirement to Retired (governed by the KB's Retire Workflow) so outdated steps vanish from search while preserving audit history."
+    }
+  ]
+}
 ```
 
-The lifecycle line proves each state transition happened in order. Feedback handling is proven by the task it created, not by the intention to handle feedback someday. Linking from the incident completes the loop the lesson is about.
+## Knowledge Bases, Categories, Templates, and Incident Integration
 
-| Stage | Who acts | Risk if skipped |
-|---|---|---|
-| Draft | Author | Unreviewed text reaches callers |
-| Review and approve | Knowledge approver | Wrong steps publish confidently |
-| Publish | Author or approver per configuration | Search serves stale guidance |
-| Feedback handling | Article owner | Known errors stay live |
+| Knowledge Building Block | Role & Operational Value |
+|---|---|
+| **Knowledge Base (`kb_knowledge_base`)** | Top-level container defining **Publish/Retire Workflows**, **Managers**, **User Criteria** (`Can Read`, `Can Contribute`), and Categories |
+| **Knowledge Categories** | Hierarchical taxonomy powering browsing and faceted search (avoid dumping articles into an uncategorized bucket) |
+| **Article Templates** | Structured sections (such as *Issue, Environment, Cause, Resolution*) ensuring scannable articles and consistent search relevance |
+| **Create Knowledge from Incident** | Checking the **Knowledge** checkbox on an Incident (when configured) automatically generates a **Draft** KB article upon closure, capturing fresh fixes while details are accurate |
+| **Valid to date** | Expiration date prompting owners to review or refresh time-sensitive articles before steps rot |
+| **Knowledge Feedback (`kb_feedback` / `kb_feedback_task`)** | Captures ratings, Helpful votes, comments, and **Flagged** alerts; actionable feedback turns flags into assignable tasks with owners |
 
-## Common pitfalls
+### Worked remediation for the outdated password-reset article
 
-- **Publishing unreviewed fixes from memory.** Review catches steps that memory invents.
-- **Leaving feedback tasks unassigned.** Flagged articles stay wrong in search. Work the queue.
-- **Dumping articles in a default category.** Findability dies. Maintain categories deliberately.
-- **Writing articles in internal shorthand.** The next reader is a stranger. Write steps, not notes.
-- **Retiring articles without redirects or links audit.** Linked records keep pointing at withdrawn guidance.
+```text
+1. Inspect existing article metrics: views, star rating, Helpful %, and attached Incidents.
+2. Check out / create updated Draft using the Standard Troubleshooting template under Category: Account Access.
+3. Submit for Review -> peer Knowledge Approver verifies steps and approves -> transitions to Published.
+4. Test Actionable Feedback in TEST: flag a test article -> confirm kb_feedback_task generates and routes to the article owner.
+5. Attach the published article to a test Incident via Agent Assist and verify symptom-keyword search ranks it #1.
+```
 
-## Exam focus
+:::predict Predict before clicking Publish: an agent resolves a complex VPN outage and checks the `Knowledge` checkbox on the Incident form. Is the article immediately visible to all employees in the Service Portal?
+**No** (on a properly governed Knowledge Base with an Approval Publish workflow). Checking `Knowledge` on an Incident generates a submission in **Draft / Review** state so a knowledge approver can scrub internal hostnames/shorthand and verify steps before moving it to **Published**.
+:::
 
-- Move articles through draft, review, publish, and retire deliberately.
-- Maintain categories and templates as findability infrastructure.
-- Work feedback tasks as owned queues.
-- Create linked knowledge at resolution time.
+:::warning Common Knowledge Management pitfalls on ServiceNow CSA
+- **Using Instant Publish on a public employee Knowledge Base without review**: publishes typos and unverified steps directly to thousands of users.
+- **Letting Knowledge Feedback Tasks pile up unworked**: flagged errors remain live and top-ranked in search, eroding user trust in self-service.
+- **Writing customer-facing articles in cryptic internal shorthand**: articles must be clear enough for an unfamiliar reader to follow step by step.
+- **Ignoring `Valid to` expiration dates**: expired articles drop out of search unexpectedly or linger past OS/app upgrades.
+- **Forgetting that Knowledge Bases govern visibility via User Criteria**: `Can Read` and `Can Contribute` determine who searches, reads, or authors articles inside each Knowledge Base.
+:::
 
-## Summary
-
-- The password reset article repair comes first: read the current state before changing anything.
-- **Articles move through a review lifecycle**: Knowledge articles are created, reviewed, approved, and published, and they can be recalled for edits or retired when wrong.
-- **Categories and templates keep articles findable**: Categories organise articles for browsing and search, while templates give recurring article types a consistent structure such as symptom, steps, and verification.
-- **Feedback turns readers into reviewers**: This feature enables users to view and contribute feedback on knowledge articles, including flagging content, rating articles, marking articles as helpful or not, and commenting.
-- **Knowledge with incidents closes the deflection loop**: Creating knowledge from an incident or problem connects resolution detail to reusable guidance, and linking articles to records helps the next agent find the fix.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-4.1 Knowledge Management checklist
+- Trace the complete article lifecycle (`Draft -> Review -> Published -> Pending Retirement -> Retired`) and contrast **Approval Publish** vs **Instant Publish** KB workflows.
+- Explain how **Knowledge Bases**, **Categories**, **Article Templates**, `Valid to` dates, and **Incident-to-Knowledge** creation/attachment drive self-service deflection.
+- Describe **Knowledge Feedback** mechanisms (flagging, star ratings, Helpful Yes/No, comments) and how **Actionable Feedback** creates assigned `kb_feedback_task` work items.
+:::

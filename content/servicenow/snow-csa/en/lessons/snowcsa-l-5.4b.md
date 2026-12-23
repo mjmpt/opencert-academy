@@ -22,84 +22,62 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Architecture audit: executive dashboards show Business Services with zero linked infrastructure components, while technical teams maintain thousands of server CIs that never roll up to any Service Offering. The CMDB is populated, yet ITSM, ITOM, and Service Portfolio features cannot connect the dots because the estate skipped the **Common Service Data Model (CSDM)** layers in the middle.
+:::
 
-Reports show business services with no underlying components, while technical services hold servers that no service offering references. The administrator maps the estate against CSDM domains: design data is missing, foundation data is thin, and service instances were never modelled. The remediation plan fixes domain placement class by class instead of renaming tables to look compliant.
+## Why CSDM is a framework, not a plugin to install
 
-## What you need to know
+The **Common Service Data Model (CSDM)** is the standardized ServiceNow data model that prescribes **which CMDB tables store which service entities** and **how those tables relate**. CSDM is not a separate application or SKU you purchase; it is the shared blueprint that ServiceNow products (ITSM, ITOM, SPM, SecOps, CSM) expect out of the box.
 
-### CSDM is the standard model administrators follow
+When an organization invents custom tables or stores Business Applications directly inside Business Service tables, every newly activated ServiceNow product breaks or demands expensive custom scripts to bridge the gap.
 
-The Common Service Data Model is the standardized data model that ServiceNow administrators should use when configuring products and applications. It defines how configuration items and their relationships are organised within the CMDB to ensure data resides in the correct tables. Following CSDM is essential for product value because products are designed to be CSDM conforming and share one underlying model. An estate modelled outside CSDM forces every product into workarounds, and the workarounds multiply with each activation.
+## The CSDM domains and Foundation layer
 
-Correct tables first. Product features assume CSDM placement.
+CSDM organizes records by their **role in the service lifecycle**, anchored by shared **Foundation** data:
 
-### Domains organise the model by purpose
+| CSDM layer / domain | Representative tables & concepts | Purpose | Symptom when skipped |
+|---|---|---|---|
+| **Foundation** | Companies, Locations, Users, Groups, Contracts, Departments | Core reference context shared by every domain | CIs lack owners, support groups, or locations; routing and reporting fail |
+| **Design / Planning** | Business Capability, Business Application (`cmdb_ci_business_app`) | Architectural intent and portfolio planning (not operational incidents) | No trace from strategic applications to running deployments |
+| **Manage Technical Services** | Technical Service, Technical Service Offering, Dynamic CI Groups | How IT teams operate and support underlying infrastructure stacks | Servers and databases exist in isolation with no owning technical service |
+| **Service Delivery (Build / Run)** | Application Service (`cmdb_ci_service_auto` / service instances), Infrastructure CIs | Operational running instances (PROD vs TEST) linking infrastructure to services | Incidents cannot map a failing server to the specific running service instance |
+| **Sell / Consume** | Business Service (`cmdb_ci_service`), Business Service Offering, Service Portfolio | What end users and customers request, subscribe to, and measure SLAs against | Consumption dashboards float without real underlying operational components |
 
-The CSDM provides a standardized data model for administrators to structure configuration items and their relationships within the CMDB, organised into data domains such as design and planning, build and integration, service delivery, and service consumption, with foundation data underneath. Foundation data such as locations, companies, and people is required before products can use the model well. Domain placement answers what kind of thing the record is in service terms, which class placement alone cannot express.
+## Bridging Design to Consumption with Service Instances
 
-Domains state service purpose. Classes state record shape. Both decisions are required.
-
-### Service instances connect design to consumption
-
-Application services and service instances bridge designed services and the technical components that run them, so consumption reporting can trace a business service down to servers and back up again. Estates that skip the instance layer produce the ticket symptom: business services with no components and components with no service context. Administrators model the chain deliberately, class by class, and prove traceability with queries that walk from business service to CI and return.
-
-Traceability is the test. Walk business service to component and back before declaring conformance.
-
-### Conformance is proven by queries, not declarations
-
-CSDM dashboards and data foundations assessments evaluate CMDB configuration, validate critical data, and highlight risks in standard tooling. Administrators use those assessments to prioritise remediation: missing foundation data first, then domain gaps, then relationship quality. Declaring conformance in a slide while assessments show gaps teaches leadership to ignore the model until an audit forces the conversation. The roadmap orders fixes by value gained for activated products, starting with the domains the activated products actually read.
-
-Run the foundations assessments. Remediate by value gained for products, in order.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the CSDM traceability repair and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Map the payments estate to CSDM domains and prove one business service traces to its components.
-
-1. List current services and note which CSDM domain each class belongs to.
-2. Identify foundation gaps such as missing locations or companies used by CIs.
-3. Model the missing service instance layer between business service and components.
-4. Walk the chain by query from business service to server CI and back.
-5. Record domain gaps and the remediation order in the CMDB roadmap ticket.
+One of the most frequent CMDB modelling errors is linking a **Business Application** (logical design record, such as "SAP ERP") directly to raw servers or opening incidents directly against the Business Application instead of the running **Application Service / Service Instance** (such as "SAP ERP Production EU").
 
 ```text
-Chain proof: Business service -> Service offering -> Service instance -> Application service -> Server CI
-Foundation check: locations and companies present for scored CIs
-Gaps recorded: design domain empty, instance layer missing
-Next: model instances before activating consumption reporting
+Expected end-to-end traceability chain:
+Business Service -> Business Service Offering -> Application Service (Instance) -> Server / DB CI
+                                                         ^
+                                         Consumes / Operationalized from
+                                                         |
+                                               Business Application (Design)
 ```
 
-The chain entry is the conformance test in one line. Each arrow is a relationship the model expects, and a break at any arrow names the remediation item precisely instead of a generic model debt label.
+Walking that chain in both directions proves conformance: an outage on a database CI traces upward to the exact **Application Service** (Production, not Dev), which traces to the impacted **Business Service Offering** and its SLA commitments.
 
-| Model layer | Holds examples | Skipped layer symptom |
-|---|---|---|
-| Foundation | Locations, companies, people | CIs without context fields |
-| Design and build domains | Planned and built services | No trace from intent to running parts |
-| Service delivery | Technical services and instances | Components belong to no service |
-| Service consumption | Business services and offerings | Reports float without components |
+## Validating conformance with CSDM Data Foundations
 
-## Common pitfalls
+Do not declare CSDM conformance from an architecture slide deck. Use the **CMDB and CSDM Data Foundations Dashboards** to run automated checks across your actual instance data, then remediate in phased order:
 
-- **Renaming tables to look compliant.** Placement is semantics. Model domains and classes honestly.
-- **Skipping foundation data.** Products read context fields. Thin foundation breaks downstream features.
-- **Business services with no instance chain.** Consumption reporting cannot trace. Model the middle layer.
-- **Declaring conformance without assessments.** Run foundations dashboards and publish gaps.
-- **Remediating alphabetically by class.** Order by value gained for activated products, foundations first.
+1. **Foundation first**: populate clean Users, Groups, Locations, Companies, and Support Groups.
+2. **Crawl (Core CMDB + Application Services)**: link running infrastructure CIs to Application Services and tie them to Business Applications.
+3. **Walk (Technical Services)**: group infrastructure under Technical Services and Technical Service Offerings.
+4. **Run / Fly (Business Consumption & Portfolio)**: connect Business Services, Offerings, Catalog Items, and portfolio metrics end to end.
 
-## Exam focus
+:::warning Never rename tables to fake CSDM alignment
+Renaming a custom table's label to "Application Service" does not make ServiceNow products recognize it. Out-of-the-box workflows, Event Management, Change Impact, and Portfolio dashboards query the exact canonical CSDM tables and relationship types. Migrate data into the prescribed tables class by class.
+:::
 
-- Place CI data by CSDM domain and class together.
-- Build foundation data before product features that read it.
-- Model service instances to connect design and consumption.
-- Prove conformance with trace queries and foundations assessments.
+:::predict Predict the audit gap: a team populates 5,000 Linux server CIs and creates 20 Business Services, skipping Foundation support groups and Application Services completely. Which two CSDM capabilities fail immediately?
+**1. Automatic incident/change routing and ownership fail** because Foundation data (support groups, locations, owners) is missing. **2. End-to-end service impact traceability fails** because no Application Service / service instance layer bridges the raw Linux servers to the Business Services and Offerings.
+:::
 
-## Summary
-
-- The csdm traceability repair comes first: read the current state before changing anything.
-- **CSDM is the standard model administrators follow**: The Common Service Data Model is the standardized data model that ServiceNow administrators should use when configuring products and applications.
-- **Domains organise the model by purpose**: The CSDM provides a standardized data model for administrators to structure configuration items and their relationships within the CMDB, organised into data domains such as design and planning, build and integration, service delivery, and service consumption, with foundation data underneath.
-- **Service instances connect design to consumption**: Application services and service instances bridge designed services and the technical components that run them, so consumption reporting can trace a business service down to servers and back up again.
-- **Conformance is proven by queries, not declarations**: CSDM dashboards and data foundations assessments evaluate CMDB configuration, validate critical data, and highlight risks in standard tooling.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens CSA CSDM checkpoints
+- **CSDM is a prescriptive data model**, not a paid plugin or standalone app; ServiceNow products assume your CMDB follows its tables and relationships.
+- **Foundation data** (Users, Groups, Locations, Companies) underpins every CSDM domain and must be healthy first.
+- Distinguish **Business Application** (design/portfolio record, non-operational) from **Application Service** (running operational instance such as PROD vs DEV where incidents and changes happen).
+- Validate progress using the **CSDM Data Foundations Dashboard** and adopt incrementally (Foundation -> Crawl -> Walk -> Run).
+:::

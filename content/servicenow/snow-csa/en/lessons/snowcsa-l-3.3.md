@@ -22,85 +22,97 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Queue Visibility Ticket: Engineer Assigned an Incident and a Change Task, Yet the Team Queue Only Shows One
+A senior engineer holds both an open Incident and a Change Task, yet the shift lead's queue shows only the Incident because the filter queries the `incident` table alone, and a third ticket assigned directly to an individual with an empty `Assignment group` vanished from every team queue. Mastering the **`task` table hierarchy**, **group-first assignment**, **state transitions**, and **Work notes vs Additional comments** resolves all three operational gaps.
+:::
 
-A change task and an incident both sit assigned to the same engineer, but the queue list shows one and hides the other because the filter targets a single table. The administrator explains the task family: incidents, changes, problems, and catalog tasks all extend the task table and share assignment fields. The ticket ends with a task based queue view and a rule that assignment group answers first, individual assignee second.
+## How the `task` table hierarchy unifies IT work
 
-## What you need to know
+ServiceNow stores all assignable IT work inside tables that **extend the base `task` table** (`incident`, `problem`, `change_request`, `change_task`, `sc_request`, `sc_req_item`, `sc_task`):
 
-### Task tables extend one shared parent
+```oca-walkthrough
+{
+  "id": "snowcsa-l-3-3-task-hierarchy-flow",
+  "mode": "flow",
+  "title": "Task Table Inheritance, Group-First Routing, and Collaboration Audiences",
+  "caption": "How Incident, Problem, Change, and Catalog Task tables inherit shared fields from task, how Assignment Group + Assigned To route work, and how Work Notes vs Comments separate audiences.",
+  "trademark": "Original OpenCert Academy architectural diagram based on ServiceNow Task table documentation. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "nodes": [
+    { "id": "task", "label": "Parent: task Table", "sub": "Number, State, Priority, Group, Assigned to" },
+    { "id": "child", "label": "Extended Child Tables", "sub": "incident | problem | change_request | sc_task" },
+    { "id": "assign", "label": "Assignment Routing", "sub": "Assignment Group FIRST -> Assigned To" },
+    { "id": "collab", "label": "Activity Stream", "sub": "Work Notes (Internal) vs Comments (Caller)" }
+  ],
+  "edges": [
+    { "from": "task", "to": "child" },
+    { "from": "child", "to": "assign" },
+    { "from": "assign", "to": "collab" }
+  ],
+  "steps": [
+    {
+      "active": ["task"],
+      "label": "Step 1: Base task table owns shared work-management fields",
+      "note": "Common fields (Number, Active, State, Priority, Short description, Assignment group, Assigned to, Work notes, Additional comments, Watch list) live on the parent task table."
+    },
+    {
+      "active": ["task", "child"],
+      "label": "Step 2: Child tables inherit parent fields and add domain fields",
+      "note": "Incident adds Caller and Resolution code; Change adds Risk and Planned start/end. Querying task.list displays ALL extended work types together in one unified queue."
+    },
+    {
+      "active": ["assign"],
+      "label": "Step 3: Always populate Assignment Group first, then Assigned To",
+      "note": "Setting Assignment group keeps work visible in the team queue and drives SLA/reporting; setting Assigned to filters to members of that group. Never assign to a person with an empty group."
+    },
+    {
+      "active": ["collab"],
+      "label": "Step 4: Separate internal Work Notes from caller-facing Additional Comments",
+      "note": "Work notes stay internal to fulfillers; Additional comments are visible to the Caller and trigger customer notifications. Curate Watch list carefully so updates do not spam distribution lists."
+    }
+  ]
+}
+```
 
-Incident, problem, change request, and catalog task tables extend the task table, so they inherit common fields such as number, state, assignment group, assigned to, opened by, and priority related fields. Inheritance is why a task list view can show several work types together and why common fields behave identically across them. Type specific fields live on the child table. An administrator searching for a missing common field on incident should first check whether it belongs to the task parent, because parent fields are present on every child record by design.
+## Assignment rules, state transitions, and collaboration discipline
 
-Common task fields come from the parent. Type fields live on the child table.
+| Task Field | Operational Purpose | Operational & Exam Rule |
+|---|---|---|
+| **`Assignment group`** | Owning fulfillment team | **Set first** (manually or via **Assignment Rules** / Data Lookup); guarantees queue visibility if an individual is out |
+| **`Assigned to`** | Individual accountable fulfiller | Filtered to members of the selected `Assignment group`; never leave populated while `Assignment group` is blank |
+| **`State`** | Process lifecycle stage (`New`, `In Progress`, `On Hold`, `Resolved`, `Closed`) | Controls **SLA timers** (start/pause/stop), notifications, and KPI metrics; transitions require process evidence (e.g., Resolution code + notes) |
+| **`Work notes`** | Internal technical troubleshooting notes | **Internal fulfillers only** (never visible to end-user Caller) |
+| **`Additional comments`** | Customer-facing status updates | **Visible to the Caller** and Watch list; normally triggers outbound email notifications |
+| **`Watch list` / `Work notes list`** | Extra subscribed users | `Watch list` receives customer-facing comment notifications; `Work notes list` receives internal work-note notifications |
 
-### Assignment answers group first, person second
+## Auditing orphaned tasks across every child table in one query
 
-Work routes to an assignment group, and a person inside that group becomes assigned to. Group assignment keeps work visible when one engineer is away, while direct personal assignment without a group hides ownership from queue views. Assignment rules can route by category or caller attributes, but manual tickets often bypass the logic that the queue expects. The support habit is to set group and assignee together, reassign through the group when someone leaves, and never leave assigned to filled with the group field empty.
-
-Group first, person second. A person without a group is invisible to queues.
-
-### States describe progress in a shared vocabulary
-
-Task states move work through open, work in progress, on hold, resolved, and closed style values, with child tables adding their own meanings where needed. State changes drive notifications, service level timers, and dashboard counts, so casual state edits corrupt reporting far beyond one record. Resolving an incident with a resolution code and notes is a state transition with evidence, not a tidy up key. Administrators ask what the state should be according to the process before changing it to make a list look clean.
-
-State is process evidence. Change it for process reasons, with required evidence attached.
-
-### Watch lists and work notes carry collaboration
-
-Watch list fields notify additional interested users when updates occur, while work notes record internal handling and comments record caller visible updates. The distinction matters in audits: work notes can contain operational detail that must not reach the caller, and comments are the accountable customer record. Adding a whole distribution list to a watch list spams unrelated people on every update. Collaboration fields are therefore audience decisions, reviewed like notification recipients.
-
-Work notes stay internal. Comments face the caller. Watch lists are audiences, not archives.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the invisible queued task and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Build a mixed task queue view, fix a group only assignment, and move one incident through a proper resolution state.
-
-1. Open the task list view across incident and change tables and note shared columns.
-2. Find the record with an assignee but no assignment group and set the group.
-3. Add the duty lead to the watch list of the test incident only.
-4. Resolve the test incident with code and notes using the comments field for caller text.
-5. Confirm queue counts and state filters agree after the resolution.
+Because every child table extends `task`, a single read-only query against `'task'` catches Incidents, Changes, Problems, and Catalog Tasks missing an `Assignment group` in one pass:
 
 ```javascript
 var gr = new GlideRecord('task');
-gr.addQuery('assignment_group', '');
-gr.addQuery('assigned_to', '!=', '');
+gr.addQuery('active', true);
+gr.addNullQuery('assignment_group');
+gr.addNotNullQuery('assigned_to');
 gr.query();
-gs.info('Tasks assigned to a person without a group: ' + gr.getRowCount());
+gs.info('Active tasks with an assignee but NO assignment group: ' + gr.getRowCount());
 ```
 
-The script targets the parent task table, so it catches incidents, changes, and catalog tasks with the same defect in one pass. The empty group test plus a non empty assignee test isolates exactly the queue invisible pattern from the ticket.
+Opening `task.list` (filtered by `Assigned to is (dynamic) Me` or `Assignment group is (dynamic) One of My Groups`) gives engineers and team leads a single unified queue spanning Incidents, Changes, Problems, and Catalog Tasks.
 
-| Field | Meaning | Queue effect |
-|---|---|---|
-| Assignment group | Team that owns the work | Visible in group queues |
-| Assigned to | Person currently handling it | Personal lists and workload |
-| State | Process progress | Filters, timers, and dashboards |
-| Watch list | Extra people notified on updates | Audience for every update |
+:::predict Predict before hitting Post: an engineer pastes a database root-cause hypothesis and internal IP table into **Additional comments** instead of **Work notes** on an Incident. Who sees it?
+The **Caller (end user)** and everyone on the **Watch list** see it immediately (and typically receive an email notification containing the text). Internal technical diagnostics must always go into **Work notes** (yellow/internal stream), never **Additional comments**.
+:::
 
-## Common pitfalls
+:::warning Common ServiceNow task management pitfalls
+- **Assigning a ticket to an individual while leaving `Assignment group` empty**: hides the work from team queues and breaks group SLA/backlog reports.
+- **Querying `incident.list` when a manager asks for "all open work assigned to our group"**: misses Change Tasks, Problem Tasks, and Catalog Tasks; query the parent **`task`** table instead.
+- **Changing `State` casually to tidy a queue**: state values drive SLA clocks, automatic closure jobs, and executive KPIs.
+- **Adding an entire company distribution list to a ticket's `Watch list`**: spams every subscriber on every comment update.
+- **Confusing `Work notes` with `Additional comments`**: `Work notes` = internal fulfillers; `Additional comments` = Caller-visible.
+:::
 
-- **Assigning to a person with no group.** Queues lose the work. Set the group first.
-- **Changing state to tidy a list.** State drives timers and reports. Transition with evidence.
-- **Putting internal detail in comments.** Callers read comments. Keep operations in work notes.
-- **Watch listing whole distribution lists.** Every update notifies everyone. Curate the audience.
-- **Filtering one child table when the queue is task based.** Mixed work needs the task view.
-
-## Exam focus
-
-- Explain task inheritance and shared fields.
-- Assign group first and person second.
-- Treat state changes as process transitions with evidence.
-- Separate work notes, comments, and watch lists by audience.
-
-## Summary
-
-- The invisible queued task comes first: read the current state before changing anything.
-- **Task tables extend one shared parent**: Incident, problem, change request, and catalog task tables extend the task table, so they inherit common fields such as number, state, assignment group, assigned to, opened by, and priority related fields.
-- **Assignment answers group first, person second**: Work routes to an assignment group, and a person inside that group becomes assigned to.
-- **States describe progress in a shared vocabulary**: Task states move work through open, work in progress, on hold, resolved, and closed style values, with child tables adding their own meanings where needed.
-- **Watch lists and work notes carry collaboration**: Watch list fields notify additional interested users when updates occur, while work notes record internal handling and comments record caller visible updates.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-3.3 task management checklist
+- Explain `task` table inheritance (`incident`, `problem`, `change_request`, `sc_task`) and why `task.list` surfaces mixed work types together.
+- Enforce group-first assignment (`Assignment group` -> `Assigned to`), explain Assignment Rules, and treat `State` transitions as SLA-driving process milestones.
+- Distinguish **Work notes** (internal), **Additional comments** (caller-facing), **Watch list**, and **Work notes list** accurately.
+:::

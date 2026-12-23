@@ -26,88 +26,65 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Operations incident: a nightly scheduled script silently generated 340 duplicate incidents over five days whenever an upstream alert feed retried a timed-out job. The script caught errors without logging them and inserted rows without checking whether an incident for that external alert ID already existed. Your job is to harden the server script with application scope discipline, idempotent existence checks, structured logging, and a governed **Flow Designer REST API Trigger** for inbound events.
+:::
 
-A scheduled script created duplicate records for a week before anyone noticed, because errors were swallowed and counts never logged. The administrator rewrites the job with explicit logging, a coalesce style existence check before insert, and a test run in the lower instance with error rows reviewed. The same ticket adds a REST trigger note for the external system that will call the instance, replacing nightly file drops with governed inbound calls.
+## Application Scope as a runtime boundary
 
-## What you need to know
+Every script, table, and flow in ServiceNow lives inside an **Application Scope**, either **Global** or a **Custom Scoped Application** (namespace prefix `x_<company>_<app>`). Scope is not a cosmetic folder label; the platform enforces it at runtime:
 
-### Scoped scripts respect application boundaries
+| Scope aspect | Behaviour | Admin / developer discipline |
+|---|---|---|
+| **Table access across scopes** | Scoped apps cannot write to or delete from tables in another scope unless **Cross-Scope Access** (`Can read`, `Can create`, `Can update`, `Can delete`) is explicitly granted on that table | Verify Application Access settings on target tables and test promoted code inside the real target scope |
+| **Script Include visibility** | Controlled by **Accessible from** (`This application scope only` vs `All application scopes`) | Expose only intentional public APIs to other scopes; keep helper classes private |
+| **API differences (`gs.info` vs `gs.log`)** | Scoped applications use **`gs.info()`**, **`gs.warn()`**, and **`gs.error()`** (legacy `gs.log()` is Global-only) | Write scoped-safe logging (`gs.info` / `gs.error`) everywhere so code stays portable and upgrade-safe |
 
-Script includes and other scoped code carry an application scope that governs where the code can run and what it can access across applications. Cross scope calls need deliberate access decisions and included dependencies. Unscoped thinking in a scoped estate produces scripts that work in the developer instance and fail under scope enforcement in production. Administrators state the scope of every script in design notes and test promotion into the target application context, not only into the target instance.
+## Writing idempotent, observable server scripts
 
-Scope is a runtime boundary, not a folder label. Test in the promoted context.
+Production server scripts fail most painfully when they are **non-idempotent** (running twice creates duplicate records) or **silent** (operators cannot tell whether the job ran, skipped, or failed). Follow three defensive patterns on every server write path:
 
-### Guards and logs make scripts operable
-
-Safe server patterns check preconditions before acting, log decisions with gs.info or error logging at meaningful points, and avoid partial writes by validating inputs up front. The duplicate record job failed operability first: no log line said it ran, and no count said it inserted. Rewritten with an existence check, run counts, and error capture, the same job becomes boring, which is the goal. Scripts that cannot explain themselves during an incident get replaced during the incident, at higher cost.
-
-If a script cannot say what it did, it will be replaced during an incident.
-
-### Existence checks prevent duplicate creation
-
-Insert paths should verify that a matching record does not already exist for the business key before creating, the same coalesce thinking used in imports. Retries, double runs, and overlapping schedules then converge instead of multiplying records. Unique business keys come from the data owner, not from whichever field looks stable on a quiet day. The rewritten job queries by its key first and inserts only on a genuine miss, logging both branches so operators can prove idempotence after accidental double runs.
-
-Check the business key before insert. Idempotent jobs survive double runs.
-
-### Inbound REST triggers replace file drops with governed calls
-
-Start a flow from an inbound API call or webhook from an external system, for example when a third party ticket system sends an inbound request and the flow parses it into a complex data object to open an incident. Endpoint definitions include method, authentication requirements, headers, and query parameters that callers must supply. Governed inbound calls beat spreadsheet drops because authentication and payload validation happen at the edge. Administrators document the contract and test with the caller team before enabling the endpoint widely.
-
-Inbound contracts are edges. Authenticate, validate, then act inside flows.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the duplicating scheduled job and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Rewrite the duplicating job with guards and logging, then document a REST trigger contract with the caller team.
-
-1. Reproduce a double run on test data and count the duplicate records created.
-2. Add the business key existence check and branch logging to the script.
-3. Rerun twice and prove the second run inserts nothing and logs the skip.
-4. Draft the REST trigger contract: method, authentication, required headers and parameters.
-5. Test one governed inbound call in the test instance and record the flow execution.
+1. **Check the business key before inserting (idempotence)**: query by a stable external identifier (such as `correlation_id`) before creating a new record so retries and overlapping schedules converge cleanly instead of duplicating rows.
+2. **Validate preconditions up front**: verify required inputs are non-empty before touching the database to prevent half-populated records.
+3. **Log counts and branches clearly**: record explicit `gs.info` / `gs.error` lines summarizing records checked, skipped, inserted, and failed so operations teams can diagnose a run in seconds from **System Logs**.
 
 ```javascript
+// Idempotent existence check using an external business key (correlation_id)
+var alertId = 'EXT-1042';
 var existing = new GlideRecord('incident');
-existing.addQuery('correlation_id', 'EXT-1042');
+existing.addQuery('correlation_id', alertId);
+existing.setLimit(1);
 existing.query();
+
 if (existing.hasNext()) {
-  gs.info('Duplicate prevented for EXT-1042');
+  gs.info('[AlertSync] Duplicate prevented; incident already exists for ' + alertId);
 } else {
-  gs.info('Would insert new record for EXT-1042');
+  gs.info('[AlertSync] No existing record for ' + alertId + '; safe to insert.');
 }
 ```
 
-The existence check pattern queries by the external business key before any insert decision. Logging both branches turns a silent double run into a provable non event, which is the operability the original job lacked.
+## Replacing nightly file drops with governed REST API Triggers
 
-| Practice | Prevents | Evidence |
-|---|---|---|
-| Scope stated and tested | Cross scope runtime failures | Promotion test in target application |
-| Branch logging | Silent misbehaviour | Log lines per run with counts |
-| Existence check by business key | Duplicate creation on retries | Skip log on second run |
-| Governed REST contract | Unauthenticated or malformed inbound calls | Flow execution per test call |
+Instead of polling fragile SFTP file drops with custom scheduled scripts, **Integration Hub / Flow Designer** provides a **REST API Trigger** that starts a flow directly from an authenticated inbound HTTP call or webhook from an external system.
 
-## Common pitfalls
+| Integration approach | Authentication & validation | Observability | When to prefer |
+|---|---|---|---|
+| **REST API Trigger (Flow Designer)** | Enforces HTTP method, authentication/roles, required headers, and structured payload parsing at the edge | Every call produces a full **Flow Execution** trace with inputs, branch decisions, and record links | Event-driven alerts, webhooks, and third-party ticketing integrations |
+| **Import Set + Transform Map** | Staged table with Coalesce rules and Transform History counts | Row-by-row Inserted/Updated/Error reconciliation | Scheduled bulk batches (HR feeds, vendor catalogs, CSV/JDBC loads) |
+| **Ad-hoc Scheduled Script** | Manual validation and custom error handling required | Only as observable as your own `gs.info`/`gs.error` logging | Targeted maintenance jobs where neither Import Sets nor Flow Designer fits |
 
-- **Swallowing errors without logs.** Silent jobs fail for weeks. Log branches and counts.
-- **Inserting without existence checks.** Retries multiply records. Query by business key first.
-- **Ignoring application scope until production.** Scope enforcement differs by context. Test promoted.
-- **File drops as integration strategy.** Governed triggers authenticate and validate. Prefer them.
-- **Long scripts with no stated purpose.** Name, scope, inputs, and outputs belong in the header and ticket.
+Before enabling an inbound REST trigger widely, document the endpoint contract (HTTP method, auth profile, required headers, payload fields, and idempotency key) and test both valid and malformed payloads in **TEST**, reviewing the resulting **Flow Execution** logs.
 
-## Exam focus
+:::warning Test double runs before promoting any integration script
+Every integration will eventually receive a duplicate webhook or retry after a network timeout. Prove idempotency in **TEST** by firing the exact same external payload or running the scheduled job **twice in a row**: the first run creates the record, and the second run must log a clean skip with zero duplicate rows created.
+:::
 
-- State and test application scope for every script.
-- Guard actions with precondition checks and branch logging.
-- Make insert paths idempotent by business key.
-- Govern inbound integrations with authenticated trigger contracts.
+:::predict Predict the failure: a developer writes a Script Include inside a custom scoped application (`x_acme_ops`) and calls `gs.log('Job finished');` inside it, then promotes it to TEST without running a live test inside that scope. What happens when the Script Include executes?
+**It throws a runtime error because `gs.log()` is not permitted in scoped applications.** Scoped scripts must use **`gs.info()`**, **`gs.warn()`**, or **`gs.error()`** instead, and every script should be tested inside its real target application scope before promotion.
+:::
 
-## Summary
-
-- The duplicating scheduled job comes first: read the current state before changing anything.
-- **Scoped scripts respect application boundaries**: Script includes and other scoped code carry an application scope that governs where the code can run and what it can access across applications.
-- **Guards and logs make scripts operable**: Safe server patterns check preconditions before acting, log decisions with gs.info or error logging at meaningful points, and avoid partial writes by validating inputs up front.
-- **Existence checks prevent duplicate creation**: Insert paths should verify that a matching record does not already exist for the business key before creating, the same coalesce thinking used in imports.
-- **Inbound REST triggers replace file drops with governed calls**: Start a flow from an inbound API call or webhook from an external system, for example when a third party ticket system sends an inbound request and the flow parses it into a complex data object to open an incident.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens CSA Safe Scripting and Integration checkpoints
+- **Application Scope** enforces runtime boundaries on tables and Script Includes; configure **Cross-Scope Access** deliberately and use scoped-safe logging (`gs.info`, `gs.warn`, `gs.error`).
+- Make server insert paths **idempotent** by querying a stable business key (such as `correlation_id`) with `hasNext()` before inserting.
+- Log clear branch decisions and run counts so scheduled jobs and server scripts remain operable during incidents.
+- Use **Flow Designer REST API Triggers** to start flows from governed, authenticated inbound webhooks and API calls rather than fragile custom file-drop scripts.
+:::

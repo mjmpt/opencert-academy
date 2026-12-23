@@ -26,84 +26,86 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Automation Modernization Ticket: Replacing a Fragile Legacy Workflow With a Workflow Studio Flow
+Access-request approvals stall in manager inboxes because a legacy Workflow Editor diagram is hard to troubleshoot and risky to modify. Rebuilding the process in **Workflow Studio (Flow Designer)** with a clear **Trigger**, conditional **Flow Logic**, **Ask for Approval**, reusable **Subflows/Actions**, **Data Pills**, and full **Execution Details** makes every approval decision transparent and upgrade-safe.
+:::
 
-Approvals for access requests sit in inboxes for days because a legacy workflow half works and nobody wants to touch it. The team rebuilds the process in Workflow Studio: a record created trigger, a condition on the requested access level, an approval action, and notifications on outcome. The new flow is tested in the test instance with execution history reviewed before production activation.
+## Workflow Studio architecture: Triggers, Actions, Flow Logic, and Data Pills
 
-## What you need to know
+**Workflow Studio** is ServiceNow's unified process automation builder (housing **Flow Designer**, Subflows, Actions, Decision Tables, and Playbooks) and replaces the legacy **Workflow Editor** for all new automation. ServiceNow recommends Flows over legacy Workflows because Flows use natural-language low-code steps, stay upgrade-safe, reuse modular Actions/Spokes, and capture rich step-by-step **Execution Details**.
 
-### Flows start from triggers and run actions
-
-Flows consist of a trigger followed by a series of actions and flow logic, and data collected or generated during a flow is accessible via the data panel for use in subsequent actions. Trigger types include record events, schedules, inbound email, and REST calls. Choosing the trigger is choosing the moment the automation owns. A record based trigger on the request table suits approval handling, while a badly chosen trigger on the wrong table fires never or fires on noise edits that the process never wanted.
-
-Trigger choice is moment ownership. Pick the table and event the process truly starts at.
-
-### Workflow Studio replaces the legacy editor for new work
-
-Workflow Studio is the default process automation builder and replaces the Workflow Editor for creating and managing flows. ServiceNow recommends Flow Designer over legacy workflows for most new process flows, because flows are easier to extend, reuse, understand, and upgrade. Legacy workflows still exist in estates and must be read, but new automation belongs in flows unless a specific constraint says otherwise. Administrators who extend legacy workflows for new processes bequeath the next team a second migration.
-
-New automation goes in flows. Read legacy where it exists, extend it only with cause.
-
-### Logic branches keep processes readable
-
-Conditions, approvals, and parallel branches express process decisions inside the flow diagram. An approval action pauses the flow until approvers act, and condition branches route high access requests to stronger approval. Readability is a maintenance feature: the next administrator must see the process at a glance during an incident. Deeply nested conditions that only the author understands fail that test, and script actions inside flows should stay small and named for their purpose.
-
-If the next administrator cannot read the diagram at 03:00, the flow is too clever.
-
-### Executions are the evidence for testing
-
-Flow executions record what ran, with inputs, outputs, and errors per action. Testing a flow means triggering it on test records and reading its execution, including the branch taken and the data pill values used. Approvals in test need test approvers who resolve promptly, or executions hang and teach nothing. Production activation follows reviewed test executions, with the flow version and trigger conditions recorded in the change so an incident bridge can identify exactly what logic was live.
-
-Executed evidence beats diagram opinions. Read executions before activating.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the access approval flow rebuild and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Rebuild the access approval process as a flow and prove two execution paths in the test instance.
-
-1. Draw the trigger, condition, approval, and notification steps on paper with the process owner.
-2. Build the flow in Workflow Studio on the access request table with a record created trigger.
-3. Run low access and high access test requests and read both executions branch by branch.
-4. Fix one wrong data pill value found in execution output and rerun the failing path.
-5. Record flow version, trigger, and test execution identifiers in the change ticket.
-
-```text
-Flow: Access request approval (v1 test)
-Trigger: Record created on access request table
-Branch: access level = high -> two-step approval; else one-step approval
-Evidence: two test executions reviewed, inputs and outputs checked
+```oca-walkthrough
+{
+  "id": "snowcsa-l-4-3-flow-studio",
+  "mode": "flow",
+  "title": "Workflow Studio Flow Execution: Trigger -> Flow Logic -> Approval -> Execution Proof",
+  "caption": "How a Workflow Studio Flow fires on a Record Created trigger, passes live record values via Data Pills through conditional branches and approvals, and logs every step in Execution Details.",
+  "trademark": "Original OpenCert Academy architectural diagram based on ServiceNow Workflow Studio / Flow Designer documentation. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "nodes": [
+    { "id": "trig", "label": "1. Trigger", "sub": "Record | Schedule | App | Inbound Email" },
+    { "id": "logic", "label": "2. Flow Logic", "sub": "If / Else If / Wait / For Each" },
+    { "id": "act", "label": "3. Actions & Data Pills", "sub": "Ask for Approval -> Create Task / Email" },
+    { "id": "exec", "label": "4. Execution Details", "sub": "Step Inputs, Outputs & Branch Audit" }
+  ],
+  "edges": [
+    { "from": "trig", "to": "logic" },
+    { "from": "logic", "to": "act" },
+    { "from": "act", "to": "exec" }
+  ],
+  "steps": [
+    {
+      "active": ["trig"],
+      "label": "Step 1: Trigger defines the exact moment the Flow starts",
+      "note": "Choose among Record triggers (Created, Updated, Created or Updated), Date/Schedule triggers (Daily, Monthly), Application triggers (Service Catalog, SLA, Inbound Email), or REST triggers."
+    },
+    {
+      "active": ["trig", "logic"],
+      "label": "Step 2: Flow Logic branches dynamically using Trigger Data Pills",
+      "note": "Every trigger and action publishes outputs as drag-and-drop Data Pills in the Data Panel. An If branch checks Access Level == High to require two-step approval vs single-step approval."
+    },
+    {
+      "active": ["act"],
+      "label": "Step 3: Ask for Approval pauses cleanly until approvers respond",
+      "note": "The Ask for Approval action pauses execution in Waiting state without burning server threads; once Approved, downstream Actions create fulfillment tasks and send outcome notifications using Data Pills."
+    },
+    {
+      "active": ["exec"],
+      "label": "Step 4: Test button & Execution Details prove every branch before Activate",
+      "note": "Use the Flow Designer Test button on real test records in TEST and inspect Execution Details to verify exact Data Pill inputs, outputs, branch taken, and zero runtime errors before Activating."
+    }
+  ]
+}
 ```
 
-The execution record is the proof artifact. Branch taken and data values used are visible per run, which turns flow testing from diagram inspection into behaviour verification.
+## Choosing Triggers, Subflows, Spokes, and Flows vs Business Rules
 
-| Component | Job | Failure when wrong |
+| Workflow Studio Element | Purpose | Key CSA Exam Detail |
 |---|---|---|
-| Trigger | Starts the flow at the right moment | Never fires or fires on noise |
-| Condition branch | Routes by process rules | Wrong approvers or missed checks |
-| Approval action | Pauses for human decision | Process stalls silently |
-| Data pills | Carry values between actions | Actions act on blanks |
+| **Trigger** | Starts a Flow (`Record`, `Date/Scheduled`, `Service Catalog`, `Inbound Email`, `SLA`) | Be precise: triggering on `Created or Updated` with loose conditions floods executions on busy tables |
+| **Action & Spoke** | Reusable atomic step (e.g., *Create Record*, *Look Up Records*, *Ask for Approval*, *Send Email*); **Spokes** bundle scoped Actions for external systems (Integration Hub) | Drag outputs forward via **Data Pills** in the right-hand Data Panel |
+| **Subflow** | Reusable sequence of Actions & Logic with **Inputs and Outputs** but **NO Trigger of its own** | Called from multiple Flows, Scripts, or Actions to eliminate duplicate logic |
+| **Flow Logic** | `If`, `Else If`, `Else`, `For Each`, `Do the following until`, `Wait for a duration`, `Try` | Keep nesting shallow so an on-call admin can read the flow at 03:00 |
+| **Execution Details** | Complete runtime trace of every run (inputs, resolved Data Pills, branch taken, state, errors) | Always verify **both** true and false branches in TEST before clicking **Activate** |
 
-## Common pitfalls
+### When to pick Workflow Studio Flow vs Business Rule
 
-- **Extending legacy workflows for new processes.** Build new automation in Workflow Studio.
-- **Triggering on every update of a busy table.** Noise executions bury real failures. Choose the event precisely.
-- **Testing with absent approvers.** Hanging executions teach nothing. Staff test approvals.
-- **Trusting the diagram instead of executions.** Read inputs, outputs, and branches per run.
-- **Hiding complex logic in unnarrated script actions.** Small named steps keep flows readable at 03:00.
+- Choose a **Workflow Studio Flow** for multi-step business processes, human approvals, scheduled jobs, Catalog Item fulfillment, notifications, and cross-system integrations (low-code, visual audit history, async-friendly).
+- Choose a **Business Rule** for synchronous, immediate database validation right before save (`Before` Business Rule with `current.setAbortAction(true)`) or ultra-lightweight single-field calculations directly inside the transaction.
 
-## Exam focus
+:::predict Distinguish before building: three separate Catalog Flows all need the exact same 4-step "Provision AD Group + Log Audit + Notify Manager" routine. Should you copy-paste those 4 actions into all three Flows or build a **Subflow**?
+Build a **Subflow**. A **Subflow** has **Inputs and Outputs** (no Trigger of its own) and can be invoked by all three Flows, keeping changes in one central place instead of duplicating logic across three separate diagrams.
+:::
 
-- Choose triggers by the true starting moment of the process.
-- Build new automation in Workflow Studio flows.
-- Keep branching readable for the next administrator.
-- Prove flows through executions, not diagrams.
+:::warning Common Workflow Studio / Flow Designer pitfalls
+- **Building brand-new automation in the legacy Workflow Editor**: ServiceNow recommends Workflow Studio Flows for new processes; only maintain legacy workflows when modifying an existing estate with explicit cause.
+- **Triggering a Flow on `Updated` without tight filter conditions on a high-volume table**: fires thousands of unnecessary executions and slows the instance.
+- **Activating a Flow after only reading the diagram**: always run the **Test** button on both happy-path and exception records and inspect **Execution Details** for blank Data Pills or unexpected branches.
+- **Forgetting to save and `Activate` (not just `Save`)**: a saved Flow stays inactive in draft until explicitly activated (and tested in TEST before promotion).
+- **Confusing a Flow with a Subflow**: a **Flow** starts automatically from a **Trigger**; a **Subflow** has no Trigger and runs only when called.
+:::
 
-## Summary
-
-- The access approval flow rebuild comes first: read the current state before changing anything.
-- **Flows start from triggers and run actions**: Flows consist of a trigger followed by a series of actions and flow logic, and data collected or generated during a flow is accessible via the data panel for use in subsequent actions.
-- **Workflow Studio replaces the legacy editor for new work**: Workflow Studio is the default process automation builder and replaces the Workflow Editor for creating and managing flows.
-- **Logic branches keep processes readable**: Conditions, approvals, and parallel branches express process decisions inside the flow diagram.
-- **Executions are the evidence for testing**: Flow executions record what ran, with inputs, outputs, and errors per action.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-4.3 Workflow Studio checklist
+- Explain why **Workflow Studio / Flow Designer** replaces the legacy Workflow Editor for new process automation.
+- Identify all core Flow components: **Triggers** (Record, Scheduled, Service Catalog, Inbound Email), **Actions**, **Spokes**, **Flow Logic**, **Data Pills**, and **Subflows** (no Trigger; reusable Inputs/Outputs).
+- Validate Flows via the **Test** action and **Execution Details** before **Activating**, and choose appropriately between Flows and synchronous Business Rules.
+:::

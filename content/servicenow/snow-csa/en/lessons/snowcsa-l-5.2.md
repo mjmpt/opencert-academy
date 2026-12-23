@@ -22,84 +22,68 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Access incident: a newly onboarded service desk analyst cannot see the Incident module in the navigation menu, while a contractor who left two weeks ago still appears active with direct `itil` access. Before touching any Access Control List (ACL), trace the identity chain in order: user account state, group membership, inherited roles, and impersonation verification.
+:::
 
-A new team member cannot see incidents, while a departed contractor still can. The administrator audits the account: group memberships lapsed during onboarding, and the contractor account was never disabled. The fix follows the identity chain in order: user account state, group memberships, roles on the user and groups, then table access rules. Access tickets end with impersonation proof, not with screenshots of role lists.
+## The identity and access chain: Users, Groups, and Roles
 
-## What you need to know
+ServiceNow separates **who someone is** from **what permissions they hold** using three connected tables:
 
-### Roles bundle permissions into named grants
+1. **User (`sys_user`)**: represents an individual account with `active` and `locked_out` flags, department, manager, and authentication attributes.
+2. **Group (`sys_user_group`)**: represents a team or functional unit (such as `Service Desk` or `CAB Approval`) that owns work queues, receives notifications, and holds roles.
+3. **Role (`sys_user_role`)**: bundles specific permissions (access to applications, modules, and ACL gates) into a named, auditable grant. Roles can also **contain** other roles (role inheritance), so granting one parent role automatically grants every contained child role.
 
-Administrators can create and configure roles that grant specific permissions, which govern what users and groups with that role can do. A role is a named bundle, often tied to a task family such as incident handling or knowledge approval. Bundling keeps grants auditable: one role assignment explains a whole capability. Role sprawl, where near identical roles multiply per team, destroys that audit benefit, so administrators reuse delivered roles and extend them deliberately instead of cloning variants per request.
+## Best practice: assign roles to groups, add users to groups
 
-Roles are auditable bundles. Reuse delivered roles before cloning variants.
+Navigate to **User Administration > Groups**, open the team's group record, and assign the required role in the **Roles** related list. Then add individual users to the **Group Members** related list.
 
-### Groups carry roles to their members
+| Access pattern | How it scales | Governance impact | When to use |
+|---|---|---|---|
+| **Group-based role assignment** | Add a user to the group and they inherit every group role; remove them and access revokes automatically | Auditable, repeatable onboarding and offboarding; aligns with license tracking | **Default standard** for all operational teams |
+| **Direct user role assignment** | Must be granted and removed manually on each `sys_user` record | Easily forgotten during role transfers or offboarding; causes privilege creep | Rare, time-boxed exceptions documented with an explicit expiry date |
+| **Role contains role** | Parent role bundles sub-roles (for example `admin` or `knowledge_admin` containing lower roles) | Simplifies bundling, but adding a broad role to a parent widens every holder's access | Reuse delivered base roles before creating custom variants |
+| **Account flags (`active`, `locked_out`)** | Controls login eligibility before roles are even evaluated | A locked or inactive account fails regardless of group roles | First check during login troubleshooting and first action on offboarding |
 
-You can assign a role to a group to grant access to applications and modules to group members, by opening the group and adding roles in its Roles related list. Group grants scale onboarding: join the group, inherit the capability. They also scale mistakes: one stale group role reaches every member instantly. Group audits therefore matter as much as user audits. Removing a person from a group is part of every leaver checklist, with the same urgency as disabling the account itself.
+## Diagnosing access failures in the right order
 
-Group roles are force multipliers for good and bad grants. Audit groups like users.
-
-### Direct roles stay narrow and documented
-
-Roles assigned directly to a user suit exceptional, time bounded needs such as covering an approval duty. Direct grants bypass group hygiene and are forgotten quickly, so tickets record the reason and the removal date. Administrators review direct assignments during access recertification and remove stale ones. The exam expects group based granting as the default pattern, with direct grants as the documented exception rather than the habit.
-
-Direct user roles are exceptions with expiry notes, not the default grant route.
-
-### Access is proven per user, never assumed from lists
-
-Effective access is the union of the user account state, direct roles, group roles, and the access rules evaluated on the objects. Listing roles in an admin screen proves ingredients, not the meal. Impersonation as the affected user, where policy allows, proves the meal: menus, lists, and forms exactly as that person meets them. Access reviews therefore end with an impersonated task completion by a role holder, recorded in the ticket with the account name used.
-
-Prove access by impersonation and task completion. Role lists are ingredients only.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the starter and contractor access audit and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Restore a new starter access through group membership and remove a stale contractor grant, with impersonation proof.
-
-1. Record the new starter account state, groups, and direct roles before changing anything.
-2. Add the starter to the service desk group so group roles apply.
-3. Disable the contractor account and remove direct role grants from it.
-4. Impersonate the starter in test and complete one incident task end to end.
-5. Record accounts touched and the impersonation evidence in the ticket.
+When a user reports missing modules or records, inspect the account from the foundation upward before assuming an ACL is broken:
 
 ```javascript
-var gr = new GlideRecord('sys_user');
-gr.addQuery('user_name', 'starter.jones');
-gr.query();
-if (gr.next()) { gs.info('Active: ' + gr.getValue('active') + ' Locked out: ' + gr.getValue('locked_out')); }
+// Step 1: Verify user account state before auditing roles or ACLs
+var usr = new GlideRecord('sys_user');
+usr.addQuery('user_name', 'starter.jones');
+usr.query();
+if (usr.next()) {
+  gs.info('User=' + usr.getValue('user_name') +
+    ' active=' + usr.getValue('active') +
+    ' locked_out=' + usr.getValue('locked_out'));
+}
 ```
 
-Account state checked first explains a whole class of access tickets: a locked or inactive account fails before roles matter. The script proves starter state from the user table independently of any menu the administrator is looking at.
+Once `active=true` and `locked_out=false` are confirmed:
+1. Check the user's **Groups** related list (`sys_user_grmember`). Confirm they belong to the team group (such as `Service Desk`).
+2. Check the **Roles** related list on that group (`sys_group_has_role`) and verify whether roles were inherited (`Inherited = true` on `sys_user_has_role`).
+3. For the departed contractor, set `active=false`, set `locked_out=true`, remove group memberships, and strip any direct roles so no stale grant lingers if the account is ever reactivated.
 
-| Grant route | Scales by | Audit habit |
-|---|---|---|
-| Group role | Group membership | Review membership at every joiner and leaver |
-| Direct user role | One account | Expiry note and removal date in ticket |
-| Delivered roles | Platform design | Reuse before cloning variants |
-| Account state | Active and lockout flags | Disable leavers the same day |
+## Proving effective access via Impersonation
 
-## Common pitfalls
+Reading a role list as an administrator only proves the ingredients are present. It does not prove the user can actually open the module, query the list, and save a record. Where security policy permits, use **Impersonate User** in a sub-production instance (or approved verification flow) to test as the affected user:
 
-- **Cloning roles per team request.** Sprawl kills auditability. Extend delivered roles deliberately.
-- **Forgetting group removal for leavers.** Group roles follow membership. Offboard groups with accounts.
-- **Direct grants without expiry.** Exceptions fossilise into permanent access. Record removal dates.
-- **Proving access from role lists.** Impersonate and complete the task as the user.
-- **Checking roles before account state.** Locked accounts fail earlier. Read the user record first.
+- Confirm the expected application menu and modules render.
+- Open a test record and perform the real workflow (for example, create and update a test incident).
+- End impersonation and record the impersonated account name and outcome in the ticket.
 
-## Exam focus
+:::warning Role sprawl and licensing risk
+Cloning near-identical custom roles for every department destroys auditability and often triggers unexpected subscription license consumption because roles map to fulfiller entitlements. Reuse out-of-the-box roles (such as `itil`, `knowledge`, `catalog_admin`) and bundle them cleanly at the group level. Remember also that removing a role from a group immediately revokes that inherited role for every member who does not hold it via another group or direct grant.
+:::
 
-- Bundle permissions into reusable roles.
-- Grant through groups by default and direct roles by exception.
-- Offboard account state and group memberships together.
-- Prove effective access by impersonation task completion.
+:::predict Predict the outcome: an analyst holds the `itil` role through membership in the `Service Desk` group AND also has `itil` assigned directly on their `sys_user` record. When they transfer teams and an admin removes them from the `Service Desk` group, do they lose `itil` access?
+**No.** Removing the user from the group revokes only the **inherited** grant from that group. The **direct** `itil` role on the user record remains active until removed explicitly, which is why direct user role assignments create lingering privilege creep during transfers and offboarding.
+:::
 
-## Summary
-
-- The starter and contractor access audit comes first: read the current state before changing anything.
-- **Roles bundle permissions into named grants**: Administrators can create and configure roles that grant specific permissions, which govern what users and groups with that role can do.
-- **Groups carry roles to their members**: You can assign a role to a group to grant access to applications and modules to group members, by opening the group and adding roles in its Roles related list.
-- **Direct roles stay narrow and documented**: Roles assigned directly to a user suit exceptional, time bounded needs such as covering an approval duty.
-- **Access is proven per user, never assumed from lists**: Effective access is the union of the user account state, direct roles, group roles, and the access rules evaluated on the objects.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens CSA User Administration checkpoints
+- Always assign **roles to groups** and **users to groups** (**User Administration > Groups > Roles related list**), reserving direct user roles for documented, time-limited exceptions.
+- Check `sys_user` account state (`active` and `locked_out`) before hunting through groups or ACLs.
+- Understand **role containment** (roles containing other roles) and avoid cloning redundant custom roles.
+- Validate effective permissions by **impersonating** the affected user and completing the target task rather than trusting admin-view role lists alone.
+:::

@@ -22,84 +22,54 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Self-Service Escalation: Virtual Agent Ticket-Status Chat Loops Users Into Dead Ends
+Password-reset chats deflect dozens of calls a week, yet users asking "Check the status of my IT ticket" get trapped in a validation loop and abandon chat without ever reaching a live agent. Fixing conversational self-service requires structured **Virtual Agent Topics**, **early input validation**, **context-preserving Live Agent handover**, **multi-channel identity testing**, and **honest deflection analytics**.
+:::
 
-The chat channel deflects password resets well, but ticket status questions loop users back to the start, and frustrated users abandon chats mid flow. The administrator reviews topic design: the status topic must collect the ticket number once, validate it, and offer a human handover with context attached. After the fix, failed topics carry conversation summaries into live agent queues instead of forcing users to repeat themselves.
+## How Virtual Agent Topics work in ServiceNow
 
-## What you need to know
+**Virtual Agent** provides an enterprise conversational bot built and customized in **Virtual Agent Designer / Assistant Designer** using modular **Topics** (guided conversations solving one specific user goal, such as *"Check the status of your IT ticket"* or *"Reset my password"*). ServiceNow ships prebuilt ITSM/HR/CSM **Topic templates** that administrators duplicate and tailor rather than coding from scratch:
 
-### Topics are guided conversations with an objective
+| Topic Building Block | Purpose | Design Failure Symptom |
+|---|---|---|
+| **User Input Prompts** | Collects one clear piece of information at a time (Text, Static Choice, Reference Choice, Boolean) | Asking 5 questions up front before validating the first causes abandonment |
+| **Early Validation & Lookup** | Verifies ticket number or record ownership immediately before branching | Late failures after user effort trigger phone calls |
+| **Bot Responses** | Returns structured Cards, Links, Knowledge snippets, or plain status confirmations | Ambiguous replies leave users unsure whether their update saved |
+| **Topic Blocks** | Reusable mini-conversation building blocks shared across multiple Topics (analogous to Subflows) | Copy-pasting identical authentication or lookup flows across 15 Topics |
+| **Fallback & Live Agent Handover** | Escalates gracefully to a human queue (Agent Chat / Workspace) carrying the **full transcript and collected inputs** | Dropping context forces frustrated users to repeat their ticket number to the live agent |
 
-Use the Assistant Designer asset library to create and modify Virtual Agent topics, which are conversations built to meet a specific objective or goal. A prebuilt status topic lets users check the status of a ticket by collecting the ticket identifier and progress through questions one at a time. Good topics ask one thing at a time, validate inputs, and confirm completion in plain words. A topic that collects five answers up front and then fails validation on the fifth has designed frustration into the happy path.
+## Multi-channel delivery and honest deflection measurement
 
-One question at a time, validated early, confirmed at the end.
-
-### Channels decide where users meet the agent
-
-Virtual Agent conversations run in web chat and messaging integrations such as common team chat platforms, depending on licence and configuration. Channel choice affects identity, authentication, and what user context the topic receives. A topic tested only in web chat can fail in a messaging channel where the sender identity resolves differently. Administrators test topics per channel with test user accounts, following the same audience proof discipline as dashboards.
-
-Test topics in every live channel with the identities users actually arrive with.
-
-### Handover is a designed outcome, not a failure
-
-When a topic cannot complete the task, the conversation should offer a human path that carries collected answers and context into the agent queue. Users repeat themselves when handover drops context, and repeat questions are the churn that chat programmes promise to remove. Fallback behaviour, apology wording, and escalation thresholds are configuration decisions owned by the service team. A topic with no graceful exit is a wall, and walls in self service channels generate phone calls.
-
-Design the exit before the happy path. Handover must carry context.
-
-### Analytics show deflection only with honest definitions
-
-Topic analytics count starts, completions, and fallbacks, but deflection claims need a definition: a completed password reset topic that prevented a ticket counts, while an abandoned status check that becomes a ticket counts against. Teams that report starts as deflection inflate success while queues grow. Administrators agree the measurement with the service owner, publish the definitions beside the dashboard, and review failed topics weekly like knowledge feedback, because topics decay when processes change underneath them.
-
-Starts are not deflection. Define completion and handover honestly beside the numbers.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the ticket status topic fix and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Fix the ticket status topic with validation and human handover, then measure one week of runs honestly.
-
-1. Run the status topic in test with a valid ticket number and with an invalid one.
-2. Add early validation and a single confirmation step at the end of the topic.
-3. Configure handover so collected answers attach to the live agent conversation.
-4. Test the topic in the second live channel with a test user identity.
-5. Record completion and fallback definitions beside the analytics view.
+- **Channels**: Virtual Agent runs across **Service Portal web chat**, **Now Mobile**, and enterprise messaging channels (Microsoft Teams, Slack) depending on licensing and integration configuration. Because user authentication and identity resolution differ across web vs Teams/Slack, **always test every Topic on every enabled channel** with ordinary user accounts.
+- **Intent matching & Natural Language Understanding (NLU) / Now Assist**: maps natural user phrases ("where is my laptop ticket") to the right Topic; when confidence falls below threshold or a user asks for a human, the **Fallback Topic** routes smoothly to Live Agent Chat.
+- **Honest Deflection Analytics**:
+  - **Conversation Started != Deflection**: merely opening chat or abandoning halfway does **not** count as deflection.
+  - **True Deflection**: a completed self-service Topic (such as resolving a password reset or answering a status query) where the user **did not subsequently open an Incident or call the desk** for the same issue. Publish exact completion and fallback definitions right beside executive chat dashboards, and review failed/abandoned Topics weekly just like Knowledge Feedback Tasks.
 
 ```text
-Topic: Check IT ticket status (fixed)
-Flow: ask number -> validate -> show status -> offer update or agent
-Handover: context and answers attached to live chat
-Measure: completions and fallbacks per week, definitions published
+Fixed Topic Contract: Check IT Ticket Status
+  1. Prompt:   Ask for ticket number (or list user's own open Incidents via Reference Choice).
+  2. Validate: Confirm record exists and user has read access (early check).
+  3. Respond:  Display Card with State, Assignment group, and latest customer-visible comment.
+  4. Act/Exit: Offer "Add a comment" OR "Transfer to Live Agent" (attaching transcript + ticket number).
+  5. Test:     Verified in BOTH Service Portal web chat and Microsoft Teams as non-admin employee.
 ```
 
-The topic contract names validation point, handover behaviour, and measurement definitions. Those three decisions are what separate a deflecting topic from a chat shaped dead end.
+:::predict Evaluate this dashboard claim before signing off:
+A Virtual Agent report shows `1,200` "Ticket Status" conversations started this week, `450` abandoned mid-flow, `350` transferred to Live Agent, and `400` completed with zero follow-up tickets. The slide claims "1,200 deflected calls." What is the honest deflection count?
+At most **`400`** (completed self-service resolutions with no follow-up ticket). Abandoned chats (`450`) and Live Agent transfers (`350`) did **not** deflect support work; reporting total starts as deflection hides broken Topics while live desk queues keep rising.
+:::
 
-| Topic part | Purpose | Failure symptom |
-|---|---|---|
-| Prompt sequence | Collects inputs one at a time | Early abandonment |
-| Validation | Catches bad input before actions | Late errors after user effort |
-| Fallback and handover | Routes uncompleted work to humans | Repeated questions in queues |
-| Analytics definitions | Honest deflection reporting | Inflated success, growing queues |
+:::warning Common Virtual Agent pitfalls on ServiceNow CSA
+- **Building a 10-question form inside a chat bubble**: keep prompts crisp, one question at a time, using Choice/Reference lists instead of error-prone free text wherever possible.
+- **Designing a Topic without a Live Agent handover path (or dropping transcript context on transfer)**: creates dead ends that drive callers straight back to the phone queue.
+- **Testing a Topic only in Service Portal web chat**: messaging channels like Teams and Slack handle user identity and card rendering differently; test every active channel.
+- **Counting Conversation Starts as Deflection**: agree and publish clear completion vs fallback definitions with the service owner.
+- **Ignoring prebuilt ITSM Topics and Topic Blocks**: duplicate and configure delivered prebuilt Topics rather than building common IT tasks from scratch.
+:::
 
-## Common pitfalls
-
-- **Collecting long forms up front in chat.** Users abandon. Ask stepwise and validate early.
-- **Dropping context at handover.** Agents restart the conversation. Attach answers to the queue item.
-- **Testing one channel only.** Identities differ per channel. Prove each live surface.
-- **Reporting starts as deflection.** Publish completion definitions or the metric lies.
-- **Leaving topics untouched while processes change.** Topics decay like articles. Review failures weekly.
-
-## Exam focus
-
-- Design topics as objective driven stepwise conversations.
-- Validate inputs early and confirm outcomes plainly.
-- Build handover with context as a first class outcome.
-- Measure deflection with published honest definitions.
-
-## Summary
-
-- The ticket status topic fix comes first: read the current state before changing anything.
-- **Topics are guided conversations with an objective**: Use the Assistant Designer asset library to create and modify Virtual Agent topics, which are conversations built to meet a specific objective or goal.
-- **Channels decide where users meet the agent**: Virtual Agent conversations run in web chat and messaging integrations such as common team chat platforms, depending on licence and configuration.
-- **Handover is a designed outcome, not a failure**: When a topic cannot complete the task, the conversation should offer a human path that carries collected answers and context into the agent queue.
-- **Analytics show deflection only with honest definitions**: Topic analytics count starts, completions, and fallbacks, but deflection claims need a definition: a completed password reset topic that prevented a ticket counts, while an abandoned status check that becomes a ticket counts against.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-4.4 Virtual Agent checklist
+- Explain **Virtual Agent Topics**, prebuilt ITSM Topics, reusable **Topic Blocks**, and stepwise prompt + early validation design in **Virtual Agent Designer / Assistant Designer**.
+- Configure graceful **Fallback** and **Live Agent handover** that preserves conversation context/variables into Agent Chat queues.
+- Test Topics across every live **Channel** (Service Portal, Mobile, Teams/Slack) and distinguish **starts**, **completions**, **fallbacks**, and **honest deflection**.
+:::
