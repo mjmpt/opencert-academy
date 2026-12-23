@@ -7,11 +7,11 @@ summary: Layer-2-Bridging von Link-Aggregation unterscheiden und anschließend e
   zu verlieren.
 ---
 
-## Szenario
-
+:::brief Host bei Uplink-Ausfall erreichbar halten
 Ein regionales Lager betreibt zwei Linux-Virtualisierungshosts mit jeweils zwei Ethernet-Ports, die an verwaltete Switches angeschlossen sind. Ein Wartungsticket fordert, dass virtuelle Maschinen ein gemeinsames Layer-2-Segment nutzen können und ein Kabelausfall den Host nicht isoliert. Der Administrator muss entscheiden, welche Verbindungen in eine Bridge und welche in einen Bond gehören, und vor Abschluss des Wartungsfensters nachweisen, dass die Änderung funktioniert.
+:::
 
-## Was Sie wissen müssen
+## Bridging, Bonding und Fehlererkennung
 
 ### Eine Bridge leitet Ethernet-Frames weiter
 
@@ -47,7 +47,7 @@ Befehle wie `ip link` können Live-Schnittstellen untersuchen oder ändern. Ein 
 | Switch-Aggregationskonfiguration erfordern | Nicht für gewöhnliches lokales Bridging, die Topologie bleibt jedoch wichtig | Erforderlich für Modi wie 802.3ad |
 | IP-Konfiguration des Hosts führen | Auf der Bridge-Schnittstelle möglich | Auf dem Bond möglich, wenn er nicht unter einer Bridge angeschlossen ist |
 
-## So funktioniert es in der Praxis
+## Bond mit Bridge aufbauen und prüfen
 
 Ein Virtualisierungshost verwendet `enp2s0` und `enp3s0` für einen redundanten Uplink. Das Netzwerkteam bestätigt das Active-Backup-Verhalten an zwei Switch-Ports. Die Bridge `br0` verbindet den Host und die Gastschnittstellen mit dem Lager-VLAN. Prüfen Sie zuerst die Schnittstellennamen und ihre Zuständigkeit. Auf einem System mit NetworkManager untersuchen Sie dessen aktive Verbindungen und den Gerätestatus mit `nmcli`. Leiten Sie den Schnittstellennamen nicht von einem anderen Host ab.
 
@@ -57,7 +57,7 @@ Für ein entbehrliches Labor oder ein Labor mit Konsolenzugriff lässt sich die 
 ip -br link
 ip -br address
 ip route
-ip link add bond0 type bond mode active-backup
+ip link add bond0 type bond mode active-backup miimon 100
 ip link set enp2s0 master bond0
 ip link set enp3s0 master bond0
 ip link set bond0 up
@@ -74,7 +74,13 @@ Diese Vorlage lässt eine Adressmigration bewusst aus, da die richtige Adresse, 
 
 Trennen Sie während des genehmigten Wartungsfensters ein Mitgliedskabel oder deaktivieren Sie in Abstimmung mit dem Netzwerkteam den zugehörigen Switch-Port administrativ. Prüfen Sie, ob der Bond das erwartete verbleibende Mitglied auswählt und ein Gast seinen Dienst weiterhin nutzen kann. Stellen Sie die Verbindung wieder her, prüfen Sie die Wiederherstellung und dokumentieren Sie die Zeitstempel. Führen Sie an einem Produktions-Uplink keinen Ausfalltest ohne Wartungsgenehmigung und einen unabhängigen Verwaltungszugang durch.
 
-## Häufige Stolperfallen
+Die Bonding-Dokumentation zu Linux 6.12 beschreibt die mit `miimon` konfigurierte Carrier-Überwachung. Die Übung setzt ein Intervall von 100 Millisekunden. Wird ein Kabel entfernt, kann der Carrier absinken. Bei einem Fehler in einem nachgelagerten Switch kann er aktiv bleiben. Beobachte beim Umschalten den aktiven Port und führe einen zugelassenen Ende-zu-Ende-Test aus. Nach Erstellung des Bonds meldet der Bonding-Treiber Mitgliedsinformationen in `/proc/net/bonding/bond0`.
+
+```console
+$ cat /proc/net/bonding/bond0
+```
+
+## Layer-2-Schleifen und Failover-Grenzen
 
 - **Die Host-Adresse auf einem Bridge-Mitglied belassen.** Verschieben Sie die Layer-3-Einstellungen auf die Bridge, wenn der Host an diesem gebridgten Segment teilnimmt.
 - **Einen Bond mit einer Bridge verwechseln.** Ein Bond kombiniert Verbindungen. Für den Anschluss von Gästen und die Layer-2-Weiterleitung ist weiterhin eine Bridge erforderlich.
@@ -83,14 +89,14 @@ Trennen Sie während des genehmigten Wartungsfensters ein Mitgliedskabel oder de
 - **Verwaltungsverbindungen ohne Rollback aus der Ferne ändern.** Sorgen Sie vor dem Verschieben von Adressen für Konsolenzugriff oder ein getestetes Rollback.
 - **Einem gespeicherten Profil vertrauen, ohne den Live-Status zu prüfen.** Untersuchen Sie nach der Aktivierung das aktive Gerät, die Routen, die Bridge-Mitgliedschaft und den Bond-Status.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Bridge oder Bond auswählen
 - Eine Linux-Bridge als Layer-2-Gerät zur Frame-Weiterleitung erkennen.
 - Einen Bond auswählen, wenn mehrere physische Verbindungen als eine logische Schnittstelle erscheinen müssen.
 - Failover-Modi von Aggregationsmodi unterscheiden und die Anforderungen an den Switch berücksichtigen.
 - Die Live-Beziehung zwischen physischen Ports, Bond, Bridge, Host-Adresse und Gastschnittstellen analysieren.
+:::
 
-## Zusammenfassung
+## Failover-Nachweise erfassen
 
 - Eine Bridge verbindet Layer-2-Ports und leitet Ethernet-Frames weiter.
 - Ein Bond kombiniert physische Verbindungen gemäß einem konfigurierten Modus.

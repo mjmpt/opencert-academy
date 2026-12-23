@@ -22,6 +22,11 @@ sources:
   expect:
   - systemd-resolved will read /etc/hosts
   - per-link DNS servers
+- url: https://www.freedesktop.org/software/systemd/man/257/resolvectl.html
+  title: "resolvectl manual, systemd 257"
+  checked: '2026-12-23'
+  expect:
+  - "global and per-link DNS settings"
 review:
   expert:
     by: ''
@@ -32,11 +37,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief A new address and stale DNS
 A small medical billing office moves an application server to a reserved address after a switch replacement. The server can reach its gateway, but staff cannot resolve the internal application name, and a reboot returns the old DHCP lease. You have console access and must identify which layer is wrong before changing the persistent profile.
+:::
 
-## What you need to know
+## Live addressing, routes and resolver configuration
 
 ### Separate the layers
 
@@ -71,7 +76,7 @@ Search domains can create surprising results. A short name such as `app` may be 
 | `ip address` or `ip route` command | A short diagnostic or temporary change | Runtime-only changes may disappear on reconnect or reboot |
 | `/etc/hosts` entry | A deliberate small local override | Local to one host and easy to leave stale; does not repair DNS service |
 
-## How it works in practice
+## Validate the branch network profile
 
 A help-desk ticket says the server `ledger01` should use `192.0.2.45/24`, gateway `192.0.2.1`, and resolver `192.0.2.53`. The sample profile is named `Wired connection 1`. First record current state and confirm the interface name. Do not copy these documentation addresses into a production network; they are reserved examples.
 
@@ -113,7 +118,36 @@ The interface name in the first command is an example; substitute the name repor
 
 For an IPv6-only symptom, use the same staged approach with `ip -6 address`, `ip -6 route`, and a resolver test. Router Advertisement behavior and DHCPv6 behavior are not interchangeable. Preserve the network's intended IPv6 method; do not add a guessed gateway or public DNS server simply to make a local test pass.
 
-## Common pitfalls
+On a host running systemd-resolved, systemd 257 documents `resolvectl status LINK` for inspecting DNS settings specific to a link. Use it after profile activation to check which DNS server and routing domain reached the resolver. A routing domain prefixed by `~` controls DNS query routing without adding a suffix to short name lookups. A host whose resolver is managed by another service needs that service's inspection tool. The terminal exercise uses simulated interface settings.
+
+```oca-lab
+{
+  "id": "lfcs-009-branch",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Inspect DNS for the changed interface",
+  "prompt": "Read-only terminal simulation with a short excerpt of the resolver status.",
+  "promptText": "[learner@branch ~]$",
+  "hostTitle": "learner@branch:~",
+  "envBadge": "Simulation",
+  "welcome": "Read-only terminal simulation with a short excerpt of the resolver status.",
+  "tasks": [
+    {
+      "id": "link-dns",
+      "prompt": "Display systemd-resolved status for enp1s0.",
+      "hint": "Run resolvectl status with the interface name.",
+      "accept": [
+        "^resolvectl\\s+status\\s+enp1s0$"
+      ]
+    }
+  ],
+  "commands": {
+    "resolvectl status enp1s0": "Link 2 (enp1s0)\n    Current DNS Server: 192.0.2.53\n           DNS Servers: 192.0.2.53\n            DNS Domain: ~example.test"
+  }
+}
+```
+
+## Profile activation and resolver risks
 
 - **Changing the live address before checking the manager.** Identify the owner of the interface and change its persistent profile.
 - **Treating a DNS failure as an IP failure.** Test an address, route, and name separately.
@@ -122,15 +156,15 @@ For an IPv6-only symptom, use the same staged approach with `ip -6 address`, `ip
 - **Editing `/etc/resolv.conf` on a managed system.** Inspect the resolver integration first; a generated file may be replaced.
 - **Disabling IPv6 to silence an unrelated error.** Inspect IPv6 addresses and routes on their own merits.
 
-## Exam focus
-
+:::exam-lens Address, route and lookup decisions
 - Distinguish interface state, address assignment, routing, and name resolution.
 - Choose dynamic or static configuration based on the stated network requirement.
 - Recognize why a runtime address command may not survive reconnection.
 - Diagnose IPv4 and IPv6 independently while preserving the configured method.
 - Validate resolver behavior through the system's actual name service path.
+:::
 
-## Summary
+## Prove the branch host is reachable
 
 - Verify the active network manager before editing configuration.
 - Inspect addresses and routes separately for IPv4 and IPv6.

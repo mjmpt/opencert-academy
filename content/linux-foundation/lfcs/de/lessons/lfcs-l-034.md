@@ -7,11 +7,11 @@ summary: Eine SSSD-LDAP-Identitätsdomäne konfigurieren, sie mit Linux-Namensdi
   Benutzern und Gruppen sicher beheben.
 ---
 
-## Szenario
-
+:::brief Verzeichnisidentitäten fehlen auf einem Build-Host
 Ein regionales Ingenieurunternehmen hat sechs Linux-Buildserver hinzugefügt und möchte, dass Mitarbeitende zentral verwaltete LDAP-Konten verwenden. Der Helpdesk kann einen Verzeichnisbenutzernamen auf einem Host auflösen, auf den anderen jedoch nicht. Ein Administrator schlägt vor, `/etc/passwd`-Einträge zwischen Systemen zu kopieren. Dadurch würden voneinander abweichende lokale Identitäten entstehen und die zuverlässige Entfernung von Konten erschwert. Der Änderungsauftrag besteht darin, einen unterstützten Client-Identitätsdienst zu konfigurieren, Benutzer- und Gruppenabfragen zu überprüfen und den Verzeichnisverkehr zu schützen.
+:::
 
-## Was Sie wissen müssen
+## NSS, LDAP, SSSD und Authentifizierung
 
 ### Identitätsabfragen sind von der Authentifizierung getrennt
 
@@ -41,7 +41,7 @@ Verwenden Sie das von der Distribution unterstützte Authentifizierungskonfigura
 | PAM und Zugriffsrichtlinie | Bestimmt Authentifizierung und Anmeldeberechtigung | Eine kontrollierte Anmeldung testen und die Richtlinienkonfiguration prüfen |
 | Dateisystem | Wendet Besitz- und Berechtigungsprüfungen auf numerische IDs an | `stat`, Gruppen und Zugriff auf einem Testpfad prüfen |
 
-## So funktioniert es in der Praxis
+## Identitätsauflösung auf dem neuen Host prüfen
 
 Angenommen, der LDAP-Server ist `ldap-id.example.net`, die Verzeichnisbasis ist `dc=example,dc=net` und das CA-Zertifikat ist unter `/etc/openldap/cacerts/company-ca.pem` installiert. Dies sind Beispielnamen. Verwenden Sie Werte, die vom Verzeichnisteam bestätigt wurden. Eine minimale SSSD-LDAP-Domäne kann wie folgt aussehen. Die genauen Paket- und Profilbefehle unterscheiden sich je nach Distribution. Folgen Sie daher dem aktuellen Integrationsleitfaden:
 
@@ -78,7 +78,13 @@ Wenn ein Benutzer aufgelöst wird, sich aber nicht authentifizieren kann, setzen
 
 Wenn sich Verzeichnisdaten geändert haben, der Client aber weiterhin eine alte Gruppenliste anzeigt, bestätigen Sie zuerst den Verzeichniseintrag und den Status der Clientdomäne. Verwenden Sie anschließend den für das System unterstützten SSSD-Cache-Verwaltungsvorgang oder warten Sie, bis die konfigurierte Cache-Richtlinie aktualisiert wird. Führen Sie `id` und `getent` erneut aus. Notieren Sie Host, Benutzer, Zeitstempel sowie Ergebnis vorher und nachher, damit das Verzeichnisteam die Clientbeobachtungen mit seinen eigenen Protokollen vergleichen kann. Führen Sie bei einer Einführung auf mehreren Hosts zuerst einen Pilotversuch mit einem Host und einem Testkonto durch, bevor Sie das Profil auf Produktionssystemen auswählen.
 
-## Häufige Fehler
+Die SSSD-Dokumentation verwendet eine gezielte passwd-Abfrage, um die Client-Auflösung zu prüfen. Bei mehreren Identitätsquellen kann glibc mit `getent -s sss` nur den NSS-Dienst von SSSD auswählen. Vergleiche das Ergebnis mit `getent passwd builduser`, um einen lokalen Namenskonflikt oder ein Problem der Quellenreihenfolge einzugrenzen. Ein Ergebnis aus SSSD kann aus dem Cache stammen. Prüfe den Domänenzustand und teste nach Kontrolle von UID und Gruppen die Anmeldung über den vorgesehenen PAM-Dienst.
+
+```console
+$ getent -s sss passwd builduser
+```
+
+## Veralteter Cache und widersprüchliche Identitätsquellen
 
 - **Identitätsabfragen als Beweis für Anmeldezugriff behandeln.** Prüfen Sie NSS-Auflösung und Authentifizierungsrichtlinie getrennt.
 - **Entfernte Benutzer in lokale Kontodateien kopieren.** Behalten Sie eine maßgebliche Identitätsquelle bei und lösen Sie Namenskonflikte über die Kontoverwaltung.
@@ -87,15 +93,15 @@ Wenn sich Verzeichnisdaten geändert haben, der Client aber weiterhin eine alte 
 - **Generierte PAM-Konfiguration manuell bearbeiten.** Verwenden Sie den von der Distribution unterstützten Workflow zur Profilverwaltung.
 - **Annehmen, dass Verzeichnisänderungen sofort sichtbar sind.** Prüfen Sie das Cache-Verhalten und überprüfen Sie aktualisierte Gruppendaten mit `id`.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Identität, Authentifizierung und Autorisierung nachverfolgen
 - SSSD als Systemdienst erkennen, der Linux-Identitätsabfragen mit entfernten Anbietern verbindet.
 - Die Zuständigkeiten von Identitäts-, Authentifizierungs- und Zugriffsanbietern unterscheiden.
 - LDAP-URI, Suchbasis und TLS-Vertrauen in der passenden SSSD-Domäne konfigurieren.
 - Benutzer und Gruppen mit NSS-Werkzeugen wie `getent` und `id` überprüfen.
 - Zuordnungs- und Cache-Probleme diagnostizieren, ohne widersprüchliche lokale Konten anzulegen.
+:::
 
-## Zusammenfassung
+## Domäne und numerische Identität erfassen
 
 - NSS-Anwendungen erhalten Konto- und Gruppendatensätze über konfigurierte Namensdienste.
 - SSSD verbindet einen Linux-Host mit entfernten Identitätsanbietern und kann deren Daten zwischenspeichern.

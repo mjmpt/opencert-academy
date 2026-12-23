@@ -22,6 +22,11 @@ sources:
   - OnCalendar=
   - Persistent=
   - AccuracySec=
+- url: https://www.freedesktop.org/software/systemd/man/257/systemd-analyze.html
+  title: "systemd-analyze manual, systemd 257"
+  checked: '2026-12-23'
+  expect:
+  - "next iterations relative to the specified point in time"
 review:
   expert:
     by: ''
@@ -33,11 +38,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief A weekly export with a missed window
 A medical billing company receives a nightly export from a partner. The job must run as a restricted service account, write logs for the on-call team, and recover after a maintenance reboot. The previous administrator placed a command in root's crontab, but it silently failed because it relied on an interactive shell variable and a relative path.
+:::
 
-## What you need to know
+## Cron and systemd timer schedules
 
 ### Choose a scheduler for the job
 
@@ -73,7 +78,7 @@ The job should log start time, completion status, and enough context to diagnose
 | Inspect execution state | Cron logs and command-specific output | `systemctl`, service status, and journal |
 | Interval after activation or boot | Usually represented with calendar fields | Monotonic timer directives such as `OnBootSec=` |
 
-## How it works in practice
+## Validate the next export date
 
 For a weekly partner export, first create a script that uses absolute paths, validates input, writes to a temporary output, and atomically renames the completed file. Run the script as the intended account before scheduling it. If using cron, edit that account's crontab rather than adding an undocumented line to root's schedule:
 
@@ -127,7 +132,15 @@ $ journalctl -u partner-export.service --since today
 
 The manual service start validates execution but does not validate the calendar expression. The timer listing helps check the next trigger. Review the journal after the actual scheduled run and verify the resulting export with the consuming application. If a missed window should not trigger a late export, omit catch-up behavior and document that decision. If every interval matters, store work state in the application rather than assuming a scheduler will replay each elapsed time.
 
-## Common pitfalls
+Use the systemd 257 calendar analyzer to check the schedule without waiting a week or starting the job. The explicit UTC suffix and fixed base time in this example make the next scheduled event deterministic. The sample shows two lines of the output. The timer file above uses local time because its expression has no time zone. If the partner cutoff is specified in UTC, add the same UTC suffix to the timer's `OnCalendar=` expression and verify the loaded configuration separately.
+
+```console
+$ systemd-analyze calendar --base-time='2026-12-23 00:00:00 UTC' 'Mon *-*-* 02:15:00 UTC'
+Normalized form: Mon *-*-* 02:15:00 UTC
+    Next elapse: Mon 2026-12-28 02:15:00 UTC
+```
+
+## Scheduling and execution failures
 
 - **Assuming cron has the interactive environment.** It may use a limited `PATH` and `/bin/sh`. Use absolute paths and set required values explicitly.
 - **Misreading day fields.** Restricted day-of-month and day-of-week fields can match with OR behavior. Check the actual run frequency.
@@ -136,15 +149,15 @@ The manual service start validates execution but does not validate the calendar 
 - **Treating `Persistent=true` as replay of every missed run.** It causes an activation after a missed calendar event, not a backlog of every event.
 - **Failing to test failure reporting.** Run under the target account and verify logs, alerts, permissions, and output validation.
 
-## Exam focus
-
+:::exam-lens Cron environments and timer activation
 - Translate a requested schedule into the correct cron fields or systemd calendar expression.
 - Distinguish a user's crontab from a system crontab that includes a username field.
 - Explain why cron commands need an explicit environment and absolute paths.
 - Choose systemd timers when the execution should be represented and supervised as a service.
 - Describe catch-up behavior and accuracy limits for calendar timers.
+:::
 
-## Summary
+## Record when the export ran
 
 - Cron and systemd timers schedule commands, but the job must still handle errors, overlap, and partial completion.
 - Cron runs with a defined execution identity and a limited environment, so set paths and required variables explicitly.

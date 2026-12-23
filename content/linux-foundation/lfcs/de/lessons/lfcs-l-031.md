@@ -7,11 +7,11 @@ summary: Verfolgen Sie die Anmeldungs- und interaktiven Startdateien und wenden 
   an, für die sie zuständig sind.
 ---
 
-## Szenario
-
+:::brief Wartungs-Shell findet OPS_BIN nicht
 Ein regionales Supportteam meldet, dass `OPS_BIN` nach einer Konsolenanmeldung verfügbar ist, aber bei Befehlen fehlt, die in einer geplanten Wartungsshell ausgeführt werden. Das Workstation-Image verwendet Bash, während einige Dienstkonten `/bin/sh` verwenden. Der Administrator muss den Shell-Startpfad ermitteln und jede Einstellung dort platzieren, wo sie in den vorgesehenen Sitzungen eingelesen wird.
+:::
 
-## Was Sie wissen müssen
+## Login-Start, vererbte Umgebung und Exporte
 
 ### Umgebung und Profile
 
@@ -43,7 +43,7 @@ Die Bash-Startregeln gelten nicht für alle Shells. Ein Benutzer, dessen Anmelde
 | Dienstumgebung | Unit `Environment=` oder eine Umgebungsdatei | Gilt für diesen Dienst, unabhängig von der Shell eines Administrators |
 | Skriptanforderung | Zuweisung im Skript oder Umgebung des aufrufenden Prozesses | Ausdrücklich festgelegt und wiederholbar; vermeidet Annahmen über Profile |
 
-## So funktioniert es in der Praxis
+## Beide Startumgebungen nachstellen
 
 Das Supportteam bestätigt, dass das interaktive Terminal Bash ausführt. Der Administrator prüft das Konto und testet als betroffener Benutzer beide Shell-Modi:
 
@@ -72,7 +72,14 @@ Legen Sie die Einstellung für einen Dienst stattdessen in dessen Konfiguration 
 
 Wenn ein Wert in einer Sitzung vorhanden ist, in einer anderen jedoch fehlt, vergleichen Sie Prozesstyp, Shell, Anmeldestatus, übergeordneten Prozess und Umgebung. Prüfen Sie, ob eine Einstellung exportiert wird, ob eine spätere Datei sie überschreibt und ob die Sitzung nach der Änderung gestartet wurde. Untersuchen Sie bei einer geplanten Aufgabe deren eigene Konfiguration und ihren Befehl, statt jedem Benutzerprofil eine interaktive Einrichtung hinzuzufügen. So lässt sich die Korrektur auf die Komponente eingrenzen, die für die Umgebung zuständig ist.
 
-## Häufige Fehler
+Das GNU-Bash-Handbuch beschreibt, wie eine nichtinteraktive Shell in ihrer geerbten Umgebung nach `BASH_ENV` sucht und die angegebene Datei lesen kann. Der folgende Test entfernt `OPS_BIN` und `BASH_ENV` nur für einen Befehl und behält die übrige Umgebung bei. Vergleiche diese Ausgangslage mit dem genehmigten Aufruf des geplanten Jobs. Übertrage interaktive Einstellungen nicht allein für ähnliche Umgebungen. Setze die benötigte Variable in der kontrollierten Job-Konfiguration oder einem Wrapper.
+
+```console
+$ env -u OPS_BIN -u BASH_ENV bash -c 'printf "%s\n" "${OPS_BIN-unset}"'
+unset
+```
+
+## Startdateien im falschen Shell-Modus
 
 - **`.bash_profile` bearbeiten und erwarten, dass jedes Terminal die Datei einliest.** Viele Terminalemulatoren starten interaktive Shells ohne Anmeldung, die `.bashrc` einlesen. Prüfen Sie den Shell-Modus und verknüpfen Sie die Dateien bei Bedarf gezielt.
 - **Annehmen, dass Bash alle drei Anmeldedateien nacheinander einliest.** Bash verwendet die erste lesbare Datei in der dokumentierten Reihenfolge. Fassen Sie Einstellungen zusammen oder lesen Sie sie gezielt ein, statt doppelte Definitionen zu verteilen.
@@ -81,14 +88,14 @@ Wenn ein Wert in einer Sitzung vorhanden ist, in einer anderen jedoch fehlt, ver
 - **Erwarten, dass eine laufende Shell automatisch neu geladen wird.** Startdateien werden beim Start einer Shell eingelesen. Öffnen Sie eine neue Sitzung oder lesen Sie die passende Datei ein und überprüfen Sie anschließend das Ergebnis.
 - **Bash-Regeln als Regeln für jede Shell behandeln.** Prüfen Sie das Konto-Shell-Programm und den Programmaufruf, bevor Sie eine Startdatei auswählen.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Vorgesehenen Startkontext auswählen
 - Unterscheiden Sie eine Anmelde-Shell von einer interaktiven Shell ohne Anmeldung und bestimmen Sie, welche Bash-Dateien sie jeweils einliest.
 - Erklären Sie, warum eine Variable exportiert werden muss, wenn ein Kindprozess sie benötigt.
 - Wählen Sie zwischen Benutzerprofilen, systemweiter Anmeldekonfiguration, Dienstkonfiguration und ausdrücklichen Skripteinstellungen.
 - Überprüfen Sie eine Änderung in einem neu gestarteten Prozess, statt sich allein auf den Dateiinhalt zu verlassen.
+:::
 
-## Zusammenfassung
+## Wert in einem neuen Prozess überprüfen
 
 - Das Bash-Startverhalten hängt davon ab, ob die Shell eine Anmelde-Shell oder interaktiv ist oder als `sh` aufgerufen wird.
 - Eine Bash-Anmelde-Shell liest `/etc/profile` und anschließend die erste lesbare Benutzer-Anmeldedatei in der Suchreihenfolge.

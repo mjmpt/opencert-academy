@@ -7,11 +7,11 @@ summary: Ein Zielgerät identifizieren, ein geeignetes Dateisystem erstellen, es
   ohne nicht betroffene Daten zu gefährden.
 ---
 
-## Szenario
-
+:::brief Neuer Datenträger für Versandmanifeste
 Ein regionaler Lebensmittelhändler fügt ein dediziertes Volume für gescannte Lieferscheine hinzu. Im Änderungsauftrag ist eine neue virtuelle Festplatte angegeben, doch der Host verfügt auch über eine Datenbankfestplatte mit ähnlicher Kapazität. Sie müssen das richtige Gerät identifizieren, ein Dateisystem erstellen, es am Anwendungspfad einhängen und nachweisen, dass es nach einem Neustart wieder verfügbar ist.
+:::
 
-## Was Sie wissen müssen
+## Geräteidentität, Format und Mount-Einstellungen
 
 ### Ein Dateisystem ist eine Struktur auf einem Gerät
 
@@ -43,7 +43,7 @@ Ein Fehler beim Einhängen kann verschiedene Ursachen haben. Das Gerät ist mög
 
 Ein Journal hilft einem Dateisystem, nach einem unsauberen Herunterfahren die strukturelle Konsistenz wiederherzustellen, indem es Metadatenaktualisierungen protokolliert. Es ist kein Backup und garantiert nicht, dass aktuelle Anwendungsdaten intakt sind. Die Konsistenz auf Anwendungsebene hängt weiterhin von der Anwendung und ihrem Schreibverhalten ab. Ein Dateisystem, das nach einer Wiederherstellung eingehängt werden kann, erfordert möglicherweise trotzdem Prüfungen der Datenbank oder Anwendung.
 
-## So funktioniert es in der Praxis
+## Dateisystem für Versandmanifeste einrichten und prüfen
 
 Der Administrator vergleicht zunächst den Auftrag mit dem aktuellen Blockgeräteinventar. Nehmen wir an, das freigegebene Gerät ist `/dev/vdb`, hat keine Partitionen und verfügt über eine dem Auftrag entsprechende Kapazität. Diese Befehle dienen der schreibgeschützten Untersuchung:
 
@@ -81,7 +81,7 @@ Wenn `mount -a` einen Fehler meldet, korrigieren Sie den Eintrag vor dem Neustar
 
 Wenn beim späteren Systemstart ein Dateisystemproblem gemeldet wird, halten Sie Gerätenamen, UUID, Kernelmeldungen und Auswirkungen auf den Dienst fest. Prüfen Sie, ob das Dateisystem eingehängt ist und ob das System es schreibgeschützt geschaltet hat. Planen Sie bei einem vermuteten ext4-Problem eine Offline-Prüfung und wählen Sie Reparaturoptionen anhand der Dateisystem-spezifischen Dokumentation. Lassen Sie das Gerät während einer herkömmlichen Reparatur ausgehängt. Prüfen Sie anschließend das Ergebnis des Prüfprogramms, hängen Sie das Dateisystem ein und überprüfen Sie sowohl Kapazität als auch Anwendungsdaten.
 
-## Vergleich
+### Vergleich
 
 | Aufgabe | Geeignetes Werkzeug oder Nachweis | Betrieblicher Aspekt |
 |---|---|---|
@@ -92,7 +92,13 @@ Wenn beim späteren Systemstart ein Dateisystemproblem gemeldet wird, halten Sie
 | Speicherplatz prüfen | `df -h`, `df -i` | Blöcke und Inodes sind unterschiedliche Ressourcen |
 | Dateisystemkonsistenz prüfen | Dateisystem-spezifisches Prüfprogramm | Einhängezustand und Dateisystemtyp bestimmen das sichere Verfahren |
 
-## Häufige Fehler
+Das e2fsprogs-Handbuch dokumentiert mit `e2fsck -n` eine schreibgeschützte Prüfung von ext-Dateisystemen. Prüfe ein ausgehängtes ext4-Volume oder eine Offline-Kopie. Bei eingehängtem Dateisystem können die Ergebnisse ungültig sein, selbst wenn das Gerät schreibgeschützt geöffnet wurde. Gib den geprüften Volume-Pfad an und erfasse Rückgabestatus und gemeldete Zustände, bevor du über eine Reparatur entscheidest.
+
+```console
+$ sudo e2fsck -n /dev/vdb
+```
+
+## Risiken beim Formatieren und Reparieren
 
 - **Nur anhand der Kapazität formatieren.** Festplatten ähnlicher Größe können zu unterschiedlichen Anwendungen gehören. Vergleichen Sie Seriennummer, Anschluss, UUID und Auftragsdaten, bevor Sie schreiben.
 - **In der dauerhaften Konfiguration einen wechselnden Gerätepfad verwenden.** Bevorzugen Sie eine überprüfte UUID oder Bezeichnung und bestätigen Sie, dass sie das vorgesehene Dateisystem kennzeichnet.
@@ -101,14 +107,14 @@ Wenn beim späteren Systemstart ein Dateisystemproblem gemeldet wird, halten Sie
 - **Ein Journal als Backup der Anwendung betrachten.** Überprüfen Sie Anwendungsdaten und verwenden Sie eine separate Backupstrategie.
 - **Nur freie Blöcke prüfen.** Prüfen Sie auch die Inode-Auslastung, wenn das Erstellen von Dateien trotz scheinbar verfügbarer Kapazität fehlschlägt.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Erstellen, einhängen und prüfen
 - Ein Blockgerät vor dem Erstellen eines Dateisystems auswählen und überprüfen.
 - Dateisystemerstellung, Einhängen, dauerhafte Konfiguration und Konsistenzprüfung unterscheiden.
 - Fehlgeschlagene Einhängeversuche anhand von Gerät, Signatur, Einhängepunkt und Kernelmeldungen diagnostizieren.
 - Je nach gemeldetem Kapazitätssymptom die Block- oder Inode-Auslastung prüfen.
+:::
 
-## Zusammenfassung
+## Dateisystemidentität dokumentieren
 
 - `mkfs.<type>` erstellt Dateisystemstrukturen und kann Daten auf dem gewählten Ziel überschreiben.
 - Überprüfen Sie vor dem Formatieren die Geräteidentität und Signaturen.

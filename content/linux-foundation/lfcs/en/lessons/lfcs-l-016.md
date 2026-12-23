@@ -26,6 +26,12 @@ sources:
   expect:
   - only healthy servers are kept in the load balancing rotation
   - active health check
+- url: https://nginx.org/en/docs/http/ngx_http_upstream_module.html#server
+  title: "nginx HTTP upstream server parameters"
+  checked: '2026-12-23'
+  expect:
+  - "max_fails"
+  - "fail_timeout"
 review:
   expert:
     by: ''
@@ -37,11 +43,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Move a storefront behind a redundant entry point
 A small online retailer has two application servers behind one public Linux gateway. During the lunch rush, operators need a single client endpoint, a way to distribute HTTP requests, and a way to remove a failed application instance from service. The administrator must configure request forwarding without exposing backend ports directly and must distinguish a reverse proxy from a network-level router.
+:::
 
-## What you need to know
+## Reverse proxy, balancing and upstream health
 
 ### The proxy is the client's application endpoint
 
@@ -72,7 +78,7 @@ Active checks periodically probe servers; passive checks observe real traffic fa
 | TCP health check | Confirm a backend port accepts connections | Application may still be unable to serve correctly |
 | HTTP health check | Validate an application endpoint | Endpoint and thresholds must represent real readiness |
 
-## How it works in practice
+## Validate the nginx configuration and backend path
 
 The retailer's services listen on `10.20.4.21:8080` and `10.20.4.22:8080`. The proxy has a public-facing interface and a private interface on the backend subnet. The firewall permits client traffic to the proxy and permits backend traffic from the proxy host only. In this example, the proxy configuration includes an upstream group and a forwarding location.
 
@@ -112,7 +118,13 @@ Next verify the private path from the proxy to each backend. Confirm the route, 
 
 If one backend fails while the other works, compare application versions, configuration, certificates, and dependency access. If both fail, suspect a shared issue such as a proxy configuration error, DNS resolution from the proxy, or a common database outage. Preserve timestamps and request identifiers so the application team can correlate logs. Avoid repeatedly retrying state-changing requests because a client timeout does not prove that the backend never completed the operation.
 
-## Common pitfalls
+The nginx upstream module documents passive handling of unsuccessful communication through `max_fails` and `fail_timeout`. With two upstream servers, `max_fails=3 fail_timeout=30s` sets a threshold of three failures in 30 seconds and a 30-second period of unavailability after the threshold is met. The proxy's next-upstream settings determine what it counts as a failure. The block above represents the `http` part of a larger nginx configuration and should be merged into that context. Use the complete configuration for `nginx -t`, and check readiness with a documented application endpoint independent of passive status.
+
+```console
+$ sudo nginx -t
+```
+
+## Bad health evidence and proxy boundaries
 
 - **Forwarding to a public backend address.** Use a controlled private route and firewall rules that limit backend access.
 - **Assuming the proxy validates every forwarded header.** Replace or trust client metadata only at a defined proxy boundary.
@@ -121,14 +133,14 @@ If one backend fails while the other works, compare application versions, config
 - **Making health checks too aggressive.** Match intervals and thresholds to normal latency and recovery behavior.
 - **Reloading untested configuration.** Run the syntax check and preserve a rollback path before activation.
 
-## Exam focus
-
+:::exam-lens Separate proxy routing from backend readiness
 - Trace a client request through a reverse proxy to one of several backend servers.
 - Compare round-robin, least-connected, and IP-hash selection based on workload needs.
 - Explain what a TCP or HTTP health check establishes and what it cannot establish.
 - Diagnose the proxy, firewall, backend listener, headers, and application as separate layers.
+:::
 
-## Summary
+## Record proxy and service checks
 
 - A reverse proxy receives requests for backend services and forwards them.
 - A load balancer selects among upstream servers using a configured method.

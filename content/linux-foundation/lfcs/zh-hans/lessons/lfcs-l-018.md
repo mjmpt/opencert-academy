@@ -6,11 +6,11 @@ title: 检查和管理 Linux 虚拟文件系统与挂载
 summary: 使用文件和挂载的 VFS 视图诊断覆盖挂载、检查伪文件系统，并使获准的挂载持久化。
 ---
 
-## 场景
-
+:::brief 文件似乎在挂载后消失
 软件团队报告称，维护窗口结束后，`/srv/releases` 中的文件消失了。目录仍然存在，权限看起来也正确，但预期数据不可见。系统管理员怀疑有文件系统挂载到了该目录上，或者预期的挂载在重启后未能保留。
+:::
 
-## 需要了解的内容
+## VFS、挂载命名空间和挂载表
 
 ### 虚拟文件系统视图
 
@@ -42,7 +42,7 @@ Linux 还提供虚拟或伪文件系统，用于呈现内核或进程视图，�
 
 错误的启动时挂载条目可能会延迟或中断启动，具体取决于系统配置。重启前请验证修改。`findmnt --verify --verbose` 会检查 fstab 语法和源，而在受控条件下尝试挂载可以揭示实际运行故障。为远程系统保留恢复途径，并协调可能影响关键服务目录的更改。
 
-## 实际操作
+## 对照 fstab 检查实际文件系统
 
 针对缺失的发布文件，先进行只读调查。检查覆盖该路径的活动挂载、已配置的条目以及目录的父级链：
 
@@ -75,7 +75,40 @@ findmnt --target /srv/releases
 
 清晰的诊断要分别回答三个问题：配置了什么、当前挂载了什么，以及进程能够看到什么。`findmnt --fstab` 用于检查配置。当前挂载输出描述调用者可见的活动挂载树。在另一个挂载命名空间中运行的服务可能需要检查其进程上下文。记录这三项观察结果有助于重现故障，并防止应急变通措施演变成原因不明的启动行为。
 
-## 常见陷阱
+util-linux 手册说明了 `findmnt --target` 与 `findmnt --mountpoint` 的区别。前者可沿路径向上查找所在的文件系统，后者仅查找精确的挂载点。如果 `/srv/releases` 当前处于根文件系统内且没有单独挂载，精确查询不会返回条目。借此可以发现发布目录的挂载缺失，即使父级文件系统正常。
+
+```console
+$ findmnt --mountpoint /srv/releases --output TARGET,SOURCE,FSTYPE,OPTIONS
+```
+
+```oca-lab
+{
+  "id": "lfcs-018-release-mount",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "检查精确的发布挂载点",
+  "prompt": "只读终端模拟，假设已挂载预期的数据文件系统。",
+  "promptText": "[learner@release-mount ~]$",
+  "hostTitle": "learner@release-mount:~",
+  "envBadge": "模拟",
+  "welcome": "只读终端模拟，假设已挂载预期的数据文件系统。",
+  "tasks": [
+    {
+      "id": "mountpoint",
+      "prompt": "显示精确的发布挂载点及目标、源、类型和选项。",
+      "hint": "使用上方的 findmnt 示例。",
+      "accept": [
+        "^findmnt\\s+\\-\\-mountpoint\\s+/srv/releases\\s+\\-\\-output\\s+TARGET,SOURCE,FSTYPE,OPTIONS$"
+      ]
+    }
+  ],
+  "commands": {
+    "findmnt --mountpoint /srv/releases --output TARGET,SOURCE,FSTYPE,OPTIONS": "TARGET        SOURCE    FSTYPE OPTIONS\n/srv/releases /dev/vdb1 ext4   rw,relatime"
+  }
+}
+```
+
+## 被遮蔽的文件与命名空间假设
 
 - **认为挂载点为空就表示数据已删除。** 已挂载的文件系统可能会隐藏底层目录内容。
 - **将 `/etc/fstab` 当作活动挂载列表。** 请将已配置条目与当前挂载状态进行比对。
@@ -84,14 +117,14 @@ findmnt --target /srv/releases
 - **将恢复数据存储在 tmpfs 中。** 它是临时运行时存储，不是持久归档存储。
 - **在故障期间卸载不熟悉的来源。** 更改挂载树之前，请先确认其所有者和工作负载。
 
-## 考试重点
-
+:::exam-lens 路径查询与精确挂载点
 - 区分持久文件系统与 procfs、sysfs、tmpfs 和绑定挂载。
 - 使用适当的检查命令比较已配置挂载与活动挂载。
 - 说明为什么挂载到目录上会隐藏其已有的底层文件。
 - 结合挂载命名空间诊断路径可见性。
+:::
 
-## 总结
+## 记录生效的挂载源和目标
 
 - VFS 为应用程序提供统一的路径接口，以访问不同的文件系统实现。
 - 挂载会改变进程在挂载点下方看到的文件系统。

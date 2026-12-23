@@ -7,11 +7,11 @@ summary: Mit Zugriffs- und Standard-ACLs bestimmten Benutzern und Gruppen geziel
   die wirksamen Berechtigungen und die Vererbung überprüfen.
 ---
 
-## Szenario
-
+:::brief Lesezugriff auf ein Eingangsverzeichnis
 Ein kleiner Anbieter medizinischer Dokumentation speichert gescannte Aufnahmeformulare in `/srv/intake`. Eigentümer des Verzeichnisses ist das Dienstkonto. Zwei wechselnde Auditoren benötigen Lesezugriff, und das Aufnahmeteam muss weiterhin Dateien erstellen können. Bei der Prüfung wurde festgestellt, dass Administratoren die Gruppenmodusbits geändert hatten, um einer Person Zugriff zu gewähren. Dadurch erhielten versehentlich alle Mitglieder einer weit gefassten Gruppe Zugriff. Der Änderungsauftrag verlangt individuellen Zugriff für Benutzer und Gruppen, ohne den Eigentümer zu ändern oder den Zugriff für andere Benutzer auszuweiten.
+:::
 
-## Was Sie wissen müssen
+## Access-ACL, Default-ACL und effektive Maske
 
 ### Zugriffs-ACLs ergänzen benannte Zugriffsberechtigte
 
@@ -43,7 +43,7 @@ Wenn eine ACL Einträge für benannte Benutzer oder Gruppen enthält, ist eine M
 
 Die Leseberechtigung für ein Verzeichnis ermöglicht das Auflisten seiner Namen. Die Ausführungsberechtigung ermöglicht das Suchen oder Durchlaufen des Verzeichnisses, wenn der Aufrufer einen Namen kennt. Ein Benutzer, der eine Datei lesen kann, aber eines ihrer übergeordneten Verzeichnisse nicht durchlaufen darf, kann über den Pfad trotzdem nicht auf die Datei zugreifen. Umgekehrt bedeutet Ausführungszugriff auf ein Verzeichnis nicht, dass dessen Inhalte gelesen werden dürfen. Prüfen Sie bei einem gemeinsam genutzten Verzeichnisbaum jedes übergeordnete Verzeichnis und die Zielobjekte. ACLs umgehen weder Einhängeoptionen noch obligatorische Zugriffskontrollen oder Prüfungen auf Anwendungsebene.
 
-## So funktioniert es in der Praxis
+## Erteilte Rechte einer einzelnen Datei prüfen
 
 Der Anbieter hat eine eigene Gruppe `intake-reviewers`. Auditoren müssen vorhandene Aufnahmedokumente prüfen können, und neue Dokumente in diesem Verzeichnis sollen Lesezugriff für die Gruppe erben. Das Dienstkonto bleibt Eigentümer. Prüfen Sie zunächst die aktuelle Richtlinie und stellen Sie sicher, dass die Gruppe vorhanden ist:
 
@@ -82,7 +82,36 @@ getfacl -p /srv/intake/2026-12-13/form-0042.pdf
 
 Um eine Standardrichtlinie zu ändern, entfernen Sie den einzelnen Standardgruppeneintrag mit `setfacl -x d:g:intake-reviewers /srv/intake`. Verwenden Sie `setfacl -k` nur, wenn die gesamte Standard-ACL des Verzeichnisses entfernt werden soll. Nehmen Sie die kleinste Änderung vor, die dem genehmigten Auftrag entspricht.
 
-## Häufige Fallstricke
+Das Handbuch der ACL-Werkzeuge dokumentiert `getfacl -e`. Es zeigt einen Kommentar zu effektiven Rechten auch bei Übereinstimmung mit dem ACL-Eintrag an. In der simulierten Audit-Ausgabe lauten der benannte Benutzereintrag für Lee und seine effektiven Rechte jeweils `r--`. Die restriktive Maske begrenzt auch den Eintrag für die besitzende Gruppe. Beim eigentlichen Zugriffstest muss Lee die übergeordneten Verzeichnisse durchlaufen können.
+
+```oca-lab
+{
+  "id": "lfcs-033-intake",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Effektive Rechte des Eingangsformulars lesen",
+  "prompt": "Schreibgeschützte Terminalsimulation einer Datei-ACL.",
+  "promptText": "[learner@intake ~]$",
+  "hostTitle": "learner@intake:~",
+  "envBadge": "Simulation",
+  "welcome": "Schreibgeschützte Terminalsimulation einer Datei-ACL.",
+  "tasks": [
+    {
+      "id": "effective-rights",
+      "prompt": "Alle effektiven ACL-Rechte mit absolutem Pfad anzeigen.",
+      "hint": "getfacl mit -p und -e in dieser Reihenfolge verwenden.",
+      "accept": [
+        "^getfacl\\s+\\-p\\s+\\-e\\s+/srv/intake/2026\\-12\\-13/form\\-0042\\.pdf$"
+      ]
+    }
+  ],
+  "commands": {
+    "getfacl -p -e /srv/intake/2026-12-13/form-0042.pdf": "# file: /srv/intake/2026-12-13/form-0042.pdf\n# owner: root\n# group: records\nuser::rw-\nuser:lee:r--\t#effective:r--\ngroup::rw-\t#effective:r--\nmask::r--\nother::---"
+  }
+}
+```
+
+## Masken, Verzeichnisdurchlauf und Vererbung
 
 - **`ls -l` als vollständige Richtlinie betrachten.** Verwenden Sie `getfacl`, um benannte Einträge, Masken und Standardeinträge anzuzeigen.
 - **Annehmen, dass die Maske nur beschreibenden Charakter hat.** Prüfen Sie die Berechtigungen von `effective:`, da die Maske mehrere ACL-Eintragstypen begrenzt.
@@ -91,14 +120,14 @@ Um eine Standardrichtlinie zu ändern, entfernen Sie den einzelnen Standardgrupp
 - **`setfacl -b` für einen einzelnen ausscheidenden Benutzer verwenden.** Entfernen Sie nur den benannten Eintrag, damit unabhängige Berechtigungen erhalten bleiben.
 - **Annehmen, dass die Vererbung die Erstellermodi ignoriert.** Prüfen Sie die resultierende ACL für Dateien, die vom tatsächlichen Dienstprozess erstellt wurden.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Effektive Rechte lesen
 - Eine Zugriffs-ACL von einer Standard-ACL eines Verzeichnisses unterscheiden.
 - Erklären, wie die ACL-Maske die wirksamen Berechtigungen benannter Benutzer und Gruppen verändert.
 - Für eine gezielte Änderung `getfacl`, `setfacl -m`, `setfacl -x` und Vorgänge für Standard-ACLs auswählen.
 - Diagnostizieren, warum ein Benutzer einen ACL-Eintrag für eine Datei lesen kann, die Datei aber über ihre übergeordneten Verzeichnisse nicht erreichen kann.
+:::
 
-## Zusammenfassung
+## Erlaubten Zugriff als Zielbenutzer prüfen
 
 - Zugriffs-ACLs ergänzen das Modell aus Eigentümer, Gruppe und anderen um Berechtigungen für benannte Benutzer und Gruppen.
 - Die ACL-Maske kann die wirksamen Rechte reduzieren, selbst wenn ein Eintrag weitergehende Berechtigungen speichert.

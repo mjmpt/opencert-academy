@@ -7,11 +7,11 @@ summary: Einen Dienst vom Zustand der Unit bis zu seinem Prozess, seinen Protoko
   kontrollierten Wiederherstellung verfolgen.
 ---
 
-## Szenario
-
+:::brief Ausgefallener Payroll-Dienst und verbliebener Hilfsprozess
 Eine regionale Lohnabrechnungsanwendung nimmt kurz nach einer geplanten Konfigurationsaktualisierung keine Verbindungen mehr an. Die Service-Unit meldet einen Fehler, während ein Hilfsprozess weiterhin sichtbar ist und CPU verbraucht. Der Administrator muss feststellen, ob die Unit nicht gestartet werden konnte, ob ihr Hauptprozess beendet wurde und ob ein sicherer Neustart nützliche Diagnoseinformationen bewahrt.
+:::
 
-## Was Sie wissen müssen
+## Unit-Status und Prozessdaten
 
 ### Ein Dienst ist mehr als ein Prozess
 
@@ -44,7 +44,7 @@ Die systemd-Einstellung `Type=` für einen Dienst gibt dem Manager an, wann der 
 
 Sichern Sie vor einem Neustart eine aussagekräftige Statusaufnahme und den relevanten Journalzeitraum. Stellen Sie fest, ob der Dienst zustandsbehaftet ist und ob ein Neustart laufende Arbeit unterbricht. Prüfen Sie `Restart=`, Startbegrenzungen, Abhängigkeiten und kürzlich vorgenommene Konfigurationsänderungen. Wenn sich die Programmdatei sofort beendet, können wiederholte Neustarts Störungen erzeugen und die erste hilfreiche Fehlermeldung verdecken. Beheben Sie die Ursache, starten Sie den Dienst dann einmal neu und prüfen Sie sowohl den Managerzustand als auch das Anwendungsverhalten.
 
-## So funktioniert es in der Praxis
+## Fehler des Payroll-Dienstes im Journal verfolgen
 
 Im Ticket zur Lohnabrechnung wird `payroll-api.service` genannt und ein Fehler um 14:05 UTC gemeldet. Zuerst erfasst der Administrator den Unit-Zustand und aktuelle Meldungen:
 
@@ -80,7 +80,45 @@ Der Konfigurationsfehler wird behoben und mit dem sicheren Validierungsbefehl de
 
 Im abschließenden Ticket werden die erste Fehlermeldung, die Konfigurationskorrektur, die Prozessbereinigung, der Neustartzeitpunkt und das Ergebnis der Integritätsprüfung festgehalten. Diese Reihenfolge ist wichtig. Startet ein Betreiber zuerst neu und sammelt erst danach Belege, können vorübergehende Protokolle überschrieben werden oder der Fehlerzustand verschwinden. Eine knappe Beweisdokumentation hilft dabei, eine erfolgreiche Wiederherstellung von einem vorübergehend grünen Zustand mit anschließendem Absturz zu unterscheiden.
 
-## Häufige Fehler
+Das Handbuch zu systemd 257 unterscheidet die Unit-Dateien von der im Manager geladenen Unit-Konfiguration. Nach Änderung einer Unit-Definition oder eines Drop-ins lädt `systemctl daemon-reload` die Definitionen neu und baut die Abhängigkeiten erneut auf. Änderungen an der Anwendungskonfiguration folgen dem Reload- oder Neustartverfahren der Anwendung. Vergleiche beim Payroll-Ticket `systemctl cat` mit `systemctl show`, um festzustellen, ob der Manager die Dateien bereits gelesen hat. Blockiert das Startlimit einen Neustart, nutze `systemctl reset-failed` erst nach Sicherung der ursprünglichen Fehlermeldung und Behebung der Ursache. Der Befehl setzt die Begrenzungs- und Neustartzähler der Unit zurück.
+
+```oca-lab
+{
+  "id": "lfcs-002-payroll",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Gestoppten systemd-Dienst prüfen",
+  "prompt": "Schreibgeschützte Terminalsimulation. Der fehlgeschlagene Start hinterließ ein Fehlerergebnis und keine bekannte Haupt-PID.",
+  "promptText": "[learner@payroll ~]$",
+  "hostTitle": "learner@payroll:~",
+  "envBadge": "Simulation",
+  "welcome": "Schreibgeschützte Terminalsimulation. Der fehlgeschlagene Start hinterließ ein Fehlerergebnis und keine bekannte Haupt-PID.",
+  "tasks": [
+    {
+      "id": "show",
+      "prompt": "Die Eigenschaften ActiveState, SubState, MainPID und Result anzeigen.",
+      "hint": "systemctl show verwenden und den Eigenschaften in der angegebenen Reihenfolge jeweils -p voranstellen.",
+      "accept": [
+        "^systemctl\\s+show\\s+payroll\\-api\\.service\\s+\\-p\\s+ActiveState\\s+\\-p\\s+SubState\\s+\\-p\\s+MainPID\\s+\\-p\\s+Result$"
+      ]
+    },
+    {
+      "id": "journal",
+      "prompt": "Journalmeldungen zu payroll-api.service aus dem aktuellen Bootvorgang ohne Pager lesen.",
+      "hint": "journalctl -u payroll-api.service -b --no-pager verwenden.",
+      "accept": [
+        "^journalctl\\s+\\-u\\s+payroll\\-api\\.service\\s+\\-b\\s+\\-\\-no\\-pager$"
+      ]
+    }
+  ],
+  "commands": {
+    "systemctl show payroll-api.service -p ActiveState -p SubState -p MainPID -p Result": "MainPID=0\nResult=exit-code\nActiveState=failed\nSubState=failed",
+    "journalctl -u payroll-api.service -b --no-pager": "Dec 23 14:05:07 payroll payroll-api[2481]: config: missing backend_url\nDec 23 14:05:07 payroll systemd[1]: payroll-api.service: Failed with result 'exit-code'."
+  }
+}
+```
+
+## Signale und Eskalation beim Dienst
 
 - **Einen Prozessnamen mit einer eindeutigen Identität gleichsetzen.** Prüfen Sie vor jeder Maßnahme PID, ausführbare Datei, Benutzer, Elternprozess und Zugehörigkeit zur Unit.
 - **Zuerst `SIGKILL` verwenden.** Versuchen Sie den Stoppvorgang des Managers oder eine geordnete Beendigung, damit die Anwendung aufräumen kann.
@@ -89,14 +127,14 @@ Im abschließenden Ticket werden die erste Fehlermeldung, die Konfigurationskorr
 - **`Type=` ignorieren.** Lesen Sie den Unit-Typ, bevor Sie entscheiden, ob ein kurzlebiger oder abgezweigter Prozess ungewöhnlich ist.
 - **Vor dem Sichern der Belege neu starten.** Erfassen Sie Status und den relevanten Journalzeitraum, bevor Sie den Dienstzustand ändern.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prozesssteuerung und Bereitschaft
 - Aktiven Zustand, Haupt-PID, Ergebnis, Unit-Definition und Protokolle eines Dienstes prüfen.
 - Prozesshierarchie und Ressourcenverbrauch mit einem fehlgeschlagenen oder beeinträchtigten Dienst in Beziehung setzen.
 - Eine zum Ziel und zur Wiederherstellungsphase passende Manageraktion oder ein geeignetes Signal auswählen.
 - Das Vorhandensein eines Prozesses von der Dienstbereitschaft und dem Zustand der Anwendung unterscheiden.
+:::
 
-## Zusammenfassung
+## Wiederherstellung des Payroll-Dienstes belegen
 
 - Eine systemd-Unit verfolgt den Lebenszykluszustand; `ps` prüft Prozessaufnahmen.
 - Unit-Zustand, Haupt-PID, Prozessbaum und Protokolle sollten gemeinsam ausgewertet werden.

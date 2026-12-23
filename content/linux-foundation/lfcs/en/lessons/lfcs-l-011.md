@@ -26,6 +26,11 @@ sources:
   checked: '2026-12-13'
   expect:
   - ip route show
+- url: https://man7.org/linux/man-pages/man8/ip-neighbour.8.html#get
+  title: "iproute2 neighbor lookup syntax"
+  checked: '2026-12-23'
+  expect:
+  - "ip neigh get ADDR dev DEV"
 review:
   expert:
     by: ''
@@ -37,11 +42,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief An interface appears up but traffic fails
 A regional warehouse reports that a Linux inventory server loses access to one subnet for several seconds at a time. The link stays up, and a manual retry often succeeds. The on-call administrator needs to capture changing kernel network state and decide whether the fault is local to the interface, neighbor resolution, or route selection.
+:::
 
-## What you need to know
+## Link, address, route and neighbor state
 
 ### Build a layered picture before changing anything
 
@@ -74,7 +79,7 @@ When a route points to a gateway on the local Ethernet, check that gateway's nei
 | Neighbor entry is `FAILED` | Local-link resolution did not validate the neighbor | VLAN, peer address, duplicate address, and L2 path |
 | Route and neighbor look right, TCP fails | Local path selection and next-hop resolution appear plausible | Firewall counters, packet capture, listener, and return route |
 
-## How it works in practice
+## Watch the failing path one layer at a time
 
 Assume the inventory server uses `ens192`, has address `198.51.100.18/24`, and reaches an API at `192.0.2.44` through gateway `198.51.100.1`. The report says failures occur during a nightly sync. Capture state before starting the sync:
 
@@ -107,7 +112,36 @@ For a service-specific test, use the actual protocol and port. `getent ahosts ap
 
 Keep the evidence narrow and time-bound. Capture counters before and after the sync with `ip -s link show dev ens192`; counter names and usefulness depend on the driver. Compare deltas rather than treating a large lifetime count as proof of the active incident. Preserve command output, UTC timestamps, and the exact destination. Reproduce once if safe, then stop monitoring to avoid an unbounded terminal log.
 
-## Common pitfalls
+The iproute2 neighbor manual defines `FAILED` as exhausted neighbor probes. A record in that state does not identify which device dropped the probes. After `ip route get` shows an on-link destination or next hop, use `ip neigh get ADDRESS dev DEVICE` to inspect that exact entry. Capture the route, interface, and timestamp before disturbing the cache. In the simulated example, the route picks `ens192`, and the neighbor cache shows the selected on-link destination has failed validation.
+
+```oca-lab
+{
+  "id": "lfcs-011-link-check",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Inspect the failed neighbor entry",
+  "prompt": "Read-only terminal simulation. The route has already selected ens192.",
+  "promptText": "[learner@link-check ~]$",
+  "hostTitle": "learner@link-check:~",
+  "envBadge": "Simulation",
+  "welcome": "Read-only terminal simulation. The route has already selected ens192.",
+  "tasks": [
+    {
+      "id": "read-neighbor",
+      "prompt": "Read the neighbor entry for 192.0.2.44 on ens192.",
+      "hint": "Use ip neigh get ADDRESS dev DEVICE.",
+      "accept": [
+        "^ip\\s+neigh\\s+get\\s+192\\.0\\.2\\.44\\s+dev\\s+ens192$"
+      ]
+    }
+  ],
+  "commands": {
+    "ip neigh get 192.0.2.44 dev ens192": "192.0.2.44 dev ens192 FAILED"
+  }
+}
+```
+
+## Misreading carrier, routes and neighbors
 
 - **Treating `UP` as proof of working connectivity.** Carrier state says little about routing, name resolution, filtering, or the remote application.
 - **Testing only the final host with ping.** ICMP may be filtered, and a successful response does not test the application's port or protocol.
@@ -116,14 +150,14 @@ Keep the evidence narrow and time-bound. Capture counters before and after the s
 - **Assuming the remote host has a local MAC entry.** A routed path resolves the next hop on the local segment.
 - **Making a manual route change while a manager owns configuration.** Correct the durable source and document temporary recovery actions.
 
-## Exam focus
-
+:::exam-lens Reachability evidence by layer
 - Use `ip` observations to separate interface, address, route, and neighbor problems.
 - Monitor relevant kernel events during an intermittent failure and correlate timestamps.
 - Explain what neighbor states show and what they do not prove.
 - Choose a protocol-level test that matches the reported service.
+:::
 
-## Summary
+## Record the affected hop
 
 - Start with read-only state collection at the interface, address, route, and neighbor layers.
 - `ip monitor` captures state transitions that a one-time query can miss.

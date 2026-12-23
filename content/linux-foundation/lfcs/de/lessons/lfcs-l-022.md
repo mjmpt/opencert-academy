@@ -6,11 +6,11 @@ title: Netzwerkdateisysteme bei Bedarf einhängen
 summary: Konfigurieren Sie einen systemd-Automount-Punkt und überprüfen Sie das Verhalten des zugehörigen Mounts.
 ---
 
-## Szenario
-
+:::brief Bootvorgang vom Remote-Speicher entkoppeln
 Ein Designstudio verwahrt archivierte Projektdateien auf einem NFS-Server, der während Wartungsarbeiten gelegentlich offline ist. Die Arbeitsstationen sollen das Archiv erst dann einhängen, wenn ein Benutzer dessen Verzeichnis öffnet, statt bei jedem Systemstart zu warten, während der Server nicht verfügbar ist. Sie konfigurieren einen systemd-Automount-Punkt und stellen sicher, dass der erste Zugriff den zugehörigen Mount auslöst.
+:::
 
-## Was Sie wissen müssen
+## Automount-Auslöser, eigentlicher Mount und Abhängigkeiten
 
 ### Verhalten von Automounts
 
@@ -42,7 +42,7 @@ Ein Leerlauf-Timeout kann systemd veranlassen, ein ungenutztes Dateisystem auszu
 | systemd-Automount | Beim ersten Zugriff auf den Pfad | Optionale oder selten verwendete Daten |
 | Manueller Befehl `mount` | Administrator führt den Befehl aus | Kurze Diagnose oder vorübergehende Nutzung |
 
-## So funktioniert es in der Praxis
+## Auslöser und resultierenden NFS-Mount prüfen
 
 Bei einem einfachen NFS-Archiv kann ein fstab-Eintrag systemd anweisen, eine Automount-Unit zu erstellen. Prüfen Sie NFS-Clientwerkzeuge, Server-Export, Zugriffsrichtlinie und Netzwerkroute unabhängig voneinander. Das Beispiel verwendet eine Dokumentationsadresse und ein dediziertes Mount-Verzeichnis; ersetzen Sie diese durch für die Umgebung freigegebene Werte.
 
@@ -77,7 +77,14 @@ Die erste Statusprüfung kann den Mount als inaktiv anzeigen, weil noch kein Zug
 
 Stellen Sie bei einem Entwurf mit nativen Units sicher, dass die Dateien `.automount` und `.mount` dasselbe `Where=/srv/archive`-Ziel und dieselben escaped Namen verwenden. Aktivieren oder starten Sie die Automount-Unit und nicht die Mount-Unit, wenn eine verzögerte Aktivierung beabsichtigt ist. Prüfen Sie `systemd-escape --path --suffix=automount /srv/archive`, wenn Sie unbekannte Namen ableiten.
 
-## Häufige Fehler
+Das Handbuch zu systemd 257 verlangt, Mount- und Automount-Units nach ihrem Pfad zu benennen. Bestimme mit `systemd-escape --path --suffix=automount` den Namen, wenn der Pfad Zeichen enthält, deren Maskierung leicht zu übersehen ist. Für `/srv/archive` ergibt sich `srv-archive.automount`. Bestimme den Namen der zugehörigen Mount-Unit mit `--suffix=mount`. Prüfe beide Zustände vor dem Zugriff auf das Verzeichnis, weil bereits der Zugriff den NFS-Mount auslösen kann.
+
+```console
+$ systemd-escape --path --suffix=automount /srv/archive
+srv-archive.automount
+```
+
+## Vorzeitiger Zugriff und Abhängigkeitsschleifen
 
 - **Nur die Mount-Unit starten.** Dadurch wird sofort eingehängt; starten Sie für zugriffsgesteuertes Verhalten die Automount-Unit.
 - **Unit-Name und Pfad stimmen nicht überein.** Leiten Sie Namen aus dem absoluten Mount-Punkt ab und bestätigen Sie `Where=`.
@@ -86,14 +93,14 @@ Stellen Sie bei einem Entwurf mit nativen Units sicher, dass die Dateien `.autom
 - **Unerwartete Mounts durch Hintergrundprüfungen zulassen.** Ermitteln Sie Dienste, die den Pfad überprüfen, und berücksichtigen Sie deren Wartezeiten.
 - **Automount für zwingend erforderliche Daten beim Systemstart verwenden.** Für erforderliche Dienste sind eine explizite Behandlung der Verfügbarkeit und Zustandsprüfungen nötig.
 
-## Prüfungsfokus
-
+:::exam-lens Automount vom Daten-Mount unterscheiden
 - Erklären, wie eine Automount-Unit bei Zugriff ihre zugehörige Mount-Unit aktiviert.
 - Einen Mount-Pfad den escaped Unit-Namen `.automount` und `.mount` zuordnen.
 - Anhand der Dienstanforderungen zwischen Mount beim Systemstart und bedarfsabhängigem Mount wählen.
 - Die Aktivierung anhand des Unit-Status, der Protokolle und der Werkzeuge für die Mount-Tabelle diagnostizieren.
+:::
 
-## Zusammenfassung
+## Zustand vor und nach dem Zugriff erfassen
 
 - systemd-Automount-Units verzögern einen Mount bis zum Zugriff auf den Pfad.
 - Zu jedem Automount gehört eine passende Mount-Unit für denselben Pfad.

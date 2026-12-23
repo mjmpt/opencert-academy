@@ -21,6 +21,11 @@ sources:
   expect:
   - lvcreate creates a new LV in a VG
   - requires allocating logical extents from the VG's free physical extents
+- url: https://man7.org/linux/man-pages/man8/lvs.8.html
+  title: "LVM lvs manual"
+  checked: '2026-12-23'
+  expect:
+  - "Use default columns that emphasize segment information"
 review:
   expert:
     by: ''
@@ -32,11 +37,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Expand the archive volume
 A small hosting company receives an alert that `/srv/archive` is 92 percent full. It is an LVM logical volume on a virtual disk, and the storage team has attached a second disk to the VM. The change ticket asks you to add capacity without disturbing the existing filesystem or selecting the wrong disk.
+:::
 
-## What you need to know
+## LVM devices, extents and filesystems
 
 ### The LVM layers
 
@@ -68,7 +73,7 @@ LVM metadata backups are not data backups. Keep the system's normal backup and r
 | LV | `lvs`, `lvdisplay` | `lvcreate`, `lvextend` |
 | Filesystem and mount | `findmnt`, `df -hT` | Filesystem-specific grow operation |
 
-## How it works in practice
+## Grow the mounted archive in stages
 
 Assume the storage team confirms that `/dev/disk/by-id/virtio-data-02` is a new, empty 80 GiB disk. The current `/srv/archive` filesystem is XFS on `/dev/vg_archive/lv_archive`. The following outline deliberately pauses before each destructive boundary. Commands that initialize or alter a disk require root privileges and must be run only after confirming the device identity.
 
@@ -111,7 +116,36 @@ Check that the LV grew by the approved amount, the mount still points to the int
 
 If the LV extension succeeds but filesystem growth fails, avoid repeating earlier steps blindly. The extra LV capacity remains allocated and can be investigated. Check filesystem type, mount state, tool availability, and kernel messages. If the PV operation fails, inspect the device and LVM reports before trying force options. For a wrong-disk concern, stop all mutations and reconcile stable IDs with the virtualization inventory.
 
-## Common pitfalls
+The LVM `lvs` manual documents report fields and the `devices` column. In the simulated inventory, one logical volume spans `/dev/vdb` and `/dev/vdc`. Separate rows for that LV can represent different segments. Request `seg_size` with `--segments` to see the segment sizes. Record the full LV size only once when comparing the block allocation with the mounted filesystem.
+
+```oca-lab
+{
+  "id": "lfcs-017-archive",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Read the physical mapping of the archive LV",
+  "prompt": "Read-only terminal simulation. Parenthesized numbers are physical extent offsets.",
+  "promptText": "[learner@archive ~]$",
+  "hostTitle": "learner@archive:~",
+  "envBadge": "Simulation",
+  "welcome": "Read-only terminal simulation. Parenthesized numbers are physical extent offsets.",
+  "tasks": [
+    {
+      "id": "segments",
+      "prompt": "List the segment sizes and devices for vg_archive/lv_archive.",
+      "hint": "Use lvs --segments with -o lv_name,seg_size,devices.",
+      "accept": [
+        "^lvs\\s+\\-\\-segments\\s+\\-o\\s+lv_name,seg_size,devices\\s+vg_archive/lv_archive$"
+      ]
+    }
+  ],
+  "commands": {
+    "lvs --segments -o lv_name,seg_size,devices vg_archive/lv_archive": "  LV         SSize   Devices\n  lv_archive 100.00g /dev/vdb(0)\n  lv_archive  60.00g /dev/vdc(0)"
+  }
+}
+```
+
+## Incorrect devices and incomplete growth
 
 - **Initializing the first unfamiliar disk.** Correlate stable ID, capacity, signatures, and mounts before `pvcreate`.
 - **Assuming the VG grows the LV.** `vgextend` adds pool capacity. `lvextend` allocates it to a logical volume.
@@ -120,14 +154,14 @@ If the LV extension succeeds but filesystem growth fails, avoid repeating earlie
 - **Treating a VG as a redundancy mechanism.** Pooling disks does not by itself protect data from member failure.
 - **Using force flags to silence an unexpected warning.** Determine why the device appears initialized or busy before continuing.
 
-## Exam focus
-
+:::exam-lens Space at the PV, VG, LV and filesystem layers
 - Trace a mounted directory through filesystem, LV, VG, PV, and block device.
 - Determine whether capacity is free in the VG or must first be added through another PV.
 - Distinguish extending an LV from growing the filesystem on it.
 - Inspect the target device before commands that write LVM metadata.
+:::
 
-## Summary
+## Verify new capacity and the mount
 
 - PVs supply extents to VGs, and LVs allocate extents for filesystems or other block consumers.
 - Adding a PV increases VG capacity but does not expand an existing LV.

@@ -7,11 +7,11 @@ summary: Repository-Status prüfen, ausgewählte Pfade zur Staging-Area hinzufü
   ohne andere Arbeiten zu verwerfen.
 ---
 
-## Szenario
-
+:::brief Eine freigegebene Dienständerung stagen
 Ein Linux-Administrator verwaltet ein kleines Repository mit Dienstkonfigurationen und Hilfsskripten. Eine Änderungsanforderung aktualisiert eine systemd-Unit, während eine separate, noch nicht übernommene Bearbeitung einen Bereitstellungshinweis anpasst. Vor dem Commit muss der Administrator ermitteln, was geändert wurde, nur die genehmigte Unit zur Staging-Area hinzufügen und einen Fehler beheben, ohne die andere Bearbeitung zu löschen.
+:::
 
-## Was Sie wissen müssen
+## Arbeitsbaum, Index und Repository-Verlauf
 
 ### Der Repository-Status hat drei wichtige Bereiche
 
@@ -45,7 +45,7 @@ Trennen Sie bei Hostkonfigurationen außerdem Repository-Änderungen vom bereitg
 | `git restore --staged FILE` | Entfernt einen Pfad aus dem Index | Änderungen im Arbeitsverzeichnis bleiben erhalten |
 | `git restore FILE` | Ersetzt die Arbeitskopie anhand des Index | Kann nicht bereitgestellte Änderungen verwerfen |
 
-## So funktioniert es in der Praxis
+## Dienständerung vor dem Commit prüfen
 
 Beginnen Sie im Stammverzeichnis des Repositorys und erfassen Sie den aktuellen Status:
 
@@ -75,7 +75,36 @@ Vermeiden Sie bei einem Repository für Dienstkonfigurationen ein blindes `git a
 
 Wenn der Patch unerwartet leer ist, prüfen Sie, ob die Datei ignoriert, bereits bereitgestellt oder außerhalb des Repositorys ist. Wenn der Status eine Umbenennung meldet, prüfen Sie sowohl den bisherigen als auch den neuen Pfad. Wenn er einen nicht zusammengeführten Pfad meldet, versuchen Sie nicht, den Konflikt durch einen Commit zu umgehen: Prüfen Sie die konkurrierenden Versionen und lösen Sie den Konflikt gezielt auf. Fügen Sie den aufgelösten Pfad anschließend zur Staging-Area hinzu und prüfen Sie das bereitgestellte Ergebnis, damit der Index die Konfliktlösung aufzeichnet.
 
-## Häufige Fallstricke
+Das Git-Handbuch zu status unterscheidet bei normalen Pfaden zwei Statusspalten. In der simulierten Ausgabe steht `M  systemd/report.service` für eine Änderung im Index. ` M deployment-notes.md` steht für eine Änderung im Arbeitsbaum. Verwende `git status --porcelain=v1`, wenn eine Automatisierung ein stabiles Format benötigt. Prüfe danach mit einem auf den Pfad begrenzten Cached-Diff den vorgesehenen Commit-Inhalt.
+
+```oca-lab
+{
+  "id": "lfcs-024-config-repo",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Status von Index und Arbeitsbaum lesen",
+  "prompt": "Schreibgeschützte Terminalsimulation mit je einer geänderten Datei in beiden Statusspalten.",
+  "promptText": "[learner@config-repo ~]$",
+  "hostTitle": "learner@config-repo:~",
+  "envBadge": "Simulation",
+  "welcome": "Schreibgeschützte Terminalsimulation mit je einer geänderten Datei in beiden Statusspalten.",
+  "tasks": [
+    {
+      "id": "porcelain-status",
+      "prompt": "Stabilen Porcelain-Status in Version 1 ausgeben.",
+      "hint": "git status --porcelain=v1 verwenden.",
+      "accept": [
+        "^git\\s+status\\s+\\-\\-porcelain=v1$"
+      ]
+    }
+  ],
+  "commands": {
+    "git status --porcelain=v1": " M deployment-notes.md\nM  systemd/report.service"
+  }
+}
+```
+
+## Git-Befehle, die Änderungen verwerfen
 
 - **Bereitgestellte und nicht bereitgestellte Änderungen verwechseln.** Vergleichen Sie `git diff` mit `git diff --cached`.
 - **Alle Pfade ohne Prüfung zur Staging-Area hinzufügen.** Fügen Sie nur die für das Ticket erforderlichen Pfade oder Hunks hinzu.
@@ -84,14 +113,14 @@ Wenn der Patch unerwartet leer ist, prüfen Sie, ob die Datei ignoriert, bereits
 - **Annehmen, ein erfolgreicher Commit bestätige das Verhalten des Dienstes.** Prüfen Sie Konfiguration und Dienstzustand separat.
 - **Ein Repository als einzige Sicherung betrachten.** Verwenden Sie für Systemdaten ein genehmigtes Sicherungs- und Wiederherstellungsverfahren.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Operation für Arbeitsbaum oder Index auswählen
 - Kurze Statusausgabe lesen und den Zustand des Index vom Zustand des Arbeitsverzeichnisses unterscheiden.
 - Nicht bereitgestellte und bereitgestellte Patches mit dem jeweils passenden Diff-Befehl prüfen.
 - Eine ausgewählte Datei zur Staging-Area hinzufügen und den resultierenden Index überprüfen.
 - Je nachdem, welche Kopie erhalten bleiben muss, entscheiden, ob ein Pfad aus der Staging-Area genommen oder wiederhergestellt werden soll.
+:::
 
-## Zusammenfassung
+## Vorgemerkten Patch überprüfen
 
 - Git trennt festgeschriebene Inhalte, den Index und Dateien im Arbeitsverzeichnis.
 - `git status` und die beiden Formen von `git diff` beantworten unterschiedliche Fragen.

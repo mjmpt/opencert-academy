@@ -7,11 +7,11 @@ summary: Diagnostizieren Sie einen Server mit funktionierendem Verbindungsstatus
   oder fehlerhaftem DNS. Beheben Sie das Problem anschließend dauerhaft über seinen Netzwerkmanager.
 ---
 
-## Szenario
-
+:::brief Neue Adresse und veraltete DNS-Daten
 Ein kleines Abrechnungsbüro im medizinischen Bereich verschiebt einen Anwendungsserver nach dem Austausch eines Switches auf eine reservierte Adresse. Der Server erreicht sein Gateway, aber die Mitarbeiter können den internen Anwendungsnamen nicht auflösen, und nach einem Neustart erhält er wieder die alte DHCP-Lease. Sie haben Konsolenzugriff und müssen feststellen, welche Ebene fehlerhaft ist, bevor Sie das persistente Profil ändern.
+:::
 
-## Was Sie wissen müssen
+## Aktive Adressen, Routen und Resolver-Konfiguration
 
 ### Die Ebenen unterscheiden
 
@@ -46,7 +46,7 @@ Suchdomänen können überraschende Ergebnisse verursachen. Ein Kurzname wie `ap
 | Befehl `ip address` oder `ip route` | Eine kurze Diagnose oder vorübergehende Änderung | Änderungen zur Laufzeit können beim erneuten Verbinden oder Neustart verloren gehen. |
 | Eintrag in `/etc/hosts` | Eine gezielte kleine lokale Überschreibung | Gilt nur für einen Host und kann leicht veralten. Behebt keinen DNS-Dienst. |
 
-## Praktische Anwendung
+## Netzwerkprofil der Niederlassung prüfen
 
 Ein Helpdesk-Ticket besagt, dass der Server `ledger01` die Adresse `192.0.2.45/24`, das Gateway `192.0.2.1` und den Resolver `192.0.2.53` verwenden soll. Das Beispielprofil heißt `Wired connection 1`. Erfassen Sie zunächst den aktuellen Zustand und bestätigen Sie den Schnittstellennamen. Übernehmen Sie diese Dokumentationsadressen nicht in ein Produktionsnetzwerk; es handelt sich um reservierte Beispieladressen.
 
@@ -88,7 +88,36 @@ Der Schnittstellenname im ersten Befehl ist ein Beispiel. Ersetzen Sie ihn durch
 
 Gehen Sie bei einem ausschließlich IPv6 betreffenden Problem genauso schrittweise vor: mit `ip -6 address`, `ip -6 route` und einem Resolver-Test. Das Verhalten von Router Advertisements und DHCPv6 ist nicht austauschbar. Behalten Sie die vorgesehene IPv6-Methode des Netzwerks bei. Fügen Sie nicht einfach ein vermutetes Gateway oder einen öffentlichen DNS-Server hinzu, nur damit ein lokaler Test erfolgreich ist.
 
-## Häufige Fehler
+Auf einem Host mit systemd-resolved zeigt `resolvectl status LINK` laut systemd 257 die DNS-Einstellungen der Schnittstelle. Prüfe nach der Profilaktivierung, welche DNS-Server und Routing-Domains der Resolver übernommen hat. Eine Domain mit dem Präfix `~` steuert die Weiterleitung der DNS-Abfrage, ohne das Suffix bei kurzen Namen anzuhängen. Nutzt der Host einen anderen Resolver-Dienst, verwende dessen Prüfwerkzeug. In der Terminalübung sind die Schnittstelleneinstellungen simuliert.
+
+```oca-lab
+{
+  "id": "lfcs-009-branch",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "DNS der geänderten Schnittstelle prüfen",
+  "prompt": "Schreibgeschützte Terminalsimulation mit einem kurzen Auszug aus dem Resolver-Status.",
+  "promptText": "[learner@branch ~]$",
+  "hostTitle": "learner@branch:~",
+  "envBadge": "Simulation",
+  "welcome": "Schreibgeschützte Terminalsimulation mit einem kurzen Auszug aus dem Resolver-Status.",
+  "tasks": [
+    {
+      "id": "link-dns",
+      "prompt": "systemd-resolved-Status für enp1s0 anzeigen.",
+      "hint": "resolvectl status mit dem Schnittstellennamen ausführen.",
+      "accept": [
+        "^resolvectl\\s+status\\s+enp1s0$"
+      ]
+    }
+  ],
+  "commands": {
+    "resolvectl status enp1s0": "Link 2 (enp1s0)\n    Current DNS Server: 192.0.2.53\n           DNS Servers: 192.0.2.53\n            DNS Domain: ~example.test"
+  }
+}
+```
+
+## Risiken bei Profilaktivierung und Namensauflösung
 
 - **Die aktive Adresse ändern, bevor der Manager geprüft wurde.** Ermitteln Sie, wer die Schnittstelle verwaltet, und ändern Sie dessen persistentes Profil.
 - **Ein DNS-Problem als IP-Problem behandeln.** Testen Sie Adresse, Route und Namen getrennt.
@@ -97,15 +126,15 @@ Gehen Sie bei einem ausschließlich IPv6 betreffenden Problem genauso schrittwei
 - **`/etc/resolv.conf` auf einem verwalteten System bearbeiten.** Prüfen Sie zuerst die Resolver-Integration; eine generierte Datei kann ersetzt werden.
 - **IPv6 deaktivieren, um einen nicht damit zusammenhängenden Fehler auszublenden.** Prüfen Sie IPv6-Adressen und -Routen unabhängig davon.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Adresse, Route und Namensauflösung auswählen
 - Schnittstellenstatus, Adresszuweisung, Routing und Namensauflösung unterscheiden.
 - Dynamische oder statische Konfiguration anhand der angegebenen Netzwerkanforderung auswählen.
 - Erkennen, warum ein Laufzeitbefehl zur Adresszuweisung einen erneuten Verbindungsaufbau möglicherweise nicht übersteht.
 - IPv4 und IPv6 unabhängig voneinander diagnostizieren und dabei die konfigurierte Methode beibehalten.
 - Das Resolver-Verhalten über den tatsächlichen Namensdienstpfad des Systems überprüfen.
+:::
 
-## Zusammenfassung
+## Erreichbarkeit des Hosts in der Niederlassung belegen
 
 - Vor dem Bearbeiten der Konfiguration den aktiven Netzwerkmanager ermitteln.
 - Adressen und Routen für IPv4 und IPv6 getrennt prüfen.

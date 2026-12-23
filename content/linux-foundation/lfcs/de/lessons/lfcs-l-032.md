@@ -7,11 +7,11 @@ summary: Wählen Sie PAM-Limits, Shell-Limits oder systemd-Steuerungen entsprech
   die wirksame Einstellung.
 ---
 
-## Szenario
-
+:::brief Unterschiedliche Limits für Shells und Build-Worker setzen
 Ein Build-Konto startet während eines nächtlichen Auftrags viele Compiler-Prozesse, und ein interaktiver Benutzer öffnet gelegentlich zu viele Dateien. Der Dienstverantwortliche bittet um eine zuverlässige Obergrenze, ohne andere Benutzer zu beeinflussen oder ein Limit für eine Shell-Sitzung mit einer dienstweiten Speichersteuerung zu verwechseln. Der Administrator muss die Richtlinienebene auswählen, sie über den unterstützten Mechanismus des Systems anwenden und einen neu erstellten Prozess testen.
+:::
 
-## Was Sie wissen müssen
+## PAM-Sitzungslimits und systemd-Dienstvorgaben
 
 ### Was ein Ressourcenlimit steuert
 
@@ -41,7 +41,7 @@ Die Steuerung von Systemd-Dienstressourcen ist ein separater Mechanismus. Unit-E
 | Von einem Dienst erstellte Tasks begrenzen | systemd-`TasksMax=` | Prozessbaum der Unit mit geerbten Steuerungen |
 | CPU-Anteil oder CPU-Quote eines Benutzers begrenzen | systemd-CPU-Steuerungen oder Scheduler-Richtlinie | Dienst-/cgroup-Workload, nicht `ulimit -u` |
 
-## So funktioniert es in der Praxis
+## Interaktive und verwaltete Prozesse vergleichen
 
 Das Build-Konto benötigt für neue PAM-Sitzungen ein weiches Limit für offene Dateien. Prüfen Sie zunächst die aktive Richtlinie und die PAM-Integration des Anmeldedienstes. Fügen Sie dann ein eigenes Fragment hinzu, zum Beispiel `/etc/security/limits.d/60-build.conf`:
 
@@ -75,7 +75,9 @@ Führen Sie nach dem Speichern des Drop-ins `systemctl daemon-reload` aus, start
 
 Testen Sie eine neue Regel mit einem entbehrlichen Konto oder Dienst, prüfen Sie dessen wirksamen Wert und führen Sie einen harmlosen Workload nahe der Grenze aus. Dokumentieren Sie das erwartete Verhalten und einen Schritt zum Zurücksetzen.
 
-## Häufige Fehler
+Das Handbuch zu systemd 257 dokumentiert die Paarform für Soft- und Hard-Limit in `LimitNOFILE=`. Ein Dienst kann `LimitNOFILE=4096:8192` verwenden, wenn seine Anforderungen und die Anwendung diese Werte unterstützen. Damit gelten beim nächsten Start Prozesslimits für den Dienst. Sie stellen kein gemeinsames Deskriptorlimit für alle Prozesse dar. Prüfe nach dem verwalteten Neustart die Limits des tatsächlichen Workers und einen repräsentativen Arbeitsablauf.
+
+## Limits am falschen Startpunkt
 
 - **limits.conf bearbeiten und eine alte Shell prüfen.** Bestehende Prozesse behalten die Limits, die sie geerbt haben. Testen Sie mit einer neuen Sitzung oder einem neu gestarteten Dienstprozess.
 - **Annehmen, dass PAM-Limits jeden Zugangspunkt betreffen.** Der relevante PAM-Sitzungsstapel muss `pam_limits` aufrufen. Prüfen Sie die Konfiguration, die von der tatsächlichen Anmeldemethode verwendet wird.
@@ -84,14 +86,14 @@ Testen Sie eine neue Regel mit einem entbehrlichen Konto oder Dienst, prüfen Si
 - **Ein Benutzerprofil verwenden, um einen Systemdienst einzuschränken.** Dienste werden vom Dienstmanager gestartet. Legen Sie dienstweite Steuerungen in der Unit oder einem geeigneten Slice fest.
 - **Eine Speicherobergrenze als sanfte Drosselung behandeln.** `MemoryMax` ist eine absolute Schutzmaßnahme und kann einen OOM-Kill auslösen. Verwenden Sie `MemoryHigh` als primäre Steuerung des Speicherdrucks, wo es geeignet ist, und beobachten Sie den Workload.
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Ressourcenlimits und cgroup-Vorgaben
 - Lesen Sie Auswähler, weichen oder harten Typ, Ressourcenmerkmal und Wert einer Limitregel.
 - Erklären Sie, warum PAM-Konfiguration und eine neue Sitzung erforderlich sind, damit Sitzungslimits wirksam werden.
 - Unterscheiden Sie Prozesslimits wie `nofile` und `nproc` von cgroup-Steuerungen für CPU, Speicher oder Tasks eines Dienstes.
 - Prüfen Sie die wirksamen Werte für den Prozess oder die Unit, die den Workload tatsächlich ausführt.
+:::
 
-## Zusammenfassung
+## Werte des gestarteten Prozesses prüfen
 
 - Prozesslimits werden bei der Erstellung an einen Kindprozess vererbt und ändern sich für bestehende Prozesse nicht rückwirkend.
 - `pam_limits` wendet Ressourcenlimits während konfigurierter PAM-Sitzungen mithilfe von limits.conf und Fragmenten an.

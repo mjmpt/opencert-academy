@@ -7,11 +7,11 @@ summary: Paketmetadaten aktualisieren, verfügbare Kandidaten prüfen und geprü
   oder Repository-Kontrollen zu umgehen.
 ---
 
-## Szenario
-
+:::brief Pakete in zwei Distributionsfamilien aktualisieren
 Ein regionales Logistikunternehmen betreibt Ubuntu-Webknoten und Fedora-Buildserver. Ein Sicherheitsticket fordert eine gepatchte Bibliothek, während ein Anwendungsverantwortlicher darum bittet, einen Datenbankclient bis zu einem Wartungsfenster am Wochenende auf der getesteten Version zu belassen. Der Administrator muss die richtige Paketquelle ermitteln, die vorgeschlagene Transaktion prüfen und nachvollziehbar festhalten, was geändert wurde.
+:::
 
-## Was Sie wissen müssen
+## Paketauswahl, Repositories und Holds
 
 ### Paketdatenbank, Indizes und Repositories
 
@@ -51,7 +51,7 @@ Ein Wartungsfenster für Patches sollte einen Wiederherstellungsweg vorsehen. Be
 | Ein Paket vorübergehend zurückhalten | `apt-mark hold name` | Die von der Distribution unterstützte Versionssperre oder Richtlinie verwenden | Verantwortlicher und Prüftermin der Ausnahme |
 | Software entfernen | `apt remove name` oder `apt purge name` | `dnf remove name` | Abhängige Pakete, Konfiguration und Auswirkungen auf Dienste |
 
-## Praktische Vorgehensweise
+## Transaktionen unter Ubuntu und Fedora prüfen
 
 Für den Ubuntu-Webknoten nennt das Ticket `libssl3` als zu aktualisierendes Paket. Bestätigen Sie zuerst die Version des Hosts und den Paketstatus, aktualisieren Sie dann die Metadaten und prüfen Sie verfügbare Aktualisierungen. Eine schreibgeschützte Abfrage hilft, die ausgewählte Version vor der Änderung nachzuvollziehen:
 
@@ -89,7 +89,13 @@ Prüfen Sie die vorgeschlagene Transaktion, insbesondere Paketersetzungen, Entfe
 
 Bei einem vom Hersteller bereitgestellten `.deb` dürfen Sie `dpkg -i` nicht mit `apt install` gleichsetzen. Bestätigen Sie die Herstellersignatur oder Prüfsumme über den offiziellen Vertriebskanal des Herstellers. Installieren Sie das Paket nur, wenn es für die Betriebssystemversion freigegeben ist, und verwenden Sie anschließend APT, um den Abhängigkeitsstatus aufzulösen. Wenn sich Abhängigkeiten nicht über vertrauenswürdige Repositories erfüllen lassen, halten Sie an und klären Sie die Repository-Kompatibilität, statt beliebige Versionen zu mischen.
 
-## Häufige Fehler
+Das Ubuntu-Beispiel gilt für Ubuntu 22.04 LTS (Jammy). Das Ubuntu-Archiv führt dort `libssl3`. Ermittle bei einem anderen Binärpaketnamen zuerst den installierten Namen und den Kandidaten der betreffenden Version. Laut APT-Handbuch begrenzt `--only-upgrade` bei `install` den Auftrag auf Aktualisierungen installierter Pakete. Führe vor der eigentlichen Transaktion einen Test mit `--simulate` durch. Prüfe den Paketplan mit derselben Konfiguration und denselben Rechten wie beim geplanten Eingriff. Die Simulation deaktiviert die Sperre. Der Systemzustand kann sich daher bis zur späteren Ausführung ändern.
+
+```console
+$ sudo apt-get --simulate install --only-upgrade libssl3
+```
+
+## Risiken bei Paketänderungen
 
 - **Indexaktualisierung mit Upgrade verwechseln.** `apt update` aktualisiert Metadaten. Die verfügbaren Versionen werden dadurch nicht installiert. Führen Sie anschließend den geprüften Aktualisierungsvorgang aus.
 - **`dpkg` als vollständigen Abhängigkeitsauflöser verwenden.** Es verarbeitet Paketarchive, lädt fehlende Abhängigkeiten jedoch nicht herunter und installiert sie auch nicht. Verwenden Sie APT für die Auflösung über Repositories.
@@ -98,15 +104,15 @@ Bei einem vom Hersteller bereitgestellten `.deb` dürfen Sie `dpkg -i` nicht mit
 - **Während eines eng begrenzten Patch-Fensters umfassende Aktualisierungen ausführen.** Prüfen Sie den vorgeschlagenen Paketsatz und die Entfernungen. Beschränken Sie die Transaktion nach Möglichkeit auf den freigegebenen Umfang.
 - **Eine erfolgreiche Installation als Dienstvalidierung behandeln.** Prüfen Sie nach Paketänderungen den Zustand der Anwendung, Dienstneustarts, Protokolle und erforderliche Neustarts des Hosts.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Verhalten der Paketmanager
 - Unterscheiden Sie die Aktualisierung des Paketindex von Paketinstallation und Paketaktualisierung.
 - Wählen Sie APT oder DNF passend zur Distribution und kennen Sie die begrenztere Rolle von `dpkg`.
 - Prüfen Sie die Repository-Konfiguration und die Herkunft des Kandidaten, bevor Sie einer Paketquelle vertrauen.
 - Erklären Sie die betriebliche Auswirkung eines Paket-Holds und warum er überprüft werden muss.
 - Prüfen Sie Abhängigkeitsänderungen, Entfernungen und Auswirkungen auf Dienste, bevor Sie eine Transaktion bestätigen.
+:::
 
-## Zusammenfassung
+## Nachweise zur Paketänderung
 
 - Repository-Metadaten liefern Informationen zu Paketkandidaten, während installierte Paketdatenbanken den aktuellen Status erfassen.
 - APT und DNF lösen Repository-Pakete und Abhängigkeiten auf; `dpkg` lädt fehlende Abhängigkeiten nicht herunter.

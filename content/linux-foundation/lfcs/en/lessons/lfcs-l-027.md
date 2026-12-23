@@ -21,6 +21,11 @@ sources:
   expect:
   - "The pam_limits.so module applies ulimit limits"
   - "all limit settings are set per login"
+- url: https://man7.org/linux/man-pages/man1/prlimit.1.html#OPTIONS
+  title: "util-linux prlimit report columns"
+  checked: '2026-12-23'
+  expect:
+  - "output columns"
 review:
   expert:
     by: ''
@@ -32,11 +37,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Worker processes run out of file descriptors
 A regional payroll service begins rejecting requests after a deployment increases its worker count. Logs show “too many open files,” while the service still has memory and CPU available. The on-call administrator must establish which limit the process inherited, determine where that value came from, and apply a durable correction without raising limits for unrelated users.
+:::
 
-## What you need to know
+## Per-process limits and service policy
 
 ### Limits are properties of a running process
 
@@ -60,7 +65,7 @@ These settings apply per login session. Editing a PAM limit does not retroactive
 
 A worker creation failure may involve `nproc`, memory allocation, a cgroup process limit, or application-level worker settings. CPU throttling is not measured by `nproc`. A process can also fail to create workers because the application has exhausted memory even when process limits appear generous. Correlate timestamps, service logs, process state, and kernel messages instead of treating a limit increase as the first response.
 
-## How it works in practice
+## Compare the running PID and launch configuration
 
 A service administrator receives a ticket naming PID 2480 and the message “too many open files.” First inspect the process's current limits. `prlimit` takes a PID and can show all resources or a selected one.
 
@@ -101,7 +106,13 @@ Keep an evidence record with the observed process limit, the policy layer that s
 | PAM limits | New sessions using the configured PAM stack | Set login-session defaults for users or groups | Existing sessions keep inherited values |
 | Service manager limit | A managed service unit | Set service-specific launch constraints | Does not describe every process on the host |
 
-## Common pitfalls
+The util-linux `prlimit` reference allows an output column list. Record the resource, soft limit, hard limit and unit for the specific process with the current time. Use the same command against the new PID after a controlled restart because the original PID may exit or be reused. Compare those values with the manager's configured limits and the application's observed number of open descriptors.
+
+```console
+$ sudo prlimit --pid 2480 --nofile --output RESOURCE,SOFT,HARD,UNITS
+```
+
+## Wrong limit layer and ineffective changes
 
 - **Checking the administrator shell instead of the daemon.** Query the service PID. Shell defaults can differ from a systemd unit.
 - **Editing PAM policy for a systemd service.** Confirm the launch path first. Configure the service manager when it controls the daemon.
@@ -110,14 +121,14 @@ Keep an evidence record with the observed process limit, the policy layer that s
 - **Treating `unlimited` as unlimited host capacity.** Other kernel, cgroup, application, and hardware constraints remain.
 - **Using `nproc` to solve CPU saturation.** It limits process count, not CPU scheduling capacity. Check the symptom's actual resource dimension.
 
-## Exam focus
-
+:::exam-lens Soft, hard and inherited limits
 - Distinguish soft resource limits from hard ceilings.
 - Identify whether limits apply to a login session, a shell child, or a managed service.
 - Use process-level evidence to test whether a resource limit explains an application failure.
 - Choose a scoped and persistent configuration layer for the process launcher.
+:::
 
-## Summary
+## Record the limit of the replacement process
 
 - Resource limits belong to processes and are inherited at launch.
 - Soft values govern normal use, while hard values cap what an unprivileged process can request.

@@ -7,11 +7,11 @@ summary: Blockerschöpfung von Inode-Erschöpfung unterscheiden, große Speicher
   Bereinigungs- oder Kapazitätsmaßnahme auswählen.
 ---
 
-## Szenario
-
+:::brief Protokollschreibvorgänge scheitern bei vollem Dateisystem
 Ein Überwachungsserver lehnt neue Protokolldateien ab und meldet, dass auf seinem Root-Dateisystem kein Speicherplatz verfügbar ist. Das Dashboard zeigt mehrere große Verzeichnisse, aber ein Administrator weiß nicht, ob der Fehler durch Datenblöcke, erschöpfte Inodes, gelöschte Dateien, die noch geöffnet sind, oder einen vollen separaten Einhängepunkt verursacht wird. Das Änderungs-Ticket verlangt eine sichere Diagnose und einen Bereinigungsplan, der Prüfungsnachweise bewahrt.
+:::
 
-## Was Sie wissen müssen
+## Blockbelegung, Inodes und Verzeichnisgrößen
 
 ### Beginnen Sie mit dem Dateisystem, das den fehlerhaften Pfad enthält
 
@@ -37,7 +37,7 @@ Ermitteln Sie vor dem Löschen von Dateien deren Eigentümer, Aufbewahrungsanfor
 
 Vergleichen Sie die aktuelle Belegung mit dem üblichen Wachstum und kürzlich vorgenommenen Bereitstellungen. Eine plötzliche Änderung kann auf eine Schleife, übermäßige Debug-Protokollierung, einen fehlgeschlagenen Rotationsauftrag oder einen Stapellauf hindeuten, der unerwartet viele Dateien erzeugt hat. Das Freigeben von Speicherplatz kann den Dienst wiederherstellen, doch eine nachhaltige Maßnahme behebt die Ursache und richtet Überwachung oder Kapazitätskontrollen ein.
 
-## So funktioniert es in der Praxis
+## Knappes Dateisystem ermitteln
 
 Der Überwachungsserver meldet Schreibfehler unter `/var/log/collector`. Prüfen Sie zuerst das Dateisystem, das den genauen Pfad enthält, und anschließend die verfügbaren Inodes:
 
@@ -74,7 +74,13 @@ Wenn genehmigte Dateien gelöscht werden, bevorzugen Sie einen genau eingegrenzt
 
 Bestätigen Sie nach der Wiederherstellung, dass die Anwendung ihre erwarteten Dateien erstellen kann, prüfen Sie die Dienstprotokolle auf weitere Fehler und richten Sie einen Alarm ein, bevor das Dateisystem denselben Schwellenwert erreicht. Waren Prüfungsdaten betroffen, dokumentieren Sie deren Behandlung und die Grundlage für ihre Aufbewahrung. Ein aussagekräftiger Bericht hält fest, ob Blöcke oder Inodes erschöpft waren, welcher Pfad oder Prozess den Engpass verursacht hat, wie der Dienst wiederhergestellt wurde und welche Kontrolle ein erneutes Auftreten verhindert.
 
-## Häufige Fehler
+Das GNU-coreutils-Handbuch zu `df` beschreibt feste Ausgabespalten zum Vergleich von Momentaufnahmen. Prüfe den tatsächlichen Anwendungspfad, weil ein ähnlicher Pfad auf einem anderen Mount liegen kann. Die folgenden Felder zeigen Blockbelegung und verfügbare Inodes gemeinsam an. Eine fast volle Inode-Tabelle kann die Erstellung neuer Dateien verhindern, obwohl noch Datenblöcke verfügbar sind. Speichere vor und nach einer genehmigten Bereinigung dieselben Spalten.
+
+```console
+$ df --output=source,pcent,iavail,itotal,target /var/log/collector
+```
+
+## Offene gelöschte Dateien und irreführende Summen
 
 - **`du /` ausführen, bevor das betroffene Dateisystem ermittelt wurde.** Prüfen Sie mit `df` zuerst den fehlerhaften Pfad und suchen Sie anschließend innerhalb dieses Dateisystems.
 - **Annehmen, dass freie Blöcke das Erstellen von Dateien ermöglichen.** Prüfen Sie mit `df -i` die verfügbaren Inodes, wenn viele kleine Dateien infrage kommen.
@@ -83,15 +89,15 @@ Bestätigen Sie nach der Wiederherstellung, dass die Anwendung ihre erwarteten D
 - **Bei einer Suche andere Dateisysteme einbeziehen.** Verwenden Sie bei der Eingrenzung eines Vorfalls eine Option für Dateisystemgrenzen wie `du -x`.
 - **Eine einmalige Bereinigung als vollständige Lösung betrachten.** Beheben Sie Wachstum, Rotation oder Kapazitätsplanung und überprüfen Sie, ob sich der Dienst erholt.
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Passende Messung auswählen
 - Verwenden Sie `df` für den fehlerhaften Pfad, um dessen Dateisystem und verfügbare Kapazität zu ermitteln.
 - Unterscheiden Sie zwischen Blockerschöpfung und Inode-Erschöpfung.
 - Verwenden Sie eingegrenzte Ergebnisse von `du`, um sichtbare Verbraucher zu finden, ohne sie mit Dateisystemsummen zu verwechseln.
 - Erklären Sie, warum von einem Prozess offen gehaltene, gelöschte Dateien weiterhin Speicherplatz belegen können.
 - Wählen Sie Bereinigungsmaßnahmen, die den Dienstzustand und erforderliche Datensätze bewahren.
+:::
 
-## Zusammenfassung
+## Wieder nutzbare Kapazität prüfen
 
 - `df` meldet die Dateisystembelegung, während `du` den sichtbaren Speicherverbrauch von Verzeichnissen schätzt.
 - Eine erschöpfte Inode-Tabelle kann das Erstellen von Dateien verhindern, obwohl noch Blöcke verfügbar sind.

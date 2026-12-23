@@ -2,6 +2,7 @@
 # Linux Foundation public certification page and candidate instructions on 2026-12-13.
 exams:
   - id: lfcs
+    archetype: systems-cli
     vendor: Linux Foundation
     name: "Linux Foundation Certified System Administrator"
     code: LFCS

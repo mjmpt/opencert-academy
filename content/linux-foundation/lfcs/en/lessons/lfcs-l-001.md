@@ -25,6 +25,11 @@ sources:
   checked: '2026-12-13'
   expect:
   - Set a sysctl parameter, right before loading the init process
+- url: https://docs.kernel.org/networking/ip-sysctl.html
+  title: "Linux kernel IP sysctl reference"
+  checked: '2026-12-23'
+  expect:
+  - "Forward Packets between interfaces."
 review:
   expert:
     by: ''
@@ -36,11 +41,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Restore forwarding after restart
 A hosting provider receives a change ticket after a service migration exposes a need for IPv4 forwarding on a Linux gateway. The on-call administrator enables forwarding for a test, but the value returns to zero after a reboot. The change must survive restart, remain easy to audit, and avoid changing unrelated network settings.
+:::
 
-## What you need to know
+## Kernel settings and their lifetime
 
 ### Runtime controls and persistence
 
@@ -72,7 +77,7 @@ Kernel settings can affect every process or network interface in a host. Record 
 | `/etc/sysctl.d/*.conf` | Supported value that must apply at boot | Persistent configuration; reload and verify, then verify after reboot |
 | Boot loader kernel command line | Early boot option or documented kernel parameter | Takes effect on next boot; inspect `/proc/cmdline` and the resulting behavior |
 
-## How it works in practice
+## Apply forwarding to one gateway
 
 The gateway ticket requests IPv4 forwarding and identifies the maintenance window. First, record the current state and locate conflicting assignments:
 
@@ -106,7 +111,36 @@ For a boot-only kernel option, inspect the boot loader’s configured command li
 
 The closeout record states the effective value, the source file or boot option that controls it, the verification performed, and any network checks completed. A useful record also names the rollback file or previous value. This makes the next incident response faster because an administrator can distinguish configuration drift from a failed application of the change.
 
-## Common pitfalls
+The Linux kernel documents a special side effect of changing `net.ipv4.ip_forward`. The change resets IPv4 configuration parameters to host or router defaults. On the test gateway, capture the relevant IPv4 values and the forwarding and firewall policy before switching the flag. After loading the file, check any settings the gateway relies on, such as reverse path filtering, before testing a permitted transit flow. Rolling back the forwarding flag alone can reset those defaults again. Reapply the recorded local settings in the order validated on the test host. The values in this gateway example and the terminal exercise are simulations.
+
+```oca-lab
+{
+  "id": "lfcs-001-gateway",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Read the live forwarding flag",
+  "prompt": "Read-only terminal simulation. The output shows the configuration after loading the local settings.",
+  "promptText": "[learner@gateway ~]$",
+  "hostTitle": "learner@gateway:~",
+  "envBadge": "Simulation",
+  "welcome": "Read-only terminal simulation. The output shows the configuration after loading the local settings.",
+  "tasks": [
+    {
+      "id": "read-live",
+      "prompt": "Print only the running IPv4 forwarding value.",
+      "hint": "Use sysctl -n net.ipv4.ip_forward.",
+      "accept": [
+        "^sysctl\\s+\\-n\\s+net\\.ipv4\\.ip_forward$"
+      ]
+    }
+  ],
+  "commands": {
+    "sysctl -n net.ipv4.ip_forward": "1"
+  }
+}
+```
+
+## Forwarding policy and change risks
 
 - **Changing a runtime value and assuming it persists.** Put supported long-lived settings in the proper configuration file and verify after restart.
 - **Editing a file without applying it.** Reload the setting through the documented tool, then read the live value.
@@ -115,14 +149,14 @@ The closeout record states the effective value, the source file or boot option t
 - **Enabling forwarding without checking packet policy.** Confirm the routing and firewall change together under the approved scope.
 - **Assuming a successful write proves service health.** Validate the intended behavior separately from the kernel value.
 
-## Exam focus
-
+:::exam-lens Runtime, persistent or boot-time
 - Distinguish immediate runtime writes from persistent settings loaded during boot.
 - Select a kernel command-line option when early initialization requires it.
 - Read and set a kernel parameter with `sysctl` and verify the resulting value.
 - Recognize that configuration precedence can make one assignment override another.
+:::
 
-## Summary
+## Evidence for the gateway change
 
 - `sysctl` exposes supported runtime controls under `/proc/sys`.
 - A runtime write does not automatically create persistent configuration.

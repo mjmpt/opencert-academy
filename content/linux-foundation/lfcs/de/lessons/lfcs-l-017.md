@@ -7,11 +7,11 @@ summary: Verfolge eine Festplatte durch die PV-, VG- und LV-Ebenen und erweitere
   nachdem du Kapazität und Geräteidentität bestätigt hast.
 ---
 
-## Szenario
-
+:::brief Archiv-Volume erweitern
 Ein kleines Hosting-Unternehmen erhält eine Warnung, dass `/srv/archive` zu 92 Prozent belegt ist. Es handelt sich um ein LVM-logisches Volume auf einer virtuellen Festplatte, und das Storage-Team hat der VM eine zweite Festplatte hinzugefügt. Das Änderungs-Ticket fordert dich auf, die Kapazität zu erhöhen, ohne das vorhandene Dateisystem zu beeinträchtigen oder die falsche Festplatte auszuwählen.
+:::
 
-## Was du wissen musst
+## LVM-Geräte, Extents und Dateisysteme
 
 ### Die LVM-Ebenen
 
@@ -43,7 +43,7 @@ LVM-Metadatensicherungen sind keine Datensicherungen. Verwende weiterhin den üb
 | LV | `lvs`, `lvdisplay` | `lvcreate`, `lvextend` |
 | Dateisystem und Einhängung | `findmnt`, `df -hT` | Dateisystemspezifischer Vergrößerungsvorgang |
 
-## So funktioniert es in der Praxis
+## Eingehängtes Archiv schrittweise vergrößern
 
 Angenommen, das Storage-Team bestätigt, dass `/dev/disk/by-id/virtio-data-02` eine neue, leere Festplatte mit 80 GiB ist. Das aktuelle Dateisystem `/srv/archive` ist XFS auf `/dev/vg_archive/lv_archive`. Die folgende Übersicht sieht bewusst vor jeder destruktiven Grenze eine Pause vor. Befehle, die eine Festplatte initialisieren oder ändern, erfordern Root-Berechtigungen und dürfen erst ausgeführt werden, nachdem die Geräteidentität bestätigt wurde.
 
@@ -86,7 +86,36 @@ Prüfe, ob das LV um den genehmigten Betrag gewachsen ist, die Einhängung weite
 
 Wenn die LV-Erweiterung erfolgreich ist, aber die Vergrößerung des Dateisystems fehlschlägt, wiederhole frühere Schritte nicht unüberlegt. Die zusätzliche LV-Kapazität bleibt zugewiesen und kann untersucht werden. Prüfe den Dateisystemtyp, den Einhängestatus, die Verfügbarkeit der Werkzeuge und Kernelmeldungen. Schlägt der PV-Vorgang fehl, untersuche das Gerät und die LVM-Berichte, bevor du erzwungene Optionen ausprobierst. Bestehen Zweifel, ob die falsche Festplatte ausgewählt wurde, stoppe alle Änderungen und gleiche die stabilen IDs mit dem Virtualisierungsinventar ab.
 
-## Häufige Fehler
+Das LVM-Handbuch zu `lvs` dokumentiert Berichtsfelder und die Spalte `devices`. In der simulierten Bestandsliste erstreckt sich ein Logical Volume über `/dev/vdb` und `/dev/vdc`. Mehrere Zeilen zum gleichen LV können unterschiedliche Segmente zeigen. Fordere mit `--segments` die Spalte `seg_size` an. Erfasse beim Vergleich von Blockzuweisung und eingehängtem Dateisystem die Gesamtgröße des LV nur einmal.
+
+```oca-lab
+{
+  "id": "lfcs-017-archive",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Physische Zuordnung des Archiv-LV anzeigen",
+  "prompt": "Schreibgeschützte Terminalsimulation. Zahlen in Klammern sind physische Extent-Offsets.",
+  "promptText": "[learner@archive ~]$",
+  "hostTitle": "learner@archive:~",
+  "envBadge": "Simulation",
+  "welcome": "Schreibgeschützte Terminalsimulation. Zahlen in Klammern sind physische Extent-Offsets.",
+  "tasks": [
+    {
+      "id": "segments",
+      "prompt": "Segmentgrößen und Geräte von vg_archive/lv_archive anzeigen.",
+      "hint": "lvs --segments mit -o lv_name,seg_size,devices ausführen.",
+      "accept": [
+        "^lvs\\s+\\-\\-segments\\s+\\-o\\s+lv_name,seg_size,devices\\s+vg_archive/lv_archive$"
+      ]
+    }
+  ],
+  "commands": {
+    "lvs --segments -o lv_name,seg_size,devices vg_archive/lv_archive": "  LV         SSize   Devices\n  lv_archive 100.00g /dev/vdb(0)\n  lv_archive  60.00g /dev/vdc(0)"
+  }
+}
+```
+
+## Falsche Geräte und unvollständiges Wachstum
 
 - **Die erste unbekannte Festplatte initialisieren.** Gleiche stabile ID, Kapazität, Signaturen und Einhängungen ab, bevor du `pvcreate` ausführst.
 - **Annehmen, dass die VG das LV vergrößert.** `vgextend` fügt dem Pool Kapazität hinzu. `lvextend` weist sie einem logischen Volume zu.
@@ -95,14 +124,14 @@ Wenn die LV-Erweiterung erfolgreich ist, aber die Vergrößerung des Dateisystem
 - **Eine VG als Redundanzmechanismus behandeln.** Das Zusammenfassen von Festplatten schützt Daten für sich genommen nicht vor dem Ausfall eines Mitglieds.
 - **Erzwungene Optionen verwenden, um eine unerwartete Warnung zu unterdrücken.** Stelle fest, warum das Gerät als initialisiert oder belegt erscheint, bevor du fortfährst.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Speicherplatz auf PV-, VG-, LV- und Dateisystemebene
 - Verfolge ein eingehängtes Verzeichnis über Dateisystem, LV, VG und PV bis zum Blockgerät.
 - Ermittle, ob Kapazität in der VG frei ist oder zunächst über ein weiteres PV hinzugefügt werden muss.
 - Unterscheide das Erweitern eines LV vom Vergrößern des darauf befindlichen Dateisystems.
 - Prüfe das Zielgerät, bevor Befehle LVM-Metadaten darauf schreiben.
+:::
 
-## Zusammenfassung
+## Kapazität und Mount prüfen
 
 - PVs liefern Extents an VGs, und LVs weisen Extents für Dateisysteme oder andere Blocknutzer zu.
 - Ein hinzugefügtes PV erhöht die Kapazität der VG, erweitert aber kein vorhandenes LV.

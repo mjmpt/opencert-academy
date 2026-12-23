@@ -21,6 +21,11 @@ sources:
   expect:
   - findmnt will list all mounted filesystems or search for a filesystem
   - /proc/self/mountinfo
+- url: https://man7.org/linux/man-pages/man8/findmnt.8.html#OPTIONS
+  title: "util-linux findmnt target and mountpoint options"
+  checked: '2026-12-23'
+  expect:
+  - "when checks of path elements are unwanted"
 review:
   expert:
     by: ''
@@ -32,11 +37,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Files seem to vanish beneath a mount
 A software team reports that files vanished from `/srv/releases` after a maintenance window. The directory exists and permissions look correct, but the expected data is not visible. The system administrator suspects that a filesystem was mounted over the directory or that the intended mount did not survive reboot.
+:::
 
-## What you need to know
+## VFS, mount namespaces and mount tables
 
 ### The virtual filesystem view
 
@@ -68,7 +73,7 @@ A persistent mount normally requires a valid source, filesystem type, target dir
 
 A bad boot-time mount entry can delay or disrupt startup depending on system configuration. Validate edits before reboot. `findmnt --verify --verbose` checks fstab syntax and sources, while a controlled mount attempt can reveal operational failures. Keep a recovery path for remote systems, and coordinate changes that could affect critical service directories.
 
-## How it works in practice
+## Compare the effective filesystem with fstab
 
 For the missing release files, begin with a read-only investigation. Check the active mount covering the path, the configured entry, and the directory's parent chain:
 
@@ -101,7 +106,40 @@ For an intentional temporary filesystem, state the purpose and lifecycle clearly
 
 A clean diagnosis separates three questions: what is configured, what is mounted now, and what the process can see. `findmnt --fstab` addresses configuration. Current mount output describes the active tree for the caller. A service running in another mount namespace may require process-context inspection. Recording these three observations makes the incident reproducible and helps prevent an emergency workaround from becoming unexplained startup behavior.
 
-## Common pitfalls
+The util-linux manual explains the difference between `findmnt --target` and `findmnt --mountpoint`. The first can walk up the path to report the containing filesystem. The second matches the exact mountpoint. If `/srv/releases` currently belongs to the root filesystem and has no separate mount, the exact match is empty. This distinction prevents a healthy parent filesystem from masking an absent release mount.
+
+```console
+$ findmnt --mountpoint /srv/releases --output TARGET,SOURCE,FSTYPE,OPTIONS
+```
+
+```oca-lab
+{
+  "id": "lfcs-018-release-mount",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Check the exact release mountpoint",
+  "prompt": "Read-only terminal simulation after the intended data filesystem is mounted.",
+  "promptText": "[learner@release-mount ~]$",
+  "hostTitle": "learner@release-mount:~",
+  "envBadge": "Simulation",
+  "welcome": "Read-only terminal simulation after the intended data filesystem is mounted.",
+  "tasks": [
+    {
+      "id": "mountpoint",
+      "prompt": "Show the exact release mountpoint with target, source, type and options.",
+      "hint": "Use the findmnt example above.",
+      "accept": [
+        "^findmnt\\s+\\-\\-mountpoint\\s+/srv/releases\\s+\\-\\-output\\s+TARGET,SOURCE,FSTYPE,OPTIONS$"
+      ]
+    }
+  ],
+  "commands": {
+    "findmnt --mountpoint /srv/releases --output TARGET,SOURCE,FSTYPE,OPTIONS": "TARGET        SOURCE    FSTYPE OPTIONS\n/srv/releases /dev/vdb1 ext4   rw,relatime"
+  }
+}
+```
+
+## Hidden files and namespace assumptions
 
 - **Assuming an empty mount point means data was deleted.** A mounted filesystem can hide underlying directory contents.
 - **Treating `/etc/fstab` as the active mount list.** Compare configured entries with current mount state.
@@ -110,14 +148,14 @@ A clean diagnosis separates three questions: what is configured, what is mounted
 - **Storing recovery data in tmpfs.** It is temporary runtime storage, not durable archival storage.
 - **Unmounting an unfamiliar source during an incident.** Identify its owner and workload before changing the mount tree.
 
-## Exam focus
-
+:::exam-lens Target lookup versus exact mountpoint
 - Distinguish persistent filesystems from procfs, sysfs, tmpfs, and bind mounts.
 - Compare configured mounts with active mounts using appropriate inspection commands.
 - Explain why mounting over a directory hides existing underlying files.
 - Diagnose path visibility with mount namespaces in mind.
+:::
 
-## Summary
+## Record the active source and target
 
 - The VFS gives applications a common path interface over different filesystem implementations.
 - A mount changes which filesystem a process sees below a mount point.

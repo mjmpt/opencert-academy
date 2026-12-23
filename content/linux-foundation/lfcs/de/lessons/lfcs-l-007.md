@@ -7,11 +7,11 @@ summary: Einen Engine-Arbeitsablauf auswählen, einen Container konfigurieren un
   bereitstellen.
 ---
 
-## Szenario
-
+:::brief Daten für einen rootless-Statusdienst erhalten
 Ein kleiner Hostinganbieter muss ein neues Status-Dashboard auf einem Linux-Server ausführen, auf dem bereits Kundendienste laufen. Das Dashboard muss nach Wartungsarbeiten neu starten und seine Datenbank behalten, wenn der Container ersetzt wird. Das Änderungs-Ticket verlangt außerdem, dass der Dienst ohne weitreichende Host-Berechtigungen ausgeführt wird, und sieht einen Rollback-Pfad vor.
+:::
 
-## Was Sie wissen müssen
+## Container-Speicher, Berechtigungen und Lebenszyklus
 
 ### Container-Engine und Image
 
@@ -37,7 +37,7 @@ Führen Sie eine Anwendung als den vorgesehenen Nicht-Root-Benutzer aus, sofern 
 | Bind-Mount | Ein bestimmtes Host-Verzeichnis muss freigegeben werden | Pfad, Schreibzugriff, Kennzeichnung und Sicherungsumfang bestätigen |
 | Beschreibbare Containerebene | Wegwerfbarer Cache oder temporäre Laufzeitdateien | Damit rechnen, dass die Daten beim Entfernen des Containers verloren gehen |
 
-## So funktioniert es in der Praxis
+## Status-Container starten und prüfen
 
 Der Hostinganbieter erstellt zunächst ein dediziertes Dienstkonto und bestätigt, dass rootless Podman auf dem Host funktioniert. Ein rootless Dienst benötigt auf der jeweiligen Distribution möglicherweise untergeordnete UID- und GID-Zuordnungen. Der Betreiber prüft diese Voraussetzungen vor dem Wartungsfenster, statt sie erst bei der Behebung eines Ausfalls festzustellen.
 
@@ -77,7 +77,41 @@ Wenn der Health-Endpunkt fehlschlägt, vergleichen Sie Protokolle, Port-Zuordnun
 
 Für eine Aktualisierung rufen Sie das vorgesehene Image ab und prüfen es. Erstellen Sie anschließend den Container mit demselben Volume neu. Bewahren Sie die Kennung des vorherigen Images und den Änderungsnachweis auf, bis der Dienst abgenommen wurde. Für einen Rollback erstellen Sie den Container mit dem vorherigen freigegebenen Image neu und behalten das Datenbank-Volume bei. Sichern Sie das Volume vor einer Datenbankmigration mit einem getesteten Verfahren, denn die Beibehaltung des Volumes schützt es nicht vor Änderungen am Anwendungsschema oder Beschädigungen.
 
-## Häufige Fehler
+Die Referenz zu Podman 5.4.2 zeigt eine Go-Vorlage für `ImageName`. Wende das Feld auf den Statusdienst an und vergleiche die ausgegebene Referenz mit der vorgesehenen Quelle. Ein veränderliches Tag identifiziert auch bei Übereinstimmung keinen exakten Image-Inhalt. Dokumentiere für eine präzise Rückkehr die genehmigte Image-ID oder den Digest separat. Wenn Volume und Container gleich heißen, verwende einen Inspect-Befehl mit ausdrücklichem Objekttyp. Die Ausgabe unten ist für die beispielhafte Registry und den Dienstnamen simuliert.
+
+```console
+$ podman container inspect --format '{{.ImageName}}' status-ui
+registry.example.net/ops/status-ui:2.4
+```
+
+```oca-lab
+{
+  "id": "lfcs-007-status",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Image-Quelle des Containers prüfen",
+  "prompt": "Schreibgeschützte Terminalsimulation für Podman 5.4.2.",
+  "promptText": "[learner@status ~]$",
+  "hostTitle": "learner@status:~",
+  "envBadge": "Simulation",
+  "welcome": "Schreibgeschützte Terminalsimulation für Podman 5.4.2.",
+  "tasks": [
+    {
+      "id": "inspect-image",
+      "prompt": "status-ui inspizieren und nur den Image-Namen ausgeben.",
+      "hint": "podman container inspect mit --format und dem oben gezeigten Feld ImageName verwenden.",
+      "accept": [
+        "^podman\\s+container\\s+inspect\\s+--format\\s+(?:'\\{\\{\\.ImageName\\}\\}'|\\\"\\{\\{\\.ImageName\\}\\}\\\")\\s+status-ui$"
+      ]
+    }
+  ],
+  "commands": {
+    "podman container inspect --format {{.ImageName}} status-ui": "registry.example.net/ops/status-ui:2.4"
+  }
+}
+```
+
+## Host-Pfade, Labels und Port-Bindung
 
 - **Persistente Daten ausschließlich in die Containerebene schreiben.** Beim Entfernen oder Neuerstellen des Containers wird diese Ebene verworfen. Binden Sie für den Status ein benanntes Volume oder ein gezielt eingerichtetes Host-Verzeichnis ein.
 - **Gewohnheitsmäßig einen Port auf allen Schnittstellen veröffentlichen.** Binden Sie ihn an die erforderliche Adresse und prüfen Sie die Firewall-Richtlinien. Ein lokaler Reverse-Proxy benötigt oft nur Zugriff über Loopback.
@@ -86,15 +120,15 @@ Für eine Aktualisierung rufen Sie das vorgesehene Image ab und prüfen es. Erst
 - **Annehmen, dass sich Image-Tags nie ändern.** Halten Sie die ausgewählte Version oder den Digest fest und prüfen Sie die Herkunft des Images vor einer Aktualisierung erneut.
 - **Einen alten Container löschen, bevor seine Konfiguration dokumentiert ist.** Prüfen Sie die Einstellungen und bewahren Sie das Image sowie die Startkonfiguration auf, die für die Wiederherstellung benötigt werden.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Image, Container und dauerhafte Daten
 - Ein Image von einem Container unterscheiden und ermitteln, welche Daten nach dem Entfernen eines Containers erhalten bleiben.
 - Zwischen benannten Volumes und Bind-Mounts anhand der Anforderungen an Eigentümerschaft und Hostverwaltung wählen.
 - Containerstatus, Protokolle, Ports und Konfiguration prüfen, um die Ursache eines Startfehlers zu finden.
 - Die Angriffsfläche durch geringstmögliche Berechtigungen sowie eine Begrenzung veröffentlichter Ports und Host-Mounts reduzieren.
 - Eine Aktualisierung und einen Rollback beschreiben, bei denen die Anwendungsdaten erhalten bleiben und das Image gewechselt wird.
+:::
 
-## Zusammenfassung
+## Statusdienst und Speicher prüfen
 
 - Container isolieren Prozesse und Dateisysteme, verwenden aber gemeinsam den Host-Kernel.
 - Ein benanntes Volume oder ein Bind-Mount erhält Daten über die beschreibbare Containerebene hinaus.

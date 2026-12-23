@@ -26,6 +26,11 @@ sources:
   expect:
   - /etc/passwd contains one line for each user account
   - numerical user ID
+- url: https://man7.org/linux/man-pages/man1/id.1.html
+  title: "GNU coreutils id manual"
+  checked: '2026-12-23'
+  expect:
+  - "for the current process"
 review:
   expert:
     by: ''
@@ -37,11 +42,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief One account with two approved roles
 A small research lab is onboarding an analyst who needs a personal login and read access to a shared instrument log. The analyst should own a home directory, use the standard interactive shell, and join the existing `lab-readers` group without changing the primary group used by the home directory. You will create the account, grant the supplementary membership, and verify the resulting identity before the analyst signs in.
+:::
 
-## What you need to know
+## UIDs, primary and supplementary groups
 
 ### Local account records and numeric identity
 
@@ -73,7 +78,7 @@ Numeric IDs matter across shared storage and backups. If two systems map the sam
 | Home directory | `-m` creates it during `useradd` | Path, starter files, owner, and permissions need verification |
 | Login shell | `-s` selects the program started for interactive login | Determines the user's normal command environment |
 
-## How it works in practice
+## Provision and check the new account
 
 The ticket confirms `lab-readers` is a local group and asks for account `rchen`. First check whether the login or group already exists. `getent` queries the configured name-service view, which is useful when local files are not the only source. Review any existing account before attempting creation.
 
@@ -116,7 +121,36 @@ The user must start a new login session for the updated supplementary list to be
 
 For offboarding, determine whether files must be retained, transferred, or archived before removing an account. Deleting a user does not find and clean up every file on every mounted filesystem. Search and document ownership according to retention policy. Do not force deletion merely because the account has running processes; identify the workloads and stop them through their normal controls.
 
-## Common pitfalls
+GNU coreutils documents a useful distinction in `id`. Given a username, it looks up the named account. With no username, it reports credentials for the process running the command. After extending group membership, use the named-account query to verify the identity record and run `id` in a fresh session to verify its process groups. An old shell can still carry the previous credentials.
+
+```oca-lab
+{
+  "id": "lfcs-030-account-check",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Verify both supplementary groups",
+  "prompt": "Read-only terminal simulation after appending the second group to the account.",
+  "promptText": "[learner@account-check ~]$",
+  "hostTitle": "learner@account-check:~",
+  "envBadge": "Simulation",
+  "welcome": "Read-only terminal simulation after appending the second group to the account.",
+  "tasks": [
+    {
+      "id": "lookup-groups",
+      "prompt": "Show the account UID, primary group and supplementary groups for rchen.",
+      "hint": "Run id with the username.",
+      "accept": [
+        "^id\\s+rchen$"
+      ]
+    }
+  ],
+  "commands": {
+    "id rchen": "uid=1204(rchen) gid=100(users) groups=100(users),1301(lab-readers),1302(lab-audit)"
+  }
+}
+```
+
+## Group replacement and stale sessions
 
 - **Replacing supplementary groups accidentally.** `usermod -G` sets the full list. Use `-aG` when the request is to add one group and preserve existing membership.
 - **Assuming the home path exists.** The account record may name a home that was not created. Use `-m` when creation is required and inspect the directory afterward.
@@ -125,15 +159,15 @@ For offboarding, determine whether files must be retained, transferred, or archi
 - **Assuming group membership grants access by itself.** Check directory traversal and file modes or ACLs along the full path.
 - **Deleting the account before reviewing its files.** Files outside the home may remain owned by its UID. Apply retention and ownership-transfer procedures first.
 
-## Exam focus
-
+:::exam-lens Identity record versus running credentials
 - Read the passwd account fields and distinguish UID, primary GID, home, and shell.
 - Select options for home creation, primary group, and supplementary memberships.
 - Preserve existing supplementary groups when adding a new membership.
 - Verify an account through name-service lookup and numeric identity tools.
 - Explain why a group change may require a new login session and why it does not change file ownership.
+:::
 
-## Summary
+## Verify actual account access
 
 - Linux access checks use numeric UIDs and GIDs, while account databases associate those IDs with names.
 - A primary group and supplementary groups serve different purposes and are changed with different intent.

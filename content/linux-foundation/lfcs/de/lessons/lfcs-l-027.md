@@ -7,11 +7,11 @@ summary: Diagnostizieren, warum ein Dienst keine Dateien öffnen oder Worker sta
   und die Konfiguration des Dienstmanagers getrennt betrachtet werden.
 ---
 
-## Szenario
-
+:::brief Worker-Prozesse erreichen das Dateideskriptorlimit
 Ein regionaler Gehaltsabrechnungsdienst beginnt, Anfragen abzulehnen, nachdem eine Bereitstellung die Anzahl seiner Worker erhöht hat. In den Protokollen steht „zu viele offene Dateien“, während dem Dienst weiterhin Arbeitsspeicher und CPU zur Verfügung stehen. Die Administratorin oder der Administrator im Bereitschaftsdienst muss feststellen, welches Limit der Prozess übernommen hat, woher dieser Wert stammt und wie sich das Limit dauerhaft korrigieren lässt, ohne die Limits für andere Benutzer zu erhöhen.
+:::
 
-## Was Sie wissen müssen
+## Prozesslimits und Dienstvorgaben
 
 ### Limits sind Eigenschaften eines laufenden Prozesses
 
@@ -35,7 +35,7 @@ Diese Einstellungen gelten pro Anmeldesitzung. Eine Änderung eines PAM-Limits w
 
 Ein Fehler beim Erstellen von Workern kann mit `nproc`, einer Speicherzuweisung, einem cgroup-Prozesslimit oder Anwendungseinstellungen für Worker zusammenhängen. CPU-Drosselung wird nicht mit `nproc` gemessen. Ein Prozess kann außerdem möglicherweise keine Worker erstellen, weil die Anwendung keinen Arbeitsspeicher mehr hat, selbst wenn die Prozesslimits großzügig erscheinen. Vergleichen Sie Zeitstempel, Dienstprotokolle, Prozessstatus und Kernelmeldungen, anstatt eine Limiterhöhung als erste Maßnahme zu behandeln.
 
-## So funktioniert es in der Praxis
+## Laufende PID und Startkonfiguration vergleichen
 
 Eine Dienstadministratorin oder ein Dienstadministrator erhält ein Ticket mit der PID 2480 und der Meldung „zu viele offene Dateien“. Prüfen Sie zuerst die aktuellen Limits des Prozesses. `prlimit` akzeptiert eine PID und kann alle Ressourcen oder eine ausgewählte Ressource anzeigen.
 
@@ -76,7 +76,13 @@ Führen Sie einen Nachweis mit dem beobachteten Prozesslimit, der richtliniengeb
 | PAM-Limits | Neue Sitzungen, die den konfigurierten PAM-Stack verwenden | Standardwerte für Anmeldesitzungen von Benutzern oder Gruppen festlegen | Bestehende Sitzungen behalten die übernommenen Werte |
 | Limit des Dienstmanagers | Verwaltete Dienst-Unit | Dienstspezifische Startbeschränkungen festlegen | Beschreibt nicht jeden Prozess auf dem Host |
 
-## Häufige Fehler
+Die util-linux-Referenz zu `prlimit` erlaubt eine Ausgabespaltenliste. Erfasse Ressource, Soft-Limit, Hard-Limit und Einheit für den konkreten Prozess zusammen mit dem Zeitpunkt. Prüfe nach einem kontrollierten Neustart die neue PID mit demselben Befehl. Die ursprüngliche PID kann enden oder neu vergeben werden. Vergleiche die Werte mit den konfigurierten Manager-Limits und der beobachteten Zahl offener Deskriptoren der Anwendung.
+
+```console
+$ sudo prlimit --pid 2480 --nofile --output RESOURCE,SOFT,HARD,UNITS
+```
+
+## Falsche Limitebene und unwirksame Änderungen
 
 - **Die Administrator-Shell statt des Daemons prüfen.** Fragen Sie die Limits der Dienst-PID ab. Shell-Standards können von einer systemd-Unit abweichen.
 - **PAM-Richtlinien für einen systemd-Dienst ändern.** Prüfen Sie zuerst den Startpfad. Konfigurieren Sie den Dienstmanager, wenn er den Daemon verwaltet.
@@ -85,14 +91,14 @@ Führen Sie einen Nachweis mit dem beobachteten Prozesslimit, der richtliniengeb
 - **`unlimited` als unbegrenzte Hostkapazität behandeln.** Andere Kernel-, cgroup-, Anwendungs- und Hardwarebeschränkungen bleiben bestehen.
 - **`nproc` zur Behebung einer CPU-Sättigung verwenden.** Es begrenzt die Prozessanzahl und nicht die CPU-Planungskapazität. Prüfen Sie die tatsächliche Ressourcendimension des Symptoms.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Soft-Limits, Hard-Limits und Vererbung
 - Soft-Ressourcenlimits von Hardlimit-Obergrenzen unterscheiden.
 - Ermitteln, ob Limits für eine Anmeldesitzung, ein Shell-Kindprogramm oder einen verwalteten Dienst gelten.
 - Prozessbezogene Nachweise verwenden, um zu prüfen, ob ein Ressourcenlimit einen Anwendungsfehler erklärt.
 - Eine gezielte und dauerhafte Konfigurationsebene für den Prozessstarter auswählen.
+:::
 
-## Zusammenfassung
+## Limit des neu gestarteten Prozesses erfassen
 
 - Ressourcenlimits gelten für Prozesse und werden beim Start vererbt.
 - Softwerte bestimmen die normale Nutzung, während Hardwerte begrenzen, was ein nicht privilegierter Prozess anfordern kann.

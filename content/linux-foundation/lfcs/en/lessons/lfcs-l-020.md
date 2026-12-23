@@ -33,6 +33,11 @@ sources:
   expect:
   - The file fstab contains descriptive information
   - For NFS mounts
+- url: https://man7.org/linux/man-pages/man5/nfs.5.html#MOUNT_OPTIONS
+  title: "Linux NFS client timeout options"
+  checked: '2026-12-23'
+  expect:
+  - "silent data corruption"
 review:
   expert:
     by: ''
@@ -44,11 +49,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Remote storage for a render farm
 A design studio moves its shared render assets from a local disk to a storage server. A second ticket asks for a remote block export to support a test appliance. The operations engineer must choose the right access model, configure reliable mounts, and separate network faults from filesystem faults.
+:::
 
-## What you need to know
+## File shares, block devices and mount policy
 
 ### Remote file service and remote block device are different layers
 
@@ -80,7 +85,7 @@ NBD is not a substitute for NFS when several clients need a shared directory. It
 
 A persistent mount should use a stable server name or address and the approved export path. For NFS, the source is a server and exported path, not a local filesystem UUID. For an NBD filesystem, the mount source is the connected block device or a stable filesystem identifier on that device, with a separate mechanism ensuring the NBD connection exists first. A mount record alone does not establish a block connection.
 
-## How it works in practice
+## Validate the render share as its service account
 
 For a shared render directory, verify name resolution and reachability. Confirm the export with the storage owner, create a mount point, and perform a temporary mount:
 
@@ -113,7 +118,7 @@ If the export contains a filesystem, verify its identity with the storage owner.
 
 When a remote mount becomes unavailable, use `findmnt` and `mount` to establish its state. Check client logs for transport errors, then test name resolution and reachability. Do not run `fsck` against an NFS path: it is not a local block device. For NBD, establish whether the device is connected and whether I/O is failing. Follow the storage provider's recovery procedure before repair because the export may be in use elsewhere or hold the only data copy.
 
-## Comparison
+### Comparison
 
 | Property | NFS remote filesystem | NBD remote block device |
 |---|---|---|
@@ -124,7 +129,13 @@ When a remote mount becomes unavailable, use `findmnt` and `mount` to establish 
 | Failure clues | Name, network, export, identity, or server issues | Connection, device, block I/O, or filesystem issues |
 | Repair boundary | Server storage administrator handles underlying filesystem | Coordinate before device-level checks or repair |
 
-## Common pitfalls
+The Linux NFS manual describes `hard` retries and the bounded request failure behavior of `soft`. A hard mount is the default. A soft timeout can lead to data corruption with some workloads, so do not adopt it merely to shorten boot delays. Treat mount activation timing and request failure behavior as separate decisions. For the render share, use the planned options and test a small permitted operation as the application account after confirming the resolved mount.
+
+```console
+$ findmnt --mountpoint /srv/render --output SOURCE,FSTYPE,OPTIONS
+```
+
+## Mount success and remote failure behavior
 
 - **Using a block device when users need shared files.** Prefer a file service such as NFS when the server should own the shared directory tree.
 - **Mounting an NBD filesystem read-write from multiple ordinary clients.** Use a cluster-aware filesystem or a single-writer design with explicit fencing.
@@ -133,14 +144,14 @@ When a remote mount becomes unavailable, use `findmnt` and `mount` to establish 
 - **Assuming the `/etc/fstab` record creates an NBD connection.** Configure and order the connection separately from mounting the filesystem on its device.
 - **Skipping service-account testing.** Root access does not prove that the application identity has the expected permissions.
 
-## Exam focus
-
+:::exam-lens Choose remote file or block storage
 - Distinguish a network filesystem from remote block storage by what the client sees.
 - Configure and verify a remote mount using the correct server export and local mount point.
 - Diagnose remote access failures at the name, network, export, permission, and storage layers.
 - Avoid unsafe concurrent use or repair of a remote block device.
+:::
 
-## Summary
+## Document access and recovery
 
 - NFS exposes a server-managed file tree through a client mount.
 - NBD exposes a remote byte range as a client block device, with local filesystem responsibilities.

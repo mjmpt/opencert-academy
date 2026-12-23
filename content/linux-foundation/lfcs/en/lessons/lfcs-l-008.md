@@ -21,6 +21,12 @@ sources:
   expect:
   - The file is used by a number of SELinux-aware commands
   - file_contexts.local
+- url: https://man7.org/linux/man-pages/man8/restorecon.8.html
+  title: "SELinux userspace restorecon manual"
+  checked: '2026-12-23'
+  expect:
+  - "passive check"
+  - "files whose labels would be changed"
 review:
   expert:
     by: ''
@@ -32,12 +38,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-
-## Scenario
-
+:::brief Web content fails after a directory change
 A records office moves a web application’s documents from the distribution web root to `/srv/records-site`. Unix ownership and mode bits look correct, but the web service returns permission errors after the move. The change request asks for the new path to remain usable after relabeling and reboot, while SELinux stays enforcing.
+:::
 
-## What you need to know
+## SELinux contexts, persistent rules and audit records
 
 ### Mandatory access control and contexts
 
@@ -66,7 +71,7 @@ Start with the exact service failure time and examine audit records. On many sys
 
 Policy booleans enable or disable defined policy behavior. Query a relevant boolean before changing it, and read its description. A persistent boolean change affects behavior beyond the current process lifetime. Avoid toggling unrelated booleans as a trial-and-error method. Likewise, do not generate and install a local allow rule just because an audit utility offers one. Such a rule can authorize more behavior than intended. First confirm that the attempted operation is legitimate and that labels or documented policy settings are not the real issue.
 
-## How it works in practice
+## Restore the expected web content context
 
 The administrator reproduces the failure with a test request and checks the service log and audit log for the same timestamp. The service runs in its expected domain, but the new content path has a generic label. The team checks the distribution policy's documented web content type and confirms that the path is intended to contain read-only site files.
 
@@ -87,7 +92,13 @@ For a denial that persists despite the expected label, compare the AVC fields wi
 
 A safe closeout includes confirming that SELinux remains enforcing, the application health check succeeds, the labels match the intended rule, and the change is recorded. Useful checks include `getenforce`, `ausearch` on systems with audit tools, and the service's own status and request logs. The exact log command depends on the distribution. Keep the evidence tied to the maintenance window so that an old denial is not mistaken for a new one.
 
-## Common pitfalls
+The upstream SELinux userspace manual documents passive checks in `restorecon`. After reviewing the planned file-context rule, add the mapping on the test host and preview what a recursive relabel would change. In this example `-n` leaves labels intact, and `-v` reports paths considered for change. Compare the preview against the approved tree before applying it. If it includes an unexpected upload or log directory, inspect and adjust the specific local rule before proceeding. After applying labels, verify a permitted request and inspect audit records for that time window.
+
+```console
+$ sudo restorecon -nRv /srv/records-site
+```
+
+## Labeling and policy shortcuts
 
 - **Using `chcon` as the permanent fix for a custom path.** A relabel may reset it. Define a persistent file-context mapping and apply it with `restorecon`.
 - **Disabling SELinux when a service fails.** First correlate the failure with an AVC and inspect the source and target contexts. Keep enforcement active unless an approved diagnostic procedure says otherwise.
@@ -96,15 +107,15 @@ A safe closeout includes confirming that SELinux remains enforcing, the applicat
 - **Installing an automatically suggested allow rule without review.** Confirm the intended behavior and reduce the rule to the exact required access.
 - **Ignoring Unix permissions because SELinux is enabled.** Both discretionary permissions and SELinux policy must permit the access.
 
-## Exam focus
-
+:::exam-lens Expected labels and denial evidence
 - Explain how SELinux policy adds access decisions beyond file mode bits.
 - Read a context and relate a process domain to an object type.
 - Choose `restorecon` for restoring labels defined by policy and a persistent file-context rule for a custom path.
 - Use audit evidence to connect a denial to a specific service operation.
 - Preserve enforcing mode and select narrowly scoped changes over broad permissive workarounds.
+:::
 
-## Summary
+## Verify the label and the request
 
 - SELinux enforces policy in addition to ordinary ownership and mode checks.
 - A file's expected label depends on the active policy and its path rules.

@@ -29,11 +29,11 @@ sources:
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief An inventory receiver needs a managed service
 A regional food distributor runs a small inventory receiver on a Linux server. The receiver works when an operator starts it from a shell, but it does not return after a reboot, and its error output disappears when the session closes. The operations ticket asks for a managed service with a clear startup result and useful failure evidence.
+:::
 
-## What you need to know
+## Service type, startup and installation
 
 A service unit describes how systemd starts and supervises a process. The unit file names the executable, its working directory and identity where needed, dependencies, and behavior after exit. For a conventional long-running program that stays in the foreground, `Type=exec` is useful because systemd reports a startup failure if executing the binary itself fails. `Type=simple` considers the process started as soon as it is launched, before systemd has confirmed the `execve()` call succeeded. Use a readiness-aware type only if the program implements the notification protocol. A daemon that forks itself may require `Type=forking`, but a foreground mode is generally simpler to supervise.
 
@@ -51,7 +51,7 @@ A unit file being present does not mean systemd has loaded it. After adding or c
 | Inspect state | See loaded state and recent status | `systemctl status inventory-receiver.service` |
 | Read unit logs | Inspect service messages | `journalctl -u inventory-receiver.service` |
 
-## How it works in practice
+## Verify and run the receiver unit
 
 The receiver is installed at `/opt/inventory/bin/receiver`, reads files from `/var/lib/inventory/incoming`, and runs under a dedicated `inventory` account. The package administrator has already created that account and granted it access to the data directory. A local unit can be written as follows:
 
@@ -89,7 +89,38 @@ For a failure, avoid repeatedly restarting before collecting evidence. Read `sys
 
 If a service has hit its start limit during repeated failures, `systemctl reset-failed inventory-receiver.service` clears the recorded failed state and start-rate counter. It does not fix the cause. Correct the binary path, configuration, permissions, or dependency first, then reset and start it. Use `systemctl disable` to remove boot enablement. Disabling does not stop a currently running service unless paired with `--now`.
 
-## Common pitfalls
+The systemd 257 documentation includes `systemd-analyze verify` for checking unit files before installation. It can flag unknown directives, unresolved required units and missing or nonexecutable commands. Run it on a representative test host with the intended receiver executable and unit dependencies present. Then test the service under its configured account because parsing the file alone cannot prove access to the incoming directory or that the program can consume a sample file. Compare the simulated preflight error with the `ExecStart=` path above.
+
+```oca-lab
+{
+  "id": "lfcs-025-inventory",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Find a missing ExecStart executable",
+  "prompt": "Terminal simulation of a test fixture with a missing executable. No unit is installed or started.",
+  "promptText": "[learner@inventory ~]$",
+  "hostTitle": "learner@inventory:~",
+  "envBadge": "Simulation",
+  "welcome": "Terminal simulation of a test fixture with a missing executable. No unit is installed or started.",
+  "tasks": [
+    {
+      "id": "verify-unit",
+      "prompt": "Run the preflight unit check on the local copy.",
+      "hint": "Use systemd-analyze verify ./inventory-receiver.service.",
+      "accept": [
+        "^systemd\\-analyze\\s+verify\\s+\\./inventory\\-receiver\\.service$"
+      ]
+    }
+  ],
+  "scripts": {
+    "systemd-analyze": {
+      "stderr": "inventory-receiver.service: Command /opt/inventory/bin/receiver is not executable: No such file or directory"
+    }
+  }
+}
+```
+
+## Execution syntax and restart limits
 
 - **Forgetting `daemon-reload`.** The manager may continue using its previously loaded definition. Reload after every unit-file change.
 - **Confusing enable with start.** Enablement affects future boot activation. Start requests current activation. Use `enable --now` when both are intended.
@@ -98,14 +129,14 @@ If a service has hit its start limit during repeated failures, `systemctl reset-
 - **Adding automatic restarts without checking logs.** Restart loops can obscure the first useful error and trigger rate limits. Inspect the initial failure before retrying.
 - **Treating `After=` as a dependency.** Ordering controls sequence only when both units are in the transaction. Add the dependency separately when required.
 
-## Exam focus
-
+:::exam-lens Unit loading and application readiness
 - Distinguish unit installation, manager reload, immediate start, and boot enablement.
 - Select service type based on whether the application stays in the foreground, forks, or reports readiness.
 - Use status and unit-filtered journal output to isolate startup errors.
 - Recognize that restart policy helps recover from failure but cannot correct a broken executable, permissions, or configuration.
+:::
 
-## Summary
+## Evidence from the unit and workload
 
 - A systemd service unit specifies how a process starts and how the manager tracks it.
 - `daemon-reload` reads changed definitions; `start` and `enable` have different effects.

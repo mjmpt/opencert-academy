@@ -7,11 +7,11 @@ summary: Binde entfernte Dateidienste für gemeinsam genutzte Dateien ein und be
   Datenträger mit lokalen Dateisystemaufgaben.
 ---
 
-## Szenario
-
+:::brief Remote-Speicher für eine Render-Farm
 Ein Designstudio verschiebt seine gemeinsam genutzten Render-Assets von einem lokalen Datenträger auf einen Storage-Server. Ein zweites Ticket fordert einen Remote-Block-Export zur Unterstützung eines Testgeräts. Der Operations-Techniker muss das passende Zugriffsmodell auswählen, zuverlässige Einbindungen konfigurieren und Netzwerkfehler von Dateisystemfehlern unterscheiden.
+:::
 
-## Was Sie wissen müssen
+## Dateifreigaben, Blockgeräte und Mount-Richtlinien
 
 ### Entfernter Dateidienst und entferntes Blockgerät sind unterschiedliche Ebenen
 
@@ -43,7 +43,7 @@ NBD ist kein Ersatz für NFS, wenn mehrere Clients ein Verzeichnis gemeinsam nut
 
 Eine dauerhafte Einbindung sollte einen stabilen Servernamen oder eine stabile Adresse sowie den genehmigten Exportpfad verwenden. Bei NFS besteht die Quelle aus einem Server und einem exportierten Pfad, nicht aus einer lokalen Dateisystem-UUID. Bei einem NBD-Dateisystem ist die Einbindungsquelle das verbundene Blockgerät oder eine stabile Dateisystemkennung auf diesem Gerät. Ein separater Mechanismus muss sicherstellen, dass die NBD-Verbindung zuerst hergestellt wird. Ein Einbindungseintrag allein stellt keine Blockverbindung her.
 
-## So funktioniert es in der Praxis
+## Render-Freigabe mit Dienstkonto prüfen
 
 Prüfen Sie bei einem gemeinsam genutzten Render-Verzeichnis die Namensauflösung und Erreichbarkeit. Bestätigen Sie den Export mit dem Storage-Verantwortlichen, erstellen Sie einen Einbindungspunkt und führen Sie eine temporäre Einbindung durch:
 
@@ -76,7 +76,7 @@ Wenn der Export ein Dateisystem enthält, überprüfen Sie dessen Identität mit
 
 Wenn eine entfernte Einbindung nicht verfügbar ist, ermitteln Sie mit `findmnt` und `mount` ihren Zustand. Prüfen Sie die Client-Protokolle auf Transportfehler und testen Sie anschließend Namensauflösung und Erreichbarkeit. Führen Sie `fsck` nicht für einen NFS-Pfad aus: Er ist kein lokales Blockgerät. Stellen Sie bei NBD fest, ob das Gerät verbunden ist und ob Ein-/Ausgabevorgänge fehlschlagen. Befolgen Sie vor einer Reparatur das Wiederherstellungsverfahren des Storage-Anbieters, da der Export möglicherweise anderswo verwendet wird oder die einzige Datenkopie enthält.
 
-## Vergleich
+### Vergleich
 
 | Eigenschaft | Entferntes NFS-Dateisystem | Entferntes NBD-Blockgerät |
 |---|---|---|
@@ -87,7 +87,13 @@ Wenn eine entfernte Einbindung nicht verfügbar ist, ermitteln Sie mit `findmnt`
 | Hinweise auf Fehler | Probleme mit Namen, Netzwerk, Export, Identität oder Server | Probleme mit Verbindung, Gerät, Block-Ein-/Ausgabe oder Dateisystem |
 | Zuständigkeit für Reparaturen | Storage-Administrator des Servers verwaltet das zugrunde liegende Dateisystem | Vor gerätebezogenen Prüfungen oder Reparaturen abstimmen |
 
-## Häufige Fallstricke
+Das Linux-NFS-Handbuch beschreibt Wiederholungen mit `hard` und das begrenzte Fehlerverhalten von `soft`. Hard-Mounts sind die Voreinstellung. Soft-Timeouts können bei manchen Workloads zu Datenbeschädigung führen. Verwende sie daher nicht nur zur Verkürzung der Bootzeit. Plane Aktivierungszeitpunkt und Verhalten bei abgebrochenen Anfragen getrennt. Prüfe bei der Render-Freigabe den geladenen Mount mit vorgesehenen Optionen und teste als Anwendungskonto eine kleine erlaubte Operation.
+
+```console
+$ findmnt --mountpoint /srv/render --output SOURCE,FSTYPE,OPTIONS
+```
+
+## Einhängen und Verhalten bei Serverausfall
 
 - **Ein Blockgerät verwenden, obwohl Benutzer gemeinsam genutzte Dateien benötigen.** Bevorzugen Sie einen Dateidienst wie NFS, wenn der Server den gemeinsam genutzten Verzeichnisbaum verwalten soll.
 - **Ein NBD-Dateisystem von mehreren gewöhnlichen Clients mit Lese- und Schreibzugriff einbinden.** Verwenden Sie ein clusterfähiges Dateisystem oder ein Design mit einem einzelnen Schreibzugriff und ausdrücklicher Absicherung.
@@ -96,14 +102,14 @@ Wenn eine entfernte Einbindung nicht verfügbar ist, ermitteln Sie mit `findmnt`
 - **Annehmen, dass der Eintrag `/etc/fstab` eine NBD-Verbindung herstellt.** Konfigurieren Sie die Verbindung separat und legen Sie ihre Reihenfolge gegenüber der Einbindung des Dateisystems auf dem Gerät fest.
 - **Tests mit dem Dienstkonto überspringen.** Der Zugriff als root beweist nicht, dass die Anwendungsidentität über die erwarteten Berechtigungen verfügt.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Remote-Datei- oder Blockspeicher auswählen
 - Unterscheiden Sie ein Netzwerkdateisystem von entferntem Block-Storage anhand dessen, was der Client sieht.
 - Konfigurieren und überprüfen Sie eine entfernte Einbindung mit dem richtigen Server-Export und lokalen Einbindungspunkt.
 - Diagnostizieren Sie Fehler beim Fernzugriff auf der Ebene von Namen, Netzwerk, Export, Berechtigungen und Storage.
 - Vermeiden Sie unsichere gleichzeitige Nutzung oder Reparaturen an einem entfernten Blockgerät.
+:::
 
-## Zusammenfassung
+## Zugriff und Wiederherstellung dokumentieren
 
 - NFS stellt einen vom Server verwalteten Dateibaum über eine Client-Einbindung bereit.
 - NBD stellt einen Remote-Bytebereich als Blockgerät für den Client bereit, der für das Dateisystem lokal verantwortlich ist.

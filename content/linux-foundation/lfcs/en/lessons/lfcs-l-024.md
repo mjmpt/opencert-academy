@@ -21,6 +21,11 @@ sources:
   expect:
   - "Restore specified paths in the working tree with some contents from a restore source."
   - "If a path is tracked but does not exist in the restore source, it will be removed to match the source."
+- url: https://git-scm.com/docs/git-status#_porcelain_format_version_1
+  title: "Git porcelain status format"
+  checked: '2026-12-23'
+  expect:
+  - "guaranteed not to change"
 review:
   expert:
     by: ''
@@ -32,11 +37,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Stage one approved service change
 A Linux administrator is maintaining a small repository of service configuration and helper scripts. A change request updates one systemd unit, while a separate uncommitted edit adjusts a deployment note. Before committing, the administrator must identify what changed, stage only the approved unit, and recover a mistake without erasing the other edit.
+:::
 
-## What you need to know
+## Working tree, index and repository history
 
 ### Repository state has three useful areas
 
@@ -70,7 +75,7 @@ For host configuration, also separate repository changes from deployed state. A 
 | `git restore --staged FILE` | Removes a path from the index | Keeps working-tree edits |
 | `git restore FILE` | Replaces working copy from the index | Can discard unstaged edits |
 
-## How it works in practice
+## Review the service change before committing
 
 Start in the repository root and capture the current state:
 
@@ -100,7 +105,36 @@ For a service configuration repository, avoid a blind `git add -A` on a server w
 
 When the patch is unexpectedly empty, check whether the file is ignored, already staged, or outside the repository. When status reports a rename, review both the prior and new path. When it reports an unmerged path, do not try to commit around the conflict: inspect the competing versions and resolve the file deliberately. After resolving it, stage the resolved path and review the staged result so the index records the resolution.
 
-## Common pitfalls
+The Git status manual distinguishes the two status columns for ordinary paths. In the simulated snapshot, `M  systemd/report.service` marks an index change and ` M deployment-notes.md` marks an unstaged working tree change. Use `git status --porcelain=v1` for automation that needs stable formatting. Then use a path-scoped cached diff to review the intended commit contents.
+
+```oca-lab
+{
+  "id": "lfcs-024-config-repo",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Read staged versus unstaged status",
+  "prompt": "Read-only terminal simulation with an ordinary modified file in each status column.",
+  "promptText": "[learner@config-repo ~]$",
+  "hostTitle": "learner@config-repo:~",
+  "envBadge": "Simulation",
+  "welcome": "Read-only terminal simulation with an ordinary modified file in each status column.",
+  "tasks": [
+    {
+      "id": "porcelain-status",
+      "prompt": "Print stable version 1 porcelain status.",
+      "hint": "Use git status --porcelain=v1.",
+      "accept": [
+        "^git\\s+status\\s+\\-\\-porcelain=v1$"
+      ]
+    }
+  ],
+  "commands": {
+    "git status --porcelain=v1": " M deployment-notes.md\nM  systemd/report.service"
+  }
+}
+```
+
+## Git commands that discard changes
 
 - **Confusing staged and unstaged changes.** Compare `git diff` with `git diff --cached`.
 - **Staging every path without review.** Add only the paths or hunks required by the ticket.
@@ -109,14 +143,14 @@ When the patch is unexpectedly empty, check whether the file is ignored, already
 - **Assuming a successful commit validates service behavior.** Validate configuration and service health separately.
 - **Treating a repository as the only backup.** Keep an approved backup and recovery process for system data.
 
-## Exam focus
-
+:::exam-lens Select a working tree or index operation
 - Read short status output and distinguish index state from working-tree state.
 - Inspect unstaged and staged patches with the appropriate diff command.
 - Stage a selected file and verify the resulting index.
 - Choose whether to unstage or restore a path based on which copy must be retained.
+:::
 
-## Summary
+## Verify the staged patch
 
 - Git separates committed content, the index, and working-tree files.
 - `git status` and the two forms of `git diff` answer different questions.

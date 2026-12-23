@@ -20,6 +20,12 @@ sources:
   expect:
   - This command verifies certificate chains
   - -CAfile file
+- url: https://docs.openssl.org/3.5/man1/openssl-verify/
+  title: "OpenSSL 3.5 certificate verification"
+  checked: '2026-12-23'
+  expect:
+  - "certificate chain verification"
+  - "-verify_hostname"
 review:
   expert:
     by: ''
@@ -31,11 +37,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Preflight a payroll TLS certificate renewal
 A regional payroll provider receives a ticket that its staff portal shows a certificate warning after a planned certificate rotation. The listener presents a certificate, but the team has not yet established whether the problem is expiration, a hostname mismatch, or a missing issuer certificate. You will inspect the presented file and validate its chain before changing the service configuration.
+:::
 
-## What you need to know
+## Certificate identity, validity and trust chain
 
 ### A certificate is more than a date
 
@@ -66,7 +72,7 @@ A certificate rotation has at least three separate checks: the certificate ident
 | Chain trust | `openssl verify -CAfile roots.pem -untrusted intermediates.pem site.pem` | Whether this input can build to the supplied trust file |
 | Live service | A TLS client check after reload | What the listener currently presents to a client |
 
-## How it works in practice
+## Validate the renewed certificate in isolation
 
 The payroll team has three files: `portal-leaf.pem`, `issuer-chain.pem`, and the approved `org-roots.pem`. The ticket names `payroll.example.net`. Start with non-mutating inspection and note the exact path and fingerprint so the change record can distinguish the candidate file from the deployed one.
 
@@ -99,7 +105,14 @@ The command returns a nonzero status if the certificate expires within the reque
 
 Before a reload, compare the candidate's fingerprint with the approved deployment artifact and inspect the service configuration for the certificate and key paths. Use the daemon's documented validation and reload procedure. Afterward, query the live listener using the service hostname and verify the certificate it actually presents. If a reverse proxy terminates TLS, inspect that proxy's endpoint rather than an application backend that does not serve TLS. Record the observed fingerprint, time, hostname, verification trust source, and reload result in the ticket.
 
-## Common pitfalls
+The OpenSSL 3.5 verification command can apply the intended TLS server purpose and hostname during certificate path validation. Use the approved production trust roots as `-CAfile` and supply intermediate certificates as chain-building inputs through `-untrusted`. The example validates local certificate files for a documentation hostname. After installation, test the deployed endpoint from an authorized client to confirm the service presents the expected chain for that hostname.
+
+```console
+$ openssl verify -purpose sslserver -verify_hostname payroll.example.net \
+    -CAfile org-roots.pem -untrusted issuer-chain.pem portal-leaf.pem
+```
+
+## Incomplete host and trust checks
 
 - **Checking only the expiration date.** A current date range does not establish a hostname match or trusted chain. Perform all three checks.
 - **Treating a readable PEM file as valid.** Successful parsing only means OpenSSL decoded the input. Verify the chain and expected identity separately.
@@ -108,15 +121,15 @@ Before a reload, compare the candidate's fingerprint with the approved deploymen
 - **Confusing local validation with live state.** An offline file check cannot show what a running listener currently serves. Test after the controlled reload.
 - **Sharing a private key to debug a certificate.** Certificate inspection and chain verification do not require disclosure of the private key.
 
-## Exam focus
-
+:::exam-lens Read, compare and verify a certificate
 - Distinguish viewing certificate fields from verifying a certificate chain.
 - Use a hostname check to diagnose identity mismatch and date fields to investigate validity.
 - Explain the difference between trusted CA input and untrusted intermediate certificates.
 - Choose verification inputs deliberately and interpret a successful result within that trust context.
 - Confirm the running service's presented certificate after a configuration change.
+:::
 
-## Summary
+## Record identity and chain verification
 
 - `openssl x509` inspects certificate fields and can check host identity and expiry windows.
 - `openssl verify` validates a chain using explicitly selected trust inputs.

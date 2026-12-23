@@ -26,6 +26,11 @@ sources:
   expect:
   - The file fstab contains descriptive information
   - An entry swap denotes a file or partition
+- url: https://man7.org/linux/man-pages/man8/swapon.8.html#NOTES
+  title: "util-linux swapfile restrictions"
+  checked: '2026-12-23'
+  expect:
+  - "files will be rejected by swapon"
 review:
   expert:
     by: ''
@@ -37,11 +42,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Add limited swap capacity to an accounting host
 A small accounting server reports memory pressure during its month-end export. The team has approved a dedicated 2 GiB swap file on the root filesystem as temporary capacity while it schedules a RAM upgrade. You must initialize the file, activate it without rebooting, and ensure the next boot uses the same file.
+:::
 
-## What you need to know
+## Swap areas, activation and priorities
 
 ### Swap purpose and boundaries
 
@@ -78,7 +83,7 @@ Linux can use more than one swap area. The `pri=` option in fstab or a priority 
 | Temporary activation | Immediate test or incident response | Lost after reboot unless configured persistently |
 | fstab entry | Repeat activation at boot | Validate syntax and test with `swapon -a` |
 
-## How it works in practice
+## Check the backing file and running swap
 
 The administrator first checks that the proposed filesystem has room and that the path is not already in use. Commands below use a dedicated path and a 2 GiB size. They require root privileges. The `fallocate` method is commonly supported on suitable filesystems, but confirm local filesystem requirements before using it.
 
@@ -111,7 +116,13 @@ If activation reports an error, inspect the exact path and fstab fields, then co
 
 To remove the temporary capacity later, first determine whether the swap area is in use. Disable it, remove the fstab record, reload systemd configuration, and delete the backing file only after confirming the record is gone. The ordering avoids a later startup failure caused by a stale reference.
 
-## Common pitfalls
+The util-linux `swapon` manual notes that swap files containing holes are rejected. Some filesystems may interpret preallocated files as containing holes. On copy-on-write storage, use the filesystem-specific swapfile procedure or an approved swap device. Check the target filesystem type before choosing the method; a restrictive mode on the file solves a separate permissions problem. Specify the report columns when collecting evidence for the change.
+
+```console
+$ swapon --show=NAME,TYPE,SIZE,USED,PRIO
+```
+
+## Backing file layout and memory pressure
 
 - **Treating `mkswap` as activation.** It only prepares metadata; run `swapon` and verify active state.
 - **Writing over the wrong target.** Confirm the exact file or block device before initialization.
@@ -120,14 +131,14 @@ To remove the temporary capacity later, first determine whether the swap area is
 - **Assuming more swap fixes sustained pressure.** Check workload memory use and storage latency as well.
 - **Removing active swap blindly.** Check current use and available RAM before `swapoff`.
 
-## Exam focus
-
+:::exam-lens Initialize, activate and persist swap
 - Distinguish swap-area initialization from runtime activation.
 - Configure a persistent swap entry using the correct fstab fields.
 - Verify active swap with system tools after changing configuration.
 - Assess risk before disabling an area that may contain active pages.
+:::
 
-## Summary
+## Verify the active swap entry
 
 - Swap can be backed by a file or block device.
 - `mkswap` prepares an area, and `swapon` activates it.

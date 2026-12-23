@@ -21,6 +21,11 @@ sources:
   expect:
   - estimate file space usage
   - Summarize device usage of the set of FILEs
+- url: https://www.man7.org/linux/man-pages/man1/df.1.html#OPTIONS
+  title: "GNU df output fields"
+  checked: '2026-12-23'
+  expect:
+  - "field_list"
 review:
   expert:
     by: ''
@@ -32,11 +37,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Log writes fail on a full filesystem
 A monitoring server rejects new log files and reports that its root filesystem has no available space. The dashboard shows several large directories, but an operator is unsure whether the failure is caused by data blocks, inode exhaustion, deleted files still held open, or a full separate mount. The change ticket asks for a safe diagnosis and a cleanup plan that preserves audit evidence.
+:::
 
-## What you need to know
+## Block use, inode use and directory estimates
 
 ### Start with the filesystem that contains the failing path
 
@@ -62,7 +67,7 @@ Before deleting anything, identify ownership, retention requirements, and whethe
 
 Compare current usage with normal growth and recent deployments. A sudden change may indicate a loop, runaway debug logging, a failed rotation job, or a batch that generated unexpected files. Freeing space can restore service, but a durable response addresses the source and establishes monitoring or capacity controls.
 
-## How it works in practice
+## Find which filesystem is under pressure
 
 The monitoring server reports write failures under `/var/log/collector`. First check the filesystem that contains the exact path and then check inode availability:
 
@@ -99,7 +104,13 @@ When deleting approved files, prefer a narrow path and an age or retention rule 
 
 After recovery, confirm the application can create its expected files, check service logs for continued errors, and set an alert before the filesystem reaches the same threshold. If the event involved audit data, document its disposition and retention basis. A useful report states whether blocks or inodes were exhausted, which path or process caused the pressure, how service was restored, and what control will prevent recurrence.
 
-## Common pitfalls
+The GNU coreutils `df` manual supports choosing a fixed output column list for comparing multiple snapshots. Query the actual application path because an apparently similar path can reside on a different mount. The fields below distinguish block usage and inode availability in one report. A nearly full inode table can prevent a new file from being created even when many data blocks remain. Capture the same columns before and after any approved cleanup.
+
+```console
+$ df --output=source,pcent,iavail,itotal,target /var/log/collector
+```
+
+## Deleted open files and misleading totals
 
 - **Running `du /` before identifying the affected mount.** Start with `df` on the failing path, then search within that filesystem.
 - **Assuming free blocks mean files can be created.** Check inode availability with `df -i` when many small files are plausible.
@@ -108,15 +119,15 @@ After recovery, confirm the application can create its expected files, check ser
 - **Crossing into other filesystems during a scan.** Use a filesystem boundary option such as `du -x` when scoping an incident.
 - **Treating a one-time cleanup as the full fix.** Correct growth, rotation, or capacity planning and verify the service recovers.
 
-## Exam focus
-
+:::exam-lens Choose the right measurement
 - Use `df` on the failed path to identify its filesystem and available capacity.
 - Distinguish block exhaustion from inode exhaustion.
 - Use scoped `du` results to locate visible consumers without confusing them with filesystem totals.
 - Explain why deleted files held open by a process can keep space allocated.
 - Select cleanup actions that preserve service state and required records.
+:::
 
-## Summary
+## Verify recovered usable capacity
 
 - `df` reports filesystem usage, while `du` estimates visible directory consumption.
 - A full inode table can prevent file creation even when blocks remain.

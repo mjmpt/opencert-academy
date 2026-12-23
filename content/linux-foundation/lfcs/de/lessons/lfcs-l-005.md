@@ -7,11 +7,11 @@ summary: Start-, Kernel-, Hardware- und Dateisystemfehler beurteilen, Beweise si
   wählen.
 ---
 
-## Szenario
-
+:::brief Bootfehler mit Datenträger-Zeitüberschreitungen
 Ein regionaler Lebensmittelhändler meldet, dass sein Inventarserver über Nacht zweimal neu gestartet wurde und nun während des Starts hängen bleibt. Der Speichercontroller hat Zeitüberschreitungen protokolliert, während die Konsole eine Anforderung zur Dateisystemprüfung und einen früheren Kernel-Oops anzeigt. Der diensthabende Administrator muss den Betrieb wiederherstellen, Beweise sichern und Schreibvorgänge auf einer möglicherweise ausfallenden Festplatte vermeiden.
+:::
 
-## Was Sie wissen müssen
+## Belege zu Bootvorgang, Dateisystem und Kernel
 
 ### Den Fehler einordnen, bevor Sie eine Reparatur wählen
 
@@ -37,7 +37,7 @@ Die Kernel-Dokumentation beschreibt Panic-Steuerungen unter `/proc/sys/kernel`. 
 
 Bevor Sie Panic-Einstellungen ändern, müssen Sie wissen, wie der Host ein Abbild erfasst und den Betrieb wieder aufnimmt. Notieren Sie den aktuellen Wert und jede Änderung. Eine persistente sysctl-Konfiguration ist von einem vorübergehenden Schreibvorgang nach `/proc/sys` getrennt. Eine Taint-Kennzeichnung kann helfen, die bei einem Kernelproblem vorliegenden Bedingungen zu erklären. Werten Sie sie jedoch zusammen mit dem Startprotokoll und dem Verlauf der Plattform aus.
 
-## So funktioniert es in der Praxis
+## Journal des installierten Systems aus der Rettungsumgebung lesen
 
 Der Server des Händlers ist über seine Verwaltungskonsole noch erreichbar, aber die Anwendung ist ausgefallen. Der Administrator notiert zuerst den angezeigten Fehler und prüft die externe Speicherwarnung. Die Konsole meldet eine E/A-Zeitüberschreitung auf der virtuellen Festplatte, die das Root-Dateisystem enthält. Diese Erkenntnis ändert den Plan: Erzwingen Sie nicht wiederholt normale Starts und führen Sie keine Reparaturwerkzeuge auf einem eingehängten Volume aus.
 
@@ -72,7 +72,13 @@ Die Werte helfen, das Verhalten zu erklären, bestimmen aber nicht selbstständi
 | Panic und automatischer Neustart | Kernel-Fehlerrichtlinie und Absturzerfassung | Protokolle und Panic-Einstellungen prüfen, Umgang mit dem Speicherabbild verifizieren |
 | Dateisystemprüfprogramm meldet Metadatenschäden | Dateisystemzustand, möglicherweise als Folge eines Hardwarefehlers | Offline nach Backup und Prüfung des Speicherzustands reparieren |
 
-## Häufige Fehler
+Die Rettungsumgebung besitzt ein eigenes Journal. Nach Stabilisierung des Datenträgers und Einhängen des installierten Systems unter `/mnt/recovered` kann systemd 257 das dauerhafte Journal dieses Systems mit `--root=` lesen. Liste zuerst die verfügbaren Bootvorgänge auf und wähle daraus die gewünschte Boot-ID. Im Journal eines anderen Rechners wählt `-b -1` den Bootvorgang vor dem zuletzt erfassten. Damit kann der gesuchte Fehler übergangen werden. Wurde der Bootvorgang nie dauerhaft ins Journal geschrieben, nutze zuvor erfasste Konsolenausgaben oder externe Protokolle. Das Beispiel liest nur die Bootliste der eingehängten Kopie. Einhängen und dateisystemspezifische Vorkehrungen gehören in den Wiederherstellungsplan.
+
+```console
+$ sudo journalctl --root=/mnt/recovered --list-boots
+```
+
+## Risiken für Daten und Diagnosebelege
 
 - **Reparatur auf einem eingehängten Dateisystem ausführen.** Prüfen Sie den Einhängezustand und verwenden Sie das unterstützte Offline-Verfahren des Dateisystems.
 - **Eine Dateisystemwarnung als eigentliche Ursache behandeln.** Prüfen Sie zuerst Gerät, Controller und Speicherdienst auf zugrunde liegende Fehler.
@@ -81,15 +87,15 @@ Die Werte helfen, das Verhalten zu erklären, bestimmen aber nicht selbstständi
 - **Das Panic-Verhalten ändern, ohne die Absturzerfassung zu prüfen.** Eine kürzere Neustartverzögerung kann nützliche Beweise verwerfen, während unbegrenztes Warten einen Ausfall verlängern kann.
 - **Einen erfolgreichen Start als abgeschlossene Reparatur betrachten.** Überprüfen Sie nach Wiederaufnahme des Betriebs Daten, Protokolle, Hardwarezustand und erneutes Auftreten.
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Reihenfolge der Wiederherstellung und Datenschutz
 - Einen Oops von einem Panic unterscheiden und benennen, welche Beweise jeweils zurückbleiben.
 - Eine Wiederherstellungsumgebung auswählen, wenn das installierte Betriebssystem sich nicht sicher selbst reparieren kann.
 - Geräteidentität und Einhängezustand vor der Dateisystemwartung prüfen.
 - Ein Dateisystemsymptom von einer Ursache in der Hardware oder im Speicherpfad unterscheiden.
 - Erklären, wie Panic-Einstellungen das Neustartverhalten beeinflussen, ohne sie mit einer Reparatur zu verwechseln.
+:::
 
-## Zusammenfassung
+## Bootstörung abschließen
 
 - Ordnen Sie den Fehler ein und sichern Sie Protokolle, bevor Sie Änderungen am Host vornehmen.
 - Schützen Sie ein ausfallendes Speichergerät, bevor Sie eine Dateisystemreparatur versuchen.

@@ -6,11 +6,11 @@ title: 构建并排查 systemd 服务
 summary: 创建服务单元、激活服务，并通过 systemd 状态和 journal 输出追踪启动故障。
 ---
 
-## 场景
-
+:::brief 将库存接收程序交由服务管理
 一家区域食品配送商在 Linux 服务器上运行一个小型库存接收程序。操作员从 shell 启动时，该程序可以正常工作，但重启后不会自动运行，而且会话关闭后错误输出也会消失。运维工单要求将其配置为受管理的服务，提供清晰的启动结果和有用的故障证据。
+:::
 
-## 需要了解的知识
+## 服务类型、启动和安装
 
 服务单元描述 systemd 如何启动和监管进程。单元文件会指定可执行文件、必要时指定其工作目录和运行身份、依赖项，以及进程退出后的行为。对于在前台持续运行的常规程序，`Type=exec` 很有用，因为如果执行二进制文件本身失败，systemd 会报告启动失败。`Type=simple` 会在进程启动后立即将其视为已启动，此时 systemd 尚未确认 `execve()` 调用成功。只有当程序实现了通知协议时，才使用能够感知就绪状态的类型。自行派生的守护进程可能需要 `Type=forking`，但前台模式通常更易于监管。
 
@@ -28,7 +28,7 @@ Systemd 不会将 `ExecStart=` 解释为 shell 命令行。它会解析参数并
 | 检查状态 | 查看已加载状态和近期状态 | `systemctl status inventory-receiver.service` |
 | 读取单元日志 | 检查服务消息 | `journalctl -u inventory-receiver.service` |
 
-## 实际操作
+## 验证并运行接收服务单元
 
 接收程序安装在 `/opt/inventory/bin/receiver`，从 `/var/lib/inventory/incoming` 读取文件，并以专用的 `inventory` 账户运行。软件包管理员已创建该账户，并授予其访问数据目录的权限。本地单元文件可按如下方式编写：
 
@@ -66,7 +66,38 @@ sudo journalctl -u inventory-receiver.service -b --no-pager
 
 如果服务因反复故障触及启动限制，`systemctl reset-failed inventory-receiver.service` 会清除已记录的失败状态和启动速率计数器，但不会修复故障原因。应先修正二进制文件路径、配置、权限或依赖项，然后再重置并启动服务。使用 `systemctl disable` 可取消开机启用。禁用服务不会停止当前正在运行的服务，除非同时使用 `--now`。
 
-## 常见问题
+systemd 257 文档介绍了安装前检查单元文件的 `systemd-analyze verify`。它可以标记未知指令、无法解析的必需单元，以及缺失或不可执行的命令。在已准备接收程序可执行文件和单元依赖的代表性测试主机上运行。随后用服务配置的账户测试实际服务，因为解析文件无法验证接收目录访问权限或样本文件处理能力。将模拟的预检错误与上方的 `ExecStart=` 路径比较。
+
+```oca-lab
+{
+  "id": "lfcs-025-inventory",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "发现缺失的 ExecStart 可执行文件",
+  "prompt": "模拟缺少可执行文件的测试配置。不会安装或启动任何服务单元。",
+  "promptText": "[learner@inventory ~]$",
+  "hostTitle": "learner@inventory:~",
+  "envBadge": "模拟",
+  "welcome": "模拟缺少可执行文件的测试配置。不会安装或启动任何服务单元。",
+  "tasks": [
+    {
+      "id": "verify-unit",
+      "prompt": "对本地副本运行单元预检。",
+      "hint": "使用 systemd-analyze verify ./inventory-receiver.service。",
+      "accept": [
+        "^systemd\\-analyze\\s+verify\\s+\\./inventory\\-receiver\\.service$"
+      ]
+    }
+  ],
+  "scripts": {
+    "systemd-analyze": {
+      "stderr": "inventory-receiver.service: Command /opt/inventory/bin/receiver is not executable: No such file or directory"
+    }
+  }
+}
+```
+
+## 执行语法与重启限制
 
 - **忘记 `daemon-reload`。** 管理器可能会继续使用之前加载的定义。每次更改单元文件后都要重新加载。
 - **混淆启用和启动。** 启用影响未来启动时的激活。启动请求当前立即激活。如果两者都需要，请使用 `enable --now`。
@@ -75,14 +106,14 @@ sudo journalctl -u inventory-receiver.service -b --no-pager
 - **未检查日志就设置自动重启。** 重启循环可能会掩盖最初的有效错误，并触发速率限制。重试前先检查首次故障。
 - **将 `After=` 当作依赖项。** 只有当两个单元都在事务中时，排序才会控制执行顺序。需要依赖关系时，应另外添加依赖项。
 
-## 考试重点
-
+:::exam-lens 单元加载和应用就绪
 - 区分单元安装、管理器重新加载、立即启动和开机启用。
 - 根据应用程序是否在前台运行、自行派生或报告就绪状态来选择服务类型。
 - 使用状态信息和按单元筛选的 journal 输出定位启动错误。
 - 了解重启策略有助于从故障中恢复，但无法修复损坏的可执行文件、权限问题或配置错误。
+:::
 
-## 总结
+## 记录服务单元与应用证据
 
 - systemd 服务单元指定进程的启动方式，以及管理器如何跟踪进程。
 - `daemon-reload` 会读取已更改的定义；`start` 和 `enable` 的作用不同。

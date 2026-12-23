@@ -31,11 +31,11 @@ status: draft
 exam_version: No version identifier published on the current official pages checked
 ---
 
-## Scenario
-
+:::brief Backups slow down a storage host
 A regional payroll service reports slow exports during the morning close. The virtual machine has two block devices, one for the operating system and one for database files. The on-call administrator needs to identify which device is busy and whether the pressure continues before requesting a storage change.
+:::
 
-## What you need to know
+## Block counters, latency and interval samples
 
 ### Observe rates, not just totals
 
@@ -68,7 +68,7 @@ The kernel documentation explains the fields and cautions that counters are upda
 | `/sys/block/DEVICE/stat` | Monitoring a small known set of devices | Reading many files adds per-device overhead |
 | Application latency metrics | Confirming user-visible impact | Does not by itself identify the block device |
 
-## How it works in practice
+## Collect I/O evidence during the backup
 
 First map mounted filesystems to block devices. If the database path is a logical volume, inspect the device stack before choosing which layer to monitor. Then take an interval sample during the report window:
 
@@ -87,7 +87,13 @@ During a change review, state the observation precisely: “Between 09:14 and 09
 
 Keep the observation read-only while diagnosing. Avoid running synthetic write benchmarks on a production filesystem to reproduce a complaint. A benchmark can add load, alter caches, and interfere with the workload being measured. First use existing counters and application traces. If a controlled benchmark is required, schedule it in a maintenance window, agree on a safe test target, and obtain approval from the service owner.
 
-## Common pitfalls
+The sysstat `iostat` manual documents `-y` to omit the first, since-boot report when sampling multiple records at intervals. Use it when the question concerns the next short window rather than historical activity, and retain the sample time and device identity alongside the report. An increase in `await` includes queueing and service time. Compare it with the application's timings from the same window and use a quiet-period run as a baseline.
+
+```console
+$ iostat -yxz 2 6
+```
+
+## Averages, utilization and device stacking
 
 - **Reading cumulative totals as current rates.** Compare timed samples or use interval output.
 - **Using only the first `iostat` report.** Treat it as a since-boot view and inspect later intervals.
@@ -96,14 +102,14 @@ Keep the observation read-only while diagnosing. Avoid running synthetic write b
 - **Ignoring resets after a device reattach.** Detect a lower counter and start a fresh baseline.
 - **Declaring a hardware fault from correlation alone.** Confirm the storage path and application evidence before escalation.
 
-## Exam focus
-
+:::exam-lens Explain what each statistic measures
 - Locate kernel block statistics and identify an interval-oriented reporting tool.
 - Compare operations, throughput, queue, wait time, and utilization as related signals.
 - Explain why cumulative counters need a timestamped baseline.
 - Choose the device layer that matches the storage path under investigation.
+:::
 
-## Summary
+## Tie disk measurements to requests
 
 - Kernel block statistics are available through `/proc/diskstats` and sysfs.
 - Interval measurements show current behavior more clearly than lifetime totals.
