@@ -41,7 +41,7 @@ summary: "검색 청킹 이상을 진단하고, 지식 기반 쿼리를 테스�
 
 로그는 CloudWatch Logs, Amazon S3, 또는 둘 다에 게시할 수 있으며, 대상은 같은 계정과 리전에 있어야 합니다. CloudWatch Logs 이벤트와 S3 gzip 압축 JSON 배치는 최대 100 KB의 JSON 본문을 인라인으로 저장합니다. 이미지 같은 바이너리 페이로드나 100 KB를 넘는 JSON 본문은 S3 데이터 접두사 아래 별도 객체로 업로드되고, 로그 항목에 참조가 남습니다. S3 버킷은 `bedrock.amazonaws.com`에 대한 버킷 정책(`s3:PutObject`, 그리고 SSE-KMS를 사용하는 경우 `kms:GenerateDataKey`)이 적용되도록 ACL을 비활성화해야 하며, CloudWatch Logs에는 `logs:CreateLogStream`과 `logs:PutLogEvents`를 부여하는 서비스 역할이 필요합니다.
 
-모든 `ModelInvocationLog` 레코드(`schemaVersion` `"1.0"`)에는 `timestamp`, `requestId`, `operation`, `modelId`, `identity.arn`, 호출자가 제공한 선택적 `requestMetadata`, `input.inputBodyJson`, `input.inputTokenCount`, `output.outputBodyJson`, `output.outputTokenCount`가 포함됩니다. CloudWatch Logs Insights로 쿼리하거나(`identity.arn`으로 그룹화하거나 토큰 수로 필터링), Amazon Athena와 S3 Select로 S3 객체를 분석하면, 잘못된 형식의 프롬프트, 누락된 맥락, 예상치 못한 호출자 트래픽을 드러낼 수 있습니다.
+모든 `ModelInvocationLog` 레코드(`schemaVersion` `"1.0"`)에는 `timestamp`, `requestId`, `operation`, `modelId`, `identity.arn`, 호출자가 제공한 선택적 `requestMetadata`, `input.inputBodyJson`, `input.inputTokenCount`, `output.outputBodyJson`, `output.outputTokenCount`가 포함됩니다. CloudWatch Logs Insights로 쿼리하거나(`identity.arn`으로 그룹화하거나 토큰 수로 필터링), Amazon Athena로 S3 객체를 분석하면, 잘못된 형식의 프롬프트, 누락된 맥락, 예상치 못한 호출자 트래픽을 드러낼 수 있습니다.
 
 ## 실무 작동 방식
 

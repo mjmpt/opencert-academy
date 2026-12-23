@@ -43,7 +43,7 @@ Eine Anwaltskanzlei löst ihren Serverraum auf. Sie speichert eingescannte Vertr
 
 ### Amazon EBS und Instance Store
 
-**Amazon Elastic Block Store (Amazon EBS)** stellt Blockspeicher-Volumes für EC2-Instances bereit. Ein Volume liegt in einer Availability Zone und wird an eine Instance in dieser Zone angehängt. Es behält seine Daten, wenn die Instance gestoppt wird. **Snapshots** sind zeitpunktbezogene Backups eines Volumes, die von AWS gespeichert werden und die Sie in andere Regionen kopieren können. Volume-Typen unterscheiden sich in Leistung und Preis, von General-Purpose-SSD bis zu Provisioned-IOPS-SSD für anspruchsvolle Datenbanken.
+**Amazon Elastic Block Store (Amazon EBS)** stellt Blockspeicher-Volumes für EC2-Instances bereit. Ein Single-AZ-Volume wird an eine EC2-Instance in derselben Availability Zone angehängt. EBS Multi-AZ repliziert unterstützte gp3- und io2-Volumes synchron in eine zweite Zone derselben Region. Die Standby-Replik bedient erst nach dem Failover Lese- und Schreibzugriffe. Es behält seine Daten, wenn die Instance gestoppt wird. **Snapshots** sind zeitpunktbezogene Backups eines Volumes, die von AWS gespeichert werden und die Sie in andere Regionen kopieren können. Volume-Typen unterscheiden sich in Leistung und Preis, von General-Purpose-SSD bis zu Provisioned-IOPS-SSD für anspruchsvolle Datenbanken.
 
 **Instance Store** ist temporärer Speicher, der physisch mit dem Host verbunden ist. Seine Daten gehen verloren, wenn die Instance gestoppt oder beendet wird. Verwenden Sie ihn nur für Caches und temporäre Arbeitsdaten.
 

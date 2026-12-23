@@ -22,7 +22,7 @@ summary: "如何借助 Amazon Bedrock 模型调用日志、CloudTrail 管理事�
 - **权限与加密**：S3 存储桶必须禁用存储桶 ACL，并授予 `bedrock.amazonaws.com` 带有 `aws:SourceAccount` 和 `aws:SourceArn` 条件的 `s3:PutObject` 权限（若使用 SSE-KMS，还需对 KMS 密钥授予 `kms:GenerateDataKey`）。CloudWatch Logs 则需要一个由 `bedrock.amazonaws.com` 信任的 IAM 角色，并具备 `logs:CreateLogStream` 和 `logs:PutLogEvents` 权限。
 - **模态选择与 100 KB 负载拆分**：您可以选择要记录的模态（`Text`、`Image`、`Embedding`、`Video`）。CloudWatch Logs 和 S3 都会在每条 `ModelInvocationLog` 条目中以内联 JSON 形式保存最多 100 KB 的正文；二进制负载（例如图像）以及超过 100 KB 的 JSON 正文，则会作为独立对象上传至 S3 的 `data` 前缀下。因此，大型数据或二进制图像输出必须使用 S3 作为目的地。
 
-每条日志条目都遵循 `ModelInvocationLog` JSON 架构，包含 `timestamp`、`accountId`、`region`、`requestId`、`operation`、`modelId`、`identity.arn`（自动填充的 IAM 或 STS 调用方 ARN）、`input.inputBodyJson`、`input.inputTokenCount`、`output.outputBodyJson`、`output.outputTokenCount`，以及可选的调用方自定义 `requestMetadata` 键值对。您可以在 CloudWatch Logs Insights 中直接查询日志（按 `identity.arn` 分组），也可以使用 Amazon Athena、S3 Select 或 AWS Glue ETL 查询经过 gzip 压缩的 S3 JSON 批次。
+每条日志条目都遵循 `ModelInvocationLog` JSON 架构，包含 `timestamp`、`accountId`、`region`、`requestId`、`operation`、`modelId`、`identity.arn`（自动填充的 IAM 或 STS 调用方 ARN）、`input.inputBodyJson`、`input.inputTokenCount`、`output.outputBodyJson`、`output.outputTokenCount`，以及可选的调用方自定义 `requestMetadata` 键值对。您可以在 CloudWatch Logs Insights 中直接查询日志（按 `identity.arn` 分组），也可以使用 Amazon Athena 或 AWS Glue ETL 查询经过 gzip 压缩的 S3 JSON 批次。
 
 ### CloudTrail 管理事件、数据事件与流式补全事件
 

@@ -65,7 +65,7 @@ Model invocation logging is disabled by default. Once enabled via the console or
 
 Logs can publish to CloudWatch Logs, Amazon S3, or both, provided the destinations reside in the same account and Region. CloudWatch Logs events and S3 gzipped JSON batches store JSON bodies up to 100 KB inline; binary payloads such as images or JSON bodies over 100 KB are uploaded as separate objects under the S3 data prefix with a reference in the log entry. S3 buckets require ACLs disabled so the bucket policy for `bedrock.amazonaws.com` (`s3:PutObject`, plus `kms:GenerateDataKey` when using SSE-KMS) takes effect, while CloudWatch Logs requires a service role granting `logs:CreateLogStream` and `logs:PutLogEvents`.
 
-Every `ModelInvocationLog` record (`schemaVersion` `"1.0"`) includes `timestamp`, `requestId`, `operation`, `modelId`, `identity.arn`, optional caller-supplied `requestMetadata`, `input.inputBodyJson`, `input.inputTokenCount`, `output.outputBodyJson`, and `output.outputTokenCount`. Querying CloudWatch Logs Insights (grouping by `identity.arn` or filtering on token counts) or analyzing S3 objects with Amazon Athena and S3 Select exposes malformed prompts, missing context, or unexpected caller traffic.
+Every `ModelInvocationLog` record (`schemaVersion` `"1.0"`) includes `timestamp`, `requestId`, `operation`, `modelId`, `identity.arn`, optional caller-supplied `requestMetadata`, `input.inputBodyJson`, `input.inputTokenCount`, `output.outputBodyJson`, and `output.outputTokenCount`. Querying CloudWatch Logs Insights (grouping by `identity.arn` or filtering on token counts) or analyzing S3 objects with Amazon Athena exposes malformed prompts, missing context, or unexpected caller traffic.
 
 ## How it works in practice
 

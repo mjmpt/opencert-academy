@@ -41,7 +41,7 @@ Amazon Bedrock 上で顧客向けのナレッジベースアシスタントを�
 
 ログは、保存先が同じアカウントと同じリージョンにあれば、CloudWatch Logs、Amazon S3、またはその両方に発行できます。CloudWatch Logs のイベントと S3 の gzip 圧縮された JSON のバッチは、最大 100 KB の JSON 本文をインラインで保存します。画像などのバイナリのペイロードや、100 KB を超える JSON 本文は、S3 の data プレフィックスの下に個別のオブジェクトとしてアップロードされ、ログのエントリにその参照が記録されます。S3 バケットでは、`bedrock.amazonaws.com` 向けのバケットポリシー（`s3:PutObject`、および SSE-KMS を使う場合は `kms:GenerateDataKey`）が有効になるように、ACL を無効にする必要があります。一方、CloudWatch Logs では、`logs:CreateLogStream` と `logs:PutLogEvents` を付与するサービスロールが必要です。
 
-すべての `ModelInvocationLog` のレコード（`schemaVersion` は `"1.0"`）には、`timestamp`、`requestId`、`operation`、`modelId`、`identity.arn`、呼び出し側が指定する任意の `requestMetadata`、`input.inputBodyJson`、`input.inputTokenCount`、`output.outputBodyJson`、`output.outputTokenCount` が含まれます。CloudWatch Logs Insights でクエリを実行（`identity.arn` でグループ化する、またはトークン数でフィルタリングする）するか、Amazon Athena と S3 Select で S3 のオブジェクトを分析すると、不正な形式のプロンプト、欠けているコンテキスト、想定外の呼び出し元のトラフィックが明らかになります。
+すべての `ModelInvocationLog` のレコード（`schemaVersion` は `"1.0"`）には、`timestamp`、`requestId`、`operation`、`modelId`、`identity.arn`、呼び出し側が指定する任意の `requestMetadata`、`input.inputBodyJson`、`input.inputTokenCount`、`output.outputBodyJson`、`output.outputTokenCount` が含まれます。CloudWatch Logs Insights でクエリを実行（`identity.arn` でグループ化する、またはトークン数でフィルタリングする）するか、Amazon Athena で S3 のオブジェクトを分析すると、不正な形式のプロンプト、欠けているコンテキスト、想定外の呼び出し元のトラフィックが明らかになります。
 
 ## 実際の仕組み
 

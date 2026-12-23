@@ -43,7 +43,7 @@ Les règles **S3 Lifecycle** déplacent les objets vers des classes moins chère
 
 ### Amazon EBS et stockage d'instance
 
-**Amazon Elastic Block Store (Amazon EBS)** fournit des volumes de stockage par blocs pour les instances EC2. Un volume réside dans une zone de disponibilité et se rattache à une instance de cette zone. Il conserve ses données lorsque l'instance s'arrête. Les **instantanés** sont des sauvegardes ponctuelles d'un volume, stockées par AWS, que vous pouvez copier vers d'autres Régions. Les types de volumes diffèrent par leurs performances et leur prix, du SSD à usage général au SSD à IOPS provisionnées pour les bases de données exigeantes.
+**Amazon Elastic Block Store (Amazon EBS)** fournit des volumes de stockage par blocs pour les instances EC2. Un volume Single-AZ se rattache à une instance EC2 dans la même zone de disponibilité. EBS Multi-AZ réplique de façon synchrone les volumes gp3 et io2 compatibles vers une deuxième zone de la même Région. La réplique de secours ne traite les lectures et écritures qu'après le basculement. Il conserve ses données lorsque l'instance s'arrête. Les **instantanés** sont des sauvegardes ponctuelles d'un volume, stockées par AWS, que vous pouvez copier vers d'autres Régions. Les types de volumes diffèrent par leurs performances et leur prix, du SSD à usage général au SSD à IOPS provisionnées pour les bases de données exigeantes.
 
 Le **stockage d'instance** est un disque temporaire attaché physiquement à l'hôte. Ses données sont perdues lorsque l'instance s'arrête ou est résiliée. Réservez-le aux caches et aux données de travail temporaires.
 

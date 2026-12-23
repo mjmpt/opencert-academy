@@ -22,7 +22,7 @@ summary: "Bedrock のモデル呼び出しログ、CloudTrail の管理イベン
 - **権限と暗号化**: S3 バケットではバケット ACL を無効にし、`aws:SourceAccount` と `aws:SourceArn` の条件で範囲を絞ったうえで、`bedrock.amazonaws.com` に `s3:PutObject` を付与する必要があります（SSE-KMS を使用する場合は、KMS キーに対する `kms:GenerateDataKey` も必要です）。CloudWatch Logs では、`bedrock.amazonaws.com` を信頼する IAM ロールと、`logs:CreateLogStream` および `logs:PutLogEvents` の権限が必要です。
 - **モダリティの選択と 100 KB のペイロード分割**: 記録するモダリティ（`Text`、`Image`、`Embedding`、`Video`）を選択します。CloudWatch Logs と S3 のどちらも、各 `ModelInvocationLog` エントリ内に最大 100 KB の JSON 本文をインラインで保存します。バイナリペイロード（画像など）と、100 KB を超える JSON 本文は、S3 の `data` プレフィックス配下に個別のオブジェクトとして保存されます（そのため、大きなデータやバイナリの画像出力には S3 の保存先が必要です）。
 
-各ログエントリは `ModelInvocationLog` の JSON スキーマに従い、`timestamp`、`accountId`、`region`、`requestId`、`operation`、`modelId`、`identity.arn`（IAM または STS の呼び出し元 ARN が自動的に設定されます）、`input.inputBodyJson`、`input.inputTokenCount`、`output.outputBodyJson`、`output.outputTokenCount`、および任意で呼び出し側が指定する `requestMetadata` のキーと値のペアを記録します。ログは CloudWatch Logs Insights で直接クエリできます（`identity.arn` でグループ化できます）。また、gzip 圧縮された S3 の JSON バッチは、Amazon Athena、S3 Select、AWS Glue ETL を使ってクエリできます。
+各ログエントリは `ModelInvocationLog` の JSON スキーマに従い、`timestamp`、`accountId`、`region`、`requestId`、`operation`、`modelId`、`identity.arn`（IAM または STS の呼び出し元 ARN が自動的に設定されます）、`input.inputBodyJson`、`input.inputTokenCount`、`output.outputBodyJson`、`output.outputTokenCount`、および任意で呼び出し側が指定する `requestMetadata` のキーと値のペアを記録します。ログは CloudWatch Logs Insights で直接クエリできます（`identity.arn` でグループ化できます）。また、gzip 圧縮された S3 の JSON バッチは、Amazon Athena や AWS Glue ETL を使ってクエリできます。
 
 ### CloudTrail の管理イベント、データイベント、ストリーム完了イベント
 

@@ -43,7 +43,7 @@ Le regole di **S3 Lifecycle** spostano gli oggetti in classi meno costose man ma
 
 ### Amazon EBS e instance store
 
-**Amazon Elastic Block Store (Amazon EBS)** fornisce volumi di storage a blocchi per le istanze EC2. Un volume risiede in una Availability Zone e si collega a un'istanza di quella zona. Mantiene i suoi dati quando l'istanza si arresta. Gli **snapshot** sono backup di un volume in un dato momento, memorizzati da AWS, che si possono copiare in altre Regioni. I tipi di volume differiscono per prestazioni e prezzo, da SSD per uso generico a SSD con IOPS provisionati per database esigenti.
+**Amazon Elastic Block Store (Amazon EBS)** fornisce volumi di storage a blocchi per le istanze EC2. Un volume Single-AZ si collega a un'istanza EC2 nella stessa Availability Zone. EBS Multi-AZ replica in modo sincrono i volumi gp3 e io2 compatibili verso una seconda zona della stessa Regione. La replica di standby gestisce letture e scritture dopo il failover. Mantiene i suoi dati quando l'istanza si arresta. Gli **snapshot** sono backup di un volume in un dato momento, memorizzati da AWS, che si possono copiare in altre Regioni. I tipi di volume differiscono per prestazioni e prezzo, da SSD per uso generico a SSD con IOPS provisionati per database esigenti.
 
 **Instance store** è un disco temporaneo collegato fisicamente all'host. I suoi dati si perdono quando l'istanza si arresta o viene terminata. Va usato solo per cache e dati temporanei.
 

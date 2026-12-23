@@ -42,7 +42,7 @@ Las reglas de **S3 Lifecycle** mueven los objetos a clases más baratas a medida
 
 ### Amazon EBS y almacenamiento de instancia
 
-**Amazon Elastic Block Store (Amazon EBS)** proporciona volúmenes de almacenamiento de bloques para instancias EC2. Un volumen vive en una zona de disponibilidad y se conecta a una instancia de esa zona. Conserva sus datos cuando la instancia se detiene. Las **instantáneas (snapshots)** son copias de seguridad de un volumen en un momento dado, guardadas por AWS, que puede copiar a otras Regiones. Los tipos de volumen difieren en rendimiento y precio, desde SSD de uso general hasta SSD de IOPS aprovisionadas para bases de datos exigentes.
+**Amazon Elastic Block Store (Amazon EBS)** proporciona volúmenes de almacenamiento de bloques para instancias EC2. Un volumen Single-AZ se conecta a una instancia EC2 en la misma zona de disponibilidad. EBS Multi-AZ replica de forma síncrona los volúmenes gp3 e io2 compatibles en otra zona de la misma Región. La réplica en espera admite lecturas y escrituras después de la conmutación por error. Conserva sus datos cuando la instancia se detiene. Las **instantáneas (snapshots)** son copias de seguridad de un volumen en un momento dado, guardadas por AWS, que puede copiar a otras Regiones. Los tipos de volumen difieren en rendimiento y precio, desde SSD de uso general hasta SSD de IOPS aprovisionadas para bases de datos exigentes.
 
 El **almacenamiento de instancia (instance store)** es un disco temporal conectado físicamente al host. Sus datos se pierden cuando la instancia se detiene o termina. Úselo solo para cachés y datos temporales.
 

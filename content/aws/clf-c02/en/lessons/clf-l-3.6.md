@@ -20,6 +20,10 @@ sources:
     title: "What is Amazon EBS? (AWS documentation)"
     checked: 2026-11-24
     expect: ["block storage"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes (AWS documentation)"
+    checked: 2026-12-23
+    expect: ["synchronously replicates", "standby replica"]
   - url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
     title: "What is Amazon Elastic File System? (AWS documentation)"
     checked: 2026-11-24
@@ -51,12 +55,14 @@ A law firm closing its server room needs four storage patterns plus centralized 
 | Storage category | AWS Service | Protocol / attachment | Persistence & Multi-AZ scope | Law-firm fit |
 |---|---|---|---|---|
 | **Object** | **Amazon S3** | HTTPS API (flat buckets + object keys) | Ultra-high durability across multiple AZs (except One Zone classes) | Scanned contracts, backups, data lakes, static sites |
-| **Block (Persistent)** | **Amazon EBS** | Attached volume to EC2 instance in the **same AZ** | Persists across EC2 stop/start; point-in-time **snapshots** copy across Regions | EC2 document database disk (`gp3` SSD) |
+| **Block (Persistent)** | **Amazon EBS** | A single-AZ volume attaches to EC2 in that AZ | Persists across EC2 stop/start. Point-in-time snapshots can be copied to another Region. | EC2 document database disk (`gp3` SSD) |
 | **Block (Ephemeral)** | **EC2 Instance Store** | Physically attached host NVMe/SSD | **Temporary**: data lost on stop/terminate | Scratch space and disposable caches only |
 | **File (Linux NFS)** | **Amazon EFS** | Serverless elastic **NFS** file system | Mounted simultaneously by many Linux instances across multiple AZs | Shared Linux web/app content |
 | **File (Windows / Specialized)** | **Amazon FSx** | **FSx for Windows File Server (SMB + AD)**, FSx for Lustre (HPC), NetApp ONTAP, OpenZFS | Managed Multi-AZ file systems | Windows shared drives preserving native AD NTFS permissions |
 | **Hybrid Cache** | **AWS Storage Gateway** | **Amazon S3 File Gateway** exposes S3 buckets as local SMB/NFS shares with hot-file cache | Bridges on-premises offices to S3 | Branch offices over slow links |
 | **Central Backup** | **AWS Backup** | Unified tag-driven **backup plans** & vaults across EBS, EFS, FSx, RDS, DynamoDB, S3 | Automated cross-Region / cross-account recovery points | Daily backup policy on `backup=daily` tag |
+
+When evaluating failover, distinguish single-AZ EBS from [EBS Multi-AZ volumes](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html). Supported `gp3` and `io2` Multi-AZ volumes replicate synchronously to a standby in a second Availability Zone in the same Region. The standby cannot serve reads or writes until failover. For an application that needs many Linux clients across zones to use the same files at the same time, evaluate Regional Amazon EFS as a shared file system.
 
 ## Choosing the right Amazon S3 Storage Class
 
@@ -110,7 +116,7 @@ aws s3api put-bucket-lifecycle-configuration \
 :::
 
 :::exam-lens CLF-C02 Domain 3 (clf-3.6) checkpoints
-- Separate **Object (S3)**, **Block (EBS persistent per-AZ vs Instance Store temporary)**, and **File (EFS Linux NFS vs FSx for Windows SMB/AD)**.
+- Distinguish S3 object storage, EBS persistent block storage, EC2 Instance Store temporary storage, and shared file systems such as Amazon EFS and Amazon FSx for Windows File Server.
 - Master **S3 Storage Classes**: **Intelligent-Tiering** (unknown/changing access), **One Zone-IA** (re-creatable), **Glacier Instant** (ms archive), **Glacier Flexible** (min to hrs), **Glacier Deep Archive** (lowest cost, hours).
 - Know **S3 Lifecycle** (transitions + expiration), **AWS Storage Gateway / S3 File Gateway** (hybrid on-prem cache to S3), and **AWS Backup** (centralized cross-service backup plans).
 :::

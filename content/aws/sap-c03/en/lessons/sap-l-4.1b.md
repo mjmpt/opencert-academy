@@ -24,6 +24,10 @@ sources:
     title: "What is Snowball Edge (AWS Snowball Edge Developer Guide)"
     checked: 2026-12-10
     expect: ["snowball edge"]
+  - url: https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html
+    title: "AWS Snowball Edge availability change"
+    checked: 2026-12-23
+    expect: ["no longer available to new customers", "Data Transfer Terminal"]
   - url: https://aws.amazon.com/data-transfer-terminal/
     title: "AWS Data Transfer Terminal (AWS)"
     checked: 2026-12-10
@@ -59,7 +63,7 @@ Cutover sequencing protects data. Application writes are quiesced or drained acc
 
 ### File and object data movement at scale
 
-AWS DataSync moves file and object data between on premises storage and AWS services with scheduling, bandwidth limits, encryption in transit and integrity verification. It suits ongoing syncs and scheduled bulk movement over existing links. For very large one time movements where network transfer time or cost is impractical, physical transfer devices historically from the AWS Snow family moved data offline, and current AWS guidance directs new customers to DataSync for online transfers and to Data Transfer Terminal for secure physical transfer, so availability and the correct physical option must be confirmed at design time rather than assumed from older study material. S3 inventory and batch operations validate arrival counts and checksums for object migrations.
+AWS DataSync moves file and object data between on premises storage and AWS services with scheduling, bandwidth limits, encryption in transit and integrity verification. It suits ongoing syncs and scheduled bulk movement over existing links. AWS Snowball Edge remains an option for existing customers. AWS directs new customers to AWS DataSync for online transfer or to AWS Data Transfer Terminal and partner solutions for physical transfer. Compare network throughput, physical locations, and the time available for the migration. S3 inventory and batch operations can help validate arrival counts and checksums for object migrations.
 
 Data movement design states the source of truth per phase. Before cutover the source is authoritative and the target is a copy verified by counts and samples. During cutover writes move once to the target with the source frozen. After acceptance the target is authoritative and source decommission follows retention approval. Bandwidth budgeting is part of the plan: initial loads, ongoing change rates and cutover deltas are measured separately, because a link that handles daily deltas may still fail the initial load window. Integrity verification closes the loop, since a transfer that merely reported success without row, object or checksum validation has not proven the migration.
 
