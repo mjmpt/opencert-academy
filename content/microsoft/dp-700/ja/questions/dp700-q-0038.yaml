@@ -1,0 +1,20 @@
+id: dp700-q-0038
+exam: dp-700
+lang: ja
+scenario: Raw JSON payment payload が Eventhouse staging table に届きます。エンジニアは、各 batch の ingestion 時に同期して型付き column へ解析し、不正な parse が黙って欠落しないようにしたいと考えています。別途、5 分間の settlement total を dashboard で高速に参照する必要があります。
+question: 両方の要件を満たす KQL 機能の組み合わせはどれですか？
+options:
+- id: a
+  text: Settlement total に non-transactional update policy を使い、JSON 解析には dynamic data masking rule を使う。
+- id: b
+  text: JSON 解析に Git commit hook を使い、settlement total に標準 CSV OneLake shortcut を使う。
+- id: c
+  text: 'JSON 取り込み時の解析に transactional update policy (`IsTransactional: true`) を使い、5 分集計に materialized view を使う。'
+- id: d
+  text: 同期 atomic row 解析に materialized view を使い、dashboard に pipeline Lookup activity を使う。
+explanation:
+  correct: 'Update policy の `IsTransactional: true` を設定すると、row-level 解析を ingestion 時に同期実行し、解析 error がある場合は source ingest も atomic に失敗します。Materialized view は事前集計した summary を非同期で段階的に保守し、dashboard query を高速化します。'
+  wrong:
+    a: Non-transactional policy では transform failure 時に data が黙って欠落する場合があります。DDM は JSON を解析しません。
+    b: Git hook は live ingestion transform を実行しません。CSV shortcut は KQL の増分 summary を保守しません。
+    d: Materialized view はバックグラウンドで非同期に更新され、同期 transactional parsing は保証しません。

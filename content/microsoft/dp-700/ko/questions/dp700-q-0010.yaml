@@ -1,0 +1,20 @@
+id: dp700-q-0010
+exam: dp-700
+lang: ko
+scenario: 릴리스 관리자가 Development, Test, Production 작업 영역을 연결하는 3단계 Fabric deployment pipeline을 구성합니다. Warehouse와 Lakehouse 업데이트를 승격하면 Production 고객 행이 Development 테스트 행으로 덮어써질까 봐 팀이 우려합니다.
+question: 릴리스 관리자가 Test에서 Production으로 배포할 때 기존 Production 테이블 데이터는 어떻게 됩니까?
+options:
+- id: a
+  text: 모든 Production Lakehouse 테이블을 비우고 Test 테이블 행으로 바꿉니다.
+- id: b
+  text: 타임스탬프를 비교해 Test 행을 Production 테이블에 병합합니다.
+- id: c
+  text: 수동 CSV 백업을 Git에 업로드할 때까지 배포를 일시 중지합니다.
+- id: d
+  text: 항목 메타데이터, 코드, 스키마 정의만 승격되며 기존 Production 데이터는 별도로 유지됩니다.
+explanation:
+  correct: Fabric deployment pipeline은 단계 간에 항목 정의, 스키마, 코드를 승격하지만 기본 OneLake 테이블 데이터는 복사하지 않습니다. 따라서 Production 데이터는 낮은 단계의 데이터와 분리됩니다.
+  wrong:
+    a: deployment pipeline은 Test 레코드를 복사하려고 Production 행을 비우지 않습니다.
+    b: 배포 중 Test와 Production 테이블 사이에서 행 수준 자동 병합은 수행되지 않습니다.
+    c: Git에는 항목 정의가 저장되며 테이블 데이터의 CSV 백업은 저장되지 않습니다. pipeline에서 CSV 백업을 요구하지도 않습니다.

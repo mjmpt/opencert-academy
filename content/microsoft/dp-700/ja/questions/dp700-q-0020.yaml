@@ -1,0 +1,20 @@
+id: dp700-q-0020
+exam: dp-700
+lang: ja
+scenario: サプライヤーは、Azure Blob Storage に毎日 1 つの出荷 Parquet ファイルをアップロードします。到着時刻は UTC 午前 1 時から 5 時の間で予測できません。現在は、ファイルの有無を確認するために Fabric pipeline を 1 日中 10 分ごとに実行し、ファイルがない実行で容量ユニットを消費しています。
+question: 到着時にファイルをすぐ取り込みつつ、無意味なポーリング実行をなくす自動化設計はどれですか？
+options:
+- id: a
+  text: Pipeline schedule を 10 分ごとから 2 分ごとに変更する。
+- id: b
+  text: BlobCreated に応答する event-based storage trigger を構成し、ファイル パスと名前をパラメーターで渡す。
+- id: c
+  text: Pipeline schedule を無効にし、OneLake storage report の更新を待つ。
+- id: d
+  text: 自動一時停止を無効にしたカスタム Spark starter pool にワークスペースを割り当てる。
+explanation:
+  correct: Event-based storage trigger は、一致するファイル作成イベントが発生したときだけ起動します。アイドル時のポーリングをなくし、正確なファイル メタデータを pipeline パラメーターへ渡します。
+  wrong:
+    a: より頻繁なポーリングは、無駄な pipeline 実行と容量消費を増やします。
+    c: OneLake storage report は項目サイズを測るだけで、取り込み pipeline を起動できません。
+    d: Spark pool を常時稼働させるとアイドル時のコンピューティング コストが増えますが、到着ファイルは検出しません。

@@ -1,0 +1,20 @@
+id: dp700-q-0036
+exam: dp-700
+lang: ko
+scenario: Eventhouse의 Real-Time Dashboard가 Lakehouse의 OneLake 바로 가기로 연결된 Delta 테이블에서 최근 14일을 자주 쿼리합니다. 쿼리마다 원격 Parquet 파일을 모두 검색해 dashboard 새로 고침이 느립니다. 팀은 5년치 전체 기록을 기본 테이블에 복사하고 싶지 않습니다.
+question: 5년 전체 테이블을 중복 저장하지 않고 최근 14일 바로 가기 쿼리를 빠르게 하는 기능은 무엇입니까?
+options:
+- id: a
+  text: 이벤트 datetime 열을 기준으로 14일 Hot 기간을 사용해 Query acceleration을 설정합니다.
+- id: b
+  text: 바로 가기의 datetime 열에 동적 데이터 마스킹을 사용하도록 설정합니다.
+- id: c
+  text: OneLake 사용 가능성을 끄고 Delta 테이블을 원시 CSV 파일로 변환합니다.
+- id: d
+  text: 바로 가기 지연 시간을 우회하도록 dashboard 사용자에게 작업 영역 Admin 역할을 부여합니다.
+explanation:
+  correct: Query acceleration은 조건에 맞는 Delta 파일을 캐시하고 인덱싱합니다. HotDateTimeColumn을 설정하면 파일 수정 시간이 아니라 이벤트 datetime의 파일 통계를 사용해 대상 여부를 결정합니다. 오래된 파일은 전체 테이블을 복사하지 않고도 원본에서 사용할 수 있습니다.
+  wrong:
+    b: 동적 데이터 마스킹은 표시되는 열 값을 가리며 저장소 검색을 가속하지 않습니다.
+    c: Delta를 CSV로 변환하면 열 형식 메타데이터가 없어지고 Query acceleration이 작동하지 않습니다.
+    d: 작업 영역 Admin 권한은 로컬 캐시를 만들거나 원격 Parquet 읽기를 가속하지 않습니다.

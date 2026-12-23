@@ -1,0 +1,25 @@
+id: dp700-q-0033
+exam: dp-700
+lang: fr
+scenario: 'Un ingénieur doit traduire en KQL une requête SQL pour la table Eventhouse BronzeMeters : SELECT region,
+  CAST(ts AS DATE) AS d, SUM(kwh) AS total FROM BronzeMeters WHERE status = ''OK'' GROUP BY region, CAST(ts AS DATE)
+  HAVING SUM(kwh) > 10000.'
+question: Quelle requête KQL produit le résultat équivalent ?
+options:
+- id: a
+  text: BronzeMeters | summarize total = sum(kwh) by region | having total > 10000
+- id: b
+  text: BronzeMeters | where total > 10000 | summarize total = sum(kwh) by region, bin(ts, 1d)
+- id: c
+  text: BronzeMeters | where status == 'OK' | summarize total = sum(kwh) by region, d = bin(ts, 1d) | where total
+    > 10000
+- id: d
+  text: BronzeMeters | filter status = 'OK' | group by region, ts | order by total desc
+explanation:
+  correct: 'KQL enchaîne les opérations avec des tubes : filtrer les lignes brutes avec where status == ''OK'',
+    les regrouper en périodes quotidiennes avec summarize ... by region, d = bin(ts, 1d), puis appliquer un second
+    where après summarize pour reproduire HAVING en SQL.'
+  wrong:
+    a: KQL n’a pas d’opérateur having. Cette requête omet aussi le filtre status et le regroupement quotidien.
+    b: Le filtre sur total précède summarize et référence une colonne agrégée qui n’existe pas encore.
+    d: filter et group by avec un signe égal simple ne constituent pas une syntaxe d’agrégation KQL valide.

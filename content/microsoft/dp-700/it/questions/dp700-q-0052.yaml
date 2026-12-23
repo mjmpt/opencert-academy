@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0052",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Dopo che l'aggiornamento del firmware di un dispositivo IoT upstream ha rinominato un campo JSON da readingKwh a energyKwh, Eventhouse continua ad acquisire righe senza errori, ma la colonna EnergyKwh contiene ora solo valori NULL.",
+  "question": "Perché l'acquisizione è continuata con valori NULL e che cosa dovrebbe aggiornare l'ingegnere?",
+  "options": [
+    {"id": "a", "text": "L'acquisizione in streaming tollera la deriva dello schema inserendo NULL nei percorsi non corrispondenti; aggiornare il mapping di acquisizione KQL affinché faccia riferimento a $.energyKwh."},
+    {"id": "b", "text": "Le shortcut OneLake non possono esporre campi JSON nei database KQL."},
+    {"id": "c", "text": "La policy di conservazione Eventhouse ha fatto scadere immediatamente la colonna dopo l'acquisizione."},
+    {"id": "d", "text": "Eventhouse elimina automaticamente lo schema della tabella e lo ricrea con valori NULL ogni 24 ore."}
+  ],
+  "explanation": {
+    "correct": "L'acquisizione in streaming Eventhouse tollera i percorsi JSON mancanti nel mapping e scrive NULL nelle colonne non corrispondenti. Aggiornare il mapping JSON ripristina l'estrazione del campo.",
+    "wrong": {
+      "b": "Lo scenario riguarda la rinomina di un campo JSON durante l'acquisizione Eventhouse, non i limiti delle shortcut OneLake.",
+      "c": "Le policy di conservazione governano le righe della tabella nel tempo, non i nomi delle singole colonne all'arrivo.",
+      "d": "Eventhouse non elimina e ricrea automaticamente gli schemi delle tabelle ogni 24 ore."
+    }
+  }
+}

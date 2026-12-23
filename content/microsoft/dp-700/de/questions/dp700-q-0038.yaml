@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0038","exam":"dp-700","lang":"de",
+  "scenario":"Rohe JSON-Zahlungsdaten treffen in einer Eventhouse-Stagingtabelle ein. Jede Gruppe soll während der Aufnahme synchron in typisierte Spalten geparst werden, damit bei fehlerhafter Verarbeitung keine Daten unbemerkt verloren gehen. Zusätzlich werden schnelle Dashboard-Abfragen für Abrechnungssummen im Fünf-Minuten-Takt benötigt.",
+  "question":"Welche Kombination aus KQL-Funktionen erfüllt beide Anforderungen?",
+  "options":[
+    {"id":"a","text":"Eine nichttransaktionale Update-Richtlinie für Abrechnungssummen und eine dynamische Datenmaskierungsregel für das JSON-Parsing."},
+    {"id":"b","text":"Einen Git-Commit-Hook für das JSON-Parsing und eine normale CSV-OneLake-Verknüpfung für Abrechnungssummen."},
+    {"id":"c","text":"Eine transaktionale Update-Richtlinie (IsTransactional: true) für das JSON-Parsing bei der Aufnahme und eine materialisierte Sicht für Fünf-Minuten-Aggregate."},
+    {"id":"d","text":"Eine materialisierte Sicht für synchrones atomares Zeilen-Parsing und eine Pipeline-Lookup-Aktivität für Dashboards."}
+  ],
+  "explanation":{
+    "correct":"Mit IsTransactional: true führt eine Update-Richtlinie das zeilenweise Parsing synchron aus. Bei Parsingfehlern schlägt die Quellaufnahme atomar fehl. Materialisierte Sichten halten voraggregierte Zusammenfassungen asynchron und inkrementell für schnelle Dashboard-Abfragen bereit.",
+    "wrong":{
+      "a":"Nichttransaktionale Richtlinien können bei Transformationsfehlern Daten unbemerkt verwerfen. DDM parst kein JSON.",
+      "b":"Git-Hooks führen keine Transformationen bei der Live-Aufnahme aus. CSV-Verknüpfungen pflegen keine inkrementellen KQL-Zusammenfassungen.",
+      "d":"Materialisierte Sichten werden asynchron im Hintergrund aktualisiert und erzwingen kein synchrones transaktionales Parsing."
+    }
+  }
+}

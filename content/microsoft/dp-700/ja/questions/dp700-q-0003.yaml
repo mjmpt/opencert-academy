@@ -1,0 +1,20 @@
+id: dp700-q-0003
+exam: dp-700
+lang: ja
+scenario: チームは Fabric Apache Airflow ジョブを使って、本番 DAG をスケジュール実行しています。確認の結果、既定のスターター プールは使用されない状態が続くとプロビジョニング解除されるため、初回実行が遅れることが分かりました。遅延はタスクの開始前に発生します。
+question: この実行時要件に最も適した変更はどれですか？
+options:
+- id: a
+  text: ワークスペースを新しい business domain に割り当てる。
+- id: b
+  text: 別のワークスペースでノートブックの Spark executor メモリを増やす。
+- id: c
+  text: カスタム Airflow pool を構成し、その上で本番 DAG を検証する。
+- id: d
+  text: スターター プールを維持するために、すべてのエンジニアへワークスペース Admin を付与する。
+explanation:
+  correct: カスタム Airflow pool では、手動で一時停止するまで稼働を維持するランタイムを構成できます。代表的な DAG で検証すれば、報告された Airflow 起動要件に対応できます。
+  wrong:
+    a: Domain の割り当てはワークスペースを整理するもので、Airflow pool のライフサイクルは変わりません。
+    b: Spark executor の設定は Spark ワークロード用で、Airflow ランタイムの起動には適用されません。
+    d: ワークスペース Admin のアクセス許可は、スターター プールの非アクティブ時の動作を変更しません。

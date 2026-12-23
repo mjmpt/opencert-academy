@@ -1,0 +1,20 @@
+id: dp700-q-0015
+exam: dp-700
+lang: ko
+scenario: Finance 분석가는 Payroll Warehouse와 Revenue Warehouse가 모두 있는 작업 영역에서 Entra 보안 그룹을 통해 Viewer 역할을 받았습니다. 관리자는 분석가에게 Revenue Warehouse만 표시하고 작업 영역의 다른 항목은 보이지 않도록 하려고 합니다.
+question: 항목 하나만 표시되도록 권한을 설정하려면 어떻게 해야 합니까?
+options:
+- id: a
+  text: 분석가를 작업 영역 역할 그룹에서 제거하고 Revenue Warehouse만 직접 공유합니다.
+- id: b
+  text: 작업 영역 Viewer 역할은 유지하고 Payroll Warehouse의 항목 수준 공유만 제거합니다.
+- id: c
+  text: 분석가의 작업 영역 역할을 Viewer에서 Contributor로 낮춥니다.
+- id: d
+  text: OneLake 카탈로그에서 Revenue Warehouse를 승격해 Payroll Warehouse를 덮어씁니다.
+explanation:
+  correct: 작업 영역 역할과 항목 수준 권한은 합산되어 적용됩니다. 공유 작업 영역에서 항목 하나만 허용하려면 광범위한 작업 영역 역할을 제거하고 필요한 항목에만 직접 접근 권한을 부여합니다.
+  wrong:
+    b: 작업 영역 Viewer 역할이 계속 적용되므로 항목 공유를 제거해도 작업 영역의 모든 항목에 대한 권한은 유지됩니다.
+    c: Contributor는 Viewer보다 더 넓은 권한으로, 모든 항목에 편집 및 전체 데이터 접근 권한을 부여합니다.
+    d: 인증은 검색에서 품질 상태를 강조하며 다른 작업 영역 항목에 대한 접근을 차단하지 않습니다.

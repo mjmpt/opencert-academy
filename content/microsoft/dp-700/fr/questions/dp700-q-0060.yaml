@@ -1,0 +1,28 @@
+id: dp700-q-0060
+exam: dp-700
+lang: fr
+scenario: Un tableau de bord Real-Time des répartiteurs exécute une requête KQL qui joint à gauche une table VehicleTelemetry
+  de plusieurs milliards de lignes avec une table FleetRegistry de 5 000 lignes à droite. Le filtre EventTime est
+  appliqué après la jointure. La requête atteint souvent E_LOW_MEMORY_CONDITION.
+question: Quelle réécriture résout le plus efficacement le goulet d’étranglement mémoire ?
+options:
+- id: a
+  text: Remplacer le filtre EventTime par une recherche de chaîne commençant par un joker sur toutes les colonnes.
+- id: b
+  text: Filtrer d’abord VehicleTelemetry par EventTime, projeter uniquement les colonnes nécessaires et placer la
+    plus petite table FleetRegistry à gauche de la jointure.
+- id: c
+  text: Augmenter la rétention du cache à chaud de 14 à 365 jours sans modifier la requête.
+- id: d
+  text: Exécuter SELECT * avec une requête T-SQL utilisant WHERE YEAR(EventTime) = 2026.
+explanation:
+  correct: KQL élimine des extents lorsque les filtres EventTime apparaissent en premier et construit la table de
+    hachage en mémoire à partir de l’entrée gauche d’une jointure. Le filtrage précoce, la projection des colonnes
+    utiles et le placement de la petite dimension à gauche réduisent fortement l’utilisation mémoire.
+  wrong:
+    a: Les recherches avec un joker en préfixe empêchent l’utilisation des index et imposent des scans complets
+      coûteux du texte.
+    c: L’augmentation du cache à chaud gonfle l’empreinte SSD et le coût sans corriger un plan de jointure KQL inefficace
+      en mémoire.
+    d: SELECT * et un filtre YEAR() non SARGable en T-SQL augmentent les E/S et empêchent l’élagage des groupes
+      de lignes.

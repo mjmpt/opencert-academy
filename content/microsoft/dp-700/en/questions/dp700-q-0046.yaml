@@ -1,0 +1,43 @@
+id: dp700-q-0046
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A warehouse logistics team streams freezer temperatures through a Fabric Eventstream. Operators want a Microsoft Teams notification and an automated Fabric pipeline run only when a freezer stays above -15 degrees Celsius for 10 continuous minutes.
+question: Which feature should the team configure without writing a custom polling service?
+options:
+- id: a
+  text: A Fabric Activator rule connected to the Eventstream in Live mode with a sustained duration condition.
+- id: b
+  text: A scheduled semantic model refresh failure notification email.
+- id: c
+  text: A static Copy activity timeout threshold inside a nightly batch pipeline.
+- id: d
+  text: A Fabric Capacity Metrics app alert rule on the Throttling tab.
+answer:
+- a
+explanation:
+  correct: Fabric Activator monitors streaming data from an Eventstream in Live mode, evaluates stateful sustained-duration rules to avoid noise, and can send Teams messages or trigger Fabric pipelines automatically.
+  wrong:
+    b: Semantic model refresh notifications only fire on failed scheduled BI refreshes, not streaming sensor conditions.
+    c: A Copy activity timeout handles batch copy duration limits rather than real-time sensor streams.
+    d: The Capacity Metrics app tracks CU utilization and does not provide native data threshold alerts or pipeline triggers.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/data-activator/activator-introduction
+  title: What is Fabric Activator? (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - activator
+  - alert
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

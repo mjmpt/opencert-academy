@@ -1,0 +1,25 @@
+id: dp700-q-0050
+exam: dp-700
+lang: fr
+scenario: Un ingénieur des données exécute un notebook PySpark interactif. Il peut lire les fichiers Lakehouse,
+  mais spark.read.synapsesql() renvoie une erreur d’autorisation pour une table d’un Fabric Data Warehouse. L’ingénieur
+  est uniquement autorisé à lire cette table.
+question: Quelle est la correction la plus probable ?
+options:
+- id: a
+  text: Augmenter la mémoire de l’exécuteur Spark pour éviter un code de sortie de conteneur 137.
+- id: b
+  text: Accorder à l’utilisateur Read sur l’élément Warehouse et SELECT sur la table requise.
+- id: c
+  text: Exécuter VACUUM sur la table Warehouse cible avec une rétention de zéro heure.
+- id: d
+  text: Activer V-Order dans la configuration de session Spark du notebook.
+explanation:
+  correct: Le connecteur Spark transmet au Warehouse les informations d’identification de l’utilisateur Microsoft
+    Entra connecté. L’utilisateur doit avoir Read sur l’élément pour se connecter et SELECT SQL sur la table précise
+    pour la lire.
+  wrong:
+    a: Le code 137 concerne des échecs par manque de mémoire, pas des erreurs d’autorisation TDS HTTP forbidden.
+    c: VACUUM supprime les fichiers Delta obsolètes et n’a aucun effet sur l’autorisation du point de terminaison
+      SQL.
+    d: V-Order règle l’organisation des fichiers Parquet pour les lectures et n’accorde pas d’autorisations TDS.

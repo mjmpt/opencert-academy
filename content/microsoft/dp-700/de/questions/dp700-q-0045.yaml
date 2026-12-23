@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0045","exam":"dp-700","lang":"de",
+  "scenario":"Eine geplante Aktualisierung eines Power BI-Modells für semantische Daten schlug über Nacht viermal hintereinander fehl, weil ein vorgeschalteter Anmeldeinformationssatz abgelaufen war. Am Morgen hat der Engineer die Anmeldedaten erneuert und möchte künftige Läufe absichern.",
+  "question":"Was muss der Engineer nach dem Aktualisieren der Anmeldedaten in den Modelleinstellungen prüfen und tun?",
+  "options":[
+    {"id":"a","text":"Das semantische Modell löschen und neu erstellen, damit der alte Zeitplan zurückgesetzt wird."},
+    {"id":"b","text":"Das semantische Modell auf DirectQuery umstellen, damit Anmeldedaten nie geprüft werden."},
+    {"id":"c","text":"Prüfen, ob die geplante Aktualisierung automatisch deaktiviert wurde, und sie ausdrücklich wieder aktivieren."},
+    {"id":"d","text":"Den Aufbewahrungsfilter des Monitor-Hubs für den Workspace deaktivieren."}
+  ],
+  "explanation":{
+    "correct":"Power BI deaktiviert geplante Aktualisierungen automatisch nach aufeinanderfolgenden Fehlern. Nach der Reparatur der Anmeldedaten muss der Zeitplan ausdrücklich wieder aktiviert und die Kontaktliste für Fehlermeldungen geprüft werden.",
+    "wrong":{
+      "a":"Ein neues semantisches Modell ist nicht erforderlich und kann Berichtsbindungen sowie Berechtigungen beschädigen.",
+      "b":"Auch DirectQuery erfordert gültige Anmeldedaten für die Datenquelle und ändert Abfrageverhalten sowie Leistung des Modells.",
+      "d":"Filter im Monitor-Hub bestimmen nur die Anzeige in der Oberfläche. Sie aktivieren keine deaktivierten Zeitpläne erneut."
+    }
+  }
+}

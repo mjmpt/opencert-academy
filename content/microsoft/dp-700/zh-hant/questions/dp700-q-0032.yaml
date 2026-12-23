@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0032",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "一家公司執行 Azure SQL Database 營運資料庫，希望將其持續同步為 OneLake 中可直接查詢的 Delta Parquet 副本，同時盡可能減少源資料庫負載，並且不編寫自定義 ETL pipeline。",
+  "question": "哪項 Fabric 功能滿足此需求？",
+  "options": [
+    {
+      "id": "a",
+      "text": "指向 SQL 連線字元串的 Tables/ 下 OneLake shortcut"
+    },
+    {
+      "id": "b",
+      "text": "建立鏡像資料庫項目和只讀 SQL analytics endpoint 的資料庫鏡像"
+    },
+    {
+      "id": "c",
+      "text": "每周執行一次、覆蓋整個表的 Dataflow Gen2"
+    },
+    {
+      "id": "d",
+      "text": "包含資料庫行的 Fabric Git 整合提交"
+    }
+  ],
+  "explanation": {
+    "correct": "Fabric 資料庫鏡像會將 Azure SQL Database 等營運資料庫持續複製到 OneLake，形成受管理的 Delta 表，不需要自定義 ETL pipeline，並提供只讀 SQL analytics endpoint。",
+    "wrong": {
+      "a": "Shortcut 可虛擬化對象或 Delta 表儲存，不能虛擬化實時事務型 Azure SQL 資料庫。",
+      "c": "每周全量覆蓋會產生過時資料和較大提取負載，而不是持續低延遲複製。",
+      "d": "Git 整合只跟蹤定義和架構，不跟蹤資料庫行。"
+    }
+  }
+}

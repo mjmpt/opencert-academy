@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0040","exam":"dp-700","lang":"de",
+  "scenario":"Ein Data Engineer verwaltet geplante Pipelines, Dataflow-Gen2-Aktualisierungen und Notebooks in drei Fabric-Workspaces. Nachdem ein Dashboard am Morgen veraltet aussieht, möchte die Person fehlgeschlagene und laufende Ausführungen aller drei Workspaces an einer Stelle filtern.",
+  "question":"Welche Oberfläche von Microsoft Fabric sollte die Person zuerst öffnen?",
+  "options":[
+    {"id":"a","text":"Die Spark-Anwendungsdetails innerhalb eines einzelnen Notebooks."},
+    {"id":"b","text":"Die Registerkarte für OneLake-Katalogberechtigungen."},
+    {"id":"c","text":"Die Storage-Seite der Fabric Capacity Metrics-App."},
+    {"id":"d","text":"Den Monitor-Hub in der linken Navigationsleiste."}
+  ],
+  "explanation":{
+    "correct":"Der Monitor-Hub fasst aktive und frühere Auftragsläufe in berechtigten Workspaces zusammen. Läufe lassen sich nach Elementtyp, Status, Workspace und Zeitraum filtern.",
+    "wrong":{
+      "a":"Die Spark-Anwendungsdetails zeigen interne Ausführungsinformationen für einen Spark-Lauf, nicht Pipelines oder Dataflow-Gen2-Aufträge über mehrere Workspaces hinweg.",
+      "b":"Der OneLake-Katalog dient der Suche und Governance, nicht der workspaceübergreifenden Überwachung von Auftragsläufen.",
+      "c":"Die Storage-Seite der Capacity Metrics-App zeigt den OneLake-Speicherverbrauch und nicht den Status oder Fehler von Auftragsläufen."
+    }
+  }
+}

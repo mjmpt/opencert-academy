@@ -1,0 +1,43 @@
+id: dp700-q-0031
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retailer stores 30 TB of raw CSV and Parquet event archives in an Amazon S3 bucket that must remain in place for compliance. Engineers want to query the data from a Fabric Lakehouse without copying the files, and later remove the link safely.
+question: Where should the OneLake shortcut be created, and what happens to the S3 files if the shortcut is deleted?
+options:
+- id: a
+  text: Create the shortcut under Tables/, and deleting it permanently empties the S3 bucket.
+- id: b
+  text: Create the shortcut under Files/, and deleting it removes only the pointer while leaving the S3 files untouched.
+- id: c
+  text: Create the shortcut inside a Warehouse schema, and deleting it truncates the remote archive.
+- id: d
+  text: Create the shortcut under Files/, and deleting it copies all 30 TB into Fabric automatically.
+answer:
+- b
+explanation:
+  correct: Raw CSV and non-Delta Parquet folders belong under Files/ (Tables/ is for valid Delta or supported table folders). Deleting a OneLake shortcut removes only the symbolic link; source data remains untouched.
+  wrong:
+    a: Tables/ expects Delta/Iceberg table structure, and deleting a shortcut never deletes underlying S3 files.
+    c: OneLake shortcuts cannot be deleted to truncate remote buckets, and raw CSV files belong under Lakehouse Files/.
+    d: Deleting a shortcut never triggers a physical copy into Fabric.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+  title: OneLake shortcuts (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - shortcut
+  - onelake
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

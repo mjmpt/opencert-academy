@@ -1,0 +1,20 @@
+id: dp700-q-0006
+exam: dp-700
+lang: ko
+scenario: Fabric의 Apache Airflow 작업이 사용자 지정 pool에서 일정대로 시작되지만, 작업 영역의 Fabric pipeline을 트리거하려는 태스크에서 액세스 거부 오류가 발생합니다.
+question: 태스크의 권한 부여 실패를 직접 해결하려면 어떤 관리 항목을 확인해야 합니까?
+options:
+- id: a
+  text: Airflow 작업의 작업 영역 ID가 활성화되어 있고 대상 항목에 대한 Fabric 연결 권한이 있는지 확인합니다.
+- id: b
+  text: Airflow 작업 영역의 기본값을 starter pool로 되돌립니다.
+- id: c
+  text: Data Engineering 설정에서 기본 Spark Environment를 더 크게 설정합니다.
+- id: d
+  text: 병렬 재시도 처리를 위해 사용자 지정 Airflow pool에 노드를 더 추가합니다.
+explanation:
+  correct: pool 선택은 런타임 수명 주기와 컴퓨팅 용량을 관리하며 권한 부여와는 다릅니다. 작업의 작업 영역 ID가 활성화되어 있고 대상 pipeline 또는 리소스에 대한 권한이 있는지 확인합니다.
+  wrong:
+    b: starter pool로 바꾸면 컴퓨팅 시작 동작은 달라지지만 ID 권한은 변경되지 않습니다.
+    c: Spark Environment 설정은 노트북과 Spark 작업 정의에 적용되며 Airflow DAG 권한 부여에는 적용되지 않습니다.
+    d: 작업자 노드를 추가하면 동시성이 높아지지만 권한 거부 오류를 해결할 수는 없습니다.

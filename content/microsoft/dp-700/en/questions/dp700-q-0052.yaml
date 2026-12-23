@@ -1,0 +1,42 @@
+id: dp700-q-0052
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After an upstream IoT device firmware update renamed a JSON field from readingKwh to energyKwh, a Fabric Eventhouse continues ingesting rows without failing, yet the EnergyKwh column is now populated entirely with NULL values.
+question: Why did ingestion continue with NULL values, and what should you update?
+options:
+- id: a
+  text: Streaming ingestion tolerates schema drift by landing mismatched paths as NULL; update the KQL ingestion mapping to reference $.energyKwh.
+- id: b
+  text: OneLake shortcuts cannot expose JSON fields inside KQL databases.
+- id: c
+  text: The Eventhouse retention policy expired the column immediately after ingestion.
+- id: d
+  text: Eventhouse automatically drops the table schema and recreates it with NULLs every 24 hours.
+answer:
+- a
+explanation:
+  correct: Eventhouse streaming ingestion is tolerant of missing JSON mapping paths, writing NULL into unmatched columns. Updating the JSON ingestion mapping restores field extraction.
+  wrong:
+    b: This scenario involves JSON field renaming during Eventhouse ingestion, not OneLake shortcut limits.
+    c: Retention policies govern table rows over time, not single column names on arrival.
+    d: Eventhouse never drops and recreates table schemas automatically every 24 hours.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700
+  title: Study Guide for Exam DP-700 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - identify and resolve eventhouse errors
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

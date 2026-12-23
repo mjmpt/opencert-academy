@@ -1,0 +1,25 @@
+id: dp700-q-0012
+exam: dp-700
+lang: fr
+scenario: Dans un tenant Fabric commercial, un développeur est Admin du pipeline et propriétaire du modèle sémantique
+  déployé. Il a le rôle Member dans Test et Viewer dans Production. Les deux étapes ont déjà un espace de travail
+  affecté.
+question: Pourquoi le déploiement vers Production échoue-t-il ou reste-t-il indisponible ?
+options:
+- id: a
+  text: Les règles de déploiement empêchent de promouvoir des modèles sémantiques au-delà de l’étape Test.
+- id: b
+  text: Le déploiement exige au moins le rôle Contributor dans les deux espaces de travail.
+- id: c
+  text: Un pipeline de déploiement ne peut contenir que deux étapes à moins de supprimer l’intégration Git.
+- id: d
+  text: Les utilisateurs Viewer ne peuvent déployer vers Production que lors de déploiements en sens inverse.
+explanation:
+  correct: Pour un déploiement entre des espaces de travail existants dans un tenant commercial, un Admin du pipeline
+    doit également disposer au moins du rôle Contributor dans les deux espaces de travail. Le rôle Member dans Test
+    satisfait cette exigence. Le rôle Viewer dans Production ne permet pas de déployer les modifications.
+  wrong:
+    a: Les règles de déploiement prennent précisément en charge la redirection des sources de données des modèles
+      sémantiques lors de leur promotion vers Test et Production.
+    c: Les pipelines de déploiement prennent en charge de 2 à 10 étapes, en parallèle de l’intégration Git.
+    d: Un déploiement en sens inverse exige aussi des rôles d’écriture sur l’espace de travail cible, jamais Viewer.

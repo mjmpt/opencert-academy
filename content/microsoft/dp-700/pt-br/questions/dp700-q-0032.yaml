@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0032",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma empresa executa um Azure SQL Database operacional e quer uma réplica Delta Parquet no OneLake, disponível para consultas, sincronizada continuamente, com impacto mínimo no banco de origem e sem pipelines ETL personalizados.",
+  "question": "Que recurso Fabric atende a esse requisito?",
+  "options": [
+    {"id": "a", "text": "Um OneLake shortcut em Tables/ que aponta para a string de conexão SQL."},
+    {"id": "b", "text": "Database mirroring, que cria um item mirrored database com SQL analytics endpoint somente leitura."},
+    {"id": "c", "text": "Um Dataflow Gen2 semanal que sobrescreve a tabela inteira."},
+    {"id": "d", "text": "Um commit de integração Fabric com Git contendo as linhas do banco de dados."}
+  ],
+  "explanation": {
+    "correct": "Fabric database mirroring replica continuamente bancos operacionais como Azure SQL Database no OneLake em tabelas Delta gerenciadas, sem pipelines ETL personalizados, e expõe um SQL analytics endpoint somente leitura.",
+    "wrong": {
+      "a": "Shortcuts virtualizam armazenamento de objetos ou tabelas Delta, não bancos transacionais Azure SQL ativos.",
+      "c": "Sobrescritas completas semanais deixam os dados desatualizados e aumentam a carga de extração, em vez de fornecer replicação contínua de baixa latência.",
+      "d": "A integração Git registra definições e esquemas, nunca linhas de banco de dados."
+    }
+  }
+}

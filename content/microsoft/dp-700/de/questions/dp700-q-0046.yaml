@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0046","exam":"dp-700","lang":"de",
+  "scenario":"Ein Logistikteam überwacht die Temperatur von Gefriergeräten über einen Fabric-Eventstream. Ein Microsoft-Teams-Hinweis und ein automatischer Fabric-Pipeline-Lauf sollen nur dann ausgelöst werden, wenn ein Gerät zehn Minuten am Stück wärmer als -15 Grad Celsius bleibt.",
+  "question":"Welche Funktion sollte das Team ohne eigenen Polling-Dienst konfigurieren?",
+  "options":[
+    {"id":"a","text":"Eine Fabric-Activator-Regel für den Eventstream im Live-Modus mit Bedingung für eine anhaltende Dauer."},
+    {"id":"b","text":"Eine E-Mail-Benachrichtigung für eine fehlgeschlagene Aktualisierung des semantischen Modells."},
+    {"id":"c","text":"Einen festen Timeout-Grenzwert für eine Copy-Aktivität in einer nächtlichen Batch-Pipeline."},
+    {"id":"d","text":"Eine Alarmregel in der Fabric Capacity Metrics-App auf der Registerkarte Throttling."}
+  ],
+  "explanation":{
+    "correct":"Fabric Activator überwacht Streamingdaten aus einem Eventstream im Live-Modus, wertet zustandsbehaftete Regeln mit anhaltender Dauer aus und kann Teams-Nachrichten senden oder Fabric-Pipelines automatisch starten.",
+    "wrong":{
+      "b":"Benachrichtigungen für semantische Modelle werden nur bei fehlgeschlagenen geplanten BI-Aktualisierungen ausgelöst, nicht bei Streamingbedingungen von Sensoren.",
+      "c":"Ein Timeout für Copy-Aktivitäten behandelt Zeitlimits beim Batchkopieren und keine Echtzeit-Sensorströme.",
+      "d":"Die Capacity Metrics-App erfasst CU-Auslastung und stellt keine nativen Daten-Grenzwertalarme oder Pipelineauslöser bereit."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+id: dp700-q-0039
+exam: dp-700
+lang: fr
+scenario: Une passerelle de paiement veut qu’une alerte de fraude en temps réel se déclenche strictement lorsqu’une
+  carte subit plus de 5 transactions refusées dans n’importe quel intervalle glissant de 2 minutes. Elle ne doit
+  émettre qu’à l’entrée ou à la sortie d’un événement dans la fenêtre afin d’éviter des alertes répétées pendant
+  les périodes calmes.
+question: Quelle fonction de fenêtrage du streaming répond à cette exigence précise ?
+options:
+- id: a
+  text: Fenêtre glissante de 2 minutes
+- id: b
+  text: Fenêtre basculante de 2 minutes
+- id: c
+  text: Fenêtre instantanée
+- id: d
+  text: Fenêtre de session avec une interruption de 2 minutes
+explanation:
+  correct: Une fenêtre glissante évalue en continu des intervalles fixes qui se chevauchent et n’émet des résultats
+    que lorsqu’un événement entre dans la fenêtre ou en sort. Elle détecte les rafales à cheval sur les limites
+    d’intervalles sans émettre à chaque battement de l’horloge inactive.
+  wrong:
+    b: Les fenêtres basculantes ne se chevauchent pas. Par exemple, 3 refus à 00:01:55 et 3 à 00:02:05 sont répartis
+      entre deux fenêtres et ne déclenchent pas l’alerte.
+    c: Les fenêtres instantanées regroupent uniquement les événements ayant exactement le même horodatage, pas une
+      période de 2 minutes.
+    d: Les fenêtres de session s’allongent dynamiquement jusqu’à une période d’inactivité, au lieu d’imposer une
+      limite glissante fixe de 2 minutes.

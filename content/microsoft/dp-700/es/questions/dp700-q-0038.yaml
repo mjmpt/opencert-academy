@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0038",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Los payload JSON de pagos sin procesar llegan a una tabla de staging de Eventhouse. El ingeniero necesita analizar cada lote en columnas tipadas de forma síncrona durante la ingesta, para que ningún fallo de análisis desaparezca silenciosamente, y además necesita consultas rápidas del dashboard para totales de liquidación de cinco minutos.",
+  "question": "¿Qué par de funciones KQL cumple ambos requisitos?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Una update policy no transaccional para los totales de liquidación y una regla dynamic data masking para analizar JSON."
+    },
+    {
+      "id": "b",
+      "text": "Un hook de commit de Git para analizar JSON y un OneLake shortcut CSV estándar para los totales de liquidación."
+    },
+    {
+      "id": "c",
+      "text": "Una update policy transaccional (IsTransactional: true) para analizar JSON durante la ingesta y una materialized view para las agregaciones de cinco minutos."
+    },
+    {
+      "id": "d",
+      "text": "Una materialized view para el análisis síncrono y atómico de filas y una actividad Lookup de pipeline para los dashboards."
+    }
+  ],
+  "explanation": {
+    "correct": "Establecer IsTransactional: true en una update policy ejecuta el análisis a nivel de fila de forma síncrona y hace que la ingesta de origen falle atómicamente si hay errores de análisis. Las materialized views mantienen resúmenes preagregados incrementales de forma asíncrona para consultas rápidas del dashboard.",
+    "wrong": {
+      "a": "Las policies no transaccionales pueden descartar datos silenciosamente si fallan las transformaciones, y DDM no analiza JSON.",
+      "b": "Los hooks de Git no ejecutan transformaciones durante una ingesta en directo, y los shortcuts CSV no mantienen resúmenes KQL incrementales.",
+      "d": "Las materialized views se actualizan de forma asíncrona en segundo plano, no aplican análisis transaccional síncrono."
+    }
+  }
+}

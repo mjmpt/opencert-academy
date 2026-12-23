@@ -1,0 +1,16 @@
+{
+  "id":"dp700-q-0051","exam":"dp-700","lang":"de",
+  "scenario":"Eine gespeicherte Prozedur im Fabric Data Warehouse scheitert während der morgendlichen Spitzenlast sporadisch wegen ausgeschöpften tempdb-Speichers, wenn zwei große Faktentabellen verknüpft werden. Ein DBA möchte jüngste Fehlerläufe untersuchen und prüfen, welche Abfragen ausgelagert haben oder zu viel Remote-Speicher gelesen haben.",
+  "question":"Welche Ansicht sollte der DBA zuerst abfragen?",
+  "options":[
+    {"id":"a","text":"sys.triggers"},{"id":"b","text":"queryinsights.exec_requests_history"},{"id":"c","text":"EventStreamNodeStatus"},{"id":"d","text":"DataflowGen2Logs"}
+  ],
+  "explanation":{
+    "correct":"queryinsights.exec_requests_history erfasst Status und Laufzeiten aktueller Warehouse-T-SQL-Anforderungen sowie die gescannten Megabyte im Remote-Speicher. Damit lassen sich fehlerhafte oder ressourcenintensive Anweisungen eingrenzen.",
+    "wrong":{
+      "a":"sys.triggers listet Trigger-Metadaten und keine historischen Ausführungsmetriken des Fabric Data Warehouse.",
+      "c":"EventStreamNodeStatus überwacht Eventstream-Knoten in Real-Time Intelligence und keine Warehouse-T-SQL-Anforderungen.",
+      "d":"DataflowGen2Logs enthält Power-Query-Aktualisierungstelemetrie für CI/CD-Datenflows und keine T-SQL-Abfragen."
+    }
+  }
+}

@@ -1,0 +1,26 @@
+id: dp700-q-0042
+exam: dp-700
+lang: fr
+scenario: Une équipe d’analytique veut conserver les journaux d’exécution structurés des pipelines, notebooks et
+  éléments Real-Time Intelligence. Les ingénieurs doivent pouvoir exécuter des requêtes KQL pour corréler les échecs
+  et créer des tableaux de bord personnalisés des durées P95 sur plusieurs semaines.
+question: Quelle fonctionnalité l’administrateur de l’espace de travail doit-il activer ?
+options:
+- id: a
+  text: Les courriels d’échec d’actualisation planifiée sur le modèle sémantique par défaut.
+- id: b
+  text: Le compactage automatique des tables dans les paramètres Lakehouse de l’espace de travail.
+- id: c
+  text: La supervision de l’espace de travail, qui écrit la télémétrie dans un Eventhouse dédié.
+- id: d
+  text: L’optimisation d’écriture V-Order sur la session Spark par défaut.
+explanation:
+  correct: La supervision de l’espace de travail collecte des journaux et métriques structurés pour les éléments
+    Fabric pris en charge dans un Eventhouse de supervision. Les équipes peuvent y interroger les tendances et corréler
+    des événements avec KQL.
+  wrong:
+    a: Les courriels d’échec d’actualisation notifient l’échec d’actualisation d’un seul modèle sémantique et ne
+      fournissent pas de requêtes KQL sur les journaux à long terme.
+    b: Le compactage des tables améliore l’organisation des fichiers Delta et les performances de lecture. Il ne
+      collecte pas de journaux opérationnels.
+    d: V-Order optimise l’encodage Parquet pour les lectures et n’offre aucune capacité de journalisation de télémétrie.

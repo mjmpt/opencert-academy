@@ -1,0 +1,20 @@
+id: dp700-q-0035
+exam: dp-700
+lang: ja
+scenario: 運用チームは、ライブ sensor event に対して KQL update policy、materialized view、Eventhouse の最速 native index を使う必要があります。さらに、Lakehouse にある 4 TB の過去 Delta table と時々 ad-hoc join を実行します。
+question: 2 つの dataset を KQL database 内でどのように表現すべきですか？
+options:
+- id: a
+  text: KQL database の storage を無効にして、両方の dataset を Dataflow Gen2 だけで query する。
+- id: b
+  text: ライブ sensor event を CSV shortcut で公開し、4 TB の過去 table を毎日 Eventhouse に複製する。
+- id: c
+  text: 両方の dataset を OneLake 外の非 accelerated external CSV file としてのみ保存する。
+- id: d
+  text: ライブ sensor event は native KQL table に取り込み、過去の Lakehouse Delta table は OneLake shortcut で参照する。
+explanation:
+  correct: Native KQL table は、ライブ telemetry の streaming ingestion、update policy、materialized view、完全な index に対応します。通常の OneLake shortcut なら、参照頻度の低い 4 TB の過去 Delta data を複製せずに済みます。
+  wrong:
+    a: Dataflow Gen2 はローコードの batch preparation tool であり、リアルタイムの Eventhouse query engine ではありません。
+    b: CSV shortcut は streaming ingestion や update policy に対応せず、4 TB を毎日複製すると不要な storage cost がかかります。
+    c: 非 accelerated な external CSV file は native KQL index や高速な live ingestion を提供できません。

@@ -1,0 +1,20 @@
+id: dp700-q-0028
+exam: dp-700
+lang: ko
+scenario: 데이터 엔지니어가 Spark Structured Streaming을 예약해 증분 IoT 이벤트를 15분마다 Delta 테이블로 처리합니다. 팀은 저장된 원본 진행 상태부터 각 작업을 재개하고 사용 가능한 입력을 처리한 뒤 종료하려고 합니다.
+question: 두 요구 사항을 모두 만족하는 trigger와 checkpoint 구성은 무엇입니까?
+options:
+- id: a
+  text: trigger(processingTime='1 second')를 사용하고 모든 작업에서 checkpoint 폴더 하나를 공유합니다.
+- id: b
+  text: 워터마크 없이 outputMode('complete')로 설정하고 열린 노트북에서 계속 실행합니다.
+- id: c
+  text: checkpointLocation을 생략해 Spark가 Git 기록에서 offset을 다시 계산하도록 합니다.
+- id: d
+  text: trigger(availableNow=True)와 streaming query 전용의 고유한 checkpointLocation을 사용합니다.
+explanation:
+  correct: trigger(availableNow=True)는 사용 가능한 입력을 처리한 후 쿼리를 중지합니다. 전용 영구 checkpointLocation을 두면 호환되는 예약 실행이 저장된 원본 offset과 상태에서 재개할 수 있습니다.
+  wrong:
+    a: 1초 간격의 연속 trigger는 컴퓨팅을 계속 실행하며 checkpoint 폴더를 공유하면 stream 상태가 손상됩니다.
+    b: complete 모드는 집계 테이블 전체를 계속 다시 쓰며 대화형 노트북은 운영 예약에 적합하지 않습니다.
+    c: Git은 streaming offset을 추적하지 않습니다. checkpoint를 제거하면 전체를 다시 처리하거나 상태를 잃을 수 있습니다.

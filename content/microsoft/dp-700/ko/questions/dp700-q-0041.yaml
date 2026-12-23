@@ -1,0 +1,20 @@
+id: dp700-q-0041
+exam: dp-700
+lang: ko
+scenario: 예약된 Fabric pipeline이 전체 상태 Succeeded로 완료되었지만, 다운스트림 분석 테이블에 오늘 행이 들어오지 않았습니다. 내부 활동 하나가 예상하지 못한 경로를 택한 것처럼 보입니다.
+question: 실행 중 발생한 일을 확인하려면 무엇을 검사해야 합니까?
+options:
+- id: a
+  text: 작업 영역 domain 할당 설정
+- id: b
+  text: Fabric Capacity Metrics 앱의 Storage 페이지
+- id: c
+  text: 활동 수준 상태와 실행 순서를 보여주는 pipeline 실행 세부 정보 보기
+- id: d
+  text: 기본 작업 영역 pool의 Spark Environment 라이브러리 탭
+explanation:
+  correct: pipeline은 내부 실패를 처리하는 분기가 있으면 전체 상태가 Succeeded로 끝날 수 있습니다. pipeline 실행 세부 정보에서 각 활동의 상태, 실행 시간, Input JSON, Output JSON을 확인할 수 있습니다.
+  wrong:
+    a: domain 설정은 비즈니스 소유권에 따라 작업 영역을 구성하며 pipeline 실행 세부 정보는 보여주지 않습니다.
+    b: Storage 페이지는 OneLake 저장소 사용량을 측정하며 개별 pipeline 활동의 결과는 보여주지 않습니다.
+    d: Spark Environment 설정은 런타임과 라이브러리를 제어하며 pipeline 분기 이력은 제어하지 않습니다.

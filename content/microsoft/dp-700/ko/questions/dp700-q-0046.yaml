@@ -1,0 +1,20 @@
+id: dp700-q-0046
+exam: dp-700
+lang: ko
+scenario: 창고 물류 팀이 Fabric Eventstream으로 냉동고 온도를 streaming합니다. 운영자는 냉동고 온도가 섭씨 -15도보다 높은 상태로 연속 10분 지속될 때만 Microsoft Teams 알림을 받고 Fabric pipeline을 자동 실행하려고 합니다.
+question: 사용자 지정 폴링 서비스를 작성하지 않고 어떤 기능을 구성해야 합니까?
+options:
+- id: a
+  text: Eventstream의 Live 모드에 연결된 Fabric Activator 규칙과 지속 시간 조건
+- id: b
+  text: 예약 의미 체계 모델 새로 고침 실패 알림 이메일
+- id: c
+  text: 야간 일괄 pipeline의 고정 Copy 활동 시간 제한 임계값
+- id: d
+  text: Throttling 탭의 Fabric Capacity Metrics 앱 경고 규칙
+explanation:
+  correct: Fabric Activator는 Live 모드에서 Eventstream의 스트리밍 데이터를 모니터링하고 상태 기반 지속 시간 규칙을 평가해 불필요한 알림을 줄입니다. Teams 메시지를 보내거나 Fabric pipeline을 자동으로 트리거할 수 있습니다.
+  wrong:
+    b: 의미 체계 모델 새로 고침 알림은 예약된 BI 새로 고침 실패 시 발생하며 streaming 센서 조건과 관계가 없습니다.
+    c: Copy 활동 시간 제한은 일괄 복사 기간을 제어하며 실시간 센서 스트림을 감시하지 않습니다.
+    d: Capacity Metrics 앱은 CU 사용률을 추적하며 기본 데이터 임계값 알림이나 pipeline 트리거를 제공하지 않습니다.

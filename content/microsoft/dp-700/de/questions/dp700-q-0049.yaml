@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0049","exam":"dp-700","lang":"de",
+  "scenario":"Eine Aktualisierung von Dataflow Gen2 schlägt bei einem nächtlichen Lauf mit einem nicht aussagekräftigen Mashup-Auswertungsfehler fehl. Ein Engineer benötigt die vollständige Diagnose des Power Query-Engines, um vor Ablauf der Protokollaufbewahrung den fehlerhaften Abfrageschritt zu finden.",
+  "question":"Wo kann der Engineer die detaillierten Diagnoseprotokolle abrufen?",
+  "options":[
+    {"id":"a","text":"Auf der Registerkarte stdout des Spark-History-Server-Drivers."},
+    {"id":"b","text":"Im Bereich Recent runs von Dataflow Gen2 mit Download detailed logs für den fehlgeschlagenen Lauf."},
+    {"id":"c","text":"Auf der Storage-Seite der Fabric Capacity Metrics-App."},
+    {"id":"d","text":"In der Systemansicht warehouse queryinsights.long_running_queries."}
+  ],
+  "explanation":{
+    "correct":"Unter Recent runs in Dataflow Gen2 lässt sich während des Aufbewahrungszeitraums ein ZIP-Archiv mit detaillierten Protokollen des Power-Query-Mashup-Engines für eine fehlgeschlagene Aktualisierung herunterladen.",
+    "wrong":{
+      "a":"Dataflow-Gen2-Läufe verwenden Compute für den Power-Query-Mashup-Engine und keine Apache-Spark-Notebooks.",
+      "c":"Die Storage-Seite der Capacity Metrics-App zeigt den OneLake-Speicherverbrauch und keine Power-Query-Auswertungsprotokolle.",
+      "d":"Warehouse Query Insights erfasst T-SQL-Anweisungen für ein Warehouse oder einen SQL-Endpunkt, nicht M-Schritte in Dataflow Gen2."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0043",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un modello semantico con caricamento completo termina l'aggiornamento alle 06:00 UTC. Verso le 09:00 UTC, gli utenti interattivi di report Power BI sulla stessa capacità Fabric F64 notano ritardi nelle visualizzazioni, anche se l'aggiornamento è terminato ore prima.",
+  "question": "Perché l'aggiornamento mattutino completato può ancora influire sulle prestazioni interattive alle 09:00 UTC?",
+  "options": [
+    {"id": "a", "text": "Le query interattive dei report rieseguono sempre su richiesta gli aggiornamenti del modello semantico."},
+    {"id": "b", "text": "Gli aggiornamenti dei modelli semantici eliminano le shortcut OneLake memorizzate nella cache per 12 ore."},
+    {"id": "c", "text": "Le operazioni in background, come gli aggiornamenti pianificati, vengono distribuite nell'arco di 24 ore."},
+    {"id": "d", "text": "L'app Capacity Metrics sospende tutte le query interattive nelle ore mattutine."}
+  ],
+  "explanation": {
+    "correct": "Fabric distribuisce su 24 ore il consumo di CU delle operazioni in background. Un aggiornamento intenso alle 06:00 UTC contribuisce ancora al carico distribuito alle 09:00 UTC e può sommarsi al picco del traffico interattivo, causando throttling.",
+    "wrong": {
+      "a": "Le query dei report importati leggono dati compressi in memoria e non attivano aggiornamenti completi del modello semantico.",
+      "b": "Gli aggiornamenti del modello semantico non eliminano le shortcut OneLake.",
+      "d": "L'app Capacity Metrics segnala solo dati di telemetria e non sospende né limita i carichi di lavoro dei workspace."
+    }
+  }
+}

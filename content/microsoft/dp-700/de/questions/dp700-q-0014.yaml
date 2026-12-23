@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0014","exam":"dp-700","lang":"de",
+  "scenario":"Ein externer Prüfer muss schreibgeschützte T-SQL-Abfragen auf kuratierten Tabellen über einen Lakehouse-SQL-Analytics-Endpunkt ausführen. Dort wird SQL Row-Level Security erzwungen. Der Prüfer darf keine rohen Parquet-Dateien direkt über Spark-Notebooks lesen.",
+  "question":"Welche Elementfreigabeberechtigung sollte für das Lakehouse erteilt werden?",
+  "options":[
+    {"id":"a","text":"Nur ReadData aktivieren und ReadAll deaktiviert lassen."},
+    {"id":"b","text":"Reshare erteilen, aber weder Read noch ReadData."},
+    {"id":"c","text":"Nur ReadAll aktivieren und ReadData deaktiviert lassen."},
+    {"id":"d","text":"ReadAll erteilen und den Benutzer zum Workspace Contributor machen."}
+  ],
+  "explanation":{
+    "correct":"ReadData erlaubt Abfragen über den SQL-Analytics-Endpunkt, auf die SQL-Sicherheitsrichtlinien angewendet werden. Wenn ReadAll deaktiviert bleibt, sind direkte Spark- oder OneLake-Dateizugriffe ausgeschlossen, die SQL-spezifische Regeln umgehen könnten.",
+    "wrong":{
+      "b":"Reshare steuert, ob Freigaben weitergegeben werden dürfen. Es gewährt keinen Abfragezugriff über den SQL-Endpunkt.",
+      "c":"ReadAll macht die zugrunde liegenden Dateien in OneLake für Spark verfügbar und erzwingt nicht die Regeln des SQL-Endpunkts.",
+      "d":"Contributor gewährt Bearbeitungsrechte und umgeht Einschränkungen für Viewer. ReadAll macht außerdem Rohdateien zugänglich."
+    }
+  }
+}

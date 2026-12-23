@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0036","exam":"dp-700","lang":"de",
+  "scenario":"Ein Real-Time-Dashboard in Eventhouse fragt häufig die letzten 14 Tage einer Delta-Tabelle ab, die über eine OneLake-Verknüpfung mit einem Lakehouse verbunden ist. Aktualisierungen sind langsam, weil jede Abfrage entfernte Parquet-Dateien durchsucht. Das Team möchte jedoch nicht fünf Jahre Verlauf in eine native Tabelle kopieren.",
+  "question":"Welche Funktion beschleunigt Abfragen für die letzten 14 Tage, ohne die gesamte Fünfjahrestabelle zu duplizieren?",
+  "options":[
+    {"id":"a","text":"Query acceleration mit einem 14-tägigen Hot-Zeitraum anhand der Ereigniszeitspalte aktivieren."},
+    {"id":"b","text":"Dynamische Datenmaskierung für die Datumsspalte der Verknüpfung aktivieren."},
+    {"id":"c","text":"OneLake-Verfügbarkeit deaktivieren und die Delta-Tabelle in rohe CSV-Dateien umwandeln."},
+    {"id":"d","text":"Dashboard-Nutzern Workspace Admin zuweisen, damit sie die Latenz der Verknüpfung umgehen."}
+  ],
+  "explanation":{
+    "correct":"Query acceleration speichert geeignete Delta-Dateien im Cache und indiziert sie. Mit HotDateTimeColumn richtet sich die Eignung nach Dateistatistiken zur Ereigniszeit statt nach der Dateiänderungszeit. Ältere Dateien bleiben an der Quelle verfügbar, ohne die gesamte Tabelle zu kopieren.",
+    "wrong":{
+      "b":"Dynamische Datenmaskierung verschleiert angezeigte Spaltenwerte und beschleunigt keine Speicherscans.",
+      "c":"Die Umwandlung von Delta in CSV entfernt spaltenorientierte Metadaten und verhindert die Verwendung von Query acceleration.",
+      "d":"Workspace-Admin-Berechtigungen erstellen keinen lokalen Cache und beschleunigen das Lesen entfernter Parquet-Dateien nicht."
+    }
+  }
+}

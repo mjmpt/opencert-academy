@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0012",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Em um tenant Fabric comercial, um desenvolvedor é Admin do pipeline e proprietário do semantic model que está sendo implantado. Ele tem a função Member em Test e Viewer em Production. Ambos os workspaces já estão atribuídos.",
+  "question": "Por que a implantação para Production falha ou não está disponível?",
+  "options": [
+    {"id": "a", "text": "Deployment rules impedem a promoção de semantic models além do estágio Test."},
+    {"id": "b", "text": "A implantação exige Contributor ou uma função superior nos dois workspaces."},
+    {"id": "c", "text": "Um deployment pipeline só pode ter dois estágios quando mantém integração Git."},
+    {"id": "d", "text": "Usuários Viewer só podem implantar em Production durante implantações para trás."}
+  ],
+  "explanation": {
+    "correct": "Para implantar entre workspaces existentes em um tenant comercial, um Admin do pipeline também precisa de pelo menos Contributor nos dois workspaces. Member em Test atende ao requisito. Viewer em Production não pode implantar alterações.",
+    "wrong": {
+      "a": "Deployment rules podem redirecionar fontes de dados de semantic models ao promovê-los para Test e Production.",
+      "c": "Deployment pipelines aceitam de 2 a 10 estágios e também podem usar integração Git.",
+      "d": "Uma implantação para trás também exige funções com permissão de gravação no workspace de destino, nunca Viewer."
+    }
+  }
+}

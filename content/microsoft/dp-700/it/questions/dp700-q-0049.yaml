@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0049",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un aggiornamento Dataflow Gen2 non riesce durante l'esecuzione notturna con un errore opaco di valutazione Mashup. Un ingegnere deve ottenere la traccia diagnostica completa del motore Power Query per individuare il passaggio della query non riuscito prima che scadano i log.",
+  "question": "Dove dovrebbe recuperare i log diagnostici dettagliati l'ingegnere?",
+  "options": [
+    {"id": "a", "text": "La scheda stdout del driver in Spark History Server."},
+    {"id": "b", "text": "Il riquadro Recent runs di Dataflow Gen2, usando Download detailed logs sull'esecuzione non riuscita."},
+    {"id": "c", "text": "La pagina Storage dell'app Fabric Capacity Metrics."},
+    {"id": "d", "text": "La vista di sistema queryinsights.long_running_queries di Warehouse."}
+  ],
+  "explanation": {
+    "correct": "Recent runs in Dataflow Gen2 consente di scaricare un archivio ZIP con i log dettagliati del motore Power Query Mashup per un aggiornamento non riuscito, durante il periodo di conservazione.",
+    "wrong": {
+      "a": "Dataflow Gen2 viene eseguito sul calcolo Power Query Mashup, non nei notebook Apache Spark.",
+      "c": "La pagina Storage dell'app Capacity Metrics mostra l'utilizzo di OneLake, non le tracce di valutazione Power Query.",
+      "d": "Query Insights di Warehouse tiene traccia delle istruzioni T-SQL eseguite su Warehouse o endpoint SQL, non dei passaggi M di Dataflow Gen2."
+    }
+  }
+}

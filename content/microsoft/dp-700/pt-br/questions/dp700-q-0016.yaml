@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0016",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um engenheiro de dados aplica segurança em nível de coluna em um Fabric Data Warehouse com DENY SELECT em dbo.Employee(TaxId) para a função SG-Analysts. Um analista informa que SELECT * FROM dbo.Employee agora falha com erro de permissão, embora ainda consiga consultar as outras colunas.",
+  "question": "Como o analista deve consultar a tabela para evitar o erro sem deixar de proteger TaxId?",
+  "options": [
+    {"id": "a", "text": "Substituir SELECT * por uma lista explícita das colunas que pode ler."},
+    {"id": "b", "text": "Adicionar o analista à função Admin do workspace para que SELECT * ignore as instruções DENY."},
+    {"id": "c", "text": "Trocar a restrição de coluna por dynamic data masking com default()."},
+    {"id": "d", "text": "Conceder UNMASK em dbo.Employee a SG-Analysts para que TaxId apareça como null."}
+  ],
+  "explanation": {
+    "correct": "Com segurança em nível de coluna, selecionar uma coluna explicitamente negada ou indiretamente por SELECT * gera erro de permissão. Usuários autorizados precisam listar na consulta SELECT apenas as colunas permitidas.",
+    "wrong": {
+      "b": "Conceder Admin expõe TaxId e viola a política de privilégio mínimo.",
+      "c": "Dynamic data masking faz a consulta retornar valores ofuscados, em vez de negar estritamente o acesso à coluna.",
+      "d": "UNMASK revela valores mascarados em texto sem formatação. Não resolve uma regra DENY SELECT de CLS."
+    }
+  }
+}

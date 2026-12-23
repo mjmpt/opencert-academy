@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0021",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un proveedor externo deposita 400 archivos CSV pequeños en 20 segundos cada tarde. Cuando un evento de almacenamiento de Fabric inicia un pipeline con notebook PySpark para cada archivo que llega, decenas de ejecuciones quedan en cola o fallan porque se agota la concurrencia de sesiones de Spark.",
+  "question": "¿Qué ajuste de orquestación gestiona mejor este patrón de cargas en ráfaga?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Aterrizar primero los archivos y ejecutar un único notebook programado o por micro-lotes que procese juntos todos los archivos pendientes."
+    },
+    {
+      "id": "b",
+      "text": "Cambiar el notebook de Python a Scala sin cambiar la granularidad del desencadenador."
+    },
+    {
+      "id": "c",
+      "text": "Configurar 10 reintentos con un intervalo de 5 segundos en la actividad de notebook por archivo."
+    },
+    {
+      "id": "d",
+      "text": "Mover el espacio de trabajo a otro dominio de Fabric para duplicar la concurrencia de Spark."
+    }
+  ],
+  "explanation": {
+    "correct": "Agrupar las ráfagas de archivos pequeños antes de ejecutar Spark evita iniciar cientos de sesiones simultáneas, protege los límites de capacidad y reduce la sobrecarga de archivos pequeños.",
+    "wrong": {
+      "b": "Cambiar de lenguaje no evita que se soliciten 400 sesiones de Spark simultáneas.",
+      "c": "Los reintentos agresivos aumentan la contención de sesiones durante la ráfaga, en vez de reducir los inicios concurrentes.",
+      "d": "Los dominios de Fabric organizan la gobernanza y la propiedad; no aumentan los límites de concurrencia de Spark."
+    }
+  }
+}

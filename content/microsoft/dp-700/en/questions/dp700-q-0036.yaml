@@ -1,0 +1,47 @@
+id: dp700-q-0036
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Real-Time Dashboard in an Eventhouse frequently queries the last 14 days of a Delta table linked via a OneLake shortcut from a Lakehouse. Dashboard refreshes are slow because every query scans remote Parquet files, yet the team does not want to copy all 5 years of history into a native table.
+question: Which feature speeds up the recent 14-day shortcut queries without duplicating the full 5-year table?
+options:
+- id: a
+  text: Enable Query acceleration with a 14-day Hot period based on the event datetime column.
+- id: b
+  text: Enable dynamic data masking on the datetime column of the shortcut.
+- id: c
+  text: Disable OneLake availability and convert the Delta table to raw CSV files.
+- id: d
+  text: Grant dashboard users the workspace Admin role to bypass shortcut latency.
+answer:
+- a
+explanation:
+  correct: Query acceleration caches and indexes eligible Delta files. Setting HotDateTimeColumn makes eligibility depend on file statistics for the event datetime instead of the file modification time. Older files remain available from the source without copying the whole table.
+  wrong:
+    b: Dynamic data masking obfuscates displayed column values and does not accelerate storage scans.
+    c: Converting Delta to CSV removes columnar metadata and prevents Query acceleration from working.
+    d: Workspace Admin privileges do not create local cache or accelerate remote Parquet reads.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/query-acceleration
+  title: Query acceleration for OneLake shortcuts (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - query acceleration
+  - cache
+- url: https://learn.microsoft.com/en-us/kusto/management/alter-query-acceleration-policy-command?view=microsoft-fabric
+  title: Alter query acceleration policy (Microsoft Learn)
+  checked: 2026-12-22
+  expect: [HotDateTimeColumn, modificationTime]
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

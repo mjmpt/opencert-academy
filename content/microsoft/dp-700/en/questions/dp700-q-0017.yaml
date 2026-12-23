@@ -1,0 +1,43 @@
+id: dp700-q-0017
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team configures dynamic data masking (DDM) on a Salary column in a Fabric Data Warehouse so helpdesk users see 0 instead of real amounts. During testing, a helpdesk user without UNMASK runs SELECT COUNT(*) FROM dbo.Employees WHERE Salary > 150000 and successfully determines which executives exceed that threshold.
+question: Why did dynamic data masking not stop this disclosure?
+options:
+- id: a
+  text: DDM only masks string columns and leaves numeric columns completely open.
+- id: b
+  text: DDM prevents accidental visual exposure only and cannot block inference queries using WHERE predicates.
+- id: c
+  text: DDM takes 24 hours to activate after ALTER TABLE runs on a Warehouse.
+- id: d
+  text: Users automatically inherit UNMASK whenever they run COUNT(*) aggregations.
+answer:
+- b
+explanation:
+  correct: Dynamic data masking obfuscates displayed query output to reduce accidental exposure, but users with SELECT permission can still filter or infer underlying values via WHERE clauses. Use CLS or RLS when strict denial is required.
+  wrong:
+    a: DDM masks strings, numbers, and dates using functions such as default() and random().
+    c: DDM rules apply immediately to subsequent queries without a 24-hour propagation delay.
+    d: Running aggregations does not grant the UNMASK permission.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dynamic-data-masking
+  title: Dynamic Data Masking in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - dynamic data masking
+  - unmask
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

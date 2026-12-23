@@ -1,0 +1,20 @@
+id: dp700-q-0008
+exam: dp-700
+lang: ja
+scenario: 4 人のエンジニアが、main branch に接続された 1 つの Fabric 開発ワークスペースで別々の分析機能を開発しています。Pull request をレビューする前に、未コミットのノートブック変更がお互いに上書きされています。
+question: 並行した機能開発を最も適切に分離するには、ワークフローをどう変更しますか？
+options:
+- id: a
+  text: 本番ワークスペースを各エンジニアの feature branch に順番に直接接続する。
+- id: b
+  text: 各エンジニアが branch-out して分離された開発ワークスペースを使い、pull request でマージする。
+- id: c
+  text: Git integration を無効にし、スケジュール済み OneLake storage report で編集を追跡する。
+- id: d
+  text: 未コミットの変更を固定するため、すべてのエンジニアにワークスペース Viewer を付与する。
+explanation:
+  correct: Branch-out ワークフローでは、機能ごとに Git branch と開発者ワークスペースを分けます。Pull request のレビューと main branch へのマージ前にテストできます。
+  wrong:
+    a: 本番環境を進行中の feature branch に接続すると、未レビューのコード変更が稼働中のレポートへ反映されます。
+    c: Storage report は項目サイズを測るだけで、バージョン履歴やマージ制御を提供しません。
+    d: Viewer はノートブックを編集または commit できないため、機能開発自体が止まります。

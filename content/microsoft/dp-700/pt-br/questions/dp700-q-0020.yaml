@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0020",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um fornecedor carrega um arquivo Parquet diário de remessas no Azure Blob Storage em horário imprevisível, entre 01:00 e 05:00 UTC. Atualmente, um pipeline Fabric é executado a cada 10 minutos o dia todo para verificar se o arquivo existe, consumindo unidades de capacidade em execuções vazias.",
+  "question": "Que projeto de automação elimina as execuções de polling vazias e ainda ingere o arquivo logo após a chegada?",
+  "options": [
+    {"id": "a", "text": "Alterar a programação do pipeline de 10 para 2 minutos."},
+    {"id": "b", "text": "Configurar um gatilho de armazenamento baseado em eventos para responder a BlobCreated e passar o caminho e o nome do arquivo como parâmetros."},
+    {"id": "c", "text": "Desabilitar o agendamento do pipeline e depender da atualização do relatório de armazenamento OneLake."},
+    {"id": "d", "text": "Atribuir o workspace a um starter pool Spark personalizado com pausa automática desabilitada."}
+  ],
+  "explanation": {
+    "correct": "Um gatilho de armazenamento baseado em eventos é ativado apenas quando ocorre um evento de criação de arquivo correspondente. Isso elimina polling ocioso e passa os metadados exatos do arquivo como parâmetros do pipeline.",
+    "wrong": {
+      "a": "Aumentar a frequência do polling eleva as execuções vazias do pipeline e o consumo de capacidade.",
+      "c": "O relatório de armazenamento OneLake mede apenas o tamanho dos itens e não pode disparar pipelines de ingestão.",
+      "d": "Manter um pool Spark ativo aumenta os custos de computação ociosa e não detecta arquivos novos."
+    }
+  }
+}

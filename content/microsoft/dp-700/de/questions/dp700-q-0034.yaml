@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0034","exam":"dp-700","lang":"de",
+  "scenario":"Eine Silver-Lakehouse-Tabelle erhält doppelte Aktualisierungen für dieselbe order_line_id mit unterschiedlichen UpdatedAt-Zeitstempeln. Einige Faktzeilen treffen ein, bevor die passende Kundenzeile in DimCustomer vorhanden ist.",
+  "question":"Welche kombinierte Transformation bewahrt korrekte Auftragssummen, ohne Umsatz zu verlieren?",
+  "options":[
+    {"id":"a","text":"dropDuplicates(['order_line_id']) ohne Sortierung aufrufen und DimCustomer per INNER JOIN verknüpfen."},
+    {"id":"b","text":"Alle Zeilen ohne CustomerId entfernen und Auftragssummen direkt mit Auftragspositionen verknüpfen."},
+    {"id":"c","text":"Mit ROW_NUMBER() nach order_line_id partitionieren, nach UpdatedAt DESC sortieren und nur rn = 1 behalten. DimCustomer per LEFT JOIN anbinden und auf Schlüssel -1 zurückfallen."},
+    {"id":"d","text":"Fehlende numerische Beträge durch 0 ersetzen und ausschließlich nach ingestion_date aggregieren."}
+  ],
+  "explanation":{
+    "correct":"Eine deterministische Fensterfunktion behält die neueste Version jedes Schlüssels. Ein LEFT JOIN mit COALESCE(CustomerKey, -1) bewahrt Faktbeträge, auch wenn die Dimension verspätet eintrifft.",
+    "wrong":{
+      "a":"dropDuplicates ohne Sortierung wählt eine beliebige Version. Ein INNER JOIN lässt Umsatzzeilen ohne Dimensionszuordnung unbemerkt weg.",
+      "b":"Gültige Umsatzzeilen zu entfernen, senkt die Finanzsummen. Die Auftragssumme direkt mit Auftragspositionen zu verbinden, kann Beträge durch Mehrfachzuordnung doppelt zählen.",
+      "d":"Unbekannte numerische Werte durch 0 zu ersetzen, verzerrt Mittelwerte. Die Gruppierung nach ingestion_date ordnet verspätete Ereignisse dem falschen Datum zu."
+    }
+  }
+}

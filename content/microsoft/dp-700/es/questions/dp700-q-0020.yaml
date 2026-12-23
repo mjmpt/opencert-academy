@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0020",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un proveedor carga un único archivo Parquet diario de envíos en Azure Blob Storage a una hora impredecible, entre la 01:00 y las 05:00 UTC. Ahora un pipeline de Fabric se ejecuta cada 10 minutos durante todo el día para comprobar si existe el archivo, por lo que consume unidades de capacidad en ejecuciones vacías.",
+  "question": "¿Qué diseño de automatización elimina las ejecuciones de consulta vacías y, a la vez, ingiere el archivo poco después de su llegada?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Cambiar la programación del pipeline de cada 10 minutos a cada 2 minutos."
+    },
+    {
+      "id": "b",
+      "text": "Configurar un desencadenador de almacenamiento basado en eventos que reaccione a BlobCreated y pase la ruta y el nombre del archivo como parámetros."
+    },
+    {
+      "id": "c",
+      "text": "Deshabilitar la programación del pipeline y depender de la actualización del informe de almacenamiento de OneLake."
+    },
+    {
+      "id": "d",
+      "text": "Asignar el espacio de trabajo a un starter pool de Spark personalizado con la pausa automática desactivada."
+    }
+  ],
+  "explanation": {
+    "correct": "Un desencadenador de almacenamiento basado en eventos se activa solo cuando ocurre un evento de creación de archivo que coincide. Así elimina la consulta periódica inactiva y pasa al pipeline los metadatos exactos del archivo como parámetros.",
+    "wrong": {
+      "a": "Consultar con más frecuencia aumenta las ejecuciones vacías del pipeline y el consumo de capacidad.",
+      "c": "El informe de almacenamiento de OneLake solo mide el tamaño de los elementos y no puede activar pipelines de ingesta.",
+      "d": "Mantener activo un pool de Spark aumenta el costo de cómputo inactivo y no detecta archivos nuevos."
+    }
+  }
+}

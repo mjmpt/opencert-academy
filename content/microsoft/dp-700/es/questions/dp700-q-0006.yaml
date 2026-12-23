@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0006",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un trabajo de Apache Airflow en Fabric se inicia según lo programado dentro de un pool personalizado, pero una tarea falla con un error de acceso denegado al intentar activar un pipeline de Fabric en el espacio de trabajo.",
+  "question": "¿Qué comprobación administrativa resuelve directamente el fallo de autorización de la tarea?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Verificar la identidad del espacio de trabajo del trabajo de Airflow y los permisos de la conexión de Fabric en el elemento de destino."
+    },
+    {
+      "id": "b",
+      "text": "Restablecer el starter pool como valor predeterminado del espacio de trabajo de Airflow."
+    },
+    {
+      "id": "c",
+      "text": "Asignar un Environment de Spark predeterminado de mayor tamaño en la configuración de Data Engineering."
+    },
+    {
+      "id": "d",
+      "text": "Añadir nodos al pool personalizado de Airflow para gestionar reintentos paralelos."
+    }
+  ],
+  "explanation": {
+    "correct": "La selección del pool controla el ciclo de vida del runtime y la capacidad de cómputo, no la autorización. Confirma que la identidad del espacio de trabajo esté habilitada para el trabajo y tenga permisos en el pipeline o recurso de destino.",
+    "wrong": {
+      "b": "Volver al starter pool cambia el comportamiento de inicio del cómputo, pero no modifica los permisos de identidad.",
+      "c": "La configuración de Spark Environment se aplica a notebooks y Spark job definitions, no a la autorización de DAG de Airflow.",
+      "d": "Añadir nodos de trabajo mejora la concurrencia, pero no corrige un error de permiso denegado."
+    }
+  }
+}

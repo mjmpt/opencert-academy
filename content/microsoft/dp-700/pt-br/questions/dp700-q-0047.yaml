@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0047",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma Copy activity falha repetidamente com failureType UserError e informa que falta uma coluna de destino após uma alteração de esquema na origem. A política do pipeline agora tenta executar a atividade 10 vezes em intervalos de 30 segundos.",
+  "question": "Como o engenheiro deve tratar esse erro e ajustar o projeto do pipeline?",
+  "options": [
+    {"id": "a", "text": "Mover o workspace do pipeline para outro domínio Fabric."},
+    {"id": "b", "text": "Aumentar as tentativas para 25 e reduzir o intervalo para 5 segundos."},
+    {"id": "c", "text": "Habilitar Skip incompatible rows sem registro para que o pipeline sempre termine com sucesso."},
+    {"id": "d", "text": "Corrigir o mapeamento do esquema e reservar novas tentativas automáticas para erros SystemError transitórios ou de throttling."}
+  ],
+  "explanation": {
+    "correct": "Um UserError de coluna ausente é determinístico e falhará a cada nova tentativa. Corrija o mapeamento e use tentativas limitadas somente para erros transitórios.",
+    "wrong": {
+      "a": "Domínios organizam propriedade e governança, mas não corrigem erros de mapeamento de esquema.",
+      "b": "Novas tentativas em um schema mismatch determinístico desperdiçam segundos de CU e atrasam a notificação sem resolver o erro.",
+      "c": "Ignorar linhas incompatíveis sem registrá-las oculta perda de dados e não corrige a ausência da coluna no mapeamento."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+id: dp700-q-0045
+exam: dp-700
+lang: ja
+scenario: Scheduled Power BI semantic model refresh が upstream credential expiry のため夜間に 4 回連続で失敗しました。Engineer は翌朝 credential を更新しましたが、今後の run も逃したくありません。
+question: Credential 更新後、semantic model settings で何を確認して実行する必要がありますか？
+options:
+- id: a
+  text: 古い schedule を reset するため semantic model を削除して作り直す。
+- id: b
+  text: Credential check が一切不要になるよう semantic model を DirectQuery に変更する。
+- id: c
+  text: Scheduled refresh が自動無効化されたか確認し、明示的に再有効化する。
+- id: d
+  text: Workspace の Monitor hub retention filter を無効にする。
+explanation:
+  correct: Power BI は連続失敗の後に scheduled refresh を自動で無効にします。Credential を修復したら、refresh schedule を明示的に再有効化し、failure notification contact も確認します。
+  wrong:
+    a: Semantic model の再作成は不要です。Report binding や permission が壊れる可能性もあります。
+    b: DirectQuery でも有効な data source credential が必要で、model の query 動作と performance も変わります。
+    d: Monitor hub filter は UI での表示を制御するだけで、無効化された schedule を再有効化しません。

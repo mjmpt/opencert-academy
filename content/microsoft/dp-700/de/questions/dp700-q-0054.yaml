@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0054","exam":"dp-700","lang":"de",
+  "scenario":"Eine Streamingpipeline hängt alle fünf Minuten Micro-Batches an eine Lakehouse-Delta-Tabelle an. Nach einigen Monaten enthält die Tabelle 35.000 sehr kleine Parquet-Dateien. Lesevorgänge aus Power BI Direct Lake sind merklich langsamer geworden.",
+  "question":"Welcher Befehl fasst die kleinen Parquet-Dateien direkt zu größeren, scanfreundlichen Dateien zusammen und beschleunigt so Lesevorgänge?",
+  "options":[
+    {"id":"a","text":"VACUUM table_name RETAIN 0 HOURS"},
+    {"id":"b","text":"DESCRIBE DETAIL table_name"},
+    {"id":"c","text":"UPDATE STATISTICS table_name"},
+    {"id":"d","text":"OPTIMIZE table_name VORDER"}
+  ],
+  "explanation":{
+    "correct":"OPTIMIZE fasst kleine Parquet-Dateien zu größeren Dateien zusammen. Mit VORDER wird zusätzlich die für Fabric-Lesevorgänge optimierte Sortierung, Kodierung und Komprimierung angewendet, was SQL- und Direct-Lake-Scans beschleunigt.",
+    "wrong":{
+      "a":"VACUUM löscht nicht referenzierte, veraltete Dateien, um Speicherplatz freizugeben. Es kompaktiert keine aktiven kleinen Dateien und beschleunigt Lesevorgänge nicht direkt.",
+      "b":"DESCRIBE DETAIL untersucht Tabellenmetadaten und Dateizahlen, ändert aber keine physischen Dateien.",
+      "c":"UPDATE STATISTICS aktualisiert Statistiken des SQL-Abfrageoptimierers und kompaktifiziert keine Delta-Parquet-Dateien."
+    }
+  }
+}

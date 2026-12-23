@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0048",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "Dataflow Gen2 原先可快速刷新五个云端 ADLS Gen2 查询。分析师添加了一个通过数据网关访问本地 SQL Server 的小型查找查询后，只要本地网关重启，整个刷新就会失败。",
+  "question": "为什么云查询现在依赖本地数据网关？",
+  "options": [
+    {
+      "id": "a",
+      "text": "添加任何 SQL Server 查询都会自动禁用租户所有工作区的 Fast Copy"
+    },
+    {
+      "id": "b",
+      "text": "Dataflow Gen2 中的云查询必须安装本地网关才能运行"
+    },
+    {
+      "id": "c",
+      "text": "Dataflow Gen2 会将所有 OneLake 目标表存储在网关服务器磁盘上"
+    },
+    {
+      "id": "d",
+      "text": "只要 Dataflow Gen2 中有一个查询需要网关，该数据流中的所有查询都会通过该网关路由"
+    }
+  ],
+  "explanation": {
+    "correct": "只要数据流中至少有一个查询需要网关，Dataflow Gen2 就会将该数据流内的每个查询都经由网关路由。将本地数据提取拆分为单独的数据流，可使云刷新不受网关中断影响。",
+    "wrong": {
+      "a": "添加 SQL 查找查询不会禁用整个租户的 Fast Copy。",
+      "b": "纯云端 Dataflow Gen2 项目使用云计算资源运行，无需本地网关。",
+      "c": "OneLake 目标表仍保存在云存储中，不会保存到本地网关主机。"
+    }
+  }
+}

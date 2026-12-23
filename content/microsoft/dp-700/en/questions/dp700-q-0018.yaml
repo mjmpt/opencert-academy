@@ -1,0 +1,43 @@
+id: dp700-q-0018
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A governance engineer prepares a OneLake security role that lets report consumers read a published Lakehouse table. The engineer has the workspace Contributor role and wants to verify the permissions that consumers will receive.
+question: Which identity should the engineer use to test the consumer's access?
+options:
+- id: a
+  text: A representative read-only user with the intended item permissions and OneLake role
+- id: b
+  text: The engineer's own Contributor account after applying the consumer's OneLake role
+- id: c
+  text: The account of the person who certified the Lakehouse, with its existing permissions
+- id: d
+  text: A workspace Admin account with broad access, after enabling the consumer's report filters
+answer:
+- a
+explanation:
+  correct: A test user with the actual read-only permissions and group membership of a consumer exercises the intended OneLake data access policy.
+  wrong:
+    b: The Contributor account has broader workspace access, so the results do not represent a read-only consumer.
+    c: Certification records an endorsement of the item. The certifier's own permissions may differ from the consumer's permissions.
+    d: Report filters shape what the report shows. An Admin account still has a different access profile from a consumer.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-security
+  title: Data security overview for OneLake (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - onelake security
+  - viewer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

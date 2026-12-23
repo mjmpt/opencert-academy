@@ -1,0 +1,27 @@
+id: dp700-q-0018
+exam: dp-700
+lang: fr
+scenario: Un ingénieur en gouvernance prépare un rôle de sécurité OneLake pour permettre aux consommateurs de rapports
+  de lire une table Lakehouse publiée. L’ingénieur a le rôle Contributor dans l’espace de travail et veut vérifier
+  les autorisations qui seront accordées aux consommateurs.
+question: Quelle identité l’ingénieur doit-il utiliser pour tester l’accès du consommateur ?
+options:
+- id: a
+  text: Un utilisateur représentatif en lecture seule ayant les autorisations d’élément et le rôle OneLake prévus
+- id: b
+  text: Son propre compte Contributor après l’application du rôle OneLake du consommateur
+- id: c
+  text: Le compte de la personne qui a certifié le Lakehouse, avec ses autorisations actuelles
+- id: d
+  text: Un compte Admin de l’espace de travail doté d’un accès étendu, après activation des filtres de rapport du
+    consommateur
+explanation:
+  correct: Un utilisateur de test ayant les autorisations en lecture seule et l’appartenance au groupe d’un consommateur
+    réel exerce la stratégie d’accès aux données OneLake prévue.
+  wrong:
+    b: Le compte Contributor dispose d’un accès plus large à l’espace de travail. Le résultat ne représente donc
+      pas celui d’un consommateur en lecture seule.
+    c: La certification consigne la validation de qualité de l’élément. Les autorisations du certificateur peuvent
+      différer de celles du consommateur.
+    d: Les filtres de rapport déterminent ce que le rapport affiche. Un compte Admin conserve un profil d’accès
+      différent de celui d’un consommateur.

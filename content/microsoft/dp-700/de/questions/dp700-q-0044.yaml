@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0044","exam":"dp-700","lang":"de",
+  "scenario":"Ein Kapazitätsadministrator sieht auf einer gemeinsam genutzten F64-Kapazität einen Auslastungssprung über 100 Prozent. Die Person muss die genauen semantischen Modelle und Notebooks identifizieren, die in diesem 30-Sekunden-Zeitraum Hintergrund-CU-Sekunden verursachen.",
+  "question":"Welche Ansicht in der Microsoft Fabric Capacity Metrics-App sollte der Administrator öffnen?",
+  "options":[
+    {"id":"a","text":"Die Registerkarte Refresh history in einem einzelnen Lakehouse-Element."},
+    {"id":"b","text":"Den Bereich für den Synchronisierungsstatus der Workspace-Git-Integration."},
+    {"id":"c","text":"Die Registerkarte für die Bibliotheksverwaltung der Spark-Umgebung."},
+    {"id":"d","text":"Die Timepoint-Detailseite, die über das Compute-Auslastungsdiagramm geöffnet wird."}
+  ],
+  "explanation":{
+    "correct":"Wenn der Administrator auf der Compute-Seite einen Spitzenwert öffnet, zeigt Timepoint detail interaktive und Hintergrundvorgänge, Workspaces, Elemente und geglättete CU-Sekunden dieses 30-Sekunden-Fensters.",
+    "wrong":{
+      "a":"Der Aktualisierungsverlauf zeigt Status und Dauer für ein semantisches Modell, nicht den CU-Verbrauch über mehrere Workspaces einer gemeinsam genutzten Kapazität.",
+      "b":"Die Git-Integration verfolgt Änderungen an der Versionsverwaltung und nicht den CU-Verbrauch.",
+      "c":"Die Registerkarten der Spark-Umgebung verwalten Bibliotheken und Runtime-Einstellungen, nicht die Kapazitätsauslastung."
+    }
+  }
+}

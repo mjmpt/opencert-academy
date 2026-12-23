@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0046",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un team logistico di magazzino invia in streaming temperature dei congelatori tramite Fabric Eventstream. Gli operatori vogliono una notifica Microsoft Teams e l'avvio automatico di una pipeline Fabric solo se un congelatore rimane sopra -15 gradi Celsius per 10 minuti continui.",
+  "question": "Quale funzionalità dovrebbe configurare il team senza scrivere un servizio personalizzato di controllo periodico?",
+  "options": [
+    {"id": "a", "text": "Una regola Fabric Activator collegata a Eventstream in modalità Live con una condizione di durata continuativa."},
+    {"id": "b", "text": "Un'email di notifica per errori di aggiornamento pianificato del modello semantico."},
+    {"id": "c", "text": "Una soglia statica di timeout dell'attività Copy in una pipeline batch notturna."},
+    {"id": "d", "text": "Una regola di avviso dell'app Fabric Capacity Metrics nella scheda Throttling."}
+  ],
+  "explanation": {
+    "correct": "Fabric Activator monitora i dati in streaming da Eventstream in modalità Live, valuta regole con stato e durata continuativa per evitare rumore e può inviare messaggi Teams o attivare automaticamente pipeline Fabric.",
+    "wrong": {
+      "b": "Le notifiche di aggiornamento del modello semantico scattano solo per aggiornamenti BI pianificati non riusciti, non per condizioni di sensori in streaming.",
+      "c": "Il timeout dell'attività Copy gestisce i limiti di durata delle copie batch, non i flussi di sensori in tempo reale.",
+      "d": "L'app Capacity Metrics tiene traccia dell'utilizzo delle CU e non offre avvisi nativi su soglie di dati né trigger di pipeline."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0036",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "Eventhouse 中的 Real-Time Dashboard 经常查询通过 OneLake shortcut 从 Lakehouse 链接的 Delta 表最近 14 天数据。每次仪表板刷新都很慢，因为查询会扫描远程 Parquet 文件。团队不想把 5 年历史数据全部复制到原生表中。",
+  "question": "哪项功能能在不复制完整 5 年表的情况下加速近期 14 天的 shortcut 查询？",
+  "options": [
+    {
+      "id": "a",
+      "text": "启用 Query acceleration，并根据事件时间列设置 14 天的 Hot 缓存期"
+    },
+    {
+      "id": "b",
+      "text": "在 shortcut 的日期时间列上启用动态数据掩码"
+    },
+    {
+      "id": "c",
+      "text": "禁用 OneLake 可用性，并将 Delta 表转换为原始 CSV 文件"
+    },
+    {
+      "id": "d",
+      "text": "为仪表板用户授予工作区 Admin 角色以绕过 shortcut 延迟"
+    }
+  ],
+  "explanation": {
+    "correct": "Query acceleration 会缓存符合条件的 Delta 文件并为其建立索引。设置 HotDateTimeColumn 后，系统使用事件时间列的文件级统计判定资格。较旧的文件仍可从源读取，无须复制整张表。",
+    "wrong": {
+      "b": "动态数据掩码会混淆列值，不会加速存储扫描。",
+      "c": "将 Delta 转换为 CSV 会移除列式元数据，并使 Query acceleration 无法工作。",
+      "d": "工作区 Admin 权限不会创建本地缓存，也不会加速远程 Parquet 读取。"
+    }
+  }
+}

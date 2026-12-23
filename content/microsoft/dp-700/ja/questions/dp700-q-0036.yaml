@@ -1,0 +1,20 @@
+id: dp700-q-0036
+exam: dp-700
+lang: ja
+scenario: Eventhouse の Real-Time Dashboard は、Lakehouse から OneLake shortcut でリンクした Delta table の直近 14 日分を頻繁に query します。毎回 remote Parquet file を scan するため refresh が遅い一方、チームは 5 年分すべてを native table にコピーしたくありません。
+question: 5 年分の table 全体を複製せずに、shortcut の直近 14 日 query を高速化する機能はどれですか？
+options:
+- id: a
+  text: Query acceleration を有効にし、イベント日時列を基準とする 14 日間の Hot 期間を設定する。
+- id: b
+  text: Shortcut の datetime column に dynamic data masking を有効にする。
+- id: c
+  text: OneLake availability を無効にして、Delta table を raw CSV file に変換する。
+- id: d
+  text: Dashboard user に workspace Admin role を付与し、shortcut の latency を回避する。
+explanation:
+  correct: Query acceleration は、条件を満たす Delta ファイルをキャッシュして index を作成します。HotDateTimeColumn を設定すると、ファイルの変更時刻に代えてイベント日時列のファイル単位の統計で判定します。テーブル全体をコピーせず、古いファイルもソースから読み取れます。
+  wrong:
+    b: Dynamic data masking は表示する column value を隠す機能であり、storage scan を高速化しません。
+    c: Delta を CSV に変換すると columnar metadata が失われ、Query acceleration も使えません。
+    d: Workspace Admin privilege を付与しても local cache は作られず、remote Parquet の読み取りは高速化されません。

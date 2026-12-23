@@ -1,0 +1,20 @@
+id: dp700-q-0015
+exam: dp-700
+lang: ja
+scenario: Finance アナリストは、Payroll Warehouse と Revenue Warehouse の両方を含むワークスペースで Viewer ロールを割り当てられた Entra security group に所属しています。管理者は、アナリストに Revenue Warehouse だけを見せ、ワークスペース内のほかの項目を見せないようにします。
+question: 1 つの項目だけを表示させるには、管理者はアクセス許可をどう変更する必要がありますか？
+options:
+- id: a
+  text: アナリストをワークスペース ロールのグループから外し、Revenue Warehouse だけを直接共有する。
+- id: b
+  text: ワークスペース Viewer ロールは維持し、Payroll Warehouse の項目レベル共有を削除する。
+- id: c
+  text: アナリストのワークスペース ロールを Viewer から Contributor に下げる。
+- id: d
+  text: OneLake カタログで Revenue Warehouse を昇格させ、Payroll Warehouse を上書きさせる。
+explanation:
+  correct: ワークスペース ロールと項目レベルのアクセス許可は加算されます。共有ワークスペース内の 1 項目だけにユーザーを制限するには、広いワークスペース ロールを削除し、必要な項目だけに直接アクセスを付与します。
+  wrong:
+    b: ワークスペース Viewer ロールがワークスペース全体を対象としている間は、項目共有を削除しても影響しません。
+    c: Contributor は Viewer より多くのアクセスを持ち、すべての項目への編集と完全なデータ アクセスを付与します。
+    d: 承認は検出時に品質状態を示しますが、ほかのワークスペース項目へのアクセスを拒否する機能ではありません。

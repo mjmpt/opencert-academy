@@ -1,0 +1,20 @@
+id: dp700-q-0033
+exam: dp-700
+lang: ja
+scenario: エンジニアは Eventhouse table BronzeMeters を対象とする次の SQL query を KQL に変換する必要があります。SELECT region, CAST(ts AS DATE) AS d, SUM(kwh) AS total FROM BronzeMeters WHERE status = 'OK' GROUP BY region, CAST(ts AS DATE) HAVING SUM(kwh) > 10000。
+question: 同等の結果を生成する KQL query はどれですか？
+options:
+- id: a
+  text: BronzeMeters | summarize total = sum(kwh) by region | having total > 10000
+- id: b
+  text: BronzeMeters | where total > 10000 | summarize total = sum(kwh) by region, bin(ts, 1d)
+- id: c
+  text: BronzeMeters | where status == 'OK' | summarize total = sum(kwh) by region, d = bin(ts, 1d) | where total > 10000
+- id: d
+  text: BronzeMeters | filter status = 'OK' | group by region, ts | order by total desc
+explanation:
+  correct: KQL は操作を順番に pipe します。まず `where status == 'OK'` で未集計行を絞り、`summarize ... by region, d = bin(ts, 1d)` で日単位にまとめ、2 つ目の where 句を summarize の後に適用して SQL HAVING を再現します。
+  wrong:
+    a: KQL に having operator はありません。また status filter と日単位の binning が欠けています。
+    b: Summarize の前に total をフィルターすると、まだ存在しない集計列を参照します。
+    d: 単一の `=` を使う filter と group by は、有効な KQL 集計構文ではありません。

@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0060",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un dispatcher ejecuta una consulta KQL desde un Real-Time Dashboard que une una tabla VehicleTelemetry de miles de millones de filas a la izquierda con una tabla pequeña FleetRegistry de 5000 filas a la derecha. El filtro EventTime se aplica después del join y la consulta suele producir E_LOW_MEMORY_CONDITION.",
+  "question": "¿Qué reescritura resuelve mejor el cuello de botella de memoria?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Sustituir el filtro EventTime por una búsqueda de cadena con comodín inicial en todas las columnas."
+    },
+    {
+      "id": "b",
+      "text": "Filtrar VehicleTelemetry primero por EventTime, proyectar solo las columnas necesarias y colocar la tabla FleetRegistry más pequeña a la izquierda del join."
+    },
+    {
+      "id": "c",
+      "text": "Aumentar la retención hot cache de 14 a 365 días sin cambiar la consulta."
+    },
+    {
+      "id": "d",
+      "text": "Ejecutar SELECT * mediante una consulta T-SQL con WHERE YEAR(EventTime) = 2026."
+    }
+  ],
+  "explanation": {
+    "correct": "KQL poda extents si el filtro EventTime aparece primero y crea la tabla hash en memoria a partir del lado izquierdo del join. Filtrar antes, proyectar solo las columnas necesarias y situar la dimensión pequeña a la izquierda reduce mucho el uso de memoria.",
+    "wrong": {
+      "a": "Las búsquedas con comodín inicial impiden usar índices y fuerzan costosos análisis de texto completo.",
+      "c": "Ampliar la hot cache aumenta el consumo y el costo de SSD, pero no corrige un plan de join KQL ineficiente en memoria.",
+      "d": "SELECT * y el filtro YEAR() no SARGable de T-SQL aumentan la E/S e impiden podar row groups."
+    }
+  }
+}

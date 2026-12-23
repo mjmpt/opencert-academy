@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0055","exam":"dp-700","lang":"de",
+  "scenario":"Ein Data-Engineering-Team möchte OneLake-Speicher freigeben, der von veralteten Delta-Parquet-Dateien nach täglichen MERGE- und OPTIMIZE-Läufen belegt wird. Ein sieben Tage langes Rollbackfenster für Delta time travel muss erhalten bleiben.",
+  "question":"Welcher Befehl erreicht dieses Ziel sicher?",
+  "options":[
+    {"id":"a","text":"VACUUM gold_orders RETAIN 168 HOURS ausführen, nachdem das Ergebnis mit DRY RUN geprüft wurde."},
+    {"id":"b","text":"OPTIMIZE gold_orders ZORDER BY (order_id) ausführen."},
+    {"id":"c","text":"ALTER TABLE gold_orders CLUSTER BY (order_date) ausführen."},
+    {"id":"d","text":"SET spark.sql.parquet.vorder.default = true festlegen."}
+  ],
+  "explanation":{
+    "correct":"VACUUM löscht nicht referenzierte Dateien, die älter als der Aufbewahrungsgrenzwert sind. 168 Stunden entsprechen sieben Tagen und bewahren das time-travel-Fenster, während Speicherplatz frei wird. DRY RUN zeigt die geplanten Löschungen vorab.",
+    "wrong":{
+      "b":"OPTIMIZE schreibt kompaktierte Dateien, löscht aber keine älteren, nicht referenzierten Dateien.",
+      "c":"Eine Änderung der Metadaten für Liquid Clustering löscht keine alten, nicht referenzierten Parquet-Dateien.",
+      "d":"V-Order wirkt sich auf künftige Parquet-Schreibvorgänge aus und bereinigt keine historischen Dateien."
+    }
+  }
+}

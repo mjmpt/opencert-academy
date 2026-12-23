@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0002",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um workspace de Finanças é associado ao domínio Finance. Um usuário consegue encontrar um Lakehouse no catálogo, mas recebe acesso negado ao tentar ler os dados.",
+  "question": "Que ação o administrador deve tomar para investigar o problema de acesso?",
+  "options": [
+    {"id": "a", "text": "Alterar o domínio de negócios do workspace para conceder acesso ao usuário."},
+    {"id": "b", "text": "Atualizar o relatório de armazenamento do OneLake até que o usuário consiga ler o Lakehouse."},
+    {"id": "c", "text": "Revisar separadamente as permissões do item e dos dados do usuário, sem depender da associação ao domínio."},
+    {"id": "d", "text": "Certificar o Lakehouse para que encontrá-lo no catálogo inclua permissão de leitura."}
+  ],
+  "explanation": {
+    "correct": "A associação a um domínio ajuda a organizar a propriedade e a descoberta. As permissões do item e dos dados determinam se o usuário pode ler o Lakehouse.",
+    "wrong": {
+      "a": "Alterar apenas o domínio não concede permissão para ler o Lakehouse.",
+      "b": "O relatório de armazenamento mostra o tamanho dos itens. Atualizá-lo não concede acesso aos dados.",
+      "d": "A certificação comunica o status de qualidade de um item. Ela não concede acesso."
+    }
+  }
+}

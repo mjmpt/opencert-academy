@@ -1,0 +1,20 @@
+id: dp700-q-0031
+exam: dp-700
+lang: ja
+scenario: 小売業者はコンプライアンス要件により、移動せずそのまま残す必要がある 30 TB の raw CSV と Parquet event archive を Amazon S3 bucket に保存しています。エンジニアはファイルをコピーせず Fabric Lakehouse からクエリし、後から安全にリンクを削除したいと考えています。
+question: OneLake shortcut はどこに作成し、削除したとき S3 file はどうなりますか？
+options:
+- id: a
+  text: '`Tables/` の下に shortcut を作成し、削除すると S3 bucket を完全に空にする。'
+- id: b
+  text: '`Files/` の下に shortcut を作成し、削除すると pointer だけを取り除き、S3 file はそのまま残す。'
+- id: c
+  text: Warehouse schema 内に shortcut を作成し、削除するとリモート archive を切り詰める。
+- id: d
+  text: '`Files/` の下に shortcut を作成し、削除すると自動的に 30 TB を Fabric にコピーする。'
+explanation:
+  correct: Raw CSV と Delta ではない Parquet folder は `Files/` の下に配置します (`Tables/` は有効な Delta または対応 table folder 用です)。OneLake shortcut を削除してもシンボリック リンクだけが削除され、ソース データはそのまま残ります。
+  wrong:
+    a: '`Tables/` には Delta/Iceberg table 構造が必要です。また shortcut を削除しても基盤の S3 file は削除されません。'
+    c: OneLake shortcut の削除でリモート bucket を切り詰めることはできません。Raw CSV は Lakehouse の `Files/` に置きます。
+    d: Shortcut の削除によって Fabric への物理コピーが始まることはありません。

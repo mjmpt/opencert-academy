@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0035",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma equipe de operações precisa de KQL update policies, materialized views e indexação Eventhouse nativa mais rápida para eventos de sensores ao vivo, além de joins ad hoc ocasionais com uma tabela Delta histórica de 4 TB no Lakehouse.",
+  "question": "Como os dois conjuntos de dados devem ser representados no banco KQL?",
+  "options": [
+    {"id": "a", "text": "Desabilitar o armazenamento do banco KQL e consultar os dois conjuntos apenas com Dataflow Gen2."},
+    {"id": "b", "text": "Expor eventos de sensores ao vivo com um shortcut CSV e duplicar diariamente a tabela histórica de 4 TB no Eventhouse."},
+    {"id": "c", "text": "Armazenar os dois conjuntos somente como arquivos CSV externos não acelerados fora do OneLake."},
+    {"id": "d", "text": "Ingerir eventos de sensores ao vivo em uma tabela KQL nativa e referenciar a tabela Delta histórica Lakehouse com um OneLake shortcut."}
+  ],
+  "explanation": {
+    "correct": "Tabelas KQL nativas oferecem streaming ingestion, update policies, materialized views e indexação completa para telemetria ao vivo. Um OneLake shortcut padrão evita duplicar os 4 TB de dados Delta históricos consultados ocasionalmente.",
+    "wrong": {
+      "a": "Dataflow Gen2 é uma ferramenta low-code de preparação em lote, não um mecanismo de consulta Eventhouse em tempo real.",
+      "b": "Shortcuts CSV não oferecem streaming ingestion nem update policies; copiar 4 TB diariamente desperdiça armazenamento.",
+      "c": "Arquivos CSV externos sem aceleração não oferecem indexação KQL nativa nem ingestão rápida de dados ao vivo."
+    }
+  }
+}

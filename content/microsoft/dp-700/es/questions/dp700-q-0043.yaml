@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0043",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un semantic model de importación grande termina de actualizarse a las 06:00 UTC. Cerca de las 09:00 UTC, los usuarios interactivos de informes de Power BI en la misma capacidad Fabric F64 notan retrasos visuales, aunque la actualización terminó hace varias horas.",
+  "question": "¿Por qué la actualización matutina ya completada puede seguir afectando al rendimiento interactivo a las 09:00 UTC?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Las consultas interactivas de informes siempre vuelven a ejecutar actualizaciones del semantic model bajo demanda."
+    },
+    {
+      "id": "b",
+      "text": "Las actualizaciones del semantic model eliminan los OneLake shortcuts almacenados en caché durante 12 horas."
+    },
+    {
+      "id": "c",
+      "text": "Las operaciones en segundo plano, como las actualizaciones programadas, se distribuyen mediante smoothing a lo largo de 24 horas."
+    },
+    {
+      "id": "d",
+      "text": "La aplicación Capacity Metrics pausa todas las consultas interactivas por la mañana."
+    }
+  ],
+  "explanation": {
+    "correct": "Fabric distribuye con smoothing el consumo de CU de operaciones en segundo plano a lo largo de 24 horas. Una actualización pesada de las 06:00 UTC sigue aportando carga distribuida a las 09:00 UTC y puede combinarse con el pico interactivo para provocar throttling.",
+    "wrong": {
+      "a": "Las consultas de informes Import leen datos comprimidos en memoria y no activan actualizaciones completas del semantic model.",
+      "b": "Las actualizaciones del semantic model no eliminan OneLake shortcuts.",
+      "d": "Capacity Metrics solo muestra telemetry; nunca pausa ni limita las cargas de los espacios de trabajo."
+    }
+  }
+}

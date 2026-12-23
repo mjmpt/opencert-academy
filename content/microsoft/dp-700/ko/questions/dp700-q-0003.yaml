@@ -1,0 +1,20 @@
+id: dp700-q-0003
+exam: dp-700
+lang: ko
+scenario: 한 팀이 예약된 운영 DAG에 Fabric Apache Airflow 작업을 사용합니다. 검토 결과 기본 starter pool은 비활성 기간이 지나면 프로비저닝이 해제되어 첫 실행이 지연됩니다. 지연은 작업이 시작되기 전에 발생합니다.
+question: 명시된 런타임 요구 사항을 가장 잘 해결하는 변경은 무엇입니까?
+options:
+- id: a
+  text: 작업 영역을 새 비즈니스 도메인에 할당합니다.
+- id: b
+  text: 별도 작업 영역에서 노트북의 Spark 실행기 메모리를 늘립니다.
+- id: c
+  text: 사용자 지정 Airflow pool을 구성하고 그 위에서 운영 DAG를 확인합니다.
+- id: d
+  text: starter pool이 계속 활성 상태를 유지하도록 모든 엔지니어에게 작업 영역 Admin 권한을 부여합니다.
+explanation:
+  correct: 사용자 지정 Airflow pool은 일시 중지할 때까지 활성 상태를 유지하는 런타임으로 구성할 수 있습니다. 보고된 Airflow 시작 요구 사항에 대응하며 대표 DAG로 확인해야 합니다.
+  wrong:
+    a: 도메인 할당은 작업 영역을 구성하며 Airflow pool의 수명 주기를 변경하지 않습니다.
+    b: Spark 실행기 설정은 Spark 워크로드에 적용되며 Airflow 런타임 시작에는 적용되지 않습니다.
+    d: 작업 영역 Admin 권한은 starter pool의 비활성 동작을 변경하지 않습니다.

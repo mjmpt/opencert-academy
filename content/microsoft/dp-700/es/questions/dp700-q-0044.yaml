@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0044",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un administrador de capacidad observa un pico de utilización superior al 100 % en una capacidad F64 compartida y necesita identificar los semantic models y notebooks concretos que generan segundos de CU en segundo plano durante esa ventana de 30 segundos.",
+  "question": "¿Qué vista de la aplicación Microsoft Fabric Capacity Metrics debe abrir el administrador?",
+  "options": [
+    {
+      "id": "a",
+      "text": "La pestaña Refresh history dentro de un único elemento Lakehouse."
+    },
+    {
+      "id": "b",
+      "text": "El panel de estado de sincronización de Git integration del espacio de trabajo."
+    },
+    {
+      "id": "c",
+      "text": "La pestaña de gestión de bibliotecas de Spark Environment."
+    },
+    {
+      "id": "d",
+      "text": "La página Timepoint detail, abierta desde el gráfico de utilización de Compute."
+    }
+  ],
+  "explanation": {
+    "correct": "Al profundizar en una barra máxima de la página Compute se abre Timepoint detail. La vista enumera operaciones interactivas y en segundo plano, nombres de espacios de trabajo, elementos y segundos de CU distribuidos mediante smoothing para esa ventana de 30 segundos.",
+    "wrong": {
+      "a": "Refresh history muestra el estado y la duración de un semantic model, no el consumo de CU entre espacios de trabajo de una capacidad compartida.",
+      "b": "Git integration registra cambios de control de código fuente, no el consumo de CU.",
+      "c": "Las pestañas de Spark Environment administran bibliotecas y configuración del runtime, no la utilización de capacidad."
+    }
+  }
+}

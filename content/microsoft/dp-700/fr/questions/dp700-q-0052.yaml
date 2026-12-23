@@ -1,0 +1,27 @@
+id: dp700-q-0052
+exam: dp-700
+lang: fr
+scenario: Après qu’une mise à jour du micrologiciel d’un appareil IoT en amont a renommé un champ JSON readingKwh
+  en energyKwh, Eventhouse Fabric continue d’ingérer les lignes sans échec, mais la colonne EnergyKwh ne contient
+  désormais que des valeurs NULL.
+question: Pourquoi l’ingestion s’est-elle poursuivie avec des valeurs NULL, et que faut-il mettre à jour ?
+options:
+- id: a
+  text: L’ingestion en streaming tolère les dérives de schéma en enregistrant NULL dans les chemins non concordants.
+    Mettez à jour le mappage d’ingestion KQL pour référencer $.energyKwh.
+- id: b
+  text: Les raccourcis OneLake ne peuvent pas exposer les champs JSON dans les bases de données KQL.
+- id: c
+  text: La stratégie de rétention Eventhouse a expiré la colonne immédiatement après l’ingestion.
+- id: d
+  text: Eventhouse supprime automatiquement le schéma de table et le recrée avec des valeurs NULL toutes les 24
+    heures.
+explanation:
+  correct: L’ingestion en streaming Eventhouse tolère les chemins de mappage JSON manquants et écrit NULL dans les
+    colonnes non correspondantes. La mise à jour du mappage d’ingestion JSON rétablit l’extraction du champ.
+  wrong:
+    b: Ce scénario concerne le renommage d’un champ JSON pendant l’ingestion Eventhouse, pas les limites des raccourcis
+      OneLake.
+    c: Les stratégies de rétention gèrent les lignes de table au fil du temps, pas les noms d’une colonne à l’arrivée
+      des données.
+    d: Eventhouse ne supprime et ne recrée pas automatiquement les schémas de table toutes les 24 heures.

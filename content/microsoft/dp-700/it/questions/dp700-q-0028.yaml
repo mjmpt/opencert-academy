@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0028",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un data engineer pianifica Spark Structured Streaming per elaborare ogni 15 minuti eventi IoT incrementali in una tabella Delta. Il team vuole che ogni processo riprenda dal progresso salvato sull'origine e termini dopo aver elaborato i dati disponibili.",
+  "question": "Quale configurazione di trigger e checkpoint soddisfa entrambi i requisiti?",
+  "options": [
+    {"id": "a", "text": "Usare trigger(processingTime='1 second') e condividere una cartella checkpoint tra tutti i processi."},
+    {"id": "b", "text": "Impostare outputMode('complete') senza watermark e mantenere il processo in esecuzione in un notebook aperto."},
+    {"id": "c", "text": "Omettere checkpointLocation affinché Spark ricalcoli gli offset direttamente dalla cronologia Git."},
+    {"id": "d", "text": "Usare trigger(availableNow=True) con un checkpointLocation univoco e dedicato alla query di streaming."}
+  ],
+  "explanation": {
+    "correct": "trigger(availableNow=True) elabora l'input disponibile e poi arresta la query. Un checkpointLocation durevole e dedicato consente alle esecuzioni pianificate compatibili di riprendere dagli offset e dallo stato salvati dell'origine.",
+    "wrong": {
+      "a": "Un trigger a intervalli di un secondo mantiene il calcolo sempre attivo e condividere cartelle checkpoint danneggia lo stato del flusso.",
+      "b": "La modalità complete riscrive continuamente intere tabelle aggregate e i notebook interattivi non sono adatti alle pianificazioni di produzione.",
+      "c": "Git non tiene traccia degli offset di streaming. Rimuovere i checkpoint comporta una rielaborazione completa o la perdita dello stato."
+    }
+  }
+}

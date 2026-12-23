@@ -1,0 +1,27 @@
+id: dp700-q-0027
+exam: dp-700
+lang: fr
+scenario: Un client passe de la région commerciale West à la région East en novembre. Finance exige que les revenus
+  historiques du premier et du deuxième trimestre restent attribués à West, tandis que ceux du quatrième trimestre
+  soient attribués à East.
+question: Quel modèle de dimension répond à cette exigence de rapport ?
+options:
+- id: a
+  text: Déclarer PRIMARY KEY ENFORCED sur la colonne naturelle CustomerId dans Fabric Data Warehouse.
+- id: b
+  text: Implémenter SCD Type 1 dans DimCustomer en remplaçant Region sur place.
+- id: c
+  text: Stocker Region uniquement sous forme de texte libre dans chaque ligne de fait et supprimer DimCustomer.
+- id: d
+  text: Implémenter SCD Type 2 dans DimCustomer avec des clés de substitution, des dates d’effet et un indicateur
+    IsCurrent.
+explanation:
+  correct: SCD Type 2 conserve l’historique complet en expirant la ligne client précédente puis en insérant une
+    nouvelle ligne avec une nouvelle clé de substitution et une plage de dates d’effet.
+  wrong:
+    a: Fabric Data Warehouse ne prend en charge que les contraintes NOT ENFORCED, et les clés primaires ne suivent
+      pas l’historique des attributs.
+    b: SCD Type 1 remplace l’historique et réattribue rétroactivement les ventes des premier et deuxième trimestres
+      à la région East.
+    c: La duplication de descriptions dans les tables de faits rompt la conception en étoile et gonfle inutilement
+      le stockage.

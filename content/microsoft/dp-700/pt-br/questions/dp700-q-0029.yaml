@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0029",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma concessionária envia 40.000 eventos de medidores por segundo do Azure Event Hubs. Operações precisa de alertas de interrupção ao vivo em menos de 10 segundos, enquanto Finanças precisa de agregados históricos conciliados armazenados em tabelas Delta para análise de longo prazo.",
+  "question": "Que padrão de carga de streaming atende melhor aos requisitos operacionais e históricos?",
+  "options": [
+    {"id": "a", "text": "Gravar microbatches JSON brutos de 1 segundo diretamente em uma tabela Fabric Data Warehouse."},
+    {"id": "b", "text": "Exportar mensagens Event Hubs para CSV toda noite com um Dataflow Gen2 agendado."},
+    {"id": "c", "text": "Usar um Eventstream de rota dupla para enviar os dados simultaneamente a um banco KQL Eventhouse e a uma tabela Delta Lakehouse."},
+    {"id": "d", "text": "Criar um OneLake shortcut em um Warehouse que aponte para a string de conexão Event Hubs."}
+  ],
+  "explanation": {
+    "correct": "O fan-out de duas rotas Eventstream alimenta Eventhouse para alertas operacionais KQL em menos de um segundo e arquiva os eventos em tabelas Delta Lakehouse para análise histórica e faturamento.",
+    "wrong": {
+      "a": "Inserções contínuas linha a linha em Warehouse têm sobrecarga alta e latência de streaming maior que Eventhouse.",
+      "b": "Exportações noturnas CSV não atendem ao requisito de alertas de interrupção ao vivo em menos de 10 segundos.",
+      "d": "OneLake shortcuts apontam para arquivos ou tabelas de armazenamento, não para streams de mensagens ao vivo do Event Hubs."
+    }
+  }
+}

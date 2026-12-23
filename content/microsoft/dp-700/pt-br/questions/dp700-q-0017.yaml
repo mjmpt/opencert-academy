@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0017",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma equipe de segurança configura dynamic data masking (DDM) na coluna Salary de um Fabric Data Warehouse para que usuários de suporte vejam 0 em vez dos valores reais. Durante os testes, um usuário de suporte sem UNMASK executa SELECT COUNT(*) FROM dbo.Employees WHERE Salary > 150000 e descobre quais executivos ultrapassam esse limite.",
+  "question": "Por que dynamic data masking não impediu essa divulgação?",
+  "options": [
+    {"id": "a", "text": "DDM mascara apenas colunas de texto e deixa colunas numéricas totalmente expostas."},
+    {"id": "b", "text": "DDM apenas evita exposição visual acidental e não bloqueia consultas de inferência que usam predicados WHERE."},
+    {"id": "c", "text": "DDM só é ativado 24 horas depois de ALTER TABLE ser executado em um Warehouse."},
+    {"id": "d", "text": "Usuários herdam UNMASK automaticamente ao executar agregações COUNT(*)."}
+  ],
+  "explanation": {
+    "correct": "Dynamic data masking ofusca a saída visível da consulta para reduzir exposição acidental, mas quem tem permissão SELECT ainda pode filtrar ou inferir valores subjacentes com cláusulas WHERE. Use CLS ou RLS quando for necessário negar o acesso de forma estrita.",
+    "wrong": {
+      "a": "DDM mascara texto, números e datas com funções como default() e random().",
+      "c": "As regras DDM são aplicadas imediatamente às consultas seguintes, sem atraso de propagação de 24 horas.",
+      "d": "Executar agregações não concede a permissão UNMASK."
+    }
+  }
+}

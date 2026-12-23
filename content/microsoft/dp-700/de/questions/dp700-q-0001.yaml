@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0001",
+  "exam": "dp-700",
+  "lang": "de",
+  "scenario": "Ein Workspace-Administrator wählt eine neue Standardumgebung für Spark-Elemente aus. Ein Analyst meldet, dass ein bereits geöffnetes Notebook weiterhin die vorherige Runtime und Bibliotheksauswahl anzeigt.",
+  "question": "Was sollte der Administrator den Analysten zuerst tun lassen, um die neue Workspace-Einstellung zu überprüfen?",
+  "options": [
+    {"id": "a", "text": "Eine zweite Workspace-Standardumgebung erstellen und beide ausgewählt lassen."},
+    {"id": "b", "text": "Die Datenquelle des Notebooks ändern, um das erneute Laden der Umgebung zu erzwingen."},
+    {"id": "c", "text": "Den Workspace in eine andere Fabric-Domäne verschieben."},
+    {"id": "d", "text": "Eine neue Notebook-Sitzung starten, die Workspace default verwendet."}
+  ],
+  "explanation": {
+    "correct": "Eine Änderung der Workspace-Einstellung aktualisiert keine aktive Spark-Sitzung. Eine neue Sitzung mit Workspace default ist der direkte Weg zur Überprüfung.",
+    "wrong": {
+      "a": "Für den Workspace-Standard ist eine ausgewählte Umgebung vorgesehen. Eine zweite Standardumgebung überprüft die gespeicherte Konfiguration nicht.",
+      "b": "Eine Änderung der Datenquelle ersetzt nicht die Konfiguration der aktiven Sitzung.",
+      "c": "Die Domänenzuordnung organisiert Zuständigkeit und Governance. Sie lädt Spark-Runtime-Einstellungen nicht erneut."
+    }
+  }
+}

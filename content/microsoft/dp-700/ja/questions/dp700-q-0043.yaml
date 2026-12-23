@@ -1,0 +1,20 @@
+id: dp700-q-0043
+exam: dp-700
+lang: ja
+scenario: Heavy な import semantic model が 06:00 UTC に refresh を終えました。09:00 UTC ごろ、同じ Fabric F64 capacity 上の対話型 Power BI report user は visual の遅延に気付きました。Refresh は数時間前に終了しています。
+question: 終了した朝の refresh が 09:00 UTC の対話型 performance に影響することがあるのはなぜですか？
+options:
+- id: a
+  text: Interactive report query は常に semantic model refresh を on-demand で再実行する。
+- id: b
+  text: Semantic model refresh は OneLake shortcut の cache を 12 時間削除する。
+- id: c
+  text: Scheduled refresh などの background operation は 24 時間 window で smoothing される。
+- id: d
+  text: Capacity Metrics app は朝の時間帯にすべての interactive query を停止する。
+explanation:
+  correct: Fabric は background CU consumption を 24 時間で smoothing します。重い 06:00 UTC refresh の load は 09:00 UTC にも残り、interactive peak traffic と重なって throttling を引き起こすことがあります。
+  wrong:
+    a: Import report query は圧縮済み in-memory data を読みます。Semantic model refresh 全体を起動することはありません。
+    b: Semantic model refresh は OneLake shortcut を削除しません。
+    d: Capacity Metrics app は telemetry を表示するだけで、workspace workload を停止または throttle しません。

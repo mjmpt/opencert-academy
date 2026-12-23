@@ -1,0 +1,20 @@
+id: dp700-q-0059
+exam: dp-700
+lang: ja
+scenario: Fabric Data Warehouse team は、1 日 15,000 回実行される中程度に遅い query の total compute が、30 日に 1 度実行する大きな役員向け query より多いのではないかと考えています。
+question: 繰り返し実行され、影響の大きい T-SQL statement を特定する Query Insights view はどれですか？
+options:
+- id: a
+  text: '`queryinsights.frequently_run_queries`'
+- id: b
+  text: '`sys.database_triggers`'
+- id: c
+  text: '`EventStreamErrorMetrics`'
+- id: d
+  text: '`SparkMonitoringLogs`'
+explanation:
+  correct: '`queryinsights.frequently_run_queries` は 30 日の history window にわたる実行回数と elapsed duration を集計します。小さな個別改善が大きな CU 削減につながる query を見つけられます。'
+  wrong:
+    b: '`sys.database_triggers` は trigger metadata を示し、過去 query の実行回数や compute consumption を追跡しません。'
+    c: '`EventStreamErrorMetrics` は Eventstream の運用 error を追跡し、Warehouse T-SQL query は扱いません。'
+    d: '`SparkMonitoringLogs` は Apache Spark workload を記録し、Fabric Data Warehouse T-SQL query は扱いません。'

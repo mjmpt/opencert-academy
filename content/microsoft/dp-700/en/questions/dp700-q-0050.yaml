@@ -1,0 +1,44 @@
+id: dp700-q-0050
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A data engineer runs an interactive PySpark notebook. They can read Lakehouse files, but spark.read.synapsesql() returns an authorization error for one table in a Fabric Data Warehouse. The engineer is authorized to read that table only.
+question: What is the most likely fix for this error?
+options:
+- id: a
+  text: Increase the Spark executor memory to prevent container exit code 137.
+- id: b
+  text: Give the user Warehouse item Read and grant SELECT on the required table.
+- id: c
+  text: Run VACUUM on the target Warehouse table with zero hours retention.
+- id: d
+  text: Enable V-Order in the notebook's Spark session configuration.
+answer:
+- b
+explanation:
+  correct: The Spark connector passes the signed-in Microsoft Entra user's credentials to the Warehouse. The user needs item Read to connect and SQL SELECT on the specific table to read it.
+  wrong:
+    a: Exit code 137 relates to out-of-memory failures, not HTTP forbidden TDS authorization errors.
+    c: VACUUM removes obsolete Delta files and has no effect on SQL endpoint authorization.
+    d: V-Order tunes Parquet file layout for reads and does not grant TDS permissions.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/spark-data-warehouse-connector
+  title: Spark connector for Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - synapsesql
+  - Read permission
+  - object-level permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

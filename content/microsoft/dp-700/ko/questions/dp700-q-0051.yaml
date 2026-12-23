@@ -1,0 +1,20 @@
+id: dp700-q-0051
+exam: dp-700
+lang: ko
+scenario: Fabric Data Warehouse 저장 프로시저가 아침 피크 실행 중 대형 fact table 두 개를 조인할 때 tempdb 공간 부족으로 간헐적으로 실패합니다. DBA는 최근 실패 실행을 검사하고 어떤 쿼리가 spill을 일으키거나 과도한 원격 저장소를 스캔했는지 확인해야 합니다.
+question: DBA가 먼저 쿼리해야 하는 뷰는 무엇입니까?
+options:
+- id: a
+  text: sys.triggers
+- id: b
+  text: queryinsights.exec_requests_history
+- id: c
+  text: EventStreamNodeStatus
+- id: d
+  text: DataflowGen2Logs
+explanation:
+  correct: queryinsights.exec_requests_history는 최근 Warehouse T-SQL 요청의 상태와 경과 시간, 스캔된 원격 저장소 MB를 기록하여 실패하거나 리소스를 많이 사용하는 문장을 찾는 데 도움이 됩니다.
+  wrong:
+    a: sys.triggers는 Fabric Warehouse 과거 실행 메트릭이 아니라 트리거 메타데이터를 나열합니다.
+    c: EventStreamNodeStatus는 Warehouse T-SQL 요청이 아닌 Real-Time Intelligence Eventstream 노드를 모니터링합니다.
+    d: DataflowGen2Logs는 CI/CD dataflow의 Power Query 새로 고침 원격 분석을 기록하며 T-SQL 쿼리는 기록하지 않습니다.

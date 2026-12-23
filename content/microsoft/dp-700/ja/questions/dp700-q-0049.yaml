@@ -1,0 +1,20 @@
+id: dp700-q-0049
+exam: dp-700
+lang: ja
+scenario: 夜間実行中に不明瞭な Mashup evaluation error が発生し、Dataflow Gen2 refresh が失敗しました。Log の期限が切れる前に、Engineer はどの Power Query step で失敗したかを特定するため、Power Query engine の詳細な診断 trace を必要としています。
+question: 詳細な診断 log はどこから取得しますか？
+options:
+- id: a
+  text: Spark History Server の driver stdout tab。
+- id: b
+  text: Dataflow Gen2 の Recent runs pane で、失敗 run の Download detailed logs を選択する。
+- id: c
+  text: Fabric Capacity Metrics app の Storage page。
+- id: d
+  text: Warehouse `queryinsights.long_running_queries` system view。
+explanation:
+  correct: Dataflow Gen2 の Recent runs では、保持期間内に失敗 refresh の詳細な Power Query Mashup engine log を含む ZIP archive を download できます。
+  wrong:
+    a: Dataflow Gen2 は Apache Spark notebook ではなく Power Query Mashup compute 上で実行されます。
+    c: Capacity Metrics app の Storage page は OneLake 使用量を表示し、Power Query evaluation trace は表示しません。
+    d: Warehouse Query Insights は Warehouse または SQL endpoint で実行された T-SQL statement を追跡します。Dataflow Gen2 の M step は対象外です。

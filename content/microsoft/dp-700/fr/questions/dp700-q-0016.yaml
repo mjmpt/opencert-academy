@@ -1,0 +1,27 @@
+id: dp700-q-0016
+exam: dp-700
+lang: fr
+scenario: Un ingénieur des données applique la sécurité au niveau des colonnes dans un Fabric Data Warehouse avec
+  DENY SELECT sur dbo.Employee(TaxId) pour le rôle SG-Analysts. Une analyste indique que l’exécution de SELECT *
+  FROM dbo.Employee échoue désormais avec une erreur d’autorisation, même si toutes les autres colonnes lui sont
+  accessibles.
+question: Comment l’analyste doit-elle interroger la table pour éviter l’erreur tout en protégeant TaxId ?
+options:
+- id: a
+  text: Remplacer SELECT * par une liste explicite des seules colonnes qu’elle est autorisée à lire.
+- id: b
+  text: Ajouter l’analyste au rôle Admin de l’espace de travail pour que SELECT * ignore les instructions DENY.
+- id: c
+  text: Remplacer la restriction sur la colonne par un masquage dynamique des données avec default().
+- id: d
+  text: Accorder UNMASK sur dbo.Employee à SG-Analysts pour que TaxId s’affiche comme null.
+explanation:
+  correct: Avec la sécurité au niveau des colonnes, sélectionner une colonne refusée explicitement ou indirectement
+    avec SELECT * provoque une erreur d’autorisation. Les utilisateurs autorisés doivent indiquer uniquement leurs
+    colonnes permises dans la liste SELECT.
+  wrong:
+    b: Accorder Admin expose TaxId et enfreint la politique de sécurité du moindre privilège.
+    c: Le masquage dynamique des données permet aux requêtes de renvoyer des valeurs obscurcies au lieu d’interdire
+      strictement l’accès à une colonne.
+    d: UNMASK révèle les valeurs masquées en texte brut. Cette permission ne résout pas une règle DENY SELECT de
+      sécurité au niveau des colonnes.

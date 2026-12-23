@@ -1,0 +1,28 @@
+id: dp700-q-0022
+exam: dp-700
+lang: fr
+scenario: Un pipeline Fabric doit recevoir une chaîne constante batchDate transmise au lancement par un pipeline
+  parent, et accumuler séparément une liste de noms de tables en échec qui est mise à jour dynamiquement pendant
+  l’exécution d’une boucle.
+question: Comment l’ingénieur doit-il stocker batchDate et la liste des noms de tables en échec dans le pipeline
+  ?
+options:
+- id: a
+  text: Stocker les deux valeurs dans des paramètres de pipeline, car Set variable permet de modifier les paramètres.
+- id: b
+  text: Définir batchDate comme paramètre de pipeline et la liste des tables en échec comme variable de pipeline
+    mise à jour pendant l’exécution.
+- id: c
+  text: Coder en dur batchDate dans chaque activité Copy et écrire les tables en échec dans une étiquette de sensibilité.
+- id: d
+  text: Stocker les deux valeurs dans des variables de pipeline et configurer le pipeline parent pour transmettre
+    des variables.
+explanation:
+  correct: Les paramètres de pipeline contiennent des entrées immuables fournies au démarrage de l’exécution, comme
+    batchDate. Les variables de pipeline contiennent un état d’exécution mutable, mis à jour avec Set variable ou
+    Append variable.
+  wrong:
+    a: Les paramètres de pipeline ne peuvent pas être modifiés pendant l’exécution d’un pipeline.
+    c: Les étiquettes de sensibilité classent les ressources et ne permettent pas de suivre des listes d’échecs
+      d’exécution dynamiques.
+    d: Les pipelines parents transmettent des valeurs aux paramètres, pas aux variables internes du pipeline.

@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0046",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "仓库物流团队通过 Fabric Eventstream 传送冷冻柜温度。运营人员只想在冷冻柜温度连续 10 分钟高于 -15 摄氏度时收到 Microsoft Teams 通知，并自动运行 Fabric 管道。",
+  "question": "团队应配置哪项功能，而无需编写自定义轮询服务？",
+  "options": [
+    {
+      "id": "a",
+      "text": "连接到 Live 模式 Eventstream 的 Fabric Activator 规则，并设置持续时间条件"
+    },
+    {
+      "id": "b",
+      "text": "计划语义模型刷新失败通知邮件"
+    },
+    {
+      "id": "c",
+      "text": "夜间批处理管道中的静态 Copy 活动超时阈值"
+    },
+    {
+      "id": "d",
+      "text": "Fabric Capacity Metrics 应用中 Throttling 选项卡的警报规则"
+    }
+  ],
+  "explanation": {
+    "correct": "Fabric Activator 会以 Live 模式监视 Eventstream 中的流式数据，评估带状态的持续时间规则以避免噪声，还能发送 Teams 消息或自动触发 Fabric 管道。",
+    "wrong": {
+      "b": "语义模型刷新通知仅针对计划 BI 刷新失败，不响应流式传感器条件。",
+      "c": "Copy 活动超时用于批量复制时长限制，不处理实时传感器流。",
+      "d": "Capacity Metrics 应用跟踪 CU 利用率，不提供原生数据阈值警报或管道触发。"
+    }
+  }
+}

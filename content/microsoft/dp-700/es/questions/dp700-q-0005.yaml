@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0005",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un administrador abre Workspace settings, OneLake, Storage report para investigar el aumento del almacenamiento en un espacio de trabajo de Finanzas. Una hora después de iniciar una actualización, otro administrador pulsa Refresh repetidamente y espera ver tamaños actualizados tras eliminar un archivo de prueba grande, pero las cifras no cambian.",
+  "question": "¿Qué explica que el informe de almacenamiento siga mostrando las cifras anteriores?",
+  "options": [
+    {
+      "id": "a",
+      "text": "El informe muestra resultados almacenados en caché durante un periodo, por lo que las actualizaciones repetidas no vuelven a analizar los datos de inmediato."
+    },
+    {
+      "id": "b",
+      "text": "Los informes de almacenamiento solo registran unidades de capacidad de cómputo, no archivos eliminados de OneLake."
+    },
+    {
+      "id": "c",
+      "text": "El informe de almacenamiento solo se actualiza cuando el espacio de trabajo se traslada a otro dominio."
+    },
+    {
+      "id": "d",
+      "text": "Solo los administradores de capacidad pueden eliminar los archivos contabilizados en el informe de almacenamiento."
+    }
+  ],
+  "explanation": {
+    "correct": "El informe de almacenamiento de OneLake conserva en caché los resultados de la actualización durante un periodo y comparte esa vista entre los administradores del espacio de trabajo. Por eso las actualizaciones inmediatas devuelven la instantánea existente.",
+    "wrong": {
+      "b": "El informe mide el tamaño de los elementos en los datos de OneLake visibles, ocultos y eliminados temporalmente, no las unidades de cómputo.",
+      "c": "La asignación del dominio organiza la propiedad y la gobernanza. No provoca un nuevo cálculo del informe de almacenamiento.",
+      "d": "Los roles del espacio de trabajo con permiso de escritura pueden administrar sus elementos, y el tiempo de caché del informe no depende de la propiedad del rol."
+    }
+  }
+}

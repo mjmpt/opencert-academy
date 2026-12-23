@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0028",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um engenheiro agenda Spark Structured Streaming para processar eventos IoT incrementais em uma tabela Delta a cada 15 minutos. A equipe quer que cada trabalho retome o progresso salvo na origem e termine depois de processar a entrada disponível.",
+  "question": "Que configuração de trigger e checkpoint atende aos dois requisitos?",
+  "options": [
+    {"id": "a", "text": "Usar trigger(processingTime='1 second') e compartilhar uma pasta de checkpoint entre todos os trabalhos."},
+    {"id": "b", "text": "Definir outputMode('complete') sem watermark e executar continuamente em um notebook aberto."},
+    {"id": "c", "text": "Omitir checkpointLocation para que Spark recalcule os offsets com base no histórico Git."},
+    {"id": "d", "text": "Usar trigger(availableNow=True) com um checkpointLocation único, dedicado à consulta de streaming."}
+  ],
+  "explanation": {
+    "correct": "trigger(availableNow=True) processa a entrada disponível e encerra a consulta. Um checkpointLocation durável e dedicado permite que execuções agendadas compatíveis retomem os offsets de origem e o estado salvos.",
+    "wrong": {
+      "a": "Um trigger contínuo de 1 segundo mantém a computação sempre ativa, e compartilhar pastas de checkpoint corrompe o estado do stream.",
+      "b": "O modo complete regrava continuamente todas as tabelas agregadas, e um notebook interativo não é apropriado para agendamento de produção.",
+      "c": "O Git não registra offsets de streaming; remover checkpoints força reprocessamento total ou perda de estado."
+    }
+  }
+}

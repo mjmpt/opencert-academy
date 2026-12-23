@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0047",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Una actividad Copy de un pipeline falla repetidamente con failureType UserError e indica que falta una columna de destino tras un cambio de esquema en el origen. La política del pipeline reintenta ahora la actividad 10 veces con intervalos de 30 segundos.",
+  "question": "¿Cómo debe gestionar el ingeniero este error y ajustar el diseño del pipeline?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Mover el espacio de trabajo del pipeline a otro dominio de Fabric."
+    },
+    {
+      "id": "b",
+      "text": "Aumentar los reintentos a 25 y reducir el intervalo a 5 segundos."
+    },
+    {
+      "id": "c",
+      "text": "Habilitar Skip incompatible rows sin registrar nada para que el pipeline siempre termine correctamente."
+    },
+    {
+      "id": "d",
+      "text": "Corregir la asignación del esquema y reservar los reintentos automáticos para errores SystemError transitorios o de throttling."
+    }
+  ],
+  "explanation": {
+    "correct": "Un UserError por una columna ausente es determinista y fallará en cada reintento. Corrige la asignación y aplica reintentos acotados solo a errores transitorios.",
+    "wrong": {
+      "a": "Los dominios organizan la propiedad y la gobernanza, pero no corrigen errores de asignación de esquema.",
+      "b": "Más reintentos ante un schema mismatch determinista desperdician segundos de CU y retrasan la notificación sin resolver el error.",
+      "c": "Omitir filas incompatibles sin registrar nada oculta la pérdida de datos y no corrige una asignación de columna ausente."
+    }
+  }
+}

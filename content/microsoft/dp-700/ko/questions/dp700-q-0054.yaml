@@ -1,0 +1,20 @@
+id: dp700-q-0054
+exam: dp-700
+lang: ko
+scenario: streaming pipeline이 5분마다 마이크로 배치를 Lakehouse Delta 테이블에 추가합니다. 몇 달 뒤 테이블에 작은 Parquet 파일 35,000개가 쌓이고 Power BI Direct Lake 읽기가 눈에 띄게 느려졌습니다.
+question: 작은 Parquet 파일을 읽기에 적합한 큰 파일로 직접 압축해 읽기를 빠르게 하는 명령은 무엇입니까?
+options:
+- id: a
+  text: VACUUM table_name RETAIN 0 HOURS
+- id: b
+  text: DESCRIBE DETAIL table_name
+- id: c
+  text: UPDATE STATISTICS table_name
+- id: d
+  text: OPTIMIZE table_name VORDER
+explanation:
+  correct: OPTIMIZE는 작은 Parquet 파일을 큰 파일로 압축합니다. VORDER를 추가하면 Fabric의 읽기 최적화 Parquet 정렬, 인코딩, 압축이 적용되어 SQL 및 Direct Lake 검색이 빨라집니다.
+  wrong:
+    a: VACUUM은 저장 공간을 회수하기 위해 참조되지 않는 오래된 파일을 삭제합니다. 활성 상태의 작은 파일을 압축하거나 읽기를 직접 빠르게 하지 않습니다.
+    b: DESCRIBE DETAIL은 물리적 파일을 변경하지 않고 테이블 메타데이터와 파일 수를 확인합니다.
+    c: UPDATE STATISTICS는 Delta Parquet 파일을 압축하는 대신 SQL 쿼리 최적화 통계를 새로 고칩니다.

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0006",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un processo Apache Airflow in Fabric parte secondo la pianificazione in un pool personalizzato, ma un'attività non riesce con un errore di accesso negato quando prova ad avviare una pipeline Fabric nel workspace.",
+  "question": "Quale verifica amministrativa risolve direttamente il problema di autorizzazione dell'attività?",
+  "options": [
+    {"id": "a", "text": "Verificare l'identità del workspace del processo Airflow e le autorizzazioni della connessione Fabric sull'elemento di destinazione."},
+    {"id": "b", "text": "Ripristinare lo starter pool come predefinito del workspace Airflow."},
+    {"id": "c", "text": "Assegnare un Environment Spark predefinito più grande nelle impostazioni di Data Engineering."},
+    {"id": "d", "text": "Aumentare il numero di nodi aggiuntivi nel pool Airflow personalizzato per gestire nuovi tentativi in parallelo."}
+  ],
+  "explanation": {
+    "correct": "La selezione del pool governa il ciclo di vita del runtime e la capacità di calcolo, non l'autorizzazione. Verificare che l'identità del workspace sia abilitata per il processo e disponga delle autorizzazioni sulla pipeline o risorsa di destinazione.",
+    "wrong": {
+      "b": "Tornare allo starter pool cambia il comportamento di avvio del calcolo, ma non modifica le autorizzazioni dell'identità.",
+      "c": "Le impostazioni di Environment Spark si applicano ai notebook e alle definizioni di processo Spark, non all'autorizzazione dei DAG Airflow.",
+      "d": "Aggiungere nodi di lavoro migliora la concorrenza, ma non risolve un errore di autorizzazione negata."
+    }
+  }
+}

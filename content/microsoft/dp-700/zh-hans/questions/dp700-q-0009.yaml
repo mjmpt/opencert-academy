@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0009",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "团队在一个已连接 Git 的工作区中管理 Fabric Data Warehouse，希望自动执行 pull request 检查，以发现失效的 SQL 视图引用，并在更新 Test warehouse 前预览架构更改。",
+  "question": "哪种项目和工具组合符合 Fabric Warehouse 源代码管理方式？",
+  "options": [
+    {
+      "id": "a",
+      "text": "将 CSV 行数据导出到 Azure Repos，并在每次合并前手动比较"
+    },
+    {
+      "id": "b",
+      "text": "把所有表存入一个无结构的 README 文件，并用 Power Query 验证"
+    },
+    {
+      "id": "c",
+      "text": "将 Warehouse SQL database project 构建为 .dacpac，并用 SqlPackage 检查部署报告"
+    },
+    {
+      "id": "d",
+      "text": "运行 OneLake shortcut 缓存策略来验证 SQL 存储过程语法"
+    }
+  ],
+  "explanation": {
+    "correct": "Fabric 会将 Warehouse 架构序列化为声明式 SQL database project，其中包含独立的 .sql 文件和 .sqlproj 文件。构建 .dacpac 并生成 SqlPackage 部署报告可发现引用错误，并在部署前预览架构差异。",
+    "wrong": {
+      "a": "CSV 导出的是数据行，不是声明式 SQL 架构定义，也不能验证对象引用。",
+      "b": "Power Query 不能编译关系型 Warehouse 架构或检查跨对象 SQL 引用。",
+      "d": "Shortcut 缓存可改善外部文件读取延迟，不能验证 T-SQL 架构。"
+    }
+  }
+}

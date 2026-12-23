@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0042",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un team di analytics vuole conservare log strutturati di esecuzione da pipeline, notebook ed elementi Real-Time Intelligence. Gli ingegneri devono poter eseguire query KQL per correlare gli errori e creare dashboard personalizzate sulla durata P95 per diverse settimane.",
+  "question": "Quale funzionalità dovrebbe abilitare l'amministratore del workspace?",
+  "options": [
+    {"id": "a", "text": "Messaggi email pianificati per gli errori di aggiornamento del modello semantico predefinito."},
+    {"id": "b", "text": "Compattazione automatica delle tabelle nelle impostazioni del Lakehouse del workspace."},
+    {"id": "c", "text": "Workspace monitoring, che scrive i dati di telemetria in un Eventhouse dedicato."},
+    {"id": "d", "text": "Ottimizzazione della scrittura V-Order nella sessione Spark predefinita."}
+  ],
+  "explanation": {
+    "correct": "Workspace monitoring raccoglie log e metriche strutturati degli elementi Fabric supportati in un Eventhouse di monitoraggio, dove i team possono interrogare tendenze e correlare eventi con KQL.",
+    "wrong": {
+      "a": "Le email di errore inviano notifiche per il fallimento di un aggiornamento di un singolo modello semantico, ma non offrono query KQL su log di lungo periodo.",
+      "b": "La compattazione delle tabelle migliora la disposizione dei file Delta e le prestazioni di lettura, ma non raccoglie log operativi.",
+      "d": "V-Order ottimizza la codifica Parquet per le letture e non offre funzionalità di registrazione della telemetria."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0053",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma equipe de plataforma excluiu e recriou um Lakehouse de origem com exatamente o mesmo nome de exibição em um workspace Fabric. Logo depois, um OneLake shortcut de outro Lakehouse que apontava para a origem falha com The target is not valid e o semantic model Direct Lake é interrompido.",
+  "question": "O que causou a falha do shortcut e como ela deve ser corrigida?",
+  "options": [
+    {"id": "a", "text": "A região do workspace mudou quando o item foi recriado; é preciso migrar ambos os workspaces para outra capacidade."},
+    {"id": "b", "text": "O cache do shortcut expira a cada cinco minutos; basta aguardar sem alterar nada."},
+    {"id": "c", "text": "O item ID subjacente do Lakehouse de origem mudou; é preciso excluir e recriar o shortcut e depois atualizar o semantic model."},
+    {"id": "d", "text": "Habilitar V-Order no Lakehouse de destino recria automaticamente os metadados do shortcut."}
+  ],
+  "explanation": {
+    "correct": "OneLake shortcuts internos são vinculados ao identificador exclusivo do item de destino, não ao nome de exibição. Excluir e recriar o shortcut o associa ao novo GUID; atualizar o semantic model renova as referências Direct Lake.",
+    "wrong": {
+      "a": "Recriar um item no mesmo workspace não altera a região de capacidade do workspace.",
+      "b": "Um item ID invalidado não é corrigido automaticamente apenas esperando.",
+      "d": "V-Order otimiza a organização Parquet das tabelas Delta e não corrige destinos OneLake shortcut quebrados."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+id: dp700-q-0027
+exam: dp-700
+lang: ko
+scenario: 고객 한 명이 11월에 West 영업 지역에서 East 영업 지역으로 이동합니다. Finance는 과거 1분기와 2분기 매출을 West에 계속 귀속하고 4분기 매출은 East에 귀속해야 합니다.
+question: 이 보고 요구 사항을 충족하는 차원 모델링 패턴은 무엇입니까?
+options:
+- id: a
+  text: Fabric Data Warehouse의 자연 키 CustomerId에 PRIMARY KEY ENFORCED를 선언합니다.
+- id: b
+  text: DimCustomer에서 Region을 덮어쓰는 SCD Type 1을 구현합니다.
+- id: c
+  text: Region을 모든 fact table 행의 자유 텍스트 설명으로 저장하고 DimCustomer를 삭제합니다.
+- id: d
+  text: 대리 키, 유효 날짜, IsCurrent 플래그가 있는 SCD Type 2를 DimCustomer에 구현합니다.
+explanation:
+  correct: SCD Type 2는 이전 고객 행을 만료시키고 새 대리 키와 유효 날짜 범위가 있는 행을 추가해 전체 이력을 보존합니다.
+  wrong:
+    a: Fabric Data Warehouse는 NOT ENFORCED 제약 조건만 지원하며 기본 키로 속성 이력을 추적하지 않습니다.
+    b: SCD Type 1은 이력을 덮어써서 1분기와 2분기 매출도 과거 소급해 East로 옮깁니다.
+    c: fact table에 설명 텍스트를 복제하면 별 모양 스키마가 깨지고 저장소를 불필요하게 늘립니다.

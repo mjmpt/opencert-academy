@@ -1,0 +1,31 @@
+id: dp700-q-0030
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A finance engineering team works exclusively with structured tabular accounting records, develops logic in T-SQL stored procedures, and requires full multi-table ACID transactions when updating ledger facts and dimensions together."
+question: "Which Fabric analytical data store best matches this workload?"
+options:
+  - { id: a, text: "Eventhouse with KQL update policies" }
+  - { id: b, text: "Lakehouse queried strictly via the SQL analytics endpoint" }
+  - { id: c, text: "Fabric Eventstream with a derived stream" }
+  - { id: d, text: "Fabric Data Warehouse" }
+answer: [d]
+explanation:
+  correct: "Fabric Data Warehouse is designed for structured tabular workloads requiring full T-SQL DDL/DML, stored procedures, and multi-table ACID transactions."
+  wrong:
+    a: "Eventhouse is built for high-velocity time-series telemetry and KQL analytics, not multi-table accounting transactions."
+    b: "A Lakehouse SQL analytics endpoint is read-only and does not execute multi-table T-SQL write transactions."
+    c: "Eventstream routes live event streams and is not a persistent transactional data warehouse."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+    title: "Microsoft Fabric decision guide: choose a data store (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["lakehouse", "warehouse", "eventhouse"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

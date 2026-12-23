@@ -1,0 +1,20 @@
+id: dp700-q-0044
+exam: dp-700
+lang: ja
+scenario: Capacity administrator は共有 F64 capacity の utilization が 100 percent を超える spike を確認しました。その 30 秒間に background CU seconds を消費した semantic model と notebook を特定する必要があります。
+question: Microsoft Fabric Capacity Metrics app でどの view を開きますか？
+options:
+- id: a
+  text: 1 つの Lakehouse item 内の Refresh history tab。
+- id: b
+  text: Workspace Git integration の sync status pane。
+- id: c
+  text: Spark Environment の library management tab。
+- id: d
+  text: Compute utilization chart から開く Timepoint detail page。
+explanation:
+  correct: Compute page の peak bar を開くと、Timepoint detail view が表示されます。そこではその 30 秒 window の interactive/background operation、workspace 名、item、smoothing 後の CU seconds を確認できます。
+  wrong:
+    a: Refresh history では 1 つの semantic model の status と duration を確認できますが、共有 capacity の workspace 横断 CU consumption は分かりません。
+    b: Git integration は source control の変更を追跡し、CU consumption は表示しません。
+    c: Spark Environment tab は library と runtime setting を管理し、capacity utilization は表示しません。

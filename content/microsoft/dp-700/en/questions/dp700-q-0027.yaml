@@ -1,0 +1,43 @@
+id: dp700-q-0027
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A customer moves from the West sales region to the East sales region in November. Finance requires historical Q1 and Q2 revenue to stay attributed to the West region while Q4 revenue attributes to the East region.
+question: Which dimensional modeling pattern satisfies this reporting requirement?
+options:
+- id: a
+  text: Declare PRIMARY KEY ENFORCED on the natural CustomerId column in Fabric Data Warehouse.
+- id: b
+  text: Implement SCD Type 1 in DimCustomer by overwriting Region in place.
+- id: c
+  text: Store Region strictly as a free-text description inside every fact table row and drop DimCustomer.
+- id: d
+  text: Implement SCD Type 2 in DimCustomer with surrogate keys, effective dates, and an IsCurrent flag.
+answer:
+- d
+explanation:
+  correct: SCD Type 2 preserves full historical accuracy by expiring the previous customer row and inserting a new row with a fresh surrogate key and effective date range.
+  wrong:
+    a: Fabric Data Warehouse supports only NOT ENFORCED constraints, and primary keys do not track attribute history.
+    b: SCD Type 1 overwrites history, retroactively moving Q1 and Q2 sales to the East region.
+    c: Duplicating descriptive text in fact tables breaks star schema design and bloats storage unnecessarily.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables
+  title: 'Dimensional modeling: Dimension tables in Fabric Data Warehouse (Microsoft Learn)'
+  checked: 2026-12-22
+  expect:
+  - dimension table
+  - surrogate key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

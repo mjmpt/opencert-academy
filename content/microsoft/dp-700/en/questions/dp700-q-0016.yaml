@@ -1,0 +1,43 @@
+id: dp700-q-0016
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data engineer applies column-level security in a Fabric Data Warehouse using DENY SELECT on dbo.Employee(TaxId) for the SG-Analysts role. An analyst reports that running SELECT * FROM dbo.Employee now fails with a permission error even though all other columns are permitted.
+question: How should the analyst query the table to avoid the error while keeping TaxId protected?
+options:
+- id: a
+  text: Replace SELECT * with an explicit list of only the columns the analyst is allowed to read.
+- id: b
+  text: Add the analyst to the workspace Admin role so SELECT * ignores DENY statements.
+- id: c
+  text: Switch the column restriction to dynamic data masking using default().
+- id: d
+  text: Grant UNMASK on dbo.Employee to SG-Analysts so TaxId displays as null.
+answer:
+- a
+explanation:
+  correct: With column-level security, selecting a denied column explicitly or indirectly via SELECT * raises a permission error. Authorized users must specify only their permitted columns in the SELECT list.
+  wrong:
+    b: Granting Admin exposes TaxId and violates least-privilege security policy.
+    c: Dynamic data masking allows queries to return obfuscated values rather than strictly denying column access.
+    d: UNMASK reveals plain-text masked values; it does not resolve a CLS DENY SELECT rule.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security
+  title: Column-Level Security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - column-level security
+  - grant select
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

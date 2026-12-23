@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0020",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "供應商在每天 01:00 UTC 至 05:00 UTC 之間不確定的時間，將一個 Parquet 發貨檔案上傳到 Azure Blob Storage。當前 Fabric pipeline全天每 10 分鐘執行一次，只為檢查檔案是否到達，空執行浪費了容量單位。",
+  "question": "哪種自動化設計能消除空輪詢，並在檔案到達時盡快引入？",
+  "options": [
+    {
+      "id": "a",
+      "text": "將pipeline計劃從每 10 分鐘改為每 2 分鐘"
+    },
+    {
+      "id": "b",
+      "text": "設定響應 BlobCreated 的儲存事件觸發器，並將檔案路徑和名稱作為參數傳入"
+    },
+    {
+      "id": "c",
+      "text": "禁用pipeline計劃，改用 OneLake 儲存報告刷新"
+    },
+    {
+      "id": "d",
+      "text": "將工作區分配給關閉自動暫停的自定義 Spark starter pool"
+    }
+  ],
+  "explanation": {
+    "correct": "事件型儲存觸發器只會在匹配的檔案建立事件發生時觸發，因此可以消除空閒輪詢，並將準確的檔案元資料傳遞到pipeline參數。",
+    "wrong": {
+      "a": "更頻繁地輪詢會增加無檔案時的空執行和容量消耗。",
+      "c": "OneLake 儲存報告只衡量項目大小，不能觸發資料引入pipeline。",
+      "d": "保持 Spark pool 活動會增加閒置計算成本，也不能檢測檔案到達。"
+    }
+  }
+}

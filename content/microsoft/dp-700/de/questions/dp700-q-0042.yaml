@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0042","exam":"dp-700","lang":"de",
+  "scenario":"Ein Analytics-Team möchte strukturierte Ausführungsprotokolle von Pipelines, Notebooks und Real-Time-Intelligence-Elementen aufbewahren. Engineers sollen KQL-Abfragen nutzen, um Fehler zu korrelieren und benutzerdefinierte P95-Dauer-Dashboards über mehrere Wochen zu erstellen.",
+  "question":"Welche Funktion sollte ein Workspace-Administrator aktivieren?",
+  "options":[
+    {"id":"a","text":"E-Mail-Benachrichtigungen bei geplanten Aktualisierungsfehlern des Standardmodells."},
+    {"id":"b","text":"Automatische Tabellenkompaktierung in den Lakehouse-Einstellungen des Workspaces."},
+    {"id":"c","text":"Workspace monitoring, das Telemetriedaten in ein dediziertes Eventhouse schreibt."},
+    {"id":"d","text":"V-Order-Schreiboptimierung in der standardmäßigen Spark-Sitzung."}
+  ],
+  "explanation":{
+    "correct":"Workspace monitoring sammelt strukturierte Protokolle und Metriken unterstützter Fabric-Elemente in einem Monitoring-Eventhouse. Teams können mit KQL Trends abfragen und Ereignisse korrelieren.",
+    "wrong":{
+      "a":"Benachrichtigungen melden einen fehlgeschlagenen Aktualisierungslauf eines semantischen Modells. Sie bieten keine langfristige KQL-Abfrage für Protokolle.",
+      "b":"Tabellenkompaktierung verbessert das Layout von Delta-Dateien und die Leseleistung, sammelt aber keine Betriebsprotokolle.",
+      "d":"V-Order optimiert die Parquet-Codierung für Lesevorgänge und bietet keine Telemetrieprotokollierung."
+    }
+  }
+}

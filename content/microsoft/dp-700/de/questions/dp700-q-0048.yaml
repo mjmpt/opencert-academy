@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0048","exam":"dp-700","lang":"de",
+  "scenario":"Fünf Cloudabfragen mit ADLS Gen2 wurden in einem Dataflow Gen2 zuvor schnell aktualisiert. Nachdem eine Analystin eine kleine Nachschlageabfrage von einem lokalen SQL Server über ein Data Gateway hinzugefügt hat, schlägt die gesamte Aktualisierung bei jedem Neustart des lokalen Gateways fehl.",
+  "question":"Warum hängen die Cloudabfragen jetzt vom lokalen Data Gateway ab?",
+  "options":[
+    {"id":"a","text":"Jede SQL-Server-Abfrage deaktiviert Fast Copy automatisch in allen Workspaces des Tenants."},
+    {"id":"b","text":"Cloudabfragen können in Dataflow Gen2 nur ausgeführt werden, wenn ein lokales Gateway installiert ist."},
+    {"id":"c","text":"Dataflow Gen2 speichert alle OneLake-Zieltabelle auf dem Datenträger des Gatewayservers."},
+    {"id":"d","text":"Sobald eine Abfrage in einem Dataflow Gen2 ein Gateway benötigt, werden alle Abfragen dieses Dataflows über das Gateway geleitet."}
+  ],
+  "explanation":{
+    "correct":"Dataflow Gen2 leitet jede Abfrage eines Dataflows über das Gateway, sobald mindestens eine Abfrage es benötigt. Wird die lokale Extraktion in einen eigenen Dataflow verschoben, bleiben Cloudaktualisierungen von Gatewayausfällen isoliert.",
+    "wrong":{
+      "a":"Das Hinzufügen einer SQL-Nachschlageabfrage deaktiviert Fast Copy nicht tenantweit.",
+      "b":"Reine Cloud-Elemente in Dataflow Gen2 laufen auf Cloud-Compute und benötigen kein lokales Gateway.",
+      "c":"OneLake-Zieltabellen bleiben im Cloudspeicher und werden nicht auf dem lokalen Gatewayhost gespeichert."
+    }
+  }
+}

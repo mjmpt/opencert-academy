@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0052",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "上游 IoT 設備固件更新後，將 JSON 欄位從 readingKwh 重命名為 energyKwh。Fabric Eventhouse 仍繼續引入資料行，沒有報錯，但 EnergyKwh 列現在全部填充為 NULL。",
+  "question": "為什麼引入繼續成功卻產生 NULL 值？應更新什麼？",
+  "options": [
+    {
+      "id": "a",
+      "text": "流式引入可容忍架構漂移，並將不匹配路徑寫為 NULL；將 KQL 引入映射更新為引用 $.energyKwh"
+    },
+    {
+      "id": "b",
+      "text": "OneLake shortcut 不能在 KQL 資料庫中公開 JSON 欄位"
+    },
+    {
+      "id": "c",
+      "text": "Eventhouse 保留策略在引入後立即使該列過期"
+    },
+    {
+      "id": "d",
+      "text": "Eventhouse 每 24 小時自動刪除表架構並重建為 NULL"
+    }
+  ],
+  "explanation": {
+    "correct": "Eventhouse 流式引入會容忍 JSON 映射路徑缺失，並將 NULL 寫入未匹配的列。更新 JSON 引入映射即可恢復欄位提取。",
+    "wrong": {
+      "b": "此場景是 Eventhouse 引入時的 JSON 欄位重命名，與 OneLake shortcut 限制無關。",
+      "c": "保留策略管理表行的生命週期，不管理資料到達時的單個列名。",
+      "d": "Eventhouse 不會每 24 小時自動刪除並重建表架構。"
+    }
+  }
+}

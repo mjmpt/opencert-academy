@@ -1,0 +1,31 @@
+id: dp700-q-0054
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A streaming pipeline appends micro-batches into a Lakehouse Delta table every five minutes. After several months, the table holds 35,000 tiny Parquet files and Power BI Direct Lake reads have become noticeably slower."
+question: "Which command directly compacts those small Parquet files into larger, scan-friendly files to accelerate reads?"
+options:
+  - { id: a, text: "VACUUM table_name RETAIN 0 HOURS" }
+  - { id: b, text: "DESCRIBE DETAIL table_name" }
+  - { id: c, text: "UPDATE STATISTICS table_name" }
+  - { id: d, text: "OPTIMIZE table_name VORDER" }
+answer: [d]
+explanation:
+  correct: "OPTIMIZE compacts small Parquet files into larger files, and adding VORDER applies Fabric's read-optimized Parquet sorting, encoding, and compression for fast SQL and Direct Lake scans."
+  wrong:
+    a: "VACUUM deletes unreferenced obsolete files to reclaim storage; it does not compact active small files or directly accelerate reads."
+    b: "DESCRIBE DETAIL inspects table metadata and file counts without modifying physical files."
+    c: "UPDATE STATISTICS refreshes SQL query optimizer statistics rather than compacting Delta Parquet files."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-table-maintenance
+    title: "Delta Table Maintenance in Microsoft Fabric (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["optimize", "vacuum"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

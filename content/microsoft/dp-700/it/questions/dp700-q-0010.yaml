@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0010",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un release manager configura una pipeline di distribuzione Fabric in tre fasi che collega i workspace Development, Test e Production. Il team teme che la promozione di un aggiornamento a Warehouse e Lakehouse sovrascriva le righe dei clienti in Production con righe di test provenienti da Development.",
+  "question": "Che cosa succede ai dati delle tabelle già presenti in Production quando il release manager distribuisce da Test a Production?",
+  "options": [
+    {"id": "a", "text": "Tutte le tabelle Lakehouse di Production vengono svuotate e sostituite dalle righe delle tabelle di Test."},
+    {"id": "b", "text": "La distribuzione unisce le righe di Test alle tabelle di Production usando la corrispondenza dei timestamp."},
+    {"id": "c", "text": "La distribuzione si interrompe finché non viene caricato in Git un backup CSV manuale."},
+    {"id": "d", "text": "Vengono promossi solo metadati, codice e definizioni degli schemi degli elementi; i dati già presenti in Production restano separati."}
+  ],
+  "explanation": {
+    "correct": "Le pipeline di distribuzione Fabric promuovono definizioni degli elementi, schemi e codice tra le fasi senza copiare i dati sottostanti delle tabelle OneLake. I dati Production restano quindi isolati da quelli delle fasi inferiori.",
+    "wrong": {
+      "a": "Le pipeline di distribuzione non svuotano mai le righe Production per copiarvi i record di Test.",
+      "b": "Durante la distribuzione non avviene alcuna unione automatica a livello di riga tra le tabelle Test e Production.",
+      "c": "Git archivia definizioni degli elementi, non backup CSV dei dati delle tabelle, e le pipeline non ne richiedono uno."
+    }
+  }
+}

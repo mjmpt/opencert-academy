@@ -1,0 +1,20 @@
+id: dp700-q-0059
+exam: dp-700
+lang: ko
+scenario: Fabric Data Warehouse 팀은 하루에 15,000번 실행되는 다소 느린 쿼리가 30일마다 한 번 실행되는 대규모 월간 경영진 쿼리보다 전체 컴퓨팅을 더 많이 소비한다고 의심합니다.
+question: 이렇게 반복되어 전체 영향이 큰 T-SQL 문을 찾는 데 적합한 Query Insights 보기는 무엇입니까?
+options:
+- id: a
+  text: queryinsights.frequently_run_queries
+- id: b
+  text: sys.database_triggers
+- id: c
+  text: EventStreamErrorMetrics
+- id: d
+  text: SparkMonitoringLogs
+explanation:
+  correct: queryinsights.frequently_run_queries는 30일 기록 기간의 실행 횟수와 경과 시간을 집계합니다. 팀은 쿼리 하나의 작은 절감으로도 전체 CU 사용을 크게 줄일 수 있는 반복 쿼리를 찾을 수 있습니다.
+  wrong:
+    b: sys.database_triggers는 과거 쿼리 실행 횟수나 컴퓨팅 소비를 추적하지 않습니다.
+    c: EventStreamErrorMetrics는 Warehouse T-SQL 쿼리가 아닌 Eventstream 운영 오류를 추적합니다.
+    d: SparkMonitoringLogs는 Fabric Data Warehouse T-SQL 쿼리가 아닌 Apache Spark 워크로드를 추적합니다.

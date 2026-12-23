@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0031","exam":"dp-700","lang":"de",
+  "scenario":"Ein Händler speichert 30 TB rohe CSV- und Parquet-Ereignisarchive in einem Amazon-S3-Bucket, der aus Compliance-Gründen unverändert bleiben muss. Engineers möchten die Daten aus einem Fabric-Lakehouse abfragen, ohne Dateien zu kopieren, und die Verknüpfung später sicher entfernen.",
+  "question":"Wo sollte die OneLake-Verknüpfung erstellt werden und was geschieht mit den S3-Dateien, wenn sie gelöscht wird?",
+  "options":[
+    {"id":"a","text":"Die Verknüpfung unter Tables/ erstellen. Beim Löschen wird der S3-Bucket dauerhaft geleert."},
+    {"id":"b","text":"Die Verknüpfung unter Files/ erstellen. Beim Löschen wird nur der Zeiger entfernt, die S3-Dateien bleiben unverändert."},
+    {"id":"c","text":"Die Verknüpfung in einem Warehouse-Schema erstellen. Beim Löschen wird das Remote-Archiv abgeschnitten."},
+    {"id":"d","text":"Die Verknüpfung unter Files/ erstellen. Beim Löschen werden automatisch alle 30 TB nach Fabric kopiert."}
+  ],
+  "explanation":{
+    "correct":"Rohe CSV- und Parquet-Ordner ohne Delta-Tabellenstruktur gehören unter Files/. Tables/ ist für gültige Delta- oder unterstützte Tabellenordner vorgesehen. Beim Löschen einer OneLake-Verknüpfung wird nur der symbolische Link entfernt. Die Quelldaten bleiben erhalten.",
+    "wrong":{
+      "a":"Tables/ erwartet eine Delta- oder Iceberg-Tabellenstruktur. Das Löschen einer Verknüpfung entfernt keine zugrunde liegenden S3-Dateien.",
+      "c":"OneLake-Verknüpfungen können nicht zum Abschneiden eines Remote-Buckets gelöscht werden. Rohe CSV-Dateien gehören in Files/ eines Lakehouse.",
+      "d":"Das Löschen einer Verknüpfung löst keine physische Kopie nach Fabric aus."
+    }
+  }
+}

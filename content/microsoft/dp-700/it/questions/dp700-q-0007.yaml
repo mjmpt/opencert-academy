@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0007",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Uno sviluppatore elimina per errore due milioni di righe da una tabella Lakehouse Fabric. Un responsabile chiede al team di ripristinare il commit Git più recente del workspace per recuperare le righe mancanti.",
+  "question": "Perché il ripristino del commit Git non recupererà le righe Lakehouse eliminate?",
+  "options": [
+    {"id": "a", "text": "L'integrazione Git sincronizza solo i workspace connessi a GitHub Enterprise."},
+    {"id": "b", "text": "L'integrazione Git tiene traccia delle definizioni e degli schemi degli elementi, non dei dati delle tabelle Lakehouse o Warehouse."},
+    {"id": "c", "text": "Per ripristinare i commit è necessario cambiare prima l'Environment predefinito del workspace."},
+    {"id": "d", "text": "Fabric archivia le righe delle tabelle in Git solo quando sono abilitate le regole di distribuzione."}
+  ],
+  "explanation": {
+    "correct": "L'integrazione Git di Fabric sincronizza metadati, codice e definizioni degli schemi nel repository. Le righe delle tabelle e i file grezzi restano in OneLake e vanno recuperati con Delta time travel o da backup.",
+    "wrong": {
+      "a": "Sono supportati sia Azure DevOps sia GitHub, ma nessuno dei due archivia le righe delle tabelle OneLake.",
+      "c": "Gli Environment predefiniti governano le impostazioni del runtime Spark, non l'archiviazione dei dati Git.",
+      "d": "Le regole di distribuzione cambiano i riferimenti agli ambienti nelle pipeline, ma non registrano mai le righe delle tabelle in Git."
+    }
+  }
+}

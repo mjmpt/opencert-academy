@@ -1,0 +1,28 @@
+id: dp700-q-0043
+exam: dp-700
+lang: fr
+scenario: L’actualisation d’un modèle sémantique à import volumineux se termine à 06:00 UTC. Vers 09:00 UTC, les
+  utilisateurs des rapports Power BI interactifs sur la même capacité Fabric F64 remarquent des retards visuels,
+  même si l’actualisation est terminée depuis plusieurs heures.
+question: Pourquoi l’actualisation matinale terminée peut-elle encore affecter les performances interactives à 09:00
+  UTC ?
+options:
+- id: a
+  text: Les requêtes interactives de rapport relancent toujours les actualisations de modèles sémantiques à la demande.
+- id: b
+  text: Les actualisations de modèles sémantiques suppriment les raccourcis OneLake mis en cache pendant 12 heures.
+- id: c
+  text: Les opérations en arrière-plan, telles que les actualisations planifiées, sont réparties sur une période
+    de 24 heures.
+- id: d
+  text: L’application Capacity Metrics met en pause toutes les requêtes interactives le matin.
+explanation:
+  correct: Fabric répartit sur 24 heures la consommation des CU par les opérations en arrière-plan. Une actualisation
+    lourde à 06:00 UTC contribue encore à la charge lissée à 09:00 UTC et peut s’ajouter au pic de trafic interactif,
+    provoquant un throttling.
+  wrong:
+    a: Les requêtes de rapports à importation lisent des données compressées en mémoire et ne déclenchent pas une
+      actualisation complète du modèle sémantique.
+    b: Les actualisations des modèles sémantiques ne suppriment pas les raccourcis OneLake.
+    d: L’application Capacity Metrics rapporte uniquement la télémétrie. Elle ne met jamais en pause ni ne limite
+      les charges de travail de l’espace.

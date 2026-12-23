@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0004",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un team di data engineering crea un nuovo workspace Fabric e vuole eseguire subito notebook PySpark interattivi, senza configurare prima le dimensioni dei nodi. Un altro team richiede un pool Spark personalizzato con limiti di scalabilità automatica definiti per una pipeline notturna prevedibile.",
+  "question": "Quale affermazione descrive correttamente i pool Spark nelle impostazioni del workspace Fabric?",
+  "options": [
+    {"id": "a", "text": "I pool personalizzati sono obbligatori prima che un notebook possa eseguire codice."},
+    {"id": "b", "text": "I pool personalizzati sostituiscono l'Environment predefinito del workspace e le relative librerie installate."},
+    {"id": "c", "text": "Gli starter pool richiedono il dimensionamento manuale dei nodi e non possono eseguire sessioni PySpark."},
+    {"id": "d", "text": "I nuovi workspace includono uno starter pool e gli amministratori possono aggiungere pool personalizzati quando il carico richiede un dimensionamento specifico."}
+  ],
+  "explanation": {
+    "correct": "I nuovi workspace Fabric ricevono uno starter pool per iniziare subito a usare Spark. Gli amministratori possono creare pool personalizzati quando i carichi misurati richiedono dimensioni dei nodi o impostazioni di scalabilità automatica specifiche.",
+    "wrong": {
+      "a": "Non è necessario creare prima un pool personalizzato: lo starter pool esegue i notebook fin da subito.",
+      "b": "I pool di calcolo forniscono nodi e scalabilità. Un Environment gestisce versioni del runtime, configurazione Spark e librerie.",
+      "c": "Lo starter pool è preconfigurato proprio per permettere agli ingegneri di avviare PySpark senza dimensionare i nodi manualmente."
+    }
+  }
+}

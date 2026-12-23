@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0057",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um notebook PySpark une um DataFrame de vendas com 500 milhões de linhas a uma tabela de dimensão de lojas de 10 MB e aplica uma Python UDF linha a linha para extrair o mês de order_date. Spark UI mostra muito tráfego shuffle e etapas lentas dos executors.",
+  "question": "Que par de alterações traz o maior ganho de desempenho Spark?",
+  "options": [
+    {"id": "a", "text": "Chamar .collect() nos dois DataFrames e uni-los em um dicionário Python."},
+    {"id": "b", "text": "Chamar .repartition(1) no DataFrame de vendas antes do join."},
+    {"id": "c", "text": "Fazer broadcast da pequena dimensão de lojas e substituir a Python UDF por funções nativas de pyspark.sql.functions."},
+    {"id": "d", "text": "Desabilitar Adaptive Query Execution e aumentar o nível de log do Python worker para DEBUG."}
+  ],
+  "explanation": {
+    "correct": "Fazer broadcast da dimensão de 10 MB evita shuffle da tabela de fatos com 500 milhões de linhas; funções nativas Spark SQL são executadas dentro da JVM, sem a sobrecarga de serialização Python por linha.",
+    "wrong": {
+      "a": "Coletar 500 milhões de linhas no driver causa imediatamente uma falha de memória insuficiente no driver.",
+      "b": "Reparticionar um DataFrame enorme em uma única partição concentra todo o trabalho em uma tarefa e elimina o paralelismo do cluster.",
+      "d": "Desabilitar AQE remove otimizações de join e skew em runtime, e o log DEBUG deixa a execução ainda mais lenta."
+    }
+  }
+}

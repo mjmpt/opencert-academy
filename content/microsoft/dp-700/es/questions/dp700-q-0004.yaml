@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0004",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un equipo de ingeniería de datos crea un nuevo espacio de trabajo de Fabric y quiere ejecutar notebooks interactivos de PySpark de inmediato, sin configurar primero el tamaño de los nodos. Otro equipo solicita un pool de Spark personalizado con límites de escalado automático deliberados para un pipeline nocturno predecible.",
+  "question": "¿Qué afirmación describe correctamente los pools de Spark en la configuración del espacio de trabajo de Fabric?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Los pools personalizados son obligatorios antes de que cualquier notebook pueda ejecutar código."
+    },
+    {
+      "id": "b",
+      "text": "Los pools personalizados sustituyen al Environment predeterminado del espacio de trabajo y a sus bibliotecas instaladas."
+    },
+    {
+      "id": "c",
+      "text": "Los starter pools requieren configurar manualmente el tamaño de los nodos y no pueden ejecutar sesiones PySpark."
+    },
+    {
+      "id": "d",
+      "text": "Los nuevos espacios de trabajo incluyen un starter pool y los administradores pueden añadir pools personalizados cuando se necesita controlar el tamaño."
+    }
+  ],
+  "explanation": {
+    "correct": "Los nuevos espacios de trabajo de Fabric reciben un starter pool para empezar a trabajar con Spark de inmediato. Los administradores pueden crear pools personalizados cuando las cargas medidas necesitan un tamaño de nodo o una configuración de escalado automático específicos.",
+    "wrong": {
+      "a": "No es necesario crear primero un pool personalizado: el starter pool permite ejecutar notebooks desde el principio.",
+      "b": "Los pools de cómputo proporcionan nodos y escalado. Un Environment rige las versiones del runtime, la configuración de Spark y las bibliotecas.",
+      "c": "El starter pool está preconfigurado para que los ingenieros puedan empezar a trabajar con PySpark sin definir manualmente el tamaño de los nodos."
+    }
+  }
+}

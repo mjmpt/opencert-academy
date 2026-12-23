@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0009",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "團隊在一個已連線 Git 的工作區中管理 Fabric Data Warehouse，希望自動執行 pull request 檢查，以發現失效的 SQL 視圖引用，並在更新 Test warehouse 前預覽架構更改。",
+  "question": "哪種項目和工具組合符合 Fabric Warehouse 原始程式碼管理方式？",
+  "options": [
+    {
+      "id": "a",
+      "text": "將 CSV 行資料導出到 Azure Repos，並在每次合併前手動比較"
+    },
+    {
+      "id": "b",
+      "text": "把所有表存入一個無結構的 README 檔案，並用 Power Query 驗證"
+    },
+    {
+      "id": "c",
+      "text": "將 Warehouse SQL database project 建置為 .dacpac，並用 SqlPackage 檢查部署報告"
+    },
+    {
+      "id": "d",
+      "text": "執行 OneLake shortcut 快取策略來驗證 SQL 儲存過程語法"
+    }
+  ],
+  "explanation": {
+    "correct": "Fabric 會將 Warehouse 架構序列化為聲明式 SQL database project，其中包含獨立的 .sql 檔案和 .sqlproj 檔案。建置 .dacpac 並生成 SqlPackage 部署報告可發現引用錯誤，並在部署前預覽架構差異。",
+    "wrong": {
+      "a": "CSV 導出的是資料行，不是聲明式 SQL 架構定義，也不能驗證對象引用。",
+      "b": "Power Query 不能編譯關係型 Warehouse 架構或檢查跨對象 SQL 引用。",
+      "d": "Shortcut 快取可改善外部檔案讀取延遲，不能驗證 T-SQL 架構。"
+    }
+  }
+}

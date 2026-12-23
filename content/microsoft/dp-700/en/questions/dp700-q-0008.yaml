@@ -1,0 +1,31 @@
+id: dp700-q-0008
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Four engineers build separate analytics features inside a single Fabric development workspace connected to the main branch. They keep overwriting each other's uncommitted notebook changes before pull requests are reviewed."
+question: "Which workflow change best isolates parallel feature development?"
+options:
+  - { id: a, text: "Connect the production workspace directly to each engineer's feature branch in turn." }
+  - { id: b, text: "Have each engineer branch out to an isolated development workspace and merge back via pull request." }
+  - { id: c, text: "Disable Git integration and rely on scheduled OneLake storage reports to track edits." }
+  - { id: d, text: "Grant every engineer workspace Viewer so uncommitted changes stay frozen." }
+answer: [b]
+explanation:
+  correct: "Branch-out workflows isolate each feature in its own Git branch and developer workspace, allowing testing before pull request review and merge into the shared main branch."
+  wrong:
+    a: "Connecting production to active feature branches exposes live reports to unreviewed code changes."
+    c: "Storage reports measure item size only and provide no version history or merge control."
+    d: "Viewers cannot edit or commit notebooks, which blocks feature development completely."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-get-started
+    title: "Get started with Git integration (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["git integration", "branch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0051",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um stored procedure Fabric Data Warehouse falha intermitentemente por falta de espaço tempdb durante as execuções matinais de pico ao unir duas tabelas de fatos grandes. Um DBA precisa revisar execuções recentes com falha e identificar consultas que geraram spill ou examinaram armazenamento remoto em excesso.",
+  "question": "Que visualização o DBA deve consultar primeiro?",
+  "options": [
+    {"id": "a", "text": "sys.triggers"},
+    {"id": "b", "text": "queryinsights.exec_requests_history"},
+    {"id": "c", "text": "EventStreamNodeStatus"},
+    {"id": "d", "text": "DataflowGen2Logs"}
+  ],
+  "explanation": {
+    "correct": "queryinsights.exec_requests_history registra status, duração e MB de armazenamento remoto examinados para solicitações T-SQL recentes Warehouse. Ela ajuda a identificar instruções com falha ou alto consumo de recursos.",
+    "wrong": {
+      "a": "sys.triggers mostra metadados de triggers, não métricas históricas de execução Fabric Warehouse.",
+      "c": "EventStreamNodeStatus monitora nós Eventstream de Real-Time Intelligence, não solicitações T-SQL Warehouse.",
+      "d": "DataflowGen2Logs registra telemetria de atualização Power Query em dataflows CI/CD, não consultas T-SQL."
+    }
+  }
+}

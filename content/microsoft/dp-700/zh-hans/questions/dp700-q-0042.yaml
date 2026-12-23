@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0042",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "分析团队希望保留管道、笔记本和 Real-Time Intelligence 项目的结构化执行日志，以便工程师通过 KQL 关联失败，并跨数周构建自定义 P95 时长仪表板。",
+  "question": "工作区管理员应启用哪项功能？",
+  "options": [
+    {
+      "id": "a",
+      "text": "默认语义模型的计划刷新失败电子邮件"
+    },
+    {
+      "id": "b",
+      "text": "工作区 Lakehouse 设置中的自动表压缩"
+    },
+    {
+      "id": "c",
+      "text": "Workspace monitoring，将遥测数据写入专用 Eventhouse"
+    },
+    {
+      "id": "d",
+      "text": "默认 Spark 会话中的 V-Order 写入优化"
+    }
+  ],
+  "explanation": {
+    "correct": "Workspace monitoring 会收集受支持 Fabric 项目的结构化日志和指标，并写入监视用 Eventhouse，团队可用 KQL 查询趋势并关联事件。",
+    "wrong": {
+      "a": "刷新失败邮件只会通知某个语义模型刷新失败，不提供长期 KQL 日志查询。",
+      "b": "表压缩改善 Delta 文件布局和读取性能，不会收集运营日志。",
+      "d": "V-Order 优化 Parquet 编码以改善读取，不具备遥测日志功能。"
+    }
+  }
+}

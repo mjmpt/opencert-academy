@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0044",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un amministratore di capacità rileva un picco di utilizzo oltre il 100% in una capacità F64 condivisa e deve identificare i modelli semantici e i notebook precisi che hanno generato CU-secondi in background in quella finestra di 30 secondi.",
+  "question": "Quale visualizzazione dell'app Microsoft Fabric Capacity Metrics dovrebbe aprire l'amministratore?",
+  "options": [
+    {"id": "a", "text": "La scheda Refresh history in un singolo elemento Lakehouse."},
+    {"id": "b", "text": "Il riquadro dello stato di sincronizzazione dell'integrazione Git del workspace."},
+    {"id": "c", "text": "La scheda di gestione delle librerie di Environment Spark."},
+    {"id": "d", "text": "La pagina di dettaglio Timepoint, aperta dal grafico di utilizzo del calcolo."}
+  ],
+  "explanation": {
+    "correct": "Aprire la barra di un picco nella pagina Compute mostra i dettagli Timepoint, con operazioni interattive e in background, nomi dei workspace, elementi e CU-secondi distribuiti per quella finestra di 30 secondi.",
+    "wrong": {
+      "a": "Refresh history mostra stato e durata di un singolo modello semantico, non il consumo di CU in più workspace della capacità condivisa.",
+      "b": "L'integrazione Git tiene traccia delle modifiche al controllo del codice sorgente, non del consumo di CU.",
+      "c": "Le schede di Environment Spark gestiscono librerie e runtime, non l'utilizzo della capacità."
+    }
+  }
+}

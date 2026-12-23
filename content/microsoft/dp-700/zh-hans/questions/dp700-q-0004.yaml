@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0004",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "数据工程团队创建了新的 Fabric 工作区，想立即运行交互式 PySpark 笔记本，而不先配置节点大小。另一个团队需要具有明确自动缩放上限的自定义 Spark pool，以便夜间管道可预测。",
+  "question": "以下哪项准确描述 Fabric 工作区设置中的 Spark pool？",
+  "options": [
+    {
+      "id": "a",
+      "text": "任何笔记本执行代码前都必须先创建自定义 pool"
+    },
+    {
+      "id": "b",
+      "text": "自定义 pool 会替代工作区默认 Environment 及其已安装的库"
+    },
+    {
+      "id": "c",
+      "text": "Starter pool 需要手动设置节点大小，且不能运行 PySpark 会话"
+    },
+    {
+      "id": "d",
+      "text": "新工作区包含 starter pool，管理员可在需要控制容量时添加自定义 pool"
+    }
+  ],
+  "explanation": {
+    "correct": "新的 Fabric 工作区会提供 starter pool，支持立即进行常见 Spark 工作。经过测量的工作负载需要特定节点大小或自动缩放设置时，管理员可以创建自定义 pool。",
+    "wrong": {
+      "a": "工作区无需先创建自定义 pool，starter pool 开箱即可运行笔记本。",
+      "b": "计算 pool 提供节点和缩放；Environment 管理运行时版本、Spark 配置和库。",
+      "c": "Starter pool 已预先配置，工程师无需手动设置即可开始 PySpark 工作。"
+    }
+  }
+}

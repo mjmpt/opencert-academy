@@ -1,0 +1,43 @@
+id: dp700-q-0042
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An analytics team wants to retain structured execution logs from pipelines, notebooks, and Real-Time Intelligence items so engineers can run KQL queries to correlate failures and build custom P95 duration dashboards across several weeks.
+question: Which capability should a workspace administrator enable?
+options:
+- id: a
+  text: Scheduled refresh failure emails on the default semantic model.
+- id: b
+  text: Automatic table compaction in the workspace Lakehouse settings.
+- id: c
+  text: Workspace monitoring, which writes telemetry into a dedicated Eventhouse.
+- id: d
+  text: V-Order write optimization on the default Spark session.
+answer:
+- c
+explanation:
+  correct: Workspace monitoring collects structured logs and metrics for supported Fabric items into a monitoring Eventhouse where teams can query trends and correlate events using KQL.
+  wrong:
+    a: Refresh failure emails send notifications for one semantic model refresh failure and do not provide long-term KQL log querying.
+    b: Table compaction improves Delta file layout and read performance; it does not collect operational logs.
+    d: V-Order optimizes Parquet encoding for reads and has no telemetry logging capability.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/workspace-monitoring-overview
+  title: Workspace Monitoring Overview (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - workspace monitoring
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

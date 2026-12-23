@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0019",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un analista de marketing sin conocimientos de Python ni T-SQL debe combinar una hoja de cálculo mensual de campañas de 10 MB con una lista de búsqueda de SharePoint, aplicar pasos visuales de limpieza de columnas y escribir el resultado en una tabla de Fabric Lakehouse.",
+  "question": "¿Qué herramienta de Fabric se ajusta mejor a este requisito?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Un DAG de Apache Airflow escrito en Python."
+    },
+    {
+      "id": "b",
+      "text": "Una Spark Structured Streaming job definition que se ejecuta continuamente."
+    },
+    {
+      "id": "c",
+      "text": "Una KQL update policy dentro de Eventhouse."
+    },
+    {
+      "id": "d",
+      "text": "Dataflow Gen2 con la experiencia Power Query de bajo código."
+    }
+  ],
+  "explanation": {
+    "correct": "Dataflow Gen2 ofrece más de 300 transformaciones de Power Query de bajo código, adecuadas para que los analistas preparen hojas de cálculo y tablas de búsqueda pequeñas o medianas con destino a un Lakehouse o Warehouse.",
+    "wrong": {
+      "a": "Los DAG de Airflow requieren escribir Python y coordinan flujos de trabajo, no la preparación visual de hojas de cálculo.",
+      "b": "El streaming continuo de Spark añade código y cómputo siempre activo innecesarios para una hoja de cálculo mensual pequeña.",
+      "c": "Las KQL update policies transforman la telemetría de streaming de alta velocidad que se ingiere en tablas de Eventhouse."
+    }
+  }
+}

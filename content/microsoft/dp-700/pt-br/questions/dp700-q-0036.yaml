@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0036",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um Real-Time Dashboard Eventhouse consulta com frequência os últimos 14 dias de uma tabela Delta vinculada por OneLake shortcut a um Lakehouse. As atualizações do dashboard são lentas porque cada consulta varre arquivos Parquet remotos, mas a equipe não quer copiar os cinco anos de histórico para uma tabela nativa.",
+  "question": "Que recurso acelera as consultas recentes dos 14 dias no shortcut sem duplicar a tabela completa de cinco anos?",
+  "options": [
+    {"id": "a", "text": "Habilitar Query acceleration com um período Hot de 14 dias baseado na coluna datetime do evento."},
+    {"id": "b", "text": "Habilitar dynamic data masking na coluna datetime do shortcut."},
+    {"id": "c", "text": "Desabilitar OneLake availability e converter a tabela Delta em arquivos CSV brutos."},
+    {"id": "d", "text": "Conceder a função Admin do workspace aos usuários do dashboard para evitar a latência do shortcut."}
+  ],
+  "explanation": {
+    "correct": "Query acceleration armazena em cache e indexa arquivos Delta elegíveis. Definir HotDateTimeColumn usa as estatísticas de arquivo da coluna datetime do evento para determinar a elegibilidade, em vez do horário de modificação do arquivo. Arquivos mais antigos continuam disponíveis na origem sem copiar a tabela inteira.",
+    "wrong": {
+      "b": "Dynamic data masking ofusca valores de coluna exibidos, mas não acelera varreduras de armazenamento.",
+      "c": "Converter Delta em CSV remove metadados colunares e impede Query acceleration.",
+      "d": "Privilégios Admin do workspace não criam cache local nem aceleram a leitura de Parquet remoto."
+    }
+  }
+}

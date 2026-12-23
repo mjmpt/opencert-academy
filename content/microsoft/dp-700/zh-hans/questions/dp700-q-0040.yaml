@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0040",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "数据工程师管理三个 Fabric 工作区中的计划管道、Dataflow Gen2 刷新和笔记本。早上的仪表板看起来过时后，工程师希望在一个地方筛选这三个工作区中的失败和进行中运行。",
+  "question": "工程师应先打开哪个 Microsoft Fabric 界面？",
+  "options": [
+    {
+      "id": "a",
+      "text": "单个笔记本内的 Spark 应用程序详细信息界面"
+    },
+    {
+      "id": "b",
+      "text": "OneLake catalog 权限选项卡"
+    },
+    {
+      "id": "c",
+      "text": "Fabric Capacity Metrics 应用中的 Storage 页面"
+    },
+    {
+      "id": "d",
+      "text": "左侧导航窗格中的 Monitor hub"
+    }
+  ],
+  "explanation": {
+    "correct": "Monitor hub 会汇总已授权工作区中的活动和历史作业运行，并支持按项目类型、状态、工作区和时间范围筛选。",
+    "wrong": {
+      "a": "Spark 应用程序详细信息界面显示一个 Spark 运行的执行内部信息，不涵盖多个工作区的管道或 Dataflow Gen2 作业。",
+      "b": "OneLake catalog 管理发现和治理，不负责跨工作区监视作业运行。",
+      "c": "Capacity Metrics 应用中的 Storage 页面跟踪 OneLake 存储占用量，不显示作业运行状态和失败。"
+    }
+  }
+}

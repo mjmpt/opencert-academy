@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0007",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "開發人員意外刪除了 Fabric Lakehouse 表中的兩百萬行。經理要求團隊還原工作區最近一次 Git 提交，以恢復丟失的資料行。",
+  "question": "為什麼還原 Git 提交無法恢復已刪除的 Lakehouse 資料行？",
+  "options": [
+    {
+      "id": "a",
+      "text": "Git 整合只同步連線到 GitHub Enterprise 的工作區"
+    },
+    {
+      "id": "b",
+      "text": "Git 整合跟蹤項目定義和架構，不跟蹤 Lakehouse 或 Warehouse 表資料"
+    },
+    {
+      "id": "c",
+      "text": "還原提交前必須先更改工作區預設 Environment"
+    },
+    {
+      "id": "d",
+      "text": "只有啟用部署規則時，Fabric 才會把表行儲存到 Git 中"
+    }
+  ],
+  "explanation": {
+    "correct": "Fabric Git 整合會將元資料、代碼和架構定義同步到儲存庫。表行和原始檔案仍保存在 OneLake 中，必須透過 Delta time travel 或備份恢復。",
+    "wrong": {
+      "a": "Azure DevOps 和 GitHub 都受支援，但兩者都不儲存 OneLake 表行。",
+      "c": "Environment 預設設定用於 Spark 執行階段設定，不控制 Git 資料儲存。",
+      "d": "部署規則會切換pipeline中的環境引用，絕不會將表行提交到 Git。"
+    }
+  }
+}

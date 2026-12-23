@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0005",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um administrador abre Workspace settings, OneLake, Storage report para investigar o aumento do armazenamento em um workspace de Finanças. Uma hora depois de iniciar uma atualização, outro administrador clica repetidamente em Refresh e espera ver os tamanhos atualizados após remover um arquivo de teste grande, mas os valores não mudam.",
+  "question": "O que explica por que o relatório de armazenamento ainda mostra os valores anteriores?",
+  "options": [
+    {"id": "a", "text": "O relatório mantém os resultados da atualização em cache por um período, então atualizações repetidas não reanalisam os dados imediatamente."},
+    {"id": "b", "text": "Relatórios de armazenamento registram apenas unidades de capacidade de computação, não arquivos removidos do OneLake."},
+    {"id": "c", "text": "O relatório de armazenamento só é atualizado quando o workspace é movido para outro domínio."},
+    {"id": "d", "text": "Somente administradores de capacidade podem remover os arquivos contabilizados no relatório de armazenamento."}
+  ],
+  "explanation": {
+    "correct": "O relatório de armazenamento do OneLake mantém os resultados da atualização em cache por um período e compartilha essa visualização entre administradores do workspace. Por isso, uma atualização imediata retorna o snapshot existente.",
+    "wrong": {
+      "b": "O relatório mede o tamanho dos itens nos dados do OneLake visíveis, ocultos e excluídos temporariamente, não unidades de computação.",
+      "c": "A associação ao domínio organiza a propriedade e a governança. Ela não força um novo cálculo do relatório de armazenamento.",
+      "d": "Funções do workspace com permissão de gravação podem gerenciar seus itens, e o tempo de cache do relatório não depende da função do usuário."
+    }
+  }
+}

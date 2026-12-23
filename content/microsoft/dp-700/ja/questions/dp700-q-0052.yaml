@@ -1,0 +1,20 @@
+id: dp700-q-0052
+exam: dp-700
+lang: ja
+scenario: 上流 IoT device の firmware update で JSON field が `readingKwh` から `energyKwh` に rename されました。Fabric Eventhouse は失敗せず row を取り込み続けますが、`EnergyKwh` column がすべて `NULL` になりました。
+question: なぜ `NULL` のまま ingestion が続き、何を更新すべきですか？
+options:
+- id: a
+  text: Streaming ingestion は schema drift を許容し、path が一致しない値を `NULL` として取り込みます。KQL ingestion mapping が `$.energyKwh` を参照するよう更新する。
+- id: b
+  text: OneLake shortcut は KQL database 内で JSON field を公開できない。
+- id: c
+  text: Eventhouse retention policy が ingestion 後すぐに column を削除した。
+- id: d
+  text: Eventhouse は 24 時間ごとに table schema を自動削除して、`NULL` で作り直す。
+explanation:
+  correct: Eventhouse streaming ingestion は JSON mapping path の欠落を許容し、一致しない column に `NULL` を書き込みます。JSON ingestion mapping を更新すると field 抽出を再開できます。
+  wrong:
+    b: この scenario は Eventhouse ingestion 中の JSON field rename に関するもので、OneLake shortcut の制約とは関係ありません。
+    c: Retention policy は時間経過に伴う table row を管理し、到着時の個々の column 名は管理しません。
+    d: Eventhouse が 24 時間ごとに table schema を自動削除して作り直すことはありません。

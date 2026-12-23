@@ -1,0 +1,27 @@
+id: dp700-q-0026
+exam: dp-700
+lang: fr
+scenario: Une équipe Finance charge progressivement une table Orders avec WHERE UpdatedAt > @LastWatermark. Après
+  un audit de conformité, les analystes découvrent que les commandes supprimées physiquement de la base de données
+  OLTP source sont toujours présentes dans le Fabric Warehouse.
+question: Quelle modification capture de façon fiable les suppressions physiques pendant le chargement incrémentiel
+  ?
+options:
+- id: a
+  text: Augmenter la précision de la colonne watermark de DATETIME à DATETIME2.
+- id: b
+  text: Utiliser Change Data Capture (CDC), Change Tracking ou des indicateurs de suppression logique de la source,
+    au lieu de se fier uniquement à UpdatedAt.
+- id: c
+  text: Activer le masquage dynamique des données sur la colonne OrderId.
+- id: d
+  text: Remplacer la table cible du chargement Warehouse par une vue avec ORDER BY.
+explanation:
+  correct: Une requête avec watermark d’horodatage ne peut pas renvoyer les lignes qui n’existent plus dans la table
+    source. CDC, Change Tracking ou des indicateurs de suppression logique émettent explicitement des marqueurs
+    de suppression afin que le Warehouse retire ou expire ces lignes.
+  wrong:
+    a: Une précision d’horodatage plus élevée ne permet toujours pas de détecter une ligne supprimée physiquement
+      de la table source.
+    c: Le masquage dynamique des données obscurcit les résultats affichés et ne synchronise pas les suppressions.
+    d: Les vues interrogent les lignes sous-jacentes et ne détectent pas les suppressions dans la source.

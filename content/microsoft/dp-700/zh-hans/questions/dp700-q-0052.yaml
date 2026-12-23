@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0052",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "上游 IoT 设备固件更新后，将 JSON 字段从 readingKwh 重命名为 energyKwh。Fabric Eventhouse 仍继续引入数据行，没有报错，但 EnergyKwh 列现在全部填充为 NULL。",
+  "question": "为什么引入继续成功却产生 NULL 值？应更新什么？",
+  "options": [
+    {
+      "id": "a",
+      "text": "流式引入可容忍架构漂移，并将不匹配路径写为 NULL；将 KQL 引入映射更新为引用 $.energyKwh"
+    },
+    {
+      "id": "b",
+      "text": "OneLake shortcut 不能在 KQL 数据库中公开 JSON 字段"
+    },
+    {
+      "id": "c",
+      "text": "Eventhouse 保留策略在引入后立即使该列过期"
+    },
+    {
+      "id": "d",
+      "text": "Eventhouse 每 24 小时自动删除表架构并重建为 NULL"
+    }
+  ],
+  "explanation": {
+    "correct": "Eventhouse 流式引入会容忍 JSON 映射路径缺失，并将 NULL 写入未匹配的列。更新 JSON 引入映射即可恢复字段提取。",
+    "wrong": {
+      "b": "此场景是 Eventhouse 引入时的 JSON 字段重命名，与 OneLake shortcut 限制无关。",
+      "c": "保留策略管理表行的生命周期，不管理数据到达时的单个列名。",
+      "d": "Eventhouse 不会每 24 小时自动删除并重建表架构。"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0035",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un team operativo ha bisogno di policy di aggiornamento KQL, materialized view e indicizzazione Eventhouse nativa più veloce sugli eventi dei sensori in arrivo in tempo reale, oltre a join ad hoc poco frequenti con una tabella Delta storica da 4 TB in un Lakehouse.",
+  "question": "Come dovrebbero essere rappresentati i due insiemi di dati nel database KQL?",
+  "options": [
+    {"id": "a", "text": "Disabilitare l'archiviazione del database KQL e interrogare entrambi gli insiemi solo con Dataflow Gen2."},
+    {"id": "b", "text": "Esporre gli eventi dei sensori attivi tramite una shortcut CSV e duplicare ogni giorno in Eventhouse la tabella storica da 4 TB."},
+    {"id": "c", "text": "Archiviare entrambi gli insiemi esclusivamente come file CSV esterni senza accelerazione, fuori da OneLake."},
+    {"id": "d", "text": "Acquisire gli eventi dei sensori attivi in una tabella KQL nativa e fare riferimento alla tabella Lakehouse Delta storica tramite una shortcut OneLake."}
+  ],
+  "explanation": {
+    "correct": "Le tabelle KQL native supportano acquisizione in streaming, policy di aggiornamento, materialized view e indicizzazione completa per la telemetria attiva. Una shortcut OneLake standard evita di duplicare i 4 TB di dati Delta storici interrogati raramente.",
+    "wrong": {
+      "a": "Dataflow Gen2 è uno strumento low-code per preparazioni batch, non un motore di query Eventhouse in tempo reale.",
+      "b": "Le shortcut CSV non supportano acquisizione in streaming o policy di aggiornamento e copiare ogni giorno 4 TB spreca spazio di archiviazione.",
+      "c": "I file CSV esterni senza accelerazione non forniscono indicizzazione KQL nativa né acquisizione attiva veloce."
+    }
+  }
+}

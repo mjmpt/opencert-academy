@@ -1,0 +1,20 @@
+id: dp700-q-0002
+exam: dp-700
+lang: ja
+scenario: Finance ワークスペースは Finance domain に割り当てられています。ユーザーはカタログで Lakehouse を見つけられますが、データを読み取ろうとするとアクセス拒否になります。
+question: 管理者はアクセス失敗を調査するために、どの対応を取るべきですか？
+options:
+- id: a
+  text: ユーザーにアクセス権を付与するため、ワークスペースの business domain を変更する。
+- id: b
+  text: ユーザーが Lakehouse を読み取れるようになるまで OneLake ストレージ レポートを更新する。
+- id: c
+  text: domain の割り当てと分けて、ユーザーの項目権限とデータ権限を確認する。
+- id: d
+  text: Lakehouse を承認済みにして、カタログの検出に読み取り権限を含める。
+explanation:
+  correct: Domain の割り当ては所有者や検出の整理に役立ちます。Lakehouse を読み取れるかどうかは、項目とデータのアクセス許可で決まります。
+  wrong:
+    a: Domain を変更しただけでは、Lakehouse を読み取るアクセス許可は付与されません。
+    b: ストレージ レポートは項目サイズを示します。更新してもデータへのアクセス権は付与されません。
+    d: 承認は項目の品質状態を伝えるもので、アクセス許可の付与ではありません。

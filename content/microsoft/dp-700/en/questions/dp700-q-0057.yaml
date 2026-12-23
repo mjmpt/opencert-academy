@@ -1,0 +1,31 @@
+id: dp700-q-0057
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A PySpark notebook joins a 500-million-row sales DataFrame with a 10 MB store dimension table and applies a row-by-row Python UDF to extract the month from order_date. Spark UI shows heavy shuffle traffic and slow executor stages."
+question: "Which pair of changes delivers the largest Spark performance gain?"
+options:
+  - { id: a, text: "Call .collect() on both DataFrames and join them inside a Python dictionary." }
+  - { id: b, text: "Call .repartition(1) on the sales DataFrame before joining." }
+  - { id: c, text: "Broadcast the small store dimension table and replace the Python UDF with native pyspark.sql.functions." }
+  - { id: d, text: "Disable Adaptive Query Execution and increase Python worker logging to DEBUG." }
+answer: [c]
+explanation:
+  correct: "Broadcasting the 10 MB dimension avoids shuffling the 500-million-row fact table, and native Spark SQL functions run inside the JVM without Python row-by-row serialization overhead."
+  wrong:
+    a: "Collecting 500 million rows onto the driver causes an immediate driver out-of-memory crash."
+    b: "Repartitioning a huge DataFrame to 1 forces all work onto a single task and destroys cluster parallelism."
+    d: "Disabling AQE removes runtime join and skew optimizations, and DEBUG logging slows execution further."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/data-engineering/spark-monitoring-overview
+    title: "Apache Spark monitoring overview (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["spark", "monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

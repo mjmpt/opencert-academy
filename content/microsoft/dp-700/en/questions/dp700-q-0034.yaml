@@ -1,0 +1,43 @@
+id: dp700-q-0034
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A silver Lakehouse table receives duplicate updates for the same order_line_id with different UpdatedAt timestamps, and some fact records arrive before their matching customer row exists in DimCustomer.
+question: Which combined transformation preserves accurate order totals without dropping revenue?
+options:
+- id: a
+  text: Call dropDuplicates(['order_line_id']) without sorting and INNER JOIN DimCustomer.
+- id: b
+  text: Drop all rows with missing CustomerId and sum order headers joined directly to order lines.
+- id: c
+  text: Deduplicate with ROW_NUMBER() partitioned by order_line_id ordered by UpdatedAt DESC (keep rn = 1), and LEFT JOIN DimCustomer falling back to key -1.
+- id: d
+  text: Replace missing numeric amounts with 0 and aggregate strictly by ingestion_date.
+answer:
+- c
+explanation:
+  correct: Deterministic window deduplication guarantees keeping the latest version per key, while LEFT JOIN with COALESCE(CustomerKey, -1) retains fact amounts for late-arriving dimensions.
+  wrong:
+    a: Unsorted dropDuplicates selects an arbitrary version, and INNER JOIN silently drops revenue rows missing a dimension match.
+    b: Dropping valid revenue rows loses financial totals, and joining header amounts to lines introduces fan-out double counting.
+    d: Replacing unknown numeric values with 0 skews averages, and grouping by ingestion_date misplaces late-arriving event dates.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables
+  title: 'Dimensional modeling: Dimension tables in Fabric Data Warehouse (Microsoft Learn)'
+  checked: 2026-12-22
+  expect:
+  - dimension table
+  - surrogate key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

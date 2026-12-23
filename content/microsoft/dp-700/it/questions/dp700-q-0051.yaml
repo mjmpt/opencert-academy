@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0051",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Una stored procedure Fabric Data Warehouse non riesce a tratti perché lo spazio tempdb si esaurisce durante le esecuzioni mattutine di picco, mentre unisce due grandi tabelle dei fatti. Un DBA deve ispezionare le esecuzioni non riuscite recenti e individuare query che hanno generato spill o analizzato troppo spazio remoto.",
+  "question": "Quale vista dovrebbe interrogare per prima il DBA?",
+  "options": [
+    {"id": "a", "text": "sys.triggers"},
+    {"id": "b", "text": "queryinsights.exec_requests_history"},
+    {"id": "c", "text": "EventStreamNodeStatus"},
+    {"id": "d", "text": "DataflowGen2Logs"}
+  ],
+  "explanation": {
+    "correct": "queryinsights.exec_requests_history registra gli stati delle richieste T-SQL recenti di Warehouse, i tempi trascorsi e i MB di spazio remoto analizzati, consentendo di isolare istruzioni non riuscite o intensive in termini di risorse.",
+    "wrong": {
+      "a": "sys.triggers elenca i metadati dei trigger, non le metriche storiche di esecuzione Fabric Warehouse.",
+      "c": "EventStreamNodeStatus monitora i nodi Eventstream di Real-Time Intelligence, non le richieste T-SQL di Warehouse.",
+      "d": "DataflowGen2Logs registra la telemetria di aggiornamento Power Query per i dataflow CI/CD, non le query T-SQL."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0038",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Payloads JSON brutos de pagamento chegam a uma tabela de staging Eventhouse. O engenheiro precisa analisá-los em colunas tipadas de forma síncrona durante a ingestão, para que nenhuma falha de análise seja ignorada silenciosamente, e também precisa de consultas rápidas de dashboard para totais de liquidação de cinco minutos.",
+  "question": "Que par de recursos KQL atende aos dois requisitos?",
+  "options": [
+    {"id": "a", "text": "Uma update policy não transacional para os totais de liquidação e uma regra dynamic data masking para analisar JSON."},
+    {"id": "b", "text": "Um hook de commit Git para analisar JSON e um OneLake shortcut CSV padrão para os totais de liquidação."},
+    {"id": "c", "text": "Uma update policy transacional (IsTransactional: true) para analisar JSON durante a ingestão e uma materialized view para agregações de cinco minutos."},
+    {"id": "d", "text": "Uma materialized view para análise síncrona e atômica de linhas e uma atividade Lookup de pipeline para dashboards."}
+  ],
+  "explanation": {
+    "correct": "Definir IsTransactional: true em uma update policy executa a análise no nível de linha de forma síncrona e faz a ingestão de origem falhar atomicamente em caso de erro. Materialized views mantêm resumos incrementais pré-agregados de forma assíncrona para consultas rápidas de dashboard.",
+    "wrong": {
+      "a": "Policies não transacionais podem perder dados silenciosamente se a transformação falhar, e DDM não analisa JSON.",
+      "b": "Hooks Git não executam transformações durante ingestão ao vivo, e shortcuts CSV não mantêm resumos KQL incrementais.",
+      "d": "Materialized views são atualizadas de forma assíncrona em segundo plano; elas não fazem análise transacional síncrona."
+    }
+  }
+}

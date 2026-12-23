@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0011",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Veinte pipelines y notebooks de Fabric en los espacios de trabajo Development, Test y Production comparten el mismo nombre de Lakehouse específico del entorno, el endpoint de API y el número de reintentos. Mantener anulaciones separadas en cada elemento se ha vuelto propenso a errores.",
+  "question": "¿Qué función de ALM de Fabric centraliza estos valores de configuración compartidos entre las etapas de los espacios de trabajo?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Un dominio de Fabric asignado solo al espacio de trabajo Production."
+    },
+    {
+      "id": "b",
+      "text": "Una Variable library con conjuntos de valores con nombre y un conjunto de valores activo por espacio de trabajo."
+    },
+    {
+      "id": "c",
+      "text": "Un informe de almacenamiento de OneLake programado antes de cada implementación."
+    },
+    {
+      "id": "d",
+      "text": "Una directiva de enmascaramiento dinámico de datos aplicada a cada parámetro del pipeline."
+    }
+  ],
+  "explanation": {
+    "correct": "Las Variable libraries almacenan variables con tipo y conjuntos de valores con nombre en un elemento del espacio de trabajo. Al seleccionar el conjunto activo de cada espacio, los pipelines y notebooks que hacen referencia a esas variables resuelven automáticamente los valores del entorno durante la promoción.",
+    "wrong": {
+      "a": "Los dominios organizan la propiedad y la gobernanza, no inyectan valores de configuración de runtime.",
+      "c": "Los informes de almacenamiento miden el tamaño de los elementos y no pueden resolver variables de pipelines ni notebooks.",
+      "d": "El enmascaramiento dinámico oculta la salida de consultas SQL y no interviene en la configuración de ALM."
+    }
+  }
+}

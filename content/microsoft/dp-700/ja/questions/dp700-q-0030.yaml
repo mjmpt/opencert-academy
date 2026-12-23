@@ -1,0 +1,20 @@
+id: dp700-q-0030
+exam: dp-700
+lang: ja
+scenario: 財務エンジニア チームは、構造化された表形式の会計記録だけを扱います。ロジックは T-SQL stored procedure で開発し、台帳 fact と dimension をまとめて更新するときに完全な複数テーブル ACID transaction が必要です。
+question: このワークロードに最も適した Fabric 分析データ ストアはどれですか？
+options:
+- id: a
+  text: KQL update policy を使う Eventhouse。
+- id: b
+  text: SQL analytics endpoint だけでクエリする Lakehouse。
+- id: c
+  text: 派生 stream を持つ Fabric Eventstream。
+- id: d
+  text: Fabric Data Warehouse。
+explanation:
+  correct: Fabric Data Warehouse は、完全な T-SQL DDL/DML、stored procedure、複数テーブル ACID transaction が必要な構造化表形式ワークロード向けです。
+  wrong:
+    a: Eventhouse は高スループットの時系列テレメトリと KQL 分析向けで、複数テーブルの会計 transaction には適していません。
+    b: Lakehouse の SQL analytics endpoint は読み取り専用で、複数テーブル T-SQL 書き込み transaction を実行しません。
+    c: Eventstream はライブ event stream を経路制御するもので、永続的な transaction data warehouse ではありません。

@@ -1,0 +1,30 @@
+id: dp700-q-0035
+exam: dp-700
+lang: fr
+scenario: Une équipe d’exploitation a besoin de stratégies de mise à jour KQL, de vues matérialisées et de l’indexation
+  Eventhouse native la plus rapide pour les événements de capteurs entrants en direct, ainsi que de jointures ad
+  hoc peu fréquentes avec une table Delta historique de 4 To dans un Lakehouse.
+question: Comment les deux jeux de données doivent-ils être représentés dans la base de données KQL ?
+options:
+- id: a
+  text: Désactiver le stockage de la base KQL et interroger les deux jeux de données uniquement avec Dataflow Gen2.
+- id: b
+  text: Exposer les événements des capteurs en direct via un raccourci CSV et dupliquer chaque jour la table historique
+    de 4 To dans Eventhouse.
+- id: c
+  text: Stocker les deux jeux de données uniquement sous forme de fichiers CSV externes non accélérés en dehors
+    de OneLake.
+- id: d
+  text: Ingérer les événements des capteurs en direct dans une table KQL native et référencer la table Delta historique
+    Lakehouse via un raccourci OneLake.
+explanation:
+  correct: Les tables KQL natives prennent en charge l’ingestion en streaming, les stratégies de mise à jour, les
+    vues matérialisées et l’indexation complète de la télémétrie en direct. Un raccourci OneLake standard évite
+    de dupliquer 4 To de données Delta historiques rarement interrogées.
+  wrong:
+    a: Dataflow Gen2 est un outil low-code de préparation par lots, pas un moteur de requêtes Eventhouse en temps
+      réel.
+    b: Les raccourcis CSV ne prennent pas en charge l’ingestion en streaming ni les stratégies de mise à jour, et
+      la copie quotidienne de 4 To gaspille du stockage.
+    c: Des fichiers CSV externes non accélérés ne fournissent ni indexation KQL native ni ingestion rapide des événements
+      en direct.

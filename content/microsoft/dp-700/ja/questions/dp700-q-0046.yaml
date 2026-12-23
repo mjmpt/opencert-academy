@@ -1,0 +1,20 @@
+id: dp700-q-0046
+exam: dp-700
+lang: ja
+scenario: Warehouse logistics team は Fabric Eventstream で freezer temperature を stream しています。Freezer の温度が -15 degrees Celsius を 10 分連続して上回った場合のみ、Microsoft Teams notification と自動の Fabric pipeline run を実行したいと考えています。
+question: Custom polling service を書かずに使える機能はどれですか？
+options:
+- id: a
+  text: Live mode の Eventstream に接続し、sustained duration condition を設定した Fabric Activator rule。
+- id: b
+  text: Scheduled semantic model refresh failure notification email。
+- id: c
+  text: 夜間 batch pipeline 内の固定 Copy activity timeout threshold。
+- id: d
+  text: Throttling tab にある Fabric Capacity Metrics app alert rule。
+explanation:
+  correct: Fabric Activator は Live mode の Eventstream から streaming data を監視します。Noise を抑える sustained-duration rule を評価し、Teams message の送信や Fabric pipeline の自動起動ができます。
+  wrong:
+    b: Semantic model refresh notification は scheduled BI refresh の失敗で発火します。Streaming sensor condition は監視しません。
+    c: Copy activity timeout は batch copy の duration limit を扱い、real-time sensor stream には対応しません。
+    d: Capacity Metrics app は CU utilization を追跡しますが、data threshold alert や pipeline trigger を標準提供しません。

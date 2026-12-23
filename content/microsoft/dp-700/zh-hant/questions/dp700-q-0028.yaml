@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0028",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "資料工程師計劃每 15 分鐘執行 Spark Structured Streaming，將增量 IoT 事件寫入 Delta 表。團隊希望每次作業都能從已保存的源進度繼續，並在處理完可用輸入後終止。",
+  "question": "哪種觸發器和檢查點設定能同時滿足這兩個要求？",
+  "options": [
+    {
+      "id": "a",
+      "text": "使用 trigger(processingTime='1 second')，並讓所有作業共享一個檢查點資料夾"
+    },
+    {
+      "id": "b",
+      "text": "設定 outputMode('complete')，不使用 watermark，並在打開的筆記本中持續執行"
+    },
+    {
+      "id": "c",
+      "text": "省略 checkpointLocation，讓 Spark 直接從 Git 歷史重新計算偏移量"
+    },
+    {
+      "id": "d",
+      "text": "使用 trigger(availableNow=True)，並為流查詢指定獨立的 checkpointLocation"
+    }
+  ],
+  "explanation": {
+    "correct": "trigger(availableNow=True) 會處理當前可用輸入後停止查詢。專用且持久的 checkpointLocation 使兼容的計劃執行能夠恢復已保存的源偏移量和狀態。",
+    "wrong": {
+      "a": "一秒觸發會讓計算持續執行，而共享檢查點資料夾會損壞流狀態。",
+      "b": "Complete 模式會持續重寫整個聚合表，互動式筆記本也不適合生產計劃。",
+      "c": "Git 不會跟蹤流偏移量；移除檢查點會導致完整重處理或丟失狀態。"
+    }
+  }
+}

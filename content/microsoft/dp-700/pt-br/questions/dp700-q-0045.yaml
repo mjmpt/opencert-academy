@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0045",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma atualização agendada de Power BI semantic model falhou quatro vezes seguidas durante a noite porque as credenciais de origem expiraram. O engenheiro renovou as credenciais pela manhã e quer evitar que futuras execuções sejam ignoradas.",
+  "question": "O que o engenheiro deve verificar e fazer nas configurações do semantic model depois de atualizar as credenciais?",
+  "options": [
+    {"id": "a", "text": "Excluir e recriar o semantic model para restaurar o agendamento anterior."},
+    {"id": "b", "text": "Mudar o semantic model para DirectQuery para que as credenciais nunca sejam verificadas."},
+    {"id": "c", "text": "Verificar se a atualização agendada foi desabilitada automaticamente e habilitá-la explicitamente."},
+    {"id": "d", "text": "Desabilitar o filtro de retenção do Monitor hub do workspace."}
+  ],
+  "explanation": {
+    "correct": "Power BI desabilita automaticamente a atualização agendada após falhas consecutivas. Depois de corrigir as credenciais, é preciso habilitar explicitamente o agendamento e confirmar os contatos que receberão os avisos de falha.",
+    "wrong": {
+      "a": "Não é necessário recriar o semantic model; isso pode quebrar vínculos de relatórios e permissões.",
+      "b": "DirectQuery também exige credenciais de origem válidas e altera o comportamento de consulta e o desempenho do modelo.",
+      "d": "Filtros do Monitor hub afetam apenas o que é exibido na interface; não reabilitam agendamentos desativados."
+    }
+  }
+}

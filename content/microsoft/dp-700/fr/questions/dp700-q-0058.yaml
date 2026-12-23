@@ -1,0 +1,26 @@
+id: dp700-q-0058
+exam: dp-700
+lang: fr
+scenario: Un pipeline Fabric Data Factory nocturne copie 80 tables opérationnelles indépendantes dans un Fabric
+  Data Warehouse au sein d’une boucle ForEach configurée avec Sequential activé. L’exécution dure désormais près
+  de quatre heures, bien que la source puisse gérer une concurrence modérée.
+question: Quels ajustements de pipeline et de chargement faut-il appliquer en premier ?
+options:
+- id: a
+  text: Convertir chaque activité Copy en boucle d’insertions T-SQL singleton INSERT VALUES dans une procédure stockée.
+- id: b
+  text: Désactiver Sequential dans la boucle ForEach avec un batchCount maîtrisé et remplacer les rechargements
+    complets par des watermarks incrémentiels.
+- id: c
+  text: Forcer la copie de toutes les tables dans un seul fichier CSV non partitionné avec un seul thread.
+- id: d
+  text: Augmenter de 1 à 10 le nombre de tentatives de chaque activité Copy séquentielle.
+explanation:
+  correct: Le traitement parallèle des tables indépendantes avec des lots ForEach limités réduit la durée totale.
+    Passer des rechargements complets à des watermarks incrémentiels diminue les données lues, le transfert réseau
+    et la consommation de CU.
+  wrong:
+    a: Les boucles INSERT VALUES ligne par ligne sont bien plus lentes que l’activité Copy en masse ou COPY INTO.
+    c: Forcer une mise en préparation CSV non partitionnée et à thread unique crée un goulet d’étranglement et supprime
+      le parallélisme.
+    d: Augmenter les tentatives n’accélère pas une exécution séquentielle qui fonctionne correctement.

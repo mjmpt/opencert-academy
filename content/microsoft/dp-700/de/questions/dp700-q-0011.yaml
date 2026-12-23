@@ -1,0 +1,19 @@
+{
+  "id": "dp700-q-0011", "exam": "dp-700", "lang": "de",
+  "scenario": "Zwanzig Fabric-Pipelines und Notebooks in Development-, Test- und Production-Workspaces verwenden denselben umgebungsspezifischen Lakehouse-Namen, API-Endpunkt und Wiederholungswert. Separate Überschreibungen für jedes einzelne Element zu pflegen, ist fehleranfällig geworden.",
+  "question": "Welche Fabric-ALM-Funktion bündelt diese gemeinsamen Konfigurationswerte für die Workspace-Stufen?",
+  "options": [
+    {"id":"a","text":"Eine Fabric-Domäne, die nur dem Production-Workspace zugewiesen ist."},
+    {"id":"b","text":"Eine Variable library mit benannten Wertemengen und einer aktiven Wertemenge pro Workspace."},
+    {"id":"c","text":"Ein OneLake-Speicherbericht, der vor jeder Bereitstellung geplant wird."},
+    {"id":"d","text":"Eine Richtlinie für dynamische Datenmaskierung auf jedem Pipelineparameter."}
+  ],
+  "explanation": {
+    "correct":"Variable libraries speichern typisierte Variablen und benannte Wertemengen als Workspace-Element. Wenn jeder Workspace seine aktive Wertemenge auswählt, erhalten referenzierende Pipelines und Notebooks bei der Bereitstellung automatisch die passenden Umgebungswerte.",
+    "wrong": {
+      "a":"Domänen ordnen Zuständigkeit und Governance. Sie setzen keine Runtime-Konfigurationswerte ein.",
+      "c":"Speicherberichte messen Elementgrößen und können keine Pipeline- oder Notebookvariablen auflösen.",
+      "d":"Dynamische Datenmaskierung verschleiert SQL-Abfrageausgaben und konfiguriert keine ALM-Werte."
+    }
+  }
+}

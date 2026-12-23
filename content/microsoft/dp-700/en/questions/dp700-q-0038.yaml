@@ -1,0 +1,43 @@
+id: dp700-q-0038
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Raw JSON payment payloads land in an Eventhouse staging table. The engineer needs every batch parsed into typed columns synchronously upon ingestion so no bad parse silently disappears, and separately needs fast dashboard lookups for 5-minute settlement totals.
+question: Which pair of KQL features fulfills both requirements?
+options:
+- id: a
+  text: A non-transactional update policy for settlement totals and a dynamic data masking rule for JSON parsing.
+- id: b
+  text: A Git commit hook for JSON parsing and a standard CSV OneLake shortcut for settlement totals.
+- id: c
+  text: 'A transactional update policy (IsTransactional: true) for JSON parsing on ingest and a materialized view for 5-minute aggregations.'
+- id: d
+  text: A materialized view for synchronous atomic row parsing and a pipeline Lookup activity for dashboards.
+answer:
+- c
+explanation:
+  correct: 'Setting IsTransactional: true on an update policy runs row-level parsing synchronously and fails the source ingest atomically if parsing errors occur. Materialized views maintain incremental pre-aggregated summaries asynchronously for fast dashboard queries.'
+  wrong:
+    a: Non-transactional policies allow silent drops when transformations fail, and DDM does not parse JSON.
+    b: Git hooks do not execute live ingestion transforms, and CSV shortcuts do not maintain incremental KQL summaries.
+    d: Materialized views update asynchronously in the background rather than enforcing synchronous transactional parsing.
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/management/update-policy
+  title: KQL table update policy (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - update policy
+  - transactional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

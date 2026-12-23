@@ -1,0 +1,26 @@
+id: dp700-q-0040
+exam: dp-700
+lang: fr
+scenario: Un ingénieur des données gère des pipelines planifiés, des actualisations Dataflow Gen2 et des notebooks
+  dans trois espaces de travail Fabric. Après qu’un tableau de bord matinal affiche des données anciennes, l’ingénieur
+  veut filtrer en un seul endroit les exécutions en échec et en cours dans les trois espaces.
+question: Quelle interface Microsoft Fabric l’ingénieur doit-il ouvrir en premier ?
+options:
+- id: a
+  text: L’interface de détails de l’application Spark dans un notebook unique.
+- id: b
+  text: L’onglet des autorisations du catalogue OneLake.
+- id: c
+  text: La page Storage de l’application Fabric Capacity Metrics.
+- id: d
+  text: Le hub Monitor dans le volet de navigation gauche.
+explanation:
+  correct: Le hub Monitor regroupe les exécutions actives et historiques dans les espaces de travail autorisés.
+    Il permet de filtrer par type d’élément, statut, espace de travail et plage horaire.
+  wrong:
+    a: L’interface de détails de l’application Spark affiche les détails d’exécution d’une seule tâche Spark, pas
+      des pipelines ou tâches Dataflow Gen2 de plusieurs espaces.
+    b: Le catalogue OneLake gère la découverte et la gouvernance, pas la surveillance des exécutions dans plusieurs
+      espaces de travail.
+    c: La page Storage de l’application Capacity Metrics suit l’empreinte du stockage OneLake, pas le statut ni
+      les échecs des exécutions de tâches.

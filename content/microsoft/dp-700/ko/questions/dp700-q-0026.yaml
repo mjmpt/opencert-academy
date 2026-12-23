@@ -1,0 +1,20 @@
+id: dp700-q-0026
+exam: dp-700
+lang: ko
+scenario: Finance 팀이 WHERE UpdatedAt > @LastWatermark를 사용해 Orders 테이블을 증분 적재합니다. 규정 준수 감사 후 분석가는 원본 OLTP 데이터베이스에서 물리적으로 삭제한 주문이 Fabric Warehouse에 계속 남아 있는 것을 발견합니다.
+question: 증분 적재에서 물리적 행 삭제를 안정적으로 포착하는 변경은 무엇입니까?
+options:
+- id: a
+  text: watermark 열의 정밀도를 DATETIME에서 DATETIME2로 높입니다.
+- id: b
+  text: UpdatedAt에만 의존하지 말고 Change Data Capture(CDC), Change Tracking 또는 원본 soft-delete 플래그를 사용합니다.
+- id: c
+  text: OrderId 열에 동적 데이터 마스킹을 사용하도록 설정합니다.
+- id: d
+  text: Warehouse 적재 대상을 ORDER BY가 있는 view로 변경합니다.
+explanation:
+  correct: 타임스탬프 watermark 쿼리는 원본 테이블에서 이미 사라진 행을 반환할 수 없습니다. CDC, Change Tracking, soft-delete 플래그는 명시적으로 삭제 표시를 내보내므로 Warehouse에서 해당 행을 제거하거나 만료할 수 있습니다.
+  wrong:
+    a: 타임스탬프 정밀도를 높여도 원본에서 물리적으로 제거된 행은 감지하지 못합니다.
+    c: 동적 데이터 마스킹은 표시되는 결과를 가릴 뿐 삭제를 동기화하지 않습니다.
+    d: view는 기본 행을 쿼리하며 원본의 삭제를 포착하지 않습니다.

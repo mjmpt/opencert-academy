@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0018","exam":"dp-700","lang":"de",
+  "scenario":"Eine Governance Engineer bereitet eine OneLake-Sicherheitsrolle vor, mit der Berichtsnutzer eine veröffentlichte Lakehouse-Tabelle lesen können. Die Person hat im Workspace die Rolle Contributor und möchte die Berechtigungen prüfen, die Nutzer erhalten werden.",
+  "question":"Welche Identität sollte die Person verwenden, um den Zugriff der Nutzer zu testen?",
+  "options":[
+    {"id":"a","text":"Einen repräsentativen Benutzer mit Lesezugriff, den vorgesehenen Elementberechtigungen und der OneLake-Rolle."},
+    {"id":"b","text":"Das eigene Contributor-Konto der Person nach Zuweisung der OneLake-Rolle für Nutzer."},
+    {"id":"c","text":"Das Konto der Person, die das Lakehouse zertifiziert hat, mit deren bestehenden Berechtigungen."},
+    {"id":"d","text":"Ein Workspace-Admin-Konto mit weitreichendem Zugriff, nachdem die Berichtsfilter für Nutzer aktiviert wurden."}
+  ],
+  "explanation":{
+    "correct":"Ein Testbenutzer mit denselben Lesezugriffsrechten und Gruppenmitgliedschaften wie ein Nutzer prüft die vorgesehene OneLake-Datenzugriffsrichtlinie realistisch.",
+    "wrong":{
+      "b":"Das Contributor-Konto hat weitergehenden Workspace-Zugriff. Das Testergebnis bildet einen Nutzer mit Lesezugriff daher nicht ab.",
+      "c":"Die Zertifizierung bestätigt den Qualitätsstatus des Elements. Die Berechtigungen der zertifizierenden Person können von denen eines Nutzers abweichen.",
+      "d":"Berichtsfilter bestimmen, was ein Bericht anzeigt. Ein Admin-Konto hat weiterhin ein anderes Zugriffsprofil als ein Nutzer."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+id: dp700-q-0011
+exam: dp-700
+lang: ja
+scenario: Development、Test、Production の各ワークスペースにまたがる 20 個の Fabric pipeline とノートブックが、環境別の同じ Lakehouse 名、API endpoint、再試行回数を使っています。各項目で個別の上書き値を保守するのが難しくなっています。
+question: 複数ステージで共有構成値を一元管理する Fabric ALM 機能はどれですか？
+options:
+- id: a
+  text: Production ワークスペースだけに割り当てた Fabric domain。
+- id: b
+  text: 名前付き value set とワークスペースごとの active value set を持つ Variable library。
+- id: c
+  text: 各デプロイの前にスケジュールする OneLake storage report。
+- id: d
+  text: 各 pipeline パラメーターに適用する dynamic data masking policy。
+explanation:
+  correct: Variable library は、型付き変数と名前付き value set をワークスペース項目に保存します。各ワークスペースの active value set を選ぶと、昇格時に参照する pipeline とノートブックへ環境値が自動的に適用されます。
+  wrong:
+    a: Domain は所有関係とガバナンスを整理します。実行時構成値を渡すものではありません。
+    c: Storage report は項目サイズを測定し、pipeline やノートブックの変数を解決できません。
+    d: Dynamic data masking は SQL クエリの出力をマスクします。ALM の構成値には関係しません。

@@ -1,0 +1,43 @@
+id: dp700-q-0005
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workspace administrator opens Workspace settings, OneLake, Storage report to investigate rising storage in a Finance workspace. After triggering a refresh an hour earlier, a second administrator clicks Refresh repeatedly expecting updated item sizes after deleting a large test file, but the figures do not change.
+question: What explains why the storage report still displays the previous figures?
+options:
+- id: a
+  text: The report displays cached results for a period, so repeated refreshes do not immediately rescan.
+- id: b
+  text: Storage reports track only compute capacity units, not deleted OneLake files.
+- id: c
+  text: The storage report only updates when the workspace moves to a new domain.
+- id: d
+  text: Only capacity administrators can delete files counted by the storage report.
+answer:
+- a
+explanation:
+  correct: The OneLake storage report caches refresh results for a period and shares that cached view across workspace administrators, so immediate refreshes return the existing snapshot.
+  wrong:
+    b: The storage report measures item sizes across visible, hidden, and soft-deleted OneLake data, not compute units.
+    c: Domain assignment organizes ownership and governance. It does not trigger storage report recalculations.
+    d: Workspace roles with write access can manage workspace items, and cached report timing is unrelated to role ownership.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/how-to-get-item-size
+  title: Get the size of OneLake items (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - workspace settings > onelake > storage report
+  - cached results
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

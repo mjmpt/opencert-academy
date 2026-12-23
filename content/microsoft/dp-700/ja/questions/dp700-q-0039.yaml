@@ -1,0 +1,20 @@
+id: dp700-q-0039
+exam: dp-700
+lang: ja
+scenario: Payment gateway は、任意の連続した 2 分間に 1 枚の card で decline transaction が 5 回を超えた場合にだけ、リアルタイム fraud alert を出したいと考えています。静かな時間に重複した clock tick alert を避けるため、event が window に入るか出るときにのみ結果を出します。
+question: この要件に一致する streaming window function はどれですか？
+options:
+- id: a
+  text: Sliding window (2 minutes)
+- id: b
+  text: Tumbling window (2 minutes)
+- id: c
+  text: Snapshot window
+- id: d
+  text: Session window (2-minute inactivity gap)
+explanation:
+  correct: Sliding window は重複する固定 interval を評価し、event が window に入るか出るときにだけ結果を出します。Bucket 境界をまたぐ burst も検出でき、event がない時間に clock tick で alert を出しません。
+  wrong:
+    b: Tumbling window は重ならないため、00:01:55 の decline 3 回と 00:02:05 の 3 回は別 bucket に分かれ、alert を出せません。
+    c: Snapshot window は timestamp が完全一致する event だけをまとめ、2 分間の interval は評価しません。
+    d: Session window は inactivity gap が発生するまで動的に伸びるため、固定の 2 分 rolling boundary を評価しません。

@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0025","exam":"dp-700","lang":"de",
+  "scenario":"Eine inkrementelle Warehouse-Pipeline extrahiert Zeilen anhand eines ModifiedDate-Wasserzeichens aus einer Steuertabelle. Am vergangenen Dienstag setzte sie LastWatermark zu Beginn des Auftrags auf den aktuellen Zeitstempel und schlug dann fehl, nachdem sie nur einen Teil der Zeilen in die Zieltabelle geschrieben hatte.",
+  "question":"Wie sollte die Pipeline Wasserzeichen aktualisieren, damit bei Fehlern keine Zeilen unbemerkt übersprungen werden?",
+  "options":[
+    {"id":"a","text":"Das Wasserzeichen in der Lookup-Aktivität vor dem Lesen der Quellzeilen vorziehen."},
+    {"id":"b","text":"Den oberen Grenzwertfilter entfernen, damit jede Abfrage nur ModifiedDate > LastWatermark verwendet."},
+    {"id":"c","text":"LastWatermark nach jedem erfolgreichen Pipeline-Lauf auf 1900-01-01 zurücksetzen."},
+    {"id":"d","text":"Vor der Extraktion eine Obergrenze @NewWatermark erfassen und sie erst nach erfolgreichem Laden des Ziels speichern."}
+  ],
+  "explanation":{
+    "correct":"Festgelegte untere und obere Wasserzeichengrenzen vermeiden Rennen während der Extraktion. Wird die Steuertabelle erst nach dem erfolgreichen Laden des Ziels aktualisiert, kann ein Fehler dasselbe Zeitfenster sicher erneut ausführen.",
+    "wrong":{
+      "a":"Wird das Wasserzeichen vor dem Laden vorgezogen, werden Zeilen dauerhaft übersprungen, wenn das nachgelagerte Schreiben fehlschlägt.",
+      "b":"Ohne obere Grenze können während der Extraktion festgeschriebene Zeilen übersehen werden.",
+      "c":"Ein Zurücksetzen auf 1900-01-01 macht aus jedem inkrementellen Lauf ein kostspieliges vollständiges Neuladen."
+    }
+  }
+}

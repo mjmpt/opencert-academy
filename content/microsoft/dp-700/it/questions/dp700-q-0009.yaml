@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0009",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un team gestisce un Fabric Data Warehouse in un workspace connesso a Git e vuole controlli automatici sulle pull request, in grado di rilevare riferimenti non validi nelle viste SQL e visualizzare in anteprima le modifiche allo schema prima di aggiornare il Warehouse di test.",
+  "question": "Quale combinazione di elemento e strumento corrisponde al controllo del codice sorgente di Fabric Warehouse?",
+  "options": [
+    {"id": "a", "text": "Esportare dump di righe CSV in Azure Repos e confrontarli manualmente prima di ogni unione."},
+    {"id": "b", "text": "Archiviare tutte le tabelle in un unico file README non strutturato e convalidarlo con Power Query."},
+    {"id": "c", "text": "Compilare il progetto SQL database del Warehouse in un artefatto .dacpac e controllare un report di distribuzione con SqlPackage."},
+    {"id": "d", "text": "Eseguire la policy di caching delle shortcut OneLake per convalidare la sintassi delle stored procedure SQL."}
+  ],
+  "explanation": {
+    "correct": "Fabric serializza gli schemi Warehouse come progetti SQL database dichiarativi, con singoli file .sql e un file .sqlproj. Compilare un .dacpac e generare un report di distribuzione con SqlPackage rileva errori nei riferimenti e mostra in anteprima le differenze di schema prima della distribuzione.",
+    "wrong": {
+      "a": "I dump CSV esportano righe di dati, non definizioni dichiarative degli schemi SQL né convalide dei riferimenti.",
+      "b": "Power Query non compila gli schemi relazionali del Warehouse né controlla i riferimenti SQL tra oggetti.",
+      "d": "Il caching delle shortcut migliora la latenza di lettura dei file esterni, ma non convalida gli schemi T-SQL."
+    }
+  }
+}

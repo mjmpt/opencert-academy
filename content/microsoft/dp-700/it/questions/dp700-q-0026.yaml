@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0026",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un team Finance carica in modo incrementale una tabella Orders usando WHERE UpdatedAt > @LastWatermark. Dopo una verifica di conformità, gli analisti scoprono che gli ordini eliminati fisicamente dal database OLTP di origine sono ancora presenti nel Fabric Warehouse.",
+  "question": "Quale modifica acquisisce in modo affidabile le eliminazioni fisiche delle righe durante il caricamento incrementale?",
+  "options": [
+    {"id": "a", "text": "Aumentare la precisione della colonna watermark da DATETIME a DATETIME2."},
+    {"id": "b", "text": "Usare Change Data Capture (CDC), Change Tracking o indicatori di eliminazione logica nell'origine, senza affidarsi solo a UpdatedAt."},
+    {"id": "c", "text": "Abilitare il mascheramento dinamico dei dati sulla colonna OrderId."},
+    {"id": "d", "text": "Cambiare la destinazione del caricamento Warehouse da tabella a vista con ORDER BY."}
+  ],
+  "explanation": {
+    "correct": "Una query con watermark temporale non può restituire righe che non esistono più nella tabella di origine. CDC, Change Tracking o gli indicatori di eliminazione logica emettono esplicitamente i marcatori di eliminazione, affinché il Warehouse possa rimuovere o scadere le righe.",
+    "wrong": {
+      "a": "Una maggiore precisione del timestamp non può rilevare una riga eliminata fisicamente dalla tabella di origine.",
+      "c": "Il mascheramento dinamico dei dati offusca l'output visualizzato e non sincronizza le eliminazioni.",
+      "d": "Le viste interrogano le righe sottostanti e non rilevano le eliminazioni nei sistemi di origine."
+    }
+  }
+}

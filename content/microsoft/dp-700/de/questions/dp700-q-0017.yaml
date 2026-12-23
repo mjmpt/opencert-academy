@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0017","exam":"dp-700","lang":"de",
+  "scenario":"Ein Sicherheitsteam konfiguriert dynamische Datenmaskierung (DDM) für eine Salary-Spalte in einem Fabric Data Warehouse, damit Helpdesk-Mitarbeiter statt der echten Beträge den Wert 0 sehen. Bei einem Test führt ein Helpdesk-Mitarbeiter ohne UNMASK erfolgreich SELECT COUNT(*) FROM dbo.Employees WHERE Salary > 150000 aus und kann so feststellen, welche Führungskräfte diesen Grenzwert überschreiten.",
+  "question":"Warum hat die dynamische Datenmaskierung diese Offenlegung nicht verhindert?",
+  "options":[
+    {"id":"a","text":"DDM maskiert nur Zeichenfolgenspalten und lässt numerische Spalten vollständig offen."},
+    {"id":"b","text":"DDM verhindert nur eine versehentliche Anzeige im Ergebnis und blockiert keine Rückschlüsse über WHERE-Prädikate."},
+    {"id":"c","text":"DDM wird erst 24 Stunden nach ALTER TABLE in einem Warehouse aktiviert."},
+    {"id":"d","text":"Benutzer erhalten automatisch UNMASK, sobald sie COUNT(*)-Aggregationen ausführen."}
+  ],
+  "explanation":{
+    "correct":"Dynamische Datenmaskierung verschleiert angezeigte Abfrageergebnisse und verringert so eine versehentliche Offenlegung. Benutzer mit SELECT-Berechtigung können zugrunde liegende Werte jedoch weiterhin über WHERE-Klauseln filtern oder ableiten. Für eine strikte Verweigerung sind CLS oder RLS erforderlich.",
+    "wrong":{
+      "a":"DDM maskiert Zeichenfolgen, Zahlen und Datumswerte mit Funktionen wie default() und random().",
+      "c":"DDM-Regeln gelten unmittelbar für nachfolgende Abfragen. Es gibt keine Verzögerung von 24 Stunden.",
+      "d":"Das Ausführen einer Aggregation gewährt keine UNMASK-Berechtigung."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0020",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un fornitore carica ogni giorno un singolo file Parquet delle spedizioni in Azure Blob Storage, a un orario imprevedibile tra le 01:00 e le 05:00 UTC. Attualmente una pipeline Fabric viene eseguita ogni 10 minuti per tutto il giorno solo per verificare la presenza del file, sprecando unità di capacità nelle esecuzioni senza file.",
+  "question": "Quale progettazione di automazione elimina i controlli periodici a vuoto e acquisisce il file subito dopo il suo arrivo?",
+  "options": [
+    {"id": "a", "text": "Cambiare la pianificazione della pipeline da ogni 10 minuti a ogni 2 minuti."},
+    {"id": "b", "text": "Configurare un trigger di archiviazione basato su eventi che reagisca a BlobCreated e passi come parametri il percorso e il nome del file."},
+    {"id": "c", "text": "Disabilitare la pianificazione della pipeline e affidarsi all'aggiornamento del report di archiviazione OneLake."},
+    {"id": "d", "text": "Assegnare il workspace a uno starter pool Spark personalizzato con sospensione automatica disattivata."}
+  ],
+  "explanation": {
+    "correct": "Un trigger di archiviazione basato su eventi scatta solo quando si verifica un evento di creazione file corrispondente. Elimina i controlli inattivi e passa alla pipeline i metadati esatti del file come parametri.",
+    "wrong": {
+      "a": "Controllare più spesso aumenta le esecuzioni vuote della pipeline e il consumo di capacità.",
+      "c": "Il report di archiviazione OneLake misura solo le dimensioni degli elementi e non può avviare pipeline di acquisizione.",
+      "d": "Mantenere attivo un pool Spark aumenta i costi di calcolo inattivo e non rileva i file in arrivo."
+    }
+  }
+}

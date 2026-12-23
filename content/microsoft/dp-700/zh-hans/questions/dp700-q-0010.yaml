@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0010",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "发布经理配置了一个包含 Development、Test 和 Production 工作区的三级 Fabric 部署管道。团队担心将 Warehouse 和 Lakehouse 更新从 Test 提升到 Production 时，会用 Development 测试数据覆盖 Production 客户数据。",
+  "question": "发布经理从 Test 部署到 Production 时，现有 Production 表数据会怎样？",
+  "options": [
+    {
+      "id": "a",
+      "text": "所有 Production Lakehouse 表都会清空并替换为 Test 表行"
+    },
+    {
+      "id": "b",
+      "text": "部署会根据时间戳匹配，将 Test 行合并到 Production 表"
+    },
+    {
+      "id": "c",
+      "text": "部署会暂停，直到手动将 CSV 备份上传到 Git"
+    },
+    {
+      "id": "d",
+      "text": "只提升项目元数据、代码和架构定义；现有 Production 数据仍保持独立"
+    }
+  ],
+  "explanation": {
+    "correct": "Fabric 部署管道会跨阶段提升项目定义、架构和代码，不会复制底层 OneLake 表数据，因此 Production 数据与较低阶段隔离。",
+    "wrong": {
+      "a": "部署管道不会清空 Production 行以复制 Test 记录。",
+      "b": "部署过程中不会在 Test 和 Production 表之间自动合并行。",
+      "c": "Git 存储项目定义而不是表数据的 CSV 备份，管道也不要求上传此类备份。"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0055",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un equipo de ingeniería de datos quiere recuperar espacio de OneLake consumido por archivos Delta Parquet obsoletos que quedan tras las combinaciones diarias y las ejecuciones de OPTIMIZE, pero necesita conservar una ventana de reversión de siete días para Delta time travel.",
+  "question": "¿Qué comando consigue este objetivo de forma segura?",
+  "options": [
+    {
+      "id": "a",
+      "text": "VACUUM gold_orders RETAIN 168 HOURS, después de verificar con DRY RUN."
+    },
+    {
+      "id": "b",
+      "text": "OPTIMIZE gold_orders ZORDER BY (order_id)."
+    },
+    {
+      "id": "c",
+      "text": "ALTER TABLE gold_orders CLUSTER BY (order_date)."
+    },
+    {
+      "id": "d",
+      "text": "SET spark.sql.parquet.vorder.default = true."
+    }
+  ],
+  "explanation": {
+    "correct": "VACUUM elimina permanentemente los archivos sin referencias anteriores al umbral de retención. 168 horas equivalen a siete días, lo que conserva time travel durante ese periodo y recupera almacenamiento; DRY RUN permite previsualizar las eliminaciones sin riesgo.",
+    "wrong": {
+      "b": "OPTIMIZE vuelve a escribir y añade archivos compactados, pero no elimina los archivos antiguos sin referencias.",
+      "c": "Cambiar metadata de liquid clustering no elimina archivos Parquet antiguos sin referencias.",
+      "d": "Habilitar V-Order afecta a futuras escrituras Parquet y no limpia archivos históricos."
+    }
+  }
+}

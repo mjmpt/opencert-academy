@@ -1,0 +1,28 @@
+id: dp700-q-0011
+exam: dp-700
+lang: fr
+scenario: Vingt pipelines et notebooks Fabric répartis entre les espaces Développement, Test et Production partagent
+  le même nom de Lakehouse propre à l’environnement, le même point de terminaison d’API et le même nombre de nouvelles
+  tentatives. La gestion de remplacements distincts sur chaque élément est devenue sujette aux erreurs.
+question: Quelle fonctionnalité ALM Fabric centralise ces valeurs de configuration communes entre les étapes des
+  espaces de travail ?
+options:
+- id: a
+  text: Un domaine Fabric affecté uniquement à l’espace de travail Production.
+- id: b
+  text: Une bibliothèque de variables avec des jeux de valeurs nommés et un jeu actif par espace de travail.
+- id: c
+  text: Un rapport de stockage OneLake planifié avant chaque déploiement.
+- id: d
+  text: Une stratégie de masquage dynamique des données appliquée à chaque paramètre de pipeline.
+explanation:
+  correct: Les bibliothèques de variables stockent des variables typées et des jeux de valeurs nommés dans un élément
+    de l’espace de travail. La sélection du jeu de valeurs actif de chaque espace de travail résout automatiquement
+    les valeurs d’environnement dans les pipelines et notebooks qui y font référence lors de la promotion.
+  wrong:
+    a: Les domaines organisent la propriété et la gouvernance, mais ne fournissent pas de valeurs de configuration
+      au runtime.
+    c: Les rapports de stockage mesurent la taille des éléments et ne peuvent pas résoudre les variables de pipeline
+      ou de notebook.
+    d: Le masquage dynamique des données obscurcit les résultats de requêtes SQL et ne sert pas à la configuration
+      ALM.

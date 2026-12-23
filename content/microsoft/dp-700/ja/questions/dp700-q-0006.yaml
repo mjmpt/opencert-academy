@@ -1,0 +1,20 @@
+id: dp700-q-0006
+exam: dp-700
+lang: ja
+scenario: Fabric の Apache Airflow ジョブはカスタム pool でスケジュールどおりに開始しますが、ワークスペース内の Fabric pipeline をトリガーしようとしたタスクがアクセス拒否で失敗します。
+question: このタスクの認証エラーを直接解決するには、管理者は何を確認しますか？
+options:
+- id: a
+  text: Airflow ジョブのワークスペース ID と、対象項目に対する Fabric connection のアクセス許可を確認する。
+- id: b
+  text: Airflow ワークスペースの既定値をスターター pool に戻す。
+- id: c
+  text: Data Engineering 設定で、より大きな既定 Spark Environment を割り当てる。
+- id: d
+  text: 並列再試行に備えて、カスタム Airflow pool の追加ノードを増やす。
+explanation:
+  correct: Pool の選択はランタイムのライフサイクルとコンピューティング容量を制御しますが、認証は制御しません。ワークスペース ID がジョブで有効になっていることと、対象の pipeline またはリソースに対するアクセス許可があることを確認します。
+  wrong:
+    b: スターター pool に戻すとコンピューティングの起動動作が変わりますが、ID のアクセス許可は変わりません。
+    c: Spark Environment の設定はノートブックと Spark ジョブ定義に適用されます。Airflow DAG の認証には適用されません。
+    d: ワーカー ノードを追加すると並列処理が改善しますが、アクセス拒否の問題は解決しません。

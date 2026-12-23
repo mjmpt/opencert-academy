@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0008",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Quattro ingegneri sviluppano funzionalità analitiche distinte in un unico workspace Fabric di sviluppo collegato al branch principale. Continuano a sovrascrivere le modifiche ai notebook non ancora salvate degli altri prima della revisione delle pull request.",
+  "question": "Quale modifica al flusso di lavoro isola meglio lo sviluppo parallelo delle funzionalità?",
+  "options": [
+    {"id": "a", "text": "Collegare a turno il workspace di produzione al branch di funzionalità di ciascun ingegnere."},
+    {"id": "b", "text": "Creare per ogni ingegnere un branch e un workspace di sviluppo isolati, quindi unire le modifiche tramite pull request."},
+    {"id": "c", "text": "Disabilitare l'integrazione Git e usare report di archiviazione OneLake pianificati per tenere traccia delle modifiche."},
+    {"id": "d", "text": "Assegnare a tutti gli ingegneri il ruolo Viewer del workspace per impedire modifiche non salvate."}
+  ],
+  "explanation": {
+    "correct": "Un flusso di lavoro branch-out isola ogni funzionalità nel relativo branch Git e workspace per sviluppatori. In questo modo è possibile eseguire i test prima della revisione della pull request e dell'unione nel branch main condiviso.",
+    "wrong": {
+      "a": "Collegare la produzione a branch di funzionalità attivi espone report in uso a modifiche di codice non revisionate.",
+      "c": "I report di archiviazione misurano solo le dimensioni degli elementi e non offrono cronologia delle versioni né controllo delle unioni.",
+      "d": "Gli utenti Viewer non possono modificare né eseguire il commit dei notebook, quindi non possono sviluppare funzionalità."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0019",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "一位不熟悉 Python 或 T-SQL 的營銷分析師需要合併 10 MB 的每月營銷活動試算表和 SharePoint 查找清單，執行視覺化列清理步驟，並將輸出寫入 Fabric Lakehouse 表。",
+  "question": "哪種 Fabric 工具最適合此需求？",
+  "options": [
+    {
+      "id": "a",
+      "text": "用 Python 編寫的 Apache Airflow DAG"
+    },
+    {
+      "id": "b",
+      "text": "持續執行的 Spark Structured Streaming 作業定義"
+    },
+    {
+      "id": "c",
+      "text": "Eventhouse 中的 KQL update policy"
+    },
+    {
+      "id": "d",
+      "text": "使用低程式碼 Power Query 體驗的 Dataflow Gen2"
+    }
+  ],
+  "explanation": {
+    "correct": "Dataflow Gen2 提供 300 多種低程式碼 Power Query 轉換，適合準備將寫入 Lakehouse 或 Warehouse 的中小型試算表和查找表。",
+    "wrong": {
+      "a": "Airflow DAG 需要使用 Python 編寫，主要用於協調工作流，而非視覺化準備試算表。",
+      "b": "對於每月一次的小型試算表，持續執行的 Spark 流會增加不必要的代碼和常開計算。",
+      "c": "KQL update policy 用於轉換寫入 Eventhouse 表的高速流遙測資料。"
+    }
+  }
+}

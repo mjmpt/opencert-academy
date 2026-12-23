@@ -1,0 +1,31 @@
+id: dp700-q-0039
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A payment gateway wants a real-time fraud alert to fire strictly when any card experiences more than 5 declined transactions within any rolling 2-minute interval, emitting only when an event enters or exits the window to avoid duplicate alert ticks during quiet periods."
+question: "Which streaming windowing function matches this exact requirement?"
+options:
+  - { id: a, text: "Sliding window (2 minutes)" }
+  - { id: b, text: "Tumbling window (2 minutes)" }
+  - { id: c, text: "Snapshot window" }
+  - { id: d, text: "Session window (2-minute inactivity gap)" }
+answer: [a]
+explanation:
+  correct: "A sliding window evaluates overlapping fixed intervals continuously and emits output only when an event enters or exits the window, catching bursts across bucket boundaries without firing idle clock ticks."
+  wrong:
+    b: "Tumbling windows are non-overlapping, so 3 declines at 00:01:55 and 3 at 00:02:05 split across buckets and miss the alert."
+    c: "Snapshot windows group only events sharing the exact same timestamp, not a 2-minute span."
+    d: "Session windows grow dynamically until an inactivity gap occurs rather than enforcing a fixed 2-minute rolling boundary."
+sources:
+  - url: https://learn.microsoft.com/en-us/stream-analytics-query/windowing-azure-stream-analytics
+    title: "Windowing functions in Stream Analytics query language (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["sliding", "tumbling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

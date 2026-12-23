@@ -1,0 +1,43 @@
+id: dp700-q-0026
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance team loads an Orders table incrementally using WHERE UpdatedAt > @LastWatermark. After a compliance audit, analysts discover that orders physically deleted from the source OLTP database remain present in the Fabric Warehouse.
+question: Which change reliably captures physical row deletions during incremental loading?
+options:
+- id: a
+  text: Increase the watermark column precision from DATETIME to DATETIME2.
+- id: b
+  text: Use Change Data Capture (CDC), Change Tracking, or source soft-delete flags instead of relying only on UpdatedAt.
+- id: c
+  text: Enable dynamic data masking on the OrderId column.
+- id: d
+  text: Change the Warehouse load target from a table to a view with ORDER BY.
+answer:
+- b
+explanation:
+  correct: A timestamp watermark query cannot return rows that no longer exist in the source table. CDC, Change Tracking, or soft-delete flags explicitly emit delete markers so the warehouse removes or expires them.
+  wrong:
+    a: Higher timestamp precision still cannot detect a row physically purged from the source table.
+    c: Dynamic data masking obfuscates displayed output and does not synchronize deletions.
+    d: Views query underlying rows and do not capture upstream deletions.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-fact-tables
+  title: 'Dimensional modeling: Fact tables in Fabric Data Warehouse (Microsoft Learn)'
+  checked: 2026-12-22
+  expect:
+  - fact table
+  - measure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

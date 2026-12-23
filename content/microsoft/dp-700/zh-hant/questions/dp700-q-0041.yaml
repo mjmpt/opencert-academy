@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0041",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "已計劃的 Fabric pipeline總體狀態為 Succeeded，但下游分析表沒有收到今天的資料行。某個內部活動似乎走了意外路徑。",
+  "question": "應檢查什麼來確認該次執行內部發生了什麼？",
+  "options": [
+    {
+      "id": "a",
+      "text": "工作區域分配設定"
+    },
+    {
+      "id": "b",
+      "text": "Fabric Capacity Metrics 應用中的 Storage 頁面"
+    },
+    {
+      "id": "c",
+      "text": "顯示活動級狀態和執行順序的pipeline執行詳細資訊視圖"
+    },
+    {
+      "id": "d",
+      "text": "預設工作區 pool 的 Spark Environment 庫選項卡"
+    }
+  ],
+  "explanation": {
+    "correct": "如果某個分支處理了內部失敗，pipeline仍可能以整體 Succeeded 狀態結束。pipeline執行詳細資訊會顯示每項活動的狀態、用時、Input JSON 和 Output JSON。",
+    "wrong": {
+      "a": "域設定用於按業務所有權組織工作區，不提供pipeline執行執行詳情。",
+      "b": "Storage 頁面衡量 OneLake 空間使用量，不顯示單個pipeline活動結果。",
+      "d": "Spark Environment 設定控制執行階段和庫，不控制pipeline分支歷史。"
+    }
+  }
+}

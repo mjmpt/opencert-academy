@@ -1,0 +1,31 @@
+id: dp700-q-0036
+exam: dp-700
+lang: fr
+scenario: Un tableau de bord en temps réel dans Eventhouse interroge fréquemment les 14 derniers jours d’une table
+  Delta reliée au Lakehouse par un raccourci OneLake. Les actualisations du tableau de bord sont lentes, car chaque
+  requête parcourt des fichiers Parquet distants, mais l’équipe ne veut pas copier dans une table native l’historique
+  complet de cinq ans.
+question: Quelle fonctionnalité accélère les requêtes récentes sur le raccourci sans dupliquer la table complète
+  de cinq ans ?
+options:
+- id: a
+  text: Activer Query acceleration avec une période Hot de 14 jours fondée sur la colonne de date et heure de l’événement.
+- id: b
+  text: Activer le masquage dynamique des données sur la colonne de date et heure du raccourci.
+- id: c
+  text: Désactiver la disponibilité OneLake et convertir la table Delta en fichiers CSV bruts.
+- id: d
+  text: Accorder le rôle Admin de l’espace de travail aux utilisateurs du tableau de bord pour contourner la latence
+    du raccourci.
+explanation:
+  correct: Query acceleration met en cache et indexe les fichiers Delta admissibles. Définir HotDateTimeColumn fait
+    dépendre l’admissibilité des statistiques des fichiers sur la date et l’heure de l’événement, plutôt que de
+    l’heure de modification du fichier. Les anciens fichiers restent accessibles depuis la source sans copier la
+    table complète.
+  wrong:
+    b: Le masquage dynamique des données obscurcit les valeurs de colonnes affichées et n’accélère pas les scans
+      du stockage.
+    c: La conversion de Delta en CSV supprime les métadonnées colonnaires et empêche le fonctionnement de Query
+      acceleration.
+    d: Les privilèges Admin de l’espace de travail ne créent pas de cache local et n’accélèrent pas la lecture de
+      fichiers Parquet distants.

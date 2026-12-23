@@ -1,0 +1,43 @@
+id: dp700-q-0051
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Fabric Data Warehouse stored procedure intermittently fails with tempdb space exhaustion during peak morning runs while joining two large fact tables. A DBA needs to inspect recent failed executions and check which queries spilled or scanned excessive remote storage.
+question: Which view should the DBA query first?
+options:
+- id: a
+  text: sys.triggers
+- id: b
+  text: queryinsights.exec_requests_history
+- id: c
+  text: EventStreamNodeStatus
+- id: d
+  text: DataflowGen2Logs
+answer:
+- b
+explanation:
+  correct: queryinsights.exec_requests_history records recent Warehouse T-SQL request statuses, elapsed durations, and remote storage MB scanned so you can isolate failing or resource-heavy statements.
+  wrong:
+    a: sys.triggers lists trigger metadata rather than Fabric Warehouse historical execution metrics.
+    c: EventStreamNodeStatus monitors Real-Time Intelligence Eventstream nodes, not Warehouse T-SQL requests.
+    d: DataflowGen2Logs records Power Query refresh telemetry for CI/CD dataflows, not T-SQL queries.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-insights
+  title: Query Insights (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - query insights
+  - long-running
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

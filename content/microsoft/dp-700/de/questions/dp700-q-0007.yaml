@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0007",
+  "exam": "dp-700",
+  "lang": "de",
+  "scenario": "Ein Entwickler löscht versehentlich zwei Millionen Zeilen aus einer Fabric-Lakehouse-Tabelle. Eine Führungskraft bittet das Team, den letzten Git-Commit des Workspaces rückgängig zu machen, um die fehlenden Zeilen wiederherzustellen.",
+  "question": "Warum stellt das Rückgängigmachen des Git-Commits die gelöschten Lakehouse-Zeilen nicht wieder her?",
+  "options": [
+    {"id": "a", "text": "Die Git-Integration synchronisiert nur Workspaces, die mit GitHub Enterprise verbunden sind."},
+    {"id": "b", "text": "Die Git-Integration erfasst Elementdefinitionen und Schemas, keine Lakehouse- oder Warehouse-Tabellendaten."},
+    {"id": "c", "text": "Zum Zurücksetzen von Commits muss zuerst die Standardumgebung des Workspaces geändert werden."},
+    {"id": "d", "text": "Fabric speichert Tabellenzeilen nur dann in Git, wenn Deployment Rules aktiviert sind."}
+  ],
+  "explanation": {
+    "correct": "Die Fabric-Git-Integration synchronisiert Metadaten, Code und Schemas mit dem Repository. Tabellenzeilen und Rohdateien verbleiben in OneLake und müssen mit Delta time travel oder Sicherungen wiederhergestellt werden.",
+    "wrong": {
+      "a": "Azure DevOps und GitHub werden beide unterstützt. Keiner der Anbieter speichert OneLake-Tabellenzeilen.",
+      "c": "Umgebungsstandards steuern Spark-Runtime-Einstellungen und nicht die Git-Datenspeicherung.",
+      "d": "Deployment Rules tauschen Umgebungsreferenzen in Pipelines aus. Sie übertragen niemals Tabellenzeilen in Git."
+    }
+  }
+}

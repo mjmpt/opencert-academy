@@ -1,0 +1,31 @@
+id: dp700-q-0053
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A platform team deleted and recreated a source Lakehouse using the exact same display name in a Fabric workspace. Immediately afterward, a downstream Lakehouse OneLake shortcut pointing to that source fails with 'The target is not valid' and its Direct Lake semantic model breaks."
+question: "What caused the shortcut failure and how should you repair it?"
+options:
+  - { id: a, text: "Recreating the item changed the workspace region; migrate both workspaces to a new capacity." }
+  - { id: b, text: "Shortcut caches expire after five minutes; wait without changing anything." }
+  - { id: c, text: "Recreating the source Lakehouse changed its underlying item ID; delete and recreate the shortcut, then refresh the semantic model." }
+  - { id: d, text: "Enable V-Order on the target Lakehouse to rebuild shortcut metadata automatically." }
+answer: [c]
+explanation:
+  correct: "Internal OneLake shortcuts bind to the target item's unique ID, not its display name. Deleting and recreating the shortcut rebinds it to the new GUID, and refreshing the semantic model updates Direct Lake bindings."
+  wrong:
+    a: "Recreating an item inside the same workspace does not change the workspace's capacity region."
+    b: "An invalidated item ID will not heal automatically by waiting."
+    d: "V-Order optimizes Parquet layout inside Delta tables and does not repair broken OneLake shortcut targets."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+    title: "Unify Data Sources With OneLake Shortcuts (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["shortcuts", "onelake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

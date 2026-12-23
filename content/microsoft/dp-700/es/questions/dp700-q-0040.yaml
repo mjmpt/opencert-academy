@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0040",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un ingeniero de datos administra pipelines programados, actualizaciones de Dataflow Gen2 y notebooks en tres espacios de trabajo de Fabric. Después de que un dashboard matutino muestre datos obsoletos, el ingeniero quiere un único lugar para filtrar ejecuciones fallidas y en curso de los tres espacios.",
+  "question": "¿Qué superficie de Microsoft Fabric debería abrir primero el ingeniero?",
+  "options": [
+    {
+      "id": "a",
+      "text": "La interfaz de detalles de una aplicación Spark dentro de un único notebook."
+    },
+    {
+      "id": "b",
+      "text": "La pestaña de permisos del catálogo de OneLake."
+    },
+    {
+      "id": "c",
+      "text": "La página Storage de la aplicación Fabric Capacity Metrics."
+    },
+    {
+      "id": "d",
+      "text": "Monitor hub en el panel de navegación izquierdo."
+    }
+  ],
+  "explanation": {
+    "correct": "Monitor hub agrega ejecuciones activas e históricas de trabajos de los espacios autorizados y permite filtrar por tipo de elemento, estado, espacio de trabajo y periodo.",
+    "wrong": {
+      "a": "La interfaz de detalles de la aplicación Spark muestra información interna de una ejecución Spark, no pipelines ni trabajos Dataflow Gen2 de varios espacios.",
+      "b": "El catálogo de OneLake administra la detección y la gobernanza, no la supervisión de ejecuciones entre espacios.",
+      "c": "La página Storage de Capacity Metrics registra la ocupación de OneLake, no el estado ni los fallos de los trabajos."
+    }
+  }
+}

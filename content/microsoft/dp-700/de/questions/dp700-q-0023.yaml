@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0023","exam":"dp-700","lang":"de",
+  "scenario":"Ein Analytics-Team betreibt 35 identische Fabric-Pipelines. Jede kopiert eine andere SQL-Tabelle in einen Parquet-Ordner in OneLake. Für eine neue Protokollierungskonvention müsste jede Pipeline einzeln geändert werden.",
+  "question":"Welcher Pipeline-Entwurf fasst alle 35 Kopiervorgänge zu einer wartbaren, metadatengesteuerten Pipeline zusammen?",
+  "options":[
+    {"id":"a","text":"Eine einzelne If Condition-Aktivität verwenden und darin 35 fest codierte Copy-Aktivitäten nacheinander verketten."},
+    {"id":"b","text":"35 separate Deployment Rules erstellen, die alle Tabellen auf dasselbe Development-Lakehouse verweisen."},
+    {"id":"c","text":"Mit einer Lookup-Aktivität Tabellenmetadaten aus einer Steuertabelle lesen und danach eine ForEach-Aktivität mit dynamischen Ausdrücken verwenden."},
+    {"id":"d","text":"Die Pipelines durch einen einzelnen Dataflow Gen2 ohne Quellparameter ersetzen."}
+  ],
+  "explanation":{
+    "correct":"Eine Lookup-Aktivität liest die Tabellenliste. Eine ForEach-Aktivität verarbeitet die Einträge mit Ausdrücken wie @item(). So ersetzt eine wiederverwendbare Vorlage viele doppelte Pipelines.",
+    "wrong":{
+      "a":"35 fest codierte Verzweigungen enthalten weiterhin doppelte Copy-Konfigurationen. Jede neue Tabelle erfordert manuelle Änderungen.",
+      "b":"Deployment Rules tauschen Umgebungsreferenzen zwischen Stufen aus. Sie durchlaufen keine Quelltabellen dynamisch.",
+      "d":"Ohne Parameter lässt sich die Aufnahme nicht für unterschiedliche Schemas und Zielordner wiederverwenden."
+    }
+  }
+}

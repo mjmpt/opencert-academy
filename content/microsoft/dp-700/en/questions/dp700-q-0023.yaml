@@ -1,0 +1,44 @@
+id: dp700-q-0023
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An analytics team maintains 35 identical Fabric pipelines copying 35 different SQL tables to OneLake Parquet folders. Adding a new logging convention requires editing every pipeline individually.
+question: Which pipeline design consolidates all 35 copies into one maintainable metadata-driven pipeline?
+options:
+- id: a
+  text: Use a single If Condition activity chaining 35 hardcoded Copy activities sequentially.
+- id: b
+  text: Create 35 separate deployment rules pointing all tables to the same Development Lakehouse.
+- id: c
+  text: Use a Lookup activity reading table metadata from a control table, followed by a ForEach activity with dynamic expressions.
+- id: d
+  text: Replace the pipelines with a single Dataflow Gen2 referencing no source parameters.
+answer:
+- c
+explanation:
+  correct: Reading a table list with Lookup and iterating via ForEach with @item() expressions replaces dozens of duplicate pipelines with one reusable metadata-driven template.
+  wrong:
+    a: Hardcoding 35 branches still duplicates Copy configurations and requires manual edits for every new table.
+    b: Deployment rules swap environment references across stages rather than looping dynamically over source tables.
+    d: Removing parameters prevents reusable ingestion across varying schemas and sink folders.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/parameters
+  title: Parameters in Microsoft Fabric Data Factory (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - parameters
+  - expression
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

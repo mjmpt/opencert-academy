@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0001",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um administrador de workspace seleciona um novo Environment padrão para os itens Spark. Um analista informa que um notebook já aberto ainda mostra o runtime e o conjunto de bibliotecas anteriores.",
+  "question": "O que o administrador deve pedir primeiro ao analista para validar a nova configuração do workspace?",
+  "options": [
+    {"id": "a", "text": "Criar um segundo Environment padrão do workspace e deixar os dois selecionados."},
+    {"id": "b", "text": "Alterar a fonte de dados do notebook para forçar o recarregamento do Environment."},
+    {"id": "c", "text": "Mover o workspace para outro domínio do Fabric."},
+    {"id": "d", "text": "Iniciar uma nova sessão do notebook que use Workspace default."}
+  ],
+  "explanation": {
+    "correct": "Uma alteração nas configurações do workspace não atualiza uma sessão Spark ativa. Uma nova sessão que use Workspace default é a forma direta de validar a mudança.",
+    "wrong": {
+      "a": "O workspace usa um único Environment padrão selecionado. Criar um segundo não valida a configuração salva.",
+      "b": "Alterar a fonte de dados não substitui a configuração da sessão ativa.",
+      "c": "A associação a um domínio organiza a propriedade e a governança. Ela não recarrega as configurações do runtime Spark."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+id: dp700-q-0021
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An external vendor drops 400 small CSV files within 20 seconds every evening. When a Fabric storage event trigger launches a dedicated PySpark notebook pipeline for each arriving file, dozens of runs queue or fail because Spark session concurrency is exhausted.
+question: Which orchestration adjustment best handles the bursty upload pattern?
+options:
+- id: a
+  text: Land files first and run a single scheduled or micro-batch notebook processing all pending files together.
+- id: b
+  text: Switch the notebook from Python to Scala without changing trigger granularity.
+- id: c
+  text: Add retry count 10 with a 5-second interval on the per-file notebook activity.
+- id: d
+  text: Move the workspace into a different Fabric domain to double Spark concurrency.
+answer:
+- a
+explanation:
+  correct: Batching bursts of small files before running Spark avoids launching hundreds of concurrent sessions, protecting capacity limits and reducing small-file overhead.
+  wrong:
+    b: Changing language does not prevent 400 simultaneous Spark sessions from being requested.
+    c: Aggressive retries amplify session contention during an existing burst rather than reducing concurrent launches.
+    d: Fabric domains organize governance and ownership; they do not increase Spark concurrency limits.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Fabric decision guide: copy activity, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: 2026-12-22
+  expect:
+  - pipeline
+  - spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: dp700-q-0060
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A dispatcher Real-Time Dashboard runs a KQL query joining a multi-billion-row VehicleTelemetry table on the left with a small 5,000-row FleetRegistry table on the right, applying the EventTime filter after the join. The query frequently hits E_LOW_MEMORY_CONDITION.
+question: Which rewrite resolves the memory bottleneck most effectively?
+options:
+- id: a
+  text: Replace the EventTime filter with a leading wildcard string search across all columns.
+- id: b
+  text: Filter VehicleTelemetry by EventTime first, project only needed columns, and place the smaller FleetRegistry table on the left side of the join.
+- id: c
+  text: Increase hot cache retention from 14 days to 365 days without changing the query.
+- id: d
+  text: Run SELECT * through a T-SQL query using WHERE YEAR(EventTime) = 2026.
+answer:
+- b
+explanation:
+  correct: KQL prunes extents when EventTime filters appear first and builds its in-memory hash table from the left side of a join. Filtering early, projecting needed columns, and placing the smaller dimension on the left dramatically cuts memory usage.
+  wrong:
+    a: Leading wildcard searches prevent index use and force expensive full-text scans.
+    c: Expanding hot cache increases SSD footprint and cost without fixing an inefficient KQL join memory plan.
+    d: Using SELECT * and a non-SARGable YEAR() filter in T-SQL increases I/O and defeats row-group pruning.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/workspace-monitoring-overview
+  title: Workspace Monitoring Overview (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - workspace monitoring
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

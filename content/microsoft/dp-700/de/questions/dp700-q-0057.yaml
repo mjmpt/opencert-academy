@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0057","exam":"dp-700","lang":"de",
+  "scenario":"Ein PySpark-Notebook verknüpft einen Sales-DataFrame mit 500 Millionen Zeilen und eine Store-Dimensionstabelle mit 10 MB. Eine Python-UDF wird zeilenweise angewendet, um den Monat aus order_date zu extrahieren. Die Spark-Oberfläche zeigt umfangreichen Shuffle-Verkehr und langsame Executor-Stufen.",
+  "question":"Welche zwei Änderungen bringen den größten Leistungsgewinn für Spark?",
+  "options":[
+    {"id":"a","text":"Auf beiden DataFrames .collect() aufrufen und sie in einem Python-Wörterbuch verknüpfen."},
+    {"id":"b","text":"Vor der Verknüpfung .repartition(1) auf den Sales-DataFrame anwenden."},
+    {"id":"c","text":"Die kleine Store-Dimension broadcasten und die Python-UDF durch native pyspark.sql.functions ersetzen."},
+    {"id":"d","text":"Adaptive Query Execution deaktivieren und die Python-Worker-Protokollierung auf DEBUG erhöhen."}
+  ],
+  "explanation":{
+    "correct":"Das Broadcasten der 10-MB-Dimension vermeidet, dass der 500-Millionen-Zeilen-Faktentisch verschoben werden muss. Native Spark-SQL-Funktionen laufen in der JVM und vermeiden die zeilenweise Serialisierung zwischen JVM und Python.",
+    "wrong":{
+      "a":"500 Millionen Zeilen auf den Driver zu sammeln, führt sofort zu einem Out-of-Memory-Absturz des Drivers.",
+      "b":"Eine sehr große DataFrame auf eine Partition zu reduzieren, zwingt die gesamte Arbeit in einen Task und zerstört die Parallelität des Clusters.",
+      "d":"Das Deaktivieren von AQE entfernt Optimierungen für Joins und Datenverteilung. DEBUG-Protokollierung verlangsamt die Ausführung zusätzlich."
+    }
+  }
+}

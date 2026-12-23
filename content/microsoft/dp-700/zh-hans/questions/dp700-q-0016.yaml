@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0016",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "数据工程师在 Fabric Data Warehouse 中为 SG-Analysts 角色对 dbo.Employee(TaxId) 应用列级安全性，执行 DENY SELECT。分析师报告说，运行 SELECT * FROM dbo.Employee 现在会因权限错误而失败，尽管其他所有列都允许访问。",
+  "question": "分析师应如何查询表，同时继续保护 TaxId？",
+  "options": [
+    {
+      "id": "a",
+      "text": "将 SELECT * 替换为明确列出分析师获准读取的列"
+    },
+    {
+      "id": "b",
+      "text": "把分析师加入工作区 Admin 角色，使 SELECT * 忽略 DENY 语句"
+    },
+    {
+      "id": "c",
+      "text": "改用 dynamic data masking 并设置 default() 函数"
+    },
+    {
+      "id": "d",
+      "text": "向 SG-Analysts 授予 dbo.Employee 的 UNMASK，使 TaxId 显示为空值"
+    }
+  ],
+  "explanation": {
+    "correct": "使用列级安全性时，直接或通过 SELECT * 选择被拒绝的列都会触发权限错误。已授权用户必须只在 SELECT 列表中指定获准读取的列。",
+    "wrong": {
+      "b": "授予 Admin 会暴露 TaxId，并违反最低权限安全策略。",
+      "c": "动态数据掩码允许查询返回混淆后的值，而不是严格拒绝列访问。",
+      "d": "UNMASK 会显示明文掩码值，不能解决 CLS DENY SELECT 规则。"
+    }
+  }
+}

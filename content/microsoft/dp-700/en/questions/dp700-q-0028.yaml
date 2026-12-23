@@ -1,0 +1,49 @@
+id: dp700-q-0028
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data engineer schedules Spark Structured Streaming to process incremental IoT events into a Delta table every 15 minutes. The team wants each job to resume from saved source progress and terminate after it processes the available input.
+question: Which trigger and checkpoint configuration meets both requirements?
+options:
+- id: a
+  text: Use trigger(processingTime='1 second') and share one checkpoint folder across all jobs.
+- id: b
+  text: Set outputMode('complete') with no watermark and run continuously inside an open notebook.
+- id: c
+  text: Omit checkpointLocation so Spark recalculates offsets directly from Git history.
+- id: d
+  text: Use trigger(availableNow=True) with a unique checkpointLocation dedicated to the streaming query.
+answer:
+- d
+explanation:
+  correct: trigger(availableNow=True) processes the available input and stops the query. A dedicated, durable checkpointLocation lets compatible scheduled runs resume their saved source offsets and state.
+  wrong:
+    a: A 1-second continuous trigger keeps compute running constantly and sharing checkpoint folders corrupts stream state.
+    b: Complete mode rewrites entire aggregated tables continuously and interactive notebooks are unsuitable for production schedules.
+    c: Git does not track streaming offsets; removing checkpoints causes full reprocessing or lost state.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-overview
+  title: Spark Structured Streaming in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - structured streaming
+  - checkpoint
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-triggers-output-modes
+  title: Triggers and output modes in Structured Streaming (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - availableNow=True
+  - resumes source progress
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

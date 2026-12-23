@@ -1,0 +1,20 @@
+id: dp700-q-0019
+exam: dp-700
+lang: ja
+scenario: Python や T-SQL のスキルがないマーケティング アナリストは、毎月 10 MB のキャンペーン表計算ファイルと SharePoint の参照リストを組み合わせ、列の不要部分を視覚的なステップで整理して、Fabric Lakehouse のテーブルに出力する必要があります。
+question: この要件に最適な Fabric ツールはどれですか？
+options:
+- id: a
+  text: Python で記述する Apache Airflow DAG。
+- id: b
+  text: 常時実行する Spark Structured Streaming job definition。
+- id: c
+  text: Eventhouse 内の KQL update policy。
+- id: d
+  text: ローコード Power Query を使う Dataflow Gen2。
+explanation:
+  correct: Dataflow Gen2 は 300 以上のローコード Power Query 変換を提供します。Lakehouse または Warehouse に出力する小規模から中規模の表計算ファイルや参照テーブルの準備に適しています。
+  wrong:
+    a: Airflow DAG では Python での作成が必要です。視覚的な表計算データ準備ではなく、ワークフローを調整します。
+    b: 継続的な Spark streaming は、月 1 回の小さな表計算ファイルには不要なコードと常時稼働のコンピューティングを追加します。
+    c: KQL update policy は Eventhouse テーブルに取り込む高スループットのストリーミング テレメトリを変換します。

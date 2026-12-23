@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0042",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma equipe de análise quer manter logs estruturados de execução de pipelines, notebooks e itens Real-Time Intelligence. Os engenheiros precisam executar consultas KQL para correlacionar falhas e criar dashboards personalizados de duração P95 que cubram várias semanas.",
+  "question": "Que recurso o administrador do workspace deve habilitar?",
+  "options": [
+    {"id": "a", "text": "Emails de falha de atualização agendada no semantic model padrão."},
+    {"id": "b", "text": "Compactação automática de tabelas nas configurações Lakehouse do workspace."},
+    {"id": "c", "text": "Workspace monitoring, que grava telemetria em um Eventhouse dedicado."},
+    {"id": "d", "text": "Otimização de gravação V-Order na sessão Spark padrão."}
+  ],
+  "explanation": {
+    "correct": "Workspace monitoring coleta logs e métricas estruturados dos itens Fabric compatíveis em um monitoring Eventhouse. As equipes podem consultar tendências e correlacionar eventos com KQL.",
+    "wrong": {
+      "a": "Emails de falha de atualização notificam falhas de atualização de um semantic model, mas não permitem consultas KQL de longo prazo aos logs.",
+      "b": "A compactação melhora a organização dos arquivos Delta e o desempenho de leitura, mas não coleta logs operacionais.",
+      "d": "V-Order otimiza a codificação Parquet para leitura e não tem função de registro de telemetria."
+    }
+  }
+}

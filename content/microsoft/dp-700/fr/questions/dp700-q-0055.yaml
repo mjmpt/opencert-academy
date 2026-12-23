@@ -1,0 +1,24 @@
+id: dp700-q-0055
+exam: dp-700
+lang: fr
+scenario: Une équipe d’ingénierie des données veut récupérer l’espace OneLake occupé par des fichiers Delta Parquet
+  obsolètes restés après les fusions et exécutions OPTIMIZE quotidiennes, tout en préservant une fenêtre de restauration
+  de 7 jours pour le time travel Delta.
+question: Quelle commande atteint cet objectif en toute sécurité ?
+options:
+- id: a
+  text: VACUUM gold_orders RETAIN 168 HOURS après vérification avec DRY RUN.
+- id: b
+  text: OPTIMIZE gold_orders ZORDER BY (order_id).
+- id: c
+  text: ALTER TABLE gold_orders CLUSTER BY (order_date).
+- id: d
+  text: SET spark.sql.parquet.vorder.default = true.
+explanation:
+  correct: VACUUM supprime définitivement les fichiers non référencés dont l’ancienneté dépasse le seuil de rétention.
+    168 heures correspondent à 7 jours et préservent le time travel pendant cette période tout en récupérant du
+    stockage. DRY RUN prévisualise les suppressions en toute sécurité.
+  wrong:
+    b: OPTIMIZE réécrit et ajoute des fichiers compactés sans supprimer les anciens fichiers non référencés.
+    c: La modification des métadonnées de clustering liquide ne supprime pas les anciens fichiers Parquet non référencés.
+    d: L’activation de V-Order agit sur les futures écritures Parquet et ne nettoie pas les fichiers historiques.

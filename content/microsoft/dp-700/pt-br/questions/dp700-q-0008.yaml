@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0008",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Quatro engenheiros desenvolvem recursos analíticos diferentes em um único workspace Fabric de desenvolvimento conectado à branch principal. Antes da revisão dos pull requests, eles sobrescrevem alterações não confirmadas nos notebooks uns dos outros.",
+  "question": "Que mudança no fluxo de trabalho isola melhor o desenvolvimento paralelo de recursos?",
+  "options": [
+    {"id": "a", "text": "Conectar o workspace de produção sequencialmente à branch de recurso de cada engenheiro."},
+    {"id": "b", "text": "Cada engenheiro criar uma branch e usar um workspace de desenvolvimento isolado; depois, integrar as alterações por pull request."},
+    {"id": "c", "text": "Desativar a integração Git e usar relatórios agendados de armazenamento OneLake para acompanhar as alterações."},
+    {"id": "d", "text": "Conceder a função Viewer a todos os engenheiros para congelar as alterações não confirmadas."}
+  ],
+  "explanation": {
+    "correct": "O fluxo com branches separa cada recurso em sua própria branch Git e workspace de desenvolvimento. Isso permite testar antes de revisar o pull request e integrar as alterações à branch main compartilhada.",
+    "wrong": {
+      "a": "Conectar produção a branches de recurso ativas expõe relatórios em uso a alterações de código ainda não revisadas.",
+      "c": "Relatórios de armazenamento medem apenas o tamanho dos itens, sem oferecer histórico de versões ou controle de integração.",
+      "d": "Usuários Viewer não podem editar nem confirmar notebooks, o que impede o desenvolvimento de recursos."
+    }
+  }
+}

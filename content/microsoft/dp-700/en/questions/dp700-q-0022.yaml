@@ -1,0 +1,43 @@
+id: dp700-q-0022
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Fabric pipeline needs to receive a constant batchDate string passed in by a parent pipeline at launch, and separately accumulate a list of failed table names updated dynamically during loop execution.
+question: How should the engineer store batchDate and the list of failed table names inside the pipeline?
+options:
+- id: a
+  text: Store both as pipeline parameters because parameters can be modified by Set variable.
+- id: b
+  text: Define batchDate as a pipeline parameter and the failed table list as a pipeline variable updated during execution.
+- id: c
+  text: Hardcode batchDate inside each Copy activity and write failed tables to a sensitivity label.
+- id: d
+  text: Store both as pipeline variables and configure the parent pipeline to pass variables.
+answer:
+- b
+explanation:
+  correct: Pipeline parameters hold immutable inputs supplied at run start (such as batchDate), while pipeline variables hold mutable runtime state updated via Set variable or Append variable.
+  wrong:
+    a: Pipeline parameters cannot be mutated while a pipeline run executes.
+    c: Sensitivity labels classify assets and cannot track dynamic runtime failure lists.
+    d: Parent pipelines pass values into parameters, not internal pipeline variables.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/parameters
+  title: Parameters in Microsoft Fabric Data Factory (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - parameters
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

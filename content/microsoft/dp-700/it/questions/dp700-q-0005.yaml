@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0005",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un amministratore del workspace apre Workspace settings, OneLake, Storage report per analizzare la crescita dello spazio di archiviazione in un workspace Finance. Un'ora prima ha aggiornato il report. Un secondo amministratore seleziona più volte Refresh, aspettandosi di vedere subito le nuove dimensioni degli elementi dopo aver eliminato un file di test grande, ma i valori non cambiano.",
+  "question": "Quale spiegazione chiarisce perché il report di archiviazione mostra ancora i valori precedenti?",
+  "options": [
+    {"id": "a", "text": "Il report mostra per un periodo risultati memorizzati nella cache, quindi aggiornamenti ripetuti non attivano subito una nuova analisi."},
+    {"id": "b", "text": "I report di archiviazione tengono conto solo delle unità di capacità di calcolo, non dei file OneLake eliminati."},
+    {"id": "c", "text": "Il report di archiviazione si aggiorna solo quando il workspace viene spostato in un altro dominio."},
+    {"id": "d", "text": "Solo gli amministratori della capacità possono eliminare i file conteggiati dal report di archiviazione."}
+  ],
+  "explanation": {
+    "correct": "Il report di archiviazione OneLake memorizza nella cache i risultati dell'aggiornamento per un periodo e condivide la stessa visualizzazione memorizzata tra gli amministratori del workspace. Perciò gli aggiornamenti immediati restituiscono lo snapshot esistente.",
+    "wrong": {
+      "b": "Il report misura le dimensioni degli elementi nei dati OneLake visibili, nascosti e soggetti a soft delete; non misura le unità di calcolo.",
+      "c": "L'assegnazione a un dominio organizza responsabilità e governance, ma non avvia il ricalcolo del report di archiviazione.",
+      "d": "I ruoli del workspace con autorizzazioni di scrittura possono gestire gli elementi. La memorizzazione nella cache del report non dipende dal ruolo."
+    }
+  }
+}

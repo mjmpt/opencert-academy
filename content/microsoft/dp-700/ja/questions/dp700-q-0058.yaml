@@ -1,0 +1,20 @@
+id: dp700-q-0058
+exam: dp-700
+lang: ja
+scenario: Nightly Fabric Data Factory pipeline は、`Sequential` を有効にした `ForEach` loop 内で、独立した運用 table を 80 個 Fabric Data Warehouse に copy します。Source は中程度の concurrency を処理できますが、run は約 4 時間かかるようになりました。
+question: 最初に適用する pipeline と load の調整はどれですか？
+options:
+- id: a
+  text: 各 Copy activity を stored procedure 内の単発 T-SQL `INSERT VALUES` loop に変える。
+- id: b
+  text: '`ForEach` の Sequential を無効にして `batchCount` を制限付きで設定し、full reload を incremental watermark に変える。'
+- id: c
+  text: すべての table を 1 thread で 1 つの未 partition CSV file に copy する。
+- id: d
+  text: 各 sequential Copy activity の retry count を 1 から 10 に増やす。
+explanation:
+  correct: 上限を設けた `ForEach` batch で独立 table load を parallel 化すると wall-clock duration が短縮します。Full reload を incremental watermark に変えると read、network transfer、CU consumption が減ります。
+  wrong:
+    a: Row-by-row `INSERT VALUES` loop は bulk Copy activity や `COPY INTO` より大幅に遅くなります。
+    c: 単一 thread の未 partition CSV staging は bottleneck を生み、parallelism を失います。
+    d: Retry count を増やしても、正常な sequential execution は高速化しません。

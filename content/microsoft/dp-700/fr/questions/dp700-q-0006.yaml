@@ -1,0 +1,26 @@
+id: dp700-q-0006
+exam: dp-700
+lang: fr
+scenario: Une tâche Apache Airflow Fabric démarre comme prévu dans un pool personnalisé, mais une tâche échoue avec
+  une erreur d’accès refusé lorsqu’elle tente de déclencher un pipeline Fabric dans l’espace de travail.
+question: Quelle vérification administrative résout directement l’échec d’autorisation de la tâche ?
+options:
+- id: a
+  text: Vérifier l’identité de l’espace de travail utilisée par la tâche Airflow et les autorisations de la connexion
+    Fabric sur l’élément cible.
+- id: b
+  text: Rétablir le pool de démarrage comme pool par défaut de l’espace de travail Airflow.
+- id: c
+  text: Attribuer un Environment Spark par défaut plus grand dans les paramètres Data Engineering.
+- id: d
+  text: Ajouter des nœuds au pool Airflow personnalisé pour gérer les nouvelles tentatives parallèles.
+explanation:
+  correct: Le choix du pool détermine le cycle de vie du runtime et la capacité de calcul, pas l’autorisation. Vérifiez
+    que l’identité de l’espace de travail est activée pour la tâche et qu’elle dispose d’autorisations sur le pipeline
+    ou la ressource cible.
+  wrong:
+    b: Revenir au pool de démarrage modifie le comportement de démarrage du calcul, sans changer les autorisations
+      de l’identité.
+    c: Les paramètres d’Environment Spark s’appliquent aux notebooks et aux définitions de tâches Spark, pas à l’autorisation
+      des DAG Airflow.
+    d: L’ajout de nœuds de travail améliore la concurrence, mais ne corrige pas un refus d’autorisation.

@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0002",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un espacio de trabajo de Finanzas se asigna al dominio Finance. Un usuario puede encontrar un Lakehouse en el catálogo, pero recibe acceso denegado al leer sus datos.",
+  "question": "¿Qué acción debería tomar el administrador para investigar el problema de acceso?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Cambiar el dominio empresarial del espacio de trabajo para conceder acceso al usuario."
+    },
+    {
+      "id": "b",
+      "text": "Actualizar el informe de almacenamiento de OneLake hasta que el usuario pueda leer el Lakehouse."
+    },
+    {
+      "id": "c",
+      "text": "Revisar por separado los permisos del elemento y de los datos del usuario, independientemente de la asignación del dominio."
+    },
+    {
+      "id": "d",
+      "text": "Certificar el Lakehouse para que encontrarlo en el catálogo incluya permiso de lectura."
+    }
+  ],
+  "explanation": {
+    "correct": "La asignación a un dominio ayuda a organizar la propiedad y la detección. Los permisos del elemento y de los datos determinan si el usuario puede leer el Lakehouse.",
+    "wrong": {
+      "a": "Cambiar el dominio por sí solo no concede permiso para leer el Lakehouse.",
+      "b": "El informe de almacenamiento muestra el tamaño de los elementos. Actualizarlo no concede acceso a los datos.",
+      "d": "La certificación comunica el estado de calidad de un elemento. No concede acceso."
+    }
+  }
+}

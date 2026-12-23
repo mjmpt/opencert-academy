@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0033",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un ingeniero debe traducir esta consulta SQL a KQL para una tabla Eventhouse BronzeMeters: SELECT region, CAST(ts AS DATE) AS d, SUM(kwh) AS total FROM BronzeMeters WHERE status = 'OK' GROUP BY region, CAST(ts AS DATE) HAVING SUM(kwh) > 10000.",
+  "question": "¿Qué consulta KQL produce el resultado equivalente?",
+  "options": [
+    {
+      "id": "a",
+      "text": "BronzeMeters | summarize total = sum(kwh) by region | having total > 10000"
+    },
+    {
+      "id": "b",
+      "text": "BronzeMeters | where total > 10000 | summarize total = sum(kwh) by region, bin(ts, 1d)"
+    },
+    {
+      "id": "c",
+      "text": "BronzeMeters | where status == 'OK' | summarize total = sum(kwh) by region, d = bin(ts, 1d) | where total > 10000"
+    },
+    {
+      "id": "d",
+      "text": "BronzeMeters | filter status = 'OK' | group by region, ts | order by total desc"
+    }
+  ],
+  "explanation": {
+    "correct": "KQL ejecuta las operaciones secuencialmente: filtra las filas de origen con where status == 'OK', las agrupa en intervalos diarios mediante summarize ... by region, d = bin(ts, 1d) y aplica un segundo where después de summarize para reproducir SQL HAVING.",
+    "wrong": {
+      "a": "KQL no tiene un operador having y faltan tanto el filtro de estado como la agrupación diaria.",
+      "b": "El filtro total aparece antes de summarize y hace referencia a una columna agregada que todavía no existe.",
+      "d": "filter y group by con el signo = simple no son sintaxis válida de agregación KQL."
+    }
+  }
+}

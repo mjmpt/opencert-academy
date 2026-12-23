@@ -1,0 +1,35 @@
+id: dp700-q-0012
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "In a commercial Fabric tenant, a developer is a pipeline Admin and owns the semantic model being deployed. The developer has Member in Test and Viewer in Production. Both stages already have workspaces assigned."
+question: "Why does the deployment to Production fail or remain unavailable?"
+options:
+  - { id: a, text: "Deployment rules prevent promoting semantic models past the Test stage." }
+  - { id: b, text: "Deployment requires Contributor or higher in both workspaces." }
+  - { id: c, text: "A deployment pipeline can only contain two stages unless Git integration is removed." }
+  - { id: d, text: "Viewers can deploy to Production only during backward deployments." }
+answer: [b]
+explanation:
+  correct: "For deployment between existing workspaces in a commercial tenant, a pipeline Admin also needs at least Contributor in both workspaces. The Member role in Test meets that requirement. The Viewer role in Production cannot deploy changes."
+  wrong:
+    a: "Deployment rules specifically support redirecting semantic model data sources during promotion into Test and Production."
+    c: "Deployment pipelines support 2 to 10 stages alongside Git integration."
+    d: "Backward deployment also requires write roles on the target workspace, never Viewer."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/understand-the-deployment-process
+    title: "The Microsoft Fabric deployment pipelines process (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["pipeline admin", "contributor", "source and target"]
+  - url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules
+    title: "Create deployment rules for Fabric's ALM (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["deployment rules", "data source"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0033","exam":"dp-700","lang":"de",
+  "scenario":"Ein Engineer muss eine SQL-Abfrage für die Eventhouse-Tabelle BronzeMeters in KQL übersetzen: SELECT region, CAST(ts AS DATE) AS d, SUM(kwh) AS total FROM BronzeMeters WHERE status = 'OK' GROUP BY region, CAST(ts AS DATE) HAVING SUM(kwh) > 10000.",
+  "question":"Welche KQL-Abfrage liefert das entsprechende Ergebnis?",
+  "options":[
+    {"id":"a","text":"BronzeMeters | summarize total = sum(kwh) by region | having total > 10000"},
+    {"id":"b","text":"BronzeMeters | where total > 10000 | summarize total = sum(kwh) by region, bin(ts, 1d)"},
+    {"id":"c","text":"BronzeMeters | where status == 'OK' | summarize total = sum(kwh) by region, d = bin(ts, 1d) | where total > 10000"},
+    {"id":"d","text":"BronzeMeters | filter status = 'OK' | group by region, ts | order by total desc"}
+  ],
+  "explanation":{
+    "correct":"KQL führt Pipeline-Operationen der Reihe nach aus: where status == 'OK' filtert zuerst Rohzeilen, summarize ... by region, d = bin(ts, 1d) gruppiert in Tagesintervalle, und ein zweites where nach summarize bildet SQL HAVING ab.",
+    "wrong":{
+      "a":"KQL besitzt keinen having-Operator. Außerdem fehlen sowohl der Statusfilter als auch die Gruppierung nach Tagen.",
+      "b":"Der Filter auf total steht vor summarize. Die aggregierte Spalte existiert dort noch nicht.",
+      "d":"filter und group by mit einem einzelnen Gleichheitszeichen sind keine gültige KQL-Aggregationssyntax."
+    }
+  }
+}

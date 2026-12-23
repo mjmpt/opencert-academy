@@ -1,0 +1,24 @@
+id: dp700-q-0003
+exam: dp-700
+lang: fr
+scenario: Une équipe utilise les tâches Apache Airflow Fabric pour des DAG de production planifiés. Lors d’une revue,
+  elle constate que le pool de démarrage par défaut est déprovisionné après une période d’inactivité, ce qui retarde
+  la première exécution. Le délai survient avant le démarrage des tâches.
+question: Quelle modification répond le mieux à l’exigence d’exécution indiquée ?
+options:
+- id: a
+  text: Affecter l’espace de travail à un nouveau domaine métier.
+- id: b
+  text: Augmenter la mémoire des exécuteurs Spark du notebook dans un autre espace de travail.
+- id: c
+  text: Configurer un pool Airflow personnalisé et y valider le DAG de production.
+- id: d
+  text: Accorder le rôle Admin de l’espace de travail à tous les ingénieurs pour que le pool de démarrage reste
+    actif.
+explanation:
+  correct: Un pool Airflow personnalisé peut fournir un runtime configuré qui reste actif jusqu’à sa mise en pause.
+    Il répond à l’exigence de démarrage Airflow signalée et doit être validé avec un DAG représentatif.
+  wrong:
+    a: L’affectation au domaine organise les espaces de travail et ne modifie pas le cycle de vie du pool Airflow.
+    b: Les paramètres des exécuteurs Spark concernent les charges Spark, pas le démarrage du runtime Airflow.
+    d: Les autorisations Admin de l’espace de travail ne modifient pas le comportement d’inactivité du pool de démarrage.

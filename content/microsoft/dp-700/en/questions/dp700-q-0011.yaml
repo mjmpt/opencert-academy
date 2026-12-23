@@ -1,0 +1,43 @@
+id: dp700-q-0011
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Twenty Fabric pipelines and notebooks across Development, Test, and Production workspaces share the same environment-specific Lakehouse name, API endpoint, and retry count. Maintaining separate overrides on every individual item has become error-prone.
+question: Which Fabric ALM feature centralizes these shared configuration values across workspace stages?
+options:
+- id: a
+  text: A Fabric domain assigned to the Production workspace only.
+- id: b
+  text: A Variable library with named value sets and a per-workspace active value set.
+- id: c
+  text: A OneLake storage report scheduled before each deployment.
+- id: d
+  text: A dynamic data masking policy applied to each pipeline parameter.
+answer:
+- b
+explanation:
+  correct: Variable libraries store typed variables and named value sets inside a workspace item. Selecting each workspace's active value set resolves environment values automatically across referencing pipelines and notebooks during promotion.
+  wrong:
+    a: Domains organize ownership and governance rather than injecting runtime configuration values.
+    c: Storage reports measure item size and cannot resolve pipeline or notebook variables.
+    d: Dynamic data masking obfuscates SQL query output and has no role in ALM configuration.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/variable-library/variable-library-overview
+  title: Fabric Application Lifecycle Management Variable Library (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - variable library
+  - active value set
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

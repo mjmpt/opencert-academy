@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0023",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un equipo de analítica mantiene 35 pipelines de Fabric idénticos que copian 35 tablas SQL distintas a carpetas Parquet de OneLake. Un nuevo requisito de registro exige editar cada pipeline por separado.",
+  "question": "¿Qué diseño de pipeline consolida las 35 copias en un único pipeline mantenible y basado en metadata?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Usar una sola actividad If Condition que encadene secuencialmente 35 actividades Copy codificadas de forma fija."
+    },
+    {
+      "id": "b",
+      "text": "Crear 35 deployment rules independientes que apunten todas las tablas al mismo Lakehouse de Development."
+    },
+    {
+      "id": "c",
+      "text": "Usar una actividad Lookup que lea metadata de tablas desde una control table y, después, una actividad ForEach con expresiones dinámicas."
+    },
+    {
+      "id": "d",
+      "text": "Sustituir los pipelines por un único Dataflow Gen2 sin parámetros de origen."
+    }
+  ],
+  "explanation": {
+    "correct": "Leer la lista de tablas con Lookup e iterar mediante ForEach con expresiones @item() sustituye decenas de pipelines duplicados por una única plantilla reutilizable basada en metadata.",
+    "wrong": {
+      "a": "Codificar 35 ramas sigue duplicando configuraciones de Copy y obliga a editar manualmente cada tabla nueva.",
+      "b": "Las deployment rules cambian referencias de entorno entre etapas, no iteran dinámicamente por las tablas de origen.",
+      "d": "Sin parámetros no se puede reutilizar la ingesta para distintos esquemas y carpetas de destino."
+    }
+  }
+}

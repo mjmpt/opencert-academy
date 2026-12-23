@@ -1,0 +1,20 @@
+id: dp700-q-0060
+exam: dp-700
+lang: ja
+scenario: Dispatcher の Real-Time Dashboard は、左側に数十億 row の `VehicleTelemetry` table、右側に 5,000 row の小さな `FleetRegistry` table を置いた KQL query を実行します。Join 後に `EventTime` filter を適用するため、query は頻繁に `E_LOW_MEMORY_CONDITION` に達します。
+question: Memory bottleneck を最も効果的に解消する rewrite はどれですか？
+options:
+- id: a
+  text: '`EventTime` filter を leading wildcard string search に置き換えて、全 column を検索する。'
+- id: b
+  text: '`VehicleTelemetry` を先に `EventTime` で filter し、必要な column だけを project して、小さい `FleetRegistry` table を join の左側に置く。'
+- id: c
+  text: Query を変更せず hot cache retention を 14 日から 365 日に増やす。
+- id: d
+  text: T-SQL query で `SELECT *` を使い、`WHERE YEAR(EventTime) = 2026` を指定する。
+explanation:
+  correct: '`EventTime` filter が先にあると KQL は extent を prune し、join の左側から in-memory hash table を作ります。早期 filter、必要 column の projection、小さい dimension を左側に置く変更で memory usage が大きく下がります。'
+  wrong:
+    a: Leading wildcard search は index を使えず、高コストの full-text scan を強制します。
+    c: Hot cache を広げると SSD footprint と cost が増えますが、非効率な KQL join の memory plan は直りません。
+    d: '`SELECT *` と SARGable でない T-SQL の `YEAR()` filter は I/O を増やし、row-group pruning を妨げます。'

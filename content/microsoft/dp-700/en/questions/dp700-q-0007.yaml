@@ -1,0 +1,44 @@
+id: dp700-q-0007
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer accidentally deletes two million rows from a Fabric Lakehouse table. A manager asks the team to revert the workspace's latest Git commit to recover the missing rows.
+question: Why will reverting the Git commit not restore the deleted Lakehouse rows?
+options:
+- id: a
+  text: Git integration only synchronizes workspaces connected to GitHub Enterprise.
+- id: b
+  text: Git integration tracks item definitions and schemas, not Lakehouse or Warehouse table data.
+- id: c
+  text: Reverting commits requires changing the workspace default Environment first.
+- id: d
+  text: Fabric stores table rows inside Git only when deployment rules are enabled.
+answer:
+- b
+explanation:
+  correct: Fabric Git integration synchronizes metadata, code, and schema definitions to the repository. Table rows and raw files remain in OneLake and must be recovered with Delta time travel or backups.
+  wrong:
+    a: Both Azure DevOps and GitHub are supported, and neither stores OneLake table rows.
+    c: Environment defaults govern Spark runtime settings and do not control Git data storage.
+    d: Deployment rules swap environment references in pipelines; they never commit table rows to Git.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: Overview of Fabric Git integration (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - git integration
+  - azure devops
+  - github
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

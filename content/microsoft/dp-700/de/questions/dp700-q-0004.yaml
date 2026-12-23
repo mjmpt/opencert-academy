@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0004",
+  "exam": "dp-700",
+  "lang": "de",
+  "scenario": "Ein Data-Engineering-Team erstellt einen neuen Fabric-Workspace und möchte sofort interaktive PySpark-Notebooks ausführen, ohne zuerst Knotengrößen zu konfigurieren. Ein anderes Team benötigt einen benutzerdefinierten Spark-Pool mit bewusst festgelegten Autoscale-Grenzen für eine vorhersehbare nächtliche Pipeline.",
+  "question": "Welche Aussage beschreibt Spark-Pools in den Fabric-Workspace-Einstellungen richtig?",
+  "options": [
+    {"id": "a", "text": "Benutzerdefinierte Pools sind erforderlich, bevor ein Notebook Code ausführen kann."},
+    {"id": "b", "text": "Benutzerdefinierte Pools ersetzen die Workspace-Standardumgebung und deren installierte Bibliotheken."},
+    {"id": "c", "text": "Starterpools erfordern eine manuelle Knotengrößenangabe und können keine PySpark-Sitzungen ausführen."},
+    {"id": "d", "text": "Neue Workspaces enthalten einen Starterpool. Administratoren können bei Bedarf an die Größe angepasste benutzerdefinierte Pools hinzufügen."}
+  ],
+  "explanation": {
+    "correct": "Neue Fabric-Workspaces erhalten einen Starterpool für sofortige Spark-Arbeit. Administratoren können benutzerdefinierte Pools erstellen, wenn gemessene Workloads bestimmte Knotengrößen oder Autoscale-Einstellungen erfordern.",
+    "wrong": {
+      "a": "Ein Workspace benötigt zunächst keinen benutzerdefinierten Pool, da der Starterpool Notebooks direkt ausführen kann.",
+      "b": "Compute-Pools stellen Knoten und Skalierung bereit. Eine Umgebung steuert Runtime-Versionen, Spark-Konfiguration und Bibliotheken.",
+      "c": "Der Starterpool ist vorkonfiguriert, damit Ingenieure PySpark ohne manuelle Größenangabe verwenden können."
+    }
+  }
+}

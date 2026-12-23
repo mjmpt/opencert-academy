@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0020","exam":"dp-700","lang":"de",
+  "scenario":"Ein Lieferant stellt täglich eine einzelne Parquet-Datei mit Sendungsdaten in Azure Blob Storage bereit. Der Zeitpunkt ist nicht vorhersehbar und liegt zwischen 01:00 UTC und 05:00 UTC. Eine Fabric-Pipeline läuft derzeit den ganzen Tag alle zehn Minuten, um nach der Datei zu suchen. Diese leeren Läufe verbrauchen unnötig Capacity Units.",
+  "question":"Welcher Automatisierungsentwurf vermeidet leere Abfragen und nimmt die Datei zeitnah nach ihrem Eintreffen auf?",
+  "options":[
+    {"id":"a","text":"Den Pipeline-Zeitplan von zehn auf zwei Minuten verkürzen."},
+    {"id":"b","text":"Einen ereignisbasierten Storage-Trigger für BlobCreated einrichten und Dateipfad sowie Dateiname als Parameter übergeben."},
+    {"id":"c","text":"Den Pipeline-Zeitplan deaktivieren und auf die Aktualisierung des OneLake-Speicherberichts vertrauen."},
+    {"id":"d","text":"Den Workspace einem benutzerdefinierten Spark-Starterpool mit deaktiviertem Auto-Pause zuweisen."}
+  ],
+  "explanation":{
+    "correct":"Ein ereignisbasierter Storage-Trigger wird nur ausgelöst, wenn ein passendes Ereignis für eine neu erstellte Datei eintritt. So entfallen Leerlaufabfragen und die genauen Dateiinformationen können als Pipelineparameter übergeben werden.",
+    "wrong":{
+      "a":"Häufigere Abfragen erhöhen die Zahl leerer Pipeline-Läufe und den Kapazitätsverbrauch.",
+      "c":"Der OneLake-Speicherbericht misst nur Elementgrößen. Er kann keine Aufnahme-Pipelines auslösen.",
+      "d":"Ein dauerhaft aktiver Spark-Pool verursacht Leerlaufkosten und erkennt keine eintreffenden Dateien."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+id: dp700-q-0011
+exam: dp-700
+lang: ko
+scenario: Development, Test, Production 작업 영역의 Fabric pipeline과 노트북 20개가 환경별로 같은 Lakehouse 이름, API endpoint, 재시도 횟수를 사용합니다. 각 항목에 별도 재정의를 유지하면서 오류가 늘었습니다.
+question: 이러한 공유 구성 값을 작업 영역 단계 전체에서 중앙 관리하는 Fabric ALM 기능은 무엇입니까?
+options:
+- id: a
+  text: Production 작업 영역에만 할당된 Fabric domain.
+- id: b
+  text: 이름이 지정된 값 집합과 작업 영역별 활성 값 집합이 있는 Variable library.
+- id: c
+  text: 각 배포 전에 예약된 OneLake 저장소 보고서.
+- id: d
+  text: 각 pipeline 매개 변수에 적용된 동적 데이터 마스킹 정책.
+explanation:
+  correct: Variable library는 형식이 지정된 변수와 이름이 지정된 값 집합을 작업 영역 항목에 저장합니다. 작업 영역별 활성 값 집합을 선택하면 배포 중 참조하는 pipeline과 노트북에서 환경 값이 자동으로 적용됩니다.
+  wrong:
+    a: domain은 소유권과 거버넌스를 구성하며 런타임 구성 값을 주입하지 않습니다.
+    c: 저장소 보고서는 항목 크기를 측정하며 pipeline 또는 노트북 변수를 확인하지 않습니다.
+    d: 동적 데이터 마스킹은 SQL 쿼리 결과를 가리며 ALM 구성과 관계가 없습니다.

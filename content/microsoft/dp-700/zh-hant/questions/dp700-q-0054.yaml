@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0054",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "流式pipeline每五分鐘將微批次追加到 Lakehouse Delta 表。幾個月後，該表已有 35,000 個很小的 Parquet 檔案，Power BI Direct Lake 讀取速度明顯變慢。",
+  "question": "哪條命令能直接將這些小型 Parquet 檔案合併為較大的檔案，從而加快掃描？",
+  "options": [
+    {
+      "id": "a",
+      "text": "VACUUM table_name RETAIN 0 HOURS"
+    },
+    {
+      "id": "b",
+      "text": "DESCRIBE DETAIL table_name"
+    },
+    {
+      "id": "c",
+      "text": "UPDATE STATISTICS table_name"
+    },
+    {
+      "id": "d",
+      "text": "OPTIMIZE table_name VORDER"
+    }
+  ],
+  "explanation": {
+    "correct": "OPTIMIZE 會將小型 Parquet 檔案合併為較大檔案。添加 VORDER 可應用 Fabric 針對讀取優化的 Parquet 排序、編碼和壓縮，從而加快 SQL 和 Direct Lake 掃描。",
+    "wrong": {
+      "a": "VACUUM 會刪除不再引用的過時檔案以回收儲存，不會壓縮活動的小檔案，也不會直接加速讀取。",
+      "b": "DESCRIBE DETAIL 會檢查表元資料和檔案數，不會修改物理檔案。",
+      "c": "UPDATE STATISTICS 會刷新 SQL 查詢優化器統計資訊，不會壓縮 Delta Parquet 檔案。"
+    }
+  }
+}

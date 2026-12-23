@@ -1,0 +1,31 @@
+id: dp700-q-0055
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data engineering team wants to reclaim OneLake storage space consumed by obsolete Delta Parquet files left behind after daily merges and OPTIMIZE runs, while preserving a 7-day rollback window for Delta time travel."
+question: "Which command safely achieves this goal?"
+options:
+  - { id: a, text: "VACUUM gold_orders RETAIN 168 HOURS after verifying with DRY RUN." }
+  - { id: b, text: "OPTIMIZE gold_orders ZORDER BY (order_id)." }
+  - { id: c, text: "ALTER TABLE gold_orders CLUSTER BY (order_date)." }
+  - { id: d, text: "SET spark.sql.parquet.vorder.default = true." }
+answer: [a]
+explanation:
+  correct: "VACUUM permanently deletes unreferenced files older than the retention threshold. 168 hours equals 7 days, preserving time travel for that window while reclaiming storage; DRY RUN previews deletions safely."
+  wrong:
+    b: "OPTIMIZE rewrites and adds compacted files without deleting older unreferenced files."
+    c: "Altering liquid clustering metadata does not delete old unreferenced Parquet files."
+    d: "Enabling V-Order affects future Parquet writes and does not clean up historical files."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-table-maintenance
+    title: "Delta Table Maintenance in Microsoft Fabric (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["optimize", "vacuum"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

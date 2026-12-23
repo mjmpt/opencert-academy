@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0047",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "pipeline Copy 活動因上游源架構變更而反復失敗，failureType 為 UserError，表示目標列缺失。當前pipeline策略會重試該活動 10 次，每次間隔 30 秒。",
+  "question": "工程師應如何處理此錯誤並調整pipeline設計？",
+  "options": [
+    {
+      "id": "a",
+      "text": "將pipeline工作區移到新的 Fabric 域"
+    },
+    {
+      "id": "b",
+      "text": "將重試次數增加到 25，並把間隔縮短到 5 秒"
+    },
+    {
+      "id": "c",
+      "text": "啟用 Skip incompatible rows 但不記錄日誌，確保pipeline始終成功"
+    },
+    {
+      "id": "d",
+      "text": "修復架構映射，並只對暫時性 SystemError 或節流失敗使用自動重試"
+    }
+  ],
+  "explanation": {
+    "correct": "缺少列導致的 UserError 是確定性錯誤，每次重試都會失敗。應修復映射，只對暫時性錯誤進行有上限的重試。",
+    "wrong": {
+      "a": "域用於組織所有權和治理，不能修復架構映射錯誤。",
+      "b": "確定性架構不匹配時增加重試會浪費 CU 秒數並延遲警報，仍無法解決錯誤。",
+      "c": "靜默跳過不兼容行會掩蓋資料丟失，也不能修復缺少列的映射錯誤。"
+    }
+  }
+}

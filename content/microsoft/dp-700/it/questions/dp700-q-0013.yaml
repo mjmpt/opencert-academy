@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0013",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un nuovo dirigente deve aprire report Power BI e consultare dashboard tra tutti gli elementi di un workspace Reporting dedicato, ma non deve creare, modificare, eliminare o pubblicare elementi del workspace.",
+  "question": "Quale ruolo del workspace concede il privilegio minimo necessario?",
+  "options": [
+    {"id": "a", "text": "Admin"},
+    {"id": "b", "text": "Contributor"},
+    {"id": "c", "text": "Viewer"},
+    {"id": "d", "text": "Member"}
+  ],
+  "explanation": {
+    "correct": "Il ruolo Viewer fornisce accesso di sola lettura agli elementi del workspace. Gli utenti possono vedere report e dashboard senza modificare definizioni o gestire contenuti del workspace.",
+    "wrong": {
+      "a": "Admin concede il controllo completo, inclusa l'eliminazione del workspace, la modifica delle impostazioni e la gestione dei ruoli.",
+      "b": "Contributor permette di creare, modificare, eseguire ed eliminare notebook, pipeline e report.",
+      "d": "Member può gestire contenuti, pubblicare app, condividere elementi e assegnare ruoli inferiori del workspace."
+    }
+  }
+}

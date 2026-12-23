@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0016",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un data engineer applica la sicurezza a livello di colonna in un Fabric Data Warehouse usando DENY SELECT su dbo.Employee(TaxId) per il ruolo SG-Analysts. Un analista segnala che l'esecuzione di SELECT * FROM dbo.Employee ora restituisce un errore di autorizzazione, anche se tutte le altre colonne sono consentite.",
+  "question": "Come dovrebbe eseguire la query sulla tabella l'analista per evitare l'errore e mantenere protetto TaxId?",
+  "options": [
+    {"id": "a", "text": "Sostituire SELECT * con un elenco esplicito delle sole colonne che l'analista è autorizzato a leggere."},
+    {"id": "b", "text": "Aggiungere l'analista al ruolo Admin del workspace affinché SELECT * ignori le istruzioni DENY."},
+    {"id": "c", "text": "Cambiare la restrizione della colonna in mascheramento dinamico dei dati usando default()."},
+    {"id": "d", "text": "Concedere UNMASK su dbo.Employee a SG-Analysts affinché TaxId venga mostrato come null."}
+  ],
+  "explanation": {
+    "correct": "Con la sicurezza a livello di colonna, selezionare una colonna vietata esplicitamente o indirettamente tramite SELECT * causa un errore di autorizzazione. Gli utenti autorizzati devono indicare nell'elenco SELECT solo le colonne consentite.",
+    "wrong": {
+      "b": "Concedere Admin espone TaxId e viola la policy di sicurezza del privilegio minimo.",
+      "c": "Il mascheramento dinamico dei dati restituisce valori offuscati invece di negare rigorosamente l'accesso alla colonna.",
+      "d": "UNMASK rivela i valori mascherati in testo semplice e non risolve una regola DENY SELECT di sicurezza a livello di colonna."
+    }
+  }
+}

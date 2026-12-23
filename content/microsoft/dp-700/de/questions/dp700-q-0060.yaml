@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0060","exam":"dp-700","lang":"de",
+  "scenario":"Ein Real-Time-Dashboard für Disponenten führt eine KQL-Abfrage aus. Sie verknüpft links eine VehicleTelemetry-Tabelle mit mehreren Milliarden Zeilen und rechts eine kleine FleetRegistry-Tabelle mit 5.000 Zeilen. Der EventTime-Filter wird erst nach dem Join angewendet. Die Abfrage erreicht häufig E_LOW_MEMORY_CONDITION.",
+  "question":"Welche Umgestaltung beseitigt den Speicherengpass am effektivsten?",
+  "options":[
+    {"id":"a","text":"Den EventTime-Filter durch eine Suche mit führendem Platzhalter über alle Spalten ersetzen."},
+    {"id":"b","text":"VehicleTelemetry zuerst nach EventTime filtern, nur benötigte Spalten projizieren und die kleinere FleetRegistry-Tabelle auf die linke Seite des Joins setzen."},
+    {"id":"c","text":"Die Hot-Cache-Aufbewahrung von 14 auf 365 Tage verlängern, ohne die Abfrage zu ändern."},
+    {"id":"d","text":"SELECT * in einer T-SQL-Abfrage mit WHERE YEAR(EventTime) = 2026 ausführen."}
+  ],
+  "explanation":{
+    "correct":"KQL kann Extents gezielt überspringen, wenn EventTime-Filter am Anfang der Abfrage stehen. Die Hash-Tabelle für einen Join wird im Arbeitsspeicher aus der linken Seite erstellt. Frühes Filtern, die Projektion benötigter Spalten und die kleinere Dimension links reduzieren den Speicherbedarf erheblich.",
+    "wrong":{
+      "a":"Ein führender Platzhalter verhindert die Indexnutzung und erzwingt aufwendige Volltextsuchen.",
+      "c":"Ein größerer Hot Cache erhöht SSD-Verbrauch und Kosten, behebt aber keinen ineffizienten Speicherplan für den KQL-Join.",
+      "d":"SELECT * und der nicht SARGable YEAR()-Filter in T-SQL erhöhen die E/A und verhindern das Überspringen von Zeilengruppen."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+id: dp700-q-0053
+exam: dp-700
+lang: fr
+scenario: Une équipe de plateforme supprime puis recrée un Lakehouse source avec exactement le même nom d’affichage
+  dans un espace de travail Fabric. Immédiatement après, un raccourci OneLake Lakehouse en aval vers cette source
+  échoue avec « The target is not valid » et son modèle sémantique Direct Lake ne fonctionne plus.
+question: Qu’est-ce qui a provoqué l’échec du raccourci et comment le réparer ?
+options:
+- id: a
+  text: La recréation de l’élément a changé la région de l’espace de travail. Migrez les deux espaces vers une nouvelle
+    capacité.
+- id: b
+  text: Le cache des raccourcis expire après cinq minutes. Attendez sans rien modifier.
+- id: c
+  text: La recréation du Lakehouse source a changé l’ID sous-jacent de l’élément. Supprimez et recréez le raccourci,
+    puis actualisez le modèle sémantique.
+- id: d
+  text: Activez V-Order sur le Lakehouse cible pour reconstruire automatiquement les métadonnées du raccourci.
+explanation:
+  correct: Les raccourcis OneLake internes sont liés à l’ID unique de l’élément cible, pas à son nom d’affichage.
+    Supprimer et recréer le raccourci le relie au nouvel GUID. L’actualisation du modèle sémantique met à jour les
+    liaisons Direct Lake.
+  wrong:
+    a: Recréer un élément dans le même espace de travail ne change pas la région de capacité de l’espace.
+    b: Un ID d’élément invalidé ne sera pas réparé automatiquement en attendant.
+    d: V-Order optimise l’organisation Parquet dans les tables Delta et ne répare pas les cibles de raccourci OneLake
+      rompues.

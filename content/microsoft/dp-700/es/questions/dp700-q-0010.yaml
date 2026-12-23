@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0010",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un responsable de versiones configura un deployment pipeline de Fabric con tres etapas que conectan los espacios de trabajo Development, Test y Production. El equipo teme que promover una actualización de Warehouse y Lakehouse sobrescriba las filas de clientes de Production con datos de prueba de Development.",
+  "question": "¿Qué ocurre con los datos de las tablas existentes en Production cuando el responsable implementa de Test a Production?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Se truncan todas las tablas de Production Lakehouse y se sustituyen por las filas de las tablas de Test."
+    },
+    {
+      "id": "b",
+      "text": "La implementación combina las filas de Test con Production mediante coincidencia de marcas de tiempo."
+    },
+    {
+      "id": "c",
+      "text": "La implementación se detiene hasta que se cargue manualmente una copia CSV de seguridad en Git."
+    },
+    {
+      "id": "d",
+      "text": "Solo se promueven los metadata, el código y las definiciones de esquema de los elementos; los datos existentes de Production permanecen separados."
+    }
+  ],
+  "explanation": {
+    "correct": "Los deployment pipelines de Fabric promueven definiciones de elementos, esquemas y código entre etapas, sin copiar los datos subyacentes de tablas de OneLake. Así los datos de Production se mantienen aislados de las etapas inferiores.",
+    "wrong": {
+      "a": "Los deployment pipelines nunca truncan filas de Production para copiar registros de Test.",
+      "b": "Durante la implementación no se realiza ninguna combinación automática de filas entre tablas de Test y Production.",
+      "c": "Git almacena definiciones de elementos, no copias CSV de los datos de tabla, y los pipelines no requieren una copia de ese tipo."
+    }
+  }
+}

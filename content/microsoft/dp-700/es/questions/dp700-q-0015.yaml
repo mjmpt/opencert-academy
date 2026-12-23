@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0015",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un analista de Finanzas pertenece a un grupo de seguridad de Entra con el rol Viewer del espacio de trabajo. Ese espacio contiene un Payroll Warehouse y un Revenue Warehouse. El administrador quiere que el analista vea solo Revenue Warehouse y nada más del espacio.",
+  "question": "¿Cómo debe ajustar los permisos el administrador para limitar la visibilidad a un único elemento?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Quitar al analista del grupo con rol del espacio de trabajo y compartir directamente solo Revenue Warehouse."
+    },
+    {
+      "id": "b",
+      "text": "Mantener el rol Viewer del espacio de trabajo y eliminar el uso compartido a nivel de elemento de Payroll Warehouse."
+    },
+    {
+      "id": "c",
+      "text": "Cambiar el rol del espacio de trabajo del analista de Viewer a Contributor."
+    },
+    {
+      "id": "d",
+      "text": "Promocionar Revenue Warehouse en el catálogo de OneLake para que prevalezca sobre Payroll Warehouse."
+    }
+  ],
+  "explanation": {
+    "correct": "Los roles del espacio de trabajo y los permisos a nivel de elemento se acumulan. Para restringir a un usuario a un único elemento de un espacio compartido, elimina su rol general del espacio y concede acceso directo a nivel de elemento solo al elemento necesario.",
+    "wrong": {
+      "b": "Quitar el uso compartido de un elemento no tiene efecto mientras el rol Viewer del espacio de trabajo siga abarcando todos los elementos.",
+      "c": "Contributor concede más permisos que Viewer, incluidos edición y acceso completo a los datos de todos los elementos.",
+      "d": "La certificación destaca la calidad durante la detección, pero nunca bloquea el acceso a otros elementos del espacio de trabajo."
+    }
+  }
+}

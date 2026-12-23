@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0041",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un pipeline programado de Fabric termina con estado general Succeeded, pero las tablas analíticas posteriores no reciben las filas de hoy. Parece que una actividad interna tomó una ruta inesperada.",
+  "question": "¿Qué debe inspeccionar para verificar lo ocurrido dentro de esa ejecución?",
+  "options": [
+    {
+      "id": "a",
+      "text": "La configuración de asignación del espacio de trabajo al dominio."
+    },
+    {
+      "id": "b",
+      "text": "La página Storage de la aplicación Fabric Capacity Metrics."
+    },
+    {
+      "id": "c",
+      "text": "La vista de detalles de ejecución del pipeline, con los estados de cada actividad y el orden de ejecución."
+    },
+    {
+      "id": "d",
+      "text": "La pestaña de bibliotecas de Spark Environment para el pool predeterminado del espacio de trabajo."
+    }
+  ],
+  "explanation": {
+    "correct": "Un pipeline puede terminar con estado general Succeeded si una rama gestiona un fallo interno. Los detalles de ejecución del pipeline muestran el estado y la duración de cada actividad, así como su Input JSON y Output JSON.",
+    "wrong": {
+      "a": "La configuración de dominio organiza espacios de trabajo según la propiedad empresarial, pero no muestra detalles de ejecución del pipeline.",
+      "b": "La página Storage mide el uso del espacio de OneLake, no los resultados de cada actividad del pipeline.",
+      "d": "La configuración de Spark Environment controla el runtime y las bibliotecas, no el historial de ramas del pipeline."
+    }
+  }
+}

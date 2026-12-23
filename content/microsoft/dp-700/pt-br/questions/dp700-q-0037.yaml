@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0037",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um engenheiro conclui a conexão de um operador Filter e de um destino Eventhouse em um Eventstream usando Edit mode. Ele também prepara um trabalho contínuo Spark Structured Streaming em PySpark, testado em notebook, para implantação em produção.",
+  "question": "Que par de ações coloca corretamente as duas cargas de streaming em produção ativa?",
+  "options": [
+    {"id": "a", "text": "Manter o Eventstream em modo de rascunho e deixar a guia do notebook interativo aberta permanentemente."},
+    {"id": "b", "text": "Excluir a pasta checkpoint antes de cada reinicialização e desabilitar Enhanced capabilities."},
+    {"id": "c", "text": "Exportar o Eventstream para Git e omitir awaitTermination() para encerrar o driver rapidamente."},
+    {"id": "d", "text": "Clicar em Publish no Eventstream e implantar o stream PySpark contínuo como Spark Job Definition que chama awaitTermination()."}
+  ],
+  "explanation": {
+    "correct": "As transformações Eventstream não são ativadas até serem publicadas. Trabalhos contínuos Spark de produção devem ser executados como Spark Job Definitions com awaitTermination(), para manter o driver ativo de modo confiável e permitir recuperação dos checkpoints.",
+    "wrong": {
+      "a": "Edições Eventstream em rascunho não processam tráfego ao vivo, e notebooks interativos expiram quando são fechados.",
+      "b": "Excluir checkpoints perde o estado dos offsets, e desabilitar Enhanced capabilities remove transformações avançadas com várias ramificações.",
+      "c": "Sem awaitTermination(), o driver do trabalho Spark encerra imediatamente antes de processar eventos."
+    }
+  }
+}

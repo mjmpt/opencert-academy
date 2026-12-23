@@ -1,0 +1,31 @@
+id: dp700-q-0004
+exam: dp-700
+lang: fr
+scenario: Une équipe d’ingénierie des données crée un nouvel espace de travail Fabric et veut exécuter immédiatement
+  des notebooks PySpark interactifs sans configurer d’abord la taille des nœuds. Une autre équipe demande un pool
+  Spark personnalisé avec des limites d’autoscale définies pour un pipeline nocturne prévisible.
+question: Quelle affirmation décrit correctement les pools Spark dans les paramètres d’un espace de travail Fabric
+  ?
+options:
+- id: a
+  text: Un pool personnalisé est obligatoire avant qu’un notebook puisse exécuter du code.
+- id: b
+  text: Les pools personnalisés remplacent l’Environment par défaut de l’espace de travail et les bibliothèques
+    qui y sont installées.
+- id: c
+  text: Les pools de démarrage nécessitent un dimensionnement manuel des nœuds et ne peuvent pas exécuter de sessions
+    PySpark.
+- id: d
+  text: Les nouveaux espaces de travail incluent un pool de démarrage, et les administrateurs peuvent ajouter des
+    pools personnalisés lorsque le dimensionnement l’exige.
+explanation:
+  correct: Les nouveaux espaces de travail Fabric disposent d’un pool de démarrage pour utiliser immédiatement Spark.
+    Les administrateurs peuvent créer des pools personnalisés lorsque les charges mesurées nécessitent une taille
+    de nœud ou des paramètres d’autoscale particuliers.
+  wrong:
+    a: Un espace de travail n’a pas besoin d’un pool personnalisé au préalable, car le pool de démarrage exécute
+      les notebooks dès le départ.
+    b: Les pools de calcul fournissent des nœuds et la mise à l’échelle. Un Environment régit les versions du runtime,
+      la configuration Spark et les bibliothèques.
+    c: Le pool de démarrage est préconfiguré afin que les ingénieurs puissent commencer à utiliser PySpark sans
+      dimensionnement manuel.

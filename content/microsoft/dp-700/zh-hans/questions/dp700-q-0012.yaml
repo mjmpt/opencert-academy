@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0012",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "在 Fabric 商业租户中，一名开发人员是部署管道的 Admin，也是待部署语义模型的所有者。开发人员在 Test 中是 Member，在 Production 中是 Viewer。两个阶段都已分配工作区。",
+  "question": "为什么部署到 Production 会失败或不可用？",
+  "options": [
+    {
+      "id": "a",
+      "text": "部署规则禁止将语义模型提升到 Test 阶段之后"
+    },
+    {
+      "id": "b",
+      "text": "部署要求在源和目标工作区都拥有 Contributor 或更高角色"
+    },
+    {
+      "id": "c",
+      "text": "部署管道只能有两个阶段，除非移除 Git 集成"
+    },
+    {
+      "id": "d",
+      "text": "Viewer 只能在向后部署期间部署到 Production"
+    }
+  ],
+  "explanation": {
+    "correct": "在商业租户的现有工作区之间部署内容时，管道 Admin 还需要在两个工作区中都拥有 Contributor 或更高角色。Test 中的 Member 满足此要求。Production 中的 Viewer 无法部署变更。",
+    "wrong": {
+      "a": "部署规则专门支持在提升到 Test 和 Production 时重定向语义模型数据源。",
+      "c": "部署管道支持 2 到 10 个阶段，也能与 Git 集成共存。",
+      "d": "向后部署同样要求目标工作区具有写入角色，Viewer 不够。"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0059",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "Fabric Data Warehouse 团队怀疑，一个每天运行 15,000 次的中等速度查询，其总计算消耗可能高于每 30 天运行一次的大型管理层月报查询。",
+  "question": "哪个 Query Insights 视图最能找出这类重复且影响较大的 T-SQL 语句？",
+  "options": [
+    {
+      "id": "a",
+      "text": "queryinsights.frequently_run_queries"
+    },
+    {
+      "id": "b",
+      "text": "sys.database_triggers"
+    },
+    {
+      "id": "c",
+      "text": "EventStreamErrorMetrics"
+    },
+    {
+      "id": "d",
+      "text": "SparkMonitoringLogs"
+    }
+  ],
+  "explanation": {
+    "correct": "queryinsights.frequently_run_queries 会汇总 30 天历史窗口内的执行次数和经过时长，帮助团队找出重复查询；即使每次仅稍作优化，也可能大幅减少总 CU 消耗。",
+    "wrong": {
+      "b": "sys.database_triggers 不跟踪历史查询执行次数或计算消耗。",
+      "c": "EventStreamErrorMetrics 跟踪 Eventstream 运营错误，不跟踪 Warehouse T-SQL 查询。",
+      "d": "SparkMonitoringLogs 跟踪 Apache Spark 工作负载，不跟踪 Fabric Data Warehouse T-SQL 查询。"
+    }
+  }
+}

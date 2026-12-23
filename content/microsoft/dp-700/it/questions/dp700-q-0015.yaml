@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0015",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un analista Finance appartiene a un gruppo di sicurezza Entra a cui è stato assegnato il ruolo Viewer del workspace. Nel workspace sono presenti un Warehouse Payroll e un Warehouse Revenue. L'amministratore vuole che l'analista veda solo il Warehouse Revenue e nessun altro elemento del workspace.",
+  "question": "Come deve modificare le autorizzazioni l'amministratore per limitare la visibilità a un solo elemento?",
+  "options": [
+    {"id": "a", "text": "Rimuovere l'analista dal gruppo con il ruolo del workspace e condividere direttamente solo il Warehouse Revenue."},
+    {"id": "b", "text": "Mantenere il ruolo Viewer del workspace e rimuovere la condivisione a livello di elemento dal Warehouse Payroll."},
+    {"id": "c", "text": "Ridurre il ruolo dell'analista nel workspace da Viewer a Contributor."},
+    {"id": "d", "text": "Promuovere il Warehouse Revenue nel catalogo OneLake affinché prevalga sul Warehouse Payroll."}
+  ],
+  "explanation": {
+    "correct": "I ruoli del workspace e le autorizzazioni a livello di elemento si sommano. Per limitare un utente a un singolo elemento in un workspace condiviso, rimuovere il ruolo ampio del workspace e concedere l'accesso diretto solo all'elemento necessario.",
+    "wrong": {
+      "b": "Rimuovere la condivisione di un elemento non ha effetto finché il ruolo Viewer del workspace continua a coprire tutti gli elementi del workspace.",
+      "c": "Contributor è più permissivo di Viewer e concede diritti di modifica e accesso completo ai dati di tutti gli elementi.",
+      "d": "La promozione evidenzia lo stato di qualità durante l'individuazione, ma non blocca l'accesso agli altri elementi del workspace."
+    }
+  }
+}

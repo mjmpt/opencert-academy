@@ -1,0 +1,25 @@
+id: dp700-q-0030
+exam: dp-700
+lang: fr
+scenario: Une équipe d’ingénierie Finance travaille exclusivement sur des enregistrements comptables tabulaires
+  structurés, développe sa logique dans des procédures stockées T-SQL et exige des transactions ACID complètes couvrant
+  plusieurs tables lors de la mise à jour simultanée des faits et dimensions du grand livre.
+question: Quel magasin de données analytiques Fabric correspond le mieux à cette charge de travail ?
+options:
+- id: a
+  text: Eventhouse avec des stratégies de mise à jour KQL
+- id: b
+  text: Lakehouse interrogé uniquement via le point de terminaison SQL analytics
+- id: c
+  text: Fabric Eventstream avec un flux dérivé
+- id: d
+  text: Fabric Data Warehouse
+explanation:
+  correct: Fabric Data Warehouse est conçu pour les charges tabulaires structurées qui nécessitent les commandes
+    T-SQL DDL et DML complètes, des procédures stockées et des transactions ACID entre plusieurs tables.
+  wrong:
+    a: Eventhouse est conçu pour la télémétrie de séries temporelles à haut débit et l’analytique KQL, pas pour
+      les transactions comptables entre plusieurs tables.
+    b: Un point de terminaison SQL analytics de Lakehouse est en lecture seule et n’exécute pas de transactions
+      d’écriture T-SQL entre plusieurs tables.
+    c: Eventstream achemine les flux d’événements en direct. Ce n’est pas un Warehouse transactionnel persistant.

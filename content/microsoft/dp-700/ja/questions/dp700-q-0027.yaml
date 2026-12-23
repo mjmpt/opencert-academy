@@ -1,0 +1,20 @@
+id: dp700-q-0027
+exam: dp-700
+lang: ja
+scenario: 顧客が 11 月に West sales region から East sales region へ転居しました。財務部門は Q1 と Q2 の過去の売上を West のまま帰属させ、Q4 の売上は East に帰属させる必要があります。
+question: このレポート要件を満たすディメンショナル モデリング パターンはどれですか？
+options:
+- id: a
+  text: Fabric Data Warehouse の natural CustomerId 列で PRIMARY KEY ENFORCED を宣言する。
+- id: b
+  text: DimCustomer で Region を直接上書きする SCD Type 1 を実装する。
+- id: c
+  text: Region を各 fact table row 内の自由記述に限定して保存し、DimCustomer を削除する。
+- id: d
+  text: surrogate key、有効日付、IsCurrent flag を持つ SCD Type 2 を DimCustomer に実装する。
+explanation:
+  correct: SCD Type 2 では以前の顧客行を終了し、新しい surrogate key と有効日付の範囲を持つ行を追加します。これで完全な履歴精度を保てます。
+  wrong:
+    a: Fabric Data Warehouse がサポートする制約は NOT ENFORCED のみです。Primary key は属性の履歴を追跡しません。
+    b: SCD Type 1 は履歴を上書きするため、Q1 と Q2 の売上も East に遡って移動します。
+    c: Fact table に説明的なテキストを重複させると、star schema の設計を損ない、不要にストレージを増やします。

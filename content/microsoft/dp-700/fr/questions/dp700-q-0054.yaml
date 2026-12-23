@@ -1,0 +1,27 @@
+id: dp700-q-0054
+exam: dp-700
+lang: fr
+scenario: Un pipeline de streaming ajoute des micro-lots à une table Delta Lakehouse toutes les cinq minutes. Après
+  plusieurs mois, la table contient 35 000 minuscules fichiers Parquet et les lectures Power BI Direct Lake sont
+  devenues nettement plus lentes.
+question: Quelle commande compacte directement les petits fichiers Parquet en fichiers plus volumineux, adaptés
+  aux scans, afin d’accélérer les lectures ?
+options:
+- id: a
+  text: VACUUM table_name RETAIN 0 HOURS
+- id: b
+  text: DESCRIBE DETAIL table_name
+- id: c
+  text: UPDATE STATISTICS table_name
+- id: d
+  text: OPTIMIZE table_name VORDER
+explanation:
+  correct: OPTIMIZE compacte les petits fichiers Parquet en fichiers plus grands. L’ajout de VORDER applique le
+    tri, l’encodage et la compression Parquet de Fabric optimisés pour la lecture, afin d’accélérer les scans SQL
+    et Direct Lake.
+  wrong:
+    a: VACUUM supprime les anciens fichiers obsolètes non référencés pour récupérer du stockage. Elle ne compacte
+      pas les petits fichiers actifs et n’accélère pas directement les lectures.
+    b: DESCRIBE DETAIL inspecte les métadonnées de table et le nombre de fichiers, sans modifier les fichiers physiques.
+    c: UPDATE STATISTICS actualise les statistiques de l’optimiseur de requêtes SQL plutôt que de compacter les
+      fichiers Delta Parquet.

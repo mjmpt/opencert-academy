@@ -1,0 +1,27 @@
+id: dp700-q-0037
+exam: dp-700
+lang: fr
+scenario: Un ingénieur des données termine la configuration d’un opérateur Filter et d’une destination Eventhouse
+  dans Eventstream en mode Edit. Il prépare également une tâche de streaming PySpark continu, testée dans un notebook,
+  pour son déploiement en production.
+question: Quelle paire d’actions met correctement les deux charges de streaming en production ?
+options:
+- id: a
+  text: Laisser Eventstream en mode brouillon et garder l’onglet du notebook interactif ouvert en permanence.
+- id: b
+  text: Supprimer le dossier de checkpoint avant chaque redémarrage et désactiver Enhanced capabilities.
+- id: c
+  text: Exporter Eventstream vers Git et omettre awaitTermination() pour que le pilote se termine rapidement.
+- id: d
+  text: Cliquer sur Publish dans Eventstream et déployer le flux PySpark continu comme Spark Job Definition en appelant
+    awaitTermination().
+explanation:
+  correct: Les transformations Eventstream restent inactives tant qu’elles ne sont pas publiées. Les tâches de streaming
+    Spark continues de production doivent être des Spark Job Definitions utilisant awaitTermination(), afin que
+    le pilote s’exécute de façon fiable et récupère à partir des checkpoints.
+  wrong:
+    a: Les modifications brouillon d’Eventstream ne traitent pas le trafic en direct, et les notebooks interactifs
+      expirent quand ils sont fermés.
+    b: La suppression des checkpoints fait perdre l’état des offsets, et la désactivation d’Enhanced capabilities
+      supprime les transformations avancées à plusieurs branches.
+    c: Sans awaitTermination(), le pilote de la tâche Spark se termine immédiatement avant le traitement des événements.

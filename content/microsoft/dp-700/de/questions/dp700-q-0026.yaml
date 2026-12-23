@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0026","exam":"dp-700","lang":"de",
+  "scenario":"Ein Finance-Team lädt eine Orders-Tabelle inkrementell mit WHERE UpdatedAt > @LastWatermark. Nach einer Compliance-Prüfung stellen Analysten fest, dass physisch aus der OLTP-Quelle gelöschte Aufträge weiterhin im Fabric Warehouse vorhanden sind.",
+  "question":"Welche Änderung erfasst physische Zeilenlöschungen bei einer inkrementellen Ladung zuverlässig?",
+  "options":[
+    {"id":"a","text":"Die Genauigkeit der Wasserzeichenspalte von DATETIME auf DATETIME2 erhöhen."},
+    {"id":"b","text":"Change Data Capture (CDC), Change Tracking oder Quellmarkierungen für Soft Deletes statt nur UpdatedAt verwenden."},
+    {"id":"c","text":"Dynamische Datenmaskierung für die OrderId-Spalte aktivieren."},
+    {"id":"d","text":"Das Ladeziel im Warehouse von einer Tabelle auf eine View mit ORDER BY ändern."}
+  ],
+  "explanation":{
+    "correct":"Eine Zeitstempelabfrage kann keine Zeilen liefern, die in der Quelle nicht mehr existieren. CDC, Change Tracking oder Soft-Delete-Markierungen geben Löschhinweise explizit aus, damit das Warehouse die Zeilen entfernt oder auslaufen lässt.",
+    "wrong":{
+      "a":"Eine höhere Zeitstempelgenauigkeit erkennt weiterhin keine Zeile, die physisch aus der Quelltabelle entfernt wurde.",
+      "c":"Dynamische Datenmaskierung verschleiert sichtbare Ergebnisse und synchronisiert keine Löschungen.",
+      "d":"Views fragen zugrunde liegende Zeilen ab und erfassen keine Löschungen in der Quelle."
+    }
+  }
+}

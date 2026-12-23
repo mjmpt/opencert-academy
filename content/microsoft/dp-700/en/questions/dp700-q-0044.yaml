@@ -1,0 +1,43 @@
+id: dp700-q-0044
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A capacity administrator sees a utilization spike above 100 percent on a shared F64 capacity and needs to identify the exact semantic models and notebooks driving background CU seconds during that 30-second window.
+question: Which view in the Microsoft Fabric Capacity Metrics app should the administrator open?
+options:
+- id: a
+  text: The Refresh history tab inside a single Lakehouse item.
+- id: b
+  text: The Workspace Git integration sync status pane.
+- id: c
+  text: The Spark Environment library management tab.
+- id: d
+  text: The Timepoint detail page explored from the Compute utilization chart.
+answer:
+- d
+explanation:
+  correct: Drilling into a peak bar on the Compute page opens the Timepoint detail view, listing interactive and background operations, workspace names, items, and smoothed CU seconds for that 30-second window.
+  wrong:
+    a: Refresh history shows status and duration for one semantic model, not cross-workspace CU consumption across a shared capacity.
+    b: Git integration tracks source control changes rather than CU consumption.
+    c: Spark Environment tabs manage libraries and runtime settings, not capacity utilization.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app
+  title: What is the Microsoft Fabric Capacity Metrics app? (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - capacity metrics app
+  - compute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

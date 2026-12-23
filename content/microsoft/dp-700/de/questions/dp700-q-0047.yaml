@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0047","exam":"dp-700","lang":"de",
+  "scenario":"Eine Copy-Aktivität in einer Pipeline schlägt wiederholt mit failureType UserError fehl. Nach einer Schemaänderung in der vorgelagerten Quelle fehlt eine Zielspalte. Die Pipeline wiederholt die Aktivität derzeit zehnmal mit jeweils 30 Sekunden Abstand.",
+  "question":"Wie sollte der Engineer mit diesem Fehler umgehen und den Pipeline-Entwurf anpassen?",
+  "options":[
+    {"id":"a","text":"Den Pipeline-Workspace in eine neue Fabric-Domäne verschieben."},
+    {"id":"b","text":"Die Zahl der Wiederholungen auf 25 erhöhen und den Abstand auf fünf Sekunden verkürzen."},
+    {"id":"c","text":"Skip incompatible rows ohne Protokollierung aktivieren, damit die Pipeline immer erfolgreich ist."},
+    {"id":"d","text":"Die Schemazuordnung korrigieren und automatische Wiederholungen auf vorübergehende SystemError- oder Drosselungsfehler beschränken."}
+  ],
+  "explanation":{
+    "correct":"Ein UserError wegen einer fehlenden Spalte ist deterministisch und tritt bei jeder Wiederholung auf. Die Zuordnung muss korrigiert werden. Begrenzte Wiederholungen sind für vorübergehende Fehler vorgesehen.",
+    "wrong":{
+      "a":"Domänen ordnen Zuständigkeit und Governance. Sie beheben keine Fehler in der Schemazuordnung.",
+      "b":"Zusätzliche Versuche bei einem deterministischen Schemafehler verbrauchen CU-Sekunden und verzögern Meldungen, ohne das Problem zu lösen.",
+      "c":"Nicht kompatible Zeilen ohne Protokollierung zu überspringen, verbirgt Datenverlust und behebt keine fehlende Spaltenzuordnung."
+    }
+  }
+}

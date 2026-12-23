@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0045",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Una actualización programada de Power BI semantic model falló cuatro veces seguidas durante la noche porque caducaron las credenciales de origen. El ingeniero renovó las credenciales por la mañana y quiere evitar que se omitan futuras ejecuciones.",
+  "question": "¿Qué debe comprobar y hacer el ingeniero en la configuración del semantic model después de actualizar las credenciales?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Eliminar y volver a crear el semantic model para restablecer la programación anterior."
+    },
+    {
+      "id": "b",
+      "text": "Cambiar el semantic model a DirectQuery para que nunca se comprueben las credenciales."
+    },
+    {
+      "id": "c",
+      "text": "Verificar si se deshabilitó automáticamente la actualización programada y volver a habilitarla explícitamente."
+    },
+    {
+      "id": "d",
+      "text": "Deshabilitar el filtro de retención de Monitor hub del espacio de trabajo."
+    }
+  ],
+  "explanation": {
+    "correct": "Power BI deshabilita automáticamente la actualización programada tras fallos consecutivos. Después de corregir las credenciales, hay que volver a habilitar explícitamente la programación y confirmar los contactos que recibirán avisos de fallo.",
+    "wrong": {
+      "a": "No es necesario volver a crear el semantic model; hacerlo puede romper las vinculaciones de informes y los permisos.",
+      "b": "DirectQuery también requiere credenciales de origen válidas y cambia el comportamiento de consulta y las características de rendimiento del modelo.",
+      "d": "Los filtros de Monitor hub solo controlan lo que ves en la interfaz; no vuelven a habilitar programaciones desactivadas."
+    }
+  }
+}

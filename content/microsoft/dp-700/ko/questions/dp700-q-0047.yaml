@@ -1,0 +1,20 @@
+id: dp700-q-0047
+exam: dp-700
+lang: ko
+scenario: 상위 원본 스키마가 변경되어 대상 열이 없다는 failureType UserError와 함께 pipeline Copy 활동이 반복해서 실패합니다. 현재 pipeline 정책은 활동을 30초 간격으로 10회 재시도합니다.
+question: 엔지니어는 이 오류를 어떻게 처리하고 pipeline 설계를 조정해야 합니까?
+options:
+- id: a
+  text: pipeline 작업 영역을 새 Fabric domain으로 이동합니다.
+- id: b
+  text: 재시도 횟수를 25회로 늘리고 간격을 5초로 줄입니다.
+- id: c
+  text: pipeline이 항상 성공하도록 기록 없이 호환되지 않는 행 건너뛰기를 사용합니다.
+- id: d
+  text: 스키마 매핑을 수정하고 자동 재시도는 일시적인 SystemError 또는 throttling 실패에만 사용합니다.
+explanation:
+  correct: 열이 없어 발생한 UserError는 결정적 오류이므로 재시도할 때마다 실패합니다. 매핑을 수정하고 일시적 오류에만 횟수가 제한된 재시도를 적용합니다.
+  wrong:
+    a: domain은 소유권과 거버넌스를 구성하며 스키마 매핑 오류는 수정하지 않습니다.
+    b: 결정적인 스키마 불일치에 재시도하면 오류가 해결되지 않고 CU 초를 낭비하며 알림이 늦어집니다.
+    c: 호환되지 않는 행을 조용히 건너뛰면 데이터 손실이 숨겨지고 열 매핑 오류도 해결되지 않습니다.

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0031",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un rivenditore archivia 30 TB di archivi di eventi CSV e Parquet grezzi in un bucket Amazon S3 che deve restare al suo posto per motivi di conformità. Gli ingegneri vogliono interrogare i dati da un Lakehouse Fabric senza copiare i file e in seguito rimuovere il collegamento in sicurezza.",
+  "question": "Dove dovrebbe essere creata la shortcut OneLake e che cosa accade ai file S3 se la shortcut viene eliminata?",
+  "options": [
+    {"id": "a", "text": "Creare la shortcut in Tables/; la sua eliminazione svuota definitivamente il bucket S3."},
+    {"id": "b", "text": "Creare la shortcut in Files/; la sua eliminazione rimuove solo il puntatore e lascia intatti i file S3."},
+    {"id": "c", "text": "Creare la shortcut in uno schema Warehouse; la sua eliminazione tronca l'archivio remoto."},
+    {"id": "d", "text": "Creare la shortcut in Files/; la sua eliminazione copia automaticamente tutti i 30 TB in Fabric."}
+  ],
+  "explanation": {
+    "correct": "Le cartelle CSV grezze e quelle Parquet non Delta appartengono a Files/; Tables/ è destinata a Delta valido o a cartelle di tabelle supportate. Eliminare una shortcut OneLake rimuove solo il collegamento simbolico e lascia intatti i dati di origine.",
+    "wrong": {
+      "a": "Tables/ si aspetta una struttura di tabella Delta o Iceberg e l'eliminazione di una shortcut non cancella mai i file S3 sottostanti.",
+      "c": "Le shortcut OneLake non possono essere eliminate per troncare bucket remoti e i file CSV grezzi appartengono a Lakehouse Files/.",
+      "d": "Eliminare una shortcut non avvia mai una copia fisica in Fabric."
+    }
+  }
+}

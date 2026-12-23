@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0008",
+  "exam": "dp-700",
+  "lang": "de",
+  "scenario": "Vier Ingenieure entwickeln getrennte Analysefunktionen in einem einzelnen Fabric-Entwicklungsworkspace, der mit dem main-Branch verbunden ist. Sie überschreiben immer wieder gegenseitig ihre noch nicht committeten Notebook-Änderungen, bevor Pull Requests geprüft wurden.",
+  "question": "Welche Workflow-Änderung isoliert die parallele Feature-Entwicklung am besten?",
+  "options": [
+    {"id": "a", "text": "Den Produktionsworkspace nacheinander direkt mit dem Feature-Branch jedes Ingenieurs verbinden."},
+    {"id": "b", "text": "Jeden Ingenieur aus einem Branch in einen isolierten Entwicklungsworkspace wechseln und die Änderungen per Pull Request zusammenführen lassen."},
+    {"id": "c", "text": "Die Git-Integration deaktivieren und Änderungen mit geplanten OneLake-Speicherberichten nachverfolgen."},
+    {"id": "d", "text": "Allen Ingenieuren Workspace Viewer gewähren, damit nicht committete Änderungen eingefroren bleiben."}
+  ],
+  "explanation": {
+    "correct": "Branch-out-Workflows isolieren jede Funktion in einem eigenen Git-Branch und Entwicklerworkspace. So können Änderungen vor der Pull-Request-Prüfung getestet und anschließend in den gemeinsamen main-Branch übernommen werden.",
+    "wrong": {
+      "a": "Wenn der Produktionsworkspace mit aktiven Feature-Branches verbunden ist, werden Live-Berichte ungeprüften Codeänderungen ausgesetzt.",
+      "c": "Speicherberichte messen nur Elementgrößen und bieten weder Versionsverlauf noch Merge-Kontrolle.",
+      "d": "Viewer können Notebooks weder bearbeiten noch committen. Das blockiert die Feature-Entwicklung vollständig."
+    }
+  }
+}

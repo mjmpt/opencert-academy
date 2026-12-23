@@ -1,0 +1,20 @@
+id: dp700-q-0032
+exam: dp-700
+lang: ko
+scenario: 회사에서 운영 Azure SQL Database를 실행하며 원본 데이터베이스에 부하를 거의 주지 않고 사용자 지정 ETL pipeline을 전혀 만들지 않으면서 OneLake에 지속 동기화되는 쿼리용 Delta Parquet 복제본을 원합니다.
+question: 이 요구 사항을 충족하는 Fabric 기능은 무엇입니까?
+options:
+- id: a
+  text: SQL 연결 문자열을 가리키는 Tables/ 아래 OneLake 바로 가기
+- id: b
+  text: 읽기 전용 SQL analytics endpoint가 있는 mirrored database 항목을 만드는 데이터베이스 mirroring
+- id: c
+  text: 전체 테이블 덮어쓰기를 주 1회 수행하는 Dataflow Gen2
+- id: d
+  text: 데이터베이스 행이 포함된 Fabric Git 통합 커밋
+explanation:
+  correct: Fabric database mirroring은 사용자 지정 ETL pipeline 없이 Azure SQL Database와 같은 운영 데이터베이스를 관리형 Delta 테이블로 OneLake에 연속 복제하고 읽기 전용 SQL analytics endpoint를 제공합니다.
+  wrong:
+    a: 바로 가기는 개체 또는 Delta 테이블 저장소를 가상화하며 운영 Azure SQL 데이터베이스를 가리키지 않습니다.
+    c: 주간 전체 덮어쓰기는 데이터를 오래된 상태로 만들고 추출 부하를 높이며 지연이 낮은 지속 복제를 제공하지 않습니다.
+    d: Git 통합은 정의와 스키마를 추적할 뿐 데이터베이스 행은 추적하지 않습니다.

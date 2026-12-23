@@ -1,0 +1,28 @@
+id: dp700-q-0020
+exam: dp-700
+lang: fr
+scenario: Un fournisseur dépose chaque jour un seul fichier Parquet d’expédition dans Azure Blob Storage, à une
+  heure imprévisible entre 01:00 UTC et 05:00 UTC. Un pipeline Fabric s’exécute actuellement toutes les 10 minutes,
+  toute la journée, uniquement pour vérifier si le fichier est arrivé. Les exécutions vides gaspillent des unités
+  de capacité.
+question: Quelle conception d’automatisation élimine les exécutions de vérification vides tout en ingérant rapidement
+  le fichier à son arrivée ?
+options:
+- id: a
+  text: Modifier le calendrier du pipeline pour qu’il s’exécute toutes les 2 minutes au lieu de toutes les 10 minutes.
+- id: b
+  text: Configurer un déclencheur de stockage basé sur les événements BlobCreated et transmettre le chemin et le
+    nom du fichier comme paramètres.
+- id: c
+  text: Désactiver le calendrier du pipeline et compter sur l’actualisation du rapport de stockage OneLake.
+- id: d
+  text: Affecter l’espace de travail à un pool Spark de démarrage personnalisé sans mise en pause automatique.
+explanation:
+  correct: Un déclencheur de stockage basé sur les événements se lance uniquement lorsqu’un événement de création
+    de fichier correspondant survient. Il élimine les vérifications à vide et transmet les métadonnées exactes du
+    fichier aux paramètres du pipeline.
+  wrong:
+    a: Une vérification plus fréquente augmente le nombre d’exécutions de pipeline vides et la consommation de capacité.
+    c: Le rapport de stockage OneLake mesure uniquement la taille des éléments. Il ne peut pas déclencher des pipelines
+      d’ingestion.
+    d: Maintenir un pool Spark actif augmente le coût de calcul inactif et ne détecte pas l’arrivée des fichiers.

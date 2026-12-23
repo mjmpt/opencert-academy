@@ -1,0 +1,20 @@
+id: dp700-q-0007
+exam: dp-700
+lang: ja
+scenario: 開発者が Fabric Lakehouse テーブルから 200 万行を誤って削除しました。マネージャーは、失われた行を復元するために、ワークスペースの最新 Git commit を元に戻すようチームに依頼しました。
+question: Git commit を元に戻しても、削除済みの Lakehouse 行が復元されないのはなぜですか？
+options:
+- id: a
+  text: Git integration は GitHub Enterprise に接続されたワークスペースだけを同期する。
+- id: b
+  text: Git integration が追跡するのは項目定義とスキーマであり、Lakehouse や Warehouse のテーブル データではない。
+- id: c
+  text: Commit を元に戻す前に、ワークスペースの既定 Environment を変更する必要がある。
+- id: d
+  text: Deployment rule が有効な場合に限り、Fabric はテーブル行を Git に保存する。
+explanation:
+  correct: Fabric Git integration はメタデータ、コード、スキーマ定義をリポジトリに同期します。テーブル行と生ファイルは OneLake に残るため、Delta time travel またはバックアップで復旧する必要があります。
+  wrong:
+    a: Azure DevOps と GitHub の両方に対応していますが、どちらも OneLake のテーブル行を保存しません。
+    c: Environment の既定値は Spark ランタイム設定を制御し、Git がデータを保存する方法には影響しません。
+    d: Deployment rule はパイプライン内の環境参照を切り替えるもので、テーブル行を Git にコミットすることはありません。

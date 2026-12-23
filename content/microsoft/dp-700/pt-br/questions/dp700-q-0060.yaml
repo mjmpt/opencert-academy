@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0060",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um dispatcher executa uma consulta KQL em um Real-Time Dashboard que une uma tabela VehicleTelemetry de bilhões de linhas à esquerda com uma pequena tabela FleetRegistry de 5.000 linhas à direita. O filtro EventTime é aplicado depois do join, e a consulta frequentemente gera E_LOW_MEMORY_CONDITION.",
+  "question": "Que reescrita resolve melhor o gargalo de memória?",
+  "options": [
+    {"id": "a", "text": "Substituir o filtro EventTime por uma busca de texto com curinga inicial em todas as colunas."},
+    {"id": "b", "text": "Filtrar VehicleTelemetry primeiro por EventTime, projetar somente as colunas necessárias e colocar a menor tabela FleetRegistry à esquerda do join."},
+    {"id": "c", "text": "Aumentar a retenção hot cache de 14 para 365 dias sem alterar a consulta."},
+    {"id": "d", "text": "Executar SELECT * por uma consulta T-SQL com WHERE YEAR(EventTime) = 2026."}
+  ],
+  "explanation": {
+    "correct": "KQL poda extents quando o filtro EventTime aparece primeiro e cria a tabela hash em memória a partir do lado esquerdo do join. Filtrar antes, projetar apenas as colunas necessárias e colocar a dimensão menor à esquerda reduz significativamente o uso de memória.",
+    "wrong": {
+      "a": "Buscas com curinga inicial impedem o uso de índices e forçam varreduras completas de texto, que são caras.",
+      "c": "Ampliar hot cache aumenta o consumo e o custo de SSD, mas não corrige um plano de join KQL ineficiente em memória.",
+      "d": "SELECT * e o filtro T-SQL não SARGable YEAR() aumentam a E/S e impedem a eliminação de row groups."
+    }
+  }
+}

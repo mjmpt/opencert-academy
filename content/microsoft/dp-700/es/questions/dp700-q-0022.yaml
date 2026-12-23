@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0022",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un pipeline de Fabric debe recibir una cadena batchDate constante que un pipeline principal proporciona al iniciarlo y, por separado, acumular una lista de nombres de tablas fallidas que se actualiza dinámicamente durante la ejecución de un bucle.",
+  "question": "¿Cómo debería guardar el ingeniero batchDate y la lista de nombres de tablas fallidas en el pipeline?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Guardar ambos como parámetros del pipeline, porque Set variable puede modificarlos."
+    },
+    {
+      "id": "b",
+      "text": "Definir batchDate como parámetro del pipeline y la lista de tablas fallidas como variable del pipeline, que se actualiza durante la ejecución."
+    },
+    {
+      "id": "c",
+      "text": "Codificar batchDate en cada actividad Copy y escribir las tablas fallidas en una etiqueta de confidencialidad."
+    },
+    {
+      "id": "d",
+      "text": "Guardar ambos como variables del pipeline y configurar el pipeline principal para pasar variables."
+    }
+  ],
+  "explanation": {
+    "correct": "Los parámetros de pipeline son entradas inmutables suministradas al inicio de la ejecución, como batchDate. Las variables de pipeline guardan estado de runtime mutable, que se actualiza con Set variable o Append variable.",
+    "wrong": {
+      "a": "Los parámetros del pipeline no se pueden modificar durante la ejecución.",
+      "c": "Las etiquetas de confidencialidad clasifican los activos y no registran listas dinámicas de fallos de runtime.",
+      "d": "Los pipelines principales pasan valores a parámetros, no a las variables internas del pipeline."
+    }
+  }
+}

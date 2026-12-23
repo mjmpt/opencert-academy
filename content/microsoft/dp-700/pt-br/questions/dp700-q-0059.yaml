@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0059",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma equipe Fabric Data Warehouse suspeita que uma consulta moderadamente lenta, executada 15.000 vezes por dia, consome mais computação total do que uma consulta executiva grande, executada uma vez a cada 30 dias.",
+  "question": "Que visualização Query Insights identifica melhor essas instruções T-SQL repetidas de grande impacto?",
+  "options": [
+    {"id": "a", "text": "queryinsights.frequently_run_queries"},
+    {"id": "b", "text": "sys.database_triggers"},
+    {"id": "c", "text": "EventStreamErrorMetrics"},
+    {"id": "d", "text": "SparkMonitoringLogs"}
+  ],
+  "explanation": {
+    "correct": "queryinsights.frequently_run_queries agrega contagens e durações de execução na janela histórica de 30 dias. Ela revela consultas repetidas em que pequenas economias reduzem bastante o total de CU.",
+    "wrong": {
+      "b": "sys.database_triggers não registra contagens históricas de execução de consulta nem consumo de computação.",
+      "c": "EventStreamErrorMetrics registra erros operacionais Eventstream, não consultas T-SQL Warehouse.",
+      "d": "SparkMonitoringLogs registra cargas Apache Spark, não consultas T-SQL Fabric Data Warehouse."
+    }
+  }
+}

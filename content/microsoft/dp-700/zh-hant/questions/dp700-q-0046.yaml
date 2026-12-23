@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0046",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "倉庫物流團隊透過 Fabric Eventstream 傳送冷凍櫃溫度。營運人員只想在冷凍櫃溫度連續 10 分鐘高於 -15 攝氏度時收到 Microsoft Teams 通知，並自動執行 Fabric pipeline。",
+  "question": "團隊應設定哪項功能，而無需編寫自定義輪詢服務？",
+  "options": [
+    {
+      "id": "a",
+      "text": "連線到 Live 模式 Eventstream 的 Fabric Activator 規則，並設定持續時間條件"
+    },
+    {
+      "id": "b",
+      "text": "計劃語意模型刷新失敗通知郵件"
+    },
+    {
+      "id": "c",
+      "text": "夜間批處理pipeline中的靜態 Copy 活動超時閾值"
+    },
+    {
+      "id": "d",
+      "text": "Fabric Capacity Metrics 應用中 Throttling 選項卡的警報規則"
+    }
+  ],
+  "explanation": {
+    "correct": "Fabric Activator 會以 Live 模式監控 Eventstream 中的流式資料，評估帶狀態的持續時間規則以避免噪聲，還能發送 Teams 訊息或自動觸發 Fabric pipeline。",
+    "wrong": {
+      "b": "語意模型刷新通知僅針對計劃 BI 刷新失敗，不響應流式傳感器條件。",
+      "c": "Copy 活動超時用於批次複製時長限制，不處理實時傳感器流。",
+      "d": "Capacity Metrics 應用跟蹤 CU 利用率，不提供原生資料閾值警報或pipeline觸發。"
+    }
+  }
+}
