@@ -17,6 +17,7 @@
 {{range .Alternates}}<link rel="alternate" hreflang="{{htmllang .}}" href="/{{.}}{{$.Path}}">
 {{end}}{{if .Static}}<script src="{{asset (print "ui-" .Lang ".js")}}" defer></script>{{end}}
 <script src="{{asset "app.js"}}" defer></script>
+{{if .D.lesson}}{{if .D.lesson.HasInteractive}}<script src="{{asset "learn.js"}}" defer></script>{{end}}{{end}}
 {{if .Static}}{{if .D.lesson}}<script src="{{asset (print "outline-" .Lang "-" .D.exam.ID ".js")}}" defer></script>{{end}}
 <script src="{{asset "static.js"}}" defer></script>
 {{end}}</head>

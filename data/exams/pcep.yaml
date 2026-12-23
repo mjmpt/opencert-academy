@@ -1,6 +1,7 @@
 # Python Institute (OpenEDG), exam PCEP-30-03. Facts read on 2026-12-05 from pythoninstitute.org/pcep and pythoninstitute.org/pcep-exam-syllabus.
 exams:
   - id: pcep
+    archetype: dev-code
     vendor: Python Institute (OpenEDG)
     name: "PCEP: Certified Entry-Level Python Programmer"
     code: PCEP-30-03

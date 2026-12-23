@@ -37,7 +37,7 @@
     {{end}}
   </details>
 
-  <article class="lesson">
+  <article class="lesson"{{with $l.Archetype}} data-archetype="{{.}}"{{else}}{{with $e.Archetype}} data-archetype="{{.}}"{{end}}{{end}}>
     <header class="lhead">
       {{if $m}}<p class="eyebrow">{{.T "course.module"}} {{$m.Number}} · {{if $local}}{{$.D.section.Domain.Name}}{{else}}{{$m.Name}}{{end}}</p>{{end}}
       <h1{{if .D.fallback}} lang="en" dir="ltr"{{end}}>{{$l.Title}}</h1>

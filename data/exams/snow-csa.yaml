@@ -2,6 +2,7 @@
 # Only domain and sub-topic titles are stored here, shortened. Lessons explain the platform in our own words from ServiceNow documentation.
 exams:
   - id: snow-csa
+    archetype: cloud-ops
     vendor: ServiceNow
     name: "Certified System Administrator (CSA)"
     code: CSA

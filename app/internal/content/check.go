@@ -9,6 +9,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"path"
 	"regexp"
 	"sort"
 	"strconv"
@@ -194,8 +195,43 @@ func (lib *Library) Check() []Problem {
 		}
 	}
 
+	for _, e := range lib.Registry.Exams {
+		if e.Archetype != "" && !ValidArchetypes[e.Archetype] {
+			add("data/exams/"+e.ID+".yaml", "exam %q has unknown archetype %q", e.ID, e.Archetype)
+		}
+	}
+
+	const maxRasterBytes = 40 * 1024 // 40 KB cap per WebP/AVIF to protect GitHub Pages 1 GB budget
+	const maxVectorBytes = 25 * 1024 // 25 KB cap per SVG/JSON asset
+	for _, a := range lib.Assets {
+		ext := strings.ToLower(path.Ext(a.Name))
+		switch ext {
+		case ".webp", ".avif":
+			if len(a.Data) > maxRasterBytes {
+				add(a.Path, "raster asset is %d bytes (max %d bytes for Pages budget)", len(a.Data), maxRasterBytes)
+			}
+		case ".svg", ".json":
+			if len(a.Data) > maxVectorBytes {
+				add(a.Path, "vector/data asset is %d bytes (max %d bytes for Pages budget)", len(a.Data), maxVectorBytes)
+			}
+		default:
+			add(a.Path, "unsupported course asset format %q (use .avif, .webp, .svg or .json; raw PNG/JPG/video are blocked)", ext)
+		}
+	}
+
 	for _, l := range lib.Lessons {
 		common(l.Path, "lesson", l.ID, l.Exam, l.ExamVersion, l.Lang, l.Status, l.Origin, l.ObjectiveIDs, l.Sources, l.Review)
+		if l.Archetype != "" && !ValidArchetypes[l.Archetype] {
+			add(l.Path, "unknown lesson archetype %q", l.Archetype)
+		}
+		for _, wp := range l.WidgetProblems {
+			add(l.Path, "%s", wp)
+		}
+		for _, ref := range l.FigureRefs {
+			if _, ok := lib.CourseAssetByURL(ref); !ok {
+				add(l.Path, "oca-figure references missing course asset %q", ref)
+			}
+		}
 		if strings.TrimSpace(l.Title) == "" {
 			add(l.Path, "missing title")
 		}

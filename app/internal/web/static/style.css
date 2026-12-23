@@ -1480,3 +1480,116 @@ form.quiz > .qbar { position: sticky; top: 63px; z-index: 30; background: var(--
 .burst-bit { position: absolute; width: 7px; height: 7px; border-radius: 50%; pointer-events: none; animation: burst-out .75s ease-out forwards; z-index: 3; }
 .readbar { transition: width .12s linear; }
 @media (prefers-reduced-motion: reduce) { .try-opt.is-wrong, .try-opt.is-right, .kq.checked.is-right label.right, .kq.checked.is-wrong label:has(> input:checked) { animation: none !important; } }
+
+/* ---------- learning experience enhancements: archetypes, callouts, walkthroughs, interactive labs ---------- */
+.lesson[data-archetype="cloud-ops"] .eyebrow { color: var(--brand); }
+.lesson[data-archetype="systems-cli"] .eyebrow { color: var(--tone-2); }
+.lesson[data-archetype="net-sec"] .eyebrow { color: var(--accent); }
+.lesson[data-archetype="dev-code"] .eyebrow { color: var(--tone-3); }
+.lesson[data-archetype="data-ai"] .eyebrow { color: var(--tone-4); }
+.lesson[data-archetype="gov-mgmt"] .eyebrow { color: var(--ok); }
+
+.callout-warn { border-radius: var(--r-lg); padding: 18px 22px; margin: 1.4em 0; background: var(--err-bg); border: 1px solid color-mix(in srgb, var(--err) 35%, var(--line)); }
+.callout-warn h2, .callout-warn h3 { margin-top: .1em; color: var(--err); }
+.callout-kicker { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 .45em; opacity: .85; }
+
+.oca-predict { margin: 1.3em 0; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--surface); padding: 12px 16px; }
+.oca-predict summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+.oca-predict-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+
+.oca-widget { margin: 1.6em 0; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.oca-whead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; background: var(--band); border-bottom: 1px solid var(--line); }
+.oca-wbadge { font-family: var(--mono); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--brand); background: var(--brand-soft); border-radius: 99px; padding: .2em .7em; }
+.oca-wtitle { font-size: .96rem; color: var(--ink); }
+.oca-wprompt { margin: 0; padding: 12px 16px 0; color: var(--ink-2); font-size: .93rem; }
+.oca-stage, .oca-lab-stage { padding: 14px 16px; }
+
+.oca-tm { margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface-2); font-size: .78rem; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+.oca-cap { color: var(--ink-2); font-weight: 500; }
+.oca-tm-note { font-size: .73rem; color: var(--muted); }
+.oca-figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+
+.oca-wctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.oca-wcount { margin-inline-start: auto; font-family: var(--mono); font-size: .76rem; color: var(--muted); }
+.oca-wprog { display: block; width: 100%; height: 6px; margin-top: 10px; accent-color: var(--brand); }
+.oca-wnote { margin-top: 10px; padding: 10px 14px; border-radius: var(--r-sm); background: var(--brand-soft); border: 1px solid color-mix(in srgb, var(--brand) 25%, var(--line)); font-size: .9rem; color: var(--ink); }
+.oca-steps-text { padding: 0 16px 12px; font-size: .84rem; color: var(--muted); }
+.oca-steps-text summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.oca-steps-text ol { margin: 8px 0 0; padding-inline-start: 20px; }
+
+/* Simulated platform portal frame */
+.oca-portal { border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; background: var(--paper); }
+.oca-pbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; background: var(--hero-bg); color: var(--hero-ink); font-size: .78rem; }
+.oca-pdots { display: inline-flex; gap: 5px; }
+.oca-pdots i { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--hero-line); }
+.oca-penv { font-family: var(--mono); font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--hero-surface); color: var(--hero-accent); border: 1px solid var(--hero-line); }
+.oca-purl { font-family: var(--mono); font-size: .74rem; padding: 3px 8px; border-radius: 6px; background: var(--hero-surface); color: var(--hero-ink); flex: 1; min-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oca-pbody { display: grid; grid-template-columns: 185px minmax(0, 1fr); min-height: 190px; }
+@media (max-width: 640px) { .oca-pbody { grid-template-columns: 1fr; } }
+.oca-pnav { background: var(--surface-2); border-inline-end: 1px solid var(--line); padding: 10px; font-size: .8rem; }
+.oca-pfilter { font-family: var(--mono); font-size: .74rem; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); margin-bottom: 8px; }
+.oca-pnav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.oca-pnav li { padding: 5px 8px; border-radius: 6px; color: var(--ink-2); }
+.oca-pnav li.is-active { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
+.oca-pmain { padding: 12px 14px; min-width: 0; }
+.oca-pcrumb { margin: 0 0 6px; font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+.oca-phead { margin: 0 0 8px; font-weight: 700; font-size: .95rem; color: var(--ink); }
+.oca-ptable { width: 100%; border-collapse: collapse; font-size: .82rem; margin: 0; }
+.oca-ptable th, .oca-ptable td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: start; }
+.oca-ptable tr.is-hi { background: var(--warn-bg); font-weight: 600; }
+.oca-pcode { margin: 8px 0 0; padding: 10px; border-radius: 6px; background: var(--code-bg); color: var(--code-ink); font-family: var(--mono); font-size: .78rem; overflow-x: auto; }
+.oca-pcallout { margin: 8px 0 0; padding: 6px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-ink); font-size: .82rem; font-weight: 500; }
+.is-hi { outline: 2px solid var(--warn); outline-offset: 1px; }
+
+/* Animated flow schematic */
+.oca-fgrid { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; border-radius: var(--r); background: var(--band); border: 1px solid var(--line); }
+.oca-fnode { flex: 1 1 120px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface); border: 2px solid var(--line-2); display: flex; flex-direction: column; gap: 3px; transition: border-color .2s, background-color .2s; }
+.oca-fnode.is-active { border-color: var(--brand); background: var(--brand-soft); }
+.oca-frole { font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.oca-flabel { font-size: .86rem; color: var(--ink); }
+.oca-fstate { font-family: var(--mono); font-size: .72rem; color: var(--brand); }
+.oca-farrow { display: flex; flex-direction: column; align-items: center; font-family: var(--mono); font-size: .75rem; color: var(--muted); padding: 0 2px; }
+.oca-farrow.is-active { color: var(--brand); font-weight: 700; }
+.oca-fbadge { margin: 10px 0 0; padding: 6px 10px; border-radius: 6px; background: var(--ok-bg); color: var(--ok); font-family: var(--mono); font-size: .78rem; font-weight: 600; }
+
+/* Guided interactive terminal */
+.oca-ltasks { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.oca-ltask { display: flex; align-items: baseline; gap: 8px; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); font-size: .85rem; }
+.oca-ltask.is-cur { border-color: var(--brand); background: var(--brand-soft); }
+.oca-ltask.is-done { border-color: var(--ok); background: var(--ok-bg); }
+.oca-ltask-num { font-family: var(--mono); font-size: .74rem; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.oca-term { border-radius: var(--r); overflow: hidden; background: var(--hero-bg); color: var(--hero-ink); border: 1px solid var(--line-2); }
+.oca-term-out { padding: 12px; max-height: 240px; overflow-y: auto; font-family: var(--mono); font-size: .8rem; line-height: 1.45; }
+.oca-tline { margin: 0 0 6px; white-space: pre-wrap; word-break: break-word; background: none; border: 0; padding: 0; color: inherit; font: inherit; }
+.oca-tline.is-sys { color: var(--hero-muted); }
+.oca-tline.is-cmd { color: var(--hero-accent); font-weight: 600; }
+.oca-tline.is-ok { color: #86efac; }
+.oca-tline.is-err { color: #fca5a5; }
+.oca-term-form { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--hero-surface); border-top: 1px solid var(--hero-line); }
+.oca-term-prompt { font-family: var(--mono); font-size: .8rem; color: var(--hero-accent); white-space: nowrap; }
+.oca-term-in { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--hero-ink); font-family: var(--mono); font-size: .84rem; padding: 4px; }
+.oca-term-in:focus { outline: 1px solid var(--hero-accent); border-radius: 4px; }
+
+/* Code workbench & diagnostics */
+.oca-code-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.oca-code-lang { font-family: var(--mono); font-size: .74rem; font-weight: 700; color: var(--brand); }
+.oca-code-in { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: .84rem; line-height: 1.5; padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid var(--line-2); background: var(--code-bg); color: var(--code-ink); resize: vertical; }
+.oca-code-out, .oca-preqs, .oca-bfeed { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.oca-diag { padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); font-size: .84rem; }
+.oca-diag p { margin: 4px 0 0; }
+.oca-diag.is-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ink); }
+.oca-diag.is-err { background: var(--err-bg); border-color: var(--err); color: var(--ink); }
+.oca-diag.is-sys { background: var(--brand-soft); border-color: var(--brand); color: var(--ink); }
+.is-allow { color: var(--ok); font-weight: 700; font-family: var(--mono); }
+.is-deny { color: var(--err); font-weight: 700; font-family: var(--mono); }
+
+/* Subnet & branching */
+.oca-subnet { display: flex; flex-direction: column; gap: 10px; }
+.oca-subnet-cidr { margin: 0; font-family: var(--mono); font-weight: 700; color: var(--brand); }
+.oca-srow { display: grid; grid-template-columns: minmax(140px, 210px) minmax(140px, 220px) 1fr; gap: 8px; align-items: center; font-size: .86rem; }
+@media (max-width: 640px) { .oca-srow { grid-template-columns: 1fr; } }
+.oca-smsg.is-ok { color: var(--ok); }
+.oca-smsg.is-err { color: var(--err); }
+.oca-bprompt { margin: 0 0 10px; font-weight: 600; color: var(--ink); }
+.oca-bchoices { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .oca-fnode { transition: none; } }

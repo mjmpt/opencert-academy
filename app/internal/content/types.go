@@ -61,6 +61,9 @@ type Exam struct {
 	// Practice holds the numbers the simulation uses. Values the vendor does
 	// not publish are close estimates, listed in Practice.Estimated.
 	Practice Practice `yaml:"practice"`
+	// Archetype selects the course's pedagogical profile (cloud-ops,
+	// systems-cli, net-sec, dev-code, data-ai, gov-mgmt).
+	Archetype string `yaml:"archetype"`
 }
 
 // Practice describes how a simulation of the exam is sized and scored.
@@ -194,10 +197,23 @@ type Lesson struct {
 	Sources      []Source `yaml:"sources"`
 	Review       Review   `yaml:"review"`
 	Status       string   `yaml:"status"`
+	Archetype    string   `yaml:"archetype"`
 
-	Path    string        `yaml:"-"`
-	HTML    template.HTML `yaml:"-"`
-	Minutes int           `yaml:"-"` // estimated reading time
+	Path           string        `yaml:"-"`
+	HTML           template.HTML `yaml:"-"`
+	Minutes        int           `yaml:"-"` // estimated reading time
+	HasInteractive bool          `yaml:"-"` // embeds walkthrough or lab widget
+	FigureRefs     []string      `yaml:"-"` // /static/course/... paths referenced
+	WidgetProblems []string      `yaml:"-"` // schema or attribution issues checked by lib.Check
+}
+
+// CourseAsset is one shared media or data file under content/<vendor>/<exam>/assets/.
+// Exported once per exam under /static/course/<exam>/<name> and shared across all languages.
+type CourseAsset struct {
+	Exam string
+	Name string
+	Path string
+	Data []byte
 }
 
 type Option struct {

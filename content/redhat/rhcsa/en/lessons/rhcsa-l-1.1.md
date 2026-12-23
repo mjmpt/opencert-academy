@@ -22,87 +22,178 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief 02:00 Production Outage Brief
+A nightly cron job exits with a non-zero status and leaves no summary email. You log into the Linux server over SSH with no GUI and must reconstruct what failed from `/var/log/nightly.log`: separate normal output from errors, chain read-only filters to count failures, and extract matching lines cleanly without modifying the original log file.
+:::
 
-At 02:00 a cron-fired script dies silently. The on call administrator opens a shell on the server and must reconstruct what ran: which lines went to the error file, what the last successful stage printed, and whether a configuration line matches a pattern. There is no graphical editor and no time to install tools. The work is pure shell craft: redirect streams deliberately, pipe stages together, and search text with patterns precise enough to separate the one relevant line from ten thousand log lines.
+## How standard streams and redirection order work
 
-## What you need to know
+Every Linux process starts with three standard file descriptors: **stdin (`0`)** for input, **stdout (`1`)** for normal output, and **stderr (`2`)** for diagnostics and errors. Bash redirection operators rewire those descriptors before the command executes.
 
-### Redirect each stream on purpose
+- `>` points stdout to a file and **truncates** any existing contents first.
+- `>>` points stdout to a file and **appends** to the end without wiping prior lines.
+- `2>` sends stderr to a separate error file.
+- `>out.log 2>&1` redirects stdout to `out.log` first, then duplicates fd 2 to wherever fd 1 currently points (also `out.log`).
 
-Every command has three standard streams: stdin (0), stdout (1), and stderr (2). Redirection operators attach them to files or to each other. The greater-than sign truncates a file and sends stdout there. Double greater-than appends. The 2> operator captures errors separately, which is how the administrator kept the nightly script failure instead of losing it. The 2>&1 form sends errors to wherever stdout currently points, commonly a log file. Order matters: command >out.log 2>&1 sends both streams to the file, while command 2>&1 >out.log sends errors to the terminal and output to the file. Misordered redirection is a classic silent failure.
+Order is evaluated left to right by the shell. Writing `command 2>&1 >out.log` duplicates stderr onto the original terminal stdout *before* stdout moves to `out.log`, which sends errors to the terminal instead of the file.
 
-Judge a redirection by what lands in each file afterwards. If errors vanish, the streams were wired wrong.
+```oca-walkthrough
+{
+  "id": "rhcsa-l-1-1-streams",
+  "mode": "flow",
+  "platform": "Bash Shell (Red Hat Enterprise Linux)",
+  "title": "How Bash wires file descriptors in a redirected pipeline",
+  "caption": "Step-by-step data flow from file input through grep, stdout/stderr separation, and downstream pipe filters.",
+  "trademark": "Illustrative shell flow schematic. Red Hat and Red Hat Enterprise Linux are trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "nodes": [
+    { "id": "log", "role": "Input file", "label": "/var/log/nightly.log" },
+    { "id": "grep", "role": "Filter stage", "label": "grep -n -i \"error\"" },
+    { "id": "pipe", "role": "Pipe |", "label": "stdout (fd 1) -> stdin (fd 0)" },
+    { "id": "head", "role": "Sink stage", "label": "head -n 20 > /tmp/out.txt" }
+  ],
+  "edges": [
+    { "from": "log", "to": "grep", "label": "read lines" },
+    { "from": "grep", "to": "pipe", "label": "fd 1 only" },
+    { "from": "pipe", "to": "head", "label": "filtered stream" }
+  ],
+  "steps": [
+    {
+      "label": "1. Read log input without modifying it",
+      "note": "grep opens /var/log/nightly.log read-only and scans line by line.",
+      "activeNodes": ["log", "grep"],
+      "activeEdge": "log->grep",
+      "states": { "log": "read-only", "grep": "scanning" },
+      "badge": "fd 0/file -> grep pattern engine"
+    },
+    {
+      "label": "2. Pipe carries stdout (fd 1) only",
+      "note": "Matched lines travel through the pipe. Errors on stderr (fd 2) bypass the pipe unless redirected with 2>&1.",
+      "activeNodes": ["grep", "pipe"],
+      "activeEdge": "grep->pipe",
+      "states": { "grep": "matches on fd 1", "pipe": "streaming" },
+      "badge": "fd 1 -> pipe | fd 2 stays on terminal unless redirected"
+    },
+    {
+      "label": "3. Truncate or append destination file",
+      "note": "head takes the first 20 lines and > writes them to /tmp/out.txt (creating or truncating /tmp/out.txt before execution).",
+      "activeNodes": ["pipe", "head"],
+      "activeEdge": "pipe->head",
+      "states": { "head": "writing 20 lines" },
+      "badge": "End state: /tmp/out.txt holds evidence; original log untouched"
+    }
+  ]
+}
+```
 
-### Pipes compose small tools into pipelines
+## Composing verifiable pipelines and precise `grep` patterns
 
-A pipe connects the stdout of one command to the stdin of the next, so filters chain without intermediate files. Text flows through stages such as grep, sort, uniq, head, and wc, each doing one job. The exit status of a pipeline is the status of its last command unless pipefail is set, which surprises administrators whose middle stage failed silently. Building pipelines from trivially verifiable stages, checking counts between stages, is faster and safer than writing one opaque compound command under pressure.
+A pipe (`|`) connects the stdout of the left command to the stdin of the right command so small utilities (`grep`, `sort`, `uniq`, `head`, `tail`, `wc`) compose without temporary files. By default, a pipeline returns the exit status of its **last** command. If an earlier filter fails or matches zero lines, the final stage can still exit `0` unless `set -o pipefail` is active. Checking intermediate counts with `wc -l` catches empty stages immediately.
 
-Verify pipelines stage by stage with counts. A pipeline whose middle stage produced nothing has failed, whatever the final exit code says.
+### Anchors, classes, and quoting
 
-### grep patterns must match intent, not hope
+`grep` searches line by line. Use `-F` for fixed literal strings, `-i` for case-insensitive matching, `-v` to invert matches, `-n` for line numbers, `-c` for match counts, and `-E` for extended regular expressions:
 
-grep searches text line by line for patterns. Fixed strings suit literal searches. Regular expressions suit structure: anchored patterns with ^ and $ match line starts and ends, character classes narrow the search, and counted repetition finds formats such as dates or error codes. Options such as i for case-insensitive, v for inverted match, c for count, and n for line numbers turn grep into an evidence tool. The administrator searching logs for failed logins needs a pattern for the failure wording, not a vague keyword that matches every login line in the file.
+- `^` and `$` anchor matches to the start or end of a line.
+- Character classes such as `[0-9]+` or `[A-Z][a-z]+` match structured timestamps and codes.
+- **Single quotes (`'...'`)** protect regex metacharacters from Bash expansion. **Double quotes (`"..."`)** preserve spaces while still expanding `$VAR` and command substitutions. Unquoted globs (`*`, `?`, `[...]`) expand against filenames in the current directory before `grep` ever sees them.
 
-Test patterns on a minority sample first. A pattern that matches everything or nothing has not been understood yet.
+:::predict Predict before running: what does `run_job 2>&1 > /tmp/job.log` write to `/tmp/job.log`?
+Only stdout goes to `/tmp/job.log`. Because Bash processes redirections left to right, `2>&1` copies fd 1 while fd 1 still points to your terminal, and only then redirects fd 1 to `/tmp/job.log`. To send both streams to the file, write `run_job > /tmp/job.log 2>&1`.
+:::
 
-### Quoting protects patterns and filenames
+## Hands-on terminal lab: investigate `/var/log/nightly.log`
 
-The shell expands globs, variables, and command substitutions before a command sees its arguments. Single quotes preserve text literally, which is what regular expressions usually need so the shell does not reinterpret metacharacters. Double quotes allow variable expansion while protecting spaces. Filenames with spaces need quoting or escaping or the shell splits them into two arguments. Redirection targets are created or truncated by the shell before the command runs, so a mistyped output path can destroy the evidence file the command meant to read. Deliberate quoting is not pedantry. It is how the intended bytes reach the intended program.
+Type real shell commands directly in the browser terminal below (nothing is installed on your machine). Use `ls` or `cat /var/log/nightly.log` to inspect the sample log, then complete all three diagnostic tasks.
 
-When output surprises you, suspect expansion first. Echo the exact arguments with set -x or printf before blaming the tool.
+```oca-lab
+{
+  "id": "rhcsa-l-1-1-term",
+  "type": "terminal",
+  "title": "Linux shell redirection, grep, and pipeline practice",
+  "prompt": "Complete all three read-only log analysis and redirection tasks using standard Bash and grep syntax.",
+  "trademark": "Browser-based shell practice simulator. Red Hat and Red Hat Enterprise Linux are trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "promptText": "admin@rhel10:~$",
+  "cwd": "/home/admin",
+  "files": {
+    "/var/log/nightly.log": "Dec 23 02:00:01 rhel10 nightly: START backup job\nDec 23 02:00:04 rhel10 nightly: INFO mounting /mnt/backup\nDec 23 02:00:07 rhel10 nightly: ERROR mount failed: permission denied\nDec 23 02:00:07 rhel10 nightly: FAILED stage=mount code=32\nDec 23 02:00:08 rhel10 nightly: ERROR skipping archive due to mount failure\nDec 23 02:00:08 rhel10 nightly: FAILED stage=archive code=1"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Search /var/log/nightly.log case-insensitively for 'error' and include line numbers (-n -i).",
+      "hint": "Try: grep -n -i 'error' /var/log/nightly.log",
+      "accept": [
+        "^grep\\s+.*(-ni|-in|-n\\s+-i|-i\\s+-n).*['\"]?error['\"]?\\s+/var/log/nightly\\.log$"
+      ],
+      "output": "3:Dec 23 02:00:07 rhel10 nightly: ERROR mount failed: permission denied\n5:Dec 23 02:00:08 rhel10 nightly: ERROR skipping archive due to mount failure",
+      "success": "Found both ERROR lines with exact line numbers without modifying the log.",
+      "diagnostics": [
+        { "match": "^grep\\s+.*error.*/var/log/nightly\\.log$", "why": "Include both -i (case-insensitive, since the log has uppercase ERROR) and -n (show line numbers)." }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Count how many lines contain FAILED in /var/log/nightly.log (using grep -c or piping to wc -l).",
+      "hint": "Try: grep -c 'FAILED' /var/log/nightly.log  OR  grep 'FAILED' /var/log/nightly.log | wc -l",
+      "accept": [
+        "^grep\\s+.*-c.*['\"]?FAILED['\"]?\\s+/var/log/nightly\\.log$",
+        "^grep\\s+.*['\"]?FAILED['\"]?\\s+/var/log/nightly\\.log\\s*\\|\\s*wc\\s+-l$"
+      ],
+      "output": "2",
+      "success": "Confirmed exactly 2 FAILED stages in the nightly run.",
+      "diagnostics": [
+        { "match": "^grep\\s+.*failed.*/var/log/nightly\\.log", "why": "Remember grep is case-sensitive by default: match uppercase FAILED or add -i." }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Run /usr/local/bin/nightly-job and redirect BOTH stdout and stderr into /tmp/job.log in the correct order.",
+      "hint": "Try: /usr/local/bin/nightly-job > /tmp/job.log 2>&1",
+      "accept": [
+        "^/usr/local/bin/nightly-job\\s+(1?>|&>)\\s*/tmp/job\\.log(\\s+2>&1)?$"
+      ],
+      "output": "(stdout and stderr captured cleanly in /tmp/job.log)",
+      "success": "Correct left-to-right stream wiring: stdout points to /tmp/job.log first, then stderr duplicates stdout.",
+      "diagnostics": [
+        { "match": "2>&1\\s*>\\s*/tmp/job\\.log", "why": "Redirection order is reversed! '2>&1 > /tmp/job.log' sends stderr to the terminal before stdout moves to /tmp/job.log. Put '> /tmp/job.log' BEFORE '2>&1'." },
+        { "match": "^/usr/local/bin/nightly-job\\s*>\\s*/tmp/job\\.log$", "why": "That redirects stdout only; stderr is still lost to the terminal. Append '2>&1' after '> /tmp/job.log'." }
+      ]
+    }
+  ]
+}
+```
 
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the nightly job log reconstruction and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
+## Reference command sequence and stream table
 
-## How it works in practice
-
-Reconstruct the failed nightly job from its log files with pipes and grep.
-
-1. Open the shell and confirm identity, host, and current directory before touching anything.
-2. List the job output files with sizes and timestamps to see which stages produced output.
-3. Search the error file for the failure pattern with grep and line numbers.
-4. Pipe the full log through grep for the error code, then count matches per stage with wc -l.
-5. Extract the ten lines around the first error with context options and save them to the ticket.
-6. Re-run the failing stage manually with stdout and stderr separated to observe the error live.
+During a live incident or performance exam, combine `grep` with `journalctl` and `systemctl` so two independent views confirm the same failure:
 
 ```bash
-grep -n -i "error" /var/log/nightly.log | head -20
-grep -c "FAILED" /var/log/nightly.log
-tail -n 100 /var/log/nightly.log | grep -E "^[A-Z][a-z]+ [0-9]+" > /tmp/daylines.txt
+grep -n -i 'error' /var/log/nightly.log | head -20
+grep -c 'FAILED' /var/log/nightly.log
+tail -n 100 /var/log/nightly.log | grep -E '^[A-Z][a-z]+ [0-9]+' > /tmp/daylines.txt
 systemctl status nightly-report --no-pager | head -30
 journalctl -u nightly-report -n 50 --no-pager
 ```
 
-The pattern error search surfaces the first real failure instead of the noisiest repeated warning. Counting matches tells whether the failure is singular or systemic. Saving extracted lines to a file preserves evidence for the ticket, and journalctl adds the service view of the same failure. Notice that every command is read only: reconstruction never disturbs the evidence it examines.
-
-| Operator | Effect | Typical use |
+| Operator | Stream behavior | Typical admin use |
 |---|---|---|
-| > | stdout to file, truncating it | Fresh output files |
-| >> | stdout appended to file | Growing logs |
-| 2> | stderr to file | Error capture |
-| >file 2>&1 | stdout and stderr to same file | Combined job logs |
-| | | stdout piped to next stdin | Filter chains |
+| `>` | Redirects stdout to file, truncating existing content | Write a fresh report file |
+| `>>` | Appends stdout to file | Grow an ongoing audit log |
+| `2>` | Redirects stderr only | Isolate warnings and errors |
+| `>file 2>&1` | Sends both stdout and stderr to `file` | Capture full cron job output |
+| `\|` | Connects left stdout to right stdin | Chain filter utilities |
 
-## Common pitfalls
+:::warning Shell mistakes that silently lose evidence
+- **Redirecting stdout only**: running `job > /tmp/out.log` leaves stderr on the terminal or drops it in cron.
+- **Reversing `2>&1` order**: `job 2>&1 > /tmp/out.log` sends errors to the old stdout, not the file.
+- **Forgetting single quotes around regex patterns**: Bash expands unquoted brackets or asterisks against filenames before `grep` runs.
+- **Truncating an input file you are reading**: `>` empties the target before the command starts, destroying evidence if input and output share the same path.
+- **Trusting a `0` pipeline exit code**: without `set -o pipefail`, a middle failure is masked when `head` or `wc` succeeds.
+:::
 
-- **Losing errors by redirecting stdout only.** The failure text went to the terminal or nowhere. Capture stderr deliberately.
-- **Ordering redirections wrong.** command 2>&1 >file sends errors to the old stdout. Order is semantics, not style.
-- **Letting the shell expand patterns.** Unquoted expressions get globbed or substituted before grep sees them. Quote patterns.
-- **Trusting pipeline exit codes.** The last stage status hides middle failures. Check stage outputs.
-- **Truncating evidence files.** > creates and empties the target before the command runs. Append or choose fresh names.
-
-## Exam focus
-
-- Apply redirection with correct stream numbers and order.
-- Compose pipelines and verify stage outputs with counts.
-- Write grep patterns with anchors and classes for log evidence.
-- Quote arguments so expansion matches intent.
-
-## Summary
-
-- The nightly job log reconstruction comes first: read the current state before changing anything.
-- **Redirect each stream on purpose**: Every command has three standard streams: stdin (0), stdout (1), and stderr (2).
-- **Pipes compose small tools into pipelines**: A pipe connects the stdout of one command to the stdin of the next, so filters chain without intermediate files.
-- **grep patterns must match intent, not hope**: grep searches text line by line for patterns.
-- **Quoting protects patterns and filenames**: The shell expands globs, variables, and command substitutions before a command sees its arguments.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens RHCSA EX200 objective rhc-1.1 checklist
+- Redirect stdin, stdout, and stderr accurately, including combined redirection (`>file 2>&1`) in proper order.
+- Chain text utilities (`grep`, `head`, `tail`, `wc`, `sort`) with pipes and inspect intermediate outputs.
+- Build anchored extended regular expressions (`grep -E`) and quote patterns safely against shell expansion.
+- Keep diagnostic checks read-only until the root cause is verified.
+:::

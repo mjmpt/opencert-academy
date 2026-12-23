@@ -154,6 +154,7 @@ func (s *Server) routes() {
 		http.Redirect(w, r, s.asset("icon.svg"), http.StatusMovedPermanently)
 	})
 	m.HandleFunc("GET /static/{file}", s.static)
+	m.HandleFunc("GET /static/course/{exam}/{file}", s.courseAsset)
 
 	pub := func(pattern string, h http.HandlerFunc) { m.Handle(pattern, s.lang(h)) }
 	member := func(pattern string, h http.HandlerFunc) { m.Handle(pattern, s.lang(s.gate(h))) }
@@ -577,10 +578,21 @@ func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 	http.ServeFileFS(w, r, staticFS, "static/"+name)
 }
 
+func (s *Server) courseAsset(w http.ResponseWriter, r *http.Request) {
+	exam, file := r.PathValue("exam"), r.PathValue("file")
+	a, ok := s.lib.CourseAssetByURL("/static/course/" + exam + "/" + file)
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+	w.Header().Set("Cache-Control", "public, max-age=3600")
+	http.ServeContent(w, r, a.Name, time.Time{}, bytes.NewReader(a.Data))
+}
+
 // An older service worker evicts other versions of the same path. Keep
 // downloaded pages working by giving new browser scripts distinct paths.
 func (s *Server) assetFile(name string) string {
-	if s.cfg.Static && (name == "static.js" || s.shared[name] != nil) && s.assets[name] != "" {
+	if s.cfg.Static && (name == "static.js" || name == "learn.js" || s.shared[name] != nil) && s.assets[name] != "" {
 		return s.assets[name] + "-" + name
 	}
 	return name

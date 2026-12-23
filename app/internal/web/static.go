@@ -273,6 +273,7 @@ type staticCourse struct {
 	Outline string      `json:"outline,omitempty"`
 	UI      string      `json:"ui,omitempty"`
 	QSrc    string      `json:"q,omitempty"` // question file
+	Assets  []string    `json:"assets,omitempty"`
 }
 
 var (
@@ -481,8 +482,18 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 			info := s.courseInfo(e.ID, l)
 			sc := staticCourse{Name: e.Name, Vendor: e.Vendor, Level: info.Level, Href: base + "/" + l + "/exams/" + e.ID + "/",
 				Langs: s.lib.ActiveCourseLangs(e.ID)}
+			hasInteractive := false
 			for _, ls := range c.Lessons {
 				sc.Lessons = append(sc.Lessons, [3]string{ls.ID, ls.Title, base + lessonPage("/"+l+"/exams/"+e.ID+"/lessons/"+ls.ID+"/")})
+				if ls.HasInteractive {
+					hasInteractive = true
+				}
+			}
+			if hasInteractive {
+				sc.Assets = append(sc.Assets, base+s.asset("learn.js"))
+			}
+			for _, a := range s.lib.CourseAssets(e.ID) {
+				sc.Assets = append(sc.Assets, base+"/static/course/"+a.Exam+"/"+a.Name)
 			}
 			if len(s.lib.QuestionPool(e.ID, s.cfg.AllowDrafts)) > 0 {
 				ql := "en"
@@ -508,6 +519,11 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 
 	for name, b := range s.shared {
 		if err := write("static/"+s.assetFile(name), b); err != nil {
+			return res, err
+		}
+	}
+	for _, a := range s.lib.Assets {
+		if err := write("static/course/"+a.Exam+"/"+a.Name, a.Data); err != nil {
 			return res, err
 		}
 	}

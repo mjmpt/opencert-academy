@@ -22,80 +22,162 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Executive Governance Review Case
+A service desk manager opens a quarterly review after three departments describe the same payroll platform in conflicting ways. Engineering calls it a product because they build and release code. Support calls it a service because employees depend on it every pay cycle. Finance asks why software licenses sit under one budget while on-call staffing sits under another. Your goal is to create one shared operational vocabulary connecting what is built, what value consumers experience, and who owns lifecycle decisions from creation to retirement.
+:::
 
-A service desk manager opens a review after three teams describe the same platform in three different ways. The application team calls it a product because they build and release it. The support team calls it a service because users depend on it every day. Finance asks why licence cost is recorded under the product while staffing cost sits under the service. The manager needs one shared set of definitions that separates the thing built, the value experienced, and the management work that keeps both useful over time, without adding a new approval chain for every discussion.
+## Separating product, service, outcome, and resources
 
-## What you need to know
+In ITIL Foundation (Version 5), digital product and service management relies on a shared understanding of how value is defined and delivered across teams:
 
-### Product, service, and outcome
+- **Product**: a tangible or digital offering that an organization makes available, such as a payroll software application, a managed cloud tenant, or a corporate laptop.
+- **Service**: a means of delivering value to consumers by facilitating outcomes they want to achieve without requiring them to own or manage all underlying operational costs and risks (for example, pay-run support, access administration, hosting operations, and incident recovery).
+- **Outcome**: the tangible result the consumer actually cares about (employees paid accurately on payday).
+- **Resources**: finite inputs consumed or applied during management, including people, budget, facilities, suppliers, and information.
 
-A product is a tangible or digital offering that an organisation makes available, such as a software application, a device, or a managed platform. A service is a way of delivering value to a consumer through ongoing work, support, and access to capabilities the consumer does not need to own or run alone. Product and service management covers the full span from idea to retirement for both kinds of offering, so a release, a support rota, and a usage decision belong in one management conversation even when different teams do the work.
+Many real offerings blend goods and services together. A laptop is a physical good, while imaging, security patching, warranty replacement, and help desk support are the surrounding services that keep the employee productive.
 
-Name the offering first, then the outcome it enables. A payroll application is the product. Timely and correct payment each month is the outcome. The service includes hosting, support, access control, and recovery work that protect that outcome. Exam options often swap these layers on purpose, so anchor every later term to the layer it describes.
+| Governance layer | Payroll platform example | Core management question |
+|---|---|---|
+| Product | Payroll application, reporting module, hosting tenant | What exact configuration was built or bought? |
+| Service | Pay-run support, access provisioning, incident recovery | What ongoing capability protects the consumer every cycle? |
+| Outcome | Staff paid accurately and on time | What value breaks if this fails? |
+| Resource | Specialist engineering hours, vendor fees, reliable HR data | Which scarce inputs constrain delivery and carry cost? |
 
-### Management across the full span
+## Full-lifecycle management and measurable value creation
 
-Management is not a single approval at launch. It includes deciding what to build or buy, designing and transitioning the offering, operating and supporting it, learning from use, and retiring or replacing it when value falls. Value creation sits inside that management work, because cost, risk, experience, and sustainability change at each stage. A cheap launch can create expensive support for years, and a strong support operation can protect value long after the build team has moved on.
+Product and service management spans the entire lifecycle: deciding what to build or acquire, designing and transitioning it, operating and supporting it in live use, measuring performance, improving continuously, and retiring or replacing it when value declines.
 
-Lifecycle thinking prevents the common split where builders judge success at go live and operators inherit every consequence. Ask who owns the outcome after release, which measures prove value month by month, and which decision would retire the offering. Those three questions expose missing ownership early.
+```oca-walkthrough
+{
+  "id": "itil-l-1-1-lifecycle",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Lifecycle",
+  "title": "How product and service management links build decisions to ongoing value",
+  "caption": "Value creation requires measurable outcomes and clear ownership from concept through retirement, not just at launch.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "plan", "role": "Decide", "label": "Scope & Resources" },
+    { "id": "build", "role": "Create", "label": "Product Release" },
+    { "id": "run", "role": "Operate", "label": "Service Delivery" },
+    { "id": "eval", "role": "Govern", "label": "Measure & Retire" }
+  ],
+  "edges": [
+    { "from": "plan", "to": "build", "label": "budget & owner" },
+    { "from": "build", "to": "run", "label": "transition" },
+    { "from": "run", "to": "eval", "label": "outcome metrics" }
+  ],
+  "steps": [
+    {
+      "label": "1. Name outcome, owner, and scarce resources upfront",
+      "note": "Document people, supplier charges, and target outcomes before building so plans do not assume unlimited staff time.",
+      "activeNodes": ["plan"],
+      "states": { "plan": "Owner + budget set" },
+      "badge": "Prevents unfunded support handoffs"
+    },
+    {
+      "label": "2. Deliver product and transition into live service",
+      "note": "A low-cost build that lacks monitoring or runbooks creates years of expensive support work after launch.",
+      "activeNodes": ["build", "run"],
+      "activeEdge": "build->run",
+      "states": { "build": "App released", "run": "Support active" },
+      "badge": "Product exists only as part of ongoing service value"
+    },
+    {
+      "label": "3. Measure outcomes and decide continue, improve, or retire",
+      "note": "Use measurable performance (cost, risk, user experience, outcome) to govern the offering over its full lifespan.",
+      "activeNodes": ["run", "eval"],
+      "activeEdge": "run->eval",
+      "states": { "eval": "Quarterly review" },
+      "badge": "Value is proven by outcomes, not launch applause or usage volume"
+    }
+  ]
+}
+```
 
-### Goods, services, and resources in one picture
+## Interactive decision scenario: governing the payroll review
 
-Many offerings mix goods and services. A laptop is a good, while provisioning, repair, and software distribution are services around it. Cloud capacity behaves similarly: the consumer rents access and skill rather than owning every server. Resources such as people, money, facilities, and information are consumed or applied during management, and each resource has a cost and a limit. Recording resources explicitly stops a plan that assumes unlimited expert time or free supplier capacity.
+Step through the quarterly governance meeting below. Choose the management action that best aligns product, service, resources, and lifecycle accountability.
 
-When a scenario mentions staff time, supplier charges, or data quality, treat that mention as a management fact, not background colour. The right answer usually protects the scarce resource, names its owner, and states the trade off that was accepted.
+```oca-lab
+{
+  "id": "itil-l-1-1-branch",
+  "type": "branch",
+  "title": "Resolve the payroll product vs service ownership split",
+  "prompt": "Make two consecutive governance decisions to establish measurable value and clear lifecycle ownership.",
+  "trademark": "Illustrative management scenario. ITIL is a registered trademark of PeopleCert.",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "Step 1: Engineering argues that because the payroll app launched on schedule with zero release defects, their management job is complete. Support reports 40 urgent tickets every pay run. What should the service desk manager propose?",
+      "choices": [
+        {
+          "label": "Define one shared service record tying product releases, ongoing support, scarce resources, and the payday outcome under a named owner",
+          "outcome": "Strong lifecycle governance",
+          "verdict": "best",
+          "explain": "Product and service management spans build, operation, improvement, and retirement together. Tying releases to ongoing support cost and consumer outcome ends the build-vs-run split.",
+          "next": "n2"
+        },
+        {
+          "label": "Approve a separate budget silo so Engineering tracks launch metrics and Support tracks ticket counts independently",
+          "outcome": "Reinforces organizational silos",
+          "verdict": "avoid",
+          "explain": "Splitting build metrics from operational outcomes hides the true cost of cheap launches that create heavy recurring support work."
+        }
+      ]
+    },
+    "n2": {
+      "prompt": "Step 2: Six months later, usage volume is high because every employee must log in for payslips, but manual workarounds cost 30 staff hours per month and risk late filings. Finance asks whether the platform is delivering strong value. How should the owner answer?",
+      "choices": [
+        {
+          "label": "Report that high login volume proves high value and defer changes until next year",
+          "outcome": "Confuses mandatory usage with value",
+          "verdict": "avoid",
+          "explain": "Popularity or mandatory use does not prove value. Rising operational cost, manual toil, and compliance risk show declining value."
+        },
+        {
+          "label": "Present measurable outcome, cost, risk, and staff-hour evidence to trigger an improvement or replacement decision",
+          "outcome": "Evidence-based lifecycle decision",
+          "verdict": "best",
+          "explain": "ITIL Version 5 emphasizes measurable performance and informed decision-making across cost, risk, experience, and sustainability to decide whether to continue, improve, or retire."
+        }
+      ]
+    }
+  }
+}
+```
 
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the product and service review and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
+## Structuring a single shared management record
 
-## How it works in practice
-
-Work the review as a short ticket exercise. The manager must produce one page that finance and support can both use, so every sentence needs a plain subject and a testable claim.
-
-1. Open the service record and write the offering name, the consumer group, and the outcome in one line each.
-2. List the product elements separately from the ongoing service elements that users experience.
-3. Record the main resources consumed each month, with an owner for people, money, supplier, and information inputs.
-4. State the current value signs: outcome achieved, cost incurred, risk carried, and experience reported.
-5. Name the decision owner for continue, change, or retire, and write the next review date in the record.
-6. Close by linking the page to the live ticket so the next reviewer reads evidence rather than opinion.
+When aligning engineering, support, and finance on one offering, keep a concise, auditable record rather than a sprawling slide deck:
 
 ```text
 offering: payroll platform
-product: application, hosting tenant, reports
-service: pay run support, access help, incident recovery
-outcome: staff paid correctly on payday
-owner: service owner
-next review: end of quarter
+product: payroll application, reporting module, hosting tenant
+service: pay-run support, access administration, incident recovery
+outcome: employees paid accurately on payday
+resources: 0.5 FTE support rota, vendor license fee, HR feed quality
+decision owner: payroll service owner
+next lifecycle review: end of quarter
 ```
 
-The note separates layers that the review had blurred. Finance can see product cost and service cost in different rows. Support can see which outcome their rota protects. The owner line ends the habit of treating a popular product as if popularity alone proved value. A reviewer can now ask whether cost or risk has moved enough to change the decision.
+This single record lets finance track both license and staffing inputs together, gives support clarity on the consumer outcome their rota protects, and names who holds authority to invest in fixes or retire the offering when risk outweighs value.
 
-| Layer | Example | Management question |
-|---|---|---|
-| Product | Payroll application and reports | What exactly was built or bought? |
-| Service | Support, recovery, access help | What outcome is protected every week? |
-| Outcome | Correct pay on payday | What value would users notice if it failed? |
-| Resource | Specialist time, supplier fees | What scarce input limits delivery? |
+:::predict Predict before checking: an application has 99.95% uptime and 10,000 daily logins, yet requires constant manual workarounds to avoid billing errors. Does high uptime prove the service delivers strong value?
+No. Uptime measures a technical output of the product, and login volume can simply reflect mandatory use. Value depends on whether the consumer achieves the desired outcome at acceptable cost, risk, and experience.
+:::
 
-## Common pitfalls
+:::warning Audit and exam anti-patterns in service governance
+- **Equating product with service**: a healthy software binary can still fail as a service if support, access provisioning, or recovery fails.
+- **Stopping accountability at go-live**: lifecycle management continues through operation, improvement, and eventual retirement.
+- **Omitting scarce resources**: plans that ignore staff capacity, supplier fees, or information quality fail under operational load.
+- **Mistaking usage volume for value**: captive users create high traffic even when an offering is costly and error-prone.
+- **Leaving decision ownership shared vaguely across committees**: collaboration is valuable, but one named owner must carry continue, change, or retire accountability.
+:::
 
-- **Calling the product the service.** The application can exist while the service fails, so judge each layer with its own evidence.
-- **Judging value at launch only.** Cost, risk, and experience keep moving after release and can reverse the initial decision.
-- **Ignoring resources.** A plan without named people, money, and supplier capacity is a wish, not a management record.
-- **Treating popularity as value.** Heavy use can signal dependence, habit, or lack of an alternative rather than a good outcome.
-- **Leaving ownership vague.** Shared interest is fine, but one named owner must carry the continue or retire decision.
-
-## Exam focus
-
-- Separate product, service, outcome, and resource in any definition question before choosing an option.
-- Look for the full span from creation to retirement when an option describes management work.
-- Reject answers that stop at launch, purchase, or popularity when the scenario asks about value over time.
-- Choose the option that names an owner and a scarce resource when a plan sounds cost free.
-
-## Summary
-
-- the product and service review Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Product, service, and outcome**: A product is a tangible or digital offering that an organisation makes available, such as a software application, a device, or a managed platform.
-- **Management across the full span**: Management is not a single approval at launch.
-- **Goods, services, and resources in one picture**: Many offerings mix goods and services.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-1.1 decision points
+- Classify examples cleanly into product, service, outcome, and resource before selecting an answer.
+- Favor answers reflecting end-to-end lifecycle management (concept through retirement) over one-off launch milestones.
+- Recognize that informed decision-making relies on measurable performance across outcome, cost, risk, and experience rather than popularity alone.
+- Prefer options that explicitly account for finite resources and named decision ownership.
+:::

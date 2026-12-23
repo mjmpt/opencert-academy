@@ -4,6 +4,7 @@ checked: 2026-11-23
 
 exams:
   - id: az-104
+    archetype: cloud-ops
     vendor: Microsoft
     name: "Microsoft Certified: Azure Administrator Associate"
     code: AZ-104

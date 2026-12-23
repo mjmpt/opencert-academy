@@ -2,6 +2,7 @@
 # Only syllabus category titles, weights and objective titles are stored here. Lessons explain the content in our own words.
 exams:
   - id: itil5f
+    archetype: gov-mgmt
     vendor: PeopleCert
     name: "ITIL Foundation (Version 5)"
     code: "ITIL Foundation (Version 5)"

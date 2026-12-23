@@ -287,6 +287,7 @@
         c.l.forEach(function (l) { urls.push(l[2]); });
         var assets = [doc.body.dataset.icons, c.outline];
         if (c.ui) assets.push(c.ui);
+        if (Array.isArray(c.assets)) c.assets.forEach(function (a) { assets.push(a); });
         doc.querySelectorAll('link[rel="stylesheet"], link[rel="preload"], script[src]').forEach(function (n) { assets.push(n.href || n.src); });
         ["inter-var.woff2", "jbmono-var.woff2", "icon.svg"].forEach(function (f) { assets.push(base + "/static/" + f); });
         urls.push(base + "/data/c/" + pageLang + ".json");
