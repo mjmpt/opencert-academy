@@ -774,8 +774,8 @@ progress::-moz-progress-bar { background: var(--brand); border-radius: 99px; }
 .prose h2 { font-size: 1.42rem; letter-spacing: -.025em; margin: 2em 0 .6em; padding-top: .7em; border-top: 1px solid var(--line); }
 /* sections are numbered 01, 02... like the lesson list at the top */
 .prose { counter-reset: lsec; }
-.prose > h2 { counter-increment: lsec; display: flex; gap: .55em; align-items: baseline; scroll-margin-top: 124px; }
-.prose > h2::before { content: counter(lsec, decimal-leading-zero); font-family: var(--mono); font-size: .56em; font-weight: 650; letter-spacing: 0; color: var(--brand); background: var(--brand-soft); border-radius: 6px; padding: .15em .45em; flex: none; align-self: center; }
+.prose > h2 { counter-increment: lsec; scroll-margin-top: 124px; }
+.prose > h2::before { content: counter(lsec, decimal-leading-zero); display: inline-block; font-family: var(--mono); font-size: .56em; font-weight: 650; letter-spacing: 0; color: var(--brand); background: var(--brand-soft); border-radius: 6px; padding: .15em .45em; margin-inline-end: 1em; }
 .prose h3 { font-family: var(--font); margin: 1.6em 0 .4em; font-size: 1.05rem; }
 .prose strong { font-weight: 700; }
 .prose ul, .prose ol { padding-inline-start: 1.3em; }
@@ -817,7 +817,7 @@ em.cp { font-style: normal; color: var(--ok); white-space: nowrap; }
 em.cp .i { width: .9em; height: .9em; vertical-align: -.1em; }
 .kc-next { margin-top: 2.4em; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); display: flex; gap: .5em; align-items: center; font-size: .92rem; }
 .kq { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; }
-.kq fieldset, .q fieldset { border: 0; padding: 0; margin: 0; counter-reset: opt; }
+.kq fieldset, .q fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; overflow-wrap: anywhere; counter-reset: opt; }
 .kq legend { font-weight: 650; color: var(--ink); padding: 0; margin-bottom: .7em; line-height: 1.45; }
 .kq .scen { color: var(--muted); font-size: .93rem; margin-bottom: .5em; }
 .kq .n { display: inline-block; font-family: var(--mono); font-size: .74rem; color: var(--muted); margin-inline-end: .6em; }
