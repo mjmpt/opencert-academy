@@ -1,9 +1,29 @@
 ---
 id: cka-l-4.1
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.1]
 lang: zh-hans
 title: "StorageClass 与动态配置"
 summary: "通过 StorageClass、provisioner、参数和绑定模式动态配置存储。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["PersistentVolume"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/dynamic-provisioning/
+    title: "Dynamic Volume Provisioning (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Dynamic volume provisioning"]
+  - url: https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html
+    title: "Use Kubernetes volume storage with Amazon EBS (Amazon EKS)"
+    checked: 2026-12-23
+    expect: ["ebs.csi.aws.com"]
 ---
 
 :::brief 报表缓存的 PVC 一直没有绑定卷

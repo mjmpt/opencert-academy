@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://helm.sh/docs/intro/using_helm/
     title: "Using Helm (Helm)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["To install a new package, use the helm install command"]
   - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["Create a Deployment to rollout a ReplicaSet"]
 review:
   expert: { by: "", date: "" }
@@ -22,87 +22,131 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Change ticket: deploying and recovering a monitoring release with Helm
+The platform team needs a node exporter and metrics stack deployed consistently across development, staging, and production clusters. Copying raw YAML manifests between environments already caused mismatched resource limits and missing scrape annotations. You are asked to register the chart repository, inspect rendered manifests before installation, deploy a version-pinned release into `monitoring`, practice upgrading with an environment values file, and verify a fast rollback when a bad configuration lands.
+:::
 
-The node exporter and ingress controller are needed on the new cluster. Installing raw manifests by hand creates drift between three environments. The administrator adds chart repositories, installs releases with environment specific values files, upgrades with changed values, and rolls back one bad upgrade. Helm is the packaging layer the curriculum now names alongside Kustomize for installing cluster components.
+## Charts, values, and releases
 
-## What you need to know
+Helm is the package manager for Kubernetes. A **chart** is a versioned collection of parameterized YAML templates (`templates/`), metadata (`Chart.yaml`), and default configuration (`values.yaml`). A **release** is a running instance of a chart deployed into a specific namespace. You can install the same chart multiple times inside one cluster as long as each release has a unique name (or lives in a separate namespace).
 
-### Charts package templated Kubernetes manifests
+Values separate environment differences from upstream chart logic. Instead of forking a chart to change replica counts, image tags, or Service types, keep one small YAML override file per environment (`values-dev.yaml`, `values-staging.yaml`, `values-prod.yaml`) in version control and pass it with `-f`. For one-off overrides during testing, `--set key=value` merges on top of values files. When multiple `-f` files are passed, values from later files override earlier ones, and `--set` takes highest precedence.
 
-A Helm chart bundles templates that render into Kubernetes objects plus a values file supplying parameters. Installing a release renders templates with values, creates objects through the API, and records the release in cluster storage. Repositories index available charts. Local chart directories and archives install without repositories. Values separate environment differences from chart logic, which is how the same chart serves staging and production. Rendering with helm template shows final YAML before anything touches the cluster, the review step that prevents surprise objects.
+By default, Helm stores release metadata and revision history as compressed Secrets in the target namespace (named `sh.helm.release.v1.<release>.v<revision>`). That cluster-side release record is what allows Helm to track diffs between upgrades, uninstall every object belonging to a release cleanly, and roll back to earlier revisions without needing the original chart archive on disk.
 
-Render before installing. Template output is the reviewable truth.
+## Repository hygiene and rendering before install
 
-### Releases carry revision history for rollback
-
-Every install, upgrade, or rollback increments the release revision. helm history lists revisions with status and description. helm rollback returns to a prior revision by reapplying its rendered manifests. Rollback is fast because it reuses recorded manifests rather than rebuilding templates from memory. Failed upgrades mark revisions failed while the previous working revision remains rollbackable. The scenario uses rollback after a bad values change broke the ingress controller, restoring service in one command. Release history is also audit evidence for what ran when.
-
-History makes rollback a command instead of a reconstruction. Check revision status before rolling.
-
-### Values files encode environment differences
-
-The -f values flag layers YAML overrides over chart defaults. --set applies dotted overrides for quick changes, merging with file values. Keeping per environment values files in version control makes clusters reproducible. Secrets belong in ExternalSecrets or sealed values handling rather than plain chart values committed to git. Upgrading with new values applies leaf changes only, because Helm computes the manifest delta. Exam tasks install with values, upgrade with changed values, and verify objects landed, following exactly this shape.
-
-Environment differences live in values files, not forked charts. Keep secrets out of plain values.
-
-### Repository trust and hygiene complete the picture
-
-helm repo add registers chart repositories by name and URL. helm repo update refreshes indexes. Search finds candidate charts and versions. Pinning chart versions in automation prevents surprise upgrades from floating references. Repository URLs are supply chain inputs deserving the same scrutiny as container images. The scenario pins exporter chart versions per environment and records them in git with values files. Helm lint validates charts before packaging in CI pipelines. Packaging discipline separates repeatable platform installs from workstation improvisation.
-
-Pin chart versions and refresh indexes deliberately. Floating references invite surprise.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the exporter release rollback rehearsal, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the exporter release rollback rehearsal as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Install a monitoring exporter release, upgrade it, and roll back a bad change.
-
-1. Add and update the chart repository, then search for the exporter chart.
-2. Render the chart with environment values and review the manifests.
-3. Install the release into the monitoring namespace and verify pods.
-4. Upgrade with changed values, break a setting deliberately in staging, and observe failure.
-5. Roll back to the previous revision and verify the service recovers.
+Before installing any third-party chart, register its repository, refresh the local chart index, and pin an explicit chart version with `--version`. Floating references silently pull newer chart versions during automated pipelines, which can introduce breaking template changes or unexpected CRD upgrades.
 
 ```bash
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo update
-helm template node-exporter prometheus-community/prometheus-node-exporter -f values-prod.yaml | head -40
-helm install node-exporter prometheus-community/prometheus-node-exporter -n monitoring -f values-prod.yaml
-helm history node-exporter -n monitoring
-helm upgrade node-exporter prometheus-community/prometheus-node-exporter -n monitoring -f values-staging.yaml
-helm rollback node-exporter 1 -n monitoring
+helm search repo prometheus-community/prometheus-node-exporter --versions | head -10
+helm template node-exporter prometheus-community/prometheus-node-exporter \
+  --version 4.49.0 \
+  -n monitoring \
+  -f values-prod.yaml | head -60
 ```
 
-Repository registration precedes search, template rendering reviews objects before installation, and values files carry environment differences without forking charts. History records each revision for audit and rollback. The deliberate bad upgrade in staging proves rollback restores service by reapplying the recorded good revision, the Helm safety story in one exercise.
+`helm template` renders the chart locally and prints the resulting Kubernetes YAML to stdout without contacting the API server. Always review rendered manifests (or run `helm install --dry-run`) to confirm namespaces, image tags, RBAC permissions, and resource limits before creating objects in a cluster. Notice that Helm installs into the current kubectl context's `default` namespace unless you pass `-n <namespace>`. Combine `-n monitoring --create-namespace` when deploying a release into a new namespace.
 
-| Command | Purpose | Verify with |
+| Command | Touches cluster? | Primary purpose |
 |---|---|---|
-| helm template | Render manifests locally | Reviewed YAML output |
-| helm install | Create a release | helm list, pods running |
-| helm upgrade -f | Apply new values | New revision deployed |
-| helm rollback | Return to prior revision | History and service recovery |
+| `helm repo add` / `update` | No | Register chart repository and refresh local index |
+| `helm template` | No | Render final YAML locally for review |
+| `helm install --dry-run` | Server-side validate | Render and check schema/API compatibility without persisting |
+| `helm upgrade --install` | Yes | Install if absent, or upgrade an existing release |
+| `helm history` | Read-only | Inspect revisions, status, chart version, and descriptions |
+| `helm rollback` | Yes | Reapply a prior recorded revision as a new revision |
 
-## Common pitfalls
+:::warning Do not store plaintext secrets in values files committed to Git
+Values files belong in source control for review and reproducibility, but Git history retains plaintext credentials permanently. Inject sensitive values through external secret controllers, KMS-backed tooling, or pre-created Kubernetes Secrets referenced by name (`existingSecret`) in the chart values.
+:::
 
-- **Installing unrendered charts blindly.** Template output surprises too late. Render first.
-- **Floating chart versions in automation.** Surprise upgrades arrive nightly. Pin versions in git.
-- **Secrets in plain values files.** Git history remembers everything. Use external secret mechanisms.
-- **Editing live objects Helm owns.** Next upgrade overwrites or conflicts. Change values, upgrade.
-- **No rollback rehearsal.** Bad upgrades happen at 02:00. Practise rollback in staging first.
+## Upgrades, revision history, and rollback
 
-## Exam focus
+Every `helm install`, `helm upgrade`, or `helm rollback` creates a new monotonically increasing revision number. If an upgrade succeeds, the new revision moves to status `deployed` and the previous revision changes to `superseded`. If an upgrade fails, its revision is recorded as `failed`, leaving the previous working revision intact in history.
 
-- Install cluster components from charts with values files.
-- Upgrade releases and manage revision history.
-- Roll back failed releases to recorded revisions.
-- Pin chart versions and verify rendered manifests.
+Crucially, `helm rollback <release> <revision>` does **not** erase history. Rolling back from a broken revision 2 to a healthy revision 1 creates **revision 3** whose manifests match revision 1. This keeps a complete audit trail of every transition. Use `--atomic` during upgrades when you want Helm to roll back automatically if release resources fail to reach ready state within `--timeout`.
 
-## Summary
+```oca-lab
+{
+  "id": "cka-l-1-4-helm-rollback",
+  "type": "terminal",
+  "title": "Inspect and roll back a failed Helm release",
+  "prompt": "List Helm releases in monitoring, inspect revision history for node-exporter, roll back to revision 1, and confirm revision 3 is deployed.",
+  "trademark": "Browser simulation based on Helm documentation. Helm and Kubernetes are trademarks of The Linux Foundation. OpenCert Academy is not affiliated with The Linux Foundation.",
+  "promptText": "ops$",
+  "hostTitle": "Helm release recovery lab",
+  "envBadge": "helm v3 simulation",
+  "welcome": "A bad values override broke the node-exporter upgrade in the monitoring namespace. Inspect release state and roll back to the last healthy revision.",
+  "helpText": "Use Hint for the exact helm commands supported in this console.",
+  "commands": {
+    "helm list -n monitoring": "NAME           NAMESPACE   REVISION  UPDATED                  STATUS  CHART\nnode-exporter  monitoring  2         2026-12-23 14:12:08 UTC  failed  prometheus-node-exporter-4.49.0",
+    "helm history node-exporter -n monitoring": "REVISION  UPDATED                  STATUS      DESCRIPTION\n1         2026-12-23 13:40:11 UTC  superseded  Install complete\n2         2026-12-23 14:12:08 UTC  failed      Upgrade \"node-exporter\" failed: invalid port",
+    "helm rollback node-exporter 1 -n monitoring": "Rollback was a success! Happy Helming!",
+    "helm history node-exporter -n monitoring --max 3": "REVISION  UPDATED                  STATUS      DESCRIPTION\n1         2026-12-23 13:40:11 UTC  superseded  Install complete\n2         2026-12-23 14:12:08 UTC  failed      Upgrade \"node-exporter\" failed: invalid port\n3         2026-12-23 14:15:22 UTC  deployed    Rollback to 1"
+  },
+  "tasks": [
+    {
+      "id": "list",
+      "prompt": "List Helm releases in the monitoring namespace.",
+      "hint": "helm list -n monitoring",
+      "accept": ["^helm list -n monitoring$"],
+      "success": "Release node-exporter is at revision 2 with status failed."
+    },
+    {
+      "id": "history",
+      "prompt": "Inspect the full revision history for node-exporter in monitoring.",
+      "hint": "helm history node-exporter -n monitoring",
+      "accept": ["^helm history node-exporter -n monitoring$"],
+      "success": "Revision 1 is the last healthy install. Revision 2 failed on an invalid port."
+    },
+    {
+      "id": "rollback",
+      "prompt": "Roll back node-exporter in monitoring to revision 1.",
+      "hint": "helm rollback node-exporter 1 -n monitoring",
+      "accept": ["^helm rollback node-exporter 1 -n monitoring$"],
+      "success": "Helm restored the manifests from revision 1."
+    },
+    {
+      "id": "verify",
+      "prompt": "Re-check history with --max 3 to verify the rollback revision is deployed.",
+      "hint": "helm history node-exporter -n monitoring --max 3",
+      "accept": ["^helm history node-exporter -n monitoring --max 3$"],
+      "success": "Verified. Revision 3 is now deployed with description Rollback to 1."
+    }
+  ]
+}
+```
 
-- The exporter release rollback rehearsal comes first: read current cluster state before changing anything.
-- **Charts package templated Kubernetes manifests**: A Helm chart bundles templates that render into Kubernetes objects plus a values file supplying parameters.
-- **Releases carry revision history for rollback**: Every install, upgrade, or rollback increments the release revision.
-- **Values files encode environment differences**: The -f values flag layers YAML overrides over chart defaults.
-- **Repository trust and hygiene complete the picture**: helm repo add registers chart repositories by name and URL.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+:::predict You run `helm rollback web 1 -n apps` after revision 2 breaks. What revision number will `helm list -n apps` show afterward?
+It will show revision `3`. Helm always appends a new revision record when rolling back rather than rewriting or deleting revision 2, preserving an accurate audit history.
+:::
+
+## Avoid drift between Helm and manual edits
+
+One of the quickest ways to break a Helm-managed release is editing its live objects directly with `kubectl edit` or `kubectl patch`. Helm tracks the rendered manifest from the last successful release, so out-of-band changes can either be silently overwritten on the next `helm upgrade` or cause three-way strategic merge surprises. Always change configuration in your values file and apply it with `helm upgrade`.
+
+Note also that `helm uninstall <release> -n <namespace>` removes the Kubernetes objects rendered from templates, **but by default Helm does not automatically delete CustomResourceDefinitions (CRDs)** installed from a chart's `crds/` directory. That safeguard prevents accidentally wiping out all custom resource instances belonging to an operator or platform controller. When you truly intend to retire those CRDs, inspect remaining instances first and delete the CRDs explicitly as a separate approved step.
+
+Verify every Helm operation at two layers: Helm status (`helm status` or `helm history`) and Kubernetes workload health (`kubectl get pods,svc -n monitoring`). A release reporting `deployed` confirms Helm applied the manifests, while Pod readiness and Service EndpointSlices confirm the application is actually healthy.
+
+## Practical day-two inspection commands
+
+When troubleshooting a release that fails during CI or shows status `pending-upgrade` or `pending-install`, read what Helm stored before re-running an upgrade blindly.
+
+- `helm get values <release> -n <ns>` prints only the user-supplied overrides. Add `--all` to view the full merged configuration including chart defaults.
+- `helm get manifest <release> -n <ns>` outputs the exact Kubernetes YAML stored for the active revision, which you can diff against your local `helm template` output.
+- `helm list -A --all` reveals releases in `failed`, `pending-upgrade`, or `uninstalling` states that the default `helm list` view hides when scoped to one namespace.
+- `helm show values <chart> --version <ver>` inspects every supported configuration key and default before you write your environment values file.
+
+If a release gets stuck in `pending-upgrade` because a previous Helm CLI process crashed or lost network connectivity mid-release, confirm no active Helm process is still running against the cluster, inspect `helm history`, and roll back to the last `deployed` revision before retrying the upgrade with a clean values file.
+
+## Managing OCI charts alongside classic repositories
+
+Modern charts are increasingly published directly to container registries using the OCI format (`oci://registry.example.com/charts/mychart`). You do not register OCI repositories with `helm repo add`. Instead, authenticate if needed with `helm registry login` and pass the full `oci://` reference plus `--version` directly to `helm template`, `helm pull`, or `helm upgrade --install`. Whether a chart comes from a classic HTTP repository index or an OCI registry, the same core discipline applies: pin versions explicitly, review rendered YAML before applying, keep environment overrides in version-controlled values files, and rehearse rollback in staging.
+
+:::exam-lens Read pending releases and namespace flags carefully
+Remember to pass `-n <namespace>` on every `helm list`, `helm install`, `helm upgrade`, `helm history`, and `helm rollback` command, or pass `-A` to find releases across all namespaces (`helm list -A --pending`). Know how to inspect values currently applied with `helm get values <release> -n <ns>` and remember that `helm template` writes rendered YAML without modifying the cluster.
+:::

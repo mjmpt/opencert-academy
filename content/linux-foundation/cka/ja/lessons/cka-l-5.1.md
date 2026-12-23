@@ -1,9 +1,29 @@
 ---
 id: cka-l-5.1
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.1]
 lang: ja
 title: "Clusterとnodeのtroubleshooting: conditionとevent"
 summary: "describe出力とeventからnode NotReady condition、kubelet障害、cluster healthを診断します。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["kubectl describe node kube-worker-1"]
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/node/node-status/
+    title: "Node Status (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["SchedulingDisabled", "node.kubernetes.io/unreachable"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/architecture/leases/
+    title: "Leases (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["kube-node-lease", "spec.renewTime"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/overview/working-with-objects/field-selectors/
+    title: "Field Selectors (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["spec.nodeName", "involvedObject.name"]
 ---
 
 :::brief ロールアウト中にワーカーからの報告が止まった

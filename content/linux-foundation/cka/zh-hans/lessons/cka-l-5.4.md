@@ -1,9 +1,29 @@
 ---
 id: cka-l-5.4
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.4]
 lang: zh-hans
 title: "容器输出流：日志与事件实战"
 summary: "读取当前和先前容器日志、跟踪输出流，并检查多容器及重启前后的输出。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+    title: "kubectl logs (Kubernetes v1.37 CLI reference)"
+    checked: 2026-12-23
+    expect: ["--since-time", "--previous"]
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_events/
+    title: "kubectl events (Kubernetes v1.37 CLI reference)"
+    checked: 2026-12-23
+    expect: ["--for pod/web-pod-13je7", "--types"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/cluster-administration/logging/
+    title: "Logging Architecture (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["latest log file", "Log rotation"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+    title: "Debug Running Pods (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["previous container's crash log", "Examining pod logs"]
 ---
 
 :::brief 重启后的 worker 日志中找不到上次退出的错误

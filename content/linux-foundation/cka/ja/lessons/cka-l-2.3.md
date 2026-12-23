@@ -1,91 +1,127 @@
 ---
 id: cka-l-2.3
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.3]
 lang: ja
-title: "HorizontalPodAutoscalerによるworkloadの自動scale"
-summary: "DeploymentのHorizontalPodAutoscaler target、metric、scale動作を構成します。"
+title: "HorizontalPodAutoscalerによるworkload autoscaling"
+summary: "Deployment向けにHorizontalPodAutoscalerのターゲット、メトリクス、スケーリング挙動を設定します。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+    title: "Horizontal Pod Autoscaling (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["missing metrics", "stabilizationWindowSeconds"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/
+    title: "HorizontalPodAutoscaler walkthrough (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["php-apache", "metrics-server"]
 ---
 
-## シナリオ
+:::brief パフォーマンスチケット: レポート急増時に Web ワーカーをスケールする
+社内レポートサイトが `stage` の Deployment として稼働しています。チームは CPU 使用率に基づき 2 から 6 レプリカでスケールしたいと考えています。新しいオートスケーラーは CPU ターゲットを unknown と表示しています。メトリクスパイプライン障害か、ワークロードの request 漏れかを特定し、負荷の上下に伴う挙動を検証します。変更チケットにはターゲット、実レプリカ数、Pending Pod の理由が必要です。
+:::
 
-campaign中にtrafficが3倍になり、API podが飽和する一方、他nodeには余裕があります。手動でreplicaを増やす対応はpeak後に届きます。管理者はCPU utilisationをtargetとするHorizontalPodAutoscalerを作り、loadに応じてreplica数を自動調整します。autoscaling設定は最近のcurriculum改訂で加わったCKAの明示的なcompetencyです。
+## メトリクスからレプリカ数までの controller 動作を追う
 
-## 押さえておく知識
+HorizontalPodAutoscaler (HPA) は scale インターフェース経由でワークロードの期待レプリカ数を更新します。Deployment は引き続き ReplicaSet を所有し、scheduler が Pod を配置します。HPA は既存 Pod にメモリや CPU を追加しません。オートスケーラーがレプリカ増加を要求してもクラスタに空き容量がなければ、オートスケーラーが正常でも新しい Pod の一部が Pending のまま残り得ます。
 
-### HPAはmetricに応じてDeploymentをscaleする
+CPU 使用率では、controller が CPU 使用量とコンテナの CPU request を比較します。`400m` を要求して `200m` 使用している Pod は使用率 50% です。ここで分母になるのは request であり、limit は別の制約です。関連コンテナに CPU request がないと、その Pod の使用率は未定義になります。サイドカーを含め、Pod CPU メトリクスに含まれる全コンテナを確認します。このリソース使用率の例には動作する Metrics API も必要で、カスタムや外部メトリクスには別の API とアダプターが必要です。
 
-HorizontalPodAutoscalerはscale対象、通常はDeploymentと、metric specificationを参照します。podのCPU requestに対するCPU utilisationがよく使われるmetricです。Prometheus adapterを通じたmemoryやcustom metricも利用できます。HPA controllerはmetrics APIから値を取得し、minReplicasとmaxReplicasの範囲でtarget replica数を調整します。Deploymentのscale subresourceにHPAがreplica数を書き込みます。HPAが接続されると、手動scaleではなくHPAがreplica数を管理します。事例では最低3、最大12に制限して費用とcapacityの両方を管理します。
+| 症状 | 最初に読むもの | 区別できること |
+|---|---|---|
+| 現在の CPU メトリクスが unknown | `kubectl describe hpa` と `kubectl top pods` | メトリクス収集障害か、リソース request の設定漏れか |
+| 期待数が Ready 数より多い | Deployment と Pod のイベント | スケール推奨の成功か、スケジューリングまたは起動失敗か |
+| レプリカ数が上限に張り付く | HPA 条件と実負荷 | レプリカ上限到達か、メトリクス取得不能か |
+| 負荷低下後にすぐ縮小しない | HPA の behavior と直近の推奨値 | stabilization 期間か、スケール操作の失敗か |
 
-接続後のreplica数はHPAが上下限内で管理します。手動scaleと競合させません。
+## 別のスケール範囲で公式 HPA マニフェストを使う
 
-### Metricはrequestとmetrics serverに依存する
+Kubernetes の [HPA ウォークスルー](https://v1-37.docs.kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/#autoscaling-on-multiple-metrics-and-custom-metrics)には `php-apache` 向けの `autoscaling/v2` 例があります。下の応用例は `report-web` というサンドボックス Deployment、目標 60%、2 から 6 レプリカを使います。先に `stage` に同名 Deployment を用意し、Pod テンプレートへ CPU request を設定し、Resource Metrics API の動作を確認してください。このマニフェストは HPA だけを作成し、ターゲット Deployment は作成しません。
 
-CPU utilisationはpod CPU requestに対する使用率を計算するため、requestがないとHPAの計算が成立しません。metrics serverはkubectl topとHPAが使うresource metricを提供します。metrics serverがないとHPA targetはunknownとなり、scaleも進みません。scale behaviour fieldのstabilisation windowで頻繁な増減を抑えられます。管理者はHPA tuningを疑う前に、containerにrequestがあるかを確認します。試験環境にはmetrics server相当が用意される場合があり、kubectl get hpaでtarget percentageとcurrent、desired replica数を調べます。
-
-requestがなければ意味のあるutilisation計算はできません。先にmetrics serverを確認し、その後tuningします。
-
-### Scale behaviourで安定性を保つ
-
-scale-down stabilisationはload低下後もしばらく縮小を遅らせ、振動を防ぎます。scale-up policyはreplicaを増やす速度を制御します。behavior specificationは従来の全体的なstabilisation defaultを、scale方向別のruleで置き換えます。HPAの振動はcapacityを浪費しpodを頻繁に入れ替えます。事例ではcampaign終了時にfleetが不安定にならないよう、scale-down stabilisationを分単位で設定します。試験ではpolicy名の暗記より、負荷を与えたときに見えるscale結果を理解します。
-
-stabilisation windowで急な動きを抑えます。振動はHPA自体の障害ではなくtuningの問題です。
-
-### Autoscalingの上下限でclusterと費用を守る
-
-maxReplicasはmetricが暴走した際の影響上限を設けます。minReplicasは最低限の可用性を確保します。HPAとcluster autoscalerを連携すると、pod需要に応じてnodeも追加できます。Vertical Pod Autoscalerはrequestを適正化する補助toolですが、HPAとは別の仕組みです。curriculum competencyはHPAの作成と検証を含むworkload autoscaling設定です。管理者は負荷を生成し、replica数が上限内で増えることを確認し、安定化後に縮小することも検証します。
-
-上下限は安全設計の一部です。loadを増減して両方向の動作を確認します。
-
-検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。campaign traffic surgeではkubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
-
-campaign traffic surgeへの対応は、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
-
-## 実践手順
-
-CPU loadに応じてAPI Deploymentをreplica 3から12の間でscaleします。
-
-1. utilisation metricを正しく計算できるようcontainer CPU requestを設定します。
-2. kubectl topでmetrics serverが動作することを確かめます。
-3. CPU utilisation 60%をtargetとするHPAを作ります。
-4. loadを生成し、replicaが上限内で増える様子を監視します。
-5. loadを除き、安定化後に縮小することを確認します。
-
-```bash
-kubectl top pods -n production | head
-kubectl autoscale deployment api --cpu-percent=60 --min=3 --max=12 -n production
-kubectl get hpa -n production -w
-kubectl describe hpa api -n production
+```yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: report-web
+  namespace: stage
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: report-web
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 180
 ```
 
-container requestがあることでutilisationが意味のある値になります。kubectl autoscaleは試験taskでもよく使う形式でHPA、上下限、targetを設定します。load中にHPA eventとreplica数の変化を見れば、metrics server、controller、Deployment scaleをつなぐ処理を確認できます。describe出力にはcurrent metricとscale判断の理由が表示されます。
+このチケットでは安定化ウィンドウを明示しています。スケールダウン時、controller は最新の低い推奨値を即採用するのではなく直近の推奨値を考慮します。これにより不要な Pod 入れ替えを起こさず次のバーストを吸収できます。レプリカ範囲と安定化ウィンドウは別リスクに対処しており、範囲は総数を制限し、ウィンドウは短いメトリクス低下の影響を抑えます。
 
-| Field | 意味 | 未設定時の問題 |
-|---|---|---|
-| scaleTargetRef | scale対象のDeployment | HPAの接続先がない |
-| minReplicas | 可用性の下限 | maxReplicasだけでは下限なし |
-| maxReplicas | 費用とcapacityの上限 | 過剰scaleの危険 |
-| metrics target | utilisation割合 | metricがなければunknown |
+基本の推定式は現在の数に現在値と目標値の比を掛けて切り上げます。3 つの Ready レプリカが平均 90% 使用で目標 60% なら、理想的な推奨値は `ceil(3 × 90 / 60)` で 5 です。この計算では全 Pod の有効メトリクスがあり他制約がない前提です。実際の controller は許容誤差、Pod readiness、欠損メトリクス、レプリカ境界、スケーリングポリシーに応じて結果を調整します。複数メトリクスでは個別に評価して通常は最大の推奨値を採用し、あるメトリクスが失敗して残りも縮小推奨のみなら縮小をスキップすることがあります。
 
-## よくある落とし穴
+## オートスケーラーを変更する前に証拠を選ぶ
 
-- **CPU requestを設定しない。** utilisation計算ができません。最初にrequestを設定します。
-- **metrics serverがない。** HPA targetがunknownになります。metric供給を用意します。
-- **HPAと手動scaleを競合させる。** replica数が戻されます。scaleはHPAに任せます。
-- **maxReplicasを無制限にする。** 異常metricで過剰scaleします。上限を意図して設定します。
-- **stabilisationを調整しない。** podの頻繁な入れ替えを招きます。scale-down windowを設定します。
+```oca-lab
+{
+  "id": "cka-l-2-3-hpa-evidence",
+  "type": "branch",
+  "title": "unknown になった CPU 使用率ターゲットを診断する",
+  "prompt": "レポートサイトの HPA が CPU 使用率を unknown と表示しています。次の確認を選び結果を辿ってください。",
+  "trademark": "Kubernetes 公式ドキュメントに基づくブラウザーシミュレーションです。Kubernetes は The Linux Foundation の商標です。OpenCert Academy は The Linux Foundation と提携していません。",
+  "start": "metric",
+  "nodes": {
+    "metric": {
+      "prompt": "HPA が現在の CPU 使用率を計算できません。データ収集障害とワークロード設定誤りを分ける証拠はどれですか。",
+      "choices": [
+        {"label": "Pod メトリクスを確認し HPA を describe する", "next": "request", "verdict": "best", "outcome": "Pod の CPU 計測値は取得できています", "explain": "HPA イベントがプロキシサイドカーの CPU request 漏れを報告しています。"},
+        {"label": "最大レプリカ数を引き上げる", "verdict": "avoid", "outcome": "CPU 使用率は unknown のままです", "explain": "上限を変えても不足している CPU request やメトリクスは補えません。"}
+      ]
+    },
+    "request": {
+      "prompt": "チケットに示された適用済み Pod ではサイドカーに CPU request がありません。チームはどの変更を検証すべきですか。",
+      "choices": [
+        {"label": "テンプレートに計測済みの CPU request を設定し新 Pod を確認する", "verdict": "best", "outcome": "オートスケーラーが CPU 使用率を評価できるようになりました", "explain": "代替 Pod が Ready になりメトリクスが届いたら、HPA の計測率と期待レプリカ数を確認します。"},
+        {"label": "テンプレートは変えず Deployment の可用性だけを監視する", "verdict": "avoid", "outcome": "Ready Pod があっても分母が未定義のままです", "explain": "可用性だけでは要求した使用率メトリクスが定義されていることになりません。"}
+      ]
+    }
+  }
+}
+```
 
-## 試験のポイント
+## スケール判断を検証し容量を確認する
 
-- metric targetを指定してDeployment用HPAを作成する。
-- requestとmetrics serverが利用率を提供することを確認する。
-- minとmax replica数でscaleを制限する。
-- load時のscale upとscale downを検証する。
+サンドボックスでマニフェストを `report-hpa.yaml` として保存し、適用して HPA のスケール対象を確認し、Deployment のセレクターで Pod を確認します。`kubectl top` には metrics API が必要です。計測値が見えることは API が Pod CPU データを返せる証拠になりますが、HPA が request 値から使用率ターゲットを計算できることまでは示しません。
 
-## まとめ
+```bash
+kubectl apply -f report-hpa.yaml
+kubectl -n stage get hpa report-web
+kubectl -n stage describe hpa report-web
+kubectl -n stage top pods
+kubectl -n stage get deployment report-web
+```
 
-- campaign traffic surgeへの対応前に、現在のcluster状態を読み取ります。
-- **HPAはmetricに応じてDeploymentをscaleする。** HorizontalPodAutoscalerは通常Deploymentを参照し、metric specificationに従います。
-- **Metricはrequestとmetrics serverに依存する。** CPU utilisationはpod CPU requestに対する使用率を計算するため、requestが必要です。
-- **Scale behaviourで安定性を保つ。** scale-down stabilisationはload低下後の縮小を遅らせ、振動を抑えます。
-- **Autoscalingの上下限でclusterと費用を守る。** maxReplicasがmetric暴走時の規模を制限します。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+Deployment の現在レプリカ数が増えても期待 Pod が Ready にならない場合は、ReplicaSet と Pod 条件を見ます。CPU やメモリの request、taint、配置要件がすべてスケジューリングに影響し得ます。オートスケーリング閾値を変える前にスケジューリングイベントを確認します。負荷が下がったら設定済み安定化ウィンドウを考慮します。単一スナップショットは変化途中かもしれないため、負荷、使用率、期待レプリカ数、Ready レプリカ数の時系列を残します。
+
+デプロイツールが Deployment マニフェストを管理している場合は `replicas` フィールドの変更を調整します。固定の `replicas` を再適用すると自動スケーリングと競合します。Kubernetes ウォークスルーでは HPA 併用時にそのフィールドを削除する方法を説明しています。適用方式を評価し結果の容量を確認してください。レプリカ数を増やすためだけにリソース request を削ってはいけません。request はスケジューラ配置と使用率計算の両方に必要です。
+
+## 2 つの観測ウィンドウで HPA イベントを追跡する
+
+負荷テスト前に開始レプリカ数、実 Pod のリソース request、HPA ターゲットを記録します。承認済みサンドボックスで制御された負荷テストだけを実行し、トラフィック量と HPA 計測使用率を記録します。公式式で推奨値を推定して controller の期待レプリカ数と比較し、制限がかかっていればどの条件や behavior ルールが制約したか確認します。生の推奨値は有用ですが実際の controller 判断に取って代わるものではありません。
+
+負荷低下時は 2 つ目の観測ウィンドウを見ます。ピーク直後の短い休止では新推奨値が 2 でも、3 分の安定化ウィンドウ中は直近の高い推奨値が残ります。期間経過後に再確認します。負荷が戻れば縮小を見られない場合もありますが、これは次のバースト時の頻繁な入れ替えを防ぐ挙動です。
+
+scale ターゲットが報告する数と実際に応答可能な Pod 数を分けて記録します。現在数が 3 から 5 に増えたのに可用 Pod が 3 つだけなら、残り 2 Pod のイベントから次の確認を決めます。クォータ超過なら Pod 作成が止まり、スケジューリング失敗なら Pending に残り、起動遅延なら unready のままです。それぞれ別層のため、HPA ターゲット変更だけでは 3 つすべてを解決できません。
+
+CPU データがないときに推測でメモリメトリクスを追加しないでください。まず目的のサービス指標を確認し、選択シグナルのメトリクス取得と分母となる request を確かめます。メトリクスを変更したら別の負荷パターンと比べるのではなく、同じ計画観測を繰り返します。
+
+:::exam-lens スケーリング判断と実際のサービス容量を切り分ける
+`scaleTargetRef`、メトリクス種別、ターゲット、上限、イベントを確認します。期待通りに期待数が変わることを確認し、その後 Pod が Ready になりテストトラフィックを処理できることを確認します。
+:::

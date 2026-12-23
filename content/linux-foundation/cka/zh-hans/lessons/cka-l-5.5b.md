@@ -1,90 +1,116 @@
 ---
 id: cka-l-5.5b
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.5]
 lang: zh-hans
-title: "网络排查综合实战：DNS、策略与路径"
-summary: "结合 DNS、NetworkPolicy、endpoint 和路由证据，解决由多个原因引发的网络故障。"
+title: "网络排障综合实践：结合 DNS、策略与路径"
+summary: "结合 DNS、NetworkPolicy、端点和路由证据，解决多原因叠加的网络故障。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/
+    title: "Debugging DNS Resolution (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["nslookup kubernetes.default", "Check if the DNS pod is running"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/
+    title: "Network Policies (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["implicitly allowed", "both the egress policy"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+    title: "Debug Services (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Does the Service have any EndpointSlices?", "Does the Service work by IP?"]
 ---
 
-## 场景
+:::brief 维护窗口后两个调用方出现不同故障
+发布完成后，定时报表客户端无法解析任何内部名称。发票客户端可以解析其 API 名称，但仍遭遇连接失败。此次发布修改了报表命名空间的 egress 策略，并滚动更新了新的发票 Pod。需要确定每个现象说明了什么，以及哪些检查可以区分这两处故障。
+:::
 
-一次变更窗口结束后，同时出现三种症状：部分 Pod 无法使用 DNS，一个 Service 无法访问，原本允许的流量也开始超时。试图用单一原因解释所有现象的做法屡屡失败。管理员针对 DNS、策略、endpoints 和节点位置建立证据矩阵，发现同一变更窗口引入了两个独立故障，此外还有一个原本就存在的 selector 错误。综合实战将网络课程中的知识融会贯通。
+## 为每个客户端保留独立基线
 
-## 需要了解的内容
+在每次配置修复前后，测量相同的目标、端口和协议。先记录客户端 Pod 身份、命名空间、标签、节点、DNS 策略和目标 Service。如果容器具备所需工具且已获授权，优先从受影响的工作负载执行测试。调试 Pod 的标签、DNS 设置、命名空间或节点位置可能不同；用作对比时请记录这些差异。如果调试 Pod 能通而工作负载不能通，找出两者流量路径的差异环节。
 
-### 多原因故障需要证据矩阵
-
-变更窗口中经常同时出现互不相关的故障。管理员将每种症状与 DNS 响应、slice 内容、流量两个方向上的策略许可，以及客户端所在节点列成表格。每个证据单元格都能排除某种症状的可能原因，而不是强行用一个原因解释所有现象。场景矩阵显示：命名空间 A 的 DNS egress 被拒绝；命名空间 B 因 selector 漂移而出现空 slice；命名空间 C 的策略按预期拒绝流量，却被误认为是故障。按矩阵整理证据，可避免修复一个问题后就宣布成功，却遗留另外两个故障。
-
-将每种症状与各层证据对应。变更窗口中的多个独立故障很容易被忽略。
-
-### 策略的方向性解释了矩阵中一半的问题
-
-只有源端允许 egress 且目标端允许 ingress，流量才能通过。DNS egress、数据库 ingress 和返回路径的影响，都应占据矩阵中的对应单元格。场景中的超时流量虽然允许 egress，但目标命名空间的策略因标签过期而选错了 Pod。Deployment 重命名 Pod 后，标签漂移会悄然使策略失效。策略审计应定期将 selector 与当前 Pod 标签进行差异比对。结合 DNS 和策略进行排查，是 domain five 中最值得考查的综合能力之一。
-
-检查两个方向和当前标签。策略选择的是实际对象，而非配置意图。
-
-### 节点位置能限定许多网络症状的范围
-
-客户端 Pod 所在节点会影响 kube-proxy 行为、CNI 插件状态和反亲和结果。从不同节点上的 Pod 重复探测，可区分集群级故障和节点本地故障。场景中的一个无法访问的 Service，从两个节点访问正常，但从代理状态过期的节点访问失败。考虑节点位置后重复探测，只需五分钟就能避免数小时的全局猜测。调试 Pod 应按测试需求有意放置，必要时使用 node selector。
-
-跨节点重复探测。节点位置可把全局谜团缩小为本地故障。
-
-### 恢复验证应重新执行整套矩阵
-
-每个故障分别修复：允许 DNS egress、修正 selector、重启 kube-proxy。每项修复后，既要重新运行失败的探测，也要重新运行此前通过的回归探测。管理员只有在整套矩阵都符合预期连通性后才关闭事件，其中也包括原本就应该被拒绝的流量。考试综合任务会根据最终连通性矩阵评分，因此完成全部验证比仅缓解一个症状更重要。网络排查结束时应有证据表格，而不是凭感觉判断。
-
-关闭事件前，确保完整矩阵均通过，其中包括预期的拒绝结果。
-
-验证时，应通过第二条命令重新读取集群状态，而不是只凭记忆判断刚才执行的 apply。对于三个故障同时出现的变更窗口，使用 kubectl get 和 kubectl describe 查看对象，再检查评分所需字段：image、replicas、就绪数量、endpoints、binding 或 condition。观察 rollout 和 readiness 直到状态收敛，不要假设 API 接受请求就代表集群已经收敛，因为控制器会异步协调，考试环境也会等待就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC，或选择了错误 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见状态才是有效证据，评分器模拟的是修复后的实际行为。应把三个故障同时出现的变更窗口当作收敛问题，而不是单条命令的问题：API server 接受清单只是起点，控制器、kubelet 和云集成组件都需要分别完成协调，期望状态才会成为可观察行为。按对象类型设计第二来源验证。Deployment 通过 ReplicaSet 数量和 rollout 状态收敛。Service 要用 DNS 查询和 EndpointSlice 验证，不能只看 Service YAML。存储 claim 要检查 Bound 状态，并依次确认 Pod 挂载成功。Node 要检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果两个来源结果不一致，应以控制器可见的运行时状态为准，并在产生错误视图的配置源处修复。把命令输出和时间戳写入工单，让同事无需听你讲解也能复现检查，然后再宣布完成。这样可以将偶然成功的 apply 变成有依据的运维操作；在限时性能考试中，也能避免代价最高的失误：上一项任务始终没有收敛，你却已经转去做下一项。时间紧迫时，先运行最快的只读验证，再观察较慢的收敛过程，这样即使时钟迫使你重新分配精力，也能先保存已取得的证据。
-
-## 实际操作
-
-使用证据矩阵排查包含三种症状的网络故障。
-
-1. 根据初始探测结果，建立症状与网络层级矩阵。
-2. 针对每条受影响路径测试 DNS、slice、Pod IP 和 ClusterIP。
-3. 将 NetworkPolicy selector 与实时 Pod 和命名空间标签对照检查。
-4. 从不同节点上的 Pod 重复关键探测。
-5. 按故障分别修复，然后重新运行完整矩阵，包括预期的拒绝流量。
+从受影响的报表客户端检查已知内部名称。[Kubernetes DNS 排查指南](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/#check-the-local-dns-configuration-first)会测试 `kubernetes.default` 并读取诊断 Pod 的解析器配置。以下只读命令将其改写用于现有的报表客户端。已知测试名称的解析结果同样取决于客户端的集群 DNS 搜索配置。
 
 ```bash
-kubectl exec deploy/probe-a -- nslookup postgres.database.svc.cluster.local
-kubectl get networkpolicy -A
-kubectl get endpointslices -n database
-kubectl get pods -A -o wide | head -20
-kubectl exec deploy/probe-a -- curl -s --max-time 5 http://api.production.svc.cluster.local/health
+kubectl -n reports exec report-client -- cat /etc/resolv.conf
+kubectl -n reports exec report-client -- nslookup kubernetes.default
+kubectl -n kube-system get service kube-dns
+kubectl -n kube-system get pods -l k8s-app=kube-dns -o wide
 ```
 
-矩阵探测从受影响命名空间中的 DNS 查询开始，再检查所有命名空间的策略列表，以及无法访问的 Service 所对应的 slice 内容。Pod 位置列表可用于限定节点本地故障的可能性。从不同节点上的客户端访问 Service，能确认每项针对性修复后的故障范围。最终重新运行完整测试，包括被拒绝的流量，以证据而非口头声明结束事件。
+DNS 指南使用 `kube-dns` Service 名称和 `k8s-app=kube-dns` 标签检查 CoreDNS。读取 Pod 解析器配置中的实际地址。部分部署使用节点本地缓存或自定义 DNS 路径，应查询该部署对应的 Service 和 Pod。对于已知健康的对比客户端，确认相同的内部名称是否经由预期服务器解析。记录响应是超时、否定 DNS 响应，还是有效但非预期的地址。不同模式对应不同的下一步检查。
 
-| 证据 | 定位的故障 | 修复方向 |
-|---|---|---|
-| 仅一个命名空间的 DNS 失败 | Egress 策略拒绝 DNS | 允许发往 CoreDNS 的 egress |
-| Pod 已就绪但 slice 为空 | Selector 标签漂移 | 对齐 Service selector 标签 |
-| 仅一个节点访问失败 | kube-proxy 状态过期 | 重启该节点上的代理 |
-| 策略正确但连接超时 | 标签漂移导致策略失效 | 对照实时标签审计 selector |
+如果测试集群名称有 DNS 响应但应用名称失败，对比查询名称、搜索后缀和预期记录。从其他命名空间测试可能在其搜索后缀下解析同一个短名称。工单中应各保留一次成功查询和一次失败查询，并附带服务器和名称。如果该 Pod 的任何查询都收不到回复，在修改全局 DNS 设置前先与健康客户端对比解析器可达性。仅在上游解析时失败是另一类问题；内部名称可解析而转发的外部查询失败也很常见，因此不要草率把问题归咎于内部 DNS。
 
-## 常见错误
+## 对比已生效的标签与 egress、ingress 策略
 
-- **坚持用单一原因解释所有问题。** 变更窗口可能同时引入多个故障。为每种症状建立矩阵。
-- **只看 NetworkPolicy YAML，不检查实时标签。** 标签漂移会悄然破坏策略选择。与实际标签比较。
-- **只从一个节点探测。** 节点故障会伪装成全局问题。从不同节点重复测试。
-- **修复一个故障就关闭事件。** 其他故障仍可能隐藏。重新运行完整矩阵。
-- **不验证预期的拒绝结果。** 过度开放的修复也可能成功 apply。确认本应拒绝的流量仍被拒绝。
+NetworkPolicy 依赖支持它的网络插件。检查选择源端的 egress 策略和选择目标端的 ingress 策略。两个方向的隔离彼此独立。在某个被隔离的方向上，所有适用的策略允许规则共同组成允许集合。如果客户端 egress 和后端 ingress 都被隔离，两侧都必须允许发起目标连接。对已允许连接的回复会被隐式允许，而在相反方向发起的新连接则需要独立的策略判定。
 
-## 考试重点
+```bash
+kubectl get namespaces reports invoices kube-system --show-labels
+kubectl -n reports get pods --show-labels -o wide
+kubectl -n invoices get pods --show-labels -o wide
+kubectl -n reports get networkpolicies -o yaml
+kubectl -n invoices get networkpolicies -o yaml
+```
 
-- 为多原因故障建立证据矩阵。
-- 根据实时标签审计策略 selector。
-- 根据客户端 Pod 节点位置限定故障范围。
-- 使用完整连通性矩阵验证恢复。
+对于 DNS，检查源端实际使用路径的目标。仅放行 TCP 53 端口会遗漏许多客户端的常规 UDP 查询。应根据集群 DNS 部署及其获准策略同时考虑 UDP 和 TCP，并按需核查目标侧策略。围绕转换后 Service 地址的策略执行可能取决于插件和流量路径，因此需核实实际配置并验证获准请求。仅修改工作负载授权范围内的策略，然后从原工作负载确认名称解析，并验证刻意受限的路径仍符合约定策略。
 
-## 小结
+阅读选择器时，注意已生效策略中的缩进。同一个 peer 条目内同时写 namespace 选择器和 Pod 选择器表示两者必须同时满足；拆成独立列表项则表示备选关系，会扩大允许集合。对比选择目标命名空间的标签与 Pod 的实际标签。如果源 Pod 标签未匹配 egress 策略的顶层选择器，该策略不会对其生效。流量超时的报告是执行这些检查和查看网络实现授权遥测的线索，它本身并不能直接指认某条策略规则。
 
-- 优先处理三个故障同时出现的变更窗口：变更前读取当前集群状态。
-- **多原因故障需要证据矩阵：** 变更窗口经常会同时引入互不相关的故障。
-- **策略的方向性解释了矩阵中一半的问题：** 只有源端允许 egress 且目标端允许 ingress，流量才能通过。
-- **节点位置能限定许多网络症状的范围：** 客户端 Pod 所在节点会影响 kube-proxy 行为、CNI 插件状态和反亲和结果。
-- **恢复验证应重新执行整套矩阵：** DNS egress 许可、selector 修正和 kube-proxy 重启应按故障分别执行。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不能只凭 apply 成功判断。
+在报表工单中，获准的 DNS 流量属于工作负载的运行契约。编辑单个清单之前先检查所有现有有效允许规则。可能已有另一条选择该源端的策略放行了解析器，此时仅凭一条规则缺失还不足以解释超时。如果同一节点上有另一个客户端使用预期解析器，精确对比两者的命名空间标签和选择器匹配情况，从而在控制节点位置变量的同时定位策略差异。
+
+## 针对第二个症状检查 Service 端点
+
+发票客户端 DNS 成功缩小了故障范围。确认返回 IP 匹配目标发票 Service，再检查 Service 选择器、匹配的 Pod 和 EndpointSlices。[Debug Services 排查流程](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/#does-the-service-have-any-endpointslices)使用 Service 标签查找 slice。按如下方式调整标签和命名空间。
+
+```bash
+kubectl -n invoices get service invoice-api -o yaml
+kubectl -n invoices get pods --show-labels -o wide
+kubectl -n invoices get endpointslices -l kubernetes.io/service-name=invoice-api -o yaml
+```
+
+| 观测客户端 | DNS 结果 | Service 证据 | 下一步验证 |
+|---|---|---|---|
+| 报表客户端 | 已知内部名称超时 | 与发票 slice 无关 | 确认解析器目标及适用于该客户端的策略 |
+| 发票客户端 | 名称解析为目标地址 | 发布后没有合格成员 | 对比生效的 Service 选择器与线上 Pod 标签及端口名称 |
+| 另一节点上的对比客户端 | 相同的解析器与适用策略 | 相同的当前 slice 数据 | 若仅一个客户端仍失败，对比该节点的 Service 路径 |
+
+即使另一处 DNS 故障仍未解决，slice 数据也能定位选择器错误。修改选择器前先确认哪个发布拥有各个标签。禁用宽泛策略或回滚无关工作负载后症状消失，可能影响多条路径，证据效力较弱。精准且经评审的修复，加上对两个原客户端的重复验证，才能更清楚地证明是什么恢复了服务。
+
+如果发票 Pod 已被正确选中但其 slice 条目未就绪，请检查受影响副本的就绪证据。在把选择器当作原因前，核查探针失败原因及其底层依赖。同时确认发布状态是否包含旧副本，以及对应 slice 在更新期间是否仍有就绪后端。记录每次探测时的地址和条件，有助于区分短暂的就绪切换与持续的选择器漂移。
+
+## 判断两项观察结果分别证明了什么
+
+```oca-lab
+{
+  "id":"cka-l-5-5b-network-evidence",
+  "type":"branch",
+  "title":"区分 DNS 可达性与后端缺失",
+  "prompt":"报表 Pod 在文档示例的 DNS 探测中超时。发票 Pod 可以解析目标名称，但发票 Service 的合格端点为零。",
+  "trademark":"基于 Kubernetes 官方文档的浏览器模拟。Kubernetes 是 The Linux Foundation 的商标。OpenCert Academy 与 The Linux Foundation 无隶属关系。",
+  "start":"dns",
+  "nodes":{
+    "dns":{
+      "prompt":"一个可比对的报表 Pod 可以访问解析器，而受影响的报表 Pod 刚被一条 egress 策略选中。应该对比什么？",
+      "choices":[
+        {"label":"检查受影响 Pod 的 DNS 目标和适用的 egress 规则","verdict":"best","next":"invoice","outcome":"模拟策略遗漏了报表客户端配置的解析器","explain":"在为所需 DNS 流量准备规则前，先核查实际 Pod 和目标地址。"},
+        {"label":"重命名发票 Service 以同时修复两个客户端","verdict":"avoid","outcome":"报表客户端的已知 DNS 查询仍然超时","explain":"修改另一个 Service 的名称无法衡量报表客户端的 DNS 可达性。"}
+      ]
+    },
+    "invoice":{
+      "prompt":"发票 Service 选择 app=invoice-api，但新 Pod 只带有 app=billing-api 标签。如何验证预期恢复？",
+      "choices":[
+        {"label":"在源清单中修正选择器或标签，并验证 slice 与原始请求","verdict":"best","outcome":"正确的 Pod 出现在端点中，原始发票请求成功","explain":"EndpointSlices 确认了选择结果，原始请求确认了客户端流量路径。"},
+        {"label":"报表客户端首次解析成功后就关闭两个工单","verdict":"avoid","outcome":"发票客户端仍然没有合格后端","explain":"DNS 变更不能说明发票 Service 的成员选择是否正常。"}
+      ]
+    }
+  }
+}
+```
+
+在确认客户端策略、后端成员和流量策略均可比之后，再把随节点位置变化的差异留给节点级排查。节点对比能识别局部症状，但具体负责组件取决于集群如何实现 DNS、Pod 网络和 Service。分别记录两项修复配置。从报表客户端重复已知 DNS 检查和原始应用请求，并重复发票 DNS 查询、slice 检查和原始应用请求。将结果与相同客户端绑定，才能让恢复评审可复现。
+
+:::exam-lens 独立跟踪两条客户端路径
+DNS 成功与端点合格性回答的是不同的问题。用线上选择器核实策略，并从发生故障的工作负载自身验证每项结果。
+:::

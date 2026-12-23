@@ -149,6 +149,7 @@ func TestCheckSourceURLVendorDomains(t *testing.T) {
 		"https://docs.github.com/en",
 		"https://github.com/cncf/curriculum/blob/main/cks/README.md",
 		"https://github.com/GoogleContainerTools/distroless",
+		"https://postgres-operator.readthedocs.io/en/latest/reference/cluster_manifest/",
 		"https://cli.github.com/manual/gh_secret_set",
 		"https://prometheus.io/docs/",
 		"https://kyverno.io/docs/",

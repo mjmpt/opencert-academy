@@ -1,94 +1,99 @@
 ---
 id: cka-l-1.2b
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.2]
 lang: ja
-title: "worker nodeの管理: label、taint、nodeのライフサイクル"
-summary: "clusterの構成変更に合わせ、worker nodeを参加させ、labelとtaintを設定し、drainして削除します。"
+title: "ワーカーノードの管理: Label、Taint、ノードライフサイクル"
+summary: "クラスタ構成の変化に応じて、ワーカーノードの参加、ラベル付け、taint、drain、削除を行います。"
+origin: ai-draft
+sources:
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["the command to bootstrap the cluster"]
+  - url: https://www.cncf.io/certification/expert/cka
+    title: "CKA (CNCF)"
+    checked: 2026-12-23
+    expect: ["Cluster Architecture, Installation & Configuration", "Troubleshooting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief メンテナンスチケット: サービスを止めずに障害ワーカーを退役させる
+ハードウェア監視が `worker-3` のメモリエラーを検知しました。現在このノード上では複数のステートレス API レプリカ、DaemonSet のログエージェント 1 つ、および単体のメンテナンス用 Pod が動いています。代替ノード `worker-4` はラックに収容済みで、専用 GPU ワークロードプールに参加させる準備ができています。PodDisruptionBudget を守りながら `worker-3` を安全に退役させ、Node オブジェクトとホスト状態の両方を整理し、`worker-4` を参加させて承認済み GPU ワークロードだけが配置されるようラベルと taint を設定してください。
+:::
 
-hardware検査に失敗したworker nodeを、podを急に停止させずclusterから取り除く必要があります。管理者はnodeをcordonして新しい配置を止め、podを他のnodeへdrainし、clusterの構成からnodeを削除します。その後、交換したnodeにGPU workload pool用のlabelを付けます。nodeの参加と削除は日常的な作業ですが、自発的な中断への配慮やDaemonSetの扱いには注意が必要です。
+## ワーカー参加はホスト ID と API オブジェクトを結び付ける
 
-## 押さえておく知識
+`kubeadm` クラスタにワーカーノードを追加すると、2 つの側面が強く紐付きます。etcd に保存される `Node` オブジェクトと、Linux ホスト上の `/etc/kubernetes/` および `/var/lib/kubelet/` に保存される kubelet 設定およびクライアント証明書です。`kubeadm join` を実行すると、kubelet はブートストラップトークンで API サーバーに接続し、CA ハッシュを検証し、自身のクライアント証明書を生成したうえで、容量、割り当て可能リソース、ランタイムバージョン、トポロジーラベルを付けて Node オブジェクトを登録します。
 
-### 参加ではnodeの識別情報も登録する
+メンバーシップは両側に存在するため、Node オブジェクトを削除しただけではホストは初期化されません。そのマシンの kubelet は古い証明書を保持しており、再接続や将来の再参加と競合することがあります。ホストを再利用または再参加させる際は、コントロールプレーンでの `kubectl delete node <name>` と、対象ホストでの `sudo kubeadm reset` を必ずセットで実施してください。
 
-workerはcontrol planeから受け取ったendpoint、token、CA hashを含むkubeadm join commandで参加します。各nodeはhostname、kubelet version、capacity、allocatable resource、topology情報などのlabelを伴って登録されます。kubectl get nodesにはreadinessが整う前からNode objectが表示されます。resetしたnodeを再参加させる場合も同じ形式のcommandを使いますが、新しいtokenを発行します。Kubernetes内のnode識別情報はNode objectと、host上のkubelet credentialの両方です。Node objectだけを削除しても、誤って参加させたmachineの状態は消えません。hostでkubeadm resetを実行し、参加前の状態に戻して再利用します。
+## Label で対応するハードウェアプールへ配置を誘導する
 
-Node objectとhost上のkubelet状態を一致させます。片方だけを削除すると構成が食い違います。
+Label は Node オブジェクトに付与するキーと値のペアであり、`topology.kubernetes.io/zone`、環境ティア、ストレージ速度、GPU ハードウェアといった配置条件を示します。ワークロードは `nodeSelector` や `nodeAffinity` ルールでこれらのラベルを参照します。プール内の全ノードでラベルを統一するとスケジューリングが予測可能になり、特殊ハードウェアを必要とするジョブのために確保できます。
 
-### labelで配置に関係する情報を示す
-
-topology.kubernetes.io/zone、node poolの役割、GPUの有無などのlabelは、nodeSelectorやaffinityによる配置判断に使われます。管理者はpool、環境、hardware種別をlabelで示します。kubectl label nodeではkeyとvalueを指定して更新できます。同じpoolのnodeでlabelを揃えると、affinity ruleが予測どおりに働きます。labelのないnodeには、適切でないhardwareを必要とするworkloadまで配置されかねません。試験taskではnodeにlabelを付け、そのlabelが配置に与える結果を確認します。labelの数よりkeyを正確に指定することが重要です。
-
-pool内のlabelを統一します。affinityの精度はnode labelの精度で決まります。
-
-### taintは許容されるまで新規配置を拒む
-
-NoSchedule effectのtaintがあるnodeには、対応するtolerationを持たないpodを新たに配置できません。PreferNoScheduleは緩やかな指針です。NoExecuteは許容しない実行中のpodも退避します。kubectl cordonは保守時に使うNoSchedule taintをnodeへ付けます。taintは特殊hardware用poolへの一般workload配置を防ぎ、修理中nodeへの新規配置も防ぎます。事例ではdrain前に問題のあるworkerをcordonし、新しいpodを止めてから、既存podを計画的に終了または移動します。
-
-cordonはNoSchedule taintを付け、新規配置を止めます。既存のworkloadはそのまま動きます。
-
-### drainでpodを安全に自発退避させる
-
-kubectl drainはnodeをcordonし、PodDisruptionBudgetを尊重しながらpodをevictします。DaemonSet管理下のpodを対象外にするflagや、policyが許す場合だけ使う強制flagがあります。controller管理下のworkloadは別nodeで再作成され、PDBの範囲で可用性が保たれます。controllerに管理されない単独podは自動で再作成されないため、drainは警告します。この挙動は意図的です。drain後にNode objectを削除してhostをresetすればnodeの削除は完了です。交換nodeを参加させ、labelを付け、podを配置できる状態にします。cordon、drain、検証、削除、交換の順序が試験taskの対象です。
-
-drainはPDBを尊重し、単独podについて警告を出します。強制する前に警告を確認します。
-
-検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。故障したworkerの退役ではkubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
-
-故障nodeの退役は、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
-
-## 実践手順
-
-故障したworkerを退役させ、labelを設定した交換nodeを稼働させます。
-
-1. 故障nodeをcordonし、新規配置が止まったことを確認します。
-2. PodDisruptionBudgetを尊重してpodをdrainし、DaemonSet podをどう扱うか明示します。
-3. node上のpodがなくなったことを確認し、Node objectを削除してhostでkubeadm resetを実行します。
-4. 新しいtokenで交換nodeをclusterに参加させます。
-5. pool用のlabelを付け、nodeがReadyになりcapacityが認識されたことを確認します。
+ラベルの追加、上書き、削除には `kubectl label nodes` を使います。
 
 ```bash
-kubectl get nodes
-kubectl cordon node3
-kubectl drain node3 --ignore-daemonsets --delete-emptydir-data
-kubectl get pods -A --field-selector spec.nodeName=node3
-kubectl delete node node3
-kubectl label node node4 pool=gpu disktype=ssd
-kubectl describe node node4 | head -30
+kubectl label nodes worker-4 pool=gpu accelerator=nvidia-a100
+kubectl label nodes worker-4 pool=gpu-prod --overwrite
+kubectl label nodes worker-4 accelerator-
 ```
 
-cordonで新規配置を止めてからdrainし、PDBの範囲内で既存workloadを退避させます。単独podに関する警告は無視されず表示されます。空になってからNode objectを削除すればcluster構成からの退役が完了します。交換nodeには早い段階でlabelを付け、配置先を決められるようにします。describe出力でtaint、condition、capacityをまとめて確認します。
+末尾にハイフンを付けるとラベルキーを削除できます。ノードラベルの変更は既にそのノードで稼働している Pod を退避させず、以降の `kube-scheduler` による配置判断にのみ影響します。プール準備完了とする前に、ワークロードの `nodeSelector` が期待するキーと値の綴りを必ず確認してください。
 
-| 操作 | 配置への影響 | 実行中podへの影響 |
+## Taint と cordon で配置対象を制御する
+
+Label が適合するワークロードを引き寄せるのに対し、Taint は適合しないワークロードを遠ざけます。Taint はキー、任意の値、effect の 3 要素で構成されます。Kubernetes は 3 種類の effect をサポートします。
+
+| Taint effect | 一致する toleration がない新規 Pod への影響 | 稼働中の Pod への影響 |
 |---|---|---|
-| cordon | NoSchedule taintを付ける | なし。podは実行を続ける |
-| drain | PDBの範囲でevictする | podは他nodeへ移動する |
-| node削除 | cluster構成から外す | drain済みならなし |
-| node label | 配置先の指定が可能になる | 直ちには影響しない |
+| `NoSchedule` | ノードへのスケジューリングを拒否 | 影響なし(稼働継続) |
+| `PreferNoSchedule` | スケジューラが回避を試みる | 影響なし(稼働継続) |
+| `NoExecute` | ノードへのスケジューリングを拒否 | 退避(即時または `tolerationSeconds` 後) |
 
-## よくある落とし穴
+`worker-4` を GPU ワークロード専用にするには、`kubectl taint nodes worker-4 dedicated=gpu:NoSchedule` のような taint を設定します。一致する toleration を持つ Pod だけがスケジュール可能です。taint と label(`pool=gpu`)を組み合わせることで、taint が一般 Pod の混入を防ぎ、label と `nodeSelector` または `nodeAffinity` が GPU Pod を誘導します。taint の削除も末尾ハイフン表記(`kubectl taint nodes worker-4 dedicated=gpu:NoSchedule-`)で行います。
 
-- **drain前にnodeを削除する。** podが再配置されず停止します。先にcordonとdrainを行います。
-- **PDBを無視してdrainを強制する。** 可用性を守る設定を尊重し、eviction拒否の理由を確認します。
-- **単独podの警告を無視する。** 再作成するcontrollerがありません。移行するか、失われることを明示して対応します。
-- **交換poolにlabelを付けない。** workloadが避けるべきnodeを使うなど配置が乱れます。参加時にlabelを付けます。
-- **objectを残したままhostだけresetする。** hostとclusterの構成が食い違います。両方を更新します。
+`kubectl cordon worker-3` でノードを cordon すると、`spec.unschedulable: true` が設定され、`node.kubernetes.io/unschedulable:NoSchedule` taint が付与されます。稼働中の Pod は維持され、新規 Pod の到着だけが止まります。メンテナンス、ハードウェア交換、OS パッチ適用の最初の非破壊ステップとして使います。ノードを退役させずに作業を終えた場合は、`kubectl uncordon worker-3` で `spec.unschedulable` を解除し通常のスケジューリングへ戻します。
 
-## 試験のポイント
+## Drain は PodDisruptionBudget を尊重し、単独 Pod を警告する
 
-- tokenとcertificate pinningを使いworkerを参加させる。
-- 配置poolに一貫したlabelを付ける。
-- disruption budgetを尊重してnodeをcordon、drainする。
-- hostとclusterの両方を更新してnodeを削除、交換する。
+`worker-3` を cordon した後、`kubectl drain` でワークロードを安全に退避させます。`drain` はノードを cordon したうえで各 Pod に Eviction API を呼び出すため、該当する `PodDisruptionBudget` (PDB) の自発的中断ルールが守られます。`Deployment`、`StatefulSet`、`ReplicaSet` に管理される Pod は、正常な他ノード上で自動的に再作成されます。
 
-## まとめ
+ほぼすべての drain コマンドでよく使われる 2 つのフラグは次の通りです。
 
-- 故障workerを退役させる前に、変更前のcluster状態を読み取ります。
-- **参加ではnodeの識別情報も登録する。** workerはendpoint、token、control planeのCA hashを含むkubeadm join commandで参加します。
-- **labelで配置に関係する情報を示す。** topology、pool、hardware種別をlabelで表し、配置判断に使います。
-- **taintは許容されるまで新規配置を拒む。** NoSchedule effectのtaintは、tolerationのない新しいpod配置を防ぎます。
-- **drainでpodを安全に自発退避させる。** kubectl drainはnodeをcordonし、PodDisruptionBudgetを守ってpodをevictします。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+- `--ignore-daemonsets` は `DaemonSet` 管理の Pod(CNI エージェント、`kube-proxy`、ログ収集エージェントなど)をスキップします。これらは各ノードに固定されるため別ワーカーへ移動できません。
+- `--delete-emptydir-data` はローカル `emptyDir` ボリュームをマウントした Pod の退避を許可し、Pod 終了時に一時データが失われることを警告します。
+
+:::warning force を指定する前に単独 Pod の警告を読む
+どのコントローラーにも属さない単独 Pod が稼働している場合、削除後に誰も再作成しないため `kubectl drain` は既定で退避を拒否します。`--force` を指定するとその Pod は完全に削除されます。続行前に必要性を確認するか手動で移行してください。
+:::
+
+```bash
+kubectl cordon worker-3
+kubectl drain worker-3 --ignore-daemonsets --delete-emptydir-data
+kubectl get pods -A --field-selector spec.nodeName=worker-3
+kubectl delete node worker-3
+```
+
+`--field-selector spec.nodeName=worker-3` で退避後の残存 Pod を必ず確認します。通常は DaemonSet Pod(コントロールプレーンノードの場合は静的 Pod も含む)だけが残ります。退役ホストを停止する前に、退避された Deployment や StatefulSet の代替 Pod が他ノードで `Ready` に到達したことを確認してください。
+
+:::predict `kubectl drain worker-3 --ignore-daemonsets` を実行すると、`Cannot evict pod as it would violate the pod's disruption budget` というエラーが出ました。すぐに `kubectl delete pod --force --grace-period=0` で削除すべきでしょうか。
+いいえ。PodDisruptionBudget が、代替レプリカの準備が整っていない間に最低限の可用性を守っています。バジェットを上書きする前に、代替レプリカの起動を待つか、利用可能レプリカが PDB しきい値を下回っている原因を調査してください。
+:::
+
+## 代替ノードをエンドツーエンドで検証する
+
+`worker-3` を空にして API から削除したら、該当ホストで `sudo kubeadm reset` を実行し、再利用する場合は CNI ドキュメントに従って残留 CNI や `iptables` 状態を整理します。`worker-4` ではコントロールプレーンで生成した新しい `kubeadm join` コマンドを実行し、`kubectl get nodes` で `Ready` になった後にプール用ラベルと専用 taint を付与し、`kubectl describe node worker-4` で確認します。
+
+describe 出力では 4 点を確認します。`Conditions` がメモリ、ディスク、PID の圧迫なく `Ready=True` であること、`Labels` に正確なキーと値があること、`Taints` に正確なキー、値、effect があること、そして `Allocatable` が想定する CPU、メモリ、GPU 拡張リソースと一致していることです。`Ready` でもラベルや taint が欠けたノードは次の配置時に誤ったワークロードを受け入れてしまいます。
+
+最終確認として、GPU ノードの `nodeSelector` と toleration に一致する軽量テスト Pod が `worker-4` に配置され、toleration を持たない一般 Pod が配置されないことを確認します。確認後にテスト Pod を削除すればクラスタはクリーンなまま、引き寄せと拒否の両方を証明できます。退避した Pod 一覧、`kubectl get nodes --show-labels`、および `kubectl describe node worker-4` の時刻記録を残して変更チケットを閉じます。
+
+:::exam-lens cordon、uncordon、drain、taint の違いを区別する
+試験では、ノードをスケジュール不可にする、DaemonSet を削除せずにワークロードを退避させる、Pod が健全ノードへ再配置されることを確認する、特定の taint や label を付与・削除する、といった実技課題が出ます。`NoSchedule` は今後の配置にのみ影響し、`NoExecute` は非 toleration の稼働中 Pod を退避させ、`kubectl drain` は PDB を尊重し単独 Pod では `--force` を求めることを覚えてください。
+:::

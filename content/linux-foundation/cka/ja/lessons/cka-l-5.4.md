@@ -1,9 +1,29 @@
 ---
 id: cka-l-5.4
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.4]
 lang: ja
 title: "Container output stream: 実践的なlogとeventの確認"
 summary: "現在と前回のcontainer logを読み、streamを追跡し、複数containerとrestartをまたいで出力を評価します。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+    title: "kubectl logs (Kubernetes v1.37 CLI reference)"
+    checked: 2026-12-23
+    expect: ["--since-time", "--previous"]
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_events/
+    title: "kubectl events (Kubernetes v1.37 CLI reference)"
+    checked: 2026-12-23
+    expect: ["--for pod/web-pod-13je7", "--types"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/cluster-administration/logging/
+    title: "Logging Architecture (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["latest log file", "Log rotation"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+    title: "Debug Running Pods (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["previous container's crash log", "Examining pod logs"]
 ---
 
 :::brief 再起動後のログに終了直前のエラーが見当たらない

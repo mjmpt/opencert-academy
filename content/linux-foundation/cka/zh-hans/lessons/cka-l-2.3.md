@@ -1,91 +1,127 @@
 ---
 id: cka-l-2.3
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.3]
 lang: zh-hans
-title: "使用 HorizontalPodAutoscaler 自动扩缩工作负载"
-summary: "为 Deployment 配置 HorizontalPodAutoscaler 目标、指标和扩缩行为。"
+title: "使用 HorizontalPodAutoscaler 实现工作负载自动扩缩容"
+summary: "为 Deployment 配置 HorizontalPodAutoscaler 目标、指标与扩缩容行为。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+    title: "Horizontal Pod Autoscaling (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["missing metrics", "stabilizationWindowSeconds"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/
+    title: "HorizontalPodAutoscaler walkthrough (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["php-apache", "metrics-server"]
 ---
 
-## 场景
+:::brief 性能工单：在报表流量突增期间扩展 Web 工作进程
+一个内部报表站点以 Deployment 形式运行在 `stage`。团队希望基于 CPU 利用率将副本数控制在 2 到 6 个之间。新建的自动扩缩器显示 CPU 目标为 unknown。运维人员需要判定究竟是指标流水线故障还是工作负载缺少必要 request，并验证负载上升和下降时的表现。变更工单要求记录目标值、实际副本数以及任何 Pending Pod 的原因。
+:::
 
-活动期间流量增长到原来的三倍，API Pod 接近饱和，但集群其他节点大多空闲。人工增加副本时，流量高峰已经过去。管理员配置 HorizontalPodAutoscaler，以 CPU 使用率为目标自动调整副本数。近期修订的 CKA 课程明确加入了自动扩缩配置。
+## 从指标到副本数跟踪控制器流程
 
-## 需要了解的内容
+HorizontalPodAutoscaler (HPA) 通过 scale 接口更新工作负载的期望副本数。Deployment 仍然拥有 ReplicaSet，调度器仍然负责放置 Pod。HPA 不会给现有 Pod 增加 CPU 或内存。如果自动扩缩器请求更多副本而集群没有可用容量，即使 HPA 工作正常，新 Pod 也可能停留在 Pending 状态。
 
-### HPA 根据指标调整 Deployment 副本数
+对于 CPU 利用率，控制器将 CPU 用量与容器的 CPU request 进行比较。请求 `400m` 且实际使用 `200m` 的 Pod 利用率为 50%。这里作为分母的是 request，limit 控制的是另一维度。如果相关容器缺少 CPU request，该 Pod 的利用率就无定义。请检查计入 Pod CPU 指标的所有容器，包括 sidecar。资源利用率示例还需要正常运行的 Metrics API；自定义指标和外部指标则需要其他 API 与适配器。
 
-HorizontalPodAutoscaler 会引用扩缩目标，通常是 Deployment，并指定一项或多项指标。经典指标是 CPU 使用率与 Pod request 的比率，也可以通过 Prometheus adapter 使用内存和自定义指标。HPA controller 从 metrics API 读取数据，并在 minReplicas 与 maxReplicas 范围内调整目标副本数。Deployment 的 scale 子资源允许 HPA 写入副本数量。设置 HPA 后，它会接管副本数，原先的手动副本数量成为起始值。场景将下限设为 3、上限设为 12，以合理限制成本并保留容量。
+| 症状 | 首先查看 | 可区分的问题 |
+|---|---|---|
+| 当前 CPU 指标为 unknown | `kubectl describe hpa` 和 `kubectl top pods` | 指标采集故障还是资源 request 不完整 |
+| 期望副本数高于就绪副本数 | Deployment 和 Pod 事件 | 扩容建议成功还是调度或启动失败 |
+| 副本数停留在上限 | HPA 条件和实际负载 | 达到副本上限还是指标不可用 |
+| 负载下降后没有立刻缩容 | HPA behavior 和近期建议 | 处于稳定窗口还是缩容操作失败 |
 
-HPA 接管后，会在边界范围内管理副本数。手动扩缩容会与它冲突。
+## 使用不同的扩缩范围改写上游 HPA 清单
 
-### 指标依赖 requests 和 metrics server
+Kubernetes [HPA 演练文档](https://v1-37.docs.kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/#autoscaling-on-multiple-metrics-and-custom-metrics)包含一个针对 `php-apache` 的 `autoscaling/v2` 示例。下方改写示例针对名为 `report-web` 的沙盒 Deployment，设置 60% 目标以及 2 到 6 个副本。请先在 `stage` 创建同名 Deployment，在其 Pod 模板配置 CPU request，并确认 Resource Metrics API 正常工作。该清单仅创建 HPA，不创建目标 Deployment。
 
-CPU 使用率百分比是按 Pod CPU request 计算的，因此未配置 request 会导致 HPA 无法正确计算。安装 metrics server 后，kubectl top 和 HPA 才能读取资源指标。缺少 metrics server 时，HPA 会显示未知目标并停止扩缩容。还可以通过 behavior 字段设置稳定窗口，减少扩缩振荡。管理员在调整 HPA 前先确认容器已配置 request。考试环境会提供 metrics server 或类似组件，任务可能要求设置目标百分比，并通过 kubectl get hpa 查看当前和目标副本数。
-
-没有 request，就无法正确计算使用率。先确保 metrics server 工作，再调整扩缩参数。
-
-### 扩缩行为包括稳定窗口
-
-缩容稳定窗口会在负载下降后延迟缩小副本数，避免来回振荡。扩容策略则可控制副本增长速度。Behavior 字段能按方向设置规则，替代较旧的统一稳定默认值。HPA 频繁振荡会浪费容量并反复创建 Pod。场景中，团队设置缩容稳定时间，避免活动结束后集群立即剧烈调整。理解字段概念比记住每个策略名称更重要，因为考试会检查模拟负载下的扩缩结果。
-
-稳定窗口可以减少波动。频繁振荡通常是配置问题，而不是 HPA 故障。
-
-### 自动扩缩边界保护集群和成本
-
-maxReplicas 可限制异常指标造成的影响范围，minReplicas 则保障最低可用容量。HPA 与 cluster autoscaler 配合时，可按 Pod 需求增加节点。Vertical Pod Autoscaler 可以给出更合适的 request 建议，是相关但不同的工具。课程目标是配置工作负载自动扩缩，主要指创建并验证 HPA。管理员会通过生成负载证明副本数在边界内上升，再确认负载下降后副本数经过稳定窗口缩回。
-
-边界是安全设计。要在负载下验证扩容和缩容两个方向。
-
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。活动流量高峰后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
-
-把活动流量高峰处理视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-让 API Deployment 根据 CPU 负载在 3 到 12 个副本之间自动扩缩。
-
-1. 为容器设置 CPU request，确保可以计算使用率指标。
-2. 确认 metrics server 正常，并用 kubectl top 验证。
-3. 创建 CPU 使用率目标为 60% 的 HPA。
-4. 生成负载，观察副本在限制范围内扩容。
-5. 移除负载，并确认副本经过稳定期后缩减。
-
-```bash
-kubectl top pods -n production | head
-kubectl autoscale deployment api --cpu-percent=60 --min=3 --max=12 -n production
-kubectl get hpa -n production -w
-kubectl describe hpa api -n production
+```yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: report-web
+  namespace: stage
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: report-web
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 180
 ```
 
-配置容器 request 后，使用率才有意义。Kubectl autoscale 会按考试常见形式一次创建目标和范围。观察 HPA 事件及负载下的副本变化，可证明从 metrics server 到 controller 再到 Deployment scale 的控制链路正常。Describe 输出还会记录当前指标和每项扩缩决策的原因。
+工单显式指定了稳定窗口。缩容期间，控制器会参考近期建议值，而不是立即采纳最新的较低建议，从而在再次出现流量突增时避免不必要地替换 Pod。副本范围与稳定窗口解决不同风险：范围限制上下界，窗口降低短暂指标回落的影响。
 
-| 字段 | 含义 | 缺失时的故障 |
-|---|---|---|
-| scaleTargetRef | 要扩缩的 Deployment | HPA 没有目标对象 |
-| minReplicas | 可用副本下限 | 只有上限时无法保障最低容量 |
-| maxReplicas | 成本和容量上限 | 可能无限扩容 |
-| metrics target | 使用率目标百分比 | 没有指标时显示未知目标 |
+基础估算公式是将当前副本数乘以当前指标与目标指标的比值后向上取整。如果 3 个就绪副本平均利用率为 90% 且目标为 60%，理想建议值为 `ceil(3 × 90 / 60)` 即 5 个（假设所有 Pod 都有有效指标且无其他约束）。真实控制器还会结合容差、Pod 就绪状态、缺失指标、副本边界和扩缩策略进行调整。面对多个指标时，它会分别计算并通常取最大值；若某个指标失败且其余可用指标仅建议缩容，Kubernetes 可能跳过该次缩容。
 
-## 常见错误
+## 修改自动扩缩器之前先选择证据
 
-- **未配置 CPU request。** 使用率计算失效。先设置 request。
-- **没有 metrics server。** HPA 目标会保持未知。安装指标管线。
-- **手动扩缩与 HPA 冲突。** 副本数会被改回。让 HPA 管理副本。
-- **maxReplicas 没有限制。** 错误指标可能导致大规模扩容。明确设置上限。
-- **没有设置稳定窗口。** 频繁振荡会反复创建 Pod。设置缩容稳定时间。
+```oca-lab
+{
+  "id": "cka-l-2-3-hpa-evidence",
+  "type": "branch",
+  "title": "诊断 unknown 的 CPU 利用率目标",
+  "prompt": "报表站点的 HPA 显示 CPU 利用率为 unknown。选择下一步检查并跟踪结果。",
+  "trademark": "基于 Kubernetes 官方文档的浏览器模拟。Kubernetes 是 The Linux Foundation 的商标。OpenCert Academy 与 The Linux Foundation 无隶属关系。",
+  "start": "metric",
+  "nodes": {
+    "metric": {
+      "prompt": "HPA 无法计算当前 CPU 利用率。哪项证据能区分数据采集故障与工作负载配置错误？",
+      "choices": [
+        {"label": "检查 Pod 指标并 describe 该 HPA", "next": "request", "verdict": "best", "outcome": "已获取到 Pod CPU 测量值", "explain": "HPA 事件报告代理 sidecar 缺少 CPU request。"},
+        {"label": "提高最大副本数上限", "verdict": "avoid", "outcome": "CPU 利用率仍为 unknown", "explain": "调整上限无法补齐缺失的 CPU request 或指标。"}
+      ]
+    },
+    "request": {
+      "prompt": "工单中展示的生效 Pod 里，sidecar 没有设置 CPU request。团队应验证哪项变更？",
+      "choices": [
+        {"label": "在模板中设置经测量的 CPU request 并检查新 Pod", "verdict": "best", "outcome": "自动扩缩器现在可以评估 CPU 利用率", "explain": "等待替代 Pod 就绪且指标到达后，核实 HPA 测量百分比和期望副本数。"},
+        {"label": "保留原模板并只观察 Deployment 可用性", "verdict": "avoid", "outcome": "就绪 Pod 并不能解决分母缺失", "explain": "仅凭可用性无法证明目标利用率指标已定义。"}
+      ]
+    }
+  }
+}
+```
 
-## 考试重点
+## 验证扩缩决策并确认容量
 
-- 为 Deployment 创建基于指标目标的 HPA。
-- 配置 requests 和 metrics server，支持使用率计算。
-- 用最小和最大副本数限制扩缩范围。
-- 在负载下验证扩容和缩容行为。
+在沙盒中将清单保存为 `report-hpa.yaml`。应用后检查 HPA 的扩缩目标，并使用 Deployment 的选择器检查 Pod。`kubectl top` 依赖 metrics API；能看到测量值有助于证明 API 可提供 Pod CPU 数据，但不代表 HPA 已能基于 Pod request 计算出利用率目标。
 
-## 小结
+```bash
+kubectl apply -f report-hpa.yaml
+kubectl -n stage get hpa report-web
+kubectl -n stage describe hpa report-web
+kubectl -n stage top pods
+kubectl -n stage get deployment report-web
+```
 
-- 处理活动流量高峰前，先读取当前集群状态，再做变更。
-- **HPA 根据指标调整 Deployment 副本数：** HorizontalPodAutoscaler 引用扩缩目标（通常是 Deployment）并指定指标。
-- **指标依赖 requests 和 metrics server：** CPU 使用率百分比按 Pod CPU request 计算，缺少 request 会导致计算错误。
-- **扩缩行为包括稳定窗口：** 缩容稳定窗口会在负载下降后延迟缩小副本数，减少振荡。
-- **自动扩缩边界保护集群和成本：** maxReplicas 可以限制异常指标导致的扩容范围。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+如果 Deployment 当前副本数增加但预期 Pod 始终无法就绪，查看其 ReplicaSet 和 Pod 条件。CPU 与内存 request、污点和放置要求都可能影响调度。修改自动扩缩阈值之前先查看调度事件。负载下降时要计入稳定窗口。单次快照可能只反映变化中途的状态，应留存负载、利用率、期望副本数和就绪副本数的时间线。
+
+如果由发布工具管理 Deployment 清单，需协调 `replicas` 字段的变更。重新应用固定的 `replicas` 值会与自动扩缩冲突。Kubernetes 演练文档说明了与 HPA 配合时应移除该字段。请评估发布工具的应用方式并检查最终容量。切勿为了腾出更多副本空间而直接删除资源 request，它同时服务于调度放置和利用率计算。
+
+## 在两个观测窗口中追踪 HPA 事件
+
+压测前记录起始副本数、实际 Pod 上的资源 request 和 HPA 目标。仅在获准沙盒中运行受控负载测试，期间记录流量速率和 HPA 实测利用率。用文档公式估算扩缩建议并与控制器期望副本数对比；若数量受限，检查是哪条条件或 behavior 规则产生了约束。原始估算是有用参考，但不能替代实际控制器决策。
+
+负载回落后继续观察第二个窗口。例如高峰后的短暂回落可能使新建议降至 2 个副本，但在 3 分钟缩容稳定窗口内，较早的较高建议仍会影响决策，直到过期为止。应在窗口结束后再次核查；若期间负载回升，则可能不会出现缩容，这种机制可以防止下次流量突增前频繁抖动。
+
+将扩缩目标上报的副本数与实际能响应请求的 Pod 数分开记录。如果当前数量从 3 升至 5 但只有 3 个 Pod 可用，就从另外 2 个缺失或未就绪 Pod 的事件推导下一步检查。配额不足会阻止创建，调度失败会让已接纳 Pod 停留在 Pending，启动缓慢则会让已调度 Pod 处于 unready。它们属于不同层面，单改 HPA 目标无法同时解决三者。
+
+缺少 CPU 数据时不要凭猜测添加内存指标。先核实目标服务指标、确保所选信号的指标可用并确认作为分母的 request。修改指标后应重复同一计划观测，而不是与不同负载模式进行对比。
+
+:::exam-lens 区分扩缩决策与实际服务容量
+检查 `scaleTargetRef`、指标类型、目标、上限和事件。先确认期望副本数按预期变化，再确认 Pod 就绪且服务能正常处理测试流量。
+:::

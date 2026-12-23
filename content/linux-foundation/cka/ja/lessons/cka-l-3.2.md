@@ -1,98 +1,97 @@
 ---
 id: cka-l-3.2
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.2]
 lang: ja
-title: "NetworkPolicyでpodを選択しtrafficを許可する"
-summary: "podとnamespace selector、ingressとegress rule、port指定を含むNetworkPolicyを定義します。"
+title: "NetworkPolicy: Podの選択とtrafficの許可"
+summary: "podSelector、namespaceSelector、ingress/egressルール、port指定を使ってNetworkPolicyを定義します。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/
+    title: "Network Policies (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Network policies do not conflict", "Targeting a Namespace by its name", "implicitly allowed"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+    title: "Declare Network Policy (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["access-nginx", "Define access label and test again"]
 ---
 
-## シナリオ
+:::brief billing API からデータベースへのアクセスだけを許可する
+請求データベースは `billing-data` で稼働しています。所有者は TCP 5432 への到達元を `billing-api` namespace 内の billing API Pod だけに制限したいと考えています。同じ namespace のメンテナンス Pod や、`development` namespace にある同ラベルの Pod は許可対象外のままにします。ポリシーを設計し、実効ルールがその要件に一致することを検証します。
+:::
 
-現在、すべてのpodからcluster内のすべてのdatabaseへ接続できます。development toolからproduction dataにも到達できます。security reviewでは最小限の接続だけを許可するよう求められました。database portへ到達できるのはAPI namespaceだけで、他からのegressも許可しません。NetworkPolicyに意図を宣言し、管理者はdefault denyの後に明示的なallow ruleを適用します。policy定義はCKAの明示的なcompetencyです。
+## 選択される Pod と分離する方向を特定する
 
-## 押さえておく知識
+NetworkPolicy はポリシーオブジェクトが存在する namespace 内の Pod を選択します。トップレベルの `spec.podSelector` は、トラフィックを制御する対象 Pod を特定します。ラベル指定のないセレクターはその namespace 内の全 Pod を選択します。請求データベースへの ingress を制御したい場合は、データベースの namespace にポリシーを作成しデータベース Pod を選択します。送信元 namespace のセレクターは ingress ルールのピア定義内に記述します。
 
-### Policyはnamespace内のpodを選択する
+ingress と egress の分離は別々です。該当する NetworkPolicy のいずれかがその方向を宣言すると、Pod はその方向で分離されます。ingress ルールが 1 つもない ingress ポリシーは許可を何も追加しませんが、別の適用ポリシーがそのトラフィックを許可している場合があります。実効的な許可集合は、その方向に適用される全ポリシーのルールの和集合です。後から作成したポリシーが既存の許可を上書きする優先順位はありません。排他的なクライアント集合を定義するために新しいポリシーを追加する前に、既存ポリシーを確認します。
 
-NetworkPolicyは、policyと同じnamespaceでpodSelectorが選ぶpodに適用されます。空のpodSelectorはnamespace内のすべてのpodを選びます。policyは許可を加算する仕組みです。複数policyのruleは合成され、deny ruleを記述する構文はありません。Calico、Cilium、kube-routerなどCNI pluginがNetworkPolicyに対応している必要があります。対応pluginがなければYAMLを適用しても通信は制御されません。管理者はruleを書く前にCNIが実際にenforceすることを確認します。試験環境ではenforcement可能なclusterを前提としますが、検証がないと無効なpolicyを成功と誤認します。
+新しい接続では、送信元の egress と宛先の ingress が独立して評価されます。分離されていない方向には NetworkPolicy による制限はかかりません。分離されている方向では、少なくとも 1 つの適用ルールがその接続を許可する必要があります。許可された接続に対する応答パケットは、応答専用の別ルールなしに戻れます。データベース側から新規に開始する別接続は、逆方向における新しい判定となります。
 
-許可は加算されます。CNIがpolicyを実際に適用するか確認します。
+この保護は Kubernetes NetworkPolicy を強制するネットワークプラグインに依存します。オブジェクトの受理とルールの適用は異なるタイミングで行われます。ポリシーが制御するのはネットワーク層のピアとトランスポートポートです。トラフィック到達後のデータベースユーザー権限はアプリケーション認証が強制します。[Network Policies リファレンス](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/)では両方向の分離、強制の前提条件、Kubernetes が定義するトランスポート動作が説明されています。
 
-### Ingressとegress ruleで通信方向を制御する
+## namespace ラベルと Pod ラベルの両方を必須にする
 
-ingress ruleでは許可するsourceを指定します。pod label、namespace label、podとnamespaceの組み合わせ、IP block、portなどがあります。egressはpodから外向きの通信を同じ方法で制御します。namespaceSelectorとpodSelectorの両方を持つpeerは、namespace selectorに一致するnamespace内でpod selectorにも一致するpodを選びます。portでprotocolと番号を制限できます。事例ではproduction namespace内のAPI podからdatabaseへTCP 5432で接続するingressだけを許可します。ruleが空のdefault deny policyを先に適用し、必要な通信だけを別policyで開きます。
-
-peer内の複数selectorはすべて一致する必要があります。さらにportで対象を絞ります。
-
-### Namespace selectorでteam全体を対象にする
-
-namespace selector peerはlabelに一致するnamespace内のpodをすべて選びます。pod selectorと組み合わせると、namespaceをまたぐapplication flowを明確に定義できます。name listではなく安定した分類labelを使えるよう、namespace作成時にlabelを付けます。管理者はproduction namespaceにapp=productionを設定し、database policyからそのlabelを選びます。先にlabelを統一しておけば、policy作成が分かりやすくなります。peer semanticsは誤解されやすく、試験taskでもselectorの組み合わせが正確か確認されます。
-
-namespaceには目的を示すlabelを付けます。Policyは伝聞ではなくlabelを参照します。
-
-### Default denyは意図して適用する
-
-NetworkPolicyがないclusterではpod間trafficは既定ですべて許可されます。事例のような過剰許可を変えるには、まずdefault denyを適用し、その後必要なapplication allow ruleを追加します。denyを先に導入するとallowの追加前に通信障害が起きるため、適用順が重要です。管理者はnamespaceごとに段階導入し、各stepの後に接続試験を行います。policy simulation toolはCNIにより異なりますが、podから実際にcurlする方法は共通です。CKAではYAMLの正しさと実trafficの確認の両方が求められます。
-
-Default denyを入れると通信は止まります。stepごとに接続確認しながら適用します。
-
-検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。databaseへの過剰な接続を制限するときはkubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
-
-databaseへの過剰な接続を制限する作業は、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
-
-## 実践手順
-
-databaseへの接続をproduction内のAPI namespaceからTCP 5432に制限します。
-
-1. CNIがNetworkPolicy enforcementをサポートすることを確認します。
-2. database namespaceにingressとegressのdefault denyを適用します。
-3. production内のAPI podからport 5432へのallow policyを追加します。
-4. API podからの許可通信とstaging podからの拒否を試します。
-5. selectorと試験結果をchange ticketに記録します。
+公式の [NetworkPolicy ピア例](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/#behavior-of-to-and-from-selectors)は、1 つのピアリスト項目に namespace セレクターと Pod セレクターを一緒に置きます。下の例ではその構造と公式の namespace 名ラベルを使います。両方のセレクターを同じピアエントリの下に配置します。送信元 Deployment の Pod テンプレートにあるラベルが、意図したライブのラベルと一致していることを確認します。
 
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
-metadata: {name: db-allow-api, namespace: database}
+metadata:
+  name: allow-billing-api-to-db
+  namespace: billing-data
 spec:
-  podSelector: {matchLabels: {app: postgres}}
-  policyTypes: [Ingress]
+  podSelector:
+    matchLabels:
+      app: billing-db
+  policyTypes:
+    - Ingress
   ingress:
-  - from:
-    - namespaceSelector: {matchLabels: {team: production}}
-      podSelector: {matchLabels: {app: api}}
-    ports: [{protocol: TCP, port: 5432}]
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: billing-api
+          podSelector:
+            matchLabels:
+              app: billing-api
+      ports:
+        - protocol: TCP
+          port: 5432
 ```
 
-このpolicyはpostgres podを選び、production labelのnamespace内にあるapi podからTCP 5432へのingressだけを許可します。組み合わせselectorではnamespace labelとpod labelの両方が一致します。事前にdefault denyを適用すれば、他のすべてのsourceは閉じます。許可されるpodと拒否されるpodの両方から試し、YAMLの意図ではなく実際のenforcementを確認します。
+`kubernetes.io/metadata.name` ラベルは Kubernetes が全 Namespace に付与する変更不可ラベルで、ラベルセレクターによる名前指定に使えます。同一ピア内の両条件が一致する必要があります。Pod セレクターだけのピアはポリシー自身の namespace 内の該当 Pod を選び、namespace セレクターだけのピアは一致した namespace 内の全 Pod を含みます。namespace と Pod のセレクターを別々のリスト項目に分けると OR 条件となり、意図した許可範囲が広がります。
 
-| Peer形式 | 対象 | 注意点 |
+この例の単一 ingress ルールは送信元制約とポート制約を組み合わせています。選択されたピアから選択されたデータベース Pod の TCP ポート 5432 への接続である必要があります。ポートは宛先リスナーを表し、クライアントの一時送信元ポートではありません。この例は、承認済みデータベース経路がポート 5432 で Pod に到達し、ネットワーク実装がその Service 経路のポリシーを想定通りに処理する前提です。データベースの通常の TLS と認証要件を保ったまま実際の Service 経路をテストします。
+
+| 分離ラボ内の送信元 | 宛先 | このルールが追加する内容 |
 |---|---|---|
-| podSelectorのみ | policy namespace内のpod | 同一namespaceのみ |
-| namespaceSelectorのみ | label一致namespaceの全pod | 意図より広い場合がある |
-| 両selector | 2つの条件の積集合 | 誤読されやすい |
-| ipBlock | 外部CIDR | nodeとpod rangeに注意 |
+| `billing-api` の `app=billing-api` ラベル付き Pod | 選択された DB Pod の TCP 5432 | ingress 許可 |
+| `development` の同ラベル Pod | 選択された DB Pod の TCP 5432 | 追加なし |
+| `billing-api` の別ラベル付きメンテナンス Pod | 選択された DB Pod の TCP 5432 | 追加なし |
+| 正しい API Pod から別 TCP ポート | 選択された DB Pod の別ポート | 追加なし |
 
-## よくある落とし穴
+これらの行は例示したルール 1 つが寄与する内容を示しています。別の ingress ポリシーがここでの許可なしにいずれかの行を許可している可能性もあります。公式の ingress モデルでは、選択されたデータベース Pod は自ノードからのトラフィックも受信できます。ノードローカルのトラフィックを誤って比較対象にしないよう、アプリケーション確認は通常のワークロード Pod から実行します。
 
-- **CNI対応を確認せずpolicyが適用されると思う。** 無効なYAMLでも通信制御は起きません。enforcement pluginを確認します。
-- **一斉にすべてdefault denyにする。** allow前に障害が広がります。namespaceごとに導入します。
-- **selectorの組み合わせを誤解する。** 両方の条件が必要です。それぞれのpeerから試験します。
-- **egress方向を忘れる。** 応答やDNSにegress allowが必要な場合があります。両方向を設計します。
-- **namespaceにlabelを付けない。** selectorが何も選びません。先にlabelを統一します。
+宛先を最初に分離するポリシーを導入する前に、他にどのアプリケーションが接続しているか記録します。これまで無制限の ingress に依存していたクライアントがあると、狭い許可ルールでも可用性に影響し得ます。ステージング設計で定期バックアップジョブ、別 Pod からのヘルスプローブ、許可されたメンテナンスクライアントを洗い出します。追加クライアントが必要なら、その正確な送信元ラベルと宛先ポートを合意済みポリシー集合に含めます。ルールを追加するたびに許可集合が広がります。ピアもポートも指定しない 1 つの ingress ルールは、選択 Pod に対してその方向の全ピアと全ポートを許可します。一方、サーバーを選択して ingress ルールを 1 つも書かないポリシーは許可を何も追加しません。この 2 つのマニフェスト形式は意味が異なります。
 
-## 試験のポイント
+## 適用済みポリシーと関連ピアを確認する
 
-- policyを適用するpodを正しく選択する。
-- peerとportを使ってingress、egress ruleを書く。
-- namespace selectorとpod selectorの意味を正確に組み合わせる。
-- default denyの後に明示allowを段階導入する。
+強制機能を持つステージングクラスタと各送信元を表すフィクスチャを使います。マニフェストを保存する前に、期待する送信元と宛先のラベルを検証します。公式の [Declare Network Policy タスク](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/#define-access-label-and-test-again)では、ラベルなしのクライアントとラベルありのクライアントからテストします。比較時は承認済みポートと手順を同一に保ちます。以下のコマンドは変更を加えずにラベルと現在の関連ポリシーを表示します。
 
-## まとめ
+```bash
+kubectl get namespaces billing-api billing-data development --show-labels
+kubectl -n billing-data get pods -l app=billing-db --show-labels
+kubectl -n billing-api get pods -l app=billing-api --show-labels
+kubectl -n development get pods -l app=billing-api --show-labels
+kubectl -n billing-data get networkpolicies -o yaml
+kubectl -n billing-api get networkpolicies -o yaml
+```
 
-- databaseへの接続を制限する前に、現在のcluster状態を読み取ります。
-- **Policyはnamespace内のpodを選択する。** NetworkPolicyはpolicy namespaceでpodSelectorに一致したpodを対象にします。
-- **Ingressとegress ruleで通信方向を制御する。** pod、namespace、IP block、portをpeerとして指定できます。
-- **Namespace selectorでteam全体を対象にする。** labelに一致するnamespace内のpodを選択します。
-- **Default denyは意図して適用する。** policyがないclusterではpod trafficは既定で許可されます。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+レビュー済みのステージング適用後、保存されたポリシーを確認し、承認済みクライアントから期待するデータベース操作をテストします。拒否すべきケースでは新規接続でテストします。変更前に確立された既存接続への影響は実装依存であり、既存セッションが強制結果を分かりにくくする場合があります。期待通りの成功リクエストと期待通りの拒否テストの両方を記録し、データベース自身のメトリクスとアプリケーション挙動から健全性を確認します。承認済みクライアントが到達できない場合は、その namespace がすでに egress を分離しているか、そして宛先を許可するポリシーがあるかを調べます。API ワークロードの DNS や既存要件を保ちつつ、証拠が裏付ける範囲だけを変更します。
+
+次のロールアウト後、データベースの Pod テンプレートと適用済みラベルを比較します。サーバーのトップレベルセレクターが代替 Pod に一致しなくなると、このポリシーは適用されなくなります。通常の変更検証中に、拒否すべき 2 ケースも再確認します。残す証拠では、承認済み呼び出し元が引き続き動作し、合意対象外のピアからはテスト接続を開けなかったことを示します。
+
+:::exam-lens 選択された Pod から外側へポリシーを読む
+まずオブジェクトの namespace、トップレベルセレクター、方向を確認します。ingress ピアは 1 項目内で namespace セレクターと Pod セレクターを組み合わせられます。接続を評価するときは双方の実効的な和集合を確認します。
+:::

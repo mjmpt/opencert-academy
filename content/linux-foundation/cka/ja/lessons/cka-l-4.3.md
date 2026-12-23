@@ -1,9 +1,25 @@
 ---
 id: cka-l-4.3
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.3]
 lang: ja
 title: "PersistentVolumeとPersistentVolumeClaimの管理"
 summary: "claimをvolumeにbindし、binding失敗を診断し、安全にPV lifecycleを管理します。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["PersistentVolume"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/volumes/
+    title: "Volumes (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["where to mount those volumes"]
 ---
 
 :::brief 後継のレポートPodでエクスポートをマウントできない

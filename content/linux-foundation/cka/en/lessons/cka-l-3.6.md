@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://kubernetes.io/docs/concepts/services-networking/service/
     title: "Service (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["Service abstraction enables this decoupling"]
   - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
     title: "Cluster Networking (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["networking"]
 review:
   expert: { by: "", date: "" }
@@ -22,84 +22,166 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Incident ticket: Service DNS lookups fail cluster-wide after a Corefile edit
+Following a maintenance change to add a custom internal forwarding domain, application Pods across multiple namespaces suddenly fail to resolve Service names such as `api.payments.svc.cluster.local`. Monitoring shows the `coredns` Pods in `kube-system` are restarting repeatedly in `CrashLoopBackOff`. You need to diagnose the outage from client lookup down to the `coredns` ConfigMap, fix the syntax error in the Corefile, and verify both cluster Service resolution and external name forwarding.
+:::
 
-Pods suddenly fail every Service lookup while external names still resolve. CoreDNS pods are CrashLooping after a configuration edit. The administrator inspects the CoreDNS ConfigMap, corrects a broken server block, and watches resolution recover cluster wide. CoreDNS operation is a named CKA competency because DNS failures present as application outages.
+## How CoreDNS provides cluster service discovery
 
-## What you need to know
+Kubernetes runs **CoreDNS** as a Deployment in the `kube-system` namespace (usually two or more replicas for redundancy), fronted by a ClusterIP Service named `kube-dns`. On every node, the `kubelet` injects that ClusterIP address (along with search domains and options) into each Pod's `/etc/resolv.conf` unless the Pod explicitly overrides `dnsPolicy`.
 
-### CoreDNS serves cluster discovery records
+By default, a Pod running in namespace `payments` receives search entries resembling:
 
-CoreDNS runs in kube-system as a Deployment with a Service at kube-dns. It watches Kubernetes API objects and serves records for Services, endpoints, headless per-pod names, and namespaces under cluster.local. External names forward upstream per configuration. Pod resolv.conf templates point at cluster DNS IPs with ndots and search domains shaping short name behaviour. The scenario config identifies the faulty Corefile edit as the outage origin. DNS is cluster critical infrastructure disguised as background plumbing until it breaks.
-
-CoreDNS is discovery infrastructure. Treat its config as production code.
-
-### Records encode Services and endpoints live
-
-Service DNS answers derive continuously from Service and endpoint objects, so selector changes and readiness changes propagate without DNS restarts. NXDOMAIN means name or namespace absent. NODATA or empty answers mean name exists without matching records such as ports or headless records. SERVFAIL indicates resolver errors reaching upstream or internal failures. The administrator distinguishes NXDOMAIN from timeouts during diagnosis because causes diverge completely: missing Service versus broken resolver.
-
-NXDOMAIN, empty, and SERVFAIL are different incidents. Name them precisely.
-
-### Configuration lives in the Corefile ConfigMap
-
-The coredns ConfigMap holds the Corefile server block with plugins: kubernetes zone handling, forward upstream, cache, health, reload, and metrics. Edits apply through ConfigMap updates picked up by reload plugin or pod rollout depending on version. Syntax errors crashloop pods with logs naming parse failures. The scenario faulty edit broke a server block brace, visible in pod logs within a minute. Configuration change discipline for CoreDNS mirrors production change control anywhere.
-
-Corefile syntax errors crashloop DNS. Logs name the parse failure.
-
-### Debugging descends from client to resolver
-
-Test DNS from an affected pod with nslookup or dig against FQDNs, then dig against CoreDNS service IP directly, then inspect CoreDNS pods, logs, and Corefile. Host resolv.conf issues localise differently from cluster DNS failures. The administrator compares working node resolution against pod resolution to isolate scope. Exam tasks simulate DNS outages expecting this descent. CoreDNS metrics and health endpoints support readiness judgement during recovery verification.
-
-Descend pod, service IP, pods, logs, Corefile. Each layer clears or convicts.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the cluster wide DNS outage, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the cluster wide DNS outage as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Restore broken CoreDNS configuration and prove resolution from pods.
-
-1. Reproduce failure with nslookup from an application pod.
-2. Inspect CoreDNS pods, logs, and the coredns ConfigMap Corefile.
-3. Correct the syntax error with a reviewed change.
-4. Roll out or reload CoreDNS and watch pods become Ready.
-5. Verify Service FQDN resolution and external forwarding from pods.
-
-```bash
-kubectl exec deploy/api -n production -- nslookup api.production.svc.cluster.local
-kubectl get pods -n kube-system | grep coredns
-kubectl logs -n kube-system -l k8s-app=kube-dns --tail=30
-kubectl get configmap coredns -n kube-system -o yaml | head -60
+```text
+nameserver 10.96.0.10
+search payments.svc.cluster.local svc.cluster.local cluster.local
+options ndots:5
 ```
 
-Client nslookup reproduces user-visible failure at the application layer. CoreDNS pod status and logs localise crashloops to configuration parse errors. ConfigMap inspection shows the faulty Corefile server block before correction. Recovery verification repeats the same client lookup, proving end state rather than restart hope.
+Because `ndots:5` is set by default, any queried hostname containing fewer than five dots is first expanded through each search domain in order before querying it as an absolute external domain. That is why short names like `api` resolve to `api.payments.svc.cluster.local` inside the same namespace, while cross-namespace queries can use `api.payments` or the full FQDN `api.payments.svc.cluster.local`.
 
-| Symptom | Layer | Action |
+CoreDNS watches the Kubernetes API server continuously and generates DNS records live:
+
+- **ClusterIP and NodePort Services**: `A` / `AAAA` records at `<service>.<namespace>.svc.cluster.local` resolving to the Service's ClusterIP, plus `SRV` records for named ports.
+- **Headless Services** (`clusterIP: None`): `A` / `AAAA` records pointing directly to the IPs of the ready backing Pods, and per-Pod records for StatefulSets (`<pod-name>.<service>.<namespace>.svc.cluster.local`).
+- **Pods**: optional `A` / `AAAA` records formatted as `<pod-ip-dashed>.<namespace>.pod.cluster.local` (for example, `10-244-1-15.payments.pod.cluster.local`).
+
+## Read the Corefile inside the coredns ConfigMap
+
+CoreDNS reads its configuration from a ConfigMap named `coredns` in `kube-system`, under the key `Corefile`. Each server block lists plugins that process DNS queries in pipeline order:
+
+```text
+.:53 {
+    errors
+    health {
+       lameduck 5s
+    }
+    ready
+    kubernetes cluster.local in-addr.arpa ip6.arpa {
+       pods insecure
+       fallthrough in-addr.arpa ip6.arpa
+       ttl 30
+    }
+    prometheus :9153
+    forward . /etc/resolv.conf {
+       max_concurrent 1000
+    }
+    cache 30
+    loop
+    reload
+    loadbalance
+}
+```
+
+Key plugins every administrator should recognize include:
+
+- `kubernetes`: answers queries for the `cluster.local` zone from the Kubernetes API.
+- `forward`: forwards non-cluster queries (such as public domains or corporate DNS zones) to upstream resolvers listed in `/etc/resolv.conf` or a custom IP address.
+- `reload`: detects ConfigMap changes and reloads the Corefile automatically after a short delay (though rolling out the Deployment ensures clean replacement during troubleshooting).
+- `loop`: detects infinite forwarding loops (for example, if upstream DNS forwards back to CoreDNS) and exits safely with an error rather than melting the cluster.
+- `health` and `ready`: serve HTTP health probes on ports `8080` and `8181` used by kubelet readiness and liveness checks.
+
+:::warning Keep a backup copy of the working Corefile before editing
+A single missing brace or misspelled plugin directive inside the `coredns` ConfigMap can crashloop every CoreDNS replica simultaneously, breaking Service discovery across the entire cluster. Save the current ConfigMap YAML locally (`kubectl -n kube-system get cm coredns -o yaml > coredns-backup.yaml`) before making any edit.
+:::
+
+## Interpret DNS response codes accurately
+
+Distinguishing DNS response codes immediately narrows down where the fault lives:
+
+| DNS symptom | Meaning | Most likely layer to inspect |
 |---|---|---|
-| NXDOMAIN for Service FQDN | Object missing | Check Service and namespace names |
-| Timeouts everywhere | Resolver down | CoreDNS pods and logs |
-| External names fail only | Forward plugin or upstream | Corefile forward block |
-| Short names fail only | Search domains | Pod resolv.conf templates |
+| `NXDOMAIN` (non-existent domain) | Resolver answered authoritatively that the name does not exist | Wrong Service name, wrong namespace, or deleted Service |
+| Empty / `NODATA` answer | Name exists, but no matching record type exists | Headless Service with zero ready Endpoints, or wrong port/record type |
+| `SERVFAIL` | CoreDNS or upstream resolver encountered an internal or upstream error | Upstream `forward` target unreachable, loop detection, or Corefile error |
+| Timeout / connection refused | Client could not reach CoreDNS on UDP/TCP port `53` | CoreDNS Pods down, `kube-dns` Service/EndpointSlice missing, or NetworkPolicy blocking egress port 53 |
 
-## Common pitfalls
+## Debug CoreDNS from client Pod down to Corefile
 
-- **Editing CoreDNS without backup.** Broken server blocks outage DNS. Save working Corefiles.
-- **Restarting CoreDNS blindly.** Parse errors persist across restarts. Read logs.
-- **Blaming Services for NXDOMAIN.** Missing objects answer authoritatively. Verify names first.
-- **Ignoring ndots search surprises.** Short names expand unexpectedly. Test FQDNs diagnostically.
-- **Single replica CoreDNS edits.** DNS has no redundancy during rollout. Keep replicas healthy.
+Always follow a disciplined top-down order: reproduce the failure inside a Pod, verify `kube-dns` Service and EndpointSlices, inspect CoreDNS Pod status and logs, and read the `Corefile` ConfigMap.
 
-## Exam focus
+```oca-lab
+{
+  "id": "cka-l-3-6-coredns-debug",
+  "type": "terminal",
+  "title": "Diagnose a CrashLooping CoreDNS outage",
+  "prompt": "Check CoreDNS Pod status, read its logs to spot the Corefile parse error, inspect the coredns ConfigMap, and restart the Deployment after repair.",
+  "trademark": "Browser simulation based on Kubernetes documentation. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with The Linux Foundation.",
+  "promptText": "admin$",
+  "hostTitle": "Kubernetes CoreDNS debugging lab",
+  "envBadge": "kubectl v1.37 simulation",
+  "welcome": "Service lookups are timing out cluster-wide after a recent Corefile edit. Inspect CoreDNS in kube-system to locate the fault and verify recovery.",
+  "helpText": "Use Hint for the exact kubectl commands supported in this console.",
+  "commands": {
+    "kubectl get pods -n kube-system -l k8s-app=kube-dns": "NAME                      READY   STATUS             RESTARTS      AGE\ncoredns-66bc5c9577-4b2xk  0/1     CrashLoopBackOff   5 (32s ago)   6m\ncoredns-66bc5c9577-9m7pq  0/1     CrashLoopBackOff   5 (28s ago)   6m",
+    "kubectl logs -n kube-system -l k8s-app=kube-dns --tail=20": "plugin/forward: too many arguments for 'forward' or unknown directive\n.:53\nCorefile:14 - Error during parsing: Unknown directive 'forwrd'",
+    "kubectl get configmap coredns -n kube-system -o yaml": "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: coredns\n  namespace: kube-system\ndata:\n  Corefile: |\n    .:53 {\n        errors\n        health\n        ready\n        kubernetes cluster.local in-addr.arpa ip6.arpa\n        forwrd . /etc/resolv.conf\n        cache 30\n        reload\n    }",
+    "kubectl rollout status deployment/coredns -n kube-system": "deployment \"coredns\" successfully rolled out"
+  },
+  "tasks": [
+    {
+      "id": "pods",
+      "prompt": "List CoreDNS Pods in kube-system using the k8s-app=kube-dns label selector.",
+      "hint": "kubectl get pods -n kube-system -l k8s-app=kube-dns",
+      "accept": ["^kubectl get pods -n kube-system -l k8s-app=kube-dns$"],
+      "success": "Both CoreDNS replicas are in CrashLoopBackOff, which explains the cluster-wide DNS timeout."
+    },
+    {
+      "id": "logs",
+      "prompt": "Check the last 20 lines of CoreDNS logs in kube-system.",
+      "hint": "kubectl logs -n kube-system -l k8s-app=kube-dns --tail=20",
+      "accept": ["^kubectl logs -n kube-system -l k8s-app=kube-dns --tail=20$"],
+      "success": "Logs pinpoint a Corefile parse error on line 14: Unknown directive 'forwrd'."
+    },
+    {
+      "id": "configmap",
+      "prompt": "Inspect the coredns ConfigMap YAML in kube-system.",
+      "hint": "kubectl get configmap coredns -n kube-system -o yaml",
+      "accept": ["^kubectl get configmap coredns -n kube-system -o yaml$"],
+      "success": "Confirmed the typo 'forwrd' inside the Corefile server block. Fix it to 'forward' with kubectl edit cm."
+    },
+    {
+      "id": "rollout",
+      "prompt": "After fixing the typo, verify deployment/coredns rollout status in kube-system.",
+      "hint": "kubectl rollout status deployment/coredns -n kube-system",
+      "accept": ["^kubectl rollout status deployment/coredns -n kube-system$"],
+      "success": "Verified. CoreDNS rolled out cleanly. Re-test nslookup from an application Pod to confirm resolution."
+    }
+  ]
+}
+```
 
-- Operate CoreDNS deployment and Service in kube-system.
-- Read and fix Corefile configuration safely.
-- Distinguish NXDOMAIN, empty, and SERVFAIL outcomes.
-- Debug resolution from pods layer by layer.
+:::predict A Pod in namespace `payments` cannot resolve `api.payments.svc.cluster.local` and reports a timeout. You check `kubectl get pods -n kube-system -l k8s-app=kube-dns` and see both CoreDNS Pods are `1/1 Running` with zero restarts. What should you check next before editing the Corefile?
+Check whether a `NetworkPolicy` in `payments` restricts egress traffic on UDP/TCP port `53` to `kube-system`, and verify that `kubectl get endpointslices -n kube-system -l kubernetes.io/service-name=kube-dns` lists the healthy CoreDNS Pod IPs.
+:::
 
-## Summary
+## Verify recovery from a real Pod
 
-- The cluster wide dns outage comes first: read current cluster state before changing anything.
-- **CoreDNS serves cluster discovery records**: CoreDNS runs in kube-system as a Deployment with a Service at kube-dns.
-- **Records encode Services and endpoints live**: Service DNS answers derive continuously from Service and endpoint objects, so selector changes and readiness changes propagate without DNS restarts.
-- **Configuration lives in the Corefile ConfigMap**: The coredns ConfigMap holds the Corefile server block with plugins: kubernetes zone handling, forward upstream, cache, health, reload, and metrics.
-- **Debugging descends from client to resolver**: Test DNS from an affected pod with nslookup or dig against FQDNs, then dig against CoreDNS service IP directly, then inspect CoreDNS pods, logs, and Corefile.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+Never close a CoreDNS incident based on Pod status alone. After correcting the Corefile and verifying `kubectl rollout status deployment/coredns -n kube-system`, run a temporary DNS lookup Pod (or exec into an affected workload Pod) to confirm both internal Service discovery and external forwarding work as expected:
+
+```bash
+kubectl run dns-check --rm -it --restart=Never --image=busybox:1.36 -- \
+  nslookup kubernetes.default.svc.cluster.local
+kubectl get endpointslices -n kube-system -l kubernetes.io/service-name=kube-dns
+```
+
+Record the resolved ClusterIP (`10.96.0.1` in default kubeadm clusters), confirm the EndpointSlices contain every healthy CoreDNS Pod IP, and note any `ndots` or NetworkPolicy rules if a specific namespace still sees failures.
+
+## Customizing DNS policies and scaling CoreDNS
+
+Not every Pod uses the default `ClusterFirst` DNS policy. Kubernetes supports four `spec.dnsPolicy` values that change how `kubelet` populates `/etc/resolv.conf`:
+
+- `ClusterFirst`: default for standard Pods; sends cluster queries to CoreDNS and forwards external names upstream.
+- `ClusterFirstWithHostNet`: required for Pods running with `hostNetwork: true` that still need to resolve cluster Services via CoreDNS.
+- `Default`: inherits the underlying Linux node's `/etc/resolv.conf` directly, bypassing CoreDNS.
+- `None`: lets you specify custom `nameservers`, `searches`, and `options` through `spec.dnsConfig`.
+
+If a cluster runs hundreds of nodes or experiences high DNS latency from short-name lookups, verify CoreDNS CPU throttling, confirm at least two replicas are spread across different nodes with pod anti-affinity, and check whether application clients can use trailing dots on external FQDNs (for example, `api.vendor.example.`) to skip unnecessary `ndots:5` search path expansions.
+
+When diagnosing slow lookups or intermittent failures across namespaces, test both short names and full FQDNs from a Pod, then query a CoreDNS Pod IP directly to isolate whether the issue is in CoreDNS itself, in `kube-proxy` Service routing for `kube-dns`, or in upstream forwarding latency. Also verify that `kubectl get svc kube-dns -n kube-system` matches the `clusterDNS` address configured in kubelet on the affected worker node.
+
+For custom internal domains that should bypass the public internet, add a dedicated server block to the `Corefile` rather than modifying the default `.:53` block (for example, forwarding `corp.internal:53` to your private corporate DNS IP). Separate server blocks keep cluster-wide `cluster.local` resolution isolated from domain-specific forwarding rules and make syntax reviews much clearer during change windows. Always run a quick `nslookup` against both a `cluster.local` Service and the custom domain after the CoreDNS rollout finishes, and keep the old ConfigMap backup until both lookups succeed from at least two different namespaces.
+
+:::exam-lens Know DNS naming, Corefile edits, and NetworkPolicy traps
+CKA tasks frequently test Service and Pod FQDN patterns (`<svc>.<ns>.svc.cluster.local` and `<pod-ip-dashed>.<ns>.pod.cluster.local`), editing the `coredns` ConfigMap in `kube-system` to fix syntax or forwarding rules, inspecting `kube-dns` EndpointSlices, and confirming that DNS still works when a restrictive NetworkPolicy is applied (allowing UDP and TCP port `53` egress).
+:::

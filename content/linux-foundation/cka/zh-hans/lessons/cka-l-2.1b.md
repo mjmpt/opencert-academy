@@ -1,9 +1,25 @@
 ---
 id: cka-l-2.1b
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.1]
 lang: zh-hans
 title: "回滚 Deployment 并查看 rollout 历史"
 summary: "使用 kubectl rollout undo 撤销失败的 rollout、检查 revision 历史并安全暂停 rollout。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments, rollback and revision retention (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["revisionHistoryLimit", "You cannot rollback a paused Deployment"]
+  - url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_history/
+    title: "kubectl rollout history"
+    checked: 2026-12-23
+    expect: ["--revision"]
+  - url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/
+    title: "kubectl rollout undo"
+    checked: 2026-12-23
+    expect: ["--to-revision", "--dry-run"]
 ---
 
 :::brief 发布故障：Pod 已就绪，结账仍然报错

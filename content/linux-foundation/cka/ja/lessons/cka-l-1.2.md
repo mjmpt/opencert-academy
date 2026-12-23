@@ -1,97 +1,116 @@
 ---
 id: cka-l-1.2
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.2]
 lang: ja
-title: "kubeadm clusterの構築: control planeから始める"
-summary: "nodeを準備し、container runtimeやkubeletの前提条件を満たして、kubeadmでKubernetes clusterを構築します。"
+title: "kubeadm クラスタのインストール: コントロールプレーンを先に構築する"
+summary: "コンテナランタイムや kubelet の前提条件を含め、ノードを準備し kubeadm で Kubernetes クラスタを作成します。"
+origin: ai-draft
+sources:
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["failSwapOn"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
+    title: "Creating a cluster with kubeadm (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["pod-network-cidr", "admin.conf"]
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-token/
+    title: "kubeadm token (Kubernetes v1.37 reference)"
+    checked: 2026-12-23
+    expect: ["--print-join-command", "/etc/kubernetes/admin.conf"]
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-reset/
+    title: "kubeadm reset (Kubernetes v1.37 reference)"
+    checked: 2026-12-23
+    expect: ["best effort revert"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 変更チケット: kubeadm による 3 ノードラボクラスタの構築
+内部結合テストの前に、Linux ホスト上に新しい 3 ノード Kubernetes クラスタを立ち上げる必要があります。過去の手作業構築では、1 台の swap が有効なまま、別ホストで containerd と kubelet の cgroup ドライバーが不一致、さらに Pod CIDR と CNI プラグインの整合確認漏れにより途中で失敗しました。全 3 台の前提条件を揃え、`kubeadm init` でコントロールプレーンを初期化し、Pod ネットワークアドオンを導入して 2 台のワーカーをクリーンに参加させてください。
+:::
 
-小規模なplatform teamが、新しいUbuntu lab nodeからclusterを構築します。package repositoryとruntimeの前提条件を確認し、kubelet向けにswapを無効化してkernel moduleを読み込み、kubeadm initでcontrol planeを起動します。初回起動の失敗は、swapが有効なまま、runtime socketの指定違い、または選択したCNIと競合するfirewall ruleなど、前提条件を飛ばしたことが原因になりがちです。管理者は順序を守って作業します。
+## パッケージ導入前にホストの前提条件を整える
 
-## 押さえておく知識
+`kubeadm` ブートストラップの失敗の大半は、Kubernetes 自体ではなく OS 前提条件の見落としです。`kubeadm init` の前に、各ノードで 4 点を確認します。ID とネットワークの一意性、swap の扱い、カーネルのパケット転送設定、そしてコンテナランタイム構成です。
 
-### kubeadm initより先にnodeを準備する
+各ホストは一意のホスト名、MAC アドレス、`product_uuid` を持つ必要があります。Kubernetes は既定でホスト名を Node オブジェクト名として使い、識別子が重複するとネットワークプラグインやクラウドコントローラーで問題が起きます。コントロールプレーンおよび kubelet に必要なポート(特に API サーバー用の TCP `6443` と kubelet API 用の TCP `10250`)でノード間通信が可能であることを確認してください。ブートストラップ時に発行される TLS 証明書が全ノードで直ちに有効となるよう、時刻同期も保ちます。
 
-各nodeにはkubeletが認識するcontainer runtimeと、対応するkubeadm、kubelet packageが必要です。通常のkubeadm設定ではkubeletはswapを拒否するため、swapを無効にするか、意図して使う場合はkubeletにswap toleranceを明示設定します。CNIが必要とするnetworkingとforwardingのためにkernel moduleとsysctlも設定します。hostnameは重複させず、名前解決できるようにします。certificateの有効期間に影響するため、時刻同期も必要です。これらは形式的な準備ではありません。kubeadm preflightは各問題を具体的に報告します。管理者はその指摘を無視して先へ進まず、initの前に修正します。強行すると後から原因の分かりにくい障害になります。
+swap については、標準の `kubeadm` 手順では `sudo swapoff -a` で無効化し、再起動後も維持するため `/etc/fstab` の swap エントリーをコメントアウトします。新しい Linux カーネル上で意図的に swap を有効にする場合は、既定値のまま放置せず `failSwapOn: false` や `memorySwap.swapBehavior` などの kubelet 設定を明示的に構成します。
 
-preflightの確認を省略しません。swapやruntimeのerrorを無視すると、失敗が後に残ります。
+Pod 間およびノード間でコンテナ通信をルーティングするため、カーネルのパケット転送を有効にします。`/etc/sysctl.d/` 配下に `net.ipv4.ip_forward = 1` を設定し、ランタイムや選択した CNI に必要なカーネルモジュール(ブリッジ netfilter が必要な場合は `overlay` や `br_netfilter`)を読み込みます。`sudo sysctl --system` で反映し、`sysctl net.ipv4.ip_forward` で有効値を確認してください。
 
-### kubeadm initでcontrol planeを初期化する
+## コンテナランタイムの構成と一致するパッケージの導入
 
-kubeadm initはcontrol plane imageを取得し、certificateを生成し、cluster管理用kubeconfigを書き込みます。またAPI server、scheduler、controller manager、etcdのstatic pod manifestを配置します。出力にはtokenとdiscovery情報を含むkubeadm join commandが表示されます。worker nodeがclusterに参加するときに使います。管理者用kubeconfigの~/.kube/configはcluster管理権限を持つため、適切に保護します。次にCalico、Cilium、FlannelなどのCNIを導入します。pod networkingがないnodeはNotReadyのままです。CNIを導入し、kubectl get nodesでcontrol planeがReadyになれば、初期化が一連の手順を通過した最初の確認になります。
+Kubernetes はコンテナのライフサイクル操作を `containerd` や `CRI-O` などの Container Runtime Interface (CRI) 実装に委譲します。コンテナランタイムと kubelet は同じ cgroup ドライバーを使う必要があります。systemd ベースの Linux ディストリビューションでは、2 つの異なる cgroup マネージャーを混在させないよう `systemd` ドライバーが推奨されます。
 
-CNI導入前のNotReadyは想定どおりです。CNI導入後にnodeがReadyになれば、bootstrapの連鎖が正常に進んだと分かります。
+`containerd` では `/etc/containerd/config.toml` で CRI プラグインが無効になっていないことと、systemd 使用時に runc オプションで `SystemdCgroup = true` が設定されていることを確認します。変更後は `containerd` を再起動します。次に対象マイナーバージョン(例: `v1.37`)の公式 Kubernetes パッケージリポジトリを追加し、`kubelet`、`kubeadm`、`kubectl` をインストールします。通常の OS 更新で Kubernetes コンポーネントが意図せず上がらないよう、パッケージを固定(`apt-mark hold kubelet kubeadm kubectl` など)します。
 
-### tokenとjoin commandでworkerを安全に登録する
+| 前提条件 | kubeadm が確認する理由 | 見落としたときの主な症状 |
+|---|---|---|
+| 一意のホスト名と MAC | 各 Node オブジェクトとインターフェースを識別 | ノードが上書きされるか登録に失敗 |
+| swap 無効化(または明示設定) | kubelet のメモリ会計を安定化 | `kubelet` がプリフライトまたは起動に失敗 |
+| `net.ipv4.ip_forward=1` | Pod/Service ネットワーク間で通信を転送 | ノード間 Pod 通信がハングまたはドロップ |
+| 一致した cgroup ドライバー | CPU とメモリの制御を統一 | メモリ圧迫時に Pod が不安定化 |
+| 固定されたパッケージバージョン | サポートされるバージョンスキューを順守 | プリフライト不一致や API 非互換 |
 
-initが表示するtokenは既定では一定時間後に失効します。後からnodeを追加するときはkubeadm token createで新しいtokenを作ります。join commandにはAPI server endpoint、token、cluster identityを固定するCA certificate hashが含まれます。workerでは同じversionのpackageを用意してから、sudoでjoin commandを実行します。nodeとして登録されても、CNIの準備が終わるまではReadyにならないことがあります。join commandを間違えた場合、kubeadm resetでnode上の状態を整理できます。試験taskは構築済みclusterを使いますが、commandの形とtokenの扱いは問われます。workerにはinitではなくjoinを実行します。
+## kubeadm init でコントロールプレーンを初期化する
 
-tokenは意図的に期限切れになります。古いtokenを保管せず、新しいjoin commandを作ります。
+全ホストの準備が完了したら、コントロールプレーンノードで `kubeadm init` を実行します。`kubeadm` はプリフライトチェック、クラスタ CA および各コンポーネント証明書の生成、`/etc/kubernetes/` 配下への kubeconfig 作成、`/etc/kubernetes/manifests/` への静的 Pod マニフェスト(`kube-apiserver`、`kube-controller-manager`、`kube-scheduler`、`etcd`)配置、コントロールプレーン起動待機、`NoSchedule` taint の付与、ブートストラップトークン作成、CoreDNS や `kube-proxy` などの既定アドオン導入を順に実行します。
 
-### 設定fileでclusterの意図を宣言する
-
-kubeadm config fileを使うと、API server endpoint、podとserviceのCIDR、feature gate、image repositoryなどclusterの構成をversion管理できます。kubeadm init --configで適用すれば、対話式の既定値よりも再現性のある構築になります。初期化時に決めたnetwork CIDRは後からの拡張を制約するため、podとserviceの範囲は設計時に決めます。事例のteamはconfig fileをgitに記録し、再構築できるようにします。実際の設定と、それを作ったfileを比較できるため、宣言的な設定はtroubleshootingにも役立ちます。
-
-kubeconfigとcluster configを一緒にversion管理します。記憶に頼る手順より再現できるinitを優先します。
-
-検証では、実行したapplyを覚えておくのではなく、別のcommandでclusterの状態を読み返します。3台のbare metal nodeを初期化した後は、kubectl getとkubectl describeを使い、採点対象のfieldを確認します。たとえばimage、replica数、ready数、endpoint、binding、conditionです。controllerは非同期にreconcileするため、APIが要求を受け付けた時点で完了と判断せず、rolloutとreadinessが落ち着くまで確認します。隣接するobjectも調べます。selectorの誤ったService、誤ったPVにboundされたPVC、意図と異なるpodを選択するNetworkPolicyは、applyに成功しても機能しません。performance examではcontrollerから見える状態が採点の証拠になります。修正後に採点側が確認するのも実際の挙動です。timestamp付きのkubectl出力をticketに記録します。
-
-3台のnodeのbootstrapは単一commandではなく、clusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても、作業は終わりません。controller、kubelet、cloud integrationがそれぞれ状態を調整し、望ましい設定が実際の挙動になる必要があります。objectごとに異なる情報源を確認します。DeploymentはReplicaSet数とrollout statusを見ます。ServiceはYAMLだけでなくDNS応答とEndpointSliceで確かめます。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の問題がないかを確認します。情報が食い違えば、設定fileの意図ではなくcontrollerが示す実行時状態を採用し、誤りを供給している設定層を修正します。timestamp付きの出力を残し、同僚が説明なしで手順を再現できるか確認してから完了を宣言します。そうすれば偶然の成功ではなく、根拠を示せる運用になります。時間制限のある試験でも、前のtaskが収束していないのに次へ進む失点を防げます。時間が足りない場合は、まず短時間でできる読み取り専用の確認を行い、証拠を残します。その後、可能な範囲で収束状況を監視します。
-
-## 実践手順
-
-kubeadmを使ってcontrol plane nodeを初期化します。
-
-1. 全nodeでruntime、package、swap、kernel設定、hostname解決を準備します。
-2. 選択したpod CIDRを指定してcontrol plane nodeでkubeadm initを実行します。
-3. 管理者kubeconfigを配置し、file permissionを制限します。
-4. CNI pluginを導入し、control plane nodeがReadyになるまで待ちます。
-5. 新しいjoin tokenを作成してworkerを参加させ、Ready状態を確認します。
+選択した CNI プラグインが特定の Pod ネットワーク CIDR を期待する場合は、`kubeadm init` に `--pod-network-cidr` を渡し、ホストサブネットや Service CIDR(既定 `10.96.0.0/12`)と重複しないことを確認します。これらの設定は `kubeadm init --config kubeadm-config.yaml` のように宣言的ファイルで管理でき、再構築の再現性と監査性が高まります。
 
 ```bash
-# Use a fresh lab node with the reviewed calico.yaml manifest and a matching POD_CIDR.
-sudo swapoff -a
-sudoedit /etc/fstab  # remove or comment only the active swap entry
-sudo apt-get update
-sudo apt-get install -y kubelet kubeadm kubectl  # after configuring the versioned Kubernetes repository
+# Run on the control plane node after prerequisites and packages are ready.
 POD_CIDR="${POD_CIDR:?Set POD_CIDR from selected CNI documentation}"
 sudo kubeadm init --pod-network-cidr="$POD_CIDR"
-mkdir -p ~/.kube && sudo cp /etc/kubernetes/admin.conf ~/.kube/config && sudo chown $(id -u):$(id -g) ~/.kube/config
-kubectl apply -f calico.yaml
-kubectl get nodes
+
+# Configure kubectl for your non-root operator account.
+mkdir -p "$HOME/.kube"
+sudo cp -i /etc/kubernetes/admin.conf "$HOME/.kube/config"
+sudo chown "$(id -u):$(id -g)" "$HOME/.kube/config"
+chmod 600 "$HOME/.kube/config"
 ```
 
-initの前に準備を整え、kubeletを止める典型的な要因を取り除きます。pod networkのCIDRは初期化時に設定します。後から変更するのは困難です。admin.confには直ちにcluster管理権限が記録されるため、保護が必要です。CNIを導入すると、想定されたNotReadyからReadyへ移行します。packageの準備からnetworkingまで一連の流れが成立した証拠です。
+`/etc/kubernetes/admin.conf` と `$HOME/.kube/config` は厳重に保護してください。これらのファイルにはクラスタ全体に対する `cluster-admin` 権限のクライアント証明書が含まれます。パーミッションを `0600` に制限し、Git リポジトリへのコミットやチャットチケットへの貼り付けは絶対に行わないでください。
 
-| 手順 | commandの例 | 確認方法 |
-|---|---|---|
-| nodeを準備 | swapoff、module、sysctl、package | kubeadm preflightに問題がない |
-| control planeを初期化 | kubeadm init --pod-network-cidr | admin.confが作成され、join commandが表示される |
-| CNIを導入 | kubectl apply -f cni.yaml | nodeがReadyになる |
-| workerを参加 | sudo kubeadm join ... | get nodesでworkerがReadyになる |
+:::warning プリフライトエラーを無条件に無視しない
+`--ignore-preflight-errors=all` を付けると、有効な swap、`ip_forward` 未設定、ポート競合といった実際の問題が隠れてしまいます。報告されたホスト側の原因を修正してから初期化を進めてください。
+:::
 
-## よくある落とし穴
+## CNI プラグインの導入とコントロールプレーンの Ready 確認
 
-- **swapの既定動作を無視する。** 既定設定のkubeletはswapを拒否します。このlabではswapを無効にするか、swap toleranceを明示設定します。
-- **join tokenを失くす。** 失効したtokenではnodeを登録できません。kubeadm token createで作り直します。
-- **admin.confを公開する。** fileひとつでcluster root相当の権限を与えます。直ちにpermissionを制限します。
-- **CNI前にReadyを期待する。** pod networkingができるまでnodeはNotReadyです。次にCNIを導入します。
-- **versionの不一致を場当たりで扱う。** kubeadm、kubelet、kubectlのversionを合わせ、細かな不具合を避けます。
+`kubeadm init` 完了直後に `kubectl get nodes` を実行すると、コントロールプレーンノードは `NotReady` と表示され、CoreDNS Pod は `Pending` のままです。これは正常な動作です。Kubernetes には標準の Pod ネットワーク実装が含まれないため、Calico、Cilium、Flannel などの Container Network Interface (CNI) アドオンを導入するまで kubelet はネットワーク未準備と報告します。
 
-## 試験のポイント
+`kubeadm init` に渡した Pod CIDR と一致するよう確認した CNI マニフェストまたは Helm チャートを適用します。CNI DaemonSet の Pod が起動して `/etc/cni/net.d/` に設定を書き込むと、CoreDNS Pod が `Running` に遷移し、コントロールプレーンノードが `NotReady` から `Ready` に変わります。
 
-- runtime、swap、kernelの前提条件を満たしてnodeをkubeadm用に準備する。
-- control planeを初期化し、管理者kubeconfigを保護する。
-- CNI networkingを導入し、nodeがReadyになるまで確認する。
-- 新しいtokenとcertificate pinningを使ってworkerを参加させる。
+:::predict `kubeadm init` がエラーなく終了し、`admin.conf` を `~/.kube/config` にコピーしました。`kubectl get nodes` では `control-plane-1` が `NotReady`、両方の CoreDNS Pod が `Pending` です。`kubeadm reset` でやり直すべきでしょうか。
+いいえ。CNI Pod ネットワークアドオンを導入するまで、初期化直後のコントロールプレーンは `NotReady` で CoreDNS は `Pending` のままです。Pod CIDR に一致する CNI マニフェストを適用し、`Ready` への遷移を待ってください。
+:::
 
-## まとめ
+## ブートストラップトークンと CA ピニングでワーカーを参加させる
 
-- 3台のbare metal nodeをbootstrapするときは、変更前に現在のclusterの状態を確認します。
-- **kubeadm initより先にnodeを準備する。** kubeletが認識するcontainer runtime、versionを合わせたpackage、無効化したswap、CNIに必要なkernel moduleとsysctlを準備します。
-- **kubeadm initでcontrol planeを初期化する。** imageを取得し、certificateと管理者kubeconfigを生成して、API server、scheduler、controller manager、etcdのstatic pod manifestを置きます。
-- **tokenとjoin commandでworkerを安全に登録する。** initのtokenは既定で失効するため、後から参加させるnode用に新しいtokenを作ります。
-- **設定fileでclusterの意図を宣言する。** API server endpoint、podとserviceのCIDR、feature gate、image repositoryなどの構成をversion管理します。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+`kubeadm init` の末尾には、`kubeadm join` コマンドが表示されます。ここには API サーバーエンドポイント、ブートストラップトークン、クラスタ CA 証明書の SHA-256 ハッシュ(`--discovery-token-ca-cert-hash`)が含まれます。CA ハッシュによりクラスタ ID が固定され、偽装された API サーバーへの誤参加を防ぎます。
+
+`kubeadm init` が生成するブートストラップトークンは既定で 24 時間後に失効します。後からワーカーを追加する際にトークンが失効している場合は、コントロールプレーンノードで新しいトークンと参加コマンドを生成します。
+
+```bash
+sudo kubeadm token list
+sudo kubeadm token create --print-join-command
+```
+
+同じ前提条件確認とパッケージ導入を済ませた各ワーカーノードで、出力された `kubeadm join` コマンドを `sudo` 付きで実行します。 再試行の前に参加エラーを診断します。途中まで参加した使い捨てのワーカーでは、まずノードとローカルの状態を調べます。参加の試行を取り消す必要がある場合は、そのワーカーに限って `sudo kubeadm reset` を使います。稼働中のノードをコマンドの再試行だけのためにリセットしないでください。
+
+## 再現性の高い構築のための宣言的 kubeadm 設定
+
+コマンドラインフラグは簡易ラボに便利ですが、再利用可能なクラスタではバージョン管理された設定ファイルが有効です。`kubeadm config print init-defaults` で既定構造を出力し、`localAPIEndpoint.advertiseAddress`、`networking.podSubnet`、`networking.serviceSubnet`、`nodeRegistration.criSocket` などを編集したうえで `sudo kubeadm init --config kubeadm-config.yaml` を実行します。
+
+CNI マニフェストとパッケージバージョンを `kubeadm` 設定ファイルと一緒に記録しておくと、将来の監査、再構築、マイナーバージョンアップグレードが容易になります。調査時には稼働中の ConfigMap(`kubectl -n kube-system get cm kubeadm-config -o yaml`)と Git 上のファイルを比較できます。
+
+:::exam-lens ブートストラップ順序と主要アーティファクトの場所を押さえる
+前提条件(swap、sysctl、ランタイムと cgroup ドライバー)、一致した `kubeadm`/`kubelet`/`kubectl` パッケージ、`--pod-network-cidr` を合わせた `kubeadm init`、権限を絞った `/etc/kubernetes/admin.conf` のコピー、ノードを `Ready` にするための CNI 導入、`kubeadm token create --print-join-command` によるワーカー参加の順序を覚えてください。静的 Pod マニフェストは `/etc/kubernetes/manifests/` に置かれます。
+:::

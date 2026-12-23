@@ -1,90 +1,89 @@
 ---
 id: cka-l-5.5
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.5]
 lang: zh-hans
-title: "排查 Service 与网络路径"
-summary: "按步骤从 DNS、endpoints、selector、端口和 kube-proxy 层排查 Service 故障。"
+title: "排查 Service 和网络路径"
+summary: "系统地依次排查 DNS、端点、选择器、端口和 kube-proxy 层面的 Service 故障。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+    title: "Debug Services (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Does the Service have any EndpointSlices?", "Does the Service work by IP?"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["targetPort", "EndpointSlices"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/endpoint-slices/
+    title: "EndpointSlices (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["publishNotReadyAddresses", "serving"]
 ---
 
-## 场景
+:::brief Service 名称可以解析但应用没有响应
+reports API 能通过本地 readiness 探针。一次 Service 清单更新后，另一个命名空间的调用方遇到了连接失败。之前的发布还修改了容器的命名端口。需要确定故障发生在名称解析、后端选择、后端连通性还是 Service 转发层面。
+:::
 
-客户端连接看似健康的 API Service 时却失败。Pod 为 Ready，DNS 也能解析，但流量无法到达。管理员按层排查：DNS 响应、EndpointSlice、selector 标签、端口映射，最后检查节点上的 kube-proxy 状态。Service 排查方法是综合网络能力的关键，能串联此前各课内容。
+## 从受影响的客户端复现问题
 
-## 需要了解的内容
-
-### 按照流量经过的层级确定排查顺序
-
-先测试 DNS 解析，再检查 EndpointSlice，然后测试 Pod IP 直连、客户端 Pod 访问 Service IP，最后检查外部路径。每个通过的层级都能排除部分疑点。场景中 DNS 能解析，endpoints 也存在，Pod IP 可访问，但 ClusterIP 失败，因此问题定位到 kube-proxy 规则配置或 Service 端口映射。分层下探可将 Service 故障逐步缩小为二选一判断。考试模拟会在每个层级设置故障，考查是否按顺序排除。
-
-依次检查 DNS、endpoints、Pod IP、ClusterIP 和边缘路径。逐层排除。
-
-### Selector 和 Slice 引发大多数隐性故障
-
-Service selector 与 Pod template 标签不匹配时，即使 Deployment 正常运行，也会产生空的 EndpointSlice。Readiness 失败也会暂时清空 slice，表现相同。Port name 不匹配也会导致 targetPort 无法解析。管理员应先比对 selector 标签、Pod 标签和 slice 内容，再检查网络插件。对于对象看似健康却无法工作的隐性故障，除非证据另有所指，否则首先检查 selector。这是训练场景中最常见的 Service 中断模式。
-
-Pod 已就绪但 slice 为空，通常是 selector 或端口名称不匹配。
-
-### Kube-proxy 配置转发状态
-
-kube-proxy 会监视 Service 和 slice，并根据集群配置使用 iptables、IPVS 或 nftables 模式设置节点网络规则。若某节点上的代理状态过期，ClusterIP 路径就可能只在该节点失效，而其他节点正常。Service 故障限定在单个节点时，应检查该节点的代理或 CNI。修正 API 状态后，重启 kube-proxy Pod 可清除过期配置。场景中的故障仅限于一个节点，通过将客户端 Pod 部署到不同节点进行测试后得到确认。
-
-只在节点本地发生的 ClusterIP 故障，通常指向该节点的 kube-proxy 状态。
-
-### 外部路径还会增加 NodePort 和负载均衡层
-
-NodePort 故障还需检查节点防火墙和端口范围。LoadBalancer 故障还需检查云端配置状态，例如外部 IP 一直处于 Pending。Ingress 故障则会增加控制器和 TLS 层，这些内容在边缘网络课程中介绍。管理员应先确认哪种可达范围出问题，再逐层下探。若内部 ClusterIP 正常而外部访问失败，就能清楚定位到边缘层。事件开始时，Service 类型决定了需要检查哪些诊断层。
-
-先确定范围：内部、NodePort 还是负载均衡器。路径不同，探测方法也不同。
-
-验证时，应通过第二条命令重新读取集群状态，而不是只凭记忆判断刚才执行的 apply。对于健康但不转发流量的 Service，使用 kubectl get 和 kubectl describe 查看对象，再检查评分所需字段：image、replicas、就绪数量、endpoints、binding 或 condition。观察 rollout 和 readiness 直到状态收敛，不要假设 API 接受请求就代表集群已经收敛，因为控制器会异步协调，考试环境也会等待就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC，或选择了错误 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见状态才是有效证据，评分器模拟的是修复后的实际行为。应把健康但不转发流量的 Service 当作收敛问题，而不是单条命令的问题：API server 接受清单只是起点，控制器、kubelet 和云集成组件都需要分别完成协调，期望状态才会成为可观察行为。按对象类型设计第二来源验证。Deployment 通过 ReplicaSet 数量和 rollout 状态收敛。Service 要用 DNS 查询和 EndpointSlice 验证，不能只看 Service YAML。存储 claim 要检查 Bound 状态，并依次确认 Pod 挂载成功。Node 要检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果两个来源结果不一致，应以控制器可见的运行时状态为准，并在产生错误视图的配置源处修复。把命令输出和时间戳写入工单，让同事无需听你讲解也能复现检查，然后再宣布完成。这样可以将偶然成功的 apply 变成有依据的运维操作；在限时性能考试中，也能避免代价最高的失误：上一项任务始终没有收敛，你却已经转去做下一项。时间紧迫时，先运行最快的只读验证，再观察较慢的收敛过程，这样即使时钟迫使你重新分配精力，也能先保存已取得的证据。
-
-## 实际操作
-
-按顺序测试各层，定位仅在某个节点发生的 Service 故障。
-
-1. 从客户端 Pod 解析 Service FQDN。
-2. 列出 EndpointSlice，确认地址和端口已就绪。
-3. 直接访问 Pod IP，证明后端健康。
-4. 从不同节点上的 Pod 访问 ClusterIP，缩小故障范围。
-5. 重启受影响节点上的 kube-proxy，再次测试 ClusterIP。
+记录客户端 Pod、命名空间、节点、Service 主机名、协议和目标端口。优先使用同一个调用方。管理员笔记本电脑的 DNS 配置可能不同，也可能没有通往集群地址的路由。即使另一个命名空间里有一个正常的诊断 Pod，它受到的 NetworkPolicy 处理也可能不同。请从身份和流量路径与故障场景匹配的获准客户端执行只读检查。获取 API 中的 Service 对象，确认对外公布的端口和地址。[Debug Services 排查流程](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/)也使用 `hostnames` Service 演示了相同的步骤。
 
 ```bash
-kubectl exec deploy/client -- nslookup api.production.svc.cluster.local
-kubectl get endpointslices -l kubernetes.io/service-name=api -n production
-kubectl exec deploy/client -- curl -s http://10.244.2.11:8080/health
-kubectl exec deploy/client -- curl -s http://10.96.0.20/health
-kubectl get pods -n kube-system -l k8s-app=kube-proxy -o wide
+kubectl -n reports get service reports-api -o yaml
+kubectl -n clients exec report-client -- nslookup reports-api.reports.svc.cluster.local
 ```
 
-DNS 查询可排除命名层问题。EndpointSlice 列表可验证转发目标和端口。直接访问 Pod IP 可在不经过 Service 机制的情况下证明后端健康。从不同节点上的客户端访问 ClusterIP，可将故障范围缩小到特定节点。最后根据 kube-proxy Pod 的分布，针对性地验证重启效果。
+该示例假设集群域名为 `cluster.local` 且客户端镜像已包含 `nslookup`。请从配置或客户端解析器设置中获取实际的集群 DNS 后缀。将返回地址与预期 Service 地址进行对比。普通 ClusterIP Service 的 DNS 响应只能证明名称可以解析，后端就绪状态和应用响应仍需分别确认。
 
-| 层级测试 | 通过后可排除 | 失败时应检查 |
-|---|---|---|
-| DNS nslookup | 命名和 CoreDNS | DNS 或对象名称 |
-| EndpointSlice | Selector 和 readiness | 标签或探针 |
-| Pod IP curl | CNI 和应用 | 后端或网络路径 |
-| ClusterIP curl | kube-proxy 规则配置 | 节点代理状态 |
+如果短名称失败而完全限定域名成功，在修改 CoreDNS 之前先检查命名空间和搜索列表。示例中客户端位于 `clients`，Service 位于 `reports`。从两个命名空间测试非限定名称可能会选中不同的 Service 或得到不同结果。如果两者都失败，从同一客户端测试已知的内部 DNS 名称并排查 DNS 路径。
 
-## 常见错误
+## 顺着选择器检查 EndpointSlices
 
-- **随意重启 Service。** 按层定位故障。依次下探。
-- **忽略空 slice。** Pod 已就绪也可能没有 endpoints。尽早检查 slice。
-- **只根据一个客户端 Pod 得出结论。** 节点本地故障可能被隐藏。从多个节点测试。
-- **排查内部故障却测试外部范围。** 范围决定检查哪些层。先从内部开始。
-- **忽略端口名称不匹配。** 命名端口必须可解析。对比 targetPort 引用。
+Service 的选择器决定了 EndpointSlice 控制器为该 Service 纳入哪些 Pod。不要假定它与 Deployment 名称相同，应使用线上的实际选择器。请整体查看所有相关的 EndpointSlice。大型 Service、不同地址族或不同的解析后目标端口都可能导致存在多个 slice。[官方流程中的 slice 查询](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/#does-the-service-have-any-endpointslices)按 Service 名称标签过滤。下方示例仅将命名空间、Service 名称和工作负载标签替换为故障工单中的值。
 
-## 考试重点
+```bash
+kubectl -n reports get pods -l app=reports-api -o wide --show-labels
+kubectl -n reports get endpointslices -l kubernetes.io/service-name=reports-api
+kubectl -n reports get endpointslices -l kubernetes.io/service-name=reports-api -o yaml
+```
 
-- 按层排查 Service 故障。
-- 依次验证 DNS、slice、Pod IP 和 ClusterIP。
-- 将节点范围故障定位到 kube-proxy 状态。
-- 区分内部故障层与外部边缘故障层。
+第一条查询假设线上 Service 选择 `app=reports-api`；如果不同，请使用记录到的实际选择器。某个 Pod 可能出现在 API 中并通过自身控制器的检查，但并不匹配该 Service。如果 slice 存在却没有可用后端，需对比匹配的 Pod、就绪状态和端口解析情况。[EndpointSlices 参考文档](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions)分别说明了 serving、terminating 和 ready 状态。不要把每个发布出来的地址都视为同等可用，应查看具体后端的条件。配置为发布未就绪地址的 Service 在端点就绪行为上有所不同。
 
-## 小结
+当 `targetPort` 是字符串时，将其与选中 Pod 的容器端口名称及解析后的 slice 端口进行对比。在发布期间，同一个名称可能在不同 Pod 版本上解析出不同的端口号。确认应用实际监听的端口以及对应 slice 是否携带了这些端口。当 `targetPort` 是数字时，将其与监听套接字及协议进行对比。另一个端口上的就绪检查成功，并不代表业务流量端口配置正确。
 
-- 优先处理健康但不转发流量的 Service：变更前读取当前集群状态。
-- **按照流量经过的层级确定排查顺序：** 先测 DNS 解析，再查 EndpointSlice、Pod IP 直连、客户端 Pod 访问 Service IP，最后检查外部路径。
-- **Selector 和 Slice 引发大多数隐性故障：** Service selector 与 Pod template 标签不匹配时，即使 Deployment 正常运行，也会产生空的 EndpointSlice。
-- **Kube-proxy 配置转发状态：** kube-proxy 会监视 Service 和 slice，并根据集群配置使用 iptables、IPVS 或 nftables 设置节点网络规则。
-- **外部路径还会增加 NodePort 和负载均衡层：** NodePort 故障还需检查节点防火墙和端口范围。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不能只凭 apply 成功判断。
+:::predict Service 对外暴露端口 80，选中的后端报告端口 8080。直接测试 Pod IP 时应使用哪个端口？
+:::
+
+## 用同一请求对比后端路径与 Service 路径
+
+官方示例分别探测 Service 的入口端口和单个后端的端口。下方展示了来自获准客户端的对比请求。请用作用域测试中返回的实际 Pod 和 Service 地址替换示例值。使用无害的应用健康检查路径以及包含 `curl` 的客户端镜像。
+
+```bash
+kubectl -n clients exec report-client -- curl --max-time 4 -fsS http://10.244.2.17:8080/health
+kubectl -n clients exec report-client -- curl --max-time 4 -fsS http://10.96.14.20:80/health
+kubectl -n clients exec report-client -- curl --max-time 4 -fsS http://reports-api.reports.svc.cluster.local:80/health
+```
+
+| 同一客户端的结果 | 下一步应收集的证据 |
+|---|---|
+| DNS 失败但 Service IP 成功 | 客户端解析器、DNS Service、DNS 可达性和命名空间搜索配置 |
+| 合格后端在解析后的端口失败 | 应用监听地址、端口、协议以及获准的 Pod 网络路径 |
+| 后端 IP 成功但 Service IP 失败 | Service 端口、slice、流量策略、客户端节点和实际的 Service 实现 |
+| 内部路径成功但外部路径失败 | 外部监听器、健康检查以及通往集群入口的路径 |
+
+直接请求 Pod 会改变目标地址，且在 Service 做了端口映射时也会改变端口。因此 NetworkPolicy 和实现相关的转换可能让结果不同。请使用相同的应用路径进行测试，并在选择协议时考虑 Service 特有的 TLS 或虚拟主机要求。不要根据单个 Pod 的结果就得出整个集群的结论。如果是间歇性故障，应对比失败的后端和预期健康的后端。
+
+记录请求是超时、连接失败还是返回了带详情的应用状态码。有效的 HTTP 响应说明请求已到达 HTTP 监听器。404 可能指向错误的健康路径或虚拟主机，503 可能来自后端或代理。结合响应内容和服务端请求证据判断由哪个组件返回。curl 的 `-f` 参数会将 HTTP 错误视为失败，因此在需要区分时应单独记录实际状态码。如果获准的健康端点不做认证，它只能验证该健康路径，随后仍需使用预期账号和请求参数验证原始操作。
+
+在滚动更新期间，注明副本切换前的采样是否对应与后续请求相同的 EndpointSlice 成员。单个后端成功并不能证明所有合格后端都在映射端口上监听。如果两个版本仍在提供服务，请分别测试。
+
+## 限定转发层诊断范围并验证修复
+
+只有在检查完 Service 和 slice 状态后，才应进一步排查其转发实现。官方指南也涵盖使用 kube-proxy 的集群。某些部署使用其他组件实现 Service 转发，因此应依据集群配置确认实际实现。如果只有单个节点出现失败，核实客户端所在位置，并在身份、DNS、策略和工作负载相近的另一节点上重复允许的检查。在将依赖位置的路由视为异常前，先查看本地流量策略。围绕缩小后的范围核查组件状态和日志。
+
+如果发布引入了 Service 端口错误，请通过源清单修复预期配置。确认生效的 Service 和所有相关 EndpointSlice 都已与监听端口一致。然后从原始客户端用原始 Service 名称重发完全相同的失败请求。如果问题出现在流量分发过程中，应验证多个合格副本。仅靠名称解析成功或 Pod 就绪无法关闭一个失败的应用请求工单。
+
+:::exam-lens 区分 Service 端口与后端端口
+读取线上 Service 和 slice。从受影响的客户端分别测试后端和 Service，使观察到的失败准确指向路径中的正确环节。
+:::

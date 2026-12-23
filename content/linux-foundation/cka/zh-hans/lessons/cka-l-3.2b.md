@@ -1,91 +1,108 @@
 ---
 id: cka-l-3.2b
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.2]
 lang: zh-hans
-title: "在实际流量中执行并排查 NetworkPolicy"
-summary: "通过实际探测验证策略执行，排查被阻止的流量，并理解策略间的交互。"
+title: "使用受控客户端请求验证 NetworkPolicy 强制执行"
+summary: "通过线上探针验证策略生效情况，排查被拦截的流量，并考虑多策略交互影响。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+    title: "Declare Network Policy (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Define access label and test again", "wget --spider"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/
+    title: "Network Policies (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["implicitly allowed", "Existing connections", "Pod lifecycle"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/
+    title: "Debugging DNS Resolution (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["nslookup kubernetes.default", "Check if the DNS pod is running"]
 ---
 
-## 场景
+:::brief 策略变更已通过准入，还需要进行流量测试
+预发环境的 reports API 应当接受带标签工作进程的请求，并拒绝不带标签诊断 Pod 的相同请求。API 仍有就绪后端。在另一次发布中，工作进程还被一条 egress 策略选中。请规划一组允许与拒绝的对比测试，将客户端 DNS 问题与目标侧 ingress 过滤区分开来。
+:::
 
-NetworkPolicy 已成功应用，但 API 无法访问数据库，且同一变更窗口内 DNS 解析也中断。管理员从允许和禁止的 Pod 发起 curl，验证策略执行后发现 default deny egress 同时阻止了 DNS 流量，于是添加允许 CoreDNS 的规则。验证策略执行是 NetworkPolicy 能力目标的另一部分。
+## 在变更前先定义预期观察结果
 
-## 需要了解的内容
+策略测试需要一个预期成功的客户端和一个预期失败的客户端。使用已知且获准的测试 Pod、由你控制的目标以及无害的应用端点。写明准确的命名空间、Pod 标签、地址、目标端口、协议和应用路径。两次探测请求的 Service 和路径应完全一致。如果负例客户端请求了不同端口或不同 Service，就改变了网络策略之外的输入变量。
 
-### 实际探测才能证明策略执行
+如果测试环境是新建的，先捕获健康基线，确认后端就绪且应用端点正常。首次验证插件强制执行能力时，应使预期差异仅取决于文档化的选择器或获准标签。如果在应用策略之前两个源端都无法访问端点，就先恢复基线或更换合适的测试对象。如果同一个请求原本就超时，应用隔离规则后的超时就没有太大证明力。
 
-只有流量测试才能证明 CNI 的执行结果符合策略意图。允许的来源应成功连接，被禁止的来源则会超时或被拒绝，具体表现取决于插件。应在相关命名空间和标签集合中使用 debug Pod 执行测试。管理员建立探测矩阵，例如 API 到数据库成功、staging 到数据库失败、API 到 Internet 按 egress 设计成功或失败。考试场景也可能采用类似矩阵。Apply 没有报错不能说明策略有效，除非有插件读取并执行对象。
-
-探测矩阵才能证明策略生效。Apply 成功信息不能证明流量控制。
-
-### DNS egress 是默认拒绝最常见的连带故障
-
-Default deny egress 会阻止 Pod 访问 CoreDNS，导致所有 DNS 查询失败，即使应用端口规则正确也无法使用名称访问服务。策略必须允许到 kube-system DNS 的 UDP 和 TCP 53 端口。场景中的故障表现为应用不可达，而直接通过 Pod IP 连接仍然工作，这是 DNS egress 被拒绝的典型信号。可根据 CNI 设计使用指向集群 DNS CIDR 的 IPBlock peer，或使用 kube-system 命名空间 selector。每次部署 default deny egress 时，都应一开始就包含 DNS 允许规则。
-
-默认拒绝 egress 时未允许 DNS，会导致集群范围的名称解析故障。
-
-### 多个策略按累加规则交互
-
-选择同一 Pod 的多个 policy 会合并允许规则。没有显式 deny，因此权限冲突时会变得更宽松，这可能出乎期待覆盖行为的管理员意料。到 Pod 的 egress 和从 Pod 发出的 ingress 是分别控制的两部分，源和目标两侧的策略都必须允许。只有源 egress 和目标 ingress 同时允许，流量才能成功。管理员在编辑策略前会分别追踪数据库流量的两端。理解交互规则可避免事故期间反复试错。
-
-一条流量需要 egress 和 ingress 两侧都允许。规则累加只会扩大可访问范围。
-
-### 按连接层级排查
-
-策略看起来正确但仍超时，应检查更低层的 IP 可达性，包括 CNI、路由和主机防火墙。立即拒绝通常涉及未监听的端口或显式 reject。Pod IP 可访问而 Service 名称失败，可能是 DNS egress 或 endpoint 问题。管理员会按层级重新安排测试，而不是盲目修改 policy。某些 CNI 提供专属策略状态工具，例如 Calico policy tier，但实际流量探测更通用。这种排查方法将网络问题纳入第五领域的故障处理，连接起策略编写和流量验证。
-
-超时和立即拒绝指向不同层。根据症状安排检查顺序。
-
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。修复策略后的 DNS 故障后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
-
-把策略部署后的 DNS 故障视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-排查 default deny 部署后的数据库通信故障。
-
-1. 分别按 Service 名称和 Pod IP 测试 API 到数据库的连接。
-2. 在受影响的 Pod 中用 nslookup 测试 DNS 解析。
-3. 检查命名空间策略中是否允许访问 CoreDNS 的 egress。
-4. 添加 DNS egress allow，并重新测试名称解析。
-5. 确认修复后 staging 到数据库的禁止流量仍然失败。
+[官方策略练习](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/#test-the-service-by-accessing-it-from-another-pod)使用 BusyBox 的 `wget` 请求 `nginx`，应用策略后再修改客户端标签并重试同一目标。下方示例假设两个探测 Pod 已存在于专用预发命名空间中，且 BusyBox 镜像包含 `wget` 和 `nslookup`。请替换为你的实际 Service 名称、确认后的集群域名和标签。这些命令不会修改资源定义。
 
 ```bash
-kubectl exec deploy/api -n production -- curl -sv --max-time 5 http://postgres.database.svc.cluster.local:5432
-kubectl exec deploy/api -n production -- nslookup postgres.database.svc.cluster.local
-kubectl get networkpolicy -n production
-kubectl exec deploy/debug -n staging -- curl -sv --max-time 5 http://postgres.database.svc.cluster.local:5432
+kubectl -n reports-test get pods --show-labels -o wide
+kubectl -n reports-test get networkpolicies -o yaml
+kubectl -n reports-test get endpointslices -l kubernetes.io/service-name=nginx
+kubectl -n reports-test exec probe-allowed -- wget --spider --timeout=2 http://nginx/
+kubectl -n reports-test exec probe-denied -- wget --spider --timeout=2 http://nginx/
 ```
 
-按名称访问失败、按 IP 访问成功，且 nslookup 失败，可以定位为 DNS egress 问题。查看 policy 列表可确认 default deny egress 没有 DNS 规则。允许访问 kube-system 的 53 端口即可恢复解析。Staging 探测仍失败，则证明针对禁止来源的默认拒绝仍然生效。
+较短的超时适合该预发目标；若预期服务延迟较高可适当增加。记录每条命令的退出状态和输出消息。正常的 HTTP 响应说明传输连接已到达 HTTP 应用或代理。403 状态码同样已经是应用返回的响应，可能来自应用授权检查，不能证明 NetworkPolicy 拦截了传输连接。连接被拒的具体表现因实现而异，应将探测结果与观测到的策略以及网络插件获准的诊断输出相互印证。
 
-| 症状 | 可能故障层 | 首要检查 |
-|---|---|---|
-| 名称访问失败，IP 正常 | DNS egress 被拒绝 | nslookup 和 egress policy |
-| 两种方式都超时 | Ingress 被拒或 CNI 故障 | 探测矩阵和 Pod IP 测试 |
-| 立即拒绝 | 无监听端口或显式拒绝 | 端口和 endpoint |
-| 允许的 Pod 也失败 | 缺少 egress 允许规则 | 检查策略两个方向 |
+如果发布期间工作负载正在迁移，应在探测前后记录客户端身份和标签。仅凭 Kubernetes API 名称不能证明两次测试由同一个 Pod 处理，而且部分实现会区别对待节点本地或 `hostNetwork` 流量。在共享预发集群中，当标签是待测变量时，请使用位于同一命名空间且放置方式可比的测试 Pod。如果目标规则使用命名空间对端，则使用真实的合作方命名空间以及除了预期对端选择外配置可比的负例命名空间。
 
-## 常见错误
+探测要到达应用，需经过发现、传输和应用处理三个环节。测试期间端点就绪状态可能变化，因此请把选中的后端集合与命令记录一并保存。一次超时而下一次成功，可能源自后端可用性波动或副本差异。在把差异归因于标签之前，应在稳定窗口内重复两次请求并保留后端证据。请测试实际的目标 TCP 连接。ICMP 在 Kubernetes NetworkPolicy 下的行为取决于实现，ping 是另一类测试。
 
-- **不做探测就修改策略。** 盲目变更会破坏其他流量。每次修改后都执行矩阵测试。
-- **Default deny 时忘记允许 DNS egress。** 集群范围的名称解析都会中断。先允许 CoreDNS。
-- **期待 deny 规则覆盖 allow。** Policy 只会累加允许项。需要撤销权限时应移除允许来源。
-- **只检查一个方向。** 流量需要两端规则都放行。追踪 egress 和 ingress。
-- **CNI 故障时怪策略配置。** 低层超时与策略阻断不同。尽早测试 Pod IP。
+当 Service 前置多个监听器时，应使用获准的应用路径。访问独立端口上的健康监听器成功，并不能验证应用端口可达。
 
-## 考试重点
+## 将 DNS 可达性与应用端口访问隔离开来
 
-- 从不同 peer 发起实际探测，验证策略执行。
-- 在 default deny 设计中允许 DNS egress。
-- 分析策略的累加交互。
-- 根据症状逐层排查流量。
+如果获准探测无法再解析名称，先从该 Pod 测试一个已知内部名称。[DNS 排障任务](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/#check-the-local-dns-configuration-first)分别将调用方的解析器配置和 `nslookup kubernetes.default` 作为独立证据。主机名测试失败同时包含解析依赖和连接依赖。对于不依赖主机名路由的获准测试对象，直接检查 Service IP 可以将两者分开。
 
-## 小结
+```bash
+kubectl -n reports-test exec probe-allowed -- cat /etc/resolv.conf
+kubectl -n reports-test exec probe-allowed -- nslookup kubernetes.default
+kubectl -n reports-test get service nginx
+```
 
-- 修复策略后的 DNS 故障前，先读取当前集群状态，再做变更。
-- **实际探测才能证明策略执行：** 只有流量测试能证明 CNI 执行结果符合策略意图。
-- **DNS egress 是默认拒绝最常见的连带故障：** Default deny egress 会阻止到 CoreDNS 的解析流量，即使应用端口规则看起来正确也会影响名称查询。
-- **多个策略按累加规则交互：** 选择同一 Pod 的多个策略会合并允许规则。
-- **按连接层级排查：** 策略正确但超时时，应检查 CNI、路由或主机防火墙等更低层 IP 可达性。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+如果客户端能访问实际 Service 地址和端口而名称解析超时，则排查该 Pod 的 DNS 可达性，对比其生效 egress 规则与发往配置解析器的流量，以及插件围绕解析器实际目标的行为。如果 Service 测试只有使用目标主机名或 TLS 服务器名称才生效，请在测试中保留该应用要求，因为裸 IP 请求虽然能到达监听器，却可能因其他原因未能通过应用路由检查。如需恢复获准 DNS 连通性，请将规则限定在已部署的 DNS 路径及必要传输协议范围内，修复后重复两次应用探测。
+
+| 观察结果 | 后续需要核查的证据 |
+|---|---|
+| DNS 已知正常时，预期调用方成功且受限调用方失败 | 核查所有适用策略的对端和端口，并使用新连接复测 |
+| 双方都能解析目标地址但都访问失败 | 检查端点、端口和应用，再检查源 egress 与目标 ingress 的组合 |
+| 预期调用方无法解析任何已知名称 | 检查分配的解析器和选中的 egress 策略 |
+| 受限调用方依然成功 | 检查是否存在重叠的允许规则以及强制执行前提 |
+
+## 考虑策略变更与连接生命周期
+
+每个被选方向反映的是允许规则的并集。一条看起来更严格的新策略无法覆盖已放行该连接的另一条策略。请读取全部适用规则，包括命名空间级别的允许规则。检查两端线上的实时标签。名称正确的测试 Pod 可能缺少预期访问标签，而新的 Deployment 修订版也可能在 Service 名称不变的情况下改变标签或命名空间。
+
+策略控制器和网络插件异步应用变更。在获得实现已处理变更的获准证据后，再从稳定 Pod 重复探测。变更过程中已有连接的行为在 Kubernetes 规范中取决于实现。每次测试都应建立新连接，对维护长连接池的应用尤为如此。记录受影响客户端身份、策略修订版、测试时间和应用结果，以便第二位运维人员复现测试。
+
+任一端的版本或标签变更时都应运行同一测试。即使策略对象依然存在，只要实时选择器不再匹配，Pod 的生效约束就可能在没有新策略修订的情况下发生变化。核查选中的后端标签、是否覆盖了所有预期副本、以及非预期客户端是否仍匹配其他备选对端条目。如果预期拒绝未能生效，请先恢复该实验作用域下经过评审的配置并重测，再宣布修订策略已生效。
+
+```oca-lab
+{
+  "id":"cka-l-3-2b-policy-verification",
+  "type":"branch",
+  "title":"验证策略变更的两侧影响",
+  "prompt":"允许的测试客户端可以访问预发 Service IP。同一个客户端在查询已知内部名称时超时。",
+  "trademark":"基于 Kubernetes 官方文档的浏览器模拟。Kubernetes 是 The Linux Foundation 的商标。OpenCert Academy 与 The Linux Foundation 无隶属关系。",
+  "start":"resolve",
+  "nodes":{
+    "resolve":{
+      "prompt":"应该根据什么观察结果指导下一步限定检查？",
+      "choices":[
+        {"label":"检查受影响 Pod 配置的解析器及其 egress 规则","verdict":"best","next":"verify","outcome":"模拟工作进程的 egress 策略遗漏了所需的 DNS 流量","explain":"Service IP 结果与 DNS 结果将这两项依赖分离开来。"},
+        {"label":"在目标 ingress 策略上把所有客户端标记为允许","verdict":"avoid","outcome":"受限的 DNS 路径仍未得到验证","explain":"放宽应用 ingress 无法测试 Pod 的解析器。"}
+      ]
+    },
+    "verify":{
+      "prompt":"限定范围的 DNS 修复恢复了已知内部名称解析。如何验证原始访问要求？",
+      "choices":[
+        {"label":"从两个客户端使用新连接重复同一个应用请求","verdict":"best","outcome":"允许的请求成功，受限的请求仍然失败","explain":"保持目标与请求不变，才能清晰看出策略差异。"},
+        {"label":"第一次 DNS 查询成功后就结束测试","verdict":"avoid","outcome":"应用访问和预期拒绝仍未测量","explain":"DNS 响应不能测试到应用的传输层访问。"}
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens 从两侧验证实际约束
+对允许客户端和受限客户端使用同一个稳定请求。在解读超时之前，分别独立验证 DNS、端点就绪状态和策略选择。
+:::

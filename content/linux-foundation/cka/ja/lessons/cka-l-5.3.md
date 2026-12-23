@@ -1,9 +1,25 @@
 ---
 id: cka-l-5.3
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.3]
 lang: ja
 title: "metricsとtopによるresource使用量の監視"
 summary: "metrics server、kubectl top、describeの割り当て済みresource情報でnodeとpodの使用量を監視します。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+    title: "Resource metrics pipeline (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["working set", "average core usage"]
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/
+    title: "kubectl top pod (Kubernetes v1.37 CLI reference)"
+    checked: 2026-12-23
+    expect: ["--containers", "--sort-by"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+    title: "Resource Management for Pods and Containers (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["resource request", "kube-scheduler"]
 ---
 
 :::brief レポートの待ち行列が増えているのに、ノードの平均使用量は低い

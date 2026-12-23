@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
     title: "CustomResourceDefinitions (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["CustomResourceDefinition"]
   - url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
     title: "Operator pattern (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["operator"]
 review:
   expert: { by: "", date: "" }
@@ -22,47 +22,26 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Platform ticket: defining a validated Application resource type
+A platform engineering team wants application teams to declare a service's image, replica count, and environment tier using a single custom object called `Application` instead of maintaining boilerplate manifests. Before writing any controller logic, they need a `CustomResourceDefinition` (CRD) registered with the Kubernetes API server that validates required fields, enforces a minimum replica count, and uses namespace scope so standard RBAC and ResourceQuotas apply cleanly.
+:::
 
-The platform team needs an Application object describing a whole stack: deployment, service, configmap, and scaling rules in one declaration. Kubernetes core has no Application kind, so they define a CustomResourceDefinition, publish instances of it, and let a controller act on them. CRDs extend the API declaratively and are a named CKA competency.
+## CRDs register new resource types with the API server
 
-## What you need to know
+A **CustomResourceDefinition** (`apiextensions.k8s.io/v1`) extends the Kubernetes API dynamically without recompiling or restarting `kube-apiserver`. Once you apply a CRD manifest, the API server exposes a new REST endpoint, validates submitted instances, persists them in `etcd`, enforces RBAC rules, and makes the new resource immediately discoverable via `kubectl`.
 
-### CRDs register new kinds with the API server
+A CRD defines five core identity properties:
 
-A CustomResourceDefinition declares group, kind, plural name, scope (Namespaced or Cluster), and versions. Once applied, the API server accepts objects of that kind, lists them, watches them, and stores them in etcd like built-in types. kubectl feels native: kubectl get applications works immediately. The CRD is the schema contract; instances are data. Installing a CRD does not create behaviour by itself. Something must reconcile instances, usually an operator controller. This separation explains why CRDs appear in platform stacks alongside operators.
+- `spec.group`: the API group name (for example, `platform.example.com`). The CRD's `metadata.name` **must** follow the exact format `<plural>.<group>`, such as `applications.platform.example.com`.
+- `spec.scope`: either `Namespaced` (objects live inside namespaces and obey namespace RBAC and quotas) or `Cluster` (objects are cluster-wide, suitable for platform definitions like storage classes or cluster policies).
+- `spec.names`: includes `kind` (CamelCase singular, e.g., `Application`), `plural` (lowercase plural used in API URLs, e.g., `applications`), optional `singular`, and optional `shortNames` (e.g., `["app", "apps"]`) for fast CLI lookup.
+- `spec.versions`: a list of API versions (such as `v1alpha1`, `v1beta1`, or `v1`) supported by this resource.
 
-CRD equals API registration. Behaviour comes from a controller reading instances.
+Remember one fundamental distinction: **registering a CRD creates storage and an API endpoint, not runtime behavior**. If you create an `Application` custom resource before deploying a controller or operator that watches it, Kubernetes happily stores the YAML in etcd, and nothing else happens. Controllers reconcile custom resources into real Pods, Services, and ConfigMaps.
 
-### Versions and schema keep instances honest
+## Structural schemas validate custom resources at apply time
 
-Each CRD lists served versions, one storage version, and optional OpenAPIV3 schema validation per version specifying required fields, types, enums, and numeric bounds. Structure schemas reject malformed instances at apply time. Multiple versions coexist during upgrades with conversion handled by the API server for structural schemas. The administrator versions the Application CRD as v1alpha1 for staging experiments and promotes v1beta1 storage after validation rules stabilise. Schema discipline prevents controllers from consuming garbage instances they cannot reconcile safely.
-
-Schema validation at the API boundary protects downstream controllers.
-
-### Scope decides where instances live
-
-Namespaced CRDs create objects inside namespaces with RBAC and quota behaviour teams expect. Cluster scoped CRDs create cluster wide objects for platform level resources. Choosing scope is an API design decision with security consequences. Most application level CRDs are namespaced. Platform CRDs describing clusters or storage classes are cluster scoped. Exam tasks may ask to create a CRD with given group, version, kind, and scope, then create an instance and verify it with kubectl get. Field precision in the YAML is the graded skill.
-
-Namespaced for application objects, cluster scoped for platform objects.
-
-### Lifecycle is apply, validate, version, retire
-
-CRDs install with kubectl apply like any manifest. Deleting a CRD deletes all its instances, a destructive consequence requiring respect in production. controller-gen and kubebuilder tooling generate CRDs from Go types in operator projects, but CKA candidates hand-write small CRDs correctly. The scenario team versions Application carefully and rehearses deletion in staging first. CRD literacy also explains operator installation steps, since operators ship CRDs plus RBAC plus controller deployment as one package.
-
-Deleting a CRD deletes every instance. Rehearse retirement in staging.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the Application platform object, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the Application platform object as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Define an Application CRD, create instances, and validate schema behaviour.
-
-1. Write the CRD with group, namespaced scope, and v1beta1 version.
-2. Add OpenAPIV3 schema requiring image and replicas fields.
-3. Apply the CRD and confirm kubectl api-resources lists the kind.
-4. Create valid and invalid instances to observe schema rejection.
-5. Verify instance fields with kubectl get and describe.
+In `apiextensions.k8s.io/v1`, every served version **must** define a structural **OpenAPIV3 schema** (`schema.openAPIV3Schema`). Structural schemas reject invalid or mistyped fields right at the API boundary, before a controller ever reads the object.
 
 ```yaml
 apiVersion: apiextensions.k8s.io/v1
@@ -75,52 +54,97 @@ spec:
   names:
     kind: Application
     plural: applications
+    singular: application
+    shortNames:
+      - myapp
   versions:
-  - name: v1beta1
-    served: true
-    storage: true
-    schema:
-      openAPIV3Schema:
-        type: object
-        required: [spec]
-        properties:
-          spec:
-            type: object
-            required: [image, replicas]
-            properties:
-              image: {type: string}
-              replicas: {type: integer, minimum: 1}
+    - name: v1beta1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: ["spec"]
+          properties:
+            spec:
+              type: object
+              required: ["image", "replicas"]
+              properties:
+                image:
+                  type: string
+                replicas:
+                  type: integer
+                  minimum: 1
+                  maximum: 20
+                tier:
+                  type: string
+                  enum: ["dev", "staging", "prod"]
+      additionalPrinterColumns:
+        - name: Image
+          type: string
+          jsonPath: .spec.image
+        - name: Replicas
+          type: integer
+          jsonPath: .spec.replicas
 ```
 
-The CRD registers group platform.example.com with Namespaced scope and one served storage version. Schema requires spec.image and spec.replicas at apply time. Applying the definition makes Application a first class kubectl resource. Invalid instances fail validation immediately, protecting the controller that will reconcile them later.
+Adding `additionalPrinterColumns` improves day-to-day operations by letting `kubectl get applications` display the image and replica count directly in the summary table instead of showing only `NAME` and `AGE`.
 
-| Field | Meaning | Exam trap |
+| CRD field | Purpose | Common mistake |
 |---|---|---|
-| group | API group prefix | Must match plural suffix convention |
-| scope | Namespaced or Cluster | Wrong scope breaks instance placement |
-| versions[].storage | The stored version | Exactly one storage version per CRD |
-| schema | Instance validation | Missing fields rejected at apply |
+| `metadata.name` | Unique identifier of the CRD | Must equal `<spec.names.plural>.<spec.group>` exactly |
+| `spec.scope` | `Namespaced` or `Cluster` | Setting `Cluster` for team-owned resources breaks namespace isolation |
+| `versions[].served` | Enables/disables the version over HTTP | Setting `served: false` blocks clients trying to read that version |
+| `versions[].storage` | Marks the version stored in `etcd` | **Exactly one** version in the list may have `storage: true` |
+| `openAPIV3Schema` | API server input validation | Forgetting `required` or `minimum` lets bad instances enter etcd |
 
-## Common pitfalls
+## Managing multiple versions safely
 
-- **Expecting behaviour from CRDs alone.** Controllers create behaviour. CRDs register types.
-- **Deleting CRDs casually.** All instances vanish with the definition. Back up instances first.
-- **Multiple storage versions.** Exactly one version stores data. Others convert.
-- **Skipping schema validation.** Controllers choke on malformed instances. Validate at the API boundary.
-- **Wrong scope choices.** Namespaced apps in cluster scope confuse RBAC design. Decide deliberately.
+Over time, platform APIs evolve. A CRD may serve `v1beta1` alongside a newer `v1` version so existing teams can migrate gradually without downtime. Inside `spec.versions`, multiple entries may have `served: true`, but **exactly one** entry can have `storage: true` at any time.
 
-## Exam focus
+Kubernetes persists every custom resource in etcd using whichever version is marked `storage: true`. When a client requests a different served version, the API server converts the object on the fly (either preserving fields through default `None` conversion when schemas match, or calling a conversion webhook when field structures change). Before removing an older version from a CRD, migrate all stored objects to the new storage version and update `status.storedVersions` safely.
 
-- Declare CRDs with group, kind, scope, and versions.
-- Validate instances with OpenAPIV3 structural schema.
-- Create and inspect custom resource instances.
-- Plan CRD versioning and retirement safely.
+## Creating and inspecting custom resource instances
 
-## Summary
+Once the CRD is applied and shows `Established=True` in its conditions, verify that Kubernetes advertises the new kind and create an instance:
 
-- The application platform object comes first: read current cluster state before changing anything.
-- **CRDs register new kinds with the API server**: A CustomResourceDefinition declares group, kind, plural name, scope (Namespaced or Cluster), and versions.
-- **Versions and schema keep instances honest**: Each CRD lists served versions, one storage version, and optional OpenAPIV3 schema validation per version specifying required fields, types, enums, and numeric bounds.
-- **Scope decides where instances live**: Namespaced CRDs create objects inside namespaces with RBAC and quota behaviour teams expect.
-- **Lifecycle is apply, validate, version, retire**: CRDs install with kubectl apply like any manifest.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+```bash
+kubectl apply -f application-crd.yaml
+kubectl get crd applications.platform.example.com
+kubectl api-resources | grep -i platform.example.com
+kubectl apply -f sample-app.yaml
+kubectl get myapp -n payments
+```
+
+If someone applies a manifest with `replicas: 0` or `tier: "sandbox"`, the API server rejects the request immediately with a clear validation error pointing to the failing schema rule.
+
+:::warning Deleting a CRD deletes every custom resource instance
+Running `kubectl delete crd applications.platform.example.com` removes the API definition **and automatically garbage-collects every `Application` object across all namespaces**. In production, export existing custom resource manifests first and verify that no active operator or application depends on the CRD before deleting it.
+:::
+
+:::predict An operator defines a CRD with two versions: `v1beta1` (`served: true`, `storage: true`) and `v1` (`served: true`, `storage: true`). What happens when you run `kubectl apply` on that CRD?
+The API server rejects the CRD. Every `CustomResourceDefinition` must designate **exactly one** version with `storage: true` so etcd has an unambiguous storage format.
+:::
+
+## Scope, RBAC, and exam discovery commands
+
+Remember that RBAC does not automatically grant ordinary users access to a newly installed CRD. Platform administrators must create Roles or ClusterRoles referencing the new `apiGroups` (for example, `platform.example.com`) and `resources` (the plural name, `applications`), or use aggregated ClusterRole labels to fold read access into `view`.
+
+Custom resources also integrate cleanly with standard Kubernetes metadata and lifecycle features. You can attach labels, annotations, `ownerReferences`, and `finalizers` to custom resource instances, filter them with `-l` label selectors in `kubectl get`, and inspect them with `-o jsonpath` or `-o yaml`. When writing manifests for a custom resource instance, `apiVersion` combines `spec.group` and the version name (`platform.example.com/v1beta1`), and `kind` matches `spec.names.kind` (`Application`).
+
+Status subresources deserve brief attention as well. Many production CRDs enable `subresources.status: {}` inside a version entry so that controllers updating `.status` do not overwrite user-authored fields in `.spec`, and so RBAC can grant users read/write access to `.spec` while restricting `.status` updates exclusively to the operator's ServiceAccount.
+
+When exploring an unfamiliar cluster during troubleshooting or an exam task, start with discovery commands rather than guessing resource names or versions:
+
+- `kubectl get crds` lists every registered CustomResourceDefinition in the cluster.
+- `kubectl api-resources --api-group=<group>` shows exact plural names, shortNames, API versions, and whether each resource is namespaced.
+- `kubectl explain <resource>.spec --recursive` prints the OpenAPIV3 schema directly from the live API server so you can check required fields and types without leaving your terminal.
+- `kubectl get <plural> -A` lists instances across all namespaces when you are unsure which team namespace owns a resource.
+
+Remember to verify `Established=True` on a newly applied CRD using `kubectl describe crd <name>` before scripting instance creation, because the API server needs a moment to finish serving the new REST endpoint. If a CRD reports `NamesAccepted=False`, inspect the condition message for a naming collision with an existing CRD or built-in Kubernetes resource in the same API group or `shortNames` list.
+
+When auditing CRD health across a cluster, keep an eye on `status.storedVersions` inside `kubectl get crd <name> -o yaml`. If an older deprecated version still appears in `status.storedVersions` even after you switched `storage: true` to a newer version, existing custom resources stored in etcd have not yet been read and rewritten under the new version.
+
+:::exam-lens Use kubectl explain and check CRD scope
+On the CKA exam, you may need to inspect existing CRDs, extract their versions or schema fields, list custom resources across namespaces, or author a simple `CustomResourceDefinition` manifest. Lean on `kubectl get crds`, `kubectl api-resources`, and `kubectl explain` to confirm exact field names, plural conventions, and `Namespaced` versus `Cluster` scope.
+:::

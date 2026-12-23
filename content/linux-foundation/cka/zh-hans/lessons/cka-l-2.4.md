@@ -1,98 +1,149 @@
 ---
 id: cka-l-2.4
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.4]
 lang: zh-hans
-title: "自我修复原语：Probe 和重启策略"
-summary: "结合 liveness、readiness、startup probe 和重启策略，保持 deployment 稳定。"
+title: "自愈原语：探针与重启策略"
+summary: "使用 liveness、readiness、startup 探针以及重启策略提升 Deployment 的健壮性。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/workloads/pods/probes/
+    title: "Liveness, readiness, and startup probes (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["EndpointSlices", "failureThreshold"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+    title: "Configure liveness, readiness and startup probes (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Protect slow starting containers", "failureThreshold"]
 ---
 
-## 场景
+:::brief 故障：初始化缓慢导致 reporting API 不断重启
+reporting API 的新版本需要最多 75 秒来加载索引。进程仍在准备 HTTP 监听器时，kubelet 就已开始执行 liveness 检查，结果容器在完成启动前就被重启。发布恢复后，团队还希望在应用暂时无法接受报表请求时停止导入流量。修改探针配置之前，先区分启动、流量准入和重启这三类决策。
+:::
 
-一个死锁容器通过了 TCP 检查，却持续返回错误；其 Pod 也一直留在负载轮转中。用户持续受影响，但 Kubernetes 仍认为一切正常。管理员添加 HTTP readiness 和 liveness probe，检查能反映真实依赖状态的健康 endpoint。自我修复原语是 CKA 课程中的明确用语，合理设计 probe 才能区分健康节点和僵尸 Pod。
+## 为每种探针分配单一职责
 
-## 需要了解的内容
+kubelet 会对容器执行探针。startup 探针判断初始化是否完成，配置后会在其成功之前门控 liveness 和 readiness 探针。readiness 探针判断容器是否准备好接收流量；liveness 探针判断容器是否足够健康以继续运行还是应当重启。由于回答的问题不同，三者可以使用不同的端点或命令。
 
-### Readiness 决定流量成员资格
+| 探针 | 信号示例 | 持续失败的效果 |
+|---|---|---|
+| `startupProbe` | 启动初始化已完成 | kubelet 将容器视为不健康并按重启策略重启 |
+| `readinessProbe` | 进程可以接收并响应请求 | Pod 被移出普通 Service 流量，探针不会杀死容器 |
+| `livenessProbe` | 启动后进程仍能正常推进 | kubelet 终止不健康容器并应用重启策略 |
 
-Readiness probe 决定 Pod 是否接收 Service 流量。检查失败时，Pod 会从 endpoint 中移除，但容器继续运行以便恢复。不同检查类型包括 exec、HTTP GET、TCP socket 和 gRPC。Readiness 应确认应用能否实际提供服务；合适时也应检查关键依赖是否健康。场景中的应用在健康 endpoint 上 readiness 检查失败，因此先退出流量轮转，然后 liveness 才可能重启容器。Probe 时序由 initialDelaySeconds、periodSeconds、timeoutSeconds、successThreshold 和 failureThreshold 控制，在检测速度与稳定性之间取舍。
+Deployment 的 Pod 模板使用 `restartPolicy: Always`。liveness 探针失败会重启现有 Pod 内的受影响容器；而控制器创建新 Pod 是另一类事件，拥有新的 Pod 身份。将故障描述为发布之前，先核查 Pod 名称、历史和重启次数。Pod 可以处于 Running 状态而其中容器处于 unready，这正是为什么 Service 停止发送常规流量时，进程仍能输出日志和健康诊断信息。
 
-Readiness 决定是否接收流量。应诚实反映应用能否提供服务。
+探针端点应轻量且可靠。liveness 应当识别重启容器可能修复的故障，例如进程卡死；如果把不稳定的外部依赖放进 liveness，外部故障就会扩散为本地反复重启。readiness 可以包含处理目标流量所需的依赖，但也需评估所有 Pod 同时失活时的后果。如果部分降级服务是安全的，围绕应用仍能处理的请求设计健康信号并验证其行为。
 
-### Liveness 会重启损坏的容器
+## 改写上游启动保护示例
 
-Liveness probe 失败时，kubelet 会按 restartPolicy 重启容器。Liveness 应识别进程内部死锁，而不是下游依赖暂时不可用；否则一个依赖故障就可能导致所有 Pod 反复重启。管理员让 liveness 检查浅层内部健康 endpoint，readiness 则检查更深入的依赖状态。Pod 级 restart policy 控制 Job 和独立 Pod 行为：Deployment 通常使用 Always，Job 主要使用 OnFailure 或 Never。Describe 输出中的容器重启次数可以揭示 liveness 活动。
-
-Liveness 会终止并重启容器。检查应局限于内部状态，避免重启风暴。
-
-### Startup probe 保护启动缓慢的应用
-
-Java 虚拟机或缓存需要较长时间预热时，若 probe 时序设置不合理，应用尚未完成启动便会触发 liveness。Startup probe 会在首次成功前暂停 liveness 和 readiness，从而提供由 period 乘以 failureThreshold 决定的启动宽限期。场景中的 API 因慢速连接池初始化而反复重启，因此添加 startup probe。组合使用时，startup probe 会先于其他 probe 工作，成功后才开放后续检查。考试可能要求配置 Pod probe 字段，再通过日志和 describe 输出验证重启行为。
-
-启动缓慢的应用需要先用 startup probe 提供宽限，再由 liveness 判断。
-
-### Probe 使用的 endpoint 必须真实反映状态
-
-一直返回静态 OK 的健康 endpoint 会使所有 probe 失去作用。Endpoint 应根据用途诚实地检查死锁标记、依赖可达性或队列饱和程度。Exec probe 调用的应用脚本必须存在于镜像中，且运行要快。Probe 超时如果刚好遇到较慢依赖，也会造成状态抖动。管理员应让 endpoint 语义与 probe 角色匹配，并通过负载测试检查故障检测时间。自我修复依赖真实检测和控制器动作，不是仅仅在 YAML 中设置字段。
-
-静态 OK endpoint 会让 probe 流于形式。Endpoint 应反映真实存活和就绪状态。
-
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。检查死锁僵尸 Pod 后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
-
-把死锁僵尸 Pod 的处置视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-根据应用行为添加 startup、readiness 和 liveness probe。
-
-1. 为启动缓慢的应用设置宽松的 startup probe failure threshold。
-2. 添加检查依赖健康状态的 HTTP readiness probe。
-3. 只用较浅的内部检查来检测死锁并设置 liveness probe。
-4. 破坏应用健康状态，观察其先退出 endpoint，再触发重启。
-5. 恢复健康，并确认 endpoint 和重启次数趋于稳定。
+Kubernetes [startup 探针示例](https://v1-37.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#protect-slow-starting-containers-with-startup-probes)将 startup 与 liveness 检查配对使用。下方改写示例将 readiness 独立出来，使用命名端口，并为 reporting API 预留约 120 秒启动预算。镜像和路径仅作演示，请替换为实际工作负载的获准镜像和健康端点，并通过获准沙盒中的 Deployment 清单应用，不要单独创建这段片段。
 
 ```yaml
-readinessProbe:
-  httpGet: {path: /ready, port: 8080}
-  periodSeconds: 5
-  failureThreshold: 3
-livenessProbe:
-  httpGet: {path: /live, port: 8080}
-  periodSeconds: 10
-  failureThreshold: 3
-startupProbe:
-  httpGet: {path: /live, port: 8080}
-  periodSeconds: 2
-  failureThreshold: 30
+containers:
+  - name: reports
+    image: registry.example.com/reports/api:v2
+    ports:
+      - name: http
+        containerPort: 8080
+    startupProbe:
+      httpGet:
+        path: /health/startup
+        port: http
+      periodSeconds: 5
+      failureThreshold: 24
+    readinessProbe:
+      httpGet:
+        path: /health/ready
+        port: http
+      periodSeconds: 5
+      failureThreshold: 2
+    livenessProbe:
+      httpGet:
+        path: /health/live
+        port: http
+      periodSeconds: 10
+      failureThreshold: 3
 ```
 
-三个 probe 使用同一端口，但路径和时序不同。Startup probe 允许最多六十秒预热，其他 probe 才开始判断。Readiness 检查较快，因为流量接收状态需要及时变化。Liveness 检查较慢且范围较浅，因为重启代价较高。Describe 输出和重启次数能证明每层 probe 是否按设计触发。
+规划估算时可根据失败阈值和检测间隔计算启动预算。实际运行中，初始延迟设置、请求超时和 kubelet 调度时机也会影响停止容器的时间。startup 检查成功后启动阶段即结束，不会覆盖后续 liveness 和 readiness 运行期间出现的故障。如果应用确实需要超过旧预算的启动时间，先在有负载的节点上实测初始化耗时，再设定新阈值，同时保持足够快的失败响应以暴露真正卡死的初始化。
 
-| Probe | 失败时的动作 | Endpoint 应反映的状态 |
-|---|---|---|
-| startup | 延迟其他 probe | 最终完成应用引导 |
-| readiness | 从 Service 移除 endpoint | 当前能否处理真实流量 |
-| liveness | 重启容器 | 进程内部是否健康 |
+## 解读检查失败期间发生的变化
 
-## 常见错误
+```oca-lab
+{
+  "id": "cka-l-2-4-probe-decisions",
+  "type": "branch",
+  "title": "诊断探针失败的 Pod",
+  "prompt": "选择与故障记录状态相符的处置动作。",
+  "trademark": "基于 Kubernetes 官方文档的浏览器模拟。Kubernetes 是 The Linux Foundation 的商标。OpenCert Academy 与 The Linux Foundation 无隶属关系。",
+  "start": "initialize",
+  "nodes": {
+    "initialize": {
+      "prompt": "进程需要 75 秒启动，而 liveness 检查在 30 秒后就将其杀掉。哪项变更能让进程在 liveness 和 readiness 开始前完成初始化？",
+      "choices": [
+        {
+          "label": "使用带有实测启动预算的 startup 探针",
+          "next": "traffic",
+          "verdict": "best",
+          "outcome": "startup 检查通过",
+          "explain": "此后 liveness 和 readiness 可以独立运行。"
+        },
+        {
+          "label": "仅靠 readiness 来阻止 liveness 重启",
+          "verdict": "avoid",
+          "outcome": "重启仍在继续",
+          "explain": "readiness 失败仅影响流量，不会在启动阶段后推迟 liveness 检查。"
+        }
+      ]
+    },
+    "traffic": {
+      "prompt": "启动后进程本身健康，但暂时无法接受报表请求。探针应如何表现？",
+      "choices": [
+        {
+          "label": "让 readiness 失败而 liveness 继续通过",
+          "verdict": "best",
+          "outcome": "进程保持存活，Pod 进入 unready 状态",
+          "explain": "readiness 恢复后 Pod 可以继续承接流量。"
+        },
+        {
+          "label": "每次报表请求失败都让 liveness 失败",
+          "verdict": "avoid",
+          "outcome": "反复重启可能干扰健康进程",
+          "explain": "应将 liveness 失败保留给不重启就无法恢复的故障。"
+        }
+      ]
+    }
+  }
+}
+```
 
-- **健康 endpoint 始终返回 OK。** Probe 无法检测故障。根据用途返回实际状态。
-- **Liveness 检查下游依赖。** 依赖故障时可能引发重启风暴。只检查内部状态。
-- **启动慢的应用没有 startup probe。** 应用就绪前会进入重启循环。提供引导宽限期。
-- **慢 endpoint 使用过短的周期。** 超时会导致流量成员资格抖动。按检查耗时设置时序。
-- **Readiness 和 liveness 使用同一信号。** 两者决策不同。应分别设计语义。
+错误的路径、命名端口或响应状态即使在进程正常时也会导致探针失败。对比配置的 HTTP 端口与容器内的监听器；`containerPort` 只是声明端口，不会替应用打开套接字。除状态码外还要关注响应时间。如果阈值合理但在繁忙节点上响应过慢，需排查端点实现或节点容量。
 
-## 考试重点
+## 修改延迟之前先收集证据
 
-- 配置 startup、readiness 和 liveness probe。
-- 根据应用行为选择 probe 类型和时序。
-- 为不同 probe 角色设计真实健康 endpoint。
-- 故障后检查重启次数和 endpoint 成员情况。
+```bash
+kubectl -n stage get pods -l app=reports
+pod_name="reports-example"
+kubectl -n stage describe pod "$pod_name"
+kubectl -n stage logs "pod/$pod_name" -c reports --previous
+kubectl -n stage get endpointslices -l kubernetes.io/service-name=reports
+```
 
-## 小结
+运行前请将示例 `pod_name` 替换为第一条命令返回的实际名称。`describe` 会显示哪类探针失败及时间。如果存在先前的已终止容器实例，`logs --previous` 有助于回收证据。检查选择该应用的 Service 时可查看 EndpointSlice；带有错误标签的 Ready Pod 同样不会出现在目标后端集合中，因此应同时核对端点条件和 Service 选择器。
 
-- 处理死锁僵尸 Pod 前，先读取当前集群状态，再做变更。
-- **Readiness 决定流量成员资格：** Readiness probe 决定 Pod 是否接收 Service 流量。
-- **Liveness 会重启损坏的容器：** Liveness probe 失败后，kubelet 会根据 restartPolicy 重启容器。
-- **Startup probe 保护启动缓慢的应用：** 对启动时间较长的应用，如果时序设置不当，liveness 可能在引导完成前就触发。
-- **Probe 使用的 endpoint 必须真实反映状态：** 永远返回静态 OK 的健康 endpoint 会让所有 probe 失效。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+确认 startup 探针成功、重启次数不再增长且 Pod 变为 Ready。通过 Service 发出原始报表请求并记录结果。如果 Pod 处于 unready 但应用进程仍存活，应查阅 readiness 证据，不要把没有流量当作重启的证明。分别验证启动、端点与请求，才能让修复始终聚焦于观察到的故障。
+
+## 修复后验证失败路径
+
+发布成功只验证了新配置能启动，并不证明三个探针能按设计响应对应故障。在沙盒中向应用团队索取文档化的测试钩子或准备受控测试构建。先测试缓慢启动场景，确认进程能够在不被反复重启的情况下完成初始化，且在 unready 期间 Service 不发送常规流量；就绪后再确认正常请求可用。
+
+接着测试进程本身未阻塞但暂时拒绝新工作的场景，例如正在排空或达到内部并发上限。预期 readiness 失败而 liveness 保持健康。全程观察 EndpointSlice 的 ready 条件和容器重启次数，单纯的 readiness 问题不应增加重启计数。解除测试条件后，确认 readiness 恢复并再次验证服务请求。
+
+最后，如果有受控的 liveness 故障方式，确认出现容器重启且同一 Pod 最终重新就绪，并尽量留存前一个容器的日志。不要把根本无法启动的进程解读为应用级 liveness 契约失败，应先检查镜像、命令和 startup 探针。反过来，过长的启动预算也不应掩盖已经开始提供流量后变得无响应的进程。
+
+记录探针类型、预期响应、观察到的状态转换以及测试时间。如果应用没有安全的故障触发方式，就收集相关场景的运维记录并在变更报告中注明未测试。时间预算和重启证据都应来自实际使用的测试配置。
+
+:::exam-lens 选择与症状匹配的控制手段
+缓慢初始化使用 startup 保护，流量准入使用 readiness，需要介入的卡死进程使用 liveness。变更后查看容器状态与事件，确认实际发生了哪类动作。
+:::

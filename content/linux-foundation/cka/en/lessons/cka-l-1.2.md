@@ -10,102 +10,107 @@ origin: ai-draft
 sources:
   - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
     title: "Installing kubeadm (Kubernetes)"
-    checked: 2026-12-13
+    checked: 2026-12-23
     expect: ["failSwapOn"]
   - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
     title: "Creating a cluster with kubeadm (Kubernetes)"
-    checked: 2026-12-13
+    checked: 2026-12-23
     expect: ["pod-network-cidr", "admin.conf"]
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-token/
+    title: "kubeadm token (Kubernetes v1.37 reference)"
+    checked: 2026-12-23
+    expect: ["--print-join-command", "/etc/kubernetes/admin.conf"]
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-reset/
+    title: "kubeadm reset (Kubernetes v1.37 reference)"
+    checked: 2026-12-23
+    expect: ["best effort revert"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Change ticket: standing up a three-node lab cluster with kubeadm
+A platform team needs a fresh three-node Kubernetes cluster on Linux hosts before an internal integration test. Previous manual builds failed partway through because one host still had swap enabled, another used the wrong cgroup driver between containerd and kubelet, and no one checked whether the pod CIDR matched the chosen CNI plugin. You are asked to prepare all three hosts consistently, initialize the control plane with `kubeadm init`, install a pod network add-on, and join the two workers cleanly.
+:::
 
-A small platform team must stand up a three node cluster from bare Ubuntu machines. The administrator checks the Kubernetes package repository and runtime prerequisites, configures swap for kubelet, loads required kernel modules, then uses kubeadm init to bring up the control plane. The administrator follows the sequence deliberately, because most first-boot failures trace to prerequisites skipped under time pressure: swap left on, wrong runtime socket, or firewall rules fighting the CNI that comes next.
+## Prepare host prerequisites before installing packages
 
-## What you need to know
+Most `kubeadm` bootstrap failures come from skipped operating system prerequisites rather than Kubernetes itself. Before running `kubeadm init`, verify four areas on every node in the cluster: identity and network uniqueness, swap handling, kernel packet forwarding settings, and container runtime configuration.
 
-### Node preparation precedes kubeadm init
+Each host must have a unique hostname, a unique MAC address, and a unique `product_uuid`. Kubernetes uses the hostname as the default Node object name, and duplicate machine identifiers can confuse networking plugins or cloud controllers. Confirm that nodes can reach each other over the required control plane and kubelet ports, notably TCP `6443` for the Kubernetes API server and TCP `10250` for the kubelet API. Keep system clocks synchronized across all hosts so TLS certificates issued during bootstrap are valid immediately on every node.
 
-Each node needs a container runtime recognised by kubelet and compatible kubeadm and kubelet packages. In the standard kubeadm setup, disable swap or explicitly configure kubelet to tolerate it. Prepare the kernel modules and sysctl settings required by the chosen CNI. Hostnames must be unique and resolvable. Time synchronisation matters for certificate validity windows. These prerequisites are not ceremony; kubeadm preflight checks report each failure precisely when run. The administrator fixes preflight findings before init rather than forcing past them, because forced clusters degrade mysteriously later.
+For swap, the standard `kubeadm` path disables swap with `sudo swapoff -a` and comments out swap entries in `/etc/fstab` so swap stays off across reboots. If your environment intentionally runs with swap enabled on modern Linux kernels, you must explicitly configure kubelet swap settings such as `failSwapOn: false` and the chosen `memorySwap.swapBehavior` instead of leaving the defaults in place.
 
-Run preflight honestly. Forcing past swap or runtime errors stores failures for later.
+Packet forwarding must be enabled in the kernel so container traffic routes correctly between Pods and across nodes. Set `net.ipv4.ip_forward = 1` under `/etc/sysctl.d/` and load any kernel modules required by your container runtime or chosen CNI plugin, such as `overlay` and `br_netfilter` when bridge netfilter rules are needed. Apply the sysctl settings with `sudo sysctl --system` and verify the active value with `sysctl net.ipv4.ip_forward`.
 
-### kubeadm init bootstraps the control plane
+## Configure the container runtime and install matching packages
 
-kubeadm init pulls control plane images, generates certificates, writes the kubeconfig for cluster administration, and installs static pod manifests for the API server, scheduler, controller manager, and etcd. The output prints a kubeadm join command with a token and discovery details for workers. The admin kubeconfig at ~/.kube/config grants cluster administration and must be protected accordingly. Installing a CNI such as Calico, Cilium, or Flannel follows, because nodes stay NotReady until pod networking exists. Verifying with kubectl get nodes shows the control plane Ready after CNI deployment, the first real success signal.
+Kubernetes delegates container lifecycle operations to a Container Runtime Interface (CRI) implementation such as `containerd` or `CRI-O`. Both the container runtime and the kubelet should use the same cgroup driver. On systemd-based Linux distributions, `systemd` is the recommended driver because running two separate cgroup managers (`systemd` for host services and `cgroupfs` for containers) can cause resource accounting instability under memory pressure.
 
-NotReady without CNI is expected. Ready nodes after CNI prove the bootstrap chain.
+For `containerd`, verify that the CRI plugin is not disabled in `/etc/containerd/config.toml` and that `SystemdCgroup = true` is set in the runc runtime options when using systemd. Restart `containerd` after any configuration change. Then add the official Kubernetes package repository for the target minor version (for example, `v1.37`) and install `kubelet`, `kubeadm`, and `kubectl`. Hold the packages with your package manager (for example, `apt-mark hold kubelet kubeadm kubectl`) so routine operating system upgrades do not advance Kubernetes components unexpectedly.
 
-### Tokens and join commands enrol workers securely
+| Prerequisite | Why kubeadm checks it | Common symptom when missed |
+|---|---|---|
+| Unique hostname and MAC | Identifies each Node object and interface | Nodes overwrite or refuse to register cleanly |
+| Swap disabled (or configured) | Predictable kubelet memory accounting | `kubelet` fails preflight or refuses to start |
+| `net.ipv4.ip_forward=1` | Routes traffic between Pod and Service networks | Cross-node Pod connectivity hangs or drops |
+| Matching cgroup driver | Consistent CPU and memory enforcement | Unstable Pods under host resource pressure |
+| Pinned `kubeadm`/`kubelet` versions | Respects supported version skew | Preflight mismatch or broken API compatibility |
 
-The token printed by init expires by default after a period, forcing fresh token creation with kubeadm token create for later joins. The join command carries the API server endpoint, token, and a CA certificate hash that pins the cluster identity. Workers run the join command with sudo, install the same package versions, and appear as nodes pending CNI readiness. Resetting a mistyped join with kubeadm reset cleans local state. Exam tasks simulate installed clusters, but command shapes and token handling are graded knowledge, including knowing workers join rather than init.
+## Initialize the control plane with kubeadm init
 
-Tokens expire by design. Create fresh join commands instead of hoarding old ones.
+When prerequisites pass on all hosts, run `kubeadm init` on the control plane node. `kubeadm` executes a series of clear phases: preflight checks, generating the cluster CA and component certificates, writing kubeconfigs under `/etc/kubernetes/`, writing static Pod manifests to `/etc/kubernetes/manifests/` for `kube-apiserver`, `kube-controller-manager`, `kube-scheduler`, and `etcd`, waiting for the control plane to become healthy, marking the control plane node with a `NoSchedule` taint, generating a bootstrap token, and installing default add-ons such as CoreDNS and `kube-proxy`.
 
-### Configuration files describe intent declaratively
-
-kubeadm config files let teams version control cluster shape: API server endpoints, pod and service CIDRs, feature gates, and image repositories. kubeadm init --config applies them deterministically, preferable to interactive defaults for repeatable builds. Networking CIDRs chosen at init constrain later growth, so sizing pod and service ranges belongs in design. The scenario team records its config file in git, making rebuilds reproducible. Declarative intent also helps debugging, because running configuration can be diffed against the file that produced it.
-
-Version the kubeconfig and cluster config together. Reproducible inits beat remembered incantations.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the bare-metal three node bootstrap, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the bare-metal three node bootstrap as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Bootstrap a single control plane cluster with kubeadm end to end.
-
-1. Prepare all nodes: configure a supported runtime, add the Kubernetes package repository for the target minor version, install kubelet and kubeadm, disable swap or configure kubelet swap tolerance, and apply the kernel settings required by the selected CNI.
-2. Run kubeadm init on the control plane node with the chosen pod CIDR.
-3. Install the admin kubeconfig and restrict its file permissions.
-4. Deploy a CNI plugin and wait for the control plane node to read Ready.
-5. Create a fresh join token and enrol a worker, verifying its Ready state.
+If your chosen CNI plugin expects a specific pod network CIDR, pass `--pod-network-cidr` during `kubeadm init` and verify that the CIDR does not overlap with your host subnet or Service CIDR (default `10.96.0.0/12`). You can also manage these settings declaratively in a configuration file using `kubeadm init --config kubeadm-config.yaml`, which makes repeat builds auditable in version control.
 
 ```bash
-# Use a fresh lab node with the reviewed calico.yaml manifest and a matching POD_CIDR.
-sudo swapoff -a
-sudoedit /etc/fstab  # remove or comment only the active swap entry
-sudo apt-get update
-sudo apt-get install -y kubelet kubeadm kubectl  # after configuring the versioned Kubernetes repository
+# Run on the control plane node after prerequisites and packages are ready.
 POD_CIDR="${POD_CIDR:?Set POD_CIDR from selected CNI documentation}"
 sudo kubeadm init --pod-network-cidr="$POD_CIDR"
-mkdir -p ~/.kube && sudo cp /etc/kubernetes/admin.conf ~/.kube/config && sudo chown $(id -u):$(id -g) ~/.kube/config
-kubectl apply -f calico.yaml
-kubectl get nodes
+
+# Configure kubectl for your non-root operator account.
+mkdir -p "$HOME/.kube"
+sudo cp -i /etc/kubernetes/admin.conf "$HOME/.kube/config"
+sudo chown "$(id -u):$(id -g)" "$HOME/.kube/config"
+chmod 600 "$HOME/.kube/config"
 ```
 
-Preparation removes the classic kubelet blockers before init runs. Set POD_CIDR to a valid range required by the selected CNI before running the command. Do not copy a sample range without checking the plugin documentation. Protecting admin.conf matters immediately since it is cluster administration in a file. CNI installation converts the expected NotReady state into Ready, proving the chain from packages to networking.
+Protect `/etc/kubernetes/admin.conf` and `$HOME/.kube/config` carefully. Those files hold client certificate credentials granting `cluster-admin` privileges to the entire cluster. Restrict file permissions to `0600` and never commit kubeconfig files into a Git repository or paste them into chat tickets.
 
-| Step | Command shape | Proof |
-|---|---|---|
-| Prepare nodes | swapoff, modules, sysctls, packages | kubeadm preflight clean |
-| Init control plane | kubeadm init --pod-network-cidr | admin.conf written, join command printed |
-| Install CNI | kubectl apply -f cni.yaml | Node Ready |
-| Join worker | sudo kubeadm join ... | Worker Ready in get nodes |
+:::warning Never ignore preflight failures blindly
+Passing `--ignore-preflight-errors=all` hides real blockers such as swap left active, missing `ip_forward`, or port conflicts. Fix the underlying host issue reported by preflight so the cluster starts on a supported foundation.
+:::
 
-## Common pitfalls
+## Install a CNI plugin and verify control plane readiness
 
-- **Ignoring active swap.** With the default settings, kubelet refuses to start. Disable swap for this lab or deliberately configure swap tolerance.
-- **Losing the join token.** Expired tokens block enrolment. Create fresh tokens with kubeadm token create.
-- **Exposing admin.conf.** It is cluster root in a file. Restrict permissions immediately.
-- **Expecting Ready before CNI.** Nodes stay NotReady until pod networking exists. Install CNI next.
-- **Version skew improvisation.** Use compatible kubeadm and kubelet versions. Install kubectl using the version-skew policy for the target cluster.
+Immediately after `kubeadm init` finishes, running `kubectl get nodes` displays the control plane node in the `NotReady` state, and CoreDNS Pods sit in `Pending`. This is expected. Kubernetes does not include a built-in pod network implementation, so the kubelet reports the network as not ready until you install a Container Network Interface (CNI) add-on such as Calico, Cilium, or Flannel.
 
-## Exam focus
+Apply the reviewed manifest or Helm chart for your selected CNI plugin, making sure its pod CIDR configuration matches what you passed to `kubeadm init`. After the CNI DaemonSet Pods start and write configuration under `/etc/cni/net.d/`, CoreDNS Pods transition to `Running` and the control plane node flips from `NotReady` to `Ready`.
 
-- Prepare nodes for kubeadm with runtime, swap, and kernel prerequisites.
-- Initialise the control plane and protect the admin kubeconfig.
-- Install CNI networking to reach Ready state.
-- Enrol workers with fresh tokens and certificate pinning.
+:::predict You complete `kubeadm init` without errors and copy `admin.conf` to `~/.kube/config`. `kubectl get nodes` shows `control-plane-1` as `NotReady`, and both CoreDNS Pods are `Pending`. Should you run `kubeadm reset` and reinstall?
+No. A freshly initialized control plane stays `NotReady` and keeps CoreDNS `Pending` until a CNI pod network add-on is installed. Apply the CNI manifest matching your pod CIDR and wait for the node condition to transition to `Ready`.
+:::
 
-## Summary
+## Enrol workers with bootstrap tokens and CA pinning
 
-- The bare-metal three node bootstrap comes first: read current cluster state before changing anything.
-- **Node preparation precedes kubeadm init**: Each node needs a container runtime recognised by kubelet and compatible kubeadm and kubelet packages. In the standard kubeadm setup, disable swap or explicitly configure kubelet to tolerate it. Prepare the kernel modules and sysctl settings required by the chosen CNI.
-- **kubeadm init bootstraps the control plane**: kubeadm init pulls control plane images, generates certificates, writes the kubeconfig for cluster administration, and installs static pod manifests for the API server, scheduler, controller manager, and etcd.
-- **Tokens and join commands enrol workers securely**: The token printed by init expires by default after a period, forcing fresh token creation with kubeadm token create for later joins.
-- **Configuration files describe intent declaratively**: kubeadm config files let teams version control cluster shape: API server endpoints, pod and service CIDRs, feature gates, and image repositories.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+At the end of `kubeadm init`, `kubeadm` prints a `kubeadm join` command containing three critical elements: the API server endpoint, a bootstrap token, and a SHA-256 hash of the cluster CA certificate (`--discovery-token-ca-cert-hash`). The CA hash pins the cluster identity so a worker refuses to join a spoofed API server.
+
+Bootstrap tokens created by `kubeadm init` expire after 24 hours by default. If you add a worker later and the original token has expired, generate a fresh token and print the full join command on the control plane node:
+
+```bash
+sudo kubeadm token list
+sudo kubeadm token create --print-join-command
+```
+
+Run the printed `kubeadm join` command with `sudo` on each worker node after completing the same host prerequisites and package installation. Diagnose the join error before retrying. On a disposable worker that partially joined, inspect the node and local state first. If you decide to discard that attempt, use `sudo kubeadm reset` on that worker. Never use reset on a working node merely to retry a command.
+
+## Declarative kubeadm configuration for repeatable builds
+
+Command-line flags work well for quick labs, but repeatable clusters benefit from a version-controlled configuration file. You can print the default configuration structure with `kubeadm config print init-defaults`, edit fields such as `localAPIEndpoint.advertiseAddress`, `networking.podSubnet`, `networking.serviceSubnet`, and `nodeRegistration.criSocket`, and run `sudo kubeadm init --config kubeadm-config.yaml`.
+
+Recording the exact `kubeadm` configuration alongside your CNI manifest and package version makes future audits, rebuilds, and minor version upgrades much easier. When debugging a cluster later, you can compare the live ClusterConfiguration ConfigMap (`kubectl -n kube-system get cm kubeadm-config -o yaml`) against the file you checked into Git.
+
+:::exam-lens Know the bootstrap sequence and artifact locations
+Remember the exact order: prerequisites (swap, sysctl, runtime and cgroup driver), matching `kubeadm`/`kubelet`/`kubectl` packages, `kubeadm init` with matching `--pod-network-cidr`, copying `/etc/kubernetes/admin.conf` with restricted permissions, installing the CNI plugin so nodes become `Ready`, and joining workers with `kubeadm token create --print-join-command`. Know that static Pod manifests live under `/etc/kubernetes/manifests/`.
+:::

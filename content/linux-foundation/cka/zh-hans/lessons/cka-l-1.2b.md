@@ -1,94 +1,99 @@
 ---
 id: cka-l-1.2b
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.2]
 lang: zh-hans
-title: "管理工作节点：标签、污点与节点生命周期"
-summary: "随集群成员变化加入、标记、设置污点、排空并移除工作节点。"
+title: "管理工作节点: 标签、污点与节点生命周期"
+summary: "随着集群成员变化，执行工作节点加入、打标签、设置污点、drain 驱逐与移除操作。"
+origin: ai-draft
+sources:
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["the command to bootstrap the cluster"]
+  - url: https://www.cncf.io/certification/expert/cka
+    title: "CKA (CNCF)"
+    checked: 2026-12-23
+    expect: ["Cluster Architecture, Installation & Configuration", "Troubleshooting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 维护工单: 在不中断服务的前提下下线故障工作节点
+硬件监控发现 `worker-3` 出现内存错误，其上正运行着多个无状态 API 副本、一个 DaemonSet 日志代理以及一个独立维护 Pod。替代节点 `worker-4` 已上架，准备加入集群承担专用 GPU 工作负载池。你需要遵守 PodDisruptionBudget 安全驱逐 `worker-3`，同时清理 Kubernetes Node 对象和主机状态，加入 `worker-4`，并设置标签与污点，确保只有获批的 GPU 工作负载能调度到该节点。
+:::
 
-一台工作节点未通过硬件检查，需要退出集群，但不能直接强行终止其 Pod。管理员先 cordon 节点以停止新调度，再将 Pod drain 到其他节点，随后从集群成员中移除该节点，并为替代节点添加 GPU 工作负载池标签。节点生命周期操作是常见的集群管理任务，但自愿中断和 DaemonSet 处理都需要谨慎。
+## 工作节点加入同时绑定主机身份与 API 对象
 
-## 需要了解的内容
+向 `kubeadm` 集群添加工作节点会在两侧建立关联: etcd 中保存的 `Node` 对象，以及 Linux 主机 `/etc/kubernetes/` 和 `/var/lib/kubelet/` 下的 kubelet 配置与客户端证书。工作节点运行 `kubeadm join` 时，kubelet 会使用引导令牌连接 API 服务器，校验证书哈希，生成自身客户端证书，并携带容量、可分配资源、运行时版本和拓扑标签注册 Node 对象。
 
-### 加入节点会带入身份和容量
+由于节点成员关系同时存在于两侧，仅删除 Node 对象并不会重置主机。该主机上的 kubelet 仍保留旧证书，可能尝试重连或与后续重新加入冲突。计划复用或重新加入机器时，务必将控制平面上的 `kubectl delete node <name>` 与下线主机上的 `sudo kubeadm reset` 配对执行。
 
-工作节点使用 kubeadm join 命令注册，命令携带来自控制平面的 endpoint、token 和 CA 哈希。节点以主机名、kubelet 版本、capacity、allocatable 资源及拓扑等标签注册。Ready 状态完成之前，Node 对象就可能已出现在 kubectl get nodes 中。重置过的节点重新加入时，命令形式相同，但应使用新 token。Kubernetes 中的节点身份由 Node 对象和主机上的 kubelet 凭证共同构成，因此只删除 Node 对象不能清理加入错误的主机。要在主机上运行 kubeadm reset，使其回到加入前状态，以便干净地复用。
+## 标签将调度引导至匹配的硬件池
 
-Node 对象和主机 kubelet 状态必须一致。只清理一侧会使集群成员状态悬空。
+标签是附加在 Node 对象上的键值对，用于标示 `topology.kubernetes.io/zone`、环境层级、存储速度或 GPU 硬件等调度属性。工作负载通过 `nodeSelector` 或 `nodeAffinity` 引用这些标签。在节点池所有成员上保持标签一致，可以让调度行为可预测，并保障专用硬件留给真正需要的任务。
 
-### 标签描述与调度有关的事实
-
-topology.kubernetes.io/zone、节点池角色和 GPU 是否存在等标签，可通过 nodeSelector 和 affinity 影响调度。管理员可以用标签表示节点池、环境和硬件类型。kubectl label node 按键值更新标签。一个节点池中的标签保持一致，affinity 规则才可预测。没有标签的节点可能接收到不适合其硬件的工作负载。考试任务会要求标记节点并验证调度效果，因此标签键是否准确比标签数量更重要。
-
-为同一节点池保持标签一致。Affinity 规则的效果取决于节点标签是否正确。
-
-### Taint 会阻止未容忍该条件的调度
-
-effect 为 NoSchedule 的 taint 会阻止新 Pod 调度到节点，除非 Pod 配置了相应 toleration。PreferNoSchedule 是软性建议。NoExecute 会驱逐不容忍该 taint 的现有 Pod。运行 kubectl cordon 会在节点上设置维护所需的 NoSchedule taint。Taint 可保护特殊硬件节点池，避免普通工作负载进入，也可阻止新 Pod 调度到正在维修的节点。场景中应先 cordon 故障节点，再 drain，让新 Pod 停止进入，同时妥善迁移现有 Pod。
-
-Cordon 会应用 NoSchedule taint，只停止新调度，不会停止当前运行的工作负载。
-
-### Drain 会在遵守约束的情况下主动驱逐 Pod
-
-kubectl drain 会先 cordon 节点，然后按照 PodDisruptionBudget 驱逐 Pod。可使用参数忽略由 DaemonSet 管理的 Pod；只有策略允许时才强制处理。由控制器管理的工作负载会在其他节点重新创建，并在 PDB 限制内维持可用性。独立 Pod 没有控制器重建，因此 drain 会发出警告。排空后，删除 Node 对象并在主机上运行 kubeadm reset，才算完成移除。之后加入替代节点、添加标签并接受调度。考试会模拟的生命周期步骤是 cordon、drain、验证、移除和替换。
-
-Drain 遵守 PDB，并对独立 Pod 发出警告，这是有原因的。强制处理前先阅读警告。
-
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。退役故障工作节点后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
-
-把故障节点退役视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-安全退役故障工作节点，并让带标签的替代节点投入使用。
-
-1. Cordon 故障节点，并确认调度状态已改变。
-2. 在遵守中断预算的情况下 drain Pod，并明确处理 DaemonSet Pod。
-3. 确认节点已清空，删除 Node 对象，并在主机上运行 kubeadm reset。
-4. 使用新 token 加入替代节点。
-5. 为替代节点添加节点池标签，并确认 Ready 状态和容量。
+使用 `kubectl label nodes` 添加、覆盖或删除标签:
 
 ```bash
-kubectl get nodes
-kubectl cordon node3
-kubectl drain node3 --ignore-daemonsets --delete-emptydir-data
-kubectl get pods -A --field-selector spec.nodeName=node3
-kubectl delete node node3
-kubectl label node node4 pool=gpu disktype=ssd
-kubectl describe node node4 | head -30
+kubectl label nodes worker-4 pool=gpu accelerator=nvidia-a100
+kubectl label nodes worker-4 pool=gpu-prod --overwrite
+kubectl label nodes worker-4 accelerator-
 ```
 
-Cordon 会先停止新调度，接着 drain 迁移已有工作负载。PDB 会保护驱逐期间的可用性，独立 Pod 警告则能提醒操作人员，避免静默丢失。清空节点后删除 Node 对象即可完成成员移除。新节点从加入之初就添加标签，调度便能按节点池工作。describe 输出可同时证明 taint、condition 和容量。
+末尾加短横线即可移除对应标签键。修改节点标签不会驱逐已在节点上运行的 Pod，仅影响 `kube-scheduler` 的后续调度决定。宣布节点池就绪前，请与工作负载 `nodeSelector` 的键名和取值逐字核对。
 
-| 操作 | 对调度的影响 | 对运行中 Pod 的影响 |
+## 污点与 cordon 控制哪些 Pod 可以落地
+
+标签用来吸引兼容的工作负载，污点(taint)则用来排斥不兼容的工作负载。污点包含键、可选值和效果(effect)三部分。Kubernetes 支持三种污点效果:
+
+| 污点效果 | 对无匹配容忍度的新 Pod 的影响 | 对已运行 Pod 的影响 |
 |---|---|---|
-| cordon | 应用 NoSchedule taint | 无，Pod 继续运行 |
-| drain | 在 PDB 限制内驱逐 | Pod 移至其他节点 |
-| 删除 Node | 移除集群成员关系 | 若已排空则无影响 |
-| 标记 Node | 启用按标签选择调度 | 不会立即影响现有 Pod |
+| `NoSchedule` | 禁止调度到该节点 | 保持继续运行，不受影响 |
+| `PreferNoSchedule` | 调度器尽量避免调度到该节点 | 保持继续运行，不受影响 |
+| `NoExecute` | 禁止调度到该节点 | 驱逐(立即或在 `tolerationSeconds` 后) |
 
-## 常见错误
+要让 `worker-4` 专供 GPU 工作负载使用，可执行 `kubectl taint nodes worker-4 dedicated=gpu:NoSchedule`。只有携带匹配容忍度的 Pod 才能调度到此节点。将污点与标签(`pool=gpu`)配合使用可兼顾两面: 污点阻止普通 Pod 落入，标签加 `nodeSelector`/`nodeAffinity` 将 GPU Pod 引导过来。移除污点同样使用末尾短横线语法: `kubectl taint nodes worker-4 dedicated=gpu:NoSchedule-`。
 
-- **未 drain 就删除节点。** Pod 会被直接终止，而不是重新调度。先 cordon，再 drain。
-- **强制越过 PDB 执行 drain。** 可用性约束需要遵守。先阅读驱逐拒绝信息。
-- **忽视独立 Pod 警告。** 没有控制器会重建它们。明确迁移或接受丢失。
-- **替代节点池没有标签。** 工作负载可能避开正确节点，或落到错误节点。加入时就加标签。
-- **只 reset 主机，不删除 Node 对象。** 主机和集群对成员状态的认知不一致。两侧都完成清理。
+使用 `kubectl cordon worker-3` 隔离节点会将 `spec.unschedulable` 设为 `true`，并由节点控制器加上 `node.kubernetes.io/unschedulable:NoSchedule` 污点。现有 Pod 继续运行，新 Pod 不再调度进来。这是维护窗口、硬件更换和系统补丁的第一步非破坏性操作。若无需下线节点，完成后执行 `kubectl uncordon worker-3` 即可恢复正常调度。
 
-## 考试重点
+## drain 遵守 PodDisruptionBudget 并对裸 Pod 发出警告
 
-- 使用 token 和证书固定信息加入工作节点。
-- 为调度节点池一致地添加标签。
-- 尊重中断预算，cordon 并 drain 节点。
-- 移除并替换节点时，同时清理主机和集群状态。
+隔离 `worker-3` 后，使用 `kubectl drain` 安全驱逐其上的工作负载。`drain` 会先确保节点处于 cordon 状态，再通过 Kubernetes Eviction API 逐个驱逐 Pod，从而遵守匹配的 `PodDisruptionBudget`(PDB)自愿中断规则。由 `Deployment`、`StatefulSet`、`ReplicaSet` 管理的 Pod 会自动在其他健康节点上重建。
 
-## 小结
+绝大多数 drain 命令都会用到以下两个参数:
 
-- 退役故障工作节点时，先读取当前集群状态，再做变更。
-- **加入节点会带入身份和容量：** 工作节点通过 kubeadm join 使用控制平面提供的 endpoint、token 和 CA 哈希注册。
-- **标签描述与调度有关的事实：** topology.kubernetes.io/zone 等标签可描述拓扑、节点池角色和硬件类型。
-- **Taint 会阻止未容忍该条件的调度：** effect 为 NoSchedule 的 taint 会阻止没有对应 toleration 的 Pod 调度到节点。
-- **Drain 会在遵守约束的情况下主动驱逐 Pod：** kubectl drain 会 cordon 节点，并按照 PodDisruptionBudget 驱逐 Pod；也可明确忽略 DaemonSet 管理的 Pod。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+- `--ignore-daemonsets` 跳过 `DaemonSet` 管理的 Pod(例如 CNI 代理、`kube-proxy`、日志采集代理)，因为它们固定部署在每个节点上，无法简单迁移到其他节点。
+- `--delete-emptydir-data` 允许驱逐挂载了本地 `emptyDir` 卷的 Pod，并提醒你其中的临时数据将在 Pod 终止时被丢弃。
+
+:::warning 传递 force 前先看清裸 Pod 警告
+如果节点上运行着不属于任何控制器的独立 Pod，默认情况下 `kubectl drain` 会拒绝驱逐它，因为删除后没有任何组件会重新创建它。传入 `--force` 会永久删除该 Pod。继续前请先确认是否仍需保留或手动迁移。
+:::
+
+```bash
+kubectl cordon worker-3
+kubectl drain worker-3 --ignore-daemonsets --delete-emptydir-data
+kubectl get pods -A --field-selector spec.nodeName=worker-3
+kubectl delete node worker-3
+```
+
+务必通过 `--field-selector spec.nodeName=worker-3` 检查节点上还残留哪些 Pod。正常情况下应仅剩 DaemonSet Pod(如果是控制平面节点，还包括静态 Pod)。关闭下线主机前，请确认被驱逐的 Deployment 和 StatefulSet 替代副本已在健康节点上变为 `Ready`。
+
+:::predict 管理员运行 `kubectl drain worker-3 --ignore-daemonsets` 时看到报错 `Cannot evict pod as it would violate the pod's disruption budget`。是否应该立刻执行 `kubectl delete pod --force --grace-period=0` 删除该 Pod？
+不应该。PodDisruptionBudget 正在替代副本尚未就绪时保护最低可用性。在考虑绕过预算前，请等待替代副本启动，或排查为何可用副本数低于 PDB 阈值。
+:::
+
+## 端到端验证替代节点
+
+清空并从 API 删除 `worker-3` 后，在该主机执行 `sudo kubeadm reset`；如需复用该机器，还应按 CNI 文档清理残留的 CNI 或 `iptables` 状态。在 `worker-4` 上执行从控制平面新生成的 `kubeadm join` 命令，待 `kubectl get nodes` 显示 `Ready` 后打上节点池标签和专用污点，并通过 `kubectl describe node worker-4` 核验。
+
+describe 输出中重点检查四项: `Conditions` 显示 `Ready=True` 且无内存、磁盘或 PID 压力；`Labels` 包含精确的节点池键值；`Taints` 显示精确的键、值与效果；`Allocatable` 与预期的 CPU、内存及 GPU 扩展资源一致。节点虽为 `Ready`，若缺少标签或污点，仍会在下次调度中承接错误的工作负载。
+
+最后可调度一个匹配 GPU 节点 `nodeSelector` 和容忍度的轻量测试 Pod，验证它成功落在 `worker-4` 上，而没有该容忍度的普通 Pod 不会被调度过来。验证完毕删除测试 Pod，并将已驱逐 Pod 列表、`kubectl get nodes --show-labels` 及 `kubectl describe node worker-4` 的时间戳记录写入维护工单。
+
+:::exam-lens 区分 cordon、uncordon、drain 与污点效果
+考试常考将节点标记为不可调度、在不删除 DaemonSet 的情况下驱逐工作负载、确认 Pod 重新调度到健康节点，以及添加和删除指定污点或标签。请记住 `NoSchedule` 仅影响未来调度，`NoExecute` 会驱逐不匹配的运行中 Pod，且 `kubectl drain` 默认遵守 PDB 并拦截裸 Pod。
+:::

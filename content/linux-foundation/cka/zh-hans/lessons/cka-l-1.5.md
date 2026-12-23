@@ -1,92 +1,166 @@
 ---
 id: cka-l-1.5
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.5]
 lang: zh-hans
-title: "扩展接口：CNI、CSI 和 CRI"
+title: "扩展接口: CNI、CSI 与 CRI"
 summary: "理解 CNI 网络、CSI 存储和 CRI 容器运行时在集群架构中的职责。"
+origin: ai-draft
+sources:
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["networking"]
+  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 分诊工单: 新建集群同时出现三类平台故障
+搭建完新实验集群后，三个团队同时报障。一个节点处于 `NotReady`，其上的 Pod 卡在 `ContainerCreating` 并报沙箱网络错误；一个数据库 StatefulSet 因 `PersistentVolumeClaim` 一直 `Pending` 而无法启动；第三台主机上的容器刚调度即失败，`kubectl` 显示运行时套接字错误。每个症状都指向不同的扩展接口: CNI、CSI 或 CRI。
+:::
 
-新集群安装顺利，但 Pod 之间无法通信，卷挂载失败，节点还报告没有容器运行时。这涉及三个不同的扩展接口，管理员按接口逐一诊断：先查网络，再查存储，最后查运行时。CKA 课程在这里考查架构理解，不要求开发插件，因此关键是掌握职责和故障表现。
+## Kubernetes 为何通过标准接口解耦
 
-## 需要了解的内容
+Kubernetes 没有把各厂商的网络、存储和容器引擎代码硬编码进核心二进制，而是定义了三个稳定的扩展契约: **容器网络接口(CNI)**、**容器存储接口(CSI)** 和 **容器运行时接口(CRI)**。
 
-### CNI 为 Pod 提供网络
+这种解耦使平台团队无需修改 `kube-apiserver` 或 `kubelet` 即可按需选型。裸金属集群可以组合 `containerd`(CRI)、Calico 或 Cilium(CNI)以及 Rook-Ceph(CSI)，云托管集群则使用厂商提供的 VPC CNI 和块存储 CSI 驱动。熟悉各接口职责后，可以在一分钟内将模糊的故障报告定位到具体组件。
 
-Container Network Interface 定义 kubelet 创建 Pod 时如何分配 IP 地址并建立网络连接。Calico、Cilium、Flannel 或云服务提供商插件等 CNI 插件会配置节点网络，使 Pod 间流量能够跨集群传输。未安装 CNI 时，节点会保持 NotReady，Pod 网络也无法工作。CNI 配置位于每个节点的 /etc/cni/net.d，由插件安装流程管理。CNI 故障可能表现为 Pod 卡在 ContainerCreating，事件中出现网络配置错误。应安装或修复插件，不要去修改应用工作负载。
+| 接口 | 连接对象 | 常见实现 | 常见配置/检查路径 | 典型故障症状 |
+|---|---|---|---|---|
+| **CNI** | 容器运行时/kubelet 与 Pod 网络 | Calico、Cilium、Flannel | `/etc/cni/net.d/`、`kube-system` 的 CNI DaemonSet | 节点 `NotReady`(`NetworkReady=false`)，Pod 卡在 `ContainerCreating` |
+| **CSI** | 存储控制器/kubelet 与存储后端 | AWS EBS CSI、Azure Disk CSI、Ceph CSI | `StorageClass.provisioner`、CSI 控制器与节点 Pod | PVC 停在 `Pending`，`FailedAttachVolume` 或 `FailedMount` 事件 |
+| **CRI** | `kubelet` 与容器运行时引擎 | `containerd`、`CRI-O` | `/run/containerd/containerd.sock`、`crictl` | 节点 `NotReady`(运行时不可达)，Pod 报运行时错误失败 |
 
-节点 NotReady，且 ContainerCreating 事件出现网络错误时，先查 CNI，再查工作负载。
+## CNI: Pod IP 分配与集群网络
 
-### CSI 通过驱动挂载存储
+**容器网络接口(CNI)** 规范了插件如何为新建 Pod 网络命名空间分配 IP 地址、配置路由或覆盖隧道，并在 Pod 终止时清理网络资源。
 
-Container Storage Interface 统一了存储驱动接口，使 Kubernetes 能以相同方式使用云块存储、SAN 和 NAS。CSI driver 会在每个节点运行 node plugin Pod，并运行管理卷的 controller plugin。StorageClass 的参数会引用 driver provisioner，动态配置则调用该 driver 创建卷。若没有 CSI，PVC 会保持 Pending，事件会指出缺少的 provisioner。可在 kube-system 中检查 driver Pod 是否 Ready。课程要求识别 CSI 的职责和故障表现，不要求编写驱动。
+Kubernetes 要求扁平网络模型: 每个 Pod 获得唯一 IP，Pod 可在无 NAT 情况下与任意节点上的所有 Pod 通信，节点上的代理也可访问本机所有 Pod。在 CNI 插件安装并正常运行之前，kubelet 在 `/etc/cni/net.d/` 和 `/opt/cni/bin/` 下检测不到有效配置与插件二进制，因此节点会保持 `NotReady`。
 
-Pending PVC 伴随 provisioner 错误时，应检查 CSI 或 StorageClass 参数。
+CNI 故障通常表现为 Pod 卡在 `ContainerCreating`，事件提示 `FailedCreatePodSandBox` 或网络设置失败，CoreDNS Pod 也无法启动。重启应用 Deployment 无法解决该问题，因为故障发生在工作负载层之下。应检查 `kube-system` 中的 CNI DaemonSet Pod 与日志，并确认配置的 Pod CIDR 与集群 `--pod-network-cidr` 一致。
 
-### CRI 是 kubelet 与运行时之间的契约
+## CSI: 动态卷制备与节点挂载
 
-Container Runtime Interface 让 kubelet 能以统一方式与 containerd、CRI-O 或其他运行时通信。kubelet 配置会指定 CRI socket，常见路径为 /run/containerd/containerd.sock。运行时故障可能表现为 Pod 启动失败、仅特定节点出现镜像拉取失败，或 kubelet 日志报告 socket 问题。crictl 可检查运行时自身看到的镜像、容器和 Pod。架构题会检查你能否判断故障属于 CRI runtime、CNI 网络、CSI 存储还是 kubelet 编排。
+**容器存储接口(CSI)** 标准化了 Kubernetes 在云块存储、SAN 与分布式文件系统上创建、删除、快照、挂载和卸载持久化存储的方式。
 
-kubelet 与 Pod 状态不一致时，用 crictl 查看运行时实际状态。
+多数现代 CSI 驱动由两部分组成: **controller plugin**(通常为 Deployment，监听 `PersistentVolumeClaim` 并通过存储 API 创建或挂载卷)和 **node plugin**(DaemonSet，在每个工作节点上通过 kubelet 注册套接字执行格式化和挂载)。`StorageClass` 通过 `provisioner:` 字段将用户请求关联到具体驱动。
 
-### 接口让 Kubernetes 与供应商实现解耦
+当 PVC 长期停在 `Pending` 时，先执行 `kubectl describe pvc <name>`。提示找不到 provisioner 或等待创建卷的错误指向 CSI controller plugin 或 `StorageClass` 参数(注意 `WaitForFirstConsumer` 在 Pod 调度前会刻意保持 `Pending`)。绑定之后出现的 `FailedAttachVolume` 或 `FailedMount` 错误则指向 CSI node plugin、主机文件系统工具或云盘挂载上限。
 
-标准接口允许集群替换 CNI、CSI 和 CRI 实现，而不必修改 Kubernetes 核心。云托管集群通常会默认集成供应商插件。考试场景可能描述故障现象，让你判断负责的接口或组件，或询问检查工具。场景中的管理员依次检查节点就绪状态以判断 CNI、PVC 事件以判断 CSI，并用 crictl 检查 CRI。理解接口职责可以把模糊的集群故障快速缩小到具体组件。
+## CRI: kubelet 与运行时之间的契约
 
-先按接口定位：网络、存储、运行时，然后才检查工作负载设计。
+**容器运行时接口(CRI)** 是 `kubelet` 指示容器运行时拉取镜像、创建 Pod 沙箱、启动容器、收集状态及执行探针的 gRPC 契约。
 
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。检查三个接口故障后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
+常见 CRI 运行时包括 `containerd`(典型套接字 `/run/containerd/containerd.sock`)和 `CRI-O`(典型套接字 `/var/run/crio/crio.sock`)。若运行时守护进程停止、磁盘耗尽、cgroup 驱动或套接字路径不匹配，`kubelet` 就无法在该节点创建或查询容器。
 
-把三个接口故障视为收敛问题，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-按接口诊断三个模拟的扩展组件故障。
-
-1. 在 NotReady 节点检查 condition 和 Pod 事件，寻找 CNI 故障表现。
-2. 检查 Pending PVC 事件中的 CSI provisioner 错误。
-3. 在容器无法启动的节点上使用 crictl images 和 crictl pods。
-4. 将每项故障现象映射到 CNI、CSI 或 CRI 职责。
-5. 确认 kubelet 的 CRI socket 配置与已安装运行时匹配。
+诊断节点本地容器问题时，使用兼容 CRI 的命令行工具 `crictl` 直接查看运行时真实状态:
 
 ```bash
-kubectl get nodes
-kubectl describe node node2 | grep -i -A3 Conditions
-kubectl get pods -A | grep -i containercreating
-kubectl describe pvc data-release | grep -i -A5 Events
-sudo crictl images | head
+sudo crictl info | head -25
 sudo crictl pods
+sudo crictl ps -a
+sudo crictl images
 ```
 
-节点 condition 可区分网络就绪问题和运行时就绪问题。PVC 事件会指出存储配置器路径。crictl 直接读取运行时状态，绕过 kubelet 的报告层。三项检查合起来，可将故障归因于相应接口，而不是无差别重启工作负载。
+`crictl` 直接与 `/etc/crictl.yaml`(或 `--runtime-endpoint`)配置的套接字通信。当 `kubectl` 显示陈旧的 Pod 状态或报错不够明确时，将 `crictl ps -a` 和 `crictl logs <container-id>` 与 `kubelet` 日志对比，即可看清运行时本身是否健康。
 
-| 接口 | 职责 | 故障表现 |
-|---|---|---|
-| CNI | Pod 网络和 IP 地址 | 节点 NotReady、网络配置事件 |
-| CSI | 卷配置和挂载 | PVC Pending、provisioner 错误 |
-| CRI | 通过 kubelet 管理容器生命周期 | 容器启动失败、crictl 状态不一致 |
+:::warning 不要混淆运行时故障与工作负载缺陷
+当单个工作节点上的所有 Pod 都无法启动而相邻节点运行正常时，先检查该节点的 CRI 服务状态(`systemctl status containerd`)、磁盘压力和 CNI 代理，再考虑修改 Deployment 清单。
+:::
 
-## 常见错误
+## 将症状快速定位到对应接口
 
-- **平台故障时重启工作负载。** CNI 和 CSI 故障不会因重启 Pod 修复。应修复对应接口。
-- **为 Pending PVC 修改工作负载。** Provisioner 错误通常来自 StorageClass 或 driver Pod。先检查事件。
-- **只相信 kubectl 的运行时状态。** crictl 能显示运行时实际状态。对比两种视图。
-- **把 CNI 故障归咎于 kubelet。** Kubelet 会正确报告 condition。读取 condition 原因。
-- **忽视答案中的接口归属。** 考试要求按组件定位。明确指出接口。
+借助下面的决策树，在改动任何工作负载 YAML 之前，将工单中的三个症状准确分流到负责的扩展接口。
 
-## 考试重点
+```oca-lab
+{
+  "id": "cka-l-1-5-interface-triage",
+  "type": "branch",
+  "title": "将集群症状定位到 CNI、CSI 或 CRI",
+  "prompt": "选择能够隔离故障扩展接口的诊断操作。",
+  "trademark": "Browser simulation based on Kubernetes documentation. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with The Linux Foundation.",
+  "start": "symptom1",
+  "nodes": {
+    "symptom1": {
+      "prompt": "新加入节点保持 NotReady，其上的 Pod 卡在 ContainerCreating，事件出现 FailedCreatePodSandBox 并提示 network plugin not ready。哪个接口负责该故障？",
+      "choices": [
+        {
+          "label": "CNI: 检查 /etc/cni/net.d/ 与 kube-system 中的 CNI DaemonSet",
+          "next": "symptom2",
+          "verdict": "best",
+          "outcome": "已准确隔离到 CNI",
+          "explain": "Pod IP 分配与沙箱网络由 CNI 插件负责，而非工作负载或存储。"
+        },
+        {
+          "label": "CSI: 检查 StorageClass 参数与 CSI node plugin 日志",
+          "verdict": "avoid",
+          "outcome": "接口层不匹配",
+          "explain": "CSI 负责 PersistentVolume 与挂载，不负责 Pod 沙箱网络或 NetworkReady 状态。"
+        }
+      ]
+    },
+    "symptom2": {
+      "prompt": "某 StatefulSet Pod 处于 Pending，其 PersistentVolumeClaim 提示 no persistent volumes available 且 provisioner csi.example.org not found。应检查哪个组件？",
+      "choices": [
+        {
+          "label": "CSI: 核对 StorageClass 的 provisioner 名称与 CSI controller Pod",
+          "next": "symptom3",
+          "verdict": "best",
+          "outcome": "已准确隔离到 CSI",
+          "explain": "提示找不到 provisioner 的动态制备错误指向 CSI 驱动或 StorageClass。"
+        },
+        {
+          "label": "CRI: 重启 containerd 并在工作节点查看 crictl images",
+          "verdict": "avoid",
+          "outcome": "接口层不匹配",
+          "explain": "该 Pod 尚未完成存储绑定，甚至还未进入工作节点容器创建阶段。"
+        }
+      ]
+    },
+    "symptom3": {
+      "prompt": "仅 worker-2 的 kubelet 日志出现连接 /run/containerd/containerd.sock 的 RPC 错误。最快的直接诊断步骤是什么？",
+      "choices": [
+        {
+          "label": "CRI: 检查 containerd 服务状态并用 crictl 测试套接字",
+          "verdict": "best",
+          "outcome": "已准确隔离到 CRI",
+          "explain": "kubelet 通过 CRI gRPC 套接字与 containerd 通信，核查守护进程与 crictl 能立即判断运行时健康状态。"
+        },
+        {
+          "label": "CNI: 删除并重新应用 Calico DaemonSet 清单",
+          "verdict": "avoid",
+          "outcome": "对网络造成不必要干扰",
+          "explain": "containerd 套接字无响应是该主机的 CRI 运行时故障，并非 CNI 故障。"
+        }
+      ]
+    }
+  }
+}
+```
 
-- 说明 CNI、CSI 和 CRI 各自的职责。
-- 根据事件和 condition 识别接口故障表现。
-- 使用 crictl 检查运行时状态。
-- 先按接口定位故障，再触碰工作负载。
+:::predict 你在工作节点运行 `sudo crictl ps`，报错无法连接运行时端点；但因心跳暂时未过期，`kubectl get nodes` 仍显示 `Ready`。下一步应检查什么？
+检查活跃的运行时守护进程(例如 `systemctl status containerd`)，核对 `kubelet` 使用的套接字路径，并查看 `/etc/crictl.yaml` 确保 `crictl` 指向同一个 CRI 套接字路径。
+:::
 
-## 小结
+## 三个接口在 Pod 启动过程中的协作顺序
 
-- 处理三个接口故障时，先读取当前集群状态，再做变更。
-- **CNI 为 Pod 提供网络：** Container Network Interface 定义 kubelet 创建 Pod 时如何分配 IP 并建立连接。
-- **CSI 通过驱动挂载存储：** Container Storage Interface 统一存储驱动接口，使 Kubernetes 能以一致方式使用云块存储、SAN 和 NAS。
-- **CRI 是 kubelet 与运行时之间的契约：** Container Runtime Interface 让 kubelet 能以统一方式与 containerd、CRI-O 或其他运行时通信。
-- **接口让 Kubernetes 与供应商实现解耦：** 标准接口允许集群替换 CNI、CSI 和 CRI 实现，而不必修改 Kubernetes 核心。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+跟踪一个有状态 Pod 从创建到 `Running` 的全过程，可以直观理解三者的衔接。首先，`kube-scheduler` 将 Pod 调度到工作节点；其次，`kubelet` 协调 **CSI** 完成卷挂载和主机目录准备；第三，`kubelet` 调用 **CRI** 运行时(`containerd` 或 `CRI-O`)创建 Pod 沙箱；第四，运行时调用 `/etc/cni/net.d/` 中配置的 **CNI** 插件分配 Pod IP 并连接虚拟网卡；最后，`kubelet` 通过 CRI 运行时拉取镜像、启动容器并执行探针。
+
+理解这一顺序后，事件时间线一目了然:
+
+- 伴随卷事件停在 `Pending` 的 Pod 尚未通过 **CSI** 阶段。
+- 伴随 `FailedCreatePodSandBox` 网络报错停在 `ContainerCreating` 的 Pod 卡在 **CNI** 阶段。
+- 因守护进程 RPC 错误、镜像拉取失败或创建容器报错而处于 `ContainerCreating`/`CrashLoopBackOff` 的 Pod 卡在 **CRI** 或镜像仓库阶段。
+
+先用 `kubectl describe pod` 确定停滞阶段，再切换到对应工具(`kubectl logs` 查看 CNI DaemonSet、`kubectl describe pvc` 与 CSI 日志，或 `crictl` 与 `systemctl status containerd`)，即可在不影响健康工作负载的前提下定位根因。
+
+:::exam-lens 记住接口名称及对应的排查工具
+CKA 考试不要求编写 CNI、CSI 或 CRI 插件代码，而是要求能根据症状准确判断所属接口: 网络查 CNI DaemonSet 与 `/etc/cni/net.d/`，存储查 `StorageClass` 与 PVC 事件，运行时查 `crictl` 与运行时服务日志。
+:::

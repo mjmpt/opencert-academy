@@ -1,93 +1,108 @@
 ---
 id: cka-l-1.6b
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.6]
 lang: ja
-title: "Operator: custom resourceをreconcileするcontroller"
-summary: "Operatorをinstall、構成し、controllerがcustom resourceをcluster状態へreconcileする仕組みを理解します。"
+title: "Operator: カスタムリソースを調整するコントローラー"
+summary: "Operator のインストールと設定を行い、コントローラーがカスタムリソースをクラスタ状態へ調整する仕組みを理解します。"
+origin: ai-draft
+sources:
+  - url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+    title: "Operator pattern (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["operator"]
+  - url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+    title: "CustomResourceDefinitions (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["CustomResourceDefinition"]
+  - url: https://postgres-operator.readthedocs.io/en/latest/reference/cluster_manifest/
+    title: "Zalando Postgres Operator cluster manifest reference"
+    checked: 2026-12-23
+    expect: ["numberOfInstances", "Cluster manifest reference"]
+  - url: https://helm.sh/docs/chart_best_practices/custom_resource_definitions/
+    title: "Helm custom resource definition handling"
+    checked: 2026-12-23
+    expect: ["Custom Resource Definitions", "upgrading or deleting CRDs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief ロールアウトチケット: データベース Operator の導入と停止インスタンスの調査
+データプラットフォームチームは、毎回チケットを起票せずに YAML からセルフサービスで PostgreSQL データベースを構築したいと考えています。PostgreSQL Operator を Helm で `operators` Namespace に導入し、`databases` Namespace にサンプルのカスタムリソースを適用しましたが、数分経ってもデータベース Pod や PVC が現れません。Operator 導入の各レイヤーを確認し、コントローラーログと RBAC から調整ループを追跡してインスタンスを `Ready` にしてください。
+:::
 
-Database operatorを使うと、PostgreSQL instanceを自分で宣言できます。Postgres custom resourceを作成すれば、operatorがstorage、Deployment、Service、backupを用意します。管理者はoperator packageをinstallし、instanceを作ってchild objectが作成される様子を確認します。OperatorはCRDの上に構築する自動化patternであり、設定と管理はCKAの明示的なcompetencyです。
+## Operator パターンはコントロールループ上に成り立つ
 
-## 押さえておく知識
+Kubernetes には、現在のクラスタ状態を観測し、`.spec` に宣言された望ましい状態と比較し、差分を埋める行動を取って結果を `.status` に書き込む組み込みコントローラー(Deployment や ReplicaSet コントローラーなど)があります。
 
-### Operatorは運用知識をcontrollerに実装する
+**Operator** は、この同じコントロールループをステートフルまたは複雑なアプリケーションを表すカスタムリソースに適用します。Secret 作成、PVC の順次プロビジョニング、プライマリ/レプリカ Pod 初期化、Service 接続、自動バックアップ設定、マイナーアップグレード手順を毎回人手で実施する代わりに、Operator が `Postgresql` などのカスタムリソースを監視して自動実行します。
 
-Operatorはcustom resourceを監視し、child objectを望ましい状態へ近づけるcontrollerです。PVCを先に作る、startup順序を制御する、upgradeを処理する、credentialをrotationするといったrunbook logicを組み込みます。Kubernetes documentationのoperator patternは、application固有の自動化に使うこのcontrol loopを説明しています。controller-runtimeを使うcontrollerは、instanceを取得し、実際の状態と比較し、処理して再queueする共通patternを持ちます。custom resourceのstatus fieldは進捗とerrorを利用者へ返します。特定vendorのoperatorを暗記するより、reconcile loopを理解するほうが障害時の挙動を判断できます。
+4 段階の調整ループ(reconcile loop)を理解しておけば、初めて触るベンダー Operator でも障害調査できます。
 
-reconcile loopの理解は、どのoperatorにも応用できます。
+1. **Watch & fetch**: API サーバーからのイベントを受け取り、カスタムリソースインスタンスを読み取ります。
+2. **Compare**: インスタンスが所有する子オブジェクト(StatefulSet、Service、PVC、Secret)を調べ、`.spec` と比較します。
+3. **Act**: アプリケーションの順序制約を守りながら、望ましい状態へ近づけるため子リソースを作成、更新、削除します。
+4. **Update status & requeue**: `Progressing`、`Ready`、`Degraded` などの状態を `.status` に書き込み、未収束またはエラー時は再キューします。
 
-### Install packageにはCRD、RBAC、Deploymentが含まれる
+## Operator インストールが実際に導入するもの
 
-Operator bundleはCustomResourceDefinition、管理対象resourceへのRBAC ruleを持つservice account、controller Deploymentをinstallします。Helm chartやOLM subscriptionを通じて導入する場合があります。管理者はCRDが登録され、operator podがReadyで、child objectを操作するRBAC権限が十分かを確認します。事例ではHelmでPostgreSQL operatorをinstallし、postgres CRD kindが使えることを確かめてからstagingに最初のinstanceを作ります。RBAC不足ではoperator logにforbidden errorが出て、instanceがreconcileされません。処理が止まったinstanceを調べる際はoperator logから確認します。
+Helm チャート、Kustomize バンドル、生 YAML のいずれであっても、Operator のインストールは次の 3 レイヤーをクラスタへ導入します。
 
-operator logのforbidden errorは、instanceよりRBACを調べる手掛かりです。
+| レイヤー | 導入される Kubernetes オブジェクト | 健全性の確認方法 |
+|---|---|---|
+| **API 拡張** | 1 つ以上の `CustomResourceDefinition` | `kubectl wait --for=condition=Established crd/postgresqls.acid.zalan.do --timeout=30s` で API の登録を確認 |
+| **権限** | 専用の `ServiceAccount`、`Role`/`ClusterRole`、Binding | Operator ログに `forbidden` がない。`kubectl auth can-i` で確認 |
+| **コントローラー** | Operator `Deployment`(複数レプリカ時は通常 leader election) | `kubectl get pods -n operators` で `Running` かつ `Ready` |
 
-### Custom resourceでapplicationの望ましい状態を宣言する
+Helm で Operator を導入する場合、チャートによっては CRD 導入が分離されていたり `--set installCRDs=true` のようなフラグが必要だったりします。導入前に `helm template --include-crds` でレンダリング結果を確認し、どの CRD、ClusterRole、Namespace が管理対象になるかを把握してください。
 
-利用者はdatabase version、storage size、replica数、backup policyなどを指定したcustom resource instanceをapplyします。Operatorはその宣言をpod、service、PVC、secret、NetworkPolicyに反映します。status conditionにはReady、Progressing、Degradedなどの状態が示されます。instanceのspecを編集すればscaleやversion upgradeをreconcileできます。instanceを削除するとfinalizerが動き、child objectを意図どおりcleanupします。人がscriptで実装しがちなlifecycle処理をひとつのobjectから管理できることが、複雑なworkloadでoperatorが広く使われる理由です。
+## カスタムリソースの spec を通じてアプリを管理する
 
-ひとつのcustom resourceがapplication lifecycle全体の宣言を担います。
+Operator コントローラー Pod が `Ready` になると、アプリチームは配下の Pod や StatefulSet を直接編集せず、カスタムリソースオブジェクトだけを通じてデータベースを操作します。
 
-### Reconcile loopに沿ってoperatorをtroubleshootする
+この確認例では、Zalando Postgres Operator がインストール済みで、`databases` の練習用クラスター `sample-db` を管理しているものとします。チーム ID は `sample` です。公式仕様の `spec.numberOfInstances` と `spec.volume.size` は Deployment のフィールドと異なります。変更を承認する前にリソースのスキーマと Operator のストレージおよびアップグレード手順を確認します。管理対象 StatefulSet を直接編集しても、次の調整で上書きされることがあります。
 
-instanceが止まっている場合、loopが望ましい状態に収束していません。順にoperator pod log、instanceのevent、child objectの状態、RBAC errorを調べます。custom resourceのkubectl describeにはcontroller eventが表示されます。statusが指すchild objectから収束が止まった場所を特定できます。事例ではinstanceが存在しないStorageClassを参照していたため、specを修正してreconciliationが完了するまで監視します。operatorの理解はKubernetes controllerの理解を応用したものであり、そのためcurriculumではcluster architectureの一部です。
+カスタムリソースを削除する際、多くの Operator は接続ドレイン、最終バックアップ取得、外部クラウドリソース解放などの後始末が完了するまで削除を一時停止するため、**finalizer**(`metadata.finalizers`)を付与します。Operator が後始末を終えて finalizer を外した後にのみ、etcd からオブジェクトが実際に削除されます。
 
-取得、比較、処理、再queueの順に調べます。止まった段階が障害箇所を示します。
+:::warning 削除を強制するために finalizer を無暗に外さない
+`kubectl patch` で `metadata.finalizers` を消すと etcd からの削除は進みますが、孤立したクラウドディスク、外部 DNS レコード、未管理の子ワークロードが残ります。まず Operator ログを確認し、何のクリーンアップを待っているか把握してください。
+:::
 
-検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。自動化database operatorを確認するときは、kubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
+## 停止したカスタムリソースを段階的にトラブルシューティングする
 
-自動化database operatorの作業は、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
-
-## 実践手順
-
-database operatorをinstallし、sample instanceがReadyになるまでreconcileします。
-
-1. operator chartをinstallし、CRDとcontroller podを確認します。
-2. storageとreplica設定を指定してPostgres instanceを作成します。
-3. child objectが生成され、instance statusがReadyになるまで監視します。
-4. spec fieldを意図的に壊し、operator logとeventを調べます。
-5. specを修正し、objectを作り直さずreconciliationが完了することを確認します。
+カスタムリソースが `Pending` のまま期待する Pod や PVC を作らない場合は、推測せず Operator 側から下へ向かって確認します。
 
 ```bash
-helm install pg-operator community-charts/postgresql-operator -n operators
 kubectl api-resources | grep -i postgres
-kubectl apply -f postgres-instance.yaml
-kubectl get postgresql -n databases
-kubectl describe postgresql sample-db -n databases
+kubectl get pods -n operators
 kubectl logs -n operators deploy/pg-operator --tail=50
+kubectl describe postgresqls.acid.zalan.do sample-db -n databases
+kubectl get events -n databases --sort-by='.lastTimestamp' | tail -20
 ```
 
-instance作成前にAPI登録を確認します。instanceがchild objectを生成し、status fieldで収束状況を示します。spec fieldの誤りはdescribeのcontroller eventに表示されます。operator logにはreconcile errorが記録され、原因を追跡できます。
+ログやイベントで確認すべき代表的な 3 つの原因は次の通りです。
 
-| 層 | Artifact | 確認方法 |
-|---|---|---|
-| API | CustomResourceDefinition | kubectl api-resourcesにkindが表示される |
-| Controller | Operator Deployment | podがReadyでlogにerrorがない |
-| Instance | custom resource object | status conditionの進捗を確認 |
-| Child object | pod、PVC、Service | controllerが作成した全objectを確認 |
+- **Operator ログの RBAC `forbidden` エラー**: Operator の ServiceAccount に必要な子リソース(`statefulsets`、`persistentvolumeclaims`、`events` など)の作成・監視権限が不足しています。Binding の Namespace と `apiGroups` を確認します。
+- **`.spec` 内の無効または存在しない参照**: カスタムリソースがクラスタに存在しない `StorageClass`、`Secret`、バックアップバケットを参照しています。`.spec` を修正し次の調整パスを確認します。
+- **コントローラー未起動または監視スコープ不一致**: 一部の Operator は全 Namespace 監視に設定しない限り単一 Namespace だけを監視します。新規 Namespace のインスタンスを無視する場合は環境変数やフラグを確認します。
 
-## よくある落とし穴
+:::predict Operator Pod は `Running` かつ `Ready` なのに、`databases` Namespace に作成した新規カスタムリソースから子 StatefulSet が作られず、ログに `cannot create resource "statefulsets" in API group "apps" in the namespace "databases"` と記録されています。何が問題ですか。
+Operator の RBAC 権限が不足しています。Operator の ServiceAccount に対し、`apps` API グループの `statefulsets` への `create`(通常は `get`、`list`、`watch`、`update`、`patch` も含む)を許可する `Role`/`RoleBinding`(`databases` 内)または `ClusterRole`/`ClusterRoleBinding` が必要です。
+:::
 
-- **RBAC障害をinstanceのせいにする。** operator logがforbidden actionを示します。権限を確認します。
-- **即時に収束すると考える。** reconcile loopには複数回の処理が必要です。status conditionを監視します。
-- **child objectを直接編集する。** 次のreconcileで変更が戻ります。custom resourceのspecを修正します。
-- **instance削除にCRDを削除する。** 定義とともに全instanceが消えます。instanceを個別に削除しfinalizerを尊重します。
-- **削除時のfinalizerを無視する。** cleanup処理が実行中です。強制操作の前にeventを確認します。
+## 安全なアップグレードと退役
 
-## 試験のポイント
+Operator には **Operator コントローラー自体**のアップグレードと、**管理対象ワークロードインスタンス**のアップグレードという 2 つのライフサイクルがあります。Operator のバージョンアップに伴い CRD スキーマ更新が必要になることもあります。`helm upgrade` はチャート内 `crds/` ディレクトリの CRD を自動更新しないため、アップグレード手順書をよく確認してください。
 
-- CRD、RBAC、controllerを含むoperatorをinstallする。
-- custom resourceを作りreconciliationを監視する。
-- operator logとinstance eventから障害を調べる。
-- child objectではなくinstance specで変更を指示する。
+本番 Operator を更新する前は、新バージョンが既存の全カスタムリソース API バージョンに対応していること、ステートフルデータのバックアップが完了していること、ステージングで代表的なインスタンスを使って試験済みであることを確認します。ロールアウト直後は Operator ログを見て、スキーマ変換警告や不要な DB Pod 再起動が起きていないか監視してください。
 
-## まとめ
+Operator を退役させるときは、必ず**カスタムリソースインスタンスを先に削除**し、finalizer と子オブジェクトのクリーンアップを待ち、Operator の Deployment と RBAC をアンインストールし、最後にクラスタデータが依存していないことを確認したうえで CRD 削除を検討します。順序を逆にすると、コントローラー不在の子 StatefulSet や PVC が残ったり、正常終了処理の前に全インスタンスが消えたりします。
 
-- 自動化database operatorを使う前に、現在のcluster状態を読み取ります。
-- **Operatorは運用知識をcontrollerに実装する。** custom resourceを監視してchild objectを望ましい状態へreconcileし、runbook logicを実行します。
-- **Install packageにはCRD、RBAC、Deploymentが含まれる。** Operator bundleはCustomResourceDefinition、service account、controller Deploymentをinstallします。
-- **Custom resourceでapplicationの望ましい状態を宣言する。** database version、storage size、replica数、backup policyをinstanceに指定します。
-- **Reconcile loopに沿ってoperatorをtroubleshootする。** operator log、instance event、child object、RBAC errorの順に確認します。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+チャートバージョン、監視対象 Namespace スコープ、CRD バージョン、バックアップ先をチームの運用手順書に残しておけば、次のオンコール担当者が素早く調整停滞を調査できます。インシデント中は Operator Deployment をレプリカ 0 へスケールダウンすると、既存データベース Pod を削除せずに調整処理だけを安全に一時停止でき、調査時間を確保できます。
+
+:::exam-lens CRD、RBAC、コントローラーログ、子オブジェクトの順に追う
+Operator のトラブルシューティングは常に同じ順序です。CRD の存在確認(`kubectl get crd`)、コントローラー Pod の `Ready` 確認、ログの `forbidden` や調整エラー確認、カスタムリソースの `kubectl describe`、そして子オブジェクト(`StatefulSet`、`PVC`、`Service`)のイベント確認です。望ましい状態の変更は必ずカスタムリソースの `.spec` で行い、管理対象の子オブジェクトを手動編集しないでください。
+:::

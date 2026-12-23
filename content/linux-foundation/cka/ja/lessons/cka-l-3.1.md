@@ -1,91 +1,84 @@
 ---
 id: cka-l-3.1
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.1]
 lang: ja
-title: "pod間接続とcluster network model"
-summary: "flat pod networking、pod IP、namespaceを説明し、Serviceでpodへの安定した接続を提供します。"
+title: "Pod間の接続性とcluster network model"
+summary: "container、Pod、Serviceのtraffic pathを追跡し、クライアントが依存できるaddressを検証します。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/
+    title: "Services, Load Balancing, and Networking (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["without the use of proxies or address translation"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/workloads/pods/
+    title: "Pods, networking (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["share an IP address and port space"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["ephemeral resources", "logical set of endpoints"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+    title: "Debug Services (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Does the Service work by IP?", "Are the Pods working?"]
 ---
 
-## シナリオ
+:::brief ワーカーが廃止済み Pod のアドレスにまだ接続している
+リリース中に reporting API が別ノードへ移動しました。ワーカーは昨日の Pod から保存したアドレスへの接続を試み続けています。API の新しいサイドカーはループバック経由でアプリケーションへ到達できます。該当ネットワーク経路上のクライアントとリスナーを特定し、バックエンドへの直接リクエストと Service リクエストを比較し、レプリカ変更後の復旧を検証します。
+:::
 
-developerが別nodeからpod IPへcurlすると、podがrestartして新しいIPを得るまで通信できます。teamはcluster network modelを学びます。各podには相互に到達可能なIPが割り当てられますが、IPは一時的な識別子です。Serviceが安定したendpointを提供します。pod接続の概念は、その後のService、ingress、policyに共通します。
+## Pod ネットワーク名前空間と Kubernetes namespace を区別する
 
-## 押さえておく知識
+コンテナは所属する Pod のネットワーク名前空間に参加します。同じ Pod 内の別コンテナも同じネットワーク名前空間を使います。これには Pod のアドレス、ネットワークインターフェース、ポート空間が含まれます。サイドカーとアプリケーションが同じ Pod で動いているなら、サイドカーは `127.0.0.1` のリスナーへリクエストを送れます。その Pod 内で 2 つのコンテナが同じアドレス、プロトコル、ポートにバインドしようとすると、通常同じソケットを奪い合います。別々の通常の Pod ならそれぞれポート 8080 にバインドできます。
 
-### Modelでは全podにcluster内IPを割り当てる
+Kubernetes の namespace は API オブジェクトを整理し、Service セレクターなどの操作範囲を区切るものです。namespace 内の全 Pod に共通のループバックインターフェースを作るわけではありません。同じ Kubernetes namespace のままサイドカーを別 Pod に分離すると、ワーカーとサイドカーはループバックで互いのコンテナに到達できなくなります。到達可能なネットワークアドレスと、そのアドレスで待受するリスナー設定が必要です。
 
-Kubernetes networkingでは各podがIP addressを持ち、同じpod内のcontainer間通信はNATなしで行います。同じnode上のagentもnode上のpodへNATなしで通信します。CNI pluginはnode networkやoverlayを設定し、このflat modelを実現します。異なるnode上のpod同士もport mapping proxyを介さずIPで直接通信します。container portをhost portに公開するDocker型の仕組みを前提としないのは意図的です。applicationはhost portではなくDNSとServiceを通じてpeerを見つけます。
+移動を解釈する前に、プロセスが実際にどこへバインドしているか確認します。Pod ローカルのループバックだけに設定されたアプリケーションは、別 Pod から呼び出す場合に明示的なリスナーと承認済みネットワーク経路が必要になります。
 
-Flat networkでは各podにIPがあります。containerからhost portへの変換はありません。
+ループバックを証拠に使う前に、適用済みの Pod を確認します。ループバック専用の別リスナーを持っている場合があります。Pod IP 宛てのトラフィックは独立してテストします。`hostNetwork: true` の Pod はノードのネットワーク名前空間を使い、ノード上の他プロセスとポートを共有し得ます。このモードは component が本当に必要とし環境が許可する場合のみ使います。[Pod ネットワークのリファレンス](https://v1-37.docs.kubernetes.io/docs/concepts/workloads/pods/#pod-networking)は通常の Pod 内通信を説明しています。
 
-### Pod IPは一時的でServiceは安定する
+## バックエンドアドレスと安定した Service 経路を区別する
 
-podを作り直すとIP addressが変わります。Serviceは固定ClusterIPとDNS nameを持ち、Ready podを示すendpointを維持します。cluster内からpod IPへ直接接続する方法はnetwork層の診断には使えますが、production trafficにはServiceを使います。管理者は障害時にpod IPへcurlしてCNIを確認し、本当の原因がService selectorならその設定を直します。試験taskではpod IP reachabilityとService discoveryを区別します。前者はCNI、後者はendpointやDNSなど異なる層の切り分けになります。
+[Kubernetes ネットワークモデル](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/#the-kubernetes-network-model)では、通常の Pod は対応するアドレスファミリごとにアドレスを持ち、Pod ネットワークはすべてのコンテナをノードポートへマップすることなく別ノードの Pod 間でルーティングできます。接続性はネットワーク実装が提供します。Pod のネットワークアイデンティティを保ちつつ、ノード間でルーティングリンクやトンネルを使うことができます。NetworkPolicy やインフラ側の制御により特定クライアントの通信を制限でき、IP がクラスタ外から到達可能である必要はありません。
 
-Pod IPは接続経路の診断に使います。production trafficはServiceへ送ります。
+代替 Pod には別のアドレスが割り当てられる場合があります。既存 Pod 内の 1 コンテナの再起動は新しい Pod への置き換えなしに起こり得ます。Pod UID、ノード配置、現在の Pod IP、コンテナ再起動回数は別の証拠として扱います。同じ Pod 名が 2 回見えても同じ Pod と決めつけず UID を確認します。controller によっては置き換え後に予測可能な名前を再利用します。
 
-### Pod network namespace内でcontainerが通信する
+通常の ClusterIP Service は、選択されるバックエンドが入れ替わってもクラスタ内で安定したアドレスと DNS 名を提供します。`targetPort` はバックエンドリスナーに対応し、Service ポートは呼び出し元が使うポートです。Service のセレクターは同一 namespace 内の Pod ラベルに一致します。ネットワークが許可すれば別 namespace のワーカーも完全修飾名で Service を呼び出せます。どの Pod が応答するかが変わっても、通常変化するのは関連 EndpointSlices であり、ワーカーに設定した名前ではありません。
 
-各podは独自のnetwork namespaceを持ち、loopbackとinterfaceをpod内のcontainerで共有します。同じpodのcontainerはlocalhost経由で通信できます。host network podはnode agentやperformance用途でこのmodelを意図的に使いません。network namespaceはport conflictもpod単位にします。同じportを使う別pod同士は競合しません。namespaceの境界を理解するとlocalhostの挙動やhostNetwork例外のriskを説明できます。
+| チケット内の接続 | 宛先アドレス | 得られる証拠 |
+|---|---|---|
+| 同一 Pod 内のサイドカーからアプリ | アプリのリスナーポート上のループバック | 共有名前空間内でアプリが応答する |
+| ワーカーから現在のバックエンド | Pod IP と解決済みバックエンドポート | 特定の遠隔プロセスとテストした Pod 経路が応答する |
+| ワーカーから ClusterIP Service | Service IP または Service DNS 名と Service ポート | そのクライアント経路で名前解決と転送が機能する |
+| クラスタ外のクライアント | デプロイで承認された入り口 | クラスタ境界と公開ルートがそのリクエストを処理する |
 
-localhostはnodeではなくpodを指します。hostNetworkを使う場合を除きます。
+:::predict 2 つのレポート用 Pod がポート 8080 を使います。1 つのノード上で両方が正常に動けるのに、1 つの Pod 内の 2 コンテナでは同じポートが競合し得るのはなぜですか。
+:::
 
-### Connectivityは層ごとに下から診断する
+## 公式の hostnames 接続確認を応用する
 
-pod間IP接続の失敗ではCNI、route、NetworkPolicyを調べます。Service nameで接続できない場合はDNS、selector、endpointを調べます。外部通信の失敗ではさらにingressやgatewayの層を確認します。管理者はdebug podから各層を順に試し、全体の原因を推測しません。kubectl exec後にcurlまたはwget、DNSにはnslookup、node routeにはnode上の調査toolを使います。この層ごとのmodelはdomain 5のtroubleshootingでも使う方法で、ここではarchitecture理解として練習します。
-
-まずIP接続、次にendpoint、DNS、最後にedge層を調べます。
-
-検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。pod IPを固定している設定ではkubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
-
-pod IPを固定している問題への対応は、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
-
-## 実践手順
-
-flat pod networkingを検証し、その上にあるService層を確認します。
-
-1. nodeをまたぐpod IPを調べ、pod間で直接curlします。
-2. podをrestartしてIPが変わり、Service IPは変わらないことを確認します。
-3. pod内でexecを実行し、container間のlocalhost接続を確かめます。
-4. Service DNS nameを解決し、endpointとpod IPを比較します。
-5. 模擬障害がnetworkのどの層かを判定します。
+[Debug Services の手順](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/#are-the-pods-working)は、Service 転送の問題とみなす前に個別バックエンドを直接テストします。このチケットでも、`curl` を含む許可されたワーカーから同じ比較を行います。サンプルの Pod とアドレスは説明用です。先に実際の Pod と Service のアドレスを取得し、API から Service ポートと対応する slice ポートを読み取ります。
 
 ```bash
-kubectl get pods -o wide
-kubectl exec deploy/client -- curl -s http://10.244.1.15:8080/health
-kubectl get svc,endpoints
-kubectl exec deploy/client -- nslookup api.production.svc.cluster.local
+kubectl -n reports get pods -l app=reports-api -o wide
+kubectl -n reports get service reports-api
+kubectl -n reports get endpointslices -l kubernetes.io/service-name=reports-api -o yaml
+kubectl -n workers exec report-worker -- curl --max-time 4 -fsS http://10.244.2.17:8080/health
+kubectl -n workers exec report-worker -- curl --max-time 4 -fsS http://reports-api.reports.svc.cluster.local:80/health
 ```
 
-pod一覧でnode配置とflat network上のIPを確認します。pod IPへのcurlはServiceを介さずCNI routingを検証します。Serviceとendpointの一覧で一時的IPの上にある安定層を見ます。client podからDNSを引けば、名前解決も含めた接続を確認できます。
+この例では直接アドレスに IPv4 を使い、クラスタ DNS ドメインを `cluster.local` と想定しています。URL 内の IPv6 リテラルには角括弧が必要です。チケットの Service ポートは 80、選択された Pod のリスナーは 8080 です。宛先とリクエスト経路の両方を同時に変えると想定外の結果の原因を切り分けにくくなります。2 つのテストでは同じヘルスパスとプロトコルを使い、エンドポイントがクライアントアイデンティティと Service レベルの HTTP ホスト設定を許可することを確認します。
 
-| 層 | 安定した識別子 | 障害の症状 |
-|---|---|---|
-| Pod IP | なし。一時的 | pod再作成後に接続できない |
-| CNI routing | node network設定 | node間IPのtimeout |
-| Service ClusterIP | 固定virtual IP | selectorまたはendpointの問題 |
-| DNS name | 安定したservice discovery | NXDOMAINまたは誤った応答 |
+バックエンド経路は応答するのに Service トラフィックが失敗する場合は、slice 選択、Service ポート、Service 転送経路を確認します。Service IP は機能するのに完全修飾 Service 名が失敗する場合は、そのワーカーからの名前解決を確認します。Pod IP での失敗では、リスナー、ネットワークポリシー、Pod ルーティングが原因候補に残ります。1 つのバックエンドへの成功だけでは全 CNI 経路やこの Service の別バックエンドまで検証できません。事象がノード固有に見える場合は、影響ノードと同等ノードの両方のクライアントから同じ証拠を集め、ラベルとアドレスを記録します。
 
-## よくある落とし穴
+## 通常のリリースを通じて安定したディスカバリを検証する
 
-- **clientにpod IPを固定する。** restartで参照が壊れます。Service DNS nameを使います。
-- **host port公開を想定する。** podはnodeと別namespaceです。Serviceで公開します。
-- **IP接続失敗をDNSのせいにする。** 層が異なります。先にpod IP接続を確認します。
-- **hostNetwork例外を忘れる。** nodeのnetwork namespaceを共有し、port前提が変わります。用途を限定します。
-- **層ごとの試験を省略する。** 全体を推測すると調査時間が増えます。順に確認します。
+ワーカーの設定を意図した Service 名とポートに更新します。修正後のワーカーが既知のリクエストを送ることを確認し、応答とアプリケーション記録を以前の失敗例と比較します。次の承認済みテストロールアウトで、Service アドレスが安定している間に新旧の Pod 名、UID、エンドポイントがどう変わるかを観察します。エンドポイント構成が変わった後に再検証します。古いアドレスが別 Pod へ再割り当てされ得るため、確認済みのバックエンド IP を恒久設定に残すと後から無関係なリスナーに接続する危険があります。診断メモでは現在のバックエンドアドレスに時刻とオブジェクト識別子を添えます。
 
-## 試験のポイント
+クライアントが単一の Service アドレスではなくレプリカごとのアイデンティティを必要とする場合は、公式ドキュメントにある headless Service の挙動を設計候補にします。これは別のディスカバリ契約でありバックエンドアドレスを返せます。このチケットでは Ready などの reporting API レプリカも同じリクエストを処理できるため、通常の ClusterIP Service が適しています。
 
-- flat pod networking modelを説明する。
-- pod IPとService identityの違いを区別する。
-- pod network namespaceとlocalhostの範囲を理解する。
-- 接続障害をnetwork層ごとに診断する。
-
-## まとめ
-
-- pod IPを設定へ固定する前に、現在のcluster状態を読み取ります。
-- **Modelでは全podにcluster内IPを割り当てる。** podごとにIPを持ち、pod内containerと同一nodeのagentはNATなしで通信します。
-- **Pod IPは一時的でServiceは安定する。** podを作り直すとIPが変わります。
-- **Pod network namespace内でcontainerが通信する。** podはcontainerで共有するloopbackとinterfaceを持ちます。
-- **Connectivityは層ごとに下から診断する。** pod IP障害ではCNI、route、NetworkPolicyを調べます。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+:::exam-lens テスト対象の経路に合う宛先を選ぶ
+ループバックは Pod 内接続を検証します。現在の Pod アドレスは 1 つのバックエンドを確認します。このアプリケーションでクライアントが向くべき宛先は Service 名とポートです。
+:::

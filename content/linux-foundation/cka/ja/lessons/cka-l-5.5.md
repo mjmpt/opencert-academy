@@ -1,90 +1,89 @@
 ---
 id: cka-l-5.5
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.5]
 lang: ja
-title: "Serviceとnetwork pathのtroubleshooting"
-summary: "DNS、endpoint、selector、port、kube-proxyの各層を順に調べてService障害を診断します。"
+title: "Serviceとnetworking pathのtroubleshooting"
+summary: "DNS、endpoint、selector、port、kube-proxyの層を順に辿り、Service障害を診断します。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+    title: "Debug Services (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Does the Service have any EndpointSlices?", "Does the Service work by IP?"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["targetPort", "EndpointSlices"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/endpoint-slices/
+    title: "EndpointSlices (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["publishNotReadyAddresses", "serving"]
 ---
 
-## シナリオ
+:::brief Service 名は解決できるがアプリケーションが応答しない
+reports API はローカルの readiness プローブに応答しています。別の namespace の利用者は Service マニフェスト更新後から接続失敗を受け取っています。前のリリースではコンテナの名前付きポートも変更されました。障害箇所が名前解決、バックエンド選択、バックエンド接続、Service 経由の転送のどれなのかを特定します。
+:::
 
-正常に見えるAPI Serviceにclientが接続しようとすると失敗します。podはReadyでDNSも名前を解決しますが、trafficは届きません。管理者はDNS応答、EndpointSlice、selector label、port mapping、node上のkube-proxy stateの順に調査します。Serviceのtroubleshooting手法は各lessonをつなぐnetworking competencyのまとめです。
+## 影響を受けているクライアントから問題を再現する
 
-## 押さえておく知識
-
-### Debugの順番はtrafficの層に沿う
-
-最初にDNS解決を試し、次にEndpointSlice、pod IPへの直接接続、client podからのService IP、最後に外部への経路を確認します。各層が正常なら、その下にある原因候補を除外できます。このシナリオではDNS解決とendpoint一覧、pod IPへの接続が正常ですがClusterIPだけ失敗したため、kube-proxyの設定またはService port mappingに絞り込めます。層を順番に調べれば、原因不明のservice障害を二分探索のように切り分けられます。試験simulationでは各層に障害が仕込まれ、順序だった除外が求められます。
-
-DNS、endpoint、pod IP、ClusterIP、edgeの順に調べます。層を1つずつ除外します。
-
-### Selectorとsliceがよくある見えにくい障害原因
-
-Service selectorとpod template labelが一致しないと、Deploymentが正常でもEndpointSliceは空になります。readiness failureでも一時的にsliceが空になり、似た症状が出ます。port名の不一致でも同様にtargetPortの解決ができません。管理者はnetwork pluginを調べる前に、selector labelとpod label、sliceの内容を比較します。健康そうなobjectで起きる見えにくい障害は、反証されるまではselectorの問題と考えます。training scenarioで最もよくあるService停止patternです。
-
-podがReadyなのにsliceが空なら、selectorまたはport名の不一致を疑います。
-
-### kube-proxyがforwarding stateを設定する
-
-kube-proxyはServiceとsliceを監視し、clusterの設定に応じたiptables、IPVS、nftables modeでnodeのnetworking ruleを設定します。あるnodeでproxy stateが古くなると、他nodeでは正常でも、そのnode内のClusterIP経路が壊れることがあります。node内だけで発生するService障害は、そのnodeのproxyまたはCNIを示します。API上のstateを修正した後、kube-proxy podをrestartすると古い設定が解消する場合があります。このシナリオでは複数node上でclient podを配置して試験し、node内に限られる障害と判明しました。
-
-node内だけのClusterIP障害は、そのnodeのkube-proxy stateを疑います。
-
-### 外部経路ではNodePortとload balancer層も加わる
-
-NodePortの障害ではnode firewallやport rangeの確認が加わります。LoadBalancer障害ではcloud provisioningが加わり、external IPがpendingであることが表示されます。Ingress障害では、edgeのlessonで扱うcontrollerとTLSの層が加わります。管理者は調査を始める際、どの範囲の到達性に問題があるかを特定します。内部ClusterIPは正常で外部だけ失敗するなら、edge層に絞れます。Service typeによって調査対象となる層が異なるため、incidentの初期に範囲を決めます。
-
-まず範囲を決めます。internal、NodePort、load balancerでは調べる層もprobeも異なります。
-
-検証では、実行したapplyを記憶に頼るのではなく、2つ目のcommandでcluster stateを読み返します。正常に見えるのにtrafficを受け付けないServiceの場合、kubectl getとkubectl describeでobjectを確認し、採点対象のfield、たとえばimage、replica数、ready数、endpoint、binding、conditionを調べます。APIが受け付けたからといってclusterが収束したと決めつけず、rolloutとreadinessが落ち着くまで確認します。controllerは非同期にreconcileし、試験のsnapshotはready stateを待つためです。関連objectも確認します。selectorが誤ったService、誤ったPVにbindされたPVC、誤ったpodを選択するNetworkPolicyは、applyに成功しても期待する動作になりません。performance試験ではcontrollerから見えるstateだけが証拠となり、graderが修正後の挙動をsimulateするため、timestamp付きのkubectl出力をticketに記録します。正常に見えるのにtrafficを受け付けないServiceを単一commandではなく収束の問題として扱います。API serverがmanifestを受け付けたのは開始の合図であり、完了ではありません。望ましいstateが観測可能な挙動になるまで、controller、kubelet、cloud integrationがそれぞれreconciliationを行う必要があります。objectの種類に合わせて、別の情報源を使った確認を組み立てます。DeploymentはReplicaSet数とrollout statusで収束を確認します。ServiceはService YAMLだけで判断せず、DNS応答とEndpointSliceで確かめます。storage claimはBound statusとpod mountの成功を順に確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。情報源が食い違う場合は、設定上の意図よりcontrollerから見えるruntime stateを優先し、誤った表示を生んでいるsource layerを修正します。timestamp付きcommand出力をticketに記録し、説明を聞かなくてもpeerが同じ確認を再現できるようにしてから完了を宣言します。この手順により、偶然成功したapplyを根拠ある運用に変えられます。また時間制限のあるperformance試験では、前のtaskが収束していないのに次へ進むという最も大きな失敗を防げます。時間が限られているときは、まず短時間でできるread-onlyの確認を実施し、次に時間のかかる収束の監視を行います。これにより、時間配分を決める前に部分的な進捗を証拠として残せます。
-
-## 実務での使い方
-
-層ごとの試験を順に行い、node内に限られるService障害を特定します。
-
-1. client podからService FQDNを名前解決します。
-2. EndpointSliceを一覧表示し、Ready addressとportを確認します。
-3. pod IPに直接curlし、backendが正常か確認します。
-4. 別node上のpodからClusterIPにcurlし、障害範囲を絞ります。
-5. 影響nodeのkube-proxyをrestartし、ClusterIPを再試験します。
+クライアント Pod、namespace、ノード、Service ホスト名、プロトコル、要求ポートを記録します。最初に同じ呼び出し元から確認します。管理者の端末では DNS が異なり、クラスタ IP への経路もない場合があります。別の namespace にある正常な診断 Pod でも、NetworkPolicy の扱いが違うことがあります。障害時のアイデンティティとトラフィック経路に一致する承認済みクライアントから読み取り専用チェックを実行します。API 上の Service オブジェクトを取得し、公開されているポートとアドレスを確認します。[Debug Services の手順](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/)でも `hostnames` Service を使って同じ順序で調査しています。
 
 ```bash
-kubectl exec deploy/client -- nslookup api.production.svc.cluster.local
-kubectl get endpointslices -l kubernetes.io/service-name=api -n production
-kubectl exec deploy/client -- curl -s http://10.244.2.11:8080/health
-kubectl exec deploy/client -- curl -s http://10.96.0.20/health
-kubectl get pods -n kube-system -l k8s-app=kube-proxy -o wide
+kubectl -n reports get service reports-api -o yaml
+kubectl -n clients exec report-client -- nslookup reports-api.reports.svc.cluster.local
 ```
 
-DNS lookupで名前解決の層を確認します。EndpointSlice一覧からforwarding先とportを確かめます。pod IPへの直接curlでServiceの仕組みから切り離してbackendを検証します。異なるnodeに配置したclientからClusterIPへcurlし、障害がnode単位か特定します。kube-proxy podの配置情報から、対象を絞ったrestart後の検証を計画します。
+この例ではクラスタドメインが `cluster.local` であり、クライアントイメージに `nslookup` が含まれていることを前提としています。実際のクラスタ DNS サフィックスは設定またはクライアントのリゾルバー設定から取得します。返されたアドレスを期待する Service アドレスと比較します。通常の ClusterIP Service に対する DNS 応答は名前解決の成立を示すだけで、バックエンドの Ready 状態やアプリケーション応答は別に確認する必要があります。
 
-| 層の試験 | 成功時に除外できる対象 | 失敗時に疑う対象 |
-|---|---|---|
-| DNS nslookup | 名前解決とCoreDNS | DNSまたはobject名 |
-| EndpointSlice | selectorとreadiness | labelまたはprobe |
-| Pod IPへのcurl | CNIとapplication | backendまたはnetwork path |
-| ClusterIPへのcurl | kube-proxy設定 | node proxy state |
+短縮名が失敗して完全修飾名が成功する場合は、CoreDNS を変更する前に namespace と検索リストを確認します。例ではクライアントが `clients`、Service が `reports` にあります。両 namespace から非修飾名を試すと別の Service を選ぶか異なる結果になり得ます。どちらも失敗する場合は、同じクライアントから既知の内部 DNS 名をテストし DNS 経路を調査します。
 
-## よくある落とし穴
+## selector から EndpointSlices を辿る
 
-- **理由なくServiceをrestartする。** 層を調べれば障害を絞れます。順に確認します。
-- **sliceが空なのを無視する。** Ready podがいてもendpointがないことがあります。最初にsliceを一覧表示します。
-- **client pod 1つだけで結論を出す。** node内の障害を見落とします。複数nodeから試します。
-- **internal障害に外部経路を試す。** 調査対象は障害の範囲で決まります。internalから始めます。
-- **port名の不一致を見落とす。** 名前付きportは解決が必要です。targetPortの参照を比較します。
+Service の selector は EndpointSlice controller がその Service 向けにどの Pod を対象にするかを決めます。Deployment 名と同じだろうと仮定せず、実際の selector を使います。EndpointSlice はまとめて確認します。大規模な Service、異なるアドレスファミリ、解決先 targetPort の違いによって複数の slice が存在することがあります。[公式手順の slice 照会](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/#does-the-service-have-any-endpointslices)は Service 名ラベルで絞り込みます。下の例では namespace、Service 名、ワークロードラベルだけをチケットに合わせています。
 
-## 試験のポイント
+```bash
+kubectl -n reports get pods -l app=reports-api -o wide --show-labels
+kubectl -n reports get endpointslices -l kubernetes.io/service-name=reports-api
+kubectl -n reports get endpointslices -l kubernetes.io/service-name=reports-api -o yaml
+```
 
-- Service障害を層ごとに切り分ける。
-- DNS、slice、pod IP、ClusterIPの順に確認する。
-- node内の障害をkube-proxy stateに絞る。
-- internal障害の層とexternal edge層を区別する。
+最初の照会は実際の Service が `app=reports-api` を選択する前提です。異なる場合は確認した selector を使ってください。Pod が API に表示され自身の controller のチェックを通っていても、Service にマッチしていない場合があります。slice は存在するのに利用可能なバックエンドがない場合は、マッチした Pod、readiness、ポート解決を比較します。[EndpointSlices リファレンス](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions)には serving、terminating、ready の情報が個別に説明されています。全アドレスを等しく利用可能とみなさず、対象バックエンドの条件を読みます。未準備アドレスを公開する設定の Service では、公開エンドポイントの readiness の扱いが異なります。
 
-## まとめ
+`targetPort` が文字列の場合は、選択された Pod のコンテナポート名と解決済みの slice ポートを比較します。ロールアウト中は、同じポート名でも Pod のバージョンによって異なる番号へ解決されることがあります。アプリケーションが実際に待受している番号と slice が持つ番号を照合します。`targetPort` が数値の場合は、その番号を待受ソケットおよびプロトコルと比較します。別ポートの readiness テストは成功していても、トラフィック用ソケットが間違っていることがあります。
 
-- まず正常に見えるのにtrafficを受け付けないServiceについて、変更前のcluster stateを読み取ります。
-- **Debugの順番はtrafficの層に沿う。** 最初にDNS解決を試し、次にEndpointSlice、pod IPへの直接接続、client podからのService IP、最後に外部への経路を確認します。
-- **Selectorとsliceがよくある見えにくい障害原因。** Service selectorとpod template labelが一致しないと、Deploymentが正常でもEndpointSliceは空になります。
-- **kube-proxyがforwarding stateを設定する。** kube-proxyはServiceとsliceを監視し、clusterの設定に応じたiptables、IPVS、nftables modeでnodeのnetworking ruleを設定します。
-- **外部経路ではNodePortとload balancer層も加わる。** NodePortの障害ではnode firewallやport rangeの確認が加わります。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見えるstateを証明します。
+:::predict Service はポート 80 を公開し、選択されたバックエンドはポート 8080 を報告しています。Pod IP への直接確認ではどちらのポートを使いますか。
+:::
+
+## 同じリクエストでバックエンド経路と Service 経路を比較する
+
+公式の例では Service の入り口ポートと個別バックエンドのポートをそれぞれプローブします。以下は承認済みクライアントから比較用リクエストを送る例です。例示の Pod アドレスと Service アドレスは実際の調査で得た値に置き換えます。安全なアプリケーションヘルスルートと `curl` を含むクライアントイメージを使います。
+
+```bash
+kubectl -n clients exec report-client -- curl --max-time 4 -fsS http://10.244.2.17:8080/health
+kubectl -n clients exec report-client -- curl --max-time 4 -fsS http://10.96.14.20:80/health
+kubectl -n clients exec report-client -- curl --max-time 4 -fsS http://reports-api.reports.svc.cluster.local:80/health
+```
+
+| 同じクライアントからの結果 | 次に収集する証拠 |
+|---|---|
+| DNS が失敗し Service IP は成功する | クライアントリゾルバー、DNS Service、DNS 到達性、namespace 検索設定 |
+| 適格なバックエンドが解決済みポートで失敗する | アプリケーション待受アドレス、ポート、プロトコル、承認済み Pod ネットワーク経路 |
+| バックエンド IP は成功し Service IP が失敗する | Service ポート、slice、トラフィックポリシー、クライアントノード、実際の Service 実装 |
+| 内部経路は成功し外部経路が失敗する | 外部リスナー、ヘルスチェック、クラスタ入り口までの経路 |
+
+Pod への直接リクエストは宛先アドレスを変え、Service がリマップしている場合はポートも変わります。そのため NetworkPolicy や実装固有の変換で結果が異なる場合があります。同じアプリケーションパスでテストし、プロトコル選択時は Service 固有の TLS やバーチャルホスト要件も考慮します。1 つの Pod の結果だけでクラスタ全体の結論を出さないでください。断続的な障害では、失敗したバックエンドと正常と期待されるバックエンドを比較します。
+
+リクエストがタイムアウトしたのか、接続失敗したのか、詳細付きのアプリケーションステータスを返したのかを記録します。有効な HTTP 応答があればリクエストは HTTP リスナーへ到達しています。404 はヘルスパスやバーチャルホストの誤りを、503 はバックエンドまたはプロキシの問題を示唆します。どちらの component が応答したかは応答内容とサーバー側証跡で判断します。curl の `-f` フラグは HTTP エラーを失敗扱いにするため、区別が重要な場合は実際のステータスコードを別に記録します。承認済みのヘルスエンドポイントに認証がない場合、確認できるのはヘルス経路だけです。続けて期待するアカウントとリクエスト設定で元の操作を確認します。
+
+ローリングデプロイでは、レプリカ切り替え前のサンプルが後のリクエストと同じ EndpointSlice 構成に対応しているかをメモします。1 つのバックエンドの成功は、適格な全バックエンドがマップされたポートで待受している証拠になりません。両バージョンが稼働中ならそれぞれを確認します。
+
+## 転送層の診断範囲を限定し修正を検証する
+
+Service と slice の状態を確認してから初めて転送実装を調査します。公式ガイドは kube-proxy を使うクラスタも扱っていますが、別の component で Service 転送を実装する環境もあるため、クラスタ設定で実際の実装を特定します。1 つのノードからだけ失敗する場合はクライアントの配置を確認し、アイデンティティ、DNS、ポリシー、ワークロードが同等の別ノードから許可されたチェックを繰り返します。配置依存のルーティングを意図外とみなす前に、ローカルのトラフィックポリシーを確認します。比較範囲を絞って component ステータスとログを確認します。
+
+ロールアウトで Service ポートの誤りが混入した場合は、ソースマニフェストから意図した設定を修正します。反映後の Service と関連する全 EndpointSlice が待受ポートと一致することを確認します。その後、元のクライアントから元の Service 名で失敗していたのとまったく同じリクエストを繰り返します。トラフィック分散中に問題が出た場合は複数の適格レプリカで確認します。名前解決や Pod の Ready だけでは失敗したアプリケーションリクエストの完了とはなりません。
+
+:::exam-lens Service ポートとバックエンドポートを区別する
+実際の Service と slice を確認します。影響を受けているクライアントからバックエンドと Service を別々にテストし、観測された失敗が経路のどこを指しているかを特定します。
+:::

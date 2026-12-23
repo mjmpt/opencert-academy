@@ -1,9 +1,25 @@
 ---
 id: cka-l-5.3
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.3]
 lang: zh-hans
 title: "使用 metrics 与 top 监控资源用量"
 summary: "通过 metrics server、kubectl top 和 describe 中的已分配资源信息监控节点及 Pod 用量。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+    title: "Resource metrics pipeline (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["working set", "average core usage"]
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/
+    title: "kubectl top pod (Kubernetes v1.37 CLI reference)"
+    checked: 2026-12-23
+    expect: ["--containers", "--sort-by"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+    title: "Resource Management for Pods and Containers (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["resource request", "kube-scheduler"]
 ---
 
 :::brief 节点平均用量不高，报表队列仍在增长

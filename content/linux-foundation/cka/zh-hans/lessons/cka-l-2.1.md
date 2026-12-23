@@ -1,107 +1,164 @@
 ---
 id: cka-l-2.1
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.1]
 lang: zh-hans
 title: "Deployment 与滚动更新"
-summary: "创建 Deployment，理解 ReplicaSet 管理，并以受控可用性执行滚动更新。"
+summary: "创建 Deployment，理解 ReplicaSet 管理机制，并在控制可用性的前提下执行滚动更新。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/
+    title: "kubectl rollout status command reference"
+    checked: 2026-12-23
+    expect: ["--revision", "--timeout", "--watch"]
+  - url: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+    title: "Liveness, Readiness, and Startup Probes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["readiness probe", "endpointslice"]
+  - url: https://hub.docker.com/_/nginx
+    title: "NGINX Docker Official Image"
+    checked: 2026-12-23
+    expect: ["official build of nginx", "stable-alpine"]
 ---
 
-## 场景
+:::brief 发布工单：新的 Web Pod 始终无法就绪
+团队在 `stage` 命名空间用三个副本运行一个小型内部站点。最新镜像无法启动，但流水线在 API 接纳变更后就立即将发布标记为完成。值班管理员需要在保留原有就绪副本的同时定位失败修订版。变更工单需要来自 Deployment、其 ReplicaSet 以及受影响 Pod 的证据。
+:::
 
-一次发布更新了 API 镜像，但 Pod 重启速度快于就绪速度，导致服务中断四分钟。管理员将工作负载改为使用滚动更新策略的 Deployment：新的 ReplicaSet 逐步创建 Pod，只有在替代 Pod 确认就绪后，旧 Pod 才会退出。Deployment 是默认的工作负载控制器，滚动更新也是 CKA 的核心术语。
+## 顺着 Deployment 追踪到 Pod 的所有权
 
-## 需要了解的内容
+Deployment 声明了期望副本数、Pod 模板和选择器。其控制器管理 ReplicaSet，ReplicaSet 再管理 Pod；如果某个 Pod 消失，ReplicaSet 会重建替代品。当变更修改了 Pod 模板时，Deployment 控制器会使用对应模板的 ReplicaSet 并管理从旧副本的切换。例如 `kubectl set image` 会更新 Pod 模板中的容器镜像并触发发布；而 `kubectl scale` 只修改期望副本数，不改变 Pod 模板，因此扩缩容本身不会产生新的发布修订版。
 
-### Deployment 通过 ReplicaSet 管理期望状态
+对于 `apps/v1` Deployment，选择器必须匹配 Pod 模板的标签。请选择能够标识该工作负载且跨版本保持稳定的标签，不要选中由其他控制器拥有的 Pod。即使其他环境中也存在同名 Deployment，也务必在目标命名空间执行命令。修改镜像之前，先确认当前激活的命名空间、kubeconfig context 以及 Deployment 当前的镜像与就绪状态。
 
-Deployment 声明副本数、Pod 模板和 selector。Deployment controller 会创建管理匹配 Pod 的 ReplicaSet，并自动替换故障 Pod。ReplicaSet 会持续确保 Pod 数量符合要求。Status 记录已更新副本、可用副本和进度 condition。编辑 Deployment 模板会触发 rollout：使用新模板的 ReplicaSet 开始创建 Pod，旧 ReplicaSet 则缩容。历史记录会保存各次 rollout revision。这种控制器层级让 Deployment 操作采用声明式方式：更改模板，然后由控制器协调实际状态。
+## 设置发布限制并让就绪状态可观测
 
-Deployment 管理 ReplicaSet，ReplicaSet 管理 Pod。修改模板后，由控制器完成协调。
-
-### 滚动更新策略平衡可用性和速度
-
-RollingUpdate 策略会根据 maxSurge 和 maxUnavailable 同时调整新旧 ReplicaSet 的规模。这两个字段可以使用百分比或绝对数量。默认 maxSurge 为 25%，maxUnavailable 也是 25%，取整方向按规则处理。将 maxUnavailable 设为零可保证 rollout 期间保持可用性，但速度较慢。Recreate 策略会先终止所有旧 Pod，适合新旧版本不能同时运行的工作负载。场景中的 API 使用 maxUnavailable 0 和 maxSurge 1，确保工作时间内每次 rollout 都不会造成停机。
-
-百分比的取整方向不完全相同。要熟悉 surge 和 unavailable 默认值。
-
-### Readiness 决定新 Pod 何时可用
-
-新 Pod 只有通过 readiness probe 并更新 endpoint 后，才计入可用数量。随着新 Pod 就绪，rollout 会逐步调整 ReplicaSet 副本数。`kubectl rollout status` 可监视进度；若无法收敛，则会超时。Progress deadline seconds 可使停滞的 rollout 标记失败，让发布流水线及时发现。排查停滞时，要查看 Deployment condition 和 Pod probe 故障。场景中的中断源于新 Pod 就绪前旧 Pod 已被终止。正确设置策略字段可以防止此类问题。
-
-停滞的 rollout 会指出 probe 故障。强制调整 deadline 前，先查看 condition。
-
-### 扩缩容和模板变更是不同操作
-
-`kubectl scale` 可更改副本数而不修改模板。`kubectl set image` 会更改模板并启动 rollout。编辑 Deployment YAML 可以同时表达两类变更。考试任务可能组合操作：扩到三个副本，更新镜像，设置策略字段，并验证就绪副本。要清楚每项配置属于哪个字段，例如策略位于 spec.strategy，模板位于 spec.template，这样 apply 才不会失败。管理员在每一步后都通过 rollout history 和 status 检查结果，不假设 apply 返回就代表工作完成，因为控制器会异步收敛。
-
-扩缩容、镜像和策略是三种不同字段，作用也不同。分别验证。
-
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。API 无停机发布后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
-
-把 API 无停机发布视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-将独立 Pod 工作负载转换为支持零停机滚动更新的 Deployment。
-
-1. 创建 Deployment，设置 replicas、selector、模板和滚动策略字段。
-2. 应用配置，并观察 ReplicaSet 和 Pod 达到就绪状态。
-3. 更新镜像，通过 rollout status 观察 surge 行为。
-4. 扩缩 Deployment，并确认 Pod 数量随之改变。
-5. 记录 rollout history revision，供发布审计。
+[Kubernetes v1.37 Deployment 文档](https://v1-37.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/)使用 NGINX Deployment 演示控制器如何创建 ReplicaSet 并执行滚动更新。下方示例改用 NGINX 官方镜像的 `stable-alpine` 标签用于可丢弃的测试集群，配置三个副本、显式发布限制以及 HTTP readiness 检查。真实部署应使用固定的获准镜像摘要（digest），避免标签在环境之间漂移。
 
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: api
-  labels: {app: api}
+  name: rollout-demo
+  namespace: stage
 spec:
   replicas: 3
+  minReadySeconds: 5
+  progressDeadlineSeconds: 120
   strategy:
     type: RollingUpdate
-    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
-    matchLabels: {app: api}
+    matchLabels:
+      app: rollout-demo
   template:
     metadata:
-      labels: {app: api}
+      labels:
+        app: rollout-demo
     spec:
       containers:
-      - name: api
-        image: registry.example.com/api:v2
-        ports: [{containerPort: 8080}]
+        - name: web
+          image: nginx:stable-alpine
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 5
 ```
 
-Deployment 声明三个副本，并采用额外增加一个 Pod、始终保持目标可用性的滚动策略。Selector 必须与模板标签匹配，这是控制器要求的不变量。修改模板中的镜像会启动 rollout，readiness 决定旧 Pod 何时终止。Rollout status 和 history 可以证明协调完成并保存 revision。
+仅在已存在 `stage` 命名空间的获准沙盒中应用本示例。该清单只创建 Deployment，不会将 Service 暴露到集群外部。示例中 `maxSurge: 1` 允许控制器在发布期间额外申请第四个副本，`maxUnavailable: 0` 则防止发布过程有意将可用副本数降到三个以下。因此集群需要有空闲调度容量，且正在终止的 Pod 在退出完成前仍可能占用资源。节点故障、错误的就绪探针或路由问题依然可能引发服务中断，因此应通过应用级检查验证实际可用性。
 
-| 字段 | 控制内容 | 默认行为 |
+| 设置 | 运维人员控制的维度 | 在本例中的效果 |
 |---|---|---|
-| maxSurge | rollout 期间额外 Pod 数 | 高于目标数量 25% |
-| maxUnavailable | 允许不可用的 Pod 数 | 低于目标数量 25% |
-| replicas | 目标 Pod 数 | 控制器持续维持该值 |
-| strategy.type | RollingUpdate 或 Recreate | 默认 RollingUpdate |
+| `maxSurge` | 滚动更新期间额外申请的副本数 | 三个旧副本保持可用时，新 ReplicaSet 可先启动一个替代副本 |
+| `maxUnavailable` | 发布期间最多允许减少多少可用副本 | 替换旧副本期间不允许降低可用数 |
+| `minReadySeconds` | Pod 必须持续就绪多久才算可用 | Pod 需持续就绪 5 秒 |
+| `progressDeadlineSeconds` | 控制器多久后报告发布进度停滞 | 若在配置间隔内没有进展，Deployment 会报告 `ProgressDeadlineExceeded` |
 
-## 常见错误
+使用百分比时，Kubernetes 会对 `maxSurge` 向上取整，对 `maxUnavailable` 向下取整，两者默认值均为 25%。对于三个期望副本，25% 会分别取整为 1 个激增副本和 0 个不可用副本。整数设置则不随副本数变化。如果工作负载不能容忍新旧 Pod 版本同时运行且服务允许计划中断，可使用 `Recreate`。变更工单应依据应用兼容性和容量选择策略。
 
-- **随意设置 maxUnavailable。** Rollout 时可能意外停机。明确指定可用性要求。
-- **Selector 和模板标签不匹配。** Deployment 会拒绝配置或留下孤立 Pod。标签必须一致。
-- **认为 apply 成功就代表已经收敛。** Rollout 是异步完成的。观察 rollout status。
-- **直接编辑 Pod。** 控制器会重新创建模板中的状态。修改 Deployment 模板。
-- **忽视进度 deadline。** 停滞的 rollout 可能让流水线长期挂起。尽早检查 condition。
+## 根据证据诊断停滞的发布
 
-## 考试重点
+[上游发布示例](https://v1-37.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/#failed-deployment)演示了选择集群无法拉取的镜像标签后发布卡住的场景。下方浏览器实验对 `rollout-demo` 执行相同的诊断步骤并返回模拟输出，不会连接真实集群或修改资源。先检查状态，区分新旧 ReplicaSet，再通过 Pod 事件区分镜像拉取故障与就绪探针失败。
 
-- 创建 Deployment，并理解其对 ReplicaSet 的管理。
-- 有意识地配置滚动更新策略字段。
-- 扩缩 Deployment，并通过模板更新镜像。
-- 变更后验证 rollout status 和 history。
+```oca-lab
+{
+  "id": "cka-l-2-1-rollout-evidence",
+  "type": "terminal",
+  "title": "在 stage 命名空间诊断镜像发布故障",
+  "prompt": "检查发布状态、列出匹配的 ReplicaSet 并查看失败的 Pod。三条命令均使用 stage 命名空间。",
+  "trademark": "基于 Kubernetes 官方文档的浏览器模拟。Kubernetes 是 The Linux Foundation 的商标。OpenCert Academy 与 The Linux Foundation 无隶属关系。",
+  "promptText": "stage-admin$",
+  "hostTitle": "Kubernetes 发布实验",
+  "envBadge": "kubectl v1.37 模拟",
+  "welcome": "模拟的 stage 命名空间。rollout-demo Deployment 仍有三个原有就绪副本，但一个新 Pod 无法拉取镜像。可点击提示查看本练习支持的确切命令。",
+  "helpText": "本控制台支持任务提示中展示的 stage 命名空间 rollout status、get rs 和 describe pod 命令。",
+  "commands": {
+    "kubectl -n stage rollout status deployment/rollout-demo --timeout=10s": "Waiting for deployment \"rollout-demo\" rollout to finish: 1 out of 3 new replicas have been updated...\nerror: timed out waiting for the condition",
+    "kubectl -n stage get rs -l app=rollout-demo": "NAME                      DESIRED   CURRENT   READY   AGE\nrollout-demo-67d56f9bdc   3         3         3       22m\nrollout-demo-bf85b58fd    1         1         0       58s",
+    "kubectl -n stage describe pod rollout-demo-bf85b58fd-cm4lg": "Name: rollout-demo-bf85b58fd-cm4lg\nNamespace: stage\nControlled By: ReplicaSet/rollout-demo-bf85b58fd\nContainers:\n  web:\n    Image: nginx:invalid-training-tag\n    State: Waiting\n      Reason: ImagePullBackOff\nEvents:\n  Warning  Failed   kubelet  Error: ErrImagePull\n  Normal   BackOff  kubelet  Back-off pulling image \"nginx:invalid-training-tag\""
+  },
+  "tasks": [
+    {
+      "id": "watch",
+      "prompt": "使用 10 秒客户端超时检查 stage 中 Deployment 的发布状态。",
+      "hint": "kubectl -n stage rollout status deployment/rollout-demo --timeout=10s",
+      "accept": ["^kubectl -n stage rollout status deployment/rollout-demo --timeout=10s$"],
+      "success": "监视在 Deployment 完成前超时结束，旧 Pod 仍可能保持健康。"
+    },
+    {
+      "id": "replicasets",
+      "prompt": "列出 stage 中带有 app=rollout-demo 标签的 ReplicaSet。",
+      "hint": "kubectl -n stage get rs -l app=rollout-demo",
+      "accept": ["^kubectl -n stage get rs -l app=rollout-demo$"],
+      "success": "旧 ReplicaSet 有三个就绪 Pod，新 ReplicaSet 有一个 Pod 且就绪数为零。"
+    },
+    {
+      "id": "pod-events",
+      "prompt": "查看 stage 中新 Pod rollout-demo-bf85b58fd-cm4lg 的 describe 详情。",
+      "hint": "kubectl -n stage describe pod rollout-demo-bf85b58fd-cm4lg",
+      "accept": ["^kubectl -n stage describe pod rollout-demo-bf85b58fd-cm4lg$"],
+      "success": "Pod 卡在镜像拉取阶段。修改就绪探针前先检查镜像标签与仓库访问权限。"
+    }
+  ]
+}
+```
 
-## 小结
+在控制台中，`kubectl rollout status --timeout=10s` 只限定客户端的等待时间，不会设置 Deployment 的 progress deadline，也不会撤销更新。达到 progress deadline 的 Deployment 会报告一个状态条件供发布系统处置，Kubernetes 会继续调谐且不会自动回滚到旧修订版。决定修复镜像还是回滚之前，先检查最新的 Deployment 条件与 Pod 事件。
 
-- 执行 API 无停机发布前，先读取当前集群状态，再做变更。
-- **Deployment 通过 ReplicaSet 管理期望状态：** Deployment 声明副本数、Pod 模板和 selector。
-- **滚动更新策略平衡可用性和速度：** RollingUpdate 会根据 maxSurge 和 maxUnavailable 同时调整新旧 ReplicaSet 的规模，字段可使用百分比或绝对数量。
-- **Readiness 决定新 Pod 何时可用：** 新 Pod 通过 readiness probe 且 endpoint 更新后，才会计入可用数量。
-- **扩缩容和模板变更是不同操作：** kubectl scale 更改副本数，不会修改模板。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+查看实际 Pod 状态。处于 `ImagePullBackOff` 的 Pod 尚未成功拉取镜像，修改 HTTP readiness 探针没有任何帮助。已经运行但持续未就绪的 Pod 则指向另一层：检查探针路径与端口、应用日志以及健康检查响应。`kubectl describe` 提供 kubelet 证据，`kubectl rollout status` 汇总 Deployment 状态，变更前应将两者对照查看。
+
+:::predict 一个 Deployment 的期望副本数为 3。旧 ReplicaSet 仍有 3 个就绪 Pod，新 ReplicaSet 有 1 个处于 `ImagePullBackOff` 的 Pod。在 `maxUnavailable: 0` 时，为什么发布不会继续推进？
+新 Pod 无法变为可用状态。此时缩减旧 ReplicaSet 会使可用副本数低于 3，因此滚动更新不会主动移除旧的就绪 Pod。
+:::
+
+## 验证恢复并记录正确的修订版
+
+在目标命名空间修正镜像后，持续监视新发布直至完成。重新读取当前状态，确认三个副本都已更新且可用。检查活跃 ReplicaSet 并确认它拥有预期 Pod。如果 Deployment 后方接入了 Service，还需验证 EndpointSlices 并通过真实路径发出应用级请求，因为即使 Service 选择器有误，Deployment 仍可能显示可用。将镜像、修订版、验证结果与更新命令一并记录。
+
+在沙盒测试完成后，使用与 Deployment 相同的标签选择器查看哪些 Pod 支撑着新 ReplicaSet。用 `kubectl rollout history` 确认镜像修正生成了新修订版。历史记录证明模板发生了变化，发布状态与当前副本数则表明该修订版是否完成替换。若可能有其他运维人员并发发布，status 命令通常跟踪最新修订版；工单需要观测指定版本时使用 `--revision`，若被后续发布覆盖则会报错。
+
+```bash
+kubectl -n stage rollout history deployment/rollout-demo
+kubectl -n stage rollout status deployment/rollout-demo --timeout=2m
+kubectl -n stage get deployment rollout-demo
+kubectl -n stage get pods -l app=rollout-demo
+```
+
+如果状态成功但请求仍失败，应检查 Service 和应用。切勿仅凭副本数宣布服务恢复。记录发出的请求以及发起测试的网络位置，以便其他运维人员复现。
+
+:::exam-lens 根据证据区分操作类型
+修改 Pod 模板会触发发布，扩缩容则只改变期望数量。如果考试任务同时包含两者，请应用全部指定变更并通过实时读取验证镜像、副本数、就绪状态与命名空间。直接编辑受管 Pod 之前先确认其所有者。
+:::

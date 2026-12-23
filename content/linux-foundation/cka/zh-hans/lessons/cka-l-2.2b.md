@@ -1,91 +1,107 @@
 ---
 id: cka-l-2.2b
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.2]
 lang: zh-hans
-title: "Secret：安全处理工作负载敏感数据"
-summary: "按类型创建和使用 Secret，了解 RBAC 与加密的保护作用，并避免泄露值。"
+title: "Secret：处理敏感工作负载数据"
+summary: "按类型创建和使用 Secret，结合 RBAC 与加密意识加以保护，并避免泄露敏感值。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/configuration/secret/
+    title: "Secrets (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["unencrypted", "subPath", "imagePullSecrets"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/
+    title: "Distribute credentials securely using Secrets (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["secretKeyRef", "defaultMode"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kubectl/
+    title: "Managing Secrets using kubectl (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["--from-file", "create secret generic"]
 ---
 
-## 场景
+:::brief 凭据轮换：工作进程仍在使用旧版本
+一个报表工作进程从 Kubernetes Secret 读取凭据。凭据负责人在变更窗口前替换了值，但工作进程仍认证失败。事件记录需要证明工作进程引用了正确的对象与键、使用了替换后的值并恢复了访问。凭据本身不得出现在工单、终端记录或代码仓库中。
+:::
 
-应用需要数据库凭据和 TLS 私钥。一名开发人员将两者写入 ConfigMap 并提交到 Git，一天内审计便发现了问题。管理员把值迁移到 Secret，仅挂载给需要它们的工作负载，限制 RBAC 读取，并轮换已暴露的凭据。CKA 场景会考查 Secret 处理规范，包括排障时也绝不输出实际值。
+## 选择合适的对象并限制使用范围
 
-## 需要了解的内容
+Secret 将敏感工作负载数据保存在独立的 Kubernetes API 对象中。应用专属值使用 Opaque Secret，仓库认证使用 `kubernetes.io/dockerconfigjson`，组件需要标准 TLS 证书和私钥字段时使用 `kubernetes.io/tls`。所选类型让 Kubernetes 或消费组件知道如何解释这些键，但它本身既不赋予工作负载访问权，也无法防止已有读权限的用户读取该 API 对象。
 
-### Secret 使用 Base64 编码保存敏感数据
+清单中 `data` 字段的值是 base64 编码，仅用于传输表示，因此编码后的值同样应视为敏感数据。`stringData` 允许提交明文字符串，但会把未编码值留在承载清单的文件或流水线载荷中。如果包含真实值，两种形式都不应提交进仓库。Kubernetes 支持为存储的 API 数据配置静态加密，请与集群负责人核实该配置，并在各命名空间围绕 Secret 访问设置最小权限 RBAC。存储保护与 API 授权同等重要，因为工作负载启动时仍需拿到可用凭据。
 
-Secret 数据在 YAML 中使用 Base64 编码，便于传输，但编码不等于加密。类型包括保存通用值的 Opaque、保存证书和密钥对的 kubernetes.io/tls、保存仓库凭据的 kubernetes.io/dockerconfigjson，以及 service account token。kubectl create secret 支持从字面值、文件和 Docker registry 信息创建。StringData 可在 apply 文件中直接写明文，存储时再编码。场景中团队从证书和密钥文件创建 TLS Secret，并用 Opaque Secret 保存数据库凭据。无论是否编码，审计工具都会把提交到 Git 的 Secret 视为安全事件。
+| 需求 | 引用或控制方式 | 运维影响 |
+|---|---|---|
+| 启动时向应用传入单个键 | `env[].valueFrom.secretKeyRef` | 注入更新后的环境变量值必须替换 Pod |
+| 将单个键暴露为文件 | `volumes[].secret.items` 与只读挂载 | 文件投影可刷新，但进程必须重新打开或重读 |
+| 为 kubelet 提供拉取镜像的仓库凭据 | `imagePullSecrets` | 与运行中容器内的应用认证相互独立 |
+| 避免不必要的直接 API 读取 | 命名空间 RBAC 与工作负载隔离 | 仅消费投影卷的应用不需要 Secret 的 `get` 权限 |
 
-Base64 是编码，不是保护。Secret YAML 必须按敏感材料处理。
+除了谁能直接读取 Secret，还要审查谁能在命名空间内创建或修改 Pod。能够创建任意工作负载的运维人员对命名空间资源拥有较大访问权限。只给工作负载所需凭据，且只挂载到使用它的容器，辅助容器和调试访问也纳入同一审查范围。只读挂载控制的是写入，并不能阻止有权在容器内执行命令的人读取容器用户可访问的文件。
 
-### 使用方式与 ConfigMap 类似
+## 在不暴露敏感值的前提下改写官方文件示例
 
-Secret 可以挂载为容器文件，或注入环境变量，更新语义也相同：卷文件会实时更新，环境变量在容器启动时固定。挂载的 Secret 文件默认使用受限权限。Service account image pull secret 可在 Pod 级别提供镜像仓库凭据。TLS Secret 可通过名称引用，用于 Ingress TLS 终止。场景中管理员只把 TLS Secret 挂载给 ingress controller Pod，应用 Pod 完全不接触凭据。减少暴露面是设计选择，应只把每个 Secret 提供给确实需要它的使用方。
-
-只把 Secret 挂载给指定使用方。暴露面取决于设计。
-
-### RBAC 和 etcd 加密可限制风险
-
-在没有 resourceNames 等限制规则时，只要获得某命名空间中 get secrets 权限，就能读取其中所有 Secret。因此 RBAC 设计必须严格限制 Secret 读取。较重要的集群可使用 KMS provider 进行 etcd 静态数据加密。轮换时要更新 Secret、滚动重启使用方，并在凭据签发方撤销已经暴露的凭据。场景中的 Git 泄露要求直接在数据库端轮换密码，因为删除 ConfigMap 并不会从 Git 历史移除泄露内容。Secret 事故本质上是身份安全事故，不是 YAML 事故。
-
-对 Secret 的 RBAC 读取应采用最严格的规则。
-
-### 排障时不要输出 Secret 值
-
-有授权的用户运行 kubectl get secret -o yaml 可以看到编码值，但一条命令就能解码，因此必须谨慎处理输出。考试环境可能只检查 Secret 是否存在和使用方行为，不要求查看实际值。kubectl describe pod 会显示 Secret 引用名称，足以验证结构。管理员可以通过列出容器文件检查挂载，而不要在工单中 cat 私钥。安全事件处理规范不允许把 Secret 值写入聊天、工单或录屏。知道哪些内容不该输出，是专业 CKA 操作习惯。
-
-通过引用结构验证 Secret。值不要出现在工单或有记录的终端输出中。
-
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。移除 Git 中已提交凭据后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
-
-把 Git 中已提交的凭据泄露视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-用 Secret 替换已提交的凭据，并轮换已暴露的值。
-
-1. 从受保护的文件创建 Opaque 和 TLS Secret。db-password 只应包含所需字节，末尾不能有换行，不要将值提交到 Git。
-2. 只在 ingress controller Pod 中挂载 TLS Secret。
-3. 将数据库凭据作为环境变量注入应用 Pod。
-4. 使用 resourceNames 规则限制 RBAC 对 Secret 的读取。
-5. 在签发方轮换已暴露凭据，并滚动重启使用方。
+Kubernetes [kubectl Secret 指南](https://v1-37.docs.kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kubectl/#create-a-secret)演示了从文件创建 Secret，[安全凭据教程](https://v1-37.docs.kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/#set-posix-permissions-for-secret-keys)演示了投影 Secret 卷。下方示例针对训练工作负载更改了命名空间、对象名称和键名。请使用获准凭据渠道提供的临时文件，并在获准沙盒中已存在的 `stage` 命名空间运行，切勿将真实凭据复制到示例文件。
 
 ```bash
-kubectl create secret tls web-tls --cert=tls.crt --key=tls.key -n production
-kubectl create secret generic db-creds --from-file=password=./db-password -n production
-kubectl get secret web-tls -n production
-kubectl describe pod -l app=ingress -n production | grep -i secret
+kubectl -n stage create secret generic report-credentials \
+  --from-file=api-token=/path/to/training-token
+kubectl -n stage describe secret report-credentials
 ```
 
-从文件创建 Secret 可避免把值写进 shell history 和清单。TLS 类型会将证书和密钥放到 ingress 预期的键名下。Describe 输出可验证引用关系，而不打印值。限制 RBAC 并在签发方轮换凭据，才能处理原始 Git 提交造成的泄露，仅删除对象并不能撤销已泄露凭据。
+无论源文件基名如何，`--from-file` 参数都会将其赋给键 `api-token`。命令返回创建结果，随后的 `describe` 仅列出标签、注解、类型及数据键名与长度。避免添加敏感注解。常规排查中不要以 YAML 或 JSON 形式请求完整对象。检查键名与长度只能说明键存在，不能证明消费进程已认证成功。
 
-| 类型 | 用途 | 键的要求 |
-|---|---|---|
-| Opaque | 通用凭据 | 任意键名 |
-| kubernetes.io/tls | 证书和密钥对 | tls.crt 和 tls.key |
-| dockerconfigjson | 镜像拉取凭据 | registry server 条目 |
-| Service account token | API 身份验证 | 由系统管理的 token 类型 |
+下方测试 Pod 仅确认预期文件可读。官方示例在 YAML 中使用八进制文件模式，本示例改用与八进制 `0400` 权限位相同的十进制 `256`，并在沙盒中以文件所有者身份运行临时 shell。在真实部署中，请选择与获准运行身份匹配的权限和属主；即使挂载路径正确，以不同 UID 运行的读者仍可能无法读取。
 
-## 常见错误
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: report-secret-check
+  namespace: stage
+spec:
+  restartPolicy: Never
+  containers:
+    - name: check
+      image: registry.k8s.io/busybox:1.27.2
+      command: ["/bin/sh", "-c", "test -r /var/run/report-auth/token && echo mounted"]
+      volumeMounts:
+        - name: credentials
+          mountPath: /var/run/report-auth
+          readOnly: true
+  volumes:
+    - name: credentials
+      secret:
+        secretName: report-credentials
+        defaultMode: 256
+        items:
+          - key: api-token
+            path: token
+```
 
-- **将 Secret 提交到 Git。** 编码无法保护历史。泄露后要在签发方轮换凭据。
-- **在工单中打印值。** 编码后的 Secret 仍可随处解码。只引用名称。
-- **对所有人开放 get secrets。** 命名空间读取者可收集全部凭据。使用 resourceNames 限制。
-- **到处挂载 Secret。** 每个使用方都会扩大暴露面。尽可能缩小挂载范围。
-- **期待环境变量中的 Secret 实时更新。** 容器启动时值已固定。轮换后滚动重启 Pod。
+将清单保存为 `report-secret-check.yaml`，应用后仅检查测试结果。该 Pod 在启动时验证可读性后立即退出，不会报告后续轮换事件。
 
-## 考试重点
+```bash
+kubectl apply -f report-secret-check.yaml
+kubectl -n stage get pod report-secret-check
+kubectl -n stage logs pod/report-secret-check
+```
 
-- 根据类型从字面值和文件创建 Secret。
-- 只将 Secret 挂载或注入给指定使用方。
-- 使用 RBAC resourceNames 限制 Secret 读取。
-- 在凭据签发方轮换已暴露凭据，而不只是更新集群中的 Secret。
+## 通过常规应用请求确认轮换生效
 
-## 小结
+已挂载 Secret 更新后，常规卷投影会最终刷新，但单文件 `subPath` 挂载不会接收此类更新。将文件读入内存的运行中进程在重载前可能仍保留旧凭据。如果容器使用环境变量引用，则必须替换 Pod 才能注入新值。选择修复动作前先核实投递方式。协调轮换时，先让上游服务接受新值，再切换消费方、测试认证成功，最后按提供商流程吊销旧值。
 
-- 处理 Git 中已提交的凭据前，先读取当前集群状态，再做变更。
-- **Secret 使用 Base64 编码保存敏感数据：** YAML 中的数据经 Base64 编码便于传输，但编码不是加密。
-- **使用方式与 ConfigMap 类似：** Secret 可挂载为容器文件或注入环境变量；卷文件会更新，环境变量则在容器启动时固定。
-- **RBAC 和 etcd 加密可限制风险：** 没有 resourceNames 等限制时，拥有命名空间 get secrets 权限的人可读取该范围内所有 Secret。
-- **排障时不要输出 Secret 值：** kubectl get secret -o yaml 会显示编码值，且解码很容易，因此必须妥善处理命令输出。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+如果容器无法启动，查看 Pod 事件。默认引用为必选，Secret 缺失或键名不匹配会阻止启动。镜像仓库认证失败通常与镜像拉取凭据有关，发生在应用启动前。容器运行后若文件缺失或不可读，检查所选键、目录路径和运行身份。应用认证还取决于上游服务中凭据是否处于激活状态。调用上游服务的获准健康检查可以区分挂载正常与认证正常。
+
+:::predict 常规 Secret 卷已经包含了轮换后的值，但工作进程只在启动时读取凭据。工作进程是否已切换？
+不一定。卷投影与进程是分开的。请使用应用的重载流程或替换其 Pod，然后在不记录敏感值的前提下验证认证。
+:::
+
+将认证失败报告视为症状证据，而不是 Kubernetes 移除了权限的证据。先从 Pod 模板引用和当前 Secret 元数据查起，对比 Pod 创建时间与轮换窗口，核实进程读取的是文件还是环境变量。如果上游认证测试仅在重启单个新副本后才成功，先将该副本与仍在失败的副本对比再滚动更新其余副本。这样可以在不记录 Secret 或放大权限的情况下定位启动缓存问题。
+
+如果部署方式采用新的 Secret 名称，请在同一变更窗口内更新 Pod 模板引用，并记录所选名称或外部版本标识。删除旧对象前需确认哪些进程仍在引用它以及是否仍需保留回滚能力。不要把完整 Secret 对象复制到故障附件来证明新版本存在，时间戳、获准版本标识和成功的服务请求记录已经足够。
+
+:::exam-lens 在不读出凭据值的前提下验证引用和结果
+确认 Secret 类型、名称、键和命名空间。根据工作负载接口选择文件引用或环境变量引用，并通过事件或常规应用操作确认结果。
+:::

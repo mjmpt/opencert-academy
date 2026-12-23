@@ -1,91 +1,124 @@
 ---
 id: cka-l-3.3b
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.3]
 lang: ja
-title: "Endpoint、headless Service、Service DNS discovery"
-summary: "Endpoint object、headless Service discovery、EndpointSlice、ServiceのDNS命名を理解します。"
+title: "Endpoint、headless Service、Service DNSディスカバリ"
+summary: "EndpointSlices、readiness条件、通常またはheadless ServiceのDNSレコードを使ってServiceディスカバリを診断します。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/endpoint-slices/
+    title: "EndpointSlices (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["kubernetes.io/service-name", "publishNotReadyAddresses"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/dns-pod-service/
+    title: "DNS for Services and Pods (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Headless Services", "SRV Records"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+    title: "StatefulSets (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["responsible for the network identity of the Pods", "serviceName"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/
+    title: "Debugging DNS Resolution (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["nslookup kubernetes.default"]
 ---
 
-## シナリオ
+:::brief Service 名は解決できるが移行がまだ失敗している
+ledger チームはサーバーへの到達手段を 2 つ必要としています。リーダーは安定した Service 名を使います。ピアを認識するメンテナンスジョブは個別の StatefulSet Pod を発見する必要があります。ロールアウト後、リーダーは通常通り名前解決できるのに断続的なエラーを受け取り、メンテナンスジョブは起動途中のピアが見えると期待していました。DNS 応答をバックエンドの readiness やアプリケーション状態とは別に調査します。
+:::
 
-StatefulSet clientはleaderへ接続するため、どのpodがあるか発見できません。別のServiceではready podが一覧に出るのにconnection refusedとなります。Endpointの仕組みでどちらも説明できます。headless ServiceはpodごとのDNS recordを公開し、EndpointSliceはすべてのService背後にあるready addressを記録します。Service discoveryの知識があれば、推測ではなく状態を調査できます。
+## DNS を変更する前に EndpointSlices を読む
 
-## 押さえておく知識
+セレクター付きの Service には Kubernetes が管理する EndpointSlices があります。各 slice はバックエンドアドレスと共有されるポート情報を記述します。新規トラフィックを受け取るべきでない状態でもバックエンドがオブジェクト内に現れることがあります。条件を読み、選択された Pod とアドレスを照合します。デュアルスタック Service では IPv4 と IPv6 の両方の slice が存在し得ます。名前付き `targetPort` はワークロードのリビジョン間で別番号に解決され得るため、単一アドレスファミリのクラスタでも複数の slice が存在する場合があります。
 
-### Endpointにはready podのaddressが登録される
+| エンドポイント項目 | 表す内容 | 次の確認 |
+|---|---|---|
+| `addresses` | バックエンドのアドレス | Pod の識別子、namespace、期待するアドレスファミリ |
+| `ports` | slice 内エントリが共有するポート名、番号、プロトコル | コンテナプロセスと Service の `targetPort` |
+| `conditions.serving` | 現在のサービス提供可能性 | Pod の readiness と失敗した具体的なチェック |
+| `conditions.terminating` | エンドポイントが削除処理中であること | Pod 削除と接続ドレイン状態 |
+| `conditions.ready` | 通常は serving かつ terminating 外であること | readiness 公開を変更する Service 設定の有無 |
 
-endpoints controllerはService selectorに一致しreadinessを通過したpodのIPとportをEndpoint objectへ登録します。現行clusterではEndpointSliceが利用されます。kube-proxyはsliceを使ってtraffic転送を構成します。Service YAMLが正しくてもendpointが空ならtraffic経路はありません。readiness、terminating状態、port nameはいずれもslice内容に影響します。事例のconnection refusedはselectorではなく、readiness probe failureによりendpointが空になったことが原因でした。Service incidentではDNSの次にendpointを一覧します。
+Pod をバックエンドとするエンドポイントでは、`serving` が Pod の Ready 条件を反映し、`terminating` は Pod に削除タイムスタンプがあることを示します。プロキシは通常 terminating エンドポイントを避けますが、利用可能な全エンドポイントが terminating の場合は serving かつ terminating なものを使うことがあります。`ready` 条件は通常 serving と terminating を組み合わせた値です。`publishNotReadyAddresses: true` を設定した Service は重要な例外で、Pod が Ready になる前でも `ready: true` を示し得ます。これは起動中の Pod 群が互いにピアを見つける必要がある場合に役立ちます。アプリケーションのディスカバリプロトコルと照らして評価し、メンテナンスジョブのためだけに一般のリーダー Service を変更しないでください。
 
-Endpointが空なら経路はありません。endpointを作るのはreadinessで、Deploymentではありません。
+ClusterIP への到達や DNS 応答の成功だけで、Service に Ready バックエンドがあるとは言えません。反対に、ledger プロセスが独自にリーダーを選出している場合、Kubernetes が Ready と報告してもどの Pod がリーダーかは分かりません。グループメンバーシップやリーダー状態はアプリケーションに問い合わせます。Service セレクターの変更は、どの名前がリーダーかという推測ではなく、ワークロードのラベルと本来の役割に基づいて判断します。
 
-### Headless Serviceはpod単位のDNSを公開する
+## 仮想 IP と headless によるピアディスカバリを比較する
 
-clusterIPをNoneにしたServiceはheadlessです。virtual IPはなく、DNSはすべてのendpoint A recordを返します。StatefulSetではpodにpodname.service.namespace.svc.cluster.local形式の安定hostnameを割り当て、peer discoveryにheadless Serviceを使います。clientはDNS queryで全pod addressを取得し、自分で接続先を選びます。事例のdatabase peerはheadless recordとapplication election logicでleaderを見つけます。headless discoveryはstateful coordinationやclient側load balancingに適します。
+以下の headless Service は [Kubernetes StatefulSet 例](https://v1-37.docs.kubernetes.io/docs/concepts/workloads/controllers/statefulset/#components)の Service を応用したものです。名前とラベルはこのチケット用です。同一 namespace に `spec.serviceName: ledger-peers` を持ち、一致する Pod テンプレートラベルと 8080 番で `peer` という名前付きポートで待受するコンテナを持つ `ledger` という StatefulSet が前提です。namespace と StatefulSet は事前準備が必要です。headless Service は仮想 ClusterIP を割り当てないため、クライアントはエンドポイントを直接発見できます。
 
-Headless ServiceのDNS responseはpod一覧です。stateful peerの発見に使います。
-
-### Service DNS名を正確に使う
-
-完全修飾名はservice.namespace.svc.cluster.local形式です。同じnamespaceのclientはsearch domainにより短縮名を使えます。named portにはSRV recordが使われます。DNS TTLやcacheによってendpoint更新時に古い応答が数秒残る場合があります。CoreDNSはcluster stateのwatch結果からrecordを提供します。短縮名はnamespaceが違うと失敗し、FQDNなら動くことがあります。障害時、管理者はまずFQDNを試し、search domainに関する推測を避けます。
-
-まず完全修飾名を試します。search domainによる曖昧さを除けます。
-
-### EndpointSliceで大規模fleetのdiscoveryを分割する
-
-EndpointSliceはひとつのServiceのendpoint addressを複数objectに分割します。大規模fleetで単一Endpoints objectが大きくなり、etcdへ負荷を与える問題を抑えます。sliceごとのtopology情報はtopology-aware routing hintにも使われます。kube-proxyはsliceを直接読みます。試験範囲ではsliceはEndpointの実装詳細ですが、kubectl get endpointslicesで確認できます。事例ではnode drain中にzoneごとのready addressを調べます。規模が大きくなればdiscovery内部も確認対象になります。
-
-EndpointSliceは大きなEndpoints objectを置き換えます。必要時はEndpointsと同様に調べます。
-
-検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。database peerが見つからない場合はkubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
-
-database peerが見つからない問題への対応は、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
-
-## 実践手順
-
-headless stateful serviceと壊れたClusterIP Serviceのdiscoveryを診断します。
-
-1. API ServiceのEndpointSliceを一覧し、ready podと照合します。
-2. readinessを壊し、sliceが空になる様子を確認します。
-3. database peer用headless Serviceを作り、DNSをqueryします。
-4. StatefulSet memberごとのhostnameを解決します。
-5. readinessを戻し、sliceにaddressが戻ることを確認します。
-
-```bash
-kubectl get endpointslices -n production
-kubectl get endpoints api -n production
-kubectl exec deploy/api -n production -- nslookup db-headless.database.svc.cluster.local
-kubectl exec deploy/api -n production -- nslookup db-0.db-headless.database.svc.cluster.local
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: ledger-peers
+  namespace: finance
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: ledger
+  ports:
+    - name: peer
+      port: 8080
+      targetPort: peer
 ```
 
-slice一覧はService背後のready addressを示し、kube-proxyはそこから転送を構成します。headless DNSはvirtual IPではなくpod IPを返します。pod単位hostnameをqueryすればStatefulSetの安定命名を検証できます。故障時と復旧後を比べると、Service objectではなくdiscovery objectが転送の実態を示すと分かります。
+クラスタドメインが一般的な `cluster.local` の場合、`ledger-read` という通常 Service の完全修飾名 `ledger-read.finance.svc.cluster.local` は Service IP アドレスに解決されます。一方 headless 名 `ledger-peers.finance.svc.cluster.local` は適格なエンドポイント IP アドレスに解決されます。例の StatefulSet が管理する Pod は `ledger-0.ledger-peers.finance.svc.cluster.local` のような個別 DNS 名を持てます。StatefulSet は Pod が置き換えられても序数とネットワークアイデンティティを保ちますが、更新後の DNS 応答は別の IP を指し得ます。Pod DNS の公開は Service とエンドポイント条件に依存し、リゾルバーは応答や失敗した照会を短時間キャッシュする場合があります。
 
-| Object | 状態の情報源 | 診断での用途 |
-|---|---|---|
-| Service | 宣言されたportとselector | 作成すべき構成 |
-| EndpointSlice | ready pod address | trafficが到達する先 |
-| Headless DNS | podごとのA record | Stateful peer discovery |
-| Pod readiness | probe結果 | sliceの変化理由 |
+ピアジョブがポート番号と併せてターゲット名も必要とする場合は名前付き SRV レコードを使えます。形式は `_port-name._protocol.service.namespace.svc.cluster-domain` です。ここでは `_peer._tcp.ledger-peers.finance.svc.cluster.local` がピアエンドポイントのレコードを返します。通常の Service では SRV 応答は Service 名と名前付きポートを示します。どのピアに接続するか、再試行するか、どうリーダーを識別するかはアプリケーション側の責務です。
 
-## よくある落とし穴
+## ディスカバリのどこが失敗したか判断する
 
-- **routingの実態をService YAMLだけで判断する。** traffic転送はsliceを参照します。sliceを一覧します。
-- **短縮DNS nameを推測する。** namespaceでsearch結果が変わります。FQDNを試します。
-- **単一IPを期待するclientにheadless Serviceを使う。** DNSは複数podを返します。client側で選ばせます。
-- **空endpointをDNSのせいにする。** readinessが先にsliceを空にしています。probeを確認します。
-- **terminating endpointを見落とす。** drain中は一時的に残る場合があります。過渡状態を考慮します。
+```oca-lab
+{
+  "id": "cka-l-3-3b-peer-discovery",
+  "type": "branch",
+  "title": "見つからない ledger ピアを診断する",
+  "prompt": "一般の ledger Service は名前解決できますが、特定のピアがディスカバリから抜けています。各層で確認手順を選んでください。",
+  "trademark": "Kubernetes 公式ドキュメントに基づくブラウザーシミュレーションです。Kubernetes は The Linux Foundation の商標です。OpenCert Academy は The Linux Foundation と提携していません。",
+  "start": "answers",
+  "nodes": {
+    "answers": {
+      "prompt": "通常のリーダー Service は ClusterIP に解決されます。ピアのアドレスが抜けている理由を調べるには何を確認しますか。",
+      "choices": [
+        {"label":"headless 名を照会し、その EndpointSlices を確認する","next":"ready","verdict":"best","outcome":"slice には ready が false のピアが表示されています","explain":"リーダー側の DNS 応答は別 Service のアドレスであり、この Pod の readiness やピアアドレス公開については何も示しません。"},
+        {"label":"1 つのピアが見えないため CoreDNS を再起動する","verdict":"avoid","outcome":"原因はまだ不明のままです","explain":"1 つのピアが抜ける原因はワークロードの readiness かもしれません。DNS インフラを変更する前に選択されたエンドポイントを確認します。"}
+      ]
+    },
+    "ready": {
+      "prompt":"対象のエンドポイントは存在しますが Pod がまだ Ready になっていません。管理者が最初に行うべきことは何ですか。",
+      "choices": [
+        {"label":"Pod の readiness 条件とアプリケーションの readiness イベントを読む","verdict":"best","outcome":"起動が遅いのか readiness チェック失敗なのか区別できました","explain":"挙動を変える前に、ピアプロトコルで未準備ピアアドレスの公開が明示的に必要か確認します。"},
+        {"label":"未準備のピアに通常のリーダー向けトラフィックを流す","verdict":"avoid","outcome":"クライアントがエラーを受け取る可能性があります","explain":"アドレスを公開してもリーダー要求を処理できる Ready 状態になるわけではありません。"}
+      ]
+    }
+  }
+}
+```
 
-## 試験のポイント
+## クライアントと同じリゾルバー環境からプローブする
 
-- Service背後のEndpointSliceを確認する。
-- pod単位DNS discoveryにheadless Serviceを使う。
-- Service DNS naming ruleを正確に適用する。
-- readinessからsliceまでdiscovery障害を追跡する。
+[Kubernetes DNS 診断タスク](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/)は `nslookup` を実行する `dnsutils` Pod を使います。以下の読み取り専用コマンドは、そのツールを持つプローブ Pod がすでに `finance` namespace で動いている前提です。クラスタドメインはプローブの `/etc/resolv.conf` に書かれたサフィックスに置き換えてください。
 
-## まとめ
+```bash
+kubectl -n finance get endpointslices -l kubernetes.io/service-name=ledger-peers -o yaml
+kubectl -n finance exec dnsutils -- nslookup kubernetes.default
+kubectl -n finance exec dnsutils -- nslookup ledger-peers.finance.svc.cluster.local
+kubectl -n finance exec dnsutils -- nslookup -type=SRV _peer._tcp.ledger-peers.finance.svc.cluster.local
+```
 
-- database peerが見つからない問題を調べる前に、現在のcluster状態を読み取ります。
-- **Endpointにはready podのaddressが登録される。** endpoint controllerはselectorとreadinessに一致するpodを登録します。
-- **Headless Serviceはpod単位のDNSを公開する。** clusterIPをNoneにするとvirtual IPを持たず、DNSがendpoint addressを返します。
-- **Service DNS名を正確に使う。** 完全修飾名はservice.namespace.svc.cluster.localです。
-- **EndpointSliceで大規模fleetのdiscoveryを分割する。** Serviceのendpoint addressを複数objectへ分けます。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+ベースライン照会でその Pod からのリゾルバーを確認します。ベースラインが成功してピア照会が失敗する場合は、正確な namespace、Service 名、クラスタドメイン、公開条件を調べます。応答に対象 Pod が含まれているのにジョブが接続できない場合は、選択されたエンドポイントポート、アプリ健全性、そのクライアントのネットワークポリシーを確認します。同じクライアントコンテキストからのアプリレベル確認で接続性を立証し、照会名、DNS 応答、一致するエンドポイントアドレス、ローカルアプリ結果をチケットに残します。クラスタ外ワークステーションで見た異なる応答は、クラスタ障害ではなく別リゾルバーを反映しているかもしれません。
+
+ロールアウトでは、新 Pod が Ready になる前後で観測値を記録します。Pod 名、IP、readiness 理由を記録し、同じプローブからの headless 応答と比較します。新しく Ready になった Pod が EndpointSlices に載っても、リゾルバーやクライアントがキャッシュ応答を更新するまで間がある場合があります。クライアントにリトライさせるか、同じリゾルバー設定の新しいプローブで照会を繰り返します。別 namespace から同じ名前を繰り返し照会すると検索サフィックスが変わってタイミングが分かりにくくなるため、2 クライアントの報告を比較するときは完全修飾名を使います。
+
+Service に複数の EndpointSlice がある場合は最初の 1 つだけでなく全 slice を調べます。ロールアウト中に新旧エンドポイントが混在してリーダーにエラーが出る場合は、slice 間で実効ポートと readiness 条件を比較します。名前付き `targetPort` を使う Service は、各 Pod のアプリが名前付きコンテナポートを正しく使っている限り、ロールアウト中に異なるポート番号を指しても正当です。一方のリビジョンがポート名だけ一致させてプロセスを別ポートで動かしていると、断続的なエラーが起きます。リクエスト時点でエンドポイントが利用可能だったか確認し、承認済みクライアントで応答を別に検証します。DNS レコードと readiness 条件はネットワーク宛先と可用性を表すものでプロトコル状態は表さないため、ピアのリーダー判定には別のアプリケーション確認が必要です。
+
+:::exam-lens 各名前と解決結果を確認する
+通常の Service は通常 ClusterIP に解決され、headless Service はエンドポイントレコードを公開します。それらのレコードをセレクター、EndpointSlice 条件、観測したクライアントトラフィックと比較します。
+:::

@@ -1,96 +1,107 @@
 ---
 id: cka-l-2.5b
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.5]
 lang: ja
 title: "配置制御のためのaffinity、anti-affinity、taint"
-summary: "node selector、affinity、pod anti-affinity、taintとtolerationでschedulingを制御します。"
+summary: "nodeSelector、affinityルール、Pod anti-affinity、taintとtolerationでschedulingを制御します。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+    title: "Assigning Pods to Nodes (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["requiredDuringSchedulingIgnoredDuringExecution", "topologyKey"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+    title: "Taints and Tolerations (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["NoSchedule", "NoExecute", "tolerationSeconds"]
 ---
 
-## シナリオ
+:::brief スケジューリングチケット: バッチ処理用に高速ストレージノードを予約する
+クラスタには 2 つのワーカープールがあります。片方には高負荷のレポート索引作成ジョブ向けに承認されたローカル SSD 層があります。汎用プールは他ワークロードを処理し続ける必要があります。チームは SSD ノードにラベルを付け、無関係な配置を避けるため taint を付けました。最初のジョブ Pod はラベル要件だけがあって一致する toleration がないため Pending のままです。変更チケットはノード選択を強制し、適格容量が尽きたときの挙動確認を求めています。
+:::
 
-APIのreplicaが3つとも同じnodeに配置され、そのnodeが故障するとserviceが停止します。同じnodeではGPU jobと一般workloadも競合しています。管理者はpreferred anti-affinityでreplicaを分散し、GPU nodeにはtaintを設定します。GPU podだけが対応tolerationを持ち、そこへ配置できます。配置制御を学ぶことでresource limitと合わせてscheduling competencyを扱います。
+## 適格性、優先度、反発を区別する
 
-## 押さえておく知識
+ノードラベルは属性を表します。`nodeSelector` は指定された全ラベルを持つノードを必須にします。必須の nodeAffinity は matchExpressions でより複雑なルールを表せます。優先 affinity は適格ノードのスコアに影響しますが、一致ノードへの配置を保証しません。特定ディスク層が必須なら必須条件を使い、最適化に過ぎないなら優先条件を使って不一致ノードへの配置も計画します。
 
-### Node selectorとaffinityで配置nodeを選ぶ
+ノードの taint は toleration を持たない Pod を反発させます。toleration は適格な Pod に対してその障壁を取り除くだけで、taint 付きノードへ引き寄せるわけではありません。専用プールを必ず使うワークロードには、そのプールを選ぶルールと taint に対する toleration の両方が必要です。toleration だけがあって配置ルールがないワークロードは、taint のないノードでも動けます。この違いは両プールに空きがあるときに明確に現れます。
 
-nodeSelectorは指定したlabel valueと完全一致するnodeにpodを固定します。node affinityはより柔軟で、requiredDuringScheduling ruleは必須条件、preferredDuringScheduling ruleは重み付きの希望条件です。In、NotIn、Exists、Gt operatorをpoolやtopology指定に使います。zoneなどのtopology keyを使うと障害領域に分散できます。事例ではzone affinityをpreferredにし、topologyに余裕があればreplicaを分散しますが、node不足時も配置を妨げません。必須ruleはhardware poolを厳密に保護し、preferred ruleは不足時に柔軟に配置します。
+| 要件 | 制御 | 対象が利用不能な場合の結果 |
+|---|---|---|
+| ノード上のラベルを必須にする | `nodeSelector` または必須 `nodeAffinity` | 条件を満たすノードが現れるまで Pod は未スケジュールのまま |
+| より高速または近いノードを優先する | 優先 `nodeAffinity` | scheduler は別の適格ノードを選べる |
+| 競合するワークロードを離す | 必要な topology を持つ Pod anti-affinity | 一致する全 topology が埋まると必須制約により配置できない |
+| 無関係な配置を退ける | taint と狭い範囲の toleration | 一致する toleration がない Pod は `NoSchedule` ノードへ配置できない |
 
-Required affinityは条件を強制します。Preferred affinityは配置を誘導します。強さを意図して選びます。
+`IgnoredDuringExecution` は、ラベル変更によってスケジュール済みの稼働中 Pod が退避させられないことを意味しますが、他の退避機構まで無効化するわけではありません。`NoSchedule` taint は通常新規配置に影響します。`PreferNoSchedule` は緩やかな回避です。`NoExecute` は新規配置と配置済み Pod の両方に影響し得ます。一致する `NoExecute` toleration に `tolerationSeconds` を指定すると、taint が続く間どれだけ留まれるか決まります。共有ノードの taint を変える前に既存ワークロードへの影響を確認してください。
 
-### Pod anti-affinityでreplicaを分散する
+## 意図したプールで公式 affinity 例を再利用する
 
-Pod anti-affinityは一致するlabelのpodを同じnodeやtopology domainに配置しないよう誘導、または禁止します。required anti-affinityは可能な範囲で確実に分散しますが、配置先がなければPendingになります。preferred anti-affinityはweightを使い、可能な場合に分散します。管理者はAPI replicaにhostnameをまたぐpreferred anti-affinityを使い、負荷が高い場合は同じnodeへの配置も許します。より強い障害耐性にはzoneをtopologyKeyにします。試験taskではaffinity適用後にnode間のreplica分布を確認します。結果を観察しやすく採点もしやすいtaskです。
-
-必要な障害耐性に合わせ、hostnameまたはzone単位でreplicaを分散します。
-
-### Taintはtolerationのないpodを遠ざける
-
-NoScheduleのtaintがあるnodeは、対応tolerationを持たないpodを拒否します。gpu=true:NoScheduleを付けたGPU nodeには、そのtaintを許容するGPU jobだけが配置されます。control plane nodeのtaintは既定で一般workloadをmasterから遠ざけます。PreferNoScheduleは弱い拒否です。NoExecuteは許容しない実行中podも退避します。taintとtolerationはnode poolとworkload間の契約です。事例ではGPU poolにtaintを設定し、GPU jobだけにtolerationを付け、貴重なacceleratorを一般workloadが占有しないようにします。
-
-Taintは参加条件です。workloadはtolerationを付けて条件を満たします。
-
-### 配置のtroubleshootingではeventとreasonを読む
-
-Unschedulable podのFailedScheduling eventには、nodeごとにaffinity、taint、resourceに関する拒否理由が記録されます。kubectl describe podで各理由の集約を確認できます。required ruleが厳しすぎると、node障害時にpodが大量にPendingになります。事例ではzone数が減ったとき、Deploymentを消すのではなくpreferred ruleを調整します。単にpodがPendingかを見るのではなく、なぜ配置できないかを確認します。CKAでは配置結果を構成し、制約を診断するためeventの読解が直接問われます。
-
-FailedScheduling eventには違反したruleが表示されます。緩和する前に内容を読みます。
-
-検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。同じnodeへのreplica集中を直すにはkubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
-
-同じnodeへのreplica集中を直す作業は、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
-
-## 実践手順
-
-affinityとtaintを使ってreplicaを分散し、GPU nodeを専用化します。
-
-1. nodeにpoolとzoneのlabelを付けます。
-2. Deploymentにhostnameをまたぐpreferred anti-affinityを追加します。
-3. GPU nodeにNoSchedule taintを付け、GPU jobだけにtolerationを加えます。
-4. replicaが分散し、GPU podだけが専用nodeに配置されることを確認します。
-5. poolからnodeを外し、preferred ruleの挙動を観察します。
+Kubernetes の [必須 node affinity サンプル](https://v1-37.docs.kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#node-affinity)はラベルでノードを絞り込みます。[専用ノード例](https://v1-37.docs.kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/#example-use-cases)は taint とラベルを組み合わせます。このサンドボックス応用例では、クラスタ所有者が適用済みの `storage-tier=fast-ssd` ラベルと `dedicated=reporting:NoSchedule` taint を使います。最初にノード設定を確認してください。この演習の一部として共有ノードにラベルや taint を付けず、承認済み `stage` namespace の使い捨て Pod で挙動をテストします。
 
 ```yaml
-affinity:
-  podAntiAffinity:
-    preferredDuringSchedulingIgnoredDuringExecution:
-    - weight: 100
-      podAffinityTerm:
-        labelSelector: {matchLabels: {app: api}}
-        topologyKey: kubernetes.io/hostname
-tolerations:
-- {key: gpu, operator: Equal, value: "true", effect: NoSchedule}
+apiVersion: v1
+kind: Pod
+metadata:
+  name: report-placement-check
+  namespace: stage
+  labels:
+    app: report-placement-check
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: storage-tier
+                operator: In
+                values:
+                  - fast-ssd
+  tolerations:
+    - key: dedicated
+      operator: Equal
+      value: reporting
+      effect: NoSchedule
+  containers:
+    - name: check
+      image: registry.k8s.io/busybox:1.27.2
+      command: ["/bin/sh", "-c", "sleep 300"]
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "64Mi"
 ```
 
-weight最大のpreferred anti-affinityは、hard blockせずcapacityがあるときAPI replicaを別hostnameへ分散します。tolerationはGPU taintを許容し、GPU jobだけがaccelerator nodeへ配置できます。両側のlabel selectorが一致しないとruleは適用されません。配置演習でよくある失敗です。
+この Pod にも十分な割り当て可能容量と、他に不一致 taint がないノードが必要です。必須 node affinity の `nodeSelectorTerms` は OR 条件（いずれか 1 項一致でよい）、1 つの term 内の式は AND 条件です。`nodeSelector` も併用している場合、ノードは両方満たす必要があります。ポリシーやコントローラーが元の断片にない既定値を足す場合があるため、不一致を調べるときは適用済み Pod を確認します。
 
-| 仕組み | 強制力 | podへの影響 |
-|---|---|---|
-| nodeSelector | label完全一致を必須にする | 一致nodeだけに配置 |
-| required affinity | 必須条件 | 満たせないとPending |
-| preferred affinity | weight付き希望 | 不足時は希望を緩める |
-| taintとtoleration | nodeが既定で拒否 | 許容するpodだけ配置 |
+マニフェストを `report-placement-check.yaml` として保存します。サンドボックスで必要ラベルを持つノードを調べ、割り当てノードまたはスケジューライベントを確認します。ラベル照会は候補ノードを示すだけで、スケジュール可能であることやリソース空きがあることまでは保証しません。
 
-## よくある落とし穴
+```bash
+kubectl get nodes -l storage-tier=fast-ssd
+kubectl apply -f report-placement-check.yaml
+kubectl -n stage get pod report-placement-check -o wide
+kubectl -n stage describe pod report-placement-check
+```
 
-- **すべてのruleをrequiredにする。** node障害時にPendingが増えます。分散には柔軟な条件を使います。
-- **selector labelが一致しない。** ruleが一致せず静かに無視されます。両側のlabelを確認します。
-- **toleration計画なしにtaintを付ける。** workloadがpoolへ入れません。必要なtolerationを設計します。
-- **単一node clusterにanti-affinityを設定する。** 分散先がありません。topologyに合わせて設定します。
-- **FailedScheduling reasonを無視する。** 推測で設定変更してしまいます。eventを読みます。
+選択ノードの正確な taint キー、値、effect を確認します。例中の `operator: Equal` はこの toleration を `dedicated=reporting` に限定します。同じキーでより広い `Exists` を使うと意図しない値まで許容し得ます。Pod が Pending のときは広い toleration を足す前にスケジューリングイベントを読みます。未許容 taint、ラベル不一致、リソース不足のいずれかが記録されている場合があります。複数条件が同時に満たされないこともあるため、最初の修正後に全要件を再確認します。
 
-## 試験のポイント
+## 重要な topology レベルでワークロードを分散する
 
-- node selectorとaffinityで配置先を指定する。
-- pod anti-affinityでreplicaを分散する。
-- taintとtolerationでnode poolを専用化する。
-- FailedScheduling eventを読んで原因を特定する。
+node affinity はノードラベルを評価します。Pod affinity と anti-affinity は他 Pod のラベルと `topologyKey` を見ます。たとえば `kubernetes.io/hostname` を使えば、同じホストに一致レプリカを 2 つ置かないよう誘導できます。適切に構成されたクラスタではゾーン topology でより強い障害ドメイン要件を表せます。ユーザー向けワークロードでは、必須可用性要件か容量不足時に許容できる優先要件かを決めます。必須の anti-affinity は既存の配置で該当 topology が埋まると新レプリカをブロックし得ます。
 
-## まとめ
+本番ワークロードを更新する前に、対象ノードの topology ラベルを確認します。ホスト分散を意図したのに新 Pod が別レプリカの隣に配置された場合は、Pod ラベルセレクター、`topologyKey`、必須か優先かを確認します。正しい toleration を足した後も Pending が続く場合は、残りの affinity とキャパシティ要件を調べます。証拠を読まずに許容範囲の広い配置条件を足すと、専用プールを作った意味が失われます。
 
-- 同じnodeへのreplica集中を修正する前に、現在のcluster状態を読み取ります。
-- **Node selectorとaffinityで配置nodeを選ぶ。** nodeSelectorは指定labelと一致するnodeにpodを配置します。
-- **Pod anti-affinityでreplicaを分散する。** 一致labelのpodを同じnodeやtopology domainへ置かないよう誘導します。
-- **Taintはtolerationのないpodを遠ざける。** NoSchedule taintは対応tolerationのないpod配置を拒否します。
-- **配置のtroubleshootingではeventとreasonを読む。** FailedScheduling eventにはaffinity、taint、resourceによる拒否が記録されます。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+:::predict Pod は専用プールの taint を tolerate していますが、nodeSelector も affinity もありません。scheduler は SSD ノードに配置しなければなりませんか。
+いいえ。toleration は一致 taint を持つノードへの配置を許可するだけで、SSD ラベルを必須にしません。別プールで動かしてはいけない場合は配置要件を追加します。
+:::
+
+## 成功ケースだけでなく否定ケースも検証する
+
+専用サンドボックスで、同等のリソース request と同じ SSD ラベル必須要件を持つ 2 つの Pod テンプレートを比較します。1 つ目だけに一致する toleration を付け、2 つ目からは省きます。他の一致ノードがなく SSD ノードに空きがあれば、1 つ目だけがスケジュールされます。2 つ目のイベントを確認し、taint が実際の理由であることを確かめます。1 つ目の配置成功だけでは、プールが無関係な Pod を反発できている証拠になりません。
+
+taint を tolerate するが必須ノード要件がない Pod で逆方向もテストします。taint のないノードに配置され得ますが、たとえテスト時に SSD ノードへ落ちても許可された配置です。特定のスコア結果の再現より、ルール構文とスケジューライベントの方が強い証拠です。テストはサンドボックスに限定し、結果記録後に使い捨て Pod を削除します。
+
+:::exam-lens 適格性と退避を別の要件として読む
+ラベルで意図したノードを選び、toleration で一致 taint を通過させ、topology ルールで他 Pod との相対配置を制御します。タスクを閉じる前に割り当てノードまたは正確なスケジューリングイベントを検証します。
+:::
