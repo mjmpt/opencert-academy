@@ -10,8 +10,8 @@ origin: ai-draft
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/4-github-copilot-data
     title: "GitHub Copilot data (Microsoft Learn)"
-    checked: 2026-12-18
-    expect: ["does not retain any prompts", "28 days", "copilot business and copilot enterprise"]
+    checked: 2026-12-23
+    expect: ["depends on your copilot plan and settings", "retention periods can change"]
   - url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data
     title: "About GitHub Copilot session data (GitHub Docs)"
     checked: 2026-12-18
@@ -36,10 +36,10 @@ During a data-protection review at a European healthcare provider, the Data Prot
 
 Every Copilot interaction starts with encrypted **HTTPS** transport from the client (IDE extension, Copilot CLI, Copilot app, GitHub.com, or GitHub Mobile) to GitHub-managed Copilot services and hosted LLM endpoints. What happens to prompts, code snippets, and suggestions afterward depends on two axes: **which Copilot plan** you hold and **which surface** you are using.
 
-- **IDE inline code suggestions**: Across Copilot Business and Copilot Enterprise (and when Individual subscribers opt out of telemetry/training sharing), prompts and code context used to generate inline completions are **discarded immediately** once the suggestion is returned. They are **never used to train GitHub's foundation models**.
-- **IDE Copilot Chat and Copilot CLI (Business and Enterprise)**: By default under Copilot Business and Copilot Enterprise, GitHub **does not retain** prompts or responses on its servers once the completion is delivered.
-- **Copilot in GitHub.com and GitHub Mobile**: Because web and mobile chat conversations persist across devices and sessions, GitHub retains prompts and suggestions for **up to 28 days** by default under Copilot Business and Copilot Enterprise (subject to enterprise and trust-center policies).
-- **Individual plans (Free, Student, Pro, Pro+, Max)**: Individual subscribers can opt out in personal GitHub Copilot settings from sharing prompts and snippets with GitHub for model improvement. Once an individual user joins a Copilot Business or Copilot Enterprise organization, their individual subscription is cancelled and organizational data-handling protections govern their seat automatically.
+- **IDE inline code suggestions (Business and Enterprise)**. GitHub does not retain IDE inputs or outputs by default. Its policy describes targeted, time-limited exceptions for investigating confirmed violations or protecting the service.
+- **IDE Chat, Copilot app and Copilot CLI (Business and Enterprise)**. The default treatment of service inputs and outputs is separate from local session records and engagement data. Review each kind of storage independently.
+- **GitHub.com and Mobile**. Retention and history depend on the surface, plan, settings, and type of data. Check the current [GitHub Copilot Trust Center](https://copilot.github.trust.page/faq) before approving a use case.
+- **Personal plans**. Check the plan and the current data settings. GitHub may use interactions from Free, Pro, Pro+, and Max for AI training unless the user opts out. GitHub does not use Copilot Business or Enterprise customer data for model training under its standard policy.
 
 ### Local vs cloud session storage
 
@@ -55,9 +55,9 @@ Separate from prompt code retention, Copilot collects limited operational teleme
 
 | Plan / surface | Prompt & suggestion retention (default) | Used to train foundation models? | Session persistence model |
 | --- | --- | --- | --- |
-| Business / Enterprise: IDE inline suggestions | Discarded immediately after response | No | None on server; ephemeral in memory |
-| Business / Enterprise: IDE Chat & local CLI | Not retained by GitHub by default | No | Local storage (`~/.copilot/session-state/` for CLI/app) |
-| Business / Enterprise: GitHub.com & Mobile | Retained up to `28` days by default | No | Cloud session history or sandbox snapshot |
+| Business / Enterprise: IDE inline suggestions | No default service retention for inputs and outputs, with limited policy exceptions | No under the standard policy | Verify local editor data separately |
+| Business / Enterprise: IDE Chat and local CLI | No default service retention for inputs and outputs, with limited policy exceptions | No under the standard policy | Local storage and optional session features are separate |
+| Business / Enterprise: GitHub.com and Mobile | Depends on the feature and current policy | No under the standard policy | Check history in the chosen surface |
 | Cloud agent on GitHub Actions | Session log kept on repo PR/session view | No | Ephemeral runner destroyed after run; shared with repo readers |
 | Individual (Free / Pro / Pro+ / Max) | Subject to personal privacy settings | Configurable via personal opt-out | Local IDE/CLI plus personal account settings |
 
@@ -85,7 +85,7 @@ Third, check endpoint separation on corporate networks. Because Copilot separate
 
 ## Common pitfalls
 
-- **Assuming IDE inline completions are stored for 28 days**: Inline suggestions are discarded after returning the suggestion; the 28-day default retention window applies to Copilot in GitHub.com and GitHub Mobile chat history on Business/Enterprise.
+- **Applying an IDE rule to all other surfaces**. Identify the plan, feature, and data category before assigning a retention rule. Check the current policy for web and mobile history.
 - **Assuming local `~/.copilot/session-state/` files are visible in the enterprise audit log**: Local CLI and IDE session files stay on the developer's workstation (or personal synced storage) and do not appear in the enterprise audit log.
 - **Letting developers work on personal Copilot Free/Pro accounts inside company repos**: Personal accounts do not inherit corporate zero-training guarantees, content exclusions, or policy locks unless replaced by Business or Enterprise seats.
 - **Confusing cloud sandbox sessions with GitHub Actions sessions**: Actions-backed cloud sessions are shared with repository collaborators by default, whereas cloud sandbox sessions are unshared by default.
@@ -93,7 +93,7 @@ Third, check endpoint separation on corporate networks. Because Copilot separate
 
 ## Exam focus
 
-- Compare data retention across surfaces on **Copilot Business** and **Copilot Enterprise**: IDE suggestions discarded immediately, IDE Chat and CLI not retained by default, GitHub.com and Mobile retained up to **28 days** by default.
+- Compare the default treatment of IDE inputs and outputs, other surfaces, local session state, and engagement data for Business and Enterprise.
 - Know that Business and Enterprise prompts and code snippets are **not** used to train GitHub's foundation models, and that Individual subscribers control sharing via personal opt-out settings.
 - Distinguish where session data lives (`~/.copilot/session-state/` locally vs ephemeral Actions runners vs resumable cloud sandboxes).
 - Understand why corporate governance pairs Business/Enterprise seats with network/firewall controls to block unmanaged personal Copilot plans.
@@ -101,6 +101,6 @@ Third, check endpoint separation on corporate networks. Because Copilot separate
 ## Summary
 
 - All Copilot traffic travels over HTTPS, while retention and training rules depend on plan tier and surface.
-- Under Business and Enterprise, IDE completions are discarded immediately, IDE/CLI chat is not retained by GitHub by default, and web/mobile chat retains up to 28 days by default without training foundation models.
+- Business and Enterprise data is not used for model training under GitHub’s standard policy. Verify retention by feature, surface and data category.
 - Local CLI/app sessions store records under `~/.copilot/session-state/`, while cloud sessions run in ephemeral Actions environments or resumable isolated sandboxes.
 - Moving developers from Individual to Business/Enterprise seats ensures consistent corporate privacy and policy enforcement.

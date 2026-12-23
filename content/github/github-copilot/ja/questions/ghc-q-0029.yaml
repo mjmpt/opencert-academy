@@ -5,7 +5,7 @@ scenario: コンプライアンス担当者が、Copilot Businessを使う開発
 question: Copilot Businessでのデフォルトの保持動作はどれですか？
 options:
 - id: a
-  text: IDEのインライン提案は配信直後に破棄され、GitHub.comのチャットではプロンプトと提案が最長28日間保持される
+  text: "Business では IDE の入出力は既定で保持されず、GitHub.com のチャットには別の規則が適用される"
 - id: b
   text: IDEのインライン提案とGitHub.comのチャットは、どちらも基盤モデルのトレーニング用に永久に保持される
 - id: c
@@ -13,8 +13,8 @@ options:
 - id: d
   text: モデルはブラウザー内でオフライン実行されるため、どちらの画面でもプロンプトはネットワーク経由で送信されない
 explanation:
-  correct: Copilot BusinessおよびEnterpriseでは、IDEのコード提案用プロンプトは提案が返された時点で破棄され、モデルのトレーニングには使われません。一方、GitHub.comとMobileのCopilotでは、デフォルトでプロンプトと提案が最長28日間保持されます。
+  correct: "GitHub は Business の IDE 向け既定の保持規則に限定的な例外を定めています。保持や履歴は利用環境ごとに異なるため、インライン候補の取り扱いだけでは GitHub.com のチャット保持期間を判断できません。"
   wrong:
     b: BusinessおよびEnterpriseのプロンプトは、GitHubの基盤モデルのトレーニングには使われません。
-    c: 監査ログにIDEのプロンプトは保存されません。Webチャットの履歴は直ちに破棄されるのではなく、最長28日間保持されます。
+    c: "Enterprise の監査ログは IDE のプロンプト記録ではありません。保持規則は利用環境ごとに異なる場合があります。"
     d: CopilotはHTTPS経由で、ホストされたCopilotエンドポイントにプロンプトを送信します。

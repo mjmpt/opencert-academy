@@ -8,10 +8,10 @@ title: "Use webhooks for event-driven workflows"
 summary: "A network team wants its ticket service to learn about device reachability events without polling the controller every minute."
 scenario: "A network team wants its ticket service to learn about device reachability events without polling the controller every minute. The controller can send an HTTP notification to a registered endpoint, but the team must build a receiver that acknowledges quickly and handles repeated or delayed events safely."
 sources:
-  - url: https://developer.cisco.com/docs/catalyst-center/event-management/
-    title: "Event Management, Cisco Catalyst Center API"
-    checked: 2026-12-19
-    expect: ["REST API POST or PUT call", "webhook callback"]
+  - url: https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/Catalyst-Center-Platform-Documentation/3-3-x/user-guide/cisco-catalyst-center-platform-ug-3-3-x/b-dnac-platform-ug-3-3-x-chapter-0111/t_work_with_event_notifications.html
+    title: "Configure event notifications, Cisco Catalyst Center Platform 3.3.x"
+    checked: 2026-12-23
+    expect: ["rest api endpoint", "webhook"]
   - url: https://developer.cisco.com/meraki/webhooks/introduction/
     title: "Meraki webhooks and sample webhook schemas"
     checked: 2026-12-19

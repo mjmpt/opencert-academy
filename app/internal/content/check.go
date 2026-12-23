@@ -28,7 +28,7 @@ var AllowedSourceDomains = []string{
 	"aws.amazon.com", "docs.aws.amazon.com",
 	"cloud.google.com", "services.google.com", "support.google.com",
 	"safety.google", "ai.google", "gemma.ai",
-	"cisco.com", "docs.paloaltonetworks.com",
+	"cisco.com", "documentation.meraki.com", "docs.paloaltonetworks.com",
 	"juniper.net",
 	"hpe.com", "arubanetworks.com",
 	"comptia.org",
@@ -460,6 +460,7 @@ func checkSourceURL(raw string) string {
 		"https://github.com/cncf/curriculum/blob/main/cks/README.md",
 		"https://github.com/actions/runner-images/blob/main/README.md",
 		"https://github.com/SELinuxProject/selinux-notebook/blob/main/src/policy_config_files.md",
+		"https://raw.githubusercontent.com/meraki/openapi/fb8015cc0f90d2c687af9ff0a7b2d13a672a4db6/openapi/spec3.json",
 		"https://github.com/GoogleContainerTools/distroless":
 		return ""
 	}

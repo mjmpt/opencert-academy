@@ -15,6 +15,6 @@ options:
 explanation:
   correct: Cada modelo tiene una ventana de contexto de tokens fija que contiene instrucciones del sistema, prompts, respuestas y salidas de herramientas. Los registros grandes y los hilos largos agotan esa ventana, por lo que los turnos anteriores dejan de estar disponibles.
   wrong:
-    a: Los 28 días corresponden al ajuste de conservación del chat web y móvil, que no está relacionado con los límites de contexto de tokens durante una sesión.
+    a: "Las reglas de retención no fijan el límite de tokens de contexto de una solicitud ni la duración de una conexión HTTPS."
     b: Copilot Chat nunca elimina automáticamente los archivos de instrucciones personalizadas del repositorio.
     d: Las exclusiones de contenido filtran rutas de archivos específicas, no limitan el número de turnos del chat.

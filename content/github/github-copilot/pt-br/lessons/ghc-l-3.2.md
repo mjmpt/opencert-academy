@@ -26,7 +26,7 @@ Visualizar o ciclo de vida da sugestão de código mostra como a responsividade 
    - **Utility models** (modelos utilitários) também são executados automaticamente em segundo plano para tarefas auxiliares como resumo ou roteamento, enquanto **base and LTS models** (modelos base e LTS) oferecem às equipes Business e Enterprise estabilidade estendida de modelo.
 6. **Pós-processamento de saída**: Antes de retornar tokens, a camada de segurança remove texto prejudicial, verifica falhas comuns de segurança (como XSS ou SQL injection) e executa o filtro de correspondência com código público de ~150 caracteres quando o bloqueio está ativado.
 7. **Renderização no cliente e ação do desenvolvedor**: O IDE renderiza a conclusão restante como **texto fantasma** acinzentado (ou um marcador de salto do Next Edit Suggestion). O desenvolvedor pressiona `Tab` para aceitar tudo, aceita palavra por palavra ou linha por linha, edita o trecho aceito ou continua digitando para descartá-lo.
-8. **Ciclo de feedback e descarte do prompt**: O cliente envia telemetria leve (aceita, parcialmente aceita ou rejeitada) para medir qualidade e métricas de uso. Nos planos Business e Enterprise, o prompt e o contexto de código são descartados em vez de retidos para treinar modelos fundamentais.
+8. O cliente pode enviar telemetria de uso. A política padrão do GitHub exclui dados de clientes Business e Enterprise do treinamento. Consulte separadamente as regras de retenção de cada interface.
 
 ### Como os ciclos de vida do Chat e do Agent estendem o ciclo
 
@@ -38,7 +38,7 @@ Diferente das conclusões em linha de turno único, o **Copilot Chat** e o **Age
 | Meta de latência | Modelo de baixa latência abaixo de um segundo | Streaming interativo de tokens | Execução iterativa em várias etapas |
 | Fontes de contexto | Prefixo/sufixo (FIM), guias abertas, tipo de arquivo | Histórico do tópico, referências `@`/`#`, instruções | Pesquisa no repositório, saídas de ferramentas, MCP, instruções |
 | Loop de iteração | Passagem única (reaciona na próxima edição) | Acompanhamentos em vários turnos guiados pelo usuário | Loop autônomo de chamada de ferramentas e correção com testes |
-| Descarte / retenção da conclusão | Descartada imediatamente (Business/Enterprise) | Não retida no IDE (máximo de 28 dias na web/celular) | Estado da sessão armazenado localmente ou em sandbox na nuvem |
+| Retenção de entradas e saídas | Business e Enterprise não retêm por padrão entradas e saídas do IDE | Consulte a política atual da interface | O armazenamento da sessão é separado do treinamento |
 
 ## Como funciona na prática
 

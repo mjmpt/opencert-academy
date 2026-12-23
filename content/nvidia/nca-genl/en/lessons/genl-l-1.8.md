@@ -8,10 +8,10 @@ title: "Selecting and using models for text embeddings"
 summary: "Embeddings turn meaning into comparable vectors; distance becomes a relevance ranking. Selection is measured, not shopped: internal questions, fixed chunks, recall at k, latency, and cost. Language coverage and context limits bind real deployments before benchmark rank does. Changing the model means re-embedding the whole corpus and rebuilding the index. The deliverable is an auditable comparison report plus the reusable test set."
 origin: ai-draft
 sources:
-  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
-    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
-    checked: 2026-12-10
-    expect: ["embedding model", "vectors"]
+  - url: https://docs.nvidia.com/nim/nemo-retriever/embedding/2.4/overview.html
+    title: "NeMo Retriever Embedding NIM 2.4 overview (NVIDIA)"
+    checked: 2026-12-23
+    expect: ["embedding model", "dense vector"]
   - url: https://docs.nvidia.com/cuvs/getting-started/introduction/vector-database
     title: "What Is a Vector Database? NVIDIA cuVS (NVIDIA)"
     checked: 2026-12-10

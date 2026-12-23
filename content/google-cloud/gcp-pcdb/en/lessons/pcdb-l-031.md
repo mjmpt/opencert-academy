@@ -17,9 +17,9 @@ sources:
   - Enabling replication affects the performance of a Bigtable instance
 - url: https://docs.cloud.google.com/bigtable/docs/replication-overview?hl=en
   title: Replication overview (Google Cloud Bigtable)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
-  - Replication for Bigtable lets you increase the availability and durability of your data
+  - Replication can improve both durability and availability
 review:
   expert:
     by: ''

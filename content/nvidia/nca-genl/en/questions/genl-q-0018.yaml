@@ -21,10 +21,10 @@ explanation:
     b: "Parsing operates on text structure and has no role in searching numeric vectors."
     c: "A titled spreadsheet provides neither indexing, filtering, nor query latency for embedding search."
 sources:
-  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
-    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
-    checked: 2026-12-10
-    expect: ["embedding model", "vectors"]
+  - url: https://docs.nvidia.com/nim/nemo-retriever/embedding/2.4/overview.html
+    title: "NeMo Retriever Embedding NIM 2.4 overview (NVIDIA)"
+    checked: 2026-12-23
+    expect: ["embedding model", "dense vector"]
   - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
     title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
     checked: 2026-12-10

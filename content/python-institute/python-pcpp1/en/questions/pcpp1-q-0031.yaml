@@ -31,9 +31,9 @@ explanation:
 sources:
 - url: https://docs.python.org/3/library/pickle.html
   title: pickle, Python object serialization
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
-  - class definition must be importable
+  - The defining module must be importable
 review:
   expert:
     by: ''

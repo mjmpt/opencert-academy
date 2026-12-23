@@ -26,7 +26,7 @@ AI modelへのリクエストが送られる前に、Copilot clientとbackendは
 
 ### インバウンドのproxy filteringとtoxicity/privacy screening
 
-組み立てられたプロンプトは、LLMに届く前に**GitHub所有のMicrosoft Azure tenantでホストされるproxy server**を通過します。
+組み立てられたプロンプトは、LLMに届く前に**proxy server**を通過します。
 
 - **Proxy filter（不正利用対策とprompt security）**: proxyは通信を検査し、内部instructionやmodelの生成内部情報を明かすようシステムを操作するprompt-hackingの試みをブロックします。
 - **Toxicity filtering**: content-filtering algorithmがインバウンドテキストをスキャンし、intent extractionと生成に進む前に、ヘイトスピーチ、攻撃的な言葉、有害な内容をブロックします。
@@ -44,7 +44,7 @@ AI modelへのリクエストが送られる前に、Copilot clientとbackendは
 | パイプライン段階 | 方向 | 実行場所 | 主な役割 |
 | --- | --- | --- | --- |
 | コンテキスト収集とFIM | インバウンド | Client IDE / prompt builder | prefix、suffix、ファイル名、open tabを収集し、Fill-in-the-Middleを適用 |
-| Azure proxy filter | インバウンド | GitHub所有のMicrosoft Azure tenant | prompt-extraction/hackingの試みをブロックし、通信を検証 |
+| Proxy filter | インバウンド | GitHub の Azure テナントまたは別のモデルプロバイダー | prompt-extraction/hackingの試みをブロックし、通信を検証 |
 | Toxicityとpersonal dataのfilter | インバウンド | Copilot safety pipeline | ヘイトスピーチ、攻撃的な入力、個人データ（氏名、住所、ID）を検査 |
 | LLM inference | コア | ホストされたCopilot model endpoint | プロンプトとコンテキストに基づいて候補tokenを生成 |
 | ポストプロセッシングの品質チェックとpublic-code check | アウトバウンド | Copilot proxy / safety layer | XSS/SQLi、toxicity、および約150文字のpublic codeとの一致を検査し、問題があれば破棄または切り詰め |
@@ -86,14 +86,14 @@ export async function findOrderByCustomer(db: Database, customerId: string): Pro
 
 ## 試験のポイント
 
-- **インバウンド**パイプラインの順序を説明する: HTTPS送信とコンテキスト収集（カーソル前後、ファイル名、open tab、プロジェクト構造）と**Fill-in-the-Middle (FIM)** -> **GitHub所有のMicrosoft Azure tenant内のproxy filter** -> **toxicityとpersonal dataのfiltering** -> **LLMによるコード生成**。
+- **インバウンド**パイプラインの順序を説明する: HTTPS送信とコンテキスト収集（カーソル前後、ファイル名、open tab、プロジェクト構造）と**Fill-in-the-Middle (FIM)** -> **proxy filter** -> **toxicityとpersonal dataのfiltering** -> **LLMによるコード生成**。
 - **アウトバウンド**パイプラインの順序を説明する: **ポストプロセッシング**（toxicityの除去、XSS/SQLiを対象とするコード品質/security check、任意の約150文字の**matching public code** filterによる一致箇所の破棄または切り詰め） -> **配信とフィードバックループ**。
 - **Fill-in-the-Middle (FIM)**が解決する問題、つまりカーソル前後のprefixとsuffixの両方を取り込むことを説明する。
 - prompt-hackingの試みがmodelに届く前にAzure proxy layerでブロックされる理由を理解する。
 
 ## まとめ
 
-- Copilotのインバウンドパイプラインはローカルコンテキストを収集し、Fill-in-the-Middle (FIM)の前処理を適用してから、GitHub所有のAzure tenant内のproxyにHTTPS経由でプロンプトを送信します。
+- Copilotのインバウンドパイプラインはローカルコンテキストを収集し、Fill-in-the-Middle (FIM)の前処理を適用してから、proxyにHTTPS経由でプロンプトを送信します。
 - インバウンドのproxyとsafety filterは、LLM inferenceの前にprompt manipulation、ヘイトスピーチ、個人データをブロックします。
 - アウトバウンドのポストプロセッシングは、生成コードのtoxicity、XSSやSQL injectionなどの一般的な脆弱性、そして任意の約150文字のpublic GitHub codeとの一致を検査します。
 - アウトバウンドcheckに失敗した提案は、開発者のeditorに届く前に切り詰めるか破棄されます。

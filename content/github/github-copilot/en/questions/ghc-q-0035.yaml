@@ -17,7 +17,7 @@ answer: [c]
 explanation:
   correct: "Every model has a fixed token context window holding system instructions, prompts, responses, and tool outputs; large logs and long threads exhaust that window so older turns drop out."
   wrong:
-    a: "28 days is the web/mobile chat retention setting, unrelated to in-session token context limits."
+    a: "Data retention rules do not set the maximum number of context tokens for a request or an HTTPS connection lifetime."
     b: "Copilot Chat never deletes repository custom instruction files automatically."
     d: "Content exclusions filter specific file paths rather than truncating chat turn counts."
 sources:

@@ -7,7 +7,7 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: An API reference lists `GET /organizations/:organizationId/devices` to retrieve devices for one Meraki organization.
+scenario: An API reference lists `GET /organizations/{organizationId}/devices` to retrieve devices for one Meraki organization.
 question: How should the client use the documented path?
 options:
 - id: a
@@ -15,23 +15,24 @@ options:
 - id: b
   text: Use DELETE because the path contains a specific organization identifier
 - id: c
-  text: Send the literal colon placeholder because it is a required part of every URL
+  text: Send the literal braced placeholder because it is a required part of every URL
 - id: d
   text: Move the organization identifier into the body without checking the endpoint definition
 answer:
 - a
 explanation:
-  correct: The colon notation marks a path parameter. The client supplies the real identifier and uses the documented GET method.
+  correct: The braced value marks a path parameter. The client supplies the real identifier and uses the documented GET method.
   wrong:
     b: The operation documents GET for retrieving the list.
-    c: The colon notation is a documentation placeholder.
+    c: The braced value is a documentation placeholder.
     d: The endpoint defines the identifier in its path, and the GET request does not require a body here.
 sources:
-- url: https://developer.cisco.com/meraki/api-v1/getting-started/
-  title: Getting Started, Meraki Dashboard API v1
-  checked: 2026-12-19
+- url: https://raw.githubusercontent.com/meraki/openapi/fb8015cc0f90d2c687af9ff0a7b2d13a672a4db6/openapi/spec3.json
+  title: Meraki Dashboard API v1.77.0 OpenAPI specification
+  checked: 2026-12-23
   expect:
-  - GET /organizations/:organizationId/devices
+  - "/organizations/{organizationId}/devices"
+  - getOrganizationDevices
 review:
   expert:
     by: ''

@@ -10,8 +10,8 @@ origin: ai-draft
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow
     title: "GitHub Copilot user prompt process flow (Microsoft Learn)"
-    checked: 2026-12-18
-    expect: ["fill-in-the-middle", "proxy server hosted in a github-owned microsoft azure tenant", "post-processing"]
+    checked: 2026-12-23
+    expect: ["fill-in-the-middle", "proxy filter", "post-processing"]
   - url: https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
     title: "Managing GitHub Copilot policies as an individual subscriber (GitHub Docs)"
     checked: 2026-12-18
@@ -42,7 +42,7 @@ Before any request hits an AI model, the Copilot client and backend build a stru
 
 ### Inbound proxy filtering and toxicity/privacy screening
 
-Once assembled, the prompt passes through a **proxy server hosted in a GitHub-owned Microsoft Azure tenant** before reaching the LLM:
+Once assembled, the prompt passes through a **proxy server** before reaching the LLM:
 
 - **Proxy filter (anti-abuse and prompt security)**: The proxy inspects traffic to block prompt-hacking attempts designed to manipulate the system into revealing internal instructions or model generation internals.
 - **Toxicity filtering**: Content-filtering algorithms scan inbound text to block hate speech, offensive language, or harmful material before intent extraction and generation proceed.
@@ -60,7 +60,7 @@ After passing inbound filters, the prompt reaches the selected LLM (or routed mo
 | Pipeline stage | Direction | Where it runs | Primary responsibility |
 | --- | --- | --- | --- |
 | Context gathering & FIM | Inbound | Client IDE / prompt builder | Collect prefix, suffix, filename, open tabs; apply Fill-in-the-Middle |
-| Azure proxy filter | Inbound | GitHub-owned Microsoft Azure tenant | Block prompt-extraction/hacking attempts and validate traffic |
+| Proxy filter | Inbound | GitHub’s Azure tenant or another model provider | Block prompt-extraction/hacking attempts and validate traffic |
 | Toxicity & personal data filter | Inbound | Copilot safety pipeline | Screen hate speech, abusive input, and personal data (names, addresses, IDs) |
 | LLM inference | Core | Hosted Copilot model endpoints | Generate candidate tokens conditioned on prompt and context |
 | Post-processing quality & public-code check | Outbound | Copilot proxy / safety layer | Screen XSS/SQLi, toxicity, and ~150-char public code matches; discard or truncate failures |
@@ -102,14 +102,14 @@ Trace how the inbound and outbound pipeline handles this completion request:
 
 ## Exam focus
 
-- Sequence the **inbound** pipeline: HTTPS transmission and context gathering (before/after cursor, filename, open tabs, project structure) with **Fill-in-the-Middle (FIM)** -> **proxy filter in a GitHub-owned Microsoft Azure tenant** -> **toxicity and personal data filtering** -> **LLM code generation**.
+- Sequence the **inbound** pipeline: HTTPS transmission and context gathering (before/after cursor, filename, open tabs, project structure) with **Fill-in-the-Middle (FIM)** -> **proxy filter** -> **toxicity and personal data filtering** -> **LLM code generation**.
 - Sequence the **outbound** pipeline: **post-processing** (toxicity removal, code quality/security checks for XSS/SQLi, optional ~150-character **matching public code** filter that discards or truncates matches) -> **delivery and feedback loop**.
 - Explain what **Fill-in-the-Middle (FIM)** solves (incorporating both prefix and suffix code around the cursor).
 - Recognize why prompt-hacking attempts are blocked at the Azure proxy layer before hitting the model.
 
 ## Summary
 
-- Copilot's inbound pipeline gathers local context, applies Fill-in-the-Middle (FIM) pre-processing, and sends prompts over HTTPS to a proxy in a GitHub-owned Azure tenant.
+- Copilot's inbound pipeline gathers local context, applies Fill-in-the-Middle (FIM) pre-processing, and sends prompts over HTTPS to a proxy.
 - Inbound proxy and safety filters block prompt manipulation, hate speech, and personal data before LLM inference.
 - Outbound post-processing screens generated code for toxicity, common vulnerabilities like XSS and SQL injection, and optional ~150-character matches against public GitHub code.
 - Suggestions failing outbound checks are truncated or discarded before reaching the developer's editor.

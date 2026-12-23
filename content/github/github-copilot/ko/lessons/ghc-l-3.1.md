@@ -16,10 +16,10 @@ summary: 개인, Business 및 Enterprise 플랜 전반에서 GitHub Copilot이 �
 
 모든 Copilot 상호작용은 클라이언트(IDE extension, Copilot CLI, Copilot app, GitHub.com 또는 GitHub Mobile)에서 GitHub가 관리하는 Copilot 서비스와 호스팅 LLM endpoint로 암호화된 **HTTPS** 전송을 통해 시작됩니다. 이후 프롬프트, 코드 조각 및 제안이 어떻게 처리되는지는 두 가지 기준, 즉 보유한 **Copilot 플랜**과 사용하는 **사용 환경**에 따라 달라집니다.
 
-- **IDE 인라인 코드 제안**: Copilot Business 및 Copilot Enterprise에서는 물론, Individual 구독자가 telemetry/training 공유를 거부한 경우에도 인라인 자동 완성 생성에 사용된 프롬프트와 코드 컨텍스트는 제안이 반환되는 즉시 **폐기됩니다**. 이 데이터는 **GitHub의 foundation model 학습에 절대 사용되지 않습니다**.
-- **IDE Copilot Chat 및 Copilot CLI (Business 및 Enterprise)**: Copilot Business 및 Copilot Enterprise에서는 기본적으로 완료된 결과가 전달된 후 GitHub가 서버에 프롬프트나 응답을 **보존하지 않습니다**.
-- **GitHub.com 및 GitHub Mobile의 Copilot**: 웹 및 모바일 채팅 대화는 기기와 세션 간에 유지되므로, Copilot Business 및 Copilot Enterprise에서 GitHub는 기본적으로 프롬프트와 제안을 **최대 28일 동안** 보존합니다(기업 정책 및 trust center 정책 적용).
-- **Individual 플랜(Free, Student, Pro, Pro+, Max)**: Individual 구독자는 개인 GitHub Copilot 설정에서 모델 개선을 위해 GitHub와 프롬프트 및 코드 조각을 공유하지 않도록 설정할 수 있습니다. Individual 사용자가 Copilot Business 또는 Copilot Enterprise 조직에 가입하면 Individual 구독은 취소되고, 조직의 데이터 처리 보호 정책이 해당 사용자 좌석에 자동 적용됩니다.
+- **IDE 인라인 제안(Business 및 Enterprise)**. GitHub는 IDE 입력과 출력을 기본적으로 보관하지 않습니다. 확인된 정책 위반 조사나 서비스 보호를 위해 범위와 기간을 제한한 예외가 적용될 수 있습니다.
+- **IDE Chat, Copilot app 및 Copilot CLI(Business 및 Enterprise)**. 서비스 입력과 출력의 기본 처리 방식은 로컬 세션 기록이나 사용량 데이터와 별개입니다. 각 저장 방식을 따로 확인합니다.
+- **GitHub.com과 Mobile**. 보존 기간과 기록은 사용 환경, 요금제, 설정, 데이터 종류에 따라 달라집니다. 사용을 승인하기 전에 현재 [GitHub Copilot Trust Center](https://copilot.github.trust.page/faq)를 확인합니다.
+- **개인 요금제**. 요금제와 현재 데이터 설정을 확인합니다. 사용자가 옵트아웃하지 않으면 Free, Pro, Pro+, Max의 상호 작용을 AI 모델 학습에 사용할 수 있습니다. GitHub의 표준 정책은 Business 및 Enterprise 고객 데이터를 모델 학습에 사용하지 않습니다.
 
 ### 로컬 세션 저장소와 클라우드 세션 저장소
 
@@ -35,9 +35,9 @@ Copilot은 프롬프트 코드 보존과 별도로 제한된 운영 telemetry(�
 
 | 플랜 / 사용 환경 | 프롬프트 및 제안 보존(기본값) | foundation model 학습에 사용되나요? | 세션 지속성 모델 |
 | --- | --- | --- | --- |
-| Business / Enterprise: IDE 인라인 제안 | 응답 후 즉시 폐기 | 아니요 | 서버에는 저장되지 않음. 메모리에서만 임시 처리 |
-| Business / Enterprise: IDE Chat 및 로컬 CLI | 기본적으로 GitHub가 보존하지 않음 | 아니요 | 로컬 저장소(CLI/app의 경우 `~/.copilot/session-state/`) |
-| Business / Enterprise: GitHub.com 및 Mobile | 기본적으로 최대 `28`일 보존 | 아니요 | 클라우드 세션 기록 또는 샌드박스 스냅샷 |
+| Business / Enterprise: IDE 인라인 제안 | 서비스 입력 및 출력을 기본적으로 보관하지 않으며 제한된 예외가 있음 | 표준 정책에 따라 사용하지 않음 | 편집기의 로컬 데이터는 별도로 확인 |
+| Business / Enterprise: IDE Chat과 로컬 CLI | 서비스 입력 및 출력을 기본적으로 보관하지 않으며 제한된 예외가 있음 | 표준 정책에 따라 사용하지 않음 | 로컬 저장과 세션 기능은 별개 |
+| Business / Enterprise: GitHub.com과 Mobile | 기능 및 현재 정책에 따름 | 표준 정책에 따라 사용하지 않음 | 선택한 환경에서 기록 확인 |
 | GitHub Actions의 Cloud agent | 저장소 PR/세션 화면에 세션 로그 보관 | 아니요 | 실행 후 임시 runner 제거. 저장소 읽기 권한자와 공유 |
 | Individual (Free / Pro / Pro+ / Max) | 개인 개인정보 설정에 따름 | 개인 설정에서 공유 거부 가능 | 로컬 IDE/CLI 및 개인 계정 설정 |
 
@@ -65,7 +65,7 @@ copilot config
 
 ## 흔히 발생하는 문제
 
-- **IDE 인라인 자동 완성이 28일 동안 저장된다고 가정하는 경우**: 인라인 제안은 반환 후 폐기됩니다. 기본 28일 보존 기간은 Business/Enterprise의 GitHub.com 및 GitHub Mobile 채팅 기록에 적용됩니다.
+- **IDE 규칙을 다른 모든 환경에 적용하는 경우**. 보존 요구 사항을 정하기 전에 요금제, 기능, 데이터 종류를 확인합니다. 웹과 모바일의 기록은 현재 정책을 확인합니다.
 - **로컬 `~/.copilot/session-state/` 파일이 기업 감사 로그에 표시된다고 가정하는 경우**: 로컬 CLI 및 IDE 세션 파일은 개발자의 워크스테이션(또는 개인 동기화 저장소)에 남으며 기업 감사 로그에는 나타나지 않습니다.
 - **개발자가 회사 저장소에서 개인 Copilot Free/Pro 계정을 사용하도록 허용하는 경우**: Business 또는 Enterprise 좌석으로 대체하지 않으면 개인 계정에는 기업의 학습 금지 보장, 콘텐츠 제외 또는 정책 잠금이 적용되지 않습니다.
 - **클라우드 샌드박스 세션과 GitHub Actions 세션을 혼동하는 경우**: Actions 기반 클라우드 세션은 기본적으로 저장소 협업자와 공유되지만, 클라우드 샌드박스 세션은 기본적으로 공유되지 않습니다.
@@ -73,7 +73,7 @@ copilot config
 
 ## 시험 핵심 내용
 
-- **Copilot Business** 및 **Copilot Enterprise**에서 사용 환경별 데이터 보존을 비교합니다. IDE 제안은 즉시 폐기되고, IDE Chat 및 CLI는 기본적으로 보존되지 않으며, GitHub.com 및 Mobile은 기본적으로 최대 **28일** 보존됩니다.
+- Business 및 Enterprise에서 IDE 입력과 출력, 기타 환경, 로컬 세션 상태와 사용량 데이터의 기본 처리를 구분합니다.
 - Business 및 Enterprise의 프롬프트와 코드 조각은 GitHub의 foundation model 학습에 **사용되지 않음**을 알아야 합니다. Individual 구독자는 개인 설정에서 공유 여부를 제어합니다.
 - 세션 데이터가 저장되는 위치를 구분합니다(로컬 `~/.copilot/session-state/`, 임시 Actions runner, 재개 가능한 클라우드 샌드박스).
 - 기업 거버넌스에서 Business/Enterprise 좌석과 네트워크/firewall 제어를 함께 사용해 관리되지 않는 개인 Copilot 플랜을 차단하는 이유를 이해합니다.
@@ -81,6 +81,6 @@ copilot config
 ## 요약
 
 - 모든 Copilot 트래픽은 HTTPS를 통해 이동하며, 보존 및 학습 규칙은 플랜 등급과 사용 환경에 따라 달라집니다.
-- Business 및 Enterprise에서는 IDE 자동 완성이 즉시 폐기되고, IDE/CLI 채팅은 기본적으로 GitHub가 보존하지 않으며, 웹/모바일 채팅은 foundation model 학습에 사용되지 않은 채 기본적으로 최대 28일 보존됩니다.
+- GitHub 표준 정책은 Business 및 Enterprise 고객 데이터를 모델 학습에 사용하지 않습니다. 보존은 기능, 사용 환경, 데이터 종류별로 확인합니다.
 - 로컬 CLI/app 세션은 `~/.copilot/session-state/`에 기록을 저장하며, 클라우드 세션은 임시 Actions 환경 또는 재개 가능한 격리 샌드박스에서 실행됩니다.
 - 개발자를 Individual에서 Business/Enterprise 좌석으로 옮기면 일관된 기업 개인정보 보호 및 정책 적용이 보장됩니다.

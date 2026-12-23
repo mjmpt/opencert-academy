@@ -11,9 +11,9 @@ options:
 - id: c
   text: La caché del navegador del cliente elimina SQL injection; el firewall DNS elimina la manipulación de prompts
 - id: d
-  text: Un filtro de proxy entrante en un tenant de Azure propiedad de GitHub bloquea la manipulación de prompts; las comprobaciones salientes de posprocesamiento revisan la calidad del código para XSS y SQL injection
+  text: "El proxy entrante filtra el tráfico de prompts y el posprocesamiento saliente incluye comprobaciones de las respuestas generadas"
 explanation:
-  correct: Los prompts entrantes pasan por un filtro de proxy en un tenant de Microsoft Azure propiedad de GitHub que bloquea el prompt hacking, mientras que el posprocesamiento saliente comprueba las respuestas para detectar toxicidad, problemas de calidad relacionados con XSS/SQLi y coincidencias con código público.
+  correct: "El proxy filtra el tráfico entrante. El posprocesamiento puede comprobar la calidad, la seguridad y las coincidencias con código público. El alojamiento del proxy depende del fabricante del modelo. El equipo debe revisar y probar el código generado."
   wrong:
     a: Los registros de auditoría registran eventos empresariales de forma pasiva, y los hooks de git se ejecutan solo al hacer commit o push.
     b: ESLint y GitHub Actions se ejecutan localmente o en CI, no dentro del flujo en tiempo real de proxy y posprocesamiento de Copilot.

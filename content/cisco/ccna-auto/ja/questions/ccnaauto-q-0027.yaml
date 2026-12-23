@@ -1,7 +1,7 @@
 id: ccnaauto-q-0027
 exam: ccna-auto
 lang: ja
-scenario: APIリファレンスには、Meraki組織内の機器を取得する `GET /organizations/:organizationId/devices` が記載されています。
+scenario: APIリファレンスには、Meraki組織内の機器を取得する `GET /organizations/{organizationId}/devices` が記載されています。
 question: クライアントは文書化されたパスをどう使うべきですか？
 options:
 - id: a
@@ -9,12 +9,12 @@ options:
 - id: b
   text: 組織識別子を含むパスなのでDELETEを使う
 - id: c
-  text: URLの必須部分なのでコロン付きプレースホルダーをそのまま送る
+  text: URLの必須部分なので波括弧付きのプレースホルダーをそのまま送る
 - id: d
   text: エンドポイント定義を確認せず、組織識別子をボディへ移す
 explanation:
-  correct: コロン表記はパスパラメーターを示します。実際の識別子を指定し、文書化されたGETメソッドを使います。
+  correct: 波括弧の表記はパスパラメーターを示します。実際の識別子を指定し、文書化されたGETメソッドを使います。
   wrong:
     b: この操作は一覧取得のGETとして文書化されています。
-    c: コロン表記はドキュメント上のプレースホルダーです。
+    c: 波括弧の表記はドキュメント上のプレースホルダーです。
     d: エンドポイントでは識別子をパスに置き、このGET操作にボディは不要です。

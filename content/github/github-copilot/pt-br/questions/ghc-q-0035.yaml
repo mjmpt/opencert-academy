@@ -15,6 +15,6 @@ options:
 explanation:
   correct: Cada modelo tem uma janela fixa de contexto de tokens que comporta instruções do sistema, prompts, respostas e saídas de ferramentas. Logs grandes e conversas longas esgotam essa janela, fazendo com que as interações mais antigas saiam dela.
   wrong:
-    a: O período de 28 dias é a configuração de retenção do chat na Web e em dispositivos móveis, sem relação com os limites de contexto de tokens durante uma sessão.
+    a: "As regras de retenção não definem o limite de tokens do contexto de uma solicitação ou a duração de uma conexão HTTPS."
     b: O Copilot Chat nunca exclui automaticamente arquivos de instruções personalizadas do repositório.
     d: As exclusões de conteúdo filtram caminhos de arquivos específicos, em vez de limitar a quantidade de interações no chat.

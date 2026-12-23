@@ -26,7 +26,7 @@ Antes que qualquer solicitação chegue a um modelo de IA, o cliente e o backend
 
 ### Filtragem pelo proxy de entrada e análise de toxicidade/privacidade
 
-Depois de montado, o prompt passa por um **servidor proxy hospedado em um tenant do Microsoft Azure pertencente ao GitHub** antes de chegar ao LLM:
+Depois de montado, o prompt passa por um **servidor proxy** antes de chegar ao LLM:
 
 - **Filtro do proxy (segurança contra abuso e de prompts)**: O proxy inspeciona o tráfego para bloquear tentativas de manipulação de prompts destinadas a fazer o sistema revelar instruções internas ou detalhes internos da geração do modelo.
 - **Filtragem de toxicidade**: Algoritmos de filtragem de conteúdo analisam o texto de entrada para bloquear discurso de ódio, linguagem ofensiva ou material nocivo antes de prosseguirem a extração de intenção e a geração.
@@ -44,7 +44,7 @@ Depois de passar pelos filtros de entrada, o prompt chega ao LLM selecionado (ou
 | Etapa do pipeline | Direção | Onde é executada | Responsabilidade principal |
 | --- | --- | --- | --- |
 | Coleta de contexto e FIM | Entrada | IDE do cliente / criador de prompts | Coletar prefixo, sufixo, nome do arquivo e abas abertas; aplicar Fill-in-the-Middle |
-| Filtro do proxy do Azure | Entrada | Tenant do Microsoft Azure pertencente ao GitHub | Bloquear tentativas de extração/manipulação de prompts e validar o tráfego |
+| Filtro do proxy | Entrada | um tenant do Azure do GitHub ou de outro fabricante de modelos | Bloquear tentativas de extração/manipulação de prompts e validar o tráfego |
 | Filtro de toxicidade e dados pessoais | Entrada | Pipeline de segurança do Copilot | Analisar discurso de ódio, entradas abusivas e dados pessoais (nomes, endereços, IDs) |
 | Inferência do LLM | Núcleo | Endpoints de modelos hospedados do Copilot | Gerar tokens candidatos com base no prompt e no contexto |
 | Verificação de qualidade do pós-processamento e de código público | Saída | Proxy / camada de segurança do Copilot | Analisar XSS/SQLi, toxicidade e correspondências com código público em aproximadamente 150 caracteres; descartar ou truncar resultados que não passam |
@@ -86,14 +86,14 @@ Acompanhe como o pipeline de entrada e saída processa essa solicitação de con
 
 ## Foco do exame
 
-- Ordene o pipeline de **entrada**: transmissão por HTTPS e coleta de contexto (antes/depois do cursor, nome do arquivo, abas abertas, estrutura do projeto) com **Fill-in-the-Middle (FIM)** -> **filtro do proxy em um tenant do Microsoft Azure pertencente ao GitHub** -> **filtragem de toxicidade e dados pessoais** -> **geração de código pelo LLM**.
+- Ordene o pipeline de **entrada**: transmissão por HTTPS e coleta de contexto (antes/depois do cursor, nome do arquivo, abas abertas, estrutura do projeto) com **Fill-in-the-Middle (FIM)** -> **filtro do proxy** -> **filtragem de toxicidade e dados pessoais** -> **geração de código pelo LLM**.
 - Ordene o pipeline de **saída**: **pós-processamento** (remoção de toxicidade, verificações de qualidade/segurança do código para XSS/SQLi, filtro opcional de aproximadamente 150 caracteres para **correspondência com código público**, que descarta ou trunca correspondências) -> **entrega e ciclo de feedback**.
 - Explique o que **Fill-in-the-Middle (FIM)** resolve (a incorporação do prefixo e do código de sufixo ao redor do cursor).
 - Reconheça por que as tentativas de manipulação de prompts são bloqueadas na camada do proxy do Azure antes de chegarem ao modelo.
 
 ## Resumo
 
-- O pipeline de entrada do Copilot coleta contexto local, aplica o pré-processamento Fill-in-the-Middle (FIM) e envia prompts por HTTPS a um proxy em um tenant do Azure pertencente ao GitHub.
+- O pipeline de entrada do Copilot coleta contexto local, aplica o pré-processamento Fill-in-the-Middle (FIM) e envia prompts por HTTPS a um proxy.
 - O proxy de entrada e os filtros de segurança bloqueiam a manipulação de prompts, o discurso de ódio e os dados pessoais antes da inferência do LLM.
 - O pós-processamento de saída analisa o código gerado em busca de toxicidade, vulnerabilidades comuns, como XSS e SQL injection, e correspondências opcionais de aproximadamente 150 caracteres com código público do GitHub.
 - Sugestões que falham nas verificações de saída são truncadas ou descartadas antes de chegarem ao editor do desenvolvedor.
