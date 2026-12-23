@@ -562,6 +562,9 @@ func (lib *Library) CheckLinks(ctx context.Context, client *http.Client) []Probl
 			switch {
 			case challenge && status != http.StatusOK:
 				warn(fmt.Sprintf("answered %d with an access challenge, check in a browser", status))
+			case err == nil && status == http.StatusOK && host == "help.salesforce.com" &&
+				parsed.Path == "/s/articleView" && text == "salesforce help loading × sorry to interrupt css error refresh":
+				warn("returned the Salesforce Help JavaScript shell, verify the rendered article and expected phrases in a browser")
 			case err != nil && isTimeout(err):
 				warn(fmt.Sprintf("timed out after retries, re-check later: %v", err))
 			case err != nil:
