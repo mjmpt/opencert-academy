@@ -10,19 +10,19 @@ origin: ai-draft
 sources:
   - url: https://gateway-api.sigs.k8s.io/guides/user-guides/multiple-ns/
     title: "Gateway API"
-    checked: 2026-12-13
+    checked: 2026-12-23
     expect: ["Cross-Namespace routing"]
   - url: https://gateway-api.sigs.k8s.io/reference/api-types/referencegrant/
     title: "ReferenceGrant (Gateway API)"
-    checked: 2026-12-13
+    checked: 2026-12-23
     expect: ["ReferenceGrant"]
-  - url: https://gateway-api.sigs.k8s.io/guides/traffic-splitting/
+  - url: https://gateway-api.sigs.k8s.io/guides/user-guides/traffic-splitting/
     title: "Traffic splitting (Gateway API)"
-    checked: 2026-12-13
+    checked: 2026-12-23
     expect: ["relative weights"]
   - url: https://gateway-api.sigs.k8s.io/reference/api-spec/
     title: "Gateway API specification"
-    checked: 2026-12-13
+    checked: 2026-12-23
     expect: ["ResolvedRefs", "RefNotPermitted"]
 review:
   expert: { by: "", date: "" }
@@ -30,96 +30,96 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Share a staging listener with one application namespace
+The platform team owns a Gateway in `edge`. The reporting team owns an HTTPRoute and a Service in `reports`. The route must accept requests for `reports.example.com` under `/reports`. The platform team needs to keep routes from other namespaces off that listener. Verify both the resource attachment and an application request through the configured address.
+:::
 
-Several teams share one ingress entry point and need path routing, header matching, weighted traffic splits, and delegation per team namespace. Classic Ingress annotations cannot express this cleanly. The platform adopts the Gateway API: infrastructure Gateway with listeners, application HTTPRoutes attached per namespace. Gateway API is an explicit recent CKA competency.
+## Follow ownership through the Gateway API objects
 
-## What you need to know
+Gateway API uses extension resources. Before using these manifests, confirm that your environment serves the Gateway API resources and has a compatible implementation. The CustomResourceDefinitions add types to the API. A Gateway controller watches resources for the classes it supports and programs the routing data plane. Installing the types alone leaves no implementation to reconcile the route. Read the class documented for your cluster and check its status before selecting it.
 
-### Gateway separates infrastructure from routes
+A GatewayClass is cluster-scoped. It identifies the implementation through its controller name and can expose controller-specific configuration. The namespaced Gateway refers to that class and describes listener ports, protocols, hostnames, and which route types or namespaces may attach. A namespaced HTTPRoute declares a parent and HTTP matching and forwarding rules. The backend can be an ordinary Service whose selected Pods provide the application. This separation lets the platform team manage the listener and delegate route changes without giving each application owner permission to modify it.
 
-A GatewayClass defines the controller implementation and parameters. A Gateway instance provisions listeners on ports and protocols with hostnames, attaching underlying load balancer or proxy configuration per implementation. A Route attaches to a Gateway through parentRefs, subject to the listener's allowedRoutes rules. A ReferenceGrant in the target namespace authorizes eligible cross-namespace object references, such as a route backend pointing to a Service there. These are separate controls. This separation lets platform teams own entry points while application teams own routing without editing shared ingress monoliths. TLS termination modes on listeners handle certificate binding Gateway side. The platform sets allowedRoutes on each listener to control which namespaces may attach routes.
+The route owner should obtain the Gateway namespace, listener name and permitted hostname from the platform owner before creating the Route. Those values are part of the application access contract. The platform owner should confirm that their implementation supports HTTPRoute for that listener. If the team later adds a second listener, maintain explicit section names in parent references where they are needed. This makes the selected listener visible in the reviewed manifest and gives the operator a concrete place to look in status when the Gateway accepts other applications successfully.
 
-Platform owns Gateways. Teams own HTTPRoutes. Boundaries are type-level.
+The cluster may report multiple Gateways. First identify the address and namespace of the one with the intended class and listener. A shared implementation can provision several entry points with distinct configurations. A successful request to a different gateway address does not verify this listener or route. Check the original client hostname against the listener and the HTTPRoute hostname.
 
-### HTTPRoute expresses modern routing intent
+## Attach to an approved listener across namespaces
 
-HTTPRoute rules match paths, hosts, headers, query params, and methods, then forward to backendRefs with weights for canary splits. Filters modify requests: header operations, redirects, URL rewrites. HTTPRoute backendRefs commonly identify Services. Extension references are available only when supported by the Gateway implementation. When multiple routes match, Gateway API defines precedence rules based on match specificity and other route attributes. Use the current API documentation for the exact ordering details. The scenario splits traffic ninety ten by weight for canary analysis without annotation archaeology. Expressiveness is the Gateway API value proposition over Ingress.
-
-Weights, headers, and filters are first-class routing fields.
-
-### Reference grants bound cross namespace references
-
-A Route attaches to a Gateway only when listener allowedRoutes permits its namespace and kind. A cross-namespace backend reference, such as an HTTPRoute pointing to a Service in another namespace, needs a ReferenceGrant created in the target namespace. ReferenceGrant does not grant route attachment to a Gateway. Check Route parent status for attachment and ResolvedRefs status for backend reference problems. Gateway API security model is namespace-aware by design. Exam tasks can distinguish listener route attachment from authorization of a backend reference across namespaces.
-
-The two Services in the example are in the route namespace. Only the Gateway is in another namespace.
-
-### Status fields report attachment and programming
-
-Gateway status shows listener conditions and programmed addresses. Route status shows parents with conditions Accepted True or False with reasons. An accepted route can still have ResolvedRefs set to False. Look for RefNotPermitted when the target namespace has not authorized a backend reference. The administrator debugs a canary by reading HTTPRoute parent conditions before touching Gateways. Gateway API observability through status resources is a designer feature curriculum tasks exercise. Ingress status by comparison offers addresses only.
-
-Conditions explain acceptance. Debug routes through status first.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the shared entry point split, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the shared entry point split as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Stand up a Gateway with listeners and attach weighted HTTPRoutes from a team namespace.
-
-1. Inspect available GatewayClasses in the cluster.
-2. Create a Gateway with HTTP listener and hostname.
-3. Set allowedRoutes on the Gateway listener to allow the team route namespace.
-4. If the route references a backend Service in another namespace, create a ReferenceGrant in that Service namespace.
-5. Attach HTTPRoutes splitting traffic by weight between versions.
-6. Read route and gateway status conditions to verify acceptance.
+This manifest adapts the upstream [Cross-Namespace routing](https://gateway-api.sigs.k8s.io/guides/user-guides/multiple-ns/) example. It uses its explicit listener admission and HTTPRoute parent reference, with a staged HTTP listener for this fixture. It assumes the `edge` and `reports` namespaces, the example `shared-gateway-class`, and the Service `reports-api` on Service port 8080 exist. Use an installed and approved class in your own staging environment.
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: shared-gateway
+  namespace: edge
+spec:
+  gatewayClassName: shared-gateway-class
+  listeners:
+    - name: reports-http
+      protocol: HTTP
+      port: 80
+      hostname: reports.example.com
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: reports
+---
+apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
-metadata: {name: api-canary, namespace: team-a}
+metadata:
+  name: reports
+  namespace: reports
 spec:
   parentRefs:
-  - {name: shared-gateway, namespace: platform}
-  hostnames: ["api.example.com"]
+    - name: shared-gateway
+      namespace: edge
+      sectionName: reports-http
+  hostnames:
+    - reports.example.com
   rules:
-  - matches:
-    - path: {type: PathPrefix, value: /api}
-    backendRefs:
-    - {name: api-v1, port: 80, weight: 90}
-    - {name: api-v2, port: 80, weight: 10}
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /reports
+      backendRefs:
+        - name: reports-api
+          port: 8080
 ```
 
-The HTTPRoute attaches to the shared platform Gateway by parentRef when the listener allowedRoutes policy permits its namespace and route kind. A backend Service in another namespace requires a ReferenceGrant in the target namespace. Rules match host and path prefix, then split traffic across backend Services by relative weight. Status conditions on parents report acceptance or rejection reasons from the controller. Weighted backends implement canaries declaratively without ingress annotations.
+The parent reference names the Gateway's namespace and listener section. The listener independently allows Routes from only the namespace named by its selector. Both settings matter. If the owner changes the listener name, the original `sectionName` can no longer select it. If the namespace is outside the selector, a correctly written parent reference is insufficient to attach. The HTTPRoute and listener hostnames should overlap. The `/reports` path prefix matches paths such as `/reports/health` by segment. It does not match `/reports-extra`. The backend port is the Service port, which may forward to a different application target port.
 
-| Resource | Owner | Purpose |
-|---|---|---|
-| GatewayClass | Platform, vendor supplied | Controller implementation selection |
-| Gateway | Platform team | Listeners, addresses, TLS entry |
-| HTTPRoute | Application teams | Routing and traffic splitting rules |
-| allowedRoutes | Gateway listener | Which route namespaces and kinds may attach |
-| ReferenceGrant | Target namespace | Which cross-namespace references are permitted |
+The Route references a backend in its own namespace. If a team moves the Service into a different namespace, verify a [ReferenceGrant](https://gateway-api.sigs.k8s.io/reference/api-types/referencegrant/) in the Service's namespace authorizes the reference from that route type and source namespace. Listener admission governs Route attachment to the Gateway. The ReferenceGrant governs object references of the supported kinds, such as a cross-namespace backend. Keep the two checks separate during reviews. An unintended grant with a broad scope can permit more references than this application needs.
 
-## Common pitfalls
+Changing the match or the backend has different observable results. A matched request can reach the wrong healthy application after a backend name is changed. An incorrect prefix can leave the request unmatched, or a more specific route can handle it. Record the request hostname and path, selected parent and returned application identity. If the intended application needs a path rewrite, review the implementation's filter support and configure it explicitly. A prefix match alone decides which rule applies. Sending a request below that prefix does not by itself remove the prefix before forwarding it.
 
-- **Expecting Ingress annotations to port.** Gateway API models routing natively. Rewrite intent, not annotations.
-- **Confusing attachment with backend permission.** allowedRoutes controls route attachment. ReferenceGrant authorizes selected cross-namespace references. Check parent status for attachment and ResolvedRefs for backend references.
-- **One Gateway per team default sprawl.** Shared Gateways scale platform entry. Delegate routes instead.
-- **Ignoring parent condition reasons.** Rejections explain themselves. Read status first.
-- **Weighted splits without observability.** Canary outcomes need metrics. Pair routes with dashboards.
+:::predict A Gateway accepts routes from reports, but the HTTPRoute selects an old listener name. Which object fields would you compare first?
+:::
 
-## Exam focus
+## Read status and send the intended request
 
-- Model entry points with GatewayClass and Gateway listeners.
-- Route traffic with HTTPRoute matches, filters, and weights.
-- Set listener allowedRoutes for route attachment.
-- Use ReferenceGrant for permitted cross-namespace references.
-- Debug acceptance through status conditions.
+After a reviewed staging apply, check the Gateway's listener status and the HTTPRoute status for the selected parent. Use the conditions documented by the [Gateway API specification](https://gateway-api.sigs.k8s.io/reference/api-spec/). Confirm the condition's observed generation corresponds to the current resource. An older success can predate the change you are testing. A Route can be accepted while references for its rules fail to resolve. Read both `Accepted` and `ResolvedRefs`, including their reasons and messages. A missing Service and a cross-namespace backend without permission call for different changes. Check the Gateway's published address and `Programmed` condition, then use an application request to verify the configured path actually responds.
 
-## Summary
+```bash
+kubectl get gatewayclass shared-gateway-class
+kubectl -n edge get gateway shared-gateway -o yaml
+kubectl -n reports get httproute reports -o yaml
+kubectl -n reports get service reports-api
+kubectl -n reports get endpointslices -l kubernetes.io/service-name=reports-api
+curl --max-time 5 --resolve reports.example.com:80:192.0.2.40 http://reports.example.com/reports/health
+```
 
-- The shared entry point split comes first: read current cluster state before changing anything.
-- **Gateway separates infrastructure from routes**: A GatewayClass defines the controller implementation and parameters.
-- **HTTPRoute expresses modern routing intent**: HTTPRoute rules match paths, hosts, headers, query params, and methods, then forward to backendRefs with weights for canary splits.
-- **Reference grants bound cross namespace references**: A Route references a Gateway through parentRefs and attaches when listener allowedRoutes accepts it. A cross-namespace backend reference needs a ReferenceGrant in the target namespace.
-- **Status fields report attachment and programming**: Gateway status shows listener conditions and programmed addresses.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+The address in the curl command is reserved for documentation. Replace it with the staging listener's assigned IPv4 address. The hostname remains in the URL so the request exercises the intended virtual host. If the listener uses HTTPS, use the expected hostname and a trusted certificate on that listener when verifying it. A response directly from the backend Service does not establish that the gateway matched the route. Record the expected response and which backend handled the request. The negative path `/reports-extra` should not hit this rule, although the listener may have another route for it. Attribute the result to the backend rather than relying on one fixed default response code.
+
+If the Gateway has an address and the Route resolves its Service reference, inspect whether that Service actually has eligible endpoints. Reference resolution describes the existence and validity of the reference. It does not show that the backend Pods are ready or that a tested request will succeed. Compare the Service's port mapping and application readiness before changing a functioning Gateway listener.
+
+## Plan a weighted update only after the base route works
+
+The upstream [Traffic splitting guide](https://gateway-api.sigs.k8s.io/guides/user-guides/traffic-splitting/) uses weights on multiple backend references under one matching rule. In a split between two healthy Services, weights 9 and 1 designate a relative distribution of 90 and 10 percent. A single request does not verify that distribution. Confirm each backend is reachable, collect a representative sample in staging, and use the application's version or request evidence to check where traffic went. To roll back, restore the intended rule and verify this route's latest status and actual responses again.
+
+:::exam-lens Verify class, listener, attachment and backend
+Identify the responsible implementation and check the same parent and listener the HTTPRoute names. Status conditions and the actual host and path request give separate pieces of evidence.
+:::
