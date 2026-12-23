@@ -1,119 +1,99 @@
 ---
 id: cdl-l-4.3
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.3]
 lang: ja
 title: "API のビジネス上の価値と Apigee API Management"
 summary: "API とは何か、組織が公開型 API を公開し収益化することで新しいビジネスをどう作るか、そして Apigee API Management がセキュリティ、制御、インサイトにおいて何を加えるかを説明します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee
+    title: "What is Apigee? (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Apigee", "proxy", "analytics"]
+  - url: https://cloud.google.com/apigee/docs/api-platform/monetization/overview
+    title: "Apigee monetization overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["monetization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief メールで届く天気データを有料のAPI製品にする
+全国の気象会社は毎朝CSVをテレビ局へメールで送り、予報を販売しています。航空会社、農業系スタートアップ、配送アプリは、自社ソフトウェアでリアルタイムの予報を使いたいと求めています。営業は利用量に応じた課金を望み、セキュリティチームは不正な収集やDoS攻撃を心配しています。開発チームは外部の連携先が内部DBを直接検索することを避けたいと考えています。製品責任者は「予報を安全に使えるAPI製品にし、呼び出しごとに安定した収益を得る」と目標を定めました。
+:::
 
-ある国の気象情報会社は、毎朝ファイルをメールで送って、テレビ局に予報を販売しています。航空会社、農家、配送アプリからは、自分たちのシステムの中でリアルタイムの予報データを使えるようにしてほしいという要望が続いています。営業責任者は利用量に応じて課金したいと考えています。セキュリティチームは、スクレイピングや不正利用を心配しています。エンジニアリングチームは、パートナーが予報データベースに直接アクセスして、それを遅くしてしまうことを恐れています。プロダクトマネージャーは目標を次のように書いています。「予報を、パートナーが安全に組み込めて、呼び出しごとに収益を生むプロダクトにすること」
+## APIとは何か、なぜデジタル事業の価値を高めるのか
 
-## 押さえておくべきこと
+**Application Programming Interface（API）**は、あるソフトウェアが別のソフトウェアへデータを求めたり操作を依頼したりするための安定した契約です。例えば `GET /v1/forecast?lat=40.4&lon=-3.7` に対し、JSON形式で天気情報を返します。APIは利用側を内部実装から**decouple**します。利用者が依存するのはAPI契約なので、提供側は契約を守る限り、データベースを交換したりVMからCloud Runへ処理基盤を移したりしても連携を保てます。契約にはendpoint、method、request parameter、authentication、response schema、errorの扱いを含めます。schemaやstatus codeを明確に説明し、変更時は互換性のあるversion移行を用意します。APIがあるだけでセキュリティや可用性が自動的に保証されるわけではありません。認証、quota、監視も設計します。
 
-### API とは何か
+APIは社内ITの機能を新たな事業機会に変えます。**API monetization**では、呼び出しごとの課金、段階別subscription、revenue sharing、開発者向け無料tierで収益を得られます。外部開発者が自社アプリへserviceを組み込むと、新しい販売経路が広がります。社内チームもidentity、料金、notification APIを再利用できます。REST APIで旧式mainframeやERPを包めば、大規模な書き換えを避けながらmobile appと連携できます。管理されたAPIは、認証とquotaの下でAI agentのtool callにも使えます。API利用者は社内の**private**、契約先の**partner**、self-serviceで登録する**public**に分けて管理します。
 
-**アプリケーションプログラミングインターフェース（API）**は、あるソフトウェアが別のソフトウェアにデータや操作を要求するための、定義された方法です。API は、何を要求できるか、どのように要求するか、何が返ってくるかを定めます。配送アプリは、`GET /forecast?lat=..&lon=..` のようなリクエストを送り、次の24時間の天気を JSON で受け取るかもしれません。
+## Apigee API Management: proxyによるセキュリティ、通信制御、開発者portal、収益化
 
-API は内部のシステムを隠します。パートナーは、どのデータベースやサービスが予報を生成しているかを知る必要はありません。この分離によって、API の契約が変わらない限り、提供者はパートナーを壊すことなくバックエンドを変えられます。
+backend serverを外部からの通信に直接さらすと、不正な収集、急な停止、請求漏れにつながります。Google Cloudの**Apigee**は外部からの呼び出しと内部backendの間にmanaged **API proxy**を置くAPI管理基盤です。
 
-### API がビジネス価値を生む理由
-
-API は、内部の機能をプロダクトや接続に変えます。
-
-- **新しい収益**: パートナーに、呼び出しごとまたはサブスクリプションでアクセス料金を課せます。これが **API の収益化** です。
-- **新しいチャネルとパートナー**: 他社が、あなたのサービスを自社のアプリに組み込み、単独では届かなかった顧客に到達できます。
-- **社内のデリバリーの加速**: チームは、同じ連携を再び作る代わりに、既存の API を再利用します。
-- **エコシステム**: 公開 API は、あなたのプラットフォーム上でプロダクトを作る開発者を引き付けられます。
-- **モダナイズ**: API はレガシーシステムをラップでき、新しいアプリは古いコードを変更せずにそれを使えます。
-
-銀行は決済 API を公開し、小売業者はマーケットプレイスに商品カタログを公開し、物流会社は追跡機能を公開します。いずれの場合も、API はビジネスが他者と接続する方法です。
-
-### API に管理が必要な理由
-
-API を世界に公開すると、疑問が生まれます。誰が呼び出しているのか。どれくらいの呼び出しが許されるのか。パートナーが過剰なトラフィックを送ったらどうなるのか。どう課金するのか。開発者はどう使い方を学ぶのか。**API 管理プラットフォーム**は、これらの問いに1か所で答えます。
-
-### Apigee API Management
-
-**Apigee** は、Google Cloud の API 管理プラットフォームです。API の利用者とバックエンドサービスの間に **API プロキシ** として位置し、バックエンドを変えずに制御を加えられます。主な機能は次のとおりです。
-
-- **セキュリティ**: API キーや OAuth トークンで呼び出し元を認証し、脅威を遮断し、バックエンドを保護する。
-- **トラフィック管理**: レート制限、クォータ、スパイクアローで、1つのパートナーがシステムを圧倒しないようにする。キャッシュでバックエンドの負荷を減らす。
-- **分析**: 誰がどの API をどのくらいの頻度で、どのくらい速く、どのようなエラーを伴って呼び出しているかを確認する。
-- **開発者ポータル**: パートナーが API を見つけ、ドキュメントを読み、キーを取得し、呼び出しをテストできるサイト。
-- **収益化**: レートプランを定義し、API の利用について開発者に課金する。
-- **メディエーションとバージョン管理**: リクエストとレスポンスを変換し、複数の API バージョンを並行して実行する。
-
-| API 管理なし | Apigee あり |
+| API管理なし | Apigee API Managementあり |
 |---|---|
-| パートナーがバックエンドに直接接続する | パートナーが管理された API プロキシを呼び出す |
-| パートナーごとの上限がない | アプリまたはプランごとのクォータとレート制限 |
-| メールによる手作業のオンボーディング | セルフサービスの開発者ポータル |
-| 請求を手作業で行う | 収益化のレートプラン |
-| 利用状況へのインサイトがほとんどない | トラフィックとエラーの分析ダッシュボード |
+| 外部利用者がbackendへ直接接続 | managed **API proxy**がbackendを保護し、内部実装を隠す |
+| 無制限の急増でcore DBを圧迫 | **rate limit、quota、spike arrest**、cacheで抑制 |
+| static認証情報を手作業で共有 | **API key、OAuth 2.0**、threat protection、access control |
+| support ticketで連携先を登録 | **developer portal**で文書、sandbox、keyをself-service提供 |
+| 利用者の傾向やerrorが見えない | **API analytics**で利用量、latency、errorを確認 |
+| 表計算による連携先請求 | **monetization**のrate planとusage billing |
 
-### 公開、パートナー向け、プライベートの API
+Apigeeは**mediationとversioning**も支援します。旧XML responseをJSONへ変換し、`/v1`と`/v2`を並行稼働させることで、既存の連携先に急な変更を強いずに移行できます。
 
-すべての API が世界に開かれているわけではありません。組織は通常、3種類を運用します。
-
-- **プライベート（社内）API** は、組織自身のシステムとチームをつなぎます。再利用を加速させます。
-- **パートナー API** は、契約のもとで選ばれたビジネスパートナーと共有されます。たとえば、在庫数を確認するサプライヤーがこれにあたります。
-- **公開 API** は、外部の開発者に開かれています。多くの場合セルフサービスで登録でき、収益化されることもあります。
-
-同じ管理プラットフォームで3種類すべてを管理でき、それぞれの利用者に応じて異なるセキュリティと上限を設定できます。
-
-### 収益化のモデル
-
-API から収益を得る一般的な方法には、呼び出しごとの課金、月ごとの呼び出し回数のクォータを含む段階的なサブスクリプションプラン、API を通じて販売するパートナーとの収益分配、開発者を引き付けるために小さな無料クォータを提供するフリーミアムプランなどがあります。適切なモデルは、パートナーがデータからどのように価値を得るかによって決まります。無料のティアは API を試す敷居を下げ、有料のティアは利用量の多いユーザーから価値を得ます。
-
-### API と AI エージェント
-
-AI エージェントは、ツールを呼び出すことで行動し、ほとんどのツールは API です。よくドキュメント化され、保護され、管理された API を持つ組織は、自社のエージェントや、パートナーのエージェントが、自社のサービスを安全に使えるようにできます。呼び出し元が自動化されたエージェントである場合、同じ制御（キー、クォータ、分析）でそれらの API を管理することは、さらに重要になります。
-
-## 実際の仕組み
-
-プロダクトマネージャーは、Apigee で予報 API のプロダクトを設計します。
+## Apigeeで `forecast-api` 製品を公開する
 
 ```text
-API プロダクト: forecast-api
-  プロキシのベースパス: /v1/forecast  -> バックエンド: 予報サービス（社内）
-  セキュリティ: パートナーのアプリごとの API キー、プレミアムプランには OAuth
-  トラフィック:
-    無料プラン    1日 1,000 回の呼び出し、スパイクアローは毎秒 10 回
-    プロプラン    1日 100,000 回の呼び出し
-    プレミアムプラン カスタム、レスポンスを5分間キャッシュ
-  収益化: プロとプレミアムは1,000回の呼び出しごとに課金
-  開発者ポータル: ドキュメント、サンプルコード、登録、キー
-  分析: パートナーごとの呼び出し、レイテンシ、エラー率、よく使われるエンドポイント
+API Product: forecast-api
+  Proxy endpoint:   /v1/forecast -> internal Cloud Run forecast service
+  Authentication:   API key (free tier), OAuth 2.0 (pro / enterprise plans)
+  Traffic policies:
+    Free tier       -> 1,000 calls/day, spike arrest 10 req/sec
+    Pro tier        -> 100,000 calls/day
+    Premium tier    -> custom SLA + 5-minute response caching at proxy
+  Monetization:     automated billing per 1,000 calls above included tier
+  Developer portal: interactive OpenAPI docs, sample code, self-service keys
+  Analytics:        top partners, p95 latency, error ratios, endpoint demand
 ```
 
-### ローンチの週
+公開直後、農業系スタートアップは無料sandbox keyを取得し、開発チームへ連絡せずに接続を確認します。無料keyを使うscraperが `/v1/forecast` を毎秒500回呼び出しても、proxyの**spike arrest**で超過分をedgeで抑え、backend DBへ負荷が届かないようにできます。
 
-ある農業アプリは、開発者ポータルに登録し、無料のキーを取得して、午後のうちに API をテストします。大手の航空会社はプレミアムプランに移ります。無料のキーを使ったスクレイパーが毎秒500回の呼び出しを始めると、スパイクアローがそれを遮断し、予報データベースはそれに気づきさえしません。分析によって、パートナーがどのエンドポイントを最もよく使っているかがわかるため、チームはどこに投資すべきかを知ることができます。
+## APIの収益化モデルと優れた開発者体験を設計する
 
-### ビジネスの結果
+APIの商用化には開発チームとproduct managementの連携が必要です。**Freemium tier**では小さな無料quotaを用意して試用を促します。**Tiered subscription**では月間call枠、強いSLA、優先supportをまとめます。**Pay-as-you-go / overage metering**では契約枠を超えたcallへ明確に課金し、**revenue sharing**ではmarketplaceや予約partnerと取引収益を分けます。
 
-かつてメールで送っていたファイルが、利用量に応じた収益を生むプロダクトになりました。新しいパートナーは自分で登録できます。バックエンドは保護されており、会社は自社のデータがどのように使われているかを正確に把握しています。
+開発者が使い始めるまでの体験も重要です。Apigee developer portalに、試せるOpenAPI仕様、sandbox、SDK sample、API keyのself-service、稼働状況dashboardを用意します。初回callまでの手間が少なければ、評価中の開発者が本番利用へ進みやすくなります。無料tierで試せる範囲、quota超過時の動き、本番credentialの申請方法も明記します。導入手順を測ればsupport ticketを減らせます。料金、support窓口、service availabilityの説明を契約とportalでそろえます。quota超過やrate limit発動時のresponse codeとretry方法をsampleで示せば、連携先は障害と一時的な制限を見分けられます。
 
-## よくある落とし穴
+## 人とAI agentの両方が使うAPIを守る
 
-- **バックエンドをパートナーに直接公開する。** セキュリティと上限のために、前段に API 管理の層を置きましょう。
-- **API を技術的な関心事だけだと考える。** API には、顧客、価格設定、ロードマップがある、プロダクトです。
-- **利用者ごとのクォータがない。** 1つのパートナーのスパイクが、全員を遅くすることがあります。
-- **開発者の体験を飛ばす。** 良いドキュメントとポータルがなければ、パートナーは API を採用しません。
-- **契約を壊す。** バージョン管理を通じて API を変更し、既存のパートナーが動き続けられるようにしましょう。
+public / partner APIはmobile appだけでなく自動AI agentも利用します。agentに認証情報を渡す場合は個別のidentity、期限、許可scopeを設定し、人間と同じ無制限の権限を与えません。quotaとrate controlは誤動作や過剰な呼び出しを抑えますが、機密dataを返すAPIの認可設計や入力検証の代わりにはなりません。agentが曖昧な推論を受けて短時間にcallを繰り返すこともあります。Apigee proxyで利用者別quota、OAuth 2.0 scope、spike arrest、threat-protection policy、analyticsを適用します。監査logには呼び出し元identityと利用backendを記録します。
 
-## 試験のポイント
+## 連携先に影響を与えずversionを管理し、旧版を提供終了する
 
-- API を定義し、それが利用者をバックエンドシステムからどのように分離するかを説明できるようにする。
-- 公開 API を公開し収益化することが、新しいビジネスの機会をどのように生むかを説明できるようにする。
-- Apigee のビジネス上の価値（セキュリティ、トラフィック制御、分析、開発者ポータル、収益化）を説明できるようにする。
+公開APIの契約は顧客への約束です。`/v1/forecast` のJSON field名やresponseの意味を黙って変更しません。互換性を壊す変更は `/v2/forecast` に置き、Apigee analyticsでv1利用者を確認して、数か月前に移行案内を送ります。live trafficがなくなってから旧versionを停止します。古いclientが残る場合は利用teamへ連絡し、終了日、影響、rollback方法に合意してから提供を終えます。
 
-## まとめ
+## API事業を経営管理と事業指標につなげる
 
-- API は、あるソフトウェアが別のシステムにデータや操作を要求する方法の契約です。
-- API は、新しい収益、パートナー、エコシステムを開き、社内での再利用を加速させます。
-- API 管理は、セキュリティ、上限、分析、オンボーディング、課金を加えます。
-- Apigee は Google Cloud の API 管理プラットフォームであり、バックエンドの前段のプロキシとして動作します。
-- 収益化は、レートプランを通じて API の利用を収益に変えます。
+四半期のscorecardには、利用中のpartner app数、sandboxで最初のcallに成功するまでの時間、proxyのp95 latencyとerror率、月次API収益を含めます。engineering、sales、securityが同じ指標を確認すれば、内部DBを直接さらさずに、信頼性と収益を伸ばす判断を共有できます。
+
+## APIのセキュリティ審査とpartner管理を行う
+
+本番公開前に5点を確認します。`API key`または`OAuth 2.0`認証、spike arrestとquota、error responseからの内部header除去、structured analytics logging、実際のschemaとdeveloper portal文書の一致です。契約終了時はproxyでAPI keyを失効させます。backend codeに手を加えずにaccessを止め、監査記録と請求を明確にできます。定期的にAPI catalogを見直し、利用の少ないendpointを提供終了します。
+
+:::predict partnerのキャンペーンでAPI呼び出しが通常の10倍に増え、内部inventory DBが停止しそうです。backendをすぐ保護するApigee機能は何ですか？
+**Apigee proxyで適用する通信制御（rate limit、quota、spike arrest）**です。response cacheを使えば、同じread requestが内部DBへ届く回数も減らせます。
+:::
+
+:::warning 公開APIを使い捨ての連携scriptとして扱わない
+内部 DBやversionのないendpointを連携先へ直接公開しません。ApigeeのようなAPI management proxyを配置し、利用者別quota、文書、`/v1`と`/v2`のversion管理を用意します。
+:::
+
+:::exam-lens cdl-4.3で問われること
+APIによる呼び出し元とbackendの分離、ecosystemとmonetization、AI agentのtool callを説明します。ApigeeのAPI proxy セキュリティ、rate limit / quota / spike arrest、analytics、開発者 portal、versioning / mediation、monetizationを把握します。
+:::

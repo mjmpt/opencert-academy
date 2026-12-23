@@ -1,124 +1,189 @@
 ---
 id: cdl-l-5.1b
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.1]
 lang: es
 title: "Identidad y operaciones de seguridad: autenticación, autorización, auditoría, IAM y términos de SecOps"
-summary: "En qué se diferencian la autenticación, la autorización y la auditoría, cómo funcionan la autenticación multifactor y la verificación en 2 pasos, cómo IAM otorga el mínimo privilegio, y los términos de operaciones de seguridad postura, inteligencia de amenazas y respuesta a amenazas."
+summary: "Cómo se diferencian la autenticación, la autorización y la auditoría, cómo funcionan la autenticación multifactor y la verificación en dos pasos, cómo IAM aplica el privilegio mínimo y los términos de operaciones de seguridad postura, inteligencia de amenazas y respuesta a amenazas."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/iam/docs/overview
+    title: "IAM overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["IAM", "role", "principal"]
+  - url: https://cloud.google.com/iam/docs/using-iam-securely
+    title: "Use IAM securely (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["least privilege"]
+  - url: https://cloud.google.com/logging/docs/audit
+    title: "Cloud Audit Logs overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Cloud Audit Logs", "Admin Activity"]
+  - url: https://cloud.google.com/learn/what-is-zero-trust
+    title: "What is zero trust security? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["zero trust"]
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud, launched 2026-08-12)"
+    checked: 2026-11-24
+  - url: https://docs.cloud.google.com/policy-intelligence/docs/troubleshoot-access
+    title: "Troubleshoot IAM permissions (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["Policy Troubleshooter", "Access state", "Deny rules"]
+  - url: https://cloud.google.com/sql/docs/mysql/audit-logging
+    title: "Cloud SQL for MySQL audit logging (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["cloudsql.backupRuns.delete", "Admin activity"]
+  - url: https://cloud.google.com/iap/docs/concepts-overview
+    title: "Identity-Aware Proxy overview (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["Context-aware access"]
+  - url: https://cloud.google.com/sql/docs/postgres/pg-audit
+    title: "Audit for PostgreSQL using pgAudit (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["pgaudit.log", "Data Access audit logs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Tres hallazgos de auditoría: doce Owners, excontratistas y respaldo borrado sin rastro
+Un auditor externo revisa el entorno de Google Cloud de una empresa de software y emite tres hallazgos prioritarios: doce ingenieros conservan el rol amplio **Owner** en producción "por comodidad", dos contratistas retirados aún poseen credenciales activas y nadie logra identificar quién borró un respaldo crítico de base de datos el mes pasado. El CISO abre un ticket abarcando los tres pilares: **autenticación**, **autorización** y **auditoría**.
+:::
 
-Un auditor revisa la configuración de Google Cloud de una empresa de software y escribe tres hallazgos. Primero, doce ingenieros tienen el rol Owner en el proyecto de producción "porque era más fácil". Segundo, dos excontratistas todavía tienen cuentas. Tercero, cuando el auditor preguntó quién borró una copia de seguridad de la base de datos el mes pasado, nadie pudo responder rápido. El CISO abre un ticket de corrección: "Arreglar quién puede iniciar sesión, qué puede hacer y cómo demostramos lo que pasó."
+## Autenticación, autorización y auditoría comparadas
 
-Esos tres hallazgos corresponden exactamente a las tres ideas que cubre esta lección: **autenticación**, **autorización** y **auditoría**.
-
-## Lo que necesita saber
-### Autenticación: ¿quién es?
-
-La **autenticación** verifica la identidad de un usuario o servicio. Las contraseñas solas son débiles, porque pueden adivinarse, reutilizarse o robarse con phishing.
-
-- La **autenticación multifactor (MFA)** exige dos o más tipos distintos de evidencia: algo que sabe (una contraseña), algo que tiene (un teléfono o una llave de seguridad) y algo que es (una huella digital).
-- La **verificación en 2 pasos (2SV)** es el nombre que usa Google para agregar un segundo paso después de la contraseña, como un aviso en el teléfono, un código o una llave de seguridad física. Las llaves de seguridad son la opción más fuerte contra el phishing.
-
-Para el segundo hallazgo del auditor, la corrección empieza aquí: eliminar las cuentas de los contratistas y exigir 2SV a todos los demás.
-
-### Autorización: ¿qué puede hacer?
-
-La **autorización** decide qué puede hacer una identidad autenticada. En Google Cloud, esto es **Identity and Access Management (IAM)**.
-
-IAM funciona con tres piezas:
-
-- Un **principal**: quién recibe el acceso, como un usuario, un grupo o una cuenta de servicio (una identidad usada por una aplicación).
-- Un **rol**: un conjunto de permisos, como "ver objetos de Cloud Storage" o "administrar Cloud SQL".
-- Un **recurso**: a qué se aplica el acceso, como un proyecto, una carpeta, un bucket o una base de datos.
-
-Una **política de permisos (allow policy)** vincula principales con roles sobre un recurso. Las políticas definidas en una organización o carpeta las heredan los proyectos y recursos que están debajo.
-
-Tipos de roles:
-
-| Tipo de rol | Ejemplo | Cuándo usarlo |
+| Pilar de seguridad | Pregunta central | Mecanismo en Google Cloud |
 |---|---|---|
-| Roles básicos | Owner, Editor, Viewer | Muy amplios; evítelos en producción |
-| Roles predefinidos | Cloud SQL Client, Storage Object Viewer | La mayoría de las necesidades; los administra Google |
-| Roles personalizados | Un rol con exactamente los permisos que enumera usted | Cuando los roles predefinidos dan demasiado |
+| **Autenticación** | Quién es usted? | Inicio de sesión Google con **MFA / verificación en 2 pasos (2SV)** o llaves FIDO2 |
+| **Autorización** | Qué puede hacer? | Políticas **Cloud IAM** que vinculan principales, roles y recursos |
+| **Auditoría** | Qué hizo realmente? | **Cloud Audit Logs** (Admin Activity, Data Access, System Event, Policy Denied) |
 
-El **mínimo privilegio** significa otorgar el rol más acotado sobre el recurso más pequeño que permita a alguien hacer su trabajo. Doce Owners en producción lo violan. Un mejor diseño da a la mayoría de los ingenieros Viewer más roles predefinidos específicos, y da roles de administración adicionales a un pequeño grupo de guardia solo cuando hace falta.
-
-### Auditoría: ¿qué pasó?
-
-La **auditoría** registra quién hizo qué, dónde y cuándo, para que pueda investigar y demostrar el cumplimiento. En Google Cloud, **Cloud Audit Logs** registra la actividad en Cloud Logging. Los tipos clave incluyen:
-
-- Registros de **Admin Activity**: cambios de configuración o metadatos, como crear una VM o cambiar una política de IAM. Siempre activos.
-- Registros de **Data Access**: lecturas de configuración o datos, y cambios en los datos hechos por usuarios. A menudo hay que activarlos, porque pueden ser grandes.
-- Registros de **System Event**: acciones de los sistemas de Google, como la migración en vivo de una VM.
-- Registros de **Policy Denied**: solicitudes rechazadas por una política de seguridad.
-
-Con estos registros, la pregunta sobre la copia de seguridad borrada se convierte en una búsqueda de dos minutos.
-
-| Concepto | Pregunta que responde | Ejemplo en Google Cloud |
+| Tipo de rol IAM | Ejemplos | Recomendación productiva |
 |---|---|---|
-| Autenticación | ¿Quién es? | Inicio de sesión con cuenta de Google y 2SV o llave de seguridad |
-| Autorización | ¿Qué puede hacer? | Vínculo de rol de IAM en un proyecto |
-| Auditoría | ¿Qué hizo? | Entrada de Cloud Audit Logs en Cloud Logging |
+| **Roles básicos** | `Owner`, `Editor`, `Viewer` | Demasiado amplios; evitar en producción (solo break-glass) |
+| **Roles predefinidos** | `Cloud SQL Client`, `Storage Object Viewer` | Mantenidos por Google; opción preferida de privilegio mínimo |
+| **Roles personalizados** | Lista precisa elegida por usted | Solo cuando los predefinidos aún otorguen demasiado |
 
-### La confianza cero en la práctica
+Asigne roles siempre a **grupos** (nunca a personas individuales) y dedique cuentas de servicio específicas con credenciales efímeras para aplicaciones.
 
-En un modelo de **confianza cero**, estar en la red corporativa no da acceso. Cada solicitud se verifica usando la identidad, el estado del dispositivo y el contexto. Google creó este enfoque para su propio personal (conocido como BeyondCorp). En Google Cloud, Identity-Aware Proxy lo aplica a las aplicaciones, de modo que los usuarios llegan a las apps internas sin VPN después de verificar su identidad y su contexto.
+### Lea una decisión de acceso de IAM en Policy Troubleshooter
 
-### Términos de operaciones de seguridad (SecOps)
+Para el ticket del hospital, abra Policy Troubleshooter. Elija Manual, indique el principal, el nombre completo del recurso y el permiso, y seleccione Check access. Las dos capturas oficiales muestran ejemplos distintos de Google. Úselas para ver qué decisión y qué regla conviene registrar.
 
-- **Postura de seguridad**: la fortaleza general de su seguridad en un momento dado: configuraciones, vulnerabilidades, controles y riesgos. Herramientas como Security Command Center la miden y la mejoran.
-- **Inteligencia de amenazas**: información sobre los atacantes, sus métodos e indicadores (como direcciones IP maliciosas o hashes de archivos) que le ayuda a anticipar y detectar ataques.
-- **Respuesta a amenazas**: las acciones que se toman cuando se detecta una amenaza: investigar, contener, eliminar y recuperar, y luego aprender de ello.
-
-## Cómo funciona en la práctica
-
-El equipo de nube trabaja los hallazgos de la auditoría.
-
-```text
-Finding 1: 12 Owners on prod
-  remove roles/owner from individuals
-  grant group eng-prod-viewers  -> roles/viewer
-  grant group eng-oncall        -> specific predefined admin roles
-  break-glass account: Owner, security key only, use is alerted
-Finding 2: ex-contractors still active
-  disable accounts; HR offboarding now triggers removal from all groups
-  enforce 2-step verification for every account in the organization
-Finding 3: who deleted the backup?
-  query Cloud Audit Logs (Admin Activity) for the backup delete method
-  result: principal, time, source IP found in under 2 minutes
-  enable Data Access logs on production databases
-Review: quarterly access review per group owner
+```oca-walkthrough
+{
+  "id": "cdl-l-5-1b-iam-troubleshooter",
+  "mode": "screen",
+  "platform": "Google Cloud console: Policy Troubleshooter",
+  "title": "Lea una decisión de acceso de IAM en Policy Troubleshooter",
+  "trademark": "Google publicó estas capturas. Se reproducen sin modificaciones de acuerdo con sus directrices para materiales didácticos. El resaltado se muestra en una capa aparte. Google Cloud is a trademark of Google LLC.",
+  "steps": [
+    {
+      "label": "Abra Tell me more",
+      "img": "/static/course/gcp-cdl/iam-access-state.webp",
+      "alt": "Abra Tell me more",
+      "hotspots": [
+        {
+          "x": 78.68217054,
+          "y": 58.68544601,
+          "w": 12.1124031,
+          "h": 15.02347418
+        }
+      ],
+      "note": "En este ejemplo, el límite de acceso de la identidad impide el acceso. El resultado verde de Deny indica que ninguna política de denegación bloqueó la solicitud. El resultado final sigue siendo Cannot access."
+    },
+    {
+      "label": "Abra See deny rule de la primera fila",
+      "img": "/static/course/gcp-cdl/iam-deny-rules.webp",
+      "alt": "Abra See deny rule de la primera fila",
+      "hotspots": [
+        {
+          "x": 81.96125908,
+          "y": 48.97435897,
+          "w": 12.34866828,
+          "h": 6.92307692
+        }
+      ],
+      "note": "Este ejemplo distinto muestra una denegación explícita en la primera fila. Abra la regla para verificar el principal y el permiso. Una fila Unknown indica que le falta evidencia para evaluar esa regla."
+    }
+  ]
+}
 ```
 
-### Por qué grupos y no personas
+Registre el principal, el recurso, el permiso y la hora en el ticket. Para la investigación de la copia de seguridad, confirme por separado en Cloud Audit Logs lo que sucedió. En Logs Explorer, aplique el filtro del método de eliminación de Cloud SQL indicado abajo. La consulta es de solo lectura.
 
-Otorgar roles a grupos en lugar de a individuos simplifica las revisiones: el dueño de un grupo confirma la membresía cada trimestre, y quienes se van pierden todos los accesos al salir del grupo.
+```text
+log_id("cloudaudit.googleapis.com/activity")
+protoPayload.methodName="cloudsql.backupRuns.delete"
+```
 
-### Medir el resultado
+Google publicó estas capturas. Se reproducen sin modificaciones de acuerdo con sus directrices para materiales didácticos. El resaltado se muestra en una capa aparte. ([Google Policy Troubleshooter documentation](https://docs.cloud.google.com/policy-intelligence/docs/troubleshoot-access), [Google screenshot guidance](https://about.google/brand-resource-center/guidance/)).
 
-En la auditoría de seguimiento hay una sola cuenta Owner de emergencia (break-glass) protegida con una llave de seguridad, todas las cuentas humanas usan 2SV y la evidencia de auditoría se produce en minutos. La postura de seguridad mejoró sin frenar a los ingenieros.
+## Cloud Audit Logs, zero trust y términos clave de SecOps
 
-## Errores comunes
+**Cloud Audit Logs** generan visibilidad inmutable dentro de Cloud Logging:
 
-- **Confundir autenticación con autorización.** Iniciar sesión prueba la identidad; no otorga permisos.
-- **Usar roles básicos en producción.** Owner y Editor otorgan mucho más de lo que la mayoría necesita.
-- **Otorgar acceso a individuos.** Use grupos para que el acceso siga la pertenencia al equipo.
-- **Dejar desactivados los registros de Data Access para datos sensibles.** Sin ellos, no puede mostrar quién leyó los datos.
-- **Depender de códigos por SMS para administradores.** Prefiere llaves de seguridad para las cuentas privilegiadas.
+- **Admin Activity logs**: cambios de configuración y ediciones IAM (siempre activos, sin configuración adicional).
+- **Data Access logs**: lecturas y escrituras de operaciones compatibles. BigQuery los registra de forma predeterminada. En la mayoría de los demás servicios debe habilitarlos.
+- **System Event logs**: mantenimiento automatizado de Google (como migración en vivo de VMs), útil para distinguir eventos del proveedor frente a cambios propios.
+- **Policy Denied logs**: peticiones bloqueadas por reglas **IAM deny** u **Organization Policies**, revelando scripts mal configurados o intentos de movimiento lateral.
 
-## Enfoque del examen
+## Higiene IAM por grupos y disciplina en cuentas de servicio
 
-- Diferencie autenticación, autorización y auditoría, con ejemplos.
-- Explique la MFA y la verificación en 2 pasos y por qué detienen la mayoría de las tomas de cuentas.
-- Describa los principales, roles y recursos de IAM, y cómo se aplica el mínimo privilegio.
-- Defina postura de seguridad, inteligencia de amenazas y respuesta a amenazas.
+Administrar permisos usuario por usuario colapsa en cuanto el equipo supera una docena de personas. Vincule **roles de Cloud IAM** a **grupos** sincronizados con su proveedor de identidad corporativo:
 
-## Resumen
+- **Incorporación ágil**: agregar un nuevo empleado a `group:eng-prod-viewers` asigna exactamente la línea base aprobada en todos los proyectos relevantes.
+- **Transferencias seguras**: cambiar de equipo reemplaza membresías con limpieza, evitando acumulación silenciosa de permisos (**privilege creep**).
+- **Bajas confiables**: deshabilitar la cuenta corporativa revoca consola, tokens CLI y permisos heredados tras propagarse los cambios de identidad y de grupo.
+- **Revisiones rápidas**: los gerentes certifican membresías de grupo cada trimestre en vez de auditar cientos de líneas por proyecto.
 
-- La autenticación prueba la identidad; la MFA y la 2SV la hacen fuerte.
-- La autorización otorga permisos; IAM vincula principales con roles sobre recursos.
-- La auditoría registra acciones; Cloud Audit Logs responde quién hizo qué y cuándo.
-- Mínimo privilegio: el rol más acotado, el alcance más pequeño, otorgado a grupos.
-- La confianza cero verifica cada solicitud sin importar la ubicación en la red.
-- Términos de SecOps: postura, inteligencia de amenazas, respuesta a amenazas.
+Para aplicaciones no humanas, asigne a cada servicio Cloud Run o Dataflow su propia **cuenta de servicio dedicada** de privilegio mínimo en lugar de la cuenta predeterminada amplia, prefiriendo federación de identidades de carga de trabajo sobre archivos JSON estáticos descargados en portátiles o servidores CI.
+
+## Zero trust con BeyondCorp e Identity-Aware Proxy
+
+En una aplicación HTTP del hospital protegida por IAP, la plataforma identifica al usuario que solicita acceso y evalúa la política IAM de esa aplicación. Los requisitos del dispositivo y la ubicación dependen de los niveles context-aware configurados. Configure la aplicación y su red para que se acceda por la ruta prevista.
+
+Los tres términos **SecOps** esenciales son **postura de seguridad** (fuerza global de configuraciones y riesgos medida en **Security Command Center**), **inteligencia de amenazas** (TTPs e IOCs accionables) y **respuesta a amenazas** (investigación, contención, erradicación, recuperación y lecciones aprendidas). Monitoree mensualmente tres KPIs de identidad: conteo de roles básicos (`Owner`/`Editor`) activos en producción (meta: cero fuera de break-glass), porcentaje de cuentas humanas con **2SV o llaves FIDO2** (meta: 100%) y días necesarios para revocar contratistas (meta: cero). Ensaye dos veces al año búsquedas rápidas en **Cloud Audit Logs** para responder quién cambió IAM y cuándo en menos de cinco minutos.
+
+## Controles prácticos de autenticación, MFA y cuentas de emergencia
+
+Las contraseñas solas no resisten el phishing moderno. Exija **verificación en 2 pasos (2SV)** en toda la organización y priorice **llaves físicas de seguridad FIDO2** para administradores privilegiados, ya que vinculan criptográficamente la respuesta al dominio legítimo e impiden el robo de códigos. Para proteger la continuidad operativa ante un fallo accidental de políticas, conserve una o dos cuentas **break-glass** aisladas en una caja fuerte física, exentas de bloqueos rutinarios pero vigiladas con alertas inmediatas de máxima prioridad en cada intento de acceso.
+
+Cuando revise roles personalizados y predefinidos, documente exactamente qué necesidad laboral justifica cada permiso y asigne fechas de expiración automática para accesos temporales de consultores o soporte externo. Así el principio de privilegio mínimo se mantiene vigente durante toda la vida del entorno.
+
+Recuerde además la separación clara entre **autenticación** (verificar identidad con 2SV o llaves FIDO2), **autorización** (evaluar vínculos **IAM** de grupos y roles predefinidos) y **auditoría** (revisar **Cloud Audit Logs** para demostrar cumplimiento y detectar anomalías a tiempo). Coordinar los tres pilares en conjunto reduce significativamente el riesgo de accesos indebidos y acelera las respuestas ante incidentes de seguridad.
+
+## Cierre de los tres hallazgos de auditoría
+
+```text
+Finding 1 (12 Owners on prod):
+  Remove individual roles/owner bindings
+  Bind group:eng-prod-viewers -> roles/cloudsql.viewer
+  Bind group:eng-oncall       -> narrow predefined Cloud SQL/Run ops roles
+  Keep 1 break-glass Owner account locked behind FIDO2 security keys + alert
+
+Finding 2 (Ex-contractors active):
+  Disable departed accounts immediately; link HR offboarding to group removal
+  Enforce 2-step verification organization-wide
+
+Finding 3 (Missing backup deletion trail):
+  Query Admin Activity logs -> principal, IP, and timestamp found in < 2 minutes
+  Enable Data Access audit logs on production databases + quarterly access review
+```
+
+El [rol Cloud SQL Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/cloudsql) permite al grupo consultar la configuración de las instancias. No incluye `cloudsql.instances.connect` ni `cloudsql.instances.login`. Apruebe por separado la conexión, el inicio de sesión y los privilegios de SQL.
+
+:::predict Un ingeniero pregunta: "La autenticación con 2SV funcionó, por qué Cloud SQL rechazó mi borrado?".
+La **autenticación** solo confirmó *quién* inició sesión; la **autorización (Cloud IAM)** rechazó la acción porque el principal carecía del permiso bajo **privilegio mínimo**.
+:::
+
+:::warning Evite roles básicos y vínculos individuales en producción
+Otorgar `Owner` o `Editor` a personas individuales genera privilegios huérfanos y fallos de auditoría. Vincule **roles predefinidos o personalizados** únicamente a **grupos**, exija **2SV** y active **Data Access logs**.
+:::
+
+:::exam-lens Qué evalúa Cloud Digital Leader en cdl-5.1b
+Distinga **autenticación**, **autorización** y **auditoría**. Identifique **principales, roles y recursos IAM**, **zero trust (BeyondCorp / IAP)**, los cuatro tipos de **Cloud Audit Logs** y los términos **postura**, **inteligencia de amenazas** y **respuesta a amenazas**.
+:::

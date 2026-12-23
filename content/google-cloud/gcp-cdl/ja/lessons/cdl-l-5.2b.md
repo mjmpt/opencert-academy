@@ -1,113 +1,147 @@
 ---
 id: cdl-l-5.2b
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.2]
 lang: ja
 title: "ネットワークとデータ保護のプロダクト、そして Google Cloud が信頼を得る方法"
 summary: "Cloud VPC、ファイアウォール、Cloud VPN、Cloud Interconnect、Cloud Armor、Identity-Aware Proxy、Certificate Manager、Cloud Logging、IAM、Sensitive Data Protection、Confidential Computing の役割と、透明性、監査、主権、データの所在地がどのように信頼を築くかを説明します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vpc/docs/vpc
+    title: "VPC networks (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["VPC network", "firewall"]
+  - url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+    title: "Cloud VPN overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Cloud VPN", "IPsec"]
+  - url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+    title: "Cloud Interconnect overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Dedicated Interconnect", "Partner Interconnect"]
+  - url: https://cloud.google.com/armor/docs/cloud-armor-overview
+    title: "Cloud Armor overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["DDoS", "WAF"]
+  - url: https://cloud.google.com/iap/docs/concepts-overview
+    title: "Identity-Aware Proxy overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Identity-Aware Proxy"]
+  - url: https://cloud.google.com/certificate-manager/docs/overview
+    title: "Certificate Manager overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Certificate Manager"]
+  - url: https://cloud.google.com/security/compliance
+    title: "Compliance resource center (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["compliance", "Compliance Reports Manager"]
+  - url: https://cloud.google.com/assured-workloads/docs/overview
+    title: "Assured Workloads overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Assured Workloads", "data residency"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief ドイツの保険会社を移行する前に規制担当者とDPOが確認する
+ドイツの保険会社が保険契約管理platformをGoogle Cloudへ移す準備をしています。従業員代表、Data Protection Officer（DPO）、金融規制当局は、複数の要件を挙げます。本社への高速なprivate link、公開portalを守るDDoS / web attack対策、損害調査員がVPNなしで使うremote access、EU域内のdata boundary、Googleのsecurity約束が守られていることを確認できる証拠です。
+:::
 
-ドイツの保険会社が、契約管理システムを Google Cloud に移そうとしています。労働者評議会、データ保護責任者、規制当局には、それぞれ質問があります。ネットワークチームは本社のデータセンターを接続しなければなりません。Web チームは、顧客ポータルを攻撃から守らなければなりません。在宅で働く損害査定人は、重たい VPN を使わずに社内アプリにアクセスする必要があります。そしてデータ保護責任者は次のように尋ねます。「Google が言っていることを実際に行っていることを、どうやって確かめるのか。データを EU 内に保管し続けることはできるのか」
+## network securityとhybrid接続のproduct
 
-## 押さえておくべきこと
+Google Cloudはsoftware-defined isolationとedge / identityの防御を組み合わせます。
 
-### ネットワークセキュリティのプロダクト
+| 事業要件 | Google Cloud product | 主な運用特性 |
+|---|---|---|
+| 分離されたprivate cloud network | **Cloud VPC** | regionごとのsubnetを持つglobal software-defined network |
+| IP、port、tag単位の通信許可・拒否 | **VPC Firewall rule / policy** | ingressはdefault-deny。statefulで最小権限のfiltering |
+| internet経由の暗号化office link | **Cloud VPN** | **IPsec** tunnel。短期間で構築でき、中程度の帯域 |
+| privateで広帯域なdata center link | **Cloud Interconnect** | **Dedicated**は物理直結、**Partner**はcarrier経由。public internetを通らない |
+| edgeでDDoS、SQLi、XSSを防ぐ | **Cloud Armor** | global DDoS protectionとload balancer背後の**WAF** |
+| 社内appへのzero-trust access | **Identity-Aware Proxy（IAP）** | identityとdevice contextを確認し、広範なVPN accessを置き換える |
+| TLS certificateの自動管理 | **Certificate Manager** | HTTPS certificateのprovisioningとrenewalを自動化 |
 
-- **Cloud VPC（Virtual Private Cloud）**: Google Cloud のリソースのための、プライベートでソフトウェアによって定義されたネットワーク。VPC ネットワークはグローバルであり、選んだリージョンにサブネットを持ちます。リソースは、インターネットを経由せずに、内部の IP アドレスを使って通信します。
-- **ファイアウォール**: VPC のファイアウォールルールとポリシーは、IP の範囲、プロトコル、ポート、タグ、サービスアカウントに基づいて、リソースへの、そしてリソースからのトラフィックを許可または拒否します。受信トラフィックは既定で拒否し、必要なポートだけを開けることが、最小権限に従うことになります。
-- **Cloud VPN**: 暗号化された **IPsec** トンネルを通じて、インターネット越しに、オンプレミスのネットワークを VPC ネットワークへ安全に拡張します。すぐに設定でき、中程度の帯域幅に適しています。
-- **Cloud Interconnect**: 自社のネットワークと Google のネットワークの間の、パブリックインターネットを経由しない、プライベートで高帯域幅の接続。**Dedicated Interconnect** は、コロケーション施設での直接の物理的なリンクです。**Partner Interconnect** は、サポートされるサービスプロバイダーを通じて接続します。
-- **Cloud Armor**: Google のロードバランサーの背後にある、インターネットに公開されたアプリケーションを、**DDoS** 攻撃から保護します。また、**Web アプリケーションファイアウォール（WAF）**として、SQL インジェクションやクロスサイトスクリプティングなど、よくある Web 攻撃からも保護します。
-- **Identity-Aware Proxy（IAP）**: ネットワークの場所ではなく、ユーザーの ID とコンテキストに基づいて、アプリケーションと VM へのアクセスを制御します。VPN なしで社内アプリに到達する、ゼロトラストの方法です。
-- **Certificate Manager**: サービスの TLS 証明書を取得、デプロイ、管理します。自動更新を含むため、証明書の期限が切れても、暗号化された接続が壊れることはありません。
+network productに加えて、4つのidentity / data safeguardを使います。**IAM**はleast-privilege access binding、**Cloud Logging**は監査履歴、**Sensitive Data Protection**はPIIを発見・分類してmask / de-identify、**Confidential Computing**はmemory内で処理中のdataを保護します。
 
-| ニーズ | プロダクト |
+## Google Cloudが顧客の信頼を得て証明する方法
+
+企業の信頼はmarketing promiseだけでなく**独立した証拠**に基づきます。
+
+| DPO / 規制担当者の質問 | Google Cloudで確認する方法 |
 |---|---|
-| クラウドのリソースのためのプライベートネットワーク | Cloud VPC |
-| ルールによってトラフィックを許可またはブロックする | ファイアウォールルールとポリシー |
-| インターネット越しに、オフィスへ暗号化された接続をつなぐ | Cloud VPN |
-| データセンターへのプライベートで高帯域幅のリンク | Cloud Interconnect |
-| エッジで DDoS と Web 攻撃を止める | Cloud Armor |
-| ID によって、VPN なしで社内アプリに到達する | Identity-Aware Proxy |
-| TLS 証明書を管理し、更新する | Certificate Manager |
+| 厳格なsecurity controlに従っているか | **third-party audit**（ISO/IEC 27001、SOC 1/2/3、PCI DSS） |
+| 監査人は署名済みreportをどこから取得するか | Compliance Resource Center内の**Compliance Reports Manager** |
+| 政府からのdata requestをどう扱うか | 公開**Transparency Report**と厳密なlegal review policy |
+| resourceをEU域内に限定できるか | **Assured Workloads**で強制する**data residency**境界 |
+| 顧客がkeyとaccessを管理できるか | customer-managed keyやregional accessなどの**digital sovereignty** control |
 
-### データ、ID、可視性のプロダクト
+**Data residency**はdataが物理的に存在する場所を定めます。regionを選ぶだけで法令上のcomplianceが自動的に満たされるわけではありません。契約、対象data、運用者の所在地も規制要件と照合します。保存対象、処理場所、複製先、利用者のaccess経路を要件ごとに確認し、Assured Workloadsの対応範囲も照合します。**Digital sovereignty**はdata access、運用担当者、暗号key、software controlまで含む、より広い管理権限です。
 
-- **IAM**: どの人が、どのリソースに対して、何をできるか。
-- **Cloud Logging**: 調査とコンプライアンスの証拠のために、Cloud Audit Logs を含むログを収集し、保存し、検索します。
-- **Sensitive Data Protection**: 氏名、納税者番号、健康データなどの機密データを発見し、分類し、非識別化します。たとえば、テスト用のデータセットでマスクします。
-- **Confidential Computing**: 処理されている間も、データを暗号化された状態に保ちます。
+## Cloud VPNとCloud Interconnectを選ぶ
 
-### Google Cloud が信頼を獲得し、維持する方法
+officeやlegacy data centerを**Cloud VPC**へつなぐ方法は、必要帯域、latency、compliance ruleで決めます。
 
-信頼は、約束ではなく証拠によって築かれます。試験ガイドでは、いくつかの仕組みが挙げられています。
+- **Cloud VPN**はpublic internetを通る暗号化**IPsec** tunnelです。branch office、短期proof of concept、backup failover、変動する中程度の帯域に向き、物理cross-connectを要さず導入を早く始められます。
+- **Dedicated Interconnect**は対応colocation facility内でcustomer routerとGoogle networkを物理fiberで直結します。10 Gbpsまたは100 Gbps linkを使え、trafficはpublic internetを通りません。低latency、高throughput、egress料金の低減に適します。
+- **Partner Interconnect**は承認済みtelecom carrierを通じたprivate high-bandwidth接続です。Google colocation外のdata centerや10 Gbps未満のcapacity tierが必要な場合に使います。
 
-- **透明性レポート**: Google は、ユーザーデータに対する政府からの要求に関するデータと、それへの対応を公開し、そのような要求に対するポリシーを文書化しています。
-- **第三者による監査**: 独立した監査人が、ISO/IEC 27001、SOC 1、SOC 2、SOC 3、PCI DSS などの標準に照らして Google Cloud を検査します。
-- **コンプライアンスのリソース**: コンプライアンスリソースセンターは、認証と規制の一覧を提供します。顧客は **Compliance Reports Manager** を通じて監査レポートをダウンロードできます。
-- **デジタル主権**: 顧客に、データ、運用、ソフトウェアに対する制御を与えること。たとえば、誰がデータにアクセスできるか、鍵をどこで保持するかといったことです。
-- **データの所在地**: データを保存する地理的な場所を選ぶこと。**Assured Workloads** は、データの境界によってこれを強制するのに役立ちます。たとえば、リソースを EU のリージョンに制限し、アクセスと人員の制御と組み合わせます。
+規制業界では、冗長なPartner / Dedicated Interconnectをprimary transportにし、Cloud VPNを低費用のsecondary failoverとして組み合わせる構成もあります。暗号化や経路の要件は個別に確認します。
 
-| 信頼に関する問い | 仕組み |
-|---|---|
-| Google は自社のルールに従っているか | 第三者による監査と認証 |
-| その証拠を入手できるか | Compliance Reports Manager |
-| 政府からの要求についてはどうか | 透明性レポートと公開されたポリシー |
-| データを EU 内にとどめられるか | リージョンのデータ境界による、データの所在地（Assured Workloads） |
-| 自社が制御を保てるか | 主権のオプション: 鍵の制御、アクセス制御 |
+## 公開app、社内console、機密datasetを保護する
 
-## 実際の仕組み
+perimeter securityでは、脅威の層に合う制御を分けます。
 
-保険会社のクラウドアーキテクトが、セキュリティの設計を書きます。
+- **Cloud Armor**はGoogle Cloud external load balancerの前段に置き、Googleのglobal edgeでvolume型**DDoS**を吸収します。**WAF rule**でSQL injection、XSS、remote file inclusionなどOWASP Top Ten attackを防ぎ、地域別IP allow / denyも適用できます。
+- **Identity-Aware Proxy（IAP）**は社内appやadmin SSH / RDP consoleへ**zero-trust access**を適用します。VPNで広いLAN accessを渡す代わりに、sessionごとにidentity、group membership、managed deviceの状態を検証します。IAPを使っても任意のnetwork trafficが許可されるわけではなく、protected applicationへのaccessを制御する仕組みです。経路も確認します。
+- **Certificate Manager**はload balancerとglobal regionのTLS certificate発行、配置、rotation、renewalを自動化し、期限切れによる停止を防ぎます。
+- **Sensitive Data Protection**はCloud Storage、BigQuery、live API streamをscanしてcard number、national ID、medical numberなどを検出します。analyticsやdeveloper testへdataを渡す前に機密fieldをde-identify、redact、tokenizeできます。Cloud Armorをload balancerに設置しても、通過しない通信やapp内部の認可欠陥まで直るわけではありません。防御層ごとの責任範囲を確認し、IAPとfirewallも個別に設定します。
+- **Confidential Computing**は保存時のdefault encryptionと転送中TLSを補い、financial / healthcare処理中の**data in use**をhardware-encrypted CPU memory enclave内で分離します。
+
+## Assured Workloadsとtransparencyで監査人の信頼を得る
+
+規制対象のboardはcontrolがあるかだけでなく、外部監査人へすぐ証明できるかも確認します。**Assured Workloads**は選択folderへcompliance guardrailを適用し、regional **data residency**、access transparency、承認済みcryptographic standardを強制します。承認外regionへ誤ってresourceをdeployすることを防ぐ助けになります。
+
+権限を持つ担当者は**Compliance Reports Manager**から現行のISO/IEC 27001、SOC 1/2/3、PCI DSS audit reportを取得できます。公開**Transparency Report**はGoogleがlegal / government data requestをどのように扱うかを示します。検証可能なcontrolと公開情報により、vendor security questionnaireのやりとりを短縮し、規制対象cloudの承認を進めやすくします。
+
+## change windowでもtrust checkを運用する
+
+complianceはmigration開始時に一度checkして終わりではありません。developerが `0.0.0.0/0` の広すぎるVPC firewall ruleを追加したとき、公開load balancerの**Cloud Armor** WAF policyを無効にしたとき、test bucketの**Sensitive Data Protection** scan templateを外したとき、Cloud MonitoringとSecurity Command Centerで直ちにalertを出します。**Assured Workloads**のpreventive guardrailと、四半期ごとのCompliance Reports Manager reviewを組み合わせ、実際のtechnical settingと署名済みaudit documentの整合を保ちます。
+
+四半期に一度、Cloud VPN / Cloud Interconnectのcapacity metricとCloud Armorのblocked-traffic dashboardを確認します。これによりhybrid linkの性能、DDoS対策、TLS certificateの状態を継続確認し、予期しない停止や監査例外を避けます。
+
+## ドイツ保険会社のlanding zoneを設計する
 
 ```text
-接続
-  本社     -> Partner Interconnect（2本のリンク）で europe-west3 へ
-  支店     -> バックアップ経路として Cloud VPN（IPsec）
-ネットワーク
-  1つの VPC、europe-west3 と europe-west4 にサブネット
-  ファイアウォール: 受信はすべて拒否。ロードバランサーの範囲からの 443 のみ許可
-顧客ポータル
-  外部のアプリケーションロードバランサー + Cloud Armor（DDoS、WAF ルール）
-  証明書: Certificate Manager、自動更新
-査定人のアプリ
-  Identity-Aware Proxy の背後に配置。グループ claims-adjusters。管理されたデバイスのみ
-データ
-  Sensitive Data Protection がテストプロジェクトで顧客データをマスク
-  Cloud Logging が監査ログを1年間保管
-コンプライアンス
-  EU のデータ境界を持つ Assured Workloads フォルダ
-  Compliance Reports Manager から ISO 27001 と SOC 2 のレポートをダウンロード
+Connectivity:
+  HQ datacenter   -> Partner Interconnect (redundant dual links to europe-west3)
+  Branch offices  -> Cloud VPN (IPsec failover path)
+
+Perimeter & networking:
+  1 global VPC; regional subnets strictly inside europe-west3 and europe-west4
+  Ingress firewall: deny all except HTTPS 443 from load balancer ranges
+  Public portal:    Application Load Balancer + Cloud Armor (DDoS + WAF)
+  TLS certs:        Certificate Manager with automated renewal
+
+Workforce & data:
+  Adjuster app:     Identity-Aware Proxy (managed devices + claims-adjusters group)
+  Non-prod data:    Sensitive Data Protection masks real policyholder PII
+  Audit & EU zone:  Cloud Logging (1-year archive) + Assured Workloads EU boundary
+                    ISO 27001 / SOC 2 reports pulled from Compliance Reports Manager
 ```
 
-### データ保護責任者への回答
+損害調査員はVPN clientをinstallせずbrowserから社内web appを使えます。EU residency boundaryにより、engineerがEurope外へbucketを誤作成することも防ぎます。
 
-データは EU のリージョンに保たれます。Assured Workloads の境界が、ほかの場所のリソースをブロックするためです。独立した監査レポートは、制御がテストされていることを示します。透明性レポートは、Google が政府からの要求をどのように扱うかを示します。監査ログは、誰が何にアクセスしたかを示します。規制当局も同じ証拠を受け取ります。
+:::predict 2つのdata centerを接続し、public internetを通らない保証付き20 Gbps private throughputが必要です。Cloud VPNとCloud Interconnectのどちらを選びますか？
+**Cloud Interconnect**（**Dedicated**または**Partner Interconnect**）です。**Cloud VPN**はpublic internet上でIPsec暗号化し、中程度の帯域に向きます。**Cloud Interconnect**はprivateで広帯域なlinkを提供します。
+:::
 
-### 査定人への回答
+:::warning network firewallだけではSQL injectionやXSSを防げない
+Layer 3 / 4の**VPC firewall rule**はIP address、port、protocolをfilterします。公開web appを**DDoS floodとOWASP web attack**から守るには、external load balancerへ**Cloud Armor**（WAF）をattachします。
+:::
 
-査定人はブラウザで社内アプリを開きます。IAP が、その ID と、デバイスが管理されていることを確認してから、アクセスを許可します。VPN クライアントは不要で、アプリがインターネットに公開されることもありません。
-
-## よくある落とし穴
-
-- **大規模で、プライベートで、安定したリンクが必要なのに VPN を選ぶ。** Cloud Interconnect は、より高い帯域幅を提供し、パブリックインターネットを使いません。
-- **Web 攻撃を止めるためにファイアウォールルールを使う。** ネットワークのファイアウォールはポートとアドレスをフィルタリングします。Web リクエストを検査するのは Cloud Armor の WAF です。
-- **社内アプリをインターネットや広範な VPN に公開する。** 代わりに IAP が ID に基づくアクセスを提供します。
-- **証明書を期限切れにさせる。** Certificate Manager が更新を自動化します。
-- **データの所在地と主権を混同する。** 所在地はデータが保存される場所です。主権は、データ、アクセス、運用に対するより広い制御です。
-
-## 試験のポイント
-
-- Cloud VPC、ファイアウォール、Cloud VPN、Cloud Interconnect、Cloud Armor、IAP、Certificate Manager を、ユースケースと対応付けられるようにする。
-- IAM、Cloud Logging、Sensitive Data Protection、Confidential Computing の役割を認識できるようにする。
-- 透明性レポート、第三者による監査、コンプライアンスのリソース、デジタル主権、データの所在地が、顧客の信頼をどう築くかを説明できるようにする。
-
-## まとめ
-
-- VPC とファイアウォールは、プライベートなクラウドネットワークを作り、守ります。
-- Cloud VPN はインターネット越しの IPsec を使い、Cloud Interconnect はプライベートで高帯域幅のリンクです。
-- Cloud Armor は DDoS と Web 攻撃を遮断し、IAP は VPN なしで ID に基づくアクセスを提供します。
-- Certificate Manager は、TLS 証明書を有効に保ちます。
-- Sensitive Data Protection は、機密データを見つけてマスクします。
-- 監査、透明性レポート、コンプライアンスレポート、主権、データの所在地が、信頼を得ます。
+:::exam-lens cdl-5.2bで問われること
+**Cloud VPC**、**firewall**、**Cloud VPN（IPsec）**、**Cloud Interconnect（DedicatedとPartner）**、**Cloud Armor（DDoS / WAF）**、**IAP（VPNなしのzero trust）**、**Certificate Manager**を要件に合わせます。**Data residency**（場所）と**digital sovereignty**（より広い管理権限）を区別し、Transparency Reports、Compliance Reports Manager、third-party audit、Assured Workloadsの役割を説明します。
+:::

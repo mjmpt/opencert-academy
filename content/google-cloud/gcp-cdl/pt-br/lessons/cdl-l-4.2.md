@@ -1,110 +1,175 @@
 ---
 id: cdl-l-4.2
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.2]
 lang: pt-br
 title: "Computação no Google Cloud: Compute Engine, GKE, Cloud Run e Cloud Run functions"
 summary: "O valor de negócio de rodar máquinas virtuais no Compute Engine, contêineres no GKE e código serverless no Cloud Run e no Cloud Run functions, e como escolher entre eles."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/compute/docs/instances
+    title: "Compute Engine instances (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["virtual machine"]
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview
+    title: "GKE overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Kubernetes", "Autopilot"]
+  - url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+    title: "What is Cloud Run (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Cloud Run", "scale"]
+  - url: https://cloud.google.com/functions/docs/concepts/overview
+    title: "Cloud Run functions overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Cloud Run functions"]
+  - url: https://docs.cloud.google.com/run/docs/configuring/execution-environments
+    title: "Cloud Run execution environments"
+    checked: 2026-12-23
+    expect: ["sandboxed"]
+  - url: https://docs.cloud.google.com/run/docs/configuring/billing-settings
+    title: "Cloud Run billing settings"
+    checked: 2026-12-23
+    expect: ["Request-based billing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Pico eleitoral derruba escalonamento manual
+Uma empresa de mídia vê o tráfego crescer dez vezes em cinco minutos durante grandes notícias. O time passa metade da semana aplicando patches em VMs manualmente. Você precisa posicionar cada carga no serviço de computação correto do Google Cloud.
+:::
 
-Uma empresa de mídia roda um site de notícias, um serviço de transcodificação de vídeo e um conjunto de scripts pequenos que redimensionam imagens quando os editores as enviam. O tráfego aumenta dez vezes quando surge uma grande notícia. A equipe de plataforma gasta metade da semana aplicando patches em servidores e redimensionando clusters à mão. Em uma revisão pós-incidente, depois que o site ficou lento em uma noite de eleição, o chefe de engenharia escreve: "Precisamos da opção de computação certa para cada trabalho, e ela precisa escalar sem nós."
+## Comparando os quatro serviços de computação do Google Cloud
 
-## O que você precisa saber
-
-### Compute Engine: máquinas virtuais na infraestrutura do Google
-
-O **Compute Engine** permite criar e rodar máquinas virtuais na infraestrutura do Google. Você escolhe o tipo de máquina (CPU, memória, GPUs), a imagem do sistema operacional, os discos e a rede.
-
-Valor de negócio:
-
-- **Controle e compatibilidade**: rodar quase qualquer software, inclusive apps comerciais que exigem um sistema operacional específico.
-- **Migração rápida**: fazer rehost de servidores existentes com poucas mudanças.
-- **Escolha de tipos de máquina**, de VMs pequenas de uso geral a máquinas otimizadas para memória e para aceleradores.
-- **Preços flexíveis**: sob demanda, descontos por uso contínuo para cargas estáveis e Spot VMs para trabalhos interrompíveis.
-- **Escala e resiliência** com grupos de instâncias gerenciadas, escalonamento automático e balanceamento de carga.
-
-A contrapartida: você gerencia o sistema operacional, os patches e boa parte do desenho de escala.
-
-### GKE: Kubernetes gerenciado para contêineres
-
-O **Google Kubernetes Engine (GKE)** é o serviço de Kubernetes gerenciado do Google. O Kubernetes nasceu no Google, e o GKE opera o plano de controle para você. O GKE oferece dois modos:
-
-- **Autopilot**: o Google gerencia os nós, a escala e boa parte da configuração de segurança. Você implanta cargas e paga pelos recursos que elas solicitam.
-- **Standard**: você gerencia os pools de nós e tem mais controle sobre a configuração.
-
-Valor de negócio: os contêineres rodam iguais em qualquer lugar, muitos serviços compartilham infraestrutura com eficiência, implantações e rollbacks são rápidos, e a plataforma escala e se recupera sozinha. O GKE serve a organizações que rodam muitos serviços conteinerizados ou precisam da portabilidade do Kubernetes.
-
-### Cloud Run: contêineres serverless
-
-O **Cloud Run** é uma plataforma serverless totalmente gerenciada para rodar contêineres. Você implanta uma imagem de contêiner ou código-fonte; o Cloud Run dá a ele um endpoint HTTPS, escala conforme as requisições e pode escalar até zero quando não há tráfego.
-
-Valor de negócio: nenhum servidor ou cluster para gerenciar, pagamento pelo uso, implantação rápida e escala automática para tráfego com picos. Serve a apps web, APIs e jobs em segundo plano empacotados como contêineres.
-
-### Cloud Run functions: código orientado a eventos
-
-O **Cloud Run functions** (antes Cloud Functions) roda pequenos trechos de código em resposta a eventos ou requisições HTTP, como um arquivo chegando a um bucket do Cloud Storage ou uma mensagem em um tópico do Pub/Sub. Você escreve uma função; o Google a constrói e a executa no Cloud Run.
-
-Valor de negócio: quase nada para gerenciar, rapidez para construir lógica de integração e automações, e custo ligado aos eventos reais.
-
-### Escolhendo
-
-| Opção | Você gerencia | Escala | Melhor para |
+| Opção | Você gerencia | Escala e cobrança | Melhor uso |
 |---|---|---|---|
-| Compute Engine | SO, software, desenho de escala | Com grupos de instâncias | Apps legados e comerciais, controle total, hardware especial |
-| GKE | Cargas (Autopilot) ou também os nós (Standard) | Pods e nós | Muitos serviços conteinerizados, portabilidade do Kubernetes |
-| Cloud Run | Contêiner ou código-fonte | Automaticamente, até zero | Apps web e APIs em contêineres, tráfego com picos |
-| Cloud Run functions | Uma função | Por evento | Código de integração e automação orientado a eventos |
+| **Compute Engine** | SO, patches, apps, escala | Instance groups; paga tempo ligado | Apps legados, controle total de SO ou GPUs |
+| **GKE** | Cargas (**Autopilot**) ou nós (**Standard**) | Pods + nós; Autopilot cobra recursos pedidos | Grandes frotas de microsserviços Kubernetes |
+| **Cloud Run** | Contêiner ou código | Automático **até zero** | Web apps, APIs e tráfego com picos |
+| **Cloud Run functions** | Função leve | Por evento/HTTP | Gatilhos Cloud Storage e Pub/Sub |
 
-Uma regra prática: escolha a opção mais gerenciada que atende à necessidade técnica. Vá em direção às VMs só quando precisar do controle.
-
-### Escala e cobrança em cada opção
-
-Cada opção escala e cobra de forma diferente, e isso muitas vezes decide a escolha. O Compute Engine cobra pelo tempo de VM enquanto a VM roda, ocupada ou não, então VMs ociosas custam dinheiro. Grupos de instâncias gerenciadas podem adicionar e remover VMs, mas sempre há um mínimo. O GKE Autopilot cobra pelos recursos que suas cargas solicitam, e o Standard cobra pelos nós que você roda. O Cloud Run cobra pelos recursos usados enquanto as requisições são atendidas (ou pelo tempo de instância, se você escolher isso) e pode escalar até zero, então um serviço sem tráfego à noite custa pouco. O Cloud Run functions cobra por invocação e tempo de computação. Para cargas com longos períodos tranquilos e picos curtos, as opções serverless costumam ganhar em custo. Para cargas estáveis e pesadas que rodam o dia todo, VMs ou GKE com descontos por uso contínuo podem ser mais baratos. Os líderes devem pedir o padrão de tráfego antes de aprovar uma plataforma.
-
-### Portabilidade
-
-Os contêineres são um fio condutor. Uma imagem de contêiner feita para o Cloud Run também roda no GKE, e vice-versa, porque os dois usam imagens de contêiner padrão. Isso mantém opções abertas: uma equipe pode começar no Cloud Run e ir para o GKE depois, se precisar de mais controle.
-
-## Como funciona na prática
-
-O chefe de engenharia distribui cada carga.
-
-```text
-Workload                    Today                Target                Reason
-News website (stateless)    6 VMs, manual scale  Cloud Run             10x spikes, scale to zero at night
-Video transcoding           4 big VMs            GKE Autopilot         many parallel container jobs
-Image resize on upload      cron script on VM    Cloud Run functions   trigger: Cloud Storage object finalized
-Licensed ad server          2 VMs (vendor OS)    Compute Engine        vendor certifies only its OS image
+```oca-lab
+{
+  "id": "cdl-4-2-compute-choice-branch",
+  "type": "branch",
+  "title": "Árvore de decisão: Compute Engine, GKE, Cloud Run ou Cloud Run functions",
+  "prompt": "Escolha a opção mais gerenciada do Google Cloud que atenda às restrições técnicas da carga.",
+  "trademark": "Exercício ilustrativo de seleção de computação para Google Cloud Digital Leader. Google Cloud, Compute Engine, GKE, Cloud Run e Cloud Run functions são marcas comerciais de Google LLC. OpenCert Academy não é afiliada ao Google.",
+  "start": "c1",
+  "nodes": {
+    "c1": {
+      "prompt": "A carga exige controle total de SO, kernels customizados ou imagem VM certificada pelo fabricante?",
+      "choices": [
+        {
+          "label": "Sim, precisa rodar imagem ou kernel específico",
+          "outcome": "Compute Engine",
+          "verdict": "best",
+          "explain": "O Compute Engine permite escolher e gerenciar o sistema operacional convidado. Use um grupo gerenciado para substituir instâncias ou alterar sua quantidade com base no mesmo modelo."
+        },
+        {
+          "label": "Não, podemos implantar código, funções ou contêineres padrão",
+          "next": "c2"
+        },
+        {
+          "label": "O aplicativo exige um kernel fornecido pelo fabricante. Implantá-lo como contêiner no Cloud Run",
+          "outcome": "O ambiente não carrega o kernel exigido",
+          "verdict": "avoid",
+          "explain": "O Cloud Run executa contêineres em um ambiente isolado e gerenciado pelo Google. O contêiner não inicializa uma imagem de sistema convidado nem substitui o kernel. Use o Compute Engine quando o aplicativo precisar inicializar uma imagem de VM certificada pelo fabricante."
+        }
+      ]
+    },
+    "c2": {
+      "prompt": "Qual formato descreve melhor a carga e a equipe?",
+      "choices": [
+        {
+          "label": "Script pequeno disparado por upload ou evento Pub/Sub",
+          "outcome": "Cloud Run functions",
+          "verdict": "best",
+          "explain": "O Cloud Run functions reage a eventos do Cloud Storage ou Pub/Sub em um ambiente gerenciado. Estime os custos da cobrança do Cloud Run e dos serviços que entregam os eventos."
+        },
+        {
+          "label": "Web app stateless, API REST ou microsserviço em contêiner com picos",
+          "outcome": "Cloud Run",
+          "verdict": "best",
+          "explain": "O Cloud Run gerencia as instâncias de contêiner. Um serviço pode reduzir a escala a zero quando seu mínimo de instâncias é zero."
+        },
+        {
+          "label": "Frota complexa exigindo portabilidade Kubernetes",
+          "outcome": "GKE (prefira Autopilot primeiro)",
+          "verdict": "best",
+          "explain": "GKE Autopilot mantém APIs Kubernetes enquanto o Google gerencia os nós."
+        }
+      ]
+    }
+  }
+}
 ```
 
-### Noite de eleição, de novo
+```text
+Workload                 Legacy setup          Target Google Cloud    Primary business win
+-----------------------  --------------------  ---------------------  -----------------------------------
+Breaking-news website    6 manually scaled VMs Cloud Run              10x burst scaling; scale to zero
+Video transcoding farm   4 oversized VMs       GKE Autopilot          Parallel batch containers; auto nodes
+Upload thumbnail script  Cron job on a VM      Cloud Run functions    Triggered by Cloud Storage finalize
+Vendor-certified ad srv  2 legacy VMs          Compute Engine (MIG)   Retains vendor-certified OS build
+```
 
-No próximo grande evento, o Cloud Run adiciona instâncias em segundos à medida que as requisições sobem, e depois as remove quando o tráfego cai. O serviço de transcodificação enfileira jobs que o GKE roda em contêineres paralelos. Cada envio de imagem dispara uma função que grava miniaturas, sem nenhum servidor esperando ocioso. Só o servidor de anúncios continua em VMs, em um grupo de instâncias gerenciadas com escalonamento automático.
 
-### O que a equipe ganha
+A arquitetura muda junto com o negócio. Uma API sazonal pode começar em Cloud Run e depois justificar outra análise se o uso se tornar constante. Um script em uma VM que passa a maior parte do tempo ociosa pode ser refeito para responder a um evento. Revise relatórios do Cloud Billing, sinais de desempenho e responsabilidades da equipe em intervalos definidos. Mantenha Cloud Logging, Cloud Monitoring e service accounts de privilégio mínimo consistentes para não criar lacunas de visibilidade numa migração.
 
-Os patches se reduzem às duas VMs do servidor de anúncios. A conta acompanha o tráfego em vez da capacidade de pico. Os lançamentos viram implantações de contêineres que podem ser revertidas em minutos. A equipe agora dedica tempo a recursos do produto.
+## Cobrança, inicialização e portabilidade de contêineres
 
-## Armadilhas comuns
+O formato do tráfego influencia o custo e a escolha do serviço. Um serviço com períodos longos sem solicitações pode se beneficiar da escala até zero do Cloud Run, pois deixa de manter instâncias ativas quando não há demanda. Quando uma solicitação chega após um período ocioso, a inicialização pode acrescentar algum atraso. Se o endpoint tiver um requisito rigoroso de latência, a equipe deve avaliar uma quantidade mínima de instâncias e comparar o custo com a experiência esperada.
 
-- **Usar VMs para tudo.** Muitas cargas web rodam melhor e mais barato no Cloud Run.
-- **Escolher GKE para um app pequeno.** O Kubernetes acrescenta conceitos; o Cloud Run pode bastar.
-- **Esquecer que escalar até zero tem um custo.** A primeira requisição após o ócio pode ser mais lenta; defina instâncias mínimas se isso importar.
-- **Tratar functions como plataforma completa de aplicações.** Functions servem a tarefas pequenas orientadas a eventos; serviços maiores ficam no Cloud Run ou no GKE.
-- **Ignorar licenciamento.** Alguns softwares comerciais têm suporte apenas em VMs específicas.
+Uma carga pesada que roda continuamente pode ser mais previsível em Compute Engine ou GKE, especialmente se a organização tiver um compromisso de uso adequado. A escolha não deve partir apenas do preço de uma VM. Inclua tempo de administração do sistema operacional, patching, observabilidade, capacidade ociosa e esforço da equipe no custo total.
 
-## Foco do exame
+Imagens OCI ajudam a manter opções de implantação. Um contêiner compatível com Cloud Run pode ser executado em GKE se a equipe mais tarde precisar de recursos de orquestração do Kubernetes. Isso não significa que uma migração seja sempre sem trabalho. Configuração de rede, armazenamento, identidade e operação pode mudar. A imagem comum reduz a dependência do código em uma infraestrutura específica.
 
-- Explicar o valor de negócio do Compute Engine para rodar VMs.
-- Explicar o valor de negócio do GKE para implantar e gerenciar contêineres, incluindo o Autopilot.
-- Explicar o valor de negócio do serverless com Cloud Run e Cloud Run functions.
-- Escolher a opção de computação que atende às necessidades de controle, ao padrão de tráfego e ao esforço da equipe.
+## Reprojetando a plataforma da empresa de mídia
 
-## Resumo
+O time pode associar cada workload a um modelo operacional diferente. O site de notícias recebe requisições HTTP imprevisíveis, então Cloud Run oferece implantação de contêiner e escala automática. O processamento de vídeo pode ser dividido em tarefas paralelas e executado em contêineres no GKE. O redimensionamento de miniaturas começa após o upload de um objeto, o que se encaixa em Cloud Run functions. O servidor de anúncios certificado pelo fornecedor ainda depende de uma imagem de sistema operacional específica e pode continuar em Compute Engine.
 
-- Compute Engine: VMs com controle total e preços flexíveis.
-- GKE: Kubernetes gerenciado; o Autopilot gerencia os nós por você.
-- Cloud Run: contêineres serverless que escalam com as requisições, até zero.
-- Cloud Run functions: código orientado a eventos com gestão mínima.
-- Escolha a opção mais gerenciada que ainda atende ao requisito.
+| Carga | Configuração anterior | Alvo no Google Cloud | Benefício esperado |
+|---|---|---|---|
+| Site de notícias | Seis VMs escaladas manualmente | Cloud Run | Absorver picos e reduzir capacidade ociosa |
+| Transcodificação de vídeo | Quatro VMs superdimensionadas | GKE Autopilot | Executar contêineres paralelos e gerenciar nós |
+| Script de miniaturas | Cron em uma VM | Cloud Run functions | Iniciar após evento do Cloud Storage |
+| Servidor de anúncios certificado | Duas VMs legadas | Compute Engine com MIG | Preservar a imagem aprovada |
+
+A mudança diminui a quantidade de sistemas operacionais que a equipe precisa corrigir, enquanto a entrada de tráfego é absorvida pelo serviço escolhido para cada perfil. Desenvolvedores também podem reverter uma versão de contêiner com mais rapidez. A equipe ainda precisa observar dependências como banco de dados e fila, pois escalar o frontend não aumenta automaticamente a capacidade delas.
+
+## Controle operacional, segurança e habilidades da equipe
+
+A escolha também depende de quem opera a aplicação. Pergunte se ela precisa de disco local com estado, módulo de kernel específico ou uma imagem de fornecedor certificada. Essas restrições apontam para Compute Engine. Se a carga puder usar um contêiner sem estado e uma equipe pequena cuida de poucas APIs, Cloud Run reduz tarefas de cluster. Uma frota maior de microsserviços com necessidade de APIs Kubernetes, descoberta de serviços e políticas comuns pode justificar GKE. Autopilot reduz tarefas de infraestrutura; Standard oferece mais controle dos node pools.
+
+Tarefas curtas iniciadas por uploads, mensagens de Pub/Sub ou eventos HTTP podem usar Cloud Run functions. Evite manter um servidor que verifica a cada minuto se existe trabalho novo quando um evento pode iniciar a execução. Para cada opção, dê ao workload uma service account própria com apenas as permissões necessárias.
+
+Segurança acompanha todos os modelos. Em VMs, mantenha imagens e sistemas operacionais atualizados e evite portas SSH públicas. Para contêineres, examine imagens na integração contínua, use uma imagem base mantida e execute o processo com privilégios mínimos. Logs e métricas devem continuar disponíveis ao mover uma carga de uma plataforma para outra.
+
+## Evitando gargalos escondidos no pico
+
+Autoscaling não elimina limites em dependências. Se o Cloud Run passar de duas instâncias para duzentas durante uma notícia, cada instância pode tentar abrir conexões com o banco. Um pool dimensionado apenas para o tráfego habitual pode esgotar as conexões disponíveis. A equipe deve definir limites de concorrência, usar connection pooling quando apropriado, armazenar páginas de leitura frequente em Cloud CDN e encaminhar trabalho assíncrono para Pub/Sub.
+
+Teste a carga antes de eventos previsíveis, como eleições, lançamentos e vendas sazonais. O teste precisa observar tanto o serviço de computação quanto os componentes que recebem o trabalho. A equipe deve saber qual dependência vira o primeiro gargalo e qual ação segura reduz a pressão. Não assuma que um teste de pico autoriza tráfego ilimitado em produção.
+
+## Resiliência e velocidade de entrega
+
+## Revisando continuamente a arquitetura depois do lançamento
+
+Cloud Run permite dividir tráfego entre revisões e retornar a uma versão anterior. Uma equipe pode enviar uma parcela pequena de requisições para uma nova revisão e comparar latência e erros antes de ampliar o rollout. Em GKE, estratégias de atualização gradual e manifests declarativos podem ser gerenciados por pipelines GitOps. Managed instance groups usam templates para substituir VMs de maneira consistente, reduzindo dependência de sessões SSH manuais.
+
+Uma matriz de decisão documentada evita rediscutir os mesmos critérios em cada projeto. Registre as restrições de sistema operacional, padrão do tráfego, dependências, requisitos de disponibilidade e quem será responsável pela operação. Depois do lançamento, compare a previsão com logs, métricas e faturas. Uma API sazonal pode começar em Cloud Run e mudar de perfil quando o uso se tornar constante. Um script que ocupa uma VM ociosa pode passar a ser disparado por eventos.
+
+:::predict Uma startup com duas pessoas cria uma API JSON sem estado, usada esporadicamente durante o dia e sem tráfego à noite. Ela precisa provisionar um cluster GKE Standard com vários nós?
+**Não.** Para uma única API, a administração de nós acrescentaria trabalho sem atender a uma restrição descrita. Cloud Run executa o contêiner e escala conforme as solicitações, inclusive até zero. A equipe deve confirmar a latência de inicialização e a capacidade do banco antes da entrada em produção.
+
+:::warning Regra prática: escolha o serviço mais gerenciado possível
+Use **Compute Engine** apenas quando licenças ou kernels exigirem controle total de SO.
+:::
+
+:::exam-lens O que o Cloud Digital Leader avalia em cdl-4.2
+Compare **Compute Engine**, **GKE (Autopilot vs. Standard)**, **Cloud Run** e **Cloud Run functions**.
+:::

@@ -24,109 +24,187 @@ sources:
     title: "What is cloud computing? (Google Cloud)"
     checked: 2026-11-24
     expect: ["cloud computing"]
+  - url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+    title: "Cloud Interconnect overview (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["Encrypt Cloud Interconnect traffic", "HA VPN over Cloud Interconnect"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/compute/instances/describe
+    title: "gcloud compute instances describe (Google Cloud CLI)"
+    checked: 2026-12-23
+    expect: ["describe a virtual machine instance"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/run/services/describe
+    title: "gcloud run services describe (Google Cloud CLI)"
+    checked: 2026-12-23
+    expect: ["omitting metadata specific to this deployment and status info"]
+  - url: https://cloud.google.com/run/docs/reference/rest/v1/namespaces.services
+    title: "Cloud Run v1 Service resource (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["latestReadyRevisionName"]
+  - url: https://cloud.google.com/run/docs/managing/revisions
+    title: "Manage Cloud Run revisions (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["immutable revision"]
+  - url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+    title: "Cloud Run overview (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["fully managed application platform"]
+  - url: https://cloud.google.com/compute/docs/reference/rest/v1/instances
+    title: "Compute Engine v1 Instance resource (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["disks[].boot"]
+  - url: https://cloud.google.com/run/docs/logging
+    title: "Logging and viewing logs in Cloud Run (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["Logs Explorer", "Cloud Run Revision"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Three deployment constraints inside one hospital group
+A regional hospital group faces three simultaneous architecture realities. First, its core electronic health record (EHR) database must remain inside the hospital's own datacenter until an ongoing regulatory review closes. Second, the clinical analytics team wants to analyze de-identified cohorts using BigQuery and Google Cloud AI models. Third, the group recently acquired a smaller clinic chain running its scheduling platform on a different public cloud provider. The CIO opens an architecture ticket: "Clarify which cloud model describes our estate, and assign the best service model for every upcoming workload."
+:::
 
-A hospital group has three problems on the IT director's desk. First, patient records must stay in its own datacenter for now, because a regulator review is still open. Second, the analytics team wants to use BigQuery and Google's AI models. Third, the group just bought a smaller clinic chain that runs everything on another cloud provider. A ticket from the CIO asks: "Which cloud model are we really running, and which service model should each new system use?"
+## Deployment models: where workloads live
 
-Answering needs two sets of words. **Cloud models** (also called deployment models or architectures) describe *where* workloads run. **Service models** describe *how much* of the stack the provider manages.
+Two separate axes classify cloud architecture cleanly. **Cloud deployment models** describe *where* infrastructure runs and who shares it; **service models** describe *how much* of the software and hardware stack the provider operates on your behalf.
 
-## What you need to know
+- **Private cloud**: dedicated single-tenant cloud-style infrastructure operated solely for one organization, either on premises or inside a hosted facility. It offers automation and self-service alongside maximum control, though the organization keeps hardware capital expenditure, capacity planning, and patch burden.
+- **Hybrid cloud**: combines on-premises or private cloud systems with a **public cloud**, so workloads can use services from both environments. The hospital keeping EHR records locally while analyzing copies in Google Cloud operates a classic **hybrid** environment.
+- **Multicloud**: consumes services from **two or more public cloud providers** simultaneously. Organizations adopt multicloud to select best-of-breed capabilities, satisfy regional regulations, avoid single-vendor lock-in, or absorb acquisitions (like the hospital's newly acquired clinic chain).
 
-### Private cloud
-
-A **private cloud** is cloud-style infrastructure used by one organization only. It may run in the organization's own datacenter or be hosted by a provider. It offers self-service and automation, but the organization owns the capacity planning and often the hardware.
-
-Use cases: strict regulatory or data residency needs, very predictable workloads, or systems that cannot move yet. The tradeoff is cost and speed: you still buy for peak, and you do not get the provider's breadth of managed services.
-
-### Hybrid cloud
-
-A **hybrid cloud** combines on-premises or private infrastructure with public cloud, and connects them so workloads and data can work together. The hospital's records stay on premises while analytics runs in Google Cloud. That is hybrid.
-
-Benefits: move at your own pace, keep sensitive systems local, burst to the cloud for peaks, and use cloud analytics and AI on data that is partly on premises. The tradeoff is complexity: two environments to secure, connect and operate.
-
-### Multicloud
-
-**Multicloud** means using services from more than one public cloud provider. The clinic chain on another provider plus the group's Google Cloud projects make the hospital multicloud.
-
-Reasons organizations choose it: use the best service from each provider, meet regional or regulatory needs, avoid dependence on one vendor, or simply because of mergers. The tradeoff again is complexity. Open standards and portable tools such as Kubernetes reduce it.
-
-| Model | Where workloads run | Typical reason | Main tradeoff |
+| Deployment model | Where workloads run | Common business driver | Core operational trade-off |
 |---|---|---|---|
-| Private cloud | Dedicated to one organization | Control, regulation, predictable load | Capacity and hardware cost stay with you |
-| Hybrid cloud | On premises plus public cloud, connected | Gradual move, data that must stay local | Two environments to run and connect |
-| Multicloud | Two or more public clouds | Best-of-breed, mergers, avoid lock-in | More skills and tools, harder governance |
+| Private cloud | Dedicated to one organization | Strict compliance, legacy coupling, steady load | Capacity, hardware cost, and upkeep remain internal |
+| Hybrid cloud | On premises plus connected public cloud | Gradual migration, local data residency, bursting | Two environments to secure, monitor, and link |
+| Multicloud | Two or more public cloud providers | Best-of-breed tools, mergers, vendor resilience | Broader skills required, cross-cloud governance |
 
-Hybrid and multicloud are not exclusive. Many large organizations are both.
+Hybrid and multicloud are **not mutually exclusive**. Large regulated enterprises routinely operate both simultaneously, using standards such as OCI container images and tools such as Kubernetes to improve portability.
 
-### The service models
+## Service models: balancing control against operational effort
 
-The service models describe who manages each layer of the stack: networking, storage, servers, virtualization, operating system, runtime, data and the application itself.
+Service models determine how responsibility shifts between the customer and Google Cloud across every layer of the technology stack:
 
-- **Infrastructure as a service (IaaS)**: the provider runs the physical infrastructure and virtualization. You manage the operating system, runtime, application and data. Compute Engine virtual machines are IaaS. Benefit: maximum control and compatibility with existing software. Tradeoff: you patch and operate more.
-- **Platform as a service (PaaS)**: the provider also runs the operating system and runtime. You bring code and data. Cloud Run and App Engine are examples. Benefit: developers focus on code; scaling is handled for them. Tradeoff: less control over the underlying platform.
-- **Software as a service (SaaS)**: the provider delivers a complete application. You configure it and manage your data and users. Google Workspace and Looker are examples of software delivered as a service. Benefit: fastest to adopt, no infrastructure work. Tradeoff: least customization.
+- **Infrastructure as a service (IaaS)**: Google manages physical facilities, networking hardware, storage arrays, servers, and virtualization. The customer manages guest operating systems, patches, runtimes, applications, and data (**Compute Engine** virtual machines). Choose IaaS for maximum OS control or legacy vendor software certified only on specific kernel builds.
+- **Platform as a service (PaaS)**: Google manages the platform and scaling. Developers supply code or a container image and configure the service, for example in **Cloud Run** or **App Engine**. A team that supplies its own image maintains the dependencies in it.
+- **Software as a service (SaaS)**: Google delivers a complete, ready-to-use application accessed over the browser (**Google Workspace**, **Looker**). Customers manage user provisioning, access policies, and business data while shedding almost all infrastructure maintenance.
 
-| Layer | On premises | IaaS | PaaS | SaaS |
+| Stack layer | On premises | IaaS | PaaS | SaaS |
 |---|---|---|---|---|
-| Application and data | You | You | You | Provider runs the app; you own data and settings |
-| Runtime and OS | You | You | Provider | Provider |
-| Virtualization and servers | You | Provider | Provider | Provider |
-| Facilities and network | You | Provider | Provider | Provider |
+| Business data and user access | Customer | Customer | Customer | Customer |
+| Application code and logic | Customer | Customer | Customer | Provider |
+| Host OS or managed runtime upkeep | Customer | Customer | Provider | Provider |
+| Virtualization, servers, storage | Customer | Provider | Provider | Provider |
+| Physical datacenter and power | Customer | Provider | Provider | Provider |
 
-The general rule: as you move from IaaS toward SaaS, you give up control and gain speed and less operational work.
+## Inspect a Compute Engine VM and a Cloud Run service
 
-### Shared responsibility follows the model
+Two teams share responsibility for the hospital’s systems. Infrastructure needs to identify the radiology VM’s boot disk before patching its guest OS. The application team just deployed a referrals API to Cloud Run and must confirm which revision handles requests. Record both findings in the change ticket.
 
-Security duties follow the same split. In every model, the customer stays responsible for its data, its users and who has access. In IaaS the customer also patches the guest operating system. In SaaS, the provider does almost everything else.
+The terminal uses the Google commands for [describing a Compute Engine instance](https://cloud.google.com/sdk/gcloud/reference/compute/instances/describe#EXAMPLES) and [inspecting a Cloud Run service](https://cloud.google.com/sdk/gcloud/reference/run/services/describe#EXAMPLES). Resource names, the image, and outputs are simulated. The VM is in zone `us-central1-a` and the Cloud Run service is in region `us-central1`. Use **Hint** to get the full command with the project and location for each task.
 
-## How it works in practice
-
-The IT director maps each new system to a cloud model and a service model.
-
-```text
-System                       Cloud model    Service model   Why
-Patient records (EHR)        private/on-prem none (stays)   regulator review open
-Records analytics            hybrid         PaaS (BigQuery) query copies of data in the cloud
-Clinic chain booking app     multicloud     SaaS (vendor)   came with the acquisition
-New patient portal           public cloud   PaaS (Cloud Run) small team, needs to scale
-Legacy imaging server        public cloud   IaaS (VMs)      vendor supports only its own OS image
-Staff email and documents    public cloud   SaaS            no reason to run it ourselves
+```oca-lab
+{
+  "id": "cdl-l-1-2-gcloud-service-responsibility",
+  "type": "terminal",
+  "title": "Identify the boot disk and the Cloud Run revision serving traffic",
+  "prompt": "Inspect the radiology VM, export the API configuration, and verify which revision receives traffic.",
+  "promptText": "cloud-review$",
+  "hostTitle": "Google Cloud CLI",
+  "envBadge": "Simulation",
+  "welcome": "Google Cloud CLI simulation. Output is abbreviated. All commands are read-only.",
+  "helpText": "Use Hint to see the documented command for the current task. Run it here to inspect the simulated resource.",
+  "trademark": "Google Cloud, Compute Engine and Cloud Run are trademarks of Google LLC. OpenCert Academy is independent.",
+  "commands": {
+    "gcloud compute instances describe radiology-viewer --project=oca-hospital-review --zone=us-central1-a --format=yaml": "disks:\n- boot: true\n  deviceName: radiology-viewer\n  mode: READ_WRITE\n  source: https://www.googleapis.com/compute/v1/projects/oca-hospital-review/zones/us-central1-a/disks/radiology-viewer\n  type: PERSISTENT\nname: radiology-viewer\nstatus: RUNNING",
+    "gcloud run services describe referrals-api --project=oca-hospital-review --region=us-central1 --format=export": "apiVersion: serving.knative.dev/v1\nkind: Service\nmetadata:\n  name: referrals-api\nspec:\n  template:\n    spec:\n      containers:\n      - image: us-central1-docker.pkg.dev/oca-hospital-review/apps/referrals-api:2026-12-23\n  traffic:\n  - latestRevision: true\n    percent: 100",
+    "gcloud run services describe referrals-api --project=oca-hospital-review --region=us-central1 --format=yaml": "apiVersion: serving.knative.dev/v1\nkind: Service\nmetadata:\n  name: referrals-api\nspec:\n  template:\n    spec:\n      containers:\n      - image: us-central1-docker.pkg.dev/oca-hospital-review/apps/referrals-api:2026-12-23\n  traffic:\n  - latestRevision: true\n    percent: 100\nstatus:\n  latestCreatedRevisionName: referrals-api-00007-j7m\n  latestReadyRevisionName: referrals-api-00006-z3t\n  traffic:\n  - percent: 100\n    revisionName: referrals-api-00006-z3t"
+  },
+  "tasks": [
+    {
+      "id": "identify-vm-boot-disk",
+      "prompt": "Inspect the VM in us-central1-a. Find the disk with boot: true.",
+      "hint": "gcloud compute instances describe radiology-viewer --project=oca-hospital-review --zone=us-central1-a --format=yaml",
+      "accept": [
+        "^gcloud\\s+compute\\s+instances\\s+describe\\s+radiology\\-viewer\\s+\\-\\-project=oca\\-hospital\\-review\\s+\\-\\-zone=us\\-central1\\-a\\s+\\-\\-format=yaml$"
+      ],
+      "success": "The radiology-viewer VM is RUNNING. The persistent disk of the same name is its boot disk."
+    },
+    {
+      "id": "export-service-config",
+      "prompt": "Export the Cloud Run service configuration in us-central1. Find the configured image.",
+      "hint": "gcloud run services describe referrals-api --project=oca-hospital-review --region=us-central1 --format=export",
+      "accept": [
+        "^gcloud\\s+run\\s+services\\s+describe\\s+referrals\\-api\\s+\\-\\-project=oca\\-hospital\\-review\\s+\\-\\-region=us\\-central1\\s+\\-\\-format=export$"
+      ],
+      "success": "The configuration specifies the referrals-api image in Artifact Registry."
+    },
+    {
+      "id": "read-serving-revision",
+      "prompt": "Read the Cloud Run service with its status. Compare the latest created revision with the revision receiving traffic.",
+      "hint": "gcloud run services describe referrals-api --project=oca-hospital-review --region=us-central1 --format=yaml",
+      "accept": [
+        "^gcloud\\s+run\\s+services\\s+describe\\s+referrals\\-api\\s+\\-\\-project=oca\\-hospital\\-review\\s+\\-\\-region=us\\-central1\\s+\\-\\-format=yaml$"
+      ],
+      "success": "Revision 00007 was created most recently. Revision 00006 is ready and still receives 100% of traffic.",
+      "diagnostics": [
+        {
+          "match": "^gcloud\\s+run\\s+services\\s+describe\\s+referrals\\-api\\s+\\-\\-project=oca\\-hospital\\-review\\s+\\-\\-region=us\\-central1\\s+\\-\\-format=export$",
+          "why": "The export format omits service status. Use --format=yaml to see the ready revision and traffic."
+        }
+      ]
+    }
+  ]
+}
 ```
 
-### Reading the result
+### What to record in the change ticket
 
-The hospital is both hybrid (on premises plus Google Cloud) and multicloud (Google Cloud plus another provider). Each new system gets the most managed service model that still meets its needs. The legacy imaging server needs IaaS because its vendor certifies only a specific operating system image. The patient portal gets PaaS, so the two developers do not patch servers.
+- **Radiology VM.** The `disks[].boot` field identifies the boot disk. `status: RUNNING` confirms the VM is up. Infrastructure checks the guest OS release and installed patches separately before scheduling maintenance.
+- **API configuration.** The `spec.template.spec.containers[].image` field shows the configured image. Attach the export to the change review. The application team keeps the dependencies in that image up to date.
+- **API traffic.** The `status.latestCreatedRevisionName` field identifies the newest revision. `status.traffic` shows that requests still reach the previous one. In [Logs Explorer](https://cloud.google.com/run/docs/logging#viewing-logs-cloud-logging), select **Cloud Run Revision** and filter for `referrals-api-00007-j7m`. Check the new revision’s events before closing the change.
 
-### When to revisit
+## Mapping the hospital group's workloads cleanly
 
-The choice is not permanent. When the regulator review closes, the records system may move to Google Cloud. A rehosted VM may later be rebuilt as a containerized PaaS service. Leaders should expect the mix to change over time.
+Applying both axes turns vague debate into a crisp, defensible portfolio table:
 
-## Common pitfalls
+```text
+Workload                     Deployment model   Service model          Rationale
+---------------------------  -----------------  ---------------------  ---------------------------------------
+Core EHR database            Private / on-prem  On-premises (retain)   Open regulatory review pending
+Cohort research analytics    Hybrid             PaaS (BigQuery)        Query de-identified cloud copies
+Clinic booking platform      Multicloud         SaaS (acquired vendor) Inherited during clinic acquisition
+New patient web portal       Public cloud       PaaS (Cloud Run)       Small team needs managed scaling
+Legacy radiology imaging     Public cloud       IaaS (Compute Engine)  Vendor certifies custom OS image only
+Staff email and documents    Public cloud       SaaS (Workspace)       Commodity workload; zero server value
+```
 
-- **Calling any use of two environments multicloud.** On premises plus one public cloud is hybrid. Multicloud means two or more public clouds.
-- **Picking IaaS by habit.** Teams used to servers often choose VMs when a managed platform would remove patching and scaling work.
-- **Assuming SaaS removes all customer responsibility.** You still manage users, access and your data.
-- **Ignoring connection and governance costs.** Hybrid and multicloud need networking, identity and monitoring that span environments.
-- **Treating private cloud as automatically more secure.** Security depends on controls and operations, not on location alone.
+Notice that **selecting a service model is reversible over time**. Once the regulator signs off, the hospital may migrate EHR databases to managed services; later, engineering may refactor the radiology server into containers running on GKE or Cloud Run to shed OS patching completely.
 
-## Exam focus
+## Governance, identity, and cost trade-offs across models
 
-- Match a business situation to private cloud, hybrid cloud or multicloud, and give the benefit and tradeoff.
-- Explain who manages what in IaaS, PaaS and SaaS.
-- Choose the service model that balances control against speed and operational effort.
-- Recognize that responsibility for data and access stays with the customer in every model.
+Moving from a single private datacenter to **hybrid** or **multicloud** changes daily operating habits far beyond server hosting:
 
-## Summary
+- **Consistent identity and access**: maintaining separate user directories for on premises, Google Cloud, and a second cloud provider creates orphaned accounts and audit gaps. Centralizing single sign-on (SSO) and federating roles through Cloud IAM keeps offboarding uniform across every environment.
+- **Networking and latency**: plan a connection between on-premises systems and the cloud VPC. Cloud VPN encrypts traffic. Cloud Interconnect provides private connectivity, with encryption configured separately, for example through HA VPN over Cloud Interconnect. Keep chatty application tiers close to their primary databases to avoid slow cross-datacenter round trips.
+- **Skills and tooling overhead**: running two public clouds means engineers must understand distinct IAM grammars, billing dashboards, monitoring consoles, and networking constructs. Agreeing on a common container platform and SQL standards can make it easier for staff to work across environments. Provider-specific networking and IAM still need separate testing.
+- **Shared responsibility drift**: in IaaS, teams must keep patching schedules, host firewalls, and backup drills running just as strictly as on premises. In PaaS and SaaS, operational focus shifts upward to configuration hygiene, IAM least privilege, DLP rules, and monitoring audit logs.
 
-- Private cloud: dedicated to one organization, more control, more cost.
-- Hybrid cloud: on premises plus public cloud, connected.
-- Multicloud: two or more public cloud providers.
-- IaaS gives the most control; SaaS gives the least work; PaaS sits between.
-- Moving toward SaaS trades control for speed and less operations.
-- The customer always owns its data, users and access decisions.
+## Evaluating when private cloud still makes sense
+
+Although public cloud wins for elastic demand, managed AI, and global reach, **private cloud** remains appropriate in narrower scenarios: strict national sovereignty laws forbidding external hosting, highly steady predictable workloads already running on depreciated hardware, or real-time factory systems requiring ultra-low local latency inside an isolated plant. Review those assumptions annually as cloud providers launch new regional boundaries, sovereign controls, and local edge appliances. Document every exception with an owner, compliance justification, and revisit date so temporary on-premises retentions never turn into permanent unmanaged islands slowing down analytics, disaster recovery, or new customer product launches across the hospital group.
+
+Tracking each workload's **service model tier** inside a central architecture catalog lets leadership see where engineering hours actually go. Teams migrating steadily from IaaS virtual machines toward managed PaaS and SaaS platforms consistently reclaim maintenance hours for faster feature delivery, stronger default security posture, and lower unexpected downtime.
+
+:::predict A clinic manager says "We bought SaaS email, so Google Cloud is now responsible if an employee shares patient spreadsheets publicly or falls for phishing." Is that correct?
+**No.** In **every** cloud model (including SaaS), the **customer remains responsible** for user identities, MFA enforcement, access permissions, data classification, and external sharing policies. Moving toward SaaS offloads hardware and patching, never data governance.
+:::
+
+:::warning Avoid picking IaaS out of habit or mislabeling hybrid as multicloud
+A Compute Engine migration keeps guest OS maintenance with your team. Consider Cloud Run for an application you can run in a managed container, and assign an owner for the application’s dependencies. For deployment models, a datacenter linked to one public provider is hybrid. An estate using services from multiple public providers is multicloud.
+:::
+
+:::exam-lens What Cloud Digital Leader tests on cdl-1.2
+Distinguish **private**, **hybrid**, and **multicloud** deployments using clues like local data residency, burst workloads, or acquisitions. Match workloads to **IaaS**, **PaaS**, or **SaaS** by balancing **control** against **operational effort**, and remember that **customer data, users, and access decisions stay with the customer in every single model**.
+:::

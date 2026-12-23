@@ -24,124 +24,221 @@ sources:
     title: "Cloud SQL overview (Google Cloud documentation)"
     checked: 2026-11-24
     expect: ["MySQL", "PostgreSQL", "SQL Server"]
+  - url: https://cloud.google.com/storage/docs/availability-durability
+    title: "Data availability and durability (Cloud Storage documentation)"
+    checked: 2026-12-23
+    expect: ["asynchronous", "replication"]
+  - url: https://cloud.google.com/database-migration/docs/mysql/promote-migration
+    title: "Promote a MySQL migration (Database Migration Service documentation)"
+    checked: 2026-12-23
+    expect: ["Stop all writes", "replication delay"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/storage/objects/describe#EXAMPLES
+    title: "gcloud storage objects describe (Google Cloud CLI)"
+    checked: 2026-12-23
+    expect: ["describe a Cloud Storage object", "--raw"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/storage/buckets/describe#EXAMPLES
+    title: "gcloud storage buckets describe (Google Cloud CLI)"
+    checked: 2026-12-23
+    expect: ["Describe a Cloud Storage bucket", "--raw"]
+  - url: https://cloud.google.com/storage/docs/using-autoclass#view_a_buckets_autoclass_status
+    title: "View a bucket's Autoclass status (Cloud Storage documentation)"
+    checked: 2026-12-23
+    expect: ["terminalStorageClass", "gcloud storage buckets describe"]
+  - url: https://cloud.google.com/storage/docs/managing-lifecycles#get_the_lifecycle_configuration_for_a_bucket
+    title: "Get the lifecycle configuration for a bucket (Cloud Storage documentation)"
+    checked: 2026-12-23
+    expect: ["lifecycle_config", "gcloud storage buckets describe"]
+  - url: https://cloud.google.com/storage/docs/json_api/v1/objects#resource
+    title: "Cloud Storage JSON API Objects resource"
+    checked: 2026-12-23
+    expect: ["storageClass", "timeCreated"]
+  - url: https://cloud.google.com/storage/docs/json_api/v1/buckets#resource
+    title: "Cloud Storage JSON API Buckets resource"
+    checked: 2026-12-23
+    expect: ["autoclass.terminalStorageClass", "lifecycle"]
+  - url: https://cloud.google.com/storage/docs/object-holds
+    title: "Object holds (Cloud Storage documentation)"
+    checked: 2026-12-23
+    expect: ["individual objects", "temporary holds"]
+  - url: https://cloud.google.com/storage/docs/lifecycle
+    title: "Object Lifecycle Management (Cloud Storage documentation)"
+    checked: 2026-12-23
+    expect: ["SetStorageClass", "object hold"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Storage cost review and aging MySQL warranty
+A regional law firm has an internal policy to retain client case files for at least seven years after closure. Active case files are opened daily by attorneys; closed files are pulled occasionally for appeals; and files older than three years sit virtually untouched yet cannot be deleted. Simultaneously, the firm's billing application runs on an aging self-managed MySQL server whose hardware warranty expires next quarter. The IT manager receives two linked tickets: reduce long-term cloud storage spend safely, and migrate the billing database off the expiring server with minimal downtime.
+:::
 
-A law firm keeps every case file for at least seven years. New files are opened daily by lawyers. Files from closed cases are opened a few times a year for appeals. Files older than three years are almost never touched, but must be kept. The firm also runs its billing system on a self-managed MySQL server in its office, and the server's warranty ends next quarter. The IT manager has two tickets: "Cut the storage bill without losing anything" and "Move billing off the old server with as little downtime as possible."
+## Cloud Storage classes: matching price to access frequency
 
-## What you need to know
+Every object stored in **Cloud Storage** carries a **storage class**. Crucially, **all four classes deliver identical high durability and fast millisecond access latency**: reading an object from Archive takes milliseconds, not hours. What shifts between classes is the **monthly storage rate**, **data retrieval fees**, and **minimum storage duration** (if you delete or transition an object early, you pay for the remaining minimum days):
 
-### Storage classes in Cloud Storage
-
-Every object in Cloud Storage has a **storage class**. All classes have the same high durability and the same low-latency access: you read an Archive object as fast as a Standard one. What changes is the price model and the availability target.
-
-+ **Standard**: no minimum storage duration and no retrieval fee. Best for "hot" data that is read often, such as active case files, website content or data being analyzed.
-- **Nearline**: lower storage price, a retrieval fee, and a **30-day minimum storage duration**. For data read about once a month or less, such as recent backups.
-- **Coldline**: lower again, higher retrieval cost, a **90-day minimum storage duration**. For data read about once a quarter, such as disaster recovery copies.
-- **Archive**: the lowest storage price, the highest access cost, and a **365-day minimum storage duration**. For data kept for legal or long-term reasons and read less than once a year.
-
-The minimum duration means you pay for at least that many days even if you delete or move the object sooner.
-
-| Class | Minimum storage duration | Typical access | Example |
+| Storage class | Minimum storage duration | Intended access frequency | Law firm example |
 |---|---|---|---|
-| Standard | None | Frequent | Active case files |
-| Nearline | 30 days | About monthly | Last month's backups |
-| Coldline | 90 days | About quarterly | Closed case files |
-| Archive | 365 days | Less than yearly | Files kept for legal retention |
+| **Standard** | None | Frequent ("hot") access | Active case files and website assets |
+| **Nearline** | **30 days** | About once per month or less | Recent monthly backups |
+| **Coldline** | **90 days** | About once per quarter or less | Closed case files (1 to 3 years old) |
+| **Archive** | **365 days** | Less than once per year | Legal retention archives (3 to 7 years old) |
 
-### The cost tradeoff
+Colder classes charge **less per gigabyte stored** and **more per read or retrieval operation**. Placing frequently accessed reports inside Archive actually **increases** monthly bills once retrieval fees add up.
 
-Colder classes cost less to store and more to read. Putting frequently read data in Archive costs more, not less, because of retrieval and operation charges. The right class depends on how often the data is actually read.
+### Object Lifecycle Management versus Autoclass
 
-### Lifecycle rules and Autoclass
+Cloud Storage provides two automated mechanisms for moving objects cleanly across classes over time:
 
-You can set the class per object, or let rules do it:
+- **Object Lifecycle Management**: executes explicit, administrator-defined rules (for example, "transition to Coldline after 365 days, Archive after 1,095 days"). Ideal when retention rules and access drop-offs are predictable.
+- **Autoclass**: monitors actual object access patterns automatically, shifting idle objects down to colder tiers and moving accessed objects back to Standard according to the Autoclass transition rules. Ideal for mixed, unpredictable buckets where teams cannot predict which folders go cold next.
 
-+ **Object Lifecycle Management** applies rules you write, such as "move to Coldline after 365 days" or "delete after seven years".
-- **Autoclass** lets Cloud Storage manage the class for you. It moves objects that are not accessed to colder classes over time, and moves an object back to Standard when it is read. It fits buckets where access patterns are unknown or mixed.
+Choose **Object Lifecycle Management** when compliance rules mandate fixed schedules; choose **Autoclass** when historical access patterns are unknown or highly variable.
 
-Use lifecycle rules when you know the pattern and have a retention policy. Use Autoclass when you do not know the pattern and want Google to optimize for you.
 
-### Ways to move a database
+## Verify object class and bucket policy with Google Cloud CLI
 
-The exam guide asks how an organization can **migrate or modernize** a database. There are three common paths:
+Before changing a bucket, inspect the object metadata and the bucket configuration that governs future transitions. The law firm's fictional `oca-law-review-2026` project contains two simulated buckets. `firm-case-files` uses explicit lifecycle rules. `firm-scans-misc` has Autoclass enabled because attorneys open old scans unpredictably. The names and output below are adapted teaching data, not live resources.
 
-1. **Lift and shift to a VM**: install the same database engine on Compute Engine. Fastest, but you still patch and back it up.
-2. **Move to a managed service with the same engine**: for example MySQL to Cloud SQL for MySQL, or PostgreSQL to AlloyDB or Cloud SQL for PostgreSQL. Google handles operations; the application barely changes.
-3. **Modernize to a different database**: for example from a commercial database to PostgreSQL-compatible AlloyDB, or to Spanner for global scale. More work, more long-term benefit.
+Every command in the terminal is read-only. Each sets the CLI project context with `--project`. The `gs://` URI identifies the bucket or object to inspect. `--raw` requests metadata in the format returned by the Cloud Storage API. This matters for field names: raw metadata uses API names such as `storageClass`, `timeCreated`, and `terminalStorageClass`. Without `--raw`, the CLI standardizes names such as `storage_class`. The displayed responses are abbreviated simulations of the API-shaped metadata; actual values depend on the bucket.
 
-### Database Migration Service
+Start with the object's own `storageClass` and `timeCreated`. The sample object was created in June 2024 and currently reports `COLDLINE`. That is consistent with the bucket rules shown later: after 365 days an object becomes Coldline, then the rule at 1,095 days moves it to Archive. Do not infer the object's class from a bucket's default storage class. For an Autoclass bucket, inspect the bucket's `autoclass` settings separately. `storageClass: STANDARD` is the bucket default required with Autoclass; it does not prove that every existing object is currently Standard. Also, reading object metadata does not itself cause an Autoclass object to transition.
 
-**Database Migration Service** moves databases into Google Cloud with minimal downtime. It supports:
-
-+ **Homogeneous migrations**: same engine family, such as MySQL to Cloud SQL for MySQL, or PostgreSQL to AlloyDB for PostgreSQL.
-- **Heterogeneous migrations**: different engines, such as Oracle to PostgreSQL. It helps convert schemas and code, with Gemini-powered conversion features.
-
-It works by copying the existing data and then continuously replicating changes, so the source stays live until a short cutover.
-
-| Path | Effort | Operations after | When it fits |
-|---|---|---|---|
-| Database on a VM | Low | You run it | Unsupported version, quick exit from hardware |
-| Same engine, managed | Low to medium | Google runs it | Standard MySQL, PostgreSQL, SQL Server |
-| New engine (modernize) | High | Google runs it | Cut licensing costs, need new scale or features |
-
-## How it works in practice
-
-The IT manager writes both plans in one change request.
-
-```text
-CR-2208  Case files and billing database
-Part A: storage
-  Bucket: firm-case-files (region: europe-west2)
-  New files: Standard
-  Lifecycle rules:
-    age 365 days   -> Coldline
-    age 1095 days  -> Archive
-    age 2555 days  -> delete (7-year retention), legal hold excluded
-  Bucket: firm-scans-misc  -> Autoclass on (access pattern unknown)
-Part B: billing database
-  Source: MySQL 8.0 on office server
-  Target: Cloud SQL for MySQL, high availability on
-  Tool: Database Migration Service (homogeneous, continuous)
-  Steps: full copy -> continuous replication -> test reports
-         -> freeze writes 18:00 Friday -> promote -> repoint app
-  Expected downtime: minutes during cutover
+```oca-lab
+{
+  "id": "cdl-l-2-2b-gcloud-storage-evidence",
+  "type": "terminal",
+  "title": "Inspect Cloud Storage object and bucket metadata",
+  "prompt": "Read the object metadata, Autoclass settings, and lifecycle rules for the firm's simulated buckets. Do not change resources.",
+  "promptText": "gcloud-review$",
+  "hostTitle": "Google Cloud CLI",
+  "envBadge": "Simulated project: oca-law-review-2026",
+  "welcome": "Simulated Google Cloud CLI. All commands are read-only. Names and output are adapted examples, not live resources.",
+  "helpText": "Use Hint for the exact command in the current milestone. Commands inspect simulated metadata only.",
+  "trademark": "Google Cloud and Cloud Storage are trademarks of Google LLC. OpenCert Academy is independent.",
+  "commands": {
+    "gcloud storage objects describe gs://firm-case-files/closed/2024/appeal-0042/brief.pdf --project=oca-law-review-2026 --raw": "# SIMULATED, ABBREVIATED RAW API METADATA\nbucket: firm-case-files\nname: closed/2024/appeal-0042/brief.pdf\nsize: '1048576'\ntimeCreated: '2024-06-15T09:30:00Z'\nstorageClass: COLDLINE",
+    "gcloud storage buckets describe gs://firm-scans-misc --project=oca-law-review-2026 --raw": "# SIMULATED, ABBREVIATED RAW API METADATA\nname: firm-scans-misc\nlocation: EUROPE-WEST2\nstorageClass: STANDARD\nautoclass:\n  enabled: true\n  terminalStorageClass: ARCHIVE\n  toggleTime: '2026-12-01T10:00:00Z'",
+    "gcloud storage buckets describe gs://firm-case-files --project=oca-law-review-2026 --raw": "# SIMULATED, ABBREVIATED RAW API METADATA\nname: firm-case-files\nlocation: EUROPE-WEST2\nstorageClass: STANDARD\nlifecycle:\n  rule:\n  - action:\n      type: SetStorageClass\n      storageClass: COLDLINE\n    condition:\n      age: 365\n  - action:\n      type: SetStorageClass\n      storageClass: ARCHIVE\n    condition:\n      age: 1095",
+    "gcloud storage objects describe gs://firm-case-files/closed/2024/appeal-0042/missing.pdf --project=oca-law-review-2026 --raw": "# SIMULATED NEGATIVE PATH\nERROR: object not found (simulated HTTP 404; exact CLI diagnostics vary by SDK version).",
+    "gcloud storage objects describe --help": "# SIMULATED HELP EXCERPT, based on the official command reference\ngcloud storage objects describe URL [--raw] [GCLOUD_WIDE_FLAG ...]\nDescribe a Cloud Storage object.\n--raw: Shows metadata in the format returned by the API instead of standardizing it."
+  },
+  "tasks": [
+    {
+      "id": "inspect-object-class",
+      "prompt": "Milestone 1: inspect the closed 2024 appeal file. Record its reported storageClass and timeCreated. Do not guess its class from the bucket default.",
+      "hint": "gcloud storage objects describe gs://firm-case-files/closed/2024/appeal-0042/brief.pdf --project=oca-law-review-2026 --raw",
+      "accept": [
+        "^gcloud\\s+storage\\s+objects\\s+describe\\s+gs://firm-case-files/closed/2024/appeal-0042/brief\\.pdf\\s+--project=oca-law-review-2026\\s+--raw$"
+      ],
+      "success": "The object itself reports storageClass COLDLINE and a June 2024 timeCreated value. Its current metadata is the evidence for its present class.",
+      "diagnostics": [
+        {
+          "match": "^gcloud\\s+storage\\s+buckets\\s+describe\\s+gs://firm-case-files",
+          "why": "Bucket metadata shows the default and lifecycle rules, not this object's current class. Inspect the object URI with objects describe."
+        },
+        {
+          "match": "missing\\.pdf",
+          "why": "This adapted path is intentionally absent and returns the simulated 404. Check the bucket and object name, then retry the listed brief.pdf URI."
+        }
+      ]
+    },
+    {
+      "id": "inspect-autoclass",
+      "prompt": "Milestone 2: inspect firm-scans-misc. Confirm whether Autoclass is enabled and identify its terminalStorageClass. Explain what the bucket's STANDARD storageClass does and does not tell you.",
+      "hint": "gcloud storage buckets describe gs://firm-scans-misc --project=oca-law-review-2026 --raw",
+      "accept": [
+        "^gcloud\\s+storage\\s+buckets\\s+describe\\s+gs://firm-scans-misc\\s+--project=oca-law-review-2026\\s+--raw$"
+      ],
+      "success": "Autoclass is enabled and ARCHIVE is the terminal class. STANDARD is the bucket default; it does not identify every object's current class.",
+      "diagnostics": [
+        {
+          "match": "^gcloud\\s+storage\\s+objects\\s+describe",
+          "why": "Object metadata answers for one object. This milestone asks for the bucket-level Autoclass configuration."
+        }
+      ]
+    },
+    {
+      "id": "inspect-lifecycle",
+      "prompt": "Milestone 3: inspect firm-case-files. Compare the age 365 and age 1095 SetStorageClass rules with the object's current COLDLINE class. State which later transition is configured, and remember that lifecycle actions are asynchronous.",
+      "hint": "gcloud storage buckets describe gs://firm-case-files --project=oca-law-review-2026 --raw",
+      "accept": [
+        "^gcloud\\s+storage\\s+buckets\\s+describe\\s+gs://firm-case-files\\s+--project=oca-law-review-2026\\s+--raw$"
+      ],
+      "success": "The configured rules transition eligible objects to COLDLINE at age 365 and ARCHIVE at age 1095. This change only configures storage-class transitions. The fixture's 2024 object is shown as COLDLINE; bucket metadata does not guarantee an immediate transition at the exact age boundary."
+    }
+  ]
+}
 ```
 
-### Why these choices
+The command patterns model three separate questions: what class does this particular object report now, how does Autoclass manage a different bucket, and what lifecycle actions are configured for the legal archive? Google documents the [`gcloud storage objects describe` command](https://cloud.google.com/sdk/gcloud/reference/storage/objects/describe#EXAMPLES), including `--raw`, and the [`gcloud storage buckets describe` command](https://cloud.google.com/sdk/gcloud/reference/storage/buckets/describe#EXAMPLES). The Cloud Storage guides show the [Autoclass status command](https://cloud.google.com/storage/docs/using-autoclass#view_a_buckets_autoclass_status) and how to [get a bucket lifecycle configuration](https://cloud.google.com/storage/docs/managing-lifecycles#get_the_lifecycle_configuration_for_a_bucket). The lifecycle guide uses `lifecycle_config` for the standardized CLI field; the raw API representation calls the bucket field `lifecycle`. The `--help` and missing-object fixtures are deliberately included so learners can distinguish documented syntax from a bad object path. All names and output values remain simulated.
 
-Active files stay in Standard because lawyers open them every day. After a year most case files go quiet, so Coldline saves money while staying readable at once if an appeal arrives. After three years, Archive is the cheapest place to meet the retention rule. A bucket of mixed scans with no clear pattern gets Autoclass.
+## Three pathways to migrate or modernize enterprise databases
 
-For billing, the firm keeps MySQL, so a homogeneous migration to Cloud SQL is the lowest-risk path. Google takes over backups, patches and failover. The application connection string is the main change.
+Moving an existing database off aging hardware into Google Cloud follows three common strategies trading speed against long-term operational savings:
 
-### Checking the bill
+| Migration path | Implementation effort | Ongoing ops owner | Best business scenario |
+|---|---|---|---|
+| **Lift and shift to a VM** (Compute Engine) | Low | Customer (OS, patches, backups) | Rapid datacenter exit or unsupported legacy DB build |
+| **Managed service, same engine** (Cloud SQL / AlloyDB) | Low to medium | Google Cloud (patches, HA, backups) | Standard MySQL, PostgreSQL, or SQL Server workloads |
+| **Modernize to a new engine** (AlloyDB / Spanner) | High | Google Cloud | Eliminating costly proprietary licenses or needing global scale |
 
-Next month the storage report shows most bytes in Coldline and Archive. The firm also stops paying for the old server's support contract. The modernization option (moving billing to a different engine) is noted for a later review, not done now.
+**Database Migration Service (DMS)** accelerates both managed paths with **minimal downtime**. It performs an initial full snapshot copy followed by continuous change-data-capture (CDC) replication, letting the live office database keep serving transactions until a brief cutover window:
 
-## Common pitfalls
+- **Homogeneous migrations**: source and target share the same engine family (for example, MySQL to Cloud SQL for MySQL, or PostgreSQL to Cloud SQL / AlloyDB for PostgreSQL). Lowest risk and fewest application changes.
+- **Heterogeneous migrations**: source and target use different engines (for example, legacy Oracle migrating to PostgreSQL on AlloyDB or Cloud SQL), assisted by automated schema and code conversion capabilities (including Gemini-powered conversion assistance).
 
-+ **Assuming Archive is slow to read.** In Cloud Storage, all classes have low-latency access; the difference is price and minimum duration.
-- **Ignoring minimum storage durations.** Moving or deleting an object early still charges the remaining days.
-- **Putting frequently read data in a cold class.** Retrieval fees can cost more than the storage saved.
-- **Rewriting a database when a managed move would do.** Start with the least risky path that meets the goal.
-- **Planning a long outage for migration.** Continuous replication lets the source stay live until a short cutover.
+## Selecting bucket locations alongside storage classes
 
-## Exam focus
+Cost optimization pairs **storage class** with **bucket location**. **Regional** buckets store data redundantly within a single region (lowest cost, best latency for local compute like BigQuery or GKE). **Dual-region** buckets replicate asynchronously across two specific regions. Confirm that the replication window and the selected regions meet the recovery and residency requirements. **Multi-region** buckets distribute copies across a wide geographic area (such as the EU or US) to serve globally distributed readers reliably. Choose the narrowest location that meets your availability, latency, and residency obligations.
 
-+ Choose Standard, Nearline, Coldline or Archive from access frequency and retention.
-- Recall the 30, 90 and 365 day minimum storage durations.
-- Explain when Autoclass is better than hand-written lifecycle rules.
-- Describe the paths to migrate or modernize a database and what Database Migration Service does.
+:::predict A developer places daily application log files (read every morning by analytics dashboards) into Archive storage to "save money on storage." What happens to the bill?
+The total bill **likely rises** rather than falling. Because **Archive** carries high per-gigabyte retrieval fees and a **365-day minimum duration**, daily reads and early rotations trigger penalty charges that erase the lower base storage rate. Keep hot logs in **Standard** until they stop being read frequently.
+:::
 
-## Summary
+## Executing change request CR-2208 at the law firm
 
-+ Storage classes trade storage price against access cost; durability is the same.
-- Nearline, Coldline and Archive have 30, 90 and 365 day minimum durations.
-- Lifecycle rules apply known policies; Autoclass manages classes automatically.
-- Databases can move to a VM, to a managed service with the same engine, or to a new engine.
-- Database Migration Service supports homogeneous and heterogeneous migrations with minimal downtime.
+```text
+CR-2208: Case-file storage optimization and billing DB migration
+
+Part A: Cloud Storage optimization
+  Bucket: firm-case-files (regional: europe-west2)
+    Initial upload class: Standard
+    Lifecycle rule 1: age 365 days   -> Coldline
+    Lifecycle rule 2: age 1,095 days -> Archive
+    Deletion: outside this change, pending verification of closure dates and holds
+  Bucket: firm-scans-misc -> Autoclass enabled (unpredictable read patterns)
+
+Part B: Billing database migration
+  Source: Self-managed MySQL 8.0 on expiring office server
+  Target: Cloud SQL for MySQL (regional High Availability enabled)
+  Tool:   Database Migration Service (homogeneous continuous replication)
+  Cutover: full copy -> continuous CDC sync -> verify reports ->
+           brief write freeze Friday 18:00 -> promote replica -> update app DNS
+  Estimated outage: measure during a cutover rehearsal
+```
+
+By pairing **homogeneous migration** with **lifecycle automation**, the law firm cuts ongoing hardware maintenance, removes MySQL patching toil from IT, and slashes long-term retention charges without altering attorneys' day-to-day software workflows.
+
+## Planning cutover testing and verifying minimal downtime
+
+Successful **Database Migration Service** projects treat cutover like a rehearsed change window rather than a risky leap:
+
+1. **Network and IAM readiness**: verify private connectivity (Cloud VPN, Interconnect, or VPC peering) and create least-privilege replication accounts on the source server.
+2. **Initial load and CDC lag check**: let continuous replication drain initial historical rows while confirming replication lag drops near zero seconds under live peak traffic.
+3. **Application smoke tests**: point staging builds against a promoted dry-run clone to validate query plans, latency, character encodings, and nightly reporting exports.
+4. **Brief write freeze and promotion**: stop writes to the MySQL source and wait for zero replication delay. Promote the Cloud SQL destination, then point the application at the new primary.
+5. **Fallback readiness**: keep the source read-only after launch. Once the new primary accepts writes, reverting requires a plan to reconcile or replicate those writes back. Rehearse that step before the change window so billing data stays consistent.
+
+## Governance guardrails for retention and legal holds
+
+Keep deletion outside the current change. The firm measures retention from case closure, while the lifecycle `age` condition uses object creation. Verify the recorded closure date before proposing any deletion rule. A temporary [object hold](https://cloud.google.com/storage/docs/object-holds) applies to an individual object and blocks deletion or replacement while the hold is active. Review applicable retention policies separately. Check sampled object metadata for successful storage-class transitions and use Cloud Billing to look for unexpected charges.
+
+:::warning Archive is fast to read, not tape-style offline storage
+Unlike offline tape vaults requiring hours of retrieval delay, **Cloud Storage Archive** serves objects with **low-latency millisecond access**. Budget for its higher retrieval fees and **365-day minimum storage duration** if the data is read regularly or deleted early.
+:::
+
+:::exam-lens What Cloud Digital Leader tests on cdl-2.2b
+Memorize the exact minimum durations (**Standard**: none, **Nearline**: 30 days, **Coldline**: 90 days, **Archive**: 365 days), distinguish **Object Lifecycle Management** (rule-based) from **Autoclass** (automatic access-driven), and match **lift-and-shift VM**, **managed same engine**, and **modernization** migrations alongside **Database Migration Service** (homogeneous vs. heterogeneous).
+:::

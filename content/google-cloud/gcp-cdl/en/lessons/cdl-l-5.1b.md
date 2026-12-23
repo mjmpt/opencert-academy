@@ -27,126 +27,178 @@ sources:
   - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
     title: "Cloud Digital Leader certification exam guide (Google Cloud, launched 2026-08-12)"
     checked: 2026-11-24
+  - url: https://docs.cloud.google.com/policy-intelligence/docs/troubleshoot-access
+    title: "Troubleshoot IAM permissions (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["Policy Troubleshooter", "Access state", "Deny rules"]
+  - url: https://cloud.google.com/sql/docs/mysql/audit-logging
+    title: "Cloud SQL for MySQL audit logging (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["cloudsql.backupRuns.delete", "Admin activity"]
+  - url: https://cloud.google.com/iap/docs/concepts-overview
+    title: "Identity-Aware Proxy overview (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["Context-aware access"]
+  - url: https://cloud.google.com/sql/docs/postgres/pg-audit
+    title: "Audit for PostgreSQL using pgAudit (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["pgaudit.log", "Data Access audit logs"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Three audit findings: twelve Owners, ex-contractors, missing delete trail
+An external auditor reviews a software company's Google Cloud environment and issues three high-priority findings. Twelve engineers hold the broad **Owner** role on production "for convenience." Two departed contractors still retain active login credentials. Worst of all, nobody could identify who deleted a critical database backup the previous month. The CISO opens one remediation ticket covering all three pillars: **authentication**, **authorization**, and **auditing**.
+:::
 
-An auditor reviews a software company's Google Cloud setup and writes three findings. First, twelve engineers have the Owner role on the production project "because it was easier". Second, two former contractors still have accounts. Third, when the auditor asked who deleted a database backup last month, nobody could answer quickly. The CISO opens a remediation ticket: "Fix who can sign in, what they can do, and how we prove what happened."
+## Authentication, authorization, and auditing compared
 
-Those three findings map exactly to the three ideas this lesson covers: **authentication**, **authorization** and **auditing**.
-
-## What you need to know
-
-### Authentication: who are you?
-
-**Authentication** verifies the identity of a user or service. Passwords alone are weak, because they can be guessed, reused or stolen through phishing.
-
-- **Multi-factor authentication (MFA)** requires two or more different kinds of evidence: something you know (a password), something you have (a phone or a security key) and something you are (a fingerprint).
-- **2-step verification (2SV)** is Google's name for adding a second step after the password, such as a prompt on a phone, a code or a hardware security key. Security keys are the strongest option against phishing.
-
-For the auditor's second finding, the fix starts here: remove the contractors' accounts and require 2SV for everyone else.
-
-### Authorization: what may you do?
-
-**Authorization** decides what an authenticated identity is allowed to do. In Google Cloud this is **Identity and Access Management (IAM)**.
-
-IAM works with three pieces:
-
-- A **principal**: who gets access, such as a user, a group or a service account (an identity used by an application).
-- A **role**: a collection of permissions, such as "view Cloud Storage objects" or "administer Cloud SQL".
-- A **resource**: what the access applies to, such as a project, a folder, a bucket or a database.
-
-An **allow policy** binds principals to roles on a resource. Policies set on an organization or folder are inherited by the projects and resources below.
-
-Role types:
-
-| Role type | Example | When to use |
+| Security pillar | Core question | Google Cloud mechanism |
 |---|---|---|
-| Basic roles | Owner, Editor, Viewer | Very broad; avoid in production |
-| Predefined roles | Cloud SQL Client, Storage Object Viewer | Most needs; managed by Google |
-| Custom roles | A role with exactly the permissions you list | When predefined roles give too much |
+| **Authentication** | Who are you? | Google identity sign-in with **MFA / 2-step verification (2SV)** or FIDO2 security keys |
+| **Authorization** | What are you allowed to do? | **Cloud IAM** allow/deny policies binding principals to roles on resources |
+| **Auditing** | What did you actually do? | **Cloud Audit Logs** (Admin Activity, Data Access, System Event, Policy Denied) |
 
-**Least privilege** means granting the narrowest role on the smallest resource that lets someone do the job. Twelve Owners on production violates it. A better design gives most engineers Viewer plus specific predefined roles, and gives a small on-call group extra admin roles only when needed.
+**Authentication** proves identity using **multi-factor authentication (MFA)** across separate factor categories (something you know, have, or are). Google refers to this as **2-step verification (2SV)**; hardware **security keys** offer the strongest defense against phishing for administrators.
 
-### Auditing: what happened?
+**Authorization** runs through **Identity and Access Management (IAM)** using three elements: a **principal** (user, group, or service account), a **role** (collection of permissions), and a **resource** (organization, folder, project, bucket, or table). Policies set higher in the hierarchy inherit automatically downward.
 
-**Auditing** records who did what, where and when, so you can investigate and prove compliance. On Google Cloud, **Cloud Audit Logs** record activity in Cloud Logging. Key types include:
-
-- **Admin Activity** logs: changes to configuration or metadata, such as creating a VM or changing an IAM policy. Always on.
-- **Data Access** logs: reads of configuration or data, and user-driven data changes. Often must be enabled, because they can be large.
-- **System Event** logs: actions taken by Google systems, such as live migration of a VM.
-- **Policy Denied** logs: requests refused because of a security policy.
-
-With these logs, the backup deletion question becomes a two-minute search.
-
-| Concept | Question it answers | Google Cloud example |
+| IAM role type | Example roles | Production recommendation |
 |---|---|---|
-| Authentication | Who are you? | Google account sign-in with 2SV or a security key |
-| Authorization | What can you do? | IAM role binding on a project |
-| Auditing | What did you do? | Cloud Audit Logs entry in Cloud Logging |
+| **Basic roles** | `Owner`, `Editor`, `Viewer` | Overly broad; avoid in production (reserve Owner for break-glass) |
+| **Predefined roles** | `Cloud SQL Client`, `Storage Object Viewer` | Google-maintained; preferred default for least privilege |
+| **Custom roles** | User-selected narrow permission list | Use only when predefined roles still grant too much |
 
-### Zero trust in practice
+Assign roles to **groups** rather than individual people so quarterly access reviews take minutes and offboarding revokes inherited rights instantly across projects.
 
-In a **zero-trust** model, being on the corporate network does not grant access. Every request is checked using identity, device state and context. Google built this approach for its own staff (known as BeyondCorp). In Google Cloud, Identity-Aware Proxy applies it to applications, so users reach internal apps without a VPN after their identity and context are verified.
+### Read an IAM access decision in Policy Troubleshooter
 
-### Security operations (SecOps) terms
+For the hospital’s audit ticket, start in Policy Troubleshooter. Choose Manual, provide the principal, full resource name and permission, then choose Check access. The two official screenshots below show different training examples from Google. Follow each to see how to record the decision and the rule behind it.
 
-- **Security posture**: the overall strength of your security at a point in time: configurations, vulnerabilities, controls and risks. Tools such as Security Command Center measure and improve it.
-- **Threat intelligence**: information about attackers, their methods and indicators (such as malicious IP addresses or file hashes) that helps you anticipate and detect attacks.
-- **Threat response**: the actions taken when a threat is detected: investigate, contain, remove and recover, then learn from it.
-
-## How it works in practice
-
-The cloud team works through the audit findings.
-
-```text
-Finding 1: 12 Owners on prod
-  remove roles/owner from individuals
-  grant group eng-prod-viewers  -> roles/viewer
-  grant group eng-oncall        -> specific predefined admin roles
-  break-glass account: Owner, security key only, use is alerted
-Finding 2: ex-contractors still active
-  disable accounts; HR offboarding now triggers removal from all groups
-  enforce 2-step verification for every account in the organization
-Finding 3: who deleted the backup?
-  query Cloud Audit Logs (Admin Activity) for the backup delete method
-  result: principal, time, source IP found in under 2 minutes
-  enable Data Access logs on production databases
-Review: quarterly access review per group owner
+```oca-walkthrough
+{
+  "id": "cdl-l-5-1b-iam-troubleshooter",
+  "mode": "screen",
+  "platform": "Google Cloud console: Policy Troubleshooter",
+  "title": "Read an IAM access decision in Policy Troubleshooter",
+  "trademark": "Google supplied these captures, reproduced unaltered under its educational screenshot guidance. The highlight is rendered separately. Google Cloud is a trademark of Google LLC.",
+  "steps": [
+    {
+      "label": "Open Tell me more",
+      "img": "/static/course/gcp-cdl/iam-access-state.webp",
+      "alt": "Open Tell me more",
+      "hotspots": [
+        {
+          "x": 78.68217054,
+          "y": 58.68544601,
+          "w": 12.1124031,
+          "h": 15.02347418
+        }
+      ],
+      "note": "The principal access boundary prohibits access in this example. The green Deny evaluation shows that deny policies did not block the request. The final Outcome still says Cannot access."
+    },
+    {
+      "label": "Open See deny rule for the first row",
+      "img": "/static/course/gcp-cdl/iam-deny-rules.webp",
+      "alt": "Open See deny rule for the first row",
+      "hotspots": [
+        {
+          "x": 81.96125908,
+          "y": 48.97435897,
+          "w": 12.34866828,
+          "h": 6.92307692
+        }
+      ],
+      "note": "This separate example shows an explicit deny in the first row. Open the corresponding rule to check the principal and permission. An Unknown row means you lack evidence to assess that rule."
+    }
+  ]
+}
 ```
 
-### Why groups, not people
+Record the principal, resource, permission, and timestamp in the ticket. For the backup investigation, separately confirm what actually happened in Cloud Audit Logs. In Logs Explorer, filter for the documented Cloud SQL backup deletion method shown below. This is a read-only query.
 
-Granting roles to groups instead of individuals makes reviews simple: a group owner confirms membership each quarter, and leavers drop out of every grant when they leave the group.
+```text
+log_id("cloudaudit.googleapis.com/activity")
+protoPayload.methodName="cloudsql.backupRuns.delete"
+```
 
-### Measuring the result
+Google supplied these captures, reproduced unaltered under its educational screenshot guidance. The highlight is rendered separately. ([Google Policy Troubleshooter documentation](https://docs.cloud.google.com/policy-intelligence/docs/troubleshoot-access), [Google screenshot guidance](https://about.google/brand-resource-center/guidance/)).
 
-At the follow-up audit, there is one break-glass Owner account protected with a security key, every human account uses 2SV, and audit evidence is produced in minutes. The security posture improved without slowing engineers down.
+## Cloud Audit Logs, zero trust, and core SecOps terms
 
-## Common pitfalls
+**Cloud Audit Logs** create immutable visibility inside Cloud Logging:
 
-- **Confusing authentication with authorization.** Signing in proves identity; it does not grant permissions.
-- **Using basic roles in production.** Owner and Editor grant far more than most people need.
-- **Granting access to individuals.** Use groups so access follows team membership.
-- **Leaving Data Access logs off for sensitive data.** Without them, you cannot show who read the data.
-- **Relying on SMS codes for admins.** Prefer security keys for privileged accounts.
+- **Admin Activity logs**: configuration changes and IAM policy edits (always enabled, zero extra config).
+- **Data Access logs**: reads and writes for supported services and methods. They are enabled by default for BigQuery. Most other services require explicit enablement.
+- **System Event logs**: automated Google maintenance actions (such as VM live migration).
+- **Policy Denied logs**: requests blocked by IAM deny rules or Organization Policies.
 
-## Exam focus
+**Zero trust** uses identity and context for access decisions. **Identity-Aware Proxy (IAP)** authorizes access to protected applications and can apply configured context-aware policies.
 
-- Differentiate authentication, authorization and auditing, with examples.
-- Explain MFA and 2-step verification and why they stop most account takeovers.
-- Describe IAM principals, roles and resources, and how least privilege is applied.
-- Define security posture, threat intelligence and threat response.
+Three **SecOps** terms round out executive vocabulary: **security posture** (overall strength of configurations and risks, tracked via **Security Command Center**), **threat intelligence** (actionable attacker TTPs and IOCs), and **threat response** (coordinated investigation, containment, eradication, recovery, and lessons learned).
 
-## Summary
+## Group-based IAM hygiene and service-account discipline
 
-- Authentication proves identity; MFA and 2SV make it strong.
-- Authorization grants permissions; IAM binds principals to roles on resources.
-- Auditing records actions; Cloud Audit Logs answer who did what and when.
-- Least privilege: narrowest role, smallest scope, granted to groups.
-- Zero trust verifies every request regardless of network location.
-- SecOps terms: posture, threat intelligence, threat response.
+Managing cloud access individually collapses once headcount grows beyond a dozen engineers. Always grant **Cloud IAM roles** to **groups** synced with your corporate identity provider rather than individual email addresses:
+
+- **Faster onboarding**: adding a new hire to `group:eng-prod-viewers` assigns the exact approved baseline across every relevant project immediately.
+- **Safer role transfers**: moving an engineer between teams swaps group membership cleanly, preventing slow **privilege creep** across old folders.
+- **Reliable offboarding**: disabling the single corporate identity account revokes console login, CLI tokens, and group-inherited permissions everywhere when the identity and group changes have propagated.
+- **Effortless access reviews**: managers confirm group membership once per quarter instead of auditing hundreds of scattered project-level IAM lines.
+
+Non-human **service accounts** deserve equal care. Assign each application, Cloud Run service, or Dataflow job its own dedicated least-privilege service account rather than reusing the broad default compute service account. Prefer short-lived workload identity federation tokens over downloading long-lived JSON private key files to developer laptops or CI servers.
+
+## Leveraging Cloud Audit Logs for rapid investigations
+
+When incidents or compliance audits occur, **Cloud Audit Logs** eliminate guesswork:
+
+- **Admin Activity logs** stay enabled permanently at zero additional configuration, capturing VM creations, IAM policy edits, firewall modifications, and backup deletions.
+- **Data Access logs** cover service operations such as reading Cloud Storage objects, subject to the service’s configuration. For PostgreSQL statements on Cloud SQL, configure pgAudit and enable the required Data Access log category. The service’s administrative audit log does not list every SQL query.
+- **Policy Denied logs** spotlight misconfigured scripts or potential lateral-movement probes hitting **IAM deny policies** or **VPC Service Controls**.
+- **System Event logs** clarify when Google performed routine infrastructure maintenance, helping SREs separate provider events from customer changes during root-cause reviews.
+
+## Zero trust with BeyondCorp and Identity-Aware Proxy
+
+When IAP protects the hospital’s HTTP application, it checks who is requesting access and evaluates the IAM policy for that application. Device and location requirements come from configured context-aware access levels. Configure the application and its network so users must pass through the intended access path.
+
+## Turning posture metrics into board-level visibility
+
+Tracking three simple monthly identity metrics keeps IAM hygiene visible to executives: count of active **basic role (`Owner`/`Editor`) bindings** in production (target: zero outside break-glass), **percentage of human accounts protected by 2SV/security keys** (target: 100%), and **days required to revoke departed contractor access** (target: zero). Pair those numbers with quarterly **Security Command Center** posture snapshots so improvements stay measurable and defensible year after year.
+
+When designing **incident readiness**, ensure at least two senior engineers rehearse querying **Cloud Audit Logs** (`Admin Activity`, `Data Access`, `Policy Denied`) under realistic time pressure. Being able to answer "who modified this IAM binding, from which IP, and when?" inside five minutes gives the team useful audit evidence for the incident ticket.
+
+Reinforce technical IAM policies with regular **phishing-resistant authentication campaigns** and clear break-glass testing twice per year. When every engineer uses short-lived credentials, predefined group roles, and centralized **Cloud Audit Logs**, both security posture and day-to-day operational confidence rise together cleanly across production and non-production folders alike. Clear accountability keeps audits brief and protects sensitive customer data continuously.
+
+## Closing all three audit findings
+
+```text
+Finding 1 (12 Owners on prod):
+  Remove individual roles/owner bindings
+  Bind group:eng-prod-viewers -> roles/cloudsql.viewer
+  Bind group:eng-oncall       -> narrow predefined Cloud SQL/Run ops roles
+  Keep 1 break-glass Owner account locked behind FIDO2 security keys + alert
+
+Finding 2 (Ex-contractors active):
+  Disable departed accounts immediately; link HR offboarding to group removal
+  Enforce 2-step verification organization-wide
+
+Finding 3 (Missing backup deletion trail):
+  Query Admin Activity logs -> principal, IP, and timestamp found in < 2 minutes
+  Enable Data Access audit logs on production databases + quarterly access review
+```
+
+The [Cloud SQL Viewer role](https://docs.cloud.google.com/iam/docs/roles-permissions/cloudsql) lets the group inspect instance configuration. It includes neither `cloudsql.instances.connect` nor `cloudsql.instances.login`. Approve database connectivity, sign-in, and SQL privileges separately.
+
+:::predict An engineer argues "Authentication passed with 2SV, so why did Cloud SQL reject my delete request?"
+**Authentication** only verified *who* signed in; **authorization (Cloud IAM)** rejected the action because the principal lacked the required delete role under **least privilege**.
+:::
+
+:::warning Avoid assigning basic roles or individual IAM bindings in production
+Granting `Owner` or `Editor` directly to individuals breeds orphaned privileges and audit failures. Bind **predefined or custom roles** strictly to **groups**, enforce **2SV**, and enable **Data Access logs** on regulated data stores.
+:::
+
+:::exam-lens What Cloud Digital Leader tests on cdl-5.1b
+Distinguish **authentication**, **authorization**, and **auditing**. Identify **IAM principals, roles (basic, predefined, custom), and resources**, explain **least privilege** and **zero trust (BeyondCorp / IAP)**, and recall the four **Cloud Audit Log** types plus **posture**, **threat intelligence**, and **threat response**.
+:::

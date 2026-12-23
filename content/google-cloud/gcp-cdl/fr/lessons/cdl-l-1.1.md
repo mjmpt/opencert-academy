@@ -1,122 +1,120 @@
 ---
 id: cdl-l-1.1
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.1]
 lang: fr
 title: "Pourquoi le cloud change la façon dont les entreprises travaillent"
 summary: "Termes clés (cloud, IA agentique, infrastructure, transformation numérique, open source, standard ouvert), avantages qui motivent une migration, obstacles et risques, et ce qui distingue Google Cloud."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/learn/what-is-cloud-computing
+    title: "What is cloud computing? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+  - url: https://cloud.google.com/learn/what-is-digital-transformation
+    title: "What is digital transformation? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["digital transformation"]
+  - url: https://cloud.google.com/discover/what-is-agentic-ai
+    title: "What is agentic AI? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["agentic AI"]
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud, launched 2026-08-12)"
+    checked: 2026-11-24
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Ticket du conseil : renouveler le bail du centre de données ou moderniser ?
+Une compagnie d'assurance régionale exploite son système principal de gestion des sinistres dans un centre de colocation loué. Le contrat du matériel arrive à échéance dans dix-huit mois. Chaque nouvelle fonctionnalité numérique demandée par les équipes produit attend presque un trimestre le temps d'acheter et de câbler les serveurs. Pendant ce temps, un assureur concurrent lance une application mobile qui règle les petits accrochages en une journée après analyse des photos envoyées par les clients. Lors de la revue trimestrielle, le conseil demande directement au directeur informatique : « Devons-nous renouveler le bail du centre de données ou passer au cloud, et quelle valeur métier mesurable allons-nous obtenir ? »
+:::
 
-Une compagnie d'assurance régionale exécute son système de gestion des sinistres dans un centre de données loué. Le bail du matériel prend fin dans dix-huit mois. Chaque nouvelle idée de produit de l'entreprise demande un trimestre pour obtenir des serveurs. Un concurrent vient de lancer une application mobile de gestion des sinistres qui règle les petits sinistres en une journée, grâce à l'IA qui lit les photos des dégâts sur les véhicules. Lors de la revue trimestrielle, le conseil d'administration pose une question directe au directeur informatique : « Renouvelons-nous le bail du centre de données ou passons-nous au cloud, et qu'est-ce que nous y gagnons concrètement ? »
+## Le vocabulaire de base pour parler du cloud en termes métier
 
-Le directeur informatique doit répondre en termes métier, et non en spécifications de serveurs. C'est ce que teste cet objectif : vous devez expliquer pourquoi le cloud change la façon dont une entreprise travaille, quels mots on utilise pour le désigner, ce qui freine son adoption et pourquoi une organisation pourrait choisir Google Cloud.
+Pour répondre clairement aux dirigeants, il faut maîtriser le vocabulaire métier plutôt que de commencer par les caractéristiques des serveurs :
 
-## Ce qu'il faut savoir
+- **Cloud computing** (informatique en nuage) : accès à la demande à des ressources informatiques, comme des serveurs, du stockage, des bases de données, des réseaux, des outils d'analyse et des services d'IA, fournis par Internet. La facturation suit la consommation au lieu d'imposer l'achat anticipé de matériel.
+- **Infrastructure** : fondation physique et virtuelle des applications. Elle comprend les centres de données, les serveurs, le stockage, le refroidissement, l'alimentation et les réseaux de fibre. Dans le cloud, le fournisseur possède et entretient le matériel physique. Le client consomme de la capacité en tant que service.
+- **Transformation numérique** : usage des technologies numériques modernes pour remodeler les processus métier, la culture de l'organisation et les produits destinés aux clients. Déplacer une ancienne machine virtuelle vers une région cloud est une migration. Repenser la déclaration d'un sinistre pour qu'un assuré reçoive en quelques minutes une proposition vérifiée à partir de photos relève de la transformation numérique.
+- **IA agentique** : systèmes d'IA capables de poursuivre des objectifs en plusieurs étapes avec une autonomie encadrée. Un agent planifie des étapes, utilise des outils et des API approuvés, évalue les réponses et transmet les cas ambigus à un membre du personnel pour examen et validation.
+- **Open source** (code source ouvert) : logiciel dont le code est publié sous une licence permettant de l'examiner, de l'utiliser, de le modifier et de le redistribuer. Kubernetes, PostgreSQL et TensorFlow en sont des exemples.
+- **Standard ouvert** : spécification technique documentée publiquement qu'un fournisseur peut mettre en œuvre pour permettre l'interopérabilité entre systèmes indépendants. SQL, HTTP et les images de conteneurs OCI en sont des exemples.
 
-### Les termes essentiels
+## Avantages métier, moteurs de migration et obstacles réels
 
-- **Cloud** (informatique en nuage) : accès à la demande à des ressources informatiques via Internet, comme des serveurs, du stockage, des bases de données, des réseaux, des logiciels et des services d'IA. Vous louez de la capacité auprès d'un fournisseur et vous payez ce que vous utilisez, au lieu d'acheter et d'exploiter vous-même le matériel.
-- **Infrastructure** : le socle physique et virtuel sur lequel les applications fonctionnent. Centres de données, serveurs, stockage, réseaux, alimentation électrique et refroidissement. Dans le cloud, le fournisseur possède et exploite la couche physique, et vous la consommez sous forme de service.
-- **Transformation numérique** : utilisation des technologies numériques modernes pour changer la façon dont une organisation travaille et apporte de la valeur à ses clients. Il ne s'agit pas seulement de déplacer des serveurs. Elle modifie les processus, la culture et les produits. Une banque qui permet à ses clients d'ouvrir un compte depuis leur téléphone en cinq minutes a transformé un processus, et pas seulement son matériel.
-- **IA agentique** : systèmes d'IA capables de poursuivre un objectif avec une certaine autonomie. Un agent peut planifier des étapes, appeler des outils et d'autres systèmes, et agir selon les résultats, sous supervision humaine. Un agent de sinistres pourrait lire une photo, vérifier la police d'assurance, rédiger une décision et transmettre les cas particuliers à un expert humain.
-- **Open source** (logiciel libre) : logiciel dont le code source est publié sous une licence qui permet à chacun de l'utiliser, de l'étudier, de le modifier et de le partager. Kubernetes, TensorFlow et PostgreSQL en sont des exemples.
-- **Standard ouvert** : spécification publique que tout éditeur peut implémenter, comme SQL, HTTP ou le format des images de conteneurs. Les standards ouverts permettent aux produits de différents éditeurs de fonctionner ensemble.
+Les organisations migrent quand plusieurs **moteurs métier** se rejoignent : les clients attendent des expériences mobiles immédiates, des concurrents agiles livrent souvent de nouvelles fonctionnalités, le volume de données dépasse la capacité des baies historiques, l'IA ouvre de nouveaux services ou les contrats de matériel arrivent à échéance.
 
-### Pourquoi les organisations migrent : les avantages
-
-Le guide de l'examen énumère les avantages que l'on attend du cloud. Apprenez-les comme un ensemble, et sachez relier chacun d'eux à un besoin métier.
-
-| Avantage | Ce que cela signifie pour l'entreprise |
+| Avantage du cloud | Résultat métier concret |
 |---|---|
-| Évolutivité | Ajouter ou retirer des capacités en quelques minutes quand la demande change, par exemple lors d'une tempête qui triple le nombre de sinistres |
-| Rentabilité | Payer selon l'usage au lieu d'acheter pour le pic de charge ; pas de matériel inutilisé |
-| Agilité et rapidité | Les équipes testent des idées en quelques jours car elles n'attendent pas de matériel |
-| Flexibilité | Choisir parmi de nombreux services, régions et modèles tarifaires |
-| Sécurité renforcée | Profiter des grandes équipes de sécurité du fournisseur, du chiffrement par défaut et de contrôles gérés |
-| Portée mondiale et haute disponibilité | Opérer au plus près des clients dans de nombreuses régions et survivre à la perte d'une zone |
-| Informations tirées des données | Combiner les données sur une seule plateforme et les analyser à grande échelle, y compris avec l'IA |
-| Valeur stratégique et concentration | Les équipes consacrent leur temps aux produits que voient les clients, au lieu d'appliquer des correctifs aux serveurs |
+| Évolutivité | Augmenter la capacité en quelques minutes quand une tempête fait bondir les déclarations, puis la réduire |
+| Rentabilité | Payer la capacité consommée au lieu de laisser inutilisé le matériel dimensionné pour le pic |
+| Agilité et rapidité | Tester de nouveaux produits en quelques jours, sans attendre les devis ou la livraison de matériel |
+| Flexibilité | Choisir entre plusieurs régions, services gérés, moteurs open source et options tarifaires |
+| Sécurité renforcée | Bénéficier de l'expertise de sécurité du fournisseur, du chiffrement par défaut et de contrôles de posture gérés |
+| Portée mondiale et haute disponibilité | Se rapprocher des clients dans plusieurs pays et résister à une panne isolée de centre de données |
+| Informations tirées des données | Regrouper des dossiers cloisonnés pour l'analyse et l'IA à l'échelle de l'organisation |
+| Valeur stratégique et concentration | Rediriger le travail informatique vers l'innovation visible par les clients plutôt que vers le remplacement de disques et l'installation de serveurs |
 
-La dernière ligne compte le plus pour les dirigeants. Exploiter un centre de données n'est que rarement ce qui rend une assurance différente. Régler les sinistres plus vite, si.
+Le dernier avantage pèse beaucoup dans une décision de direction. Les assurés choisissent rarement une compagnie parce qu'elle entretient bien ses racks. Ils veulent un règlement rapide, exact et transparent.
 
-### Moteurs et obstacles
+Un responsable réaliste anticipe aussi les **obstacles à l'adoption** avant de migrer la première charge de travail :
 
-Les **moteurs** sont les forces qui poussent une organisation à changer. Les clients attendent un service numérique et instantané. Les concurrents et les nouveaux entrants vont vite. Les volumes de données augmentent et l'IA ouvre de nouvelles possibilités. Le matériel arrive en fin de vie, et les baux et contrats de support prennent fin.
+- **Lacunes de compétences** : l'équipe connaît la virtualisation et le stockage existants, mais pas IAM, l'infrastructure as code ou les services gérés.
+- **Dépendances des applications historiques** : un mainframe ou une application étroitement couplée ne se déplace pas toujours simplement.
+- **Culture et inquiétude sur les rôles** : les équipes hésitent quand elles passent de la maintenance matérielle à la gouvernance de plateformes automatisées.
+- **Responsabilité des coûts floue** : sans budgets, étiquettes et alertes de facturation, des équipes autonomes peuvent créer des factures mensuelles inattendues.
+- **Sécurité, conformité et résidence des données** : les équipes juridiques et d'audit demandent des réponses vérifiées sur le chiffrement, les limites d'accès et le lieu de stockage.
 
-Les **obstacles** sont ce qui ralentit le changement. Les plus courants sont :
+Ne pas agir a aussi un **coût d'opportunité**. Retarder la modernisation immobilise le capital dans des serveurs qui se déprécient, ralentit les mises en production face à des concurrents natifs du cloud, complique le recrutement d'ingénieurs habitués aux outils modernes et bloque des projets d'IA qui demandent des ressources élastiques et des données réunies.
 
-- Les lacunes de compétences : le personnel connaît l'ancienne plateforme, pas la nouvelle.
-- Les applications héritées, difficiles à déplacer ou à modifier.
-- La culture et la peur du changement, y compris l'inquiétude sur les rôles professionnels.
-- Des responsabilités floues sur les coûts du cloud, qui mènent à des factures surprises.
-- Des questions de sécurité, de conformité et de résidence des données auxquelles personne n'a encore répondu.
+:::predict Le conseil affirme que « déplacer nos VM de gestion des sinistres dans Google Cloud achève notre transformation numérique ». Que faut-il répondre ?
+Précisez que **la migration est une étape et la transformation est le résultat métier**. Réhéberger les mêmes VM change le propriétaire du centre de données, mais accélère peu le règlement des sinistres. L'équipe doit adopter des bases de données gérées, des API pilotées par événements, des analyses unifiées et des flux assistés par l'IA pour repenser réellement l'expérience client.
+:::
 
-### Le risque de ne pas adopter le cloud
+## Ce qui distingue Google Cloud pour les entreprises
 
-Ne rien faire a aussi un coût. Une organisation qui reste en place peut prendre du retard sur des concurrents qui livrent plus vite, investir des capitaux dans du matériel qui vieillit, avoir plus de mal à recruter des personnes qui veulent des outils modernes, et rater les opportunités liées aux données et à l'IA qui demandent une capacité de calcul élastique. L'examen peut décrire une entreprise qui tarde et demander quel est le risque métier. La réponse est en général une perte de compétitivité et d'agilité, et non une panne technique.
+Quand les dirigeants comparent les grands fournisseurs cloud, l'examen Cloud Digital Leader met en avant six éléments distinctifs de Google Cloud :
 
-### Les différenciateurs de Google Cloud
+- **Innovation en IA d'entreprise** : modèles de Google, dont Gemini, issus de décennies de recherche fondamentale en IA, avec des plateformes de développement et des outils d'ancrage en contexte pour l'entreprise.
+- **Ouverture et interopérabilité** : engagement envers l'open source, Google ayant créé Kubernetes, les standards ouverts et les outils hybrides et multicloud qui réduisent le risque d'enfermement propriétaire.
+- **AI Hypercomputer** : architecture de supercalcul intégrée qui associe des TPU personnalisés, des GPU haut de gamme, des piles logicielles optimisées et plusieurs options de consommation pour l'entraînement et l'inférence à grande échelle.
+- **Plateforme de données prête pour l'IA** : BigQuery et les services unifiés de gouvernance des données relient données par lots, flux et données non structurées aux analyses et aux modèles d'IA.
+- **Infrastructure conçue pour la sécurité** : puces de sécurité personnalisées, chiffrement par défaut, Google Threat Intelligence et Security Command Center protègent les charges de travail à plusieurs niveaux.
+- **Réseau privé mondial de fibre** : l'un des plus grands réseaux privés relie les régions et les points de présence en périphérie pour fournir une latence faible et un débit régulier.
 
-Le guide cite plusieurs éléments qui distinguent Google Cloud :
+## Présenter la décision à chaque partie prenante
 
-- **IA de pointe** : les propres modèles de Google, comme Gemini, et des décennies de recherche en IA.
-- **Ouverture et interopérabilité** : prise en charge de l'open source (Kubernetes est né chez Google), des standards ouverts et des produits multicloud, pour éviter l'enfermement propriétaire chez un seul fournisseur.
-- **AI Hypercomputer** : un système intégré de matériel (GPU et TPU de Google), de logiciels et de modèles de consommation conçu pour les charges de travail d'IA.
-- **Plateforme de données prête pour l'IA** : BigQuery et les services associés, qui réunissent données et IA.
-- **Sécurité** : une infrastructure et des services conçus dès l'origine pour la sécurité, comme Google Threat Intelligence et Security Command Center.
-- **Réseau mondial** : le réseau privé de fibre optique de Google, qui relie ses régions et ses points de présence en périphérie.
-
-## Comment cela fonctionne en pratique
-
-Le directeur informatique rédige une note de synthèse d'une page pour le conseil. Elle relie chaque objectif métier à un avantage du cloud et nomme les obstacles, chacun avec un responsable.
+Un responsable cloud traduit un même plan de modernisation en indicateurs adaptés à chaque dirigeant :
 
 ```text
-Note au conseil : décision sur le bail du centre de données
-Objectif 1 : lancer une application mobile de sinistres dans 6 mois
-  Avantage : agilité et rapidité (services gérés, pas d'attente de matériel)
-Objectif 2 : absorber les pics de sinistres après les tempêtes
-  Avantage : évolutivité (monter en charge en minutes, redescendre ensuite)
-Objectif 3 : utiliser l'IA pour évaluer les sinistres avec photos
-  Avantage : informations tirées des données, modèles d'IA de Google
-Objectif 4 : ne plus acheter de matériel tous les 5 ans
-  Avantage : rentabilité (paiement à l'usage, CapEx -> OpEx)
-Obstacles et responsables
-  Lacune de compétences  -> RH + IT : plan de formation, certifications
-  Mainframe hérité       -> Architecture : conserver pour l'instant, revoir en année 2
-  Maîtrise des coûts     -> Finance : budgets et alertes dès le premier jour
-  Résidence des données  -> Juridique : confirmer les régions autorisées
-Recommandation : ne pas renouveler ; migrer par phases sur 18 mois
+Note au conseil : décision sur le bail du centre de données, plan par phases sur 18 mois
+
+Objectif 1 : lancer l'application mobile de sinistres avec photos dans 6 mois
+  Avantage cloud : agilité et rapidité (services gérés, aucun délai matériel)
+Objectif 2 : absorber les pics de déclarations après une tempête
+  Avantage cloud : évolutivité (mise à l'échelle automatique, puis réduction)
+Objectif 3 : automatiser le tri des dommages avec validation humaine
+  Avantage cloud : informations tirées des données et modèles d'IA Google Cloud
+Objectif 4 : supprimer les pics d'achat de matériel tous les 5 ans
+  Avantage cloud : rentabilité (paiement à la consommation, CapEx vers OpEx)
+
+Obstacles et responsables désignés :
+  Lacune de compétences    -> RH et IT : formations et parcours de certification
+  Mainframe historique    -> Architecture : conservation provisoire, réexamen en année 2
+  Gouvernance des coûts   -> Finance et FinOps : budgets, étiquettes et alertes dès le premier jour
+  Résidence des données   -> Juridique : approuver les régions avant toute copie
 ```
 
-### Parler à chaque public
+Chaque dirigeant entend ainsi les résultats liés à son mandat. Le directeur financier suit les dépenses irrégulières de matériel et leur remplacement par des coûts d'exploitation prévisibles. Le responsable des sinistres suit le délai de paiement. Le RSSI suit le chiffrement, les journaux d'audit et le contrôle IAM centralisé. Relier la proposition à des résultats mesurables, comme le délai de traitement, la disponibilité en période de pointe et le coût par contrat, obtient un soutien plus durable qu'un débat sur les serveurs. Des revues trimestrielles permettent aux équipes métier et informatique de mesurer ensemble les progrès.
 
-Le même projet n'apparaît pas de la même façon à chaque partie prenante. Le directeur financier se soucie de dépenses prévisibles et de la fin des gros achats de matériel. Le responsable des sinistres veut régler plus vite. Le RSSI veut savoir qui peut accéder aux données clients. Un bon responsable cloud explique l'avantage dans les termes de chacun. C'est la compétence centrale que vérifie l'examen Cloud Digital Leader.
+:::warning Ne confondez pas open source et standard ouvert
+**Open source** désigne du code source publié sous une licence qui permet son utilisation, son examen et sa modification, par exemple Kubernetes. Un **standard ouvert** est une spécification publique que différents fournisseurs peuvent implémenter, par exemple SQL ou HTTP. L'IA agentique ne supprime pas la responsabilité humaine. Maintenez une supervision pour les sinistres réglementés, les paiements et les décisions à fort impact.
+:::
 
-### La transformation va au-delà de la migration
-
-Déplacer le système de sinistres vers des machines virtuelles dans Google Cloud réduit une partie des coûts matériels. Cela ne change pas la vitesse de règlement des sinistres. La transformation se produit quand l'assureur utilise des bases de données gérées, des outils d'analyse et l'IA pour repenser le processus de sinistres lui-même. Gardez cette différence à l'esprit : la migration est une étape, la transformation est le résultat.
-
-## Pièges courants
-
-- **Considérer la transformation numérique comme un projet matériel.** Déplacer des serveurs ne change guère la façon dont l'entreprise sert ses clients. Liez le déplacement à une évolution du processus ou du produit.
-- **Confondre open source et standard ouvert.** L'open source est du code publié que l'on peut modifier. Un standard ouvert est une spécification publiée que tout éditeur peut implémenter.
-- **Ne citer que le coût comme avantage.** Les économies sont réelles, mais souvent plus faibles que les gains en rapidité, en échelle et en informations. Les dirigeants réagissent aux résultats métier.
-- **Négliger la culture et les compétences.** Beaucoup de programmes cloud échouent parce que les personnes n'ont pas été formées ou n'ont pas fait confiance au changement. Prévoyez formation et communication.
-- **Supposer que l'IA agentique signifie l'absence d'humains.** Les agents agissent avec une certaine autonomie, mais les organisations gardent des personnes dans la boucle pour la supervision et pour les décisions à fort impact.
-
-## Points clés de l'examen
-
-- Définir en termes simples cloud, infrastructure, transformation numérique, IA agentique, open source et standard ouvert.
-- Associer un besoin métier (pics de charge, rapidité, clients mondiaux, analyse) à l'avantage du cloud qui y répond.
-- Reconnaître les moteurs et obstacles courants, ainsi que le risque métier de ne pas adopter le cloud.
-- Citer les différenciateurs de Google Cloud, comme l'IA, l'ouverture, AI Hypercomputer, une plateforme de données prête pour l'IA, la sécurité et le réseau mondial.
-
-## Résumé
-
-- Le cloud computing est un calcul à la demande via Internet, payé à l'usage.
-- La transformation numérique change les processus et les produits ; la migration n'est qu'une étape.
-- Les avantages incluent l'évolutivité, la rentabilité, l'agilité, la flexibilité, la sécurité, la portée mondiale et les informations.
-- Les obstacles incluent les compétences, les systèmes hérités, la culture, la responsabilité des coûts et les questions de conformité.
-- Ne pas migrer comporte aussi un risque : prendre du retard sur les concurrents.
-- Google Cloud se distingue par son IA, son ouverture, AI Hypercomputer, sa plateforme de données, sa sécurité et son réseau.
+:::exam-lens Ce que l'examen Cloud Digital Leader évalue sur cdl-1.1
+Attendez-vous à des scénarios métier demandant de définir **transformation numérique**, **IA agentique**, **open source** et **standard ouvert**, de relier des problèmes d'entreprise (pics de trafic, lancements lents, données cloisonnées) à un **avantage du cloud**, de reconnaître le **risque de l'inaction** et de distinguer les éléments propres à **Google Cloud** : AI Hypercomputer, ouverture, données et IA unifiées, réseau privé mondial et infrastructure conçue pour la sécurité.
+:::

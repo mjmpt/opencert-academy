@@ -1,126 +1,118 @@
 ---
 id: cdl-l-5.1
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.1]
 lang: es
 title: "Fundamentos de seguridad en la nube: amenazas, seguridad en la nube frente a instalaciones propias, la tríada CIA y el cifrado"
-summary: "Las amenazas comunes y su impacto en el negocio, cómo cambian las responsabilidades de seguridad en la nube, control, cumplimiento, confidencialidad, integridad y disponibilidad, términos clave de seguridad y cifrado en reposo, en tránsito y en uso."
+summary: "Las amenazas comunes y su impacto de negocio, cómo cambian las responsabilidades de seguridad en la nube, control, cumplimiento, confidencialidad, integridad y disponibilidad, términos clave de seguridad y cifrado en reposo, en tránsito y en uso."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/docs/security/encryption/default-encryption
+    title: "Default encryption at rest (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["at rest"]
+  - url: https://cloud.google.com/docs/security/encryption-in-transit
+    title: "Encryption in transit (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["in transit"]
+  - url: https://cloud.google.com/confidential-computing/docs/confidential-computing-overview
+    title: "Confidential Computing overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["in use"]
+  - url: https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview
+    title: "Sensitive Data Protection overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Sensitive Data Protection"]
+  - url: https://cloud.google.com/learn/what-is-zero-trust
+    title: "What is zero trust security? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Revisión de seguridad de la junta antes de migrar recetas médicas
+Una cadena regional de farmacias sufrió dos días de cierre el año pasado tras un correo de phishing que propagó ransomware en una sucursal. Antes de aprobar la migración del sistema de recetas a Google Cloud, la junta plantea tres preguntas directas al nuevo CISO: "Qué amenazas implican daño real al negocio? Es la nube más segura que nuestro cuarto de servidores? Y cómo se protegen los datos del paciente al almacenarse, enviarse y procesarse?"
+:::
 
-Una cadena regional de farmacias está moviendo su sistema de recetas a Google Cloud. El año pasado, un correo de phishing llevó ransomware a una PC de una tienda, y las farmacias estuvieron cerradas dos días. Ahora el consejo le hace tres preguntas al nuevo CISO antes de aprobar la migración: "¿Qué amenazas enfrentamos realmente? ¿La nube es más segura o más riesgosa que nuestra sala de servidores? ¿Y cómo se protegen los datos de los clientes cuando se guardan, se envían y se usan?"
+## Amenazas frecuentes en la nube y su impacto de negocio
 
-## Lo que necesita saber
-### Las amenazas y su impacto en el negocio
-
-La guía del examen enumera amenazas que un líder de nube debería reconocer. Para cada una, piense en el efecto en el negocio, no solo en el técnico.
-
-| Amenaza | Qué es | Impacto en el negocio |
+| Amenaza | Cómo ataca | Impacto principal de negocio |
 |---|---|---|
-| DDoS | Inunda un servicio con tráfico para que los usuarios reales no puedan llegar | Ventas perdidas, interrupción, daño a la reputación |
-| Ransomware | Malware que cifra los datos y exige un pago | Tiempo de inactividad, rescate, pérdida de datos |
-| Criptominería | Los atacantes usan su cómputo para minar criptomonedas | Facturas enormes e inesperadas, sistemas más lentos |
-| Malware y virus | Software malicioso que roba, daña o espía | Robo de datos, fraude, costo de limpieza |
-| Phishing | Mensajes falsos engañan a las personas para que entreguen credenciales o ejecuten malware | Toma de cuentas, puerta de entrada al ransomware |
-| Configuración incorrecta | Ajustes que exponen recursos, como un bucket de almacenamiento público | Filtración de datos, multas |
-| Sistemas de terceros no protegidos | El sistema débil de un proveedor se vuelve su puerta de entrada | Filtración a través de la cadena de suministro |
-| Daño físico | Incendio, inundación o robo que afecta al hardware | Interrupción, pérdida de datos |
-| Ataques a LLM | Inyección de prompts, fuga de datos o mal uso de modelos de IA | Respuestas de IA erróneas o dañinas, datos expuestos |
+| **DDoS** | Inunda servicios públicos con tráfico falso | Caídas, pérdida de ventas, daño reputacional |
+| **Ransomware** | Cifra archivos críticos para extorsionar | Tiempo de inactividad, recuperación, fugas |
+| **Cryptomining** | Secuestra claves para minar criptomonedas | Facturas sorpresa y lentitud |
+| **Malware y virus** | Software dañino que roba o altera datos | Fraude, limpieza e interrupciones |
+| **Phishing** | Engaños para capturar credenciales | Robo de cuenta, entrada habitual de ransomware |
+| **Mala configuración** | Buckets públicos o ACLs excesivas | Brecha accidental y multas regulatorias |
+| **Terceros inseguros** | Proveedores débiles usados como entrada | Compromiso en cadena de suministro |
+| **Daño físico** | Fuego, inundación, corte eléctrico o robo | Caída de hardware y pérdida de datos |
+| **Ataques a LLM / IA** | Inyección de prompts, fuga de datos, abuso | PII expuesta o respuestas dañinas |
 
-Muchas filtraciones en la nube vienen de configuraciones incorrectas y credenciales robadas, no de romper la infraestructura del proveedor.
+## Responsabilidad compartida, tríada CIA y cifrado en tres estados
 
-### Seguridad en la nube frente a seguridad en las instalaciones propias
+En instalaciones propias, su organización protege absolutamente todo: cercas, generadores, switches, hipervisores, parches, aplicaciones y accesos. En Google Cloud, la seguridad es **compartida**: Google defiende centros físicos, hardware propio, red global de fibra y servicios administrados; el cliente gestiona **identidades, permisos IAM, configuraciones, código de aplicación y gobernanza de datos**. Los controles definidos por software mejoran la consistencia porque se aplican automáticamente en cientos de proyectos y registran auditorías inmutables por defecto.
 
-En las instalaciones propias, la organización es responsable de todo: edificios, hardware, redes, sistemas operativos, aplicaciones, datos y personas. En la nube, la responsabilidad es **compartida**. El proveedor protege la infraestructura subyacente (centros de datos, hardware, la red global y los servicios que ejecuta). El cliente protege lo que pone en la nube y cómo lo configura: identidades y accesos, datos, código de las aplicaciones y ajustes de los servicios.
+Cinco pilares orientan toda conversación de seguridad en la nube:
 
-La nube también cambia las herramientas. Los controles se definen en software, pueden aplicarse de forma coherente a cada proyecto y quedan registrados por defecto. El proveedor emplea grandes equipos de seguridad y aplica parches a la infraestructura de forma continua. La otra cara es que un solo ajuste incorrecto puede exponer datos a internet, así que la disciplina en la configuración importa más.
+- **Control**: conservar autoridad sobre quién accede a recursos, dónde residen los datos y cómo se gestionan claves criptográficas.
+- **Cumplimiento**: satisfacer leyes, normativas de privacidad y estándares sectoriales con evidencia verificable.
+- **Confidencialidad**: asegurar que solo entidades autorizadas lean registros sensibles.
+- **Integridad**: garantizar datos precisos sin alteraciones indebidas (una dosis de receta alterada daña directamente al paciente).
+- **Disponibilidad**: mantener sistemas operativos cuando personal y clientes los necesitan.
 
-### Control, cumplimiento y la tríada CIA
+Los términos operativos clave incluyen **DLP** (descubrir y proteger datos sensibles con **Sensitive Data Protection**), **acceso privilegiado**, **privilegio mínimo**, **arquitectura zero trust** (verificar identidad, dispositivo y contexto en cada petición sin importar la red), **seguridad por defecto**, **postura de seguridad**, **resiliencia cibernética**, **firewalls** y **cifrado**.
 
-La guía enumera cinco ideas que definen un modelo de seguridad en la nube:
-
-- **Control**: la organización decide quién puede acceder a qué, dónde viven los datos y cómo se administran las claves.
-- **Cumplimiento**: cumplir leyes, regulaciones y estándares, como las normas de privacidad de la salud para las recetas, y poder demostrarlo.
-- **Confidencialidad**: solo las personas y sistemas autorizados pueden leer los datos.
-- **Integridad**: los datos son exactos y no se cambiaron sin autorización. La dosis de una receta no debe alterarse.
-- **Disponibilidad**: los sistemas y los datos se pueden usar cuando se necesitan. Una farmacia no puede despachar recetas durante una interrupción.
-
-La confidencialidad, la integridad y la disponibilidad juntas se llaman la **tríada CIA**.
-
-### Términos clave
-
-- **Prevención de pérdida de datos (DLP)**: descubrir, clasificar y proteger los datos sensibles para que no se filtren. Sensitive Data Protection de Google Cloud lo hace.
-- **Acceso privilegiado**: cuentas con derechos poderosos, como las de administradores. Necesitan la protección más fuerte y el monitoreo más cercano.
-- **Mínimo privilegio**: dar a cada persona o servicio solo el acceso que necesita para su tarea, y nada más.
-- **Arquitectura de confianza cero (zero trust)**: nunca confiar en una solicitud solo porque viene de dentro de la red; verificar la identidad, el dispositivo y el contexto en cada solicitud.
-- **Seguridad por defecto**: los productos vienen con ajustes seguros ya activados, como el cifrado, de modo que los clientes están protegidos sin pasos adicionales.
-- **Postura de seguridad**: el estado general de seguridad de una organización, incluidos sus controles, configuraciones y riesgos conocidos.
-- **Ciberresiliencia**: la capacidad de seguir operando y recuperarse rápido durante y después de un ataque.
-- **Firewall**: un control que permite o bloquea el tráfico de red según reglas.
-- El **cifrado** convierte datos legibles (texto plano) en texto cifrado ilegible usando una clave. El **descifrado** lo revierte con la clave correcta.
-
-### El cifrado en tres estados
-
-- **En reposo**: datos guardados en disco o en una base de datos. Google Cloud cifra por defecto los datos de los clientes en reposo, sin ninguna acción. Los clientes también pueden administrar sus propias claves, por ejemplo con Cloud Key Management Service.
-- **En tránsito**: datos que se mueven por una red. Google cifra y autentica los datos en tránsito en una o más capas de red cuando salen de los límites físicos que Google controla, y usa TLS para el tráfico hacia los servicios de Google.
-- **En uso**: datos que se procesan en memoria. **Confidential Computing** mantiene los datos cifrados incluso mientras se procesan, con protección basada en hardware, de modo que ni siquiera el host puede leerlos.
-
-| Estado | Ejemplo | Protección en Google Cloud |
+| Estado del dato | Dónde reside | Protección predeterminada / adicional en Google Cloud |
 |---|---|---|
-| En reposo | Registros de recetas en Cloud SQL | Cifrado en reposo por defecto; claves administradas por el cliente opcionales |
-| En tránsito | La app de la tienda envía una receta | TLS y el cifrado en tránsito de Google |
-| En uso | Un trabajo de analítica procesa registros | Confidential Computing |
+| **En reposo (at rest)** | Discos, Cloud Storage, BigQuery, Cloud SQL | **Cifrado por defecto**; claves administradas por cliente opcionales (**Cloud KMS**) |
+| **En tránsito (in transit)** | En tránsito entre usuarios, apps o regiones | **TLS** para HTTPS a servicios de Google Cloud, con controles propios para cada enlace a la aplicación |
+| **En uso (in use)** | Cargado en CPU/RAM durante el procesamiento | **Confidential Computing** ayuda a proteger por hardware la memoria de las VM compatibles durante el procesamiento |
 
-## Cómo funciona en la práctica
+Para el portal de la cadena, verifique cada conexión. El HTTPS público puede terminar en un balanceador de carga. El enlace del balanceador a la aplicación requiere su propia protección. Registre el origen, el destino, el protocolo y el equipo que administra cada certificado.
 
-El CISO responde al consejo con un mapa de riesgos de una página.
+## Hábitos operativos diarios y resiliencia cibernética
+
+Las juntas entienden mejor los marcos cuando se traducen a hábitos concretos:
+
+- **Prevenir malas configuraciones antes de desplegar**: aplique **Organization Policies** en la raíz o carpeta (bloquear buckets públicos, prohibir IPs externas en bases internas, fijar regiones aprobadas) para que errores humanos fallen de forma segura.
+- **Proteger claves con intención**: Google cifra en reposo por defecto; sectores regulados que exigen revocación independiente adoptan **claves administradas por el cliente (CMEK)** en **Cloud KMS** o gestión externa de claves (EKM).
+- **Frenar cryptomining y robo de claves**: imponga privilegio mínimo en cuentas de servicio, elimine claves JSON estáticas descargadas en portátiles, exija **verificación en 2 pasos (2SV)** y configure alertas de presupuesto en **Cloud Billing**.
+- **Proteger IA generativa**: trate prompts y documentos recuperados como entrada no confiable, despliegue **Model Armor** frente a inyección de prompts y acote los permisos de agentes conectados.
+
+La **resiliencia cibernética** mide qué tan rápido detecta anomalías, contiene cuentas comprometidas y restaura servicios críticos con **respaldos multirregión inmutables probados**. Defina propiedad clara en una matriz RACI y combine revisiones semanales de **Security Command Center** con simulacros regulares de recuperación ante desastres.
+
+## Convertir principios de seguridad en evidencia auditable
+
+Las juntas directivas y los reguladores no aceptan declaraciones vagas como "todo está cifrado". Documente estándares claros de rotación de claves, retención de **Cloud Audit Logs**, revisiones trimestrales de permisos **IAM** y pruebas periódicas de restauración de respaldos. Confirmar cada trimestre que los equipos cierran hallazgos críticos a tiempo transforma la migración a la nube en una mejora medible de seguridad frente al cuarto de servidores original.
+
+## Mapa de riesgos de una página para la junta de farmacias
 
 ```text
-Risk                        Control                                   Owner
-Phishing -> ransomware      2-step verification for all staff,        IT
-                            email filtering, backups kept separately
-Misconfigured bucket        org policy: block public access;          Cloud team
-                            Security Command Center findings reviewed
-Cryptomining on stolen keys least privilege, no long-lived keys,      Cloud team
-                            budget alerts on sudden spend
-DDoS on the patient portal  Cloud Armor at the edge                   Cloud team
-Data leak of prescriptions  Sensitive Data Protection scans,          Data owner
-                            encryption at rest (default)
-Physical damage             multi-zone deployment, backups in         Cloud team
-                            another region
-Prompt injection (chatbot)  Model Armor screening prompts and output  AI team
+Risk                         Primary Google Cloud safeguard              Owner
+---------------------------  ------------------------------------------  -------------
+Phishing -> ransomware       2-step verification, mail filtering, DR     IT / SecOps
+Public storage bucket        Org Policy blocks public access + SCC       Cloud team
+Cryptomining on leaked keys  Least privilege, no static keys, budgets    Cloud team
+DDoS on patient portal       Cloud Armor at Google's global edge         Cloud team
+Prescription data leakage    Sensitive Data Protection + default crypt   Data owner
+Physical datacenter disaster Multi-zone HA + cross-region backups        Cloud team
+Chatbot prompt injection     Model Armor prompt/output screening         AI team
 ```
 
-### ¿La nube es más segura?
+Convierta estos conceptos en hábitos: aplique **Organization Policies** preventivas (bloquear buckets públicos y fijar regiones), adopte **CMEK** con Cloud KMS si la regulación lo exige, elimine claves estáticas JSON, revise hallazgos de **Security Command Center** semanalmente y practique simulacros de recuperación periódicos con una matriz clara de responsabilidad compartida.
 
-La respuesta del CISO es honesta: la infraestructura del proveedor está mejor protegida que la sala de servidores de la farmacia, y el cifrado viene activado por defecto. La farmacia sigue siendo dueña de las identidades, los accesos y la configuración. La migración es más segura si esas tareas del cliente se hacen bien, y más riesgosa si se ignoran.
+:::predict Un equipo cifra registros en reposo en Cloud SQL y usa TLS en tránsito, pero el regulador exige también protección mientras los cálculos se ejecutan en memoria RAM. Qué capacidad cierra ese tercer estado?
+**Confidential Computing.** El cifrado de memoria respaldado por hardware protege los **datos en uso** durante su ejecución activa en la CPU.
+:::
 
-### Aplicar la tríada CIA
+:::warning El cifrado en reposo nunca detiene un bucket público mal configurado
+El cifrado por defecto protege contra robo físico de discos, **no** contra una política IAM que permita descargas anónimas con `allUsers`. Combine cifrado con **privilegio mínimo**, **Organization Policies** y **Security Command Center**.
+:::
 
-Para las recetas, la integridad es crítica: una dosis cambiada puede dañar a un paciente. Los registros de auditoría guardan cada cambio, y solo los farmacéuticos pueden escribir registros. La disponibilidad también es crítica: el sistema se ejecuta en varias zonas. La confidencialidad se protege con cifrado y mínimo privilegio.
-
-## Errores comunes
-
-- **Suponer que el proveedor protege todo.** Los clientes siguen siendo dueños de las identidades, los accesos, los datos y la configuración.
-- **Ignorar la configuración incorrecta.** Es una de las causas más comunes de filtraciones en la nube.
-- **Confundir integridad y confidencialidad.** La confidencialidad trata de quién puede leer; la integridad, de si los datos se cambiaron.
-- **Olvidar los datos en uso.** El cifrado en reposo y en tránsito no protege los datos en memoria; Confidential Computing sí.
-- **Tratar la confianza cero como un producto.** Es un enfoque: verificar cada solicitud, cada vez.
-- **Dejar la IA fuera del modelo de amenazas.** Los chatbots y los agentes agregan riesgos como la inyección de prompts.
-
-## Enfoque del examen
-
-- Reconoce las amenazas comunes, incluidos los ataques a LLM, y su impacto en el negocio.
-- Explique en qué se diferencia la responsabilidad de seguridad entre la nube y las instalaciones propias.
-- Defina control, cumplimiento, confidencialidad, integridad y disponibilidad.
-- Defina DLP, acceso privilegiado, mínimo privilegio, confianza cero, seguridad por defecto, postura, resiliencia, firewall y cifrado.
-- Explique el cifrado en reposo, en tránsito y en uso.
-
-## Resumen
-
-- Las amenazas van desde DDoS y ransomware hasta configuraciones incorrectas y ataques a LLM.
-- En la nube, el proveedor protege la infraestructura; el cliente protege sus datos, accesos y ajustes.
-- La tríada CIA: confidencialidad, integridad, disponibilidad; además de control y cumplimiento.
-- El mínimo privilegio y la confianza cero limitan lo que puede alcanzar un atacante.
-- Google Cloud cifra los datos en reposo por defecto y protege los datos en tránsito.
-- Confidential Computing protege los datos mientras se procesan.
+:::exam-lens Qué evalúa Cloud Digital Leader en cdl-5.1
+Reconozca **amenazas** (incluidos **cryptomining**, **mala configuración** y **ataques a LLM**), contraste seguridad **local vs. compartida**, distinga **confidencialidad, integridad y disponibilidad** y mapee **cifrado en reposo**, **TLS en tránsito** y **Confidential Computing en uso**.
+:::

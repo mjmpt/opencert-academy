@@ -1,115 +1,182 @@
 ---
 id: cdl-l-3.2
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-3.2]
 lang: pt-br
 title: "Escolhendo a IA do Google Cloud: considerações estratégicas, APIs pré-treinadas, Gemini e AI Hypercomputer"
 summary: "Como ponderar velocidade, esforço, diferenciação, habilidades e flexibilidade ao escolher uma abordagem de IA, qual API pré-treinada ou modelo serve a um caso de uso e o que o AI Hypercomputer oferece."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vertex-ai/docs/start/introduction-unified-platform
+    title: "Introduction to machine learning on Gemini Enterprise Agent Platform (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["gemini enterprise agent platform"]
+  - url: https://cloud.google.com/vision/docs/features-list
+    title: "Cloud Vision API features (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["label", "text"]
+  - url: https://cloud.google.com/translate/docs/overview
+    title: "Cloud Translation overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["translation"]
+  - url: https://cloud.google.com/speech-to-text/docs
+    title: "Speech-to-Text documentation (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["Speech-to-Text"]
+  - url: https://cloud.google.com/tpu/docs/intro-to-tpu
+    title: "Introduction to Cloud TPU (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["TPU"]
+  - url: https://cloud.google.com/ai-hypercomputer/docs
+    title: "AI Hypercomputer documentation (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["AI Hypercomputer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Quatro ideias de IA e um time pequeno de ML
+Uma transportadora quer transcrever e traduzir ligações, ler etiquetas danificadas, lançar um chatbot de rastreamento e prever fretes com dados próprios. Você precisa definir o que comprar pronto, o que fundamentar com **Gemini** e onde investir em treino customizado.
+:::
 
-Uma empresa de logística tem quatro ideias de IA no quadro de inovação. O atendimento quer transcrever e traduzir ligações de motoristas em cinco idiomas. A equipe do armazém quer ler etiquetas de pacotes danificados a partir de fotos. O marketing quer um chatbot que escreva atualizações de entrega em tom amigável. A equipe de preços quer um modelo treinado com dez anos de seus próprios dados de rotas para cotar preços, o que vê como sua principal vantagem competitiva. O CTO tem uma pequena equipe de ML e pergunta: "Quais destas compramos prontas, quais construímos, e sobre o quê?"
+## Fatores estratégicos, APIs pré-treinadas e AI Hypercomputer
 
-## O que você precisa saber
+Ao escolher uma abordagem de IA no Google Cloud, pondere cinco critérios de negócio:
 
-### Considerações estratégicas
+- **Velocidade de implementação**: quão rápido o resultado precisa entrar no ar (APIs prontas funcionam em dias; treino customizado leva meses).
+- **Esforço de desenvolvimento**: carga para construir, testar, monitorar e retreinar modelos.
+- **Potencial de diferenciação de negócio**: se dados próprios criam vantagem real frente aos concorrentes (ler etiquetas é commodity; precificar rotas próprias gera margem).
+- **Experiência técnica**: alinhar a solução a analistas SQL, desenvolvedores ou engenheiros ML especializados.
+- **Escolha e flexibilidade**: liberdade para alternar entre modelos Google, parceiros e open source.
 
-O guia do exame lista cinco fatores para ponderar ao escolher uma solução de IA do Google Cloud:
-
-- **Velocidade de implementação**: com que rapidez você precisa de resultados. APIs pré-treinadas funcionam em dias.
-- **Esforço de desenvolvimento**: quanto trabalho a equipe precisa fazer para construir, treinar e manter.
-- **Potencial de diferenciação do negócio**: se a IA dá uma vantagem única. Ler a etiqueta de um pacote não é único; um modelo de preços treinado com seus próprios dados pode ser.
-- **Exigência de conhecimento técnico**: quais habilidades você tem. Uma equipe sem engenheiros de ML deve começar com opções prontas.
-- **Escolha e flexibilidade**: liberdade para escolher modelos (do Google, de parceiros ou abertos), ferramentas e opções de implantação, e para mudar depois.
-
-O padrão geral: quanto mais uma capacidade de IA diferencia o negócio, mais vale personalizá-la com seus próprios dados. Tarefas comuns, que não diferenciam, são melhor compradas prontas.
-
-| Abordagem | Velocidade | Esforço | Diferenciação | Conhecimento necessário |
+| Abordagem | Velocidade | Esforço | Diferenciação | Habilidades |
 |---|---|---|---|---|
-| API pré-treinada | A mais rápida | O menor | Baixa | Desenvolvedores |
-| Modelo de fundação (como o Gemini) com prompts e grounding | Rápida | Baixo a médio | Média | Desenvolvedores, alguma habilidade em IA |
-| Modelo personalizado com pouco código (AutoML) | Média | Médio | Alta | Analistas, algum ML |
-| Treinamento totalmente personalizado | A mais lenta | O maior | A maior | Engenheiros de ML, cientistas de dados |
+| **API pré-treinada** | Mais rápida | Mais baixo | Baixa (comum) | Desenvolvedores |
+| **Gemini + grounding** | Rápida | Baixo a médio | Média | Desenvolvedores + prompts |
+| **AutoML / BigQuery ML** | Média | Médio | Alta | Analistas / ML leve |
+| **Treino customizado** | Mais lenta | Mais alto | Mais alta | Engenheiros ML |
 
-### APIs pré-treinadas
+As **APIs pré-treinadas** entregam valor imediato sem treino próprio: **Vision API** (OCR, rótulos, objetos, logotipos), **Cloud Translation API** (tradução multilíngue), **Speech-to-Text API** (transcrição de áudio) e **Agent Platform API** (acesso programático unificado à plataforma Gemini Enterprise Agent Platform). O **Gemini** é a família multimodal fundacional do Google; usando **grounding**, responde com dados internos atuais sem retreinar pesos.
 
-APIs pré-treinadas são modelos que o Google já treinou. Você envia dados e recebe resultados, sem treinamento.
+Quando você precisa treinar ou servir modelos grandes, o **AI Hypercomputer** une três camadas: **hardware otimizado** (GPUs modernas e **TPUs** próprias do Google), **software e orquestração abertos** (PyTorch, JAX, TensorFlow e GKE) e **consumo flexível** (sob demanda, descontos por compromisso, **Spot VMs** e **Dynamic Workload Scheduler** para reservar aceleradores escasos).
 
-- **Vision API**: detecta rótulos, objetos, rostos, logotipos e pontos turísticos em imagens, e lê texto impresso e manuscrito (reconhecimento óptico de caracteres).
-- **Cloud Translation API**: traduz texto entre muitos idiomas.
-- **Speech-to-Text API**: converte áudio falado em texto, como transcrições de ligações.
-- **Agent Platform API**: dá acesso programático aos modelos e recursos da Gemini Enterprise Agent Platform, incluindo o Gemini.
+Evolua em escada apenas quando avaliações mostrarem necessidade: **prompts**, **grounding (RAG)**, **tuning** e, por último, **treino customizado**. Acompanhe **custo por 1.000 chamadas**, valide pilotos curtos e revise trimestralmente novos modelos no ecossistema.
 
-### Gemini e modelos de fundação
+## Como decidir entre comprar pronto, fundamentar ou treinar
 
-O **Gemini** é a família de modelos de fundação multimodais do Google. Ele entende e gera texto, código e imagens, e raciocina entre eles. Pela Gemini Enterprise Agent Platform, as organizações chamam o Gemini e outros modelos do Google, de parceiros e abertos, ancoram respostas nos próprios dados e constroem agentes. Um chatbot amigável de atualizações de entrega é um caso clássico de modelo de fundação: sem treinamento, apenas bons prompts e grounding nos dados de entrega.
+No projeto da transportadora, tentar treinar modelos próprios para todas as quatro demandas atrasaria entregas em vários trimestres e esgotaria o pequeno time de ML. Uma abordagem pragmática usa cinco critérios para separar o que é **commodity** do que realmente gera **vantagem competitiva**:
 
-### Associando casos de uso
+- **Velocidade de entrega**: tarefas comuns (ler etiquetas ou transcrever áudio) entram em produção em semanas usando **Vision API** ou **Speech-to-Text**. Construir algo equivalente do zero levaria meses sem superar a qualidade do provedor.
+- **Esforço de manutenção**: toda vez que um modelo próprio vai para produção, a equipe assume coleta contínua de exemplos, avaliação de deriva, retreinos e infraestrutura de GPU. APIs pré-treinadas transferem essa operação para o Google Cloud.
+- **Diferenciação de negócio**: prever preços ideais de frete usando dados históricos exclusivos de rotas, combustível e demanda gera margem direta que nenhum concorrente possui. É exatamente aí que vale investir tempo de engenharia de ML.
+- **Perfil do time**: desenvolvedores web integram APIs REST e **Gemini** com facilidade; analistas de dados criam modelos tabulares diretamente em SQL com **BigQuery ML**; engenheiros especialistas assumem o treino customizado quando necessário.
+- **Flexibilidade futura**: a **Gemini Enterprise Agent Platform** oferece escolha entre modelos Gemini, modelos de parceiros e alternativas abertas, evitando ficar preso a uma única arquitetura.
 
-| Caso de uso | Melhor opção |
-|---|---|
-| Ler texto de fotos de pacotes | Vision API |
-| Traduzir mensagens de motoristas | Cloud Translation API |
-| Transcrever ligações | Speech-to-Text API |
-| Escrever mensagens amigáveis, resumir, responder perguntas | Gemini pela Agent Platform |
-| Prever preços a partir dos seus dados de rotas | Modelo personalizado na Agent Platform ou BigQuery ML |
+## Entendendo o papel das APIs pré-treinadas e do Gemini
 
-### AI Hypercomputer
+Cada API pré-treinada resolve uma modalidade consolidada com uma única chamada segura:
 
-O **AI Hypercomputer** é o sistema integrado de supercomputação para IA do Google Cloud. O guia cita seus componentes principais:
+- **Cloud Vision API**: executa OCR em etiquetas danificadas, detecta objetos, lê códigos e identifica logotipos em imagens de entrega.
+- **Cloud Translation API**: traduz automaticamente ocorrências, mensagens de motoristas e tickets de suporte entre dezenas de idiomas.
+- **Speech-to-Text API**: converte ligações da central de atendimento em texto pesquisável para auditoria, controle de qualidade e resumos automáticos.
+- **Gemini com grounding (RAG)**: quando o chatbot de rastreamento precisa responder perguntas usando tabelas vivas de pedidos e manuais internos atualizados, o **grounding** injeta os trechos relevantes no momento da consulta. Assim, o modelo responde com precisão atualizada sem exigir retreino caro dos pesos.
 
-- **Hardware otimizado para desempenho**: GPUs e as **TPUs** (Tensor Processing Units) do próprio Google, chips projetados para a matemática das redes neurais.
-- **Software de ponta e padrões abertos**: suporte a frameworks abertos como JAX, PyTorch e TensorFlow, e a orquestração aberta como Kubernetes pelo GKE.
-- **Modelos de consumo flexíveis**: formas de controlar custos, como uso sob demanda, descontos por uso contínuo, Spot VMs e o Dynamic Workload Scheduler para obter capacidade escassa de GPU e TPU para um job.
+## Por dentro do AI Hypercomputer para cargas exigentes
 
-O benefício de negócio é melhor desempenho e eficiência no treinamento e na execução de IA, sem construir seu próprio datacenter de IA. A maioria das organizações usa o AI Hypercomputer indiretamente, por serviços gerenciados; equipes que treinam modelos grandes o usam diretamente.
+Quando um diferencial estratégico (como otimização dinâmica de rotas ou treinamento de modelos multimodais proprietários) exige grande escala computacional, o **AI Hypercomputer** integra três pilares que trabalham juntos:
 
-### Grounding e níveis de personalização
+1. **Hardware otimizado para IA**: combina GPUs de última geração e **Cloud TPUs** projetadas pelo Google para acelerar multiplicações matriciais em larga escala, interligadas por redes de baixíssima latência.
+2. **Software e orquestração abertos**: suporta frameworks amplamente adotados como PyTorch, JAX e TensorFlow rodando sobre **GKE** e ferramentas gerenciadas, preservando a portabilidade do código científico.
+3. **Modelos flexíveis de consumo**: permite equilibrar custo e disponibilidade escolhendo capacidade sob demanda para testes rápidos, descontos por compromisso para cargas estáveis, **Spot VMs** interrumpíveis para jobs tolerantes a reinício e **Dynamic Workload Scheduler** para reservar aceleradores escassos em janelas previsíveis.
 
-Entre "usar como está" e "treinar o seu" há passos intermediários. O grounding conecta um modelo de fundação aos seus dados no momento da resposta, para que as respostas usem fatos atuais da empresa sem retreinar. O ajuste (tuning) adapta um modelo com um conjunto menor de exemplos seus, para que siga mais de perto seu estilo ou domínio. Cada passo acrescenta esforço e controle. A maioria das organizações começa com prompts e grounding, mede os resultados e só passa para tuning ou modelos personalizados quando o passo mais simples não basta.
+## A escada evolutiva de custo e complexidade
 
-## Como funciona na prática
+Antes de aprovar orçamento para treino customizado, exija evidência de um piloto curto em cada degrau anterior:
 
-O CTO organiza as quatro ideias em uma grade simples.
+- **Degrau 1 (Prompts)**: teste instruções claras e exemplos bem estruturados diretamente no **Gemini**.
+- **Degrau 2 (Grounding / RAG)**: conecte documentos e bancos atualizados para reduzir alucinações e trazer conhecimento interno.
+- **Degrau 3 (Tuning)**: ajuste o comportamento e o tom do modelo com um conjunto curado de exemplos aprovados apenas se prompts e grounding não bastarem.
+- **Degrau 4 (Treino customizado)**: reserve GPUs/TPUs e engenheiros dedicados apenas para problemas proprietários onde a precisão extra paga claramente o investimento contínuo.
 
-```text
-Idea                     Differentiates?  Choice                          Time
-Call transcripts + MT    no               Speech-to-Text + Translation    2 weeks
-Parcel label reading     no               Vision API (text detection)     2 weeks
-Shipment update chatbot  somewhat         Gemini on Agent Platform,       1 month
-                                          grounded in shipment database
-Route pricing model      yes (core edge)  custom model on Agent Platform  1 quarter
-                                          trained on 10 years of routes,
-                                          GPUs via AI Hypercomputer
+Revisar o custo por 1.000 chamadas e a acurácia real a cada trimestre mantém o portfólio de IA ágil, sustentável e diretamente ligado ao retorno financeiro da transportadora.
+
+```oca-lab
+{
+  "id": "cdl-3-2-ai-choice-branch",
+  "type": "branch",
+  "title": "Árvore de decisão: escolha a oferta de IA do Google Cloud",
+  "prompt": "Associe um problema real à abordagem mais rápida e econômica que entrega a diferenciação necessária.",
+  "trademark": "Exercício ilustrativo de seleção de IA para Google Cloud Digital Leader. Google Cloud, Gemini, Vision API, Cloud Translation API, Speech-to-Text, BigQuery ML e AI Hypercomputer são marcas comerciais de Google LLC. OpenCert Academy não é afiliada ao Google.",
+  "start": "a1",
+  "nodes": {
+    "a1": {
+      "prompt": "É uma tarefa comum não diferenciadora (OCR, tradução, transcrição)?",
+      "choices": [
+        {
+          "label": "Sim: visão, tradução ou transcrição padrão",
+          "outcome": "API pré-treinada (Vision, Translation ou Speech-to-Text)",
+          "verdict": "best",
+          "explain": "Compre pronto. APIs pré-treinadas entregam em dias sem treino ML."
+        },
+        {
+          "label": "Não: exige conhecimento próprio ou predição exclusiva",
+          "next": "a2"
+        },
+        {
+          "label": "Treinar um modelo de OCR próprio para etiquetas impressas comuns antes de testar a Vision API",
+          "outcome": "Treinamento adicional antes de verificar o requisito",
+          "verdict": "avoid",
+          "explain": "Teste primeiro a Vision API com etiquetas representativas. Rotular os dados e manter um modelo próprio aumenta o trabalho. Avalie o treinamento personalizado se o teste ficar abaixo da precisão exigida."
+        }
+      ]
+    },
+    "a2": {
+      "prompt": "O que a aplicação precisa gerar?",
+      "choices": [
+        {
+          "label": "Respostas de chat ou resumos baseados em docs/BD ao vivo",
+          "outcome": "Gemini via Agent Platform com grounding",
+          "verdict": "best",
+          "explain": "Grounding conecta o Gemini a dados atuais com menos esforço que treinar um modelo novo."
+        },
+        {
+          "label": "Predições numéricas em tabelas estruturadas do warehouse",
+          "outcome": "BigQuery ML ou AutoML",
+          "verdict": "best",
+          "explain": "Comece com BigQuery ML (SQL) ou AutoML antes do treino customizado."
+        },
+        {
+          "label": "Modelo proprietário especializado com GPUs/TPUs",
+          "outcome": "Treino customizado no Agent Platform + AI Hypercomputer",
+          "verdict": "best",
+          "explain": "Reserve treino customizado para diferenciais estratégicos."
+        }
+      ]
+    }
+  }
+}
 ```
 
-### Por que essa ordem
+```text
+Proposal                   Differentiates?  Recommended Google Cloud path                 Timeline
+-------------------------  ---------------  --------------------------------------------  ---------
+Driver call transcripts    No               Speech-to-Text + Cloud Translation API        2 weeks
+Damaged parcel labels      No               Vision API (OCR text detection)               2 weeks
+Shipment update chatbot    Moderately       Gemini on Agent Platform + live DB grounding  1 month
+Custom route pricing ML    Yes (core edge)  Custom model on Agent Platform + Spot GPUs    1 quarter
+```
 
-As duas primeiras são problemas resolvidos. Construí-las desperdiçaria a pequena equipe de ML. O chatbot não precisa de treinamento; desenho de prompts e grounding nos dados da empresa dão bons resultados rápido. O modelo de preços é onde a empresa se diferencia dos concorrentes, então vale o esforço personalizado. O tempo da equipe de ML vai para ele.
+:::predict Um time sem engenheiros ML quer treinar OCR do zero para ler etiquetas. O que recomendar?
+Use a **Cloud Vision API pré-treinada**, economizando meses em uma tarefa já resolvida.
+:::
 
-### De olho no custo
+:::warning Comece com prompts e grounding antes de ajustar pesos
+Evolua para tuning ou treino customizado apenas quando avaliações provarem que opções mais simples não bastam.
+:::
 
-Para as rodadas de treinamento do modelo de preços, a equipe usa Spot VMs em jobs que podem recomeçar e planeja rodadas maiores pelo Dynamic Workload Scheduler quando há falta de GPUs. Isso mantém o experimento dentro do orçamento.
-
-## Armadilhas comuns
-
-- **Construir modelos personalizados para tarefas comuns.** Use APIs pré-treinadas para rótulos, texto, tradução e fala.
-- **Treinar um modelo quando um modelo de fundação bastaria.** Prompts e grounding muitas vezes atendem à necessidade mais rápido.
-- **Ignorar as habilidades.** Uma equipe sem engenheiros de ML não deve começar com treinamento totalmente personalizado.
-- **Tratar o AI Hypercomputer como um produto único a comprar.** É um sistema integrado de hardware, software e modelos de consumo.
-- **Prender-se a um único modelo.** Escolha e flexibilidade permitem trocar de modelo quando surgem melhores.
-
-## Foco do exame
-
-- Ponderar velocidade de implementação, esforço de desenvolvimento, diferenciação, conhecimento e flexibilidade.
-- Associar Vision, Translation, Speech-to-Text, a Agent Platform API e o Gemini a casos de uso.
-- Explicar quando comprar IA pré-treinada e quando construir modelos personalizados com seus próprios dados.
-- Citar os componentes do AI Hypercomputer: GPUs e TPUs, software aberto, consumo flexível.
-
-## Resumo
-
-- Compre IA pronta para tarefas comuns; personalize onde o negócio é único.
-- Vision lê imagens, Translation traduz, Speech-to-Text transcreve.
-- O Gemini é a família de modelos de fundação multimodais do Google, usada pela Agent Platform.
-- O AI Hypercomputer combina GPUs, TPUs, software aberto e consumo flexível.
-- Habilidades, prazo e diferenciação decidem o nível certo de personalização.
+:::exam-lens O que o Cloud Digital Leader avalia em cdl-3.2
+Associe **Vision, Translation, Speech-to-Text, Gemini/Agent Platform, BigQuery ML** e os três pilares do **AI Hypercomputer**.
+:::

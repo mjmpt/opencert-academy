@@ -1,108 +1,180 @@
 ---
 id: cdl-l-2.2
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.2]
 lang: pt-br
 title: "Escolhendo um produto de dados do Google Cloud: Cloud SQL, AlloyDB, Spanner, Bigtable, Firestore, BigQuery e Cloud Storage"
 summary: "Dados relacionais e não relacionais, SQL e NoSQL, armazenamento de objetos e qual produto de dados do Google Cloud serve a cada caso de uso de negócio."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/sql/docs/introduction
+    title: "Cloud SQL overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["MySQL", "PostgreSQL", "SQL Server"]
+  - url: https://cloud.google.com/alloydb/docs/overview
+    title: "AlloyDB overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["PostgreSQL"]
+  - url: https://cloud.google.com/spanner/docs/overview
+    title: "Spanner overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Spanner", "horizontal"]
+  - url: https://cloud.google.com/bigtable/docs/overview
+    title: "Bigtable overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Bigtable", "low latency"]
+  - url: https://cloud.google.com/firestore/docs/overview
+    title: "Firestore overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["document"]
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["data warehouse"]
+  - url: https://docs.cloud.google.com/bigquery/docs/quickstarts/load-data-console
+    title: "Load and query data (BigQuery documentation)"
+    checked: 2026-12-23
+    expect: ["Preview table data", "Query table data", "assigned_sex_at_birth"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Revisão de arquitetura: cinco cargas sem "um banco para tudo"
+Uma empresa global de viagens reconstrói sua plataforma com cinco necessidades distintas: reservas mundiais consistentes, app móvel com sync offline, telemetria de sensores de voo, financeiro em PostgreSQL exigente e histórico analítico de dez anos. A diretoria pede o produto gerenciado ideal do Google Cloud para cada caso.
+:::
 
-Uma empresa de viagens está reconstruindo sua plataforma. O comitê de arquitetura tem cinco novos sistemas na pauta e uma pergunta para cada um: qual banco de dados? Os sistemas são um motor de reservas usado no mundo todo, um app móvel que precisa sincronizar detalhes da viagem offline, um fluxo de dados de sensores de voo de companhias aéreas parceiras, um sistema financeiro que hoje roda em PostgreSQL e uma plataforma de relatórios com dez anos de reservas. O presidente do comitê escreve na ata: "Chega de um banco de dados para tudo. Escolham o repositório certo para cada trabalho e expliquem isso ao negócio."
+## Modelos fundamentais: relacional, NoSQL e armazenamento de objetos
 
-O exame Cloud Digital Leader não pede que você desenhe esquemas. Pede que associe uma necessidade de negócio ao produto de dados certo do Google Cloud e use os termos básicos corretamente.
+Escolher o serviço certo exige dominar quatro termos centrais:
 
-## O que você precisa saber
+- **Banco de dados relacional**: organiza registros em tabelas de linhas e colunas ligadas por chaves, impondo esquemas rígidos e transações ACID (pagamento e reserva confirmam juntos ou são revertidos juntos).
+- **SQL (Structured Query Language)**: padrão aberto para consultar e atualizar dados relacionais entre ferramentas e provedores.
+- **Banco não relacional (NoSQL)**: armazena documentos flexíveis, pares chave-valor ou colunas anchas em vez de tabelas normalizadas rígidas, priorizando escala horizontal elástica e baixa latência.
+- **Armazenamento de objetos**: grava arquivos binários não estruturados (fotos, PDFs, vídeos, backups e arquivos brutos de data lake) em **buckets** planos com metadados ricos.
 
-### Termos-chave
+## Os sete produtos de dados do Google Cloud comparados
 
-- **Banco de dados relacional**: guarda dados em tabelas com linhas e colunas, ligadas por chaves. Impõe um esquema e suporta transações, para que um pagamento e uma reserva sejam atualizados juntos ou não sejam atualizados.
-- **SQL (Structured Query Language)**: a linguagem padrão para consultar e alterar dados relacionais. Como é um padrão aberto, habilidades e ferramentas servem para vários produtos.
-- **Banco de dados não relacional (NoSQL)**: guarda dados em outros modelos, como documentos, pares chave-valor ou colunas largas. Abre mão de alguns recursos relacionais em troca de esquemas flexíveis e escala muito grande.
-- **Armazenamento de objetos**: guarda arquivos como objetos em buckets, cada um com dados, metadados e um nome único. É ideal para imagens, vídeo, backups e arquivos de data lake. Não é um banco de dados que você consulta linha a linha.
-
-### As opções relacionais
-
-O **Cloud SQL** é um serviço de banco de dados relacional totalmente gerenciado para **MySQL, PostgreSQL e SQL Server**. O Google cuida de patches, backups, replicação e failover. Serve à maioria das aplicações de negócio padrão, como um CRM, um site de e-commerce ou o back-end de um ERP, especialmente quando já usam um desses motores. A migração exige poucas mudanças.
-
-O **AlloyDB for PostgreSQL** é um banco de dados totalmente gerenciado e compatível com PostgreSQL, feito para cargas exigentes. Busca maior desempenho em transações e acrescenta consultas analíticas rápidas sobre os mesmos dados. Serve a um sistema PostgreSQL que superou a hospedagem padrão, ou a uma aplicação que precisa de transações e analytics em tempo real ao mesmo tempo.
-
-O **Spanner** é um banco de dados relacional totalmente gerenciado que escala **horizontalmente** entre muitos servidores e regiões, mantendo consistência forte e SQL. Serve a aplicações globais que precisam de transações relacionais em escala muito grande e disponibilidade muito alta, como um motor de reservas mundial, um livro-razão de pagamentos ou o estoque de um varejista global.
-
-### As opções não relacionais
-
-O **Bigtable** é um banco de dados NoSQL de colunas largas, totalmente gerenciado, para volumes muito grandes de dados com baixa latência consistente. Serve a séries temporais, dados de sensores IoT, dados de mercado financeiro, personalização e ad tech, em que você grava e lê um número enorme de linhas por chave.
-
-O **Firestore** é um banco de dados NoSQL de **documentos** e serverless. Os dados ficam em documentos agrupados em coleções. Serve a apps móveis e web que precisam de dados flexíveis, atualizações em tempo real e sincronização offline, como um roteiro de viagem que continua funcionando dentro do avião.
-
-### A opção de analytics
-
-O **BigQuery** é o **data warehouse** serverless e totalmente gerenciado do Google Cloud. Você carrega ou conecta dados e roda SQL sobre conjuntos muito grandes sem gerenciar servidores. Foi feito para análise, não para as muitas transações pequenas de uma aplicação. Serve a relatórios, dashboards, análises ad hoc e machine learning com SQL.
-
-### Armazenamento de objetos
-
-O **Cloud Storage** guarda objetos não estruturados de qualquer tamanho: imagens, vídeo, documentos, backups e arquivos brutos de um data lake. Os dados são distribuídos para alta durabilidade, e você escolhe um local (região, região dupla ou multirregião) e uma classe de armazenamento. As classes de armazenamento são tratadas na próxima lição.
-
-### Comparação
-
-| Produto | Tipo | Melhor para | Exemplo |
+| Produto | Modelo e categoria | Ponto forte principal | Exemplo em viagens |
 |---|---|---|---|
-| Cloud SQL | Relacional, MySQL/PostgreSQL/SQL Server gerenciados | Apps de negócio padrão | CRM regional |
-| AlloyDB | Relacional, compatível com PostgreSQL, alto desempenho | PostgreSQL exigente, transações e analytics juntos | Sistema financeiro com relatórios ao vivo |
-| Spanner | Relacional, escala horizontal, global | Transações globais em escala | Motor de reservas mundial |
-| Bigtable | NoSQL de colunas largas | Volumes enormes, baixa latência por chave | Séries temporais de sensores de voo |
-| Firestore | NoSQL de documentos, serverless | Apps móveis e web, sincronização offline | App de roteiro de viagem |
-| BigQuery | Data warehouse, serverless | Analytics sobre dados grandes | Dez anos de reservas |
-| Cloud Storage | Armazenamento de objetos | Arquivos, mídia, backups, data lakes | Passaportes digitalizados, imagens |
+| **Cloud SQL** | Relacional gerenciado (MySQL, PostgreSQL, SQL Server) | Apps padrão e migração simples | CRM regional |
+| **AlloyDB for PostgreSQL** | Compatível com PostgreSQL, alta performance | PostgreSQL exigente + analytics em tempo real | Financeiro ao vivo |
+| **Spanner** | Relacional global, **escala horizontal** | Consistência forte, SQL e alta disponibilidade | Motor mundial de reservas |
+| **Bigtable** | NoSQL **wide-column** | Escala petabyte e baixa latência por chave | Telemetria de sensores |
+| **Firestore** | NoSQL **documento** serverless | Tempo real e **sync offline móvel** | App de itinerários |
+| **BigQuery** | **Data warehouse** serverless | Analytics SQL em petabytes, BI e ML | Dez anos de reservas |
+| **Cloud Storage** | **Armazenamento de objetos** | Fotos, PDFs, backups e data lakes | Cartões de embarque |
 
-## Como funciona na prática
+Todos esses serviços são **totalmente gerenciados** ou **serverless**: o Google Cloud cuida de provisionamento, patches, replicação e durabilidade enquanto sua equipe foca em modelagem, segurança e valor de negócio.
 
-O comitê de arquitetura preenche uma tabela de decisão, uma linha por sistema, e registra o porquê.
+### Compare a prévia da tabela e os resultados da consulta no BigQuery
 
-```text
-System               Need                                 Choice
-Booking engine       relational, global, always on        Spanner
-Trip app             flexible docs, offline, real time    Firestore
-Flight sensors       billions of rows, ms reads by key    Bigtable
-Finance (Postgres)   keep Postgres, faster, live reports  AlloyDB for PostgreSQL
-Back office CRM      MySQL app, regional, standard        Cloud SQL for MySQL
-Reporting            10 years, SQL analysis, dashboards   BigQuery
-Documents, images    files of any size, cheap, durable    Cloud Storage
+A equipe de viagens quer analisar anos de reservas no data warehouse. Use um conjunto de dados público pequeno para localizar onde conferir as colunas de origem e onde ler o relatório. As capturas vêm do guia de nomes de bebês do Google. O guia carrega a tabela de exemplo `babynames.names_2024`.
+
+```oca-walkthrough
+{
+  "id": "cdl-l-2-2-bigquery-console",
+  "mode": "screen",
+  "platform": "Google Cloud console: BigQuery",
+  "title": "Compare a prévia da tabela e os resultados da consulta no BigQuery",
+  "trademark": "O Google publicou as duas capturas no guia do BigQuery. Elas são reproduzidas para ensino conforme as orientações do Google. O destaque é exibido separadamente. Google Cloud and BigQuery are trademarks of Google LLC.",
+  "steps": [
+    {
+      "label": "Abra Preview",
+      "img": "/static/course/gcp-cdl/bigquery-table-preview.webp",
+      "alt": "Abra Preview",
+      "hotspots": [
+        {
+          "x": 32.02846975,
+          "y": 0.79681275,
+          "w": 16.72597865,
+          "h": 14.34262948
+        }
+      ],
+      "note": "Veja as colunas name, assigned_sex_at_birth e count em algumas linhas da tabela antes de escrever a consulta."
+    },
+    {
+      "label": "Abra Results",
+      "img": "/static/course/gcp-cdl/bigquery-query-results.webp",
+      "alt": "Abra Results",
+      "hotspots": [
+        {
+          "x": 38.52242744,
+          "y": 19.26229508,
+          "w": 23.4828496,
+          "h": 14.75409836
+        }
+      ],
+      "note": "Depois de rodar a consulta, leia as cinco linhas filtradas e ordenadas em Results."
+    }
+  ]
+}
 ```
 
-### Lendo as decisões
+```sql
+SELECT name, count
+FROM `babynames.names_2024`
+WHERE assigned_sex_at_birth = 'M'
+ORDER BY count DESC
+LIMIT 5;
+```
 
-Três perguntas guiam a maioria das escolhas:
+A aba Preview mostra algumas linhas de origem, inclusive valores excluídos pela consulta. No editor SQL, o exemplo seleciona registros com sexo masculino atribuído ao nascer, ordena por count e devolve cinco nomes. A aba Results mostra as linhas retornadas nessa execução.
 
-1. **Os dados são relacionais, com transações?** Se sim, escolha Cloud SQL, AlloyDB ou Spanner. Decida por escala e motor: Cloud SQL para necessidades padrão, AlloyDB para PostgreSQL exigente, Spanner para escala horizontal global.
-2. **É um volume enorme de leituras e gravações por chave, ou documentos flexíveis de um app?** Bigtable para o primeiro, Firestore para o segundo.
-3. **É para análise, e não para rodar um app?** BigQuery.
+Crédito das capturas ([Google BigQuery documentation](https://docs.cloud.google.com/bigquery/docs/quickstarts/load-data-console), [Google screenshot guidance](https://about.google/brand-resource-center/guidance/)).
 
-Arquivos e mídia vão para o Cloud Storage, muitas vezes com uma referência guardada no banco de dados.
+## Justificativa executiva por sistema
 
-### A explicação para o negócio
+```text
+System                 Product picked         One-line business justification
+---------------------  ---------------------  ----------------------------------------------------
+Worldwide bookings     Spanner                Scales globally without splitting DBs by country
+Mobile itinerary app   Firestore              Syncs seamlessly offline when travelers board flights
+Flight telemetry feed  Bigtable               Ingests billions of sensor rows with ms reads
+Finance (PostgreSQL)   AlloyDB for PostgreSQL Keeps PostgreSQL skills with faster live reporting
+Regional back-office   Cloud SQL (MySQL)      Lowest friction, fully managed, zero OS patching
+10-year BI warehouse   BigQuery               One serverless SQL hub for finance and marketing
+Documents & images     Cloud Storage          Durable, low-cost object storage for any file size
+```
 
-O presidente do comitê explica o resultado à diretoria com uma linha por escolha. O Spanner permite que as reservas cresçam no mundo todo sem dividir o banco por país. O Firestore mantém o app funcionando offline. O BigQuery dá a finanças e marketing um só lugar para fazer perguntas. Cada escolha é totalmente gerenciada, então a equipe não gasta tempo aplicando patches em servidores de banco de dados.
+Separe sempre arquivos grandes no **Cloud Storage** e análises pesadas no **BigQuery** para nunca atrasar transações ativas. Documente tamanho, TPS de pico, downtime aceitável e motor antes de migrar.
 
-## Armadilhas comuns
+## Como evitar escolhas excessivas ou inadequadas de banco de dados
 
-- **Usar o BigQuery como banco de dados de aplicação.** Ele foi feito para analytics, não para muitas transações pequenas.
-- **Escolher Spanner para um app regional pequeno.** O Cloud SQL é mais simples e barato quando escala global não é necessária.
-- **Guardar arquivos grandes dentro de um banco de dados.** Mantenha a mídia no Cloud Storage e guarde o link.
-- **Achar que NoSQL significa sem estrutura.** Firestore e Bigtable têm modelos de dados; só não são tabelas com esquema fixo.
-- **Esquecer que o AlloyDB é compatível com PostgreSQL.** É o passo natural para uma carga PostgreSQL que precisa de mais desempenho.
+Na revisão arquitetural da empresa global de viagens, o erro mais caro seria padronizar "um único banco para tudo". Cada serviço do Google Cloud foi desenhado para um padrão específico de leitura, escrita, latência e consistência:
 
-## Foco do exame
+- **Quando escolher Cloud SQL em vez de Spanner**: aplicações regionais padrão (CRM, back-office, portais internos) em MySQL, PostgreSQL ou SQL Server rodam com menor custo e mínima complexidade no **Cloud SQL**. Reservar **Spanner** apenas para sistemas que realmente exigem consistência forte em escala horizontal global evita gastos e complexidade desnecessários.
+- **Quando evoluir de Cloud SQL para AlloyDB**: cargas PostgreSQL críticas que atingem limites de desempenho ou exigem análises em tempo real sobre dados operacionais se beneficiam diretamente do **AlloyDB for PostgreSQL**, mantendo compatibilidade com o código existente da equipe.
+- **Quando escolher Firestore em vez de Bigtable**: ambos são NoSQL totalmente gerenciados, mas atendem a necessidades opostas. **Firestore** brilha em aplicativos móveis e web que precisam de documentos flexíveis, atualizações em tempo real e sincronização offline nativa. **Bigtable** é ideal para ingestão massiva de séries temporais, telemetria de sensores e dados IoT em escala de petabytes com latência consistente de milissegundos por chave.
+- **Por que nunca usar BigQuery como banco transacional**: embora aceite SQL padrão, o **BigQuery** é otimizado para varreduras colunares em milhões ou bilhões de linhas (OLAP), não para atualizações individuais de carrinho ou reserva a cada milissegundo (OLTP).
 
-- Definir relacional, não relacional, SQL, NoSQL e armazenamento de objetos.
-- Associar um caso de uso de negócio a Cloud SQL, AlloyDB, Spanner, Bigtable, Firestore, BigQuery ou Cloud Storage.
-- Diferenciar repositórios transacionais do data warehouse analítico.
-- Explicar o valor de negócio de serviços de dados totalmente gerenciados.
+## Checklist prático antes de aprovar uma plataforma de dados
 
-## Resumo
+Antes de escolher definitivamente o serviço de dados para um novo sistema, valide seis pontos com engenharia, segurança e finanças:
 
-- Relacional: Cloud SQL (padrão), AlloyDB (PostgreSQL de alto desempenho), Spanner (escala global).
-- NoSQL: Bigtable (enorme, baixa latência por chave), Firestore (documentos para apps).
-- O BigQuery é o data warehouse serverless para analytics.
-- O Cloud Storage guarda objetos como arquivos, mídia e dados de data lake.
-- Escolha pelo formato dos dados, pela escala e pelo objetivo: rodar um app ou analisar.
+1. **Modelo dos dados**: tabelas relacionais rígidas, documentos JSON flexíveis, séries temporais maciças ou arquivos binários não estruturados?
+2. **Escopo geográfico e disponibilidade**: uma única região com alta disponibilidade basta, ou há exigência de escritas consistentes em múltiplos continentes?
+3. **Padrão de acesso e latência**: leituras pontuais abaixo de 10 ms, sincronização offline em celulares ou agregações históricas sobre terabytes?
+4. **Habilidades existentes da equipe**: preservar experiência em SQL/PostgreSQL reduz tempo de entrega e risco operacional durante a migração.
+5. **Requisitos de conformidade e criptografia**: residência regional de dados, retenção legal, auditoria de acessos e chaves gerenciadas pelo cliente (CMEK).
+6. **Crescimento e custo total (TCO)**: estime volume anual, transações por segundo em datas de pico e custos de replicação ou backup.
+
+## Combinando múltiplos serviços de forma limpa
+
+Arquiteturas modernas combinam produtos complementares naturalmente: um aplicativo de viagens grava reservas críticas no **Spanner**, armazena cartões de embarque em PDF no **Cloud Storage**, sincroniza itinerários no celular via **Firestore**, coleta sensores de voo no **Bigtable** e envia cópias históricas para o **BigQuery**, onde equipes de negócio executam análises e modelos de ML sem afetar os clientes em viagem.
+
+Separar cada responsabilidade no serviço certo reduz incidentes de plantão, simplifica o dimensionamento automático em temporadas altas e mantém os custos alinhados diretamente ao valor entregue por cada aplicação. Revise anualmente essa matriz junto com relatórios de consumo e métricas de latência para confirmar que cada sistema continua no produto mais adequado conforme o negócio evolui.
+
+:::predict Um desenvolvedor quer guardar fotos de 5 MB em colunas do Cloud SQL e rodar relatórios de dez anos nele. Quais duas opções são melhores?
+Salve imagens no **Cloud Storage** (mantendo só referências no banco) e envie dados históricos para o **BigQuery** sem onerar o banco transacional.
+:::
+
+:::warning Evite exagerar com Spanner ou usar BigQuery para OLTP
+Use **Cloud SQL** para apps regionais simples; reserve **Spanner** para escala global. Nunca use **BigQuery** como banco transacional de checkout.
+:::
+
+:::exam-lens O que o Cloud Digital Leader avalia em cdl-2.2
+Associe cada necessidade a **Cloud SQL**, **AlloyDB**, **Spanner**, **Bigtable**, **Firestore**, **BigQuery** e **Cloud Storage**.
+:::

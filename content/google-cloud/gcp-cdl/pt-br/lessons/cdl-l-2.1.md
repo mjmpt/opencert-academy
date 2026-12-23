@@ -1,125 +1,113 @@
 ---
 id: cdl-l-2.1
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.1]
 lang: pt-br
-title: "O papel dos dados: bancos de dados, data warehouses, data lakes, tipos de dados, a cadeia de suprimentos de dados e governança"
+title: "O papel dos dados: bancos de dados, data warehouses, data lakes, tipos de dados, a cadeia de suprimento de dados e governança"
 summary: "Por que os dados importam, como bancos de dados, data warehouses e data lakes diferem, quais tipos de dados existem, como os dados vão da criação à ação e por que governança e abertura evitam silos."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/learn/what-is-a-data-lake
+    title: "What is a data lake? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["data lake"]
+  - url: https://cloud.google.com/learn/what-is-a-data-warehouse
+    title: "What is a data warehouse? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["data warehouse"]
+  - url: https://docs.cloud.google.com/knowledge-catalog/docs/metadata-overview
+    title: "About metadata in Knowledge Catalog (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["Knowledge Catalog", "formerly Dataplex Universal Catalog"]
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud, launched 2026-08-12)"
+    checked: 2026-11-24
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Ticket de dados: quatro definições conflitantes de "vendas totais"
+Uma rede com 300 supermercados acumula dados em silos: caixas POS gravam vendas localmente, o app de fidelidade registra cliques à parte, marketing compra dados climáticos e caminhões enviam GPS. Cada área leva uma planilha diferente para a reunião de segunda. O novo CDO pede uma visão única, confiável e governada para prever demanda e reabastecer com IA.
+:::
 
-Uma rede de supermercados com 300 lojas tem dados por toda parte. Os sistemas de ponto de venda guardam as vendas em um banco de dados. O app de fidelidade guarda perfis de clientes em outro. O marketing compra dados de clima e dados demográficos de fornecedores externos. Os caminhões de entrega enviam sinais de GPS. Cada equipe tem sua própria planilha de "vendas totais", e os números não batem. O novo diretor de dados abre um chamado de projeto: "Construir uma visão única e confiável do negócio para prever demanda e treinar modelos de IA."
+## Repositórios, tipos de dados e cadeia de suprimento de dados
 
-Este objetivo trata de por que os dados têm valor e de como uma organização os organiza, movimenta e governa.
+Armazenar bytes sem organização gera custo; dados bem governados entregam vantagem competitiva em quatro frentes: **insights em tempo real** (detectar falta de pão nas lojas antes do almoço), **tendências** (crescimento de produtos plant-based), **decisões estratégicas** (novas filiais, preços, fornecedores) e **combustível para IA** (modelos aprendem diretamente da qualidade dos dados).
 
-## O que você precisa saber
-
-### Por que os dados têm valor
-
-O guia do exame lista quatro razões. Os dados permitem:
-
-- **Gerar insights de negócio em tempo real**, como ver quais lojas estão ficando sem pão agora.
-- **Identificar tendências**, como a alta na demanda por produtos à base de plantas.
-- **Orientar decisões estratégicas**, como onde abrir a próxima loja.
-- **Alimentar a IA**, porque modelos de machine learning aprendem com dados. Dados ruins ou espalhados significam modelos ruins.
-
-### Bancos de dados, data warehouses e data lakes
-
-Esses três repositórios têm finalidades diferentes.
-
-- Um **banco de dados** (operacional ou transacional) guarda dados atuais de uma aplicação e lida com muitas leituras e gravações pequenas. O sistema de ponto de venda registra cada venda em um banco de dados.
-- Um **data warehouse** guarda dados limpos e estruturados de muitas fontes, organizados para análise e relatórios. Responde a perguntas como "vendas por região por semana em três anos". O BigQuery é o data warehouse do Google Cloud.
-- Um **data lake** guarda grandes volumes de dados brutos em formato nativo, estruturados ou não, a baixo custo. Cientistas de dados exploram e escolhem o que refinar. No Google Cloud, data lakes geralmente ficam no Cloud Storage.
-
-| Repositório | Guarda | Otimizado para | Usuário típico |
+| Repositório | O que guarda | Otimização | Exemplo no Google Cloud |
 |---|---|---|---|
-| Banco de dados | Registros atuais e estruturados | Transações rápidas para um app | Aplicação |
-| Data warehouse | Histórico limpo e estruturado | Análise, relatórios, dashboards | Analista, usuário de BI |
-| Data lake | Dados brutos de qualquer tipo | Armazenamento barato, exploração, ML | Engenheiro de dados, cientista de dados |
+| **Banco operacional** | Registros transacionais atuais | Leituras/escritas pequenas e rápidas | Cloud SQL, Spanner |
+| **Data warehouse** | Histórico estruturado e curado | Consultas analíticas SQL e BI | **BigQuery** |
+| **Data lake** | Arquivos brutos de qualquer formato | Armazenamento barato e exploração ML | **Cloud Storage** |
+| **Lakehouse** | Camada unificada lago + warehouse | Governança única sobre formatos abertos | BigQuery + Cloud Storage |
 
-Muitas organizações hoje combinam as ideias de lake e warehouse em um "lakehouse", em que uma plataforma consulta tanto dados brutos quanto curados.
+Classifique os conjuntos em **duas dimensões independentes**:
 
-### Tipos de dados
+- **Por origem**: **first-party** (coletado diretamente dos seus clientes, apps e caixas POS), **second-party** (dados first-party de um parceiro compartilhados por acordo direto, como cronogramas de entrega de um fornecedor) e **third-party** (agregados e vendidos amplamente por corretores externos, como dados demográficos e meteorológicos).
+- **Por estrutura**: **estruturado** (tabelas rígidas com linhas e colunas fixas), **semiestruturado** (chaves flexíveis como JSON, XML e logs) e **não estruturado** (fotos, vídeos, áudios, avaliações em texto livre e PDFs). A maior parte dos dados corporativos hoje é não estruturada.
 
-**Pela origem:**
+## A cadeia de suprimento de dados em seis etapas e governança
 
-- **Dados primários (first-party)**: coletados diretamente pela organização de seus próprios clientes e sistemas. Atividade no app de fidelidade e registros de vendas.
-- **Dados de segunda parte (second-party)**: dados primários de outra organização, compartilhados diretamente com você por meio de um acordo. Um fornecedor que compartilha seus dados de entrega.
-- **Dados de terceiros (third-party)**: coletados por uma parte externa que não é a coletora original e vendidos ou compartilhados amplamente. Dados demográficos comprados.
+Os dados geram retorno real somente quando percorrem todo o ciclo até a **ativação**:
 
-**Pela estrutura:**
+1. **Gênese**: criados quando um cliente compra, um caminhão envia GPS ou alguém toca no app.
+2. **Coleta**: ingeridos por lotes ou pipelines contínuos em streaming.
+3. **Processamento**: limpos, deduplicados, validados, enriquecidos e transformados.
+4. **Armazenamento**: gravados no repositório certo (lago bruto no Cloud Storage, dados curados no BigQuery).
+5. **Análise**: consultados por SQL, painéis BI, modelos preditivos ou agentes de IA.
+6. **Ativação**: convertidos em ação operacional concreta (reposição automática de estoque ou cupons personalizados).
 
-- **Estruturados**: cabem em linhas e colunas com um esquema fixo. Transações de venda.
-- **Semiestruturados**: têm alguma organização, como tags ou chaves, mas não um esquema fixo de tabela. JSON do app de fidelidade, arquivos de log.
-- **Não estruturados**: sem modelo predefinido. Imagens, áudio, vídeo, texto livre como avaliações de clientes.
+A **governança de dados** (**Knowledge Catalog (antes Dataplex Universal Catalog)**) define donos, regras de qualidade, linhagem, controle de acesso, retenção e privacidade em lakes e warehouses. Ao mesmo tempo, **formatos abertos e interoperáveis** (Parquet, Apache Iceberg e SQL padrão) eliminam silos departamentais e reduzem o risco de *vendor lock-in*.
 
-A maior parte dos dados de uma organização típica é não estruturada, e é a IA que os torna úteis em escala.
+## Diferenças práticas entre banco, data warehouse e data lake
 
-### A cadeia de suprimentos de dados
+Equipes iniciantes costumam confundir os três repositórios porque todos armazenam dados digitais. Na prática, cada um resolve um problema diferente:
 
-O guia descreve os dados passando por etapas:
+- **Banco de dados operacional**: otimizado para milhares de pequenas leituras e escritas por segundo. Quando um cliente passa no caixa do supermercado, o banco registra a venda, baixa o estoque e confirma o pagamento em milissegundos. Rodar relatórios históricos pesados diretamente ali deixaria o caixa lento para todos os clientes.
+- **Data warehouse (BigQuery)**: recebe cópias históricas curadas e organizadas para análises SQL em larga escala. Permite cruzar anos de vendas com promoções, clima e regiões em segundos, abastecendo painéis executivos e previsões de demanda sem interferir na operação das lojas.
+- **Data lake (Cloud Storage)**: guarda grandes volumes de dados brutos em seu formato nativo (JSON, CSV, imagens, áudios, logs de sensores e PDFs). É econômico para armazenar tudo agora e explorar depois com ciência de dados, machine learning e IA generativa.
 
-1. **Gênese dos dados**: o dado é criado, por uma venda, um sensor ou uma ação do cliente.
-2. **Coleta**: ele é capturado e trazido, por exemplo transmitido das lojas.
-3. **Processamento**: ele é limpo, transformado e combinado.
-4. **Armazenamento**: ele é guardado no repositório certo, como um lake ou um warehouse.
-5. **Análise**: pessoas e modelos o consultam em busca de insight.
-6. **Ativação**: o insight gera ação, como uma reposição automática ou uma oferta personalizada no app.
+## Como os dados geram valor em cada etapa da cadeia de suprimento
 
-A ativação é onde o valor aparece. Dados que são guardados e analisados, mas nunca geram ação, são um custo, não um ativo.
+Na rede com 300 supermercados, perder qualidade em uma única etapa compromete todas as seguintes. Se os caixas POS gravam datas em formatos diferentes (**gênese**) ou se pipelines perdem eventos durante picos de sábado (**coleta**), relatórios de segunda-feira divergirão mesmo usando as ferramentas mais modernas. Por isso, o **processamento** aplica regras automáticas de limpeza, deduplicação, padronização de moeda e validação de esquema antes de gravar dados curados no **armazenamento**.
 
-### Governança de dados
+Na etapa de **análise**, times de negócio usam painéis no **Looker** e consultas SQL no **BigQuery** para entender padrões sazonais e rupturas frequentes. Mas o verdadeiro retorno financeiro aparece apenas na **ativação**: enviar um pedido automático de reposição para a padaria antes do almoço, ajustar preços regionais ou entregar um cupom relevante diretamente no aplicativo de fidelidade.
 
-**Governança de dados** é o conjunto de políticas, papéis e processos que tornam os dados confiáveis, seguros e corretamente usados. Abrange quem é dono de cada conjunto de dados, quem pode acessá-lo, como a qualidade é medida, por quanto tempo os dados são mantidos e como as regras de privacidade são cumpridas. Boa governança é o que permite à rede ter finalmente uma única definição de "vendas totais". No Google Cloud, o Dataplex Universal Catalog ajuda a descobrir, catalogar e governar dados entre lakes e warehouses.
+## Governança, qualidade e formatos abertos contra silos
 
-### Abertura e interoperabilidade
+Muitos projetos de dados falham não por falta de armazenamento, mas por falta de confiança. Quando marketing, finanças e logística calculam "vendas totais" de três maneiras distintas (com ou sem impostos, devoluções ou pedidos cancelados), reuniões viram disputas sobre qual planilha está correta. O **Knowledge Catalog** ajuda a resolver esse problema centralizando catálogo de metadados, linhagem de ponta a ponta, regras automáticas de qualidade e políticas unificadas de acesso tanto para data lakes quanto para data warehouses.
 
-**Silos** de dados surgem quando cada equipe guarda dados em sua própria ferramenta, que não conversa com as outras. **Dependência de fornecedor (vendor lock-in)** acontece quando os dados ficam em um formato proprietário caro de mover. Formatos abertos e plataformas interoperáveis, como formatos abertos de tabela e SQL padrão, deixam os dados circular entre ferramentas e nuvens. Isso elimina silos e mantém opções abertas para o futuro.
+Além disso, adotar **formatos abertos** (como Apache Parquet, Apache Iceberg e SQL padrão) permite que diferentes motores de análise, ferramentas de BI e pipelines de IA consumam os mesmos conjuntos de dados sem cópias duplicadas e sem prender a empresa a um único formato proprietário. Com propriedade clara, checagens automatizadas e acesso governado, os dados deixam de ser um custo passivo de arquivamento e se tornam um ativo confiável para toda a organização.
 
-## Como funciona na prática
+Comece sempre pequeno: escolha um único indicador crítico (como "vendas totais diárias por loja"), documente sua fórmula oficial, conecte uma verificação automática de duplicatas e atrasos, e publique o painel compartilhado. Quando outras áreas enxergarem números consistentes em tempo real, a adesão à governança acontece de forma natural e sustentável.
 
-O diretor de dados mapeia os dados da rede na cadeia de suprimentos.
+## Superando silos organizacionais na prática
+
+Tecnologia sozinha nunca resolve relatórios conflitantes porque **silos costumam refletir o organograma**, não limites de software. Designar um único dono para "vendas totais", aplicar checagens automáticas (zero IDs ausentes, zero recibos duplicados, atraso máximo de 15 minutos) e centralizar métricas no **Knowledge Catalog** garante confiança tanto para executivos quanto para modelos de IA.
 
 ```text
-Stage        Grocery example                       Store / tool
-Genesis      sale at till, app tap, truck GPS ping  POS, app, sensors
-Collection   events streamed every few seconds      streaming ingestion
-Processing   remove duplicates, convert currencies  pipeline jobs
-Storage      raw events -> data lake (Cloud Storage)
-             curated sales -> data warehouse (BigQuery)
-Analysis     dashboards, demand forecast model      BI tool, ML
-Activation   auto reorder bread; app coupon         store systems, app
-Governance   owner per dataset, access by role, quality checks, retention
+Stage        Grocery chain implementation                    Platform / tool
+-----------  ----------------------------------------------  ----------------------
+Genesis      POS checkout scan, app tap, truck GPS ping      Store systems, sensors
+Collection   Real-time event ingestion per store             Streaming pipeline
+Processing   Deduplicate receipts, normalize tax/currency    Managed ETL jobs
+Storage      Raw JSON/files -> lake; curated -> warehouse    Cloud Storage, BigQuery
+Analysis     Single executive dashboard + demand forecast    Looker, BigQuery ML
+Activation   Automated bread reorder + personalized coupon   Inventory & app APIs
+Governance   1 owner for "total sales", quality SLAs, RBAC   Knowledge Catalog
 ```
 
-### Resolvendo o problema das "vendas totais"
+:::predict Uma varejista cria um data lake e envia gráficos PDF semanais, mas faltas na prateleira continuam iguais. Qual etapa falta?
+**Ativação de dados.** Armazenar e visualizar só gera retorno quando processos ou automações **agem** sobre os insights.
+:::
 
-A equipe define um único dono para o conjunto de dados de vendas e uma única definição. As vendas curadas vão para o warehouse. O dashboard de cada equipe lê essa única tabela. As planilhas deixam de ser a fonte da verdade.
+:::warning Não confunda data lake com warehouse nem governança com segurança
+**Data lake** guarda dados brutos variados; **warehouse** guarda tabelas estruturadas para SQL analítico. **Governança** cobre donos, definições, qualidade, linhagem e retenção, além de controle de acesso.
+:::
 
-### Medindo a qualidade
-
-O grupo de governança publica verificações de qualidade: nenhum ID de loja faltando, nenhum recibo duplicado, dados com no máximo quinze minutos. Essas verificações importam ainda mais quando modelos de IA treinam com os dados, porque os modelos repetem os erros com que aprendem.
-
-## Armadilhas comuns
-
-- **Chamar um data lake de warehouse.** Um lake guarda dados brutos de qualquer tipo; um warehouse guarda dados estruturados e limpos para análise.
-- **Confundir dados de segunda parte com dados de terceiros.** Dados de segunda parte são compartilhados diretamente pela organização que os coletou; dados de terceiros vêm de um agregador externo.
-- **Parar antes da ativação.** Insight que ninguém usa não traz valor.
-- **Tratar governança apenas como segurança.** Ela também cobre propriedade, qualidade, definições e retenção.
-- **Escolher formatos fechados por conveniência.** Isso cria silos e dependência que custam mais depois.
-
-## Foco do exame
-
-- Explicar por que os dados têm valor: insight, tendências, decisões e IA.
-- Diferenciar bancos de dados, data warehouses e data lakes por finalidade e usuário.
-- Classificar dados como primários, de segunda parte ou de terceiros, e como estruturados, semiestruturados ou não estruturados.
-- Ordenar as etapas da cadeia de suprimentos de dados e explicar a ativação.
-- Explicar por que governança e abertura evitam silos e dependência de fornecedor.
-
-## Resumo
-
-- Os dados geram insight, identificação de tendências, estratégia e IA.
-- Banco de dados: dados atuais do app. Warehouse: analytics curado. Lake: dados brutos de qualquer tipo.
-- Os dados vêm de primeira, segunda ou terceira parte e podem ser estruturados, semiestruturados ou não estruturados.
-- A cadeia de suprimentos vai da gênese à ativação.
-- A governança torna os dados confiáveis; a abertura evita silos e dependência.
+:::exam-lens O que o Cloud Digital Leader avalia em cdl-2.1
+Diferencie **banco, warehouse e lake**, classifique dados por **origem e estrutura**, ordene as **seis etapas** (ênfase em **ativação**) e explique **Knowledge Catalog** e formatos abertos.
+:::

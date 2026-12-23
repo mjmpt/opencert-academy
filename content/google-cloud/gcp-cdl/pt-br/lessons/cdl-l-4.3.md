@@ -1,119 +1,115 @@
 ---
 id: cdl-l-4.3
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.3]
 lang: pt-br
 title: "O valor de negócio das APIs e o Apigee API Management"
 summary: "O que é uma API, como as organizações criam novos negócios expondo e monetizando APIs públicas e o que o Apigee API Management acrescenta em segurança, controle e insight."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee
+    title: "What is Apigee? (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Apigee", "proxy", "analytics"]
+  - url: https://cloud.google.com/apigee/docs/api-platform/monetization/overview
+    title: "Apigee monetization overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["monetization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Transformando arquivos CSV enviados por e-mail em uma API paga
+Uma empresa de meteorologia envia previsões por e-mail toda manhã. Companhias aéreas e apps de entrega pedem acesso ao vivo cobrado por uso, mas segurança teme scrapers e sobrecarga. A meta é empacotar previsões como uma API segura e monetizável.
+:::
 
-Uma empresa nacional de serviços meteorológicos vende previsões para emissoras de TV enviando arquivos por e-mail todas as manhãs. Companhias aéreas, fazendas e apps de entrega pedem sem parar dados de previsão ao vivo dentro dos próprios sistemas. O diretor de vendas quer cobrar por uso, a equipe de segurança se preocupa com raspagem de dados e abusos, e a engenharia teme que parceiros acessem diretamente o banco de dados de previsões e o deixem lento. O gerente de produto escreve o objetivo: "Transformar previsões em um produto que os parceiros conectam, com segurança, e que gera receita por chamada."
+## O que é uma API e como gera valor digital
 
-## O que você precisa saber
-
-### O que é uma API
-
-Uma **interface de programação de aplicações (API)** é uma forma definida para que um software peça dados ou ações a outro. A API diz o que você pode pedir, como pedir e o que volta. Um app de entregas poderia enviar `GET /forecast?lat=..&lon=..` e receber as próximas 24 horas de previsão em JSON.
-
-A API esconde os sistemas internos. Os parceiros não precisam saber qual banco de dados ou serviço produz a previsão. Essa separação permite que o provedor mude seu back-end sem quebrar os parceiros, desde que o contrato da API continue o mesmo.
-
-### Por que as APIs criam valor de negócio
-
-As APIs transformam capacidades internas em produtos e conexões:
-
-- **Nova receita**: cobrar dos parceiros pelo acesso, por chamada ou por assinatura. Isso é **monetização de APIs**.
-- **Novos canais e parceiros**: outras empresas incorporam seu serviço aos apps delas, alcançando clientes que você não alcançaria sozinho.
-- **Entregas internas mais rápidas**: equipes reutilizam APIs existentes em vez de construir a mesma integração de novo.
-- **Ecossistemas**: uma API pública pode atrair desenvolvedores que criam produtos sobre sua plataforma.
-- **Modernização**: APIs podem envolver sistemas legados, para que novos apps os usem sem mudar o código antigo.
-
-Bancos expõem APIs de pagamento, varejistas expõem catálogos de produtos a marketplaces e empresas de logística expõem rastreamento. Em todos os casos, a API é como o negócio se conecta aos outros.
-
-### Por que as APIs precisam de gestão
-
-Abrir uma API para o mundo levanta perguntas. Quem está chamando? Quantas chamadas pode fazer? O que acontece se um parceiro mandar tráfego demais? Como cobrar? Como os desenvolvedores aprendem a usá-la? Uma **plataforma de gestão de APIs** responde a essas perguntas em um só lugar.
-
-### Apigee API Management
-
-O **Apigee** é a plataforma de gestão de APIs do Google Cloud. Ele fica entre os consumidores da API e seus serviços de back-end como um **proxy de API**, para que você acrescente controle sem mudar o back-end. Principais capacidades:
-
-- **Segurança**: autenticar quem chama com chaves de API ou tokens OAuth, bloquear ameaças e proteger os back-ends.
-- **Gestão de tráfego**: limites de taxa, cotas e spike arrest para que um parceiro não sobrecarregue o sistema; cache para reduzir a carga no back-end.
-- **Analytics**: ver quem chama quais APIs, com que frequência, com que rapidez e com quais erros.
-- **Portal do desenvolvedor**: um site onde parceiros descobrem APIs, leem a documentação, obtêm chaves e testam chamadas.
-- **Monetização**: definir planos de tarifas e cobrar os desenvolvedores pelo uso das APIs.
-- **Mediação e versionamento**: transformar requisições e respostas e rodar várias versões de uma API lado a lado.
-
-| Sem gestão de APIs | Com Apigee |
-|---|---|
-| Parceiros se conectam diretamente aos back-ends | Parceiros chamam um proxy de API gerenciado |
-| Sem limite por parceiro | Cotas e limites de taxa por app ou plano |
-| Integração manual por e-mail | Portal do desenvolvedor com autoatendimento |
-| Cobrança feita à mão | Planos de tarifas de monetização |
-| Pouca visibilidade do uso | Dashboards de analytics de tráfego e erros |
-
-### APIs públicas, de parceiros e privadas
-
-Nem toda API é aberta ao mundo. As organizações normalmente têm três tipos:
-
-- **APIs privadas (internas)** conectam os próprios sistemas e equipes da organização. Aceleram a reutilização.
-- **APIs de parceiros** são compartilhadas com parceiros de negócio selecionados por meio de um acordo, como um fornecedor que consulta níveis de estoque.
-- **APIs públicas** são abertas a desenvolvedores externos, muitas vezes com cadastro por autoatendimento, e podem ser monetizadas.
-
-A mesma plataforma de gestão pode governar os três tipos, com segurança e limites diferentes para cada público.
-
-### Modelos de monetização
-
-Formas comuns de ganhar dinheiro com APIs incluem pagamento por chamada, planos de assinatura em níveis com uma cota mensal de chamadas, divisão de receita com parceiros que vendem pela API e planos freemium que dão uma pequena cota gratuita para atrair desenvolvedores. O modelo certo depende de como os parceiros extraem valor dos dados. Um nível gratuito reduz a barreira para testar a API; os níveis pagos capturam valor dos usuários intensivos.
-
-### APIs e agentes de IA
-
-Agentes de IA agem chamando ferramentas, e a maioria das ferramentas são APIs. Uma organização com APIs bem documentadas, protegidas e gerenciadas pode deixar que seus próprios agentes, e os agentes de parceiros, usem seus serviços com segurança. Gerenciar essas APIs com os mesmos controles (chaves, cotas, analytics) importa ainda mais quando quem chama é um agente automatizado.
-
-## Como funciona na prática
-
-O gerente de produto desenha o produto de API de previsão no Apigee.
+Uma **API** desacopla clientes dos sistemas internos, habilita **novas receitas (monetização)**, **parcerias**, **reúso interno**, **modernização** e chamadas seguras de **agentes de IA**. O **Apigee** atua como **proxy gerenciado** oferecendo **segurança (API keys, OAuth 2.0)**, **controle de tráfego (cotas, rate limits, spike arrest, cache)**, **analytics**, **portal de desenvolvedores**, **versionamento** e **monetização**.
 
 ```text
-API product: forecast-api
-  Proxy base path: /v1/forecast  -> back end: forecast service (internal)
-  Security: API key per partner app; OAuth for premium plan
-  Traffic:
-    free plan     1,000 calls/day, spike arrest 10/sec
-    pro plan      100,000 calls/day
-    premium plan  custom, cached responses 5 min
-  Monetization: pro and premium billed per 1,000 calls
-  Developer portal: docs, sample code, sign-up, keys
-  Analytics: calls by partner, latency, error rate, top endpoints
+API Product: forecast-api
+  Proxy endpoint:   /v1/forecast -> internal Cloud Run forecast service
+  Authentication:   API key (free tier), OAuth 2.0 (pro / enterprise plans)
+  Traffic policies:
+    Free tier       -> 1,000 calls/day, spike arrest 10 req/sec
+    Pro tier        -> 100,000 calls/day
+    Premium tier    -> custom SLA + 5-minute response caching at proxy
+  Monetization:     automated billing per 1,000 calls above included tier
+  Developer portal: interactive OpenAPI docs, sample code, self-service keys
+  Analytics:        top partners, p95 latency, error ratios, endpoint demand
 ```
 
-### Semana de lançamento
 
-Um app agrícola se cadastra no portal do desenvolvedor, obtém uma chave gratuita e testa a API em uma tarde. Uma grande companhia aérea passa para o plano premium. Quando um raspador começa a chamar 500 vezes por segundo com uma chave gratuita, o spike arrest o bloqueia e o banco de dados de previsões nem percebe. O analytics mostra quais endpoints os parceiros mais usam, então a equipe sabe onde investir.
+## Apigee API Management: proxy, tráfego, portal e receita
 
-### O resultado para o negócio
+Uma application programming interface, ou API, descreve como um sistema pode pedir dados ou solicitar uma ação a outro sistema. Por exemplo, uma API de previsão pode receber coordenadas e devolver uma resposta JSON. O contrato deve indicar os campos aceitos, a forma da resposta, os erros possíveis e as condições de acesso. Assim, um parceiro integra a API sem conhecer a estrutura do banco de dados ou a linguagem usada pelo serviço interno.
 
-Previsões que antes eram arquivos enviados por e-mail agora são um produto com receita por uso. Novos parceiros se integram sozinhos. O back-end está protegido, e a empresa sabe exatamente como seus dados são usados.
+Essa separação reduz o acoplamento. A equipe pode trocar o banco, migrar uma aplicação de VMs para Cloud Run ou reorganizar componentes internos sem exigir que cada consumidor refaça a integração. O compromisso é manter compatibilidade com o contrato publicado ou planejar uma versão nova com antecedência.
 
-## Armadilhas comuns
+APIs também transformam capacidades internas em produtos. Uma empresa pode cobrar por chamada, oferecer planos mensais com limites diferentes, dividir receita com um marketplace ou manter uma faixa gratuita para facilitar testes. Parceiros podem incluir previsões dentro de seus próprios aplicativos e alcançar clientes que a empresa de meteorologia não atenderia diretamente. Dentro da organização, equipes reutilizam APIs de identidade, preços e notificações em vez de criar integrações duplicadas.
 
-- **Expor back-ends diretamente aos parceiros.** Coloque uma camada de gestão de APIs na frente para segurança e limites.
-- **Tratar APIs apenas como questão técnica.** APIs são produtos com clientes, preços e roadmaps.
-- **Não ter cotas por consumidor.** O pico de um parceiro pode deixar todos lentos.
-- **Descuidar da experiência do desenvolvedor.** Sem boa documentação e um portal, os parceiros não adotam a API.
-- **Quebrar o contrato.** Mude APIs por versionamento, para que os parceiros existentes continuem funcionando.
+Há três públicos comuns. APIs privadas atendem equipes internas. APIs de parceiros são compartilhadas com fornecedores aprovados sob contrato. APIs públicas permitem que desenvolvedores externos se cadastrem e integrem produtos por conta própria. O nível de exposição muda, mas todos precisam de uma política clara para autenticação, cotas, suporte e ciclo de vida.
 
-## Foco do exame
+## Lançando o produto forecast-api no Apigee
 
-- Definir uma API e explicar como ela separa os consumidores dos sistemas de back-end.
-- Descrever como expor e monetizar APIs públicas cria novas oportunidades de negócio.
-- Descrever o valor de negócio do Apigee: segurança, controle de tráfego, analytics, portal do desenvolvedor e monetização.
+Expor um servidor de backend diretamente pode permitir excesso de chamadas, dificultar a cobrança e obrigar a equipe a administrar credenciais manualmente. O Apigee oferece uma camada de gerenciamento de APIs. Um proxy recebe a solicitação externa, aplica políticas e a encaminha ao serviço correto. O consumidor conhece um contrato estável, enquanto o backend pode permanecer privado.
 
-## Resumo
+| Sem gerenciamento de API | Com Apigee API Management |
+|---|---|
+| O cliente chama o backend diretamente | O proxy protege e abstrai o backend |
+| Picos ilimitados pressionam o banco | Cotas, rate limits, spike arrest e cache controlam o tráfego |
+| Chaves são enviadas manualmente | API keys, OAuth 2.0 e controles de acesso organizam a autenticação |
+| Suporte cadastra cada parceiro | Portal de desenvolvedores oferece documentação e autosserviço |
+| A equipe não sabe quem usa a API | Analytics mostra uso, latência e erros |
+| Cobrança depende de planilhas | Monetização pode associar planos e medição de uso |
 
-- Uma API é um contrato sobre como um software pede dados ou ações a outro sistema.
-- As APIs abrem nova receita, parceiros e ecossistemas, e aceleram a reutilização interna.
-- A gestão de APIs acrescenta segurança, limites, analytics, integração e cobrança.
-- O Apigee é a plataforma de gestão de APIs do Google Cloud, atuando como proxy na frente dos back-ends.
-- A monetização transforma o uso de APIs em receita por meio de planos de tarifas.
+O Apigee também pode mediar formatos e versões. Um proxy pode ajudar a transformar uma resposta XML antiga em JSON ou manter `/v1` e `/v2` em paralelo durante uma migração. Isso não elimina a responsabilidade de desenhar uma API coerente. A equipe ainda precisa documentar mudanças incompatíveis e definir um período para a versão antiga.
+
+## Modelos de monetização e boa experiência para desenvolvedores
+
+No exemplo abaixo, a empresa publica `forecast-api`. Os limites são valores fictícios para ilustrar um modelo de produto, e não uma recomendação de configuração universal.
+
+
+
+Uma startup agrícola pode criar uma chave de sandbox e testar a integração com dados de demonstração. Depois de validar o formato, ela solicita acesso de produção e escolhe um plano adequado. Se uma chave gratuita começar a gerar tráfego incomum, políticas no proxy podem limitar ou interromper o excesso antes que ele chegue ao serviço de previsão. O time acompanha a latência e a taxa de erros para confirmar que os controles protegem o backend sem prejudicar consumidores legítimos.
+
+## Protegendo APIs para aplicativos e agentes de IA
+
+A monetização deve refletir o valor entregue e o custo de operação. Um plano freemium permite que desenvolvedores avaliem a API com uma cota pequena. Um plano por assinatura pode oferecer uma franquia mensal previsível, suporte prioritário ou compromissos de serviço definidos. No modelo pay as you go, o consumidor paga por chamadas além da franquia. Um marketplace pode usar divisão de receita quando a API facilita uma venda realizada por um parceiro.
+
+A documentação é parte do produto. Um portal de desenvolvedores pode reunir especificações OpenAPI, exemplos, instruções de autenticação, chaves de autosserviço e informações de status. Um exemplo executável reduz o tempo necessário para entender a primeira chamada. Mensagens de erro úteis ajudam a distinguir uma solicitação malformada de uma falha temporária do serviço. Essas escolhas reduzem chamados de suporte e ajudam parceiros a chegar à produção.
+
+
+APIs atendem aplicativos móveis, integrações de parceiros e, cada vez mais, agentes de IA. Um agente pode repetir chamadas quando interpreta uma resposta de forma ambígua. Por isso, limites por consumidor, escopos OAuth 2.0, spike arrest e proteção contra ameaças ajudam a conter abuso ou automação descontrolada. Uma chave identifica um consumidor, mas não deve ser tratada como autorização ilimitada. Conceda somente as operações necessárias e monitore o padrão de uso.
+
+Analytics também apoia a resposta a incidentes. Se a latência subir, a equipe pode comparar versões, parceiros e endpoints. Se uma chave for exposta, é possível identificar o padrão associado, revogá-la e emitir uma substituta. Registre como os dados de uso são retidos e quem pode consultá-los, pois métricas e logs também podem revelar informações comerciais.
+
+
+Uma equipe pequena com uma API interna de baixo risco talvez consiga começar com controles próprios da aplicação. Quando há vários consumidores, exigência de autosserviço, planos comerciais, versões em paralelo ou políticas comuns de tráfego, uma plataforma de gerenciamento pode reduzir trabalho repetido. O Apigee não substitui autenticação correta no backend, revisão de código, proteção do banco nem uma política de dados. Ele centraliza controles de API e dá visibilidade sobre o consumo.
+
+Antes de lançar, o product manager e a equipe técnica devem registrar quem pode acessar cada operação, qual cota vale para cada plano, como lidar com falhas e como retirar uma versão antiga. Também devem testar limites e caminhos de erro, além da chamada bem-sucedida. A arquitetura fica mais fácil de operar quando cada consumidor tem uma identidade distinta e o backend não depende de um segredo compartilhado por todos.
+
+## Gerenciando versões e encerramento sem quebrar parceiros
+
+Uma API evolui quando a empresa adiciona campos, altera validações ou remove uma operação. Mudanças compatíveis podem seguir o ciclo normal de revisão e publicação. Uma mudança incompatível precisa de versão clara e prazo de transição. Mantenha `/v1` e `/v2` em paralelo quando necessário, publique exemplos de migração e acompanhe no analytics quais consumidores ainda chamam a versão antiga. Avise parceiros antes de desligar um endpoint e ofereça um ambiente de teste para validar a nova versão.
+:::predict Uma campanha de parceiro envia 10x mais requisições e ameaça derrubar seu banco. Qual recurso do Apigee protege o backend?
+**Controles de tráfego (rate limits, cotas e spike arrest)** no **proxy Apigee**, somados a cache de respostas.
+:::
+
+:::warning Nunca exponha bancos internos diretamente a parceiros
+Coloque sempre o **Apigee** na frente, aplique cotas por consumidor e use versionamento explícito (`/v1`, `/v2`).
+:::
+
+## Conectando o programa de APIs à governança e às métricas do negócio
+
+A liderança precisa acompanhar adoção, disponibilidade e custo por produto. Use métricas como parceiros ativos, chamadas bem-sucedidas, latência e receita por plano. Defina um dono para cada API, uma classificação de dados e uma política de retenção de logs. Uma métrica de chamadas crescente não significa sucesso se muitos consumidores recebem erros ou se o custo do backend cresce mais rápido que a receita.
+## Operando revisões de segurança e o ciclo de vida de parceiros
+
+Antes de conceder uma chave de produção, confirme a identidade do parceiro, o plano, as operações necessárias e o contato para incidentes. Revise mudanças de política antes de publicá-las. Durante a vida da integração, monitore abuso, revogue credenciais expostas e remova acessos que não são mais necessários. Um processo de encerramento deve explicar quando a chave será desativada e onde o parceiro pode consultar a documentação atual.
+:::exam-lens O que o Cloud Digital Leader avalia em cdl-4.3
+Explique como **APIs** geram receita e ecossistemas e liste os pilares do **Apigee API Management**.
+:::

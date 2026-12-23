@@ -1,105 +1,138 @@
 ---
 id: cdl-l-4.2b
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-4.2]
 lang: fr
 title: "Développement d'applications modernes et produits hybrides ou multicloud"
 summary: "Pourquoi les microservices et les services gérés accélèrent la livraison et réduisent les coûts, et quels produits Google Cloud fonctionnent dans des environnements hybrides et multicloud (GKE Enterprise, AlloyDB Omni, BigQuery Omni, Cloud SQL, Looker)."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/learn/what-is-hybrid-cloud
+    title: "What is hybrid cloud? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["hybrid cloud"]
+  - url: https://cloud.google.com/learn/what-is-multicloud
+    title: "What is multicloud? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["multicloud"]
+  - url: https://cloud.google.com/alloydb/omni/docs/overview
+    title: "AlloyDB Omni overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["AlloyDB Omni"]
+  - url: https://cloud.google.com/bigquery/docs/omni-introduction
+    title: "Introduction to BigQuery Omni (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["BigQuery Omni", "AWS", "Azure"]
+  - url: https://cloud.google.com/sql/docs/introduction
+    title: "Cloud SQL overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["MySQL", "PostgreSQL", "SQL Server"]
+  - url: https://cloud.google.com/looker/docs/intro
+    title: "Looker documentation introduction (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["Looker"]
+  - url: https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf
+    title: "Cloud Digital Leader certification exam guide (Google Cloud, launched 2026-08-12)"
+    checked: 2026-11-24
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Une banque veut des versions hebdomadaires et des données localisées
+Une banque européenne met à jour son application bancaire mobile seulement quatre fois par an : chaque grande version bloque les équipes dès qu'un bogue apparaît. Les règles nationales imposent de garder les dossiers clients principaux dans les centres de données du pays. Une activité cartes acquise récemment conserve ses journaux dans un autre cloud public. Le mémo du CTO exige trois résultats : « Publier chaque semaine, conserver les dossiers réglementés dans le pays et analyser les données de tous les clouds sans déplacer de grands fichiers. »
+:::
 
-Une banque européenne publie son application bancaire mobile quatre fois par an. Chaque version est un gros paquet, si bien qu'une petite correction attend des mois, et un seul bogue peut tout bloquer. La banque conserve aussi les données clients essentielles dans ses propres centres de données, en raison d'une règle nationale, et une activité de cartes récemment rachetée stocke ses données chez un autre fournisseur cloud. La note de stratégie du CTO dit : « Livrer chaque semaine, garder les données sensibles là où elles doivent rester, et analyser les données de tous nos environnements sans les recopier. »
+## Comment le développement moderne accélère l'activité
 
-## Ce qu'il faut savoir
+L'ingénierie cloud-native remplace les versions monolithiques fragiles par cinq résultats métier mesurables :
 
-### La valeur métier du développement d'applications modernes
-
-Le guide de l'examen énumère les avantages du développement d'applications modernes. Chacun correspond à un résultat métier.
-
-- **Architectures flexibles comme les microservices** : l'application est découpée en petits services (comptes, paiements, notifications) que les équipes modifient et livrent de façon indépendante. Une correction sur les notifications n'attend plus l'équipe paiements.
-- **Déploiement accéléré grâce aux services gérés** : les équipes utilisent des bases de données gérées, des plateformes serverless et des pipelines CI/CD au lieu de construire et d'exploiter les leurs. Moins de mise en place, des versions plus rapides.
-- **Optimisation des coûts** : payer ce que chaque service utilise, mettre chaque partie à l'échelle séparément, et éviter d'acheter une capacité pour les pics.
-- **Évolutivité et résilience renforcées** : un service très sollicité se met à l'échelle sans mettre à l'échelle toute l'application ; un service en panne n'entraîne pas les autres.
-- **Efficacité opérationnelle améliorée** : l'automatisation, les conteneurs standard et les plateformes gérées réduisent le travail manuel et les erreurs.
-
-| Approche traditionnelle | Approche moderne | Effet métier |
+| Modèle monolithique historique | Approche cloud-native | Gain métier |
 |---|---|---|
-| Une grande version par trimestre | Petites versions fréquentes par service | Mise sur le marché plus rapide |
-| Serveurs et bases exploités en interne | Services gérés et serverless | Moins de travail d'exploitation |
-| Mettre à l'échelle toute l'application pour le pic | Mettre chaque service à l'échelle à la demande | Coût réduit |
-| Une panne arrête tout | Pannes isolées par service | Disponibilité accrue |
+| Grande version trimestrielle | **Microservices** livrés séparément | Mise en marché plus rapide et rayon d'impact limité |
+| Serveurs et bases autogérés | Services **gérés ou sans serveur** et CI/CD | Les ingénieurs créent des fonctions au lieu d'appliquer des correctifs |
+| Toute l'application mise à l'échelle pour un écran chargé | Seuls les services occupés montent en charge | **Coûts optimisés** et dépenses prévisibles |
+| Un bogue fait tomber tout le portail | Isolement entre services | **Évolutivité et résilience** accrues |
+| Listes de contrôle manuelles | Conteneurs standard et pipelines automatisés | **Efficacité opérationnelle** améliorée |
 
-### Pourquoi les produits hybrides et multicloud comptent
+Séparer l'application bancaire en `accounts`, `payments` et `notifications` permet de publier en quelques minutes un changement mineur de notification, sans refaire les tests complets des paiements.
 
-Beaucoup d'organisations ne peuvent pas tout placer dans un seul cloud public. Des règles peuvent exiger que certaines données restent sur site. Des fusions apportent d'autres clouds. Certaines équipes préfèrent un service d'un autre fournisseur. Google Cloud propose des produits conçus pour fonctionner dans ces environnements, si bien que l'organisation peut utiliser un même ensemble d'outils et de compétences partout.
+## Produits Google Cloud pour le mode hybride et multicloud
 
-### Produits cités par l'examen
+Les règles, acquisitions et systèmes historiques obligent la plupart des grandes entreprises à exploiter plusieurs environnements durant des années. Google Cloud propose des services qui unifient l'exploitation, les bases et les analyses entre site local et clouds publics :
 
-- **GKE Enterprise** : étend GKE pour que les organisations gèrent de façon cohérente leurs clusters Kubernetes sur Google Cloud, sur site et chez d'autres clouds, avec une politique, une sécurité et une gestion de flotte centralisées. La banque peut exécuter les mêmes services conteneurisés dans son centre de données et sur Google Cloud.
-- **AlloyDB Omni** : une édition téléchargeable d'AlloyDB, compatible PostgreSQL, qui fonctionne partout : sur site, en périphérie, chez d'autres clouds ou sur un ordinateur portable. Il convient à un PostgreSQL évolutif et très performant qui doit tourner sur site pour des raisons réglementaires ou de souveraineté des données. La base de données clients essentielle de la banque peut l'utiliser dans son propre centre de données.
-- **BigQuery Omni** : permet d'utiliser BigQuery pour analyser des données stockées dans Amazon S3 ou Azure Blob Storage, sans les déplacer d'abord vers Google Cloud. Les données de l'activité cartes restent chez leur fournisseur actuel, et les analystes les interrogent avec le même SQL BigQuery.
-- **Cloud SQL** : MySQL, PostgreSQL et SQL Server gérés. Comme il exécute des moteurs standard, les applications et les données peuvent se déplacer entre environnements, et les applications des configurations hybrides peuvent s'y connecter par une connectivité privée.
-- **Looker** : se connecte à de nombreuses bases SQL et à de nombreux entrepôts, sur Google Cloud comme chez d'autres clouds, et place par-dessus un seul modèle sémantique gouverné. Les utilisateurs métier voient des indicateurs cohérents, quel que soit l'emplacement des données.
-
-| Produit | Fonctionne sur | Usage métier |
+| Produit | Environnements pris en charge | Valeur métier principale |
 |---|---|---|
-| GKE Enterprise | Google Cloud, sur site, autres clouds | Une seule façon d'exécuter et de gouverner les conteneurs partout |
-| AlloyDB Omni | Partout où vous pouvez l'exécuter | Performance PostgreSQL là où les données doivent rester |
-| BigQuery Omni | Stockage AWS et Azure | Analyser les données en place entre clouds |
-| Cloud SQL | Moteurs standard, connectivité hybride | Bases relationnelles gérées portables |
-| Looker | De nombreuses bases et clouds | Un seul ensemble d'indicateurs gouvernés pour toutes les sources |
+| **GKE Enterprise** | Google Cloud, sur site, AWS et Azure | Parc Kubernetes cohérent, politique, sécurité et exploitation centralisées |
+| **AlloyDB Omni** | Site local, périphérie, autres clouds et ordinateurs | Performances compatibles PostgreSQL où les données doivent rester |
+| **BigQuery Omni** | **Amazon S3** et **Azure Blob Storage** | Interroger les données multicloud sur place en SQL BigQuery, sans copie massive |
+| **Cloud SQL** | Google Cloud géré et connectivité hybride | Moteurs MySQL, PostgreSQL et SQL Server portables |
+| **Looker** | BigQuery, AlloyDB, Snowflake, AWS, Azure et autres | Une couche sémantique gouvernée pour des indicateurs cohérents |
 
-### Les conteneurs comme unité portable
+Les **conteneurs et standards ouverts** rendent cette stratégie durable. Une image OCI peut fonctionner dans GKE Google Cloud, dans un cluster GKE Enterprise au centre national et sur d'autres plateformes Kubernetes. Une équipe plateforme peut appliquer les mêmes règles et réduire l'enfermement propriétaire.
 
-Le travail hybride et multicloud fonctionne le mieux lorsque l'unité applicative est portable. Une image de conteneur construite une seule fois tourne de la même façon sur GKE dans Google Cloud, sur des clusters GKE sur site gérés dans le cadre de GKE Enterprise, et sur Kubernetes dans d'autres environnements. Cela réduit le nombre de façons différentes dont les équipes doivent construire, tester et déployer. Combiné à des standards ouverts comme SQL et PostgreSQL, cela réduit aussi l'enfermement : la banque pourrait déplacer plus tard un service ou une base de données sans la réécrire.
-
-## Comment cela fonctionne en pratique
-
-L'équipe d'architecture du CTO publie une image cible.
+## Architecture cible de la banque européenne
 
 ```text
-Application mobile (microservices sur GKE)
-  accounts-svc       GKE dans Google Cloud   versions hebdomadaires
-  payments-svc       GKE dans Google Cloud   mise à l'échelle le jour de paie
-  notifications-svc  Cloud Run               descente à zéro la nuit
-Données clients essentielles (doivent rester dans le pays, sur site)
-  AlloyDB Omni dans le centre de données de la banque
-  clusters sur site gérés dans la même flotte GKE Enterprise
-Activité cartes (autre fournisseur cloud)
-  les données restent dans son stockage objet
-  BigQuery Omni les interroge sur place
-Reporting
-  modèle Looker sur BigQuery, BigQuery Omni et AlloyDB
-  une seule définition de « client actif » pour toutes les unités
+Services bancaires mobiles, versions indépendantes hebdomadaires :
+  accounts-svc       -> GKE Google Cloud       déploiements CI/CD chaque semaine
+  payments-svc       -> GKE Google Cloud       mise à l'échelle aux jours de paie
+  notifications-svc  -> Cloud Run              mise à zéro la nuit
+
+Base réglementée des clients, conservée dans le pays :
+  AlloyDB Omni dans le centre national
+  Nœuds Kubernetes locaux gérés dans le même parc GKE Enterprise
+
+Activité cartes acquise, données dans un autre cloud public :
+  Journaux bruts conservés dans le stockage objet existant
+  BigQuery Omni interroge les objets dans la région AWS prise en charge
+
+Rapports communs de direction :
+  Modèle sémantique Looker sur BigQuery, BigQuery Omni et AlloyDB Omni
+  Définition canonique d'« actif » pour toutes les unités
 ```
 
-### Ce qui change pour la banque
+Une équipe plateforme centrale qui exploite GKE Enterprise et les garde-fous CI/CD partagés permet aux équipes produit de publier chaque semaine sans maîtriser séparément trois chaînes d'outils cloud.
 
-Les versions passent de trimestrielles à hebdomadaires, car chaque service se livre seul. La charge du jour de paie ne met à l'échelle que le service de paiements. Les données sensibles ne quittent jamais le pays, pourtant la même plateforme de conteneurs et les mêmes politiques s'appliquent sur site comme dans le cloud. Les analystes cessent de recopier des fichiers entre clouds ; ils interrogent les données là où elles se trouvent.
+## Gérer les compromis réels du mode hybride et multicloud
 
-### Surveiller la complexité
+La direction souhaite parfois un multicloud sans enfermement. Exploiter les mêmes services de production dans plusieurs clouds entraîne des coûts cachés : audits de sécurité dupliqués, frais de sortie réseau, surface d'attaque plus large et compétences plus difficiles à recruter. Les architectes pragmatiques choisissent un **multicloud ciblé** :
 
-Le travail hybride et multicloud ajoute des tâches de réseau, d'identité et de compétences. La banque finance une équipe plateforme chargée de la flotte GKE Enterprise et des politiques communes, afin que les équipes produit puissent se concentrer sur les fonctionnalités.
+- **Employer la portabilité là où elle est utile** : conteneurs OCI via **GKE Enterprise**, moteurs PostgreSQL avec **Cloud SQL ou AlloyDB Omni**, SQL analytique avec **BigQuery Omni** et modèles d'infrastructure reproductibles. Évitez les intégrations propriétaires inutiles.
+- **Garder le calcul près des grands volumes** : ne transférez pas 50 To chaque nuit entre clouds pour un seul rapport. **BigQuery Omni** interroge directement des données dans AWS S3 et Azure Blob Storage dans leurs régions d'origine. Il peut sélectionner et agréger les lignes avant de retourner le résultat. Les limites et frais diffèrent selon que l'on retourne des résultats ou transfère les données. Vérifiez région et coût des requêtes.
+- **Unifier gouvernance et indicateurs** : centralisez les définitions BI dans **Looker** pour que les directeurs et filiales partagent les mêmes mesures de client actif, attrition et marge brute.
+- **Investir dans l'ingénierie plateforme** : une petite équipe centrale entretient les modèles de conteneur, vérifications CI/CD et politiques de parc. Les développeurs gardent leur vitesse sans perdre la conformité.
 
-## Pièges courants
+## Moderniser progressivement dans un secteur réglementé
 
-- **Découper en microservices sans automatisation.** De nombreux services ont besoin de CI/CD, de supervision et d'une propriété claire, sans quoi ils vous ralentissent.
-- **Recopier les données entre clouds par habitude.** BigQuery Omni les analyse là où elles vivent.
-- **Croire que les données réglementées ne peuvent pas utiliser de bases modernes.** AlloyDB Omni fonctionne sur site.
-- **Considérer l'hybride comme un chaos provisoire.** Avec des outils cohérents comme GKE Enterprise, il peut constituer une architecture stable.
-- **Oublier la gouvernance entre les sources.** Le modèle sémantique de Looker garde les indicateurs cohérents entre bases et clouds.
+Les banques, assureurs et hôpitaux ne passent pas à des livraisons hebdomadaires du jour au lendemain. Commencez par un service client non central, comme les notifications mobiles ou le dépôt de documents, sur **Cloud Run** ou **GKE**. Reliez-le par API aux bases nationales historiques, comme **AlloyDB Omni**, et prouvez les tests automatisés, l'observabilité et le retour arrière. Après validation de stabilité par le risque et les régulateurs, migrez progressivement les domaines principaux sans risquer une panne bancaire de plusieurs jours ni une infraction.
 
-## Points clés de l'examen
+## Appliquer des contrôles de sécurité, réseau et coût cohérents
 
-- Décrire la valeur métier du développement d'applications modernes : microservices, services gérés, coût, mise à l'échelle, résilience et efficacité.
-- Reconnaître GKE Enterprise, AlloyDB Omni, BigQuery Omni, Cloud SQL et Looker comme des produits pour les usages hybrides et multicloud.
-- Associer une exigence hybride ou multicloud au bon produit.
+Un environnement hybride et multicloud demande une normalisation intentionnelle :
 
-## Résumé
+- **Fédération d'identité unifiée** : associer le répertoire d'entreprise à Cloud IAM, aux clusters nationaux et aux comptes acquis afin qu'un départ retire rapidement tous les accès.
+- **Observabilité standard** : agréger les métriques, journaux et alertes SLO de **GKE Enterprise**, **AlloyDB Omni** et **Cloud Run** dans des tableaux communs.
+- **Visibilité FinOps entre clouds** : étiqueter les ressources avec `owner`, `environment` et `cost-center` chez chaque fournisseur afin que la finance mesure les coûts unitaires totaux.
 
-- Les microservices et les services gérés accélèrent les versions et réduisent le travail d'exploitation.
-- Chaque service se met à l'échelle et tombe en panne séparément, ce qui réduit les coûts et améliore la disponibilité.
-- GKE Enterprise gère Kubernetes de façon cohérente entre les environnements.
-- AlloyDB Omni fait tourner AlloyDB, compatible PostgreSQL, partout.
-- BigQuery Omni analyse les données d'AWS et d'Azure sans les déplacer.
-- Looker offre une vue unique et gouvernée sur de nombreuses sources de données.
+Une stratégie plateforme standardisée transforme la complexité d'acquisition en agilité durable.
+
+## Préparer les équipes au multicloud et aux microservices
+
+Les choix techniques ne réussissent qu'avec un mode opératoire clair. Avant d'ouvrir **GKE Enterprise**, **AlloyDB Omni** ou **BigQuery Omni**, désignez une petite équipe plateforme responsable des modèles CI/CD, règles de base, mises à niveau et procédures de connectivité. Les équipes produit consomment alors des environnements en libre-service sans recréer réseau, fédération d'identité ou journaux de conformité pour chaque version.
+
+Des revues d'architecture trimestrielles vérifient les étiquettes de résidence, les frais de sortie et les définitions Looker à mesure que l'organisation évolue. La portabilité doit continuer à offrir des délais prévisibles sans perdre le contrôle financier et de sécurité.
+
+:::predict Une analyste veut copier chaque nuit 40 To de journaux de cartes depuis Amazon S3 vers Google Cloud pour exécuter des rapports SQL mensuels. Quel produit évite ce transfert ?
+**BigQuery Omni.** Il exécute des requêtes SQL BigQuery **directement sur les données dans AWS S3 ou Azure Blob Storage**, sans copie nocturne. Budgétez séparément le calcul des requêtes et tout transfert inter-cloud que l'équipe configure.
+:::
+
+:::warning Ne découpez pas un monolithe sans CI/CD ni observabilité
+Passer à vingt services sans pipeline automatisé, journaux centralisés et responsabilités d'équipe multiplie les frictions. Mettez en place automatisation et responsabilité plateforme en même temps que le découpage.
+:::
+
+:::exam-lens Ce que l'examen Cloud Digital Leader évalue sur cdl-4.2b
+Reliez **microservices**, **services gérés** et **automatisation** à la rapidité, au coût, à la résilience et à l'efficacité. Associez **GKE Enterprise** au Kubernetes multicloud unifié, **AlloyDB Omni** aux performances PostgreSQL sur plusieurs environnements, **BigQuery Omni** aux requêtes sur S3 et Azure sur place, **Cloud SQL** aux moteurs portables et **Looker** à la couche sémantique partagée.
+:::

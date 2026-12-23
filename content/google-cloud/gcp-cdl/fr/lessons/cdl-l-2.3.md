@@ -1,117 +1,153 @@
 ---
 id: cdl-l-2.3
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.3]
 lang: fr
 title: "Analytique intelligente et streaming : Looker, BigQuery, Pub/Sub, Dataflow et Managed Service for Apache Spark"
 summary: "Comment Looker apporte des données gouvernées à chaque équipe, pourquoi l'analytique en streaming temps réel compte, et quels produits Google Cloud construisent des pipelines de données modernes."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/looker/docs/intro
+    title: "Looker documentation introduction (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["Looker", "LookML"]
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["data warehouse"]
+  - url: https://cloud.google.com/pubsub/docs/overview
+    title: "What is Pub/Sub? (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Pub/Sub", "asynchronous"]
+  - url: https://cloud.google.com/dataflow/docs/overview
+    title: "Dataflow overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Apache Beam", "streaming"]
+  - url: https://cloud.google.com/dataproc/docs/concepts/overview
+    title: "Managed Service for Apache Spark on clusters overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["managed service for apache spark"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Retard de tarification et trois semaines d'attente BI
+Une plateforme de covoiturage reçoit des plaintes le vendredi soir : les conducteurs poursuivent des zones de forte demande qui ont disparu depuis des heures, car les tableaux de bord ne sont recalculés qu'une fois par nuit à partir de l'export de la veille. En parallèle, les responsables régionaux demandent des tableurs ponctuels à l'équipe centrale de données, qui a trois semaines de retard. La direction des opérations regroupe les problèmes : « Fournissez des indicateurs de demande en direct en quelques minutes et laissez les responsables métier répondre à leurs questions sans compromettre la cohérence des mesures. »
+:::
 
-Une entreprise de VTC constate des erreurs de tarification dynamique le vendredi soir. Les chauffeurs se plaignent que l'application affichait une forte demande dans un quartier alors que les passagers se trouvaient en réalité dans un autre. La cause est simple : les rapports de demande sont construits une fois par nuit à partir des données de la veille. Pendant ce temps, les responsables de chaque ville envoient des courriels à l'équipe data pour obtenir des tableaux sur mesure, et cette équipe a un retard de trois semaines. Le directeur des opérations écrit au directeur des données : « Nous avons besoin de données de demande en direct, et les responsables de ville doivent répondre à leurs propres questions. »
+## Looker et l'analyse en libre-service gouvernée
 
-Deux idées résolvent ce problème : l'**analytique en streaming** pour les données en direct, et la **business intelligence (BI)** que chacun peut utiliser en toute sécurité.
+**Looker** est la plateforme moderne d'informatique décisionnelle (BI) et de données de Google Cloud. Sa base distinctive est une **couche sémantique** centralisée, définie en **LookML**. Les ingénieurs de données déclarent une fois les définitions métier de référence, comme les formules de « conducteur actif », « trajet terminé » ou « revenu net ». Looker génère ensuite dynamiquement du SQL sur les données en direct.
 
-## Ce qu'il faut savoir
+Cette approche **démocratise les données** en sécurité. Des responsables non techniques explorent des filtres par ville et programment des alertes sans écrire de SQL ni envoyer un courriel à un analyste. Toutes les équipes voient pourtant les mêmes chiffres, car chaque graphique utilise le même modèle LookML gouverné. Associé directement à **BigQuery**, Looker interroge les tables récentes de l'entrepôt sans disperser des exports CSV périmés sur les ordinateurs. Trois capacités métier en découlent :
 
-### Looker et la démocratisation des données
+- **Tableaux en temps réel** : visibilité des indicateurs opérationnels et de direction à mesure que les événements arrivent.
+- **Exploration en libre-service gouvernée** : les unités métier font leurs analyses tout en partageant une seule source de vérité.
+- **Intégration aux flux de travail** : alertes automatiques par seuil vers Slack, courriel ou webhook, briefings PDF planifiés et analyses intégrées à des portails client.
 
-**Looker** est la plateforme de business intelligence de Google Cloud. Son idée centrale est une **couche sémantique**, écrite dans un langage de modélisation appelé **LookML**. Les experts des données définissent une fois les indicateurs métier, comme « passager actif » ou « course terminée », et Looker génère le SQL pour chaque question.
+## Traitement par lots et pipelines en flux continu
 
-Démocratiser les données signifie que davantage de personnes peuvent explorer et utiliser les données sans écrire de SQL ni attendre l'équipe data. Looker le permet tout en gardant tout le monde sur les mêmes définitions. Un responsable de ville filtre les courses par quartier et par heure ; le chiffre correspond à ce que voit la finance, car les deux utilisent le même modèle.
+Le **traitement par lots** accumule des transactions et les transforme périodiquement, par exemple chaque heure ou nuit. Il convient aux clôtures comptables mensuelles, résumés de paie et grands réentraînements ML planifiés. L'**analyse en flux continu** traite les événements sans interruption, dès qu'ils arrivent. Elle est importante quand la valeur d'une observation diminue rapidement :
 
-### BigQuery plus Looker
+- Tarification dynamique et équilibre offre-demande en covoiturage ou commerce électronique.
+- Blocage d'une fraude de carte avant le règlement.
+- Maintenance prédictive à partir de capteurs industriels et données de flotte.
+- Personnalisation dans l'application pendant qu'un client consulte son panier.
 
-Looker interroge les données là où elles se trouvent : avec BigQuery, il lit directement l'entrepôt au lieu de copier des extraits. Le guide de l'examen met en avant trois apports :
+La question d'architecture est simple : **combien de temps la réponse à cette question garde-t-elle sa valeur ?** Si quelques minutes comptent, traitez en flux. Si le lendemain suffit, le traitement par lots coûte souvent moins cher à exploiter.
 
-- **Rapports et tableaux de bord en temps réel** sur des données fraîches dans BigQuery.
-- **Exploration en libre-service** pour les utilisateurs métier, sur des indicateurs gouvernés.
-- **Intégration des données dans les flux de travail**, comme des envois planifiés, des alertes lorsqu'un indicateur franchit un seuil, ou l'intégration d'informations dans d'autres applications.
-
-### Pourquoi le streaming temps réel compte
-
-Le traitement par lots collecte les données puis les traite plus tard, par exemple chaque nuit. Le **streaming** traite les événements en continu, au fur et à mesure de leur arrivée. De nombreuses décisions perdent de la valeur à chaque minute de retard :
-
-- La tarification et l'équilibrage de la demande dans le VTC ou le commerce de détail.
-- La détection de fraude sur les paiements par carte.
-- La surveillance des machines et des capteurs pour prévenir les pannes.
-- La personnalisation d'une offre pendant que le client est encore dans l'application.
-
-L'analytique temps réel permet à une entreprise de réagir tant que l'événement compte encore.
-
-### Produits qui modernisent les pipelines de données
-
-- **Pub/Sub** est un service de messagerie asynchrone et évolutif. Les producteurs (comme l'application des passagers) publient des messages d'événements dans un topic ; les abonnés les reçoivent. Il découple les systèmes : l'application n'attend pas le traitement en aval, et il absorbe les pics de charge.
-- **Dataflow** est un service entièrement géré de traitement de données en flux et par lots, fondé sur le modèle open source **Apache Beam**. Il nettoie, enrichit, agrège et fenêtre les événements, puis écrit les résultats dans des stockages comme BigQuery. Il adapte automatiquement le nombre de workers.
-- **Managed Service for Apache Spark** exécute Apache Spark et des outils open source associés (comme Hadoop) sous forme de service géré. Il convient aux équipes qui ont déjà des tâches Spark et veulent les migrer sans les réécrire, ou qui ont besoin de l'écosystème Spark pour le traitement de données et le machine learning. (Ce service s'appelait auparavant Dataproc.)
-- **BigQuery** stocke et analyse les résultats, y compris les données diffusées en continu.
-
-| Produit | Rôle dans le pipeline | À choisir quand |
+| Produit de pipeline | Rôle principal | Quand le choisir |
 |---|---|---|
-| Pub/Sub | Ingérer et livrer des messages d'événements | De nombreux producteurs envoient des événements ; vous avez besoin de découplage |
-| Dataflow | Traiter des flux et des lots (Apache Beam) | Vous avez besoin d'une transformation gérée et auto-adaptative |
-| Managed Service for Apache Spark | Exécuter des charges Spark et Hadoop | Code Spark existant ou compétences Spark |
-| BigQuery | Stocker et analyser | Analyse SQL sur de grands volumes de données fraîches |
-| Looker | Modéliser, visualiser, partager | BI en libre-service gouvernée et tableaux de bord |
+| **Pub/Sub** | Ingestion et messagerie asynchrones et évolutives | Découpler de nombreux producteurs des consommateurs |
+| **Dataflow** | Traitement par lots et flux Apache Beam entièrement géré et à mise à l'échelle automatique | Transformations unifiées sans gestion de cluster |
+| **Managed Service for Apache Spark** | Écosystème Apache Spark et Hadoop géré | Migrer du code Spark ou préserver ces compétences |
+| **BigQuery** | Entrepôt de données d'entreprise sans serveur | Stocker et interroger en SQL de grands jeux récents |
+| **Looker** | Couche sémantique BI gouvernée, tableaux et alertes | Rapports en libre-service aux définitions partagées |
 
-### Lots et streaming côte à côte
-
-Le streaming ne remplace pas le traitement par lots partout. Les rapports financiers mensuels, les synthèses fiscales annuelles et l'entraînement de grands modèles peuvent se faire par lots, car personne n'a besoin de la réponse en quelques secondes, et les tâches par lots coûtent souvent moins cher. Une bonne conception pose une question par cas d'usage : à quelle vitesse la valeur de cette réponse diminue-t-elle ? Si la réponse est « en quelques minutes », diffusez en streaming. Si elle peut attendre demain, le traitement par lots suffit. Dataflow aide ici, car le même modèle de pipeline Apache Beam fonctionne dans les deux modes, si bien qu'une équipe n'a pas à apprendre deux outils.
-
-### Qui utilise quoi
-
-Les ingénieurs données construisent et exploitent les pipelines avec Pub/Sub, Dataflow et Managed Service for Apache Spark. Les analystes et les modélisateurs de données écrivent le LookML qui définit les indicateurs partagés. Les utilisateurs métier ouvrent les tableaux de bord et les explorations Looker, configurent des alertes et planifient des rapports. Les dirigeants voient les mêmes chiffres lors de leur revue hebdomadaire. Chaque groupe travaille à son propre niveau, et tous lisent les mêmes données gouvernées dans BigQuery. C'est ce que l'examen entend par une analytique intelligente qui crée de la valeur pour l'ensemble de l'entreprise.
-
-## Comment cela fonctionne en pratique
-
-L'équipe data conçoit un pipeline de demande en direct.
-
-```text
-Appli passager / appli chauffeur
-   | événements trip_requested, driver_location
-   v
-Topic Pub/Sub : ride-events
-   v
-Job de streaming Dataflow
-   + supprimer les événements mal formés
-   + associer le GPS à un quartier
-   + compter les demandes et les chauffeurs libres par quartier, fenêtres de 1 minute
-   v
-Table BigQuery : demand_by_district (mise à jour chaque minute)
-   v
-Looker
-   + modèle LookML : « demandes ouvertes », « chauffeurs disponibles », « ratio de demande »
-   + tableau de bord par ville, actualisation automatique
-   + alerte : ratio de demande > 2,0 pendant 5 minutes -> notifier les opérations de la ville
+```oca-walkthrough
+{
+  "id": "cdl-2-3-streaming-pipeline-flow",
+  "mode": "flow",
+  "title": "Pipeline d'analyse temps réel du covoiturage",
+  "caption": "Suivez les trajets en direct depuis les applications mobiles vers l'ingestion asynchrone, la transformation en flux, l'entrepôt sans serveur et la BI gouvernée.",
+  "trademark": "Pipeline illustratif d'analyse intelligente Google Cloud. Google Cloud, Pub/Sub, Dataflow, BigQuery et Looker sont des marques de Google LLC. OpenCert Academy n'est pas affiliée à Google.",
+  "nodes": [
+    { "id": "pubsub", "label": "Pub/Sub (ingestion)" },
+    { "id": "dataflow", "label": "Dataflow (transformation)" },
+    { "id": "bq", "label": "BigQuery (analyse)" },
+    { "id": "looker", "label": "Looker (activation BI)" }
+  ],
+  "steps": [
+    {
+      "label": "1. Capture asynchrone des événements",
+      "note": "Les applications des conducteurs et passagers publient les événements trip_requested et GPS dans un sujet Pub/Sub. Elles n'attendent pas les analyses suivantes.",
+      "activeNodes": ["pubsub"],
+      "badge": "Découplage"
+    },
+    {
+      "label": "2. Traitement par fenêtres du flux",
+      "note": "Dataflow (Apache Beam) filtre les événements mal formés, associe les coordonnées aux quartiers et agrège automatiquement des fenêtres offre-demande d'une minute.",
+      "activeNodes": ["pubsub", "dataflow"],
+      "activeEdge": "pubsub->dataflow",
+      "badge": "Mise à l'échelle automatique"
+    },
+    {
+      "label": "3. Chargement continu dans l'entrepôt",
+      "note": "Les agrégats propres par quartier et par minute arrivent directement dans les tables BigQuery, prêts à être interrogés en SQL avec l'historique des trajets.",
+      "activeNodes": ["dataflow", "bq"],
+      "activeEdge": "dataflow->bq",
+      "badge": "Données récentes"
+    },
+    {
+      "label": "4. BI et alertes en libre-service",
+      "note": "Looker interroge BigQuery à l'aide des mesures LookML. Les tableaux des opérations urbaines s'actualisent et déclenchent une alerte si le ratio de demande dépasse 2,0.",
+      "activeNodes": ["bq", "looker"],
+      "activeEdge": "bq->looker",
+      "badge": "LookML"
+    }
+  ]
+}
 ```
 
-### Ce qui change pour l'entreprise
+## Préserver Spark tout en ajoutant les flux
 
-La tarification dynamique utilise désormais des données vieilles d'une minute, au lieu de celles de la veille. Les responsables de ville ouvrent leur propre tableau de bord Looker et filtrent par quartier et par heure. L'arriéré de l'équipe data diminue, car chacun répond à ses propres questions avec des définitions partagées.
+Tous les travaux analytiques ne demandent pas une réécriture sur Apache Beam. Si l'entreprise hérite d'un travail Apache Spark hebdomadaire qui calcule la note des conducteurs, le déplacer vers **Managed Service for Apache Spark** conserve les compétences de l'équipe et les bibliothèques open source. Google Cloud prend en charge le provisionnement, la mise à l'échelle et la maintenance des clusters.
 
-### Où s'intègre Spark
+## Qui exploite chaque couche d'une équipe analytique moderne
 
-L'entreprise dispose aussi d'une ancienne tâche Spark qui calcule chaque semaine les notes des chauffeurs. La réécrire n'est pas une priorité : elle passe donc telle quelle sur Managed Service for Apache Spark, en lisant et en écrivant des tables BigQuery. La compatibilité open source protège l'investissement.
+Des responsabilités claires gardent la plateforme de flux utile après son lancement. Les **ingénieurs de données** maintiennent les sujets Pub/Sub, les travaux Dataflow et Spark. Les **ingénieurs analytiques** créent les définitions LookML et les versionnent dans Git. Les **analystes métier et responsables urbains** explorent les tableaux gouvernés et déclenchent des alertes. Les **dirigeants** examinent les mêmes indicateurs validés lors des réunions de planification hebdomadaires.
 
-## Pièges courants
+## Pourquoi Apache Beam et SQL ouverts préservent l'agilité
 
-- **Réduire la BI à des graphiques.** La valeur de Looker tient aux indicateurs partagés et gouvernés et à l'intégration dans les flux de travail, pas seulement aux visuels.
-- **Utiliser le traitement par lots quand les minutes comptent.** Si la décision expire vite, utilisez le streaming.
-- **Confondre Pub/Sub et traitement.** Pub/Sub déplace les messages ; Dataflow les transforme.
-- **Réécrire des tâches Spark qui fonctionnent sans raison.** Managed Service for Apache Spark les exécute telles quelles.
-- **Copier les données dans de nombreux extraits.** Interroger BigQuery directement évite les copies obsolètes et contradictoires.
+**Dataflow**, fondé sur l'open source **Apache Beam**, apporte de la portabilité. Les équipes apprennent un seul modèle de programmation pour le **traitement par lots et en flux**. Elles évitent des pipelines parallèles qui calculent différemment les arrondis ou les fuseaux horaires. Le **fenêtrage** regroupe les événements en fenêtres d'une minute, cinq minutes ou une heure, même si un téléphone perd temporairement le réseau et envoie des événements retardés plusieurs minutes plus tard.
 
-## Points clés de l'examen
+De même, interroger **BigQuery** depuis **Looker** évite les exports de bureau périmés copiés sur des lecteurs partagés ou dans les courriels. Quand le marketing, la finance et les opérations consultent la même couche sémantique **LookML**, la discussion passe de « quel tableur est juste ? » à « comment mieux couvrir les conducteurs le vendredi soir ? »
 
-- Expliquer comment Looker démocratise les données grâce à un modèle sémantique partagé.
-- Décrire la valeur de Looker sur BigQuery : tableaux de bord temps réel, libre-service et intégration des flux de travail.
-- Expliquer pourquoi l'analytique en streaming compte pour les décisions sensibles au temps.
-- Associer Pub/Sub, Dataflow et Managed Service for Apache Spark à leur rôle dans le pipeline.
+## Surveiller le coût et la fraîcheur des analyses
 
-## Résumé
+Les pipelines temps réel fonctionnent en continu ; la maîtrise des coûts est donc essentielle. Configurez les alertes **Cloud Monitoring** sur l'ancienneté des messages Pub/Sub, les limites de mise à l'échelle des workers Dataflow et l'usage des slots ou octets BigQuery. Une vague de nouvelles tentatives en amont ne fera ainsi pas grimper silencieusement la facture. Ajustez la fraîcheur au besoin métier : une latence inférieure à la seconde se justifie pour bloquer la fraude, tandis que des micro-lots horaires peuvent fournir presque la même information pour des indicateurs de direction à moindre coût.
 
-- Looker donne à chacun un accès gouverné aux données grâce aux modèles LookML.
-- Looker sur BigQuery fournit des tableaux de bord frais, des alertes et des informations intégrées.
-- Le streaming traite les événements au moment où ils arrivent ; le traitement par lots les traite plus tard.
-- Pub/Sub ingère les événements, Dataflow les traite, BigQuery les stocke et les analyse.
-- Managed Service for Apache Spark exécute les charges Spark et Hadoop existantes.
+Documentez enfin les **contrats de données** entre producteurs et consommateurs analytiques : convenez des noms de champs JSON, types et valeurs nulles avant de publier une version de l'application. Les mises à jour mobiles ne casseront pas silencieusement les analyseurs Dataflow ou tableaux Looker pendant une période de pointe.
+
+## Relier les observations de flux aux opérations
+
+La valeur métier arrive quand les tableaux ne dépendent plus d'un rafraîchissement manuel. Avec **Looker** relié aux tables **BigQuery** actualisées, les responsables intègrent des alertes dans les canaux d'incident, déclenchent des ajustements de prix par webhook et envoient le lundi des tableaux de bord adaptés au mobile aux directeurs régionaux. Les sujets de rejet Pub/Sub et les règles de nouvelle tentative Dataflow empêchent les messages mal formés de faire tomber le pipeline. Ils sont dirigés vers une file d'inspection pendant que les trajets valides continuent.
+
+## Équilibrer gouvernance et latence quand l'équipe grandit
+
+Quand davantage d'équipes utilisent les tableaux **Looker** et jeux de flux, attribuez des **SLA de pipeline** : fraîcheur attendue, par exemple une minute pour les hausses de demande et 24 heures pour les synthèses comptables mensuelles, délai de notification des changements de schéma et contacts d'escalade. Documenter les responsabilités et tester la reprise chaque trimestre garde l'analyse fiable pendant les fêtes et les changements imprévus des applications mobiles. Suivez chaque mois latence, erreurs et coût des requêtes pour maintenir vitesse et économie.
+
+:::predict Une responsable produit propose de stocker uniquement dans BigQuery les positions brutes des conducteurs, sans Pub/Sub ni Dataflow. Pourquoi Pub/Sub et Dataflow sont-ils plus adaptés ?
+**Pub/Sub découple les producteurs des pointes d'analyse** pour que les applications mobiles ne perdent pas de demandes lors d'un concert. **Dataflow** valide, enrichit et agrège les événements pendant leur transit avant d'écrire des résumés propres par minute dans **BigQuery**.
+:::
+
+:::warning Ne créez pas de copies de tableurs et ne confondez pas Pub/Sub avec le traitement
+**Pub/Sub** transporte et met en attente les messages de façon fiable. Il ne fait pas les jointures, fenêtres ou nettoyages de schéma, qui relèvent de **Dataflow**. Exporter aussi des tables BigQuery vers de nombreux fichiers de bureau recrée des indicateurs contradictoires.
+:::
+
+:::exam-lens Ce que l'examen Cloud Digital Leader évalue sur cdl-2.3
+Expliquez comment **Looker** et **LookML** ouvrent l'accès aux données gouvernées sans divergence des mesures. Comparez **lots et flux** et associez **Pub/Sub** à la messagerie et ingestion, **Dataflow** au traitement Apache Beam, **Managed Service for Apache Spark** aux charges Spark et Hadoop, **BigQuery** à l'entrepôt, et **Looker** à la BI.
+:::

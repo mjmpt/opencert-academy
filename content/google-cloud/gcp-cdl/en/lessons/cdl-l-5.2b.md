@@ -46,108 +46,100 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Regulatory and DPO questions before moving a German insurer
+A German insurance company prepares to migrate its policy-administration platform to Google Cloud. Works council members, the Data Protection Officer (DPO), and financial regulators each raise concrete requirements: private high-bandwidth links back to headquarters, DDoS and web-attack shielding for the public portal, VPN-less remote access for claims adjusters, strict EU data boundaries, and verifiable proof that Google honors its published security commitments.
+:::
 
-An insurance company in Germany is moving its policy administration system to Google Cloud. The works council, the data protection officer and the regulator each have questions. The network team must connect the head office datacenter. The web team must protect the customer portal from attacks. Claims adjusters working from home need access to an internal app without a clunky VPN. And the data protection officer asks: "How do we know Google does what it says, and can we keep our data in the EU?"
+## Network security and hybrid connectivity products
 
-## What you need to know
+Google Cloud pairs software-defined isolation with specialized edge and identity defenses:
 
-### Network security products
+| Business requirement | Google Cloud product | Key operational trait |
+|---|---|---|
+| Isolated private cloud network | **Cloud VPC** | Global software-defined network with regional subnets |
+| Allow/deny traffic by IP, port, tag | **VPC Firewall rules / policies** | Default-deny ingress; stateful least-privilege filtering |
+| Encrypted office link over internet | **Cloud VPN** | **IPsec** tunnel; rapid setup, moderate bandwidth |
+| Private high-bandwidth datacenter link | **Cloud Interconnect** | **Dedicated** (direct physical) or **Partner** (carrier); skips public internet |
+| Stop DDoS and SQLi/XSS at edge | **Cloud Armor** | Global DDoS protection + **WAF** behind load balancers |
+| Zero-trust internal app access | **Identity-Aware Proxy (IAP)** | Checks identity and device context; replaces broad VPNs |
+| Automated TLS lifecycle | **Certificate Manager** | Provisions and renews HTTPS certificates automatically |
 
-- **Cloud VPC (Virtual Private Cloud)**: a private, software-defined network for your Google Cloud resources. VPC networks are global, with subnets in the regions you choose. Resources talk over internal IP addresses without going over the internet.
-- **Firewalls**: VPC firewall rules and policies allow or deny traffic to and from resources based on IP ranges, protocols, ports, tags and service accounts. Default-deny for incoming traffic, with only needed ports opened, follows least privilege.
-- **Cloud VPN**: securely extends your on-premises network to your VPC network through an encrypted **IPsec** tunnel over the internet. Quick to set up, good for moderate bandwidth.
-- **Cloud Interconnect**: a private, high-bandwidth connection between your network and Google's that does not go over the public internet. **Dedicated Interconnect** is a direct physical link in a colocation facility; **Partner Interconnect** connects through a supported service provider.
-- **Cloud Armor**: protects internet-facing applications behind Google's load balancers against **DDoS** attacks and, as a **web application firewall (WAF)**, against common web attacks such as SQL injection and cross-site scripting.
-- **Identity-Aware Proxy (IAP)**: controls access to applications and VMs based on user identity and context, instead of network location. A zero-trust way to reach internal apps without a VPN.
-- **Certificate Manager**: obtains, deploys and manages TLS certificates for your services, including automatic renewal, so encrypted connections do not break when a certificate expires.
+Alongside network products sit four core identity and data safeguards: **IAM** (least-privilege access bindings), **Cloud Logging** (immutable audit history), **Sensitive Data Protection** (discovers, classifies, and masks/de-identifies PII), and **Confidential Computing** (protects data actively processed in memory).
 
-| Need | Product |
+## How Google Cloud earns and proves customer trust
+
+Enterprise trust relies on **independent evidence**, never marketing assurances:
+
+| Trust question from DPO / regulator | Google Cloud verification mechanism |
 |---|---|
-| Private network for cloud resources | Cloud VPC |
-| Allow or block traffic by rule | Firewall rules and policies |
-| Encrypted link to the office over the internet | Cloud VPN |
-| Private, high-bandwidth link to a datacenter | Cloud Interconnect |
-| Stop DDoS and web attacks at the edge | Cloud Armor |
-| Reach internal apps by identity, no VPN | Identity-Aware Proxy |
-| Manage and renew TLS certificates | Certificate Manager |
+| Does Google follow rigorous security controls? | **Third-party audits** (ISO/IEC 27001, SOC 1/2/3, PCI DSS) |
+| Where do auditors download signed reports? | **Compliance Reports Manager** inside the Compliance Resource Center |
+| How are government data requests handled? | Published **Transparency Reports** and strict legal-review policies |
+| Can resources stay strictly inside the EU? | **Data residency** boundaries enforced by **Assured Workloads** |
+| Do customers control keys and access? | **Digital sovereignty** controls (customer-managed keys, regional access) |
 
-### Data, identity and visibility products
+**Data residency** specifies *where* data physically resides; **digital sovereignty** spans broader authority over data access, operational personnel, cryptographic keys, and software control.
 
-- **IAM**: who can do what on which resource.
-- **Cloud Logging**: collects, stores and searches logs, including Cloud Audit Logs, for investigation and compliance evidence.
-- **Sensitive Data Protection**: discovers, classifies and de-identifies sensitive data, such as names, tax IDs or health data, for example by masking it in test datasets.
-- **Confidential Computing**: keeps data encrypted while it is being processed.
+## Choosing between Cloud VPN and Cloud Interconnect
 
-### How Google Cloud earns and keeps trust
+Connecting corporate offices or legacy datacenters cleanly into a **Cloud VPC** depends on bandwidth predictability, latency targets, and compliance rules:
 
-Trust is built with evidence, not promises. The exam guide names several mechanisms:
+- **Cloud VPN**: establishes encrypted **IPsec** tunnels traversing the public internet. Ideal for branch offices, rapid proof-of-concept setups, backup failover paths, and moderate variable bandwidth. Lower upfront lead time and zero physical cross-connect hardware required.
+- **Dedicated Interconnect**: provisions direct private physical fiber links (10 Gbps or 100 Gbps) inside a supported colocation facility between your router and Google's network. Traffic never touches the public internet, delivering consistent low latency, high throughput, and reduced egress pricing.
+- **Partner Interconnect**: delivers private high-bandwidth connectivity through an approved telecom carrier partner when your datacenter sits outside Google colocation buildings or requires smaller sub-10 Gbps capacity tiers.
 
-- **Transparency reports**: Google publishes data about government requests for user data and how it responds, and documents its policies for such requests.
-- **Third-party audits**: independent auditors check Google Cloud against standards such as ISO/IEC 27001, SOC 1, SOC 2 and SOC 3, and PCI DSS.
-- **Compliance resources**: the compliance resource center lists certifications and regulations, and customers can download audit reports through the **Compliance Reports Manager**.
-- **Digital sovereignty**: giving customers control over their data, operations and software, for example over who can access data and where keys are held.
-- **Data residency**: choosing the geographic location where data is stored. **Assured Workloads** helps enforce this with data boundaries, for example restricting resources to EU regions, together with access and personnel controls.
+Many regulated enterprises deploy **redundant Partner or Dedicated Interconnect links** as their primary private transport paired with **Cloud VPN** as an inexpensive secondary failover path.
 
-| Trust question | Mechanism |
-|---|---|
-| Does Google follow its own rules? | Third-party audits and certifications |
-| Can we get the evidence? | Compliance Reports Manager |
-| What about government requests? | Transparency reports and published policies |
-| Can our data stay in the EU? | Data residency with regional data boundaries (Assured Workloads) |
-| Do we keep control? | Sovereignty options: key control, access controls |
+## Protecting public apps, internal consoles, and sensitive datasets
 
-## How it works in practice
+Modern perimeter security layers distinct controls matching each threat layer:
 
-The insurer's cloud architect writes the security design.
+- **Cloud Armor** sits directly in front of Google Cloud external load balancers, absorbing volumetric **DDoS** floods at Google's global edge and enforcing **WAF rules** stopping OWASP Top Ten attacks (SQL injection, XSS, remote file inclusion) alongside geographic IP allow/deny lists.
+- **Identity-Aware Proxy (IAP)** enforces **zero-trust access** for internal corporate applications and administrative SSH/RDP consoles. Instead of granting remote staff broad LAN reach over legacy VPNs, IAP verifies identity, group membership, and managed-device compliance on every single session.
+- **Certificate Manager** eliminates outage-causing expired TLS certificates by automating issuance, deployment, rotation, and renewal across load balancers and global regions.
+- **Sensitive Data Protection** scans Cloud Storage, BigQuery, and live API streams to discover personal identifiers (credit card numbers, national IDs, medical numbers) automatically and **de-identify, redact, or tokenize** sensitive fields before loading data into analytics or developer test sandboxes.
+- **Confidential Computing** complements default at-rest and TLS in-transit encryption by isolating **data in use** inside hardware-encrypted CPU memory enclaves during sensitive financial or healthcare processing.
+
+## Building auditor confidence through Assured Workloads and transparency
+
+Regulated boards frequently ask not just *whether* controls work, but *how* to prove compliance to external examiners quickly. **Assured Workloads** wraps selected folders in automated compliance guardrails enforcing regional **data residency**, access transparency controls, and approved cryptographic standards so engineers cannot accidentally deploy non-compliant resources outside approved boundaries. Meanwhile, the **Compliance Reports Manager** lets authorized staff download current third-party **ISO/IEC 27001, SOC 1/2/3, and PCI DSS** audit reports directly on demand, while published **Transparency Reports** document publicly how Google handles legal and government data requests. Together, verifiable controls and open reporting shorten lengthy vendor security questionnaires and accelerate regulated cloud approvals.
+
+## Operationalizing trust checks during ongoing change windows
+
+Compliance is never a one-time checkbox signed at migration launch. Configure automated **Cloud Monitoring** and **Security Command Center** rules alerting immediately whenever a developer adds an overly broad `0.0.0.0/0` VPC firewall rule, disables **Cloud Armor** WAF policies on a public load balancer, or removes **Sensitive Data Protection** scanning templates on test buckets. Pairing **Assured Workloads** preventive guardrails with **quarterly Compliance Reports Manager reviews** ensures both technical reality and signed third-party audit documentation remain completely aligned throughout every product release and regulatory inspection cycle.
+
+Reviewing **Cloud VPN** and **Cloud Interconnect** capacity metrics alongside **Cloud Armor** blocked-traffic dashboards once per quarter keeps hybrid connectivity fast, DDoS defenses tuned, and TLS certificates current across every customer-facing region without surprise outages or audit exceptions.
+
+## Blueprinting the German insurer's landing zone
 
 ```text
-Connectivity
-  head office  -> Partner Interconnect (2 links) to europe-west3
-  branch sites -> Cloud VPN (IPsec) as backup path
-Network
-  one VPC, subnets in europe-west3 and europe-west4
-  firewall: deny all ingress; allow 443 from load balancer ranges only
-Customer portal
-  external Application Load Balancer + Cloud Armor (DDoS, WAF rules)
-  certificates: Certificate Manager, auto renewal
-Adjuster app
-  behind Identity-Aware Proxy; group claims-adjusters; managed devices only
-Data
-  Sensitive Data Protection masks customer data in test projects
-  Cloud Logging keeps audit logs for 1 year
-Compliance
-  Assured Workloads folder with EU data boundary
-  download ISO 27001 and SOC 2 reports from Compliance Reports Manager
+Connectivity:
+  HQ datacenter   -> Partner Interconnect (redundant dual links to europe-west3)
+  Branch offices  -> Cloud VPN (IPsec failover path)
+
+Perimeter & networking:
+  1 global VPC; regional subnets strictly inside europe-west3 and europe-west4
+  Ingress firewall: deny all except HTTPS 443 from load balancer ranges
+  Public portal:    Application Load Balancer + Cloud Armor (DDoS + WAF)
+  TLS certs:        Certificate Manager with automated renewal
+
+Workforce & data:
+  Adjuster app:     Identity-Aware Proxy (managed devices + claims-adjusters group)
+  Non-prod data:    Sensitive Data Protection masks real policyholder PII
+  Audit & EU zone:  Cloud Logging (1-year archive) + Assured Workloads EU boundary
+                    ISO 27001 / SOC 2 reports pulled from Compliance Reports Manager
 ```
 
-### Answering the data protection officer
+Claims adjusters open internal web apps cleanly in their browser with zero VPN client installed, while EU residency boundaries stop engineers from accidentally provisioning a bucket outside Europe.
 
-Data stays in EU regions because the Assured Workloads boundary blocks resources elsewhere. Independent audit reports show that controls are tested. Transparency reports show how Google handles government requests. Audit logs show who accessed what. The regulator receives the same evidence.
+:::predict A bank connects two datacenters needing guaranteed 20 Gbps private throughput that never crosses the public internet. Should they pick Cloud VPN or Cloud Interconnect?
+**Cloud Interconnect** (**Dedicated** or **Partner Interconnect**). **Cloud VPN** encrypts traffic over the public internet using IPsec and targets moderate bandwidth, whereas **Cloud Interconnect** delivers dedicated private high-bandwidth links.
+:::
 
-### Answering the adjusters
+:::warning Network firewalls do not block SQL injection or XSS
+Layer 3/4 **VPC firewall rules** filter IP addresses, ports, and protocols. Protecting public web applications against **DDoS floods and OWASP web attacks** requires **Cloud Armor** (WAF) attached to the external load balancer.
+:::
 
-They open the internal app in a browser. IAP checks their identity and that their device is managed, then lets them in. No VPN client, and the app is never exposed to the open internet.
-
-## Common pitfalls
-
-- **Choosing VPN when the need is a large, private, steady link.** Cloud Interconnect gives higher bandwidth and does not use the public internet.
-- **Using firewall rules to stop web attacks.** Network firewalls filter ports and addresses; Cloud Armor's WAF inspects web requests.
-- **Opening internal apps to the internet or a broad VPN.** IAP gives identity-based access instead.
-- **Letting certificates expire.** Certificate Manager automates renewal.
-- **Confusing data residency with sovereignty.** Residency is where data is stored; sovereignty is broader control over data, access and operations.
-
-## Exam focus
-
-- Match Cloud VPC, firewalls, Cloud VPN, Cloud Interconnect, Cloud Armor, IAP and Certificate Manager to use cases.
-- Recognize the roles of IAM, Cloud Logging, Sensitive Data Protection and Confidential Computing.
-- Describe how transparency reports, third-party audits, compliance resources, digital sovereignty and data residency build customer trust.
-
-## Summary
-
-- VPC and firewalls create and guard private cloud networks.
-- Cloud VPN uses IPsec over the internet; Cloud Interconnect is a private, high-bandwidth link.
-- Cloud Armor blocks DDoS and web attacks; IAP gives identity-based access without VPN.
-- Certificate Manager keeps TLS certificates valid.
-- Sensitive Data Protection finds and masks sensitive data.
-- Audits, transparency reports, compliance reports, sovereignty and data residency earn trust.
+:::exam-lens What Cloud Digital Leader tests on cdl-5.2b
+Match **Cloud VPC**, **firewalls**, **Cloud VPN (IPsec)**, **Cloud Interconnect (Dedicated vs. Partner)**, **Cloud Armor (DDoS/WAF)**, **IAP (VPN-less zero trust)**, and **Certificate Manager** accurately. Distinguish **data residency** (location) from **digital sovereignty** (broader control), and recall **Transparency Reports**, **Compliance Reports Manager**, **third-party audits**, and **Assured Workloads**.
+:::

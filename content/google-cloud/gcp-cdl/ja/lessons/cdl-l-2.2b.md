@@ -1,123 +1,244 @@
 ---
+
 id: cdl-l-2.2b
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-2.2]
 lang: ja
 title: "Cloud Storage のストレージクラス、Autoclass、データベースの Google Cloud への移行"
 summary: "Standard、Nearline、Coldline、Archive が、ストレージ料金とアクセスのコストをどのようにトレードオフするか、Autoclass が何をするか、既存のデータベースを移行またはモダナイズする方法を説明します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Storage classes (Cloud Storage documentation)"
+    checked: 2026-11-24
+    expect: ["Nearline", "Coldline", "Archive", "30-day", "90-day", "365-day"]
+  - url: https://cloud.google.com/storage/docs/autoclass
+    title: "Autoclass (Cloud Storage documentation)"
+    checked: 2026-11-24
+    expect: ["Autoclass"]
+  - url: https://cloud.google.com/database-migration/docs/overview
+    title: "Database Migration Service overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Database Migration Service", "minimal downtime"]
+  - url: https://cloud.google.com/sql/docs/introduction
+    title: "Cloud SQL overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["MySQL", "PostgreSQL", "SQL Server"]
+  - url: https://cloud.google.com/storage/docs/availability-durability
+    title: "Data availability and durability (Cloud Storage documentation)"
+    checked: 2026-12-23
+    expect: ["asynchronous", "replication"]
+  - url: https://cloud.google.com/database-migration/docs/mysql/promote-migration
+    title: "Promote a MySQL migration (Database Migration Service documentation)"
+    checked: 2026-12-23
+    expect: ["Stop all writes", "replication delay"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/storage/objects/describe#EXAMPLES
+    title: "gcloud storage objects describe (Google Cloud CLI)"
+    checked: 2026-12-23
+    expect: ["describe a Cloud Storage object", "--raw"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/storage/buckets/describe#EXAMPLES
+    title: "gcloud storage buckets describe (Google Cloud CLI)"
+    checked: 2026-12-23
+    expect: ["Describe a Cloud Storage bucket", "--raw"]
+  - url: https://cloud.google.com/storage/docs/using-autoclass#view_a_buckets_autoclass_status
+    title: "View a bucket's Autoclass status (Cloud Storage documentation)"
+    checked: 2026-12-23
+    expect: ["terminalStorageClass", "gcloud storage buckets describe"]
+  - url: https://cloud.google.com/storage/docs/managing-lifecycles#get_the_lifecycle_configuration_for_a_bucket
+    title: "Get the lifecycle configuration for a bucket (Cloud Storage documentation)"
+    checked: 2026-12-23
+    expect: ["lifecycle_config", "gcloud storage buckets describe"]
+  - url: https://cloud.google.com/storage/docs/json_api/v1/objects#resource
+    title: "Cloud Storage JSON API Objects resource"
+    checked: 2026-12-23
+    expect: ["storageClass", "timeCreated"]
+  - url: https://cloud.google.com/storage/docs/json_api/v1/buckets#resource
+    title: "Cloud Storage JSON API Buckets resource"
+    checked: 2026-12-23
+    expect: ["autoclass.terminalStorageClass", "lifecycle"]
+  - url: https://cloud.google.com/storage/docs/object-holds
+    title: "Object holds (Cloud Storage documentation)"
+    checked: 2026-12-23
+    expect: ["individual objects", "temporary holds"]
+  - url: https://cloud.google.com/storage/docs/lifecycle
+    title: "Object Lifecycle Management (Cloud Storage documentation)"
+    checked: 2026-12-23
+    expect: ["SetStorageClass", "object hold"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief 保管費用レビューと保証期限が迫るMySQL
+地域の法律事務所には、案件ファイルを終了後最低7年間保持する社内方針があります。進行中の案件は弁護士が毎日開き、終了済みの案件は控訴のときだけ参照します。3年以上前のファイルはほとんど開かれませんが、削除はできません。同時に、請求アプリはハードウェア保証が次四半期で切れる古い自社管理MySQLサーバー上で動いています。IT管理者は2つの関連チケットを受け取りました。長期ストレージ費用を安全に下げること、停止時間を抑えて請求DBを期限切れサーバーから移すことです。
+:::
 
-## シナリオ
+## Cloud Storageクラス: アクセス頻度に価格を合わせる
 
-ある法律事務所は、すべての案件ファイルを少なくとも7年間保存しています。弁護士は毎日、新しいファイルを作成します。終了した案件のファイルは、控訴に備えて年に数回開かれます。3年より古いファイルはほとんど開かれませんが、保存しなければなりません。また、事務所は請求システムを、事務所内にある自己管理の MySQL サーバーで運用しています。そのサーバーの保証期間は来四半期に終わります。IT マネージャーには2つのチケットがあります。「何も失わずにストレージの請求額を減らすこと」と、「できるだけダウンタイムを少なくして、請求システムを古いサーバーから移すこと」です。
+**Cloud Storage**内のすべてのオブジェクトには**ストレージクラス**があります。重要なのは、**4クラスとも高い耐久性とミリ秒単位の高速アクセスを提供する**ことです。Archiveからの読み取りも時間単位ではなくミリ秒単位です。クラスによって変わるのは**月額保存料金**、**データ取得料金**、**最低保存期間**です (期間前に削除または移行した場合、残り日数分が請求されます)。
 
-## 押さえておくべきこと
-
-### Cloud Storage のストレージクラス
-
-Cloud Storage のすべてのオブジェクトには、**ストレージクラス**があります。すべてのクラスで耐久性は同じく高く、アクセスのレイテンシも低く保たれています。Archive のオブジェクトも Standard と同じくらい速く読み取れます。変わるのは、料金モデルと可用性の目標です。
-
-+ **Standard**: 最低保存期間はなく、取り出し料金もかかりません。アクティブな案件ファイル、Web サイトのコンテンツ、分析中のデータなど、頻繁に読み取られる「ホット」なデータに最適です。
-- **Nearline**: ストレージ料金は低めで、取り出し料金がかかり、**最低保存期間は30日**です。月に1回以下程度しか読み取られないデータ（直近のバックアップなど）向けです。
-- **Coldline**: さらに料金は低く、取り出しのコストは高くなり、**最低保存期間は90日**です。四半期に1回程度読み取られるデータ（ディザスタリカバリ用のコピーなど）向けです。
-- **Archive**: ストレージ料金は最も低く、アクセスのコストは最も高く、**最低保存期間は365日**です。法的または長期的な理由で保管され、年に1回未満しか読み取られないデータ向けです。
-
-最低保存期間とは、オブジェクトをそれより早く削除または移動しても、少なくともその日数分の料金を支払うということです。
-
-| クラス | 最低保存期間 | 典型的なアクセス頻度 | 例 |
+| ストレージクラス | 最低保存期間 | 想定アクセス頻度 | 法律事務所の例 |
 |---|---|---|---|
-| Standard | なし | 頻繁 | アクティブな案件ファイル |
-| Nearline | 30日 | 約毎月 | 先月のバックアップ |
-| Coldline | 90日 | 約四半期ごと | 終了した案件ファイル |
-| Archive | 365日 | 年に1回未満 | 法的な保存義務のあるファイル |
+| **Standard** | なし | 頻繁 (ホット) | 進行中案件ファイル、Webサイト資産 |
+| **Nearline** | **30日** | 月1回程度かそれ以下 | 直近の月次バックアップ |
+| **Coldline** | **90日** | 四半期に1回程度かそれ以下 | 1～3年前に終了した案件 |
+| **Archive** | **365日** | 年1回未満 | 3～7年前の法的保持アーカイブ |
 
-### コストのトレードオフ
+低温クラスほど**GB単位の保存料金は安く**、**読み取りや取得料金は高く**なります。毎朝読むレポートをArchiveへ置くと、取得料金が増えて月額請求がかえって高くなることがあります。
 
-冷たいクラスほど保存料金は安くなりますが、読み取りのコストは高くなります。頻繁に読み取られるデータを Archive に置くと、取り出しと操作の料金がかかるため、かえって高くなります。適切なクラスは、データが実際にどのくらいの頻度で読み取られるかによって決まります。
+### Object Lifecycle ManagementとAutoclassの違い
 
-### ライフサイクルルールと Autoclass
+Cloud Storageには、時間経過に合わせてオブジェクトのクラスを自動変更する方法が2つあります。
 
-クラスはオブジェクトごとに設定することも、ルールに任せることもできます。
+- **Object Lifecycle Management**: 管理者が明示的に定義したルールを実行します (例: 365日後にColdline、1,095日後にArchiveへ移行)。保持規則とアクセス減少時期が予測可能な場合に向きます。
+- **Autoclass**: 実際のアクセス状況を監視し、未使用オブジェクトを低温階層へ移し、アクセスされたオブジェクトをAutoclassの移行規則に沿ってStandardへ戻します。どのフォルダが次に低温化するか予測できないバケットに向きます。
 
-+ **オブジェクトのライフサイクル管理**は、自分で書いたルールを適用します。たとえば「365日後に Coldline へ移動する」や「7年後に削除する」などです。
-- **Autoclass**では、Cloud Storage がクラスの管理を代行します。アクセスされていないオブジェクトを時間の経過とともにより冷たいクラスへ移動し、読み取られた際には Standard に戻します。アクセスパターンが不明または混在しているバケットに適しています。
+コンプライアンス規則で固定日程が必要なら**Object Lifecycle Management**、過去のアクセス頻度が不明または大きく変動するなら**Autoclass**を選びます。
 
-パターンがわかっていて保存ポリシーがある場合はライフサイクルルールを使います。パターンがわからず、Google に最適化を任せたい場合は Autoclass を使います。
+## Google Cloud CLIでオブジェクトクラスとバケット方針を確認
 
-### データベースを移動する方法
+バケットを変更する前に、オブジェクトのメタデータと今後の移行を制御するバケット設定を調べます。法律事務所の架空の`oca-law-review-2026`プロジェクトには、シミュレーション用バケットが2つあります。`firm-case-files`には明示的なライフサイクル規則があり、`firm-scans-misc`では弁護士が古いスキャンを不規則に開くためAutoclassを有効にしています。名称と出力は教材用に調整したもので、実リソースではありません。
 
-試験ガイドでは、組織がデータベースを **移行またはモダナイズ** する方法を問われます。一般的な道筋は3つあります。
+端末のコマンドはすべて読み取り専用です。現在有効なgcloud設定に依存しないよう、各コマンドに`--project`があります。`--raw`はCloud Storage APIが返す形式のメタデータを要求します。raw出力では`storageClass`、`timeCreated`、`terminalStorageClass`などAPI名を使います。`--raw`なしではCLIが`storage_class`のような形式へ正規化します。表示値はAPI形式を一部省略したシミュレーションで、実際の値はバケットにより異なります。
 
-1. **VM へのリフトアンドシフト**: Compute Engine に同じデータベースエンジンをインストールします。最も速い方法ですが、パッチ適用とバックアップは引き続き自分で行います。
-2. **同じエンジンのマネージドサービスへの移動**: たとえば MySQL から Cloud SQL for MySQL へ、または PostgreSQL から AlloyDB や Cloud SQL for PostgreSQL へ移動します。運用は Google が担い、アプリケーションはほとんど変わりません。
-3. **別のデータベースへのモダナイズ**: たとえば商用データベースから PostgreSQL 互換の AlloyDB へ、あるいはグローバル規模のために Spanner へ移動します。作業は多くなりますが、長期的なメリットは大きくなります。
+最初にオブジェクト自身の`storageClass`と`timeCreated`を調べます。例のオブジェクトは2024年6月に作成され、現在は`COLDLINE`です。後で見るバケット規則では365日後にColdline、1,095日後にArchiveへ移るので、結果はその設定と整合します。バケットのデフォルトクラスからオブジェクトのクラスを推測しないでください。Autoclassバケットでは、その`autoclass`設定を別に確認します。`storageClass: STANDARD`はAutoclassで必要となるバケットのデフォルトであり、既存オブジェクトがすべて現在Standardであることを示しません。オブジェクトのメタデータを読む操作だけではAutoclass移行は起こりません。
 
-### Database Migration Service
-
-**Database Migration Service** は、ダウンタイムを最小限にしてデータベースを Google Cloud へ移行します。次の移行をサポートします。
-
-+ **同種の移行**: MySQL から Cloud SQL for MySQL へ、PostgreSQL から AlloyDB for PostgreSQL へなど、同じエンジンファミリー内の移行です。
-- **異種の移行**: Oracle から PostgreSQL へなど、異なるエンジン間の移行です。スキーマとコードの変換を支援し、Gemini を使った変換機能も提供します。
-
-既存のデータをコピーし、その後も変更内容を継続的にレプリケーションすることで動作するため、切り替えまでの短い時間を除いて、移行元は稼働し続けます。
-
-| 道筋 | 作業量 | 移行後の運用 | 適した場合 |
-|---|---|---|---|
-| VM 上のデータベース | 低 | 自分で運用する | サポートされていないバージョン、ハードウェアからの素早い離脱 |
-| 同じエンジン、マネージド | 低から中 | Google が運用する | 標準的な MySQL、PostgreSQL、SQL Server |
-| 新しいエンジン（モダナイズ） | 高 | Google が運用する | ライセンス費用の削減、新しい規模や機能が必要 |
-
-## 実際の仕組み
-
-IT マネージャーは、両方の計画を1つの変更リクエストにまとめます。
-
-```text
-CR-2208  案件ファイルと請求データベース
-パートA: ストレージ
-  バケット: firm-case-files（リージョン: europe-west2）
-  新しいファイル: Standard
-  ライフサイクルルール:
-    経過日数 365日   -> Coldline
-    経過日数 1095日  -> Archive
-    経過日数 2555日  -> 削除（7年の保存期間）、法的保留の対象は除外
-  バケット: firm-scans-misc  -> Autoclass を有効化（アクセスパターンが不明）
-パートB: 請求データベース
-  移行元: 事務所サーバー上の MySQL 8.0
-  移行先: 高可用性を有効にした Cloud SQL for MySQL
-  ツール: Database Migration Service（同種、継続的）
-  手順: 全体コピー -> 継続的なレプリケーション -> テストレポート
-        -> 金曜18:00に書き込みを停止 -> 昇格 -> アプリの接続先を変更
-  想定ダウンタイム: 切り替え中の数分
+```oca-lab
+{
+  "id": "cdl-l-2-2b-gcloud-storage-evidence",
+  "type": "terminal",
+  "title": "Cloud Storageのオブジェクトとバケットメタデータを調べる",
+  "prompt": "法律事務所の模擬バケットについて、オブジェクトのメタデータ、Autoclass設定、ライフサイクル規則を読み取ります。リソースは変更しません。",
+  "promptText": "gcloud-review$",
+  "hostTitle": "Google Cloud CLI",
+  "envBadge": "Simulated project: oca-law-review-2026",
+  "welcome": "Google Cloud CLIのシミュレーションです。すべて読み取り専用です。名称と出力は調整した例で、実リソースではありません。",
+  "helpText": "現在の課題に必要な正確なコマンドはHintで確認します。コマンドは模擬メタデータを調べるだけです。",
+  "trademark": "Google CloudとCloud StorageはGoogle LLCの商標です。OpenCert Academyは独立した組織です。",
+  "commands": {
+    "gcloud storage objects describe gs://firm-case-files/closed/2024/appeal-0042/brief.pdf --project=oca-law-review-2026 --raw": "# SIMULATED, ABBREVIATED RAW API METADATA\nbucket: firm-case-files\nname: closed/2024/appeal-0042/brief.pdf\nsize: '1048576'\ntimeCreated: '2024-06-15T09:30:00Z'\nstorageClass: COLDLINE",
+    "gcloud storage buckets describe gs://firm-scans-misc --project=oca-law-review-2026 --raw": "# SIMULATED, ABBREVIATED RAW API METADATA\nname: firm-scans-misc\nlocation: EUROPE-WEST2\nstorageClass: STANDARD\nautoclass:\n  enabled: true\n  terminalStorageClass: ARCHIVE\n  toggleTime: '2026-12-01T10:00:00Z'",
+    "gcloud storage buckets describe gs://firm-case-files --project=oca-law-review-2026 --raw": "# SIMULATED, ABBREVIATED RAW API METADATA\nname: firm-case-files\nlocation: EUROPE-WEST2\nstorageClass: STANDARD\nlifecycle:\n  rule:\n  - action:\n      type: SetStorageClass\n      storageClass: COLDLINE\n    condition:\n      age: 365\n  - action:\n      type: SetStorageClass\n      storageClass: ARCHIVE\n    condition:\n      age: 1095",
+    "gcloud storage objects describe gs://firm-case-files/closed/2024/appeal-0042/missing.pdf --project=oca-law-review-2026 --raw": "# SIMULATED NEGATIVE PATH\nERROR: object not found (simulated HTTP 404; exact CLI diagnostics vary by SDK version).",
+    "gcloud storage objects describe --help": "# SIMULATED HELP EXCERPT, based on the official command reference\ngcloud storage objects describe URL [--raw] [GCLOUD_WIDE_FLAG ...]\nDescribe a Cloud Storage object.\n--raw: Shows metadata in the format returned by the API instead of standardizing it."
+  },
+  "tasks": [
+    {
+      "id": "inspect-object-class",
+      "prompt": "マイルストーン1: 2024年に終了した控訴案件のファイルを調べ、報告されたstorageClassとtimeCreatedを記録します。バケットのデフォルトからクラスを推測しないでください。",
+      "hint": "gcloud storage objects describe gs://firm-case-files/closed/2024/appeal-0042/brief.pdf --project=oca-law-review-2026 --raw",
+      "accept": [
+        "^gcloud\\s+storage\\s+objects\\s+describe\\s+gs://firm-case-files/closed/2024/appeal-0042/brief\\.pdf\\s+--project=oca-law-review-2026\\s+--raw$"
+      ],
+      "success": "オブジェクト自身はstorageClass COLDLINEと2024年6月のtimeCreated値を報告します。現在のクラスを示す証拠はオブジェクトのメタデータです。",
+      "diagnostics": [
+        {
+          "match": "^gcloud\\s+storage\\s+buckets\\s+describe\\s+gs://firm-case-files",
+          "why": "バケットメタデータが示すのはデフォルトとライフサイクル規則であり、このオブジェクトの現在のクラスではありません。objects describeでオブジェクトURIを調べてください。"
+        },
+        {
+          "match": "missing\\.pdf",
+          "why": "この調整済みのパスは意図的に存在せず、シミュレーションの404を返します。バケット名とオブジェクト名を確認して、一覧にあるbrief.pdf URIを再試行してください。"
+        }
+      ]
+    },
+    {
+      "id": "inspect-autoclass",
+      "prompt": "マイルストーン2: firm-scans-miscを調べます。Autoclassが有効か確認し、terminalStorageClassを特定します。バケットのSTANDARD storageClassが分かることと分からないことを説明します。",
+      "hint": "gcloud storage buckets describe gs://firm-scans-misc --project=oca-law-review-2026 --raw",
+      "accept": [
+        "^gcloud\\s+storage\\s+buckets\\s+describe\\s+gs://firm-scans-misc\\s+--project=oca-law-review-2026\\s+--raw$"
+      ],
+      "success": "Autoclassは有効で、ARCHIVEがterminal classです。STANDARDはバケットのデフォルトであり、各オブジェクトの現在のクラスを示すものではありません。",
+      "diagnostics": [
+        {
+          "match": "^gcloud\\s+storage\\s+objects\\s+describe",
+          "why": "オブジェクトメタデータは1つのオブジェクトへの回答です。この課題ではバケットレベルのAutoclass設定を調べます。"
+        }
+      ]
+    },
+    {
+      "id": "inspect-lifecycle",
+      "prompt": "マイルストーン3: firm-case-filesを調べます。age 365とage 1095のSetStorageClassルールをオブジェクトの現在のCOLDLINEクラスと比較します。次に設定されている移行先を答え、ライフサイクル処理は非同期であることも確認します。",
+      "hint": "gcloud storage buckets describe gs://firm-case-files --project=oca-law-review-2026 --raw",
+      "accept": [
+        "^gcloud\\s+storage\\s+buckets\\s+describe\\s+gs://firm-case-files\\s+--project=oca-law-review-2026\\s+--raw$"
+      ],
+      "success": "設定済みルールは、対象オブジェクトをage 365でCOLDLINE、age 1095でARCHIVEへ移します。この変更はストレージクラスの移行だけを設定します。フィクスチャの2024年オブジェクトはCOLDLINEと表示されます。バケットメタデータは、期間境界で即時に移ることを保証しません。"
+    }
+  ]
+}
 ```
 
-### これらの選択の理由
 
-アクティブなファイルは、弁護士が毎日開くため Standard に置いたままにします。1年後には、ほとんどの案件ファイルが動かなくなるため、Coldline にすることで費用を抑えつつ、控訴の連絡が来た場合にはすぐ読み取れる状態を保てます。3年後には、Archive が保存義務を満たす最も安価な場所になります。明確なパターンのない混在したスキャン画像のバケットには Autoclass を適用します。
+コマンドパターンは3つの別の質問に答えます。オブジェクト自身は今どのクラスを報告するか、Autoclassは別バケットをどう管理するか、法的アーカイブにはどんなライフサイクル操作が設定されているかです。Google公式の[`gcloud storage objects describe`コマンド](https://cloud.google.com/sdk/gcloud/reference/storage/objects/describe#EXAMPLES)は`--raw`をサポートし、[`gcloud storage buckets describe`コマンド](https://cloud.google.com/sdk/gcloud/reference/storage/buckets/describe#EXAMPLES)でバケットを調べられます。Cloud Storageガイドには[Autoclass状態の確認コマンド](https://cloud.google.com/storage/docs/using-autoclass#view_a_buckets_autoclass_status)と[バケットのライフサイクル設定取得手順](https://cloud.google.com/storage/docs/managing-lifecycles#get_the_lifecycle_configuration_for_a_bucket)があります。ライフサイクルガイドでは標準化されたCLIフィールドに`lifecycle_config`を使い、raw API表現ではバケットフィールドを`lifecycle`と呼びます。`--help`と存在しないオブジェクトのフィクスチャは、公式構文と誤ったパスを見分けるために用意しました。名称や出力値はすべてシミュレーションです。
 
-請求システムについては、事務所は MySQL を継続して使うため、Cloud SQL への同種の移行が最もリスクの低い道筋です。バックアップ、パッチ適用、フェイルオーバーは Google が引き受けます。主な変更点は、アプリケーションの接続文字列です。
+## 企業データベースを移行または近代化する3つの方法
 
-### 請求を確認する
+既存DBを古い機器からGoogle Cloudへ移すには、移行速度と長期的な運用削減のバランスを取る3つの一般的な方法があります。
 
-翌月のストレージレポートでは、ほとんどのバイトが Coldline と Archive にあることが示されます。事務所は、古いサーバーの保守契約への支払いも止めます。別のエンジンへのデータベース移行というモダナイズの選択肢は、今は行わず、後の見直しのために記録しておきます。
+| 移行方法 | 実装負荷 | 継続運用の担当 | 適する事業状況 |
+|---|---|---|---|
+| **VMへリフトアンドシフト** (Compute Engine) | 低 | 顧客 (OS、パッチ、バックアップ) | データセンターの早期退去、未対応の旧DBビルド |
+| **同じエンジンのマネージドサービス** (Cloud SQL / AlloyDB) | 低から中 | Google Cloud (パッチ、HA、バックアップ) | 標準的なMySQL、PostgreSQL、SQL Server |
+| **新しいエンジンへ近代化** (AlloyDB / Spanner) | 高 | Google Cloud | 高価な独自ライセンスの解消、グローバル拡張 |
 
-## よくある落とし穴
+**Database Migration Service (DMS)**は、2つのマネージド移行経路を**短い停止時間**で進めるのに役立ちます。最初の全量スナップショットに続いて変更データキャプチャ (CDC)を継続レプリケーションします。短い切替時間まで稼働中DBで取引を続けられます。
 
-+ **Archive は読み取りが遅いと考える。** Cloud Storage では、すべてのクラスでアクセスのレイテンシは低く保たれています。違いは料金と最低保存期間です。
-- **最低保存期間を無視する。** オブジェクトを早く移動または削除しても、残りの日数分の料金がかかります。
-- **頻繁に読み取られるデータを冷たいクラスに置く。** 取り出し料金が、節約できた保存料金を上回ることがあります。
-- **マネージドな移動で足りるのに、データベースを書き直す。** 目標を満たす中で最もリスクの低い道筋から始めましょう。
-- **移行のために長時間の停止を計画する。** 継続的なレプリケーションによって、移行元は短い切り替えまで稼働し続けられます。
+- **同種移行**: 移行元と移行先で同じエンジン系統を使います (MySQLからCloud SQL for MySQL、PostgreSQLからCloud SQLまたはAlloyDB for PostgreSQLなど)。リスクが低く、アプリ変更も少なくできます。
+- **異種移行**: 異なるエンジンへ移します (旧OracleからAlloyDBまたはCloud SQL上のPostgreSQLなど)。Geminiによる変換支援を含むスキーマ、コード変換機能が役立つ場合があります。
 
-## 試験のポイント
+## バケットの場所とストレージクラスを合わせる
 
-- アクセス頻度と保存期間から、Standard、Nearline、Coldline、Archive のいずれかを選べるようにする。
-- 30日、90日、365日の最低保存期間を思い出せるようにする。
-- Autoclass が手書きのライフサイクルルールより適している場合を説明できるようにする。
-- データベースを移行またはモダナイズする道筋と、Database Migration Service の役割を説明できるようにする。
+コスト最適化では**ストレージクラス**と**バケットの場所**を合わせます。**リージョン**バケットは単一リージョン内に冗長保存し、料金を抑えてBigQueryやGKEなど近くの計算処理に低遅延で使えます。**デュアルリージョン**バケットは特定の2リージョン間で非同期に複製します。複製時間とリージョンが復旧、データ所在地の要件に合うか確認します。**マルチリージョン**バケットはEUやUSなど広い地域にコピーを分散し、世界中の読み手へ配信します。可用性、遅延、データ所在地の義務を満たす最小範囲の場所を選びます。
 
-## まとめ
+:::predict 毎朝ダッシュボードが読む日次アプリログを、開発者が「保存料を節約する」ためArchiveへ置きました。請求はどうなりますか？
+月額請求は下がらず、**上がる可能性があります**。**Archive**はGB単位の取得料金が高く、**最低365日間の保存**が必要です。毎日の読み取りや早期移行で料金が発生し、低い基本保存料を打ち消すことがあります。頻繁に読むホットログはアクセスが減るまで**Standard**へ置きます。
+:::
 
-+ ストレージクラスは、ストレージ料金とアクセスのコストをトレードオフします。耐久性は同じです。
-- Nearline、Coldline、Archive の最低保存期間は、それぞれ30日、90日、365日です。
-- ライフサイクルルールは既知のポリシーを適用し、Autoclass はクラスを自動で管理します。
-- データベースは、VM へ、同じエンジンのマネージドサービスへ、または新しいエンジンへ移せます。
-- Database Migration Service は、ダウンタイムを最小限にした同種および異種の移行をサポートします。
+## 法律事務所の変更要求CR-2208を実行
+
+```text
+CR-2208: 案件ファイル保管の最適化と請求DBの移行
+
+Part A: Cloud Storageの最適化
+  バケット: firm-case-files (リージョン: europe-west2)
+    初期アップロードクラス: Standard
+    ライフサイクル規則1: age 365日   -> Coldline
+    ライフサイクル規則2: age 1,095日 -> Archive
+    削除は今回の変更に含めない。保持期間は案件終了から計算する
+  バケット: firm-scans-misc -> アクセス頻度が予測できないためAutoclass有効
+
+Part B: 請求データベース移行
+  移行元: 保証期限が切れる事務所サーバー上の自社管理MySQL 8.0
+  移行先: Cloud SQL for MySQL (リージョン高可用性を有効化)
+  ツール: Database Migration Service (同種の継続レプリケーション)
+  切替: 全量コピー -> 継続CDC同期 -> レポート確認 ->
+        金曜18:00に短い書き込み停止 -> レプリカ昇格 -> アプリDNS更新
+  想定停止時間: 切替リハーサルで測定
+```
+
+**同種移行**と**ライフサイクル自動化**を組み合わせると、弁護士の日常ソフトウェアを変えずに機器保守を減らし、ITのMySQLパッチ作業をなくし、長期保存費を抑えられます。
+
+## 切替テストを計画し、最小停止時間を検証
+
+成功する**Database Migration Service**案件では、切替を危険な賭けではなくリハーサル済みの変更時間として扱います。
+
+1. **ネットワークとIAM準備**: Cloud VPN、Interconnect、VPCピアリングなどのプライベート接続を検証し、移行元に最小権限のレプリケーションアカウントを作成します。
+2. **初期ロードとCDC遅延の確認**: ライブのピーク負荷で継続複製を進め、レプリケーション遅延がほぼゼロ秒へ下がることを確認します。
+3. **アプリのスモークテスト**: 昇格したドライラン複製先へステージング版を向け、クエリ計画、遅延、文字コード、夜間レポート出力を検証します。
+4. **短い書き込み停止と昇格**: MySQL移行元への書き込みを止め、レプリケーション遅延がゼロになるまで待ちます。Cloud SQL移行先を昇格してからアプリを新しいプライマリへ向けます。
+5. **フォールバック準備**: 起動後、移行元を読み取り専用に保ちます。新プライマリが書き込みを受けた後に戻すには、書き込みを照合または逆方向に複製する計画が必要です。請求データの整合性を保つため、変更時間前にその手順もリハーサルします。
+
+## 保持と法的ホールドのガバナンスガードレール
+
+削除は今回の変更に含めません。事務所は案件終了日から保持期間を計算しますが、ライフサイクルの`age`条件はオブジェクト作成日を基準にします。削除規則を提案する前に、記録された案件終了日を確認してください。一時的な[オブジェクトホールド](https://cloud.google.com/storage/docs/object-holds)は個々のオブジェクトに設定し、有効な間は削除や置換を防ぎます。適用される保持ポリシーは別途確認します。ストレージクラス移行が成功したかサンプルのオブジェクトメタデータを調べ、Cloud Billingで想定外の料金を確認します。
+
+:::warning Archiveは読み取りが速く、テープ式のオフライン保管ではない
+何時間も取り出しを待つオフラインテープ保管と異なり、**Cloud Storage Archive**はオブジェクトを**ミリ秒単位の低遅延で読み取れます**。トレードオフは料金体系です。高い読み取り料と**最低365日の保存期間**により、頻繁な読み取りや早期削除は高くつきます。
+:::
+
+:::exam-lens Cloud Digital Leaderがcdl-2.2bで問う内容
+最低保存期間 (**Standard**はなし、**Nearline**は30日、**Coldline**は90日、**Archive**は365日)を覚えます。ルールベースの**Object Lifecycle Management**とアクセスに応じる**Autoclass**を区別します。VMへのリフトアンドシフト、同じDBエンジンのマネージド移行、近代化を選び、**Database Migration Service**の同種と異種移行を理解します。
+:::

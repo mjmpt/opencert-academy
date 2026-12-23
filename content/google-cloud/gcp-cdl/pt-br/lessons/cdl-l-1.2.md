@@ -1,108 +1,218 @@
 ---
 id: cdl-l-1.2
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-1.2]
 lang: pt-br
 title: "Modelos de nuvem e modelos de serviço: nuvem privada, híbrida, multicloud, IaaS, PaaS e SaaS"
 summary: "Quando uma organização escolhe nuvem privada, nuvem híbrida ou multicloud, e como IaaS, PaaS e SaaS dividem o trabalho entre cliente e provedor."
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/learn/what-is-hybrid-cloud
+    title: "What is hybrid cloud? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["hybrid cloud"]
+  - url: https://cloud.google.com/learn/what-is-multicloud
+    title: "What is multicloud? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["multicloud"]
+  - url: https://cloud.google.com/learn/paas-vs-iaas-vs-saas
+    title: "PaaS vs IaaS vs SaaS vs CaaS (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["Infrastructure as a service", "Platform as a service", "Software as a service"]
+  - url: https://cloud.google.com/learn/what-is-cloud-computing
+    title: "What is cloud computing? (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["cloud computing"]
+  - url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+    title: "Cloud Interconnect overview (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["Encrypt Cloud Interconnect traffic", "HA VPN over Cloud Interconnect"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/compute/instances/describe
+    title: "gcloud compute instances describe (Google Cloud CLI)"
+    checked: 2026-12-23
+    expect: ["describe a virtual machine instance"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/run/services/describe
+    title: "gcloud run services describe (Google Cloud CLI)"
+    checked: 2026-12-23
+    expect: ["omitting metadata specific to this deployment and status info"]
+  - url: https://cloud.google.com/run/docs/reference/rest/v1/namespaces.services
+    title: "Cloud Run v1 Service resource (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["latestReadyRevisionName"]
+  - url: https://cloud.google.com/run/docs/managing/revisions
+    title: "Manage Cloud Run revisions (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["immutable revision"]
+  - url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+    title: "Cloud Run overview (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["fully managed application platform"]
+  - url: https://cloud.google.com/compute/docs/reference/rest/v1/instances
+    title: "Compute Engine v1 Instance resource (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["disks[].boot"]
+  - url: https://cloud.google.com/run/docs/logging
+    title: "Logging and viewing logs in Cloud Run (Google Cloud documentation)"
+    checked: 2026-12-23
+    expect: ["Logs Explorer", "Cloud Run Revision"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Três restrições de implantação em um grupo hospitalar
+Um grupo hospitalar enfrenta três realidades simultâneas: seu prontuário eletrônico (EHR) deve permanecer no datacenter local até o fim de uma revisão regulatória; o time de analytics quer consultar coortes anonimizadas no BigQuery e em modelos de IA do Google Cloud; e uma rede de clínicas recém-adquirida roda tudo em outro provedor de nuvem pública. O CIO pede: "Defina qual modelo de nuvem descreve nosso cenário e escolha o modelo de serviço ideal para cada sistema".
+:::
 
-Um grupo hospitalar tem três problemas na mesa do diretor de TI. Primeiro, os prontuários dos pacientes precisam ficar no próprio datacenter por enquanto, porque uma análise do órgão regulador ainda está aberta. Segundo, a equipe de analytics quer usar o BigQuery e os modelos de IA do Google. Terceiro, o grupo acabou de comprar uma rede menor de clínicas que roda tudo em outro provedor de nuvem. Um chamado do CIO pergunta: "Qual modelo de nuvem estamos realmente usando, e qual modelo de serviço cada novo sistema deve usar?"
+## Modelos de implantação: onde as cargas de trabalho vivem
 
-A resposta exige dois conjuntos de palavras. **Modelos de nuvem** (também chamados de modelos de implantação ou arquiteturas) descrevem *onde* as cargas de trabalho rodam. **Modelos de serviço** descrevem *quanto* da pilha o provedor gerencia.
+Dois eixos separados classificam a arquitetura em nuvem com clareza. **Modelos de implantação** indicam *onde* a infraestrutura roda e quem a compartilha; **modelos de serviço** indicam *quanto* da pilha de hardware e software o provedor opera por você.
 
-## O que você precisa saber
+- **Nuvem privada (private cloud)**: infraestrutura dedicada a uma única organização, executada localmente ou hospedada por um parceiro. Oferece automação, autosserviço e controle máximo, porém você mantém investimento de capital em hardware, planejamento de capacidade e rotina de patches.
+- **Nuvem híbrida (hybrid cloud)**: combina ambientes locais ou nuvem privada com uma **nuvem pública**, para que as cargas usem serviços dos dois ambientes. O hospital que mantém prontuários locais e analisa cópias no Google Cloud opera um cenário **híbrido** clássico.
+- **Multicloud**: consome serviços de **dois ou mais provedores de nuvem pública** simultaneamente. Empresas adotam multicloud para escolher os melhores recursos de cada provedor, cumprir regulações regionais, evitar dependência exclusiva ou integrar aquisições.
 
-### Nuvem privada
-
-Uma **nuvem privada** é uma infraestrutura no estilo de nuvem usada por uma única organização. Ela pode rodar no datacenter da própria organização ou ser hospedada por um provedor. Oferece autoatendimento e automação, mas a organização fica com o planejamento de capacidade e, muitas vezes, com o hardware.
-
-Casos de uso: exigências rígidas de regulação ou de residência de dados, cargas muito previsíveis, ou sistemas que ainda não podem ser movidos. A contrapartida é custo e velocidade: você ainda compra para o pico e não tem a variedade de serviços gerenciados do provedor.
-
-### Nuvem híbrida
-
-Uma **nuvem híbrida** combina infraestrutura local ou privada com nuvem pública e as conecta para que cargas e dados trabalhem juntos. Os prontuários do hospital ficam no local enquanto o analytics roda no Google Cloud. Isso é híbrido.
-
-Benefícios: mudar no seu ritmo, manter sistemas sensíveis no local, usar a nuvem em picos e aplicar analytics e IA da nuvem a dados que estão em parte no local. A contrapartida é a complexidade: dois ambientes para proteger, conectar e operar.
-
-### Multicloud
-
-**Multicloud** significa usar serviços de mais de um provedor de nuvem pública. A rede de clínicas em outro provedor, somada aos projetos do grupo no Google Cloud, torna o hospital multicloud.
-
-Motivos para escolher: usar o melhor serviço de cada provedor, atender necessidades regionais ou regulatórias, evitar dependência de um único fornecedor, ou simplesmente por causa de fusões e aquisições. A contrapartida, de novo, é a complexidade. Padrões abertos e ferramentas portáveis como o Kubernetes a reduzem.
-
-| Modelo | Onde as cargas rodam | Motivo típico | Principal contrapartida |
+| Modelo | Onde as cargas rodam | Motivador típico de negócio | Principal compromisso |
 |---|---|---|---|
-| Nuvem privada | Dedicada a uma organização | Controle, regulação, carga previsível | Capacidade e custo de hardware continuam com você |
-| Nuvem híbrida | Local mais nuvem pública, conectados | Mudança gradual, dados que precisam ficar no local | Dois ambientes para operar e conectar |
-| Multicloud | Duas ou mais nuvens públicas | Melhor de cada um, aquisições, evitar dependência | Mais habilidades e ferramentas, governança mais difícil |
+| Nuvem privada | Dedicada a uma organização | Conformidade rígida, legado acoplado, carga estável | Capacidade, custo e manutenção ficam internos |
+| Nuvem híbrida | Local mais nuvem pública conectada | Migração gradual, residência local, picos | Dois ambientes para proteger, monitorar e ligar |
+| Multicloud | Dois ou mais provedores públicos | Melhores ferramentas, fusões, resiliência | Mais habilidades e governança multinuvem |
 
-Híbrido e multicloud não se excluem. Muitas grandes organizações são as duas coisas.
+Híbrido e multicloud **não são excludentes**. Grandes empresas reguladas costumam operar ambos ao mesmo tempo, usando padrões como imagens de contêiner OCI e ferramentas como Kubernetes para melhorar a portabilidade.
 
-### Os modelos de serviço
+## Modelos de serviço: equilibrando controle e esforço operacional
 
-Os modelos de serviço descrevem quem gerencia cada camada da pilha: rede, armazenamento, servidores, virtualização, sistema operacional, runtime, dados e a própria aplicação.
-
-- **Infraestrutura como serviço (IaaS)**: o provedor opera a infraestrutura física e a virtualização. Você gerencia o sistema operacional, o runtime, a aplicação e os dados. As máquinas virtuais do Compute Engine são IaaS. Benefício: máximo controle e compatibilidade com software existente. Contrapartida: você aplica patches e opera mais coisas.
-- **Plataforma como serviço (PaaS)**: o provedor também opera o sistema operacional e o runtime. Você traz código e dados. Cloud Run e App Engine são exemplos. Benefício: os desenvolvedores focam no código; a escala é tratada por eles. Contrapartida: menos controle sobre a plataforma subjacente.
-- **Software como serviço (SaaS)**: o provedor entrega uma aplicação completa. Você configura e gerencia seus dados e usuários. Google Workspace e Looker são exemplos de software entregue como serviço. Benefício: adoção mais rápida, nenhum trabalho de infraestrutura. Contrapartida: menos personalização.
+- **Infrastructure as a Service (IaaS)**: o Google gerencia instalações físicas, rede, storage, servidores e virtualização. Você gerencia sistema operacional convidado, patches, runtime, aplicação e dados (VMs do **Compute Engine**). Ideal para máximo controle de SO ou software legado certificado em kernels específicos.
+- **Platform as a Service (PaaS)**: O Google gerencia a plataforma e a escala. A equipe fornece o código ou uma imagem de contêiner e configura o serviço, por exemplo, no **Cloud Run** ou no **App Engine**. Quem fornece uma imagem própria mantém as dependências dessa imagem.
+- **Software as a Service (SaaS)**: o Google entrega uma aplicação pronta no navegador (**Google Workspace**, **Looker**). Você gerencia usuários, permissões e dados de negócio, eliminando quase todo o esforço de infraestrutura.
 
 | Camada | Local | IaaS | PaaS | SaaS |
 |---|---|---|---|---|
-| Aplicação e dados | Você | Você | Você | O provedor opera o app; você é dono dos dados e configurações |
-| Runtime e SO | Você | Você | Provedor | Provedor |
-| Virtualização e servidores | Você | Provedor | Provedor | Provedor |
-| Instalações e rede | Você | Provedor | Provedor | Provedor |
+| Dados e acesso de usuários | Cliente | Cliente | Cliente | Cliente |
+| Código da aplicação | Cliente | Cliente | Cliente | Provedor |
+| Runtime e patches de SO | Cliente | Cliente | Provedor | Provedor |
+| Virtualização e servidores | Cliente | Provedor | Provedor | Provedor |
+| Datacenter físico e energia | Cliente | Provedor | Provedor | Provedor |
 
-A regra geral: ao ir de IaaS em direção a SaaS, você abre mão de controle e ganha velocidade e menos trabalho operacional.
+## Inspecionar uma VM do Compute Engine e um serviço do Cloud Run
 
-### A responsabilidade compartilhada segue o modelo
+Duas equipes dividem a responsabilidade pelos sistemas do hospital. A infraestrutura precisa identificar o disco de inicialização da VM de radiologia antes de atualizar o sistema operacional convidado. A equipe de aplicações acabou de implantar uma API de encaminhamentos no Cloud Run e precisa confirmar qual revisão atende às solicitações. Registre as duas constatações no chamado de mudança.
 
-As tarefas de segurança seguem a mesma divisão. Em todos os modelos, o cliente continua responsável por seus dados, seus usuários e quem tem acesso. No IaaS o cliente também aplica patches no sistema operacional convidado. No SaaS, o provedor faz quase todo o resto.
+O terminal usa os comandos do Google para [descrever uma instância do Compute Engine](https://cloud.google.com/sdk/gcloud/reference/compute/instances/describe#EXAMPLES) e [inspecionar um serviço do Cloud Run](https://cloud.google.com/sdk/gcloud/reference/run/services/describe#EXAMPLES). Os nomes, a imagem e as saídas são simulados. A VM fica na zona `us-central1-a` e o serviço Cloud Run na região `us-central1`. Use **Hint** para ver o comando completo com o projeto e a localização de cada tarefa.
 
-## Como funciona na prática
-
-O diretor de TI associa cada novo sistema a um modelo de nuvem e a um modelo de serviço.
-
-```text
-System                       Cloud model    Service model   Why
-Patient records (EHR)        private/on-prem none (stays)   regulator review open
-Records analytics            hybrid         PaaS (BigQuery) query copies of data in the cloud
-Clinic chain booking app     multicloud     SaaS (vendor)   came with the acquisition
-New patient portal           public cloud   PaaS (Cloud Run) small team, needs to scale
-Legacy imaging server        public cloud   IaaS (VMs)      vendor supports only its own OS image
-Staff email and documents    public cloud   SaaS            no reason to run it ourselves
+```oca-lab
+{
+  "id": "cdl-l-1-2-gcloud-service-responsibility",
+  "type": "terminal",
+  "title": "Identifique o disco de inicialização e a revisão do Cloud Run que atende o tráfego",
+  "prompt": "Inspecione a VM de radiologia, exporte a configuração da API e verifique qual revisão recebe o tráfego.",
+  "promptText": "cloud-review$",
+  "hostTitle": "Google Cloud CLI",
+  "envBadge": "Simulation",
+  "welcome": "Simulação do Google Cloud CLI. A saída é resumida. Os comandos são somente leitura.",
+  "helpText": "Use Hint para ver o comando documentado da tarefa atual. Execute o comando neste terminal para examinar o recurso simulado.",
+  "trademark": "Google Cloud, Compute Engine e Cloud Run são marcas registradas do Google LLC. A OpenCert Academy é independente.",
+  "commands": {
+    "gcloud compute instances describe radiology-viewer --project=oca-hospital-review --zone=us-central1-a --format=yaml": "disks:\n- boot: true\n  deviceName: radiology-viewer\n  mode: READ_WRITE\n  source: https://www.googleapis.com/compute/v1/projects/oca-hospital-review/zones/us-central1-a/disks/radiology-viewer\n  type: PERSISTENT\nname: radiology-viewer\nstatus: RUNNING",
+    "gcloud run services describe referrals-api --project=oca-hospital-review --region=us-central1 --format=export": "apiVersion: serving.knative.dev/v1\nkind: Service\nmetadata:\n  name: referrals-api\nspec:\n  template:\n    spec:\n      containers:\n      - image: us-central1-docker.pkg.dev/oca-hospital-review/apps/referrals-api:2026-12-23\n  traffic:\n  - latestRevision: true\n    percent: 100",
+    "gcloud run services describe referrals-api --project=oca-hospital-review --region=us-central1 --format=yaml": "apiVersion: serving.knative.dev/v1\nkind: Service\nmetadata:\n  name: referrals-api\nspec:\n  template:\n    spec:\n      containers:\n      - image: us-central1-docker.pkg.dev/oca-hospital-review/apps/referrals-api:2026-12-23\n  traffic:\n  - latestRevision: true\n    percent: 100\nstatus:\n  latestCreatedRevisionName: referrals-api-00007-j7m\n  latestReadyRevisionName: referrals-api-00006-z3t\n  traffic:\n  - percent: 100\n    revisionName: referrals-api-00006-z3t"
+  },
+  "tasks": [
+    {
+      "id": "identify-vm-boot-disk",
+      "prompt": "Inspecione a VM em us-central1-a. Encontre o disco marcado com boot: true.",
+      "hint": "gcloud compute instances describe radiology-viewer --project=oca-hospital-review --zone=us-central1-a --format=yaml",
+      "accept": [
+        "^gcloud\\s+compute\\s+instances\\s+describe\\s+radiology\\-viewer\\s+\\-\\-project=oca\\-hospital\\-review\\s+\\-\\-zone=us\\-central1\\-a\\s+\\-\\-format=yaml$"
+      ],
+      "success": "A VM radiology-viewer está em RUNNING. O disco persistente de mesmo nome é o de inicialização."
+    },
+    {
+      "id": "export-service-config",
+      "prompt": "Exporte a configuração do serviço Cloud Run em us-central1. Identifique a imagem configurada.",
+      "hint": "gcloud run services describe referrals-api --project=oca-hospital-review --region=us-central1 --format=export",
+      "accept": [
+        "^gcloud\\s+run\\s+services\\s+describe\\s+referrals\\-api\\s+\\-\\-project=oca\\-hospital\\-review\\s+\\-\\-region=us\\-central1\\s+\\-\\-format=export$"
+      ],
+      "success": "A configuração especifica a imagem referrals-api no Artifact Registry."
+    },
+    {
+      "id": "read-serving-revision",
+      "prompt": "Consulte o estado do serviço Cloud Run. Compare a última revisão criada com a que recebe tráfego.",
+      "hint": "gcloud run services describe referrals-api --project=oca-hospital-review --region=us-central1 --format=yaml",
+      "accept": [
+        "^gcloud\\s+run\\s+services\\s+describe\\s+referrals\\-api\\s+\\-\\-project=oca\\-hospital\\-review\\s+\\-\\-region=us\\-central1\\s+\\-\\-format=yaml$"
+      ],
+      "success": "A revisão 00007 é a última criada. A revisão 00006 está pronta e ainda recebe 100% do tráfego.",
+      "diagnostics": [
+        {
+          "match": "^gcloud\\s+run\\s+services\\s+describe\\s+referrals\\-api\\s+\\-\\-project=oca\\-hospital\\-review\\s+\\-\\-region=us\\-central1\\s+\\-\\-format=export$",
+          "why": "O formato export omite o estado do serviço. Use --format=yaml para consultar a revisão pronta e o tráfego."
+        }
+      ]
+    }
+  ]
+}
 ```
 
-### Lendo o resultado
+### O que registrar no chamado de mudança
 
-O hospital é ao mesmo tempo híbrido (local mais Google Cloud) e multicloud (Google Cloud mais outro provedor). Cada novo sistema recebe o modelo de serviço mais gerenciado que ainda atende suas necessidades. O servidor legado de imagens precisa de IaaS porque o fornecedor certifica apenas uma imagem específica de sistema operacional. O portal do paciente fica com PaaS, para que os dois desenvolvedores não precisem aplicar patches em servidores.
+- **VM de radiologia.** O campo `disks[].boot` identifica o disco de inicialização. `status: RUNNING` confirma que a VM está ligada. Antes de marcar a manutenção, a equipe de infraestrutura verifica separadamente a versão do sistema convidado e os patches instalados.
+- **Configuração da API.** O campo `spec.template.spec.containers[].image` mostra a imagem configurada. Anexe a exportação à revisão da mudança. A equipe de aplicações mantém as dependências da imagem atualizadas.
+- **Tráfego da API.** O campo `status.latestCreatedRevisionName` identifica a revisão mais recente. `status.traffic` mostra que as solicitações ainda chegam à revisão anterior. No [Logs Explorer](https://cloud.google.com/run/docs/logging#viewing-logs-cloud-logging), selecione **Cloud Run Revision** e filtre por `referrals-api-00007-j7m`. Consulte os eventos da nova revisão antes de encerrar a mudança.
 
-### Quando revisar
+## Mapa das cargas do hospital e governança contínua
 
-A escolha não é permanente. Quando a análise do regulador terminar, o sistema de prontuários poderá ir para o Google Cloud. Uma VM migrada como está poderá ser reconstruída depois como um serviço PaaS em contêiner. Os líderes devem esperar que essa combinação mude com o tempo.
+```text
+Workload                     Deployment model   Service model          Rationale
+---------------------------  -----------------  ---------------------  ---------------------------------------
+Core EHR database            Private / on-prem  On-premises (retain)   Open regulatory review pending
+Cohort research analytics    Hybrid             PaaS (BigQuery)        Query de-identified cloud copies
+Clinic booking platform      Multicloud         SaaS (acquired vendor) Inherited during clinic acquisition
+New patient web portal       Public cloud       PaaS (Cloud Run)       Equipe pequena precisa de escala gerenciada
+Legacy radiology imaging     Public cloud       IaaS (Compute Engine)  Vendor certifies custom OS image only
+Staff email and documents    Public cloud       SaaS (Workspace)       Commodity workload; zero server value
+```
 
-## Armadilhas comuns
+Em ambientes híbridos e multicloud, centralize **identidade (SSO/IAM)**, e planeje a conexão com a VPC. Cloud VPN criptografa o tráfego. Cloud Interconnect oferece conectividade privada e requer configuração separada de criptografia, por exemplo com HA VPN over Cloud Interconnect. Uma plataforma comum de contêineres e padrões de SQL facilitam a operação. Teste separadamente as redes e as regras de IAM de cada provedor. Revise escolhas de modelo anualmente conforme regulações evoluem.
 
-- **Chamar de multicloud qualquer uso de dois ambientes.** Local mais uma nuvem pública é híbrido. Multicloud significa duas ou mais nuvens públicas.
-- **Escolher IaaS por hábito.** Equipes acostumadas a servidores muitas vezes escolhem VMs quando uma plataforma gerenciada eliminaria o trabalho de patches e escala.
-- **Achar que SaaS elimina toda a responsabilidade do cliente.** Você ainda gerencia usuários, acessos e seus dados.
-- **Ignorar custos de conexão e governança.** Híbrido e multicloud exigem rede, identidade e monitoramento que atravessam ambientes.
-- **Tratar a nuvem privada como automaticamente mais segura.** A segurança depende de controles e operação, não apenas do local.
+## Quando escolher nuvem privada, híbrida ou multicloud na prática
 
-## Foco do exame
+Nenhuma arquitetura atende igualmente a todas as empresas. Antes de aprovar um novo projeto, avalie quatro critérios concretos junto com segurança, jurídico e finanças:
 
-- Associar uma situação de negócio a nuvem privada, nuvem híbrida ou multicloud, com benefício e contrapartida.
-- Explicar quem gerencia o quê em IaaS, PaaS e SaaS.
-- Escolher o modelo de serviço que equilibra controle com velocidade e esforço operacional.
-- Reconhecer que a responsabilidade por dados e acessos fica com o cliente em todos os modelos.
+1. **Conformidade e residência de dados**: alguns setores (como saúde, finanças e governo) exigem manter registros identificáveis em território nacional ou em infraestrutura fisicamente isolada até que auditorias sejam concluídas. Nesses casos, a **nuvem híbrida** permite manter o núcleo regulado localmente enquanto cargas analíticas anonimizadas aproveitam a elasticidade da nuvem pública.
+2. **Habilidades da equipe e velocidade de entrega**: times pequenos entregam mais valor em **PaaS** e **SaaS**, onde o Google Cloud absorve patches de sistema operacional, escalonamento automático e alta disponibilidade. Escolher **IaaS** por hábito consome horas valiosas em manutenção rotineira sem ganho real para o cliente.
+3. **Estratégia contra dependência exclusiva**: empresas que adotam **multicloud** frequentemente usam padrões como OCI e SQL, além de ferramentas como Kubernetes e infraestrutura como código para equilibrar risco, atender clientes globais e integrar aquisições sem reescrever aplicações inteiras.
+4. **Custo total de propriedade e operação contínua**: operar dois ou três ambientes ao mesmo tempo exige monitoramento unificado, governança de custos (FinOps), políticas de acesso consistentes e treinamentos contínuos. Sem essa disciplina, economias prometidas pela nuvem rapidamente se perdem em retrabalho e transferência excessiva de dados.
 
-## Resumo
+## Evoluindo gradualmente de IaaS para PaaS e SaaS
 
-- Nuvem privada: dedicada a uma organização, mais controle, mais custo.
-- Nuvem híbrida: local mais nuvem pública, conectados.
-- Multicloud: dois ou mais provedores de nuvem pública.
-- IaaS dá mais controle; SaaS dá menos trabalho; PaaS fica no meio.
-- Ir em direção ao SaaS troca controle por velocidade e menos operação.
-- O cliente sempre é dono de seus dados, usuários e decisões de acesso.
+Uma migração madura raramente ocorre de uma só vez. No primeiro trimestre, o grupo hospitalar pode mover a aplicação legada de radiologia em modo **lift and shift** para **Compute Engine (IaaS)** apenas para desativar o datacenter antigo dentro do prazo contratual. Nos meses seguintes, novos módulos digitais (como portal de agendamento e notificações de exames) nascem diretamente em **Cloud Run (PaaS)** com implantação contínua e escala automática até zero durante a madrugada. Já serviços comoditizados como e-mail, planilhas e colaboração migram para **Google Workspace (SaaS)**, liberando administradores para focar em segurança, privacidade e interoperabilidade clínica.
+
+Documente em cada revisão semestral o dono de cada sistema, o modelo de nuvem escolhido, os requisitos de conformidade e as oportunidades de subir na pilha para serviços mais gerenciados. Esse hábito mantém o portfólio enxuto, seguro e alinhado às metas de negócio.
+
+## Perguntas-chave para revisões de arquitetura
+
+Ao avaliar a migração de qualquer sistema existente, reúna engenharia, segurança e negócios para responder cinco perguntas objetivas antes de provisionar infraestrutura:
+
+- O software exige acesso direto ao sistema operacional ou a kernels certificados pelo fabricante? Se não exigir, avalie **PaaS** antes de **IaaS**.
+- Os dados podem residir fora do datacenter corporativo após anonimização ou criptografia? Isso define se a arquitetura será pública, híbrida ou privada.
+- Existem contratos de aquisição ou requisitos regionais que já envolvem outro provedor público? Se sim, formalize padrões **multicloud** de identidade, rede e observabilidade.
+- Qual é o custo mensal de manutenção humana (patches, backups, plantão) comparado ao uso de um serviço gerenciado?
+- Como os usuários serão autenticados e como o acesso será revogado imediatamente em caso de desligamento?
+
+Registrar essas respostas em um documento breve evita escolhas baseadas apenas em preferência técnica individual e cria histórico auditável para auditorias futuras.
+
+:::predict Um gerente diz: "Usamos e-mail SaaS, então o Google Cloud responde se alguém compartilhar planilhas de pacientes publicamente". Isso está certo?
+**Não.** Em **todos** os modelos (inclusive SaaS), **você** continua responsável por identidades, MFA, permissões de acesso, classificação e compartilhamento externo de dados.
+:::
+
+:::warning Não escolha IaaS por hábito nem confunda híbrido com multicloud
+Equipes habituadas a datacenters frequentemente escolhem VMs quando **PaaS** (Cloud Run) remove patches e escala sozinho. Conectar seu datacenter a **uma** nuvem pública é **híbrido**, não multicloud.
+:::
+
+:::exam-lens O que o Cloud Digital Leader avalia em cdl-1.2
+Diferencie **privado**, **híbrido** e **multicloud**. Associe sistemas a **IaaS**, **PaaS** e **SaaS** equilibrando **controle** e **esforço operacional**, lembrando que **dados e acesso pertencem sempre ao cliente**.
+:::

@@ -1,112 +1,144 @@
 ---
 id: cdl-l-5.2
 exam: gcp-cdl
+exam_version: "exam guide launched 2026-08-12"
+objective_ids: [cdl-5.2]
 lang: ja
 title: "セキュリティチームの一員としての Google: 多層防御、脅威インテリジェンス、AI のセキュリティ"
 summary: "Google Cloud が AI スタックのすべての層をどのように保護するか、Google Threat Intelligence、Security Command Center、Google Security Operations が加える価値、設計段階からセキュアなインフラストラクチャの価値、そして Google Security Operations の Gemini、AI Protection、Model Armor などの AI セキュリティのツールを説明します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/security/products/threat-intelligence
+    title: "Google Threat Intelligence (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["Mandiant", "VirusTotal"]
+  - url: https://cloud.google.com/security-command-center/docs/security-command-center-overview
+    title: "Security Command Center overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Security Command Center"]
+  - url: https://cloud.google.com/chronicle/docs/secops/secops-overview
+    title: "Google Security Operations overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Google Security Operations"]
+  - url: https://cloud.google.com/security-command-center/docs/model-armor-overview
+    title: "Model Armor overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["Model Armor", "prompt injection"]
+  - url: https://cloud.google.com/docs/security/infrastructure/design
+    title: "Google infrastructure security design overview (Google Cloud documentation)"
+    checked: 2026-11-24
+    expect: ["infrastructure", "Titan"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 医療AI startupのセキュリティを守る3人のエンジニア
+急成長中の医療スタートアップにはセキュリティエンジニアが3人しかいませんが、機密性の高い診療記録と患者向けGemini chatbotを扱っています。毎週4,000件を超えるalertが届き、検証用Cloud Storage bucketが誤って24時間公開されました。CISOは取締役会に問います。「短期間でSOCを30人に増やすことはできません。Google Cloudの組み込み防御とsecurity platformは、少人数のチームをどう支援できますか。」
+:::
 
-ある医療系のスタートアップには、3人のセキュリティエンジニアと、急速に拡大している Google Cloud の環境があります。同社は、Gemini をベースにした患者向けのチャットボットを公開しようとしています。漏えいさせてはならない健康記録を保持しており、毎週数千件のセキュリティアラートを受け取っていますが、それらをすべて読む時間は誰にもありません。ニアミスが起きた後、サンプルの患者データを含むテスト用のバケットが1日間公開されていたことがわかりました。CISO は取締役会に次のように書きます。「30人規模のセキュリティチームを採用することはできません。Google のどの部分を、私たちのチームの一員として働かせられるでしょうか」
+## GoogleのinfrastructureとAI stackをdefense in depthで守る
 
-## 押さえておくべきこと
+**Defense in depth**は複数の独立した防御層を重ね、ある層の失敗だけで重要資産が露出しないようにします。Googleは**secure-by-design infrastructure**を設計、運用します。物理セキュリティを備えたデータセンター、自社設計のserverとnetwork機器、cryptographic boot integrityを検証する**Titan**などのcustom hardware security chipが含まれます。顧客はこの基盤を利用できます。
 
-### 多層防御
+AI ワークロードでは、GoogleはAI stackの5層でdefense in depthを考えます。
 
-**多層防御**とは、多くの層で保護することです。そのため、1つの制御が失敗しても、すべてが露出することはありません。Google はハードウェアからアプリケーションまでこれを適用しており、試験ガイドでは、それが **AI スタックのすべての層** に及ぶことが強調されています。
+- **Infrastructure**: Titanで検証されたhardware、TPU / GPU cluster、isolated ネットワーク。
+- **Data**: default encryption、IAM least privilege、Sensitive Data ProtectionによるDLP masking。
+- **Models**: tampering、モデル extraction、未承認fine-tuningから保護。
+- **Platform**: **Gemini Enterprise Agent Platform**内のIAM、logging、VPC guardrail。
+- **Agents**: 厳しいtool 権限とprompt / outputのruntime screening（**Model Armor**）。
 
-- **インフラストラクチャ**: モデルを学習させ、提供するデータセンター、チップ、ネットワーク。
-- **データ**: 学習データ、プロンプト、出力。暗号化、アクセス制御、DLP で保護される。
-- **モデル**: 改ざん、窃盗、悪用からの保護。
-- **プラットフォーム**: Gemini Enterprise Agent Platform など、AI を構築し、実行するために使うサービス。IAM とログ記録を伴う。
-- **エージェント**: エージェントがアクセスでき、行えることに対する制御と、その入力および出力の審査。
-
-### 設計段階からのセキュリティ
-
-Google は、自社の**中核となるインフラストラクチャ**を構築し、運用しています。多層の物理セキュリティを備えた自社のデータセンター、**目的に合わせて作られたサーバーとネットワーク**の機器、そして**専用のセキュリティのハードウェアとソフトウェア**です。たとえば、信頼されたコードだけがマシンを起動することを確認する助けとなる Titan セキュリティチップがあります。顧客はこの基盤を引き継ぎます。ハードウェアのサプライチェーンのセキュリティ、物理的なアクセス制御、起動時の整合性を、自分で設計する必要はありません。
-
-### Google Threat Intelligence
-
-**Google Threat Intelligence** は、誰が、どのような方法とツールで攻撃しているかについて、組織に先回りしたインサイトを提供します。その分析は、3つのユニークな情報源に支えられています。
-
-- **Google の広範なグローバルな可視性**: 同社のプロダクトとネットワーク全体にわたる。
-- **Mandiant の最前線でのインシデント対応**の専門知識。実際の侵害を調査してきた経験に基づく。
-- **VirusTotal のクラウドソース**による、悪意のあるファイル、URL、ドメインに関する脅威検出データ。
-
-ビジネス上の価値は、攻撃が到達する前に行動できることです。たとえば、医療機関を狙うことで知られるグループに関連するインフラストラクチャを遮断するといったことです。
-
-### Security Command Center
-
-**Security Command Center** は、組織が Google Cloud 環境全体のセキュリティリスクと設定ミスを、先回りして発見し、優先順位を付け、是正できるよう支援します。公開されたバケット、過度に広範な IAM の付与、脆弱なソフトウェア、疑わしいアクティビティといった問題を見つけ、それらを順位付けするため、少人数のチームでも最も重要なものから修正できます。公開されていたテスト用のバケットは、優先度の高い検出結果として表示されていたはずです。
-
-### Google Security Operations
-
-**Google Security Operations** は、統合されたセキュリティ運用のプラットフォームです。大量のセキュリティのテレメトリ（クラウド、エンドポイント、ネットワーク、ID システムのログ）を取り込み、脅威を検出し、SIEM と SOAR の機能で調査と対応を速めます。何千もの互いに無関係なアラートの代わりに、アナリストは関連するイベントがすでに相関付けられたケースを扱えます。
-
-### AI を活用したセキュリティと、AI に特化したセキュリティのサービス
-
-- **Google Security Operations の Gemini**: アナリスト向けの AI による支援。たとえば、自然言語でセキュリティデータを検索し、ケースを要約し、次の手順を提案します。少人数のチームでも、より速く作業できます。
-- **AI Protection**: 組織が AI の資産を発見し、それらのリスクを評価し、ライフサイクル全体で AI のワークロードを保護するのに役立ちます。
-- **Model Armor**: モデルに送られるプロンプトと、そこから返ってくる応答を審査し、プロンプトインジェクションやジェイルブレイクの試み、有害なコンテンツ、機密データの漏えいを検出します。
-
-| ニーズ | Google のサービス | ビジネス上の価値 |
-|---|---|---|
-| 攻撃者が攻撃してくる前に把握する | Google Threat Intelligence | 先回りした防御 |
-| 設定ミスを見つけて修正する | Security Command Center | ミスによる侵害の減少 |
-| すべてのログを横断して検出し、対応する | Google Security Operations | 対応の高速化、見逃される攻撃の減少 |
-| アナリストの作業を速める | Google Security Operations の Gemini | 少人数のチームでより多くの作業ができる |
-| AI のワークロードを保護する | AI Protection | AI のリスクに対する可視性と制御 |
-| モデルの入力と出力を審査する | Model Armor | より安全なチャットボットとエージェント |
-
-### 少人数のチームに、少なく、つながったツールが役立つ理由
-
-少人数のセキュリティチームは、それぞれに独自のアラートがある、別々のコンソールを切り替えることで時間を失います。設定の検出結果、脅威インテリジェンス、検出データが1か所に集まると、1つの検出結果を、既知の攻撃者の活動や関連するログイベントと、1つの場所で照合できます。それにより、アラートから判断までの時間が短くなります。これは、待機しているのがわずか3人であるときに、最も重要な指標です。
-
-## 実際の仕組み
-
-CISO は、取締役会に多層の計画を示します。
-
-```text
-層           制御                                          ツール
-インフラ     設計段階からセキュアなプラットフォームを引き継ぐ    Google Cloud
-態勢         継続的な設定ミスの検出結果。「公開バケット」は重大で、4時間以内に修正  Security Command Center
-データ       患者データを分類し、テスト環境ではマスクする       Sensitive Data Protection
-モデル / エージェント  チャットボットのプロンプトと応答を審査する  Model Armor
-                       AI の資産を一覧化し、評価する           AI Protection
-検知         クラウド、エンドポイント、ID のログを、ケースに相関付ける  Google Security Operations
-アナリスト   自然言語による検索、ケースの要約                  Google SecOps の Gemini
-インテリジェンス 医療分野を狙う攻撃者に関連する指標             Google Threat Intelligence
+```oca-walkthrough
+{
+  "id": "cdl-5-2-defense-in-depth-flow",
+  "mode": "flow",
+  "title": "Google Cloudのdefense-in-depthとAI保護layer",
+  "caption": "Titan検証hardwareからposture scan、Model Armor、相関SecOps検出まで、脅威に対する独立guardrailをたどります。",
+  "trademark": "Google Cloud Digital Leader向けsecurity architectureの概念図。Google Cloud、Titan、Security Command Center、Model Armor、Google Security OperationsはGoogle LLCの商標です。OpenCert AcademyはGoogleと提携していません。",
+  "nodes": [
+    { "id": "infra", "label": "Titan hardwareとinfra" },
+    { "id": "posture", "label": "Security Command Center" },
+    { "id": "ai", "label": "Model ArmorとAI保護" },
+    { "id": "secops", "label": "Google SecOpsとGemini" }
+  ],
+  "steps": [
+    { "label": "1. 設計段階から安全な基盤", "note": "独自data center、custom network、Titan security chipが各customer VMの下でcryptographic boot integrityを自動検証します。", "activeNodes": ["infra"], "badge": "継承する基礎" },
+    { "label": "2. 事前のセキュリティ態勢管理", "note": "Security Command Centerがpublic storage bucketや広すぎるIAM roleなどのmisconfigurationを継続検出し、risk priorityを付けます。", "activeNodes": ["infra", "posture"], "activeEdge": "infra->posture", "badge": "posture（SCC）" },
+    { "label": "3. AI実行時のguardrail", "note": "AI ProtectionがAI assetをinventoryし、Model Armorがchatbot promptとreplyを検査してprompt injectionやPII leakageをblockします。", "activeNodes": ["posture", "ai"], "activeEdge": "posture->ai", "badge": "AI安全性" },
+    { "label": "4. 検出とresponseを統合", "note": "Google SecOpsがcloud、identity、endpoint logをGoogle Threat Intelligenceと相関させ、Geminiがanalystのtriageとsummaryを支援します。", "activeNodes": ["ai", "secops"], "activeEdge": "ai->secops", "badge": "SIEM / SOAR" }
+  ]
+}
 ```
 
-### 1週間後
+## Google Threat Intelligence、SCC、SecOps、AI セキュリティ tool
 
-Security Command Center が、新しい公開バケットを数分で検出し、そのオーナーが同じ日に修正します。テスターがチャットボットに、別の患者のデータを明かさせようとしますが、Model Armor がそのプロンプトを遮断します。Google Security Operations は4,000件のアラートを12件のケースにまとめ、Gemini がそれぞれを要約するため、3人のエンジニアは昼食の前に重要なものを確認できます。
+| 事業上の要件 | Google Cloudのproduct | 主な価値 |
+|---|---|---|
+| 攻撃前にactive attackerを知る | **Google Threat Intelligence** | **Google visibility**、**Mandiant** インシデント 応答、**VirusTotal** community データを統合 |
+| クラウド misconfigurationを発見し順位付け | **Security Command Center（SCC）** | public bucket、広いIAM、software flaw、risk pathを検出 |
+| telemetryを相関しIRを自動化 | **Google Security Operations** | クラウド、ID、エンドポイント、ネットワーク ログを扱う統合SIEM + SOAR |
+| 小さなセキュリティ チームを支援 | **Gemini in Google SecOps** | 自然言語ログ search、case summary、応答 stepの案内 |
+| AI ワークロードを発見・govern | **AI Protection** | モデル / dataset inventoryとAI固有のposture riskを可視化 |
+| prompt injectionとleakをblock | **Model Armor** | LLM input / outputのjailbreak、injection、PIIを検査 |
 
-### Google が行うことと行わないこと
+posture 検出事項、threat intelligence、ログ detectionを統合consoleで接続すると、別々のtoolを行き来する時間を減らし、小規模チームがrisk判断を早められます。
 
-Google はプラットフォーム、インテリジェンス、ツールを提供します。スタートアップは依然として、ポリシーを決め、検出結果を修正し、自社のデータとアクセスに責任を持ちます。Google をチームの一員にするとは、その規模と専門知識を活用することであり、責任を手放すことではありません。
+## Googleのsecure-by-design hardwareと運用基盤
 
-## よくある落とし穴
+市販serverを借りたroomに並べる方式と異なり、Googleは計算環境を設計、製造、運用します。
 
-- **1つの制御で十分だと考える。** 多層防御は、いずれかの層が失敗することを前提としています。
-- **Security Command Center と Google Security Operations を混同する。** 前者は Google Cloud 内の態勢とリスクを管理し、後者は多くのログソースをまたいで脅威を検出し、対応します。
-- **AI 特有のリスクを忘れる。** チャットボットとエージェントには、入力と出力の審査、そして資産の可視性が必要です。
-- **インテリジェンスの価値を無視する。** 攻撃者の手口を知っていれば、より早い段階で遮断できます。
-- **AI がアナリストに取って代わると考える。** Gemini はアナリストの作業を速めますが、判断するのは依然として人です。
+- **Physical データ center セキュリティ**: 多層perimeter fence、生体認証アクセス、継続監視、laser-based intrusion detection、visitor escort。
+- **Custom siliconとTitan boot integrity**: **Titan** hardware セキュリティ chipがcryptographic root of trustを確立し、server、router、firmwareがGoogle署名済みで改変されていないcodeから起動することを検証します。
+- **Private global ネットワークとservice間encryption**: データ center間trafficは専用private fiberを通り、複数層のencryptionとcryptographic service ID verificationで保護されます。
+- **自動software patchとrapid recovery**: fleet-wide automationがkernel / hypervisor セキュリティ fixをrunning customer ワークロードへの影響を抑えながら展開します。
 
-## 試験のポイント
+customerは初日からこのengineering investmentを継承し、データ center guard採用、hardware supply chain検証、独自firmware integrity監視を一から行わずに済みます。customer側のIAM、ポリシー、application、データ保護責任は残ります。
 
-- Google が AI スタックの各層（インフラストラクチャ、データ、モデル、プラットフォーム、エージェント）をどのように保護するかを認識できるようにする。
-- Google Threat Intelligence の情報源を挙げられるようにする。Google の可視性、Mandiant、VirusTotal。
-- Security Command Center と、Google Security Operations のような統合された SecOps プラットフォームの価値を説明できるようにする。
-- 設計段階からセキュアなインフラストラクチャと、AI セキュリティのサービス（Google Security Operations の Gemini、AI Protection、Model Armor）を説明できるようにする。
+## Mandiant、VirusTotal、GoogleをThreat Intelligenceで組み合わせる
 
-## まとめ
+実用的な**threat intelligence**は侵害前に3つの問いへ答えます。どのattackerが業界を狙うか。どのtacticやindicatorを再利用するか。自組織は今露出しているか。**Google Threat Intelligence**は次の情報源を組み合わせます。
 
-- 多層防御は、ハードウェアからエージェントまでの制御を層にします。
-- Google 独自のデータセンター、サーバー、ネットワーク、Titan チップが、設計段階からセキュアな基盤を形成します。
-- Google Threat Intelligence は、Google、Mandiant、VirusTotal のデータを活用します。
-- Security Command Center は、リスクと設定ミスを見つけ、優先順位を付けます。
-- Google Security Operations は、テレメトリを取り込み、検知と対応を速めます。
-- Model Armor と AI Protection は AI のワークロードを保護し、Gemini はアナリストを支援します。
+- **Google global visibility**: global DNS、web browsing safety、Gmail spam / phishing telemetry、クラウド abuse monitoringのsignal。
+- **Mandiant frontline expertise**: 多数のactive breach investigationで得たattacker tactic、nation-state profile、zero-day research。
+- **VirusTotal community dataset**: suspicious file hash、URL、domain、malware behaviorの大規模community dataset。
+
+feedを**Google Security Operations**へ統合すると、小規模SOCがIOC spreadsheetをappliance間で手動copyせず、過去のクラウド、エンドポイント、ID telemetryに新campaignを照合できます。
+
+## generative AIとagentic workflowを全体で保護する
+
+customer向けchatbotやautonomous agentには従来のweb vulnerability以外のriskもあります。**AI Protection**はdeployed モデル、dataset、notebook、training pipelineのinventoryを継続し、public モデル エンドポイントや過剰権限サービスアカウントなどのmisconfigurationを明らかにします。**Model Armor**はruntime firewallとして**incoming prompt**のprompt injection、jailbreak、悪意あるURLを検査し、**outgoing 応答**からPII、secret、toxic hallucinationが漏れないようscreeningします。**Gemini in Google Security Operations**は自然言語の質問をthreat hunting クエリへ変換し、インシデント summaryを作る支援をします。人のセキュリティ エンジニアは結果を検証し、判断責任を持ちます。
+
+## セキュリティ プラットフォーム統合のreturnを測る
+
+posture、intelligence、SIEM / SOAR、AI安全性をまとめると、mean time to detect（MTTD）、mean time to respond（MTTR）、重複vendor license、analyst burnoutを改善できる場合があります。10個のdashboardを個別に運用する代わりに、チームは実際のrisk 検出事項修正とインシデント playbookの訓練へ注力します。効果は導入前後のmetricで確認し、toolを統合しただけで自動的に改善すると決めつけず、実際のmetricで効果を確かめます。
+
+## 小さなセキュリティ チーム向けの導入roadmap
+
+最初の月はorganization rootで**Security Command Center**を有効にし、public bucket、2SV未設定、過剰権限サービスアカウントを含む重大misconfigurationを直します。次にクラウド、ID、エンドポイント ログを**Google Security Operations**へrouteし、**Google Threat Intelligence** feedを加えます。最後にproduction Gemini chatbotやagentic workflowの前段に**Model Armor**と**AI Protection**を配置し、セキュリティ headcountをすぐ3倍にしなくてもAI initiativeを既存標準で管理できるようにします。
+
+四半期の**threat-informed 確認**ではGoogle Threat Intelligence advisoryをactive SCC 検出事項と照合します。attackerが試す前に発生可能性の高いmisconfigurationを閉じれば、Googleのglobal visibility、Mandiant expertise、VirusTotal intelligenceを事業risk低減につなげられます。
+
+## layered healthcare planの導入から1週間後
+
+```text
+月曜     SCCが新しい公開test bucketを数分で検出。担当者が同日修正
+火曜     red-team promptがpatient botに別recordを要求。Model Armorがblock
+金曜     Google SecOpsが4,000件のraw alertを12件の相関caseへ整理
+         Geminiが各caseを要約し、3人のengineer全員が昼前にreview
+```
+
+Googleをセキュリティ チームの一員として活用すると、**scale、intelligence、tooling**を得られます。ただしcustomerのポリシー、IAM 確認、修正責任を手放すことではありません。
+
+:::predict executiveがSecurity Command CenterとGoogle Security Operationsの違いを一文で尋ねました。どう答えますか？
+**Security Command Center**はGoogle Cloud内のクラウド posture riskとmisconfigurationを継続検出・優先付けし、**Google Security Operations**はクラウド、エンドポイント、ID、ネットワーク ログを横断するSIEM / SOARの脅威検出と応答を提供します。
+:::
+
+:::warning AI assistantはanalystを速めるが、人の判断を置き換えない
+**Gemini in Google SecOps**はアラート summaryやsearch クエリ草案を速く作れますが、containment判断と影響の大きいインシデント escalationの検証責任は人のセキュリティ エンジニアにあります。
+:::
+
+:::exam-lens cdl-5.2で問われること
+**Google Threat Intelligence**の3本柱（Google visibility、Mandiant、VirusTotal）、AI stackの5 セキュリティ 層、secure-by-design hardwareの**Titan**を理解します。**Security Command Center**、**Google Security Operations**、**Gemini in SecOps**、**AI Protection**、**Model Armor**の違いを正確に説明します。
+:::
