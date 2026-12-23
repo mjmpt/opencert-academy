@@ -1,0 +1,20 @@
+id: dp900-q-0054
+exam: dp-900
+lang: it
+scenario: Un analista apre un report Power BI in cui una tabella è suddivisa in tabelle di ricerca normalizzate (Product, Subcategory e Category). Gli utenti vogliono sapere quali fattori incidono maggiormente sull’abbandono dei clienti e approfondire i livelli annidati.
+question: Quale combinazione di termine di progettazione del modello e visual di Power BI è adatta a questo scenario?
+options:
+- id: a
+  text: Un modello Eventstream con una tabella statica che mostra GUID grezzi.
+- id: b
+  text: Un’esportazione CSV semplice con un misuratore che mostra un unico valore obiettivo.
+- id: c
+  text: Un flusso Kafka diretto con un grafico a linee che nasconde i nomi delle categorie.
+- id: d
+  text: Una struttura a schema a fiocco di neve abbinata al visual Key influencers.
+explanation:
+  correct: Una catena di dimensioni normalizzata a più livelli assomiglia a uno schema a fiocco di neve. Il visual Key influencers individua i principali fattori che contribuiscono a un risultato, come l’abbandono dei clienti.
+  wrong:
+    a: Eventstreams acquisisce dati in streaming e una tabella di GUID grezzi non analizza le cause dell’abbandono dei clienti.
+    b: Un misuratore segue il progresso verso un obiettivo, ma non individua i fattori determinanti tra le categorie.
+    c: Un flusso Kafka è una fonte di acquisizione. Nascondere i nomi delle categorie elimina il contesto necessario per spiegare l’abbandono.

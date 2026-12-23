@@ -1,0 +1,16 @@
+id: dp900-q-0037
+exam: dp-900
+lang: ar
+scenario: "ترحل مجموعة هندسة تجزئة تطبيق كتالوج قائم على MongoDB إلى Azure وتريد مواصلة استخدام برامج تشغيل MongoDB المألوفة ودلالات المستندات ضمن خدمة مدارة بالكامل."
+question: "أي واجهة في Azure Cosmos DB تدعم تطبيقات مستندات MongoDB الحالية؟"
+options:
+  - { id: a, text: "Azure Cosmos DB for Apache Gremlin." }
+  - { id: b, text: "Azure Cosmos DB for Apache Cassandra." }
+  - { id: c, text: "Azure Cosmos DB for Table." }
+  - { id: d, text: "Azure Cosmos DB for MongoDB." }
+explanation:
+  correct: "تتيح Azure Cosmos DB for MongoDB تشغيل التطبيقات الموجهة للمستندات على خلفية Cosmos DB مدارة بالكامل باستخدام توافق MongoDB."
+  wrong:
+    a: "تستخدم Apache Gremlin نماذج الرسوم البيانية لا تطبيقات مستندات MongoDB."
+    b: "تستخدم Apache Cassandra جداول عائلات الأعمدة العريضة لا مجموعات MongoDB."
+    c: "تخدم واجهة Table كيانات بسيطة من المفاتيح والسمات ومتوافقة مع Azure Tables."

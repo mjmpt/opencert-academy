@@ -1,0 +1,16 @@
+id: dp900-q-0032
+exam: dp-900
+lang: pt-br
+scenario: "Uma equipe de operações guarda relatórios regulatórios PDF no Azure Blob Storage. Depois de 30 dias, os relatórios são pouco consultados, mas precisam estar disponíveis rapidamente para auditoria e permanecer econômicos por pelo menos 90 dias antes do arquivamento."
+question: "Que camada online do Azure Blob Storage atende dados raramente acessados, com orientação de retenção mínima de 90 dias?"
+options:
+  - { id: a, text: "Camada Cold para acesso raro e recuperação rápida." }
+  - { id: b, text: "Camada Hot para leitura e gravação frequentes." }
+  - { id: c, text: "Camada Cool com duração mínima de 30 dias." }
+  - { id: d, text: "Camada Archive offline, com reidratação em horas." }
+explanation:
+  correct: "Cold é uma camada online para dados raramente acessados que ainda precisam de recuperação rápida. O armazenamento custa menos que Cool, e a duração mínima recomendada é 90 dias."
+  wrong:
+    b: "Hot tem o maior custo de armazenamento e atende blobs lidos ou alterados com frequência."
+    c: "Cool atende dados pouco acessados com mínimo de 30 dias. Não é a camada rara com orientação de 90 dias."
+    d: "Archive é offline, precisa de reidratação em horas e tem duração mínima de 180 dias."

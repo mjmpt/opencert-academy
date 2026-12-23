@@ -1,0 +1,16 @@
+id: dp900-q-0026
+exam: dp-900
+lang: ar
+scenario: "يعمل نظام ERP تصنيع قديم على SQL Server محلي ويتطلب التحكم على مستوى نظام التشغيل، وبرامج تشغيل مخصصة من جهات خارجية، وتحكما دقيقا في توقيت نوافذ صيانة تحديثات النظام خلال نقل بطريقة lift-and-shift."
+question: "أي خيار نشر Azure SQL يوفر تحكما كاملا في نظام التشغيل ومحرك قاعدة البيانات معا؟"
+options:
+  - { id: a, text: "فئة الحوسبة serverless في Azure SQL Database." }
+  - { id: b, text: "Azure Cosmos DB باستخدام واجهة NoSQL." }
+  - { id: c, text: "SQL Server على Azure Virtual Machines (IaaS)." }
+  - { id: d, text: "Azure Data Lake Storage مع قوائم ACL بنمط POSIX." }
+explanation:
+  correct: "يعمل SQL Server على Azure Virtual Machines بوصفه IaaS ويمنح تحكما كاملا في نظام التشغيل وإعدادات محرك قاعدة البيانات ونماذج الاسترداد وجداول الصيانة."
+  wrong:
+    a: "تعد Azure SQL Database خدمة PaaS وتجرد المستأجر من التحكم بنظام التشغيل الأساسي والتصحيحات."
+    b: "Azure Cosmos DB منصة NoSQL مدارة، وليست SQL Server مع تحكم على مستوى نظام التشغيل."
+    d: "يخزن Azure Data Lake Storage ملفات كائنات للتحليلات ولا يشغل أحمال عمل ERP على SQL Server."

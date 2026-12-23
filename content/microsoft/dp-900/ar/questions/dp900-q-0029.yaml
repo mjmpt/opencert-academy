@@ -1,0 +1,16 @@
+id: dp900-q-0029
+exam: dp-900
+lang: ar
+scenario: "تريد مؤسسة نقل عدة قواعد SQL Server محلية مترابطة إلى خيار PaaS، مع الحفاظ على توافق واسع مع مستوى مثيل SQL Server من دون إدارة نظام التشغيل الضيف الأساسي."
+question: "أي عضو في عائلة Azure SQL يقع بين PaaS لقاعدة واحدة وIaaS المعتمد على الأجهزة الظاهرية لهذا الترحيل؟"
+options:
+  - { id: a, text: "Azure SQL Managed Instance." }
+  - { id: b, text: "Azure Database for MySQL flexible server." }
+  - { id: c, text: "SQL Server على Azure Virtual Machines." }
+  - { id: d, text: "نقطة نهاية Kafka في Azure Event Hubs." }
+explanation:
+  correct: "توفر Azure SQL Managed Instance تجربة PaaS مدارة مع توافق مرتفع على مستوى مثيل SQL Server، فتقلل صعوبة الترحيل وتزيل مسؤولية إدارة نظام التشغيل."
+  wrong:
+    b: "يستهدف MySQL flexible server أحمال MySQL مفتوحة المصدر، لا ترحيل SQL Server."
+    c: "يمثل SQL Server على Azure VMs خدمة IaaS، ولذلك يظل فريقك مسؤولا عن نظام التشغيل الضيف وتصحيحاته."
+    d: "Azure Event Hubs منصة لاستيعاب تدفق البيانات، لا خدمة قاعدة بيانات علائقية."

@@ -1,0 +1,20 @@
+id: dp900-q-0034
+exam: dp-900
+lang: it
+scenario: Un’applicazione di inventario richiede un archivio NoSQL a basso costo per semplici record di configurazione dei dispositivi. Ogni elemento ha una chiave univoca e attributi flessibili, senza bisogno di join complessi o scritture globali in più aree.
+question: Quale servizio Azure Storage è adatto a questo carico di lavoro senza schema basato su chiavi e attributi?
+options:
+- id: a
+  text: Azure Files con punti di montaggio NFS per Linux.
+- id: b
+  text: Azure SQL Managed Instance nel livello Business Critical.
+- id: c
+  text: Azure Blob Storage configurato per video in streaming.
+- id: d
+  text: Azure Table Storage per dati NoSQL senza schema.
+explanation:
+  correct: Azure Table Storage archivia entità NoSQL strutturate con un modello senza schema basato su chiave e attributi, adatto a record flessibili che non richiedono join relazionali.
+  wrong:
+    a: Azure Files espone condivisioni di file ai sistemi operativi, non record strutturati di chiavi e attributi.
+    b: Azure SQL Managed Instance è un’offerta PaaS relazionale SQL Server completa, progettata per join transazionali e carichi di lavoro più costosi.
+    c: Azure Blob Storage contiene oggetti non strutturati, non righe NoSQL interrogabili di chiavi e attributi.

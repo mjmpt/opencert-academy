@@ -1,0 +1,25 @@
+id: dp900-q-0051
+exam: dp-900
+lang: fr
+scenario: Une développeuse BI conçoit un schéma en étoile Power BI pour un distributeur international.
+  Les commandes de vente enregistrent la quantité vendue et des clés de date, de produit et de client.
+  Une table distincte décrit le nom du produit, sa marque et sa catégorie.
+question: Comment ces deux tables doivent-elles être classées dans le schéma en étoile ?
+options:
+- id: a
+  text: Les commandes de vente forment une table de dimensions ; les produits, une table de faits.
+- id: b
+  text: Les commandes de vente forment une table de faits ; les produits, une table de dimensions.
+- id: c
+  text: Les deux tables sont des journaux blob non structurés sans relations.
+- id: d
+  text: Les deux tables sont des fichiers d’archives hors ligne en dehors du modèle de données.
+explanation:
+  correct: Les tables de faits enregistrent des observations et des événements numériques, comme les commandes
+    et quantités vendues, avec des clés de dimension. Les tables de dimensions décrivent les entités métier,
+    comme les produits, les noms, les marques et les catégories.
+  wrong:
+    a: Cette réponse inverse les définitions des tables de faits et de dimensions dans un schéma en étoile.
+    c: Les schémas en étoile modélisent des tables analytiques structurées reliées par des relations un-à-plusieurs.
+    d: Les modèles sémantiques Power BI interrogent activement les tables de faits et de dimensions ;
+      ils ne les excluent pas comme archives.

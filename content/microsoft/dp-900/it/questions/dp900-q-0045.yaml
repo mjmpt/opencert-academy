@@ -1,0 +1,20 @@
+id: dp900-q-0045
+exam: dp-900
+lang: it
+scenario: Una società di servizi pubblici calcola le fatture mensili dei clienti ogni 30 giorni usando i consumi dei contatori già raccolti. Nel frattempo, un centro operativo della rete controlla i picchi di tensione entro millisecondi da ogni lettura del sensore.
+question: Quale affermazione distingue correttamente le due modalità di elaborazione?
+options:
+- id: a
+  text: La fatturazione è elaborazione batch; il rilevamento dei picchi è elaborazione streaming.
+- id: b
+  text: La fatturazione è elaborazione streaming; il rilevamento dei picchi è elaborazione batch.
+- id: c
+  text: Entrambi i carichi di lavoro sono processi di ripristino offline di archivi.
+- id: d
+  text: Entrambi i carichi di lavoro richiedono pagamenti con carta OLTP rigorosamente normalizzati.
+explanation:
+  correct: L’elaborazione batch raccoglie ed elabora gruppi di record storici secondo una pianificazione, come le fatture mensili. L’elaborazione streaming analizza dati continui in movimento man mano che arrivano gli eventi, come i picchi di tensione.
+  wrong:
+    b: Questa opzione inverte le definizioni di elaborazione batch pianificata e streaming continuo in tempo reale.
+    c: Il ripristino da archivio ripristina blob Cold da archiviazione offline; non calcola fatture o avvisi di rete in tempo reale.
+    d: Né la fatturazione mensile delle utenze né gli avvisi di picco dei sensori sono carichi di lavoro OLTP per pagamenti con carta.

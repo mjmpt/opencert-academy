@@ -1,0 +1,31 @@
+id: dp900-q-0015
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A manufacturing operations dashboard displays multi-year defect counts organized around a cube, star, or snowflake schema covering hundreds of gigabytes to several petabytes of records."
+question: "Which processing category directly supports this reporting schema and scale?"
+options:
+  - { id: a, text: "Single-row key-value session storage." }
+  - { id: b, text: "Desktop spreadsheet formula editing." }
+  - { id: c, text: "Online analytical processing (OLAP)." }
+  - { id: d, text: "Online transaction processing (OLTP)." }
+answer: [c]
+explanation:
+  correct: "OLAP uses cube, star, or snowflake schemas and scales from hundreds of gigabytes to multiple petabytes for complex analytical queries."
+  wrong:
+    a: "Key-value stores serve fast lookups by single key rather than multi-year analytical schema aggregations."
+    b: "Local spreadsheets cannot efficiently manage hundreds of gigabytes to petabytes of defect history."
+    d: "OLTP focuses on individual operational transactions rather than large multi-year reporting schemas."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing
+    title: "Online analytical processing (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Cube, star, or snowflake schema", "petabytes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

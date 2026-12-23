@@ -1,0 +1,26 @@
+id: dp900-q-0003
+exam: dp-900
+lang: fr
+scenario: Un hôpital archive des images radiographiques numérisées, des fichiers audio de dictée et des
+  vidéos de sortie directement dans un stockage d’objets cloud pour une conservation à long terme.
+question: Quelle caractéristique définit le mieux cet ensemble de fichiers ?
+options:
+- id: a
+  text: Il s’agit de données non structurées, sans schéma prédéfini de lignes ou de champs.
+- id: b
+  text: Il s’agit de données structurées parce que tous les fichiers partagent le même conteneur de stockage.
+- id: c
+  text: Il s’agit de données semi-structurées parce que chaque fichier porte une extension nommée.
+- id: d
+  text: Il s’agit de données relationnelles parce que des identifiants de patients figurent dans les noms
+    de fichier.
+explanation:
+  correct: Les images, le son et la vidéo sont des données non structurées, car leur contenu interne ne
+    suit pas de modèle de données tabulaire ou balisé prédéfini.
+  wrong:
+    b: Placer des fichiers dans le même conteneur organise leur emplacement de stockage, pas le schéma
+      interne du contenu multimédia.
+    c: Une extension identifie le format de fichier pour une application de visualisation, mais ne constitue
+      pas un schéma d’enregistrement auto-descriptif dans la charge utile.
+    d: Inclure un identifiant dans un nom de fichier ne transforme pas des fichiers multimédias binaires
+      en tables relationnelles avec lignes, colonnes et relations.

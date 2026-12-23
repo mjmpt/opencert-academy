@@ -1,0 +1,21 @@
+id: dp900-q-0046
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一個聯網汽車平台需要以低延遲每秒引入數百萬條遙測事件。現有事件產生方已使用 Apache Kafka 協議，團隊不想管理 Kafka 叢集。
+question: 哪項 Azure 服務提供內建 Kafka 相容性的受控高吞吐量事件引入？
+options:
+- id: a
+  text: Azure Database for PostgreSQL flexible server
+- id: b
+  text: 帶 SMB 混合同步的 Azure Files
+- id: c
+  text: Azure Event Hubs 流平台
+- id: d
+  text: Azure Table Storage 鍵屬性服務
+explanation:
+  correct: Azure Event Hubs 是完全受控的即時流平台，每秒可引入數百萬個事件，並內建 Apache Kafka 相容性，無需管理 Kafka 叢集。
+  wrong:
+    a: PostgreSQL flexible server 是關係資料庫，不是相容 Kafka 的高吞吐量事件引入代理。
+    b: Azure Files 提供共用檔案系統，不用於連續事件流引入。
+    d: Azure Table Storage 儲存 NoSQL 實體，不會每秒引入數百萬條 Kafka 遙測訊息。

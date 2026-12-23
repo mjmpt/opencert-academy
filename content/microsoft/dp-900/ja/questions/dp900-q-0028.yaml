@@ -1,0 +1,22 @@
+id: dp900-q-0028
+exam: dp-900
+lang: ja
+scenario: メディア企業はオンプレミスの MySQL Community Edition アプリケーションを移行します。アプリケーションはバージョン 8.0 と 8.4 をサポートしています。運用チームは、メンテナンス時間のスケジュール、自動パッチ適用、最大
+  35 日前までの特定時点への復元を必要としています。
+question: これらの MySQL 機能を提供する Azure のマネージド データベース サービスはどれですか。
+options:
+- id: a
+  text: Azure SQL Managed Instance の Business Critical 層
+- id: b
+  text: Azure Database for PostgreSQL の Burstable サーバー
+- id: c
+  text: Cool アクセス層に構成した Azure Blob Storage
+- id: d
+  text: Azure Database for MySQL flexible server
+explanation:
+  correct: Azure Database for MySQL flexible server は MySQL Community Edition を基盤とし、バージョン 5.7、8.0、8.4
+    などをサポートします。スケジュールされたメンテナンス時間、自動パッチ適用、最大 35 日前までの特定時点への復元を提供します。
+  wrong:
+    a: Azure SQL Managed Instance は SQL Server エンジンを使い、MySQL Community Edition ではありません。
+    b: PostgreSQL flexible server は PostgreSQL エンジンを実行し、MySQL ではありません。
+    c: Azure Blob Storage は非構造化オブジェクトを保存します。MySQL クエリの実行やデータベースの特定時点への復元は行いません。

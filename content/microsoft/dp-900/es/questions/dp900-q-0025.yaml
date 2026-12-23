@@ -1,0 +1,16 @@
+id: dp900-q-0025
+exam: dp-900
+lang: es
+scenario: "Una startup de software desarrolla una aplicación web nueva en Azure. Busca un motor relacional SQL Server administrado por completo como PaaS, con revisiones automáticas y poca administración de infraestructura."
+question: "¿Qué servicio de la familia Azure SQL se adapta mejor a una aplicación moderna nativa de la nube?"
+options:
+  - { id: a, text: "Azure SQL Database configurado como PaaS." }
+  - { id: b, text: "SQL Server instalado manualmente en una máquina virtual Azure." }
+  - { id: c, text: "Azure Table Storage con filas de entidad sin esquema." }
+  - { id: d, text: "Azure Files que aloja archivos MDF locales compartidos." }
+explanation:
+  correct: "Azure SQL Database es una base relacional administrada como servicio (PaaS), basada en el motor SQL Server y diseñada para aplicaciones modernas con poca carga operativa."
+  wrong:
+    b: "SQL Server en máquinas virtuales Azure es una implementación IaaS y el equipo administra el sistema operativo y el motor."
+    c: "Azure Table Storage es un almacén NoSQL de clave y atributo, no un motor relacional SQL Server."
+    d: "Azure Files ofrece recursos compartidos SMB y NFS, no un servicio de motor SQL Server administrado."

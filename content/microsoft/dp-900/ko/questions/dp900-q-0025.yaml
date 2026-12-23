@@ -1,0 +1,20 @@
+id: dp900-q-0025
+exam: dp-900
+lang: ko
+scenario: 소프트웨어 스타트업이 Azure에서 새 클라우드 웹 애플리케이션을 구축합니다. 팀은 자동 패치와 최소한의 인프라 관리가 가능한 완전 관리형 관계형 SQL Server 엔진 PaaS를 원합니다.
+question: 현대적인 클라우드 네이티브 애플리케이션에 가장 적합한 Azure SQL 제품군 구성원은 무엇입니까?
+options:
+- id: a
+  text: PaaS 제품으로 구성한 Azure SQL Database
+- id: b
+  text: Azure VM에 수동으로 설치한 SQL Server
+- id: c
+  text: 스키마리스 엔터티 행을 사용하는 Azure Table storage
+- id: d
+  text: 공유 로컬 MDF 첨부 파일을 호스팅하는 Azure Files
+explanation:
+  correct: Azure SQL Database는 SQL Server 엔진 기반의 관리형 관계형 데이터베이스 서비스(PaaS)로 운영 부담을 낮춘 현대 클라우드 앱용입니다.
+  wrong:
+    b: Azure Virtual Machines의 SQL Server는 IaaS 배포이므로 팀이 OS 및 엔진 유지 관리를 맡습니다.
+    c: Azure Table storage는 관계형 SQL Server 엔진이 아니라 NoSQL 키-속성 저장소입니다.
+    d: Azure Files는 SMB 및 NFS 파일 공유를 제공하며 관리형 SQL Server 데이터베이스 엔진 서비스가 아닙니다.

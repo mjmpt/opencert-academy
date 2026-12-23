@@ -1,0 +1,20 @@
+id: dp900-q-0041
+exam: dp-900
+lang: it
+scenario: Un’azienda vuole un’unica piattaforma di analisi SaaS in cui Data Engineering, Data Factory, Data Science, Real-Time Intelligence, Data Warehouse e Databases operino su una base di archiviazione condivisa.
+question: Quale piattaforma Microsoft unifica tutte queste esperienze di analisi su un archivio condiviso?
+options:
+- id: a
+  text: Azure Queues all’interno di un account di archiviazione.
+- id: b
+  text: Azure Files con cache cloud ibrida.
+- id: c
+  text: Azure Database for MySQL flexible server.
+- id: d
+  text: Microsoft Fabric con carichi di lavoro integrati.
+explanation:
+  correct: Microsoft Fabric è una piattaforma di analisi end-to-end che riunisce Data Engineering, Data Factory, Data Science, Real-Time Intelligence, Data Warehouse e Databases su un modello condiviso di calcolo e archiviazione.
+  wrong:
+    a: Azure Queues è un archivio di messaggi per componenti applicativi, non una piattaforma di analisi integrata.
+    b: Azure Files offre file system condivisi, non strumenti integrati per Spark, data warehouse e analisi in tempo reale.
+    c: MySQL flexible server è un database relazionale open source gestito, non una suite unificata di analisi.

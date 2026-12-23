@@ -1,0 +1,20 @@
+id: dp900-q-0047
+exam: dp-900
+lang: ru
+scenario: Команда эксплуатации непрерывно получает данные потока кликов и телеметрию из Event Hubs и IoT Hub. Нужно обнаруживать закономерности непрерывными запросами на основе SQL и передавать преобразованные результаты в Azure SQL Database и Blob Storage.
+question: Какая управляемая служба Azure выполняет роль механизма потоковой обработки на основе SQL?
+options:
+- id: a
+  text: Запускаемый ежемесячно триггер Azure Data Factory.
+- id: b
+  text: Механизм обработки Azure Stream Analytics.
+- id: c
+  text: Уровень доступа Cold в Azure Blob Storage.
+- id: d
+  text: Azure Database for MySQL Community Edition.
+explanation:
+  correct: Azure Stream Analytics запрашивает потоковые входные данные, например из Event Hubs и IoT Hub, на языке на основе SQL и может записывать результаты в Azure SQL Database и Blob Storage.
+  wrong:
+    a: Ежемесячный триггер Data Factory запускает пакетную задачу по расписанию. Здесь нужна непрерывная обработка поступающих событий.
+    c: Уровень Blob Storage Cold предназначен для редко используемых файлов, а не для выполнения SQL-запросов к живым потокам событий.
+    d: MySQL это реляционная база данных, а не механизм непрерывной обработки потоков.

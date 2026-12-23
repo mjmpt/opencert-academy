@@ -1,0 +1,20 @@
+id: dp900-q-0038
+exam: dp-900
+lang: id
+scenario: Perusahaan telekomunikasi sudah menjalankan aplikasi dengan tabel keluarga kolom lebar Apache Cassandra. Mereka ingin pindah ke API Azure Cosmos DB terkelola dengan sedikit perubahan pada pemodelan data keluarga kolom.
+question: API mana yang sebaiknya dipilih tim di Azure Cosmos DB?
+options:
+- id: a
+  text: Azure Cosmos DB for Apache Gremlin untuk edge graf.
+- id: b
+  text: Azure Cosmos DB for Apache Cassandra untuk keluarga kolom.
+- id: c
+  text: Azure Cosmos DB for Table untuk pencarian kunci-nilai dasar.
+- id: d
+  text: Azure Database for MySQL flexible server untuk tabel SQL.
+explanation:
+  correct: Azure Cosmos DB for Apache Cassandra menyediakan penyimpanan keluarga kolom terkelola yang kompatibel dengan beban Apache Cassandra yang sudah ada.
+  wrong:
+    a: Apache Gremlin memodelkan vertex dan edge graf, bukan keluarga kolom lebar.
+    c: API Table menyediakan penyimpanan kunci/atribut sederhana, bukan kompatibilitas keluarga kolom Cassandra.
+    d: Azure Database for MySQL flexible server adalah layanan database relasional di luar Azure Cosmos DB.

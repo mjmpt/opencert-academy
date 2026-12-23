@@ -1,0 +1,20 @@
+id: dp900-q-0049
+exam: dp-900
+lang: ja
+scenario: データ アーキテクトは、若手エンジニアが提出したリアルタイム不正検出パイプラインの設計をレビューし、Azure Event Hubs と Azure Stream Analytics を比較しています。
+question: Event Hubs と Stream Analytics の主なアーキテクチャ上の違いは何ですか。
+options:
+- id: a
+  text: Event Hubs はストリームを取り込みバッファーし、Stream Analytics はクエリと変換を行う。
+- id: b
+  text: Event Hubs は Power BI のスター スキーマを作り、Stream Analytics は Blob Storage を置き換える。
+- id: c
+  text: Event Hubs はバッチ T-SQL バックアップを実行し、Stream Analytics はリレーショナル MySQL テーブルをホストする。
+- id: d
+  text: Event Hubs はオフライン Archive ファイルを作り、Stream Analytics は Azure AD サインインを置き換える。
+explanation:
+  correct: Event Hubs は毎秒数百万件のストリーミング イベントを受信してバッファーする取り込みプラットフォームです。Stream Analytics はイベントのパターンを分析し、流れているデータを変換する処理エンジンです。
+  wrong:
+    b: どちらのサービスも Power BI のスター スキーマを作成せず、Blob Storage のオブジェクト保持機能を直接置き換えません。
+    c: Event Hubs は T-SQL バックアップを管理しません。Stream Analytics はリレーショナル MySQL データベースをホストしません。
+    d: Archive ファイルと ID サインイン サービスは、それぞれストレージとセキュリティの別の用途を担います。

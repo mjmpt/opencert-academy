@@ -1,0 +1,20 @@
+id: dp900-q-0002
+exam: dp-900
+lang: id
+scenario: API pengiriman mengembalikan payload JSON. Sebagian paket memuat deklarasi bea cukai opsional dan larik bertingkat berisi peristiwa pelacakan, sedangkan paket lain tidak memiliki bidang tersebut.
+question: Bagaimana tim data sebaiknya mengklasifikasikan payload JSON ini?
+options:
+- id: a
+  text: Payload biner tidak terstruktur tanpa tag metadata.
+- id: b
+  text: Baris relasional ternormalisasi dengan kunci asing tetap.
+- id: c
+  text: Rekaman kubus multidimensi yang dibuat untuk agregasi.
+- id: d
+  text: Data semi-terstruktur dengan bidang fleksibel yang mendeskripsikan dirinya sendiri.
+explanation:
+  correct: Dokumen JSON merupakan data semi-terstruktur karena kunci dan struktur bertingkat mendeskripsikan setiap rekaman, sementara bidang opsional atau bervariasi tetap diperbolehkan.
+  wrong:
+    a: Data tidak terstruktur tidak memiliki label bidang eksplisit, sedangkan JSON menyimpan kunci bernama dan struktur bertingkat.
+    b: Baris relasional memerlukan skema tabel yang telah ditetapkan dan seragam untuk semua entri dalam tabel.
+    c: Kubus multidimensi adalah model agregasi analitik, bukan payload pesan API yang fleksibel.

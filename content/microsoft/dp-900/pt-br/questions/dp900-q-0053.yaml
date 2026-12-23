@@ -1,0 +1,16 @@
+id: dp900-q-0053
+exam: dp-900
+lang: pt-br
+scenario: "Uma pessoa diretora financeira quer visualizar como o lucro anual inicial muda passo a passo após somar os ganhos de linhas de produto e subtrair custos de frete, impostos e garantia, até chegar ao lucro líquido final."
+question: "Qual visual Power BI mostra um total acumulado de mudanças positivas e negativas que contribuem para um valor final?"
+options:
+  - { id: a, text: "Gráfico de cascata que mostra acréscimos e subtrações incrementais." }
+  - { id: b, text: "Gráfico de dispersão que plota pares de coordenadas numéricas sem relação." }
+  - { id: c, text: "Visual de cartão que mostra somente o número final do lucro líquido." }
+  - { id: d, text: "Visual de mapa que colore países conforme a contagem de lojas regionais." }
+explanation:
+  correct: "Gráficos de cascata mostram um total acumulado conforme valores positivos e negativos são somados ou subtraídos. Por isso, são ideais para explicar pontes de lucro e variações."
+  wrong:
+    b: "Gráficos de dispersão destacam correlações e grupos de duas variáveis numéricas, em vez de pontes de total acumulado."
+    c: "Um cartão mostra um único valor resumido, sem detalhar os fatores positivos e negativos."
+    d: "Visuais de mapa representam distribuição geográfica, não ajustes financeiros sequenciais."

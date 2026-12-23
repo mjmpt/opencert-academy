@@ -1,0 +1,31 @@
+id: dp900-q-0040
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A logistics firm copies raw CSV and JSON extracts from 12 source databases into a cloud lakehouse first, and then uses the target platform's compute engine to clean and reshape the data into curated tables."
+question: "How does ELT differ from traditional ETL in this pipeline?"
+options:
+  - { id: a, text: "ELT eliminates data loading by querying source laptops directly." }
+  - { id: b, text: "ELT transforms data inside the target store after loading it." }
+  - { id: c, text: "ELT only accepts unstructured video rather than table extracts." }
+  - { id: d, text: "ELT runs all joins manually inside desktop spreadsheet macros." }
+answer: [b]
+explanation:
+  correct: "In an ELT (extract, load, transform) pipeline, raw data is loaded into the target data store first, and transformations run using the target store's compute instead of a separate staging server."
+  wrong:
+    a: "ELT loads extracted source data into the target platform before transforming it."
+    c: "ELT handles structured, semi-structured, and unstructured datasets across warehouses and data lakes."
+    d: "ELT automates scalable cloud transformations rather than relying on manual spreadsheet macros."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+    title: "Extract, transform, and load (ETL) (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Extract, load, transform (ELT)", "transformation occurs in the target data store"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

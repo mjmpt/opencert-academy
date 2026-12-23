@@ -1,0 +1,16 @@
+id: dp900-q-0041
+exam: dp-900
+lang: ar
+scenario: "تريد مؤسسة منصة تحليلات SaaS واحدة تعمل فيها أحمال Data Engineering وData Factory وData Science وReal-Time Intelligence وData Warehouse وDatabases فوق أساس تخزين مشترك."
+question: "أي منصة من Microsoft توحد تجارب التحليلات هذه فوق تخزين مشترك؟"
+options:
+  - { id: a, text: "Azure Queues داخل حساب تخزين." }
+  - { id: b, text: "Azure Files مع تخزين سحابي مؤقت هجين." }
+  - { id: c, text: "Azure Database for MySQL flexible server." }
+  - { id: d, text: "Microsoft Fabric مع أحمال عمل متكاملة." }
+explanation:
+  correct: "Microsoft Fabric منصة تحليلات متكاملة من البداية إلى النهاية، تجمع Data Engineering وData Factory وData Science وReal-Time Intelligence وData Warehouse وDatabases ضمن نموذج حوسبة وتخزين مشترك."
+  wrong:
+    a: "Azure Queues مخزن مراسلة لمكونات التطبيقات، وليست منصة تحليلات متكاملة."
+    b: "توفر Azure Files أنظمة ملفات مشتركة، لا أدوات Spark والمستودعات وتحليلات الوقت الفعلي المتكاملة."
+    c: "MySQL flexible server قاعدة بيانات علائقية مفتوحة المصدر ومدارة، لا مجموعة تحليلات موحدة."

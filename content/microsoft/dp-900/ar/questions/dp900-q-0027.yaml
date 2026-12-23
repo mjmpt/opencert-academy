@@ -1,0 +1,16 @@
+id: dp900-q-0027
+exam: dp-900
+lang: ar
+scenario: "يشغل فريق تطوير بوابة ويب على PostgreSQL حاليا ويخطط للانتقال إلى Azure. ويريد قاعدة بيانات مفتوحة المصدر ومدارة بالكامل، مع معلمات خادم قابلة للتهيئة، وضوابط تكلفة الإيقاف والتشغيل، وتوافر عال متكرر عبر مناطق التوفر."
+question: "أي خدمة في Azure تلبي هذه المتطلبات؟"
+options:
+  - { id: a, text: "مجموعة مرنة في Azure SQL Database." }
+  - { id: b, text: "Azure Database for PostgreSQL flexible server." }
+  - { id: c, text: "مهمة بث في Azure Stream Analytics." }
+  - { id: d, text: "Azure Cosmos DB for Apache Gremlin." }
+explanation:
+  correct: "Azure Database for PostgreSQL flexible server خدمة PostgreSQL مفتوحة المصدر ومدارة بالكامل، وتوفر التحكم بالإعدادات وتحسين التكلفة عبر الإيقاف والتشغيل والتوافر العالي المتكرر عبر المناطق."
+  wrong:
+    a: "تشغل Azure SQL Database محرك Microsoft SQL Server، لا PostgreSQL."
+    c: "تعالج Azure Stream Analytics تدفقات الأحداث في الوقت الفعلي، ولا تعمل كقاعدة PostgreSQL مدارة."
+    d: "تنمذج Azure Cosmos DB for Apache Gremlin بيانات الرسوم البيانية، لا أحمال عمل PostgreSQL العلائقية."

@@ -1,0 +1,31 @@
+id: dp900-q-0003
+exam: dp-900
+lang: it
+scenario: >
+  Un ospedale archivia a lungo termine immagini radiografiche digitalizzate, file audio di
+  dettati registrati e video delle procedure di dimissione direttamente nell'archiviazione
+  di oggetti cloud.
+question: Quale caratteristica descrive meglio questa raccolta di file?
+options:
+  - id: a
+    text: Sono dati non strutturati, senza uno schema predefinito di righe o campi.
+  - id: b
+    text: Sono dati strutturati perché tutti i file condividono un contenitore di archiviazione.
+  - id: c
+    text: Sono dati semi-strutturati perché ogni file ha un'estensione denominata.
+  - id: d
+    text: Sono dati relazionali perché gli ID dei pazienti compaiono nei nomi dei file.
+explanation:
+  correct: >
+    Immagini, audio e video sono dati non strutturati perché il loro contenuto interno non
+    segue un modello di dati tabellare o basato su tag predefinito.
+  wrong:
+    b: >
+      Archiviare file nello stesso contenitore organizza la posizione di archiviazione, non
+      lo schema interno del contenuto multimediale.
+    c: >
+      L'estensione identifica il formato del file per un'applicazione di visualizzazione,
+      non uno schema di record auto-descrittivo all'interno del payload.
+    d: >
+      Inserire un ID nel nome di un file non trasforma file multimediali binari in tabelle
+      relazionali con righe, colonne e relazioni.

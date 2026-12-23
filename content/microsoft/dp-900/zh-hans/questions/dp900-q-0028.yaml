@@ -1,0 +1,21 @@
+id: dp900-q-0028
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  一家媒体公司要迁移本地 MySQL Community Edition 应用，支持版本 8.0 和 8.4。运维团队需要计划维护时段、自动修补以及最长 35 天的时间点还原。
+question: 哪种托管 Azure 数据库服务提供这些 MySQL 功能？
+options:
+- id: a
+  text: Azure SQL Managed Instance 业务关键层
+- id: b
+  text: Azure Database for PostgreSQL burstable server
+- id: c
+  text: 配置为 Cool 访问层的 Azure Blob Storage
+- id: d
+  text: Azure Database for MySQL flexible server
+explanation:
+  correct: Azure Database for MySQL flexible server 基于 MySQL Community Edition 构建，支持 5.7、8.0 和 8.4 等版本，并提供计划维护时段、自动修补和最长 35 天的时间点还原。
+  wrong:
+    a: Azure SQL Managed Instance 使用 SQL Server 引擎，而不是 MySQL Community Edition。
+    b: PostgreSQL flexible server 运行 PostgreSQL 引擎，而不是 MySQL。
+    c: Azure Blob Storage 保存非结构化对象，不运行 MySQL 查询，也不提供数据库时间点还原。

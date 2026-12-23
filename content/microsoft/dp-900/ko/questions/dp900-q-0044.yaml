@@ -1,0 +1,20 @@
+id: dp900-q-0044
+exam: dp-900
+lang: ko
+scenario: BI 팀은 회사 데이터 마트와 별 모양 스키마를 개발합니다. 주로 T-SQL을 사용하고 Parquet 기반 Delta 테이블을 데이터 레이크 기반에 보관하면서 여러 테이블에 걸친 완전한 ACID 트랜잭션이 필요합니다.
+question: 이 관계형 데이터 웨어하우스 요구에 맞는 Microsoft Fabric 워크로드는 무엇입니까?
+options:
+- id: a
+  text: Azure Event Hubs Capture 아카이브
+- id: b
+  text: T-SQL과 Delta를 사용하는 Fabric Data Warehouse
+- id: c
+  text: Azure Cosmos DB for Apache Gremlin
+- id: d
+  text: Azure Blob Storage Hot 액세스 계층
+explanation:
+  correct: Fabric Data Warehouse는 데이터 레이크 기반의 엔터프라이즈 관계형 웨어하우스입니다. T-SQL, 여러 테이블의 완전한 ACID 트랜잭션, Parquet 파일 기반 Delta 테이블로 별 모양과 눈송이 스키마를 지원합니다.
+  wrong:
+    a: Event Hubs Capture는 들어오는 스트림을 저장소에 배치로 기록하며 T-SQL 트랜잭션 웨어하우스가 아닙니다.
+    c: Cosmos DB for Apache Gremlin은 운영 그래프 탐색용이지 회사 별 모양 웨어하우스용이 아닙니다.
+    d: Blob Storage Hot 계층은 원시 개체를 저장하며 T-SQL 웨어하우스 엔진이나 여러 테이블의 ACID 트랜잭션이 없습니다.

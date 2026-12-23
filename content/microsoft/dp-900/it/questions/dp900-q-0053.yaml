@@ -1,0 +1,20 @@
+id: dp900-q-0053
+exam: dp-900
+lang: it
+scenario: 'Un CFO vuole visualizzare come l’utile annuo iniziale cambia passaggio dopo passaggio: si aggiungono i guadagni delle linee di prodotto e si sottraggono trasporto, imposte e costi di garanzia fino a raggiungere l’utile netto finale.'
+question: Quale visual di Power BI mostra un totale progressivo di variazioni positive e negative che contribuiscono a un valore finale?
+options:
+- id: a
+  text: Un grafico a cascata che mostra aggiunte e sottrazioni incrementali.
+- id: b
+  text: Un grafico a dispersione con coppie di coordinate numeriche non correlate.
+- id: c
+  text: Un visual scheda che mostra solo il valore dell’utile netto finale.
+- id: d
+  text: Un visual mappa che colora i paesi in base al numero di negozi regionali.
+explanation:
+  correct: I grafici a cascata mostrano un totale progressivo mentre i valori positivi e negativi vengono sommati o sottratti. Sono adatti a spiegare variazioni e composizione dell’utile.
+  wrong:
+    b: I grafici a dispersione evidenziano correlazioni e raggruppamenti tra due variabili numeriche, non passaggi di un totale progressivo.
+    c: Una scheda mostra un singolo valore riepilogativo, senza suddividerlo nei contributi positivi e negativi.
+    d: I visual mappa rappresentano distribuzioni geografiche, non rettifiche finanziarie in sequenza.

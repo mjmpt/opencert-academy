@@ -1,0 +1,35 @@
+id: dp900-q-0014
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A data platform team runs a nightly pipeline that copies retail transactions from Azure SQL Database into an analytical warehouse modeled with fact and dimension tables at petabyte scale."
+question: "Which pair of properties correctly distinguishes the source system from the target warehouse?"
+options:
+  - { id: a, text: "Source is read-heavy with historical cubes; target is write-heavy with single rows." }
+  - { id: b, text: "Source serves small frequent updates; target serves large read-heavy aggregations." }
+  - { id: c, text: "Source stores schema-on-read blobs; target stores low-latency shopping carts." }
+  - { id: d, text: "Source avoids ACID transactions; target requires millisecond row-by-row edits." }
+answer: [b]
+explanation:
+  correct: "The transactional source processes frequent small writes and updates with ACID semantics, while the OLAP warehouse stores historical data for large read-heavy aggregations."
+  wrong:
+    a: "This reverses the roles of transactional OLTP sources and analytical OLAP warehouses."
+    c: "Azure SQL Database is a structured relational OLTP database, not raw schema-on-read blobs, and warehouses do not host live shopping carts."
+    d: "OLTP databases rely on ACID transactions for consistency, whereas warehouses focus on bulk loads and analytical reads rather than row-by-row edits."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing
+    title: "Online transaction processing (OLTP) (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["ACID", "latency"]
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing
+    title: "Online analytical processing (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["read-heavy", "historical", "aggregation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

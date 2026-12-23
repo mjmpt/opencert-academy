@@ -1,0 +1,34 @@
+id: dp900-q-0035
+exam: dp-900
+lang: de
+scenario: >
+  Ein globales Spieleunternehmen liest und aktualisiert individuelle Spielerprofile anhand
+  ihrer ID in vier Azure-Regionen. Der Dienst muss Punktoperationen mit geringer Latenz
+  unterstützen und für eine qualifizierte Konfiguration mit mehreren Regionen ein SLA von
+  99,999 % für Lese- und Schreibverfügbarkeit bieten.
+question: Welcher Azure-Datenbankdienst ist für diesen global verteilten Workload mit geringer Latenz ausgelegt?
+options:
+  - id: a
+    text: Azure Files, über SMB in mehreren Regionen eingebunden.
+  - id: b
+    text: Azure Table Storage in einem Einzelregionskonto.
+  - id: c
+    text: Azure Cosmos DB mit mehreren beschreibbaren Regionen.
+  - id: d
+    text: Azure Data Factory zur Planung von Pipelines.
+explanation:
+  correct: >
+    Azure Cosmos DB unterstützt Schreibvorgänge in mehreren Regionen und bietet in
+    qualifizierten Konfigurationen eine Lese- und Schreibverfügbarkeit von 99,999 %.
+    Microsoft gibt für unterstützte Punktlese- und -schreibvorgänge bei direkter Verbindung
+    ein Latenz-SLA unter 10 Millisekunden an.
+  wrong:
+    a: >
+      Azure Files stellt Dateisystemfreigaben bereit, keine global verteilte
+      NoSQL-Datenbank mit Schreibzugriff in mehreren Regionen.
+    b: >
+      Das standardmäßige Azure Table Storage bietet weder aktive Schreibvorgänge in mehreren
+      Regionen noch das Cosmos DB-SLA von 99,999 %.
+    d: >
+      Azure Data Factory orchestriert Datenpipelines. Der Dienst verarbeitet keine aktiven
+      Lese- und Schreibvorgänge für Spieleprofile im Millisekundenbereich.

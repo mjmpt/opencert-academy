@@ -1,0 +1,16 @@
+id: dp900-q-0001
+exam: dp-900
+lang: es
+scenario: "Un equipo financiero minorista guarda encabezados de facturas en tablas donde todas las filas comparten las mismas columnas, tipos de datos y límites de longitud."
+question: "¿Qué categoría de representación describe estas tablas de facturas?"
+options:
+  - { id: a, text: "Datos semiestructurados con etiquetas de pares clave-valor anidadas." }
+  - { id: b, text: "Datos estructurados que siguen un esquema tabular fijo." }
+  - { id: c, text: "Datos no estructurados guardados como objetos binarios sin procesar." }
+  - { id: d, text: "Datos en streaming capturados sin nombres de columna." }
+explanation:
+  correct: "Los datos estructurados se organizan en filas y columnas que siguen un esquema fijo con tipos definidos, como las tablas relacionales de facturas."
+  wrong:
+    a: "Los datos semiestructurados usan etiquetas autodescriptivas o campos anidados, en lugar de exigir las mismas columnas fijas para todas las filas."
+    c: "Los datos no estructurados incluyen archivos como imágenes, audio y video, que carecen de un esquema tabular o columnas uniformes."
+    d: "Streaming describe cómo llegan los datos con el tiempo, no la estructura fija de filas y columnas de las facturas."

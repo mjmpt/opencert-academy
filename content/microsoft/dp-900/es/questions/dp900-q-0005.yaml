@@ -1,0 +1,16 @@
+id: dp900-q-0005
+exam: dp-900
+lang: es
+scenario: "Una persona ingeniera de auditoría revisa una zona de data lake con exportaciones de nóminas CSV, registros de telemetría JSON y contratos PDF de proveedores. Cumplimiento exige clasificar cada recurso según el tipo de representación de datos."
+question: "¿Qué clasificación corresponde a los tres tipos de recursos?"
+options:
+  - { id: a, text: "CSV no estructurado, JSON estructurado y PDF semiestructurado." }
+  - { id: b, text: "CSV estructurado, JSON semiestructurado y PDF no estructurado." }
+  - { id: c, text: "CSV semiestructurado, JSON no estructurado y PDF estructurado." }
+  - { id: d, text: "CSV estructurado, JSON estructurado y PDF semiestructurado." }
+explanation:
+  correct: "Una exportación CSV tabular con columnas fijas es estructurada; los registros JSON con claves anidadas son semiestructurados; y los contratos PDF de formato libre son no estructurados."
+  wrong:
+    a: "Esta opción intercambia las tres categorías: CSV usa filas y columnas, JSON usa claves autodescriptivas y PDF contiene documentos de formato libre."
+    c: "Los PDF no imponen un esquema tabular, y JSON contiene campos con nombre explícito en vez de contenido binario no estructurado."
+    d: "JSON permite campos anidados flexibles en vez de un esquema relacional fijo, y los contratos PDF suelen tratarse como datos no estructurados."

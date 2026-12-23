@@ -1,0 +1,16 @@
+id: dp900-q-0020
+exam: dp-900
+lang: es
+scenario: "Un equipo de inventario migra hojas de cálculo a una base de datos relacional. Necesita una columna identificadora en Products que identifique cada producto de forma única y no admita valores duplicados ni nulos."
+question: "¿Qué restricción relacional impone este identificador único de fila?"
+options:
+  - { id: a, text: "Una columna de etiqueta descriptiva que no es única." }
+  - { id: b, text: "Una clave principal definida en la tabla Products." }
+  - { id: c, text: "Una segmentación de informe de solo lectura creada en Power BI." }
+  - { id: d, text: "Un comentario de texto desnormalizado copiado entre pedidos." }
+explanation:
+  correct: "Una clave principal identifica de forma única cada fila de una tabla relacional y evita valores de clave duplicados o ausentes."
+  wrong:
+    a: "Las etiquetas descriptivas pueden repetirse en distintos productos y no imponen la unicidad de las filas."
+    c: "Una segmentación Power BI filtra visualizaciones y no impone integridad dentro de las tablas de la base de datos."
+    d: "Los comentarios de texto libre no son identificadores únicos fiables de filas."

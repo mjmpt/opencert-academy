@@ -1,0 +1,16 @@
+id: dp900-q-0038
+exam: dp-900
+lang: ar
+scenario: "تشغل شركة اتصالات تطبيقا قائما مدعوما بجداول عائلات أعمدة عريضة من Apache Cassandra. وتريد الانتقال إلى واجهة Azure Cosmos DB مدارة مع أقل تغييرات على نمذجة بيانات عائلات الأعمدة."
+question: "أي واجهة ينبغي للفريق اختيارها في Azure Cosmos DB؟"
+options:
+  - { id: a, text: "Azure Cosmos DB for Apache Gremlin لحواف الرسم البياني." }
+  - { id: b, text: "Azure Cosmos DB for Apache Cassandra لعائلات الأعمدة." }
+  - { id: c, text: "Azure Cosmos DB for Table لعمليات البحث الأساسية بالمفتاح والقيمة." }
+  - { id: d, text: "Azure Database for MySQL flexible server لجداول SQL." }
+explanation:
+  correct: "توفر Azure Cosmos DB for Apache Cassandra مخزنا مدارا لعائلات الأعمدة ومتوافقا مع أحمال Apache Cassandra الحالية."
+  wrong:
+    a: "تنمذج Apache Gremlin رؤوس الرسوم البيانية وحوافها لا عائلات الأعمدة العريضة."
+    c: "تخدم واجهة Table التخزين البسيط للمفتاح والسمات لا توافق عائلات أعمدة Cassandra."
+    d: "تعد Azure Database for MySQL flexible server خدمة قاعدة بيانات علائقية خارج Azure Cosmos DB."

@@ -1,0 +1,20 @@
+id: dp900-q-0015
+exam: dp-900
+lang: id
+scenario: Dashboard operasi manufaktur menampilkan jumlah cacat selama beberapa tahun berdasarkan skema kubus, star, atau snowflake, mencakup ratusan gigabita hingga beberapa petabita rekaman.
+question: Kategori pemrosesan mana yang mendukung skema pelaporan dan skala tersebut?
+options:
+- id: a
+  text: Penyimpanan sesi kunci-nilai untuk satu baris.
+- id: b
+  text: Pengeditan rumus spreadsheet desktop.
+- id: c
+  text: Pemrosesan analitik online (OLAP).
+- id: d
+  text: Pemrosesan transaksi online (OLTP).
+explanation:
+  correct: OLAP menggunakan skema kubus, star, atau snowflake dan dapat diskalakan dari ratusan gigabita hingga beberapa petabita untuk kueri analitik kompleks.
+  wrong:
+    a: Penyimpanan kunci-nilai melayani pencarian cepat dengan satu kunci, bukan agregasi skema analitik beberapa tahun.
+    b: Spreadsheet lokal tidak dapat mengelola histori cacat berukuran ratusan gigabita hingga petabita secara efisien.
+    d: OLTP berfokus pada transaksi operasional perorangan, bukan skema pelaporan besar beberapa tahun.

@@ -1,0 +1,20 @@
+id: dp900-q-0037
+exam: dp-900
+lang: ja
+scenario: 小売業のエンジニアリング チームは既存の MongoDB カタログ アプリケーションを Azure に移行します。使い慣れた MongoDB ドライバーとドキュメントのセマンティクスを、完全マネージド サービス上で継続して使いたいと考えています。
+question: 既存の MongoDB ドキュメント アプリケーションをサポートする Azure Cosmos DB API はどれですか。
+options:
+- id: a
+  text: Azure Cosmos DB for Apache Gremlin。
+- id: b
+  text: Azure Cosmos DB for Apache Cassandra。
+- id: c
+  text: Azure Cosmos DB for Table。
+- id: d
+  text: Azure Cosmos DB for MongoDB。
+explanation:
+  correct: Azure Cosmos DB for MongoDB を使うと、MongoDB 互換性を備えた完全マネージドの Cosmos DB バックエンドで、ドキュメント指向アプリケーションを実行できます。
+  wrong:
+    a: Apache Gremlin はグラフ モデル向けです。MongoDB のドキュメント アプリ向けではありません。
+    b: Apache Cassandra はワイド カラム ファミリのテーブル向けです。MongoDB コレクション向けではありません。
+    c: Table API は Azure Tables と互換性のある単純なキーと属性のエンティティ向けです。

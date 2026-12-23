@@ -1,0 +1,20 @@
+id: dp900-q-0024
+exam: dp-900
+lang: it
+scenario: Un’applicazione esegue lo stesso calcolo di uno sconto in più passaggi e aggiorna lo stato dell’ordine ogni volta che un cliente completa l’acquisto. Gli sviluppatori del database vogliono salvare questa logica SQL riutilizzabile nel motore del database e richiamarla per nome con parametri.
+question: Quale oggetto di database relazionale è progettato per questa logica riutilizzabile lato server?
+options:
+- id: a
+  text: Un index clustered ordinato per timestamp del pagamento.
+- id: b
+  text: Una stored procedure che accetta parametri di input.
+- id: c
+  text: Un grafico di sola lettura aggiunto a un dashboard.
+- id: d
+  text: Una foreign key che collega gli ordini alle righe dei prodotti.
+explanation:
+  correct: Una stored procedure incapsula istruzioni SQL riutilizzabili nel database e può accettare parametri per eseguire calcoli e aggiornamenti in modo coerente.
+  wrong:
+    a: Un index accelera le ricerche e l’ordinamento, ma non esegue logica aziendale articolata in più passaggi.
+    c: Un elemento visivo di un dashboard mostra dati aggregati, ma non può eseguire aggiornamenti transazionali del checkout.
+    d: Una foreign key impone l’integrità referenziale tra tabelle, ma non incapsula codice procedurale.

@@ -1,0 +1,20 @@
+id: dp900-q-0028
+exam: dp-900
+lang: ko
+scenario: 미디어 회사는 MySQL Community Edition 8.0 및 8.4를 사용하는 온프레미스 애플리케이션을 이전합니다. 운영팀은 예약된 유지 관리 시간, 자동 패치, 최대 35일 전 시점 복원을 요구합니다.
+question: 이 MySQL 기능을 제공하는 Azure 관리형 데이터베이스 서비스는 무엇입니까?
+options:
+- id: a
+  text: Azure SQL Managed Instance business critical 계층
+- id: b
+  text: Azure Database for PostgreSQL burstable 서버
+- id: c
+  text: Cool 액세스 계층으로 설정된 Azure Blob Storage
+- id: d
+  text: Azure Database for MySQL flexible server
+explanation:
+  correct: Azure Database for MySQL flexible server는 MySQL Community Edition(5.7, 8.0, 8.4 포함)을 기반으로 하며 예약 유지 관리 시간, 자동 패치, 최대 35일 시점 복원을 제공합니다.
+  wrong:
+    a: Azure SQL Managed Instance는 MySQL Community Edition이 아니라 SQL Server 엔진을 사용합니다.
+    b: PostgreSQL flexible server는 PostgreSQL 엔진이지 MySQL을 실행하지 않습니다.
+    c: Azure Blob Storage는 비구조화 개체를 저장하며 MySQL 쿼리나 시점 데이터베이스 복원을 실행하지 않습니다.

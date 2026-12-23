@@ -1,0 +1,101 @@
+exams:
+  - id: dp-900
+    vendor: Microsoft
+    name: "Microsoft Certified: Azure Data Fundamentals"
+    code: DP-900
+    version: "skills measured as of 2027-01-15"
+    target_for_content: true
+    exam_languages: [en, ja, zh-hans, ko, fr, de, es, pt-br, ru, id, ar-SA, zh-hant, it]
+    language_notes: "Microsoft listed Arabic (Saudi Arabia) as an exam language on 2026-12-22. Its content uses the supported ar language code. The English exam update takes effect 2027-01-15. Microsoft says localized exams are updated approximately eight weeks after the English version, with possible schedule variation."
+    question_count: not stated
+    duration_minutes: 45
+    passing_score: "700 (scaled)"
+    aliases: ["Azure Data Fundamentals", "Microsoft Azure Data Fundamentals", "DP900"]
+    practice: { questions: 45, minutes: 45, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "Microsoft does not state the exam question count. The practice set uses a 45-question study session." }
+    price_usd: "not stated (varies by country or region)"
+    retirement: not stated
+    free_vendor_practice: "https://aka.ms/dp900-practice"
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    skills_checked: 2026-12-22
+    domains:
+      - id: dp900-1
+        name: Describe core data concepts
+        weight: "25-30%"
+        objectives:
+          - id: dp900-1.1
+            name: Describe ways to represent data
+            skills:
+              - { id: dp900-1.1.1, name: Describe the features of structured data }
+              - { id: dp900-1.1.2, name: Describe the features of semi-structured data }
+              - { id: dp900-1.1.3, name: Describe the features of unstructured data }
+          - id: dp900-1.2
+            name: Identify options for data storage
+            skills:
+              - { id: dp900-1.2.1, name: Describe common formats for data files }
+              - { id: dp900-1.2.2, name: Describe features of common data stores including databases }
+              - { id: dp900-1.2.3, name: Identify Azure datastores for common use cases }
+          - id: dp900-1.3
+            name: Describe common data workloads
+            skills:
+              - { id: dp900-1.3.1, name: Describe features of transactional workloads }
+              - { id: dp900-1.3.2, name: Describe features of analytical workloads }
+          - id: dp900-1.4
+            name: Identify roles and responsibilities for data workloads
+            skills:
+              - { id: dp900-1.4.1, name: Describe responsibilities for database administrators }
+              - { id: dp900-1.4.2, name: Describe responsibilities for data engineers }
+              - { id: dp900-1.4.3, name: Describe responsibilities for data analysts }
+      - id: dp900-2
+        name: Identify considerations for relational data on Azure
+        weight: "20-25%"
+        objectives:
+          - id: dp900-2.1
+            name: Describe relational concepts
+            skills:
+              - { id: dp900-2.1.1, name: Identify features of relational data }
+              - { id: dp900-2.1.2, name: Describe normalization and why it is used }
+              - { id: dp900-2.1.3, name: Identify common SQL statements }
+              - { id: dp900-2.1.4, name: Identify common database objects }
+          - id: dp900-2.2
+            name: Describe relational Azure data services
+            skills:
+              - { id: dp900-2.2.1, name: Describe the Azure SQL family of products }
+              - { id: dp900-2.2.2, name: Identify Azure database services for open-source database systems }
+      - id: dp900-3
+        name: Describe considerations for working with non-relational data on Azure
+        weight: "15-20%"
+        objectives:
+          - id: dp900-3.1
+            name: Describe the capabilities of Azure storage
+            skills:
+              - { id: dp900-3.1.1, name: Describe features of Azure Blob storage }
+              - { id: dp900-3.1.2, name: Describe features of Azure Files }
+              - { id: dp900-3.1.3, name: Describe features of Azure Table storage }
+          - id: dp900-3.2
+            name: Describe the capabilities and features of Azure Cosmos DB
+            skills:
+              - { id: dp900-3.2.1, name: Identify use cases for Azure Cosmos DB }
+              - { id: dp900-3.2.2, name: Describe Azure Cosmos DB APIs }
+      - id: dp900-4
+        name: Describe an analytics workload on Azure
+        weight: "25-30%"
+        objectives:
+          - id: dp900-4.1
+            name: Describe common elements of large-scale analytics
+            skills:
+              - { id: dp900-4.1.1, name: Describe considerations for data ingestion and processing }
+              - { id: dp900-4.1.2, name: Describe options for analytical data stores }
+              - { id: dp900-4.1.3, name: Describe Microsoft cloud services for large-scale analytics, including Azure Databricks and Microsoft Fabric }
+          - id: dp900-4.2
+            name: Describe considerations for real-time data analytics
+            skills:
+              - { id: dp900-4.2.1, name: Describe the difference between batch and streaming data }
+              - { id: dp900-4.2.2, name: Identify Microsoft cloud services for real-time analytics }
+          - id: dp900-4.3
+            name: Describe data visualization in Microsoft Power BI
+            skills:
+              - { id: dp900-4.3.1, name: Identify the capabilities of Power BI }
+              - { id: dp900-4.3.2, name: Describe features of data models in Power BI }
+              - { id: dp900-4.3.3, name: Identify appropriate visualizations for data }

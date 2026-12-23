@@ -1,0 +1,20 @@
+id: dp900-q-0028
+exam: dp-900
+lang: ru
+scenario: Медиакомпания переносит локальное приложение на MySQL Community Edition версий 8.0 и 8.4. Эксплуатации нужны запланированные окна обслуживания, автоматические исправления и восстановление на момент времени за период до 35 дней.
+question: Какая управляемая служба базы данных Azure предоставляет эти возможности MySQL?
+options:
+- id: a
+  text: Уровень business critical Azure SQL Managed Instance.
+- id: b
+  text: Сервер Azure Database for PostgreSQL уровня Burstable.
+- id: c
+  text: Azure Blob Storage с уровнем доступа Cool.
+- id: d
+  text: Azure Database for MySQL flexible server.
+explanation:
+  correct: Azure Database for MySQL flexible server основана на MySQL Community Edition, включая версии 5.7, 8.0 и 8.4, и поддерживает запланированные окна обслуживания, автоматические исправления и восстановление на момент времени за период до 35 дней.
+  wrong:
+    a: Azure SQL Managed Instance использует ядро SQL Server, а не MySQL Community Edition.
+    b: PostgreSQL flexible server работает на ядре PostgreSQL, а не MySQL.
+    c: Azure Blob Storage хранит неструктурированные объекты и не выполняет запросы MySQL или восстановление базы на момент времени.

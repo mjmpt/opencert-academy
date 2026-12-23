@@ -1,0 +1,29 @@
+id: dp900-q-0012
+exam: dp-900
+lang: fr
+scenario: Une équipe de direction exécute des requêtes trimestrielles de rentabilité sur cinq ans d’historique
+  des ventes, regroupées par région, catégorie de magasin et catégorie de produit, sans ralentir la base
+  de données de caisse en direct.
+question: Pourquoi cette charge doit-elle s’exécuter sur un système analytique OLAP plutôt que directement
+  sur la base de données OLTP ?
+options:
+- id: a
+  text: OLAP optimise les agrégations complexes à forte dominante lecture sans perturber les écritures
+    en direct.
+- id: b
+  text: OLAP impose une normalisation plus stricte des lignes pour les mises à jour d’un seul enregistrement.
+- id: c
+  text: OLAP élimine le besoin de conserver les données historiques des trimestres précédents.
+- id: d
+  text: OLAP remplace les clés étrangères par des fichiers vidéo binaires bruts pour accélérer le traitement.
+explanation:
+  correct: Les systèmes OLAP sont optimisés pour les calculs complexes, les requêtes de tendances historiques
+    et les agrégations à forte dominante lecture, tout en préservant la réactivité des bases de données
+    transactionnelles en direct.
+  wrong:
+    b: La normalisation stricte sert aux systèmes OLTP pour éviter les anomalies d’écriture. Les modèles
+      analytiques sont souvent dénormalisés pour accélérer les lectures.
+    c: Les charges OLAP conservent justement les données historiques pour l’analyse des tendances et des
+      séries chronologiques.
+    d: OLAP utilise des schémas analytiques structurés, comme les modèles en étoile ou en flocon, et non
+      des fichiers vidéo binaires.

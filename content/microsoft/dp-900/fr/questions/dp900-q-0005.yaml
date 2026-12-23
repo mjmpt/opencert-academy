@@ -1,0 +1,27 @@
+id: dp900-q-0005
+exam: dp-900
+lang: fr
+scenario: Une ingénieure d’audit examine une zone de lac de données qui contient des exportations de paie
+  CSV, des journaux de télémétrie JSON et des contrats fournisseurs PDF. La conformité exige de classer
+  chaque actif selon sa représentation des données.
+question: Quelle classification associe correctement les trois types d’actifs ?
+options:
+- id: a
+  text: 'CSV : non structuré ; JSON : structuré ; PDF : semi-structuré.'
+- id: b
+  text: 'CSV : structuré ; JSON : semi-structuré ; PDF : non structuré.'
+- id: c
+  text: 'CSV : semi-structuré ; JSON : non structuré ; PDF : structuré.'
+- id: d
+  text: 'CSV : structuré ; JSON : structuré ; PDF : semi-structuré.'
+explanation:
+  correct: Une exportation CSV tabulaire à colonnes fixes représente des données structurées. Des journaux
+    JSON à clés imbriquées sont semi-structurés, tandis que des contrats PDF à mise en page libre sont
+    non structurés.
+  wrong:
+    a: 'Ces catégories sont toutes inversées : CSV suit des lignes et des colonnes, JSON utilise des clés
+      auto-descriptives et PDF contient du texte de document à mise en page libre.'
+    c: Les documents PDF n’imposent pas de schéma tabulaire, et JSON contient des champs nommés explicites
+      plutôt que du contenu binaire non structuré.
+    d: JSON autorise des champs imbriqués flexibles au lieu d’un schéma relationnel strict, et les contrats
+      PDF sont généralement traités comme des données non structurées.

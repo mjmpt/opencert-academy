@@ -1,0 +1,21 @@
+id: dp900-q-0027
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一個開發團隊目前在 PostgreSQL 上執行 Web 入口網站，計畫移轉到 Azure。團隊需要完全受控的開源資料庫、可設定的伺服器參數、可停止和啓動以控製成本，以及區域冗餘高可用性。
+question: 哪項 Azure 服務符合這些要求？
+options:
+- id: a
+  text: Azure SQL Database 彈性池
+- id: b
+  text: Azure Database for PostgreSQL flexible server
+- id: c
+  text: Azure Stream Analytics 流作業
+- id: d
+  text: Apache Gremlin 版 Azure Cosmos DB
+explanation:
+  correct: Azure Database for PostgreSQL flexible server 是完全受控的開源 PostgreSQL 服務，支援伺服器設定、停止和啓動以優化成本，以及區域冗餘高可用性。
+  wrong:
+    a: Azure SQL Database 使用 Microsoft SQL Server 引擎，而不是 PostgreSQL。
+    c: Azure Stream Analytics 用於處理即時事件流，不是受控 PostgreSQL 資料庫。
+    d: Apache Gremlin 版 Azure Cosmos DB 用於圖資料，而不是關係型 PostgreSQL 工作負載。

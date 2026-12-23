@@ -1,0 +1,20 @@
+id: dp900-q-0010
+exam: dp-900
+lang: id
+scenario: Engineer keamanan mengevaluasi Azure Data Lake Storage untuk platform analitik multi-tim. Tim memerlukan penggantian nama direktori yang atomik dan daftar kontrol akses bergaya POSIX di atas penyimpanan objek bertingkat yang hemat biaya.
+question: Kemampuan Azure Storage apa yang menambahkan semantik sistem berkas dan ACL POSIX ke Blob Storage?
+options:
+- id: a
+  text: Namespace hierarkis yang diaktifkan di Azure Data Lake Storage.
+- id: b
+  text: Izin pemasangan SMB bersama yang dikonfigurasi di Azure Files.
+- id: c
+  text: Awalan folder virtual datar di dalam page blob standar.
+- id: d
+  text: Aturan siklus hidup otomatis dari tingkat dingin ke arsip di Azure Queues.
+explanation:
+  correct: Azure Data Lake Storage dibangun di atas Azure Blob Storage dengan namespace hierarkis yang memungkinkan direktori sebenarnya, operasi atomik, dan ACL bergaya POSIX untuk analitik big data.
+  wrong:
+    b: Azure Files menyediakan berbagi berkas SMB dan NFS terkelola, bukan tingkat objek Blob Storage dengan semantik Data Lake Storage.
+    c: Awalan blob datar standar hanya menyimulasikan folder dan tidak menyediakan operasi direktori atomik atau ACL POSIX.
+    d: Azure Queues menyimpan pesan dan tidak menawarkan tingkat akses blob atau keamanan direktori POSIX.

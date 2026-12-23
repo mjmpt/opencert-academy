@@ -1,0 +1,31 @@
+id: dp900-q-0009
+exam: dp-900
+lang: de
+scenario: >
+  Ein Entwickler erstellt eine Cloudanwendung, die eine entkoppelte asynchrone
+  Nachrichtenübermittlung zwischen einer Web-App zur Auftragserfassung und einem
+  Hintergrunddienst zur Auftragsabwicklung auf Azure Storage benötigt.
+question: Welcher Azure Storage-Datendienst passt zu dieser Nachrichtenanforderung?
+options:
+  - id: a
+    text: Azure Files mit einer Einbindung über das SMB-Protokoll.
+  - id: b
+    text: Azure Queues für zuverlässige Anwendungsnachrichten.
+  - id: c
+    text: Azure Blobs in der Offline-Archivzugriffsebene.
+  - id: d
+    text: Azure Tables für schemalose Entitätsattribute.
+explanation:
+  correct: >
+    Azure Queues ist der Azure Storage-Nachrichtenspeicher für zuverlässige asynchrone
+    Kommunikation zwischen Anwendungskomponenten.
+  wrong:
+    a: >
+      Azure Files stellt freigegebene Dateisysteme über SMB oder NFS bereit und ist keine
+      Nachrichtenwarteschlange für entkoppelte Worker.
+    c: >
+      Blobs in der Archivzugriffsebene sind Offline-Objektspeicher mit stundenlanger
+      Abruflatenz und daher für Live-Nachrichten ungeeignet.
+    d: >
+      Azure Tables speichert schemalose Entitäten mit Schlüsselattributen und keine
+      geordneten Arbeitsnachrichten zwischen Diensten.

@@ -1,0 +1,16 @@
+id: dp900-q-0025
+exam: dp-900
+lang: pt-br
+scenario: "Uma startup cria uma aplicação Web nova no Azure. A equipe quer um mecanismo SQL Server relacional PaaS totalmente gerenciado, com patches automáticos e pouca administração de infraestrutura."
+question: "Que membro da família Azure SQL atende melhor a uma aplicação moderna criada para a nuvem?"
+options:
+  - { id: a, text: "Azure SQL Database configurado como oferta PaaS." }
+  - { id: b, text: "SQL Server instalado manualmente em uma VM do Azure." }
+  - { id: c, text: "Azure Table storage com entidades sem esquema fixo." }
+  - { id: d, text: "Azure Files que hospeda anexos MDF compartilhados." }
+explanation:
+  correct: "Azure SQL Database é um banco relacional PaaS gerenciado, baseado no mecanismo SQL Server e criado para aplicações modernas na nuvem com pouca administração."
+  wrong:
+    b: "SQL Server em Azure Virtual Machines é IaaS. A equipe continua responsável por manutenção do sistema operacional e do mecanismo."
+    c: "Azure Table storage é um repositório NoSQL de chave e atributo, não um mecanismo SQL Server relacional."
+    d: "Azure Files fornece compartilhamentos SMB e NFS, não é um mecanismo SQL Server gerenciado."

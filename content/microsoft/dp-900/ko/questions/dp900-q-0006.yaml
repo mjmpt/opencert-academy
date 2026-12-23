@@ -1,0 +1,20 @@
+id: dp900-q-0006
+exam: dp-900
+lang: ko
+scenario: 분석 엔지니어는 Microsoft Fabric에 테라바이트 규모의 정리된 과거 판매 데이터를 저장하려고 합니다. BI 도구가 필요한 열만 읽고 높은 압축률을 얻어야 합니다.
+question: Fabric Data Warehouse와 Lakehouse Delta 테이블에서 열 단위 압축을 제공하는 기반 저장 형식은 무엇입니까?
+options:
+- id: a
+  text: Delta 트랜잭션 로그로 관리하는 Parquet 파일
+- id: b
+  text: 공백으로 구분한 압축되지 않은 일반 텍스트 로그
+- id: c
+  text: 헤더가 반복되는 행 단위 구분 텍스트 파일
+- id: d
+  text: 파일 이름 접두사로 색인한 이진 이미지 파일
+explanation:
+  correct: Delta 테이블은 파일 기반 트랜잭션 로그와 함께 Parquet 파일에 데이터를 저장합니다. Parquet은 열 지향이며 분석 읽기와 압축에 최적화되어 있습니다.
+  wrong:
+    b: 공백으로 구분된 일반 텍스트 로그는 압축, 열 가지치기, 트랜잭션 메타데이터가 없습니다.
+    c: 구분 텍스트 파일은 행 단위로 데이터를 저장하며 열 압축이나 ACID 트랜잭션 로그를 기본 제공하지 않습니다.
+    d: 이진 이미지 파일은 구조화된 분석 열로 효율적으로 쿼리할 수 없습니다.

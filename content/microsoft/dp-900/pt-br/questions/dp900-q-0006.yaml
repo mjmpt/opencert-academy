@@ -1,0 +1,16 @@
+id: dp900-q-0006
+exam: dp-900
+lang: pt-br
+scenario: "Uma engenheira de análise quer armazenar terabytes de dados históricos de vendas preparados no Microsoft Fabric. As ferramentas de BI devem ler apenas as colunas necessárias e obter boa compressão."
+question: "Que formato de armazenamento subjacente oferece compressão colunar no Fabric Data Warehouse e nas tabelas Delta do Lakehouse?"
+options:
+  - { id: a, text: "Arquivos Parquet gerenciados com um log de transações Delta." }
+  - { id: b, text: "Arquivos de log de texto sem compressão e separados por espaços." }
+  - { id: c, text: "Arquivos de texto delimitado, orientados a linhas e com cabeçalhos repetidos." }
+  - { id: d, text: "Arquivos de imagem binários incorporados e indexados pelo prefixo do nome." }
+explanation:
+  correct: "Tabelas Delta armazenam dados em arquivos Parquet com um log de transações baseado em arquivos. Parquet é colunar e otimizado para leitura analítica e compressão."
+  wrong:
+    b: "Logs de texto separados por espaços não oferecem compressão, seleção de colunas nem metadados transacionais."
+    c: "Arquivos de texto delimitado guardam dados por linha e não oferecem compressão colunar nem logs de transações ACID."
+    d: "Arquivos de imagem binários não podem ser consultados com eficiência como colunas analíticas estruturadas."

@@ -1,0 +1,31 @@
+id: dp900-q-0009
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer builds a cloud application that needs decoupled, asynchronous messaging between an order intake web app and a background fulfillment worker service on Azure Storage."
+question: "Which Azure Storage data service fits this messaging requirement?"
+options:
+  - { id: a, text: "Azure Files mounted over the SMB protocol." }
+  - { id: b, text: "Azure Queues for reliable application messaging." }
+  - { id: c, text: "Azure Blobs configured for offline Archive tier." }
+  - { id: d, text: "Azure Tables for schemaless entity attributes." }
+answer: [b]
+explanation:
+  correct: "Azure Queues is the Azure Storage messaging store designed for reliable asynchronous communication between application components."
+  wrong:
+    a: "Azure Files exposes shared file systems over SMB or NFS rather than message queues for decoupled workers."
+    c: "Archive-tier blobs are offline object storage with hours of retrieval latency, unsuitable for live worker messaging."
+    d: "Azure Tables stores schemaless key-attribute entities rather than ordered work messages between services."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction
+    title: "Introduction to Azure Storage (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Azure Queues", "reliable messaging between application components"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

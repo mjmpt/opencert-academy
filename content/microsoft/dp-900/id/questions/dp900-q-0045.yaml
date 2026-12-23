@@ -1,0 +1,20 @@
+id: dp900-q-0045
+exam: dp-900
+lang: id
+scenario: Perusahaan utilitas menghitung tagihan pelanggan setiap 30 hari menggunakan total meter yang sudah terkumpul, sementara pusat operasi jaringan memantau lonjakan tegangan dalam hitungan milidetik setelah setiap pembacaan sensor.
+question: Pernyataan mana yang membedakan kedua mode pemrosesan dengan benar?
+options:
+- id: a
+  text: Penagihan adalah pemrosesan batch; deteksi lonjakan adalah pemrosesan streaming.
+- id: b
+  text: Penagihan adalah pemrosesan streaming; deteksi lonjakan adalah pemrosesan batch.
+- id: c
+  text: Kedua beban kerja merupakan proses pemulihan arsip offline.
+- id: d
+  text: Kedua beban kerja memerlukan pembayaran kartu OLTP yang dinormalisasi ketat.
+explanation:
+  correct: Pemrosesan batch mengumpulkan dan memproses kelompok rekaman historis sesuai jadwal, seperti tagihan bulanan, sedangkan pemrosesan streaming menganalisis data yang terus bergerak saat peristiwa tiba, seperti lonjakan tegangan.
+  wrong:
+    b: Ini membalik definisi pemrosesan batch terjadwal dan streaming waktu nyata yang berkelanjutan.
+    c: Pemulihan arsip mengembalikan blob dingin dari penyimpanan offline, bukan menghitung tagihan atau peringatan jaringan langsung.
+    d: Penagihan utilitas bulanan maupun peringatan lonjakan sensor waktu nyata bukan beban kerja OLTP pembayaran kartu.

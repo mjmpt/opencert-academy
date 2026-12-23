@@ -1,0 +1,20 @@
+id: dp900-q-0036
+exam: dp-900
+lang: ko
+scenario: 사기 탐지 팀은 계정, 장치, 가맹점, 공유 IP 주소를 정점과 간선으로 연결된 데이터로 모델링합니다. 조사자가 여러 단계의 관계 경로를 실시간으로 따라갈 수 있어야 합니다.
+question: 그래프 데이터 모델용으로 특별히 설계된 Azure Cosmos DB API는 무엇입니까?
+options:
+- id: a
+  text: Azure Cosmos DB for Apache Gremlin
+- id: b
+  text: Azure Cosmos DB for Apache Cassandra
+- id: c
+  text: Azure Cosmos DB for Table
+- id: d
+  text: Azure Cosmos DB for MongoDB
+explanation:
+  correct: Azure Cosmos DB for Apache Gremlin은 정점과 간선으로 구성된 그래프 워크로드를 지원하며 관계 중심 탐색에 적합합니다.
+  wrong:
+    b: Apache Cassandra API는 와이드 컬럼 패밀리 데이터 모델용이지 그래프 탐색용이 아닙니다.
+    c: Table API는 Azure Table storage SDK와 호환되는 키-속성 엔터티용입니다.
+    d: MongoDB API는 MongoDB 호환 앱을 위한 JSON/BSON 문서 워크로드를 대상으로 합니다.

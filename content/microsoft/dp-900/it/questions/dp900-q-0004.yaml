@@ -1,0 +1,29 @@
+id: dp900-q-0004
+exam: dp-900
+lang: it
+scenario: >
+  Un team di piattaforma acquisisce ordini di acquisto XML in un'area di staging. Ogni
+  ordine contiene un numero diverso di voci e attributi facoltativi di esenzione fiscale.
+question: Perché XML è classificato come semi-strutturato anziché come strettamente strutturato?
+options:
+  - id: a
+    text: Archivia solo array binari crittografati senza testo leggibile.
+  - id: b
+    text: Impedisce alle applicazioni di analizzare i singoli nomi dei campi.
+  - id: c
+    text: Usa tag che descrivono la gerarchia e consente attributi variabili.
+  - id: d
+    text: Richiede un cubo OLAP prima che i record possano essere salvati su disco.
+explanation:
+  correct: >
+    XML usa tag di markup per descrivere nomi dei campi e annidamenti, ma i singoli documenti
+    possono includere attributi facoltativi o elementi ripetuti invece di avere la forma
+    rigida di una riga di tabella.
+  wrong:
+    a: XML è un markup basato su testo, non un dato binario opaco e crittografato.
+    b: >
+      I tag XML consentono esplicitamente ai parser di individuare e leggere singoli nomi
+      di campo ed elementi annidati.
+    d: >
+      I cubi OLAP servono per le query analitiche e non sono collegati all'archiviazione o
+      alla classificazione dei documenti XML.

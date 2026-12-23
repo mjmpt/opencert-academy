@@ -1,0 +1,16 @@
+id: dp900-q-0018
+exam: dp-900
+lang: pt-br
+scenario: "Uma diretora de marketing pede um relatório interativo do Power BI que compare cancelamentos de clientes por plano. O relatório deve ter filtros e gráficos claros, com base em um warehouse preparado."
+question: "Qual função está mais alinhada a transformar esses dados preparados em relatórios visuais e conclusões?"
+options:
+  - { id: a, text: "Analista de dados que modela métricas e cria visualizações interativas." }
+  - { id: b, text: "Engenheiro de dados que implanta redes virtuais para nós de ingestão." }
+  - { id: c, text: "Administrador de banco que testa a restauração do banco em um momento específico." }
+  - { id: d, text: "Operador de armazenamento que configura períodos de retenção da camada Archive." }
+explanation:
+  correct: "Analistas inspecionam, modelam e visualizam dados preparados para responder a perguntas comerciais com relatórios e painéis."
+  wrong:
+    b: "A rede da infraestrutura de ingestão pertence à engenharia de dados e às operações da plataforma, não à criação de relatórios."
+    c: "Testar restauração é uma responsabilidade operacional de administração de banco."
+    d: "Camadas de armazenamento controlam custos de retenção, não criam relatórios interativos de cancelamentos."

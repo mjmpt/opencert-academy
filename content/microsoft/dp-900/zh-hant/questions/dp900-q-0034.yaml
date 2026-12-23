@@ -1,0 +1,21 @@
+id: dp900-q-0034
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  某庫存應用需要低成本 NoSQL 儲存，用於儲存簡單的設備設定記錄。每項記錄具有唯一鍵和彈性屬性，不需要複雜表聯接或全球多區域寫入。
+question: 哪種 Azure Storage 服務適合此無架構鍵屬性工作負載？
+options:
+- id: a
+  text: 使用 Linux NFS 掛載目標的 Azure Files
+- id: b
+  text: 業務關鍵層 Azure SQL Managed Instance
+- id: c
+  text: 設定為流式影片儲存的 Azure Blob Storage
+- id: d
+  text: 用於無架構 NoSQL 資料的 Azure Table Storage
+explanation:
+  correct: Azure Table Storage 以無架構鍵屬性模型儲存結構化 NoSQL 實體，適合彈性記錄且不需要關係聯接的情境。
+  wrong:
+    a: Azure Files 為作業系統提供檔案共用，不儲存結構化鍵屬性記錄。
+    b: Azure SQL Managed Instance 是功能完整的關係型 SQL Server PaaS 服務，適用於交易聯接和成本較高的工作負載。
+    c: Azure Blob Storage 儲存非結構化物件，不儲存可查詢的鍵屬性 NoSQL 行。

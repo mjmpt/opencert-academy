@@ -1,0 +1,31 @@
+id: dp900-q-0003
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital archives scanned X-ray images, recorded dictation audio files, and discharge walkthrough videos directly into cloud object storage for long-term retention."
+question: "Which characteristic best defines this collection of files?"
+options:
+  - { id: a, text: "It is unstructured data with no predefined row or field schema." }
+  - { id: b, text: "It is structured data because every file shares a storage container." }
+  - { id: c, text: "It is semi-structured data because each file uses a named extension." }
+  - { id: d, text: "It is relational data because patient IDs appear inside the filenames." }
+answer: [a]
+explanation:
+  correct: "Images, audio, and video are unstructured data because their internal content does not follow a predefined tabular or tag-based data model."
+  wrong:
+    b: "Placing files in the same container organizes storage location, not the internal schema of the media content."
+    c: "A file extension identifies the file format for a viewer application, not a self-describing record schema inside the payload."
+    d: "Embedding an ID in a filename does not turn binary media files into relational tables with rows, columns, and relationships."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake
+    title: "Introduction to Azure data lakes (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["unstructured data like images, audio, or video"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

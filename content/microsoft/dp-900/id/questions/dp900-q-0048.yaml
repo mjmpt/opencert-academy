@@ -1,0 +1,20 @@
+id: dp900-q-0048
+exam: dp-900
+lang: id
+scenario: Di Microsoft Fabric Real-Time Intelligence, engineer perlu mengueri log streaming bervolume tinggi dan peristiwa deret waktu secara interaktif dengan Kusto Query Language (KQL), serta memicu peringatan otomatis saat ambang batas terlampaui.
+question: Pasangan kemampuan Fabric Real-Time Intelligence mana yang menangani kueri KQL dan tindakan peringatan waktu nyata?
+options:
+- id: a
+  text: Azure Files untuk penyimpanan KQL dan Queues untuk dashboard.
+- id: b
+  text: Tingkat Cold OneLake untuk log dan tabel pivot Excel untuk peringatan.
+- id: c
+  text: SQL Server Agent untuk log KQL dan berbagi SMB untuk pemicu.
+- id: d
+  text: Eventhouse untuk analitik KQL dan Activator untuk aturan peringatan.
+explanation:
+  correct: Di Fabric Real-Time Intelligence, Eventhouse menyimpan dan mengueri peristiwa streaming dengan KQL atau T-SQL, sedangkan Activator memantau kondisi dan memicu peringatan serta alur kerja otomatis.
+  wrong:
+    a: Azure Files dan Queues adalah layanan Azure Storage, bukan alat analitik atau peringatan Fabric Real-Time Intelligence.
+    b: Penyimpanan objek Cold dan spreadsheet manual tidak menjalankan kueri KQL langsung atau pemicu peristiwa otomatis.
+    c: SQL Server Agent menjadwalkan job SQL Server dan berbagi SMB menyimpan berkas, bukan menjalankan aturan KQL Fabric.

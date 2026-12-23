@@ -1,0 +1,31 @@
+id: dp900-q-0048
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Within Microsoft Fabric Real-Time Intelligence, engineers need to query high-volume streaming logs and time-series events interactively using Kusto Query Language (KQL) and trigger automated alerts when thresholds breach."
+question: "Which pair of Fabric Real-Time Intelligence capabilities handles KQL querying and real-time alert actions?"
+options:
+  - { id: a, text: "Azure Files for KQL storage and Queues for dashboarding." }
+  - { id: b, text: "OneLake Cold tier for logs and Excel pivot tables for alerts." }
+  - { id: c, text: "SQL Server Agent for KQL logs and SMB shares for triggers." }
+  - { id: d, text: "Eventhouse for KQL analytics and Activator for alert rules." }
+answer: [d]
+explanation:
+  correct: "In Fabric Real-Time Intelligence, Eventhouse stores and queries streaming events using KQL (or T-SQL), while Activator monitors conditions and triggers automated alerts and workflows."
+  wrong:
+    a: "Azure Files and Queues are Azure Storage services rather than Fabric Real-Time Intelligence analytics or alerting tools."
+    b: "Cold object storage and manual spreadsheets do not execute live KQL queries or automated event triggers."
+    c: "SQL Server Agent schedules SQL Server jobs and SMB shares hold files rather than running Fabric KQL rules."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+    title: "What is Real-Time Intelligence in Microsoft Fabric? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Eventhouse", "KQL", "Activator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dp900-q-0032
+exam: dp-900
+lang: es
+scenario: "Un equipo de operaciones almacena informes regulatorios PDF en Azure Blob Storage. Tras 30 días se leen pocas veces, deben recuperarse rápido durante una auditoría y mantenerse a bajo costo al menos 90 días antes de archivarse."
+question: "¿Qué nivel de acceso en línea de Azure Blob Storage se optimiza para datos poco consultados con una recomendación de permanencia mínima de 90 días?"
+options:
+  - { id: a, text: "Nivel Cold para acceso poco frecuente y recuperación rápida." }
+  - { id: b, text: "Nivel Hot para lecturas y escrituras activas frecuentes." }
+  - { id: c, text: "Nivel Cool con una duración mínima de 30 días." }
+  - { id: d, text: "Nivel Archive que requiere rehidratación sin conexión durante horas." }
+explanation:
+  correct: "Cold es un nivel en línea para datos consultados rara vez que aún requieren recuperación rápida. Su almacenamiento cuesta menos que Cool y su duración mínima recomendada es de 90 días."
+  wrong:
+    b: "Hot tiene el costo de almacenamiento más alto y se destina a blobs que se leen o modifican con frecuencia."
+    c: "Cool se usa para datos consultados con poca frecuencia y tiene un mínimo de 30 días, no para el almacenamiento poco frecuente de 90 días descrito."
+    d: "Archive está sin conexión, requiere una rehidratación que tarda horas y tiene una duración mínima de 180 días."

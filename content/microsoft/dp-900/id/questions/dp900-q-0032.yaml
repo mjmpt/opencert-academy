@@ -1,0 +1,20 @@
+id: dp900-q-0032
+exam: dp-900
+lang: id
+scenario: Tim operasi menyimpan laporan PDF regulasi di Azure Blob Storage. Setelah 30 hari, berkas jarang dibaca, tetapi harus dapat diambil cepat saat audit dan tetap hemat biaya setidaknya 90 hari sebelum diarsipkan.
+question: Tingkat akses online Azure Blob Storage mana yang dioptimalkan untuk data yang jarang diakses dengan panduan durasi minimum 90 hari?
+options:
+- id: a
+  text: Tingkat Cold untuk akses jarang dengan pengambilan cepat.
+- id: b
+  text: Tingkat Hot untuk lalu lintas baca dan tulis aktif yang sering.
+- id: c
+  text: Tingkat Cool dengan durasi minimum 30 hari.
+- id: d
+  text: Tingkat Archive yang memerlukan pemulihan offline dalam hitungan jam.
+explanation:
+  correct: Tingkat Cold adalah tingkat online untuk data yang jarang diakses tetapi tetap perlu diambil cepat. Biaya penyimpanannya lebih rendah daripada Cool dan durasi minimum yang disarankan adalah 90 hari.
+  wrong:
+    b: Tingkat Hot memiliki biaya penyimpanan tertinggi dan ditujukan untuk blob yang sering diakses atau diubah.
+    c: Tingkat Cool ditujukan bagi data yang jarang diakses dengan minimum 30 hari, bukan penyimpanan 90 hari untuk akses yang sangat jarang.
+    d: Tingkat Archive bersifat offline, memerlukan waktu pemulihan dalam hitungan jam, dan memiliki durasi minimum 180 hari.

@@ -1,0 +1,32 @@
+id: dp900-q-0013
+exam: dp-900
+lang: de
+scenario: >
+  Bei einer Entwurfsprüfung stellt eine Datenbankarchitektin fest, dass in einer
+  Auftragserfassungsdatenbank Kundenadressen in jeder Bestellposition dupliziert werden.
+  Wenn Kunden umziehen, entstehen dadurch Aktualisierungsanomalien.
+question: Welche Eigenschaft wird beim Entwurf einer OLTP-Datenbank typischerweise bevorzugt, um dieses Problem zu verhindern?
+options:
+  - id: a
+    text: Voraggregierte mehrdimensionale Cubes, die einmal im Monat aktualisiert werden.
+  - id: b
+    text: Unstrukturierte Dokumentblobs mit vollständigen Jahresbüchern.
+  - id: c
+    text: Breite, flache Berichtstabellen mit duplizierten Entitätsattributen.
+  - id: d
+    text: Normalisierte Tabellen, die doppelte Daten bei Aktualisierungen minimieren.
+explanation:
+  correct: >
+    OLTP-Datenbanken nutzen Normalisierung, damit jedes Entitätsattribut nur einmal
+    gespeichert wird. Das hält Aktualisierungen einzelner Datensätze konsistent und
+    reduziert Speicheranomalien.
+  wrong:
+    a: >
+      Monatliche Cubes dienen analytischen Zusammenfassungen und nicht der laufenden
+      Erfassung von Bestellungen oder der Aktualisierung von Adressen.
+    b: >
+      Ganze Jahresbücher in unstrukturierten Blobs zu speichern macht die Änderung einer
+      einzelnen Kundenadresse langsam und fehleranfällig.
+    c: >
+      Breite denormalisierte Tabellen erleichtern analytische Lesevorgänge. Für häufige
+      Transaktionsaktualisierungen sind sie ungeeignet, da doppelte Werte auseinanderlaufen.

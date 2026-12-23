@@ -1,0 +1,16 @@
+id: dp900-q-0052
+exam: dp-900
+lang: es
+scenario: "Una persona responsable de finanzas solicita un gráfico Power BI que muestre cómo cambió la facturación mensual durante los últimos 24 meses para detectar picos estacionales y tendencias continuas."
+question: "¿Qué visual de Power BI destaca mejor las tendencias continuas en el tiempo?"
+options:
+  - { id: a, text: "Gráfico de embudo con etapas secuenciales del pipeline." }
+  - { id: b, text: "Mapa de árbol con rectángulos jerárquicos anidados." }
+  - { id: c, text: "Gráfico de líneas con valores a lo largo del tiempo." }
+  - { id: d, text: "Segmentación con botones interactivos de filtro de página." }
+explanation:
+  correct: "Los gráficos de líneas destacan la forma general de los valores a lo largo del tiempo y funcionan bien con datos continuos para mostrar tendencias y patrones estacionales."
+  wrong:
+    a: "Los gráficos de embudo muestran etapas secuenciales, como una conversión de ventas, no tendencias continuas de 24 meses."
+    b: "Los mapas de árbol muestran proporciones jerárquicas en rectángulos anidados, no un eje temporal continuo."
+    d: "Las segmentaciones ofrecen controles de filtro, no representan ingresos a lo largo del tiempo."

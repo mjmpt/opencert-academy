@@ -1,0 +1,20 @@
+id: dp900-q-0035
+exam: dp-900
+lang: it
+scenario: Una società di giochi globale legge e aggiorna i profili dei singoli giocatori tramite ID da quattro aree Azure. Il team richiede bassa latenza per le operazioni puntuali e uno SLA di disponibilità del 99,999% in lettura e scrittura per una configurazione multiarea idonea.
+question: Quale servizio di database Azure è progettato per questo carico di lavoro distribuito globalmente e a bassa latenza?
+options:
+- id: a
+  text: Azure Files montato tramite SMB tra aree.
+- id: b
+  text: Azure Table Storage in un account a singola area.
+- id: c
+  text: Azure Cosmos DB con più aree scrivibili.
+- id: d
+  text: Il servizio di pianificazione di pipeline Azure Data Factory.
+explanation:
+  correct: Azure Cosmos DB supporta scritture in più aree e offre una disponibilità del 99,999% in lettura e scrittura nelle configurazioni idonee. Microsoft specifica uno SLA di latenza inferiore a 10 millisecondi per letture e scritture puntuali supportate con connettività diretta.
+  wrong:
+    a: Azure Files offre file system condivisi, non un database NoSQL globale con scrittura in più aree.
+    b: Azure Table Storage standard non offre scritture attive globali in più aree né lo SLA Cosmos DB del 99,999%.
+    d: Azure Data Factory orchestra pipeline di dati, ma non gestisce letture e scritture di gioco in tempo reale con latenza di millisecondi.

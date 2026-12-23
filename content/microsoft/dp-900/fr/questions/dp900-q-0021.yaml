@@ -1,0 +1,27 @@
+id: dp900-q-0021
+exam: dp-900
+lang: fr
+scenario: Une base de données du service d’assistance enregistre l’adresse e-mail, le numéro de téléphone
+  et l’adresse professionnelle de chaque client dans la table Tickets. Lorsqu’une entreprise déménage,
+  le personnel doit modifier des centaines d’anciennes lignes de tickets.
+question: Pourquoi l’équipe devrait-elle appliquer la normalisation pour placer les attributs Customer
+  dans une table associée distincte ?
+options:
+- id: a
+  text: Pour supprimer les données redondantes et maintenir la cohérence des mises à jour en un seul endroit.
+- id: b
+  text: Pour stocker des enregistrements audio non structurés dans la table Tickets.
+- id: c
+  text: Pour augmenter la duplication des fichiers afin que chaque requête évite les jointures de tables.
+- id: d
+  text: Pour supprimer les clés primaires et permettre aux lignes d’accepter des valeurs arbitraires.
+explanation:
+  correct: La normalisation organise les données relationnelles dans des tables associées distinctes afin
+    de réduire la duplication et d’éviter des mises à jour incohérentes entre les lignes.
+  wrong:
+    b: La normalisation structure les attributs relationnels dans des tables ; elle ne sert pas à stocker
+      des fichiers audio.
+    c: Réduire la duplication exige de joindre les tables associées lors des requêtes. C’est une contrepartie
+      fondamentale de la normalisation.
+    d: Les schémas relationnels normalisés utilisent des clés et des relations pour relier correctement
+      les tables distinctes.

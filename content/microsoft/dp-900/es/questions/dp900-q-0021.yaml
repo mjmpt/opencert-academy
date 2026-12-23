@@ -1,0 +1,16 @@
+id: dp900-q-0021
+exam: dp-900
+lang: es
+scenario: "Una base de datos de soporte guarda el correo, teléfono y dirección de empresa del cliente en cada fila de Tickets. Cuando una empresa se muda, el personal debe editar cientos de filas históricas."
+question: "¿Por qué debería el equipo normalizar los datos y mover los atributos de Customer a otra tabla relacionada?"
+options:
+  - { id: a, text: "Para eliminar datos redundantes y mantener las actualizaciones coherentes en un único lugar." }
+  - { id: b, text: "Para guardar grabaciones de audio no estructuradas en Tickets." }
+  - { id: c, text: "Para aumentar duplicados de archivos y evitar uniones de tablas en cada consulta." }
+  - { id: d, text: "Para eliminar claves principales y aceptar valores arbitrarios en las filas." }
+explanation:
+  correct: "La normalización organiza los datos relacionales en tablas relacionadas para reducir la duplicación y evitar actualizaciones incoherentes entre filas."
+  wrong:
+    b: "La normalización estructura atributos relacionales entre tablas, no almacena archivos de audio."
+    c: "Reducir duplicados requiere unir tablas relacionadas en las consultas, una contrapartida habitual de la normalización."
+    d: "Los esquemas relacionales normalizados usan claves y relaciones para vincular correctamente tablas separadas."

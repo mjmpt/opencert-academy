@@ -1,0 +1,16 @@
+id: dp900-q-0010
+exam: dp-900
+lang: es
+scenario: "Una persona ingeniera de seguridad evalúa Azure Data Lake Storage para una plataforma analítica de varios equipos. Se necesita renombrar directorios de forma atómica y usar listas de control de acceso POSIX sobre almacenamiento de objetos rentable y por niveles."
+question: "¿Qué capacidad de Azure Storage añade semántica de sistema de archivos y ACL POSIX a Blob Storage?"
+options:
+  - { id: a, text: "Espacio de nombres jerárquico habilitado en Azure Data Lake Storage." }
+  - { id: b, text: "Permisos de un montaje SMB compartido en Azure Files." }
+  - { id: c, text: "Prefijos de carpetas virtuales planas en blobs en páginas estándar." }
+  - { id: d, text: "Reglas automáticas de ciclo de vida de la capa Cold a Archive en Azure Queues." }
+explanation:
+  correct: "Azure Data Lake Storage se basa en Azure Blob Storage y añade un espacio de nombres jerárquico para usar directorios reales, operaciones atómicas y ACL de estilo POSIX en análisis de macrodatos."
+  wrong:
+    b: "Azure Files ofrece recursos compartidos SMB y NFS administrados, no niveles de objetos Blob Storage con semántica Data Lake Storage."
+    c: "Los prefijos planos de blobs solo simulan carpetas y no proporcionan operaciones atómicas de directorio ni ACL POSIX."
+    d: "Azure Queues almacena mensajes y no ofrece niveles de acceso Blob ni seguridad POSIX de directorios."

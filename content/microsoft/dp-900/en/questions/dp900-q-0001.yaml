@@ -1,0 +1,35 @@
+id: dp900-q-0001
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retail finance team stores invoice headers in tables where every row shares the exact same columns, data types, and length limits."
+question: "Which data representation category describes these invoice tables?"
+options:
+  - { id: a, text: "Semi-structured data using nested key-value tags." }
+  - { id: b, text: "Structured data following a fixed tabular schema." }
+  - { id: c, text: "Unstructured data stored as raw binary objects." }
+  - { id: d, text: "Streaming data captured without column names." }
+answer: [b]
+explanation:
+  correct: "Structured data is organized into rows and columns that conform to a fixed schema with defined data types, such as relational invoice tables."
+  wrong:
+    a: "Semi-structured data uses self-describing tags or nested fields rather than enforcing identical fixed columns on every row."
+    c: "Unstructured data covers files like images, audio, and video that lack a tabular schema or uniform columns."
+    d: "Streaming describes how data arrives over time, not the fixed row-and-column structure of invoice tables."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake
+    title: "Introduction to Azure data lakes (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["structured data", "relational tables"]
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Describe the features of structured data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

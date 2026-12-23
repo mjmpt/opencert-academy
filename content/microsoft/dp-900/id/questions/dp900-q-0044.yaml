@@ -1,0 +1,20 @@
+id: dp900-q-0044
+exam: dp-900
+lang: id
+scenario: Tim BI memerlukan data mart perusahaan terkurasi dan skema star dengan dukungan penuh transaksi ACID multi-tabel, terutama dikembangkan dalam T-SQL dan didukung tabel Delta berbasis Parquet pada fondasi data lake.
+question: Beban kerja Microsoft Fabric mana yang cocok dengan kebutuhan data warehouse relasional tersebut?
+options:
+- id: a
+  text: Arsip capture Azure Event Hubs.
+- id: b
+  text: Fabric Data Warehouse menggunakan T-SQL dan Delta.
+- id: c
+  text: Azure Cosmos DB for Apache Gremlin.
+- id: d
+  text: Tingkat akses Hot Azure Blob Storage.
+explanation:
+  correct: Fabric Data Warehouse adalah gudang relasional perusahaan di atas fondasi data lake yang menggunakan T-SQL, transaksi ACID multi-tabel penuh, serta tabel Delta di atas berkas Parquet untuk skema star dan snowflake.
+  wrong:
+    a: Event Hubs Capture menulis batch aliran masuk ke penyimpanan, bukan menyediakan warehouse transaksional T-SQL.
+    c: Cosmos DB for Apache Gremlin menangani penelusuran graf operasional, bukan warehouse perusahaan berskema star.
+    d: Tingkat Hot Blob Storage menyimpan objek mentah tanpa mesin warehouse T-SQL atau transaksi ACID multi-tabel.

@@ -1,0 +1,21 @@
+id: dp900-q-0040
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一家物流公司先將 12 個源資料庫中的原始 CSV 和 JSON 資料提取到雲 lakehouse，然後使用目標平台的計算引擎清理並整形資料，產生整理好的表。
+question: 在此管道中，ELT 與傳統 ETL 有甚麼區別？
+options:
+- id: a
+  text: ELT 不載入資料，而是直接查詢源筆記本電腦。
+- id: b
+  text: ELT 先將資料載入到目標儲存，再在其中進行轉換。
+- id: c
+  text: ELT 只接受非結構化影片，不接受表格提取資料。
+- id: d
+  text: ELT 在桌面電子試算表宏中手動執行所有聯接。
+explanation:
+  correct: 在 ELT (extract, load, transform) 管道中，先將原始資料載入到目標資料儲存，再使用目標儲存的計算能力進行轉換，而不是使用單獨的暫存伺服器。
+  wrong:
+    a: ELT 會先提取源資料並載入到目標平台，然後再轉換資料。
+    c: ELT 可處理資料倉庫和資料湖中的結構化、半結構化及非結構化資料集。
+    d: ELT 會自動執行可擴展的雲轉換，不依賴手動電子試算表宏。

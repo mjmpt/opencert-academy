@@ -1,0 +1,30 @@
+id: dp900-q-0028
+exam: dp-900
+lang: de
+scenario: >
+  Ein Medienunternehmen migriert eine lokale Anwendung mit MySQL Community Edition, die
+  Versionen 8.0 und 8.4 unterstützt. Der Betrieb benötigt geplante Wartungsfenster,
+  automatische Patches und eine Wiederherstellung zu einem bestimmten Zeitpunkt über bis
+  zu 35 Tage.
+question: Welcher verwaltete Azure-Datenbankdienst bietet diese MySQL-Funktionen?
+options:
+  - id: a
+    text: Azure SQL Managed Instance in der Dienstebene Business Critical.
+  - id: b
+    text: Azure Database for PostgreSQL Burstable Server.
+  - id: c
+    text: Azure Blob Storage in der Zugriffsebene Cool.
+  - id: d
+    text: Azure Database for MySQL flexible server.
+explanation:
+  correct: >
+    Azure Database for MySQL flexible server basiert auf MySQL Community Edition und
+    unterstützt unter anderem die Versionen 5.7, 8.0 und 8.4. Der Dienst bietet geplante
+    Wartungsfenster, automatische Patches und eine Wiederherstellung zu einem bestimmten
+    Zeitpunkt über bis zu 35 Tage.
+  wrong:
+    a: Azure SQL Managed Instance verwendet die SQL Server-Engine und nicht MySQL Community Edition.
+    b: PostgreSQL flexible server führt die PostgreSQL- und nicht die MySQL-Engine aus.
+    c: >
+      Azure Blob Storage speichert unstrukturierte Objekte und führt keine MySQL-Abfragen
+      oder zeitpunktgenauen Datenbankwiederherstellungen aus.

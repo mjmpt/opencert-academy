@@ -1,0 +1,31 @@
+id: dp900-q-0002
+exam: dp-900
+lang: it
+scenario: >
+  Un'API di spedizione restituisce payload JSON in cui alcuni pacchi includono dichiarazioni
+  doganali facoltative e array annidati di eventi di tracciamento, mentre altri non
+  contengono questi campi.
+question: Come deve classificare il team dei dati questi payload JSON?
+options:
+  - id: a
+    text: Payload binari non strutturati senza tag di metadati.
+  - id: b
+    text: Righe relazionali normalizzate con chiavi esterne fisse.
+  - id: c
+    text: Record di cubi multidimensionali creati per l'aggregazione.
+  - id: d
+    text: Dati semi-strutturati con campi flessibili e auto-descrittivi.
+explanation:
+  correct: >
+    I documenti JSON sono dati semi-strutturati perché chiavi e strutture annidate descrivono
+    ogni record, consentendo al contempo campi facoltativi o variabili tra i record.
+  wrong:
+    a: >
+      I dati non strutturati non hanno etichette di campo esplicite, mentre JSON archivia
+      chiavi denominate e strutture annidate.
+    b: >
+      Le righe relazionali richiedono uno schema tabellare uniforme e predefinito per tutte
+      le voci della tabella.
+    c: >
+      I cubi multidimensionali sono modelli di aggregazione analitica, non payload flessibili
+      di messaggi API.

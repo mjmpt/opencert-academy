@@ -1,0 +1,30 @@
+id: dp900-q-0003
+exam: dp-900
+lang: de
+scenario: >
+  Ein Krankenhaus archiviert gescannte Röntgenbilder, aufgezeichnete Diktate als
+  Audiodateien und Videos zu Entlassungsabläufen langfristig im Cloud-Objektspeicher.
+question: Welche Eigenschaft beschreibt diese Dateisammlung am besten?
+options:
+  - id: a
+    text: Es sind unstrukturierte Daten ohne vordefiniertes Zeilen- oder Feldschema.
+  - id: b
+    text: Es sind strukturierte Daten, weil alle Dateien denselben Speichercontainer nutzen.
+  - id: c
+    text: Es sind semi-strukturierte Daten, weil jede Datei eine benannte Dateiendung hat.
+  - id: d
+    text: Es sind relationale Daten, weil Patienten-IDs in den Dateinamen vorkommen.
+explanation:
+  correct: >
+    Bilder, Audio und Video sind unstrukturierte Daten, da ihr interner Inhalt keinem
+    vordefinierten tabellarischen oder tagbasierten Datenmodell folgt.
+  wrong:
+    b: >
+      Dateien im selben Container abzulegen organisiert den Speicherort, nicht das
+      interne Schema der Medieninhalte.
+    c: >
+      Eine Dateiendung gibt das Dateiformat für eine Anzeigeanwendung an, aber kein
+      selbsterklärendes Datensatzschema innerhalb der Nutzdaten.
+    d: >
+      Eine ID im Dateinamen macht binäre Mediendateien nicht zu relationalen Tabellen
+      mit Zeilen, Spalten und Beziehungen.

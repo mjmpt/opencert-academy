@@ -1,0 +1,31 @@
+id: dp900-q-0051
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A BI developer designs a Power BI star schema for a global retailer. Sales orders record the quantity sold, order date key, product key, and customer key, while a separate table describes product name, brand, and category."
+question: "How should those two tables be classified inside the star schema?"
+options:
+  - { id: a, text: "Sales orders is a dimension table; products is a fact table." }
+  - { id: b, text: "Sales orders is a fact table; products is a dimension table." }
+  - { id: c, text: "Both tables are unstructured blob logs without relationships." }
+  - { id: d, text: "Both tables are offline archive files outside the data model." }
+answer: [b]
+explanation:
+  correct: "Fact tables record numeric observations and events (sales orders and quantities) with dimension keys, while dimension tables describe business entities (products, names, brands, categories)."
+  wrong:
+    a: "This swaps the definitions of fact and dimension tables inside a star schema."
+    c: "Star schemas model structured analytical tables joined with one-to-many relationships."
+    d: "Power BI semantic models actively query both fact and dimension tables rather than excluding them as archives."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    title: "Understand star schema and the importance for Power BI (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Fact tables", "Dimension tables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

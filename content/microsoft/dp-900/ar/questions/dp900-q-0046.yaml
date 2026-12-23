@@ -1,0 +1,16 @@
+id: dp900-q-0046
+exam: dp-900
+lang: ar
+scenario: "يجب على منصة مركبات متصلة استيعاب ملايين أحداث القياس عن بعد كل ثانية بكمون منخفض من منتجين حاليين يستخدمون بروتوكول Apache Kafka، من دون إدارة عناقيد Kafka."
+question: "أي خدمة في Azure توفر استيعاب أحداث مدار عالي الإنتاجية مع توافق Kafka مدمج؟"
+options:
+  - { id: a, text: "Azure Database for PostgreSQL flexible server." }
+  - { id: b, text: "Azure Files مع مزامنة SMB الهجينة." }
+  - { id: c, text: "منصة البث Azure Event Hubs." }
+  - { id: d, text: "خدمة مفاتيح وسمات Azure Table Storage." }
+explanation:
+  correct: "Azure Event Hubs منصة بث آني مدارة بالكامل، تستوعب ملايين الأحداث في الثانية وتوفر توافق Apache Kafka مدمجا من دون عبء إدارة العناقيد."
+  wrong:
+    a: "PostgreSQL flexible server قاعدة بيانات علائقية، لا وسيط استيعاب أحداث عالي الإنتاجية متوافق مع Kafka."
+    b: "توفر Azure Files أنظمة ملفات مشتركة، لا استيعابا مستمرا لدفق الأحداث."
+    d: "تخزن Azure Table Storage كيانات NoSQL ولا تستوعب ملايين رسائل Kafka للقياس عن بعد كل ثانية."

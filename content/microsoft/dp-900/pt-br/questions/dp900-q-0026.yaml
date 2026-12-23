@@ -1,0 +1,16 @@
+id: dp900-q-0026
+exam: dp-900
+lang: pt-br
+scenario: "Um ERP industrial antigo usa SQL Server local e precisa de controle do sistema operacional, drivers de terceiros e controle exato das janelas de manutenção de atualizações durante uma migração lift-and-shift."
+question: "Que opção Azure SQL oferece controle completo do sistema operacional e do mecanismo de banco?"
+options:
+  - { id: a, text: "Camada de computação serverless do Azure SQL Database." }
+  - { id: b, text: "Azure Cosmos DB com a API NoSQL." }
+  - { id: c, text: "SQL Server em Azure Virtual Machines, IaaS." }
+  - { id: d, text: "Azure Data Lake Storage com ACLs POSIX." }
+explanation:
+  correct: "SQL Server em Azure Virtual Machines é IaaS e dá controle do sistema operacional, configurações do mecanismo, modelos de recuperação e agenda de manutenção."
+  wrong:
+    a: "Azure SQL Database é PaaS. O sistema operacional e o controle de patches subjacentes não ficam com o cliente."
+    b: "Azure Cosmos DB é uma plataforma NoSQL gerenciada, não SQL Server com controle do sistema operacional."
+    d: "Azure Data Lake Storage guarda arquivos de objetos para análise. Não executa cargas de trabalho ERP do SQL Server."

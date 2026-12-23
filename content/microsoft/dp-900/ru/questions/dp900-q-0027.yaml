@@ -1,0 +1,20 @@
+id: dp900-q-0027
+exam: dp-900
+lang: ru
+scenario: Команда разработки сегодня использует PostgreSQL для веб-портала и планирует переезд в Azure. Ей нужна полностью управляемая база данных с открытым исходным кодом, настраиваемыми параметрами сервера, возможностью останавливать и запускать сервер для экономии средств и зонально-избыточной высокой доступностью.
+question: Какая служба Azure соответствует этим требованиям?
+options:
+- id: a
+  text: Эластичный пул Azure SQL Database.
+- id: b
+  text: Azure Database for PostgreSQL flexible server.
+- id: c
+  text: Задание потоковой аналитики Azure Stream Analytics.
+- id: d
+  text: Azure Cosmos DB for Apache Gremlin.
+explanation:
+  correct: Azure Database for PostgreSQL flexible server это полностью управляемая служба PostgreSQL с открытым исходным кодом. Она позволяет настраивать сервер, останавливать его для экономии и использовать зонально-избыточную высокую доступность.
+  wrong:
+    a: Azure SQL Database использует ядро Microsoft SQL Server, а не PostgreSQL.
+    c: Azure Stream Analytics обрабатывает потоки событий в реальном времени, а не предоставляет управляемую базу PostgreSQL.
+    d: Azure Cosmos DB for Apache Gremlin моделирует графовые данные, а не реляционные нагрузки PostgreSQL.

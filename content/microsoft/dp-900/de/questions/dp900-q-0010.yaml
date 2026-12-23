@@ -1,0 +1,32 @@
+id: dp900-q-0010
+exam: dp-900
+lang: de
+scenario: >
+  Ein Sicherheitsingenieur bewertet Azure Data Lake Storage für eine Analytics-Plattform
+  mit mehreren Teams. Neben kostengünstigem Objektspeicher mit Zugriffsebenen benötigen
+  die Teams eine atomare Umbenennung auf Verzeichnisebene und POSIX-Zugriffssteuerungslisten.
+question: Welche Azure Storage-Funktion ergänzt Blob Storage um Dateisystemsemantik und POSIX-ACLs?
+options:
+  - id: a
+    text: Ein aktivierter hierarchischer Namespace in Azure Data Lake Storage.
+  - id: b
+    text: Freigabeberechtigungen für SMB-Einbindungen in Azure Files.
+  - id: c
+    text: Flache virtuelle Ordnerpräfixe in Standardseitenblobs.
+  - id: d
+    text: Automatische Lebenszyklusregeln von kalt zu Archiv in Azure Queues.
+explanation:
+  correct: >
+    Azure Data Lake Storage baut auf Azure Blob Storage auf und verwendet einen hierarchischen
+    Namespace. Dadurch werden echte Verzeichnisse, atomare Vorgänge und POSIX-ACLs für
+    Big-Data-Analysen ermöglicht.
+  wrong:
+    b: >
+      Azure Files stellt verwaltete SMB- und NFS-Dateifreigaben bereit, nicht Blob Storage
+      mit Zugriffsebenen und Data-Lake-Storage-Semantik.
+    c: >
+      Flache Blobpräfixe simulieren lediglich Ordner. Sie bieten keine atomaren
+      Verzeichnisvorgänge und keine POSIX-ACLs.
+    d: >
+      Azure Queues speichert Nachrichten und bietet weder Blob-Zugriffsebenen noch die
+      Verzeichnissicherheit von POSIX.

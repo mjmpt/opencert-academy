@@ -1,0 +1,16 @@
+id: dp900-q-0018
+exam: dp-900
+lang: es
+scenario: "Una directora de marketing solicita un informe interactivo de Power BI que compare la pérdida de clientes entre niveles de suscripción, con filtros y gráficos claros basados en un warehouse depurado."
+question: "¿Qué rol de datos se ajusta mejor a convertir esos datos en informes visuales y conclusiones?"
+options:
+  - { id: a, text: "Analista de datos que modela métricas y crea visualizaciones interactivas." }
+  - { id: b, text: "Ingeniero de datos que implementa redes virtuales para nodos de ingesta." }
+  - { id: c, text: "Administrador de bases de datos que prueba restauraciones a un momento dado." }
+  - { id: d, text: "Operador de almacenamiento que define períodos de retención de Archive." }
+explanation:
+  correct: "Los analistas inspeccionan, modelan y visualizan datos depurados para responder preguntas del negocio con informes y dashboards."
+  wrong:
+    b: "Las redes para la infraestructura de ingesta corresponden a ingeniería de datos y operaciones de plataforma, no a crear informes."
+    c: "Probar restauraciones es una tarea operativa de administración de bases de datos."
+    d: "Los niveles de almacenamiento controlan costos de retención, no crean informes interactivos de abandono de clientes."

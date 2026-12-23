@@ -1,0 +1,25 @@
+id: dp900-q-0004
+exam: dp-900
+lang: fr
+scenario: Une équipe de plateforme ingère des bons de commande XML dans une zone de préparation. Chaque
+  commande comprend un nombre variable de lignes et des attributs d’exonération fiscale facultatifs.
+question: Pourquoi XML est-il classé comme semi-structuré plutôt que comme strictement structuré ?
+options:
+- id: a
+  text: Il ne stocke que des tableaux binaires chiffrés, sans texte lisible.
+- id: b
+  text: Il empêche les applications d’analyser les noms de champs individuels.
+- id: c
+  text: Il utilise des balises qui décrivent la hiérarchie tout en autorisant des attributs variables.
+- id: d
+  text: Il exige un cube OLAP avant que les enregistrements puissent être écrits sur disque.
+explanation:
+  correct: XML utilise des balises pour décrire les noms de champs et l’imbrication. Les documents peuvent
+    toutefois contenir des attributs facultatifs ou des éléments répétés au lieu de respecter la forme
+    rigide d’une ligne de table.
+  wrong:
+    a: XML est un langage de balisage textuel, pas des données binaires opaques et chiffrées.
+    b: Les balises XML permettent explicitement aux analyseurs de repérer et de lire les noms de champs
+      individuels et les éléments imbriqués.
+    d: Les cubes OLAP servent aux requêtes analytiques et n’ont aucun rapport avec l’écriture ou la classification
+      de documents XML.

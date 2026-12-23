@@ -1,0 +1,35 @@
+id: dp900-q-0045
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A utility company calculates monthly customer invoices once every 30 days using completed meter totals, while a grid operations center monitors voltage spikes within milliseconds of each sensor reading."
+question: "Which statement correctly distinguishes the two processing modes?"
+options:
+  - { id: a, text: "Invoicing is batch processing; spike detection is streaming processing." }
+  - { id: b, text: "Invoicing is streaming processing; spike detection is batch processing." }
+  - { id: c, text: "Both workloads are offline archive rehydration processes." }
+  - { id: d, text: "Both workloads require strictly normalized OLTP card payments." }
+answer: [a]
+explanation:
+  correct: "Batch processing collects and processes groups of historical records on a schedule (monthly invoices), while streaming processing analyzes continuous data in motion as events arrive (voltage spikes)."
+  wrong:
+    b: "This reverses the definitions of scheduled batch processing and continuous real-time streaming."
+    c: "Archive rehydration restores cold blobs from offline storage rather than computing bills or live grid alerts."
+    d: "Neither monthly utility invoicing nor real-time sensor spike alerts is a card-payment OLTP workload."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+    title: "Extract, transform, and load (ETL) (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["batch"]
+  - url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+    title: "What is Real-Time Intelligence in Microsoft Fabric? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["data in motion", "events as they happen"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

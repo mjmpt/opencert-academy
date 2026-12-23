@@ -1,0 +1,21 @@
+id: dp900-q-0031
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  一个混合工程团队使用 Windows、Linux 和 macOS 工作站，需要同时装载同一个共享项目文件夹，并将本地 Windows Server 缓存同步到云端。
+question: 哪种 Azure Storage 服务提供此类托管共享文件系统？
+options:
+- id: a
+  text: 使用无架构实体的 Azure Table Storage
+- id: b
+  text: Azure Files 和 Azure File Sync，使用 SMB
+- id: c
+  text: 设置为 Archive 层的 Azure Blob Storage
+- id: d
+  text: 使用 Apache Gremlin API 的 Azure Cosmos DB
+explanation:
+  correct: Azure Files 提供完全托管的云文件共享，可通过 SMB 供 Windows、Linux 和 macOS 同时访问，也可通过 NFS 访问，并能与 Azure File Sync 集成以支持混合缓存。
+  wrong:
+    a: Azure Table Storage 保存 NoSQL 实体，不提供可装载的共享文件夹。
+    c: Archive 层 Blob 是离线对象存储，不能直接装载为多个操作系统可同时使用的文件共享。
+    d: Apache Gremlin 版 Azure Cosmos DB 是图数据库服务，不是文件共享服务。

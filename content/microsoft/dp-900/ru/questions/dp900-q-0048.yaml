@@ -1,0 +1,20 @@
+id: dp900-q-0048
+exam: dp-900
+lang: ru
+scenario: В Microsoft Fabric Real-Time Intelligence инженерам нужно интерактивно запрашивать журналы потоков большого объема и события временных рядов с помощью Kusto Query Language (KQL), а также запускать автоматические оповещения при превышении порогов.
+question: Какая пара возможностей Fabric выполняет запросы KQL и запускает оповещения в реальном времени?
+options:
+- id: a
+  text: Azure Files для хранения KQL и Queues для панелей мониторинга.
+- id: b
+  text: Уровень OneLake Cold для журналов и сводные таблицы Excel для оповещений.
+- id: c
+  text: SQL Server Agent для журналов KQL и ресурсы SMB для триггеров.
+- id: d
+  text: Eventhouse для аналитики KQL и Activator для правил оповещения.
+explanation:
+  correct: В Fabric Real-Time Intelligence Eventhouse хранит и запрашивает потоковые события с помощью KQL или T-SQL. Activator следит за условиями и запускает автоматические оповещения и рабочие процессы.
+  wrong:
+    a: Azure Files и Queues это службы Azure Storage, а не средства аналитики и оповещений Fabric Real-Time Intelligence.
+    b: Объектное хранилище Cold и ручные электронные таблицы не выполняют живые запросы KQL и автоматические триггеры событий.
+    c: SQL Server Agent планирует задания SQL Server, а ресурсы SMB хранят файлы. Они не выполняют правила KQL Fabric.

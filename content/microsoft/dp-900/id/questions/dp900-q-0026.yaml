@@ -1,0 +1,20 @@
+id: dp900-q-0026
+exam: dp-900
+lang: id
+scenario: ERP manufaktur lama menjalankan SQL Server lokal dan memerlukan kendali tingkat OS, driver pihak ketiga khusus, serta kendali tepat atas jadwal pemeliharaan pembaruan sistem saat migrasi lift-and-shift.
+question: Opsi penerapan Azure SQL mana yang memberikan kendali penuh atas sistem operasi dan mesin database?
+options:
+- id: a
+  text: Tingkat komputasi serverless Azure SQL Database.
+- id: b
+  text: Azure Cosmos DB dengan API NoSQL.
+- id: c
+  text: SQL Server di Azure Virtual Machines (IaaS).
+- id: d
+  text: Azure Data Lake Storage dengan ACL POSIX.
+explanation:
+  correct: SQL Server di Azure Virtual Machines berjalan sebagai IaaS dan memberikan kendali penuh atas OS, pengaturan mesin database, model pemulihan, serta jadwal pemeliharaan.
+  wrong:
+    a: Azure SQL Database adalah PaaS yang mengabstraksi sistem operasi dan kendali patch dari tenant.
+    b: Azure Cosmos DB adalah platform NoSQL terkelola, bukan SQL Server dengan kendali tingkat OS.
+    d: Azure Data Lake Storage menyimpan berkas objek untuk analitik dan tidak menjalankan beban ERP SQL Server.

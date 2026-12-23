@@ -1,0 +1,20 @@
+id: dp900-q-0051
+exam: dp-900
+lang: id
+scenario: Pengembang BI merancang skema star Power BI untuk peritel global. Pesanan penjualan mencatat jumlah yang terjual serta kunci tanggal pesanan, produk, dan pelanggan; tabel terpisah menjelaskan nama produk, merek, dan kategori.
+question: Bagaimana kedua tabel tersebut diklasifikasikan dalam skema star?
+options:
+- id: a
+  text: Pesanan penjualan adalah tabel dimensi; produk adalah tabel fakta.
+- id: b
+  text: Pesanan penjualan adalah tabel fakta; produk adalah tabel dimensi.
+- id: c
+  text: Kedua tabel merupakan log blob tidak terstruktur tanpa hubungan.
+- id: d
+  text: Kedua tabel merupakan berkas arsip offline di luar model data.
+explanation:
+  correct: Tabel fakta mencatat observasi dan peristiwa numerik, seperti pesanan serta jumlah penjualan, beserta kunci dimensi. Tabel dimensi menjelaskan entitas bisnis, seperti produk, nama, merek, dan kategori.
+  wrong:
+    a: Pilihan ini menukar definisi tabel fakta dan tabel dimensi dalam skema star.
+    c: Skema star memodelkan tabel analitik terstruktur yang dihubungkan dengan relasi satu-ke-banyak.
+    d: Model semantik Power BI secara aktif mengueri tabel fakta dan dimensi, bukan mengecualikannya sebagai arsip.

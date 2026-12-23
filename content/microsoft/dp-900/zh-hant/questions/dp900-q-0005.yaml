@@ -1,0 +1,21 @@
+id: dp900-q-0005
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  審計工程師檢查一個資料湖區域，其中儲存了 CSV 工資匯出檔案、JSON 遙測日誌和 PDF 供應商合同。合規要求按資料表示類型對每項資產進行分類。
+question: 哪種分類正確匹配這三種資產？
+options:
+- id: a
+  text: CSV 是非結構化資料，JSON 是結構化資料，PDF 是半結構化資料。
+- id: b
+  text: CSV 是結構化資料，JSON 是半結構化資料，PDF 是非結構化資料。
+- id: c
+  text: CSV 是半結構化資料，JSON 是非結構化資料，PDF 是結構化資料。
+- id: d
+  text: CSV 是結構化資料，JSON 是結構化資料，PDF 是半結構化資料。
+explanation:
+  correct: 固定列的表格型 CSV 匯出檔案表示結構化資料，具有巢狀鍵的 JSON 日誌表示半結構化資料，而佈局自由的 PDF 合同通常屬於非結構化資料。
+  wrong:
+    a: 這三個類別都被調換了。CSV 按行列組織，JSON 使用自描述鍵，PDF 儲存佈局自由的文件內容。
+    c: PDF 文件不遵循表格架構，JSON 包含明確的命名欄位，而不是非結構化二進位內容。
+    d: JSON 支援彈性的巢狀欄位，而不是嚴格固定的關係架構。PDF 合同通常視為非結構化資料。

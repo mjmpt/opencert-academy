@@ -1,0 +1,20 @@
+id: dp900-q-0034
+exam: dp-900
+lang: ko
+scenario: 재고 앱은 각 항목을 고유 키로 식별하고 속성을 유연하게 추가할 수 있는 간단한 장치 구성 레코드용 저비용 NoSQL 저장소가 필요합니다. 복잡한 테이블 조인이나 여러 지역에 걸친 전역 쓰기는 필요하지 않습니다.
+question: 이 스키마리스 키-속성 워크로드에 적합한 Azure Storage 서비스는 무엇입니까?
+options:
+- id: a
+  text: NFS로 Linux에 마운트하는 Azure Files
+- id: b
+  text: Business Critical Azure SQL Managed Instance
+- id: c
+  text: 동영상 스트리밍용 Azure Blob Storage
+- id: d
+  text: 스키마리스 NoSQL 데이터용 Azure Table storage
+explanation:
+  correct: Azure Table storage는 관계형 조인 없이 유연한 레코드에 맞는 스키마리스 키-속성 구조로 구조화된 NoSQL 엔터티를 저장합니다.
+  wrong:
+    a: Azure Files는 OS용 파일 공유를 제공하며 구조화된 키-속성 레코드용이 아닙니다.
+    b: Azure SQL Managed Instance는 트랜잭션 조인 및 고기능 관계형 워크로드를 위한 SQL Server PaaS입니다.
+    c: Azure Blob Storage는 비구조화 개체를 저장하며 쿼리 가능한 키-속성 NoSQL 행용이 아닙니다.

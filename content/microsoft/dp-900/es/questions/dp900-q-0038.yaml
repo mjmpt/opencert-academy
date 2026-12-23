@@ -1,0 +1,16 @@
+id: dp900-q-0038
+exam: dp-900
+lang: es
+scenario: "Una empresa de telecomunicaciones ya tiene una aplicación basada en tablas de familias de columnas anchas Apache Cassandra. Quiere pasar a una API Cosmos DB administrada con pocos cambios al modelo de columnas."
+question: "¿Qué API debe elegir el equipo en Azure Cosmos DB?"
+options:
+  - { id: a, text: "Azure Cosmos DB for Apache Gremlin para aristas de grafos." }
+  - { id: b, text: "Azure Cosmos DB for Apache Cassandra para familias de columnas." }
+  - { id: c, text: "Azure Cosmos DB for Table para búsquedas básicas de clave-valor." }
+  - { id: d, text: "Azure Database for MySQL flexible server para tablas SQL." }
+explanation:
+  correct: "Azure Cosmos DB for Apache Cassandra ofrece un almacén administrado de familias de columnas compatible con cargas Apache Cassandra existentes."
+  wrong:
+    a: "Apache Gremlin modela vértices y aristas de grafos, no familias de columnas anchas."
+    c: "La API Table sirve almacenamiento sencillo de clave y atributo, no compatibilidad con familias de columnas Cassandra."
+    d: "Azure Database for MySQL flexible server es un servicio relacional ajeno a Azure Cosmos DB."

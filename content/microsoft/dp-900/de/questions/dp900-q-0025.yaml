@@ -1,0 +1,32 @@
+id: dp900-q-0025
+exam: dp-900
+lang: de
+scenario: >
+  Ein Software-Startup entwickelt eine neue cloudbasierte Webanwendung in Azure. Das Team
+  möchte eine vollständig verwaltete relationale SQL Server-Engine als PaaS mit
+  automatischen Patches und minimalem Infrastrukturaufwand.
+question: Welcher Dienst aus der Azure SQL-Familie passt am besten zu einer modernen Cloudanwendung?
+options:
+  - id: a
+    text: Azure SQL Database als PaaS-Angebot.
+  - id: b
+    text: Manuell auf einer Azure-VM installierter SQL Server.
+  - id: c
+    text: Azure Table Storage mit schemalosen Entitätszeilen.
+  - id: d
+    text: Azure Files zum Speichern freigegebener lokaler MDF-Anlagen.
+explanation:
+  correct: >
+    Azure SQL Database ist ein verwalteter relationaler Datenbankdienst (PaaS) auf Basis
+    der SQL Server-Engine. Er ist für moderne Cloudanwendungen mit geringem Betriebsaufwand
+    konzipiert.
+  wrong:
+    b: >
+      SQL Server auf Azure Virtual Machines ist eine IaaS-Bereitstellung. Das Team bleibt
+      für Betriebssystem und Enginewartung zuständig.
+    c: >
+      Azure Table Storage ist ein NoSQL-Speicher für Schlüsselattribute und keine relationale
+      SQL Server-Engine.
+    d: >
+      Azure Files stellt SMB- und NFS-Dateifreigaben bereit und ist kein verwalteter
+      SQL Server-Datenbankdienst.

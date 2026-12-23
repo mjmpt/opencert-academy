@@ -1,0 +1,26 @@
+id: dp900-q-0025
+exam: dp-900
+lang: fr
+scenario: Une jeune entreprise de logiciels crée une nouvelle application web cloud dans Azure. L’équipe
+  veut un moteur SQL Server relationnel entièrement géré en PaaS, avec application automatique des correctifs
+  et peu de gestion de l’infrastructure.
+question: Quel membre de la famille Azure SQL convient le mieux à une application cloud native moderne
+  ?
+options:
+- id: a
+  text: Azure SQL Database configuré comme offre PaaS.
+- id: b
+  text: SQL Server installé manuellement sur une machine virtuelle Azure.
+- id: c
+  text: Azure Table Storage avec des lignes d’entité sans schéma.
+- id: d
+  text: Azure Files hébergeant des fichiers MDF locaux partagés.
+explanation:
+  correct: Azure SQL Database est une base de données relationnelle gérée en tant que service PaaS, fondée
+    sur le moteur SQL Server et conçue pour les applications cloud modernes avec peu de charge opérationnelle.
+  wrong:
+    b: 'SQL Server sur Azure Virtual Machines est un déploiement IaaS : l’équipe conserve les tâches de
+      maintenance du système d’exploitation et du moteur.'
+    c: Azure Table Storage est un magasin NoSQL clé-attribut, et non un moteur relationnel SQL Server.
+    d: Azure Files fournit des partages de fichiers SMB et NFS ; ce n’est pas un service de moteur de
+      base de données SQL Server géré.

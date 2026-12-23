@@ -1,0 +1,20 @@
+id: dp900-q-0044
+exam: dp-900
+lang: ja
+scenario: BI チームは、社内データ マートとスター スキーマを作成します。主に T-SQL を使い、Parquet ベースの Delta テーブルをデータ レイク基盤に保存しながら、複数テーブルにまたがる完全な ACID トランザクションを必要としています。
+question: このリレーショナル データ ウェアハウス要件に合う Microsoft Fabric ワークロードはどれですか。
+options:
+- id: a
+  text: Azure Event Hubs のキャプチャ アーカイブ。
+- id: b
+  text: T-SQL と Delta を使う Fabric Data Warehouse。
+- id: c
+  text: Azure Cosmos DB for Apache Gremlin。
+- id: d
+  text: Azure Blob Storage の Hot アクセス層。
+explanation:
+  correct: Fabric Data Warehouse はデータ レイク基盤上のエンタープライズ リレーショナル ウェアハウスです。T-SQL、複数テーブルの完全な ACID トランザクション、Parquet ファイル上の Delta テーブルを使い、スター スキーマやスノーフレーク スキーマをサポートします。
+  wrong:
+    a: Event Hubs Capture は受信ストリームをバッチ単位でストレージに書き込みます。T-SQL のトランザクション ウェアハウスではありません。
+    c: Cosmos DB for Apache Gremlin は運用上のグラフ探索向けです。社内のスター スキーマ ウェアハウスではありません。
+    d: Blob Storage の Hot 層は未加工オブジェクトを保存します。T-SQL ウェアハウス エンジンや複数テーブルの ACID トランザクションはありません。

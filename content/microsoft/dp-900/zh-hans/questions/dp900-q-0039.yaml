@@ -1,0 +1,21 @@
+id: dp900-q-0039
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  一位 IoT 开发人员发现最初的 Azure Table Storage 已不能满足需求。应用现在需要全球分布、自动二级索引和按用量计费的无服务器模式，同时继续使用统一 Azure Tables SDK。
+question: 哪种服务升级路径可以在保持 SDK 兼容性的同时增加全球分布和自动二级索引？
+options:
+- id: a
+  text: 将表实体迁移到 Azure Files SMB 共享
+- id: b
+  text: 将表行转换为离线 Archive Blob
+- id: c
+  text: 迁移到 Table 版 Azure Cosmos DB
+- id: d
+  text: 将存储帐户替换为 Azure Event Hubs
+explanation:
+  correct: Table 版 Azure Cosmos DB 与 Azure Table Storage 使用统一的 Azure Tables SDK，同时增加全球分布、更高可用性、自动二级索引和无服务器模式。
+  wrong:
+    a: Azure Files 提供可装载的文件共享，不是兼容 Azure Tables SDK 的 NoSQL 数据库。
+    b: Archive Blob 是离线对象存储，无法处理带索引的键属性查询。
+    d: Azure Event Hubs 用于引入实时事件流，不用于存储可查询的键属性表实体。

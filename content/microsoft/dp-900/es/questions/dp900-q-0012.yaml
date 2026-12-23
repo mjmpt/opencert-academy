@@ -1,0 +1,16 @@
+id: dp900-q-0012
+exam: dp-900
+lang: es
+scenario: "Un equipo ejecutivo ejecuta consultas trimestrales de rentabilidad sobre cinco años de ventas, agrupadas por región, nivel de tienda y categoría de producto, sin ralentizar la base de datos activa de punto de venta."
+question: "¿Por qué debe ejecutarse esta carga en un sistema analítico OLAP y no directamente en la base de datos OLTP?"
+options:
+  - { id: a, text: "OLAP optimiza agregaciones complejas de lectura intensiva sin interrumpir las escrituras activas." }
+  - { id: b, text: "OLAP aplica una normalización más estricta por fila para actualizar registros individuales." }
+  - { id: c, text: "OLAP elimina la necesidad de conservar datos históricos de trimestres anteriores." }
+  - { id: d, text: "OLAP sustituye las claves externas por archivos de video binario para acelerar las consultas." }
+explanation:
+  correct: "Los sistemas OLAP se optimizan para cálculos complejos, consultas de tendencias históricas y agregaciones de lectura intensiva, y mantienen receptivas las bases transaccionales activas."
+  wrong:
+    b: "OLTP usa normalización estricta para evitar anomalías de escritura; los modelos analíticos suelen desnormalizar para agilizar las lecturas."
+    c: "Las cargas OLAP conservan datos históricos precisamente para analizar tendencias y series temporales."
+    d: "OLAP usa esquemas analíticos estructurados, como estrella o copo de nieve, no archivos de video binario."

@@ -1,0 +1,16 @@
+id: dp900-q-0019
+exam: dp-900
+lang: es
+scenario: "Durante una incidencia de lanzamiento, las escrituras de pedidos se bloquean en Azure SQL Database por permisos que faltan tras un cambio de esquema, fallan los trabajos ETL nocturnos que cargan ventas en OneLake y el dashboard de ventas muestra datos antiguos."
+question: "¿Qué asignación relaciona correctamente cada tarea con el rol responsable?"
+options:
+  - { id: a, text: "El DBA corrige el gráfico; el analista restaura permisos; el ingeniero actualiza las copias SQL." }
+  - { id: b, text: "El ingeniero gestiona copias SQL; el DBA da formato a los gráficos; el analista repara ETL." }
+  - { id: c, text: "El DBA resuelve permisos SQL; el ingeniero repara ETL a OneLake; el analista valida el dashboard." }
+  - { id: d, text: "El analista resuelve permisos SQL; el ingeniero da formato a gráficos; el DBA repara ETL a OneLake." }
+explanation:
+  correct: "Los administradores de bases de datos gestionan el acceso y los permisos; los ingenieros de datos mantienen ingesta y ETL a OneLake; y los analistas validan modelos y dashboards."
+  wrong:
+    a: "Asignar permisos al analista y gráficos al DBA invierte los límites principales de estos roles."
+    b: "Las copias SQL corresponden al DBA, los pipelines ETL al ingeniero y los gráficos al analista de datos."
+    d: "Cada tarea está asignada al rol equivocado según las responsabilidades habituales del equipo de datos."

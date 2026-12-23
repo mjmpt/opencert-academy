@@ -1,0 +1,35 @@
+id: dp900-q-0022
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A junior developer needs to create a brand-new Invoices table, add one test invoice row, and then remove access for a contractor account in a relational database."
+question: "Which group of SQL statement categories matches those three tasks in order?"
+options:
+  - { id: a, text: "DML to create the table, DCL to add the row, DDL to revoke access." }
+  - { id: b, text: "DCL to create the table, DDL to add the row, DML to revoke access." }
+  - { id: c, text: "DDL to create the table, DML to add the row, DCL to revoke access." }
+  - { id: d, text: "DML to create the table, DDL to add the row, DML to revoke access." }
+answer: [c]
+explanation:
+  correct: "Data Definition Language (DDL) defines objects like tables (CREATE), Data Manipulation Language (DML) modifies rows (INSERT), and Data Control Language (DCL) manages permissions (REVOKE)."
+  wrong:
+    a: "DML manipulates row data rather than table definitions, and DCL controls security permissions rather than inserting rows."
+    b: "DDL defines schema objects and DCL manages permissions, so all three mappings are out of order."
+    d: "Creating tables is DDL and revoking permissions is DCL, not DML."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/
+    title: "Explore fundamental relational data concepts (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Identify types of SQL statement"]
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Identify common structured query language (SQL) statements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,20 @@
+id: dp900-q-0023
+exam: dp-900
+lang: it
+scenario: Un team di conformità vuole consentire agli analisti di consultare le date di assunzione e i nomi dei reparti senza concedere l’accesso diretto in lettura alle colonne degli stipendi nella tabella Employees. Inoltre, vuole velocizzare le ricerche frequenti per DepartmentID.
+question: Quale coppia di oggetti di database soddisfa entrambi i requisiti?
+options:
+- id: a
+  text: Una stored procedure per la crittografia e un trigger per eliminare gli stipendi.
+- id: b
+  text: Un contenitore blob esterno e una pianificazione di esportazioni CSV in formato semplice.
+- id: c
+  text: Un vincolo di chiave primaria e un database di staging duplicato.
+- id: d
+  text: Una view che espone le colonne consentite e un index su DepartmentID.
+explanation:
+  correct: Una view funge da tabella virtuale che espone solo le colonne approvate; un index velocizza il recupero dei dati quando si filtra o si esegue un join su DepartmentID.
+  wrong:
+    a: Un trigger che elimina i dati sugli stipendi distruggerebbe i record operativi. Una stored procedure non è, di per sé, un oggetto di crittografia.
+    b: Esportare file CSV in Blob Storage aggira i controlli di accesso relazionali e non velocizza le query sulla tabella di base.
+    c: Una chiave primaria impone l’univocità nella propria tabella, ma non nasconde colonne. La duplicazione dei database aumenta i rischi di gestione.

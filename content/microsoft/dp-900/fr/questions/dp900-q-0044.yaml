@@ -1,0 +1,28 @@
+id: dp900-q-0044
+exam: dp-900
+lang: fr
+scenario: Une équipe BI a besoin de magasins de données d’entreprise préparés et de schémas en étoile,
+  avec une prise en charge complète des transactions ACID multi-tables développée principalement en T-SQL
+  et reposant sur des tables Delta Parquet dans un lac de données.
+question: Quelle charge de travail Microsoft Fabric correspond à ces exigences d’entrepôt relationnel
+  ?
+options:
+- id: a
+  text: L’archivage de capture Azure Event Hubs.
+- id: b
+  text: Fabric Data Warehouse avec T-SQL et Delta.
+- id: c
+  text: Azure Cosmos DB pour Apache Gremlin.
+- id: d
+  text: Le niveau d’accès Hot d’Azure Blob Storage.
+explanation:
+  correct: Fabric Data Warehouse est un entrepôt relationnel d’entreprise sur une fondation de lac de
+    données. Il utilise T-SQL, prend en charge les transactions ACID multi-tables et utilise des tables
+    Delta fondées sur des fichiers Parquet pour les schémas en étoile et en flocon.
+  wrong:
+    a: La capture Event Hubs écrit les lots de flux entrants dans le stockage ; elle ne fournit pas d’entrepôt
+      transactionnel T-SQL.
+    c: Cosmos DB pour Apache Gremlin sert aux parcours opérationnels de graphes, pas aux entrepôts d’entreprise
+      avec schéma en étoile.
+    d: Le niveau Hot de Blob Storage conserve des objets bruts sans moteur d’entrepôt T-SQL ni transactions
+      ACID multi-tables.

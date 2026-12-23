@@ -1,0 +1,25 @@
+id: dp900-q-0034
+exam: dp-900
+lang: fr
+scenario: Une application d’inventaire a besoin d’un stockage NoSQL économique pour de simples enregistrements
+  de configuration d’appareils. Chaque élément doit avoir une clé unique et des attributs flexibles, sans
+  jointures complexes ni écritures globales multirégions.
+question: Quel service Azure Storage convient à cette charge clé-attribut sans schéma ?
+options:
+- id: a
+  text: Azure Files avec des points de montage NFS Linux.
+- id: b
+  text: Azure SQL Managed Instance, niveau critique pour l’entreprise.
+- id: c
+  text: Azure Blob Storage configuré pour la diffusion vidéo en continu.
+- id: d
+  text: Azure Table Storage pour des données NoSQL sans schéma.
+explanation:
+  correct: Azure Table Storage stocke des entités NoSQL structurées selon une conception clé-attribut
+    sans schéma, adaptée aux enregistrements flexibles qui ne nécessitent pas de jointures relationnelles.
+  wrong:
+    a: Azure Files expose des partages de fichiers pour les systèmes d’exploitation, pas des enregistrements
+      structurés clé-attribut.
+    b: Azure SQL Managed Instance est une offre PaaS SQL Server relationnelle conçue pour les jointures
+      transactionnelles et les charges plus coûteuses.
+    c: Azure Blob Storage conserve des objets non structurés, pas des lignes NoSQL clé-attribut interrogeables.

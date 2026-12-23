@@ -1,0 +1,28 @@
+id: dp900-q-0017
+exam: dp-900
+lang: fr
+scenario: Une entreprise de commerce en ligne doit créer des pipelines automatisés pour ingérer des données
+  JSON de parcours de navigation, éliminer les enregistrements en double, convertir les devises et charger
+  chaque heure des tables Delta préparées dans un lakehouse.
+question: Quel rôle lié aux données est chargé de concevoir et d’exploiter ces pipelines d’ingestion et
+  de transformation ?
+options:
+- id: a
+  text: Administrateur de bases de données qui règle les délais d’attente du verrouillage au niveau des
+    lignes.
+- id: b
+  text: Ingénieur de données qui crée les pipelines d’intégration et de préparation des données.
+- id: c
+  text: Analyste de données qui met en forme des indicateurs de performance dans Power BI pour la direction.
+- id: d
+  text: Technicien du support qui réinitialise les mots de passe des ordinateurs des utilisateurs.
+explanation:
+  correct: Les ingénieurs de données conçoivent, construisent et entretiennent les pipelines d’ingestion,
+    de nettoyage, de transformation et de stockage qui fournissent des données analytiques fiables.
+  wrong:
+    a: Les administrateurs de bases de données se concentrent sur la disponibilité, la sécurité, les sauvegardes
+      et les performances opérationnelles, plutôt que sur les pipelines ETL entre systèmes.
+    c: Les analystes de données modélisent les indicateurs métier, interrogent les données préparées et
+      créent des rapports, plutôt que des pipelines d’ingestion horaires.
+    d: Les techniciens du support traitent les demandes d’assistance des utilisateurs finaux plutôt que
+      de créer des pipelines cloud de plateforme de données.

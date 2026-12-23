@@ -1,0 +1,20 @@
+id: dp900-q-0041
+exam: dp-900
+lang: ja
+scenario: 企業は、Data Engineering、Data Factory、Data Science、Real-Time Intelligence、Data Warehouse、Databases が 1 つの共有ストレージ基盤上で連携する単一の SaaS 分析プラットフォームを求めています。
+question: これらすべての分析エクスペリエンスを共有ストレージ上で統合する Microsoft のプラットフォームはどれですか。
+options:
+- id: a
+  text: ストレージ アカウント内の Azure Queues。
+- id: b
+  text: ハイブリッド クラウド キャッシュを備えた Azure Files。
+- id: c
+  text: Azure Database for MySQL flexible server。
+- id: d
+  text: ワークロードを統合する Microsoft Fabric。
+explanation:
+  correct: Microsoft Fabric は、Data Engineering、Data Factory、Data Science、Real-Time Intelligence、Data Warehouse、Databases を、共有コンピューティングおよびストレージ モデル上で組み合わせるエンドツーエンドの分析プラットフォームです。
+  wrong:
+    a: Azure Queues はアプリケーション コンポーネント向けのメッセージング ストアです。統合分析プラットフォームではありません。
+    b: Azure Files は共有ファイル システムを提供します。Spark、ウェアハウス、リアルタイム分析ツールを統合しません。
+    c: MySQL flexible server はマネージド オープンソース リレーショナル データベースです。統合分析スイートではありません。

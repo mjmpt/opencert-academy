@@ -1,0 +1,20 @@
+id: dp900-q-0012
+exam: dp-900
+lang: id
+scenario: Tim eksekutif menjalankan kueri profitabilitas triwulanan atas histori penjualan lima tahun, dikelompokkan menurut wilayah, tingkatan toko, dan kategori produk, tanpa memperlambat database titik penjualan aktif.
+question: Mengapa beban kerja ini sebaiknya dijalankan pada sistem analitik (OLAP), bukan langsung pada database OLTP?
+options:
+- id: a
+  text: OLAP mengoptimalkan agregasi kompleks yang berat baca tanpa mengganggu penulisan langsung.
+- id: b
+  text: OLAP menerapkan normalisasi tingkat baris yang lebih ketat untuk pembaruan satu rekaman.
+- id: c
+  text: OLAP menghilangkan kebutuhan menyimpan data historis dari triwulan sebelumnya.
+- id: d
+  text: OLAP mengganti kunci asing dengan berkas video biner mentah demi kecepatan.
+explanation:
+  correct: Sistem OLAP dioptimalkan untuk kalkulasi kompleks, kueri tren historis, dan agregasi yang berat baca sambil menjaga respons database transaksi langsung.
+  wrong:
+    b: Sistem OLTP menggunakan normalisasi ketat untuk menghindari anomali penulisan, sedangkan model analitik umumnya didenormalisasi agar pembacaan lebih cepat.
+    c: Beban kerja OLAP justru menyimpan data historis untuk analisis tren dan deret waktu.
+    d: OLAP menggunakan skema analitik terstruktur seperti desain star atau snowflake, bukan berkas video biner.

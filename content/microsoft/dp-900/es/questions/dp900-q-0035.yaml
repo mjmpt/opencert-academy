@@ -1,0 +1,16 @@
+id: dp900-q-0035
+exam: dp-900
+lang: es
+scenario: "Una empresa internacional de videojuegos consulta y actualiza perfiles individuales por identificador desde cuatro regiones de Azure. El equipo necesita baja latencia en las operaciones puntuales y un SLA del 99,999 % de disponibilidad de lectura y escritura en una configuración multirregional que reúna las condiciones aplicables."
+question: "¿Qué servicio de base de datos Azure está diseñado para esta carga distribuida global de baja latencia?"
+options:
+  - { id: a, text: "Azure Files montado mediante SMB en varias regiones." }
+  - { id: b, text: "Azure Table Storage en una cuenta de una sola región." }
+  - { id: c, text: "Azure Cosmos DB con varias regiones de escritura." }
+  - { id: d, text: "Servicio de programación de pipelines Azure Data Factory." }
+explanation:
+  correct: "Azure Cosmos DB admite escrituras en varias regiones y ofrece una disponibilidad del 99,999 % para lecturas y escrituras en las configuraciones que cumplen los requisitos. Microsoft especifica un SLA de latencia inferior a 10 milisegundos para las operaciones puntuales de lectura y escritura admitidas con conexión directa."
+  wrong:
+    a: "Azure Files ofrece sistemas de archivos compartidos, no una base NoSQL distribuida globalmente con escrituras en varias regiones."
+    b: "Azure Table Storage estándar no ofrece escrituras activas globales ni el SLA del 99,999 % de Cosmos DB."
+    d: "Azure Data Factory orquesta pipelines de datos, no sirve lecturas y escrituras de juego activas en milisegundos."

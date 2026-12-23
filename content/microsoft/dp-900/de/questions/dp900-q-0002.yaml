@@ -1,0 +1,32 @@
+id: dp900-q-0002
+exam: dp-900
+lang: de
+scenario: >
+  Eine Versand-API gibt JSON-Nutzdaten zurück. Einige Pakete enthalten optionale
+  Zollangaben und verschachtelte Arrays mit Sendungsverfolgungsereignissen, andere
+  lassen diese Felder aus.
+question: Wie sollte das Datenteam diese JSON-Nutzdaten klassifizieren?
+options:
+  - id: a
+    text: Unstrukturierte Binärdaten ohne Metadatentags.
+  - id: b
+    text: Normalisierte relationale Zeilen mit festen Fremdschlüsseln.
+  - id: c
+    text: Mehrdimensionale Cube-Datensätze für Aggregationen.
+  - id: d
+    text: Semi-strukturierte Daten mit flexiblen, selbsterklärenden Feldern.
+explanation:
+  correct: >
+    JSON-Dokumente sind semi-strukturierte Daten, weil Schlüssel und verschachtelte
+    Strukturen jeden Datensatz beschreiben, während optionale oder unterschiedliche
+    Felder zwischen Datensätzen möglich sind.
+  wrong:
+    a: >
+      Unstrukturierte Daten haben keine expliziten Feldbezeichnungen. JSON enthält
+      dagegen benannte Schlüssel und strukturierte Verschachtelungen.
+    b: >
+      Relationale Zeilen erfordern ein einheitliches, vordefiniertes Tabellenschema
+      für alle Einträge der Tabelle.
+    c: >
+      Mehrdimensionale Cubes sind analytische Aggregationsmodelle und keine flexiblen
+      Nutzdaten für API-Nachrichten.

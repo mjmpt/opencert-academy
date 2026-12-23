@@ -1,0 +1,16 @@
+id: dp900-q-0050
+exam: dp-900
+lang: es
+scenario: "Una analista de ventas quiere conectarse a fuentes de datos de la empresa, limpiar columnas con Power Query, diseñar un modelo y crear informes de varias páginas en un equipo Windows antes de publicarlos para que colegas los consulten en el navegador."
+question: "¿Qué componente de Power BI se usa para crear y publicar esos informes?"
+options:
+  - { id: a, text: "Editor de consultas de Azure Stream Analytics." }
+  - { id: b, text: "Aplicación Power BI Mobile para consultar desde el teléfono." }
+  - { id: c, text: "Azure Storage Explorer para examinar blobs." }
+  - { id: d, text: "Aplicación de creación Power BI Desktop." }
+explanation:
+  correct: "Power BI Desktop es la herramienta de creación que conecta con datos, transforma fuentes con Power Query, modela relaciones y publica informes en Power BI service."
+  wrong:
+    a: "Stream Analytics analiza flujos activos, no crea informes BI de varias páginas."
+    b: "Power BI Mobile se centra en consultar e interactuar con informes publicados en dispositivos móviles."
+    c: "Azure Storage Explorer administra archivos de almacenamiento en la nube, no crea informes Power BI."

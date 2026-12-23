@@ -1,0 +1,16 @@
+id: dp900-q-0044
+exam: dp-900
+lang: pt-br
+scenario: "Uma equipe de BI precisa de data marts corporativos preparados e esquemas estrela, com suporte completo a transações ACID entre várias tabelas desenvolvidas principalmente em T-SQL, baseadas em tabelas Delta sobre Parquet armazenadas em um data lake."
+question: "Qual carga Microsoft Fabric atende a esses requisitos de data warehouse relacional?"
+options:
+  - { id: a, text: "Arquivo de captura Azure Event Hubs." }
+  - { id: b, text: "Fabric Data Warehouse com T-SQL e Delta." }
+  - { id: c, text: "Azure Cosmos DB for Apache Gremlin." }
+  - { id: d, text: "Camada de acesso Hot do Azure Blob Storage." }
+explanation:
+  correct: "Fabric Data Warehouse é um warehouse relacional corporativo sobre uma base de data lake. Ele usa T-SQL, transações ACID completas entre várias tabelas e tabelas Delta com arquivos Parquet para esquemas estrela e floco de neve."
+  wrong:
+    a: "Event Hubs Capture grava lotes de fluxos recebidos no armazenamento, mas não oferece um warehouse transacional T-SQL."
+    c: "Cosmos DB for Apache Gremlin trata percursos operacionais em grafos, e não data warehousing corporativo em esquema estrela."
+    d: "A camada Hot de Blob Storage armazena objetos brutos, sem mecanismo T-SQL de warehouse nem transações ACID entre várias tabelas."

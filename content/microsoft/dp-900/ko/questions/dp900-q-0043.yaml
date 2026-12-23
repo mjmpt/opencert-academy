@@ -1,0 +1,20 @@
+id: dp900-q-0043
+exam: dp-900
+lang: ko
+scenario: 조직은 클라우드 스토리지와 보안에 통합된 개방형 분석 플랫폼을 원합니다. 데이터 엔지니어와 과학자는 분석 및 머신러닝을 위해 Delta Lake에서 Apache Spark, Python, Scala, SQL 작업을 작성합니다.
+question: 이 Apache Spark 및 레이크하우스 워크플로를 위해 특별히 구축된 Azure 서비스는 무엇입니까?
+options:
+- id: a
+  text: Azure SQL Database serverless 계층
+- id: b
+  text: 데스크톱 앱 Azure Storage Explorer
+- id: c
+  text: Azure Databricks Data + AI Platform
+- id: d
+  text: NFS 마운트 지점을 사용하는 Azure Files
+explanation:
+  correct: Azure Databricks는 Apache Spark와 Delta Lake 기반의 통합 개방형 분석 플랫폼입니다. SQL, Python, Scala, 데이터 엔지니어링, 머신러닝 워크로드를 대규모로 지원합니다.
+  wrong:
+    a: Azure SQL Database는 관리형 관계형 SQL Server 데이터베이스이지 분산 Apache Spark 플랫폼이 아닙니다.
+    b: Azure Storage Explorer는 스토리지 계정을 탐색하는 클라이언트 도구이지 Spark와 ML 컴퓨팅 플랫폼이 아닙니다.
+    d: Azure Files는 공유 파일 저장소를 제공하며 Spark 클러스터나 Delta Lake 분석 엔진은 없습니다.

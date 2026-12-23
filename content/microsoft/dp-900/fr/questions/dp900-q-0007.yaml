@@ -1,0 +1,28 @@
+id: dp900-q-0007
+exam: dp-900
+lang: fr
+scenario: Un architecte conçoit une solution dorsale unique dans laquelle une équipe stocke les commandes
+  relationnelles, une autre conserve les catalogues de produits sous forme de documents JSON et une troisième
+  met en cache les sessions utilisateur sous forme de paires clé-valeur.
+question: Quel principe d’architecture guide l’utilisation de magasins spécialisés distincts au lieu de
+  tout imposer dans une base de données unique ?
+options:
+- id: a
+  text: Une normalisation verticale stricte entre toutes les équipes.
+- id: b
+  text: Un schéma à l’écriture obligatoire pour chaque type de charge utile.
+- id: c
+  text: Une persistance polyglotte (polyglot persistence) adaptée au modèle d’accès de chaque magasin.
+- id: d
+  text: Un stockage d’archivage en fichier unique pour toutes les applications actives.
+explanation:
+  correct: La persistance polyglotte consiste à utiliser plusieurs modèles de stockage dans une même solution
+    afin que chaque charge de travail utilise une base ou un magasin adapté à la forme de ses données
+    et à son modèle d’accès.
+  wrong:
+    a: La normalisation organise les tables relationnelles pour réduire la redondance. Elle ne sert pas
+      à réunir les charges documentaires, relationnelles et de cache de sessions dans un seul moteur.
+    b: Le schéma à l’écriture impose une structure fixe à l’ingestion, ce qui ne convient pas à tous les
+      modèles d’accès au cache et semi-structurés.
+    d: Le stockage d’archivage vise la conservation à froid, pas les commandes, les catalogues et les
+      caches de sessions actifs.

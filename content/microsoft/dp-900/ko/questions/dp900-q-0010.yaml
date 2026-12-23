@@ -1,0 +1,20 @@
+id: dp900-q-0010
+exam: dp-900
+lang: ko
+scenario: 보안 엔지니어는 여러 팀이 사용하는 분석 플랫폼에서 Azure Data Lake Storage를 평가합니다. 팀은 경제적인 계층형 개체 스토리지 위에서 디렉터리 단위의 원자적 이름 변경과 POSIX 스타일 접근 제어 목록이 필요합니다.
+question: Blob Storage에 파일 시스템 의미와 POSIX ACL을 추가하는 Azure Storage 기능은 무엇입니까?
+options:
+- id: a
+  text: Azure Data Lake Storage에서 계층형 네임스페이스를 사용한다
+- id: b
+  text: Azure Files에서 공유 SMB 마운트 권한을 구성한다
+- id: c
+  text: 표준 페이지 Blob 내의 평면 가상 폴더 접두사를 사용한다
+- id: d
+  text: Azure Queues에서 자동 저온-Archive 계층 수명 주기 규칙을 설정한다
+explanation:
+  correct: Azure Data Lake Storage는 계층형 네임스페이스를 추가하여 Azure Blob Storage를 확장합니다. 대용량 데이터 분석을 위한 실제 디렉터리, 원자적 작업, POSIX 스타일 ACL을 사용할 수 있습니다.
+  wrong:
+    b: Azure Files는 관리형 SMB 및 NFS 파일 공유를 제공합니다. Data Lake Storage 의미를 갖춘 Blob Storage 개체 계층은 아닙니다.
+    c: 표준 플랫 Blob 접두사는 폴더를 시뮬레이션할 뿐, 원자적 디렉터리 작업이나 POSIX ACL을 제공하지 않습니다.
+    d: Azure Queues는 메시지를 저장하며 Blob 액세스 계층이나 POSIX 디렉터리 보안을 제공하지 않습니다.

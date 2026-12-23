@@ -1,0 +1,31 @@
+id: dp900-q-0017
+exam: dp-900
+lang: de
+scenario: >
+  Ein E-Commerce-Unternehmen muss automatisierte Pipelines erstellen. Diese erfassen
+  JSON-Klickstromdaten, bereinigen doppelte Datensätze, konvertieren Währungen und laden
+  jede Stunde kuratierte Delta-Tabellen in ein Lakehouse.
+question: Welche Datenrolle ist für die Entwicklung und den Betrieb dieser Erfassungs- und Transformationspipelines zuständig?
+options:
+  - id: a
+    text: Datenbankadministrator, der Sperrzeitlimits auf Zeilenebene abstimmt.
+  - id: b
+    text: Data Engineer, der Pipelines zur Datenintegration und -aufbereitung entwickelt.
+  - id: c
+    text: Datenanalyst, der KPI-Karten für Führungskräfte in Power BI gestaltet.
+  - id: d
+    text: Helpdesk-Techniker, der Kennwörter für Benutzerdesktops zurücksetzt.
+explanation:
+  correct: >
+    Data Engineers entwerfen, erstellen und warten Pipelines für Erfassung, Bereinigung,
+    Transformation und Speicherung, die zuverlässige Analysedaten bereitstellen.
+  wrong:
+    a: >
+      Datenbankadministratoren kümmern sich um Verfügbarkeit, Sicherheit, Sicherungen und
+      Betriebsleistung von Datenbanken, nicht primär um systemübergreifende ETL-Pipelines.
+    c: >
+      Datenanalysten modellieren Geschäftskennzahlen, fragen kuratierte Daten ab und
+      erstellen Berichte. Sie entwickeln keine stündlichen Erfassungspipelines.
+    d: >
+      Helpdesk-Techniker bearbeiten Supportanfragen von Endbenutzern, statt Pipelines für
+      Cloud-Datenplattformen zu erstellen.

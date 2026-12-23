@@ -1,0 +1,26 @@
+id: dp900-q-0011
+exam: dp-900
+lang: fr
+scenario: Une banque régionale traite des milliers de paiements par carte et de virements de solde chaque
+  seconde. Chaque transaction doit être validée entièrement ou annulée proprement, avec une faible latence
+  de réponse.
+question: Quel type de charge de travail correspond à ce système de paiement opérationnel ?
+options:
+- id: a
+  text: Rapports par lots sur des grands livres annuels archivés.
+- id: b
+  text: Actualisation d’un cube OLAP (traitement analytique en ligne).
+- id: c
+  text: Charge de travail OLTP (traitement transactionnel en ligne).
+- id: d
+  text: Archivage et transcodage de médias non structurés.
+explanation:
+  correct: Les systèmes OLTP enregistrent les opérations commerciales quotidiennes, comme les paiements
+    et les commandes, avec une faible latence et des garanties transactionnelles ACID.
+  wrong:
+    a: Les rapports par lots agrègent des instantanés historiques selon un calendrier, au lieu de valider
+      des paiements individuels en direct.
+    b: OLAP sert aux requêtes analytiques complexes et au calcul des tendances, sans gérer la validation
+      des paiements en direct.
+    d: L’archivage des médias concerne les fichiers binaires comme le son et la vidéo, pas les transactions
+      atomiques d’un grand livre bancaire.

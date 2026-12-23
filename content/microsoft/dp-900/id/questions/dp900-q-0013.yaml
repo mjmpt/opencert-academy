@@ -1,0 +1,20 @@
+id: dp900-q-0013
+exam: dp-900
+lang: id
+scenario: Dalam tinjauan desain, arsitek database menemukan database entri pesanan memiliki alamat pelanggan duplikat pada setiap baris item. Hal ini menyebabkan anomali pembaruan ketika pelanggan pindah.
+question: Karakteristik apa yang biasanya diutamakan dalam desain database OLTP untuk mencegah masalah ini?
+options:
+- id: a
+  text: Kubus multidimensi yang telah diagregasi dan diperbarui setiap bulan.
+- id: b
+  text: Blob dokumen tidak terstruktur yang menyimpan seluruh buku besar tahunan.
+- id: c
+  text: Tabel pelaporan lebar dan datar yang menduplikasi setiap atribut entitas.
+- id: d
+  text: Tabel ternormalisasi yang meminimalkan data duplikat saat diperbarui.
+explanation:
+  correct: Database OLTP menggunakan normalisasi agar atribut setiap entitas disimpan satu kali. Pembaruan rekaman tunggal menjadi konsisten dan anomali penyimpanan berkurang.
+  wrong:
+    a: Kubus bulanan melayani ringkasan analitik, bukan penyisipan pesanan langsung dan pembaruan alamat.
+    b: Menyimpan buku besar tahunan sebagai blob tidak terstruktur membuat pembaruan satu alamat pelanggan lambat dan rawan kesalahan.
+    c: Tabel lebar yang didenormalisasi cocok untuk pembacaan analitik, bukan pembaruan transaksi yang sering dan membuat duplikat tidak sinkron.

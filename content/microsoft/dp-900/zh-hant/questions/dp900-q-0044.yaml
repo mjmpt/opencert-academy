@@ -1,0 +1,21 @@
+id: dp900-q-0044
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一個 BI 團隊需要建置整理好的企業資料集市和星型架構，主要使用 T-SQL 開發，並由資料湖基礎上的 Parquet 格式 Delta 表提供支援。系統還需要完整的多表 ACID 交易支援。
+question: 哪種 Microsoft Fabric 工作負載符合這些關係型資料倉庫要求？
+options:
+- id: a
+  text: Azure Event Hubs 捕獲封存
+- id: b
+  text: 使用 T-SQL 和 Delta 的 Fabric Data Warehouse
+- id: c
+  text: Apache Gremlin 版 Azure Cosmos DB
+- id: d
+  text: Hot 存取層 Azure Blob Storage
+explanation:
+  correct: Fabric Data Warehouse 是建置在資料湖基礎上的企業關係型倉庫，使用 T-SQL，支援完整的多表 ACID 交易，並以 Parquet 檔案上的 Delta 表支援星型和雪花型架構。
+  wrong:
+    a: Event Hubs Capture 會將傳入的資料流批次寫入儲存，不提供 T-SQL 交易型倉庫。
+    c: Apache Gremlin 版 Cosmos DB 用於營運圖遍歷，不用於企業星型架構倉庫。
+    d: Hot 層 Blob Storage 儲存原始物件，不提供 T-SQL 倉庫引擎或多表 ACID 交易。

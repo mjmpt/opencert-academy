@@ -1,0 +1,20 @@
+id: dp900-q-0042
+exam: dp-900
+lang: it
+scenario: Un team di Data Engineering in Microsoft Fabric vuole una sola copia dei dati in OneLake. Gli ingegneri la elaborano con notebook Apache Spark, mentre gli analisti eseguono query sulle stesse tabelle Delta con T-SQL in un editor di sola lettura. Il team vuole anche collegamenti a origini esterne.
+question: Quale elemento di Fabric offre sia l’elaborazione Spark sia un endpoint di analisi SQL su un’unica copia di Delta Lake?
+options:
+- id: a
+  text: Un Lakehouse in Microsoft Fabric.
+- id: b
+  text: Un contenitore di Azure Table Storage.
+- id: c
+  text: Un gruppo di consumer di Event Hubs.
+- id: d
+  text: Un’esportazione PDF statica da Power BI.
+explanation:
+  correct: Un lakehouse di Fabric archivia i dati una sola volta in formato Delta Lake, supporta Apache Spark e un endpoint di analisi T-SQL di sola lettura e usa le shortcut di OneLake per accedere ai dati esterni senza duplicarli.
+  wrong:
+    b: Azure Table Storage archivia semplici entità NoSQL di chiavi e attributi, senza Spark né endpoint SQL di un lakehouse Delta.
+    c: Un gruppo di consumer di Event Hubs tiene traccia dei lettori di flussi, ma non archivia tabelle Delta per l’analisi.
+    d: Un’esportazione PDF statica non può essere elaborata con Spark né interrogata con T-SQL.

@@ -1,0 +1,20 @@
+id: dp900-q-0009
+exam: dp-900
+lang: id
+scenario: Pengembang membuat aplikasi cloud yang memerlukan pesan asinkron terpisah antara aplikasi web penerima pesanan dan layanan worker pemenuhan pesanan di Azure Storage.
+question: Layanan data Azure Storage mana yang sesuai untuk kebutuhan pengiriman pesan ini?
+options:
+- id: a
+  text: Azure Files yang dipasang menggunakan protokol SMB.
+- id: b
+  text: Azure Queues untuk pengiriman pesan aplikasi yang andal.
+- id: c
+  text: Azure Blobs yang dikonfigurasi dengan tingkat Archive offline.
+- id: d
+  text: Azure Tables untuk atribut entitas tanpa skema.
+explanation:
+  correct: Azure Queues adalah penyimpanan pesan Azure Storage yang dirancang untuk komunikasi asinkron yang andal antar komponen aplikasi.
+  wrong:
+    a: Azure Files menyediakan sistem berkas bersama melalui SMB atau NFS, bukan antrean pesan untuk worker yang dipisahkan.
+    c: Blob tingkat Archive adalah penyimpanan objek offline dengan latensi pengambilan berjam-jam, sehingga tidak sesuai untuk pesan worker langsung.
+    d: Azure Tables menyimpan entitas kunci-atribut tanpa skema, bukan pesan kerja berurutan antar layanan.

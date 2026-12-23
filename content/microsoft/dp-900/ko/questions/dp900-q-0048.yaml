@@ -1,0 +1,20 @@
+id: dp900-q-0048
+exam: dp-900
+lang: ko
+scenario: Microsoft Fabric Real-Time Intelligence에서 엔지니어는 대량 스트리밍 로그와 시계열 이벤트를 Kusto Query Language(KQL)로 대화형 쿼리하고 임계값 초과 시 자동 경보를 실행해야 합니다.
+question: KQL 쿼리와 실시간 경보 작업을 담당하는 Fabric Real-Time Intelligence 기능 조합은 무엇입니까?
+options:
+- id: a
+  text: KQL 저장용 Azure Files와 대시보드용 Queues
+- id: b
+  text: 로그용 OneLake Cold 계층과 경보용 Excel 피벗 테이블
+- id: c
+  text: KQL 로그용 SQL Server Agent와 트리거용 SMB 공유
+- id: d
+  text: KQL 분석용 Eventhouse와 경보 규칙용 Activator
+explanation:
+  correct: Fabric Real-Time Intelligence에서 Eventhouse는 스트리밍 이벤트를 저장하고 KQL 또는 T-SQL로 쿼리합니다. Activator는 조건을 감시하고 자동 경보와 워크플로를 시작합니다.
+  wrong:
+    a: Azure Files와 Queues는 Azure Storage 서비스이지 Fabric Real-Time Intelligence 분석이나 경보 도구가 아닙니다.
+    b: Cold 개체 저장소와 수동 스프레드시트는 라이브 KQL 쿼리나 자동 이벤트 트리거를 수행하지 않습니다.
+    c: SQL Server Agent는 SQL Server 작업을 예약하고 SMB 공유는 파일을 저장합니다. Fabric KQL 규칙을 실행하지 않습니다.

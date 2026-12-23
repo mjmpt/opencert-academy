@@ -1,0 +1,16 @@
+id: dp900-q-0029
+exam: dp-900
+lang: pt-br
+scenario: "Uma empresa quer migrar várias bases SQL Server locais e interdependentes para PaaS. Precisa manter ampla compatibilidade de instância SQL Server sem administrar o sistema operacional convidado."
+question: "Qual membro da família Azure SQL fica entre PaaS de banco individual e IaaS em VM?"
+options:
+  - { id: a, text: "Azure SQL Managed Instance." }
+  - { id: b, text: "Azure Database for MySQL flexible server." }
+  - { id: c, text: "SQL Server em Azure Virtual Machines." }
+  - { id: d, text: "Ponto de extremidade Kafka do Azure Event Hubs." }
+explanation:
+  correct: "Azure SQL Managed Instance oferece PaaS gerenciado e alta compatibilidade no nível da instância SQL Server. Isso reduz o trabalho da migração e remove a administração do sistema operacional."
+  wrong:
+    b: "MySQL flexible server atende cargas MySQL de código aberto, não migrações de SQL Server."
+    c: "SQL Server em Azure VMs é IaaS. A equipe continua gerenciando o sistema operacional e os patches."
+    d: "Azure Event Hubs ingere fluxos de eventos. Não é um serviço de banco relacional."

@@ -1,0 +1,32 @@
+id: dp900-q-0008
+exam: dp-900
+lang: de
+scenario: >
+  Ein Logistikunternehmen lädt GPS-Rohdateien, XML-Manifeste und Wartungsfotos in ein
+  zentrales Azure-Repository, bevor entschieden wird, wie nachgelagerte Notebooks diese
+  Dateien analysieren oder transformieren.
+question: Welcher Speicheransatz lässt das Team native Rohdateien behalten und ihre Struktur erst beim Lesen anwenden?
+options:
+  - id: a
+    text: Relationale Transaktionsdatenbank mit Schema-on-Write.
+  - id: b
+    text: In-Memory-Schlüssel-Wert-Cache für feste Zeichenfolgentoken.
+  - id: c
+    text: Mehrdimensionaler Cube mit vordefinierten Aggregationshierarchien.
+  - id: d
+    text: Data-Lake-Architektur mit Schema-on-Read.
+explanation:
+  correct: >
+    Ein Data Lake bewahrt strukturierte, semi-strukturierte und unstrukturierte Dateien
+    in ihrem nativen Rohformat auf und wendet Schema-on-Read an, wenn Analytics-Workloads
+    die Daten abfragen.
+  wrong:
+    a: >
+      Relationale Datenbanken erzwingen Schema-on-Write, bevor Zeilen in Tabellen eingefügt
+      werden können.
+    b: >
+      Ein Schlüssel-Wert-Cache ist für schnelle kleine Suchen ausgelegt, nicht für die
+      Archivierung und analytische Erkundung von Rohdaten in mehreren Formaten.
+    c: >
+      Mehrdimensionale Cubes erfordern vordefinierte Dimensionen und Aggregationen statt
+      ungeparste Rohdateien zu übernehmen.

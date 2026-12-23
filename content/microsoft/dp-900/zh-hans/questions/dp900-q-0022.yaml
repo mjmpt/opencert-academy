@@ -1,0 +1,21 @@
+id: dp900-q-0022
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  一位初级开发人员需要在关系数据库中新建 Invoices 表、添加一条测试发票记录，然后撤销承包商帐户的访问权限。
+question: 按照这三个任务的顺序，哪组 SQL 语句类别与之对应？
+options:
+- id: a
+  text: 使用 DML 创建表，使用 DCL 添加行，使用 DDL 撤销访问权限。
+- id: b
+  text: 使用 DCL 创建表，使用 DDL 添加行，使用 DML 撤销访问权限。
+- id: c
+  text: 使用 DDL 创建表，使用 DML 添加行，使用 DCL 撤销访问权限。
+- id: d
+  text: 使用 DML 创建表，使用 DDL 添加行，使用 DML 撤销访问权限。
+explanation:
+  correct: 数据定义语言 (DDL) 用于定义表等对象，例如 CREATE。数据操作语言 (DML) 用于修改行，例如 INSERT。数据控制语言 (DCL) 用于管理权限，例如 REVOKE。
+  wrong:
+    a: DML 用于操作行数据而非表定义，DCL 用于控制安全权限而非插入行。
+    b: DDL 定义架构对象，DCL 管理权限，因此这三个任务的对应类别顺序都不正确。
+    d: 创建表属于 DDL，撤销权限属于 DCL，而不是 DML。

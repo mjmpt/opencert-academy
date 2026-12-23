@@ -1,0 +1,21 @@
+id: dp900-q-0025
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一家軟體初創公司在 Azure 上開發全新的雲 Web 應用。團隊需要完全受控的關係型 SQL Server 引擎選項 (PaaS)，並希望自動修補、盡量減少基礎設施管理。
+question: Azure SQL 產品系列中的哪一項最適合現代雲原生應用？
+options:
+- id: a
+  text: 設定為 PaaS 服務的 Azure SQL Database
+- id: b
+  text: 在 Azure VM 上手動安裝的 SQL Server
+- id: c
+  text: 使用無架構實體行的 Azure Table Storage
+- id: d
+  text: 受控共用本機 MDF 附件的 Azure Files
+explanation:
+  correct: Azure SQL Database 是基於 SQL Server 引擎建置的受控關係型資料庫即服務 (PaaS)，適用於營運管理負擔較低的現代雲應用。
+  wrong:
+    b: Azure Virtual Machines 上的 SQL Server 屬於 IaaS 部署，作業系統和引擎維護仍由團隊負責。
+    c: Azure Table Storage 是 NoSQL 鍵值屬性儲存，不是關係型 SQL Server 引擎。
+    d: Azure Files 提供 SMB 和 NFS 檔案共用，並不是受控 SQL Server 資料庫引擎服務。

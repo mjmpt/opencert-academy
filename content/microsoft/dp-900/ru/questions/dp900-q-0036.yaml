@@ -1,0 +1,20 @@
+id: dp900-q-0036
+exam: dp-900
+lang: ru
+scenario: Команда обнаружения мошенничества моделирует счета, устройства, продавцов и общие IP-адреса как связанные вершины и ребра. Следователи должны в реальном времени проходить по цепочкам отношений через несколько уровней.
+question: Какой API Azure Cosmos DB предназначен для графовой модели данных?
+options:
+- id: a
+  text: Azure Cosmos DB for Apache Gremlin.
+- id: b
+  text: Azure Cosmos DB for Apache Cassandra.
+- id: c
+  text: Azure Cosmos DB for Table.
+- id: d
+  text: Azure Cosmos DB for MongoDB.
+explanation:
+  correct: Azure Cosmos DB for Apache Gremlin поддерживает графовые нагрузки из вершин и ребер, предназначенные для обхода связей между объектами.
+  wrong:
+    b: API Apache Cassandra предназначен для широких столбцовых моделей, а не для обхода графов.
+    c: API Table предназначен для сущностей ключ-значение с атрибутами и совместим с Azure Table storage SDK.
+    d: API MongoDB предназначен для документов JSON/BSON и приложений, совместимых с MongoDB.

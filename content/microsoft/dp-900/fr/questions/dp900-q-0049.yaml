@@ -1,0 +1,28 @@
+id: dp900-q-0049
+exam: dp-900
+lang: fr
+scenario: Une architecte de données compare Azure Event Hubs et Azure Stream Analytics lors de l’examen
+  d’une conception de pipeline de détection de fraude en temps réel soumise par une ingénieure junior.
+question: Quelle est la principale différence architecturale entre Event Hubs et Stream Analytics ?
+options:
+- id: a
+  text: Event Hubs ingère et met les flux en mémoire tampon ; Stream Analytics les interroge et les transforme.
+- id: b
+  text: Event Hubs crée des schémas en étoile Power BI ; Stream Analytics remplace Blob Storage.
+- id: c
+  text: Event Hubs exécute des sauvegardes T-SQL par lots ; Stream Analytics héberge des tables relationnelles
+    MySQL.
+- id: d
+  text: Event Hubs crée des fichiers Archive hors ligne ; Stream Analytics remplace l’authentification
+    Azure AD.
+explanation:
+  correct: Event Hubs est la plateforme d’ingestion qui reçoit et met en mémoire tampon des millions d’événements
+    en continu par seconde. Stream Analytics est le moteur de traitement qui analyse les tendances et
+    transforme les événements en mouvement.
+  wrong:
+    b: Aucun des deux services ne crée de schémas en étoile Power BI ni ne remplace directement la rétention
+      d’objets dans Blob Storage.
+    c: Event Hubs ne gère pas les sauvegardes T-SQL, et Stream Analytics n’héberge pas de bases relationnelles
+      MySQL.
+    d: Les fichiers Archive et les services d’identité et de connexion répondent à des besoins de stockage
+      et de sécurité sans rapport.

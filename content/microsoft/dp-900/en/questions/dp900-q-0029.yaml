@@ -1,0 +1,31 @@
+id: dp900-q-0029
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise wants to lift and shift several interdependent on-premises SQL Server databases into a PaaS option that preserves broad SQL Server instance compatibility without managing the underlying guest operating system."
+question: "Which Azure SQL family member sits between single-database PaaS and VM-based IaaS for this migration?"
+options:
+  - { id: a, text: "Azure SQL Managed Instance." }
+  - { id: b, text: "Azure Database for MySQL flexible server." }
+  - { id: c, text: "SQL Server on Azure Virtual Machines." }
+  - { id: d, text: "Azure Event Hubs Kafka endpoint." }
+answer: [a]
+explanation:
+  correct: "Azure SQL Managed Instance provides a managed PaaS experience with high SQL Server instance-level compatibility, reducing migration friction while removing OS administration."
+  wrong:
+    b: "MySQL flexible server targets open-source MySQL workloads rather than SQL Server migrations."
+    c: "SQL Server on Azure VMs is IaaS, meaning your team still manages the guest OS and patching."
+    d: "Azure Event Hubs is a streaming ingestion platform rather than a relational database service."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview?view=azuresql
+    title: "What is Azure SQL? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Azure SQL Managed Instance", "Azure SQL family", "PaaS"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

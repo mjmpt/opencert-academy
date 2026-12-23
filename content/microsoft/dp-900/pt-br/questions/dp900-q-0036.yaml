@@ -1,0 +1,16 @@
+id: dp900-q-0036
+exam: dp-900
+lang: pt-br
+scenario: "Uma equipe antifraude modela contas, dispositivos, comerciantes e endereços IP compartilhados como vértices e arestas conectados. Investigadores precisam percorrer caminhos com várias relações em tempo real."
+question: "Que API do Azure Cosmos DB foi criada para modelos de dados de grafo?"
+options:
+  - { id: a, text: "Azure Cosmos DB for Apache Gremlin." }
+  - { id: b, text: "Azure Cosmos DB for Apache Cassandra." }
+  - { id: c, text: "Azure Cosmos DB for Table." }
+  - { id: d, text: "Azure Cosmos DB for MongoDB." }
+explanation:
+  correct: "Azure Cosmos DB for Apache Gremlin atende cargas de grafo compostas por vértices e arestas para percursos centrados em relações."
+  wrong:
+    b: "A API Apache Cassandra atende modelos de coluna larga, não percursos de grafo."
+    c: "A API Table atende entidades de chave e atributo compatíveis com Azure Table storage SDK."
+    d: "A API MongoDB atende documentos JSON ou BSON em aplicações compatíveis com MongoDB."

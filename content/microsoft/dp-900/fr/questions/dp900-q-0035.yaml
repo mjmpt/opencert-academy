@@ -1,0 +1,30 @@
+id: dp900-q-0035
+exam: dp-900
+lang: fr
+scenario: Une société de jeux vidéo internationale lit et met à jour des profils individuels de joueurs
+  par identifiant depuis quatre régions Azure. L’équipe a besoin d’une faible latence pour les opérations
+  sur les points de données et d’un SLA de disponibilité lecture et écriture de 99,999 % avec une configuration
+  multirégion éligible.
+question: Quel service de base de données Azure est conçu pour cette charge de travail distribuée à faible
+  latence ?
+options:
+- id: a
+  text: Azure Files monté via SMB dans plusieurs régions.
+- id: b
+  text: Azure Table Storage dans un compte d’une seule région.
+- id: c
+  text: Azure Cosmos DB avec plusieurs régions inscriptibles.
+- id: d
+  text: Le service de planification de pipelines Azure Data Factory.
+explanation:
+  correct: Azure Cosmos DB prend en charge les écritures dans plusieurs régions et offre une disponibilité
+    lecture et écriture de 99,999 % dans les configurations éligibles. Microsoft précise un SLA de latence
+    inférieur à 10 ms pour les lectures et écritures ponctuelles prises en charge avec une connectivité
+    directe.
+  wrong:
+    a: Azure Files fournit des systèmes de fichiers partagés, pas une base NoSQL distribuée à l’échelle
+      mondiale avec plusieurs régions d’écriture.
+    b: Azure Table Storage standard ne prend pas en charge les écritures actives globales dans plusieurs
+      régions ni le SLA Cosmos DB de 99,999 %.
+    d: Azure Data Factory orchestre des pipelines de données, mais ne sert pas les lectures et écritures
+      de jeux vidéo en direct en quelques millisecondes.

@@ -1,0 +1,20 @@
+id: dp900-q-0041
+exam: dp-900
+lang: id
+scenario: Perusahaan menginginkan satu platform analitik SaaS tempat Data Engineering, Data Factory, Data Science, Real-Time Intelligence, Data Warehouse, dan Databases berjalan di atas fondasi penyimpanan bersama.
+question: Platform Microsoft mana yang menyatukan semua pengalaman analitik tersebut di atas penyimpanan bersama?
+options:
+- id: a
+  text: Azure Queues di dalam akun penyimpanan.
+- id: b
+  text: Azure Files dengan cache cloud hibrida.
+- id: c
+  text: Azure Database for MySQL flexible server.
+- id: d
+  text: Microsoft Fabric dengan beban kerja terintegrasi.
+explanation:
+  correct: Microsoft Fabric adalah platform analitik end-to-end yang menggabungkan Data Engineering, Data Factory, Data Science, Real-Time Intelligence, Data Warehouse, dan Databases dengan model komputasi dan penyimpanan bersama.
+  wrong:
+    a: Azure Queues adalah penyimpanan pesan untuk komponen aplikasi, bukan platform analitik terpadu.
+    b: Azure Files menyediakan sistem berkas bersama, bukan alat Spark, warehouse, dan analitik waktu nyata yang terintegrasi.
+    c: MySQL flexible server adalah database relasional open-source terkelola, bukan rangkaian analitik terpadu.

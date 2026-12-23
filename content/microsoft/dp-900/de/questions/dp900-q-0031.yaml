@@ -1,0 +1,30 @@
+id: dp900-q-0031
+exam: dp-900
+lang: de
+scenario: >
+  Ein hybrides Entwicklerteam verwendet Windows-, Linux- und macOS-Arbeitsplätze. Alle
+  müssen denselben freigegebenen Projektordner gleichzeitig einbinden können. Außerdem soll
+  ein Cache auf einem lokalen Windows Server mit der Cloud synchronisiert bleiben.
+question: Welcher Azure Storage-Dienst stellt solche verwalteten Dateifreigaben bereit?
+options:
+  - id: a
+    text: Azure Table Storage mit schemalosen Entitäten.
+  - id: b
+    text: Azure Files mit SMB und Azure File Sync.
+  - id: c
+    text: Azure Blob Storage in der Zugriffsebene Archive.
+  - id: d
+    text: Azure Cosmos DB mit der Apache Gremlin-API.
+explanation:
+  correct: >
+    Azure Files stellt vollständig verwaltete Cloud-Dateifreigaben bereit, auf die Windows,
+    Linux und macOS gleichzeitig über SMB oder NFS zugreifen können. Der Dienst lässt sich
+    für hybrides Caching mit Azure File Sync integrieren.
+  wrong:
+    a: Azure Table Storage speichert NoSQL-Entitäten, keine einbindbaren freigegebenen Ordner.
+    c: >
+      Blobs in der Zugriffsebene Archive sind Offline-Objektspeicher. Sie können nicht als
+      gleichzeitig genutzte Dateifreigaben für Betriebssysteme eingebunden werden.
+    d: >
+      Azure Cosmos DB for Apache Gremlin ist ein Graphdatenbankdienst und kein Dienst für
+      Dateifreigaben.

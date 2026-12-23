@@ -1,0 +1,32 @@
+id: dp900-q-0007
+exam: dp-900
+lang: it
+scenario: >
+  Un'architetta sta progettando un'unica soluzione backend. Un team archivia ordini
+  relazionali, un altro cataloghi di prodotti come documenti JSON e un terzo le sessioni
+  degli utenti come coppie chiave-valore.
+question: Quale principio architetturale guida l'uso di archivi specializzati distinti invece di forzare tutti i carichi di lavoro in un solo database?
+options:
+  - id: a
+    text: Normalizzazione verticale rigorosa per tutti i team.
+  - id: b
+    text: Schema-on-Write obbligatorio per ogni tipo di payload.
+  - id: c
+    text: Persistenza poliglotta che abbina ogni archivio al relativo modello di accesso.
+  - id: d
+    text: Archiviazione in un singolo file di tutte le applicazioni attive.
+explanation:
+  correct: >
+    La persistenza poliglotta sceglie più modelli di archiviazione in un'unica soluzione,
+    così ogni carico di lavoro usa il database o l'archivio ottimizzato per la forma dei dati
+    e il modello di accesso.
+  wrong:
+    a: >
+      La normalizzazione organizza tabelle relazionali per ridurre la ridondanza, non per
+      combinare in un'unica engine carichi documentali, relazionali e cache di sessione.
+    b: >
+      Schema-on-Write impone una struttura fissa all'acquisizione e non è adatto a ogni modello
+      di accesso semi-strutturato o di cache.
+    d: >
+      L'archiviazione serve a conservare dati inattivi, non ordini, cataloghi e cache di
+      sessione attivi.

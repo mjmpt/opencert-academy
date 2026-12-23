@@ -1,0 +1,31 @@
+id: dp900-q-0009
+exam: dp-900
+lang: it
+scenario: >
+  Uno sviluppatore crea un'applicazione cloud che richiede messaggistica asincrona e
+  disaccoppiata tra un'app Web di acquisizione degli ordini e un servizio worker di
+  evasione in background su Azure Storage.
+question: Quale servizio dati di Azure Storage soddisfa questo requisito di messaggistica?
+options:
+  - id: a
+    text: Azure Files montato tramite protocollo SMB.
+  - id: b
+    text: Azure Queues per messaggistica affidabile tra applicazioni.
+  - id: c
+    text: Azure Blobs configurato nel livello Archive offline.
+  - id: d
+    text: Azure Tables per attributi di entità senza schema.
+explanation:
+  correct: >
+    Azure Queues è l'archivio di messaggi di Azure Storage progettato per comunicazioni
+    asincrone affidabili tra componenti di un'applicazione.
+  wrong:
+    a: >
+      Azure Files espone file system condivisi tramite SMB o NFS, non code di messaggi per
+      worker disaccoppiati.
+    c: >
+      I blob nel livello Archive sono oggetti offline con latenza di recupero di ore e non
+      sono adatti alla messaggistica tra worker in tempo reale.
+    d: >
+      Azure Tables archivia entità senza schema con attributi chiave, non messaggi di lavoro
+      ordinati tra servizi.

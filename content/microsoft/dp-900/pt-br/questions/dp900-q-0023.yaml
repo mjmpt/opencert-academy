@@ -1,0 +1,16 @@
+id: dp900-q-0023
+exam: dp-900
+lang: pt-br
+scenario: "Uma equipe de conformidade quer que analistas consultem datas de contratação e nomes de departamentos sem acesso direto às colunas de salário da tabela Employees. A equipe também precisa acelerar buscas frequentes por DepartmentID."
+question: "Que par de objetos de banco atende aos dois requisitos?"
+options:
+  - { id: a, text: "Procedimento armazenado para criptografia e gatilho para excluir salários." }
+  - { id: b, text: "Contêiner externo de blobs e agenda de exportação CSV plana." }
+  - { id: c, text: "Restrição de chave primária e banco de preparação duplicado." }
+  - { id: d, text: "View que expõe as colunas permitidas e índice em DepartmentID." }
+explanation:
+  correct: "Uma view funciona como uma tabela virtual que mostra somente as colunas aprovadas. Um índice acelera a leitura ao filtrar ou juntar por DepartmentID."
+  wrong:
+    a: "Um gatilho que exclui salários destrói registros operacionais. Um procedimento armazenado não é, por si só, um objeto de criptografia."
+    b: "Exportar CSV para armazenamento de blobs quebra o controle relacional e não acelera consultas na tabela-base."
+    c: "A chave primária garante unicidade na tabela, mas não oculta colunas. Duplicar bancos aumenta o risco operacional."

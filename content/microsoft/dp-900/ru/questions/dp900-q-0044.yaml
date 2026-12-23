@@ -1,0 +1,20 @@
+id: dp900-q-0044
+exam: dp-900
+lang: ru
+scenario: Команде BI нужны подготовленные корпоративные витрины данных и схемы «звезда» с полной поддержкой многотабличных транзакций ACID. Решение разрабатывают главным образом на T-SQL, а в основе лежат таблицы Delta на базе Parquet в озере данных.
+question: Какая рабочая нагрузка Microsoft Fabric соответствует этим требованиям реляционного хранилища данных?
+options:
+- id: a
+  text: Архив записи Event Hubs Capture.
+- id: b
+  text: Fabric Data Warehouse с T-SQL и Delta.
+- id: c
+  text: Azure Cosmos DB for Apache Gremlin.
+- id: d
+  text: Уровень Hot Azure Blob Storage.
+explanation:
+  correct: Fabric Data Warehouse это корпоративное реляционное хранилище на основе озера данных. Оно поддерживает T-SQL, полные многотабличные транзакции ACID и таблицы Delta на файлах Parquet для схем «звезда» и «снежинка».
+  wrong:
+    a: Event Hubs Capture записывает входящие пакетные потоки в хранилище, а не предоставляет транзакционное хранилище T-SQL.
+    c: Cosmos DB for Apache Gremlin обрабатывает операционные обходы графа, а не корпоративные хранилища со схемой «звезда».
+    d: Уровень Hot Azure Blob Storage хранит необработанные объекты без механизма хранилища T-SQL и многотабличных транзакций ACID.

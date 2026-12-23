@@ -1,0 +1,20 @@
+id: dp900-q-0049
+exam: dp-900
+lang: id
+scenario: Arsitek data membandingkan Azure Event Hubs dengan Azure Stream Analytics ketika meninjau rancangan pipeline penipuan waktu nyata yang diajukan engineer junior.
+question: Apa perbedaan arsitektur utama antara Event Hubs dan Stream Analytics?
+options:
+- id: a
+  text: Event Hubs menerima dan menyangga aliran; Stream Analytics mengueri dan mentransformasikannya.
+- id: b
+  text: Event Hubs membangun skema star Power BI; Stream Analytics menggantikan Blob Storage.
+- id: c
+  text: Event Hubs menjalankan backup batch T-SQL; Stream Analytics menampung tabel relasional MySQL.
+- id: d
+  text: Event Hubs membuat berkas Archive offline; Stream Analytics mengganti login Azure AD.
+explanation:
+  correct: Event Hubs adalah platform ingestsi yang menerima dan menyangga jutaan peristiwa streaming per detik, sedangkan Stream Analytics adalah mesin pemrosesan yang menganalisis pola dan mentransformasi peristiwa yang sedang bergerak.
+  wrong:
+    b: Kedua layanan tidak membangun skema star Power BI atau secara langsung menggantikan retensi objek Blob Storage.
+    c: Event Hubs tidak mengelola backup T-SQL dan Stream Analytics tidak menampung database relasional MySQL.
+    d: Berkas Archive dan layanan login merupakan fungsi penyimpanan serta keamanan yang tidak berkaitan.

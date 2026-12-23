@@ -1,0 +1,31 @@
+id: dp900-q-0023
+exam: dp-900
+lang: de
+scenario: >
+  Ein Compliance-Team möchte, dass Analysten Einstellungsdaten und Abteilungsnamen von
+  Mitarbeitern abfragen können, ohne direkten Lesezugriff auf Gehaltsspalten der Tabelle
+  Employees zu erhalten. Außerdem sollen häufige Suchen nach DepartmentID schneller laufen.
+question: Welche Kombination von Datenbankobjekten erfüllt beide Anforderungen?
+options:
+  - id: a
+    text: Eine gespeicherte Prozedur für Verschlüsselung und ein Trigger zum Löschen von Gehältern.
+  - id: b
+    text: Ein externer Blobcontainer und ein Zeitplan für den flachen CSV-Export.
+  - id: c
+    text: Eine Primärschlüsseleinschränkung und eine duplizierte Staging-Datenbank.
+  - id: d
+    text: Eine Sicht, die erlaubte Spalten bereitstellt, und ein Index für DepartmentID.
+explanation:
+  correct: >
+    Eine Sicht fungiert als virtuelle Tabelle, die nur genehmigte Spalten zeigt. Ein Index
+    beschleunigt den Datenabruf, wenn nach DepartmentID gefiltert oder verknüpft wird.
+  wrong:
+    a: >
+      Ein Trigger, der Gehaltsdaten löscht, würde operative Datensätze vernichten. Eine
+      gespeicherte Prozedur ist kein spezielles Verschlüsselungsobjekt.
+    b: >
+      CSV-Dateien in Blob Storage auszugeben umgeht relationale Zugriffskontrollen und
+      beschleunigt keine Abfragen der Basistabelle.
+    c: >
+      Ein Primärschlüssel erzwingt die Eindeutigkeit in seiner Tabelle, blendet aber keine
+      Spalten aus. Eine Datenbankkopie erhöht den Verwaltungsaufwand.

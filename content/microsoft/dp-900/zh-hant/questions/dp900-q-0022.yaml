@@ -1,0 +1,21 @@
+id: dp900-q-0022
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一位初級開發人員需要在關係資料庫中新建 Invoices 表、新增一條測試發票記錄，然後撤銷承包商帳戶的存取權限。
+question: 按照這三個任務的順序，哪組 SQL 語句類別與之對應？
+options:
+- id: a
+  text: 使用 DML 建立表，使用 DCL 新增行，使用 DDL 撤銷存取權限。
+- id: b
+  text: 使用 DCL 建立表，使用 DDL 新增行，使用 DML 撤銷存取權限。
+- id: c
+  text: 使用 DDL 建立表，使用 DML 新增行，使用 DCL 撤銷存取權限。
+- id: d
+  text: 使用 DML 建立表，使用 DDL 新增行，使用 DML 撤銷存取權限。
+explanation:
+  correct: 資料定義語言 (DDL) 用於定義表等物件，例如 CREATE。資料操作語言 (DML) 用於修改行，例如 INSERT。資料控制語言 (DCL) 用於管理權限，例如 REVOKE。
+  wrong:
+    a: DML 用於操作行資料而非表定義，DCL 用於控制安全權限而非插入行。
+    b: DDL 定義架構物件，DCL 管理權限，因此這三個任務的對應類別順序都不正確。
+    d: 建立表屬於 DDL，撤銷權限屬於 DCL，而不是 DML。

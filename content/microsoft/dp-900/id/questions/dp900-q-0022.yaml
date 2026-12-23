@@ -1,0 +1,20 @@
+id: dp900-q-0022
+exam: dp-900
+lang: id
+scenario: Pengembang junior perlu membuat tabel Invoices baru, menambahkan satu baris faktur uji, lalu mencabut akses akun kontraktor di database relasional.
+question: Kelompok kategori pernyataan SQL mana yang cocok dengan ketiga tugas tersebut secara berurutan?
+options:
+- id: a
+  text: DML untuk membuat tabel, DCL untuk menambahkan baris, DDL untuk mencabut akses.
+- id: b
+  text: DCL untuk membuat tabel, DDL untuk menambahkan baris, DML untuk mencabut akses.
+- id: c
+  text: DDL untuk membuat tabel, DML untuk menambahkan baris, DCL untuk mencabut akses.
+- id: d
+  text: DML untuk membuat tabel, DDL untuk menambahkan baris, DML untuk mencabut akses.
+explanation:
+  correct: Data Definition Language (DDL) mendefinisikan objek seperti tabel dengan CREATE, Data Manipulation Language (DML) mengubah baris dengan INSERT, dan Data Control Language (DCL) mengelola izin dengan REVOKE.
+  wrong:
+    a: DML memanipulasi data baris, bukan definisi tabel. DCL mengendalikan izin keamanan, bukan menyisipkan baris.
+    b: DDL mendefinisikan objek skema dan DCL mengelola izin, sehingga semua pemetaan tersebut tidak berurutan.
+    d: Pembuatan tabel termasuk DDL dan pencabutan izin termasuk DCL, bukan DML.

@@ -1,0 +1,31 @@
+id: dp900-q-0011
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A regional bank processes thousands of card payments and balance transfers every second. Each transaction must either commit completely or roll back cleanly with low response latency."
+question: "Which data workload type matches this operational payment system?"
+options:
+  - { id: a, text: "Batch reporting over archived annual ledgers." }
+  - { id: b, text: "Online analytical processing (OLAP) cube refresh." }
+  - { id: c, text: "Online transaction processing (OLTP) workload." }
+  - { id: d, text: "Unstructured media archival and transcoding." }
+answer: [c]
+explanation:
+  correct: "OLTP systems record day-to-day business interactions such as payments and orders with low latency and ACID transaction guarantees."
+  wrong:
+    a: "Batch reporting aggregates historical snapshots on a schedule rather than committing live individual payments."
+    b: "OLAP serves complex analytical queries and trend calculations without handling live payment commits."
+    d: "Media archival handles binary files like audio and video rather than atomic banking ledger transactions."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing
+    title: "Online transaction processing (OLTP) (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["online transaction processing (OLTP)", "ACID"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

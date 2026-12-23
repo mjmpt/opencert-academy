@@ -1,0 +1,16 @@
+id: dp900-q-0036
+exam: dp-900
+lang: ar
+scenario: "ينمذج فريق كشف الاحتيال الحسابات والأجهزة والتجار وعناوين IP المشتركة كرؤوس وحواف مترابطة كي يجتاز المحققون مسارات علاقات متعددة القفزات في الوقت الفعلي."
+question: "أي واجهة Azure Cosmos DB مصممة خصيصا لنماذج بيانات الرسوم البيانية؟"
+options:
+  - { id: a, text: "Azure Cosmos DB for Apache Gremlin." }
+  - { id: b, text: "Azure Cosmos DB for Apache Cassandra." }
+  - { id: c, text: "Azure Cosmos DB for Table." }
+  - { id: d, text: "Azure Cosmos DB for MongoDB." }
+explanation:
+  correct: "تدعم Azure Cosmos DB for Apache Gremlin أحمال الرسوم البيانية المؤلفة من رؤوس وحواف لاجتياز العلاقات."
+  wrong:
+    b: "تستهدف واجهة Apache Cassandra نماذج بيانات عائلات الأعمدة العريضة لا اجتياز الرسوم البيانية."
+    c: "تستهدف واجهة Table كيانات المفاتيح والسمات المتوافقة مع مجموعات تطوير Azure Table."
+    d: "تستهدف واجهة MongoDB أحمال مستندات JSON/BSON للتطبيقات المتوافقة مع MongoDB."

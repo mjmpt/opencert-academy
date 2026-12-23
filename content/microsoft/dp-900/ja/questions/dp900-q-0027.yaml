@@ -1,0 +1,22 @@
+id: dp900-q-0027
+exam: dp-900
+lang: ja
+scenario: 開発チームは現在 PostgreSQL で Web ポータルを運用しており、Azure への移行を計画しています。構成可能なサーバー パラメーター、停止と再開によるコスト管理、ゾーン冗長の高可用性を備えたフル
+  マネージドのオープンソース データベースを求めています。
+question: これらの要件を満たす Azure サービスはどれですか。
+options:
+- id: a
+  text: Azure SQL Database のエラスティック プール
+- id: b
+  text: Azure Database for PostgreSQL flexible server
+- id: c
+  text: Azure Stream Analytics のストリーミング ジョブ
+- id: d
+  text: Azure Cosmos DB for Apache Gremlin
+explanation:
+  correct: Azure Database for PostgreSQL flexible server は、構成制御、停止と再開によるコスト最適化、ゾーン冗長の高可用性を提供するフル マネージドのオープンソース
+    PostgreSQL サービスです。
+  wrong:
+    a: Azure SQL Database は Microsoft SQL Server エンジンを実行し、PostgreSQL ではありません。
+    c: Azure Stream Analytics はリアルタイム イベント ストリームを処理するサービスで、マネージド PostgreSQL データベースではありません。
+    d: Azure Cosmos DB for Apache Gremlin はグラフ データをモデル化します。リレーショナル PostgreSQL ワークロード向けではありません。

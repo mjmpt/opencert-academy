@@ -1,0 +1,16 @@
+id: dp900-q-0044
+exam: dp-900
+lang: ar
+scenario: "يحتاج فريق BI إلى مخازن بيانات مؤسسية منسقة ومخططات نجمة مع دعم كامل لمعاملات ACID متعددة الجداول، يطورها أساسا بلغة T-SQL وتدعمها جداول Delta المبنية على Parquet والمخزنة فوق أساس data lake."
+question: "أي حمل عمل في Microsoft Fabric يطابق متطلبات مستودع البيانات العلائقي هذه؟"
+options:
+  - { id: a, text: "أرشيف التقاط Azure Event Hubs." }
+  - { id: b, text: "Fabric Data Warehouse باستخدام T-SQL وDelta." }
+  - { id: c, text: "Azure Cosmos DB for Apache Gremlin." }
+  - { id: d, text: "مستوى الوصول Hot في Azure Blob Storage." }
+explanation:
+  correct: "Fabric Data Warehouse مستودع علائقي للمؤسسات فوق أساس data lake، ويستخدم T-SQL ومعاملات ACID كاملة متعددة الجداول وجداول Delta فوق ملفات Parquet لمخططات النجمة وندفة الثلج."
+  wrong:
+    a: "يكتب التقاط Event Hubs دفعات التدفق الواردة إلى التخزين، ولا يوفر مستودع معاملات T-SQL."
+    c: "يتعامل Cosmos DB for Apache Gremlin مع اجتيازات الرسوم البيانية التشغيلية، لا تخزين مخططات النجمة المؤسسية."
+    d: "يخزن مستوى Hot في Blob Storage كائنات خاما من دون محرك مستودع T-SQL أو معاملات ACID متعددة الجداول."

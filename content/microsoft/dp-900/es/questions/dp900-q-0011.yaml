@@ -1,0 +1,16 @@
+id: dp900-q-0011
+exam: dp-900
+lang: es
+scenario: "Un banco regional procesa miles de pagos con tarjeta y transferencias de saldo cada segundo. Cada transacción debe confirmarse por completo o revertirse de forma limpia y con baja latencia."
+question: "¿Qué tipo de carga de datos corresponde a este sistema de pagos operativo?"
+options:
+  - { id: a, text: "Informes por lotes de libros de contabilidad anuales archivados." }
+  - { id: b, text: "Actualización de un cubo de procesamiento analítico en línea (OLAP)." }
+  - { id: c, text: "Carga de procesamiento de transacciones en línea (OLTP)." }
+  - { id: d, text: "Archivado y transcodificación de medios no estructurados." }
+explanation:
+  correct: "Los sistemas OLTP registran interacciones diarias del negocio, como pagos y pedidos, con baja latencia y garantías de transacción ACID."
+  wrong:
+    a: "Los informes por lotes agregan datos históricos según una agenda, en vez de confirmar pagos individuales en directo."
+    b: "OLAP ofrece consultas analíticas complejas y cálculos de tendencias, pero no confirma pagos activos."
+    d: "El archivado de medios gestiona archivos binarios, como audio y video, no transacciones atómicas de libros bancarios."

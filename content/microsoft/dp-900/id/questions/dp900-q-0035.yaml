@@ -1,0 +1,20 @@
+id: dp900-q-0035
+exam: dp-900
+lang: id
+scenario: Perusahaan game global membaca dan memperbarui profil pemain perorangan berdasarkan ID dari empat wilayah Azure. Tim memerlukan latensi rendah untuk operasi titik dan SLA ketersediaan baca serta tulis 99,999% untuk konfigurasi multiwilayah yang memenuhi syarat.
+question: Layanan database Azure mana yang dirancang untuk beban kerja terdistribusi global dan berlatensi rendah ini?
+options:
+- id: a
+  text: Azure Files yang dipasang melalui SMB antarwilayah.
+- id: b
+  text: Azure Table Storage dalam akun satu wilayah.
+- id: c
+  text: Azure Cosmos DB dengan beberapa wilayah yang dapat ditulis.
+- id: d
+  text: Layanan penjadwalan pipeline Azure Data Factory.
+explanation:
+  correct: Azure Cosmos DB mendukung penulisan di beberapa wilayah dan menawarkan ketersediaan baca serta tulis 99,999% pada konfigurasi yang memenuhi syarat. Microsoft menetapkan SLA latensi di bawah 10 milidetik untuk pembacaan dan penulisan titik yang didukung dengan konektivitas langsung.
+  wrong:
+    a: Azure Files menyediakan sistem berkas bersama, bukan database NoSQL multi-tulis yang terdistribusi global.
+    b: Azure Table Storage standar tidak memiliki penulisan aktif multiwilayah global dan SLA Cosmos DB 99,999%.
+    d: Azure Data Factory mengorkestrasi pipeline data, bukan melayani operasi baca dan tulis game langsung berlatensi milidetik.

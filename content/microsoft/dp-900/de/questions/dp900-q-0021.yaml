@@ -1,0 +1,32 @@
+id: dp900-q-0021
+exam: dp-900
+lang: de
+scenario: >
+  Eine Helpdesk-Datenbank speichert die E-Mail-Adresse, Telefonnummer und Firmenanschrift
+  jedes Kunden direkt in der Tabelle Tickets. Wenn ein Unternehmen umzieht, müssen die
+  Mitarbeiter Hunderte historische Ticketzeilen bearbeiten.
+question: Warum sollte das Team Normalisierung einsetzen und Kundenattribute in eine eigene verknüpfte Tabelle auslagern?
+options:
+  - id: a
+    text: Um redundante Daten zu entfernen und Aktualisierungen an einer Stelle konsistent zu halten.
+  - id: b
+    text: Um unstrukturierte Audioaufzeichnungen in der Tabelle Tickets zu speichern.
+  - id: c
+    text: Um Dateiduplikate zu erhöhen, damit jede Abfrage Tabellenverknüpfungen vermeidet.
+  - id: d
+    text: Um Primärschlüssel zu entfernen, sodass Zeilen beliebige Werte aufnehmen können.
+explanation:
+  correct: >
+    Normalisierung ordnet relationale Daten in getrennten, verknüpften Tabellen an. So
+    werden Duplikate minimiert und inkonsistente Aktualisierungen über mehrere Zeilen
+    verhindert.
+  wrong:
+    b: >
+      Normalisierung strukturiert relationale Attribute über Tabellen hinweg, statt
+      Audiodateien zu speichern.
+    c: >
+      Weniger Duplikate bedeuten, dass Abfragen verknüpfte Tabellen verbinden müssen. Das
+      ist ein zentraler Kompromiss der Normalisierung.
+    d: >
+      Normalisierte relationale Schemas verwenden Schlüssel und Beziehungen, um getrennte
+      Tabellen korrekt miteinander zu verknüpfen.

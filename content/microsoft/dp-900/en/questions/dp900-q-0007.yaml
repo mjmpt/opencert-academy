@@ -1,0 +1,31 @@
+id: dp900-q-0007
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An architect is designing a single backend solution where one team stores relational orders, another keeps product catalogs as JSON documents, and a third caches user sessions as key-value pairs."
+question: "Which architecture principle guides using separate specialized stores instead of forcing every workload into one database?"
+options:
+  - { id: a, text: "Strict vertical normalization across all teams." }
+  - { id: b, text: "Mandatory schema-on-write for every payload type." }
+  - { id: c, text: "Polyglot persistence matching each store to its access pattern." }
+  - { id: d, text: "Single-file archival storage for all active applications." }
+answer: [c]
+explanation:
+  correct: "Polyglot persistence chooses multiple storage models in one solution so each workload uses the database or store optimized for its data shape and access pattern."
+  wrong:
+    a: "Normalization structures relational tables to reduce redundancy, not to combine document, relational, and session cache workloads into one engine."
+    b: "Schema-on-write enforces fixed structure at ingestion, which does not fit every semi-structured or cache access pattern."
+    d: "Archival storage targets cold retention rather than active orders, catalogs, and session caches."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models
+    title: "Understand data models (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["polyglot persistence", "multiple storage models"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

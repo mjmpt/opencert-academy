@@ -1,0 +1,20 @@
+id: dp900-q-0046
+exam: dp-900
+lang: id
+scenario: Platform kendaraan terhubung harus menerima jutaan peristiwa telemetri per detik dengan latensi rendah. Produsen yang ada sudah menggunakan protokol Apache Kafka dan tim tidak ingin mengelola klaster Kafka.
+question: Layanan Azure mana yang menyediakan ingesti peristiwa berthroughput tinggi terkelola dengan kompatibilitas Kafka bawaan?
+options:
+- id: a
+  text: Azure Database for PostgreSQL flexible server.
+- id: b
+  text: Azure Files dengan sinkronisasi hibrida SMB.
+- id: c
+  text: Platform streaming Azure Event Hubs.
+- id: d
+  text: Layanan kunci-atribut Azure Table Storage.
+explanation:
+  correct: Azure Event Hubs adalah platform streaming waktu nyata terkelola penuh yang menerima jutaan peristiwa per detik dan menyediakan kompatibilitas Apache Kafka bawaan tanpa beban pengelolaan klaster.
+  wrong:
+    a: PostgreSQL flexible server adalah database relasional, bukan broker ingesti berthroughput tinggi yang kompatibel dengan Kafka.
+    b: Azure Files menawarkan sistem berkas bersama, bukan ingesti aliran peristiwa secara terus-menerus.
+    d: Azure Table Storage menyimpan entitas NoSQL, bukan menerima jutaan pesan telemetri Kafka per detik.

@@ -1,0 +1,16 @@
+id: dp900-q-0040
+exam: dp-900
+lang: es
+scenario: "Una empresa de logística copia primero extracciones CSV y JSON sin procesar de 12 bases de datos a un lakehouse en la nube. Después usa el motor de proceso de destino para limpiar y transformar los datos en tablas depuradas."
+question: "¿En qué se diferencia ELT del ETL tradicional en este pipeline?"
+options:
+  - { id: a, text: "ELT elimina la carga de datos y consulta directamente los portátiles de origen." }
+  - { id: b, text: "ELT transforma los datos dentro del almacén de destino después de cargarlos." }
+  - { id: c, text: "ELT solo acepta video no estructurado, no extracciones de tablas." }
+  - { id: d, text: "ELT ejecuta todas las uniones manualmente en macros de hojas de cálculo." }
+explanation:
+  correct: "En un pipeline ELT (extraer, cargar, transformar), los datos sin procesar se cargan primero en el almacén de destino y las transformaciones usan su propia capacidad de proceso."
+  wrong:
+    a: "ELT carga en la plataforma de destino los datos extraídos de origen antes de transformarlos."
+    c: "ELT procesa datos estructurados, semiestructurados y no estructurados en warehouses y data lakes."
+    d: "ELT automatiza transformaciones escalables en la nube, no depende de macros manuales de hojas de cálculo."

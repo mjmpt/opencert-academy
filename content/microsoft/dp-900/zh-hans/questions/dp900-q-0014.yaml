@@ -1,0 +1,21 @@
+id: dp900-q-0014
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  数据平台团队运行每晚管道，将零售交易从 Azure SQL Database 复制到一个以事实表和维度表建模的 PB 级分析仓库。
+question: 哪一组属性正确区分了源系统和目标仓库？
+options:
+- id: a
+  text: 源系统以历史多维数据立方体读取为主，目标系统以单行写入为主。
+- id: b
+  text: 源系统处理频繁的小型更新，目标系统处理大型读取密集型聚合。
+- id: c
+  text: 源系统保存读取时架构 Blob，目标系统保存低延迟购物车。
+- id: d
+  text: 源系统避免 ACID 事务，目标系统要求毫秒级逐行编辑。
+explanation:
+  correct: 事务型源系统通过 ACID 语义处理频繁的小型写入和更新，OLAP 仓库则保存历史数据以支持大型读取密集型聚合。
+  wrong:
+    a: 这颠倒了事务型 OLTP 源系统和分析型 OLAP 仓库的作用。
+    c: Azure SQL Database 是结构化关系型 OLTP 数据库，并非原始的读取时架构 Blob。仓库也不承载实时购物车。
+    d: OLTP 数据库依靠 ACID 事务保持一致性，而仓库侧重批量加载和分析读取，不侧重逐行编辑。

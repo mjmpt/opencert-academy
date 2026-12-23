@@ -1,0 +1,26 @@
+id: dp900-q-0031
+exam: dp-900
+lang: fr
+scenario: Une équipe d’ingénierie hybride utilise des postes Windows, Linux et macOS qui doivent monter
+  simultanément le même dossier de projet partagé, tout en synchronisant avec le cloud un cache Windows
+  Server sur site.
+question: Quel service Azure Storage fournit ces systèmes de fichiers partagés gérés ?
+options:
+- id: a
+  text: Azure Table Storage avec des entités sans schéma.
+- id: b
+  text: Azure Files avec SMB et Azure File Sync.
+- id: c
+  text: Azure Blob Storage au niveau Archive.
+- id: d
+  text: Azure Cosmos DB avec l’API Apache Gremlin.
+explanation:
+  correct: Azure Files fournit des partages de fichiers cloud entièrement gérés, accessibles simultanément
+    via SMB sur Windows, Linux et macOS, ou via NFS. Le service s’intègre à Azure File Sync pour la mise
+    en cache hybride.
+  wrong:
+    a: Azure Table Storage stocke des entités NoSQL, pas des dossiers partagés qui peuvent être montés.
+    c: Les objets blob au niveau Archive sont un stockage d’objets hors ligne et ne peuvent pas être montés
+      directement comme des partages de fichiers accessibles simultanément par différents systèmes d’exploitation.
+    d: Azure Cosmos DB pour Apache Gremlin est un service de base de données de graphes, pas un service
+      de partage de fichiers.

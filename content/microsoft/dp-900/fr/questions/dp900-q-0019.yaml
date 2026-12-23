@@ -1,0 +1,33 @@
+id: dp900-q-0019
+exam: dp-900
+lang: fr
+scenario: Lors d’un incident de lancement, les écritures de commandes sont bloquées dans Azure SQL Database
+  à cause d’autorisations manquantes après une modification de schéma. Les tâches ETL nocturnes ne déposent
+  plus les fichiers de ventes dans OneLake et le tableau de bord commercial de la direction affiche des
+  chiffres obsolètes.
+question: Quelle attribution des tâches associe correctement chaque incident au rôle principalement responsable
+  ?
+options:
+- id: a
+  text: L’administrateur de bases de données corrige le graphique du tableau de bord ; l’analyste rétablit
+    les autorisations ; l’ingénieur actualise les sauvegardes SQL.
+- id: b
+  text: L’ingénieur gère les sauvegardes SQL ; l’administrateur de bases de données met en forme les visualisations
+    ; l’analyste répare les pipelines ETL.
+- id: c
+  text: L’administrateur de bases de données corrige les autorisations SQL ; l’ingénieur répare l’ETL
+    vers OneLake ; l’analyste valide le tableau de bord.
+- id: d
+  text: L’analyste corrige les autorisations SQL ; l’ingénieur met en forme les graphiques ; l’administrateur
+    de bases de données répare l’ETL vers OneLake.
+explanation:
+  correct: Les administrateurs de bases de données gèrent l’accès et les autorisations des bases. Les
+    ingénieurs de données entretiennent les pipelines d’ingestion et ETL vers OneLake, et les analystes
+    de données vérifient les modèles analytiques et les tableaux de bord.
+  wrong:
+    a: Confier les autorisations à un analyste et les graphiques du tableau de bord à un administrateur
+      de bases de données inverse les responsabilités principales de ces rôles.
+    b: Les sauvegardes SQL relèvent de l’administrateur de bases de données, les pipelines ETL de l’ingénieur
+      de données et les visualisations du tableau de bord de l’analyste de données.
+    d: Chaque tâche est attribuée au mauvais rôle par rapport aux responsabilités habituelles d’une équipe
+      de données.

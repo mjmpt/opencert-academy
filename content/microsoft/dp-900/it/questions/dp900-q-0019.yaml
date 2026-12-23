@@ -1,0 +1,33 @@
+id: dp900-q-0019
+exam: dp-900
+lang: it
+scenario: >
+  Durante un incidente di avvio, le scritture degli ordini in Azure SQL Database si bloccano
+  per autorizzazioni mancanti dopo una modifica dello schema. I processi ETL notturni non
+  caricano i file di vendita in OneLake e la dashboard delle vendite dei dirigenti mostra
+  dati obsoleti.
+question: Quale assegnazione associa correttamente ogni elemento dell'incidente al ruolo principalmente responsabile?
+options:
+  - id: a
+    text: Il DBA corregge il grafico della dashboard, l'analista ripristina le autorizzazioni e l'ingegnere aggiorna i backup SQL.
+  - id: b
+    text: L'ingegnere gestisce i backup SQL, il DBA formatta le visualizzazioni e l'analista ripara le pipeline ETL.
+  - id: c
+    text: Il DBA risolve le autorizzazioni SQL, l'ingegnere ripara l'ETL di OneLake e l'analista verifica la dashboard.
+  - id: d
+    text: L'analista risolve le autorizzazioni SQL, l'ingegnere formatta i grafici e il DBA ripara l'ETL di OneLake.
+explanation:
+  correct: >
+    Gli amministratori di database gestiscono accessi e autorizzazioni del database, i data
+    engineer mantengono le pipeline di acquisizione ed ETL verso OneLake e gli analisti dati
+    verificano modelli analitici e dashboard.
+  wrong:
+    a: >
+      Assegnare le autorizzazioni a un analista e i grafici della dashboard a un DBA scambia
+      i confini fondamentali dei ruoli.
+    b: >
+      I backup SQL spettano al DBA, le pipeline ETL al data engineer e le visualizzazioni
+      della dashboard all'analista.
+    d: >
+      Ogni attività è assegnata al ruolo sbagliato rispetto alle responsabilità standard
+      del team dati.

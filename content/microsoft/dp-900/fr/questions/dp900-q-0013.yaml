@@ -1,0 +1,27 @@
+id: dp900-q-0013
+exam: dp-900
+lang: fr
+scenario: Lors d’une revue de conception, une architecte de bases de données remarque qu’une base de saisie
+  de commandes répète l’adresse de chaque client dans toutes les lignes de commande. Les déménagements
+  entraînent des anomalies de mise à jour.
+question: Quelle caractéristique est généralement préférable dans la conception d’une base de données
+  OLTP pour éviter ce problème ?
+options:
+- id: a
+  text: Des cubes multidimensionnels préagrégés, actualisés une fois par mois.
+- id: b
+  text: Des objets blob de documents non structurés contenant les grands livres annuels complets.
+- id: c
+  text: De larges tables de rapport à plat qui répètent chaque attribut d’entité.
+- id: d
+  text: Des tables normalisées qui réduisent les données dupliquées lors des mises à jour.
+explanation:
+  correct: Les bases OLTP utilisent la normalisation pour stocker chaque attribut d’entité une seule fois.
+    Cela rend les mises à jour d’enregistrements cohérentes et réduit les anomalies de stockage.
+  wrong:
+    a: Les cubes mensuels servent aux synthèses analytiques, pas aux insertions de commandes en direct
+      ni aux mises à jour d’adresses.
+    b: Le stockage de grands livres annuels entiers dans des objets blob non structurés rend la mise à
+      jour de l’adresse d’un client lente et sujette aux erreurs.
+    c: Les larges tables dénormalisées facilitent les lectures analytiques, mais pas les mises à jour
+      transactionnelles fréquentes, où les doublons risquent de diverger.

@@ -1,0 +1,16 @@
+id: dp900-q-0051
+exam: dp-900
+lang: es
+scenario: "Una persona desarrolladora BI diseña un esquema estrella de Power BI para un minorista global. Los pedidos de ventas registran la cantidad, la clave de fecha, la clave de producto y la clave de cliente. Otra tabla describe nombre, marca y categoría del producto."
+question: "¿Cómo se clasifican esas tablas en el esquema estrella?"
+options:
+  - { id: a, text: "Pedidos de ventas es una tabla de dimensiones; productos, una tabla de hechos." }
+  - { id: b, text: "Pedidos de ventas es una tabla de hechos; productos, una tabla de dimensiones." }
+  - { id: c, text: "Ambas tablas son registros de blobs no estructurados sin relaciones." }
+  - { id: d, text: "Ambas tablas son archivos Archive sin conexión fuera del modelo de datos." }
+explanation:
+  correct: "Las tablas de hechos registran observaciones numéricas y eventos, como pedidos y cantidades, con claves de dimensiones. Las dimensiones describen entidades del negocio, como productos, nombres, marcas y categorías."
+  wrong:
+    a: "Esta opción intercambia las definiciones de tablas de hechos y dimensiones en un esquema estrella."
+    c: "Los esquemas estrella modelan tablas analíticas estructuradas unidas mediante relaciones de uno a varios."
+    d: "Los modelos semánticos Power BI consultan activamente tablas de hechos y dimensiones, no las excluyen como archivos."

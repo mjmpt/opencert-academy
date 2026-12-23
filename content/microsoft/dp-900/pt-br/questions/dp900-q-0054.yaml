@@ -1,0 +1,16 @@
+id: dp900-q-0054
+exam: dp-900
+lang: pt-br
+scenario: "Uma analista abre um relatório Power BI em que uma tabela foi dividida entre subtabelas de consulta normalizadas, Produto, Subcategoria e Categoria. Os usuários querem saber quais fatores influenciam mais a rotatividade de clientes e explorar níveis de detalhamento aninhados."
+question: "Qual combinação de termo de design de modelo e visual Power BI se encaixa nesse cenário?"
+options:
+  - { id: a, text: "Modelo Eventstream com visual de tabela estática mostrando GUIDs brutos." }
+  - { id: b, text: "Exportação CSV plana com visual de medidor mostrando um único valor alvo." }
+  - { id: c, text: "Fluxo Kafka direto com gráfico de linhas que oculta nomes de categorias." }
+  - { id: d, text: "Estrutura de esquema floco de neve combinada com visual de principais influenciadores." }
+explanation:
+  correct: "Uma cadeia de dimensões normalizadas em vários níveis se parece com um esquema floco de neve. O visual de principais influenciadores identifica os fatores que mais contribuem para um resultado selecionado, como rotatividade."
+  wrong:
+    a: "Eventstreams ingerem dados em fluxo, e uma tabela bruta de GUIDs não analisa os fatores que levam à rotatividade."
+    b: "Um medidor acompanha o progresso em direção a um único objetivo, em vez de identificar fatores influentes entre categorias."
+    c: "Um fluxo Kafka é uma fonte de ingestão. Ocultar nomes de categorias remove o contexto necessário para explicar a rotatividade."

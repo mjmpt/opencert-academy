@@ -1,0 +1,16 @@
+id: dp900-q-0039
+exam: dp-900
+lang: es
+scenario: "Una persona desarrolladora de IoT ha superado Azure Table Storage original. La aplicación ahora requiere distribución global, índices secundarios automáticos y un modo serverless basado en consumo, sin dejar de usar el SDK unificado de Azure Tables."
+question: "¿Qué ruta de actualización conserva la compatibilidad del SDK y añade distribución global e índices secundarios automáticos?"
+options:
+  - { id: a, text: "Mover las entidades de tabla a recursos compartidos SMB de Azure Files." }
+  - { id: b, text: "Convertir las filas de tabla en blobs Archive sin conexión." }
+  - { id: c, text: "Migrar a Azure Cosmos DB for Table." }
+  - { id: d, text: "Sustituir las cuentas de almacenamiento por Azure Event Hubs." }
+explanation:
+  correct: "Azure Cosmos DB for Table comparte el SDK unificado Azure Tables con Azure Table Storage y añade distribución global, mayor disponibilidad, índices secundarios automáticos y modo serverless."
+  wrong:
+    a: "Azure Files ofrece recursos compartidos montados, no una base NoSQL compatible con el SDK Azure Tables."
+    b: "Los blobs Archive son almacenamiento de objetos sin conexión y no sirven consultas indexadas de clave y atributo."
+    d: "Azure Event Hubs ingiere eventos en streaming, no almacena entidades de tabla consultables de clave y atributo."

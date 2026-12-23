@@ -1,0 +1,20 @@
+id: dp900-q-0047
+exam: dp-900
+lang: ko
+scenario: 운영팀은 Event Hubs와 IoT Hub에서 클릭스트림 및 텔레메트리를 계속 받습니다. 이벤트가 도착할 때 SQL 기반 쿼리로 패턴을 감지하고 변환 결과를 Azure SQL Database와 Blob Storage로 보내려 합니다.
+question: 이 파이프라인에서 SQL 기반 스트림 처리 엔진으로 작동하는 관리형 Azure 서비스는 무엇입니까?
+options:
+- id: a
+  text: 월간 일정 트리거를 사용하는 Azure Data Factory
+- id: b
+  text: 처리 엔진 Azure Stream Analytics
+- id: c
+  text: Azure Blob Storage Cold 액세스 계층
+- id: d
+  text: Azure Database for MySQL Community Edition
+explanation:
+  correct: Azure Stream Analytics는 Event Hubs나 IoT Hub 같은 스트리밍 입력에 SQL 기반 언어로 쿼리를 실행합니다. 결과를 Azure SQL Database와 Blob Storage에 쓸 수 있습니다.
+  wrong:
+    a: 월간 Data Factory 트리거는 예약된 일괄 처리를 시작합니다. 요구 사항은 도착하는 이벤트의 연속 처리입니다.
+    c: Blob Storage Cold 계층은 드물게 읽는 파일을 보관하며 라이브 이벤트 스트림에 SQL 쿼리를 실행하지 않습니다.
+    d: MySQL은 관계형 데이터베이스이지 연속 스트림 처리 엔진이 아닙니다.

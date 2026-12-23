@@ -1,0 +1,16 @@
+id: dp900-q-0001
+exam: dp-900
+lang: pt-br
+scenario: "Uma equipe de finanças do varejo mantém cabeçalhos de faturas em tabelas nas quais todas as linhas têm as mesmas colunas, tipos de dados e limites de tamanho."
+question: "Que categoria de representação descreve essas tabelas de faturas?"
+options:
+  - { id: a, text: "Dados semiestruturados com tags de chave e valor aninhadas." }
+  - { id: b, text: "Dados estruturados que seguem um esquema tabular fixo." }
+  - { id: c, text: "Dados não estruturados guardados como objetos binários brutos." }
+  - { id: d, text: "Dados de streaming capturados sem nomes de coluna." }
+explanation:
+  correct: "Dados estruturados são organizados em linhas e colunas que seguem um esquema fixo, com tipos definidos, como ocorre em tabelas relacionais de faturas."
+  wrong:
+    a: "Dados semiestruturados usam tags descritivas ou campos aninhados, sem exigir colunas fixas idênticas em todas as linhas."
+    c: "Dados não estruturados incluem arquivos como imagens, áudio e vídeo, sem esquema tabular nem colunas uniformes."
+    d: "Streaming descreve como os dados chegam ao longo do tempo, não a estrutura fixa de linhas e colunas das tabelas de faturas."

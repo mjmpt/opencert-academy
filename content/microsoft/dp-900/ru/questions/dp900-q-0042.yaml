@@ -1,0 +1,20 @@
+id: dp900-q-0042
+exam: dp-900
+lang: ru
+scenario: Команде инженерии данных в Microsoft Fabric нужна одна копия данных в OneLake. Инженеры обрабатывают ее в ноутбуках Apache Spark, аналитики запрашивают те же таблицы Delta через интерфейс T-SQL только для чтения, а внешние источники подключаются с помощью ярлыков.
+question: Какой элемент Fabric предоставляет обработку Spark и конечную точку SQL-аналитики для одной копии Delta Lake?
+options:
+- id: a
+  text: Lakehouse в Microsoft Fabric.
+- id: b
+  text: Контейнер Azure Table storage.
+- id: c
+  text: Группа потребителей Event Hubs.
+- id: d
+  text: Статический PDF-экспорт Power BI.
+explanation:
+  correct: Fabric Lakehouse хранит данные один раз в формате Delta Lake, поддерживает Apache Spark и конечную точку SQL-аналитики T-SQL только для чтения. Ярлыки OneLake позволяют обращаться к внешним данным без копирования.
+  wrong:
+    b: Azure Table storage хранит простые сущности NoSQL с ключами и атрибутами, но не предоставляет конечную точку SQL для Spark или Delta Lakehouse.
+    c: Группа потребителей Event Hubs отслеживает чтение потоков, а не хранит аналитические таблицы Delta.
+    d: Статический PDF нельзя обрабатывать в Spark или запрашивать через T-SQL.

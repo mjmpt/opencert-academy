@@ -93,6 +93,7 @@ certs:
   - { id: ms-sc500, short: "Cloud & AI Security Eng.", vendor: Microsoft, code: SC-500, name: "Cloud and AI Security Engineer Associate", level: 2, domains: [security, ai], exam: sc-500, next: [ms-sc100], url: "https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/" }
   - { id: ms-ab900, vendor: Microsoft, code: AB-900, name: "Copilot and Agent Administration Fundamentals", level: 1, domains: [ai, security, business], exam: ab-900, url: "https://learn.microsoft.com/en-us/credentials/certifications/copilot-and-agent-administration-fundamentals/" }
   - { id: ms-pl900, vendor: Microsoft, code: PL-900, name: "Power Platform Fundamentals", level: 1, domains: [business, development], exam: pl-900, url: "https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/" }
+  - { id: ms-dp900, vendor: Microsoft, code: DP-900, name: "Azure Data Fundamentals", level: 1, domains: [cloud, ai], exam: dp-900, url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/" }
   - { id: ms-pl300, short: "Power BI Data Analyst", vendor: Microsoft, code: PL-300, name: "Power BI Data Analyst Associate", level: 2, domains: [ai], exam: pl-300, url: "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/" }
 
   # AWS (foundational, associate, professional, specialty)

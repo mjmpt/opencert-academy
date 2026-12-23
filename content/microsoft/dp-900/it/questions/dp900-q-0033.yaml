@@ -1,0 +1,20 @@
+id: dp900-q-0033
+exam: dp-900
+lang: it
+scenario: Una società finanziaria deve conservare per sette anni archivi di audit fiscali in Blob Storage al costo di archiviazione più basso possibile. Le richieste sono rare e il personale può attendere diverse ore per rendere di nuovo disponibili i file online.
+question: Quale livello di accesso e quale durata minima di archiviazione soddisfano questo requisito di conservazione a lungo termine?
+options:
+- id: a
+  text: Livello Cool con letture online e minimo di 30 giorni.
+- id: b
+  text: Livello Cold con letture online e minimo di 90 giorni.
+- id: c
+  text: Livello Archive con archiviazione offline e minimo di 180 giorni.
+- id: d
+  text: Livello Hot con letture immediate e nessun minimo di conservazione.
+explanation:
+  correct: Il livello Archive è offline ed è progettato per dati consultati raramente con tempi di accesso flessibili, dell’ordine delle ore. La durata minima consigliata di archiviazione è 180 giorni.
+  wrong:
+    a: Il livello Cool resta online per letture immediate e ha costi di archiviazione superiori a Cold o Archive.
+    b: Il livello Cold resta online per un recupero rapido e costa più del livello Archive.
+    d: Il livello Hot ha il costo di archiviazione più alto ed è destinato ai carichi di lavoro attivi, non agli archivi normativi settennali.

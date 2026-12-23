@@ -1,0 +1,16 @@
+id: dp900-q-0024
+exam: dp-900
+lang: es
+scenario: "Una aplicación ejecuta el mismo cálculo de descuento en varios pasos y actualiza el estado del pedido cada vez que un cliente finaliza la compra. El equipo quiere guardar esa lógica SQL reutilizable en el motor y llamarla por nombre con parámetros."
+question: "¿Qué objeto relacional está diseñado para esta lógica reutilizable en el servidor?"
+options:
+  - { id: a, text: "Un índice agrupado ordenado por la hora de finalización de compra." }
+  - { id: b, text: "Un procedimiento almacenado que acepta parámetros de entrada." }
+  - { id: c, text: "Un gráfico de solo lectura fijado a un dashboard." }
+  - { id: d, text: "Una clave externa que vincula pedidos con filas de productos." }
+explanation:
+  correct: "Un procedimiento almacenado encapsula instrucciones SQL reutilizables dentro de la base y puede aceptar parámetros para realizar cálculos y actualizaciones de forma coherente."
+  wrong:
+    a: "Un índice acelera búsquedas y ordenaciones, no ejecuta lógica empresarial de varios pasos."
+    c: "Un gráfico de dashboard presenta datos agregados y no ejecuta actualizaciones transaccionales de compra."
+    d: "Una clave externa aplica integridad referencial entre tablas, no encapsula código de procedimiento."

@@ -1,0 +1,20 @@
+id: dp900-q-0042
+exam: dp-900
+lang: id
+scenario: Tim Data Engineering di Microsoft Fabric menginginkan satu salinan data di OneLake. Engineer memprosesnya dengan notebook Apache Spark, sementara analis mengueri tabel Delta yang sama persis dengan T-SQL di editor hanya-baca, serta memakai shortcut ke sumber eksternal.
+question: Item Fabric mana yang menyediakan pemrosesan Spark dan endpoint analitik SQL atas satu salinan Delta Lake?
+options:
+- id: a
+  text: Lakehouse di Microsoft Fabric.
+- id: b
+  text: Kontainer Azure Table Storage.
+- id: c
+  text: Grup consumer Event Hubs.
+- id: d
+  text: Ekspor PDF statis Power BI.
+explanation:
+  correct: Lakehouse Fabric menyimpan data satu kali dalam format Delta Lake, mendukung Apache Spark dan endpoint analitik T-SQL hanya-baca, serta menggunakan shortcut OneLake untuk mengakses data eksternal tanpa duplikasi.
+  wrong:
+    b: Azure Table Storage menyimpan entitas NoSQL kunci-atribut sederhana tanpa Spark atau endpoint SQL Lakehouse Delta.
+    c: Grup consumer Event Hubs melacak pembaca streaming, bukan menyimpan tabel Delta analitik.
+    d: Ekspor PDF statis tidak dapat diproses dengan Spark atau dikueri dengan T-SQL.

@@ -1,0 +1,16 @@
+id: dp900-q-0045
+exam: dp-900
+lang: pt-br
+scenario: "Uma concessionária calcula as faturas mensais dos clientes a cada 30 dias, usando os totais finais dos medidores. Ao mesmo tempo, um centro de operações de rede monitora picos de tensão em milissegundos após cada leitura do sensor."
+question: "Qual afirmação diferencia corretamente os dois modos de processamento?"
+options:
+  - { id: a, text: "O faturamento usa processamento em lote; a detecção de picos usa processamento em fluxo." }
+  - { id: b, text: "O faturamento usa processamento em fluxo; a detecção de picos usa processamento em lote." }
+  - { id: c, text: "As duas cargas são processos offline de recuperação de arquivos." }
+  - { id: d, text: "As duas cargas exigem pagamentos OLTP de cartão estritamente normalizados." }
+explanation:
+  correct: "O processamento em lote reúne e processa grupos de registros históricos em uma agenda, como faturas mensais. O processamento em fluxo analisa dados contínuos em movimento conforme chegam, como picos de tensão."
+  wrong:
+    b: "Essa opção inverte as definições de processamento em lote agendado e processamento contínuo em tempo real."
+    c: "A recuperação de arquivos de um arquivo morto restaura blobs frios de armazenamento offline. Ela não calcula faturas nem gera alertas de rede ao vivo."
+    d: "Nem o faturamento mensal de serviços públicos nem os alertas de picos dos sensores em tempo real são cargas OLTP de pagamento com cartão."

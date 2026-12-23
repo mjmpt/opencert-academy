@@ -1,0 +1,20 @@
+id: dp900-q-0034
+exam: dp-900
+lang: ja
+scenario: 在庫アプリには、各項目を一意のキーで識別でき、属性を柔軟に追加できる単純なデバイス構成レコード向けの低コスト NoSQL ストレージが必要です。複雑なテーブル結合や複数リージョンへのグローバル書き込みは必要ありません。
+question: このスキーマレスなキーと属性のワークロードに適した Azure Storage サービスはどれですか。
+options:
+- id: a
+  text: Linux から NFS でマウントする Azure Files。
+- id: b
+  text: Business Critical の Azure SQL Managed Instance。
+- id: c
+  text: ストリーミング動画用に構成した Azure Blob Storage。
+- id: d
+  text: スキーマレス NoSQL データ向けの Azure Table storage。
+explanation:
+  correct: Azure Table storage は、リレーショナル結合を必要としない柔軟なレコード向けに、スキーマレスなキーと属性の構造で構造化 NoSQL エンティティを保存します。
+  wrong:
+    a: Azure Files は OS から利用するファイル共有を提供します。構造化されたキーと属性のレコード用ではありません。
+    b: Azure SQL Managed Instance は、トランザクション結合や高機能なリレーショナル ワークロード向けの SQL Server PaaS です。
+    c: Azure Blob Storage は非構造化オブジェクトを保存します。クエリ可能なキーと属性の NoSQL 行用ではありません。

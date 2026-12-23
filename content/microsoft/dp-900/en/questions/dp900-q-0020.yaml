@@ -1,0 +1,35 @@
+id: dp900-q-0020
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An inventory team migrates spreadsheets into a relational database. They need an identifier column in the Products table that uniquely identifies every product row without allowing duplicate or null entries."
+question: "Which relational constraint enforces this unique row identifier?"
+options:
+  - { id: a, text: "A non-unique descriptive label column." }
+  - { id: b, text: "A primary key defined on the Products table." }
+  - { id: c, text: "A read-only report slicer created in Power BI." }
+  - { id: d, text: "A denormalized text comment copied across orders." }
+answer: [b]
+explanation:
+  correct: "A primary key uniquely identifies each row in a relational table and prevents duplicate or missing key values."
+  wrong:
+    a: "Descriptive labels can repeat across different products and do not enforce row uniqueness."
+    c: "A Power BI slicer filters report visuals and does not enforce integrity inside database tables."
+    d: "Free-form text comments cannot act as reliable unique row identifiers."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/
+    title: "Explore fundamental relational data concepts (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Identify characteristics of relational data"]
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Identify features of relational data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

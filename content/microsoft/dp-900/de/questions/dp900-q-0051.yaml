@@ -1,0 +1,30 @@
+id: dp900-q-0051
+exam: dp-900
+lang: de
+scenario: >
+  Ein BI-Entwickler entwirft ein Power BI-Sternschema für einen globalen Einzelhändler.
+  Verkaufsaufträge enthalten verkaufte Mengen sowie Datums-, Produkt- und Kundenschlüssel.
+  Eine separate Tabelle beschreibt Produktnamen, Marken und Kategorien.
+question: Wie sollten diese beiden Tabellen im Sternschema klassifiziert werden?
+options:
+  - id: a
+    text: Die Verkaufsaufträge sind eine Dimensionstabelle, und die Produkte sind eine Faktentabelle.
+  - id: b
+    text: Die Verkaufsaufträge sind eine Faktentabelle, und die Produkte sind eine Dimensionstabelle.
+  - id: c
+    text: Beide Tabellen sind unstrukturierte Blobprotokolle ohne Beziehungen.
+  - id: d
+    text: Beide Tabellen sind Offline-Archivdateien außerhalb des Datenmodells.
+explanation:
+  correct: >
+    Faktentabellen erfassen numerische Beobachtungen und Ereignisse, wie Verkaufsaufträge
+    und Mengen, sowie Dimensionsschlüssel. Dimensionstabellen beschreiben Geschäftsobjekte,
+    wie Produkte, Namen, Marken und Kategorien.
+  wrong:
+    a: Diese Zuordnung vertauscht die Definitionen von Fakt- und Dimensionstabellen im Sternschema.
+    c: >
+      Sternschemata modellieren strukturierte Analysetabellen, die über
+      1:n-Beziehungen verknüpft sind.
+    d: >
+      Power BI-Semantikmodelle fragen Fakt- und Dimensionstabellen aktiv ab. Sie schließen
+      sie nicht als Archive aus.

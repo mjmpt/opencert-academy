@@ -1,0 +1,16 @@
+id: dp900-q-0048
+exam: dp-900
+lang: ar
+scenario: "يحتاج المهندسون في Microsoft Fabric Real-Time Intelligence إلى الاستعلام تفاعليا عن سجلات البث كثيرة الحجم وأحداث السلاسل الزمنية باستخدام Kusto Query Language (KQL)، وإطلاق تنبيهات آلية عند تجاوز الحدود."
+question: "أي زوج من إمكانات Fabric يعالج استعلامات KQL وإجراءات التنبيه في الوقت الفعلي؟"
+options:
+  - { id: a, text: "Azure Files لتخزين KQL وQueues لإنشاء لوحات المعلومات." }
+  - { id: b, text: "مستوى OneLake Cold للسجلات وجداول Excel المحورية للتنبيهات." }
+  - { id: c, text: "SQL Server Agent لسجلات KQL ومشاركات SMB للمشغلات." }
+  - { id: d, text: "Eventhouse لتحليلات KQL وActivator لقواعد التنبيه." }
+explanation:
+  correct: "يخزن Eventhouse في Fabric Real-Time Intelligence الأحداث المتدفقة ويستعلم عنها باستخدام KQL أو T-SQL، بينما يراقب Activator الشروط ويطلق التنبيهات وسير العمل آليا."
+  wrong:
+    a: "تعد Azure Files وQueues خدمتي تخزين في Azure، لا أداتي تحليلات أو تنبيه في Fabric Real-Time Intelligence."
+    b: "لا ينفذ تخزين الكائنات الباردة وجداول البيانات اليدوية استعلامات KQL مباشرة أو مشغلات أحداث آلية."
+    c: "يجدول SQL Server Agent وظائف SQL Server، وتحتفظ مشاركات SMB بالملفات، ولا يشغل أي منهما قواعد KQL في Fabric."

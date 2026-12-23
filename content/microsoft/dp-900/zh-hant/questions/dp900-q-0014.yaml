@@ -1,0 +1,21 @@
+id: dp900-q-0014
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  資料平台團隊執行每晚管道，將零售交易從 Azure SQL Database 複製到一個以事實表和維度表建模的 PB 級分析倉庫。
+question: 哪一組屬性正確區分了來源系統和目標倉庫？
+options:
+- id: a
+  text: 來源系統以歷史多維資料立方體讀取為主，目標系統以單行寫入為主。
+- id: b
+  text: 來源系統處理頻繁的小型更新，目標系統處理大型讀取密集型聚合。
+- id: c
+  text: 來源系統儲存讀取時架構 Blob，目標系統儲存低延遲購物車。
+- id: d
+  text: 來源系統避免 ACID 交易，目標系統要求毫秒級逐行編輯。
+explanation:
+  correct: 交易型來源系統透過 ACID 語義處理頻繁的小型寫入和更新，OLAP 倉庫則儲存歷史資料以支援大型讀取密集型聚合。
+  wrong:
+    a: 這顛倒了交易型 OLTP 來源系統和分析型 OLAP 倉庫的作用。
+    c: Azure SQL Database 是結構化關係型 OLTP 資料庫，並非原始的讀取時架構 Blob。倉庫也不承載即時購物車。
+    d: OLTP 資料庫依靠 ACID 交易保持一致性，而倉庫側重批量載入和分析讀取，不側重逐行編輯。

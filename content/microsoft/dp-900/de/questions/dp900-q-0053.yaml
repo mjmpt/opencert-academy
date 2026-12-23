@@ -1,0 +1,32 @@
+id: dp900-q-0053
+exam: dp-900
+lang: de
+scenario: >
+  Ein Finanzvorstand möchte darstellen, wie sich der Jahresanfangsgewinn schrittweise durch
+  Gewinne aus Produktlinien sowie Fracht-, Steuer- und Garantiekosten zum abschließenden
+  Nettogewinn verändert.
+question: Welche Power BI-Visualisierung zeigt eine laufende Summe positiver und negativer Änderungen bis zum Endwert?
+options:
+  - id: a
+    text: Ein Wasserfalldiagramm mit schrittweisen Zu- und Abnahmen.
+  - id: b
+    text: Ein Streudiagramm mit Paaren nicht zusammengehöriger Zahlenkoordinaten.
+  - id: c
+    text: Eine Karte, die nur den abschließenden Nettogewinn anzeigt.
+  - id: d
+    text: Eine Karte, die Länder nach Anzahl regionaler Filialen einfärbt.
+explanation:
+  correct: >
+    Wasserfalldiagramme zeigen eine laufende Summe, während positive und negative Werte
+    hinzugefügt oder abgezogen werden. Sie eignen sich für Gewinnbrücken und
+    Abweichungserläuterungen.
+  wrong:
+    b: >
+      Streudiagramme zeigen Korrelationen und Gruppen zwischen zwei numerischen Variablen,
+      keine Brücke mit laufender Summe.
+    c: >
+      Eine Karte zeigt einen einzigen zusammengefassten Wert und schlüsselt positive und
+      negative Einflussfaktoren nicht auf.
+    d: >
+      Kartenvisualisierungen zeigen geografische Verteilungen statt aufeinanderfolgender
+      finanzieller Änderungen.

@@ -1,0 +1,20 @@
+id: dp900-q-0054
+exam: dp-900
+lang: id
+scenario: Analis membuka laporan Power BI yang satu tabelnya dibagi menjadi sub-tabel pencarian ternormalisasi (Product, Subcategory, dan Category). Pengguna ingin mengetahui faktor yang paling memengaruhi churn pelanggan sambil menelusuri level bertingkat.
+question: Kombinasi istilah desain model dan visual Power BI mana yang sesuai dengan skenario tersebut?
+options:
+- id: a
+  text: Model Eventstream dengan visual tabel statis yang menampilkan GUID mentah.
+- id: b
+  text: Ekspor CSV datar dengan visual gauge yang menampilkan satu angka target.
+- id: c
+  text: Aliran Kafka langsung dengan bagan garis yang menyembunyikan nama kategori.
+- id: d
+  text: Struktur skema snowflake yang dipasangkan dengan visual key influencers.
+explanation:
+  correct: Rantai dimensi bertingkat yang ternormalisasi menyerupai skema snowflake, sedangkan visual key influencers mengidentifikasi faktor utama yang berkontribusi pada hasil seperti churn.
+  wrong:
+    a: Eventstream menerima data streaming dan tabel GUID mentah tidak menganalisis pendorong churn.
+    b: Gauge melacak kemajuan menuju satu target, bukan mengidentifikasi faktor di berbagai kategori.
+    c: Aliran Kafka merupakan sumber ingestsi dan menyembunyikan nama kategori menghilangkan konteks untuk menjelaskan churn.

@@ -1,0 +1,31 @@
+id: dp900-q-0042
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A data engineering team in Microsoft Fabric wants one copy of data in OneLake that engineers process with Apache Spark notebooks while analysts query the exact same Delta tables with T-SQL in a read-only editor, plus shortcuts to external sources."
+question: "Which Fabric item provides both Spark processing and a SQL analytics endpoint over one Delta Lake copy?"
+options:
+  - { id: a, text: "A Lakehouse in Microsoft Fabric." }
+  - { id: b, text: "An Azure Table storage container." }
+  - { id: c, text: "An Event Hubs consumer group." }
+  - { id: d, text: "A Power BI static PDF export." }
+answer: [a]
+explanation:
+  correct: "A Fabric lakehouse stores data once in Delta Lake format, supports Apache Spark and a read-only T-SQL SQL analytics endpoint, and uses OneLake shortcuts to access external data without duplication."
+  wrong:
+    b: "Azure Table storage stores simple key-attribute NoSQL entities without Spark or Delta Lakehouse SQL endpoints."
+    c: "An Event Hubs consumer group tracks streaming readers rather than storing analytical Delta tables."
+    d: "A static PDF export cannot be processed with Spark or queried with T-SQL."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+    title: "What is a lakehouse in Microsoft Fabric? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Apache Spark", "SQL analytics endpoint", "shortcuts", "OneLake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

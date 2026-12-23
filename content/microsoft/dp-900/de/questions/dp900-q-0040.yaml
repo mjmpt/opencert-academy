@@ -1,0 +1,32 @@
+id: dp900-q-0040
+exam: dp-900
+lang: de
+scenario: >
+  Ein Logistikunternehmen kopiert zuerst CSV- und JSON-Rohdaten aus zwölf Quelldatenbanken
+  in ein Cloud-Lakehouse. Anschließend bereinigt und formt die Compute-Engine der Zielplattform
+  die Daten zu kuratierten Tabellen um.
+question: Worin unterscheidet sich ELT in dieser Pipeline von herkömmlichem ETL?
+options:
+  - id: a
+    text: ELT macht das Laden von Daten überflüssig, indem Quelldaten direkt auf Laptops abgefragt werden.
+  - id: b
+    text: ELT transformiert Daten nach dem Laden im Zielspeicher.
+  - id: c
+    text: ELT verarbeitet nur unstrukturierte Videos und keine Tabellenextrakte.
+  - id: d
+    text: ELT führt alle Verknüpfungen manuell in Tabellenkalkulationsmakros auf dem Desktop aus.
+explanation:
+  correct: >
+    In einer ELT-Pipeline (Extract, Load, Transform) werden Rohdaten zuerst in den
+    Zieldatenspeicher geladen. Anschließend werden sie mit dessen Compute-Ressourcen statt
+    auf einem separaten Stagingserver transformiert.
+  wrong:
+    a: >
+      ELT lädt die aus der Quelle extrahierten Daten in die Zielplattform, bevor sie
+      transformiert werden.
+    c: >
+      ELT verarbeitet strukturierte, semi-strukturierte und unstrukturierte Datensätze in
+      Warehouses und Data Lakes.
+    d: >
+      ELT automatisiert skalierbare Cloudtransformationen, statt manuelle Makros in
+      Tabellenkalkulationen zu verwenden.

@@ -1,0 +1,21 @@
+id: dp900-q-0033
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一家金融公司必須將稅務審計檔案儲存在 Blob Storage 中七年，並盡量降低儲存價格。檔案很少請求，工作人員可以等待數小時將檔案還原為線上狀態。
+question: 此長期封存需求適用哪種存取層和最短儲存期限？
+options:
+- id: a
+  text: 可線上讀取且最短 30 天的 Cool 層
+- id: b
+  text: 可線上讀取且最短 90 天的 Cold 層
+- id: c
+  text: 離線儲存且最短 180 天的 Archive 層
+- id: d
+  text: 可即時讀取且沒有保留期限的 Hot 層
+explanation:
+  correct: Archive 層是面向很少存取資料的離線層，延遲可按小時計，建議最短儲存時間為 180 天。
+  wrong:
+    a: Cool 層保持線上並支援即時讀取，儲存成本高於 Cold 或 Archive。
+    b: Cold 層保持線上並支援快速檢索，儲存成本高於 Archive。
+    d: Hot 層儲存成本最高，面向活動工作負載，不適合儲存七年的合規檔案。

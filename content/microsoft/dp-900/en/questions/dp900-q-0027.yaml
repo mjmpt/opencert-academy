@@ -1,0 +1,31 @@
+id: dp900-q-0027
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A development team runs a web portal on PostgreSQL today and plans to move to Azure. They want a fully managed open-source database with configurable server parameters, stop-and-start cost controls, and zone-redundant high availability."
+question: "Which Azure service satisfies these requirements?"
+options:
+  - { id: a, text: "Azure SQL Database elastic pool." }
+  - { id: b, text: "Azure Database for PostgreSQL flexible server." }
+  - { id: c, text: "Azure Stream Analytics streaming job." }
+  - { id: d, text: "Azure Cosmos DB for Apache Gremlin." }
+answer: [b]
+explanation:
+  correct: "Azure Database for PostgreSQL flexible server is a fully managed open-source PostgreSQL service offering configuration control, stop/start cost optimization, and zone-redundant high availability."
+  wrong:
+    a: "Azure SQL Database runs the Microsoft SQL Server engine rather than PostgreSQL."
+    c: "Azure Stream Analytics processes real-time event streams rather than serving as a managed PostgreSQL database."
+    d: "Azure Cosmos DB for Apache Gremlin models graph data rather than relational PostgreSQL workloads."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/postgresql/overview
+    title: "What is Azure Database for PostgreSQL flexible server? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Azure Database for PostgreSQL flexible server", "stop and start", "availability zones"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,20 @@
+id: dp900-q-0033
+exam: dp-900
+lang: id
+scenario: Perusahaan keuangan harus menyimpan arsip audit pajak di Blob Storage selama tujuh tahun dengan harga penyimpanan serendah mungkin. Permintaan jarang terjadi dan staf dapat menunggu beberapa jam hingga berkas dipulihkan ke status online.
+question: Tingkat akses dan durasi penyimpanan minimum apa yang sesuai untuk kebutuhan arsip jangka panjang ini?
+options:
+- id: a
+  text: Tingkat Cool dengan pembacaan online dan minimum 30 hari.
+- id: b
+  text: Tingkat Cold dengan pembacaan online dan minimum 90 hari.
+- id: c
+  text: Tingkat Archive dengan penyimpanan offline dan minimum 180 hari.
+- id: d
+  text: Tingkat Hot dengan pembacaan seketika dan tanpa minimum retensi.
+explanation:
+  correct: Tingkat Archive adalah tingkat offline untuk data yang jarang diakses dan dapat menoleransi latensi dalam hitungan jam. Durasi penyimpanan minimum yang disarankan adalah 180 hari.
+  wrong:
+    a: Tingkat Cool tetap online untuk pembacaan langsung dan biaya penyimpanannya lebih tinggi daripada Cold atau Archive.
+    b: Tingkat Cold tetap online untuk pengambilan cepat dan biaya penyimpanannya lebih tinggi daripada Archive.
+    d: Tingkat Hot memiliki biaya penyimpanan tertinggi dan ditujukan bagi beban aktif, bukan arsip kepatuhan selama tujuh tahun.

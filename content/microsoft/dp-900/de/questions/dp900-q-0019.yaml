@@ -1,0 +1,33 @@
+id: dp900-q-0019
+exam: dp-900
+lang: de
+scenario: >
+  Bei einer Störung nach einem Launch werden Schreibvorgänge für Bestellungen in Azure
+  SQL Database wegen fehlender Berechtigungen nach einer Schemaänderung angehalten.
+  Nächtliche ETL-Aufträge laden Verkaufsdateien nicht in OneLake, und das Verkaufsdashboard
+  der Führungsebene zeigt veraltete Zahlen.
+question: Welche Aufgabenverteilung ordnet jedes Problem der hauptsächlich zuständigen Datenrolle korrekt zu?
+options:
+  - id: a
+    text: DBA korrigiert das Dashboarddiagramm, Analyst stellt Berechtigungen wieder her, Engineer aktualisiert SQL-Sicherungen.
+  - id: b
+    text: Engineer verwaltet SQL-Sicherungen, DBA gestaltet Dashboardvisualisierungen, Analyst repariert ETL-Pipelines.
+  - id: c
+    text: DBA behebt SQL-Berechtigungen, Engineer repariert OneLake-ETL, Analyst überprüft das Dashboard.
+  - id: d
+    text: Analyst behebt SQL-Berechtigungen, Engineer gestaltet Dashboarddiagramme, DBA repariert OneLake-ETL.
+explanation:
+  correct: >
+    Datenbankadministratoren verwalten Datenbankzugriffe und Berechtigungen. Data Engineers
+    warten Erfassungs- und ETL-Pipelines nach OneLake. Datenanalysten prüfen Analysemodelle
+    und Dashboards.
+  wrong:
+    a: >
+      Berechtigungen einem Analysten und Dashboarddiagramme einem DBA zuzuweisen vertauscht
+      die Kernaufgaben dieser Rollen.
+    b: >
+      SQL-Sicherungen gehören zum DBA, ETL-Pipelines zum Data Engineer und
+      Dashboardvisualisierungen zum Datenanalysten.
+    d: >
+      Im Vergleich zu den üblichen Zuständigkeiten eines Datenteams ist jede Aufgabe der
+      falschen Rolle zugewiesen.

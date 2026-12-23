@@ -1,0 +1,16 @@
+id: dp900-q-0028
+exam: dp-900
+lang: es
+scenario: "Una empresa de medios migra una aplicación local MySQL Community Edition compatible con las versiones 8.0 y 8.4. Operaciones requiere ventanas de mantenimiento programadas, revisiones automáticas y restauración a un momento dado hasta 35 días."
+question: "¿Qué servicio de base de datos Azure administrado ofrece estas funciones de MySQL?"
+options:
+  - { id: a, text: "Nivel crítico para el negocio de Azure SQL Managed Instance." }
+  - { id: b, text: "Servidor PostgreSQL de Azure de nivel burstable." }
+  - { id: c, text: "Azure Blob Storage configurado en la capa Cool." }
+  - { id: d, text: "Azure Database for MySQL flexible server." }
+explanation:
+  correct: "Azure Database for MySQL flexible server se basa en MySQL Community Edition, incluidas las versiones 5.7, 8.0 y 8.4, y ofrece mantenimiento programado, revisiones automáticas y restauración a un momento dado hasta 35 días."
+  wrong:
+    a: "Azure SQL Managed Instance usa el motor SQL Server, no MySQL Community Edition."
+    b: "PostgreSQL flexible server ejecuta PostgreSQL, no MySQL."
+    c: "Azure Blob Storage guarda objetos no estructurados y no ejecuta consultas MySQL ni restauraciones de base de datos a un momento dado."

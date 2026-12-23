@@ -1,0 +1,32 @@
+id: dp900-q-0032
+exam: dp-900
+lang: de
+scenario: >
+  Ein Betriebsteam speichert regulatorische PDF-Berichte in Azure Blob Storage. Nach 30
+  Tagen werden die Dateien selten gelesen. Bei einem Audit müssen sie schnell abrufbar sein
+  und vor der Archivierung mindestens 90 Tage kostengünstig gespeichert werden.
+question: Welche Online-Zugriffsebene von Azure Blob Storage eignet sich für selten abgerufene Daten mit einer empfohlenen Mindestdauer von 90 Tagen?
+options:
+  - id: a
+    text: Cold für seltene Zugriffe mit schnellem Abruf.
+  - id: b
+    text: Hot für häufige aktive Lese- und Schreibzugriffe.
+  - id: c
+    text: Cool mit einer Mindestdauer von 30 Tagen.
+  - id: d
+    text: Archive mit Offline-Reaktivierung, die Stunden dauert.
+explanation:
+  correct: >
+    Cold ist eine Online-Zugriffsebene für selten abgerufene Daten, die dennoch schnell
+    abrufbar sein müssen. Die Speicherkosten sind niedriger als bei Cool; die empfohlene
+    Mindestdauer beträgt 90 Tage.
+  wrong:
+    b: >
+      Hot hat die höchsten Speicherkosten und ist für häufig gelesene oder geänderte Blobs
+      vorgesehen.
+    c: >
+      Cool ist für selten abgerufene Daten mit einer Mindestdauer von 30 Tagen gedacht,
+      nicht für seltenen Zugriff über eine empfohlene Dauer von 90 Tagen.
+    d: >
+      Archive ist offline. Die Reaktivierung dauert Stunden, und die Mindestdauer beträgt
+      180 Tage.

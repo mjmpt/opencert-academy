@@ -1,0 +1,20 @@
+id: dp900-q-0021
+exam: dp-900
+lang: it
+scenario: Il database dell'help desk registra l'e-mail, il numero di telefono e l'indirizzo aziendale di ogni cliente nella tabella Tickets. Quando un'azienda si trasferisce, il personale deve modificare centinaia di righe storiche dei ticket.
+question: Perché il team dovrebbe applicare la normalizzazione e spostare gli attributi Customer in una tabella correlata separata?
+options:
+- id: a
+  text: Eliminare i dati ridondanti e mantenere coerenti gli aggiornamenti in un unico punto.
+- id: b
+  text: Archiviare registrazioni audio non strutturate nella tabella Tickets.
+- id: c
+  text: Aumentare la duplicazione dei file affinché ogni query eviti i join tra tabelle.
+- id: d
+  text: Eliminare le chiavi primarie per consentire valori arbitrari nelle righe.
+explanation:
+  correct: La normalizzazione organizza i dati relazionali in tabelle separate e correlate per ridurre al minimo la duplicazione e prevenire aggiornamenti incoerenti tra le righe.
+  wrong:
+    b: La normalizzazione struttura gli attributi relazionali tra tabelle; non serve ad archiviare file audio.
+    c: Ridurre la duplicazione richiede l’impiego di join tra tabelle correlate nelle query. Questo è uno dei compromessi fondamentali della normalizzazione.
+    d: Gli schemi relazionali normalizzati si basano su chiavi e relazioni per collegare correttamente le tabelle.

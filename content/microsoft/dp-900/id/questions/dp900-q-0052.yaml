@@ -1,0 +1,20 @@
+id: dp900-q-0052
+exam: dp-900
+lang: id
+scenario: Kontroler keuangan meminta satu bagan Power BI untuk menunjukkan pergerakan pendapatan bulanan selama 24 bulan terakhir agar pimpinan dapat melihat puncak musiman dan tren berkelanjutan.
+question: Visual Power BI mana yang paling menonjolkan tren berkelanjutan dari waktu ke waktu?
+options:
+- id: a
+  text: Bagan funnel yang menunjukkan tahap pipeline berurutan.
+- id: b
+  text: Treemap yang menunjukkan persegi panjang hierarkis bertingkat.
+- id: c
+  text: Bagan garis yang memetakan nilai sepanjang waktu berkelanjutan.
+- id: d
+  text: Slicer yang menyediakan tombol filter halaman interaktif.
+explanation:
+  correct: Bagan garis menonjolkan bentuk umum nilai sepanjang waktu dan paling sesuai untuk data kontinu guna menunjukkan tren serta pola musiman.
+  wrong:
+    a: Bagan funnel menampilkan tahap proses berurutan seperti pipeline konversi penjualan, bukan tren kontinu 24 bulan.
+    b: Treemap menunjukkan proporsi hierarkis sebagai persegi panjang bertingkat, bukan sumbu waktu berkelanjutan.
+    d: Slicer menyediakan kontrol filter di kanvas, bukan memetakan pendapatan dari waktu ke waktu.

@@ -1,0 +1,32 @@
+id: dp900-q-0022
+exam: dp-900
+lang: de
+scenario: >
+  Ein Juniorentwickler muss eine neue Tabelle Invoices anlegen, eine Testrechnung einfügen
+  und anschließend den Zugriff eines Auftragnehmerkontos auf eine relationale Datenbank
+  entziehen.
+question: Welche Gruppe von SQL-Anweisungskategorien passt der Reihe nach zu diesen drei Aufgaben?
+options:
+  - id: a
+    text: DML zum Erstellen der Tabelle, DCL zum Einfügen der Zeile, DDL zum Entziehen des Zugriffs.
+  - id: b
+    text: DCL zum Erstellen der Tabelle, DDL zum Einfügen der Zeile, DML zum Entziehen des Zugriffs.
+  - id: c
+    text: DDL zum Erstellen der Tabelle, DML zum Einfügen der Zeile, DCL zum Entziehen des Zugriffs.
+  - id: d
+    text: DML zum Erstellen der Tabelle, DDL zum Einfügen der Zeile, DML zum Entziehen des Zugriffs.
+explanation:
+  correct: >
+    Data Definition Language (DDL) definiert Objekte wie Tabellen (CREATE), Data
+    Manipulation Language (DML) ändert Zeilen (INSERT), und Data Control Language (DCL)
+    verwaltet Berechtigungen (REVOKE).
+  wrong:
+    a: >
+      DML bearbeitet Zeilendaten statt Tabellendefinitionen. DCL steuert Sicherheitsrechte,
+      nicht das Einfügen von Zeilen.
+    b: >
+      DDL definiert Schemaobjekte und DCL verwaltet Berechtigungen. Daher sind alle drei
+      Zuordnungen in der falschen Reihenfolge.
+    d: >
+      Das Erstellen von Tabellen gehört zu DDL und der Entzug von Berechtigungen zu DCL,
+      nicht zu DML.

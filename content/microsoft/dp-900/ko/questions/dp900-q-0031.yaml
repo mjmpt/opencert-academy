@@ -1,0 +1,20 @@
+id: dp900-q-0031
+exam: dp-900
+lang: ko
+scenario: Windows, Linux, macOS 워크스테이션을 사용하는 하이브리드 엔지니어링 팀은 같은 프로젝트 공유 폴더를 동시에 마운트해야 합니다. 또한 온프레미스 Windows Server 캐시를 클라우드와 동기화해야 합니다.
+question: 이 관리형 공유 파일 시스템을 제공하는 Azure Storage 서비스는 무엇입니까?
+options:
+- id: a
+  text: 스키마리스 엔터티를 사용하는 Azure Table storage
+- id: b
+  text: SMB와 Azure File Sync를 사용하는 Azure Files
+- id: c
+  text: Archive 계층으로 설정된 Azure Blob Storage
+- id: d
+  text: Apache Gremlin API를 사용하는 Azure Cosmos DB
+explanation:
+  correct: Azure Files는 Windows, Linux, macOS에서 SMB로 또는 NFS로 동시에 접근할 수 있는 완전 관리형 클라우드 파일 공유를 제공합니다. 하이브리드 캐시에는 Azure File Sync를 통합합니다.
+  wrong:
+    a: Azure Table storage는 NoSQL 엔터티를 저장하며 마운트 가능한 공유 폴더는 아닙니다.
+    c: Archive 계층 Blob은 오프라인 개체 스토리지입니다. 여러 OS가 동시에 마운트하는 파일 공유로 쓸 수 없습니다.
+    d: Azure Cosmos DB for Apache Gremlin은 그래프 데이터베이스이지 파일 공유 서비스가 아닙니다.

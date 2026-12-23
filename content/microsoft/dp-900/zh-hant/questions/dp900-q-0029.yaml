@@ -1,0 +1,21 @@
+id: dp900-q-0029
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一家企業希望將多個相互依賴的本機 SQL Server 資料庫直接移轉到 PaaS 選項。該選項需要保持廣泛的 SQL Server 執行個體相容性，同時不必管理底層來賓作業系統。
+question: 在 Azure SQL 產品系列中，哪項服務介於單一資料庫 PaaS 和基於 VM 的 IaaS 之間，適合此移轉？
+options:
+- id: a
+  text: Azure SQL Managed Instance
+- id: b
+  text: Azure Database for MySQL flexible server
+- id: c
+  text: Azure Virtual Machines 上的 SQL Server
+- id: d
+  text: Azure Event Hubs Kafka 端點
+explanation:
+  correct: Azure SQL Managed Instance 提供受控 PaaS 體驗，並具備較高的 SQL Server 執行個體級相容性，可降低移轉難度，同時免除作業系統管理。
+  wrong:
+    b: MySQL flexible server 面向開源 MySQL 工作負載，不是 SQL Server 移轉。
+    c: Azure VM 上的 SQL Server 屬於 IaaS，團隊仍需管理來賓作業系統和修補。
+    d: Azure Event Hubs 是流式引入平台，不是關係資料庫服務。

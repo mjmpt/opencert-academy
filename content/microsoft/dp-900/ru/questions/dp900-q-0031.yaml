@@ -1,0 +1,20 @@
+id: dp900-q-0031
+exam: dp-900
+lang: ru
+scenario: Гибридная инженерная команда использует рабочие станции Windows, Linux и macOS. Всем нужно одновременно подключаться к одной общей папке проекта, а кеш на локальном Windows Server должен синхронизироваться с облаком.
+question: Какая служба Azure Storage предоставляет управляемые общие файловые системы для этой задачи?
+options:
+- id: a
+  text: Azure Table storage с сущностями без схемы.
+- id: b
+  text: Azure Files с SMB и Azure File Sync.
+- id: c
+  text: Azure Blob Storage на уровне Archive.
+- id: d
+  text: Azure Cosmos DB с API Apache Gremlin.
+explanation:
+  correct: Azure Files предоставляет полностью управляемые облачные файловые ресурсы, доступные одновременно по SMB в Windows, Linux и macOS или по NFS. Служба интегрируется с Azure File Sync для гибридного кеширования.
+  wrong:
+    a: Azure Table storage хранит сущности NoSQL, а не подключаемые общие папки.
+    c: Blob уровня Archive это автономное объектное хранилище. Его нельзя напрямую подключить как общую файловую систему для нескольких ОС.
+    d: Azure Cosmos DB for Apache Gremlin является графовой базой данных, а не службой общих файлов.

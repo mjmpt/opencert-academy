@@ -1,0 +1,27 @@
+id: dp900-q-0026
+exam: dp-900
+lang: fr
+scenario: Un système ERP de fabrication ancien utilise SQL Server sur site et exige un contrôle du système
+  d’exploitation, des pilotes tiers personnalisés et le choix précis des périodes de maintenance des mises
+  à jour lors d’une migration sans modification majeure.
+question: Quelle option de déploiement Azure SQL offre un contrôle complet du système d’exploitation et
+  du moteur de base de données ?
+options:
+- id: a
+  text: Le niveau de calcul serverless d’Azure SQL Database.
+- id: b
+  text: Azure Cosmos DB avec l’API NoSQL.
+- id: c
+  text: SQL Server sur Azure Virtual Machines (IaaS).
+- id: d
+  text: Azure Data Lake Storage avec des listes de contrôle d’accès POSIX.
+explanation:
+  correct: SQL Server sur Azure Virtual Machines s’exécute en IaaS et offre un contrôle complet du système
+    d’exploitation, des paramètres du moteur, des modèles de récupération et des calendriers de maintenance.
+  wrong:
+    a: Azure SQL Database est un service PaaS qui fait abstraction du système d’exploitation sous-jacent
+      et du contrôle des correctifs.
+    b: Azure Cosmos DB est une plateforme NoSQL gérée, pas une instance SQL Server avec contrôle du système
+      d’exploitation.
+    d: Azure Data Lake Storage stocke des objets pour l’analytique et n’exécute pas les charges de travail
+      ERP SQL Server.

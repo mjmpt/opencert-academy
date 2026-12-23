@@ -1,0 +1,20 @@
+id: dp900-q-0001
+exam: dp-900
+lang: id
+scenario: Tim keuangan ritel menyimpan header faktur dalam tabel. Setiap baris menggunakan kolom, tipe data, dan batas panjang yang sama persis.
+question: Kategori representasi data apa yang menggambarkan tabel faktur tersebut?
+options:
+- id: a
+  text: Data semi-terstruktur dengan tag kunci-nilai bertingkat.
+- id: b
+  text: Data terstruktur dengan skema tabel yang tetap.
+- id: c
+  text: Data tidak terstruktur yang disimpan sebagai objek biner mentah.
+- id: d
+  text: Data streaming yang direkam tanpa nama kolom.
+explanation:
+  correct: Data terstruktur disusun dalam baris dan kolom yang mengikuti skema tetap dengan tipe data tertentu, seperti tabel faktur relasional.
+  wrong:
+    a: Data semi-terstruktur menggunakan tag atau bidang bertingkat yang mendeskripsikan dirinya sendiri, bukan kolom tetap yang identik di setiap baris.
+    c: Data tidak terstruktur mencakup berkas seperti gambar, audio, dan video yang tidak memiliki skema tabel atau kolom seragam.
+    d: Streaming menjelaskan cara data tiba dari waktu ke waktu, bukan struktur baris dan kolom tetap pada tabel faktur.

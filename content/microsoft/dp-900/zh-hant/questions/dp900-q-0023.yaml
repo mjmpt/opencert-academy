@@ -1,0 +1,21 @@
+id: dp900-q-0023
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  合規團隊希望分析人員查詢員工入職日期和部門名稱，但不直接授予其讀取基礎 Employees 表中工資列的權限。團隊還希望按 DepartmentID 頻繁查找時速度更快。
+question: 哪一對資料庫物件可以同時滿足這兩個要求？
+options:
+- id: a
+  text: 用於加密的預存程序和用於刪除工資的觸發器
+- id: b
+  text: 外部 Blob 容器和定期匯出的平面 CSV 檔案
+- id: c
+  text: 主鍵約束和重複的暫存資料庫
+- id: d
+  text: 僅公開允許列的視圖，以及 DepartmentID 上的索引
+explanation:
+  correct: 視圖充當虛擬表，只公開已批准的列。索引則可加快按 DepartmentID 篩選或聯接時的資料檢索。
+  wrong:
+    a: 刪除工資資料的觸發器會破壞業務記錄，預存程序也不是專門用於加密的物件。
+    b: 將 CSV 匯出到 Blob 儲存會繞過關係型存取控制，也不會加快基礎表查詢。
+    c: 主鍵只在自身表中強制執行唯一性，並不隱藏列。複製資料庫會增加管理風險。

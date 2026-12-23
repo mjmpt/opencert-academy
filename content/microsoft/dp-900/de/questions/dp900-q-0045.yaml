@@ -1,0 +1,32 @@
+id: dp900-q-0045
+exam: dp-900
+lang: de
+scenario: >
+  Ein Versorgungsunternehmen berechnet Kundenrechnungen einmal alle 30 Tage anhand der
+  abgeschlossenen Zählerstände. Gleichzeitig überwacht eine Netzleitstelle Spannungsspitzen
+  wenige Millisekunden nach jedem Sensorwert.
+question: Welche Aussage unterscheidet die beiden Verarbeitungsmodi korrekt?
+options:
+  - id: a
+    text: Die Rechnungsstellung ist Batchverarbeitung; die Erkennung von Spannungsspitzen ist Streaming.
+  - id: b
+    text: Die Rechnungsstellung ist Streaming; die Erkennung von Spannungsspitzen ist Batchverarbeitung.
+  - id: c
+    text: Beide Workloads sind Offline-Reaktivierungen von Archivdaten.
+  - id: d
+    text: Beide Workloads erfordern strikt normalisierte OLTP-Kartenzahlungen.
+explanation:
+  correct: >
+    Batchverarbeitung sammelt und verarbeitet Gruppen historischer Datensätze nach einem
+    Zeitplan, wie bei Monatsrechnungen. Streaming verarbeitet fortlaufend eintreffende
+    Datenereignisse, wie Spannungsspitzen.
+  wrong:
+    b: >
+      Diese Zuordnung vertauscht geplante Batchverarbeitung und kontinuierliches
+      Echtzeitstreaming.
+    c: >
+      Bei einer Archivreaktivierung werden kalte Blobs aus Offline-Speicher wiederhergestellt,
+      nicht Rechnungen berechnet oder Live-Netzalarme erzeugt.
+    d: >
+      Weder monatliche Versorgerrechnungen noch Echtzeitalarme von Sensoren sind ein
+      OLTP-Workload für Kartenzahlungen.

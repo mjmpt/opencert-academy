@@ -1,0 +1,20 @@
+id: dp900-q-0046
+exam: dp-900
+lang: ja
+scenario: コネクテッド カーのプラットフォームは、すでに Apache Kafka プロトコルを使うプロデューサーから、毎秒数百万件のテレメトリ イベントを低遅延で取り込む必要があります。Kafka クラスターの管理は避けたいと考えています。
+question: Kafka との互換性を標準で備え、高スループットのイベント取り込みをマネージドで提供する Azure サービスはどれですか。
+options:
+- id: a
+  text: Azure Database for PostgreSQL flexible server。
+- id: b
+  text: SMB ハイブリッド同期を使う Azure Files。
+- id: c
+  text: ストリーミング プラットフォームの Azure Event Hubs。
+- id: d
+  text: キーと属性のサービスである Azure Table storage。
+explanation:
+  correct: Azure Event Hubs は完全マネージドのリアルタイム ストリーミング プラットフォームです。毎秒数百万件のイベントを取り込み、クラスター管理の負担なしに Apache Kafka 互換性を標準で提供します。
+  wrong:
+    a: PostgreSQL flexible server はリレーショナル データベースです。Kafka 互換の高スループット イベント ブローカーではありません。
+    b: Azure Files は共有ファイル システムを提供します。継続的なイベント ストリームを取り込むサービスではありません。
+    d: Azure Table storage は NoSQL エンティティを保存します。毎秒数百万件の Kafka テレメトリ メッセージを取り込むものではありません。

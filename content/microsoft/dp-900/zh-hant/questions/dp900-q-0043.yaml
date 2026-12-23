@@ -1,0 +1,21 @@
+id: dp900-q-0043
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一個組織希望使用整合雲儲存和安全的開放分析平台，讓資料工程師和資料科學家透過 Apache Spark、Python、Scala 和 SQL 在 Delta Lake 上執行分析和機器學習作業。
+question: 哪項 Azure 服務專為這種 Apache Spark 和 lakehouse 工作流程建置？
+options:
+- id: a
+  text: Azure SQL Database 無伺服器層
+- id: b
+  text: Azure Storage Explorer 桌面應用
+- id: c
+  text: Azure Databricks Data + AI Platform
+- id: d
+  text: 帶 NFS 掛載點的 Azure Files
+explanation:
+  correct: Azure Databricks 是基於 Apache Spark 和 Delta Lake 建置的統一開放分析平台，可大規模支援 SQL、Python、Scala、資料工程和機器學習工作負載。
+  wrong:
+    a: Azure SQL Database 是受控關係型 SQL Server 資料庫，不是分散式 Apache Spark 平台。
+    b: Azure Storage Explorer 是用於瀏覽儲存帳戶的用戶端工具，不是 Spark 和機器學習計算平台。
+    d: Azure Files 提供共用檔案儲存，不包含 Spark 叢集或 Delta Lake 分析引擎。

@@ -1,0 +1,16 @@
+id: dp900-q-0005
+exam: dp-900
+lang: pt-br
+scenario: "Uma pessoa responsável por auditoria analisa uma área de data lake com exportações de folha de pagamento em CSV, logs de telemetria em JSON e contratos de fornecedores em PDF. A conformidade exige classificar cada ativo pelo tipo de representação de dados."
+question: "Qual classificação corresponde corretamente aos três tipos de ativos?"
+options:
+  - { id: a, text: "CSV é não estruturado, JSON é estruturado e PDF é semiestruturado." }
+  - { id: b, text: "CSV é estruturado, JSON é semiestruturado e PDF é não estruturado." }
+  - { id: c, text: "CSV é semiestruturado, JSON é não estruturado e PDF é estruturado." }
+  - { id: d, text: "CSV é estruturado, JSON é estruturado e PDF é semiestruturado." }
+explanation:
+  correct: "Uma exportação CSV tabular com colunas fixas representa dados estruturados. Logs JSON com chaves aninhadas são semiestruturados. Contratos PDF com layout livre são não estruturados."
+  wrong:
+    a: "As três categorias estão trocadas. CSV segue linhas e colunas, JSON usa chaves descritivas e PDF guarda conteúdo documental de formato livre."
+    c: "Documentos PDF não impõem um esquema tabular, e JSON tem campos nomeados explícitos em vez de conteúdo binário sem estrutura."
+    d: "JSON permite campos aninhados flexíveis, em vez de um esquema relacional fixo. Contratos PDF são geralmente tratados como dados não estruturados."

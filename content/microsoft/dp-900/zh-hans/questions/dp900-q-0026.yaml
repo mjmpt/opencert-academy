@@ -1,0 +1,21 @@
+id: dp900-q-0026
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  一套旧版制造 ERP 在本地 SQL Server 上运行。迁移到 Azure 时需要操作系统级控制、自定义第三方驱动程序，并精确控制系统更新维护时段。
+question: 哪种 Azure SQL 部署选项可以完全控制操作系统和数据库引擎？
+options:
+- id: a
+  text: Azure SQL Database 无服务器计算层
+- id: b
+  text: 使用 NoSQL API 的 Azure Cosmos DB
+- id: c
+  text: Azure Virtual Machines 上的 SQL Server (IaaS)
+- id: d
+  text: 带 POSIX ACL 的 Azure Data Lake Storage
+explanation:
+  correct: Azure Virtual Machines 上的 SQL Server 以 IaaS 方式运行，可完全控制操作系统、数据库引擎设置、恢复模型和维护计划。
+  wrong:
+    a: Azure SQL Database 属于 PaaS，底层操作系统和修补控制由服务抽象，不再由租户管理。
+    b: Azure Cosmos DB 是托管 NoSQL 平台，不是具有操作系统级控制的 SQL Server。
+    d: Azure Data Lake Storage 保存用于分析的对象文件，不运行 SQL Server ERP 工作负载。

@@ -1,0 +1,20 @@
+id: dp900-q-0036
+exam: dp-900
+lang: it
+scenario: Un team che rileva frodi modella account, dispositivi, commercianti e indirizzi IP condivisi come vertici e archi connessi, così gli investigatori possono attraversare in tempo reale percorsi di relazione con più passaggi.
+question: Quale API di Azure Cosmos DB è progettata specificamente per modelli di dati a grafo?
+options:
+- id: a
+  text: Azure Cosmos DB for Apache Gremlin.
+- id: b
+  text: Azure Cosmos DB for Apache Cassandra.
+- id: c
+  text: Azure Cosmos DB for Table.
+- id: d
+  text: Azure Cosmos DB for MongoDB.
+explanation:
+  correct: Azure Cosmos DB for Apache Gremlin supporta carichi di lavoro a grafo composti da vertici e archi per esplorare relazioni.
+  wrong:
+    b: L’API Apache Cassandra è destinata ai modelli di dati a colonne larghe, non all’esplorazione di grafi.
+    c: L’API Table è destinata a entità di chiavi e attributi compatibili con gli SDK di Azure Table Storage.
+    d: L’API MongoDB è destinata ai documenti JSON/BSON per applicazioni compatibili con MongoDB.

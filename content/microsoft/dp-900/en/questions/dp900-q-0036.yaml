@@ -1,0 +1,35 @@
+id: dp900-q-0036
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fraud-detection team models accounts, devices, merchants, and shared IP addresses as connected vertices and edges so investigators can traverse multi-hop relationship paths in real time."
+question: "Which Azure Cosmos DB API is specifically designed for graph data models?"
+options:
+  - { id: a, text: "Azure Cosmos DB for Apache Gremlin." }
+  - { id: b, text: "Azure Cosmos DB for Apache Cassandra." }
+  - { id: c, text: "Azure Cosmos DB for Table." }
+  - { id: d, text: "Azure Cosmos DB for MongoDB." }
+answer: [a]
+explanation:
+  correct: "Azure Cosmos DB for Apache Gremlin supports graph workloads made of vertices and edges for relationship-centric traversals."
+  wrong:
+    b: "Apache Cassandra API targets wide column-family data models rather than graph traversals."
+    c: "Table API targets key-value attribute entities compatible with Azure Table storage SDKs."
+    d: "MongoDB API targets JSON/BSON document workloads for MongoDB-compatible applications."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cosmos-db/gremlin/overview
+    title: "What is Azure Cosmos DB for Apache Gremlin? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Azure Cosmos DB for Apache Gremlin"]
+  - url: https://learn.microsoft.com/en-us/azure/cosmos-db/overview
+    title: "Azure Cosmos DB overview (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Apache Gremlin"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

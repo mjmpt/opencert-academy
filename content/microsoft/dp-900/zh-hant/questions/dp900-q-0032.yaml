@@ -1,0 +1,21 @@
+id: dp900-q-0032
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  維運團隊將監管 PDF 報告儲存在 Azure Blob Storage 中。30 天後很少讀取這些檔案，但審計時需要快速檢索，並且封存之前至少要以經濟方式儲存 90 天。
+question: 哪種 Azure Blob Storage 線上存取層適合較少存取但需要快速檢索的資料，並具有 90 天的最短建議保留期？
+options:
+- id: a
+  text: 適合很少存取且檢索較快的 Cold 層
+- id: b
+  text: 適合頻繁讀寫的 Hot 層
+- id: c
+  text: 最短持續時間為 30 天的 Cool 層
+- id: d
+  text: 需要數小時離線解除凍結的 Archive 層
+explanation:
+  correct: Cold 層是面向較少存取資料的線上層，資料仍可快速檢索。與 Cool 層相比，其儲存成本較低，建議最短保留時間為 90 天。
+  wrong:
+    b: Hot 層儲存成本最高，適用於頻繁存取或修改的 Blob。
+    c: Cool 層面向不常存取的資料，最短持續時間為 30 天，而不是針對很少存取資料的 90 天。
+    d: Archive 層處於離線狀態，需要以小時計的解除凍結延遲，最短持續時間為 180 天。

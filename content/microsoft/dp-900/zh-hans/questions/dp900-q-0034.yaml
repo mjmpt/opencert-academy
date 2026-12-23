@@ -1,0 +1,21 @@
+id: dp900-q-0034
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  某库存应用需要低成本 NoSQL 存储，用于保存简单的设备配置记录。每项记录具有唯一键和灵活属性，不需要复杂表联接或全球多区域写入。
+question: 哪种 Azure Storage 服务适合此无架构键属性工作负载？
+options:
+- id: a
+  text: 使用 Linux NFS 装载目标的 Azure Files
+- id: b
+  text: 业务关键层 Azure SQL Managed Instance
+- id: c
+  text: 配置为流式视频存储的 Azure Blob Storage
+- id: d
+  text: 用于无架构 NoSQL 数据的 Azure Table Storage
+explanation:
+  correct: Azure Table Storage 以无架构键属性模型保存结构化 NoSQL 实体，适合灵活记录且不需要关系联接的场景。
+  wrong:
+    a: Azure Files 为操作系统提供文件共享，不保存结构化键属性记录。
+    b: Azure SQL Managed Instance 是功能完整的关系型 SQL Server PaaS 服务，适用于事务联接和成本较高的工作负载。
+    c: Azure Blob Storage 保存非结构化对象，不保存可查询的键属性 NoSQL 行。

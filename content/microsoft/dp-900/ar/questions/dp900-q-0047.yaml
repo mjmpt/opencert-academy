@@ -1,0 +1,16 @@
+id: dp900-q-0047
+exam: dp-900
+lang: ar
+scenario: "يتلقى فريق عمليات تدفقات مستمرة لسلوك النقر والقياس عن بعد من Event Hubs وIoT Hub. ويريد اكتشاف الأنماط باستعلامات متواصلة قائمة على SQL وإرسال النتائج المحولة إلى Azure SQL Database وBlob Storage."
+question: "أي خدمة مدارة في Azure تعمل محركا لمعالجة التدفق باستخدام SQL في هذا الخط؟"
+options:
+  - { id: a, text: "مشغل جدول شهري في Azure Data Factory." }
+  - { id: b, text: "محرك المعالجة Azure Stream Analytics." }
+  - { id: c, text: "مستوى الوصول Cold في Azure Blob Storage." }
+  - { id: d, text: "Azure Database for MySQL Community Edition." }
+explanation:
+  correct: "تستعلم Azure Stream Analytics عن مدخلات البث مثل Event Hubs وIoT Hub باستخدام لغة قائمة على SQL، ويمكنها كتابة النتائج إلى Azure SQL Database وBlob Storage."
+  wrong:
+    a: "يبدأ مشغل Data Factory الشهري دفعة مجدولة. يحتاج الفريق إلى معالجة مستمرة للأحداث عند وصولها."
+    c: "يحتفظ مستوى Cold في Blob Storage بالملفات نادرة الوصول، ولا يشغل استعلامات SQL على تدفقات الأحداث المباشرة."
+    d: "MySQL قاعدة بيانات علائقية، لا محرك مستمر لمعالجة التدفق."

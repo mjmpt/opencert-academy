@@ -1,0 +1,30 @@
+id: dp900-q-0024
+exam: dp-900
+lang: de
+scenario: >
+  Eine Anwendung führt bei jedem Bezahlvorgang dieselbe mehrstufige Rabattberechnung und
+  Aktualisierung des Bestellstatus aus. Datenbankentwickler möchten die wiederverwendbare
+  SQL-Logik in der Datenbank-Engine speichern und mit Parametern über ihren Namen aufrufen.
+question: Welches relationale Datenbankobjekt ist für diese wiederverwendbare serverseitige Logik vorgesehen?
+options:
+  - id: a
+    text: Ein gruppierter Index, der nach dem Zeitstempel des Bezahlvorgangs sortiert ist.
+  - id: b
+    text: Eine gespeicherte Prozedur mit Eingabeparametern.
+  - id: c
+    text: Ein schreibgeschütztes Diagramm, das an ein Dashboard angeheftet ist.
+  - id: d
+    text: Ein Fremdschlüssel, der Bestellungen mit Produktzeilen verknüpft.
+explanation:
+  correct: >
+    Eine gespeicherte Prozedur kapselt wiederverwendbare SQL-Anweisungen in der Datenbank
+    und kann Parameter annehmen, um Berechnungen und Aktualisierungen konsistent auszuführen.
+  wrong:
+    a: >
+      Ein Index beschleunigt Suchen und Sortieren. Er führt keine mehrstufige Geschäftslogik aus.
+    c: >
+      Ein Dashboardvisual zeigt aggregierte Daten an und kann keine transaktionalen
+      Aktualisierungen beim Bezahlvorgang ausführen.
+    d: >
+      Ein Fremdschlüssel erzwingt referenzielle Integrität zwischen Tabellen, statt
+      prozeduralen Code zu kapseln.

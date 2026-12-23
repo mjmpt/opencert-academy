@@ -1,0 +1,16 @@
+id: dp900-q-0028
+exam: dp-900
+lang: ar
+scenario: "ترحل شركة وسائط تطبيقا محليا على MySQL Community Edition يدعم الإصدارين 8.0 و8.4. وتتطلب العمليات نوافذ صيانة مجدولة وتصحيحا آليا واستعادة إلى نقطة زمنية تصل إلى 35 يوما."
+question: "أي خدمة قاعدة بيانات مدارة في Azure توفر ميزات MySQL هذه؟"
+options:
+  - { id: a, text: "فئة الأعمال الحرجة في Azure SQL Managed Instance." }
+  - { id: b, text: "خادم Azure Database for PostgreSQL من الفئة القابلة للزيادة." }
+  - { id: c, text: "Azure Blob Storage مضبوط على مستوى الوصول Cool." }
+  - { id: d, text: "Azure Database for MySQL flexible server." }
+explanation:
+  correct: "تعتمد Azure Database for MySQL flexible server على MySQL Community Edition، بما في ذلك الإصدارات 5.7 و8.0 و8.4، وتوفر نوافذ صيانة مجدولة وتصحيحا آليا واستعادة إلى نقطة زمنية تصل إلى 35 يوما."
+  wrong:
+    a: "تستخدم Azure SQL Managed Instance محرك SQL Server لا MySQL Community Edition."
+    b: "يشغل PostgreSQL flexible server محرك PostgreSQL لا MySQL."
+    c: "يخزن Azure Blob Storage كائنات غير منظمة، ولا ينفذ استعلامات MySQL أو استعادة قاعدة بيانات إلى نقطة زمنية."

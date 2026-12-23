@@ -1,0 +1,32 @@
+id: dp900-q-0005
+exam: dp-900
+lang: de
+scenario: >
+  Eine Auditorin prüft eine Data-Lake-Zone mit CSV-Gehaltsdaten, JSON-Telemetrieprotokollen
+  und PDF-Lieferantenverträgen. Die Compliance verlangt, dass jedes Asset nach seiner
+  Datendarstellung klassifiziert wird.
+question: Welche Klassifizierung ordnet alle drei Asset-Typen korrekt zu?
+options:
+  - id: a
+    text: CSV ist unstrukturiert, JSON ist strukturiert und PDF ist semi-strukturiert.
+  - id: b
+    text: CSV ist strukturiert, JSON ist semi-strukturiert und PDF ist unstrukturiert.
+  - id: c
+    text: CSV ist semi-strukturiert, JSON ist unstrukturiert und PDF ist strukturiert.
+  - id: d
+    text: CSV ist strukturiert, JSON ist strukturiert und PDF ist semi-strukturiert.
+explanation:
+  correct: >
+    Ein tabellarischer CSV-Export mit festen Spalten stellt strukturierte Daten dar.
+    JSON-Protokolle mit verschachtelten Schlüsseln sind semi-strukturiert, und PDF-Verträge
+    mit freier Gestaltung sind unstrukturiert.
+  wrong:
+    a: >
+      Diese Zuordnung vertauscht alle drei Kategorien: CSV verwendet Zeilen und Spalten,
+      JSON selbsterklärende Schlüssel und PDF freie Dokumentinhalte.
+    c: >
+      PDF-Dokumente erzwingen kein tabellarisches Schema. JSON enthält explizite benannte
+      Felder und keine unstrukturierten Binärinhalte.
+    d: >
+      JSON erlaubt flexible verschachtelte Felder statt eines streng festen relationalen
+      Schemas. PDF-Verträge gelten normalerweise als unstrukturiert.

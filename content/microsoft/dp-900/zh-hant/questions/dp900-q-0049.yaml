@@ -1,0 +1,21 @@
+id: dp900-q-0049
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一位資料架構師在評審初級工程師提交的即時欺詐檢測管道設計時，比較 Azure Event Hubs 和 Azure Stream Analytics。
+question: Event Hubs 和 Stream Analytics 的主要架構區別是甚麼？
+options:
+- id: a
+  text: Event Hubs 引入並緩衝資料流，Stream Analytics 查詢並轉換資料流。
+- id: b
+  text: Event Hubs 建置 Power BI 星型架構，Stream Analytics 取代 Blob Storage。
+- id: c
+  text: Event Hubs 執行批處理 T-SQL 備份，Stream Analytics 受控關係型 MySQL 表。
+- id: d
+  text: Event Hubs 建立離線 Archive 檔案，Stream Analytics 取代 Azure AD 登入。
+explanation:
+  correct: Event Hubs 是資料引入平台，用於接收並緩衝每秒數百萬條流事件。Stream Analytics 是處理引擎，用於分析模式並轉換正在流動的事件。
+  wrong:
+    b: 兩項服務都不會建置 Power BI 星型架構，也不會直接取代 Blob Storage 物件保留。
+    c: Event Hubs 不管理 T-SQL 備份，Stream Analytics 也不受控關係型 MySQL 資料庫。
+    d: Archive 檔案和身份登入服務的用途分別屬於儲存和安全，與這裡的流處理職責無關。

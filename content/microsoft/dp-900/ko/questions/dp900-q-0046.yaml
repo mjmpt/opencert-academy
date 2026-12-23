@@ -1,0 +1,20 @@
+id: dp900-q-0046
+exam: dp-900
+lang: ko
+scenario: 커넥티드 차량 플랫폼은 이미 Apache Kafka 프로토콜을 사용하는 생산자에서 초당 수백만 건의 텔레메트리 이벤트를 낮은 지연으로 수집해야 합니다. Kafka 클러스터 관리는 원하지 않습니다.
+question: Kafka 호환성이 내장되어 있고 대용량 이벤트 수집을 관리형으로 제공하는 Azure 서비스는 무엇입니까?
+options:
+- id: a
+  text: Azure Database for PostgreSQL flexible server
+- id: b
+  text: SMB 하이브리드 동기화가 있는 Azure Files
+- id: c
+  text: 스트리밍 플랫폼 Azure Event Hubs
+- id: d
+  text: 키-속성 서비스 Azure Table storage
+explanation:
+  correct: Azure Event Hubs는 완전 관리형 실시간 스트리밍 플랫폼입니다. 클러스터 관리 부담 없이 초당 수백만 이벤트를 수집하고 Apache Kafka 호환성을 기본 제공할 수 있습니다.
+  wrong:
+    a: PostgreSQL flexible server는 관계형 데이터베이스이지 Kafka 호환 대용량 이벤트 브로커가 아닙니다.
+    b: Azure Files는 공유 파일 시스템을 제공하며 지속적인 이벤트 스트림을 수집하지 않습니다.
+    d: Azure Table storage는 NoSQL 엔터티를 저장하며 초당 수백만 Kafka 텔레메트리 메시지를 수집하지 않습니다.

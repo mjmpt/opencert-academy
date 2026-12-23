@@ -1,0 +1,21 @@
+id: dp900-q-0050
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一位銷售分析師需要連接公司資料來源、使用 Power Query 清理列、設計資料模型，並在 Windows 電腦上製作多頁報告，然後發佈報告供同事在瀏覽器中查看。
+question: 應使用哪個 Power BI 組件來創作和發佈這些報告？
+options:
+- id: a
+  text: Azure Stream Analytics 查詢編輯器
+- id: b
+  text: Power BI Mobile 手機查看應用
+- id: c
+  text: Azure Storage Explorer Blob 瀏覽器
+- id: d
+  text: Power BI Desktop 創作應用
+explanation:
+  correct: Power BI Desktop 是報告創作工具，可用於連接資料、使用 Power Query 轉換源資料、建模關係並將報告發佈到 Power BI 服務。
+  wrong:
+    a: Stream Analytics 用於分析即時事件流，不用於創作多頁 BI 報告。
+    b: Power BI Mobile 主要用於在移動設備上查看和互動已發佈的報告。
+    c: Azure Storage Explorer 用於管理雲儲存檔案，不用於製作 Power BI 報告。

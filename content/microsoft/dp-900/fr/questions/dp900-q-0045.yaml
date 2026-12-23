@@ -1,0 +1,27 @@
+id: dp900-q-0045
+exam: dp-900
+lang: fr
+scenario: Une compagnie d’électricité calcule les factures mensuelles des clients une fois tous les 30
+  jours à partir des relevés de compteurs finalisés, tandis qu’un centre de conduite du réseau surveille
+  les pics de tension quelques millisecondes après chaque relevé de capteur.
+question: Quelle affirmation distingue correctement les deux modes de traitement ?
+options:
+- id: a
+  text: La facturation est un traitement par lots ; la détection des pics est un traitement en continu.
+- id: b
+  text: La facturation est un traitement en continu ; la détection des pics est un traitement par lots.
+- id: c
+  text: Les deux charges sont des processus de réhydratation d’archives hors ligne.
+- id: d
+  text: Les deux charges exigent des paiements par carte OLTP strictement normalisés.
+explanation:
+  correct: Le traitement par lots collecte et traite des groupes d’enregistrements historiques selon un
+    calendrier, comme les factures mensuelles. Le traitement en continu analyse des données en mouvement
+    à mesure que les événements arrivent, comme les pics de tension.
+  wrong:
+    b: Cette réponse inverse les définitions du traitement par lots planifié et du streaming continu en
+      temps réel.
+    c: La réhydratation d’archives restaure des objets blob froids depuis un stockage hors ligne ; elle
+      ne calcule pas les factures ni les alertes réseau en direct.
+    d: Ni la facturation mensuelle d’électricité ni les alertes de pics des capteurs en temps réel ne
+      sont une charge OLTP de paiement par carte.

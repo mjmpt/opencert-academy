@@ -1,0 +1,35 @@
+id: dp900-q-0004
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team ingests XML purchase orders into a staging zone. Each order includes different numbers of line items and optional tax-exemption attributes."
+question: "Why is XML classified as semi-structured data rather than strictly structured data?"
+options:
+  - { id: a, text: "It stores only encrypted binary arrays without readable text." }
+  - { id: b, text: "It prevents any application from parsing individual field names." }
+  - { id: c, text: "It carries tags describing hierarchy while allowing varying attributes." }
+  - { id: d, text: "It requires an OLAP cube before records can be saved to disk." }
+answer: [c]
+explanation:
+  correct: "XML uses markup tags to describe field names and nesting, yet individual documents can include optional attributes or repeating elements instead of a rigid table row shape."
+  wrong:
+    a: "XML is text-based markup, not opaque encrypted binary data."
+    b: "XML tags explicitly allow parsers to locate and read individual field names and nested elements."
+    d: "OLAP cubes serve analytical querying and are unrelated to saving or classifying XML documents."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake
+    title: "Introduction to Azure data lakes (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["semistructured data like JSON, XML"]
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Describe the features of semi-structured data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

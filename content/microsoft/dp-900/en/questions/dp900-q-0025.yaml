@@ -1,0 +1,31 @@
+id: dp900-q-0025
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A software startup builds a brand-new cloud web application in Azure. The team wants a fully managed relational SQL Server engine option (PaaS) with automated patching and minimal infrastructure management."
+question: "Which member of the Azure SQL family best fits a modern cloud-native application?"
+options:
+  - { id: a, text: "Azure SQL Database configured as a PaaS offering." }
+  - { id: b, text: "SQL Server installed manually on an Azure VM." }
+  - { id: c, text: "Azure Table storage using schemaless entity rows." }
+  - { id: d, text: "Azure Files hosting shared local MDF attachments." }
+answer: [a]
+explanation:
+  correct: "Azure SQL Database is a managed relational database-as-a-service (PaaS) built on the SQL Server engine and designed for modern cloud applications with low operational overhead."
+  wrong:
+    b: "SQL Server on Azure Virtual Machines is an IaaS deployment that keeps OS and engine maintenance duties with your team."
+    c: "Azure Table storage is a NoSQL key-attribute store rather than a relational SQL Server engine."
+    d: "Azure Files provides SMB and NFS file shares and is not a managed SQL Server database engine service."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview?view=azuresql
+    title: "What is Azure SQL? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Azure SQL Database", "Platform-as-a-Service (PaaS)", "modern cloud applications"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

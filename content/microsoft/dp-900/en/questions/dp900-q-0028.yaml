@@ -1,0 +1,31 @@
+id: dp900-q-0028
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A media company migrates an on-premises MySQL Community Edition application supporting versions 8.0 and 8.4. Operations requires scheduled maintenance windows, automatic patching, and point-in-time restore up to 35 days."
+question: "Which managed Azure database service provides these MySQL features?"
+options:
+  - { id: a, text: "Azure SQL Managed Instance business critical tier." }
+  - { id: b, text: "Azure Database for PostgreSQL burstable server." }
+  - { id: c, text: "Azure Blob Storage configured in Cool access tier." }
+  - { id: d, text: "Azure Database for MySQL flexible server." }
+answer: [d]
+explanation:
+  correct: "Azure Database for MySQL flexible server is based on MySQL Community Edition (including versions 5.7, 8.0, and 8.4) and offers scheduled maintenance windows, automatic patching, and point-in-time restore up to 35 days."
+  wrong:
+    a: "Azure SQL Managed Instance uses the SQL Server engine rather than MySQL Community Edition."
+    b: "PostgreSQL flexible server runs the PostgreSQL engine, not MySQL."
+    c: "Azure Blob Storage stores unstructured objects and does not execute MySQL queries or point-in-time database restores."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/mysql/flexible-server/overview
+    title: "What is Azure Database for MySQL flexible server? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["MySQL Community Edition", "maintenance windows", "35 days"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

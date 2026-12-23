@@ -1,0 +1,31 @@
+id: dp900-q-0019
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a launch incident, order writes stall on Azure SQL Database due to missing permissions after a schema change, nightly ETL jobs fail to land sales files in OneLake, and the leadership sales dashboard shows stale figures."
+question: "Which task assignment correctly maps each incident item to the primary responsible role?"
+options:
+  - { id: a, text: "DBA fixes the dashboard chart; analyst restores permissions; engineer refreshes SQL backups." }
+  - { id: b, text: "Engineer manages SQL backups; DBA formats dashboard visuals; analyst repairs ETL pipelines." }
+  - { id: c, text: "DBA resolves SQL permissions; engineer repairs OneLake ETL; analyst validates the dashboard." }
+  - { id: d, text: "Analyst resolves SQL permissions; engineer formats dashboard charts; DBA repairs OneLake ETL." }
+answer: [c]
+explanation:
+  correct: "Database administrators govern database access and permissions, data engineers maintain ingestion and ETL pipelines to OneLake, and data analysts verify analytical models and dashboards."
+  wrong:
+    a: "Assigning permissions to an analyst and dashboard charts to a DBA swaps core role boundaries."
+    b: "SQL backups belong with the DBA, ETL pipelines with the data engineer, and dashboard visuals with the data analyst."
+    d: "Each task is assigned to the wrong role compared with standard data team responsibilities."
+sources:
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["database administrators", "data engineers", "data analysts"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

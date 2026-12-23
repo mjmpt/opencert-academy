@@ -1,0 +1,16 @@
+id: dp900-q-0007
+exam: dp-900
+lang: pt-br
+scenario: "Uma arquiteta projeta uma solução de backend. Uma equipe guarda pedidos relacionais, outra mantém catálogos de produtos como documentos JSON, e uma terceira armazena sessões em cache como pares de chave e valor."
+question: "Que princípio de arquitetura orienta o uso de repositórios especializados em vez de forçar todas as cargas em um banco?"
+options:
+  - { id: a, text: "Normalização vertical rigorosa em todas as equipes." }
+  - { id: b, text: "Esquema obrigatório na gravação para toda carga." }
+  - { id: c, text: "Persistência poliglota, com cada repositório alinhado ao padrão de acesso." }
+  - { id: d, text: "Armazenamento em um único arquivo para todas as aplicações ativas." }
+explanation:
+  correct: "Persistência poliglota combina vários modelos de armazenamento em uma solução. Cada carga usa o banco ou repositório mais adequado ao formato e ao padrão de acesso dos dados."
+  wrong:
+    a: "Normalização organiza tabelas relacionais para reduzir redundância. Ela não combina cargas relacionais, documentos e cache de sessões em um único mecanismo."
+    b: "O esquema na gravação aplica uma estrutura fixa durante a ingestão, o que não atende a todos os padrões semiestruturados ou de cache."
+    d: "Armazenamento de arquivo atende retenção de dados frios, não pedidos, catálogos e caches de sessões ativos."

@@ -1,0 +1,27 @@
+id: dp900-q-0046
+exam: dp-900
+lang: fr
+scenario: Une plateforme de véhicules connectés doit ingérer à faible latence des millions d’événements
+  de télémétrie par seconde provenant de producteurs qui utilisent déjà le protocole Apache Kafka, sans
+  gérer de clusters Kafka.
+question: Quel service Azure fournit une ingestion d’événements gérée à haut débit avec compatibilité
+  Kafka intégrée ?
+options:
+- id: a
+  text: Azure Database for PostgreSQL flexible server.
+- id: b
+  text: Azure Files avec synchronisation hybride SMB.
+- id: c
+  text: La plateforme de streaming Azure Event Hubs.
+- id: d
+  text: Le service clé-attribut Azure Table Storage.
+explanation:
+  correct: Azure Event Hubs est une plateforme de streaming en temps réel entièrement gérée. Elle ingère
+    des millions d’événements par seconde et assure une compatibilité Apache Kafka intégrée, sans les
+    frais de gestion des clusters.
+  wrong:
+    a: PostgreSQL flexible server est une base relationnelle, pas un courtier d’ingestion à haut débit
+      compatible Kafka.
+    b: Azure Files fournit des systèmes de fichiers partagés, pas une ingestion continue de flux d’événements.
+    d: Azure Table Storage stocke des entités NoSQL, mais n’ingère pas des millions de messages de télémétrie
+      Kafka par seconde.

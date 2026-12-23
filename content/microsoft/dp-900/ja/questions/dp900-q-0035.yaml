@@ -1,0 +1,20 @@
+id: dp900-q-0035
+exam: dp-900
+lang: ja
+scenario: グローバルなゲーム会社が 4 つの Azure リージョンから、プレイヤー プロファイルを ID で読み書きします。ポイント操作の低遅延と、条件を満たす複数リージョン構成での 99.999% の読み取りおよび書き込み可用性 SLA が必要です。
+question: このグローバル分散型の低遅延ワークロード向けに設計された Azure データベース サービスはどれですか。
+options:
+- id: a
+  text: リージョン間で SMB マウントする Azure Files。
+- id: b
+  text: 単一リージョンの Azure Table storage。
+- id: c
+  text: 複数の書き込み可能なリージョンを使う Azure Cosmos DB。
+- id: d
+  text: Azure Data Factory のパイプライン スケジュール サービス。
+explanation:
+  correct: Azure Cosmos DB は複数リージョンへの書き込みをサポートし、条件を満たす構成では読み取りと書き込みに 99.999% の可用性を提供します。直接接続でサポート対象のポイント読み取りと書き込みを行う場合、Microsoft は 10 ミリ秒未満のレイテンシ SLA を規定しています。
+  wrong:
+    a: Azure Files は共有ファイル システム向けです。複数リージョンに分散したマルチライト NoSQL データベースではありません。
+    b: 標準の Azure Table storage は、グローバルな複数リージョンのアクティブ書き込みや Cosmos DB の 99.999% SLA を備えていません。
+    d: Azure Data Factory はデータ パイプラインをオーケストレーションします。ミリ秒単位でゲーム データを読み書きするサービスではありません。

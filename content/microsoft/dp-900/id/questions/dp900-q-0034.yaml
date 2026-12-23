@@ -1,0 +1,20 @@
+id: dp900-q-0034
+exam: dp-900
+lang: id
+scenario: Aplikasi inventaris memerlukan penyimpanan NoSQL berbiaya rendah untuk rekaman konfigurasi perangkat sederhana. Setiap item memiliki kunci unik dan atribut fleksibel tanpa memerlukan join tabel kompleks atau penulisan global multiwilayah.
+question: Layanan Azure Storage mana yang cocok untuk beban kerja kunci-atribut tanpa skema ini?
+options:
+- id: a
+  text: Azure Files dengan target pemasangan NFS Linux.
+- id: b
+  text: Azure SQL Managed Instance tingkat Business Critical.
+- id: c
+  text: Azure Blob Storage yang dikonfigurasi untuk video streaming.
+- id: d
+  text: Azure Table Storage untuk data NoSQL tanpa skema.
+explanation:
+  correct: Azure Table Storage menyimpan entitas NoSQL terstruktur dengan desain kunci/atribut tanpa skema yang cocok untuk rekaman fleksibel tanpa join relasional.
+  wrong:
+    a: Azure Files menyediakan berbagi berkas untuk sistem operasi, bukan rekaman terstruktur kunci/atribut.
+    b: Azure SQL Managed Instance adalah penawaran PaaS SQL Server relasional lengkap untuk join transaksional dan beban kerja berbiaya lebih tinggi.
+    c: Azure Blob Storage menyimpan objek tidak terstruktur, bukan baris NoSQL kunci/atribut yang dapat dikueri.

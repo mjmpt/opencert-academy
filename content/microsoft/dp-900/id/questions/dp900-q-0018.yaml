@@ -1,0 +1,20 @@
+id: dp900-q-0018
+exam: dp-900
+lang: id
+scenario: Direktur pemasaran meminta laporan Power BI interaktif untuk membandingkan churn pelanggan menurut tingkatan langganan, lengkap dengan filter dan grafik yang jelas, menggunakan gudang data terkurasi.
+question: Peran data mana yang paling sesuai untuk mengubah data terkurasi tersebut menjadi laporan visual dan wawasan?
+options:
+- id: a
+  text: Data analyst yang memodelkan metrik dan membuat visualisasi interaktif.
+- id: b
+  text: Data engineer yang menerapkan jaringan virtual untuk node ingestsi.
+- id: c
+  text: Administrator database yang menguji pemulihan database pada titik waktu tertentu.
+- id: d
+  text: Operator penyimpanan yang mengatur masa retensi tingkat arsip.
+explanation:
+  correct: Data analyst memeriksa, memodelkan, dan memvisualisasikan data terkurasi untuk menjawab pertanyaan bisnis melalui laporan dan dashboard.
+  wrong:
+    b: Jaringan untuk infrastruktur ingestsi termasuk tugas rekayasa data dan operasi platform cloud, bukan pembuatan laporan.
+    c: Pengujian pemulihan merupakan tanggung jawab administrasi database operasional.
+    d: Pengaturan tingkat penyimpanan mengelola biaya retensi, bukan pembuatan laporan churn interaktif.

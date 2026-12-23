@@ -1,0 +1,31 @@
+id: dp900-q-0011
+exam: dp-900
+lang: it
+scenario: >
+  Una banca regionale elabora ogni secondo migliaia di pagamenti con carta e trasferimenti
+  tra conti. Ogni transazione deve essere confermata interamente oppure annullata senza
+  lasciare modifiche parziali e con bassa latenza di risposta.
+question: Quale tipo di carico di lavoro dati corrisponde a questo sistema operativo di pagamento?
+options:
+  - id: a
+    text: Report batch sui registri annuali archiviati.
+  - id: b
+    text: Aggiornamento di un cubo OLAP per l'elaborazione analitica online.
+  - id: c
+    text: Carico di lavoro OLTP per l'elaborazione transazionale online.
+  - id: d
+    text: Archiviazione e transcodifica di contenuti multimediali non strutturati.
+explanation:
+  correct: >
+    I sistemi OLTP registrano le interazioni aziendali quotidiane, come pagamenti e ordini,
+    con bassa latenza e garanzie di transazione ACID.
+  wrong:
+    a: >
+      I report batch aggregano istantanee storiche secondo una pianificazione, anziché
+      confermare singoli pagamenti in tempo reale.
+    b: >
+      OLAP gestisce query analitiche complesse e calcoli di tendenza, non la conferma di
+      pagamenti in tempo reale.
+    d: >
+      L'archiviazione multimediale gestisce file binari come audio e video, non transazioni
+      atomiche di registri bancari.

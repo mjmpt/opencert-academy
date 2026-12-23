@@ -1,0 +1,20 @@
+id: dp900-q-0022
+exam: dp-900
+lang: it
+scenario: Un giovane sviluppatore deve creare una nuova tabella Invoices, aggiungere una riga di prova e poi revocare l’accesso di un account di un collaboratore esterno in un database relazionale.
+question: Quale gruppo di categorie di istruzioni SQL corrisponde a queste tre attività, nell’ordine indicato?
+options:
+- id: a
+  text: DML per creare la tabella, DCL per aggiungere la riga, DDL per revocare l’accesso.
+- id: b
+  text: DCL per creare la tabella, DDL per aggiungere la riga, DML per revocare l’accesso.
+- id: c
+  text: DDL per creare la tabella, DML per aggiungere la riga, DCL per revocare l’accesso.
+- id: d
+  text: DML per creare la tabella, DDL per aggiungere la riga, DML per revocare l’accesso.
+explanation:
+  correct: Data Definition Language (DDL) definisce oggetti come le tabelle (CREATE), Data Manipulation Language (DML) modifica le righe (INSERT) e Data Control Language (DCL) gestisce le autorizzazioni (REVOKE).
+  wrong:
+    a: DML modifica i dati delle righe, non le definizioni delle tabelle. DCL controlla le autorizzazioni di sicurezza, non inserisce righe.
+    b: DDL definisce gli oggetti dello schema e DCL gestisce le autorizzazioni. Le tre corrispondenze sono quindi fuori ordine.
+    d: La creazione di tabelle rientra in DDL e la revoca delle autorizzazioni in DCL, non in DML.

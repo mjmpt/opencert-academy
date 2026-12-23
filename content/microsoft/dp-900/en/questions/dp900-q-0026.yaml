@@ -1,0 +1,31 @@
+id: dp900-q-0026
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A legacy manufacturing ERP runs on-premises SQL Server and requires OS-level control, custom third-party drivers, and exact control over when system update maintenance windows run during a lift-and-shift move."
+question: "Which Azure SQL deployment option provides full control over both the operating system and database engine?"
+options:
+  - { id: a, text: "Azure SQL Database serverless compute tier." }
+  - { id: b, text: "Azure Cosmos DB using the NoSQL API." }
+  - { id: c, text: "SQL Server on Azure Virtual Machines (IaaS)." }
+  - { id: d, text: "Azure Data Lake Storage with POSIX ACLs." }
+answer: [c]
+explanation:
+  correct: "SQL Server on Azure Virtual Machines runs as IaaS and gives full control over the OS, database engine settings, recovery models, and maintenance schedules."
+  wrong:
+    a: "Azure SQL Database is PaaS and abstracts the underlying operating system and patching control away from the tenant."
+    b: "Azure Cosmos DB is a managed NoSQL platform rather than SQL Server with OS-level control."
+    d: "Azure Data Lake Storage stores object files for analytics and does not run SQL Server ERP workloads."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview?view=azuresql
+    title: "What is Azure SQL? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["SQL Server on Azure Virtual Machines", "full control over the database engine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

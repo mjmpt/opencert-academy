@@ -1,0 +1,28 @@
+id: dp900-q-0039
+exam: dp-900
+lang: fr
+scenario: Une développeuse IoT a dépassé les capacités d’Azure Table Storage d’origine. L’application
+  exige maintenant une distribution mondiale, des index secondaires automatiques et un mode serverless
+  basé sur la consommation, tout en conservant le kit de développement logiciel Azure Tables unifié.
+question: Quelle voie de migration conserve la compatibilité du kit SDK tout en ajoutant la distribution
+  mondiale et les index secondaires automatiques ?
+options:
+- id: a
+  text: Déplacer les entités de table vers des partages Azure Files SMB.
+- id: b
+  text: Convertir les lignes de table en objets blob Archive hors ligne.
+- id: c
+  text: Migrer vers Azure Cosmos DB pour Table.
+- id: d
+  text: Remplacer les comptes de stockage par Azure Event Hubs.
+explanation:
+  correct: Azure Cosmos DB pour Table partage le kit Azure Tables unifié avec Azure Table Storage tout
+    en ajoutant la distribution mondiale, une disponibilité accrue, des index secondaires automatiques
+    et un mode serverless.
+  wrong:
+    a: Azure Files fournit des partages montés, pas une base de données NoSQL compatible avec le kit Azure
+      Tables.
+    b: Les objets blob Archive sont du stockage d’objets hors ligne et ne servent pas aux requêtes indexées
+      clé-attribut.
+    d: Azure Event Hubs ingère des flux d’événements en temps réel au lieu de stocker des entités de table
+      clé-attribut interrogeables.

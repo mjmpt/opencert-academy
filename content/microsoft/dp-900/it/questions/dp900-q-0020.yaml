@@ -1,0 +1,30 @@
+id: dp900-q-0020
+exam: dp-900
+lang: it
+scenario: >
+  Un team di inventario migra fogli di calcolo in un database relazionale. Nella tabella
+  Products serve una colonna identificativa che distingua in modo univoco ogni riga di
+  prodotto senza consentire valori duplicati o NULL.
+question: Quale vincolo relazionale impone questo identificatore univoco di riga?
+options:
+  - id: a
+    text: Una colonna descrittiva con etichette non univoche.
+  - id: b
+    text: Una chiave primaria definita nella tabella Products.
+  - id: c
+    text: Un filtro di report di sola lettura creato in Power BI.
+  - id: d
+    text: Un commento testuale denormalizzato copiato tra gli ordini.
+explanation:
+  correct: >
+    Una chiave primaria identifica in modo univoco ogni riga di una tabella relazionale e
+    impedisce valori chiave duplicati o mancanti.
+  wrong:
+    a: >
+      Le etichette descrittive possono ripetersi tra prodotti diversi e non impongono
+      l'univocità delle righe.
+    c: >
+      Un filtro di Power BI limita le visualizzazioni del report, ma non impone l'integrità
+      all'interno delle tabelle del database.
+    d: >
+      I commenti in testo libero non sono identificatori univoci affidabili per le righe.

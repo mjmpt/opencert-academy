@@ -1,0 +1,20 @@
+id: dp900-q-0052
+exam: dp-900
+lang: it
+scenario: Un controller finanziario chiede un singolo grafico Power BI che mostri l’andamento dei ricavi mensili negli ultimi 24 mesi, così la dirigenza può individuare picchi stagionali e tendenze continue.
+question: Quale visual di Power BI mette meglio in evidenza le tendenze continue nel tempo?
+options:
+- id: a
+  text: Un grafico a imbuto che mostra le fasi successive di una pipeline.
+- id: b
+  text: Una mappa ad albero che mostra rettangoli gerarchici annidati.
+- id: c
+  text: Un grafico a linee che rappresenta i valori nel tempo continuo.
+- id: d
+  text: Uno slicer con pulsanti interattivi per filtrare la pagina.
+explanation:
+  correct: I grafici a linee evidenziano l’andamento complessivo dei valori nel tempo e sono adatti a dati continui, mettendo in risalto tendenze e modelli stagionali.
+  wrong:
+    a: I grafici a imbuto mostrano fasi successive di un processo, ad esempio un funnel di conversione delle vendite, non tendenze continue su 24 mesi.
+    b: Le mappe ad albero mostrano proporzioni gerarchiche con rettangoli annidati, non un asse temporale continuo.
+    d: Gli slicer forniscono controlli di filtro nell’area di disegno, ma non tracciano l’andamento dei ricavi nel tempo.

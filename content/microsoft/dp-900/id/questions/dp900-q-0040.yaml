@@ -1,0 +1,20 @@
+id: dp900-q-0040
+exam: dp-900
+lang: id
+scenario: Perusahaan logistik menyalin ekstrak CSV dan JSON mentah dari 12 database sumber ke lakehouse cloud terlebih dahulu, lalu menggunakan mesin komputasi platform target untuk membersihkan dan membentuk ulang data menjadi tabel terkurasi.
+question: Apa perbedaan ELT dengan ETL tradisional dalam pipeline ini?
+options:
+- id: a
+  text: ELT menghilangkan pemuatan data dengan mengueri laptop sumber secara langsung.
+- id: b
+  text: ELT mentransformasi data di penyimpanan target setelah data dimuat.
+- id: c
+  text: ELT hanya menerima video tidak terstruktur, bukan ekstrak tabel.
+- id: d
+  text: ELT menjalankan semua join secara manual dalam makro spreadsheet desktop.
+explanation:
+  correct: Dalam pipeline ELT (extract, load, transform), data mentah dimuat ke penyimpanan target terlebih dahulu, lalu transformasi menggunakan komputasi di penyimpanan target, bukan server staging terpisah.
+  wrong:
+    a: ELT memuat data yang diekstrak dari sumber ke platform target sebelum mentransformasikannya.
+    c: ELT menangani set data terstruktur, semi-terstruktur, dan tidak terstruktur di gudang serta data lake.
+    d: ELT mengotomatisasi transformasi cloud yang dapat diskalakan, bukan mengandalkan makro spreadsheet manual.

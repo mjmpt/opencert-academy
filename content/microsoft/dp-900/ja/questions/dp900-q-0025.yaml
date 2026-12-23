@@ -1,0 +1,22 @@
+id: dp900-q-0025
+exam: dp-900
+lang: ja
+scenario: ソフトウェアの新興企業は Azure で新しいクラウド Web アプリケーションを構築します。チームは、修正プログラムが自動適用され、インフラストラクチャ管理を最小限にできる、フル マネージドのリレーショナル
+  SQL Server エンジン（PaaS）を求めています。
+question: 最新のクラウド ネイティブ アプリケーションに最も適した Azure SQL ファミリのメンバーはどれですか。
+options:
+- id: a
+  text: PaaS として構成する Azure SQL Database
+- id: b
+  text: Azure VM に手動でインストールする SQL Server
+- id: c
+  text: スキーマレスなエンティティ行を使う Azure Table Storage
+- id: d
+  text: 共有のローカル MDF 添付ファイルをホストする Azure Files
+explanation:
+  correct: Azure SQL Database は SQL Server エンジンを基盤とする、マネージドなリレーショナル データベース サービス（PaaS）です。運用負担を抑えた最新のクラウド
+    アプリケーション向けに設計されています。
+  wrong:
+    b: Azure Virtual Machines 上の SQL Server は IaaS であり、OS とエンジンの保守はチームが担当します。
+    c: Azure Table Storage は NoSQL のキー属性ストアであり、リレーショナル SQL Server エンジンではありません。
+    d: Azure Files は SMB および NFS のファイル共有を提供します。マネージド SQL Server データベース エンジンではありません。

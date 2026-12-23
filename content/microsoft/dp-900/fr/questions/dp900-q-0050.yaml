@@ -1,0 +1,27 @@
+id: dp900-q-0050
+exam: dp-900
+lang: fr
+scenario: Une analyste commerciale veut se connecter aux sources de données de l’entreprise, nettoyer
+  les colonnes avec Power Query, concevoir un modèle de données et créer des rapports de plusieurs pages
+  sur un PC Windows, puis les publier pour que ses collègues les consultent dans leur navigateur.
+question: Quel composant Power BI sert à créer et publier ces rapports ?
+options:
+- id: a
+  text: L’éditeur de requêtes Azure Stream Analytics.
+- id: b
+  text: L’application de consultation Power BI Mobile pour téléphone.
+- id: c
+  text: Le navigateur d’objets blob Azure Storage Explorer.
+- id: d
+  text: L’application de création Power BI Desktop.
+explanation:
+  correct: Power BI Desktop est l’outil de création de rapports qui se connecte aux données, transforme
+    les sources avec Power Query, modélise les relations et publie les rapports dans le service Power
+    BI.
+  wrong:
+    a: Stream Analytics analyse les flux d’événements en direct ; il ne crée pas de rapports BI de plusieurs
+      pages.
+    b: Power BI Mobile sert principalement à consulter et parcourir les rapports publiés sur des appareils
+      mobiles.
+    c: Azure Storage Explorer gère les fichiers du stockage cloud, mais ne sert pas à créer des rapports
+      Power BI.

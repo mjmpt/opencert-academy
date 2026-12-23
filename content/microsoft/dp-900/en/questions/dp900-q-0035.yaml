@@ -1,0 +1,35 @@
+id: dp900-q-0035
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A global gaming company reads and updates individual player profiles by ID from four Azure regions. The team needs low latency for point operations and a 99.999% read and write availability SLA for a qualifying multi-region configuration."
+question: "Which Azure database service is engineered for this globally distributed, low-latency workload?"
+options:
+  - { id: a, text: "Azure Files mounted over SMB across regions." }
+  - { id: b, text: "Azure Table storage in a single-region account." }
+  - { id: c, text: "Azure Cosmos DB with multiple writable regions." }
+  - { id: d, text: "Azure Data Factory pipeline scheduling service." }
+answer: [c]
+explanation:
+  correct: "Azure Cosmos DB supports writes in multiple regions and offers 99.999% read and write availability in qualifying configurations. Microsoft specifies a latency SLA below 10 milliseconds for supported point reads and writes with direct connectivity."
+  wrong:
+    a: "Azure Files offers shared file systems rather than a globally distributed multi-write NoSQL database."
+    b: "Standard Azure Table storage lacks global multi-region active writes and the 99.999% Cosmos DB SLA."
+    d: "Azure Data Factory orchestrates data pipelines rather than serving live millisecond gaming reads and writes."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cosmos-db/overview
+    title: "Azure Cosmos DB overview (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["single-digit millisecond", "99.999%", "multi-region writes"]
+  - url: https://learn.microsoft.com/en-us/azure/cosmos-db/monitor-server-side-latency
+    title: "Monitor server-side latency in Azure Cosmos DB (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["less than 10 ms", "point read/write operations", "direct connectivity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

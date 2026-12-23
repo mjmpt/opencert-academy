@@ -1,0 +1,35 @@
+id: dp900-q-0017
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An e-commerce company must build automated pipelines that ingest clickstream JSON, clean duplicate records, transform currencies, and load curated Delta tables into a lakehouse every hour."
+question: "Which data role owns designing and operating these ingestion and transformation pipelines?"
+options:
+  - { id: a, text: "Database administrator tuning row-level locking timeouts." }
+  - { id: b, text: "Data engineer building data integration and preparation pipelines." }
+  - { id: c, text: "Data analyst formatting executive KPI cards in Power BI." }
+  - { id: d, text: "Help desk technician resetting user desktop passwords." }
+answer: [b]
+explanation:
+  correct: "Data engineers design, build, and maintain ingestion, cleaning, transformation, and storage pipelines that supply reliable analytical data."
+  wrong:
+    a: "Database administrators focus on database availability, security, backups, and operational performance rather than cross-system ETL pipelines."
+    c: "Data analysts focus on modeling business metrics, querying curated data, and building reports rather than engineering hourly ingestion pipelines."
+    d: "Help desk technicians handle end-user support tickets rather than building cloud data platform pipelines."
+sources:
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Describe responsibilities for data engineers"]
+  - url: https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/
+    title: "Explore data roles and services (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Data Engineer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

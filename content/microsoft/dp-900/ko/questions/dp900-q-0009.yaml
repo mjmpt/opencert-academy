@@ -1,0 +1,20 @@
+id: dp900-q-0009
+exam: dp-900
+lang: ko
+scenario: 물류 회사는 Azure Storage에서 주문 접수 웹 앱과 백그라운드 주문 처리 작업자 서비스 사이에 느슨하게 결합된 비동기 메시징을 필요로 하는 클라우드 애플리케이션을 개발합니다.
+question: 이 메시징 요구에 적합한 Azure Storage 데이터 서비스는 무엇입니까?
+options:
+- id: a
+  text: SMB 프로토콜로 마운트하는 Azure Files
+- id: b
+  text: 안정적인 애플리케이션 메시징을 위한 Azure Queues
+- id: c
+  text: 오프라인 Archive 계층으로 설정된 Azure Blobs
+- id: d
+  text: 스키마리스 엔터티 속성을 위한 Azure Tables
+explanation:
+  correct: Azure Queues는 애플리케이션 구성 요소 간의 안정적인 비동기 통신을 위해 설계된 Azure Storage 메시징 저장소입니다.
+  wrong:
+    a: Azure Files는 SMB 또는 NFS를 통한 공유 파일 시스템을 제공하며 분리된 작업자용 메시지 큐는 아닙니다.
+    c: Archive 계층 Blob은 검색 지연이 몇 시간인 오프라인 개체 스토리지로 실시간 작업자 메시징에 적합하지 않습니다.
+    d: Azure Tables는 스키마리스 키-속성 엔터티를 저장하며 서비스 간 순서 있는 작업 메시지를 저장하지 않습니다.
