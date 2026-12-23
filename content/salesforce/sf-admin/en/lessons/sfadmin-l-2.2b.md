@@ -22,84 +22,83 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Governance ticket: broken flexipages after a sandbox-to-production deployment
+After a busy quarter where three admins edited Account and Case Lightning pages directly in production, one sales team reports their Activity Timeline disappeared and a regional team sees an outdated Home page instead of the new Q4 dashboard. A quick look in Setup reveals eleven near-duplicate Account FlexiPages named `Account_Record_Page_v2`, `Account_Record_Page_NEW`, and `Account_Final`. You need to understand how Lightning Pages are stored as `FlexiPage` metadata, audit active assignments, clean up dead versions safely, and establish a repeatable sandbox-to-production governance flow.
+:::
 
-After each release the support console occasionally shows a blank record page for one profile while admins see a rich layout, and nobody can say which assignment wins when app and profile rules overlap. The administrator documents the assignment model, audits every Flexipage with its targets, and fixes the blank page by correcting a form factor assignment instead of rebuilding the page that was never broken.
+## FlexiPages are the metadata behind Lightning Pages
 
-## What you need to know
+Under the hood, every Lightning Page created in Lightning App Builder is stored as **`FlexiPage`** metadata. You can inspect, search, deploy, and version-control FlexiPages inside Change Sets, Salesforce CLI (SFDX), and Git repositories just like custom objects or Flows.
 
-### Flexipages carry multiple assignments
+When you add a FlexiPage to an Outbound Change Set (under the **Lightning Page** component type), check what dependencies it references. A FlexiPage often depends on custom fields, **Custom Actions**, **Quick Actions**, **Lightning Web Components**, **Report Charts**, and **Permission Sets** referenced inside visibility filters. If you forget to include a referenced custom field or Custom Permission in the Change Set, the production deployment fails during validation with a clear missing-component error.
 
-One Flexipage can serve several assignments distinguished by object, app, profile, and form factor. The platform resolves the best matching assignment for the session. Overlapping vague assignments create the blank page symptom when the winning assignment points at a page without the needed components or at a form factor the device does not match. Listing assignments from the page record beats guessing from memory during the outage.
-
-Blank for one profile means assignment resolution. List the assignments before touching the page.
-
-### Default pages hide assignment faults
-
-Every object has a default record page that renders when no specific assignment matches. Admins often see the default because their profile assignment works, while a shifted profile falls back to a sparse default. The support blank page was the default landing after a profile rename moved the assignment target. Restoring the assignment to the live profile fixed the page without editing a single component.
-
-Fallback to default looks like a broken page. Check whether a specific assignment should have won.
-
-### App edits open the builder in app context
-
-Editing an app returns the administrator to the builder with app settings such as branding, navigation, utility bar, and assigned pages in one place. Teams that edit pages and apps in separate rituals lose track of which pages an app actually lists. The governance fix was a single app inventory reviewed at release time: navigation items, utility items, home page, and record page assignments per profile.
-
-Inventory apps whole at release time. Page lists inside apps are part of the app record.
-
-### Governance means owners and review dates
-
-Each critical page gets a named owner, a change log entry per release, and a review date. Without owners, copied pages multiply and assignments rot silently until a profile rename exposes them. The administrator assigned stewards per object page, recorded the blank page root cause in the change log, and scheduled quarterly assignment audits. Governance is what stops the same ticket recurring with new names each quarter.
-
-Pages without owners rot by assignment drift. Name a steward and a review date per critical page.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the support Flexipage assignment audit and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Audit Flexipage assignments and restore the support record page by assignment fix.
-
-1. List every assignment on the support case record page with object, app, profile, and form factor.
-2. Identify the profile rename mismatch and the default page fallback it caused.
-3. Repoint the assignment to the live profile and confirm the rich page renders.
-4. Inventory the support app navigation, utility bar, and home page assignment in one review.
-5. Record owners and review dates for critical pages in the change log.
-
-```text
-Flexipage: Case record page (support)
-Assignment A: Case, Support Console app, Support profile, desktop -> rich page OK
-Assignment B: Case, Support Console app, pre rename profile, phone -> stale target FIX
-Fallback: default case page renders when no assignment matches
-Action: repoint B to live profile, retest phone session as support user
-```
-
-The listing is the diagnostic artefact. Assignment A proves the desktop path healthy. Assignment B names the stale profile target that caused the fallback. The fallback line explains the blank symptom without blaming components. Repointing the assignment and retesting on a phone session closes the ticket with evidence a reviewer can recheck from this record alone.
-
-| Symptom | Likely layer | First check |
+| Component inside FlexiPage | Must be in target org or Change Set? | Typical failure if missed |
 |---|---|---|
-| Rich for admin, blank for support | Assignment resolution | List assignments per profile |
-| Blank after profile rename | Stale assignment target | Live profile name vs assignment |
-| Works on desktop only | Form factor assignment | Phone assignment target |
-| Page missing in app nav | App page inventory | App assigned pages list |
+| Custom Field (Dynamic Forms) | Yes | Deployment fails: invalid field reference |
+| Custom Permission (visibility filter) | Yes | Visibility rule breaks or deployment fails |
+| Lightning Web Component / Aura | Yes | Missing component error during validation |
+| Report (used in Report Chart) | Yes (and shared folder) | Chart renders empty or fails to load |
+| App Assignment / Activation | Re-verified post-deploy | Page deploys inactive or misses expected App/Profile |
 
-## Common pitfalls
+Always validate Change Sets in production using **Validate Only** (or a Full Copy Sandbox dry run) before the scheduled deployment window.
 
-- **Rebuilding pages for assignment faults.** The page was healthy. Repoint the assignment and retest.
-- **Ignoring form factor in assignments.** Desktop proof hides phone fallback. Verify both factors.
-- **Editing apps and pages in separate rituals.** The app inventory drifts. Review navigation and pages together.
-- **Leaving pages ownerless.** Drift recurs each release. Assign stewards with review dates.
-- **Testing only as admin.** Admin assignments mask profile faults. Prove in the affected profile session.
+## Audit assignments before retiring old FlexiPages
 
-## Exam focus
+Never delete a FlexiPage blindly just because its label says `OLD` or `Copy`. An overlooked regional Profile or niche Record Type may still point directly to it.
 
-- Resolve blank page tickets through assignment lists before editing pages.
-- Match assignments to live profile names after every rename.
-- Verify desktop and phone form factor assignments separately.
-- Govern critical pages with owners, change logs, and review dates.
+Follow this safe retirement checklist in Setup > User Interface > Lightning App Builder:
 
-## Summary
+1. Open the candidate FlexiPage and click **Activation** (without clicking Save on changes) to inspect its exact **Org Default**, **App Default**, and **App, Record Type, and Profile** assignments.
+2. Check **Lightning Apps** in App Manager to confirm no App Page is still referenced inside an active app's navigation items.
+3. Click **Where is this used?** if available, or inspect metadata references in VS Code/Salesforce CLI to verify no Flow, tab, or utility bar points to the FlexiPage.
+4. Rename or clone the current production backup label before deleting or overwriting, and record the previous active FlexiPage API name in your change ticket so rollback takes under two minutes.
 
-- **Flexipages carry multiple assignments**: One Flexipage can serve several assignments distinguished by object, app, profile, and form factor.
-- **Default pages hide assignment faults**: Every object has a default record page that renders when no specific assignment matches.
-- **App edits open the builder in app context**: Editing an app returns the administrator to the builder with app settings such as branding, navigation, utility bar, and assigned pages in one place.
-- **Governance means owners and review dates**: Each critical page gets a named owner, a change log entry per release, and a review date.
-- Prove the end state as an affected user and record before and after values in the ticket.
+## Prevent page sprawl with naming standards and App Defaults
+
+The eleven duplicate Account pages in the brief happened because admins cloned the page for every minor tweak instead of using **Dynamic Forms** visibility rules or managing versions in a sandbox + Git.
+
+Adopt four lightweight governance rules for every org:
+
+- **One naming convention**: use `<Object>_<Audience>_<Purpose>` (for example, `Account_Sales_RecordPage`, `Case_SupportConsole_RecordPage`). Ban suffixes like `v2`, `new`, `final`, or initials.
+- **Prefer conditional visibility over cloned pages**: use one unified Record Page with Dynamic Forms filters when two teams share 80% of the same layout. Clone a separate FlexiPage only when the overall column layout, tabs, and components differ fundamentally.
+- **Always maintain a clean Org Default**: ensure every major object and Home Page has a working fallback page so new Profiles or newly created Apps never land on an empty or broken layout.
+- **Edit in sandbox, deploy forward**: ban casual direct edits on active production FlexiPages outside approved emergency hotfix tickets.
+
+## Recover quickly when a page assignment breaks
+
+When a team opens a ticket saying "my Activity Timeline vanished" or "I see the wrong Home page," resist the urge to rebuild components from scratch immediately. Diagnose in three fast steps:
+
+1. Confirm the **exact App**, **Record Type**, and **Profile** of the affected user (remember an App Default overrides Org Default, and App + Record Type + Profile overrides both).
+2. Open the assigned FlexiPage in Lightning App Builder and check whether the missing component is actually still on the canvas but hidden by a **Component Visibility** filter (for example, a changed Profile name or Custom Permission) or removed only for the **Phone** form factor.
+3. If someone accidentally overwrote the active assignment, restore the previous FlexiPage via **Activation** and verify the affected user sees the change after a browser refresh.
+
+:::warning Moving a component to an inactive tab changes load behavior and visibility
+If a support team says their `SLA Clock` disappeared from the right sidebar, check whether it was dragged inside an inactive tab or accordion section during a cleanup pass. Also confirm any **Dynamic Related List** filters do not exclude all records for that team's region.
+:::
+
+:::predict An admin deploys an updated `Case_Support_RecordPage` FlexiPage from a sandbox to production using a Change Set, and the deployment succeeds. Yet support agents still see the previous layout when opening Cases. What is the first thing to check?
+Verify the **Lightning Page Activation** assignments in production. The deployed FlexiPage may be inactive, or an existing **App, Record Type, and Profile** assignment may still point to the older FlexiPage with higher specificity than the updated Org Default or App Default.
+:::
+
+## Document a release-ready FlexiPage matrix
+
+Keep a single living table in your admin wiki listing each core object (`Account`, `Contact`, `Opportunity`, `Case`, `Home`), its **Org Default** FlexiPage API name, any **App Defaults**, and any **App/Record Type/Profile** overrides alongside the business owner and last change ticket. When a Salesforce release or team reorganization arrives, that matrix turns a chaotic afternoon of guessing into a five-minute impact review.
+
+## Coordinate release updates and Sandbox-to-Production promotion
+
+Major Salesforce releases (Spring, Summer, Winter) regularly introduce new Lightning App Builder features such as dynamic related list filters, responsive columns, and conditional formatting rules. Test upcoming updates inside a **Preview Sandbox** during the sandbox preview window before they land in production.
+
+When promoting a modified `FlexiPage` through **Outbound Change Sets**:
+
+1. Click **Add** under **Lightning Page** and select the updated FlexiPage.
+2. Click **View/Add Dependencies** to pull in newly created custom fields, Custom Permissions, Quick Actions, and Lightning Web Components referenced inside the page.
+3. Exclude unrelated objects or draft Flows that are not ready for release.
+4. Run **Validate Only** in production (or a staging Full Copy Sandbox) to confirm zero missing references before deploying during the approved change window.
+
+Keeping your production FlexiPage backups and naming conventions clean means any future rollback takes minutes rather than hours.
+
+Keep a simple release log noting the API name, deployment date, Change Set or pull-request reference, and owning business lead for every production FlexiPage update. That lightweight log gives new administrators instant history whenever a layout question arises months later.
+
+:::exam-lens FlexiPage dependencies and activation checks
+Remember that Lightning Pages are **FlexiPage** metadata components in Change Sets; always verify dependent fields, Custom Permissions, and components deploy alongside them. After deploying or changing assignments, check the **Activation** hierarchy (**Org Default < App Default < App/Record Type/Profile**) and confirm the affected user's exact App, Profile, and Record Type.
+:::

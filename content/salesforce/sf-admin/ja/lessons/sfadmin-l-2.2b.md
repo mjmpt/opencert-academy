@@ -1,89 +1,104 @@
 ---
 id: sfadmin-l-2.2b
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-2.2]
 lang: ja
-title: "Flexipage、割り当て、ページのガバナンス"
-summary: "Flexipage の割り当てをガバナンスし、空白ページをトラブルシューティングし、リリース後も app と profile の割り当てを監査可能に保ちます。"
+title: "FlexiPage、割当管理、およびページガバナンス"
+summary: "FlexiPage メタデータの依存関係、安全な整理・復旧手順、および Sandbox から本番への展開ガバナンスを解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_intro
+    title: "Get Started with the Lightning App Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Lightning App Builder", "Lightning page"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-setup-and-objects/get-started-with-administrator-certification-prep
+    title: "Get Started with Administrator Certification Prep (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Platform Administrator Certification", "Configuration and setup"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief ガバナンスチケット: Sandbox から本番への展開後に壊れた FlexiPage
+3 名の管理者が繁忙期に Account と Case の Lightning Page を本番で直接編集した結果、ある営業チームでは Activity Timeline が消え、地域チームでは新しい Q4 ダッシュボードではなく古い Home Page が表示される事態になりました。Setup を確認すると、`Account_Record_Page_v2`、`Account_Record_Page_NEW`、`Account_Final` のように似たような Account FlexiPage が 11 個も並んでいます。Lightning Page が `FlexiPage` メタデータとして保存される仕組みを理解し、有効な割り当てを監査し、不要バージョンを安全に整理したうえで、再現性のある Sandbox から本番へのガバナンス手順を確立する必要があります。
+:::
 
-リリースのたびに、サポート コンソールで 1 つの profile には空白のレコード ページが表示される一方、管理者には充実したレイアウトが表示されることがあり、app と profile のルールが重なったときにどの割り当てが勝つかを誰も言えません。管理者は割り当てモデルを文書化し、対象とともにすべての Flexipage を監査し、壊れていなかったページを再構築するのではなく、フォーム ファクターの割り当てを修正して空白ページを直します。
+## FlexiPage は Lightning Page の裏側にあるメタデータ
 
-## 押さえておくべきこと
+内部的に、Lightning App Builder で作成されたすべての Lightning Page は **`FlexiPage`** メタデータとして保存されます。カスタムオブジェクトや Flow と同じように、Change Set、Salesforce CLI(SFDX)、Git リポジトリ内で検査、検索、展開、バージョン管理ができます。
 
-### Flexipage は複数の割り当てを保持する
+Outbound Change Set に FlexiPage(**Lightning Page** コンポーネント種別)を追加するときは、そのページが参照している依存関係を確認してください。FlexiPage はカスタム項目、**Custom Action**、**Quick Action**、**Lightning Web Component**、**Report Chart**、さらに表示フィルター内で参照する **Permission Set** に依存することがよくあります。参照されているカスタム項目や Custom Permission を Change Set に入れ忘れると、本番検証時にコンポーネント欠損エラーで展開が失敗します。
 
-1 つの Flexipage は、オブジェクト、app、profile、フォーム ファクターで区別される複数の割り当てに対応できます。プラットフォームはセッションに対して最もよく一致する割り当てを解決します。あいまいな割り当てが重なると、勝った割り当てが必要なコンポーネントを持たないページを指したり、デバイスと一致しないフォーム ファクターを指したりして、空白ページの症状を生じます。障害中に記憶で推測するよりも、ページレコードから割り当てを一覧する方が優れています。
-
-1 つの profile で空白であることは割り当ての解決を意味します。ページに触れる前に割り当てを一覧してください。
-
-### 既定ページは割り当て障害を隠す
-
-すべてのオブジェクトには、特定の割り当てが一致しないときにレンダリングされる既定のレコード ページがあります。管理者は自分の profile 割り当てが機能するため既定ページを見ることが多い一方、移動した profile はまばらな既定ページにフォールバックします。サポートの空白ページは、profile の名前変更で割り当て対象が移動した後に既定ページに着地したものでした。割り当てを実際の profile に戻すことで、コンポーネントを 1 つも編集せずにページが修正されました。
-
-既定ページへのフォールバックは壊れたページのように見えます。特定の割り当てが勝つべきだったかどうかを確認してください。
-
-### App の編集は app コンテキストで Builder を開く
-
-app を編集すると、管理者は Builder に戻り、ブランディング、ナビゲーション、ユーティリティ バー、割り当てられたページなどの app 設定が 1 か所に表示されます。ページと app を別々の習慣で編集するチームは、app が実際にどのページを一覧しているかを追跡できなくなります。ガバナンス上の修正は、リリース時にレビューする単一の app 棚卸しでした。ナビゲーション項目、ユーティリティ項目、ホーム ページ、profile ごとのレコード ページ割り当てです。
-
-リリース時には app 全体を棚卸ししてください。app 内のページ一覧は app レコードの一部です。
-
-### ガバナンスとは所有者とレビュー日を意味する
-
-重要なページごとに、名前付きのオーナー、リリースごとの変更ログ エントリ、レビュー日が割り当てられます。オーナーがいないと、コピーされたページが増え、割り当てが profile の名前変更で露呈するまで静かに腐ります。管理者はオブジェクト ページごとに管理者を割り当て、空白ページの根本原因を変更ログに記録し、四半期ごとの割り当て監査をスケジュールしました。ガバナンスこそが、同じチケットが四半期ごとに新しい名前で再発することを止めるものです。
-
-オーナーのいないページは割り当ての漂移で腐ります。重要なページごとに管理者とレビュー日を指定してください。
-
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用でサポート Flexipage の割り当て監査を再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
-
-## 実際の仕組み
-
-Flexipage の割り当てを監査し、割り当て修正でサポート レコード ページを復旧します。
-
-1. サポート Case レコード ページ上のすべての割り当てを、オブジェクト、app、profile、フォーム ファクターとともに一覧します。
-2. profile 名前の変更の不一致と、それが引き起こした既定ページへのフォールバックを特定します。
-3. 割り当てを実際の profile に向け直し、充実したページがレンダリングされることを確認します。
-4. サポート app のナビゲーション、ユーティリティ バー、ホーム ページ割り当てを 1 回のレビューで棚卸しします。
-5. 重要なページのオーナーとレビュー日を変更ログに記録します。
-
-```text
-Flexipage: Case record page (support)
-Assignment A: Case, Support Console app, Support profile, desktop -> rich page OK
-Assignment B: Case, Support Console app, pre rename profile, phone -> stale target FIX
-Fallback: default case page renders when no assignment matches
-Action: repoint B to live profile, retest phone session as support user
-```
-
-この一覧が診断の成果物です。Assignment A はデスクトップ経路が健全であることを証明します。Assignment B はフォールバックを引き起こした古い profile 対象を特定します。フォールバック行により、コンポーネントを責めずに空白の症状が説明されます。割り当てを向け直し、電話セッションで再テストすることで、レビュー担当者がこの記録だけで再確認できる証拠とともにチケットが閉じられます。
-
-| 症状 | 可能性の高い層 | 最初の確認 |
+| FlexiPage 内のコンポーネント | ターゲット組織または Change Set に必須か | 見落とした場合の典型的な障害 |
 |---|---|---|
-| 管理者では充実、サポートでは空白 | 割り当ての解決 | profile ごとの割り当てを一覧する |
-| profile 名前変更後に空白 | 古い割り当て対象 | 実際の profile 名と割り当てを比較する |
-| デスクトップでのみ機能する | フォーム ファクター割り当て | 電話の割り当て対象を確認する |
-| app ナビゲーションにページがない | App ページの棚卸し | app に割り当てられたページ一覧を確認する |
+| カスタム項目(Dynamic Forms) | はい | 展開失敗: 無効な項目参照 |
+| Custom Permission(表示フィルター) | はい | 表示ルールが機能しない、または展開失敗 |
+| Lightning Web Component / Aura | はい | 検証時にコンポーネント欠損エラー |
+| Report(Report Chart で使用) | はい(共有フォルダ含む) | チャートが空表示または読み込み失敗 |
+| アプリ割り当て / 有効化 | 展開後に再確認 | 非アクティブで展開、または期待した App/Profile に未反映 |
 
-## よくある落とし穴
+予定された展開ウィンドウの前には、必ず本番環境で **Validate Only**(または Full Copy Sandbox でのドライラン)を実行してください。
 
-- **割り当て障害に対してページを再構築する。** ページは健全でした。割り当てを向け直して再テストしてください。
-- **割り当てでフォーム ファクターを無視する。** デスクトップでの証明は電話のフォールバックを隠します。両方のファクターを検証してください。
-- **app とページを別々の習慣で編集する。** app の棚卸しが漂移します。ナビゲーションとページを一緒にレビューしてください。
-- **ページをオーナーなしのままにする。** 漂移がリリースごとに再発します。レビュー日を持つ管理者を割り当ててください。
-- **管理者としてのみテストする。** 管理者の割り当ては profile の障害を覆い隠します。影響を受けた profile セッションで証明してください。
+## 古い FlexiPage を廃止する前に割り当てを監査する
 
-## 試験のポイント
+ラベルに `OLD` や `Copy` と書かれているからといって、FlexiPage を盲目的に削除してはいけません。見落とされていた地域 Profile や特殊な Record Type が、いまもそのページを直接指している可能性があります。
 
-- 空白ページのチケットはページを編集する前に割り当て一覧で解決してください。
-- 名前変更のたびに、割り当てを実際の profile 名に一致させてください。
-- デスクトップと電話のフォーム ファクター割り当てを個別に検証してください。
-- 重要なページをオーナー、変更ログ、レビュー日でガバナンスしてください。
+Setup > User Interface > Lightning App Builder では、次の安全な廃止チェックリストに従ってください。
 
-## 要約
+1. 候補の FlexiPage を開き、変更を保存せずに **Activation** をクリックして、正確な **Org Default**、**App Default**、**App、Record Type、および Profile** の割り当てを確認します。
+2. App Manager で **Lightning Apps** を点検し、有効なアプリのナビゲーション項目から App Page が参照されていないことを確認します。
+3. 可能であれば **Where is this used?** をクリックするか、VS Code / Salesforce CLI でメタデータ参照を検索し、Flow、タブ、Utility Bar から参照されていないことを確かめます。
+4. 削除や上書きの前に現行の本番バックアップとしてリネームまたは複製し、万一のロールバックを 2 分以内に行えるよう以前のアクティブ FlexiPage API 名を変更チケットへ記録します。
 
-- **Flexipage は複数の割り当てを保持する**: 1 つの Flexipage は、オブジェクト、app、profile、フォーム ファクターで区別される複数の割り当てに対応できます。
-- **既定ページは割り当て障害を隠す**: すべてのオブジェクトには、特定の割り当てが一致しないときにレンダリングされる既定のレコード ページがあります。
-- **App の編集は app コンテキストで Builder を開く**: app を編集すると、管理者は Builder に戻り、ブランディング、ナビゲーション、ユーティリティ バー、割り当てられたページなどの app 設定が 1 か所に表示されます。
-- **ガバナンスとは所有者とレビュー日を意味する**: 重要なページごとに、名前付きのオーナー、リリースごとの変更ログ エントリ、レビュー日が割り当てられます。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+## 命名規則と App Default でページの乱立を防ぐ
+
+冒頭のチケットで 11 個もの重複 Account ページが生まれた原因は、管理者が **Dynamic Forms** の表示ルールや Sandbox + Git でのバージョン管理を使わず、小さな修正のたびにページを複製したことです。
+
+すべての組織で、次の 4 つの軽量ガバナンスルールを採用しましょう。
+
+- **命名規則を 1 つに統一**: `<Object>_<Audience>_<Purpose>`(例: `Account_Sales_RecordPage`、`Case_SupportConsole_RecordPage`)を使い、`v2`、`new`、`final`、イニシャルなどの接尾辞を禁止します。
+- **複製より条件付き表示を優先**: 2 つのチームでレイアウトの 80% が共通なら、Dynamic Forms フィルターを使った 1 つの統合 Record Page にします。全体の列構成、タブ、コンポーネントが根本的に異なる場合だけ別の FlexiPage を作成します。
+- **清潔な Org Default を常に維持**: 主要オブジェクトと Home Page には必ず動作するフォールバックページを設定し、新規 Profile や新規アプリが空画面や壊れた画面に落ちないようにします。
+- **Sandbox で編集し前方展開**: 承認済みの緊急ホットフィックスを除き、稼働中の本番 FlexiPage を直接編集することを禁止します。
+
+## ページ割り当てが壊れたときに素早く復旧する
+
+チームから「Activity Timeline が消えた」「違う Home Page が出ている」とチケットが上がっても、すぐに一からコンポーネントを作り直してはいけません。次の 3 ステップで迅速に切り分けます。
+
+1. 影響を受けたユーザーの**正確な App、Record Type、Profile**を確認します(App Default は Org Default に勝ち、App + Record Type + Profile はその両方に勝つことを思い出してください)。
+2. 割り当てられている FlexiPage を Lightning App Builder で開き、消えたコンポーネントが実はキャンバス上に残っているものの、**Component Visibility** フィルター(Profile 名や Custom Permission の変更など)で隠れていないか、**Phone** フォームファクターから外れていないかを確認します。
+3. 誰かが誤って有効化割り当てを上書きしていた場合は、**Activation** から以前の FlexiPage へ戻し、ブラウザ再読み込み後に対象ユーザーへ反映されたことを確認します。
+
+:::warning コンポーネントを非アクティブタブへ移すと読み込み挙動と見え方が変わる
+サポートチームから右サイドバーの `SLA Clock` が消えたと連絡を受けたら、整理作業中に非アクティブなタブやアコーディオンセクションの中へドラッグされていないか確認してください。また **Dynamic Related List** のフィルターが、その地域の全レコードを除外していないかも点検しましょう。
+:::
+
+:::predict 管理者が Sandbox から本番へ更新済みの `Case_Support_RecordPage` FlexiPage を Change Set で展開し、展開は成功しました。しかしサポートエージェントが Case を開くと依然として以前のレイアウトが表示されます。最初に確認すべき点は何ですか。
+本番環境での **Lightning Page Activation** 割り当てを確認してください。展開された FlexiPage が非アクティブのままであるか、より高い優先度を持つ既存の **App、Record Type、および Profile** 割り当てが古い FlexiPage を指したままになっている可能性があります。
+:::
+
+## リリース対応の FlexiPage マトリクスを文書化する
+
+管理 Wiki に 1 つだけ最新の管理表を用意し、主要オブジェクト(`Account`、`Contact`、`Opportunity`、`Case`、`Home`)ごとに **Org Default** の FlexiPage API 名、**App Default**、**App/Record Type/Profile** の上書き割り当て、業務オーナー、最終変更チケットを記録します。Salesforce のリリースや組織改編が来たとき、この管理表があれば午後の当て推量作業が 5 分の影響評価に変わります。
+
+## リリースアップデートと Sandbox から本番への昇格を調整する
+
+Salesforce のメジャーリリース(Spring、Summer、Winter)では、Dynamic Related List フィルター、レスポンシブ列、条件付き書式ルールなど Lightning App Builder の新機能が定期的に追加されます。本番適用前のサンドボックスプレビュー期間中に、必ず **Preview Sandbox** で新機能をテストしてください。
+
+変更した `FlexiPage` を **Outbound Change Set** で昇格させるときは、次の手順を踏みます。
+
+1. **Lightning Page** の下で **Add** をクリックし、更新された FlexiPage を選択します。
+2. **View/Add Dependencies** をクリックし、ページ内で参照される新規カスタム項目、Custom Permission、Quick Action、Lightning Web Component を取り込みます。
+3. リリース準備ができていない無関係なオブジェクトや下書き Flow は除外します。
+4. 承認された変更ウィンドウ内で展開する前に、本番(またはステージング用の Full Copy Sandbox)で **Validate Only** を実行し、参照欠損がゼロであることを確認します。
+
+本番の FlexiPage バックアップと命名規則を清潔に保てば、将来のロールバックも数時間ではなく数分で完了します。
+
+本番 FlexiPage を更新するたびに、API 名、展開日、Change Set またはプルリクエスト参照、担当業務リードを記したシンプルなリリースログを残してください。この軽量なログがあれば、数ヶ月後にレイアウトの経緯を確認する際、新しい管理者も即座に履歴を把握できます。
+
+:::exam-lens FlexiPage の依存関係と有効化チェックを押さえる
+Lightning Page は Change Set 内で **FlexiPage** メタデータコンポーネントとして扱われるため、依存する項目、Custom Permission、コンポーネントを必ず一緒に展開してください。展開後や割り当て変更後には、**Activation** の優先階層(**Org Default < App Default < App/Record Type/Profile**)を確認し、対象ユーザーの正確な App、Profile、Record Type を突き合わせることが重要です。
+:::

@@ -1,87 +1,121 @@
 ---
 id: sfadmin-l-6.1b
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.1]
 lang: ja
-title: "重複、一致ルール、データ品質のガバナンス"
-summary: "重複ルール、一致基準、統合ガバナンスを実行し、顧客レコードが単一で信頼できる状態を保ちます。"
+title: "重複管理、Matching Rule、およびデータ品質ガバナンス"
+summary: "Matching Rule と Duplicate Rule の分離、Allow/Report と Block、共有バイパス設定、Merge(最大 3 件)を解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management
+    title: "Cert Prep Data and Automation (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief データ品質チケット: マーケティングインポートからの重複 Contact を止める
+営業担当から、Acme Corp の同じ VP of Engineering に対して 3 つの別々の Contact レコードが存在し、メールスレッド、Task、Campaign レスポンスが 3 箇所へ分散していると報告が上がりました。マーケティングが展示会 CSV をアップロードするたびに重複が増えています。完全一致のメールとあいまい一致の氏名＋会社名の両方を捕捉できるよう **Matching Rule** と **Duplicate Rule** を設定し、**Allow** と **Block** の挙動を選び、既存レコード向けに **Duplicate Record Set** と **Merge** 整理を整える必要があります。
+:::
 
-統合ロード後、営業は旗艦顧客に対する 2 つの Account を見つけ、Contact は両方に分割され、レポートは収益を二重に数えます。管理者は一致ルールを調整し、最悪の重複をガバナンスの下で統合し、入力時の安易な再作成をブロックします。クリーンアップでは、統合が完了する前に子を再親付けすることで、敗者レコードに紐付いた商談を保護します。
+## Matching Rule は「何を重複とみなすか」を定義する
 
-## 押さえておくべきこと
+Salesforce Duplicate Management はデータ品質管理を 2 つの部品に分けます。
 
-### 一致ルールは同一性を定義する
+1. **Matching Rule**: **比較ロジック**(どの項目を比較するか、**Exact** か **Fuzzy** か、および **Match Blank Fields** 設定)を定義します。
+2. **Duplicate Rule**: Matching Rule がヒットした際の**実行アクション**(**Create** / **Edit** 時に Allow + Alert/Report か Block か、および信頼済み Integration User をバイパスするなどの **Conditions**)を定義します。
 
-重複一致ルールは、名前、メール、電話、Web サイトなどのフィールドを綴りのばらつきに対するあいまい設定とともに比較します。完全一致ルールはタイプミスを見逃します。緩いルールは一般的な名前を共有する別の顧客をフラグします。調整されたセットでは、Contact は正規化されたメールで一致させ、Account は正規化された Account 名と Web サイトで一致させ、あいまいなしきい値は統合ファイルの既知の重複ペアに対してレビューされました。
+Matching Rule が*検出器*、Duplicate Rule が*執行器*と考えると整理しやすくなります。1 つの Matching Rule を複数の Duplicate Rule で再利用できます(たとえば人間の営業には警告を表示し、API インポートでは静かに記録だけ行うなど)。
 
-一致基準は同一性の意味を符号化します。希望ではなく既知のペアで調整してください。
-
-### 重複ルールは入力時とオンデマンドで機能する
-
-ルールは重複を作成する保存をブロックするか、警告してログとともに許可できます。ブロックは、分割が収益を腐らせため顧客オブジェクトに適します。警告はチームが学ぶ間の初期採用に適します。既存レコードに対してオンデマンドでルールを実行すると、統合が作成した滞留が見つかります。滞留レポートにより、クリーンアップの規模は 340 件の Account ペアとされ、統合マラソンのスケジュールが現実的に設定されました。
-
-オンデマンド実行が滞留の規模を測ります。入力ルールが滞留の再成長を止めます。
-
-### 統合には子レコードのガバナンスが必要である
-
-Account の統合では、関連する商談、Contact、メモ、アクティビティが勝者レコードに再親付けされ、敗者が削除されます。添付ファイルとカスタム子はオブジェクトごとのルールに従います。未完了の商談を確認せずに統合すると所有権の話し合いが取り残されます。管理者は所有者に通知しながら収益順に統合し、各バッチ後に勝者上の子件数を検証し、逆転に関する質問のために統合前エクスポートを保持しました。
-
-統合は子を移動させます。勝者上の件数を検証し、バッチ前に所有者に警告してください。
-
-### 外部 ID が重複の再成長を防ぐ
-
-Upsert キーと一意フィールドにより、同じ顧客が次のインポートから再出現することを止めます。入力時の重複ルールは人間の作成を捕捉します。これらを合わせると、統合が開いた両方のドアが閉じられます。レポートは次に単一の顧客レコードで結合し、収益の二重集計が止まります。データ品質は維持される状態であり、試験ではどちらか一方ではなくコントロールのペアが一緒にテストされます。
-
-外部 ID upsert と入力ルールにより、両方の重複ドアが閉じられます。一方だけでは漏れます。
-
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用で重複クリーンアップ プログラムを再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
-
-## 実際の仕組み
-
-一致を調整し、ガバナンスの下で滞留を統合し、入力とインポートで再成長をブロックします。所有者は各バッチ前に旗艦ペアを検証します。誤った統合が再親付け後に発見されると、遅れたバッチよりもはるかに高くつくためです。
-
-1. 一致ルールをオンデマンドで実行し、オブジェクトごとの重複ペアの規模を測ります。
-2. 既知の統合ペアで基準を調整し、誤検出サンプルをレビューします。
-3. 勝者ごとに子件数を検証しながら、収益順に滞留を統合します。
-4. オブジェクト リスクごとにブロックまたは警告設定を持つ入力重複ルールを有効にします。
-5. 旗艦 Account が単一であることと、収益レポートがもはや二重集計していないことを確認します。
-
-```sql
-SELECT Name, COUNT(Id) dup_count FROM Account GROUP BY Name HAVING COUNT(Id) > 1 ORDER BY dup_count DESC LIMIT 15
-SELECT Email, COUNT(Id) dup_count FROM Contact WHERE Email != null GROUP BY Email HAVING COUNT(Id) > 1 LIMIT 15
-SELECT Id, Name, AnnualRevenue FROM Account WHERE Name LIKE '%Northwind%' LIMIT 10
+```oca-walkthrough
+{
+  "id": "sfadmin-l-6-1b-dup-rule-pipeline",
+  "mode": "flow",
+  "platform": "Salesforce Duplicate Management",
+  "title": "Matching Rule と Duplicate Rule の評価フロー",
+  "caption": "Create/Edit 時に条件判定、Matching Rule 評価、Allow/Alert/Report または Block 実行へ進む流れ。",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce is a trademark of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "nodes": [
+    {"id": "save", "label": "Record Create / Edit", "sub": "UI, API, or Import"},
+    {"id": "cond", "label": "Duplicate Rule Conditions", "sub": "Optional bypass logic"},
+    {"id": "match", "label": "Matching Rule", "sub": "Exact & Fuzzy scoring"},
+    {"id": "action", "label": "Alert / Report / Block", "sub": "Duplicate Record Set"}
+  ],
+  "steps": [
+    {"label": "1. 保存起動", "note": "営業が UI で Contact を作成するか、Data Loader が展示会 CSV を upsert します。", "activeNodes": ["save"]},
+    {"label": "2. 条件評価", "note": "任意の Duplicate Rule 条件(例: Data Migration Profile はスキップ)を確認します。", "activeNodes": ["cond"]},
+    {"label": "3. Matching Rule 実行", "note": "有効な Matching Rule が Email(完全一致)や氏名/会社名(あいまい一致)でスコアを算出します。", "activeNodes": ["match"]},
+    {"label": "4. アクション実行", "note": "設定に応じて保存を Block するか、Alert 付きで Allow して Duplicate Record Set を記録します。", "activeNodes": ["action"]}
+  ]
+}
 ```
 
-これらのクエリは重複を数値で見つけます。件数が 1 を超える Account 名のグループ化は分割された顧客を一覧します。Contact メールのグループ化は、存続する Account をまたいで重複した人物を見つけます。Northwind のサンプルは、旗艦が 1 つの収益数値を持つ 1 つの Account に解決されたことを証明します。統合ガバナンスは次にこれらのリストから機能し、所有者はバッチ実行前に旗艦ペアを検証します。
+## Allow、Alert、Report と Block を意図的に選ぶ
 
-| コントロール | 機能する時点 | 最適な設定 |
-|---|---|---|
-| 一致ルール | 比較定義 | 既知のペアで調整済み |
-| 重複ルール ブロック | 新しい重複の入力時 | 顧客収益オブジェクト |
-| 統合 | 滞留クリーンアップ | 所有者通知付き収益順 |
-| 外部 ID upsert | インポート ロード | 安定したガバナンス済みキー |
+| Duplicate Rule アクション | 保存時のユーザー体験 | Duplicate Record Set を作るか | 最適な場面 |
+|---|---|---|---|
+| **Block** | 即座に保存拒否し、一致レコードを表示 | いいえ(保存されないため) | 確度の高い一意キー(Contact の完全一致 `Email` など) |
+| **Allow + Alert + Report** | 警告バナー表示、ユーザーが保存続行可能 | はい | 例外があり得るあいまい一致(大手企業の同姓同名など) |
+| **Allow + Report(警告なし)** | 静かに保存し、裏で監査記録を保存 | はい | 警告画面が邪魔になる自動インポートや Data Loader 実行 |
 
-## よくある落とし穴
+新しい **Matching Rule** を **Block** へ切り替える前には、必ず 1 から 2 週間 **Allow + Report** モードで試行運用してください。強すぎるあいまい一致は誤検知(同じ姓を持つ正当な社員 2 名を誤ってブロックするなど)を起こしやすいため、カスタムレポートタイプで **Duplicate Record Set** を確認してから有効化します。
 
-- **レビューなしにあいまい一致を緩く設定する。** 別の顧客が誤って統合されます。有効化前にペアをサンプリングしてください。
-- **子チェックなしに統合する。** 商談が敗者に取り残されます。勝者ごとに再親付け件数を検証してください。
-- **ユーザーが学ぶ前にブロックする。** まず警告で教えます。習慣が形成されたらブロックへ厳しくしてください。
-- **upsert キーなしに重複をクレンジングする。** インポートが滞留を再成長させます。クレンジングとキーを組み合わせてください。
-- **静かに統合する。** 所有者は警告なしにレコードを失います。バッチ前に通知し、エクスポートしてください。
+## クロスオブジェクト一致と共有設定
 
-## 試験のポイント
+Duplicate Rule は**オブジェクトをまたいだ一致**も可能です(たとえば新規入力された **Lead** を既存の **Contact** や **Account** と突合し、SDR が既存顧客へコールドメールを送る事故を防げます)。
 
-- 既知の重複ペアで調整された一致ルールで同一性を定義してください。
-- 統合前に滞留の規模を測るため、ルールをオンデマンドで実行してください。
-- 勝者ごとの子レコード検証とともにガバナンスの下で統合してください。
-- 入力ルールと外部 ID upsert を一緒に用いて再成長をブロックしてください。
+各 Duplicate Rule の **Record-Level Security** 設定に細心の注意を払ってください。
 
-## 要約
+- **Enforce sharing rules**: 保存実行ユーザーが既に閲覧権限を持つ重複レコードだけを警告対象にします。
+- **Bypass sharing rules**: ユーザーが一致レコードの Read 権限を持たなくても組織全体から重複を検知します(非表示レコードの機密項目値は露出しません)。OWD が `Private` で地域チーム同士が同じ企業を重複開拓しがちな組織では、**Bypass sharing rules** が最も安全です。
 
-- **一致ルールは同一性を定義する**: 重複一致ルールは、名前、メール、電話、Web サイトなどのフィールドを綴りのばらつきに対するあいまい設定とともに比較します。
-- **重複ルールは入力時とオンデマンドで機能する**: ルールは重複を作成する保存をブロックするか、警告してログとともに許可できます。
-- **統合には子レコードのガバナンスが必要である**: Account の統合では、関連する商談、Contact、メモ、アクティビティが勝者レコードに再親付けされ、敗者が削除されます。
-- **外部 ID が重複の再成長を防ぐ**: Upsert キーと一意フィールドにより、同じ顧客が次のインポートから再出現することを止めます。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+## Potential Duplicates と Merge で既存重複を掃除する
+
+組織に既に存在する重複については、Account、Contact、Lead の Lightning Record Page に **Potential Duplicates** コンポーネントを配置します。営業担当やデータスチュワードは **View Duplicates** をクリックして最大 **3 件**まで横並び比較し、残すマスターレコードと勝ち項目値を選んで **Merge** できます。
+
+Salesforce の **Merge** 中、子レコード(Opportunity、Case、Activity、Note、Attachment)は生き残るマスターレコードへ自動で付け替えられ、敗れたレコードは 15 日間 **Recycle Bin** へ移動します。
+
+:::warning Duplicate Rule は Matching Rule 有効化後にのみ評価される
+新規 Matching Rule は作成直後は `Inactive` です。Salesforce が既存レコードの一致キー生成を完了し、完了通知メールが届いてから依存先の Duplicate Rule を有効化してください。
+:::
+
+:::predict Account の OWD が `Private` の組織で、西海岸担当者が東海岸チーム所有の既存 `GlobalTech Inc.` Account を重複作成しようとしています。Duplicate Rule が **Enforce sharing rules** の場合、何が起きますか。
+共有ルールによって東海岸 Account が隠れているため、Duplicate Rule は重複を検知できず作成を許してしまいます。Record-Level Security を **Bypass sharing rules** に切り替えると、非公開レコード詳細を漏らさずに全社的な重複を検知できます。
+:::
+
+## 四半期データ品質スコアカードを作る
+
+Duplicate Rule の **Report** ログを組み合わせ、`Open Duplicate Record Sets`、`Top Duplicate Sources`、`Contacts Missing Email` を表示するシンプルなダッシュボードを構築します。書式検証(電話番号・メール形式や州コード)向けの **Validation Rule** と組み合わせ、入口からきれいなデータを保ちましょう。
+
+## あいまい一致、Match Blank Fields、API への影響を理解する
+
+カスタム **Matching Rule** を調整するときは、`Block` にする前に現実の汚れた CSV で全項目組み合わせを検証します。
+
+- **Exact と Fuzzy**: `Email`、`Tax_ID__c`、`DUNS_Number__c` のような一意キーには **Exact** を、`First Name`、`Company Name`、`Street` のタイポや愛称(`Bob` と `Robert`)、法人格ゆれ(`Inc.` と `Incorporated`)には **Fuzzy** を使います。
+- **Match Blank Fields**: `Phone` や `Website` のような任意項目ではチェックを外しておきます。オンにすると電話番号が空欄のまったく無関係な Contact 同士が重複スコア上で近づいてしまいます。
+- **有効化の遅延**: 数十万件規模の Account / Contact がある組織では、一致キー生成がバックグラウンドで非同期実行されます。ピークインポート時間を避けて有効化してください。
+
+最後に、API クライアントへの影響も周知しましょう。Duplicate Rule が **Block** の場合、Data Loader や REST 連携は該当行で `DUPLICATES_DETECTED` エラーを受け取ります(条件で Integration User Profile を除外するか、API 側で `DuplicateRuleHeader.allowSave` を送る場合を除く)。大量移行ユーザーを **Allow + Report** にしておけば、移行を止めずに `DuplicateRecordSet` レポートで後からスチュワードが精査できます。
+
+## 安全な Account / Contact マージをデータスチュワードへ教育する
+
+技術で新規重複の大半を止められても、複雑な過去データの統合には人間の判断が欠かせません。週次で新規 **Duplicate Record Set** を確認する軽量な **Duplicate Steward** 運用を整えましょう。
+
+- **どちらをマスターとして残すか**(通常は有効な契約、請求書、ERP External ID に紐づく古い方)を確認する。
+- **Merge** 前に競合する `Phone`、`Email`、`BillingAddress`、`OwnerId` を慎重に比較し、確認済みの新しい電話番号を古い無効値で上書きしないようにする。
+- **Account / Contact のマージが Validation Rule や Flow を発火させることがある**点を意識し、マージ後に **Field History** と **Related Lists** で Opportunity、Case、Activity の付け替えを確認する。
+- 万一誤ってマージした場合、敗れたレコードは **15 日間 Recycle Bin** に残りますが、子リレーションの手動復元には元のバックアップ情報が必要になります。
+
+月次で `DuplicateRecordSet` 例外率を Marketing Ops と Sales Ops で確認し、問題のある Web フォームやパートナー連携を上流で改善して継続的な信頼性を保ちましょう。
+
+:::exam-lens Matching Rule と Duplicate Rule を明確に分ける
+試験では、**Matching Rule** が*どのように*比較するか(Exact / Fuzzy)、**Duplicate Rule** が*何が起きるか*(Allow/Alert/Report と Block、Enforce と Bypass sharing rules)を決める点が繰り返し問われます。ネイティブでは一度に最大 **3 レコード**までマージでき、敗れたレコードは 15 日間 Recycle Bin に保持されます。
+:::

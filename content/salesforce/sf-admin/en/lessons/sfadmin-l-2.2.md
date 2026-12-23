@@ -22,84 +22,122 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief UX ticket: sales reps complain the Opportunity page feels cluttered and slow
+Sales executives open an Opportunity in Lightning Experience and scroll past 60 fields across one monolithic Details block, including legal compliance checkboxes that only matter when a deal reaches `Closed Won` and partner fields that only apply to Channel deals. Meanwhile, mobile reps want key amount and next-step fields right at the top. You need to redesign the Opportunity **Lightning Record Page** using the **Lightning App Builder**, convert the record details to **Dynamic Forms**, add **component visibility filters**, and activate the page for the right App and Profile combination.
+:::
 
-Sales managers work from three different record layouts copied over years, mobile users see a truncated page, and a new dashboard style home page must reach only the enterprise team. The administrator rebuilds the experience in the Lightning App Builder, choosing page types deliberately, assigning pages per app and profile, and verifying desktop and mobile views before the sales kickoff.
+## Three Lightning page types in Lightning App Builder
 
-## What you need to know
+The **Lightning App Builder** is a drag-and-drop canvas for building custom Lightning Experience interfaces without writing code. It creates three distinct Lightning Page types:
 
-### Page types answer different placement questions
+| Page type | Primary use | Typical components |
+|---|---|---|
+| **App Page** | Standalone one-page app hub (for example, `Sales Ops Hub`) | Report Charts, List Views, Recent Items, custom LWCs |
+| **Home Page** | Landing page when users open an App | Performance Chart, Assistant, Today's Tasks, Dashboard |
+| **Record Page** | Detail view for a specific object (for example, `Opportunity`) | Highlights Panel, Tabs, Related Lists, **Dynamic Forms** |
 
-App pages act as destinations inside an application. Home pages land users in an app workspace. Record pages customise one object record view. Picking the type first prevents building a record layout and assigning it as a home page, a mistake that surfaces as missing navigation rather than an error message. The enterprise dashboard belonged on a home page assigned to that app and profile, not on each opportunity record.
+Always keep **Page Layout** and **Lightning Record Page** roles distinct in your head. Classic Page Layouts still define the fields inside `Record Detail` (if you are not using Dynamic Forms), the order of Related Lists, Quick Actions, and Mobile & Lightning Actions. A Lightning Record Page controls the outer container layout (header, columns, tabs, accordion, report charts) and lets you place individual fields and sections directly using **Dynamic Forms**.
 
-Classify the page by where users land on it. Type first, components second, assignment third.
+## Use Dynamic Forms and Dynamic Actions to cut clutter
 
-### Templates and regions control device layout
+**Dynamic Forms** upgrades a monolithic `Record Detail` block into individual **Field Section** and **Field** components that you can drag anywhere on the Lightning Record Page (including inside separate tabs or sidebars). Its biggest advantage is **conditional visibility**:
 
-A Lightning page template divides the canvas into regions, and the structure adapts per device. A two column desktop template can collapse awkwardly on phones when components carry wide tables. The mobile truncation traced to a wide related list in a narrow region. Fixing the template and component order for the smallest device first kept desktop tidy without a second design. Exam scenarios test this device reasoning directly.
+- Display the `Legal_Review_Completed__c` section **only** when `Amount >= 100000`.
+- Show the `Loss_Reason__c` field **only** when `StageName = Closed Lost`.
+- Hide internal discount approval notes from standard reps using a filter tied to `$User` or `$Permission` (Custom Permissions).
 
-Design for the smallest device first. Wide components in narrow regions truncate on mobile.
+**Dynamic Actions** applies that same conditional logic to buttons in the **Highlights Panel**. Instead of showing every rep a wall of 14 buttons, display `Request Discount Approval` only when `Discount__c > 15` and hide `Clone` on locked historical records.
 
-### Components are reusable placed elements
+Remember one critical security caveat: **component visibility rules are UX conveniences, not security controls**. A user who lacks visibility of a field on the Lightning page can still read or edit that field via Reports, List Views, or API if their Profile or Permission Set grants Field-Level Security (FLS). Pair Dynamic Forms with proper FLS for truly sensitive data.
 
-Standard components arrive with the platform. Custom components arrive from developers or packages. Each placed component carries properties set in the builder. Duplicating pages to change one chart property creates maintenance debt, while a shared component changed once updates everywhere it is placed. The managers three layouts differed by copied components with diverging properties, which the rebuild replaced with one governed record page.
+## Decide page activation and Dynamic Forms structure
 
-Shared components update everywhere. Copied pages drift. Reuse deliberately.
+Use this decision tree to choose the right Lightning App Builder activation scope and layout configuration for the sales team's Opportunity redesign.
 
-### Activation and assignment decide who sees the page
-
-A built page does nothing until activated and assigned. Record pages assign per object, app, and profile with form factor reasoning. Home pages assign per app and profile. The enterprise home page reached nobody until its assignment listed the enterprise profile in the sales app. Testing assignment as an affected profile user is the only proof, because builders see their own drafts and defaults that assignees never receive.
-
-Built is not assigned. Verify activation and assignment in the assignees session.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the sales page rebuild and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Rebuild the sales record and home pages and assign them per app and profile.
-
-1. Inventory the three manager layouts and list where their components diverge.
-2. Create one governed record page with the agreed template and region order.
-3. Create the enterprise home page as a dashboard style app page set.
-4. Activate both pages and assign record page per object, app, and profile with mobile checked.
-5. Verify as a sales manager on desktop and as enterprise user on the home page.
-
-```text
-Page: Opportunity record page (governed)
-Template: Record page with highlights, tabs, related lists
-Assign: Sales app, Sales profile and Enterprise profile, desktop and phone
-Page: Enterprise home page
-Assign: Sales app, Enterprise profile only
-Verify: manager record view, enterprise home view, phone truncation check
+```oca-lab
+{
+  "id": "sfadmin-l-2-2-page-assignment",
+  "type": "branch",
+  "title": "Choose Lightning Record Page activation scope",
+  "prompt": "Select the activation option that matches each team's requirement without overwriting other apps.",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce and Lightning App Builder are trademarks of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Only the Enterprise Sales team using the Sales Console app should see the new Dynamic Forms Opportunity page; Service and SMB users must keep the existing layout. Which activation level fits best?",
+      "choices": [
+        {
+          "label": "App, Record Type, and Profile assignment",
+          "next": "visibility",
+          "verdict": "best",
+          "outcome": "Precise targeted rollout",
+          "explain": "App, Record Type, and Profile is the most specific activation level, letting you target Enterprise Sales in Sales Console without altering Org Default."
+        },
+        {
+          "label": "Assign as Org Default for Desktop and Phone",
+          "verdict": "avoid",
+          "outcome": "Impacts unintended teams",
+          "explain": "Org Default changes the Opportunity page for every user across every app who lacks a more specific override."
+        }
+      ]
+    },
+    "visibility": {
+      "prompt": "On the new Opportunity page, Legal asks to prevent standard reps from ever reading the Margin_Floor__c field, even in reports or API exports. What must you configure?",
+      "choices": [
+        {
+          "label": "Remove Read access via Field-Level Security (and optionally hide on page)",
+          "verdict": "best",
+          "outcome": "True data security enforced",
+          "explain": "FLS blocks reading Margin_Floor__c across Lightning pages, reports, list views, and APIs."
+        },
+        {
+          "label": "Add a Dynamic Forms visibility filter for Admin Profile only",
+          "verdict": "avoid",
+          "outcome": "Security gap remains",
+          "explain": "Visibility filters hide components on the screen only; users can still query the field in reports or via API."
+        }
+      ]
+    }
+  }
+}
 ```
 
-The text block is the build sheet the ticket reviews. Each page line names type, template, and assignment together, because any one alone is an incomplete instruction. The verification line forces desktop, enterprise, and phone checks. Builders who record assignments in this shape stop shipping unassigned pages that look finished in the builder and invisible to users.
+## Understand the Lightning Page activation precedence
 
-| Page type | Lands the user | Assignment key |
-|---|---|---|
-| App page | Navigation destination in an app | App placement |
-| Home page | App landing workspace | App plus profile |
-| Record page | One object record view | Object, app, profile, form factor |
+Salesforce resolves which Lightning Record Page a user sees from **most specific to least specific**:
 
-## Common pitfalls
+1. **App, Record Type, and Profile** (highest specificity).
+2. **App Default** (overrides Org Default inside a specific Lightning App such as `Service Console`).
+3. **Org Default** (fallback for any user without an App or Profile assignment).
 
-- **Building the wrong page type.** Record layouts assigned as homes vanish from navigation. Classify landing first.
-- **Ignoring phone form factors.** Wide components truncate silently. Check the smallest device view.
-- **Copying pages per manager.** Diverging copies rot. Govern one page with shared components.
-- **Activating without assigning.** Builders see drafts users never receive. Assign and test as assignee.
-- **Skipping component properties.** Defaults rarely match the business. Set and record each property.
+During activation, you can also assign form factors independently (**Desktop**, **Phone**, or both). If a field rep complains that they see the brand-new layout on their laptop but the old layout on the Salesforce Mobile App, check whether the activation included **Phone** form factor.
 
-## Exam focus
+:::warning Run Analyze on heavy Lightning Record Pages
+Every extra component, Related List, and Report Chart on the visible landing tab adds browser load time. In Lightning App Builder, click **Analyze** to view the Page Performance score and move secondary components (such as historical notes or rarely used charts) behind inactive tabs so they load only when clicked.
+:::
 
-- Choose app, home, or record page by landing behaviour first.
-- Design templates and regions for the smallest device first.
-- Reuse components instead of copying diverging pages.
-- Activate and assign per app and profile, then verify as assignee.
+:::predict You create an App Page in Lightning App Builder showing a sales KPI dashboard and click **Save**. When a sales manager opens the Sales App navigation bar, the page is missing. What step was skipped?
+Clicking **Save** does not publish the page to users. You must click **Activate**, select the target Lightning App(s) (and optionally Mobile navigation), and save the activation before the page appears in the app menu.
+:::
 
-## Summary
+## Test across desktop, mobile, and profiles
 
-- **Page types answer different placement questions**: App pages act as destinations inside an application.
-- **Templates and regions control device layout**: A Lightning page template divides the canvas into regions, and the structure adapts per device.
-- **Components are reusable placed elements**: Standard components arrive with the platform.
-- **Activation and assignment decide who sees the page**: A built page does nothing until activated and assigned.
-- Prove the end state as an affected user and record before and after values in the ticket.
+After activating the new Opportunity page in a sandbox, preview it using **View as** (Desktop and Phone previews inside Lightning App Builder) and log in as both an Enterprise Sales rep and a Service user. Confirm conditional sections appear and disappear cleanly as `StageName` and `Amount` change, verify required fields still enforce saves, and confirm Service users still see their untouched layout. Document the activation matrix in the change ticket so future page updates never accidentally overwrite an App Default.
+
+## Optimize Lightning App Navigation and Utility Bars
+
+Beyond individual Record Pages, the **App Manager** lets admins shape the entire **Lightning App** shell surrounding those pages: navigation style (**Standard** vs **Console**), custom brand color and logo, ordered **Navigation Items** (objects, App Pages, Dashboards, Reports), **User Profiles** allowed to access the app, and the **Utility Bar**.
+
+Keep navigation bars focused to six to nine high-frequency tabs so users find their daily objects on one row without opening the `More` overflow menu. Place persistent helper tools (such as **Notes**, **Recent Items**, **To Do List**, **History**, or **Omni-Channel**) inside the **Utility Bar** along the bottom edge so reps can reference records or jot call summaries without losing their place on the active Opportunity.
+
+When troubleshooting a ticket that reads "I cannot see the new App Page tab in my Sales App," verify three items in sequence: the App Page was **Activated** and added to the Sales App Navigation Items, the user's Profile has access to that Lightning App in App Manager, and any underlying custom object tabs are set to `Default On` or `Default Off` rather than `Tab Hidden` on their Profile or Permission Set.
+
+## Plan ongoing Lightning Record Page adoption with users
+
+After launching a redesigned Dynamic Forms Record Page, schedule a brief 15-minute walkthrough with one team champion from each department. Collect concrete feedback during the first week: which fields reps still scroll down to find, whether conditional visibility rules hide any field needed during early discovery, and whether the **Phone** form factor displays the top three decision fields clearly without excessive tapping. Track every adjustment inside a sandbox ticket and roll updates out together at the end of the sprint instead of scattering ad-hoc tweaks directly in production. Confirm that **Related List (Single)** components show the exact sort order and column set users expect before retiring any legacy Classic Page Layout assignments.
+
+Verify mobile tab order and tablet breakpoints once more before notifying stakeholders that activation is complete.
+
+:::exam-lens Activation hierarchy and Dynamic Forms limitations
+Exam questions regularly test the three activation levels (**Org Default**, **App Default**, **App/Record Type/Profile**), the difference between **Save** and **Activate**, and the rule that **component visibility filters are UI only** (use FLS for security). Also remember **Related List (Single)** and **Dynamic Related List (Single)** let you place filtered, standalone related lists anywhere on a page.
+:::

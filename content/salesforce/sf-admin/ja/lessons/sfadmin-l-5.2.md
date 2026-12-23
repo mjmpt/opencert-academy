@@ -1,87 +1,98 @@
 ---
 id: sfadmin-l-5.2
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-5.2]
 lang: ja
-title: "アクティビティ、カレンダー、task、メールの生産性"
-summary: "アクティビティ、task の割り当て、カレンダー、メール ツールを設定し、フォローアップが時間どおりに行われ、可視に保たれるようにします。"
+title: "Activities、Calendar、Task、およびメール生産性"
+summary: "Task と Event、WhoId と WhatId、Shared Activities(最大 50 Contact)、Activity Timeline、およびアーカイブを解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile
+    title: "Cert Prep Applications and Activities (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Cert Prep: Administrator: Applications and Activities", "Review Sales and Marketing Applications"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 営業運用チケット: チーム横断で Task、Event、Activity Timeline を統一する
+営業マネージャーから、今週どの Account にフォローアップ電話をしたのか分からないと報告が上がりました。チームの半分は個人のノートに To-Do を書き、数名は Opportunity ではなく Contact に Task を記録し、カレンダー招待も Salesforce 内に現れません。**Activity Settings** を設定し、**Task** と **Event** の運用を標準化し、**Activity Timeline** を最適化し、**Roll up activities to a contact's primary account** を有効化して、リーダーが顧客接点を 1 箇所で正確に把握できるようにする必要があります。
+:::
 
-フォローアップが滑り落ちます。task は個人リストに座り、カレンダー招待は Account のコンテキストを欠き、送信されたメールがレコードのタイムラインに決して届かないためです。管理者はアクティビティ設定、task 所有権ルール、メール統合ポイントを標準化し、次に通話、task、会議、メールがすべて Account タイムラインに順序どおりに現れる顧客経路 1 件を実演します。
+## Task、Event、Log a Call を区別する
 
-## 押さえておくべきこと
+Salesforce は 2 つの中核 Activity オブジェクトで顧客接点を表現します。
 
-### アクティビティは作業をレコードに紐付ける
+| 活動種別 | 時間形状 | 代表的な用途 | 主な項目 |
+|---|---|---|---|
+| **Task** | 期限日を持つ時点アクション | フォロー電話、契約書送付、デモ準備 | `Subject`、`ActivityDate`(期限日)、`Status`、`Priority`、`WhoId`、`WhatId` |
+| **Event** | 開始・終了日時を持つ予定 | ディスカバリー会議、QBR、訪問ワークショプ | `Subject`、`StartDateTime`、`EndDateTime`、`Location`、`Attendees` |
+| **Log a Call** | `Status = Completed` の完了済み Task | 直前の通話メモを記録 | `CallOutcome`、`Comments`、`WhoId`、`WhatId` |
 
-レコードに対して記録された通話、task、イベント、メールが、チームが信頼するアクティビティ タイムラインを構築します。記録の規律が、次の担当者が履歴を見るか、質問を繰り返すかを決めます。監査では、通話がメモとして記録され、メールが個人のボックスから送信されていることが見つかりました。どちらも同僚には見えません。件名と関連レコードの既定値を持ってタイムラインからアクティビティ記録を必須とすることで、フォームを追加せずに共有された記憶が回復しました。
+すべての Task と Event に存在する 2 つの重要なポリモーフィックルックアップ項目を押さえてください。
 
-タイムラインの外にある履歴はチームには存在しません。アクティビティはレコードが存在する場所に記録してください。
+- **`WhoId`(Name)**: **人物**レコード(**Contact** または **Lead**)のみを指します。
+- **`WhatId`(Related To)**: **非人物**レコード(**Account**、**Opportunity**、**Case**、**Campaign**、または **Allow Activities** が有効なカスタムオブジェクト)を指します。
 
-### Task には所有者、期日、可視性が必要である
+`WhoId` と `WhatId` の違いを知っていれば、`Name` 項目に `Opportunity` を入れられない理由(Opportunity は `Related To` に入る)がすぐ分かります。また `WhoId` に `Lead` を入れた場合、変換前の Lead は独立して存在するため `WhatId` は入力不可となります。
 
-所有者と期日のない task は願いです。割り当てルール、期限超過 task にフィルターされたリストビュー、期日前の通知によりフォローアップが前進します。休暇中の委任により、所有 task が静かに経過するのを許すのではなく一括で再割り当てされます。管理者が構築した期限超過レポートは月曜日の儀式項目となりました。経過した task が顧客エスカレーション時ではなく数分で表面化したためです。
+## Activity Settings とロールアップを最適化する
 
-所有者と日付のない task は不可視に経過します。期限超過ビューと委任により正直に保ってください。
+**Setup > Feature Settings > Sales > Activity Settings** を開き、組織全体の生産性挙動を制御します。
 
-### カレンダーは共有された現実を示す
+- **Enable Activity Reminders**: 期限到来 Task や直近 Event のブラウザ通知を表示します。
+- **Enable Group Tasks**: マネージャーが 1 つの Task を複数ユーザーへ同時割り当てし、各自が自分の完了状況を追える独立コピーを作成します。
+- **Allow Users to Relate Multiple Contacts to Tasks and Events(Shared Activities)**: 同じ会議を 10 回記録する代わりに、1 つの商談 Event や Task に最大 **50 名の Contact** を紐づけられます。
+- **Roll up activities to a contact's primary account**: Contact や Opportunity に記録された活動を親 Account の **Activity Timeline** に自動表示し、経営陣へ Account 単位の完全な接点履歴を提供します。
 
-カレンダー共有により、チームは選択された設定を超えてプライベートな詳細を公開することなく空き具合を見ることができます。Account と Contact にリンクされたイベントは、コンテキストを会議に運びます。顧客会議のための重複カレンダーと個人招待により、二重予約とコンテキストの欠落が生じました。標準化ではチームごとの既定カレンダー共有を設定し、レイアウト ガイダンスを通して顧客イベントに関連レコードを必須としました。
+## Lightning Activity Timeline を構成する
 
-チーム カレンダーには合意された共有が必要です。顧客イベントにはコンテキストのために関連レコードが必要です。
+Lightning Experience では、**Activity Timeline** が **Next Steps**(予定されている未完了 Task と Event)と **Past Activity**(完了済み Task、通話ログ、送信メール、過去 Event)を明確に分けます。ユーザーは活動種別(`Calls`、`Emails`、`Events`、`Tasks`)や期間で絞り込めるため、更新件数の多い Account でも読みやすく保てます。
 
-### メール ツールはメッセージをレコードに接続する
+もしチームから「Tasks タブには完了履歴があるのに、カスタムオブジェクト上の Activity Timeline が見えない」と言われたら、Object Manager で該当カスタムオブジェクトの **Allow Activities** がオンになっていること、および Lightning Record Page に **Activity** コンポーネントが配置されていることの 2 箇所を確認してください。
 
-Email to Case、統合されたメール クライアント、記録された送信メールにより、やり取りがレコードに紐付きます。テンプレートは承認された文言で一般的な返信を速めます。システムの外にある個人の受信箱の習慣は、可視性とコンプライアンス検索を壊します。再構築では、ライセンスがある場所で統合メールを自動的に記録し、上位の返信に対する承認済みテンプレートを追加し、送信メールが Contact タイムラインに現れることを検証しました。
+## カレンダー共有と繰り返し Task / Event
 
-レコードの外にある顧客メールは監査時には不可視です。統合し、テンプレートを用意し、タイムラインを検証してください。
+Salesforce カレンダーでは、個人予定と並行して **Public Calendar**(`HQ Demo Room` や `Customer Training Schedule` など共有リソース用)を管理できます。個人カレンダー共有はユーザー自身の設定で `Hide Details`、`Show Details`、`Full Access` を選びます。
 
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用でアクティビティ タイムラインの標準を再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
+定期的な顧客定例には **Recurring Tasks** と **Recurring Events**(隔週チェックイン通話など)を有効化します。繰り返しシリーズを編集すると将来の予定も一貫して更新され、Opportunity クローズ後に孤立した予定が残るのを防げます。
 
-## 実際の仕組み
+:::warning 活動の自動アーカイブは履歴レポートに影響する
+プラットフォーム性能維持のため、Salesforce は通常 365 日以上経過した完了済み Task および終了済み Event を標準クエリや標準 UI ビューから自動アーカイブします。アーカイブ済み活動もレコードの Activity Timeline 上での閲覧や **Data Loader(Export All)** / SOQL `ALL ROWS` でのエクスポートは可能なため、コンプライアンスレポート設計時に考慮してください。
+:::
 
-1 つの顧客タイムラインのためにアクティビティ記録、task 所有権、カレンダー共有、メール取り込みを標準化します。
+:::predict 営業担当がカスタムオブジェクト `Project__c` を作成し、フォローアップ Task を記録したいと考えています。Lightning App Builder を開いたところ **Activity** コンポーネントに `New Task` や `Log a Call` が表示されません。どの設定が抜けていますか。
+Object Manager の `Project__c` カスタムオブジェクト定義で **Allow Activities** チェックボックスがオフになっています。**Allow Activities** を有効にすると、Task、Event、および Activity Timeline コンポーネントが使えるようになります。
+:::
 
-1. 通話、task、イベントがタイムラインから関連レコードに対して記録されるよう、アクティビティの既定値を設定します。
-2. 月曜レビューのために所有者フィルターを持つ期限超過および期限間近の task ビューを構築します。
-3. チーム カレンダー共有の既定値を設定し、顧客イベントに関連レコードを必須とします。
-4. 統合メール記録を有効にし、上位の返信に対する承認済みテンプレートを公開します。
-5. 顧客経路 1 件を歩み、タイムライン順序で通話、task、会議、メールを検証します。
+## 営業ペルソナ横断で活動衛生を検証する
 
-```sql
-SELECT Status, COUNT(Id) task_count FROM Task GROUP BY Status LIMIT 10
-SELECT Id, Subject, OwnerId, ActivityDate, Status FROM Task WHERE IsClosed = false ORDER BY ActivityDate ASC LIMIT 10
-SELECT Id, Subject, StartDateTime, AccountId FROM Event WHERE StartDateTime >= TODAY() LIMIT 10
-```
+Sandbox で、Contact へのテスト通話ログ、**Shared Activities** で 3 名の Contact と Opportunity を紐づけた Event、そして期限付き Task を作成します。営業マネージャーとして親 **Account** を開き、3 件すべてが Activity Timeline にロールアップされること、リマインダー通知が動くこと、`Activities with Accounts` レポートタイプで正確に集計されることを確認してください。
 
-これらのクエリはフォローアップの健全性を明らかにします。Task ステータスのグループ化は、まだ対応を必要とする作業の割合を示します。期日順の未完了 task は、チームが最初に片付けなければならない期限超過の縁を示します。Account リンクを持つ今後のイベントは、会議が顧客コンテキストを運んでいるかどうかを示します。これらを合わせると、生産性に関する苦情は所有者を持つ日付付きリストに変わります。これはマネージャーが実際にフォローアップを修正する形式です。
+## Task Type、Priority 選択肢、Event 公開範囲を標準化する
 
-| アクティビティ | 所有するもの | 可視性の落とし穴 |
-|---|---|---|
-| 通話ログ | 会話履歴 | メモ フィールドがタイムラインから通話を隠す |
-| Task | 所有されたフォローアップ | 所有者のいない task が静かに経過する |
-| イベント | 会議コンテキスト | 個人招待に Account リンクがない |
-| メール | やり取りの記録 | 個人の受信箱は監査時に不可視 |
+初期状態の Salesforce では `Task` Status(`Not Started`、`In Progress`、`Completed`、`Waiting on someone else`、`Deferred`)と `Priority`(`High`、`Normal`、`Low`)が用意されています。営業マネージャーが活動の内訳を分析できるよう、`Type` 選択リスト(`Discovery Call`、`Renewal Follow-Up`、`Executive Check-In`、`Support Escalation`)をカスタマイズしましょう。
 
-## よくある落とし穴
+新しい管理者がつまずきやすい **活動レポート** の注意点は 2 つです。
 
-- **顧客作業をメモ フィールドに記録する。** タイムラインは次の担当者には空のままです。アクティビティを正しく記録してください。
-- **所有者のいない task を作成する。** 願いはエスカレーションされません。常に所有者と期日を割り当ててください。
-- **顧客会議を個人的に予約する。** コンテキストと空き具合が消えます。カレンダーを共有し、レコードをリンクしてください。
-- **顧客メールをシステムの外で送信する。** 監査で何も見つかりません。メールを統合し、タイムラインを検証してください。
-- **休暇の委任を省略する。** 所有者が不在の間に task が経過します。不在前に一括で委任してください。
+- **Tasks vs Events フィルター**: 標準の `Tasks and Events` レポートでは、常に **Show** フィルター(`Open Activities`、`Completed Activities`、`Open & Completed Activities`)と `Date` 範囲境界を確認します。
+- **Event 公開範囲と Private Event**: ユーザーは人事面談や通院など機密の予定をカレンダー上で **Private** にでき、時間枠だけブロックしつつ件名や詳細を同僚(カレンダー UI を直接見る管理者を含む)から隠せます。
 
-## 試験のポイント
+`Type` や `Status` を自動入力する軽量な **Lightning Quick Action**(`New Discovery Call`、`Log Executive QBR`)を組み合わせ、煩雑なドロップダウン操作を減らすことが定着率向上への最短ルートです。
 
-- 通話、task、イベント、メールを関連レコードのタイムラインに記録してください。
-- すべての task に所有者と期日を割り当て、週次に期限超過ビューをレビューしてください。
-- チーム カレンダーを慎重に共有し、顧客イベントをレコードにリンクしてください。
-- メール取り込みを統合し、一般的な返信に対する承認済みテンプレートを公開してください。
+## コンプライアンスと連携して活動移行とアーカイブ保持を計画する
 
-## 要約
+買収やシステム統合でレガシー CRM の活動を移行する際は、Data Loader 実行前に **WhoId**(Contact/Lead)と **WhatId**(Account/Opportunity/Case)のマッピングを慎重に確認してください。`Lead` に紐づく Task / Event は `WhatId` を同時設定できないこと、そして 365 日超の完了活動はインポート後に標準 UI と標準レポートから自動アーカイブされることを覚えておきます。法務・コンプライアンス部門と早めに協議し、**Data Loader(Export All)** や外部アーカイブ基盤で何年保持すべきか文書化してください。まず Sandbox で 20 行テスト投入を行い、`ActivityDate`、`Status`、`OwnerId`、**Activity Timeline** の表示を確かめます。
 
-- **アクティビティは作業をレコードに紐付ける**: レコードに対して記録された通話、task、イベント、メールが、チームが信頼するアクティビティ タイムラインを構築します。
-- **Task には所有者、期日、可視性が必要である**: 所有者と期日のない task は願いです。
-- **カレンダーは共有された現実を示す**: カレンダー共有により、チームは選択された設定を超えてプライベートな詳細を公開することなく空き具合を見ることができます。
-- **メール ツールはメッセージをレコードに接続する**: Email to Case、統合されたメール クライアント、記録された送信メールにより、やり取りがレコードに紐付きます。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+四半期監査では **Shared Activities** レポートが期待と合致し、主要なカスタム活動項目が標準の `Activities with Accounts` および `Activities with Opportunities` レポートタイプに含まれていることも点検してください。
+
+:::exam-lens WhoId と WhatId、Shared Activities、Allow Activities を押さえる
+**`WhoId`(Name)** = Lead または Contact(人物)、**`WhatId`(Related To)** = Account、Opportunity、Case、またはカスタムオブジェクト(レコード)、**Shared Activities** は 1 Task/Event に最大 **50 Contact**、**Group Tasks** は担当者ごとに独立コピーを作成、そしてカスタムオブジェクトで Task/Event を使うには **Allow Activities** が必須である点を確実に覚えておきましょう。
+:::

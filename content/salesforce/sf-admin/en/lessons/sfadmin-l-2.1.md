@@ -22,81 +22,74 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Build ticket: modeling custom Warranty records in Object Manager
+The service operations team tracks hardware warranties in a spreadsheet because standard Cases only capture individual incidents, not the underlying coverage term, serial number, or product tier. You are asked to create a custom `Warranty__c` object in Object Manager, pick the right field data types (including an External ID for ERP sync and a global picklist for status), configure field-level security deliberately, and avoid adding fields that duplicate standard Account or Product data.
+:::
 
-The service team tracks loaner equipment in a spreadsheet and asks for a custom object before the next audit. The administrator must create the object with the right field types, required fields only where the business truly requires them, and help text that stops the next wrong entry. A draft created in the change window with a text field holding dates would poison every report for a year, so field type choices carry the lesson.
+## Standard objects versus custom objects
 
-## What you need to know
+Salesforce provides **standard objects** such as `Account`, `Contact`, `Lead`, `Opportunity`, `Case`, `Campaign`, and `Product2` out of the box. Standard objects come pre-wired with Salesforce features such as Lead Conversion, Opportunity Stages, Case Assignment Rules, and Campaigns. Always use a standard object when your business process matches its core purpose; extending it with custom fields preserves all native automation and reporting.
 
-### Objects are tables with behaviour attached
+Create a **custom object** (ending in `__c` in the API, such as `Warranty__c`) when your data represents a distinct business entity with its own lifecycle, owner, record count, or sharing requirement. In the brief, a single Account may hold dozens of separate hardware warranties, each expiring on a different date and linked to different Cases. Storing those fields on Account would overwrite old warranties or clutter the page with `Warranty_1__c`, `Warranty_2__c` anti-patterns.
 
-A custom object defines records with standard fields such as owner, created date, and name, plus custom fields the org adds. Object settings control searchability, activity tracking, and sharing defaults. Creating the object in the wrong place or with the wrong singular and plural labels confuses every later screen, report, and API name. The API name is permanent in practice because integrations and reports reference it, so naming discipline at creation is worth minutes of care.
+When creating a custom object in Object Manager, make four deliberate configuration choices up front:
 
-Choose display labels for humans and API names for the future. The API name outlives every label debate.
+- **Record Name data type**: choose **Text** (for human-readable titles users type) or **Auto Number** (for guaranteed sequential IDs like `WRN-{0000}`).
+- **Allow Reports**: check this so users can build reports and dashboards on the new object.
+- **Allow Activities**: check this if users need Tasks, Events, and Email logs attached to warranties.
+- **Allow Search**: check this so warranties appear in Global Search results (otherwise users will report missing data).
 
-### Field types decide what bad data can exist
+Also decide whether to create a **Custom Tab** immediately so users can access the object from an app navigation bar, and decide the object's initial **Organization-Wide Default** sharing model (typically `Private` or `Controlled by Parent` until business rules justify opening access).
 
-Text fields accept anything. Date fields reject invalid dates. Picklists constrain values to a known set. Number and currency fields enable arithmetic and reporting. A date stored as text sorts wrongly, filters wrongly, and breaks fiscal grouping. The equipment object needed a real date field for the due date and a picklist for condition, not two text fields that accepted whatever a tired user typed at midnight. Type choice is data quality decided at design time.
+## Choose field data types carefully before data arrives
 
-Pick the narrowest type the business rule allows. Text is the type of last resort, not the default.
+Picking the wrong data type forces painful migrations later. While some field type conversions are allowed in Salesforce (for example, Text to Text Area), others risk data loss or are completely blocked once referenced by Apex, Flows, or Integrations.
 
-### Required fields need a business owner per field
-
-Marking a field required forces entry on create and edit through the interface, while integrations and imports feel the same constraint through validation. Overuse punishes users with blocked saves and workarounds in notes fields. The administrator agrees each required field with the process owner and writes the reason in help text. Due date and borrower were required. Serial number stayed optional at creation because vendors sometimes delay it, a decision recorded in the ticket instead of rediscovered during the audit.
-
-Every required field needs a named business reason. Without one, the field becomes friction users route around.
-
-### Help text and field descriptions prevent repeat tickets
-
-Inline help text guides the person typing. Field descriptions guide the next administrator and the report builder. Both belong in the build, not in a follow up ticket. A condition picklist with help text defining each value stopped three wrong entries in the first week. Descriptions also protect the org during staff turnover, because the next admin reads intent from the field itself instead of reverse engineering a spreadsheet nobody owns any more.
-
-Write help text for typists and descriptions for builders. Both are part of the field, not documentation extras.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the loaner equipment object build and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Build the loaner equipment object with disciplined types and prove entry behaviour.
-
-1. Create the custom object with final labels and a clean API name before adding fields.
-2. Add a date field for due date, a picklist for condition, and a lookup to the borrower account.
-3. Mark only borrower and due date required, each with help text stating the business reason.
-4. Write field descriptions that define each picklist value for report builders.
-5. Create one record as a standard user and confirm wrong type entries are rejected.
-
-```sql
-SELECT Id, Equipment_Name__c, Borrower__c, Due_Date__c, Condition__c FROM Equipment__c WHERE Due_Date__c <= TODAY() LIMIT 20
-DESCRIBE Equipment__c
-```
-
-The query reads the object the way reports will. Due_Date__c compares as a real date, so overdue equipment lists correctly. Condition__c filters as a picklist value instead of free text. DESCRIBE in a developer tool shows the field definitions the build created. The point for the exam is type first: every downstream filter, report grouping, and validation rule inherits the types chosen here.
-
-| Field need | Correct type | Trap avoided |
+| Field requirement | Recommended data type | Key admin consideration |
 |---|---|---|
-| Due date for overdue lists | Date | Text sorting and invalid dates |
-| Condition values | Picklist | Free text variants in reports |
-| Borrower link | Lookup to Account | Typed names that never match |
-| Serial number sometimes late | Text, optional | Blocked saves while vendor delays |
+| Unique ERP warranty key for upsert | `Text` marked **External ID** + **Unique** | Enables Data Loader upsert without knowing Salesforce 18-char IDs |
+| Standardized status list shared across objects | `Picklist` backed by **Global Value Set** | Single update keeps Warranty, Asset, and Case statuses aligned |
+| Coverage term linked to product category | **Dependent Picklist** (controlling + dependent) | Guides agents to valid combinations without complex validation rules |
+| Calculated days remaining until expiration | `Formula (Number)` | Read-only, always fresh, consumes zero storage, cannot trigger Flows directly |
+| Currency amount for replacement value | `Currency` | Respects org/record currency formatting and multi-currency conversion |
+| Long troubleshooting history notes | `Long Text Area` | Cannot be filtered in reports or referenced in most formula fields |
 
-## Common pitfalls
+Avoid creating `Text` fields for structured dates, numbers, or enumerated choices. Typing `"Jan 5"`, `"01/05/26"`, or `"Active "` breaks sorting, range filters, and automation conditions.
 
-- **Defaulting every field to text.** Dates and amounts then sort and sum wrongly forever. Choose narrow types.
-- **Marking everything required.** Users route around friction into notes fields. Require only with a business reason.
-- **Renaming API names later.** Integrations and reports break silently. Commit the API name carefully at creation.
-- **Skipping help text.** The next wrong entry becomes the next ticket. Write guidance into the field.
-- **Testing only as admin.** Standard user entry exposes required and type behaviour admins miss. Prove with a real entry.
+## Understand Field-Level Security, Requiredness, and Page Layouts
 
-## Exam focus
+Salesforce enforces field access and requiredness at multiple independent layers. Confusing them causes classic "I hid the field on the Page Layout, why can users still edit it via API?" tickets.
 
-- Create objects with deliberate labels and permanent API names.
-- Choose the narrowest field type the business rule allows.
-- Require fields only with a recorded business reason and help text.
-- Write descriptions so the next builder inherits intent.
+- **Page Layout Required**: enforces a value **only** when a user saves through that specific classic Page Layout (not via API, Data Loader, Flows, or another layout).
+- **Universally Required** (checkbox on the field definition itself): enforced across **every** entry path including API, Data Loader, Apex, and Flows. Use this only for data that must truly exist on every single record forever.
+- **Field-Level Security (FLS)**: set on Profiles and Permission Sets, controls whether a user can **Read** or **Edit** the field **everywhere** (UI, List Views, Reports, API, Search). Hiding a field on a Page Layout only removes it from that screen; it is **not** security.
 
-## Summary
+## Track field history and plan Schema Builder reviews
 
-- **Objects are tables with behaviour attached**: A custom object defines records with standard fields such as owner, created date, and name, plus custom fields the org adds.
-- **Field types decide what bad data can exist**: Text fields accept anything.
-- **Required fields need a business owner per field**: Marking a field required forces entry on create and edit through the interface, while integrations and imports feel the same constraint through validation.
-- **Help text and field descriptions prevent repeat tickets**: Inline help text guides the person typing.
-- Prove the end state as an affected user and record before and after values in the ticket.
+Enable **Field History Tracking** on up to 20 high-value fields per object (such as `Status__c`, `Expiration_Date__c`, or `Coverage_Tier__c`) so auditors can inspect who changed a field, when, and the old versus new values. Note that Field History tracks changes from the moment you enable it forward, never retroactively.
+
+Use **Schema Builder** (Setup > Objects and Fields > Schema Builder) to visualize relationships across Account, Warranty, Product, and Case during design reviews. Note one practical quirk: fields created directly inside Schema Builder do **not** prompt you for Page Layout placement or FLS automatically, so remember to verify both afterward in Object Manager.
+
+:::warning Deleting a custom field sends it to the Recycle Bin for 15 days
+Deleting a field from Object Manager moves it to **Deleted Fields** for 15 days before permanent purge (and blocks deletion if referenced by formulas, Flows, or Apex). Even more importantly, never hard-delete fields in production without first exporting backups and checking **Where is this used?** in Object Manager.
+:::
+
+:::predict An admin removes the `Internal_Cost__c` field from the Support Agent **Page Layout** to hide vendor pricing from support reps. A rep opens a Salesforce report and still adds `Internal_Cost__c` as a column. Why?
+Page Layouts control visual screen placement only, not security. To prevent support reps from reading `Internal_Cost__c` in reports, list views, search, and API queries, the admin must remove **Read** access via **Field-Level Security (FLS)** on their Profile or Permission Sets.
+:::
+
+## Validate custom object readiness in a sandbox
+
+Before packaging `Warranty__c` in a Change Set, confirm: the API name matches team conventions, the **Global Value Set** is included in the Change Set alongside the field, FLS is granted via a dedicated Permission Set rather than cloning Profiles, **Allow Search** and **Allow Reports** are checked, and **Where is this used?** is clean on any deprecated fields. Test creating a record as a standard user and verify the record appears in Global Search and a basic custom report.
+
+## Manage picklists, Record Types, and dependency hygiene
+
+When adding new values to an existing Picklist field that is already used across multiple **Record Types**, remember that Salesforce prompts you to choose **which Record Types** should receive the new value. Forgetting to check a Record Type leaves those users opening a ticket asking why the new option is missing from their dropdown.
+
+Likewise, when configuring **Dependent Picklists**, keep the controlling field cleanly modeled and audit matrix mappings whenever you add or deactivate a value. Always **deactivate** obsolete picklist values rather than deleting them so historical records keep their reported values intact, or use **Replace** in Setup to map deprecated values cleanly onto an approved active value across all existing records in one pass.
+
+Before creating any new custom field in production, ask three governance questions: does a standard field already exist for this purpose, will the field need to be indexed or used in Data Loader upserts (External ID), and which Permission Sets will receive `Read` and `Edit` FLS? Answering those three questions up front keeps Object Manager tidy for years.
+
+:::exam-lens Know FLS vs Page Layouts and External IDs
+Expect exam questions distinguishing **Page Layout** (UI convenience) from **FLS** (true security across UI, reports, and API). Remember that **External ID** fields power upserts and accelerate indexed queries, **Global Value Sets** share picklist values across objects, and **Schema Builder** skips automatic FLS/layout prompts when creating fields.
+:::

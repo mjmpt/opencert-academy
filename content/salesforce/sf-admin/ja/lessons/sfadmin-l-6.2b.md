@@ -1,86 +1,104 @@
 ---
 id: sfadmin-l-6.2b
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.2]
 lang: ja
-title: "ダッシュボード、実行ユーザー、更新の規律"
-summary: "正しい実行ユーザー、動的ビュー、更新習慣を持つダッシュボードを構築し、指標が閲覧者のアクセスと一致するようにします。"
+title: "Dashboard、Running User、および更新運用"
+summary: "固定 Running User と Dynamic Dashboard、Dashboard Filter(最大 3 個)、Subscription、およびフォルダ分離を解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/reports-dashboards-quick-look/learn-about-reports-and-dashboards
+    title: "Learn About Reports and Dashboards (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Learn About Reports and Dashboards", "running user"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://help.salesforce.com/s/articleView?id=sf.rd_folders_share_enhanced.htm&language=en_US&type=5
+    title: "Share a Lightning Report or Dashboard Folder (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Share a Lightning Report or Dashboard Folder", "Open the folders list", "folder access level"]
+  - url: https://help.salesforce.com/s/articleView?id=sf.analytics_folder_access_chart.htm&language=en_US&type=5
+    title: "Compare Access Levels for Report and Dashboard Folders"
+    checked: 2026-12-23
+    expect: ["Compare Access Levels", "View reports or dashboards in the folder", "Share a folder"]
+  - url: https://help.salesforce.com/s/articleView?id=000331273&language=en_US&type=1
+    title: "Resolve common errors for Dashboard Components"
+    checked: 2026-12-23
+    expect: ["Data Not Available", "Common with Dynamic Dashboards"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 地域別の責任者にDashboardの数字が違って見える
+月曜09:00に、2人の地域営業VPが同じ**Sales Executive Dashboard**を開きます。USのVPにはOpen Pipelineが`$4.2M`、EMEAのVPには`$1.8M`と表示されるか、`You don't have access to the source report`というエラーが出ます。経営陣は毎週月曜の朝に自動更新し、メールにも届くよう求めています。**Dynamic DashboardとRunning User**の違い、**Dashboard Filter**、**Dashboard Subscription**、元の**Report Folder**へのアクセスを整理します。
+:::
 
-ダッシュボードは、それを開くすべての地域マネージャーに会社の合計を示し、更新に関する苦情が積み上がった後は古い数値を示します。管理者は実行ユーザーを調査し、必要な場所で動的可視性を持ってダッシュボードを再構築し、更新タイミングを文書化します。各閲覧者が既知の鮮度で正しいデータを見るようにするためです。
+## Dashboardの表示データを決めるRunning User
 
-## 押さえておくべきこと
+Salesforce Dashboardは元となる**Source Report**からデータを取得し、**View Dashboard As**という単一のセキュリティコンテキスト（**Running User**）で実行します。これはDashboardの動作とアクセス制御を左右する重要な設定です。
 
-### ダッシュボードは基になるレポートを視覚化する
+| View Dashboard As | 使われるセキュリティコンテキスト | 誰に同じ数値が表示されるか | Platform上の上限 |
+|---|---|---|---|
+| **Me**（固定ユーザー） | Dashboard作成者のアクセス | Folderにアクセスできる全員に作成者の表示が出る | 標準Dashboardは上限なし |
+| **Another person**（固定ユーザー） | 指定した役員やサービスユーザー | Folderにアクセスできる全員に指定ユーザーの表示が出る | 指定ユーザーを無効化すると更新できなくなる |
+| **The dashboard viewer**（**Dynamic Dashboard**） | ログイン中の各ユーザー自身のアクセス | 各自がアクセスできる行だけ表示される | Editionごとの上限（例: Enterprise 5、Unlimited 10。Developerは3） |
 
-ダッシュボード コンポーネントはレポートを読み、テーマを中心にチャート、指標、テーブルを表示します。コンポーネント フィルターにより、共有レポートを閲覧者コンテキストごとに狭めることができます。ダッシュボードは、その情報源レポート、母集団、鮮度と同じくらい正しいです。問題となった合計は、管理者実行ユーザーで表示されたテリトリー フィルターのない情報源レポートにたどり、チャートの障害ではありませんでした。まずレポートを修正してください。次にダッシュボードが色で真実を語ります。
+System Administratorを広く共有するDashboardの固定Running Userにする前に、セキュリティへの影響を確認します。OpportunityのOWDが`Private`でも、AdminをRunning UserにするとDashboard Folderを閲覧できる全員にOrg全体のDealを集計表示できます（ただしSource Reportを開いたときは、レコード共有がその閲覧者に適用されます）。
 
-ダッシュボードの障害は通常、情報源レポートに宿ります。スタイル設定の前にコンポーネントをクエリに照合してください。
+役員が「Drill-downで個別データを見せず、全社合計だけを表示したい」と求めるなら、適切な権限の固定Running Userを使います。地域マネージャーに「共有Dashboardの中で自分のRegionだけ表示したい」と求められたら、**Dynamic Dashboard**（`The dashboard viewer`）を使います。1つのDashboardで各地域を安全に表示でき、5つの複製を保守する必要がありません。
 
-### 実行ユーザーが可視な行を決める
+## Dashboardを複製せずFilterを追加する
 
-各ダッシュボードは実行ユーザー (running user) として実行され、そのアクセスがすべての閲覧者に示されるデータを決めます。管理者実行ユーザーは組織全体をすべての閲覧者に示し、地域間で合計が漏れました。代わりに動的ダッシュボードはログイン ユーザーとして実行されるため、各閲覧者は許可された行だけを見ます。動的を選択すると更新コントロールとエディションの配慮がコストとしてかかり、固定実行ユーザーにはすべての閲覧者への慎重な信頼が必要です。その選択はパフォーマンスの価格タグを持つセキュリティ決定です。
+`US Pipeline`、`EMEA Pipeline`、`APAC Pipeline`のDashboardを別々に維持する代わりに、1つのMaster Dashboardに最大**3つのDashboard Filter**（`Billing Country`、`Segment`、`Fiscal Quarter`など）を追加します。利用者は実行時にFilter値を選択し、対応するChartがすぐ再計算されます。
 
-実行ユーザーはセキュリティの選択です。管理者実行ユーザーは設計上、すべての閲覧者に漏れます。
+**Dashboard Filter**には運用上の注意があります。Dynamic Dashboardには共有のキャッシュSnapshotを計算する単一のRunning Userがありません。そのため、Dynamic Dashboardを他の利用者向けの**Scheduled RefreshやEmail Subscription**と簡単に組み合わせることはできません。各閲覧者がDashboardを開くと、その人自身のセキュリティコンテキストで最新データが計算されます。
 
-### 更新タイミングが鮮度への信頼を決める
+## Subscription、更新、Folder分離を管理する
 
-ダッシュボードは最終更新タイムスタンプを保持し、権限を持つユーザーによる更新時、または利用可能な場所ではスケジュールで更新されます。古いダッシュボードは月曜会議で自信たっぷりの誤った決定を駆動します。再構築ではダッシュボードの説明に可視な更新ガイダンスを追加し、リーダーシップ用のコピーに朝の更新習慣を追加しました。コンポーネントレベルの鮮度メモは、閲覧者が先週のチャートが四半期を依然として支配していると推測することに望みを託すよりも優れています。
+利用者は自分で、または適切な権限を持つAdminが宛先を登録して、**Report Subscription**や**Dashboard Subscription**による定期メールSnapshotを受け取れます（例: 毎週月曜07:00）。Lightning ExperienceではReportsまたはDashboardsタブを開き、左パネルでFolder viewを選びます。対象Folderのアクションメニューから **Share** を選択し、User、Group、Role、Territoryを指定して共有します。Salesforceでは**Dashboard Folder**と**Report Folder**は別々に管理されます。
 
-鮮度をダッシュボードとともに公開してください。ユーザーが信頼する古い数値は、欠落した数値よりも悪いです。
+- 固定の Running User の権限でダッシュボードのデータが決まります。Dashboard Folder にアクセスできても、参照元の Report Folder にアクセスできない閲覧者がグラフを開くと **Data Not Available** が表示される場合があります。
+- ただし**View Report**をクリックして元の行にDrill-downすると、Salesforceは**Report Folder**へのアクセスを確認します。Source ReportがPrivate Folderや共有されていないFolderにあると、閲覧者はブロックされます。
+- **Dynamic Dashboard**では、閲覧者にDashboard FolderとすべてのSource Report Folderへのアクセスが必要です。どちらかが欠けるとWidgetにアクセスエラーが表示されます。フォルダの共有ダイアログでは **Can view**、**Can edit**、**Can manage** から選びます。それぞれ Viewer、Editor、Manager のアクセス レベルに対応します。フォルダのアクセス レベルに加えて、レポートを実行または編集するためのユーザー権限も確認してください。
 
-### サブスクリプションはダッシュボードを受信箱に届ける
+:::warning 固定Running Userを無効化するとScheduled Dashboardもすぐに止まる
+User Lifecycleの手順として、退職したAdminや役員を無効化する前に、その人が**Running User**のDashboardがないか確認してください。Running UserがInactiveになると、Active Userへ割り当て直すまでDashboardを更新できません。
+:::
 
-ダッシュボード サブスクリプションは、スケジュールで選択された受信者にスナップショットをメールします。サブスクリプション受信者は、一部の構成では自身のアクセスにかかわらず実行ユーザーのデータを見ます。これは実行ユーザーの選択と同じセキュリティ レビューが必要です。管理者はサブスクリプション リストを地域境界に対して監査し、地域をまたぐサブスクライバーを削除しました。配信の便利さが、行可視性のルールより上位になることは決してありません。
+:::predict Adminが**View Dashboard As**を`The dashboard viewer`（Dynamic Dashboard）に設定し、共有`Sales Leadership` Dashboard Folderに保存しました。地域営業担当者が開くと、2つのChartにInsufficient Accessエラーが表示されます。なぜですか。
+**Dynamic Dashboard**では、各閲覧者が自分の権限でSource Reportを実行します。担当者に、その2つのSource Reportがある**Report Folder**のViewerアクセスがないか、Reportで使うカスタムオブジェクトや項目のRead権限がない可能性があります。
+:::
 
-サブスクリプション受信者は実行ユーザーのように監査してください。メールは画面の漏れとまったく同じように漏れます。
+## Dashboardの鮮度と上限を四半期ごとに監査する
 
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用でダッシュボード実行ユーザーの修正を再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
+四半期ごとに、使用中の**Dynamic Dashboard**数をEditionの上限と比較します。不要なDraftを整理して上限内に保ち、固定Running UserがActive Accountか専用のReporting Personaであることを確認します。6か月以上表示されていないDashboardは`Z_Archive` Folderへ移します。
 
-## 実際の仕組み
+## 役員が実際に読めるDashboardを設計する
 
-安全な実行ユーザーの選択と公開された鮮度ルールを持ってリーダーシップ ダッシュボードを再構築します。最後に 2 名の地域マネージャーが同じダッシュボードを並べて開きます。行分離の証明には署名のために両方のセッションが一緒に可視である必要があるためです。
+技術的に正しくても、画面が読みにくければForecast会議で使われません。Lightning Dashboardは次の3点を意識して配置します。
 
-1. チャートに触れる前に、各ダッシュボード情報源レポートをそのクエリに照合します。
-2. 適切な地域では管理者実行ユーザーを動的ダッシュボードに置き換えます。
-3. サブスクリプション受信者をテリトリー可視性ルールに対して監査します。
-4. ダッシュボードの説明に更新タイミングと所有者ガイダンスを公開します。
-5. 同じダッシュボードを 2 名の地域マネージャーとして検証し、行分離を確認します。
+- **各Rowで1つの問いに答える**: Row 1にKPIの**Metric**と**Gauge**（`Open Pipeline`、`Win Rate %`、`Closed Won YTD`）、Row 2に推移を見る**Line/Column Chart**、Row 3に実務向けの**Lightning Table**を置きます。
+- **Component数を適切に制限する**: **6～9 Component**なら読み込みが速く、1つのストーリーを示せます。営業とサポートを含めて20 Chartを求められたら、2つの目的別Dashboardに分けます。
+- **単位と基準日を統一する**: `Converted USD | Current Fiscal Quarter`のような短い**Component Subtitle**を付け、地域責任者がEURとUSD、QTDとYTDを誤って比較しないようにします。
 
-```sql
-SELECT OwnerId, COUNT(Id) deals, SUM(Amount) pipeline FROM Opportunity WHERE IsClosed = false GROUP BY OwnerId ORDER BY pipeline DESC LIMIT 10
-SELECT StageName, SUM(Amount) pipe_by_stage FROM Opportunity WHERE IsClosed = false GROUP BY StageName LIMIT 10
-```
+**Joined Report**もDashboardで使えますが、1つのChart Componentに対して複合した1つのMetricまたはGrouping表示を提供します。複数の無関係な列を混在させる複雑なLightning Tableなど、すべてのWidget TypeのSourceにはできません。柔軟性を優先するなら、主に**Summary**と**Matrix**のSource Reportを使います。
 
-これらのクエリはダッシュボード真実テストです。所有者別パイプラインは、動的ダッシュボードが各マネージャーにそのテリトリーについて示すべきものを示します。所有者フィルターのないステージ別パイプラインは、旧管理者実行ユーザーが全員に漏らしていたものを示します。2 つの結果セットの比較により、問題となった合計が 1 画面で説明されます。チャート構築は、実行ユーザーと情報源レポートの問いが閉じてからのみ行われます。
+## 数字が古い、またはWidgetがない場合のトラブルシューティング
 
-| ダッシュボードの選択 | 閲覧者が見るもの | 使用場面 |
-|---|---|---|
-| 固定実行ユーザー | そのユーザーの許可行 | 信頼されたリーダーシップ対象者 |
-| 動的ダッシュボード | 自分の許可行のみ | 地域マネージャーのセルフサービス |
-| 管理者実行ユーザー | 全員に対する組織全体の行 | 公開ではほぼ決してない |
-| サブスクリプション メール | 実行ユーザーのスナップショット | 閲覧者と同じ監査を受けた受信者 |
+役員から「数字が違う」と連絡が来たら、Chartを編集する前に4点を確認します。
 
-## よくある落とし穴
+1. **更新時刻（As of）**: 固定ユーザーDashboardは、Refreshを押すか次の予定時刻になるまで前回更新時のキャッシュSnapshotを表示します。
+2. **View Dashboard AsのRunning User**: 固定ユーザーか**Dynamic Dashboard**（`The dashboard viewer`）かを確認し、選択中のDashboard Filterも見ます。
+3. **問題のChartからView Reportを開く**: Chartの集計値を、元のReportの**Show Me**範囲、**Date**範囲、**Filter**と直接比較します。
+4. **Folder共有とObject FLS**: Dynamic Dashboardの1つのTileだけがアクセスエラーになる場合、そのSource **Report Folder**とReportに表示される項目への閲覧者の権限を確認します。
 
-- **情報源レポートよりチャートを信頼する。** コンポーネントはレポートの障害を継承します。まず情報源を照合してください。
-- **便宜のためにダッシュボードを管理者として実行する。** 合計がすべての閲覧者に漏れます。動的か信頼された固定ユーザーを選んでください。
-- **更新タイミングを隠す。** 古いダッシュボードは自信たっぷりに誤らせます。鮮度と所有権を公開してください。
-- **地域をまたぐマネージャーを安易にサブスクライブする。** メールは画面のように漏れます。テリトリーごとに受信者を監査してください。
-- **実行ユーザーではなく閲覧者をトラブルシューティングする。** 行の不一致は実行ユーザーの選択に従います。まずそれを確認してください。
+修正内容を記録し、影響を受けた役員として確認すれば、推測に頼らずReporting Ticketを終えられます。
 
-## 試験のポイント
-
-- まずダッシュボード コンポーネントを基になるレポート クエリに照合してください。
-- 行を分離しなければならない場所では動的として、実行ユーザーをセキュリティ決定として選んでください。
-- 更新タイミング、鮮度、ダッシュボード所有権を公開してください。
-- 可視性ルールに対してサブスクリプション受信者を監査してください。
-
-## 要約
-
-- **ダッシュボードは基になるレポートを視覚化する**: ダッシュボード コンポーネントはレポートを読み、テーマを中心にチャート、指標、テーブルを表示します。
-- **実行ユーザーが可視な行を決める**: 各ダッシュボードは実行ユーザーとして実行され、そのアクセスがすべての閲覧者に示されるデータを決めます。
-- **更新タイミングが鮮度への信頼を決める**: ダッシュボードは最終更新タイムスタンプを保持し、権限を持つユーザーによる更新時、または利用可能な場所ではスケジュールで更新されます。
-- **サブスクリプションはダッシュボードを受信箱に届ける**: ダッシュボード サブスクリプションは、スケジュールで選択された受信者にスナップショットをメールします。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+:::exam-lens Running UserとDynamic Dashboardの違いを押さえる
+試験では、固定Running Userなら全員にその人のデータが表示される（Adminによる過剰共有に注意）、**Dynamic Dashboard**（`The dashboard viewer`）は各閲覧者の共有権限を使いEdition上限がある、他の利用者向けの共有メールSnapshotをDynamic Dashboardでスケジュールできない、の3点が問われます。
+:::

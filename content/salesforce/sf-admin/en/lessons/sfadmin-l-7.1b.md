@@ -16,89 +16,157 @@ sources:
     title: "Cert Prep Data and Automation (Trailhead)"
     checked: 2026-12-11
     expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+  - url: https://help.salesforce.com/s/articleView?id=sf.flow_test_debug.htm&language=en_US&type=5
+    title: "Test or Troubleshoot Flows with the Flow Builder Debugger (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Debug", "rollback mode", "Run flow as another user"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.flow_test_debug_as_another_user.htm&language=en_US&type=5
+    title: "Turn On Debugging and Testing Flows as Another User (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["sandbox environments", "Process Automation Settings", "Let admins debug flows as other users"]
+  - url: https://help.salesforce.com/s/articleView?id=sf.flow_considerations_troubleshooting.htm&language=en_US&type=5
+    title: "Flow Builder Debugger Considerations (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["rollback mode", "schedule-triggered flow", "Record-triggered flows always run in rollback mode"]
+  - url: https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_debug_failed_list_view.htm&language=en_US&release=232&type=5
+    title: "Find Failed Flows Faster (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Paused and Failed Flow Interviews", "Quick Find"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.automate_flow_test_mode_scenario.htm&language=en_US&type=5
+    title: "Set Up and Run a Test Scenario (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Test Mode", "record-triggered flow", "Run automation as another user", "Run automation in rollback mode"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.automate_flow_test_mode.htm&language=en_US&type=5
+    title: "Testing Your Flow in Test Mode (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["record-triggered flows", "Test Mode", "Expected Results"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.automate_flow_test_isolated_test_data_task.htm&language=en_US&type=5
+    title: "Test a Flow with Isolated Test Data (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["isolated test data", "rollback", "data silo"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Incident ticket: production Opportunity save fails with "Unhandled Flow Fault"
+At 11:15, three account executives report they cannot close Opportunities because a red banner appears: `An unhandled fault has occurred in this flow`. An email alert with the cryptic Flow Interview error details lands in your admin inbox. You need to diagnose the root cause fast using **Flow Debug**, add **Fault Paths** to prevent raw crashes, verify **Scheduled Paths** and **Paused Flow Interviews**, and establish a clean **automation tool selection** checklist.
+:::
 
-A live flow starts failing for records with missing account managers, a scheduled reminder double sends after a retry, and nobody can reproduce the error from the canvas screenshot in the ticket. The administrator uses debug runs with failing sample data, adds a fault path with owner alerts, and makes the scheduled work idempotent so retries send once.
+## Triage automation tool choices and Flow fault handling
 
-## What you need to know
+Use this decision tree to select the right Salesforce declarative tool and handle Flow failures gracefully without leaving users stranded.
 
-### Debug runs replay sample data through paths
-
-Debug feeds chosen inputs into the most recent saved version and walks elements showing resource values and branch choices. Reproducing the missing manager case in debug proved the assignment element read a blank related field. Screenshots of success paths hide exactly the branches failures use. Debug discipline means designing a failing case per decision, not celebrating the happy path run captured for the ticket appendix.
-
-Debug failures deliberately. Happy path runs prove almost nothing about production.
-
-### Fault paths turn errors into owned alerts
-
-Data and action elements can route failures down fault connectors to alert elements notifying owners with record context. Without fault paths, transaction rollbacks surface to end users as generic errors and admins learn from angry tickets. The rebuilt flow faulted to a queue post naming the record, the failed element, and the missing field. Fault handling is observability designed during the build, not a support ritual after launch.
-
-Route faults to owners with context. Silent rollbacks teach users to distrust automation.
-
-### Scheduled paths respect time and idempotence
-
-Time based paths wait inside a running flow interview or start by schedule in autolaunched flows. Retries and edits can duplicate sends when the path lacks a sent flag check. The reminder flow now stamps the record when sent and enters only unstamped records, making retries harmless. Scheduling without idempotence trains customers to ignore duplicate messages and trains teams to disable the flow entirely.
-
-Scheduled sends need stamps and entry checks. Idempotent reminders survive retries safely.
-
-### Version discipline governs activation
-
-Flows save as versions. Activation chooses which version users encounter, and debug runs the most recent saved version whether active or not. Confusion between saved and active versions caused a tested fix to stay inactive while the old version kept faulting. The change ritual now saves, debugs, activates the named version, and verifies with a live sample record in a quiet window.
-
-Saved, debugged, and active are three states. Activate the named version and prove live.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the flow fault and schedule fix and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Debug the failing path, add owned fault handling, and make scheduled sends idempotent.
-
-1. Reproduce the missing manager failure with a debug run using blank related data.
-2. Add a fault path alerting the flow owner queue with record and element context.
-3. Stamp records on send and restrict scheduled entry to unstamped records.
-4. Save, debug all paths, activate the named version, and verify on a live sample.
-5. Monitor the first scheduled run and compare sends against eligible records.
-
-```text
-Debug inputs: Opportunity with AccountId present, Manager lookup blank (failing case)
-Expected path: Assignment reads blank manager, Update skipped, Fault connector fires
-Fault action: Chatter post to owner queue with record Id and failed element name
-Schedule guard: ReminderSent__c stamped true on send, entry requires ReminderSent__c equals false
+```oca-lab
+{
+  "id": "sfadmin-l-7-1b-automation-triage",
+  "type": "branch",
+  "title": "Automation tool selection and Flow fault triage",
+  "prompt": "Pick the best declarative approach for each business scenario and error condition.",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce and Flow Builder are trademarks of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "start": "tool",
+  "nodes": {
+    "tool": {
+      "prompt": "A team wants to prevent users from saving an Opportunity as Closed Won if CloseDate is in the past, displaying an inline error right under the field. What tool should you build?",
+      "choices": [
+        {
+          "label": "Validation Rule",
+          "next": "fault",
+          "verdict": "best",
+          "outcome": "Right tool for blocking bad saves",
+          "explain": "Validation Rules enforce data integrity declaratively before save with crisp field-level error messages."
+        },
+        {
+          "label": "After-Save Record-Triggered Flow",
+          "verdict": "avoid",
+          "outcome": "Over-engineered and slower",
+          "explain": "Validation Rules are simpler, faster, and built specifically to block invalid saves with inline error messages."
+        }
+      ]
+    },
+    "fault": {
+      "prompt": "An After-Save Flow creates a child onboarding Task when an Opportunity closes, but fails if a Validation Rule on Task rejects the insert. What Flow feature prevents a raw unhandled crash and alerts admins?",
+      "choices": [
+        {
+          "label": "Add a Fault Path connected to an error alert/log action (and optionally a Custom Error)",
+          "verdict": "best",
+          "outcome": "Graceful error handling enabled",
+          "explain": "Fault Paths capture failed DML/Action errors cleanly so you can log details, notify admins, or show a friendly message."
+        },
+        {
+          "label": "Disable the Task Validation Rule in production",
+          "verdict": "avoid",
+          "outcome": "Weakens data quality",
+          "explain": "Never disable data-quality rules just to hide a broken Flow mapping; fix the Flow data and add a Fault Path."
+        }
+      ]
+    }
+  }
+}
 ```
 
-The sheet captures the failing debug case, the expected fault route, and the scheduling guard as testable statements. Reviewers can rerun the blank manager case and watch the fault connector fire. Idempotence is expressed as a field stamp plus entry condition, which survives retries and edits. Flow tickets written this way close with evidence instead of canvas art.
+## Debug Flows systematically without touching production data
 
-| Failure point | Design answer | Proof |
+When a Flow fails in production, resist editing live records directly to test hypotheses. Open the failing Flow version in **Flow Builder** and click **Debug**:
+
+1. Read the **error email** for the Flow API name, Version, failing Element, triggering Record ID, and exception (`FIELD_CUSTOM_VALIDATION_EXCEPTION`, `UNABLE_TO_LOCK_ROW`, `CANNOT_EXECUTE_FLOW_TRIGGER`, or `MIXED_DML_OPERATION`). Autolaunched and record-triggered flows use **Test Mode** in Flow Builder. Open the flow and click **Test**.
+2. Use a manually configured test scenario. Select the record-triggered flow path, choose the sample Opportunity under **Set Triggering Record**, select **Updated**, and enter the field values to simulate. Salesforce says these simulated field changes are not saved to the org. Keep **Run automation in rollback mode** enabled; rollback is on by default and required for record-triggered flow scenarios.
+3. To reproduce a user-specific FLS, object permission, or sharing issue, first enable **Let admins debug flows as other users** in the sandbox. From Setup, enter `Process` in Quick Find, select **Process Automation Settings**, turn on the checkbox, and save. In the manual Test Mode scenario’s run options, select **Run automation as another user**, find the test user, and run the scenario. This feature is available only in sandboxes and requires the admin to have **Manage Flow** and **View All Data**.
+4. Use a disposable sandbox record and a flow path that performs only Salesforce database operations for this test. Expected evidence: Test Mode Details identifies the selected user and shows the execution path and error or success result under that user’s permissions; after the scenario, the selected record’s field values are unchanged and a test child record is absent. For record-triggered scenarios, rollback applies to the test run’s Salesforce database changes. The test runs the selected flow, not all other record-triggered automations, and does not prove that external side effects were undone. Use mock Action/Subflow outputs or keep external actions out of this permission test, then validate end-to-end integrations separately in a sandbox.
+
+| Flow error message | Common root cause | Fastest fix |
 |---|---|---|
-| Blank related field | Decision branch before assignment | Debug run with blank input |
-| Element error live | Fault path with owner alert | Forced fault test record |
-| Duplicate scheduled send | Stamp plus entry guard | Retry run sends once |
-| Wrong version active | Named version activation | Live sample verification |
+| `FIELD_CUSTOM_VALIDATION_EXCEPTION` | A Validation Rule blocked the Flow's DML insert/update | Populate the missing required field in the Flow before saving |
+| `Too many SOQL queries: 101` | `Get Records` placed inside a Loop | Move query outside Loop; use Collection Filter |
+| `Too many DML statements: 151` | `Create/Update/Delete` placed inside a Loop | Collect records in a Collection variable; run DML once after Loop |
+| `UNABLE_TO_LOCK_ROW` | Two automations/integrations editing the same Account concurrently | Narrow Entry Conditions or move non-urgent work to Async/Scheduled Path |
+| `CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY` | Recursive loop or downstream trigger failure | Add `IsChanged` guards so the Flow does not re-trigger itself |
 
-## Common pitfalls
+## Build resilient Fault Paths on every DML and Action element
 
-- **Debugging only happy paths.** Failures use other branches. Design a failing case per decision.
-- **Letting faults surface as user errors.** Owners learn from tickets. Fault paths alert with context.
-- **Sending on schedules without stamps.** Retries duplicate customer mail. Guard entry idempotently.
-- **Confusing saved with active versions.** Fixes sit inactive. Activate by name and verify live.
-- **Testing schedules at noon only.** Time paths behave at boundaries. Test date edges deliberately.
+Any element that touches the database (`Create`, `Update`, `Delete`, `Get`) or calls an external Action supports a **Fault Path**. Click **Add Fault Path** on the element and route it to:
 
-## Exam focus
+- A **Custom Error** element (showing a clear, human-readable message to the user if rolling back a Record-Triggered Flow save).
+- A **Create Records** action logging the failure into a custom `Automation_Error_Log__c` object (recording `$Flow.FaultMessage`, `$Flow.CurrentRecord`, and timestamp).
+- A **Send Email** action notifying your admin distribution list.
 
-- Debug flows with failing sample data per decision branch.
-- Handle faults with owned alert paths carrying record context.
-- Make scheduled paths idempotent with stamps and entry guards.
-- Activate named versions and verify live on sample records.
+## Monitor Scheduled Paths and Paused Flow Interviews
 
-## Summary
+**Scheduled Paths** run Flow logic at an offset from a record date/time (for example, `3 days after CloseDate` or `24 hours before Renewal_Date__c`). Note that **Scheduled Paths require an `Only when a record is updated to meet the condition requirements` entry setting** (or an `IsChanged` operator) so Salesforce knows the exact moment to queue or cancel the pending timer.
 
-- **Debug runs replay sample data through paths**: Debug feeds chosen inputs into the most recent saved version and walks elements showing resource values and branch choices.
-- **Fault paths turn errors into owned alerts**: Data and action elements can route failures down fault connectors to alert elements notifying owners with record context.
-- **Scheduled paths respect time and idempotence**: Time based paths wait inside a running flow interview or start by schedule in autolaunched flows.
-- **Version discipline governs activation**: Flows save as versions.
-- Prove the end state as an affected user and record before and after values in the ticket.
+To inspect queued paths and waiting Screen Flow interviews, enter `Flow` in Setup Quick Find and select **Paused and Failed Flow Interviews**. If the org’s enhanced Setup preference groups the page under **Flows**, open **Flows** and use its paused/failed interview list. Review the interview state, current Flow, and next scheduled date. Open an eligible failed interview in Flow Builder to inspect its debug details; do not assume every failed interview can be replayed as an exact production transaction. Remove obsolete interviews only after confirming that the pending work is no longer needed.
+
+:::warning Changing Scheduled Path criteria cancels queued interviews carefully
+Always check **Paused and Failed Flow Interviews** before activating a new version or deleting a Flow that relies on Scheduled Paths. Remember that time-based queues run under the **Default Workflow User** if the triggering user is deactivated.
+:::
+
+:::predict A Record-Triggered Flow updates a Case Status to `Escalated`, and emails show `An unhandled fault has occurred` when a user saves with a blank `Escalation_Reason__c` required by a Validation Rule. How do you test the fix without modifying real production Cases?
+Open the Record-Triggered Flow in **Flow Builder**, click **Test**, and create a manual scenario with the affected Case under **Set Triggering Record**. Select **Updated**, enter the test value for `Escalation_Reason__c`, and run as the test user with **Run automation in rollback mode** enabled. Review the Test Mode Details for the expected path and validation result. The simulated update is not saved; verify the Case value and test child records remain unchanged after the scenario.
+:::
+
+## Control Flow run context and prevent infinite recursion
+
+Two advanced runtime settings solve subtle production Flow failures:
+
+1. **How to Run the Flow** (System Context vs User Context): Screen Flows default to **User Context**, obeying the clicking user's FLS and record sharing strictly. When a narrow wizard intentionally needs to stamp a hidden routing field or log an audit record that the user cannot edit directly, you can raise that specific Flow to **System Context Without Sharing** (only after explicit security review and tight internal Decisions).
+2. **Preventing recursive updates**: suppose an After-Save Flow on `Opportunity` updates a field on the *same* `Opportunity`, which triggers the Flow again, or triggers an Apex handler that edits the record back. Guard every update with `IsChanged` checks or check `$Record__Prior` values (for example, update `Priority_Flag__c` only if `Priority_Flag__c` is not already `"Urgent"`).
+
+Pair those runtime guardrails with a **Sandbox Regression Checklist** whenever migrating legacy Process Builders or Workflow Rules into Flow Builder: deactivate the old Process Builder/Workflow **in the exact same deployment window** as activating the replacement Flow so the two tools never double-create Tasks or send duplicate emails to customers. Document the retired automation names and Flow version number inside your release ticket.
+
+## Establish proactive Flow monitoring and admin alerts
+
+Do not wait for sales reps to report red error banners in Slack. Set up proactive monitoring in **Process Automation Settings**. From Setup, enter `Process Automation Settings` in Quick Find and open it:
+
+- Configure **Send Process or Flow Error Email to** so failures route to a monitored **Apex Exception Email** or admin distribution group (instead of disappearing into a departed admin's personal inbox).
+- Create a custom **Automation Error Log** object populated by your **Fault Paths** and add a small chart to your **Admin Health Dashboard** tracking daily Flow errors by Flow API name.
+- Review **Paused and Failed Flow Interviews** every Monday morning to clear stale pending interviews and spot recurring `UNABLE_TO_LOCK_ROW` contention early.
+- Keep older **inactive Flow Versions** cleaned up periodically (Salesforce limits total versions per Flow) while preserving the last known-good prior version for fast rollback.
+
+Keep a short runbook mapping each critical Record-Triggered Flow to its owning business stakeholder, active version number, known **Fault Path** behavior, and rollback version. When a sudden save error hits production during quarter close, that one-page reference lets the on-call admin diagnose or safely roll back in minutes rather than scrambling through Setup under pressure. Test your error-notification email group twice a year so alerts never bounce silently into an unmonitored inbox or a deactivated user's mailbox.
+
+Document one clear owner for every Scheduled Path Flow so departing admins never leave critical time-based reminders unmonitored during quarter close.
+
+:::exam-lens Know Debug Rollback Mode, Fault Paths, and Scheduled Paths
+Exam questions regularly highlight: **Test Mode with rollback** for safe testing of record-triggered flows; **Fault Paths** (and **Custom Error** elements) on DML/Action elements; **Failed Flow Interviews** under Setup for visual replay; and **Scheduled Paths** requiring `Only when updated to meet condition requirements` (or `IsChanged`).
+:::

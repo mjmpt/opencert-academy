@@ -16,90 +16,122 @@ sources:
     title: "Agentforce (Salesforce)"
     checked: 2026-12-11
     expect: ["Agentforce", "autonomous"]
+  - url: https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1
+    title: "Salesforce Certified Platform Administrator Exam Guide (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Version: Exam questions align to Summer ’25", "Agentforce: 8%"]
+  - url: https://help.salesforce.com/s/articleView?id=ai.agent_setup_enable.htm&language=en_US&type=5
+    title: "Set Up Your Agent (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["November 2026", "Agentforce Studio"]
+  - url: https://help.salesforce.com/s/articleView?id=ai.agent_topics_add_custom.htm&language=en_US&type=5
+    title: "Create a Custom Subagent (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["April 2026", "subagents"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Stakeholder scoping ticket: setting realistic expectations for an Agentforce launch
+An executive expects an **Agentforce** agent to replace the entire customer service desk on day one, while the support manager worries the AI will invent refund promises or answer legal contract questions inaccurately. As the Salesforce Administrator, you need to explain **autonomous agents**, **Topics**, **Actions**, **Guardrails**, **grounding**, and the **Einstein Trust Layer** in plain operational terms, and scope a narrow, measurable pilot before enabling customer-facing channels.
+:::
 
-An executive expects an Agentforce agent to replace the whole service desk on launch day, while support worries it will answer contract questions from guesswork. The administrator explains what autonomous agents are, how reasoning chooses topics and actions, and where guardrails and escalation protect customers, then scopes a first use case narrow enough to succeed and measurable enough to defend.
+## How Agentforce differs from legacy menu chatbots
 
-## What you need to know
+Traditional rule-based chatbots force customers down rigid decision trees (`Press 1 for Billing, Press 2 for Orders`). The moment a customer asks two questions in one sentence or phrases something slightly differently, the bot fails and transfers immediately.
 
-### Agents act autonomously within bounds
+An **Agentforce agent** is an **autonomous AI application** powered by the **Atlas Reasoning Engine**. Instead of matching exact keywords, it receives a user message or event trigger, interprets intent, classifies the request into an approved **Topic**, grounds its reasoning in trusted CRM and Knowledge data, plans multi-step **Actions** (Flows, Prompt Templates, Apex, or APIs), checks **Guardrails**, and either answers/completes the request or **escalates cleanly to a human agent**.
 
-An Agentforce agent is an autonomous application that receives a trigger, understands context with a large language model, reasons about next steps, and executes actions through flows, prompts, Apex, or APIs. Unlike a fixed menu bot, the agent plans multi step work inside guardrails and escalates when the request leaves scope. Executives hear autonomous and imagine unlimited. Administrators hear autonomous within bounds and design the bounds first, which is the entire first use case conversation.
-
-Autonomous means planned action inside bounds, not unlimited discretion. Design bounds before launch talks.
-
-### Topics classify intent for action
-
-The reasoning engine classifies conversation into topics with descriptions, instructions, and permitted actions. Order status questions route to an order topic with lookup actions. Billing disputes route elsewhere with different data access. Topic descriptions are instructions a classifier reads, so muddy overlapping descriptions misroute conversations. The scoping session rewrote topic descriptions as customer sentences instead of internal team names, which improved classification before any tuning.
-
-Topic descriptions steer classification. Write them as customer language, not org chart labels.
-
-### Guardrails and trust layer bound behaviour
-
-Guardrails are natural language instructions plus built in safety features in the Einstein Trust Layer that limit topics, data, tone, and escalation. Harm and toxicity detection watches inputs and outputs. Grounding answers in trusted data such as knowledge articles and CRM records reduces invention. The contract question fear was answered by excluding contract topics entirely from the first agent, which is a guardrail decision, not a model hope.
-
-Excluding topics is a legitimate guardrail. Grounding plus trust features bound invention risk.
-
-### Channels decide where agents meet customers
-
-Agents operate across web, messaging, CRM embedded surfaces, and voice channels with channel specific behaviour. A support agent for the service portal differs from an internal employee agent answering HR policy questions in chat. Channel choice drives identity, data access, and escalation paths. Scoping the portal agent first kept identity and escalation simple while the team learned tuning discipline before wider channels.
-
-Channel first scoping keeps identity and escalation honest. Portal, internal, and voice agents differ.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the first agent scope and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Scope the first agent narrowly with topics, guardrails, grounding, and one escalation path.
-
-1. Write the first use case as bounded sentences: who, which topics, which actions, which data.
-2. Draft topic descriptions in customer language with explicit exclusions.
-3. Set guardrails covering tone, prohibited topics, data grounding, and escalation triggers.
-4. Choose one channel with known identity and handoff to human agents.
-5. Present the scope with measurable success criteria and excluded topics to both executives.
-
-```text
-Agent: Service portal agent v1
-Topics included: order status, password reset guidance, appointment reschedule
-Topics excluded: contracts, pricing negotiation, legal questions
-Grounding: knowledge articles plus order and case data through actions
-Escalation: human queue with full transcript and classified topic preserved
+```oca-walkthrough
+{
+  "id": "sfadmin-l-8-1-agentforce-grounding",
+  "mode": "flow",
+  "platform": "Salesforce Agentforce",
+  "title": "Agentforce reasoning, grounding, and Einstein Trust Layer flow",
+  "caption": "How an autonomous Agentforce agent processes a request safely inside topics, trusted data grounding, and guardrails.",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce, Agentforce, and Einstein Trust Layer are trademarks of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "nodes": [
+    {"id": "input", "label": "Customer Message", "sub": "Web, Chat, or Voice"},
+    {"id": "trust", "label": "Einstein Trust Layer", "sub": "Mask PII & Guardrails"},
+    {"id": "reason", "label": "Atlas Reasoning", "sub": "Select Topic & Plan"},
+    {"id": "action", "label": "Grounded Action", "sub": "Flow / Knowledge / Audit"}
+  ],
+  "steps": [
+    {"label": "1. Receive Request", "note": "A customer asks about order status inside the Help Center messaging channel.", "activeNodes": ["input"]},
+    {"label": "2. Trust & PII Protection", "note": "The Einstein Trust Layer applies PII masking, prompt-injection defense, and zero-data-retention policies before calling the LLM.", "activeNodes": ["trust"]},
+    {"label": "3. Classify Topic & Plan", "note": "Atlas matches the request to the Order Lookup Topic using clear scope and natural-language instructions, never straying into excluded contract topics.", "activeNodes": ["reason"]},
+    {"label": "4. Execute & Ground", "note": "The agent runs authorized Flows/Prompt Templates grounded in live CRM and Knowledge data, validates output for toxicity/accuracy, and logs an audit trail.", "activeNodes": ["action"]}
+  ]
+}
 ```
 
-The scope sheet fits one screen by design. Included and excluded topics are both written, because guardrails live in the exclusions. Grounding sources name knowledge and CRM data reached through actions. Escalation preserves transcript and topic so humans continue without repeating the conversation. Executives sign scopes they can read, and support trusts agents whose limits are written down.
+## Five core concepts every admin must explain clearly
 
-| Concept | Plain meaning | Admin decision |
+| Concept | Plain-language explanation for stakeholders | Why admins care |
 |---|---|---|
-| Autonomous agent | Plans and acts inside bounds | Define bounds and actions |
-| Topic | Classified intent with instructions | Customer language descriptions |
-| Guardrail | Limits and trust features | Exclusions written before launch |
-| Channel | Where the agent operates | Identity and escalation per channel |
+| **Topics** | Focused categories of jobs the agent is allowed to handle (e.g., `Order Status`) | Clear Topic descriptions steer accurate intent classification |
+| **Instructions** | Natural-language guardrails inside a Topic telling the agent what to do and avoid | Prevents off-policy promises (e.g., "Never approve refunds over $100") |
+| **Actions** | Approved Salesforce capabilities the agent can invoke (Flows, Prompt Templates, Apex) | Reuses existing automation and strictly obeys Salesforce permissions |
+| **Grounding** | Supplying trusted CRM records, Knowledge articles, or Data Cloud context into prompts | Reduces hallucination / invention by anchoring answers in real company data |
+| **Einstein Trust Layer** | Built-in security boundary (data masking, toxicity checks, zero data retention, audit) | Protects customer PII and ensures enterprise compliance |
 
-## Common pitfalls
+Notice how this immediately answers the executive's concern and the support manager's fear: **autonomous means planned action inside explicit boundaries, not unlimited discretion**. Simply **excluding** Legal/Contract questions as an unsupported Topic (and adding an escalation instruction whenever a customer mentions lawyers, contracts, or outages) is a legitimate, enforceable guardrail.
 
-- **Promising full desk replacement at launch.** Scoped v1 topics succeed measurably. Exclusions written down.
-- **Letting the model improvise contract answers.** Excluded topics need guardrail lines. Grounding reduces invention.
-- **Naming topics after internal teams.** Classifiers read descriptions. Write customer sentences.
-- **Launching everywhere at once.** Identity and escalation multiply. One channel first.
-- **Skipping escalation transcript.** Humans restart conversations angrily. Preserve context on handoff.
+## Channels shape identity, data access, and escalation
 
-## Exam focus
+Agents meet users across multiple **channels**: public **Service Portal / Web Messaging**, **SMS / WhatsApp**, **Slack / internal CRM Copilot surfaces**, and **Voice**. Always pick **one narrow channel** for your initial pilot:
 
-- Explain agents as bounded autonomous actors using topics and actions.
-- Write topic descriptions in customer language with explicit exclusions.
-- Set guardrails, grounding, and trust features before launch.
-- Scope channels with identity and human escalation designed first.
+- A **public customer-facing Service Agent** must strictly verify identity before exposing order details and must only use approved Knowledge articles and tightly scoped Flows.
+- An **internal Employee Agent** runs inside the authenticated employee's own Salesforce user context, obeying their Profile, Permission Sets, FLS, and record sharing automatically.
 
-## Summary
+The current creation path is App Launcher > **Agentforce Studio** > **Agents**, then open the **new Agentforce Builder** for the selected agent. Distinguish it from the Legacy Agentforce Builder that remains in Setup for existing agents. Since April 2026, Salesforce calls the former **Topics** **subagents**; this lesson keeps both terms because the Summer ’25 exam guide uses Topics. Since November 2026, Agentforce is enabled by default for standard orgs with Agentforce access, and the enablement switch was removed from the Agentforce Agents Setup page. Government Cloud is an exception to that change.
 
-- **Agents act autonomously within bounds**: An Agentforce agent is an autonomous application that receives a trigger, understands context with a large language model, reasons about next steps, and executes actions through flows, prompts, Apex, or APIs.
-- **Topics classify intent for action**: The reasoning engine classifies conversation into topics with descriptions, instructions, and permitted actions.
-- **Guardrails and trust layer bound behaviour**: Guardrails are natural language instructions plus built in safety features in the Einstein Trust Layer that limit topics, data, tone, and escalation.
-- **Channels decide where agents meet customers**: Agents operate across web, messaging, CRM embedded surfaces, and voice channels with channel specific behaviour.
-- Prove the end state as an affected user and record before and after values in the ticket.
+:::warning Never launch an Agentforce pilot without a clean human escalation path
+Every autonomous agent encounters requests outside its configured Topics (angry VIP escalations, billing disputes, novel bugs). Always define clear escalation instructions routing out-of-scope conversations directly to an **Omni-Channel** human support queue with the full transcript attached so customers never repeat themselves.
+:::
+
+:::predict A support manager worries that sending a customer's `Case.Description` (containing an email address and credit-card-like numbers) to an LLM through Agentforce will store customer data on an external AI vendor's training servers. What Agentforce security layer prevents that?
+The **Einstein Trust Layer**. It masks sensitive PII before requests leave Salesforce, applies zero-data-retention agreements with external model providers (so prompts are not stored or used to train external models), checks responses for toxicity, and records an audit log inside Salesforce.
+:::
+
+## Scope a measurable first pilot
+
+Guide leadership to pick **one** high-volume, low-risk use case first (for example, `Order Status Lookup` or `Password Reset Guidance`), document three explicit Topics to include and three Topics to exclude, verify grounding sources (published Knowledge articles), and define success metrics: **deflection/resolution rate**, **CSAT**, **escalation accuracy**, and **zero off-policy promises**.
+
+## Prepare your org data before enabling autonomous agents
+
+One honest operational truth every Salesforce Administrator should share with executives early is simple: **AI agents amplify the quality of your existing CRM and Knowledge data.**
+
+If your Knowledge base contains three conflicting return-policy articles, an Agentforce agent grounded in those articles can give inconsistent answers. If Account addresses, Contact emails, and Order statuses sit half-empty or duplicated across three Accounts, Flow Actions returning lookup results will look unreliable even when the reasoning engine works perfectly.
+
+Use this concise pre-pilot readiness checklist with stakeholders before touching Agent Builder:
+
+- **Clean Knowledge articles**: archive outdated drafts, eliminate duplicate policies, and standardize titles and summaries in clear customer language.
+- **Audit core CRM fields**: verify the key fields an Agent Action reads (Order Status, Tracking Number, Warranty End Date) are reliably populated and up to date.
+- **Confirm permissions and sharing**: plan the exact minimal **Permission Set** the Agent User (or Employee Agent) requires before wiring any Flows.
+- **Agree on measurable success criteria**: define baseline human resolution time, target deflection rate, CSAT floor, and escalation accuracy before launch day.
+
+Setting clear expectations early protects both customer trust and your team's credibility while delivering a focused pilot executives can measure confidently.
+
+## Align Security, Legal, and Support leadership before build
+
+Successful **Agentforce** rollouts start with clear cross-functional alignment rather than jumping straight into Agent Builder. Schedule a single 45-minute kickoff with four stakeholders and capture written sign-off on each boundary:
+
+- **Support Operations**: approves the first scoped **Topics**, target deflection rate, CSAT floor, and **Omni-Channel** human escalation queues.
+- **Legal & Compliance**: confirms excluded high-risk topics (contracts, regulatory advice, billing disputes), approves grounding Knowledge articles, and reviews **Einstein Trust Layer** zero-data-retention safeguards.
+- **Security & IT**: defines least-privilege **Agent User** Permission Sets, confirms PII masking policies, and approves channel authentication rules.
+- **Salesforce Administrator**: owns Topic/Action design, sandbox QA, Reasoning Trace reviews, and ongoing versioned tuning.
+
+Clear ownership up front prevents scope creep, accelerates security approval, and ensures everyone evaluates the pilot against the exact same operational metrics.
+
+As teams move from pilot planning into sandbox configuration, keep expectations anchored in concrete operational milestones: start with narrow **read-only lookup Topics**, expand to **guided Case creation** only after grounding accuracy and escalation routing pass QA, and gate every customer-facing channel behind explicit security, legal, and support sign-off. Treat every autonomous agent as a governed enterprise application rather than a set-and-forget chatbot. Document every included Topic, excluded Topic, grounding Knowledge category, and Omni-Channel escalation queue inside a shared governance brief so stakeholders stay aligned through every future sprint.
+
+Keep the pilot kickoff brief concise and revisit it during every sprint review as business teams discover new questions customers actually ask. Expanding strictly after proving accuracy, grounded answers, clean escalations, and measurable CSAT keeps stakeholder trust high and reduces support surprises when broader channels launch later in the year.
+
+Re-check this configuration inside a sandbox after every major seasonal Salesforce release before promoting changes to production.
+
+:::exam-lens Know Topics, Actions, Grounding, and the Einstein Trust Layer
+Exam questions on Agentforce concepts test: **autonomous reasoning** vs rigid keyword bots; **Topics** (classification + scope); **Instructions** (natural-language guardrails); **Actions** (Flows, Prompt Templates, Apex); **Grounding** in trusted CRM/Knowledge/Data Cloud records; and the **Einstein Trust Layer** (PII masking, toxicity detection, zero data retention, audit logging).
+:::

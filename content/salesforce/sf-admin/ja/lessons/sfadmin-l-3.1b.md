@@ -1,87 +1,90 @@
 ---
 id: sfadmin-l-3.1b
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-3.1]
 lang: ja
-title: "商談製品、見積書、営業生産性"
-summary: "製品、価格表、見積書、商談ツールを設定し、価格設定、見積書、承認が一致するようにします。"
+title: "Opportunity Product、Quote、および営業生産性"
+summary: "Product、Standard/Custom Price Book、Quote Syncing、マルチ通貨価格表、Product Schedules を解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications
+    title: "Review Sales and Marketing Applications (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Review Sales and Marketing Applications", "sales process"]
+  - url: https://trailhead.salesforce.com/credentials/administrator
+    title: "Salesforce Certified Platform Administrator (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Salesforce Certified Platform Administrator", "Certified Platform Administrators are Salesforce pros"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief イネーブルメントチケット: グローバル商談向けに Quote、Price Book、Product を標準化する
+営業担当者が現在、別々のスプレッドシートで見積書を作成しているため、SKU の不一致、未承認の値引き、Salesforce Opportunity 上での製品明細合計の欠損が頻発しています。財務ディレクターから、**Product**、**Price Book**(Standard 1 つと地域別 USD / EUR)、**Opportunity Product**、および **Quote**(Opportunity への Quote Syncing 付き)を設定し、さらに **Schedule** や **Big Deal Alert** が契約送付前の価格レビューにどう役立つか明確にするよう依頼されました。
+:::
 
-四半期が、商談合計と一致しない見積書、誰も承認していない割引、期限切れの価格表から見積もりする担当者で閉じます。管理者は価格表の割り当て、見積書の来歴、割引のガードレールを監査し、次に顧客が署名する見積書が財務部門が予測する収益と一致するよう設定を厳しくします。このチケットは 1 つの連鎖の中で製品、見積書、承認に触れます。
+## Product、Price Book、Price Book Entry のつながり
 
-## 押さえておくべきこと
+Salesforce 内で明細ベースの販売を行うには、次の 3 つの関連オブジェクトを理解する必要があります。
 
-### 価格表は販売可能なカタログをバージョン管理する
+1. **Product(`Product2`)**: マスターカタログ項目(例: `Enterprise Platform Subscription`、`Onboarding Workshop`)。名前、Product Code(SKU)、Product Family、有効状態を保持します。
+2. **Price Book(`Pricebook2`)**: 製品の価格表です。すべての組織には既定定価を持つ **Standard Price Book が必ず 1 つ**存在し、地域、顧客ティア、パートナー割引ごとに **Custom Price Book**(例: `EMEA Partner Price Book`)を作成できます。
+3. **Price Book Entry(`PricebookEntry`)**: 1 つの **Product** と 1 つの **Price Book** を特定の **List Price**(マルチ通貨組織では特定の **Currency**)で結びつける中間レコードです。
 
-価格表 (price book) は、市場またはチャネルごとに価格を持つ製品を保持します。商談は価格表を選択し、明細はそこから価格設定されます。期限切れや誤った価格表では、内部的には一貫しているが商業的には誤った見積書が生成されます。監査では、担当者が既定値を変更しなかったため、エンタープライズ ディールが標準価格表に乗っていることが見つかりました。ばらつきを修正したのは数式の修理ではなく、有効な価格表の規律と担当者へのガイダンスでした。
+価格設定には絶対に外せない基本ルールがあります。**Product は Custom Price Book に追加する前に、必ず Standard Price Book 内で有効な Entry を持っていなければならない**という点です。営業担当が Quote 作成時に新 SKU を見つけられないときは、次の 3 点を順に確認してください。Product が `Active` か、Standard Price Book に該当通貨の有効な Entry があるか、そして Opportunity で選択した Custom Price Book に該当通貨の有効な Entry があるかです。
 
-誤った価格表は下流のすべてで誤った価格を意味します。明細の前に価格表を確認してください。
-
-### 商談製品は価格設定された真実を保持する
-
-各明細は製品、数量、単価、割引を保存し、合計は商談に繰り上がります。明細に触れずにヘッダー金額だけを編集すると、財務部門が報告した不一致が生じます。割引フィールドには、マージンが重要な場所では検証または承認によるガードレールが必要です。管理者は大幅な割引に対する承認しきい値を追加し、ヘッダー合計と明細合計を比較するレポートを追加しました。これにより、残っていたスプレッドシート ディールが 1 回の走査で明らかになりました。
-
-ヘッダーと明細は照合されなければなりません。どちらか一方を信頼するのではなく、差異をレポートしてください。
-
-### 見積書はある時点でのオファーをスナップショットする
-
-見積書 (quote) は、顧客に発行された時点の明細、条件、合計を取り込みます。後の価格表の変更は発行済み見積書を書き換えません。これは正しい商業的動作であり、ライブ価格を期待する者にとってのレポート上の落とし穴です。ステータス値は下書き、レビュー中、提示済みの状態を追跡します。商談ごとにちょうど 1 件の主要な見積書だけを運用することで、顧客が 1 つのディール名の下で 2 つの異なるオファーを受け取ることを避けます。
-
-見積書はオファーを凍結します。発行済み見積書にライブ価格を期待するのはスナップショットの誤解です。
-
-### 営業生産性ツールは次の一手を案内する
-
-パス ガイダンス、アクティビティ記録、チームごとに調整されたリストビューにより、担当者は管理者の介入なしに進み続けます。助けにならずにせっつく生産性設定は、メモ フィールドへ迂回されます。再構築では、各ステージを 1 つの必須の次の一手フィールドと 1 行のガイダンスと組み合わせ、次にステージ レポートで完了を測定しました。ツールは作業を取り除くときに採用され、試験では罰するツールではなく案内するツールを選ぶことがテストされます。
-
-作業を取り除くガイダンスは使用されます。監査するだけのガイダンスは迂回されます。
-
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用で見積書と価格設定の照合を再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
-
-## 実際の仕組み
-
-見積書、明細、ヘッダーの合計を照合し、しきい値で割引をガードします。
-
-1. 有効な価格表と、未完了のエンタープライズ商談に割り当てられた価格表を監査します。
-2. 誤った価格表の商談を再割り当てし、正しい価格表から明細を再価格設定します。
-3. ヘッダー対明細合計レポートを実行し、スプレッドシートで価格設定されたディールを修正します。
-4. 大幅な割引が見積もり前にルーティングされるよう、割引しきい値承認を追加します。
-5. 担当者として、明細から提示済みステータスまで見積書 1 件をエンドツーエンドで検証します。
-
-```sql
-SELECT Id, Name, PriceBook2Id, Amount FROM Opportunity WHERE StageName NOT IN ('Closed Won', 'Closed Lost') LIMIT 10
-SELECT OpportunityId, SUM(TotalPrice) line_total FROM OpportunityLineItem GROUP BY OpportunityId HAVING SUM(TotalPrice) > 0 LIMIT 10
-SELECT Id, Name, GrandTotal, Status FROM Quote WHERE OpportunityId IN (SELECT Id FROM Opportunity WHERE IsClosed = false) LIMIT 10
-```
-
-これらのクエリは金の連鎖をたどります。商談は割り当てられた価格表とヘッダー金額を示します。明細の合計はディールごとの価格設定詳細を示します。見積書は発行されたスナップショットの合計とステータスを示します。3 つの行セットを比較することで、誤った価格表割り当て、ヘッダーのみのディール、古い見積書スナップショットが個別に検出されます。各ばらつきクラスに独自のクエリと独自の件数があったため、財務部門は修正に署名しました。
-
-| 成果物 | 真実の源 | よくある崩壊 |
+| オブジェクト | 役割 | 管理上の重要制約 |
 |---|---|---|
-| 価格表 | 市場ごとの有効なカタログ | エンタープライズ ディール上の期限切れ価格表 |
-| 明細 | 商談製品 | 明細なしに編集されたヘッダー |
-| 見積書 | 発行されたスナップショット | 1 つのディール上の 2 件の主要見積書 |
-| 承認 | 割引しきい値 | レビューされていない大幅な割引 |
+| **Product(`Product2`)** | マスターカタログ項目(SKU、Family、説明) | 過去レコード保護のため、廃止 SKU は削除せず無効化する |
+| **Standard Price Book** | 全製品の基準定価リスト | 最初に存在し、有効な Entry を持つ必要がある |
+| **Custom Price Book** | 地域別・ティア別・パートナー別の価格表 | 1 つの Opportunity が参照できる Price Book は**同時に 1 つだけ** |
+| **Opportunity Product(`OpportunityLineItem`)** | 商談の明細行(数量、販売価格、割引) | 追加されると Opportunity `Amount` を自動で駆動する |
+| **Quote & Quote Line Items** | Opportunity に紐づく正式な顧客見積書 | Quote を **Syncing** すると Opportunity Product と `Amount` を上書き |
 
-## よくある落とし穴
+## Opportunity Product で一貫した価格管理を強制する
 
-- **価格表が誤っているときに数式をデバッグする。** まず価格表、次に明細、最後に数式です。
-- **明細なしにヘッダーを編集する。** 合計が静かに分岐します。レポートでヘッダーと明細合計を照合してください。
-- **見積書がライブ価格に追随すると期待する。** 発行済み見積書は設計上スナップショットです。
-- **ガードされていない大幅な割引を許す。** しきい値承認は、顧客が数値を見る前にマージンを保護します。
-- **担当者に価格表を自由に選ばせる。** 収益の正確さについては、既定値とガイダンスが自由な選択に勝ります。
+営業担当が Opportunity で Price Book を選択し **Opportunity Product** を追加すると、Salesforce は Opportunity の `Amount` 項目を明細行の合計(販売価格 × 数量、割引反映後)へロックします。営業担当は明細と矛盾する適当な総額を `Amount` へ直接手入力できなくなります。
 
-## 試験のポイント
+商談途中で Price Book を切り替える際の厳しい制限にも注意してください。既に Opportunity Product が存在する Opportunity で Price Book を変更すると、**その商談の既存 Opportunity Product がすべて削除されます**。明細を作り始める前に、まず正しい地域またはパートナーの Price Book を選ぶよう営業チームへ徹底してください。
 
-- 価格表を市場ごとに割り当て、正しい既定値へ担当者を案内してください。
-- ヘッダー金額の下の価格設定された源として商談製品を保ってください。
-- 見積書を商談ごとに 1 件の主要見積書を持つスナップショットとして扱ってください。
-- 大幅な割引は発行前にしきい値承認を通してください。
+## Quote と Quote Syncing を清潔に設定する
 
-## 要約
+Setup > Feature Settings > Sales > Quotes > Quote Settings で **Quotes** を有効化すると、1 つの Opportunity の配下に複数バージョンの見積案(例: `1-Year Standard`、`3-Year Discounted`、`Optional Add-On Bundle`)を作成できます。各 Quote は Opportunity の Price Book と明細行を引き継ぎ、コードなしでカスタマイズ可能な **Quote Template**(ロゴ、列、契約条件、署名欄)から顧客送付用 PDF を直接生成できます。
 
-- **価格表は販売可能なカタログをバージョン管理する**: 価格表は、市場またはチャネルごとに価格を持つ製品を保持します。
-- **商談製品は価格設定された真実を保持する**: 各明細は製品、数量、単価、割引を保存し、合計は商談に繰り上がります。
-- **見積書はある時点でのオファーをスナップショットする**: 見積書は、顧客に発行された時点の明細、条件、合計を取り込みます。
-- **営業生産性ツールは次の一手を案内する**: パス ガイダンス、アクティビティ記録、チームごとに調整されたリストビューにより、担当者は管理者の介入なしに進み続けます。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+交渉中に 1 つの Opportunity が 3 件の下書き Quote を抱えることは珍しくありませんが、同時に **Syncing** できるのは **1 つの Quote だけ**です。**Start Sync** をクリックするとその Quote の明細と合計が Opportunity にコピーされ、停止または別 Quote へ切り替えるまで双方向同期が維持されます。これにより経営陣のパイプラインフォーキャストは常に最新交渉案と一致します。
+
+## 任意の拡張機能: Product Schedule と Big Deal Alert
+
+標準の Sales Cloud 機能のうち、カスタムコードなしで企業のよくある見積課題を解く機能が 2 つあります。
+
+- **Product Schedule**(Quantity Schedule / Revenue Schedule): 長期複数月契約を、段階的な収益認識スケジュールや分割納品予定へ分解します。
+- **Big Deal Alert**: Opportunity が設定した `Amount` と `Probability` のしきい値(例: `Amount >= 250,000` かつ `Probability >= 70%`)を超えたとき、営業責任者へ自動でメール通知します。
+
+:::warning 過去の Opportunity に載っている Product を削除してはいけない
+過去のクローズ商談から参照されている Product や Price Book Entry を削除すると、履歴レポートが壊れたりプラットフォーム側でブロックされたりします。廃止された SKU は必ず **deactivate(無効化)**し、新規商談での選択を防ぎつつ過去実績を正確に保ってください。
+:::
+
+:::predict 営業担当が `EUR` 通貨で新しい Opportunity を作成し、`EMEA Custom Price Book` を選んで新 SKU `PRO-2026` を追加しようとしました。`PRO-2026` は Active なのに検索結果が 0 件です。最も可能性の高い欠落レコードは何ですか。
+`PRO-2026` が **Standard Price Book** 内に `EUR` の有効な **Price Book Entry** を持っていないか、`EMEA Custom Price Book` 内に `EUR` の有効な Entry として追加されていないかのどちらかです。一致する通貨で両方の Entry が必須です。
+:::
+
+## Quote 展開前にカタログの健全性を監査する
+
+Sandbox で標準営業担当として見積サイクル全体を通してテストします。地域 Price Book を選び、Opportunity Product を 2 つ追加し、競合する 2 つの Quote バージョンを作り、Quote Template で PDF を生成し、Quote B を同期して Opportunity の `Amount` が自動更新されることと、無効化済み SKU が選択画面から消えていることを確認してください。Quote の共有設定(既定は Controlled by Parent)が Opportunity と一致し、権限ある商談チームだけが交渉価格を閲覧できることも確かめます。
+
+## マルチ通貨 Price Book と見積承認を扱う
+
+**Multiple Currencies** が有効なグローバル組織では、すべての `PricebookEntry` が **単一通貨**(`USD`、`EUR`、`GBP` など)に属します。`EMEA Custom Price Book` に `USD` Entry を追加しても `EUR` Entry が自動作成されるわけではありません。財務部門がグローバル新 SKU を発売するたびに、まず**すべての有効通貨**で Standard Price Book Entry を登録してから、対応する Custom Price Book Entry を追加してください。
+
+また明細行の大幅値引きを交渉する場合は、すべての Quote Line Item の割引率 `MAX` を集計する `Max_Line_Discount__c` Roll-Up Summary 項目に紐づけた **Approval Process** と **Quotes** を組み合わせます。これによりマネージャー承認前に高割引の顧客 PDF が送付されるのを防げます。最後に Opportunity を `Closed Won` にする直前に、採用された最終 Quote が **Syncing** 状態になっているか確認するよう営業へ周知してください。
+
+## Quote Syncing と PDF テンプレートの問題を切り分ける
+
+営業担当から「Quote PDF に新しい請求免責事項が出ない」「Opportunity の Amount が更新されなくなった」というチケットが届いたら、3 つの項目を順に確認します。第 1 に PDF プレビューダイアログで更新済みの **Quote Template** を選択しているか(古い下書きは無効化するまで選択可能です)。第 2 に Opportunity の **Quotes** 関連リストでどの Quote に `Syncing` チェックが入っているか(同期できるのは同時に 1 件だけです)。第 3 にカスタム **Validation Rule** や **Roll-Up Summary** 不整合が明細同期を妨げていないか。Price Book 更新後に毎回 Sandbox で 1 件テスト同期しておくと、四半期末の最終日トラブルを未然に防げます。
+
+:::exam-lens Standard Price Book ルールと Quote Syncing を習得する
+試験では次の 3 点が繰り返し問われます。すべての Product は Custom Price Book に載せる前に有効な **Standard Price Book** Entry が必要であること、1 つの Opportunity が一度に使える Price Book は**1 つだけ**(切り替えると既存明細が削除)であること、そして同時に Opportunity と同期できるのは **1 つの Quote だけ**であり Opportunity Product と Amount を自動更新することです。
+:::

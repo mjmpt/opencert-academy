@@ -16,87 +16,101 @@ sources:
     title: "Practice Data and Analytics Management (Trailhead)"
     checked: 2026-12-11
     expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://help.salesforce.com/s/articleView?id=reports_defining_report_types.htm&language=en_US&type=0
+    title: "Create a Custom Report Type in the Legacy Custom Report Type Builder (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Create a Custom Report Type", "Quick Find", "related object"]
+  - url: https://help.salesforce.com/s/articleView?id=reports_enhanced_defining_report_types.htm&language=en_US&type=5
+    title: "Create a Custom Report Type in the Enhanced Custom Report Type Builder (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Enhanced Custom Report Type Builder", "Quick Find", "Click to relate another object"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Reporting ticket: building executive pipeline reports that executives actually trust
+The VP of Sales asks for one monthly report showing Open Pipeline by Region and Stage, Deals with zero Activity in the past 30 days, and Win Rate percentage per Account Executive. Today, three managers export CSVs into spreadsheets because they get slightly different numbers from Salesforce reports built on mismatched **Report Types** and conflicting date filters. You need to pick the right **Report Format**, build a clean **Custom Report Type** (with or without related records), add **Cross Filters** and **Summary Formulas**, and organize reports in governed **Report Folders**.
+:::
 
-The executive team receives three pipeline reports with three different totals on the same morning, each saved by a different manager. The administrator rebuilds one governed report from a clear report type, agreed filters, and visible grouping, then documents what each count includes so the next meeting argues about business instead of arithmetic.
+## Choose the right Report Format for the question
 
-## What you need to know
+Every Salesforce report uses one of four structural formats:
 
-### Report types decide which records can join
+| Report format | Structure | Supports Charts & Dashboards? | Best suited for |
+|---|---|---|---|
+| **Tabular** | Flat list of rows (like a spreadsheet) | Only if a Row Limit is set | Exporting CSVs, mailing lists, simple audit checklists |
+| **Summary** | Rows grouped by 1 to 3 fields + subtotals | **Yes** (Bar, Line, Donut, Funnel) | Pipeline by Stage, Open Cases by Priority, Owner totals |
+| **Matrix** | Rows AND columns grouped (2D pivot grid) | **Yes** | Revenue by Region (rows) × Fiscal Quarter (columns) |
+| **Joined** | Up to 5 report blocks sharing a common object | **Yes** | Comparing `Open Opportunities` side by side with `Open Cases` per Account |
 
-A report type defines the primary object and optional related objects your report can include, with cross object filters optionally excluding records missing related rows. Picking a type without the needed child object makes the question unanswerable no matter how clever the filters look. The pipeline dispute traced to a type lacking opportunity products, so revenue detail could not appear beside headers. Report type selection is architecture, not decoration.
+Start with **Summary** for most operational reporting. Reach for **Matrix** when comparing values across two dimensions (such as Quarter versus Product Family), and reserve **Joined** reports for side-by-side multi-object views on a single screen.
 
-Report type first. Missing objects in the type make questions unanswerable by filters alone.
+## Standard versus Custom Report Types (inner vs outer joins)
 
-### Filters define the population honestly
+A **Report Type** defines which objects and fields are available in the Report Builder. Standard Report Types cover common pairs automatically (such as `Opportunities`, `Accounts with Contacts`, or `Cases`).
 
-Row filters and cross filters select the record set before grouping and summaries run. Date ranges, stage values, and owner filters must match the business definition in the ticket. Including closed lost deals in pipeline inflates totals invisibly. The governed report named its population in plain language on the description: open opportunities for the quarter by fiscal close date. Named populations end total disputes faster than formatting work.
+Build a **Custom Report Type** from Setup by entering `Report Types` in Quick Find and selecting **Report Types** when you need:
 
-Name the population in words. Filters nobody can state produce totals nobody trusts.
+- Objects linked with **with or without** relationships (a **left outer join**, such as `Accounts with or without Opportunities` to spot inactive customers that have zero pipeline).
+- Control over which fields appear (or custom lookup fields via **Add fields related via lookup**). In the enhanced builder, open the saved report type and select **Edit Layout**; in the legacy builder, select **Edit Layout** on the detail page.
+- Three- or four-object chains (up to **4 objects** deep in one Custom Report Type).
 
-### Grouping and summaries present the answer
+In the brief's scenario, answering "Which Accounts have zero Activity in 30 days?" fails if you use a standard `Accounts with Activities` report (inner join), because inactive Accounts drop out completely. Use either a **Cross Filter** (`Accounts WITHOUT Activities`) or a Custom Report Type configured as `Accounts with or without Activities`.
 
-Grouping rows by stage, owner, or month with summary formulas for counts, sums, and averages presents the picture managers scan. Denominator choices matter: win rate over closed deals differs from win rate over all deals. The rebuilt report grouped by stage with amounts summed and a separate win rate summary over closed stages only, each labelled. Formatting never fixes a wrong denominator, and the exam tests that distinction.
+## Sharpen answers with Cross Filters, Buckets, and Summary Formulas
 
-Label denominators explicitly. Win rate summaries differ by population, not by chart colour.
+Three built-in Report Builder features replace fragile spreadsheet exports:
 
-### Folders share reports without sharing data blindly
+- **Cross Filters**: filter a parent object by the presence or absence of child records (`Opportunities WITHOUT Opportunity Contact Roles`, or `Accounts WITH Open Cases`). Cross Filters run cleanly without creating custom rollup fields.
+- **Bucket Columns**: group field values into temporary reporting categories right inside the report (for example, grouping `Amount` into `Small < 10k`, `Mid 10k-50k`, `Enterprise > 50k`) without adding a formula field on the object.
+- **Row-Level Formulas vs Summary Formulas**: a **Row-Level Formula** calculates one value per record (limit 1 per report), such as `CloseDate-CreatedDate`. A **Summary Formula** calculates across grouped subtotals (such as `Win Rate % = WON:SUM / RowCount`), supporting `PARENTGROUPVAL` and `PREVGROUPVAL` for period-over-period comparisons.
 
-Reports live in folders with view, edit, and manage access. Folder access grants the report definition. Record visibility still follows sharing and permissions for the viewer. A manager with folder access to the pipeline report still saw only their territory rows through sharing, which is correct behaviour users misread as a broken report. Folder governance plus sharing awareness resolves that class of ticket in one explanation.
+## Govern access through Report Folders
 
-Folder access shares definitions. Sharing settings still govern rows each viewer sees.
+Salesforce controls who can see and edit reports via **Report Folders**, never individual report-level permissions:
 
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the governed pipeline report and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
+- **Viewer**: can run and read reports inside the folder.
+- **Editor**: can view, edit, and add reports inside the folder.
+- **Manager**: full control including renaming, deleting, and managing folder sharing.
 
-## How it works in practice
+Share folders with **Roles**, **Roles and Subordinates**, or **Public Groups** instead of naming dozens of individual users. Remember one fundamental rule: **folder sharing controls who can open the report definition; record sharing (OWD/Role Hierarchy/Sharing Rules) always controls which rows that user actually sees inside the report.**
 
-Rebuild one governed pipeline report with named population, type, filters, and labelled summaries.
+:::warning Check the Scope filter ("My" vs "All") before calling a report broken
+A classic support ticket reads "My Opportunity report shows 4 deals instead of 400." Almost always, the report's built-in **Show Me** filter is set to `My opportunities` instead of `All opportunities` (or the Close Date range is locked to `Current FQ`). Check standard report filters first before debugging sharing rules.
+:::
 
-1. Write the business question and population definition with the report owner.
-2. Choose or build the report type including opportunity products as needed.
-3. Set row filters for stages, dates, and owners matching the written definition.
-4. Group by stage with labelled amount sums and closed only win rate summary.
-5. Place the report in a governed folder and verify totals as two different managers.
+:::predict A sales ops manager wants a single report listing every Account that has **no** open Opportunities right now so SDRs can start outbound prospecting. Which reporting technique delivers the exact list with zero schema changes?
+Create an **Accounts** report and add a **Cross Filter** specifying `Accounts without Opportunities`, then add a sub-filter `Status equals Open` (or `Closed equals False`). Cross Filters support `with` and `without` logic natively without needing a Custom Report Type or custom field.
+:::
 
-```sql
-SELECT StageName, COUNT(Id) deals, SUM(Amount) pipeline FROM Opportunity WHERE IsClosed = false AND CloseDate = THIS_QUARTER GROUP BY StageName ORDER BY StageName
-SELECT COUNT(Id) closed_deals, SUM(CASE WHEN IsWon THEN 1 ELSE 0 END) won_deals FROM Opportunity WHERE CloseDate = THIS_QUARTER AND IsClosed = true
-```
+## Validate numbers against a known baseline
 
-The queries mirror the report logic the builder screens perform. The first groups open quarter pipeline by stage. The second isolates closed deals for the win rate denominator, with won deals counted separately. Reconciling report totals to these query results proves filters and summaries implement the written definition. Managers sign reports they watched reconcile to plain queries first.
+Before delivering any executive report, reconcile three sanity checks: verify the **Show Me** scope and **Date** filter (`All Time` vs `Current FY`), confirm currency conversion settings in multi-currency orgs, and spot-check two individual Opportunities against the summary subtotal. Save official reports inside clearly named, shared team folders and restrict `Create and Customize Reports` carefully if governance matters.
 
-| Report part | Decision | Dispute it prevents |
-|---|---|---|
-| Report type | Objects allowed to join | Missing detail blamed on filters |
-| Population filters | Rows included | Three totals same morning |
-| Grouping summaries | Presentation and denominators | Win rate arguments |
-| Folder sharing | Who opens the definition | Broken report misreads |
+## Optimize report performance and Lightning Report Builder habits
 
-## Common pitfalls
+As org data grows into millions of rows, poorly filtered reports slow down browsers and hit Salesforce query timeouts. Teach report authors four simple speed habits:
 
-- **Building from the wrong report type.** Needed objects cannot join. Architecture first, filters second.
-- **Leaving populations unstated.** Totals diverge by hidden filters. Name inclusions in the description.
-- **Mixing denominators quietly.** Win rates movement is definitional. Label closed only summaries.
-- **Expecting folder access to grant rows.** Sharing still governs visibility. Explain both layers.
-- **Formatting before reconciling.** Colours do not fix arithmetic. Query verify, then format.
+1. **Always narrow the Date range**: filter on `Current FQ`, `Last 90 Days`, or `Last 365 Days` instead of leaving every operational report set to `All Time`.
+2. **Filter on indexed fields first**: fields such as `Id`, `Name`, `OwnerId`, `CreatedDate`, `LastModifiedDate`, Lookup/Master-Detail IDs, and **External ID** fields execute far faster than `Contains` filters on unindexed long text fields.
+3. **Avoid excessive Formula fields inside filters**: filtering on complex cross-object formulas forces Salesforce to scan far more rows.
+4. **Use Report Subscriptions thoughtfully**: replace five executives manually refreshing the same heavy matrix report every Monday at 09:00 with a single **Report Subscription** scheduled at 06:30 off-peak.
 
-## Exam focus
+When managing **Custom Report Types**, remember that adding a **new custom field** to an object does **not** automatically appear inside existing Custom Report Types. Open the Custom Report Type layout editor in Setup and drag the newly created field into the layout section (a frequent reason users ask "I created `Renewal_Tier__c` yesterday, why is it missing in my report builder?").
 
-- Select report types that include every object the question needs.
-- Define populations in words and implement them as explicit filters.
-- Group and summarise with labelled denominators per summary.
-- Share through folders while respecting record sharing per viewer.
+## Keep Report Folders organized across departments
 
-## Summary
+Without lightweight folder governance, orgs accumulate hundreds of abandoned reports named `Copy of Pipeline v3` within a year. Adopt a clear top-level folder structure:
 
-- **Report types decide which records can join**: A report type defines the primary object and optional related objects your report can include, with cross object filters optionally excluding records missing related rows.
-- **Filters define the population honestly**: Row filters and cross filters select the record set before grouping and summaries run.
-- **Grouping and summaries present the answer**: Grouping rows by stage, owner, or month with summary formulas for counts, sums, and averages presents the picture managers scan.
-- **Folders share reports without sharing data blindly**: Reports live in folders with view, edit, and manage access.
-- Prove the end state as an affected user and record before and after values in the ticket.
+- **`Executive Official`** (Manager: Admins/Ops; Viewer: Leadership): audited, board-ready reports that feed official dashboards.
+- **`Sales Operations` / `Service Operations`** (Editor: Team Leads; Viewer: Team): shared operational trackers updated cleanly each quarter.
+- **`Admin Audit & Data Quality`** (Admins only): hygiene checks such as `Contacts Missing Email`, `Frozen Users`, and `Open Duplicate Record Sets`.
+- **`Archive`** (restricted): retired reports kept temporarily for reference before permanent deletion.
+
+Review active reports once every six months to remove unused duplicates, confirm **Report Subscriptions** point only to active recipients, and document any **Summary Formulas** or **Row-Level Formulas** directly inside the report description so future analysts understand every calculation without guessing.
+
+:::exam-lens Know Cross Filters, Bucket Columns, and Folder permissions
+Exam questions frequently test: **Tabular** (needs row limit for dashboard), **Summary** (grouped rows), **Matrix** (row + column groups), **Joined** (up to 5 blocks); **Custom Report Types** for `with or without` (left outer join) up to 4 objects; **Cross Filters** (`WITHOUT` child records); **Bucket Columns** (no schema change); and **Report Folder** sharing (**Viewer / Editor / Manager**).
+:::

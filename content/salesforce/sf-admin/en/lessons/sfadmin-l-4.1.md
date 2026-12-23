@@ -22,82 +22,71 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Support operations ticket: routing customer emails into Cases inside Service Console
+A customer support team manages inbound product issues out of a shared Outlook mailbox, resulting in duplicate replies, missed urgent tickets, and zero visibility into agent workload. Leadership asks you to deploy **Email-to-Case** and **Web-to-Case**, configure **Case Assignment Rules** and **Support Queues**, build **Escalation Rules** for aging high-priority Cases, and organize agents inside the **Lightning Service Console**.
+:::
 
-Support agents complain that cases vanish into personal queues, customer history hides behind clicks, and the console behaves differently per agent after years of local tweaks. The administrator standardises the console layout, case assignment, and feed views, then proves a typical case path from intake to resolution inside one console session with history visible throughout.
+## Turn inbound channels into tracked Cases automatically
 
-## What you need to know
+In Service Cloud, a **Case** is the central record tracking a customer question, bug report, or outage from initial contact through resolution. Two declarative ingestion channels eliminate manual ticket creation:
 
-### Cases carry the support lifecycle
+- **On-Demand Email-to-Case**: Salesforce generates a routing email address; forwarding `support@company.com` creates a new Case automatically, attaches the email thread and attachments, and links matching Contacts by email address. On-Demand runs entirely in the cloud without installing an agent behind your firewall (note: message size limits apply to attachments).
+- **Web-to-Case**: generates an HTML form for your website or portal that creates Cases straight inside Salesforce (default limit: **5,000 cases per 24 hours**, with overflow queued for review).
 
-A case tracks subject, description, status, origin, priority, account and contact links, and ownership. Status discipline decides reporting honesty, which is why free editing of closed cases was removed for agents. Origin values separate phone, email, and web intake for staffing decisions. The audit found origin blank on a third of cases, making channel reports fiction. Required origin at creation with sensible defaults restored the measure without slowing intake.
-
-Case fields are staffing evidence. Blank origins and editable closures corrupt every service report.
-
-### Queues distribute work fairly and visibly
-
-Queues own cases that no individual owns yet, accepting members as agents who pull work. Personal ownership begins when an agent takes the case. Priorities and skills based routing match cases to teams beyond simple round robin. The vanishing complaints traced to cases assigned directly to absent individuals while queues sat empty nearby. Routing unassigned work to queues with alerts fixed the visibility before any layout work started.
-
-Unowned work belongs in queues with alerts. Direct assignment to absent people hides backlog.
-
-### The console keeps context in tabs and subtab
-
-Console navigation opens records in tabs and subtabs so agents move between case, account, and knowledge without losing place. Workspace settings decide tab behaviour and list views pinned beside work. Agents with personal workspace tweaks saw a different tool than new starters, which broke peer coaching. Standardising the console app assignment and workspace defaults made every seat run the same layout.
-
-Console context lives in workspace assignment. Personal drift breaks coaching and support alike.
-
-### Feeds and comments keep the customer thread
-
-Case comments and feed posts record internal discussion and customer visible replies with different audiences. Posting to the wrong audience caused the month worst incident, an internal note sent to the customer. Training plus layout emphasis on audience labels fixed behaviour, while permissions removed external posting from roles that never needed it. Feed based layouts show the thread beside fields agents update.
-
-Internal and external posts share a screen with different consequences. Label audiences and restrict permissions.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the support console standardisation and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Standardise case intake, queue routing, and console workspace, then run one full case path.
-
-1. Require origin and priority defaults at case creation and lock closed case editing for agents.
-2. Route unassigned cases to queues with new case alerts to members.
-3. Standardise the console app workspace assignment for every agent seat.
-4. Emphasise audience labels on comments and feeds, and restrict external posts by permission.
-5. Walk one case from intake to closure in the console with history visible in subtabs.
-
-```sql
-SELECT Status, Origin, COUNT(Id) case_count FROM Case GROUP BY Status, Origin LIMIT 20
-SELECT Id, CaseNumber, Subject, OwnerId, Priority FROM Case WHERE IsClosed = false ORDER BY Priority DESC, CreatedDate ASC LIMIT 15
-SELECT Id, Name FROM Group WHERE Type = 'Queue' LIMIT 10
-```
-
-The queries diagnose the support queue honestly. Status and origin groupings expose blank origins and status drift. Open cases ordered by priority and age show true backlog beside absent owners. Queue groups list the distribution targets that should hold unowned work. Layout changes then follow routing fixes, because a beautiful console over a broken queue still loses cases.
-
-| Console part | Job | Failure symptom |
+| Service Cloud rule | Purpose | Key exam behavior |
 |---|---|---|
-| Case record | Lifecycle and fields | Blank origin corrupts channel reports |
-| Queue | Unowned work holding pen | Backlog hidden on absent owners |
-| Workspace tabs | Context without losing place | Per seat layout drift |
-| Feed and comments | Audience labelled thread | Internal note reaches customer |
+| **Support Process** | Defines available `Case.Status` values per Record Type | Linked to Case Record Types (just like Sales Process for Opportunity) |
+| **Case Assignment Rule** | Routes new Cases to Users or **Queues** | Only **one active** rule at a time; first matching entry wins |
+| **Auto-Response Rule** | Sends immediate acknowledgment emails on Web/Email Case creation | Only **one active** rule at a time; stops at first match |
+| **Escalation Rule** | Automatically reassigns or notifies if a Case ages past thresholds | Uses **Business Hours** to calculate elapsed age accurately |
+| **Case Teams** | Grants collaborative access on sensitive Cases to extra specialists | Additive sharing beyond the Case owner |
 
-## Common pitfalls
+## Route work with Queues and Escalation Rules
 
-- **Assigning new cases to individuals directly.** Absences hide backlog. Queue first, accept deliberately.
-- **Leaving origin optional and blank.** Channel staffing reports become fiction. Require or default it at intake.
-- **Letting agents edit closed cases freely.** History and metrics rewrite. Lock closures by permission.
-- **Tolerating per seat console drift.** Coaching breaks. Standardise workspace assignment for all seats.
-- **Boosting layout work before routing fixes.** Pretty screens over broken queues still lose cases.
+Create **Case Queues** aligned to agent skills (for example, `Tier 1 Billing`, `Tier 2 Technical`, `Critical Outages`). Assigning a Case to a Queue keeps it visible to every Queue member so no customer sits waiting when an individual agent goes on lunch break or PTO.
 
-## Exam focus
+Configure **Escalation Rules** (under Setup > Feature Settings > Service > Escalation Rules) with clear age thresholds. For instance: if `Priority = High` and `Status` is not `Closed` after **4 business hours**, reassign the Case to the `Tier 2 Technical` Queue and send an alert email to the Support Manager. Always tie Escalation Rule timers to your configured **Business Hours** and **Holidays** so a Friday evening ticket does not escalate unfairly at Saturday 01:00.
 
-- Configure case fields and statuses for honest service reporting.
-- Route unassigned work through queues with alerts and visible backlog.
-- Standardise console workspace assignment across every agent seat.
-- Separate internal comments from customer visible posts by layout and permission.
+## Why agents love the Lightning Service Console
 
-## Summary
+A **Standard Navigation** app opens one record per browser tab, forcing support agents to juggle twenty tabs while answering calls. The **Lightning Service Console** uses **Console Navigation** with a **split view**, **primary workspace tabs**, and **subtabs** (so an agent keeps one Account open as the primary tab while opening three related Cases and Assets as tidy subtabs underneath).
 
-- **Cases carry the support lifecycle**: A case tracks subject, description, status, origin, priority, account and contact links, and ownership.
-- **Queues distribute work fairly and visibly**: Queues own cases that no individual owns yet, accepting members as agents who pull work.
-- **The console keeps context in tabs and subtab**: Console navigation opens records in tabs and subtabs so agents move between case, account, and knowledge without losing place.
-- **Feeds and comments keep the customer thread**: Case comments and feed posts record internal discussion and customer visible replies with different audiences.
-- Prove the end state as an affected user and record before and after values in the ticket.
+Admins can also add a persistent **Utility Bar** along the bottom edge of the Console containing **Softphone (CTI)**, **Omni-Channel**, **Macros**, **Notes**, and **History** so every tool stays one click away without leaving the active customer record.
+
+:::warning Remember Case Assignment Rules only run automatically when checked or triggered
+When an agent manually creates a Case inside Lightning Experience, the **Assign using active assignment rule** checkbox controls whether the assignment rule runs (admins can make it checked by default or hidden in the Case Page Layout properties). Web-to-Case and Email-to-Case apply the active assignment rule automatically unless overridden.
+:::
+
+:::predict A support team configures an Escalation Rule for `Priority = High` Cases to escalate after **2 hours**. A High-priority Case arrives at 16:30 Friday, and Business Hours end at 17:00 Friday and resume at 09:00 Monday. Assuming Business Hours are respected, when does the Case escalate?
+It escalates at **10:30 Monday morning**. The Case accumulates 30 minutes on Friday afternoon (16:30 to 17:00), pauses over the weekend, and accumulates the remaining 90 minutes on Monday morning (09:00 to 10:30).
+:::
+
+## Validate the full support desk flow in a sandbox
+
+Test the complete intake path inside a sandbox before redirecting customer email: send one inbound Email-to-Case message simulating an existing Contact, submit one Web-to-Case form marked `Priority = High`, confirm both route to the intended Queue and fire the Auto-Response confirmation, open them inside the **Lightning Service Console** as a standard support agent, and confirm Utility Bar tools load cleanly.
+
+## Manage Email-to-Case threading, Auto-Responses, and Support Hours
+
+When rolling out **On-Demand Email-to-Case**, verify two operational details before switching DNS forwarding rules in production. First, configure **Case Threading** (`Ref` tokens or modern Lightning Email Threading via message headers) so customer replies attach cleanly onto the **existing** Case record instead of opening a brand-new duplicate Case for every back-and-forth email. Second, exclude automated out-of-office loops and internal distribution addresses from triggering **Auto-Response Rules** (otherwise an Auto-Response reply can ping-pong indefinitely with a customer's vacation responder).
+
+When multiple regional support centers run out of one org (`AMER`, `EMEA`, `APAC`), create separate **Support Processes** only if their `Case.Status` workflows genuinely differ (for example, `RMA Pending` only for hardware support). Otherwise share one streamlined Support Process and differentiate routing via **Case Assignment Rules** and **Queues**.
+
+Finally, pair the **Lightning Service Console** with **Omni-Channel** routing when support teams grow beyond manual queue picking. Omni-Channel monitors agent online **Presence Status** and **Capacity** (for example, max 5 open chats or 10 Cases) and pushes incoming work straight to the next available skilled agent, eliminating cherry-picking of easy tickets.
+
+Periodically audit Case **Automated Case User** settings under **Setup > Support Settings**: ensure it points to an active integration or admin persona so automated Escalation Rule updates and System Case comments always attribute properly.
+
+## Prepare a Support Cloud sandbox test matrix before go-live
+
+Before routing live customer emails into Salesforce, execute a structured sandbox test matrix covering every priority level and edge case:
+
+- **Standard inquiry via Email-to-Case**: confirm a new Case opens linked to the matching Contact, fires the active **Auto-Response Rule**, and routes to the default Queue.
+- **Reply to an existing Case**: verify **Case Threading** appends the customer's follow-up email onto the existing Case instead of spawning a duplicate ticket.
+- **High-priority Web-to-Case submission**: verify the **Case Assignment Rule** routes it to the Tier 2 or Critical Outages Queue and starts the **Escalation Rule** timer respecting configured **Business Hours**.
+- **Weekend / Holiday arrival**: confirm timers pause cleanly over configured **Holidays** and resume on the next business morning.
+- **Manual Case creation inside Lightning Service Console**: verify the **Assign using active assignment rule** checkbox works as expected for agents logging phone tickets.
+
+Document every active Case Queue member list, Escalation Rule threshold, and Email-to-Case routing address inside a concise support operations runbook. Reviewing that runbook after major org reorganizations keeps urgent customer incidents from landing in unmonitored queues or escalating to former team leads.
+
+:::exam-lens Know Web-to-Case caps, Queues, and single-active rules
+Expect questions confirming: **Web-to-Case** handles up to **5,000 cases/day** by default; **Case Assignment** and **Auto-Response** allow **only one active rule** each (first-match wins); **Support Processes** control Case `Status` picklist values; and **Console Navigation** uses workspace tabs and subtabs for high-velocity support.
+:::

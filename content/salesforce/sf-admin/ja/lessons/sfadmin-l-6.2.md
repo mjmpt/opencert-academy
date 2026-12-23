@@ -1,86 +1,118 @@
 ---
 id: sfadmin-l-6.2
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-6.2]
 lang: ja
-title: "レポート、レポートタイプ、クリーンに答えるフィルター"
-summary: "レポートタイプ、フィルター、グループ化、サマリーを構築し、ビジネス上の問いに 1 つの信頼できる答えが得られるようにします。"
+title: "明確に回答する Report、Report Type、およびフィルター"
+summary: "4 つの Report 形式、Custom Report Type(左外部結合)、Cross Filter、Bucket Column、Formula、Folder 権限を解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/reports-dashboards-quick-look/learn-about-reports-and-dashboards
+    title: "Learn About Reports and Dashboards (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Learn About Reports and Dashboards", "running user"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://help.salesforce.com/s/articleView?id=reports_defining_report_types.htm&language=en_US&type=0
+    title: "Create a Custom Report Type in the Legacy Custom Report Type Builder (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Create a Custom Report Type", "Quick Find", "related object"]
+  - url: https://help.salesforce.com/s/articleView?id=reports_enhanced_defining_report_types.htm&language=en_US&type=5
+    title: "Create a Custom Report Type in the Enhanced Custom Report Type Builder (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Enhanced Custom Report Type Builder", "Quick Find", "Click to relate another object"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief レポートの不一致をなくし、役員向けパイプラインを一つにまとめる
+営業担当副社長から、地域とStage別のOpen Pipeline、過去30日間にActivityがないDeal、Account Executive別のWin Rateを月次で示すレポートを求められました。現在は、SalesforceのReport Typeや日付フィルターが揃っていないため、3人のマネージャーがCSVを出力して表計算でまとめています。Business questionごとに適切なReport Formatを選び、関連レコードを含めるかどうかを指定したCustom Report Type、Cross Filter、Summary Formula、共有されたReport Folderを整えます。
+:::
 
-役員チームは同じ朝に 3 つの異なる合計を持つ 3 つのパイプライン レポートを受け取ります。各レポートは異なるマネージャーによって保存されました。管理者は明確なレポートタイプ、合意されたフィルター、可視なグループ化からガバナンスされたレポート 1 件を再構築し、各件数が何を含むかを文書化します。次回の会議では算術ではなくビジネスについて議論されるようにするためです。
+## 問いに合うReport Formatを選ぶ
 
-## 押さえておくべきこと
+SalesforceのReportは、次の4種類の構造で作成します。
 
-### レポートタイプがどのレコードが結合できるかを決める
+| Report format | 構造 | ChartとDashboardに対応するか | 主な用途 |
+|---|---|---|---|
+| **Tabular** | 表計算のようなフラットな行一覧 | Row Limitを設定した場合のみ | CSV出力、メールリスト、簡単な監査チェックリスト |
+| **Summary** | 1～3項目でグループ化した行と小計 | **対応**（Bar、Line、Donut、Funnel） | Stage別Pipeline、Priority別Open Case、Owner別合計 |
+| **Matrix** | 行と列の両方でグループ化した2次元の集計表 | **対応** | Regionを行、Fiscal Quarterを列にしたRevenue比較 |
+| **Joined** | 共通オブジェクトに基づく最大5つのReport Block | **対応** | AccountごとのOpen OpportunityとOpen Caseを横に並べて比較 |
 
-レポートタイプはレポートが含めることができる主要オブジェクトと任意の関連オブジェクトを定義し、クロスオブジェクト フィルターにより関連行のないレコードを任意に除外できます。必要な子オブジェクトのないタイプを選ぶと、フィルターがどれほど賢く見えてもその問いは答え不可能になります。パイプラインの紛争は商談製品を持たないタイプにたどり、そのため収益詳細がヘッダーの横に現れませんでした。レポートタイプの選択は装飾ではなくアーキテクチャです。
+運用レポートの多くはSummaryから始めます。QuarterとProduct Familyなど2つの軸で値を比較するならMatrix、1画面で複数オブジェクトを横並びにするならJoinedを選びます。
 
-まずレポートタイプです。タイプにないオブジェクトはフィルターだけでは問いに答えられません。
+## StandardとCustom Report Typeを使い分ける（内部結合と外部結合）
 
-### フィルターは母集団を正直に定義する
+**Report Type**は、Report Builderで使用できるオブジェクトと項目を定義します。標準のReport Typeでは、`Opportunities`、`Accounts with Contacts`、`Cases`などの一般的な組み合わせを利用できます。
 
-行フィルターとクロス フィルターは、グループ化とサマリーが実行される前にレコード セットを選択します。日付範囲、ステージ値、所有者フィルターはチケットのビジネス定義と一致しなければなりません。失注クローズ済みディールをパイプラインに含めると、合計が不可視に水増しされます。ガバナンスされたレポートは、その説明文に母集団を平易な言葉で命名しました。会計クローズ日による四半期の未完了商談です。命名された母集団は、書式作業よりも速く合計の紛争を終わらせます。
+次のような要件では**Custom Report Type**を作成します。
 
-母集団を言葉で命名してください。誰も述べられないフィルターが生む合計を誰も信頼しません。
+- **with or without**の関係を指定する（例: `Accounts with or without Opportunities`）。このleft outer join型の構成なら、Pipelineがない休眠Accountも対象にできます。
+- 表示する項目を制御する。lookup経由の項目は **Add fields related via lookup** から追加できます。
+- 3つまたは4つのオブジェクトをつなぐ（1つのCustom Report Typeで最大**4オブジェクト**）。
 
-### グループ化とサマリーが答えを提示する
+SetupのQuick Findに `Report Types` と入力して **Report Types** を選びます。**New Custom Report Type** から主オブジェクト、Label、Name、Description、Category、Deployment Statusを設定し、次の画面で子オブジェクトと「少なくとも1件の関連レコードが必要」か「関連レコードがなくても親を含める」かを選びます。保存後、詳細画面の **Edit Layout** からReport Builderで使う項目を管理します。Enhanced Custom Report Type Setup Pageが有効なLightning画面では、保存したReport Typeの概要画面から **Edit Layout** を開きます。新しいカスタム項目を作成しても、既存のCustom Report Typeには自動で追加されません。
 
-行をステージ、所有者、月でグループ化し、件数、合計、平均のサマリー数式を用いることで、マネージャーがスキャンする絵が提示されます。分母の選択が重要です。クローズ済みディールに対する勝率はすべてのディールに対する勝率とは異なります。再構築されたレポートではステージでグループ化し、金額を合計し、クローズ済みステージのみに対する別個の勝率サマリーを持ち、それぞれにラベルが付けられました。書式は誤った分母を決して修正せず、試験ではその区別がテストされます。
+このシナリオで「過去30日間にActivityがないAccount」を調べる場合、標準の`Accounts with Activities`（inner join）ではActivityのないAccount自体が結果から消えるため要件を満たしません。`Accounts WITHOUT Activities`という**Cross Filter**を使うか、`Accounts with or without Activities`というCustom Report Typeを作成します。
 
-分母を明示的にラベル付けしてください。勝率サマリーはチャートの色ではなく母集団で異なります。
+## Cross Filter、Bucket Column、Summary Formulaで回答を明確にする
 
-### フォルダーはデータを盲目的に共有せずにレポートを共有する
+Report Builderの3つの機能で、壊れやすい表計算への出力を減らせます。
 
-レポートは閲覧、編集、管理アクセスを持つフォルダーに存在します。フォルダー アクセスはレポート定義を付与します。レコードの可視性は依然として閲覧者の共有と権限に従います。パイプライン レポートへのフォルダー アクセスを持つマネージャーは、共有を通して自分のテリトリーの行だけを見ていましたが、これはユーザーが壊れたレポートと誤読する正しい動作です。フォルダーのガバナンスと共有の意識により、そのクラスのチケットは 1 回の説明で解決します。
+- **Cross Filter**: 子レコードの有無で親オブジェクトを絞り込みます。例は`Opportunities WITHOUT Opportunity Contact Roles`や`Accounts WITH Open Cases`です。独自のrollup項目を作らずに絞り込めます。
+- **Bucket Column**: `Amount`の値を`Small < 10k`、`Mid 10k-50k`、`Enterprise > 50k`のような一時的な分類にまとめます。オブジェクトにFormula Fieldを追加する必要はありません。
+- **Row-Level FormulaとSummary Formula**: Row-Level Formulaはレコードごとに1つの値を計算します（例: `CloseDate-CreatedDate`、Reportあたり1つまで）。Summary Formulaはグループ小計を使って計算します（例: `Win Rate % = WON:SUM / RowCount`）。期間比較には`PARENTGROUPVAL`や`PREVGROUPVAL`を使えます。
 
-フォルダー アクセスは定義を共有します。共有設定は依然として各閲覧者が見る行を制御します。
+## Report Folderでアクセスを管理する
 
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用でガバナンスされたパイプライン レポートを再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
+レポートを共有する単位はReport Folderです。個々のReportに別々の共有権限を設定する仕組みではありません。
 
-## 実際の仕組み
+- **Viewer**: Folder内のレポートを実行し、読むことができます。
+- **Editor**: 閲覧に加え、Folder内のレポートを編集、追加できます。
+- **Manager**: Folder名の変更、削除、Folder共有の管理を含む完全な管理権限を持ちます。
 
-命名された母集団、タイプ、フィルター、ラベル付きサマリーを持つガバナンスされたパイプライン レポート 1 件を再構築します。
+個別のユーザーを何十人も指定する代わりに、Role、Roles and Subordinates、Public GroupとFolderを共有します。Folderの共有はレポート定義を開ける人を制御しますが、そのユーザーがReport内で実際に見る行は、レコード共有（OWD、Role Hierarchy、Sharing Rules）が決めます。Reportを実行する権限など、Folder権限以外のユーザー権限も必要です。
 
-1. レポート オーナーとともにビジネス上の問いと母集団の定義を書きます。
-2. 必要に応じて商談製品を含むレポートタイプを選択または構築します。
-3. 書かれた定義と一致するステージ、日付、所有者の行フィルターを設定します。
-4. ラベル付き金額合計とクローズのみ勝率サマリーを持ってステージでグループ化します。
-5. レポートをガバナンスされたフォルダーに配置し、2 名の異なるマネージャーとして合計を検証します。
+:::warning Reportを壊れたと判断する前に「Show Me」の範囲を確認する
+「Opportunity Reportに400件ではなく4件しか出ない」という問い合わせでは、組み込みの**Show Me**フィルターが`All opportunities`ではなく`My opportunities`になっていることがよくあります。Close Dateが`Current FQ`に固定されていないかも確認します。Sharing Ruleを調べる前に、まず標準Report Filterを確認してください。
+:::
 
-```sql
-SELECT StageName, COUNT(Id) deals, SUM(Amount) pipeline FROM Opportunity WHERE IsClosed = false AND CloseDate = THIS_QUARTER GROUP BY StageName ORDER BY StageName
-SELECT COUNT(Id) closed_deals, SUM(CASE WHEN IsWon THEN 1 ELSE 0 END) won_deals FROM Opportunity WHERE CloseDate = THIS_QUARTER AND IsClosed = true
-```
+:::predict SDRが新規営業先を探すため、現在Open Opportunityが一つもないAccountをすべて表示するレポートを求めています。Schemaを変更せず、正確な一覧を作るにはどの機能を使いますか。
+`Accounts` Reportを作り、`Accounts without Opportunities`という**Cross Filter**を追加します。さらにOpportunityのsub-filterを`Status equals Open`（または`Closed equals False`）にします。Cross Filterは標準機能で`with`と`without`を指定でき、Custom Report Typeや独自項目は不要です。
+:::
 
-これらのクエリは、Builder 画面が実行するレポート ロジックを反映します。1 つ目は四半期の未完了パイプラインをステージでグループ化します。2 つ目は勝率の分母のためにクローズ済みディールを分離し、受注ディールを別に数えます。レポート合計をこれらのクエリ結果に照合することで、フィルターとサマリーが書かれた定義を実装していることが証明されます。マネージャーは、平易なクエリに照合されるのを確認したレポートに署名します。
+## 既知の基準値と照合する
 
-| レポートの要素 | 決定 | 防ぐ紛争 |
-|---|---|---|
-| レポートタイプ | 結合が許可されるオブジェクト | フィルターのせいにされる欠落詳細 |
-| 母集団フィルター | 含まれる行 | 同じ朝の 3 つの合計 |
-| グループ化サマリー | 提示と分母 | 勝率の議論 |
-| フォルダー共有 | 誰が定義を開くか | 壊れたレポートという誤読 |
+役員に公開する前に、3点を照合します。**Show Me**の範囲と**Date**フィルターが`All Time`か`Current FY`かを確認し、multi-currency orgでは通貨換算設定を確認します。最後に、個別のOpportunityを2件選び、Reportの集計小計と照合します。公式レポートは名前が分かりやすい共有Team Folderに保存します。ガバナンスが必要なら`Create and Customize Reports`権限も慎重に付与します。
 
-## よくある落とし穴
+## Reportの処理を速くし、Lightning Report Builderを活用する
 
-- **誤ったレポートタイプから構築する。** 必要なオブジェクトが結合できません。まずアーキテクチャ、次にフィルターです。
-- **母集団を述べないままにする。** 合計が隠れたフィルターで分岐します。説明文に含まれるものを命名してください。
-- **分母を静かに混ぜる。** 勝率の動きは定義によるものです。クローズのみサマリーにラベルを付けてください。
-- **フォルダー アクセスが行を付与すると期待する。** 可視性は依然として共有が制御します。両方の層を説明してください。
-- **照合の前に書式設定する。** 色は算術を修正しません。まずクエリで検証し、次に書式設定してください。
+Orgに数百万行のデータが蓄積すると、フィルターの弱いReportはブラウザーを遅くし、SalesforceのQuery Timeoutに達することがあります。作成者には次の4点を徹底してもらいます。
 
-## 試験のポイント
+1. **日付範囲を必ず絞る**: 運用レポートでは`All Time`のままにせず、`Current FQ`、`Last 90 Days`、`Last 365 Days`を使います。
+2. **先にIndex付き項目で絞る**: `Id`、`Name`、`OwnerId`、`CreatedDate`、`LastModifiedDate`、Lookup/Master-Detail ID、**External ID**などは、Indexのない長文項目に対する`Contains`より処理しやすい項目です。
+3. **Filterに複雑なFormula Fieldを使いすぎない**: クロスオブジェクトFormulaで絞り込むと、Salesforceがより多くの行を調べることがあります。
+4. **Report Subscriptionを計画的に使う**: 5人の役員が毎週月曜09:00に重いMatrix Reportを手動更新する代わりに、オフピークの06:30に1件のSubscriptionをスケジュールします。
 
-- 問いが必要とするすべてのオブジェクトを含むレポートタイプを選択してください。
-- 母集団を言葉で定義し、明示的なフィルターとして実装してください。
-- サマリーごとにラベル付き分母とともにグループ化し要約してください。
-- 閲覧者ごとのレコード共有を尊重しながらフォルダーを通して共有してください。
+Custom Report Typeでは、オブジェクトに新しいカスタム項目を追加しても、既存のReport Typeに自動では現れません。SetupでCustom Report Typeを開き、Layout Editorから新しい項目を対象のSectionへ追加してください。「昨日作った`Renewal_Tier__c`がReport Builderに表示されない」という質問のよくある原因です。
 
-## 要約
+## 部門をまたいでReport Folderを整理する
 
-- **レポートタイプがどのレコードが結合できるかを決める**: レポートタイプはレポートが含めることができる主要オブジェクトと任意の関連オブジェクトを定義し、クロスオブジェクト フィルターにより関連行のないレコードを任意に除外できます。
-- **フィルターは母集団を正直に定義する**: 行フィルターとクロス フィルターは、グループ化とサマリーが実行される前にレコード セットを選択します。
-- **グループ化とサマリーが答えを提示する**: 行をステージ、所有者、月でグループ化し、件数、合計、平均のサマリー数式を用いることで、マネージャーがスキャンする絵が提示されます。
-- **フォルダーはデータを盲目的に共有せずにレポートを共有する**: レポートは閲覧、編集、管理アクセスを持つフォルダーに存在します。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+Folderの運用ルールがなければ、1年で`Copy of Pipeline v3`のような使われないReportが何百件も増えます。分かりやすい最上位Folderを決めます。
+
+- **`Executive Official`**（Manager: Admins/Ops、Viewer: Leadership）: 監査済みで取締役会に使うReportと公式Dashboard。
+- **`Sales Operations` / `Service Operations`**（Editor: Team Leads、Viewer: Team）: 四半期ごとに更新する共有業務トラッカー。
+- **`Admin Audit & Data Quality`**（Adminsのみ）: `Contacts Missing Email`、`Frozen Users`、`Open Duplicate Record Sets`などの整備チェック。
+- **`Archive`**（アクセス制限）: 完全削除する前に一時保管する退役Report。
+
+6か月ごとに使用中Reportを見直し、重複を削除します。Report Subscriptionの送信先が在籍中の適切な受信者だけであることを確認し、計算を推測せず再現できるようSummary FormulaとRow-Level Formulaの説明をReport Descriptionに記録します。
+
+:::exam-lens Cross Filter、Bucket Column、Folder権限を区別する
+試験では、Tabular（Dashboardに使うにはRow Limitが必要）、Summary（グループ化した行）、Matrix（行と列のグループ）、Joined（最大5 Block）を区別します。`with or without`のleft outer joinと最大4オブジェクトはCustom Report Type、子レコードの`WITHOUT`条件はCross Filter、Schema変更なしの分類はBucket Column、Folder共有はViewer / Editor / Managerです。
+:::

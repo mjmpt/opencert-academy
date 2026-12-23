@@ -1,88 +1,129 @@
 ---
 id: sfadmin-l-7.2b
 exam: sf-admin
+exam_version: "Exam guide aligned to the Summer '25 release (read 2026-12-11)"
+objective_ids: [sf-7.2]
 lang: ja
-title: "ガバナンスされた作業のための承認プロセスと日付数式"
-summary: "基準、承認者、フィールド更新で承認をルーティングし、カレンダーとタイムゾーンを生き残る日付を計算します。"
+title: "ガバナンス業務向け Approval Process と日付数式"
+summary: "多段階 Approval Process、レコードロック、Recall、クローン更新、Delegated Approver、DATEVALUE() 数式を解説します。"
+origin: ai-draft
+sources:
+  - url: https://trailhead.salesforce.com/content/learn/modules/flow-basics/meet-flow-builder
+    title: "Meet Flow Builder (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Meet Flow Builder", "elements, connectors, and resources"]
+  - url: https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-security-and-data-management/review-data-management
+    title: "Practice Data and Analytics Management (Trailhead)"
+    checked: 2026-12-11
+    expect: ["Practice Data and Analytics Management", "Data Import Wizard"]
+  - url: https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1
+    title: "Salesforce Certified Platform Administrator Exam Guide (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Version: Exam questions align to Summer ’25", "Agentforce: 8%"]
+  - url: https://help.salesforce.com/s/articleView?id=000386954&language=en_US&type=1
+    title: "Unable to Add, Edit, Reorder or Delete Steps in an Active Salesforce Approval Process (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Clone the existing Approval Process", "deactivated"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.core_actions_recall_approval_submission.htm&language=en_US&type=5
+    title: "Recall Approval Submission Action (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Recall Approval Submission", "In Progress"]
+  - url: https://help.salesforce.com/s/articleView?id=approvals_create_recordeditability.htm&language=en_US&type=0
+    title: "Specify Who Can Edit Locked Records in a Classic Approval Process (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Modify All Records", "assigned approver and admins"]
+  - url: https://help.salesforce.com/s/articleView?id=approvals_create_submitters.htm&language=en_US&type=0
+    title: "Specify Who Can Submit Records to a Classic Approval Process (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Allow submitters to recall approval requests", "submitters can recall their approval requests"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.automate_automated_approvals_considerations_migrating_from_legacy_approval_processes.htm&language=en_US&type=5
+    title: "Considerations for Migrating from Approval Processes (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Approval Admin system permission", "in-progress approval"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief ガバナンスチケット: ロック機能付き多段階値引き承認
+15% 超の値引きをマネージャー、25% 超はさらに VP 承認とする 2 段階 **Approval Process** を構築し、申請中のレコードロック、**Email Templates**、および承認日数計算数式を整備してください。
+:::
 
-割引承認が誤ったマネージャーに届き、承認済みディールは誰かが再入力するまで下書きの価格設定のままとなり、経過日数数式が別地域で一夜にして負になります。管理者は金額基準から承認ルーティングを再構築し、最終承認フィールド更新を追加し、地域をまたいでテストされた明示的な日処理で日付数式を書き直します。
+## Approval Process の 4 フェーズ
 
-## 押さえておくべきこと
+このレッスンは Summer ’25 試験ガイドで扱う **Classic Approval Process** のモデルです。Salesforce には別の新しい仕組みとして **Flow Approval Processes** もあります。Classic のロック、Recall、アクション設定を Flow Approval Process へそのまま当てはめず、プロセスタイプごとの公式手順を確認してください。
 
-### 承認プロセスは基準でルーティングする
-
-承認プロセスは、入口基準、承認者を持つ承認ステップ、最終または取り戻しアクションを定義します。金額しきい値により、大幅な割引は財務部門へルーティングされ、小幅なものはマネージャーで止まります。選択方法と承認者の割り当てにより、1 人の承認者で十分か、任意の承認者で十分かが決まります。誤ったマネージャーの障害は、ステップ設計ではなく、再編成後に所有者マネージャーフィールドを読む基準にたどりました。基準フィールドには role と同じライフサイクル レビューが必要です。
-
-基準フィールドは再編成とともに腐ります。マネージャーが移動するたびにルーティング フィールドをレビューしてください。
-
-### 最終承認アクションがループを閉じる
-
-承認ステップは、承認時、却下時、最終承認時にフィールドを更新でき、承認済み値をレコードにロックします。最終アクションがなければ、人間は承認済み価格を再入力し、漂移が戻ります。再構築では最終承認時に承認済み割引と価格表にスタンプを押し、見積フローはスタンプ済み値のみを読みました。レコード上でユーザーが検証できる承認動作は、財務部門がスレッドで合意したことに関するメール伝承に勝ります。
-
-最終承認時に承認済み値にスタンプを押してください。下流ステップは記憶ではなくスタンプを読まなければなりません。
-
-### 日付数式は日を意図的に扱う
-
-日付数式と日時数式は、タイムゾーンと部分的な日を中心に異なります。TODAY から日付フィールドを引くと、日付間の丸ごとの日数が数えられます。日時の差分には NOW と地域オフセットへの注意が必要です。負の日数の障害は、あるゾーンの日時に別のゾーンの日付を比較したことから生じました。明示的な日付抽出で書き直し、地域をまたぐレコードでテストすることで、サポート人員配置が依存する経過レポートが修正されました。
-
-日付と日時は異なる楽器です。代表的な地域で経過数式をテストしてください。
-
-### 承認とフローはガバナンスを共有する
-
-現代の組織は一部の承認をフローでルーティングする一方、レガシー プロセスは他を依然として実行します。混在した資産は、どのツールが決定を所有するかについてオーナーを混乱させます。管理者は有効なプロセスとフローをオブジェクト アクションごとに棚卸しし、決定ごとに所有者を 1 つ指定し、エスカレーション経路を文書化しました。ガバナンスにより、フローとプロセスが同じ保存中に異なる値で同じフィールドにスタンプを押す二重承認が防がれます。
-
-1 つの決定に、所有ツールは 1 つです。フローとプロセスをオブジェクト アクションごとに一緒に棚卸ししてください。
-
-検証とは、組織の状態を証明することではなく、操作したクリックを思い出すことではありません。読み取り専用で承認ルーティングの再構築を再確認し、各フィールドをチケットの要件と比較してください。その要件は、正確な設定値、profile または権限セットの割り当て、レポート フォルダーの共有、フローのバージョン状態である場合があります。次に、試験で求められる場合は影響を受けたユーザーとしてテストしてください。管理者ビューでは、標準ユーザーが体験するフィールド レベル セキュリティ、リストビューの共有、実行ユーザー (running user) の影響が隠れてしまうためです。近隣の影響も確認してください。通貨の変更はすべての金額フィールドとレポートに影響し、リストビューの変更は共有範囲内のすべてのユーザーに表示され、ホームページの割り当てによって、他のユーザーでは問題なく見えても 1 つの profile が空白ページに取り残される場合があります。変更前後の値を、日付と担当者とともに記録してください。変更チケットでは、レビュー済みの最終状態だけが証拠として数えられるからです。すべての修正に第二の情報源による確認を組み込んでください。Setup で同じ事実を読み取った上でレポートやリストビューでも確認する、または管理者セッションと並行して影響を受けたユーザーのセッションでも確認するといった方法です。2 つの独立したビューが一致することは、1 つの画面を繰り返すよりも強い証拠となります。ビューが一致しない場合は、管理者の意図よりも影響を受けたユーザーの体験を信頼し、誤ったビューを生んでいる割り当て、共有、権限の層を修正してください。スクリーンショットやエクスポートした行をタイムスタンプ付きでチケットに記録すると、レビュー担当者は、どのユーザー、profile、時点から得られた証拠なのかを推測せずに診断を再現できます。最後に、次のログイン、更新、リリースによって変更内容のうち何が保持されるかを確認し、作業がそれに依存する場合はその永続性を明示的に証明してください。その再現可能性こそが、偶然うまくいった sandbox セッションと、採点対象となる最終状態を分けるものです。
-
-## 実際の仕組み
-
-最終スタンプと地域テスト済み日付数式を持って割引承認ルーティングを再構築します。
-
-1. 所有ツールが命名された状態で、オブジェクトごとに有効な承認プロセスとフローを棚卸しします。
-2. 基準を現在のマネージャーフィールドに向け直し、しきい値境界でルーティングをテストします。
-3. 割引と価格表の値にスタンプを押す最終承認フィールド更新を追加します。
-4. 明示的な日処理と地域テストで経過日数数式を書き直します。
-5. 提出から見積書まで承認 1 件を実行し、スタンプと経過値を確認します。
-
-```text
-Approval entry: Amount > 100000 AND DiscountPct__c > 0.15
-Steps: direct manager, then finance approver queue
-Final action: stamp ApprovedDiscount__c and ApprovedPriceBook__c, lock pricing fields by validation
-Date formula: TODAY()-DATEVALUE(CreatedDate) with regional test records
+```oca-walkthrough
+{
+  "id": "sfadmin-l-7-2b-approval-process",
+  "mode": "flow",
+  "platform": "Salesforce Approvals",
+  "title": "多段階 Approval Process ライフサイクル",
+  "caption": "Opportunity が Entry 条件、初期ロック、順次承認ステップ、最終アクションへ進む流れ。",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce is a trademark of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "nodes": [
+    {"id": "entry", "label": "Entry Criteria", "sub": "Discount > 15%"},
+    {"id": "init", "label": "Initial Submission", "sub": "Lock record + Pending"},
+    {"id": "steps", "label": "Approval Steps", "sub": "Manager -> VP Sales"},
+    {"id": "final", "label": "Final Actions", "sub": "Approved / Rejected"}
+  ],
+  "steps": [
+    {"label": "1. Entry 条件確認", "note": "申請クリック(または Flow 起動)時に Entry 条件(例: Discount__c > 0.15)を確認します。", "activeNodes": ["entry"]},
+    {"label": "2. Initial Submission Actions", "note": "既定でレコードを編集ロックし、Approval_Status__c = Pending を設定して最初の承認者へ通知します。", "activeNodes": ["init"]},
+    {"label": "3. 多段階評価", "note": "Step 1 でマネージャー承認。25% 超なら Step 2 の VP へ進み、それ以下は自動スキップします。", "activeNodes": ["steps"]},
+    {"label": "4. 最終/Recall アクション", "note": "最終承認で Approved を設定。却下時は担当者へ通知しロック解除して修正・再申請を可能にします。", "activeNodes": ["final"]}
+  ]
+}
 ```
 
-入口基準はテスト可能な形式でしきい値ルーティングを示します。ステップはマネージャー、次に財務承認者キューを命名し、ビジネスのエスカレーションと一致します。最終アクションは承認済み値にスタンプを押し、見積書がスレッドではなく決定を読むようにします。日付数式は今日から引く前に日付値を抽出し、日時ゾーンの驚きを避けます。ちょうど 100000 での境界テストと地域をまたぐテストにより、式がチケットの要求どおりに振る舞うことが証明されます。
+## ロック、Recall、および停滞防止
 
-| 承認の要素 | 決定 | 防ぐ障害 |
+| アクショングループ | 実行タイミング | 値引きチケットでの設定例 |
 |---|---|---|
-| 入口基準 | 金額と割引しきい値 | 誤ったマネージャー ルーティング |
-| 承認者ステップ | 順序と選択方法 | キューで失われる承認 |
-| 最終アクション | 承認済み値へのスタンプ | 再入力価格の漂移 |
-| 日付数式 | 明示的な日付抽出 | 地域別の負の経過 |
+| **Initial Submission Actions** | 申請直後 | レコードロック、`Approval_Status__c = Pending` |
+| **Step Approval/Rejection Actions** | 各ステップ判定後 | `Manager_Approved_Date__c` 刻印 |
+| **Final Approval Actions** | 全必須ステップ承認後 | `Approved` 更新、通知、ロック維持(または解除) |
+| **Final Rejection Actions** | 却下時 | `Rejected` 更新、通知、**ロック解除** |
+| **Recall Actions** | 申請取り消し時 | `Draft` へ戻し**ロック解除** |
 
-## よくある落とし穴
+既定では、対象 Object の **Modify All Records** または **Modify All Data** 権限を持つ管理者がロック中のレコードを編集できます。Classic Approval Process の設定で、現在の承認者にも編集を許可できます。管理者に見える Profile だけで判断せず、Record Editability の設定と実際の権限を確認してください。
 
-- **再編成後に基準フィールドが腐ることを許す。** ルーティングが古いマネージャーに従います。ライフサイクル バッチで基準をレビューしてください。
-- **メール伝承で承認する。** レコード上のスタンプが決定です。最終承認時にフィールドを更新してください。
-- **日付と日時を安易に混ぜる。** ゾーンが負の経過を生みます。日付を意図的に抽出してください。
-- **1 つの決定に対するフローとプロセスの実行。** 二重スタンプが競合します。アクションごとに所有ツールを 1 つ指定してください。
-- **中間からしきい値をテストする。** 境界がオフバイワンを明らかにします。制限のすぐ上とすぐ下をテストしてください。
+## 承認待ち日数を Date / Date/Time Formula で追跡する
 
-## 試験のポイント
+Initial Submission Actions で `Submitted_Date__c = TODAY()`、Final Approval / Rejection Actions で `Decided_Date__c = TODAY()` を Field Update すると、`Decided_Date__c-Submitted_Date__c` で経過暦日を数値で算出できます。Pending 中の日数は `IF(ISPICKVAL(Approval_Status__c, "Pending"), TODAY()-Submitted_Date__c, NULL)` として、決定後は空欄にできます。`Date` と `Date/Time` を直接引かず、CreatedDate は `DATEVALUE(CreatedDate)` で `Date` に変換してから計算してください。
 
-- 名前付き承認者ステップとともに、維持された基準フィールドで承認をルーティングしてください。
-- 下流利用のために最終承認アクションで承認済み値にスタンプを押してください。
-- 明示的な地域テストで日付と日時の数式を扱ってください。
-- フローと承認プロセスをオブジェクト アクションごとに 1 つの棚卸しとしてガバナンスしてください。
+`Manager` 項目が空欄の新任者が申請すると失敗するため、**Delegated Approver** や共有 **Queues** を活用してください。承認日数計算では `Decided_Date__c-Submitted_Date__c` や `TODAY()-Submitted_Date__c` を使い、`Date/Time` 項目を `Date` と引く場合は必ず **`DATEVALUE(CreatedDate)`** で変換します。
 
-## 要約
+:::warning Active な Approval Process のステップは追加・並替できない
+Active な classic Approval Process のステップ構成は直接変更できません。先に現在のプロセスを **Deactivate** し、その後 **Clone** して非アクティブなコピーを編集します。進行中の申請は旧定義で続くため、影響を確認してから新バージョンを保存・有効化してください。
+:::
 
-- **承認プロセスは基準でルーティングする**: 承認プロセスは、入口基準、承認者を持つ承認ステップ、最終または取り戻しアクションを定義します。
-- **最終承認アクションがループを閉じる**: 承認ステップは、承認時、却下時、最終承認時にフィールドを更新でき、承認済み値をレコードにロックします。
-- **日付数式は日を意図的に扱う**: 日付式と日時式は、タイムゾーンと部分的な日を中心に異なります。
-- **承認とフローはガバナンスを共有する**: 現代の組織は一部の承認をフローでルーティングする一方、レガシー プロセスは他を依然として実行します。
-- 影響を受けたユーザーとして最終状態を証明し、変更前後の値をチケットに記録してください。
+:::predict 申請直後に顧客メールの誤記へ気付いた営業担当が取り下げたい場合、Approval Process 側でどの設定を有効化しておく必要がありますか。
+**Allow submitters to recall approval requests** を有効化し、**Recall Actions** でロック解除と `Draft` へのリセットを設定します。申請者に Recall を許可しない場合でも、**Approval Admin** 権限を持つユーザーは進行中の申請を Recall できます。
+:::
+
+## すべての分岐を Sandbox の営業担当者と承認者でテストする
+
+Guided **Screen Flow** や **After-Save Flow** の `Submit for Approval` アクションで申請漏れを防ぎ、Approval History 関連リストと `Process Instance` レポートで監査証跡を維持します。季節リリース後は必ず Sandbox で承認・却下・Recall・代理承認の各経路を再テストしてください。
+
+テスト担当は本番と同等の一般営業ユーザーにします。`Discount__c = 0.12` は Entry Criteria に該当せず申請できないこと、`0.20` は Manager の Step 1 で承認後に Step 2 を通らないこと、`0.30` は Manager と VP の順に承認することを確認します。各ケースで申請メール、Pending 中のロック、却下時のロック解除、`Submitted_Date__c` と `Decided_Date__c` の更新、数式の日数を記録してください。画面の成功表示だけで終えず Approval History で実際の経路を照合します。
+
+## 多段階ルーティング、承認者不在、監査履歴に対応する
+
+四半期の締め前に承認者が休暇や退職で不在になると、申請は止まります。Manager と VP の User に **Delegated Approver** を設定し、共有レビューには `Legal Deal Desk Queue` や `Finance Discount Queue` のような Queue を使います。階層の Manager Lookup が空の新人ユーザーや、無効化済み承認者を含む経路も試し、`Missing Manager` や該当承認者なしのエラーを予防します。
+
+Opportunity Lightning Record Page に **Approval History** 関連リストを見える位置へ置き、Home Page の **Items to Approve** も必要に応じて使います。Process Instance レポートでは、15% 超の承認済み値引きについて申請者、各段階の承認者、決定日数を追います。役員がチャットだけで例外承認する運用は監査記録を残しにくいため、標準 Approval Process に集約します。
+
+
+承認者の不在も実データに近い条件で確認します。Manager が空欄のユーザー、Inactive になった旧承認者、代理承認者が割り当てられているユーザーをそれぞれ作り、申請時に正しいエラーまたは次の承認先になることを検証します。Queue を使う場合はメンバーが申請を開けることと、誰が承認したかが Approval History に残ることまで確認します。
+
+## Approval Process を Flow Builder と安全に連携する
+
+22% 値引きの Opportunity で担当者が申請ボタンを忘れないよう、Guided Screen Flow または条件付き After-Save Record-Triggered Flow から `Submit for Approval` を呼び出します。実行前に理由項目の入力と申請者 User の Manager 設定を確認し、条件に合わない場合は不足内容を画面へ返します。Email Alert にはレコードへの直接リンクを含め、VP が Salesforce Mobile App からも内容を確認できるようにします。
+
+Sandbox QA では承認だけでなく却下、Recall、代理承認をテストします。Executive のメール返信承認を使う場合は Email Approval Response も確認します。Approval History を Lightning Record Page で見つけられるか、Recall 通知が承認者へ届くか、Process Instance のキューに何日も停滞した案件がないかを運用手順へ含めます。SLA の目標を定めて週次で確認し、四半期末でも案件が止まらないようにします。
+
+:::exam-lens レコードロック、Recall、クローン、日付数式を押さえる
+初期申請時の自動ロック、**Submitter Recall** の明示設定、Active プロセスの **Clone** 必須、`Manager` 階層連携、および **`DATEVALUE()`** による型変換を覚えてください。
+:::

@@ -22,80 +22,100 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Data-modeling ticket: tracking certifications earned by many employees
+An HR operations team wants to track which employees hold which technical certifications, including the issue date, expiration date, and renewal status for each earned credential. One employee can hold multiple certifications, and one certification can be held by hundreds of employees. Creating five lookup fields (`Cert_1__c` through `Cert_5__c`) fails as soon as someone earns a sixth certification and breaks reporting. You need to pick the right relationship types, build a **junction object**, and decide where roll-up summary fields belong.
+:::
 
-Finance asks why opportunity totals on accounts drift from the sum of their opportunities, and support wants cases linked to contracts without losing the link when a contract owner changes. The administrator reviews three relationships on live objects, finds a lookup where a master detail was intended, and explains the sharing and rollup consequences before anyone rebuilds a field that reports already depend on.
+## Lookup versus Master-Detail relationships
 
-## What you need to know
+Salesforce provides two core relationship field types for connecting records across objects: **Lookup** and **Master-Detail**. Every architectural consequence (sharing inheritance, cascade deletion, ownership, and roll-up summaries) flows directly from this choice.
 
-### Lookup keeps records independent
+| Capability | Lookup Relationship | Master-Detail Relationship |
+|---|---|---|
+| **Required on child?** | Optional by default (can be left blank) | **Always required** (child cannot exist without parent) |
+| **Child Owner field** | Has its own `OwnerId` | **No Owner field** (inherits sharing/security from parent) |
+| **Delete behavior** | Clears lookup, restricts delete, or cascades (optional) | **Cascade delete** (deleting parent deletes all children) |
+| **Roll-Up Summary fields** | Not available natively (requires Flow or Apex) | **Supported natively** (`COUNT`, `SUM`, `MIN`, `MAX`) on master |
+| **Reparenting allowed?** | Yes | Only if **Allow reparenting** is checked on the field |
+| **OWD sharing** | Independent child OWD | **Controlled by Parent** (follows master record access) |
 
-A lookup field links one record to another while both sides keep independent owners, sharing, and lifecycles. Deleting the parent does not delete the child, and the child can be reparented by editing the field. Lookups suit optional links such as a case optionally raised against a contract. The cost is discipline: nothing rolls up automatically, and reports must join through the relationship to aggregate child values.
+Choose **Lookup** when the two records are loosely coupled and the child has its own independent lifecycle and sharing requirements (for example, linking an optional `Partner_Account__c` on an Opportunity). Choose **Master-Detail** when the child cannot meaningfully exist without its parent, should always share the parent's access control, and benefits from native roll-up summaries (for example, `Invoice_Line__c` under `Invoice__c`).
 
-Optional independent links are lookups. If deletion or totals must follow the parent, look again.
+Note one practical constraint when converting an existing Lookup field to Master-Detail: **every existing child record must already have the Lookup populated**. If even one child record holds a blank lookup value, Salesforce blocks the conversion until you backfill the missing parent reference.
 
-### Master detail binds child lifecycle and sharing
+## Build many-to-many models with a Junction Object
 
-In a master detail relationship the detail record belongs to one master, inherits sharing from the master, and is deleted with it. Roll up summary fields on the master can count or sum detail children automatically. That power is exactly why the choice matters: turning a lookup into a master detail later is a rebuild, and sharing surprises appear when child records suddenly follow the master owner. The account opportunity totals needed a careful review for this reason.
+Whenever business requirements state "many A can relate to many B" (like Employees and Certifications, or Opportunities and Products), build a **junction object** holding **two Master-Detail relationships**, one to each parent object.
 
-Master detail is a sharing and lifecycle decision first, a field type second. Approve it as such.
+In the brief's scenario, create a custom object `Employee_Certification__c` containing:
 
-### Hierarchy relationships link records of the same object
+- **Primary Master-Detail** to `Employee__c` (controls the junction record's primary sharing, look-and-feel, and ownership).
+- **Secondary Master-Detail** to `Certification__c`.
+- Custom fields for the relationship itself: `Earned_Date__c`, `Expiration_Date__c`, and `Status__c`.
 
-A hierarchy field lets a record reference another record of the same object, building trees such as account hierarchies or category trees. Self joins in reports and rollups behave differently from cross object links. Using a plain lookup to the same object loses the hierarchy semantics that tools expect. Choose hierarchy where the tree itself is the business structure, and document the root record rules so inline editing cannot orphan branches.
-
-Trees need hierarchy fields. Flat same object lookups lose the structure tools rely on.
-
-### Rollup summaries follow master detail rules only
-
-Roll up summary fields exist only on the master side of a master detail relationship. They count, sum, minimum, or maximum detail children and recalculate as children change. Where a lookup exists, a flow or trigger does the aggregation instead, with different timing and failure behaviour. Exam scenarios hinge on this single rule: no rollup without master detail. The finance drift traced to a lookup plus a manual spreadsheet total, not to a broken rollup at all.
-
-No master detail, no roll up summary field. Aggregation then belongs to automation with known timing.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the relationship and totals audit and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Audit the live relationships and fix the totals design with the sharing consequences stated.
-
-1. List the relationship fields on Account, Opportunity, Case, and Contract with their types.
-2. Confirm which links are lookup, master detail, or hierarchy and record deletion behaviour per link.
-3. Rebuild the account totals as a roll up summary only after finance approves master detail sharing.
-4. Add a lookup from Case to Contract for optional linkage and verify reparenting works.
-5. Reconcile account totals against a report sum and attach both numbers to the ticket.
-
-```sql
-SELECT Id, Name, Opportunity_Count__c, Total_Won_Amount__c FROM Account WHERE Opportunity_Count__c > 0 LIMIT 10
-SELECT Id, Name, Amount, AccountId FROM Opportunity WHERE IsClosed = false LIMIT 10
+```oca-walkthrough
+{
+  "id": "sfadmin-l-2-1b-relationship-model",
+  "mode": "flow",
+  "platform": "Salesforce Object Manager",
+  "title": "Many-to-many junction object and roll-up summary flow",
+  "caption": "How Employee_Certification__c connects Employee__c and Certification__c using two Master-Detail relationships.",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce and Object Manager are trademarks of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "nodes": [
+    {"id": "emp", "label": "Employee__c", "sub": "Primary Master"},
+    {"id": "junc", "label": "Employee_Certification__c", "sub": "Junction (2 Master-Detail)"},
+    {"id": "cert", "label": "Certification__c", "sub": "Secondary Master"},
+    {"id": "rollup", "label": "Roll-Up Summary", "sub": "COUNT / SUM / MIN / MAX"}
+  ],
+  "steps": [
+    {"label": "1. Primary Master", "note": "The first Master-Detail created on the junction object defines its primary look-and-feel and sharing control.", "activeNodes": ["emp"]},
+    {"label": "2. Create Junction", "note": "Employee_Certification__c stores attributes unique to each pairing: Earned Date, Expiration Date, and Status.", "activeNodes": ["junc"]},
+    {"label": "3. Secondary Master", "note": "Adding the second Master-Detail to Certification__c completes the many-to-many model.", "activeNodes": ["cert"]},
+    {"label": "4. Native Roll-Up", "note": "Both parent objects can now calculate native Roll-Up Summary fields, such as Active Cert Count on Employee__c.", "activeNodes": ["rollup"]}
+  ]
+}
 ```
 
-The queries expose the design fault numerically. Account roll up fields show stored totals. The Opportunity sample shows child amounts and their AccountId link. Reconciling the two row sets proves whether totals followed the children or drifted in a spreadsheet. In the fixed design the roll up fields recalculate from the master detail children, and this pair of queries becomes the monthly reconciliation habit.
+Deleting an `Employee__c` deletes their earned junction records without deleting the `Certification__c` catalog definition. Likewise, retiring a `Certification__c` deletes its junction rows without harming any `Employee__c` records. And **both** parent objects can now host native Roll-Up Summary fields counting active certifications or finding the soonest expiration date.
 
-| Relationship | Sharing | Deletion | Rollup |
-|---|---|---|---|
-| Lookup | Independent per record | Child survives parent loss | None built in |
-| Master detail | Follows the master | Detail deleted with master | Summary fields supported |
-| Hierarchy | Same object tree rules | Tree rules per design | Same object only |
+## Master Roll-Up Summary rules and limits
 
-## Common pitfalls
+A **Roll-Up Summary** field lives exclusively on the **master** side of a Master-Detail relationship (plus a few standard parent-child pairs like Account to Opportunity and Opportunity to Opportunity Product). It supports four aggregate functions:
 
-- **Choosing master detail for convenience totals.** Sharing and deletion change with it. Approve consequences first.
-- **Expecting rollups on lookup children.** They cannot exist there. Automation aggregates instead with different timing.
-- **Using plain lookups for trees.** Hierarchy semantics are lost. Match the field to the structure.
-- **Rebuilding fields that reports use without checking.** Report definitions break. Inventory references first.
-- **Trusting stored totals without reconciling.** Query children and masters together and compare numbers.
+- `COUNT`: total number of detail records (optionally filtered).
+- `SUM`: adds values of a currency, number, or percent field on detail records.
+- `MIN`: lowest number, currency, percent, date, or date/time value.
+- `MAX`: highest number, currency, percent, date, or date/time value.
 
-## Exam focus
+Pay attention to two common exam traps with Roll-Up Summaries. First, you **cannot** filter a Roll-Up Summary using a cross-object formula field or a field referencing volatile functions like `TODAY()` or `NOW()`. Second, each object supports a maximum number of Roll-Up Summary fields (default 25; can be increased by Salesforce Support in certain cases), and an object can have at most **two Master-Detail relationships**.
 
-- Distinguish lookup, master detail, and hierarchy by sharing and deletion behaviour.
-- Allow roll up summaries only on master detail parents.
-- Approve relationship changes as sharing decisions with finance and support owners.
-- Reconcile stored totals against child sums after any rebuild.
+## Self-relationships and hierarchical relationships
 
-## Summary
+Two specialized relationship variations round out Object Manager:
 
-- **Lookup keeps records independent**: A lookup field links one record to another while both sides keep independent owners, sharing, and lifecycles.
-- **Master detail binds child lifecycle and sharing**: In a master detail relationship the detail record belongs to one master, inherits sharing from the master, and is deleted with it.
-- **Hierarchy relationships link records of the same object**: A hierarchy field lets a record reference another record of the same object, building trees such as account hierarchies or category trees.
-- **Rollup summaries follow master detail rules only**: Roll up summary fields exist only on the master side of a master detail relationship.
-- Prove the end state as an affected user and record before and after values in the ticket.
+- **Self-relationship**: a Lookup field pointing an object back to itself (for example, `Parent Account` on `Account`), enabling account hierarchies and regional rollup reporting.
+- **Hierarchical relationship**: available **only on the User object** (for example, `Manager`), letting you link one User to another while preventing circular references directly inside Salesforce.
+
+:::warning Reparenting must be enabled explicitly if records move
+By default, once a Master-Detail detail record is saved, users cannot change which parent it belongs to. If business workflows occasionally move an `Employee_Certification__c` record or `Invoice_Line__c` to a corrected parent record, check **Allow reparenting** on the Master-Detail field definition during design.
+:::
+
+:::predict An admin needs a `Total_Warranty_Value__c` field on `Account` that sums `Replacement_Cost__c` across related `Warranty__c` records. Right now, `Warranty__c` links to `Account` via a **Lookup** relationship where 12 old records have a blank `Account__c`. Why can the admin not create the Roll-Up Summary yet?
+Two reasons: native Roll-Up Summary fields require a **Master-Detail** relationship, and Salesforce refuses to convert a Lookup to Master-Detail until every existing `Warranty__c` record has a non-blank `Account__c` populated. Backfill the 12 blank records first, then convert the field type (or use a Record-Triggered Flow if the relationship must remain a Lookup).
+:::
+
+## Choose reporting and automation implications of relationship types
+
+Data-modeling decisions made in Object Manager ripple directly into reporting and automation complexity months later. With a **Master-Detail** relationship (and a **Junction Object** carrying two Master-Detail fields), standard **Report Types** automatically support inner joins and clean grouping, and **Roll-Up Summary** fields run natively with zero Flow maintenance or governor-limit risk.
+
+By contrast, when business requirements force a **Lookup** relationship (for example, because child records must have their own independent `OwnerId` and `Private` OWD sharing, or because the parent is optional), you lose native Roll-Up Summary fields. In those scenarios, teams build **Record-Triggered Flows** (on Create, Update, Delete, and Undelete where supported) to keep summary counts or totals synchronized on the parent record. Document those Flows clearly in Object Manager descriptions so future admins understand why a numeric field updates automatically and do not overwrite it with manual imports.
+
+Finally, remember sharing inheritance inside **Junction Objects**: if a user has `Read Only` access to the primary master record and `Read/Write` access to the secondary master record, Salesforce evaluates the **Sharing Setting** on the Master-Detail field definition itself (`Read Only` vs `Read/Write`) to decide whether the user can edit or delete the junction record.
+
+## Plan sandbox-to-production deployment of junction objects
+
+When promoting a new **Junction Object** (`Employee_Certification__c`) from sandbox to production via an Outbound Change Set, include the custom object itself, **both** Master-Detail fields, every custom attribute field (`Earned_Date__c`, `Expiration_Date__c`, `Status__c`), any **Roll-Up Summary** fields added to `Employee__c` and `Certification__c`, the supporting **Permission Set** granting object CRUD and FLS, and any updated **Lightning Record Pages** displaying the new related lists. Running **Validate Only** in production confirms both parent objects exist and every formula or rollup compiles cleanly before your scheduled deployment window. After deploying, create one test junction record as a standard HR user to verify sharing inheritance, required parent lookups, and rollup recalculation end to end.
+
+:::exam-lens Spot junction object and cascade-delete clues
+Whenever a question describes a **many-to-many** requirement, look immediately for a **junction object** with **two Master-Detail relationships**. Remember that the **first** Master-Detail created becomes the primary master for sharing/look-and-feel, a child deletes automatically when either master is deleted, and native Roll-Up Summary fields require Master-Detail (or specific standard pairs like Opportunity and Opportunity Product).
+:::

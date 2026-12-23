@@ -16,89 +16,118 @@ sources:
     title: "Cert Prep Data and Automation (Trailhead)"
     checked: 2026-12-11
     expect: ["Cert Prep: Platform Administrator: Data and Automation", "Practice Data and Analytics Management"]
+  - url: https://help.salesforce.com/s/articleView?id=flow_trigger_explorer.htm&language=en_US&type=5
+    title: "Manage Record-Triggered Flows (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Flow Trigger Explorer", "object", "trigger order"]
+  - url: https://help.salesforce.com/s/articleView?id=platform.automation_about_settings.htm&language=en_US&type=5
+    title: "Process Automation Settings (Salesforce Help)"
+    checked: 2026-12-23
+    expect: ["Process Automation Settings", "Deploy processes and flows as active"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Automation ticket: replacing brittle Workflow Rules with Flow Builder
+A support team relies on three legacy Workflow Rules and one Process Builder to stamp default Case fields, create follow-up Tasks on Escalated Cases, and send manager email alerts. Salesforce has retired creating new Workflow Rules and Process Builders, and the team wants everything consolidated cleanly in **Flow Builder**. You need to pick the right **Flow Type** and **Optimization mode** (**Fast Field Updates** vs **Actions and Related Records**), design bulk-safe elements, and avoid governor-limit failures.
+:::
 
-Sales managers update follow up fields by hand on every won deal while support sends the same internal email a hundred times daily. The administrator replaces both habits with flows, choosing trigger types deliberately, governing start conditions, and testing paths with debug runs before activation touches live records during business hours.
+## Flow Builder is the declarative automation engine
 
-## What you need to know
+**Flow Builder** constructs automated business processes from three fundamental building blocks:
 
-### Flow types match entry points
+- **Elements**: visual nodes representing **Interactions** (Screens, Actions), **Logic** (Decisions, Assignments, Loops, Collection Filters), and **Data** (Get Records, Create Records, Update Records, Delete Records).
+- **Connectors**: lines routing execution from one element to the next (including **Fault paths** for error handling).
+- **Resources**: variables, formulas, constants, text templates, and record collections that store and transform data inside the Flow.
 
-Screen flows collect or display information through user interaction. Record triggered flows run when records are created or updated, often before or after save in the transaction. Autolaunched flows start from schedules, other flows, or actions without a record trigger. Picking the type is the first design decision: a scheduled nightly cleanup belongs in an autolaunched scheduled path, not a record trigger hammered by bulk edits. The won deal update belonged in an after save record triggered flow with tight entry conditions.
+Choose the right **Flow Type** for every business requirement:
 
-Entry point decides flow type. Schedules, screens, and record changes are different doors.
+| Flow Type | Trigger | Primary use case |
+|---|---|---|
+| **Record-Triggered Flow** | Record created, updated, or deleted | Same-record field updates, child record creation, alerts |
+| **Screen Flow** | User clicks a button / Quick Action / Lightning page | Guided wizards (e.g., onboarding checklist, refund request) |
+| **Schedule-Triggered Flow** | Recurring clock schedule (daily/weekly/once) | Nightly cleanup, expiring warranty reminders |
+| **Autolaunched Flow (No Trigger)** | Called by another Flow, Apex, or REST API | Reusable subflow logic shared across multiple automations |
+| **Platform Event-Triggered Flow** | Incoming Platform Event message | Asynchronous event-driven integration orchestration |
 
-### Elements, connectors, and resources build the path
+## Optimize Record-Triggered Flows: Before-Save vs After-Save
 
-Elements are canvas nodes that act: screens, actions, data operations, decisions, assignments, and loops. Connectors define the runtime path between them with default and conditional routes. Resources such as variables, constants, formulas, and choices hold values off canvas. Muddying resources into elements makes debugging painful, since temporary data lives in variables the flow manipulates before any data element commits it. The debug view shows resource values at each branch, which is how the administrator proved the email path fired only on support openings.
+When creating a **Record-Triggered Flow**, your most important performance decision is **Optimize the Flow for**:
 
-Elements act, connectors route, resources hold. Debug views prove all three at once.
-
-### Entry conditions protect the org from noisy flows
-
-Record triggered flows need entry criteria so irrelevant saves stay cheap and bulk operations stay sane. A flow entering on every account edit across a 40,000 record import becomes the outage. The administrator set entry conditions on status change rather than any edit, tested with bulk updates, and activated outside the import window. Flow governor considerations reward narrow entries and penalise chatty defaults caught only in the launch post mortem.
-
-Narrow entry conditions are production safety. Set them before activation, test under bulk.
-
-### Order of execution decides surprises
-
-Before save flows run before records commit and can supply values directly. After save flows run after commit and transact with other records inside the save order, alongside validation rules, triggers, and other flows. Two after save flows editing the same fields create ordering confusion nobody can debug from screenshots. The governance fix named a single owning flow per object action and documented execution expectations in the change ticket.
-
-Save order placement changes behaviour. Name one owner flow per object action.
-
-Verification means proving the org state, not remembering the clicks you made. Re-run the read only check for the flow builder replacement project and compare each field with the ticket requirement: the exact setting value, the profile or permission set assignment, the report folder sharing, or the flow version status. Then test as an affected user where the exam demands it, because an administrator view hides field level security, list view sharing, and running user effects that a standard user experiences. Check neighbours too. A currency change affects every monetary field and report, a list view change is visible to every user in its sharing scope, and a homepage assignment can strand one profile on a blank page while others look fine. Record before and after values with the date and the actor, because on a change ticket the reviewed end state is the only evidence that counts. Build a second source check into every repair: read the same fact through Setup beside a report or a list view, or through the affected user session beside your admin session, because two independent views agreeing is stronger evidence than one screen repeated. When views disagree, trust the affected user experience over the administrator intention, then fix the assignment, sharing, or permission layer feeding the mistaken view. Record screenshots or exported rows with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which user, profile, or moment produced the evidence. Finish by asking what the next login, refresh, or release will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session in a sandbox.
-
-## How it works in practice
-
-Build the won deal update and support notification flows with narrow entries and debug proof.
-
-1. Map each requirement to screen, record triggered, or autolaunched type with reasons.
-2. Build the won deal flow with status change entry conditions and assignment resources.
-3. Build the support notification flow with decision paths and an action element for mail.
-4. Debug runs with sample records covering won, lost, and untouched paths.
-5. Activate in a quiet window and monitor the first bulk operation closely.
-
-```text
-Flow: Won deal follow up (record triggered, Opportunity after save)
-Entry: IsClosed changed to true AND StageName equals Closed Won
-Elements: Assignment set FollowUpOwner, Update Records on Account, Action send Chatter post
-Debug cases: new open opportunity (no entry), closed won (entry, update), bulk update of 200 records (entry count checked)
+```oca-walkthrough
+{
+  "id": "sfadmin-l-7-1-flow-lifecycle",
+  "mode": "flow",
+  "platform": "Salesforce Flow Builder",
+  "title": "Record-Triggered Flow execution modes",
+  "caption": "Choosing between Fast Field Updates (Before-Save), Actions and Related Records (After-Save), and Asynchronous Paths.",
+  "trademark": "Illustrative workflow schematic based on Salesforce documentation. Salesforce and Flow Builder are trademarks of Salesforce, Inc. OpenCert Academy is not affiliated with or endorsed by Salesforce.",
+  "nodes": [
+    {"id": "entry", "label": "Entry Conditions", "sub": "Filter tightly"},
+    {"id": "before", "label": "Fast Field Updates", "sub": "Before-Save (same record)"},
+    {"id": "after", "label": "Actions & Related", "sub": "After-Save (other records)"},
+    {"id": "async", "label": "Async / Scheduled", "sub": "Callouts & delayed paths"}
+  ],
+  "steps": [
+    {"label": "1. Entry Criteria", "note": "Tight entry conditions (e.g., IsChanged = True AND Status = Escalated) prevent the Flow from firing unnecessarily on every save.", "activeNodes": ["entry"]},
+    {"label": "2. Fast Field Updates", "note": "Runs BEFORE the record saves to the database. Ideal for updating fields on $Record with zero extra DML statements (much faster).", "activeNodes": ["before"]},
+    {"label": "3. Actions & Related Records", "note": "Runs AFTER the record saves. Required to create/update related records, send Email Alerts, or launch Subflows.", "activeNodes": ["after"]},
+    {"label": "4. Asynchronous Path", "note": "Runs in a separate transaction after commit. Required for HTTP callouts to external systems and non-blocking heavy work.", "activeNodes": ["async"]}
+  ]
+}
 ```
 
-The build sheet records type, entry logic, and elements in reviewable form. Entry conditions are written as testable statements, not intentions. Debug cases cover no entry, entry, and bulk paths, which is the minimum proof before activation. Flow reviews that demand this sheet stop approving canvas screenshots that hide entry conditions in small text nobody reads.
+Use **Fast Field Updates (Before-Save)** whenever you only need to set or calculate field values on the **triggering record itself (`$Record`)**. Before-Save Flows never execute a separate DML `Update` statement and are dramatically faster than After-Save Flows.
 
-| Flow type | Starts from | Typical fit |
-|---|---|---|
-| Screen flow | User launches and interacts | Guided data entry |
-| Record triggered | Create or update event | Field updates on save |
-| Autolaunched | Schedule, action, or subflow | Nightly cleanup, global actions |
-| Scheduled path | Time based inside a flow | Reminders days later |
+Use **Actions and Related Records (After-Save)** when you need to create/update **other** records (like follow-up Tasks), read the newly generated `Id` of `$Record`, send **Email Alerts**, post to **Chatter**, submit for **Approval**, or call **Subflows**.
 
-## Common pitfalls
+## Design bulk-safe Flows that survive Data Loader imports
 
-- **Entering flows on every edit.** Bulk imports then melt. Narrow entry conditions with change checks.
-- **Choosing types by canvas familiarity.** Doors differ. Match entry point to requirement first.
-- **Stacking flows on the same action.** Ordering becomes luck. One owner flow per object action.
-- **Activating without debug paths.** Untested branches fire live. Debug won, lost, and no entry cases.
-- **Storing results only in variables.** Flow ends and memory ends. Commit with data elements deliberately.
+A Flow tested with 1 record in the UI can still crash during a 200-record **Data Loader** import. Always follow three bulkification rules:
 
-## Exam focus
+1. **Never put `Get Records`, `Create Records`, `Update Records`, or `Delete Records` inside a `Loop`.** Salesforce enforces per-transaction governor limits (for example, 100 SOQL queries and 150 DML statements). Instead, loop through records in memory using an **Assignment** element to add modified records to a **Collection Variable**, then run a single `Update Records` or `Create Records` **after** the Loop finishes.
+2. **Write sharp Entry Conditions**: filter right on the Start element (using `Only when a record is updated to meet the condition requirements`) so the Flow runs only on relevant transitions rather than every unrelated edit.
+3. **One main Record-Triggered Flow per object/trigger context (or explicit Flow Trigger Explorer order)**: open **Flow Trigger Explorer**, choose the object and record trigger, then inspect before-save, after-save, and asynchronous paths. Use **Edit Order** to reorder eligible flows for the same object and trigger type. Standard flows can be viewed in relation to others but cannot be reordered; template-created record-triggered flows might not appear.
 
-- Select screen, record triggered, or autolaunched flows by entry point.
-- Build paths from elements, connectors, and resources with clear roles.
-- Guard record triggered flows with narrow entry conditions tested under bulk.
-- Debug every decision path before activation in a quiet window.
+:::warning Never bypass governor limits by splitting logic carelessly
+Running `Update Records` inside a Loop over 160 Opportunity Line Items will throw `Too many DML statements: 151` and roll back the entire user save. Always stage records into a collection variable and commit once outside the Loop.
+:::
 
-## Summary
+:::predict An admin needs a Record-Triggered Flow that stamps `Urgent_Review__c = true` on a Case whenever `Priority` changes to `High`. Should they choose **Fast Field Updates** or **Actions and Related Records**?
+Choose **Fast Field Updates (Before-Save)**. Because the Flow only updates a field on the triggering Case record itself (`$Record`), Before-Save executes before database save without needing an extra DML update, keeping performance fast and avoiding recursive re-triggers.
+:::
 
-- **Flow types match entry points**: Screen flows collect or display information through user interaction.
-- **Elements, connectors, and resources build the path**: Elements are canvas nodes that act: screens, actions, data operations, decisions, assignments, and loops.
-- **Entry conditions protect the org from noisy flows**: Record triggered flows need entry criteria so irrelevant saves stay cheap and bulk operations stay sane.
-- **Order of execution decides surprises**: Before save flows run before records commit and can supply values directly.
-- Prove the end state as an affected user and record before and after values in the ticket.
+## Version and deploy Flows safely
+
+Remember that **active Flows cannot be edited directly**: every change creates a new **Version** saved in Draft status until tested and activated. Deploy Flows via Change Sets or SFDX (Flows typically deploy **inactive** in production unless org Process Automation Settings allow activating on deploy with required Apex test coverage).
+
+## Structure reusable Subflows and Flow testing habits
+
+As an org matures past twenty active Flows, copy-pasting the same 12-element notification or error-logging sequence across five Flows creates a maintenance nightmare. Extract shared logic into an **Autolaunched Flow (No Trigger)** and call it from parent Flows using a **Subflow** element. Update the Subflow once, and every caller inherits the fix cleanly.
+
+Always build **Flow Tests** directly inside **Flow Builder** for critical Record-Triggered Flows (especially Before-Save and After-Save Flows modifying money or ownership). Flow Tests let you assert exact expected field outcomes against sample input records, catch regressions before activating Version 2, and keep production safe during major Salesforce release updates.
+
+Keep these five naming and documentation rules across every Flow:
+
+- Use clear prefixes: `RT_` (Record-Triggered), `SCR_` (Screen), `SCH_` (Schedule-Triggered), `SUB_` (Subflow).
+- Write a concrete **Description** on the Start element and every Decision outcome explaining *why* the rule exists and which business ticket owns it.
+- Keep **Hardcoded Salesforce IDs** out of Flow logic (`005` or `012` prefixes). Query Queues, Record Types, or Custom Metadata Types dynamically with `Get Records` so your Flow promotes cleanly from Sandbox to Production without breaking on different IDs.
+- Always handle empty query results gracefully using a **Decision** element (`Get_Records Is Null = False`) before referencing fields on the returned record variable.
+- Keep **Version notes** concise so reviewers inspecting Flow Versions immediately see what changed between v4 and v5.
+
+## Prepare a Flow migration and deployment checklist
+
+When replacing legacy **Workflow Rules** or **Process Builders** with **Flow Builder**, follow a structured migration checklist so zero business logic drops silently during cutover:
+
+1. **Audit existing actions**: list every entry criterion, immediate field update, scheduled/time-dependent action, Email Alert, and Task creation performed by the legacy rule.
+2. **Design the consolidated Flow**: place same-record defaults inside a **Before-Save (Fast Field Updates)** Flow and child-record/email/subflow actions inside an **After-Save (Actions and Related Records)** Flow with tight entry criteria.
+3. **Add Fault Paths and Flow Tests**: verify happy paths, boundary conditions, null values, and a simulated 200-record **Data Loader** bulk update in a Full Copy Sandbox.
+4. **Deploy cleanly and deactivate legacy rules together**: validate the Change Set in production, deactivate the old Workflow Rule or Process Builder inside the **same change window** as activating the new Flow, and monitor **Paused and Failed Flow Interviews** closely for the first 48 hours.
+
+Review **Flow Trigger Explorer** after every sprint. From the Setup Flow Trigger Explorer page, choose `Account`, `Opportunity`, or `Case` and the Created, Updated, or Deleted trigger. Check the visible flows and their order; template-created flows are a documented visibility limitation, so also review the Flows list and deployment notes. Clear trigger ordering keeps save performance predictable and simplifies troubleshooting during peak quarter-close traffic.
+
+:::exam-lens Know Fast Field Updates vs Actions and Related Records + Bulkification
+Expect exam questions testing: **Before-Save (Fast Field Updates)** for same-record updates (no DML); **After-Save (Actions and Related Records)** for child records, emails, and approvals; **Asynchronous Path** for external callouts; **never place DML/SOQL inside Loops**; and **Flow Trigger Explorer** for ordering multiple Record-Triggered Flows on the same object.
+:::
