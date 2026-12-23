@@ -42,116 +42,57 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief University Research-Grant Overrun
+A university runs 30 separate AWS accounts for faculty research grants. Over a holiday weekend, one lab left a GPU cluster running and burned its entire quarterly grant in four days before anyone saw the invoice. Preventing repeat surprises requires matching every phase of the billing lifecycle to the exact AWS tool: **Pricing Calculator** before launch, **AWS Budgets** during the month, **Cost Explorer** and **CUR** for analysis, and **AWS Organizations + Cost Allocation Tags** to govern and split one consolidated bill.
+:::
 
-A university IT department hosts projects for 30 research groups on AWS. Each group has its own account and its own grant money. Last month one group left a GPU cluster running over a holiday weekend and spent its whole quarterly budget in four days. Nobody noticed until the invoice arrived. The IT manager gets a ticket from the finance office: "Give every group an estimate before a project starts, an alert before money runs out, a monthly report of who spent what, and one bill we can split fairly."
+## The billing lifecycle: Before, During, After, and Multi-Account Structure
 
-## What you need to know
+| Stage | Operational question | Exact AWS Tool | Key exam capability |
+|---|---|---|---|
+| **Before building** | *"What will this planned architecture cost monthly?"* | **AWS Pricing Calculator** | Free pre-deployment **estimate** using public pricing; shareable link |
+| **During the month** | *"Warn us or stop launches BEFORE we exceed our budget"* | **AWS Budgets** | Alerts on **actual** OR **forecasted** spend/usage (including **Zero-Spend Budgets**) + **Budget Actions** (apply restrictive IAM policy or stop EC2 instances automatically) |
+| **After the fact** | *"Why did spend jump, and which account/tag spent the most?"* | **AWS Cost Explorer** | Interactive charts of past spend, forecasts, right-sizing, and Savings Plans recommendations |
+| **Granular line items** | *"Give finance every hourly line item for Athena/BI chargeback"* | **AWS Cost and Usage Report (CUR)** | Most comprehensive, line-by-line billing CSV/Parquet delivered to S3 |
+| **Multi-account billing & guardrails** | *"Combine 30 accounts onto one bill and block GPUs in student accounts"* | **AWS Organizations** | **Consolidated billing** (one bill, combined volume tier discounts, shared RI/Savings Plans), **Organizational Units (OUs)**, and **Service Control Policies (SCPs)** |
+| **Cost chargeback** | *"Split spend cleanly by `grant-id` or `project`"* | **Cost Allocation Tags** & **Cost Categories** | Key-value labels (AWS-generated like `aws:createdBy` or user-defined); **MUST be activated** in Billing console (not retroactive) |
 
-### Before, during and after
+## Governing 30 accounts cleanly with AWS Organizations
 
-Cost tools fit into a simple timeline. Learn which one belongs where.
+Keep the **management account** strictly for billing and governance (never run production workloads in it), organize member accounts into **OUs** (`Research`, `Teaching`), and attach **Service Control Policies (SCPs)** to set maximum permission guardrails (for example, denying GPU instance types across the entire `Teaching` OU).
 
-| When | Question | Tool |
-|---|---|---|
-| **Before** building | What will this cost? | **AWS Pricing Calculator** |
-| **During** the month | Are we about to overspend? | **AWS Budgets** |
-| **After** the fact | Where did the money go, and what is the trend? | **AWS Cost Explorer** |
-| **Detail** for analysis | Every line item, for our own reports | **AWS Cost and Usage Report** and data exports |
-| **Structure** | How do we group accounts and split the bill? | **AWS Organizations**, cost allocation tags, cost categories |
+Remember two critical **Cost Allocation Tag** facts tested repeatedly on CLF-C02:
+1. Applying a tag to an EC2 instance does **not** automatically make it appear in Cost Explorer or CUR; an administrator must **activate** that tag key as a **cost allocation tag** in the Billing and Cost Management console.
+2. Cost allocation tags are **not applied retroactively** to past invoices, so activate your standard keys (`project`, `grant-id`, `owner`) on day one.
 
-### AWS Pricing Calculator
-
-**AWS Pricing Calculator** builds an **estimate** for a planned architecture. You add services, choose Regions and enter usage, and it shows monthly and yearly cost. You can group items, save the estimate and share a link. It uses public prices, so it works before any resource exists. Each research proposal gets an estimate attached.
-
-### AWS Budgets
-
-**AWS Budgets** lets you set a cost or usage amount and receive **alerts** by email or Amazon SNS when actual or **forecasted** spend crosses a threshold, such as 80 percent of the monthly amount. Budget types include cost, usage, Savings Plans and Reserved Instance budgets. **Budget actions** can respond automatically, for example by applying a restrictive IAM policy or stopping specific EC2 instances. A forecast alert would have caught the GPU cluster in its first day.
-
-### AWS Cost Explorer
-
-**Cost Explorer** shows past cost and usage in charts and tables, with filters and grouping by service, account, Region, tag and more. It forecasts future spend and offers right-sizing and Savings Plans recommendations. Use it to answer "why did the bill grow" and "which account or tag spent the most".
-
-### Detailed billing data
-
-The **AWS Cost and Usage Report (CUR)** delivers the most detailed cost and usage data, line by line, to an S3 bucket. Teams query it with Amazon Athena or load it into a BI tool such as Amazon Quick for their own reports.
-
-### AWS Organizations and consolidated billing
-
-**AWS Organizations** groups accounts under one **management account**.
-
-- **Consolidated billing** gives one bill and one payment method for all member accounts. Usage is combined for volume pricing tiers, and Reserved Instance and Savings Plans discounts can be shared.
-- **Organizational units (OUs)** group accounts, for example "Research" and "Teaching".
-- **Service control policies (SCPs)** set the maximum permissions for accounts in an OU, for example "no GPU instance types in the Teaching OU".
-
-### Cost allocation tags
-
-A **tag** is a key and value label, such as `project=genomics-lab`. To use tags in billing, you **activate** them as **cost allocation tags** in the Billing and Cost Management console. Activated tags appear in Cost Explorer and the Cost and Usage Report. There are two kinds:
-
-- **AWS-generated** tags, such as `aws:createdBy`.
-- **User-defined** tags, which you create and apply.
-
-Tags are not applied to past costs, so activate them early. **Cost categories** group costs by rules, such as all accounts and tags that belong to one faculty.
-
-## How it works in practice
-
-The IT manager sets up the cost controls.
-
-```text
-Structure
-  Management account: uni-billing (no workloads)
-  OU Research: 30 group accounts
-  OU Teaching: course accounts
-  SCP on Teaching: deny GPU instance families
-Tags (activated as cost allocation tags)
-  project, grant-id, owner
-Per group
-  Pricing Calculator estimate attached to the proposal
-  Monthly cost budget = grant amount / 12
-    alert 1: actual > 50 percent  -> group lead
-    alert 2: forecast > 100 percent -> group lead and IT
-    action: at actual 100 percent, apply deny-new-instances policy
-Monthly
-  Cost Explorer report grouped by account and grant-id
-  CUR to S3, Athena query for finance split
+```bash
+# Create a monthly budget with actual & forecasted alerts
+aws budgets create-budget \
+  --account-id 111122223333 \
+  --budget file://budget.json \
+  --notifications-with-subscribers file://alerts.json
 ```
 
-### Creating a budget from the CLI
-
 ```text
-aws budgets create-budget --account-id 111122223333 --budget file://budget.json --notifications-with-subscribers file://alerts.json
+University FinOps guardrail layout:
+- Organizations: uni-billing (mgmt account, zero workloads) -> OU Research (30 accts) + OU Teaching (SCP: deny GPUs)
+- Tags activated: project, grant-id, owner (activated as cost allocation tags before workloads launch)
+- Per-lab Budget: 50% actual alert -> 100% forecast alert -> 100% actual Budget Action (deny new EC2 launches)
+- Monthly split:  Cost Explorer by grant-id + CUR in S3 queried by Athena for finance chargeback
 ```
 
-The budget file sets the amount, the time unit (monthly) and the cost filters. The alerts file lists thresholds, whether each is actual or forecasted, and the email or SNS subscribers. In the console, **Budgets** then **Create budget** offers templates, including a **zero spend budget** that alerts as soon as any charge appears.
+:::predict Predict before checking: a researcher tags 40 EC2 instances with `grant-id=bio-2026` on Monday, then opens **AWS Cost Explorer** on Friday and cannot group costs by `grant-id`. What step was missed, and will last month's costs appear under `grant-id` once fixed?
+**The `grant-id` tag was never activated as a Cost Allocation Tag in the Billing console.** Once activated, future usage will group under `grant-id`, **but past costs will NOT be tagged retroactively**.
+:::
 
-### Replaying the GPU incident
+:::warning Billing and cost-management exam traps
+- **Using Cost Explorer to send automated threshold alerts**: **Cost Explorer** analyzes historical spend and trends; **AWS Budgets** triggers actual/forecasted alerts and automated **Budget Actions**.
+- **Thinking Consolidated Billing merges AWS accounts into one**: member accounts remain isolated security/resource boundaries; consolidated billing combines only payment, volume tiers, and RI/Savings Plan discounts.
+- **Expecting Pricing Calculator to display current actual spend**: Pricing Calculator estimates *planned* workloads; actual spend lives in **Cost Explorer** and **CUR**.
+:::
 
-With the new setup, the GPU cluster starts on Friday evening. By Saturday morning the forecast passes 100 percent of the monthly budget, so the group lead and IT get an email. If nobody acts, the budget action applies the deny policy when actual spend reaches the budget, and new instances cannot start. The weekend costs a fraction of what it did.
-
-### Splitting the bill
-
-Finance receives one consolidated bill. The Cost Explorer report grouped by `grant-id` shows each grant's share, and the CUR query gives the line items auditors ask for. Untagged resources show up as "No tag", and the IT manager follows them up each month.
-
-## Common pitfalls
-
-- **Using Cost Explorer to prevent overspending.** It analyzes past spend; Budgets alerts and acts before the money is gone.
-- **Expecting the Pricing Calculator to show actual costs.** It estimates planned costs; actual costs are in Cost Explorer and the bill.
-- **Tagging resources but never activating the tags.** Only activated cost allocation tags appear in billing tools.
-- **Running workloads in the management account.** Keep it for billing and governance.
-- **Thinking consolidated billing merges accounts.** Accounts stay separate; only billing and discounts are combined.
-
-## Exam focus
-
-- Choose Pricing Calculator, Budgets, Cost Explorer or the Cost and Usage Report for a described need.
-- Explain consolidated billing, volume discounts and shared savings in AWS Organizations.
-- Know that cost allocation tags must be activated to appear in billing tools.
-- Recognize budget alerts on actual and forecasted spend, and budget actions.
-- Identify SCPs as a way to limit what accounts in an organization can do.
-
-## Summary
-
-- Pricing Calculator estimates before you build; Budgets alerts during the month; Cost Explorer analyzes after.
-- The Cost and Usage Report gives the most detailed line-item data.
-- AWS Organizations gives one bill, combined volume pricing and shared discounts across accounts.
-- Cost allocation tags, once activated, split costs by project, team or grant.
-- SCPs and budget actions add guardrails that stop overspending before the invoice.
+:::exam-lens CLF-C02 Domain 4 (clf-4.2) checkpoints
+- Nail the timeline: **Pricing Calculator** (estimate before build) -> **AWS Budgets** (actual/forecast alerts + Budget Actions during month) -> **Cost Explorer** (analyze past spend & trends) -> **Cost and Usage Report (CUR)** (most detailed line-item data to S3).
+- Know **AWS Organizations**: **consolidated billing** (1 bill, volume tiers, shared RI/SP discounts), **OUs**, and **SCPs** (maximum permission guardrails).
+- Remember **Cost Allocation Tags** (AWS-generated vs user-defined) **must be activated** and are **not retroactive**.
+:::

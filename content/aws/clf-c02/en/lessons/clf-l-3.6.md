@@ -42,77 +42,40 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Law Firm Storage Exit & 10-Year Retention Plan
+A law firm closing its server room needs four storage patterns plus centralized backups: (1) scanned legal contracts opened frequently for 30 days, rarely in months 2 to 12, and archived for 10 years, (2) persistent low-latency disk storage for an EC2 document database, (3) shared Windows drives preserving Active Directory SMB permissions, and (4) local branch caching over slow WAN lines. Mapping object, block, file, hybrid, and backup services keeps storage durable and economical.
+:::
 
-A law firm is closing its server room. It stores scanned contracts that lawyers open often in the first month, rarely after that, and almost never after a year, but the firm must keep them for ten years. Its document management app will run on EC2 and needs a fast disk for its database. Windows users want a shared drive with the same folder permissions they have today. Two branch offices with slow links want local access to recent files. The IT lead gets a ticket: "One storage service per need, a cost plan for the contracts, and a backup plan that covers all of it."
+## Object, Block, and File storage on AWS
 
-## What you need to know
+| Storage category | AWS Service | Protocol / attachment | Persistence & Multi-AZ scope | Law-firm fit |
+|---|---|---|---|---|
+| **Object** | **Amazon S3** | HTTPS API (flat buckets + object keys) | Ultra-high durability across multiple AZs (except One Zone classes) | Scanned contracts, backups, data lakes, static sites |
+| **Block (Persistent)** | **Amazon EBS** | Attached volume to EC2 instance in the **same AZ** | Persists across EC2 stop/start; point-in-time **snapshots** copy across Regions | EC2 document database disk (`gp3` SSD) |
+| **Block (Ephemeral)** | **EC2 Instance Store** | Physically attached host NVMe/SSD | **Temporary**: data lost on stop/terminate | Scratch space and disposable caches only |
+| **File (Linux NFS)** | **Amazon EFS** | Serverless elastic **NFS** file system | Mounted simultaneously by many Linux instances across multiple AZs | Shared Linux web/app content |
+| **File (Windows / Specialized)** | **Amazon FSx** | **FSx for Windows File Server (SMB + AD)**, FSx for Lustre (HPC), NetApp ONTAP, OpenZFS | Managed Multi-AZ file systems | Windows shared drives preserving native AD NTFS permissions |
+| **Hybrid Cache** | **AWS Storage Gateway** | **Amazon S3 File Gateway** exposes S3 buckets as local SMB/NFS shares with hot-file cache | Bridges on-premises offices to S3 | Branch offices over slow links |
+| **Central Backup** | **AWS Backup** | Unified tag-driven **backup plans** & vaults across EBS, EFS, FSx, RDS, DynamoDB, S3 | Automated cross-Region / cross-account recovery points | Daily backup policy on `backup=daily` tag |
 
-### Three kinds of storage
+## Choosing the right Amazon S3 Storage Class
 
-| Kind | How data is stored | AWS services | Access |
+| S3 Storage Class | Access pattern | Retrieval speed | Key exam distinction |
 |---|---|---|---|
-| **Object** | Whole objects with metadata in a flat bucket | **Amazon S3** | HTTP API, from anywhere with permission |
-| **Block** | Fixed-size blocks on a volume, like a hard drive | **Amazon EBS**, instance store | Attached to an EC2 instance |
-| **File** | Files and folders in a shared file system | **Amazon EFS**, **Amazon FSx** | Mounted by many servers over NFS or SMB |
+| **S3 Standard** | Frequently accessed active data | Milliseconds (no retrieval fee) | Default for hot scans (days 0 to 30) |
+| **S3 Intelligent-Tiering** | **Unknown or changing** access patterns | Milliseconds (auto-moves tiers) | Small monitoring fee; zero retrieval fee; optimizes cost automatically |
+| **S3 Standard-IA** | Infrequent access, immediate need | Milliseconds (per-GB retrieval fee) | Multi-AZ infrequent data (days 30 to 365) |
+| **S3 One Zone-IA** | Infrequent, **re-creatable** data | Milliseconds | Stored in **one AZ only** (lower cost, lost if AZ fails) |
+| **S3 Express One Zone** | Ultra-low-latency hot data in one AZ | Single-digit milliseconds | Highest-performance S3 class |
+| **S3 Glacier Instant Retrieval** | Archive read ~once/quarter, **instant** need | Milliseconds | Archive storage cost with immediate retrieval |
+| **S3 Glacier Flexible Retrieval** | Rarely read archives | **Minutes to hours** | Balanced low-cost archive |
+| **S3 Glacier Deep Archive** | Long-term 7 to 10 year compliance | **Hours** (typically 12 hours standard) | **Lowest-cost S3 storage class** |
 
-### Amazon S3
+## Automating contract aging with S3 Lifecycle rules
 
-**Amazon Simple Storage Service (Amazon S3)** stores objects in **buckets**. Each object has a key (its name), the data and metadata. S3 scales without limits you need to plan for, and it is designed for very high durability by storing data redundantly. It is used for backups, data lakes, static websites, media and application files. Access is controlled with IAM policies, bucket policies and Block Public Access settings.
+**S3 Lifecycle** rules execute **transition actions** (move to cheaper storage classes) and **expiration actions** (delete after legal retention ends) automatically by prefix or object tag:
 
-### S3 storage classes
-
-| Class | Best for | Note |
-|---|---|---|
-| **S3 Standard** | Frequently accessed data | No retrieval fee |
-| **S3 Intelligent-Tiering** | Unknown or changing access patterns | Moves objects between access tiers automatically |
-| **S3 Standard-IA** | Infrequently accessed data that must be quick to read | Lower storage price, retrieval fee |
-| **S3 One Zone-IA** | Infrequent, re-creatable data | Stored in one Availability Zone only |
-| **S3 Express One Zone** | Very low latency for frequently used data in one AZ | High-performance class |
-| **S3 Glacier Instant Retrieval** | Archive data read about once a quarter, needed in milliseconds | Archive price, instant access |
-| **S3 Glacier Flexible Retrieval** | Archives read rarely, minutes to hours acceptable | Low cost |
-| **S3 Glacier Deep Archive** | Long-term retention read once or twice a year, hours acceptable | Lowest cost |
-
-### S3 Lifecycle
-
-**S3 Lifecycle** rules move objects to cheaper classes as they age (**transition actions**) and delete them when they are no longer needed (**expiration actions**). Rules can apply to a whole bucket, a prefix or objects with a tag. This is how the contracts plan works without anyone moving files by hand.
-
-### Amazon EBS and instance store
-
-**Amazon Elastic Block Store (Amazon EBS)** provides block storage volumes for EC2 instances. A volume lives in one Availability Zone and attaches to an instance in that zone. It keeps its data when the instance stops. **Snapshots** are point-in-time backups of a volume stored by AWS, which you can copy to other Regions. Volume types differ in performance and price, from general purpose SSD to provisioned IOPS SSD for demanding databases.
-
-**Instance store** is temporary disk physically attached to the host. Its data is lost when the instance stops or terminates. Use it only for caches and scratch data.
-
-### File storage: Amazon EFS and Amazon FSx
-
-- **Amazon EFS** is a serverless, elastic file system for Linux workloads over NFS. Many instances across Availability Zones can mount it at once, and it grows and shrinks automatically.
-- **Amazon FSx** offers fully managed file systems built on popular file systems: **FSx for Windows File Server** (SMB, Active Directory integration, Windows permissions), **FSx for Lustre** (high-performance computing), **FSx for NetApp ONTAP** and **FSx for OpenZFS**.
-
-### Hybrid storage: AWS Storage Gateway
-
-**AWS Storage Gateway** gives on-premises applications access to cloud storage. **Amazon S3 File Gateway** presents S3 buckets as an NFS or SMB file share in the office, with a local cache for recent files. Other gateway types serve volumes and virtual tape backups.
-
-### Backups: AWS Backup
-
-**AWS Backup** centralizes and automates backups across services such as EBS, EFS, FSx, RDS, DynamoDB and S3. A **backup plan** sets the schedule, retention and copy rules, and you assign resources by tag. Backup vaults hold the recovery points, and you can copy them to another Region or account.
-
-## How it works in practice
-
-The IT lead writes the storage plan.
-
-```text
-Need                          Service                         Setting
-Scanned contracts             Amazon S3 bucket contracts-prod Lifecycle rule below
-Database disk for the app     Amazon EBS gp3 volume           Encrypted, daily snapshots
-Windows shared drive          FSx for Windows File Server     Joined to the firm's AD,
-                                                              Multi-AZ deployment
-Branch offices                Amazon S3 File Gateway          SMB share, local cache
-Backups                       AWS Backup                      Plan by tag backup=daily
-```
-
-### The contracts lifecycle rule
-
-```text
+```json
 {
   "Rules": [
     {
@@ -129,36 +92,25 @@ Backups                       AWS Backup                      Plan by tag backup
 }
 ```
 
-```text
-aws s3api put-bucket-lifecycle-configuration --bucket contracts-prod --lifecycle-configuration file://lifecycle.json
+```bash
+aws s3api put-bucket-lifecycle-configuration \
+  --bucket contracts-prod \
+  --lifecycle-configuration file://lifecycle.json
 ```
 
-New scans start in S3 Standard while lawyers use them. After 30 days they move to Standard-IA, still readable in milliseconds. After a year they move to Glacier Deep Archive, the cheapest class, where a restore takes hours. After ten years they expire. The firm warns lawyers that contracts older than a year need a restore request.
+:::predict Predict before checking: a team needs a shared file system mounted simultaneously by 15 **Windows** EC2 instances using **SMB** and **Active Directory permissions**, AND needs an S3 storage class for data with **completely unpredictable** access patterns. Name both exact AWS services.
+**1. Amazon FSx for Windows File Server** (managed SMB file shares with native Active Directory integration; **Amazon EFS** is Linux NFS only). **2. Amazon S3 Intelligent-Tiering** (automatically shifts objects across access tiers as access patterns change).
+:::
 
-### The backup plan
+:::warning Common AWS storage exam traps
+- **Storing persistent data on EC2 Instance Store**: Instance Store is ephemeral and disappears when an instance stops or terminates; use **Amazon EBS** for persistent block disks.
+- **Choosing EFS for Windows SMB shares**: EFS speaks NFS for Linux; use **Amazon FSx for Windows File Server** for Windows SMB/AD shares.
+- **Putting irreplaceable data in S3 One Zone-IA**: One Zone-IA resides in a single Availability Zone; use it only for easily re-creatable data (like thumbnails).
+- **Expecting millisecond reads from Glacier Deep Archive**: Deep Archive takes hours to restore; pick **S3 Glacier Instant Retrieval** when archived objects must be read immediately.
+:::
 
-The AWS Backup plan runs daily at 01:00, keeps daily backups for 35 days and monthly backups for seven years, and copies monthly recovery points to a second Region. Every EBS volume and the FSx file system carry the tag `backup=daily`, so new resources are included automatically.
-
-## Common pitfalls
-
-- **Using instance store for data you need to keep.** It is lost when the instance stops.
-- **Expecting an EBS volume to attach to many instances or another AZ.** Use EFS or FSx for shared files; use snapshots to move a volume.
-- **Choosing EFS for Windows file shares.** EFS is NFS for Linux; Windows SMB shares use FSx for Windows File Server.
-- **Archiving data people need in minutes into Deep Archive.** Restores take hours; use Glacier Instant Retrieval or Standard-IA.
-- **Putting the only copy of important data in One Zone-IA.** It lives in one AZ; use it only for data you can re-create.
-
-## Exam focus
-
-- Tell object, block and file storage apart and map them to S3, EBS and EFS or FSx.
-- Choose an S3 storage class from access frequency and retrieval time.
-- Explain how S3 Lifecycle rules move and expire objects.
-- Know that instance store is temporary and EBS persists independently of the instance.
-- Recognize Storage Gateway for hybrid access and AWS Backup for central backup management.
-
-## Summary
-
-- S3 is object storage in buckets; EBS is block storage for one instance; EFS and FSx are shared file systems.
-- S3 classes range from Standard for frequent access to Glacier Deep Archive for the lowest cost.
-- Lifecycle rules transition and expire objects automatically by age, prefix or tag.
-- FSx for Windows File Server serves SMB shares with Windows permissions; EFS serves Linux over NFS.
-- Storage Gateway connects on-premises sites to cloud storage; AWS Backup centralizes backup plans.
+:::exam-lens CLF-C02 Domain 3 (clf-3.6) checkpoints
+- Separate **Object (S3)**, **Block (EBS persistent per-AZ vs Instance Store temporary)**, and **File (EFS Linux NFS vs FSx for Windows SMB/AD)**.
+- Master **S3 Storage Classes**: **Intelligent-Tiering** (unknown/changing access), **One Zone-IA** (re-creatable), **Glacier Instant** (ms archive), **Glacier Flexible** (min to hrs), **Glacier Deep Archive** (lowest cost, hours).
+- Know **S3 Lifecycle** (transitions + expiration), **AWS Storage Gateway / S3 File Gateway** (hybrid on-prem cache to S3), and **AWS Backup** (centralized cross-service backup plans).
+:::

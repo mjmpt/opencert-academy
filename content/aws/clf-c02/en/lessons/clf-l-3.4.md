@@ -42,116 +42,65 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Travel Booking Database Modernization
+A travel booking platform runs Oracle on two on-premises servers where DBAs burn two days every quarter patching and testing backups, and a failed drive caused a six-hour outage last year. Simultaneously, the mobile team needs a flash-sale shopping cart answering in single-digit milliseconds at any scale, and fraud analysts need to query connected rings of shared credit cards and devices. Matching each access pattern to AWS's **purpose-built managed databases** and **AWS DMS** removes quarterly patch weekends and cuts cutover downtime under an hour.
+:::
 
-A travel booking company runs Oracle on two servers in its own datacenter. The database team spends two days each quarter on patching and checking backups, and a failed disk last year caused a six-hour outage. The new mobile app needs a shopping cart store that answers in a few milliseconds at any scale, including during flash sales. The fraud team wants to find rings of linked accounts that share cards, devices and addresses. The data lead gets a ticket: "Propose a database for each need, and a way to move Oracle with less than one hour of downtime."
+## Self-managed EC2 databases versus AWS managed database services
 
-## What you need to know
+Running a database directly on **Amazon EC2** makes sense only when you need OS-level access or an unsupported legacy engine, because you remain responsible for OS/engine patching, backups, replication, and failover. Moving to an **AWS managed database** offloads provisioning, hardware, patching, automated backups, and Multi-AZ failover to AWS while you focus on schemas, queries, encryption choices, and security.
 
-### Self-managed or managed
+## Purpose-built AWS database decision matrix
 
-You can run a database on AWS in two ways.
-
-| Approach | You manage | AWS manages | When to choose |
-|---|---|---|---|
-| **Database on Amazon EC2** | Engine install, patching, backups, replication, failover, OS | Hardware, hypervisor | Unusual engine or version, OS-level access needed |
-| **Managed database service** | Schema, data, users, tuning, settings you choose | Provisioning, patching, backups, failover, hardware | Most workloads, to remove routine work |
-
-The quarterly patch and backup weekends are the kind of work a managed service removes.
-
-### Relational databases: Amazon RDS
-
-A **relational database** stores data in tables with rows and columns, enforces relationships, and is queried with SQL. **Amazon Relational Database Service (Amazon RDS)** runs relational engines as a managed service. Supported engines include MySQL, PostgreSQL, MariaDB, Oracle, Microsoft SQL Server and IBM Db2. RDS handles:
-
-- **Automated backups** with point-in-time recovery, and manual snapshots.
-- **Patching** inside a maintenance window you choose.
-- **Multi-AZ deployments**: a standby in another Availability Zone with automatic failover.
-- **Read replicas**: copies that serve read traffic and offload the primary.
-
-### Amazon Aurora
-
-**Amazon Aurora** is a relational database engine built by AWS for the cloud and compatible with **MySQL** and **PostgreSQL**. Its storage layer is distributed across several Availability Zones and grows automatically. **Aurora Serverless** adjusts capacity with demand. Choose Aurora when you want MySQL or PostgreSQL compatibility with higher performance and availability than a standard engine on RDS.
-
-### NoSQL: Amazon DynamoDB
-
-**NoSQL** databases store data in flexible formats such as key-value pairs or documents, and scale horizontally. **Amazon DynamoDB** is a **serverless NoSQL** database for key-value and document data. You create a table and choose a primary key; there are no servers or instance sizes. It delivers single-digit millisecond performance at any scale. **On-demand** capacity charges per request, and **global tables** replicate data across Regions. The shopping cart fits DynamoDB.
-
-### Purpose-built databases
-
-| Need | Service | Notes |
+| Workload / access pattern | AWS Database Service | Core exam facts |
 |---|---|---|
-| In-memory cache, session store | **Amazon ElastiCache** | Valkey, Redis OSS or Memcached; microsecond reads in front of a database |
-| Durable in-memory database | **Amazon MemoryDB** | Valkey and Redis OSS compatible, with durability |
-| Graph relationships | **Amazon Neptune** | Fraud rings, social networks, recommendation graphs |
-| JSON documents with MongoDB compatibility | **Amazon DocumentDB** | Document workloads using MongoDB drivers |
-| Data warehouse for analytics | **Amazon Redshift** | Large analytical queries, covered in the analytics lesson |
+| **Managed relational SQL (6 engines)** | **Amazon RDS** | Supports **MySQL, PostgreSQL, MariaDB, Oracle, Microsoft SQL Server, IBM Db2**; **Multi-AZ** = high availability & automatic failover; **Read Replicas** = scale read performance |
+| **Cloud-native MySQL / PostgreSQL at scale** | **Amazon Aurora** | Built for the cloud; **MySQL** and **PostgreSQL** compatible; distributed storage across multiple AZs that auto-grows; **Aurora Serverless** auto-scales compute |
+| **Serverless key-value / NoSQL at any scale** | **Amazon DynamoDB** | **Serverless NoSQL** delivering **single-digit millisecond** latency at any scale; On-Demand per-request billing; **Global Tables** for multi-Region replication |
+| **Microsecond in-memory caching** | **Amazon ElastiCache** | Managed **Valkey**, Redis OSS, or Memcached caching layer in front of databases (not the system of record) |
+| **Durable in-memory Redis/Valkey DB** | **Amazon MemoryDB** | Valkey / Redis OSS compatible in-memory database with full multi-AZ **durability** |
+| **Highly connected graph queries** | **Amazon Neptune** | Managed **graph** database for fraud rings, social networks, and knowledge graphs |
+| **MongoDB-compatible JSON documents** | **Amazon DocumentDB** | Managed JSON document database supporting **MongoDB** drivers |
+| **Petabyte-scale analytical warehouse** | **Amazon Redshift** | Columnar OLAP data warehouse for heavy BI reporting |
 
-### Relational or NoSQL
+## Minimizing downtime with AWS Database Migration Service (AWS DMS)
 
-| Question | Relational (RDS, Aurora) | NoSQL (DynamoDB) |
-|---|---|---|
-| Data shape | Fixed schema, related tables | Flexible items, key-based access |
-| Queries | Complex joins and ad hoc SQL | Known access patterns by key |
-| Scaling | Mostly vertical, plus read replicas | Horizontal, practically unlimited |
-| Typical use | Orders, accounting, ERP | Carts, sessions, user profiles, gaming state |
+**AWS DMS** replicates data from an on-premises or cloud database into AWS **while the source database remains online and accepting traffic** (full load plus ongoing change data capture / CDC). DMS supports both **homogeneous** migrations (Oracle -> RDS Oracle) and **heterogeneous** migrations (Oracle -> Aurora PostgreSQL, paired with **AWS Schema Conversion Tool / DMS Schema Conversion** to convert schemas and stored procedures).
 
-### Migrating databases: AWS DMS
-
-**AWS Database Migration Service (AWS DMS)** moves data from a source database to a target on AWS. The source stays in use during the move, and DMS can keep replicating changes until cutover, which keeps downtime short. It supports **homogeneous** migrations (Oracle to Oracle) and **heterogeneous** migrations (Oracle to Aurora PostgreSQL). For heterogeneous moves, the **AWS Schema Conversion Tool** and DMS Schema Conversion convert the schema and code objects.
-
-## How it works in practice
-
-The data lead writes the proposal.
-
-```text
-Need                          Service                       Reason
-Booking database (Oracle)     Amazon RDS for Oracle,        Same engine, patching and
-                              Multi-AZ                      backups handled, standby in 2nd AZ
-Shopping cart                 Amazon DynamoDB, on-demand    Milliseconds at any scale,
-                                                            no servers, pay per request
-Session and search cache      Amazon ElastiCache (Valkey)   Microsecond reads for hot data
-Fraud rings                   Amazon Neptune                Graph queries across shared
-                                                            cards, devices and addresses
-Migration                     AWS DMS, full load plus       Source stays live, cutover in
-                              ongoing replication           a short change window
+```bash
+# Provision Multi-AZ encrypted RDS for Oracle with Secrets Manager master password
+aws rds create-db-instance \
+  --db-instance-identifier bookings-prod \
+  --engine oracle-se2 \
+  --db-instance-class db.m6i.xlarge \
+  --allocated-storage 500 \
+  --multi-az \
+  --backup-retention-period 14 \
+  --storage-encrypted \
+  --master-username admin \
+  --manage-master-user-password
 ```
 
-### The Oracle cutover plan
-
-1. Create the RDS for Oracle instance with Multi-AZ, a backup retention period and a maintenance window outside peak booking hours.
-2. Create a DMS replication instance, source and target endpoints, and a task with **full load and change data capture**.
-3. Let the full load finish while bookings continue on the old servers. DMS then applies ongoing changes.
-4. In the change window, stop writes to the source, let DMS apply the last changes, point the application to the RDS endpoint and test.
-5. Keep the old servers read-only for a week as a fallback.
-
-### Settings the team still owns
-
 ```text
-aws rds create-db-instance --db-instance-identifier bookings-prod --engine oracle-se2 --db-instance-class db.m6i.xlarge --allocated-storage 500 --multi-az --backup-retention-period 14 --storage-encrypted --master-username admin --manage-master-user-password
+Travel booking database mapping:
+- Core bookings (Oracle)   -> Amazon RDS for Oracle Multi-AZ (migrated live via AWS DMS)
+- Flash-sale shopping cart -> Amazon DynamoDB (On-Demand serverless NoSQL)
+- Hot session/search cache -> Amazon ElastiCache (Valkey)
+- Fraud ring detection     -> Amazon Neptune (graph database)
 ```
 
-The command shows what a managed service still asks you to decide: engine, size, storage, Multi-AZ, backup retention and encryption. The master password is stored in AWS Secrets Manager instead of the command line.
+:::predict Predict before checking: an application using **Amazon RDS** needs (1) automatic failover if an Availability Zone fails, and (2) extra capacity to handle a 5x surge in read-only reporting queries without overloading the primary DB. Which two distinct RDS features solve those two requirements?
+**1. RDS Multi-AZ** provides a synchronous standby in another Availability Zone for **high availability and automatic failover**. **2. RDS Read Replicas** offload and scale **read-heavy traffic** asynchronously.
+:::
 
-## Common pitfalls
+:::warning Common database exam traps
+- **Confusing RDS Multi-AZ with Read Replicas**: Multi-AZ = availability/failover; Read Replicas = read scaling.
+- **Choosing DynamoDB for ad-hoc SQL joins**: complex multi-table joins belong in relational **RDS** or **Aurora**; **DynamoDB** shines on high-scale key-based access patterns.
+- **Treating ElastiCache as a primary durable database**: ElastiCache is a volatile cache; pick **MemoryDB** if you need durable Valkey/Redis storage.
+:::
 
-- **Running a database on EC2 to save money without counting staff time.** Patching, backups and failover are real work; RDS does them.
-- **Confusing Multi-AZ with read replicas.** Multi-AZ is for availability with automatic failover. Read replicas are for scaling reads.
-- **Choosing DynamoDB for complex joins and ad hoc reports.** NoSQL fits known access patterns; relational fits complex queries.
-- **Thinking Aurora is a separate SQL dialect.** It is compatible with MySQL and PostgreSQL.
-- **Treating ElastiCache as the system of record.** It is a cache; keep the authoritative data in a database.
-
-## Exam focus
-
-- Explain the difference between a database on EC2 and a managed database service.
-- Choose RDS or Aurora for relational needs and DynamoDB for serverless NoSQL needs.
-- Match purpose-built needs to ElastiCache, MemoryDB, Neptune and DocumentDB.
-- Know what Multi-AZ and read replicas each provide.
-- Recognize AWS DMS for migrating databases with minimal downtime, including between engines.
-
-## Summary
-
-- Managed databases remove provisioning, patching, backups and failover work from your team.
-- RDS runs MySQL, PostgreSQL, MariaDB, Oracle, SQL Server and Db2; Aurora is AWS's MySQL and PostgreSQL compatible engine.
-- DynamoDB is serverless NoSQL with single-digit millisecond performance at any scale.
-- ElastiCache caches, Neptune handles graphs, DocumentDB handles MongoDB-compatible documents.
-- AWS DMS migrates databases while the source keeps running.
+:::exam-lens CLF-C02 Domain 3 (clf-3.4) checkpoints
+- Match all engines fast: **RDS** (MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, **Db2**), **Aurora** (MySQL/PostgreSQL cloud-native), **DynamoDB** (serverless NoSQL, single-digit ms), **ElastiCache** (Valkey/Redis/Memcached cache), **MemoryDB** (durable in-memory), **Neptune** (graph), **DocumentDB** (MongoDB-compatible JSON).
+- Know **Multi-AZ** (automatic failover) vs **Read Replicas** (read scaling).
+- Pick **AWS DMS** for minimal-downtime homogeneous or heterogeneous database migrations (with **Schema Conversion Tool** when changing database engines).
+:::

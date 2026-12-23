@@ -34,125 +34,100 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Sprint Priorities: Repeatable Builds & Warehouse Connectivity
+A logistics firm built its first AWS environment by hand in the console; six months later nobody knows why a third subnet exists, and rebuilding test took two weeks. At the same time, warehouses need a steady private link to the AWS inventory system because public internet drops disrupt peak picking hours. Solving both tickets requires **Infrastructure as Code (AWS CloudFormation)** plus picking cleanly between **AWS Site-to-Site VPN** and **AWS Direct Connect**.
+:::
 
-A logistics company built its first AWS environment by clicking through the console. Six months later nobody can say why a third subnet exists, and rebuilding the test environment after a mistake took two weeks. The warehouses also need a private, steady link to AWS for the inventory system, which today runs over the public internet and drops during busy hours. The team lead gets two tickets in the same sprint: "Make environments repeatable" and "Decide how the warehouses connect to AWS".
+## Ways to interact with AWS APIs
 
-## What you need to know
+Every AWS management tool sends authenticated calls to the exact same **AWS APIs** under the exact same IAM permissions:
 
-### Ways to access AWS
-
-Every way of working with AWS ends in the same place: calls to the AWS APIs. The tools differ in who uses them and how repeatable the result is.
-
-| Method | What it is | Best for |
+| Access tool | Interface | Best-fit use |
 |---|---|---|
-| **AWS Management Console** | Web interface in a browser | Learning, one-off tasks, dashboards, visual checks |
-| **AWS Console Mobile Application** | Phone app | Checking alarms and resources on the go |
-| **AWS CLI** | Command line tool for Windows, macOS and Linux | Scripts and repeatable commands from a terminal |
-| **AWS CloudShell** | Browser-based shell with the CLI already signed in | Quick commands without installing anything |
-| **AWS SDKs** | Libraries for Python, Java, JavaScript, .NET, Go and others | Applications that call AWS from code |
-| **Infrastructure as code** | Templates or code that describe resources | Repeatable environments under version control |
+| **AWS Management Console** | Browser GUI (+ **AWS Console Mobile App** for on-call checks) | Learning, exploring, dashboards, one-off visual inspections |
+| **AWS CLI** & **AWS CloudShell** | Command-line tool (`aws ...`); **CloudShell** runs pre-authenticated in the browser with zero local setup | Repeatable admin scripts and quick terminal tasks |
+| **AWS SDKs** | Language libraries (Python, Java, JS, Go, .NET) | Calling AWS services directly inside application code |
+| **AWS CloudFormation** & **AWS CDK** | Declarative YAML/JSON **templates** deployed as **stacks** (with **Change Sets** to preview updates); **CDK** writes templates using familiar programming languages | Repeatable, version-controlled **Infrastructure as Code (IaC)** for test and production environments |
 
-### One-time operations or repeatable processes
+Favor the console for **one-time operations**, and use CLI scripts, **AWS Systems Manager**, or **CloudFormation** for **repeatable processes** so environments stay identical and auditable.
 
-The exam asks you to tell these apart. A one-time task, such as looking at a bill or checking an alarm, fits the console. Anything you will do again, such as building an environment or applying a patch on 50 servers, should be scripted or described as code. Repeatable processes reduce human error, make changes reviewable and let you rebuild quickly.
+## Interactive lab: complete a declarative CloudFormation YAML template
 
-### Infrastructure as code with AWS CloudFormation
+Complete `network.yaml` below so **AWS CloudFormation** creates the `inventory` VPC (`10.20.0.0/16`) and a subnet `AppSubnetA` (`10.20.1.0/24`) in `eu-west-1a` referencing the VPC via `!Ref Vpc`.
 
-**AWS CloudFormation** lets you create a **template**, in YAML or JSON, that describes the AWS resources you want. CloudFormation creates them as a **stack**, in the right order, and works out dependencies. Updating the template and the stack changes the resources; deleting the stack removes them. The same template builds test and production identically, and changes go through code review. **Change sets** show what an update will change before you apply it. The **AWS Cloud Development Kit (AWS CDK)** lets developers write the same infrastructure in a programming language, and it produces CloudFormation templates.
-
-### Deployment models
-
-The AWS overview whitepaper describes three cloud deployment models:
-
-| Model | What it means | Example |
-|---|---|---|
-| **Cloud** | All parts of the application run in the cloud | A new startup app built only on AWS services |
-| **Hybrid** | Cloud resources connected to existing on-premises systems | Warehouses on premises, inventory app on AWS |
-| **On-premises (private cloud)** | Resources in your own datacenter, using virtualization and management tools | A private cloud for a regulator that forbids public cloud |
-
-Hybrid is the most common model for established companies, because few move everything at once. Do not mix these with the service models IaaS, PaaS and SaaS, which describe how much the provider manages.
-
-### Connectivity options
-
-| Option | What it is | When to pick it |
-|---|---|---|
-| **AWS Site-to-Site VPN** | Encrypted IPsec tunnels over the internet between your network and AWS | Quick to set up, lower cost, performance depends on the internet |
-| **AWS Direct Connect** | A dedicated private network connection from your site or a colocation facility to AWS | Consistent bandwidth and latency, large data volumes, traffic off the public internet |
-| **AWS Client VPN** | A managed VPN for individual users on laptops | Staff working remotely who need private resources |
-
-Many companies combine them: Direct Connect as the main path and Site-to-Site VPN as a backup. Direct Connect takes longer to set up, because a physical connection must be provisioned.
-
-## How it works in practice
-
-The team lead answers the first ticket with a CloudFormation template for the network. A shortened version:
-
-```text
-AWSTemplateFormatVersion: "2010-09-09"
-Description: Test network for the inventory app
-Parameters:
-  EnvName:
-    Type: String
-Resources:
-  Vpc:
-    Type: AWS::EC2::VPC
-    Properties:
-      CidrBlock: 10.20.0.0/16
-      Tags:
-        - Key: env
-          Value: !Ref EnvName
-  AppSubnetA:
-    Type: AWS::EC2::Subnet
-    Properties:
-      VpcId: !Ref Vpc
-      CidrBlock: 10.20.1.0/24
-      AvailabilityZone: eu-west-1a
+```oca-lab
+{
+  "id": "clf-l-3-1-cfn-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "network.yaml",
+  "title": "Complete an AWS CloudFormation VPC and Subnet Template",
+  "prompt": "Update network.yaml so AppSubnetA has Type: AWS::EC2::Subnet, references VpcId: !Ref Vpc, sets CidrBlock: 10.20.1.0/24, and places it in AvailabilityZone: eu-west-1a.",
+  "trademark": "Simulated AWS CloudFormation Infrastructure-as-Code exercise. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "starter": "AWSTemplateFormatVersion: \"2010-09-09\"\nDescription: Repeatable inventory network\nResources:\n  Vpc:\n    Type: AWS::EC2::VPC\n    Properties:\n      CidrBlock: 10.20.0.0/16\n  AppSubnetA:\n    Type: AWS::EC2::Subnet\n    Properties:\n      VpcId: TODO\n      CidrBlock: TODO\n      AvailabilityZone: TODO\n",
+  "hint": "Replace the three TODO lines with: VpcId: !Ref Vpc, CidrBlock: 10.20.1.0/24, AvailabilityZone: eu-west-1a",
+  "diagnostics": [
+    {
+      "match": "TODO",
+      "why": "Replace every TODO placeholder with the exact CloudFormation property value (!Ref Vpc, 10.20.1.0/24, eu-west-1a)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Links subnet to Vpc using !Ref Vpc",
+      "mustMatch": "VpcId:\\s*!Ref\\s+Vpc",
+      "okMsg": "CloudFormation resolves VPC creation order automatically via !Ref Vpc.",
+      "failMsg": "Set VpcId: !Ref Vpc so CloudFormation attaches the subnet to the declared VPC."
+    },
+    {
+      "name": "Assigns subnet CIDR 10.20.1.0/24",
+      "mustMatch": "CidrBlock:\\s*['\"]?10\\.20\\.1\\.0/24['\"]?",
+      "okMsg": "Subnet CIDR carved cleanly inside the 10.20.0.0/16 VPC range.",
+      "failMsg": "Set CidrBlock: 10.20.1.0/24 inside AppSubnetA."
+    },
+    {
+      "name": "Pins subnet to AvailabilityZone eu-west-1a",
+      "mustMatch": "AvailabilityZone:\\s*['\"]?eu-west-1a['\"]?",
+      "okMsg": "Subnet mapped explicitly to a single Availability Zone (eu-west-1a).",
+      "failMsg": "Set AvailabilityZone: eu-west-1a inside AppSubnetA."
+    }
+  ]
+}
 ```
 
-Every subnet now exists for a reason that is written down. Deploying it is one command:
+Deploy identical environments cleanly from the CLI:
 
-```text
-aws cloudformation deploy --template-file network.yaml --stack-name inventory-test --parameter-overrides EnvName=test
+```bash
+aws cloudformation deploy --template-file network.yaml --stack-name inventory-test
 ```
 
-The same command with another stack name and parameter builds a second, identical environment. The two-week rebuild becomes a few minutes.
+## Deployment models and hybrid connectivity options
 
-### Choosing the warehouse connection
+Keep **deployment models** (**Cloud**, **Hybrid**, **On-premises / Private Cloud**) separate from **service models** (IaaS, PaaS, SaaS):
+- **Cloud**: all application components run natively in AWS.
+- **Hybrid**: connects existing on-premises systems (like warehouses) to AWS workloads.
+- **On-premises (Private Cloud)**: resources deployed inside your own datacenter using virtualization and resource management tools.
 
-```text
-Requirement                         VPN     Direct Connect
-Live in two weeks                   yes     no (circuit lead time)
-Steady latency at peak hours        no      yes
-Traffic off the public internet     no      yes
-Cost                                lower   higher
-```
+| Hybrid connectivity option | Path & encryption | Deployment speed | Best-fit scenario |
+|---|---|---|---|
+| **AWS Site-to-Site VPN** | Encrypted **IPsec** tunnel over the public internet | Fast (minutes to hours) | Quick site connection, lower cost, or **backup path** for Direct Connect |
+| **AWS Direct Connect** | **Dedicated private** physical network circuit (off the public internet; add IPsec/MACsec if encryption needed) | Weeks/months (physical circuit provisioning) | Steady, predictable bandwidth and latency for heavy warehouse/datacenter traffic |
+| **AWS Client VPN** | Managed VPN for individual laptops | Fast | Remote employees connecting securely to private VPC resources |
 
-The decision: start with Site-to-Site VPN now so the warehouses improve at once, order Direct Connect for the main warehouse, and keep the VPN as backup when the circuit is live.
+The logistics team deploys **Site-to-Site VPN** immediately to stabilize warehouses within days, orders **Direct Connect** for long-term consistent latency, and retains the VPN as a redundant backup link.
 
-### Keeping operations repeatable
+:::predict Predict before checking: a warehouse needs private connectivity to AWS **within 48 hours**, and also needs guaranteed non-internet bandwidth six months from now. Which connectivity path should go live this week, and which should be ordered for six months out?
+Deploy **AWS Site-to-Site VPN** this week (encrypted IPsec over the internet sets up quickly), and order **AWS Direct Connect** for six months out (requires provisioning a dedicated private physical circuit), keeping the VPN as a backup path.
+:::
 
-The team also moves routine tasks out of the console. Patching runs from AWS Systems Manager on a schedule, and the change log is the template history in git.
+:::warning Common deployment and connectivity traps
+- **Thinking AWS Direct Connect encrypts traffic by default**: Direct Connect is a dedicated private circuit off the public internet, not automatically encrypted; layer VPN or MACsec over it when encryption is required.
+- **Mixing deployment models with service models**: Cloud/Hybrid/On-premises are **deployment models**; IaaS/PaaS/SaaS are **service models**.
+- **Forgetting that deleting a CloudFormation stack removes its resources**: ideal for tearing down temporary test environments cleanly, dangerous if done casually on production.
+:::
 
-## Common pitfalls
-
-- **Building production by hand in the console.** It works once, but nobody can rebuild it the same way. Use CloudFormation for anything you will need again.
-- **Mixing deployment models and service models.** Cloud, hybrid and on-premises are deployment models. IaaS, PaaS and SaaS are service models.
-- **Thinking Direct Connect is encrypted by default.** It is private and dedicated; teams add encryption, for example a VPN over it, when they need it.
-- **Choosing Direct Connect when the deadline is next week.** It needs a physical circuit; VPN is faster to deploy.
-- **Forgetting that the console, CLI and SDKs use the same APIs.** Permissions apply the same way whatever the tool.
-
-## Exam focus
-
-- Pick the console, CLI, SDK or infrastructure as code for a described task.
-- Tell one-time operations from repeatable processes and favor automation for the latter.
-- Identify cloud, hybrid and on-premises deployment models.
-- Compare Site-to-Site VPN, Direct Connect and Client VPN by speed to deploy, consistency and use case.
-- Recognize CloudFormation templates and stacks as the AWS service for infrastructure as code.
-
-## Summary
-
-- The console, CLI, CloudShell and SDKs all call the same AWS APIs.
-- Repeatable work belongs in scripts or infrastructure as code, not in manual clicks.
-- CloudFormation builds stacks from templates; deleting the stack removes the resources.
-- Cloud, hybrid and on-premises are the three deployment models; hybrid is common for established companies.
-- Site-to-Site VPN is fast and runs over the internet; Direct Connect is a dedicated private link.
+:::exam-lens CLF-C02 Domain 3 (clf-3.1) checkpoints
+- Match access methods: **Console** (one-off visual), **CLI/CloudShell** (terminal scripts), **SDKs** (application code), **CloudFormation/CDK** (repeatable IaC templates, stacks, change sets).
+- Separate the three **deployment models**: **Cloud**, **Hybrid**, and **On-premises (Private Cloud)**.
+- Contrast **AWS Site-to-Site VPN** (fast IPsec over internet), **AWS Direct Connect** (dedicated private circuit, consistent latency, longer lead time), and **AWS Client VPN** (individual remote laptops).
+:::

@@ -26,102 +26,63 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief 18-Month Datacenter Exit Plan
+A hospital group must vacate an aging 220-server datacenter before its lease expires in 18 months. Its estate mixes 60 VMware VMs, 92 in-house Linux Java apps, 24 self-managed PostgreSQL servers, legacy email/HR vendor suites, 6 lab systems wired to local clinic hardware, and 18 forgotten servers with zero logins in two years. Delivering a smooth exit requires organizational alignment via the **AWS Cloud Adoption Framework (AWS CAF)**, per-app placement across the **7 Rs**, and the right AWS migration services.
+:::
 
-A hospital group has 220 servers in an old datacenter whose contract ends in 18 months. Some applications are vendor packages with yearly licenses. Some are in-house Java applications on Linux. A VMware cluster runs about 60 small virtual machines. A few systems have had no logins for years. The CIO asks for a migration plan that covers people, budget and risk, not only servers, and wants each application placed in a clear bucket before the steering committee meets next month.
+## The six perspectives of the AWS Cloud Adoption Framework (AWS CAF)
 
-## What you need to know
+Technical migration plans routinely stall on funding, training, or risk sign-off. The **AWS CAF** structures cloud transformation across **six perspectives** (three **Business** capabilities and three **Technical** capabilities) across four phases (**Envision, Align, Launch, Scale**):
 
-### Why migrate
+| Group | CAF Perspective | Typical stakeholders | Primary focus |
+|---|---|---|---|
+| **Business** | **Business** | CEO, CFO, product owners | Ensure cloud investments accelerate business outcomes (revenue, risk reduction, ESG, operational efficiency) |
+| **Business** | **People** | HR, team leads, workforce | Bridge technology and business through **training**, skills, new roles, culture, and organizational change management |
+| **Business** | **Governance** | CIO, program managers, risk officers | Cloud financial management, portfolio prioritization, benefits tracking, risk and compliance controls |
+| **Technical** | **Platform** | Architects, platform engineers | Multi-account landing zone, networking, reusable patterns, CI/CD pipelines |
+| **Technical** | **Security** | CISO, security engineers | Identity, detection, infrastructure/data protection, incident response |
+| **Technical** | **Operations** | Ops & SRE teams | Monitoring, observability, incident/event management, patching, resilience |
 
-The exam asks you to understand the benefits of moving to AWS, not only the mechanics. AWS lists benefits of cloud adoption such as reduced business risk, improved environmental, social and governance (ESG) performance, increased revenue and increased operational efficiency. In the hospital's case, the end of the datacenter contract is the trigger, but the business case is faster delivery of new patient services, fewer outages and less staff time on hardware.
+## The seven migration strategies (the 7 Rs)
 
-### The AWS Cloud Adoption Framework (AWS CAF)
+After discovering the portfolio, classify every application into one of seven strategies based on business value, deadline, and refactoring effort:
 
-The **AWS CAF** organizes AWS guidance for a cloud transformation into **six perspectives**. Each perspective groups capabilities and has its own stakeholders. A migration that only plans the technical side usually stalls on budget, skills or governance.
+| Strategy | Nickname / meaning | Effort | Hospital portfolio example |
+|---|---|---|---|
+| **Rehost** | *Lift and shift* (move servers as-is to EC2) | Low / Fast | 92 in-house Java Linux servers moved rapidly before lease exit |
+| **Relocate** | *Hypervisor-level lift and shift* (move VMware cluster to VMware Cloud on AWS without modifying VMs) | Low / Fast | 60 small VMware VMs relocated intact |
+| **Replatform** | *Lift, tinker, and shift* (swap in managed services without changing core app code) | Medium | 24 self-managed PostgreSQL databases moved to **Amazon RDS** |
+| **Refactor** | *Re-architect* (redesign cloud-native with serverless/containers for agility & scale) | High | Core appointment-booking API redesigned in Phase 2 |
+| **Repurchase** | *Drop and shop* (replace custom/legacy software with a SaaS offering) | Medium | Legacy email and HR packages replaced with SaaS |
+| **Retain** | *Revisit* (keep on-premises for now due to hardware ties or compliance) | None now | 6 lab systems physically wired to local clinic devices |
+| **Retire** | Decommission unused systems immediately | Lowest | 18 zero-login reporting servers archived and shut off first |
 
-| Perspective | Stakeholders | Example concern |
-|---|---|---|
-| **Business** | CEO, CFO, business owners | Cloud spend linked to business outcomes |
-| **People** | HR, team leads, staff | Training, new roles, culture and change management |
-| **Governance** | CIO, program managers, risk officers | Portfolio, budget, benefits tracking, risk and compliance |
-| **Platform** | Architects, engineers | Landing zone, network, environments, patterns |
-| **Security** | CISO, security team | Identity, detection, data protection, incident response |
-| **Operations** | Operations and support teams | Monitoring, incident handling, patching, capacity |
+## Matching AWS migration services to workloads
 
-Business, people and governance are the business capabilities. Platform, security and operations are the technical capabilities. The CAF also describes transformation domains (technology, process, organization and product) and a set of phases: envision, align, launch and scale.
-
-### The seven migration strategies
-
-AWS Prescriptive Guidance lists seven common migration strategies, often called the 7 Rs. You pick one per application after looking at its value, cost and risk.
-
-| Strategy | What happens | Typical effort |
-|---|---|---|
-| **Rehost** (lift and shift) | Move the server as it is to Amazon EC2 | Low; fastest path |
-| **Relocate** | Move a whole VMware environment to VMware Cloud on AWS without changes to the VMs | Low |
-| **Replatform** (lift and reshape) | Make small changes to use a managed service, such as a database on Amazon RDS | Medium |
-| **Refactor** (re-architect) | Redesign the application to use cloud-native features such as serverless or containers | High; most benefit long term |
-| **Repurchase** (drop and shop) | Replace the application with a SaaS product | Medium; license and data move |
-| **Retain** (revisit) | Keep it where it is for now, often because of a dependency or recent investment | None now |
-| **Retire** | Switch it off because nobody needs it | Lowest; saves money at once |
-
-### Services that move workloads and data
-
-- **AWS Transform MGN** (formerly AWS Application Migration Service) performs continuous block-level replication of source servers to AWS. You launch test instances, check them, then cut over. It is the main service for rehost. Older study material uses the former name.
-- **AWS Database Migration Service (AWS DMS)** moves databases with minimal downtime, between the same or different engines. The source stays online during the move.
-- **AWS DataSync** copies file data over the network from on-premises storage to AWS storage services such as Amazon S3 and Amazon EFS.
-
-## How it works in practice
-
-The migration lead runs a discovery exercise and sorts the 220 servers into a portfolio sheet.
+- **AWS Transform MGN** (formerly *AWS Application Migration Service*): **continuous block-level replication** of physical, virtual, or cloud servers into AWS for **Rehost** migrations with minimal downtime and rapid cutover testing.
+- **AWS Database Migration Service (AWS DMS)**: migrates relational/NoSQL databases (homogeneous or heterogeneous) while keeping the source database online until final cutover.
+- **AWS DataSync**: automated, accelerated online file transfer between on-premises NFS/SMB storage and **Amazon S3**, **Amazon EFS**, or **Amazon FSx**.
 
 ```text
-Application portfolio (220 servers)
-
-Bucket       Count  Examples                          Tool
-Retire         18   Old reporting servers, no logins   none, archive data first
-Retain          6   Lab system tied to local devices   stays, revisit in year 2
-Relocate       60   VMware cluster (small VMs)         VMware Cloud on AWS
-Rehost         92   In-house Java apps on Linux        AWS Transform MGN
-Replatform     24   Self-managed PostgreSQL servers    Amazon RDS, AWS DMS
-Repurchase     12   Old email and HR packages          SaaS products
-Refactor        8   Appointment booking API            serverless redesign, phase 2
-
-Wave plan
-  Wave 1: retire (frees licenses and rack space)
-  Wave 2: rehost and relocate (meets the contract deadline)
-  Wave 3: replatform and repurchase
-  Wave 4: refactor after the datacenter exit
+Hospital 4-wave migration sequence:
+- Wave 1 (Retire):                Shut down 18 unused servers immediately -> frees licenses
+- Wave 2 (Rehost + Relocate):     AWS Transform MGN for 92 Java servers + VMware Cloud on AWS for 60 VMs
+- Wave 3 (Replatform + Repurchase): AWS DMS -> Amazon RDS for 24 PostgreSQL DBs + SaaS email/HR
+- Wave 4 (Refactor + Retain):     Modernize booking API post-exit; retain 6 hardware-bound lab systems
 ```
 
-### Cutover for a rehosted server
+:::predict Predict before checking: a migration lead plans to move a 60-VM VMware cluster directly to **VMware Cloud on AWS** without altering guest operating systems or applications, and also plans to move a self-managed MySQL server onto **Amazon RDS** without changing application code. Name both 7 R strategies accurately.
+**1. Relocate** (moving an entire VMware cluster at the hypervisor level to VMware Cloud on AWS). **2. Replatform** (making targeted cloud optimizations like moving a self-managed database to Amazon RDS without rewriting the core application).
+:::
 
-For each Java server, the team installs the replication agent. AWS Transform MGN copies the disks continuously to a staging area in the target account. The team launches a test instance, checks the application, and schedules a cutover in a change window. At cutover, replication catches up, the team launches the final instance, updates DNS and keeps the source server off but intact for a rollback period.
+:::warning Common migration strategy traps
+- **Confusing Rehost with Relocate**: **Rehost** moves individual servers to EC2 (often via AWS Transform MGN); **Relocate** shifts a VMware/container platform at the infrastructure/hypervisor layer (such as VMware Cloud on AWS).
+- **Forgetting the People perspective**: skills training, new cloud roles, and organizational change management belong to the **People** perspective (Business group).
+- **Ignoring Retire and Retain**: shutting off unused servers saves money instantly, and retaining hardware-bound systems is a deliberate, valid architectural choice.
+:::
 
-### Covering the people side
-
-Using the People perspective, HR and team leads plan training for the operations staff before wave 2. The Governance perspective sets a budget per wave and a benefit to track, such as hours saved on patching. The Security perspective defines the account structure and logging before the first server moves. This is what the CIO meant by "not only servers".
-
-## Common pitfalls
-
-- **Rehosting everything by default.** Rehost is fast, but some applications are better retired or replaced, which saves more money.
-- **Confusing relocate with rehost.** Relocate moves a whole VMware estate to VMware Cloud on AWS without touching the VMs. Rehost moves individual servers to EC2.
-- **Planning only the technical perspectives.** Skipped training and missing budget ownership stop migrations as often as technical problems.
-- **Mixing up the migration services.** Server replication is AWS Transform MGN. Databases are AWS DMS. File data over the network is AWS DataSync.
-- **Forgetting retain.** Keeping an application on premises for now is a valid, documented decision.
-
-## Exam focus
-
-- Name the six AWS CAF perspectives and tell business ones from technical ones.
-- Match a short description to one of the seven migration strategies.
-- Recognize the benefits of cloud adoption that AWS lists, such as lower business risk and better operational efficiency.
-- Choose the right service for moving servers, databases or file data.
-- Know that the People perspective covers training, roles and change management.
-
-## Summary
-
-- The AWS CAF groups adoption guidance into six perspectives: business, people, governance, platform, security and operations.
-- The seven strategies are rehost, relocate, replatform, refactor, repurchase, retain and retire.
-- Each application gets its own strategy after looking at value, effort and risk.
-- AWS Transform MGN rehosts servers with continuous block-level replication; AWS DMS moves databases with little downtime.
-- A migration plan covers people, budget and governance as well as servers.
+:::exam-lens CLF-C02 Domain 1 (clf-1.3) checkpoints
+- Separate the **three Business CAF perspectives** (**Business, People, Governance**) from the **three Technical perspectives** (**Platform, Security, Operations**).
+- Match every scenario cleanly to all **7 Rs**: **Rehost**, **Relocate**, **Replatform**, **Refactor**, **Repurchase**, **Retain**, and **Retire**.
+- Match migration tools: **AWS Transform MGN** (servers via continuous block-level replication), **AWS DMS** (databases with minimal downtime), and **AWS DataSync** (online file transfers to S3/EFS/FSx).
+:::

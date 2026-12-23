@@ -50,120 +50,101 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief E-Commerce Platform Sprint Bundle
+An e-commerce company brings five practical requirements into one sprint: decouple its crashing checkout API from a slow warehouse backend, replace an aging office PBX with a cloud call center, send high-volume order confirmation emails, give overseas contractors secure virtual Windows desktops without shipping laptops, and automate CI/CD releases while tracing slow checkout calls. Every requirement maps to a specific managed AWS service.
+:::
 
-An e-commerce company's order service crashes whenever the warehouse system is slow, because each order waits for the warehouse to reply before confirming to the customer. Customer service wants a cloud call center instead of its old phone system. Marketing needs to send order confirmation emails at scale. Contractors in another country need a Windows desktop with the company's tools, without being sent laptops. The developers want automated builds and a way to see which part of the checkout is slow. The platform team receives all five requests in one sprint planning meeting.
+## Decoupling distributed apps with SQS, SNS, and EventBridge
 
-## What you need to know
+Tightly coupled APIs fail together: when the warehouse backend slows down, the checkout front end times out and loses orders. Decoupling with managed messaging buffers breaks that failure chain:
 
-### Application integration
-
-Decoupling means components talk through a buffer or a broker instead of calling each other directly. If one part slows down or fails, the others keep working.
-
-| Service | Pattern | How it works | Example |
-|---|---|---|---|
-| **Amazon SQS** | **Queue** | A producer sends messages to a queue; a consumer pulls them when ready and deletes them after processing | Orders wait in a queue until the warehouse takes them |
-| **Amazon SNS** | **Publish and subscribe** | A publisher sends one message to a topic; SNS pushes copies to every subscriber (email, SMS, HTTP, SQS, Lambda) | "Order shipped" goes to the customer and to analytics at once |
-| **Amazon EventBridge** | **Event bus** | Events from AWS services, your apps and SaaS partners are matched by rules and routed to targets | When a payment fails, start a Lambda function |
-
-SQS offers **standard queues** with very high throughput and **FIFO queues** that keep order and process each message once. A queue holds messages for a retention period you set, so a slow consumer catches up later instead of losing work.
-
-### Business applications
-
-- **Amazon Connect** is a cloud contact center for voice and chat. You pay for what you use, with no phone hardware. It can use Amazon Lex bots for self-service.
-- **Amazon Simple Email Service (Amazon SES)** sends transactional and marketing email at scale, and can receive email.
-
-### Developer tools
-
-| Service | Role |
-|---|---|
-| **AWS CodeBuild** | Compiles source code, runs tests and produces build artifacts, with no build servers to manage |
-| **AWS CodePipeline** | Automates the release flow from source to build to test to deploy |
-| **AWS CodeDeploy** | Automates deployments to EC2, on-premises servers, Lambda and ECS |
-| **AWS X-Ray** | Traces requests through a distributed application to find slow or failing components |
-
-### End-user computing
-
-- **Amazon WorkSpaces** provides virtual desktops, Windows or Linux, that users reach from almost any device. The data stays in AWS, not on the device.
-- The WorkSpaces family also includes application streaming, which streams single desktop applications to a browser, and **Amazon WorkSpaces Secure Browser**, a managed browser for reaching internal websites and SaaS apps from unmanaged devices.
-
-### Front end, mobile and IoT
-
-- **AWS Amplify** builds, hosts and scales web apps, with a managed Postgres database and user sign-in wired to AWS services.
-- **AWS AppSync** provides managed GraphQL APIs for apps.
-- **AWS IoT Core** connects devices to the cloud, lets them send and receive messages securely, and routes their data to other AWS services.
-
-### Customer enablement
-
-The task statement also lists customer enablement, meaning AWS Support. It is covered in the support lesson.
-
-### Why decoupling matters for reliability
-
-In a tightly coupled design, every call waits for the next component to answer. A slow warehouse makes a slow order service, and a crashed warehouse makes a crashed order service. A queue breaks that chain. The order service only needs the queue to accept the message, and SQS is a managed, highly available service, so the order service keeps working through the warehouse outage. This is the decouple components design principle from the Well-Architected Framework, applied with a managed service instead of custom code.
-
-### How the developer tools fit together
-
-A typical release flow starts when a developer merges code. CodePipeline detects the change in the source repository and starts the pipeline. CodeBuild compiles the code and runs the unit tests. If the tests pass, CodeDeploy or another deploy action rolls the new version out, often to a test stage first and then to production after an approval. X-Ray then shows how the new version behaves under real traffic. Each tool does one job, and together they replace a manual release checklist.
-
-## How it works in practice
-
-The platform team answers the five requests.
-
-```text
-Request                        Service                   Notes
-Order service crashes          Amazon SQS queue          Order service sends, warehouse polls
-Order notifications            Amazon SNS topic          Customer email plus analytics queue
-Cloud call center              Amazon Connect            Lex bot for "where is my order"
-Order confirmation emails      Amazon SES                Verified sending domain
-Contractor desktops            Amazon WorkSpaces         Windows bundle, company tools image
-Builds and slow checkout       CodePipeline, CodeBuild,  Pipeline on every merge;
-                               AWS X-Ray                 traces of checkout requests
+```oca-walkthrough
+{
+  "id": "clf-l-3-8-decoupling-flow",
+  "mode": "flow",
+  "platform": "AWS Application Integration (SQS & SNS)",
+  "title": "Decoupling checkout orders with Amazon SQS and fanning out shipping alerts via Amazon SNS",
+  "caption": "Amazon SQS buffers order messages so a slow warehouse never crashes checkout, while Amazon SNS pushes one shipping event simultaneously to multiple subscribers.",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    { "id": "ord", "role": "Producer", "label": "Checkout Order API" },
+    { "id": "sqs", "role": "Pull Queue", "label": "Amazon SQS" },
+    { "id": "wh", "role": "Consumer", "label": "Warehouse Worker" },
+    { "id": "sns", "role": "Pub/Sub Fan-Out", "label": "Amazon SNS Topic" },
+    { "id": "sub", "role": "Subscribers", "label": "Customer SES + Analytics" }
+  ],
+  "edges": [
+    { "from": "ord", "to": "sqs", "label": "send-message" },
+    { "from": "sqs", "to": "wh", "label": "poll at own pace" },
+    { "from": "wh", "to": "sns", "label": "publish shipped" },
+    { "from": "sns", "to": "sub", "label": "push fan-out" }
+  ],
+  "steps": [
+    {
+      "label": "1. Buffer orders asynchronously (Amazon SQS)",
+      "note": "Checkout drops each order into an Amazon SQS queue (Standard for high throughput or FIFO for exact order & exactly-once processing) and confirms the customer immediately.",
+      "activeNodes": ["ord", "sqs"],
+      "activeEdge": "ord->sqs",
+      "states": { "sqs": "Orders buffered safely" },
+      "badge": "If the warehouse stalls, orders wait safely in SQS instead of crashing checkout"
+    },
+    {
+      "label": "2. Pull and process at sustainable speed (Warehouse Worker)",
+      "note": "Warehouse workers poll SQS, process orders at their own pace, and delete each completed message. No order is dropped even during flash-sale spikes.",
+      "activeNodes": ["sqs", "wh"],
+      "activeEdge": "sqs->wh",
+      "states": { "wh": "Polls & deletes msg" },
+      "badge": "SQS = pull-based queue; SNS = push-based pub/sub"
+    },
+    {
+      "label": "3. Fan out shipping events to multiple consumers (Amazon SNS)",
+      "note": "When shipped, the warehouse publishes once to an Amazon SNS topic, which pushes simultaneously to an Amazon SES email flow and an analytics queue without changing warehouse code.",
+      "activeNodes": ["wh", "sns", "sub"],
+      "activeEdge": "sns->sub",
+      "states": { "sns": "1 publish -> N targets" },
+      "badge": "Use Amazon EventBridge when routing structured events by rules across AWS & SaaS"
+    }
+  ]
+}
 ```
 
-### Decoupling the order service
+## Full service-matcher reference for CLF-C02 Task 3.8
 
-Before, the order service called the warehouse API and waited. Now it writes a message to a queue and confirms the order to the customer at once.
+| Category | AWS Service | Core job & exam keywords |
+|---|---|---|
+| **Messaging & Integration** | **Amazon SQS** | Managed **queue** (pull-based decoupling; **Standard** vs **FIFO** queues) |
+| **Messaging & Integration** | **Amazon SNS** | **Publish/subscribe** push fan-out to topics (SMS, email, HTTP, Lambda, SQS) |
+| **Messaging & Integration** | **Amazon EventBridge** | Serverless **event bus** matching AWS, custom, and **SaaS partner events** via rules |
+| **Business Applications** | **Amazon Connect** | Pay-as-you-go cloud **contact center** (voice & chat; integrates with Amazon Lex) |
+| **Business Applications** | **Amazon SES** | High-volume transactional and marketing **email** sending/receiving |
+| **Developer CI/CD & Tracing** | **AWS CodeBuild** | Serverless build & test runner (compiles code and runs unit tests) |
+| **Developer CI/CD & Tracing** | **AWS CodePipeline** | Orchestrates end-to-end release stages (source -> build -> test -> deploy) |
+| **Developer CI/CD & Tracing** | **AWS CodeDeploy** | Automates app deployments to EC2, on-premises, Lambda, and ECS |
+| **Developer CI/CD & Tracing** | **AWS X-Ray** | Distributed **request tracing** to pinpoint slow/failing microservice calls |
+| **End-User Computing** | **Amazon WorkSpaces** | Managed **virtual Windows/Linux desktops** keeping data in AWS |
+| **End-User Computing** | **Amazon WorkSpaces Secure Browser** | Managed secure browser for accessing internal web/SaaS apps from unmanaged devices |
+| **Web, Mobile & IoT** | **AWS Amplify** | Builds, hosts, and scales full-stack web apps (with managed Postgres & auth) |
+| **Web, Mobile & IoT** | **AWS AppSync** | Managed serverless **GraphQL** APIs |
+| **Web, Mobile & IoT** | **AWS IoT Core** | Securely connects millions of **IoT devices** to AWS services |
 
-```text
-aws sqs send-message --queue-url https://sqs.eu-west-1.amazonaws.com/111122223333/orders --message-body '{"order":"A-1042","items":3}'
+```bash
+# Enqueue an order asynchronously in Amazon SQS
+aws sqs send-message \
+  --queue-url https://sqs.eu-west-1.amazonaws.com/111122223333/orders \
+  --message-body '{"order":"A-1042","items":3}'
 ```
 
-The warehouse worker polls the queue, processes each order and deletes the message:
+:::predict Predict before checking: developers need to trace **which microservice step** is causing 80% of checkout latency, AND need to route payment-failure events from an external SaaS provider into an AWS Lambda handler using pattern-matching rules. Name both exact AWS services.
+**1. AWS X-Ray** (distributed tracing and service maps to diagnose slow requests). **2. Amazon EventBridge** (serverless event bus routing AWS, custom, and SaaS partner events by rules).
+:::
 
-```text
-aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/111122223333/orders --wait-time-seconds 20
-```
+:::warning Common integration and developer-tool mix-ups
+- **Using SNS when a slow consumer needs buffered pull-based storage**: SNS pushes immediately; **SQS** stores messages safely until the consumer pulls them.
+- **Confusing CodeBuild, CodePipeline, and X-Ray**: **CodeBuild** compiles/tests; **CodePipeline** orchestrates release stages; **X-Ray** traces live distributed requests.
+- **Picking full WorkSpaces when contractors only need internal web apps**: **Amazon WorkSpaces Secure Browser** provides a managed browser without full desktop VMs.
+:::
 
-If the warehouse is slow, messages wait in the queue. The order service no longer crashes, and no order is lost.
-
-### Fan-out with SNS
-
-When an order ships, the warehouse publishes one message to an SNS topic. The topic has two subscribers: an email endpoint for the customer and an SQS queue for analytics. One publish, two deliveries, and adding a third subscriber later needs no code change in the warehouse.
-
-### Finding the slow checkout step
-
-The developers turn on X-Ray tracing for the checkout API and its Lambda functions. The X-Ray service map shows that 80 percent of checkout time is spent waiting on a tax calculation call, which the team caches.
-
-## Common pitfalls
-
-- **Using SNS when a consumer must process every message at its own pace.** SNS pushes; SQS stores until the consumer pulls.
-- **Using SQS to send one message to many receivers.** Use SNS fan-out to several queues or endpoints.
-- **Confusing EventBridge with SQS.** EventBridge routes events by rules to targets; SQS buffers messages for a consumer.
-- **Picking WorkSpaces when users need only one application or a browser.** Application streaming or WorkSpaces Secure Browser may fit better.
-- **Thinking X-Ray builds code.** X-Ray traces requests; CodeBuild builds and CodePipeline orchestrates releases.
-
-## Exam focus
-
-- Choose SQS, SNS or EventBridge for decoupling, fan-out or event routing.
-- Recognize Amazon Connect for contact centers and Amazon SES for email.
-- Match CodeBuild, CodePipeline, CodeDeploy and X-Ray to their roles.
-- Identify WorkSpaces and WorkSpaces Secure Browser for end-user computing.
-- Know AWS Amplify for hosting and scaling web apps with a managed database and sign-in, and AWS IoT Core for connecting devices.
-
-## Summary
-
-- SQS queues messages so components work at their own pace; SNS pushes one message to many subscribers.
-- EventBridge routes events from AWS, your apps and SaaS partners by rules.
-- Amazon Connect is a cloud contact center; Amazon SES sends email at scale.
-- CodeBuild builds, CodePipeline automates releases, X-Ray traces requests.
-- WorkSpaces gives virtual desktops; Amplify builds and hosts web apps; IoT Core connects devices.
+:::exam-lens CLF-C02 Domain 3 (clf-3.8) checkpoints
+- Separate **SQS** (pull queue, Standard/FIFO), **SNS** (pub/sub push fan-out), and **EventBridge** (rule-based event bus including SaaS events).
+- Match fast: **Connect** (cloud contact center), **SES** (email), **CodeBuild** (compile/test), **CodePipeline** (CI/CD orchestrator), **CodeDeploy** (deploy), **X-Ray** (distributed tracing), **WorkSpaces / WorkSpaces Secure Browser** (virtual desktops / secure browser), **Amplify** (web hosting), **AppSync** (GraphQL), **IoT Core** (connected devices).
+:::
