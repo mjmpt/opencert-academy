@@ -24,17 +24,33 @@ sources:
     title: "Committed use discounts"
     checked: 2026-11-24
     expect: ["committed use"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/compute/regions/describe
+    title: "gcloud compute regions describe reference"
+    checked: 2026-11-24
+    expect: ["describe a Compute Engine region"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/container/node-pools/describe
+    title: "gcloud container node-pools describe reference"
+    checked: 2026-11-24
+    expect: ["describe an existing node pool"]
+  - url: https://cloud.google.com/compute/quotas-limits
+    title: "Compute Engine quotas and limits"
+    checked: 2026-11-24
+    expect: ["regional quota"]
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler
+    title: "About GKE cluster autoscaling"
+    checked: 2026-11-24
+    expect: ["minimum and maximum number of nodes per zone"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Batch rendering farm cuts spend 65% using Spot VMs and MIGs
 A video game studio runs game servers on Compute Engine. Player numbers swing from 10,000 at night to 400,000 during evening peaks and new releases. Servers are built by hand from a "golden" VM that nobody has updated in a year, patching is done manually, and a release day last month failed because there were no VMs of the required type left in the zone. The architect must design compute provisioning that scales reliably, costs less, and keeps machines patched.
+:::
 
-## What you need to know
+## Provision Compute Engine, Spot VMs, templates, and autoscaling MIGs
 
 ### Instance templates and managed instance groups
 
@@ -77,7 +93,67 @@ In GKE Standard, node pools define machine types (including Spot node pools), au
 
 Provisioning is not a one-time choice. After a few weeks of real load, look at **machine type recommendations** (from the Recommender, based on actual CPU and memory use) and **idle VM recommendations**, then adjust templates and roll them out through the MIG. Combine this with the committed use discount review, so commitments track the right-sized baseline rather than the original guess.
 
-## How it works in practice
+For a capacity ticket, query the exact project and region named in the change. Regional CPU quota is a project limit, not a promise that a VM shape is available in every zone. A GKE node-pool description gives its configured machine type and autoscaling bounds. The `minNodeCount` and `maxNodeCount` values are per zone; `totalMinNodeCount` and `totalMaxNodeCount` are pool-wide limits across zones. If the pool reaches its maximum, raising that bound still does not reserve underlying Spot or standard VM capacity.
+
+```oca-lab
+{
+  "id": "pca-l-2-3-compute-terminal",
+  "type": "terminal",
+  "title": "Inspect regional VM quota and GKE node-pool limits",
+  "prompt": "Audit capacity in the named project and locations. Use read-only commands and do not infer zonal placement capacity from quota headroom.",
+  "trademark": "Simulated browser lab aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud, gcloud, Compute Engine and Google Kubernetes Engine are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "cwd": "/home/architect",
+  "tasks": [
+    {
+      "id": "vms",
+      "prompt": "A release review needs 24 more vCPUs in europe-west1. Inspect that project's regional CPU quota and calculate its unused amount.",
+      "hint": "gcloud compute regions describe europe-west1 --project=studio-prod-01 --flatten=\"quotas[]\" --format=\"table(quotas.metric,quotas.usage,quotas.limit)\"",
+      "accept": [
+        "^gcloud compute regions describe europe-west1 --project=studio-prod-01 --flatten=\"quotas\\[\\]\" --format=\"table\\(quotas\\.metric,quotas\\.usage,quotas\\.limit\\)\"$"
+      ],
+      "success": "CPUS usage is 72 of 96, leaving 24 vCPUs of regional quota. This is a quota check, not a reservation or proof that a particular zone can place the VM.",
+      "output": "METRIC            USAGE   LIMIT\nCPUS              72.0    96.0\nDISKS_TOTAL_GB    4096.0  8192.0\nIN_USE_ADDRESSES  18.0    100.0",
+      "diagnostics": [
+        {
+          "match": "^gcloud compute regions describe europe-west1 --project=studio-prod-01 --format=.*$",
+          "why": "The unflattened output is harder to compare. Show each regional quota metric with its usage and limit before deciding whether the CPU quota is the blocker."
+        },
+        {
+          "match": "^gcloud compute regions describe us-central1 .*$",
+          "why": "This ticket is for europe-west1. A quota result from another region cannot answer it."
+        }
+      ]
+    },
+    {
+      "id": "gke",
+      "prompt": "The same review asks whether the GKE Spot pool can scale above its current size. Inspect the node-pool machine type, autoscaling bounds, and locations in the named regional cluster.",
+      "hint": "gcloud container node-pools describe spot-workers --cluster=games-prod --location=us-central1 --project=studio-prod-01 --format=\"yaml(name,status,config.machineType,autoscaling,locations)\"",
+      "accept": [
+        "^gcloud container node-pools describe spot-workers --cluster=games-prod --location=us-central1 --project=studio-prod-01 --format=\"yaml\\(name,status,config\\.machineType,autoscaling,locations\\)\"$"
+      ],
+      "success": "The pool is configured for e2-standard-8. minNodeCount: 3 and maxNodeCount: 30 are per-zone limits, so they apply separately to each listed zone. GKE's totalMinNodeCount and totalMaxNodeCount fields express pool-wide bounds across zones instead. These settings describe pool policy; they do not reserve VM capacity in those zones.",
+      "output": "autoscaling:\n  enabled: true\n  maxNodeCount: 30\n  minNodeCount: 3\nconfig:\n  machineType: e2-standard-8\nlocations:\n- us-central1-a\n- us-central1-b\n- us-central1-f\nname: spot-workers\nstatus: RUNNING",
+      "diagnostics": [
+        {
+          "match": "^gcloud container node-pools describe spot-workers --cluster=games-prod --location=us-east1 .*$",
+          "why": "The cluster in this case is regional in us-central1. Set the location to the cluster's actual control-plane region."
+        },
+        {
+          "match": "^gcloud container node-pools list .*$",
+          "why": "A pool list can identify names, but it does not show the selected pool's machine type and autoscaling bounds. Describe the named pool."
+        }
+      ]
+    }
+  ],
+  "promptText": "capacity-ops$",
+  "hostTitle": "gcloud Compute and GKE capacity lab",
+  "envBadge": "Google Cloud CLI simulation",
+  "welcome": "Simulated Cloud Shell. Inspect regional quota and GKE policy before making a capacity promise.",
+  "helpText": "Use Hint for the supported command. The displayed project and output are simulated."
+}
+```
+
+## Handle preemption gracefully with checkpointing and multi-zone groups
 
 The studio's design:
 
@@ -126,8 +202,13 @@ On the next release day, reserved capacity is available, Spot instances absorb c
 
 Spot VMs receive a short preemption notice. Use a shutdown script or the termination notice in metadata to drain connections, save state and deregister from matchmaking, and design the service so that losing any one instance is routine. Monitor preemption rates per zone and machine type, and spread Spot capacity across several machine types and zones to reduce the chance of losing much capacity at once.
 
-## Common pitfalls
+Store startup scripts in version control, avoid storing unique state on ephemeral boot disks, and use regional Managed Instance Groups for automatic zonal healing.
 
+:::predict What workload characteristic makes Spot VMs a poor fit without fault-tolerant redesign?
+Stateful, single-instance databases or latency-critical services cannot tolerate sudden 30-second preemption notices.
+:::
+
+:::warning Avoid running pet servers with manual SSH edits instead of instance templates
 - **Hand-built golden VMs.** They drift and go unpatched. Build images in a pipeline.
 - **Spot capacity for stateful or critical workloads.** Interruptions cause outages. Use Spot only where interruption is handled.
 - **No reservations for known peak events.** Capacity can run out in a zone. Reserve ahead.
@@ -136,19 +217,20 @@ Spot VMs receive a short preemption notice. Use a shutdown script or the termina
 - **Infrastructure changed in the console.** It drifts from code. Make Terraform the source of truth.
 
 - **One machine type for every Spot group.** A shortage in that type removes all capacity. Use several types.
+:::
 
-## Exam focus
-
+:::exam-lens Configure instance templates, autoscaling, and cost-effective VM classes
 - Provision with instance templates, managed instance groups, autoscaling, autohealing and rolling updates.
 - Choose standard, Spot, committed use and reservations for different parts of a workload.
 - Manage patches with VM Manager and image pipelines.
 - Orchestrate infrastructure with Terraform or Infrastructure Manager.
 - Configure GKE node pools, Spot nodes and disruption budgets.
 
-## Summary
+Key takeaways:
 
 - Templates and MIGs make fleets consistent, scalable and self-healing.
 - Mix capacity types: commitments for baseline, standard for reliable peak, Spot for interruptible work, reservations for guaranteed events.
 - Patch through image pipelines and VM Manager.
 - Terraform keeps infrastructure declarative and reviewable.
 - Design Spot workloads to handle preemption as normal.
+:::

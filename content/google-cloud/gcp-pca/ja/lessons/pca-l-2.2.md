@@ -1,16 +1,40 @@
 ---
 id: pca-l-2.2
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.2]
 lang: ja
 title: "ストレージシステムの構成: 容量の割り当て、アクセス、転送、ライフサイクル"
 summary: "容量、性能、アクセス制御、データ転送、保持、ライフサイクルのために、Cloud Storage、Persistent Disk、Filestore、データベースを構成する方法を説明します。均一なバケットレベルのアクセス、署名付きURL、Storage Transfer Service、ライフサイクルルールを扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/storage/docs/lifecycle
+    title: "Object Lifecycle Management (Cloud Storage)"
+    checked: 2026-11-24
+    expect: ["lifecycle"]
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Cloud Storage storage classes"
+    checked: 2026-11-24
+    expect: ["nearline", "coldline"]
+  - url: https://cloud.google.com/filestore/docs/overview
+    title: "Filestore overview"
+    checked: 2026-11-24
+    expect: ["filestore"]
+  - url: https://cloud.google.com/sql/docs/introduction
+    title: "Cloud SQL overview"
+    checked: 2026-11-24
+    expect: ["cloud sql"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief Cloud Storageライフサイクルルール導入でアーカイブ費用が大幅減
 ゲノム研究所は、毎週40 TBのシーケンシングデータを生成します。生のファイルは数日以内に処理しなければならず、再現性のために3年間保持し、その後はプロジェクトが長期保持を指定しない限り削除します。提携先の大学の研究者は、特定のデータセットへの一時的なアクセスが必要です。解析のクラスタには共有のPOSIXファイルシステムが必要で、検体を追跡するデータベースは研究室の成長とともに大きくなる必要があります。アーキテクトは、性能、アクセス、転送、保持の要件を、妥当なコストで満たすストレージを構成しなければなりません。
+:::
 
-## 押さえておくべきこと
+## ストレージクラス、均一IAM、転送、ライフサイクルを設定する
 
 ### Cloud Storageの構成
 
@@ -53,7 +77,7 @@ summary: "容量、性能、アクセス制御、データ転送、保持、ラ�
 
 ロケーションの選択は、4つの要因のバランスをとります。**レイテンシ**は、データを、それを読むコンピュートと同じリージョンに置くことを優先します。**可用性**は、1つのリージョンに問題が起きてもデータを利用可能に保つデュアルリージョンやマルチリージョンを優先します。**所在地**は、特定の国やリージョンを要求することがあり、他の国にまたがるマルチリージョンを除外します。**コスト**はロケーションによって異なります。マルチリージョンのストレージはギガバイトあたりの料金が高く、別のリージョンや大陸からデータを読むとネットワークの料金が加わります。各バケットのロケーションを決めた要因を書き留めておいてください。後で混乱を生む、よくある原因だからです。
 
-## 実際の仕組み
+## 保持期間、バージョニング、マルチリージョン耐久性を制御する
 
 研究所の構成は次のとおりです。
 
@@ -94,8 +118,13 @@ gcloud storage sign-url gs://seq-raw-ew4/project-17/run-0412.bam \
 
 署名付きURLは、Googleのアイデンティティを持たない人にとって便利ですが、ベアラートークンです。リンクを持つ人は、期限切れまでそれを使えます。可能な場合は、既知のIDへのIAMの付与を優先し、署名付きURLの有効期間は短くし、作成を記録してください。
 
-## よくある落とし穴
+新規バケットではUniform Bucket-Level Accessを有効化し、レガシーACLとの競合を防いでください。
 
+:::predict 年1回未満しかアクセスしないデータで保存単価が最も低いCloud Storageクラスはどれですか。
+Archiveストレージが最小の保管単価を提供し、取得時や早期削除時の料金とバランスを取ります。
+:::
+
+:::warning 頻繁に読むホットデータをColdlineやArchive層へ置かない
 - **データをArchiveへ移し、そのあとで頻繁に読み出すライフサイクルのルール。** 取得の料金と最低保存期間が積み重なります。クラスを実際のアクセスに合わせてください。
 - **何千ものオブジェクトに細かいACLを設定すること。** 監査が難しくなります。均一なバケットレベルのアクセスを使ってください。
 - **長く有効な署名付きURL。** それらはパスワードのように働きます。短くし、IAMを優先してください。
@@ -103,19 +132,20 @@ gcloud storage sign-url gs://seq-raw-ew4/project-17/run-0412.bam \
 - **転送時間を過小評価すること。** 計算し、必要な場合はTransfer Applianceを選んでください。
 - **データベースのストレージを固定すること。** ストレージの自動増量を有効にするか、容量を計画してください。
 - **各バケットの担当者がいないこと。** 所有者のいないバケットは、データと費用を永遠に残します。担当者と目的をラベルで付け、定期的にレビューしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens ストレージクラス、自動移行、アクセス均一性を最適化する
 - Cloud Storageのロケーション、クラス、Autoclass、均一なアクセス、CMEK、保護の機能を構成する。
 - 最低保存期間を考慮してライフサイクルのルールを書く。
 - 性能のために、Persistent Disk、Hyperdisk、Filestoreの構成を選ぶ。
 - 転送のツールを選ぶ。Storage Transfer Service、Transfer Appliance、gcloud storage。
 - データの成長、保持、配置を計画する。
 
-## まとめ
+主なポイント:
 
 - 適切なロケーション、クラス、アクセスモデル、暗号化でバケットを構成する。
 - ライフサイクルのルールは、データを自動的に移動し削除する。最低保存期間に注意する。
 - Persistent Disk、Hyperdisk、Filestoreは、VMと共有ファイルのニーズに応える。
 - 転送のツールは、量、帯域幅、期限によって決まる。
 - データはコンピュートの近くに置き、成長を計画する。
+:::

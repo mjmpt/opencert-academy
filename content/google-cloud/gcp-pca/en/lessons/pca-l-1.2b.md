@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Architecture review aligns workloads with Well-Architected pillars
 A media startup's platform team runs a design review every two weeks. Their reviews have become arguments: one engineer pushes for cost savings, another for more redundancy, a third for "the newest service". The new head of architecture introduces a rule: every design is checked against the Google Cloud Well-Architected Framework, and every disagreement is resolved by pointing to a requirement and a pillar. The team also wants to know whether Gemini Cloud Assist can speed up design and troubleshooting work.
+:::
 
-## What you need to know
+## Apply the Google Cloud Well-Architected Framework and flexibility
 
 ### The six pillars
 
@@ -75,7 +75,14 @@ Gemini Cloud Assist is an AI assistant for Google Cloud that helps design, deplo
 
 Some pairs of pillars conflict often. Reliability against cost: a second region roughly doubles infrastructure cost, so it must be justified by the RTO and RPO. Performance against cost: larger caches and more instances lower latency but cost more; set latency targets so you stop at "fast enough". Security against operational excellence: strict controls add steps for engineers, which automation and well-designed roles can offset. Sustainability and cost usually align: idle resources waste both. In a design review, name the pillars in tension, the requirement that resolves the tension, and the residual risk the business accepts, so the decision can be revisited when requirements change.
 
-## How it works in practice
+
+### Worked decision: keep the recovery path proportional to the job
+
+For the transcoding pipeline, set a 15-minute completion target and test a batch at three times the expected volume, as the review table proposes. The work is asynchronous and can resume from checkpoints, so a failed chunk can be retried without losing the whole video. If the single-region test meets the target during an ordinary zone failure, a second always-on region may add cost without improving the stated requirement. Keep the source in a durable bucket and test the recovery procedure before deciding. If the failure exercise misses 15 minutes, compare a warm recovery path with the measured delay and monthly cost, then record which requirement justifies it.
+
+This decision records the tension between reliability, performance and cost instead of declaring one pillar the winner. The [Well-Architected Framework](https://cloud.google.com/architecture/framework) recommends applying its pillars and cross-pillar perspectives to workload requirements. Capture the target, test load, recovery result, cost estimate, owner and review date so the team can revisit the choice when volume or service objectives change.
+
+## Balance reliability, security, cost, and sustainability
 
 The startup's review template now has one section per pillar. For the new video transcoding pipeline, the review notes:
 
@@ -109,8 +116,13 @@ resource "google_compute_instance_template" "transcoder" {
 
 During the review, an engineer asks Gemini Cloud Assist to summarize why last week's jobs slowed down; it points to quota exhaustion for GPUs in one zone, which the team confirms in Cloud Monitoring and fixes by spreading across zones.
 
-## Common pitfalls
+Use Gemini Cloud Assist as an accelerator for summarizing configurations and proposing IAM or networking checks, while requiring human architect review before approving production changes.
 
+:::predict What is the main advantage of running structured Well-Architected reviews during design rather than after launch?
+Early reviews catch tight coupling, single-region risks, and missing governance controls when redesign costs are lowest.
+:::
+
+:::warning Avoid treating Well-Architected checklists as one-time paperwork
 - **Treating the framework as a one-time checklist.** Revisit it when requirements or scale change.
 - **Optimizing one pillar alone.** Maximum reliability or minimum cost in isolation usually harms other pillars.
 - **Hard-coding regions, sizes and endpoints.** It makes change slow. Parameterize with infrastructure as code.
@@ -118,18 +130,19 @@ During the review, an engineer asks Gemini Cloud Assist to summarize why last we
 - **Accepting AI-generated designs without review.** Check them against requirements, security and cost like any proposal.
 - **Ignoring sustainability.** It is a pillar, and idle resources waste both carbon and money.
 - **Choosing the newest service because it is new.** New services may lack regions, features or team skills. Choose from the requirements and record why a newer option was or was not picked.
+:::
 
-## Exam focus
-
+:::exam-lens Weigh pillar trade-offs using Google Cloud design guidance
 - Name the six Well-Architected Framework pillars and apply them to design decisions.
 - Balance pillars according to stated requirements.
 - Keep designs flexible with managed services, loose coupling, containers and infrastructure as code.
 - Know what Gemini Cloud Assist helps with and that its output needs review.
 
-## Summary
+Key takeaways:
 
 - Six pillars: operational excellence, security, reliability, cost, performance and sustainability.
 - Requirements decide how to balance the pillars.
 - Flexible designs use managed services, loose coupling and infrastructure as code.
 - Sustainability choices often reduce cost too.
 - Gemini Cloud Assist helps design and troubleshoot; architects verify its suggestions.
+:::

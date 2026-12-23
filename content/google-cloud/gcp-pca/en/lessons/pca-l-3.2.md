@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief European expansion enforces strict data residency and compliance
 An education technology company sells a learning app to schools in the European Union and the United States. It stores children's progress data, teachers' accounts, and payments from parents for premium features. A school district's procurement questionnaire asks where data is stored, who can access it, whether the provider is certified, how children's data is protected, and how card payments are handled. The CTO asks the architect for a design that answers these questions with evidence rather than promises.
+:::
 
-## What you need to know
+## Map regulatory mandates, data residency, and IAM guardrails
 
 ### Regulations and what they ask for
 
@@ -71,7 +71,70 @@ Auditors want evidence: architecture diagrams, policy definitions (organization 
 
 Compliance controls are easier to apply when every dataset carries a classification. A simple scheme with four levels (public, internal, confidential, restricted) is enough for most companies. Record the classification as a label or tag on projects, buckets and datasets, let Sensitive Data Protection discovery confirm it, and attach controls to each level: restricted data requires CMEK, a VPC Service Controls perimeter, Data Access logs and a named owner; internal data requires only standard IAM and default encryption. New systems then inherit the right controls from the classification instead of from individual negotiations with the compliance team.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "pca-l-3-2-compliance-policy",
+  "type": "policy",
+  "evaluation": "deny-overrides",
+  "title": "Compliance least-privilege check (deny-overrides)",
+  "prompt": "Permit auditors read-only access to logs while explicitly denying deletion of audit logs and raw PII access.",
+  "trademark": "Simulated browser lab aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud and gcloud are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "rules": [
+    {
+      "id": "allow-audit-read",
+      "effect": "ALLOW",
+      "subject": "ext_auditor",
+      "action": "logging:Read",
+      "resource": "org/audit-sink",
+      "enabled": true
+    },
+    {
+      "id": "deny-log-delete",
+      "effect": "DENY",
+      "subject": "*",
+      "action": "logging:Delete",
+      "resource": "org/audit-sink",
+      "enabled": false
+    },
+    {
+      "id": "deny-pii-read",
+      "effect": "DENY",
+      "subject": "ext_auditor",
+      "action": "data:ReadPII",
+      "resource": "prod/customers",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "ext_auditor reads immutable logs in org/audit-sink",
+      "subject": "ext_auditor",
+      "action": "logging:Read",
+      "resource": "org/audit-sink",
+      "expect": "ALLOW",
+      "explain": "Read-only evidence access stays allowed."
+    },
+    {
+      "label": "Any principal attempts to delete org/audit-sink logs",
+      "subject": "ext_auditor",
+      "action": "logging:Delete",
+      "resource": "org/audit-sink",
+      "expect": "DENY",
+      "explain": "Enable deny-log-delete to preserve tamper-evident audit records."
+    },
+    {
+      "label": "ext_auditor attempts raw PII read on prod/customers",
+      "subject": "ext_auditor",
+      "action": "data:ReadPII",
+      "resource": "prod/customers",
+      "expect": "DENY",
+      "explain": "Enable deny-pii-read to enforce least privilege."
+    }
+  ]
+}
+```
+
+## Enforce organizational constraints automatically across all projects
 
 The architect's compliance design:
 
@@ -95,26 +158,32 @@ The procurement questionnaire is answered with references to this evidence pack.
 
 Privacy laws give people rights to access, correct and delete their data. Design for them: keep an inventory of where each person's data lives (databases, analytics tables, logs, backups), build a request workflow that finds and exports or deletes it within the legal deadline, and record each request. Backups are usually handled by retention expiry rather than editing, which the privacy notice should explain.
 
-## Common pitfalls
+Maintain an up-to-date mapping matrix tying each regulatory article to specific Org Policies, CMEK regions, audit log sinks, and retention locks.
 
+:::predict Which Google Cloud feature restricts resource creation to approved geographic regions automatically?
+Organization Policy constraints (`constraints/gcp.resourceLocations`) enforce approved regions across folders and projects regardless of individual IAM edits.
+:::
+
+:::warning Avoid relying on manual review alone to enforce residency boundaries
 - **Treating Google's certifications as your compliance.** They cover the provider; your configuration and processes need their own controls.
 - **Data residency by convention only.** Engineers create resources in the wrong region. Enforce with organization policies or Assured Workloads.
 - **Handling card numbers in your own systems.** It expands PCI DSS scope. Use tokenization and hosted payment fields.
 - **Collecting more personal data than needed.** It increases risk and obligations. Minimize.
 - **No deletion process.** Privacy rights cannot be honored. Build and test deletion.
 - **No evidence trail.** Auditors cannot verify controls. Keep policies in code and logs retained.
+:::
 
-## Exam focus
-
+:::exam-lens Translate legal and compliance rules into preventive cloud controls
 - Translate health, children's privacy, data privacy and sovereignty requirements into technical controls.
 - Use organization policies, Assured Workloads, CMEK and EKM for residency and sovereignty.
 - Minimize scope for payment card data and protect PII with Sensitive Data Protection.
 - Explain shared responsibility and the use of provider certifications in audits.
 
-## Summary
+Key takeaways:
 
 - Legal teams decide what applies; architects implement controls and evidence.
 - Shared responsibility: Google secures the platform; you secure your use of it.
 - Residency and sovereignty are enforced with location policies, Assured Workloads and key control.
 - Minimize sensitive data, tokenize payments and protect PII.
 - Keep evidence repeatable with policy and infrastructure as code.
+:::

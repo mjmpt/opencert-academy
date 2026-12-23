@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Regional database failure drills validate backup and restore targets
 A logistics software company hosts its route-planning SaaS on Google Cloud in `europe-west3`. A customer contract now requires an RPO of 15 minutes and an RTO of 4 hours for a regional disaster, and protection against accidental deletion or ransomware for 35 days. Today the company relies on Cloud SQL high availability and "the cloud does backups". An auditor asks to see the restore test results. There are none. The architect must design a recovery strategy and show it works.
+:::
 
-## What you need to know
+## Design backups, replication, and disaster recovery for RPO and RTO
 
 ### RTO, RPO and the cost curve
 
@@ -77,7 +77,55 @@ A DR plan without a restore test is a hypothesis. Schedule regular tests: restor
 
 A runbook turns the design into steps someone can follow at 03:00 under stress. It names who declares a disaster, the order of recovery (identity and networking first, then data, then applications, then DNS), the exact commands or pipeline jobs, the checks after each step, the communication plan for customers and the way back once the primary region recovers. Store it where it is reachable when the primary region and the usual tools are not, and update it after every test.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "pca-l-1-2c-dr-strategy",
+  "type": "branch",
+  "title": "Choose a DR architecture matching RTO and RPO",
+  "prompt": "A hospital platform requires RTO under 5 minutes and near-zero RPO during a regional outage.",
+  "trademark": "Simulated browser lab aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud and gcloud are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "start": "tier",
+  "nodes": {
+    "tier": {
+      "prompt": "Which recovery pattern should the team test first against a 5-minute RTO and near-zero RPO?",
+      "choices": [
+        {
+          "label": "Active-active across regions with automated traffic failover and replication",
+          "next": "test",
+          "verdict": "best",
+          "outcome": "Recovery can fit the target if traffic shifts in time and the replica is sufficiently current",
+          "explain": "Measure end-to-end recovery and data loss in a drill. Continuous replication can still lag."
+        },
+        {
+          "label": "Cold backups restored manually from Archive storage",
+          "verdict": "avoid",
+          "outcome": "Manual provisioning, restore, verification and traffic cutover are unlikely to fit five minutes",
+          "explain": "Cloud Storage Archive is online. The issue here is the time to restore the application from backup."
+        }
+      ]
+    },
+    "test": {
+      "prompt": "What proves the DR architecture actually meets the SLA?",
+      "choices": [
+        {
+          "label": "Automated, scheduled failover drills measuring real recovery time and data currency",
+          "verdict": "best",
+          "outcome": "Verified evidence confirms RTO and RPO compliance",
+          "explain": "Untested DR plans frequently fail during real disasters."
+        },
+        {
+          "label": "Rely solely on the written architecture diagram",
+          "verdict": "avoid",
+          "outcome": "Hidden quota or IAM gaps surface only during outages",
+          "explain": "Regular drills are essential to validate recovery."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Verify failover procedures through automated recovery tests
 
 The architect's design for the route-planning SaaS:
 
@@ -100,8 +148,13 @@ gcloud sql instances clone routes-db routes-db-restore \
 
 The first DR test: replica promoted and GKE cluster created from Terraform in 2 hours 10 minutes, data loss 3 minutes. The auditor receives the test report.
 
-## Common pitfalls
+Replicating a bad DELETE statement propagates corruption instantly to replicas. Pair continuous replication with scheduled point-in-time backups stored in separate projects with restricted IAM.
 
+:::predict Which storage protection mechanism guards against accidental bucket deletions and ransomware overwrites?
+Object Versioning paired with retention policies (Bucket Lock) and immutable backups prevents silent deletion or unauthorized tampering.
+:::
+
+:::warning Avoid assuming synchronous replication eliminates logical data corruption
 - **Calling high availability a DR plan.** Cloud SQL HA protects against a zone failure, not a regional disaster or data corruption.
 - **Backups in the same project and region as production.** An attacker or a regional event can remove both. Separate them.
 - **Replication as backup.** Deletions and corruption replicate. Keep point-in-time and retained backups.
@@ -110,18 +163,19 @@ The first DR test: replica promoted and GKE cluster created from Terraform in 2 
 - **One RTO for all applications.** Over-spending on minor systems, under-protecting critical ones. Set targets per application.
 
 - **Forgetting dependencies outside the application.** Identity providers, DNS, secrets, container images and CI pipelines must also be available in the DR region. List them and include them in the test.
+:::
 
-## Exam focus
-
+:::exam-lens Select cold, warm, or hot DR patterns matching business SLAs
 - Translate RTO and RPO into cold, warm or hot DR patterns.
 - Choose backup and recovery features for Compute Engine, Cloud SQL, Spanner, BigQuery and Cloud Storage.
 - Distinguish replication (availability) from backup (recovery from logical errors).
 - Recommend protections against deletion and ransomware, and regular DR testing.
 
-## Summary
+Key takeaways:
 
 - RTO and RPO per application decide the DR pattern and its cost.
 - Snapshots, machine images and Backup and DR Service protect compute; database backups and replicas protect data.
 - Dual-region storage, versioning, soft delete and retention protect objects.
 - Keep backups separate from production and protected from deletion.
 - Test restores and record real recovery times.
+:::

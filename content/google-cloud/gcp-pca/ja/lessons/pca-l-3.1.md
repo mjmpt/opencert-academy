@@ -1,16 +1,40 @@
 ---
 id: pca-l-3.1
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.1]
 lang: ja
 title: "セキュリティの設計: IAM、リソース階層、職務の分離"
 summary: "Google Cloudでの ID とアクセスの設計方法です。組織、フォルダ、プロジェクト、IAMロールとポリシー、グループ、サービスアカウントと最小権限、拒否ポリシー、組織のポリシー、職務の分離を扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/iam/docs/overview
+    title: "IAM overview"
+    checked: 2026-11-24
+    expect: ["iam"]
+  - url: https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+    title: "Resource hierarchy"
+    checked: 2026-11-24
+    expect: ["resource hierarchy"]
+  - url: https://cloud.google.com/resource-manager/docs/organization-policy/overview
+    title: "Organization Policy Service overview"
+    checked: 2026-11-24
+    expect: ["organization policy"]
+  - url: https://cloud.google.com/architecture/framework/security
+    title: "Well-Architected Framework: security pillar"
+    checked: 2026-11-24
+    expect: ["security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief IAM監査で本番プロジェクトのプリミティブOwner権限を廃止
 ある フィンテック企業は、2年の間に従業員が10人から300人に増えました。Google Cloudの組織には、場当たり的に作られた180のプロジェクトがあります。「より速く動くため」に、多くのエンジニアが本番プロジェクトのOwnerロールを持っています。サービスアカウントは複数のアプリケーションで共有されています。監査人は、同じ人物が決済コードを変更し、そのリリースを承認できることを発見しました。新しいCISOは、アーキテクトに対し、拡張性があり、最小権限に従い、職務の分離を強制できるように ID とアクセスを再設計するよう求めています。
+:::
 
-## 押さえておくべきこと
+## リソース階層、IAMポリシー、職務分離を設計する
 
 ### リソース階層
 
@@ -52,17 +76,80 @@ Google Cloudのリソースは階層の中にあります。最上位が**組織
 
 よく使われるパターンは2つあります。**環境を最初に**(本番と非本番を最上位に置き、その下に事業部門を置く)は、本番全体に厳しいポリシーを一度に適用しやすくします。**事業部門を最初に**(小売、決済などを最上位に置き、その下に環境を置く)は、部門ごとにルールや予算がまったく異なる企業に向いています。多くの組織では、浅い構造を組み合わせます。共有サービス、セキュリティ、サンドボックスのための数個の最上位フォルダを作り、事業部門の中に環境のフォルダを置きます。どちらを選ぶ場合でも、階層は浅く(3〜4段階)保ち、フォルダには一貫した名前を付け、プロジェクト作成を自動化してください。そうすれば、すべてのプロジェクトが正しい場所に作られ、所有者、コストセンター、データ分類のラベルが付きます。
 
-## 実際の仕組み
+```oca-walkthrough
+{
+  "id": "pca-l-3-1-org-hierarchy",
+  "mode": "flow",
+  "platform": "Cloud Resource Manager",
+  "title": "階層全体にわたるIAMおよび組織ポリシー継承",
+  "caption": "上位ノードで設定したポリシーは下位へ継承され統制を簡素化します。",
+  "trademark": "Google Cloud Professional Cloud Architect 試験ガイドに基づく構成図解です。Google Cloud、BigQuery、GKE、Cloud Run、Pub/Sub、Dataflow、Cloud Interconnect は Google LLC の商標です。OpenCert Academy は Google LLC と提携していません。",
+  "nodes": [
+    {
+      "id": "org",
+      "label": "Organization",
+      "sub": "ルートドメイン"
+    },
+    {
+      "id": "folder",
+      "label": "Folders",
+      "sub": "本番 / 非本番"
+    },
+    {
+      "id": "proj",
+      "label": "Projects",
+      "sub": "課金と分離"
+    },
+    {
+      "id": "res",
+      "label": "Resources",
+      "sub": "VM / Bucket / BQ"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Organizationルート",
+      "note": "許可リージョンやドメイン制限共有などの全社ガードレールを適用します。",
+      "activeNodes": [
+        "org"
+      ]
+    },
+    {
+      "label": "2. 部門・環境フォルダ",
+      "note": "Production、Staging、Sandboxの方針を分離します。",
+      "activeNodes": [
+        "folder"
+      ]
+    },
+    {
+      "label": "3. プロジェクト信頼境界",
+      "note": "API、課金、クォータ、ワークロードIAMを分離します。",
+      "activeNodes": [
+        "proj"
+      ]
+    },
+    {
+      "label": "4. 個別リソース",
+      "note": "実効権限は継承Allowの和からDenyポリシーを引いた結果です。",
+      "activeNodes": [
+        "res"
+      ]
+    }
+  ]
+}
+```
 
-アーキテクトによる再設計は次のとおりです。
+## Apply least privilege with groups, custom roles, and conditions
 
-1. **階層**: `fintech.example` という組織の下に、`production`、`non-production`、`sandbox`、`shared-services`、`security` というフォルダを置きます。`production` の中には事業ラインごとのフォルダを作ります。アプリケーションと環境ごとに1つのプロジェクトを作り、それはプロジェクトファクトリのパイプラインで作成します。
-2. **グループ**: ID プロバイダから Cloud Identity に同期されたグループです。`payments-devs`、`payments-release-approvers`、`platform-admins`、`security-admins`、`auditors` があります。
-3. **ロール**: 開発者は、本番ではViewerレベルの事前定義ロールを、非本番では完全な開発者向けの事前定義ロールを持ちます。本番へのデプロイは、パイプラインのサービスアカウントとして実行します。リリース承認者は、パイプラインのステップを承認できますが、コードリポジトリを変更することはできません。
-4. **ガードレール**: EU のみのロケーション、サービスアカウントキーなし、バケットレベルの均一アクセス、ドメイン制限付きの共有のための組織のポリシーを設定します。また、`platform-admins` 以外が本番プロジェクトを削除できないようにする拒否ポリシーを設定します。
-5. **監査**: ログは `security` フォルダ内のロックされたログバケットに送ります。`auditors` は、そこに対して読み取り専用のアクセスを持ちます。
+The architect's redesign:
 
-ガードレールとしての拒否ポリシーは次のとおりです。
+1. **Hierarchy**: organization `fintech.example` with folders `production`, `non-production`, `sandbox`, `shared-services`, `security`; inside production, folders per business line; one project per application per environment, created by a project factory pipeline.
+2. **Groups** from the identity provider synced to Cloud Identity: `payments-devs`, `payments-release-approvers`, `platform-admins`, `security-admins`, `auditors`.
+3. **Roles**: developers get Viewer-level predefined roles in production and full predefined developer roles in non-production; deployments to production run as a pipeline service account; release approvers can approve pipeline steps but cannot change code repositories.
+4. **Guardrails**: organization policies for EU-only locations, no service account keys, uniform bucket-level access, domain-restricted sharing; a deny policy preventing anyone but `platform-admins` from deleting production projects.
+5. **Audit**: logs routed to a locked log bucket in the `security` folder; `auditors` have read-only access there.
+
+A deny policy as a guardrail:
 
 ```json
 {
@@ -83,8 +170,13 @@ Google Cloudのリソースは階層の中にあります。最上位が**組織
 
 人が仕事を変えると、アクセスの設計は破綻します。Google Cloudのグループを、HR主導の ID のライフサイクルに結び付けてください。誰かが参加したら、その役割に応じたグループのメンバーシップを与えます。チームを異動したら、古いグループを外します。離脱したら、ID プロバイダがすべての場所でそのIDを無効にします。四半期ごとのレビューでは、グループの所有者がメンバーを確認します。IAM Recommenderのレポートを使って、未使用のロールを削除します。
 
-## よくある落とし穴
+外部CI/CDやKubernetesには静的JSON鍵ではなくWorkload Identity Federationで短期トークンを使ってください。
 
+:::predict IAMポリシーは個人メールではなくGoogleグループへ付与すべきなのはなぜですか。
+職務と権限の整合性を保ち、入社・異動・退職時の更新を一元化してポリシー肥大化を防げるためです。
+:::
+
+:::warning プリミティブOwner/Editor権限や長期サービスアカウント鍵を付与しない
 - **本番での基本ロールの使用。** OwnerとEditorは、あまりにも多くの権限を与えます。事前定義ロールかカスタムロールを使ってください。
 - **個人へのロールの付与。** 離脱者がアクセスを保持し続けます。グループに付与してください。
 - **サービスアカウントの共有。** 1つの侵害が多くのアプリケーションに影響します。ワークロードごとに1つのサービスアカウントを使ってください。
@@ -93,16 +185,16 @@ Google Cloudのリソースは階層の中にあります。最上位が**組織
 - **同じ人がコードを書き、承認する。** グループとパイプラインを通じて、職務を分離してください。
 
 - **監視のないブレークグラスアカウント。** 高い権限を持つ緊急用アカウントは、攻撃者にとって魅力的な標的です。認証情報は安全に保管し、サインインのたびにアラートを出し、使われるたびにレビューしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 組織から個別リソースまでのIAM継承を追跡する
 - ポリシーの継承を前提に、組織、フォルダ、プロジェクトを設計できること。
 - 基本ロール、事前定義ロール、カスタムロール、許可ポリシーと拒否ポリシー、条件を選べること。
 - サービスアカウントのベストプラクティスと、キーを使わない認証を適用できること。
 - ガードレールとして組織のポリシーを使えること。
 - グループ、パイプライン、独立した監査プロジェクトで、職務の分離を実現できること。
 
-## まとめ
+主なポイント:
 
 - リソース階層は、IAMと組織のポリシーをリソースまで引き継ぎます。
 - 最小権限のロールはグループに付与し、本番では基本ロールを避けてください。
@@ -110,3 +202,4 @@ Google Cloudのリソースは階層の中にあります。最上位が**組織
 - 組織のポリシーと拒否ポリシーは、権限に関係なく有効なガードレールです。
 - 職務の分離により、リスクの高い操作を1人だけで完了させないようにできます。
 - フォルダ構造は浅く保ち、プロジェクト作成は自動化し、所有者、コストセンター、データ分類のラベルを付けてください。
+:::

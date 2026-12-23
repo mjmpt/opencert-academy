@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Enterprise migrates legacy vSphere estate and containerized apps
 An airline's digital team runs 60 microservices. Some need Kubernetes features, some are simple HTTP APIs, and a set of crew-scheduling systems still run on VMware and cannot be modified for two years. Security requires that no workload uses service account keys, that clusters have no public endpoints, and that internal services are reachable only from the airline's networks. The architect must configure GKE, Cloud Run and VMware Engine to meet these rules.
+:::
 
-## What you need to know
+## Configure GKE Autopilot/Standard, Cloud Run, and Google Cloud VMware Engine
 
 ### GKE cluster configuration
 
@@ -74,7 +74,7 @@ VMware Engine gives a **private cloud** with vSphere, vSAN and NSX on dedicated 
 
 The defaults are rarely the cheapest or fastest choice. For Cloud Run, the main levers are concurrency (higher means fewer instances for the same load, if the code handles it), minimum instances (removes cold starts but bills when idle), CPU allocation (request-only billing is cheaper for request-driven services) and memory size. For GKE Autopilot, pod resource requests decide the bill, so set requests from measured usage and use the Vertical Pod Autoscaler recommendations. For VMware Engine, node count is the cost driver; consolidate VMs and right-size them inside vSphere before adding nodes. Review these settings monthly with cost reports per service.
 
-## How it works in practice
+## Match container autonomy and legacy hypervisor needs
 
 The airline's configuration:
 
@@ -110,8 +110,13 @@ An organization policy blocks creation of service account keys (`iam.disableServ
 
 Plan how each platform changes under you. GKE release channels upgrade the control plane and, in Autopilot, the nodes automatically; set maintenance windows and exclusions around peak periods, and test workloads on the next version in a staging cluster. Cloud Run is managed for you, but your container images still need regular rebuilds for base image patches. VMware Engine upgrades are coordinated by Google; follow the notifications and test critical VMs after each maintenance event.
 
-## Common pitfalls
+Define clear cluster multi-tenancy rules (namespaces, Workload Identity, network policies, resource quotas) before onboarding multiple application teams onto shared GKE clusters.
 
+:::predict Which option lets an organization move existing vSphere VMs to Google Cloud with minimal refactoring?
+Google Cloud VMware Engine (GCVE) provides native vSphere, vSAN, and NSX environments managed on Google Cloud hardware.
+:::
+
+:::warning Avoid over-sizing GKE node pools when Autopilot or Cloud Run suffices
 - **Public GKE control planes.** They expand the attack surface. Use private endpoints or authorized networks.
 - **Service account keys in pods.** Keys leak. Use Workload Identity Federation for GKE.
 - **Cloud Run services open to all.** Default ingress and unauthenticated access expose internal APIs. Restrict ingress and require IAM.
@@ -120,18 +125,19 @@ Plan how each platform changes under you. GKE release channels upgrade the contr
 - **Standard clusters by habit.** Autopilot reduces operations and applies security defaults.
 
 - **Ignoring quotas for new platforms.** Projects have limits on Cloud Run instances, GKE nodes and IPs. Check and raise quotas before launch.
+:::
 
-## Exam focus
-
+:::exam-lens Select container, serverless, or VMware runtimes by operational model
 - Configure GKE: Autopilot or Standard, regional, private, VPC-native, Workload Identity Federation, Binary Authorization, release channels.
 - Configure Cloud Run: scaling, concurrency, CPU allocation, ingress, VPC egress, IAM invoker, revisions and jobs.
 - Configure VMware Engine private clouds and their connectivity.
 - Choose the right platform per workload and meet keyless identity requirements.
 
-## Summary
+Key takeaways:
 
 - GKE Autopilot regional private clusters with federated identity are a strong default.
 - Cloud Run settings control scale, cost, privacy and access.
 - VMware Engine hosts unmodifiable VMware workloads close to Google services.
 - Keyless identity (Workload Identity Federation) and restricted ingress are security baselines.
 - Plan upgrades and image rebuilds for every platform.
+:::

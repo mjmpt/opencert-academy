@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Streaming retail clickstream feeds analytics and ML predictions
 A publishing house wants three AI features: a chat assistant that answers customer questions from its back catalog, automatic tagging of 20 million archived articles, and a recommendation engine for readers. It also wants real-time analytics of reading behavior. The data team is small, and the CFO is worried about GPU bills. The architect must choose between using foundation models, training custom models, and the data processing services that feed them.
+:::
 
-## What you need to know
+## Design decoupled AI, ML, and data processing pipelines
 
 ### The AI decision ladder
 
@@ -82,7 +82,70 @@ AI features need acceptance tests like any other feature, but the tests look dif
 
 Keep a human review step for high-impact outputs, such as published tags or customer-facing answers in regulated areas. Record the model and prompt version used for each output, so a later problem can be traced and fixed.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "pca-l-1-3d-data-pipeline",
+  "mode": "flow",
+  "platform": "Google Cloud Data & AI",
+  "title": "Event-driven streaming analytics pipeline",
+  "caption": "Decoupled ingestion, transformation, warehousing, and serving prevent cascading failures.",
+  "trademark": "Illustrative architecture schematic aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud, BigQuery, GKE, Cloud Run, Pub/Sub, Dataflow, and Cloud Interconnect are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "nodes": [
+    {
+      "id": "pub",
+      "label": "Pub/Sub",
+      "sub": "Durable ingestion"
+    },
+    {
+      "id": "df",
+      "label": "Dataflow",
+      "sub": "Beam transforms"
+    },
+    {
+      "id": "bq",
+      "label": "BigQuery",
+      "sub": "SQL warehouse"
+    },
+    {
+      "id": "serve",
+      "label": "BI / ML Serving",
+      "sub": "Dashboards & APIs"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Buffer events in Pub/Sub",
+      "note": "Absorbs traffic bursts durably with at-least-once delivery.",
+      "activeNodes": [
+        "pub"
+      ]
+    },
+    {
+      "label": "2. Transform in Dataflow",
+      "note": "Serverless Apache Beam jobs validate, enrich, and window streaming records.",
+      "activeNodes": [
+        "df"
+      ]
+    },
+    {
+      "label": "3. Load into BigQuery",
+      "note": "Curated tables support fast SQL analytics, partitioning, and column security.",
+      "activeNodes": [
+        "bq"
+      ]
+    },
+    {
+      "label": "4. Serve insights and models",
+      "note": "Downstream dashboards and ML endpoints consume governed datasets cleanly.",
+      "activeNodes": [
+        "serve"
+      ]
+    }
+  ]
+}
+```
+
+## Connect ingestion, transformation, warehousing, and serving
 
 The architect's recommendations:
 
@@ -105,8 +168,13 @@ WHERE event_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 180 DAY);
 
 GPU spending stays near zero for the first phase, which answers the CFO's concern.
 
-## Common pitfalls
+Separate raw landing zones in Cloud Storage from curated BigQuery datasets, enforce schema validation at ingestion, and track data lineage before feeding features into ML training pipelines.
 
+:::predict Which combination ingests streaming events, transforms them window by window, and stores them for SQL analytics?
+Pub/Sub handles durable event ingestion, Dataflow runs Apache Beam streaming transforms, and BigQuery serves scalable SQL analytics.
+:::
+
+:::warning Avoid building ad-hoc cron scripts on VMs for high-throughput event streams
 - **Training custom models when a foundation model with grounding works.** It costs months and specialist skills.
 - **Generative AI without grounding.** Answers can be wrong or made up. Ground responses in your data and show sources.
 - **No safety controls on AI apps.** Use Model Armor, data protection and evaluation before release.
@@ -116,15 +184,15 @@ GPU spending stays near zero for the first phase, which answers the CFO's concer
 
 - **No owner for model behavior after launch.** Prompts, models and data change over time and answers drift. Assign an owner, re-run the evaluation set on every change, and watch user feedback.
 - **Sending confidential data to models without checking terms and settings.** Confirm data handling, regions and logging settings for the AI services in use, and mask sensitive fields first.
+:::
 
-## Exam focus
-
+:::exam-lens Trace end-to-end data pipelines across Google Cloud managed services
 - Choose between prebuilt APIs, foundation models with grounding, Model Garden models and custom training.
 - Know the role of Gemini Enterprise Agent Platform, Model Garden, Model Armor and AI Hypercomputer.
 - Choose GPUs or TPUs and consumption models for ML workloads.
 - Select data processing services: Pub/Sub, Dataflow, BigQuery, managed Spark, Datastream, Composer.
 
-## Summary
+Key takeaways:
 
 - Prefer the least custom AI option that meets the requirement.
 - Gemini models with grounding power assistants and agents; Model Garden offers more models.
@@ -132,3 +200,4 @@ GPU spending stays near zero for the first phase, which answers the CFO's concer
 - Pub/Sub, Dataflow and BigQuery form the common streaming analytics path.
 - Add safety controls and cost estimates to every AI design.
 - Evaluate quality, safety, privacy, cost and latency with a fixed test set before every AI release.
+:::

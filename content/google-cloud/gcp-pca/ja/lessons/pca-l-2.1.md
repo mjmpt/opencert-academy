@@ -1,16 +1,40 @@
 ---
 id: pca-l-2.1
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-2.1]
 lang: ja
 title: "ハイブリッドおよびマルチクラウドのネットワークトポロジーの構成"
 summary: "Google Cloudをオンプレミスや他のクラウドに接続する方法を説明します。Dedicated InterconnectとPartner Interconnect、Cross-Cloud Interconnect、HA VPN、Cloud RouterとBGP、Network Connectivity Centerのハブアンドスポーク設計、SLAのための冗長性を扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+    title: "Cloud Interconnect overview"
+    checked: 2026-11-24
+    expect: ["interconnect"]
+  - url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+    title: "Cloud VPN overview"
+    checked: 2026-11-24
+    expect: ["ha vpn"]
+  - url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+    title: "Network Connectivity Center overview"
+    checked: 2026-11-24
+    expect: ["network connectivity center"]
+  - url: https://cloud.google.com/vpc/docs/vpc
+    title: "VPC networks"
+    checked: 2026-11-24
+    expect: ["vpc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief グローバル拠点展開で冗長なハイブリッド経路制御が必要になる
 製造会社は、ドイツに2つのデータセンターを、ヨーロッパ全体に40の工場を持っています。Google Cloud上には分析プラットフォームがあります。最近買収した会社のERPシステムは、別のパブリッククラウドで動いています。工場はセンサーのデータをGoogle Cloudへ送ります。分析チームは、もう一方のクラウドにあるERPのデータが必要です。データセンターでは、今後何年も残るシステムが動いています。ネットワークチームは、データセンターのリンクについて99.99パーセントの可用性の目標を満たし、多数の小規模な拠点にも対応し、すべてのトラフィックをデータセンター経由にしない接続を設計しなければなりません。
+:::
 
-## 押さえておくべきこと
+## Cloud Interconnect、HA VPN、Cloud Router、BGPを構成する
 
 ### 接続の選択肢
 
@@ -47,16 +71,79 @@ InterconnectのSLAは、トポロジーによって決まります。Googleの�
 
 4つの問いに答えてください。今と2年後に、どれだけの帯域幅が必要か。毎秒数Gbpsを超えると、通常はInterconnectが答えになります。トラフィックはレイテンシとジッターに敏感か（データベース、レプリケーション、音声）。Interconnectは、インターネットよりも予測可能な性能を提供します。Googleが存在するコロケーション施設に到達できるか。できるならDedicated Interconnect、できないならPartner Interconnect。リンクで暗号化が必要か。HA VPNは設計上暗号化します。Interconnectでは、サポートされている場合はMACsecを使うか、Interconnectの上でHA VPNを動かします。多くの企業は選択肢を組み合わせます。データセンターにはInterconnect、小規模な拠点やバックアップの経路にはHA VPN。
 
-## 実際の仕組み
+```oca-walkthrough
+{
+  "id": "pca-l-2-1-hybrid-flow",
+  "mode": "flow",
+  "platform": "ハイブリッドクラウド接続",
+  "title": "InterconnectとCloud Routerによる冗長ハイブリッド経路",
+  "caption": "キャリア経路劣化時に動的BGPセッションが自動で通信を切り替えます。",
+  "trademark": "Google Cloud Professional Cloud Architect 試験ガイドに基づく構成図解です。Google Cloud、BigQuery、GKE、Cloud Run、Pub/Sub、Dataflow、Cloud Interconnect は Google LLC の商標です。OpenCert Academy は Google LLC と提携していません。",
+  "nodes": [
+    {
+      "id": "onprem",
+      "label": "オンプレミスDC",
+      "sub": "境界ルーター"
+    },
+    {
+      "id": "ic",
+      "label": "Cloud Interconnect",
+      "sub": "二重接続"
+    },
+    {
+      "id": "cr",
+      "label": "Cloud Router",
+      "sub": "動的BGP"
+    },
+    {
+      "id": "vpc",
+      "label": "Google Cloud VPC",
+      "sub": "リージョンサブネット"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. オンプレミス境界ルーター",
+      "note": "2台の冗長ルーターが別キャリア回線へピアリングします。",
+      "activeNodes": [
+        "onprem"
+      ]
+    },
+    {
+      "label": "2. Dedicated/Partner Interconnect",
+      "note": "公衆網を避け安定した遅延と帯域を確保します。",
+      "activeNodes": [
+        "ic"
+      ]
+    },
+    {
+      "label": "3. Cloud Router BGP交換",
+      "note": "オンプレミス経路を学習しVPC経路を動的に広報します。",
+      "activeNodes": [
+        "cr"
+      ]
+    },
+    {
+      "label": "4. プライベートVPC配送",
+      "note": "グローバル/リージョン経路で内部ワークロードへ届けます。",
+      "activeNodes": [
+        "vpc"
+      ]
+    }
+  ]
+}
+```
 
-アーキテクトの設計は次のとおりです。
+## Design dynamic failover across redundant carrier paths
 
-1. **データセンター**: フランクフルトとベルリンのメトロにある2つのコロケーション施設でのDedicated Interconnect。メトロごとに、異なるエッジの可用性ドメインに2つの接続。`europe-west3`と`europe-west10`のCloud RouterへのVLANアタッチメント。Shared VPCでのグローバルな動的ルーティング。これは、99.99パーセントのための文書化されたトポロジーに従っています。
-2. **工場**: 各工場のファイアウォールからのHA VPN（2つのHA VPNインターフェースへの2つのトンネル）。**Network Connectivity Center**のハブにスポークとして登録します。そうすれば、工場はデータセンターを経由して折り返すことなく、直接Google Cloudに到達します。
-3. **他のクラウド**: 買収先のクラウドのリージョンと`europe-west3`の間の、Cross-Cloud Interconnect（10 Gbps、冗長）。相手のクラウドのルーターとのBGP。
-4. **ルーティング**: カスタムのアドバタイズにより、工場にはGoogle Cloudのプレフィックスだけを送ります。オンプレミスは、自分の範囲を集約します。
+The architect's design:
 
-工場のためのHA VPNゲートウェイとCloud Routerの作成:
+1. **Data centers**: Dedicated Interconnect at two colocation facilities in Frankfurt and Berlin metros, two connections per metro in different edge availability domains, VLAN attachments to Cloud Routers in `europe-west3` and `europe-west10`, global dynamic routing on the Shared VPC. This follows the documented topology for 99.99 percent.
+2. **Factories**: HA VPN from each factory's firewall (two tunnels to the two HA VPN interfaces) registered as spokes in a **Network Connectivity Center** hub, so factories reach Google Cloud directly instead of hairpinning through the data centers.
+3. **Other cloud**: Cross-Cloud Interconnect (10 Gbps, redundant) between the acquisition's cloud region and `europe-west3`, with BGP to the other cloud's router.
+4. **Routing**: custom advertisements send only Google Cloud prefixes to the factories; on-premises summarizes its ranges.
+
+Creating an HA VPN gateway and Cloud Router for a factory:
 
 ```bash
 gcloud compute vpn-gateways create havpn-ew3 --network=vpc-prod --region=europe-west3
@@ -69,8 +156,13 @@ gcloud compute vpn-tunnels create factory17-t0 --region=europe-west3 \
 
 2つ目のトンネルはインターフェース1を使い、両方にBGPセッションを追加します。その後、工場はNCCのハブにスポークとして現れます。
 
-## よくある落とし穴
+99.99% SLAには別IFの2本HA VPNトンネル、または別エッジ可用性ドメインの冗長Interconnect接続とBGP MEDを利用してください。
 
+:::predict オンプレミスルーターとVPC間で動的BGP経路を交換するGoogle Cloudサービスはどれですか。
+Cloud RouterがCloud InterconnectやHA VPN越しにBGPでVPCサブネット経路を動的に交換します。
+:::
+
+:::warning 重要SLAで単一のDedicated Interconnect回線だけに頼らない
 - **99.99 %の要件に対して1つのInterconnect接続を使うこと。** そのようなSLAはありません。文書化された冗長なトポロジーを使ってください。
 - **トンネルが1つだけのHA VPN。** HAのSLAを失います。両方のインターフェースを構成してください。
 - **すべての拠点のトラフィックをデータセンター経由で折り返すこと。** レイテンシと負荷が増えます。NCCまたは直接のVPNスポークを使ってください。
@@ -78,15 +170,15 @@ gcloud compute vpn-tunnels create factory17-t0 --region=europe-west3 \
 - **ワークロードがリージョンをまたぐのにリージョナルの動的ルーティングを使うこと。** 一部のリージョンはオンプレミスのルートを学習しません。必要ならグローバルモードを選んでください。
 - **クラウド間のエグレスのコストを無視すること。** 大きな転送は請求額を支配することがあります。データの近くで処理してください。
 - **ハイブリッドのリンクを監視しないこと。** 劣化した回線は、利用者が苦情を言うまで気づかれません。すべての接続について、BGPセッションの状態、リンクの使用率、パケットロスにアラートを設定してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens HA VPN、Interconnect、動的ルーティングでハイブリッドSLAを満たす
 - 帯域幅、場所、プライバシー、SLAの要件から、Dedicated Interconnect、Partner Interconnect、Cross-Cloud Interconnect、HA VPNを選ぶ。
 - 99.9パーセントと99.99パーセントの可用性のための冗長なトポロジーを設計する。
 - Cloud RouterとBGP、動的ルーティングモード、カスタムのアドバタイズを使う。
 - 多数の拠点間のハブアンドスポーク接続には、Network Connectivity Centerを使う。
 
-## まとめ
+主なポイント:
 
 - Interconnectはプライベートで高帯域幅のリンクを提供する。HA VPNは、冗長化すると99.99 %のSLAを持つ、インターネット越しの暗号化されたリンクを提供する。
 - Cross-Cloud Interconnectは、他のクラウドにプライベートに接続する。
@@ -94,3 +186,4 @@ gcloud compute vpn-tunnels create factory17-t0 --region=europe-west3 \
 - Network Connectivity Centerは、多数の拠点とVPCをハブアンドスポークのモデルで接続する。
 - 可用性のSLAは、冗長なトポロジーに依存する。
 - すべてのハイブリッド接続について、BGPセッション、使用率、ロスを監視し、経路間のフェイルオーバーをテストする。
+:::

@@ -1,16 +1,44 @@
 ---
 id: pca-l-1.3c
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.3]
 lang: ja
 title: "コンピュートの選択: Compute Engine、GKE、Cloud Run、専用のマシン"
 summary: "ワークロードをCompute Engine（マシンファミリー、カスタムVMとSpot VM）、GKE StandardとAutopilot、Cloud Runのサービス、ジョブ、関数、そしてGoogle Cloud VMware Engineに対応づける方法を説明します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/compute/docs/machine-resource
+    title: "Machine families resource and comparison guide"
+    checked: 2026-11-24
+    expect: ["machine"]
+  - url: https://cloud.google.com/compute/docs/instances/spot
+    title: "Spot VMs (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["spot vm"]
+  - url: https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview
+    title: "GKE Autopilot overview"
+    checked: 2026-11-24
+    expect: ["autopilot"]
+  - url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+    title: "What is Cloud Run"
+    checked: 2026-11-24
+    expect: ["cloud run"]
+  - url: https://cloud.google.com/vmware-engine/docs/overview
+    title: "Google Cloud VMware Engine overview"
+    checked: 2026-11-24
+    expect: ["vmware engine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 基盤チームがCloud Run、GKE Autopilot、Compute Engineを比較する
 ある eコマースグループが、買収後にプラットフォームを統合しています。VMware上にあるJavaのモノリス、コンテナで動く25のマイクロサービス、顧客をスコアリングする夜間のバッチジョブ、ベンダーのライセンスに縛られたレガシーなWindowsアプリケーション、そしてGPUを必要とする新しい画像認識機能があります。経営陣は、各ワークロードの要件を満たしつつ、運用の手間を最も少なくしたいと考えています。アーキテクトは、各ワークロードをGoogle Cloudのコンピュートの選択肢に対応づけ、その選択を説明しなければなりません。
+:::
 
-## 押さえておくべきこと
+## サーバーレス、コンテナオーケストレーション、VM、GPU基盤を選ぶ
 
 ### Compute Engine
 
@@ -71,17 +99,65 @@ Google Cloudのベアメタル上で動く、完全マネージドのVMware環�
 
 これらの問いに、設計書の中で答えてください。試験のシナリオは、「チームにはKubernetesの経験がない」とか「アプリケーションは特定のLinuxカーネルモジュールを必要とする」といった表現の中に、この問いを隠していることがよくあります。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "pca-l-1-3c-compute-choice",
+  "type": "branch",
+  "title": "最適なGoogle Cloudコンピュートを選ぶ",
+  "prompt": "制御範囲と運用負荷のバランスが最も良い環境を選んでください。",
+  "trademark": "Google Cloud Professional Cloud Architect 試験ガイドに基づくブラウザシミュレーションラボです。Google Cloud および gcloud は Google LLC の商標です。OpenCert Academy は Google LLC と提携していません。",
+  "start": "stateless",
+  "nodes": {
+    "stateless": {
+      "prompt": "予測不能なバーストがありノード管理ゼロを望むステートレスコンテナAPIにはどれが適切ですか。",
+      "choices": [
+        {
+          "label": "Cloud Run",
+          "next": "custom",
+          "verdict": "best",
+          "outcome": "ゼロスケールを含め運用負荷最小で自動拡張",
+          "explain": "Cloud Runはクラスタノード管理を不要にします。"
+        },
+        {
+          "label": "手動ノード更新のGKE Standard",
+          "verdict": "avoid",
+          "outcome": "単純なAPIには不要なクラスタ運用負荷が生じる",
+          "explain": "GKE Standardは特殊ノード/DaemonSet要件向けです。"
+        }
+      ]
+    },
+    "custom": {
+      "prompt": "専用GPUドライバやカーネル調整が必要な長時間VMにはどれが適切ですか。",
+      "choices": [
+        {
+          "label": "GPU搭載Compute Engine",
+          "verdict": "best",
+          "outcome": "OS・ドライバ・ハードウェアを完全制御可能",
+          "explain": "マネージド層で対応できない特殊要件にCompute Engineが適します。"
+        },
+        {
+          "label": "Cloud Run functions",
+          "verdict": "avoid",
+          "outcome": "カーネルモジュールや専用OSドライバを自由に変更できない",
+          "explain": "サーバーレス関数はホストOSを抽象化します。"
+        }
+      ]
+    }
+  }
+}
+```
 
-アーキテクトの対応づけは次のとおりです。
+## Right-size runtime flexibility against operational overhead
 
-1. **VMware上のJavaモノリス**: データセンターを離れる期日に間に合わせるため、まず**Google Cloud VMware Engine**へ移行します。部分的なリファクタリングは後でサービスに対して行います。
-2. **25のマイクロサービス**: **GKE Autopilot**のリージョナルクラスタ。サービスは、チームがすでに依存しているKubernetesの機能（カスタムリソース、サービスメッシュ）を使っているからです。
-3. **夜間のスコアリング**: **Cloud Runのジョブ**。50の並列タスクがBigQueryから読み込み、結果を書き戻します。保守するクラスタもVMもありません。
-4. **ベンダーのライセンスがあるWindowsアプリ**: **ソールテナントノード**上のCompute Engine VM。ライセンスが物理コアに紐づいているからです。
-5. **画像認識**: モデルの提供にGPUを備えたGKEのノードプール。夜間の再学習には**Spot**のGPU VMを使います。チェックポイントを使うので、中断されても失うのは数分だけです。
+The architect's mapping:
 
-スコアリングのジョブをデプロイ:
+1. **Java monolith on VMware**: move to **Google Cloud VMware Engine** first to meet the data center exit date, then refactor parts into services later.
+2. **25 microservices**: **GKE Autopilot** regional cluster, because the services use Kubernetes features (custom resources, service mesh) the team already depends on.
+3. **Nightly scoring**: **Cloud Run jobs** with 50 parallel tasks reading from BigQuery and writing results back; no cluster or VM to maintain.
+4. **Windows app with vendor license**: Compute Engine VMs on **sole-tenant nodes**, because the license is bound to physical cores.
+5. **Image recognition**: a GKE node pool with GPUs for model serving, and **Spot** GPU VMs for nightly retraining, with checkpoints so interruptions only lose minutes.
+
+Deploying the scoring job:
 
 ```bash
 gcloud run jobs create score-customers \
@@ -94,8 +170,13 @@ gcloud run jobs execute score-customers --region=europe-west1
 
 運用チームは、今や140台のVMではなく、1つのVMware Engineのプライベートクラウド、1つのAutopilotクラスタ、そして少数のVMを管理します。
 
-## よくある落とし穴
+Cloud Run、GKE、Compute EngineはいずれもOCIコンテナを実行できるため、特殊要件が出たときだけ上位制御へ移行できます。
 
+:::predict ステートレスなHTTP APIでGKE StandardよりCloud Runを選ぶべき場面はいつですか。
+ゼロスケールやクラスタ運用負荷の最小化を求めるステートレスなコンテナAPIにCloud Runが最適です。
+:::
+
+:::warning 単一WebhookのためにフルGKEクラスタを構築しない
 - **Autopilotで足りるのにGKE Standardを使うこと。** Standardではノードの管理が増えます。ノードの制御が必要でなければAutopilotを使ってください。
 - **ステートレスなWebアプリにCompute Engineを使うこと。** Cloud Runなら、パッチ適用とスケーリングの作業が要りません。
 - **中断できないワークロードにSpot VMを使うこと。** チェックポイントや再試行を備えた場合だけ使ってください。
@@ -104,18 +185,19 @@ gcloud run jobs execute score-customers --region=europe-west1
 - **どこでもデフォルトのマシンタイプを使うこと。** カスタムタイプと推奨事項を使って、適切なサイズに調整してください。
 - **起動時間を忘れること。** Cloud Runのコールドスタートや、VMの起動時間は、レイテンシに敏感なサービスに影響します。Cloud Runには最小インスタンス数を、VMには事前にインストールしたイメージを、GKEにはレディネスプローブを使い、新しいキャパシティが準備できてからトラフィックを受けるようにしてください。
 - **状態の計画がないこと。** VMやコンテナのローカルディスクは、インスタンスが置き換えられると消えます。状態は、マネージドデータベース、Cloud Storage、またはFilestoreに保存してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 移植性、制御範囲、運用負荷の観点からコンピュートを選ぶ
 - ワークロードを、Compute Engine、GKE（AutopilotまたはStandard）、Cloud Runのサービス、ジョブ、関数、またはVMware Engineに対応づける。
 - マシンファミリー、カスタムマシンタイプ、Spot VM、ソールテナントノード、確約利用割引を選ぶ。
 - 要件が許す場合は、マネージドとサーバーレスの選択肢を優先する。
 - GPU、TPU、専用のマシンが必要になる場面を見分ける。
 
-## まとめ
+主なポイント:
 
 - Compute Engineは完全な制御を提供する。マシンファミリー、カスタムタイプ、Spotを適した場面で選ぶ。
 - GKE Autopilotは、Googleがノードを管理してKubernetesを動かす。Standardはノードの制御を与える。
 - Cloud Runは、バッチジョブを含むコンテナと関数をサーバーレスで動かす。
 - VMware Engineは、変換せずにVMwareの環境を移行する。
 - 要件を満たす中で、最もマネージドな選択肢を選ぶ。
+:::

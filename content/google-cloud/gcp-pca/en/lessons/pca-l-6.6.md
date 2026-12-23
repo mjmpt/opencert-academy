@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Game day validates failover under simulated zone outage and load
 An e-commerce company's platform has a 99.95 percent SLO, multi-zone deployments and a disaster recovery plan, all on paper. Nobody has ever failed a zone on purpose, the last load test was two years ago at half today's traffic, and a customer's security questionnaire asks for a recent penetration test report. Before the holiday season, the CTO asks the architect to prove the platform is as reliable and secure as the design says.
+:::
 
-## What you need to know
+## Prove production reliability with chaos, load, and penetration testing
 
 ### Why test reliability
 
@@ -70,7 +70,7 @@ Every test produces findings: a timeout too long, an alert that did not fire, a 
 
 Some failure behaviors only appear in production, with real traffic and real dependencies. If you test there, do it gradually: start with experiments that affect a small share of traffic or a single instance, run them in working hours with the team watching, keep an automatic stop when SLOs degrade, and announce them to support teams. Over time, teams that test regularly find that real incidents become smaller and shorter.
 
-## How it works in practice
+## Run controlled experiments with clear abort conditions
 
 The architect's pre-holiday program:
 
@@ -93,26 +93,32 @@ The holiday season peak reaches 2.6 times last year's traffic with no SLO breach
 
 One-off tests go stale as the system changes. Schedule load tests before every major event and after large architecture changes, run small chaos experiments every month in staging, rotate game day scenarios each quarter, and keep the results in a shared reliability log. Over time, the tests themselves become part of the platform: automated load tests in the pipeline for critical services, and failure injection as a regular step in staging.
 
-## Common pitfalls
+Schedule quarterly game days combining synthetic traffic spikes with single-zone failures so on-call engineers build muscle memory in calm conditions.
 
+:::predict What must always be defined before launching a production chaos engineering experiment?
+A clear steady-state hypothesis, strict blast-radius limits, monitoring visibility, and an immediate abort/rollback trigger.
+:::
+
+:::warning Avoid running load or penetration tests without written scope and approval
 - **Testing only at expected peak.** Real peaks exceed forecasts. Test well beyond expected load.
 - **Chaos experiments without a hypothesis or stop button.** They become uncontrolled outages. Plan, limit and observe.
 - **Tests that hit quotas.** Results are misleading and can affect other projects. Check and raise quotas for the test.
 - **DR plans never executed.** Recovery times are unknown. Test and measure.
 - **Penetration testing outside your own resources or rules.** It can violate terms or harm others. Test only your own projects under agreed scope.
 - **Findings without follow-up.** The same weaknesses remain. Track actions and re-test.
+:::
 
-## Exam focus
-
+:::exam-lens Validate resilience assumptions continuously before real incidents strike
 - Plan load, stress and soak tests with realistic conditions.
 - Apply chaos engineering safely: hypothesis, blast radius, observation, stop conditions.
 - Run game days and DR tests, and compare results with SLOs, RTO and RPO.
 - Know the rules for penetration testing on Google Cloud and track findings.
 
-## Summary
+Key takeaways:
 
 - Reliability claims need tests, not only designs.
 - Load and stress tests find capacity limits and failure modes.
 - Chaos engineering and game days prove that failures are handled.
 - DR tests measure real recovery against targets.
 - Penetration tests and their follow-up keep the platform secure.
+:::

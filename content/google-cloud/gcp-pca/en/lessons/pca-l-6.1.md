@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Ops team aligns on-call runbooks with the Well-Architected framework
 An online learning company has moved everything to Google Cloud and the platform works, but operations feel chaotic: releases happen late at night by hand, on-call engineers are woken by dozens of alerts a week, the same incidents repeat, and nobody can say whether reliability is improving. The VP of engineering asks the architect to apply the operational excellence pillar of the Well-Architected Framework and turn operations into a predictable, improving practice.
+:::
 
-## What you need to know
+## Apply operational excellence principles: automation, SLOs, and toil reduction
 
 ### What operational excellence means
 
@@ -77,7 +77,7 @@ A practical checklist for every new service before launch:
 
 Run the checklist as a short meeting with the service team, the platform team and security. Items that are not ready become launch blockers or accepted risks with an owner and a date. Repeat a lighter version after major changes.
 
-## How it works in practice
+## Replace repetitive manual ops tasks with self-healing systems
 
 The architect's operational excellence program:
 
@@ -108,8 +108,13 @@ After a quarter, repeated incidents fall by half and releases move from midnight
 
 Agree in writing what happens when an SLO is at risk, before it happens: when more than half of the monthly error budget is spent in the first week, new feature releases pause for that service until reliability work brings the burn rate down; when the budget is exhausted, only fixes and reliability changes ship. Product and engineering leaders sign the policy together, which turns reliability from an argument into a shared rule.
 
-## Common pitfalls
+Every paging alert should link directly to an actionable runbook and represent genuine user impact; convert informational checks into dashboard metrics or tickets.
 
+:::predict In Site Reliability Engineering (SRE), what is 'toil' and why should teams cap it?
+Toil is repetitive, manual, automatable operational work that grows linearly with traffic; capping it preserves engineering time for long-term improvements.
+:::
+
+:::warning Avoid letting alert fatigue bury critical production pages in noise
 - **Alerting on every metric.** Engineers stop responding. Alert on SLO burn and user-facing symptoms.
 - **SLOs nobody uses.** Numbers on a dashboard change nothing. Tie them to release decisions with an error budget policy.
 - **Manual releases at night.** Tired people make mistakes. Automate and release in working hours with canaries.
@@ -118,15 +123,15 @@ Agree in writing what happens when an SLO is at risk, before it happens: when mo
 - **Launching without readiness checks.** Gaps appear in production. Use a readiness review.
 
 - **Readiness reviews treated as paperwork.** Teams tick boxes without checking. Test the items: restore a backup, trigger an alert, run a rollback.
+:::
 
-## Exam focus
-
+:::exam-lens Embed automation, clear runbooks, and continuous learning in ops
 - Explain the principles of the operational excellence pillar.
 - Define SLIs, SLOs and error budgets, and use burn-rate alerts.
 - Plan operational readiness, incident and problem management.
 - Reduce toil with automation and drive continuous improvement.
 
-## Summary
+Key takeaways:
 
 - Operational excellence means predictable, efficient, improving operations.
 - SLOs and error budgets connect reliability to release decisions.
@@ -134,3 +139,4 @@ Agree in writing what happens when an SLO is at risk, before it happens: when mo
 - Automation removes toil and makes change safe.
 - Regular reviews and tracked postmortem actions keep improving the service.
 - Use a readiness checklist before every launch and test its items rather than ticking them.
+:::

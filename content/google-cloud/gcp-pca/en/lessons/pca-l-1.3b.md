@@ -38,11 +38,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Global checkout service evaluates Spanner, Cloud SQL, and Bigtable
 A connected-car company collects telemetry from 2 million vehicles every 10 seconds, keeps customer accounts and subscriptions, stores over-the-air software images, runs a global parts-ordering system, and lets data scientists analyze five years of driving data. The current platform puts everything in one large PostgreSQL database that is failing under load. The architect must choose the right storage service for each type of data.
+:::
 
-## What you need to know
+## Match object, relational, analytical, and NoSQL storage services
 
 ### Storage types
 
@@ -89,7 +89,55 @@ Three properties often decide between two plausible stores:
 
 Write the three properties next to each dataset in the design. They explain the choice better than product names alone.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "pca-l-1-3b-storage-choice",
+  "type": "branch",
+  "title": "Select the right Google Cloud storage or database",
+  "prompt": "Match workload access patterns to the optimal managed data service.",
+  "trademark": "Simulated browser lab aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud and gcloud are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "start": "kind",
+  "nodes": {
+    "kind": {
+      "prompt": "You need petabyte-scale SQL analytics over append-only event logs with serverless scaling. Which service fits?",
+      "choices": [
+        {
+          "label": "BigQuery",
+          "next": "oltp",
+          "verdict": "best",
+          "outcome": "Serverless SQL analytics scale smoothly across petabytes",
+          "explain": "BigQuery is Google Cloud's serverless enterprise data warehouse."
+        },
+        {
+          "label": "Cloud SQL (MySQL)",
+          "verdict": "avoid",
+          "outcome": "Single-instance relational limits bottleneck petabyte analytics",
+          "explain": "Cloud SQL targets OLTP workloads, not petabyte analytical scans."
+        }
+      ]
+    },
+    "oltp": {
+      "prompt": "Next, a regional e-commerce backend needs low-latency, single-row time-series writes at huge throughput. Which fits?",
+      "choices": [
+        {
+          "label": "Cloud Bigtable",
+          "verdict": "best",
+          "outcome": "Single-digit ms latency at massive wide-column scale",
+          "explain": "Bigtable handles high-throughput NoSQL time-series and IoT workloads."
+        },
+        {
+          "label": "Cloud Storage Archive",
+          "verdict": "avoid",
+          "outcome": "Not designed for low-latency mutable database reads/writes",
+          "explain": "Archive object storage targets infrequent compliance retention."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Choose consistency, latency, and scale characteristics accurately
 
 The architect's storage map for the connected-car platform:
 
@@ -111,8 +159,13 @@ cbt -instance=telemetry createtable vehicle_metrics families=m:maxage=90d
 
 The old PostgreSQL database keeps only accounts and subscriptions after migration.
 
-## Common pitfalls
+Map every workload by four criteria first: structured vs unstructured, transactional vs analytical, regional vs global strong consistency, and target read/write latency.
 
+:::predict Which managed database offers global strong consistency and horizontal write scaling for relational SQL workloads?
+Cloud Spanner combines relational SQL semantics and ACID transactions with horizontal global scale and external consistency.
+:::
+
+:::warning Avoid placing high-frequency transactional OLTP updates in BigQuery
 - **One database for every workload.** Different access patterns need different engines.
 - **Spanner for a small regional app.** It is excellent at scale but costs more than Cloud SQL for simple needs.
 - **Bigtable with sequential row keys.** Timestamps first create hotspots. Design keys that spread writes.
@@ -121,18 +174,19 @@ The old PostgreSQL database keeps only accounts and subscriptions after migratio
 - **Ignoring data residency.** Multi-region locations may store data outside a required country.
 
 - **Choosing a database without a migration path.** Moving from one engine to another later is expensive. Check how the data will grow over three to five years and pick a store that scales with it, or plan the migration point in advance.
+:::
 
-## Exam focus
-
+:::exam-lens Pick the exact Google Cloud storage or database for each access pattern
 - Choose between object, file and block storage, and Cloud Storage classes and locations.
 - Select Cloud SQL, AlloyDB, Spanner, Firestore, Bigtable, Memorystore or BigQuery from access pattern, scale and consistency.
 - Consider latency, availability, residency and cost in storage choices.
 - Design Bigtable row keys and BigQuery partitioning at a basic level.
 
-## Summary
+Key takeaways:
 
 - Match storage to access pattern: objects, files, blocks, relational, document, wide-column, cache, analytics.
 - Cloud Storage classes trade storage price against access cost and minimum duration.
 - Cloud SQL and AlloyDB for regional relational needs, Spanner for global scale and consistency.
 - Bigtable for massive key-based throughput, Firestore for app documents, BigQuery for analytics.
 - Location choices balance availability, latency and residency.
+:::

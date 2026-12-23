@@ -1,16 +1,36 @@
 ---
 id: pca-l-1.4
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.4]
 lang: ja
 title: "移行計画の作成: 評価、Migration Center、移行の波"
 summary: "Google Cloudへの移行を計画する方法を説明します。Migration Centerによる発見と評価、依存関係とネットワークの計画、移行の方式の選択、ワークロードのテスト、そして計画に必要なドキュメントと図を扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/migration-center/docs/migration-center-overview
+    title: "Migration Center overview (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["migration center"]
+  - url: https://cloud.google.com/architecture/migration-to-gcp-getting-started
+    title: "Migrate to Google Cloud: Get started"
+    checked: 2026-11-24
+    expect: ["migration"]
+  - url: https://cloud.google.com/vmware-engine/docs/overview
+    title: "Google Cloud VMware Engine overview"
+    checked: 2026-11-24
+    expect: ["vmware engine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief データセンター契約満了に伴い段階的な移行ウェーブを計画する
 ヨーロッパの保険会社は、14か月後に最後のデータセンターを閉鎖します。同社は、VMware上で動く900台のVM、60のOracleとSQL Serverのデータベース、ファイルサーバーの群、そしていくつかのメインフレームのバッチジョブを運用しています。過去の試みは、チームごとに共有の棚卸しもないまま独自に移行を計画したため、停滞しました。CIOは、クラウドアーキテクトに対して、すべてのワークロードの評価、グループごとの推奨される方式、移行中に必要なネットワーク、そして事業側が合意できる波のスケジュールを含む、単一の移行計画を求めています。
+:::
 
-## 押さえておくべきこと
+## Migration Centerで評価し移行ウェーブを設計する
 
 ### 移行のフェーズ
 
@@ -55,7 +75,55 @@ Googleの移行ガイダンスは、フェーズを次のように説明して�
 
 主な移行のリスクを、担当者と緩和策とともに一覧にします。スキルの不足（研修とパートナーのサポート）、不明な依存関係（より長い発見の期間）、ライセンスの監査（移動の前に契約を確認）、ハイブリッド接続の容量（大きな波の前に監視してアップグレード）、事業の凍結期間（停止しない日を合意）などです。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "pca-l-1-4-migration-wave",
+  "type": "branch",
+  "title": "移行ウェーブ戦略を選択する",
+  "prompt": "9か月後にデータセンター契約が終了します。レガシー資産の移行方針を計画してください。",
+  "trademark": "Google Cloud Professional Cloud Architect 試験ガイドに基づくブラウザシミュレーションラボです。Google Cloud および gcloud は Google LLC の商標です。OpenCert Academy は Google LLC と提携していません。",
+  "start": "urgent",
+  "nodes": {
+    "urgent": {
+      "prompt": "安定した請求アプリをコード変更最小で迅速に退去させる必要があります。",
+      "choices": [
+        {
+          "label": "まずリフト＆シフト（リホスト）し切替後に最適化する",
+          "next": "wave",
+          "verdict": "best",
+          "outcome": "変更リスクを抑え9か月期限を守れる",
+          "explain": "リホストはスケジュールリスクを低減します。"
+        },
+        {
+          "label": "移行前にマイクロサービスへ全面書き換えする",
+          "verdict": "avoid",
+          "outcome": "スコープ膨張で期限超過リスクが高い",
+          "explain": "短期退去時の全面書き換えは停滞しやすいです。"
+        }
+      ]
+    },
+    "wave": {
+      "prompt": "ウェーブ1に入れるべきワークロードはどれですか。",
+      "choices": [
+        {
+          "label": "IAM・NW・監視を検証できる低リスクな社内ツール",
+          "verdict": "best",
+          "outcome": "中核収益システム移行前に手順書を洗練できる",
+          "explain": "パイロットウェーブが本番切替リスクを下げます。"
+        },
+        {
+          "label": "事前リハーサルなしの中核収益データベース",
+          "verdict": "avoid",
+          "outcome": "未検証の基盤不備に重要収益が晒される",
+          "explain": "最重要資産をウェーブ1に入れてはいけません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## アプリごとにリホスト、リプラットフォーム、リファクター、廃棄を選ぶ
 
 アーキテクトによる、この保険会社の計画は次のとおりです。
 
@@ -78,27 +146,33 @@ Googleの移行ガイダンスは、フェーズを次のように説明して�
 
 各波のランブックには、サーバー、その依存関係、テストケース、担当者、切り替えのタイムライン、ロールバックのきっかけを記載します（「注文のテストが2時間後も失敗したら、DNSを戻し、元のVMの電源を入れる」）。
 
-## よくある落とし穴
+依存関係を自動検出し、通信量の多いアプリとDBの組は同じウェーブで移行してください。
 
+:::predict コアDBより先に低リスクで理解しやすいワークロードを移行ウェーブに入れるべきなのはなぜですか。
+パイロットウェーブにより最小限の影響範囲でランディングゾーンIAM、NW、監視、切替手順を検証できるためです。
+:::
+
+:::warning 遅延を測らず密結合システムを別々のウェーブで分断しない
 - **ランディングゾーンとネットワークの準備ができる前に波を始めること。** チームが安全でない近道を作ってしまいます。
 - **現在の割り当てを基準にサイズを決めること。** Migration Centerで測定した使用率を使ってください。
 - **依存関係を無視すること。** 分割されたアプリケーションは、ハイブリッド接続をまたぐレイテンシに苦しみます。
 - **ライセンスを忘れること。** ライセンスのルールは、移行先とコストを変えることがあります。
 - **ロールバックの計画がないこと。** どの切り替えにも、テスト済みの戻り方が必要です。
 - **厳しい期限の下でリファクタリングすること。** まずリホストし、データセンターを閉じた後にモダナイズしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 検出、ランディングゾーン準備、ウェーブ実行の順序を設計する
 - Migration Centerを、発見、評価、グループ化、コストの見積もりに使う。
 - ワークロードに対して、リホスト、リプラットフォーム、リファクタリング、再購入、廃止、保持を選ぶ。
 - 移行の波について、依存関係、ハイブリッドネットワーク、テスト、ロールバックを計画する。
 - 計画の中で、ライセンスと財務への影響を考慮する。
 - Database Migration Service、Storage Transfer Service、Transfer Applianceといったデータ移行のツールを選ぶ。
 
-## まとめ
+主なポイント:
 
 - 評価し、計画し、移行し、最適化する。計画は最初の2つのフェーズから生まれる。
 - Migration Centerは、棚卸し、使用率、依存関係、TCOを提供する。
 - ワークロードのグループごとに方式を決める。期限があるときは、まずリホストすることが多い。
 - ランディングゾーン、ハイブリッドネットワーク、DNSは、最初の波より前に用意する。
 - 波は依存関係に基づき、テストされ、元に戻せるものにする。
+:::

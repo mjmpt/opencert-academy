@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Cutover rehearsal catches stale DNS TTL and rollback gaps
 Halfway through a migration, a retailer has its web shop on Google Cloud, its warehouse management system still on-premises, user accounts in an on-premises Active Directory, and orders flowing between both sides. Last weekend the shop could not reach the warehouse API because a firewall rule on the hybrid link was missing, and staff could not log in to a newly migrated reporting tool because it pointed to a domain controller that had been switched off. The architect must design how migrated and remaining systems coexist until the last wave is done.
+:::
 
-## What you need to know
+## Plan hybrid integration, data sync, and zero-downtime cutovers
 
 ### Coexistence is the normal state
 
@@ -81,7 +81,7 @@ Operations teams must run both environments at once, so plan the operating model
 
 These items are easy to forget because they are not technical tasks of the migration itself, yet they cause many of the problems users see.
 
-## How it works in practice
+## Verify DNS, traffic shifting, and backout triggers before go-live
 
 The architect's coexistence design for the retailer:
 
@@ -99,8 +99,13 @@ gcloud dns managed-zones create corp-forward \
 4. **Data**: the order database is replicated with Database Migration Service; the warehouse API is called through an internal load balancer endpoint reachable from on-premises.
 5. **Runbook rule**: no on-premises server is switched off until every system in the dependency map that used it has passed tests against its replacement.
 
-## Common pitfalls
+Keep a written go/no-go checklist naming business owners, synthetic smoke tests, data reconciliation row counts, and exact rollback thresholds before flipping live traffic.
 
+:::predict Why should engineers lower DNS TTL values days before a scheduled migration cutover?
+Lower TTLs expire cached records faster so clients shift quickly to the new cloud endpoint and can roll back rapidly if needed.
+:::
+
+:::warning Avoid cutting over production databases without a rehearsed rollback trigger
 - **Hard-coded IP addresses and hostnames of individual servers.** They break when servers move. Use DNS names and service endpoints.
 - **Firewall rules added only for the new side.** Return paths and on-premises rules are forgotten. Generate rules from the dependency map for both sides.
 - **Switching off identity infrastructure early.** Domain controllers and DNS are dependencies for many systems. Retire them last.
@@ -109,18 +114,19 @@ gcloud dns managed-zones create corp-forward \
 - **Single hybrid connection.** One link failure stops the business mid-migration. Build redundant connections.
 
 - **Long TTLs on DNS records that will change.** Clients keep old addresses after cutover. Lower TTLs a few days before each wave.
+:::
 
-## Exam focus
-
+:::exam-lens Coordinate dual-run validation, cutover gates, and post-migration cleanup
 - Design hybrid DNS (forwarding zones, inbound policies), identity sync and SSO for coexistence.
 - Choose cutover patterns: big bang, phased, parallel run, canary.
 - Plan data synchronization with Database Migration Service and transfer services.
 - Include integration testing, data validation and rollback in migration plans.
 
-## Summary
+Key takeaways:
 
 - Migrations spend months in a hybrid state; design it to be stable.
 - Hybrid connectivity, DNS forwarding and identity synchronization keep systems working across sides.
 - Keep data in sync until cutover, and validate it.
 - Choose a cutover pattern per system and rehearse rollback.
 - Retire shared infrastructure such as DNS and domain controllers last.
+:::

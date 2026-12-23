@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief External SOC 2 audit requests continuous evidence exports
 A B2B software company must obtain a SOC 2 Type II report to sign enterprise customers. The auditor will test controls over twelve months: access management, change management, logging and monitoring, incident response, backups and vendor management. The company runs on Google Cloud, has good engineers but little process, and the CEO asks the architect what must be in place before the observation period starts and how to collect evidence without burying engineers in screenshots.
+:::
 
-## What you need to know
+## Automate compliance monitoring, attestations, and audit evidence
 
 ### Certifications and reports
 
@@ -73,7 +73,7 @@ Define controls, assign owners, automate evidence collection (exports, scheduled
 
 Auditors also check how you manage your providers. Keep a list of vendors that process customer data (including Google Cloud and any SaaS tools), their certifications or reports, the contract terms for data protection, and the date of the last review. Review the provider reports each year and note any exceptions they contain that affect your controls.
 
-## How it works in practice
+## Export immutable logs and posture findings to SIEM archives
 
 The architect's plan:
 
@@ -100,8 +100,13 @@ The readiness assessment finds two gaps (no restore tests, no formal incident ru
 
 Agree early on the scope (systems, locations, trust services criteria), the sample sizes the auditor will test, and the format of evidence. Give the auditor read-only access to an evidence bucket or reports rather than to production. Keep a log of auditor requests and responses. Exceptions found during the period are better reported with a remediation than hidden; auditors look for whether issues are found and fixed.
 
-## Common pitfalls
+Remember that Google Cloud shares compliance responsibility: verify inherited platform certifications while documenting your own IAM, encryption, and app-level controls.
 
+:::predict Why should Admin Activity and Data Access audit logs be exported to a dedicated locked sink project?
+Centralizing logs in a separate project with retention locks prevents compromised workload admins from altering or erasing their own trail.
+:::
+
+:::warning Avoid scrambling manually for screenshots right before annual audits
 - **Starting the observation period before controls run.** Exceptions appear in the report. Do a readiness assessment first.
 - **Log buckets that are not locked.** Retention could be reduced. Lock buckets that hold audit evidence.
 - **Data Access logs disabled.** You cannot show who read sensitive data. Enable them where required.
@@ -110,15 +115,15 @@ Agree early on the scope (systems, locations, trust services criteria), the samp
 - **Assuming provider reports cover everything.** They cover inherited controls only.
 
 - **Evidence scattered across personal drives.** Auditors find gaps and requests take weeks. Keep evidence in one controlled location, organized by control and period, with access limited to the audit team.
+:::
 
-## Exam focus
-
+:::exam-lens Sustain continuous compliance monitoring and third-party attestations
 - Know what SOC 2 (Type I and II), ISO 27001 and PCI DSS cover, and how provider reports are used.
 - Design audit logging: log types, aggregated sinks, locked buckets, retention and access.
 - Use policy as code, Security Command Center and pipeline checks for continuous compliance.
 - Plan evidence collection and audit readiness.
 
-## Summary
+Key takeaways:
 
 - Certifications test controls over time; provider reports cover the infrastructure.
 - Centralize and lock audit logs with the required retention.
@@ -126,3 +131,4 @@ Agree early on the scope (systems, locations, trust services criteria), the samp
 - Monitor compliance continuously with Security Command Center and pipeline checks.
 - Automate evidence and run readiness assessments before audits.
 - Keep a vendor register with each provider's reports, contract terms and review dates.
+:::

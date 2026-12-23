@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Multi-vendor telemetry pipeline requires decoupling and observability
 An insurance company is building a claims platform on Google Cloud. It must exchange data with 40 repair shops (some with modern APIs, some that only upload CSV files at night), a fraud scoring vendor that answers in under a second, the company's mainframe policy system on-premises, and a data warehouse for regulators. The first design draft shows boxes for the core services but nothing about how data enters and leaves, or how anyone will know when an integration breaks. The review board sends it back with one comment: "Integration and observability are requirements, not details."
+:::
 
-## What you need to know
+## Design integration, data movement, and observability upfront
 
 ### Integration patterns
 
@@ -76,7 +76,7 @@ Google Cloud Observability (Cloud Monitoring, Cloud Logging, Cloud Trace, Cloud 
 
 Three questions decide the integration mechanism. Does the caller need the result to continue? Then a synchronous API call with a timeout and a fallback. Does one event need to reach several independent consumers, or does the consumer need to work at its own pace? Then Pub/Sub, with a subscription per consumer, retries and a dead-letter topic. Is the trigger a change in a Google Cloud service, such as a new object in a bucket or an audit log entry? Then Eventarc routes the event to Cloud Run or workflows with filtering, without custom polling code. Writing these three questions into the design template keeps teams from defaulting to synchronous REST calls between every pair of services.
 
-## How it works in practice
+## Eliminate brittle point-to-point scripts across teams
 
 The revised integration section of the claims design:
 
@@ -101,26 +101,32 @@ alerting:
 
 Each partner has a log-based metric for failed submissions and a dashboard tile. When shop 17's uploads fail at 02:00, the on-call engineer sees it before the shop calls.
 
-## Common pitfalls
+Define correlation IDs, structured JSON logging, and alerting ownership before writing service code so platform teams can debug cross-service latency from day one in production.
 
+:::predict Why is Pub/Sub preferred over direct synchronous HTTP calls between microservices handling spiky event loads?
+Pub/Sub buffers bursts asynchronously so downstream consumers scale smoothly without dropping events or cascading timeouts.
+:::
+
+:::warning Avoid treating logging and monitoring as post-launch add-ons
 - **Synchronous calls for everything.** One slow dependency stalls the whole flow. Use asynchronous messaging where users do not need an immediate answer.
 - **Exposing backends directly to partners.** No quotas, no analytics, no versioning. Put an API management layer in front.
 - **Ignoring egress.** Moving large datasets across regions or back on-premises adds cost every month.
 - **No schema agreements.** A partner changes a field and consumers break silently. Version and validate schemas.
 - **Observability added after launch.** Problems then take days to diagnose. Design logs, metrics, traces and SLOs from day one.
 - **No dead-letter handling.** Messages that cannot be processed disappear or block the queue. Use dead-letter topics and alerts.
+:::
 
-## Exam focus
-
+:::exam-lens Embed SLOs, tracing, and decoupled integration into initial designs
 - Choose synchronous, asynchronous, event-driven, batch or streaming integration for a scenario.
 - Recommend Apigee for managing partner and public APIs.
 - Plan data movement with egress, latency and security in mind.
 - Include observability (logs, metrics, traces, SLOs, alerts) as a design requirement.
 
-## Summary
+Key takeaways:
 
 - Integrations follow the interaction: APIs for answers, Pub/Sub for decoupling, events for reactions, batch for files.
 - Apigee manages external APIs with security, quotas and analytics.
 - Every dataset has a planned path, with cost, latency and security considered.
 - Observability is designed in: structured logs, business metrics, traces and SLOs.
 - Integration failures need visible dashboards and dead-letter handling.
+:::

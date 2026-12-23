@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief FinOps review trims idle cloud spend while funding platform training
 A national retailer approved a cloud program a year ago. The technology works, but the program is behind: store operations managers resist the new inventory system, the finance team is upset that cloud costs appear as monthly operating expenses that vary, the data center team fears for their jobs, and two projects were built but nobody uses them. The board asks the cloud architect, who is trusted by both IT and business, to help get the program back on track. This is the part of the role the exam calls analyzing and defining business processes.
+:::
 
-## What you need to know
+## Align stakeholders, change management, skills, and FinOps cost controls
 
 ### Stakeholder management
 
@@ -73,7 +73,7 @@ Business continuity planning covers people and processes as well as systems: whi
 
 Finance teams relate better to cost per order, per customer or per transaction than to cost per service. Combine billing export data (with labels) and business metrics (orders per day from the application database or BigQuery) in a dashboard that shows cost per unit over time. When cost per order falls as volume grows, the platform is scaling well; when it rises, there is waste or a design problem to investigate. This view also helps product managers decide whether a new feature is worth its running cost.
 
-## How it works in practice
+## Use budgets, labels, CUDs, and right-sizing recommendations
 
 The architect's recovery plan for the program:
 
@@ -97,8 +97,13 @@ Six months later, adoption is above 90 percent in pilot stores and the cost fore
 
 Executives decide on outcomes, risk and money, not on services. Present architecture options as business choices: what each option enables, what it costs now and per year, what risk it leaves, and when the business will see results. Use one page and one clear recommendation, with the detail available on request. Report progress in the KPIs agreed at the start, so the program's value stays visible.
 
-## Common pitfalls
+Combine automated budget alerts with monthly FinOps reviews involving both finance and engineering leads so optimizations protect reliability as well as margins.
 
+:::predict Which billing practice gives finance accurate per-team cloud cost visibility?
+Consistent resource labels exported to BigQuery Billing Export allow granular chargeback and showback across departments and environments.
+:::
+
+:::warning Avoid buying long-term committed use discounts before right-sizing workloads
 - **Designing without users.** Systems that ignore how people work are not adopted. Involve users early.
 - **Technical language with business stakeholders.** Decisions stall. Explain trade-offs in cost, risk and time.
 - **Ignoring fear of job loss.** Resistance grows. Plan reskilling and new roles.
@@ -107,19 +112,20 @@ Executives decide on outcomes, risk and money, not on services. Present architec
 - **No adoption metrics.** Projects are declared done without value. Track usage and outcomes.
 
 - **Cost decisions without engineers.** Finance can see spend but not the cause. Review costs together in a regular FinOps meeting.
+:::
 
-## Exam focus
-
+:::exam-lens Connect governance, cost visibility, and organizational readiness
 - Manage stakeholders through influencing and facilitation, and structure decision-making.
 - Plan organizational change management and skills readiness.
 - Define customer success measures and track adoption.
 - Explain CapEx versus OpEx and apply cost optimization practices (budgets, labels, commitments, recommendations).
 - Include people and processes in business continuity.
 
-## Summary
+Key takeaways:
 
 - Architects succeed through people: stakeholders, users and teams.
 - Clear decision processes and records keep programs moving.
 - Change management and training drive adoption.
 - Cloud moves spending to OpEx; budgets, labels, commitments and FinOps keep it predictable.
 - Business continuity covers processes and people, not only systems.
+:::

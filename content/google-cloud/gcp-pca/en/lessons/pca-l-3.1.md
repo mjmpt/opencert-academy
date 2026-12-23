@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief IAM audit eliminates primitive Owner roles across production projects
 A fintech company grew from 10 to 300 engineers in two years. Its Google Cloud organization has 180 projects created ad hoc, many engineers have the Owner role on production projects "to move faster", service accounts are shared across applications, and an auditor found that the same person can change payment code and approve its release. The new CISO asks the architect to redesign identity and access so that it scales, follows least privilege, and enforces separation of duties.
+:::
 
-## What you need to know
+## Design resource hierarchy, IAM policies, and separation of duties
 
 ### The resource hierarchy
 
@@ -76,7 +76,70 @@ Use **IAM Recommender** and the **Policy Analyzer** to find unused permissions a
 
 Two common patterns exist. **Environment first** (production, non-production at the top, then business units) makes it easy to apply strict policies to all production at once. **Business unit first** (retail, payments at the top, then environments) suits companies whose units have very different rules or budgets. Many organizations combine them with a shallow structure: a few top-level folders for shared services, security and sandboxes, and environment folders inside business units. Whichever you choose, keep the tree shallow (three or four levels), name folders consistently, and automate project creation so every project lands in the right place with labels for owner, cost center and data classification.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "pca-l-3-1-org-hierarchy",
+  "mode": "flow",
+  "platform": "Cloud Resource Manager",
+  "title": "IAM and Org Policy inheritance across the hierarchy",
+  "caption": "Policies applied at higher nodes cascade downward to simplify enterprise governance.",
+  "trademark": "Illustrative architecture schematic aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud, BigQuery, GKE, Cloud Run, Pub/Sub, Dataflow, and Cloud Interconnect are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "nodes": [
+    {
+      "id": "org",
+      "label": "Organization",
+      "sub": "Root domain"
+    },
+    {
+      "id": "folder",
+      "label": "Folders",
+      "sub": "Prod / Non-Prod"
+    },
+    {
+      "id": "proj",
+      "label": "Projects",
+      "sub": "Billing & isolation"
+    },
+    {
+      "id": "res",
+      "label": "Resources",
+      "sub": "VMs / Buckets / BQ"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Organization root",
+      "note": "Global guardrails like allowed regions and domain-restricted sharing apply here.",
+      "activeNodes": [
+        "org"
+      ]
+    },
+    {
+      "label": "2. Departmental folders",
+      "note": "Separate Production, Staging, and Sandbox policies cleanly.",
+      "activeNodes": [
+        "folder"
+      ]
+    },
+    {
+      "label": "3. Project trust boundary",
+      "note": "Projects isolate APIs, billing, quotas, and workload IAM bindings.",
+      "activeNodes": [
+        "proj"
+      ]
+    },
+    {
+      "label": "4. Individual resources",
+      "note": "Effective permissions are the union of inherited Allow bindings minus Deny policies.",
+      "activeNodes": [
+        "res"
+      ]
+    }
+  ]
+}
+```
+
+## Apply least privilege with groups, custom roles, and conditions
 
 The architect's redesign:
 
@@ -107,8 +170,13 @@ Owner bindings on production drop from 140 to 3 break-glass identities.
 
 Access design fails when people change jobs. Tie Google Cloud groups to the HR-driven identity lifecycle: when someone joins, they get group memberships for their role; when they move teams, old groups are removed; when they leave, the identity provider disables them everywhere. Run quarterly reviews where group owners confirm members, and use IAM Recommender reports to remove unused roles.
 
-## Common pitfalls
+Prefer Workload Identity Federation for external CI/CD and Kubernetes workloads so services exchange short-lived tokens instead of downloading static JSON key files.
 
+:::predict Why should Google Cloud IAM policies assign roles to Google Groups rather than individual user emails?
+Groups keep permissions aligned with job functions so onboarding, transfers, and offboarding update access centrally without policy sprawl.
+:::
+
+:::warning Avoid granting primitive Owner/Editor roles or long-lived service account keys
 - **Basic roles in production.** Owner and Editor grant far too much. Use predefined or custom roles.
 - **Roles granted to individuals.** Leavers keep access. Grant to groups.
 - **Shared service accounts.** One compromise affects many apps. One service account per workload.
@@ -117,16 +185,16 @@ Access design fails when people change jobs. Tie Google Cloud groups to the HR-d
 - **Same person codes and approves.** Separate duties through groups and pipelines.
 
 - **Break-glass accounts without monitoring.** Emergency accounts with high privileges are attractive targets. Store their credentials securely, alert on every sign-in and review each use.
+:::
 
-## Exam focus
-
+:::exam-lens Trace IAM inheritance from Organization down to individual resources
 - Design organizations, folders and projects for policy inheritance.
 - Choose basic, predefined or custom roles, allow and deny policies, and conditions.
 - Apply service account best practices and keyless authentication.
 - Use organization policies as guardrails.
 - Implement separation of duties with groups, pipelines and separate audit projects.
 
-## Summary
+Key takeaways:
 
 - The resource hierarchy carries IAM and organization policies down to resources.
 - Grant least-privilege roles to groups; avoid basic roles in production.
@@ -134,3 +202,4 @@ Access design fails when people change jobs. Tie Google Cloud groups to the HR-d
 - Organization policies and deny policies are guardrails that hold regardless of permissions.
 - Separation of duties keeps any one person from completing a risky action alone.
 - Keep the folder tree shallow and automate project creation with labels for owner, cost center and data classification.
+:::

@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Multi-region API chooses between global external and internal LBs
 A sports streaming company serves its website and APIs to viewers in 30 countries. The video player API runs on GKE in two regions, the account service on Cloud Run, a legacy subscription system still runs on-premises, and match statistics come from a partner's service. Viewers in South America complain about slow page loads, the on-premises system cannot be reached by the cloud front end without public exposure, and the security team wants one place to enforce WAF rules. The architect must configure load balancing and private access for all of these backends.
+:::
 
-## What you need to know
+## Configure external, internal, pass-through, and proxy load balancers
 
 ### The global external Application Load Balancer
 
@@ -80,7 +80,7 @@ Serving from the edge with Cloud CDN, enabling HTTP/2 and HTTP/3 (QUIC), and pla
 
 The URL map is where many design decisions become visible, so plan it like an API: group paths by backend and by caching behavior, keep one host per product or audience, and decide which paths need Cloud Armor rules that differ from the default. Use **path matchers** and **route rules** for advanced cases such as header-based routing to a canary backend, request and response header changes, redirects from HTTP to HTTPS, and traffic splitting by weight between two backend services during a migration. Keep the URL map in Terraform so every routing change is reviewed.
 
-## How it works in practice
+## Connect cloud-adjacent partner services via Private Service Connect
 
 The architect's configuration:
 
@@ -112,8 +112,13 @@ Adding the `southamerica-east1` backends cut page load time for viewers in Brazi
 
 Every backend service needs a health check that reflects the application, such as an HTTP path that verifies the service and its critical dependency. The load balancer stops sending traffic to unhealthy endpoints and shifts users to the next closest healthy region. For hybrid NEGs, health checks travel over the Interconnect and must be allowed by on-premises firewalls.
 
-## Common pitfalls
+Configure accurate HTTP(S) health checks mirroring real application readiness (not just TCP port open) so unhealthy instances drain automatically before affecting users.
 
+:::predict When should you pick an internal Application Load Balancer over a global external Application Load Balancer?
+Choose an internal Application Load Balancer when clients reside strictly inside your VPC or connected hybrid networks and traffic must stay private.
+:::
+
+:::warning Avoid terminating external TLS with outdated policies or self-managed certificates
 - **One region for global users.** Latency suffers. Add backends near users behind the global load balancer.
 - **Exposing on-premises systems with public IPs.** Use hybrid NEGs over private connectivity.
 - **Instance group backends for GKE when container-native load balancing is available.** Extra hops and weaker health checks. Use NEGs.
@@ -122,18 +127,19 @@ Every backend service needs a health check that reflects the application, such a
 - **Health checks blocked by firewalls.** Allow Google's health check ranges, including for hybrid backends.
 
 - **No plan for certificates on many domains.** Expiring or missing certificates break sites. Use Google-managed certificates or Certificate Manager maps for all hostnames.
+:::
 
-## Exam focus
-
+:::exam-lens Match load balancer scope, layer, and SSL termination to workloads
 - Configure the global external Application Load Balancer with URL maps, backend services, backend buckets and Cloud CDN.
 - Choose NEG types for GKE, serverless, hybrid, internet and PSC backends.
 - Choose internal or regional load balancers where traffic must stay private or regional.
 - Use Private Google Access, PSC and private services access for cloud-adjacent services.
 
-## Summary
+Key takeaways:
 
 - One anycast IP, edge TLS and URL maps make the global Application Load Balancer the front door for web apps.
 - NEGs connect GKE pods, serverless services, on-premises endpoints and published services.
 - Cloud CDN and nearby backends reduce latency; Cloud Armor protects every backend.
 - Internal and regional load balancers serve private and residency-bound traffic.
 - PSC and private access keep traffic to Google and partner services off the internet.
+:::

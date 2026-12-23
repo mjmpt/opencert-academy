@@ -1,16 +1,44 @@
 ---
 id: pca-l-3.1d
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.1]
 lang: ja
 title: "安全なリモートアクセス、ソフトウェアサプライチェーン、AIの保護"
 summary: "Google Cloudでアクセス経路と配信パイプラインを保護する方法です。IAP、サービスアカウントのなりすまし、Workload Identity Federation、Artifact Registry、Binary Authorizationと SLSA 形式の来歴、Model ArmorとSensitive Data ProtectionによるAIシステムの保護を扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/iam/docs/workload-identity-federation
+    title: "Workload Identity Federation"
+    checked: 2026-11-24
+    expect: ["workload identity federation"]
+  - url: https://cloud.google.com/iam/docs/service-account-impersonation
+    title: "Service account impersonation"
+    checked: 2026-11-24
+    expect: ["impersonat"]
+  - url: https://cloud.google.com/binary-authorization/docs/overview
+    title: "Binary Authorization overview"
+    checked: 2026-11-24
+    expect: ["binary authorization"]
+  - url: https://cloud.google.com/software-supply-chain-security/docs/overview
+    title: "Software supply chain security overview"
+    checked: 2026-11-24
+    expect: ["supply chain"]
+  - url: https://cloud.google.com/security-command-center/docs/model-armor-overview
+    title: "Model Armor overview"
+    checked: 2026-11-24
+    expect: ["model armor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ゼロトラスト推進でリモート技術者とコンテナビルドを保護
 あるソフトウェア企業は、GitHub Actionsから Google Cloud にデプロイしています。認証にはサービスアカウントのキーを使い、そのキーはリポジトリのシークレットとして保存されています。エンジニアは、個人の鍵を使って本番のVMにSSHで接続しています。先月、公開パッケージの依存関係が侵害され、誰も気づかないうちにコンテナのイメージに入り込みました。同社はまた、カスタマーサポートのチャットボットを公開しようとしています。セキュリティチームは、パイプラインと人の両方にキーレスのアクセスを求めています。検証済みのイメージだけが実行されるサプライチェーンも求めています。さらに、チャットボットをプロンプトインジェクションと情報漏えいから守ることも求めています。
+:::
 
-## 押さえておくべきこと
+## リモートアクセス、ソフトウェアサプライチェーン、AIワークロードを堅牢化する
 
 ### 人のための安全なリモートアクセス
 
@@ -46,7 +74,7 @@ AIアプリは、新しい攻撃対象を生み出します。
 
 攻撃者が試みそうなことと、それぞれに対する管理策を一覧にしてください。利用者の入力や取得した文書を通じて指示を注入すること(Model Armorによる審査を行い、取得したコンテンツをデータとして扱い、指示としては扱いません)。他の顧客のデータを引き出すこと(現在の利用者のレコードだけを根拠にし、ツール内で認可を確認します)。エージェントに有害な操作をさせること(最小権限のツールを使い、返金やアカウントの変更には人による確認を求めます)。サービスを悪用してコストを膨らませること(利用者ごとのクォータとレート制限)。ツールやデータソースを追加するたびに、脅威モデルを見直してください。
 
-## 実際の仕組み
+## IAP、Binary Authorization、SBOM、プロンプトインジェクション対策を適用する
 
 アーキテクトによる変更は次のとおりです。
 
@@ -70,8 +98,13 @@ gcloud iam workload-identity-pools providers create-oidc github \
 
 テストされない管理策は、静かに失敗することがあります。セキュリティのテストを、パイプラインと定期的な演習に加えてください。署名のないイメージをデプロイしようとして、Binary Authorization がそれをブロックすることを確認します。別のブランチから連携 ID を使おうとして、条件がそれを拒否することを確認します。プロンプトやモデルを変更するたびに、インジェクションのプロンプトを含むチャットボットの評価セットを実行します。IAP となりすましのログを毎月レビューし、普段と違うパターンがないか確認します。
 
-## よくある落とし穴
+AIの検索バックエンド側でIAM権限を独立適用し、プロンプトインジェクションによる無許可参照を防いでください。
 
+:::predict Binary Authorizationはソフトウェア配信時にGKEクラスタをどう守りますか。
+信頼されたビルド基盤で暗号署名・検証されたコンテナイメージのみのデプロイを強制します。
+:::
+
+:::warning Identity-Aware Proxyで足りる場面でSSHポート22を全世界公開しない
 - **CI システムにサービスアカウントのキーを置く。** キーは漏えいし、期限切れにもなりません。Workload Identity Federation を使ってください。
 - **属性の条件がない連携。** 同じプロバイダの、どのリポジトリでもアクセスできてしまいます。リポジトリとブランチで制限してください。
 - **本番に個人の SSH キーを使う。** アクセスの取り消しと監査が困難です。OS Login と IAP を使ってください。
@@ -80,15 +113,15 @@ gcloud iam workload-identity-pools providers create-oidc github \
 - **広すぎるツール権限を持つエージェント。** 操作されたエージェントは、広範囲に作用してしまいます。ツールには最小権限を与えてください。
 
 - **個人データを含むプロンプト全体をログに記録する。** ログが新たな漏えい元になります。ログに記録する前に機密データをマスクし、モデルのログを読める人を制限してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 開発者アクセス、ビルド成果物、AIエンドポイントを端から端まで守る
 - 人の安全なアクセスには、IAP、OS Login、サービスアカウントのなりすましを選べること。
 - 外部のワークロードには、属性の条件を付けた Workload Identity Federation を使えること。
 - Artifact Registry、Cloud Build の来歴、Binary Authorization でサプライチェーンを保護できること。
 - Model Armor、Sensitive Data Protection、最小権限のツールでAIシステムを保護できること。
 
-## まとめ
+主なポイント:
 
 - 人は IAP と OS Login を通じてシステムにアクセスします。なりすましが、共有キーに置き換わります。
 - Workload Identity Federation は、外部のワークロードに、キーレスで条件付きのアクセスを与えます。
@@ -96,3 +129,4 @@ gcloud iam workload-identity-pools providers create-oidc github \
 - AIシステムには、プロンプトと回答の審査、そしてデータ保護が必要です。
 - セキュリティの管理策は定期的にテストし、正しくブロックすることを確認してください。
 - AIアシスタントごとに脅威モデルを持ち、ツールやデータソースが変わったら更新してください。
+:::

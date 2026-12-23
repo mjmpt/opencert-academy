@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Platform team compares Cloud Run, GKE Autopilot, and Compute Engine
 An e-commerce group is consolidating platforms after an acquisition. It has a Java monolith on VMware, 25 microservices in containers, nightly batch jobs that score customers, a legacy Windows application tied to a vendor license, and a new image-recognition feature that needs GPUs. Leadership wants the lowest operations effort that still meets each workload's needs. The architect must map each workload to a Google Cloud compute option and explain the choice.
+:::
 
-## What you need to know
+## Choose serverless, container orchestration, VM, and GPU compute
 
 ### Compute Engine
 
@@ -99,7 +99,55 @@ A short list of questions settles most compute choices:
 
 Answer these in the design document. They are also the questions exam scenarios hide in phrases such as "the team has no Kubernetes experience" or "the application requires a specific Linux kernel module".
 
-## How it works in practice
+```oca-lab
+{
+  "id": "pca-l-1-3c-compute-choice",
+  "type": "branch",
+  "title": "Choose the right Google Cloud compute runtime",
+  "prompt": "Pick the managed runtime offering the best balance of control and operational effort.",
+  "trademark": "Simulated browser lab aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud and gcloud are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "start": "stateless",
+  "nodes": {
+    "stateless": {
+      "prompt": "A team ships stateless containerized APIs with unpredictable bursts and wants zero node management.",
+      "choices": [
+        {
+          "label": "Cloud Run",
+          "next": "custom",
+          "verdict": "best",
+          "outcome": "Containers scale automatically including to zero with minimal toil",
+          "explain": "Cloud Run abstracts cluster nodes completely for stateless HTTP/event services."
+        },
+        {
+          "label": "GKE Standard with manual node upgrades",
+          "verdict": "avoid",
+          "outcome": "Adds unnecessary cluster ops overhead for a simple API",
+          "explain": "Reserve GKE Standard for custom node, kernel, or DaemonSet needs."
+        }
+      ]
+    },
+    "custom": {
+      "prompt": "A second workload requires specialized GPU drivers and custom kernel tuning on long-running VMs.",
+      "choices": [
+        {
+          "label": "Compute Engine with GPU accelerators",
+          "verdict": "best",
+          "outcome": "Full OS, driver, and hardware control for specialized workloads",
+          "explain": "Compute Engine gives complete VM-level control when managed layers cannot fit."
+        },
+        {
+          "label": "Cloud Run functions",
+          "verdict": "avoid",
+          "outcome": "Cannot customize host kernel modules or attach bare OS drivers",
+          "explain": "Serverless functions abstract the host OS completely."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Right-size runtime flexibility against operational overhead
 
 The architect's mapping:
 
@@ -122,8 +170,13 @@ gcloud run jobs execute score-customers --region=europe-west1
 
 The operations team now manages one VMware Engine private cloud, one Autopilot cluster and a few VMs, instead of 140 VMs.
 
-## Common pitfalls
+Document escape hatches alongside managed choices: Cloud Run, GKE, and Compute Engine all run OCI containers, letting teams migrate upward only when custom kernels, GPUs, or DaemonSets require it.
 
+:::predict When should an architect choose Cloud Run over GKE Standard for a stateless HTTP API?
+Cloud Run excels for stateless containerized APIs that scale to zero and need minimal cluster management overhead.
+:::
+
+:::warning Avoid deploying full GKE clusters solely to run one stateless webhook
 - **GKE Standard when Autopilot would do.** Standard adds node management. Use Autopilot unless you need node control.
 - **Compute Engine for stateless web apps.** Cloud Run removes patching and scaling work.
 - **Spot VMs for workloads that cannot be interrupted.** Use them only with checkpoints or retries.
@@ -133,18 +186,19 @@ The operations team now manages one VMware Engine private cloud, one Autopilot c
 
 - **Forgetting startup time.** Cold starts on Cloud Run and VM boot times affect latency-sensitive services. Use minimum instances for Cloud Run, preinstalled images for VMs and readiness probes for GKE so new capacity serves traffic only when it is ready.
 - **No plan for state.** Local disks on VMs and containers disappear when instances are replaced. Keep state in managed databases, Cloud Storage or Filestore.
+:::
 
-## Exam focus
-
+:::exam-lens Balance portability, control, and ops toil across compute options
 - Map workloads to Compute Engine, GKE (Autopilot or Standard), Cloud Run services, jobs and functions, or VMware Engine.
 - Choose machine families, custom machine types, Spot VMs, sole-tenant nodes and committed use discounts.
 - Prefer managed and serverless options when requirements allow.
 - Recognize when GPUs, TPUs or specialized machines are needed.
 
-## Summary
+Key takeaways:
 
 - Compute Engine gives full control; choose machine families, custom types and Spot where they fit.
 - GKE Autopilot runs Kubernetes with Google managing nodes; Standard gives node control.
 - Cloud Run runs containers and functions serverlessly, including batch jobs.
 - VMware Engine moves VMware estates without conversion.
 - Choose the most managed option that meets the workload's needs.
+:::

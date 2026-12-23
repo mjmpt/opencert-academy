@@ -20,17 +20,25 @@ sources:
     title: "Cloud Monitoring overview"
     checked: 2026-11-24
     expect: ["cloud monitoring"]
+  - url: https://docs.cloud.google.com/support/docs/customer-care-procedures
+    title: "Create and manage support cases"
+    checked: 2026-12-23
+    expect: ["support case priority", "escalate a case"]
+  - url: https://docs.cloud.google.com/support/docs/best-practices
+    title: "Best practices for working with Customer Care"
+    checked: 2026-12-23
+    expect: ["priority", "escalating"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Production team establishes escalation tiers and capacity forecasts
 Six months after launch, a travel booking platform is stable, but problems appear in support: a quota limit stopped new bookings during a sale because nobody watched quota use, a support case to Google took a day to get a useful answer because it lacked details, costs grew 30 percent with flat traffic, and two services have no clear owner since their team was reorganized. The architect is asked to set up how deployed solutions are supported over time.
+:::
 
-## What you need to know
+## Operate support models, capacity planning, and ongoing FinOps
 
 ### Ownership and on-call
 
@@ -44,6 +52,9 @@ Google Cloud offers support plans with different response times, channels and se
 - Open cases with the right **priority** (based on business impact), the **project ID, resource names, region, timestamps (with time zone)**, error messages, what changed, and what you already tried.
 - Use the **Service Health** dashboard and **Personalized Service Health** to check for known incidents affecting your resources.
 - Grant support **access** to details only as needed, and use Access Transparency logs to see provider access where available.
+
+
+For the sale rehearsal, use the sample booking impact to practice setting priority instead of choosing from a percentage alone. If bookings remain usable with a quick workaround, classify the case from that degraded impact; if the production service is unusable with critical business impact and no quick workaround, set P1. If impact changes, update the priority and explain what changed. Escalate when the resolution process is stuck or breaks down, not simply to request a faster response. Google assigns an escalated case to an Escalation Manager and notifies the customer within an hour. Use the [case priority and escalation guidance](https://docs.cloud.google.com/support/docs/customer-care-procedures) and [Customer Care best practices](https://docs.cloud.google.com/support/docs/best-practices) during the drill.
 
 ### Capacity and quotas
 
@@ -77,7 +88,7 @@ Supporting a deployed solution includes telling customers what is happening. Kee
 
 When a service moves to a new owning team, run a handover: walk through the architecture, open risks, recent incidents, runbooks, dashboards and costs, and have the new team take a few on-call shifts with the old team available. Update the service catalog and alert routing on the day ownership changes.
 
-## How it works in practice
+## Align Cloud Support tiers with business criticality SLAs
 
 The architect's support model for the booking platform:
 
@@ -102,8 +113,13 @@ Already tried: verified client retries, checked Service Health (no incident list
 
 Once a quarter, each owning team reviews its services with a short template: SLO attainment and incidents, open security findings, dependency and version status, cost trend, toil hours and known risks. The review takes an hour and produces two or three actions. It keeps services from drifting into an unowned, outdated state, which is how many production problems begin.
 
-## Common pitfalls
+Document Cloud Support escalation contacts, project quota alerts at 75% utilization, and clear handoffs between product teams and operations.
 
+:::predict Why is proactive capacity planning still important when using autoscaling cloud services?
+Regional quotas, IP subnet exhaustion, and downstream database limits can still cap scale unless forecasted and raised ahead of traffic spikes.
+:::
+
+:::warning Avoid waiting for peak holiday traffic to discover quota limits
 - **Services without owners.** Incidents bounce between teams. Assign owners in a catalog.
 - **Support cases without details.** Responses are slow. Include IDs, times, impact, changes and evidence.
 - **Quotas discovered during an outage.** Monitor quota use and request increases early.
@@ -113,16 +129,16 @@ Once a quarter, each owning team reviews its services with a short template: SLO
 
 - **No status page or a status page hosted on the same platform.** It fails with the service. Host it separately and update it during incidents.
 - **Support cases opened at the wrong priority.** Urgent problems wait in queues. Map business impact to case priority in advance.
+:::
 
-## Exam focus
-
+:::exam-lens Structure incident support tiers, quotas, and lifecycle cost reviews
 - Define ownership, on-call and escalation for deployed solutions.
 - Choose support plans and open effective support cases; use Service Health.
 - Monitor quotas and capacity and plan increases and reservations.
 - Operate costs with budgets, billing export, recommendations and commitments.
 - Keep solutions secure and current through patching, upgrades and reviews.
 
-## Summary
+Key takeaways:
 
 - Every service needs an owner, SLOs, runbooks and an on-call path.
 - Good support cases carry identifiers, timestamps, impact and evidence.
@@ -131,3 +147,4 @@ Once a quarter, each owning team reviews its services with a short template: SLO
 - Regular health reviews keep solutions secure and current.
 - Keep a separately hosted status page and update it regularly during incidents.
 - Hand over services between teams with shared on-call shifts.
+:::

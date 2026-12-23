@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Archive bill drops sharply after adding Cloud Storage lifecycle rules
 A genomics research institute generates 40 TB of sequencing data per week. Raw files must be processed within days, kept for three years for reproducibility, and then deleted unless a project marks them for long-term retention. Researchers in partner universities need temporary access to specific datasets. The analysis cluster needs a shared POSIX file system, and the sample-tracking database must grow with the lab. The architect must configure storage that meets performance, access, transfer and retention needs at a reasonable cost.
+:::
 
-## What you need to know
+## Configure Cloud Storage classes, uniform IAM, transfers, and lifecycle
 
 ### Cloud Storage configuration
 
@@ -77,7 +77,7 @@ Keep compute and data in the same region to avoid inter-region latency and egres
 
 Location choices balance four factors. **Latency** favors storing data in the same region as the compute that reads it. **Availability** favors dual-region or multi-region locations, which keep data available if one region has problems. **Residency** may require a specific country or region and rule out multi-regions that span other countries. **Cost** differs by location: multi-region storage costs more per gigabyte, and reading data from another region or continent adds network charges. Write down which factor decides each bucket's location, because it is a frequent source of later confusion.
 
-## How it works in practice
+## Control retention, versioning, and cross-region durability
 
 The institute's configuration:
 
@@ -118,8 +118,13 @@ Monthly storage cost is about 45 percent lower than keeping everything in Standa
 
 Signed URLs are convenient for people without Google identities but are bearer tokens: anyone with the link can use it until it expires. Prefer IAM grants to known identities where possible, keep signed URL durations short, and log their creation.
 
-## Common pitfalls
+Enable Uniform Bucket-Level Access on new buckets so IAM policies govern permissions consistently without conflicting legacy object ACLs.
 
+:::predict Which Cloud Storage class offers the lowest storage price for data accessed less than once a year?
+Archive storage provides the lowest at-rest cost for infrequent regulatory archives, balanced by higher retrieval and early-deletion charges.
+:::
+
+:::warning Avoid placing frequently read hot objects into Coldline or Archive tiers
 - **Lifecycle rules that move data to Archive and then read it often.** Retrieval charges and minimum durations add up. Match classes to real access.
 - **Fine-grained ACLs on thousands of objects.** They are hard to audit. Use uniform bucket-level access.
 - **Long-lived signed URLs.** They act as passwords. Keep them short and prefer IAM.
@@ -128,19 +133,20 @@ Signed URLs are convenient for people without Google identities but are bearer t
 - **Fixed database storage.** Enable automatic storage increase or plan capacity.
 
 - **No owner for each bucket.** Orphaned buckets keep data and cost forever. Label buckets with owner and purpose, and review them.
+:::
 
-## Exam focus
-
+:::exam-lens Tune storage classes, lifecycle transitions, and access uniformity
 - Configure Cloud Storage location, classes, Autoclass, uniform access, CMEK and protection features.
 - Write lifecycle rules with minimum storage durations in mind.
 - Choose Persistent Disk, Hyperdisk or Filestore configurations for performance.
 - Choose transfer tools: Storage Transfer Service, Transfer Appliance, gcloud storage.
 - Plan data growth, retention and placement.
 
-## Summary
+Key takeaways:
 
 - Configure buckets with the right location, class, access model and encryption.
 - Lifecycle rules move and delete data automatically; mind minimum durations.
 - Persistent Disk, Hyperdisk and Filestore serve VM and shared file needs.
 - Transfer tools depend on volume, bandwidth and deadline.
 - Keep data near compute and plan for growth.
+:::

@@ -1,16 +1,56 @@
 ---
 id: pca-l-5.2
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-5.2]
 lang: ja
 title: "プログラムからGoogle Cloudを操作する"
 summary: "コードとコマンドラインからGoogle Cloudを扱う方法です。Cloud ShellとCloud Code、gcloud、gsutilとbq、エミュレータ、Terraform、クライアントライブラリ、Application Default Credentialsによる認証、リトライやクォータなどのAPIのベストプラクティスを扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/sdk/gcloud
+    title: "gcloud CLI overview"
+    checked: 2026-11-24
+    expect: ["gcloud"]
+  - url: https://cloud.google.com/shell/docs/overview
+    title: "Cloud Shell overview"
+    checked: 2026-11-24
+    expect: ["cloud shell"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/beta/emulators
+    title: "gcloud beta emulators"
+    checked: 2026-11-24
+    expect: ["emulators"]
+  - url: https://cloud.google.com/apis/docs/client-libraries-explained
+    title: "Client libraries explained"
+    checked: 2026-11-24
+    expect: ["client libraries"]
+  - url: https://cloud.google.com/docs/terraform/terraform-overview
+    title: "Terraform on Google Cloud"
+    checked: 2026-11-24
+    expect: ["terraform"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/config/list
+    title: "gcloud config list reference"
+    checked: 2026-11-24
+    expect: ["current Google Cloud project"]
+  - url: https://cloud.google.com/docs/authentication/application-default-credentials
+    title: "How Application Default Credentials works"
+    checked: 2026-11-24
+    expect: ["distinct from your gcloud credentials"]
+  - url: https://cloud.google.com/docs/authentication/client-libraries
+    title: "Authenticate with client libraries"
+    checked: 2026-11-24
+    expect: ["uses the credentials you have provided to ADC"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 自動化スクリプトを手動操作からgcloudおよびAPIへ移行する
 あるスタートアップのエンジニアは、それぞれ異なる方法で Google Cloud を使っています。コンソールでクリックする人もいれば、プロジェクトIDを直接書き込んだシェルスクリプトを保持する人もいます。ダウンロードしたサービスアカウントのキーを使ってREST APIを呼び出すサービスを書いた人もいます。テストは共有の開発用のPub/Subトピックに対して実行されるため、他のエンジニアの作業を壊しています。CTOは、エンジニアとコードが Google Cloud とどうやり取りするかを標準化するよう、アーキテクトに求めています。どのツールを使うか、どう認証するか、ローカルでどうテストするか、そしてAPIをどう確実に呼び出すかです。
+:::
 
-## 押さえておくべきこと
+## gcloud CLI、REST/gRPC API、クライアントライブラリ、Terraformを使う
 
 ### コマンドラインツール
 
@@ -49,11 +89,67 @@ Googleプロバイダを使う**Terraform**は、リソースを宣言的に管�
 
 Google Cloud上では、リソースにサービスアカウントをアタッチし、ADCにそれを見つけさせます。開発者のノートPCでは、`gcloud auth application-default login` を使い、より高い権限のタスクにはサービスアカウントのなりすましを使います。CIシステムや他のクラウドでは、Workload Identity Federationを使います。サービスアカウントのキーは、他に何もサポートしないシステムのための最後の手段です。短いローテーションと厳しい範囲で使ってください。
 
-## 実際の仕組み
+デプロイ前に CLI のアカウントと既定のプロジェクトを確認します。クライアント ライブラリは ADC を別に解決するため、同じ環境でも参照先が異なる場合があります。トークンを表示せずに認証情報の型とプロジェクトを調べ、デプロイ計画と照合します。認証主体は型だけでは判別できないため、実行環境の設定でも確認します。
 
-アーキテクトの標準は次のとおりです。
+```oca-lab
+{
+  "id": "pca-l-5-2-gcloud-terminal",
+  "type": "terminal",
+  "title": "gcloud の設定とアプリケーションの認証情報を確認する",
+  "prompt": "自動化を本番で使う前に、CLI が使用する設定と同じ環境のクライアント ライブラリが解決する ADC を確認します。トークンを表示したりコピーしたりしないでください。",
+  "trademark": "Simulated browser lab aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud and gcloud are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "cwd": "/home/architect",
+  "tasks": [
+    {
+      "id": "cfg",
+      "prompt": "gcloud のアクティブなアカウント、既定のプロジェクト、Compute Engine のリージョンを確認してください。承認済みの読み取り専用の本番用構成か確認します。",
+      "hint": "gcloud config list --format=\"yaml(core.account,core.project,compute.region)\"",
+      "accept": [
+        "^gcloud config list --format=\"yaml\\(core\\.account,core\\.project,compute\\.region\\)\"$"
+      ],
+      "success": "CLI の設定は architect@example.com、prod-landing-01、us-central1 です。この出力で確認できるのは CLI の構成です。",
+      "output": "compute:\n  region: us-central1\ncore:\n  account: architect@example.com\n  project: prod-landing-01",
+      "diagnostics": [
+        {
+          "match": "^gcloud auth list(?: .*)?$",
+          "why": "このコマンドでは gcloud のアカウントを確認できます。選択中のプロジェクトとリージョンも含めて、アクティブな構成を表示してください。"
+        }
+      ]
+    },
+    {
+      "id": "proj",
+      "prompt": "同じ端末で動く Python のクライアントは ADC を使用します。アクセストークンを要求したり出力したりせず、認証情報の型と解決されたプロジェクトを確認してください。",
+      "hint": "python -c 'import google.auth; c,p=google.auth.default(); print(\"credential_class=\"+type(c).__module__+\".\"+type(c).__name__); print(\"project=\"+str(p))'",
+      "accept": [
+        "^python -c 'import google\\.auth; c,p=google\\.auth\\.default\\(\\); print\\(\"credential_class=\"\\+type\\(c\\)\\.__module__\\+\"\\.\"\\+type\\(c\\)\\.__name__\\); print\\(\"project=\"\\+str\\(p\\)\\)'$"
+      ],
+      "success": "Python はユーザー ADC と環境変数で指定された acme-dev を解決します。gcloud の既定は prod-landing-01 です。型とプロジェクト名だけでは認証主体は特定できません。書き込みの自動化を始める前に、実行する認証主体と対象プロジェクトを明示してください。",
+      "output": "credential_class=google.oauth2.credentials.Credentials\nproject=acme-dev",
+      "diagnostics": [
+        {
+          "match": "^gcloud config list(?: .*)?$",
+          "why": "gcloud の設定で確認できるのは CLI の構成です。クライアント ライブラリの ADC はトークンを出力せずに確認できます。"
+        },
+        {
+          "match": "^gcloud auth application-default print-access-token.*$",
+          "why": "このコマンドはベアラー トークンを出力します。端末の履歴に認証情報を残さないよう、クライアント ライブラリで認証情報の型とプロジェクトだけを確認してください。"
+        }
+      ]
+    }
+  ],
+  "promptText": "release-ops$",
+  "hostTitle": "gcloud と Python の認証事前確認",
+  "envBadge": "Google Cloud CLI simulation",
+  "welcome": "Cloud Shell のシミュレーションです。CLI は本番用の構成を選択しています。Python 環境には GOOGLE_CLOUD_PROJECT=acme-dev とローカルのユーザー ADC が設定されています。",
+  "helpText": "ヒントからこの演習で使えるコマンドを確認できます。プロジェクト名と出力はシミュレーションです。"
+}
+```
 
-1. **エンジニア**は、Cloud ShellまたはCloud Codeを使います。それぞれが `dev`、`staging`、`prod` のgcloudの構成を持ち(prodは既定で読み取り専用)、より高い権限のタスクにはなりすましを使います。
+## Automate authenticated, repeatable operations safely
+
+The architect's standards:
+
+1. **Engineers** use Cloud Shell or Cloud Code; each has gcloud configurations for `dev`, `staging` and `prod` (prod read-only by default), and uses impersonation for higher-privilege tasks:
 
 ```bash
 gcloud config configurations create dev
@@ -65,8 +161,8 @@ gcloud run services list --project=acme-staging \
   --impersonate-service-account=ops-staging@acme-staging.iam.gserviceaccount.com
 ```
 
-2. **スクリプト**は、長期にわたるリソースについてはTerraformモジュールに置き換えます。運用のスクリプトはプロジェクトを構成から読み取り、直接書き込むことはしません。
-3. **サービス**は、ADCを使うクライアントライブラリを使います。キーを使うREST クライアントは書き直し、そのキーを削除します。
+2. **Scripts** are replaced by Terraform modules for long-lived resources; operational scripts read the project from configuration, never hard-code it.
+3. **Services** use client libraries with ADC; the REST client with a key is rewritten and the key deleted:
 
 ```python
 from google.cloud import pubsub_v1
@@ -76,7 +172,7 @@ future = publisher.publish(topic, b'{"order_id": "A123"}', origin="checkout")
 print(future.result(timeout=30))
 ```
 
-4. **テスト**は、CIとノートPCの上で、Pub/SubとFirestoreのエミュレータを使います。
+4. **Tests** use the Pub/Sub and Firestore emulators in CI and on laptops:
 
 ```bash
 gcloud beta emulators pubsub start --project=test-project &
@@ -90,8 +186,13 @@ pytest tests/integration
 
 探索や一度きりの確認には**コンソール**を使います。対話的な管理と短いスクリプトには**gcloudとbq**を使います。時間とともに一貫して存在しなければならないリソースには**Terraform**を使います。アプリケーションの内部では**クライアントライブラリ**を使います。その言語にライブラリがない場合にだけ、**RESTまたはgRPCを直接**使います。このルールを守ると、各リソースの正とする情報源が明確になり、Terraformが宣言する内容と、誰かが手作業で変えた内容とのずれを避けられます。
 
-## よくある落とし穴
+`gcloud` 自動化では `--project`、`--format`、`--filter` を明示指定して誤環境操作を防いでください。
 
+:::predict GKE上のワークロードからGoogle Cloud APIを呼ぶ際に最も安全な認証方式は何ですか。
+静的鍵ファイルを使わず短期トークンを発行するWorkload Identityが最も安全です。
+:::
+
+:::warning スクリプトに認証情報や広範なサービスアカウント鍵を埋め込まない
 - **スクリプトにプロジェクトIDやリージョンを直接書く。** 環境をまたぐと壊れます。構成と変数を使ってください。
 - **ローカル開発にサービスアカウントのキーを使う。** ADCを伴うユーザーの認証情報か、なりすましを使ってください。
 - **共有のクラウドリソースに対する統合テスト。** テスト同士が干渉します。エミュレータかテストごとのプロジェクトを使ってください。
@@ -100,19 +201,20 @@ pytest tests/integration
 - **Terraformで管理されているリソースへのコンソールでの変更。** 状態がずれます。コードを通じて変更してください。
 
 - **利用者の認証情報とアプリケーションの認証情報を混同する。** スクリプトが、人の広い権限で動いてしまいます。自動化には専用のサービスアカウントとなりすましを使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens スクリプト、CI、アプリごとに最適なプログラム連携を選ぶ
 - タスクに応じて、gcloud、gcloud storageまたはgsutil、bq、kubectlを選べること。
 - 開発には、Cloud Shell、Cloud Shell Editor、Cloud Codeを使えること。
 - テストでは、Pub/Sub、Firestore、Bigtable、Spannerのエミュレータを使えること。
 - Application Default Credentialsを使うクライアントライブラリを使い、キーを避けられること。
 - APIのベストプラクティス(バックオフ付きのリトライ、クォータ、ページング、冪等性)を適用できること。
 
-## まとめ
+主なポイント:
 
 - gcloud、bq、kubectlはコマンドラインの作業を扱います。gcloudの構成は環境を分けます。
 - Cloud ShellとCloud Codeは、すぐに使える開発環境を提供します。
 - エミュレータは、ローカルのテストを速く、安全にします。
 - ADCを伴うクライアントライブラリは、コードがGoogle APIを呼び出す標準の方法です。
 - リトライ、クォータ、冪等性が、API の利用を信頼できるものにします。
+:::

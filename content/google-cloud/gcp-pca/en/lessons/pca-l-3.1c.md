@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Data exfiltration review adds VPC Service Controls around BigQuery
 A pharmaceutical company keeps clinical trial data in BigQuery and Cloud Storage. Last year, a contractor with legitimate read access copied a dataset into a personal project, and nobody noticed for weeks. The company also wants scientists to reach internal web apps from managed laptops without a VPN, but not from personal devices. The CISO asks for controls that stop data from leaving approved projects even with valid credentials, restrict access by device and context, and record every administrative and data access action.
+:::
 
-## What you need to know
+## Deploy VPC Service Controls, context-aware access, and Cloud Audit Logs
 
 ### VPC Service Controls
 
@@ -84,7 +84,62 @@ Route logs with **aggregated sinks** at the organization or folder level to a ce
 
 Introduce VPC Service Controls in steps: inventory the projects and services that hold sensitive data, list every legitimate flow in and out (pipelines, BI tools, partner access, support tools), create the perimeter in dry-run mode, read the dry-run violation logs for a few weeks, add access levels and ingress or egress rules for the legitimate flows, then enforce. Keep the perimeter definition in infrastructure as code, and review the rules each quarter so that temporary exceptions do not become permanent holes.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "pca-l-3-1c-vpcsc-policy",
+  "type": "policy",
+  "evaluation": "deny-overrides",
+  "title": "Enforce IAM and VPC-SC deny-overrides guardrails",
+  "prompt": "Ensure analytics_sa can query approved BigQuery datasets while blocking external export to untrusted projects.",
+  "trademark": "Simulated browser lab aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud and gcloud are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "rules": [
+    {
+      "id": "allow-bq-read",
+      "effect": "ALLOW",
+      "subject": "analytics_sa",
+      "action": "bigquery:Query",
+      "resource": "prod/warehouse",
+      "enabled": true
+    },
+    {
+      "id": "allow-external-export",
+      "effect": "ALLOW",
+      "subject": "analytics_sa",
+      "action": "bigquery:Export",
+      "resource": "external/bucket",
+      "enabled": true
+    },
+    {
+      "id": "deny-vpcsc-egress",
+      "effect": "DENY",
+      "subject": "*",
+      "action": "bigquery:Export",
+      "resource": "external/bucket",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "analytics_sa runs query on prod/warehouse",
+      "subject": "analytics_sa",
+      "action": "bigquery:Query",
+      "resource": "prod/warehouse",
+      "expect": "ALLOW",
+      "explain": "Approved internal query remains allowed."
+    },
+    {
+      "label": "analytics_sa attempts export to external/bucket",
+      "subject": "analytics_sa",
+      "action": "bigquery:Export",
+      "resource": "external/bucket",
+      "expect": "DENY",
+      "explain": "Enable deny-vpcsc-egress so deny-overrides blocks exfiltration outside the perimeter."
+    }
+  ]
+}
+```
+
+## Prevent unauthorized API egress beyond trusted project perimeters
 
 The architect's design:
 
@@ -104,8 +159,13 @@ gcloud access-context-manager perimeters dry-run create trials-prod \
 
 After enforcement, a test copy of a dataset to a personal project fails with a VPC Service Controls violation that appears in the Policy Denied logs within a minute.
 
-## Common pitfalls
+Run new VPC Service Controls perimeters in dry-run mode first to inspect legitimate cross-project API flows before enforcing hard blocks in production.
 
+:::predict What primary threat do VPC Service Controls mitigate that standard IAM alone does not?
+They prevent compromised or misused credentials from exfiltrating data from managed APIs like BigQuery or Cloud Storage to unauthorized external projects.
+:::
+
+:::warning Avoid disabling Data Access audit logs on sensitive regulated datasets
 - **Enforcing perimeters without dry run.** Pipelines and integrations break. Run dry-run and review violations first.
 - **Relying on IAM alone against exfiltration.** Valid users can still copy data. Add VPC Service Controls.
 - **Data Access logs left off.** You cannot see who read what. Enable them for sensitive services.
@@ -115,15 +175,15 @@ After enforcement, a test copy of a dataset to a personal project fails with a V
 
 - **Perimeters that exclude support tools.** Monitoring or backup tools outside the perimeter start failing after enforcement. List them in the dry-run phase.
 - **No alerting on Policy Denied logs.** Exfiltration attempts go unnoticed. Alert on violations.
+:::
 
-## Exam focus
-
+:::exam-lens Layer perimeter controls, device context, and immutable audit trails
 - Use VPC Service Controls perimeters, access levels, ingress and egress rules and dry run to prevent exfiltration.
 - Apply context-aware access with IAP and Chrome Enterprise Premium for zero trust access.
 - Use organization policies, hierarchical firewall policies and deny policies as guardrails.
 - Know the Cloud Audit Logs types and how to centralize and protect them.
 
-## Summary
+Key takeaways:
 
 - VPC Service Controls stop data leaving approved projects even with valid credentials.
 - Context-aware access evaluates identity and device for every request.
@@ -132,3 +192,4 @@ After enforcement, a test copy of a dataset to a personal project fails with a V
 - Security Command Center shows misconfigurations and threats across the organization.
 - Roll out perimeters in dry-run first, list every legitimate flow, then enforce and alert on violations recorded in Policy Denied logs.
 - Keep perimeter definitions in code and review exceptions every quarter.
+:::

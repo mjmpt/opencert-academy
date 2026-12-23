@@ -1,16 +1,40 @@
 ---
 id: pca-l-1.2b
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.2]
 lang: ja
 title: "Well-Architected Framework、柔軟性、Gemini Cloud Assist"
 summary: "Google Cloud Well-Architected Frameworkの柱が技術設計をどう導くか、必要の変化に応じてリソースの柔軟性をどう保つか、そしてGemini Cloud Assistがアーキテクトの設計と運用をどこで助けるかを説明します。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/architecture/framework
+    title: "Google Cloud Well-Architected Framework"
+    checked: 2026-11-24
+    expect: ["well-architected framework"]
+  - url: https://cloud.google.com/architecture/framework/sustainability
+    title: "Well-Architected Framework: sustainability pillar"
+    checked: 2026-11-24
+    expect: ["sustainability"]
+  - url: https://cloud.google.com/architecture/framework/operational-excellence
+    title: "Well-Architected Framework: operational excellence pillar"
+    checked: 2026-11-24
+    expect: ["operational excellence"]
+  - url: https://cloud.google.com/gemini/docs/cloud-assist/overview
+    title: "Gemini Cloud Assist overview"
+    checked: 2026-11-24
+    expect: ["gemini cloud assist"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief アーキテクチャレビューでWell-Architectedの柱と整合させる
 メディアのスタートアップのプラットフォームチームは、2週間ごとに設計レビューを行っています。そのレビューは、議論の応酬になってしまいました。あるエンジニアはコスト削減を主張し、別のエンジニアは冗長性の追加を主張し、3人目は「最新のサービス」を主張します。新しいアーキテクチャ責任者は、ルールを導入しました。すべての設計は、Google Cloud Well-Architected Frameworkに照らして確認し、すべての意見の相違は、要件と柱を指し示すことで解決するというものです。チームはまた、Gemini Cloud Assistが設計とトラブルシューティングの作業を速められるかどうかを知りたいと考えています。
+:::
 
-## 押さえておくべきこと
+## Google Cloud Well-Architected Frameworkと柔軟性を適用する
 
 ### 6つの柱
 
@@ -51,7 +75,14 @@ Gemini Cloud Assistは、Google Cloud向けのAIアシスタントで、設計�
 
 衝突しやすい柱の組み合わせがあります。信頼性とコストでは、2つ目のリージョンはインフラのコストをほぼ2倍にするため、RTOとRPOで正当化する必要があります。性能とコストでは、大きなキャッシュや多くのインスタンスはレイテンシを下げますが、コストは上がります。「十分に速い」で止められるよう、レイテンシの目標を設定してください。セキュリティとオペレーショナルエクセレンスでは、厳格な管理策はエンジニアの作業手順を増やしますが、自動化や適切に設計されたロールで補えます。サステナビリティとコストは、通常一致します。アイドル状態のリソースは、両方を無駄にするからです。設計レビューでは、衝突している柱、その衝突を解決する要件、事業側が受け入れる残存リスクを明記します。そうすれば、要件が変わったときに決定を見直せます。
 
-## 実際の仕組み
+
+### 判断例: jobに見合う復旧経路を選ぶ
+
+transcoding pipelineでは、review表にあるとおり15分の完了目標を定め、想定量の3倍でbatchを試験します。処理は非同期でcheckpointから再開できるため、chunkが失敗しても動画全体を失わずretryできます。単一Regionの試験で通常のzone障害時にも目標を満たすなら、常時稼働の第2 Regionを置いても要件を改善せず費用だけ増える場合があります。元データはdurable bucketに保管し、構成を決める前に復旧手順を試します。障害演習で15分を超えた場合は、実測遅延と月額費用を比較し、warm recovery pathを選ぶ理由となる要件を記録します。
+
+この判断では、信頼性、性能、コストのうち1つを無条件に優先せず、柱間の緊張関係を記録します。[Well-Architected Framework](https://cloud.google.com/architecture/framework)は、workload要件に柱と柱横断の視点を当てはめることを推奨しています。目標、試験負荷、復旧結果、費用見積もり、担当者、見直し日を残し、利用量やservice目標の変化に合わせて判断を更新します。
+
+## 信頼性、セキュリティ、コスト、持続可能性の均衡を取る
 
 このスタートアップのレビューテンプレートには、今や柱ごとに1つのセクションがあります。新しい動画トランスコードのパイプラインについて、レビューには次のように記録されます。
 
@@ -85,8 +116,13 @@ resource "google_compute_instance_template" "transcoder" {
 
 レビューの中で、あるエンジニアがGemini Cloud Assistに、先週のジョブが遅くなった理由の要約を求めます。すると、ある1つのゾーンでGPUのクォータが枯渇していることを指摘します。チームはCloud Monitoringでそれを確認し、複数のゾーンに分散させて解決します。
 
-## よくある落とし穴
+Gemini Cloud Assistを構成要約や確認項目の下書きに活用しつつ、本番変更の承認前には必ず人間がレビューしてください。
 
+:::predict リリース後ではなく設計時にWell-Architectedレビューを行う主な利点は何ですか。
+再設計コストが最も低い初期段階で、密結合、単一リージョン依存、ガバナンス欠落を発見できるためです。
+:::
+
+:::warning チェックリストを一度きりの書類作業にしない
 - **Frameworkを一度きりのチェックリストとして扱うこと。** 要件や規模が変わったら、見直してください。
 - **1つの柱だけを最適化すること。** 信頼性の最大化やコストの最小化を単独で追求すると、ほかの柱を損なうのが普通です。
 - **リージョン、サイズ、エンドポイントをハードコードすること。** 変更が遅くなります。インフラストラクチャ・アズ・コードでパラメータ化してください。
@@ -94,18 +130,19 @@ resource "google_compute_instance_template" "transcoder" {
 - **AIが生成した設計をレビューせずに受け入れること。** ほかの提案と同じく、要件、セキュリティ、コストに照らして確認してください。
 - **サステナビリティを無視すること。** これも柱の1つであり、アイドル状態のリソースは炭素とお金の両方を無駄にします。
 - **新しいというだけで最新のサービスを選ぶこと。** 新しいサービスには、リージョン、機能、チームのスキルが足りないことがあります。要件から選び、新しい選択肢を採用した理由、または採用しなかった理由を記録してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens Google Cloudの設計指針に沿って柱間のトレードオフを評価する
 - Well-Architected Frameworkの6つの柱を挙げ、設計の決定に当てはめる。
 - 示された要件に従って、柱のバランスをとる。
 - マネージドサービス、疎結合、コンテナ、インフラストラクチャ・アズ・コードで、設計の柔軟性を保つ。
 - Gemini Cloud Assistが何を支援するかを知り、その出力にはレビューが必要であることを理解する。
 
-## まとめ
+主なポイント:
 
 - 6つの柱は、オペレーショナルエクセレンス、セキュリティ、信頼性、コスト、性能、サステナビリティ。
 - 要件が、柱のバランスのとり方を決める。
 - 柔軟な設計は、マネージドサービス、疎結合、インフラストラクチャ・アズ・コードを使う。
 - サステナビリティの選択は、多くの場合コストも下げる。
 - Gemini Cloud Assistは設計とトラブルシューティングを助けるが、アーキテクトがその提案を検証する。
+:::
