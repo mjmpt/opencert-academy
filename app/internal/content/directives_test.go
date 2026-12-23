@@ -51,7 +51,7 @@ Distinguish EXSTART from 2WAY.
 	}
 }
 
-func TestWalkthroughEnforcesTrademarkAttribution(t *testing.T) {
+func TestWalkthroughEnforcesTrademarkAndBounds(t *testing.T) {
 	missingTM := "```oca-walkthrough\n" + `{
   "id": "w1",
   "mode": "portal",
@@ -67,14 +67,30 @@ func TestWalkthroughEnforcesTrademarkAttribution(t *testing.T) {
 		t.Fatalf("expected trademark validation error, got %v", res.Problems)
 	}
 
+	outOfBounds := "```oca-walkthrough\n" + `{
+  "id": "w2",
+  "mode": "screen",
+  "platform": "Microsoft Entra",
+  "title": "Bad hotspot",
+  "trademark": "Microsoft Entra is a trademark of Microsoft Corporation.",
+  "steps": [{"label": "Step 1", "note": "Click button", "img": "/static/course/ex-1/s.webp", "alt": "Alt", "hotspots": [{"x": 95, "y": 10, "w": 20, "h": 10}]}]
+}` + "\n```\n"
+	resOOB, err := renderLessonBody([]byte(outOfBounds), Markdown())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(resOOB.Problems) == 0 || !strings.Contains(resOOB.Problems[0], "out of 0..100% bounds") {
+		t.Fatalf("expected hotspot bounds error, got %v", resOOB.Problems)
+	}
+
 	valid := "```oca-walkthrough\n" + `{
   "id": "w1",
-  "mode": "portal",
-  "platform": "Microsoft Azure Portal",
+  "mode": "screen",
+  "platform": "Microsoft Entra admin center",
   "title": "Create a user",
   "caption": "Creating a cloud account in Entra ID.",
-  "trademark": "Illustrative schematic. Microsoft Azure is a trademark of Microsoft Corporation.",
-  "steps": [{"label": "Step 1", "note": "Open Entra ID"}]
+  "trademark": "Microsoft Entra is a trademark of Microsoft Corporation.",
+  "steps": [{"label": "Step 1", "note": "Open Entra ID", "img": "/static/course/ex-1/s1.webp", "alt": "Entra blade", "hotspots": [{"x": 10, "y": 20, "w": 15, "h": 8}]}]
 }` + "\n```\n"
 	res2, err := renderLessonBody([]byte(valid), Markdown())
 	if err != nil {
@@ -86,15 +102,18 @@ func TestWalkthroughEnforcesTrademarkAttribution(t *testing.T) {
 	if !res2.HasInteractive {
 		t.Error("expected HasInteractive=true")
 	}
+	if len(res2.FigureRefs) != 1 || res2.FigureRefs[0] != "/static/course/ex-1/s1.webp" {
+		t.Fatalf("expected tracked screen img ref, got %v", res2.FigureRefs)
+	}
 	if strings.Contains(res2.HTML, "<script") {
 		t.Error("walkthrough HTML must use inert <template>, never <script>")
 	}
-	if !strings.Contains(res2.HTML, `class="oca-tm-note">Illustrative schematic. Microsoft Azure is a trademark of Microsoft Corporation.</span>`) {
+	if !strings.Contains(res2.HTML, `class="oca-tm-note">Microsoft Entra is a trademark of Microsoft Corporation.</span>`) {
 		t.Errorf("missing trademark attribution footer in %s", res2.HTML)
 	}
 }
 
-func TestLabAndAssetSizeGuardrails(t *testing.T) {
+func TestLabDeepValidationAndAssetGuardrails(t *testing.T) {
 	goodLesson := `---
 id: ex1-l-1
 exam: ex-1
@@ -113,7 +132,8 @@ status: draft
   "id": "lab-1",
   "type": "terminal",
   "title": "Filter logs",
-  "prompt": "Find errors in nightly.log."
+  "prompt": "Find errors in nightly.log.",
+  "tasks": [{"id": "t1", "prompt": "Find errors", "accept": ["^grep\\s+-i\\s+error"]}]
 }` + "\n```\n\n```oca-figure\n" + `{
   "src": "/static/course/ex-1/diagram.svg",
   "alt": "Flow diagram",
@@ -132,33 +152,36 @@ status: draft
 		t.Fatal("expected lesson with HasInteractive=true")
 	}
 
-	// Reject raw PNG assets in content/<vendor>/<exam>/assets/
+	// Reject raw PNG and unreferenced orphan assets
 	badLib := writeLib(t, map[string]string{
-		"v/ex-1/assets/huge.png": "fake-png",
+		"v/ex-1/assets/huge.png":   "fake-png",
+		"v/ex-1/assets/orphan.svg": `<svg/>`,
 	})
 	probs := badLib.Check()
-	if len(probs) == 0 || !strings.Contains(probs[0].Msg, "unsupported course asset format") {
-		t.Fatalf("expected PNG rejection, got %v", probs)
+	joined := ""
+	for _, p := range probs {
+		joined += p.Msg + "\n"
 	}
-}
+	if !strings.Contains(joined, "unsupported course asset format") || !strings.Contains(joined, "unreferenced course asset") {
+		t.Fatalf("expected PNG and orphan asset checks to trigger, got:\n%s", joined)
+	}
 
-func TestScreenWalkthroughTracksAssetRefs(t *testing.T) {
-	screen := "```oca-walkthrough\n" + `{
-  "id": "sc1",
-  "mode": "screen",
-  "platform": "Microsoft Entra admin center",
-  "title": "Real screen test",
-  "trademark": "Microsoft Entra is a trademark of Microsoft Corporation.",
-  "steps": [{"label": "Step 1", "note": "Click button", "img": "/static/course/ex-1/s1.webp"}]
-}` + "\n```\n"
-	res, err := renderLessonBody([]byte(screen), Markdown())
+	// Reject invalid regex in terminal task and broken branch next node
+	badRegex := "```oca-lab\n" + `{"id":"bad-r","type":"terminal","title":"T","tasks":[{"id":"t1","prompt":"P","accept":["[unclosed"]}]}` + "\n```\n"
+	rBad, err := renderLessonBody([]byte(badRegex), Markdown())
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(res.Problems) != 0 {
-		t.Fatalf("unexpected problems: %v", res.Problems)
+	if len(rBad.Problems) == 0 || !strings.Contains(rBad.Problems[0], "invalid regex") {
+		t.Fatalf("expected invalid regex problem, got %v", rBad.Problems)
 	}
-	if len(res.FigureRefs) != 1 || res.FigureRefs[0] != "/static/course/ex-1/s1.webp" {
-		t.Fatalf("expected asset ref tracked, got %v", res.FigureRefs)
+
+	badBranch := "```oca-lab\n" + `{"id":"bad-b","type":"branch","title":"B","start":"n1","nodes":{"n1":{"prompt":"P","choices":[{"label":"C","next":"missing"}]}}}` + "\n```\n"
+	bBad, err := renderLessonBody([]byte(badBranch), Markdown())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(bBad.Problems) == 0 || !strings.Contains(bBad.Problems[0], "unknown next node") {
+		t.Fatalf("expected unknown branch next node problem, got %v", bBad.Problems)
 	}
 }

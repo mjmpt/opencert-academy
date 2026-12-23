@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"html"
+	"regexp"
 	"strings"
 
 	"github.com/yuin/goldmark"
@@ -20,28 +21,99 @@ var ValidArchetypes = map[string]bool{
 	"gov-mgmt":    true,
 }
 
+type hotspotSpec struct {
+	X float64 `json:"x"`
+	Y float64 `json:"y"`
+	W float64 `json:"w"`
+	H float64 `json:"h"`
+}
+
+type flowNodeSpec struct {
+	ID    string `json:"id"`
+	Label string `json:"label"`
+}
+
 type walkthroughSpec struct {
 	ID        string            `json:"id"`
-	Mode      string            `json:"mode"` // "portal" or "flow"
+	Mode      string            `json:"mode"` // "screen", "portal", or "flow"
 	Platform  string            `json:"platform,omitempty"`
 	Title     string            `json:"title"`
 	Caption   string            `json:"caption,omitempty"`
 	Trademark string            `json:"trademark,omitempty"`
+	Nodes     []flowNodeSpec    `json:"nodes,omitempty"`
 	Steps     []walkthroughStep `json:"steps"`
 }
 
 type walkthroughStep struct {
+	Label       string        `json:"label"`
+	Note        string        `json:"note"`
+	Img         string        `json:"img,omitempty"`
+	Alt         string        `json:"alt,omitempty"`
+	Hotspots    []hotspotSpec `json:"hotspots,omitempty"`
+	Focus       *hotspotSpec  `json:"focus,omitempty"`
+	ActiveNodes []string      `json:"activeNodes,omitempty"`
+}
+
+type diagRuleSpec struct {
+	Match string `json:"match"`
+	Why   string `json:"why"`
+}
+
+type termTaskSpec struct {
+	ID          string         `json:"id"`
+	Prompt      string         `json:"prompt"`
+	Accept      []string       `json:"accept"`
+	Diagnostics []diagRuleSpec `json:"diagnostics,omitempty"`
+}
+
+type codeTestSpec struct {
+	Name         string  `json:"name"`
+	MustMatch    string  `json:"mustMatch,omitempty"`
+	MustNotMatch string  `json:"mustNotMatch,omitempty"`
+	ExpectOutput *string `json:"expectOutput,omitempty"`
+}
+
+type policyRuleSpec struct {
+	ID     string `json:"id"`
+	Effect string `json:"effect"`
+}
+
+type policyReqSpec struct {
 	Label string `json:"label"`
-	Note  string `json:"note"`
-	Img   string `json:"img,omitempty"`
+}
+
+type subnetQSpec struct {
+	Label  string `json:"label"`
+	Answer string `json:"answer"`
+}
+
+type branchChoiceSpec struct {
+	Label string `json:"label"`
+	Next  string `json:"next,omitempty"`
+}
+
+type branchNodeSpec struct {
+	Prompt  string             `json:"prompt"`
+	Choices []branchChoiceSpec `json:"choices"`
 }
 
 type labSpec struct {
-	ID        string `json:"id"`
-	Type      string `json:"type"` // "terminal", "code", "policy", "subnet", "branch"
-	Title     string `json:"title"`
-	Prompt    string `json:"prompt,omitempty"`
-	Trademark string `json:"trademark,omitempty"`
+	ID          string                    `json:"id"`
+	Type        string                    `json:"type"` // "terminal", "code", "policy", "subnet", "branch"
+	Title       string                    `json:"title"`
+	Prompt      string                    `json:"prompt,omitempty"`
+	Trademark   string                    `json:"trademark,omitempty"`
+	Tasks       []termTaskSpec            `json:"tasks,omitempty"`
+	Lang        string                    `json:"lang,omitempty"`
+	Starter     string                    `json:"starter,omitempty"`
+	Tests       []codeTestSpec            `json:"tests,omitempty"`
+	Diagnostics []diagRuleSpec            `json:"diagnostics,omitempty"`
+	Rules       []policyRuleSpec          `json:"rules,omitempty"`
+	Requests    []policyReqSpec           `json:"requests,omitempty"`
+	CIDR        string                    `json:"cidr,omitempty"`
+	Questions   []subnetQSpec             `json:"questions,omitempty"`
+	Start       string                    `json:"start,omitempty"`
+	Nodes       map[string]branchNodeSpec `json:"nodes,omitempty"`
 }
 
 type figureSpec struct {
@@ -59,12 +131,23 @@ var validLabTypes = map[string]bool{
 	"branch":   true,
 }
 
+var validCodeLangs = map[string]bool{
+	"python":     true,
+	"javascript": true,
+	"cpp":        true,
+	"java":       true,
+	"sql":        true,
+	"yaml":       true,
+	"hcl":        true,
+}
+
 type renderedLesson struct {
 	HTML           string
 	PlainWords     string
 	HasInteractive bool
 	CustomCallouts bool
 	FigureRefs     []string
+	WidgetIDs      []string
 	Problems       []string
 }
 
@@ -109,17 +192,23 @@ func renderLessonBody(raw []byte, md goldmark.Markdown) (renderedLesson, error) 
 				rawJSON := strings.TrimSpace(strings.Join(payload, "\n"))
 				switch info {
 				case "oca-walkthrough":
-					markup, refs, text, probs := buildWalkthrough(rawJSON)
+					markup, wid, refs, text, probs := buildWalkthrough(rawJSON)
 					res.Problems = append(res.Problems, probs...)
 					res.FigureRefs = append(res.FigureRefs, refs...)
+					if wid != "" {
+						res.WidgetIDs = append(res.WidgetIDs, wid)
+					}
 					if markup != "" {
 						res.HasInteractive = true
 						addBlock(markup)
 						wordLines = append(wordLines, text)
 					}
 				case "oca-lab":
-					markup, text, probs := buildLab(rawJSON)
+					markup, wid, text, probs := buildLab(rawJSON)
 					res.Problems = append(res.Problems, probs...)
+					if wid != "" {
+						res.WidgetIDs = append(res.WidgetIDs, wid)
+					}
 					if markup != "" {
 						res.HasInteractive = true
 						addBlock(markup)
@@ -238,10 +327,17 @@ func compactJSON(raw string) (string, error) {
 	return buf.String(), nil
 }
 
-func buildWalkthrough(raw string) (string, []string, string, []string) {
+func validateHotspot(wid string, stepIdx int, h hotspotSpec) string {
+	if h.X < 0 || h.Y < 0 || h.W <= 0 || h.H <= 0 || h.X+h.W > 100.5 || h.Y+h.H > 100.5 {
+		return fmt.Sprintf("oca-walkthrough %q step %d hotspot out of 0..100%% bounds (x=%.1f y=%.1f w=%.1f h=%.1f)", wid, stepIdx+1, h.X, h.Y, h.W, h.H)
+	}
+	return ""
+}
+
+func buildWalkthrough(raw string) (string, string, []string, string, []string) {
 	var spec walkthroughSpec
 	if err := json.Unmarshal([]byte(raw), &spec); err != nil {
-		return "", nil, "", []string{"oca-walkthrough invalid JSON: " + err.Error()}
+		return "", "", nil, "", []string{"oca-walkthrough invalid JSON: " + err.Error()}
 	}
 	var probs []string
 	var refs []string
@@ -260,19 +356,62 @@ func buildWalkthrough(raw string) (string, []string, string, []string) {
 	if strings.TrimSpace(spec.Platform) != "" && strings.TrimSpace(spec.Trademark) == "" {
 		probs = append(probs, fmt.Sprintf("oca-walkthrough %q references platform %q and must include a trademark attribution notice", spec.ID, spec.Platform))
 	}
-	if spec.Mode == "screen" {
-		for idx, st := range spec.Steps {
+
+	nodeSet := map[string]bool{}
+	if spec.Mode == "flow" {
+		if len(spec.Nodes) < 2 {
+			probs = append(probs, fmt.Sprintf("oca-walkthrough %q flow mode needs at least 2 nodes", spec.ID))
+		}
+		for _, n := range spec.Nodes {
+			if strings.TrimSpace(n.ID) == "" || strings.TrimSpace(n.Label) == "" {
+				probs = append(probs, fmt.Sprintf("oca-walkthrough %q flow node needs id and label", spec.ID))
+			}
+			nodeSet[n.ID] = true
+		}
+	}
+
+	for idx, st := range spec.Steps {
+		if strings.TrimSpace(st.Label) == "" || strings.TrimSpace(st.Note) == "" {
+			probs = append(probs, fmt.Sprintf("oca-walkthrough %q step %d needs label and note", spec.ID, idx+1))
+		}
+		if spec.Mode == "screen" {
 			if !strings.HasPrefix(st.Img, "/static/course/") || strings.Contains(st.Img, "..") {
 				probs = append(probs, fmt.Sprintf("oca-walkthrough %q step %d img %q must start with /static/course/", spec.ID, idx+1, st.Img))
 			} else {
 				refs = append(refs, st.Img)
 			}
+			if strings.TrimSpace(st.Alt) == "" {
+				probs = append(probs, fmt.Sprintf("oca-walkthrough %q step %d screen mode requires alt text", spec.ID, idx+1))
+			}
+			spots := st.Hotspots
+			if len(spots) == 0 && st.Focus != nil {
+				spots = []hotspotSpec{*st.Focus}
+			}
+			if len(spots) == 0 {
+				probs = append(probs, fmt.Sprintf("oca-walkthrough %q step %d screen mode requires a pixel-measured hotspot", spec.ID, idx+1))
+			}
+			if len(spots) > 2 {
+				probs = append(probs, fmt.Sprintf("oca-walkthrough %q step %d has %d hotspots (keep 1 to 2 focused targets per step)", spec.ID, idx+1, len(spots)))
+			}
+			for _, h := range spots {
+				if msg := validateHotspot(spec.ID, idx, h); msg != "" {
+					probs = append(probs, msg)
+				}
+			}
+		}
+		if spec.Mode == "flow" {
+			for _, an := range st.ActiveNodes {
+				if !nodeSet[an] {
+					probs = append(probs, fmt.Sprintf("oca-walkthrough %q step %d references unknown flow node %q", spec.ID, idx+1, an))
+				}
+			}
 		}
 	}
+
 	compact, err := compactJSON(raw)
 	if err != nil {
 		probs = append(probs, "oca-walkthrough compact JSON: "+err.Error())
-		return "", refs, "", probs
+		return "", spec.ID, refs, "", probs
 	}
 
 	var b strings.Builder
@@ -319,13 +458,20 @@ func buildWalkthrough(raw string) (string, []string, string, []string) {
 		b.WriteString(`</figcaption>`)
 	}
 	b.WriteString(`</figure>`)
-	return b.String(), refs, words.String(), probs
+	return b.String(), spec.ID, refs, words.String(), probs
 }
 
-func buildLab(raw string) (string, string, []string) {
+func checkRegex(context, pat string) string {
+	if _, err := regexp.Compile(pat); err != nil {
+		return fmt.Sprintf("%s: invalid regex %q: %v", context, pat, err)
+	}
+	return ""
+}
+
+func buildLab(raw string) (string, string, string, []string) {
 	var spec labSpec
 	if err := json.Unmarshal([]byte(raw), &spec); err != nil {
-		return "", "", []string{"oca-lab invalid JSON: " + err.Error()}
+		return "", "", "", []string{"oca-lab invalid JSON: " + err.Error()}
 	}
 	var probs []string
 	if strings.TrimSpace(spec.ID) == "" {
@@ -337,10 +483,96 @@ func buildLab(raw string) (string, string, []string) {
 	if strings.TrimSpace(spec.Title) == "" {
 		probs = append(probs, fmt.Sprintf("oca-lab %q missing title", spec.ID))
 	}
+
+	switch spec.Type {
+	case "terminal":
+		if len(spec.Tasks) == 0 {
+			probs = append(probs, fmt.Sprintf("oca-lab %q terminal needs at least one task", spec.ID))
+		}
+		for i, t := range spec.Tasks {
+			if strings.TrimSpace(t.Prompt) == "" || len(t.Accept) == 0 {
+				probs = append(probs, fmt.Sprintf("oca-lab %q task %d needs prompt and accept patterns", spec.ID, i+1))
+			}
+			for _, pat := range t.Accept {
+				if msg := checkRegex(fmt.Sprintf("oca-lab %q task %d accept", spec.ID, i+1), pat); msg != "" {
+					probs = append(probs, msg)
+				}
+			}
+			for _, d := range t.Diagnostics {
+				if msg := checkRegex(fmt.Sprintf("oca-lab %q task %d diagnostic", spec.ID, i+1), d.Match); msg != "" {
+					probs = append(probs, msg)
+				}
+			}
+		}
+	case "code":
+		if !validCodeLangs[spec.Lang] {
+			probs = append(probs, fmt.Sprintf("oca-lab %q unsupported code lang %q", spec.ID, spec.Lang))
+		}
+		if strings.TrimSpace(spec.Starter) == "" {
+			probs = append(probs, fmt.Sprintf("oca-lab %q code lab needs starter code", spec.ID))
+		}
+		if len(spec.Tests) == 0 {
+			probs = append(probs, fmt.Sprintf("oca-lab %q code lab needs at least one test", spec.ID))
+		}
+		for i, t := range spec.Tests {
+			if t.MustMatch != "" {
+				if msg := checkRegex(fmt.Sprintf("oca-lab %q test %d mustMatch", spec.ID, i+1), t.MustMatch); msg != "" {
+					probs = append(probs, msg)
+				}
+			}
+			if t.MustNotMatch != "" {
+				if msg := checkRegex(fmt.Sprintf("oca-lab %q test %d mustNotMatch", spec.ID, i+1), t.MustNotMatch); msg != "" {
+					probs = append(probs, msg)
+				}
+			}
+		}
+		for i, d := range spec.Diagnostics {
+			if msg := checkRegex(fmt.Sprintf("oca-lab %q diagnostic %d", spec.ID, i+1), d.Match); msg != "" {
+				probs = append(probs, msg)
+			}
+		}
+	case "policy":
+		if len(spec.Rules) == 0 || len(spec.Requests) == 0 {
+			probs = append(probs, fmt.Sprintf("oca-lab %q policy needs rules and requests", spec.ID))
+		}
+		for _, r := range spec.Rules {
+			if r.Effect != "ALLOW" && r.Effect != "DENY" {
+				probs = append(probs, fmt.Sprintf("oca-lab %q policy rule %q effect must be ALLOW or DENY", spec.ID, r.ID))
+			}
+		}
+	case "subnet":
+		if strings.TrimSpace(spec.CIDR) == "" || len(spec.Questions) == 0 {
+			probs = append(probs, fmt.Sprintf("oca-lab %q subnet needs cidr and questions", spec.ID))
+		}
+		for i, q := range spec.Questions {
+			if strings.TrimSpace(q.Label) == "" || strings.TrimSpace(q.Answer) == "" {
+				probs = append(probs, fmt.Sprintf("oca-lab %q subnet question %d needs label and answer", spec.ID, i+1))
+			}
+		}
+	case "branch":
+		if strings.TrimSpace(spec.Start) == "" || len(spec.Nodes) == 0 {
+			probs = append(probs, fmt.Sprintf("oca-lab %q branch needs start and nodes", spec.ID))
+		} else if _, ok := spec.Nodes[spec.Start]; !ok {
+			probs = append(probs, fmt.Sprintf("oca-lab %q branch start %q not found in nodes", spec.ID, spec.Start))
+		}
+		for nid, nd := range spec.Nodes {
+			if strings.TrimSpace(nd.Prompt) == "" || len(nd.Choices) == 0 {
+				probs = append(probs, fmt.Sprintf("oca-lab %q branch node %q needs prompt and choices", spec.ID, nid))
+			}
+			for _, ch := range nd.Choices {
+				if ch.Next != "" {
+					if _, ok := spec.Nodes[ch.Next]; !ok {
+						probs = append(probs, fmt.Sprintf("oca-lab %q branch node %q links to unknown next node %q", spec.ID, nid, ch.Next))
+					}
+				}
+			}
+		}
+	}
+
 	compact, err := compactJSON(raw)
 	if err != nil {
 		probs = append(probs, "oca-lab compact JSON: "+err.Error())
-		return "", "", probs
+		return "", spec.ID, "", probs
 	}
 
 	var b strings.Builder
@@ -369,7 +601,7 @@ func buildLab(raw string) (string, string, []string) {
 		b.WriteString(`</span></p>`)
 	}
 	b.WriteString(`</section>`)
-	return b.String(), spec.Title + " " + spec.Prompt, probs
+	return b.String(), spec.ID, spec.Title + " " + spec.Prompt, probs
 }
 
 func labBadge(kind string) string {

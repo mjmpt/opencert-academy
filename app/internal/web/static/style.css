@@ -1594,10 +1594,13 @@ form.quiz > .qbar { position: sticky; top: 63px; z-index: 30; background: var(--
 .oca-term-input:focus { outline: none; }
 .oca-term-input::placeholder { color: #484f58; }
 
-/* Code workbench & diagnostics */
-.oca-code-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-.oca-code-lang { font-family: var(--mono); font-size: .74rem; font-weight: 700; color: var(--brand); }
-.oca-code-in { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: .84rem; line-height: 1.5; padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid var(--line-2); background: var(--code-bg); color: var(--code-ink); resize: vertical; }
+/* Dark line-numbered code IDE & diagnostics */
+.oca-ide-win { border-radius: var(--r); overflow: hidden; background: #0d1117; color: #e6edf3; border: 1px solid #30363d; box-shadow: var(--shadow-md); }
+.oca-ide-body { display: grid; grid-template-columns: 40px minmax(0, 1fr); background: #0d1117; }
+.oca-ide-gutter { margin: 0; padding: 12px 8px; text-align: right; font-family: var(--mono); font-size: .83rem; line-height: 1.55; color: #6e7681; background: #161b22; border-inline-end: 1px solid #21262d; user-select: none; overflow: hidden; border-radius: 0; }
+.oca-ide-in { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: .83rem; line-height: 1.55; padding: 12px 14px; border: 0; background: #0d1117; color: #f0f6fc; resize: vertical; caret-color: #79c0ff; }
+.oca-ide-in:focus { outline: none; }
+.oca-ide-console { padding: 10px 14px; background: #161b22; border-top: 1px solid #30363d; font-family: var(--mono); font-size: .8rem; line-height: 1.45; }
 .oca-code-out, .oca-preqs, .oca-bfeed { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
 .oca-diag { padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); font-size: .84rem; }
 .oca-diag p { margin: 4px 0 0; }
