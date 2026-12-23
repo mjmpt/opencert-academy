@@ -34,15 +34,13 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Feature Ticket: Shopping Cart Operations Without Mutating Previews
+The booking site needs a shopping cart backed by an array. Tomas must display the item count, append new items, remove the most recently added item, verify whether a voucher code is already present, and generate a two-item preview without accidentally altering the real cart. During code review, his lead also flags a subtle bug where assigning `const preview = cart;` caused preview edits to mutate the live shopping cart.
+:::
 
-The booking site needs a shopping cart. Tomas is told: "The cart is a list of items. Show how many there are, add a new one, remove the last one, and check if the voucher is already in the list." A list of values in order is exactly what an array is for. He has only used single variables so far, and the idea of one variable with many values, each with its own position, is new.
+## Creating arrays and zero-based indexing
 
-## What you need to know
-
-### What an array is
-
-An **array** is an ordered list of values. You create one with square brackets, with values separated by commas. The values are called **elements**, and they can be of any type, mixed or not.
+An **array** is an ordered list of values enclosed in square brackets (`[...]`). Its elements can hold any data type, including mixed types or nested arrays:
 
 ```js
 const cart = ["pen", "notebook", "stapler"];
@@ -53,11 +51,9 @@ console.log(mixed.length);
 console.log(empty.length);
 ```
 
-The output is `[ 'pen', 'notebook', 'stapler' ]`, `4` and `0`.
+Output: `[ 'pen', 'notebook', 'stapler' ]`, `4`, and `0`.
 
-### Index and length
-
-Each element has an **index**, its position, and indexes start at **0**. MDN describes arrays as zero-indexed: the first element is at index 0 and the last at `length-1`. You read or change an element with square brackets.
+MDN describes JavaScript arrays as **zero-indexed**: the first element lives at index `0`, and the last element lives at index `array.length-1`. Reading past the end returns `undefined` instead of throwing an error:
 
 ```js
 const cart = ["pen", "notebook", "stapler"];
@@ -69,16 +65,18 @@ console.log(cart);
 console.log(cart[cart.length - 1]);
 ```
 
-The output is `pen`, `stapler`, `undefined`, `[ 'pen', 'folder', 'stapler' ]` and `stapler`. Reading an index that does not exist gives `undefined`, not an error. The last element is always at `array.length-1`.
+Output: `pen`, `stapler`, `undefined`, `[ 'pen', 'folder', 'stapler' ]`, and `stapler`. The `length` property updates automatically whenever elements are added or removed.
 
-The `length` property is the number of elements, and it is always one more than the highest index. It updates by itself when elements are added.
+## Core array methods: mutating versus non-mutating
 
-### Adding and removing at the end
+Every developer must remember two facts about each array method: **does it mutate the original array in place**, and **what value does it return**?
 
-Two methods work on the end of the array.
+### Adding and removing elements
 
-- `push(value)` adds one or more elements at the end and returns the **new length**.
-- `pop()` removes the last element and returns it.
+- `push(value)` appends one or more elements to the end and returns the **new length** (not the array itself).
+- `pop()` removes the last element and returns the **removed element** (or `undefined` if empty).
+- `unshift(value)` inserts elements at the beginning and returns the new length.
+- `shift()` removes the first element and returns it.
 
 ```js
 const cart = ["pen"];
@@ -90,38 +88,38 @@ console.log(removed);
 console.log(cart);
 ```
 
-The output is `2`, `[ 'pen', 'book' ]`, `book` and `[ 'pen' ]`. Both methods change the array itself. Two more methods work on the start: `shift()` removes the first element and `unshift(value)` adds one at the start.
+Output: `2`, `[ 'pen', 'book' ]`, `book`, and `[ 'pen' ]`.
 
-### Searching
+### Searching and slicing without mutation
 
-`includes(value)` returns `true` if the array contains the value, and `false` if not. The method `indexOf(value)` returns the index of the first match, or `-1` if there is none.
-
-```js
-const cart = ["pen", "voucher", "book"];
-console.log(cart.includes("voucher"));
-console.log(cart.includes("lamp"));
-console.log(cart.indexOf("book"));
-console.log(cart.indexOf("lamp"));
-```
-
-The output is `true`, `false`, `2` and `-1`. These checks compare with strict equality, so `"1"` and `1` are different.
-
-### Copying part of an array
-
-`slice(start, end)` returns a **new** array with a shallow copy of the elements from `start` up to, but not including, `end`. The original array is not changed. With no arguments, it copies the whole array.
+- `includes(value)` returns `true` if the value exists in the array and `false` otherwise.
+- `indexOf(value)` returns the first matching index, or `-1` when not found. Both search methods use strict equality semantics (so `"1"` does not match `1`).
+- `slice(start, end)` returns a **new shallow copy** from `start` up to (but excluding) `end`, leaving the original array untouched. Calling `slice()` with no arguments copies the entire array.
 
 ```js
 const items = ["a", "b", "c", "d"];
+console.log(items.includes("b"));
+console.log(items.indexOf("c"));
+console.log(items.indexOf("z"));
 console.log(items.slice(1, 3));
-console.log(items.slice(2));
 console.log(items);
 ```
 
-The output is `[ 'b', 'c' ]`, `[ 'c', 'd' ]` and `[ 'a', 'b', 'c', 'd' ]`.
+Output: `true`, `2`, `-1`, `[ 'b', 'c' ]`, and `[ 'a', 'b', 'c', 'd' ]`.
 
-### Arrays are objects
+| Method | Mutates original? | Return value |
+|---|---|---|
+| `push(x)` | Yes | New `length` |
+| `pop()` | Yes | Removed last element |
+| `shift()` | Yes | Removed first element |
+| `unshift(x)` | Yes | New `length` |
+| `includes(x)` | No | Boolean (`true` or `false`) |
+| `indexOf(x)` | No | First index or `-1` |
+| `slice(start, end)` | No | New copied array |
 
-The `typeof` of an array is `"object"`. Arrays are stored by reference. If you assign an array to a second variable, both names point to the **same** list, and a change through one name shows through the other.
+## Arrays are objects stored by reference
+
+In JavaScript, `typeof []` returns `"object"`. Arrays are assigned **by reference**: assigning `const b = a` creates a second variable pointing to the exact same array in memory, not an independent copy.
 
 ```js
 const a = [1, 2];
@@ -132,25 +130,58 @@ console.log(a === [1, 2, 3]);
 console.log(Array.isArray(a));
 ```
 
-The output is `[ 1, 2, 3 ]`, `false` and `true`. Two separate arrays with the same content are never equal with `===`, because the comparison looks at identity, not at content. To check whether a value is an array, use `Array.isArray()`.
+Output: `[ 1, 2, 3 ]`, `false`, and `true`. Comparing two distinct arrays with `===` compares object identity rather than contents, so `[1, 2, 3] === [1, 2, 3]` is `false`. Always check whether a value is an array using `Array.isArray(value)`.
 
-| Method | Changes the array? | Returns |
-|---|---|---|
-| `push(x)` | Yes | New length |
-| `pop()` | Yes | The removed last element |
-| `shift()` | Yes | The removed first element |
-| `unshift(x)` | Yes | New length |
-| `includes(x)` | No | `true` or `false` |
-| `indexOf(x)` | No | Index or `-1` |
-| `slice(a, b)` | No | A new array |
+Nested arrays work the same way: a two-dimensional grid is an array whose elements are arrays. Reading `grid[1][0]` accesses the first element of the second row.
 
-### Nested arrays
+:::predict Predict the output: `const list = ["a", "b"]; const result = list.push("c"); console.log(result, list.length);`
+It prints `3 3`. `push()` mutates `list` in place and returns the new length (`3`), not the array itself.
+:::
 
-An element can itself be an array. A table of rows and columns is an array of arrays. Read it with two indexes: `grid[1][0]` is the first element of the second row.
+## Browser code workbench: fix the shared-array preview bug
 
-## How it works in practice
+Edit the snippet below so `preview` is an independent copy of the first two items created with `slice(0, 2)`, then append `"extra"` to `preview` without mutating `cart`.
 
-Tomas builds the cart for the booking site and puts the four requests of the ticket in order.
+```oca-lab
+{
+  "id": "jse-l-2-2c-array-slice",
+  "type": "code",
+  "lang": "javascript",
+  "file": "cart-preview.js",
+  "title": "Build a non-mutating cart preview with slice()",
+  "prompt": "Fix the bug below so preview copies only the first two items of cart using slice(0, 2) instead of referencing cart directly, and check that voucher exists with includes().",
+  "trademark": "Browser-based JavaScript pattern validator. JavaScript is a registered trademark of Oracle Corporation. OpenCert Academy is not affiliated with Oracle.",
+  "starter": "const cart = [\"ticket-adult\", \"ticket-child\", \"voucher\"];\nconst preview = cart;\npreview.push(\"extra\");\nconst hasVoucher = cart.indexOf(\"voucher\");\nconsole.log(cart.length, preview.length, hasVoucher);",
+  "hint": "Replace const preview = cart; with const preview = cart.slice(0, 2); and use cart.includes(\"voucher\") for hasVoucher.",
+  "diagnostics": [
+    { "match": "const\\s+preview\\s*=\\s*cart\\s*;", "why": "Assigning cart directly shares the same array reference. Use cart.slice(0, 2) to create an independent copy." }
+  ],
+  "tests": [
+    {
+      "name": "Copy first two items with slice(0, 2)",
+      "mustMatch": "\\.slice\\(\\s*0\\s*,\\s*2\\s*\\)",
+      "okMsg": "preview is now a shallow copy containing only the first two items.",
+      "failMsg": "Use cart.slice(0, 2) so cart is not mutated when preview changes."
+    },
+    {
+      "name": "Check voucher membership with includes()",
+      "mustMatch": "cart\\.includes\\(\\s*[\"']voucher[\"']\\s*\\)",
+      "okMsg": "includes() cleanly returns a boolean.",
+      "failMsg": "Replace indexOf with cart.includes(\"voucher\") for a direct boolean check."
+    },
+    {
+      "name": "Keep cart free from direct alias assignment",
+      "mustNotMatch": "const\\s+preview\\s*=\\s*cart\\s*;",
+      "okMsg": "No shared reference alias remains.",
+      "failMsg": "Remove the direct reference assignment const preview = cart;"
+    }
+  ]
+}
+```
+
+## Walkthrough: Putting the cart together
+
+Tomas combines all four ticket requirements cleanly:
 
 ```js
 const cart = [];
@@ -168,9 +199,9 @@ console.log(`Removed: ${lastItem}`);
 console.log(cart);
 ```
 
-The output is `Items in cart: 3`, `Voucher already added`, `Removed: voucher` and `[ 'ticket-adult', 'ticket-child' ]`. Each requested feature is one line of code.
+Output: `Items in cart: 3`, `Voucher already added`, `Removed: voucher`, and `[ 'ticket-adult', 'ticket-child' ]`.
 
-He then adds a "first two items" preview, and tests that it does not alter the cart.
+Then he verifies that slicing the preview leaves the live cart untouched:
 
 ```js
 const cart = ["ticket-adult", "ticket-child", "voucher"];
@@ -181,32 +212,38 @@ console.log(cart);
 console.log(cart[10]);
 ```
 
-The output is `[ 'ticket-adult', 'ticket-child', 'extra' ]`, then the cart with its three items, and `undefined`. The preview is a separate array, so adding to it left the cart alone. The last line shows that reading a position past the end gives `undefined`.
+Output: `[ 'ticket-adult', 'ticket-child', 'extra' ]`, `[ 'ticket-adult', 'ticket-child', 'voucher' ]`, and `undefined`. The live cart keeps all three original items because `slice()` returned a brand-new array, and reading index `10` returns `undefined` safely instead of crashing.
 
-Finally he warns his teammate about the reference rule. In an earlier branch, a function received the cart and called `push` on it, and the caller's list grew without anyone noticing. Passing `cart.slice()` makes a copy when the function should not change the original. The ticket is closed.
+### Code review checklist for array handling in JavaScript
 
-## Common pitfalls
+Before approving any pull request that manipulates arrays, Tomas checks four common edge cases that cause real production defects:
 
-- **Counting from 1.** The first element is index 0. `cart[1]` is the second element.
-- **Using `array.length` as the last index.** The last index is `length-1`. `cart[cart.length]` is `undefined`.
-- **Assuming `slice` changes the array.** It returns a copy. The original stays the same.
-- **Comparing arrays with `===`.** Two arrays with the same content are different objects. Compare element by element.
-- **Thinking `const` makes an array fixed.** `const` blocks reassigning the name, but `push` and `pop` still work.
-- **Copying with `=`.** `const b = a` creates a second name for the same array. Use `slice()` to copy.
+1. **Empty array handling.** Calling `pop()` or `shift()` on an empty array returns `undefined` rather than throwing an exception, and `cart[cart.length-1]` evaluates to `cart[-1]`, which is also `undefined`. Always guard array reads when an empty list is possible.
+2. **Accidental mutation across helper calls.** Passing an array into a helper function passes a reference to the original array. If the helper calls `push()`, `pop()`, `shift()`, or `unshift()`, the caller's copy changes silently. Use `arr.slice()` or the spread syntax `[...arr]` whenever a helper needs its own working copy.
+3. **Return value confusion.** Beginners frequently chain or assign the result of `push()` expecting the updated array (`const updated = cart.push("item")`). Remember that `push()` and `unshift()` return the **new numeric length**, whereas `pop()` and `shift()` return the **removed element**.
+4. **Shallow copy limits.** `slice()` duplicates the outer array container only. If the array contains objects (for example `[{ sku: "A1", qty: 1 }]`), both the original array and the sliced copy still point to the exact same item objects inside.
 
-## Exam focus
+Keeping those four distinctions clear prevents hard-to-diagnose state bugs and makes array code-tracing questions on JSE-40-01 straightforward.
 
-- Create arrays, read and write elements by index, and predict `undefined` for a missing index.
-- Know which methods change the array and what they return.
-- Use `length` correctly, including the last-element idiom.
-- Explain why `typeof []` is `"object"` and how to test for an array.
-- Predict the effect of assigning an array to a second variable.
+### Comparing `slice()` and `indexOf()` edge cases
 
-## Summary
+Remember that `slice(start, end)` accepts optional negative indexes counting backward from the end of the array: `items.slice(-2)` returns the last two items without changing `items`. When `indexOf(value)` searches for an element that appears multiple times, it returns only the **first** matching index; when absent, it returns `-1`. Always check `items.indexOf(x) !== -1` (never `if (items.indexOf(x))`), because index `0` is falsy and would falsely look like "not found." For simple membership tests where you do not need the position, `includes()` reads more clearly and avoids that index-zero bug entirely.
 
-- An array is an ordered list written with square brackets and indexed from 0.
-- `length` is the number of elements. The last element is at `length-1`.
-- `push` and `pop` change the end of the array and `push` returns the new length.
-- `includes` and `indexOf` search without changing the array. `slice` returns a copy of part of it.
-- Arrays are objects and are shared by reference, so assigning one does not copy it.
-- Two arrays with the same content are not strictly equal.
+:::warning Array pitfalls that break production code
+- **Forgetting zero-based indexing.** The first item is index `0` and the last item is `cart[cart.length-1]`. `cart[cart.length]` is always `undefined`.
+- **Treating `push()` return value as the array.** `const next = arr.push("x");` stores a number (the new length), not an array.
+- **Expecting `const b = a` to copy an array.** It creates an alias to the same object. Use `a.slice()` to copy.
+- **Comparing two arrays with `===`.** Separate arrays with identical elements evaluate to `false`.
+- **Confusing `slice()` with mutating methods.** `slice()` leaves the original intact; `push()`, `pop()`, `shift()`, and `unshift()` modify it in place.
+:::
+
+:::exam-lens What JSE-2.2 (arrays) tests
+Expect questions tracing array indexes and `length`, predicting the return value of `push()` (new length) versus `pop()` (removed element), verifying `indexOf()` returns `-1` when absent, distinguishing `slice()` non-mutation from `const b = a` aliasing, and identifying `typeof [] === "object"`.
+:::
+
+## Quick recap
+
+- Arrays are zero-indexed, ordered lists created with `[...]`.
+- The last valid index is `array.length-1`; reading out of bounds yields `undefined`.
+- `push`/`pop` and `unshift`/`shift` mutate the array in place; `includes`, `indexOf`, and `slice` do not.
+- Arrays are objects stored by reference: `const copy = arr.slice()` creates a shallow copy.

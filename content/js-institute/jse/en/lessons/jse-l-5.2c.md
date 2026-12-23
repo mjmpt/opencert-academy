@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Bug Ticket: Seat Counter Crashes With Stack Overflow on Deep Data
 The booking site stores the seats of a show as rows of rows: an array whose items are themselves arrays. The team must count every seat. Tomas writes a nested `for` loop, and it works while the data has two levels. Then an import arrives with three levels, and the code becomes three loops, then four. The reviewer suggests **recursion**: one function that calls itself, once per level, with the same code at every depth. Tomas tries it, forgets the part that stops the calls, and the page dies with a stack error. The ticket says: "the seat counter crashes on deep data". This lesson explains the two parts of a recursive function and what happens when the second part is missing.
+:::
 
-## What you need to know
+## Base case, recursive case, and the call stack
 
 ### A function that calls itself, with two parts
 
@@ -134,7 +134,59 @@ This block does not print anything. It throws `RangeError: Maximum call stack si
 | Memory used per step | one stack frame per call | one set of variables |
 | Readability for a simple job | lower, the reader follows the calls | higher |
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "jse-l-5-2c-recursion-stack",
+  "mode": "flow",
+  "platform": "JavaScript Call Stack",
+  "title": "How recursion pushes and unwinds stack frames",
+  "caption": "Trace factorial(3) as each call pushes a frame, hits the base case, and unwinds return values back to the caller.",
+  "trademark": "Illustrative call-stack diagram. JavaScript is a registered trademark of Oracle Corporation. ECMAScript is a standard of Ecma International.",
+  "nodes": [
+    { "id": "f3", "role": "Frame 1", "label": "factorial(3)" },
+    { "id": "f2", "role": "Frame 2", "label": "factorial(2)" },
+    { "id": "f1", "role": "Base Case", "label": "factorial(1) -> 1" },
+    { "id": "ret", "role": "Result", "label": "Return 6" }
+  ],
+  "edges": [
+    { "from": "f3", "to": "f2", "label": "3 * f(2)" },
+    { "from": "f2", "to": "f1", "label": "2 * f(1)" },
+    { "from": "f1", "to": "ret", "label": "unwind" }
+  ],
+  "steps": [
+    {
+      "label": "1. Push frames on the way down",
+      "note": "factorial(3) waits for factorial(2), which waits for factorial(1). Each waiting call occupies its own stack frame.",
+      "activeNodes": ["f3", "f2"],
+      "activeEdge": "f3->f2",
+      "states": { "f3": "waiting", "f2": "waiting" },
+      "badge": "Without a base case, frames overflow the stack"
+    },
+    {
+      "label": "2. Hit the base case at n <= 1",
+      "note": "factorial(1) returns 1 immediately without making another recursive call, stopping stack growth.",
+      "activeNodes": ["f1"],
+      "activeEdge": "f2->f1",
+      "states": { "f1": "returns 1" },
+      "badge": "Always check the base case first"
+    },
+    {
+      "label": "3. Unwind return values back to caller",
+      "note": "factorial(2) computes 2 * 1 = 2, then factorial(3) computes 3 * 2 = 6. All frames are popped cleanly.",
+      "activeNodes": ["f1", "ret"],
+      "activeEdge": "f1->ret",
+      "states": { "ret": "6" },
+      "badge": "Last frame in, first frame out (LIFO)"
+    }
+  ]
+}
+```
+
+:::predict Predict the output: `function up(n) { if (n === 0) return; up(n-1); console.log(n); } up(3);`
+It prints `1`, `2`, `3`. Because `console.log(n)` sits *after* the recursive call, logging happens only as the call stack unwinds from the base case back upward.
+:::
+
+## Walkthrough: Recursive seat counter versus loop version
 
 Tomas writes the seat counter for the booking site. The function takes the rows and returns the number of seats.
 
@@ -182,24 +234,24 @@ daysLeft(2);
 
 The output is `days left: 2`, `days left: 1` and `the show is open`. The function acts at each step and stops at the base case, like the countdown above.
 
-## Common pitfalls
-
+:::warning Recursion pitfalls
 - **Forgetting the base case.** The calls never end, the stack fills up and the engine throws a stack overflow error.
 - **Not making the input smaller.** `factorial(n)` inside `factorial(n)` calls forever. Reduce the input on every call.
 - **Testing the base case last.** Put the check at the top, so the function returns before it recurses.
 - **Recursing on a huge or unbounded depth.** Each call costs a stack frame. Prefer a loop for long flat work.
 - **Expecting the same message everywhere.** V8 engines say "Maximum call stack size exceeded" with a `RangeError`; Firefox says "too much recursion" with an `InternalError`.
 - **Using recursion where a loop is clearer.** A flat list does not need it. Reach for recursion when the data nests.
+:::
 
-## Exam focus
-
+:::exam-lens What JSE-5.2 (recursion) tests
 - Name the two parts of a recursive function and say which one ends the calls.
 - Trace `factorial`, a sum or a countdown and predict the output.
 - Explain that each call adds a frame to the call stack.
 - Say what happens when the base case is missing, and name the error for the engine you use.
 - Choose between recursion and a loop for a given job.
+:::
 
-## Summary
+## Quick recap
 
 - Recursion is a function that calls itself on a smaller piece of the same problem.
 - Every recursive function needs a base case, which returns without calling, and a recursive case, which makes the input smaller.

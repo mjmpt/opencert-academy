@@ -1,24 +1,46 @@
 ---
 id: jse-l-2.1b
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.1]
 lang: es
 title: "Ámbito, sombreado y elevación"
 summary: "Dónde puede verse una variable (ámbito global, de función y de bloque), cómo un nombre interno oculta a uno externo, y cómo la elevación (hoisting) y la zona muerta temporal tratan a var, let y const."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let
+    title: "let (MDN)"
+    checked: 2026-12-06
+    expect: ["temporal dead zone", "block-scoped"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var
+    title: "var (MDN)"
+    checked: 2026-12-06
+    expect: ["function-scoped", "hoist"]
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Hoisting
+    title: "Hoisting (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["hoist"]
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Scope
+    title: "Scope (MDN glossary)"
+    checked: 2026-12-06
+    expect: ["scope"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Incidencia: contador de bucle que se filtra y descuento `undefined` prematuro
+Dos reportes de error llegan al tablero del sitio de reservas. Primero: "La etiqueta final de descuento muestra `20` en vez de `5` cuando termina el bucle". Tomas encuentra un bucle `for` que declara `var discount` dentro del cuerpo, sobrescribiendo una variable externa con el mismo nombre. Segundo: "Un asistente imprime `undefined` aunque `price` se asigna tres líneas más abajo". Ambos fallos proceden de cómo JavaScript resuelve el ámbito, el sombreado y el hoisting.
+:::
 
-Llega un informe de error para el sitio de reservas: "La etiqueta de descuento muestra un número incorrecto cuando termina el bucle." Tomás encuentra un bucle `for` que declara su contador con `var`, y más adelante un código que lee el mismo nombre fuera del bucle. Un segundo ticket dice que una variable está `undefined` cuando "ya debería estar ahí", aunque el código la declara unas líneas más abajo. Los dos errores tienen la misma causa: el ámbito y la elevación. Para corregirlos, Tomás necesita saber exactamente dónde es visible cada declaración y cuándo se puede usar.
+## Los tres niveles de ámbito
 
-## Lo que necesita saber
+El **ámbito (scope)** de una variable define la región del código donde su identificador es visible y utilizable. Los ámbitos reducidos evitan que partes no relacionadas del programa colisionen por accidente con los mismos nombres. JavaScript utiliza tres ámbitos principales:
 
-### Qué significa el ámbito
-
-El **ámbito** (scope) de una variable es la parte del programa en la que se puede usar su nombre. Fuera de esa parte, el nombre no existe. El ámbito evita que un fragmento de código cambie por accidente las variables de otro. JavaScript tiene tres tipos que debe conocer.
-
-- **Ámbito global.** Una variable declarada fuera de cualquier función o bloque es visible en todo el script.
-- **Ámbito de función.** Una variable declarada dentro de una función es visible solo dentro de esa función.
-- **Ámbito de bloque.** Un **bloque** es el código comprendido entre `{` y `}`, por ejemplo, el cuerpo de un `if` o de un `for`. Las variables `let` y `const` declaradas en un bloque solo son visibles dentro de él.
+- **Ámbito global:** Declarado fuera de cualquier función o bloque; visible en todo el script.
+- **Ámbito de función:** Declarado dentro del cuerpo de una función; visible solo dentro de ella.
+- **Ámbito de bloque:** Declarado dentro de `{ ... }` (como una rama `if` o un bucle `for`) con `let` o `const`; visible solo dentro de ese bloque.
 
 ```js
 const site = "booking";
@@ -34,11 +56,11 @@ showUser();
 console.log(typeof user);
 ```
 
-La salida es `booking Ada inside block`, luego `undefined` y luego `undefined`. La constante `note` vive solo en el bloque `if`, y `user` vive solo en la función. El operador `typeof` devuelve `"undefined"` para un nombre que está fuera de su ámbito, en lugar de generar un error.
+Salida: `booking Ada inside block`, luego `undefined`, luego `undefined`. `note` termina al cerrar la llave del bloque `if` y `user` termina al cerrar `showUser`. Llamar a `typeof` sobre un identificador fuera de ámbito devuelve `"undefined"` sin lanzar error.
 
-### var ignora los bloques
+### Por qué `var` escapa de los bloques
 
-`var` tiene **ámbito de función**. Una `var` declarada dentro de un `if` o de un `for` es visible en toda la función, no solo en el bloque. Esta es la causa del primer error de Tomás.
+Como `var` tiene **ámbito de función**, ignora límites de bloque como sentencias `if` y bucles `for`:
 
 ```js
 for (var i = 0; i < 3; i++) {
@@ -47,7 +69,7 @@ for (var i = 0; i < 3; i++) {
 console.log(i);
 ```
 
-Esto imprime `3`. El contador `i` sigue existiendo después del bucle y conserva el último valor. Con `let`, el mismo código falla, y ese es el comportamiento más seguro.
+Esto imprime `3` una vez terminado el bucle. Reemplazar `var` por `let` mantiene `j` confinado al bucle:
 
 ```js
 for (let j = 0; j < 3; j++) {
@@ -56,11 +78,11 @@ for (let j = 0; j < 3; j++) {
 console.log(typeof j);
 ```
 
-Esto imprime `undefined`, porque `j` existe solo dentro del bucle. Use `let` para los contadores, de modo que no puedan filtrarse hacia fuera.
+Esto imprime `undefined`. Declare siempre los contadores de bucle con `let` para que no contaminen la función circundante.
 
-### Sombreado
+## Sombreado de variables (shadowing)
 
-El **sombreado** (shadowing) ocurre cuando un ámbito interno declara un nombre que ya existe en un ámbito externo. Dentro del ámbito interno, el nombre nuevo oculta al externo. La variable externa no cambia.
+El **sombreado** ocurre cuando un ámbito interno declara una variable con exactamente el mismo nombre que un ámbito externo. Dentro del ámbito interno, las referencias se resuelven hacia el enlace interno mientras el externo queda intacto.
 
 ```js
 let level = "outer";
@@ -72,29 +94,72 @@ demo();
 console.log(level);
 ```
 
-La salida es `inner` y luego `outer`. El `level` de la función oculta al global mientras la función se ejecuta. El sombreado es válido y a veces útil, pero puede confundir a quien lee el código. Si ve un valor inesperado, compruebe si una declaración interna está ocultando el nombre que usted quería usar.
+Salida: `inner` y después `outer`. El sombreado es legal, pero confunde durante la depuración. Prefiera nombres distintos y descriptivos en ámbitos anidados. Tenga en cuenta que no puede mezclar `let` y `var` para el mismo identificador en el *mismo* ámbito (`let x = 1; var x = 2;` lanza un `SyntaxError`). Un bloque anidado sí puede sombrear un enlace externo porque crea un ámbito nuevo.
 
-Hay una restricción: no puede usar `var` y `let` con el mismo nombre en el mismo ámbito. `let x = 1; var x = 2;` en un mismo ámbito es un error de sintaxis. Un `let` dentro de un bloque anidado puede sombrear una `var` o una `let` externa, porque es un ámbito distinto.
+## Elevación (hoisting) y zona muerta temporal
 
-### Elevación (hoisting)
+Antes de ejecutar un ámbito línea por línea, el motor JavaScript registra las declaraciones durante una fase de creación. Ese comportamiento se conoce como **hoisting**.
 
-La **elevación** (hoisting) describe cómo se procesan las declaraciones antes de que se ejecute el código. El motor lee primero el ámbito y registra los nombres, y después ejecuta línea por línea. En el caso de `var`, el nombre se registra y recibe el valor `undefined` al principio de su función. La asignación permanece donde usted la escribió.
+- Las **declaraciones `var`** se elevan al inicio de su función envolvente (o ámbito global) y se inicializan en `undefined`. La asignación permanece en su línea original.
+- Las **declaraciones de función** (`function greet() {}`) se elevan con todo su cuerpo, por lo que pueden llamarse antes de la línea donde aparecen.
+- Las **expresiones de función** asignadas a una variable (`const run = function() {}`) siguen la regla de hoisting de la variable, no la de declaración de función.
+- Las **declaraciones `let` y `const`** se registran en el ámbito de bloque, pero permanecen **sin inicializar** hasta que la ejecución alcanza su línea de declaración. La región desde el inicio del bloque hasta esa línea es la **zona muerta temporal (TDZ)**. Leer un enlace en TDZ lanza un `ReferenceError`.
+
+```oca-walkthrough
+{
+  "id": "jse-l-2-1b-scope-tdz",
+  "mode": "flow",
+  "platform": "Contexto de ejecución JavaScript",
+  "title": "Fase de creación frente a fase de ejecución para var, let y const",
+  "caption": "Por qué leer var antes de tiempo devuelve undefined mientras que leer let o const antes lanza ReferenceError en la zona muerta temporal.",
+  "trademark": "Diagrama de ejecución ilustrativo. JavaScript es una marca registrada de Oracle Corporation. ECMAScript es un estándar de Ecma International.",
+  "nodes": [
+    { "id": "create", "role": "Fase 1", "label": "Creación (hoisting)" },
+    { "id": "tdz", "role": "Estado", "label": "TDZ (let / const)" },
+    { "id": "varInit", "role": "Estado", "label": "var = undefined" },
+    { "id": "exec", "role": "Fase 2", "label": "Ejecución línea a línea" }
+  ],
+  "edges": [
+    { "from": "create", "to": "tdz", "label": "registrar let/const" },
+    { "from": "create", "to": "varInit", "label": "registrar var" },
+    { "from": "tdz", "to": "exec", "label": "inicializada en línea" },
+    { "from": "varInit", "to": "exec", "label": "asignada en línea" }
+  ],
+  "steps": [
+    {
+      "label": "1. El motor escanea el ámbito antes de ejecutar la línea 1",
+      "note": "Las declaraciones se registran en el registro de entorno del ámbito. Todavía no se ejecuta código del usuario.",
+      "activeNodes": ["create"],
+      "states": { "create": "escaneando ámbito" },
+      "badge": "Aplica a cada función y bloque"
+    },
+    {
+      "label": "2. var se inicializa en undefined; let y const entran en TDZ",
+      "note": "Leer var antes de su declaración devuelve undefined en silencio. Leer let o const antes de su línea falla con ReferenceError.",
+      "activeNodes": ["tdz", "varInit"],
+      "activeEdge": "create->tdz",
+      "states": { "tdz": "sin inicializar", "varInit": "undefined" },
+      "badge": "TDZ evita errores silenciosos con undefined"
+    },
+    {
+      "label": "3. La ejecución llega a las líneas de declaración",
+      "note": "Las asignaciones corren en orden fuente. Cuando la línea de let o const se ejecuta, sale de TDZ y guarda su valor el resto del bloque.",
+      "activeNodes": ["exec"],
+      "activeEdge": "tdz->exec",
+      "states": { "exec": "enlaces activos" },
+      "badge": "Declare al inicio del ámbito más pequeño"
+    }
+  ]
+}
+```
+
+Compare `var` y `let` cuando se leen antes de sus líneas de declaración:
 
 ```js
 console.log(price);
 var price = 20;
 console.log(price);
-```
 
-Esto imprime `undefined` y luego `20`. No genera un error, porque `price` ya existe cuando se ejecuta la primera línea, pero su valor todavía no se ha asignado. Así se explica el segundo ticket de Tomás.
-
-Las declaraciones de función se elevan por completo: puede llamarlas antes de la línea en la que están escritas. Las expresiones de función asignadas a una variable no se elevan, porque solo se eleva el nombre de la variable.
-
-### La zona muerta temporal
-
-`let` y `const` también se procesan antes de la ejecución, pero no reciben un valor inicial. Desde el inicio del bloque hasta que se ejecuta la línea de declaración, el nombre está en la **zona muerta temporal (TDZ, temporal dead zone)**. Leerlo durante ese periodo genera un `ReferenceError`.
-
-```js
 try {
   console.log(discount);
   let discount = 10;
@@ -103,22 +168,22 @@ try {
 }
 ```
 
-La salida es `ReferenceError`. Esto es mejor que el `undefined` silencioso de `var`, porque el error se notifica de inmediato. MDN indica que las declaraciones `let` solo pueden accederse después de alcanzar el lugar de la declaración.
+Salida: `undefined`, `20` y `ReferenceError`. Fallar de inmediato con `ReferenceError` detecta errores de orden al instante en vez de propagar `undefined` hacia cálculos aritméticos donde se convierte en `NaN`.
 
-|| Comportamiento | `var` | `let` | `const` |
-||---|---|---|---|
-|| Ámbito | Función | Bloque | Bloque |
-|| Uso antes de la declaración | `undefined` | `ReferenceError` (TDZ) | `ReferenceError` (TDZ) |
-|| Redeclarar en el mismo ámbito | Permitido | Error de sintaxis | Error de sintaxis |
-|| Se filtra fuera de un bucle o `if` | Sí | No | No |
+| Comportamiento | `var` | `let` | `const` |
+|---|---|---|---|
+| Límite de ámbito | Función | Bloque | Bloque |
+| Lectura antes de declarar | `undefined` | `ReferenceError` (TDZ) | `ReferenceError` (TDZ) |
+| Redeclarar en el mismo ámbito | Permitido | `SyntaxError` | `SyntaxError` |
+| Se filtra fuera de `if` / `for` | Sí | No | No |
 
-### Variables globales y buenas prácticas
+:::predict Prediga la salida: si existe un `let x = 1` global y una función ejecuta `console.log(x); let x = 2;`, ¿imprime `1` o lanza un `ReferenceError`?
+Lanza un `ReferenceError`. El `let x = 2` interno sombrea al `x` externo en todo el cuerpo de la función, de modo que `console.log(x)` accede al `x` interno mientras sigue en la zona muerta temporal.
+:::
 
-Las variables del ámbito global pueden leerlas y cambiarlas cualquier código, incluidos los scripts de otros archivos de la página. Si hay demasiadas, los errores son difíciles de rastrear. Mantenga las variables lo más locales posible, declárelas al principio del ámbito en el que se usan y dé a cada variable interna un nombre propio y significativo, en lugar de reutilizar uno externo.
+## Recorrido práctico: corregir ambas incidencias
 
-## Cómo funciona en la práctica
-
-Tomás reproduce el primer error en un archivo pequeño. Un descuento se calcula dentro de un bucle, y después la página muestra el valor posterior al bucle.
+Esta es la reproducción mínima del fallo del descuento:
 
 ```js
 var discount = 5;
@@ -128,7 +193,7 @@ for (var i = 0; i < 3; i++) {
 console.log(discount);
 ```
 
-La salida es `20`, no `5`. La segunda `var discount` es la misma variable que la primera, porque `var` ignora el bloque del bucle. El bucle sobrescribió el valor original. La reescribe con `let`, dando al bucle su propia variable.
+Como `var` ignora el bloque `for`, `var discount` dentro del bucle sobrescribe la variable externa e imprime `20` en lugar de `5`. Cambiar a `let` y a un nombre interno distinto corrige el problema por completo:
 
 ```js
 let discount = 5;
@@ -139,34 +204,36 @@ for (let i = 0; i < 3; i++) {
 console.log(discount);
 ```
 
-El bucle imprime `0`, `10`, `20`, y la última línea imprime `5`. El `discount` externo no cambia, porque el bucle trabaja con su propia `stepDiscount`.
+Ahora el bucle imprime `0`, `10`, `20` y la línea final imprime `5`.
 
-Para el segundo ticket, encuentra una llamada a una variable auxiliar antes de su línea `var`. Mueve la declaración al principio de la función y la cambia a `const`. Si alguien vuelve a mover esa línea hacia abajo, el código ahora genera un `ReferenceError` de inmediato, y el fallo aparece en la primera prueba.
+Para la segunda incidencia, Tomas mueve la declaración de la variable por encima de su primera lectura y la cambia a `const`. Incluso si alguien reordena las líneas más adelante, la TDZ lanza un `ReferenceError` inmediato en las pruebas unitarias en vez de producir `undefined` en silencio.
 
-Escribe una regla de tres líneas para la wiki del equipo: declarar con `const` o `let` al principio del ámbito más pequeño que necesite el nombre, nunca reutilizar un nombre externo y tratar cualquier `var` en una revisión de código como una pregunta que hay que responder. Los tickets se cierran, y la etiqueta de descuento muestra el número correcto.
+### Variables globales, límites de módulo y nombres mantenibles
 
-## Errores comunes
+Las variables declaradas en ámbito global pueden ser leídas y modificadas por cualquier script cargado en la misma página. En una aplicación real con scripts de analítica, pago y chat, dos archivos no relacionados que declaren la misma variable global chocarán y se sobrescribirán entre sí. Mantener las declaraciones dentro de funciones o bloques limita el alcance de cada variable.
 
-- **Leer un contador `var` de un bucle después del bucle.** Sigue existiendo y guarda el valor final. Use `let` en `for`.
-- **Reutilizar un nombre externo dentro de una función.** El nombre interno oculta al externo, y el valor externo parece no cambiar o ser ignorado. Cambie el nombre de la variable interna.
-- **Esperar que `var` genere un error antes de su línea.** Produce `undefined`. El valor incorrecto puede propagarse mucho antes de causar un error visible.
-- **Llamar a una expresión de función antes de asignarla.** `const run = function() {}` no se eleva como una declaración de función. Llamar a `run()` antes genera un error.
-- **Crear globales por accidente.** Asignar a un nombre que nunca se declaró puede crear una variable global en modo no estricto. Declare siempre con `let` o `const`.
-- **Usar una `let` o una `const` antes de su línea.** La zona muerta temporal genera un `ReferenceError`. Declare primero y use después.
+Tomas redacta una breve lista de control para el equipo:
 
-## Enfoque del examen
+- Declare cada enlace con `const` por defecto y `let` solo cuando haga falta reasignar.
+- Coloque las declaraciones al inicio del bloque más pequeño que las necesite.
+- No reutilice un nombre externo para un contador interno, valor temporal o parámetro de bucle.
+- Trate cualquier `var` en una revisión como un riesgo que debe justificarse antes de aprobar.
 
-- Nombre los tres ámbitos e indique qué palabras clave tienen ámbito de bloque y cuáles ámbito de función.
-- Prediga la salida de un código en el que una declaración interna oculta a una externa.
-- Explique la elevación de `var` y la zona muerta temporal de `let` y `const`.
-- Sepa que `typeof` sobre un nombre no declarado devuelve `"undefined"`, mientras que leerlo directamente genera un `ReferenceError`.
-- Indique por qué un contador `var` sigue siendo legible después de un bucle.
+:::warning Trampas de ámbito y hoisting
+- **Leer un contador `var` después del bucle.** Sigue vivo y conserva el último valor incrementado. Use `let`.
+- **Esperar variables externas dentro de una función que declara el mismo nombre con `let`.** El hoisting local coloca el enlace interno en TDZ desde el principio del bloque.
+- **Asignar sin declarar.** En modo no estricto crea una variable global accidental. Use siempre `const` o `let`.
+- **Llamar a una expresión de función antes de inicializarla.** `const run = () => {}` no puede invocarse antes de la línea donde se asigna.
+:::
 
-## Resumen
+:::exam-lens Qué evalúa JSE-2.1 (ámbito y hoisting)
+Espere preguntas de trazado sobre sombreado de variables (valores internos frente a externos), `var` escapando de bloques, `undefined` al leer un `var` elevado, `ReferenceError` en la TDZ para `let`/`const`, y `typeof` devolviendo `"undefined"` sobre un identificador no declarado.
+:::
 
-- El ámbito es la parte de un programa donde un nombre es visible: global, de función o de bloque.
-- `let` y `const` tienen ámbito de bloque. `var` tiene ámbito de función e ignora los bloques.
-- Una declaración interna con el mismo nombre oculta a la externa sin cambiarla.
-- `var` se eleva con el valor `undefined`. `let` y `const` están en la zona muerta temporal hasta que se ejecuta su línea.
-- Leer un nombre en la zona muerta temporal genera un `ReferenceError`.
-- Mantenga los ámbitos pequeños y los nombres únicos para evitar sorpresas.
+## Repaso rápido
+
+- El ámbito controla dónde es visible un identificador: global, de función o de bloque.
+- `let` y `const` tienen ámbito de bloque; `var` tiene ámbito de función y se filtra fuera de `if` y `for`.
+- El sombreado oculta un enlace externo dentro de un ámbito interno sin modificar el valor externo.
+- `var` se eleva con valor `undefined`; `let` y `const` permanecen en la zona muerta temporal hasta que se ejecuta su línea.
+- Mantenga ámbitos reducidos y evite reutilizar nombres externos.

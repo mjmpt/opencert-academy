@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Bug Ticket: Price Total Returns `"0012"` Instead of `60`
 Tomas has a customer object and a list of seat numbers. The support team wants a printout of every field of the customer, and the seat map needs the letters of a row code such as `"B12"`. His first attempt uses the counter loop from the last lesson for both, and it works only for the array. For the object there is no index, and for the string the code feels clumsy. JavaScript has two special loops for this: `for...in` for the **keys** of an object, and `for...of` for the **values** of a collection. Using the wrong one is an exam favourite, so this lesson is careful about the difference.
+:::
 
-## What you need to know
+## Keys versus values: `for...in` and `for...of`
 
 ### for...in: the keys of an object
 
@@ -130,7 +130,46 @@ The output is `1. A1` and `2. A2`.
 
 A short memory aid: `in` goes with **keys** (the *in*dex or name), `of` goes with **values**.
 
-## How it works in practice
+:::predict Predict the output: `let s = 0; for (const x in [10, 20]) { s += x; } console.log(s);`
+It prints `001`. `for...in` yields array indexes as strings (`"0"` and `"1"`), so `0 + "0" + "1"` concatenates into `"001"` instead of adding numbers.
+:::
+
+## Browser code workbench: replace `for...in` with `for...of` on an array
+
+Fix the price-total function below so it iterates over numeric values using `for...of` instead of string index keys using `for...in`.
+
+```oca-lab
+{
+  "id": "jse-l-4-1d-for-of",
+  "type": "code",
+  "lang": "javascript",
+  "file": "sum-prices.js",
+  "title": "Sum an array correctly with for...of",
+  "prompt": "Replace the for...in loop with for (const price of prices) and add price to total.",
+  "trademark": "Browser-based JavaScript pattern validator. JavaScript is a registered trademark of Oracle Corporation. OpenCert Academy is not affiliated with Oracle.",
+  "starter": "const prices = [10, 20, 30];\nlet total = 0;\nfor (const item in prices) {\n  total += item;\n}\nconsole.log(total);",
+  "hint": "Change `in` to `of`: for (const price of prices) { total += price; }",
+  "diagnostics": [
+    { "match": "for\\s*\\(\\s*const\\s+\\w+\\s+in\\s+prices\\s*\\)", "why": "for...in yields string keys (\"0\", \"1\", \"2\") on arrays, causing string concatenation \"0012\". Use for...of instead." }
+  ],
+  "tests": [
+    {
+      "name": "Use for...of to iterate values",
+      "mustMatch": "for\\s*\\(\\s*const\\s+\\w+\\s+of\\s+prices\\s*\\)",
+      "okMsg": "Loop now reads each numeric price directly.",
+      "failMsg": "Switch the loop header from for...in to for...of."
+    },
+    {
+      "name": "Remove for...in from array loop",
+      "mustNotMatch": "in\\s+prices",
+      "okMsg": "No string-key iteration remains on prices.",
+      "failMsg": "Remove for...in from the prices array loop."
+    }
+  ]
+}
+```
+
+## Walkthrough: Support cards, row codes, and price totals
 
 Tomas prints the support card of a customer and builds the seat-map labels with the two loops.
 
@@ -187,24 +226,28 @@ console.log(valid);
 
 The output is `3`. The support printout and the seat map ship the same day.
 
-## Common pitfalls
+### Quick decision rule for code reviews
 
+Before merging any loop, verify the collection type matches the loop syntax. Use `for...of` for arrays, strings, `Set`, `Map`, and `Object.entries(obj)`/`Object.keys(obj)`. Reserve `for...in` strictly for inspecting enumerable keys of plain objects, and always read the property value with bracket notation (`obj[key]`). Keeping that single boundary prevents both `"0012"` string concatenation bugs and `TypeError: obj is not iterable` crashes.
+
+:::warning Common `for...in` and `for...of` pitfalls
 - **Using `for...in` on an array.** It gives the indexes as strings and may include extra keys. Use `for...of`.
 - **Using `for...of` on a plain object.** It raises a `TypeError`. Use `Object.entries()` first.
 - **Using `customer.key` inside `for...in`.** It reads a property named `key`. Write `customer[key]`.
 - **Doing arithmetic with the `for...in` variable.** It is a string, so `i + 1` joins the text.
 - **Forgetting `const` or `let` in the loop head.** The variable may become global. Always declare it.
 - **Relying on the order of the keys.** Whole-number keys come first, even if they were added last.
+:::
 
-## Exam focus
-
+:::exam-lens What JSE-4.1 (`for...in` and `for...of`) tests
 - Predict the output of `for...in` and `for...of` on objects, arrays and strings.
 - Know that `for...in` gives keys as strings and `for...of` gives values.
 - Recognise the `TypeError` for `for...of` on a plain object.
 - Use `Object.keys()`, `Object.values()` and `Object.entries()` to loop over objects.
 - Choose the right loop for a described task.
+:::
 
-## Summary
+## Quick recap
 
 - `for...in` visits the enumerable keys of an object, as strings.
 - `for...of` visits the values of an iterable such as an array, a string, a `Map` or a `Set`.

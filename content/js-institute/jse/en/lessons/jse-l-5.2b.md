@@ -38,11 +38,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Bug Ticket: `tickets.forEach(printTicket())` Throws TypeError
 The booking site keeps a list of tickets and has four jobs to do with it: print each ticket, get the list of prices, keep only the cheap tickets, and order the shows by price. Tomas writes four `for` loops, and the reviewer asks him to pass a function to each job instead. Tomas converts one line and the page breaks: he wrote `tickets.forEach(printTicket())` with parentheses, so the function ran at once and `forEach` received its result. The reviewer points at the line and says: "A **callback** is a function you hand to another function, so that function decides when to run it." This lesson is about that idea, and about the array methods that are built on it.
+:::
 
-## What you need to know
+## Passing functions as callbacks
 
 ### A function is a value, so pass it instead of calling it
 
@@ -141,7 +141,11 @@ The console shows `start`, then `end`, and `later` last, even though it is writt
 | `sort` | compares pairs of elements | the same array, ordered | yes |
 | `setTimeout` | runs it once, later | a timer id | no |
 
-## How it works in practice
+:::predict Predict the output order: `console.log("A"); setTimeout(() => console.log("B"), 0); console.log("C");`
+It prints `A`, `C`, then `B`. Even with a delay of `0`, `setTimeout` queues the callback to execute after the current synchronous code finishes.
+:::
+
+## Walkthrough: Replacing loops with `forEach`, `map`, `filter`, and `sort`
 
 Tomas replaces the four loops with callbacks, and the code gets shorter and easier to read.
 
@@ -183,8 +187,7 @@ console.log("done with the booking");
 
 The console shows `booking saved`, then `done with the booking`, and `reminder sent` last. The reminder is a callback that runs after the current code, which is exactly what the ticket asked for: the page must not wait for the mail system.
 
-## Common pitfalls
-
+:::warning Callback pitfalls
 - **Calling the callback instead of passing it.** `forEach(print())` runs the function at once and passes its result, which is usually `undefined`, and then throws a `TypeError`.
 - **Expecting `return` inside `forEach` to stop the loop.** It only ends that one call of the callback. Use a `for...of` loop with `break` when you need to stop early.
 - **Using a plain function as a callback and expecting `this` to be your object.** Inside a plain callback `this` is not the object. An arrow function takes `this` from the scope around it, as lesson 5.2 explains.
@@ -192,16 +195,17 @@ The console shows `booking saved`, then `done with the booking`, and `reminder s
 - **Forgetting that `sort` changes the original array.** Copy with `slice()` first when the old order matters.
 - **Expecting the default sort to compare numbers.** Without a compare function the elements are compared as text, so `10` comes before `2`.
 - **Trusting the exact time of `setTimeout`.** The callback runs after at least the delay, and the browser may run it later still.
+:::
 
-## Exam focus
-
+:::exam-lens What JSE-5.2 (callbacks) tests
 - Tell a callback from a call, and write `forEach(fn)` rather than `forEach(fn())`.
 - Predict the output of `forEach`, `map` and `filter` on a small array.
 - Write a compare function that sorts numbers, and say what a negative, zero and positive result mean.
 - Know that `sort` changes the array and that the default sort compares text.
 - Explain that `setTimeout` runs its callback later, after the current code, and that the delay is in milliseconds.
+:::
 
-## Summary
+## Quick recap
 
 - A callback is a function passed to another function, which decides when to run it.
 - Pass the name `fn`; writing `fn()` calls it at once and passes the result.

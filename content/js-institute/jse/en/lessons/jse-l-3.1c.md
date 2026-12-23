@@ -30,36 +30,19 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Bug Ticket: Closed Promo Still Grants Discounts and Zero Seats Become 1
+A booking discount rule specifies: "Apply the discount only when the promotion is open, and either the user is a member or the booking exceeds four seats." After deployment, non-members booking five seats still get a discount when the promo is closed. A second bug turns a requested seat count of `0` into `1` because of an `||` fallback. Both defects come from **logical operator behavior** and **operator precedence**.
+:::
 
-A discount rule for the booking site reads: "Members get a discount, or anyone who books more than four seats, but never when the promotion is closed." Tomas writes the condition in one line and tests it. Customers who should get nothing receive a discount, and a customer with a default quantity of zero is shown "10 seats" because of a short default expression. Both bugs are about **logical operators** and about the **order** in which the engine runs operators. He needs to learn both, and to know when to add parentheses.
+## Logical AND (`&&`), OR (`||`), and NOT (`!`)
 
-## What you need to know
-
-### AND, OR and NOT
-
-The three logical operators combine boolean conditions.
-
-| Operator | Name | Result |
+| Operator | Name | Behavior |
 |---|---|---|
-| `&&` | AND | `true` only if both sides are true |
-| `\|\|` | OR | `true` if at least one side is true |
-| `!` | NOT | The opposite of the value |
+| `&&` | Logical AND | Returns first falsy operand, else second operand |
+| `||` | Logical OR | Returns first truthy operand, else second operand |
+| `!` | Logical NOT | Always returns a boolean opposite to operand truthiness |
 
-```js
-const isMember = true;
-const seats = 2;
-console.log(isMember && seats > 4);
-console.log(isMember || seats > 4);
-console.log(!isMember);
-console.log(!(seats > 4));
-```
-
-The output is `false`, `true`, `false` and `true`. A truth table for two inputs: AND is `true` only for true and true. OR is `false` only for false and false.
-
-### They return values, not only booleans
-
-The operators `&&` and `||` do not always return `true` or `false`. They return **one of the two operand values**. The rule: `&&` returns the first operand if it is falsy, and otherwise the second. `||` returns the first operand if it is truthy, and otherwise the second.
+Unlike some languages, JavaScript's `&&` and `||` return **one of their operand values**, not necessarily a boolean:
 
 ```js
 console.log("a" && "b");
@@ -71,11 +54,11 @@ console.log(!"text");
 console.log(!!"text");
 ```
 
-The output is `b`, an empty line, `a`, `b`, `null`, `false` and `true`. The `!` operator always returns a boolean. The double not `!!` converts any value to its boolean form.
+Output: `b`, empty string, `a`, `b`, `null`, `false`, and `true`. Use `!!value` when you explicitly want a boolean result.
 
-### Short-circuit evaluation
+## Short-circuit evaluation
 
-Both `&&` and `||` stop as soon as the answer is known, and they **do not evaluate the right side** after that. This is called **short-circuit evaluation**. With `&&`, a falsy left side ends the evaluation. With `||`, a truthy left side ends it.
+Both `&&` and `||` stop evaluating as soon as the outcome is decided, skipping the right-hand side entirely:
 
 ```js
 let calls = 0;
@@ -90,11 +73,11 @@ console.log(true && check());
 console.log(calls);
 ```
 
-The output is `false`, `true`, `0`, `true` and `1`. The function was called only in the last expression. Short-circuiting is used to guard against errors: `user && user.name` reads the name only when `user` exists.
+Output: `false`, `true`, `0`, `true`, and `1`. `check()` ran only on the final expression. Developers rely on short-circuiting to guard property reads safely (`user && user.name`).
 
-### Defaults with || and ??
+## Defaults with `||` versus nullish coalescing (`??`)
 
-A common use of `||` is a default value: `const qty = input || 1`. It has a flaw: it replaces every **falsy** value, including `0` and the empty string, which may be valid. The **nullish coalescing** operator `??` replaces only `null` and `undefined`.
+Using `||` to apply defaults replaces **every falsy value**, including valid `0`, `""`, and `false`. The **nullish coalescing operator (`??`)** replaces **only `null` and `undefined`**:
 
 ```js
 const input = 0;
@@ -105,18 +88,16 @@ console.log(undefined ?? "default");
 console.log("" ?? "default");
 ```
 
-The output is `10`, `0`, `default`, `default` and an empty line. This is the second bug in the scenario: a quantity of zero was replaced by a default with `||`. With `??` the zero is kept.
+Output: `10`, `0`, `default`, `default`, and empty string. Use `??` whenever `0` or `""` is a meaningful input. Remember that mixing `??` directly with `&&` or `||` without parentheses is a **`SyntaxError`**.
 
-### Operator precedence
+## Operator precedence and associativity
 
-**Precedence** decides which operator runs first when an expression has several. Operators with higher precedence run before those with lower precedence. **Associativity** decides the order for operators of the same level: most go from left to right, but a few, such as `**` and `=`, go from right to left. Parentheses `( )` override both.
+**Precedence** controls which operator runs first; **associativity** breaks ties among equal-precedence operators (most run left to right, while `**` and assignments run right to left). Parentheses `( )` override both.
 
-From highest to lowest, the groups you need are:
-
-| Level | Operators |
+| Priority | Operators |
 |---|---|
-| 1 | Grouping `( )` |
-| 2 | Member access `.`, call `f()` |
+| 1 (highest) | Grouping `( )` |
+| 2 | Member access `.`, function call `f()` |
 | 3 | Unary: `!`, `-x`, `+x`, `typeof`, `++x` |
 | 4 | `**` (right to left) |
 | 5 | `*` `/` `%` |
@@ -125,8 +106,8 @@ From highest to lowest, the groups you need are:
 | 8 | `==` `!=` `===` `!==` |
 | 9 | `&&` |
 | 10 | `\|\|` and `??` |
-| 11 | `?:` ternary |
-| 12 | Assignment `=` `+=` and so on (right to left) |
+| 11 | Conditional `?:` |
+| 12 (lowest) | Assignment `=`, `+=`, and so on (right to left) |
 
 ```js
 console.log(2 + 3 * 4);
@@ -138,13 +119,57 @@ console.log((true || false) && false);
 console.log(1 + 2 > 2 && "yes");
 ```
 
-The output is `14`, `20`, `512`, `3`, `true`, `false` and `yes`. Multiplication binds tighter than addition. The exponent goes from the right. Subtraction goes from the left, so `10-4-3` is `(10-4)-3`. AND binds tighter than OR, so `true || false && false` is `true || (false && false)`.
+Output: `14`, `20`, `512`, `3`, `true`, `false`, and `yes`. Because `&&` binds tighter than `||`, `promoOpen && isMember || seats > 4` parsed as `(promoOpen && isMember) || seats > 4`, granting discounts whenever `seats > 4` even if `promoOpen` was `false`.
 
-JavaScript also forbids mixing `??` with `&&` or `||` without parentheses. Writing `a ?? b || c` is a `SyntaxError`.
+:::predict Predict the output: `console.log(null ?? "fallback", 0 || 5, 0 ?? 5, false || "next");`
+It prints `fallback 5 0 next`. `??` treats only `null`/`undefined` as missing (keeping `0`), while `||` treats every falsy value (`0` and `false`) as missing.
+:::
 
-## How it works in practice
+## Browser code workbench: fix precedence and nullish defaults
 
-Tomas writes the discount rule and then checks each case.
+Fix both defects in the snippet below: group the discount condition with parentheses so `promoOpen` gates both alternatives, and switch `requested || 1` to `requested ?? 1` so `0` is preserved.
+
+```oca-lab
+{
+  "id": "jse-l-3-1c-logic-precedence",
+  "type": "code",
+  "lang": "javascript",
+  "file": "discount.js",
+  "title": "Fix logical precedence grouping and nullish default",
+  "prompt": "Add parentheses around (isMember || seats > 4) in hasDiscount(), and replace requested || 1 with requested ?? 1 in seatsLabel().",
+  "trademark": "Browser-based JavaScript pattern validator. JavaScript is a registered trademark of Oracle Corporation. OpenCert Academy is not affiliated with Oracle.",
+  "starter": "function hasDiscount(isMember, seats, promoOpen) {\n  return promoOpen && isMember || seats > 4;\n}\nfunction seatsLabel(requested) {\n  const seats = requested || 1;\n  return seats + \" seat(s)\";\n}",
+  "hint": "Change line 2 to: return promoOpen && (isMember || seats > 4); and line 5 to: const seats = requested ?? 1;",
+  "diagnostics": [
+    {
+      "match": "promoOpen\\s*&&\\s*isMember\\s*\\|\\|",
+      "why": "&& binds tighter than ||, so seats > 4 bypasses promoOpen. Wrap (isMember || seats > 4) in parentheses."
+    },
+    {
+      "match": "requested\\s*\\|\\|\\s*1",
+      "why": "Using || overwrites valid 0 with 1. Use nullish coalescing requested ?? 1 instead."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Group OR inside parentheses",
+      "mustMatch": "^[ \\t]*return\\s+promoOpen\\s*&&\\s*\\(\\s*isMember\\s*\\|\\|\\s*seats\\s*>\\s*4\\s*\\)[ \\t]*;?[ \\t]*(?://[^\\n]*)?$",
+      "okMsg": "promoOpen now correctly gates both member and group discounts.",
+      "failMsg": "Wrap (isMember || seats > 4) in parentheses after promoOpen &&."
+    },
+    {
+      "name": "Preserve 0 with nullish coalescing ??",
+      "mustMatch": "^[ \\t]*(?:const|let)\\s+seats\\s*=\\s*requested\\s*\\?\\?\\s*1[ \\t]*;?[ \\t]*(?://[^\\n]*)?$",
+      "okMsg": "0 seats is preserved while null/undefined fall back to 1.",
+      "failMsg": "Replace requested || 1 with requested ?? 1."
+    }
+  ]
+}
+```
+
+## Walkthrough: Fixed discount rule and guarded property reads
+
+Tomas verifies all four combinations of the discount rule plus the `seatsLabel` helper:
 
 ```js
 function hasDiscount(isMember, seats, promoOpen) {
@@ -156,9 +181,7 @@ console.log(hasDiscount(false, 2, true));
 console.log(hasDiscount(true, 6, false));
 ```
 
-The output is `true`, `true`, `false` and `false`. The parentheses are needed. Without them, `promoOpen && isMember || seats > 4` means `(promoOpen && isMember) || seats > 4`, and a group of five seats would get the discount even when the promotion is closed. That was bug number one.
-
-For the second bug, he rewrites the default for the seat count.
+Output: `true`, `true`, `false`, and `false`.
 
 ```js
 function seatsLabel(requested) {
@@ -171,9 +194,9 @@ console.log(seatsLabel(null));
 console.log(seatsLabel(3));
 ```
 
-The output is `0 seat(s)`, `1 seat(s)`, `1 seat(s)` and `3 seat(s)`. Whether zero is a valid number of seats is a product question, and the code now shows that it was decided on purpose. If zero should not be allowed, a separate check reports it.
+Output: `0 seat(s)`, `1 seat(s)`, `1 seat(s)`, and `3 seat(s)`.
 
-Last, he guards a property read with `&&` and with the optional chain.
+Finally, he compares `&&` short-circuit guarding against optional chaining (`?.`):
 
 ```js
 const booking = { guest: { name: "Ada" } };
@@ -183,30 +206,70 @@ console.log(missing.guest && missing.guest.name);
 console.log(missing.guest?.name);
 ```
 
-The output is `Ada`, `undefined` and `undefined`. Without the guard, `missing.guest.name` would raise a `TypeError`.
+Output: `Ada`, `undefined`, and `undefined`. Both avoid throwing a `TypeError` when `guest` is missing.
 
-## Common pitfalls
+### Tracing short-circuit expressions step by step
 
-- **Forgetting that AND binds tighter than OR.** `a || b && c` means `a || (b && c)`. Add parentheses.
-- **Using `||` for defaults when zero or an empty string is valid.** Use `??`.
-- **Expecting a boolean from `&&` or `||`.** They return one of the operands.
-- **Relying on a function call in the right operand.** It may never run, because of short-circuiting.
-- **Mixing `??` with `&&` or `||` without parentheses.** That is a syntax error.
-- **Reading `!a == b` as `!(a == b)`.** The `!` binds first. Add parentheses.
+On exam questions that combine `&&`, `||`, `??`, and `!`, evaluate systematically instead of guessing:
 
-## Exam focus
+1. **Parentheses first.** Resolve every parenthesized sub-expression from innermost to outermost.
+2. **Unary operators next.** Evaluate `!`, `typeof`, unary `+`, and unary `-` before binary operators.
+3. **Arithmetic before comparisons.** Evaluate `**`, then `*`/`/`/`%`, then `+`/`-`.
+4. **Relational before equality.** Evaluate `<`, `<=`, `>`, `>=` before `===`, `!==`, `==`, `!=`.
+5. **Logical `&&` before `||` and `??`.** Remember `&&` returns the first falsy operand (or the second operand if both are truthy), while `||` returns the first truthy operand (or the second if both are falsy).
+6. **Track side effects.** Whenever `&&` encounters a falsy left operand or `||` encounters a truthy left operand, stop immediately and do not evaluate the right operand.
 
-- Evaluate expressions with `&&`, `||` and `!`, including the returned value, not just truthiness.
-- Explain short-circuit evaluation and what it skips.
-- Choose between `||` and `??` for defaults.
-- Apply precedence and associativity to compute a result, and know where to add parentheses.
-- Know the order: unary, exponent, multiplicative, additive, relational, equality, AND, OR, assignment.
+### Reading real-world logical guards safely
 
-## Summary
+Notice the subtle distinction between `user && user.name` and `user?.name`. When `user` is `null` or `undefined`, both expressions safely avoid throwing a `TypeError`. However, if `user` is `""` (empty string) or `0`, `user && user.name` returns `""` or `0` directly due to short-circuiting, whereas `user?.name` checks only for `null` and `undefined` (nullish values) and returns `undefined`. Similarly, `requested ?? 1` protects `0`, `false`, and `""` from being replaced by a default, whereas `requested || 1` replaces every falsy value.
 
-- `&&` is AND, `||` is OR and `!` is NOT. `&&` and `||` return one of their operands.
-- Evaluation stops as soon as the result is known (short-circuit).
-- `??` replaces only `null` and `undefined`, so it keeps `0` and `""`.
-- Precedence runs higher operators first. `&&` goes before `||`, and `*` before `+`.
-- `**` and assignment group from the right, most others from the left.
-- Use parentheses to make the intended order clear.
+Whenever a condition combines more than two operators or mixes `&&` and `||`, wrap logical groups in explicit parentheses. Clarity for the next reviewer always beats saving two characters.
+
+When maintaining legacy code, also watch for **De Morgan's laws** when simplifying negated expressions: `!(a && b)` is equivalent to `!a || !b`, and `!(a || b)` is equivalent to `!a && !b`. Forgetting to flip `&&` to `||` when pushing `!` inside parentheses is a frequent cause of inverted access-control checks in pull requests. Testing all four true/false combinations in a quick truth table confirms the refactor behaves identically to the original condition.
+
+
+### Review ticket: test the business rule as a decision table
+
+The promotion defect is easiest to review as a four-row table. A closed promotion must reject everyone. An open promotion accepts a member or a party larger than four, and rejects a non-member party of four or fewer. Test both sides of each condition, including the boundary at four seats; a single happy-path test would not reveal that the old expression lets a large party bypass the closed-promotion check.
+
+```js
+function hasDiscount(isMember, seats, promoOpen) {
+  return promoOpen && (isMember || seats > 4);
+}
+for (const row of [
+  [true, 2, true],
+  [false, 5, true],
+  [false, 4, true],
+  [true, 6, false],
+]) {
+  console.log(row, hasDiscount(...row));
+}
+function seatsLabel(requested) {
+  const seats = requested ?? 1;
+  return seats + " seat(s)";
+}
+console.log(seatsLabel(0), seatsLabel(null), seatsLabel(undefined));
+```
+
+The accepted discount cases are the first two (`true`); the four-seat non-member and the closed promotion are rejected (`false`). The seat labels are `0 seat(s)`, `1 seat(s)`, and `1 seat(s)`: `??` preserves the valid zero but supplies a default for both nullish values. This makes the code widget's structural checks concrete. Its first test requires parentheses so the promotion flag gates the whole member-or-group decision. Its second requires `??` so a real zero request is not replaced. A regex match confirms the intended form was typed, while these behavior cases explain why that form matters.
+
+Short-circuiting also affects side effects. If the right side sends an analytics event or calls a function that changes state, `promoOpen && recordDiscount()` will skip that call when the promotion is closed. Keep side effects out of conditions when possible, and test that rejected rows do not trigger them. The same discipline helps with property access: `user && user.name` is safe for a nullish `user`, but it also returns other falsy values unchanged. Optional chaining (`user?.name`) more directly communicates a missing-property check. Add parentheses when `&&` and `||` appear together, and never mix `??` with either operator without parentheses because the source is a syntax error.
+
+:::warning Logical operator and precedence traps
+- **Forgetting that `&&` binds tighter than `||`.** Always add parentheses when mixing `&&` and `||`.
+- **Using `||` defaults when `0` or `""` is valid.** Prefer `??`.
+- **Mixing `??` with `&&` or `||` without parentheses.** Causes a parse-time `SyntaxError`.
+- **Assuming right-hand side effects always execute.** Short-circuiting skips the right operand when the result is already known.
+- **Misreading `!a == b`.** Unary `!` binds before `==`; write `!(a == b)` or `a !== b`.
+:::
+
+:::exam-lens What JSE-3.1 (logical operators and precedence) tests
+Expect questions returning the *actual operand value* of `&&` and `||` (not just booleans), tracking side effects skipped by short-circuiting, choosing `??` over `||` for `0` and `""`, spotting unparenthesized `??` mixed with `&&`/`||`, and applying the precedence table.
+:::
+
+## Quick recap
+
+- `&&` returns the first falsy operand (else the second); `||` returns the first truthy operand (else the second).
+- Short-circuiting skips evaluating the right side when the answer is already determined.
+- `??` replaces only `null` and `undefined`, preserving `0`, `false`, and `""`.
+- `&&` has higher precedence than `||`; `*`/`/` bind tighter than `+`/`-`. Use parentheses whenever intent could be misread.

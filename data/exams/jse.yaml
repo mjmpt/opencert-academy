@@ -4,6 +4,7 @@ exams:
     vendor: JS Institute (OpenEDG)
     name: "JSE: Certified Entry-Level JavaScript Programmer"
     code: JSE-40-01
+    archetype: dev-code
     version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
     target_for_content: true
     exam_languages: [en, es]

@@ -1,16 +1,40 @@
 ---
 id: jse-l-6.1b
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-6.1]
 lang: es
 title: "Depuración y resolución de problemas"
 summary: "Cómo distinguir un error de sintaxis, un error en tiempo de ejecución y un error lógico, cómo leer un mensaje de la consola, cómo imprimir valores con los métodos de console, y cómo usar el depurador y un método paso a paso."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong
+    title: "What went wrong? (MDN)"
+    checked: 2026-12-06
+    expect: ["syntax error", "logic error"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger
+    title: "debugger (MDN)"
+    checked: 2026-12-06
+    expect: ["debugger", "breakpoint"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/console
+    title: "console (MDN)"
+    checked: 2026-12-06
+    expect: ["console", "log"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/console/error_static
+    title: "console.error() (MDN)"
+    checked: 2026-12-06
+    expect: ["error"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Incidencia: total de compra incorrecto con la consola vacía
 Llegan dos tickets la misma mañana. El primero dice: "el total de la compra es incorrecto", y la consola está vacía. La página muestra un número, pero es muy pequeño, y no aparece ningún error en ninguna parte. El segundo dice: "la página está en blanco", y la consola muestra una sola línea con la palabra `SyntaxError` y un número de línea. Tomás conoce el segundo tipo de problema de la lección 6.1, pero el primero es más difícil: el código se ejecuta, nada protesta y el resultado simplemente es erróneo. Depurar es un conjunto de habilidades, no cuestión de suerte: leer el mensaje, imprimir los valores, pausar el código en el lugar adecuado y cambiar una cosa cada vez. Esta lección trata sobre esas habilidades.
+:::
 
-## Lo que necesita saber
+## Clasificar errores y usar herramientas de depuración
 
 ### Tres tipos de error
 
@@ -84,7 +108,11 @@ Las herramientas muestran los valores de las variables en ámbito en ese momento
 4. **Corregir.** Cambie una sola cosa, la que indiquen los valores.
 5. **Volver a probar.** Ejecute los mismos pasos que encontraron el error, y añada una prueba que lo habría detectado.
 
-## Cómo funciona en la práctica
+:::predict Prediga el comportamiento: usted coloca `debugger;` en un script de producción y abre la página sin abrir las herramientas para desarrolladores. ¿Se pausa la página?
+No. La sentencia `debugger` pausa la ejecución únicamente cuando las herramientas para desarrolladores están abiertas; en caso contrario el motor la ignora y continúa con normalidad.
+:::
+
+## Recorrido práctico: seguir errores lógicos paso a paso
 
 El primer ticket es el total incorrecto. Tomás lo reproduce: un precio de 100 con un descuento del 20 por ciento da un total muy por debajo de cero.
 
@@ -149,8 +177,7 @@ console.log(average([10, 20, 30]));
 
 La salida es `20`. Tomás pone un punto de interrupción en la línea `total +=`, avanza por las tres pasadas y observa `i` y `total`, y así vio venir la cuarta pasada. Escribe en el ticket la regla para el equipo: cuando el resultado sea `NaN`, imprima los valores dentro del bucle antes de cambiar nada.
 
-## Errores comunes
-
+:::warning Errores comunes de depuración
 - **Dejar código de depuración en el archivo.** Elimine las líneas `console.log` y `debugger` antes de fusionar, o el siguiente lector pagará por ellas.
 - **Leer solo las primeras palabras del mensaje.** El archivo y el número de línea son la parte útil, y la traza de pila muestra el camino que llevó hasta allí.
 - **Suponer que la ausencia de error significa que no hay fallo.** Un error lógico llega hasta el final y da un resultado incorrecto. Compare el resultado con lo que espera.
@@ -158,17 +185,18 @@ La salida es `20`. Tomás pone un punto de interrupción en la línea `total +=`
 - **Adivinar en lugar de inspeccionar.** Imprima el valor en el momento del error, u obsérvelo en un punto de interrupción. Una suposición cuesta más tiempo que una impresión.
 - **Esperar que `debugger` funcione con las herramientas cerradas.** La sentencia no hace nada hasta que las herramientas para desarrolladores estén abiertas.
 - **Perseguir un error de sintaxis con `try...catch`.** El script nunca se ejecuta, así que ningún bloque puede capturarlo. La lección 6.1 explica por qué.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Qué evalúa JSE-6.1 (depuración)
 - Distinga un error de sintaxis, un error en tiempo de ejecución y un error lógico, y diga qué ve en cada caso.
 - Lea un mensaje de la consola y use el tipo, el mensaje y el número de línea.
 - Use `console.log` y `console.error` para inspeccionar valores mientras depura.
 - Explique que la sentencia `debugger` pausa solo cuando las herramientas para desarrolladores están abiertas.
 - Describa qué hacen pasar por encima, entrar y salir en un punto de interrupción.
 - Siga el método: reproducir, aislar, inspeccionar los valores, corregir una cosa y volver a probar.
+:::
 
-## Resumen
+## Repaso rápido
 
 - Un error de sintaxis detiene el script antes de ejecutarlo, un error en tiempo de ejecución lo detiene en una línea, y un error lógico da un resultado incorrecto.
 - El mensaje de la consola da el tipo de error, el mensaje y el número de línea; la traza de pila muestra las llamadas.

@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Bug Ticket: Booking Support Requests Also Reach Technical Team
 The booking site has a support form with a topic list: "billing", "booking", "technical" and "other". Each topic goes to a different team mailbox. Tomas writes the routing as a long chain of `else if` statements that compare the same variable again and again. The reviewer suggests a `switch`. When he rewrites it, the "booking" tickets also land in the "technical" mailbox. He has forgotten the `break` statements. This lesson explains how `switch` works, so that he can use it with confidence.
+:::
 
-## What you need to know
+## Matching exact values with `switch`
 
 ### The switch statement
 
@@ -175,7 +175,49 @@ The output is `adult`.
 | Several values share the same action | `switch` with stacked cases |
 | Two outcomes only | `if` / `else` |
 
-## How it works in practice
+:::predict Predict the output: `switch ("1") { case 1: console.log("num"); break; default: console.log("other"); }`
+It prints `other`. `switch` compares using strict equality (`===`), so the string `"1"` does not match the number `1`.
+:::
+
+## Browser code workbench: fix `switch` fall-through and add `default`
+
+Add the missing `break` statements so `"booking"` routes only to the booking mailbox, and add a `default` branch for unrecognized topics.
+
+```oca-lab
+{
+  "id": "jse-l-4-1b-switch-break",
+  "type": "code",
+  "lang": "javascript",
+  "file": "route-topic.js",
+  "title": "Fix fall-through bugs and missing default in switch",
+  "prompt": "Ensure each case assigns team and ends with break, and add a default branch that assigns \"help@example.com\".",
+  "trademark": "Browser-based JavaScript pattern validator. JavaScript is a registered trademark of Oracle Corporation. OpenCert Academy is not affiliated with Oracle.",
+  "starter": "function routeTeam(topic) {\n  let team = \"\";\n  switch (topic) {\n    case \"billing\":\n      team = \"billing@example.com\";\n    case \"booking\":\n      team = \"booking@example.com\";\n    case \"technical\":\n      team = \"tech@example.com\";\n  }\n  return team;\n}",
+  "hint": "Add break; after each case assignment, and add default: team = \"help@example.com\"; at the end.",
+  "tests": [
+    {
+      "name": "Include break after billing case",
+      "mustMatch": "billing@example\\.com[\"']\\s*;\\s*break\\s*;",
+      "okMsg": "billing no longer falls through into booking.",
+      "failMsg": "Add break; after team = \"billing@example.com\";"
+    },
+    {
+      "name": "Include break after booking case",
+      "mustMatch": "booking@example\\.com[\"']\\s*;\\s*break\\s*;",
+      "okMsg": "booking no longer falls through into technical.",
+      "failMsg": "Add break; after team = \"booking@example.com\";"
+    },
+    {
+      "name": "Include a default branch",
+      "mustMatch": "default\\s*:",
+      "okMsg": "Unexpected topics now fall back safely to help@example.com.",
+      "failMsg": "Add a default: case at the bottom of the switch."
+    }
+  ]
+}
+```
+
+## Walkthrough: Support mailbox routing with `return` and `break`
 
 Tomas rewrites the routing function. Each case returns a result, so there is no fall-through to guard, because `return` also leaves the function.
 
@@ -228,24 +270,28 @@ console.log(label(9));
 
 The output is `A`, `BC`, `C` and `?`. Case 2 has no `break`, so it falls into case 3 and gives `BC`. In his support code the same situation sent mail to two teams. He adds a unit test for each topic that checks that exactly one mailbox is returned. The change is merged with the rule that every case ends in `break`, `return` or a comment that says "fall through on purpose".
 
-## Common pitfalls
+### Code review check: normalizing input before `switch`
 
+Before matching user-supplied strings in a `switch`, normalize whitespace and letter casing once at the top (`switch (topic.trim().toLowerCase())`). That way `"Billing"`, `" billing "`, and `"billing"` all hit the exact same `case "billing":` branch without duplicating stacked case labels for every capitalization variant.
+
+:::warning Common `switch` pitfalls
 - **Forgetting `break`.** The code falls through into the next case. End each case with `break` or `return`.
 - **Expecting type conversion.** `switch` uses strict equality, so `"1"` does not match `1`.
 - **Using a range in a case.** `case age < 18:` compares the value to `true`. Use `switch (true)` or an `if` chain.
 - **Declaring the same variable in two cases.** The cases share one scope. Use braces around each case.
 - **Leaving out `default`.** Unexpected input then passes silently. Add a default that reports it.
 - **Ignoring letter case.** `"Booking"` and `"booking"` are different. Normalise first.
+:::
 
-## Exam focus
-
+:::exam-lens What JSE-4.1 (`switch`) tests
 - Trace the output of a `switch` with and without `break`.
 - Know that matching uses strict equality, and what happens for mixed types.
 - Use stacked cases for shared actions, and `default` for unexpected values.
 - Choose between `switch` and `if` chains.
 - Recognise scope errors from `let` declarations in cases.
+:::
 
-## Summary
+## Quick recap
 
 - `switch` evaluates an expression once and compares it with each `case` using `===`.
 - `break` leaves the switch. Without it, execution falls through into the next case.

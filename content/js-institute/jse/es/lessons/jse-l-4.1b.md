@@ -1,16 +1,36 @@
 ---
 id: jse-l-4.1b
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-4.1]
 lang: es
 title: "Elegir entre muchos casos con switch"
 summary: "Cómo la sentencia switch compara un valor con varias etiquetas case usando igualdad estricta, cómo funcionan break, default y la caída (fall-through), y cuándo switch es más claro que una cadena if."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch
+    title: "switch (MDN)"
+    checked: 2026-12-06
+    expect: ["switch", "break"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling
+    title: "Control flow and error handling (MDN)"
+    checked: 2026-12-06
+    expect: ["switch", "break"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/break
+    title: "break (MDN)"
+    checked: 2026-12-06
+    expect: ["break"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Incidencia: solicitudes de soporte de reservas también llegan a técnico
 El sitio de reservas tiene un formulario de soporte con una lista de temas: "billing", "booking", "technical" y "other". Cada tema va al buzón de un equipo distinto. Tomás escribe el enrutamiento como una cadena larga de sentencias `else if` que comparan la misma variable una y otra vez. El revisor sugiere un `switch`. Al reescribirlo, los tickets de "booking" también llegan al buzón de "technical". Había olvidado las sentencias `break`. Esta lección explica cómo funciona `switch`, para que pueda usarlo con confianza.
+:::
 
-## Lo que necesita saber
+## Coincidencia con valores exactos mediante `switch`
 
 ### La sentencia switch
 
@@ -147,15 +167,57 @@ La salida es `adult`.
 
 ### ¿switch o if?
 
-|| Situación | Mejor opción |
-||---|---|
-|| Un valor comparado con muchos valores exactos | `switch` |
-|| Rangos como `age < 18` | `if` / `else if` |
-|| Variables distintas en cada prueba | `if` / `else if` |
-|| Varios valores comparten la misma acción | `switch` con casos apilados |
-|| Solo dos resultados | `if` / `else` |
+| Situación | Mejor opción |
+|---|---|
+| Un valor comparado con muchos valores exactos | `switch` |
+| Rangos como `age < 18` | `if` / `else if` |
+| Variables distintas en cada prueba | `if` / `else if` |
+| Varios valores comparten la misma acción | `switch` con casos apilados |
+| Solo dos resultados | `if` / `else` |
 
-## Cómo funciona en la práctica
+:::predict Prediga la salida: `switch ("1") { case 1: console.log("num"); break; default: console.log("other"); }`
+Imprime `other`. `switch` compara usando igualdad estricta (`===`), así que la cadena `"1"` no coincide con el número `1`.
+:::
+
+## Laboratorio de código: corrija la caída en `switch` y añada `default`
+
+Agregue las sentencias `break` faltantes para que `"booking"` se enrute solo al buzón de reservas y añada una rama `default` para temas desconocidos.
+
+```oca-lab
+{
+  "id": "jse-l-4-1b-switch-break",
+  "type": "code",
+  "lang": "javascript",
+  "file": "route-topic.js",
+  "title": "Corregir errores de caída y default faltante en switch",
+  "prompt": "Asegúrese de que cada case asigne team y termine con break, y añada una rama default que asigne \"help@example.com\".",
+  "trademark": "Validador de patrones JavaScript en el navegador. JavaScript es una marca registrada de Oracle Corporation. OpenCert Academy no está afiliada a Oracle.",
+  "starter": "function routeTeam(topic) {\n  let team = \"\";\n  switch (topic) {\n    case \"billing\":\n      team = \"billing@example.com\";\n    case \"booking\":\n      team = \"booking@example.com\";\n    case \"technical\":\n      team = \"tech@example.com\";\n  }\n  return team;\n}",
+  "hint": "Añada break; después de cada asignación de case y agregue default: team = \"help@example.com\"; al final.",
+  "tests": [
+    {
+      "name": "Incluir break tras el caso billing",
+      "mustMatch": "billing@example\\.com[\"']\\s*;\\s*break\\s*;",
+      "okMsg": "billing ya no cae hacia booking.",
+      "failMsg": "Añada break; tras team = \"billing@example.com\";"
+    },
+    {
+      "name": "Incluir break tras el caso booking",
+      "mustMatch": "booking@example\\.com[\"']\\s*;\\s*break\\s*;",
+      "okMsg": "booking ya no cae hacia technical.",
+      "failMsg": "Añada break; tras team = \"booking@example.com\";"
+    },
+    {
+      "name": "Incluir una rama default",
+      "mustMatch": "default\\s*:",
+      "okMsg": "Los temas inesperados ahora caen de forma segura en help@example.com.",
+      "failMsg": "Añada un caso default: al final del switch."
+    }
+  ]
+}
+```
+
+## Recorrido práctico: enrutamiento de buzones con `return` y `break`
 
 Tomás reescribe la función de enrutamiento. Cada caso devuelve un resultado, así que no hay caída que vigilar, porque `return` también sale de la función.
 
@@ -208,24 +270,28 @@ console.log(label(9));
 
 La salida es `A`, `BC`, `C` y `?`. El caso 2 no tiene `break`, así que cae en el caso 3 y produce `BC`. En su código de soporte, la misma situación envió correos a dos equipos. Añade una prueba unitaria para cada tema que comprueba que se devuelve exactamente un buzón. El cambio se fusiona con la regla de que cada caso termina en `break`, en `return` o en un comentario que indique que la caída es intencionada.
 
-## Errores comunes
+### Revisión de código: normalizar la entrada antes de `switch`
 
+Antes de comparar cadenas del usuario en un `switch`, normalice espacios y mayúsculas una sola vez al inicio (`switch (topic.trim().toLowerCase())`). Así `"Billing"`, `" billing "` y `"billing"` coinciden exactamente con `case "billing":` sin duplicar etiquetas.
+
+:::warning Errores comunes con `switch`
 - **Olvidar `break`.** La ejecución cae en el caso siguiente. Termine cada caso con `break` o `return`.
 - **Esperar conversión de tipos.** `switch` usa igualdad estricta, así que `"1"` no coincide con `1`.
 - **Usar un rango en un case.** `case age < 18:` compara el valor con `true`. Use `switch (true)` o una cadena `if`.
 - **Declarar la misma variable en dos casos.** Los casos comparten un ámbito. Use llaves alrededor de cada caso.
 - **Omitir `default`.** Las entradas inesperadas pasan en silencio. Añada un default que lo informe.
 - **Ignorar mayúsculas y minúsculas.** `"Booking"` y `"booking"` son distintos. Normalice primero.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Qué evalúa JSE-4.1 (`switch`)
 - Siga la salida de un `switch` con y sin `break`.
 - Sepa que la coincidencia usa igualdad estricta, y qué ocurre con tipos mezclados.
 - Use casos apilados para acciones compartidas, y `default` para valores inesperados.
 - Elija entre `switch` y cadenas `if`.
 - Reconozca errores de ámbito por declaraciones `let` en los casos.
+:::
 
-## Resumen
+## Repaso rápido
 
 - `switch` evalúa una expresión una vez y la compara con cada `case` usando `===`.
 - `break` sale del switch. Sin él, la ejecución cae en el caso siguiente.

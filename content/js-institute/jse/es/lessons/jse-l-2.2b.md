@@ -1,24 +1,50 @@
 ---
 id: jse-l-2.2b
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.2]
 lang: es
 title: "Booleanos, null, undefined y typeof"
 summary: "Los primitivos restantes: los valores booleanos, null como valor vacío intencionado, undefined como ausencia de valor, y el operador typeof, incluida su célebre respuesta para null."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof
+    title: "typeof (MDN)"
+    checked: 2026-12-23
+    expect: ["typeof", "undefined"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined
+    title: "undefined (MDN)"
+    checked: 2026-12-23
+    expect: ["undefined"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/null
+    title: "null (MDN)"
+    checked: 2026-12-23
+    expect: ["null"]
+  - url: https://developer.mozilla.org/en-US/docs/Glossary/Primitive
+    title: "Primitive (MDN glossary)"
+    checked: 2026-12-23
+    expect: ["primitive", "BigInt"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify
+    title: "JSON.stringify() (MDN)"
+    checked: 2026-12-23
+    expect: ["undefined", "omitted"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Incidencia: facturas que imprimen literalmente "undefined"
+El sitio de reservas incluye un campo opcional de nombre de empresa al pagar. Algunos pedidos llegan desde la API con `null`, otros omiten el campo (`undefined`) y otros traen una cadena vacía `""`. Tres clientes reciben facturas en PDF con el texto literal `Company: undefined`. Tomas abre la incidencia para corregir la plantilla y aclarar cómo distingue JavaScript entre `boolean`, `null`, `undefined` y cadenas vacías mediante `typeof`.
+:::
 
-Un formulario del sitio de reservas tiene un campo opcional de "nombre de la empresa". Algunos pedidos llegan con `null`, otros con `undefined` y otros con una cadena vacía, y el código de facturación imprime la palabra "undefined" en las facturas en papel de tres clientes. El ticket dice: "Dejen de imprimir undefined, y explíquenme cuál es la diferencia entre todos estos valores vacíos." Tomás necesita entender los últimos tres primitivos, `boolean`, `null` y `undefined`, y el operador `typeof` que usará para distinguirlos.
+## Los tipos primitivos en JavaScript
 
-## Lo que necesita saber
+Un **primitivo** es un valor que no es un objeto y no puede mutarse en el sitio. El glosario de MDN enumera siete tipos de datos primitivos en JavaScript: `string`, `number`, `bigint`, `boolean`, `undefined`, `symbol` y `null`. El temario JSE-40-01 se centra en seis de ellos: `boolean`, `number`, `bigint`, `string`, `null` y `undefined`. A diferencia de los objetos y arreglos, los primitivos son inmutables: reasignar una variable reemplaza el valor guardado en ese enlace en vez de alterar el primitivo original.
 
-### Los siete tipos primitivos
+## Los booleanos representan verdad lógica
 
-Un **primitivo** es un valor que no es un objeto y no tiene métodos propios que lo modifiquen. El glosario de MDN enumera los tipos de datos primitivos: string, number, bigint, boolean, undefined, symbol y null. Este curso cubre seis de ellos, porque el objetivo del examen menciona boolean, number, bigint, string, null y undefined. Un valor primitivo es inmutable: se puede reemplazar, pero no cambiar en el mismo sitio.
-
-### Boolean
-
-El tipo **boolean** tiene exactamente dos valores: `true` y `false`. Se escriben en minúsculas, sin comillas. Un booleano es el resultado de cada comparación, y controla cada condición de `if` y de bucle.
+El tipo **`boolean`** tiene exactamente dos valores: `true` y `false`, escritos en minúsculas y sin comillas. Los operadores de comparación devuelven booleanos, y las ramas condicionales (`if`, `while`, `for`) dependen de ellos.
 
 ```js
 const stock = 0;
@@ -28,16 +54,22 @@ console.log(typeof isAvailable);
 console.log("false" === false);
 ```
 
-La salida es `false`, `boolean` y `false`. La cadena `"false"` es texto, y no es el booleano `false`. Un error habitual de principiantes es guardar `"false"` como texto y luego usarlo como condición, porque en una condición cualquier cadena no vacía es verdadera.
+Salida: `false`, `boolean` y `false`. No confunda la cadena `"false"` con el booleano `false`. Cualquier cadena no vacía evalúa a `true` dentro de una condición `if`, lo cual provoca errores sutiles cuando las API o cadenas de consulta envían `"false"` como texto en vez de un booleano real.
 
-### undefined
+Recuerde también que JavaScript distingue mayúsculas y minúsculas. Escribir `True` o `False` con mayúscula inicial lanza un `ReferenceError` salvo que haya declarado variables con esos nombres.
 
-`undefined` es el valor de algo que todavía no tiene valor. Aparece de cuatro formas cotidianas.
+## Valores ausentes: `undefined` frente a `null`
 
-1. Una variable declarada sin valor contiene `undefined`.
-2. Leer una propiedad que no existe en un objeto devuelve `undefined`.
-3. Una función que no tiene sentencia `return` devuelve `undefined`.
-4. Un parámetro que no se pasa en la llamada vale `undefined` dentro de la función.
+Quienes empiezan suelen tratar `undefined` y `null` como sinónimos, pero señalan situaciones distintas.
+
+### Cuatro fuentes comunes de `undefined`
+
+`undefined` indica que un valor no se ha asignado o no existe. El motor lo produce automáticamente en cuatro casos cotidianos:
+
+1. Una variable `let` o `var` declarada sin inicializador vale `undefined`.
+2. Leer una propiedad de objeto o índice de arreglo que no existe devuelve `undefined`.
+3. Una función que termina sin ejecutar `return` devuelve `undefined`.
+4. Un parámetro de función omitido por quien llama recibe `undefined`.
 
 ```js
 let company;
@@ -48,11 +80,11 @@ console.log(order.company);
 console.log(logIt());
 ```
 
-Las tres líneas imprimen `undefined`. Esto es lo que Tomás encuentra en la factura: el código imprimía la propiedad `company`, que nunca existió en esos pedidos.
+Las tres líneas imprimen `undefined`. Eso explica la factura defectuosa: `order.company` faltaba en esos pedidos y la concatenación convirtió `undefined` directamente en el texto `"undefined"`.
 
-### null
+### Ausencia intencionada con `null`
 
-`null` es un valor que usted asigna **a propósito** para indicar "aquí no hay ningún valor". El desarrollador escribe `null`. El motor no lo produce para una propiedad ausente. Por ejemplo, una función de búsqueda puede devolver `null` cuando no encuentra nada, y un campo de formulario puede ponerse en `null` después de que el usuario lo borre.
+`null` es un valor primitivo que un desarrollador asigna **explícitamente** para expresar "aquí no hay valor de forma intencionada". JavaScript nunca asigna `null` automáticamente a una propiedad faltante. Un asistente de búsqueda puede devolver `null` cuando no encuentra coincidencias, o un formulario puede guardar `null` cuando el usuario borra un campo opcional.
 
 ```js
 let selectedSeat = null;
@@ -60,61 +92,50 @@ console.log(selectedSeat);
 console.log(typeof selectedSeat);
 ```
 
-La salida es `null` y luego `object`. Esa segunda línea es una peculiaridad histórica bien conocida: `typeof null` es `"object"`, aunque `null` sea un primitivo y no un objeto. Tenga presente este dato. Es uno de los detalles favoritos de los exámenes.
+Salida: `null` y después `object`. Esa segunda línea es una de las peculiaridades históricas más famosas desde la primera versión del lenguaje: `typeof null` evalúa a `"object"`, aunque `null` es un primitivo y no un objeto.
 
-### typeof
+## Inspeccionar tipos con `typeof`
 
-El operador `typeof` devuelve una cadena que indica el tipo de su operando. Puede escribirse con o sin paréntesis: `typeof x` o `typeof(x)`.
+El operador `typeof` devuelve una cadena en minúsculas que describe el tipo de su operando. Puede escribir `typeof value` o `typeof(value)`.
 
-|| Valor | Resultado de `typeof` |
-||---|---|
-|| `42`, `NaN` | `"number"` |
-|| `42n` | `"bigint"` |
-|| `"text"` | `"string"` |
-|| `true` | `"boolean"` |
-|| `undefined` | `"undefined"` |
-|| `null` | `"object"` |
-|| `[1, 2]` | `"object"` |
-|| `{ a: 1 }` | `"object"` |
-|| una función | `"function"` |
+| Valor | Resultado de `typeof` | Cómo comprobar con seguridad |
+|---|---|---|
+| `42`, `NaN`, `Infinity` | `"number"` | `typeof v === "number"` (más `Number.isNaN(v)` para `NaN`) |
+| `42n` | `"bigint"` | `typeof v === "bigint"` |
+| `"text"`, `""` | `"string"` | `typeof v === "string"` |
+| `true`, `false` | `"boolean"` | `typeof v === "boolean"` |
+| `undefined` | `"undefined"` | `v === undefined` |
+| `null` | `"object"` | `v === null` |
+| `[1, 2]` | `"object"` | `Array.isArray(v)` |
+| `{ a: 1 }` | `"object"` | `typeof v === "object" && v !== null && !Array.isArray(v)` |
+| `function () {}` | `"function"` | `typeof v === "function"` |
 
-Las últimas filas muestran una limitación: `typeof` no distingue un arreglo de un objeto simple. Para los arreglos, use `Array.isArray(value)`. Para `null`, compare directamente con `value === null`.
+Como `typeof` devuelve `"object"` para objetos planos, arreglos y `null`, combine siempre `typeof` con comprobaciones directas `=== null` y `Array.isArray()` al distinguir esos tres tipos de valores.
 
-### undefined frente a null frente a cadena vacía
+### Comparación entre `undefined`, `null` y `""`
 
-Estos tres valores se confunden con frecuencia.
+| Valor | Significado | Origen típico | Igualdad estricta | En una condición booleana |
+|---|---|---|---|---|
+| `undefined` | Nunca asignado o ausente | Motor JavaScript | Igual solo a `undefined` | Falsy |
+| `null` | Vacío de forma intencionada | Desarrollador o API | Igual solo a `null` | Falsy |
+| `""` | Texto de cero caracteres | Entrada de usuario o valor inicial | Igual solo a `""` | Falsy |
 
-|| Valor | Significado | Quién lo crea | En una condición |
-||---|---|---|---|
-|| `undefined` | Nunca se asignó ningún valor | El motor | Se trata como false |
-|| `null` | Vacío intencionadamente | El desarrollador | Se trata como false |
-|| `""` | Una cadena con cero caracteres | El usuario o el desarrollador | Se trata como false |
+Los tres valores son distintos bajo `===`. Bajo igualdad débil (`==`), `null == undefined` es `true`, y ninguno es igual a `""`, `0` ni `false`. Muchos proyectos usan `value == null` específicamente para abarcar `null` y `undefined` en una expresión, mientras que guías más estrictas prefieren `value === undefined || value === null` por claridad.
 
-Los tres son valores distintos, así que `===` los trata como diferentes. Las siguientes lecciones explican por qué todos se comportan como `false` en una condición, y qué hace `==` con ellos.
+:::predict Prediga la salida: ¿qué imprime `console.log(typeof null, typeof [], undefined === null, undefined == null)`?
+Imprime `object object false true`. Tanto `null` como los arreglos informan `"object"` con `typeof`; `undefined` y `null` son tipos distintos bajo igualdad estricta (`===`), pero débilmente iguales bajo `==`.
+:::
 
-### Comprobar un valor de forma segura
+## Recorrido práctico: corregir la plantilla de factura
 
-Para saber si una variable tiene un valor real, compare de la manera que corresponda a su intención.
-
-```js
-const company = undefined;
-console.log(company === undefined);
-console.log(company === null);
-console.log(company == null);
-```
-
-La salida es `true`, `false` y `true`. La última línea usa igualdad no estricta, donde `null == undefined` es `true` y solo esos dos valores coinciden. Muchos equipos permiten `== null` precisamente para este propósito, mientras que la forma estricta es más fácil de leer. Elija un estilo y utilícelo en todo el proyecto.
-
-## Cómo funciona en la práctica
-
-Tomás abre el código de facturación. Construye la línea de la empresa así.
+Este es el código original que imprimía `"Company: undefined"`:
 
 ```js
 const order = { id: 7, name: "Ada" };
 console.log("Company: " + order.company);
 ```
 
-La salida es `Company: undefined`, porque `order.company` no existe, y el operador de suma convierte `undefined` en el texto `"undefined"`. Lo corrige con una comprobación y un valor alternativo para la cadena vacía y para los otros dos valores vacíos.
+Tomas lo reemplaza por una función auxiliar que maneja valores ausentes (`undefined`), borrados explícitamente (`null`) y vacíos (`""`) de forma uniforme:
 
 ```js
 function companyLine(order) {
@@ -129,9 +150,9 @@ console.log(companyLine({ id: 9, company: "" }));
 console.log(companyLine({ id: 10, company: "Acme" }));
 ```
 
-Las cuatro líneas imprimen `Company: not given` tres veces y `Company: Acme`. Los tres tipos de vacío se gestionan en un solo lugar.
+Salida: `Company: not given` tres veces, seguido de `Company: Acme`.
 
-Para averiguar qué envía realmente el formulario, añade una línea de depuración con `typeof` para cada campo.
+Para auditar qué envía realmente el formulario en campos opcionales, Tomas ejecuta un bucle rápido de inspección con `typeof`:
 
 ```js
 const fields = [undefined, null, "", 0, false, "false"];
@@ -140,30 +161,48 @@ for (const value of fields) {
 }
 ```
 
-Las seis líneas imprimen `undefined`, `object`, `string`, `number`, `boolean` y `string`. La lista muestra que `null` informa `object`, y que `"false"` es una cadena. El ticket se cierra con un comentario breve: la propiedad faltaba, no era null.
+Salida: `undefined`, `object`, `string`, `number`, `boolean` y `string`. El resultado confirma que `null` informa `"object"`, que `""` es cadena y que `"false"` llega como texto en lugar de booleano.
 
-## Errores comunes
+En una nota de revisión para el equipo, Tomas recomienda una convención única: dejar `undefined` para valores que el motor no ha inicializado o claves omitidas en JSON, asignar `null` solo cuando el código borre un campo deliberadamente o devuelva "sin resultados", y normalizar entradas de texto opcionales con comprobaciones explícitas de cadena vacía antes de generar documentos al cliente.
 
-- **Usar `typeof` para detectar `null`.** Devuelve `"object"`. Use `value === null`.
-- **Usar `typeof` para detectar arreglos.** También devuelve `"object"`. Use `Array.isArray()`.
-- **Escribir booleanos como texto.** `"true"` y `"false"` son cadenas, y ambas son verdaderas en una condición. Use los valores reales.
-- **Imprimir una propiedad que puede no existir.** El texto `undefined` aparece en pantalla. Compruebe antes o defina un valor predeterminado.
-- **Asignar `undefined` a propósito.** Use `null` para "vacío por intención", y deje que `undefined` signifique "nunca asignado".
-- **Escribir `True` o `False` con mayúscula inicial.** JavaScript distingue mayúsculas de minúsculas. `True` es un nombre que no existe, y genera un `ReferenceError`.
+### Conservar el significado de los campos opcionales en JSON
 
-## Enfoque del examen
+La incidencia de facturación requiere una comprobación más en el límite de la API. Una clave ausente y una clave presente cuyo valor es `null` pueden significar cosas distintas para el negocio. La primera puede indicar que un cliente antiguo no envió el campo. La segunda puede indicar que el usuario borró intencionadamente el nombre de la empresa. La cadena vacía es otro caso: el cliente envió texto, pero no contiene caracteres. No agrupe los tres estados con una prueba de veracidad si el equipo de soporte necesita saber si el valor se omitió o se borró.
 
-- Enumere los tipos primitivos e indique el resultado de `typeof` para un valor dado, incluido `null`.
-- Distinga `undefined` de `null` y nombre las situaciones en las que aparece cada uno.
-- Conozca las cuatro fuentes habituales de `undefined`.
-- Elija una forma correcta de comprobar `null`, `undefined` o un arreglo.
-- Sepa que `true` y `false` van en minúsculas y no son cadenas.
+JSON añade una regla de serialización que afecta este diagnóstico. Cuando `JSON.stringify()` encuentra una propiedad de objeto cuyo valor es `undefined`, omite la propiedad. Una propiedad con valor `null` sí aparece, y un booleano `false` conserva su tipo. El siguiente ejemplo muestra lo que recibe realmente el servicio.
 
-## Resumen
+```js
+const draft = {
+  company: undefined,
+  clearedCompany: null,
+  subscribed: false,
+  nickname: "",
+};
+console.log(JSON.stringify(draft));
+```
 
-- Boolean tiene dos valores, `true` y `false`, que se escriben sin comillas.
-- `undefined` significa que no se asignó ningún valor. El motor lo produce para los valores ausentes.
-- `null` es un valor que el desarrollador asigna para indicar "vacío a propósito".
-- `typeof null` es `"object"`, una peculiaridad histórica. `typeof` de un arreglo también es `"object"`.
-- `typeof` de una función es `"function"`.
-- Compare con `=== null` o `=== undefined`, y use `Array.isArray()` para los arreglos.
+La salida es `{"clearedCompany":null,"subscribed":false,"nickname":""}`. No hay una clave `company` en ese texto JSON. Después de analizarlo, un programa ve una propiedad ausente, no una propiedad cuyo valor sea `undefined`. Por eso, un registro de la solicitud no demuestra por sí solo qué escribió el usuario. El cliente debe respetar el contrato y el servidor debe validar la forma analizada antes de crear la factura.
+
+Para este endpoint, el equipo documenta tres estados de presentación: si no existe la clave `company`, significa «no proporcionado»; `null` significa «borrado»; y `""` significa «en blanco». Una cadena no vacía se muestra después de recortarla. `subscribed` debe ser un booleano JSON, no texto como `"false"`; `Boolean("false")` es `true` porque toda cadena no vacía es verdadera. Una comparación estricta como `payload.subscribed === true` solo acepta el booleano esperado. No corrige una entrada mal formada, pero evita que la forma textual conceda acceso o active una notificación por accidente.
+
+Esta distinción es útil cuando una API usa actualizaciones de tipo PATCH. Un cliente puede omitir un campo para conservar el valor guardado, enviar `null` para borrarlo o enviar una cadena para sustituirlo. El contrato de la API define esos significados, pero el código JavaScript debe conservar las diferencias hasta aplicar el contrato. Las pruebas deben incluir una propiedad omitida, `null` explícito, una cadena vacía, `false` y texto normal. Probar solo el caso esperado oculta precisamente los casos que produjeron la línea literal `undefined` en la factura.
+
+:::warning Errores comunes al comprobar tipos
+- **Comprobar `typeof x === "null"`.** Esa condición es siempre `false` porque `typeof null` devuelve `"object"`. Use `x === null`.
+- **Comprobar `typeof x === "array"`.** Siempre `false`. Use `Array.isArray(x)`.
+- **Guardar booleanos como cadenas con comillas.** `"false"` es truthy en un `if`. Convierta o valide los booleanos de forma estricta.
+- **Concatenar propiedades opcionales directamente.** `"Company: " + order.company` imprime `"Company: undefined"` si falta la clave.
+- **Asignar `undefined` manualmente.** Prefiera `null` para expresar vacío intencionado y conserve `undefined` para "aún no definido".
+:::
+
+:::exam-lens Qué evalúa JSE-2.2 (booleanos, null, undefined y typeof)
+Espere preguntas sobre la cadena exacta devuelta por `typeof` para cada primitivo (en especial `typeof null === "object"`, `typeof [] === "object"` y `typeof fn === "function"`), las cuatro situaciones que producen `undefined`, en qué difiere `null` de `undefined`, y cómo comprobar `null` y arreglos de forma segura.
+:::
+
+## Repaso rápido
+
+- `boolean` tiene dos literales en minúsculas: `true` y `false`. La cadena `"false"` es truthy.
+- `undefined` significa que falta un valor o no se inicializó; `null` se asigna a propósito para indicar vacío.
+- `typeof null` devuelve `"object"` por una peculiaridad histórica; compruebe con `value === null`.
+- `typeof []` también devuelve `"object"`; compruebe arreglos con `Array.isArray(value)`.
+- `typeof` sobre un identificador no declarado devuelve `"undefined"` sin lanzar error.

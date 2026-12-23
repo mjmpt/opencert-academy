@@ -30,19 +30,17 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Bug Ticket: Leaking Loop Counter and Early `undefined` Discount
+Two bug reports hit the booking site sprint board. First: "The final discount label displays `20` instead of `5` after the loop finishes." Tomas finds a `for` loop that declares `var discount` inside the loop body, overwriting an outer variable with the same name. Second: "A helper logs `undefined` even though `price` is assigned three lines below." Both bugs come from how JavaScript resolves scope, shadowing, and hoisting.
+:::
 
-A bug report arrives for the booking site: "The discount label shows the wrong number after the loop finishes." Tomas finds a `for` loop that declares its counter with `var`, and then later code that reads the same name outside the loop. A second ticket says that a variable is `undefined` when it "should be there already", even though the code declares it a few lines below. Both bugs have the same root: scope and hoisting. To fix them, Tomas needs to know exactly where each declaration is visible and when it becomes usable.
+## The three levels of scope
 
-## What you need to know
+The **scope** of a variable defines the region of code where its identifier is visible and usable. Tight scopes prevent unrelated parts of a program from accidentally colliding on variable names. JavaScript uses three primary scopes:
 
-### What scope means
-
-The **scope** of a variable is the part of the program where its name can be used. Outside that part, the name does not exist. Scope keeps one piece of code from changing another's variables by accident. JavaScript has three kinds you must know.
-
-- **Global scope.** A variable declared outside any function or block is visible everywhere in the script.
-- **Function scope.** A variable declared inside a function is visible only inside that function.
-- **Block scope.** A **block** is the code between `{` and `}`, for example the body of an `if` or a `for`. `let` and `const` declared in a block are visible only inside it.
+- **Global scope:** Declared outside any function or block, visible everywhere in the script.
+- **Function scope:** Declared inside a function body, visible only within that function.
+- **Block scope:** Declared inside `{ ... }` (such as an `if` branch or `for` loop) with `let` or `const`, visible only inside that block.
 
 ```js
 const site = "booking";
@@ -58,11 +56,11 @@ showUser();
 console.log(typeof user);
 ```
 
-The output is `booking Ada inside block`, then `undefined`, then `undefined`. The `note` constant lives only in the `if` block, and `user` lives only in the function. The `typeof` operator returns `"undefined"` for a name that is out of scope, instead of raising an error.
+Output: `booking Ada inside block`, then `undefined`, then `undefined`. `note` dies at the closing brace of the `if` block, and `user` dies at the closing brace of `showUser`. Calling `typeof` on an out-of-scope identifier returns `"undefined"` without throwing an error.
 
-### var ignores blocks
+### Why `var` leaks out of blocks
 
-`var` is **function-scoped**. A `var` declared inside an `if` or a `for` is visible in the whole function, not only in the block. This is the cause of Tomas's first bug.
+Because `var` is **function-scoped**, it ignores block boundaries like `if` statements and `for` loops:
 
 ```js
 for (var i = 0; i < 3; i++) {
@@ -71,7 +69,7 @@ for (var i = 0; i < 3; i++) {
 console.log(i);
 ```
 
-This prints `3`. The counter `i` is still alive after the loop and holds the last value. With `let` the same code fails, which is the safer behaviour.
+This prints `3` after the loop ends. Replacing `var` with `let` keeps `j` confined to the loop:
 
 ```js
 for (let j = 0; j < 3; j++) {
@@ -80,11 +78,11 @@ for (let j = 0; j < 3; j++) {
 console.log(typeof j);
 ```
 
-This prints `undefined`, because `j` exists only inside the loop. Use `let` for counters so that they cannot leak.
+This prints `undefined`. Always declare loop counters with `let` so they cannot pollute the surrounding function.
 
-### Shadowing
+## Variable shadowing
 
-**Shadowing** happens when an inner scope declares a name that already exists in an outer scope. Inside the inner scope, the new name hides the outer one. The outer variable is not changed.
+**Shadowing** occurs when an inner scope declares a variable with the exact same name as an outer scope. Inside the inner scope, references resolve to the inner binding while the outer binding remains untouched.
 
 ```js
 let level = "outer";
@@ -96,29 +94,72 @@ demo();
 console.log(level);
 ```
 
-The output is `inner`, then `outer`. The function's `level` shadows the global one for as long as the function runs. Shadowing is legal and sometimes useful, but it can confuse readers. If you see an unexpected value, check whether an inner declaration is hiding the name you meant.
+Output: `inner`, then `outer`. Shadowing is legal, yet it confuses readers during debugging. Prefer distinct, descriptive names in nested scopes. Note that you cannot mix `let` and `var` for the same identifier inside the *same* scope (`let x = 1; var x = 2;` throws a `SyntaxError`). A nested block may shadow an outer binding because it creates a new scope.
 
-One restriction: you cannot use `var` and `let` for the same name in the same scope. `let x = 1; var x = 2;` in one scope is a syntax error. A `let` inside a nested block may shadow an outer `var` or `let`, because it is a different scope.
+## Hoisting and the temporal dead zone
 
-### Hoisting
+Before executing a scope line by line, the JavaScript engine registers declarations during a creation phase. That behavior is called **hoisting**.
 
-**Hoisting** describes how declarations are processed before the code runs. The engine reads the scope first and registers the names, then it executes line by line. For `var`, the name is registered and given the value `undefined` at the top of its function. The assignment stays where you wrote it.
+- **`var` declarations** are hoisted to the top of their enclosing function (or global scope) and initialized to `undefined`. The assignment stays on its original line.
+- **Function declarations** (`function greet() {}`) are hoisted with their full body, so they can be called before the line where they appear.
+- **Function expressions** assigned to a variable (`const run = function() {}`) follow the variable's hoisting rule, not the function declaration rule.
+- **`let` and `const` declarations** are registered in the block scope, yet remain **uninitialized** until execution reaches their declaration line. The region from the start of the block until that line is the **temporal dead zone (TDZ)**. Reading a TDZ binding throws a `ReferenceError`.
+
+```oca-walkthrough
+{
+  "id": "jse-l-2-1b-scope-tdz",
+  "mode": "flow",
+  "platform": "JavaScript Execution Context",
+  "title": "Creation phase versus execution phase for var, let, and const",
+  "caption": "Why reading var early yields undefined while reading let or const early throws ReferenceError in the temporal dead zone.",
+  "trademark": "Illustrative execution diagram. JavaScript is a registered trademark of Oracle Corporation. ECMAScript is a standard of Ecma International.",
+  "nodes": [
+    { "id": "create", "role": "Phase 1", "label": "Creation Phase (Hoist)" },
+    { "id": "tdz", "role": "Binding State", "label": "TDZ (let / const)" },
+    { "id": "varInit", "role": "Binding State", "label": "var = undefined" },
+    { "id": "exec", "role": "Phase 2", "label": "Line-by-Line Execution" }
+  ],
+  "edges": [
+    { "from": "create", "to": "tdz", "label": "register let/const" },
+    { "from": "create", "to": "varInit", "label": "register var" },
+    { "from": "tdz", "to": "exec", "label": "initialized at line" },
+    { "from": "varInit", "to": "exec", "label": "assigned at line" }
+  ],
+  "steps": [
+    {
+      "label": "1. Engine scans the scope before running line 1",
+      "note": "Declarations are registered in the scope environment record. No user code has executed yet.",
+      "activeNodes": ["create"],
+      "states": { "create": "scanning scope" },
+      "badge": "Applies to every function and block"
+    },
+    {
+      "label": "2. var is initialized to undefined; let and const enter TDZ",
+      "note": "Reading var before its declaration returns undefined silently. Reading let or const before its line fails loudly with ReferenceError.",
+      "activeNodes": ["tdz", "varInit"],
+      "activeEdge": "create->tdz",
+      "states": { "tdz": "uninitialized", "varInit": "undefined" },
+      "badge": "TDZ protects against silent undefined bugs"
+    },
+    {
+      "label": "3. Execution reaches declaration lines",
+      "note": "Assignments run in source order. Once a let or const line executes, it leaves the TDZ and holds its value for the rest of the block.",
+      "activeNodes": ["exec"],
+      "activeEdge": "tdz->exec",
+      "states": { "exec": "bindings live" },
+      "badge": "Declare at the top of the smallest scope"
+    }
+  ]
+}
+```
+
+Compare `var` and `let` when read before their declaration lines:
 
 ```js
 console.log(price);
 var price = 20;
 console.log(price);
-```
 
-This prints `undefined` and then `20`. It does not raise an error, because `price` already exists when the first line runs, but its value has not been assigned yet. That explains Tomas's second ticket.
-
-Function declarations are hoisted completely: you can call them before the line where they are written. Function expressions assigned to a variable are not, because only the variable name is hoisted.
-
-### The temporal dead zone
-
-`let` and `const` are also processed before execution, but they are not given a starting value. From the start of the block until the declaration line runs, the name is in the **temporal dead zone (TDZ)**. Reading it in that period raises a `ReferenceError`.
-
-```js
 try {
   console.log(discount);
   let discount = 10;
@@ -127,22 +168,22 @@ try {
 }
 ```
 
-The output is `ReferenceError`. This is better than the silent `undefined` from `var`, because the mistake is reported at once. MDN states that `let` declarations can only be accessed after the place of declaration is reached.
+Output: `undefined`, `20`, and `ReferenceError`. Failing loudly with `ReferenceError` catches ordering mistakes immediately instead of propagating `undefined` into arithmetic where it turns into `NaN`.
 
-| Behaviour | `var` | `let` | `const` |
+| Behavior | `var` | `let` | `const` |
 |---|---|---|---|
-| Scope | Function | Block | Block |
-| Use before declaration | `undefined` | `ReferenceError` (TDZ) | `ReferenceError` (TDZ) |
-| Redeclare in same scope | Allowed | Syntax error | Syntax error |
-| Leaks out of a loop or `if` | Yes | No | No |
+| Scope boundary | Function | Block | Block |
+| Read before declaration | `undefined` | `ReferenceError` (TDZ) | `ReferenceError` (TDZ) |
+| Redeclare in same scope | Allowed | `SyntaxError` | `SyntaxError` |
+| Leaks out of `if` / `for` | Yes | No | No |
 
-### Global variables and good habits
+:::predict Predict the output: if a global `let x = 1` exists and a function runs `console.log(x); let x = 2;`, does it print `1` or throw a `ReferenceError`?
+It throws a `ReferenceError`. The inner `let x = 2` shadows the outer `x` throughout the entire function scope, so `console.log(x)` hits the inner `x` while it is still in the temporal dead zone.
+:::
 
-Variables in the global scope can be read and changed by any code, including scripts from other files on the page. Too many of them make bugs hard to trace. Keep variables as local as possible, declare them at the top of the scope where they are used, and give every inner variable its own meaningful name instead of reusing an outer one.
+## Walkthrough: Fixing both booking-site tickets
 
-## How it works in practice
-
-Tomas reproduces the first bug in a small file. A discount is calculated inside a loop, and the page then shows the value after the loop.
+Here is the minimal reproduction of the discount bug:
 
 ```js
 var discount = 5;
@@ -152,7 +193,7 @@ for (var i = 0; i < 3; i++) {
 console.log(discount);
 ```
 
-The output is `20`, not `5`. The second `var discount` is the same variable as the first, because `var` ignores the loop block. The loop overwrote the original value. He rewrites it with `let`, giving the loop its own variable.
+Because `var` ignores the `for` block, `var discount` inside the loop overwrites the outer `discount`, printing `20` instead of `5`. Switching to `let` and a distinct inner name fixes the bug completely:
 
 ```js
 let discount = 5;
@@ -163,34 +204,38 @@ for (let i = 0; i < 3; i++) {
 console.log(discount);
 ```
 
-The loop prints `0`, `10`, `20`, and the last line prints `5`. The outer `discount` is unchanged because the loop works on its own `stepDiscount`.
+Now the loop prints `0`, `10`, `20`, and the final line prints `5`.
 
-For the second ticket, he finds a call to a helper variable before its `var` line. He moves the declaration to the top of the function and changes it to `const`. If anyone moves the line down again, the code now raises a `ReferenceError` immediately, and the fault shows in the very first test run.
+For the second ticket, Tomas moves the variable declaration above its first read and changes it to `const`. Even if someone later rearranges lines, the TDZ triggers an immediate `ReferenceError` in unit tests instead of silently producing `undefined`.
 
-He writes a three-line rule for the team wiki: declare with `const` or `let` at the top of the smallest scope that needs the name, never reuse an outer name, and treat any `var` in a code review as a question to answer. The tickets are closed, and the discount label shows the right number.
+### Global variables, module boundaries, and maintainable naming
 
-## Common pitfalls
+Variables declared in the global scope can be read and mutated by any script loaded on the same page. On a real web application that loads analytics, checkout, and chat widgets, two unrelated files declaring the same global variable name will collide and overwrite each other's state. Keeping declarations inside functions or blocks limits the blast radius of every variable so bugs stay localized.
 
-- **Reading a `var` loop counter after the loop.** It still exists and holds the final value. Use `let` in `for`.
-- **Reusing an outer name inside a function.** The inner name shadows the outer one, and the outer value looks unchanged or ignored. Rename the inner variable.
-- **Expecting `var` to raise an error before its line.** It yields `undefined`. The wrong value may travel a long way before it causes a visible bug.
-- **Calling a function expression before it is assigned.** `const run = function() {}` is not hoisted like a function declaration. Calling `run()` earlier raises an error.
-- **Creating accidental globals.** Assigning to a name never declared may create a global in sloppy mode. Always declare with `let` or `const`.
-- **Using a `let` or `const` before its line.** The temporal dead zone raises a `ReferenceError`. Declare first, use after.
+Tomas writes a concise checklist for the team wiki to prevent future scope tickets:
 
-## Exam focus
+- Declare every binding with `const` by default and `let` only when reassignment is necessary.
+- Place declarations at the top of the smallest block that actually needs them.
+- Never reuse an outer variable name for an inner counter, temporary value, or loop parameter.
+- Treat any `var` declaration in a pull request as a bug risk to verify carefully before approving.
 
-- Name the three scopes and say which keywords are block scoped and which are function scoped.
-- Predict the output of code where an inner declaration shadows an outer one.
-- Explain hoisting for `var` and the temporal dead zone for `let` and `const`.
-- Know that `typeof` on an undeclared name returns `"undefined"`, while reading it raises a `ReferenceError`.
-- Say why a `var` counter is still readable after a loop.
+These habits also make reading exam snippets faster: trace each identifier outward from the innermost enclosing block or function until you hit its declaration, checking whether `let`/`const` is still inside its TDZ or whether `var` hoisted to the enclosing function boundary.
 
-## Summary
+:::warning Scope and hoisting traps
+- **Reading a `var` loop counter after the loop.** It remains alive and holds the final incremented value. Use `let`.
+- **Expecting outer variables inside a function that declares the same name with `let`.** Local hoisting puts the inner binding in the TDZ from the very top of the block.
+- **Assigning without declaring.** In non-strict mode, assigning to an undeclared variable leaks a global variable. Always use `const` or `let`.
+- **Calling a function expression before initialization.** `const run = () => {}` cannot be called before the line where it is assigned.
+:::
 
-- Scope is the part of a program where a name is visible: global, function or block.
-- `let` and `const` are block scoped. `var` is function scoped and ignores blocks.
-- An inner declaration with the same name shadows the outer one without changing it.
-- `var` is hoisted with the value `undefined`. `let` and `const` are in the temporal dead zone until their line runs.
-- Reading a name in the temporal dead zone raises a `ReferenceError`.
-- Keep scopes small and names unique to avoid surprises.
+:::exam-lens What JSE-2.1 (scope and hoisting) tests
+Expect code-tracing questions on variable shadowing (inner versus outer values), `var` leaking out of blocks, `undefined` when reading hoisted `var`, `ReferenceError` in the TDZ for `let`/`const`, and `typeof` returning `"undefined"` on an undeclared identifier.
+:::
+
+## Quick recap
+
+- Scope controls where an identifier is visible: global, function, or block.
+- `let` and `const` are block-scoped; `var` is function-scoped and leaks out of `if` and `for` blocks.
+- Shadowing hides an outer binding inside an inner scope without modifying the outer value.
+- `var` is hoisted with value `undefined`; `let` and `const` sit in the temporal dead zone until their declaration line executes.
+- Keep scopes as small as possible and avoid reusing outer variable names.

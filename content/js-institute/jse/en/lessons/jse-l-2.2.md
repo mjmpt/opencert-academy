@@ -10,37 +10,39 @@ origin: ai-draft
 sources:
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number
     title: "Number (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["IEEE 754", "MAX_SAFE_INTEGER", "Infinity"]
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
     title: "BigInt (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["BigInt", "Number.MAX_SAFE_INTEGER"]
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String
     title: "String (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["UTF-16", "length"]
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals
     title: "Template literals (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["template literal"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify
+    title: "JSON.stringify() (MDN)"
+    checked: 2026-12-23
+    expect: ["Attempting to serialize BigInt values will throw"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Three Tickets: Floating-Point Prices, Corrupted Order IDs, and Email Formatting
+Three unrelated bug tickets arrive on the same morning. First, a customer reports: "Checkout displayed my total as `0.30000000000000004` euros." Second, the order-ID service starts repeating the same identifier once numbers pass `9007199254740992`. Third, the confirmation email builder has a fragile chain of `+` concatenations missing spaces. Solving all three requires knowing how JavaScript represents `number`, `BigInt`, and `string` values.
+:::
 
-The booking site shows a total price, and a customer writes in: "Your page says my two items cost 0.30000000000000004 euros." A second report comes from the order-number generator: after number 9007199254740993 the last digits are wrong. And the confirmation e-mail template needs to put a name and a total into one sentence without a mess of plus signs. Tomas must explain all three, and the explanations lead straight to how JavaScript stores numbers, what BigInt is for, and how strings and template literals work.
+## The `number` type and IEEE 754 precision
 
-## What you need to know
+JavaScript has one standard numeric type for both integers and decimals: a **64-bit IEEE 754 double-precision floating-point** value. Literals include `42`, `3.14`, `-7`, and scientific notation such as `2e3` (`2000`).
 
-### The number type
-
-JavaScript has one ordinary number type for both integers and decimals. A value of this type is a **double-precision 64-bit binary format IEEE 754** number. You write them as literals: `42`, `3.14`, `-7`, `2e3` (which is 2000).
-
-Because the format is binary, some decimal fractions cannot be stored exactly. This is not a JavaScript bug. It is how floating-point numbers work in many languages.
+Because binary floating-point cannot represent certain base-10 fractions (like `0.1` and `0.2`) exactly, small rounding artifacts appear during arithmetic:
 
 ```js
 console.log(0.1 + 0.2);
@@ -48,14 +50,14 @@ console.log(0.1 + 0.2 === 0.3);
 console.log((0.1 + 0.2).toFixed(2));
 ```
 
-The three lines print `0.30000000000000004`, `false` and `0.30`. The `toFixed(2)` method returns a **string** with two decimals, which is good for showing a price, but it is text, not a number. Never compare two decimal results with `===`. For money, a common practice is to keep amounts in whole cents and divide only when displaying.
+Output: `0.30000000000000004`, `false`, and `0.30`. Notice that `toFixed(2)` returns a **string**, not a number, which makes it suitable for display formatting. For currency math, store integer minor units (such as whole cents) and convert to decimals only when rendering output.
 
-### Special number values
+### Special numeric values: `Infinity` and `NaN`
 
-The number type includes three special values.
+Three special values belong to the `number` type:
 
-- `Infinity` and `-Infinity` are the result of dividing by zero, or of values too large to store.
-- `NaN` means "Not a Number". It is the result of a failed numeric operation, such as `0 / 0` or `Number("hello")`. `NaN` is of type number, and it is not equal to anything, not even itself.
+- `Infinity` and `-Infinity` result from dividing a non-zero number by `0` or overflowing the maximum representable magnitude.
+- `NaN` ("Not a Number") signals an invalid numeric result such as `0 / 0` or `Number("hello")`. Crucially, `typeof NaN` is `"number"`, and `NaN` is never equal to itself under `===`.
 
 ```js
 console.log(1 / 0);
@@ -65,22 +67,22 @@ console.log(NaN === NaN);
 console.log(Number.isNaN(NaN));
 ```
 
-The output is `Infinity`, `NaN`, `number`, `false`, `true`. To test for `NaN`, use `Number.isNaN(value)`.
+Output: `Infinity`, `NaN`, `number`, `false`, and `true`. Always test for `NaN` using `Number.isNaN(value)`.
 
-### Safe integers and the limit
+### Safe integers and `Number.MAX_SAFE_INTEGER`
 
-Integers are exact only up to a limit: `Number.MAX_SAFE_INTEGER`, which is 9007199254740991 (2 to the power of 53, minus 1). Past it, different integers can end up with the same stored value. That is the cause of the wrong order numbers in the scenario.
+IEEE 754 doubles represent integers exactly only up to `Number.MAX_SAFE_INTEGER` (`9007199254740991`, equal to $2^{53}-1$). Beyond that boundary, distinct integers round to the same binary representation:
 
 ```js
 console.log(Number.MAX_SAFE_INTEGER);
 console.log(9007199254740992 === 9007199254740993);
 ```
 
-The output is `9007199254740991` and then `true`, which shows that two different integers have become equal.
+Output: `9007199254740991`, then `true`. Two different order IDs silently collided.
 
-### BigInt
+## Arbitrary-precision integers with `BigInt`
 
-The **BigInt** type stores integers of any size exactly. You make a BigInt by adding `n` to the end of an integer literal or by calling `BigInt()`.
+The **`BigInt`** primitive stores integers of arbitrary precision. Create one by appending `n` to an integer literal or calling `BigInt()`:
 
 ```js
 const big = 9007199254740993n;
@@ -88,11 +90,14 @@ console.log(big + 2n);
 console.log(typeof big);
 ```
 
-The output is `9007199254740995n` and `bigint`. Two rules matter. First, you cannot mix BigInt and Number in arithmetic. `1n + 1` raises a `TypeError`. Convert one side first. Second, a BigInt has no decimals: `5n / 2n` gives `2n`. Use BigInt only when you really need exact large integers, such as long order numbers.
+Output: `9007199254740995n` and `bigint`. Keep two strict rules in mind:
 
-### Strings
+1. You cannot mix `BigInt` and `number` in arithmetic (`1n + 1` throws a `TypeError`). Convert explicitly when combining them.
+2. `BigInt` division truncates toward zero with no fractional part (`5n / 2n` evaluates to `2n`).
 
-A **string** is a sequence of characters, used for text. Write it between single quotes, double quotes or backticks. Single and double quotes behave the same. MDN describes strings as sequences of UTF-16 code units, which is why a few special characters count as two in `length`.
+## Strings and template literals
+
+A **string** represents text as an immutable sequence of UTF-16 code units. You can delimit string literals with single quotes (`'...'`), double quotes (`"..."`), or backticks (`` `...` ``). Single and double quotes behave identically.
 
 ```js
 const first = 'Ada';
@@ -103,13 +108,13 @@ console.log(first + " " + last);
 console.log(last.toUpperCase());
 ```
 
-The output is `3`, `A`, `Ada Lovelace` and `LOVELACE`. Indexes start at 0. The `length` property gives the number of characters. Strings are **immutable**: methods such as `toUpperCase()` return a new string and leave the original unchanged, and assigning to `first[0]` does nothing.
+Output: `3`, `A`, `Ada Lovelace`, and `LOVELACE`. Indexes start at `0`. Because strings are **immutable**, methods such as `toUpperCase()` or `trim()` always return a new string without altering the original. Assigning `first[0] = "E"` fails silently in non-strict mode (or throws in strict mode).
 
-To put a quote of the same kind inside a string, use the other kind, or an **escape** with a backslash: `"She said \"hi\""`. Common escapes are `\n` for a new line and `\\` for one backslash.
+Use backslash escapes to include special characters inside quoted strings: `\"` for a double quote, `\n` for a newline, and `\\` for a literal backslash.
 
 ### Template literals
 
-A **template literal** uses backticks. It can hold line breaks, and it inserts the value of any expression written as `${...}`.
+A **template literal** uses backticks, supports multiline text directly, and interpolates any JavaScript expression inside `${...}`:
 
 ```js
 const name = "Ada";
@@ -117,17 +122,21 @@ const total = 12.5 * 2;
 console.log(`Hello ${name}, your total is ${total} euros.`);
 ```
 
-The output is `Hello Ada, your total is 25 euros.` This replaces long chains of `+` and is the neat answer to the e-mail template.
+Output: `Hello Ada, your total is 25 euros.` Template literals eliminate fragile `+` concatenation chains and spacing mistakes.
 
-| Type | Example literal | `typeof` | Notes |
+| Primitive type | Example literals | `typeof` | Key constraint |
 |---|---|---|---|
-| Number | `42`, `3.14`, `NaN` | `number` | IEEE 754 double, exact integers up to `MAX_SAFE_INTEGER` |
-| BigInt | `42n` | `bigint` | Exact big integers, cannot mix with Number |
-| String | `"hi"`, `'hi'`, `` `hi` `` | `string` | Immutable, indexes from 0 |
+| `number` | `42`, `3.14`, `NaN`, `Infinity` | `"number"` | IEEE 754 double; exact integers up to `MAX_SAFE_INTEGER` |
+| `bigint` | `42n`, `9007199254740993n` | `"bigint"` | Cannot mix directly with `number`; truncating division |
+| `string` | `"hi"`, `'hi'`, `` `hi` `` | `"string"` | Immutable UTF-16 code units; zero-based indexing |
 
-## How it works in practice
+:::predict Predict the output: what does `typeof (10 / 0)` evaluate to, and what happens if you run `10n + 1`?
+`typeof (10 / 0)` evaluates to `"number"` because `Infinity` is a value of type `number`. Running `10n + 1` throws a `TypeError` because JavaScript forbids mixing `BigInt` and `number` in arithmetic.
+:::
 
-Tomas fixes the three tickets one by one. For the price, the team stores amounts as whole cents and builds the display text at the end.
+## Walkthrough: Resolving all three tickets
+
+First, Tomas switches checkout calculations to integer cents and formats only at display time:
 
 ```js
 const itemOneCents = 10;
@@ -137,9 +146,9 @@ const euros = (totalCents / 100).toFixed(2);
 console.log(`Total: ${euros} EUR`);
 ```
 
-The output is `Total: 0.30 EUR`. All additions happen on exact integers, and only the final line produces a decimal string.
+Output: `Total: 0.30 EUR`.
 
-For the order numbers, he checks whether a value is still safe, and uses BigInt for the long ones.
+Second, he confirms the order ID exceeds safe integer precision and moves ID arithmetic to `BigInt`:
 
 ```js
 const orderId = 9007199254740993n;
@@ -148,9 +157,9 @@ console.log(next);
 console.log(Number.isSafeInteger(9007199254740993));
 ```
 
-The output is `9007199254740994n` and `false`. The BigInt keeps every digit. The function `Number.isSafeInteger()` returns `false` for the plain number, which warns him not to store the id as a Number.
+Output: `9007199254740994n` and `false`.
 
-For the e-mail, he builds the sentence with a template literal and a few string operations.
+Third, he cleans the customer name and builds the confirmation message using a template literal:
 
 ```js
 const customer = "  ada lovelace ";
@@ -160,30 +169,60 @@ console.log(`Dear ${label}, your order is confirmed.`);
 console.log(label.length);
 ```
 
-The output is `Dear Ada lovelace, your order is confirmed.` and `12`. The `trim()` method removes spaces at both ends. He notes that the result capitalises only the first letter and tells the lead that full name formatting needs more code. All three tickets are closed.
+Output: `Dear Ada lovelace, your order is confirmed.` and `12`. Because strings are immutable, every step captures the returned string (`clean`, `label`) instead of expecting `trim()` or `toUpperCase()` to mutate `customer` in place.
 
-## Common pitfalls
+### Practical checks when reading numeric and string inputs
 
-- **Comparing decimals with `===`.** `0.1 + 0.2 === 0.3` is `false`. Round for display, or work in whole cents.
-- **Treating `toFixed()` as a number.** It returns a string. Converting back with `Number()` is possible, but then the rounding problems return.
-- **Testing for NaN with `===`.** `NaN === NaN` is `false`. Use `Number.isNaN()`.
-- **Mixing BigInt and Number.** `10n + 1` raises a `TypeError`. Convert deliberately.
-- **Storing very long ids as numbers.** Past `Number.MAX_SAFE_INTEGER`, digits are lost. Use a string or a BigInt.
-- **Expecting a string method to change the string.** Strings are immutable. Save the returned value.
+In real production services, numbers and strings collide constantly at system boundaries: query parameters, CSV exports, form inputs, and JSON payloads from partner APIs. Three quick defensive habits prevent most data corruption bugs:
 
-## Exam focus
+- Check `Number.isSafeInteger(id)` before doing arithmetic on numeric database IDs or invoice sequences. If an API sends 64-bit integer identifiers, store them as strings or `BigInt` values rather than standard IEEE 754 `number` values.
+- Remember that `toFixed(n)` formats numbers for humans and returns a `string`, not a rounded `number`. Perform all sums, discounts, and tax calculations in integer minor units (cents) before calling `toFixed(2)` on the final display string.
+- Never discard the return value of string methods such as `trim()`, `slice()`, `toLowerCase()`, or `toUpperCase()`. Because strings are immutable, calling `customer.trim();` on its own line does nothing useful unless you assign the returned string to a binding.
+- Prefer template literals whenever assembling messages that combine variables and punctuation. Nested `+` concatenation easily drops spaces or accidentally triggers string coercion across numeric terms.
 
-- Name the primitive types covered here and give a literal for each.
-- Explain why `0.1 + 0.2` is not exactly `0.3` and what `NaN` and `Infinity` mean.
-- Use `length`, indexing, concatenation, template literals and a few string methods.
-- Know that BigInt uses the `n` suffix and cannot be mixed with Number.
-- Use `Number.isNaN()` rather than `=== NaN`.
+When reviewing exam snippets, always check the exact type produced by each step (`number`, `bigint`, or `string`) and watch for mixed `BigInt` plus `number` expressions, which always throw a `TypeError` at runtime.
 
-## Summary
+### Preserve numeric values across API boundaries
 
-- Numbers are IEEE 754 doubles. Decimal results can carry tiny errors.
-- `NaN` is not equal to itself. `Infinity` results from division by zero.
-- Integers are exact up to `Number.MAX_SAFE_INTEGER`. BigInt (`123n`) stores larger integers exactly.
-- Strings are immutable sequences of characters with a zero-based index and a `length`.
-- Template literals use backticks and `${...}` to insert values.
-- Methods on strings return new values.
+The checkout page is only one boundary. An order identifier may travel from a database driver to JavaScript, then into JSON and another service. If the identifier is parsed into a `number` above the safe-integer limit, it can change before the application compares or displays it. Converting that rounded value to `BigInt` later does not restore the lost digits. Keep a large identifier as a decimal string in JSON, and convert the string to `BigInt` only in code that needs exact integer arithmetic.
+
+`BigInt` also needs an explicit wire format. Standard `JSON.stringify()` throws a `TypeError` when it encounters a `BigInt`; it does not silently convert it to a string. This fixture catches the serialization failure and shows a string field that a partner API can preserve exactly.
+
+```js
+const orderId = 9007199254740993n;
+try {
+  console.log(JSON.stringify({ orderId }));
+} catch (error) {
+  console.log(error.name);
+}
+
+const wireBody = JSON.stringify({ orderId: orderId.toString() });
+console.log(wireBody);
+const received = JSON.parse(wireBody);
+console.log(BigInt(received.orderId) + 1n);
+```
+
+The output is `TypeError`, `{"orderId":"9007199254740993"}` and `9007199254740994n`. The conversion is safe here because the API contract declares the identifier as a string. A consumer must follow the same contract; it must not parse that field as a `number` first.
+
+Precision and display are separate decisions. For money, keep integer cents while calculating and round or format only at the user interface. For a quantity received from a form, validate the original type and range before converting it. `Number("12x")` produces `NaN`; `Number.isNaN()` detects that result without coercing unrelated inputs. A value of `Infinity` is still a `number`, so use a finite-number check when the business rule requires a bounded quantity. These checks turn an invalid partner payload into a useful validation error instead of a misleading zero or an invoice total that cannot be reproduced.
+
+Text has a similar boundary detail. JavaScript string indexes and `length` count UTF-16 code units. A visible symbol outside the basic multilingual plane can use two code units, so a one-symbol label can report a length of two. Use `.length` when the requirement is a JavaScript code-unit limit. If a form asks for user-perceived characters, its product rule must specify how to count Unicode code points or grapheme clusters rather than assuming `.length` counts what a person sees.
+
+:::warning Numeric and string gotchas
+- **Comparing floating-point totals with `===`.** `0.1 + 0.2 === 0.3` evaluates to `false`. Use integer cents for money.
+- **Forgetting that `toFixed()` returns a string.** Adding `"0.30" + 1` concatenates `"0.301"` instead of summing numbers.
+- **Testing `value === NaN`.** Always evaluates to `false`; use `Number.isNaN(value)`.
+- **Mixing `BigInt` and `number`.** Convert explicitly before arithmetic to prevent `TypeError`.
+- **Ignoring string immutability.** Discarding the return value of `trim()` or `toUpperCase()` leaves the original variable unchanged.
+:::
+
+:::exam-lens What JSE-2.2 (numbers, BigInt, strings) tests
+Expect questions on IEEE 754 precision (`0.1 + 0.2`), `typeof NaN` returning `"number"`, `NaN === NaN` returning `false`, `BigInt` `n` suffix and mixing `TypeError`, `Number.MAX_SAFE_INTEGER`, string immutability, zero-based indexing, `length`, and `${...}` interpolation in template literals.
+:::
+
+## Quick recap
+
+- `number` uses 64-bit IEEE 754 doubles, so some decimals have small rounding errors and safe integers stop at `Number.MAX_SAFE_INTEGER`.
+- `Infinity` results from dividing non-zero numbers by `0`; `NaN` signals invalid numeric operations and is checked with `Number.isNaN()`.
+- `BigInt` handles arbitrarily large integers exactly but cannot be mixed directly with `number`.
+- Strings are immutable UTF-16 sequences; use template literals (`` `...${expr}...` ``) for clean interpolation.

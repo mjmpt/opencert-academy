@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Code Review Ticket: Shared Global `discount` and Rigid Parameter List
 A code review of the booking module finds three problems. A variable `discount` is declared at the top of the file and changed by two different functions, so nobody knows its value at a given moment. A helper that totals prices takes exactly three parameters, so a booking with four items is wrongly priced. A counter for the ticket numbers has to remember its last value between calls without being a global. These problems are about scope and about the shape of parameter lists, and Tomas needs the tools to fix them: local variables, rest parameters and closures.
+:::
 
-## What you need to know
+## Function scope, closures, default and rest parameters
 
 ### Local and global variables in functions
 
@@ -164,7 +164,52 @@ The output is `0`, `3`, `10` and `seat:A/12`. This solves the four-item booking,
 | Spread in a call | `f(...list)` | Pass array items as separate arguments |
 | Closure | Inner function returned | Keep private state between calls |
 
-## How it works in practice
+:::predict Predict the output: `function addFee(price, fee = 10) { return price + fee; } console.log(addFee(100, undefined), addFee(100, null));`
+It prints `110 100`. Default parameters trigger only for missing arguments or `undefined`. Passing `null` bypasses the default and coerces `null` to `0` in `100 + null`.
+:::
+
+## Browser code workbench: refactor to default and rest parameters
+
+Update the helper below so it uses a rest parameter (`...prices`) instead of three fixed parameters, and adds a default parameter `discount = 0` inside `applyDiscount(price, discount = 0)` without reading any outer global variable.
+
+```oca-lab
+{
+  "id": "jse-l-5-1b-rest-default",
+  "type": "code",
+  "lang": "javascript",
+  "file": "pricing-helpers.js",
+  "title": "Use rest parameters and pure default parameters",
+  "prompt": "Update sumPrices to accept (...prices) and update applyDiscount to accept (price, discount = 0) with no reliance on globalDiscount.",
+  "trademark": "Browser-based JavaScript pattern validator. JavaScript is a registered trademark of Oracle Corporation. OpenCert Academy is not affiliated with Oracle.",
+  "starter": "let globalDiscount = 10;\nfunction applyDiscount(price) {\n  return price - price * globalDiscount / 100;\n}\nfunction sumPrices(a, b, c) {\n  return a + b + c;\n}",
+  "hint": "Use function applyDiscount(price, discount = 0) and function sumPrices(...prices) { return prices.reduce((s, p) => s + p, 0); }.",
+  "diagnostics": [
+    { "match": "globalDiscount", "why": "Remove references to globalDiscount so applyDiscount depends only on its parameters." }
+  ],
+  "tests": [
+    {
+      "name": "Add default parameter discount = 0",
+      "mustMatch": "function\\s+applyDiscount\\s*\\(\\s*price\\s*,\\s*discount\\s*=\\s*0\\s*\\)",
+      "okMsg": "applyDiscount is now pure and defaults missing discount to 0.",
+      "failMsg": "Write function applyDiscount(price, discount = 0)."
+    },
+    {
+      "name": "Use rest parameter ...prices",
+      "mustMatch": "function\\s+sumPrices\\s*\\(\\s*\\.\\.\\.prices\\s*\\)",
+      "okMsg": "sumPrices now handles any number of item prices.",
+      "failMsg": "Write function sumPrices(...prices)."
+    },
+    {
+      "name": "Remove outer globalDiscount dependency",
+      "mustNotMatch": "globalDiscount",
+      "okMsg": "No hidden global state remains.",
+      "failMsg": "Remove globalDiscount completely."
+    }
+  ]
+}
+```
+
+## Walkthrough: Replacing globals, fixed args, and shared state
 
 Tomas fixes the three findings of the review. First he removes the shared `discount` and passes it as a parameter, with a default.
 
@@ -195,24 +240,24 @@ The output is `60`, `100` and `25`. The helper works for a cart of any length, a
 
 Finally the ticket numbers with a closure, shown in the section above. He puts the counter in a small module, so that the only way to get a number is to call `next()`. The final check is a test with two counters, to show that they do not interfere. The review is closed, and the team agrees on one rule for functions: no hidden shared variables, and every variable declared at the smallest scope that needs it.
 
-## Common pitfalls
-
+:::warning Scope, default, and rest parameter pitfalls
 - **Changing a global variable inside a function.** It makes the code hard to follow. Pass values in and return results.
 - **Forgetting that parameters are local.** Reassigning a primitive parameter does not change the caller's variable.
 - **Assigning to an undeclared name.** It creates a global in sloppy mode. Declare it.
 - **Expecting `null` to trigger a default.** Only `undefined` does.
 - **Placing a rest parameter anywhere but last.** That is a syntax error.
 - **Reading an inner variable from outside.** It is out of scope. Return it or restructure.
+:::
 
-## Exam focus
-
+:::exam-lens What JSE-5.1 (scope, defaults, rest, closures) tests
 - Trace which variable a name refers to when local and global names are equal.
 - Explain that inner functions can read outer variables, but not the reverse.
 - Use default parameters, and know that only `undefined` triggers them.
 - Write and call a function with a rest parameter.
 - Recognise a closure that keeps a private counter.
+:::
 
-## Summary
+## Quick recap
 
 - Variables and parameters declared in a function are local to each call.
 - A function can read variables of its enclosing scopes, following the scope chain from inside to outside.

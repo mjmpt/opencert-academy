@@ -42,11 +42,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Incident Ticket: Blank Page From Uncaught `TypeError` and `SyntaxError`
 A bug ticket arrives for the booking site: "the page is blank and the console shows a TypeError". Tomas opens the file and finds `const seat = null;` followed by `seat.id`. The seat was never loaded, so the property read fails and the whole script stops. His first idea is to wrap the file in `try...catch`, but he has also typed a missing parenthesis somewhere else, and the page stays blank even with the `try` in place. Two different problems are mixed in one ticket: an error the engine raises while the code runs, and an error the engine finds before any code runs. This lesson separates them and shows how to handle the first one.
+:::
 
-## What you need to know
+## Error types, `try...catch...finally`, and `throw`
 
 ### Syntax errors stop the whole script
 
@@ -202,7 +202,60 @@ The output is `caught with no binding`.
 | `TypeError` | a value is not of the expected type | `null.id`, calling a number, assigning to a `const` |
 | `RangeError` | a value is outside the allowed range | `new Array(-1)`, `toFixed(101)` |
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "jse-l-6-1-try-catch-flow",
+  "mode": "flow",
+  "platform": "ECMAScript Exception Handling",
+  "title": "Control flow through try, catch, and finally",
+  "caption": "How runtime errors jump from try to catch while finally executes unconditionally before returning to the caller.",
+  "trademark": "Illustrative control-flow diagram. JavaScript is a registered trademark of Oracle Corporation. ECMAScript is a standard of Ecma International.",
+  "nodes": [
+    { "id": "try", "role": "Protected Block", "label": "try { ... }" },
+    { "id": "catch", "role": "Handler", "label": "catch (err) { ... }" },
+    { "id": "finally", "role": "Cleanup", "label": "finally { ... }" },
+    { "id": "after", "role": "Caller", "label": "Return / Continue" }
+  ],
+  "edges": [
+    { "from": "try", "to": "catch", "label": "on throw" },
+    { "from": "try", "to": "finally", "label": "no error" },
+    { "from": "catch", "to": "finally", "label": "after handle" },
+    { "from": "finally", "to": "after", "label": "exit" }
+  ],
+  "steps": [
+    {
+      "label": "1. Runtime error thrown inside try",
+      "note": "Normal execution inside try stops immediately. Note that SyntaxError happens during parsing, so try...catch cannot catch it.",
+      "activeNodes": ["try", "catch"],
+      "activeEdge": "try->catch",
+      "states": { "catch": "receives err object" },
+      "badge": "Check err.name rather than err.message"
+    },
+    {
+      "label": "2. finally runs whether try succeeded or threw",
+      "note": "Even if try or catch executes a return statement or rethrows err, finally runs first for cleanup or logging.",
+      "activeNodes": ["catch", "finally"],
+      "activeEdge": "catch->finally",
+      "states": { "finally": "always executes" },
+      "badge": "Ideal for releasing resources"
+    },
+    {
+      "label": "3. Control returns or rethrows to caller",
+      "note": "If catch handled the error, execution continues normally. If catch rethrew err, propagation resumes upward after finally finishes.",
+      "activeNodes": ["finally", "after"],
+      "activeEdge": "finally->after",
+      "states": { "after": "resumed" },
+      "badge": "finally does not suppress rethrown errors"
+    }
+  ]
+}
+```
+
+:::predict Predict the output order: a `try` block runs `return 1;`, and its `finally` block runs `console.log("clean");`. Does `"clean"` print before the caller receives `1`?
+Yes. The `finally` block executes unconditionally before the function actually hands `1` back to its caller.
+:::
+
+## Walkthrough: Classifying errors and guarding seat-map reads
 
 Tomas fixes the ticket in two steps. First he finds the type of each failure, because the type tells him where to look.
 
@@ -247,25 +300,25 @@ console.log(seatCount({ rows: [1, 2, 3] }));
 
 The output is `seatCount failed: seat map is null`, `seatCount done`, `0`, `seatCount done` and `3`. The page now shows `0` for a broken show instead of stopping. The `finally` block is there for the log line that must appear for every call. Tomas keeps the rule from the review: catch what you can handle, log it, and rethrow what you cannot.
 
-## Common pitfalls
-
+:::warning Exception handling pitfalls
 - **Trying to catch a syntax error.** A syntax error is found before the code runs, so no `catch` block sees it. Fix the code.
 - **Catching and doing nothing.** An empty `catch` hides the bug and the page shows a wrong value. Log the error or rethrow it.
 - **Throwing a string.** `throw "bad"` has no `name` and no stack trace. Throw `new Error("bad")`.
 - **Testing the message instead of the name.** Messages change between engines and versions. Test `err.name`.
 - **Expecting `finally` to cancel the error.** `finally` runs, but a rethrown error keeps going to the caller.
 - **Wrapping every line in `try`.** It hides mistakes and slows the code down. Wrap the part that can really fail.
+:::
 
-## Exam focus
-
+:::exam-lens What JSE-6.1 (errors and exceptions) tests
 - Name the four error types and give an example of each.
 - Say that a `SyntaxError` stops the whole script before it runs.
 - Write `try...catch...finally` and predict the order of the output.
 - Read `err.name` and `err.message` from the caught error.
 - Throw an `Error` yourself and rethrow one you cannot handle.
 - Use the optional catch binding when the error object is not needed.
+:::
 
-## Summary
+## Quick recap
 
 - A `SyntaxError` means the code does not parse, and nothing in the script runs.
 - A `ReferenceError` means a name is missing or is used before its `let` or `const` line.

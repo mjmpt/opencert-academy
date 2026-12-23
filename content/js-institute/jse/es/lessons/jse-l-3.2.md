@@ -1,26 +1,50 @@
 ---
 id: jse-l-3.2
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-3.2]
 lang: es
 title: "Interacción con el usuario mediante alert, confirm y prompt"
 summary: "Cómo los cuadros de diálogo del navegador alert, confirm y prompt muestran mensajes y recogen datos, qué devuelve cada uno (undefined, un booleano, una cadena o null), y cómo validar y convertir la respuesta."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/Window/alert
+    title: "Window: alert() method (MDN)"
+    checked: 2026-12-06
+    expect: ["alert"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm
+    title: "Window: confirm() method (MDN)"
+    checked: 2026-12-06
+    expect: ["confirm"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/Window/prompt
+    title: "Window: prompt() method (MDN)"
+    checked: 2026-12-06
+    expect: ["prompt", "null"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Incidencia: herramienta interna de cancelación falla al pulsar Cancelar
+Una herramienta interna en el navegador solicita al personal el nombre del cliente, pide confirmar la cancelación y muestra un aviso final mediante los cuadros integrados (`alert`, `confirm` y `prompt`). Cada vez que alguien pulsa Cancelar en el cuadro de nombre, el script falla con `TypeError: Cannot read properties of null`. Cuando escriben una cantidad de asientos, sumar `1` concatena `"11"` en lugar de `2`. Conocer los tipos exactos devueltos por los tres cuadros resuelve ambos fallos.
+:::
 
-El sitio de reservas tiene una herramienta interna rápida para el personal: pide el nombre de un cliente, pregunta si cancelar una reserva y después muestra un mensaje de que la acción está hecha. El jefe dice: "Manténgalo sencillo. Use los cuadros de diálogo integrados, sin bibliotecas." Los tres cuadros de diálogo integrados del navegador son `alert`, `confirm` y `prompt`. Tomas los usa, y descubre que cancelar un prompt hace que el código falle, y que escribir un número da texto. Para manejar la entrada correctamente, necesita saber exactamente qué devuelve cada cuadro de diálogo.
+## Cuadros modales, bloqueantes y exclusivos del navegador
 
-## Lo que necesita saber
+`alert`, `confirm` y `prompt` son métodos del objeto `window` del navegador. **No** existen en Node.js: invocar cualquiera en el servidor lanza un `ReferenceError`.
 
-### Los cuadros de diálogo pertenecen al navegador
+Los tres cuadros son **modales** y **bloqueantes**. JavaScript pausa la ejecución en esa línea hasta que el usuario cierra el cuadro, y la interacción con la página queda congelada mientras permanece abierto. Las páginas públicas de producción los evitan en favor de formularios HTML y ventanas propias, pero debe conocer su comportamiento exacto y valores de retorno para JSE-40-01.
 
-`alert`, `confirm` y `prompt` son métodos del objeto `window` del navegador, así que existen en una página del navegador y **no en Node.js**. Llamar a `alert("hi")` en Node.js lanza un `ReferenceError`. Como `window` es el objeto global, puede escribir `alert()` o `window.alert()`.
+| Cuadro | Botones | Valor devuelto | Propósito |
+|---|---|---|---|
+| `alert(message)` | OK | `undefined` | Mostrar un aviso |
+| `confirm(message)` | OK, Cancel | `true` o `false` | Confirmar sí o no |
+| `prompt(message, defaultValue)` | OK, Cancel, caja de texto | `string` o `null` | Recoger entrada de texto |
 
-Los tres cuadros de diálogo son **modales** y **bloqueantes**. La página no puede usarse mientras hay un cuadro de diálogo abierto, y el script se detiene en la llamada hasta que el usuario lo cierra. Esto los hace fáciles de aprender, pero poco adecuados para productos reales, que usan formularios en la página. Para el examen, debe conocer cómo funciona cada uno.
+## `alert(message)`: aviso sin valor de retorno
 
-### alert()
-
-`alert(message)` muestra un cuadro de diálogo con el mensaje y un botón de Aceptar. Devuelve `undefined`. No tiene nada que devolver, porque el usuario solo puede cerrarlo.
+`alert()` muestra un mensaje y un botón OK, y devuelve `undefined`. Los argumentos que no son cadenas se convierten a texto antes de mostrarse (`alert(42)` muestra `"42"`):
 
 ```js
 alert("Booking saved");
@@ -28,11 +52,11 @@ const result = alert("Booking saved");
 console.log(result);
 ```
 
-El cuadro de diálogo muestra el texto `Booking saved`, y la última línea imprime `undefined`. Un valor que no es una cadena se convierte primero en texto, así que `alert(42)` muestra `42`.
+Tras cerrar ambos cuadros, la consola imprime `undefined`.
 
-### confirm()
+## `confirm(message)`: decisión booleana
 
-`confirm(message)` muestra un cuadro de diálogo con el mensaje y dos botones: Aceptar y Cancelar. Devuelve un **booleano**: `true` si el usuario pulsa Aceptar, y `false` para Cancelar (o al cerrar el cuadro de diálogo).
+`confirm()` presenta los botones OK y Cancel. Pulsar OK devuelve `true`; pulsar Cancel o cerrar el cuadro devuelve `false`:
 
 ```js
 const sure = confirm("Cancel this booking?");
@@ -43,19 +67,19 @@ if (sure) {
 }
 ```
 
-Si el usuario pulsa Aceptar, la salida es `Cancelled`. Si el usuario pulsa Cancelar, es `Kept`. Como el resultado ya es un booleano, puede usarlo directamente en un `if`.
+Como `confirm()` devuelve un booleano real, pase su resultado directamente a una condición `if`.
 
-### prompt()
+## `prompt(message, defaultValue)`: cadena o `null`
 
-`prompt(message, defaultValue)` muestra un cuadro de diálogo con el mensaje, un campo de texto, y los botones Aceptar y Cancelar. El segundo argumento es opcional y rellena el campo de antemano. El valor devuelto depende de lo que haga el usuario.
+`prompt()` muestra un campo de texto junto con botones OK y Cancel. Un segundo argumento opcional rellena el campo de antemano. Su valor de retorno sigue tres casos estrictos:
 
-|| Acción del usuario | Valor devuelto |
-||---|---|
-|| Escribe texto y pulsa Aceptar | El texto, como **cadena** |
-|| Pulsa Aceptar con el campo vacío | Una cadena vacía `""` |
-|| Pulsa Cancelar o cierra el cuadro de diálogo | `null` |
+| Acción del usuario | Valor devuelto |
+|---|---|
+| Escribe texto y pulsa OK | Ese texto como **`string`** |
+| Deja el campo vacío y pulsa OK | Cadena vacía **`""`** |
+| Pulsa Cancel o cierra el cuadro | **`null`** |
 
-Dos puntos se deducen de la tabla. Primero, el resultado de `prompt` es **siempre una cadena**, incluso si el usuario escribe dígitos, así que use `Number()` para convertirlo. Segundo, debe tratar `null` antes de llamar a cualquier método de cadena, porque `null.trim()` lanza un `TypeError`.
+De aquí salen dos reglas esenciales: primero, `prompt()` **siempre** devuelve una cadena al pulsar OK (aunque escriban dígitos), así que convierta números con `Number()`. Segundo, compruebe `answer === null` **antes** de llamar a `.trim()` o leer `.length`, ya que invocar métodos sobre `null` lanza un `TypeError`.
 
 ```js
 const answer = prompt("How many seats?", "1");
@@ -64,11 +88,15 @@ const seats = Number(answer);
 console.log(seats + 1);
 ```
 
-Si el usuario acepta el valor por defecto `1`, la salida es `string` y `2`. Sin `Number()`, la suma sería el texto `"11"`.
+Si el usuario acepta el valor inicial `"1"`, la salida es `string` y `2`. Sin `Number()`, `"1" + 1` evaluaría a `"11"`.
 
-### Validar la respuesta
+:::predict Prediga el resultado: un usuario deja `prompt("Enter code")` completamente vacío y pulsa OK. ¿El valor devuelto es `null`, `undefined` o `""`?
+Es `""` (una cadena vacía). `prompt()` devuelve `null` únicamente cuando el usuario pulsa Cancel o cierra el cuadro sin confirmar.
+:::
 
-Una rutina completa de entrada hace cuatro cosas: tratar `null` (Cancelar), eliminar los espacios del texto, comprobar si la cadena está vacía, y convertir y comprobar el número.
+## Validar entradas de `prompt()` de forma limpia
+
+Un asistente defensivo comprueba los cuatro resultados posibles en orden: Cancel (`null`), texto en blanco (`""`), texto no numérico (`NaN`) y número válido:
 
 ```js
 function askSeats() {
@@ -88,19 +116,11 @@ function askSeats() {
 }
 ```
 
-La función devuelve `"cancelled"`, `"empty"`, `"not a number"` o un número, de modo que cubre todas las acciones del usuario.
+Cada rama maneja una acción distinta del usuario sin lanzar `TypeError` ni propagar `NaN`.
 
-### Elegir el cuadro de diálogo correcto
+## Recorrido práctico: herramienta interna de cancelación corregida
 
-|| Cuadro de diálogo | Botones | Devuelve | Úselo para |
-||---|---|---|---|
-|| `alert(msg)` | Aceptar | `undefined` | Informar al usuario de algo |
-|| `confirm(msg)` | Aceptar, Cancelar | `true` o `false` | Hacer una pregunta de sí o no |
-|| `prompt(msg, default)` | Aceptar, Cancelar, campo de texto | cadena o `null` | Pedir un valor |
-
-## Cómo funciona en la práctica
-
-Tomas construye la herramienta del personal en tres pasos. En cada paso, el resultado del cuadro de diálogo dirige un `if`. El código siguiente se ejecuta en una página del navegador.
+Tomas corrige el fallo comprobando `name === null` a la izquierda de `||` para que la evaluación en cortocircuito omita `name.trim()` al pulsar Cancel:
 
 ```js
 const name = prompt("Customer name?");
@@ -116,11 +136,7 @@ if (name === null || name.trim() === "") {
 }
 ```
 
-Supongamos que el usuario escribe `Ada` y pulsa Aceptar. El segundo cuadro de diálogo pregunta `Cancel the booking for Ada?`. Si el usuario pulsa Aceptar, el último cuadro de diálogo muestra `Booking cancelled for Ada`. Si el usuario pulsa Cancelar en el primer cuadro de diálogo, `name` es `null`, y la herramienta muestra `No name given. Nothing was changed.`
-
-La primera versión de la herramienta tenía un error, que Tomas ya puede explicar. Llamaba a `name.trim()` directamente. Cuando el usuario cancelaba, `name` era `null`, y el código lanzaba `TypeError: Cannot read properties of null`. Comprobar primero `name === null`, en una condición de cortocircuito, evita el error, porque `||` omite el lado derecho si el izquierdo es verdadero.
-
-Para el número de asientos, reutiliza la función de validación y después realiza un cálculo con el número.
+Para calcular el precio de los asientos, verifica `typeof seats === "number"` antes de multiplicar:
 
 ```js
 const seats = askSeats();
@@ -132,32 +148,63 @@ if (typeof seats === "number") {
 }
 ```
 
-Si el usuario escribe `4`, el cuadro de diálogo muestra `Total: 50 EUR`. Si el usuario escribe `four`, la función devuelve `"not a number"` y el cuadro de diálogo muestra `Please try again: not a number`. La comprobación con `typeof` separa un número real de las palabras de error.
+Si alguien escribe `4`, el cuadro muestra `Total: 50 EUR`. Si escribe `"four"`, `askSeats()` devuelve `"not a number"` y se muestra `Please try again: not a number`.
 
-El equipo mantiene los cuadros de diálogo para esta herramienta interna y deja constancia en el wiki de que las páginas de clientes usan campos de formulario reales con scripts `defer`, porque los cuadros de diálogo bloquean toda la página y no pueden darse estilo.
+### Nota de diseño y trazado de cada acción de `prompt()`
 
-## Errores comunes
+Como `alert`, `confirm` y `prompt` congelan la pestaña del navegador y no se pueden estilizar ni automatizar fácilmente, los equipos modernos los reservan para prototipos rápidos. Observe que el orden de las comprobaciones en `if (name === null || name.trim() === "")` es decisivo: invertirlo fallaría al instante cuando el usuario pulsa Cancel.
 
-- **Tratar el resultado de `prompt` como un número.** Es una cadena. Convierta con `Number()`.
-- **Llamar a un método de cadena cuando el prompt fue cancelado.** El resultado es `null`. Compruebe primero `null`.
-- **Confundir vacío con cancelado.** `""` significa Aceptar sin nada escrito, `null` significa Cancelar.
-- **Usar los cuadros de diálogo en Node.js.** Son métodos del navegador y lanzan un `ReferenceError` en otros entornos.
-- **Esperar que `alert` devuelva algo útil.** Devuelve `undefined`.
-- **Usar cuadros de diálogo en una página pública.** Bloquean toda la página y no pueden tener estilo. Use un formulario.
+### Trazar paso a paso cada acción del usuario en `prompt()`
 
-## Enfoque del examen
+Para preguntas del examen, siga cada acción por separado:
 
-- Indique qué muestra cada cuadro de diálogo y qué devuelve: `undefined`, booleano, cadena o `null`.
-- Prediga el resultado de `prompt` para Aceptar con texto, Aceptar sin texto y Cancelar.
-- Convierta y valide la respuesta de un `prompt` antes de usarla en operaciones aritméticas.
-- Use el resultado de un `confirm` en una condición.
-- Sepa que los cuadros de diálogo son modales, bloqueantes y solo existen en el navegador.
+- **Escribir `"42"` y pulsar OK:** devuelve cadena `"42"` (`typeof` es `"string"`).
+- **Escribir `"   "` y pulsar OK:** devuelve `"   "`; `trim()` la vuelve `""` antes de `Number()`.
+- **Vaciar el campo y pulsar OK:** devuelve `""` (falsy, pero ni `null` ni `undefined`).
+- **Pulsar Cancel o Escape:** devuelve `null`; llamar a `.trim()` o leer `.length` lanza `TypeError`.
 
-## Resumen
+### Probar la lógica de los cuadros en Node.js
 
-- `alert(message)` muestra un mensaje con un botón de Aceptar y devuelve `undefined`.
-- `confirm(message)` devuelve `true` para Aceptar y `false` para Cancelar.
-- `prompt(message, default)` devuelve el texto escrito, `""` para Aceptar vacío y `null` para Cancelar.
-- El resultado de `prompt` es siempre texto, así que convierta los números con `Number()`.
-- Trate `null` antes de usar métodos de cadena.
-- Los cuadros de diálogo bloquean la página y solo existen en los navegadores.
+Separar la lógica de validación en una función pura que reciba una cadena hace posible probar todos esos casos en Node.js con `null`, `""`, `"   "`, `"abc"` y `"4"` sin simular objetos del navegador.
+
+
+### Probar la lógica de decisión en Node sin fingir que existen los cuadros
+
+El navegador proporciona `prompt()`, pero Node no. Mantenga pequeña la llamada dependiente del entorno y pase su resultado a una función pura que pueda probarse en el servidor o en una prueba unitaria. La función separa de forma intencionada la cancelación, el texto vacío, los números no válidos y las cantidades positivas válidas de asientos.
+
+```js
+function parseSeats(answer) {
+  if (answer === null) return { status: "cancelled" };
+  const text = answer.trim();
+  if (text === "") return { status: "empty" };
+  const seats = Number(text);
+  if (!Number.isInteger(seats) || seats <= 0) return { status: "invalid" };
+  return { status: "ok", seats };
+}
+for (const answer of [null, "", "   ", "abc", "4", "0"]) {
+  console.log(answer, parseSeats(answer));
+}
+```
+
+Los resultados esperados son `cancelled` al pulsar Cancel, `empty` tanto para una entrada vacía como para una entrada de espacios, `invalid` para `"abc"` y `"0"`, y `{ status: "ok", seats: 4 }` para `"4"`. Si se acepta el cuadro con el campo vacío, devuelve `""`, no `null`; Cancel devuelve `null`. El orden importa: llamar a `.trim()` antes de comprobar el valor nulo lanza `TypeError`. Aceptar solo enteros positivos es una regla del producto para este ejemplo de asientos, no una característica especial de `prompt()`. Si cero asientos tiene un significado válido en otra función, la condición de validación debe seguir esa política.
+
+Un adaptador pequeño del navegador puede llamar al cuadro y pasar su resultado: `const result = parseSeats(prompt("How many seats?"));`. En una página real, prefiera un formulario para que la persona pueda corregir la entrada sin cerrar repetidamente un cuadro bloqueante. Sin embargo, para una incidencia de compatibilidad, siga las tres API por separado: `alert()` devuelve `undefined`, `confirm()` devuelve un booleano y `prompt()` devuelve una cadena o `null`. No pruebe estos métodos del navegador en Node; pruebe allí la decisión pura de análisis y verifique manualmente el adaptador en un navegador. Esta separación permite probar rechazos reales sin inventar un objeto global `window`.
+
+:::warning Errores con cuadros de diálogo del navegador
+- **Asumir que `prompt()` devuelve un número si escriben dígitos.** Siempre devuelve cadena (o `null` al cancelar).
+- **Llamar a `answer.trim()` antes de comprobar `answer === null`.** Pulsar Cancel lanza `TypeError`.
+- **Confundir `""` con `null`.** OK vacío devuelve `""`; Cancel devuelve `null`.
+- **Llamar a estos cuadros en Node.js.** Lanza `ReferenceError` porque `window` no existe fuera del navegador.
+- **Guardar el retorno de `alert()`.** Siempre es `undefined`.
+:::
+
+:::exam-lens Qué evalúa JSE-3.2
+Espere preguntas sobre el valor exacto devuelto por `alert()` (`undefined`), `confirm()` (`true`/`false`) y `prompt()` (`string`, `""` o `null`), por qué las entradas numéricas requieren `Number()`, cómo el cortocircuito con `null` evita `TypeError`, y el hecho de que estos cuadros son bloqueantes y exclusivos del navegador.
+:::
+
+## Repaso rápido
+
+- `alert`, `confirm` y `prompt` pertenecen al objeto `window` del navegador y bloquean la ejecución hasta cerrarse.
+- `alert()` devuelve `undefined`; `confirm()` devuelve un booleano; `prompt()` devuelve una cadena (incluida `""`) o `null` al cancelar.
+- Compruebe siempre `=== null` antes de llamar métodos de cadena sobre el resultado de `prompt()`.
+- Convierta respuestas numéricas de `prompt()` con `Number()` y valide con `Number.isNaN()`.

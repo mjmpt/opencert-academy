@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
     title: "Functions (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["function declaration", "return"]
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function
     title: "function declaration (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["function"]
   - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters
     title: "Default parameters (MDN)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["default"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Code Review Ticket: Duplicated Pricing Logic Across Six Files
 Tomas notices that the booking code has the same lines in six places: calculate a price with a fee, format a name, check an email. Every change has to be made six times, and one place always gets forgotten. His lead says: "Put it in a function." A **function** is a named block of code that you write once and use as often as needed. It is the most important building block of the language, and a large part of the exam is about it.
+:::
 
-## What you need to know
+## Declaring, calling, and returning from functions
 
 ### Declaring a function
 
@@ -144,7 +144,7 @@ The output is `8`. This is not true for functions stored in variables, as the ne
 
 ### Arguments: values and references
 
-Primitive arguments are passed as **copies of the value**. Changing the parameter does not change the caller's variable. Objects and arrays are passed as **references** to the same object, so changing a property inside the function changes the caller's object too.
+Primitive arguments are passed as **copies of the value**. Changing the parameter does not change the caller's variable. An object or array argument also passes a value, but that value is a reference to the same object. Mutating the object inside the function changes what the caller sees.
 
 ```js
 function changeAll(n, list, obj) {
@@ -168,7 +168,11 @@ The output is `1 [ 'old', 'new' ] { done: true }`. The number stayed the same, w
 | Return value | After `return` | `price * quantity` |
 | Default value | After `=` in the parameter | `quantity = 1` |
 
-## How it works in practice
+:::predict Predict the output: `function show(x) { console.log(x * 2); } const out = show(5); console.log(out);`
+It prints `10` followed by `undefined`. `show()` logs `10` as a side effect, then ends without a `return` statement, so `out` receives `undefined`.
+:::
+
+## Walkthrough: Refactoring duplicated booking helpers
 
 Tomas turns the six repeated blocks into three small functions and calls them from everywhere.
 
@@ -215,28 +219,62 @@ console.log(b);
 
 The output is `8`, `undefined` and `8`. The first call printed `8` as a side effect and returned `undefined`, so `a` holds `undefined`. The second call returned `8`, and `b` holds it. The reviewer asks for the rule to go into the team guide: a function should either calculate and return, or act and return nothing, and the name should say which one.
 
-## Common pitfalls
+### Quick checklist for clean function signatures
 
+When extracting duplicated logic into a helper, keep three checks in mind: pass every required input as a parameter, assign sensible defaults for optional arguments so missing values never silently turn into `NaN`, and return a value instead of logging inside calculation helpers so callers can test and reuse the result easily.
+
+### Make the function contract visible at the call site
+
+A default parameter is used when its argument is omitted or explicitly `undefined`. It is not a general “empty value” fallback. Passing `null`, `0`, `false`, or an empty string keeps that value. This matters when an API distinguishes an omitted quantity from a quantity of zero, or when an optional label can intentionally be blank. A function should document which inputs are accepted rather than relying on a default to hide every malformed value.
+
+```js
+function seatLabel(quantity = 1) {
+  return `${typeof quantity}:${String(quantity)}`;
+}
+console.log(seatLabel());
+console.log(seatLabel(undefined));
+console.log(seatLabel(null));
+console.log(seatLabel(0));
+```
+
+The output is `number:1`, `number:1`, `object:null`, and `number:0`. `null` does not activate the default, and neither does zero. For a production price helper, validate that the quantity is a positive integer before calculating; otherwise a missing input might use the intended default while `null` or a negative number produces an unintended amount. Keep validation close to the function boundary so every caller follows the same rule.
+
+Object arguments need a similarly precise explanation. JavaScript passes every argument by value. For an object, the copied value is a reference to the same object. A function can mutate that shared object, so the caller sees a changed property. Reassigning the parameter only changes the local parameter binding; it does not replace the caller's variable. This distinction prevents a common review argument that “objects are passed by reference” without saying which operation is visible outside the function.
+
+```js
+function updateOrder(order) {
+  order.status = "paid";
+  order = { status: "cancelled" };
+}
+const order = { status: "pending" };
+updateOrder(order);
+console.log(order.status);
+```
+
+The output is `paid`. The property mutation affects the shared object. The later assignment points only the local parameter at a new object, so the caller still refers to the first one. If a helper should not change caller-owned data, return a new object and let the caller decide whether to use it. If mutation is the intended behavior, make it clear in the function name and tests.
+
+:::warning Common function pitfalls
 - **Printing instead of returning.** The caller then receives `undefined`. Use `return`.
 - **Forgetting the parentheses in a call.** `greet` is the function, and `greet()` is the call.
 - **Missing arguments.** The parameter is `undefined`, and arithmetic gives `NaN`. Use default values or check the input.
 - **Putting code after `return`.** It never runs.
 - **Starting the returned value on a new line.** `return` followed by a line break returns `undefined`.
 - **Changing an object argument by accident.** The caller's object changes too. Copy it first if you must not alter it.
+:::
 
-## Exam focus
-
+:::exam-lens What JSE-5.1 (functions) tests
 - Write and call a function, and tell parameters from arguments.
 - Predict the return value, including `undefined` when `return` is missing.
 - Know what happens with too few and too many arguments, and use default values.
 - Explain that a function declaration is hoisted.
 - Predict whether a caller's variable changes when a function modifies its parameter.
+:::
 
-## Summary
+## Quick recap
 
 - A function is declared with `function name(parameters) { ... }` and run by calling `name(arguments)`.
 - `return` ends the function and gives back a value. Without it the result is `undefined`.
 - Missing arguments are `undefined`, and extra arguments are ignored.
 - Default values fill in missing arguments.
 - Function declarations are hoisted and can be called before their line.
-- Primitives are passed by value, objects and arrays by reference.
+- Arguments are passed by value. For an object or array, that value is a reference to the shared object, so property mutation is visible to the caller but rebinding the parameter is not.

@@ -34,21 +34,17 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Feature Ticket: Group Split Calculator Shows Off-by-One Count and Infinity
+The booking site needs a bill-splitting calculator: compute a subtotal, add a service fee, divide the total across friends, determine whether seat counts are odd or even for table layout, and track page visits. On the first test run, two defects appear. First, a log message prints `Coming: 3` instead of `4` right after `friendsComing++`. Second, setting the group size to `0` prints `Infinity` instead of triggering an error. Fixing both requires exact knowledge of arithmetic, increment, and compound assignment operators.
+:::
 
-The booking site needs a small price calculator. Tomas must compute a subtotal, add a service fee, split the total between friends, decide whether the number of seats is odd or even for a seating plan, and keep a counter of page visits. Every one of these jobs is a plain arithmetic or assignment operation. The ticket looks easy, but the first test run shows that `friends++` gives an unexpected number in a message and that `total / 0` does not crash. To fix both, Tomas needs a precise picture of what each operator does.
+## Core arithmetic operators
 
-## What you need to know
-
-### Operators and operands
-
-An **operator** is a symbol that performs an operation. The values it works on are its **operands**. An operator with two operands, such as `a + b`, is **binary**. An operator with one operand, such as `-a`, is **unary**. An expression made of operators and operands produces a value.
-
-### The arithmetic operators
+An **operator** performs a computation on one or more values (**operands**). Unary operators act on one operand (`-x`, `+x`), while binary operators act on two (`a + b`).
 
 | Operator | Name | Example | Result |
 |---|---|---|---|
-| `+` | Addition (and string join) | `7 + 2` | `9` |
+| `+` | Addition (or string concatenation) | `7 + 2` | `9` |
 | `-` | Subtraction | `7-2` | `5` |
 | `*` | Multiplication | `7 * 2` | `14` |
 | `/` | Division | `7 / 2` | `3.5` |
@@ -65,15 +61,17 @@ console.log(10 % 3);
 console.log(-7 % 3);
 ```
 
-The output is `9`, `14`, `3.5`, `1`, `1024`, `1` and `-1`. Division always returns a decimal result when the numbers do not divide evenly, because JavaScript has no separate integer division. To get a whole-number result, round the result with `Math.floor()` (round down), `Math.ceil()` (round up), `Math.round()` (nearest) or `Math.trunc()` (cut off the decimals).
+Output: `9`, `14`, `3.5`, `1`, `1024`, `1`, and `-1`.
 
-The **remainder** operator `%` returns what is left after the division. Its sign follows the **first** operand, so `-7 % 3` is `-1`. The typical use is the even and odd test: `n % 2 === 0` is true for even numbers. It is also used to wrap a counter around, for example `index % 5` always lies between 0 and 4.
+JavaScript has no separate integer division operator; `7 / 2` always produces `3.5`. To obtain a whole number, round explicitly with `Math.floor()` (toward negative infinity), `Math.ceil()` (toward positive infinity), `Math.round()` (nearest integer), or `Math.trunc()` (drop fractional digits toward zero).
 
-The **exponentiation** operator `**` raises the left operand to the power of the right one. `2 ** 3` means 2 times 2 times 2. It groups from the right, so `2 ** 3 ** 2` is `2 ** 9`, which is `512`.
+The **remainder** operator (`%`) returns what remains after division, taking the **sign of the left operand** (`-7 % 3` is `-1`). Its two most common uses are parity checks (`n % 2 === 0` for even integers) and wrap-around indexing (`index % 5` stays in `0` through `4`).
 
-### Special results
+The **exponentiation** operator (`**`) is **right-associative**, so `2 ** 3 ** 2` groups as `2 ** (3 ** 2)` and evaluates to `512`, not `64`.
 
-Dividing by zero does not raise an error in JavaScript. It produces `Infinity` (or `-Infinity`), and `0 / 0` produces `NaN`. Arithmetic on a value that cannot be a number also gives `NaN`.
+## Division by zero and rounding behavior
+
+Unlike languages that throw an exception on division by zero, JavaScript follows IEEE 754 floating-point rules:
 
 ```js
 console.log(5 / 0);
@@ -85,18 +83,16 @@ console.log(Math.round(2.5));
 console.log(Math.trunc(-2.7));
 ```
 
-The output is `Infinity`, `-Infinity`, `NaN`, `NaN`, `3`, `3` and `-2`. If a result will be shown to a user, check it with `Number.isFinite()` first.
+Output: `Infinity`, `-Infinity`, `NaN`, `NaN`, `3`, `3`, and `-2`. Whenever a calculation divides by user input, guard against `0` beforehand or verify the result with `Number.isFinite()`.
 
-### Unary minus and plus
+Unary minus (`-x`) negates a value. Unary plus (`+x`) coerces its operand to a number (`+"5"` evaluates to `5`). Both bind more tightly than binary arithmetic operators.
 
-A unary minus changes the sign: `-x`. A unary plus converts its operand to a number: `+"5"` is `5`. Both bind more tightly than the binary operators.
+## Prefix versus postfix increment and decrement
 
-### Increment and decrement
+`++` adds `1` to a numeric variable and `--` subtracts `1`. Both forms mutate the variable, yet they return different values when used inside a larger expression:
 
-The operator `++` adds one to a variable, and `--` subtracts one. Each comes in two forms.
-
-- **Postfix** (`x++`): the expression returns the **old** value, then the variable changes.
-- **Prefix** (`++x`): the variable changes first, and the expression returns the **new** value.
+- **Postfix (`x++` / `x--`):** evaluates to the **old** value, then updates the variable.
+- **Prefix (`++x` / `--x`):** updates the variable first, then evaluates to the **new** value.
 
 ```js
 let a = 5;
@@ -107,13 +103,13 @@ const d = ++c;
 console.log(c, d);
 ```
 
-The output is `6 5` and `6 6`. After either form, the variable itself holds the new value. The difference matters only if you use the value of the expression. A line that just says `visits++;` behaves the same as `++visits;`. Because the difference is easy to misread, many teams use the operators only as separate statements.
+Output: `6 5` and `6 6`. When used as a standalone statement (`visits++;` or `++visits;`), both forms have identical effect. To keep code easy to review, avoid embedding `++` or `--` inside larger arithmetic expressions or log messages.
 
-### Assignment operators
+## Assignment and compound assignment operators
 
-The basic assignment `=` stores the value on the right in the variable on the left. It also returns the assigned value, and it groups from the right, so `a = b = 3` sets both. The **compound assignment** operators combine an operation with an assignment.
+The simple assignment operator (`=`) stores the right-hand value into the left-hand variable and evaluates to the assigned value. Assignment is right-associative (`a = b = 3` sets both variables to `3`). **Compound assignment operators** combine arithmetic with reassignment:
 
-| Operator | Same as | Example (start `x = 10`) | New `x` |
+| Operator | Equivalent | Example (starting `x = 10`) | Resulting `x` |
 |---|---|---|---|
 | `+=` | `x = x + 5` | `x += 5` | `15` |
 | `-=` | `x = x-5` | `x -= 5` | `5` |
@@ -122,11 +118,15 @@ The basic assignment `=` stores the value on the right in the variable on the le
 | `%=` | `x = x % 3` | `x %= 3` | `1` |
 | `**=` | `x = x ** 2` | `x **= 2` | `100` |
 
-The `+=` operator also joins strings: `message += " more"` appends text. A compound assignment cannot be used on a `const`, because it assigns.
+`+=` also appends strings (`label += " EUR"`). Compound assignment cannot target a `const` variable because it attempts reassignment and throws a `TypeError`.
 
-## How it works in practice
+:::predict Predict the output: `let n = 4; console.log(n++ + ++n, n);`
+It prints `10 6`. `n++` evaluates to `4` and increments `n` to `5`. Next, `++n` increments `n` to `6` and evaluates to `6`. Adding `4 + 6` produces `10`, and `n` ends at `6`.
+:::
 
-Tomas writes the calculator. The prices are held in whole cents so that no decimal errors appear, and the percentages are applied with integer maths.
+## Walkthrough: Building the bill-splitting calculator
+
+Tomas keeps prices in integer cents to avoid IEEE 754 decimal artifacts:
 
 ```js
 const subtotalCents = 4500;
@@ -139,13 +139,13 @@ const friends = 4;
 const shareCents = Math.ceil(totalCents / friends);
 console.log(shareCents);
 
-const leftoverCents = shareCents * friends-totalCents;
+const leftoverCents = shareCents * friends - totalCents;
 console.log(leftoverCents);
 ```
 
-The output is `4725`, `1182` and `3`. The service fee of 5 percent adds 225 cents. The total is divided by four and rounded up, so each friend pays 1182 cents, and the group pays three cents too much, which the code reports as `leftoverCents`. Multiplication and division in `subtotalCents * feePercent / 100` run from left to right and before the `+=`.
+Output: `4725`, `1182`, and `3`. Multiplication and division evaluate left to right before `+=` assigns. Rounding each share up guarantees the group covers the bill, reporting the extra `3` cents explicitly as `leftoverCents`.
 
-Next he adds the seating logic and the visit counter.
+Next, he implements the seating parity check and visit counter:
 
 ```js
 const seats = 7;
@@ -162,9 +162,9 @@ label += seats;
 console.log(label);
 ```
 
-The output is `odd`, `12` and `Seats: 7`. The `%` test shows that seven is odd, the counter reaches 12, and `+=` with a string joins the number as text.
+Output: `odd`, `12`, and `Seats: 7`.
 
-His first bug was this line, which he now understands.
+Finally, he reproduces and fixes the postfix bug from the ticket:
 
 ```js
 let friendsComing = 3;
@@ -172,30 +172,51 @@ console.log("Coming: " + friendsComing++);
 console.log("Now: " + friendsComing);
 ```
 
-The output is `Coming: 3` and `Now: 4`. The postfix form returned the old value inside the text. He changes the code so that the counter increases on its own line, and the message uses the final value. The calculator ships with a test that covers division by zero, because a group size of zero would otherwise produce `Infinity` on the page.
+Output: `Coming: 3`, then `Now: 4`. Moving `friendsComing++;` onto its own line before logging guarantees the displayed count reflects the updated guest list.
 
-## Common pitfalls
+### Code review check: guarding numeric edge cases
 
-- **Expecting integer division.** `7 / 2` is `3.5`. Use `Math.floor()` or `Math.trunc()` when you need a whole number.
-- **Reading `%` as a percentage.** It is the remainder. A percentage is `value * percent / 100`.
-- **Using `x++` inside a bigger expression without thinking.** It returns the old value. Use `++x` or a separate line.
-- **Forgetting that division by zero does not fail.** The result is `Infinity` or `NaN`, and it can flow into the page.
-- **Using `+=` on a string when you wanted a number.** `"5" += 1` style code makes text. Convert first.
-- **Assuming `-7 % 3` is positive.** The sign follows the left operand.
+In code reviews of calculator modules, Tomas watches for two extra edge cases. First, `Math.trunc(-2.7)` returns `-2`, whereas `Math.floor(-2.7)` returns `-3`; choosing the wrong rounding function flips totals for refunds or credits. Second, checking `if (friends <= 0)` before dividing prevents `Infinity` or `NaN` from leaking into invoice emails or database columns.
 
-## Exam focus
+When a calculator stores intermediate subtotals using `let` and updates them via `+=` or `*=`, double-check the initial value type. Starting with `let total = "";` instead of `let total = 0;` turns every subsequent `+=` into string concatenation, silently turning `10` plus `5` into `"105"` with no runtime exception.
 
-- Compute results of arithmetic expressions, including `%`, `**` and division by zero.
-- Tell prefix from postfix and predict both the variable and the expression value.
-- Expand compound assignments such as `+=` and `*=`.
-- Know the results `Infinity`, `-Infinity` and `NaN`.
-- Use `%` for even and odd tests.
 
-## Summary
+### Review ticket: make the split auditable before sending it
 
-- Arithmetic operators are `+`, `-`, `*`, `/`, `%` and `**`. Division gives decimals, and `%` gives a remainder.
-- Dividing by zero gives `Infinity`, and `0 / 0` gives `NaN`.
-- `x++` returns the old value, `++x` returns the new one, and both change the variable.
-- Compound assignments such as `+=` combine an operation and an assignment.
-- `**` groups from the right, and `+=` also joins strings.
-- Round with `Math.floor`, `Math.ceil`, `Math.round` or `Math.trunc` for whole numbers.
+The support ticket says that the total is correct, but the per-person amount is one cent too high and the page sometimes prints `Infinity`. Trace the calculation with named intermediate values instead of compressing it into one expression. First decide what the product promises: here, every person pays a whole number of cents and the final remainder is reported, not silently discarded. Then guard invalid group sizes before division.
+
+```js
+function splitBill(subtotalCents, feePercent, friends) {
+  if (!Number.isInteger(friends) || friends <= 0) return null;
+  const feeCents = Math.round(subtotalCents * feePercent / 100);
+  const totalCents = subtotalCents + feeCents;
+  const shareCents = Math.ceil(totalCents / friends);
+  return { totalCents, shareCents, extraCents: shareCents * friends - totalCents };
+}
+console.log(splitBill(4500, 5, 4));
+console.log(splitBill(4500, 5, 0));
+```
+
+The first call accepts the ticket and produces `{ totalCents: 4725, shareCents: 1182, extraCents: 3 }`; the second rejects a zero-person split with `null`, before division can produce `Infinity`. The explicit rounding of the fee is a business decision because a percentage can yield fractional cents. `Math.round`, `Math.floor`, `Math.ceil`, and `Math.trunc` differ around negative values, so a refund path needs its own stated rule and tests.
+
+When reviewing compound assignments, check both the starting type and the mutation point. `totalCents += feeCents` is readable if both operands are numbers and the variable is intentionally mutable. `const totalCents = ...` is safer when the total should not change later. Do not hide a state change inside a message such as `"Coming: " + friendsComing++`; the expression displays the old count. A clean patch increments on its own line, then logs the new state. Finally, test accepted cases such as four friends and rejected cases such as zero, a negative count, and a fractional count. This catches the boundary defect that a normal happy-path calculation misses.
+
+:::warning Arithmetic operator pitfalls
+- **Assuming `7 / 2` returns `3`.** Division in JavaScript always yields floating-point results (`3.5`). Use `Math.floor()` or `Math.trunc()` when you need an integer.
+- **Confusing `%` with percentage.** `%` computes remainder, not percent. Compute percentage as `value * percent / 100`.
+- **Expecting division by zero to crash.** It yields `Infinity`, `-Infinity`, or `NaN`. Validate divisors explicitly.
+- **Mixing `x++` into log statements or expressions.** Postfix returns the old value before incrementing.
+- **Forgetting right associativity of `**`.** `2 ** 3 ** 2` equals `512`, not `64`.
+:::
+
+:::exam-lens What JSE-3.1 (arithmetic and assignment) tests
+Expect expression-tracing questions covering remainder sign (`-7 % 3`), right-associative exponentiation (`**`), postfix versus prefix `++`/`--` return values, compound assignment expansions (`+=`, `%=`, `**=`), and IEEE 754 division-by-zero outputs (`Infinity`, `-Infinity`, `NaN`).
+:::
+
+## Quick recap
+
+- Core arithmetic operators are `+`, `-`, `*`, `/`, `%`, and `**`.
+- Division by zero returns `Infinity` or `-Infinity`; `0 / 0` returns `NaN`.
+- `x++` returns the old value and updates `x`; `++x` updates `x` first and returns the new value.
+- `%` preserves the sign of the left operand; `**` groups right to left.
+- Compound assignments (`+=`, `-=`, `*=`, `/=`, `%=`, `**=`) cannot modify `const` bindings.

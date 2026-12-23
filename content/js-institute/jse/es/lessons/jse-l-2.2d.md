@@ -1,20 +1,38 @@
 ---
 id: jse-l-2.2d
 exam: jse
+exam_version: "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)"
+objective_ids: [jse-2.2]
 lang: es
 title: "Objetos"
 summary: "Literales de objeto, propiedades, acceso con punto y con corchetes, añadir, cambiar y eliminar propiedades, métodos, el operador in, Object.keys y los objetos como referencias."
+origin: ai-draft
+sources:
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+    title: "Object (MDN)"
+    checked: 2026-12-06
+    expect: ["properties", "key"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys
+    title: "Object.keys() (MDN)"
+    checked: 2026-12-06
+    expect: ["Object.keys"]
+  - url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types
+    title: "Grammar and types (MDN)"
+    checked: 2026-12-06
+    expect: ["typeof", "undefined"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Tarea: registro de perfil de cliente y mutación accidental entre pantallas
+Tomas debe guardar cuatro datos de cada cliente del sitio de reservas: nombre, correo electrónico, edad y estado de suscripción al boletín. Pasar cuatro variables sueltas entre funciones ya causó un error cuando dos argumentos llegaron intercambiados. Su líder le indica agruparlos en un literal de objeto. Poco después aparece otra incidencia: editar el plan en la ventana de actualización cambia también la pantalla principal del perfil.
+:::
 
-Tomas tiene que guardar un cliente para el sitio de reservas: un nombre, una dirección de correo electrónico, una edad y si el cliente tiene suscripción al boletín. Son cuatro datos que pertenecen juntos. Cuatro variables separadas funcionarían, pero pasarlas de un lado a otro y mantenerlas sincronizadas resulta complicado. Su jefe le dice: "Use un objeto." Esta lección explica cómo un objeto agrupa datos, cómo leerlos y cambiarlos, y qué debe vigilar.
+## Literales de objeto y propiedades clave-valor
 
-## Lo que necesita saber
-
-### Qué es un objeto
-
-Un **objeto** es una colección de **propiedades**. Cada propiedad tiene una **clave** (un nombre) y un **valor**. Se crea un objeto con un **literal de objeto**: llaves con pares `key: value` separados por comas.
+Un **objeto** es una colección no ordenada de **propiedades**, donde cada propiedad asigna una **clave** (cadena o símbolo) a un **valor** de cualquier tipo: primitivos, arreglos, objetos anidados o funciones. La forma más habitual de crear un objeto es un **literal de objeto** entre llaves:
 
 ```js
 const customer = {
@@ -27,14 +45,14 @@ console.log(customer);
 console.log(typeof customer);
 ```
 
-La salida es `{ name: 'Ada', email: 'ada@example.com', age: 36, subscribed: true }` y después `object`. Las claves son cadenas de texto (o símbolos), y los valores pueden ser de cualquier tipo, incluidos arrays y otros objetos.
+Salida: `{ name: 'Ada', email: 'ada@example.com', age: 36, subscribed: true }` y después `object`.
 
-### Leer propiedades
+## Notación de punto frente a notación de corchetes
 
-Hay dos formas de leer una propiedad.
+JavaScript ofrece dos formas de leer o escribir una propiedad:
 
-- **Notación de punto**: `customer.name`. Úsela cuando conozca la clave y sea un identificador válido.
-- **Notación de corchetes**: `customer["name"]`. Úsela cuando la clave esté en una variable o contenga caracteres como espacios o guiones.
+- **Notación de punto** (`customer.name`): concisa y preferida cuando la clave es un identificador válido y conocido.
+- **Notación de corchetes** (`customer["home city"]` o `customer[field]`): obligatoria cuando la clave contiene espacios, guiones, empieza por dígito o está almacenada en una variable.
 
 ```js
 const customer = { name: "Ada", "home city": "London" };
@@ -45,11 +63,11 @@ console.log(customer["home city"]);
 console.log(customer.phone);
 ```
 
-La salida es `Ada`, `Ada`, `London` y `undefined`. Leer una clave que no existe devuelve `undefined`, no un error.
+Salida: `Ada`, `Ada`, `London` y `undefined`. Leer una propiedad inexistente devuelve `undefined` en lugar de lanzar error.
 
-### Cambiar, añadir y eliminar
+## Añadir, actualizar, eliminar e inspeccionar propiedades
 
-Asigne un valor a una propiedad para cambiarla. Asigne a una clave nueva para añadirla. El operador `delete` elimina una propiedad.
+Los objetos son mutables incluso cuando se declaran con `const`, porque `const` bloquea solo el enlace de la variable, no las propiedades internas del objeto. Asigne a una clave existente para actualizarla, asigne a una clave nueva para crearla y use el operador `delete` para eliminarla:
 
 ```js
 const customer = { name: "Ada", age: 36 };
@@ -59,11 +77,9 @@ delete customer.name;
 console.log(customer);
 ```
 
-La salida es `{ age: 37, country: 'UK' }`. Esto funciona incluso cuando el objeto se declaró con `const`, porque `const` solo impide asignar otro valor a `customer` en sí.
+Salida: `{ age: 37, country: 'UK' }`.
 
-### Comprobar y listar claves
-
-El operador `in` indica si existe una clave. Devuelve `true` aunque el valor sea `undefined`, lo que distingue entre "ausente" y "presente pero vacía". `Object.keys(obj)` devuelve un array con los nombres de las claves propias del objeto, y `Object.values(obj)` devuelve un array con sus valores.
+Para comprobar si una clave existe sin confundir "ausente" con "presente con valor `undefined`", utilice el operador `in`. Para listar claves o valores propios enumerables como arreglos, use `Object.keys()` y `Object.values()`:
 
 ```js
 const customer = { name: "Ada", phone: undefined };
@@ -74,11 +90,20 @@ console.log(Object.keys(customer));
 console.log(Object.values(customer));
 ```
 
-La salida es `true`, `true`, `false`, `[ 'name', 'phone' ]` y `[ 'Ada', undefined ]`.
+Salida: `true`, `true`, `false`, `[ 'name', 'phone' ]` y `[ 'Ada', undefined ]`.
 
-### Métodos
+| Tarea | Sintaxis | Comportamiento |
+|---|---|---|
+| Leer clave conocida | `obj.key` | Valor o `undefined` |
+| Leer clave dinámica o con espacios | `obj[keyVar]` / `obj["a b"]` | Evalúa la expresión entre corchetes |
+| Añadir o actualizar propiedad | `obj.key = value` | Muta el objeto en el sitio |
+| Eliminar propiedad | `delete obj.key` | Elimina la clave del objeto |
+| Probar existencia de clave | `"key" in obj` | `true` incluso si el valor es `undefined` |
+| Listar claves propias | `Object.keys(obj)` | Devuelve un arreglo de cadenas |
 
-Una propiedad cuyo valor es una función se llama **método**. Puede usar la palabra clave `this` para leer otras propiedades del mismo objeto cuando se llama con notación de punto.
+## Métodos, `this` y estructuras anidadas
+
+Una propiedad cuyo valor es una función se denomina **método**. Cuando se invoca mediante notación de punto (`customer.greet()`), `this` dentro de un método regular hace referencia al objeto anterior al punto:
 
 ```js
 const customer = {
@@ -90,11 +115,9 @@ const customer = {
 console.log(customer.greet());
 ```
 
-La salida es `Hello, Ada`. Ya ha usado métodos en valores integrados, por ejemplo `"abc".toUpperCase()` y `cart.push("pen")`.
+Salida: `Hello, Ada`.
 
-### Objetos anidados y arrays
-
-Los valores pueden ser objetos o arrays. Encadene los accesos para llegar a un valor profundo.
+Los objetos suelen anidar otros objetos y arreglos. Encadene accesos con punto y corchetes para llegar a valores internos:
 
 ```js
 const order = {
@@ -107,11 +130,11 @@ console.log(order.items[1]);
 console.log(order.items.length);
 ```
 
-La salida es `Ada`, `book` y `2`. Si un objeto en medio de la cadena es `undefined`, el siguiente acceso lanza un `TypeError`, por ejemplo `order.payment.method` cuando falta `payment`. El encadenamiento opcional, `order.payment?.method`, se detiene y devuelve `undefined` en su lugar.
+Salida: `Ada`, `book` y `2`. Intentar leer `order.payment.method` cuando `order.payment` es `undefined` lanza un `TypeError`. Use encadenamiento opcional (`order.payment?.method`) para detenerse y devolver `undefined` de forma segura.
 
-### Los objetos se comparten por referencia
+## Los objetos se pasan y comparan por referencia
 
-Al igual que los arrays, los objetos se almacenan por referencia. Asignar un objeto a otra variable no lo copia, y comparar dos objetos con `===` compara su identidad.
+Al igual que los arreglos, los objetos se asignan **por referencia**. Escribir `const b = a` crea un segundo alias que apunta exactamente al mismo objeto. Comparar dos literales de objeto distintos con `===` devuelve `false` incluso si sus claves y valores coinciden:
 
 ```js
 const a = { n: 1 };
@@ -121,19 +144,15 @@ console.log(a.n);
 console.log(a === { n: 2 });
 ```
 
-La salida es `2` y `false`. Para hacer una copia superficial, use la sintaxis de propagación (spread) para copiar las propiedades en un objeto nuevo: `const c = { ...a };`.
+Salida: `2` y `false`. Para crear una **copia superficial** cuando una ventana o asistente necesite editar campos de forma independiente, use propagación (spread): `const copy = { ...original };`. Recuerde que la copia superficial duplica solo las propiedades de primer nivel; los objetos anidados siguen compartiéndose por referencia.
 
-|| Tarea | Sintaxis | Resultado |
-||---|---|---|
-|| Leer | `obj.key` o `obj["key"]` | El valor, o `undefined` |
-|| Añadir o cambiar | `obj.key = value` | La propiedad queda asignada |
-|| Eliminar | `delete obj.key` | La propiedad desaparece |
-|| Comprobar una clave | `"key" in obj` | `true` o `false` |
-|| Listar claves | `Object.keys(obj)` | Array de cadenas de texto |
+:::predict Prediga la salida: `const user = { name: "Ada" }; const key = "name"; console.log(user.key, user[key]);`
+Imprime `undefined Ada`. La notación de punto `user.key` busca una propiedad llamada literalmente `"key"`, que no existe. La notación de corchetes `user[key]` evalúa la variable `key` a `"name"` y devuelve `"Ada"`.
+:::
 
-## Cómo funciona en la práctica
+## Recorrido práctico: resolver ambas incidencias del perfil
 
-Tomas guarda el cliente del ticket, añade una función que genera una etiqueta corta y añade una lectura segura para un campo que falta.
+Primero, Tomas construye el registro de cliente con un método de formato y actualiza sus propiedades:
 
 ```js
 const customer = {
@@ -154,9 +173,9 @@ console.log(customer.phone);
 console.log(Object.keys(customer).length);
 ```
 
-La salida es `Ada <ada@example.com>`, `basic`, `undefined` y `6`. Hay seis claves: `name`, `email`, `age`, `subscribed`, `label` y `plan`.
+Salida: `Ada <ada@example.com>`, `basic`, `undefined` y `6`. Las seis claves propias son `name`, `email`, `age`, `subscribed`, `label` y `plan`.
 
-Después escribe un bucle sobre las claves del objeto para generar una línea de depuración para el equipo de soporte.
+Después genera un resumen de diagnóstico para soporte utilizando `Object.keys()` y acceso por corchetes:
 
 ```js
 const customer = { name: "Ada", age: 36, plan: "basic" };
@@ -167,9 +186,9 @@ for (const key of Object.keys(customer)) {
 console.log(parts.join(", "));
 ```
 
-La salida es `name=Ada, age=36, plan=basic`. Usa notación de corchetes porque la clave está guardada en la variable `key`. La notación de punto buscaría una propiedad llamada literalmente `key`.
+Salida: `name=Ada, age=36, plan=basic`.
 
-Por último, corrige un error en el que dos pantallas modificaban el mismo cliente sin querer. Ambas recibían el mismo objeto. La solución es dar a la segunda pantalla una copia.
+Finalmente, corrige la mutación entre pantallas pasando una copia superficial a la ventana de actualización en vez del objeto activo:
 
 ```js
 const original = { name: "Ada", plan: "basic" };
@@ -179,30 +198,30 @@ console.log(original.plan);
 console.log(copy.plan);
 ```
 
-La salida es `basic` y `premium`. La copia es independiente, así que la segunda pantalla ya no puede afectar a la primera. La copia con propagación es superficial: los objetos anidados dentro siguen compartidos.
+Salida: `basic` y `premium`. Cancelar la ventana ahora deja intacto a `original` hasta que el usuario confirme los cambios.
 
-## Errores comunes
+### Revisión de código: mayúsculas en claves, ramas anidadas y `delete`
 
-- **Usar notación de punto con una variable.** `obj.key` busca una propiedad llamada `key`. Use `obj[key]` cuando el nombre esté en una variable.
-- **Leer una propiedad profunda de un objeto que falta.** `a.b.c` lanza un `TypeError` si `a.b` es `undefined`. Compruébelo antes, o use `?.`.
-- **Suponer que `const` congela el objeto.** Las propiedades aún pueden cambiar.
-- **Comparar objetos con `===`.** Dos objetos con el mismo contenido no son iguales. Compare sus propiedades.
-- **Copiar con `=`.** Crea un segundo nombre para el mismo objeto. Use propagación o copie de forma deliberada.
-- **Escribir la clave con mayúsculas distintas.** `Name` y `name` son claves diferentes. La incorrecta se lee como `undefined`.
+Otros tres errores de objetos aparecen con frecuencia en revisiones iniciales. Primero, las claves distinguen mayúsculas y minúsculas: `customer.Name` devuelve `undefined` cuando la clave almacenada es `name`. Segundo, la copia con spread (`{ ...order }`) solo copia propiedades de primer nivel: editar `order.address.city` en la copia cambia también `original.address.city`.
 
-## Enfoque del examen
+Tercero, observe la diferencia entre `obj.key !== undefined` y `"key" in obj`. Si un registro almacena `{ phone: undefined }`, `"phone" in customer` devuelve `true` y `Object.keys(customer)` incluye `"phone"`, mientras que `customer.phone === undefined` no distingue entre una clave ausente y una presente con valor `undefined`. Finalmente, `delete` elimina la clave por completo (reduciendo `Object.keys()` y haciendo que `in` sea `false`), mientras que asignar `obj.key = undefined` conserva la clave.
 
-- Escriba y lea literales de objeto, con notación de punto y de corchetes.
-- Añada, cambie y elimine propiedades, y prediga el resultado.
-- Use `in` y `Object.keys()` para inspeccionar claves.
-- Prediga qué ocurre cuando dos nombres se refieren al mismo objeto.
-- Sepa que una propiedad que falta es `undefined`.
+:::warning Errores comunes con objetos
+- **Usar notación de punto con una clave en variable.** `obj.key` busca la clave literal `"key"`. Use siempre `obj[key]`.
+- **Acceder a propiedades profundas de un objeto ausente.** `order.payment.method` lanza un `TypeError` si falta `payment`. Proteja con `if` o encadenamiento opcional `?.`.
+- **Suponer que `const` hace inmutable un objeto.** Las propiedades aún pueden añadirse, modificarse o eliminarse.
+- **Comparar objetos con `===`.** Dos objetos distintos con propiedades idénticas nunca son estrictamente iguales.
+- **Asignar `const copy = original`.** Eso crea un alias de referencia, no un clon. Use `{ ...original }` para una copia superficial.
+:::
 
-## Resumen
+:::exam-lens Qué evalúa JSE-2.2 (objetos)
+Espere preguntas sobre notación de punto frente a corchetes (claves dinámicas y con espacios), añadir/modificar/eliminar propiedades en un objeto `const`, diferenciar `"key" in obj` de `obj.key !== undefined`, salida de `Object.keys()`, `this` dentro de métodos, y alias frente a copia superficial.
+:::
 
-- Un objeto agrupa propiedades como pares `key: value` dentro de llaves.
-- Lea con `obj.key` o `obj["key"]`. Una clave que falta da `undefined`.
-- Asigne un valor para añadir o cambiar una propiedad, y use `delete` para eliminarla.
-- `in` comprueba si existe una clave, y `Object.keys()` lista las claves.
-- Una función guardada en una propiedad es un método y puede usar `this`.
-- Los objetos se comparten por referencia. La propagación crea una copia superficial.
+## Repaso rápido
+
+- Los literales de objeto almacenan pares `key: value` entre llaves `{ ... }`.
+- Use punto (`obj.prop`) para claves identificadoras conocidas y corchetes (`obj[varName]`) para claves dinámicas o especiales.
+- Leer una propiedad ausente devuelve `undefined`; leer una propiedad de `undefined` lanza `TypeError`.
+- `"key" in obj` comprueba existencia incluso si el valor es `undefined`; `Object.keys(obj)` devuelve un arreglo con las claves propias.
+- Los objetos se comparten por referencia; `{ ...obj }` crea una copia superficial.
