@@ -1,0 +1,20 @@
+id: dp900-q-0048
+exam: dp-900
+lang: it
+scenario: In Microsoft Fabric Real-Time Intelligence, gli ingegneri devono interrogare in modo interattivo log di streaming ad alto volume ed eventi di serie temporali con Kusto Query Language (KQL), quindi attivare avvisi automatici quando vengono superate determinate soglie.
+question: Quale coppia di funzionalità di Fabric Real-Time Intelligence gestisce le query KQL e le azioni di avviso in tempo reale?
+options:
+- id: a
+  text: Azure Files per archiviare KQL e Queues per i dashboard.
+- id: b
+  text: Il livello Cold di OneLake per i log e tabelle pivot di Excel per gli avvisi.
+- id: c
+  text: SQL Server Agent per i log KQL e condivisioni SMB per i trigger.
+- id: d
+  text: Eventhouse per l’analisi KQL e Activator per le regole di avviso.
+explanation:
+  correct: In Fabric Real-Time Intelligence, Eventhouse archivia e interroga eventi in streaming tramite KQL o T-SQL. Activator monitora le condizioni e attiva avvisi e flussi di lavoro automatici.
+  wrong:
+    a: Azure Files e Queues sono servizi Azure Storage, non strumenti di analisi o avviso di Fabric Real-Time Intelligence.
+    b: L’archiviazione di oggetti Cold e i fogli di calcolo manuali non eseguono query KQL in tempo reale né trigger automatici sugli eventi.
+    c: SQL Server Agent pianifica job di SQL Server e le condivisioni SMB contengono file. Nessuno dei due esegue regole KQL di Fabric.

@@ -1,0 +1,20 @@
+id: dp900-q-0039
+exam: dp-900
+lang: id
+scenario: Pengembang IoT telah melampaui kemampuan Azure Table Storage awal karena aplikasi kini memerlukan distribusi global, indeks sekunder otomatis, dan mode serverless berbasis konsumsi sambil tetap menggunakan Azure Tables SDK terpadu.
+question: Jalur peningkatan layanan mana yang mempertahankan kompatibilitas SDK sekaligus menambahkan distribusi global dan indeks sekunder otomatis?
+options:
+- id: a
+  text: Pindahkan entitas tabel ke berbagi SMB Azure Files.
+- id: b
+  text: Ubah baris tabel menjadi blob Archive offline.
+- id: c
+  text: Migrasikan ke Azure Cosmos DB for Table.
+- id: d
+  text: Ganti akun penyimpanan dengan Azure Event Hubs.
+explanation:
+  correct: Azure Cosmos DB for Table menggunakan Azure Tables SDK terpadu yang sama dengan Azure Table Storage dan menambahkan distribusi global, ketersediaan lebih tinggi, indeks sekunder otomatis, dan mode serverless.
+  wrong:
+    a: Azure Files menyediakan berbagi berkas yang dapat dipasang, bukan database NoSQL yang kompatibel dengan Azure Tables SDK.
+    b: Blob Archive merupakan penyimpanan objek offline dan tidak dapat melayani kueri kunci-atribut terindeks.
+    d: Azure Event Hubs menerima aliran peristiwa waktu nyata, bukan menyimpan entitas tabel kunci-atribut yang dapat dikueri.

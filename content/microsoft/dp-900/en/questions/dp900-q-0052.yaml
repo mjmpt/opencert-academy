@@ -1,0 +1,31 @@
+id: dp900-q-0052
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A finance controller asks for a single Power BI chart showing how monthly revenue moved over the past 24 months so leadership can spot seasonal peaks and continuous trends."
+question: "Which Power BI visual best emphasizes continuous trends over time?"
+options:
+  - { id: a, text: "A funnel chart showing sequential pipeline stages." }
+  - { id: b, text: "A treemap showing nested hierarchical rectangles." }
+  - { id: c, text: "A line chart plotting values across continuous time." }
+  - { id: d, text: "A slicer providing interactive page filter buttons." }
+answer: [c]
+explanation:
+  correct: "Line charts emphasize the overall shape of values over time and work best with continuous data to highlight trends and seasonal patterns."
+  wrong:
+    a: "Funnel charts display sequential stages in a process such as sales conversion pipelines, not 24-month continuous trends."
+    b: "Treemaps show hierarchical proportions as nested rectangles rather than a continuous time axis."
+    d: "Slicers provide on-canvas filtering controls rather than plotting revenue over time."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview
+    title: "Visualizations overview in Power BI (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Line charts", "overall shape of values over time"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

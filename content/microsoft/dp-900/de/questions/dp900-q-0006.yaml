@@ -1,0 +1,32 @@
+id: dp900-q-0006
+exam: dp-900
+lang: de
+scenario: >
+  Ein Analytics Engineer möchte Terabytes kuratierter historischer Verkaufsdaten in
+  Microsoft Fabric speichern. BI-Tools sollen nur benötigte Spalten lesen und eine
+  starke Komprimierung erreichen.
+question: Welches zugrunde liegende Speicherformat ermöglicht die spaltenweise Komprimierung in Fabric Data Warehouse und Delta-Tabellen eines Lakehouse?
+options:
+  - id: a
+    text: Parquet-Dateien, die mit einem Delta-Transaktionsprotokoll verwaltet werden.
+  - id: b
+    text: Unkomprimierte Klartextprotokolle, die durch Leerzeichen getrennt sind.
+  - id: c
+    text: Zeilenorientierte Textdateien mit Trennzeichen und wiederholten Kopfzeilen.
+  - id: d
+    text: Eingebettete binäre Bilddateien, die nach Dateinamenspräfix indiziert sind.
+explanation:
+  correct: >
+    Delta-Tabellen speichern Daten in Parquet-Dateien mit einem dateibasierten
+    Transaktionsprotokoll. Parquet ist spaltenorientiert und für analytische Lesevorgänge
+    sowie Komprimierung optimiert.
+  wrong:
+    b: >
+      Klartextprotokolle mit Leerzeichentrennung bieten weder Komprimierung noch
+      Spaltenauswahl oder Transaktionsmetadaten.
+    c: >
+      Textdateien mit Trennzeichen speichern Daten zeilenweise und bieten keine integrierte
+      spaltenweise Komprimierung oder ACID-Transaktionsprotokolle.
+    d: >
+      Binäre Bilddateien lassen sich nicht effizient als strukturierte analytische Spalten
+      abfragen.

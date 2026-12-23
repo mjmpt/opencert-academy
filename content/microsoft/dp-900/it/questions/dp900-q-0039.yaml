@@ -1,0 +1,20 @@
+id: dp900-q-0039
+exam: dp-900
+lang: it
+scenario: 'Uno sviluppatore IoT ha superato Azure Table Storage originale: l’applicazione ora richiede distribuzione globale, indici secondari automatici e una modalità serverless basata sul consumo, mantenendo l’SDK unificato di Azure Tables.'
+question: Quale percorso di aggiornamento mantiene la compatibilità dell’SDK e aggiunge distribuzione globale e indici secondari automatici?
+options:
+- id: a
+  text: Spostare le entità delle tabelle in condivisioni SMB di Azure Files.
+- id: b
+  text: Convertire le righe delle tabelle in blob Archive offline.
+- id: c
+  text: Eseguire la migrazione ad Azure Cosmos DB for Table.
+- id: d
+  text: Sostituire gli account di archiviazione con Azure Event Hubs.
+explanation:
+  correct: Azure Cosmos DB for Table condivide l’SDK unificato di Azure Tables con Azure Table Storage e aggiunge distribuzione globale, disponibilità più elevata, indici secondari automatici e modalità serverless.
+  wrong:
+    a: Azure Files offre condivisioni di file montabili, non un database NoSQL compatibile con l’SDK di Azure Tables.
+    b: I blob Archive sono oggetti offline e non possono servire query indicizzate su chiavi e attributi.
+    d: Azure Event Hubs acquisisce flussi di eventi in tempo reale, non archivia entità di tabella interrogabili basate su chiavi e attributi.

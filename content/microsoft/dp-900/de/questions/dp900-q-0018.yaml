@@ -1,0 +1,30 @@
+id: dp900-q-0018
+exam: dp-900
+lang: de
+scenario: >
+  Eine Marketingleiterin benötigt einen interaktiven Power BI-Bericht, der die
+  Kundenabwanderung nach Abonnementstufe vergleicht. Der Bericht soll klare Filter und
+  Diagramme enthalten und auf einem kuratierten Warehouse basieren.
+question: Welche Datenrolle passt am besten dazu, diese kuratierten Daten in visuelle Berichte und Erkenntnisse umzuwandeln?
+options:
+  - id: a
+    text: Datenanalyst, der Kennzahlen modelliert und interaktive Visualisierungen erstellt.
+  - id: b
+    text: Data Engineer, der virtuelle Netzwerke für Erfassungsknoten bereitstellt.
+  - id: c
+    text: Datenbankadministrator, der eine Wiederherstellung zu einem bestimmten Zeitpunkt testet.
+  - id: d
+    text: Speicheradministrator, der Aufbewahrungsfristen für die Archivzugriffsebene festlegt.
+explanation:
+  correct: >
+    Datenanalysten untersuchen, modellieren und visualisieren kuratierte Daten, um
+    Geschäftsfragen mit Berichten und Dashboards zu beantworten.
+  wrong:
+    b: >
+      Netzwerkkonfiguration für die Erfassungsinfrastruktur gehört zu Data Engineering
+      und Cloudplattformbetrieb, nicht zur Berichtserstellung.
+    c: >
+      Wiederherstellungstests sind eine betriebliche Aufgabe der Datenbankadministration.
+    d: >
+      Speicherzugriffsebenen verwalten Aufbewahrungskosten und nicht interaktive
+      Abwanderungsberichte.

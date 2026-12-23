@@ -1,0 +1,16 @@
+id: dp900-q-0031
+exam: dp-900
+lang: ar
+scenario: "يشغل فريق هندسي هجين محطات عمل Windows وLinux وmacOS يجب أن تثبت مجلدا مشتركا واحدا في الوقت نفسه، مع إبقاء ذاكرة تخزين مؤقت على Windows Server محلي متزامنة مع السحابة."
+question: "أي خدمة تخزين في Azure توفر أنظمة الملفات المشتركة المدارة هذه؟"
+options:
+  - { id: a, text: "Azure Table Storage مع كيانات بلا مخطط." }
+  - { id: b, text: "Azure Files مع SMB وAzure File Sync." }
+  - { id: c, text: "Azure Blob Storage مضبوط على مستوى Archive." }
+  - { id: d, text: "Azure Cosmos DB باستخدام واجهة Apache Gremlin." }
+explanation:
+  correct: "توفر Azure Files مشاركات ملفات سحابية مدارة بالكامل، ويمكن الوصول إليها بالتزامن عبر SMB على Windows وLinux وmacOS أو عبر NFS، كما تتكامل مع Azure File Sync للتخزين المؤقت الهجين."
+  wrong:
+    a: "تخزن Azure Table Storage كيانات NoSQL، لا مجلدات ملفات مشتركة قابلة للتثبيت."
+    c: "تعد كائنات blob على مستوى Archive تخزينا غير متصل للكائنات ولا يمكن تثبيتها مباشرة كمشاركات ملفات لنظام التشغيل يستخدمها عدة عملاء بالتزامن."
+    d: "تعد Azure Cosmos DB for Apache Gremlin خدمة قاعدة بيانات رسوم بيانية، وليست خدمة مشاركة ملفات."

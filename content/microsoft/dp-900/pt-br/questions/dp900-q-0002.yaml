@@ -1,0 +1,16 @@
+id: dp900-q-0002
+exam: dp-900
+lang: pt-br
+scenario: "Uma API de entregas retorna cargas JSON. Alguns pacotes incluem declarações alfandegárias opcionais e listas aninhadas de eventos de rastreamento, mas outros não têm esses campos."
+question: "Como a equipe de dados deve classificar essas cargas JSON?"
+options:
+  - { id: a, text: "Cargas binárias não estruturadas sem tags de metadados." }
+  - { id: b, text: "Linhas relacionais normalizadas com chaves estrangeiras fixas." }
+  - { id: c, text: "Registros de cubo multidimensional criados para agregação." }
+  - { id: d, text: "Dados semiestruturados com campos flexíveis e descritivos." }
+explanation:
+  correct: "Documentos JSON são semiestruturados porque chaves e estruturas aninhadas descrevem cada registro, embora os campos possam variar ou ser opcionais."
+  wrong:
+    a: "Dados não estruturados não têm rótulos explícitos de campo. JSON guarda chaves nomeadas e estruturas aninhadas."
+    b: "Linhas relacionais seguem um esquema de tabela predefinido e uniforme para todos os registros."
+    c: "Cubos multidimensionais são modelos de agregação analítica, não cargas flexíveis de mensagens de API."

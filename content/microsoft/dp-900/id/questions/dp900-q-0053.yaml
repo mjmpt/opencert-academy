@@ -1,0 +1,20 @@
+id: dp900-q-0053
+exam: dp-900
+lang: id
+scenario: CFO ingin memvisualisasikan perubahan laba tahunan awal langkah demi langkah setelah menambahkan keuntungan lini produk dan mengurangi biaya pengiriman, pajak, serta garansi hingga mencapai laba bersih akhir.
+question: Visual Power BI mana yang menunjukkan total berjalan dari perubahan positif dan negatif yang membentuk nilai akhir?
+options:
+- id: a
+  text: Bagan waterfall yang menampilkan penambahan dan pengurangan bertahap.
+- id: b
+  text: Bagan pencar yang memetakan pasangan koordinat numerik yang tidak terkait.
+- id: c
+  text: Visual kartu yang hanya menampilkan angka laba bersih akhir.
+- id: d
+  text: Visual peta yang mewarnai negara berdasarkan jumlah toko wilayah.
+explanation:
+  correct: Bagan waterfall menunjukkan total berjalan saat nilai positif dan negatif ditambahkan atau dikurangi. Bagan ini ideal untuk menjelaskan perubahan laba dan varians.
+  wrong:
+    b: Bagan pencar menonjolkan korelasi dan kelompok antara dua variabel numerik, bukan jembatan total berjalan.
+    c: Kartu menampilkan satu angka ringkasan tanpa memerinci kontribusi positif dan negatif.
+    d: Visual peta menunjukkan distribusi geografis, bukan penyesuaian keuangan berurutan.

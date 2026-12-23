@@ -1,0 +1,20 @@
+id: dp900-q-0051
+exam: dp-900
+lang: it
+scenario: Uno sviluppatore BI progetta uno schema a stella Power BI per un rivenditore globale. Gli ordini di vendita registrano la quantità venduta e le chiavi di data, prodotto e cliente. Una tabella separata descrive nome, marca e categoria del prodotto.
+question: Come vanno classificate queste due tabelle nello schema a stella?
+options:
+- id: a
+  text: Gli ordini di vendita sono una tabella dimensionale; i prodotti sono una tabella dei fatti.
+- id: b
+  text: Gli ordini di vendita sono una tabella dei fatti; i prodotti sono una tabella dimensionale.
+- id: c
+  text: Entrambe le tabelle sono log blob non strutturati senza relazioni.
+- id: d
+  text: Entrambe le tabelle sono file di archivio offline esclusi dal modello di dati.
+explanation:
+  correct: Le tabelle dei fatti registrano osservazioni ed eventi numerici, come ordini di vendita e quantità, insieme alle chiavi dimensionali. Le tabelle dimensionali descrivono entità aziendali, come prodotti, nomi, marche e categorie.
+  wrong:
+    a: Questa opzione scambia le definizioni di tabelle dei fatti e tabelle dimensionali in uno schema a stella.
+    c: Gli schemi a stella modellano tabelle strutturate per l’analisi, collegate da relazioni uno-a-molti.
+    d: I modelli semantici di Power BI interrogano attivamente le tabelle dei fatti e le tabelle dimensionali; non le escludono come archivi.

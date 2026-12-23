@@ -1,0 +1,21 @@
+id: dp900-q-0032
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  运维团队将监管 PDF 报告保存在 Azure Blob Storage 中。30 天后很少读取这些文件，但审计时需要快速检索，并且归档之前至少要以经济方式保存 90 天。
+question: 哪种 Azure Blob Storage 在线访问层适合较少访问但需要快速检索的数据，并具有 90 天的最短建议保留期？
+options:
+- id: a
+  text: 适合很少访问且检索较快的 Cold 层
+- id: b
+  text: 适合频繁读写的 Hot 层
+- id: c
+  text: 最短持续时间为 30 天的 Cool 层
+- id: d
+  text: 需要数小时离线重水化的 Archive 层
+explanation:
+  correct: Cold 层是面向较少访问数据的在线层，数据仍可快速检索。与 Cool 层相比，其存储成本较低，建议最短保留时间为 90 天。
+  wrong:
+    b: Hot 层存储成本最高，适用于频繁访问或修改的 Blob。
+    c: Cool 层面向不常访问的数据，最短持续时间为 30 天，而不是针对很少访问数据的 90 天。
+    d: Archive 层处于离线状态，需要以小时计的重水化延迟，最短持续时间为 180 天。

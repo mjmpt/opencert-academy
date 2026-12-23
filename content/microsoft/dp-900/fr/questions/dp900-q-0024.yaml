@@ -1,0 +1,27 @@
+id: dp900-q-0024
+exam: dp-900
+lang: fr
+scenario: Une application exécute à chaque paiement le même calcul de remise en plusieurs étapes et la
+  même mise à jour de l’état de la commande. Les développeurs de bases de données veulent enregistrer
+  cette logique SQL réutilisable dans le moteur de base de données et l’appeler par son nom avec des paramètres.
+question: Quel objet de base de données relationnelle est conçu pour cette logique côté serveur réutilisable
+  ?
+options:
+- id: a
+  text: Un index clusterisé trié par horodatage du paiement.
+- id: b
+  text: Une procédure stockée qui accepte des paramètres d’entrée.
+- id: c
+  text: Un graphique en lecture seule épinglé à un tableau de bord.
+- id: d
+  text: Une clé étrangère qui relie les commandes aux lignes de produits.
+explanation:
+  correct: Une procédure stockée encapsule des instructions SQL réutilisables dans la base de données
+    et peut accepter des paramètres pour exécuter des calculs et des mises à jour de manière cohérente.
+  wrong:
+    a: Un index accélère les recherches et le tri, mais n’exécute pas une logique métier en plusieurs
+      étapes.
+    c: Un graphique de tableau de bord affiche des données agrégées, mais ne peut pas exécuter des mises
+      à jour transactionnelles de paiement.
+    d: Une clé étrangère garantit l’intégrité référentielle entre les tables, mais n’encapsule pas de
+      code procédural.

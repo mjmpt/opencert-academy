@@ -1,0 +1,20 @@
+id: dp900-q-0016
+exam: dp-900
+lang: id
+scenario: Penyedia layanan kesehatan menerima tiket audit yang meminta izin database berbasis peran, verifikasi backup otomatis, jadwal patch, dan pengujian pemulihan untuk database Azure SQL.
+question: Peran data mana yang terutama bertanggung jawab atas tugas database operasional ini?
+options:
+- id: a
+  text: Pemangku kepentingan bisnis yang menulis ringkasan dewan triwulanan.
+- id: b
+  text: Desainer grafis yang mengatur tipografi presentasi.
+- id: c
+  text: Data analyst yang membuat visual tren penjualan interaktif.
+- id: d
+  text: Administrator database yang mengelola keamanan, backup, dan ketersediaan.
+explanation:
+  correct: Administrator database mengelola kesehatan operasional database, termasuk kontrol akses, keamanan, backup, patch, dan kesiapan pemulihan.
+  wrong:
+    a: Pemangku kepentingan bisnis menggunakan laporan dan mengambil keputusan, bukan mengonfigurasi backup atau izin database.
+    b: Desainer grafis tidak mengoperasikan mesin database cloud atau rencana pemulihan.
+    c: Data analyst mengeksplorasi set data terkurasi dan membuat laporan serta visual, bukan menjalankan operasi backup dan keamanan.

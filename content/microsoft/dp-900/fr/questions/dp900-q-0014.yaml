@@ -1,0 +1,32 @@
+id: dp900-q-0014
+exam: dp-900
+lang: fr
+scenario: Une équipe de plateforme de données exécute chaque nuit un pipeline qui copie des transactions
+  de vente au détail d’Azure SQL Database vers un entrepôt analytique à l’échelle du pétaoctet, modélisé
+  avec des tables de faits et de dimensions.
+question: Quelle paire de caractéristiques distingue correctement le système source de l’entrepôt cible
+  ?
+options:
+- id: a
+  text: La source est à dominante lecture et contient des cubes historiques ; la cible est à dominante
+    écriture et traite des lignes individuelles.
+- id: b
+  text: La source prend en charge de petites mises à jour fréquentes ; la cible prend en charge de grandes
+    agrégations à dominante lecture.
+- id: c
+  text: La source stocke des objets blob à schéma à la lecture ; la cible stocke des paniers d’achat à
+    faible latence.
+- id: d
+  text: La source évite les transactions ACID ; la cible exige des modifications ligne par ligne en quelques
+    millisecondes.
+explanation:
+  correct: La source transactionnelle traite de petites écritures et mises à jour fréquentes avec des
+    propriétés ACID, tandis que l’entrepôt OLAP stocke l’historique pour de grandes agrégations à dominante
+    lecture.
+  wrong:
+    a: Cette réponse inverse les rôles des sources transactionnelles OLTP et des entrepôts analytiques
+      OLAP.
+    c: Azure SQL Database est une base de données relationnelle OLTP structurée, pas un ensemble d’objets
+      blob bruts à schéma à la lecture. Les entrepôts n’hébergent pas de paniers d’achat en direct.
+    d: Les bases OLTP s’appuient sur les transactions ACID pour la cohérence. Les entrepôts privilégient
+      les chargements en masse et les lectures analytiques plutôt que les modifications ligne par ligne.

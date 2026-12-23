@@ -1,0 +1,21 @@
+id: dp900-q-0042
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  Microsoft Fabric 中的数据工程团队希望在 OneLake 中只保留一份数据。工程师使用 Apache Spark 笔记本处理数据，分析人员在只读编辑器中使用 T-SQL 查询完全相同的 Delta 表，并且还能创建指向外部源的快捷方式。
+question: Microsoft Fabric 中哪种项可针对同一份 Delta Lake 数据同时提供 Spark 处理和 SQL 分析终结点？
+options:
+- id: a
+  text: Microsoft Fabric 中的 Lakehouse
+- id: b
+  text: Azure Table Storage 容器
+- id: c
+  text: Event Hubs 使用者组
+- id: d
+  text: Power BI 静态 PDF 导出
+explanation:
+  correct: Fabric lakehouse 将数据以 Delta Lake 格式保存一次，支持 Apache Spark 和只读 T-SQL SQL 分析终结点，并可通过 OneLake 快捷方式访问外部数据而不重复存储。
+  wrong:
+    b: Azure Table Storage 保存简单的键属性 NoSQL 实体，不提供 Spark 或 Delta Lakehouse SQL 终结点。
+    c: Event Hubs 使用者组跟踪流读取方，不负责保存分析 Delta 表。
+    d: 静态 PDF 导出无法通过 Spark 处理或使用 T-SQL 查询。

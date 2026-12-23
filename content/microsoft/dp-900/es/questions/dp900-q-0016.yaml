@@ -1,0 +1,16 @@
+id: dp900-q-0016
+exam: dp-900
+lang: es
+scenario: "Un proveedor sanitario recibe un ticket de auditoría que requiere permisos de base de datos basados en roles, verificación automatizada de copias de seguridad, agendas de revisión y pruebas de recuperación para Azure SQL."
+question: "¿Qué rol de datos es responsable principalmente de estas tareas operativas?"
+options:
+  - { id: a, text: "Parte interesada del negocio que redacta resúmenes trimestrales para la junta." }
+  - { id: b, text: "Diseñador gráfico que da formato a la tipografía de presentaciones." }
+  - { id: c, text: "Analista de datos que crea visualizaciones interactivas de tendencias de ventas." }
+  - { id: d, text: "Administrador de bases de datos que gestiona seguridad, copias de seguridad y disponibilidad." }
+explanation:
+  correct: "Los administradores de bases de datos gestionan el estado operativo, incluido el control de acceso, la seguridad, las copias de seguridad, las revisiones y la preparación para recuperación."
+  wrong:
+    a: "Las partes interesadas consumen informes y toman decisiones, pero no configuran copias de seguridad ni permisos de base de datos."
+    b: "Los diseñadores gráficos no administran motores de bases de datos en la nube ni planes de recuperación."
+    c: "Los analistas exploran datos depurados y crean informes y visualizaciones, no operan copias de seguridad ni seguridad."

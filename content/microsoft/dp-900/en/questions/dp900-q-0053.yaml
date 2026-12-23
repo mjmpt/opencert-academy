@@ -1,0 +1,31 @@
+id: dp900-q-0053
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CFO wants to visualize how starting annual profit changes step by step after adding product line gains and subtracting freight, tax, and warranty costs to reach the ending net profit."
+question: "Which Power BI visual shows a running total of positive and negative changes contributing to a final value?"
+options:
+  - { id: a, text: "A waterfall chart displaying incremental additions and subtractions." }
+  - { id: b, text: "A scatter chart plotting pairs of unrelated numeric coordinates." }
+  - { id: c, text: "A card visual displaying only the single ending net profit number." }
+  - { id: d, text: "A map visual shading countries based on regional store counts." }
+answer: [a]
+explanation:
+  correct: "Waterfall charts show a running total as positive and negative values are added or subtracted, making them ideal for profit bridges and variance explanations."
+  wrong:
+    b: "Scatter charts highlight correlations and clusters between two numeric variables rather than running total bridges."
+    c: "A card shows one summarized figure without breaking down positive and negative contributors."
+    d: "Map visuals represent geographic distribution rather than sequential financial adjustments."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview
+    title: "Visualizations overview in Power BI (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Waterfall charts", "running total as values are added or subtracted"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

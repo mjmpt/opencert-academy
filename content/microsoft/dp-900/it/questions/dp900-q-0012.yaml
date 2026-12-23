@@ -1,0 +1,31 @@
+id: dp900-q-0012
+exam: dp-900
+lang: it
+scenario: >
+  Un gruppo dirigente esegue query trimestrali sulla redditività attraverso cinque anni di
+  vendite, raggruppando per regione, fascia del punto vendita e categoria di prodotto senza
+  rallentare il database dei punti vendita live.
+question: Perché questo carico di lavoro dovrebbe essere eseguito su un sistema analitico (OLAP) anziché direttamente sul database OLTP?
+options:
+  - id: a
+    text: OLAP ottimizza aggregazioni complesse e intensive in lettura senza interrompere le scritture live.
+  - id: b
+    text: OLAP impone una normalizzazione più rigorosa a livello di riga per aggiornare un singolo record.
+  - id: c
+    text: OLAP elimina la necessità di conservare i dati storici dei trimestri precedenti.
+  - id: d
+    text: OLAP sostituisce le chiavi esterne con file video binari grezzi per aumentare la velocità.
+explanation:
+  correct: >
+    I sistemi OLAP sono ottimizzati per calcoli complessi, query sulle tendenze storiche e
+    aggregazioni intensive in lettura, mantenendo reattivi i database transazionali live.
+  wrong:
+    b: >
+      I sistemi OLTP usano una normalizzazione rigorosa per evitare anomalie di scrittura;
+      i modelli analitici spesso sono denormalizzati per velocizzare la lettura.
+    c: >
+      I carichi di lavoro OLAP conservano proprio i dati storici per analisi delle tendenze
+      e delle serie temporali.
+    d: >
+      OLAP usa schemi analitici strutturati, come quelli a stella o a fiocco di neve, non file
+      video binari.

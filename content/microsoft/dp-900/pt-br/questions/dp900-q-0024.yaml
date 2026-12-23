@@ -1,0 +1,16 @@
+id: dp900-q-0024
+exam: dp-900
+lang: pt-br
+scenario: "Uma aplicação repete o mesmo cálculo de desconto em várias etapas e a atualização do estado do pedido a cada checkout. A equipe quer guardar a lógica SQL reutilizável no mecanismo do banco e executá-la pelo nome, com parâmetros."
+question: "Que objeto relacional foi criado para essa lógica reutilizável do lado do servidor?"
+options:
+  - { id: a, text: "Índice clusterizado ordenado pela hora do checkout." }
+  - { id: b, text: "Procedimento armazenado que recebe parâmetros de entrada." }
+  - { id: c, text: "Visual de gráfico somente leitura fixado em um painel." }
+  - { id: d, text: "Chave estrangeira que liga pedidos a linhas de produto." }
+explanation:
+  correct: "Um procedimento armazenado encapsula instruções SQL reutilizáveis no banco e pode receber parâmetros para aplicar cálculos e atualizações de forma consistente."
+  wrong:
+    a: "Um índice acelera buscas e ordenação. Não executa lógica comercial em várias etapas."
+    c: "Um visual de painel mostra dados agregados. Não executa atualizações transacionais de checkout."
+    d: "Uma chave estrangeira mantém a integridade entre tabelas, mas não encapsula código procedural."

@@ -1,0 +1,32 @@
+id: dp900-q-0042
+exam: dp-900
+lang: de
+scenario: >
+  Ein Data-Engineering-Team in Microsoft Fabric benötigt eine Datenkopie in OneLake. Die
+  Ingenieure sollen sie mit Apache Spark-Notebooks verarbeiten und Analysten dieselben
+  Delta-Tabellen über einen schreibgeschützten T-SQL-Endpunkt abfragen können. Außerdem
+  werden Shortcuts zu externen Quellen benötigt.
+question: Welches Fabric-Element bietet Spark-Verarbeitung und einen SQL-Analyseendpunkt für dieselbe Delta-Lake-Kopie?
+options:
+  - id: a
+    text: Ein Lakehouse in Microsoft Fabric.
+  - id: b
+    text: Ein Azure Table Storage-Container.
+  - id: c
+    text: Eine Event Hubs-Verbrauchergruppe.
+  - id: d
+    text: Ein statischer Power BI-PDF-Export.
+explanation:
+  correct: >
+    Ein Fabric-Lakehouse speichert Daten einmal im Delta-Lake-Format, unterstützt Apache
+    Spark und einen schreibgeschützten T-SQL-SQL-Analyseendpunkt. OneLake-Shortcuts greifen
+    ohne Duplikate auf externe Daten zu.
+  wrong:
+    b: >
+      Azure Table Storage speichert einfache NoSQL-Entitäten mit Schlüsselattributen und
+      bietet weder Spark noch SQL-Endpunkte für ein Delta-Lakehouse.
+    c: >
+      Eine Event Hubs-Verbrauchergruppe verfolgt Leser eines Streams, statt analytische
+      Delta-Tabellen zu speichern.
+    d: >
+      Ein statischer PDF-Export lässt sich weder mit Spark verarbeiten noch mit T-SQL abfragen.

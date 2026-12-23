@@ -1,0 +1,21 @@
+id: dp900-q-0015
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  製造營運儀表板按多維資料立方體、星型或雪花型架構組織多年缺陷數量，涉及數百 GB 到數 PB 的記錄。
+question: 哪種處理類別直接支援這種報告架構和規模？
+options:
+- id: a
+  text: 單行鍵值會話儲存
+- id: b
+  text: 桌面電子試算表公式編輯
+- id: c
+  text: 線上分析處理 (OLAP)
+- id: d
+  text: 線上交易處理 (OLTP)
+explanation:
+  correct: OLAP 使用多維資料立方體、星型或雪花型架構，可擴展到數百 GB 至數 PB，並支援複雜分析查詢。
+  wrong:
+    a: 鍵值儲存按單一鍵快速查找，不用於多年分析架構的聚合。
+    b: 本機電子試算表無法高效管理數百 GB 到數 PB 的缺陷歷史資料。
+    d: OLTP 側重單筆營運交易，而不是多年的大型報告架構。

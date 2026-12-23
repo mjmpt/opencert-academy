@@ -1,0 +1,20 @@
+id: dp900-q-0038
+exam: dp-900
+lang: ja
+scenario: 通信会社は Apache Cassandra のワイド カラム ファミリ テーブルを使うアプリケーションをすでに運用しています。カラム ファミリのデータ モデルをほとんど変更せず、マネージド Azure Cosmos DB API に移行したいと考えています。
+question: Azure Cosmos DB でどの API を選ぶべきですか。
+options:
+- id: a
+  text: グラフ エッジ向けの Azure Cosmos DB for Apache Gremlin。
+- id: b
+  text: カラム ファミリ向けの Azure Cosmos DB for Apache Cassandra。
+- id: c
+  text: 基本的なキー値検索向けの Azure Cosmos DB for Table。
+- id: d
+  text: SQL テーブル向けの Azure Database for MySQL flexible server。
+explanation:
+  correct: Azure Cosmos DB for Apache Cassandra は、既存の Apache Cassandra ワークロードと互換性のあるマネージド カラム ファミリ ストアを提供します。
+  wrong:
+    a: Apache Gremlin はグラフの頂点とエッジをモデル化します。ワイド カラム ファミリ向けではありません。
+    c: Table API は単純なキーと属性のストレージ向けです。Cassandra のカラム ファミリ互換性は提供しません。
+    d: Azure Database for MySQL flexible server は Azure Cosmos DB の外部にあるリレーショナル データベース サービスです。

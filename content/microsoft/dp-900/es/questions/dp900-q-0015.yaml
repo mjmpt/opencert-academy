@@ -1,0 +1,16 @@
+id: dp900-q-0015
+exam: dp-900
+lang: es
+scenario: "Un dashboard de operaciones de fabricación muestra recuentos de defectos de varios años organizados mediante un cubo, un esquema estrella o uno de copo de nieve, con cientos de gigabytes o varios petabytes de registros."
+question: "¿Qué categoría de procesamiento admite directamente este esquema y esta escala de informes?"
+options:
+  - { id: a, text: "Almacenamiento de sesiones clave-valor con filas individuales." }
+  - { id: b, text: "Edición de fórmulas en una hoja de cálculo de escritorio." }
+  - { id: c, text: "Procesamiento analítico en línea (OLAP)." }
+  - { id: d, text: "Procesamiento de transacciones en línea (OLTP)." }
+explanation:
+  correct: "OLAP usa esquemas de cubo, estrella o copo de nieve y escala desde cientos de gigabytes hasta varios petabytes para consultas analíticas complejas."
+  wrong:
+    a: "Los almacenes clave-valor permiten búsquedas rápidas por una clave, no agregaciones de esquemas analíticos de varios años."
+    b: "Las hojas de cálculo locales no pueden gestionar con eficacia cientos de gigabytes o petabytes de historial de defectos."
+    d: "OLTP se centra en transacciones operativas individuales, no en esquemas de informes de varios años."

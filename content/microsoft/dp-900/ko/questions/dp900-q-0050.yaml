@@ -1,0 +1,20 @@
+id: dp900-q-0050
+exam: dp-900
+lang: ko
+scenario: 영업 분석가는 Windows PC에서 회사 데이터 원본에 연결하고 Power Query로 열을 정리하며 데이터 모델을 설계하고 여러 페이지 보고서를 만듭니다. 이후 동료가 브라우저에서 보도록 게시합니다.
+question: 이 보고서를 작성하고 게시하는 데 사용하는 Power BI 구성 요소는 무엇입니까?
+options:
+- id: a
+  text: Azure Stream Analytics 쿼리 편집기
+- id: b
+  text: Power BI Mobile 휴대폰 뷰어 앱
+- id: c
+  text: Azure Storage Explorer Blob 브라우저
+- id: d
+  text: 보고서 작성 앱 Power BI Desktop
+explanation:
+  correct: Power BI Desktop은 데이터에 연결하고 Power Query로 원본을 변환하며 관계를 모델링하고 Power BI 서비스에 보고서를 게시하는 보고서 작성 도구입니다.
+  wrong:
+    a: Stream Analytics는 라이브 이벤트 스트림을 분석하며 여러 페이지 BI 보고서를 작성하지 않습니다.
+    b: Power BI Mobile은 모바일 기기에서 게시된 보고서를 열고 상호 작용하는 데 초점을 둡니다.
+    c: Azure Storage Explorer는 클라우드 저장소 파일을 관리하며 Power BI 보고서를 만들지 않습니다.

@@ -1,0 +1,32 @@
+id: dp900-q-0007
+exam: dp-900
+lang: de
+scenario: >
+  Eine Architektin entwirft eine Backend-Lösung. Ein Team speichert relationale Bestellungen,
+  ein anderes Produktkataloge als JSON-Dokumente und ein drittes Benutzersitzungen als
+  Schlüssel-Wert-Paare.
+question: Welches Architekturprinzip spricht dafür, spezialisierte Speicher zu kombinieren, statt alle Workloads in eine Datenbank zu zwingen?
+options:
+  - id: a
+    text: Strikte vertikale Normalisierung für alle Teams.
+  - id: b
+    text: Verpflichtendes Schema-on-Write für jeden Nutzdatentyp.
+  - id: c
+    text: Polyglotte Persistenz, bei der jeder Speicher zum Zugriffsmuster passt.
+  - id: d
+    text: Archivierung aller aktiven Anwendungen in einer einzelnen Datei.
+explanation:
+  correct: >
+    Bei polyglotter Persistenz werden in einer Lösung mehrere Speichermodelle gewählt,
+    damit jeder Workload eine Datenbank oder einen Speicher nutzt, der zu seiner Datenform
+    und seinem Zugriffsmuster passt.
+  wrong:
+    a: >
+      Normalisierung strukturiert relationale Tabellen, um Redundanz zu verringern. Sie
+      kombiniert keine Dokument-, relationalen und Sitzungscache-Workloads in einer Engine.
+    b: >
+      Schema-on-Write erzwingt beim Laden eine feste Struktur. Das passt nicht zu jedem
+      semi-strukturierten oder cachebasierten Zugriffsmuster.
+    d: >
+      Archivspeicher ist für die langfristige Aufbewahrung selten verwendeter Daten gedacht,
+      nicht für aktive Bestellungen, Kataloge und Sitzungscaches.

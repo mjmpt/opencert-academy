@@ -1,0 +1,31 @@
+id: dp900-q-0043
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization wants an open analytics platform integrated with cloud storage and security where data engineers and scientists write Apache Spark, Python, Scala, and SQL jobs over Delta Lake for analytics and machine learning."
+question: "Which Azure service is built specifically around this Apache Spark and lakehouse workflow?"
+options:
+  - { id: a, text: "Azure SQL Database serverless tier." }
+  - { id: b, text: "Azure Storage Explorer desktop app." }
+  - { id: c, text: "Azure Databricks Data + AI Platform." }
+  - { id: d, text: "Azure Files with NFS mount points." }
+answer: [c]
+explanation:
+  correct: "Azure Databricks is a unified, open analytics platform built on Apache Spark and Delta Lake supporting SQL, Python, Scala, data engineering, and machine learning workloads at scale."
+  wrong:
+    a: "Azure SQL Database is a managed relational SQL Server database rather than a distributed Apache Spark platform."
+    b: "Azure Storage Explorer is a client utility for browsing storage accounts, not a compute platform for Spark and ML."
+    d: "Azure Files provides shared file storage without Spark clusters or Delta Lake analytics engines."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/introduction/
+    title: "What is Azure Databricks? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Azure Databricks", "Apache Spark", "Delta Lake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

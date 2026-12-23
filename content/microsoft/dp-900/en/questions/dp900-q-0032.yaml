@@ -1,0 +1,31 @@
+id: dp900-q-0032
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations team stores regulatory PDF reports in Azure Blob Storage. After 30 days, files are read rarely, require fast retrieval when audited, and must stay cost-effective for at least 90 days before archival."
+question: "Which online Azure Blob Storage access tier is optimized for rarely accessed data with a 90-day minimum retention guidance?"
+options:
+  - { id: a, text: "Cold tier for rare access with fast retrieval." }
+  - { id: b, text: "Hot tier for frequent active read and write traffic." }
+  - { id: c, text: "Cool tier requiring a 30-day minimum duration." }
+  - { id: d, text: "Archive tier requiring offline rehydration in hours." }
+answer: [a]
+explanation:
+  correct: "The Cold tier is an online tier optimized for rarely accessed data that still needs fast retrieval, with lower storage costs than Cool and a minimum recommended duration of 90 days."
+  wrong:
+    b: "Hot tier has the highest storage cost and is meant for frequently accessed or modified blobs."
+    c: "Cool tier targets infrequently accessed data with a 30-day minimum rather than rarely accessed 90-day storage."
+    d: "Archive tier is offline, requires rehydration latency measured in hours, and uses a 180-day minimum duration."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview
+    title: "Access tiers for blob data (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Cold tier", "90 days", "fast retrieval"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

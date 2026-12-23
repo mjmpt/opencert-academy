@@ -1,0 +1,30 @@
+id: dp900-q-0016
+exam: dp-900
+lang: de
+scenario: >
+  Ein Gesundheitsdienstleister erhält eine Audit-Anfrage zu rollenbasierten
+  Datenbankberechtigungen, automatisierter Überprüfung von Sicherungen,
+  Patchzeitplänen und Wiederherstellungstests für seine Azure SQL-Datenbanken.
+question: Welche Datenrolle ist hauptsächlich für diese betrieblichen Datenbankaufgaben zuständig?
+options:
+  - id: a
+    text: Geschäftliche Führungskraft, die Quartalsberichte für den Vorstand schreibt.
+  - id: b
+    text: Grafikdesigner, der die Typografie einer Präsentation gestaltet.
+  - id: c
+    text: Datenanalyst, der interaktive Verkaufsdiagramme erstellt.
+  - id: d
+    text: Datenbankadministrator, der Sicherheit, Sicherungen und Verfügbarkeit verwaltet.
+explanation:
+  correct: >
+    Datenbankadministratoren verwalten den Betriebszustand von Datenbanken. Dazu gehören
+    Zugriffskontrolle, Sicherheit, Sicherungen, Patches und die Vorbereitung auf
+    Wiederherstellungen.
+  wrong:
+    a: >
+      Geschäftliche Führungskräfte nutzen Berichte und treffen Entscheidungen. Sie
+      konfigurieren keine Sicherungen oder Datenbankberechtigungen.
+    b: Grafikdesigner betreiben keine Cloud-Datenbank-Engines oder Wiederherstellungspläne.
+    c: >
+      Datenanalysten untersuchen kuratierte Datensätze und erstellen Berichte und Visualisierungen.
+      Sicherungs- und Sicherheitsvorgänge gehören nicht zu ihrer Hauptaufgabe.

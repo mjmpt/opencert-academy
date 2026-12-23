@@ -1,0 +1,16 @@
+id: dp900-q-0017
+exam: dp-900
+lang: pt-br
+scenario: "Uma loja virtual precisa criar pipelines automáticos que ingiram JSON de navegação, removam registros duplicados, convertam moedas e carreguem tabelas Delta preparadas em um lakehouse a cada hora."
+question: "Qual função é responsável pelo projeto e operação desses pipelines de ingestão e transformação?"
+options:
+  - { id: a, text: "Administrador de banco que ajusta tempos limite de bloqueio em nível de linha." }
+  - { id: b, text: "Engenheiro de dados que cria pipelines de integração e preparação." }
+  - { id: c, text: "Analista de dados que formata cartões de indicadores executivos no Power BI." }
+  - { id: d, text: "Técnico de suporte que redefine senhas de computadores dos usuários." }
+explanation:
+  correct: "Engenheiros de dados projetam, criam e mantêm pipelines de ingestão, limpeza, transformação e armazenamento para fornecer dados analíticos confiáveis."
+  wrong:
+    a: "Administradores de banco cuidam da disponibilidade, segurança, backups e desempenho operacional, não de pipelines ETL entre sistemas."
+    c: "Analistas modelam indicadores, consultam dados preparados e criam relatórios, não pipelines de ingestão por hora."
+    d: "Técnicos de suporte atendem usuários finais, não criam pipelines para plataformas de dados na nuvem."

@@ -1,0 +1,31 @@
+id: dp900-q-0041
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise wants a single SaaS analytics platform where Data Engineering, Data Factory, Data Science, Real-Time Intelligence, Data Warehouse, and Databases operate over one shared storage foundation."
+question: "Which Microsoft platform unifies all of those analytics experiences over shared storage?"
+options:
+  - { id: a, text: "Azure Queues inside a storage account." }
+  - { id: b, text: "Azure Files with hybrid cloud caching." }
+  - { id: c, text: "Azure Database for MySQL flexible server." }
+  - { id: d, text: "Microsoft Fabric with integrated workloads." }
+answer: [d]
+explanation:
+  correct: "Microsoft Fabric is an end-to-end analytics platform combining Data Engineering, Data Factory, Data Science, Real-Time Intelligence, Data Warehouse, and Databases over a shared compute and storage model."
+  wrong:
+    a: "Azure Queues is a messaging store for application components, not an integrated analytics platform."
+    b: "Azure Files provides shared file systems rather than integrated Spark, warehouse, and real-time analytics tools."
+    c: "MySQL flexible server is a managed open-source relational database rather than a unified analytics suite."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview
+    title: "What is Microsoft Fabric? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Microsoft Fabric", "Data Engineering", "Real-Time Intelligence", "Data Warehouse"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: dp900-q-0021
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A help desk database stores each ticket's customer email, phone number, and company address inside the Tickets table. When a company moves, staff have to edit hundreds of historical ticket rows."
+question: "Why should the team apply normalization to split Customer attributes into a separate related table?"
+options:
+  - { id: a, text: "To remove redundant data and keep updates consistent in one place." }
+  - { id: b, text: "To store unstructured audio recordings inside the Tickets table." }
+  - { id: c, text: "To increase file duplication so every query avoids table joins." }
+  - { id: d, text: "To eliminate primary keys so rows can accept arbitrary values." }
+answer: [a]
+explanation:
+  correct: "Normalization organizes relational data into separate related tables to minimize data duplication and prevent inconsistent updates across rows."
+  wrong:
+    b: "Normalization structures relational attributes across tables rather than storing audio files."
+    c: "Reducing duplication requires joining related tables when querying, which is a core tradeoff of normalization."
+    d: "Normalized relational schemas rely on keys and relationships to link separate tables accurately."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    title: "Understand star schema and the importance for Power BI (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Normalization"]
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Describe normalization and why it is used"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

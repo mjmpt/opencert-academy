@@ -1,0 +1,20 @@
+id: dp900-q-0030
+exam: dp-900
+lang: it
+scenario: Una piattaforma di streaming video deve archiviare milioni di clip MP4, immagini in miniatura e manuali scaricabili, accessibili direttamente tramite HTTP e HTTPS dalle app client in tutto il mondo.
+question: Quale servizio Azure Storage è progettato per archiviare oggetti non strutturati su vasta scala tramite HTTP/HTTPS?
+options:
+- id: a
+  text: Azure Queues per i messaggi dei worker in background.
+- id: b
+  text: Azure Tables per righe strutturate di chiavi e attributi.
+- id: c
+  text: Azure Files montato esclusivamente tramite NFS.
+- id: d
+  text: Azure Blob Storage organizzato in contenitori.
+explanation:
+  correct: Azure Blob Storage è la soluzione Microsoft di object storage per grandi volumi di testo e dati binari non strutturati, come video, immagini e documenti accessibili tramite HTTP o HTTPS.
+  wrong:
+    a: Azure Queues contiene piccoli messaggi asincroni tra componenti applicativi, non raccolte video.
+    b: Azure Tables archivia entità NoSQL di chiavi e attributi, non grandi oggetti multimediali binari.
+    c: Azure Files offre file system condivisi montati tramite SMB o NFS, non la distribuzione HTTP/HTTPS di oggetti su vasta scala.

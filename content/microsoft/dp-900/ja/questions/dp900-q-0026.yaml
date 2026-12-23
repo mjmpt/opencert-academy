@@ -1,0 +1,20 @@
+id: dp900-q-0026
+exam: dp-900
+lang: ja
+scenario: 旧式の製造 ERP はオンプレミスの SQL Server で稼働しており、OS レベルの制御、カスタム サードパーティ ドライバー、リフト アンド シフト時のシステム更新メンテナンス時期の厳密な管理が必要です。
+question: OS とデータベース エンジンの両方を完全に制御できる Azure SQL の展開オプションはどれですか。
+options:
+- id: a
+  text: Azure SQL Database のサーバーレス コンピューティング層
+- id: b
+  text: NoSQL API を使う Azure Cosmos DB
+- id: c
+  text: Azure Virtual Machines 上の SQL Server（IaaS）
+- id: d
+  text: POSIX ACL を使う Azure Data Lake Storage
+explanation:
+  correct: Azure Virtual Machines 上の SQL Server は IaaS として実行され、OS、データベース エンジンの設定、復旧モデル、メンテナンス スケジュールを完全に制御できます。
+  wrong:
+    a: Azure SQL Database は PaaS であり、基盤となる OS や修正プログラムの制御はサービス側に抽象化されています。
+    b: Azure Cosmos DB はマネージド NoSQL プラットフォームであり、OS レベルの制御を伴う SQL Server ではありません。
+    d: Azure Data Lake Storage は分析用のオブジェクト ファイルを保存します。SQL Server の ERP ワークロードは実行しません。

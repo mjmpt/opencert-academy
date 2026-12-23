@@ -1,0 +1,16 @@
+id: dp900-q-0047
+exam: dp-900
+lang: pt-br
+scenario: "Uma equipe de operações recebe fluxos contínuos de cliques e telemetria do Event Hubs e do IoT Hub. Ela quer detectar padrões com consultas contínuas baseadas em SQL e enviar os resultados transformados para o Azure SQL Database e o Blob Storage."
+question: "Qual serviço Azure gerenciado funciona como mecanismo de processamento de fluxo baseado em SQL neste pipeline?"
+options:
+  - { id: a, text: "Gatilho de agenda mensal Azure Data Factory." }
+  - { id: b, text: "Mecanismo de processamento Azure Stream Analytics." }
+  - { id: c, text: "Camada de acesso Cold do Azure Blob Storage." }
+  - { id: d, text: "MySQL Community Edition no Azure Database for MySQL." }
+explanation:
+  correct: "O Azure Stream Analytics consulta entradas em fluxo, como Event Hubs e IoT Hub, com uma linguagem baseada em SQL. Ele pode gravar os resultados no Azure SQL Database e no Blob Storage."
+  wrong:
+    a: "Um gatilho mensal do Data Factory inicia um lote agendado. A equipe precisa processar os eventos à medida que chegam."
+    c: "A camada Cold do Blob Storage mantém arquivos acessados raramente, mas não executa consultas SQL sobre fluxos de eventos ao vivo."
+    d: "MySQL é um banco relacional, não um mecanismo contínuo de processamento de fluxo."

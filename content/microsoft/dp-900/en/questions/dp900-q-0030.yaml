@@ -1,0 +1,31 @@
+id: dp900-q-0030
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A video streaming platform needs to store millions of MP4 clips, thumbnail images, and downloadable manuals accessed directly over HTTP and HTTPS from global client apps."
+question: "Which Azure Storage service is built for massively scalable unstructured object storage over HTTP/HTTPS?"
+options:
+  - { id: a, text: "Azure Queues for background worker messages." }
+  - { id: b, text: "Azure Tables for key-attribute structured rows." }
+  - { id: c, text: "Azure Files mounted exclusively via NFS." }
+  - { id: d, text: "Azure Blob Storage organized into containers." }
+answer: [d]
+explanation:
+  correct: "Azure Blob Storage is Microsoft's object storage solution for large volumes of unstructured text and binary data such as video, images, and documents accessed over HTTP or HTTPS."
+  wrong:
+    a: "Azure Queues holds small asynchronous messages between application components rather than video libraries."
+    b: "Azure Tables stores NoSQL key-attribute entities rather than large binary media objects."
+    c: "Azure Files focuses on shared file systems mounted over SMB or NFS rather than massively scalable HTTP/HTTPS object serving."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-overview
+    title: "Introduction to Azure Blob Storage (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["object storage", "unstructured", "HTTP"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

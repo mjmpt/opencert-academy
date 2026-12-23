@@ -1,0 +1,30 @@
+id: dp900-q-0018
+exam: dp-900
+lang: it
+scenario: >
+  Una direttrice marketing chiede un report Power BI interattivo che confronti l'abbandono
+  dei clienti tra livelli di abbonamento, con filtri e grafici chiari basati su un warehouse
+  curato.
+question: Quale ruolo dati è più adatto a trasformare quei dati curati in report visivi e informazioni utili?
+options:
+  - id: a
+    text: Analista dati che modella le metriche e crea visualizzazioni interattive.
+  - id: b
+    text: Data engineer che distribuisce reti virtuali per i nodi di acquisizione.
+  - id: c
+    text: Amministratore di database che testa il ripristino in un momento specifico.
+  - id: d
+    text: Operatore di archiviazione che imposta i periodi di conservazione per il livello Archive.
+explanation:
+  correct: >
+    Gli analisti dati esaminano, modellano e visualizzano dati curati per rispondere alle
+    domande aziendali tramite report e dashboard.
+  wrong:
+    b: >
+      La rete per l'infrastruttura di acquisizione rientra nell'ingegneria dei dati e nelle
+      operazioni della piattaforma cloud, non nella creazione di report.
+    c: >
+      I test di ripristino sono una responsabilità operativa dell'amministratore del database.
+    d: >
+      La gestione dei livelli di archiviazione controlla i costi di conservazione, non crea
+      report interattivi sull'abbandono.

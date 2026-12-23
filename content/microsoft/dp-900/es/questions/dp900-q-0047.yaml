@@ -1,0 +1,16 @@
+id: dp900-q-0047
+exam: dp-900
+lang: es
+scenario: "Un equipo de operaciones recibe flujos continuos de clics y telemetría de Event Hubs e IoT Hub. Quiere detectar patrones con consultas continuas basadas en SQL y enviar los resultados transformados a Azure SQL Database y Blob Storage."
+question: "¿Qué servicio Azure administrado actúa como motor SQL de procesamiento de streaming?"
+options:
+  - { id: a, text: "Desencadenador de agenda mensual de Azure Data Factory." }
+  - { id: b, text: "Motor de procesamiento Azure Stream Analytics." }
+  - { id: c, text: "Nivel Cold de Azure Blob Storage." }
+  - { id: d, text: "Azure Database for MySQL Community Edition." }
+explanation:
+  correct: "Azure Stream Analytics consulta entradas de streaming como Event Hubs e IoT Hub con un lenguaje basado en SQL. Puede escribir los resultados en Azure SQL Database y Blob Storage."
+  wrong:
+    a: "Un desencadenador mensual de Data Factory inicia un lote programado. El equipo necesita procesar los eventos a medida que llegan."
+    c: "Cold en Blob Storage conserva archivos a los que se accede poco, pero no ejecuta consultas SQL sobre flujos activos."
+    d: "MySQL es una base relacional, no un motor continuo de procesamiento de streaming."

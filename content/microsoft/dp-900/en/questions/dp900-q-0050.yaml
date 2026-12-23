@@ -1,0 +1,31 @@
+id: dp900-q-0050
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A sales analyst wants to connect to company data sources, clean columns with Power Query, design a data model, and build multi-page reports on a Windows PC before publishing them for colleagues to view in browsers."
+question: "Which Power BI component is used to author and publish those reports?"
+options:
+  - { id: a, text: "Azure Stream Analytics query editor." }
+  - { id: b, text: "Power BI Mobile phone viewer app." }
+  - { id: c, text: "Azure Storage Explorer blob browser." }
+  - { id: d, text: "Power BI Desktop authoring application." }
+answer: [d]
+explanation:
+  correct: "Power BI Desktop is the report authoring tool used to connect to data, transform sources with Power Query, model relationships, and publish reports to the Power BI service."
+  wrong:
+    a: "Stream Analytics analyzes live event streams rather than authoring multi-page BI reports."
+    b: "Power BI Mobile focuses on consuming and interacting with published reports on mobile devices."
+    c: "Azure Storage Explorer manages cloud storage files rather than building Power BI reports."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview
+    title: "What is Power BI? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Power BI Desktop", "Power BI service", "Power Query"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

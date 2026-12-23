@@ -1,0 +1,20 @@
+id: dp900-q-0027
+exam: dp-900
+lang: it
+scenario: Un team di sviluppo gestisce oggi un portale web su PostgreSQL e prevede di trasferirlo in Azure. Vuole un database open source completamente gestito, con parametri del server configurabili, controllo dei costi tramite arresto e riavvio e disponibilità elevata ridondante nella zona.
+question: Quale servizio Azure soddisfa questi requisiti?
+options:
+- id: a
+  text: Un pool elastico di Azure SQL Database.
+- id: b
+  text: Azure Database for PostgreSQL flexible server.
+- id: c
+  text: Un job di streaming di Azure Stream Analytics.
+- id: d
+  text: Azure Cosmos DB for Apache Gremlin.
+explanation:
+  correct: Azure Database for PostgreSQL flexible server è un servizio PostgreSQL open source completamente gestito che offre controllo della configurazione, ottimizzazione dei costi tramite arresto e avvio e disponibilità elevata ridondante nella zona.
+  wrong:
+    a: Azure SQL Database esegue il motore Microsoft SQL Server, non PostgreSQL.
+    c: Azure Stream Analytics elabora flussi di eventi in tempo reale; non fornisce un database PostgreSQL gestito.
+    d: Azure Cosmos DB for Apache Gremlin modella dati a grafo, non carichi di lavoro relazionali PostgreSQL.

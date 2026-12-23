@@ -1,0 +1,16 @@
+id: dp900-q-0023
+exam: dp-900
+lang: es
+scenario: "Un equipo de cumplimiento quiere que los analistas consulten fechas de contratación y departamentos sin conceder acceso directo a las columnas salariales de Employees. También necesita acelerar búsquedas frecuentes por DepartmentID."
+question: "¿Qué par de objetos de base de datos satisface ambos requisitos?"
+options:
+  - { id: a, text: "Un procedimiento almacenado para cifrado y un desencadenador para borrar salarios." }
+  - { id: b, text: "Un contenedor de blobs externo y una agenda de exportación CSV plana." }
+  - { id: c, text: "Una restricción de clave principal y una base de preparación duplicada." }
+  - { id: d, text: "Una vista que expone columnas permitidas y un índice en DepartmentID." }
+explanation:
+  correct: "Una vista es una tabla virtual que muestra solo columnas autorizadas, y un índice acelera la recuperación al filtrar o unir por DepartmentID."
+  wrong:
+    a: "Un desencadenador que borra salarios destruiría registros operativos, y un procedimiento almacenado no es específicamente un objeto de cifrado."
+    b: "Exportar CSV a Blob Storage rompe el control de acceso relacional y no acelera las consultas a la tabla base."
+    c: "Una clave principal garantiza unicidad en su tabla, no oculta columnas; duplicar bases añade riesgos de administración."

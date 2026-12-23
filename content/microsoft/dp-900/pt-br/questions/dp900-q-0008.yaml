@@ -1,0 +1,16 @@
+id: dp900-q-0008
+exam: dp-900
+lang: pt-br
+scenario: "Uma empresa de logística envia arquivos brutos de GPS, manifestos XML e fotos de manutenção a um repositório central no Azure. Só depois a equipe decide como os notebooks de análise vão interpretar ou transformar os arquivos."
+question: "Que abordagem permite manter arquivos nativos brutos e aplicar estrutura apenas durante a leitura?"
+options:
+  - { id: a, text: "Banco relacional transacional com esquema aplicado na gravação." }
+  - { id: b, text: "Cache de chave-valor em memória com tokens fixos de texto." }
+  - { id: c, text: "Cubo multidimensional com hierarquias pré-agregadas obrigatórias." }
+  - { id: d, text: "Arquitetura de data lake com armazenamento e esquema na leitura." }
+explanation:
+  correct: "Um data lake mantém arquivos estruturados, semiestruturados e não estruturados no formato nativo bruto. As consultas analíticas aplicam o esquema na leitura."
+  wrong:
+    a: "Bancos relacionais aplicam o esquema na gravação, antes de inserir linhas nas tabelas."
+    b: "Um cache de chave-valor atende consultas rápidas e pequenas. Não serve para arquivar e explorar arquivos brutos de vários formatos."
+    c: "Cubos multidimensionais precisam de dimensões e agregações predefinidas, em vez de aceitar arquivos brutos ainda não analisados."

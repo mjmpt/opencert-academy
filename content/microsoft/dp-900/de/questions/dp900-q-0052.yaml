@@ -1,0 +1,30 @@
+id: dp900-q-0052
+exam: dp-900
+lang: de
+scenario: >
+  Eine Finanzcontrollerin bittet um ein einzelnes Power BI-Diagramm, das den monatlichen
+  Umsatz der vergangenen 24 Monate zeigt. Die Führungsebene soll saisonale Spitzen und
+  fortlaufende Trends erkennen können.
+question: Welche Power BI-Visualisierung hebt fortlaufende Trends im Zeitverlauf am besten hervor?
+options:
+  - id: a
+    text: Ein Trichterdiagramm mit aufeinanderfolgenden Phasen einer Pipeline.
+  - id: b
+    text: Eine Treemap mit verschachtelten hierarchischen Rechtecken.
+  - id: c
+    text: Ein Liniendiagramm mit Werten über einen kontinuierlichen Zeitverlauf.
+  - id: d
+    text: Ein Datenschnitt mit interaktiven Filterschaltflächen für die Seite.
+explanation:
+  correct: >
+    Liniendiagramme heben den Verlauf von Werten im Zeitverlauf hervor. Sie eignen sich am
+    besten für kontinuierliche Daten und zeigen Trends sowie saisonale Muster.
+  wrong:
+    a: >
+      Trichterdiagramme zeigen aufeinanderfolgende Schritte wie Phasen einer
+      Verkaufskonvertierung, nicht kontinuierliche Trends über 24 Monate.
+    b: >
+      Treemaps zeigen hierarchische Größenverhältnisse in verschachtelten Rechtecken, keine
+      kontinuierliche Zeitachse.
+    d: >
+      Datenschnitte filtern Berichte auf der Seite. Sie bilden keinen Umsatzverlauf ab.

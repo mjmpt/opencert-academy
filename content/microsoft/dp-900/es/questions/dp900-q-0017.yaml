@@ -1,0 +1,16 @@
+id: dp900-q-0017
+exam: dp-900
+lang: es
+scenario: "Una empresa de comercio electrónico necesita pipelines automatizados que ingieran JSON de clics, eliminen registros duplicados, transformen monedas y carguen cada hora tablas Delta depuradas en un lakehouse."
+question: "¿Qué rol de datos diseña y opera estos pipelines de ingesta y transformación?"
+options:
+  - { id: a, text: "Administrador de bases de datos que ajusta los tiempos de espera de bloqueos por fila." }
+  - { id: b, text: "Ingeniero de datos que crea pipelines de integración y preparación de datos." }
+  - { id: c, text: "Analista de datos que da formato a tarjetas KPI ejecutivas en Power BI." }
+  - { id: d, text: "Técnico de soporte que restablece contraseñas de escritorio." }
+explanation:
+  correct: "Los ingenieros de datos diseñan, crean y mantienen pipelines de ingesta, limpieza, transformación y almacenamiento que suministran datos analíticos fiables."
+  wrong:
+    a: "Los administradores de bases de datos se centran en disponibilidad, seguridad, copias y rendimiento operativo, no en pipelines ETL entre sistemas."
+    c: "Los analistas modelan métricas, consultan datos depurados y crean informes, no diseñan pipelines horarios de ingesta."
+    d: "El soporte técnico atiende tickets de usuarios, no crea pipelines de plataformas de datos en la nube."

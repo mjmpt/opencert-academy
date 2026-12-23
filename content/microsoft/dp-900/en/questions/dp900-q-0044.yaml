@@ -1,0 +1,31 @@
+id: dp900-q-0044
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A BI team needs curated corporate data marts and star schemas with full multi-table ACID transaction support developed primarily in T-SQL, backed by Parquet-based Delta tables stored on a data lake foundation."
+question: "Which Microsoft Fabric workload matches those relational data warehousing requirements?"
+options:
+  - { id: a, text: "Azure Event Hubs capture archive." }
+  - { id: b, text: "Fabric Data Warehouse using T-SQL and Delta." }
+  - { id: c, text: "Azure Cosmos DB for Apache Gremlin." }
+  - { id: d, text: "Azure Blob Storage Hot access tier." }
+answer: [b]
+explanation:
+  correct: "Fabric Data Warehouse is an enterprise relational warehouse on a data lake foundation using T-SQL, full multi-table ACID transactions, and Delta tables over Parquet files for star and snowflake schemas."
+  wrong:
+    a: "Event Hubs capture writes incoming stream batches to storage rather than providing a T-SQL transactional warehouse."
+    c: "Cosmos DB for Apache Gremlin handles operational graph traversals rather than corporate star-schema warehousing."
+    d: "Blob Storage Hot tier stores raw objects without a T-SQL warehouse engine or multi-table ACID transactions."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+    title: "What is Fabric Data Warehouse? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Fabric Data Warehouse", "T-SQL", "multi-table ACID transaction"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

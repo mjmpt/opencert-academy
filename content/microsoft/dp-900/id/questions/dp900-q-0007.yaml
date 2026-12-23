@@ -1,0 +1,20 @@
+id: dp900-q-0007
+exam: dp-900
+lang: id
+scenario: 'Arsitek merancang solusi backend tunggal: satu tim menyimpan pesanan relasional, tim lain mengelola katalog produk sebagai dokumen JSON, dan tim ketiga menyimpan sesi pengguna sebagai pasangan kunci-nilai.'
+question: Prinsip arsitektur apa yang memandu penggunaan penyimpanan khusus yang terpisah alih-alih memaksakan semua beban kerja ke satu database?
+options:
+- id: a
+  text: Normalisasi vertikal ketat untuk semua tim.
+- id: b
+  text: Schema-on-write wajib untuk setiap jenis payload.
+- id: c
+  text: Persistensi poliglot yang mencocokkan setiap penyimpanan dengan pola aksesnya.
+- id: d
+  text: Penyimpanan arsip satu berkas untuk semua aplikasi aktif.
+explanation:
+  correct: Persistensi poliglot memilih beberapa model penyimpanan dalam satu solusi agar setiap beban kerja menggunakan database atau penyimpanan yang dioptimalkan untuk bentuk data dan pola aksesnya.
+  wrong:
+    a: Normalisasi menyusun tabel relasional untuk mengurangi redundansi, bukan menggabungkan beban dokumen, relasional, dan cache sesi dalam satu mesin.
+    b: Schema-on-write menerapkan struktur tetap saat ingesti, yang tidak sesuai untuk setiap pola akses semi-terstruktur atau cache.
+    d: Penyimpanan arsip ditujukan untuk retensi dingin, bukan pesanan, katalog, dan cache sesi aktif.

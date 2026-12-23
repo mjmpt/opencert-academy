@@ -1,0 +1,20 @@
+id: dp900-q-0029
+exam: dp-900
+lang: ko
+scenario: 기업은 서로 의존하는 여러 온프레미스 SQL Server 데이터베이스를 기반 게스트 운영 체제를 관리하지 않으면서 폭넓은 SQL Server 인스턴스 호환성을 유지하는 PaaS 옵션으로 리프트 앤 시프트하려고 합니다.
+question: 단일 데이터베이스 PaaS와 VM 기반 IaaS 사이에 있는 Azure SQL 제품군 구성원은 무엇입니까?
+options:
+- id: a
+  text: Azure SQL Managed Instance
+- id: b
+  text: Azure Database for MySQL flexible server
+- id: c
+  text: Azure Virtual Machines의 SQL Server
+- id: d
+  text: Azure Event Hubs Kafka 엔드포인트
+explanation:
+  correct: Azure SQL Managed Instance는 SQL Server 인스턴스 수준의 높은 호환성을 갖춘 관리형 PaaS 환경을 제공합니다. OS 관리를 제거하면서 마이그레이션 마찰을 줄입니다.
+  wrong:
+    b: MySQL flexible server는 오픈소스 MySQL 워크로드용이지 SQL Server 마이그레이션용이 아닙니다.
+    c: Azure VM의 SQL Server는 IaaS이므로 팀이 게스트 OS와 패치를 관리합니다.
+    d: Azure Event Hubs는 관계형 데이터베이스 서비스가 아니라 스트리밍 수집 플랫폼입니다.

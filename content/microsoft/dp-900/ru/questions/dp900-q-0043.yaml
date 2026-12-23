@@ -1,0 +1,20 @@
+id: dp900-q-0043
+exam: dp-900
+lang: ru
+scenario: Организации нужна открытая аналитическая платформа, интегрированная с облачным хранилищем и системой безопасности. Инженеры и ученые данных будут запускать задания Apache Spark, Python, Scala и SQL поверх Delta Lake для аналитики и машинного обучения.
+question: Какая служба Azure специально создана для такого процесса на основе Apache Spark и Lakehouse?
+options:
+- id: a
+  text: Бессерверный уровень Azure SQL Database.
+- id: b
+  text: Настольное приложение Azure Storage Explorer.
+- id: c
+  text: Azure Databricks Data + AI Platform.
+- id: d
+  text: Azure Files с точками подключения NFS.
+explanation:
+  correct: Azure Databricks это единая открытая аналитическая платформа на основе Apache Spark и Delta Lake. Она масштабируется для SQL, Python, Scala, инженерии данных и машинного обучения.
+  wrong:
+    a: Azure SQL Database это управляемая реляционная база SQL Server, а не распределенная платформа Apache Spark.
+    b: Azure Storage Explorer предназначена для просмотра учетных записей хранения, а не для вычислений Spark и машинного обучения.
+    d: Azure Files предоставляет общие файловые ресурсы, но не кластеры Spark и аналитические механизмы Delta Lake.

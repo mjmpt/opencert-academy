@@ -1,0 +1,20 @@
+id: dp900-q-0036
+exam: dp-900
+lang: ja
+scenario: 不正検出チームは、アカウント、デバイス、加盟店、共有 IP アドレスを、頂点とエッジでつながるデータとしてモデル化します。調査担当者が複数段階の関係パスをリアルタイムにたどれる必要があります。
+question: グラフ データ モデル専用に設計された Azure Cosmos DB API はどれですか。
+options:
+- id: a
+  text: Azure Cosmos DB for Apache Gremlin。
+- id: b
+  text: Azure Cosmos DB for Apache Cassandra。
+- id: c
+  text: Azure Cosmos DB for Table。
+- id: d
+  text: Azure Cosmos DB for MongoDB。
+explanation:
+  correct: Azure Cosmos DB for Apache Gremlin は、頂点とエッジで構成されるグラフ ワークロードをサポートし、関係を中心とする探索に適しています。
+  wrong:
+    b: Apache Cassandra API はワイド カラム ファミリのデータ モデル向けで、グラフ探索向けではありません。
+    c: Table API は Azure Table storage SDK と互換性のあるキーと属性のエンティティ向けです。
+    d: MongoDB API は MongoDB 互換アプリケーション向けの JSON/BSON ドキュメント ワークロードを対象とします。

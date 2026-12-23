@@ -1,0 +1,16 @@
+id: dp900-q-0016
+exam: dp-900
+lang: pt-br
+scenario: "Um prestador de serviços de saúde recebe um chamado de auditoria que exige permissões de banco baseadas em função, verificação automática de backup, agenda de patches e testes de recuperação nos bancos Azure SQL."
+question: "Qual função de dados é a principal responsável por essas tarefas operacionais de banco?"
+options:
+  - { id: a, text: "Responsável comercial que prepara resumos trimestrais para o conselho." }
+  - { id: b, text: "Designer gráfico que formata tipografia para apresentações." }
+  - { id: c, text: "Analista de dados que cria visuais interativos de tendências de vendas." }
+  - { id: d, text: "Administrador de banco que gerencia segurança, backups e disponibilidade." }
+explanation:
+  correct: "Administradores de banco cuidam da integridade operacional, incluindo controle de acesso, segurança, backups, patches e preparação para recuperação."
+  wrong:
+    a: "Responsáveis comerciais consultam relatórios e tomam decisões. Não configuram backups nem permissões de banco."
+    b: "Designers gráficos não operam mecanismos de banco na nuvem nem planos de recuperação."
+    c: "Analistas exploram dados preparados e criam relatórios. Não operam backups e segurança do banco."

@@ -1,0 +1,31 @@
+id: dp900-q-0008
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A logistics company uploads raw GPS files, XML manifests, and maintenance photos into a central Azure repository before deciding how downstream notebooks will parse or transform them."
+question: "Which data storage approach lets the team keep raw native files and apply structure only when reading them?"
+options:
+  - { id: a, text: "Relational transactional database using schema-on-write." }
+  - { id: b, text: "In-memory key-value cache storing fixed string tokens." }
+  - { id: c, text: "Multidimensional cube enforcing pre-aggregated hierarchies." }
+  - { id: d, text: "Data lake architecture using schema-on-read storage." }
+answer: [d]
+explanation:
+  correct: "A data lake retains structured, semi-structured, and unstructured files in raw native format and applies schema-on-read when analytics workloads query the data."
+  wrong:
+    a: "Relational databases enforce schema-on-write before rows can be inserted into tables."
+    b: "A key-value cache is designed for fast small lookups, not raw multi-format archival and analytical exploration."
+    c: "Multidimensional cubes require predefined dimensions and aggregations rather than accepting unparsed raw files."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake
+    title: "Introduction to Azure data lakes (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["schema-on-read", "native, raw format"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dp900-q-0033
+exam: dp-900
+lang: pt-br
+scenario: "Uma empresa financeira precisa manter arquivos de auditoria fiscal no Blob Storage por sete anos, ao menor custo possível. As solicitações são raras, e a equipe pode esperar algumas horas para restaurar os arquivos online."
+question: "Que camada e duração mínima atendem ao requisito de arquivamento de longo prazo?"
+options:
+  - { id: a, text: "Camada Cool, com leitura online e mínimo de 30 dias." }
+  - { id: b, text: "Camada Cold, com leitura online e mínimo de 90 dias." }
+  - { id: c, text: "Camada Archive, offline e com mínimo de 180 dias." }
+  - { id: d, text: "Camada Hot, leitura imediata e sem retenção mínima." }
+explanation:
+  correct: "Archive é uma camada offline para dados raramente acessados, com latência flexível de algumas horas e duração mínima recomendada de 180 dias."
+  wrong:
+    a: "Cool continua online para leitura imediata e custa mais para armazenar do que Cold ou Archive."
+    b: "Cold continua online para recuperação rápida e custa mais para guardar do que Archive."
+    d: "Hot tem o custo de armazenamento mais alto e serve cargas ativas, não arquivos regulatórios de sete anos."

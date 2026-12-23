@@ -1,0 +1,16 @@
+id: dp900-q-0035
+exam: dp-900
+lang: pt-br
+scenario: "Uma empresa global de jogos consulta e atualiza perfis de jogadores por identificador em quatro regiões do Azure. A equipe precisa de baixa latência para operações pontuais e de um SLA de disponibilidade de 99,999% para leituras e gravações em uma configuração multirregional que atenda aos requisitos."
+question: "Que serviço de banco do Azure foi criado para essa carga de baixa latência distribuída globalmente?"
+options:
+  - { id: a, text: "Azure Files montado por SMB em várias regiões." }
+  - { id: b, text: "Azure Table storage em uma conta de uma região." }
+  - { id: c, text: "Azure Cosmos DB com várias regiões de gravação." }
+  - { id: d, text: "Serviço de agenda de pipeline do Azure Data Factory." }
+explanation:
+  correct: "O Azure Cosmos DB aceita gravações em várias regiões e oferece 99,999% de disponibilidade para leituras e gravações em configurações que atendem aos requisitos. A Microsoft especifica um SLA de latência abaixo de 10 milissegundos para operações pontuais de leitura e gravação compatíveis com conexão direta."
+  wrong:
+    a: "Azure Files fornece sistemas de arquivos compartilhados, não um banco NoSQL global distribuído com gravação ativa em várias regiões."
+    b: "Azure Table storage padrão não oferece gravações ativas globais nem o contrato de 99,999% do Cosmos DB."
+    d: "Azure Data Factory orquestra pipelines de dados, não leituras e gravações de jogos em milissegundos."

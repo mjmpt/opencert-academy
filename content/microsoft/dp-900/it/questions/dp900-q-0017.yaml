@@ -1,0 +1,31 @@
+id: dp900-q-0017
+exam: dp-900
+lang: it
+scenario: >
+  Un'azienda di e-commerce deve creare pipeline automatiche che acquisiscono JSON dei
+  clickstream, rimuovono i record duplicati, convertono le valute e caricano ogni ora
+  tabelle Delta curate in un lakehouse.
+question: Quale ruolo dati è responsabile della progettazione e della gestione di queste pipeline di acquisizione e trasformazione?
+options:
+  - id: a
+    text: Amministratore di database che ottimizza i timeout dei blocchi a livello di riga.
+  - id: b
+    text: Data engineer che crea pipeline di integrazione e preparazione dei dati.
+  - id: c
+    text: Analista dati che formatta le schede KPI per i dirigenti in Power BI.
+  - id: d
+    text: Tecnico dell'help desk che reimposta le password dei desktop degli utenti.
+explanation:
+  correct: >
+    I data engineer progettano, sviluppano e gestiscono pipeline di acquisizione, pulizia,
+    trasformazione e archiviazione che forniscono dati analitici affidabili.
+  wrong:
+    a: >
+      Gli amministratori di database si occupano di disponibilità, sicurezza, backup e
+      prestazioni operative del database, non di pipeline ETL tra sistemi.
+    c: >
+      Gli analisti dati modellano le metriche aziendali, interrogano dati curati e creano
+      report, anziché progettare pipeline di acquisizione orarie.
+    d: >
+      I tecnici dell'help desk gestiscono richieste di supporto degli utenti finali, non
+      pipeline per piattaforme dati cloud.

@@ -1,0 +1,21 @@
+id: dp900-q-0005
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  审计工程师检查一个数据湖区域，其中保存了 CSV 工资导出文件、JSON 遥测日志和 PDF 供应商合同。合规要求按数据表示类型对每项资产进行分类。
+question: 哪种分类正确匹配这三种资产？
+options:
+- id: a
+  text: CSV 是非结构化数据，JSON 是结构化数据，PDF 是半结构化数据。
+- id: b
+  text: CSV 是结构化数据，JSON 是半结构化数据，PDF 是非结构化数据。
+- id: c
+  text: CSV 是半结构化数据，JSON 是非结构化数据，PDF 是结构化数据。
+- id: d
+  text: CSV 是结构化数据，JSON 是结构化数据，PDF 是半结构化数据。
+explanation:
+  correct: 固定列的表格型 CSV 导出文件表示结构化数据，具有嵌套键的 JSON 日志表示半结构化数据，而布局自由的 PDF 合同通常属于非结构化数据。
+  wrong:
+    a: 这三个类别都被调换了。CSV 按行列组织，JSON 使用自描述键，PDF 保存布局自由的文档内容。
+    c: PDF 文档不遵循表格架构，JSON 包含明确的命名字段，而不是非结构化二进制内容。
+    d: JSON 支持灵活的嵌套字段，而不是严格固定的关系架构。PDF 合同通常视为非结构化数据。

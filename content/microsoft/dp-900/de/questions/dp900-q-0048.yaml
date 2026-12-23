@@ -1,0 +1,32 @@
+id: dp900-q-0048
+exam: dp-900
+lang: de
+scenario: >
+  Innerhalb von Microsoft Fabric Real-Time Intelligence müssen Ingenieure umfangreiche
+  Streamingprotokolle und Zeitreihenereignisse interaktiv mit Kusto Query Language (KQL)
+  abfragen. Bei überschrittenen Grenzwerten sollen automatische Warnungen ausgelöst werden.
+question: Welche Kombination von Fabric-Funktionen übernimmt KQL-Abfragen und Echtzeitwarnungen?
+options:
+  - id: a
+    text: Azure Files für KQL-Speicher und Queues für Dashboards.
+  - id: b
+    text: OneLake in der Ebene Cold für Protokolle und Excel-Pivot-Tabellen für Warnungen.
+  - id: c
+    text: SQL Server Agent für KQL-Protokolle und SMB-Freigaben für Auslöser.
+  - id: d
+    text: Eventhouse für KQL-Analysen und Activator für Warnregeln.
+explanation:
+  correct: >
+    In Fabric Real-Time Intelligence speichert Eventhouse Streamingereignisse und fragt sie
+    mit KQL oder T-SQL ab. Activator überwacht Bedingungen und löst automatische Warnungen
+    und Workflows aus.
+  wrong:
+    a: >
+      Azure Files und Queues sind Azure Storage-Dienste und keine Analyse- oder
+      Warnfunktionen von Fabric Real-Time Intelligence.
+    b: >
+      Kalter Objektspeicher und manuelle Tabellenkalkulationen führen keine Live-KQL-Abfragen
+      und keine automatischen Ereignisauslöser aus.
+    c: >
+      SQL Server Agent plant SQL Server-Aufträge. SMB-Freigaben speichern Dateien, führen
+      jedoch keine Fabric-KQL-Regeln aus.

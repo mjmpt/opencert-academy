@@ -1,0 +1,26 @@
+id: dp900-q-0033
+exam: dp-900
+lang: fr
+scenario: Une société financière doit conserver des archives d’audit fiscal dans Blob Storage pendant
+  sept ans, au coût de stockage le plus bas possible. Les demandes sont rares et le personnel peut attendre
+  plusieurs heures que les fichiers soient rétablis en ligne.
+question: Quel niveau d’accès et quelle durée minimale de stockage répondent à cette exigence d’archivage
+  à long terme ?
+options:
+- id: a
+  text: Niveau Cool, avec lectures en ligne et durée minimale de 30 jours.
+- id: b
+  text: Niveau Cold, avec lectures en ligne et durée minimale de 90 jours.
+- id: c
+  text: Niveau Archive, avec stockage hors ligne et durée minimale de 180 jours.
+- id: d
+  text: Niveau Hot, avec lecture immédiate et aucune durée minimale de conservation.
+explanation:
+  correct: Le niveau Archive est hors ligne et conçu pour les données rarement consultées, avec une latence
+    flexible de l’ordre de plusieurs heures et une durée minimale recommandée de 180 jours.
+  wrong:
+    a: Le niveau Cool reste en ligne pour des lectures immédiates et coûte plus cher à stocker que Cold
+      ou Archive.
+    b: Le niveau Cold reste en ligne pour une récupération rapide et coûte plus cher à stocker que Archive.
+    d: Le niveau Hot a le coût de stockage le plus élevé et vise les charges actives, pas les archives
+      réglementaires de sept ans.

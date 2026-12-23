@@ -1,0 +1,16 @@
+id: dp900-q-0052
+exam: dp-900
+lang: pt-br
+scenario: "Uma pessoa responsável pela controladoria financeira pede um único gráfico Power BI que mostre como a receita mensal variou nos últimos 24 meses, para que a liderança perceba picos sazonais e tendências contínuas."
+question: "Qual visual Power BI destaca melhor tendências contínuas ao longo do tempo?"
+options:
+  - { id: a, text: "Gráfico de funil com etapas sequenciais de um pipeline." }
+  - { id: b, text: "Mapa de árvore com retângulos hierárquicos aninhados." }
+  - { id: c, text: "Gráfico de linhas com valores ao longo de um intervalo contínuo." }
+  - { id: d, text: "Segmentação com botões de filtro interativos da página." }
+explanation:
+  correct: "Gráficos de linhas destacam a forma geral dos valores ao longo do tempo. Funcionam melhor com dados contínuos para mostrar tendências e padrões sazonais."
+  wrong:
+    a: "Gráficos de funil mostram etapas sequenciais de um processo, como um pipeline de conversão de vendas, e não tendências contínuas de 24 meses."
+    b: "Mapas de árvore mostram proporções hierárquicas em retângulos aninhados, sem um eixo temporal contínuo."
+    d: "Segmentações oferecem controles de filtro na tela, mas não plotam receita ao longo do tempo."

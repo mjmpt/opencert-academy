@@ -1,0 +1,21 @@
+id: dp900-q-0006
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一位分析工程師想在 Microsoft Fabric 中儲存數 TB 的精煉歷史銷售資料，讓 BI 工具僅讀取所需列並實現較高的壓縮率。
+question: Fabric Data Warehouse 和 Lakehouse Delta 表中的哪種底層儲存格式支援列式壓縮？
+options:
+- id: a
+  text: 由 Delta 交易日誌管理的 Parquet 檔案
+- id: b
+  text: 以空格分隔且未壓縮的純文字日誌檔案
+- id: c
+  text: 按行組織並重複包含標題行的分隔文字檔案
+- id: d
+  text: 按檔名前綴索引的嵌入式二進製圖像檔案
+explanation:
+  correct: Delta 表將資料儲存在 Parquet 檔案中，並使用基於檔案的交易日誌。Parquet 採用列式佈局，適合分析讀取和壓縮。
+  wrong:
+    b: 以空格分隔的純文字日誌缺少壓縮、列裁剪和交易中繼資料。
+    c: 分隔文字檔案按行儲存資料，不提供內建列式壓縮或 ACID 交易日誌。
+    d: 二進製圖像檔案無法像結構化分析列一樣高效地查詢。

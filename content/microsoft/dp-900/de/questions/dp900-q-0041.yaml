@@ -1,0 +1,32 @@
+id: dp900-q-0041
+exam: dp-900
+lang: de
+scenario: >
+  Ein Unternehmen sucht eine zentrale SaaS-Analyseplattform. Data Engineering, Data Factory,
+  Data Science, Real-Time Intelligence, Data Warehouse und Databases sollen eine gemeinsame
+  Speichergrundlage nutzen.
+question: Welche Microsoft-Plattform vereint all diese Analyseumgebungen auf gemeinsamem Speicher?
+options:
+  - id: a
+    text: Azure Queues in einem Speicherkonto.
+  - id: b
+    text: Azure Files mit hybridem Cloudcache.
+  - id: c
+    text: Azure Database for MySQL flexible server.
+  - id: d
+    text: Microsoft Fabric mit integrierten Workloads.
+explanation:
+  correct: >
+    Microsoft Fabric ist eine Analyseplattform von Ende zu Ende. Sie vereint Data Engineering,
+    Data Factory, Data Science, Real-Time Intelligence, Data Warehouse und Databases auf
+    einer gemeinsamen Compute- und Speichergrundlage.
+  wrong:
+    a: >
+      Azure Queues ist ein Nachrichtenspeicher für Anwendungskomponenten und keine integrierte
+      Analyseplattform.
+    b: >
+      Azure Files stellt freigegebene Dateisysteme bereit, nicht integrierte Spark-,
+      Warehouse- und Echtzeitanalysetools.
+    c: >
+      MySQL flexible server ist eine verwaltete relationale Open-Source-Datenbank und keine
+      einheitliche Analysesuite.

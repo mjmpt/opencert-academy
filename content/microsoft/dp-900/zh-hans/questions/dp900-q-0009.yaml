@@ -1,0 +1,21 @@
+id: dp900-q-0009
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  一位开发人员在 Azure Storage 上构建云应用，需要在订单接收 Web 应用与后台履约工作进程之间进行解耦的异步消息传递。
+question: 哪种 Azure Storage 数据服务适合此消息传递需求？
+options:
+- id: a
+  text: 通过 SMB 协议装载的 Azure Files
+- id: b
+  text: 用于可靠应用消息传递的 Azure Queues
+- id: c
+  text: 配置为离线 Archive 层的 Azure Blobs
+- id: d
+  text: 用于无架构实体属性的 Azure Tables
+explanation:
+  correct: Azure Queues 是 Azure Storage 中用于应用组件之间可靠异步通信的消息存储服务。
+  wrong:
+    a: Azure Files 通过 SMB 或 NFS 提供共享文件系统，而不是用于解耦工作进程的消息队列。
+    c: Archive 层 Blob 是离线对象存储，检索延迟以小时计，不适合实时工作进程消息传递。
+    d: Azure Tables 保存无架构的键值属性实体，而不是服务之间按顺序处理的工作消息。

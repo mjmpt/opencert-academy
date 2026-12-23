@@ -1,0 +1,16 @@
+id: dp900-q-0022
+exam: dp-900
+lang: es
+scenario: "Una persona desarrolladora júnior debe crear una tabla Invoices, añadir una fila de prueba y retirar el acceso de una cuenta contratista en una base relacional."
+question: "¿Qué grupo de categorías de instrucciones SQL corresponde a esas tareas en ese orden?"
+options:
+  - { id: a, text: "DML para crear la tabla, DCL para insertar la fila y DDL para revocar el acceso." }
+  - { id: b, text: "DCL para crear la tabla, DDL para insertar la fila y DML para revocar el acceso." }
+  - { id: c, text: "DDL para crear la tabla, DML para insertar la fila y DCL para revocar el acceso." }
+  - { id: d, text: "DML para crear la tabla, DDL para insertar la fila y DML para revocar el acceso." }
+explanation:
+  correct: "Data Definition Language (DDL) define objetos como tablas con CREATE; Data Manipulation Language (DML) modifica filas con INSERT; y Data Control Language (DCL) gestiona permisos con REVOKE."
+  wrong:
+    a: "DML manipula datos de filas, no definiciones de tablas; DCL controla permisos de seguridad, no inserta filas."
+    b: "DDL define objetos de esquema y DCL gestiona permisos, por lo que las tres asignaciones están fuera de orden."
+    d: "Crear tablas corresponde a DDL y revocar permisos a DCL, no a DML."

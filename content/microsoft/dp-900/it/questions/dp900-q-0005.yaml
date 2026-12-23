@@ -1,0 +1,32 @@
+id: dp900-q-0005
+exam: dp-900
+lang: it
+scenario: >
+  Un tecnico di audit esamina una zona del data lake che contiene esportazioni CSV delle
+  buste paga, log di telemetria JSON e contratti con i fornitori in PDF. La conformità
+  richiede di classificare ogni risorsa in base al tipo di rappresentazione dei dati.
+question: Quale classificazione abbina correttamente tutti e tre i tipi di risorsa?
+options:
+  - id: a
+    text: CSV è non strutturato, JSON è strutturato e PDF è semi-strutturato.
+  - id: b
+    text: CSV è strutturato, JSON è semi-strutturato e PDF è non strutturato.
+  - id: c
+    text: CSV è semi-strutturato, JSON è non strutturato e PDF è strutturato.
+  - id: d
+    text: CSV è strutturato, JSON è strutturato e PDF è semi-strutturato.
+explanation:
+  correct: >
+    Un'esportazione CSV tabellare con colonne fisse rappresenta dati strutturati. I log
+    JSON con chiavi annidate sono semi-strutturati, mentre i contratti PDF con impaginazione
+    libera sono non strutturati.
+  wrong:
+    a: >
+      Questa opzione scambia tutte e tre le categorie: CSV segue righe e colonne, JSON usa
+      chiavi auto-descrittive e PDF contiene testo libero.
+    c: >
+      I documenti PDF non impongono uno schema tabellare e JSON contiene campi denominati
+      espliciti, non contenuto binario non strutturato.
+    d: >
+      JSON consente campi annidati flessibili anziché uno schema relazionale rigido e fisso.
+      I contratti PDF sono generalmente considerati dati non strutturati.

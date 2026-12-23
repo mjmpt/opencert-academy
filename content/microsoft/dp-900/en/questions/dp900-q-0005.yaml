@@ -1,0 +1,35 @@
+id: dp900-q-0005
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An audit engineer reviews a single data lake zone holding CSV payroll exports, JSON telemetry logs, and PDF vendor contracts. Compliance requires classifying every asset by its data representation type."
+question: "Which classification accurately matches all three asset types?"
+options:
+  - { id: a, text: "CSV is unstructured, JSON is structured, and PDF is semi-structured." }
+  - { id: b, text: "CSV is structured, JSON is semi-structured, and PDF is unstructured." }
+  - { id: c, text: "CSV is semi-structured, JSON is unstructured, and PDF is structured." }
+  - { id: d, text: "CSV is structured, JSON is structured, and PDF is semi-structured." }
+answer: [b]
+explanation:
+  correct: "A tabular CSV export with fixed columns represents structured data, JSON logs with nested keys represent semi-structured data, and PDF contracts with free-form layout represent unstructured data."
+  wrong:
+    a: "This swaps all three categories: CSV follows rows and columns, JSON uses self-describing keys, and PDF files hold free-form document content."
+    c: "PDF documents do not enforce a tabular schema, and JSON contains explicit named fields rather than unstructured binary content."
+    d: "JSON allows flexible nested fields rather than a strict fixed relational schema, and PDF contracts are generally treated as unstructured data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake
+    title: "Introduction to Azure data lakes (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["structured data", "semistructured data", "unstructured data"]
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Describe ways to represent data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

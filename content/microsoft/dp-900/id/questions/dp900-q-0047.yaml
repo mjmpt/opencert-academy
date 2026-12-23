@@ -1,0 +1,20 @@
+id: dp900-q-0047
+exam: dp-900
+lang: id
+scenario: Tim operasi menerima clickstream dan telemetri berkelanjutan dari Event Hubs dan IoT Hub. Mereka ingin mendeteksi pola dengan kueri SQL kontinu dan mengirim hasil transformasi ke Azure SQL Database serta Blob Storage.
+question: Layanan Azure terkelola mana yang bertindak sebagai mesin pemrosesan streaming berbasis SQL untuk pipeline ini?
+options:
+- id: a
+  text: Pemicu jadwal bulanan Azure Data Factory.
+- id: b
+  text: Mesin pemrosesan Azure Stream Analytics.
+- id: c
+  text: Tingkat akses Cold Azure Blob Storage.
+- id: d
+  text: Azure Database for MySQL Community Edition.
+explanation:
+  correct: Azure Stream Analytics mengueri input streaming seperti Event Hubs dan IoT Hub dengan bahasa berbasis SQL, lalu dapat menulis hasilnya ke Azure SQL Database dan Blob Storage.
+  wrong:
+    a: Pemicu bulanan Data Factory memulai batch terjadwal. Tim memerlukan pemrosesan peristiwa kontinu saat peristiwa tiba.
+    c: Tingkat Cold Blob Storage menyimpan berkas yang jarang diakses, bukan menjalankan kueri SQL atas aliran peristiwa langsung.
+    d: MySQL adalah database relasional, bukan mesin pemrosesan streaming kontinu.

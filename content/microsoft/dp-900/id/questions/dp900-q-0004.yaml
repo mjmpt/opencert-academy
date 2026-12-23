@@ -1,0 +1,20 @@
+id: dp900-q-0004
+exam: dp-900
+lang: id
+scenario: Tim platform memasukkan pesanan pembelian XML ke zona staging. Setiap pesanan memiliki jumlah item baris yang berbeda dan atribut pengecualian pajak yang bersifat opsional.
+question: Mengapa XML diklasifikasikan sebagai data semi-terstruktur, bukan data yang sepenuhnya terstruktur?
+options:
+- id: a
+  text: XML hanya menyimpan larik biner terenkripsi tanpa teks yang dapat dibaca.
+- id: b
+  text: XML mencegah aplikasi mana pun mengurai nama bidang satu per satu.
+- id: c
+  text: XML memuat tag yang menjelaskan hierarki sekaligus mengizinkan atribut bervariasi.
+- id: d
+  text: XML memerlukan kubus OLAP sebelum rekaman dapat disimpan ke disk.
+explanation:
+  correct: XML menggunakan tag markup untuk menjelaskan nama bidang dan struktur bertingkat, tetapi setiap dokumen dapat memuat atribut opsional atau elemen berulang alih-alih bentuk baris tabel yang kaku.
+  wrong:
+    a: XML adalah markup berbasis teks, bukan data biner terenkripsi yang tidak transparan.
+    b: Tag XML memungkinkan parser menemukan dan membaca nama bidang serta elemen bertingkat secara eksplisit.
+    d: Kubus OLAP digunakan untuk kueri analitik dan tidak terkait dengan penyimpanan atau klasifikasi dokumen XML.

@@ -1,0 +1,27 @@
+id: dp900-q-0002
+exam: dp-900
+lang: fr
+scenario: Une API d’expédition renvoie des charges utiles JSON. Certains colis incluent des déclarations
+  douanières facultatives et des tableaux imbriqués d’événements de suivi, tandis que d’autres omettent
+  ces champs.
+question: Comment l’équipe de données doit-elle classer ces charges utiles JSON ?
+options:
+- id: a
+  text: Charges utiles binaires non structurées, sans balises de métadonnées.
+- id: b
+  text: Lignes relationnelles normalisées avec des clés étrangères fixes.
+- id: c
+  text: Enregistrements de cubes multidimensionnels conçus pour l’agrégation.
+- id: d
+  text: Données semi-structurées avec des champs auto-descriptifs flexibles.
+explanation:
+  correct: 'Les documents JSON sont semi-structurés : les clés et les structures imbriquées décrivent
+    chaque enregistrement tout en permettant des champs facultatifs ou variables d’un enregistrement à
+    l’autre.'
+  wrong:
+    a: Les données non structurées ne comportent pas d’étiquettes de champ explicites, alors que JSON
+      contient des clés nommées et une imbrication structurée.
+    b: Les lignes relationnelles exigent un schéma de table prédéfini et uniforme pour toutes les entrées
+      de la table.
+    c: Les cubes multidimensionnels sont des modèles d’agrégation analytique, et non des charges utiles
+      flexibles de messages d’API.

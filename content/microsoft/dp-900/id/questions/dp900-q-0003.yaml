@@ -1,0 +1,20 @@
+id: dp900-q-0003
+exam: dp-900
+lang: id
+scenario: Sebuah rumah sakit mengarsipkan citra rontgen hasil pemindaian, berkas audio dikte, dan video panduan pemulangan langsung ke penyimpanan objek cloud untuk retensi jangka panjang.
+question: Karakteristik apa yang paling tepat untuk kumpulan berkas ini?
+options:
+- id: a
+  text: Data tidak terstruktur tanpa skema baris atau bidang yang telah ditentukan.
+- id: b
+  text: Data terstruktur karena setiap berkas menggunakan kontainer penyimpanan yang sama.
+- id: c
+  text: Data semi-terstruktur karena setiap berkas memiliki ekstensi bernama.
+- id: d
+  text: Data relasional karena ID pasien terdapat dalam nama berkas.
+explanation:
+  correct: Gambar, audio, dan video adalah data tidak terstruktur karena konten internalnya tidak mengikuti model data berbentuk tabel atau berbasis tag yang telah ditentukan.
+  wrong:
+    b: Menyimpan berkas dalam kontainer yang sama hanya mengatur lokasi penyimpanan, bukan skema internal konten media.
+    c: Ekstensi berkas menunjukkan format untuk aplikasi pembuka, bukan skema rekaman deskriptif di dalam payload.
+    d: Mencantumkan ID dalam nama berkas tidak mengubah media biner menjadi tabel relasional dengan baris, kolom, dan hubungan.

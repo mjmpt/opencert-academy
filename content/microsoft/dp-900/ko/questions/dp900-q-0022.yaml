@@ -1,0 +1,20 @@
+id: dp900-q-0022
+exam: dp-900
+lang: ko
+scenario: 신입 개발자는 관계형 데이터베이스에서 새 Invoices 테이블을 만들고 테스트 송장 행 하나를 추가한 다음 계약자 계정의 접근 권한을 제거해야 합니다.
+question: 세 작업을 순서대로 맞게 분류한 SQL 문 범주는 무엇입니까?
+options:
+- id: a
+  text: 테이블 생성에는 DML, 행 추가에는 DCL, 접근 취소에는 DDL
+- id: b
+  text: 테이블 생성에는 DCL, 행 추가에는 DDL, 접근 취소에는 DML
+- id: c
+  text: 테이블 생성에는 DDL, 행 추가에는 DML, 접근 취소에는 DCL
+- id: d
+  text: 테이블 생성에는 DML, 행 추가에는 DDL, 접근 취소에는 DML
+explanation:
+  correct: 데이터 정의 언어(DDL)는 CREATE 같은 문으로 테이블을 정의하고, 데이터 조작 언어(DML)는 INSERT로 행을 수정하며, 데이터 제어 언어(DCL)는 REVOKE로 권한을 관리합니다.
+  wrong:
+    a: DML은 테이블 정의가 아니라 행 데이터를 조작하며, DCL은 행을 삽입하지 않고 보안 권한을 제어합니다.
+    b: DDL은 스키마 개체를 정의하고 DCL은 권한을 관리합니다. 세 가지 매핑이 모두 순서에 맞지 않습니다.
+    d: 테이블 생성은 DDL이고 권한 취소는 DCL이지 DML이 아닙니다.

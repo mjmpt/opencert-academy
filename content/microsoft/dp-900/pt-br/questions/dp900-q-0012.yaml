@@ -1,0 +1,16 @@
+id: dp900-q-0012
+exam: dp-900
+lang: pt-br
+scenario: "Uma equipe executiva consulta, a cada trimestre, cinco anos de vendas agrupadas por região, categoria de loja e produto. Ela quer evitar lentidão no banco de dados ativo dos pontos de venda."
+question: "Por que essa carga deve usar um sistema analítico OLAP em vez do banco OLTP?"
+options:
+  - { id: a, text: "OLAP otimiza agregações complexas e muitas leituras sem interromper gravações ativas." }
+  - { id: b, text: "OLAP aplica normalização de linhas mais rigorosa para alterações em um único registro." }
+  - { id: c, text: "OLAP elimina a necessidade de reter dados históricos de trimestres anteriores." }
+  - { id: d, text: "OLAP substitui chaves estrangeiras por arquivos binários de vídeo para ganhar velocidade." }
+explanation:
+  correct: "Sistemas OLAP são otimizados para cálculos complexos, tendências históricas e agregações com muitas leituras. Assim, os bancos transacionais continuam respondendo às operações ativas."
+  wrong:
+    b: "Sistemas OLTP usam normalização para evitar anomalias de gravação. Modelos analíticos costumam desnormalizar para acelerar leituras."
+    c: "Cargas OLAP preservam dados históricos para análise de tendências e séries temporais."
+    d: "OLAP usa esquemas analíticos estruturados, como estrela ou floco de neve, não arquivos de vídeo binários."

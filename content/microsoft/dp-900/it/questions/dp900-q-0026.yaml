@@ -1,0 +1,20 @@
+id: dp900-q-0026
+exam: dp-900
+lang: it
+scenario: Un ERP di produzione legacy esegue SQL Server in locale e richiede il controllo a livello di sistema operativo, driver di terze parti personalizzati e il controllo preciso delle finestre di manutenzione degli aggiornamenti di sistema durante una migrazione lift and shift.
+question: Quale opzione di distribuzione Azure SQL offre il controllo completo sia sul sistema operativo sia sul motore del database?
+options:
+- id: a
+  text: Il livello di calcolo serverless di Azure SQL Database.
+- id: b
+  text: Azure Cosmos DB con l’API NoSQL.
+- id: c
+  text: SQL Server in Azure Virtual Machines (IaaS).
+- id: d
+  text: Azure Data Lake Storage con ACL POSIX.
+explanation:
+  correct: SQL Server in Azure Virtual Machines viene eseguito come IaaS e offre il controllo completo del sistema operativo, delle impostazioni del motore di database, dei modelli di recupero e delle pianificazioni di manutenzione.
+  wrong:
+    a: Azure SQL Database è PaaS e sottrae al tenant il controllo sul sistema operativo sottostante e sugli aggiornamenti.
+    b: Azure Cosmos DB è una piattaforma NoSQL gestita, non SQL Server con controllo a livello di sistema operativo.
+    d: Azure Data Lake Storage archivia file oggetto per l’analisi e non esegue carichi di lavoro ERP basati su SQL Server.

@@ -1,0 +1,29 @@
+id: dp900-q-0016
+exam: dp-900
+lang: it
+scenario: >
+  Un fornitore di servizi sanitari riceve un ticket di audit che richiede autorizzazioni
+  basate sui ruoli, verifica automatizzata dei backup, pianificazione delle patch e test di
+  ripristino per i database Azure SQL.
+question: Quale ruolo dati è principalmente responsabile di queste attività operative sul database?
+options:
+  - id: a
+    text: Stakeholder aziendale che scrive riepiloghi trimestrali per il consiglio di amministrazione.
+  - id: b
+    text: Grafico che formatta la tipografia di una presentazione.
+  - id: c
+    text: Analista dati che crea visualizzazioni interattive delle tendenze di vendita.
+  - id: d
+    text: Amministratore di database che gestisce sicurezza, backup e disponibilità.
+explanation:
+  correct: >
+    Gli amministratori di database gestiscono l'integrità operativa dei database, inclusi
+    controllo degli accessi, sicurezza, backup, patching e preparazione al ripristino.
+  wrong:
+    a: >
+      Gli stakeholder aziendali consultano i report e prendono decisioni, anziché configurare
+      backup o autorizzazioni del database.
+    b: I grafici non gestiscono engine di database cloud o piani di ripristino.
+    c: >
+      Gli analisti dati esplorano dataset curati e creano report e visualizzazioni, anziché
+      gestire backup e operazioni di sicurezza.

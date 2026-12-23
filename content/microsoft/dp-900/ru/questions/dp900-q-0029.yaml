@@ -1,0 +1,20 @@
+id: dp900-q-0029
+exam: dp-900
+lang: ru
+scenario: Предприятию нужно перенести несколько взаимозависимых локальных баз данных SQL Server в PaaS. Решение должно сохранять широкую совместимость на уровне экземпляра SQL Server, но не требовать управления базовой гостевой операционной системой.
+question: Какой компонент семейства Azure SQL занимает место между PaaS для отдельной базы и IaaS на виртуальной машине?
+options:
+- id: a
+  text: Azure SQL Managed Instance.
+- id: b
+  text: Azure Database for MySQL flexible server.
+- id: c
+  text: SQL Server на Azure Virtual Machines.
+- id: d
+  text: Конечная точка Kafka в Azure Event Hubs.
+explanation:
+  correct: Azure SQL Managed Instance предоставляет управляемую среду PaaS с высокой совместимостью на уровне экземпляра SQL Server. Это упрощает миграцию и устраняет необходимость управлять ОС.
+  wrong:
+    b: MySQL flexible server предназначена для нагрузок MySQL с открытым исходным кодом, а не для миграции SQL Server.
+    c: SQL Server на Azure Virtual Machines относится к IaaS. Команде по-прежнему нужно управлять гостевой ОС и исправлениями.
+    d: Azure Event Hubs это платформа приема потоковых данных, а не служба реляционной базы данных.

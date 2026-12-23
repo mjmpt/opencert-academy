@@ -1,0 +1,31 @@
+id: dp900-q-0012
+exam: dp-900
+lang: de
+scenario: >
+  Ein Führungsteam führt vierteljährliche Rentabilitätsabfragen über fünf Jahre
+  Verkaufshistorie aus. Die Daten werden nach Region, Filialkategorie und Produktkategorie
+  gruppiert, ohne die Live-Kassendatenbank zu verlangsamen.
+question: Warum sollte dieser Workload auf einem Analysesystem (OLAP) statt direkt auf der OLTP-Datenbank ausgeführt werden?
+options:
+  - id: a
+    text: OLAP optimiert komplexe, leseintensive Aggregationen, ohne aktive Schreibvorgänge zu beeinträchtigen.
+  - id: b
+    text: OLAP erzwingt eine strengere Normalisierung auf Zeilenebene für Aktualisierungen einzelner Datensätze.
+  - id: c
+    text: OLAP macht die Aufbewahrung historischer Daten aus früheren Quartalen überflüssig.
+  - id: d
+    text: OLAP ersetzt Fremdschlüssel durch binäre Rohvideodateien, um die Leistung zu erhöhen.
+explanation:
+  correct: >
+    OLAP-Systeme sind auf komplexe Berechnungen, Abfragen historischer Trends und
+    leseintensive Aggregationen ausgelegt. So bleiben aktive Transaktionsdatenbanken
+    reaktionsfähig.
+  wrong:
+    b: >
+      OLTP-Systeme nutzen strikte Normalisierung, um Schreibanomalien zu vermeiden.
+      Analytische Modelle werden für schnellere Lesevorgänge oft denormalisiert.
+    c: >
+      OLAP-Workloads bewahren historische Daten gerade für Trend- und Zeitreihenanalysen auf.
+    d: >
+      OLAP nutzt strukturierte Analyseschemata wie Stern- oder Schneeflockenschemata,
+      keine binären Videodateien.

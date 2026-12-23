@@ -1,0 +1,20 @@
+id: dp900-q-0026
+exam: dp-900
+lang: ru
+scenario: Устаревшая ERP-система производителя работает на локальном SQL Server и требует управления на уровне ОС, пользовательских сторонних драйверов и точного контроля расписания технического обслуживания и системных обновлений при миграции без перепроектирования.
+question: Какой вариант развертывания Azure SQL дает полный контроль и над операционной системой, и над ядром базы данных?
+options:
+- id: a
+  text: Уровень бессерверных вычислений Azure SQL Database.
+- id: b
+  text: Azure Cosmos DB с API NoSQL.
+- id: c
+  text: SQL Server на Azure Virtual Machines (IaaS).
+- id: d
+  text: Azure Data Lake Storage с ACL POSIX.
+explanation:
+  correct: SQL Server на Azure Virtual Machines работает как IaaS и предоставляет полный контроль над ОС, параметрами ядра базы данных, моделями восстановления и графиками обслуживания.
+  wrong:
+    a: Azure SQL Database относится к PaaS и скрывает от клиента базовую операционную систему и управление установкой исправлений.
+    b: Azure Cosmos DB это управляемая платформа NoSQL, а не SQL Server с контролем на уровне ОС.
+    d: Azure Data Lake Storage хранит объектные файлы для аналитики и не запускает рабочие нагрузки SQL Server ERP.

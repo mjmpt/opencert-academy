@@ -1,0 +1,22 @@
+id: dp900-q-0010
+exam: dp-900
+lang: ja
+scenario: セキュリティ エンジニアは、複数チームの分析プラットフォーム向けに Azure Data Lake Storage を評価しています。コスト効率のよい階層型オブジェクト ストレージ上で、ディレクトリ
+  レベルのアトミックな名前変更と POSIX 形式のアクセス制御リストが必要です。
+question: Blob Storage にファイル システムのセマンティクスと POSIX ACL を追加する Azure Storage の機能はどれですか。
+options:
+- id: a
+  text: Azure Data Lake Storage で有効にする階層型名前空間
+- id: b
+  text: Azure Files で構成する共有 SMB マウント権限
+- id: c
+  text: 標準のページ Blob 内にあるフラットな仮想フォルダーの接頭辞
+- id: d
+  text: Azure Queues の低温層からアーカイブ層への自動ライフサイクル規則
+explanation:
+  correct: Azure Data Lake Storage は Azure Blob Storage を基盤とし、階層型名前空間によって実際のディレクトリ、アトミック操作、ビッグ データ分析向けの
+    POSIX 形式 ACL を実現します。
+  wrong:
+    b: Azure Files は管理された SMB と NFS のファイル共有を提供します。Data Lake Storage のセマンティクスを備えた Blob Storage のオブジェクト層ではありません。
+    c: 標準のフラットな Blob の接頭辞はフォルダーを模擬するだけで、アトミックなディレクトリ操作や POSIX ACL は提供しません。
+    d: Azure Queues はメッセージを保存するサービスで、Blob のアクセス層や POSIX ディレクトリ セキュリティは提供しません。

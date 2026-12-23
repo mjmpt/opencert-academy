@@ -1,0 +1,16 @@
+id: dp900-q-0031
+exam: dp-900
+lang: pt-br
+scenario: "Uma equipe híbrida de engenharia usa estações Windows, Linux e macOS. Elas precisam montar ao mesmo tempo uma pasta de projeto compartilhada e manter sincronizado um cache no Windows Server local."
+question: "Que serviço do Azure Storage fornece esses sistemas de arquivos compartilhados gerenciados?"
+options:
+  - { id: a, text: "Azure Table storage com entidades sem esquema fixo." }
+  - { id: b, text: "Azure Files com SMB e Azure File Sync." }
+  - { id: c, text: "Azure Blob Storage configurado na camada Archive." }
+  - { id: d, text: "Azure Cosmos DB com a API Apache Gremlin." }
+explanation:
+  correct: "Azure Files fornece compartilhamentos gerenciados acessados ao mesmo tempo por SMB, em Windows, Linux e macOS, ou NFS. Também integra com Azure File Sync para cache híbrido."
+  wrong:
+    a: "Azure Table storage guarda entidades NoSQL, não pastas compartilhadas que podem ser montadas."
+    c: "Blobs Archive são objetos offline. Não podem ser montados diretamente como compartilhamentos concorrentes do sistema operacional."
+    d: "Azure Cosmos DB for Apache Gremlin é um banco de grafos, não um serviço de compartilhamento de arquivos."

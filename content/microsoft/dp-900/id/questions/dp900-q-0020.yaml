@@ -1,0 +1,20 @@
+id: dp900-q-0020
+exam: dp-900
+lang: id
+scenario: Tim inventaris memigrasikan spreadsheet ke database relasional. Mereka memerlukan kolom pengenal pada tabel Products yang mengidentifikasi setiap baris produk secara unik tanpa mengizinkan entri duplikat atau null.
+question: Kendala relasional apa yang menerapkan pengenal baris unik ini?
+options:
+- id: a
+  text: Kolom label deskriptif yang tidak unik.
+- id: b
+  text: Kunci primer yang ditetapkan pada tabel Products.
+- id: c
+  text: Slicer laporan hanya baca yang dibuat di Power BI.
+- id: d
+  text: Komentar teks terdenormalisasi yang disalin ke seluruh pesanan.
+explanation:
+  correct: Kunci primer mengidentifikasi setiap baris dalam tabel relasional secara unik dan mencegah nilai kunci duplikat atau tidak ada.
+  wrong:
+    a: Label deskriptif dapat berulang pada produk berbeda dan tidak menerapkan keunikan baris.
+    c: Slicer Power BI memfilter visual laporan dan tidak menerapkan integritas di dalam tabel database.
+    d: Komentar teks bebas tidak dapat berfungsi sebagai pengenal baris unik yang andal.

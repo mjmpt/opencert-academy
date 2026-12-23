@@ -1,0 +1,28 @@
+id: dp900-q-0008
+exam: dp-900
+lang: fr
+scenario: Une entreprise de logistique téléverse des fichiers GPS bruts, des manifestes XML et des photos
+  de maintenance dans un dépôt Azure central avant de décider comment les notebooks en aval analyseront
+  ou transformeront les données.
+question: Quelle approche permet de conserver les fichiers natifs bruts et d’appliquer la structure uniquement
+  lors de leur lecture ?
+options:
+- id: a
+  text: Une base de données transactionnelle relationnelle avec schéma à l’écriture.
+- id: b
+  text: Un cache clé-valeur en mémoire contenant des jetons texte fixes.
+- id: c
+  text: Un cube multidimensionnel imposant des hiérarchies préagrégées.
+- id: d
+  text: Une architecture de lac de données avec schéma à la lecture.
+explanation:
+  correct: Un lac de données conserve les fichiers structurés, semi-structurés et non structurés dans
+    leur format natif brut, puis applique un schéma à la lecture lorsque les charges analytiques interrogent
+    les données.
+  wrong:
+    a: Les bases relationnelles imposent un schéma à l’écriture avant que les lignes puissent être insérées
+      dans les tables.
+    b: Un cache clé-valeur sert aux recherches rapides de petits éléments, pas à l’archivage brut multiformat
+      ni à l’exploration analytique.
+    c: Les cubes multidimensionnels exigent des dimensions et des agrégations prédéfinies, au lieu d’accepter
+      des fichiers bruts non analysés.

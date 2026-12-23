@@ -1,0 +1,31 @@
+id: dp900-q-0037
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retail engineering group migrates an existing MongoDB catalog application to Azure and wants to keep using familiar MongoDB drivers and document semantics on a fully managed service."
+question: "Which Azure Cosmos DB API supports existing MongoDB document applications?"
+options:
+  - { id: a, text: "Azure Cosmos DB for Apache Gremlin." }
+  - { id: b, text: "Azure Cosmos DB for Apache Cassandra." }
+  - { id: c, text: "Azure Cosmos DB for Table." }
+  - { id: d, text: "Azure Cosmos DB for MongoDB." }
+answer: [d]
+explanation:
+  correct: "Azure Cosmos DB for MongoDB allows document-oriented applications to run on a fully managed Cosmos DB backend using MongoDB compatibility."
+  wrong:
+    a: "Apache Gremlin is for graph models rather than MongoDB document apps."
+    b: "Apache Cassandra is for wide column-family tables rather than MongoDB collections."
+    c: "Table API serves simple key-attribute entities compatible with Azure Tables."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/overview
+    title: "What is Azure Cosmos DB for MongoDB? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Azure Cosmos DB for MongoDB", "MongoDB"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

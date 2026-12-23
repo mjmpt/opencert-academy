@@ -1,0 +1,31 @@
+id: dp900-q-0011
+exam: dp-900
+lang: de
+scenario: >
+  Eine Regionalbank verarbeitet jede Sekunde Tausende Kartenzahlungen und
+  Saldenübertragungen. Jede Transaktion muss vollständig festgeschrieben oder sauber
+  zurückgesetzt werden und eine geringe Antwortlatenz haben.
+question: Welcher Daten-Workload-Typ passt zu diesem operativen Zahlungssystem?
+options:
+  - id: a
+    text: Batchberichte über archivierte Jahresabschlüsse.
+  - id: b
+    text: Aktualisierung eines Online Analytical Processing (OLAP)-Cubes.
+  - id: c
+    text: Online Transaction Processing (OLTP)-Workload.
+  - id: d
+    text: Archivierung und Transkodierung unstrukturierter Medien.
+explanation:
+  correct: >
+    OLTP-Systeme erfassen alltägliche Geschäftsvorgänge wie Zahlungen und Bestellungen
+    mit geringer Latenz und ACID-Transaktionsgarantien.
+  wrong:
+    a: >
+      Batchberichte aggregieren historische Momentaufnahmen nach einem Zeitplan. Sie
+      schreiben keine einzelnen aktuellen Zahlungen fest.
+    b: >
+      OLAP unterstützt komplexe Analyseabfragen und Trendberechnungen, nicht das
+      Festschreiben aktueller Zahlungen.
+    d: >
+      Medienarchivierung verwaltet Binärdateien wie Audio und Video, keine atomaren
+      Transaktionen in einem Bankbuch.

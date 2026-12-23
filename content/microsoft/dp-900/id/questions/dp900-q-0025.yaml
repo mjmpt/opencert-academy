@@ -1,0 +1,20 @@
+id: dp900-q-0025
+exam: dp-900
+lang: id
+scenario: Startup perangkat lunak membangun aplikasi web cloud baru di Azure. Tim menginginkan opsi mesin SQL Server relasional yang dikelola penuh (PaaS), dengan patch otomatis dan pengelolaan infrastruktur minimal.
+question: Anggota keluarga Azure SQL mana yang paling sesuai untuk aplikasi cloud-native modern?
+options:
+- id: a
+  text: Azure SQL Database yang dikonfigurasi sebagai layanan PaaS.
+- id: b
+  text: SQL Server yang dipasang secara manual di Azure VM.
+- id: c
+  text: Azure Table Storage dengan baris entitas tanpa skema.
+- id: d
+  text: Azure Files untuk menampung lampiran MDF lokal bersama.
+explanation:
+  correct: Azure SQL Database adalah database relasional terkelola sebagai layanan (PaaS) yang dibangun di atas mesin SQL Server dan dirancang untuk aplikasi cloud modern dengan beban operasional rendah.
+  wrong:
+    b: SQL Server di Azure Virtual Machines adalah penerapan IaaS. Tim tetap bertanggung jawab atas pemeliharaan OS dan mesin database.
+    c: Azure Table Storage merupakan penyimpanan NoSQL kunci-atribut, bukan mesin SQL Server relasional.
+    d: Azure Files menyediakan berbagi berkas SMB dan NFS, bukan layanan mesin database SQL Server terkelola.

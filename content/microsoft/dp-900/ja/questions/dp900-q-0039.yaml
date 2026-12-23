@@ -1,0 +1,20 @@
+id: dp900-q-0039
+exam: dp-900
+lang: ja
+scenario: IoT 開発チームは、元の Azure Table storage では要件を満たせなくなりました。アプリケーションにはグローバル分散、自動セカンダリ インデックス、従量課金型のサーバーレス モードが必要ですが、統一された Azure Tables SDK は使い続けたいと考えています。
+question: SDK との互換性を保ちながらグローバル分散と自動セカンダリ インデックスを追加できる移行先はどれですか。
+options:
+- id: a
+  text: テーブル エンティティを Azure Files SMB 共有に移す。
+- id: b
+  text: テーブル行をオフラインの Archive Blob に変換する。
+- id: c
+  text: Azure Cosmos DB for Table に移行する。
+- id: d
+  text: ストレージ アカウントを Azure Event Hubs に置き換える。
+explanation:
+  correct: Azure Cosmos DB for Table は Azure Table storage と統一された Azure Tables SDK を共有します。さらに、グローバル分散、高可用性、自動セカンダリ インデックス、サーバーレス モードを提供します。
+  wrong:
+    a: Azure Files はマウント可能なファイル共有を提供します。Azure Tables SDK と互換性のある NoSQL データベースではありません。
+    b: Archive Blob はオフラインのオブジェクト ストレージです。インデックス付きのキーと属性のクエリを処理できません。
+    d: Azure Event Hubs はリアルタイム イベント ストリームを取り込みます。クエリ可能なキーと属性のテーブル エンティティを保存するサービスではありません。

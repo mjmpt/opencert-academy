@@ -1,0 +1,26 @@
+id: dp900-q-0018
+exam: dp-900
+lang: fr
+scenario: Un directeur marketing demande un rapport Power BI interactif qui compare le taux de désabonnement
+  des clients selon les niveaux d’abonnement, avec des filtres et des graphiques clairs alimentés par
+  un entrepôt de données préparé.
+question: Quel rôle lié aux données correspond le mieux à la transformation de ces données préparées en
+  rapports visuels et en informations utiles ?
+options:
+- id: a
+  text: Analyste de données qui modélise les indicateurs et crée des visualisations interactives.
+- id: b
+  text: Ingénieur de données qui déploie des réseaux virtuels pour les nœuds d’ingestion.
+- id: c
+  text: Administrateur de bases de données qui teste une restauration ponctuelle.
+- id: d
+  text: Opérateur de stockage qui configure les périodes de rétention du niveau Archive.
+explanation:
+  correct: Les analystes de données inspectent, modélisent et visualisent les données préparées afin de
+    répondre aux questions métier au moyen de rapports et de tableaux de bord.
+  wrong:
+    b: La mise en réseau de l’infrastructure d’ingestion relève de l’ingénierie des données et de l’exploitation
+      de la plateforme cloud, pas de la création de rapports.
+    c: Les tests de restauration relèvent de l’administration opérationnelle des bases de données.
+    d: La gestion des niveaux de stockage concerne les coûts de rétention, pas la création de rapports
+      interactifs sur le désabonnement.

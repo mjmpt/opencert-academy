@@ -1,0 +1,27 @@
+id: dp900-q-0015
+exam: dp-900
+lang: fr
+scenario: Un tableau de bord des opérations de fabrication affiche, sur plusieurs années, le nombre de
+  défauts organisé selon un schéma en cube, en étoile ou en flocon, et couvre de centaines de gigaoctets
+  à plusieurs pétaoctets d’enregistrements.
+question: Quelle catégorie de traitement prend directement en charge ce schéma de rapport et cette échelle
+  ?
+options:
+- id: a
+  text: Stockage de session clé-valeur pour une seule ligne.
+- id: b
+  text: Modification de formules dans un tableur de bureau.
+- id: c
+  text: OLAP (traitement analytique en ligne).
+- id: d
+  text: OLTP (traitement transactionnel en ligne).
+explanation:
+  correct: OLAP utilise des schémas en cube, en étoile ou en flocon et s’étend de centaines de gigaoctets
+    à plusieurs pétaoctets pour répondre à des requêtes analytiques complexes.
+  wrong:
+    a: Les magasins clé-valeur servent aux recherches rapides à partir d’une clé unique, pas aux agrégations
+      analytiques sur des schémas couvrant plusieurs années.
+    b: Les tableurs locaux ne gèrent pas efficacement des centaines de gigaoctets à plusieurs pétaoctets
+      d’historique des défauts.
+    d: OLTP se concentre sur les transactions opérationnelles individuelles, et non sur les schémas de
+      rapport couvrant plusieurs années.

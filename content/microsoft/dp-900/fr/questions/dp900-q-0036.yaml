@@ -1,0 +1,25 @@
+id: dp900-q-0036
+exam: dp-900
+lang: fr
+scenario: Une équipe de détection de fraude modélise des comptes, appareils, commerçants et adresses IP
+  partagées sous forme de sommets et d’arêtes reliés. Les enquêteurs doivent parcourir en temps réel des
+  chemins relationnels à plusieurs sauts.
+question: Quelle API Azure Cosmos DB est spécialement conçue pour les modèles de données en graphe ?
+options:
+- id: a
+  text: Azure Cosmos DB pour Apache Gremlin.
+- id: b
+  text: Azure Cosmos DB pour Apache Cassandra.
+- id: c
+  text: Azure Cosmos DB pour Table.
+- id: d
+  text: Azure Cosmos DB pour MongoDB.
+explanation:
+  correct: Azure Cosmos DB pour Apache Gremlin prend en charge les charges de travail de graphe composées
+    de sommets et d’arêtes, adaptées aux parcours centrés sur les relations.
+  wrong:
+    b: L’API Apache Cassandra cible les modèles de données en colonnes larges, pas les parcours de graphes.
+    c: L’API Table cible des entités clé-valeur compatibles avec les kits de développement logiciel d’Azure
+      Table Storage.
+    d: L’API MongoDB cible des charges de travail documentaires JSON ou BSON pour les applications compatibles
+      MongoDB.

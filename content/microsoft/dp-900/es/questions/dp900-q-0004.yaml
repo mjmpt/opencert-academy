@@ -1,0 +1,16 @@
+id: dp900-q-0004
+exam: dp-900
+lang: es
+scenario: "Un equipo de plataforma ingiere pedidos de compra XML en una zona de preparación. Cada pedido incluye una cantidad distinta de líneas y atributos opcionales de exención fiscal."
+question: "¿Por qué XML se clasifica como semiestructurado y no como estrictamente estructurado?"
+options:
+  - { id: a, text: "Solo almacena matrices binarias cifradas, sin texto legible." }
+  - { id: b, text: "Impide que cualquier aplicación analice nombres de campos individuales." }
+  - { id: c, text: "Incluye etiquetas que describen jerarquías y permite atributos variables." }
+  - { id: d, text: "Requiere un cubo OLAP antes de guardar registros en disco." }
+explanation:
+  correct: "XML usa etiquetas de marcado para describir nombres de campos y anidamiento, pero los documentos pueden incluir atributos opcionales o elementos repetidos en vez de filas rígidas."
+  wrong:
+    a: "XML es un formato de marcado basado en texto, no datos binarios cifrados y opacos."
+    b: "Las etiquetas XML permiten explícitamente que los analizadores localicen y lean nombres de campos y elementos anidados."
+    d: "Los cubos OLAP se usan para consultas analíticas y no guardan ni clasifican documentos XML."

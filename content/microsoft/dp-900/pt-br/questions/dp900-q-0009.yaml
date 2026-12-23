@@ -1,0 +1,16 @@
+id: dp900-q-0009
+exam: dp-900
+lang: pt-br
+scenario: "Uma pessoa desenvolvedora cria uma aplicação na nuvem que precisa trocar mensagens assíncronas entre o site de entrada de pedidos e um worker de atendimento executado sobre Azure Storage."
+question: "Que serviço de dados do Azure Storage atende a esse requisito de mensagens?"
+options:
+  - { id: a, text: "Azure Files montado pelo protocolo SMB." }
+  - { id: b, text: "Azure Queues para mensagens confiáveis entre aplicações." }
+  - { id: c, text: "Azure Blobs configurado na camada Archive offline." }
+  - { id: d, text: "Azure Tables para atributos de entidades sem esquema fixo." }
+explanation:
+  correct: "Azure Queues é o serviço de mensagens do Azure Storage para comunicação assíncrona confiável entre componentes de aplicação."
+  wrong:
+    a: "Azure Files expõe sistemas de arquivos compartilhados por SMB ou NFS, não filas de mensagens para desacoplar workers."
+    c: "Blobs na camada Archive são objetos offline, com horas de latência para recuperação. Não servem para mensagens de workers ativos."
+    d: "Azure Tables guarda entidades sem esquema rígido, com chave e atributos, em vez de mensagens de trabalho entre serviços."

@@ -1,0 +1,25 @@
+id: dp900-q-0038
+exam: dp-900
+lang: fr
+scenario: Une entreprise de télécommunications exploite déjà une application reposant sur des tables en
+  colonnes larges Apache Cassandra. Elle veut passer à une API Azure Cosmos DB gérée avec un minimum de
+  modifications du modèle de données en colonnes.
+question: Quelle API l’équipe doit-elle choisir dans Azure Cosmos DB ?
+options:
+- id: a
+  text: Azure Cosmos DB pour Apache Gremlin et ses arêtes de graphe.
+- id: b
+  text: Azure Cosmos DB pour Apache Cassandra et ses familles de colonnes.
+- id: c
+  text: Azure Cosmos DB pour Table et ses recherches simples clé-valeur.
+- id: d
+  text: Azure Database for MySQL flexible server et ses tables SQL.
+explanation:
+  correct: Azure Cosmos DB pour Apache Cassandra fournit un magasin de familles de colonnes géré et compatible
+    avec les charges de travail Apache Cassandra existantes.
+  wrong:
+    a: Apache Gremlin modélise des sommets et des arêtes de graphe, pas des familles de colonnes larges.
+    c: L’API Table sert au stockage simple clé-attribut et non à la compatibilité des familles de colonnes
+      Cassandra.
+    d: Azure Database for MySQL flexible server est un service de base de données relationnelle qui ne
+      fait pas partie d’Azure Cosmos DB.

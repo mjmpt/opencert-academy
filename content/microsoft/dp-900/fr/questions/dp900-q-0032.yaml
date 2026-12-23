@@ -1,0 +1,28 @@
+id: dp900-q-0032
+exam: dp-900
+lang: fr
+scenario: Une équipe d’exploitation stocke des rapports PDF réglementaires dans Azure Blob Storage. Après
+  30 jours, les fichiers sont rarement lus, doivent pouvoir être récupérés rapidement en cas d’audit et
+  doivent rester économiques pendant au moins 90 jours avant leur archivage.
+question: Quel niveau d’accès Azure Blob Storage en ligne est optimisé pour des données rarement consultées,
+  avec une durée minimale de conservation recommandée de 90 jours ?
+options:
+- id: a
+  text: Le niveau Cold, pour un accès rare avec une récupération rapide.
+- id: b
+  text: Le niveau Hot, pour des lectures et écritures actives fréquentes.
+- id: c
+  text: Le niveau Cool, avec une durée minimale de 30 jours.
+- id: d
+  text: Le niveau Archive, qui exige une réhydratation hors ligne en plusieurs heures.
+explanation:
+  correct: Le niveau Cold est un niveau en ligne optimisé pour les données rarement consultées qui doivent
+    rester rapidement accessibles. Son coût de stockage est inférieur à celui de Cool et la durée minimale
+    recommandée est de 90 jours.
+  wrong:
+    b: Le niveau Hot a le coût de stockage le plus élevé et convient aux objets blob consultés ou modifiés
+      fréquemment.
+    c: Le niveau Cool cible les données rarement consultées avec une durée minimale de 30 jours, et non
+      le stockage rare pendant 90 jours.
+    d: Le niveau Archive est hors ligne, exige une latence de réhydratation de plusieurs heures et prévoit
+      une durée minimale de 180 jours.

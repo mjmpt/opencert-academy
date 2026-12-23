@@ -1,0 +1,20 @@
+id: dp900-q-0042
+exam: dp-900
+lang: ko
+scenario: Microsoft Fabric 데이터 엔지니어링 팀은 OneLake에 데이터 사본 하나만 유지하려 합니다. 엔지니어는 Apache Spark 노트북에서 처리하고 분석가는 읽기 전용 T-SQL 편집기에서 같은 Delta 테이블을 쿼리하며 외부 소스 바로 가기도 필요합니다.
+question: 같은 Delta Lake 사본에서 Spark 처리와 SQL 분석 엔드포인트를 모두 제공하는 Fabric 항목은 무엇입니까?
+options:
+- id: a
+  text: Microsoft Fabric의 Lakehouse
+- id: b
+  text: Azure Table storage 컨테이너
+- id: c
+  text: Event Hubs 소비자 그룹
+- id: d
+  text: Power BI 정적 PDF 내보내기
+explanation:
+  correct: Fabric Lakehouse는 데이터를 Delta Lake 형식으로 한 번 저장하고 Apache Spark와 읽기 전용 T-SQL SQL 분석 엔드포인트를 지원합니다. OneLake 바로 가기를 사용하면 외부 데이터를 복사하지 않고 접근할 수 있습니다.
+  wrong:
+    b: Azure Table storage는 간단한 키-속성 NoSQL 엔터티를 저장하며 Spark나 Delta Lakehouse SQL 엔드포인트는 없습니다.
+    c: Event Hubs 소비자 그룹은 스트리밍 판독기 위치를 추적하며 분석용 Delta 테이블을 저장하지 않습니다.
+    d: 정적 PDF 내보내기는 Spark 처리나 T-SQL 쿼리가 불가능합니다.

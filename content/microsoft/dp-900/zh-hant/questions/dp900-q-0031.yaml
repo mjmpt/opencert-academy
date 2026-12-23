@@ -1,0 +1,21 @@
+id: dp900-q-0031
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一個混合工程團隊使用 Windows、Linux 和 macOS 工作站，需要同時掛載同一個共用項目資料夾，並將本機 Windows Server 快取同步到雲端。
+question: 哪種 Azure Storage 服務提供此類受控共用檔案系統？
+options:
+- id: a
+  text: 使用無架構實體的 Azure Table Storage
+- id: b
+  text: Azure Files 和 Azure File Sync，使用 SMB
+- id: c
+  text: 設定為 Archive 層的 Azure Blob Storage
+- id: d
+  text: 使用 Apache Gremlin API 的 Azure Cosmos DB
+explanation:
+  correct: Azure Files 提供完全受控的雲檔案共用，可透過 SMB 供 Windows、Linux 和 macOS 同時存取，也可透過 NFS 存取，並能與 Azure File Sync 整合以支援混合快取。
+  wrong:
+    a: Azure Table Storage 儲存 NoSQL 實體，不提供可掛載的共用資料夾。
+    c: Archive 層 Blob 是離線物件儲存，不能直接掛載為多個作業系統可同時使用的檔案共用。
+    d: Apache Gremlin 版 Azure Cosmos DB 是圖資料庫服務，不是檔案共用服務。

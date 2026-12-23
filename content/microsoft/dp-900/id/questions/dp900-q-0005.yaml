@@ -1,0 +1,20 @@
+id: dp900-q-0005
+exam: dp-900
+lang: id
+scenario: Engineer audit meninjau satu zona data lake yang berisi ekspor penggajian CSV, log telemetri JSON, dan kontrak vendor PDF. Tim kepatuhan harus mengklasifikasikan setiap aset berdasarkan jenis representasi datanya.
+question: Klasifikasi mana yang tepat untuk ketiga jenis aset tersebut?
+options:
+- id: a
+  text: CSV tidak terstruktur, JSON terstruktur, dan PDF semi-terstruktur.
+- id: b
+  text: CSV terstruktur, JSON semi-terstruktur, dan PDF tidak terstruktur.
+- id: c
+  text: CSV semi-terstruktur, JSON tidak terstruktur, dan PDF terstruktur.
+- id: d
+  text: CSV terstruktur, JSON terstruktur, dan PDF semi-terstruktur.
+explanation:
+  correct: Ekspor CSV berbentuk tabel dengan kolom tetap merupakan data terstruktur, log JSON dengan kunci bertingkat merupakan data semi-terstruktur, dan kontrak PDF dengan tata letak bebas merupakan data tidak terstruktur.
+  wrong:
+    a: 'Ketiga kategori ini tertukar: CSV mengikuti baris dan kolom, JSON menggunakan kunci deskriptif, dan PDF memuat dokumen dengan konten bebas.'
+    c: Dokumen PDF tidak menerapkan skema tabel, sedangkan JSON memiliki bidang bernama yang eksplisit, bukan konten biner tidak terstruktur.
+    d: JSON mengizinkan bidang bertingkat yang fleksibel, bukan skema relasional tetap; kontrak PDF umumnya dianggap data tidak terstruktur.

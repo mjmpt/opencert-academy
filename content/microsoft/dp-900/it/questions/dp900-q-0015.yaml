@@ -1,0 +1,31 @@
+id: dp900-q-0015
+exam: dp-900
+lang: it
+scenario: >
+  Un dashboard operativo di produzione mostra i conteggi dei difetti su più anni, organizzati
+  in uno schema a cubo, a stella o a fiocco di neve che copre da centinaia di gigabyte a
+  diversi petabyte di record.
+question: Quale categoria di elaborazione supporta direttamente questo schema e questa scala di report?
+options:
+  - id: a
+    text: Archiviazione chiave-valore di sessioni con singole righe.
+  - id: b
+    text: Modifica delle formule di un foglio di calcolo desktop.
+  - id: c
+    text: Elaborazione analitica online (OLAP).
+  - id: d
+    text: Elaborazione transazionale online (OLTP).
+explanation:
+  correct: >
+    OLAP usa schemi a cubo, a stella o a fiocco di neve e scala da centinaia di gigabyte a
+    più petabyte per query analitiche complesse.
+  wrong:
+    a: >
+      Gli archivi chiave-valore servono per ricerche rapide tramite una singola chiave, non
+      per aggregazioni analitiche pluriennali su uno schema.
+    b: >
+      I fogli di calcolo locali non possono gestire in modo efficiente centinaia di gigabyte
+      o petabyte di cronologia dei difetti.
+    d: >
+      OLTP si concentra sulle singole transazioni operative, non su schemi di report estesi
+      su più anni.

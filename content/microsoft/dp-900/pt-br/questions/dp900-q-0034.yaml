@@ -1,0 +1,16 @@
+id: dp900-q-0034
+exam: dp-900
+lang: pt-br
+scenario: "Uma aplicação de inventário precisa guardar configurações simples de dispositivos em NoSQL econômico. Cada item tem chave exclusiva e atributos flexíveis. Não há necessidade de junções complexas nem gravações globais em várias regiões."
+question: "Que serviço do Azure Storage atende essa carga sem esquema fixo de chave e atributo?"
+options:
+  - { id: a, text: "Azure Files com alvos de montagem NFS no Linux." }
+  - { id: b, text: "Azure SQL Managed Instance na camada Business Critical." }
+  - { id: c, text: "Azure Blob Storage configurado para vídeo em streaming." }
+  - { id: d, text: "Azure Table storage para dados NoSQL sem esquema fixo." }
+explanation:
+  correct: "Azure Table storage guarda entidades NoSQL estruturadas em um modelo flexível de chave e atributo, sem exigir junções relacionais."
+  wrong:
+    a: "Azure Files expõe compartilhamentos de arquivos a sistemas operacionais, não registros estruturados de chave e atributo."
+    b: "Azure SQL Managed Instance é PaaS relacional SQL Server para junções transacionais e cargas de custo maior."
+    c: "Azure Blob Storage guarda objetos não estruturados, não linhas NoSQL de chave e atributo consultáveis."

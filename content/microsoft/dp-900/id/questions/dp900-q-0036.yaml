@@ -1,0 +1,20 @@
+id: dp900-q-0036
+exam: dp-900
+lang: id
+scenario: Tim pendeteksi penipuan memodelkan akun, perangkat, pedagang, dan alamat IP bersama sebagai vertex dan edge yang terhubung, agar penyelidik dapat menelusuri jalur hubungan beberapa lompatan secara langsung.
+question: API Azure Cosmos DB mana yang dirancang khusus untuk model data graf?
+options:
+- id: a
+  text: Azure Cosmos DB for Apache Gremlin.
+- id: b
+  text: Azure Cosmos DB for Apache Cassandra.
+- id: c
+  text: Azure Cosmos DB for Table.
+- id: d
+  text: Azure Cosmos DB for MongoDB.
+explanation:
+  correct: Azure Cosmos DB for Apache Gremlin mendukung beban graf yang terdiri atas vertex dan edge untuk penelusuran hubungan.
+  wrong:
+    b: API Apache Cassandra ditujukan bagi model data keluarga kolom lebar, bukan penelusuran graf.
+    c: API Table ditujukan bagi entitas kunci-nilai atribut yang kompatibel dengan Azure Table Storage SDK.
+    d: API MongoDB ditujukan bagi beban dokumen JSON/BSON untuk aplikasi yang kompatibel dengan MongoDB.

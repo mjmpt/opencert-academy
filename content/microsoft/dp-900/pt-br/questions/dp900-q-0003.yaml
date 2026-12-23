@@ -1,0 +1,16 @@
+id: dp900-q-0003
+exam: dp-900
+lang: pt-br
+scenario: "Um hospital arquiva imagens de raio X digitalizadas, gravações de áudio de ditados médicos e vídeos de orientações para alta diretamente em armazenamento de objetos na nuvem."
+question: "Qual característica define melhor esse conjunto de arquivos?"
+options:
+  - { id: a, text: "São dados não estruturados, sem esquema predefinido de linhas ou campos." }
+  - { id: b, text: "São dados estruturados porque todos os arquivos estão no mesmo contêiner." }
+  - { id: c, text: "São dados semiestruturados porque cada arquivo tem uma extensão identificada." }
+  - { id: d, text: "São dados relacionais porque os nomes dos arquivos contêm IDs de pacientes." }
+explanation:
+  correct: "Imagens, áudio e vídeo são dados não estruturados porque seu conteúdo interno não segue um modelo tabular ou de tags predefinido."
+  wrong:
+    b: "Colocar arquivos no mesmo contêiner organiza o local de armazenamento, não o esquema interno da mídia."
+    c: "A extensão identifica um formato para um aplicativo de visualização. Ela não cria um esquema de registros descritivo dentro da carga."
+    d: "Incluir um ID no nome do arquivo não transforma mídia binária em tabelas relacionais com linhas, colunas e relacionamentos."

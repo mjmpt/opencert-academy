@@ -1,0 +1,31 @@
+id: dp900-q-0001
+exam: dp-900
+lang: it
+scenario: >
+  Un team finanziario del settore retail archivia le intestazioni delle fatture in tabelle
+  in cui ogni riga condivide esattamente le stesse colonne, gli stessi tipi di dati e gli
+  stessi limiti di lunghezza.
+question: Quale categoria di rappresentazione dei dati descrive queste tabelle di fatture?
+options:
+  - id: a
+    text: Dati semi-strutturati con tag chiave-valore annidati.
+  - id: b
+    text: Dati strutturati secondo uno schema tabellare fisso.
+  - id: c
+    text: Dati non strutturati archiviati come oggetti binari grezzi.
+  - id: d
+    text: Dati in streaming acquisiti senza nomi di colonna.
+explanation:
+  correct: >
+    I dati strutturati sono organizzati in righe e colonne conformi a uno schema fisso con
+    tipi di dati definiti, come le tabelle relazionali delle fatture.
+  wrong:
+    a: >
+      I dati semi-strutturati usano tag auto-descrittivi o campi annidati invece di imporre
+      colonne fisse identiche in ogni riga.
+    c: >
+      I dati non strutturati comprendono file come immagini, audio e video, privi di uno
+      schema tabellare o di colonne uniformi.
+    d: >
+      Lo streaming descrive come i dati arrivano nel tempo, non la struttura fissa a righe
+      e colonne delle tabelle di fatture.

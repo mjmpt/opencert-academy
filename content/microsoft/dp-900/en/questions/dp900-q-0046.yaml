@@ -1,0 +1,31 @@
+id: dp900-q-0046
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A connected-vehicle platform must ingest millions of telemetry events per second with low latency from existing producers that already speak the Apache Kafka protocol, without managing Kafka clusters."
+question: "Which Azure service provides managed high-throughput event ingestion with built-in Kafka compatibility?"
+options:
+  - { id: a, text: "Azure Database for PostgreSQL flexible server." }
+  - { id: b, text: "Azure Files with SMB hybrid synchronization." }
+  - { id: c, text: "Azure Event Hubs streaming platform." }
+  - { id: d, text: "Azure Table storage key-attribute service." }
+answer: [c]
+explanation:
+  correct: "Azure Event Hubs is a fully managed real-time streaming platform that ingests millions of events per second and provides built-in Apache Kafka compatibility without cluster management overhead."
+  wrong:
+    a: "PostgreSQL flexible server is a relational database rather than a Kafka-compatible high-throughput event ingestion broker."
+    b: "Azure Files offers shared file systems rather than continuous event streaming ingestion."
+    d: "Azure Table storage stores NoSQL entities rather than ingesting millions of Kafka telemetry messages per second."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about
+    title: "What is Azure Event Hubs? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["millions of events per second", "Apache Kafka"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

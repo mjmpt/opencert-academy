@@ -1,0 +1,16 @@
+id: dp900-q-0048
+exam: dp-900
+lang: pt-br
+scenario: "No Microsoft Fabric Real-Time Intelligence, engenheiros precisam consultar interativamente logs de fluxo de alto volume e eventos de séries temporais com Kusto Query Language (KQL), além de disparar alertas automatizados quando limites são ultrapassados."
+question: "Qual combinação de recursos do Fabric Real-Time Intelligence trata consultas KQL e ações de alerta em tempo real?"
+options:
+  - { id: a, text: "Azure Files para armazenamento KQL e Queues para dashboards." }
+  - { id: b, text: "Camada Cold do OneLake para logs e tabelas dinâmicas Excel para alertas." }
+  - { id: c, text: "SQL Server Agent para logs KQL e compartilhamentos SMB para gatilhos." }
+  - { id: d, text: "Eventhouse para análise KQL e Activator para regras de alerta." }
+explanation:
+  correct: "No Fabric Real-Time Intelligence, Eventhouse armazena e consulta eventos em fluxo com KQL ou T-SQL, enquanto Activator monitora condições e dispara alertas e fluxos de trabalho automatizados."
+  wrong:
+    a: "Azure Files e Queues são serviços do Azure Storage, não ferramentas de análise ou alertas do Fabric Real-Time Intelligence."
+    b: "Armazenamento de objetos Cold e planilhas manuais não executam consultas KQL ao vivo nem gatilhos automatizados de eventos."
+    c: "SQL Server Agent agenda trabalhos SQL Server, e compartilhamentos SMB armazenam arquivos. Nenhum deles executa regras KQL do Fabric."

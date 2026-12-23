@@ -1,0 +1,35 @@
+id: dp900-q-0024
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application runs the same multi-step discount calculation and order status update every time a customer checks out. Database developers want that reusable SQL logic stored inside the database engine and invoked by name with parameters."
+question: "Which relational database object is designed for this reusable server-side logic?"
+options:
+  - { id: a, text: "A clustered index sorted by checkout timestamp." }
+  - { id: b, text: "A stored procedure accepting input parameters." }
+  - { id: c, text: "A read-only chart visual pinned to a dashboard." }
+  - { id: d, text: "A foreign key linking orders to product rows." }
+answer: [b]
+explanation:
+  correct: "A stored procedure encapsulates reusable SQL statements inside the database and can accept parameters to perform calculations and updates consistently."
+  wrong:
+    a: "An index accelerates lookups and sorting rather than executing multi-step business logic."
+    c: "A dashboard visual displays aggregated data and cannot execute transactional checkout updates."
+    d: "A foreign key enforces referential integrity between tables rather than encapsulating procedural code."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+    title: "What is Fabric Data Warehouse? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["stored procedures"]
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Identify common database objects"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

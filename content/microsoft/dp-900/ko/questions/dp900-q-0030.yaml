@@ -1,0 +1,20 @@
+id: dp900-q-0030
+exam: dp-900
+lang: ko
+scenario: 동영상 스트리밍 플랫폼은 전 세계 클라이언트 앱에서 HTTP와 HTTPS로 직접 액세스하는 MP4 클립, 썸네일 이미지, 다운로드 설명서를 수백만 개 저장해야 합니다.
+question: HTTP/HTTPS를 통한 대규모 비구조화 개체 스토리지용으로 구축된 Azure Storage 서비스는 무엇입니까?
+options:
+- id: a
+  text: 백그라운드 작업자 메시지를 위한 Azure Queues
+- id: b
+  text: 키-속성 구조 행을 위한 Azure Tables
+- id: c
+  text: NFS로만 마운트하는 Azure Files
+- id: d
+  text: 컨테이너로 구성하는 Azure Blob Storage
+explanation:
+  correct: Azure Blob Storage는 HTTP 또는 HTTPS로 접근하는 동영상, 이미지, 문서 같은 대량 비구조화 텍스트와 이진 데이터용 Microsoft 개체 스토리지입니다.
+  wrong:
+    a: Azure Queues는 동영상 라이브러리가 아니라 애플리케이션 구성 요소 간의 소량 비동기 메시지를 보관합니다.
+    b: Azure Tables는 대형 이진 미디어 개체가 아니라 NoSQL 키-속성 엔터티를 저장합니다.
+    c: Azure Files는 SMB 또는 NFS로 마운트하는 공유 파일 시스템용이며 대규모 HTTP/HTTPS 개체 제공용이 아닙니다.

@@ -1,0 +1,21 @@
+id: dp900-q-0036
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  欺诈检测团队将帐户、设备、商户和共享 IP 地址建模为相连的顶点和边，以便调查人员实时遍历多跳关系路径。
+question: Azure Cosmos DB 中哪种 API 专为图数据模型设计？
+options:
+- id: a
+  text: Apache Gremlin 版 Azure Cosmos DB
+- id: b
+  text: Apache Cassandra 版 Azure Cosmos DB
+- id: c
+  text: Table 版 Azure Cosmos DB
+- id: d
+  text: MongoDB 版 Azure Cosmos DB
+explanation:
+  correct: Apache Gremlin 版 Azure Cosmos DB 支持由顶点和边组成的图工作负载，适合以关系为中心的遍历。
+  wrong:
+    b: Apache Cassandra API 面向宽列族数据模型，不适合图遍历。
+    c: Table API 面向与 Azure Table Storage SDK 兼容的键值属性实体。
+    d: MongoDB API 面向与 MongoDB 兼容应用使用的 JSON/BSON 文档工作负载。

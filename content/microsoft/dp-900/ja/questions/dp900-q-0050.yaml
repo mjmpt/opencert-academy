@@ -1,0 +1,20 @@
+id: dp900-q-0050
+exam: dp-900
+lang: ja
+scenario: 営業アナリストは、Windows PC で社内データ ソースに接続し、Power Query で列をクリーンアップし、データ モデルを設計して複数ページのレポートを作成します。その後、同僚がブラウザーで閲覧できるように公開します。
+question: これらのレポートを作成して公開するために使う Power BI コンポーネントはどれですか。
+options:
+- id: a
+  text: Azure Stream Analytics のクエリ エディター。
+- id: b
+  text: Power BI Mobile のスマートフォン閲覧アプリ。
+- id: c
+  text: Azure Storage Explorer の Blob ブラウザー。
+- id: d
+  text: レポート作成アプリケーションの Power BI Desktop。
+explanation:
+  correct: Power BI Desktop はレポート作成ツールです。データ ソースに接続し、Power Query でデータを変換し、リレーションシップをモデル化して、レポートを Power BI サービスに公開します。
+  wrong:
+    a: Stream Analytics はライブ イベント ストリームを分析します。複数ページの BI レポートを作成するツールではありません。
+    b: Power BI Mobile は、モバイル デバイスで公開済みレポートを利用して操作するためのアプリです。
+    c: Azure Storage Explorer はクラウド ストレージのファイルを管理します。Power BI レポートは作成しません。

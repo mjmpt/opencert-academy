@@ -1,0 +1,20 @@
+id: dp900-q-0041
+exam: dp-900
+lang: ko
+scenario: 기업은 Data Engineering, Data Factory, Data Science, Real-Time Intelligence, Data Warehouse, Databases가 하나의 공유 저장소 기반에서 작동하는 단일 SaaS 분석 플랫폼을 원합니다.
+question: 이 모든 분석 경험을 공유 저장소 위에서 통합하는 Microsoft 플랫폼은 무엇입니까?
+options:
+- id: a
+  text: 스토리지 계정 내 Azure Queues
+- id: b
+  text: 하이브리드 클라우드 캐시가 있는 Azure Files
+- id: c
+  text: Azure Database for MySQL flexible server
+- id: d
+  text: 워크로드를 통합하는 Microsoft Fabric
+explanation:
+  correct: Microsoft Fabric은 Data Engineering, Data Factory, Data Science, Real-Time Intelligence, Data Warehouse, Databases를 공유 컴퓨팅 및 저장소 모델에서 결합하는 엔드투엔드 분석 플랫폼입니다.
+  wrong:
+    a: Azure Queues는 앱 구성 요소용 메시징 저장소이지 통합 분석 플랫폼이 아닙니다.
+    b: Azure Files는 공유 파일 시스템을 제공하며 Spark, 웨어하우스, 실시간 분석 도구를 통합하지 않습니다.
+    c: MySQL flexible server는 관리형 오픈소스 관계형 데이터베이스이지 통합 분석 제품군이 아닙니다.

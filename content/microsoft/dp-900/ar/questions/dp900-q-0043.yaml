@@ -1,0 +1,16 @@
+id: dp900-q-0043
+exam: dp-900
+lang: ar
+scenario: "تريد مؤسسة منصة تحليلات مفتوحة متكاملة مع التخزين السحابي والأمان. ويكتب مهندسو البيانات وعلماؤها وظائف Apache Spark وPython وScala وSQL فوق Delta Lake للتحليلات والتعلم الآلي."
+question: "أي خدمة في Azure مبنية خصيصا حول سير عمل Apache Spark وlakehouse هذا؟"
+options:
+  - { id: a, text: "مستوى serverless في Azure SQL Database." }
+  - { id: b, text: "تطبيق Azure Storage Explorer على سطح المكتب." }
+  - { id: c, text: "منصة Azure Databricks للبيانات والذكاء الاصطناعي." }
+  - { id: d, text: "Azure Files مع نقاط تثبيت NFS." }
+explanation:
+  correct: "Azure Databricks منصة تحليلات موحدة ومفتوحة مبنية على Apache Spark وDelta Lake، وتدعم أحمال SQL وPython وScala وهندسة البيانات والتعلم الآلي على نطاق واسع."
+  wrong:
+    a: "Azure SQL Database قاعدة بيانات SQL Server علائقية مدارة، وليست منصة Apache Spark موزعة."
+    b: "Azure Storage Explorer أداة عميل لتصفح حسابات التخزين، لا منصة حوسبة لأعمال Spark والتعلم الآلي."
+    d: "توفر Azure Files تخزينا مشتركا للملفات من دون عناقيد Spark أو محركات تحليلات Delta Lake."

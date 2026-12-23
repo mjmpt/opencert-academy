@@ -1,0 +1,16 @@
+id: dp900-q-0051
+exam: dp-900
+lang: pt-br
+scenario: "Uma pessoa desenvolvedora de BI cria um esquema estrela Power BI para uma rede varejista global. Pedidos de venda registram a quantidade vendida, a chave da data do pedido, a chave do produto e a chave do cliente. Uma tabela separada descreve o nome, a marca e a categoria do produto."
+question: "Como essas duas tabelas devem ser classificadas no esquema estrela?"
+options:
+  - { id: a, text: "Pedidos de venda são uma tabela de dimensões; produtos são uma tabela de fatos." }
+  - { id: b, text: "Pedidos de venda são uma tabela de fatos; produtos são uma tabela de dimensões." }
+  - { id: c, text: "As duas tabelas são logs de blob não estruturados, sem relações." }
+  - { id: d, text: "As duas tabelas são arquivos de arquivo morto offline fora do modelo de dados." }
+explanation:
+  correct: "Tabelas de fatos registram observações numéricas e eventos, como pedidos de venda e quantidades, com chaves de dimensão. Tabelas de dimensões descrevem entidades do negócio, como produtos, nomes, marcas e categorias."
+  wrong:
+    a: "Essa opção troca as definições de tabelas de fatos e dimensões em um esquema estrela."
+    c: "Esquemas estrela modelam tabelas analíticas estruturadas ligadas por relações um para muitos."
+    d: "Modelos semânticos Power BI consultam ativamente tabelas de fatos e dimensões, em vez de excluí-las como arquivos de arquivo morto."

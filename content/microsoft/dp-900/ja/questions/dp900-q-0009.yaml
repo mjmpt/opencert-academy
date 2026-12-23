@@ -1,0 +1,20 @@
+id: dp900-q-0009
+exam: dp-900
+lang: ja
+scenario: 開発者は Azure Storage 上にクラウド アプリケーションを構築しており、注文受付 Web アプリとバックグラウンドの出荷処理ワーカー サービスの間で、依存関係を分離した非同期メッセージングが必要です。
+question: このメッセージング要件に適した Azure Storage のデータ サービスはどれですか。
+options:
+- id: a
+  text: SMB プロトコルでマウントする Azure Files
+- id: b
+  text: 信頼性の高いアプリケーション メッセージング向けの Azure Queues
+- id: c
+  text: オフラインの Archive 層に設定した Azure Blobs
+- id: d
+  text: スキーマレスなエンティティ属性向けの Azure Tables
+explanation:
+  correct: Azure Queues は、アプリケーション コンポーネント間の信頼性の高い非同期通信向けに設計された Azure Storage のメッセージング ストアです。
+  wrong:
+    a: Azure Files は SMB または NFS 経由で共有ファイル システムを提供します。依存関係を分離するワーカー向けのメッセージ キューではありません。
+    c: Archive 層の Blob は取得に数時間かかるオフラインのオブジェクト ストレージで、稼働中のワーカー メッセージングには適しません。
+    d: Azure Tables はスキーマレスなキー属性エンティティを保存します。サービス間で順序処理する作業メッセージ向けではありません。

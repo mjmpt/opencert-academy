@@ -1,0 +1,33 @@
+id: dp900-q-0014
+exam: dp-900
+lang: it
+scenario: >
+  Un team della piattaforma dati esegue una pipeline notturna che copia le transazioni di
+  vendita da Azure SQL Database a un data warehouse analitico modellato con tabelle dei fatti
+  e delle dimensioni su scala di petabyte.
+question: Quale coppia di proprietà distingue correttamente il sistema di origine dal data warehouse di destinazione?
+options:
+  - id: a
+    text: L'origine è intensiva in lettura con cubi storici; la destinazione è intensiva in scrittura su singole righe.
+  - id: b
+    text: L'origine gestisce piccoli aggiornamenti frequenti; la destinazione gestisce aggregazioni ampie e intensive in lettura.
+  - id: c
+    text: L'origine archivia BLOB Schema-on-Read; la destinazione archivia carrelli della spesa a bassa latenza.
+  - id: d
+    text: L'origine evita le transazioni ACID; la destinazione richiede modifiche di riga in millisecondi.
+explanation:
+  correct: >
+    L'origine transazionale elabora frequenti piccole scritture e aggiornamenti con semantica
+    ACID, mentre il warehouse OLAP conserva dati storici per aggregazioni ampie intensive
+    in lettura.
+  wrong:
+    a: >
+      Questa opzione inverte i ruoli delle origini transazionali OLTP e dei warehouse
+      analitici OLAP.
+    c: >
+      Azure SQL Database è un database relazionale OLTP strutturato, non un archivio grezzo
+      Schema-on-Read; i warehouse non ospitano carrelli della spesa live.
+    d: >
+      I database OLTP si affidano alle transazioni ACID per garantire la coerenza, mentre i
+      warehouse si concentrano su caricamenti in blocco e letture analitiche, non su
+      modifiche di singole righe.

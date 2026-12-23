@@ -1,0 +1,35 @@
+id: dp900-q-0018
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A marketing director asks for an interactive Power BI report comparing customer churn across subscription tiers, complete with clear filters and charts backed by a curated warehouse."
+question: "Which data role is best aligned with turning that curated data into visual reports and insights?"
+options:
+  - { id: a, text: "Data analyst modeling metrics and creating interactive visualizations." }
+  - { id: b, text: "Data engineer deploying virtual networks for ingestion nodes." }
+  - { id: c, text: "Database administrator testing point-in-time database restore." }
+  - { id: d, text: "Storage operator setting archive tier retention periods." }
+answer: [a]
+explanation:
+  correct: "Data analysts inspect, model, and visualize curated data to answer business questions through reports and dashboards."
+  wrong:
+    b: "Networking for ingestion infrastructure belongs to data engineering and cloud platform operations rather than report authoring."
+    c: "Restore testing is an operational database administration responsibility."
+    d: "Storage tiering manages retention costs rather than building interactive churn reports."
+sources:
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Describe responsibilities for data analysts"]
+  - url: https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/
+    title: "Explore data roles and services (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Data Analyst"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

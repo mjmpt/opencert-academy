@@ -1,0 +1,16 @@
+id: dp900-q-0008
+exam: dp-900
+lang: es
+scenario: "Una empresa de logística carga archivos GPS sin procesar, manifiestos XML y fotos de mantenimiento en un repositorio Azure central antes de decidir cómo analizar o transformar los datos con notebooks posteriores."
+question: "¿Qué enfoque de almacenamiento permite conservar archivos nativos sin procesar y aplicar la estructura solo al leerlos?"
+options:
+  - { id: a, text: "Base de datos transaccional relacional con esquema al escribir." }
+  - { id: b, text: "Caché clave-valor en memoria con tokens de cadena fijos." }
+  - { id: c, text: "Cubo multidimensional con jerarquías agregadas de antemano." }
+  - { id: d, text: "Arquitectura de data lake con esquema al leer." }
+explanation:
+  correct: "Un data lake conserva archivos estructurados, semiestructurados y no estructurados en su formato nativo sin procesar, y aplica el esquema al leer cuando las cargas analíticas consultan los datos."
+  wrong:
+    a: "Las bases de datos relacionales imponen el esquema al escribir antes de insertar filas en las tablas."
+    b: "Una caché clave-valor está diseñada para búsquedas pequeñas y rápidas, no para archivar y explorar análisis de varios formatos sin procesar."
+    c: "Los cubos multidimensionales requieren dimensiones y agregaciones predefinidas, no aceptan archivos sin analizar."

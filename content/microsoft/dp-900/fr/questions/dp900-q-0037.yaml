@@ -1,0 +1,24 @@
+id: dp900-q-0037
+exam: dp-900
+lang: fr
+scenario: Une équipe d’ingénierie du commerce de détail migre vers Azure une application de catalogue
+  MongoDB existante et veut continuer à utiliser les pilotes MongoDB connus et les sémantiques documentaires
+  dans un service entièrement géré.
+question: Quelle API Azure Cosmos DB prend en charge les applications documentaires MongoDB existantes
+  ?
+options:
+- id: a
+  text: Azure Cosmos DB pour Apache Gremlin.
+- id: b
+  text: Azure Cosmos DB pour Apache Cassandra.
+- id: c
+  text: Azure Cosmos DB pour Table.
+- id: d
+  text: Azure Cosmos DB pour MongoDB.
+explanation:
+  correct: Azure Cosmos DB pour MongoDB permet aux applications orientées documents d’utiliser un service
+    Cosmos DB entièrement géré avec une compatibilité MongoDB.
+  wrong:
+    a: Apache Gremlin est destiné aux modèles de graphes, pas aux applications documentaires MongoDB.
+    b: Apache Cassandra convient aux tables en colonnes larges, pas aux collections MongoDB.
+    c: L’API Table sert aux entités simples clé-attribut compatibles avec Azure Tables.

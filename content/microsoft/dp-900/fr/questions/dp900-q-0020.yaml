@@ -1,0 +1,25 @@
+id: dp900-q-0020
+exam: dp-900
+lang: fr
+scenario: Une équipe d’inventaire migre des feuilles de calcul vers une base de données relationnelle.
+  Elle a besoin d’une colonne identifiant qui distingue de façon unique chaque ligne de la table Products,
+  sans doublon ni valeur nulle.
+question: Quelle contrainte relationnelle garantit l’unicité de cet identifiant de ligne ?
+options:
+- id: a
+  text: Une colonne descriptive qui n’est pas unique.
+- id: b
+  text: Une clé primaire définie sur la table Products.
+- id: c
+  text: Un segment de rapport en lecture seule créé dans Power BI.
+- id: d
+  text: Un commentaire texte dénormalisé copié dans plusieurs commandes.
+explanation:
+  correct: Une clé primaire identifie de façon unique chaque ligne d’une table relationnelle et empêche
+    les valeurs de clé manquantes ou en double.
+  wrong:
+    a: Les libellés descriptifs peuvent se répéter pour différents produits et ne garantissent pas l’unicité
+      des lignes.
+    c: Un segment Power BI filtre les visuels de rapport et ne garantit pas l’intégrité des tables de
+      base de données.
+    d: Des commentaires en texte libre ne peuvent pas servir d’identifiants de ligne uniques fiables.

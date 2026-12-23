@@ -1,0 +1,32 @@
+id: dp900-q-0046
+exam: dp-900
+lang: de
+scenario: >
+  Eine Connected-Vehicle-Plattform muss Millionen Telemetrieereignisse pro Sekunde mit
+  geringer Latenz erfassen. Vorhandene Produzenten verwenden bereits das Apache Kafka-Protokoll.
+  Kafka-Cluster sollen nicht selbst verwaltet werden.
+question: Welcher Azure-Dienst bietet eine verwaltete Ereigniserfassung mit hohem Durchsatz und integrierter Kafka-Kompatibilität?
+options:
+  - id: a
+    text: Azure Database for PostgreSQL flexible server.
+  - id: b
+    text: Azure Files mit hybrider SMB-Synchronisierung.
+  - id: c
+    text: Azure Event Hubs als Streamingplattform.
+  - id: d
+    text: Azure Table Storage als Schlüsselattributdienst.
+explanation:
+  correct: >
+    Azure Event Hubs ist eine vollständig verwaltete Streamingplattform in Echtzeit. Sie
+    erfasst Millionen Ereignisse pro Sekunde und bietet integrierte Apache Kafka-Kompatibilität,
+    ohne dass Kafka-Cluster verwaltet werden müssen.
+  wrong:
+    a: >
+      PostgreSQL flexible server ist eine relationale Datenbank und kein Kafka-kompatibler
+      Broker für Ereigniserfassung mit hohem Durchsatz.
+    b: >
+      Azure Files stellt Dateisystemfreigaben bereit und erfasst keine kontinuierlichen
+      Ereignisströme.
+    d: >
+      Azure Table Storage speichert NoSQL-Entitäten und erfasst keine Millionen
+      Kafka-Telemetrienachrichten pro Sekunde.

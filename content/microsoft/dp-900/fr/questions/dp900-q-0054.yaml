@@ -1,0 +1,27 @@
+id: dp900-q-0054
+exam: dp-900
+lang: fr
+scenario: Une analyste ouvre un rapport Power BI où une table est répartie en sous-tables de recherche
+  normalisées (Product, Subcategory et Category). Les utilisateurs veulent savoir quels facteurs influencent
+  le plus le désabonnement des clients tout en explorant des niveaux imbriqués.
+question: Quelle combinaison de terme de modélisation et de visuel Power BI convient à ce scénario ?
+options:
+- id: a
+  text: Un modèle Eventstream avec un tableau statique de GUID bruts.
+- id: b
+  text: Une exportation CSV à plat et une jauge affichant une seule valeur cible.
+- id: c
+  text: Un flux Kafka direct et un graphique en courbes qui masque les noms de catégorie.
+- id: d
+  text: Un schéma en flocon associé à un visuel Key influencers.
+explanation:
+  correct: Une chaîne de dimensions normalisée à plusieurs niveaux ressemble à un schéma en flocon. Le
+    visuel Key influencers identifie les principaux facteurs qui contribuent à un résultat choisi, comme
+    le désabonnement.
+  wrong:
+    a: Eventstreams ingère des données en continu et un tableau de GUID bruts n’analyse pas les facteurs
+      de désabonnement.
+    b: Une jauge suit la progression vers une seule cible au lieu d’identifier les facteurs qui contribuent
+      à un résultat dans plusieurs catégories.
+    c: Un flux Kafka est une source d’ingestion ; masquer les noms de catégories supprime le contexte
+      nécessaire pour expliquer le désabonnement.

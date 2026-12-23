@@ -1,0 +1,31 @@
+id: dp900-q-0006
+exam: dp-900
+lang: it
+scenario: >
+  Un analytics engineer vuole archiviare terabyte di dati storici curati sulle vendite in
+  Microsoft Fabric, in modo che gli strumenti BI leggano solo le colonne necessarie e
+  ottengano una compressione elevata.
+question: Quale formato di archiviazione sottostante fornisce la compressione colonnare in Fabric Data Warehouse e nelle tabelle Delta del Lakehouse?
+options:
+  - id: a
+    text: File Parquet gestiti con un log delle transazioni Delta.
+  - id: b
+    text: Log di testo semplice non compressi e separati da spazi.
+  - id: c
+    text: File di testo delimitato orientati alle righe con intestazioni ripetute.
+  - id: d
+    text: File immagine binari incorporati e indicizzati dal prefisso del nome.
+explanation:
+  correct: >
+    Le tabelle Delta archiviano i dati in file Parquet con un log delle transazioni basato
+    su file. Parquet è colonnare ed è ottimizzato per la lettura analitica e la compressione.
+  wrong:
+    b: >
+      I log di testo semplice separati da spazi non offrono compressione, selezione di colonne
+      o metadati transazionali.
+    c: >
+      I file di testo delimitato archiviano i dati riga per riga e non offrono compressione
+      colonnare integrata né log di transazioni ACID.
+    d: >
+      I file immagine binari non possono essere interrogati in modo efficiente come colonne
+      analitiche strutturate.

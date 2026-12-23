@@ -1,0 +1,21 @@
+id: dp900-q-0037
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  一家零售工程团队将现有 MongoDB 产品目录应用迁移到 Azure，并希望在完全托管的服务上继续使用熟悉的 MongoDB 驱动程序和文档语义。
+question: Azure Cosmos DB 中哪种 API 支持现有 MongoDB 文档应用？
+options:
+- id: a
+  text: Apache Gremlin 版 Azure Cosmos DB
+- id: b
+  text: Apache Cassandra 版 Azure Cosmos DB
+- id: c
+  text: Table 版 Azure Cosmos DB
+- id: d
+  text: MongoDB 版 Azure Cosmos DB
+explanation:
+  correct: MongoDB 版 Azure Cosmos DB 支持面向文档的应用在完全托管的 Cosmos DB 后端上运行，并兼容 MongoDB。
+  wrong:
+    a: Apache Gremlin 面向图模型，而不是 MongoDB 文档应用。
+    b: Apache Cassandra 面向宽列族表，而不是 MongoDB 集合。
+    c: Table API 提供与 Azure Tables 兼容的简单键属性实体。

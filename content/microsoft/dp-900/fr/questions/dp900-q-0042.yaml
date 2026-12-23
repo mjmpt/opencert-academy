@@ -1,0 +1,28 @@
+id: dp900-q-0042
+exam: dp-900
+lang: fr
+scenario: Une équipe d’ingénierie des données de Microsoft Fabric veut conserver une seule copie dans
+  OneLake. Les ingénieurs la traitent avec des notebooks Apache Spark, tandis que les analystes interrogent
+  les mêmes tables Delta avec T-SQL dans un éditeur en lecture seule. L’équipe veut aussi créer des raccourcis
+  vers des sources externes.
+question: Quel élément Fabric fournit à la fois le traitement Spark et un point de terminaison d’analytique
+  SQL sur une copie unique de Delta Lake ?
+options:
+- id: a
+  text: Un lakehouse dans Microsoft Fabric.
+- id: b
+  text: Un conteneur Azure Table Storage.
+- id: c
+  text: Un groupe de consommateurs Event Hubs.
+- id: d
+  text: Une exportation PDF statique Power BI.
+explanation:
+  correct: Un lakehouse Fabric stocke les données une seule fois au format Delta Lake, prend en charge
+    Apache Spark et un point de terminaison d’analytique SQL T-SQL en lecture seule, et utilise des raccourcis
+    OneLake pour accéder aux données externes sans les dupliquer.
+  wrong:
+    b: Azure Table Storage stocke des entités NoSQL clé-attribut simples, sans Spark ni point de terminaison
+      SQL de lakehouse Delta.
+    c: Un groupe de consommateurs Event Hubs suit les lecteurs d’un flux, au lieu de stocker des tables
+      Delta analytiques.
+    d: Une exportation PDF statique ne peut pas être traitée avec Spark ni interrogée avec T-SQL.

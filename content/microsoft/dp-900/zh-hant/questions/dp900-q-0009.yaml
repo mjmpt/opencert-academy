@@ -1,0 +1,21 @@
+id: dp900-q-0009
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一位開發人員在 Azure Storage 上建置雲端應用程式，需要在接收訂單的 Web 應用程式與處理履約工作的背景服務之間傳遞非同步訊息，讓兩者彼此解耦。
+question: 哪種 Azure Storage 資料服務適合此訊息傳遞需求？
+options:
+- id: a
+  text: 透過 SMB 協議掛載的 Azure Files
+- id: b
+  text: 用於可靠應用訊息傳遞的 Azure Queues
+- id: c
+  text: 設定為離線 Archive 層的 Azure Blobs
+- id: d
+  text: 用於無架構實體屬性的 Azure Tables
+explanation:
+  correct: Azure Queues 是 Azure Storage 中用於應用組件之間可靠非同步通信的訊息儲存服務。
+  wrong:
+    a: Azure Files 透過 SMB 或 NFS 提供共用檔案系統，而不是用於解耦背景服務的訊息佇列。
+    c: Archive 層 Blob 是離線物件儲存，檢索延遲以小時計，不適合即時背景工作訊息傳遞。
+    d: Azure Tables 儲存無架構的鍵值屬性實體，而不是服務之間按順序處理的工作訊息。

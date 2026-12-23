@@ -1,0 +1,20 @@
+id: dp900-q-0028
+exam: dp-900
+lang: id
+scenario: Perusahaan media memigrasikan aplikasi MySQL Community Edition lokal yang mendukung versi 8.0 dan 8.4. Tim operasi memerlukan jendela pemeliharaan terjadwal, patch otomatis, dan pemulihan point-in-time hingga 35 hari.
+question: Layanan database Azure terkelola mana yang menyediakan fitur MySQL ini?
+options:
+- id: a
+  text: Azure SQL Managed Instance tingkat Business Critical.
+- id: b
+  text: Azure Database for PostgreSQL burstable server.
+- id: c
+  text: Azure Blob Storage yang dikonfigurasi pada tingkat akses Cool.
+- id: d
+  text: Azure Database for MySQL flexible server.
+explanation:
+  correct: Azure Database for MySQL flexible server didasarkan pada MySQL Community Edition, termasuk versi 5.7, 8.0, dan 8.4. Layanan ini menyediakan jendela pemeliharaan terjadwal, patch otomatis, dan pemulihan point-in-time hingga 35 hari.
+  wrong:
+    a: Azure SQL Managed Instance menggunakan mesin SQL Server, bukan MySQL Community Edition.
+    b: PostgreSQL flexible server menjalankan mesin PostgreSQL, bukan MySQL.
+    c: Azure Blob Storage menyimpan objek tidak terstruktur, bukan menjalankan kueri MySQL atau pemulihan database point-in-time.

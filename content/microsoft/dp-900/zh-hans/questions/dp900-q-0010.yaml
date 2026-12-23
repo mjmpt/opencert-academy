@@ -1,0 +1,21 @@
+id: dp900-q-0010
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  一位安全工程师评估用于多团队分析平台的 Azure Data Lake Storage。团队需要目录级重命名的原子性，以及在经济高效的分层对象存储之上的 POSIX 样式访问控制列表。
+question: 哪种 Azure Storage 功能为 Blob Storage 添加文件系统语义和 POSIX ACL？
+options:
+- id: a
+  text: 在 Azure Data Lake Storage 中启用分层命名空间
+- id: b
+  text: 在 Azure Files 中配置 SMB 共享装载权限
+- id: c
+  text: 在标准页 Blob 中使用平面虚拟文件夹前缀
+- id: d
+  text: 在 Azure Queues 中设置从冷层到归档层的自动生命周期规则
+explanation:
+  correct: Azure Data Lake Storage 基于 Azure Blob Storage 构建，并通过分层命名空间支持真实目录、原子操作和适用于大数据分析的 POSIX 样式 ACL。
+  wrong:
+    b: Azure Files 提供托管的 SMB 和 NFS 文件共享，并不提供具有 Data Lake Storage 语义的 Blob Storage 对象层。
+    c: 标准 Blob 的平面前缀只是模拟文件夹，不支持原子目录操作或 POSIX ACL。
+    d: Azure Queues 用于存储消息，不提供 Blob 访问层或 POSIX 目录安全功能。

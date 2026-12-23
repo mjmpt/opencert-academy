@@ -1,0 +1,35 @@
+id: dp900-q-0054
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An analyst opens a Power BI report where one table is split across normalized lookup sub-tables (Product, Subcategory, and Category) and users want to know which factors most influence customer churn while exploring nested drill-downs."
+question: "Which combination of model design term and Power BI visual fits that scenario?"
+options:
+  - { id: a, text: "Eventstream model with a static table visual showing raw GUIDs." }
+  - { id: b, text: "Flat CSV export with a gauge visual showing one target number." }
+  - { id: c, text: "Direct Kafka stream with a line chart hiding category names." }
+  - { id: d, text: "Snowflake schema structure paired with a key influencers visual." }
+answer: [d]
+explanation:
+  correct: "A normalized multi-level dimension chain resembles a snowflake schema, and the key influencers visual identifies the major factors contributing to a selected outcome like churn."
+  wrong:
+    a: "Eventstreams ingest streaming data, and a raw table of GUIDs does not analyze churn drivers."
+    b: "A gauge tracks progress toward one target rather than identifying drivers across categories."
+    c: "A Kafka stream is an ingestion source, and hiding category names removes the context needed to explain churn."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    title: "Understand star schema and the importance for Power BI (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["snowflake"]
+  - url: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview
+    title: "Visualizations overview in Power BI (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Key influencers", "major contributors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

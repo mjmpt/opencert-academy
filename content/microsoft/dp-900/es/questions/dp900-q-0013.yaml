@@ -1,0 +1,16 @@
+id: dp900-q-0013
+exam: dp-900
+lang: es
+scenario: "Durante una revisión de diseño, una persona arquitecta de bases de datos descubre que la base de pedidos duplica la dirección de cada cliente en todas las líneas de pedido. Al mudarse un cliente, surgen anomalías de actualización."
+question: "¿Qué característica suele preferirse en una base de datos OLTP para evitar este problema?"
+options:
+  - { id: a, text: "Cubos multidimensionales preagregados que se actualizan mensualmente." }
+  - { id: b, text: "Blobs de documentos no estructurados con libros anuales completos." }
+  - { id: c, text: "Tablas anchas y planas de informes que duplican atributos de cada entidad." }
+  - { id: d, text: "Tablas normalizadas que reducen datos duplicados durante las actualizaciones." }
+explanation:
+  correct: "Las bases OLTP usan normalización para guardar una vez cada atributo de entidad, mantener coherentes las actualizaciones individuales y reducir anomalías de almacenamiento."
+  wrong:
+    a: "Los cubos mensuales ofrecen resúmenes analíticos, no inserciones activas de pedidos ni actualizaciones de direcciones."
+    b: "Guardar libros anuales completos en blobs no estructurados hace que actualizar una dirección sea lento y propenso a errores."
+    c: "Las tablas desnormalizadas y anchas facilitan lecturas analíticas, no actualizaciones transaccionales frecuentes, donde los duplicados pueden quedar desincronizados."

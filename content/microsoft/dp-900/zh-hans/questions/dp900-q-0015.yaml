@@ -1,0 +1,21 @@
+id: dp900-q-0015
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  制造运营仪表板按多维数据立方体、星型或雪花型架构组织多年缺陷数量，涉及数百 GB 到数 PB 的记录。
+question: 哪种处理类别直接支持这种报告架构和规模？
+options:
+- id: a
+  text: 单行键值会话存储
+- id: b
+  text: 桌面电子表格公式编辑
+- id: c
+  text: 联机分析处理 (OLAP)
+- id: d
+  text: 联机事务处理 (OLTP)
+explanation:
+  correct: OLAP 使用多维数据立方体、星型或雪花型架构，可扩展到数百 GB 至数 PB，并支持复杂分析查询。
+  wrong:
+    a: 键值存储按单个键快速查找，不用于多年分析架构的聚合。
+    b: 本地电子表格无法高效管理数百 GB 到数 PB 的缺陷历史数据。
+    d: OLTP 侧重单笔运营交易，而不是多年的大型报告架构。

@@ -1,0 +1,27 @@
+id: dp900-q-0053
+exam: dp-900
+lang: fr
+scenario: Un directeur financier veut visualiser comment le bénéfice annuel initial évolue par étapes,
+  après ajout des gains d’une ligne de produits et déduction des coûts de transport, d’impôt et de garantie,
+  jusqu’au bénéfice net final.
+question: Quel visuel Power BI montre le total cumulé des variations positives et négatives qui contribuent
+  à une valeur finale ?
+options:
+- id: a
+  text: Un graphique en cascade affichant des ajouts et des retraits successifs.
+- id: b
+  text: Un nuage de points représentant des paires de coordonnées numériques sans lien.
+- id: c
+  text: Une carte affichant uniquement le montant final du bénéfice net.
+- id: d
+  text: Une carte géographique colorant les pays selon le nombre de magasins par région.
+explanation:
+  correct: Les graphiques en cascade montrent un total cumulé auquel des valeurs positives sont ajoutées
+    et des valeurs négatives soustraites. Ils conviennent aux ponts de résultat et à l’explication des
+    écarts.
+  wrong:
+    b: Les nuages de points mettent en évidence des corrélations et des groupes entre deux variables numériques,
+      pas des variations successives d’un total cumulé.
+    c: Une carte affiche une seule valeur synthétisée sans détailler les facteurs positifs et négatifs.
+    d: Les cartes géographiques représentent une distribution géographique, pas des ajustements financiers
+      successifs.

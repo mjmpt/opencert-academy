@@ -1,0 +1,32 @@
+id: dp900-q-0008
+exam: dp-900
+lang: it
+scenario: >
+  Un'azienda di logistica carica file GPS grezzi, manifesti XML e foto di manutenzione in un
+  repository centrale di Azure prima di decidere come i notebook downstream li analizzeranno
+  o trasformeranno.
+question: Quale approccio di archiviazione consente al team di mantenere file grezzi nativi e applicare la struttura solo in lettura?
+options:
+  - id: a
+    text: Database transazionale relazionale con Schema-on-Write.
+  - id: b
+    text: Cache chiave-valore in memoria che archivia token di stringa fissi.
+  - id: c
+    text: Cubo multidimensionale con gerarchie pre-aggregate.
+  - id: d
+    text: Architettura data lake con archiviazione Schema-on-Read.
+explanation:
+  correct: >
+    Un data lake conserva file strutturati, semi-strutturati e non strutturati nel formato
+    grezzo nativo e applica Schema-on-Read quando i carichi di lavoro analitici interrogano
+    i dati.
+  wrong:
+    a: >
+      I database relazionali impongono Schema-on-Write prima che le righe possano essere
+      inserite nelle tabelle.
+    b: >
+      Una cache chiave-valore serve per ricerche piccole e rapide, non per archiviare o
+      esplorare analiticamente dati grezzi in più formati.
+    c: >
+      I cubi multidimensionali richiedono dimensioni e aggregazioni predefinite, anziché
+      accettare file grezzi non analizzati.

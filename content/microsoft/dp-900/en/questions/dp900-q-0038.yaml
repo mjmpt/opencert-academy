@@ -1,0 +1,35 @@
+id: dp900-q-0038
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A telecom company already runs an application backed by Apache Cassandra wide column-family tables. They want to move to a managed Azure Cosmos DB API with minimal changes to column-family data modeling."
+question: "Which API should the team choose inside Azure Cosmos DB?"
+options:
+  - { id: a, text: "Azure Cosmos DB for Apache Gremlin for graph edges." }
+  - { id: b, text: "Azure Cosmos DB for Apache Cassandra for column families." }
+  - { id: c, text: "Azure Cosmos DB for Table for basic key-value lookups." }
+  - { id: d, text: "Azure Database for MySQL flexible server for SQL tables." }
+answer: [b]
+explanation:
+  correct: "Azure Cosmos DB for Apache Cassandra provides a managed column-family store compatible with existing Apache Cassandra workloads."
+  wrong:
+    a: "Apache Gremlin models graph vertices and edges rather than wide column families."
+    c: "Table API serves simple key/attribute storage rather than Cassandra column-family compatibility."
+    d: "Azure Database for MySQL flexible server is a relational database service outside Azure Cosmos DB."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/overview
+    title: "What is Azure Cosmos DB for Apache Cassandra? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Azure Cosmos DB for Apache Cassandra"]
+  - url: https://learn.microsoft.com/en-us/azure/cosmos-db/overview
+    title: "Azure Cosmos DB overview (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Apache Cassandra"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

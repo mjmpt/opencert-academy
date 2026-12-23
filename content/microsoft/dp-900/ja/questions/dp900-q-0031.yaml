@@ -1,0 +1,20 @@
+id: dp900-q-0031
+exam: dp-900
+lang: ja
+scenario: Windows、Linux、macOS のワークステーションを使うハイブリッド エンジニアリング チームが、同じ共有プロジェクト フォルダーを同時にマウントする必要があります。また、オンプレミスの Windows Server キャッシュをクラウドと同期する必要があります。
+question: これらのマネージド共有ファイル システムを提供する Azure Storage サービスはどれですか。
+options:
+- id: a
+  text: スキーマレス エンティティを使う Azure Table storage。
+- id: b
+  text: SMB と Azure File Sync を使う Azure Files。
+- id: c
+  text: Archive 層に設定した Azure Blob Storage。
+- id: d
+  text: Apache Gremlin API を使う Azure Cosmos DB。
+explanation:
+  correct: Azure Files は、Windows、Linux、macOS から SMB で、または NFS で同時にアクセスできる完全マネージドのクラウド ファイル共有を提供します。ハイブリッド キャッシュには Azure File Sync を統合できます。
+  wrong:
+    a: Azure Table storage は NoSQL エンティティを保存します。マウント可能な共有フォルダーではありません。
+    c: Archive 層の Blob はオフラインのオブジェクト ストレージです。複数の OS が同時にマウントするファイル共有にはできません。
+    d: Azure Cosmos DB for Apache Gremlin はグラフ データベースです。ファイル共有サービスではありません。

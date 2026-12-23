@@ -1,0 +1,32 @@
+id: dp900-q-0010
+exam: dp-900
+lang: it
+scenario: >
+  Un tecnico della sicurezza valuta Azure Data Lake Storage per una piattaforma analitica
+  con più team. Servono la ridenominazione atomica delle directory e gli elenchi di controllo
+  di accesso in stile POSIX oltre all'archiviazione conveniente di oggetti con livelli.
+question: Quale funzionalità di Azure Storage aggiunge semantica di file system e ACL POSIX a Blob Storage?
+options:
+  - id: a
+    text: Namespace gerarchico abilitato in Azure Data Lake Storage.
+  - id: b
+    text: Autorizzazioni per montaggio SMB condiviso configurate in Azure Files.
+  - id: c
+    text: Prefissi di cartelle virtuali piatte nei blob di pagine standard.
+  - id: d
+    text: Regole automatiche del ciclo di vita da Cold ad Archive in Azure Queues.
+explanation:
+  correct: >
+    Azure Data Lake Storage si basa su Azure Blob Storage e usa un namespace gerarchico.
+    Questo abilita directory reali, operazioni atomiche e ACL in stile POSIX per l'analisi
+    dei Big Data.
+  wrong:
+    b: >
+      Azure Files fornisce condivisioni di file SMB e NFS gestite, non livelli di oggetti
+      Blob Storage con semantica di Data Lake Storage.
+    c: >
+      I prefissi piatti dei blob simulano le cartelle, ma non offrono operazioni atomiche
+      sulle directory o ACL POSIX.
+    d: >
+      Azure Queues archivia messaggi e non offre livelli di accesso ai blob o sicurezza POSIX
+      per le directory.

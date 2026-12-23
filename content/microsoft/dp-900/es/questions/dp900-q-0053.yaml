@@ -1,0 +1,16 @@
+id: dp900-q-0053
+exam: dp-900
+lang: es
+scenario: "Una directora financiera quiere visualizar cómo la ganancia anual inicial cambia paso a paso al añadir ganancias de productos y restar costos de transporte, impuestos y garantías hasta alcanzar el beneficio neto final."
+question: "¿Qué visual Power BI muestra un total acumulado de cambios positivos y negativos que contribuyen a un valor final?"
+options:
+  - { id: a, text: "Gráfico de cascada que muestra incrementos y reducciones." }
+  - { id: b, text: "Gráfico de dispersión con pares de coordenadas numéricas sin relación." }
+  - { id: c, text: "Tarjeta que muestra solo el número final del beneficio neto." }
+  - { id: d, text: "Mapa que sombrea países según el número de tiendas regionales." }
+explanation:
+  correct: "Los gráficos de cascada muestran un total acumulado al sumar o restar valores positivos y negativos, por lo que sirven para explicar cambios de beneficio y variaciones."
+  wrong:
+    b: "Los gráficos de dispersión muestran correlaciones y grupos de dos variables numéricas, no puentes de total acumulado."
+    c: "Una tarjeta muestra un único valor resumido, sin desglosar los factores positivos y negativos."
+    d: "Los mapas representan distribución geográfica, no ajustes financieros secuenciales."

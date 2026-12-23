@@ -1,0 +1,21 @@
+id: dp900-q-0041
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一家企業需要統一的 SaaS 分析平台，讓 Data Engineering、Data Factory、Data Science、Real-Time Intelligence、Data Warehouse 和 Databases 在同一共用儲存基礎上執行。
+question: 哪個 Microsoft 平台將這些分析體驗整合在共用儲存之上？
+options:
+- id: a
+  text: 儲存帳戶中的 Azure Queues
+- id: b
+  text: 帶混合雲快取的 Azure Files
+- id: c
+  text: Azure Database for MySQL flexible server
+- id: d
+  text: 整合多種工作負載的 Microsoft Fabric
+explanation:
+  correct: Microsoft Fabric 是端到端分析平台，整合 Data Engineering、Data Factory、Data Science、Real-Time Intelligence、Data Warehouse 和 Databases，並採用共用計算和儲存模型。
+  wrong:
+    a: Azure Queues 用於應用組件之間的訊息傳遞，不是整合分析平台。
+    b: Azure Files 提供共用檔案系統，不提供整合的 Spark、資料倉庫和即時分析工具。
+    c: MySQL flexible server 是受控的開源關係資料庫，不是統一分析套件。

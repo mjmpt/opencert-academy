@@ -1,0 +1,31 @@
+id: dp900-q-0031
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hybrid engineering team runs Windows, Linux, and macOS workstations that must concurrently mount the same shared project folder while keeping an on-premises Windows Server cache synced to the cloud."
+question: "Which Azure Storage service provides these managed shared file systems?"
+options:
+  - { id: a, text: "Azure Table storage with schemaless entities." }
+  - { id: b, text: "Azure Files with SMB and Azure File Sync." }
+  - { id: c, text: "Azure Blob Storage set to Archive tier." }
+  - { id: d, text: "Azure Cosmos DB using the Apache Gremlin API." }
+answer: [b]
+explanation:
+  correct: "Azure Files provides fully managed cloud file shares accessible concurrently via SMB (for Windows, Linux, and macOS) or NFS, and integrates with Azure File Sync for hybrid caching."
+  wrong:
+    a: "Azure Table storage stores NoSQL entities, not mountable shared file folders."
+    c: "Archive-tier blobs are offline object storage and cannot be mounted directly as concurrent OS file shares."
+    d: "Azure Cosmos DB for Apache Gremlin is a graph database service rather than a file share service."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction
+    title: "What is Azure Files? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["SMB", "Azure File Sync", "concurrently"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

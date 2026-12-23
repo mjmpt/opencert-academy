@@ -1,0 +1,16 @@
+id: dp900-q-0033
+exam: dp-900
+lang: es
+scenario: "Una empresa financiera debe conservar archivos fiscales de auditoría durante siete años en Blob Storage al menor costo posible. Las solicitudes son raras y el personal puede esperar horas a que los archivos vuelvan a estar en línea."
+question: "¿Qué nivel de acceso y duración mínima se aplican a este requisito de archivo a largo plazo?"
+options:
+  - { id: a, text: "Nivel Cool con lecturas en línea y mínimo de 30 días." }
+  - { id: b, text: "Nivel Cold con lecturas en línea y mínimo de 90 días." }
+  - { id: c, text: "Nivel Archive sin conexión y mínimo de 180 días." }
+  - { id: d, text: "Nivel Hot con lectura inmediata y sin permanencia mínima." }
+explanation:
+  correct: "Archive es un nivel sin conexión para datos de acceso poco frecuente, con latencia flexible de varias horas y una duración mínima recomendada de 180 días."
+  wrong:
+    a: "Cool permanece en línea para lecturas inmediatas y su almacenamiento cuesta más que Cold o Archive."
+    b: "Cold permanece en línea para recuperación rápida y almacenar allí cuesta más que en Archive."
+    d: "Hot tiene el costo de almacenamiento más alto y se destina a cargas activas, no a archivos regulatorios de siete años."

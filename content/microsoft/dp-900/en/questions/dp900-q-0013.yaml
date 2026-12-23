@@ -1,0 +1,31 @@
+id: dp900-q-0013
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a design review, a database architect notices an order-entry database has duplicate customer addresses copied into every order line, causing update anomalies when customers move."
+question: "Which characteristic is typically preferred when designing an OLTP database to prevent this issue?"
+options:
+  - { id: a, text: "Pre-aggregated multidimensional cubes updated once monthly." }
+  - { id: b, text: "Unstructured document blobs storing entire yearly ledgers." }
+  - { id: c, text: "Wide flat reporting tables duplicating every entity attribute." }
+  - { id: d, text: "Normalized tables that minimize duplicate data across updates." }
+answer: [d]
+explanation:
+  correct: "OLTP databases use normalization so each entity attribute is stored once, making single-record updates consistent and reducing storage anomalies."
+  wrong:
+    a: "Monthly cubes serve analytical summaries rather than live order inserts and address updates."
+    b: "Storing whole yearly ledgers in unstructured blobs makes updating one customer address slow and error-prone."
+    c: "Wide denormalized tables benefit analytical reads, not frequent transactional updates where duplicates drift out of sync."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing
+    title: "Online transaction processing (OLTP) (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["normalized", "update"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: dp900-q-0020
+exam: dp-900
+lang: pt-br
+scenario: "Uma equipe de estoque migra planilhas para um banco relacional. A tabela Products precisa de uma coluna que identifique cada produto sem permitir valores repetidos nem nulos."
+question: "Que restrição relacional garante esse identificador de linha exclusivo?"
+options:
+  - { id: a, text: "Uma coluna descritiva sem exigência de unicidade." }
+  - { id: b, text: "Uma chave primária definida na tabela Products." }
+  - { id: c, text: "Um segmentador de relatório somente leitura criado no Power BI." }
+  - { id: d, text: "Um comentário de texto desnormalizado copiado entre pedidos." }
+explanation:
+  correct: "Uma chave primária identifica cada linha da tabela relacional de forma única e impede valores de chave repetidos ou ausentes."
+  wrong:
+    a: "Rótulos descritivos podem se repetir entre produtos e não garantem unicidade de linha."
+    c: "Um segmentador do Power BI filtra visuais de relatório, mas não aplica integridade nas tabelas do banco."
+    d: "Comentários de texto livre não servem como identificadores exclusivos confiáveis."

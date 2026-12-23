@@ -1,0 +1,16 @@
+id: dp900-q-0054
+exam: dp-900
+lang: es
+scenario: "Una analista abre un informe Power BI donde una tabla se divide en subtables de búsqueda normalizadas, Product, Subcategory y Category. Los usuarios quieren conocer los factores que más influyen en la pérdida de clientes y explorar desgloses anidados."
+question: "¿Qué combinación de término de diseño de modelo y visual Power BI se ajusta al escenario?"
+options:
+  - { id: a, text: "Modelo Eventstream con tabla estática que muestra GUID sin procesar." }
+  - { id: b, text: "Exportación CSV plana con un medidor que muestra un solo objetivo." }
+  - { id: c, text: "Flujo Kafka directo con un gráfico que oculta nombres de categoría." }
+  - { id: d, text: "Estructura de esquema copo de nieve con un visual de principales influyentes." }
+explanation:
+  correct: "Una cadena de dimensiones normalizadas en varios niveles se parece a un esquema copo de nieve. El visual de principales influyentes identifica factores que contribuyen a resultados como la pérdida de clientes."
+  wrong:
+    a: "Eventstreams ingiere datos de streaming, y una tabla de GUID sin procesar no analiza los factores que causan pérdida de clientes."
+    b: "Un medidor sigue el progreso hacia un objetivo, no identifica factores que influyen entre categorías."
+    c: "Un flujo Kafka es una fuente de ingesta. Ocultar las categorías elimina el contexto necesario para explicar la pérdida de clientes."

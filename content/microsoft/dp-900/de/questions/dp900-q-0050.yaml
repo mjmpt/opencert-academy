@@ -1,0 +1,31 @@
+id: dp900-q-0050
+exam: dp-900
+lang: de
+scenario: >
+  Ein Vertriebsanalyst möchte Verbindungen zu Unternehmensdatenquellen herstellen, Spalten
+  mit Power Query bereinigen, ein Datenmodell entwerfen und auf einem Windows-PC
+  mehrseitige Berichte erstellen. Kollegen sollen die Berichte später im Browser aufrufen.
+question: Welche Power BI-Komponente wird zum Erstellen und Veröffentlichen dieser Berichte verwendet?
+options:
+  - id: a
+    text: Der Abfrageeditor von Azure Stream Analytics.
+  - id: b
+    text: Die mobile Power BI-Anzeigeanwendung.
+  - id: c
+    text: Der Blobbrowser Azure Storage Explorer.
+  - id: d
+    text: Die Erstellungsanwendung Power BI Desktop.
+explanation:
+  correct: >
+    Power BI Desktop ist das Werkzeug zum Erstellen von Berichten. Es verbindet Datenquellen,
+    transformiert Daten mit Power Query, modelliert Beziehungen und veröffentlicht Berichte
+    im Power BI-Dienst.
+  wrong:
+    a: >
+      Stream Analytics analysiert Liveereignisströme und erstellt keine mehrseitigen
+      BI-Berichte.
+    b: >
+      Power BI Mobile dient dazu, veröffentlichte Berichte auf Mobilgeräten zu nutzen und
+      mit ihnen zu interagieren.
+    c: >
+      Azure Storage Explorer verwaltet Cloudspeicherdateien und erstellt keine Power BI-Berichte.

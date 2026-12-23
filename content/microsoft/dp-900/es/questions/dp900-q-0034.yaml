@@ -1,0 +1,16 @@
+id: dp900-q-0034
+exam: dp-900
+lang: es
+scenario: "Una aplicación de inventario necesita almacenamiento NoSQL de bajo costo para configuraciones sencillas de dispositivos. Cada elemento tiene una clave única y atributos flexibles, sin necesidad de uniones complejas ni escrituras globales en varias regiones."
+question: "¿Qué servicio Azure Storage se adapta a esta carga sin esquema de clave y atributo?"
+options:
+  - { id: a, text: "Azure Files con puntos de montaje NFS Linux." }
+  - { id: b, text: "Azure SQL Managed Instance de nivel crítico para el negocio." }
+  - { id: c, text: "Azure Blob Storage configurado para video en streaming." }
+  - { id: d, text: "Azure Table Storage para datos NoSQL sin esquema." }
+explanation:
+  correct: "Azure Table Storage guarda entidades NoSQL estructuradas mediante claves y atributos sin esquema, adecuado para registros flexibles sin uniones relacionales."
+  wrong:
+    a: "Azure Files ofrece recursos compartidos para sistemas operativos, no registros estructurados de clave y atributo."
+    b: "Azure SQL Managed Instance es un servicio PaaS relacional SQL Server para uniones transaccionales y cargas de costo mayor."
+    c: "Azure Blob Storage guarda objetos no estructurados, no filas NoSQL consultables de clave y atributo."

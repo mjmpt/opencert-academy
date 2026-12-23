@@ -1,0 +1,20 @@
+id: dp900-q-0042
+exam: dp-900
+lang: ja
+scenario: Microsoft Fabric のデータ エンジニアリング チームは、OneLake に置いたデータを 1 つだけ維持したいと考えています。エンジニアは Apache Spark ノートブックで処理し、アナリストは同じ Delta テーブルを読み取り専用の T-SQL エディターでクエリします。また、外部ソースへのショートカットも必要です。
+question: 同じ Delta Lake コピーに対して Spark 処理と SQL 分析エンドポイントの両方を提供する Fabric アイテムはどれですか。
+options:
+- id: a
+  text: Microsoft Fabric の Lakehouse。
+- id: b
+  text: Azure Table storage コンテナー。
+- id: c
+  text: Event Hubs のコンシューマー グループ。
+- id: d
+  text: Power BI の静的 PDF エクスポート。
+explanation:
+  correct: Fabric Lakehouse はデータを Delta Lake 形式で一度保存し、Apache Spark と読み取り専用の T-SQL SQL 分析エンドポイントをサポートします。OneLake ショートカットを使うと、外部データを複製せずにアクセスできます。
+  wrong:
+    b: Azure Table storage は単純なキーと属性の NoSQL エンティティを保存します。Spark や Delta Lakehouse SQL エンドポイントはありません。
+    c: Event Hubs のコンシューマー グループはストリーミング リーダーの位置を追跡します。分析用 Delta テーブルを保存するものではありません。
+    d: 静的 PDF エクスポートは Spark で処理したり T-SQL でクエリしたりできません。

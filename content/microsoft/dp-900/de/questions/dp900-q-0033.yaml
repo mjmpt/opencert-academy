@@ -1,0 +1,31 @@
+id: dp900-q-0033
+exam: dp-900
+lang: de
+scenario: >
+  Ein Finanzunternehmen muss Steuerprüfungsarchive sieben Jahre lang in Blob Storage zum
+  niedrigstmöglichen Preis aufbewahren. Zugriffe sind selten, und die Mitarbeiter können
+  mehrere Stunden warten, bis Dateien wieder online sind.
+question: Welche Zugriffsebene und Mindestdauer gelten für diese langfristige Archivanforderung?
+options:
+  - id: a
+    text: Cool mit Online-Lesezugriff und einer Mindestdauer von 30 Tagen.
+  - id: b
+    text: Cold mit Online-Lesezugriff und einer Mindestdauer von 90 Tagen.
+  - id: c
+    text: Archive mit Offline-Speicherung und einer Mindestdauer von 180 Tagen.
+  - id: d
+    text: Hot mit sofortigem Lesezugriff und ohne Mindestaufbewahrungsdauer.
+explanation:
+  correct: >
+    Archive ist eine Offline-Zugriffsebene für selten benötigte Daten. Sie eignet sich für
+    flexible Abrufzeiten von mehreren Stunden und eine empfohlene Mindestaufbewahrung von
+    180 Tagen.
+  wrong:
+    a: >
+      Cool bleibt für sofortige Lesevorgänge online und verursacht höhere Speicherkosten
+      als Cold oder Archive.
+    b: >
+      Cold bleibt für schnellen Abruf online und kostet bei der Speicherung mehr als Archive.
+    d: >
+      Hot hat die höchsten Speicherkosten und ist für aktive Workloads statt für
+      Compliance-Archive über sieben Jahre vorgesehen.

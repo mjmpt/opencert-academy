@@ -1,0 +1,25 @@
+id: dp900-q-0022
+exam: dp-900
+lang: fr
+scenario: Une jeune développeuse doit créer une nouvelle table Invoices, y ajouter une ligne de facture
+  de test, puis supprimer l’accès du compte d’un prestataire externe dans une base de données relationnelle.
+question: Quelles catégories d’instructions SQL correspondent à ces trois tâches, dans l’ordre ?
+options:
+- id: a
+  text: DML pour créer la table, DCL pour ajouter la ligne, puis DDL pour révoquer l’accès.
+- id: b
+  text: DCL pour créer la table, DDL pour ajouter la ligne, puis DML pour révoquer l’accès.
+- id: c
+  text: DDL pour créer la table, DML pour ajouter la ligne, puis DCL pour révoquer l’accès.
+- id: d
+  text: DML pour créer la table, DDL pour ajouter la ligne, puis DML pour révoquer l’accès.
+explanation:
+  correct: Le langage de définition des données (DDL) définit les objets comme les tables avec CREATE.
+    Le langage de manipulation des données (DML) modifie les lignes avec INSERT. Le langage de contrôle
+    des données (DCL) gère les autorisations avec REVOKE.
+  wrong:
+    a: DML manipule les données des lignes plutôt que les définitions de table, et DCL gère les autorisations
+      de sécurité plutôt que l’insertion de lignes.
+    b: DDL définit les objets de schéma et DCL gère les autorisations ; ces trois associations sont dans
+      le désordre.
+    d: La création de tables relève de DDL et la révocation d’autorisations de DCL, pas de DML.

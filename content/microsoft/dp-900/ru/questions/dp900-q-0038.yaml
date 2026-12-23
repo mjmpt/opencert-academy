@@ -1,0 +1,20 @@
+id: dp900-q-0038
+exam: dp-900
+lang: ru
+scenario: Телекоммуникационная компания уже использует приложение на основе широких столбцовых таблиц Apache Cassandra. Она хочет перейти на управляемый API Azure Cosmos DB с минимальными изменениями модели данных столбцового семейства.
+question: Какой API следует выбрать в Azure Cosmos DB?
+options:
+- id: a
+  text: Azure Cosmos DB for Apache Gremlin для ребер графа.
+- id: b
+  text: Azure Cosmos DB for Apache Cassandra для столбцовых семейств.
+- id: c
+  text: Azure Cosmos DB for Table для простых запросов ключ-значение.
+- id: d
+  text: Azure Database for MySQL flexible server для таблиц SQL.
+explanation:
+  correct: Azure Cosmos DB for Apache Cassandra предоставляет управляемое хранилище столбцовых семейств, совместимое с существующими нагрузками Apache Cassandra.
+  wrong:
+    a: Apache Gremlin моделирует графовые вершины и ребра, а не широкие столбцовые семейства.
+    c: API Table предназначен для простого хранения ключей и атрибутов, а не для совместимости со столбцовыми семействами Cassandra.
+    d: Azure Database for MySQL flexible server это реляционная служба вне Azure Cosmos DB.

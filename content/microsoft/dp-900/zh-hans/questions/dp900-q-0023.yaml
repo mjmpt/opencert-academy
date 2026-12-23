@@ -1,0 +1,21 @@
+id: dp900-q-0023
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  合规团队希望分析人员查询员工入职日期和部门名称，但不直接授予其读取基础 Employees 表中工资列的权限。团队还希望按 DepartmentID 频繁查找时速度更快。
+question: 哪一对数据库对象可以同时满足这两个要求？
+options:
+- id: a
+  text: 用于加密的存储过程和用于删除工资的触发器
+- id: b
+  text: 外部 Blob 容器和定期导出的平面 CSV 文件
+- id: c
+  text: 主键约束和重复的暂存数据库
+- id: d
+  text: 仅公开允许列的视图，以及 DepartmentID 上的索引
+explanation:
+  correct: 视图充当虚拟表，只公开已批准的列。索引则可加快按 DepartmentID 筛选或联接时的数据检索。
+  wrong:
+    a: 删除工资数据的触发器会破坏业务记录，存储过程也不是专门用于加密的对象。
+    b: 将 CSV 导出到 Blob 存储会绕过关系型访问控制，也不会加快基础表查询。
+    c: 主键只在自身表中强制执行唯一性，并不隐藏列。复制数据库会增加管理风险。

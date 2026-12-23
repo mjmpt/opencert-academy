@@ -1,0 +1,31 @@
+id: dp900-q-0015
+exam: dp-900
+lang: de
+scenario: >
+  Ein Fertigungs-Dashboard zeigt mehrjährige Fehlerzahlen, geordnet nach einem Cube-,
+  Stern- oder Schneeflockenschema. Der Bestand umfasst Hunderte Gigabyte bis mehrere
+  Petabyte an Datensätzen.
+question: Welche Verarbeitungskategorie unterstützt dieses Berichtsschema und diesen Umfang direkt?
+options:
+  - id: a
+    text: Schlüssel-Wert-Speicher für Sitzungseinträge einzelner Zeilen.
+  - id: b
+    text: Bearbeitung von Tabellenkalkulationsformeln auf einem Desktop.
+  - id: c
+    text: Online Analytical Processing (OLAP).
+  - id: d
+    text: Online Transaction Processing (OLTP).
+explanation:
+  correct: >
+    OLAP verwendet Cube-, Stern- oder Schneeflockenschemata und skaliert von Hunderten
+    Gigabyte auf mehrere Petabyte für komplexe analytische Abfragen.
+  wrong:
+    a: >
+      Schlüssel-Wert-Speicher unterstützen schnelle Suchen über einen einzelnen Schlüssel,
+      nicht mehrjährige Aggregationen in Analyseschemata.
+    b: >
+      Lokale Tabellenkalkulationen können keine Fehlerhistorie von Hunderten Gigabyte bis
+      zu Petabytes effizient verwalten.
+    d: >
+      OLTP konzentriert sich auf einzelne operative Transaktionen statt auf umfangreiche
+      mehrjährige Berichtsschemata.

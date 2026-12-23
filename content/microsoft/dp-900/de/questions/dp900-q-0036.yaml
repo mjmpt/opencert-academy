@@ -1,0 +1,31 @@
+id: dp900-q-0036
+exam: dp-900
+lang: de
+scenario: >
+  Ein Betrugserkennungsteam modelliert Konten, Geräte, Händler und gemeinsam genutzte
+  IP-Adressen als verbundene Knoten und Kanten. Ermittler sollen Beziehungspfade über
+  mehrere Ebenen in Echtzeit durchlaufen können.
+question: Welche Azure Cosmos DB-API ist speziell für Graphdatenmodelle vorgesehen?
+options:
+  - id: a
+    text: Azure Cosmos DB for Apache Gremlin.
+  - id: b
+    text: Azure Cosmos DB for Apache Cassandra.
+  - id: c
+    text: Azure Cosmos DB for Table.
+  - id: d
+    text: Azure Cosmos DB for MongoDB.
+explanation:
+  correct: >
+    Azure Cosmos DB for Apache Gremlin unterstützt Graphworkloads mit Knoten und Kanten
+    für beziehungsorientierte Pfadabfragen.
+  wrong:
+    b: >
+      Die Apache Cassandra-API ist für Wide-Column-Datenmodelle und nicht für
+      Graphdurchläufe vorgesehen.
+    c: >
+      Die Table-API zielt auf Schlüsselattributentitäten, die mit Azure Table Storage-SDKs
+      kompatibel sind.
+    d: >
+      Die MongoDB-API zielt auf JSON/BSON-Dokument-Workloads für MongoDB-kompatible
+      Anwendungen.

@@ -1,0 +1,20 @@
+id: dp900-q-0047
+exam: dp-900
+lang: it
+scenario: Un team operativo riceve flussi continui di clickstream e telemetria da Event Hubs e IoT Hub. Vuole rilevare modelli con query SQL continue e inviare i risultati trasformati ad Azure SQL Database e Blob Storage.
+question: Quale servizio Azure gestito funge da motore di elaborazione streaming basato su SQL per questa pipeline?
+options:
+- id: a
+  text: Il trigger mensile pianificato di Azure Data Factory.
+- id: b
+  text: Il motore di elaborazione Azure Stream Analytics.
+- id: c
+  text: Il livello di accesso Cold di Azure Blob Storage.
+- id: d
+  text: Azure Database for MySQL Community Edition.
+explanation:
+  correct: Azure Stream Analytics esegue query SQL sugli input in streaming, come Event Hubs e IoT Hub, e può scrivere i risultati in Azure SQL Database e Blob Storage.
+  wrong:
+    a: Un trigger mensile di Data Factory avvia un batch pianificato. Il team deve elaborare continuamente gli eventi man mano che arrivano.
+    c: Il livello Cold di Blob Storage contiene file consultati raramente, ma non esegue query SQL sui flussi di eventi in diretta.
+    d: MySQL è un database relazionale, non un motore di elaborazione streaming continua.

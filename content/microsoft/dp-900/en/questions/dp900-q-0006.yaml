@@ -1,0 +1,31 @@
+id: dp900-q-0006
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analytics engineer wants to store terabytes of curated historical sales data in Microsoft Fabric so BI tools read only the needed columns and achieve strong compression."
+question: "Which underlying storage format provides columnar compression inside Fabric Data Warehouse and Lakehouse Delta tables?"
+options:
+  - { id: a, text: "Parquet files managed with a Delta transaction log." }
+  - { id: b, text: "Uncompressed plain-text log files separated by spaces." }
+  - { id: c, text: "Row-oriented delimited text files with repeated headers." }
+  - { id: d, text: "Embedded binary image files indexed by filename prefix." }
+answer: [a]
+explanation:
+  correct: "Delta tables store data in Parquet files with a file-based transaction log. Parquet is columnar and optimized for analytical reads and compression."
+  wrong:
+    b: "Plain-text space-delimited logs lack compression, column pruning, and transactional metadata."
+    c: "Delimited text files store data row by row and do not provide built-in columnar compression or ACID transaction logs."
+    d: "Binary image files cannot be queried efficiently as structured analytical columns."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+    title: "What is Fabric Data Warehouse? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Delta tables", "Parquet data files", "transaction log"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

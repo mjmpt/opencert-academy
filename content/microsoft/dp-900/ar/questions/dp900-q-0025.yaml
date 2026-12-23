@@ -1,0 +1,16 @@
+id: dp900-q-0025
+exam: dp-900
+lang: ar
+scenario: "تنشئ شركة برمجيات ناشئة تطبيق ويب سحابيا جديدا على Azure. ويريد الفريق خيار محرك SQL Server علائقي مدار بالكامل (PaaS) مع تصحيح آلي وإدارة قليلة للبنية التحتية."
+question: "أي عضو في عائلة Azure SQL يناسب تطبيقا حديثا مصمما للسحابة؟"
+options:
+  - { id: a, text: "Azure SQL Database مضبوط كعرض PaaS." }
+  - { id: b, text: "SQL Server مثبت يدويا على جهاز Azure ظاهري." }
+  - { id: c, text: "Azure Table Storage مع صفوف كيانات بلا مخطط." }
+  - { id: d, text: "Azure Files يستضيف مرفقات MDF محلية مشتركة." }
+explanation:
+  correct: "Azure SQL Database خدمة قاعدة بيانات علائقية مدارة (PaaS) مبنية على محرك SQL Server ومصممة للتطبيقات السحابية الحديثة مع عبء تشغيلي منخفض."
+  wrong:
+    b: "يمثل SQL Server على أجهزة Azure الظاهرية نشر IaaS، ويترك مسؤولية صيانة نظام التشغيل والمحرك لفريقك."
+    c: "Azure Table Storage مخزن NoSQL للمفتاح والسمات، وليس محرك SQL Server علائقيا."
+    d: "توفر Azure Files مشاركات ملفات SMB وNFS، وليست خدمة محرك قاعدة بيانات SQL Server مدارة."

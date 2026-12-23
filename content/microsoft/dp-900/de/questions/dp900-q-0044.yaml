@@ -1,0 +1,32 @@
+id: dp900-q-0044
+exam: dp-900
+lang: de
+scenario: >
+  Ein BI-Team benötigt kuratierte Unternehmensdatenmärkte und Sternschemata mit vollständiger
+  ACID-Transaktionsunterstützung über mehrere Tabellen. Die Entwicklung erfolgt hauptsächlich
+  mit T-SQL. Die Grundlage sind Parquet-basierte Delta-Tabellen in einem Data Lake.
+question: Welcher Microsoft Fabric-Workload passt zu diesen Anforderungen an ein relationales Warehouse?
+options:
+  - id: a
+    text: Azure Event Hubs Capture-Archiv.
+  - id: b
+    text: Fabric Data Warehouse mit T-SQL und Delta.
+  - id: c
+    text: Azure Cosmos DB for Apache Gremlin.
+  - id: d
+    text: Azure Blob Storage in der Zugriffsebene Hot.
+explanation:
+  correct: >
+    Fabric Data Warehouse ist ein relationales Enterprise-Warehouse auf einer Data-Lake-
+    Grundlage. Es nutzt T-SQL, vollständige ACID-Transaktionen über mehrere Tabellen und
+    Delta-Tabellen mit Parquet-Dateien für Stern- und Schneeflockenschemata.
+  wrong:
+    a: >
+      Event Hubs Capture schreibt eingehende Stream-Batches in den Speicher, stellt aber
+      kein transaktionales T-SQL-Warehouse bereit.
+    c: >
+      Cosmos DB for Apache Gremlin unterstützt operative Graphdurchläufe statt eines
+      Unternehmens-Warehouses mit Sternschema.
+    d: >
+      Blob Storage in der Ebene Hot speichert Rohobjekte, bietet aber weder eine
+      T-SQL-Warehouse-Engine noch ACID-Transaktionen über mehrere Tabellen.

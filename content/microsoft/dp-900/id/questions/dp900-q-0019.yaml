@@ -1,0 +1,20 @@
+id: dp900-q-0019
+exam: dp-900
+lang: id
+scenario: Saat insiden peluncuran, penulisan pesanan di Azure SQL Database terhenti karena izin hilang setelah perubahan skema, job ETL malam gagal memasukkan berkas penjualan ke OneLake, dan dashboard penjualan pimpinan menampilkan angka lama.
+question: Penugasan mana yang memetakan setiap item insiden ke peran utama yang bertanggung jawab dengan benar?
+options:
+- id: a
+  text: DBA memperbaiki grafik dashboard; analis memulihkan izin; engineer memperbarui backup SQL.
+- id: b
+  text: Engineer mengelola backup SQL; DBA memformat visual dashboard; analis memperbaiki pipeline ETL.
+- id: c
+  text: DBA mengatasi izin SQL; engineer memperbaiki ETL OneLake; analis memvalidasi dashboard.
+- id: d
+  text: Analis mengatasi izin SQL; engineer memformat grafik dashboard; DBA memperbaiki ETL OneLake.
+explanation:
+  correct: Administrator database mengelola akses dan izin database, data engineer memelihara pipeline ingestsi dan ETL ke OneLake, sedangkan data analyst memeriksa model analitik dan dashboard.
+  wrong:
+    a: Menugaskan izin kepada analis dan grafik dashboard kepada DBA membalik batas tanggung jawab utama.
+    b: Backup SQL merupakan tanggung jawab DBA, pipeline ETL tanggung jawab data engineer, dan visual dashboard tanggung jawab data analyst.
+    d: Setiap tugas diberikan ke peran yang keliru dibandingkan tanggung jawab umum tim data.

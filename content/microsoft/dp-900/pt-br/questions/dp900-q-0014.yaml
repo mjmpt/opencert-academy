@@ -1,0 +1,16 @@
+id: dp900-q-0014
+exam: dp-900
+lang: pt-br
+scenario: "Uma equipe de plataforma executa um pipeline noturno que copia transações do Azure SQL Database para um data warehouse analítico em escala de petabytes, modelado com tabelas de fatos e dimensões."
+question: "Que par de propriedades distingue corretamente o sistema de origem do data warehouse?"
+options:
+  - { id: a, text: "A origem faz muitas leituras de históricos e cubos. O destino faz muitas gravações de linhas individuais." }
+  - { id: b, text: "A origem atende atualizações pequenas e frequentes. O destino atende agregações grandes e com muitas leituras." }
+  - { id: c, text: "A origem guarda blobs com esquema na leitura. O destino guarda carrinhos de compras de baixa latência." }
+  - { id: d, text: "A origem evita transações ACID. O destino exige edições de linhas a cada milissegundo." }
+explanation:
+  correct: "A origem transacional processa pequenas gravações e atualizações frequentes com semântica ACID. O warehouse OLAP mantém dados históricos para grandes agregações com muitas leituras."
+  wrong:
+    a: "Essa alternativa inverte os papéis das fontes OLTP transacionais e dos warehouses analíticos OLAP."
+    c: "Azure SQL Database é um banco relacional OLTP estruturado, não blobs brutos com esquema na leitura. Data warehouses não hospedam carrinhos de compras ativos."
+    d: "Bancos OLTP usam transações ACID para consistência. Data warehouses priorizam cargas em lote e leituras analíticas, não edições linha por linha."

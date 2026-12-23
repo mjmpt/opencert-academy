@@ -1,0 +1,16 @@
+id: dp900-q-0010
+exam: dp-900
+lang: pt-br
+scenario: "Uma engenheira de segurança avalia Azure Data Lake Storage para uma plataforma analítica usada por várias equipes. Elas precisam de renomeações atômicas de diretórios e listas de controle de acesso (ACLs) no estilo POSIX, além de armazenamento de objetos em camadas com bom custo."
+question: "Que recurso do Azure Storage acrescenta semântica de sistema de arquivos e ACLs POSIX ao Blob Storage?"
+options:
+  - { id: a, text: "Namespace hierárquico habilitado no Azure Data Lake Storage." }
+  - { id: b, text: "Permissões de compartilhamento SMB configuradas no Azure Files." }
+  - { id: c, text: "Prefixos planos de pasta virtual dentro de page blobs comuns." }
+  - { id: d, text: "Regras automáticas para mover mensagens de Azure Queues de frio para arquivo." }
+explanation:
+  correct: "Azure Data Lake Storage se baseia no Azure Blob Storage e inclui um namespace hierárquico. Isso habilita diretórios reais, operações atômicas e ACLs POSIX para análise de big data."
+  wrong:
+    b: "Azure Files oferece compartilhamentos SMB e NFS gerenciados. Não acrescenta semântica do Data Lake Storage às camadas de objetos do Blob Storage."
+    c: "Prefixos em blobs planos só simulam pastas. Não oferecem operações atômicas de diretório nem ACLs POSIX."
+    d: "Azure Queues guarda mensagens e não oferece camadas de acesso a blobs nem segurança POSIX para diretórios."

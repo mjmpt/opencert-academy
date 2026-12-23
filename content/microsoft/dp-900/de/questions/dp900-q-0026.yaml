@@ -1,0 +1,32 @@
+id: dp900-q-0026
+exam: dp-900
+lang: de
+scenario: >
+  Ein älteres Fertigungs-ERP läuft lokal auf SQL Server und benötigt Kontrolle auf
+  Betriebssystemebene, benutzerdefinierte Treiber von Drittanbietern und genaue Kontrolle
+  darüber, wann Wartungsfenster für Systemupdates bei einer Lift-and-Shift-Migration laufen.
+question: Welche Azure SQL-Bereitstellungsoption bietet die volle Kontrolle über Betriebssystem und Datenbank-Engine?
+options:
+  - id: a
+    text: Azure SQL Database in der serverlosen Compute-Ebene.
+  - id: b
+    text: Azure Cosmos DB mit der NoSQL-API.
+  - id: c
+    text: SQL Server auf Azure Virtual Machines (IaaS).
+  - id: d
+    text: Azure Data Lake Storage mit POSIX-ACLs.
+explanation:
+  correct: >
+    SQL Server auf Azure Virtual Machines wird als IaaS ausgeführt und bietet volle
+    Kontrolle über Betriebssystem, Datenbankeinstellungen, Wiederherstellungsmodelle und
+    Wartungspläne.
+  wrong:
+    a: >
+      Azure SQL Database ist PaaS. Das zugrunde liegende Betriebssystem und die
+      Patchsteuerung werden der Verwaltung durch den Mandanten entzogen.
+    b: >
+      Azure Cosmos DB ist eine verwaltete NoSQL-Plattform und kein SQL Server mit Kontrolle
+      auf Betriebssystemebene.
+    d: >
+      Azure Data Lake Storage speichert Objektdateien für Analysen und führt keine
+      SQL Server-ERP-Workloads aus.

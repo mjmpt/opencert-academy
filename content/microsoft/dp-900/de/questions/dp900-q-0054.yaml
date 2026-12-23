@@ -1,0 +1,33 @@
+id: dp900-q-0054
+exam: dp-900
+lang: de
+scenario: >
+  Eine Analystin öffnet einen Power BI-Bericht. Eine Tabelle ist über normalisierte
+  Nachschlagetabellen für Produkt, Unterkategorie und Kategorie aufgeteilt. Die Nutzer
+  möchten wissen, welche Faktoren die Kundenabwanderung am stärksten beeinflussen, und
+  verschachtelte Drilldowns verwenden.
+question: Welche Kombination aus Modellbegriff und Power BI-Visualisierung passt zu diesem Szenario?
+options:
+  - id: a
+    text: Ein Eventstream-Modell mit einer statischen Tabelle mit GUID-Rohwerten.
+  - id: b
+    text: Ein flacher CSV-Export mit einer Messanzeige für einen einzelnen Zielwert.
+  - id: c
+    text: Ein direkter Kafka-Stream mit einem Liniendiagramm, das Kategorienamen ausblendet.
+  - id: d
+    text: Ein Schneeflockenschema zusammen mit einer Visualisierung für wichtige Einflussfaktoren.
+explanation:
+  correct: >
+    Eine normalisierte mehrstufige Dimensionskette entspricht einem Schneeflockenschema.
+    Die Visualisierung für wichtige Einflussfaktoren identifiziert die wesentlichen
+    Faktoren für ein ausgewähltes Ergebnis, etwa die Kundenabwanderung.
+  wrong:
+    a: >
+      Eventstreams erfassen Streamingdaten. Eine Rohdatentabelle mit GUIDs analysiert keine
+      Ursachen der Kundenabwanderung.
+    b: >
+      Eine Messanzeige verfolgt den Fortschritt zu einem einzelnen Ziel, statt Einflussfaktoren
+      über Kategorien hinweg zu bestimmen.
+    c: >
+      Ein Kafka-Stream ist eine Erfassungsquelle. Ohne Kategorienamen fehlt der Kontext, um
+      die Kundenabwanderung zu erklären.

@@ -1,0 +1,20 @@
+id: dp900-q-0047
+exam: dp-900
+lang: ja
+scenario: 運用チームは Event Hubs と IoT Hub からクリックストリームとテレメトリを継続的に受信しています。イベント到着時に SQL ベースのクエリでパターンを検出し、変換結果を Azure SQL Database と Blob Storage に送信したいと考えています。
+question: このパイプラインで SQL ベースのストリーム処理エンジンとして機能するマネージド Azure サービスはどれですか。
+options:
+- id: a
+  text: 月次スケジュール トリガーの Azure Data Factory。
+- id: b
+  text: 処理エンジンの Azure Stream Analytics。
+- id: c
+  text: Azure Blob Storage の Cold アクセス層。
+- id: d
+  text: Azure Database for MySQL Community Edition。
+explanation:
+  correct: Azure Stream Analytics は Event Hubs や IoT Hub などのストリーミング入力に対して SQL ベースの言語でクエリを実行します。結果を Azure SQL Database や Blob Storage に書き込めます。
+  wrong:
+    a: 月次の Data Factory トリガーはスケジュールされたバッチ処理を開始します。必要なのは、到着するイベントの継続的な処理です。
+    c: Blob Storage の Cold 層はアクセス頻度が低いファイルを保持します。ライブ イベント ストリーム上で SQL クエリを実行しません。
+    d: MySQL はリレーショナル データベースです。継続的なストリーム処理エンジンではありません。

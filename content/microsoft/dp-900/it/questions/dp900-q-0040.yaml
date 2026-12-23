@@ -1,0 +1,20 @@
+id: dp900-q-0040
+exam: dp-900
+lang: it
+scenario: Una società di logistica copia prima gli estratti CSV e JSON grezzi di 12 database di origine in un lakehouse cloud. In seguito usa il motore di calcolo della piattaforma di destinazione per pulire e rimodellare i dati in tabelle curate.
+question: In che modo ELT si differenzia dall’ETL tradizionale in questa pipeline?
+options:
+- id: a
+  text: ELT elimina il caricamento dei dati e interroga direttamente i laptop di origine.
+- id: b
+  text: ELT trasforma i dati nell’archivio di destinazione dopo averli caricati.
+- id: c
+  text: ELT accetta solo video non strutturati, non estratti tabellari.
+- id: d
+  text: ELT esegue manualmente tutti i join nelle macro di fogli di calcolo desktop.
+explanation:
+  correct: In una pipeline ELT (extract, load, transform), i dati grezzi vengono prima caricati nell’archivio di destinazione. Le trasformazioni vengono poi eseguite con le risorse di calcolo dell’archivio di destinazione, anziché su un server di staging separato.
+  wrong:
+    a: ELT carica nella piattaforma di destinazione i dati estratti dalle origini prima di trasformarli.
+    c: ELT gestisce set di dati strutturati, semistrutturati e non strutturati in data warehouse e data lake.
+    d: ELT automatizza trasformazioni cloud scalabili e non si affida a macro manuali di fogli di calcolo.

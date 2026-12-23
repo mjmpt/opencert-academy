@@ -1,0 +1,26 @@
+id: dp900-q-0009
+exam: dp-900
+lang: fr
+scenario: Une développeuse crée une application cloud qui nécessite une messagerie asynchrone et découplée
+  entre une application web de réception des commandes et un service Azure de traitement des commandes
+  en arrière-plan.
+question: Quel service de données Azure Storage convient à ce besoin de messagerie ?
+options:
+- id: a
+  text: Azure Files monté via le protocole SMB.
+- id: b
+  text: Azure Queues, pour une messagerie applicative fiable.
+- id: c
+  text: Azure Blobs configuré avec le niveau Archive hors ligne.
+- id: d
+  text: Azure Tables, pour des attributs d’entité sans schéma.
+explanation:
+  correct: Azure Queues est le service de messagerie Azure Storage conçu pour assurer une communication
+    asynchrone fiable entre les composants d’une application.
+  wrong:
+    a: Azure Files expose des systèmes de fichiers partagés via SMB ou NFS, pas des files de messages
+      pour des processus découplés.
+    c: Les objets blob au niveau Archive sont un stockage d’objets hors ligne dont la récupération prend
+      des heures, ce qui ne convient pas à la messagerie en direct entre processus.
+    d: Azure Tables stocke des entités clé-attribut sans schéma, pas des messages de travail ordonnés
+      entre services.

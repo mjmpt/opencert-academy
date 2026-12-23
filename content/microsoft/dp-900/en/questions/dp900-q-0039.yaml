@@ -1,0 +1,31 @@
+id: dp900-q-0039
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An IoT developer outgrew original Azure Table storage because the application now requires global distribution, automatic secondary indexes, and a consumption-based serverless mode while keeping the unified Azure Tables SDK."
+question: "Which service upgrade path keeps SDK compatibility while adding global distribution and automatic secondary indexes?"
+options:
+  - { id: a, text: "Move table entities into Azure Files SMB shares." }
+  - { id: b, text: "Convert table rows into offline Archive blobs." }
+  - { id: c, text: "Migrate to Azure Cosmos DB for Table." }
+  - { id: d, text: "Replace storage accounts with Azure Event Hubs." }
+answer: [c]
+explanation:
+  correct: "Azure Cosmos DB for Table shares the unified Azure Tables SDK with Azure Table storage while adding global distribution, higher availability, automatic secondary indexes, and serverless mode."
+  wrong:
+    a: "Azure Files provides mounted file shares rather than an Azure Tables SDK-compatible NoSQL database."
+    b: "Archive blobs are offline object storage and cannot serve indexed key-attribute queries."
+    d: "Azure Event Hubs ingests real-time event streams rather than storing queryable key-attribute table entities."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-overview
+    title: "What is Azure Table storage? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Cosmos DB for Table", "automatic secondary indexes", "unified Azure Tables SDK"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,20 @@
+id: dp900-q-0030
+exam: dp-900
+lang: id
+scenario: Platform streaming video perlu menyimpan jutaan klip MP4, gambar mini, dan manual unduhan yang diakses langsung melalui HTTP dan HTTPS dari aplikasi klien global.
+question: Layanan Azure Storage mana yang dirancang untuk penyimpanan objek tidak terstruktur berskala besar melalui HTTP/HTTPS?
+options:
+- id: a
+  text: Azure Queues untuk pesan worker latar belakang.
+- id: b
+  text: Azure Tables untuk baris terstruktur kunci-atribut.
+- id: c
+  text: Azure Files yang dipasang khusus melalui NFS.
+- id: d
+  text: Azure Blob Storage yang ditata dalam kontainer.
+explanation:
+  correct: Azure Blob Storage adalah solusi object storage Microsoft untuk volume besar teks dan data biner tidak terstruktur seperti video, gambar, dan dokumen yang diakses melalui HTTP atau HTTPS.
+  wrong:
+    a: Azure Queues menampung pesan asinkron kecil antar komponen aplikasi, bukan koleksi video.
+    b: Azure Tables menyimpan entitas NoSQL kunci-atribut, bukan objek media biner berukuran besar.
+    c: Azure Files berfokus pada sistem berkas bersama yang dipasang melalui SMB atau NFS, bukan penyajian objek HTTP/HTTPS skala besar.

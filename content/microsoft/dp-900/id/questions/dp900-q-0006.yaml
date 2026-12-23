@@ -1,0 +1,20 @@
+id: dp900-q-0006
+exam: dp-900
+lang: id
+scenario: Engineer analitik ingin menyimpan data penjualan historis terkurasi berukuran beberapa terabita di Microsoft Fabric agar alat BI hanya membaca kolom yang diperlukan dan memperoleh kompresi yang baik.
+question: Format penyimpanan dasar apa yang menyediakan kompresi kolumnar dalam tabel Delta Fabric Data Warehouse dan Lakehouse?
+options:
+- id: a
+  text: Berkas Parquet yang dikelola dengan log transaksi Delta.
+- id: b
+  text: Berkas log teks biasa tanpa kompresi yang dipisahkan dengan spasi.
+- id: c
+  text: Berkas teks ber-delimiter berorientasi baris dengan header berulang.
+- id: d
+  text: Berkas gambar biner tertanam yang diindeks dengan awalan nama berkas.
+explanation:
+  correct: Tabel Delta menyimpan data dalam berkas Parquet dengan log transaksi berbasis berkas. Parquet bersifat kolumnar dan dioptimalkan untuk pembacaan analitik serta kompresi.
+  wrong:
+    b: Log teks biasa yang dipisahkan spasi tidak memiliki kompresi, pemangkasan kolom, atau metadata transaksi.
+    c: Berkas teks ber-delimiter menyimpan data per baris dan tidak menyediakan kompresi kolumnar bawaan atau log transaksi ACID.
+    d: Berkas gambar biner tidak dapat dikueri secara efisien sebagai kolom analitik terstruktur.

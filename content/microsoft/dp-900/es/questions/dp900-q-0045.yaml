@@ -1,0 +1,16 @@
+id: dp900-q-0045
+exam: dp-900
+lang: es
+scenario: "Una empresa de servicios públicos calcula facturas mensuales cada 30 días con los totales finales de los medidores, mientras un centro de operaciones de red vigila picos de tensión en milisegundos tras cada lectura."
+question: "¿Qué afirmación diferencia correctamente los dos modos de procesamiento?"
+options:
+  - { id: a, text: "La facturación usa procesamiento por lotes; la detección de picos usa streaming." }
+  - { id: b, text: "La facturación usa streaming; la detección de picos usa procesamiento por lotes." }
+  - { id: c, text: "Ambas cargas son procesos de recuperación de archivos sin conexión." }
+  - { id: d, text: "Ambas cargas requieren pagos OLTP con tarjeta estrictamente normalizados." }
+explanation:
+  correct: "El procesamiento por lotes reúne y procesa grupos de registros históricos según una agenda, como las facturas mensuales. Streaming analiza datos continuos a medida que llegan, como los picos de tensión."
+  wrong:
+    b: "Esta opción invierte las definiciones de procesamiento por lotes programado y streaming continuo en tiempo real."
+    c: "La rehidratación de archivos restaura blobs fríos sin conexión, no calcula facturas ni alertas de red activas."
+    d: "Ni la facturación mensual ni las alertas de sensores en tiempo real son cargas OLTP de pago con tarjeta."

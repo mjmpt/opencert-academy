@@ -1,0 +1,35 @@
+id: dp900-q-0002
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A shipping API returns JSON payloads where some parcels include optional customs declarations and nested arrays of tracking events while others omit those fields."
+question: "How should the data team classify these JSON payloads?"
+options:
+  - { id: a, text: "Unstructured binary payloads without metadata tags." }
+  - { id: b, text: "Normalized relational rows with fixed foreign keys." }
+  - { id: c, text: "Multidimensional cube records built for aggregation." }
+  - { id: d, text: "Semi-structured data with flexible self-describing fields." }
+answer: [d]
+explanation:
+  correct: "JSON documents are semi-structured data because keys and nested structures describe each record while allowing optional or varying fields between records."
+  wrong:
+    a: "Unstructured data lacks explicit field labels, whereas JSON stores named keys and structured nesting."
+    b: "Relational rows require a uniform predefined table schema across all entries in the table."
+    c: "Multidimensional cubes are analytical aggregation models, not flexible API message payloads."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake
+    title: "Introduction to Azure data lakes (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["semistructured data like JSON"]
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models
+    title: "Understand data models (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["semi-structured", "JSON"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

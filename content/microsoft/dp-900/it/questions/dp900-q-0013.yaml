@@ -1,0 +1,32 @@
+id: dp900-q-0013
+exam: dp-900
+lang: it
+scenario: >
+  Durante una revisione della progettazione, un'architetta di database nota che il database
+  di inserimento degli ordini copia gli indirizzi dei clienti in ogni riga dell'ordine.
+  Quando un cliente trasloca, si verificano anomalie di aggiornamento.
+question: Quale caratteristica è in genere preferita nella progettazione di un database OLTP per prevenire questo problema?
+options:
+  - id: a
+    text: Cubi multidimensionali pre-aggregati, aggiornati una volta al mese.
+  - id: b
+    text: BLOB di documenti non strutturati con interi registri annuali.
+  - id: c
+    text: Tabelle di report ampie e piatte che duplicano ogni attributo delle entità.
+  - id: d
+    text: Tabelle normalizzate che riducono i dati duplicati durante gli aggiornamenti.
+explanation:
+  correct: >
+    I database OLTP usano la normalizzazione perché ogni attributo di un'entità viene
+    archiviato una sola volta. Questo rende coerenti gli aggiornamenti di singoli record e
+    riduce le anomalie di archiviazione.
+  wrong:
+    a: >
+      I cubi mensili servono per riepiloghi analitici, non per l'inserimento live di ordini
+      e l'aggiornamento degli indirizzi.
+    b: >
+      Archiviare interi registri annuali in BLOB non strutturati rende lenta e soggetta a
+      errori la modifica dell'indirizzo di un singolo cliente.
+    c: >
+      Le tabelle ampie e denormalizzate facilitano le letture analitiche, non gli aggiornamenti
+      transazionali frequenti, nei quali i duplicati possono diventare incoerenti.

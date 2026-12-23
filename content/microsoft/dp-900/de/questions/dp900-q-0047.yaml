@@ -1,0 +1,32 @@
+id: dp900-q-0047
+exam: dp-900
+lang: de
+scenario: >
+  Ein Betriebsteam erhält kontinuierliche Klickstrom- und Telemetriedaten von Event Hubs
+  und IoT Hub. Es möchte Muster mit laufenden SQL-basierten Abfragen erkennen und
+  transformierte Ergebnisse an Azure SQL Database und Blob Storage senden.
+question: Welcher verwaltete Azure-Dienst dient in dieser Pipeline als SQL-basierte Streamverarbeitungs-Engine?
+options:
+  - id: a
+    text: Ein monatlicher Zeitplanauslöser in Azure Data Factory.
+  - id: b
+    text: Die Azure Stream Analytics-Verarbeitungs-Engine.
+  - id: c
+    text: Azure Blob Storage in der Zugriffsebene Cold.
+  - id: d
+    text: Azure Database for MySQL Community Edition.
+explanation:
+  correct: >
+    Azure Stream Analytics fragt Streaming-Eingaben wie Event Hubs und IoT Hub mit einer
+    SQL-basierten Sprache ab. Die Ergebnisse können an Azure SQL Database und Blob Storage
+    geschrieben werden.
+  wrong:
+    a: >
+      Ein monatlicher Data Factory-Auslöser startet einen geplanten Batch. Das Team benötigt
+      eine kontinuierliche Verarbeitung eintreffender Ereignisse.
+    c: >
+      Blob Storage in der Ebene Cold speichert selten benötigte Dateien und führt keine
+      SQL-Abfragen über Liveereignisströme aus.
+    d: >
+      MySQL ist eine relationale Datenbank und keine Engine für kontinuierliche
+      Streamverarbeitung.

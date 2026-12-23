@@ -1,0 +1,21 @@
+id: dp900-q-0035
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一家全球遊戲公司在四個 Azure 區域按 ID 讀取和更新單一玩家檔案。團隊需要點操作的低延遲，並需要符合條件的多區域設定達到 99.999% 的讀寫可用性 SLA。
+question: 哪種 Azure 資料庫服務專為這種全球分散式低延遲工作負載設計？
+options:
+- id: a
+  text: 透過 SMB 跨區域掛載的 Azure Files
+- id: b
+  text: 單區域帳戶中的 Azure Table Storage
+- id: c
+  text: 具有多個可寫區域的 Azure Cosmos DB
+- id: d
+  text: 用於排程管道的 Azure Data Factory 服務
+explanation:
+  correct: Azure Cosmos DB 支援在多個區域寫入，並在符合條件的設定中提供 99.999% 的讀寫可用性。對於採用直接連接的受支援點讀取和寫入，Microsoft 規定延遲低於 10 毫秒的 SLA。
+  wrong:
+    a: Azure Files 提供共用檔案系統，不是支援多區域寫入的全球分散式 NoSQL 資料庫。
+    b: 標準 Azure Table Storage 不支援全球多區域主動寫入，也不提供 Cosmos DB 的 99.999% SLA。
+    d: Azure Data Factory 協調資料管道，不提供遊戲所需的即時毫秒級讀寫。

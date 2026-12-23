@@ -1,0 +1,21 @@
+id: dp900-q-0030
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一個影片流平台需要儲存數百萬個 MP4 影片片段、縮略圖和可下載手冊，並透過 HTTP 和 HTTPS 直接提供給全球用戶端應用。
+question: 哪種 Azure Storage 服務適合透過 HTTP/HTTPS 大規模儲存和提供非結構化物件？
+options:
+- id: a
+  text: 供背景工作服務傳遞訊息的 Azure Queues
+- id: b
+  text: 儲存鍵值屬性結構化行的 Azure Tables
+- id: c
+  text: 只能透過 NFS 掛載的 Azure Files
+- id: d
+  text: 按容器組織的 Azure Blob Storage
+explanation:
+  correct: Azure Blob Storage 是 Microsoft 的物件儲存服務，用於儲存大量非結構化文字和二進位資料，例如可透過 HTTP 或 HTTPS 存取的影片、圖像和文件。
+  wrong:
+    a: Azure Queues 在應用組件之間儲存少量非同步訊息，不適合影片庫。
+    b: Azure Tables 儲存 NoSQL 鍵值屬性實體，不適合大型二進位媒體物件。
+    c: Azure Files 面向透過 SMB 或 NFS 掛載的共用檔案系統，不是可透過 HTTP/HTTPS 大規模提供物件的儲存服務。

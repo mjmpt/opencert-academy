@@ -1,0 +1,20 @@
+id: dp900-q-0011
+exam: dp-900
+lang: id
+scenario: Bank regional memproses ribuan pembayaran kartu dan transfer saldo setiap detik. Setiap transaksi harus berhasil sepenuhnya atau dibatalkan dengan rapi dan latensi respons rendah.
+question: Jenis beban kerja data apa yang sesuai dengan sistem pembayaran operasional ini?
+options:
+- id: a
+  text: Pelaporan batch atas buku besar tahunan yang diarsipkan.
+- id: b
+  text: Penyegaran kubus pemrosesan analitik online (OLAP).
+- id: c
+  text: Beban kerja pemrosesan transaksi online (OLTP).
+- id: d
+  text: Pengarsipan dan transcoding media tidak terstruktur.
+explanation:
+  correct: Sistem OLTP mencatat interaksi bisnis sehari-hari seperti pembayaran dan pesanan dengan latensi rendah serta jaminan transaksi ACID.
+  wrong:
+    a: Pelaporan batch mengagregasi cuplikan historis sesuai jadwal, bukan mengonfirmasi pembayaran langsung satu per satu.
+    b: OLAP melayani kueri analitik kompleks dan kalkulasi tren tanpa menangani konfirmasi pembayaran langsung.
+    d: Pengarsipan media menangani berkas biner seperti audio dan video, bukan transaksi atomik buku besar bank.

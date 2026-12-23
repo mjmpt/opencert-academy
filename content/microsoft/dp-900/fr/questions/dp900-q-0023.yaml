@@ -1,0 +1,26 @@
+id: dp900-q-0023
+exam: dp-900
+lang: fr
+scenario: Une équipe de conformité veut que les analystes puissent interroger les dates d’embauche et
+  les noms de service sans leur accorder un accès direct en lecture aux colonnes de salaire de la table
+  Employees. Elle veut aussi accélérer les recherches fréquentes par DepartmentID.
+question: Quelle paire d’objets de base de données répond aux deux besoins ?
+options:
+- id: a
+  text: Une procédure stockée de chiffrement et un déclencheur qui supprime les salaires.
+- id: b
+  text: Un conteneur blob externe et une planification d’exportation CSV à plat.
+- id: c
+  text: Une contrainte de clé primaire et une base de données de préparation dupliquée.
+- id: d
+  text: Une vue qui expose les colonnes autorisées et un index sur DepartmentID.
+explanation:
+  correct: Une vue agit comme une table virtuelle qui expose uniquement les colonnes autorisées. Un index
+    accélère la récupération lorsque les requêtes filtrent ou joignent les données sur DepartmentID.
+  wrong:
+    a: Un déclencheur qui supprimerait les données salariales détruirait les enregistrements opérationnels,
+      et une procédure stockée n’est pas spécifiquement un objet de chiffrement.
+    b: Exporter des fichiers CSV dans le stockage blob contourne le contrôle d’accès relationnel et n’accélère
+      pas les requêtes sur la table de base.
+    c: Une clé primaire garantit l’unicité dans sa propre table, mais ne masque pas les colonnes. La duplication
+      des bases accroît les risques de gestion.

@@ -1,0 +1,21 @@
+id: dp900-q-0047
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  維運團隊從 Event Hubs 和 IoT Hub 接收連續的點擊流和遙測資料。他們要透過基於 SQL 的連續查詢檢測資料中的模式，並將轉換後的結果發送到 Azure SQL Database 和 Blob Storage。
+question: 哪項受控 Azure 服務可充當此管道中的 SQL 流處理引擎？
+options:
+- id: a
+  text: Azure Data Factory 月度排程觸發器
+- id: b
+  text: Azure Stream Analytics 處理引擎
+- id: c
+  text: Azure Blob Storage Cold 存取層
+- id: d
+  text: Azure Database for MySQL Community Edition
+explanation:
+  correct: Azure Stream Analytics 使用基於 SQL 的語言查詢 Event Hubs 和 IoT Hub 等流式輸入，並可將結果寫入 Azure SQL Database 和 Blob Storage。
+  wrong:
+    a: Data Factory 月度觸發器會啓動排程批次處理，而團隊需要在事件到達時持續處理。
+    c: Blob Storage Cold 層儲存很少存取的檔案，不會對即時事件流執行 SQL 查詢。
+    d: MySQL 是關係資料庫，不是連續流處理引擎。

@@ -1,0 +1,35 @@
+id: dp900-q-0016
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A healthcare provider gets an audit ticket requiring role-based database permissions, automated backup verification, patching schedules, and recovery testing for its Azure SQL databases."
+question: "Which data role is primarily responsible for these operational database tasks?"
+options:
+  - { id: a, text: "Business stakeholder writing quarterly board summaries." }
+  - { id: b, text: "Graphic designer formatting slide deck typography." }
+  - { id: c, text: "Data analyst building interactive sales trend visuals." }
+  - { id: d, text: "Database administrator managing security, backups, and availability." }
+answer: [d]
+explanation:
+  correct: "Database administrators manage the operational health of databases, including access control, security, backups, patching, and recovery readiness."
+  wrong:
+    a: "Business stakeholders consume reports and make decisions rather than configuring backups or database permissions."
+    b: "Graphic designers do not operate cloud database engines or recovery plans."
+    c: "Data analysts explore curated datasets and create reports and visuals rather than running backup and security operations."
+sources:
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Describe responsibilities for database administrators"]
+  - url: https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/
+    title: "Explore data roles and services (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Database Administrator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

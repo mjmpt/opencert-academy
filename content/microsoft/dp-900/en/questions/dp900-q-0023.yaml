@@ -1,0 +1,35 @@
+id: dp900-q-0023
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A compliance team wants analysts to query employee hire dates and department names without granting direct read access to salary columns in the base Employees table. They also want frequent lookups by DepartmentID to run faster."
+question: "Which pair of database objects solves both requirements?"
+options:
+  - { id: a, text: "A stored procedure for encryption and a trigger for deleting salaries." }
+  - { id: b, text: "An external blob container and a flat CSV export schedule." }
+  - { id: c, text: "A primary key constraint and a duplicated staging database." }
+  - { id: d, text: "A view exposing permitted columns and an index on DepartmentID." }
+answer: [d]
+explanation:
+  correct: "A view acts as a virtual table exposing only approved columns, and an index speeds up data retrieval when filtering or joining on DepartmentID."
+  wrong:
+    a: "A trigger deleting salary data would destroy operational records, and a stored procedure is not specifically an encryption object."
+    b: "Exporting CSV files to blob storage breaks relational access control and does not speed up base table queries."
+    c: "A primary key enforces uniqueness on its own table rather than hiding columns, and duplicating databases adds management risk."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/
+    title: "Explore fundamental relational data concepts (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Identify common relational database objects"]
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900
+    title: "Study guide for Exam DP-900: Microsoft Azure Data Fundamentals (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Identify common database objects"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

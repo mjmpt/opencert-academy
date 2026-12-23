@@ -1,0 +1,16 @@
+id: dp900-q-0007
+exam: dp-900
+lang: es
+scenario: "Una persona arquitecta diseña una solución de backend en la que un equipo guarda pedidos relacionales, otro conserva catálogos de productos como documentos JSON y un tercero almacena sesiones de usuarios en una caché de pares clave-valor."
+question: "¿Qué principio arquitectónico orienta el uso de almacenes especializados en vez de forzar todas las cargas en una sola base de datos?"
+options:
+  - { id: a, text: "Normalización vertical estricta para todos los equipos." }
+  - { id: b, text: "Esquema obligatorio al escribir para todos los tipos de carga." }
+  - { id: c, text: "Persistencia políglota que adapta cada almacén a su patrón de acceso." }
+  - { id: d, text: "Almacenamiento de archivo único para todas las aplicaciones activas." }
+explanation:
+  correct: "La persistencia políglota elige varios modelos de almacenamiento para que cada carga use la base o el almacén más adecuado a la forma de sus datos y al patrón de acceso."
+  wrong:
+    a: "La normalización organiza tablas relacionales para reducir redundancia, no para combinar cargas documentales, relacionales y de caché en un motor."
+    b: "El esquema al escribir impone una estructura fija durante la ingesta, algo que no encaja con todas las cargas semiestructuradas o de caché."
+    d: "El almacenamiento de archivo se destina a conservar datos inactivos, no a pedidos, catálogos y cachés de sesiones activos."

@@ -1,0 +1,26 @@
+id: dp900-q-0052
+exam: dp-900
+lang: fr
+scenario: Une contrôleuse financière demande un graphique Power BI unique montrant l’évolution du chiffre
+  d’affaires mensuel au cours des 24 derniers mois, afin que la direction repère les pics saisonniers
+  et les tendances continues.
+question: Quel visuel Power BI met le mieux en évidence les tendances continues dans le temps ?
+options:
+- id: a
+  text: Un graphique en entonnoir représentant les étapes successives d’un pipeline.
+- id: b
+  text: Une carte arborescente composée de rectangles hiérarchiques imbriqués.
+- id: c
+  text: Un graphique en courbes représentant des valeurs au fil du temps continu.
+- id: d
+  text: Un segment proposant des boutons de filtrage interactif de page.
+explanation:
+  correct: Les graphiques en courbes mettent en évidence l’évolution générale des valeurs dans le temps.
+    Ils conviennent aux données continues pour faire ressortir les tendances et les profils saisonniers.
+  wrong:
+    a: Les graphiques en entonnoir représentent les étapes successives d’un processus, comme la conversion
+      commerciale, et non une tendance continue sur 24 mois.
+    b: Les cartes arborescentes représentent des proportions hiérarchiques sous forme de rectangles imbriqués,
+      sans axe temporel continu.
+    d: Les segments fournissent des commandes de filtrage sur le canevas ; ils ne représentent pas le
+      chiffre d’affaires dans le temps.

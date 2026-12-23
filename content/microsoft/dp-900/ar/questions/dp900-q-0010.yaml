@@ -1,0 +1,16 @@
+id: dp900-q-0010
+exam: dp-900
+lang: ar
+scenario: "يقيم مهندس أمان Azure Data Lake Storage لمنصة تحليلات متعددة الفرق. تحتاج الفرق إلى إعادة تسمية ذرية على مستوى الدليل وقوائم تحكم بالوصول بأسلوب POSIX فوق تخزين كائنات اقتصادي متعدد المستويات."
+question: "ما إمكانية Azure Storage التي تضيف دلالات نظام الملفات وقوائم ACL بنمط POSIX إلى Blob Storage؟"
+options:
+  - { id: a, text: "تمكين مساحة أسماء هرمية في Azure Data Lake Storage." }
+  - { id: b, text: "ضبط أذونات مشاركة SMB في Azure Files." }
+  - { id: c, text: "بادئات مجلدات افتراضية مسطحة ضمن page blobs قياسية." }
+  - { id: d, text: "قواعد دورة حياة تلقائية للنقل من المستوى البارد إلى الأرشيف في Azure Queues." }
+explanation:
+  correct: "يبنى Azure Data Lake Storage على Azure Blob Storage ويستخدم مساحة أسماء هرمية تتيح أدلة حقيقية وعمليات ذرية وقوائم ACL بأسلوب POSIX لتحليلات البيانات الضخمة."
+  wrong:
+    b: "توفر Azure Files مشاركات ملفات SMB وNFS مدارة، لا مستويات كائنات Blob بدلالات Data Lake Storage."
+    c: "تحاكي بادئات blob المسطحة القياسية المجلدات فقط، ولا توفر عمليات دليل ذرية أو قوائم ACL بنمط POSIX."
+    d: "تخزن Azure Queues الرسائل ولا توفر مستويات وصول blob أو أمان أدلة POSIX."

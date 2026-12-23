@@ -1,0 +1,16 @@
+id: dp900-q-0046
+exam: dp-900
+lang: pt-br
+scenario: "Uma plataforma de veículos conectados precisa ingerir milhões de eventos de telemetria por segundo com baixa latência. Os produtores existentes já usam o protocolo Apache Kafka, e a empresa não quer administrar clusters Kafka."
+question: "Qual serviço Azure oferece ingestão gerenciada de eventos de alto volume com compatibilidade Kafka integrada?"
+options:
+  - { id: a, text: "Servidor flexível Azure Database for PostgreSQL." }
+  - { id: b, text: "Azure Files com sincronização híbrida SMB." }
+  - { id: c, text: "Plataforma de fluxo Azure Event Hubs." }
+  - { id: d, text: "Serviço de chave e atributo Azure Table storage." }
+explanation:
+  correct: "Azure Event Hubs é uma plataforma de transmissão em tempo real totalmente gerenciada. Ela ingere milhões de eventos por segundo e oferece compatibilidade Apache Kafka integrada, sem a sobrecarga de administrar clusters."
+  wrong:
+    a: "O servidor flexível PostgreSQL é um banco relacional, não um intermediário de ingestão de eventos de alto volume compatível com Kafka."
+    b: "Azure Files oferece sistemas de arquivos compartilhados, e não ingestão contínua de eventos em fluxo."
+    d: "Azure Table storage guarda entidades NoSQL, em vez de ingerir milhões de mensagens de telemetria Kafka por segundo."

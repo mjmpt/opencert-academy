@@ -1,0 +1,16 @@
+id: dp900-q-0022
+exam: dp-900
+lang: pt-br
+scenario: "Uma pessoa desenvolvedora júnior precisa criar uma nova tabela Invoices, incluir uma fatura de teste e remover o acesso de uma conta de prestador no banco relacional."
+question: "Que grupos de instruções SQL correspondem a essas tarefas, na ordem apresentada?"
+options:
+  - { id: a, text: "DML para criar a tabela, DCL para incluir a linha e DDL para remover o acesso." }
+  - { id: b, text: "DCL para criar a tabela, DDL para incluir a linha e DML para remover o acesso." }
+  - { id: c, text: "DDL para criar a tabela, DML para incluir a linha e DCL para remover o acesso." }
+  - { id: d, text: "DML para criar a tabela, DDL para incluir a linha e DML para remover o acesso." }
+explanation:
+  correct: "A Linguagem de Definição de Dados (DDL) define tabelas com `CREATE`; a Linguagem de Manipulação de Dados (DML) altera linhas com `INSERT`; e a Linguagem de Controle de Dados (DCL) gerencia permissões com `REVOKE`."
+  wrong:
+    a: "DML altera dados das linhas, não definições de tabela. DCL controla permissões, não inclui registros."
+    b: "DDL define objetos do esquema e DCL gerencia permissões. Os três mapeamentos estão fora de ordem."
+    d: "Criar tabelas pertence a DDL e remover permissões pertence a DCL, não a DML."

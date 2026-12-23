@@ -1,0 +1,16 @@
+id: dp900-q-0042
+exam: dp-900
+lang: ar
+scenario: "يريد فريق هندسة بيانات في Microsoft Fabric نسخة واحدة من البيانات في OneLake يعالجها المهندسون بدفاتر Apache Spark، بينما يستعلم المحللون عن جداول Delta نفسها بلغة T-SQL في محرر للقراءة فقط، مع اختصارات إلى مصادر خارجية."
+question: "أي عنصر في Fabric يوفر معالجة Spark ونقطة نهاية تحليلات SQL فوق نسخة واحدة من Delta Lake؟"
+options:
+  - { id: a, text: "Lakehouse في Microsoft Fabric." }
+  - { id: b, text: "حاوية Azure Table Storage." }
+  - { id: c, text: "مجموعة مستهلكين في Event Hubs." }
+  - { id: d, text: "تصدير PDF ثابت من Power BI." }
+explanation:
+  correct: "يخزن Fabric lakehouse البيانات مرة واحدة بصيغة Delta Lake، ويدعم Apache Spark ونقطة نهاية تحليلات T-SQL للقراءة فقط، كما يستخدم اختصارات OneLake للوصول إلى البيانات الخارجية من دون تكرارها."
+  wrong:
+    b: "تخزن Azure Table Storage كيانات NoSQL بسيطة من مفاتيح وسمات من دون Spark أو نقاط نهاية SQL لLakehouse Delta."
+    c: "تتعقب مجموعة مستهلكين في Event Hubs قراء تدفقات البيانات، ولا تخزن جداول Delta التحليلية."
+    d: "لا يمكن معالجة تصدير PDF ثابت باستخدام Spark أو الاستعلام منه بلغة T-SQL."

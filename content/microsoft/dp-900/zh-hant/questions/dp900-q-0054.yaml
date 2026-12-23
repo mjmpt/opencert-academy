@@ -1,0 +1,21 @@
+id: dp900-q-0054
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一位分析師開啟 Power BI 報告，其中一個表按規範化方式拆分為 Product、Subcategory 和 Category 查找子表。使用者想瞭解哪些因素對客戶流失影響最大，並進行巢狀下鑽。
+question: 哪種模型設計術語與 Power BI 視覺化效果的組合適合此情境？
+options:
+- id: a
+  text: Eventstream 模型和顯示原始 GUID 的靜態表格視覺化效果
+- id: b
+  text: 平面 CSV 匯出和顯示單一目標數值的儀表
+- id: c
+  text: 直接 Kafka 流和隱藏類別名稱的折線圖
+- id: d
+  text: 雪花架構和關鍵影響因素視覺化效果
+explanation:
+  correct: 多層規範化維度鏈與雪花架構相似。關鍵影響因素視覺化效果可識別導致客戶流失等選定結果的主要因素。
+  wrong:
+    a: Eventstream 用於引入流資料，顯示原始 GUID 的表格無法分析客戶流失原因。
+    b: 儀表用於跟蹤單一目標的進度，不會按類別識別影響因素。
+    c: Kafka 流是資料擷取來源，隱藏類別名稱會遺失解釋流失原因所需的上下文。

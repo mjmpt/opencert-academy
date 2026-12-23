@@ -1,0 +1,29 @@
+id: dp900-q-0004
+exam: dp-900
+lang: de
+scenario: >
+  Ein Plattformteam übernimmt XML-Bestellungen in eine Staging-Zone. Jede Bestellung
+  enthält unterschiedlich viele Positionen und optionale Angaben zur Steuerbefreiung.
+question: Warum wird XML als semi-strukturierte und nicht als strikt strukturierte Daten klassifiziert?
+options:
+  - id: a
+    text: Es speichert ausschließlich verschlüsselte Binärarrays ohne lesbaren Text.
+  - id: b
+    text: Es verhindert, dass Anwendungen einzelne Feldnamen analysieren.
+  - id: c
+    text: Es enthält Tags zur Beschreibung der Hierarchie und lässt unterschiedliche Attribute zu.
+  - id: d
+    text: Es erfordert einen OLAP-Cube, bevor Datensätze auf dem Datenträger gespeichert werden können.
+explanation:
+  correct: >
+    XML verwendet Markup-Tags für Feldnamen und Verschachtelungen. Einzelne Dokumente
+    können jedoch optionale Attribute oder wiederholte Elemente enthalten, statt einer
+    starren Tabellenzeile zu entsprechen.
+  wrong:
+    a: XML ist textbasiertes Markup und keine undurchsichtigen, verschlüsselten Binärdaten.
+    b: >
+      XML-Tags ermöglichen es Parsern ausdrücklich, einzelne Feldnamen und
+      verschachtelte Elemente zu finden und auszulesen.
+    d: >
+      OLAP-Cubes dienen analytischen Abfragen und haben nichts mit dem Speichern oder
+      Klassifizieren von XML-Dokumenten zu tun.

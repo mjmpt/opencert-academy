@@ -1,0 +1,20 @@
+id: dp900-q-0017
+exam: dp-900
+lang: id
+scenario: Perusahaan e-commerce harus membuat pipeline otomatis untuk menerima JSON clickstream, membersihkan rekaman duplikat, mengonversi mata uang, dan memuat tabel Delta terkurasi ke lakehouse setiap jam.
+question: Peran data mana yang bertanggung jawab merancang dan mengoperasikan pipeline ingestsi dan transformasi ini?
+options:
+- id: a
+  text: Administrator database yang menyetel timeout penguncian tingkat baris.
+- id: b
+  text: Data engineer yang membangun pipeline integrasi dan persiapan data.
+- id: c
+  text: Data analyst yang memformat kartu KPI eksekutif di Power BI.
+- id: d
+  text: Teknisi help desk yang mengatur ulang kata sandi desktop pengguna.
+explanation:
+  correct: Data engineer merancang, membangun, dan memelihara pipeline ingestsi, pembersihan, transformasi, dan penyimpanan yang menyediakan data analitik andal.
+  wrong:
+    a: Administrator database berfokus pada ketersediaan, keamanan, backup, dan kinerja operasional database, bukan pipeline ETL lintas sistem.
+    c: Data analyst berfokus pada pemodelan metrik bisnis, pengkuerian data terkurasi, dan pembuatan laporan, bukan rekayasa pipeline ingestsi per jam.
+    d: Teknisi help desk menangani tiket dukungan pengguna, bukan membuat pipeline platform data cloud.

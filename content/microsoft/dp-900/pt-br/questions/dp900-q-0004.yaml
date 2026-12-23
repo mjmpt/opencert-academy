@@ -1,0 +1,16 @@
+id: dp900-q-0004
+exam: dp-900
+lang: pt-br
+scenario: "Uma equipe de plataforma ingere pedidos de compra XML em uma área de preparação. Cada pedido tem uma quantidade diferente de itens e atributos opcionais de isenção de imposto."
+question: "Por que XML é classificado como semiestruturado em vez de estritamente estruturado?"
+options:
+  - { id: a, text: "Armazena apenas matrizes binárias criptografadas, sem texto legível." }
+  - { id: b, text: "Impede que qualquer aplicação analise nomes de campos individuais." }
+  - { id: c, text: "Usa tags que descrevem hierarquias e permite atributos variados." }
+  - { id: d, text: "Exige um cubo OLAP antes que os registros possam ser gravados em disco." }
+explanation:
+  correct: "XML usa tags de marcação para descrever nomes de campos e aninhamento. Cada documento ainda pode ter atributos opcionais ou elementos repetidos, em vez de uma linha tabular rígida."
+  wrong:
+    a: "XML é uma linguagem de marcação baseada em texto, não dados binários opacos e criptografados."
+    b: "As tags XML permitem que analisadores encontrem e leiam nomes de campos e elementos aninhados."
+    d: "Cubos OLAP servem para consultas analíticas e não têm relação com gravar ou classificar documentos XML."

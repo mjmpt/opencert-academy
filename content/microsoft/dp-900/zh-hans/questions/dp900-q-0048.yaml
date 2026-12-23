@@ -1,0 +1,21 @@
+id: dp900-q-0048
+exam: dp-900
+lang: zh-hans
+scenario: >-
+  在 Microsoft Fabric Real-Time Intelligence 中，工程师需要使用 Kusto Query Language (KQL) 交互式查询高容量流日志和时间序列事件，并在超过阈值时触发自动警报。
+question: Fabric Real-Time Intelligence 中哪一对功能可分别处理 KQL 查询和实时警报操作？
+options:
+- id: a
+  text: 用于 KQL 存储的 Azure Files 和用于仪表板的 Queues
+- id: b
+  text: 用于日志的 OneLake Cold 层和用于警报的 Excel 数据透视表
+- id: c
+  text: 用于 KQL 日志的 SQL Server Agent 和用于触发器的 SMB 共享
+- id: d
+  text: 用于 KQL 分析的 Eventhouse 和用于警报规则的 Activator
+explanation:
+  correct: 在 Fabric Real-Time Intelligence 中，Eventhouse 使用 KQL 或 T-SQL 存储和查询流事件，Activator 则监视条件并触发自动警报和工作流。
+  wrong:
+    a: Azure Files 和 Queues 是 Azure Storage 服务，不是 Fabric Real-Time Intelligence 分析或警报工具。
+    b: 冷对象存储和手动电子表格无法执行实时 KQL 查询或自动事件触发。
+    c: SQL Server Agent 用于计划 SQL Server 作业，SMB 共享用于保存文件，都不运行 Fabric KQL 规则。

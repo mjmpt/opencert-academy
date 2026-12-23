@@ -1,0 +1,30 @@
+id: dp900-q-0001
+exam: dp-900
+lang: de
+scenario: >
+  Ein Finanzteam im Einzelhandel speichert Rechnungsdaten in Tabellen. Jede Zeile
+  hat genau dieselben Spalten, Datentypen und Längenbegrenzungen.
+question: Welche Kategorie der Datendarstellung beschreibt diese Rechnungstabellen?
+options:
+  - id: a
+    text: Semi-strukturierte Daten mit verschachtelten Schlüssel-Wert-Tags.
+  - id: b
+    text: Strukturierte Daten mit einem festen tabellarischen Schema.
+  - id: c
+    text: Unstrukturierte Daten, die als binäre Rohobjekte gespeichert sind.
+  - id: d
+    text: Streamingdaten, die ohne Spaltennamen erfasst werden.
+explanation:
+  correct: >
+    Strukturierte Daten sind in Zeilen und Spalten organisiert, die einem festen
+    Schema mit definierten Datentypen entsprechen, wie relationale Rechnungstabellen.
+  wrong:
+    a: >
+      Semi-strukturierte Daten verwenden selbsterklärende Tags oder verschachtelte
+      Felder, statt in jeder Zeile identische feste Spalten vorauszusetzen.
+    c: >
+      Unstrukturierte Daten umfassen Dateien wie Bilder, Audio und Video, die kein
+      tabellarisches Schema und keine einheitlichen Spalten haben.
+    d: >
+      Streaming beschreibt, wie Daten im Zeitverlauf eintreffen, nicht die feste
+      Struktur der Rechnungsdaten aus Zeilen und Spalten.

@@ -1,0 +1,31 @@
+id: dp900-q-0047
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An operations team receives continuous clickstream and telemetry from Event Hubs and IoT Hub. They want to detect patterns with continuous SQL-based queries and send transformed results to Azure SQL Database and Blob Storage."
+question: "Which managed Azure service acts as the SQL-based stream processing engine for this pipeline?"
+options:
+  - { id: a, text: "Azure Data Factory monthly schedule trigger." }
+  - { id: b, text: "Azure Stream Analytics processing engine." }
+  - { id: c, text: "Azure Blob Storage Cold access tier." }
+  - { id: d, text: "Azure Database for MySQL Community Edition." }
+answer: [b]
+explanation:
+  correct: "Azure Stream Analytics queries streaming inputs such as Event Hubs and IoT Hub using a SQL-based language. It can write the results to Azure SQL Database and Blob Storage."
+  wrong:
+    a: "A monthly Data Factory trigger starts a scheduled batch. The team needs continuous processing of events as they arrive."
+    c: "Blob Storage Cold tier holds rarely accessed files rather than running SQL queries over live event streams."
+    d: "MySQL is a relational database rather than a continuous stream processing engine."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction
+    title: "Welcome to Azure Stream Analytics (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Azure Stream Analytics", "stream processing engine", "Event Hubs", "Azure SQL Database"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

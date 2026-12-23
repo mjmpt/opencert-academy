@@ -1,0 +1,16 @@
+id: dp900-q-0043
+exam: dp-900
+lang: pt-br
+scenario: "Uma organização quer uma plataforma analítica aberta, integrada ao armazenamento e à segurança de nuvem. Engenheiros e cientistas de dados escrevem trabalhos Apache Spark, Python, Scala e SQL em Delta Lake para análise e machine learning."
+question: "Qual serviço Azure foi desenvolvido para esse fluxo de trabalho Spark e lakehouse?"
+options:
+  - { id: a, text: "Camada serverless Azure SQL Database." }
+  - { id: b, text: "Aplicativo desktop Azure Storage Explorer." }
+  - { id: c, text: "Plataforma Azure Databricks Data + AI." }
+  - { id: d, text: "Azure Files com pontos de montagem NFS." }
+explanation:
+  correct: "Azure Databricks é uma plataforma analítica unificada e aberta, baseada em Apache Spark e Delta Lake. Ela dá suporte a SQL, Python, Scala, engenharia de dados e machine learning em escala."
+  wrong:
+    a: "Azure SQL Database é um banco relacional gerenciado de SQL Server, não uma plataforma distribuída Apache Spark."
+    b: "Azure Storage Explorer é um utilitário cliente para navegar por contas de armazenamento, não uma plataforma de computação Spark e ML."
+    d: "Azure Files oferece armazenamento compartilhado de arquivos, sem clusters Spark nem mecanismos analíticos Delta Lake."

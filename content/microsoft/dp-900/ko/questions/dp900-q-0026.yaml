@@ -1,0 +1,20 @@
+id: dp900-q-0026
+exam: dp-900
+lang: ko
+scenario: 레거시 제조 ERP는 온프레미스 SQL Server에서 실행되며 OS 수준 제어, 사용자 지정 타사 드라이버, 리프트 앤 시프트 과정에서 시스템 업데이트 유지 관리 시간을 정확히 제어해야 합니다.
+question: 운영 체제와 데이터베이스 엔진을 모두 완전히 제어하는 Azure SQL 배포 옵션은 무엇입니까?
+options:
+- id: a
+  text: Azure SQL Database 서버리스 컴퓨팅 계층
+- id: b
+  text: NoSQL API를 사용하는 Azure Cosmos DB
+- id: c
+  text: Azure Virtual Machines의 SQL Server(IaaS)
+- id: d
+  text: POSIX ACL이 있는 Azure Data Lake Storage
+explanation:
+  correct: Azure Virtual Machines의 SQL Server는 IaaS로 실행되며 OS, 데이터베이스 엔진 설정, 복구 모델, 유지 관리 일정을 완전히 제어할 수 있습니다.
+  wrong:
+    a: Azure SQL Database는 PaaS이므로 기본 운영 체제와 패치 제어를 테넌트에 노출하지 않습니다.
+    b: Azure Cosmos DB는 관리형 NoSQL 플랫폼이지 OS 수준 제어를 제공하는 SQL Server가 아닙니다.
+    d: Azure Data Lake Storage는 분석용 개체 파일을 저장하며 SQL Server ERP 워크로드를 실행하지 않습니다.

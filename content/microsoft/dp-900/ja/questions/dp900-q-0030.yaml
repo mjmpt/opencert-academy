@@ -1,0 +1,22 @@
+id: dp900-q-0030
+exam: dp-900
+lang: ja
+scenario: 動画ストリーミング プラットフォームは、数百万件の MP4 クリップ、サムネイル画像、ダウンロード可能なマニュアルを保存し、世界中のクライアント アプリから HTTP および HTTPS
+  で直接アクセスできるようにする必要があります。
+question: HTTP/HTTPS 経由の大規模な非構造化オブジェクト ストレージ向けに構築された Azure Storage サービスはどれですか。
+options:
+- id: a
+  text: バックグラウンド ワーカーのメッセージ向け Azure Queues
+- id: b
+  text: キー属性の構造化行向け Azure Tables
+- id: c
+  text: NFS のみでマウントする Azure Files
+- id: d
+  text: コンテナーに整理する Azure Blob Storage
+explanation:
+  correct: Azure Blob Storage は、HTTP または HTTPS 経由でアクセスする動画、画像、ドキュメントなど、大量の非構造化テキストやバイナリ データ向けの Microsoft
+    のオブジェクト ストレージです。
+  wrong:
+    a: Azure Queues はアプリケーション コンポーネント間の少量の非同期メッセージを保持します。動画ライブラリ向けではありません。
+    b: Azure Tables は NoSQL のキー属性エンティティを保存し、大規模なバイナリ メディア オブジェクトは保存しません。
+    c: Azure Files は SMB または NFS でマウントする共有ファイル システム向けであり、HTTP/HTTPS で大規模にオブジェクトを配信するサービスではありません。

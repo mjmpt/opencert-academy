@@ -1,0 +1,16 @@
+id: dp900-q-0050
+exam: dp-900
+lang: ar
+scenario: "يريد محلل مبيعات الاتصال بمصادر بيانات الشركة وتنظيف الأعمدة باستخدام Power Query وتصميم نموذج بيانات وإنشاء تقارير متعددة الصفحات على جهاز Windows قبل نشرها ليشاهدها الزملاء في المتصفحات."
+question: "أي مكون من Power BI يستخدم لتأليف التقارير ونشرها؟"
+options:
+  - { id: a, text: "محرر الاستعلام في Azure Stream Analytics." }
+  - { id: b, text: "تطبيق عرض Power BI Mobile على الهاتف." }
+  - { id: c, text: "متصفح ملفات blob في Azure Storage Explorer." }
+  - { id: d, text: "تطبيق التأليف Power BI Desktop." }
+explanation:
+  correct: "Power BI Desktop أداة تأليف التقارير المستخدمة للاتصال بالبيانات وتحويل المصادر باستخدام Power Query ونمذجة العلاقات ونشر التقارير إلى Power BI service."
+  wrong:
+    a: "تحلل Stream Analytics تدفقات الأحداث المباشرة، ولا تؤلف تقارير BI متعددة الصفحات."
+    b: "يركز Power BI Mobile على استهلاك التقارير المنشورة والتفاعل معها على الأجهزة المحمولة."
+    c: "يدير Azure Storage Explorer ملفات التخزين السحابي، ولا ينشئ تقارير Power BI."

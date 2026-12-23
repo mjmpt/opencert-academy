@@ -1,0 +1,16 @@
+id: dp900-q-0019
+exam: dp-900
+lang: pt-br
+scenario: "Durante um incidente de lançamento, gravações de pedidos no Azure SQL Database param por falta de permissões após uma mudança de esquema, trabalhos ETL noturnos não carregam arquivos de vendas no OneLake, e o painel executivo mostra números desatualizados."
+question: "Qual atribuição associa corretamente cada parte do incidente à função principal responsável?"
+options:
+  - { id: a, text: "O DBA corrige o gráfico; o analista restaura permissões; o engenheiro atualiza os backups SQL." }
+  - { id: b, text: "O engenheiro gerencia backups SQL; o DBA formata os visuais; o analista corrige pipelines ETL." }
+  - { id: c, text: "O DBA resolve permissões SQL; o engenheiro corrige o ETL do OneLake; o analista valida o painel." }
+  - { id: d, text: "O analista resolve permissões SQL; o engenheiro formata gráficos; o DBA corrige o ETL do OneLake." }
+explanation:
+  correct: "DBAs administram acesso e permissões do banco, engenheiros mantêm pipelines de ingestão e ETL para OneLake, e analistas verificam modelos analíticos e painéis."
+  wrong:
+    a: "Atribuir permissões ao analista e visuais ao DBA inverte as responsabilidades principais."
+    b: "Backups SQL cabem ao DBA, pipelines ETL ao engenheiro e visuais do painel ao analista."
+    d: "As três tarefas foram atribuídas à função errada em comparação às responsabilidades comuns de uma equipe de dados."

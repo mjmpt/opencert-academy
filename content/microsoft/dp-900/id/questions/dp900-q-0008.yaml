@@ -1,0 +1,20 @@
+id: dp900-q-0008
+exam: dp-900
+lang: id
+scenario: Perusahaan logistik mengunggah berkas GPS mentah, manifes XML, dan foto pemeliharaan ke repositori Azure pusat sebelum menentukan cara notebook hilir mengurai atau mengubahnya.
+question: Pendekatan penyimpanan data apa yang memungkinkan tim mempertahankan berkas mentah dalam format aslinya dan menerapkan struktur hanya saat dibaca?
+options:
+- id: a
+  text: Database transaksional relasional dengan schema-on-write.
+- id: b
+  text: Cache kunci-nilai dalam memori yang menyimpan token string tetap.
+- id: c
+  text: Kubus multidimensi yang menerapkan hierarki agregasi sebelumnya.
+- id: d
+  text: Arsitektur data lake dengan penyimpanan schema-on-read.
+explanation:
+  correct: Data lake mempertahankan berkas terstruktur, semi-terstruktur, dan tidak terstruktur dalam format asli mentah, lalu menerapkan schema-on-read saat beban analitik mengkueri data.
+  wrong:
+    a: Database relasional menerapkan schema-on-write sebelum baris dapat dimasukkan ke dalam tabel.
+    b: Cache kunci-nilai dirancang untuk pencarian kecil yang cepat, bukan eksplorasi analitik dan arsip mentah dengan berbagai format.
+    c: Kubus multidimensi memerlukan dimensi dan agregasi yang ditentukan sebelumnya, bukan menerima berkas mentah yang belum diurai.

@@ -1,0 +1,33 @@
+id: dp900-q-0034
+exam: dp-900
+lang: de
+scenario: >
+  Eine Bestandsanwendung benötigt kostengünstigen NoSQL-Speicher für einfache
+  Gerätekonfigurationen. Jeder Eintrag hat einen eindeutigen Schlüssel und flexible
+  Attribute. Komplexe Tabellenverknüpfungen oder globale Schreibvorgänge in mehreren
+  Regionen sind nicht erforderlich.
+question: Welcher Azure Storage-Dienst passt zu diesem schemalosen Schlüsselattribut-Workload?
+options:
+  - id: a
+    text: Azure Files mit NFS-Einbindung für Linux.
+  - id: b
+    text: Azure SQL Managed Instance in der Dienstebene Business Critical.
+  - id: c
+    text: Azure Blob Storage für Streamingvideos.
+  - id: d
+    text: Azure Table Storage für schemalose NoSQL-Daten.
+explanation:
+  correct: >
+    Azure Table Storage speichert strukturierte NoSQL-Entitäten in einem schemalosen
+    Schlüsselattributmodell, das sich für flexible Datensätze ohne relationale Verknüpfungen
+    eignet.
+  wrong:
+    a: >
+      Azure Files stellt Dateifreigaben für Betriebssysteme bereit, keine strukturierten
+      Schlüsselattributdatensätze.
+    b: >
+      Azure SQL Managed Instance ist ein relationales SQL Server-PaaS-Angebot für
+      transaktionale Verknüpfungen und aufwendigere Workloads.
+    c: >
+      Azure Blob Storage speichert unstrukturierte Objekte und keine abfragbaren
+      NoSQL-Zeilen mit Schlüsselattributen.

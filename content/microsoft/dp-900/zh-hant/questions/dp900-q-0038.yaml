@@ -1,0 +1,21 @@
+id: dp900-q-0038
+exam: dp-900
+lang: zh-hant
+scenario: >-
+  一家電信公司已有一個由 Apache Cassandra 寬列族表支援的應用。團隊希望移轉到受控的 Azure Cosmos DB API，並盡量少改動列族資料模型。
+question: 團隊應在 Azure Cosmos DB 中選擇哪種 API？
+options:
+- id: a
+  text: 用於圖邊的 Apache Gremlin 版 Azure Cosmos DB
+- id: b
+  text: 用於列族的 Apache Cassandra 版 Azure Cosmos DB
+- id: c
+  text: 用於基本鍵值查找的 Table 版 Azure Cosmos DB
+- id: d
+  text: 用於 SQL 表的 Azure Database for MySQL flexible server
+explanation:
+  correct: Apache Cassandra 版 Azure Cosmos DB 提供受控列族儲存，並相容現有 Apache Cassandra 工作負載。
+  wrong:
+    a: Apache Gremlin 對圖頂點和邊建模，不支援寬列族。
+    c: Table API 用於簡單鍵屬性儲存，不提供 Cassandra 列族相容性。
+    d: Azure Database for MySQL flexible server 是 Azure Cosmos DB 之外的關係資料庫服務。

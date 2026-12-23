@@ -1,0 +1,20 @@
+id: dp900-q-0021
+exam: dp-900
+lang: id
+scenario: Database help desk menyimpan email, nomor telepon, dan alamat perusahaan setiap pelanggan di tabel Tickets. Ketika sebuah perusahaan pindah, staf harus mengedit ratusan baris tiket lama.
+question: Mengapa tim sebaiknya menerapkan normalisasi dengan memindahkan atribut Customer ke tabel terkait yang terpisah?
+options:
+- id: a
+  text: Menghapus data berulang dan menjaga pembaruan tetap konsisten di satu tempat.
+- id: b
+  text: Menyimpan rekaman audio tidak terstruktur di tabel Tickets.
+- id: c
+  text: Menambah duplikasi berkas agar setiap kueri tidak perlu melakukan join tabel.
+- id: d
+  text: Menghapus kunci primer agar baris dapat menerima nilai sembarang.
+explanation:
+  correct: Normalisasi menyusun data relasional ke dalam tabel terpisah yang saling terkait untuk meminimalkan duplikasi dan mencegah pembaruan yang tidak konsisten antarbaris.
+  wrong:
+    b: Normalisasi menata atribut relasional di beberapa tabel, bukan menyimpan berkas audio.
+    c: Mengurangi duplikasi berarti kueri perlu melakukan join pada tabel terkait. Ini merupakan konsekuensi utama normalisasi.
+    d: Skema relasional ternormalisasi mengandalkan kunci dan hubungan untuk mengaitkan tabel dengan benar.

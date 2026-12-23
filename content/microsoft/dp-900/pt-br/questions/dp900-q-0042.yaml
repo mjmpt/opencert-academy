@@ -1,0 +1,16 @@
+id: dp900-q-0042
+exam: dp-900
+lang: pt-br
+scenario: "Uma equipe de engenharia de dados no Microsoft Fabric quer uma cópia dos dados no OneLake. Engenheiros processam as tabelas com notebooks Apache Spark, enquanto analistas consultam as mesmas tabelas Delta com T-SQL em um editor somente leitura, além de usar shortcuts para fontes externas."
+question: "Qual item Fabric oferece processamento Spark e um endpoint SQL de análise sobre uma única cópia Delta Lake?"
+options:
+  - { id: a, text: "Um Lakehouse no Microsoft Fabric." }
+  - { id: b, text: "Um contêiner Azure Table storage." }
+  - { id: c, text: "Um grupo de consumidores Event Hubs." }
+  - { id: d, text: "Uma exportação PDF estática do Power BI." }
+explanation:
+  correct: "Um lakehouse Fabric armazena os dados uma vez no formato Delta Lake, dá suporte a Apache Spark e a um endpoint de análise T-SQL somente leitura e usa shortcuts do OneLake para acessar dados externos sem duplicação."
+  wrong:
+    b: "Azure Table storage guarda entidades NoSQL simples de chave e atributo, sem Spark nem endpoints SQL de lakehouse Delta."
+    c: "Um grupo de consumidores Event Hubs acompanha leitores de fluxo, em vez de armazenar tabelas analíticas Delta."
+    d: "Uma exportação PDF estática não pode ser processada com Spark nem consultada com T-SQL."

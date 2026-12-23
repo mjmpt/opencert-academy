@@ -1,0 +1,31 @@
+id: dp900-q-0033
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A finance firm must keep tax audit archives in Blob Storage for seven years at the lowest possible storage price. Requests are rare and staff can wait several hours for files to be restored online."
+question: "Which access tier and minimum storage duration apply to this long-term archive requirement?"
+options:
+  - { id: a, text: "Cool tier with online reads and a 30-day minimum." }
+  - { id: b, text: "Cold tier with online reads and a 90-day minimum." }
+  - { id: c, text: "Archive tier with offline storage and a 180-day minimum." }
+  - { id: d, text: "Hot tier with instant reads and no retention minimum." }
+answer: [c]
+explanation:
+  correct: "The Archive tier is an offline tier designed for rarely accessed data with flexible latency on the order of hours and a minimum recommended storage duration of 180 days."
+  wrong:
+    a: "Cool tier stays online for instant reads and carries higher storage cost than Cold or Archive."
+    b: "Cold tier stays online for fast retrieval and costs more to store than Archive."
+    d: "Hot tier carries the highest storage cost and is intended for active workloads rather than seven-year compliance archives."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview
+    title: "Access tiers for blob data (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["Archive tier", "offline tier", "180 days"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

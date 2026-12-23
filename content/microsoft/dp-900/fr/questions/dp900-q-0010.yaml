@@ -1,0 +1,28 @@
+id: dp900-q-0010
+exam: dp-900
+lang: fr
+scenario: Une ingénieure en sécurité évalue Azure Data Lake Storage pour une plateforme d’analytique utilisée
+  par plusieurs équipes. Celles-ci ont besoin d’opérations atomiques de renommage de répertoires et de
+  listes de contrôle d’accès de style POSIX, en plus d’un stockage d’objets à niveaux économiques.
+question: Quelle fonctionnalité Azure Storage ajoute une sémantique de système de fichiers et des listes
+  de contrôle d’accès POSIX à Blob Storage ?
+options:
+- id: a
+  text: L’espace de noms hiérarchique activé dans Azure Data Lake Storage.
+- id: b
+  text: Des autorisations de montage SMB partagé configurées dans Azure Files.
+- id: c
+  text: Des préfixes de dossiers virtuels plats dans des objets blob de pages standard.
+- id: d
+  text: Des règles automatiques de cycle de vie du niveau froid vers Archive dans Azure Queues.
+explanation:
+  correct: Azure Data Lake Storage s’appuie sur Azure Blob Storage et utilise un espace de noms hiérarchique
+    qui active de véritables répertoires, des opérations atomiques et des listes de contrôle d’accès de
+    style POSIX pour l’analytique des mégadonnées.
+  wrong:
+    b: Azure Files fournit des partages de fichiers SMB et NFS gérés, pas les niveaux de stockage objet
+      de Blob Storage avec la sémantique de Data Lake Storage.
+    c: Les préfixes plats d’objets blob standard simulent des dossiers, mais ne fournissent ni opérations
+      de répertoire atomiques ni listes de contrôle d’accès POSIX.
+    d: Azure Queues stocke des messages et n’offre ni niveaux d’accès aux objets blob ni sécurité de répertoire
+      POSIX.

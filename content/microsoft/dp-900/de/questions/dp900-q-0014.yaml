@@ -1,0 +1,32 @@
+id: dp900-q-0014
+exam: dp-900
+lang: de
+scenario: >
+  Ein Datenplattformteam kopiert in einer nächtlichen Pipeline Einzelhandelsumsätze aus
+  Azure SQL Database in ein Analysewarehouse. Dieses verwendet Fakt- und Dimensionstabellen
+  und umfasst Petabytes an Daten.
+question: Welche Kombination von Eigenschaften unterscheidet das Quellsystem korrekt vom Zielwarehouse?
+options:
+  - id: a
+    text: Die Quelle ist leseintensiv und nutzt historische Cubes. Das Ziel ist schreibintensiv und bearbeitet einzelne Zeilen.
+  - id: b
+    text: Die Quelle unterstützt kleine, häufige Aktualisierungen. Das Ziel unterstützt große, leseintensive Aggregationen.
+  - id: c
+    text: Die Quelle speichert Schema-on-Read-Blobs. Das Ziel speichert Einkaufskörbe mit geringer Latenz.
+  - id: d
+    text: Die Quelle verzichtet auf ACID-Transaktionen. Das Ziel erfordert Änderungen einzelner Zeilen im Millisekundenbereich.
+explanation:
+  correct: >
+    Die Transaktionsquelle verarbeitet häufige kleine Schreibvorgänge und Aktualisierungen
+    mit ACID-Semantik. Das OLAP-Warehouse speichert historische Daten für große,
+    leseintensive Aggregationen.
+  wrong:
+    a: >
+      Diese Zuordnung vertauscht die Aufgaben von transaktionalen OLTP-Quellen und
+      analytischen OLAP-Warehouses.
+    c: >
+      Azure SQL Database ist eine strukturierte relationale OLTP-Datenbank und kein
+      Schema-on-Read-Rohdatenspeicher. Warehouses hosten keine aktiven Einkaufskörbe.
+    d: >
+      OLTP-Datenbanken benötigen ACID-Transaktionen für Konsistenz. Warehouses konzentrieren
+      sich auf Massenladungen und Analysen statt auf Änderungen einzelner Zeilen.

@@ -1,0 +1,20 @@
+id: dp900-q-0031
+exam: dp-900
+lang: id
+scenario: Tim rekayasa hibrida menggunakan workstation Windows, Linux, dan macOS yang harus memasang folder proyek bersama yang sama secara bersamaan. Cache Windows Server lokal harus tetap tersinkron dengan cloud.
+question: Layanan Azure Storage mana yang menyediakan sistem berkas bersama terkelola ini?
+options:
+- id: a
+  text: Azure Table Storage dengan entitas tanpa skema.
+- id: b
+  text: Azure Files dengan SMB dan Azure File Sync.
+- id: c
+  text: Azure Blob Storage yang menggunakan tingkat Archive.
+- id: d
+  text: Azure Cosmos DB dengan API Apache Gremlin.
+explanation:
+  correct: Azure Files menyediakan berbagi berkas cloud terkelola penuh yang dapat diakses bersamaan melalui SMB (untuk Windows, Linux, dan macOS) atau NFS, serta terintegrasi dengan Azure File Sync untuk cache hibrida.
+  wrong:
+    a: Azure Table Storage menyimpan entitas NoSQL, bukan folder berkas bersama yang dapat dipasang.
+    c: Blob tingkat Archive adalah penyimpanan objek offline dan tidak dapat dipasang langsung sebagai berbagi berkas OS secara bersamaan.
+    d: Azure Cosmos DB for Apache Gremlin adalah layanan database graf, bukan layanan berbagi berkas.

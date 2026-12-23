@@ -1,0 +1,28 @@
+id: dp900-q-0006
+exam: dp-900
+lang: fr
+scenario: Une ingénieure en analytique veut stocker des téraoctets d’historique des ventes préparé dans
+  Microsoft Fabric afin que les outils BI ne lisent que les colonnes nécessaires et bénéficient d’une
+  forte compression.
+question: Quel format de stockage sous-jacent fournit une compression en colonnes dans Fabric Data Warehouse
+  et les tables Delta de Lakehouse ?
+options:
+- id: a
+  text: Des fichiers Parquet gérés avec un journal de transactions Delta.
+- id: b
+  text: Des fichiers journaux en texte brut non compressé, séparés par des espaces.
+- id: c
+  text: Des fichiers texte délimités orientés ligne, avec des en-têtes répétés.
+- id: d
+  text: Des fichiers image binaires intégrés, indexés par préfixe de nom de fichier.
+explanation:
+  correct: Les tables Delta stockent les données dans des fichiers Parquet accompagnés d’un journal de
+    transactions basé sur des fichiers. Parquet est orienté colonnes et optimisé pour la lecture analytique
+    et la compression.
+  wrong:
+    b: Les journaux texte séparés par des espaces n’offrent ni compression, ni lecture sélective des colonnes,
+      ni métadonnées transactionnelles.
+    c: Les fichiers texte délimités stockent les données ligne par ligne et ne fournissent pas de compression
+      en colonnes ni de journal de transactions ACID intégré.
+    d: Les fichiers image binaires ne permettent pas d’interroger efficacement des colonnes analytiques
+      structurées.

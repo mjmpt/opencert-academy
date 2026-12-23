@@ -1,0 +1,25 @@
+id: dp900-q-0001
+exam: dp-900
+lang: fr
+scenario: Une équipe financière d’une entreprise de distribution stocke les en-têtes de facture dans des
+  tables dont chaque ligne utilise exactement les mêmes colonnes, types de données et limites de longueur.
+question: Quelle catégorie décrit ces tables de factures ?
+options:
+- id: a
+  text: Données semi-structurées avec des balises clé-valeur imbriquées.
+- id: b
+  text: Données structurées suivant un schéma tabulaire fixe.
+- id: c
+  text: Données non structurées stockées dans des objets binaires bruts.
+- id: d
+  text: Données en continu capturées sans nom de colonne.
+explanation:
+  correct: Les données structurées sont organisées en lignes et en colonnes conformes à un schéma fixe
+    et à des types de données définis, comme les tables relationnelles de factures.
+  wrong:
+    a: Les données semi-structurées utilisent des balises auto-descriptives ou des champs imbriqués au
+      lieu d’imposer les mêmes colonnes fixes à chaque ligne.
+    c: Les données non structurées comprennent des fichiers tels que des images, du son et de la vidéo,
+      qui ne suivent pas de schéma tabulaire ni de colonnes uniformes.
+    d: Le streaming décrit la façon dont les données arrivent au fil du temps, et non la structure fixe
+      en lignes et colonnes des tables de factures.

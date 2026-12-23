@@ -1,0 +1,20 @@
+id: dp900-q-0014
+exam: dp-900
+lang: id
+scenario: Tim platform data menjalankan pipeline malam yang menyalin transaksi ritel dari Azure SQL Database ke gudang analitik dengan model tabel fakta dan dimensi berskala petabita.
+question: Pasangan karakteristik mana yang membedakan sistem sumber dari gudang target dengan benar?
+options:
+- id: a
+  text: Sumber berat baca dengan kubus historis; target berat tulis dengan baris tunggal.
+- id: b
+  text: Sumber melayani pembaruan kecil yang sering; target melayani agregasi besar yang berat baca.
+- id: c
+  text: Sumber menyimpan blob schema-on-read; target menyimpan keranjang belanja berlatensi rendah.
+- id: d
+  text: Sumber tidak menggunakan transaksi ACID; target memerlukan pengeditan per baris dalam milidetik.
+explanation:
+  correct: Sumber transaksional memproses penulisan dan pembaruan kecil yang sering dengan semantik ACID, sedangkan gudang OLAP menyimpan data historis untuk agregasi besar yang berat baca.
+  wrong:
+    a: Pilihan ini membalik peran sumber transaksional OLTP dan gudang analitik OLAP.
+    c: Azure SQL Database adalah database OLTP relasional terstruktur, bukan blob schema-on-read mentah; gudang tidak menampung keranjang belanja langsung.
+    d: Database OLTP mengandalkan transaksi ACID demi konsistensi, sedangkan gudang berfokus pada pemuatan massal dan pembacaan analitik, bukan pengeditan baris satu per satu.

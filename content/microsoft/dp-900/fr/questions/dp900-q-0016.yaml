@@ -1,0 +1,26 @@
+id: dp900-q-0016
+exam: dp-900
+lang: fr
+scenario: Un prestataire de santé reçoit un ticket d’audit qui exige des autorisations de base de données
+  basées sur les rôles, la vérification automatisée des sauvegardes, des calendriers de correctifs et
+  des tests de restauration pour ses bases Azure SQL.
+question: Quel rôle lié aux données est principalement responsable de ces tâches opérationnelles ?
+options:
+- id: a
+  text: Une partie prenante métier qui rédige des synthèses trimestrielles pour le conseil d’administration.
+- id: b
+  text: Un graphiste qui met en forme la typographie d’une présentation.
+- id: c
+  text: Un analyste de données qui crée des visualisations interactives des tendances commerciales.
+- id: d
+  text: Un administrateur de bases de données qui gère la sécurité, les sauvegardes et la disponibilité.
+explanation:
+  correct: Les administrateurs de bases de données gèrent l’état opérationnel des bases, notamment le
+    contrôle d’accès, la sécurité, les sauvegardes, l’application des correctifs et la préparation à la
+    récupération.
+  wrong:
+    a: Les parties prenantes métier consultent les rapports et prennent des décisions, mais ne configurent
+      pas les sauvegardes ni les autorisations de base de données.
+    b: Les graphistes n’exploitent pas les moteurs de bases de données cloud ni les plans de récupération.
+    c: Les analystes explorent des jeux de données préparés et créent des rapports et des visualisations
+      ; ils n’exploitent pas les opérations de sauvegarde et de sécurité.

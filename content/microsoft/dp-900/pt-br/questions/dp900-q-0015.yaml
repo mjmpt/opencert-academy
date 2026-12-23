@@ -1,0 +1,16 @@
+id: dp900-q-0015
+exam: dp-900
+lang: pt-br
+scenario: "Um painel de operações industriais mostra vários anos de contagens de defeitos em um esquema de cubo, estrela ou floco de neve, com centenas de gigabytes a vários petabytes de registros."
+question: "Que categoria de processamento atende diretamente a esse esquema e escala de relatórios?"
+options:
+  - { id: a, text: "Armazenamento de sessões chave-valor em uma única linha." }
+  - { id: b, text: "Edição de fórmulas em planilha de desktop." }
+  - { id: c, text: "Processamento analítico online (OLAP)." }
+  - { id: d, text: "Processamento de transações online (OLTP)." }
+explanation:
+  correct: "OLAP usa esquemas de cubo, estrela ou floco de neve e escala de centenas de gigabytes a vários petabytes para consultas analíticas complexas."
+  wrong:
+    a: "Repositórios chave-valor atendem buscas rápidas por uma chave, não agregações em esquemas analíticos de vários anos."
+    b: "Planilhas locais não gerenciam com eficiência centenas de gigabytes ou petabytes de histórico de defeitos."
+    d: "OLTP se concentra em transações operacionais individuais, não em grandes esquemas de relatório de vários anos."

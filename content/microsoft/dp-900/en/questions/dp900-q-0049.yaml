@@ -1,0 +1,35 @@
+id: dp900-q-0049
+exam: dp-900
+exam_version: "skills measured as of 2027-01-15"
+objective_ids: [dp900-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A data architect compares Azure Event Hubs against Azure Stream Analytics while reviewing a real-time fraud pipeline design submitted by a junior engineer."
+question: "What is the primary architectural difference between Event Hubs and Stream Analytics?"
+options:
+  - { id: a, text: "Event Hubs ingests and buffers streams; Stream Analytics queries and transforms them." }
+  - { id: b, text: "Event Hubs builds Power BI star schemas; Stream Analytics replaces Blob Storage." }
+  - { id: c, text: "Event Hubs runs batch T-SQL backups; Stream Analytics hosts relational MySQL tables." }
+  - { id: d, text: "Event Hubs creates offline Archive files; Stream Analytics replaces Azure AD login." }
+answer: [a]
+explanation:
+  correct: "Event Hubs is the ingestion platform that receives and buffers millions of streaming events per second, while Stream Analytics is the processing engine that analyzes patterns and transforms events in motion."
+  wrong:
+    b: "Neither service builds Power BI star schemas or acts as a direct replacement for Blob Storage object retention."
+    c: "Event Hubs does not manage T-SQL backups, and Stream Analytics does not host relational MySQL databases."
+    d: "Archive files and identity sign-in services serve unrelated storage and security functions."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about
+    title: "What is Azure Event Hubs? (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["real-time data streaming platform"]
+  - url: https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction
+    title: "Welcome to Azure Stream Analytics (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["stream processing engine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: dp900-q-0020
+exam: dp-900
+lang: de
+scenario: >
+  Ein Bestandsteam migriert Tabellenkalkulationen in eine relationale Datenbank. Es benötigt
+  in der Tabelle Products eine Identifikatorspalte, die jede Produktzeile eindeutig
+  bestimmt und doppelte oder NULL-Werte ausschließt.
+question: Welche relationale Einschränkung erzwingt diesen eindeutigen Zeilenidentifikator?
+options:
+  - id: a
+    text: Eine nicht eindeutige beschreibende Bezeichnungsspalte.
+  - id: b
+    text: Ein Primärschlüssel in der Tabelle Products.
+  - id: c
+    text: Ein schreibgeschützter Berichtsfilter in Power BI.
+  - id: d
+    text: Ein denormalisierter Textkommentar, der in Bestellungen kopiert wird.
+explanation:
+  correct: >
+    Ein Primärschlüssel identifiziert jede Zeile einer relationalen Tabelle eindeutig und
+    verhindert doppelte oder fehlende Schlüsselwerte.
+  wrong:
+    a: >
+      Beschreibende Bezeichnungen können bei mehreren Produkten vorkommen und erzwingen
+      keine eindeutige Zeilenidentität.
+    c: >
+      Ein Power BI-Filter schränkt Berichtsvisualisierungen ein und erzwingt keine
+      Integritätsregeln in Datenbanktabellen.
+    d: >
+      Freitextkommentare eignen sich nicht als zuverlässige, eindeutige
+      Zeilenidentifikatoren.

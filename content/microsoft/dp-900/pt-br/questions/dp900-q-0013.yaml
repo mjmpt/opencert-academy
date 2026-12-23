@@ -1,0 +1,16 @@
+id: dp900-q-0013
+exam: dp-900
+lang: pt-br
+scenario: "Durante uma revisão de projeto, uma arquiteta nota que o banco de entrada de pedidos repete o endereço do cliente em cada linha do pedido. Quando o cliente se muda, a equipe precisa alterar centenas de registros antigos."
+question: "Que característica costuma ser preferida em um banco OLTP para evitar esse problema?"
+options:
+  - { id: a, text: "Cubos multidimensionais pré-agregados e atualizados uma vez por mês." }
+  - { id: b, text: "Objetos não estruturados com livros contábeis anuais completos." }
+  - { id: c, text: "Tabelas largas de relatório que repetem os atributos de cada entidade." }
+  - { id: d, text: "Tabelas normalizadas que reduzem a duplicação de dados nas atualizações." }
+explanation:
+  correct: "Bancos OLTP usam normalização para guardar cada atributo de entidade uma vez. Isso mantém as alterações de registros consistentes e reduz anomalias de armazenamento."
+  wrong:
+    a: "Cubos mensais atendem a resumos analíticos, não à inclusão de pedidos ativos nem à alteração de endereços."
+    b: "Guardar livros contábeis anuais em objetos não estruturados torna a alteração de um endereço lenta e sujeita a erros."
+    c: "Tabelas largas desnormalizadas ajudam leituras analíticas, mas não atualizações transacionais frequentes, que podem deixar duplicatas divergentes."

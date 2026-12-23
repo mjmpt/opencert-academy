@@ -1,0 +1,20 @@
+id: dp900-q-0023
+exam: dp-900
+lang: id
+scenario: Tim kepatuhan ingin analis dapat mengueri tanggal mulai kerja dan nama departemen tanpa memberi akses baca langsung ke kolom gaji pada tabel Employees. Tim juga ingin mempercepat pencarian yang sering dilakukan berdasarkan DepartmentID.
+question: Pasangan objek database mana yang memenuhi kedua kebutuhan tersebut?
+options:
+- id: a
+  text: Stored procedure untuk enkripsi dan trigger untuk menghapus gaji.
+- id: b
+  text: Kontainer blob eksternal dan jadwal ekspor CSV sederhana.
+- id: c
+  text: Kendala kunci primer dan database staging duplikat.
+- id: d
+  text: View yang menampilkan kolom yang diizinkan serta index pada DepartmentID.
+explanation:
+  correct: View berfungsi sebagai tabel virtual yang hanya menampilkan kolom yang disetujui, sedangkan index mempercepat pengambilan data saat memfilter atau menggabungkan berdasarkan DepartmentID.
+  wrong:
+    a: Trigger yang menghapus data gaji akan menghancurkan catatan operasional, dan stored procedure bukan objek enkripsi khusus.
+    b: Mengekspor CSV ke Blob Storage melewati kontrol akses relasional dan tidak mempercepat kueri tabel dasar.
+    c: Kunci primer menerapkan keunikan di tabelnya sendiri, bukan menyembunyikan kolom. Menduplikasi database menambah risiko pengelolaan.

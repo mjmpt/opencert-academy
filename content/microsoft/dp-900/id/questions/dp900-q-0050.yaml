@@ -1,0 +1,20 @@
+id: dp900-q-0050
+exam: dp-900
+lang: id
+scenario: Analis penjualan ingin terhubung ke sumber data perusahaan, membersihkan kolom dengan Power Query, merancang model data, dan membuat laporan multi-halaman di PC Windows sebelum menerbitkannya agar kolega dapat melihatnya di browser.
+question: Komponen Power BI mana yang digunakan untuk membuat dan menerbitkan laporan tersebut?
+options:
+- id: a
+  text: Editor kueri Azure Stream Analytics.
+- id: b
+  text: Aplikasi penampil ponsel Power BI Mobile.
+- id: c
+  text: Penjelajah blob Azure Storage Explorer.
+- id: d
+  text: Aplikasi pembuatan laporan Power BI Desktop.
+explanation:
+  correct: Power BI Desktop adalah alat pembuatan laporan untuk terhubung ke data, mentransformasi sumber dengan Power Query, memodelkan relasi, dan menerbitkan laporan ke layanan Power BI.
+  wrong:
+    a: Stream Analytics menganalisis aliran peristiwa langsung, bukan membuat laporan BI multi-halaman.
+    b: Power BI Mobile terutama digunakan untuk membuka dan berinteraksi dengan laporan terbitan di perangkat seluler.
+    c: Azure Storage Explorer mengelola berkas penyimpanan cloud, bukan membangun laporan Power BI.

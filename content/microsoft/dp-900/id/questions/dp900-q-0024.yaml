@@ -1,0 +1,20 @@
+id: dp900-q-0024
+exam: dp-900
+lang: id
+scenario: Aplikasi menjalankan kalkulasi diskon multi-langkah dan pembaruan status pesanan yang sama setiap kali pelanggan checkout. Pengembang database ingin menyimpan logika SQL yang dapat digunakan kembali di dalam mesin database, lalu memanggilnya dengan nama dan parameter.
+question: Objek database relasional apa yang dirancang untuk logika sisi server yang dapat digunakan kembali ini?
+options:
+- id: a
+  text: Clustered index yang diurutkan menurut timestamp checkout.
+- id: b
+  text: Stored procedure yang menerima parameter masukan.
+- id: c
+  text: Visual bagan hanya baca yang disematkan ke dashboard.
+- id: d
+  text: Foreign key yang menghubungkan pesanan ke baris produk.
+explanation:
+  correct: Stored procedure mengenkapsulasi pernyataan SQL yang dapat digunakan kembali di dalam database dan dapat menerima parameter untuk menjalankan kalkulasi serta pembaruan secara konsisten.
+  wrong:
+    a: Index mempercepat pencarian dan pengurutan, bukan menjalankan logika bisnis multi-langkah.
+    c: Visual dashboard menampilkan data agregat dan tidak dapat menjalankan pembaruan checkout transaksional.
+    d: Foreign key menerapkan integritas referensial antar tabel, bukan mengenkapsulasi kode prosedural.
