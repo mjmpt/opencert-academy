@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html
     title: "The while and do-while Statements (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["must return a boolean value", "always executed at least once"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html
     title: "The for Statement (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["initialization expression initializes the loop", "termination expression evaluates to false"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## An empty queue still performs one read
 
 A support engineer brings you two bug tickets from a command-line retry utility. In the first ticket, a `while` loop that polls a connection queue skips its body entirely when the queue starts empty, which was intended, except a developer tried to reuse the same `while` pattern for a user menu prompt and wondered why the menu never appeared on screen when `choice` was initialized to `0`. In the second ticket, a `do-while` loop fails to compile because the developer forgot the semicolon after the closing `while (condition)`. Choosing cleanly among `while`, `do-while`, and `for` depends on two questions: do you know the iteration count up front, and must the body execute at least once?
 
-## What you need to know
+## Loop entry conditions and first-iteration semantics
 
 ### The while statement
 
@@ -99,7 +99,7 @@ All three Java loop statements repeat a block while a `boolean` condition holds,
 | `while` | Top, before each pass | 0 | No | Unknown count, zero passes allowed |
 | `do-while` | Bottom, after each pass | 1 | Yes, after `while (expr);` | Unknown count, must run at least once |
 
-## How it works in practice
+## Run the same zero condition at different loop positions
 
 The program below demonstrates a `while` loop draining a backlog, a `while` loop whose initial condition is `false` (running zero times), a `do-while` loop retrying a simulated server status array until connected, and a `do-while` loop that runs once even though its condition starts `false`.
 
@@ -153,7 +153,93 @@ do-while ran once with check=10
 
 Look closely at the contrast in the output. When `ready` is `0`, `ready > 0` is `false` at the top of the second `while` loop, so `"This never prints"` is skipped completely. In the `do-while` retry loop, the body always runs first to make an attempt, updates `connected` and `attempt`, and checks `!connected && attempt < serverUp.length` at the bottom. Even when `check` starts at `10` (`check < 5` is `false`), the final `do-while` still executes its body one time.
 
-## Common pitfalls
+## Verify behavior when the first test is false
+
+Oracle's [while and do-while tutorial](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html) contrasts condition checks before and after the body. The sample uses a known zero limit and counts the number of visits.
+
+```java
+final class LoopEntryProbe {
+    public static void main(String[] args) {
+        int limit = 0;
+        int before = 0;
+        while (before < limit) {
+            before++;
+        }
+        int after = 0;
+        do {
+            after++;
+        } while (after < limit);
+        if (before != 0 || after != 1) {
+            throw new AssertionError("loop entry");
+        }
+        System.out.println(before + " " + after);
+    }
+}
+```
+
+The while body never executes. The do-while body executes once before the same kind of limit check rejects a second iteration. The semicolon after its condition is part of the Java syntax. The printed counts are zero and one. For a queue reader, require a known nonempty input before treating an unconditional first visit as appropriate. For a prompt that must display at least once, the unconditional first iteration may be exactly its intended behavior.
+
+```oca-walkthrough
+{
+  "id": "jf-l-9-3-flow",
+  "platform": "Java SE 8 foundations",
+  "mode": "flow",
+  "title": "Compare the loop's first possible visit",
+  "caption": "Illustrative trace of the Java example verified with a native JDK.",
+  "trademark": "Java and Oracle are registered trademarks of Oracle and its affiliates.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Check before while"
+    },
+    {
+      "id": "step1",
+      "label": "Run the do-while body first"
+    },
+    {
+      "id": "step2",
+      "label": "Compare the traces"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Check before while",
+      "note": "The zero limit makes the first condition false, so no body runs.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Run the do-while body first",
+      "note": "The visit increments the count once before testing the condition.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Compare the traces",
+      "note": "The while count is zero and the do-while count is one.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep the exit condition reachable
 
 - **Forgetting the semicolon at the end of do-while.** A `do { ... } while (cond)` statement without a trailing `;` fails to compile.
 - **Putting an accidental semicolon after a while header.** Writing `while (count < 5); { count++; }` creates an empty infinite loop if `count < 5` is `true`, because the `;` acts as an empty loop body and `count++` never executes inside the loop.
@@ -161,7 +247,7 @@ Look closely at the contrast in the output. When `ready` is `0`, `ready > 0` is 
 - **Assuming a while loop runs once.** If the initial state makes the `while` condition `false`, the body runs zero times. Use `do-while` when at least one pass is mandatory.
 - **Forgetting to update the condition variable.** In a `while` or `do-while` loop, there is no automatic increment section like in `for`. Forgetting `count++` or `backlog--` turns the loop into an infinite loop.
 
-## Exam focus
+## Compare while, do-while, and for for the exam
 
 - Trace the exact number of iterations for both `while` and `do-while` when the condition starts `false` (0 for `while`, 1 for `do-while`).
 - Spot missing semicolons after `do { ... } while (expression);` and stray semicolons after `while (expression);`.
@@ -169,7 +255,7 @@ Look closely at the contrast in the output. When `ready` is `0`, `ready > 0` is 
 - Choose the most suitable loop (`for`, enhanced `for`, `while`, or `do-while`) for a described programming requirement.
 - Predict variable values after a `while` or `do-while` loop exits.
 
-## Summary
+## Verify which loops perform a first visit
 
 - The `while` statement tests a `boolean` expression at the top of the loop before each pass; if initially `false`, its body runs zero times.
 - `while (true)` creates an infinite loop that requires an explicit exit such as `break` or `return`.

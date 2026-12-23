@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html
     title: "About the Java Technology (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["a programming language and a platform", "the hardware or software environment", "a software-only platform", "ready-made software components"]
   - url: https://docs.oracle.com/javase/tutorial/getStarted/intro/cando.html
     title: "What Can Java Technology Do? (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["a powerful software platform", "the javac compiler", "the core functionality"]
   - url: https://docs.oracle.com/javase/tutorial/getStarted/intro/changemylife.html
     title: "How Will Java Technology Change My Life? (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["compiled into machine-independent bytecodes", "helps you avoid memory leaks", "four times smaller"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A team wants one report artifact across machines
 
 Ines is a new developer on a small team that maintains a billing tool. Her first task is one page for the team wiki that answers two questions from the support desk. Is Java a language or a product? And why does the same build run on a Windows laptop and on a Linux server? She writes a draft, and her reviewer strikes two sentences. The first says that a Java program only runs on the machine where it was compiled. The second says that the team must ship a separate build for every operating system. Both sentences are wrong, and both come from the same missing fact. A machine does not run your source code. It runs bytecode, and the Java Virtual Machine reads that bytecode on whatever operating system it sits on. This lesson gives you the vocabulary the rest of the course assumes, so that sentence from the review makes sense.
 
-## What you need to know
+## Java source, bytecode, runtime, and API
 
 ### Java is two things at once
 
@@ -93,7 +93,7 @@ Read the third claim carefully. Portability is not automatic. It depends on what
 | API | A large collection of ready-made software components, grouped into packages | You call it instead of writing everything yourself |
 | Bytecode | The machine language of the Java Virtual Machine, stored in .class files | It is the portable middle step between source code and a running program |
 
-## How it works in practice
+## Identify the parts of a running Java program
 
 Ines replaces her two wrong sentences with a short program that her teammates can compile and run. The program prints the pipeline and the two components of the platform, and it ends with one small object so that the page shows the language side as well as the platform side.
 
@@ -156,7 +156,22 @@ Read the output as a summary of the lesson. Line one is the definition. The thre
 
 Two details are worth copying into your own notes. First, the file is called `Main.java` because the public class inside it is called `Main`. Second, the class `Lamp` is in the same file but is not public. A file may hold several classes; only the public one has to match the file name. The reviewer accepts the page with one addition: a line saying that portability depends on avoiding libraries written in other languages.
 
-## Common pitfalls
+## Inspect the three layers used by a small report
+
+Oracle's [Java technology overview](https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html) diagrams the path from source code through bytecode to execution in a JVM. Its [Hello World example](https://docs.oracle.com/javase/tutorial/getStarted/cupojava/unix.html) uses the standard output API. This adaptation prints a report label without machine-specific paths.
+
+```java
+final class PlatformReport {
+    public static void main(String[] args) {
+        String record = "R14";
+        System.out.println("Report " + record);
+    }
+}
+```
+
+Compile and then launch the class. The output is `Report R14`. The string and concatenation rules come from Java the language. The compiler encodes their behavior in a class file. Loading and executing that class file is a runtime task, and printing uses the standard library. The source and class file serve different purposes, even on the same host. To validate a deployment, check the Java release used for compilation, the target Java version, and whether the program's APIs exist there. The simple report uses Java 8 APIs and has no dependence on the working directory. A real report that reads a platform-specific path still needs its own platform checks.
+
+## Separate platform behavior from application assumptions
 
 - **Calling Java only a language.** It is both a language and a platform. The platform is the JVM plus the API, and it runs on top of hardware-based platforms.
 - **Thinking a .class file is native code.** A .class file does not contain code that is native to your processor. It holds bytecodes, which the JVM reads.
@@ -165,7 +180,7 @@ Two details are worth copying into your own notes. First, the file is called `Ma
 - **Confusing the JVM with the API.** The JVM runs the bytecode. The API is the library of ready-made components your code calls. Neither one alone is the platform.
 - **Quoting performance as a selling point without the caveat.** The platform can be a bit slower than native code, even though virtual machine technology has closed much of the gap.
 
-## Exam focus
+## Trace a Java delivery for the exam
 
 - Say that Java technology is both a programming language and a platform, and name the two components of the platform.
 - Describe the pipeline from a .java source file to a running program, naming javac, the .class file, bytecode and the java launcher.
@@ -173,7 +188,7 @@ Two details are worth copying into your own notes. First, the file is called `Ma
 - Identify which buzzwords the page uses for the language, and recognise Architecture neutral and Portable as platform claims.
 - State the trade-off the page admits: a platform-independent environment can be slower than native code.
 
-## Summary
+## Check what portability requires from the target
 
 - Java technology is both a programming language and a platform.
 - The platform is a software-only layer: the Java Virtual Machine plus the API, and the API is grouped into packages.

@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html
     title: "Chapter 5. Conversions and Contexts (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["the widening primitive conversions", "the narrowing primitive conversions", "never results in a run-time exception", "the n lowest order bits", "rounded to an integer value", "either operand is of type double", "operands are converted to type int", "narrowing primitive conversion may be used", "is assignment compatible"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html
     title: "Primitive Data Types (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["8-bit signed two's complement integer", "declared but not initialized"]
 review:
   expert: { by: "", date: "" }
@@ -22,13 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A capacity calculation converts after losing a fraction
 
 A bug ticket reaches the dashboard team. Ana's code adds the temperature readings into an `int` and divides by the number of readings, also an `int`, then prints the result. The number looks plausible but is always a whole number, and a second symptom is worse: a counter declared as `byte` walks past 127 and starts printing negative values. Her reviewer says both symptoms come from the same place, conversions and promotion, and points to the chapter of the language specification that lists them.
 
 The chapter is short and worth reading twice, because it decides what the compiler accepts, what a cast really does to the bits, and what type an expression has before any assignment happens.
 
-## What you need to know
+## Widening, narrowing, and arithmetic promotion
 
 ### Two directions, widening and narrowing
 
@@ -65,7 +65,7 @@ When both operands of `/` are integers, the result is an integer and the fractio
 | `(int) 9.99` | int | 9 | the value is rounded toward zero |
 | `long wide = count` | long | the same value | widening needs no cast |
 
-## How it works in practice
+## Compare a cast before and after division
 
 Ana rewrites the report with the conversions written out. The program below shows each case in one place, and it is the program she reviews the ticket with.
 
@@ -119,7 +119,89 @@ exact 3.5
 
 Read the interesting lines in order. Widening `count` to `long wide` needs no cast and keeps the value. Widening the same `int` to `float` loses precision, and casting that `float` back to `int` gives a number 46 lower than the original, which is the same loss the specification's own example prints. `(byte) 255` prints -1, because a byte keeps eight bits and 255 needs nine; `(short) 0x12345678` keeps the two low order bytes, 0x5678. `(int) price` prints 9, because the fraction of 9.99 is dropped toward zero. `a + b` prints 12 as an `int`, `7 / 2` prints 3, and `7 / 2.0` prints 3.5.
 
-## Common pitfalls
+## Verify two cast placements with the same input
+
+The [Java 8 specification on conversion contexts](https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html#jls-5.1.3) describes narrowing primitive conversions, and its [binary numeric promotion rules](https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html#jls-5.6.2) determine operand types before arithmetic. Apply both rules to a report verification.
+
+```java
+final class PromotionProbe {
+    public static void main(String[] args) {
+        int total = 7;
+        int count = 2;
+        double late = (double) (total / count);
+        double early = (double) total / count;
+        int truncated = (int) early;
+        if (late != 3.0 || early != 3.5 || truncated != 3) {
+            throw new AssertionError("conversion");
+        }
+        System.out.println(late + " " + early + " " + truncated);
+    }
+}
+```
+
+The first conversion occurs after integer division, so its double result has already lost the half. The early cast makes the division floating point. Narrowing that result to int then drops the fractional part for this in-range value. The output is `3.0 3.5 3`. An even dividend would hide the choice of cast placement. Use an odd fixture to identify the exact behavior. If the operation processes integers much larger than this sample, check the conversion's documented range and representation before choosing a storage type.
+
+```oca-walkthrough
+{
+  "id": "jf-l-4-2-flow",
+  "platform": "Java SE 8 foundations",
+  "mode": "flow",
+  "title": "Observe where conversion changes integer division",
+  "caption": "Illustrative trace of the Java example verified with a native JDK.",
+  "trademark": "Java and Oracle are registered trademarks of Oracle and its affiliates.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Divide the integers first"
+    },
+    {
+      "id": "step1",
+      "label": "Convert an operand first"
+    },
+    {
+      "id": "step2",
+      "label": "Narrow deliberately"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Divide the integers first",
+      "note": "Integer division of seven by two yields three. A later cast represents that result as 3.0.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Convert an operand first",
+      "note": "The early cast makes one operand double and division retains the half.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Narrow deliberately",
+      "note": "Casting 3.5 to int yields three for this in-range example.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Check the result type before storing a numeric conversion
 
 - **Dividing two ints and expecting a fraction.** `7 / 2` is 3; make one operand a floating point value if you need 3.5.
 - **Casting to narrow without thinking about the bits.** `(byte) 255` is -1, because the cast discards everything above the eight low order bits.
@@ -128,7 +210,7 @@ Read the interesting lines in order. Widening `count` to `long wide` needs no ca
 - **Expecting a cast to round.** A cast of a floating point value to an integral type rounds toward zero, so `(int) 9.99` is 9 and not 10.
 - **Reading the promotion table backwards.** The first operand does not win; the widest type among the two decides the type of the whole operation.
 
-## Exam focus
+## Trace implicit and explicit conversions for the exam
 
 - Know the widening primitive conversion list and the narrowing primitive conversion list.
 - Know that widening never throws at run time, but that int to float can lose precision.
@@ -136,7 +218,7 @@ Read the interesting lines in order. Widening `count` to `long wide` needs no ca
 - Know which conversions an assignment allows, and the constant expression exception for byte, short and char.
 - Know the promotion order: double, then float, then long, then int.
 
-## Summary
+## Place conversions where they preserve the needed value
 
 - Widening goes to a larger type and needs no cast; narrowing goes to a smaller type and needs one.
 - A widening conversion never fails at run time, but int to float can lose precision.

@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/data/manipstrings.html
     title: "Manipulating Characters in a String (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["Indices begin at 0", "throws a StringIndexOutOfBoundsException"]
   - url: https://docs.oracle.com/javase/tutorial/java/data/strings.html
     title: "Strings (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["String class is immutable", "create and return a new string"]
   - url: https://docs.oracle.com/javase/8/docs/api/java/lang/String.html
     title: "String (Java Platform SE 8) (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["Returns the length of this string", "Returns true if and only if"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A parser slices a label at the wrong index
 
 A support portal ingests product SKU labels typed by warehouse staff, such as `"  sku:java8-guide  "`. A junior developer files a bug ticket: after calling `raw.trim()` and `raw.toUpperCase()`, the variable `raw` still contains leading spaces and lowercase letters. Worse, when the parser tries to extract the text after the colon using `substring`, an unexpected input with no colon crashes the batch job with `StringIndexOutOfBoundsException`. Lesson 4.3 introduced `String` literals, `new String`, and immutability. This lesson covers the `String` methods tested on the exam, how zero-based indexing works for `charAt` and `substring`, and why chaining or reassigning return values is required.
 
-## What you need to know
+## String length, search positions, and substring endpoints
 
 ### String immutability and basic inspection methods
 
@@ -88,7 +88,7 @@ The following table compares the core inspection, transformation, and search met
 
 Two details often trip up callers. First, `replace` replaces every occurrence (whether you pass two `char` values or two `CharSequence` values such as `String`), not only the first match. Second, `concat(String str)` requires a non-null `String` argument and throws a `NullPointerException` if passed `null`, unlike `+` which converts `null` to `"null"`. Remember that all of these methods are case-sensitive: `"Java".startsWith("java")` is `false`.
 
-## How it works in practice
+## Trace a method call with a known record
 
 To resolve the SKU ticket, the developer assigns the return value of `trim()` to a new variable, checks `indexOf(':')` before slicing, chains transformations cleanly, and guards against out-of-bounds positions.
 
@@ -159,7 +159,92 @@ Caught out of bounds: StringIndexOutOfBoundsException
 
 Notice how `raw` stays 19 characters long with its spaces intact even after `trim()` produces `clean`. Extracting `clean.substring(0, 3)` returns `"sku"` (indices 0, 1, and 2, stopping before index 3), while `clean.charAt(clean.length())` triggers `StringIndexOutOfBoundsException` because the valid indices run from `0` to `14`.
 
-## Common pitfalls
+## Parse a status with a missing-marker fallback
+
+Oracle's [Manipulating Characters in a String tutorial](https://docs.oracle.com/javase/tutorial/java/data/manipstrings.html) extracts a substring using an inclusive start and an exclusive end. The [String API](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#indexOf-java.lang.String-) documents the failure value of the search. Adapt both to an audit record with a known status prefix.
+
+```java
+final class StringMethodsProbe {
+    private static String status(String line) {
+        String marker = "state=";
+        int offset = line.indexOf(marker);
+        return offset < 0 ? "missing" : line.substring(offset + marker.length());
+    }
+
+    public static void main(String[] args) {
+        if (!"ready".equals(status("state=ready"))
+                || !"hold".equals(status("R14 state=hold"))
+                || !"missing".equals(status("R15"))) {
+            throw new AssertionError("status parsing");
+        }
+        System.out.println(status("state=ready"));
+    }
+}
+```
+
+Position zero is a valid match, position four is also valid in the second fixture, and negative one marks absence. The line's source format determines how to treat a marker at the very end. Java's substring would return an empty string in that case, so reporting missing and reporting an empty value can remain separate. A test of only a middle position would miss a guard that accidentally rejects zero.
+
+```oca-walkthrough
+{
+  "id": "jf-l-6-1-flow",
+  "platform": "Java SE 8 foundations",
+  "mode": "flow",
+  "title": "Find the marker before extracting its suffix",
+  "caption": "Illustrative trace of the Java example verified with a native JDK.",
+  "trademark": "Java and Oracle are registered trademarks of Oracle and its affiliates.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Search the String"
+    },
+    {
+      "id": "step1",
+      "label": "Check for absence"
+    },
+    {
+      "id": "step2",
+      "label": "Extract the measured suffix"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Search the String",
+      "note": "indexOf gives the first match offset, including zero for a leading marker.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Check for absence",
+      "note": "A negative result selects missing and never calls substring.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Extract the measured suffix",
+      "note": "Add the marker width to a valid offset and read from that position.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Check negative search results before slicing
 
 - **Ignoring the return value of `String` methods.** Calling `s.trim();` or `s.replace('a', 'b');` without assigning the result leaves `s` completely unchanged because `String` objects are immutable.
 - **Using `str.length()` as an index in `charAt`.** Because indexing starts at `0`, the final character is at `str.length()-1`; calling `charAt(str.length())` throws `StringIndexOutOfBoundsException`.
@@ -167,14 +252,14 @@ Notice how `raw` stays 19 characters long with its spaces intact even after `tri
 - **Forgetting that `indexOf` returns `-1` when missing.** Passing an unchecked `indexOf` result into `substring` or `charAt` fails at runtime with `StringIndexOutOfBoundsException`.
 - **Assuming `trim()` removes spaces inside the string.** `trim()` strips only leading and trailing whitespace; spaces in the middle of the text remain untouched.
 
-## Exam focus
+## Predict String method results for the exam
 
 - Trace chained `String` calls such as `s.trim().toUpperCase().substring(1, 4)` and identify what value each step returns versus what `s` still holds.
 - Compute exact zero-based indices for `charAt`, `indexOf`, and both overloads of `substring`.
 - Distinguish between valid boundary calls like `s.substring(s.length())` (returns `""`) and invalid calls like `s.charAt(s.length())` (throws `StringIndexOutOfBoundsException`).
 - Know that `replace`, `contains`, and `startsWith` are case-sensitive and that `concat` only accepts a `String`.
 
-## Summary
+## Verify position zero and the exclusive end
 
 - `String` objects are immutable; methods like `trim`, `toUpperCase`, `toLowerCase`, `replace`, and `concat` always return a new `String` rather than modifying the original.
 - Character positions start at `0` and end at `length()-1`; invalid indices throw `StringIndexOutOfBoundsException`.

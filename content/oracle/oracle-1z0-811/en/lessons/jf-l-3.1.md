@@ -10,19 +10,19 @@ origin: ai-draft
 sources:
   - url: https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html
     title: "Code Conventions for the Java Programming Language: 9. Naming Conventions (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["Class names should be nouns", "Methods should be verbs", "should be short yet meaningful", "should be all uppercase"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/_keywords.html
     title: "Java Language Keywords (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["const and goto are reserved", "but they are actually literals", "as identifiers in your programs"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html
     title: "Variables (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["Variable names are case-sensitive", "in all lowercase letters", "keyword or reserved word"]
   - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-3.html
     title: "Chapter 3. Lexical Structure (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["reserved for use as keywords", "cannot have the same spelling", "formed from ASCII letters"]
 review:
   expert: { by: "", date: "" }
@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A code review flags an identifier and unclear names
 
 A pull request arrives from a new developer on the team. The code works, but the review is long. A class is called `data2`. A method is called `DoStuff`. A constant is written as `maxWidth` in lower case and is reassigned in two places. One variable is called `class`, which does not compile, and the developer has replaced it with `theClass`, which does. Another name is `x1`, and nobody can tell what it holds. None of these are logic errors. They are naming errors, and naming errors cost the team every time someone reads the code at two in the morning. The conventions exist for that reason. This lesson gives you the rules, the list of words you may not use as names, and the small set of literals that look like keywords but are not.
 
-## What you need to know
+## Java 8 names, reserved words, and comments
 
 ### Why names have rules
 
@@ -79,7 +79,7 @@ The Java Language Specification states the same rules from the compiler's side. 
 
 That last point explains a strange class of bug. A name copied from a document or a chat message can contain a look-alike character from another script, The compiler treats it as a different name and reports that it cannot find the symbol, a message that makes no sense to the person who wrote it. The fix is to retype the name.
 
-## How it works in practice
+## Read declarations and separate comments from source code
 
 The developer renames everything in the pull request. The class stays a noun, the method becomes a verb phrase, the constants go upper case with underscores, the variables go mixed case, and the throwaway loop counters keep the single letters the conventions allow. The developer also keeps a variable that holds no value yet, to show that the null literal is a value and not a name.
 
@@ -141,7 +141,31 @@ Each name in that program follows one rule. `Main` is a class name, a noun in mi
 
 The line `String label = null;` is there for the reserved-word discussion. The value null is a literal, not a keyword, and printing it shows the word null without quotes. If the developer had tried to declare a variable named `const` or `goto`, the compiler would have refused, because those two words are reserved even though they are not used. The reviewer merges the change and asks for one more thing: a comment saying what gearRatio means, because a short meaningful name is still not an explanation of a business rule.
 
-## Common pitfalls
+## Distinguish legal names from the team's conventions
+
+Oracle's [Java language keywords table](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/_keywords.html) lists reserved spellings. The [Java 8 lexical grammar](https://docs.oracle.com/javase/specs/jls/se8/html/jls-3.html#jls-3.8) defines valid identifiers. Read the identifier positions in this fixture and compile a separate scratch copy for any deliberate syntax failure.
+
+```java
+final class NamingProbe {
+    private static final int MAX_ROWS = 4;
+
+    private static int acceptedRows(int deliveredRows) {
+        return Math.min(deliveredRows, MAX_ROWS);
+    }
+
+    public static void main(String[] args) {
+        // The queue may deliver more rows than the report can include.
+        if (acceptedRows(7) != 4) {
+            throw new AssertionError("limit");
+        }
+        System.out.println(acceptedRows(7));
+    }
+}
+```
+
+The identifiers use different naming conventions for a class, method, parameter, and constant. The compiler recognizes those spellings as valid identifiers. It does not enforce the project's choice of upper-case words for constants. A local variable named `class` would fail because the spelling is a keyword. The fixture prints four and makes the runtime rule separate from the naming policy. Use comments for the operational purpose of the limit. The compiled assignment and assertion enforce the actual behavior.
+
+## Apply syntax and style rules independently
 
 - **Naming a class with a verb.** Class names should be nouns. A verb belongs to a method.
 - **Writing a constant in mixed case.** A constant is all uppercase with words separated by underscores, and it should be declared final so the name means what it says.
@@ -150,7 +174,7 @@ The line `String label = null;` is there for the reserved-word discussion. The v
 - **Trying to name a variable const or goto.** Those two words are reserved even though they are not currently used, so the compiler rejects them.
 - **Trusting true, false and null as names.** They look like keywords but they are literals, and you cannot use them as identifiers in your programs.
 
-## Exam focus
+## Identify reserved spellings for the exam
 
 - Give the naming rule for classes, interfaces, methods, variables and constants, and recognise a violation.
 - Recall that const and goto are reserved keywords that are not currently used.
@@ -158,7 +182,7 @@ The line `String label = null;` is there for the reserved-word discussion. The v
 - State the case rules for a one-word variable name and for a multi-word variable name.
 - Explain the convention for class constants, including the underscore separator and the final modifier.
 
-## Summary
+## Choose readable names and test the compiled behavior
 
 - Naming conventions make programs more understandable and can tell the reader what kind of identifier they are looking at.
 - Classes are nouns in mixed case, interfaces are capitalized like classes, methods are verbs with a lowercase first letter.

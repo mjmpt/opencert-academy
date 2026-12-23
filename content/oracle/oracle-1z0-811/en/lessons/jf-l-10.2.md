@@ -10,23 +10,23 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/definition.html
     title: "What Is an Exception? (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["disrupts the normal flow", "known as the call stack"]
   - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrDeclare.html
     title: "The Catch or Specify Requirement (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["Catch or Specify Requirement", "known as unchecked exceptions"]
   - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/catch.html
     title: "The catch Blocks (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["one or more catch blocks", "separate each exception type"]
   - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/finally.html
     title: "The finally Block (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["The finally block always executes", "place to perform cleanup"]
   - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html
     title: "Unchecked Exceptions (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["result of a programming problem", "make it an unchecked exception"]
 review:
   expert: { by: "", date: "" }
@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## An invalid batch value must be reported without losing cleanup
 
 An operations ticket lands on your desk from the warehouse batch importer. Yesterday's run crashed halfway through a CSV file when one row held `"two"` instead of a quantity and another row had a blank cell. Because the helper method had no exception handling, the entire import terminated on row 14 and left an open output stream behind. A junior developer tried to silence the problem by putting `catch (Exception e)` around the whole `main` method, which hid a real array indexing bug in the pricing lookup. You need to explain what Java actually does when an exception is thrown, which exceptions the compiler forces you to handle, how `try`, `catch`, and `finally` work together, and how to handle common runtime failures cleanly.
 
-## What you need to know
+## Try, matching handlers, and finally
 
 ### What an exception is and how the call stack works
 
@@ -117,7 +117,7 @@ Four `RuntimeException` subclasses appear regularly in everyday Java bugs and 1Z
 - **`NullPointerException`**: Thrown when your code tries to access a field or call a method on a `null` reference, such as calling `raw.length()` when `raw` is `null`.
 - **`NumberFormatException`**: Thrown by parsing methods such as `Integer.parseInt("two")` when a string does not contain a valid number.
 
-## How it works in practice
+## Trace valid and invalid parsing attempts
 
 The warehouse importer uses a `try` block with specific `catch` handlers, a multi-catch block, and a `finally` block so that one bad row logs its exact failure and runs cleanup without stopping the remaining items.
 
@@ -172,7 +172,96 @@ Cleanup finished for item 4
 
 Item `0` succeeds and still runs `finally`. On item `1`, `100 / 0` skips `System.out.println` and enters the multi-catch block. Items `2`, `3`, and `4` each trigger their own specific unchecked exception, yet the loop finishes all five rows cleanly.
 
-## Common pitfalls
+## Verify cleanup after both valid and invalid input
+
+Oracle's [Handling Exceptions tutorial](https://docs.oracle.com/javase/tutorial/essential/exceptions/handling.html) explains try, catch, and finally blocks. Its [finally example](https://docs.oracle.com/javase/tutorial/essential/exceptions/finally.html) uses a cleanup path shared across outcomes. This adaptation records cleanup in a counter rather than opening a real resource.
+
+```java
+final class ExceptionProbe {
+    private static int completed;
+
+    private static int count(String text) {
+        try {
+            return Integer.parseInt(text);
+        } catch (NumberFormatException failure) {
+            return 0;
+        } finally {
+            completed++;
+        }
+    }
+
+    public static void main(String[] args) {
+        if (count("7") != 7 || count("invalid") != 0 || completed != 2) {
+            throw new AssertionError("exception trace");
+        }
+        System.out.println(completed);
+    }
+}
+```
+
+A valid value returns directly from the try suite. An invalid value returns the fixture's fallback after the handler runs. The finally suite increments the counter on each path before the respective return completes. The program prints two. For a real resource, use a suitable closeable implementation and try-with-resources when applicable. If zero is a legitimate parsed value, an importer that needs to distinguish invalid input from an actual zero should report a separate status instead of using this simple fallback.
+
+```oca-walkthrough
+{
+  "id": "jf-l-10-2-flow",
+  "platform": "Java SE 8 foundations",
+  "mode": "flow",
+  "title": "Trace cleanup on two parsing outcomes",
+  "caption": "Illustrative trace of the Java example verified with a native JDK.",
+  "trademark": "Java and Oracle are registered trademarks of Oracle and its affiliates.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Try a valid source value"
+    },
+    {
+      "id": "step1",
+      "label": "Handle an invalid source value"
+    },
+    {
+      "id": "step2",
+      "label": "Run the cleanup on both outcomes"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Try a valid source value",
+      "note": "Integer.parseInt returns seven through the try block.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Handle an invalid source value",
+      "note": "The parser throws NumberFormatException and the handler selects the course fallback.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Run the cleanup on both outcomes",
+      "note": "The finally block increments the independent completion count twice.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Catch only the failure the caller can handle
 
 - **Putting a general catch before a specific catch.** Writing `catch (Exception e)` above `catch (NullPointerException e)` fails to compile because the specific handler can never be reached.
 - **Placing code between try and catch.** Any statement between the closing brace of `try` and the first `catch` or `finally` breaks the syntax and triggers a compile error.
@@ -180,7 +269,7 @@ Item `0` succeeds and still runs `finally`. On item `1`, `100 / 0` skips `System
 - **Assuming finally only runs on failure.** The `finally` block runs on normal completion too, even if `try` or `catch` executes a `return` statement.
 - **Using catch to hide programming bugs.** Catching `NullPointerException` or `ArrayIndexOutOfBoundsException` instead of checking for `null` or valid bounds masks logic errors rather than fixing them.
 
-## Exam focus
+## Predict exception control flow for the exam
 
 - Distinguish checked exceptions from unchecked exceptions (`RuntimeException`, `Error`, and their subclasses) and apply the Catch or Specify Requirement.
 - Trace execution order through `try`, multiple `catch` blocks, and `finally`, including when an exception is thrown and when no exception is thrown.
@@ -188,7 +277,7 @@ Item `0` succeeds and still runs `finally`. On item `1`, `100 / 0` skips `System
 - Recognize what causes `ArithmeticException`, `ArrayIndexOutOfBoundsException`, `NullPointerException`, and `NumberFormatException` in short code snippets.
 - Know the syntax rules for multi-catch (`|`) and that its parameter is implicitly `final`.
 
-## Summary
+## Keep recovery and cleanup evidence distinct
 
 - An exception disrupts normal program flow and travels backward up the call stack until a matching handler catches it or the program terminates.
 - Checked exceptions must be caught or declared with `throws`; `Error` and `RuntimeException` subclasses are unchecked.

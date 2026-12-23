@@ -10,19 +10,19 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/classes.html
     title: "Classes (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["overview of a class declaration", "inherits all the fields"]
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html
     title: "Controlling Access to Members of a Class (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["accessed in its own class", "most restrictive access level"]
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/usingobject.html
     title: "Using Objects (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["object reference or expression", "eligible for garbage collection"]
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html
     title: "Creating Objects (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["class provides the blueprint", "allocating memory for a new object"]
 review:
   expert: { by: "", date: "" }
@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A review exposes an implementation field to other callers
 
 During a code review of a small billing prototype, you notice two issues. First, the `Invoice` class marks its `balance` field as `public`, so external code sets `inv.balance = -500.0;` directly and bypasses validation. Second, a junior developer writes `Invoice.total` inside `main` without creating an `Invoice` object and hits a compiler error saying a non-static field cannot be referenced from a static context. Fixing both issues requires knowing how a class acts as a blueprint, how objects hold their own members, and how access modifiers protect fields.
 
-## What you need to know
+## Classes, members, objects, and access modifiers
 
 ### Declaring a class and its main method
 
@@ -94,7 +94,7 @@ At the member level (fields, constructors, and methods), Java provides four acce
 
 Oracle's guideline is simple: use the most restrictive access level that makes sense for a member, and use `private` unless you have a good reason not to. Avoid `public` fields except for constants, because `public` fields expose internal representation and let external callers bypass validation. Making fields `private` and exposing controlled `public` methods protects object state and keeps your class easy to change later. Notice how the access table works across package boundaries too: a class in the same package can read `public`, `protected`, and package-private members, whereas an unrelated class in a different package can reach only `public` members. A subclass in another package can reach `public` and `protected` members, but never package-private or `private` ones.
 
-## How it works in practice
+## Construct an object and call its public behavior
 
 The `BankAccount` class keeps `owner` and `balance` `private`, exposes `deposit`, `getOwner`, and `getBalance` as `public` methods, and contrasts that with a `public` field `currency`. `Main` instantiates two separate `BankAccount` objects, interacts with their members using the dot operator, and shows reference aliasing.
 
@@ -151,7 +151,39 @@ Primary after alias deposit: 325.0
 
 Each `BankAccount` object holds its own `owner`, `balance`, and `currency`. Calling `primary.deposit(50.0)` changes only `primary`, whereas `alias.deposit(25.0)` updates `primary` as well because both variables hold a reference to the same object. Attempting `primary.balance` inside `Main` would fail to compile because `balance` is `private` to `BankAccount`.
 
-## Common pitfalls
+## Protect an owned count with a private field
+
+Oracle's [Controlling Access to Members of a Class tutorial](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html) describes what private permits, and the [class declaration tutorial](https://docs.oracle.com/javase/tutorial/java/javaOO/classdecl.html) explains class structure. The sample defines a job object with a small public interface.
+
+```java
+final class WorkCount {
+    private int count;
+
+    public void add() {
+        count++;
+    }
+
+    public int count() {
+        return count;
+    }
+}
+
+final class AccessProbe {
+    public static void main(String[] args) {
+        WorkCount job = new WorkCount();
+        job.add();
+        job.add();
+        if (job.count() != 2) {
+            throw new AssertionError("public behavior");
+        }
+        System.out.println(job.count());
+    }
+}
+```
+
+The caller creates a new object and uses its public operations. A separate top-level class cannot write that object's private field directly. The verification reads count through the exposed method and prints two. A scratch version that tries to access the private field directly is a compile-time boundary test. Test the public method as well, because a modifier can restrict callers even when the class implementation still computes an incorrect value.
+
+## Keep invariants behind the class interface
 
 - **Assuming declaring a variable creates an object.** `BankAccount a;` only declares a reference variable; calling `a.getBalance()` without `a = new BankAccount(...)` fails to compile because `a` is uninitialized.
 - **Accessing `private` members from another class.** `private` members are visible only inside their own class, even if two classes live in the same `.java` file.
@@ -159,7 +191,7 @@ Each `BankAccount` object holds its own `owner`, `balance`, and `currency`. Call
 - **Thinking two variables always mean two objects.** Assigning `alias = primary` copies the reference, so changes via `alias` affect `primary`.
 - **Leaving mutable fields `public`.** Any external code can write invalid values into a `public` field without running validation logic.
 
-## Exam focus
+## Recognize access rules for the exam
 
 - Identify the parts of a class declaration (`class`, fields, methods, `public static void main(String[] args)`).
 - Explain declaration, instantiation (`new`), and initialization, and trace object references and garbage collection eligibility.
@@ -167,7 +199,7 @@ Each `BankAccount` object holds its own `owner`, `balance`, and `currency`. Call
 - Apply the four-row access level table (`public`, `protected`, no modifier, `private`) across class, package, subclass, and world.
 - Trace how instance fields stay independent per object while shared references mutate the same object.
 
-## Summary
+## Verify expected state through supported methods
 
 - A class is a blueprint defining fields and methods; an object is an instance created with `new`.
 - Every object stores its own copy of instance fields, accessed from outside the class with `objectRef.member`.

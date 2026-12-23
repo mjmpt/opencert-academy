@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/package/usepkgs.html
     title: "Using Package Members (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["package members", "fully qualified name", "automatically imports two entire packages", "Use static import very sparingly"]
   - url: https://docs.oracle.com/javase/tutorial/java/concepts/package.html
     title: "What Is a Package? (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["a namespace that organizes", "related classes and interfaces", "enormous class library"]
   - url: https://docs.oracle.com/javase/8/docs/api/java/lang/package-summary.html
     title: "Package java.lang (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["fundamental to the design", "represents character strings", "root of the class hierarchy"]
 review:
   expert: { by: "", date: "" }
@@ -26,13 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A report names a class from the wrong package
 
 Priya joins the team and adds a small class that prints a factory report. Her file has no package statement and no import statements, and it still compiles, because it only uses `String`, `Math.max` and `System.out.println`. Two weeks later she needs a class that a colleague wrote in another package. She types the short name, saves, and the build stops with a symbol the compiler cannot find. Her question in the review is short: why does one class need no import and the other does?
 
 The reviewer does not just add the missing line. She points at three things: where each class lives, whether that place is java.lang, and how often the name will be typed. The first answer fixes the build. The other two decide whether the fix should be an import statement, a qualified name, or a static import, and the same decision comes back in every lesson that follows.
 
-## What you need to know
+## Packages, imports, and qualified type names
 
 ### A package is a namespace
 
@@ -73,7 +73,7 @@ A static import is a short cut for members that belong to the class instead of t
 | Whole package | `import graphics.*;` | `Circle myCircle = new Circle();` | you use many types from one package |
 | Anything in java.lang | none, it is automatic | `String text = "press";` | the member is in java.lang or in your own package |
 
-## How it works in practice
+## Resolve types from java.lang and explicit imports
 
 The program below stays inside java.lang on purpose. It shows the two automatic imports at work, one static import and one fully qualified name, all in a single class, so nothing depends on a package you do not have.
 
@@ -110,7 +110,30 @@ cosine -1.0
 
 Four lines, four different routes into the class library. `String` and `System` resolve with no import at all, because java.lang is imported for every source file. `PI` resolves because of the static import on the first line of the file, and the same class is still reachable as `Math`, so the last line can write `Math.cos(PI)`. The square root call uses the fully qualified name `java.lang.Math.sqrt(value)`, which needs no import and can never become ambiguous. The area is printed as 12.566370614359172 rather than as 12.57, because the program never rounded it and `println` prints the stored value.
 
-## Common pitfalls
+## Use an imported type beside a fully qualified type
+
+Oracle's [Using Package Members tutorial](https://docs.oracle.com/javase/tutorial/java/package/usepkgs.html) demonstrates referring to a type by its fully qualified name or writing an import for a shorter name. The adaptation assembles a report label from two strings.
+
+```java
+import java.util.ArrayList;
+
+final class ImportProbe {
+    public static void main(String[] args) {
+        ArrayList<String> names = new ArrayList<>();
+        names.add("east");
+        java.util.List<String> view = names;
+        String suffix = " ready";
+        if (view.size() != 1) {
+            throw new AssertionError("one label");
+        }
+        System.out.println(view.get(0) + suffix);
+    }
+}
+```
+
+The import lets the class use the simple name ArrayList. The fully qualified List appears in a separate declaration and needs no import there. String, a type from java.lang, is available through Java's implicit import. The output is `east ready`. Removing the explicit import while keeping the simple ArrayList name makes this particular scratch program fail at compile time. If two packages define a class with the same simple name, write the relevant fully qualified name or import only the intended class. A wildcard import does not recursively import every subpackage.
+
+## Make collisions between simple names visible
 
 - **A short name the compiler cannot find.** A class that is not in java.lang and not in your own package needs an import statement or a qualified name, and the error message only says the symbol cannot be found.
 - **Believing the asterisk reaches subpackages.** `import java.awt.*;` does not import `java.awt.color`, so a type from that package still needs its own import line.
@@ -119,7 +142,7 @@ Four lines, four different routes into the class library. `String` and `System` 
 - **Static import everywhere.** It hides the class that defines the member, and the tutorial advises using it very sparingly.
 - **The import line in the wrong place.** An import statement belongs at the beginning of the file, before any type definitions and after the package statement when there is one.
 
-## Exam focus
+## Predict which type is available for the exam
 
 - Name the three ways to use a public member of another package: fully qualified name, import the member, import the package.
 - Name the two packages the compiler imports for every source file: java.lang and the current package.
@@ -127,7 +150,7 @@ Four lines, four different routes into the class library. `String` and `System` 
 - Know that a package prefix does not show inclusion, so a wildcard import never reaches a nested package.
 - Know that an asterisk imports all the types of one package, and that a static import brings in static members of a class.
 
-## Summary
+## Check what the import statement makes accessible
 
 - A package is a namespace that groups related classes and interfaces, and its members are those classes and interfaces.
 - Three ways to reach a public member: qualified name, import the member, import the package with an asterisk.

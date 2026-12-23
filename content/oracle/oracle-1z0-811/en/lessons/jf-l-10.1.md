@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/getStarted/problems/index.html
     title: "Common Problems and Their Solutions (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["compiler may issue a syntax error", "did not successfully compile"]
   - url: https://docs.oracle.com/javase/tutorial/essential/exceptions/definition.html
     title: "What Is an Exception? (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["disrupts the normal flow", "throwing an exception"]
   - url: https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javac.html
     title: "javac (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["compiles them into bytecode", "Enables all recommended warnings"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A compiled report still has the wrong result
 
 A trainee comes to your desk frustrated by two different problems in the same billing program. First, `javac` refuses to build the file and prints a line with a caret `^` pointing under a line of code, and the trainee does not know why no `.class` file appeared in the folder. Second, after fixing the missing punctuation, the program compiles and finishes with no crash, yet a 20 percent discount calculation returns the full undiscounted total of `500.0` instead of `400.0`. Separating compile-time syntax errors from runtime exceptions and silent logic errors, and knowing how to print intermediate values to trace state, turns guesswork into a repeatable debugging process.
 
-## What you need to know
+## Syntax, runtime exceptions, and logic defects
 
 ### Syntax and semantic errors caught by javac
 
@@ -81,7 +81,7 @@ A simple and effective way to track down a logic error is to add `System.out.pri
 | Runtime error (exception) | While `java` runs bytecode | Yes | Program stops mid-run with an exception and stack trace | Read exception name, message, and call stack line numbers |
 | Logic error | By inspecting wrong output | Yes | Program finishes normally with incorrect results | Print intermediate variables or step through calculations |
 
-## How it works in practice
+## Verify a correct result against known input
 
 The program below models the billing ticket from the scenario. `buggyDiscountTotal` compiles and runs without crashing, yet prints `500.0` instead of `400.0`. Printing `i`, `prices[i]`, and `multiplier` on each loop pass immediately exposes why: `discountPercent / 100` performs integer division (`20 / 100 == 0`), making `multiplier` equal to `1.0`. Switching to `100.0` in `fixedDiscountTotal` fixes the bug.
 
@@ -138,7 +138,28 @@ Fixed total: 400.0
 
 Without the trace lines, `Buggy total: 500.0` only tells you that the discount never applied. Printing `multiplier` inside the loop pinpoints the exact expression (`1-(discountPercent / 100)`) that produced `1.0` instead of `0.8`. Once `100` changes to `100.0`, floating-point division takes place, `multiplier` prints `0.8`, and the total becomes `400.0`.
 
-## Common pitfalls
+## Catch an incorrect but compilable average
+
+Oracle's [Common Problems tutorial](https://docs.oracle.com/javase/tutorial/getStarted/problems/index.html) distinguishes compilation and runtime diagnostics. The [arithmetic tutorial](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html) shows how grouping affects evaluation. Use an expected value to detect a logic defect that produces no Java exception.
+
+```java
+final class LogicProbe {
+    private static int average(int east, int west) {
+        return (east + west) / 2;
+    }
+
+    public static void main(String[] args) {
+        if (average(8, 4) != 6 || average(4, 8) != 6) {
+            throw new AssertionError("average");
+        }
+        System.out.println(average(8, 4));
+    }
+}
+```
+
+The correct program prints six. A version missing the parentheses would compile and could produce ten on the first input. The symmetric test also checks that swapping the counts preserves the result, which the intended average requires. Start from known independent values so an accepted compilation cannot be mistaken for an accepted business result. A missing semicolon is instead a compile-time fault. An operation that throws an exception at invocation is visible during execution. Diagnose which stage failed before deciding how to reproduce it.
+
+## Find the first failing stage before editing
 
 - **Assuming an old .class file is your new code.** If `javac` prints errors, it does not write a new `.class` file. Running `java Main` afterward executes any older `.class` file still sitting in the directory.
 - **Fixing the last compiler error instead of the first.** One missing brace or semicolon early in a file often triggers misleading errors further down. Always start from the top error.
@@ -146,7 +167,7 @@ Without the trace lines, `Buggy total: 500.0` only tells you that the discount n
 - **Confusing a logic error with a runtime error.** If a program finishes normally and prints the wrong number, no exception was thrown; inspect your formulas, conditions, and types with print statements.
 - **Leaving uninitialized local variables.** Unlike fields, local variables receive no default value, so reading an uninitialized local variable fails at compile time.
 
-## Exam focus
+## Classify defects for the exam
 
 - Classify examples as syntax errors (missing `;`, bad braces, uninitialized local variable), runtime errors (uncaught exceptions during execution), or logic errors (compiles and runs, wrong output).
 - Read a `javac` error snippet to identify the filename, line number, error type, and caret location.
@@ -154,7 +175,7 @@ Without the trace lines, `Buggy total: 500.0` only tells you that the discount n
 - Identify common tool invocation mistakes such as omitting `.java` in `javac` or passing `.class` to `java`.
 - Use temporary print statements inside loops or methods to isolate logic bugs such as integer division or off-by-one bounds.
 
-## Summary
+## Check arithmetic independently of compilation
 
 - Syntax and semantic errors are caught by `javac` before any `.class` file is created.
 - Each `javac` error message lists the file name, line number, reason, offending line, and caret `^` marker.
