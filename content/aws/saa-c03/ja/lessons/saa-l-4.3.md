@@ -1,119 +1,103 @@
 ---
 id: saa-l-4.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.3]
 lang: ja
-title: "コスト最適化されたデータベース: キャパシティモード、サーバーレスオプション、リザーブドキャパシティ、適切なエンジン"
-summary: "適切なエンジン、DynamoDBキャパシティモード、Aurora Serverless v2、リザーブドインスタンス、リードレプリカ、キャッシュの選択、およびストレージとバックアップの適正化によってAWS上のデータベースコストを削減します。"
+title: "コスト最適化database: capacity mode、serverless、commitment"
+summary: "database utilizationとapplication latencyを測定し、on-demand容量、serverless pause、cache、料金commitmentを比較します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html
+    title: "CloudWatch Database Insights"
+    checked: 2026-12-23
+    expect: ["database insights", "performance"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html
+    title: "DynamoDB on-demand capacity mode"
+    checked: 2026-12-23
+    expect: ["previous peak", "read request units"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+    title: "DynamoDB read/write capacity modes"
+    checked: 2026-12-23
+    expect: ["on-demand", "provisioned"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
+    title: "Using Time To Live in DynamoDB"
+    checked: 2026-12-23
+    expect: ["few days", "unix epoch time"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html
+    title: "Scaling to zero ACUs with automatic pause and resume for Aurora serverless"
+    checked: 2026-12-23
+    expect: ["rds proxy", "zero acus"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-clusters.html
+    title: "AWS CLI reference: describe-db-clusters"
+    checked: 2026-12-23
+    expect: ["serverlessv2scalingconfiguration", "secondsuntilautopause"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html
+    title: "Amazon Aurora storage"
+    checked: 2026-12-23
+    expect: ["i/o-optimized", "cluster volume"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
+    title: "AWS Savings Plans types"
+    checked: 2026-12-23
+    expect: ["database savings plans", "dynamodb"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 3つのdatabaseのうち、継続して高負荷なのは1つだけ
+software会社はRDS PostgreSQL production database、DynamoDB session table、開発用Aurora clusterを運用しています。月平均のproduction CPUは低い一方、月末にfinance reportで負荷が上がります。session tableには平日のpeakと長い静穏時間があります。開発者はAuroraを1日数時間使います。ticketでは、customer timeoutを増やさず月次締めを続けられるよう、費用を下げることが求められています。
+:::
 
-あるSaaSスタートアップが3つのデータベースを運用しています。大規模なRDS for PostgreSQLインスタンスがメインアプリを提供しており、CPU使用率は平均20%ですが月末レポート作成時に急上昇します。セッションデータ用のDynamoDBテーブルは、ヨーロッパの営業時間帯だけトラフィックが多いにもかかわらず、常にピークトラフィック向けにプロビジョニングされています。さらに、開発用Auroraクラスターは開発者が1日数時間しか使わないのに24時間365日稼働しています。創業者たちは製品の速度を落とさずにデータベース請求額を減らしたいと考えています。
+## workloadごとの費用要因を比較する
 
-## 押さえておくべきこと
+compute、request、storage、I/O、data movement、保持backupを調べます。replicaやcacheを追加する費用を、その分primaryを小さくできる削減額と相殺する前に評価します。代表的な稼働負荷でreportとfailoverに必要なbudgetを維持します。たとえば平均CPUが20%のdatabaseでも、重要reportの実行中に飽和近くまで使う、またはmemory pressureが本当の制約なら現状が適正の場合があります。CloudWatch Database Insightsとapplication metricでpeak時の処理を特定します。primaryを拡大するcommitmentを結ぶ前に、index付きqueryまたはreportの実行時刻変更を比較します。
 
-### まず適切なエンジンを選ぶ
-
-最も費用対効果の高い最適化は、ワークロードに合ったデータベースを使うことです。
-
-| 要件 | 適したサービス | 理由 |
+| workloadの動き | 候補 | 比較すること |
 |---|---|---|
-| リレーショナル、トランザクション、結合 | Amazon RDSまたはAurora | マネージドSQLエンジン |
-| あらゆる規模のキーバリューまたはドキュメント | Amazon DynamoDB | サーバーレス、リクエスト単位またはキャパシティ単位課金 |
-| 大規模データセットの分析 | Amazon Redshift、またはS3上のAthena | 列指向またはインプレースクエリ |
-| 頻繁な読み取りのキャッシュ | Amazon ElastiCache | インメモリ、データベース負荷を軽減 |
-| 時系列、グラフ、台帳 | 専用サービス（Purpose-built） | 1つのエンジンに無理に押し込まないため |
+| 予測可能で継続的なresource利用のtransaction workload | 適正サイズのprovisioned RDSまたはAuroraと対象料金option | report peak後のCPU、wait、storage I/O、utilization |
+| DynamoDB tableで不確実または断続的なread/write | on-demand capacity | 実request構成、過去peak、実測throttlingの費用 |
+| 日々peakがある予測可能なDynamoDB baseline | Auto Scaling付きprovisioned capacityまたは適切なschedule | provisioned unit、使用unit、peak開始後数分のcapacity |
+| 数時間idleになる開発cluster | 対応Aurora Serverless v2 pause/resume | 実capacity、idle時間、再接続latency |
+| 応答が多少古くてもよいreadがbusy primaryで繰り返される | 実測を伴うcache試験 | 追加cache費用、latency、hit rate、cold startの影響 |
 
-本番OLTPデータベース上で分析処理を実行すると、過大なインスタンスが必要になりがちです。レポート処理をリードレプリカや分析サービスへ移すことで、プライマリインスタンスを縮小できます。
+reportによっては、非同期更新を許容できればreplicaで実行できます。別のanalytics path、たとえばwarehouseや整形済みS3 exportへ移す方法もあります。月末のrehearsalでは、report totalとapplication response timeの両方を確認します。reader追加でcomputeなどの費用が増えるため、前の構成との総額を比較します。Aurora clusterでは同じworkloadについてAurora Standard I/O料金と、Aurora I/O-Optimizedのinstance・storage費用合計を比較します。
 
-### DynamoDBのキャパシティモード
+## request履歴からsession capacityを決める
 
-- **オンデマンド**: 読み取り・書き込みリクエストごとの課金で、キャパシティ計画が不要です。未知のワークロード、スパイクがあるワークロード、新規ワークロードに適しています。
-- **プロビジョンド**: 読み取り・書き込みキャパシティユニットを設定し、**Auto Scaling**で目標使用率に追従させます。予測可能で安定したトラフィックではより安価です。**リザーブドキャパシティ**により、コミットしたプロビジョンドスループットがさらに割引されます。
-- テーブルクラス: **Standard**と**Standard-Infrequent Access**（読み取りよりも保管が中心のテーブル向けにストレージコストが低い）があります。
-- **TTL**は期限切れアイテムを書き込みコストなしで自動削除するため、セッションデータに適しています。
+DynamoDB on-demandはread/write request unitに基づいて課金します。table class、item size、Region構成に適用される最新条件と料金を使います。session itemが大きくなったりindexがwriteを増やしたりすると、同じevent rateでもrequest unit消費が変わることがあります。provisioned modeでは設定したthroughput capacityが課金対象です。Auto Scalingはtarget utilizationに合わせられますが、毎営業日の定時に始まるburstを即時には把握できません。traffic履歴から必要capacityの時間帯を設計し、実際のthrottlingとlatencyに照らして比較します。on-demandはtrafficに応じて調整されますが、scaling動作とservice limitもあります。
 
-### リレーショナルの選択肢
+古くなってよいsessionにはDynamoDB Time To Live (TTL)を有効にします。expirationをUnix epoch secondsのDynamoDB Numberとして保存します。期限到来と物理削除は別のeventです。TTL削除には数日かかることがあるため、read時にapplication自身でもsession有効期限を判定します。cleanupが終わるまで残るstorageも見積もります。tableが別Regionへreplicateされるなら、選択したglobal table modeでのTTL対応とreplicated deleteの料金を確認します。
 
-- CloudWatchとDatabase Insightsを使用してインスタンスを**適正化**します。
-- RDSおよびAuroraの**リザーブドインスタンス**は、1年または3年の安定利用に対して割引を提供します。
-- **Aurora Serverless v2**は、最小値と最大値の間でAuroraキャパシティユニット（ACU）単位できめ細かくキャパシティをスケーリングするため、使った分だけ支払えます。変動のあるワークロードや開発ワークロードに有効です。
-- **リードレプリカ**は読み取りトラフィックをオフロードし、プライマリを小さくできるようにします。レプリカにもコストがかかるため、実際の読み取り負荷に応じて追加します。
-- **ストレージ**: 適切な場合はRDSにgp3ストレージを使用し、不要になった手動スナップショットを削除し、自動バックアップ保持期間をポリシー要件に合わせて設定します。
-- 非本番RDSインスタンスは未使用時に**停止**します（一定期間後に自動再起動するため、スケジュール停止を設定します）。
+## 開発clusterのpause設定を調べる
 
-### キャッシュ
+対応するengine構成でAuroraを0 ACUまでscaleできると[AWSが説明しています](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html)。workloadがresume時間を許容する対応clusterではminimumを0にします。minimum capacityが0.5 ACUなら非ゼロの下限が残ります。接続を開いたまま保つ関連RDS Proxyなど、一部の接続や構成はautomatic pauseを妨げます。開発用途ならcomputeがpauseすると思い込まず、実際のcluster設定とactivityを確認します。
 
-**ElastiCache**（Redis OSS、Valkey、Memcached）は頻繁な読み取りをメモリに保存します。キャッシュによってデータベースのインスタンスサイズとリードレプリカ数を減らし、レイテンシを改善できます。**DynamoDB Accelerator (DAX)** はDynamoDBの読み取りをキャッシュします。キャッシュにはコストと複雑さが伴うため、読み取りパターンが反復的な場合に使用します。
+[AWS CLI describe-db-clusters reference](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-clusters.html)には`ServerlessV2ScalingConfiguration`内の値が記載されています。以下の読み取り専用例では、training clusterは作成済みとします。例示cluster名とRegionをsandboxの値へ置き換えます。
 
-## 実際の仕組み
-
-スタートアップの改善計画は次のとおりです。
-
-```text
-メイン RDS PostgreSQL (db.r6g.4xlarge, CPU 20%):
-  - Database Insights: 月末レポートがスパイクの原因
-  - レポート用のリードレプリカを1台追加し、BIツールの接続先をそちらへ変更
-  - テスト後にプライマリを db.r6g.2xlarge へ適正化し、プライマリ向けに1年RIを購入
-DynamoDBのセッションテーブル（24時間ピーク向けにプロビジョニング）:
-  - Auto Scaling付きプロビジョンド（目標70%）またはトラフィックが不規則ならオンデマンドへ切り替え
-  - 古いセッションが無料で削除されるよう expires_at にTTLを有効化
-開発用 Aurora クラスター:
-  - Aurora Serverless v2（最小 0.5 ACU、最大 8 ACU）へ変換
-  - 対応している構成では業務時間外のスケジュールスケーリングまたは停止を設定
-頻繁な商品カタログ読み取り:
-  - カタログAPI向けにRDSの前段にElastiCacheを配置し、85%のキャッシュヒット率を計測
+```bash
+aws rds describe-db-clusters --region eu-west-1 \
+  --db-cluster-identifier dev-training \
+  --query 'DBClusters[0].{Cluster:DBClusterIdentifier,Minimum:ServerlessV2ScalingConfiguration.MinCapacity,Maximum:ServerlessV2ScalingConfiguration.MaxCapacity,PauseAfterSeconds:ServerlessV2ScalingConfiguration.SecondsUntilAutoPause}' \
+  --output json
 ```
 
-CLIでDynamoDBのTTLを有効化するコマンド:
+対応するzero minimumとidle intervalを設定した上で、本当にpauseする時刻を試験します。Database Insightsとcluster capacity metricを確認し、resume後に最初の接続からquery成功までの時間を記録します。storage、backupなど継続費用も比較に残します。毎分再接続するprobeがあれば、通常はidleな開発databaseのpause動作を変えることがあります。idle computeの節約額を決める前に、本番相当の接続patternで試験します。
 
-```text
-aws dynamodb update-time-to-live --table-name Sessions \
-  --time-to-live-specification "Enabled=true, AttributeName=expires_at"
-```
+## workloadが安定してからcommitmentを見直す
 
-### 変更前後の測定
+Reserved DB Instanceは条件に合うRDS利用にbilling discountを提供します。AWSは、記載されたdatabase serviceと現行instance generationにまたがる対象利用向けDatabase Savings Plansも提供しています。plan rateのcoverageと、組織の変更計画に対するeligible usageを比較します。commitmentでdatabase請求の他の項目がなくなるわけではありません。現在の利用が対象か確認し、object storage、snapshot、transferの費用をcommit baselineへ含めないようにします。見積もりと前提を承認記録に残します。
 
-変更前にベースラインのメトリクス（CPU、読み取り・書き込みIOPS、消費キャパシティ、キャッシュヒット率）と各データベースの月額コストを記録します。各ステップの後に両方を比較してください。コストは下がっても顧客のレイテンシが悪化する変更は成功とは言えないため、請求額と合わせてアプリケーションの応答時間も監視します。
+pilot後に月末query response、end-user latency、DynamoDB消費、開発capacityを確認します。workloadとretention期間が比較可能な費用を比べます。1つの請求項目が安くなっても、別serviceへ処理を移したことで総額が上がる場合があります。削減と記録する前にcache、data transfer、analytics scan、保持snapshotを加算します。残すbackupから復旧できることも確認します。
 
-### データ転送とバックアップ
+:::exam-lens 使われていないresourceを特定して費用を下げる
+DynamoDB capacity modeは実測request需要から選びます。workloadとclusterが対応する場合にAurora Serverless v2 scalingとpauseを使います。安価なread方式やreplicaは実query patternに合わせます。必要capacityを確認した後に料金commitmentを検討します。
+:::
 
-データベースコストにはインスタンス以外の要素も含まれます。AZ間レプリケーション、リージョン間リードレプリカ、他リージョンへのスナップショットコピー、クライアントへのデータ転送はいずれも課金対象です。災害復旧やレイテンシ上の理由がない限りリードレプリカは同じリージョンに置き、バックアップ保持期間は「可能な限り長く」ではなく復旧目標（RPO/RTO）に基づいて設定します。
+## 保守時間帯と復旧訓練の費用を含める
 
-### ストレージ、I/O、ライセンス
+翌月のdatabase費用を比べる前に、training clusterをworkload別にtagし、replay、snapshot restore、schema migration、replica試験があった期間を記録します。検証中のclusterは普通の夜間より多くread処理する場合があります。そのactivityを通常trafficに合わせて月額費用を予測します。利用者増加を見込んだ別の予測も残します。
 
-データベースコストはストレージとI/Oからも発生します。**Aurora**には2つのストレージ設定があり、Aurora StandardはI/Oリクエストごとに課金され、**Aurora I/O-Optimized**はインスタンスとストレージ単価が高くなる代わりにリクエスト単位のI/O課金をなくします。I/O負荷の高いワークロードではI/O-Optimizedのほうが安くなることが多くあります。RDSでは測定したIOPSに基づいてストレージタイプを選び、使わないIOPSをプロビジョニングしないようにします。商用エンジンにはライセンスコストがかかり、**ライセンス込み（License Included）**はライセンス費用を含み、**BYOL（Bring Your Own License）**は既存ライセンスを使用します。適切なワークロードを商用エンジンからPostgreSQLやMySQLなどのオープンソースエンジン、あるいはAuroraへ移行するとライセンスコストを完全になくせますが、移行工数との比較が必要です。
-
-### 古いデータのアーカイブ
-
-ほとんどクエリされない古い行は、ホットなデータベースからより安価なストレージ（AthenaでクエリするS3へのエクスポートなど）へ移動できます。これによりプライマリデータベースを小さく保ち、インスタンス、ストレージ、バックアップのコストを下げられ、最新データのパフォーマンスも向上することが多くあります。
-
-### 責任者と定期レビュー
-
-各データベースに責任者を割り当て、四半期ごとにコストと使用率を一緒にレビューします。リザーブドインスタンスのカバレッジ、未使用のリードレプリカ、バックアップ保持期間、手動スナップショット、ストレージ増加量を確認してください。無駄の多くは短期プロジェクト用に作成されて誰も削除し忘れたリソースから生じるため、可能な限りデータベースにプロジェクトと有効期限のタグを付けます。
-
-各レビューの決定事項を責任者のコストレポートに記録します。
-
-## よくある落とし穴
-
-- **Auto Scalingやオンデマンドではなく、24時間ピーク向けにDynamoDBをプロビジョニングすること。**
-- **プライマリ上でレポートを実行し**、過大なインスタンスを強いられること。
-- **適正化の前にRIを購入すること。**
-- **ほとんど使われていないリードレプリカを追加すること。**
-- **開発用データベースを常時稼働させておくこと。**
-- **自然に期限切れになるデータに対してTTLを使わないこと。**
-
-## 試験のポイント
-
-- ワークロードのコストを最小化するデータベースエンジンとキャパシティモードを選択します。
-- DynamoDBのオンデマンド、Auto Scaling付きプロビジョンド、リザーブドキャパシティを比較します。
-- Aurora Serverless v2、RDS RI、リードレプリカ、適正化を活用します。
-- データベースコストを削減できる場面でElastiCacheまたはDAXによるキャッシュを適用します。
-
-## まとめ
-
-- インスタンスを最適化する前に、まず適切なエンジンを選択します。
-- スパイクのあるトラフィックにはDynamoDBオンデマンド、安定したトラフィックにはAuto Scaling付きプロビジョンドが適しています。
-- 変動のあるワークロードや開発ワークロードにはAurora Serverless v2が適しています。
-- リードレプリカとキャッシュによりプライマリを小さく保てます。
-- TTL、バックアップ保持期間、スケジューリングを使って無駄を排除します。
+開発clusterでは、静穏時間後の最初の接続試行からquery成功までを測定します。application response timeには別の受け入れ基準を設定します。pauseでcompute費用を減らせても、retryにより最初のrequestが遅れることがあります。開発作業が遅延を許容するなら、その環境で構成を維持し、静穏時間が続いているか定期的に確認します。
+:::

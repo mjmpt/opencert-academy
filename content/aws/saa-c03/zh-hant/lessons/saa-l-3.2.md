@@ -1,111 +1,110 @@
 ---
 id: saa-l-3.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.2]
 lang: zh-hant
-title: "高效能運算：EC2 執行個體類型、置放群組與彈性擴展"
-summary: "選擇符合工作負載需求的 EC2 執行個體系列、大小與功能，並利用 Auto Scaling 設計彈性運算架構。"
+title: "高效能運算: EC2 執行個體類型、置放群組與彈性擴縮容"
+summary: "識別瓶頸資源，比較 EC2 執行個體類型，並依據實測效能驗證置放策略與擴縮容。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html
+    title: "Amazon EC2 instance types"
+    checked: 2026-12-23
+    expect: ["compute optimized", "memory optimized"]
+  - url: https://aws.amazon.com/ec2/instance-types/r7i/
+    title: "Amazon EC2 R7i instances"
+    checked: 2026-12-23
+    expect: ["r7i.8xlarge", "r7i.24xlarge"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html
+    title: "AWS CLI reference: ec2 describe-instance-types"
+    checked: 2026-12-23
+    expect: ["--instance-types", "sizeinmib"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html
+    title: "Placement strategies for EC2 placement groups"
+    checked: 2026-12-23
+    expect: ["seven running instances", "high-bisection"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html
+    title: "Elastic Fabric Adapter for AI/ML and HPC workloads"
+    checked: 2026-12-23
+    expect: ["os-bypass", "availability zone"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html
+    title: "Key concepts for burstable performance instances"
+    checked: 2026-12-23
+    expect: ["cpucreditbalance", "baseline utilization"]
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ec2-recommendations.html
+    title: "Viewing EC2 instance recommendations"
+    checked: 2026-12-23
+    expect: ["under-provisioned", "memory"]
+  - url: https://aws.amazon.com/ec2/instance-types/inf2/
+    title: "Amazon EC2 Inf2 instances"
+    checked: 2026-12-23
+    expect: ["inferentia2", "text summarization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 三個團隊回報了不同的 EC2 瓶頸
+一家研究實驗室在三個作業中使用同一通用執行個體系列：記憶體比對尖峰達 600 GiB，64 節點模擬大量時間花在節點間資料交換，狀態入口網站夜間安靜但在辦公時間突發高流量。容量工單要求為每個工作負載提供候選執行個體與可重複比較方案。
+:::
 
-某基因體實驗室在 EC2 上執行三種作業：需要大量記憶體的 600 GB 資料集記憶體內分析、在 64 個節點之間持續交換訊息的緊密耦合模擬，以及僅在辦公時間忙碌的入口網站。目前每項作業都執行在相同的一般用途執行個體類型上，且模擬作業因節點間的網路延遲而變得相當緩慢。您受邀為每一項作業選擇合適的執行個體類型與功能。
+## 透過代表性執行分類瓶頸
 
-## 核心知識
+對於記憶體受限分析，追蹤尖峰記憶體、交換（swap）與執行時間，並為作業系統、平行程序與成長留出餘量。只增加 vCPU 無法保證資料裝得下。對於模擬，分別量測運算耗時與通訊等待耗時。
 
-### EC2 執行個體系列
+對於入口網站，量測突發期 p95 回應延遲與請求率，比較間歇高 CPU 與可能耗盡 CPU 積分的持續負載。若緩慢源自重連資料庫或等待下游 API，擴展 Web 機群只會增大相依壓力。
 
-執行個體類型名稱編碼了系列、世代、屬性與大小，例如 `m7g.xlarge`：系列 `m`、第 7 代、屬性 `g`（Graviton 處理器）、大小 `xlarge`。各系列依用途分類如下：
-
-| 類別 | 系列（範例） | 優勢 | 用途 |
-|---|---|---|---|
-| 一般用途 | M、T | CPU、記憶體與網路均衡。T 系列透過 CPU 點數支援突發效能 | 網站伺服器、小型資料庫、開發與測試 |
-| 運算最佳化 | C | 每個記憶體單位具備高 CPU 效能 | 批次處理、媒體編碼、科學建模、遊戲伺服器 |
-| 記憶體最佳化 | R、X、z | 每個 vCPU 具備高記憶體容量 | 記憶體內資料庫與快取、大型分析 |
-| 儲存最佳化 | I、D、H | 快速的本機 NVMe 或高密度 HDD、高 IOPS | NoSQL、資料倉儲、分散式檔案系統 |
-| 加速運算 | P、G、Inf、Trn、F | GPU、AWS Inferentia 與 Trainium、FPGA | 機器學習訓練與推論、圖形處理 |
-| 高效能運算 | Hpc | 專為緊密耦合 HPC 調校 | 模擬、計算流體力學（CFD） |
-
-處理器選項包含 Intel、AMD 與 **AWS Graviton**（Arm），對於支援 Arm 的 Linux 工作負載通常能提供更佳的性價比。字母後綴代表特定功能：`a` 代表 AMD、`g` 代表 Graviton、`i` 代表 Intel、`d` 代表本機磁碟、`n` 代表增強型網路、`e` 代表額外記憶體或儲存空間。
-
-**Nitro System** 將虛擬化作業卸載至專用硬體，提供接近裸機的效能、增強型網路與 EBS 最佳化。**增強型網路**（ENA）與 **Elastic Fabric Adapter (EFA)** 提供高吞吐量與低延遲，且 EFA 支援用於 MPI 與機器學習的作業系統旁路（OS-bypass）。
-
-### 可突發執行個體
-
-T 系列執行個體在閒置時累積 CPU 點數，並在負載時消耗點數。它們適合像入口網站這類尖峰明顯但平均負載低的作業。若點數耗盡，效能會降至基準線（或是在無限制模式下，您需要為超額使用付費）。持續高負載的工作則應改用 M 或 C 系列。
-
-### 置放群組
-
-置放群組決定執行個體在實體硬體上的配置方式：
-
-| 策略 | 效果 | 用途 |
+| 實測瓶頸 | 待評估類別 | 決策前檢查 |
 |---|---|---|
-| 叢集（Cluster） | 將執行個體緊密打包在單一 AZ 內，提供低延遲、高吞吐量網路 | 緊密耦合 HPC、模擬作業 |
-| 分散（Spread） | 每個執行個體放在獨立硬體上，每個群組在單一 AZ 最多 7 個 | 不可同時發生故障的少數關鍵執行個體 |
-| 分區（Partition） | 將執行個體分組置於具備獨立硬體機架的不同分區中 | 大型分散式資料存放區，如 Hadoop、Cassandra、Kafka |
+| CPU 密集型編碼或分析 | 運算最佳化（C 系列） | 相同輸入耗時與可用 vCPU |
+| 大型記憶體工作集 | 記憶體最佳化（R 或 X 系列） | 常駐記憶體、swap 與系統餘量 |
+| 暫時高輸送本機工作區 | 支援 instance store 的儲存最佳化 | 本機資料消失時的復原方式 |
+| GPU 或加速器推論 | 加速運算型（如 Inf2） | 模型與執行時期相容性、輸送與延遲 |
+| 平均低 CPU 伴隨短突發 | 突發效能型（T 系列） | 積分餘額、基準與超額費用 |
+| 緊耦合平行模擬 | 帶合適網路支援的 HPC EC2 | 節點間通訊耗時與置放可用性 |
 
-對於 64 節點的模擬作業，在單一 AZ 中採用支援 EFA 執行個體的叢集置放群組可獲得最低延遲。權衡之處在於所有節點共用同一個 AZ 與硬體，因此僅適合可重新執行的作業。
+EC2 執行個體類型反映系列、世代、屬性與規格。不要假設 x86 二進位檔案能原樣執行在基於 Arm 的 AWS Graviton 上，請測試建置與基準效能。例如 [AWS Inf2 執行個體頁面](https://aws.amazon.com/ec2/instance-types/inf2/) 介紹了面向文字摘要等推論負載的 AWS Inferentia2。
 
-### 依據需求調配資源
+## 檢查文件記錄的執行個體容量
 
-請根據量測數據而非猜測來調整適當大小。運用 CloudWatch 指標（CPU、透過代理程式收集的記憶體指標、網路）、AWS Compute Optimizer 建議與負載測試。受限於記憶體的作業不會因為增加 vCPU 而變快，而受限於 CPU 的作業也無法從記憶體最佳化執行個體中獲益。
-
-### 彈性擴展
-
-先前介紹過的 Auto Scaling 群組可自動增減容量。為了維持效能，請選擇能在使用者感受到影響前就反映飽和狀態的指標：平均 CPU、每個目標的請求數、網路 I/O，或佇列深度與延遲等自訂指標。**預測性擴展**會在週期性尖峰來臨前預先準備容量。**暖機集區**可縮短啟動時間。**混合執行個體群組**可分散於多種執行個體類型與容量池，提高取得容量的機率。AWS Auto Scaling（擴展計畫功能）可協調多項資源的擴展，而 Application Auto Scaling 則負責處理 ECS、DynamoDB 等服務。
-
-### 其他效能功能
-
-- **休眠（Hibernate）** 會將 RAM 內容儲存至 EBS 並快速恢復，適合啟動緩慢的應用程式。
-- 針對文字摘要模型，可以測試 **EC2 Inf2** 執行個體的效能。這類執行個體使用 AWS Inferentia2 晶片加速推論。維持相同的每秒請求數，再比較延遲。
-- **專用主機與專用執行個體**是用於滿足授權與合規需求，而非效能提升。
-- **Nitro Enclaves** 可隔離敏感資料的處理作業。
-- **容量預留（Capacity Reservations）** 可保證在特定 AZ 中保留容量。
-
-## 實務運作方式
-
-針對基因體實驗室的調整如下：
-
-1. 記憶體內分析：從 `m6i.4xlarge` 移轉至 `r7i.24xlarge` 執行個體。使用 CloudWatch 代理程式量測：記憶體使用率達 95% 而 CPU 僅 20%，這明確顯示存在記憶體瓶頸。 確認 768 GiB 記憶體能容納 600 GB 的資料集及額外的工作空間。
-2. 模擬作業：建立叢集置放群組，並在單一 AZ 內啟動 64 個支援 EFA 的 `hpc7a` 或 `c7gn` 執行個體。搭配 FSx for Lustre 作為共用資料存放區。
-3. 入口網站：在 Auto Scaling 群組中使用 `t4g.medium` 執行個體（Graviton、可突發），設定排程動作於 07:30 提高最小容量，並針對 CPU 45% 設定目標追蹤擴展。
-4. 每月檢視一次 Compute Optimizer 的分析建議。
+參照 [AWS CLI describe-instance-types 範例 1](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html#examples)，此唯讀命令為實驗室比較兩個 R7i 規格。
 
 ```bash
-aws ec2 create-placement-group --group-name sim-cluster --strategy cluster
-aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --count 64 \
-  --placement GroupName=sim-cluster --network-interfaces DeviceIndex=0,InterfaceType=efa,SubnetId=subnet-0abc1234
+aws ec2 describe-instance-types --region eu-west-1 \
+  --instance-types r7i.8xlarge r7i.24xlarge \
+  --query 'InstanceTypes[].{Type:InstanceType,VCPUs:VCpuInfo.DefaultVCpus,MemoryMiB:MemoryInfo.SizeInMiB}' \
+  --output json
 ```
 
-啟動前先使用以下指令檢查執行個體詳細規格：
+輸出投影了文件容量。[R7i 規格](https://aws.amazon.com/ec2/instance-types/r7i/) 以 GiB 列出記憶體，乘以 1,024 即可與 CLI 的 MiB 比較。
 
-```bash
-aws ec2 describe-instance-types --instance-types r7i.24xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+```json
+[
+  {"Type": "r7i.8xlarge", "VCPUs": 32, "MemoryMiB": 262144},
+  {"Type": "r7i.24xlarge", "VCPUs": 96, "MemoryMiB": 786432}
+]
 ```
 
-在變更任何執行個體類型或擴展政策後，請使用與先前相同的負載測試重新量測結果，確認效能提升是否真實有效。
+256 GiB 選項裝不下實測 600 GiB。768 GiB 選項在尖峰時留有 168 GiB 餘量。請核實正式環境並行尖峰、單次執行成本、目標 AZ 供給與配額。
 
-## 常見誤區
+## 依通訊與故障邊界選擇置放策略
 
-- **僅依據 vCPU 數量挑選執行個體。** 記憶體、網路與儲存上限往往決定了實際表現。
-- **在可突發執行個體上執行穩定高負載。** CPU 點數會消耗殆盡。
-- **使用叢集置放群組卻沒有重試計畫。** 單一 AZ 的容量不足錯誤會導致啟動失敗。請同時啟動所有執行個體並準備備援方案。
-- **將對延遲敏感的節點分散至多個 AZ。** 跨 AZ 延遲與傳輸費用會拖累緊密耦合的作業。
-- **忽略 Graviton。** 許多 Linux 工作負載在重新編譯或更換基礎映像檔後，在 Graviton 上執行會更便宜且更快速。
-- **未收集記憶體指標。** EC2 預設不會向 CloudWatch 回報記憶體使用率。請安裝代理程式。
+叢集置放群組將緊耦合節點放在單一 AZ 內的高頻寬網路區段。Elastic Fabric Adapter（EFA）為受支援的 HPC 應用程式提供低延遲傳輸。請將檢查點保存在該 AZ 之外。
 
-## 考試重點
+若模擬從 32 節點 80 分鐘縮短到 64 節點 50 分鐘，加速比為 1.6 倍，但消耗 3,200 節點分鐘對比 2,560 節點分鐘。將 EFA 帶來的通訊縮減另外記錄。
 
-- 根據工作負載的瓶頸選擇執行個體系列：運算、記憶體、儲存或加速器。
-- 依據延遲、故障隔離或大型分散式系統需求選擇置放群組類型。
-- 在 HPC 與機器學習中使用 EFA 與增強型網路。
-- 判斷可突發執行個體的適用時機。
-- 選擇符合需求模式的擴展指標與擴展政策。
+分散（spread）置放群組在區域內機架層級分佈下，每 AZ 每群組最多可將 7 台執行中執行個體放在不同機架。分割（partition）置放群組在分割間隔離機架，適合分散式資料系統。若需承受整個 AZ 遺失，請使用多 AZ。
 
-## 總結
+## 測試入口網站對尖峰的回應
 
-- 執行個體系列分別針對運算、記憶體、儲存、加速器與 HPC 需求設計。Graviton 提供優異的性價比。
-- 可突發的 T 系列執行個體適合尖峰明顯、平均負載低的工作。
-- 叢集、分散與分區置放群組分別控制延遲與故障網域。
-- 透過指標與 Compute Optimizer 調整最適規模。
-- 搭配正確指標的 Auto Scaling 能在需求變化時維持穩定效能。
-- EFA 與 Nitro 提供 HPC 與機器學習所需的網路能力。
+突發執行個體在高於基準時消耗 CPU 積分。Standard 模式下積分耗盡後效能受限於基準；Unlimited 模式下持續超基準可能產生超額費用。請在完整需求週期內觀察積分與延遲。
+
+對於可預測的辦公時間尖峰，可提前排程擴容並搭配 target tracking。AWS Compute Optimizer 可作參考，但若觀測期漏掉季節性尖峰或缺少記憶體指標，請拒絕縮容建議。
+
+在發行記錄中保留新舊類型、CPU 架構、軟體版本、映像、輸入大小與尖峰負載，並在兩套組態上重跑相同查詢。
+
+:::exam-lens 區分規格、置放與彈性
+依實測瓶頸選擇執行個體類別，針對通訊或隔離約束選擇置放與合適網路介面，針對波動需求使用彈性容量。變更後在目標區域使用相同測試資料驗證效能。
+:::

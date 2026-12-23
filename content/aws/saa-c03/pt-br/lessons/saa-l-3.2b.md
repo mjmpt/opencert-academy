@@ -1,101 +1,105 @@
 ---
 id: saa-l-3.2b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.2]
 lang: pt-br
-title: "Computação em lote, big data e orientada a eventos: dimensionamento do Lambda, AWS Batch, EMR e Fargate"
-summary: "Escolha computação gerenciada para cargas de lote, análise e eventos, e dimensione o Lambda e os contêineres para atender às metas de desempenho."
+title: "Computação em lote, big data e orientada a eventos: dimensionamento Lambda, AWS Batch, EMR e Fargate"
+summary: "Escolha um modelo de computação AWS para processamento de eventos, agendamento de lotes ou análise distribuída, e meça prazo e throughput."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+    title: "Lambda quotas"
+    checked: 2026-12-23
+    expect: ["30 minutes", "90 minutes", "10,240 mb"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-best-practices.html
+    title: "Best practices for Lambda Managed Instances"
+    checked: 2026-12-23
+    expect: ["90 minutes", "synchronous invocations"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html
+    title: "Configuring Lambda function memory"
+    checked: 2026-12-23
+    expect: ["10,240", "128 mb"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_lambda_code_examples.html
+    title: "Lambda examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-function-configuration", "get-function-concurrency"]
+  - url: https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html
+    title: "What is AWS Batch?"
+    checked: 2026-12-23
+    expect: ["batch", "fully managed"]
+  - url: https://docs.aws.amazon.com/batch/latest/userguide/compute_environments.html
+    title: "Compute environments for AWS Batch"
+    checked: 2026-12-23
+    expect: ["job queues", "compute environments"]
+  - url: https://docs.aws.amazon.com/batch/latest/userguide/job_timeouts.html
+    title: "AWS Batch job timeouts"
+    checked: 2026-12-23
+    expect: ["timeout", "fargate"]
+  - url: https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html
+    title: "What is Amazon EMR Serverless?"
+    checked: 2026-12-23
+    expect: ["spark", "hive"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+    title: "AWS Fargate for Amazon ECS"
+    checked: 2026-12-23
+    expect: ["fargate", "task definition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Três cargas de mídia compartilham um prazo
+Uma empresa de mídia recebe clipes o dia todo e publica um relatório de qualidade a cada manhã. Cada clipe novo precisa de uma verificação leve de metadados. A transcodificação completa pode levar mais de uma hora por entrada e precisa terminar antes da publicação. A equipe de relatórios agrega vários dias de registros de eventos com Spark. A equipe quer minimizar o trabalho de infraestrutura, identificar qual arquivo falhou e reproduzir as hipóteses de capacidade por trás do prazo prometido.
+:::
 
-Uma empresa de análise de marketing tem quatro cargas de trabalho: o processamento noturno de 40.000 arquivos de imagem com um contêiner personalizado, um job Spark sobre vários terabytes de dados de cliques, uma função que redimensiona imagens no upload em menos de um segundo e um serviço de API de execução longa. A equipe hoje roda um grande cluster EC2 24 horas por dia para tudo isso e paga pelo tempo ocioso. Você deve associar cada carga ao serviço de computação gerenciada certo e dimensioná-lo.
+## Meça o formato do trabalho antes de escolher a computação
 
-## O que você precisa saber
-
-### Escolhendo o modelo de computação
-
-| Formato da carga | Serviço | Por quê |
+| Requisito | Opção de computação | Consideração principal de dimensionamento |
 |---|---|---|
-| Curta, disparada por eventos, irregular, até 30 minutos com Event Functions sob demanda | AWS Lambda | Sem servidores, escala por requisição |
-| Serviços de contêiner de execução longa | ECS ou EKS no Fargate | Sem gestão de nós, sem limite de tempo |
-| Fila de muitos trabalhos independentes, em contêineres ou scripts, com agendadores de lote | AWS Batch | Filas de trabalhos, agendamento e gestão de capacidade |
-| Frameworks de big data (Spark, Hive, Presto, Hadoop) | Amazon EMR | Clusters gerenciados, EMR Serverless, EMR no EKS |
-| Constante, controle total, hardware especial | EC2 | Máxima flexibilidade |
-| Orquestração de etapas entre serviços | Step Functions | Máquinas de estados com novas tentativas |
+| Validar metadados de cada upload quando os eventos chegam | AWS Lambda Event Functions | Duração da invocação, memória, concorrência e comportamento da origem de eventos |
+| Agendar vários jobs de contêiner relacionados com políticas de retry e fila | AWS Batch | Ordem da fila, capacidade do ambiente de computação, vCPU e memória por job e prazo |
+| Executar uma tarefa de contêiner longa e independente | Amazon ECS com AWS Fargate | CPU e memória da task, tempo de inicialização, estado no aplicativo e necessidade de scheduler externo |
+| Executar uma agregação Spark distribuída existente | Amazon EMR Serverless | Workers, tarefas paralelas, posicionamento dos dados e custo de inicialização e spill |
 
-### Dimensionando o AWS Lambda
+Para a verificação de metadados, use uma função Lambda pequena com uma origem de eventos adequada à carga. Registre a chave e a versão do objeto de entrada como identificador, para que o consumidor reconheça um resultado anterior. Se um arquivo estiver malformado, o estado do job deve identificá-lo. Uma onda repentina de uploads ainda pode criar backlog de eventos. Em um fluxo assíncrono, monitore idade e erros da fila ou do caminho de eventos, em vez de usar a quantidade de uploads confirmados como métrica de processamento.
 
-O Lambda tem um principal controle de desempenho: a **memória**, de 128 MB a 10.240 MB. O poder de CPU, a largura de banda de rede e (acima de um limite) o número de vCPUs crescem com a memória. Uma função limitada pela CPU costuma rodar mais rápido com mais memória e, como a cobrança é memória multiplicada pela duração, o custo total pode ficar estável ou cair. Encontre o melhor ponto testando várias configurações ou usando o AWS Lambda Power Tuning ou o Compute Optimizer para Lambda. Outras alavancas:
+Uma Lambda Event Function On-Demand permite até 30 minutos por invocação. Lambda Managed Instances permite até 30 minutos para chamadas síncronas e até 90 minutos para chamadas assíncronas elegíveis e chamadas de event source mapping. O guia de Lambda Managed Instances documenta exceções para event source mappings do Amazon MQ e Amazon DocumentDB. O caller síncrono pode ter um limite menor de espera; portanto, o timeout da função não determina o timeout da solicitação completa. Para uma tarefa de transcodificação sustentada que leva 100 minutos ininterruptos, escolha um caminho baseado em contêiner. Para trabalho elegível abaixo de 90 minutos, compare o custo e o modelo operacional de Managed Instances com os requisitos de duração da tarefa, runtime e tratamento de eventos.
 
-- **Concorrência provisionada** mantém ambientes inicializados prontos, eliminando as partidas a frio em caminhos sensíveis à latência.
-- **Concorrência reservada** reserva capacidade para uma função e a limita, protegendo os sistemas a jusante.
-- **SnapStart** acelera as partidas a frio nos runtimes compatíveis, retomando a partir de um snapshot.
-- **Arquitetura**: arm64 (Graviton) costuma ser mais barato e mais rápido.
-- **Inicialização fora do manipulador**: crie clientes do SDK e conexões com o banco uma vez por ambiente.
-- **Tempo limite e novas tentativas**: defina o tempo limite um pouco acima da duração esperada. Para invocações assíncronas, configure as tentativas e uma DLQ ou um destino em caso de falha.
-- **Tamanho do lote do mapeamento de fonte de evento**: para SQS e Kinesis, lotes maiores melhoram o throughput.
+## Inspecione uma versão implantada antes de ajustar memória
 
-### Fargate e contêineres para desempenho
-
-Os tamanhos de tarefa do Fargate combinam vCPU e memória (por exemplo, 1 vCPU com 2 a 8 GB). Escolha o menor tamanho que atenda à necessidade medida. Use o auto scaling de serviço por CPU, memória ou número de requisições do ALB. O Fargate Spot oferece preços menores para tarefas que podem ser interrompidas. Para GPUs ou tipos específicos de instância, use o ECS sobre capacidade EC2.
-
-### AWS Batch
-
-O Batch executa trabalhos de computação em lote como contêineres sobre capacidade EC2 gerenciada, Spot ou Fargate. Você define uma **definição de trabalho** (imagem do contêiner, vCPU, memória, comando), **filas de trabalhos** com prioridades e **ambientes de computação**. O Batch lança o número certo de instâncias para processar a fila e reduz de volta a zero. **Trabalhos em array** executam milhares de cópias de um trabalho com um índice. Dependências entre trabalhos e a integração com o Step Functions montam pipelines. Ele se encaixa no processamento noturno de imagens: envie 40.000 itens como um trabalho em array e use Spot para economizar.
-
-### Amazon EMR
-
-O EMR oferece frameworks de big data gerenciados, como Apache Spark, Hive, Presto/Trino, Flink e HBase. Opções de implantação: clusters EMR em EC2 (de execução longa ou transitórios), o **EMR Serverless** (envie um job, sem clusters para gerenciar) e o EMR no EKS. Os dados normalmente ficam no S3 (o EMR File System, EMRFS), então os clusters podem ser transitórios: iniciam, processam, gravam os resultados e são encerrados. Use instâncias Spot para os nós de tarefa. Em comparação com o AWS Glue: o Glue é um ETL sem servidor com catálogo de dados, e o EMR dá mais controle sobre o framework e o cluster.
-
-### Computação distribuída na borda
-
-O CloudFront Functions e o Lambda@Edge executam código nos pontos de borda para reescrita de cabeçalhos, redirecionamentos e autorização com latência mínima. As **AWS Local Zones**, a **Wavelength** e o **Outposts** colocam a computação mais perto dos usuários ou dos dados locais. O AWS IoT Greengrass executa funções em dispositivos. Escolha-os quando a latência até o usuário ou a localização dos dados for o requisito principal.
-
-### Desacoplamento para escalonamento independente
-
-Coloque filas entre o produtor e esses serviços de computação, para que cada lado escale sozinho. Uma fila SQS com o Lambda como consumidor escala as funções conforme o backlog. Uma fila SQS com um grupo do Auto Scaling escala instâncias EC2 pelo backlog por instância.
-
-## Como funciona na prática
-
-Para a empresa de análise:
-
-1. Lote de imagens: construa o processador de imagens como um contêiner, registre uma definição de trabalho do Batch (2 vCPU, 4 GB), crie um ambiente de computação baseado em Spot e envie um trabalho em array com 40.000 filhos.
-2. Cliques: execute um cluster EMR transitório (ou EMR Serverless) que lê do S3, roda Spark e grava Parquet no S3.
-3. Redimensionamento de imagens no upload: evento do S3 para o Lambda com 1.024 MB em arm64, com concorrência reservada para proteger a API a jusante.
-4. Serviço de API: serviço ECS no Fargate com ALB e rastreamento de alvo por número de requisições.
+O [exemplo da AWS CLI para get-function-configuration](https://docs.aws.amazon.com/cli/latest/userguide/cli_lambda_code_examples.html) inspeciona uma versão publicada adicionando seu número ao nome da função. Esta versão somente leitura adapta o exemplo à função de metadados de mídia e seleciona somente configurações de runtime, memória e timeout. Use um profile de sandbox configurado e substitua a Região e uma versão publicada de treinamento. A projeção evita exibir as configurações de ambiente da função na saída.
 
 ```bash
-aws batch submit-job --job-name resize-nightly --job-queue spot-queue \
-  --job-definition resize:3 --array-properties size=40000
-aws lambda update-function-configuration --function-name resizer --memory-size 1024 --architectures arm64
-aws emr-serverless start-job-run --application-id 00abc123 --execution-role-arn arn:aws:iam::111122223333:role/emr-job \
-  --job-driver '{"sparkSubmit":{"entryPoint":"s3://jobs/clicks.py"}}'
+aws lambda get-function-configuration --region eu-west-1 \
+  --function-name 'clip-metadata-training:2' \
+  --query '{Version:Version,Runtime:Runtime,MemoryMB:MemorySize,TimeoutSeconds:Timeout}' \
+  --output json
 ```
 
-Meça a função Lambda em 512, 1.024, 2.048 e 3.008 MB. Se a duração em 2.048 MB for menor que a metade da duração em 1.024 MB, a configuração maior é mais barata e também mais rápida.
+A versão importa porque a configuração candidata pode estar em uma nova versão publicada enquanto a origem de eventos de produção ainda invoca a versão anterior ou aponta para um alias. Registre o destino da origem de eventos e a versão realmente executada no exercício. Um timeout configurado é um limite superior. Use a duração observada para avaliar o efeito do dimensionamento de memória.
 
-## Armadilhas comuns
+Para Lambda On-Demand, a CPU é alocada proporcionalmente à memória. Suponha que uma execução de treinamento com o mesmo conjunto de entradas leve 1,2 segundo com 512 MB e 0,5 segundo com 1.024 MB. Em unidades simplificadas de memória-duração, a primeira configuração usa cerca de 0,6 GB-segundo e a segunda cerca de 0,5 GB-segundo. As cobranças reais podem incluir fatores adicionais. Compare a memória configurada e a duração faturada em arquivos representativos. Inclua casos de teste para a entrada maior e erros de dependências lentas. Ajustar memória para uma carga que espera uma API downstream pode dar menos ganho de velocidade que ajustar uma transformação limitada por CPU.
 
-- **Rodar trabalhos longos no Lambda.** As Lambda Event Functions sob demanda podem executar por até 30 minutos por invocação. No Lambda Managed Instances, invocações assíncronas e de mapeamentos de origem de eventos elegíveis podem durar até 90 minutos. Para trabalhos contínuos mais longos, compare Batch, Fargate ou EMR.
-- **Manter a memória padrão de 128 MB.** Ela também limita a CPU. Teste tamanhos maiores.
-- **Clusters EMR persistentes para trabalhos noturnos.** Use clusters transitórios ou o EMR Serverless.
-- **Esquecer os limites de concorrência.** Uma rajada de eventos pode esgotar a concorrência da conta e limitar outras funções.
-- **Ignorar o tratamento de interrupções do Spot.** O Batch faz novas tentativas, mas os trabalhos devem ser idempotentes.
-- **Abrir uma conexão com o banco a cada invocação.** Reutilize as conexões ou use o RDS Proxy.
+Use a concorrência para calcular uma estimativa inicial. Se a função recebe 200 solicitações por segundo e cada execução dura em média meio segundo, sob essas hipóteses a carga estável precisa de cerca de 100 execuções concorrentes. Adicione folga para variação e verifique se o armazenamento de metadados downstream suporta o tráfego. Se reserved concurrency limitar a função a 80, parte do trabalho pode sofrer throttling ou ficar em buffer, dependendo da invocação e da configuração da fila. Meça a idade da fila e a taxa de conclusão além da concorrência.
 
-## Foco do exame
+## Defina a fila em lote e as evidências de conclusão
 
-- Escolha entre Lambda, Fargate, Batch, EMR e EC2 para uma carga descrita.
-- Dimensione a memória do Lambda para atender às metas de desempenho e explique a relação com a CPU.
-- Use concorrência provisionada e reservada corretamente.
-- Selecione o EMR para Spark e Hadoop, e o Glue para ETL sem servidor.
-- Desacople produtores e consumidores com filas, para que cada um escale de forma independente.
+AWS Batch agenda jobs. Uma job definition descreve requisitos, como a imagem de contêiner e os recursos necessários. Uma job queue encaminha jobs enviados ao compute environment associado. Selecione capacidade compatível, como EC2 ou Fargate, de acordo com o tipo de job, o orçamento operacional e a necessidade de controlar as opções de instância. Use filas separadas quando as prioridades de agendamento para publicação e reprocessamento de baixa prioridade forem diferentes. Confira a capacidade máxima e garanta que jobs dimensionados de forma restrita caibam nos recursos de computação disponíveis.
 
-## Resumo
+Meça separadamente o tempo de espera por capacidade e o tempo de processamento. Um job pode perder o prazo mesmo com a função de computação saudável se a inicialização ou a espera na fila consumir a maior parte da janela. Suponha que o último upload chegue às 03:00 e a publicação ocorra às 06:00. Uma espera de 15 minutos, 100 minutos de processamento e 20 minutos de verificação consomem 135 minutos, restando 45 minutos para recuperação. Uma execução completa de novo pode perder o prazo. Armazene checkpoints recuperáveis ou particione o trabalho se o encoder oferecer suporte. Uma nova tentativa bem-sucedida deve evitar publicar um asset parcial ou duplicado.
 
-- O Lambda serve a trabalhos curtos e orientados a eventos. A memória define a CPU, e mais memória pode sair mais barato por trabalho.
-- O Fargate executa contêineres de longa duração sem servidores.
-- O Batch enfileira e executa trabalhos em contêineres sobre capacidade gerenciada ou Spot.
-- O EMR executa frameworks de big data, de preferência como clusters transitórios ou sem servidor.
-- A computação na borda reduz a latência para usuários e dados locais.
-- Filas permitem que produtores e computação escalem de forma independente.
+Se cada encoder precisa de quatro vCPUs e a fila precisa executar doze encoders simultaneamente, o plano de computação precisa disponibilizar pelo menos 48 vCPUs para esses jobs. Essa estimativa também pressupõe que os workers selecionados atendam à memória por job e que o armazenamento de saída aceite gravações concorrentes. Monitore a quantidade de encoders na fila e em execução, além do tempo de espera do job mais antigo. Use essas observações para distinguir um limite de capacidade de uma entrada excepcionalmente grande e lenta.
+
+Configure timeout e retries do job com base no comportamento documentado. O [guia de timeout do AWS Batch](https://docs.aws.amazon.com/batch/latest/userguide/job_timeouts.html) diferencia uma tentativa com falha que pode ser repetida pela política de um job que o AWS Batch encerra por exceder o timeout, o qual não é repetido. Não se deve esperar que jobs em Fargate durem mais de 14 dias. Os jobs de mídia são mais curtos, mas a equipe ainda precisa medir explicitamente o cancelamento, as novas tentativas e a limpeza de saídas intermediárias.
+
+## Comprove o resultado Spark independentemente da prontidão da computação
+
+EMR Serverless fornece runtime para frameworks compatíveis, como Spark e Hive, sem um cluster que a equipe precise operar. Para o relatório de qualidade, mapeie o aplicativo Spark às entradas no S3, às permissões de execução e ao formato de saída. Particionar a entrada por data pode limitar o trabalho quando o job lê somente os últimos dias. O desempenho ainda pode depender do layout e da assimetria dos dados. Um estado de job bem-sucedido indica que a consulta terminou sem erro. Confira contagens de linhas e uma agregação de referência de um conjunto de dados pequeno e controlado para verificar o resultado.
+
+A equipe pode então registrar a distribuição de duração das verificações de metadados, os jobs Batch mais longos e antigos e a saída e horário de término do job Spark. Execute um exercício com entradas atrasadas e pressão de capacidade. Confirme se o desenho ainda cumpre o prazo de publicação ou se deve aplicar um cutoff acordado. Compare a opção de computação com o fator limitante medido em cada carga.
+
+:::exam-lens Associe duração de execução, empacotamento e agendamento
+Lambda atende ao processamento orientado a eventos que cabe nos limites de invocação e caller. Fargate fornece computação para contêineres, e Batch acrescenta agendamento e filas de jobs. EMR Serverless se encaixa em análise distribuída com frameworks compatíveis. Verifique o prazo usando espera na fila, inicialização, processamento e validação.
+:::

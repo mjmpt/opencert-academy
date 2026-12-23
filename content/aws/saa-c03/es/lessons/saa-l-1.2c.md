@@ -1,111 +1,99 @@
 ---
 id: saa-l-1.2c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
 lang: es
-title: "Servicios de detección de amenazas y gobierno: GuardDuty, Macie, Inspector, Security Hub, Config y CloudTrail"
-summary: "Elija los servicios de seguridad de AWS que detectan amenazas, localizan datos sensibles, analizan vulnerabilidades y registran la actividad."
+title: "Detección de amenazas y gobernanza: GuardDuty, Macie, Inspector, Security Hub CSPM, Config y CloudTrail"
+summary: "Asocie cada servicio de seguridad de AWS con la evidencia que produce y verifique un flujo de trabajo desde la detección hasta la revisión con un hallazgo de formación."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    title: "What is Amazon GuardDuty?"
+    checked: 2026-12-23
+    expect: ["foundational data sources", "findings"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_guardduty_code_examples.html
+    title: "GuardDuty examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-findings", "detector-id"]
+  - url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+    title: "What is Amazon Inspector?"
+    checked: 2026-12-23
+    expect: ["amazon ec2", "amazon ecr", "lambda"]
+  - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+    title: "What is Amazon Macie?"
+    checked: 2026-12-23
+    expect: ["sensitive data", "amazon s3"]
+  - url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+    title: "Introduction to AWS Security Hub CSPM"
+    checked: 2026-12-23
+    expect: ["security hub cspm", "aggregation"]
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+    title: "What is AWS Config?"
+    checked: 2026-12-23
+    expect: ["configuration", "compliance"]
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+    title: "What is AWS CloudTrail?"
+    checked: 2026-12-23
+    expect: ["cloudtrail", "events"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief La cola de seguridad tiene varios hallazgos sobre la misma cuenta
+Un minorista recibe un hallazgo de detección de amenazas, un hallazgo de vulnerabilidad de imagen y un informe que indica que un bucket de S3 contiene datos sensibles. Auditoría también pregunta quién cambió un security group. El ticket de respuesta debe identificar qué servicio produjo cada señal, quién posee el recurso afectado y cómo verificará el equipo que el problema está resuelto.
+:::
 
-Una empresa de logística recibe una alerta de un cliente: una instancia EC2 de su cuenta está contactando con un conocido pool de minería de criptomonedas. Nadie lo notó durante una semana. El responsable de seguridad descubre además que un bucket de S3 guarda hojas de cálculo de clientes con números de identidad nacionales, que varias AMI ejecutan paquetes vulnerables y que nadie puede saber qué persona eliminó un grupo de seguridad el mes pasado. El equipo tiene presupuesto para servicios gestionados, no para construir una canalización de detección propia.
+## Seleccione la fuente de evidencia a partir de la pregunta
 
-## Lo que necesita saber
-El examen describe muchos servicios de seguridad por su caso de uso. Una forma fiable de distinguirlos es preguntarse qué pregunta responde cada uno.
+| Pregunta | Servicio | Evidencia |
+|---|---|---|
+| ¿Hay actividad que requiera investigación de amenazas? | Amazon GuardDuty | Un hallazgo de detección de amenazas con contexto de servicio, recurso y evento |
+| ¿Qué carga de trabajo compatible tiene una vulnerabilidad de software o exposición no deseada? | Amazon Inspector | Un hallazgo para una instancia EC2, imagen ECR o función Lambda compatible |
+| ¿Dónde podría el entorno de S3 contener datos sensibles? | Amazon Macie | Resultados de descubrimiento o un hallazgo de datos sensibles |
+| ¿Cumplía la configuración actual del recurso la regla aprobada? | AWS Config | Historial de configuración y cumplimiento para recursos registrados compatibles |
+| ¿Quién realizó una solicitud de API o de cuenta registrada? | AWS CloudTrail | Un evento con identidad, hora y detalles de la API registrada |
+| ¿Cómo pueden revisarse los hallazgos y controles de seguridad configurados en un solo lugar? | AWS Security Hub CSPM | Hallazgos centrales y resultados de controles para cuentas y Regiones configuradas |
 
-| Pregunta | Servicio |
-|---|---|
-| ¿Alguien está atacando o usando mal mi cuenta o mis cargas de trabajo ahora mismo? | Amazon GuardDuty |
-| ¿Dónde se almacenan datos sensibles en S3? | Amazon Macie |
-| ¿Son vulnerables mis instancias, imágenes de contenedor o funciones Lambda? | Amazon Inspector |
-| ¿Cuál es la postura de seguridad combinada entre cuentas y servicios? | AWS Security Hub |
-| ¿Quién llamó a qué API, desde dónde y cuándo? | AWS CloudTrail |
-| ¿Cuál es la configuración de mis recursos y se ha desviado de las reglas? | AWS Config |
-| ¿Qué causó un hallazgo y hasta dónde se extendió? | Amazon Detective |
+GuardDuty usa fuentes fundamentales que incluyen eventos de administración de CloudTrail, registros de flujo de VPC asociados a EC2 y registros DNS. Los planes de protección pueden añadir cobertura para otras fuentes relevantes. Determine la habilitación y cobertura para las cuentas y Regiones que el equipo gestiona. Un hallazgo es una señal con contexto para que un analista la revise. No demuestra por sí solo el impacto en el negocio ni identifica la corrección adecuada. Compare la marca de tiempo de un hallazgo con los cambios aprobados, la cuenta afectada y la sesión de rol implicada antes de decidir qué acción requiere el incidente.
 
-### Amazon GuardDuty
+Inspector escanea cargas de trabajo compatibles e informa problemas de software o exposición donde haya cobertura. La respuesta ante una imagen vulnerable debe incluir comprobar qué digest está realmente desplegado, reconstruir desde una base actualizada adecuada y verificar el nuevo digest desplegado y el estado del nuevo escaneo. Corregir una etiqueta de imagen en un registro no sustituye las tareas que ya ejecutan capas anteriores. Si existe un problema documentado sin solución práctica disponible, derive el caso por el proceso de revisión de la organización y registre la carga de trabajo afectada por separado del servicio que lo notificó.
 
-GuardDuty es un servicio gestionado de detección de amenazas. Analiza los eventos de gestión y de datos de CloudTrail, los registros de flujo de VPC, los registros de consultas DNS y, con planes de protección opcionales, los eventos de datos de S3, los registros de auditoría de EKS y la actividad en tiempo de ejecución, la actividad de inicio de sesión de RDS, la actividad de red de Lambda y el malware en volúmenes EBS u objetos de S3. Usa fuentes de inteligencia de amenazas y aprendizaje automático, y genera hallazgos con gravedad. No instala agentes para las fuentes de datos básicas ni tiene que activar los registros usted mismo. En una organización, una cuenta de administrador delegado puede activar GuardDuty para todas las cuentas miembro. Los hallazgos pueden activar reglas de EventBridge que invocan Lambda o Systems Manager para aislar una instancia.
+Macie puede descubrir datos sensibles en S3 mediante descubrimiento automatizado o trabajos de descubrimiento configurados. Confirme el ámbito de búsqueda y si se aplica muestreo. Use datos sintéticos para formación y compruebe que los hallazgos lleguen a la cola de revisión con control de acceso. Evite incluir datos personales reales en las notas de investigación. Un hallazgo de descubrimiento puede llevar a comprobar qué principales tienen acceso y si los responsables del bucket, clasificación y retención pueden localizar el objeto de forma segura. No determina por sí solo qué grupo de negocio debe ver cada conjunto de datos implicado.
 
-### Amazon Macie
+## Recupere un hallazgo de formación desde su cuenta y Región de origen
 
-Macie descubre y protege los datos sensibles en Amazon S3. Inventaría los buckets, marca los públicos o sin cifrar, y ejecuta trabajos de descubrimiento que usan identificadores de datos administrados (por ejemplo, números de tarjeta de crédito y de identidad nacional) e identificadores personalizados. Los resultados son hallazgos que van a Security Hub y a EventBridge. Use Macie cuando el requisito sea "encontrar información personal identificable en S3".
-
-### Amazon Inspector
-
-Inspector analiza vulnerabilidades de software y exposiciones de red no previstas en instancias de Amazon EC2, imágenes de contenedor en Amazon ECR y funciones de AWS Lambda. Se ejecuta de forma continua y vuelve a analizar cuando se publica una nueva vulnerabilidad o cambia la carga de trabajo. Los hallazgos incluyen una puntuación de riesgo basada en la explotabilidad y la exposición. El análisis de EC2 usa el agente de Systems Manager, o un método sin agente para las instancias que no lo tienen.
-
-### AWS Security Hub
-
-Security Hub recopila hallazgos de GuardDuty, Inspector, Macie, Firewall Manager, IAM Access Analyzer y productos de socios, los normaliza en un formato estándar y ejecuta comprobaciones automáticas frente a estándares como las AWS Foundational Security Best Practices y el CIS AWS Foundations Benchmark. Ofrece una puntuación y un único lugar donde ver las tendencias entre cuentas y Regiones.
-
-### AWS CloudTrail
-
-CloudTrail registra las llamadas a la API y las acciones de la consola como eventos. Los **eventos de gestión** (plano de control, por ejemplo `CreateBucket`) se registran por defecto en el historial de eventos de 90 días. Los **eventos de datos** (por ejemplo, `GetObject` de S3 e `Invoke` de Lambda) tienen coste adicional y deben activarse. Un **trail** entrega los eventos a S3, opcionalmente a CloudWatch Logs, y puede cubrir todas las Regiones y toda la organización. Active la validación de los archivos de registro para detectar manipulaciones, cifre con KMS y envíe los registros a una cuenta separada de archivo de registros con acceso restringido. CloudTrail Lake ofrece consultas SQL sobre los eventos.
-
-### AWS Config
-
-Config registra los cambios de configuración de los recursos compatibles y mantiene un historial. Las **reglas de Config** evalúan los recursos frente a los ajustes deseados (por ejemplo, "los buckets de S3 deben tener el cifrado activado" o "los grupos de seguridad no deben permitir 0.0.0.0/0 en el puerto 22"). Las **acciones de remediación** usan documentos de automatización de Systems Manager para corregir los incumplimientos. Los **conformance packs** agrupan reglas. Los agregadores reúnen datos de muchas cuentas.
-
-### Otros servicios de la misma familia
-
-- **Amazon Detective** construye un grafo a partir de CloudTrail, los registros de flujo de VPC y los hallazgos de GuardDuty para investigar la causa raíz.
-- **IAM Access Analyzer** detecta los recursos compartidos fuera de su zona de confianza y los accesos no utilizados.
-- **Patch Manager de AWS Systems Manager** aplica los parches. Inspector encuentra la vulnerabilidad y Patch Manager la corrige.
-- **Amazon Security Lake** centraliza los datos de seguridad en un formato estándar (OCSF) dentro de su cuenta.
-
-## Cómo funciona en la práctica
-
-Plan de respuesta al incidente de minería, construido con servicios gestionados:
-
-1. Active GuardDuty en todas las cuentas y Regiones con el administrador delegado de la organización. Hallazgos como `CryptoCurrency:EC2/BitcoinTool.B!DNS` aparecen en la consola.
-2. Cree una regla de EventBridge que coincida con los hallazgos de GuardDuty de alta gravedad.
-3. Asigne como destino una función Lambda (o un automatismo de SSM) que cambie el grupo de seguridad de la instancia por un grupo de aislamiento, cree instantáneas de los volúmenes y etiquete la instancia.
-4. Active Macie en el bucket con las hojas de cálculo y ejecute un trabajo de descubrimiento. Corrija el bucket con cifrado y una política más restrictiva.
-5. Active Inspector para EC2 y ECR. Use los hallazgos para priorizar los parches y construya una nueva AMI de referencia.
-6. Revise el historial de eventos de CloudTrail buscando `DeleteSecurityGroup` y lea `userIdentity` para saber quién lo hizo.
-7. Use Config para ver cómo era el grupo de seguridad antes del cambio y añada una regla que avise cuando SSH esté abierto.
-
-Un patrón de evento de EventBridge para los hallazgos de GuardDuty con gravedad 7 o superior:
-
-```json
-{
-  "source": ["aws.guardduty"],
-  "detail-type": ["GuardDuty Finding"],
-  "detail": { "severity": [{ "numeric": [">=", 7] }] }
-}
-```
-
-Consulte un evento desde la CLI:
+El [ejemplo de GuardDuty en AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli_guardduty_code_examples.html) recupera detalles de un hallazgo existente. Esta adaptación muestra solo su ID, categoría, gravedad y última actualización. Supone un detector existente y un hallazgo de formación aprobado en un entorno aislado. Sustituya el ID de detector y el ID de hallazgo de ese entorno en la Región correcta. El comando lee el hallazgo y deja su estado intacto.
 
 ```bash
-aws cloudtrail lookup-events \
-  --lookup-attributes AttributeKey=EventName,AttributeValue=DeleteSecurityGroup \
-  --max-results 5
+detector_id='11111111111111111111111111111111'
+finding_id='22222222222222222222222222222222'
+aws guardduty get-findings --region eu-west-1 \
+  --detector-id "$detector_id" --finding-ids "$finding_id" \
+  --query 'Findings[].{Id:Id,Type:Type,Severity:Severity,UpdatedAt:UpdatedAt}' \
+  --output json
 ```
 
-## Errores comunes
+Registre el servicio de origen, el ID del hallazgo, la cuenta propietaria, la Región y la marca de tiempo. Compárelos con la copia del sistema central si esa integración está habilitada. Verifique que el flujo de revisión cree un incidente para el hallazgo esperado y registre una actualización en el mismo incidente si vuelve a recibirlo. Un evento repetido puede ser un estado posterior de un hallazgo existente. Deduplique con los identificadores de origen según corresponda y conserve suficiente contexto para distinguir eventos distintos que afecten al mismo recurso.
 
-- **Usar GuardDuty para encontrar datos sensibles.** Eso es Macie. GuardDuty encuentra amenazas.
-- **Esperar que CloudTrail genere alertas.** Registra. Combínelo con filtros de métricas de CloudWatch, EventBridge o GuardDuty.
-- **Dejar desactivados los eventos de datos.** Los eventos de gestión no muestran quién leyó un objeto de S3.
-- **Guardar los trails en la misma cuenta a la que pueden llegar los atacantes.** Envía los registros a una cuenta de archivo bloqueada.
-- **Confundir Config con CloudTrail.** CloudTrail indica quién hizo qué. Config indica cómo es el recurso y si cumple las reglas.
-- **Activar los servicios en una sola Región.** Las amenazas aparecen también en las Regiones que no usa.
+Pruebe cómo recibe un responsable el ticket. Por ejemplo, un hallazgo de ECR sigue al responsable de despliegue de la aplicación, mientras que un hallazgo de clasificación de datos sigue al propietario de los datos y al equipo de seguridad en la nube. Un hallazgo grave compartido debe llegar con rapidez al flujo de incidentes acordado. Anote qué evidencia debe capturar el responsable al resolverlo, como un nuevo identificador de despliegue y un nuevo escaneo válido o una política de acceso corregida y la verificación desde el cliente previsto. Asignar un ticket y demostrar la recuperación son pasos distintos.
 
-## Enfoque del examen
+## Compare cambios, estado actual y expectativas de política
 
-- Asocie un requisito con GuardDuty, Macie, Inspector, Security Hub, Detective, Config o CloudTrail.
-- Diseñe la remediación automática con EventBridge, Lambda y Systems Manager.
-- Centralice los registros y los hallazgos entre cuentas con funciones a nivel de organización.
-- Proteja los registros de auditoría con validación, cifrado KMS y una cuenta separada.
-- Elija reglas de Config para la desviación de cumplimiento y CloudTrail para la auditoría de API.
+Use CloudTrail para identificar la actividad registrada que modificó un security group y verificar la identidad y la hora. Use AWS Config para la configuración registrada del recurso compatible antes o después de un cambio y para el cumplimiento frente a la regla esperada. Inspeccione los ajustes de registro y entrega. Algunas operaciones a nivel de objeto requieren recopilación de eventos de datos, así que verifique la cobertura pertinente antes de suponer que el rastro debe contener un acceso a datos concreto. Si un evento no aparece, use los ajustes de registro y el estado de entrega para evaluar qué evidencia está disponible.
 
-## Resumen
+Security Hub CSPM evalúa estándares de seguridad configurados y puede agregar hallazgos de servicios compatibles y cuentas y Regiones habilitadas. La revisión central simplifica la asignación de responsables, pero el servicio de detección original sigue siendo útil para ver detalles. Antes de informar cobertura en toda la organización, compare las cuentas miembro y Regiones con el inventario previsto y evalúe los casos en que el servicio de origen estuvo deshabilitado o sin configurar. Muestree un hallazgo sintético en cada segmento importante de cobertura y verifique la propagación a través de la integración configurada. Verifique también la ausencia de datos personales sensibles en notificaciones y títulos de incidentes.
 
-- GuardDuty detecta amenazas a partir de registros y fuentes de inteligencia, Macie encuentra datos sensibles en S3 e Inspector encuentra vulnerabilidades.
-- Security Hub agrega los hallazgos y comprueba los estándares. Detective ayuda en la investigación.
-- CloudTrail registra la actividad de la API. Los eventos de gestión están activos por defecto en el historial de eventos, los eventos de datos son opcionales.
-- Config sigue el estado de los recursos y evalúa reglas, con remediación opcional.
-- EventBridge conecta los hallazgos con la respuesta automática.
-- Active los servicios en todas las cuentas y Regiones a través de la organización.
+:::exam-lens Elija un servicio según la evidencia necesaria
+Use GuardDuty para detección de amenazas, Inspector para hallazgos de cargas de trabajo compatibles, Macie para datos sensibles en S3, Config para configuración registrada y CloudTrail para actividad registrada. Use Security Hub CSPM para revisar controles configurados y hallazgos agregados. Verifique qué cuenta, Región y plan de protección produjeron la evidencia.
+:::
+
+## Entregue un hallazgo con evidencia y propiedad
+
+Quien responde debe registrar el ARN del hallazgo, la Región del detector, la cuenta de origen, el tipo, el recurso y la ventana del evento. Mantenga los identificadores en bruto de la carga de trabajo en el registro restringido del incidente. Use un hallazgo de prueba aprobado para el ensayo. Asigne un responsable para preservar la telemetría y un propietario de aplicación para verificar el comportamiento esperado de la carga de trabajo. Pueden comparar la ventana del hallazgo con el calendario de despliegues y decidir si la actividad del recurso era esperada.
+
+Suponga que un cambio programado de security group ocurrió en una carga de trabajo adyacente durante la misma hora. Recupere el evento de API relevante desde CloudTrail y compare su ID de recurso y marca de tiempo con el recurso de GuardDuty. Después consulte el historial de AWS Config para ver el estado del security group en ese momento. Esto determina si los cambios afectaron a la misma carga de trabajo. Si no puede establecerse el vínculo, mantenga la observación de baja confianza en la cronología y evite cerrar el caso solo con esa evidencia.
+
+Revise el cierre tanto en la cola del equipo de seguridad como en la cuenta afectada. Un ticket completado debe incluir el estado de corrección, evidencia de una comprobación de seguimiento y un responsable explícito para investigar cualquier alerta restante.

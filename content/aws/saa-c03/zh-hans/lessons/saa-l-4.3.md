@@ -1,119 +1,102 @@
 ---
 id: saa-l-4.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.3]
 lang: zh-hans
-title: "成本优化的数据库：容量模式、无服务器选项、预留容量与合适引擎"
-summary: "通过选择合适的数据库引擎、DynamoDB 容量模式、Aurora Serverless v2、预留实例、只读副本和缓存，以及合理配置存储和备份，降低 AWS 上的数据库成本。"
+title: "成本优化的数据库：容量模式、无服务器选项与定价承诺"
+summary: "比较按需容量、无服务器暂停、缓存和定价承诺前，先测量数据库利用率和应用延迟。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html
+    title: "CloudWatch Database Insights"
+    checked: 2026-12-23
+    expect: ["database insights", "performance"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html
+    title: "DynamoDB on-demand capacity mode"
+    checked: 2026-12-23
+    expect: ["previous peak", "read request units"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+    title: "DynamoDB read/write capacity modes"
+    checked: 2026-12-23
+    expect: ["on-demand", "provisioned"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
+    title: "Using Time To Live in DynamoDB"
+    checked: 2026-12-23
+    expect: ["few days", "unix epoch time"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html
+    title: "Scaling to zero ACUs with automatic pause and resume for Aurora serverless"
+    checked: 2026-12-23
+    expect: ["rds proxy", "zero acus"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-clusters.html
+    title: "AWS CLI reference: describe-db-clusters"
+    checked: 2026-12-23
+    expect: ["serverlessv2scalingconfiguration", "secondsuntilautopause"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html
+    title: "Amazon Aurora storage"
+    checked: 2026-12-23
+    expect: ["i/o-optimized", "cluster volume"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
+    title: "AWS Savings Plans types"
+    checked: 2026-12-23
+    expect: ["database savings plans", "dynamodb"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 三个数据库都在付费，但只有一个持续繁忙
+一家软件公司运行生产用 RDS PostgreSQL 数据库、DynamoDB session 表和开发用 Aurora 集群。生产数据库月平均 CPU 看起来很低，但财务报表会在月末造成峰值。Session 表在工作日有高峰，之后长时间空闲。开发人员每天只使用 Aurora 几小时。工单要求在不增加客户超时、也不影响月结的前提下降低成本。
+:::
 
-一家软件即服务（SaaS）初创公司运行着三个数据库。一台大型 RDS for PostgreSQL 实例服务于主应用程序；其 CPU 平均利用率为 20%，但在月末报表期间会出现峰值。一个用于会话数据的 DynamoDB 表始终按峰值流量预置容量，尽管高流量仅出现在欧洲工作时间。还有一个开发用 Aurora 集群全天候 24/7 运行，而开发人员每天仅使用几个小时。创始人希望在不拖慢产品速度的前提下降低数据库账单。
+## 比较各工作负载的成本驱动因素
 
-## 核心知识
+检查计算、请求、存储、I/O、数据移动和保留备份。将额外副本或缓存的预期成本计入，再判断主库缩小是否真正节省。对有代表性的活跃负载，为报表和故障转移保留容量预算。例如，数据库平均 CPU 为 20%，但在关键报告时段接近饱和，或真正瓶颈是内存压力，仍可能说明规格合适。用 CloudWatch Database Insights 和应用指标识别峰值期间的工作。扩大主库前，先比较索引查询或迁移报表的效果。
 
-### 首先选择正确的引擎
-
-最省钱的优化是为工作负载选择最合适的数据库：
-
-| 需求 | 合适选择 | 原因 |
+| 工作负载行为 | 候选方案 | 比较内容 |
 |---|---|---|
-| 关系型、事务、表连接 | Amazon RDS 或 Aurora | 托管 SQL 引擎 |
-| 任意规模的键值或文档存储 | Amazon DynamoDB | 无服务器，按请求或预置容量付费 |
-| 大型数据集分析 | Amazon Redshift，或在 S3 上使用 Athena | 列式存储或就地查询 |
-| 热点读取缓存 | Amazon ElastiCache | 内存存储，减轻数据库负载 |
-| 时序、图、账本数据 | 专用数据库服务 | 避免强行塞入单一引擎 |
+| 资源用量可预测且持续的事务工作负载 | 调整规格的预置 RDS 或 Aurora，以及符合条件的定价选项 | CPU、等待、存储 I/O 和报告峰值后的利用率 |
+| DynamoDB 表的读写用量不确定或间歇性出现 | 按需容量 | 实际请求组合成本、历史峰值和实测限流 |
+| DynamoDB 基线可预测但每天有峰值 | 预置容量配合 Auto Scaling 或适当计划 | 预置单位、已用单位和峰值前几分钟的容量 |
+| 开发集群每次空闲数小时 | 受支持的 Aurora Serverless v2 暂停和恢复 | 实际容量、空闲时长和重新连接延迟 |
+| 忙碌主库上的重复且容忍少量过期的读取 | 实测缓存试点 | 缓存额外支出、延迟、命中率和冷启动影响 |
 
-在生产 OLTP 数据库上运行分析查询往往会迫使实例规格过大。将报表迁移到只读副本或分析服务上，可以缩小主实例规模。
+如果月结报告及其截止点可容忍异步更新，部分报表可以对副本运行。其他报表可以迁往单独分析路径，例如数仓或整理后的 S3 导出。在月结演练中，同时验证报告总额和应用响应时间。只读实例会增加计算及其他费用，因此要与原方案比较合计开支。对 Aurora 集群，应将相同工作负载下的 Aurora Standard I/O 费用，与 Aurora I/O-Optimized 的实例和存储总成本比较。
 
-### DynamoDB 容量模式
+## 根据请求历史规划会话容量
 
-- **按需（On-demand）**：按每次读写请求付费，无需容量规划。适合未知、突发或全新的工作负载。
-- **预置（Provisioned）**：设置读取和写入容量单位，并配合 **Auto Scaling** 跟踪目标利用率。对于可预测、稳定的流量更便宜。**预留容量（Reserved capacity）**为承诺的预置吞吐量提供进一步折扣。
-- 表类别：**Standard** 和 **Standard-Infrequent Access**（为主要用作存储而非频繁读取的表提供更低的存储成本）。
-- **TTL** 自动删除过期项目且不产生写入费用，非常适合会话数据。
+DynamoDB 按读写请求单位对按需容量计费。应根据实际表类、项目大小和区域范围检查当前资格和价格。如果 session 项目变大或索引增加写入，即使事件速率相同，应用消耗的请求单位也会不同。预置模式按配置的吞吐容量收费。Auto Scaling 可以跟随目标利用率，但无法即时预知每个工作日整点开始的突发。用流量历史设计所需容量窗口，并与实测限流和延迟比较。按需模式会随流量调整，但仍存在扩展行为和服务限制。
 
-### 关系型数据库选项
+对可过期的 session 启用 DynamoDB Time To Live（TTL）。将过期时间存为包含 Unix epoch 秒数的 DynamoDB Number。到期与物理删除是两个事件。TTL 删除可能在几天内发生，因此应用读取时必须自行执行过期检查。清理完成前仍要估算保留存储。如果表复制到其他 Region，应检查所选 global table 模式对 TTL 的支持和复制删除费用。
 
-- 使用 CloudWatch 和 Database Insights **合理配置**实例规格。
-- RDS 和 Aurora 的**预留实例（Reserved Instances）**为 1 年或 3 年的稳定使用提供折扣。
-- **Aurora Serverless v2** 以细粒度的 Aurora 容量单位（ACU）在最小值和最大值之间伸缩容量，让您按实际用量付费。适合波动负载和开发负载。
-- **只读副本（Read replicas）**可分担读取流量以便缩小主实例；但副本会产生费用，因此仅在存在真实读取负载时添加。
-- **存储**：在适当时为 RDS 选择 gp3 存储；删除不再需要的手动快照；将自动备份保留期设为策略要求的期限。
-- 在不使用时**停止**非生产环境 RDS 实例（它们在一段时间后会自动重启，因此请配置定时停止）。
+## 检查开发集群的自动暂停配置
 
-### 缓存
+AWS 文档说明了符合引擎配置要求的 [Aurora 自动扩展到零 ACU](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html)。当工作负载可接受恢复时间时，可在符合资格的集群上将最小容量设为零。最小容量 0.5 ACU 会保留非零底限。部分连接或配置会阻止自动暂停，包括关联的 RDS Proxy 持续保持开放连接。应检查实际集群设置和观察到的活动，而不是假定开发用途就会暂停计算。
 
-**ElastiCache**（Redis OSS、Valkey 或 Memcached）将高频读取存储在内存中。缓存可以减小数据库实例规格和只读副本数量，并降低延迟。**DynamoDB Accelerator (DAX)** 用于缓存 DynamoDB 读取。缓存会增加成本和复杂度，因此应在读取模式具有重复性时使用。
+[AWS CLI describe-db-clusters 参考](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-clusters.html) 说明这些值位于 `ServerlessV2ScalingConfiguration` 下。下面的只读命令假设训练集群已经存在。请将示例集群名称和 Region 换成 sandbox 中的值。
 
-## 实践运作方式
-
-该初创公司的优化方案：
-
-```text
-主 RDS PostgreSQL (db.r6g.4xlarge，CPU 20%)：
-  - Database Insights：月末报表导致峰值
-  - 为报表添加一个只读副本；将 BI 工具指向该副本
-  - 经测试后将主实例合理缩容至 db.r6g.2xlarge；为主实例购买 1 年期 RI
-DynamoDB 会话表（全天候 24/7 按峰值预置）：
-  - 切换为带 Auto Scaling 的预置模式（目标 70%），若流量不规律则使用按需模式
-  - 在 expires_at 上启用 TTL，使旧会话免费删除
-开发 Aurora 集群：
-  - 转换为 Aurora Serverless v2，设置最小 0.5 ACU、最大 8 ACU
-  - 在支持时配置定时伸缩或在非工作时间停止
-热点商品目录读取：
-  - 在 RDS 前为目录 API 部署 ElastiCache；实测缓存命中率达 85%
+```bash
+aws rds describe-db-clusters --region eu-west-1 \
+  --db-cluster-identifier dev-training \
+  --query 'DBClusters[0].{Cluster:DBClusterIdentifier,Minimum:ServerlessV2ScalingConfiguration.MinCapacity,Maximum:ServerlessV2ScalingConfiguration.MaxCapacity,PauseAfterSeconds:ServerlessV2ScalingConfiguration.SecondsUntilAutoPause}' \
+  --output json
 ```
 
-使用 CLI 启用 DynamoDB TTL：
+若支持的最小值为零，且已配置空闲间隔，应测试实例实际何时暂停。检查 Database Insights 和集群容量指标，并记录从首次连接到恢复后成功查询所花时间。将存储、备份和其他持续费用纳入比较。如果探测程序每分钟重新连接一次，可能改变原本空闲的开发数据库行为。确定节省了多少闲置计算前，应使用与生产等效的连接模式进行测试。
 
-```text
-aws dynamodb update-time-to-live --table-name Sessions \
-  --time-to-live-specification "Enabled=true, AttributeName=expires_at"
-```
+## 工作负载稳定后再审查承诺
 
-### 变更前后对比衡量
+Reserved DB Instances 会根据条款为匹配的符合条件 RDS 用量提供账单折扣。AWS 还针对列出的数据库服务和当前实例代际的合格用量提供 Database Savings Plans。应将计划费率覆盖和符合条件的用量与组织计划中的变更进行比较。承诺不会消除数据库账单的其他部分。验证当前用量资格，不要把对象存储、snapshot 或传输费用纳入承诺基线。将预测和假设与批准记录一并保存。
 
-在变更前记录基准指标（CPU、读写 IOPS、已消耗容量、缓存命中率）以及每个数据库的月度成本。每一步之后都对比这两项。如果一项数据库变更省了钱却增加了客户延迟，那就不算成功，因此在关注账单的同时务必盯紧应用响应时间。
+试点后审查月结查询响应、最终用户延迟、DynamoDB 用量和开发容量。对可比负载和保留周期比较成本。某个项目成本下降，但如果处理被转移到其他服务，总费用仍可能上升。标记节省前，应加上缓存、数据传输、分析扫描和保留 snapshot 的费用。确认计划仍能从保留的备份中恢复。
 
-### 数据传输与备份
+:::exam-lens 识别未充分利用的资源以降低费用
+根据实测请求需求选择 DynamoDB 容量模式。在工作负载和集群支持时使用 Aurora Serverless v2 扩展和暂停。让缓存和只读副本匹配实际查询模式。验证所需容量后，才考虑价格承诺。
+:::
 
-数据库成本不仅包括实例本身。跨 AZ 复制、跨区域只读副本、向其他区域复制快照以及向客户端传输数据都会产生费用。除非有灾难恢复或延迟需求，否则请将只读副本保留在同一区域，并根据恢复目标设置备份保留期，而不是“越长越好”。
+## 将维护窗口和恢复演练费用纳入评估
 
-### 存储、I/O 与许可
+比较下月数据库费用前，按工作负载标记训练集群，并记录重放、snapshot 恢复、模式迁移或副本测试等计费周期。验证期间的读取量可能远高于普通夜间。预测月成本时，应将此活动与正常流量合并。另保留一份基于预期用户增长的预测。
 
-数据库成本还来自存储和 I/O。**Aurora** 提供两种存储配置：Aurora Standard 按 I/O 请求计费，而 **Aurora I/O-Optimized** 通过略高的实例和存储单价免除了按请求计费的 I/O 费用；I/O 密集型工作负载通常使用 I/O-Optimized 更省钱。对于 RDS，请根据实测 IOPS 选择存储类型，避免预置用不到的 IOPS。商业数据库引擎会增加许可费用：**license-included** 定价包含许可，而 **bring your own license** 则使用现有许可。将适合的工作负载从商业引擎迁移到 PostgreSQL 或 MySQL 等开源引擎，或迁移到 Aurora，可以完全消除许可费用，但需权衡迁移工作量。
-
-### 归档旧数据
-
-很少被查询的旧数据行可以从热数据库中移出到更便宜的存储中，例如导出到 S3 并用 Athena 查询。这能保持主数据库更小巧，从而降低实例、存储和备份成本，通常还能提升当前数据的查询性能。
-
-### 归属权与审查
-
-为每个数据库指定负责人，并每季度与其一起审查成本和利用率。检查预留实例覆盖率、未使用的只读副本、备份保留期、手动快照和存储增长。大多数浪费源自为短期项目创建却无人记得删除的资源，因此尽量为数据库打上项目标签和过期日期。
-
-将每次审查的决策记录在负责人的成本报告中。
-
-## 常见误区
-
-- **全天候 24/7 按峰值预置 DynamoDB 容量**，而未使用 Auto Scaling 或按需模式。
-- **在主实例上运行报表**，迫使实例规格过大。
-- **在合理配置之前购买 RI**。
-- **添加几乎未被使用的只读副本**。
-- **让开发数据库一直处于运行状态**。
-- **忽略为自然过期的数据启用 TTL**。
-
-## 考试重点
-
-- 为工作负载选择能够使成本最小化的数据库引擎和容量模式。
-- 对比 DynamoDB 按需模式、带 Auto Scaling 的预置模式以及预留容量。
-- 运用 Aurora Serverless v2、RDS RI、只读副本和合理配置。
-- 在能够降低数据库成本的场景下应用 ElastiCache 或 DAX 缓存。
-
-## 总结
-
-- 在优化实例规格之前，先选对数据库引擎。
-- DynamoDB 按需模式适合突发流量；带 Auto Scaling 的预置模式适合稳定流量。
-- Aurora Serverless v2 适合波动负载和开发负载。
-- 只读副本和缓存可以缩小主实例规模。
-- 利用 TTL、备份保留策略和定时调度消除浪费。
+针对开发集群，测量空闲时段后从第一次连接尝试到成功查询的时间，并设置独立的应用响应时间验收条件。暂停可以减少计算消耗，但重试可能延迟第一个请求。如果开发工作流能够容忍此延迟，可在该环境保留配置，并定期确认空闲时段仍然存在。

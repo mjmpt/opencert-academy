@@ -1,102 +1,128 @@
 ---
 id: saa-l-3.5
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.5]
 lang: pt-br
-title: "Ingestão e streaming de dados: Kinesis, Firehose, MSK e padrões de ingestão"
-summary: "Selecione serviços de streaming e de ingestão com base na frequência, no volume, na ordenação e nos consumidores, e proteja os pontos de ingestão."
+title: "Ingestão de dados e streaming: Kinesis, Firehose, MSK e padrões de ingestão"
+summary: "Escolha um padrão de ingestão, dimensione um stream por taxa de registros e bytes e trate um lote de produtor parcialmente bem-sucedido."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+    title: "What is Amazon Kinesis Data Streams?"
+    checked: 2026-12-23
+    expect: ["data streams", "shard"]
+  - url: https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html
+    title: "Amazon Kinesis Data Streams quotas and limits"
+    checked: 2026-12-23
+    expect: ["1,000 records/sec", "10 mib"]
+  - url: https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-sdk.html
+    title: "Develop Kinesis Data Streams producers"
+    checked: 2026-12-23
+    expect: ["failedrecordcount", "partition key"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/kinesis/put-records.html
+    title: "AWS CLI reference: kinesis put-records"
+    checked: 2026-12-23
+    expect: ["raw-in-base64-out", "partitionkey"]
+  - url: https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html
+    title: "What is Amazon Data Firehose?"
+    checked: 2026-12-23
+    expect: ["apache iceberg", "deliver"]
+  - url: https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html
+    title: "What is Amazon MSK?"
+    checked: 2026-12-23
+    expect: ["apache kafka", "msk serverless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Leituras de medidores sobrecarregam o banco no início de cada minuto
+Dois milhões de medidores enviam leituras por minuto. Uma empresa precisa gerar alertas em segundos e manter uma cópia durável para análises posteriores. Hoje, cada solicitação abre uma conexão com um banco de dados relacional. Os workers ficam lentos quando muitos dispositivos informam os dados ao mesmo tempo. O chamado pede consumidores independentes para alertas e arquivamento, uma forma de reproduzir o trabalho ausente e capacidade suficiente tanto para a quantidade de registros quanto para o volume de dados.
+:::
 
-Uma empresa de medição inteligente recebe leituras de dois milhões de dispositivos a cada minuto. A equipe de análise quer painéis em poucos segundos, uma cópia de cada registro no S3 para análises posteriores e um alerta quando uma leitura estiver fora da faixa. O projeto atual grava cada leitura diretamente em um banco relacional, que sofre com a carga de pico. Você deve projetar a camada de ingestão.
+## Decida quem lê o evento e quando ele precisa chegar
 
-## O que você precisa saber
+Uma carga em lote pode aceitar uma exportação diária e processar um arquivo completo. Uma carga de streaming precisa agir enquanto os eventos chegam. Defina objetivos separados para o prazo do alerta e o destino de arquivamento. O sistema de alertas talvez precise analisar cada leitura em segundos. Um job de entrega ao S3 pode agrupar vários eventos em objetos maiores se os analistas puderem esperar o buffer. Armazene o ID do dispositivo, o ID do evento e o horário registrado pelo dispositivo para que os consumidores detectem repetições e tratem eventos atrasados.
 
-### Padrões de ingestão
+| Requisito | Serviço ou padrão | O que verificar |
+|---|---|---|
+| Vários consumidores precisam de replay e checkpoints independentes | Kinesis Data Streams ou Amazon MSK | Cada consumidor retoma a leitura dentro do período de retenção configurado |
+| Produtores e consumidores existentes usam APIs Kafka | Amazon MSK | Chaves de mensagem, plano de tópico e partição, comportamento do consumer group e compatibilidade do cliente |
+| Entregar dados de um stream com buffer a um destino S3 | Amazon Data Firehose | Tempos de entrega, resultados da conversão de formato e registros de falha na entrega |
+| Juntar leituras a limites e calcular uma janela móvel | Um consumidor de processamento de stream, como Managed Service for Apache Flink | Saída para leituras atrasadas e duplicadas e regras de atraso da janela |
+| Atribuir uma unidade de trabalho a um entre vários workers | Amazon SQS | Confirmação e processamento seguro diante de repetições |
 
-Escolha o padrão a partir da frequência e do volume dos dados e da rapidez com que eles são necessários:
+O Kinesis Data Streams retém dados para que consumidores independentes possam lê-los durante o período de retenção. Verifique se os consumidores compartilham a capacidade de leitura ou se usam enhanced fan-out, com capacidade e custo próprios. O Amazon MSK preserva o protocolo Kafka e seu ecossistema para aplicativos existentes. Os offsets de consumer groups fazem parte do modelo de replay. O Amazon Data Firehose oferece entrega gerenciada a destinos compatíveis e pode transformar ou converter dados em formatos suportados. Mantenha o stream ou outra fonte autoritativa para consumidores do aplicativo que precisem de replay independente. O buffer de entrega do Firehose tem temporização diferente da leitura direta do stream por um consumidor sensível à latência.
 
-| Padrão | Frequência | Exemplos | Serviços |
-|---|---|---|---|
-| Lote | Periódica (por hora, diária) | Exportações de bancos, logs, envio de arquivos | DataSync, Transfer Family, uploads no S3, Glue, DMS |
-| Micro-lote ou quase em tempo real | Segundos a minutos | Cliques para um data lake | Data Firehose |
-| Streaming (tempo real) | Contínua, abaixo de um segundo | Telemetria de IoT, detecção de fraude, logs | Kinesis Data Streams, MSK |
-| Captura de alterações de dados (CDC) | Contínua | Replicação de bancos de dados | DMS, DynamoDB Streams |
+## Dimensione os dois limites de throughput e verifique a distribuição
 
-Segurança da ingestão: autentique os produtores (IAM, Cognito, X.509 para IoT), criptografe em trânsito e em repouso com o KMS, restrinja os endpoints com endpoints de VPC e políticas de recurso, e aplique o privilégio mínimo a produtores e consumidores.
+Dois milhões de registros por minuto equivalem a cerca de 33.333 registros por segundo se os envios forem distribuídos uniformemente. Com 500 bytes por registro, isso representa cerca de 16,7 milhões de bytes por segundo. No modo provisionado, cada shard aceita até 1.000 registros por segundo ou 1 MB por segundo em gravações. O limite de registros exige pelo menos 34 shards, embora cerca de 17 shards bastassem apenas para o cálculo de bytes por segundo em unidades decimais. Esse é um limite inferior, antes da capacidade para picos, tentativas repetidas ou chaves de partição desiguais. No início do minuto, se chegar o dobro da taxa média de registros e o volume de dados crescer na mesma proporção, a estimativa sobe para 67 shards considerando somente o limite de registros.
 
-### Amazon Kinesis Data Streams
+Uma partition key baseada no identificador do dispositivo oferece muitos valores de chave distintos. Confira a distribuição de tráfego observada. Um único dispositivo que envie dados com frequência excepcional ainda pode concentrar demanda excessiva em seu shard. Use um identificador correspondente para associar eventos que precisem de processamento relacionado e mantenha um timestamp do evento ou uma sequência por dispositivo para o consumidor reconhecer chegadas fora de ordem. A AWS documenta até 10 MiB de payload por registro individual do Kinesis Data Streams e descreve o suporte a registros grandes como capacidade de burst. Use os limites sustentados de gravação e a distribuição real de tamanho dos registros para decidir como transportar amostras maiores. A capacidade on-demand muda o modelo de gestão, mas ainda é preciso considerar quotas, chaves quentes e crescimento esperado do tráfego.
 
-O Kinesis Data Streams ingere e armazena registros ordenados para reprocessamento (replay). Um stream é formado por **shards** (no modo provisionado), em que cada shard aceita até 1 MB por segundo ou 1.000 registros por segundo para gravação, e suporta até 2 MB por segundo para leitura. O modo sob demanda escala os shards automaticamente. A **chave de partição** decide o shard, e os registros com a mesma chave permanecem em ordem. A retenção é de 24 horas por padrão e pode ser estendida para 365 dias. Os consumidores leem com a Kinesis Client Library, com mapeamentos de fonte de evento do Lambda ou com o **fan-out aprimorado** (enhanced fan-out), que dá a cada consumidor uma taxa de leitura dedicada. Use-o quando precisar de processamento em tempo real, reprocessamento, vários consumidores independentes e lógica personalizada.
+Ao medir capacidade, registre a taxa média e o maior pico curto. Um serviço que coleta 33.333 leituras por segundo em média ainda pode receber um lote muito maior quando os dispositivos se alinham no mesmo instante. Se a frota permitir, distribua os horários de envio e compare o pico resultante. Mantenha capacidade livre para que um consumidor recupere o backlog. Registre separadamente o throttling e a idade da leitura mais antiga ainda não processada. Assim, um aumento de capacidade no caminho de gravação não esconde um aplicativo de alertas lento.
 
-### Amazon Data Firehose
+## Execute o exemplo em lote do fornecedor com registros de treinamento
 
-O Firehose (antes chamado Kinesis Data Firehose) é um serviço de entrega totalmente gerenciado. Ele armazena em buffer os dados recebidos por tamanho ou por tempo, opcionalmente os transforma com o Lambda, converte formatos (de JSON para Parquet ou ORC), comprime e entrega ao S3, Redshift, OpenSearch Service, Splunk, tabelas Apache Iceberg e endpoints HTTP. Não há shards para gerenciar, e a entrega é quase em tempo real, com um buffer de segundos a minutos. Use-o para levar dados de streaming para um data lake. Ele não oferece reprocessamento nem consumidores personalizados.
-
-### Amazon Managed Streaming for Apache Kafka
-
-O Amazon MSK executa clusters Apache Kafka (provisionados ou sem servidor). Escolha-o quando você já usa as APIs, os conectores e as ferramentas do Kafka, ou quando precisa de um número muito alto de tópicos e grupos de consumidores com a semântica do Kafka. O MSK Connect executa conectores do Kafka Connect. O Kinesis é mais simples de operar, e o MSK oferece compatibilidade.
-
-### Amazon Managed Service for Apache Flink
-
-O Flink processa streams com SQL, Java e Python para calcular agregações em janelas, junções e detecção de anomalias. Ele lê do Kinesis ou do MSK e grava no S3, no Kinesis, no OpenSearch ou em bancos de dados.
-
-### Comparando os serviços
-
-| Requisito | Escolha |
-|---|---|
-| Processamento personalizado em tempo real, reprocessamento, vários consumidores | Kinesis Data Streams |
-| Carregar dados de streaming no S3 ou no Redshift sem código | Data Firehose |
-| Aplicações Kafka existentes | Amazon MSK |
-| Análises em janelas sobre streams | Managed Service for Apache Flink |
-| Fila de trabalho desacoplada, sem ordenação entre consumidores | SQS |
-| Dispositivos IoT com suporte a protocolos e regras | AWS IoT Core |
-
-### Dimensionamento e capacidade
-
-Estime o throughput: registros por segundo multiplicados pelo tamanho do registro. Para a frota de medidores, 2 milhões de dispositivos enviando uma leitura de 500 bytes por minuto são cerca de 33.333 registros por segundo e cerca de 16,7 MB por segundo. No modo provisionado, o limite de 1.000 registros por segundo por shard exige pelo menos 34 shards. O limite de 1 MB por segundo exige 17 pelo volume de dados, mas é preciso atender aos dois. Reserve margem para picos e distribuição desigual de chaves. No modo sob demanda, verifique cotas e chaves que concentram tráfego. Acompanhe `WriteProvisionedThroughputExceeded` e `GetRecords.IteratorAgeMilliseconds` para ver o atraso.
-
-## Como funciona na prática
-
-Projeto para a empresa de medição:
-
-1. Os dispositivos publicam pelo AWS IoT Core. Uma regra do IoT grava cada leitura em um stream de dados do Kinesis (modo sob demanda), com chave pelo ID do dispositivo.
-2. Um consumidor Lambda (ou uma aplicação Flink) avalia os limites e publica alertas no SNS.
-3. O Data Firehose lê do mesmo stream (como consumidor) e entrega arquivos Parquet no S3, particionados por data, com um buffer de 5 minutos.
-4. Um painel lê os agregados que o Flink grava no OpenSearch Service ou no DynamoDB.
-5. Todos os produtores e consumidores usam funções do IAM com privilégio mínimo. O stream é criptografado com uma chave gerenciada pelo cliente no KMS. Endpoints de interface de VPC mantêm o tráfego dos consumidores privado.
+O [exemplo de PutRecords na AWS CLI para Kinesis](https://docs.aws.amazon.com/cli/latest/reference/kinesis/put-records.html#examples) envia registros com partition keys diferentes em uma chamada. Esta adaptação usa um stream já criado pelo aluno em um sandbox e dois eventos descartáveis de medidores. Substitua o nome ilustrativo do stream e a Região. A opção de entrada bruta permite que o contêiner JSON transporte cada registro como uma string que a CLI envia como dados binários.
 
 ```bash
-aws kinesis create-stream --stream-name meter-readings --stream-mode-details StreamMode=ON_DEMAND
-aws kinesis put-record --stream-name meter-readings --partition-key device-4417 --data "$(echo -n '{"kwh":1.82}' | base64)"
+aws kinesis put-records --region eu-west-1 --stream-name meter-training \
+  --cli-binary-format raw-in-base64-out \
+  --records '[{"Data":"{\"eventId\":\"E-001\",\"kwh\":1.82}","PartitionKey":"meter-4417"},{"Data":"{\"eventId\":\"E-002\",\"kwh\":2.04}","PartitionKey":"meter-7025"}]'
 ```
 
-Resumo da configuração do stream de entrega do Firehose: stream do Kinesis como origem, conversão do formato dos registros para Parquet usando o esquema de uma tabela do Glue, prefixo de destino no S3 `readings/year=!{timestamp:yyyy}/month=!{timestamp:MM}/`, buffer de 128 MB ou 300 segundos, compressão Snappy.
+O [guia de produtores da AWS](https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-sdk.html) mostra um lote com uma combinação de registros bem-sucedidos e com falha. Esta saída simulada usa a mesma estrutura de resposta. A primeira entrada foi aceita. A segunda retornou um erro de throughput do shard. A ordem da resposta permite que o cliente associe cada resultado à entrada original.
 
-Ao escolher um serviço de ingestão, estime também o custo no volume esperado: o Kinesis Data Streams cobra por shard ou pelo throughput sob demanda, o Firehose pela quantidade de dados ingeridos e processados, e o MSK pelas instâncias de broker e pelo armazenamento. Uma pequena prova de conceito com dados realistas dá números melhores do que um palpite.
+```json
+{
+  "FailedRecordCount": 1,
+  "Records": [
+    {"SequenceNumber": "21269319989900637946712965403778482371", "ShardId": "shardId-000000000001"},
+    {"ErrorCode": "ProvisionedThroughputExceededException", "ErrorMessage": "Write capacity exceeded"}
+  ]
+}
+```
 
-## Armadilhas comuns
+Tente novamente somente a entrada com falha, depois do backoff aplicável, preservando seu ID de evento. Reenviar o lote inteiro pode duplicar registros já aceitos. Se o cliente perder a resposta inteira, o resultado pode ser incerto. Por isso, os consumidores devem processar com segurança diante de repetições, usando o ID do evento. Um registro posterior que teve êxito pode chegar ao stream antes da nova tentativa de um registro anterior. Use um desenho de ordenação adequado aos requisitos que não toleram essa reordenação.
 
-- **Gravar cada evento diretamente em um banco.** Use um stream ou uma fila para absorver os picos.
-- **Chaves de partição ruins.** Chaves de baixa cardinalidade criam shards quentes e limitação de taxa.
-- **Usar o Firehose quando você precisa de reprocessamento ou consumidores personalizados.** Use o Data Streams.
-- **Dimensionar shards provisionados abaixo do necessário.** Considere picos e chaves desiguais, ou use o modo sob demanda.
-- **Ignorar o atraso dos consumidores.** Acompanhe a idade do iterador. Um consumidor lento perde dados quando a retenção expira.
-- **Deixar os endpoints de ingestão abertos.** Exija autenticação e criptografia.
+```oca-lab
+{
+  "id": "saa-l-3-5-batch-retry",
+  "type": "branch",
+  "title": "Trate um lote do Kinesis parcialmente bem-sucedido",
+  "prompt": "O exemplo da AWS CLI retorna um número de sequência e um erro de throughput. Decida o que enviar em seguida e como o consumidor deve tratar repetições.",
+  "trademark": "Amazon Kinesis e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. OpenCert Academy não é afiliada à AWS.",
+  "start": "response",
+  "nodes": {
+    "response": {
+      "prompt": "E-001 teve êxito e E-002 retornou um erro de throughput. O que você envia agora?",
+      "choices": [
+        {"label":"Tentar E-002 novamente com o mesmo ID de evento após o backoff","verdict":"best","explain":"A resposta identifica a entrada que falhou. Mantenha o ID do evento igual entre as tentativas.","next":"duplicate"},
+        {"label":"Reenviar os dois eventos imediatamente","verdict":"avoid","explain":"O evento aceito pode ser entregue de novo e as tentativas imediatas podem aumentar a pressão.","next":"response"}
+      ]
+    },
+    "duplicate": {
+      "prompt": "Um consumidor recebe E-002 duas vezes depois de uma interrupção de rede. Como deve aplicar o efeito?",
+      "choices": [
+        {"label":"Comparar E-002 com o registro durável de processamento","verdict":"best","explain":"Um ID de evento estável permite que o consumidor detecte uma entrega repetida antes de gravar outro resultado."},
+        {"label":"Tratar a segunda entrega como outra leitura do medidor","verdict":"avoid","explain":"A entrega repetida pode ser uma nova tentativa do evento original. Confira o ID antes de aplicá-lo.","next":"duplicate"}
+      ]
+    }
+  }
+}
+```
 
-## Foco do exame
+## Observe os dois caminhos de consumidores durante o pico
 
-- Escolha Kinesis Data Streams, Firehose, MSK ou SQS para a ingestão, com base em latência, reprocessamento e consumidores.
-- Dimensione os streams a partir do throughput e escolha uma boa chave de partição.
-- Escolha o padrão de ingestão: lote, micro-lote, streaming.
-- Proteja a ingestão com IAM, KMS e endpoints de VPC.
-- Projete uma arquitetura de streaming que leve os dados a um data lake e dê suporte a alertas em tempo real.
+Registre os registros do produtor limitados por throttling, a idade dos dados em cada consumidor de alertas e os dados mais antigos que ainda precisam ser arquivados. Uma operação bem-sucedida do produtor não garante que os dois destinos processaram o registro. Entregue uma janela de teste com IDs conhecidos pelo pipeline. Compare os alertas com leituras esperadas fora do intervalo e conte os IDs esperados no destino de arquivo. Reexecute um subconjunto a partir de uma posição salva do consumidor, evitando alertas duplicados. Inclua uma leitura depois da janela de horário do evento e confirme que o aplicativo a trata conforme a política acordada.
 
-## Resumo
+Limite o acesso às operações de produtor e consumidor necessárias. Inclua um estado durável do evento ou uma reconciliação downstream se um destino puder rejeitar um registro depois do sucesso upstream. Defina metas de retenção e recuperação para que a equipe consiga acompanhar o backlog dentro da janela de replay disponível. Registre separadamente o tempo até o alerta, o tempo até o objeto arquivado e os resultados do replay.
 
-- Escolha o padrão de ingestão pela frequência e pelo volume.
-- O Kinesis Data Streams armazena registros ordenados para reprocessamento, com vários consumidores.
-- O Firehose entrega dados de streaming ao S3, ao Redshift e a outros destinos, com transformação e conversão de formato.
-- O MSK oferece Kafka gerenciado. O Flink processa streams.
-- Dimensione os shards a partir de registros por segundo e do tamanho do registro, e use chaves de alta cardinalidade.
-- Proteja os produtores, os consumidores e os endpoints.
+Use um conjunto de treinamento com uma leitura dentro do intervalo, outra acima do limite de alerta e um evento duplicado. Se o teste de limite gerar um alerta e o arquivo contiver dois IDs de evento distintos, confirme que eles correspondem às leituras esperadas. Repita com uma entrada atrasada de propósito. Documente se ela atualiza uma janela calculada anteriormente ou vai para um processo separado de registros atrasados.
+
+:::exam-lens Verifique replay, entrega e capacidade separadamente
+Use um stream retido quando os consumidores precisarem de checkpoints e replay. Use Firehose quando a tarefa for automatizar a entrega a um destino compatível. Dimensione um stream provisionado pela taxa de registros e de bytes por segundo, depois verifique assimetria e picos. Inspecione o resultado de cada entrada em uma gravação em lote.
+:::

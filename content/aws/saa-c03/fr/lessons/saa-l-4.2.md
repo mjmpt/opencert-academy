@@ -1,118 +1,99 @@
 ---
 id: saa-l-4.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.2]
 lang: fr
-title: "Calcul optimisé pour les coûts : options d'achat, Spot, Savings Plans et juste dimensionnement"
-summary: "Comment réduire les coûts de calcul EC2 et de conteneurs en choisissant entre On-Demand, Savings Plans, Reserved Instances et Spot, en dimensionnant avec Compute Optimizer, en utilisant Graviton et le sans serveur, et en planifiant les ressources hors production."
+title: "Calcul optimisé pour les coûts : options d'achat, Spot, Savings Plans et dimensionnement"
+summary: "Choisissez une option d'achat EC2 selon la demande mesurée et distinguez un engagement tarifaire d'une garantie de capacité."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
+    title: "AWS Savings Plans types"
+    checked: 2026-12-23
+    expect: ["compute savings plans", "ec2 instance savings plans", "fargate"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html
+    title: "Using the Savings Plans utilization report"
+    checked: 2026-12-23
+    expect: ["utilization", "commitment"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ce/get-savings-plans-utilization.html
+    title: "AWS CLI reference: get-savings-plans-utilization"
+    checked: 2026-12-23
+    expect: ["--time-period", "usedcommitment"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html
+    title: "Spot Instance interruption notices"
+    checked: 2026-12-23
+    expect: ["two minutes", "hibernation"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html
+    title: "Reserved Instances for Amazon EC2 overview"
+    checked: 2026-12-23
+    expect: ["billing discount", "reserved instances"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+    title: "Amazon EC2 On-Demand Capacity Reservations"
+    checked: 2026-12-23
+    expect: ["availability zone", "capacity reservation"]
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html
+    title: "What is AWS Compute Optimizer?"
+    checked: 2026-12-23
+    expect: ["recommendations", "utilization metrics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Trois charges de calcul apparaissent sur la même facture
+Un éditeur fait tourner un parc Web EC2 toute la semaine, ajoute des travailleurs pendant le lancement de livres et exécute des rendus qui peuvent reprendre depuis un point de contrôle. Son parc de préproduction tourne aussi la nuit alors que personne ne l'utilise. L'équipe finance demande quels coûts peuvent faire l'objet d'un engagement et lesquels peuvent diminuer avec la demande. Le ticket d'exploitation exige la preuve que le trafic de lancement et l'échéance du rendu restent respectés après tout changement.
+:::
 
-Un détaillant en ligne exploite 120 instances EC2, toutes en On-Demand. Les serveurs web de production tournent en continu à environ 15 % de CPU sur de grands types d'instances. Le traitement d'images nocturne s'exécute sur une flotte qui reste inactive 20 heures par jour. Les environnements de développement et de test tournent tout le week-end. Le directeur financier demande à l'équipe d'architecture de réduire les dépenses de calcul d'un tiers ce trimestre sans nuire aux performances du site client.
+## Mesurer la demande de référence avant de changer le mode d'achat
 
-## Ce qu'il faut savoir
+Pour chaque charge, répertoriez l'utilisation par heure et par mois. Séparez le calcul admissible et stable de l'utilisation variable. Examinez les recommandations d'AWS Compute Optimizer et les données CloudWatch pour repérer les ressources surdimensionnées. Vérifiez toujours les métriques et la période d'observation. Une instance dont la moyenne mensuelle est basse peut être correctement dimensionnée si elle sert une pointe récurrente qui ne dure qu'une heure. Pour mesurer la pointe, collectez la latence, le débit et la pression sur les ressources avec le vrai mélange de requêtes. Dimensionnez d'abord la charge pour que l'engagement proposé couvre les ressources que l'équipe prévoit de conserver.
 
-### Options d'achat
+Si le parc de préproduction ne sert que pendant les heures de travail planifiées, examinez les heures de démarrage et d'arrêt automatiques et nommez la personne responsable des exceptions. Arrêter une instance EC2 peut suspendre le coût de calcul de cette instance, mais d'autres ressources, comme les volumes EBS, restent facturées. La préproduction peut encore avoir besoin d'un traitement ou d'un test nocturne. Vérifiez que le calendrier laisse passer ces charges, documentez le fuseau horaire et confirmez que le test critique peut finir à temps. Examinez séparément le stockage orphelin et les autres ressources.
 
-| Option | Engagement | Remise | Idéal pour |
-|---|---|---|---|
-| On-Demand | Aucun | Aucune | Charges à court terme, imprévisibles ou nouvelles |
-| Savings Plans (Compute) | 1 ou 3 ans sur une dépense en $/heure | Importante | Usage régulier sur EC2, Fargate et Lambda, toute famille ou région |
-| Savings Plans (EC2 Instance) | 1 ou 3 ans, une famille d'instances dans une région | Plus élevée | Usage stable d'une famille précise |
-| Reserved Instances (Standard, Convertible) | 1 ou 3 ans pour des attributs précis | Importante | EC2 régulier et certains services gérés tels que RDS |
-| Spot Instances | Aucun | Jusqu'à de fortes remises | Travaux tolérants aux pannes, flexibles et interruptibles |
-| Dedicated Hosts / Instances | Variable | Aucune (supplément) | Besoins de licence ou de conformité |
+| Demande ou contrainte | Option | Vérification |
+|---|---|---|
+| Calcul incertain ou de courte durée | On-Demand | Utilisation horaire réelle et éventuelle apparition d'une base récurrente |
+| Dépense prévisible malgré les changements de famille d'instances ou de région | Compute Savings Plans | Dépenses admissibles et utilisation vis-à-vis de l'engagement horaire |
+| Utilisation stable d'une famille EC2 dans une région | EC2 Instance Savings Plans | Portée des instances correspondantes et effet d'une migration prévue sur la base |
+| Configurations correspondantes avec un engagement EC2 existant | Reserved Instance EC2 adaptée | Attributs de facturation et portée régionale ou zonale |
+| Travailleurs tolérant les interruptions | Instances EC2 Spot | Reprise depuis les points de contrôle et diversité de capacité |
+| Capacité garantie pour des attributs EC2 donnés dans une AZ | On-Demand Capacity Reservation correspondante | Capacité disponible, placement et exigences de reprise |
 
-Les **Savings Plans** s'appliquent automatiquement à l'utilisation correspondante jusqu'au montant horaire engagé. Les **Compute Savings Plans** sont les plus flexibles : ils s'appliquent entre familles d'instances, tailles, systèmes d'exploitation, régions ainsi qu'à Fargate et Lambda. Les **Reserved Instances** sont liées à des attributs d'instance ; les **Convertible** RI peuvent être échangées. Les **Capacity Reservations** garantissent la capacité dans une AZ mais n'offrent aucune remise à elles seules ; combinez-les avec des Savings Plans ou des RI.
+## Distinguer la remise de la réservation de capacité
 
-### Spot Instances
+Compute Savings Plans couvrent une utilisation EC2, Fargate et Lambda admissible dans le cadre d'un engagement de dépense horaire pendant la durée choisie. EC2 Instance Savings Plans sont limités à une famille d'instances et une région sélectionnées. Un plan applique des tarifs réduits lorsque ses conditions correspondent à l'utilisation. Si l'utilisation admissible baisse, la partie inutilisée de l'engagement reste un coût. Commencez le modèle avec la base que l'éditeur prévoit de conserver pendant les heures de faible demande, puis comparez ce qui serait facturé au tarif On-Demand pendant un lancement. Incluez dans la prévision un éventuel changement de famille ou de région.
 
-Spot exploite la capacité EC2 inutilisée avec une forte remise. AWS peut la récupérer moyennant un **préavis d'interruption de deux minutes**. Spot convient aux traitements par lots, compilations CI, rendus, big data et conteneurs sans état. Concevez pour l'interruption : enregistrez des points de reprise, utilisez des **groupes Auto Scaling à instances mixtes** (base On-Demand plus Spot), répartissez sur plusieurs types d'instances et plusieurs AZ, et utilisez la stratégie d'allocation capacity-optimized pour réduire les interruptions.
+Les Savings Plans appliquent des tarifs à l'utilisation admissible. Réservez séparément de la capacité réelle dans une AZ si l'éditeur doit pouvoir lancer une configuration EC2 précise pendant une reprise. Une On-Demand Capacity Reservation est un mécanisme de capacité défini par des attributs d'instance. Une EC2 Zonal Reserved Instance peut inclure une réservation de capacité pour sa portée correspondante. Une Regional Reserved Instance apporte un avantage de facturation sans réserver de capacité dans une AZ spécifique. Avant d'utiliser un mécanisme pour satisfaire l'objectif d'un autre, confirmez les engagements actuels du compte, les exigences de disponibilité et les règles de correspondance des instances.
 
-### Juste dimensionnement
+Dans un calcul d'entraînement, supposons que l'équipe envisage un engagement horaire de 10 unités monétaires et en utilise 9,8 au tarif Savings Plans pendant une heure. L'utilisation atteint 98 %. Ce chiffre n'indique pas la proportion de l'utilisation admissible totale qui a obtenu une remise. La couverture répond à cette autre question. Une forte utilisation de l'engagement peut coexister avec beaucoup d'utilisation admissible facturée au tarif On-Demand. Suivez les deux rapports et conservez les hypothèses par charge avec l'estimation. L'équipe peut choisir une base d'engagement plus faible et accepter volontairement que les pointes ne soient pas couvertes.
 
-**AWS Compute Optimizer** analyse les métriques CloudWatch et recommande de meilleurs types et tailles d'instances pour EC2, les groupes Auto Scaling, EBS, Lambda et ECS sur Fargate. Dimensionnez correctement avant d'acheter des engagements, sinon vous vous engagez sur du gaspillage. Installez l'agent CloudWatch pour collecter les métriques de mémoire et améliorer les recommandations.
+## Consulter l'utilisation sur une période de rapport réelle
 
-### Choix d'architecture qui réduisent les coûts
+Le [guide d'utilisation des Savings Plans](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html) explique le calcul du pourcentage. La [référence AWS CLI sur l'utilisation](https://docs.aws.amazon.com/cli/latest/reference/ce/get-savings-plans-utilization.html) décrit la période et les champs renvoyés. La requête en lecture seule ci-dessous projette les valeurs agrégées d'une période de rapport d'entraînement. Utilisez un compte de rapport des coûts et un profil autorisé pour Cost Explorer. Remplacez les bornes par une période terminée comprise dans l'historique accepté par l'API. La date de début est incluse et celle de fin est exclue.
 
-- Les instances **Graviton** (basées sur Arm) offrent souvent un meilleur rapport prix-performance pour les charges compatibles.
-- **Auto Scaling** adapte la capacité à la demande au lieu de dimensionner pour le pic toute la journée.
-- Les services **sans serveur** tels que Lambda et Fargate facturent l'utilisation réelle ; utiles pour les charges irrégulières ou à faible volume.
-- Les **conteneurs** regroupent davantage de charges de travail par instance.
-- **Planification** : arrêtez les instances de développement et de test en dehors des heures ouvrées avec Instance Scheduler ou des règles EventBridge.
-
-### Visibilité
-
-Utilisez **Cost Explorer** pour visualiser l'utilisation par service, compte et balise, les **recommandations Savings Plans** pour la taille d'engagement, **AWS Budgets** pour les alertes et les **balises d'allocation des coûts** afin que chaque équipe voie ses propres dépenses.
-
-## Comment cela fonctionne en pratique
-
-Le plan du détaillant :
-
-```text
-1. Visibilité : activer les balises d'allocation des coûts (team, env) ; Cost Explorer par balise
-2. Juste dimensionnement : Compute Optimizer -> niveau web m5.2xlarge à 15 % CPU -> m7g.large (Graviton)
-   après tests de charge ; Auto Scaling min 4, max 16, suivi de cible à 50 % CPU
-3. Engagement : après dimensionnement, achat d'un Compute Savings Plan 1 an pour la base stable
-   (environ 70 % de la dépense On-Demand post-dimensionnement)
-4. Spot : flotte de traitement d'images en groupe Auto Scaling à politique d'instances mixtes,
-   OnDemandBaseCapacity 0, Spot sur 6 types d'instances, capacity-optimized ; points de reprise vers S3
-5. Planification : arrêt des instances dev/test à 19 h 00 et démarrage à 07 h 00 en semaine ; éteintes le week-end
-6. Suivi : revue mensuelle des économies dans Cost Explorer ; alerte Budgets à 80 % de l'objectif
+```bash
+aws ce get-savings-plans-utilization \
+  --time-period Start=2026-12-01,End=2026-12-08 \
+  --query 'Total.Utilization.{Used:UsedCommitment,Unused:UnusedCommitment,Percent:UtilizationPercentage}' \
+  --output json
 ```
 
-Un fragment de politique d'instances mixtes pour la flotte de traitement par lots :
+Consignez si les données du compte choisi incluent d'autres équipes et tous les services AWS concernés. Un agrégat peut sembler sain alors que la charge Web a diminué et que la consommation d'un autre service absorbe le reste. Pour cette revue, identifiez ce que l'engagement couvre effectivement et si cette consommation devrait persister. Comparez des périodes successives avec un périmètre de rapport identique. La requête de l'exercice lit les valeurs. Elle ne crée, n'achète ni ne modifie aucun engagement tarifaire.
 
-```text
-"MixedInstancesPolicy": {
-  "InstancesDistribution": {
-    "OnDemandBaseCapacity": 0,
-    "OnDemandPercentageAboveBaseCapacity": 0,
-    "SpotAllocationStrategy": "capacity-optimized"
-  },
-  "LaunchTemplate": {
-    "Overrides": [ {"InstanceType":"c6i.xlarge"}, {"InstanceType":"c6a.xlarge"},
-                   {"InstanceType":"c7g.xlarge"}, {"InstanceType":"m6i.xlarge"} ]
-  }
-}
-```
+## Répéter une interruption Spot et mesurer le coût par résultat
 
-### Calcul approximatif des économies
+Utilisez Spot pour les travaux de rendu qui peuvent s'arrêter puis reprendre. Stockez les points de contrôle dans un stockage durable et vérifiez qu'une instance de remplacement peut les lire. Lorsque la planification le permet, préférez plusieurs types d'instances compatibles et groupes de capacité afin qu'une interruption dans un groupe ne bloque pas toute la file. EC2 envoie normalement un avis deux minutes avant l'arrêt ou la résiliation d'une instance Spot. Si le comportement choisi est l'hibernation, celle-ci commence immédiatement. La stratégie de points de contrôle ne doit donc pas dépendre de la réception d'un avertissement à temps.
 
-Si le niveau web coûte 40 000 USD par mois en On-Demand et que le juste dimensionnement le réduit de moitié à 20 000 USD, un Savings Plan couvrant 70 % de ce montant (14 000 USD) avec une remise d'environ 30 % permet d'économiser environ 4 200 USD supplémentaires. Spot pour la flotte par lots et la planification de dev/test ajoutent d'autres économies. L'ordre compte : dimensionnez d'abord, engagez-vous ensuite, puis optimisez le reste.
+Pour un essai d'entraînement, simulez la perte d'un travailleur à mi-parcours d'un encodage. Vérifiez que le travailleur suivant restaure le dernier point de contrôle et produit le même résultat final que le traitement exécuté sans interruption. Mesurez le travail à refaire et l'attente avant qu'un autre travailleur soit disponible. Un tarif unitaire inférieur reste un mauvais choix si des reprises répétées rendent l'échéance impossible. Conservez une capacité stable adaptée aux requêtes ou travaux qui ne tolèrent pas les interruptions.
 
-### Surveiller les engagements
+Pour migrer vers AWS Graviton, testez l'architecture applicative et les dépendances de compilation avant d'estimer les économies. Pour migrer vers Lambda ou Fargate, comparez le temps réel ou la durée, les ressources, le nombre de requêtes et les besoins en capacité pour une charge identique. Incluez les objectifs de service et les fenêtres de changement. Une estimation de coût est utile si elle peut être comparée à une charge représentative terminée et à sa consommation correspondante.
 
-Les engagements ne font économiser de l'argent que s'ils sont utilisés. Surveillez les rapports d'**utilisation** et de **couverture** des Savings Plans. Une faible utilisation signifie que vous vous êtes trop engagé ; une faible couverture signifie que vous pourriez vous engager davantage. Faites le point chaque trimestre et alignez les nouveaux engagements sur les migrations prévues afin de ne pas vous engager sur des familles d'instances que vous êtes sur le point de quitter.
+:::exam-lens Faire correspondre l'utilisation prévisible, les interruptions et la capacité
+Comparez l'utilisation stable réelle à l'engagement commercial. Utilisez Spot quand le travail peut reprendre et mesurez ce comportement. Si le scénario exige une capacité AWS dans une AZ précise, vérifiez explicitement le mécanisme de garantie de capacité approprié.
+:::
 
-### Coûts des conteneurs et du sans serveur
+## Vérifier les achats selon les dates contractuelles
 
-Pour les conteneurs, **ECS et EKS sur EC2** permettent d'utiliser les Savings Plans, les fournisseurs de capacité Spot et le bin packing pour remplir les instances ; **Fargate** supprime la gestion des instances et prend en charge **Fargate Spot** pour les tâches interruptibles, et les Compute Savings Plans couvrent également Fargate. Pour Lambda, le coût dépend des requêtes, de la durée et de la taille mémoire ; davantage de mémoire peut terminer plus vite et parfois coûter moins cher, ajustez donc avec des mesures réelles. Les fonctions Lambda qui s'exécutent constamment à fort volume peuvent être moins chères en conteneurs. Choisissez le modèle selon le profil d'utilisation : une charge élevée constante favorise les instances avec engagements, une charge irrégulière ou faible favorise le sans serveur.
-
-### Gouvernance qui pérennise les économies
-
-Les économies s'estompent lorsque personne n'en est responsable. Remettez à chaque équipe un rapport mensuel de coûts par balise, définissez des budgets AWS par compte avec alertes aux propriétaires et utilisez les politiques de contrôle des services ou de balisage d'AWS Organizations pour imposer les balises d'allocation des coûts sur les nouvelles ressources. Une courte revue mensuelle des dix plus fortes variations de coûts repère tôt le nouveau gaspillage, comme une flotte de test de charge oubliée ou une instance surdimensionnée lancée pour une démonstration.
-
-## Pièges courants
-
-- **Acheter des Reserved Instances ou des Savings Plans avant de dimensionner correctement.**
-- **Exécuter des charges avec état sensibles aux interruptions sur Spot** sans solution de repli.
-- **Utiliser un seul type d'instance Spot**, ce qui augmente les interruptions.
-- **Laisser les environnements hors production allumés 24/7.**
-- **Ignorer Graviton** pour les charges compatibles.
-- **Absence de balisage**, si bien qu'aucune équipe n'assume ses coûts.
-
-## Points clés de l'examen
-
-- Choisissez entre On-Demand, Savings Plans, Reserved Instances, Spot et les options dédiées pour une charge de travail.
-- Concevez des architectures basées sur Spot qui tolèrent l'interruption.
-- Dimensionnez correctement avec Compute Optimizer et utilisez Auto Scaling.
-- Utilisez le sans serveur, les conteneurs, Graviton et la planification pour réduire les coûts de calcul.
-
-## Résumé
-
-- Dimensionnez correctement d'abord, puis engagez-vous avec des Savings Plans ou des RI pour l'usage régulier.
-- Spot offre de fortes remises pour les charges interruptibles et flexibles.
-- Les Compute Savings Plans offrent la plus grande flexibilité entre services et régions.
-- Planifiez les ressources hors production et utilisez Auto Scaling pour les charges variables.
-- Suivez l'utilisation et la couverture des engagements.
+Notez la date de sortie de l'application actuelle, toute migration prévue et la date à laquelle l'équipe finance compte approuver l'achat. Prévoyez l'utilisation couverte pendant le chevauchement. Recalculez l'utilisation attendue après la disparition de l'ancien environnement afin qu'une pointe temporaire de migration ne motive pas un engagement pluriannuel. Notez les besoins qui nécessitent encore une réservation de capacité même si l'engagement financier change.

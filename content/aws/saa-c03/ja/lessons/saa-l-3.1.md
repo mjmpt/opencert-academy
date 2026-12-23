@@ -1,115 +1,112 @@
 ---
 id: saa-l-3.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.1]
 lang: ja
-title: "高パフォーマンスなブロックおよびファイルストレージ: EBS、インスタンスストア、EFS、FSx"
-summary: "パフォーマンス要件に合わせてブロックおよびファイルストレージを選択します。EBSボリュームタイプ、インスタンスストア、EFSスループットモード、FSxファミリーを解説します。"
+title: "高性能ブロック・ファイルストレージ: EBS、instance store、EFS、FSx"
+summary: "ブロックまたはファイルストレージを選ぶ前に、IOPS、スループット、レイテンシ、共有、障害要件を整理します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-12-23
+    expect: ["80,000", "256,000", "st1", "sc1"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html
+    title: "Amazon EBS General Purpose SSD volumes"
+    checked: 2026-12-23
+    expect: ["125 mib/s", "500 iops per gib"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html
+    title: "Amazon EBS Provisioned IOPS SSD volumes"
+    checked: 2026-12-23
+    expect: ["block express", "april 30, 2025"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "synchronously replicates"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-volumes.html
+    title: "AWS CLI reference: ec2 describe-volumes"
+    checked: 2026-12-23
+    expect: ["volume-id", "throughput"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html
+    title: "Amazon EC2 instance store"
+    checked: 2026-12-23
+    expect: ["instance store", "temporary"]
+  - url: https://docs.aws.amazon.com/efs/latest/ug/performance.html
+    title: "Amazon EFS performance"
+    checked: 2026-12-23
+    expect: ["elastic", "provisioned", "bursting"]
+  - url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html
+    title: "What is Amazon FSx for Windows File Server?"
+    checked: 2026-12-23
+    expect: ["smb", "active directory"]
+  - url: https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html
+    title: "What is Amazon FSx for Lustre?"
+    checked: 2026-12-23
+    expect: ["lustre", "amazon s3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief チームに 4 つの異なるストレージ要望がある
+ある分析企業は EC2 上で PostgreSQL データベースを運用しており、ピーク時に安定したレイテンシを要する小さなランダム書き込みがあります。バッチワーカーは大きなシーケンシャルファイル向けのスループットが必要です。複数 AZ の Linux アプリサーバーは 1 つのレポートディレクトリを同時マウントする必要があります。Windows チームは Active Directory 制御の SMB アクセスを必要としています。購買依頼では 4 つすべてを高速ストレージと呼んでいますが、変更チケットではそれぞれ別の性能・アクセス目標を定義する必要があります。
+:::
 
-あるトレーディング分析企業は、EC2上で非常に安定した超低レイテンシのディスクI/Oを必要とするPostgreSQLデータベースを稼働させています。同社のバッチジョブは大きなログファイルをシーケンシャルに書き込みます。3つのAZにある20台のアプリケーションサーバーにはレポート用の共有ディレクトリが必要であり、WindowsチームはActive Directoryのアクセス許可を備えたSMBファイル共有を必要としています。「高速なディスク」という1つの答えでは4つの要件すべてを満たせないため、それぞれに適したストレージタイプを選択する必要があります。
+## 性能単位と共有モデルを定義する
 
-## 押さえておくべきこと
+IOPS は毎秒の操作数、スループットは毎秒のバイト数、レイテンシは 1 操作の所要時間を測ります。アプリが平均 16 KiB の操作を毎秒 18,000 回発行する場合、帯域幅は単純計算で約 281 MiB/s です。いずれか一方の上限に当たると完了操作数が期待を下回るため両方の数値を確認します。リクエストサイズが変われば同じ操作数でも転送量は変わります。読み書き比率、キュー深度、パーセンタイルレイテンシを測定してください。
 
-### 選択を左右する特性
+ブロックデバイスは OS にボリュームを提示し、ファイルサービスは NFS や SMB などのプロトコルで共有パスを公開します。別マシンのプロセスが 1 ディレクトリへ同時読み書きする必要があるか判断してください。ブロックボリュームのアタッチだけでは共有ファイルセマンティクスは生まれません。共有ブロック対応クラスタでも適切な協調制御が必要です。
 
-ストレージのパフォーマンスにはいくつかの側面があります。**IOPS**（1秒あたりの操作数、データベースなどの小さなランダム読み書きに重要）、**スループット**（MB/s、ログや分析などの大きなシーケンシャル転送に重要）、**レイテンシ**（1回の操作あたりの時間）、そして **スケーラビリティ**（どこまで大きくできるか、何台のクライアントが使えるか）です。アクセスタイプも重要であり、ブロック（単一ホスト、生のボリューム）、ファイル（共有、POSIXまたはSMBセマンティクス）、オブジェクト（HTTP、次のレッスンで解説）に分かれます。
-
-### Amazon EBS
-
-単一AZのEBSボリュームは同じAZ内でレプリケートします。サポート対象のgp3およびio2 Multi-AZボリュームはスタンバイAZに同期レプリケーションします。読み書きには先にフェイルオーバーが必要です。
-
-| タイプ | 媒体 | 強み | 用途 |
-|---|---|---|---|
-| gp3 | SSD | ベースライン3,000 IOPSおよび125 MiB/s、サイズとは独立してIOPSとスループットを設定可能。 最大80,000 IOPSと2,000 MiB/s。リージョンの容量とプロビジョニング要件に従います。Outpostsには別の上限があります。 | ほとんどのワークロードのデフォルト、ブートボリューム |
-| gp2 | SSD | IOPSがサイズに連動（バーストクレジット）、旧世代 | レガシー、gp3へ移行推奨 |
-| io2 Block Express | SSD | 設定に応じて対応するNitroインスタンスで最大256,000 IOPSと4,000 MiB/s | 持続的なIOPSを必要とする重要データベース |
-| io1 | SSD | プロビジョンドIOPS、旧世代 | レガシー |
-| st1 | HDD | 低コストのスループット最適化 | ビッグデータ、ログ処理、シーケンシャル処理 |
-| sc1 | HDD | 最も低コストなコールドHDD | 低頻度アクセス、大容量シーケンシャル処理 |
-
-基本ルールとして、gp3の上限IOPSを超える要件やマルチアタッチが必要な場合を除きgp3を選び、必要な場合はio2を選びます。ストリーミング型のシーケンシャルワークロードにはst1、コールドデータのみの場合はsc1を選択します。HDDボリュームはブートボリュームにできません。パフォーマンスは **インスタンス** によっても制限されます。EC2インスタンスには独自のEBS帯域幅とIOPS上限があるため、小さなインスタンスに高速なボリュームを付けても性能を活かせません。**EBS最適化** インスタンスは専用帯域幅を提供します。稼働中のボリュームに対してボリュームタイプ、サイズ、IOPSを変更できます（Elastic Volumes）。io1およびio2の **マルチアタッチ** を使用すると、同じAZ内の複数のNitroインスタンスがクラスター化アプリケーション向けに1つのボリュームを共有できます。スナップショットは増分であり、**高速スナップショット復元（Fast Snapshot Restore）** によりスナップショットからボリュームを作成する際の初回アクセスレイテンシを排除できます。
-
-### EC2インスタンスストア
-
-インスタンスストアはホストに物理的に接続されたディスクです。追加料金なしで非常に高いIOPSとスループットを提供しますが（ストレージ最適化インスタンス上のNVMe SSD）、データは **エフェメラル（一時的）** であり、インスタンスの停止、休止、またはハードウェア障害時に失われます。キャッシュ、バッファ、スクラッチ領域、およびアプリケーション側でノード損失を許容できるCassandraやKafkaなどのレプリケーションデータストアに使用します。重要なデータの唯一のコピーとしては決して使用しないでください。
-
-### Amazon EFS
-
-Amazon EFSはLinux向けのマネージドで伸縮自在なNFSファイルシステムであり、複数のAZにまたがる数千のクライアントから共有できます。容量は自動的に拡張および縮小します。主な選択肢は次のとおりです。
-
-- **スループットモード**: **Elastic**（ワークロードに応じてスループットを自動スケーリング、スパイクがあるパターンや予測不可能なパターンでの推奨デフォルト）、**Provisioned**（保存サイズとは独立してスループットを設定）、**Bursting**（保存データサイズに応じてスループットがスケール）。
-- **パフォーマンスモード**: 汎用（最低レイテンシ、推奨）および、旧構成での高度に並列化されたワークロード向けのMax I/O。
-- **ストレージクラス**: Standard、Standard-IA、Archive、およびOne Zoneバリアントがあり、ライフサイクル管理でコールドファイルを移動できます。
-- 各AZのマウントターゲットとセキュリティグループを使用し、`efs` マウントヘルパーでTLS経由にてマウントします。
-
-EFSはEC2、ECSやEKS上のコンテナ、Lambdaと連携します。1回の操作あたりのレイテンシがEBSより高いため、EFS上にデータベースエンジンを配置するのは通常誤った選択です。
-
-### Amazon FSx
-
-FSxは一般的なテクノロジをベースに構築されたフルマネージドファイルシステムを提供します。
-
-| サービス | プロトコルと機能 | 選択する場面 |
+| ワークロード | 候補 | テストすべき内容 |
 |---|---|---|
-| FSx for Windows File Server | SMB、Active Directory、DFS、Windows ACL、Multi-AZ | Windowsアプリケーション、ユーザー共有、SQL Server共有ストレージ |
-| FSx for Lustre | 並列ファイルシステム、サブミリ秒レイテンシ、数百GB/sのスループット、S3との連携 | HPC、機械学習、メディアレンダリング |
-| FSx for NetApp ONTAP | NFS、SMB、iSCSI、スナップショット、クローニング、階層化 | NetAppワークロードの移行、マルチプロトコル |
-| FSx for OpenZFS | NFS、スナップショット、クローニング、低レイテンシ | ZFSまたはLinuxファイルサーバーの移行 |
+| EC2 ブートディスクや汎用ブロック | EBS gp3 | ボリュームとインスタンスの IOPS・スループット上限 |
+| 厳しいレイテンシ要件の持続的トランザクション I/O | 対応インスタンス上の EBS io2 Block Express | テスト時キュー深度での書き込みレイテンシとスループット |
+| EBS 上の大容量シーケンシャルファイル | 適合する場合 EBS st1 | バースト残量を含む実行全体の性能 |
+| 再生成可能な一時スクラッチデータ | EC2 instance store | 再構築時間とワーカー消失時の動作 |
+| AZ を跨ぐ Linux レポートディレクトリ同時アクセス | Regional Amazon EFS | NFS マウント、操作レイテンシ、スループットモード |
+| ディレクトリ ID で共有する Windows ユーザー | Amazon FSx for Windows File Server | SMB パス、Active Directory 権限、必要可用性 |
+| Lustre インターフェースと S3 統合の分散計算 | Amazon FSx for Lustre | 並列処理時のスループットと出力の永続化方法 |
 
-### 選択基準
+## EBS 構成を実際のインスタンス上限と比較する
 
-| 要件 | 選択 |
-|---|---|
-| ブートボリューム、一般的なデータベース | EBS gp3 |
-| 最高の持続的IOPS、ミッションクリティカルなデータベース | EBS io2 |
-| 低コストでの大規模シーケンシャルスループット | EBS st1 |
-| 一時的な超高速スクラッチ領域 | インスタンスストア |
-| AZをまたぐ共有Linuxファイルシステム | EFS |
-| AD連携付きWindows SMB | FSx for Windows File Server |
-| S3と連携したHPCスクラッチ領域 | FSx for Lustre |
-| NetAppからのNFS、SMB、iSCSI混在環境 | FSx for ONTAP |
+[EBS gp3 リファレンス](https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html) はベースライン 3,000 IOPS・125 MiB/s を示しています。現在の AWS リージョン上限は十分なボリュームサイズと必要比率を満たせば最大 80,000 IOPS・2,000 MiB/s に達します。AWS Outposts は別上限です。プロビジョニング性能の引き上げは論理ディスク拡張とは別操作です。たとえば 500 IOPS/GiB の比率では、80,000 IOPS の上限には最低 160 GiB の容量が必要です。
 
-## 実際の仕組み
+AWS は以前のボリュームを含むすべての io2 ボリュームが Block Express アーキテクチャを使うと説明しています。対応 Nitro ベースインスタンスでは条件を満たせば最大 256,000 IOPS・4,000 MiB/s をサポートできます。[EBS ボリュームタイプ表](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) では gp2 や io1 の上限も区別されます。設計ではインスタンスの帯域幅と IOPS 上限を使ってください。ボリューム側だけ増やしても小さいインスタンスの EBS 上限は超えられません。
 
-分析企業の要件への対応は次のとおりです。
+シングル AZ ボリュームは自 AZ 内に冗長保存されます。対応構成では gp3 および io2 Multi-AZ ボリュームが別スタンバイ AZ へ同期複製できます。スタンバイレプリカはフェイルオーバーまで読み書き不可です。スタンバイ AZ でのアプリとインスタンス復旧手順を事前リハーサルし、AZ 間コピーの書き込みレイテンシも計測してください。
 
-1. PostgreSQLのデータはワーキングセットに合わせてサイズ設定し、20,000のプロビジョンドIOPSを持つio2ボリュームに配置します。その数値を上回るEBS上限を持つEBS最適化インスタンスを使用します。WALは別のgp3ボリュームに配置します。
-2. 書き込みが大きくシーケンシャルであるため、バッチログはバッチインスタンスにアタッチされたst1ボリュームに配置します。
-3. Elasticスループットと3つのAZにマウントターゲットを持つEFSファイルシステムを作成し、共有レポート用に20台のサーバーすべてにマウントします。
-4. SMB共有向けに、同社のActive Directoryに参加させたFSx for Windows File ServerのMulti-AZファイルシステムを作成します。
-5. 一時的なクエリ結果にはキャッシュノード上のインスタンスストアを使用し、障害時はデータベースから再構築します。
+## テストで使う EBS 構成を調べる
+
+[AWS CLI describe-volumes 例](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-volumes.html#examples) にならい、ボリューム ID を直接指定してプロビジョニング済み IOPS、スループット、接続 AZ を読み取り専用で確認します。例示 ID とリージョンをサンドボックスリソースへ置き換えてください。
 
 ```bash
-aws ec2 create-volume --availability-zone eu-west-1a --volume-type io2 --size 500 --iops 20000 --encrypted
-aws ec2 modify-volume --volume-id vol-0abc1234 --volume-type gp3 --iops 6000 --throughput 250
-sudo mount -t efs -o tls fs-0123456789abcdef0:/ /mnt/reports
+aws ec2 describe-volumes --region eu-west-1 \
+  --volume-ids vol-0123456789abcdef0 \
+  --query 'Volumes[0].{Type:VolumeType,SizeGiB:Size,IOPS:Iops,ThroughputMiBs:Throughput,AZ:AvailabilityZone}' \
+  --output json
 ```
 
-アプリケーションのブロックサイズとキュー深度に一致する `fio` などのツールでベンチマークを行い、CloudWatchメトリクス `VolumeQueueLength` および `BurstBalance`（gp2およびHDD）を監視して飽和状態を確認します。
+このシミュレーション gp3 構成は、必要量に対して意図的に不足させた例です。アプリが 18,000 IOPS と約 281 MiB/s を求める場合、両方のプロビジョニング値を上回っています。
 
-## よくある落とし穴
+```json
+{"Type": "gp3", "SizeGiB": 256, "IOPS": 12000, "ThroughputMiBs": 250, "AZ": "eu-west-1a"}
+```
 
-- **インスタンスが提供できないIOPSを購入すること。** インスタンスのEBS上限を確認してください。
-- **トランザクションデータベースにEFSを使用すること。** 1操作あたりのレイテンシが高すぎます。
-- **重要なデータをインスタンスストアに置くこと。** インスタンスとともに消失します。
-- **ランダムI/OにHDDを使用すること。** st1とsc1はシーケンシャルスループット向けに設計されています。
-- **習慣でgp2を使い続けること。** 通常はgp3の方が低コストで予測可能性が高いです。
-- **単一AZの前提で考えること。** 単一AZのEBSボリュームは同じAZ内でレプリケートします。サポート対象のgp3およびio2 Multi-AZボリュームはスタンバイAZに同期レプリケーションします。読み書きには先にフェイルオーバーが必要です。 複数AZからの同時ファイルアクセスにはEFSやFSxを検討します。
+io2 に課金する前に、適切にサイジングした gp3 と io2 を同じ代表テストで比較してください。使い捨てボリュームに実負荷の読み書き比率を流して、パーセンタイルレイテンシ、操作数、帯域幅、EC2 インスタンスタイプを記録します。他ボリュームも同時に動かしてインスタンスレベルの競合を確認してください。
 
-## 試験のポイント
+大きなブロックを流すバッチ処理では、最高 1 分間ではなく入力全体の持続スループットを記録します。1,024 GiB を 1 時間で読むだけでも平均約 291 MiB/s のディスク帯域が必要です。読み書きが同じ経路を共有するなら書き込み分を加え、アプリ処理時間も残してください。キャッシュウォーム後と低速ストレージ特性が表れる大規模データの両方で比較します。
 
-- IOPS、スループット、レイテンシ、コスト要件からEBSボリュームタイプを選択します。
-- インスタンスストア、EFS、FSx for Windows、FSx for Lustreが適する場面を特定します。
-- EBSが単一AZに紐づく制約とインスタンスのパフォーマンス上限を理解します。
-- スパイクのあるワークロード向けのEFSスループットモード（Elastic）を選択します。
-- 将来のニーズに合わせてスケールできるストレージを見極めます。
+## ファイルパスと障害動作を検証する
 
-## まとめ
+Linux レポートディレクトリでは、クライアントがいる各 AZ に Regional Amazon EFS マウントターゲットを配置します。変動負荷で需要に追従させたいなら Elastic スループットを選び、運用モデルに合うなら Provisioned や Bursting も評価してください。2 つの別サブネットからマウントし、アプリ ID で読み書きできることを確認します。Windows と Active Directory 認証なら FSx for Windows File Server で SMB アクセスをテストしてください。
 
-- gp3はデフォルトのSSD、io2は持続的な高IOPS向け、st1とsc1はシーケンシャルおよびコールドデータ向けです。
-- インスタンスストアは高速ですがエフェメラル（一時的）です。
-- EFSは共有型の伸縮自在なNFSシステムです。FSxはWindows、Lustre、ONTAP、OpenZFSのニーズに対応します。
-- インスタンスの上限がEBSパフォーマンスの上限を決めます。
-- 複数AZからの同時ファイルアクセスにはEFSやFSxを検討します。
-- アクセスパターンに合わせてストレージを選び、実測してください。
+レポートを開く時間と内容を読む時間の両方を記録します。大きなファイル転送はスループットを測りますが、多数の小ファイル一覧・オープンはメタデータ操作にも負荷をかけます。
+
+instance store はホスト接続の一時ブロックデバイスです。永続入力から再構築できるスクラッチ領域には適しますが、途中状態が必要な場合にジョブ末尾の予定コピーだけでは不十分です。永続ストレージへのアプリチェックポイントを使って再起動をリハーサルしてください。S3 連携の高速並列ファイルシステムが必要なら FSx for Lustre を想定クライアント数で評価します。
+
+:::exam-lens I/O 要件とアクセス要件をストレージタイプに一致させる
+ボリュームとインスタンスの両方で IOPS、スループット、レイテンシを個別に確認します。ブロックデバイスにはブロックストレージ、共有ファイルへの同時アクセスには EFS や適切な FSx サービスを選んでください。AZ レジリエンスは同時アクセスやポイントインタイムリカバリとは別に検証します。
+:::

@@ -1,100 +1,108 @@
 ---
 id: saa-l-3.4b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.4]
 lang: zh-hant
-title: "邊緣與混合式網路：CloudFront、Global Accelerator、負載平衡器選擇、VPN 與 Direct Connect"
-summary: "選擇邊緣服務、負載平衡器與混合式連線方案，以降低延遲並擴展網路存取。"
+title: "邊緣與混合式網路：CloudFront、Global Accelerator、負載平衡器、VPN 與 Direct Connect"
+summary: "分別選擇邊緣與混合式網路路徑，並驗證流量、就緒狀態與各路徑的容錯移轉。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+    title: "What is Amazon CloudFront?"
+    checked: 2026-12-23
+    expect: ["edge location", "origin"]
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+    title: "What is AWS Global Accelerator?"
+    checked: 2026-12-23
+    expect: ["static ip", "anycast"]
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-traffic-dial.html
+    title: "Use traffic dials to adjust traffic flow to Regions"
+    checked: 2026-12-23
+    expect: ["traffic dial", "new connections"]
+  - url: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html
+    title: "Tunnel options for AWS Site-to-Site VPN"
+    checked: 2026-12-23
+    expect: ["1.25 gbps", "5 gbps", "transit gateway"]
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html
+    title: "AWS Direct Connect Resiliency Toolkit"
+    checked: 2026-12-23
+    expect: ["maximum resiliency", "failover test"]
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/monitoring-cloudwatch.html
+    title: "Monitor AWS Direct Connect with CloudWatch"
+    checked: 2026-12-23
+    expect: ["connectionstate", "connectionbpsingress"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/directconnect/describe-connections.html
+    title: "AWS CLI reference: directconnect describe-connections"
+    checked: 2026-12-23
+    expect: ["connectionstate", "bandwidth"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+    title: "AWS PrivateLink concepts"
+    checked: 2026-12-23
+    expect: ["endpoint network interfaces", "endpoint policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 三種流量路徑有三種不同的期限
+一家零件供應商在全球發布網頁型錄，提供經銷商使用的 TCP 整合服務，並每天將五個十進位 TB 的倉儲記錄傳送到 AWS。客戶需要快速下載圖片。經銷商會將固定入口位址加入允許清單，並希望在某個 Region 故障時重新連線。倉儲團隊要求即使發生連線事故，資料仍須在早晨處理時段前送達。
+:::
 
-一家多人遊戲工作室將伺服器託管於法蘭克福與維吉尼亞。亞洲玩家在公網際網路上會遇到 250 毫秒的延遲與偶發的封包遺失。工作室的行銷網站混合了靜態與動態內容，並從單一區域提供服務。此外，工作室的辦公室還需要一條穩定、快速且私密的連線至其 AWS VPC，以便每天傳輸數 TB 的建置成品。您必須挑選合適的邊緣服務、負載平衡器與混合式連線選項。
+## 根據通訊協定與入口選擇邊緣服務
 
-## 核心知識
-
-### Amazon CloudFront
-
-CloudFront 是擁有數百個邊緣節點的內容傳遞網路。它會快取 HTTP 與 HTTPS 內容，並透過在鄰近處終止檢視者連線以及使用 AWS 網路前往來源端，來加速動態請求。請將它用於網站、API、影片串流、軟體下載與 S3 靜態內容。功能包括：快取原則與來源請求原則、TTL、失效（invalidations）、簽章 URL 與 Cookie、欄位層級加密、用於容錯移轉的來源群組、WebSocket 支援、Lambda@Edge 與 CloudFront Functions、WAF 與 Shield 整合，以及用於 S3 的來源存取控制（OAC）。這是降低 HTTP 延遲與減輕來源端負載的理想方案。
-
-### AWS Global Accelerator
-
-Global Accelerator 提供兩個靜態 **Anycast** IP 位址作為您應用程式的前端。流量會在最近的邊緣節點進入 AWS 全球網路，並經由骨幹網路傳輸至健康的端點：位於一個或多個區域中的 ALB、NLB、EC2 執行個體或彈性 IP。它支援 TCP 與 UDP，因此適合遊戲、VoIP 與 IoT。健康檢查與**流量撥號（traffic dials）**可在數秒內於區域之間轉移流量，不會有 DNS 快取延遲。它能改善非 HTTP 流量以及需要靜態 IP 的 HTTP 流量的效能與快速容錯移轉。
-
-| 需求 | CloudFront | Global Accelerator |
+| 需求 | 選項 | 驗證內容 |
 |---|---|---|
-| 快取靜態與動態 HTTP 內容 | 是 | 無快取 |
-| 通訊協定 | HTTP、HTTPS、WebSocket | TCP、UDP |
-| 靜態 Anycast IP | 否（DNS 名稱） | 是，兩個 |
-| 無 DNS TTL 限制的快速區域容錯移轉 | 來源群組 | 是，內建支援 |
-| 典型用途 | 網站、媒體、API | 遊戲、VoIP、非 HTTP、靜態 IP 允許清單 |
+| 將可重複使用的 HTTP 物件送到靠近檢視者的位置 | Amazon CloudFront | Cache 行為、origin 請求與客戶端回應時間 |
+| 為支援的應用程式提供固定的全球 IP 位址 | AWS Global Accelerator | 入口位址、endpoint 就緒狀態，以及容錯移轉後的新連線成功情形 |
+| 在單一 Region 內依主機名稱或路徑轉送 HTTP 請求 | Application Load Balancer | 每個路徑的 listener 規則與 target 健康狀態 |
+| 將 TCP 流量送到 Regional target，並滿足固定位址需求 | Network Load Balancer | Listener 通訊協定、位址與實際客戶端連線 |
+| 將一項私有服務提供給另一個 VPC | 合適的 AWS PrivateLink endpoint | DNS 解析、適用時的 endpoint policy，以及允許的服務請求 |
 
-### 選擇負載平衡器
+CloudFront 會在靠近檢視者的位置快取符合條件的 HTTP 回應。URL 中帶有版本的產品圖片可以使用較長的快取期限。已登入使用者的訂單狀態回應則需要合適的行為與授權。請分別量測 cache hit 與 origin 負載；單一快取物件延遲低，不代表未快取請求的表現也相同。如果應用程式需要將 HTTP 流量路由到多個 target group，可在 edge 後方使用 ALB。
 
-對於行銷網站的後端，採用路徑型路由的 ALB 是正確選擇。對於需要靜態 IP 的遊戲伺服器 UDP 與 TCP 流量，請使用 NLB，並可選擇置於 Global Accelerator 之後。Gateway Load Balancer 適合檢查設備。面向網際網路的負載平衡器請置於公有子網路，內部使用的則置於私有子網路。請啟用多個可用區域、在適當情況下啟用跨區域負載平衡，並使用 ACM 憑證進行 TLS 卸載。使用加權目標群組進行藍綠部署與金絲雀發布。
+Global Accelerator 標準加速器提供靜態 anycast 入口位址。AWS 網路會依據 endpoint 健康狀態、客戶端位置與加速器設定，將相關流量導向 Regional endpoint。這可以符合經銷商對 TCP 固定全球位址的需求，但不會快取 HTTP 回應。請從具代表性的經銷商網路測試靜態位址與新的客戶端連線。若 endpoint 無法使用，長時間存在的 TCP 連線仍可能需要重新建立。量測時間時應納入客戶端重新連線行為。
 
-### Site-to-Site VPN
+Traffic dial 控制原本會被路由到某個 Regional endpoint group 的流量百分比，不是整個加速器收到的所有請求百分比。團隊變更設定後，該設定會套用到新連線，既有連線不會被終止並移往其他位置。在沙盒中比較新連線的去向與既有連線持續運作的位置。確認 endpoint 健康狀態與應用程式路徑一致。調整 traffic dial 無法修正不支援所需應用程式通訊協定的 endpoint。
 
-AWS Site-to-Site VPN 會透過網際網路在您的網路與虛擬私有閘道或 Transit Gateway 之間建立 IPsec 通道。每個連線在不同可用區域中都有兩個通道以實現備援。它設定快速且成本低廉。每個通道的輸送量受限（標準通道最高約 1.25 Gbps），且連線品質取決於網際網路。搭配 Transit Gateway 時，**等價多路徑（ECMP）**可彙總多個通道以獲得更高頻寬。路由使用 BGP（動態）或靜態路由。**加速 VPN（Accelerated VPN）**會透過 Global Accelerator 邊緣節點傳送通道流量以獲得更佳效能。**AWS Client VPN** 則是面向個別使用者的受管 VPN。 連接到 Transit Gateway 或 AWS Cloud WAN 的受支援 Large Bandwidth Tunnel 最高可達 5 Gbps。請測量連線實際輸送量。
+## 以可用輸送量估算混合式連線
 
-### AWS Direct Connect
+每天傳輸五個十進位 TB，若平均分布於 24 小時，僅 payload 平均約為 463 Mbps。若只能在六小時時段傳輸，未計入額外負載前平均約需 1.85 Gbps。第二個數字才是倉儲期限相關的最低需求。請觀察來源磁碟、通訊協定負載與重試情形。同一條連線可能還有其他應用程式在相同時段使用部分頻寬。要為中斷後的追趕傳輸預留容量，並使用實際資料集測試備援容量。
 
-Direct Connect 提供從您的站點（或合作夥伴據點）到 AWS 的專用私有網路連線，具備穩定的延遲與頻寬：專用連線提供 1、10 或 100 Gbps（及部分地區提供的更高速率），以及合作夥伴提供的較低速率託管連線。它使用虛擬介面：
+依延遲與容量需求，AWS Site-to-Site VPN 可作為備援或主要路徑。每個連線包含兩條 tunnel。請分別測試，若需求包含承受內部部署設備故障，也要確認設備或連線彼此獨立。[AWS VPN tunnel 指南](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html) 說明標準 tunnel 最高可達 1.25 Gbps；符合條件且連接至 Transit Gateway 或 Cloud WAN 的 Large Bandwidth Tunnel 最高可達 5 Gbps。公開的最高值與實際可用輸送率可能不同。附件拓撲、可用頻寬與路由政策會決定哪種備援設計能滿足六小時期限。
 
-- **Private VIF**：透過虛擬私有閘道或 Direct Connect 閘道連線至 VPC。
-- **Transit VIF**：透過 Direct Connect 閘道連線至 Transit Gateway。
-- **Public VIF**：連線至具有公有 IP 的 AWS 公有服務（例如 S3）。
+AWS Direct Connect 可依工作負載提供容量合適的專用連線。使用 [Resiliency Toolkit](https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html) 比較連線備援模型並演練容錯移轉。若兩條線路共用地點、設備或業者路徑，仍可能一起故障。檢查實體路徑、虛擬介面與路由狀態，再從倉儲客戶端測試備援路由。若以 Direct Connect 取代網際網路 VPN 作為一般資料路徑，請另外確認組織對流量保護的要求，不能只看實體容量。
 
-**Direct Connect 閘道**可跨多個區域連接 VPC。Direct Connect **預設未加密**。若需加密，請在其上執行 VPN，或在支援的專用連線上使用 MACsec。為確保韌性，AWS 建議在不同地點建立備援連線，並使用 VPN 作為備份。新建連線的前置時間可能需要數週。
+## 在變更時段檢查連線中繼資料
 
-| 選項 | 設定時間 | 頻寬 | 穩定性 | 加密 |
-|---|---|---|---|---|
-| Site-to-Site VPN | 數分鐘至數小時 | 標準通道最高 1.25 Gbps，受支援的 Large Bandwidth Tunnel 最高 5 Gbps | 變動（網際網路） | IPsec |
-| Direct Connect | 數週 | 每個連線 1 至 100 Gbps | 穩定 | 選用（MACsec 或 VPN） |
-| 透過 Direct Connect 的 VPN | 數週 | 受個別通道上限限制 | 穩定 | IPsec |
-
-### AWS PrivateLink 與端點
-
-PrivateLink 透過介面端點從 VPC 提供對 AWS 服務、您自己的服務與 SaaS 的私有存取，流量不會經過網際網路，且除了端點之外無須變更路由表。在提供者 VPC 中搭配 NLB（或 GWLB）作為服務前端。
-
-## 實務運作方式
-
-針對遊戲工作室的設計：
-
-1. 建立一個具有兩個接聽程式（UDP 7777 與 TCP 443）的 Global Accelerator，在法蘭克福與維吉尼亞設定指向 NLB 的端點群組，並將兩者的流量撥號皆設為 100%。玩家使用這兩個靜態 IP。
-2. 將 CloudFront 置於行銷網站前端，搭配用於靜態資產的 S3 來源與用於動態頁面的 ALB 來源。新增 WAF Web ACL。
-3. 針對辦公室，在鄰近據點訂購一條 10 Gbps 的 Direct Connect 專用連線，並建立 Transit VIF 連接至與 Transit Gateway 關聯的 Direct Connect 閘道。
-4. 建立一條連線至相同 Transit Gateway 的 Site-to-Site VPN 作為搭配 BGP 的備份路徑，並在 Direct Connect 路徑上設定較高的本機偏好設定（local preference）。
-5. 在 CloudWatch 中監控 `ConnectionState` 與通道狀態。
+[AWS CLI describe-connections 參考](https://docs.aws.amazon.com/cli/latest/reference/directconnect/describe-connections.html) 說明每個連線回傳的狀態、連接埠頻寬與地點。以下唯讀命令選取一個沙盒連線。請替換示意 ID，並使用該連線所屬的 Region。
 
 ```bash
-aws globalaccelerator create-accelerator --name game-accel --ip-address-type IPV4 --enabled
-aws ec2 create-vpn-connection --type ipsec.1 --customer-gateway-id cgw-0abc --transit-gateway-id tgw-0abc
+aws directconnect describe-connections --region eu-west-1 \
+  --connection-id dxcon-01234567 \
+  --query 'connections[].{Id:connectionId,State:connectionState,PortBandwidth:bandwidth,Location:location}' \
+  --output json
 ```
 
-估算傳輸量：每天 5 TB 等於 40 x 10^12 位元，除以 86,400 秒，約為持續 460 Mbps。單一條 1 Gbps Direct Connect 連結在平均值上雖已足夠，但幾乎沒有餘裕，因此請使用 10 Gbps。
+以下模擬投影顯示連線狀態與名目連接埠頻寬。地點是示意代碼。結果不會回報倉儲傳輸的可用頻寬，也不會顯示虛擬介面的狀態。
 
-## 常見誤區
+```json
+[
+  {"Id":"dxcon-01234567","State":"available","PortBandwidth":"10Gbps","Location":"example-dx-site"}
+]
+```
 
-- **對 UDP 遊戲流量使用 CloudFront。** 它僅處理 HTTP 與 HTTPS。請使用 Global Accelerator 與 NLB。
-- **假設 Direct Connect 已加密。** 如有需要，請加上 MACsec 或 VPN。
-- **單一 Direct Connect 連結。** 請在不同地點建立備援，並搭配 VPN 備份。
-- **依賴 DNS 容錯移轉進行快速切換。** 解析器會進行快取。Global Accelerator 可直接切換而無須等待。
-- **對數 Gbps 的穩定輸送量使用 VPN。** 請使用 Direct Connect，或最多透過 ECMP 跨多個通道彙總。
-- **忘記設定 BGP 路由偏好。** 兩條路徑會通告相同的前綴，因此流量可能會走錯路徑。
+在核准的容錯移轉演練前比較兩條線路。就實體路徑而言，CloudWatch `ConnectionState` 指標為 1 代表連線正常，為 0 代表連線中斷。檢查虛擬介面健康狀態，以及內部部署路由器對 AWS 目的地送出與接收的 BGP 路由。接著傳送已知大小的倉儲記錄資料集，量測位元組數、耗時與完成驗證結果。在備援路徑重跑相同傳輸，或量測有代表性的樣本來估算追趕時間。記錄選用的路由，以及應用程式恢復可用的時間。
 
-## 考試重點
+假設備援路由在兩分鐘後可用，但實際只有 700 Mbps。以此速率傳送完整的每日資料量將超過 15 小時。快速重新連線可能符合短時間的網路可用性目標，仍會錯過倉儲早晨期限。請測試先傳送關鍵記錄，再於容量允許時傳送其餘資料的備援方式。持續性計畫應分別記錄每組資料經驗證的完成時間。
 
-- 依據通訊協定、快取與靜態 IP 需求選擇 CloudFront 或 Global Accelerator。
-- 針對第 7 層路由、第 4 層與靜態 IP 選擇合適的負載平衡器。
-- 依據速度、成本、設定時間與加密需求，選擇 VPN、Direct Connect 或兩者併用。
-- 使用 PrivateLink 進行私有服務存取。
-- 設計能隨著使用者與頻寬成長而擴展的架構。
+## 不需要廣泛路由時使用私有服務存取
 
-## 總結
+如果另一個 VPC 的工作負載只需要經銷商驗證服務，可透過適當的 PrivateLink 設定提供 interface endpoint，讓它存取服務而不開放完整的 VPC-to-VPC 連線。在所需子網路中配置 endpoint network interface，並檢查每個網路中應用程式會解析到的 DNS 名稱。確認誰能使用 endpoint，以及服務如何識別允許的呼叫端。私有 endpoint 的成功回應應能和經由 Transit Gateway attachment 等廣泛連線的回應區分。
 
-- CloudFront 從邊緣節點快取並加速 HTTP 內容。
-- Global Accelerator 為 TCP 與 UDP 提供靜態 Anycast IP 與快速容錯移轉。
-- ALB 用於第 7 層，NLB 用於第 4 層與靜態 IP，GWLB 用於檢查設備。
-- Site-to-Site VPN 快速且已加密。Direct Connect 私密且穩定，但預設未加密。
-- 將 Direct Connect 與 VPN 結合使用以作為備份或加密。
-- PrivateLink 可私密公開服務，而不必建立整個網路的連線。
+邊緣與倉儲路徑可以各自故障。模擬 endpoint 無法使用，確認新的經銷商連線可抵達復原 Region，並將時間與合作夥伴要求比較。在混合式連線演練中，以預期流量量測備援傳輸。結案時記錄觀察到的應用程式行為，並分別量測路由、重新連線與傳輸時間。
+
+:::exam-lens 找出每條路徑的瓶頸
+CloudFront 快取 HTTP 內容。Global Accelerator 提供靜態入口點，並將新連線導向區域 endpoint。Site-to-Site VPN 與 Direct Connect 連接網路，PrivateLink 則提供對指定服務的存取。依賴備援連線滿足期限前，先驗證實際輸送量與路徑多樣性。
+:::

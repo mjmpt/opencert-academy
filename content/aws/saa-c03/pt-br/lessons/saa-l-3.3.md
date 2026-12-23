@@ -1,105 +1,100 @@
 ---
 id: saa-l-3.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.3]
 lang: pt-br
-title: "Escolha de bancos de dados de alto desempenho: motores, relacional versus não relacional e opções específicas para a finalidade"
-summary: "Selecione o tipo de banco de dados, o serviço e o motor que se encaixam no modelo de dados e no padrão de acesso."
+title: "Escolha de bancos de dados de alto desempenho: engines, relacional versus não relacional e opções especializadas"
+summary: "Associe o modelo de dados, padrão de acesso e requisitos de atualidade a um banco de dados e verifique o custo de uma consulta representativa."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+    title: "What is Amazon DynamoDB?"
+    checked: 2026-12-23
+    expect: ["key-value", "document"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+    title: "DynamoDB read/write capacity modes"
+    checked: 2026-12-23
+    expect: ["on-demand", "provisioned"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+    title: "DynamoDB read and write operations"
+    checked: 2026-12-23
+    expect: ["4 kb", "strongly consistent", "one-half read unit"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_dynamodb_code_examples.html
+    title: "Amazon DynamoDB examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-item", "return-consumed-capacity"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html
+    title: "Quotas and constraints for Amazon Aurora"
+    checked: 2026-12-23
+    expect: ["256 tib", "128 tib", "storage size limits"]
+  - url: https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html
+    title: "What is Amazon MemoryDB?"
+    checked: 2026-12-23
+    expect: ["valkey", "redis oss"]
+  - url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+    title: "What is Amazon Redshift?"
+    checked: 2026-12-23
+    expect: ["data warehouse", "serverless"]
+  - url: https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html
+    title: "Amazon Timestream for LiveAnalytics availability change"
+    checked: 2026-12-23
+    expect: ["close new customer access", "6/20/25"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Um lançamento de jogo combina quatro cargas de banco de dados
+Um jogo para dispositivos móveis precisa consultar perfis por ID de jogador, manter um ledger de inventário de itens comprados, exibir um ranking e produzir um relatório noturno de retenção. O protótipo inicial coloca tudo em uma instância MySQL. O relatório examina dados suficientes para atrasar solicitações de perfil durante o pico da noite. O chamado de arquitetura precisa de um modelo de dados separado e de uma verificação de desempenho para cada fluxo.
+:::
 
-Uma empresa de jogos para celular está criando três novos recursos: perfis e inventário de jogadores (milhões de consultas por ID de jogador com latência de um dígito em milissegundos), um placar de líderes atualizado o tempo todo e lido por todos, e um trabalho noturno de relatórios que cruza bilhões de eventos para encontrar tendências de retenção. A equipe propõe um único banco MySQL grande para tudo. Você deve associar cada requisito ao armazenamento de dados e ao motor certos.
+## Escreva primeiro o contrato de leitura e gravação
 
-## O que você precisa saber
+Descreva o que o aplicativo conhece antes de buscar dados. Uma consulta de perfil conhece o ID do jogador e lê um item. Um ranking consulta as cem maiores pontuações e aceita um breve atraso de atualização. Uma compra precisa registrar conjuntamente um pedido e uma mudança de inventário. Um relatório de retenção examina um histórico de eventos, agrupa registros e combina vários conjuntos de dados. Cada operação tem formato de solicitação e requisito de consistência diferentes. Copiar o schema de uma operação para outros sistemas pode encarecer ou dificultar a verificação dos novos caminhos de leitura e gravação.
 
-### Comece pelo padrão de acesso
+| Operação | Candidato | Motivo para avaliá-lo |
+|---|---|---|
+| Buscar ou atualizar um jogador por identificador estável | DynamoDB | Consulta direta de item e capacidade de distribuir tráfego entre muitas chaves de jogador |
+| Registrar uma compra e conciliar o inventário relacionado | Amazon RDS ou Amazon Aurora | Schema relacional, joins, constraints e semântica de transação |
+| Classificar pontuações com atualizações rápidas e leituras em memória | ElastiCache com engine compatível ou MemoryDB | Decida se outro store é a fonte de verdade ou se é necessário um banco primário em memória durável |
+| Examinar e agregar o histórico de retenção | Redshift ou desenho analítico com Athena e S3 | O trabalho analítico pode rodar separado do caminho de perfil e compra |
 
-A escolha do banco de dados segue as perguntas que a aplicação faz. Pergunte sobre:
+Amazon RDS fornece engines relacionais gerenciadas. Escolha a engine por compatibilidade com o aplicativo, recursos SQL e requisitos de migração. Aurora oferece engines compatíveis com MySQL e PostgreSQL e um volume de cluster distribuído. O tamanho máximo do volume do cluster compatível varia conforme a versão da engine. A documentação atual da AWS lista até 256 TiB para versões compatíveis e limites menores, inclusive 128 TiB, para outras. Verifique suporte a extensões e restrições de tamanho para a versão exata planejada. Use o writer do cluster para uma leitura cujo resultado precise refletir a compra recém-confirmada.
 
-- **Modelo de dados**: tabelas com relacionamentos e junções, documentos, chave-valor, grafos, séries temporais, colunas largas.
-- **Padrão de acesso**: intensivo em leitura ou em escrita, consultas pontuais ou consultas complexas, OLTP (muitas transações pequenas) ou OLAP (grandes varreduras analíticas).
-- **Consistência e transações**: consistência forte, transações ACID entre linhas ou tabelas.
-- **Escala e latência**: tamanho, requisições por segundo, distribuição global.
-- **Modelo operacional**: gerenciado, sem servidor, compatibilidade com um motor já existente.
+Para um ranking, um sorted set pode manter uma pontuação e fornecer operações de classificação. Verifique o comportamento quando dois jogadores têm a mesma pontuação e quando uma atualização chega duas vezes. Decida se o ranking pode ser reconstruído a partir de um conjunto durável de resultados de partidas. Um ranking reconstruível pode ficar atrás de um cache, enquanto um serviço stateful que usa estruturas de dados em memória como banco primário precisa de um desenho de durabilidade. Amazon MemoryDB oferece compatibilidade com Valkey e Redis OSS. Compare a engine e as versões de comandos escolhidas com o cliente do aplicativo e use uma consulta representativa de ranking no benchmark.
 
-### Relacional: Amazon RDS e Aurora
+Stores especializados podem expressar outros padrões de acesso diretamente. Amazon Neptune se encaixa em travessias de relações. Amazon DocumentDB se encaixa em cargas de documentos compatíveis com MongoDB após avaliação de compatibilidade de recursos. Amazon OpenSearch Service se encaixa em busca e análise de logs. Avalie uma opção de série temporal para métricas com timestamps. Amazon Timestream for LiveAnalytics fechou o acesso a novos clientes em junho de 2025. Portanto, verifique uma opção de série temporal disponível ao planejar uma implantação nova.
 
-O **Amazon RDS** gerencia MySQL, MariaDB, PostgreSQL, Oracle Database, SQL Server e Db2: provisionamento, patches, backups, Multi-AZ e réplicas de leitura. Você escolhe a classe de instância e o armazenamento (gp3, io2 e assim por diante). O **Amazon Aurora** é o motor relacional nativo da nuvem da AWS, compatível com MySQL e PostgreSQL. Ele armazena os dados em um volume de cluster distribuído, que cresce automaticamente em segmentos (até 256 TiB em versões compatíveis. O limite depende da versão do motor), e oferece, segundo a AWS, até várias vezes o throughput do MySQL e do PostgreSQL padrão. O Aurora acrescenta promoção rápida de réplicas, Aurora Replicas, Global Database, Serverless v2 e o Aurora I/O-Optimized para cargas com muita E/S. Use bancos relacionais para dados estruturados, junções e transações.
+## Meça a capacidade de leitura em uma chave representativa do DynamoDB
 
-**Escolha do motor**: MySQL ou PostgreSQL é uma questão principalmente de habilidades existentes e de recursos (o PostgreSQL tem tipos de dados e extensões mais ricos, como o PostGIS). Oracle e SQL Server são escolhidos por compatibilidade de aplicação ou por licenciamento. Para **migrações homogêneas** (mesmo motor, por exemplo, Oracle para RDS for Oracle), use ferramentas nativas ou o AWS DMS. Para **migrações heterogêneas** (Oracle para Aurora PostgreSQL), use o AWS Schema Conversion Tool ou o DMS Schema Conversion mais o DMS para mover os dados.
+Modele a tabela de perfil pela chave que o serviço já conhece. Com partition key `playerId`, uma solicitação pode obter o item daquele jogador. Se a tabela também usar sort key, informe os dois componentes no `GetItem`. Se a equipe de suporte precisa listar jogadores por outra chave, crie um caminho de consulta apropriado e inclua seu custo e efeitos de gravação no desenho. Evite sobrecarregar uma única chave com todos os eventos de um dia movimentado. Uma chave com muitos valores distintos só ajuda se o tráfego real se distribuir entre eles.
 
-### Não relacional: DynamoDB
-
-O DynamoDB é um banco de dados sem servidor de chave-valor e de documentos, que entrega latência de um dígito em milissegundos em qualquer escala, com replicação multi-AZ automática. Os dados são organizados por uma **chave de partição** (e uma chave de classificação opcional). As consultas são eficientes quando usam a chave. Projete a tabela em torno dos padrões de acesso, e não das entidades, e evite partições quentes escolhendo chaves com alta cardinalidade. Recursos: **modos de capacidade** (sob demanda, que cobra por requisição e serve a tráfego imprevisível, e provisionado com auto scaling, para tráfego previsível), índices secundários globais, índices secundários locais, **transações**, TTL, Streams, tabelas globais, **DAX** para leituras em microssegundos e recuperação de ponto no tempo. O DynamoDB não é adequado para junções ad hoc e análises complexas.
-
-### Outros bancos de dados específicos para a finalidade
-
-| Necessidade | Serviço |
-|---|---|
-| Cache em memória, placares de líderes, sessões, latência de submilissegundos | Amazon ElastiCache (Redis OSS ou Valkey, Memcached), Amazon MemoryDB (banco principal durável compatível com Redis) |
-| Análise, data warehouse sobre dados estruturados | Amazon Redshift (colunar, processamento massivamente paralelo, Redshift Serverless, Spectrum para o S3) |
-| Documentos com compatibilidade com MongoDB | Amazon DocumentDB |
-| Colunas largas, compatível com Cassandra | Amazon Keyspaces |
-| Relacionamentos em grafos | Amazon Neptune |
-| Séries temporais (IoT, métricas) | Amazon Timestream for InfluxDB. O Timestream for LiveAnalytics é restrito a clientes existentes. |
-| Busca e análise de logs | Amazon OpenSearch Service |
-
-### Aplicando ao cenário
-
-- Perfis de jogadores por ID: **DynamoDB** (chave-valor, escala, baixa latência), possivelmente com DAX.
-- Placar de líderes: um **conjunto ordenado** (sorted set) do Redis no ElastiCache ou no MemoryDB, que ranqueia e atualiza em memória.
-- Relatórios de retenção: **Redshift** ou Athena sobre dados no S3. Consultas analíticas pesadas não devem rodar no banco transacional.
-- Cobranças e compras que exigem transações e integridade relacional: **Aurora** ou RDS.
-
-### Planejamento de capacidade de bancos de dados
-
-Para RDS e Aurora, escolha a classe de instância (vCPU e memória), o tipo de armazenamento e o IOPS. O IOPS provisionado (io2 ou io1) serve a E/S pesada e sustentada. O Aurora Serverless v2 mede a capacidade em Aurora Capacity Units (ACUs), que escalam em pequenos passos. Para o DynamoDB, a capacidade é medida em **unidades de capacidade** de leitura e escrita (provisionado) ou por requisição (sob demanda). Uma RCU dá uma leitura fortemente consistente por segundo para itens de até 4 KB, e uma WCU dá uma escrita por segundo para itens de até 1 KB. Leituras eventualmente consistentes custam metade. Planeje para o pico mais o crescimento, e use auto scaling.
-
-## Como funciona na prática
-
-Projeto para a empresa de jogos:
-
-1. Crie uma tabela DynamoDB `Players` com chave de partição `playerId`, modo sob demanda para o lançamento, recuperação de ponto no tempo ativada e TTL para itens temporários.
-2. Coloque o DAX na frente se as leituras de perfil dominarem e a latência de microssegundos importar.
-3. Crie um cluster MemoryDB ou ElastiCache for Redis para o placar de líderes. Use `ZADD` e `ZREVRANGE`.
-4. Envie os eventos do jogo para o S3 pelo Amazon Data Firehose e consulte com Redshift ou Athena para a análise de retenção.
-5. Mantenha os pagamentos no Aurora PostgreSQL com Multi-AZ e um endpoint de leitor para os relatórios que precisam ser consistentes com as transações.
+O [exemplo GetItem da AWS CLI para DynamoDB](https://docs.aws.amazon.com/cli/latest/userguide/cli_dynamodb_code_examples.html) recupera um item e informa a capacidade de leitura consumida. A adaptação somente leitura a seguir pressupõe uma tabela de treinamento existente com partition key string `playerId` e sem sort key. Substitua o nome da tabela, o ID de jogador de teste e a Região. Use um profile descartável com tamanho de item medido entre 4 KB e 8 KB para o cálculo de exemplo.
 
 ```bash
-aws dynamodb create-table --table-name Players \
-  --attribute-definitions AttributeName=playerId,AttributeType=S \
-  --key-schema AttributeName=playerId,KeyType=HASH --billing-mode PAY_PER_REQUEST
+aws dynamodb get-item --region eu-west-1 --table-name PlayersTraining \
+  --key '{"playerId":{"S":"player-991"}}' \
+  --consistent-read --return-consumed-capacity TOTAL \
+  --query 'ConsumedCapacity.{Table:TableName,Units:CapacityUnits}' \
+  --output json
 ```
 
-```text
-ZADD leaderboard 4200 player:991
-ZREVRANGE leaderboard 0 9 WITHSCORES
-```
+O [guia de leitura e gravação do DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html) descreve a leitura em unidades de 4 KB. Para um item de 6 KB, arredonde para cima até duas unidades. Neste exemplo, uma leitura fortemente consistente consome duas unidades. Uma leitura eventualmente consistente do mesmo item consome uma unidade, e uma leitura transacional de tamanho equivalente consome quatro. No modo provisionado, uma estimativa de 500 leituras fortemente consistentes por segundo para itens desse tamanho exige 1.000 unidades de capacidade de leitura para essas solicitações. O tráfego de outras partes da tabela ou de seus índices também precisa de capacidade. O comando somente leitura projeta o consumo real sem imprimir o profile.
 
-Exemplo de capacidade: um item de 6 KB lido com consistência forte precisa de 2 RCUs por leitura (6 dividido por 4, arredondado para cima). Com 500 leituras por segundo, são 1.000 RCUs, ou 500 RCUs com leituras eventualmente consistentes.
+Capacidade On-Demand é útil quando os padrões de chegada são difíceis de prever. Ainda há quotas e comportamento de escala; portanto, exercite o burst esperado e monitore solicitações limitadas por throttling e latência. O modo provisionado permite definir capacidade para um padrão de demanda estável e usar Auto Scaling. Em qualquer um dos modos, modele a distribuição de tamanhos dos itens, o throughput de pico e o aumento de gravações dos índices. Um load test apenas com perfis minúsculos não representa uma tabela de produção com atributos de inventário grandes.
 
-## Armadilhas comuns
+No desenho de inventário, compare o custo de carregar um perfil com todos os itens históricos com o custo de uma chave que recupera apenas o loadout ativo. Se limites e a maioria das telas de jogo precisam somente desse loadout, talvez ele precise ser um item diferente dos cosméticos arquivados. Use os tamanhos reais dos atributos serializados na medição. Verifique se os dados do jogador são pequenos o bastante para permanecer abaixo do primeiro limite de unidade de leitura e o que acontece quando os jogadores adicionam itens. Preserve as regras de transação ou validação para mudanças que abrangem vários itens.
 
-- **Um único banco de dados para todas as cargas.** As necessidades transacionais, analíticas e de cache são diferentes.
-- **Modelar o DynamoDB como um esquema relacional.** Comece pelos padrões de acesso.
-- **Chaves de partição quentes.** Uma chave como a data concentra as escritas. Acrescente sufixos ou escolha uma chave bem distribuída.
-- **Rodar análises no banco OLTP.** Isso deixa a aplicação lenta. Use Redshift, Athena ou uma réplica.
-- **Escolher a ferramenta de migração sem verificar a mudança de motor.** Motores diferentes exigem conversão de esquema.
-- **Ignorar o tamanho do item no cálculo de capacidade.** Itens grandes multiplicam as unidades de capacidade.
+## Verifique limites de serviço com transações e análise
 
-## Foco do exame
+Durante o ensaio, crie um pagamento sintético e uma mudança de inventário, e confirme que o aplicativo registra os dois conforme o contrato de transação acordado. Verifique uma leitura de perfil com a configuração de consistência apropriada. Exercite o mesmo resultado de partida duas vezes e confirme que o ranking reflete a política de atualização prevista. Execute um conjunto pequeno e conhecido de eventos pela consulta de retenção antes de testar entrada do tamanho de produção. Inclua a quantidade de registros processados e rejeitados e o cutoff do relatório. Essas evidências permitem verificar separadamente o comportamento do banco e da análise.
 
-- Escolha entre RDS, Aurora, DynamoDB, ElastiCache, Redshift e outros bancos específicos para a finalidade.
-- Decida um motor de banco de dados, incluindo MySQL versus PostgreSQL e migrações homogêneas versus heterogêneas.
-- Planeje a capacidade: classes de instância, IOPS provisionado, modos e unidades de capacidade do DynamoDB.
-- Reconheça padrões de acesso: intensivos em leitura, intensivos em escrita, chave-valor, analíticos.
-- Selecione opções de banco sem servidor para cargas variáveis.
+Para comparar o aplicativo redesenhado com o protótipo antigo, execute o relatório de retenção durante o mesmo tráfego controlado de jogadores usado no benchmark original. Meça separadamente a conclusão do relatório e a latência das solicitações de perfil. Inspecione se uma dependência compartilhada de ingestão está saturada antes de mudar o tamanho do banco de perfis. Confira se o relatório noturno isolado ainda usa o histórico esperado de compras e jogadores quando algumas entradas chegam atrasadas.
 
-## Resumo
+Se uma consulta pontual tiver meta de latência na escala de microssegundos, meça qual proporção das leituras se repete e pode tolerar consistência eventual antes de escolher um accelerator. Um cache miss ou leitura fortemente consistente pode exigir acesso à tabela DynamoDB subjacente. Compare a carga mista completa além das solicitações em cache. Se um item crescer muito com o tempo, separe dados que o caminho de perfil raramente usa para que as leituras repetidas continuem pequenas, quando o modelo de acesso permitir.
 
-- Escolha o banco pelo modelo de dados e pelo padrão de acesso, e não por hábito.
-- RDS e Aurora atendem cargas relacionais. O Aurora acrescenta escala e disponibilidade nativas da nuvem.
-- O DynamoDB é o armazenamento sem servidor de chave-valor e documentos, com latência de um dígito em milissegundos em escala.
-- ElastiCache e MemoryDB atendem necessidades em memória. Redshift atende análises.
-- Migrações homogêneas usam ferramentas nativas ou o DMS. Migrações heterogêneas acrescentam conversão de esquema.
-- Planeje a capacidade com classes de instância, IOPS e unidades de capacidade.
+:::exam-lens Decida pelo padrão de acesso e pelo requisito de correção
+Use armazenamento relacional para transações e joins necessários ao aplicativo, DynamoDB para acesso por chave planejado e um mecanismo analítico para varreduras grandes. Formatos diferentes da mesma história de eventos podem atender a cargas diferentes. Confira consistência e tamanho de item antes de converter uma taxa de solicitações em uma estimativa de capacidade.
+:::

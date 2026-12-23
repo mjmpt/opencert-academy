@@ -1,102 +1,128 @@
 ---
 id: saa-l-3.5
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.5]
 lang: zh-hant
 title: "資料擷取與串流：Kinesis、Firehose、MSK 與擷取模式"
-summary: "依據頻率、資料量、順序性與取用者選擇串流與擷取服務，並保護擷取端點的安全。"
+summary: "選擇擷取模式，以記錄速率與資料量估算串流容量，並處理產生者批次中部分成功的結果。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+    title: "What is Amazon Kinesis Data Streams?"
+    checked: 2026-12-23
+    expect: ["data streams", "shard"]
+  - url: https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html
+    title: "Amazon Kinesis Data Streams quotas and limits"
+    checked: 2026-12-23
+    expect: ["1,000 records/sec", "10 mib"]
+  - url: https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-sdk.html
+    title: "Develop Kinesis Data Streams producers"
+    checked: 2026-12-23
+    expect: ["failedrecordcount", "partition key"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/kinesis/put-records.html
+    title: "AWS CLI reference: kinesis put-records"
+    checked: 2026-12-23
+    expect: ["raw-in-base64-out", "partitionkey"]
+  - url: https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html
+    title: "What is Amazon Data Firehose?"
+    checked: 2026-12-23
+    expect: ["apache iceberg", "deliver"]
+  - url: https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html
+    title: "What is Amazon MSK?"
+    checked: 2026-12-23
+    expect: ["apache kafka", "msk serverless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 每分鐘開始時大量電表讀數壓垮資料庫
+兩百萬台電表每分鐘傳送讀數。公司需要在數秒內發出警示，並保留耐久副本供日後分析。目前每次請求都會連線到關聯式資料庫。大量裝置同時回報時，工作程序會變慢。工單要求讓警示與封存由不同取用者獨立處理、能重播遺漏工作，並同時滿足記錄數與資料量的容量需求。
+:::
 
-一家智慧電表公司每分鐘從兩百萬台裝置收集讀數。分析團隊希望在數秒內看到儀表板、將每筆記錄的複本儲存至 S3 供日後分析，並在讀數超出範圍時發出警示。目前的設計將每筆讀數直接寫入關聯式資料庫，在尖峰負載下難以負荷。您受託設計擷取層。
+## 選擇誰讀取事件，以及資料必須何時送達
 
-## 核心知識
+批次工作負載可以接受每日匯出，再處理完整檔案。串流工作負載則需要在事件抵達時就採取動作。請為警示期限與封存目的地分別設定目標。警示可能必須在數秒內檢查每筆讀數。若分析人員可以等候緩衝，S3 傳遞工作則可將多筆事件合併成較大的物件。儲存裝置 ID、事件 ID 與裝置記錄的時間，讓取用者可以辨識重複事件並判斷遲到資料。
 
-### 擷取模式
+| 需求 | 服務或模式 | 驗證內容 |
+|---|---|---|
+| 多個取用者需要各自重播與檢查點 | Kinesis Data Streams 或 Amazon MSK | 每個取用者都能在設定的保留期間內恢復處理 |
+| 現有產生者與取用者使用 Kafka API | Amazon MSK | 訊息鍵、topic 與 partition 計畫、consumer group 行為及客戶端相容性 |
+| 將緩衝後的串流資料傳遞到 S3 | Amazon Data Firehose | 傳遞時間、格式轉換結果與失敗傳遞記錄 |
+| 將讀數與門檻比對並計算滾動視窗 | Managed Service for Apache Flink 等串流處理取用者 | 遲到與重複讀數的輸出，以及視窗遲到規則 |
+| 將每項工作交給多個工作程序中的其中一個 | Amazon SQS | 確認處理方式與重複安全性 |
 
-依據資料的頻率、資料量與所需速度選擇模式：
+Kinesis Data Streams 會保留資料，讓獨立取用者在保留期限內讀取。請確認取用者是否共用讀取輸送量，或改用具有獨立輸送量與成本的 enhanced fan-out。Amazon MSK 為既有應用程式保留 Kafka 通訊協定與生態系。Consumer group offset 是其重播模型的一部分。Amazon Data Firehose 提供受管傳遞，可送到支援的目的地，也能轉換或改變支援的資料格式。若應用程式取用者需要獨立重播，請保留串流或其他權威來源。Firehose 的傳遞緩衝時間與直接從串流讀取的低延遲取用者不同。
 
-| 模式 | 頻率 | 範例 | 服務 |
-|---|---|---|---|
-| 批次 | 定期（每小時、每天） | 資料庫匯出、日誌、檔案投放 | DataSync、Transfer Family、S3 上傳、Glue、DMS |
-| 微批次或近即時 | 數秒至數分鐘 | 送往資料湖的點擊流 | Data Firehose |
-| 串流（即時） | 持續、亞秒級 | IoT 遙測、詐欺偵測、日誌 | Kinesis Data Streams、MSK |
-| 異動資料擷取 | 持續 | 資料庫複寫 | DMS、DynamoDB Streams |
+## 同時估算兩種輸送量限制並驗證分布
 
-擷取安全性：驗證產生者身分（IAM、Cognito、用於 IoT 的 X.509）、使用 KMS 進行傳輸中與靜態加密、透過 VPC 端點與資源原則限制端點存取，並對產生者與取用者套用最小權限原則。
+每分鐘兩百萬筆記錄，若平均分布，約為每秒 33,333 筆。每筆 500 bytes 時，約為每秒 1,670 萬 bytes。佈建模式下，每個 shard 寫入上限為每秒 1,000 筆記錄或每秒 1 MB。僅記錄數限制就至少需要 34 個 shard；若只按十進位單位的位元組速率計算，約 17 個 shard 即可。這只是下限，尚未計入尖峰、重試或 partition key 不均。若每分鐘開始時的記錄速率是平均值的兩倍，且資料量也同比增加，僅記錄數就需要估算 67 個 shard。
 
-### Amazon Kinesis Data Streams
+以裝置識別碼作為 partition key，可以提供許多不同的鍵值。請檢查實際流量分布。單一裝置若異常頻繁地傳送資料，仍可能對其所在 shard 造成不成比例的負載。對需要一起處理的事件使用相同識別碼，並保留事件時間戳記或每台裝置的序號，讓取用者能辨識亂序抵達。AWS 文件指出，單筆 Kinesis data payload 上限為 10 MiB，並將大型記錄支援描述為突發容量。應依實際持續寫入限制與記錄大小分布，決定如何傳送較大的樣本。On-demand capacity 會改變容量管理方式，但仍須考量配額、hot key 與預期流量成長。
 
-Kinesis Data Streams 會擷取並儲存有序的記錄以供重播。串流由**分片（shards）**組成（在佈建模式下），每個分片在寫入方面最高可接受每秒 1 MB 或每秒 1,000 筆記錄，在讀取方面最高支援每秒 2 MB。隨需模式（on-demand mode）會自動擴展分片。**分割區索引鍵（partition key）**決定記錄歸屬的分片，具有相同索引鍵的記錄會保持順序。保留期間預設為 24 小時，最長可延長至 365 天。取用者透過 Kinesis Client Library、Lambda 事件來源對應或**增強型扇出（enhanced fan-out）**讀取資料，後者能為每個取用者提供專屬的讀取輸送量。當您需要即時處理、重播、多個獨立取用者與自訂邏輯時，請使用它。
+量測容量時，記錄平均速率與最大短暫尖峰。平均每秒收集 33,333 筆讀數的服務，仍可能在裝置時鐘同步時收到遠高於平均值的一批資料。若裝置群可接受，錯開傳送時間並比較新的尖峰。為正在追趕積壓資料的取用者保留容量。分開記錄寫入節流與最舊未處理讀數的時間，避免只增加寫入容量，卻掩蓋警示應用程式處理緩慢的問題。
 
-### Amazon Data Firehose
+## 使用訓練記錄執行供應商的批次範例
 
-Firehose（原名 Kinesis Data Firehose）是一項全受管傳遞服務。它會依大小或時間緩衝傳入的資料、選擇性地使用 Lambda 進行轉換、轉換格式（將 JSON 轉為 Parquet 或 ORC）、進行壓縮，並傳遞至 S3、Redshift、OpenSearch Service、Splunk、Apache Iceberg 資料表與 HTTP 端點。無須管理任何分片，且傳遞為近即時，緩衝時間為數秒至數分鐘。請使用它將串流資料落地至資料湖。它不提供重播或自訂取用者功能。
-
-### Amazon Managed Streaming for Apache Kafka（Amazon MSK）
-
-Amazon MSK 執行 Apache Kafka 叢集（佈建或無伺服器）。當您已經使用 Kafka API、連接器與工具，或需要大量具備 Kafka 語意的主題與取用者群組時，請選擇它。MSK Connect 執行 Kafka Connect 連接器。Kinesis 操作較簡單，MSK 則提供相容性。
-
-### Amazon Managed Service for Apache Flink（Flink 受管服務）
-
-Flink 使用 SQL 或 Java 與 Python 處理串流，以計算視窗彙總、聯結與異常偵測。它從 Kinesis 或 MSK 讀取資料，並寫入 S3、Kinesis、OpenSearch 或資料庫。
-
-### 服務比較
-
-| 需求 | 選擇 |
-|---|---|
-| 即時自訂處理、重播、多個取用者 | Kinesis Data Streams |
-| 免程式碼將串流資料載入 S3 或 Redshift | Data Firehose |
-| 現有 Kafka 應用程式 | Amazon MSK |
-| 串流上的視窗分析 | Managed Service for Apache Flink |
-| 解耦工作佇列，跨取用者無須排序 | SQS |
-| 具備通訊協定支援與規則的 IoT 裝置 | AWS IoT Core |
-
-### 規模估算與容量
-
-估算輸送量：每秒記錄數乘以記錄大小。對於電表車隊而言，200 萬台裝置每分鐘各自傳送一筆 500 位元組的讀數，約為每秒 33,333 筆記錄，以及約每秒 16.7 MB。 採用佈建模式時，每個分片每秒 1,000 筆記錄的上限要求至少 34 個分片。若只依每秒 1 MB 的流量上限則需要 17 個分片，但必須滿足兩項條件。為尖峰與索引鍵分布不均預留餘裕。隨需模式仍需檢查配額和流量集中的索引鍵。 請監控 `WriteProvisionedThroughputExceeded` 與 `GetRecords.IteratorAgeMilliseconds` 以掌握延遲狀況。
-
-## 實務運作方式
-
-針對電表公司的設計：
-
-1. 裝置透過 AWS IoT Core 發佈資料。IoT 規則會將每筆讀數寫入 Kinesis 資料串流（隨需模式），並以裝置 ID 作為索引鍵。
-2. Lambda 取用者（或 Flink 應用程式）評估閾值並將警示發佈至 SNS。
-3. Data Firehose 從同一個串流讀取資料（作為取用者），並以 5 分鐘緩衝將依日期分區的 Parquet 檔案傳遞至 S3。
-4. 儀表板讀取 Flink 寫入 OpenSearch Service 或 DynamoDB 的彙總結果。
-5. 所有產生者與取用者皆使用具備最小權限的 IAM 角色。串流使用客戶受管 KMS 金鑰加密。介面 VPC 端點使取用者流量保持私密。
+[AWS CLI Kinesis PutRecords 範例](https://docs.aws.amazon.com/cli/latest/reference/kinesis/put-records.html#examples) 會在一次呼叫中傳送具有不同 partition key 的記錄。此改寫會使用學員已在沙盒建立的串流與兩筆可丟棄的電表事件。請替換示意串流名稱與 Region。原始輸入設定可讓 JSON 容器以字串承載每筆記錄，CLI 再將它作為二進位資料傳送。
 
 ```bash
-aws kinesis create-stream --stream-name meter-readings --stream-mode-details StreamMode=ON_DEMAND
-aws kinesis put-record --stream-name meter-readings --partition-key device-4417 --data "$(echo -n '{"kwh":1.82}' | base64)"
+aws kinesis put-records --region eu-west-1 --stream-name meter-training \
+  --cli-binary-format raw-in-base64-out \
+  --records '[{"Data":"{\"eventId\":\"E-001\",\"kwh\":1.82}","PartitionKey":"meter-4417"},{"Data":"{\"eventId\":\"E-002\",\"kwh\":2.04}","PartitionKey":"meter-7025"}]'
 ```
 
-Firehose 傳遞串流設定摘要：來源為 Kinesis 串流、使用 Glue 資料表結構描述將記錄格式轉換為 Parquet、目的地 S3 前綴 `readings/year=!{timestamp:yyyy}/month=!{timestamp:MM}/`、緩衝區 128 MB 或 300 秒、壓縮格式 Snappy。
+[AWS 產生者指南](https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-sdk.html) 展示成功與失敗記錄混合的批次。以下模擬輸出使用相同回應格式。第一筆成功，第二筆回傳 shard 輸送量錯誤。回應順序讓客戶端能將每個結果對應回原始輸入。
 
-當您選擇擷取服務時，也請以預期資料量估算成本：Kinesis Data Streams 依分片或隨需輸送量計費、Firehose 依擷取與處理的資料量計費，而 MSK 則依代理程式（broker）執行個體與儲存體計費。使用真實資料進行小規模概念驗證能提供比猜測更準確的數字。
+```json
+{
+  "FailedRecordCount": 1,
+  "Records": [
+    {"SequenceNumber": "21269319989900637946712965403778482371", "ShardId": "shardId-000000000001"},
+    {"ErrorCode": "ProvisionedThroughputExceededException", "ErrorMessage": "Write capacity exceeded"}
+  ]
+}
+```
 
-## 常見誤區
+經過適當的退避時間後，只重試失敗的項目，並保留其 event ID。重試整批可能會再次送達先前已接受的記錄。如果客戶端遺失整個回應，結果可能不確定，因此取用者應依 event ID 執行可安全重複的處理。後來成功的記錄可能會先於較早記錄的重試抵達串流。對無法容忍這種亂序的需求，請採用合適的排序設計。
 
-- **將每個事件直接寫入資料庫。** 請使用串流或佇列來吸收尖峰流量。
-- **不當的分割區索引鍵。** 低基數索引鍵會造成熱點分片與節流。
-- **在需要重播或自訂取用者時使用 Firehose。** 請改用 Data Streams。
-- **佈建分片規模不足。** 請考量尖峰與不均勻的索引鍵，或改用隨需模式。
-- **忽略取用者延遲。** 請監控迭代器存留時間（iterator age）。緩慢的取用者會在保留期屆滿時遺失資料。
-- **讓擷取端點維持開放。** 必須要求驗證與加密。
+```oca-lab
+{
+  "id": "saa-l-3-5-batch-retry",
+  "type": "branch",
+  "title": "處理只部分成功的 Kinesis 批次",
+  "prompt": "AWS CLI 範例回傳一個 sequence number 和一筆輸送量錯誤。判斷下一步要傳送什麼，以及取用者應如何處理重複項目。",
+  "trademark": "Amazon Kinesis and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "start": "response",
+  "nodes": {
+    "response": {
+      "prompt": "E-001 已成功，E-002 則收到輸送量錯誤。接下來要傳送什麼？",
+      "choices": [
+        {"label":"等待退避後，以相同 event ID 重試 E-002","verdict":"best","explain":"回應指出失敗的項目。每次嘗試都要保留相同 event ID。","next":"duplicate"},
+        {"label":"立刻重新傳送兩筆事件","verdict":"avoid","explain":"已接受的事件可能再次送達，立即重試也會增加負載。","next":"response"}
+      ]
+    },
+    "duplicate": {
+      "prompt": "發生網路中斷後，取用者收到兩次 E-002。應如何套用它的效果？",
+      "choices": [
+        {"label":"使用持久化處理記錄檢查 E-002","verdict":"best","explain":"固定的 event ID 可讓取用者在寫入另一個結果前辨識重複傳遞。"},
+        {"label":"將第二次傳遞視為另一筆裝置讀數","verdict":"avoid","explain":"重複傳遞可能是原事件的重試。套用前先檢查 event ID。","next":"duplicate"}
+      ]
+    }
+  }
+}
+```
 
-## 考試重點
+## 尖峰期間觀察兩條取用者路徑
 
-- 依據延遲、重播與取用者需求，選擇 Kinesis Data Streams、Firehose、MSK 或 SQS 進行擷取。
-- 根據輸送量估算串流規模並挑選良好的分割區索引鍵。
-- 挑選擷取模式：批次、微批次、串流。
-- 使用 IAM、KMS 與 VPC 端點保護擷取安全。
-- 設計能將資料落地至資料湖並支援即時警示的串流架構。
+記錄產生者遭節流的記錄、每個警示取用者讀取資料時的延遲，以及仍待封存的最舊資料時間。產生者操作成功不代表兩個目的地都已處理該記錄。透過管線傳送一段具有已知 ID 的測試資料。比對預期超出範圍的讀數警示，並確認封存目的地中的預期 ID 數量。從已儲存的取用者位置重跑一部分資料，同時避免重複警示。加入一筆晚於預期事件時間視窗的讀數，確認應用程式依約定政策處理。
 
-## 總結
+限制權限，只允許預期的產生者與取用者操作。如果目的地可能在上游成功後拒絕記錄，請加入持久化事件狀態或下游核對。設定保留與復原目標，確保團隊能在可用重播期間內追上積壓。分別記錄發出警示時間、封存物件時間與重播結果。
 
-- 依據頻率與資料量挑選擷取模式。
-- Kinesis Data Streams 儲存有序記錄，供多個取用者重播使用。
-- Firehose 將串流資料傳遞至 S3、Redshift 等目標，並支援轉換與格式轉換。
-- MSK 提供受管 Kafka。Flink 負責處理串流。
-- 根據每秒記錄數與記錄大小估算分片規模，並使用高基數索引鍵。
-- 保護產生者、取用者與端點的安全。
+使用包含範圍內讀數、超出警示門檻讀數與重複事件的訓練資料集。如果門檻測試只產生一個警示，而封存中有兩個不同 event ID，請確認這些 ID 對應到預期讀數。再加入一筆刻意延遲的輸入重測。記錄它會更新先前計算的視窗，還是進入獨立的遲到記錄流程。
+
+:::exam-lens 分別檢查重播、傳遞與容量
+取用者需要檢查點與重播時，使用可保留資料的串流。若要自動化傳遞至支援的目的地，使用 Firehose。佈建串流時，同時依每秒記錄數與每秒 bytes 估算容量，再檢查分布偏斜與尖峰速率。批次寫入時逐筆檢視結果。
+:::

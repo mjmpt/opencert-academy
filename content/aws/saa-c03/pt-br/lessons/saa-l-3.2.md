@@ -1,111 +1,110 @@
 ---
 id: saa-l-3.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.2]
 lang: pt-br
-title: "Computação de alto desempenho: tipos de instância EC2, grupos de posicionamento e escalonamento elástico"
-summary: "Selecione famílias, tamanhos e recursos de instâncias EC2 que se ajustem à carga de trabalho e projete computação elástica com o Auto Scaling."
+title: "Computação de alto desempenho: tipos de instância EC2, placement groups e escala elástica"
+summary: "Identifique o recurso limitante, compare tipos de instância EC2 e valide posicionamento e escala com desempenho medido."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html
+    title: "Amazon EC2 instance types"
+    checked: 2026-12-23
+    expect: ["compute optimized", "memory optimized"]
+  - url: https://aws.amazon.com/ec2/instance-types/r7i/
+    title: "Amazon EC2 R7i instances"
+    checked: 2026-12-23
+    expect: ["r7i.8xlarge", "r7i.24xlarge"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html
+    title: "AWS CLI reference: ec2 describe-instance-types"
+    checked: 2026-12-23
+    expect: ["--instance-types", "sizeinmib"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html
+    title: "Placement strategies for EC2 placement groups"
+    checked: 2026-12-23
+    expect: ["seven running instances", "high-bisection"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html
+    title: "Elastic Fabric Adapter for AI/ML and HPC workloads"
+    checked: 2026-12-23
+    expect: ["os-bypass", "availability zone"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html
+    title: "Key concepts for burstable performance instances"
+    checked: 2026-12-23
+    expect: ["cpucreditbalance", "baseline utilization"]
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ec2-recommendations.html
+    title: "Viewing EC2 instance recommendations"
+    checked: 2026-12-23
+    expect: ["under-provisioned", "memory"]
+  - url: https://aws.amazon.com/ec2/instance-types/inf2/
+    title: "Amazon EC2 Inf2 instances"
+    checked: 2026-12-23
+    expect: ["inferentia2", "text summarization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Três equipes relatam gargalos EC2 diferentes
+Um laboratório de computação científica usa a mesma família de instâncias de uso geral em três jobs. Uma comparação em memória atinge um conjunto de trabalho de 600 GiB. Uma simulação de 64 nós passa boa parte do tempo trocando dados entre ranks. Um portal de status fica quieto à noite e recebe picos de tráfego durante o horário comercial. O chamado de capacidade pede uma instância candidata e uma comparação repetível para cada carga de trabalho.
+:::
 
-Um laboratório de genômica roda três tipos de trabalho no EC2: uma análise em memória, com uso intenso de memória, de conjuntos de dados de 600 GB; uma simulação fortemente acoplada em 64 nós, que trocam mensagens o tempo todo; e um portal web que só fica movimentado no horário comercial. Cada trabalho roda hoje no mesmo tipo de instância de uso geral, e a simulação é lenta por causa da latência de rede entre os nós. Você deve escolher os tipos de instância e os recursos para cada um.
+## Classifique o gargalo com uma execução representativa
 
-## O que você precisa saber
+Para a análise limitada por memória, acompanhe o uso máximo de memória, a atividade de swap e o tempo de execução. Uma entrada de 600 GiB pode crescer ou diminuir na memória. Meça o conjunto de trabalho real com o processo real. Depois da medição do aplicativo, reserve espaço para o sistema operacional, processos paralelos e crescimento. Mais vCPUs, por si só, não garantem que os dados caibam. Para a simulação, meça separadamente o tempo de computação e o tempo de espera por comunicação. Mais computação por nó pode deixar o cluster esperando pelo mesmo padrão de comunicação. Portanto, acompanhe a eficiência de escala ao adicionar ranks.
 
-### Famílias de instâncias EC2
+O portal tem outra restrição. Meça a latência p95 e a taxa de solicitações durante picos. Compare CPU alta intermitente com carga sustentada que possa esgotar CPU credits. Se a resposta lenta vier de uma reconexão a banco de dados ou de espera por uma API downstream, expandir a frota web pode aumentar a pressão sobre essa dependência. Registre uma solicitação concluída e o tempo gasto; depois decomponha as etapas lentas.
 
-O nome de um tipo de instância codifica família, geração, atributos e tamanho, por exemplo `m7g.xlarge`: família `m`, geração 7, atributo `g` (processador Graviton), tamanho `xlarge`. As famílias são agrupadas por finalidade:
-
-| Categoria | Famílias (exemplos) | Ponto forte | Uso |
-|---|---|---|---|
-| Uso geral | M, T | Equilíbrio entre CPU, memória e rede. A família T é de rajada, com créditos de CPU | Servidores web, bancos pequenos, desenvolvimento e testes |
-| Otimizadas para computação | C | Muita CPU por memória | Processamento em lote, codificação de mídia, modelagem científica, servidores de jogos |
-| Otimizadas para memória | R, X, z | Muita memória por vCPU | Bancos e caches em memória, análises grandes |
-| Otimizadas para armazenamento | I, D, H | NVMe local rápido ou HDD denso, IOPS alto | NoSQL, data warehouses, sistemas de arquivos distribuídos |
-| Computação acelerada | P, G, Inf, Trn, F | GPUs, AWS Inferentia e Trainium, FPGAs | Treinamento e inferência de aprendizado de máquina, gráficos |
-| Computação de alto desempenho | Hpc | Ajustadas para HPC fortemente acoplado | Simulações, CFD |
-
-Opções de processador: Intel, AMD e **AWS Graviton** (Arm), que muitas vezes oferece melhor relação preço e desempenho para cargas Linux que suportam Arm. Os sufixos de letra indicam recursos: `a` AMD, `g` Graviton, `i` Intel, `d` disco local, `n` rede aprimorada, `e` memória ou armazenamento extra.
-
-O **Sistema Nitro** transfere a virtualização para hardware dedicado, dando desempenho próximo ao do bare metal, rede aprimorada e otimização para EBS. A **rede aprimorada** (ENA) e o **Elastic Fabric Adapter (EFA)** oferecem alta taxa de transferência e baixa latência, e o EFA suporta bypass do sistema operacional para MPI e aprendizado de máquina.
-
-### Instâncias de rajada
-
-As instâncias da família T acumulam créditos de CPU quando estão ociosas e os gastam sob carga. Elas servem bem a cargas irregulares e de média baixa, como o portal. Se os créditos acabam, o desempenho cai para a linha de base (ou, no modo ilimitado, você paga pelo excedente). Uma carga constantemente ocupada deve usar M ou C.
-
-### Grupos de posicionamento
-
-Os grupos de posicionamento influenciam onde as instâncias rodam no hardware:
-
-| Estratégia | Efeito | Uso |
+| Gargalo medido | Categoria de instância a avaliar | Verificação antes de um compromisso |
 |---|---|---|
-| Cluster | Agrupa as instâncias próximas em uma AZ, com rede de baixa latência e alta taxa de transferência | HPC fortemente acoplado, simulações |
-| Spread | Cada instância em hardware distinto, até sete por AZ por grupo | Algumas instâncias críticas que não podem falhar juntas |
-| Partition | Grupos de instâncias em partições com racks de hardware separados | Grandes armazenamentos distribuídos, como Hadoop, Cassandra, Kafka |
+| Codificação ou análise intensiva de CPU | Compute optimized, como família C | Tempo com o mesmo tamanho de entrada e quantidade utilizável de vCPUs |
+| Conjunto de trabalho grande em memória | Memory optimized, como R ou X | Memória residente, swap e espaço para o sistema operacional |
+| Scratch local temporário de alto throughput | Storage optimized com instance store compatível | Recuperação do aplicativo quando os dados locais desaparecerem |
+| Inferência limitada por GPU ou acelerador | Accelerated computing, como Inf2 para inferência compatível | Compatibilidade de modelo e runtime, throughput e latência |
+| CPU média baixa com bursts curtos | Burstable performance, como uma família T compatível | Saldo de créditos, baseline e cobranças excedentes |
+| Simulação paralela fortemente acoplada | EC2 com capacidade para HPC e suporte de rede adequado | Tempo de comunicação entre nós e disponibilidade de posicionamento |
 
-Para a simulação de 64 nós, um grupo de posicionamento em cluster com instâncias compatíveis com EFA em uma única AZ dá a menor latência. A contrapartida: todos os nós compartilham uma AZ e o hardware, então use-o para trabalhos que podem ser executados de novo.
+Um tipo de instância EC2 reflete família, geração, atributos e tamanho. Compare as arquiteturas de CPU compatíveis antes de mover uma imagem. Não presuma que um binário ou dependência x86 será executado sem alterações em uma instância AWS Graviton baseada em Arm. Teste o build e o ambiente de runtime e, depois, compare cargas equivalentes. Por exemplo, a [página de instâncias AWS Inf2](https://aws.amazon.com/ec2/instance-types/inf2/) descreve AWS Inferentia2 para cargas de inferência, inclusive sumarização de texto. Meça a latência e o throughput de solicitações com os mesmos comprimentos de entrada e saída antes de concluir que um acelerador melhora o gargalo do serviço.
 
-### Ajustando recursos à demanda
+## Inspecione as capacidades documentadas das instâncias
 
-Dimensione com base em medições, e não em palpites. Use as métricas do CloudWatch (CPU, memória pelo agente, rede), as recomendações do AWS Compute Optimizer e testes de carga. Um trabalho limitado pela memória não fica mais rápido com mais vCPUs. Um trabalho limitado pela CPU não se beneficia de instâncias otimizadas para memória.
-
-### Escalonamento elástico
-
-Os grupos do Auto Scaling, vistos antes, adicionam e removem capacidade. Para desempenho, escolha métricas que mostrem a saturação antes que os usuários a sintam: CPU média, número de requisições por alvo, E/S de rede ou métricas personalizadas, como profundidade da fila e latência. O **escalonamento preditivo** prepara a capacidade antes de picos cíclicos. Os **pools aquecidos** (warm pools) encurtam a inicialização. Os **grupos de instâncias mistas** diversificam entre tipos de instância e pools de capacidade, para aumentar a chance de encontrar capacidade. O AWS Auto Scaling (recurso de planos de escalonamento) pode coordenar o escalonamento de vários recursos, e o Application Auto Scaling cuida do ECS, do DynamoDB e de outros.
-
-### Outros recursos de desempenho
-
-- **Hibernação** salva a RAM no EBS e retoma rapidamente, útil para aplicações de inicialização lenta.
-- Para um modelo que resume textos, teste instâncias **EC2 Inf2**. Elas usam chips AWS Inferentia2 para acelerar a inferência. Compare a latência com a mesma taxa de solicitações.
-- **Dedicated Hosts e Dedicated Instances** atendem a necessidades de licenciamento e conformidade, não de desempenho.
-- **Nitro Enclaves** isolam o processamento sensível.
-- **Reservas de capacidade** garantem capacidade em uma AZ.
-
-## Como funciona na prática
-
-Corrigindo o laboratório de genômica:
-
-1. Análise em memória: migre de `m6i.4xlarge` para uma instância `r7i.24xlarge`. Meça com o agente do CloudWatch: o uso de memória estava em 95%, enquanto a CPU estava em 20%, o que mostra um gargalo de memória. Confirme se os 768 GiB dão folga suficiente para os 600 GB de dados em memória.
-2. Simulação: crie um grupo de posicionamento em cluster e lance 64 instâncias `hpc7a` ou `c7gn` com EFA em uma única AZ. Use o FSx for Lustre para os dados compartilhados.
-3. Portal: use instâncias `t4g.medium` (Graviton, de rajada) em um grupo do Auto Scaling, com uma ação programada que eleve a capacidade mínima às 07:30 e rastreamento de alvo na CPU de 45%.
-4. Revise as recomendações do Compute Optimizer todo mês.
+O [exemplo 1 da AWS CLI describe-instance-types](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html#examples) consulta um tipo de instância especificado. Esta adaptação somente leitura compara dois tamanhos R7i para o laboratório. Use um profile da AWS CLI com permissão para descrever tipos de instância EC2 e a Região prevista.
 
 ```bash
-aws ec2 create-placement-group --group-name sim-cluster --strategy cluster
-aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --count 64 \
-  --placement GroupName=sim-cluster --network-interfaces DeviceIndex=0,InterfaceType=efa,SubnetId=subnet-0abc1234
+aws ec2 describe-instance-types --region eu-west-1 \
+  --instance-types r7i.8xlarge r7i.24xlarge \
+  --query 'InstanceTypes[].{Type:InstanceType,VCPUs:VCpuInfo.DefaultVCpus,MemoryMiB:MemoryInfo.SizeInMiB}' \
+  --output json
 ```
 
-Confira os detalhes da instância antes de lançar com:
+A saída de exemplo projeta capacidades documentadas pela AWS. Os resultados podem aparecer em outra ordem. A [especificação R7i](https://aws.amazon.com/ec2/instance-types/r7i/) lista memória em GiB. Multiplique por 1.024 para comparar com o valor da AWS CLI em MiB.
 
-```bash
-aws ec2 describe-instance-types --instance-types r7i.24xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+```json
+[
+  {"Type": "r7i.8xlarge", "VCPUs": 32, "MemoryMiB": 262144},
+  {"Type": "r7i.24xlarge", "VCPUs": 96, "MemoryMiB": 786432}
+]
 ```
 
-Meça o resultado após qualquer mudança de tipo de instância ou de política de escalonamento, usando o mesmo teste de carga de antes, para saber que o ganho é real.
+A opção de 256 GiB não comporta o conjunto de trabalho medido de 600 GiB. A opção de 768 GiB deixa 168 GiB para outros usos de memória no pico medido. Confira picos de memória sob concorrência de produção e compare o custo por execução concluída. A existência de uma especificação de instância não garante capacidade na AZ desejada. Verifique ofertas do tipo, quota e disponibilidade de capacidade no ambiente planejado. Use a mesma entrada e saída esperada nos dois casos de teste para não comparar quantidades diferentes de trabalho.
 
-## Armadilhas comuns
+## Escolha o posicionamento para comunicação e limites de falha
 
-- **Escolher só pela quantidade de vCPUs.** Memória, rede e limites de armazenamento decidem muitos resultados.
-- **Rodar cargas constantes em instâncias de rajada.** Os créditos acabam.
-- **Posicionamento em cluster sem plano de nova tentativa.** Um erro de capacidade em uma AZ interrompe o lançamento. Lance todas as instâncias juntas e tenha um plano B.
-- **Espalhar nós sensíveis à latência por AZs.** A latência e o custo entre AZs prejudicam trabalhos fortemente acoplados.
-- **Ignorar o Graviton.** Muitas cargas Linux rodam mais baratas e mais rápidas nele, após uma recompilação ou uma mudança na imagem base.
-- **Não coletar métricas de memória.** O EC2 não envia a memória ao CloudWatch por padrão. Instale o agente.
+Um cluster placement group pode ajudar nós fortemente acoplados que se comunicam com frequência. Ele posiciona as instâncias em um segmento de rede de alta largura de banda dentro de uma AZ. Elastic Fabric Adapter (EFA) oferece transporte de baixa latência para aplicativos e bibliotecas HPC compatíveis. Confira a compatibilidade da instância, da imagem e do aplicativo antes de selecioná-lo. Execute a mesma simulação de 64 nós com a configuração de rede planejada e compare o tempo de troca de mensagens e a conclusão geral. Considere deliberadamente a dependência de uma AZ. Preserve checkpoints fora do limite de falha do job e prepare capacidade alternativa para uma nova execução.
 
-## Foco do exame
+Compare o ganho de velocidade com a capacidade solicitada. Se a simulação levar 80 minutos em 32 nós e 50 minutos em 64 nós, dobrar os nós melhora o tempo decorrido por um fator de 1,6. Em uma comparação aproximada de capacidade de computação, a primeira execução usa 2.560 node-minutes e a segunda usa 3.200. Sob essas hipóteses, o resultado mais rápido pode cumprir um prazo mais apertado, mas consome mais capacidade. Inclua o início dos workers e o carregamento de dados na comparação operacional. Se uma terceira execução com EFA reduzir o tempo de espera por comunicação, registre essa redução separadamente das mudanças no processamento por nó.
 
-- Selecione a família de instância a partir do gargalo da carga: computação, memória, armazenamento ou aceleradores.
-- Escolha um tipo de grupo de posicionamento para latência, isolamento de falhas ou grandes sistemas distribuídos.
-- Use EFA e rede aprimorada para HPC e aprendizado de máquina.
-- Decida quando instâncias de rajada se encaixam.
-- Escolha métricas e políticas de escalonamento que correspondam aos padrões de demanda.
+Um spread placement group é útil para um conjunto pequeno de instâncias que o aplicativo quer em racks distintos. Para spread no nível de rack em uma Região, o limite atual é de sete instâncias em execução por AZ e por placement group. Um partition placement group separa racks entre partições para que um sistema de dados distribuído possa colocar cópias em domínios de falha distintos. Colocar duas réplicas de dados na mesma partição enfraqueceria essa escolha. Verifique o posicionamento do aplicativo e o comportamento da replicação, não somente a configuração do grupo. Use várias AZs quando o serviço precisar sobreviver especificamente à perda de uma AZ inteira.
 
-## Resumo
+## Teste a resposta do portal a um pico
 
-- As famílias de instâncias atendem às necessidades de computação, memória, armazenamento, aceleradores e HPC. O Graviton oferece relação preço e desempenho.
-- As instâncias T de rajada atendem cargas irregulares e de média baixa.
-- Os grupos de posicionamento cluster, spread e partition controlam a latência e os domínios de falha.
-- Dimensione com base em métricas e no Compute Optimizer.
-- O Auto Scaling com a métrica certa mantém o desempenho estável conforme a demanda muda.
-- O EFA e o Nitro fornecem a rede para HPC e aprendizado de máquina.
+Instâncias burstable usam CPU credits para operar acima do baseline. No modo Standard, um saldo de créditos esgotado limita o desempenho ao baseline. No modo Unlimited, uso sustentado acima do baseline pode gerar cobranças excedentes conforme o modelo de preços aplicável. Confira as métricas de créditos junto da latência do aplicativo e da carga diária de CPU. Uma frota com carga alta sustentada pode se adequar melhor a uma instância de uso geral ou compute optimized do que a um modelo burstable. Para decidir, meça as horas de trabalho útil por instância em um dia típico e compare métricas durante todo o ciclo de demanda.
+
+Para um portal cujo pico em horário comercial é previsível, considere programar um aumento da capacidade disponível antes da abertura. Use target tracking com uma métrica que reflita a demanda enquanto a frota cresce. Verifique se as novas instâncias ficam saudáveis e se a latência cai antes do pico comercial. Revise recomendações do AWS Compute Optimizer como outro dado. Se o período observado não incluir um pico sazonal ou não tiver métricas de memória, rejeite uma redução de tamanho que não atenda à necessidade medida nesse pico.
+
+No registro do release, capture o tipo de instância antigo e novo, arquitetura de CPU, versão do software, imagem, tamanho de entrada de teste e carga máxima. Repita as mesmas consultas do portal nas duas configurações durante a janela de mudança. Use a latência do aplicativo e uma solicitação concluída como critério de aceitação. Faça rollback para o launch template anterior se a mudança de arquitetura ou runtime quebrar uma dependência necessária ao portal.
+
+:::exam-lens Diferencie especificação, posicionamento e elasticidade
+Use o gargalo medido para selecionar a categoria de instância. Use posicionamento e uma interface de rede adequada para restrições de comunicação ou isolamento. Use capacidade elástica para demanda variável. Compare tipos candidatos na Região prevista e verifique desempenho do cliente ou job com os mesmos dados de teste após uma mudança.
+:::

@@ -1,105 +1,100 @@
 ---
 id: saa-l-3.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.3]
 lang: zh-hans
-title: "选择高性能数据库：引擎、关系型与非关系型及专用数据库选项"
-summary: "选择契合数据模型与访问模式的数据库类型、服务与引擎。"
+title: "高性能数据库选择：引擎、关系型与非关系型及专用选项"
+summary: "根据数据模型、访问模式和新鲜度要求选择数据库，并验证代表性查询的成本。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+    title: "What is Amazon DynamoDB?"
+    checked: 2026-12-23
+    expect: ["key-value", "document"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+    title: "DynamoDB read/write capacity modes"
+    checked: 2026-12-23
+    expect: ["on-demand", "provisioned"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+    title: "DynamoDB read and write operations"
+    checked: 2026-12-23
+    expect: ["4 kb", "strongly consistent", "one-half read unit"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_dynamodb_code_examples.html
+    title: "Amazon DynamoDB examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-item", "return-consumed-capacity"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html
+    title: "Quotas and constraints for Amazon Aurora"
+    checked: 2026-12-23
+    expect: ["256 tib", "128 tib", "storage size limits"]
+  - url: https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html
+    title: "What is Amazon MemoryDB?"
+    checked: 2026-12-23
+    expect: ["valkey", "redis oss"]
+  - url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+    title: "What is Amazon Redshift?"
+    checked: 2026-12-23
+    expect: ["data warehouse", "serverless"]
+  - url: https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html
+    title: "Amazon Timestream for LiveAnalytics availability change"
+    checked: 2026-12-23
+    expect: ["close new customer access", "6/20/25"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 游戏上线混合了四种数据库工作负载
+一款手机游戏需要按玩家 ID 查询档案、维护已购道具的库存账本、显示排行榜，并生成夜间留存报告。初始原型将这些内容都放在一个 MySQL 实例中。报告扫描大量数据，在晚间高峰拖慢档案请求。架构工单要求为每条流程设计适当数据模型并进行性能验证。
+:::
 
-一家移动游戏公司正在开发三项新功能：玩家档案与背包（每秒数百万次按玩家 ID 的查找，要求个位数毫秒级延迟）、持续更新并供所有玩家读取的排行榜，以及每天夜间关联数十亿条事件以分析留存趋势的报表作业。团队提议用一个大型 MySQL 数据库承载全部功能。您需要为每项需求匹配合适的数据存储与引擎。
+## 先写清楚读写契约
 
-## 核心知识
+描述应用在请求数据前已知的信息。档案查询已知玩家 ID，只读取一个项目。排行榜查询前一百名分数，并能容忍短暂更新延迟。购买需要将订单和库存变更一起记录。留存报告会扫描事件历史、分组记录并连接多个数据集。每种操作的请求形式和一致性要求不同。把一种操作的 schema 直接复制到其他系统，可能让新的读写路径成本过高或难以验证。
 
-### 从访问模式出发
+| 操作 | 候选方案 | 评估理由 |
+|---|---|---|
+| 通过稳定标识获取或更新单个玩家 | DynamoDB | 直接读取项目，并可将流量分布到大量玩家键 |
+| 记录购买并对账相关库存 | Amazon RDS 或 Amazon Aurora | 关系 schema、join、约束和事务语义 |
+| 在内存中快速读写分数排名 | ElastiCache 兼容引擎或 MemoryDB | 判断需要额外缓存还是需要耐久的主内存数据库 |
+| 扫描并汇总留存历史 | Redshift，或采用 Athena 和 S3 的分析设计 | 分析工作可与档案和购买路径独立运行 |
 
-数据库选型取决于应用程序提出的问题类型。请评估以下维度：
+Amazon RDS 提供托管关系型引擎。依据应用兼容性、SQL 功能和迁移要求选择引擎。Aurora 提供兼容 MySQL 和 PostgreSQL 的引擎，以及分布式集群卷。支持的集群最大卷容量取决于引擎版本。AWS 当前文档对兼容版本列出最高 256 TiB，对其他版本列出包括 128 TiB 在内的较低限制。规划时要用准确引擎版本核实扩展和大小限制。若读取必须反映刚提交的购买，应使用集群 writer。
 
-- **数据模型**：带关系和关联的表、文档、键值、图、时间序列、宽列。
-- **访问模式**：读密集型还是写密集型、点查还是复杂查询、OLTP（大量小型事务）还是 OLAP（大型分析扫描）。
-- **一致性与事务**：强一致性、跨行或跨表的 ACID 事务。
-- **规模与延迟**：数据量、每秒请求数、全球分布需求。
-- **运维模型**：托管、无服务器、与现有引擎的兼容性。
+排行榜可使用有序集合保存分数并执行排名操作。检查两名玩家同分和更新重复到达时的行为。决定排行榜是否可从持久保存的对局结果重建。可重建的排名可以放在缓存后面；若有状态服务将内存数据结构作为主数据库，则需设计耐久性。Amazon MemoryDB 兼容 Valkey 和 Redis OSS。将所选引擎及命令版本与应用客户端对照，并使用有代表性的排名查询进行基准测试。
 
-### 关系型数据库：Amazon RDS 与 Aurora
+专用数据存储可直接表达其他访问模式。Amazon Neptune 适用于关系遍历。Amazon DocumentDB 适用于经功能兼容性评估后支持的 MongoDB 兼容文档工作负载。Amazon OpenSearch Service 适用于搜索和日志分析。时间戳指标可评估时序存储。Amazon Timestream for LiveAnalytics 于 2025 年 6 月停止接受新客户，新部署应检查可用的时序方案。
 
-**Amazon RDS** 托管 MySQL、MariaDB、PostgreSQL、Oracle Database、SQL Server 和 Db2：涵盖置备、打补丁、备份、Multi-AZ 与只读副本。您需要选择实例类与存储（gp3、io2 等）。**Amazon Aurora** 是兼容 MySQL 和 PostgreSQL 的 AWS 云原生关系型引擎。它将数据存储在可按分段自动增长（受支持的版本最高 256 TiB，限制取决于引擎版本）的分布式集群卷中，根据 AWS 的数据，其吞吐量可达标准 MySQL 和 PostgreSQL 的数倍。Aurora 还提供快速副本提升、Aurora 副本、Global Database、Serverless v2 以及面向 I/O 密集型工作负载的 Aurora I/O-Optimized。请将关系型数据库用于结构化数据、多表关联与事务处理。
+## 使用有代表性的 DynamoDB 键测量读取容量
 
-**引擎选型**：在 MySQL 与 PostgreSQL 之间选择通常取决于现有技术栈与功能需求（PostgreSQL 拥有更丰富的数据类型和扩展，例如 PostGIS）。选择 Oracle 和 SQL Server 则是出于应用程序兼容性或软件许可考量。对于**同构迁移**（相同引擎，例如 Oracle 迁移到 RDS for Oracle），可使用原生工具或 AWS DMS。对于**异构迁移**（Oracle 迁移到 Aurora PostgreSQL），请使用 AWS Schema Conversion Tool 或 DMS Schema Conversion 配合 DMS 来迁移数据。
+围绕服务已知的键设计档案表。若分区键为 `playerId`，一次请求即可获取该玩家项目。若表还使用 sort key，`GetItem` 必须同时提供两部分。若支持人员需要按其他键列出许多玩家，应建立合适查询路径，并将其成本和写入影响纳入设计。不要让某个繁忙日的所有事件都集中到一把键上。不同键值较多，只有真实流量确实分散时才有帮助。
 
-### 非关系型数据库：DynamoDB
-
-DynamoDB 是一种无服务器键值与文档数据库，在任意规模下均可提供个位数毫秒级延迟，并具备自动多 AZ 复制能力。数据按**分区键**（及可选排序键）组织。使用主键进行查询时效率极高。请围绕访问模式而非实体来设计表结构，并通过选择高基数的键来避免热点分区。核心特性包括：**容量模式**（按需模式，按请求计费，适合不可预测流量；预置模式配合自动扩展，适合可预测流量）、全局二级索引、本地二级索引、**事务**、TTL、Streams、global tables、提供微秒级读取的 **DAX** 以及时间点恢复。DynamoDB 不适合即席关联查询和复杂分析。
-
-### 其他专用数据库
-
-| 需求 | 服务 |
-|---|---|
-| 内存缓存、排行榜、会话存储、亚毫秒级延迟 | Amazon ElastiCache（Redis OSS 或 Valkey、Memcached）、Amazon MemoryDB（持久的 Redis 兼容主数据库） |
-| 面向结构化数据的分析与数据仓库 | Amazon Redshift（列式存储、大规模并行处理、Redshift Serverless、用于查询 S3 的 Spectrum） |
-| 兼容 MongoDB 的文档存储 | Amazon DocumentDB |
-| 宽列存储，兼容 Cassandra | Amazon Keyspaces |
-| 图关系查询 | Amazon Neptune |
-| 时间序列（IoT、监控指标） | Amazon Timestream for InfluxDB。Timestream for LiveAnalytics 仅供现有客户使用。 |
-| 搜索与日志分析 | Amazon OpenSearch Service |
-
-### 匹配场景需求
-
-- 按 ID 查询玩家档案：**DynamoDB**（键值模型、可横向扩展、低延迟），必要时搭配 DAX。
-- 排行榜：ElastiCache 或 MemoryDB 中的 Redis **有序集合（sorted set）**，可在内存中实时排名和更新。
-- 留存报表：在 S3 数据之上使用 **Redshift** 或 Athena。繁重的分析查询不应在事务型数据库上运行。
-- 需要事务与关系完整性的计费和购买记录：**Aurora** 或 RDS。
-
-### 数据库容量规划
-
-对于 RDS 和 Aurora，需选择实例类（vCPU 和内存）、存储类型与 IOPS。预置 IOPS（io2 或 io1）适合持续的高 I/O 负载。Aurora Serverless v2 以 Aurora 容量单位（ACU）衡量容量，并能以小步长自动扩展。对于 DynamoDB，容量按读写**容量单位**（预置模式）或按请求（按需模式）计量。1 个 RCU 为最高 4 KB 的项目提供每秒 1 次强一致性读取，1 个 WCU 为最高 1 KB 的项目提供每秒 1 次写入。最终一致性读取仅消耗一半的 RCU。请按峰值加未来增长进行规划，并启用自动扩展。
-
-## 实践运作方式
-
-为该游戏公司设计架构：
-
-1. 创建名为 `Players` 的 DynamoDB 表，以 `playerId` 作为分区键，上线初期采用按需模式，启用时间点恢复，并为临时项目配置 TTL。
-2. 如果档案读取占主导且需要微秒级延迟，则在前端部署 DAX。
-3. 为排行榜创建一个 MemoryDB 或 ElastiCache for Redis 集群。使用 `ZADD` 和 `ZREVRANGE` 命令。
-4. 通过 Amazon Data Firehose 将游戏事件流式传输到 S3，并使用 Redshift 或 Athena 进行留存分析查询。
-5. 将支付数据保留在启用了 Multi-AZ 的 Aurora PostgreSQL 中，并使用读取器终端节点处理必须与事务保持一致的报表。
+[AWS CLI DynamoDB GetItem 示例](https://docs.aws.amazon.com/cli/latest/userguide/cli_dynamodb_code_examples.html) 会获取一个项目并报告消耗的读取容量。下面的只读改编假设已有训练表，字符串分区键为 `playerId`，且没有 sort key。替换表名、测试玩家 ID 和 Region。示例计算使用实测大小在 4 KB 到 8 KB 之间的可丢弃档案项目。
 
 ```bash
-aws dynamodb create-table --table-name Players \
-  --attribute-definitions AttributeName=playerId,AttributeType=S \
-  --key-schema AttributeName=playerId,KeyType=HASH --billing-mode PAY_PER_REQUEST
+aws dynamodb get-item --region eu-west-1 --table-name PlayersTraining \
+  --key '{"playerId":{"S":"player-991"}}' \
+  --consistent-read --return-consumed-capacity TOTAL \
+  --query 'ConsumedCapacity.{Table:TableName,Units:CapacityUnits}' \
+  --output json
 ```
 
-```text
-ZADD leaderboard 4200 player:991
-ZREVRANGE leaderboard 0 9 WITHSCORES
-```
+[DynamoDB 读写指南](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html) 按 4 KB 单位计算读取。6 KB 项目向上取整为两个单位。此例中强一致读消耗两个单位，同一项目的最终一致读消耗一个，等效大小的事务读消耗四个。预置模式下，每秒约 500 次此类强一致读取需要 1,000 个读取容量单位。表其他部分和索引的流量也需要容量。只读命令投影实际消耗量，不会打印档案内容。
 
-容量计算示例：以强一致性读取一个 6 KB 的项目，每次读取需要 2 个 RCU（6 除以 4 后向上取整）。在每秒 500 次读取的负载下需要 1,000 个 RCU；如果改用最终一致性读取，则只需要 500 个 RCU。
+当到达模式难以预测时，按需容量较方便，但仍受配额和扩展行为约束，应测试预期突发并监控限流和请求延迟。预置模式可为稳定需求定义容量并使用 Auto Scaling。两种模式都应建模项目大小分布、峰值吞吐量及索引写放大。只用小型档案进行的负载测试，不能代表含大型库存属性的生产表。
 
-## 常见误区
+对于库存设计，要比较加载含全部历史项目的玩家档案，与通过一个键只获取当前装备的成本。如果限制检查和大多数游戏界面只需要当前装备，可将其与已归档装饰品分开放在不同项目中。使用实际序列化属性大小测量。检查玩家数据是否能留在第一个读取单位边界内，以及新增道具后会怎样。跨项目变更仍需保留事务或验证规则。
 
-- **用一个数据库承载所有工作负载。** 事务型、分析型与缓存需求各不相同。
-- **像设计关系模式一样建模 DynamoDB。** 请从访问模式出发进行设计。
-- **热点分区键。** 例如以日期作为键会导致写入高度集中。请添加后缀或选择分布均匀的键。
-- **在 OLTP 数据库上运行分析查询。** 这会拖慢应用程序。请使用 Redshift、Athena 或只读副本。
-- **未检查引擎变更就选择迁移工具。** 跨不同引擎迁移需要进行模式转换。
-- **计算容量时忽略项目大小。** 较大的项目会成倍消耗容量单位。
+## 通过事务和分析检查服务边界
 
-## 考试重点
+演练期间创建合成支付和库存变更，按照约定的事务契约验证应用是否一起记录两者。使用合适的一致性设置检查档案读取。将同一对局结果执行两次，确认排行榜遵循预期更新策略。使用一组已知的小型事件运行留存查询，再测试接近生产规模的数据。记录解析和拒绝的记录数，以及报告截止时间，以便独立验证数据库和分析行为。
 
-- 在 RDS、Aurora、DynamoDB、ElastiCache、Redshift 及其他专用数据库之间做出选择。
-- 确定数据库引擎，包括对比 MySQL 与 PostgreSQL，以及区分同构与异构迁移。
-- 规划容量：实例类、预置 IOPS、DynamoDB 容量模式与容量单位。
-- 识别数据访问模式：读密集型、写密集型、键值访问、分析型。
-- 为波动负载选择无服务器数据库选项。
+要将重新设计的应用与旧原型比较，应在同一受控玩家流量下运行留存报告，分别测量报告耗时和档案请求延迟。改变档案数据库规格前，检查共享摄取依赖是否已饱和。即使部分输入迟到，也要确认隔离的夜间报告使用了预期购买和玩家历史。
 
-## 总结
+若点查询目标是微秒级延迟，应先测量可重复且能容忍最终一致性的读取比例，再考虑加速器。缓存未命中或强一致读仍可能访问底层 DynamoDB 表。比较完整混合负载与缓存请求。如果某个项目随时间变大，且访问模型支持，可分离档案路径很少使用的数据，让重复读取保持较小。
 
-- 应根据数据模型与访问模式选择数据库，而非出于习惯。
-- RDS 和 Aurora 服务于关系型工作负载。Aurora 额外提供云原生的扩展性与可用性。
-- DynamoDB 是用于在任意规模下提供个位数毫秒级延迟的无服务器键值与文档存储。
-- ElastiCache 和 MemoryDB 处理内存级需求。Redshift 处理分析工作负载。
-- 同构迁移使用原生工具或 DMS。异构迁移需增加模式转换步骤。
-- 通过实例类、IOPS 和容量单位进行容量规划。
+:::exam-lens 根据访问模式和正确性要求决策
+应用所需事务和 join 使用关系型存储，设计好的键访问使用 DynamoDB，大规模扫描使用分析引擎。不同负载形态可以用不同表示处理同一事件历史。将请求速率换算成容量前，检查一致性和项目大小。
+:::

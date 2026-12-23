@@ -1,112 +1,99 @@
 ---
 id: saa-l-1.2c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
 lang: zh-hans
-title: "威胁检测与治理服务：GuardDuty、Macie、Inspector、Security Hub、Config 与 CloudTrail"
-summary: "选择用于检测威胁、发现敏感数据、扫描漏洞和记录活动的 AWS 安全服务。"
+title: "威胁检测与治理: GuardDuty、Macie、Inspector、Security Hub CSPM、Config 与 CloudTrail"
+summary: "将各项 AWS 安全服务与其产生的证据相对应，并使用培训发现结果验证从检测到审查的工作流。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    title: "What is Amazon GuardDuty?"
+    checked: 2026-12-23
+    expect: ["foundational data sources", "findings"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_guardduty_code_examples.html
+    title: "GuardDuty examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-findings", "detector-id"]
+  - url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+    title: "What is Amazon Inspector?"
+    checked: 2026-12-23
+    expect: ["amazon ec2", "amazon ecr", "lambda"]
+  - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+    title: "What is Amazon Macie?"
+    checked: 2026-12-23
+    expect: ["sensitive data", "amazon s3"]
+  - url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+    title: "Introduction to AWS Security Hub CSPM"
+    checked: 2026-12-23
+    expect: ["security hub cspm", "aggregation"]
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+    title: "What is AWS Config?"
+    checked: 2026-12-23
+    expect: ["configuration", "compliance"]
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+    title: "What is AWS CloudTrail?"
+    checked: 2026-12-23
+    expect: ["cloudtrail", "events"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 安全队列中存在针对同一账户的多条发现
+一家零售商收到了一条威胁检测发现、一条镜像漏洞发现，以及一份指出某个 S3 存储桶包含敏感数据的报告。审计人员还询问是谁修改了一个 security group。响应工单必须明确指出每条信号由哪项服务生成、受影响资源的所有者是谁，以及团队将如何核实问题已解决。
+:::
 
-一家物流公司收到客户发来的告警：其账户中的一台 EC2 实例正在连接已知的加密货币矿池，而一周以来无人察觉。安全负责人还发现，一个 S3 存储桶里存放着包含身份证号码的客户电子表格，多个 AMI 运行着存在漏洞的软件包，而且没人能查清上个月究竟是谁删除了一个安全组。该团队有预算使用托管服务，但没有精力自建检测流水线。
+## 根据问题选择证据来源
 
-## 核心知识
+| 问题 | 服务 | 证据 |
+|---|---|---|
+| 是否存在需要威胁调查的活动？ | Amazon GuardDuty | 包含服务、资源和事件上下文的威胁检测发现 |
+| 哪个受支持的工作负载存在软件漏洞或意外暴露？ | Amazon Inspector | 针对受支持的 EC2 实例、ECR 镜像或 Lambda 函数的发现 |
+| S3 资产中哪里可能包含敏感数据？ | Amazon Macie | 发现结果或敏感数据发现 |
+| 当前资源配置是否符合已批准规则？ | AWS Config | 受支持已记录资源的配置与合规历史记录 |
+| 是谁发出了已记录的 API 或账户请求？ | AWS CloudTrail | 包含身份、时间和已记录 API 详情的事件 |
+| 如何在一个地方审查已配置的发现与安全控制？ | AWS Security Hub CSPM | 已配置账户与区域的集中发现及控制结果 |
 
-考试通常会按应用场景描述各类安全服务。最可靠的区分方法是看每项服务各自回答什么问题。
+GuardDuty 使用基础数据源，包括 CloudTrail 管理事件、与 EC2 关联的 VPC 流日志以及 DNS 日志。保护计划可以增加其他相关数据源的覆盖范围。请确认团队负责的账户和区域的启用情况与覆盖范围。发现结果是供防御人员审查的带上下文信号，其本身并不能证明业务影响或指明正确修复措施。在决定事件所需操作前，将发现时间戳与已批准变更、受影响账户及所涉角色会话进行比对。
 
-| 问题 | 服务 |
-|---|---|
-| 当前是否有人正在攻击或滥用我的账户或工作负载？ | Amazon GuardDuty |
-| S3 中的敏感数据存放在哪里？ | Amazon Macie |
-| 我的实例、容器镜像和 Lambda 函数是否存在漏洞？ | Amazon Inspector |
-| 跨账户和跨服务的整体安全态势如何？ | AWS Security Hub |
-| 谁在何时从何处调用了哪个 API？ | AWS CloudTrail |
-| 我的资源配置是什么，是否偏离了合规规则？ | AWS Config |
-| 某条安全发现是如何引起的，影响了多大范围？ | Amazon Detective |
+Inspector 扫描受支持的工作负载，并报告覆盖范围内的软件问题或暴露情况。应对存在漏洞的镜像时，应核实实际部署的是哪个摘要（digest），基于合适的新基础镜像重建，并核实新的已部署摘要及重新扫描状态。仅修复注册表中的镜像标签不会替换已在运行旧镜像层的任务。如果某问题已有记录但暂无可行修复，请按组织审查流程上报，并将受影响工作负载与报告服务分开记录。
 
-### Amazon GuardDuty
+Macie 可以使用自动发现或配置的发现作业来发现 S3 中的敏感数据。确认搜索范围以及是否应用了采样。培训请使用合成数据，并检查发现是否已送达受访问控制的审查队列。避免在调查笔记中记录真实个人数据。发现结果可以引导检查哪些主体拥有访问权限，以及存储桶、分类和保留所有者能否安全定位对象，但不会自动决定每个涉及的数据集应由哪个业务组查看。
 
-GuardDuty 是一项托管威胁检测服务。它分析 CloudTrail 管理事件与数据事件、VPC 流日志、DNS 查询日志；启用可选保护计划后，还可分析 S3 数据事件、EKS 审计日志与运行时活动、RDS 登录活动、Lambda 网络活动以及 EBS 卷或 S3 对象中的恶意软件。它结合威胁情报源和机器学习生成带有严重性等级的发现。对于基础数据源，您无需安装代理，也无需自行启用日志。在组织中，可由一个委派管理员账户为所有成员账户启用 GuardDuty。安全发现可触发 EventBridge 规则，进而调用 Lambda 或 Systems Manager 隔离实例。
+## 从源账户和区域检索培训发现结果
 
-### Amazon Macie
-
-Macie 用于发现和保护 Amazon S3 中的敏感数据。它会对存储桶进行清点，标记公开或未加密的存储桶，并运行使用托管数据标识符（例如信用卡号和身份证号）及自定义标识符的发现作业。结果会生成安全发现并发送至 Security Hub 和 EventBridge。当需求是“在 S3 中查找个人身份信息”时，请选择 Macie。
-
-### Amazon Inspector
-
-Inspector 扫描 Amazon EC2 实例、Amazon ECR 中的容器镜像以及 AWS Lambda 函数中的软件漏洞和意外网络暴露。它会持续运行，并在发布新漏洞或工作负载发生变化时自动重新扫描。发现结果包含基于可利用性和暴露程度的风险评分。EC2 扫描使用 Systems Manager 代理，对未安装代理的实例则支持无代理扫描方式。
-
-### AWS Security Hub
-
-Security Hub 汇总来自 GuardDuty、Inspector、Macie、Firewall Manager、IAM Access Analyzer 及合作伙伴产品的安全发现，将其规范化为标准格式，并对照 AWS 基础安全最佳实践和 CIS AWS Foundations Benchmark 等标准执行自动化检查。它提供安全评分，并作为跨账户和跨区域查看安全趋势的统一入口。
-
-### AWS CloudTrail
-
-CloudTrail 将 API 调用和控制台操作记录为事件。**管理事件**（控制平面操作，例如 `CreateBucket`）默认记录在 90 天的事件历史记录中。**数据事件**（例如 S3 `GetObject` 和 Lambda `Invoke`）会产生额外费用且必须手动启用。**跟踪（trail）**可将事件投递至 S3（也可选择投递至 CloudWatch Logs），并可覆盖所有区域以及整个组织。请开启日志文件验证以检测篡改，使用 KMS 加密，并将日志发送到访问受限的独立日志归档账户。CloudTrail Lake 支持对事件执行 SQL 查询。
-
-### AWS Config
-
-Config 记录受支持资源的配置更改并保留变更历史。**Config 规则**对照预期设置评估资源（例如“S3 存储桶必须启用加密”或“安全组不得在 22 端口上允许 0.0.0.0/0”）。**修复操作**使用 Systems Manager Automation 文档自动修复不合规资源。**合规性包（Conformance packs）**将多条规则打包管理，聚合器则从多个账户收集数据。
-
-### 同一家族中的其他服务
-
-- **Amazon Detective** 基于 CloudTrail、VPC 流日志和 GuardDuty 发现构建关系图谱，用于调查根本原因。
-- **IAM Access Analyzer** 查找在信任区域之外共享的资源以及未使用的访问权限。
-- **AWS Systems Manager Patch Manager** 负责应用补丁。Inspector 发现漏洞，Patch Manager 修复漏洞。
-- **Amazon Security Lake** 在您的账户中以标准格式（OCSF）集中存储安全数据。
-
-## 实践运作方式
-
-基于托管服务构建的挖矿事件响应方案：
-
-1. 通过组织的委派管理员在所有账户和区域中启用 GuardDuty。控制台中会出现诸如 `CryptoCurrency:EC2/BitcoinTool.B!DNS` 的安全发现。
-2. 创建一条匹配高严重性 GuardDuty 发现的 EventBridge 规则。
-3. 将目标指向一个 Lambda 函数（或 SSM Automation），把该实例的安全组替换为隔离安全组、为卷创建快照并为其打标签。
-4. 在存放电子表格的存储桶上启用 Macie 并运行发现作业，随后通过加密和收紧策略修复存储桶。
-5. 为 EC2 和 ECR 启用 Inspector，根据发现结果排定打补丁优先级并构建新的黄金 AMI。
-6. 在 CloudTrail 事件历史记录中检索 `DeleteSecurityGroup`，查看 `userIdentity` 以确认操作人。
-7. 使用 Config 查看安全组在变更前的配置状态，并添加一条规则对开放 SSH 进行告警。
-
-匹配严重性 7 及以上 GuardDuty 发现的 EventBridge 事件模式：
-
-```json
-{
-  "source": ["aws.guardduty"],
-  "detail-type": ["GuardDuty Finding"],
-  "detail": { "severity": [{ "numeric": [">=", 7] }] }
-}
-```
-
-从 CLI 查询事件：
+[AWS CLI GuardDuty 示例](https://docs.aws.amazon.com/cli/latest/userguide/cli_guardduty_code_examples.html)可检索现有发现的详情。下面的调整版本仅显示其 ID、类别、严重性和最后更新时间。它假设沙盒中已存在检测器和已批准的培训发现。请在正确区域替换该沙盒的检测器 ID 和发现 ID。该命令只读取发现，不改变其状态。
 
 ```bash
-aws cloudtrail lookup-events \
-  --lookup-attributes AttributeKey=EventName,AttributeValue=DeleteSecurityGroup \
-  --max-results 5
+detector_id='11111111111111111111111111111111'
+finding_id='22222222222222222222222222222222'
+aws guardduty get-findings --region eu-west-1 \
+  --detector-id "$detector_id" --finding-ids "$finding_id" \
+  --query 'Findings[].{Id:Id,Type:Type,Severity:Severity,UpdatedAt:UpdatedAt}' \
+  --output json
 ```
 
-## 常见误区
+记录源服务、发现 ID、所属账户、区域和时间戳。如果启用了集中集成，请与中心系统的副本进行对比。验证审查工作流会为预期发现创建一个事件，并在再次收到该发现时在同一事件上记录更新。重复事件可能是现有发现的后续状态。请按需使用源标识符去重，并保留足够上下文以区分影响同一资源的不同事件。
 
-- **用 GuardDuty 查找敏感数据。** 这是 Macie 的职责，GuardDuty 负责发现威胁。
-- **指望 CloudTrail 直接告警。** 它只负责记录。请将其与 CloudWatch 指标筛选器、EventBridge 或 GuardDuty 配合使用。
-- **保持数据事件关闭。** 管理事件无法显示是谁读取了某个 S3 对象。
-- **把跟踪日志留在攻击者也能访问的同一账户中。** 应将日志发送到锁定隔离的日志归档账户。
-- **混淆 Config 与 CloudTrail。** CloudTrail 记录谁做了什么；Config 记录资源当前配置是什么以及是否合规。
-- **仅在单个区域启用安全服务。** 威胁同样会出现在未使用的区域中。
+测试工单如何分配所有者。例如，ECR 发现归属应用部署所有者，而数据分类发现归属数据所有者和云安全团队。共享的高严重性发现应及时进入约定好的事件流程。记录所有者在解决时必须捕获的证据，例如新的部署标识符和有效的重新扫描结果，或已修正的访问策略及来自预期客户端的验证。分配工单与证明恢复是两个不同步骤。
 
-## 考试重点
+## 对比变更、当前状态与策略预期
 
-- 将具体需求准确映射到 GuardDuty、Macie、Inspector、Security Hub、Detective、Config 或 CloudTrail。
-- 使用 EventBridge、Lambda 和 Systems Manager 设计自动化修复流程。
-- 利用组织级功能跨账户集中收集日志与安全发现。
-- 通过日志文件验证、KMS 加密和独立账户保护审计日志。
-- 选择 Config 规则检测合规性漂移，选择 CloudTrail 进行 API 审计。
+使用 CloudTrail 识别修改了 security group 的已记录活动并核实身份与时间。使用 AWS Config 查看受支持资源在变更前后的已记录配置，以及对照预期规则的合规性。检查记录与投递设置。某些对象级操作需要收集数据事件，因此在假设跟踪应包含某次数据访问之前先核实相关事件覆盖范围。如果事件缺失，请依据记录设置与投递状态评估现有证据。
 
-## 总结
+Security Hub CSPM 评估已配置的安全标准，并可聚合来自受支持服务以及已启用账户和区域的发现。集中审查简化了所有者分配，但原始检测服务在查看细节时仍然有用。在报告全组织覆盖之前，将成员账户和区域与预期清单对比，并评估源服务被禁用或未配置的情况。在每个重要覆盖分段中抽样一条合成发现，验证其通过已配置集成的传播情况。同时确认通知和事件标题中不含敏感个人数据。
 
-- GuardDuty 基于日志和情报源检测威胁，Macie 在 S3 中查找敏感数据，Inspector 扫描漏洞。
-- Security Hub 聚合安全发现并对照标准检查；Detective 协助根因调查。
-- CloudTrail 记录 API 活动：管理事件默认包含在事件历史中，数据事件需主动启用。
-- Config 跟踪资源状态并评估规则，还可配合修复操作。
-- EventBridge 将安全发现连接到自动化响应。
-- 通过组织在所有账户和区域中启用这些服务。
+:::exam-lens 根据所需证据选择服务
+威胁检测使用 GuardDuty，受支持工作负载发现使用 Inspector，S3 敏感数据使用 Macie，已记录配置使用 Config，已记录活动使用 CloudTrail。使用 Security Hub CSPM 审查已配置控制和聚合发现。核实是哪个账户、区域和保护计划产生了证据。
+:::
+
+## 携带证据与归属交接发现结果
+
+响应人员应记录发现 ARN、检测器区域、源账户、类型、资源和事件时间窗口。将原始工作负载标识符保存在受限事件记录中。演练使用已批准的测试发现。指派一名负责人保留遥测数据，并指派一名应用所有者验证预期工作负载行为。他们可以将发现窗口与部署时间线对比，判断资源活动是否符合预期。
+
+假设相邻工作负载在同一小时内发生了一次计划内的 security group 变更。从 CloudTrail 检索相关 API 事件，并将其资源 ID 和时间戳与 GuardDuty 资源进行比对。随后查询 AWS Config 历史记录以查看当时该 security group 的状态。这可以确定两次变更是否涉及同一工作负载。如果无法建立关联，请将这一低置信度观察保留在时间线中，避免仅凭该证据关闭工单。
+
+在安全团队队列和受影响账户两边同时审查关闭状态。已完成的工单应包含修复状态、后续检查证据，以及负责调查任何剩余告警的明确所有者。

@@ -1,105 +1,145 @@
 ---
 id: saa-l-1.3c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.3]
 lang: ja
-title: "データ保護、ガバナンス、復旧: S3制御、Object Lock、Backup、コンプライアンス"
-summary: "コンプライアンスと復旧の要件を満たすために、データアクセス、保持、分類、バックアップ、レプリケーションの制御を適用します。"
+title: "データ保護、ガバナンス、復旧: S3 コントロール、Object Lock、Backup、コンプライアンス"
+summary: "コンプライアンスと復旧要件を満たすため、データアクセス、保持、分類、バックアップ、レプリケーションの制御を適用します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+    title: "Locking objects with Object Lock"
+    checked: 2026-12-23
+    expect: ["object lock", "compliance mode"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html
+    title: "Retaining multiple versions of objects with S3 Versioning"
+    checked: 2026-12-23
+    expect: ["versioning"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+    title: "Replicating objects within and across Regions"
+    checked: 2026-12-23
+    expect: ["replication"]
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+    title: "What is AWS Backup?"
+    checked: 2026-12-23
+    expect: ["backup plan", "vault"]
+  - url: https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html
+    title: "What is AWS Artifact?"
+    checked: 2026-12-23
+    expect: ["compliance"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object-lock-configuration.html
+    title: "Get the Object Lock configuration with AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-object-lock-configuration", "defaultretention"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html
+    title: "Configuring S3 Object Lock"
+    checked: 2026-12-23
+    expect: ["existing s3 bucket", "object lock"]
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html
+    title: "Continuous backups and point-in-time recovery"
+    checked: 2026-12-23
+    expect: ["snapshot backups", "point-in-time recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
 ## シナリオ
 
-地方銀行は、融資記録を7年間変更されない状態で保持し、管理者を含め誰も改ざんしていないことを証明し、誤った更新が発生した後にデータベースを過去35日間の任意の時点に復元し、さらに重要データのコピーを別のリージョンに保持する必要があります。また、銀行自身の監査人向けに、AWSが自社の統制について公開しているコンプライアンスレポートも必要としています。この設計では、保持ルール、アクセス制御、および復旧を連携させる必要があります。
+ある地方銀行は、融資記録を 7 年間改ざんされずに保持し、管理者を含め誰も変更していないことを証明し、誤更新の後に過去 35 日間の任意時点へデータベースを復元し、さらに重要データのコピーを別リージョンに保持する必要があります。監査人向けに AWS 自身のコントロールに関するコンプライアンスレポートも必要です。保持ルール、アクセス制御、復旧を結び付けた設計が求められます。
 
-## 押さえておくべきこと
+## 知っておくべきこと
 
 ### データ分類とガバナンス
 
-ガバナンスは、保有しているデータを把握することから始まります。データを機密性（パブリック、社内、機密、規制対象）ごとに分類し、ポリシーがタグに追従できるようにタグでラベル付けします。Amazon MacieはS3内の機密データを検出します。タグベースのアクセス制御（ABAC）では、IAMポリシーでプリンシパルタグとリソースタグを比較できます。AWS Lake Formationは、データレイクに対して列レベルおよび行レベルのアクセス許可を追加します。AWS Organizationsのタグポリシーは、タグの一貫性を保ちます。AWS ConfigとSecurity Hubは、バケットやボリュームが暗号化されており、パブリックになっていないことを確認します。
+ガバナンスは保有データの把握から始まります。機密度（公開、社内、機密、規制対象）でデータを分類し、ポリシーがタグに追従できるようラベル付けします。Amazon Macie は S3 内の機密データを発見します。タグベースアクセス制御（ABAC）により IAM ポリシーはプリンシパルタグとリソースタグを比較できます。AWS Lake Formation はデータレイクに列・行レベル権限を追加します。AWS Organizations のタグポリシーはタグの一貫性を保ち、AWS Config と Security Hub はバケットやボリュームが暗号化され非公開であることを確認します。
 
-### S3データへのアクセス制御
+### S3 データへのアクセス制御
 
-S3には、組み合わせて評価される複数のレイヤーがあります。
+S3 には一緒に評価される複数のレイヤーがあります。
 
-- **Block Public Access**をアカウントレベルおよびバケットレベルで有効にすると、パブリックACLやポリシーが上書きされます。バケットを公開する必要がある場合を除き、すべてのアカウントで有効にしてください。
-- **バケットポリシー**は、クロスアカウントアクセスや条件付きアクセス（`aws:SourceVpce`、`aws:PrincipalOrgID`、`aws:SecureTransport`）に使用します。
-- **Object Ownership**を「バケット所有者強制（bucket owner enforced）」に設定すると、ACLが無効になり、ポリシーのみがアクセス制御手段となります。
-- **アクセスポイント**は、共有バケットに対してアプリケーションごとに固有の名前とポリシーを提供します。
-- **署名付きURL（Presigned URL）**は、単一オブジェクトに対する期間限定のアクセスを提供します。
-- **MFA Delete**（バージョニングと併用）は、バージョンの削除やバージョニング設定の変更にMFAを要求します。
+- **Block Public Access**（アカウントおよびバケットレベル）は公開 ACL とポリシーを上書きします。公開が必須のバケットを除き全アカウントで有効化します。
+- **バケットポリシー**によるクロスアカウントおよび条件付きアクセス（`aws:SourceVpce`、`aws:PrincipalOrgID`、`aws:SecureTransport`）。
+- **Object Ownership** を「bucket owner enforced」に設定して ACL を無効化し、ポリシーのみをアクセス制御手段にする。
+- **Access points** により共有バケット上でアプリごとに固有の名前とポリシーを与える。
+- **署名付き URL** により 1 オブジェクトへの期限付きアクセスを与える。
+- **MFA Delete**（バージョニング併用）によりバージョン削除やバージョニング変更に MFA を必須とする。
 
-### 保持とイミュータビリティ（不変性）
+### 保持とイミュータビリティ
 
-**S3 Versioning**はオブジェクトのすべてのバージョンを保持するため、上書きや削除を取り消すことができます。削除を実行してもデータは消去されず、削除マーカーが追加されます。**S3 Object Lock**はWrite Once, Read Many（WORM）保護を提供し、バージョニングが有効なバケットで機能します。これには2つの保持モードがあります。
+**S3 Versioning** はオブジェクトのすべてのバージョンを保持するため、上書きや削除を元に戻せます。削除はデータを消す代わりに削除マーカーを追加します。**S3 Object Lock** はバージョニング有効バケットで WORM（Write Once, Read Many）保護を提供し、2 つの保持モードがあります。
 
-| モード | 期限前に保護を解除できるユーザー | 主な用途 |
+| モード | 終了前に保護を解除できる対象 | 代表的用途 |
 |---|---|---|
-| ガバナンス（Governance） | 特別なアクセス許可（`s3:BypassGovernanceRetention`）を持つユーザー | 例外的な解除経路を残した社内保持ルール |
-| コンプライアンス（Compliance） | ルートユーザーを含め、誰も解除できません。保持期間を短縮することもできません。 | 不変性が求められる規制要件 |
+| Governance | 特別権限（`s3:BypassGovernanceRetention`）を持つユーザー | 例外措置を許す社内保持ルール |
+| Compliance | ルートユーザーを含む全員が不可。保持期間は短縮できない。 | イミュータビリティ必須の規制 |
 
-**リーガルホールド（Legal hold）**は保持期間とは別の仕組みです。解除されるまで削除を防止し、有効期限はありません。**S3 Glacier Vault Lock**は、S3 Glacierボールトに対して同様のロックを提供します。S3の**ライフサイクルルール**はオブジェクトを移行および失効させるため、保持期間が終了した時点でデータが削除されます。
+**リーガルホールド（legal hold）**は保持期間とは独立しており、解除されるまで削除を防ぎ、有効期限はありません。**S3 Glacier Vault Lock** は S3 Glacier ボールトに同様のロックを提供します。S3 の **ライフサイクルルール** はオブジェクト移行や対象バージョンの期限切れを行えます。現行バージョンの期限切れは削除マーカーを作成する場合があります。保護バージョンは保持期間とリーガルホールドが削除を許可するまでバージョン ID で復旧可能です。
 
 ### バックアップとレプリケーション
 
-**AWS Backup**は、EC2とEBS、RDSとAurora、DynamoDB、EFS、FSx、S3、DocumentDB、Neptune、Storage Gatewayなど多くのサービスにまたがるバックアップポリシーを一元管理するサービスです。**バックアッププラン**では、スケジュール、バックアップウィンドウ、ライフサイクル（コールドストレージへの移行と有効期限）、およびコピールールを定義します。バックアップは**バックアップボールト**に保存され、**Vault Lock**（WORM）でロックでき、クロスリージョンおよびクロスアカウントでコピーできます。Backupは、**Backup Audit Manager**を通じて組織全体のポリシーと監査フレームワークをサポートします。
+**AWS Backup** は EC2/EBS、RDS/Aurora、DynamoDB、EFS、FSx、S3、DocumentDB、Neptune、Storage Gateway など多くのサービスを横断する中央バックアップポリシーサービスです。**バックアッププラン**でスケジュール、ウィンドウ、ライフサイクル（コールド移行と期限切れ）、コピールールを定義します。バックアップは **バックアップボールト** に入り、**Vault Lock**（WORM）でロックしたりクロスリージョン・クロスアカウントでコピーできます。**Backup Audit Manager** により組織全体のポリシーと監査フレームワークを支援します。
 
-サービス固有のオプションも重要です。
+サービスネイティブのオプションも重要です。
 
-- **RDSの自動バックアップ**は保持期間内（1日から35日間）のポイントインタイムリカバリを提供し、**手動スナップショット**は削除されるまで残ります。
-- **EBSスナップショット**は増分バックアップであり、裏側でS3に保存されます。Amazon Data Lifecycle Managerがこれらを自動化します。
-- **DynamoDB**には、オンデマンドバックアップと過去35日間のポイントインタイムリカバリがあります。
-- **S3 Replication**: Cross-Region Replication（CRR）とSame-Region Replication（SRR）は新しいオブジェクトを非同期でコピーし、両方のバケットでバージョニングが必要です。既存のオブジェクトはBatch Replicationでコピーします。Replication Time Controlは、ほとんどのオブジェクトに対して15分以内のレプリケーション目標を追加します。
+- **RDS 自動バックアップ**は保持期間内（1〜35 日）のポイントインタイムリカバリを提供し、**手動スナップショット**は削除まで残ります。
+- **EBS スナップショット**は増分で内部的に S3 に保存され、Amazon Data Lifecycle Manager で自動化できます。
+- **DynamoDB** はオンデマンドバックアップと 1〜35 日の設定可能なポイントインタイムリカバリを備えます。
+- **S3 レプリケーション**: CRR（Cross-Region Replication）と SRR（Same-Region Replication）は新規オブジェクトを非同期コピーし、両バケットでバージョニングが必要です。既存オブジェクトは Batch Replication でコピーします。Replication Time Control は大半のオブジェクトに 15 分目標を追加します。
 
-### コンプライアンス要件の達成
+### コンプライアンス要件への対応
 
-AWSは責任共有モデルを採用しています。AWSがインフラストラクチャの認証を取得し、ユーザーは自身のワークロードを構成する必要があります。**AWS Artifact**は、AWSのコンプライアンスレポート（SOC、PCI、ISO）および契約書を取得するポータルです。**AWS Audit Manager**は、ユーザー自身の統制に関する証跡を収集します。**Config適合パック（Conformance Packs）**とSecurity Hubの標準は、設定をチェックします。リージョンの選択と、使用可能なリージョンを制限するサービスコントロールポリシー（SCP）は、データレジデンシー要件の達成に役立ちます。
+AWS は責任共有モデルです。AWS がインフラを認証し、利用者がワークロードを設定します。**AWS Artifact** は AWS のコンプライアンスレポート（SOC、PCI、ISO）と契約書のポータルです。**AWS Audit Manager** は自社コントロールの証跡を集めます。**Config 適合パック**と Security Hub 標準が設定を検査します。リージョン選択とリージョン制限 SCP はデータレジデンシー要件に役立ちます。
 
-## 実際の仕組み
+## 実践での構成方法
 
-銀行向けの設計は次のとおりです。
+銀行向け設計です。
 
-1. 作成時にバージョニングとObject Lockを有効にしたバケットを作成します。コンプライアンスモードで7年間のデフォルト保持期間を設定します。
-2. Block Public Access、バケット所有者強制の所有権設定、およびカスタマーマネージドキーを使用したSSE-KMSを有効にします。
-3. 2つ目のリージョンにあるバケットへのCRRを設定し、そのリージョンにレプリカキーを配置します。
-4. 90日後にオブジェクトをS3 Glacier Flexible Retrievalへ移行し、保持期間終了後に現行バージョンを失効させるライフサイクルルールを追加します。
-5. RDSデータベース用のAWS Backupプランを作成します。35日間保持の日次バックアップ、別リージョンのボールトへのコピー、およびロックされたボールトを設定します。
-6. 監査人向けにAWS ArtifactからAWSのSOCおよびPCIレポートをダウンロードし、Audit Managerで銀行自身の統制をマッピングします。
+1. 新しい汎用バケットでバージョニングと Object Lock を有効化するか、既存バケット向けの文書化手順を評価します。Compliance モードでデフォルト保持期間を 7 年に設定します。
+2. Block Public Access、bucket-owner-enforced 所有権、カスタマーマネージドキーによる SSE-KMS を有効化します。
+3. 第 2 リージョンのバケットへ CRR を設定し、そのリージョンにレプリカキーを用意します。
+4. 90 日後のライフサイクル移行を設定し、非現行バージョンの期限切れを別途定義します。保持対象バージョンとリーガルホールドがライフサイクルポリシー後も維持されることを確認します。
+5. 対応するソースデータベースに 35 日保持の継続バックアップを使用します。日次スナップショットバックアップルールを追加し、復旧リージョンのロック済みボールトへコピーします。コピーは個別の復旧ポイントとして扱います。
+6. 監査人向けに AWS Artifact から AWS の SOC・PCI レポートをダウンロードし、Audit Manager で銀行自身のコントロールをマッピングします。
 
-デフォルトの保持設定はCLIから構成できます。
-
-```bash
-aws s3api put-object-lock-configuration --bucket loan-records-prod \
-  --object-lock-configuration '{"ObjectLockEnabled":"Enabled","Rule":{"DefaultRetention":{"Mode":"COMPLIANCE","Years":7}}}'
-```
-
-誤った更新に対するポイントインタイムリカバリは次のとおりです。
+AWS CLI `get-object-lock-configuration` 例から適応しています。Object Lock がすでに有効化されたバージョニング付き汎用トレーニングバケットを使い、実際のアカウント ID を指定してください。このコマンドは保持期間変更や個別オブジェクトアクセスなしでバケットデフォルトを表示します。
 
 ```bash
-aws rds restore-db-instance-to-point-in-time --source-db-instance-identifier loans-db \
-  --target-db-instance-identifier loans-db-restore --restore-time 2026-11-20T09:15:00Z
+aws s3api get-object-lock-configuration \
+  --bucket amzn-s3-demo-bucket \
+  --expected-bucket-owner 111122223333 \
+  --query 'ObjectLockConfiguration.{Enabled:ObjectLockEnabled,Mode:Rule.DefaultRetention.Mode,Years:Rule.DefaultRetention.Years}' \
+  --output json
 ```
+
+銀行構成では `Enabled`、`COMPLIANCE`、`7` を期待します。デフォルト項目が欠けている場合はバケットルール調査が必要です。明示的なバージョンレベル設定が優先され得るため、個別オブジェクトバージョンも別途確認してください。適用変更を承認するのは、規制確認、短期データでのテスト、および全保持期間にわたるレプリカ暗号化キー管理者の確認が終わってからにしてください。
+
+復旧リハーサルでは、選択タイムスタンプ、実際の完了時刻、最初に確認された正常トランザクションを記録します。コピー済みスナップショットが 01:00 で誤更新が 14:00 に起きた場合、ソースが利用可能であれば継続バックアップで 14:00 前の有効時刻へ復元します。ソースリージョンが使えない場合、01:00 のコピーは別の復旧ポイントになります。両経路をテストし両方の計測結果を記録してください。
 
 ## よくある落とし穴
 
-- **規制当局が不変性を求めているのにガバナンスモードを選択すること。** 誰もバイパスできないのはコンプライアンスモードです。
-- **計画なしにバケット作成後にObject Lockを有効にしようとすること。** バージョニングが必要であり、データをロードする前に計画しておく必要があります。
-- **レプリケーションが削除や既存オブジェクトも自動的にコピーすると想定すること。** 既存オブジェクトにはBatch Replicationが必要であり、削除マーカーはデフォルトではレプリケートされません。
-- **バックアップを同じアカウントと同じリージョンのみに保持すること。** アカウント侵害やリージョン障害が発生するとバックアップも失われます。クロスアカウントおよびクロスリージョンでコピーしてください。
-- **ArtifactとAudit Managerを混同すること。** ArtifactはAWS側のレポートを提供し、Audit Managerはユーザー側の証跡を収集します。
-- **ACLに依存すること。** バケット所有者強制でACLを無効にし、ポリシーを使用してください。
+- **規制がイミュータビリティを求めるのに Governance モードを選ぶ。** 誰もバイパスできないのは Compliance モードです。
+- **計画なしに既存バケット作成後で Object Lock を有効化する。** バージョニングが必須であり、データ投入前に計画すべきです。
+- **レプリケーションが削除や既存オブジェクトを自動コピーすると期待する。** 既存オブジェクトは Batch Replication が必要で、削除マーカーはデフォルトでレプリケートされません。
+- **バックアップを同じアカウントとリージョンだけに置く。** アカウント侵害やリージョン障害でバックアップも失われます。クロスアカウント・クロスリージョンへコピーしてください。
+- **Artifact と Audit Manager を混同する。** Artifact は AWS のレポート、Audit Manager は自社の証跡収集です。
+- **ACL に依存する。** bucket owner enforced で無効化しポリシーを使います。
 
-## 試験のポイント
+## 試験の焦点
 
-- 保持要件に応じてObject Lockのモード、リーガルホールド、Vault Lockを選択できるようにします。
-- 削除からの保護のために、バージョニング、MFA Delete、レプリケーションを組み合わせます。
-- ポリシーベースの一元的なバックアップにはAWS Backupを選び、ポイントインタイムリカバリには各サービスのネイティブ機能を選びます。
-- AWSのコンプライアンス文書にはArtifactを、ガバナンスにはMacie、Config、Lake Formationを使用します。
-- 復旧のためにクロスリージョンおよびクロスアカウントのコピーを設計します。
+- 保持要件に応じて Object Lock モード、リーガルホールド、Vault Lock を選ぶ。
+- 削除対策としてバージョニング、MFA Delete、レプリケーションを組み合わせる。
+- 中央ポリシーバックアップは AWS Backup、ポイントインタイムリカバリはネイティブ機能を選ぶ。
+- AWS コンプライアンス文書には Artifact、ガバナンスには Macie、Config、Lake Formation を使う。
+- 復旧向けにクロスリージョンおよびクロスアカウントコピーを設計する。
 
 ## まとめ
 
-- データを分類してタグ付けし、ポリシー、Block Public Access、タグでアクセスを強制します。
-- バージョニングは上書きや削除から保護します。Object LockはガバナンスモードまたはコンプライアンスモードでWORM保持を提供します。
-- AWS Backupはバックアッププラン、ボールト、クロスリージョンコピー、Vault Lockを一元化します。
-- S3レプリケーションにはバージョニングが必要で、デフォルトでは新しいオブジェクトが対象になります。
-- RDSとDynamoDBは最大35日間のポイントインタイムリカバリを提供します。
-- ArtifactはAWSのコンプライアンスレポートを提供し、Audit Managerは自社の統制に関する証跡を収集します。
+- データを分類・タグ付けし、ポリシー、Block Public Access、タグでアクセスを制御する。
+- バージョニングは上書きや削除を防ぎ、Object Lock は Governance または Compliance モードで WORM 保持を提供する。
+- AWS Backup はバックアッププラン、ボールト、クロスリージョンコピー、Vault Lock を一元管理する。
+- S3 レプリケーションにはバージョニングが必要で、デフォルトでは新規オブジェクトのみを対象とする。
+- RDS と DynamoDB は最大 35 日のポイントインタイムリカバリを提供する。
+- Artifact は AWS コンプライアンスレポートを提供し、Audit Manager は自社コントロールの証跡を集める。

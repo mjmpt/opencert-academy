@@ -1,112 +1,99 @@
 ---
 id: saa-l-1.2c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
 lang: fr
-title: "Services de détection des menaces et de gouvernance: GuardDuty, Macie, Inspector, Security Hub, Config et CloudTrail"
-summary: "Choisissez les services de sécurité AWS qui détectent les menaces, trouvent les données sensibles, recherchent les vulnérabilités et enregistrent l'activité."
+title: "Détection des menaces et gouvernance : GuardDuty, Macie, Inspector, Security Hub CSPM, Config et CloudTrail"
+summary: "Associez chaque service de sécurité AWS aux preuves qu'il produit et vérifiez un flux allant de la détection à la revue avec un constat de formation."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    title: "What is Amazon GuardDuty?"
+    checked: 2026-12-23
+    expect: ["foundational data sources", "findings"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_guardduty_code_examples.html
+    title: "GuardDuty examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-findings", "detector-id"]
+  - url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+    title: "What is Amazon Inspector?"
+    checked: 2026-12-23
+    expect: ["amazon ec2", "amazon ecr", "lambda"]
+  - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+    title: "What is Amazon Macie?"
+    checked: 2026-12-23
+    expect: ["sensitive data", "amazon s3"]
+  - url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+    title: "Introduction to AWS Security Hub CSPM"
+    checked: 2026-12-23
+    expect: ["security hub cspm", "aggregation"]
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+    title: "What is AWS Config?"
+    checked: 2026-12-23
+    expect: ["configuration", "compliance"]
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+    title: "What is AWS CloudTrail?"
+    checked: 2026-12-23
+    expect: ["cloudtrail", "events"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief La file de sécurité contient plusieurs constats sur le même compte
+Un détaillant reçoit un constat de détection de menace, un constat de vulnérabilité d'image et un rapport indiquant qu'un compartiment S3 contient des données sensibles. L'audit demande aussi qui a modifié un security group. Le ticket de réponse doit identifier le service ayant produit chaque signal, le propriétaire de la ressource concernée et la façon dont l'équipe vérifiera la résolution.
+:::
 
-Une entreprise de logistique reçoit une alerte d'un client: une instance EC2 de son compte contacte un pool connu de minage de cryptomonnaie. Personne ne l'a remarqué pendant une semaine. Le responsable de la sécurité découvre également qu'un compartiment S3 contient des feuilles de calcul de clients avec des numéros d'identification nationaux, que plusieurs AMI exécutent des paquets vulnérables et que personne ne peut dire qui a supprimé un groupe de sécurité le mois dernier. L'équipe dispose d'un budget pour des services gérés, pas pour construire un pipeline de détection.
+## Sélectionnez la source de preuve à partir de la question
 
-## Ce qu'il faut savoir
+| Question | Service | Preuve |
+|---|---|---|
+| Existe-t-il une activité nécessitant une enquête sur les menaces ? | Amazon GuardDuty | Un constat de détection de menace avec contexte de service, de ressource et d'événement |
+| Quelle charge de travail compatible présente une vulnérabilité logicielle ou exposition non souhaitée ? | Amazon Inspector | Un constat pour une instance EC2, image ECR ou fonction Lambda compatible |
+| Où le patrimoine S3 pourrait-il contenir des données sensibles ? | Amazon Macie | Résultats de découverte ou constat de données sensibles |
+| La configuration actuelle de la ressource respectait-elle la règle approuvée ? | AWS Config | Historique de configuration et de conformité des ressources enregistrées compatibles |
+| Qui a effectué une requête API ou de compte enregistrée ? | AWS CloudTrail | Un événement avec identité, heure et détails API enregistrés |
+| Comment examiner en un seul endroit les constats et contrôles de sécurité configurés ? | AWS Security Hub CSPM | Constats centraux et résultats de contrôle pour les comptes et Régions configurés |
 
-L'examen décrit de nombreux services de sécurité par cas d'usage. Une méthode fiable pour les distinguer consiste à demander à quelle question chacun répond.
+GuardDuty utilise des sources fondamentales comprenant les événements de gestion CloudTrail, les journaux de flux VPC associés à EC2 et les journaux DNS. Les plans de protection peuvent étendre la couverture à d'autres sources pertinentes. Vérifiez l'activation et la couverture pour les comptes et Régions pris en charge par l'équipe. Un constat est un signal contextualisé destiné à l'analyste. Il ne prouve pas à lui seul un impact métier et ne désigne pas la correction appropriée. Comparez l'horodatage du constat aux changements approuvés, au compte concerné et à la session de rôle impliquée avant de décider de l'action.
 
-| Question | Service |
-|---|---|
-| Quelqu'un attaque-t-il ou utilise-t-il abusivement mon compte ou mes charges de travail en ce moment? | Amazon GuardDuty |
-| Où sont stockées les données sensibles dans S3? | Amazon Macie |
-| Mes instances, images de conteneurs et fonctions Lambda sont-elles vulnérables? | Amazon Inspector |
-| Quelle est la posture de sécurité combinée entre les comptes et les services? | AWS Security Hub |
-| Qui a appelé quelle API, d'où et quand? | AWS CloudTrail |
-| Quelle est la configuration de mes ressources et a-t-elle dérivé par rapport aux règles? | AWS Config |
-| Qu'est-ce qui a causé une constatation et jusqu'où s'est-elle propagée? | Amazon Detective |
+Inspector analyse les charges de travail compatibles et signale les problèmes logiciels ou expositions dans le périmètre couvert. Face à une image vulnérable, vérifiez quel digest est réellement déployé, reconstruisez à partir d'une base mise à jour adaptée et contrôlez le nouveau digest déployé ainsi que l'état de la nouvelle analyse. Corriger une étiquette d'image dans un registre ne remplace pas les tâches exécutant encore d'anciennes couches. Si un problème documenté n'a pas de correctif pratique, faites suivre le dossier par le processus de revue de l'organisation et consignez la charge de travail affectée séparément du service émetteur.
 
-### Amazon GuardDuty
+Macie peut découvrir des données sensibles dans S3 via la découverte automatisée ou des tâches de découverte configurées. Confirmez la portée de recherche et l'usage éventuel d'échantillonnage. Utilisez des données synthétiques pour la formation et vérifiez que les constats arrivent dans la file de revue à accès contrôlé. Évitez d'inclure des données personnelles réelles dans les notes d'enquête. Un constat de découverte peut amener à vérifier quels principaux ont accès et si les responsables du compartiment, de la classification et de la conservation peuvent localiser l'objet en toute sécurité. Il ne détermine pas seul quel groupe métier doit voir chaque jeu de données.
 
-GuardDuty est un service géré de détection des menaces. Il analyse les événements de gestion et de données CloudTrail, les journaux de flux VPC, les journaux de requêtes DNS et, avec des plans de protection facultatifs, les événements de données S3, les journaux d'audit EKS et l'activité d'exécution, l'activité de connexion RDS, l'activité réseau Lambda et les logiciels malveillants dans les volumes EBS ou les objets S3. Il utilise des flux de renseignements sur les menaces et le machine learning, et produit des constatations (findings) avec un niveau de gravité. Vous n'installez pas d'agents pour les sources de données de base et vous n'avez pas besoin d'activer les journaux vous-même. Dans une organisation, un compte administrateur délégué peut activer GuardDuty pour tous les comptes membres. Les constatations peuvent déclencher des règles EventBridge qui invoquent Lambda ou Systems Manager pour isoler une instance.
+## Récupérez un constat de formation depuis son compte et sa Région d'origine
 
-### Amazon Macie
-
-Macie découvre et protège les données sensibles dans Amazon S3. Il inventorie les compartiments, signale ceux qui sont publics ou non chiffrés et exécute des tâches de découverte utilisant des identificateurs de données gérés (par exemple numéros de carte de crédit et identifiants nationaux) ainsi que des identificateurs personnalisés. Les résultats sont des constatations envoyées à Security Hub et EventBridge. Utilisez Macie lorsque l'exigence est de "trouver des informations personnellement identifiables dans S3".
-
-### Amazon Inspector
-
-Inspector recherche les vulnérabilités logicielles et l'exposition réseau involontaire dans les instances Amazon EC2, les images de conteneurs dans Amazon ECR et les fonctions AWS Lambda. Il s'exécute en continu et relance une analyse lorsqu'une nouvelle vulnérabilité est publiée ou que la charge de travail change. Les constatations incluent un score de risque basé sur l'exploitabilité et l'exposition. L'analyse EC2 utilise l'agent Systems Manager, ou une méthode sans agent pour les instances qui n'en disposent pas.
-
-### AWS Security Hub
-
-Security Hub collecte les constatations provenant de GuardDuty, Inspector, Macie, Firewall Manager, IAM Access Analyzer et de produits partenaires, les normalise dans un format standard et exécute des contrôles automatisés par rapport à des normes telles qu'AWS Foundational Security Best Practices et le CIS AWS Foundations Benchmark. Il fournit un score et un emplacement unique pour visualiser les tendances entre comptes et Régions.
-
-### AWS CloudTrail
-
-CloudTrail enregistre les appels d'API et les actions de console sous forme d'événements. Les **événements de gestion** (plan de contrôle, par exemple `CreateBucket`) sont journalisés par défaut dans l'historique des événements de 90 jours. Les **événements de données** (par exemple S3 `GetObject` et Lambda `Invoke`) engendrent des frais supplémentaires et doivent être activés. Un **journal de suivi (trail)** distribue les événements vers S3, éventuellement vers CloudWatch Logs, et peut couvrir toutes les Régions ainsi que l'ensemble de l'organisation. Activez la validation des fichiers journaux pour détecter toute falsification, chiffrez avec KMS et envoyez les journaux vers un compte distinct d'archivage des journaux à l'accès restreint. CloudTrail Lake propose des requêtes SQL sur les événements.
-
-### AWS Config
-
-Config enregistre les modifications de configuration des ressources prises en charge et conserve un historique. Les **règles Config** évaluent les ressources par rapport aux paramètres souhaités (par exemple "les compartiments S3 doivent avoir le chiffrement activé" ou "les groupes de sécurité ne doivent pas autoriser 0.0.0.0/0 sur le port 22"). Les **actions de correction** utilisent des documents Systems Manager Automation pour corriger la non-conformité. Les **packs de conformité** regroupent des règles. Les agrégateurs collectent les données depuis de nombreux comptes.
-
-### Autres services de la même famille
-
-- **Amazon Detective** construit un graphe à partir de CloudTrail, des journaux de flux VPC et des constatations GuardDuty pour rechercher la cause profonde.
-- **IAM Access Analyzer** détecte les ressources partagées en dehors de votre zone de confiance et les accès inutilisés.
-- **AWS Systems Manager Patch Manager** applique les correctifs. Inspector détecte la vulnérabilité, Patch Manager la corrige.
-- **Amazon Security Lake** centralise les données de sécurité dans un format standard (OCSF) dans votre compte.
-
-## Comment cela fonctionne en pratique
-
-Plan d'intervention pour l'incident de minage, bâti à partir de services gérés:
-
-1. Activez GuardDuty dans tous les comptes et Régions avec l'administrateur délégué de l'organisation. Des constatations telles que `CryptoCurrency:EC2/BitcoinTool.B!DNS` apparaissent dans la console.
-2. Créez une règle EventBridge correspondant aux constatations GuardDuty de gravité élevée.
-3. Ciblez une fonction Lambda (ou SSM Automation) qui remplace le groupe de sécurité de l'instance par un groupe d'isolement, prend un instantané des volumes et balise l'instance.
-4. Activez Macie sur le compartiment contenant les feuilles de calcul et lancez une tâche de découverte. Corrigez le compartiment avec le chiffrement et une politique plus stricte.
-5. Activez Inspector pour EC2 et ECR. Utilisez les constatations pour prioriser l'application des correctifs et construire une nouvelle AMI de référence.
-6. Consultez l'historique des événements CloudTrail pour `DeleteSecurityGroup` et lisez `userIdentity` pour trouver qui l'a fait.
-7. Utilisez Config pour voir à quoi ressemblait le groupe de sécurité avant la modification et ajoutez une règle pour alerter en cas de SSH ouvert.
-
-Un modèle d'événement EventBridge pour les constatations GuardDuty de gravité 7 ou plus:
-
-```json
-{
-  "source": ["aws.guardduty"],
-  "detail-type": ["GuardDuty Finding"],
-  "detail": { "severity": [{ "numeric": [">=", 7] }] }
-}
-```
-
-Rechercher un événement depuis la CLI:
+L'[exemple GuardDuty d'AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli_guardduty_code_examples.html) récupère les détails d'un constat existant. Cette adaptation affiche uniquement son ID, sa catégorie, sa gravité et sa dernière mise à jour. Elle suppose un détecteur existant et un constat de formation approuvé dans un sandbox. Remplacez l'ID de détecteur et l'ID de constat dans la Région appropriée. La commande lit le constat sans modifier son état.
 
 ```bash
-aws cloudtrail lookup-events \
-  --lookup-attributes AttributeKey=EventName,AttributeValue=DeleteSecurityGroup \
-  --max-results 5
+detector_id='11111111111111111111111111111111'
+finding_id='22222222222222222222222222222222'
+aws guardduty get-findings --region eu-west-1 \
+  --detector-id "$detector_id" --finding-ids "$finding_id" \
+  --query 'Findings[].{Id:Id,Type:Type,Severity:Severity,UpdatedAt:UpdatedAt}' \
+  --output json
 ```
 
-## Pièges courants
+Consignez le service source, l'ID du constat, le compte propriétaire, la Région et l'horodatage. Comparez-les avec la copie dans le système central si cette intégration est activée. Vérifiez que le flux de revue crée un incident pour le constat attendu et met à jour ce même incident s'il reçoit de nouveau le constat. Un événement répété peut correspondre à un état ultérieur d'un constat existant. Dédupliquez selon les identifiants sources et conservez assez de contexte pour distinguer des événements distincts touchant la même ressource.
 
-- **Utiliser GuardDuty pour trouver des données sensibles.** C'est le rôle de Macie. GuardDuty détecte les menaces.
-- **Attendre de CloudTrail qu'il génère des alertes.** Il enregistre. Associez-le à des filtres métriques CloudWatch, EventBridge ou GuardDuty.
-- **Laisser les événements de données désactivés.** Les événements de gestion n'indiquent pas qui a lu un objet S3.
-- **Conserver les trails dans le même compte que celui accessible aux attaquants.** Envoyez les journaux vers un compte d'archivage des journaux verrouillé.
-- **Confondre Config et CloudTrail.** CloudTrail indique qui a fait quoi. Config indique à quoi ressemble la ressource et si elle est conforme.
-- **Activer les services dans une seule Région.** Les menaces apparaissent aussi dans les Régions inutilisées.
+Testez la façon dont un responsable est attribué au ticket. Par exemple, un constat ECR va au responsable du déploiement applicatif, tandis qu'un constat de classification de données va au propriétaire des données et à l'équipe sécurité cloud. Un constat grave partagé doit rejoindre rapidement le flux d'incident convenu. Notez les preuves à recueillir lors de la résolution, comme un nouvel identifiant de déploiement avec une nouvelle analyse valide ou une politique d'accès corrigée vérifiée depuis le client prévu. Assigner un ticket et prouver le rétablissement sont deux étapes distinctes.
 
-## Points clés de l'examen
+## Comparez les changements, l'état actuel et les attentes de politique
 
-- Associez une exigence à GuardDuty, Macie, Inspector, Security Hub, Detective, Config ou CloudTrail.
-- Concevez une correction automatisée avec EventBridge, Lambda et Systems Manager.
-- Centralisez les journaux et les constatations entre les comptes grâce aux fonctionnalités au niveau de l'organisation.
-- Protégez les journaux d'audit par validation, chiffrement KMS et compte distinct.
-- Choisissez les règles Config pour la dérive de conformité et CloudTrail pour l'audit des API.
+Utilisez CloudTrail pour identifier l'activité enregistrée ayant modifié un security group et vérifier l'identité et l'heure. Utilisez AWS Config pour la configuration enregistrée de la ressource compatible avant ou après un changement, ainsi que pour la conformité par rapport à la règle attendue. Inspectez les paramètres d'enregistrement et de livraison. Certaines opérations au niveau objet exigent la collecte d'événements de données : vérifiez donc la couverture pertinente avant de supposer que la piste doit contenir un accès aux données particulier. Si un événement est absent, servez-vous des paramètres d'enregistrement et de l'état de livraison pour évaluer les preuves disponibles.
 
-## Résumé
+Security Hub CSPM évalue les normes de sécurité configurées et peut agréger les constats des services compatibles, comptes et Régions activés. La revue centrale simplifie l'attribution des responsables, mais le service de détection d'origine reste utile pour les détails. Avant d'annoncer une couverture à l'échelle de l'organisation, comparez les comptes membres et Régions avec l'inventaire prévu et repérez les cas où le service source était désactivé ou non configuré. Échantillonnez un constat synthétique dans chaque segment clé et vérifiez sa propagation via l'intégration configurée. Vérifiez aussi l'absence de données personnelles sensibles dans les notifications et titres d'incidents.
 
-- GuardDuty détecte les menaces à partir des journaux et flux, Macie trouve les données sensibles dans S3, Inspector détecte les vulnérabilités.
-- Security Hub agrège les constatations et vérifie les normes. Detective aide à l'investigation.
-- CloudTrail enregistre l'activité API. Les événements de gestion sont activés par défaut dans l'historique des événements, les événements de données sont sur activation volontaire.
-- Config suit l'état des ressources et évalue les règles, avec correction facultative.
-- EventBridge relie les constatations à une réponse automatisée.
-- Activez les services dans tous les comptes et toutes les Régions via l'organisation.
+:::exam-lens Choisissez un service selon la preuve nécessaire
+Utilisez GuardDuty pour la détection des menaces, Inspector pour les constats sur les charges de travail compatibles, Macie pour les données S3 sensibles, Config pour la configuration enregistrée et CloudTrail pour l'activité enregistrée. Utilisez Security Hub CSPM pour examiner les contrôles configurés et les constats agrégés. Vérifiez quel compte, quelle Région et quel plan de protection ont produit la preuve.
+:::
+
+## Transférez un constat avec preuves et responsable
+
+Un intervenant doit consigner l'ARN du constat, la Région du détecteur, le compte source, le type, la ressource et la fenêtre de l'événement. Conservez les identifiants bruts de charge de travail dans le dossier d'incident restreint. Utilisez un constat de test approuvé pour la répétition. Désignez un responsable pour préserver la télémétrie et un propriétaire applicatif pour vérifier le comportement attendu de la charge de travail. Ils peuvent comparer la fenêtre du constat au calendrier des déploiements et déterminer si l'activité était attendue.
+
+Supposons qu'un changement planifié de security group ait eu lieu sur une charge de travail adjacente durant la même heure. Récupérez l'événement API pertinent dans CloudTrail et comparez son ID de ressource et son horodatage à la ressource GuardDuty. Consultez ensuite l'historique AWS Config pour connaître l'état du security group à ce moment. Cela établit si les changements concernaient la même charge de travail. Si le lien ne peut être établi, gardez l'observation à faible confiance dans la chronologie et évitez de clore le dossier sur cette seule preuve.
+
+Examinez la clôture à la fois dans la file de l'équipe sécurité et dans le compte concerné. Un ticket terminé doit inclure l'état de remédiation, la preuve d'une vérification de suivi et un responsable explicite pour enquêter sur toute alerte restante.

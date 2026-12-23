@@ -1,9 +1,61 @@
 ---
 id: saa-l-2.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: es
 title: "Acoplamiento débil: SQS, SNS, EventBridge y diseño dirigido por eventos"
 summary: "Desacople los componentes de la aplicación con colas, temas y buses de eventos para que cada parte pueda escalar, fallar y cambiar por sí sola."
+
+sources:
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon SQS?"
+    checked: 2026-12-23
+    expect: ["amazon sqs", "queue"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html
+    title: "Using dead-letter queues in Amazon SQS"
+    checked: 2026-12-23
+    expect: ["dead-letter queue"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html
+    title: "Amazon SQS FIFO queues"
+    checked: 2026-12-23
+    expect: ["first-in-first-out", "exactly-once"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+    title: "What is Amazon SNS?"
+    checked: 2026-12-23
+    expect: ["amazon sns", "publish"]
+  - url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+    title: "What is Amazon EventBridge?"
+    checked: 2026-12-23
+    expect: ["eventbridge", "event bus"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_sqs_code_examples.html
+    title: "Amazon SQS examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["send-message", "receive-message", "delete-message"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/sqs/delete-message.html
+    title: "AWS CLI command reference: delete-message"
+    checked: 2026-12-23
+    expect: ["receipthandle", "most recent"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+    title: "Amazon SQS visibility timeout"
+    checked: 2026-12-23
+    expect: ["visibility timeout", "delete"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html
+    title: "Exactly-once processing in Amazon SQS"
+    checked: 2026-12-23
+    expect: ["deduplication interval", "message deduplication id"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering-scope.html
+    title: "Amazon SNS subscription filter policy scope"
+    checked: 2026-12-23
+    expect: ["messageattributes", "messagebody"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/subscribe-sqs-queue-to-sns-topic.html
+    title: "Subscribing an Amazon SQS queue to an Amazon SNS topic"
+    checked: 2026-12-23
+    expect: ["sqs:sendmessage", "access policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
 :::brief Incidente en la compra: se bloqueó el proceso que emite facturas

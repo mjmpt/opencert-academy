@@ -1,107 +1,113 @@
 ---
 id: saa-l-3.1b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.1]
 lang: zh-hans
-title: "S3 性能、混合存储与数据迁移：Storage Gateway、DataSync 与 Transfer Family"
-summary: "从 Amazon S3 获取最佳性能，并使用 AWS Storage Gateway、DataSync 和 Transfer Family 连接本地环境。"
+title: "S3 性能、混合存储与数据迁移: Storage Gateway、DataSync 与 Transfer Family"
+summary: "区分持续混合访问、合作伙伴传输和大规模迁移，并验证 Amazon S3 性能与传输吞吐量。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html
+    title: "Best practices for optimizing Amazon S3 performance"
+    checked: 2026-12-23
+    expect: ["partitioned prefix", "503"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html
+    title: "Uploading S3 objects"
+    checked: 2026-12-23
+    expect: ["50 tb", "5 gb"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html
+    title: "Amazon S3 multipart upload limits"
+    checked: 2026-12-23
+    expect: ["48.8 tib", "10,000"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration-examples.html
+    title: "Enabling and using S3 Transfer Acceleration"
+    checked: 2026-12-23
+    expect: ["use_accelerate_endpoint", "s3-accelerate.amazonaws.com"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects.html
+    title: "Querying data in place with Amazon S3 Select"
+    checked: 2026-12-23
+    expect: ["no longer available to new customers"]
+  - url: https://docs.aws.amazon.com/storagegateway/latest/userguide/WhatIsStorageGateway.html
+    title: "What is AWS Storage Gateway?"
+    checked: 2026-12-23
+    expect: ["storage gateway", "file gateway"]
+  - url: https://docs.aws.amazon.com/datasync/latest/userguide/choosing-task-mode.html
+    title: "Choosing an AWS DataSync task mode"
+    checked: 2026-12-23
+    expect: ["enhanced mode", "basic mode"]
+  - url: https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html
+    title: "What is AWS Transfer Family?"
+    checked: 2026-12-23
+    expect: ["sftp", "as2"]
+  - url: https://docs.aws.amazon.com/transfer/latest/userguide/create-as2-transfer-server.html
+    title: "Create a Transfer Family AS2 server"
+    checked: 2026-12-23
+    expect: ["vpc hosted", "amazon s3"]
+  - url: https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html
+    title: "AWS Snowball Edge availability change"
+    checked: 2026-12-23
+    expect: ["new customers", "data transfer terminal"]
+  - url: https://docs.aws.amazon.com/datatransferterminal/latest/userguide/what-is-dtt.html
+    title: "What is AWS Data Transfer Terminal?"
+    checked: 2026-12-23
+    expect: ["reservation", "enterprise support"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 一个工作室面临四项数据移动难题
+一家电影工作室仍在本地文件共享上剪辑素材。远程团队从其他大洲上传片段，合作伙伴每天发送 SFTP 数据包，归档团队需要迁移 10 PB 数据。运维工单要求每条路径都有完成证据。最新素材必须在完整归档复制完成前可供渲染作业使用。
+:::
 
-一家电影制片厂将原始素材保存在本地，并在 AWS 上进行渲染。剪辑师需要从由云存储支撑的本地共享目录打开文件，位于其他大洲的远程摄制组上传速度很慢，且一家合作伙伴每天通过 SFTP 向制片厂不再希望维护打补丁的服务器批量发送文件。此外，未来几个月内还必须将 10 PB 的归档素材迁移至 S3。您必须为每条数据流选择合适的服务。
+## 明确每个客户端要完成的任务
 
-## 核心知识
+| 工作负载 | 候选方案 | 工作室需验证的内容 |
+|---|---|---|
+| 剪辑人员继续使用云端支撑的本地共享 | S3 File Gateway | 缓存行为、上传完成与本地访问 |
+| 远程团队向受支持通用存储桶上传大对象 | S3 Transfer Acceleration 与分段上传 | 相对标准路径的耗时、完成率与成本 |
+| 合作伙伴使用现有客户端发送 SFTP 包 | AWS Transfer Family | 端点可达性、身份映射与落盘路径 |
+| 通过可用网络复制大型归档 | AWS DataSync | 有效吞吐量、文件数、权限与校验结果 |
+| 网络容量不足以满足期限 | 更高带宽连接或符合条件的物理传输选项 | 可用性、实测摄取速率、搬运时间与校验 |
 
-### S3 如何扩展
+S3 File Gateway 通过 NFS 或 SMB 暴露共享并配合本地缓存使用 S3。需规划谁修改文件以及云端消费者何时读取完整对象。Gateway 共享不会使直接写入 S3 与本地文件服务器并发编辑完全等价。其他接口包括 iSCSI 的 Volume Gateway 和虚拟磁带库的 Tape Gateway。
 
-Amazon S3 将对象（分段上传时单个最高 48.8 TiB）存储在存储桶中。它按**前缀**（即对象键中位于对象名称之前的部分）扩展请求速率。应用程序在每个前缀上每秒可达到数千次请求，并且可以通过分散到多个前缀来提升总速率，因此具有多个前缀的数据湖可达到极高的聚合速率。S3 对写后读取和列表操作具有强一致性。您不再需要为了性能而使用随机键前缀，但合理的分区（按日期或租户）依然有助于并行访问。
+AWS Transfer Family 处理合作伙伴的 SFTP 连接。确认协议、端点类型、身份提供商和存储服务兼容。例如 AS2 服务器使用 S3 和 VPC 托管端点。上线前用临时身份测试被拒绝的目标路径。
 
-性能优化技术：
+## 调整 S3 性能以匹配请求模式
 
-- **分段上传**将大对象拆分（建议大于 100 MB 时使用，超过 5 GB 时必须使用）并并行上传各个分段，仅重试失败的分段。
-- **字节范围获取**并行下载对象的各个部分，或仅下载所需的头部信息。
-- **S3 Transfer Acceleration** 通过最近的 CloudFront 边缘站点路由上传流量，然后经由 AWS 骨干网传输，从而加快向存储桶进行的远距离传输。该功能按存储桶启用并收取费用。
-- **并行机制与基于 AWS CRT 的客户端**使用多个连接来跑满网络带宽。
-- Athena 可查询需要的数据。已经使用 S3 Select 的客户可以继续使用该功能。
-- **CloudFront** 将对象缓存在靠近读取者的位置。
-- **S3 Express One Zone** 是一种面向延迟敏感型工作负载的高性能单 AZ 存储类，使用目录存储桶提供个位数毫秒级访问。
-- **Mountpoint for Amazon S3** 将存储桶呈现为本地文件系统，适用于 Linux 上以读取为主的工作负载。
+设计键前缀以便工作进程并行读取不同对象组。文档给出每个分区前缀至少 3,500 次写入/秒或 11,000 次 GET/HEAD/秒的基准速率。新流量可能快于初始扩缩容并返回 HTTP 503 Slow Down。请逐步增加并发并使用带抖动的退避重试。
 
-### 使用 AWS Storage Gateway 实现混合存储
+分段上传（multipart upload）允许大对象各分片独立并行上传，中断时仅重传失败分片。当前 AWS 文档列出单次 PUT 上限 5 GB、分段上传最大对象 48.8 TiB。配置生命周期规则以中止未完成的分段上传。
 
-Storage Gateway 通过本地设备（虚拟机、硬件设备）或 EC2 上的实例将本地应用程序连接到云存储。网关类型包括：
+字节范围 GET 可只取所需字节。对于结构化分析数据可评估 Athena 等查询引擎。Amazon S3 Select 仍可供现有客户使用，但不再面向新客户开放。需要共享 POSIX 或 SMB 文件系统时请测试对应服务。
 
-| 网关 | 呈现方式 | 后端支撑 | 用途 |
-|---|---|---|---|
-| S3 File Gateway | NFS 或 SMB 共享 | 带本地缓存的 S3 对象 | 文件共享、备份、数据湖摄取 |
-| Volume Gateway | iSCSI 卷 | 带 S3 中 EBS 快照的缓存卷或存储卷 | 块存储备份、灾备 |
-| Tape Gateway | 虚拟磁带库 | S3 与 Glacier | 替代物理磁带备份 |
+## 对比标准与加速上传路径
 
-本地缓存将最近使用的数据保留在本地以实现低延迟。当应用程序继续在本地运行且需要与 AWS 存储保持持续连接时，请使用 Storage Gateway。
-
-### AWS DataSync
-
-DataSync 是一项托管数据传输服务，用于在本地存储（NFS、SMB、HDFS、对象存储）、其他云与 AWS 存储（S3、EFS、FSx）之间迁移大量数据。源端的软件**代理**负责读取数据，DataSync 则处理调度、并行传输、传输中加密、完整性校验和带宽限流。它比临时复制工具更快，适用于一次性迁移和定期复制，也可在 AWS 存储服务之间传输数据。
-
-### AWS Transfer Family
-
-Transfer Family 提供托管的 **SFTP、FTPS、FTP 和 AS2** 终端节点，并将数据存储在 S3 或 EFS 中。合作伙伴可继续使用现有客户端，制片厂则得以淘汰旧服务器。身份验证可通过 API Gateway 和 Lambda 使用服务托管用户、Active Directory 或自定义身份提供商。它支持 VPC 终端节点以及通过 Elastic IP 实现的固定 IP 地址。
-
-### AWS Snow Family
-
-AWS Snowball Edge 仅供现有客户使用。测量更高容量链路的吞吐量，并与可用的物理传输方案比较。使用 AWS Data Transfer Terminal 前请确认访问要求并携带自己的存储设备。
-
-### 选型参考
-
-| 需求 | 服务 |
-|---|---|
-| 带缓存的云存储支撑本地共享 | Storage Gateway (S3 File Gateway) |
-| 向 S3、EFS 或 FSx 进行一次性或定时批量复制 | DataSync |
-| 合作伙伴使用 SFTP 或 FTP | Transfer Family |
-| 网络薄弱条件下的 PB 级数据迁移 | 可用的物理传输或更高带宽的链路 |
-| 加快向单一存储桶的远距离上传 | S3 Transfer Acceleration |
-| 低延迟的实时应用程序访问 | S3 Express One Zone 或 EBS 或 FSx |
-
-## 实践运作方式
-
-针对该电影制片厂：
-
-1. 在本地部署一台配有 2 TB 缓存盘的 S3 File Gateway 虚拟机。剪辑师挂载 SMB 共享。文件在 S3 中显示为对象供渲染农场使用。
-2. 在上传存储桶上启用 Transfer Acceleration，并让远程摄制组结合分段上传使用加速终端节点。
-3. 为合作伙伴创建一个带 VPC 终端节点、Elastic IP 和映射至 S3 文件夹的服务托管用户的 Transfer Family SFTP 服务器。
-4. 通过候选链路测量 DataSync 的有效吞吐量。优先传输紧急素材，并比较传输整个存档的方案。
+[AWS S3 Transfer Acceleration 指南](https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration-examples.html) 展示了如何使用 `use_accelerate_endpoint` 选择加速端点。在已启用加速的沙盒中用独立配置文件对比，替换示例桶并提供相同区域内的测试样本。
 
 ```bash
-aws s3 cp footage.mov s3://studio-uploads/ --endpoint-url https://studio-uploads.s3-accelerate.amazonaws.com
-aws datasync create-task --source-location-arn arn:aws:datasync:eu-west-1:111122223333:location/loc-0src \
-  --destination-location-arn arn:aws:datasync:eu-west-1:111122223333:location/loc-0dst \
-  --name archive-to-s3 --options VerifyMode=ONLY_FILES_TRANSFERRED,BytesPerSecond=-1
+aws configure set s3.use_accelerate_endpoint false --profile studio-standard
+aws configure set s3.use_accelerate_endpoint true --profile studio-accelerated
+
+time aws --profile studio-standard s3 cp sample-clip.mov \
+  s3://studio-uploads-training/benchmarks/standard.mov
+time aws --profile studio-accelerated s3 cp sample-clip.mov \
+  s3://studio-uploads-training/benchmarks/accelerated.mov
 ```
 
-根据有效吞吐量和截止时间，判断是否需要采用可用的物理传输方案。
+从报告缓慢的远程站点执行，保持文件、存储桶、客户端和链路不变并多次交替顺序。核实两个对象的大小和完整性，保留实测时间与费用估算。
 
-## 常见误区
+## 按有效吞吐量估算归档迁移
 
-- **单线程上传大文件。** 请使用分段上传和并行传输。
-- **为同 Region 客户端启用 Transfer Acceleration。** 它仅在远距离传输时有效，且会产生额外费用。
-- **使用 Storage Gateway 进行一次性迁移。** 通过候选链路测量 DataSync 的有效吞吐量。优先传输紧急素材，并比较传输整个存档的方案。
-- **将 S3 当作带 POSIX 锁的文件系统使用。** 需要时请使用 EFS 或 FSx。
-- **自行管理 SFTP 服务器。** Transfer Family 免除了打补丁负担并可自动扩展。
-- **忽略网络带宽计算。** 数据集大小除以实际带宽决定了是否需要物理传输。
+DataSync 可在受支持位置间按计划移动数据。确认是否需要代理并选择任务模式。Enhanced mode 可重叠列出、准备、传输与校验；Basic mode 顺序执行且存在条目配额。先用代表性样本测速并预留最终增量同步时间。
 
-## 考试重点
+十进制 10 PB 在有效 800 Mbps 链路下约需一亿秒（连续 3.17 年），在有效 25 Gbps 下仅有效载荷也约需 37 天。另加列出、小文件开销、校验和期间新增增量时间，并优先迁移未渲染素材。
 
-- 根据场景选择 Storage Gateway、DataSync、Transfer Family 或 Transfer Acceleration。
-- 应用 S3 性能优化技术：分段上传、并行请求、字节范围获取、前缀设计。
-- 为文件、块和磁带场景选择合适的混合存储解决方案。
-- 确定能够利用 S3 面向未来进行扩展的存储方案。
-- 计算传输时间以在网络传输与物理传输之间做出决策。
+按 AWS 可用性变更，AWS Snowball Edge 仅限现有客户使用。新客户可评估更高吞吐链路、合作伙伴方案或可用的 AWS Data Transfer Terminal。文档将直接可用性限于 AWS Enterprise Support 客户，其他客户需联系 AWS Support。计划中应计入运输与暂存时间。
 
-## 总结
-
-- S3 按前缀和并行度扩展。分段上传与 Transfer Acceleration 可加快大文件和远距离上传。
-- Storage Gateway 通过本地缓存维持本地对云存储的访问。
-- DataSync 通过并行传输、完整性校验和调度来迁移大型数据集。
-- Transfer Family 将托管的 SFTP、FTPS、FTP 和 AS2 接入 S3 或 EFS。
-- 根据有效吞吐量和截止时间，判断是否需要采用可用的物理传输方案。
-- 务必根据数据量计算带宽耗时。
+:::exam-lens 匹配接口、传输模式与期限
+Storage Gateway 解决持续混合访问，DataSync 负责受支持位置间的数据集迁移，Transfer Family 处理合作伙伴传输协议。分段上传与 Transfer Acceleration 改善单个上传性能。根据有效传输速率与产品当前可用性选择迁移路径。
+:::

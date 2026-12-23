@@ -1,110 +1,116 @@
 ---
 id: saa-l-2.1c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: ja
-title: "AWS上のコンテナ: ECS、EKS、Fargate、ECRとアプリケーションのコンテナ移行"
-summary: "コンテナをいつ使うべきか判断し、ECSまたはEKSでオーケストレーションし、既存アプリケーションのコンテナ移行を計画します。"
+title: "AWS のコンテナ: ECS、EKS、Fargate、ECR、コンテナ移行"
+summary: "AWS コンテナプラットフォームを選び、リリースで新しいサービスタスクを配置、起動、検証する仕組みを診断します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html
+    title: "What is Amazon Elastic Container Service?"
+    checked: 2026-12-23
+    expect: ["task definition", "cluster"]
+  - url: https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html
+    title: "What is Amazon EKS?"
+    checked: 2026-12-23
+    expect: ["kubernetes", "auto mode"]
+  - url: https://docs.aws.amazon.com/eks/latest/userguide/fargate.html
+    title: "Simplify EKS compute management with AWS Fargate"
+    checked: 2026-12-23
+    expect: ["fargate profile", "daemonsets"]
+  - url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html
+    title: "What is Amazon Elastic Container Registry?"
+    checked: 2026-12-23
+    expect: ["container images", "repository"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html
+    title: "Amazon ECS task execution IAM role"
+    checked: 2026-12-23
+    expect: ["task execution role", "logs"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html
+    title: "Amazon ECS task networking options for Fargate"
+    checked: 2026-12-23
+    expect: ["elastic network interface", "vpc endpoint"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html
+    title: "How the Amazon ECS deployment circuit breaker detects failures"
+    checked: 2026-12-23
+    expect: ["deployment circuit breaker", "rollback"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_ecs_code_examples.html
+    title: "Amazon ECS examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["describe-services", "deployment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 決済サービスのリリースでノードを安全に置き換える必要がある
+ある銀行は 2 台の EC2 インスタンスで Java 決済サービスを実行しています。手動パッチ適用の結果、テスト環境と本番環境でライブラリバージョンが異なります。次のリリースでは依存関係をコンテナイメージにパッケージ化します。運用担当者は、Amazon ECR に新しいイメージがあるにもかかわらず古いバージョンが引き続きトラフィックを受けている理由を説明する必要があります。
+:::
 
-ある銀行は、2台の大型EC2インスタンス上でJavaアプリケーションを実行しています。リリースには週末丸ごと掛かり、インスタンスは時間の70%がアイドル状態であり、テストサーバーと本番サーバーの差異が原因で依存関係のアップグレードが本番環境を停止させたことがありました。アーキテクチャチームは、アプリケーションをコンテナとしてパッケージ化し、複数のサービスを並行して実行し、各サービスを個別にスケールさせ、サーバー群の管理をなくしたいと考えています。一部の開発者はすでにKubernetesの知識を持っています。
+## スケジューリングとコンピュートの責任主体を選ぶ
 
-## 押さえておくべきこと
+コンテナイメージはアプリケーションとランタイム依存関係をまとめます。コンテナは互換性のあるカーネルと CPU アーキテクチャ上で実行されます。再現可能なビルドから新イメージを公開してください。ロールアウトとロールバックで識別可能な成果物を参照できるよう、digest または不変リリースタグを使います。タスクは外部設定、アクセス権限、到達可能なデータサービスにも依存し得ます。同じイメージを実行する 2 つのタスクでも入力が違えば動作が変わるため、リリース記録にそれら依存関係を含めてください。
 
-### コンテナを使う理由
+Amazon ECS はタスク定義を使ってコンテナ、リソース、ネットワーク、権限、ログを記述します。タスクは定義から作成される実行単位です。ECS サービスは望ましいタスク数と置換を管理します。ECS サービスはロードバランサーのターゲットグループへタスクを登録し、置換中もアプリに到達可能に保てます。ECS クラスターはタスクとサービスをコンピュート設定とともにグループ化します。
 
-コンテナは、アプリケーションとそのライブラリをパッケージ化し、共有されたOSカーネル上の分離されたプロセスとして実行します。コンテナは数秒で起動し、仮想マシンよりオーバーヘッドが少なく、どこでも同じように動作し、1つのホストに多数のサービスを高密度に配置できます。コンテナはマイクロサービス（それぞれ独自のスケーリングとリリースサイクルを持つ、小さく独立してデプロイ可能なサービス）に自然に適合します。コンテナイメージはイミュータブル（不変）です。デプロイとは、実行中のコンテナを新しいイメージに置き換えることを意味し、これが**イミュータブルインフラストラクチャ**を支えます。
+Amazon EKS はマネージドな Kubernetes コントロールプレーンを提供します。既存ワークロードが Kubernetes API、マニフェスト、ツールに依存している場合や、チームがすでに Kubernetes を運用している場合に選びます。コンピュートには EKS マネージドノードグループ、EKS Auto Mode、または Fargate 上の対象ワークロードを使えます。EKS Fargate の Pod は Fargate プロファイルに一致する必要があります。アプリに DaemonSet、特権コンテナ、または EBS バックの Pod が必要な場合は EKS Fargate 以外の対応オプションを選んでください。
 
-### Amazon ECR
+| 要件 | 選択 | チームが引き続き所有する範囲 |
+|---|---|---|
+| ホスト管理なしで AWS 統合サービスを実行 | Fargate 上の ECS | タスク定義、リソース、ネットワーク経路、サービス動作 |
+| 既存 Kubernetes マニフェストとノードレベルワークロードを使用 | 対応ノードコンピュート付き EKS | Kubernetes ワークロードマニフェストとサービス構成 |
+| ECS フリート内の EC2 インスタンス選択を制御 | EC2 キャパシティ上の ECS | タスク定義に加えて EC2 キャパシティとそのライフサイクル |
+| バージョン付きコンテナイメージを保存・配布 | Amazon ECR | イメージビルド、リポジトリ動作、リリース参照 |
 
-Amazon Elastic Container Registryは、コンテナイメージを保存、スキャン、管理します。プライベートリポジトリとパブリックリポジトリ、イメージスキャン（Inspectorを使用）、古いイメージを期限切れにするライフサイクルポリシー、イミュータブルタグ、およびリージョン間・アカウント間のレプリケーションをサポートします。ECS、EKS、Fargate、LambdaのコンテナイメージはECRからプルされます。
+## プル用とアプリ用のアクセスを計画する
 
-### Amazon ECS
+Amazon ECR はイメージを保存します。ECS タスク実行ロールは、プライベート ECR リポジトリからのイメージプルやコンテナログ書き込みなどの操作をエージェントに許可します。タスクロールはコンテナ内で動くアプリケーションへ権限を付与します。たとえば決済タスクはイメージ取得用の実行ロールと、アプリ設定を読むための別個のタスクロールを持てます。ポリシー変更前に、失敗した操作をどのアイデンティティが実行しているか確認してください。
 
-Amazon Elastic Container Serviceは、AWSネイティブのオーケストレーターです。主な概念は次のとおりです。
+Fargate タスクは Elastic Network Interface によるタスクレベルネットワーキングを使用します。プライベートサブネット内のタスクには呼び出し先サービスへの経路が必要です。適切な VPC エンドポイントまたは NAT 出力の組み合わせで、イメージプル、ログ、その他依存先を支えられます。イメージプルが失敗した場合は、タスクがレジストリと必要なレイヤーストレージエンドポイントを解決・到達できるか確認し、次に実行ロールのプル権限を確認します。タスクは起動するが DynamoDB 項目を読めない場合は、タスクロールと実行中アプリが使うネットワーク経路を調査します。
 
-- **タスク定義（Task definition）**: 設計図（イメージ、CPU、メモリ、ポート、環境変数、IAMロール、ロギング）。
-- **タスク（Task）**: タスク定義の実行中のインスタンス。**サービス（Service）**は必要な数のタスクを実行し続け、失敗したタスクを置き換え、ロードバランサーやApplication Auto Scalingと統合します。
-- **クラスター（Cluster）**: タスクとサービスの論理グループ。
-- **起動タイプとキャパシティ**: **Fargate**（サーバーレス、インスタンス管理不要）、**EC2**（コンテナインスタンスを管理し、インスタンスタイプ、GPU、スポットやリザーブド料金を制御可能）、およびオンプレミスサーバー向けのECS Anywhere。
-- **タスクロール（Task role）**はコンテナにAWSのアクセス許可を与えます。**タスク実行ロール（Task execution role）**はECSがイメージをプルし、ログを書き込むことを許可します。
-- ネットワークモード `awsvpc` は、各タスクに独自のネットワークインターフェースとセキュリティグループを付与します。
+最初の本番タスクを置き換える前に状態を外部化してください。銀行のケースでは、あるタスクが決済を開始し別のタスクが次の HTTP リクエストを処理できます。トランザクション ID と現在ステータスは永続サービスに置くべきです。継続性が必要ならユーザーセッションは中央保存し、アップロードファイルは共有ストレージへ置きます。コンテナ移行の当初は Java アプリを単一サービスのままにしても構いません。リリース所有権、スケーリング、データ境界が正当化する段階で分割してください。
 
-### Amazon EKS
+## 置換前に ECS サービスを調べる
 
-Amazon Elastic Kubernetes Serviceは、マネージドなKubernetesコントロールプレーンを実行します。ワークロードは、マネージドノードグループ（EC2）、Fargate、またはノードを自動管理するEKS Auto Mode上のポッドとして実行します。Kubernetes API、既存のマニフェストやHelmチャート、他クラウドやオンプレミスクラスターとの移植性、あるいはKubernetesエコシステムが必要な場合はEKSを選択してください。EKS DistroとEKS Anywhereは、AWS外で同じディストリビューションを実行します。サービスアカウント用IAMロール（IRSA）またはEKS Pod Identityは、ポッドごとに個別のAWSアクセス許可を与えます。
-
-### ECSとEKS、FargateとEC2の比較
-
-| 要件 | 選択 |
-|---|---|
-| 最もシンプルな経路、AWSのみ、小規模チーム | ECS |
-| Kubernetesスキルがある、マルチクラウドまたはハイブリッドの移植性 | EKS |
-| サーバー管理不要、変動する負荷 | Fargate（ECSまたはEKSと併用） |
-| 定常的な高稼働率、GPU、スポット料金、特定のインスタンスタイプ | EC2キャパシティ |
-| 最小限の設定で動かす小規模な単一コンテナWebアプリ | AWS App Runner |
-
-### アプリケーションをコンテナへ移行する
-
-実践的な移行手順は次のとおりです。
-
-1. アプリケーションを**評価（Assess）**します。ステートレスでしょうか。セッションデータ、ファイル、設定はどこに保存していますか。ステートフルな部分はコンテナの外へ移動する必要があります。セッションはElastiCacheまたはDynamoDBへ、ファイルはS3またはEFSへ、設定はParameter StoreまたはSecrets Managerへ移します。
-2. **コンテナ化（Containerize）**: Dockerfileを作成し、イメージをビルドしてECRにプッシュします。AWS App2Containerは、サーバー上のJavaおよび.NETアプリケーションを分析し、コンテナイメージとデプロイアーティファクトを生成できます。
-3. Application Load Balancerの背後で、ローリングデプロイまたはブルー/グリーンデプロイ（CodeDeployはECSでのブルー/グリーンをサポート）を使用してECSまたはEKSに**デプロイ（Deploy）**します。
-4. CPU、メモリ、またはターゲットあたりのリクエスト数に基づくサービスAuto Scalingで**スケール（Scale）**します。
-5. CloudWatch Container InsightsとX-Rayで**観測（Observe）**します。
-
-ステートフルなワークロードも可能です。共有ファイル向けにEFSボリュームをECSやEKS（Fargateを含む）にアタッチでき、EBSボリュームもECSタスクやEKSポッドにアタッチできます。データベースは通常、RDSなどのマネージドサービスに残します。
-
-### マイクロサービス設計の原則
-
-各サービスは自身のデータを所有し、APIまたはイベントを公開します。どのコピーでも任意のリクエストを処理でき、置き換えが低コストになるよう、サービスは可能な限り**ステートレス**にします。サービス間はロードバランサー、キュー、またはイベント（前のレッスンを参照）を通じて通信します。各サービスは独立してデプロイおよびスケールされます。必要に応じてサービス検出のためにサービスメッシュやAWS Cloud Mapを使用し、ECS内のシンプルな検出にはECS Service Connectを使用してください。
-
-## 実際の仕組み
-
-銀行のアプリケーションをコンテナ化する手順は次のとおりです。
-
-1. JARをスリムなランタイムイメージに組み込むDockerfileを作成し、ビルドしてプッシュします。
+[AWS CLI の ECS ガイド](https://docs.aws.amazon.com/cli/latest/userguide/cli_ecs_code_examples.html) は 1 サービスの `describe-services` を示しています。この読み取り専用版はトレーニング用クラスターと決済サービスを選びます。既存のサンドボックス名に置き換えてください。クエリはアクティブなタスク定義、デプロイ、最新サービスイベントを表示します。
 
 ```bash
-aws ecr create-repository --repository-name bank/payments
-aws ecr get-login-password | docker login --username AWS --password-stdin 111122223333.dkr.ecr.eu-west-1.amazonaws.com
-docker build -t bank/payments .
-docker tag bank/payments:latest 111122223333.dkr.ecr.eu-west-1.amazonaws.com/bank/payments:1.0.0
-docker push 111122223333.dkr.ecr.eu-west-1.amazonaws.com/bank/payments:1.0.0
+aws ecs describe-services --region eu-west-1 \
+  --cluster payments-training --services payment-api \
+  --query 'services[0].{Desired:desiredCount,Running:runningCount,TaskDefinition:taskDefinition,Deployments:deployments[].{Status:status,Rollout:rolloutState,Definition:taskDefinition,Running:runningCount},Event:events[0].message}' \
+  --output json
 ```
 
-2. 1 vCPUと2 GBメモリ、1つのシークレットの読み取りを許可するタスクロール、およびCloudWatch Logs用のログドライバーを指定してタスク定義を登録します。
-3. Fargate上でECSサービスを作成し、ヘルスチェック付きのALBターゲットグループの背後にある3つのAZのプライベートサブネットに3つのタスクを配置します。
-4. ALBのターゲットあたりのリクエスト数に基づくターゲット追跡スケーリングをアタッチします。
-5. タスクがステートレスに保たれるよう、セッションストアをElastiCacheへ、アップロードファイルをS3へ移動します。
-6. 問題のあるリリースを自動的にロールバックできるよう、CodeDeployのブルー/グリーンデプロイを使用します。
+このシミュレーションでは旧リビジョンがまだ 2 タスクを実行しています。新しいプライマリデプロイはターゲットタスクを起動できていません。応答に新リビジョンが現れたことは ECS が更新を受け付けた証跡であり、新コンテナが決済を処理できる証跡ではありません。
 
-Kubernetesを希望するチームは、Fargateプロファイルを使用してEKSで同じ手順を実行でき、タスク定義の代わりにDeploymentマニフェストを使用します。
+```json
+{
+  "Desired": 2,
+  "Running": 2,
+  "TaskDefinition": "arn:aws:ecs:eu-west-1:111122223333:task-definition/payment-api:42",
+  "Deployments": [
+    {"Status": "PRIMARY", "Rollout": "IN_PROGRESS", "Definition": "arn:aws:ecs:eu-west-1:111122223333:task-definition/payment-api:42", "Running": 0},
+    {"Status": "ACTIVE", "Rollout": "COMPLETED", "Definition": "arn:aws:ecs:eu-west-1:111122223333:task-definition/payment-api:41", "Running": 2}
+  ],
+  "Event": null
+}
+```
 
-## よくある落とし穴
+この例では射影状態だけでは原因を特定できないことを強調するためイベントを省略しています。サービスイベント、停止タスクの理由、アプリログを順に確認してください。イメージプル失敗と、コンテナ起動後のターゲットグループヘルスチェック失敗では必要な修正が異なります。追加タスクの配置失敗は、利用可能なアドレスまたはコンピュート容量不足を示している場合があります。新タスクに対するターゲットグループ結果と同一期間のコンテナログ行を比較し、リビジョンとタスク ID をインシデント記録に残します。
 
-- **コンテナ内部に状態を保存すること。** タスクが置き換えられると状態は失われます。
-- **多数のプロセスを1つの巨大なコンテナに詰め込むこと。** 各部分が単独でスケールおよび障害対応できるよう、責務ごとに分割してください。
-- **KubernetesスキルがないのにEKSを選択すること。** 移植性が不要であればECSの方がシンプルです。
-- **ロールを混同したり忘れたりすること。** タスクロールはアプリケーション用であり、実行ロールはECS自身のためのものです。
-- **タスクをパブリックIP付きのパブリックサブネットに配置すること。** プライベートサブネットとALBを使用してください。
-- **可変な `latest` タグを使ってコンテナをrootとして実行すること。** バージョンを固定し、イミュータブルタグを使用してください。
+使い捨てのタスク定義を 2 つ用意して演習を拡張しましょう。1 つ目はトレーニングリポジトリから意図的に省いたリリースタグを参照させます。2 つ目は正しく公開済みだがヘルスチェック設定と異なるポートで待ち受けるイメージを使います。観察された失敗段階を比較します。最初は期待するアプリコンテナを起動できません。2 つ目は起動できるもののターゲットが正常になりません。動作するタスク定義に戻し、想定の正常タスク数に戻ることを確認してください。これにより次の失敗がイメージ配信経路かリクエスト経路か見分けやすくなります。
 
-## 試験のポイント
+## 決済クライアントからロールアウトを確認する
 
-- ワークロードにコンテナを使うべきか判断し、ECSとEKSを使い分けられるようにします。
-- サーバー管理不要ならFargate、定常負荷での制御やコスト最適化ならEC2を選択します。
-- アプリケーションの移行手順（状態を外部化し、ECRにビルドし、ロードバランサーの背後にデプロイ）を説明できるようにします。
-- セキュリティのためにタスクロールとプライベートネットワーキングを適用します。
-- 疎結合のためにコンテナをキュー、イベント、ロードバランサーと接続します。
+ECS ローリングアップデートでは、デプロイサーキットブレーカーが安定化できないデプロイを検出できます。自動ロールバックが有効で直前に完了したデプロイが存在すれば、ECS はそのデプロイを復元できます。それでもチームはクライアント側の結果を確認する必要があります。新タスクが軽量ヘルスチェックに合格しても非互換な DB スキーマを使うことがあります。変更を進める前にトレーニング環境で合成決済を実行し、トランザクション ID を保持して新リビジョン切り替え後に保存済みトランザクションを読めることを確認してください。ロールバック版でも繰り返します。
 
-## まとめ
+旧イメージが 2 タスク稼働中で、更新中に 1 タスク追加できるとします。3 つ目のタスクがチェック通過後にリクエストを受けられます。その後サービスは計画容量を保ちながら旧タスクを 1 つ取り除けます。新リビジョンがヘルスチェックに失敗したら、正常な旧ターゲットが引き続き使えることを確認し、サービスイベントで失敗段階を特定してください。スケーリングポリシーは意味のあるリクエストメトリクスなど需要を測り、ロールアウトとロールバック双方の余力を残します。
 
-- コンテナは一貫性があり高速で高密度なデプロイを実現するようアプリケーションをパッケージ化し、マイクロサービスに適しています。
-- ECRはイメージを保存します。ECSはAWSネイティブのオーケストレーターです。EKSはマネージドKubernetesを実行します。
-- Fargateはノード管理をなくします。EC2キャパシティは制御とコストの選択肢を提供します。
-- 移行とは、コンテナ化する前に状態と設定を外部化することを意味します。
-- タスクロールとプライベートサブネットがコンテナを保護します。
-- イミュータブルなイメージは安全なロールアウトとロールバックを支えます。
+イメージ digest とタスク定義リビジョンを一緒に記録し、ロールバック後に登録ターゲットバージョンを確認してクライアントが実際に到達する成果物を検証します。
+
+:::exam-lens レジストリ、オーケストレーター、キャパシティを区別する
+ECR はイメージを保管し、ECS または EKS はワークロードをスケジュールし、Fargate またはノードキャパシティが実行します。アプリのインターフェースと運用要件を支える組み合わせを選んでください。リリース診断は観察された境界（プル、配置、コンテナ起動、ロードバランサーヘルス、失敗したビジネスリクエスト）で行います。
+:::

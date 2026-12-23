@@ -1,101 +1,108 @@
 ---
 id: saa-l-3.4
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.4]
 lang: ko
 title: "네트워크 아키텍처 설계: VPC 레이아웃, IP 주소 지정, 라우팅, 피어링 및 Transit Gateway"
-summary: "VPC CIDR 범위와 서브넷 계층을 계획하고 피어링, Transit Gateway 및 공유 서비스로 여러 VPC를 연결합니다."
+summary: "주소 공간을 계획하고 VPC 피어링 또는 Transit Gateway 연결을 통해 양방향 트래픽 경로를 추적합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html
+    title: "VPC CIDR blocks"
+    checked: 2026-12-23
+    expect: ["cidr block", "overlap"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html
+    title: "Subnet CIDR blocks"
+    checked: 2026-12-23
+    expect: ["first four ip addresses", "last ip address"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html
+    title: "How VPC route priority works"
+    checked: 2026-12-23
+    expect: ["longest prefix match", "static routes"]
+  - url: https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html
+    title: "How VPC peering connections work"
+    checked: 2026-12-23
+    expect: ["transitive peering", "limitations"]
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-transit-gateways.html
+    title: "Transit gateways in AWS Transit Gateway"
+    checked: 2026-12-23
+    expect: ["route table", "route propagation"]
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html
+    title: "Amazon VPC attachments in AWS Transit Gateway"
+    checked: 2026-12-23
+    expect: ["availability zone", "attachment"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html
+    title: "AWS CLI reference: ec2 describe-route-tables"
+    checked: 2026-12-23
+    expect: ["--filters", "destinationcidrblock"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief 한 VPC에서는 공유 서비스가 작동하지만 다른 VPC에서는 실패합니다
+소매업체가 새 애플리케이션과 테스트 환경을 위해 VPC를 추가합니다. 두 환경 모두 기존 내부 결제 서비스에 접근해야 하지만 서로 격리되어 있어야 합니다. 테스트 앱을 새 서브넷으로 옮긴 뒤에도 DNS는 결제 엔드포인트를 확인하지만 클라이언트 요청은 완료되지 않습니다. 변경 티켓은 확장 가능한 연결 설계와 반환 트래픽이 애플리케이션에 도달한다는 증거를 요구합니다.
+:::
 
-## 시나리오
+## 연결을 만들기 전에 주소 공간을 예약합니다
 
-한 소매업체가 AWS 계정 하나에서 12개로 확장하면서 각 팀이 동일한 10.0.0.0/16 범위로 자체 VPC를 생성했습니다. 이제 주소가 겹쳐 라우팅할 수 없으므로 공유 서비스 팀이 VPC들을 연결할 수 없습니다. 한편 온프레미스 네트워크는 모든 VPC에 도달해야 하며, 빠른 피어링 메시를 구성하려면 수십 개의 연결이 필요합니다. 50개의 VPC로 확장할 수 있는 주소 지정 계획과 토폴로지를 설계해야 합니다.
+연결할 VPC와 라우팅 대상 온프레미스 네트워크 전체에서 겹치지 않는 CIDR 블록을 선택합니다. Amazon VPC IP Address Manager 또는 중앙 관리형 계획을 사용해 할당과 증가분을 추적합니다. 서브넷은 하나의 AZ에 속합니다. AZ 장애에도 견뎌야 하는 계층은 서로 다른 AZ에 나눠 배치하고, 확장, 로드 밸런서 인터페이스, VPC 엔드포인트, 두 버전을 임시로 동시에 실행하는 배포에 필요한 주소 공간을 확보합니다. 각 계층에 필요한 프라이빗 서브넷을 기록하고 예상 라우트 테이블을 명확히 정합니다.
 
-## 알아야 할 핵심 내용
+퍼블릭 서브넷에는 인터넷 트래픽을 위한 인터넷 게이트웨이 경로가 있습니다. 인스턴스가 외부 피어와 통신하려면 적절한 주소와 네트워크 제어도 필요합니다. 프라이빗 서브넷은 라우팅 및 아웃바운드 설계에 따라 허용된 외부 IPv4 대상에 NAT 게이트웨이를 통해 접근할 수 있습니다. 데이터베이스 서브넷에는 필요한 네트워크만 허용하는 별도 라우트 테이블을 사용할 수 있습니다. 표준 AWS IPv4 서브넷 할당에서 AWS는 각 서브넷의 처음 네 개 주소와 마지막 주소를 예약합니다. IPv4 /26 서브넷에는 64개 주소가 있으며, 이 중 59개를 할당할 수 있습니다. 인스턴스 할당량이 충분해도 인터페이스에 사용할 주소 수가 배포를 제한할 수 있습니다.
 
-### VPC 주소 지정
+소매업체의 애플리케이션 VPC에는 `10.40.0.0/16`, 결제 VPC에는 `10.60.0.0/16`을 선택합니다. 테스트 환경에는 별도 블록을 예약합니다. 미래 계층을 수용하도록 애플리케이션 서브넷을 나눕니다. 각 주소 범위의 소유자와 공유 라우팅 허브에 포함할 수 있는 범위를 문서화합니다. 두 VPC가 격리되어 있을 때는 주소가 겹쳐도 문제가 없었을 수 있습니다. 하지만 연결 후에는 라우트가 대상 범위를 어느 VPC가 소유하는지 안정적으로 판별할 수 없습니다. 허브 연결에서 겹치는 CIDR에 의존하기 전에 주소 재할당 또는 서비스 수준 접근을 계획합니다.
 
-VPC에는 /16에서 /28 사이의 IPv4 CIDR 블록(보조 CIDR 블록 추가 가능)과 선택적 IPv6 블록이 있습니다. 서브넷은 VPC 범위의 일부를 가져와 하나의 AZ에 배치됩니다. AWS는 각 서브넷에서 다섯 개의 IP 주소(처음 네 개와 마지막 하나)를 예약하므로 /24에는 사용 가능한 주소가 251개입니다. 계획 규칙은 다음과 같습니다.
+이 연습은 [AWS 서브넷 크기 가이드](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html)의 주소 예약 규칙을 적용한 것입니다. 프라이빗 서브넷과 릴리스 계획은 설명용 예시이며 AWS 리소스를 프로비저닝하지 않습니다.
 
-- 연결할 VPC 간 또는 온프레미스 네트워크와 범위가 **겹치지 않도록** 합니다. RFC 1918 사설 범위인 10.0.0.0/8, 172.16.0.0/12 및 192.168.0.0/16을 사용합니다.
-- 성장을 대비해 계획합니다. 필요한 것보다 큰 블록(VPC당 /16, 서브넷당 /20 또는 /24)을 할당하고 중앙 IP 주소 관리 계획에서 계정 및 리전별 범위를 예약합니다. **Amazon VPC IP Address Manager (IPAM)**는 여러 계정과 리전에서 CIDR을 추적하고 할당합니다.
-- **계층 및 AZ별로 별도의 서브넷**을 사용합니다(퍼블릭, 애플리케이션, 데이터, 그리고 경우에 따라 엔드포인트 및 관리 서브넷). VPC 내 Lambda, EKS 파드, 인터페이스 엔드포인트와 같은 서비스는 주소를 소비하므로 ENI 수에 맞게 서브넷 크기를 지정합니다.
-- IPv6를 고려합니다. 듀얼 스택 VPC는 송신 전용 인터넷 게이트웨이를 사용하여 아웃바운드 IPv6에 NAT를 사용하지 않도록 할 수 있습니다.
-
-### 라우팅
-
-각 서브넷은 라우팅 테이블과 연결됩니다. `local` 경로는 자동으로 생성됩니다. 인터넷 게이트웨이, NAT 게이트웨이, VPC 피어링 연결, 트랜짓 게이트웨이, 가상 프라이빗 게이트웨이, VPC 엔드포인트 또는 네트워크 인터페이스로 향하는 경로를 추가합니다. **가장 긴 접두사 일치**가 우선 적용됩니다. 피어링에서는 경로가 전이적이지 않습니다. A가 B와 피어링되고 B가 C와 피어링되어도 A는 B를 통해 C에 도달할 수 없습니다. 엣지 연결과 게이트웨이 라우팅 테이블을 사용하면 검사 어플라이언스를 경로에 배치할 수 있습니다.
-
-### VPC 피어링
-
-**VPC 피어링 연결**은 동일하거나 다른 계정 및 리전에 있는 두 VPC 간의 일대일 프라이빗 링크입니다. 트래픽은 게이트웨이나 대역폭 병목 없이 AWS 네트워크 내에 머무르며, 동일 리전 피어링에는 시간당 요금이 부과되지 않습니다(AZ 간 및 리전 간에는 데이터 전송 요금 적용). 제한 사항으로는 CIDR 중복 불가, 전이적 라우팅 불가, 피어의 VPN 또는 인터넷 게이트웨이를 통한 엣지 간 라우팅 불가, 양측 모두 라우팅 및 보안 그룹 규칙 필요 등이 있습니다. 피어링은 소수의 VPC에 적합합니다. N개의 VPC가 있을 때 풀 메시에는 N(N-1)/2개의 연결이 필요하므로 관리가 어려워집니다(50개 VPC에는 1,225개 필요).
-
-### AWS Transit Gateway
-
-**트랜짓 게이트웨이**는 허브 앤 스포크 모델로 VPC, VPN 연결 및 Direct Connect 게이트웨이를 연결하는 리전 허브입니다. 각 VPC는 하나의 **연결(attachment)**을 생성합니다. 라우팅은 **트랜짓 게이트웨이 라우팅 테이블**을 통해 제어되며, 이를 통해 프로덕션을 개발과 분리하거나 트래픽을 검사 VPC로 강제 전달하는 등의 세분화가 가능합니다. 주요 특징은 다음과 같습니다.
-
-- 라우팅 테이블에서 허용하는 경우 연결 간 전이적 라우팅을 지원합니다.
-- 트랜짓 게이트웨이 간 **리전 간 피어링**과 멀티캐스트를 지원합니다.
-- AWS RAM을 통해 여러 계정과 공유됩니다.
-- 연결 시간당 및 처리된 GB당 요금이 부과됩니다.
-- 수천 개의 VPC로 확장되며 VPC 연결당 높은 대역폭을 제공합니다(연결당 제한 있음).
-
-| 기능 | VPC 피어링 | Transit Gateway |
-|---|---|---|
-| 토폴로지 | 일대일 | 허브 앤 스포크 |
-| 전이적 라우팅 | 아니요 | 예, 라우팅 테이블 기준 |
-| 확장 규모 | 소수의 VPC | 수백 또는 수천 개 |
-| 비용 | 데이터 전송 요금만(동일 리전) | 시간당 연결 요금 및 데이터 처리 요금 |
-| 중앙 검사 | 어려움 | 자연스러움 |
-| 대역폭 | 게이트웨이 제한 없음 | 연결당 제한 |
-
-### 기타 연결 패턴
-
-**AWS PrivateLink**는 CIDR 중복 걱정 없이 전체 네트워크를 노출하지 않고 한 VPC의 서비스를 인터페이스 엔드포인트로 다른 VPC에 노출합니다. 여러 계정이 소비하는 SaaS 및 공유 서비스에 적합합니다. **AWS Cloud WAN**은 정책을 사용하여 여러 리전에 걸친 글로벌 네트워크를 관리합니다. **공유 VPC**(서브넷의 RAM 공유)를 사용하면 여러 계정이 하나의 VPC를 사용하여 계정 간 라우팅을 피할 수 있습니다. **Network Firewall** 및 **Gateway Load Balancer**는 중앙 VPC에 검사 기능을 삽입합니다.
-
-### 리소스 배치
-
-지연 시간, 규정 준수 및 비용 목표를 충족하는 위치에 리소스를 배치합니다. 즉 사용자와 가까운 위치, 데이터 상주 요건을 충족하는 리전, 올바른 계층의 서브넷, 그리고 복원력이 허용하는 경우 교차 AZ 전송 비용을 줄이기 위해 통신이 잦은 파트너와 동일한 AZ에 배치합니다.
-
-## 실무 작동 방식
-
-소매업체의 네트워크를 수정합니다.
-
-1. VPC당 /16 할당량을 가진 10.0.0.0/8 IPAM 풀을 도입합니다. 계획은 프로덕션 10.16.0.0/12, 개발 10.32.0.0/12, 온프레미스 10.0.0.0/16입니다.
-2. 중복되는 VPC의 주소를 다시 지정합니다(기본 CIDR은 변경할 수 없으므로 재구축합니다). 보조 CIDR은 확장용으로만 사용합니다.
-3. 기본 리전에 트랜짓 게이트웨이를 생성하고 RAM을 통해 조직과 공유합니다.
-4. 모든 VPC와 Site-to-Site VPN 또는 Direct Connect 게이트웨이를 연결합니다. `prod`와 `dev` 두 개의 라우팅 테이블을 생성합니다. 프로덕션이 공유 서비스와 온프레미스에는 도달하되 개발 환경에는 도달하지 않도록 연결을 지정하고 경로를 전파합니다.
-5. 각 VPC의 모든 프라이빗 서브넷 라우팅 테이블에 트랜짓 게이트웨이로 향하는 10.0.0.0/8 경로를 추가합니다.
-
-```bash
-aws ec2 create-transit-gateway --description "org-hub" --options AmazonSideAsn=64512,DefaultRouteTableAssociation=disable,DefaultRouteTablePropagation=disable
-aws ec2 create-transit-gateway-vpc-attachment --transit-gateway-id tgw-0abc --vpc-id vpc-0111 --subnet-ids subnet-0a subnet-0b
-aws ec2 create-route --route-table-id rtb-0app1 --destination-cidr-block 10.0.0.0/8 --transit-gateway-id tgw-0abc
+```oca-lab
+{
+  "id": "saa-l-3-4-vpc-addresses",
+  "type": "subnet",
+  "title": "AWS 서브넷의 주소 용량 확인",
+  "prompt": "릴리스에서 표준 AWS IPv4 서브넷으로 10.40.10.0/26을 사용합니다. 할당 가능한 주소 수와 사용 가능한 범위를 계산하세요.",
+  "trademark": "Amazon VPC와 AWS는 Amazon.com, Inc. 또는 그 계열사의 상표입니다. OpenCert Academy는 AWS와 제휴하지 않습니다.",
+  "cidr": "10.40.10.0/26",
+  "questions": [
+    {"field":"usable","label":"할당 가능한 IPv4 주소","answer":"59","explain":"/26에는 64개 주소가 있습니다. AWS가 처음 네 개와 마지막 주소를 예약하므로 59개를 할당할 수 있습니다."},
+    {"field":"first","label":"첫 번째 할당 가능 IPv4 주소","answer":"10.40.10.4","explain":"이 서브넷에서는 .0, .1, .2, .3으로 끝나는 주소를 예약합니다."},
+    {"field":"last","label":"마지막 할당 가능 IPv4 주소","answer":"10.40.10.62","explain":"서브넷은 10.40.10.63에서 끝납니다. AWS가 마지막 주소를 예약하므로 .62가 마지막 할당 가능 주소입니다."}
+  ]
+}
 ```
 
-서브넷 계산: /24는 256개의 주소를 제공하며, 예약된 5개를 제외하면 251개를 사용할 수 있습니다. /20은 4,096개를 제공하므로 4,091개를 사용할 수 있습니다.
+AZ의 서브넷에서 이미 44개 인터페이스가 주소를 사용한다면 남은 15개 주소로 새 플릿과 동시에 생성되는 인터페이스를 모두 수용해야 합니다. 기존 인터페이스를 삭제하기 전에 18개를 추가하는 변경은 서브넷이 제공할 수 있는 것보다 주소가 세 개 더 필요합니다. 변경 창 전에 배치를 조정하거나 단계적으로 릴리스합니다. 검증 보고서에는 실제 서브넷 가용량과 배포 순서를 사용합니다.
 
-## 흔한 실수
+## 토폴로지에 맞는 연결 모델을 선택합니다
 
-- **CIDR 중복.** 피어링, VPN 및 Transit Gateway 연결을 차단합니다. 중앙에서 계획합니다.
-- **피어링이 전이적일 것으로 기대함.** Transit Gateway 또는 직접 피어링을 사용합니다.
-- **양쪽 경로 누락.** 라우팅 및 보안 그룹 규칙이 없으면 피어링이나 연결만으로는 작동하지 않습니다.
-- **서브넷 크기 부족.** 파드, 엔드포인트 및 Lambda ENI가 주소를 소비합니다.
-- **모든 것에 하나의 평면 라우팅 테이블 사용.** 세분화를 적용하려면 별도의 트랜짓 게이트웨이 라우팅 테이블을 사용합니다.
-- **Transit Gateway의 데이터 처리 요금 간과.** 대규모 동서(east-west) 트래픽은 피어링을 통하는 것이 더 저렴할 수 있습니다.
+| 요구 사항 | 설계 | 확인할 내용 |
+|---|---|---|
+| 두 VPC 간 직접 프라이빗 트래픽 | VPC 피어링 | 피어링 승인 및 양쪽 라우트 테이블의 상호 경로 |
+| 여러 VPC에 리전 라우팅 허브 필요 | AWS Transit Gateway | 허브로 향하는 서브넷 경로와 허브의 올바른 라우트 테이블 및 연결 |
+| 애플리케이션 팀은 전체 네트워크를 공유하지 않고 하나의 서비스를 사용 | AWS PrivateLink 고려 | 애플리케이션 VPC의 전체 CIDR을 라우팅하지 않고 엔드포인트 및 서비스 구성 |
+| 한 VPC가 두 피어에 접근 | 별도의 피어링 두 개 또는 전이를 지원하는 라우팅 설계 | 실제 존재하는 경로, 특히 피어를 중간 경로로 삼는 경우 |
 
-## 시험 핵심 포인트
+VPC 피어링은 일대일 연결입니다. 애플리케이션 VPC가 결제 VPC와 피어링되고 결제 VPC가 테스트 VPC와 피어링되어도 결제 VPC를 통해 애플리케이션 VPC에서 테스트 VPC로 가는 라우트가 생기지는 않습니다. 허브에서는 연결(attachment)이 Transit Gateway 라우트 테이블에 연결됩니다. 연결된 테이블은 해당 attachment에서 들어오는 트래픽의 전달을 결정합니다. 전파(propagation)는 attachment의 라우트를 어느 Transit Gateway 라우트 테이블에 알릴지 제어합니다. 두 제어는 서로 다를 수 있습니다. 프로덕션과 테스트가 일부 서비스를 공유하지만 서로에 대한 일반 경로가 없어야 한다면 테이블을 분리합니다.
 
-- 중복을 피하고 성장 여력을 남기는 CIDR 계획을 수립합니다.
-- 소수의 VPC에는 VPC 피어링을 선택하고, 다수의 VPC, 하이브리드 및 세분화된 네트워크에는 Transit Gateway를 선택합니다.
-- 전체 네트워크 연결 없이 서비스를 공유하려면 PrivateLink를 사용합니다.
-- 지연 시간과 규정 준수를 위한 서브넷 계층 및 리소스 배치를 결정합니다.
-- VPC 수가 증가함에 따라 확장되는 라우팅을 설계합니다.
+VPC attachment의 경우 Transit Gateway 연결이 필요한 AZ에서 attachment 서브넷을 선택합니다. 원본 VPC 서브넷 경로, 원본 attachment에 연결된 Transit Gateway 라우트 테이블, 반환 트래픽에 필요한 대상 VPC 서브넷 경로를 확인합니다. 원본 서브넷의 대상 경로 일치만으로는 충분하지 않습니다. 반환 트래픽이 다른 Transit Gateway 라우트 테이블을 사용한다면 그 테이블에 역방향 대상 경로가 있어야 합니다. VPC 메인 라우트 테이블의 경로가 특정 서브넷에 연결된 테이블에는 적용되지 않을 수 있으므로 예상하는 각 서브넷에서 테스트합니다.
 
-## 요약
+## 서브넷 경로를 수정하지 않고 확인합니다
 
-- 중복되지 않는 CIDR을 중앙에서 계획합니다. AWS는 서브넷당 다섯 개의 주소를 예약합니다.
-- 라우팅 테이블이 트래픽 경로를 결정합니다. 가장 긴 접두사가 우선합니다.
-- 피어링은 단순하고 일대일이며 비전이적입니다.
-- Transit Gateway는 라우팅 테이블 세분화를 지원하는 확장 가능한 전이적 허브입니다.
-- PrivateLink는 네트워크가 아닌 서비스만 노출합니다.
-- 공유 VPC와 Cloud WAN은 다중 계정 및 글로벌 네트워크를 단순화합니다.
+[AWS CLI 라우트 테이블 예제](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html#examples)는 `describe-route-tables`로 라우트 메타데이터를 조회합니다. 이 읽기 전용 예제는 기존 샌드박스 라우트 테이블을 선택하고 경로와 서브넷 연결을 표시합니다. 예시 라우트 테이블 ID와 리전을 교체합니다.
+
+```bash
+aws ec2 describe-route-tables --region eu-west-1 \
+  --route-table-ids rtb-0123456789abcdef0 \
+  --query 'RouteTables[0].{VPC:VpcId,Subnets:Associations[].SubnetId,IPv4:Routes[?DestinationCidrBlock!=null].{Destination:DestinationCidrBlock,TransitGateway:TransitGatewayId,State:State}}' \
+  --output json
+```
+
+시뮬레이션에서 애플리케이션 서브넷의 테이블에는 Transit Gateway를 통한 `10.60.0.0/16` 경로와 일반 아웃바운드용 `0.0.0.0/0` 경로가 있다고 가정합니다. `10.60.20.15`로 가는 패킷은 더 구체적인 /16과 일치합니다. AWS는 일반적으로 가장 긴 prefix와 일치하는 경로를 선택합니다. `10.60.20.0/24`에 대한 더 구체적인 경로가 있으면 그 경로가 우선되어 서비스 트래픽을 다른 곳으로 보낼 수 있습니다. 경로 항목의 상태와 대상을 검토합니다. 서브넷에 명시적 연결이 없다면 VPC 메인 라우트 테이블도 확인합니다. 다른 서브넷에 연결된 테이블이 올바르게 보여도 테스트 엔드포인트는 다른 테이블을 사용할 수 있습니다.
+
+원본 서브넷에서 결제로 라우팅할 수 있지만 결제 서브넷에 `10.40.0.0/16` 반환 경로가 없다면 한 방향의 라우트 목록은 정상처럼 보여도 연결은 타임아웃될 수 있습니다. 결제 VPC의 라우트 테이블과 해당 attachment에 연결된 Transit Gateway 테이블을 확인합니다. 양방향 경로를 그리고 허브 진입 시 사용되는 연결을 식별합니다. 실제 클라이언트 경로를 확인한 뒤 보안 규칙을 검증합니다. 이름이 여러 주소로 해석될 수 있다면 서비스 연결성 확인을 별도 체크리스트로 유지합니다.
+
+예정된 각 애플리케이션 서브넷의 클라이언트에서 승인 테스트를 시작합니다. 서비스 이름을 확인하고 대상 주소를 경로와 비교한 다음 예상 결제 요청이 성공하는지 확인합니다. 테스트 서브넷만 실패한다면 실제 경로 연결과 반환 경로를 정상 작동하는 애플리케이션 서브넷과 비교합니다. 그 다음 애플리케이션 트래픽에 필요한 security group 규칙과 서브넷 network ACL을 확인합니다. 원본 서브넷, 대상 주소, 인터페이스 또는 attachment, 성공한 애플리케이션 응답을 기록합니다. 변경을 닫기 전에 승인된 통신 경로만 사용할 수 있는지 확인합니다.
+
+:::exam-lens 양방향으로 라우트가 선택되는 과정을 추적합니다
+주소 계획은 연결 가능한 네트워크를 결정합니다. 피어링은 두 VPC를 연결하고 Transit Gateway는 분할 기능을 갖춘 라우팅 허브를 제공할 수 있습니다. 원본 서브넷의 구체적인 연결을 따라 각 대상 조회를 확인한 뒤 클라이언트까지 반환 경로를 추적합니다. 서브넷 용량과 네트워크 경로의 도달 가능성을 따로 확인합니다.
+:::

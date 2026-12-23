@@ -1,43 +1,75 @@
 ---
 id: saa-l-2.2b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
 lang: ja
-title: "災害復旧戦略: RPO、RTO、および4つのDRパターン"
-summary: "復旧戦略を選び、リージョン障害の演習で復旧ポイントとサービスの復旧時間を検証します。"
+title: "災害復旧戦略: RPO、RTO、4つのDR方式"
+summary: "復旧方式を選び、Region演習で復旧pointとservice復旧時間を検証します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html
+    title: "Disaster recovery options in the cloud"
+    checked: 2026-12-23
+    expect: ["pilot light", "warm standby", "backup and restore"]
+  - url: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html
+    title: "Business continuity plan (BCP)"
+    checked: 2026-12-23
+    expect: ["recovery time objective", "recovery point objective"]
+  - url: https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html
+    title: "What is AWS Elastic Disaster Recovery?"
+    checked: 2026-12-23
+    expect: ["disaster recovery", "recovery instances"]
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html
+    title: "AWS Backup restore testing"
+    checked: 2026-12-23
+    expect: ["restore testing plan", "validation"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/backup/describe-restore-job.html
+    title: "AWS CLI reference: backup describe-restore-job"
+    checked: 2026-12-23
+    expect: ["--restore-job-id", "validationstatus"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+    title: "Configuring DNS failover"
+    checked: 2026-12-23
+    expect: ["health check", "failover"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-:::brief 予約サービスを1時間以内に復旧する
-ある病院グループがフランクフルトリージョンで患者の予約サービスを運営しています。リージョン全体の障害に備えて、目標復旧時点を5分、目標復旧時間を1時間に設定しました。現在は夜間バックアップを実施し、フランクフルトに保存しています。復旧責任者は戦略を選び、復旧先で予約が完了することを確認し、新規予約を受け付けられる時点を受付チームに伝えます。
+:::brief 予約サービスは1時間以内に復旧する必要がある
+病院グループはフランクフルトで予約サービスを運営しています。業務側はリージョン障害に備えて、目標復旧時点を5分、目標復旧時間を1時間に設定しました。現在のbackupは毎晩実行され、フランクフルトに残っています。復旧責任者は方式を選び、復元した予約を最初から最後まで計測し、新規予約を受け付けてもよい時刻を受付担当者へ伝える必要があります。
 :::
 
-## 復旧環境を設計する前に二つの目標を定義する
+## 復旧siteを設計する前に2つの時間目標を定義する
 
-目標復旧時点 (RPO) は、許容できるデータ損失を中断前の時間の長さで示します。模擬中断が14:00 UTCに発生する場合、RPOが5分なら少なくとも13:55までの変更を復旧する必要があります。復旧先に13:57のレコードがあっても、それ以前のトランザクションが揃っていることも確かめます。テストデータに順序付きの確認用レコードを入れ、復旧できた最新の時点と途中の欠落を確認します。予約内容と、予約完了に必要な関連イベントを調べます。
+目標復旧時点(RPO)は、業務が許容するデータ損失を中断前の時間幅で表します。模擬障害が14:00 UTCに始まる場合、5分の目標では少なくとも13:55までの変更を復旧します。復旧databaseに13:57のrecordがあっても、それ以前のtransactionがすべてそろっている証拠にはなりません。training dataに順序付きmarkerを入れ、復旧可能な最新時点と欠落を調べます。予約内容と、予約を完了するために必要な関連eventも確認します。
 
-目標復旧時間 (RTO) は、中断から合意したサービスレベルに戻るまでの許容時間です。この例では、担当者がアラームに気付くのが14:06でも、14:00から測ります。障害の検知、判断、リソースの準備、アプリケーションの確認、クライアントが操作を再開するまでの時間を含めます。必要な負荷の下で、復旧リージョンから予約が初めて完了した時刻を記録します。データベースの稼働は途中の一工程です。
+目標復旧時間(RTO)は、中断から合意済みservice levelで復旧するまでの許容経過時間です。同じ例では、operatorが14:06にalarmへ気付いても14:00から計測します。障害検知、判断、resource準備、application確認、clientのサービス復帰を含めます。必要な負荷の下で、復旧Regionから予約workflowが初めて完了した時刻を記録します。databaseがavailableになった時刻は、そのtimelineの一工程です。
 
-目標ごとの対象範囲も文書化します。予約機能は1時間以内に復旧し、リマインダーメールは半日遅らせてもよいとします。その場合、リマインダーキューには別の復旧要件と再処理手順が必要です。インフラストラクチャの定義、アプリケーションイメージ、ID設定、運用手順書を、復旧環境から参照できる場所に置きます。
+目標それぞれの対象範囲も記録します。予約serviceは1時間で戻す一方、reminder emailは半日遅らせてよい場合があります。そのqueueには独自の復旧要件と再生手順が必要です。Region障害では、復旧teamが使うinfrastructure定義、application image、identity設定、runbookも復旧環境から参照できる必要があります。
 
-## 障害前に動かしておくコンポーネントを選ぶ
+## どの程度を事前に稼働させるか決める
 
-[AWSの災害復旧ホワイトペーパー](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html) は四つの戦略を比較しています。実際のRTOとRPOはワークロードによって異なります。演習の測定結果と目標を比較します。
+[AWS disaster recovery whitepaper](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)で4つの構成を比べます。実際のRTOとRPOはworkloadによって異なります。演習で測定し、実装が目標を満たすか判断します。
 
-| 戦略 | 中断前に準備するもの | サービス再開までの作業 |
+| 戦略 | 障害前にあるもの | 利用者へ提供するまでの作業 |
 |---|---|---|
-| バックアップと復元 | 復旧可能なデータと環境を再作成する手段 | データを復元し、環境をデプロイしてアプリケーションを検証してから利用者を誘導する |
-| Pilot light | レプリケートしたデータとその受け入れに必要なコアインフラストラクチャ | アプリケーションをデプロイまたは起動し、復旧したデータを使えるようにしてスケールする |
-| Warm standby | 容量を抑えて稼働する完全な環境 | 復旧時のデータアクセスを整え、本番負荷に合わせてスケールする |
-| マルチサイトのアクティブ・アクティブ | 複数のサイトが本番トラフィックを処理済み | 定めた書き込みと整合性の設計に従ってトラフィックと容量を調整する |
+| backup and restore | 復旧可能なdataとstackを再作成する手段 | dataをrestoreし、environmentをdeployしてapplicationを試験してから利用者を誘導する |
+| pilot light | replicate済みdataと受け入れ用のcore infrastructure | application componentをdeployまたはstartし、復旧dataを利用可能にしてscaleする |
+| warm standby | 縮小capacityで稼働する完全なenvironment | 復旧時のdata accessを整え、本番需要までcapacityをscaleする |
+| multi-site active/active | 複数siteがすでに本番trafficを処理 | 確立済みwriteと整合性設計に基づいてcapacityとtrafficを切り替える |
 
-Pilot light は、リクエストを処理する前に一部のアプリケーションを起動する必要があります。Warm standby は、低い容量でリクエストを処理できます。単一 writer 構成のデータベースなら、プライマリリージョンに writer が残っている間にスタンバイ環境で読み取りやヘルスチェックができる場合があります。必要な書き込み経路をどのように確保するか確認します。予約を受け付ける前にレプリカの昇格が必要なら、その時間も測ります。アクティブ・アクティブでは、書き込み責任を分けるか、アプリケーションの並行処理モデルに対応するデータ層を使います。二つのリージョンにトラフィックを分けるだけでは、同一の予約に対する同時更新は解決しません。
+pilot lightではrequest処理前に起動する必要があるapplication componentが残ります。warm standbyは縮小capacityですでにrequestを処理できます。single-writer databaseなら、通常のwriterをprimary Regionに置いたままstandbyでreadやhealth checkを実行できる場合があります。完全なstandbyと見なす前に、必要なwrite pathをどう利用可能にするか確認します。予約受付前にreplicaをpromoteする必要があるなら、その時間も復旧依存関係として計測します。multi-site active/activeにはwrite ownershipの明示、またはapplicationの並行更新modelに対応するdata layerが必要です。2 Regionへtrafficを送るだけでは同じ予約への同時変更は解決しません。
 
-病院の場合、スタンバイの費用と pilot light の実測値を比較します。データをすでにレプリケートしており、演習で容量を20分で準備できたとしても、残りの工程を測ります。判断に10分、データ復旧に10分、クライアント確認に20分かかれば、ちょうど1時間です。運用手順書に時間と各判断の担当者を記録します。pilot light の起動が複数回の演習で遅いか不安定なら、低い容量の待機環境を常時稼働させる方法を検討します。
+病院ではpilot lightの計測結果とstandby fleetの費用を比較します。dataをすでにreplicateしており、訓練でcapacityを20分でdeployできても、残りのworkflowも時間を測ります。判断に10分、data復旧に10分、client確認に20分かかれば、訓練の合計はちょうど1時間です。判断ごとの担当者と時刻をrunbookへ記録します。pilot lightの起動が繰り返し遅い、または不安定なら縮小standbyを維持します。
 
-AWS Elastic Disaster Recovery はソースサーバーのデータをステージング領域に連続的にレプリケートし、必要なときに復旧インスタンスを起動できます。サーバー単位で復旧するときに適します。復旧したサーバーが共有サービスにアクセスする方法とトラフィックが届くまでの手順も確認します。AWS Backup はスケジュールによるバックアップ、対応するコピーや復元処理を自動化できます。レプリケーションはコピーを新しく保つ一方、誤削除も伝播することがあります。復旧ポイントがあれば、過去の状態を調べて復元できます。
+AWS Elastic Disaster Recoveryはsource server dataをstaging areaへ継続replicateし、必要なときrecovery instanceを起動できます。復旧単位がserverの場合に役立ちます。共有serviceへのaccessやtraffic到達方法を含む、復旧stackのdependencyを測定します。AWS Backupはschedule backupと対応するcopy/restore処理を自動化できます。replicationはcopyを最新に保ちますが、誤削除も伝播することがあります。recovery pointには確認と復元が可能な過去状態が残ります。
 
-## 復元テストの結果を調べてアプリケーションを検証する
+## restore試験記録を読み、applicationを確認する
 
-[AWS Backup の復元テスト](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html) では、対応するリソースを復旧ポイントから復元する計画を立て、実行結果と完了時刻を記録できます。任意の検証によって、復元したデータがテストを通過したか別途記録できます。サンドボックスに復元テストジョブがあれば、そのジョブと同じリージョンで確認します。以下の読み取り専用コマンドは、[AWS CLI リファレンス](https://docs.aws.amazon.com/cli/latest/reference/backup/describe-restore-job.html) の結果から一部のフィールドを取り出します。ジョブ ID は実際の値に置き換えます。
+AWS Backupの[restore testing](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html)は対応resourceのrecovery pointからrestoreをscheduleできます。jobと完了時刻を記録し、任意のvalidationで復元dataが検査を通ったか報告できます。sandboxに既存restore testing jobがある場合、jobと同じRegionで確認します。次のcommandは[AWS CLI reference](https://docs.aws.amazon.com/cli/latest/reference/backup/describe-restore-job.html)を使ってfieldを選択表示します。例示job IDを置き換えてください。読み取り専用操作です。
 
 ```bash
 restore_job_id='11111111-2222-4333-8444-555555555555'
@@ -47,26 +79,26 @@ aws backup describe-restore-job --region eu-west-1 \
   --output json
 ```
 
-ジョブの作成時刻と完了時刻を記録し、提出済みの検証結果があればデータ確認の結果と照合します。検証期間が終了してテスト用リソースが削除対象になる前に、分離した復元先を調べます。合成した予約データを使い、既知の確認用レコードを開けることを確かめます。テスト用リソースが対応していれば、破棄可能な予約を作成して読み取ります。データの復旧時刻と予約が成功した時刻を演習記録に残します。
+jobの作成と完了時刻を記録します。validationが送信されていれば、実dataの検査結果と併せて確認します。validation時間切れでtest resourceがcleanup対象になる前に、隔離された復元resourceで検査します。synthetic予約dataを使います。既知のmarker recordがあること、schedule applicationで開けること、test resourceが対応するなら使い捨て予約を作成して読み戻せることを確認します。復元recordのtimestampと予約成功時刻を演習記録に残します。
 
-復元ジョブが成功し、検証が失敗した場合は、データの選び方、依存関係、アプリケーション設定を確認します。アプリケーションの確認前に復元ジョブが失敗した場合は、ジョブのエラーを採取し、次の試行前に必要なリソースの設定と復旧ポイントを確認します。
+jobが成功してvalidationが失敗した場合、data選択、dependency不足、application設定のどこに問題があるかvalidation evidenceから調べます。application確認前にtest job自体が失敗することもあります。その場合はrestore job errorを記録し、必要resource設定とrecovery pointを次回試験と比較します。
 
-## リージョン障害の演習結果を測定する
+## Region演習の結果を計算する
 
-この模擬演習ではAWSの災害復旧パターンを病院の事例に当てはめます。時刻は架空の演習値です。実際の復旧にかかる時間はワークロードで測定します。
+この模擬訓練ではAWS disaster recovery patternを病院のticketに当てはめます。timestampは架空の1回のrehearsalから得た観測値で、AWS serviceの復旧時間を予測するものではありません。
 
 ```oca-walkthrough
 {
   "id": "saa-l-2-2b-dr-exercise",
   "mode": "flow",
   "platform": "AWS",
-  "title": "二つの復旧目標を測定する",
-  "caption": "AWSの災害復旧ホワイトペーパーを基にした病院の模擬演習。",
-  "trademark": "AWSはAmazon.com, Inc.またはその関連会社の商標です。OpenCert AcademyはAWSとの提携関係にありません。",
+  "title": "2つの復旧目標を測る",
+  "caption": "AWS disaster recovery whitepaperに基づく病院の模擬訓練。",
+  "trademark": "AWS is a trademark of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
   "nodes": [
     {
       "id": "outage",
-      "label": "中断",
+      "label": "障害",
       "sub": "14:00 UTC"
     },
     {
@@ -76,40 +108,40 @@ aws backup describe-restore-job --region eu-west-1 \
     },
     {
       "id": "ready",
-      "label": "復旧エンドポイントを開放",
+      "label": "復旧endpointを開く",
       "sub": "14:46 UTC"
     },
     {
       "id": "client",
-      "label": "クライアントから予約を完了",
+      "label": "利用者の予約を完了",
       "sub": "14:52 UTC"
     }
   ],
   "steps": [
     {
-      "label": "RTOの測定を開始する",
+      "label": "RTOの計測を開始",
       "note": "中断は14:00 UTCに始まります。検知と承認にかかった時間も測定に含めます。",
       "activeNodes": [
         "outage"
       ]
     },
     {
-      "label": "復旧したデータを測定する",
-      "note": "確認できた復旧ポイントは13:56 UTCです。差は4分で、5分のRPOを満たします。",
+      "label": "復旧データを測定",
+      "note": "検証済み復旧ポイントは13:56 UTCです。4分の差は5分のRPOを満たします。",
       "activeNodes": [
         "data"
       ]
     },
     {
-      "label": "復旧エンドポイントを確認する",
-      "note": "14:46 UTCに復旧リージョンで書き込みを確認し、トラフィックの切り替えを許可します。",
+      "label": "復旧endpointを確認",
+      "note": "14:46 UTCに復旧Regionでwriteを確認し、traffic切替を有効にします。",
       "activeNodes": [
         "ready"
       ]
     },
     {
-      "label": "サービスの復旧を測定する",
-      "note": "14:52 UTCに外部の監視クライアントが合意したサービスレベルで予約を完了します。52分のRTOは1時間の目標を満たします。",
+      "label": "サービス復旧を測定",
+      "note": "14:52 UTCに外部probeが合意したservice levelで予約を完了します。52分のRTOは1時間の目標を満たします。",
       "activeNodes": [
         "client"
       ]
@@ -118,10 +150,10 @@ aws backup describe-restore-job --region eu-west-1 \
 }
 ```
 
-トラフィックの切り替えを行う前に、選択した復旧時点、書き込み可能なエンドポイント、利用できる依存サービスを確認します。通常のDNSリゾルバーを使用するクライアントからRoute 53の切り替えを試します。クライアントによっては以前のDNS応答がキャッシュに残っています。障害後に元のプライマリへの書き込みを防ぎ、すでに受理した書き込みを照合してからトラフィックを戻す手順も確認します。アプリケーションの容量、対象リージョンのサービスクォータ、復旧経路の外部組織によるアクセス制御も対象です。
+利用者をrouteする前に、選択したpoint-in-time、write可能endpoint、継続するdependencyを確認します。通常のDNS resolverを使うclientからRoute 53変更をrehearseします。clientによっては以前のDNS応答をcacheしています。障害後に旧primaryへの予約writeをどう防ぐか、trafficを戻す前に受理済みwriteをどう照合するかも確認します。site readinessにはapplication capacity、関連Region service quota、復旧経路上のpartner access controlが含まれます。
 
-別の演習で43分以内に復旧しても、復旧ポイントが13:52であれば、1時間のRTOは満たす一方、5分のRPOを3分超過します。利用できる最新のコピーと中断との間隔を調べます。Web層の容量を増やすとサービス再開が早くなる可能性があります。古い復旧ポイントの改善には、データの取得と復元の仕組みを見直します。
+後の演習でservice復旧に43分、復旧pointが13:52なら、1時間RTOは満たしますが5分RPOには3分足りません。利用可能なcopyと障害の間の差を調べます。web capacityを増やせばtraffic提供時間は短縮できても、古いrecovery pointはdata取得と復旧方法の改善が必要です。
 
-:::exam-lens 要件に沿って費用と復旧作業を比較する
-環境の再作成に数時間かけられる設問では、定期的な復旧ポイントが許容されるデータ損失を満たすか確認します。復旧時間の要件が厳しければ、復旧先ですでに稼働しているものと、起動またはスケールが必要なものを分けて考えます。復旧したデータとクライアントから完了した操作を、それぞれの目標に照らして測ります。
+:::exam-lens 要件に合わせて費用と復旧作業をそろえる
+stack再作成に数時間かけられる問題では、scheduleされたrecovery pointがdata損失目標に合うか確認します。より厳しいservice目標なら、復旧siteで稼働中のcomponentと、起動またはscaleが必要なcomponentを見分けます。復旧dataと完了したclient workflowを、それぞれの目標で測定します。
 :::

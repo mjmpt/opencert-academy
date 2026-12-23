@@ -1,107 +1,113 @@
 ---
 id: saa-l-3.1b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.1]
 lang: fr
-title: "Performances S3, stockage hybride et transfert de données : Storage Gateway, DataSync et Transfer Family"
-summary: "Obtenez les meilleures performances d'Amazon S3 et connectez les environnements sur site avec AWS Storage Gateway, DataSync et Transfer Family."
+title: "Performances S3, stockage hybride et mouvement des données : Storage Gateway, DataSync et Transfer Family"
+summary: "Distinguez l'accès hybride continu, les transferts partenaires et la migration en volume, puis validez les performances Amazon S3 et le débit des transferts."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html
+    title: "Best practices for optimizing Amazon S3 performance"
+    checked: 2026-12-23
+    expect: ["partitioned prefix", "503"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html
+    title: "Uploading S3 objects"
+    checked: 2026-12-23
+    expect: ["50 tb", "5 gb"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html
+    title: "Amazon S3 multipart upload limits"
+    checked: 2026-12-23
+    expect: ["48.8 tib", "10,000"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration-examples.html
+    title: "Enabling and using S3 Transfer Acceleration"
+    checked: 2026-12-23
+    expect: ["use_accelerate_endpoint", "s3-accelerate.amazonaws.com"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects.html
+    title: "Querying data in place with Amazon S3 Select"
+    checked: 2026-12-23
+    expect: ["no longer available to new customers"]
+  - url: https://docs.aws.amazon.com/storagegateway/latest/userguide/WhatIsStorageGateway.html
+    title: "What is AWS Storage Gateway?"
+    checked: 2026-12-23
+    expect: ["storage gateway", "file gateway"]
+  - url: https://docs.aws.amazon.com/datasync/latest/userguide/choosing-task-mode.html
+    title: "Choosing an AWS DataSync task mode"
+    checked: 2026-12-23
+    expect: ["enhanced mode", "basic mode"]
+  - url: https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html
+    title: "What is AWS Transfer Family?"
+    checked: 2026-12-23
+    expect: ["sftp", "as2"]
+  - url: https://docs.aws.amazon.com/transfer/latest/userguide/create-as2-transfer-server.html
+    title: "Create a Transfer Family AS2 server"
+    checked: 2026-12-23
+    expect: ["vpc hosted", "amazon s3"]
+  - url: https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html
+    title: "AWS Snowball Edge availability change"
+    checked: 2026-12-23
+    expect: ["new customers", "data transfer terminal"]
+  - url: https://docs.aws.amazon.com/datatransferterminal/latest/userguide/what-is-dtt.html
+    title: "What is AWS Data Transfer Terminal?"
+    checked: 2026-12-23
+    expect: ["reservation", "enterprise support"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Un studio doit résoudre quatre problèmes de mouvement de données
+Un studio de cinéma monte encore ses séquences depuis un partage de fichiers sur site. Des équipes distantes téléversent des clips depuis d'autres continents, un partenaire envoie chaque jour un paquet SFTP et l'équipe d'archivage doit transférer dix pétaoctets. Le ticket d'exploitation demande une preuve d'achèvement pour chaque chemin. Les séquences les plus récentes doivent être accessibles aux tâches de rendu avant que la copie de l'archive complète soit terminée.
+:::
 
-Un studio de cinéma conserve des séquences vidéo brutes sur site et effectue le rendu dans AWS. Les monteurs doivent ouvrir des fichiers depuis un partage local soutenu par le stockage cloud, les envois des équipes distantes sur d'autres continents sont lents, et un partenaire livre des lots quotidiens par SFTP vers un serveur que le studio ne veut plus maintenir. Dix pétaoctets de séquences archivées doivent également être transférés vers S3 au cours des prochains mois. Vous devez choisir les services adaptés à chaque flux.
+## Identifier ce que chaque client cherche à faire
 
-## Ce qu'il faut savoir
+| Charge de travail | Option à envisager | Vérifications pour le studio |
+|---|---|---|
+| Les monteurs continuent d'utiliser un partage local avec des objets stockés dans le cloud | S3 File Gateway | Comportement du cache, fin du téléversement et accès depuis les clients locaux |
+| Les équipes distantes téléversent de gros objets dans un compartiment général pris en charge | S3 Transfer Acceleration et multipart upload | Durée, taux de réussite et coût par rapport au chemin standard |
+| Un partenaire envoie un paquet SFTP avec son client existant | AWS Transfer Family | Accessibilité du point de terminaison, association d'identité et arrivée à l'emplacement prévu |
+| Copier une grande archive sur le réseau disponible | AWS DataSync | Débit effectif, nombre de fichiers, autorisations et résultats de vérification |
+| La capacité réseau ne permet pas de respecter l'échéance | Connectivité accrue ou option de transfert physique admissible | Disponibilité, débit d'ingestion mesuré, manutention et vérification |
 
-### Comment S3 monte en charge
+S3 File Gateway expose un partage NFS ou SMB et utilise le stockage d'objets S3 avec un cache local. Déterminez qui modifie les fichiers sur ce chemin et à quel moment les consommateurs cloud doivent voir l'objet complet. Un partage Gateway ne rend pas les écritures effectuées directement dans S3 identiques à des modifications concurrentes sur un serveur de fichiers local. Pour les autres interfaces, Volume Gateway expose des volumes blocs iSCSI et Tape Gateway présente une bibliothèque de bandes virtuelle. Choisissez l'interface utilisée par le système existant, puis répétez l'accès à un échantillon de contenu restauré.
 
-Amazon S3 stocke des objets (jusqu'à 48,8 Tio chacun avec le chargement partitionné) dans des compartiments. Il adapte le débit de requêtes par **préfixe** : la partie de la clé située avant le nom de l'objet. Une application peut atteindre des milliers de requêtes par seconde et par préfixe, et les répartir sur plusieurs préfixes pour augmenter le total ; un lac de données comportant de nombreux préfixes peut ainsi atteindre des débits agrégés très élevés. S3 offre une cohérence forte pour les lectures après écriture et les listages. Vous n'avez plus besoin de préfixes de clés aléatoires pour les performances, mais un partitionnement judicieux (par date ou par client) facilite toujours l'accès parallèle.
+AWS Transfer Family prend en charge la connexion SFTP du partenaire. Confirmez la compatibilité du protocole, du type de point de terminaison, du fournisseur d'identité et du service de stockage. Par exemple, un serveur AS2 utilise un stockage S3 et un point de terminaison hébergé dans un VPC. Le serveur SFTP du studio peut aussi écrire dans S3 avec une identité et un répertoire associés au partenaire. Vérifiez que le partenaire peut téléverser vers son chemin dédié et que l'équipe d'ingestion retrouve les fichiers complets attendus. Testez le refus d'un chemin de destination avec une identité d'entraînement jetable et corrigez ses autorisations avant l'intégration des utilisateurs de production.
 
-Techniques de performance :
+## Régler les performances S3 selon le profil des requêtes
 
-- Le **téléchargement partitionné (Multipart upload)** découpe les objets volumineux (recommandé au-delà de 100 Mo, obligatoire au-delà de 5 Go) et envoie les parties en parallèle, en ne réessayant que les parties en échec.
-- Les **récupérations par plage d'octets (Byte-range fetches)** téléchargent des parties d'un objet en parallèle, ou uniquement l'en-tête nécessaire.
-- **S3 Transfer Acceleration** achemine les envois via l'emplacement périphérique CloudFront le plus proche puis sur le réseau dorsal AWS, ce qui accélère les transferts longue distance vers un compartiment. Ce service est facturé et s'active par compartiment.
-- Le **parallélisme et les clients basés sur AWS CRT** utilisent plusieurs connexions pour saturer le réseau.
-- Athena peut interroger les données nécessaires. S3 Select reste accessible aux clients qui l'utilisent déjà.
-- **CloudFront** met les objets en cache à proximité des lecteurs.
-- **S3 Express One Zone** est une classe de stockage haute performance mono-AZ destinée aux charges sensibles à la latence avec un accès de l'ordre de quelques millisecondes, à l'aide de compartiments de répertoires.
-- **Mountpoint for Amazon S3** présente un compartiment comme un système de fichiers local pour les charges orientées lecture sur Linux.
+Utilisez des préfixes de clés qui permettent aux travailleurs de lire en parallèle des groupes d'objets différents. S3 augmente le débit en réponse à la demande de requêtes. La documentation du service fournit des taux de référence par préfixe partitionné, notamment au moins 3 500 requêtes par seconde liées à l'écriture ou 11 000 requêtes GET ou HEAD par seconde. Un nouveau trafic peut dépasser la mise à l'échelle initiale et produire des réponses HTTP 503 Slow Down. Augmentez progressivement la concurrence dans un exercice représentatif et surveillez le volume de données, le temps de réponse et les nouvelles tentatives. Utilisez des reprises avec délai exponentiel et jitter pour éviter que plusieurs clients repartent ensemble.
 
-### Stockage hybride avec AWS Storage Gateway
+Multipart upload permet d'envoyer indépendamment et en parallèle les parties d'un gros objet. Si le transfert est interrompu, renvoyez la partie en échec. La documentation AWS actuelle indique une limite de 5 Go pour un PUT unique et une taille maximale de 48,8 Tio pour un objet envoyé en plusieurs parties. Vérifiez la taille des parties et leur nombre total autorisés pour le client de transfert. Prévoyez assez de mémoire ou d'espace disque pour traiter les parties concurrentes. Envisagez une règle Lifecycle de compartiment pour interrompre les chargements incomplets après une durée appropriée. Pour évaluer le débit, distinguez les objets terminés des parties toujours en cours.
 
-Storage Gateway connecte les applications sur site au stockage cloud via une appliance locale (machine virtuelle, appliance matérielle) ou sur EC2. Types de passerelles :
+Les requêtes GET avec une plage d'octets permettent de ne récupérer que les octets nécessaires au lecteur. Si les données sont structurées pour l'analyse, évaluez un moteur de requête capable de lire le jeu de données voulu, comme Athena. Amazon S3 Select reste disponible aux clients qui l'utilisent déjà, mais AWS ne propose plus cette fonctionnalité aux nouveaux clients. Si les consommateurs ont besoin d'un système de fichiers POSIX ou SMB partagé plutôt que d'une lecture d'objets, testez un service prenant en charge leur sémantique de fichiers.
 
-| Passerelle | Présente | Soutenue par | Usage |
-|---|---|---|---|
-| S3 File Gateway | Partages NFS ou SMB | Objets S3, avec un cache local | Partages de fichiers, sauvegardes, ingestion de lac de données |
-| Volume Gateway | Volumes iSCSI | Volumes en cache ou stockés avec instantanés EBS dans S3 | Sauvegardes de stockage bloc, reprise après sinistre |
-| Tape Gateway | Bibliothèque de bandes virtuelle | S3 et Glacier | Remplacement des sauvegardes sur bande physique |
+## Comparer les chemins de téléversement standard et accéléré
 
-La mise en cache locale conserve les données récemment utilisées sur site pour offrir une faible latence. Utilisez Storage Gateway lorsque les applications continuent de s'exécuter sur site et ont besoin d'une connexion continue au stockage AWS.
-
-### AWS DataSync
-
-DataSync est un service de transfert de données géré permettant de déplacer de grands volumes de données entre un stockage sur site (NFS, SMB, HDFS, magasins d'objets), d'autres clouds et le stockage AWS (S3, EFS, FSx). Un **agent** logiciel à la source lit les données, et DataSync gère la planification, le parallélisme, le chiffrement en transit, la vérification d'intégrité et la limitation de bande passante. Il est plus rapide que les outils de copie ponctuels et convient aux migrations uniques comme à la réplication récurrente. Il peut également transférer des données entre services de stockage AWS.
-
-### AWS Transfer Family
-
-Transfer Family fournit des points de terminaison gérés **SFTP, FTPS, FTP et AS2** qui stockent les données dans S3 ou EFS. Les partenaires continuent d'utiliser leurs clients existants et le studio supprime le serveur. L'authentification peut s'appuyer sur des utilisateurs gérés par le service, Active Directory ou un fournisseur d'identité personnalisé via API Gateway et Lambda. Il prend en charge les points de terminaison VPC et les adresses IP fixes avec des adresses IP Elastic.
-
-### AWS Snow Family
-
-AWS Snowball Edge est réservé aux clients existants. Comparez les mesures d'une liaison plus rapide avec une option de transfert physique disponible. Avec AWS Data Transfer Terminal, le client apporte ses propres périphériques et vérifie les conditions d'accès.
-
-### Choix de la solution
-
-| Besoin | Service |
-|---|---|
-| Partage local soutenu par le stockage cloud avec un cache | Storage Gateway (S3 File Gateway) |
-| Copie en masse ponctuelle ou planifiée vers S3, EFS ou FSx | DataSync |
-| Partenaires utilisant SFTP ou FTP | Transfer Family |
-| Pétaoctets avec réseau faible | Transfert physique accessible ou liaison à capacité supérieure |
-| Envois longue distance plus rapides vers un compartiment | S3 Transfer Acceleration |
-| Accès applicatif temps réel à faible latence | S3 Express One Zone ou EBS ou FSx |
-
-## Comment cela fonctionne en pratique
-
-Pour le studio :
-
-1. Déployez une VM S3 File Gateway sur site avec un disque de cache de 2 To. Les monteurs montent le partage SMB. Les fichiers apparaissent comme des objets dans S3 pour la ferme de rendu.
-2. Activez Transfer Acceleration sur le compartiment d'envoi, et demandez aux équipes distantes d'utiliser le point de terminaison accéléré avec le téléchargement partitionné.
-3. Créez un serveur SFTP Transfer Family avec un point de terminaison VPC, une adresse IP Elastic et un utilisateur géré par le service mappé à un dossier dans S3 pour le partenaire.
-4. Mesurez le débit de DataSync sur une liaison candidate. Donnez la priorité aux livraisons urgentes et comparez les options pour l'ensemble des archives.
+Le [guide AWS S3 Transfer Acceleration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration-examples.html) montre comment le paramètre AWS CLI `use_accelerate_endpoint` sélectionne le point de terminaison accéléré. Adaptez l'approche à profils distincts pour un environnement de test où Transfer Acceleration est déjà activé. Remplacez le compartiment illustratif et fournissez un échantillon jetable. Les profils doivent utiliser des identifiants de test et viser la même région du compartiment. Les commandes de configuration ne modifient que les deux profils locaux nommés. Les commandes de copie écrivent deux objets d'entraînement.
 
 ```bash
-aws s3 cp footage.mov s3://studio-uploads/ --endpoint-url https://studio-uploads.s3-accelerate.amazonaws.com
-aws datasync create-task --source-location-arn arn:aws:datasync:eu-west-1:111122223333:location/loc-0src \
-  --destination-location-arn arn:aws:datasync:eu-west-1:111122223333:location/loc-0dst \
-  --name archive-to-s3 --options VerifyMode=ONLY_FILES_TRANSFERRED,BytesPerSecond=-1
+aws configure set s3.use_accelerate_endpoint false --profile studio-standard
+aws configure set s3.use_accelerate_endpoint true --profile studio-accelerated
+
+time aws --profile studio-standard s3 cp sample-clip.mov \
+  s3://studio-uploads-training/benchmarks/standard.mov
+time aws --profile studio-accelerated s3 cp sample-clip.mov \
+  s3://studio-uploads-training/benchmarks/accelerated.mov
 ```
 
-Le débit réel et l'échéance permettent d'évaluer si un transfert physique accessible est nécessaire.
+Exécutez le test depuis l'emplacement distant où les équipes signalent des téléversements lents. Conservez constants le fichier source, le compartiment, le client, la connexion et les paramètres CLI autres que l'accélération. Alternez l'ordre sur plusieurs essais, car le trafic en arrière-plan peut modifier le débit observé. Vérifiez que les deux objets de destination ont la taille et l'intégrité attendues. Transfer Acceleration a un coût et son bénéfice varie selon le chemin. Conservez les temps mesurés et l'estimation des frais avant d'adopter le profil accéléré.
 
-## Pièges courants
+## Dimensionner la migration d'archive à partir du débit effectif
 
-- **Envois monothread de fichiers volumineux.** Utilisez le téléchargement partitionné et le parallélisme.
-- **Activer Transfer Acceleration pour des clients dans la même Région.** Cela n'aide que sur de longues distances et entraîne un coût supplémentaire.
-- **Utiliser Storage Gateway pour une migration unique.** Mesurez le débit de DataSync sur une liaison candidate. Donnez la priorité aux livraisons urgentes et comparez les options pour l'ensemble des archives.
-- **Traiter S3 comme un système de fichiers avec verrouillage POSIX.** Utilisez EFS ou FSx lorsque cela est nécessaire.
-- **Exploiter un serveur SFTP autogéré.** Transfer Family supprime l'application de correctifs et passe à l'échelle.
-- **Ignorer le calcul réseau.** La taille des données divisée par la bande passante réelle détermine si un transfert physique est nécessaire.
+DataSync peut déplacer des données selon un calendrier entre des emplacements pris en charge. Vérifiez si la tâche nécessite un agent et choisissez un mode compatible. Enhanced mode peut faire se chevaucher le listage, la préparation, le transfert et la vérification. Basic mode exécute ces étapes l'une après l'autre et impose des quotas de nombre d'éléments. Pour Enhanced mode, les sources sur site NFS, SMB ou HDFS nécessitent l'agent approprié. Commencez par un échantillon de répertoires proche de la production, comprenant des chemins imbriqués et de nombreux petits fichiers. Consignez les résultats du transfert et de la vérification, estimez le nombre d'objets et prévoyez la passe incrémentale finale après la copie principale.
 
-## Points clés de l'examen
+Supposons que l'archive contienne dix pétaoctets décimaux et que la liaison du studio fournisse un débit effectif de 800 mégabits par seconde vers le service de migration. Divisez le nombre total d'octets multiplié par huit par le débit en bits par seconde. Le transfert prendrait environ cent millions de secondes, soit 3,17 ans en continu. Avec un débit effectif de 25 gigabits par seconde, la charge utile seule prendrait environ 37 jours. Ajoutez du temps pour les listes de fichiers, la surcharge des petits fichiers, les lectures source, les tâches en échec, la vérification et les changements créés pendant la poursuite de la production. Donnez la priorité aux séquences non rendues pour que la livraison suivante n'attende pas l'archive ancienne.
 
-- Choisir Storage Gateway, DataSync, Transfer Family ou Transfer Acceleration selon le scénario.
-- Appliquer les techniques de performance S3 : téléchargement partitionné, requêtes parallèles, récupérations par plage d'octets, préfixes.
-- Sélectionner des solutions de stockage hybride pour les usages fichier, bloc et bande.
-- Déterminer un stockage qui passe à l'échelle pour l'avenir avec S3.
-- Calculer le temps de transfert pour trancher entre transfert réseau et transfert physique.
+AWS Snowball Edge est réservé aux clients existants selon l'évolution de sa disponibilité AWS. Un nouveau client peut évaluer une connexion plus rapide, une offre de migration partenaire ou un site AWS Data Transfer Terminal disponible. Un terminal est un site réservable où le client apporte ses propres supports de stockage et utilise un accès haut débit vers AWS. Vérifiez les conditions d'accès actuelles. La documentation AWS limite l'accès direct aux clients AWS Enterprise Support et demande aux autres de contacter AWS Support. Pour un transfert en terminal, incluez le transport et la préparation des données en plus du temps de téléversement.
 
-## Résumé
-
-- S3 monte en charge par préfixe et parallélisme. Le téléchargement partitionné et Transfer Acceleration accélèrent les envois volumineux et distants.
-- Storage Gateway maintient l'accès sur site au stockage cloud avec un cache local.
-- DataSync transfère de grands ensembles de données avec parallélisme, contrôles d'intégrité et planification.
-- Transfer Family fournit des services SFTP, FTPS, FTP et AS2 gérés vers S3 ou EFS.
-- Le débit réel et l'échéance permettent d'évaluer si un transfert physique accessible est nécessaire.
-- Calculez toujours la bande passante par rapport à la taille des données.
+:::exam-lens Faire correspondre l'interface, le modèle de transfert et l'échéance
+Storage Gateway prend en charge un accès hybride continu. DataSync transfère un jeu de données entre des emplacements pris en charge. Transfer Family répond au protocole de transfert d'un partenaire. Multipart upload et Transfer Acceleration améliorent les performances d'un téléversement individuel. Choisissez le chemin de migration à partir du débit effectif de l'application et de la disponibilité actuelle des produits.
+:::

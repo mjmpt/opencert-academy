@@ -1,104 +1,132 @@
 ---
 id: saa-l-2.1d
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: zh-hant
-title: "擴展與負載平衡：Auto Scaling、ELB 類型與擴展策略"
-summary: "選擇水平或垂直擴展、設定 Auto Scaling 政策，並挑選合適的 Elastic Load Balancing 類型。"
+title: "擴縮容與負載平衡: Auto Scaling、ELB 類型與擴縮策略"
+summary: "選擇合適的擴縮容訊號與負載平衡器，並確認新容量能在售票開始前就緒。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling?"
+    checked: 2026-12-23
+    expect: ["desired capacity", "auto scaling group"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+    title: "Target tracking scaling policies for Amazon EC2 Auto Scaling"
+    checked: 2026-12-23
+    expect: ["albrequestcountpertarget", "resourcelabel"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/examples-scaling-policies.html
+    title: "Example scaling policies for the AWS CLI"
+    checked: 2026-12-23
+    expect: ["put-scaling-policy", "disablescalein"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html
+    title: "Set the default instance warmup for an Auto Scaling group"
+    checked: 2026-12-23
+    expect: ["health check grace period", "instance warmup"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html
+    title: "Scheduled scaling for Amazon EC2 Auto Scaling"
+    checked: 2026-12-23
+    expect: ["scheduled action", "desired capacity"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html
+    title: "How Elastic Load Balancing works"
+    checked: 2026-12-23
+    expect: ["cross-zone load balancing", "availability zone"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html
+    title: "What is a Network Load Balancer?"
+    checked: 2026-12-23
+    expect: ["static ip address", "elastic ip"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 售票需求在新伺服器就緒前湧入
+一家演唱會票務網站在開賣時停止回應。其單台 EC2 執行個體已飽和。發行工單要求在客戶抵達前準備多台執行個體與足夠容量。同一家公司也維運需要固定位址的 TCP 遊戲服務。團隊必須為每個工作負載選擇合適的負載平衡器，並依抵達時間測試擴縮容行為。
+:::
 
-一個售票應用程式執行在單一大型 EC2 執行個體上。在開賣期間 CPU 使用率會飆升至 100%，導致網站停擺。一名工程師提議購買更大的執行個體。架構師則建議在負載平衡器後方配置多個較小的執行個體，當負載上升時自動增加執行個體、下降時自動移除，且讓顧客完全不會看到錯誤頁面。第二項需求是：同一平台上的即時遊戲服務需要一個能處理數百萬個 TCP 連線並具備靜態 IP 位址的負載平衡器。
+## 在新複本能承接工作的地方擴展
 
-## 核心知識
+增大執行個體規格能給予單台伺服器更多 CPU 或記憶體，對需要單一程序或大記憶體空間的工作負載有效，但仍保留單一故障邊界。無狀態 Web 層可透過在不同 AZ 新增目標進行水平擴展。若使用者需要在目標間切換，請將工作階段或其他狀態保存在共用服務中。調高最大機群規模前先檢查下游系統。更多 Web 執行個體會帶來更多並行資料庫連線以及對票務庫存服務的呼叫。
 
-### 垂直擴展與水平擴展
+EC2 Auto Scaling 群組在最小與最大容量之間管理執行個體數量，並嘗試使用所選子網路與啟動組態達成預期容量。使用啟動範本（launch template）定義 AMI、執行個體類型與組態。關聯目標群組以將執行個體登錄至負載平衡器，若群組需要替換未通過 ELB 健全狀態檢查的執行個體，請啟用合適的額外健全狀態檢查。將預期容量設為 12 是一項擴容請求。啟動與準備執行個體需要時間，AWS 也可能遇到容量、配額或子網路可用位址不足等限制。
 
-**垂直擴展（Vertical scaling，向上擴展）**意味著換成規格更大的執行個體：更多的 CPU、記憶體或儲存空間。它很單純，但有規格上限，多數變更都需要停止並重新啟動執行個體，且仍存在單點故障風險。**水平擴展（Horizontal scaling，向外擴展）**則是在負載平衡器後方增加更多元件複本。它幾乎沒有上限、能跨可用區域提升可用性，且最適合無狀態層。資料庫通常是例外：它們往往先向上擴展，再透過讀取複本、分片（sharding）或分散式引擎向外擴展。
-
-### Amazon EC2 Auto Scaling
-
-**Auto Scaling 群組（ASG）**會在最小值與最大值之間，依據期望容量維持一組 EC2 執行個體。它會替換不健康的執行個體、將它們分散到您選擇的子網路（可用區域）中，並將其註冊至負載平衡器目標群組。它從**啟動範本（launch template）**啟動執行個體，該範本定義了 AMI、執行個體類型、安全群組與使用者資料。混合執行個體政策（mixed instances policy）可結合 On-Demand 與 Spot 容量以及多種執行個體類型。
-
-擴展政策：
-
-| 政策 | 運作方式 | 用途 |
+| 需求 | 原則或動作 | 需衡量的指標 |
 |---|---|---|
-| 目標追蹤（Target tracking） | 將指標維持在目標值附近，例如 50% 平均 CPU 使用率或每個目標 1,000 個請求 | 預設首選，維運最簡單 |
-| 步驟擴展（Step scaling） | 依據警示超越門檻的幅度，分步驟增減容量 | 精細控制回應動作 |
-| 簡易擴展（Simple scaling） | 每次警示觸發單次調整，並附帶冷卻時間 | 舊版模式，建議改用其他政策 |
-| 排程擴展（Scheduled scaling） | 在指定時間變更容量 | 可預測的尖峰，例如週一早晨 |
-| 預測性擴展（Predictive scaling） | 使用機器學習分析歷史資料，在需求出現前預先擴展 | 規律的每日或每週週期 |
+| 將每目標流量維持在測試水準附近 | Target tracking | 新目標上線時的每目標請求數與成功率 |
+| 針對較大的警示違規增加更多容量 | Step scaling | 警示門檻、調整幅度與復原時間 |
+| 在已知時間前開始為售票做準備 | Scheduled scaling | 客戶抵達前已就緒的目標數 |
+| 依據歷史為週期性負載模式做準備 | Predictive scaling | 預測品質，並搭配動態控制因應突發需求 |
 
-實用設定包含：**健康檢查**（預設為 EC2 狀態檢查；若群組位於負載平衡器後方則應使用 ELB 健康檢查）、**暖機時間（warm-up）**讓新執行個體在就緒前不計入指標、**冷卻時間（cooldown）**、用於在 AMI 變更後滾動替換的**執行個體重新整理（instance refresh）**、在啟動或終止時執行動作的**生命週期掛鉤（lifecycle hooks）**，以及預先初始化執行個體以加快向外擴展速度的**暖池（warm pools）**。良好的擴展指標包含 CPU 使用率、每個目標的請求數（`ALBRequestCountPerTarget`），對於佇列工作程式則可依據 SQS 佇列深度計算每個執行個體的待辦工作量。
+## 依流量類型搭配負載平衡器
 
-其他服務使用 **Application Auto Scaling** 進行擴展：ECS 服務、DynamoDB 容量、Aurora 複本、Lambda 佈建並行等。
+對於依主機名稱或路徑路由請求的 HTTP 結帳，請使用 Application Load Balancer。它可將結帳與庫存請求轉送至不同目標群組。對於需要穩定位址的 TCP 遊戲流量，請使用 Network Load Balancer。網際網路對外 NLB 可在每個啟用的 AZ 使用一個 Elastic IP 位址。對於需要 Gateway Load Balancer 整合的虛擬網路設備，請獨立於應用程式與 TCP 服務之外評估 GWLB。Classic Load Balancer 是面向既有部署的舊版選項。
 
-### Elastic Load Balancing
+跨可用區域負載平衡（cross-zone load balancing）會改變單一負載平衡器節點可選取的目標範圍。停用時，該節點只選擇其所在 AZ 內的已登錄目標。ALB 在負載平衡器層級啟用跨可用區域負載平衡，適用目標群組可透過群組層級設定覆寫。對於 NLB，請檢查該設定並確保每個啟用 AZ 均有可用容量。在任一設計中，都應依剩餘目標需承載的流量水準測試單一 AZ 故障。測試時使用一般服務 DNS 名稱，以納入 DNS 與快取行為。
 
-Elastic Load Balancing 將流量分散至多個可用區域的目標並檢查其健康狀態。共有四種類型。
+## 在訓練群組中套用請求計數原則
 
-| 類型 | 層級 | 優勢 | 典型用途 |
-|---|---|---|---|
-| Application Load Balancer (ALB) | 第 7 層（HTTP、HTTPS、gRPC） | 路徑與主機路由、標頭與查詢規則、重新導向、透過 Cognito 或 OIDC 進行身分驗證、WebSockets、Lambda 目標、WAF | Web 應用程式、微服務、容器 |
-| Network Load Balancer (NLB) | 第 4 層（TCP、UDP、TLS） | 極高輸送量與低延遲、每個可用區域一個靜態 IP 或 Elastic IP、保留用戶端 IP、PrivateLink | 遊戲、物聯網（IoT）、非 HTTP 通訊協定、固定 IP |
-| Gateway Load Balancer (GWLB) | 第 3 層（IP 封包、GENEVE） | 透明插入第三方虛擬設備，例如防火牆與深度封包檢查 | 安全設備 |
-| Classic Load Balancer | 第 4 與第 7 層 | 舊版服務 | 僅限既有工作負載 |
+[AWS CLI 擴縮容原則指南](https://docs.aws.amazon.com/autoscaling/ec2/userguide/examples-scaling-policies.html) 的範例 3 使用了 `ALBRequestCountPerTarget` 並為該原則停用縮容（scale-in）。此調整版本使用每目標每分鐘 500 請求的訓練目標。請透過負載測試決定實際應用程式的合適值。將 JSON 儲存為 `ticket-target-tracking.json`，並以相同既有 ALB 關聯對應的 ARN 後綴替換 `ResourceLabel` 中的示範部分。
 
-此系列服務的共通功能包含：**跨區域負載平衡（cross-zone load balancing）**（ALB 預設開啟，NLB 為選用且可能產生資料傳輸費用）、用於完成進行中請求的**連線排空（connection draining / deregistration delay）**、使用 Cookie 的**工作階段黏性（sticky sessions）**（僅在無法外部化狀態時使用）、搭配 ACM 憑證的 TLS 終止，以及目標群組層級的**健康檢查**。
-
-### 讓擴展順利運作的原則
-
-- 保持應用程式伺服器**無狀態（stateless）**。將工作階段存入 ElastiCache 或 DynamoDB，檔案存入 S3 或 EFS。
-- 依據能反映真實瓶頸的指標進行擴展。
-- 至少跨兩個可用區域分散部署。設定 ASG 使用每個可用區域中的子網路。
-- 像測試向外擴展一樣仔細測試向內縮減（scale-in）。終止程序必須平順完成。
-- 留意下游限制：資料庫與第三方 API 同樣需要受到保護，避免被擴展後的伺服器群壓垮。
-
-## 實務運作方式
-
-針對該售票應用程式：
-
-1. 從黃金 AMI（golden AMI）建立啟動範本，其中已預先安裝應用程式並附帶啟動應用程式的使用者資料指令碼。
-2. 跨三個公有子網路建立一個 ALB，配置 HTTPS 接聽程式、ACM 憑證，以及健康檢查路徑設為 `/health` 的目標群組。
-3. 跨三個私有子網路建立一個 ASG：最小值 3、期望值 3、最大值 30，附加至該目標群組，並採用 ELB 健康檢查。
-4. 新增一項以平均 CPU 50% 為目標的目標追蹤政策，以及另一項以 `ALBRequestCountPerTarget` 為 500 的目標追蹤政策。
-5. 新增一項排程動作，在已知開賣時間前 30 分鐘將最小值提高至 12。
-6. 為遊戲服務建立搭配 Elastic IP 的 NLB，在遊戲連接埠上設定 TCP 接聽程式與遊戲伺服器目標群組。
-
-```bash
-aws autoscaling put-scaling-policy --auto-scaling-group-name tickets-asg \
-  --policy-name cpu50 --policy-type TargetTrackingScaling \
-  --target-tracking-configuration '{"PredefinedMetricSpecification":{"PredefinedMetricType":"ASGAverageCPUUtilization"},"TargetValue":50.0}'
-
-aws autoscaling put-scheduled-update-group-action --auto-scaling-group-name tickets-asg \
-  --scheduled-action-name onsale --start-time 2026-12-01T08:30:00Z --min-size 12
+```json
+{
+  "TargetValue": 500.0,
+  "PredefinedMetricSpecification": {
+    "PredefinedMetricType": "ALBRequestCountPerTarget",
+    "ResourceLabel": "app/ticket-training/778d41231b141a0f/targetgroup/ticket-web/943f017f100becff"
+  },
+  "DisableScaleIn": true
+}
 ```
 
-在流量暴增期間，ALB 請求數會上升，目標追蹤機制會增加執行個體；執行個體在經過暖機並通過健康檢查後便開始接收流量。當高峰結束時，向內縮減會在取消註冊延遲（deregistration delay）結束後移除執行個體。
+以下命令在沙盒中建立或更新該原則。請使用已關聯目標群組的群組。若該群組與其他練習共用，請保留清理或回復記錄。
 
-## 常見誤區
+```bash
+aws autoscaling put-scaling-policy --region eu-west-1 \
+  --auto-scaling-group-name tickets-training \
+  --policy-name ticket-requests-scale-out \
+  --policy-type TargetTrackingScaling \
+  --target-tracking-configuration file://ticket-target-tracking.json
+```
 
-- **依據錯誤的指標進行擴展。** 對於受限於 I/O 或佇列的層級，CPU 使用率沒有意義。請改用請求數或佇列待辦量。
-- **將工作階段黏性當作狀態管理策略。** 一旦執行個體故障，工作階段就會遺失，且會造成負載不均。
-- **在需要靜態 IP 時使用 ALB。** ALB 的 IP 位址會變動。請改用 NLB（或在前方加上 Global Accelerator）。
-- **ASG 僅配置單一可用區域。** 單一可用區域故障就會讓所有容量消失。
-- **過於激進的向內縮減。** 過短的冷卻時間會導致容量反覆震盪（flapping）。請使用目標追蹤與合理的暖機時間。
-- **未設定執行個體暖機時間或健康檢查寬限期。** 新執行個體會被標記為不健康並陷入不斷被替換的迴圈。
+`ResourceLabel` 識別負載平衡器與其目標群組。總請求數不會因為群組放大一倍就下降。而在總需求不變時新增目標，每目標請求數會下降，因此當單一請求開銷相對均勻時，該指標適合用於 target tracking。若少數請求開銷極高（例如複雜選位搜尋），請先比對指標與延遲的相關性再選擇。對於佇列工作程序，最舊作業年齡衡量使用者等待時間，而每執行中工作程序積壓量可反映擴容壓力。
 
-## 考試重點
+將目標值與容量估算比較。當穩定抵達速率為每分鐘 6,000 請求且有 12 個負載均勻的健康目標時，平均每目標每分鐘 500 請求。在相同簡化假設下，若 3 個目標無法使用，剩餘 9 個平均每目標需承接約 667 請求/分鐘。因此 12 只涵蓋正常平均情況。若需同時承受 3 個目標故障並保持存活目標接近 500，請在故障前至少佈建 15 個目標。以觀察到的 AZ 分佈及最繁忙端點延遲核對該估算。
 
-- 為無狀態層選擇水平擴展，並了解垂直擴展仍適用的情境。
-- 選擇正確的擴展政策：目標追蹤、步驟、排程或預測性擴展。
-- 根據需求配對負載平衡器類型：第 7 層路由、具備靜態 IP 的 TCP、或安全設備插入。
-- 結合 ASG、ELB 健康檢查與多可用區域以實現高可用性。
-- 依據佇列深度擴展工作程式，並保持各層無狀態。
+## 在尖峰前後衡量就緒狀態
 
-## 總結
+以下演練是基於 EC2 Auto Scaling target tracking 與 scheduled scaling 的售票彩排示範，展示開賣前的容量變更及隨後對實際需求的回應。
 
-- 針對無狀態層採用向外擴展，針對資料庫則先向上擴展直到需要複本或分片。
-- Auto Scaling 群組依據啟動範本，跨可用區域將容量維持在最小值與最大值之間。
-- 目標追蹤是預設首選政策。排程與預測性擴展用於處理已知的流量模式。
-- ALB 負責第 7 層路由，NLB 負責第 4 層並提供靜態 IP，GWLB 用於插入虛擬設備。
-- 請使用 ELB 健康檢查、暖機時間與連線排空機制。
-- 挑選能真實反映瓶頸的擴展指標。
+```oca-walkthrough
+{
+  "id": "saa-l-2-1d-sale-capacity",
+  "mode": "flow",
+  "platform": "Amazon EC2 Auto Scaling",
+  "title": "帶著已就緒的目標迎接開賣時間",
+  "caption": "基於 AWS Auto Scaling scheduled scaling 與 target tracking 指南的模擬時間軸。",
+  "trademark": "Amazon EC2 與 AWS 是 Amazon.com, Inc. 或其關係企業的商標。OpenCert Academy 與 AWS 無關。",
+  "nodes": [
+    {"id": "schedule", "label": "排程", "sub": "08:30 UTC"},
+    {"id": "ready", "label": "驗證健康目標", "sub": "08:37 UTC"},
+    {"id": "sale", "label": "門票開賣", "sub": "09:00 UTC"},
+    {"id": "drain", "label": "售票後排空", "sub": "11:00 UTC"}
+  ],
+  "steps": [
+    {"label": "提高計畫容量", "note": "排程動作會在已知高峰前提高最小容量與預期容量。", "activeNodes": ["schedule"]},
+    {"label": "核實流量就緒度", "note": "團隊確認預熱目標能完成合成結帳，並檢查各 AZ 容量。", "activeNodes": ["ready"]},
+    {"label": "追蹤實際需求", "note": "請求指標可在群組上限內觸發額外向外擴容。", "activeNodes": ["sale"]},
+    {"label": "謹慎恢復基準", "note": "示範原則只執行擴容。需求回落後調降排程下限並執行計畫縮容。", "activeNodes": ["drain"]}
+  ]
+}
+```
+
+目標可能在完成所有啟動活動前就通過健全狀態檢查。請量測從啟動到效能穩定所需時間，並據此設定 default instance warmup。寬限期與預熱期處理不同問題。健全狀態檢查寬限期防止新執行個體剛投入服務就遭過早替換；預熱期影響動態擴縮容如何納入新執行個體，並可防止過早縮容。確認過渡期間目標保持健康且結帳延遲在預算內。
+
+尖峰結束後，確認縮容計畫是否保護作用中工作。目標群組取消登錄延遲可讓進行中的流量有時間完成。檢查長連線與伺服器承擔的背景操作。由於示範原則停用了 scale-in，團隊在活動後需要獨立的縮容計畫。之後調低最小值只允許縮容，不會自動將目前機群縮回該最小值。記錄由誰或什麼設定新的預期容量並參加售票後檢查。
+
+在演練記錄中包含請求的預期容量、已登錄健康目標數以及一筆已完成票務交易的結果。這些觀察可區分執行個體啟動延遲、應用程式目標異常與下游庫存服務飽和。在擴容期間及計畫縮容後以相同時間戳記記錄。每次只變更一項擴縮容設定，讓下次執行明確顯示就緒區間或客戶回應是否獲得改善。
+
+:::exam-lens 選擇擴縮容訊號、時機模型與通訊協定
+排程計畫用來因應已知事件，target tracking 依每單位容量的實測需求進行調整。HTTP 路由選 ALB，明確的固定位址 TCP 需求選 NLB。在認定設計已解決事件前，先核實可用目標、存活 AZ 容量與一筆已完成的客戶請求。
+:::

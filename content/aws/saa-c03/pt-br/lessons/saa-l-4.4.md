@@ -1,112 +1,155 @@
 ---
 id: saa-l-4.4
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.4]
 lang: pt-br
-title: "Redes com custo otimizado: gateways NAT, endpoints de VPC, transferência de dados e CloudFront"
-summary: "Como a transferência de dados e os serviços de rede impulsionam os custos da AWS, e como reduzi-los com endpoints de gateway e de interface da VPC, projeto de gateways NAT, cache no CloudFront, manutenção do tráfego em uma AZ ou Região e a conexão híbrida certa."
+title: "Redes com custo otimizado: NAT gateways, VPC endpoints, transferência de dados e CloudFront"
+summary: "Acompanhe caminhos de dados faturados, escolha desenhos de endpoint e saída e verifique a economia sem perder a disponibilidade necessária ao serviço."
+origin: ai-draft
+sources:
+  - url: https://aws.amazon.com/vpc/pricing/
+    title: "Amazon VPC pricing"
+    checked: 2026-12-23
+    expect: ["regional nat gateway pricing", "data processing"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+    title: "Regional NAT gateways for automatic multi-AZ expansion"
+    checked: 2026-12-23
+    expect: ["regional nat gateway", "automatic mode"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
+    title: "Gateway endpoints"
+    checked: 2026-12-23
+    expect: ["no additional charge", "dynamodb"]
+  - url: https://aws.amazon.com/privatelink/pricing/
+    title: "AWS PrivateLink pricing"
+    checked: 2026-12-23
+    expect: ["interface endpoint pricing", "data processing"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html
+    title: "AWS CLI reference: describe-vpc-endpoints"
+    checked: 2026-12-23
+    expect: ["vpcendpointtype", "routetableids"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html
+    title: "AWS CLI reference: ec2 describe-route-tables"
+    checked: 2026-12-23
+    expect: ["destinationprefixlistid", "natgatewayid", "state"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html
+    title: "Gateway endpoints for Amazon S3"
+    checked: 2026-12-23
+    expect: ["route tables", "prefix list", "gateway endpoint"]
+  - url: https://aws.amazon.com/cloudfront/pricing/
+    title: "Amazon CloudFront pricing"
+    checked: 2026-12-23
+    expect: ["pay-as-you-go", "flat-rate"]
+  - url: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html
+    title: "Analyzing costs with AWS Cost Explorer"
+    checked: 2026-12-23
+    expect: ["cost explorer", "usage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief A movimentação interna de dados aparece na fatura de rede
+Uma editora executa workers de renderização em três AZs. Os workers leem a maioria dos arquivos de vídeo do S3 na mesma Região e enviam resultados a um serviço de terceiros. O relatório de rede mostra processamento NAT e transferência entre AZs. O chamado de mudança pede remover trânsito desnecessário, manter a saída funcionando durante a interrupção de uma AZ e verificar se as mudanças reduzem o uso realmente faturado.
+:::
 
-Uma empresa de análise de dados vê um item grande chamado "EC2-Other" na fatura. O Cost Explorer mostra que a maior parte é processamento de dados do gateway NAT e transferência de dados. Sub-redes privadas em três AZs enviam terabytes de dados para o S3 pelos gateways NAT todos os dias, servidores de uma AZ se comunicam intensamente com um banco de dados em outra AZ, e os clientes baixam relatórios diretamente de um bucket do S3 em uma única Região. O arquiteto deve reduzir as cobranças de rede sem expor as instâncias privadas à internet.
+## Acompanhe os bytes antes de mudar a topologia
 
-## O que você precisa saber
+Identifique a origem do tráfego, o destino e o próximo salto. Os mesmos bytes podem gerar uma cobrança de processamento em um serviço de rede e uma cobrança de transferência ao cruzar uma fronteira. Por exemplo, um upload ao S3 de um worker privado que usa NAT gateway pode incorrer em processamento NAT, mesmo sem cobrança de transferência comum na mesma Região. Roteá-lo por uma AZ diferente até um NAT zonal pode adicionar outra cobrança. Marque os recursos e discrimine os dados do Cost Explorer por serviço, Região, tipo de uso e horário. Compare a visão da fatura com observações de tráfego e bytes dos jobs de cópia, pois um aumento no tamanho dos arquivos de entrada ou um replay em lote pode parecer uma regressão da topologia.
 
-### Para onde vai o dinheiro da rede
-
-- A **transferência de dados para a internet** é cobrada por GB, com faixas de preço.
-- A **transferência entre AZs** dentro de uma Região é cobrada nos dois sentidos para muitos serviços.
-- A **transferência entre Regiões** é cobrada quando os dados cruzam Regiões.
-- O **gateway NAT** cobra uma taxa horária por gateway, mais uma taxa de **processamento de dados por GB** sobre todo o tráfego que passa por ele.
-- Os **endpoints de interface da VPC** (PrivateLink) cobram por hora por AZ, mais por GB.
-- A **VPN** e o **Direct Connect** têm taxas de porta ou de conexão, mais as cobranças de transferência de dados.
-- A transferência de dados **para** a AWS vinda da internet é geralmente gratuita.
-
-### Cortando os custos
-
-Os **endpoints de gateway da VPC** para o **Amazon S3** e o **DynamoDB** levam o tráfego das sub-redes privadas diretamente a esses serviços, sem passar por um gateway NAT, e **não têm cobrança adicional**. Muitas vezes essa é a maior economia isolada para cargas privadas que movimentam muitos dados.
-
-Os **endpoints de interface** alcançam muitos outros serviços da AWS de forma privada. Eles custam dinheiro, mas podem sair mais baratos que o processamento NAT em volumes altos, além de melhorar a segurança.
-
-**Projeto de gateway NAT**: um gateway NAT por AZ evita cobranças entre AZs e dá resiliência por AZ; mandar todas as AZs por um único gateway NAT economiza as taxas horárias, mas acrescenta cobranças entre AZs e um ponto único de falha. Escolha de acordo com o volume de tráfego e as necessidades de disponibilidade.
-
-**Mantenha o tráfego local**: coloque os componentes que trocam muitas mensagens na mesma AZ, quando o projeto de disponibilidade permitir, use balanceamento de carga com consciência de AZ e evite chamadas entre Regiões em caminhos críticos.
-
-O **Amazon CloudFront** armazena o conteúdo em pontos de borda perto dos usuários. A transferência de dados das origens da AWS para o CloudFront não é cobrada, e o preço da transferência de saída do CloudFront costuma ser menor que o de servir diretamente do S3 ou do EC2, enquanto o cache reduz a carga na origem. As **classes de preço do CloudFront** limitam quais pontos de borda são usados, para reduzir o custo.
-
-A **compressão** e os formatos eficientes reduzem os bytes transferidos. O **S3 Transfer Acceleration** acelera uploads, mas acrescenta custo; use-o somente quando for necessário.
-
-**Conectividade híbrida**: a VPN Site-to-Site é barata para começar; o **Direct Connect** tem um preço de transferência de saída por GB menor e desempenho consistente para volumes grandes e constantes.
-
-### Comparação
-
-| Caminho | Comportamento de custo | Alternativa mais barata |
+| Tráfego | Opção a avaliar | Custo ou disponibilidade |
 |---|---|---|
-| EC2 privado para o S3 via gateway NAT | Taxa horária do NAT + processamento por GB | Endpoint de gateway do S3 (sem cobrança extra) |
-| EC2 privado para outras APIs da AWS via NAT | NAT por GB | Endpoints de interface para alto volume |
-| Aplicação na AZ-a para banco na AZ-b | Entre AZs por GB, nos dois sentidos | Posicionar na mesma AZ o tráfego de leitura, quando possível |
-| Usuários baixam diretamente do S3 | Transferência de saída para a internet | CloudFront na frente do S3 |
-| Grande transferência constante do local pela VPN | Tarifas de transferência da internet | Direct Connect |
+| Worker EC2 para um endpoint S3 ou DynamoDB compatível na Região | VPC gateway endpoint | Roteia o tráfego elegível do serviço sem processamento NAT e sem cobrança adicional pelo gateway endpoint |
+| Acesso privado a outro serviço AWS compatível | Interface VPC endpoint | Confira horas de endpoint por AZ, bytes processados e transferência de dados |
+| Saída IPv4 para o serviço público de um parceiro | NAT gateway adequado ou saída autorizada existente | Verifique horas de NAT, processamento, transferência e redundância |
+| Distribuição de recursos públicos reutilizáveis | CloudFront com uma cache policy adequada | Compare solicitações e uso de transferência, comportamento do cache e plano aplicável |
+| Tráfego em lote entre ambiente local e AWS | Direct Connect, VPN ou outra opção de transferência adequada | Compare custos de conexão, volumes transferidos, capacidade redundante e prazo de entrega |
 
-### Encontrando as cobranças
+Uma rota para um S3 gateway endpoint se aplica às tabelas de rotas associadas a ele. A rota da AWS-managed prefix list pode tratar o tráfego do serviço compatível da Região. Solicitações a outros destinos podem continuar usando as rotas existentes. Confira a policy do endpoint e as permissões do bucket para a ação necessária ao worker de renderização. Um gateway endpoint serve a origem VPC compatível. Avalie outro tipo de endpoint se o requisito incluir acesso de uma rede local ou de outra conexão cujo caminho não seja suportado por gateway endpoints.
 
-Use o **Cost Explorer** agrupado por tipo de uso (procure por `NatGateway-Bytes`, `DataTransfer-Regional-Bytes`, `DataTransfer-Out-Bytes`), os **VPC Flow Logs** para ver quais origens e destinos geram tráfego, e o **Cost and Usage Report** para os detalhes.
+Interface endpoints podem evitar um caminho via NAT para tráfego de API compatível e atender a uma exigência de acesso privado, independentemente do custo. O [guia de preços do AWS PrivateLink](https://aws.amazon.com/privatelink/pricing/) descreve horas de endpoint por AZ e processamento de dados. A implantação de endpoints separados para muitos serviços em muitas VPCs pode custar mais do que o esperado. Compare a quantidade de endpoints e seus posicionamentos em AZs, os bytes processados e quaisquer cobranças extras de transferência com a linha de base. Inclua acessibilidade de dependências e o comportamento das policies; não escolha um endpoint apenas pela cobrança nominal de dados.
 
-## Como funciona na prática
+## Inspecione o endpoint realmente usado pelos workers de renderização
 
-```text
-1. Cost Explorer: agrupar "EC2-Other" por tipo de uso
-   -> NatGateway-Bytes 62%, DataTransfer-Regional-Bytes 21%
-2. VPC Flow Logs + análise: a maior parte dos bytes do NAT vai para listas de prefixos do S3
-3. Criar um endpoint de gateway do S3; adicionar rotas às tabelas de rotas privadas
-   -> o processamento do NAT cai de forma acentuada; o tráfego do S3 deixa de passar pelo NAT
-4. Manter um gateway NAT por AZ para o tráfego de internet restante (resiliência, sem cobrança entre AZs)
-5. Servidores de relatórios com muita leitura: mover o tráfego de leitura para um leitor Aurora na mesma AZ
-6. Downloads dos clientes: distribuição do CloudFront com origem S3 (controle de acesso à origem),
-   compressão ativada, classe de preço compatível com as Regiões dos clientes
-7. Revisar os custos após 30 dias
+O [exemplo de endpoint da AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html#examples) apresenta `describe-vpc-endpoints` para visualizar endpoints em uma VPC. A [referência da CLI para tabelas de rotas](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html) documenta `describe-route-tables` e os campos de destino, alvo, estado e associação das rotas. O [guia de S3 gateway endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html) explica que as tabelas de rotas do endpoint recebem uma rota de prefix list do serviço com o gateway endpoint como alvo. Este exercício de terminal somente leitura adapta esses comandos documentados ao endpoint de sandbox existente e a dois workers simulados. Os IDs, associações e saídas são exemplos de treinamento, não recursos ativos.
+
+A primeira etapa confirma `VpcEndpointType`, estado e `RouteTableIds`. A segunda inspeciona as tabelas de rotas realmente associadas a cada subnet de worker. A projeção mantém `DestinationPrefixListId` e `DestinationCidrBlock`, além de `GatewayId`, `NatGatewayId` e `State`. Essa diferença mostra a rota do serviço S3 e a rota padrão de saída na mesma tabela.
+
+```oca-lab
+{
+  "id": "saa-l-4-4-s3-route-path-audit",
+  "type": "terminal",
+  "title": "Rastreie o caminho do worker até o S3",
+  "prompt": "Inspecione o S3 gateway endpoint e as rotas reais das duas sub-redes de renderização. Identifique por que um worker ainda envia dados pelo NAT. Todos os comandos são somente leitura; os recursos e resultados são simulados.",
+  "promptText": "aws-readonly$",
+  "hostTitle": "AWS CLI v2 | VPC route audit",
+  "envBadge": "Simulação somente leitura | eu-west-1",
+  "welcome": "Simulação AWS CLI. IDs e respostas são fixtures de treinamento, não recursos ativos. Os comandos listados são somente leitura.",
+  "helpText": "Use Hint para ver o comando exato da etapa atual. O laboratório só simula describe-vpc-endpoints e describe-route-tables.",
+  "trademark": "Amazon VPC, Amazon S3 e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. OpenCert Academy não é afiliada à AWS.",
+  "commands": {
+    "aws ec2 describe-vpc-endpoints --region eu-west-1 --vpc-endpoint-ids vpce-0123456789abcdef0 --query 'VpcEndpoints[0].{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds}' --output json": "{\n  \"Endpoint\": \"vpce-0123456789abcdef0\",\n  \"Service\": \"com.amazonaws.eu-west-1.s3\",\n  \"Type\": \"Gateway\",\n  \"State\": \"available\",\n  \"RouteTables\": [\n    \"rtb-0123456789abcdef0\",\n    \"rtb-0fedcba9876543210\"\n  ]\n}",
+    "aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 rtb-0abc1234def567890 --query 'RouteTables[].{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations[].{Subnet:SubnetId,Main:Main},Routes:Routes[].{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State}}' --output json": "[\n  {\n    \"RouteTable\": \"rtb-0123456789abcdef0\",\n    \"VPC\": \"vpc-0123456789abcdef0\",\n    \"Associations\": [\n      {\n        \"Subnet\": \"subnet-0aaa1111bbb222ccc\",\n        \"Main\": false\n      }\n    ],\n    \"Routes\": [\n      {\n        \"CIDR\": \"10.80.0.0/16\",\n        \"PrefixList\": null,\n        \"Gateway\": \"local\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": null,\n        \"PrefixList\": \"pl-63a5400a\",\n        \"Gateway\": \"vpce-0123456789abcdef0\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": \"0.0.0.0/0\",\n        \"PrefixList\": null,\n        \"Gateway\": null,\n        \"NAT\": \"nat-0123456789abcdef0\",\n        \"State\": \"active\"\n      }\n    ]\n  },\n  {\n    \"RouteTable\": \"rtb-0abc1234def567890\",\n    \"VPC\": \"vpc-0123456789abcdef0\",\n    \"Associations\": [\n      {\n        \"Subnet\": \"subnet-0bbb2222ccc333ddd\",\n        \"Main\": false\n      }\n    ],\n    \"Routes\": [\n      {\n        \"CIDR\": \"10.80.0.0/16\",\n        \"PrefixList\": null,\n        \"Gateway\": \"local\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": \"0.0.0.0/0\",\n        \"PrefixList\": null,\n        \"Gateway\": null,\n        \"NAT\": \"nat-0123456789abcdef0\",\n        \"State\": \"active\"\n      }\n    ]\n  }\n]",
+    "aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 --query 'RouteTables[].{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations[].{Subnet:SubnetId,Main:Main},Routes:Routes[].{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State}}' --output json": "[\n  {\n    \"RouteTable\": \"rtb-0123456789abcdef0\",\n    \"VPC\": \"vpc-0123456789abcdef0\",\n    \"Associations\": [\n      {\n        \"Subnet\": \"subnet-0aaa1111bbb222ccc\",\n        \"Main\": false\n      }\n    ],\n    \"Routes\": [\n      {\n        \"CIDR\": \"10.80.0.0/16\",\n        \"PrefixList\": null,\n        \"Gateway\": \"local\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": null,\n        \"PrefixList\": \"pl-63a5400a\",\n        \"Gateway\": \"vpce-0123456789abcdef0\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": \"0.0.0.0/0\",\n        \"PrefixList\": null,\n        \"Gateway\": null,\n        \"NAT\": \"nat-0123456789abcdef0\",\n        \"State\": \"active\"\n      }\n    ]\n  }\n]"
+  },
+  "tasks": [
+    {
+      "id": "inspect-s3-gateway-endpoint",
+      "prompt": "Etapa 1: confirme o tipo e o estado do endpoint S3 e anote os RouteTables associados. Isso já prova que as duas sub-redes usam o endpoint?",
+      "hint": "aws ec2 describe-vpc-endpoints --region eu-west-1 --vpc-endpoint-ids vpce-0123456789abcdef0 --query 'VpcEndpoints[0].{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds}' --output json",
+      "accept": [
+        "^aws ec2 describe-vpc-endpoints --region eu-west-1 --vpc-endpoint-ids vpce-0123456789abcdef0 --query 'VpcEndpoints\\[0\\]\\.\\{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds\\}' --output json$"
+      ],
+      "success": "O endpoint está disponível e é do tipo Gateway. RouteTables lista as tabelas associadas ao endpoint; ainda é preciso identificar a tabela realmente associada a cada subnet de worker.",
+      "diagnostics": [
+        {
+          "match": "^aws ec2 describe-route-tables",
+          "why": "Esta etapa confirma primeiro o tipo e as RouteTables associados ao endpoint. Use describe-vpc-endpoints antes de inspecionar cada subnet."
+        }
+      ]
+    },
+    {
+      "id": "trace-worker-route-tables",
+      "prompt": "Etapa 2: compare as route tables associadas aos workers render-a e render-b. Encontre a rota ativa de prefix list S3 e explique por que render-b ainda sai pelo NAT.",
+      "hint": "aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 rtb-0abc1234def567890 --query 'RouteTables[].{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations[].{Subnet:SubnetId,Main:Main},Routes:Routes[].{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State}}' --output json",
+      "accept": [
+        "^aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 rtb-0abc1234def567890 --query 'RouteTables\\[\\]\\.\\{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations\\[\\]\\.\\{Subnet:SubnetId,Main:Main\\},Routes:Routes\\[\\]\\.\\{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State\\}\\}' --output json$"
+      ],
+      "success": "render-a tem a rota ativa de prefix list S3 com GatewayId vpce-0123456789abcdef0. render-b está associado a outra route table: ela não tem essa rota e seu destino 0.0.0.0/0 usa o NAT gateway. Próximo passo candidato: associar a route table de render-b ao endpoint sob mudança aprovada e repetir estas leituras. Não altere recursos neste laboratório.",
+      "diagnostics": [
+        {
+          "match": "^aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 --query 'RouteTables\\[\\]\\.\\{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations\\[\\]\\.\\{Subnet:SubnetId,Main:Main\\},Routes:Routes\\[\\]\\.\\{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State\\}\\}' --output json$",
+          "why": "A saída é válida, mas cobre somente a route table de render-a. Ela não mostra a subnet de render-b. Inclua os dois IDs de route table e compare Associations.Subnet com os destinos das Routes."
+        },
+        {
+          "match": "^aws ec2 describe-vpc-endpoints",
+          "why": "O endpoint informa quais route tables estão associadas a ele, não qual route table cada worker usa. Agora inspecione as duas route tables das subnets."
+        }
+      ]
+    }
+  ]
+}
 ```
 
-Criando o endpoint de gateway do S3 pela CLI:
+No resultado simulado, `render-a` está associado a uma tabela que contém a rota ativa de prefix list S3 para `vpce-0123456789abcdef0`. `render-b` usa outra tabela de rotas explícita. Sua única rota não local é `0.0.0.0/0` para um NAT gateway; por isso, as solicitações ao endpoint público S3 seguem essa rota padrão. O estado `available` do endpoint não instala a rota em todas as tabelas da VPC. A lista `RouteTables` do comando do endpoint precisa incluir a tabela de rotas usada por um worker para que esse worker use o gateway endpoint.
 
-```text
-aws ec2 create-vpc-endpoint --vpc-id vpc-0abc --service-name com.amazonaws.eu-west-1.s3 \
-  --vpc-endpoint-type Gateway --route-table-ids rtb-0a1 rtb-0b2 rtb-0c3
-```
+O fixture mostra associações explícitas de sub-rede. Se uma subnet não tiver uma associação explícita, ela usa implicitamente a route table principal da VPC; `describe-route-tables` não retorna o ID dessa subnet para uma associação implícita. Confira a associação `Main` e inspecione a tabela principal antes de concluir que falta uma rota. Em uma mudança real, a correção candidata é associar a route table do worker ao S3 gateway endpoint e, em seguida, verificar a rota de prefix list inserida e testar uma leitura aprovada de objeto. Este laboratório não altera recursos. A rota do endpoint tem precedência para tráfego S3 correspondente na mesma Região; sem ela, a rota padrão ativa envia esse tráfego ao NAT. Registre separadamente o uso NAT residual de destinos que ainda exigem saída pública.
 
-As políticas de endpoint podem restringir quais buckets são acessíveis, o que também melhora a segurança.
+## Mantenha o requisito de recuperação por AZ no modelo de custo
 
-### Projetando para o custo desde o início
+Um NAT gateway zonal pode ficar em cada AZ, com rotas das sub-redes privadas apontando para o gateway local. Isso evita depender de outra AZ para a saída e pode evitar tráfego entre AZs até o NAT. Um Regional NAT gateway pode ter um único ID de gateway e se expandir até as AZs de carga de trabalho no modo automático. A AWS cobra a tarifa horária em cada AZ onde o Regional NAT gateway está configurado, além do processamento de dados e das taxas de transferência aplicáveis. Um único ID não significa uma única cobrança horária nas três AZs compatíveis.
 
-Os custos de rede são mais fáceis de evitar do que de remover. Em projetos novos, adicione endpoints de gateway para o S3 e o DynamoDB por padrão, decida cedo quais tráfegos precisam cruzar AZs por resiliência e quais podem ficar locais, coloque o CloudFront na frente do conteúdo público e estime a transferência de dados na AWS Pricing Calculator junto com a computação e o armazenamento. Marque os gateways NAT e os endpoints por equipe, para que os custos fiquem visíveis.
+Suponha que o estúdio estime que um S3 gateway endpoint possa redirecionar 8.000 GB do processamento NAT atual por mês. Modele separadamente o processamento NAT evitado para esses bytes e o caminho de internet ou entre AZs restante. Se o serviço do parceiro ainda exigir NAT, as horas do NAT gateway continuam fazendo parte do desenho. Compare com um modelo que mantém cada AZ utilizável de forma independente e teste então um worker em cada AZ pelos caminhos S3 e do parceiro. Uma estimativa de economia baseada em reduzir toda a saída a um único gateway pode prejudicar o objetivo de recuperação.
 
-### Balanceadores de carga e endereços IP
+Uma distribuição do CloudFront pode reduzir a quantidade de solicitações públicas de preview de vídeo que chegam à origem. Analise o volume de solicitações, bytes servidos, cache hits, carga da origem e plano de preços do CloudFront escolhido. Atribua responsáveis explícitos pela transferência entre Regiões e pelo tráfego privado que cruza AZs. Antes de consolidar cada transferência, determine se ela atende a um requisito de resiliência, latência ou movimentação de dados. Meça a topologia mais recente em relação ao prazo de entrega original e ao novo relatório de custos.
 
-O Elastic Load Balancing cobra por hora, mais unidades de capacidade baseadas no tráfego, nas conexões e nas regras. Consolidar muitas aplicações pequenas atrás de um único Application Load Balancer, com regras por host ou por caminho, pode sair mais barato do que um balanceador por aplicação. Os endereços IPv4 públicos também têm uma cobrança horária, inclusive os Elastic IPs anexados ou ociosos, então libere os que não usa e considere IPv6 onde os clientes oferecem suporte.
+:::exam-lens Identifique o salto faturado e o limite de falha necessário
+Use gateway endpoints para tráfego S3 e DynamoDB elegível originado na VPC. Compare cobranças de interface endpoints com os requisitos de NAT e conectividade privada. Um Regional NAT gateway simplifica a configuração de roteamento e conta horas por AZ compatível. Verifique todo o caminho do tráfego e a disponibilidade antes de afirmar a economia total.
+:::
 
-### Revisando os custos de rede regularmente
+## Revise a fatura depois da mudança de rota
 
-As cobranças de rede mudam conforme as aplicações mudam. Acrescente uma verificação mensal dos tipos de uso de transferência de dados mais caros no Cost Explorer, e configure um alerta do AWS Budgets para os custos de gateway NAT e de transferência de dados, para que um crescimento repentino seja notado rapidamente. Quando um novo serviço começa a enviar grandes volumes entre AZs, Regiões ou para a internet, o alerta dispara uma revisão de projeto antes que o custo vire um hábito.
+Antes da implantação, escolha duas horas comparáveis do processo de renderização. Registre jobs concluídos, bytes lidos do S3, bytes NAT e bytes enviados a APIs externas. Mude a rota de uma sub-rede de workers e repita a mesma carga. Valide que a role ainda consegue ler os recursos aprovados e gravar as saídas esperadas. Mais jobs concluídos podem aumentar o total de cobranças de transferência mesmo quando o custo da rota por job melhora.
 
-## Armadilhas comuns
-
-- **Enviar o tráfego do S3 e do DynamoDB pelos gateways NAT**, em vez de usar os endpoints de gateway gratuitos.
-- **Um único gateway NAT para todas as AZs**, criando cobranças entre AZs e um ponto único de falha.
-- **Ignorar a transferência entre AZs** em serviços que trocam muitas mensagens.
-- **Servir downloads grandes diretamente do S3 ou do EC2**, em vez de pelo CloudFront.
-- **Não usar os Flow Logs** para descobrir quem gera o tráfego.
-
-## Foco do exame
-
-- Identifique os principais geradores de custo de rede: saída para a internet, entre AZs, entre Regiões e processamento NAT.
-- Use endpoints de gateway para o S3 e o DynamoDB, e endpoints de interface para os outros serviços.
-- Projete gateways NAT por AZ e mantenha o tráfego intenso local.
-- Use o CloudFront e o Direct Connect para reduzir custos de transferência, quando for adequado.
-
-## Resumo
-
-- Gateways NAT cobram por GB processado; evite enviar o tráfego do S3 e do DynamoDB por eles.
-- Os endpoints de gateway para o S3 e o DynamoDB não têm cobrança adicional.
-- As transferências entre AZs e entre Regiões se acumulam; mantenha os caminhos críticos locais.
-- O CloudFront reduz o custo de saída e a carga na origem.
-- Use os tipos de uso do Cost Explorer e os Flow Logs para encontrar o tráfego.
+Confira o acesso ao endpoint privado a partir de uma segunda AZ. Durante um ensaio de falha, execute as mesmas verificações de leitura e gravação com um worker na sub-rede alternativa. Se alguma falhar, examine a associação da tabela de rotas e a policy do endpoint antes de mover as cargas restantes. Depois da mudança, revise cobranças por hora e tráfego e calcule o valor mensal esperado com a demanda observada. Se a fatura ainda mostrar processamento NAT, identifique fluxos a APIs externas ou repositórios de pacotes que ainda seguem a rota padrão e contabilize-os separadamente.

@@ -1,97 +1,108 @@
 ---
 id: saa-l-2.2d
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
 lang: zh-hans
-title: "不可变基础设施、自动化、配额与可靠性监控"
-summary: "利用代码与自动化保持基础设施一致性，管理服务配额，并使用监控与追踪技术及早发现故障（包括针对传统应用程序）。"
+title: "面向可靠性的不可变基础设施、自动化、配额与监控"
+summary: "发布可复现的机群，并验证替换过程、备用区域容量和应用健康状态。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+    title: "Update CloudFormation stacks using change sets"
+    checked: 2026-12-23
+    expect: ["change set", "update"]
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+    title: "Detect unmanaged configuration changes with drift detection"
+    checked: 2026-12-23
+    expect: ["not_checked", "drift detection"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/start-instance-refresh.html
+    title: "Start an instance refresh"
+    checked: 2026-12-23
+    expect: ["instance warmup", "cloudwatch alarms"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_service-quotas_code_examples.html
+    title: "Service Quotas examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-service-quota", "l-1216c47a"]
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+    title: "What is Amazon CloudWatch?"
+    checked: 2026-12-23
+    expect: ["alarm", "metrics"]
+  - url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html
+    title: "X-Ray SDK and Daemon Support timeline"
+    checked: 2026-12-23
+    expect: ["maintenance mode", "opentelemetry"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html
+    title: "What is AWS Health?"
+    checked: 2026-12-23
+    expect: ["health dashboard", "events"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html
+    title: "Automatic instance recovery"
+    checked: 2026-12-23
+    expect: ["simplified automatic recovery", "cloudwatch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 无人能够复现生产结账机群
+工程师分别给三台结账服务器打补丁，导致运行着不同版本的库。一次发布因需重建旧软件包版本而在两小时后才完成回滚。在另一演练中，备用区域无法启动计划的替换机群。下次变更必须证明部署可重复、备用容量可达，且结账告警能检测客户影响。
+:::
 
-一家软件公司的生产服务器集群出现了配置漂移：三台服务器运行着略微不同的库版本，因为工程师曾手动为其打补丁。上周一次失败的部署导致应用程序停机，回滚花费了两小时，且监控告警直到客户打来电话后才触发。在一次演练中，备用 Region 无法启动实例，因为该实例系列的账户配额仅为 5。您受命使该平台具备可重复性、可观测性，并能够在紧急情况下随时扩展。
+## 让实例可替换并记录变更
 
-## 核心知识
+从版本化配方构建 Amazon Machine Image（AMI），完成测试后记录其镜像 ID 与构建清单。可用 EC2 Image Builder 管理构建。对于 Auto Scaling 组，将带编号的启动模板版本指向该 AMI。将应用配置与持久数据同实例镜像分离。替换实例应能获取正确环境设置而不会继承遗忘的本地修改。保留此前健康的启动模板和 AMI 即可重建该版本。数据库架构变更需有独立回滚计划，因为替换应用实例不会回滚事务或架构。
 
-### 不可变基础设施
+将网络、负载均衡器、组与告警放入 CloudFormation，便于审查者对比声明堆栈与变更请求。执行更新前使用变更集（change set）查看资源是新增、修改、删除还是需要替换。数据库或网络组件的替换需单独检查停机与数据处理影响。变更集只做预览，执行期间仍需关注堆栈事件和应用健康。
 
-在**可变**基础设施中，您会就地修改服务器：打补丁、编辑配置、重启。久而久之，它们会发生配置漂移并变成独特的“雪花”服务器。在**不可变**基础设施中，您绝不修改正在运行的服务器。您会构建新镜像，使用新镜像启动新实例，然后删除旧实例。其优势包括：环境完全一致、易于回滚（保留之前的镜像）、无配置漂移以及经过测试的构建产物。在 AWS 上，这意味着通过 EC2 Image Builder 构建黄金 AMI、在 ECR 中管理容器镜像，以及使用由 Auto Scaling 组引用的启动模板。新版本可通过 ASG **实例刷新**、蓝绿部署（CodeDeploy、Elastic Beanstalk、ECS）或加权 DNS 与金丝雀发布来推出。回滚则意味着退回到早期的镜像。
+使用偏移检测（drift detection）识别与预期值不同的受支持资源属性。显式设置关键属性并核实覆盖范围。`NOT_CHECKED` 表示检测未确定该资源的当前配置。操作系统软件包属于另一层，请将其实际版本或清单与已批准镜像对比。紧急手动修复后，更新源定义并构建替换镜像以保留变更。
 
-### 基础设施即代码与自动化
+## 为替换设置停止条件
 
-**AWS CloudFormation** 使用 JSON 或 YAML 模板创建、更新和删除**堆栈**。它能处理依赖关系，支持通过变更集预览更新、失败时自动回滚，以及通过**漂移检测**发现手动更改。**StackSets** 可跨账户和跨 Region 部署堆栈。AWS CDK 则使用编程语言生成模板。其他自动化工具包括：AWS Systems Manager（Automation 运行手册、Patch Manager、State Manager、Session Manager）、AWS Config 修复以及 Auto Scaling 自愈。自动化构建和恢复基础设施能够确保一致性：主 Region 和灾备 Region 的环境源自同一模板，因此保持完全匹配。
+EC2 Auto Scaling instance refresh 会按批次替换实例。期望配置可锁定新的启动模板版本。最小与最大健康百分比控制刷新期间保留或新增多少容量。实例预热期（instance warmup）让新目标有时间在继续前稳定下来，应根据注册、启动和缓存加载实测设置。关联有意义的 CloudWatch 告警并确认其收到最新数据。自动回滚需要兼容的期望配置和受支持的启动模板版本。[instance refresh 步骤](https://docs.aws.amazon.com/autoscaling/ec2/userguide/start-instance-refresh.html) 说明了配置与前提条件。
 
-### 服务配额与限流
+例如，十个目标在全部预热时九个即可承载峰值，则最小健康百分比 90 代表九个。若变更期间另一实例故障，将无富余容量。请选择低风险窗口或提前预置余量。检查最大健康百分比对额外启动和子网可用 IP 的影响，并先在小批实例上验证代表性结账请求。
 
-每项 AWS 服务在每个账户和 Region 上都设有**配额**（原称限制），其中部分可调整，部分为固定值。例如：按实例系列组划分的 EC2 vCPU 配额、每个 Region 的 VPC 数量、Elastic IP 数量以及 Lambda 并发数。**Service Quotas** 允许您查看和申请提高配额，并为使用率设置 CloudWatch 告警。服务还会对 API 调用和请求进行**限流**，返回诸如 HTTP 429 或 `ThrottlingException` 等错误。可靠的设计会提前申请配额（尤其是在仅于灾难期间扩展的备用 Region 中），使用带指数退避和抖动的重试机制，并采用队列或缓存来平滑突发流量。AWS SDK 会自动进行带退避的重试。
+将 ALB 目标健康与业务告警分开。目标健康决定某个目标是否接收新请求。结账金丝雀检查外部客户端能否登录、添加培训商品并记录订单。健康检查通过但结账失败说明存在冒烟测试未覆盖的依赖问题。使用专用测试身份与沙盒数据以免生成真实订单。
 
-### 监控与工作负载可见性
+## 读取备用区域的已应用配额
 
-可靠性离不开度量与告警。
-
-- **Amazon CloudWatch** 收集指标、日志和事件并触发**告警**。使用复合告警减少干扰，使用仪表板提供运维视图，使用 Logs Insights 进行日志查询，并使用指标筛选器将日志模式转换为指标。Synthetics **金丝雀**对终端节点运行脚本化检查，而 RUM 和 Application Signals 则提供真实用户和服务层面的视图。
-- **AWS X-Ray** 跨服务追踪请求，显示服务地图、各分段延迟以及错误情况。它可以定位哪个下游调用变慢。此外也支持基于 OpenTelemetry 的追踪。
-- **AWS CloudTrail** 记录 API 活动。**AWS Config** 跟踪配置变更。
-- **AWS Health** 与 Health Dashboard 显示影响您资源的事件，例如计划内维护。Trusted Advisor 提供各项检查，包括服务配额和容错建议。
-- **基于业务目标的指标**：选择与业务关注点相匹配的指标，例如订单成功率、p99 延迟、队列积压时间或错误预算消耗，而不仅仅是 CPU 利用率。
-
-### 提升传统应用程序的可靠性
-
-当您无法修改应用程序代码时，请使用 AWS 服务对其进行包装：
-
-| 问题 | 选项 |
-|---|---|
-| 单台服务器无法扩展 | 设置容量为 1 的 Auto Scaling 组配合启动模板实现自愈，外加 EBS 快照 |
-| 需要固定 IP | 带 Elastic IP 的 Network Load Balancer，或在故障转移时重新关联 Elastic IP |
-| 需要共享文件 | EFS 或 FSx |
-| 故障转移时数据库连接失败 | RDS Proxy |
-| 未内置高可用性 | Elastic Disaster Recovery、EC2 自动恢复，或在跨 AZ 的 FSx 或 EC2 上部署 Windows Server 故障转移群集 |
-| 硬编码的本地环境依赖 | VPN 或 Direct Connect、Storage Gateway、Route 53 Resolver |
-
-EC2 **自动恢复**会在其他硬件上重启受损实例，并保留相同的实例 ID、IP 地址和挂载的 EBS 卷。它通过在系统状态检查上配置 CloudWatch 告警操作来实现。
-
-## 实践运作方式
-
-使平台具备可重复性与可观测性：
-
-1. 在存储于 Git 中的 CloudFormation 模板内定义 VPC、ASG、ALB 和告警。在流水线中通过变更集审查更改。
-2. 每周使用 EC2 Image Builder 构建一个黄金 AMI。更新启动模板版本，然后启动最小健康百分比为 90 的 ASG 实例刷新。
-3. 对应用程序采用 CodeDeploy 蓝绿部署。如果新环境未通过健康检查，流量将完全不会切换。
-4. 开启漂移检测，并配置一条 Config 规则来标记在 ASG 之外启动的实例。
-5. 在备用 Region 中，为您所需的 vCPU 系列申请提高配额，并在使用率达到 80% 时添加 Service Quotas 告警。
-6. 为业务指标（结账成功率）和 ALB 5xx 添加 CloudWatch 告警，并在 API 层启用 X-Ray 追踪。
+[AWS CLI Service Quotas 示例](https://docs.aws.amazon.com/cli/latest/userguide/cli_service-quotas_code_examples.html) 使用了 EC2 Standard On-Demand 配额代码和 `get-service-quota`。在恢复账户和恢复区域（培训为爱尔兰）运行此只读版本。若使用其他实例类别或购买选项，先查找对应配额代码。
 
 ```bash
-aws autoscaling start-instance-refresh --auto-scaling-group-name web-asg \
-  --preferences '{"MinHealthyPercentage":90,"InstanceWarmup":120}'
-
-aws service-quotas request-service-quota-increase --service-code ec2 \
-  --quota-code L-1216C47A --desired-value 256
+aws service-quotas get-service-quota --region eu-west-1 \
+  --service-code ec2 --quota-code L-1216C47A \
+  --query 'Quota.{Name:QuotaName,AppliedLimit:Value,UsageResource:UsageMetric.MetricDimensions.Resource,Adjustable:Adjustable}' \
+  --output json
 ```
 
-最后一条命令用于提高 Running On-Demand Standard instances 配额（可在控制台中或使用 `list-service-quotas` 查看代码）。
+下面展示沙盒投影示例。配额按 vCPU 计算，`Value` 是已应用配额，当前用量需单独测量。
 
-## 常见误区
+```json
+{
+  "Name": "Running On-Demand Standard (A, C, D, H, I, M, R, T, Z) instances",
+  "AppliedLimit": 64.0,
+  "UsageResource": "vCPU",
+  "Adjustable": true
+}
+```
 
-- **手动为服务器打补丁。** 这会导致配置漂移。请制作镜像并替换服务器。
-- **忘记灾备 Region 的配额。** 无法启动实例的恢复形同没有恢复。
-- **仅针对基础设施设置告警。** 客户感知到的是错误和延迟。请同时为这些指标设置告警。
-- **不带退避策略的重试。** 这会放大故障影响。请使用指数退避和抖动。
-- **不使用变更集直接部署模板。** 更新可能会替换数据库。请先预览更改。
-- **微服务中缺少追踪。** 没有追踪，定位缓慢的依赖项将耗费数小时。
+假设现有实例已占用 40 vCPU，演练需在该类别额外启动 8 台 4 vCPU 实例（32 vCPU）。剩余配额仅 24，因此缺口为 8 vCPU，并应为刷新峰值或第二工作负载预留余量。经批准的配额提升可增加允许用量。若需在特定 AZ 获得有保障的 EC2 容量，请评估容量预留，并一并检查空闲子网 IP、负载均衡器配额与依赖容量。
 
-## 考试重点
+演练前夕使用同一账户和区域重复检查配额。主环境可能积累了新恢复环境尚不具备的配额提升。若发布期间新旧目标并行运行，请将两者均计入峰值计算。跟踪配额提升请求 ID 直至验证已应用值。
 
-- 优先选择不可变部署（新 AMI 或镜像、蓝绿部署），而非就地变更。
-- 使用 CloudFormation、Systems Manager 和 Config 保持基础设施一致性。
-- 为备用环境规划配额和限流处理机制。
-- 选择 CloudWatch、X-Ray、CloudTrail 和 Health 提高可见性，并根据业务需求定义指标。
-- 使用容量为 1 的 Auto Scaling 组、自动恢复、EFS、NLB 和 RDS Proxy 改善传统应用程序。
+## 从告警追查到依赖
 
-## 总结
+* 使用 Amazon CloudWatch 指标与告警检测结账错误上升、延迟增加或成功交易缺失，并包含区分生产服务和区域的维度。
+* 使用 CloudWatch Logs Insights 与分布式追踪定位引起延迟的操作。新插桩可使用 OpenTelemetry 将追踪发送至 AWS X-Ray。X-Ray SDK 与守护进程已于 2026 年 2 月进入维护模式，因此新插桩应采用 AWS 描述的受支持迁移路径。
+* 使用 AWS CloudTrail API 活动和 CloudFormation 堆栈事件查找告警前后的变更，使用 AWS Health 事件检查相关服务事件或账户计划变更。
+* 对于正常流量下的配额限流，使用带抖动的退避策略并将重试时长限制在业务截止时间内。可异步处理的独立工作请求应通过队列分散。
 
-- 不可变基础设施通过替换而非修改服务器，提供可重复性与快速回滚能力。
-- CloudFormation 和 Systems Manager 可自动化实现资源创建、打补丁与漂移检测。
-- 必须提前规划配额与限流，特别是针对灾备恢复 Region。
-- CloudWatch 告警、X-Ray 追踪与 AWS Health 可提供早期预警。
-- 根据业务目标定义可靠性指标。
-- 传统应用程序无需修改代码即可通过外围包装服务获得可靠性提升。
+仅允许单台活跃服务器的遗留应用仍可用大小为 1 的 Auto Scaling 组从已知镜像启动替换。受支持的 EC2 实例还可使用针对底层硬件故障的自动恢复。AWS 区分了简化自动恢复与配置为 CloudWatch 操作的恢复，二者均面向实例级故障；AZ 丢失仍需他处的容量与数据。演练中分别测量告警时间、替换时间和首次成功结账时间。
+
+在发布记录中保存镜像 ID、启动模板版本、时间戳和合成订单 ID，并凭该记录测试回滚。
+
+:::exam-lens 将每种工具与其产生的证据对应起来
+用变更集检查计划中的 CloudFormation 变更，用偏移检测对比受支持的已部署属性，用可重复镜像替换应用节点。恢复演练前检查目标区域的已应用配额与实际用量。用客户工作流指标证明恢复，用追踪或事件证据解释耗时。
+:::

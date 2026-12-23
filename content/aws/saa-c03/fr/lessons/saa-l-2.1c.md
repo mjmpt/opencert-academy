@@ -1,110 +1,116 @@
 ---
 id: saa-l-2.1c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: fr
-title: "Conteneurs sur AWS : ECS, EKS, Fargate, ECR et conteneurisation d'applications"
-summary: "Déterminez quand utiliser des conteneurs, orchestrez-les avec ECS ou EKS et planifiez la migration d'une application existante vers des conteneurs."
+title: "Conteneurs sur AWS : ECS, EKS, Fargate, ECR et migration d'applications vers les conteneurs"
+summary: "Choisissez une plateforme de conteneurs AWS et diagnostiquez comment une mise en ligne place, démarre et vérifie de nouvelles tâches de service."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html
+    title: "What is Amazon Elastic Container Service?"
+    checked: 2026-12-23
+    expect: ["task definition", "cluster"]
+  - url: https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html
+    title: "What is Amazon EKS?"
+    checked: 2026-12-23
+    expect: ["kubernetes", "auto mode"]
+  - url: https://docs.aws.amazon.com/eks/latest/userguide/fargate.html
+    title: "Simplify EKS compute management with AWS Fargate"
+    checked: 2026-12-23
+    expect: ["fargate profile", "daemonsets"]
+  - url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html
+    title: "What is Amazon Elastic Container Registry?"
+    checked: 2026-12-23
+    expect: ["container images", "repository"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html
+    title: "Amazon ECS task execution IAM role"
+    checked: 2026-12-23
+    expect: ["task execution role", "logs"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html
+    title: "Amazon ECS task networking options for Fargate"
+    checked: 2026-12-23
+    expect: ["elastic network interface", "vpc endpoint"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html
+    title: "How the Amazon ECS deployment circuit breaker detects failures"
+    checked: 2026-12-23
+    expect: ["deployment circuit breaker", "rollback"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_ecs_code_examples.html
+    title: "Amazon ECS examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["describe-services", "deployment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Une mise en ligne de paiements doit remplacer les nœuds en toute sécurité
+Une banque exécute un service de paiements Java sur deux instances EC2. Les environnements de test et de production utilisent des versions de bibliothèques différentes après des correctifs manuels. La prochaine version regroupe les dépendances dans une image de conteneur. Les opérateurs doivent expliquer pourquoi une ancienne version reçoit encore du trafic alors que la nouvelle image existe dans Amazon ECR.
+:::
 
-Une banque exécute une application Java sur une paire de grandes instances EC2. Les mises en production prennent un week-end entier, les instances sont inactives 70 % du temps et une mise à jour de dépendance a déjà provoqué une panne en production parce que les serveurs de test et de production différaient. L'équipe d'architecture souhaite empaqueter l'application sous forme de conteneurs, exécuter plusieurs services côte à côte, faire évoluer chaque service séparément et éviter de gérer un parc de serveurs. Certains développeurs maîtrisent déjà Kubernetes.
+## Choisissez qui gère l'ordonnancement et le calcul
 
-## Ce qu'il faut savoir
+Une image de conteneur regroupe l'application et ses dépendances d'exécution. Le conteneur fonctionne sur un noyau et une architecture CPU compatibles. Publiez une nouvelle image depuis une compilation répétable. Utilisez un digest ou une étiquette immuable pour qu'un déploiement et un retour arrière puissent désigner un artefact identifiable. Une tâche peut encore dépendre d'une configuration externe, de permissions d'accès et de services de données joignables. Incluez ces dépendances dans le journal de version car deux tâches exécutant la même image peuvent se comporter différemment si ces entrées varient.
 
-### Pourquoi utiliser des conteneurs
+Amazon ECS utilise une définition de tâche pour décrire conteneurs, ressources, réseau, permissions et journalisation. Une tâche est l'unité active créée à partir de cette définition. Un service ECS maintient le nombre souhaité de tâches et gère leur remplacement. Les services ECS peuvent enregistrer les tâches dans un groupe cible d'équilibreur de charge afin que l'application reste accessible pendant les remplacements. Un cluster ECS regroupe tâches et services avec leur configuration de calcul.
 
-Un conteneur empaquette une application avec ses bibliothèques et s'exécute comme un processus isolé sur un noyau de système d'exploitation partagé. Les conteneurs démarrent en quelques secondes, consomment moins de ressources que les machines virtuelles, fonctionnent à l'identique partout et permettent de regrouper de nombreux services sur un même hôte. Ils conviennent naturellement aux microservices : de petits services déployables indépendamment, chacun avec son propre cycle de mise à l'échelle et de livraison. Une image de conteneur est immuable. Le déploiement consiste à remplacer les conteneurs en cours d'exécution par une nouvelle image, ce qui favorise une **infrastructure immuable**.
+Amazon EKS fournit un plan de contrôle Kubernetes géré. Choisissez-le lorsque les charges existantes reposent sur des API, manifestes et outils Kubernetes ou lorsque l'équipe exploite déjà Kubernetes. Le calcul peut inclure des groupes de nœuds gérés EKS, EKS Auto Mode ou des charges éligibles sur Fargate. Un pod sur EKS Fargate doit correspondre à un profil Fargate. Si l'application nécessite des DaemonSets, des conteneurs privilégiés ou des pods adossés à EBS, choisissez une option de calcul compatible autre qu'EKS Fargate.
 
-### Amazon ECR
+| Exigence d'atelier | Choix | Ce que l'équipe gère encore |
+|---|---|---|
+| Exécuter un service intégré à AWS sans gérer d'hôtes | ECS sur Fargate | Définition de tâche, ressources, chemins réseau et comportement du service |
+| Utiliser des manifestes Kubernetes existants avec charges de nœud | EKS avec calcul de nœuds compatible | Manifestes de charge Kubernetes et configuration du service |
+| Contrôler la sélection d'instances EC2 dans une flotte ECS | ECS sur capacité EC2 | La capacité EC2 et son cycle de vie, en plus des définitions de tâche |
+| Stocker et distribuer une image de conteneur versionnée | Amazon ECR | Compilation de l'image, comportement du dépôt et références de version |
 
-Amazon Elastic Container Registry stocke, analyse et gère les images de conteneur. Il prend en charge les dépôts privés et publics, l'analyse d'images (avec Inspector), les politiques de cycle de vie pour faire expirer les anciennes images, les tags immuables et la réplication entre Régions et entre comptes. ECS, EKS, Fargate et les images de conteneur Lambda y puisent leurs images.
+## Planifiez l'accès pour le téléchargement et pour l'application
 
-### Amazon ECS
+Amazon ECR stocke les images. Le rôle d'exécution de tâche ECS permet à l'agent d'effectuer les opérations requises comme le téléchargement depuis un dépôt ECR privé ou l'écriture des journaux de conteneur. Le rôle de tâche accorde des permissions à l'application tournant dans le conteneur. Par exemple, une tâche de paiement peut disposer du rôle d'exécution pour télécharger l'image et du rôle de tâche distinct pour lire sa configuration. Vérifiez quelle identité exécute une opération en échec avant de modifier une politique.
 
-Amazon Elastic Container Service est l'orchestrateur natif d'AWS. Concepts clés :
+Les tâches Fargate utilisent un réseau au niveau tâche avec une interface réseau élastique. Une tâche en sous-réseau privé a besoin d'un chemin vers les services qu'elle appelle. Une combinaison appropriée de VPC endpoints ou de sortie NAT prend en charge le téléchargement d'image, les journaux et autres dépendances. Si le téléchargement échoue, vérifiez si la tâche peut résoudre et atteindre le registre ainsi que les endpoints de stockage de couches requis, puis contrôlez le rôle d'exécution. Si la tâche démarre mais ne peut lire un élément DynamoDB, examinez le rôle de tâche et le chemin réseau utilisés par l'application.
 
-- **Définition de tâche (Task definition)** : le modèle (images, CPU, mémoire, ports, environnement, rôles IAM, journalisation).
-- **Tâche (Task)** : une instance en cours d'exécution d'une définition de tâche. Un **service** maintient un nombre souhaité de tâches actives, remplace celles qui échouent et s'intègre aux équilibreurs de charge et à Application Auto Scaling.
-- **Cluster** : regroupement logique de tâches et de services.
-- **Types de lancement et capacité** : **Fargate** (sans serveur, aucune instance à gérer), **EC2** (vous gérez les instances de conteneur, ce qui donne le contrôle sur les types d'instances, les GPU et la tarification Spot ou Reserved) et ECS Anywhere pour les serveurs sur site.
-- Le **rôle de tâche (task role)** accorde des autorisations AWS aux conteneurs. Le **rôle d'exécution de tâche (task execution role)** permet à ECS d'extraire des images et d'écrire des journaux.
-- Le mode réseau `awsvpc` attribue à chaque tâche sa propre interface réseau et son propre groupe de sécurité.
+Externalisez l'état avant de remplacer la première tâche de production. Pour la banque, une tâche peut lancer un paiement et une autre traiter la requête HTTP suivante. L'ID de transaction et son état appartiennent à un service durable. Stockez les sessions utilisateurs de façon centralisée si la continuité l'exige, et placez les fichiers téléversés dans un stockage partagé adapté. La migration vers des conteneurs peut initialement laisser l'application Java en un seul service. Découpez-la quand la propriété des versions, la mise à l'échelle et les frontières de données le justifient.
 
-### Amazon EKS
+## Inspectez le service ECS avant de tout remplacer
 
-Amazon Elastic Kubernetes Service exécute un plan de contrôle Kubernetes géré. Vous exécutez des charges de travail sous forme de pods sur des groupes de nœuds gérés (EC2), sur Fargate ou sur EKS Auto Mode, qui gère les nœuds à votre place. Choisissez EKS lorsque vous avez besoin des API Kubernetes, de manifestes et charts Helm existants, de portabilité avec d'autres clouds ou des clusters sur site, ou de l'écosystème Kubernetes. EKS Distro et EKS Anywhere exécutent la même distribution hors d'AWS. Les rôles IAM pour comptes de service ou EKS Pod Identity donnent aux pods des autorisations AWS individuelles.
-
-### ECS contre EKS et Fargate contre EC2
-
-| Question | Choix |
-|---|---|
-| Chemin le plus simple, uniquement AWS, petite équipe | ECS |
-| Compétences Kubernetes, portabilité multicloud ou hybride | EKS |
-| Aucune gestion de serveur, charge variable | Fargate (avec ECS ou EKS) |
-| Utilisation élevée constante, GPU, tarification Spot, types d'instances précis | Capacité EC2 |
-| Petite application web à conteneur unique avec configuration minimale | AWS App Runner |
-
-### Migrer des applications vers des conteneurs
-
-Parcours de migration pratique :
-
-1. **Évaluer** l'application. Est-elle sans état ? Où stocke-t-elle les données de session, les fichiers et la configuration ? Les éléments avec état doivent sortir du conteneur : sessions vers ElastiCache ou DynamoDB, fichiers vers S3 ou EFS, configuration vers Parameter Store ou Secrets Manager.
-2. **Conteneuriser** : rédigez un Dockerfile, construisez l'image et poussez-la vers ECR. AWS App2Container peut analyser des applications Java et .NET sur des serveurs et générer des images de conteneur et des artefacts de déploiement.
-3. **Déployer** sur ECS ou EKS derrière un Application Load Balancer, avec des déploiements progressifs ou bleu/vert (CodeDeploy prend en charge le bleu/vert sur ECS).
-4. **Mettre à l'échelle** avec l'auto scaling de service sur le CPU, la mémoire ou le nombre de requêtes par cible.
-5. **Observer** avec CloudWatch Container Insights et X-Ray.
-
-Les charges de travail avec état restent possibles : des volumes EFS se rattachent à ECS et EKS (y compris Fargate) pour les fichiers partagés, et des volumes EBS peuvent se rattacher aux tâches ECS et aux pods EKS. Les bases de données restent généralement sur des services gérés comme RDS.
-
-### Principes de conception des microservices
-
-Chaque service possède ses données et expose une API ou des événements. Les services sont **sans état** dans la mesure du possible afin que n'importe quelle copie puisse traiter n'importe quelle requête et que le remplacement soit peu coûteux. Ils communiquent via des équilibreurs de charge, des files d'attente ou des événements (leçons précédentes). Ils sont déployés et mis à l'échelle indépendamment. Utilisez un maillage de services ou AWS Cloud Map pour la découverte de services si nécessaire, et ECS Service Connect pour une découverte simple au sein d'ECS.
-
-## Comment cela fonctionne en pratique
-
-Conteneuriser l'application de la banque :
-
-1. Rédigez un Dockerfile qui compile le JAR dans une image d'exécution allégée. Construisez et poussez :
+Le [guide ECS pour AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli_ecs_code_examples.html) montre `describe-services` pour un service. Cette adaptation en lecture seule sélectionne un cluster de formation nommé et un service de paiement. Remplacez par les noms de votre sandbox. La requête projette la définition de tâche active, les déploiements et l'événement le plus récent.
 
 ```bash
-aws ecr create-repository --repository-name bank/payments
-aws ecr get-login-password | docker login --username AWS --password-stdin 111122223333.dkr.ecr.eu-west-1.amazonaws.com
-docker build -t bank/payments .
-docker tag bank/payments:latest 111122223333.dkr.ecr.eu-west-1.amazonaws.com/bank/payments:1.0.0
-docker push 111122223333.dkr.ecr.eu-west-1.amazonaws.com/bank/payments:1.0.0
+aws ecs describe-services --region eu-west-1 \
+  --cluster payments-training --services payment-api \
+  --query 'services[0].{Desired:desiredCount,Running:runningCount,TaskDefinition:taskDefinition,Deployments:deployments[].{Status:status,Rollout:rolloutState,Definition:taskDefinition,Running:runningCount},Event:events[0].message}' \
+  --output json
 ```
 
-2. Enregistrez une définition de tâche avec 1 vCPU et 2 GB de mémoire, un rôle de tâche autorisant la lecture d'un secret et un pilote de journalisation vers CloudWatch Logs.
-3. Créez un service ECS sur Fargate avec trois tâches réparties dans des sous-réseaux privés sur trois zones de disponibilité, derrière un groupe cible ALB avec contrôles d'intégrité.
-4. Attachez une mise à l'échelle par suivi de cible sur le nombre de requêtes ALB par cible.
-5. Déplacez le stockage des sessions vers ElastiCache et les fichiers téléversés vers S3 afin que les tâches restent sans état.
-6. Utilisez le déploiement bleu/vert de CodeDeploy pour qu'une mauvaise version revienne automatiquement en arrière.
+Dans cette simulation, l'ancienne révision exécute encore deux tâches. Le nouveau déploiement principal n'a pas encore démarré ses tâches cibles. L'apparition de la nouvelle révision prouve qu'ECS a accepté la mise à jour, pas que les nouveaux conteneurs savent traiter des paiements.
 
-L'équipe qui souhaite utiliser Kubernetes peut suivre les mêmes étapes sur EKS avec des profils Fargate, et le manifeste Deployment remplace la définition de tâche.
+```json
+{
+  "Desired": 2,
+  "Running": 2,
+  "TaskDefinition": "arn:aws:ecs:eu-west-1:111122223333:task-definition/payment-api:42",
+  "Deployments": [
+    {"Status": "PRIMARY", "Rollout": "IN_PROGRESS", "Definition": "arn:aws:ecs:eu-west-1:111122223333:task-definition/payment-api:42", "Running": 0},
+    {"Status": "ACTIVE", "Rollout": "COMPLETED", "Definition": "arn:aws:ecs:eu-west-1:111122223333:task-definition/payment-api:41", "Running": 2}
+  ],
+  "Event": null
+}
+```
 
-## Pièges courants
+L'exemple omet un événement pour souligner que l'état projeté seul n'identifie pas la cause. Vérifiez les événements du service, puis la raison d'arrêt de la tâche et les journaux applicatifs. Une image impossible à télécharger demande une correction différente d'un conteneur qui démarre puis échoue au contrôle de santé du groupe cible. Une impossibilité de placer de nouvelles tâches peut plutôt révéler un manque d'adresses utilisables ou de capacité. Comparez les résultats du groupe cible pour les nouvelles tâches aux lignes de journal du conteneur sur le même intervalle. Conservez la révision et l'ID de tâche dans le dossier d'incident.
 
-- **Stocker l'état à l'intérieur du conteneur.** Il disparaît lorsque la tâche est remplacée.
-- **Un énorme conteneur contenant plusieurs processus.** Séparez par responsabilité afin que chaque partie évolue et tombe en panne séparément.
-- **Choisir EKS sans compétences Kubernetes.** ECS est plus simple lorsque la portabilité n'est pas requise.
-- **Confondre les rôles.** Le rôle de tâche est destiné à l'application. Le rôle d'exécution est destiné à ECS lui-même.
-- **Placer des tâches dans des sous-réseaux publics avec des IP publiques.** Utilisez des sous-réseaux privés et un ALB.
-- **Exécuter des conteneurs en tant que root avec un tag `latest` mutable.** Figez les versions et utilisez des tags immuables.
+Prolongez l'exercice avec deux définitions de tâche jetables. Dans l'une, faites pointer la référence d'image vers une étiquette volontairement absente du dépôt de formation. Dans l'autre, fournissez une image valide écoutant sur un port différent du contrôle de santé configuré. Comparez les étapes d'échec. Le premier exemple ne peut pas démarrer le conteneur attendu. Le second démarre un conteneur dont la cible ne devient jamais saine. Revenez à la définition fonctionnelle et vérifiez que l'application retrouve le nombre sain prévu. Cet exercice aide l'opérateur à distinguer un problème de livraison d'image d'un problème sur le chemin de requête.
 
-## Points clés de l'examen
+## Vérifiez la mise en ligne depuis un client de paiement
 
-- Déterminez si une charge de travail doit utiliser des conteneurs, et arbitrez entre ECS et EKS.
-- Choisissez Fargate pour éviter la gestion de serveurs et EC2 pour le contrôle ou le coût sur les charges stables.
-- Expliquez comment migrer une application : externaliser l'état, construire vers ECR, déployer derrière un équilibreur de charge.
-- Appliquez les rôles de tâche et le réseau privé pour la sécurité.
-- Reliez les conteneurs avec des files d'attente, des événements et des équilibreurs de charge pour un couplage faible.
+Pour une mise à jour progressive ECS, un disjoncteur de déploiement (deployment circuit breaker) peut détecter un déploiement qui n'arrive pas à se stabiliser. Si le retour arrière automatique est activé et qu'un déploiement précédent terminé existe, ECS peut le restaurer. L'équipe doit encore vérifier le résultat côté client. Une nouvelle tâche peut réussir un contrôle de santé léger mais utiliser un schéma de base incompatible. Exécutez un paiement synthétique en formation avant d'autoriser la progression. Conservez son ID de transaction et vérifiez que l'application lit la transaction après bascule vers la nouvelle révision. Répétez sur la version de retour arrière.
 
-## Résumé
+Supposons que deux tâches exécutent l'ancienne image et que le groupe accepte une tâche supplémentaire pendant la mise à jour. Une troisième tâche peut recevoir du trafic une fois ses vérifications passées. Le service peut ensuite retirer une ancienne tâche tout en maintenant la capacité prévue. Si la nouvelle révision échoue au contrôle de santé, confirmez que les cibles saines précédentes restent disponibles et identifiez l'étape en échec via l'événement de service. Veillez à ce que la politique de mise à l'échelle mesure une demande pertinente et laisse de la capacité pour le déploiement et le retour arrière.
 
-- Les conteneurs empaquettent les applications pour un déploiement cohérent, rapide et dense, et conviennent aux microservices.
-- ECR stocke les images. ECS est l'orchestrateur natif d'AWS. EKS exécute Kubernetes géré.
-- Fargate supprime la gestion des nœuds. La capacité EC2 offre contrôle et options tarifaires.
-- La migration implique d'externaliser l'état et la configuration avant de conteneuriser.
-- Les rôles de tâche et les sous-réseaux privés sécurisent les conteneurs.
-- Les images immuables facilitent les déploiements sûrs et les retours arrière.
+Consignez ensemble le digest d'image et la révision de définition de tâche. Vérifiez la version cible enregistrée après retour arrière afin de confirmer l'artefact réellement atteint par les clients.
+
+:::exam-lens Distinguez registre, orchestrateur et capacité
+ECR stocke l'image, ECS ou EKS planifient la charge de travail et Fargate ou la capacité de nœuds l'exécutent. Choisissez la combinaison adaptée aux interfaces et exigences opérationnelles de l'application. Diagnostiquez une version par la frontière observée : téléchargement, placement, démarrage du conteneur, santé de l'équilibreur ou requête métier en échec.
+:::

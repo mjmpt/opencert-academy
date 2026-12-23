@@ -1,77 +1,81 @@
 ---
 id: saa-l-2.1b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: ko
 title: "서버리스 아키텍처: Lambda, Fargate, API Gateway 및 Step Functions"
-summary: "서버리스 컴퓨팅을 언제 사용할지 결정하고 Lambda, API Gateway 및 Step Functions로 API와 워크플로를 설계합니다."
+summary: "요청 처리와 비동기 미디어 처리를 분리하고 Step Functions 워크플로에서 재시도 동작을 검증합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+    title: "Lambda quotas"
+    checked: 2026-12-23
+    expect: ["30 minutes", "90 minutes", "10,240 mb"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+    title: "Understanding Lambda function scaling"
+    checked: 2026-12-23
+    expect: ["reserved concurrency", "provisioned concurrency"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+    title: "AWS Fargate for Amazon ECS"
+    checked: 2026-12-23
+    expect: ["fargate", "task"]
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
+    title: "Choose between REST APIs and HTTP APIs"
+    checked: 2026-12-23
+    expect: ["jwt", "api keys"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html
+    title: "Choosing workflow type in Step Functions"
+    checked: 2026-12-23
+    expect: ["at-most-once", "at-least-once"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+    title: "Handling errors in Step Functions workflows"
+    checked: 2026-12-23
+    expect: ["maxdelayseconds", "backoffrate"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html
+    title: "Invoke an AWS Lambda function with Step Functions"
+    checked: 2026-12-23
+    expect: ["lambda:invoke", "payload"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/stepfunctions/validate-state-machine-definition.html
+    title: "AWS CLI reference: stepfunctions validate-state-machine-definition"
+    checked: 2026-12-23
+    expect: ["--definition", "diagnostics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief 업로드가 워커 처리 속도보다 빠르게 도착합니다
+한 소규모 미디어 팀이 사진 업로드를 받습니다. 캠페인 이후 백엔드가 썸네일을 만들고 이미지를 스캔하는 동안 시간이 초과됩니다. 팀은 사용자가 대기 상태인 내구성 있는 업로드를 본 뒤 처리가 끝나면 결과를 보기를 원합니다. 웹 서버 플릿을 유지하지 않고도 중복을 처리하고 실패 작업을 점검해야 합니다.
+:::
 
-한 스타트업이 사진 공유 백엔드를 구축합니다. 트래픽은 급격하게 변합니다. 밤에는 거의 없다가 마케팅 이메일 발송 후에는 대규모 급증이 발생합니다. 4명의 팀에는 운영 인력이 없습니다. 업로드된 사진은 크기를 조정하고, 스캔하고, 인덱싱해야 하며, 신규 사용자 가입 흐름에는 실패할 수 있어 재시도해야 하는 여러 단계가 포함됩니다. 팀은 패치할 서버가 없고, 사용량에 따라 비용이 발생하며, 용량 계획 없이 확장되는 설계를 원합니다.
+## 브라우저가 언제 떠나도 되는지 결정하십시오
 
-## 알아야 할 핵심 내용
+사용자는 업로드 권한을 요청하고 반환된 사전 서명 URL로 S3에 객체를 전송한 다음 API에 처리 상태를 묻습니다. 안정적인 업로드 ID로 상태를 내구성 있게 저장하십시오. 서비스는 처리가 대기 중임을 표시하면서 저장 완료를 응답할 수 있습니다. 워커는 업로드 알림이나 대기열 작업을 소비하고 ID를 사용해 여러 공개 레코드 생성을 방지할 수 있습니다. 시간 초과 후 다른 작업을 시작하기 전에 어떤 단계가 이미 기록되었는지 검사할 수 있습니다.
 
-### 서버리스의 의미
+JWT 권한 부여자와 Lambda 통합이 있는 간단한 상태 API에는 Amazon API Gateway HTTP API를 사용하십시오. API 키 기반 API Gateway 사용량 계획, 관리형 API 캐시 또는 REST API 전용 기능이 필요하다면 REST API를 선택하십시오. API 키는 사용량 계획에서 클라이언트를 식별하고 권한 부여자가 액세스를 제어합니다. 실시간 진행 상황 업데이트에 양방향 연결이 필요하면 WebSocket API를 사용하십시오. 지속 연결이 필요 없으면 상태 엔드포인트 폴링이 대안입니다.
 
-서버리스 서비스는 프로비저닝하거나 패치해야 할 서버가 없고, 수요에 따라 자동으로 확장되며, 내장된 고가용성을 갖추고, 유휴 용량이 아닌 사용량에 대해 비용을 청구합니다. AWS의 주요 서버리스 구성 요소는 Lambda(컴퓨팅), Fargate(컨테이너), API Gateway(API), Step Functions(워크플로), DynamoDB, S3, SQS, SNS, EventBridge 및 Aurora Serverless입니다.
+클라이언트가 배압(backpressure)을 어디서 인지할지 계획하십시오. API Gateway는 수신 요청을 스로틀링할 수 있습니다. HTTP 429를 받은 호출자는 대기한 뒤 한도 내에서 재시도할 수 있습니다. 대기열은 워커가 준비될 때까지 수락된 작업을 보관하는 별도 공간을 제공합니다. 대기열 지연 시간과 실패 지표를 팀에 보이도록 유지하십시오. 업로드 API의 성공 응답이 대기열에 넣은 스캔이 진행되었음을 입증하지는 않습니다.
 
-### AWS Lambda
+## 급증 및 장기 실행 작업의 경계를 설정하십시오
 
-Lambda는 이벤트에 응답하여 함수 형태로 코드를 실행합니다. 주요 속성은 다음과 같습니다.
-
-- **트리거**: S3 이벤트, API Gateway, SQS, SNS, EventBridge, DynamoDB Streams, Kinesis 등입니다.
-- **구성**: 메모리는 128MB에서 10,240MB까지입니다. CPU는 메모리에 비례하여 할당되므로 CPU 바운드 함수는 메모리를 높이면 더 빠르고 때로는 더 저렴해집니다. 온디맨드 Lambda Event Functions는 호출당 최대 30분 실행할 수 있습니다. Lambda Managed Instances의 적격 비동기 호출과 이벤트 소스 매핑 호출은 최대 90분 실행할 수 있습니다. `/tmp`의 임시 스토리지는 최대 10,240MB입니다.
-- **동시성**: 각 동시 요청에는 하나의 실행 환경이 필요합니다. 계정에는 기본 리전별 동시성 할당량(리전당 1,000, 상향 요청 가능)이 있습니다. **예약된 동시성(Reserved concurrency)**은 함수의 몫을 보장하고 상한을 설정합니다. **프로비저닝된 동시성(Provisioned concurrency)**은 콜드 스타트 지연 시간을 없애기 위해 환경을 미리 초기화해 둡니다.
-- **콜드 스타트**: 새 환경에서의 첫 번째 요청은 초기화 지연을 겪습니다. 더 작은 패키지, 더 가벼운 런타임, 프로비저닝된 동시성 또는 지원되는 런타임의 SnapStart로 이를 줄입니다.
-- **호출 유형**: 동기식(API Gateway가 대기), 비동기식(S3 및 SNS, 재시도 및 DLQ 또는 실패 시 대상 포함), 이벤트 소스 매핑(Lambda가 SQS, Kinesis, DynamoDB Streams를 폴링)이 있습니다.
-- **VPC 액세스**: 함수가 프라이빗 서브넷에 연결하여 RDS 데이터베이스에 도달할 수 있습니다. 데이터베이스 연결이 고갈되지 않도록 RDS Proxy를 사용합니다.
-- **계층 및 컨테이너 이미지**는 종속성을 패키징합니다. Lambda 함수는 무상태이므로 상태는 DynamoDB, S3 또는 ElastiCache에 저장합니다.
-
-Lambda는 짧고 이벤트 기반이며 트래픽 변동이 큰 작업에 적합합니다. 연속 실행 시간이 긴 작업은 호출 방식의 제한 시간과 Fargate 태스크에 필요한 실행 시간을 비교하십시오.
-
-### AWS Fargate
-
-Fargate는 ECS 및 EKS의 컨테이너를 위한 서버리스 컴퓨팅 엔진입니다. 태스크나 파드당 CPU와 메모리를 정의하면 AWS가 EC2 인스턴스를 관리하지 않고도 이를 실행합니다. 장기 실행 서비스, Lambda의 한도를 넘는 작업, 이미 컨테이너를 사용하는 팀에 적합합니다.
-
-### Amazon API Gateway
-
-API Gateway는 어떤 규모로든 API를 생성, 게시 및 보호합니다.
-
-| 유형 | 용도 |
-|---|---|
-| REST API | 전체 기능 세트: API 키, 사용 계획, 요청 검증, 캐싱, WAF, 리소스 정책, 프라이빗 API |
-| HTTP API | 더 낮은 비용과 지연 시간, JWT 권한 부여자, 더 단순한 기능 |
-| WebSocket API | 양방향 통신, 채팅 및 실시간 대시보드 |
-
-VPC 링크를 통해 Lambda, HTTP 백엔드, 기타 AWS 서비스 및 VPC 리소스와 통합됩니다. 알아두어야 할 기능으로는 제한(스테이지별 및 메서드별 재정의가 있는 기본 계정 수준 한도), REST API용 응답 **캐시**, 스테이지 및 카나리아 릴리스, 권한 부여자(IAM, Cognito, Lambda), 요청 및 응답 변환이 있습니다. API Gateway는 제한에 걸리면 HTTP 429를 반환합니다.
-
-### AWS Step Functions
-
-Step Functions는 Amazon States Language로 정의된 **상태 머신**으로 워크플로를 오케스트레이션합니다. 상태에는 Task, Choice, Parallel, Map, Wait, Pass, Succeed 및 Fail이 포함됩니다. 내장된 재시도 및 포착(catch), 오류 처리, 시각적 실행 기록 덕분에 사용자 지정 조정 코드가 필요하지 않습니다. 두 가지 워크플로 유형이 있습니다.
-
-| 유형 | 기간 | 일반적인 용도 |
+| 작업 | AWS 옵션 | 설계 경계 |
 |---|---|---|
-| Standard | 최대 1년, 정확히 한 번 워크플로 실행 | 장기 실행 비즈니스 프로세스, 사람 승인 |
-| Express | 최대 5분, 최소 한 번, 매우 높은 비율 | 스트리밍 데이터 처리, IoT, 대용량 이벤트 처리 |
+| 몇 초 만에 썸네일 크기 조정 | Lambda | 측정된 작업에 따라 메모리, 시간 초과 및 동시성 선택 |
+| 100분이 걸릴 수 있는 배치 트랜스코딩 | ECS 기반 Fargate 작업 | CPU와 메모리를 산정하고 작업 완료 관찰 |
+| 여러 단계 대기 및 실패 기록 | Step Functions | 워크플로 유형 선택 및 작업 재시도·포착 동작 정의 |
+| 다운스트림 서비스 포화 시 작업 보관 | SQS | 백로그 추적 및 워커의 반복 안전성 확보 |
 
-Step Functions는 200개 이상의 AWS 서비스와 직접 통합되므로 많은 단계에 Lambda 코드가 필요하지 않습니다. 결합을 유발하고 실패를 숨기는 Lambda 함수 간 직접 체이닝 대신 이를 사용합니다.
+온디맨드 Lambda Event Function 호출은 최대 30분까지 실행할 수 있습니다. Lambda Managed Instances도 동기 호출에서 최대 30분, 적격 비동기 및 이벤트 소스 매핑 호출에서 최대 90분까지 지원합니다. Amazon MQ 및 Amazon DocumentDB 이벤트 소스 매핑은 90분 제한의 예외입니다. 온디맨드 함수에서는 구성한 메모리가 CPU 할당도 결정합니다. 학습 환경에서 더 큰 메모리 설정을 시험한 뒤 같은 입력 집합의 실행 시간과 컴퓨팅 비용을 비교해 선택하십시오. 임시 스토리지는 처리 중 중간 파일을 담을 수 있습니다. 실행 환경이 교체되어도 애플리케이션 상태를 잃지 않도록 최종 레코드와 파생 객체는 내구성 있게 기록하십시오.
 
-### 기타 관리형 구성 요소
+예약된 동시성(reserved concurrency)은 계정 동시성 일부를 함수에 할당하는 동시에 해당 함수의 최대 동시 실행 수를 제한합니다. 적절한 동시성 수준을 측정한 뒤 데이터베이스나 다른 종속성을 보호하는 데 사용하십시오. 프로비저닝된 동시성(provisioned concurrency)은 예측 가능한 시작 요구 사항을 위해 환경을 미리 초기화하며 용량 비용이 발생합니다. API는 빠른 사진 상태 응답이 필요하지만 썸네일 작업은 급증한다면 서로 다른 동시성 설정을 가진 별도 함수로 나눌 수 있습니다. 예약을 구성하기 전에 계정 및 리전 할당량을 확인하십시오.
 
-AWS Transfer Family는 S3 또는 EFS가 지원하는 관리형 SFTP, FTPS 및 FTP 엔드포인트를 제공하므로 레거시 파트너 통합에 서버가 필요하지 않습니다. Amazon Cognito는 로그인을 처리합니다. AWS AppSync는 관리형 GraphQL을 제공합니다. **목적에 맞는 관리형 서비스**를 선택하면 운영 작업이 줄어듭니다. 자체 관리형 키-값 스토어 대신 DynamoDB를, 자체 실행 브로커 대신 SQS를 사용합니다.
+Fargate는 Amazon ECS 같은 서비스에서 컨테이너용 컴퓨팅을 제공합니다. 팀은 이미지와 CPU·메모리 같은 작업 요구 사항을 제공하고 AWS가 기반 컴퓨팅을 운영합니다. 중단 없이 100분간 이어지는 트랜스코딩 작업은 위에서 설명한 단일 Event Function 최장 호출 시간을 초과하므로 ECS 작업으로 실행할 수 있습니다. 애플리케이션 로그와 작업 상태는 컨테이너 외부에 두십시오. 호출자가 Fargate 작업 중단을 어떻게 알지, 중간 결과를 어떻게 기록할지, 어떤 실패 작업을 재시도할 수 있을지 정하십시오.
 
-## 실무 작동 방식
+## 벤더의 제한된 재시도 예제를 조정하십시오
 
-사진 파이프라인은 다음과 같습니다.
-
-1. 모바일 앱이 미리 서명된 URL을 사용하여 S3에 사진을 업로드합니다.
-2. S3 이벤트가 썸네일을 생성하는 Lambda 함수를 호출합니다(테스트 후 메모리를 1,024MB로 설정).
-3. Step Functions Standard 워크플로가 실행됩니다. Amazon Rekognition으로 이미지를 스캔하고, Choice 상태로 결과에 따라 분기하며, DynamoDB에 메타데이터를 기록하고, SNS를 통해 사용자에게 알립니다. 각 태스크에는 지수 백오프를 적용한 재시도와 실패 핸들러로 라우팅하는 Catch가 있습니다.
-4. API Gateway(Cognito의 JWT 권한 부여자가 있는 HTTP API)가 DynamoDB를 읽는 Lambda 함수로부터 사진 목록을 노출합니다.
-5. 썸네일 함수의 예약된 동시성 200은 폭주로부터 데이터베이스와 다른 함수를 보호합니다.
-
-재시도가 포함된 상태 머신의 일부는 다음과 같습니다.
+AWS Step Functions 가이드에는 [MaxDelaySeconds 포함 Retry 예제](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html)와 [최적화된 Lambda 호출 예제](https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html)가 있습니다. 이 패턴들을 샘플 JSONPath 워크플로로 결합하십시오. 샘플 함수 이름과 업로드 워크플로는 예시입니다. 실제 워크플로에는 특정 Lambda 함수를 호출할 권한을 부여하고 배포 전에 함수 응답 계약을 검증하십시오.
 
 ```json
 {
@@ -80,45 +84,56 @@ AWS Transfer Family는 S3 또는 EFS가 지원하는 관리형 SFTP, FTPS 및 FT
     "ScanImage": {
       "Type": "Task",
       "Resource": "arn:aws:states:::lambda:invoke",
-      "Parameters": { "FunctionName": "scan-image", "Payload.$": "$" },
-      "Retry": [{ "ErrorEquals": ["States.TaskFailed"], "IntervalSeconds": 2, "MaxAttempts": 3, "BackoffRate": 2 }],
-      "Catch": [{ "ErrorEquals": ["States.ALL"], "Next": "NotifyFailure" }],
-      "Next": "SaveMetadata"
+      "Parameters": {
+        "FunctionName": "scan-image-training",
+        "Payload.$": "$"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "MaxDelaySeconds": 5
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.scanError",
+          "Next": "ProcessingFailed"
+        }
+      ],
+      "End": true
     },
-    "SaveMetadata": { "Type": "Succeed" },
-    "NotifyFailure": { "Type": "Fail" }
+    "ProcessingFailed": {
+      "Type": "Fail",
+      "Error": "ScanFailed"
+    }
   }
 }
 ```
 
-CLI에서 메모리와 제한 시간을 설정합니다.
+Lambda가 매 시도마다 호출을 제한하면 재시도 전 대기 시간은 2초, 4초, 5초입니다. 재시도 예산은 최초 호출 후 추가 3회 시도입니다. 재시도를 모두 소진하면 Catch 블록이 객체 형태 입력의 `scanError`에 오류 출력을 저장하고 `ProcessingFailed`로 제어를 넘깁니다. 함수 응답이 성공하면 이 샘플은 종료됩니다. 전체 시스템에서는 성공 결과를 스캔 처리 방향 결정 및 상태 설정 단계에 연결하십시오. 항상 검증에 실패하는 손상된 이미지는 일시적 스로틀링과 다른 사례입니다. 영구 실패에 재시도를 추가하면 작업은 복구되지 않고 시간만 소비됩니다.
+
+상태 머신을 만들지 않고 정의를 검사하려면 JSON을 `photo-scan.asl.json`으로 저장하고 [문서화된 검증 명령](https://docs.aws.amazon.com/cli/latest/reference/stepfunctions/validate-state-machine-definition.html)을 사용하십시오. 샌드박스에서 구성된 AWS CLI v2 자격 증명과 해당 리전을 사용하십시오.
 
 ```bash
-aws lambda update-function-configuration --function-name thumbnailer --memory-size 1024 --timeout 60
+aws stepfunctions validate-state-machine-definition --region eu-west-1 \
+  --type STANDARD --definition file://photo-scan.asl.json \
+  --severity WARNING
 ```
 
-## 흔한 실수
+결과와 진단 메시지를 점검하십시오. `OK` 결과에도 경고가 포함될 수 있습니다. 구문 검증 성공은 실행 역할, 실제 함수 또는 그 응답을 테스트하지 않습니다. 격리된 연습에서는 성공 결과와 제어된 일시 실패를 테스트하십시오. 하나의 업로드에 대한 중복 이벤트가 여러 레코드를 게시하지 않는지 확인하십시오. 재시도 시 완료된 작업을 식별할 수 있도록 각 단계에 동일한 업로드 ID를 전달하십시오.
 
-- **1시간 동안 실행되는 작업에 Lambda를 사용하는 실수.** 장시간 작업을 배정하기 전에 호출 방식의 제한 시간을 확인하십시오. 그 시간을 넘는 작업에는 Fargate나 Batch를 고려하십시오.
-- **Lambda가 데이터베이스로 과도하게 확장되도록 방치하는 실수.** 수천 개의 동시 연결이 RDS를 압도할 수 있습니다. RDS Proxy 또는 예약된 동시성을 사용하십시오.
-- **함수 내부에 상태를 저장하는 실수.** 환경은 임의로 재사용되거나 폐기됩니다. DynamoDB 또는 S3를 사용하십시오.
-- **직접 호출로 함수를 체이닝하는 실수.** Step Functions 또는 큐를 사용하십시오.
-- **API 키를 인증으로 취급하는 실수.** 권한 부여자를 사용하십시오.
-- **지연 시간에 민감한 경로에서 콜드 스타트를 무시하는 실수.** 프로비저닝된 동시성이나 다른 컴퓨팅 모델을 사용하십시오.
+알려진 학습 객체를 사용해 API가 업로드를 수락한 시각, 첫 번째 워크플로 작업이 시작된 시각 및 애플리케이션이 최종 상태를 표시한 시각을 기록하십시오. 실패 연습 중에는 입력 업로드 ID, 오류 이름 및 시도 타이밍을 유지하십시오. 이를 통해 운영자는 느린 백로그와 워크플로 시작 후 재시도 지연을 구분할 수 있습니다. 운영자가 작업을 다시 실행할 때는 ID를 재사용하고 완료된 썸네일이나 메타데이터 레코드를 인식할 수 있게 하십시오. 예를 들어 썸네일은 입력 객체 버전과 선택한 크기를 기반으로 키를 사용할 수 있습니다. 사용자가 교체 이미지를 업로드했을 때 재시도가 더 새로운 출력을 덮어쓰지 않는지 확인하십시오.
 
-## 시험 핵심 포인트
+이 샘플은 작업 수준에서 처리할 수 있는 오류를 포착합니다. `States.ALL`을 일반 대체 수단으로 쓰기 전에 문서화된 오류 일치 규칙을 검토하십시오. 최종 애플리케이션 상태를 쓰지 않고 종료되는 실행에 경보를 설정하십시오.
 
-- 서버리스가 적합한 시점과 컨테이너 또는 인스턴스가 더 적합한 시점을 판단합니다.
-- 메모리, 제한 시간 및 동시성으로 Lambda 크기를 산정하고 제한 사항을 파악합니다.
-- API Gateway 유형과 권한 부여 방법을 선택합니다.
-- Standard와 Express를 구분하여 오케스트레이션을 위한 Step Functions를 선택합니다.
-- 자체 실행 서버 대신 Transfer Family 및 기타 관리형 서비스를 사용합니다.
+## 비즈니스 프로세스에 맞춰 워크플로 유형을 선택하십시오
 
-## 요약
+Step Functions Standard는 내구성 있는 실행 기록을 제공하고 최대 1년 워크플로를 지원하며 검토 같은 활동을 대기할 수 있습니다. Standard 워크플로 실행은 exactly-once 의미 체계를 갖지만 구성된 재시도는 의도적으로 작업을 다시 호출할 수 있습니다. 반복 작업을 인식할 수 있는 외부 작업을 설계하십시오. Express 워크플로는 최대 5분 실행됩니다. 비동기 Express는 at-least-once 실행을, 동기 Express는 at-most-once 실행을 제공합니다. 워크플로 유형을 전환하기 전에 재시도, 로깅 및 통합 요구 사항을 별도로 점검하십시오. 최대 지속 시간, 통합 패턴 및 반복의 비즈니스 영향에 따라 워크플로 유형을 선택하십시오.
 
-- 서버리스 서비스는 자동으로 확장되고, 패치가 필요 없으며, 사용량에 따라 비용을 청구합니다.
-- Lambda는 짧은 이벤트 기반 코드를 실행합니다. 온디맨드 호출당 최대 30분, 최대 10,240MB, 동시성 제어를 지원합니다.
-- Fargate는 서버 없이 컨테이너를 실행하며 짧은 시간 제한이 없습니다.
-- API Gateway는 제한, 캐싱 및 권한 부여자와 함께 REST, HTTP 및 WebSocket API를 게시합니다.
-- Step Functions는 재시도 및 오류 처리를 통해 단계를 조정합니다.
-- 운영 부담을 줄이기 위해 목적에 맞는 관리형 서비스를 사용합니다.
+:::exam-lens 처리, 오케스트레이션 및 수락을 별도 요구 사항에 연결하십시오
+다운스트림 작업이 계속되는 동안 요청이 먼저 반환될 수 있습니다. Lambda 함수는 작업을 실행하고, Step Functions는 단계를 조율하며, 대기열은 작업을 완충합니다. Lambda 시간 제한을 맞출 수 없는 작업에는 해당 지속 시간을 지원하는 실행 환경이 필요합니다. 안정적인 재시도를 요구할 때는 반복이 이미 기록된 데이터에 어떤 영향을 주는지 확인하십시오.
+:::

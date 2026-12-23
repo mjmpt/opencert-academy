@@ -1,119 +1,101 @@
 ---
 id: saa-l-4.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.3]
 lang: ko
-title: "비용 최적화된 데이터베이스: 용량 모드, 서버리스 옵션, 예약 용량 및 적합한 엔진"
-summary: "적합한 엔진, DynamoDB 용량 모드, Aurora Serverless v2, 예약 인스턴스, 읽기 전용 복제본 및 캐싱을 선택하고 스토리지와 백업의 적정 크기를 조정하여 AWS 데이터베이스 비용을 절감하는 방법을 알아봅니다."
+title: "비용 최적화 데이터베이스: 용량 모드, serverless 옵션 및 약정"
+summary: "On-Demand 용량, serverless pause, cache, 가격 약정을 비교하기 전에 데이터베이스 사용률과 애플리케이션 지연을 측정합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html
+    title: "CloudWatch Database Insights"
+    checked: 2026-12-23
+    expect: ["database insights", "performance"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html
+    title: "DynamoDB on-demand capacity mode"
+    checked: 2026-12-23
+    expect: ["previous peak", "read request units"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+    title: "DynamoDB read/write capacity modes"
+    checked: 2026-12-23
+    expect: ["on-demand", "provisioned"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
+    title: "Using Time To Live in DynamoDB"
+    checked: 2026-12-23
+    expect: ["few days", "unix epoch time"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html
+    title: "Scaling to zero ACUs with automatic pause and resume for Aurora serverless"
+    checked: 2026-12-23
+    expect: ["rds proxy", "zero acus"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-clusters.html
+    title: "AWS CLI reference: describe-db-clusters"
+    checked: 2026-12-23
+    expect: ["serverlessv2scalingconfiguration", "secondsuntilautopause"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html
+    title: "Amazon Aurora storage"
+    checked: 2026-12-23
+    expect: ["i/o-optimized", "cluster volume"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
+    title: "AWS Savings Plans types"
+    checked: 2026-12-23
+    expect: ["database savings plans", "dynamodb"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief 데이터베이스 세 개에 비용이 들지만 하나만 계속 바쁩니다
+소프트웨어 회사는 RDS PostgreSQL 운영 데이터베이스, DynamoDB session table, Aurora 개발 cluster를 실행합니다. 월 평균을 보면 운영 CPU는 한가해 보이지만 재무 보고서에서 월말에 부하가 급증합니다. session table은 평일 피크 후 사용량이 낮은 시간이 길게 이어집니다. 개발자는 Aurora를 하루 몇 시간만 사용합니다. 티켓은 고객 timeout을 늘리거나 월 결산 능력을 잃지 않고 비용을 낮추도록 요구합니다.
+:::
 
-## 시나리오
+## 각 workload의 비용 원인을 비교합니다
 
-한 SaaS 스타트업이 세 개의 데이터베이스를 운영하고 있습니다. 대형 RDS for PostgreSQL 인스턴스가 기본 앱을 지원하며 CPU 평균은 20%이지만 월말 보고 시 급증합니다. 세션 데이터용 DynamoDB 테이블은 트래픽이 유럽 업무 시간대에만 높은데도 항상 피크 트래픽 기준으로 프로비저닝되어 있습니다. 그리고 개발용 Aurora 클러스터는 개발자가 하루 몇 시간만 사용하는데도 24시간 연중무휴로 실행됩니다. 창업자들은 제품 속도를 늦추지 않으면서 데이터베이스 청구서를 줄이기를 원합니다.
+compute, 요청, 스토리지, I/O, 데이터 이동, 보존된 backup을 살펴봅니다. 기본 데이터베이스를 줄여 절감될 것이라 보기 전에 추가 replica 또는 cache 비용을 포함합니다. 대표적인 활성 부하에서 보고 및 failover를 감당할 예산을 유지합니다. 예를 들어 월 평균 CPU가 20%인 데이터베이스도 중요한 보고 구간에 포화에 가깝거나 진짜 병목이 메모리 압력이라면 적정 크기일 수 있습니다. CloudWatch Database Insights와 애플리케이션 지표를 사용해 피크에 발생하는 작업을 파악합니다. 기본 데이터베이스를 더 크게 약정하기 전에 index된 query 또는 보고서 이동을 비교합니다.
 
-## 알아야 할 핵심 내용
-
-### 먼저 적합한 엔진 선택하기
-
-가장 저렴한 최적화는 워크로드에 맞는 데이터베이스를 사용하는 것입니다.
-
-| 요구 사항 | 적합한 선택 | 이유 |
+| Workload 동작 | 후보 | 비교할 내용 |
 |---|---|---|
-| 관계형, 트랜잭션, 조인 | Amazon RDS 또는 Aurora | 관리형 SQL 엔진 |
-| 모든 규모의 키-값 또는 문서 | Amazon DynamoDB | 서버리스, 요청당 또는 용량당 지불 |
-| 대규모 데이터셋 분석 | Amazon Redshift 또는 S3 기반 Athena | 열 지향 또는 제자리 쿼리 |
-| 핫 읽기 캐싱 | Amazon ElastiCache | 인메모리, 데이터베이스 부하 감소 |
-| 시계열, 그래프, 원장 | 목적별 전용 서비스 | 단일 엔진에 억지로 맞추는 것을 방지 |
+| 예측 가능하고 지속적인 리소스 사용의 transaction workload | 적정 크기로 조정한 provisioned RDS 또는 Aurora와 적격 가격 옵션 | 보고 피크 이후의 CPU, waits, 스토리지 I/O, 사용률 |
+| DynamoDB table의 불확실하거나 간헐적인 읽기 및 쓰기 | On-demand capacity | 실제 요청 구성 비용, 이전 peak, 측정한 throttling |
+| 매일 peak가 있는 예측 가능한 DynamoDB 기준선 | Auto Scaling 또는 적절한 일정이 있는 provisioned capacity | provisioned 및 사용 units, peak 시작 후 첫 몇 분의 capacity |
+| 몇 시간 동안 유휴 상태인 개발 cluster | 지원되는 Aurora Serverless v2 pause 및 resume | 실제 capacity, 유휴 구간, 재연결 latency |
+| 바쁜 primary에서 반복되는 오래된 데이터 허용 읽기 | 측정 기반 cache 테스트 | 추가 cache 비용, latency, hit rate, cold start 영향 |
 
-프로덕션 OLTP 데이터베이스에서 분석을 실행하면 과도하게 큰 인스턴스를 사용하게 되는 경우가 많습니다. 보고 작업을 읽기 전용 복제본이나 분석 서비스로 옮기면 기본 인스턴스를 축소할 수 있습니다.
+일부 보고서는 보고서와 cutoff가 비동기 업데이트를 허용한다면 replica에서 실행할 수 있습니다. 다른 작업은 warehouse 또는 선별된 S3 export 같은 별도 분석 경로로 옮길 수 있습니다. 월말 연습에서 동일한 보고서 합계와 애플리케이션 응답 시간을 모두 확인합니다. reader는 compute와 기타 비용을 더할 수 있으므로 기존 구성과 총 지출을 비교합니다. Aurora cluster에서는 같은 workload에 대해 Aurora Standard I/O 비용과 Aurora I/O-Optimized의 전체 인스턴스 및 스토리지 비용을 비교합니다.
 
-### DynamoDB 용량 모드
+## 요청 이력으로 session 용량을 산정합니다
 
-- **온디맨드(On-demand)**: 읽기 및 쓰기 요청당 지불하며 용량 계획이 필요 없습니다. 예측 불가능하거나 스파이크성이거나 새로운 워크로드에 적합합니다.
-- **프로비저닝(Provisioned)**: 읽기 및 쓰기 용량 단위를 설정하고 **Auto Scaling**을 사용하여 목표 사용률을 따릅니다. 예측 가능하고 안정적인 트래픽에 더 저렴합니다. **예약 용량(Reserved capacity)**은 약정된 프로비저닝 처리량에 추가 할인을 제공합니다.
-- 테이블 클래스: **Standard** 및 **Standard-Infrequent Access**(읽기보다 저장 위주인 테이블의 스토리지 비용 절감).
-- **TTL**은 만료된 항목을 쓰기 비용 없이 자동으로 삭제하므로 세션 데이터에 적합합니다.
+DynamoDB On-Demand capacity는 read 및 write request unit을 기준으로 청구됩니다. 실제 table class, item 크기, 리전 배치의 현재 적격성과 가격을 확인합니다. session item이 커지거나 index가 write를 추가하면 같은 event rate에서도 요청 unit 소비가 달라질 수 있습니다. provisioned 모드는 설정된 처리량 용량에 과금합니다. Auto Scaling은 목표 사용량을 따라갈 수 있지만 매일 같은 시각에 시작하는 burst를 즉시 알지는 못합니다. 트래픽 이력으로 필요한 용량 window를 설계하고 실제 throttling 및 latency와 비교합니다. On-demand는 트래픽에 맞춰 확장되지만 scaling 동작과 서비스 한계는 여전히 고려해야 합니다.
 
-### 관계형 옵션
+만료될 수 있는 세션에는 DynamoDB Time To Live (TTL)를 활성화합니다. 만료 시간은 Unix epoch 초를 담은 DynamoDB Number로 저장합니다. 만료 시점과 실제 삭제 시점은 별개입니다. TTL 삭제는 며칠 안에 일어날 수 있으므로 읽을 때 애플리케이션이 세션 만료 여부를 적용해야 합니다. 정리가 완료될 때까지 유지되는 스토리지를 추정합니다. 테이블이 다른 리전에 복제되면 선택한 global table 모드의 TTL 지원 및 비용, 복제된 삭제 비용을 확인합니다.
 
-- CloudWatch와 Database Insights를 사용하여 인스턴스의 **적정 크기 조정(Right-size)**을 수행합니다.
-- RDS 및 Aurora용 **Reserved Instances**는 1년 또는 3년의 안정적 사용에 대해 할인을 제공합니다.
-- **Aurora Serverless v2**는 최소값과 최대값 사이에서 세분화된 Aurora 용량 단위(ACU)로 용량을 확장하므로 사용한 만큼만 지불합니다. 가변적 워크로드와 개발 워크로드에 유용합니다.
-- **읽기 전용 복제본(Read replicas)**은 읽기 트래픽을 오프로드하여 기본 인스턴스를 더 작게 유지할 수 있게 해 줍니다. 복제본에도 비용이 들므로 실제 읽기 부하가 있을 때 추가합니다.
-- **스토리지**: 적합한 경우 RDS용 gp3 스토리지를 사용하고, 더 이상 필요하지 않은 수동 스냅샷을 삭제하며, 자동 백업 보존 기간을 정책이 요구하는 수준으로 설정합니다.
-- 사용하지 않을 때는 비프로덕션 RDS 인스턴스를 **중지**합니다(일정 기간 후 자동으로 다시 시작되므로 중지 일정을 예약하십시오).
+## 개발 cluster의 pause 구성을 확인합니다
 
-### 캐싱
+AWS는 지원되는 engine 구성에서 [Aurora를 zero ACU로 확장](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html)하는 기능을 문서화합니다. workload가 resume 시간을 허용하는 적격 cluster는 최소값을 0으로 설정합니다. 최소 capacity 0.5 ACU는 0이 아닌 하한을 유지합니다. 연결된 RDS Proxy가 열린 연결을 유지하는 경우 등 일부 연결이나 구성은 자동 pause를 막습니다. 개발 용도로 쓰인다는 이유만으로 compute가 멈춘다고 가정하지 말고 실제 cluster 설정과 관측 활동을 확인합니다.
 
-**ElastiCache**(Redis OSS, Valkey 또는 Memcached)는 빈번한 읽기를 메모리에 저장합니다. 캐시는 데이터베이스 인스턴스 크기와 읽기 전용 복제본 수를 줄이고 지연 시간을 개선할 수 있습니다. **DynamoDB Accelerator (DAX)**는 DynamoDB 읽기를 캐시합니다. 캐싱은 비용과 복잡성을 추가하므로 읽기 패턴이 반복될 때 사용합니다.
+[AWS CLI describe-db-clusters 참조](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-clusters.html)는 이 값을 `ServerlessV2ScalingConfiguration` 아래에 문서화합니다. 이 읽기 전용 예제는 이미 있는 training cluster를 가정합니다. 예시 cluster 이름과 리전을 sandbox 값으로 바꿉니다.
 
-## 실무 작동 방식
-
-스타트업의 계획입니다.
-
-```text
-기본 RDS PostgreSQL (db.r6g.4xlarge, CPU 20%):
-  - Database Insights: 월말 보고서가 스파이크 유발
-  - 보고용 읽기 전용 복제본 1개 추가. BI 도구가 이를 가리키도록 설정
-  - 테스트 후 기본 인스턴스를 db.r6g.2xlarge로 적정 크기 조정. 기본 인스턴스용 1년 RI 구매
-DynamoDB 세션 테이블 (24시간 피크 기준 프로비저닝):
-  - Auto Scaling이 적용된 프로비저닝(목표 70%) 또는 트래픽이 불규칙한 경우 온디맨드로 전환
-  - 오래된 세션이 무료로 삭제되도록 expires_at에 TTL 활성화
-개발용 Aurora 클러스터:
-  - 최소 0.5 ACU, 최대 8 ACU의 Aurora Serverless v2로 변환
-  - 지원되는 경우 업무 시간 외 예약 스케일링 또는 중지
-핫 제품 카탈로그 읽기:
-  - 카탈로그 API용으로 RDS 앞단에 ElastiCache 배치. 85% 캐시 적중률 측정
+```bash
+aws rds describe-db-clusters --region eu-west-1 \
+  --db-cluster-identifier dev-training \
+  --query 'DBClusters[0].{Cluster:DBClusterIdentifier,Minimum:ServerlessV2ScalingConfiguration.MinCapacity,Maximum:ServerlessV2ScalingConfiguration.MaxCapacity,PauseAfterSeconds:ServerlessV2ScalingConfiguration.SecondsUntilAutoPause}' \
+  --output json
 ```
 
-CLI로 DynamoDB TTL을 활성화하는 명령입니다.
+지원되는 최소값 0과 idle interval을 설정했다면 실제로 instance가 언제 pause되는지 테스트합니다. Database Insights 및 cluster capacity 지표를 확인하고 첫 연결부터 resume 후 성공한 query까지의 시간을 기록합니다. 비교에는 storage, backup, 기타 지속 비용도 포함합니다. probe가 매분 재연결하면 원래 유휴 상태여야 할 개발 데이터베이스의 동작을 바꿀 수 있습니다. 유휴 compute가 얼마나 절감되는지 판단하기 전에 운영과 유사한 연결 패턴으로 테스트합니다.
 
-```text
-aws dynamodb update-time-to-live --table-name Sessions \
-  --time-to-live-specification "Enabled=true, AttributeName=expires_at"
-```
+## workload가 안정된 뒤 약정을 검토합니다
 
-### 변경 전후 측정
+Reserved DB Instances는 약관에 따라 일치하는 적격 RDS 사용량에 청구 할인 혜택을 제공합니다. AWS는 나열된 데이터베이스 서비스와 현재 instance generation의 적격 사용량에 Database Savings Plans도 제공합니다. 조직의 계획된 변경과 플랜 할인 coverage 및 적격 사용량을 비교합니다. 약정으로 데이터베이스 청구서의 다른 항목까지 사라지는 것은 아닙니다. 현재 사용량의 eligibility를 확인하고 object storage, snapshot, transfer 비용을 약정 기준선에 넣지 않습니다. 예측과 가정을 승인 기록에 보관합니다.
 
-변경 전 각 데이터베이스의 기준 지표(CPU, 읽기 및 쓰기 IOPS, 소비된 용량, 캐시 적중률)와 월간 비용을 기록합니다. 각 단계 후 둘 다 비교합니다. 비용은 절감되지만 고객의 지연 시간이 늘어나는 데이터베이스 변경은 성공이 아니므로 청구서와 함께 애플리케이션 응답 시간도 확인하십시오.
+pilot 이후 월말 query 응답, 최종 사용자 latency, DynamoDB 소비, 개발 capacity를 검토합니다. 동일한 workload 및 보존 기간 기준으로 비용을 비교합니다. 한 line item은 저렴해져도 다른 서비스로 처리를 넘겨 더 많은 비용이 들 수 있습니다. 절감으로 표시하기 전에 cache, 데이터 전송, 분석 scan, 보존 snapshot까지 포함합니다. 계획이 유지되는 backup에서 복구할 수 있는 능력을 보존하는지 확인합니다.
 
-### 데이터 전송 및 백업
+:::exam-lens 사용하지 않는 리소스를 찾아 지출을 줄입니다
+측정된 요청 수요를 기준으로 DynamoDB capacity mode를 선택합니다. workload와 cluster가 지원하는 경우 Aurora Serverless v2 scaling 및 pause를 사용합니다. 실제 query 패턴에 저렴한 읽기와 replica를 맞춥니다. 필요한 capacity를 확인한 뒤 가격 약정을 마지막 단계로 둡니다.
+:::
 
-데이터베이스 비용에는 인스턴스 외의 항목도 포함됩니다. 교차 AZ 복제, 교차 리전 읽기 전용 복제본, 다른 리전으로의 스냅샷 복사 및 클라이언트로의 데이터 전송 모두 요금이 추가됩니다. 재해 복구나 지연 시간 요구가 없는 한 읽기 전용 복제본을 동일 리전에 유지하고, 백업 보존 기간은 "가능한 한 길게"가 아니라 복구 목표에 따라 설정하십시오.
+## 유지보수 창과 복구 연습 비용을 포함합니다
 
-### 스토리지, I/O 및 라이선스
+다음 달 데이터베이스 비용을 비교하기 전에 각 training cluster를 workload별로 tag하고 replay, snapshot restore, schema migration, replica 테스트가 포함된 청구 기간을 기록합니다. cluster는 평범한 야간보다 검증 중 훨씬 많은 read를 처리할 수 있습니다. 월 비용을 예측할 때 해당 활동과 정상 트래픽 패턴을 함께 계산합니다. 예상 사용자 증가에 따른 별도 추정도 유지합니다.
 
-데이터베이스 비용은 스토리지와 I/O에서도 발생합니다. **Aurora**는 두 가지 스토리지 구성을 제공합니다. I/O 요청당 요금을 부과하는 Aurora Standard와 인스턴스 및 스토리지 가격이 높은 대신 요청당 I/O 요금을 제거하는 **Aurora I/O-Optimized**입니다. I/O 집약적인 워크로드는 I/O-Optimized로 비용을 절감하는 경우가 많습니다. RDS의 경우 측정된 IOPS에 따라 스토리지 유형을 선택하고 사용하지 않는 IOPS를 프로비저닝하지 마십시오. 상용 엔진은 라이선스 비용을 추가합니다. **라이선스 포함(license-included)** 요금은 라이선스를 포함하며, **기존 라이선스 보유(bring your own license, BYOL)** 방식은 기존 라이선스를 사용합니다. 적합한 워크로드를 상용 엔진에서 PostgreSQL이나 MySQL 같은 오픈 소스 엔진 또는 Aurora로 이전하면 라이선스 비용을 완전히 없앨 수 있지만 마이그레이션 노력을 고려해야 합니다.
-
-### 오래된 데이터 아카이빙
-
-거의 쿼리되지 않는 오래된 행은 활성 데이터베이스에서 꺼내 S3로 내보낸 뒤 Athena로 쿼리하는 등 더 저렴한 스토리지로 옮길 수 있습니다. 이렇게 하면 기본 데이터베이스가 더 작아져 인스턴스, 스토리지 및 백업 비용이 낮아지고 현재 데이터에 대한 성능도 향상되는 경우가 많습니다.
-
-### 소유권 및 검토
-
-각 데이터베이스에 소유자를 지정하고 분기마다 함께 비용과 사용률을 검토합니다. 예약 인스턴스 적용 범위, 미사용 읽기 전용 복제본, 백업 보존 기간, 수동 스냅샷 및 스토리지 증가를 확인합니다. 대부분의 낭비는 단기 프로젝트를 위해 생성한 후 아무도 제거하지 않은 리소스에서 발생하므로 가능하면 데이터베이스에 프로젝트 및 만료일 태그를 지정하십시오.
-
-각 검토의 결정 사항을 소유자의 비용 보고서에 기록합니다.
-
-## 흔한 실수
-
-- Auto Scaling이나 온디맨드 대신 **24시간 피크 기준으로 DynamoDB 프로비저닝**.
-- **기본 인스턴스에서 보고서 실행**으로 과도하게 큰 인스턴스 사용 강제.
-- **적정 크기 조정 전에 RI 구매.**
-- **거의 사용되지 않는 읽기 전용 복제본 추가.**
-- **개발 데이터베이스를 항상 실행 상태로 유지.**
-- 자연스럽게 만료되는 데이터에 대해 **TTL 무시**.
-
-## 시험 핵심 포인트
-
-- 워크로드에 대해 비용을 최소화하는 데이터베이스 엔진과 용량 모드를 선택합니다.
-- DynamoDB 온디맨드, Auto Scaling이 적용된 프로비저닝, 예약 용량을 비교합니다.
-- Aurora Serverless v2, RDS RI, 읽기 전용 복제본 및 적정 크기 조정을 사용합니다.
-- 데이터베이스 비용을 절감하는 경우 ElastiCache 또는 DAX를 통한 캐싱을 적용합니다.
-
-## 요약
-
-- 인스턴스를 최적화하기 전에 적합한 엔진을 먼저 선택합니다.
-- DynamoDB 온디맨드는 스파이크성 트래픽에, Auto Scaling이 적용된 프로비저닝은 안정적 트래픽에 적합합니다.
-- Aurora Serverless v2는 가변적 워크로드와 개발 워크로드에 적합합니다.
-- 읽기 전용 복제본과 캐시를 사용하면 기본 인스턴스를 더 작게 유지할 수 있습니다.
-- TTL, 백업 보존 기간 및 예약 중지를 사용하여 낭비를 제거합니다.
+개발 cluster에서 유휴 시간 이후 첫 연결 시도부터 성공 query까지 걸리는 시간을 측정합니다. 애플리케이션 응답 시간에는 별도 승인 기준을 설정합니다. pause는 compute 소비를 줄이면서 재시도로 첫 요청을 늦출 수 있습니다. 개발자 workflow가 그 지연을 허용한다면 해당 환경에 구성을 유지하고 유휴 구간이 계속 발생하는지 주기적으로 확인합니다.

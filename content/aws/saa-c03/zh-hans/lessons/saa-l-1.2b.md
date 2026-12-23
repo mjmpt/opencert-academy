@@ -1,119 +1,94 @@
 ---
 id: saa-l-1.2b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
 lang: zh-hans
-title: "在边缘保护应用程序：WAF、Shield、CloudFront、Cognito 与 API 安全"
-summary: "使用 AWS WAF、AWS Shield、CloudFront、Amazon Cognito 和 API Gateway 授权方保护公共应用程序免受 DDoS 和 Web 攻击并控制用户访问。"
+title: "边缘应用保护: AWS WAF、Shield、CloudFront 与 API 授权"
+summary: "选择合适的边缘控制，验证分阶段 AWS WAF 发布，并保持应用授权与调用方权限绑定。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html
+    title: "Testing and tuning AWS WAF protections"
+    checked: 2026-12-23
+    expect: ["count mode", "web acl"]
+  - url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html
+    title: "Using rate-based rule statements in AWS WAF"
+    checked: 2026-12-23
+    expect: ["evaluation window", "aggregate"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/wafv2/get-web-acl.html
+    title: "AWS CLI reference: wafv2 get-web-acl"
+    checked: 2026-12-23
+    expect: ["cloudfront", "us-east-1", "webacl"]
+  - url: https://aws.amazon.com/shield/faqs/
+    title: "AWS Shield frequently asked questions"
+    checked: 2026-12-23
+    expect: ["shield standard", "shield advanced"]
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html
+    title: "Control access to HTTP APIs with JWT authorizers"
+    checked: 2026-12-23
+    expect: ["issuer", "audience", "scope"]
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html
+    title: "Restrict access to an Application Load Balancer"
+    checked: 2026-12-23
+    expect: ["cloudfront", "origin"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 结账保护变更阻止了合法客户
+一家票务公司在下次售票前添加了 AWS WAF 规则组。预发布测试标记了一条合法的结账请求。公有 CloudFront 入口应继续路由有效请求，而私有订单详情必须仅对正确的已登录客户开放。变更工单需要分别为过滤、源站路径和客户授权提供证据。
+:::
 
-一家在线票务销售商开放了一场热门演唱会的售票通道。在上一次开售期间，机器人程序猛烈冲击登录页面，搜索接口遭到 SQL 注入尝试，同时一场大流量攻击短暂拖慢了网站响应。此外，移动应用程序还将用户密码存储在自己的数据库中，安全团队希望停止这种做法。您需要保护应用边缘，并将用户登录迁移到托管服务。
+## 决定由哪个控制处理哪类请求
 
-## 核心知识
-
-### AWS 外部的威胁向量
-
-考试指南列举了 DDoS 和 SQL 注入等威胁。它们对应 OSI 模型的不同层级，而 AWS 为每一层都提供了相应服务。
-
-| 威胁 | 层级 | 常见防御方案 |
+| 需求 | 服务或控制 | 验证 |
 |---|---|---|
-| SYN 洪水、UDP 反射、大流量 DDoS | 3 和 4 | AWS Shield、CloudFront、Route 53、Global Accelerator |
-| HTTP 洪水、机器人流量 | 7 | AWS WAF 基于速率的规则、Bot Control、CloudFront |
-| SQL 注入、跨站脚本（XSS） | 7 | AWS WAF 托管规则组 |
-| 凭据填充、账户接管 | 7 | WAF 账户接管防护、Cognito、MFA |
-| 源站暴露 | 网络层 | 将源站访问限制为仅来自 CloudFront、安全组、私有子网 |
+| 检查 HTTP 请求并应用策略 | AWS WAF 保护包，也称为 web ACL | 观察到的规则、范围、优先级、操作及预期的关联资源 |
+| 缓解分布式拒绝服务事件 | AWS Shield | 受保护端点的覆盖范围以及所选的任何 Advanced 保护范围 |
+| 缓存可复用内容并路由源站请求 | CloudFront | 行为、源站访问限制和客户端响应 |
+| 验证用户身份并签发应用令牌 | Amazon Cognito user pool 或其他兼容身份提供商 | 登录、签发者、受众和预期的令牌范围 |
+| 针对特定订单执行调用方权限 | API Gateway 授权方与应用授权 | 受保护操作的正面与负面测试 |
 
-### AWS Shield
+AWS WAF 评估发送到所关联受支持资源的 Web 请求。保护包可以包含 AWS Managed Rules、自定义规则和基于速率的规则。规则优先级和操作会影响结果。如果团队同时拥有 CloudFront 分配和单独的区域端点，请确认哪个资源关联到了预期的保护包。测试实际请求路径。CloudFront 源站访问限制和边缘 WAF 规则属于不同控制。请配置源站以仅接受预期连接路径，并在发布过程中予以验证。对于 ALB 源站，请使用适合该架构的 AWS 文档化源站限制，而不要假设客户端总是使用 CloudFront 地址。
 
-**Shield Standard** 会自动为所有 AWS 客户启用且无需额外费用，可防御常见的网络层和传输层（第 3 层和第 4 层）攻击。**Shield Advanced** 是付费订阅服务，可为特定资源（CloudFront 分配、Route 53 托管区域、Global Accelerator 加速器、Elastic Load Balancer、弹性 IP 地址）增加防护，提供更大规模攻击的检测与缓解、Shield Response Team 专家支持、因攻击导致扩展产生费用的成本保护以及近实时攻击可见性。在考试中，提及“包含的基础防护”时默认选 Shield Standard；当题目提到响应团队、成本保护或高级攻击诊断时，应选 Shield Advanced。
+AWS Shield Standard 为受支持的 AWS 服务提供自动基线保护。AWS Shield Advanced 在正确配置时满足受覆盖资源的额外 DDoS 保护需求。在依赖任何特定保护或响应能力之前，请核实服务条件和实际受保护资产。分布式流量型事件与配置错误的 API 授权规则需要不同的证据与负责人。
 
-### AWS WAF
+## 分阶段引入过滤
 
-AWS WAF 是一种用于检查 HTTP 和 HTTPS 请求的 Web 应用程序防火墙。您将 **Web ACL** 附加到受支持的资源：CloudFront 分配、Application Load Balancer、API Gateway REST API、AppSync API、Cognito 用户池或 App Runner 服务。Web ACL 包含规则和规则组，每条规则对应一种操作：Allow、Block、Count 或 CAPTCHA/Challenge。规则类型包括：
+先使用代表结账、登录、目录搜索和预期合作伙伴请求的常规有效预发布流量。参考 [AWS WAF 测试指南](https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html)，在强制执行之前先以计数（count）模式检查新规则。理解预发布行为后，请纳入 AWS 推荐的生产发布审查。count 模式会显示匹配情况但不触发该规则的阻止操作。另一条终止规则仍可能决定该请求。在启用阻止操作前，请审查匹配数、状态码、延迟以及变更的精确影响。
 
-- **托管规则组**：由 AWS 提供（核心规则集、SQL 数据库、已知恶意输入、IP 信誉列表）或来自 Marketplace 卖家。这是快速防御 SQL 注入和跨站脚本的方法。
-- **基于速率的规则**：统计时间窗口内来自同一 IP（或其他聚合键）的请求数，超过阈值即予以拦截。它们可以阻断简单的 HTTP 洪水和暴力破解。
-- **自定义规则**：根据 IP 集、地理位置、标头、正文、查询字符串和正则表达式进行匹配。
+基于速率的规则根据配置的标准、评估窗口、请求限制和操作来聚合请求。确定聚合对该站点代表什么。例如，许多真实客户可能共享企业互联网地址，因此在单个浏览器测试中看似合理的仅按地址阈值可能会误伤企业客户。根据已批准样本统计典型购买窗口的请求数，检查是否会超过拟议阈值。选择满足部署需求的保护组合并记录原因。
 
-WAF 用于 ALB、API Gateway 等服务时属于区域级资源，用于保护 CloudFront 时属于全局资源。新规则应先以 Count 模式运行，观察日志后再切换为 Block 模式。
+保留受控回滚至上一个已批准规则集的能力，并核实回滚后仍应生效的现有规则。仅检查预期状态码的测试可能会漏掉源站返回的重定向或失败。记录响应来自边缘控制、API 授权方还是业务服务。将客户侧结果与其对应的可观测性信号进行比对。
 
-### 将 CloudFront 用作安全层
+## 使用文档化的 AWS CLI 检查分阶段配置
 
-通过 Amazon CloudFront 分发流量可以隐藏源站并在边缘吸收大流量攻击。在查看器与 CloudFront 之间以及 CloudFront 与源站之间均应使用 HTTPS。对于 S3 源站，请使用**源访问控制（OAC）**，使存储桶仅接受来自该分配的请求，从而保持存储桶本身私有。对于 ALB 等自定义源站，可添加供源站校验的秘密标头，或将 ALB 安全组限制为仅允许 CloudFront 托管前缀列表。签名 URL 和签名 Cookie 可限制对付费或私有内容的访问。地理限制可阻止或允许特定国家或地区。
+[AWS CLI get-web-acl 参考](https://docs.aws.amazon.com/cli/latest/reference/wafv2/get-web-acl.html)使用名称、ID、范围和区域来定位 WAF 保护包。对于 CloudFront 范围的保护包，请在 CLI 调用中使用 `CLOUDFRONT` 和 `us-east-1`。对于区域关联，请使用其区域和 `REGIONAL`。此只读版本假设已存在培训保护包，请替换示例名称和 ID。
 
-### Amazon Cognito
-
-Cognito 用于管理您应用程序客户的登录。它由两部分组成：
-
-- **用户池（User pools）**是用户目录。它们处理注册、登录、密码策略、MFA、账户恢复、社交及 SAML 或 OIDC 联合身份认证，并颁发 JSON Web 令牌（ID 令牌、访问令牌和刷新令牌）。
-- **身份池（Identity pools）**将来自用户池、社交提供商或其他身份提供商的令牌兑换为临时 AWS 凭证，使移动应用能够以受限权限直接调用 S3 或 DynamoDB。身份池还支持权限受限的未认证访客。
-
-API Gateway REST API 可以使用 **Cognito 授权方**，无需编写代码即可验证用户池令牌。**Lambda 授权方**则针对来自其他系统的令牌运行自定义逻辑。IAM 授权（SigV4）适合服务间调用。API 密钥和使用计划用于计量和限流，并不是身份验证机制。
-
-### 其他应用防护服务
-
-使用 **AWS Firewall Manager** 在整个组织的所有账户中统一部署 WAF、Shield Advanced 和安全组策略。**AWS Network Firewall** 在 VPC 内部提供有状态检查和域名过滤。**ACM** 提供 TLS 证书。**Amazon Route 53** 具备抵御 DNS 层攻击的能力，并支持指向受保护端点的别名记录。
-
-## 实践运作方式
-
-加固该票务网站的步骤：
-
-1. 在 ALB 前部署 CloudFront 分配，并将 DNS（别名记录）指向该分配。
-2. 使 ALB 仅能通过 CloudFront 访问：在其安全组中仅允许 CloudFront 托管前缀列表，并添加自定义标头检查。
-3. 创建附加到该分配的全局 Web ACL，并加入 AWS 托管核心规则集、SQL 数据库规则组和 IP 信誉列表。
-4. 添加一条基于速率的规则，将每个 IP 在五分钟内对 `/login` 路径的请求限制为 500 次。先设为 Count 模式并审查采样请求。
-5. 启用 WAF 日志记录，将日志发送到 Amazon Data Firehose 或 S3 并审查被拦截的请求。
-6. 将登录迁移到启用了 MFA 的 Cognito 用户池，并在 API Gateway 路由上添加 Cognito 授权方。
-7. 如果业务需要响应团队和成本保护，为关键资源订阅 Shield Advanced。
-
-WAFv2 JSON 中基于速率的规则片段示例：
-
-```json
-{
-  "Name": "LoginRateLimit",
-  "Priority": 1,
-  "Action": { "Block": {} },
-  "Statement": {
-    "RateBasedStatement": {
-      "Limit": 500,
-      "AggregateKeyType": "IP",
-      "ScopeDownStatement": {
-        "ByteMatchStatement": {
-          "SearchString": "/login",
-          "FieldToMatch": { "UriPath": {} },
-          "TextTransformations": [{ "Priority": 0, "Type": "NONE" }],
-          "PositionalConstraint": "STARTS_WITH"
-        }
-      }
-    }
-  },
-  "VisibilityConfig": { "SampledRequestsEnabled": true, "CloudWatchMetricsEnabled": true, "MetricName": "LoginRateLimit" }
-}
+```bash
+aws wafv2 get-web-acl --scope CLOUDFRONT --region us-east-1 \
+  --name checkout-training --id 11111111-2222-4333-8444-555555555555 \
+  --query 'WebACL.{Name:Name,DefaultAction:DefaultAction,Rules:Rules[].{Name:Name,Priority:Priority,Action:Action,Override:OverrideAction}}' \
+  --output json
 ```
 
-## 常见误区
+记录目标规则使用的是 count 操作还是强制操作。检查托管规则组时，请在完整配置中同时检查组覆盖和单个规则操作覆盖。上述投影显示组级设置。确认是哪个分配或区域资源使用所检查的保护包。如果保护包正确但目标关联指向了另一个保护包，则预期发布阶段在受测路径上并未生效。使用 WAF 指标与受保护服务的匹配时间戳来比对变更。
 
-- **指望安全组阻止 SQL 注入。** 安全组工作在第 3 层和第 4 层。请使用 WAF 检查应用层负载。
-- **让源站保持公开可访问。** 如果攻击者找到 ALB 或存储桶地址，就能绕过 CloudFront 和 WAF。务必锁定源站。
-- **未经过测试就直接拦截。** 在 Block 模式下启用新规则可能会误伤合法用户。请先以 Count 模式运行。
-- **混淆用户池与身份池。** 用户池负责身份验证，身份池负责授予临时 AWS 凭证。
-- **把 API 密钥当作安全认证。** 它们仅用于识别客户端以便限流。访问控制请使用授权方。
-- **忽略 Web ACL 的区域规则。** 用于 CloudFront 的 Web ACL 必须在全局范围创建，而用于 ALB 的 ACL 必须与 ALB 位于同一区域。
+## 将客户授权与请求过滤分开处理
 
-## 考试重点
+对于 API Gateway HTTP API，JWT 授权方可以检查身份提供商的签发者、受众和相关令牌声明。在适用处为受保护路由配置所需的授权范围。对于订单详情 API，即使客户已正确通过身份验证，也只能读取自己的订单。应用必须执行这一针对特定资源的所有权决策。请测试有效客户读取自己的合成订单、已登录测试客户请求不属于自己的订单，以及缺少必需身份验证的请求。保存测试结果时不要记录令牌或敏感订单数据。
 
-- 将特定威胁（DDoS、注入攻击、机器人）与 Shield、WAF、CloudFront 或速率限制相匹配。
-- 区分 Shield Standard 与 Shield Advanced。
-- 选择 Cognito 用户池处理登录，选择身份池获取临时 AWS 凭证。
-- 为用户、自定义令牌和服务间调用选择正确的 API 授权方式。
-- 使用 OAC 或前缀列表保护源站，确保边缘防护无法被绕过。
+明确区分结账、目录和受保护账户行为。在合适处缓存带版本的公有资源，并将私有响应配置为避免共享特定客户的数据。当涉及缓存行为和源站请求选项时，测试预期的授权状态是否能到达应用。正面测试是在更新后的控制下执行真实的合成购买和账户查看。负面测试用于确认范围外的测试身份无法查看数据。在启用阻止规则之前和下次配置调整之后，都在受控发布演练中执行这两项测试。
 
-## 总结
+:::exam-lens 选择作出所需决策的控制
+WAF 过滤 Web 请求，Shield 处理 DDoS 保护，CloudFront 负责边缘和源站路径。令牌授权方检查对 API 路由的访问权限，而应用仍需决定已认证客户可访问哪些记录。
+:::
 
-- Shield Standard 自动启用；Shield Advanced 增加响应团队、成本保护和更丰富的检测能力。
-- WAF 通过 Web ACL 上的托管规则、基于速率的规则和自定义规则在第 7 层进行过滤。
-- CloudFront 吸收流量并隐藏源站，OAC 使 S3 保持私有。
-- Cognito 用户池处理客户登录，身份池提供临时 AWS 凭证。
-- API Gateway 提供 Cognito、Lambda 和 IAM 授权方。
-- Firewall Manager 可在整个组织范围内统一应用防护策略。
+## 选择提升阈值与回滚触发条件
+
+引入新 WAF 规则前，先记录每条路由的允许请求数、响应状态和 WAF 匹配数。在观察与强制阶段保持相同的区域或 CloudFront 范围。分别在繁忙时段和安静时段审查匹配项。纳入浏览器结账请求和使用已批准客户端的服务间请求。即使整体错误率保持平稳，订单确认路径上的误报仍可能构成严重业务事件。
+
+向变更所有者提供简短检查清单。确认规则名称和优先级，在落实敏感数据处理的前提下审查抽样请求，记录发布时间，并确定谁能恢复经审查的 count 行为。提升后，将 WAF 计数与边缘响应和应用日志进行对比。如果有效请求开始失败，先确定是哪一层拒绝了它。在培训环境中复现后收窄规则范围，并重复允许请求测试后再重新提升。

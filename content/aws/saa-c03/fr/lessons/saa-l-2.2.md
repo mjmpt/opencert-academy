@@ -1,105 +1,113 @@
 ---
 id: saa-l-2.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
 lang: fr
-title: "Fondamentaux de la haute disponibilité : Régions, zones de disponibilité, Route 53 et suppression des points de défaillance uniques"
-summary: "Concevez des architectures qui résistent aux pannes de composants et de zones de disponibilité grâce au multi-AZ, à l'équilibrage de charge, aux contrôles d'intégrité et au routage Route 53."
+title: "Bases de la haute disponibilité : Régions, zones de disponibilité, Route 53 et suppression des points de défaillance uniques"
+summary: "Concevez des architectures résistant aux pannes de composants et de zones de disponibilité avec plusieurs AZ, équilibrage de charge, contrôles de santé et routage Route 53."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html
+    title: "REL10-BP01 Deploy the workload to multiple locations"
+    checked: 2026-12-23
+    expect: ["availability zones", "multiple locations"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+    title: "Health checks for Application Load Balancer target groups"
+    checked: 2026-12-23
+    expect: ["fails open", "target.responsecodemismatch"]
+  - url: https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html
+    title: "Route 53 AliasTarget API reference"
+    checked: 2026-12-23
+    expect: ["evaluatetargethealth", "target groups"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+    title: "Choosing a routing policy"
+    checked: 2026-12-23
+    expect: ["latency", "weighted", "geolocation"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html
+    title: "How Amazon Route 53 chooses records when health checking is configured"
+    checked: 2026-12-23
+    expect: ["evaluate target health", "secondary record"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-target-health.html
+    title: "AWS CLI reference: elbv2 describe-target-health"
+    checked: 2026-12-23
+    expect: ["--target-group-arn", "targethealthdescriptions"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+    title: "Regional NAT gateways for automatic multi-AZ expansion"
+    checked: 2026-12-23
+    expect: ["regional nat gateway", "automatic mode"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "synchronously replicates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Un portail de sinistres a perdu sa seule zone de disponibilité
+Un assureur exécute son portail et sa base MySQL sur une seule instance EC2. Un incident électrique met le portail hors ligne pendant cinq heures. Le ticket demande de permettre aux clients de continuer à soumettre des sinistres si une seule zone de disponibilité échoue. L'entreprise vise 99,95 pour cent de disponibilité annuelle. Les gestionnaires doivent aussi savoir clairement si un sinistre envoyé au moment d'une panne a été enregistré.
+:::
 
-Un assureur régional exploite son portail de gestion des sinistres sur une seule instance EC2 avec une base de données MySQL locale dans une seule zone de disponibilité. Le mois dernier, la zone de disponibilité a subi une panne électrique et le portail est resté indisponible pendant cinq heures. L'entreprise fixe désormais un objectif de disponibilité de 99,95 % pour le portail et vous demande d'inventorier chaque point de défaillance unique et de les éliminer par conception, sans passer sur un deuxième cloud.
+## Suivez le sinistre du navigateur au stockage durable
 
-## Ce qu'il faut savoir
+Une Région contient plusieurs zones de disponibilité (AZ). Une instance EC2 et un volume EBS mono-AZ résident chacun dans une seule AZ. Un sous-réseau appartient à une seule AZ : choisir deux sous-réseaux de la même AZ donne seulement deux plages réseau dans la même frontière de panne. Un Application Load Balancer (ALB) et un groupe EC2 Auto Scaling peuvent couvrir des sous-réseaux dans différentes AZ. Côté données, un déploiement RDS Multi-AZ fournit une instance de secours dans une autre AZ. Utilisez l'endpoint de la base plutôt que l'adresse actuelle de l'instance. Placez les téléversements dans une classe S3 stockant les données de façon redondante entre AZ. Pour un service auto-géré s'appuyant sur du stockage bloc, EBS propose aussi des volumes Multi-AZ sur configurations compatibles. Planifiez la reprise calcul et applicative séparément du basculement de volume.
 
-### Disponibilité et tolérance aux pannes
+Le portail doit survivre au niveau d'un sinistre, incluant le téléversement d'un document et l'enregistrement correspondant en base. Un client perdant la réponse HTTP après validation peut réessayer. Un ID de soumission généré côté client permet à l'application de retrouver la première tentative au lieu de créer un doublon. L'état de session doit aussi survivre au changement de cible. Si un navigateur se reconnecte sur une autre instance, celle-ci doit retrouver la session dans un stockage partagé ou la valider à partir de la requête client.
 
-La **disponibilité** est la proportion du temps pendant laquelle un système fonctionne. Elle s'exprime souvent en pourcentage : 99,9 % autorise environ 8,8 heures d'indisponibilité par an, 99,95 % environ 4,4 heures et 99,99 % environ 53 minutes. La **haute disponibilité (HA)** signifie que le système continue de fonctionner, éventuellement avec une brève interruption, lorsqu'un composant tombe en panne. La **tolérance aux pannes** va plus loin : le système poursuit sans interruption et sans perte de données, généralement à un coût plus élevé. La **résilience** inclut la capacité à se remettre d'une panne et d'un sinistre. La disponibilité attendue d'un système composé d'éléments en série est le produit de leurs disponibilités, de sorte que chaque dépendance supplémentaire sur le chemin de requête l'abaisse. Les composants redondants en parallèle l'augmentent.
+Cherchez les dépendances hors du chemin évident navigateur vers base. Le portail peut devoir joindre un service externe de vérification d'adresse. Avec des NAT gateways publics zonaux, donnez à chaque AZ sa propre passerelle et une route locale. Sinon, si le Regional NAT gateway convient, un seul ID de passerelle régionale peut fournir une sortie multi-AZ. En mode automatique, la passerelle s'étend aux AZ contenant des charges de travail. Le [guide utilisateur VPC](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html) explique les deux modes et leurs routages. Testez les appels sortants depuis chaque sous-réseau survivant en tenant compte d'éventuelles listes d'adresses autorisées.
 
-### Infrastructure mondiale d'AWS
+## Réservez la capacité avant la panne
 
-Une **Région** est une zone géographique dotée de plusieurs **zones de disponibilité (AZ)** isolées. Une AZ correspond à un ou plusieurs centres de données disposant d'une alimentation électrique, d'un refroidissement et d'un réseau indépendants, reliés aux autres AZ de la Région par des liaisons à faible latence. La plupart des conceptions répartissent une charge sur au moins deux AZ d'une même Région, et entre Régions uniquement lorsque l'activité exige une reprise après sinistre régionale ou une latence mondiale réduite. Les **Local Zones** et **Wavelength Zones** étendent l'infrastructure vers des villes et des réseaux télécoms. Certains services sont zonaux (une instance EC2, un volume EBS, un sous-réseau, une passerelle NAT), certains sont régionaux par conception et s'étendent sur plusieurs AZ pour vous (S3, DynamoDB, SQS, Lambda, ELB), et d'autres sont mondiaux (IAM, Route 53, CloudFront).
+Supposons que les tests montrent un pic de 180 requêtes par seconde et une capacité sûre de 90 requêtes par seconde par AZ sur trois AZ. La flotte porte normalement 60 requêtes par seconde par AZ. Si une AZ tombe, les deux AZ saines gèrent 90 chacune. Cela couvre exactement le pic selon ces hypothèses. Ajoutez une marge pour le trafic inégal, un déploiement simultané et la contention des connexions base de données. Visez à continuer à servir depuis la capacité saine existante pendant l'arrêt de l'AZ affectée. Lancer une nouvelle instance peut prendre plus longtemps que tolérable.
 
-### Points de défaillance uniques à rechercher
+À 99,95 pour cent de disponibilité annuelle, le budget illustratif est d'environ 4 heures et 23 minutes sur 365 jours. L'incident de cinq heures le dépasse déjà. Un calcul approximatif pour des dépendances indépendantes en série (99,99 pour cent web et 99,95 pour cent base) donne environ 99,94 pour cent au total. Cela montre pourquoi améliorer une couche rarement en panne apporte peu si la reprise la plus lente est la base de données. Un accord de niveau de service se mesure selon ses propres termes. Suivez l'objectif en comptant les transactions réussies depuis une sonde externe et la télémétrie de production.
 
-| Composant | Conception fragile | Conception résiliente |
-|---|---|---|
-| Calcul | Une instance | ASG sur 2 AZ ou plus derrière un équilibreur de charge |
-| Base de données | Instance Mono-AZ | RDS Multi-AZ, Aurora avec réplicas, DynamoDB |
-| Équilibreur de charge | Proxy unique autogéré | ELB (géré, multi-AZ) |
-| Chemin sortant | Une passerelle NAT | Une passerelle NAT par AZ |
-| DNS | Serveur DNS unique | Route 53 |
-| Stockage | Stockage d'instance ou un volume EBS | S3, EFS (multi-AZ) ou données bloc répliquées |
-| Connectivité | Un seul lien VPN ou Direct Connect | Deux liens, idéalement dans des emplacements distincts |
-| Personnes et processus | Étapes de reprise manuelles | Procédures automatisées et testées |
+:::predict Une flotte sur trois AZ exige 180 requêtes/s en pic. Chaque AZ supporte 75. Peut-elle perdre une AZ en pic ?
+Les deux AZ survivantes supportent au total 150 requêtes par seconde. Augmentez la capacité préprovisionnée par AZ, réduisez la charge de pointe ou prévoyez un mode dégradé ramenant la demande dans la capacité.
+:::
 
-### Elastic Load Balancing et contrôles d'intégrité
+## Inspectez le groupe cible pendant le changement
 
-Un équilibreur de charge n'envoie du trafic qu'aux cibles saines dans les AZ activées. Si une AZ tombe en panne, l'équilibreur de charge cesse d'utiliser ses cibles et le groupe Auto Scaling lance des remplacements dans les AZ restantes. Assurez-vous que les AZ restantes disposent de la capacité suffisante pour absorber la charge : avec deux AZ, chacune doit pouvoir supporter 100 % du pic, ou utilisez trois AZ et exploitez chacune à environ 67 %. Les contrôles d'intégrité doivent tester les dépendances de manière légère : un contrôle qui interroge la base de données peut provoquer une panne en cascade si la base ralentit, tandis qu'un contrôle qui vérifie seulement que le processus tourne peut continuer à envoyer du trafic vers une instance défaillante. Choisissez avec soin.
-
-### Amazon Route 53
-
-Route 53 est un service DNS hautement disponible doté de contrôles d'intégrité. Politiques de routage :
-
-| Politique | Comportement | Usage |
-|---|---|---|
-| Simple | Un enregistrement, une ou plusieurs valeurs | Ressource unique |
-| Pondéré (Weighted) | Répartit le trafic par proportion | Migrations progressives, bleu/vert, tests A/B |
-| Latence (Latency) | Route vers la Région offrant la latence la plus faible | Applications mondiales avec piles régionales |
-| Basculement (Failover) | Actif-passif. Primaire tant qu'il est sain, sinon secondaire | Reprise après sinistre, site statique de secours |
-| Géolocalisation (Geolocation) | Selon l'emplacement de l'utilisateur | Localisation de contenu, conformité |
-| Géoproximité (Geoproximity) | Selon la distance, avec biais | Déplacement de charge entre Régions |
-| Réponse à valeurs multiples (Multivalue answer) | Jusqu'à huit enregistrements sains | Distribution simple côté client |
-| Basé sur l'IP (IP-based) | Selon le CIDR client | Routage par FAI ou réseau d'entreprise |
-
-Les **contrôles d'intégrité** surveillent des points de terminaison, d'autres contrôles d'intégrité ou des alarmes CloudWatch. Les **enregistrements Alias** pointent vers des ressources AWS (ELB, CloudFront, site web S3, API Gateway) sans frais de requête et fonctionnent à l'apex de la zone. Un TTL bas accélère le basculement, car les résolveurs mettent en cache les réponses pendant la durée du TTL. Route 53 Application Recovery Controller ajoute des contrôles de routage et des vérifications de préparation pour les basculements complexes.
-
-### Concevoir pour l'échec
-
-Partez du principe que les composants tombent en panne. Utilisez des délais d'expiration, des nouvelles tentatives avec backoff exponentiel et gigue (jitter), des disjoncteurs (circuit breakers) et une dégradation gracieuse (servir du contenu en cache ou réduit). Appliquez la **stabilité statique** : un système qui continue de fonctionner sans avoir besoin d'appeler les API du plan de contrôle pendant une panne, par exemple en disposant déjà de la capacité en cours d'exécution dans chaque AZ plutôt que de dépendre du lancement de nouvelles instances en urgence. Entraînez-vous avec des game days et, lorsque c'est pertinent, avec AWS Fault Injection Service.
-
-## Comment cela fonctionne en pratique
-
-Refonte du portail de sinistres :
-
-1. Créez deux sous-réseaux privés supplémentaires dans deux autres AZ et un modèle de lancement pour l'application.
-2. Placez un ASG sur trois AZ (min 3, max 9), enregistré auprès d'un groupe cible ALB. Réglez le contrôle d'intégrité de l'équilibreur de charge sur un chemin léger `/health`.
-3. Remplacez le MySQL local par RDS Multi-AZ (leçon suivante). Stockez les documents téléversés dans S3.
-4. Créez une passerelle NAT dans chaque AZ et une table de routage par AZ pointant vers sa propre passerelle NAT.
-5. Créez un enregistrement Alias dans Route 53 vers l'ALB. Créez un second jeu d'enregistrements pour un site statique de maintenance sur S3 en tant que secondaire de basculement, lié à un contrôle d'intégrité Route 53 sur l'ALB.
-6. Organisez un game day : arrêtez toutes les instances dans une AZ et confirmez que le portail reste disponible et que l'ASG se rééquilibre.
-
-Un contrôle d'intégrité de basculement Route 53 depuis la CLI :
+Adaptez le premier [exemple target-health d'AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-target-health.html#examples) pour un listener de sinistres en sandbox. La commande est en lecture seule. Remplacez l'ARN du groupe cible et utilisez sa Région. Le numéro de compte et les identifiants sont illustratifs.
 
 ```bash
-aws route53 create-health-check --caller-reference portal-2026-11 \
-  --health-check-config Type=HTTPS,FullyQualifiedDomainName=portal.example.com,ResourcePath=/health,RequestInterval=30,FailureThreshold=3
+target_group_arn='arn:aws:elasticloadbalancing:eu-west-1:111122223333:targetgroup/claims-training/73e2d6bc24d8a067'
+aws elbv2 describe-target-health --region eu-west-1 \
+  --target-group-arn "$target_group_arn" \
+  --query 'TargetHealthDescriptions[].{Target:Target.Id,State:TargetHealth.State,Reason:TargetHealth.Reason}' \
+  --output json
 ```
 
-Estimation de la disponibilité : si la couche web (trois AZ) atteint 99,99 %, la couche base de données (Multi-AZ) 99,95 %, et qu'elles sont en série, la disponibilité combinée est d'environ 99,94 %. C'est pourquoi la couche base de données détermine ici le résultat.
+La sortie simulée ci-dessous projette l'ID de cible, l'état et la raison selon le schéma de réponse. Les cibles saines n'ont pas de code de raison. La seconde cible a renvoyé un code hors du sélecteur de succès configuré.
 
-## Pièges courants
+```json
+[
+  {"Target": "i-0123456789abcdef0", "State": "healthy", "Reason": null},
+  {"Target": "i-0fedcba9876543210", "State": "unhealthy", "Reason": "Target.ResponseCodeMismatch"}
+]
+```
 
-- **Deux AZ dimensionnées à 60 % chacune.** Si l'une tombe en panne, l'autre doit absorber 120 %. Planifiez la capacité pour la perte d'une AZ.
-- **Une dépendance partagée cachée sur le chemin des requêtes.** Une seule passerelle NAT, un seul serveur de licences ou un seul redirecteur DNS annule la redondance.
-- **Des contrôles d'intégrité trop profonds ou trop superficiels.** Ajustez-les pour détecter les pannes réelles sans provoquer de cascades.
-- **Un TTL DNS élevé sur les enregistrements de basculement.** Les clients conservent l'ancienne réponse pendant des minutes ou des heures.
-- **Multi-Région par défaut.** Cela ajoute du coût et de la complexité. Utilisez-le lorsque les exigences l'imposent.
-- **Ne jamais tester le basculement.** Les plans de reprise non testés échouent généralement.
+Si toutes les nouvelles cibles renvoient une redirection sur le chemin de santé, vérifiez port, chemin et codes acceptés. Confirmez que ce chemin teste réellement la disponibilité. Sondez séparément la transaction complète afin qu'une panne de base reste visible. Si toutes les cibles d'un groupe sont défaillantes sur toutes les AZ activées, ALB peut passer en fail open et continuer de les router. Voir des requêtes atteindre une cible malsaine pendant une panne globale est donc possible. Diagnostiquez les codes de réponse plutôt que d'élargir le sélecteur pour obtenir un tableau vert.
 
-## Points clés de l'examen
+## Choisissez une décision DNS pour chaque endpoint
 
-- Identifiez les points de défaillance uniques et proposez le remplacement géré et multi-AZ.
-- Choisissez une politique de routage Route 53 adaptée aux besoins de basculement, latence, pondération ou géographiques.
-- Arbitrez entre multi-AZ (disponibilité) et multi-Région (reprise après sinistre ou latence).
-- Reliez les objectifs de disponibilité à l'architecture.
-- Dimensionnez la capacité pour survivre à la perte d'une AZ.
+Les contrôles de cible déterminent si un ALB envoie une requête à un backend précis. Route 53 sélectionne une réponse DNS. Quand un alias Route 53 pointe vers un ALB avec `EvaluateTargetHealth`, chaque groupe cible associé contenant des cibles enregistrées doit avoir une cible saine, et un groupe associé sans cible est considéré malsain. Avant d'attacher un groupe pendant un déploiement, examinez l'impact sur l'alias d'un groupe vide. Pour une paire de basculement, conservez un secondaire sain et testez sa santé séparément des cibles individuelles de l'ALB.
 
-## Résumé
+Un résolveur récursif peut encore renvoyer une réponse mise en cache après changement de choix Route 53. L'application doit aussi gérer les nouvelles tentatives et connexions existantes. Mesurez depuis un client utilisant son résolveur normal et avec une nouvelle requête DNS. Un endpoint de maintenance doit indiquer si les sinistres peuvent être acceptés. Une page saine réduit la confusion durant une panne régionale, tandis que l'objectif de soumission exige une pile de reprise fonctionnelle.
 
-- La disponibilité est la proportion de temps pendant laquelle un système fonctionne. Les dépendances en série l'abaissent, la redondance l'augmente.
-- Les Régions contiennent des AZ isolées. Répartissez les couches sur au moins deux, de préférence trois.
-- ELB avec des contrôles d'intégrité et un groupe Auto Scaling remplace automatiquement les cibles défaillantes.
-- Route 53 fournit un routage avec basculement contrôlé, pondéré, par latence et géographique.
-- Créez une passerelle NAT par AZ et supprimez les autres points de défaillance uniques cachés.
-- Testez les pannes régulièrement.
+| Exigence DNS | Politique Route 53 | Décision opérationnelle |
+|---|---|---|
+| Utiliser un endpoint de secours si le principal est malsain | Failover | Vérifiez le comportement en panne principale, y compris si le secondaire échoue aussi |
+| Déplacer une part des réponses DNS durant un changement | Weighted | Confirmez les taux réels car le cache DNS sépare poids et volume |
+| Préférer la Région de plus faible latence pour l'utilisateur | Latency | Déployez des piles prêtes dans les Régions candidates |
+| Diriger les utilisateurs selon leur position géographique | Geolocation | Prévoyez un enregistrement par défaut pour les lieux sans correspondance |
+
+## Exécutez le test d'acceptation mono-AZ
+
+Utilisez un exercice approuvé en environnement isolé pour retirer du service les cibles applicatives d'une AZ. Consignez cibles saines par AZ, taux de succès des sinistres, temps de reprise et identifiants des tests. Comparez résultats de téléversement et base de données pour chaque sinistre accepté. Incluez un appel sortant de vérification afin de déceler une dépendance de routage oubliée. Restaurez ensuite l'AZ et confirmez le retour de la capacité saine avant la panne suivante. La reprise régionale exige un exercice distinct.
+
+:::exam-lens Adaptez la frontière de déploiement à la panne
+Plusieurs instances dans une AZ améliorent la redondance d'instance. Survivre à la perte d'une AZ exige une capacité prête et un chemin de données survivant dans une autre AZ. La santé ALB contrôle la sélection de cible tandis que la santé Route 53 contrôle la sélection DNS. Choisissez la politique et le mécanisme correspondant à la panne décrite.
+:::

@@ -1,97 +1,108 @@
 ---
 id: saa-l-2.2d
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
 lang: fr
 title: "Infrastructure immuable, automatisation, quotas et surveillance pour la fiabilité"
-summary: "Maintenez la cohérence de l'infrastructure grâce au code et à l'automatisation, gérez les quotas de service, et utilisez la surveillance et le traçage pour détecter les pannes tôt, y compris pour les applications héritées."
+summary: "Publiez une flotte reproductible et vérifiez le remplacement, la capacité de la Région de secours et la santé de l'application."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+    title: "Update CloudFormation stacks using change sets"
+    checked: 2026-12-23
+    expect: ["change set", "update"]
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+    title: "Detect unmanaged configuration changes with drift detection"
+    checked: 2026-12-23
+    expect: ["not_checked", "drift detection"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/start-instance-refresh.html
+    title: "Start an instance refresh"
+    checked: 2026-12-23
+    expect: ["instance warmup", "cloudwatch alarms"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_service-quotas_code_examples.html
+    title: "Service Quotas examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-service-quota", "l-1216c47a"]
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+    title: "What is Amazon CloudWatch?"
+    checked: 2026-12-23
+    expect: ["alarm", "metrics"]
+  - url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html
+    title: "X-Ray SDK and Daemon Support timeline"
+    checked: 2026-12-23
+    expect: ["maintenance mode", "opentelemetry"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html
+    title: "What is AWS Health?"
+    checked: 2026-12-23
+    expect: ["health dashboard", "events"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html
+    title: "Automatic instance recovery"
+    checked: 2026-12-23
+    expect: ["simplified automatic recovery", "cloudwatch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Personne ne peut reproduire la flotte de paiement de production
+Des ingénieurs ont corrigé trois serveurs de paiement séparément, laissant des versions de bibliothèques divergentes. Une mise en ligne revient en arrière après deux heures car l'équipe doit reconstruire d'anciens paquets. Dans un autre exercice, la Région de secours ne parvient pas à lancer la flotte de remplacement prévue. Le prochain changement doit prouver un déploiement répétable, une capacité de secours réaliste et une alarme détectant l'impact client.
+:::
 
-Le parc de production d'une entreprise de logiciels a dérivé : trois serveurs exécutent des versions de bibliothèques légèrement différentes parce que des ingénieurs les ont corrigés manuellement. Un déploiement raté la semaine dernière a mis l'application hors service, la restauration a pris deux heures et l'alarme de surveillance ne s'est déclenchée qu'après les appels des clients. Lors d'un exercice, la Région de secours n'a pas pu lancer ses instances car le quota du compte pour cette famille d'instances n'était que de 5. On vous demande de rendre la plateforme reproductible, observable et prête à monter en charge en cas d'urgence.
+## Rendez les instances remplaçables et consignez le changement
 
-## Ce qu'il faut savoir
+Construisez une Amazon Machine Image (AMI) à partir d'une recette versionnée, testez-la et consignez son ID et son manifeste. EC2 Image Builder peut gérer la création. Pour un groupe Auto Scaling, faites pointer une version numérotée de launch template vers cette AMI. Séparez configuration applicative et données durables de l'image. Un remplacement doit retrouver les bons paramètres sans hériter d'une modification locale oubliée. Un launch template sain précédent et son AMI permettent de reconstruire cette version. Un changement de schéma de base exige son propre plan de retour arrière.
 
-### Infrastructure immuable
+Placez réseau, équilibreur, groupe et alarmes dans CloudFormation pour comparer la pile déclarée à la demande de changement. Utilisez un change set pour voir si une ressource est ajoutée, modifiée, supprimée ou remplacée avant d'exécuter la mise à jour. Le remplacement d'une base ou d'un composant réseau mérite un contrôle d'interruption et de données distinct. Un change set prévisualise les changements sans garantir que le service acceptera toute la mise à jour. Suivez les événements de pile et la santé applicative.
 
-Dans une infrastructure **mutable**, vous modifiez les serveurs sur place : correction, édition, redémarrage. Avec le temps, ils dérivent et deviennent des « flocons de neige » uniques. Dans une infrastructure **immuable**, vous ne modifiez jamais un serveur en cours d'exécution. Vous construisez une nouvelle image, lancez de nouvelles instances à partir de celle-ci et supprimez les anciennes. Avantages : environnements identiques, restauration facile (conservez l'image précédente), aucune dérive de configuration et artefacts testés. Sur AWS, cela signifie des AMI de référence construites avec EC2 Image Builder, des images de conteneurs dans ECR et des modèles de lancement référencés par des groupes Auto Scaling. Une nouvelle version est déployée avec une **actualisation d'instances** ASG, un déploiement bleu/vert (CodeDeploy, Elastic Beanstalk, ECS) ou un DNS pondéré et des mises en production canari. Revenir en arrière consiste à revenir à l'image antérieure.
+Utilisez drift detection pour repérer les propriétés prises en charge divergeant des valeurs attendues. Déclarez explicitement les propriétés clés et vérifiez la couverture. Un statut `NOT_CHECKED` signifie que le contrôle n'a pas établi la configuration actuelle. Les paquets OS forment une couche distincte : comparez la version réelle à l'image approuvée. Après une correction manuelle d'urgence, mettez à jour la définition source et reconstruisez une image.
 
-### Infrastructure en tant que code et automatisation
+## Fixez une condition d'arrêt au remplacement
 
-**AWS CloudFormation** crée, met à jour et supprime des **piles** (stacks) à partir de modèles en JSON ou YAML. Il gère les dépendances, prend en charge les jeux de modifications pour prévisualiser les mises à jour, la restauration en cas d'échec et la **détection de dérive** pour repérer les changements manuels. **StackSets** déploie des piles dans plusieurs comptes et Régions. L'AWS CDK génère des modèles à partir de langages de programmation. Autres outils d'automatisation : AWS Systems Manager (runbooks Automation, Patch Manager, State Manager, Session Manager), la correction automatique AWS Config et l'auto-réparation Auto Scaling. L'automatisation de la construction et de la récupération de l'infrastructure garantit l'intégrité : les environnements des Régions principale et de reprise après sinistre proviennent du même modèle et sont donc identiques.
+Un instance refresh EC2 Auto Scaling remplace les instances en série. La configuration souhaitée peut épingler une nouvelle version de launch template. Les pourcentages minimal et maximal sains régissent la capacité maintenue ou ajoutée. L'instance warmup laisse à une cible neuve le temps de se stabiliser avant de poursuivre. Choisissez-le d'après l'enregistrement, le démarrage et le chargement du cache. Attachez une alarme CloudWatch pertinente recevant des données fraîches. Le retour arrière automatique exige une configuration compatible. La [procédure d'instance refresh](https://docs.aws.amazon.com/autoscaling/ec2/userguide/start-instance-refresh.html) détaille les prérequis.
 
-### Quotas de service et limitation de débit
+Par exemple, avec dix cibles dont neuf chaudes suffisent au pic, un minimum sain de 90 laisse zéro marge si une autre instance tombe durant le changement. Choisissez une fenêtre calme ou ajoutez de la marge. Vérifiez l'impact du maximum sain sur les lancements supplémentaires et les adresses disponibles en sous-réseau. Testez d'abord sur un petit lot avec une requête de paiement représentative.
 
-Chaque service AWS possède des **quotas** (anciennement limites) par compte et par Région, certains ajustables et d'autres fixes. Exemples : quotas de vCPU EC2 par groupe de familles d'instances, VPC par Région, adresses IP Elastic, simultanéité Lambda. **Service Quotas** vous permet de consulter et de demander des augmentations et de définir des alarmes CloudWatch sur l'utilisation. Les services **limitent également le débit** (throttling) des appels d'API et des requêtes, en répondant par des erreurs telles que HTTP 429 ou `ThrottlingException`. Les architectures fiables demandent les quotas à l'avance, en particulier dans une Région de secours où vous prévoyez de monter en charge uniquement lors d'un sinistre, utilisent des nouvelles tentatives avec intervalle exponentiel et gigue (jitter), et recourent à des files d'attente ou à la mise en cache pour lisser les pics. Les SDK AWS réessaient automatiquement avec un intervalle exponentiel.
+Séparez santé de cible ALB et alarme métier. La santé de cible décide si une instance reçoit des requêtes. Un canari de paiement vérifie connexion, ajout d'un article de formation et enregistrement de commande. Un chemin de santé vert avec paiements en échec révèle une dépendance non testée. Utilisez une identité de test dédiée et des données sandbox.
 
-### Surveillance et visibilité des charges de travail
+## Lisez le quota appliqué dans la Région de secours
 
-La fiabilité nécessite des mesures et des alertes.
-
-- **Amazon CloudWatch** collecte les métriques, les journaux et les événements et déclenche des **alarmes**. Utilisez des alarmes composites pour réduire le bruit, des tableaux de bord pour la vue opérationnelle, Logs Insights pour les requêtes et des filtres de métriques pour transformer des motifs de journaux en métriques. Les **canaris** Synthetics exécutent des vérifications scriptées sur les points de terminaison, tandis que RUM et Application Signals ajoutent une visibilité côté utilisateur réel et niveau service.
-- **AWS X-Ray** trace les requêtes à travers les services, en affichant une carte des services, la latence par segment et les erreurs. Il identifie quel appel en aval est lent. Le traçage basé sur OpenTelemetry est également pris en charge.
-- **AWS CloudTrail** enregistre l'activité des API. **AWS Config** suit la configuration.
-- **AWS Health** et le tableau de bord Health affichent les événements affectant vos ressources, tels que la maintenance planifiée. Trusted Advisor fournit des vérifications, notamment sur les quotas de service et la tolérance aux pannes.
-- **Métriques basées sur les objectifs métier** : choisissez des indicateurs qui correspondent à ce qui compte pour l'entreprise, tels que le taux de réussite des commandes, la latence p99, l'âge des files d'attente ou la consommation du budget d'erreur, et pas uniquement le CPU.
-
-### Améliorer la fiabilité des applications héritées
-
-Lorsque vous ne pouvez pas modifier l'application, entourez-la de services AWS :
-
-| Problème | Option |
-|---|---|
-| Un serveur unique ne peut pas être mis à l'échelle | Groupe Auto Scaling de taille 1 avec un modèle de lancement pour l'auto-réparation, plus des instantanés EBS |
-| Nécessite une IP fixe | Network Load Balancer avec des adresses IP Elastic, ou une IP Elastic réassociée lors du basculement |
-| Nécessite des fichiers partagés | EFS ou FSx |
-| Échecs de connexion à la base de données lors du basculement | RDS Proxy |
-| Aucune haute disponibilité intégrée | Elastic Disaster Recovery, récupération automatique EC2, ou Windows Server Failover Clustering sur FSx ou EC2 entre AZ |
-| Dépendance codée en dur sur site | VPN ou Direct Connect, Storage Gateway, Route 53 Resolver |
-
-La **récupération automatique** EC2 redémarre une instance défaillante sur un autre matériel avec le même identifiant d'instance, les mêmes adresses IP et les mêmes volumes EBS attachés. Elle est configurée avec une action d'alarme CloudWatch sur la vérification d'état du système.
-
-## Comment cela fonctionne en pratique
-
-Rendez la plateforme reproductible et observable :
-
-1. Définissez le VPC, l'ASG, l'ALB et les alarmes dans un modèle CloudFormation stocké dans Git. Examinez les changements via des jeux de modifications dans le pipeline.
-2. Construisez une AMI de référence chaque semaine avec EC2 Image Builder. Mettez à jour la version du modèle de lancement, puis lancez une actualisation d'instances ASG avec un pourcentage minimal sain de 90.
-3. Utilisez le déploiement bleu/vert CodeDeploy pour l'application. Si le nouvel environnement échoue à ses vérifications d'état, le trafic ne bascule jamais.
-4. Activez la détection de dérive et une règle Config qui signale les instances lancées en dehors de l'ASG.
-5. Dans la Région de secours, demandez des augmentations de quotas pour la famille de vCPU dont vous aurez besoin, et ajoutez une alarme Service Quotas à 80 % d'utilisation.
-6. Ajoutez des alarmes CloudWatch sur les métriques métier (taux de réussite du paiement) et les erreurs 5xx de l'ALB, ainsi que le traçage X-Ray sur la couche API.
+L'[exemple Service Quotas d'AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli_service-quotas_code_examples.html) utilise `get-service-quota` avec le code EC2 Standard On-Demand. Exécutez cette adaptation en lecture seule dans le compte et la Région de récupération. La Région de formation est l'Irlande. Cherchez le code approprié pour toute autre catégorie ou option d'achat.
 
 ```bash
-aws autoscaling start-instance-refresh --auto-scaling-group-name web-asg \
-  --preferences '{"MinHealthyPercentage":90,"InstanceWarmup":120}'
-
-aws service-quotas request-service-quota-increase --service-code ec2 \
-  --quota-code L-1216C47A --desired-value 256
+aws service-quotas get-service-quota --region eu-west-1 \
+  --service-code ec2 --quota-code L-1216C47A \
+  --query 'Quota.{Name:QuotaName,AppliedLimit:Value,UsageResource:UsageMetric.MetricDimensions.Resource,Adjustable:Adjustable}' \
+  --output json
 ```
 
-La dernière commande augmente le quota d'instances Standard à la demande en cours d'exécution (vérifiez le code dans la console ou avec `list-service-quotas`).
+L'exemple ci-dessous illustre un résultat projeté en sandbox. Le quota compte des vCPU. `Value` représente le quota appliqué, tandis que l'utilisation actuelle se mesure séparément.
 
-## Pièges courants
+```json
+{
+  "Name": "Running On-Demand Standard (A, C, D, H, I, M, R, T, Z) instances",
+  "AppliedLimit": 64.0,
+  "UsageResource": "vCPU",
+  "Adjustable": true
+}
+```
 
-- **Corriger les serveurs manuellement.** Ils dérivent. Préparez une image et remplacez les serveurs.
-- **Oublier les quotas dans la Région de reprise après sinistre.** Une reprise qui ne peut pas lancer d'instances n'est pas une reprise.
-- **Placer des alarmes uniquement sur l'infrastructure.** Les clients ressentent les erreurs et la latence. Déclenchez des alarmes sur ces indicateurs également.
-- **Réessayer sans intervalle exponentiel.** Cela amplifie une panne. Utilisez un intervalle exponentiel et une gigue.
-- **Déployer des modèles sans jeux de modifications.** Une mise à jour peut remplacer une base de données. Prévisualisez les changements.
-- **Absence de traçage dans les microservices.** Sans lui, trouver la dépendance lente prend des heures.
+Supposons 40 vCPU déjà utilisés et un besoin de huit instances supplémentaires de quatre vCPU dans cette catégorie. Le plan exige 32 vCPU alors qu'il en reste 24 : consignez le déficit de huit vCPU et prévoyez une marge supplémentaire pour les pics de rafraîchissement. Une hausse de quota approuvée relève l'utilisation autorisée. Pour une capacité EC2 garantie dans une AZ précise, évaluez une réservation de capacité. Vérifiez aussi IP libres en sous-réseau, quotas d'équilibreur et capacité des dépendances.
 
-## Points clés de l'examen
+Répétez la vérification dans le même compte et la même Région juste avant l'exercice. L'environnement principal peut cumuler d'anciennes hausses absentes en secours. Si anciennes et nouvelles cibles coexistent durant la mise en ligne, comptez les deux ensembles. Conservez l'ID de demande de toute hausse planifiée jusqu'à vérification de la valeur appliquée.
 
-- Privilégier les déploiements immuables (nouvelle AMI ou image, bleu/vert) aux modifications sur place.
-- Utiliser CloudFormation, Systems Manager et Config pour maintenir la cohérence de l'infrastructure.
-- Planifier les quotas et la gestion de la limitation de débit pour les environnements de secours.
-- Choisir CloudWatch, X-Ray, CloudTrail et Health pour la visibilité, et définir les métriques selon les besoins métier.
-- Améliorer les applications héritées avec Auto Scaling de taille 1, la récupération automatique, EFS, NLB et RDS Proxy.
+## Remontez de l'alarme à la dépendance
 
-## Résumé
+* Utilisez métriques et alarmes Amazon CloudWatch pour détecter hausse d'erreurs de paiement, latence ou absence de transactions réussies, avec des dimensions distinguant production et Région.
+* Utilisez CloudWatch Logs Insights et le traçage distribué pour localiser l'opération lente. La nouvelle instrumentation peut envoyer ses traces vers AWS X-Ray avec OpenTelemetry. Les SDK et le démon X-Ray sont passés en mode maintenance en février 2026 : suivez le chemin de migration documenté par AWS.
+* Utilisez l'activité API AWS CloudTrail et les événements CloudFormation pour repérer les changements proches de l'alarme. Consultez AWS Health pour les événements de service ou changements planifiés.
+* Face à une limitation de quota en trafic normal, appliquez un backoff mesuré avec jitter borné par le délai métier. Répartissez les tâches indépendantes via une file quand le traitement asynchrone convient.
 
-- L'infrastructure immuable remplace les serveurs au lieu de les modifier, offrant reproductibilité et restauration rapide.
-- CloudFormation et Systems Manager automatisent la création, l'application de correctifs et la détection de dérive.
-- Les quotas et la limitation de débit doivent être planifiés, en particulier pour les Régions de reprise.
-- Les alarmes CloudWatch, les traces X-Ray et AWS Health fournissent une alerte précoce.
-- Définissez les métriques de fiabilité à partir des objectifs métier.
-- Les applications héritées gagnent en fiabilité grâce aux services d'enveloppe sans modification du code.
+Une application héritée mono-serveur peut toujours se remplacer depuis une image connue via un groupe Auto Scaling de taille un. Prévoyez un délai de lancement et de disponibilité. Les instances EC2 compatibles offrent aussi une récupération automatique face à une panne matérielle sous-jacente. AWS distingue la récupération automatique simplifiée de l'action CloudWatch : toutes deux traitent une panne d'instance, pas la perte d'une AZ entière. Mesurez séparément délai d'alarme, délai de remplacement et premier paiement réussi.
+
+Dans le journal de version, archivez ID d'image, version de launch template, horodatages et ID de commande synthétique. Testez le retour arrière avec ce dossier. Après remplacement, exigez à la fois un instance refresh terminé, des alarmes saines et un paiement de test réussi.
+
+:::exam-lens Associez chaque outil à la preuve qu'il produit
+Utilisez un change set pour inspecter les changements CloudFormation prévus, drift detection pour comparer les propriétés déployées prises en charge et une image répétable pour remplacer les nœuds applicatifs. Vérifiez quota appliqué et utilisation réelle dans la Région cible avant un exercice. Prouvez la reprise par une métrique métier et expliquez le minutage par les traces ou événements.
+:::

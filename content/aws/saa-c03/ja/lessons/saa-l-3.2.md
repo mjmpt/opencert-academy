@@ -1,111 +1,110 @@
 ---
 id: saa-l-3.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.2]
 lang: ja
-title: "高パフォーマンスなコンピュート: EC2インスタンスタイプ、プレイスメントグループ、弾力的なスケーリング"
-summary: "ワークロードに適したEC2インスタンスファミリー、サイズ、機能を選択し、Auto Scalingで弾力的なコンピュートを設計します。"
+title: "高性能コンピュート: EC2 インスタンスタイプ、プレイスメントグループ、弾性スケーリング"
+summary: "ボトルネックとなるリソースを特定し、EC2 インスタンスタイプを比較して、実測性能に対して配置とスケーリングを検証します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html
+    title: "Amazon EC2 instance types"
+    checked: 2026-12-23
+    expect: ["compute optimized", "memory optimized"]
+  - url: https://aws.amazon.com/ec2/instance-types/r7i/
+    title: "Amazon EC2 R7i instances"
+    checked: 2026-12-23
+    expect: ["r7i.8xlarge", "r7i.24xlarge"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html
+    title: "AWS CLI reference: ec2 describe-instance-types"
+    checked: 2026-12-23
+    expect: ["--instance-types", "sizeinmib"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html
+    title: "Placement strategies for EC2 placement groups"
+    checked: 2026-12-23
+    expect: ["seven running instances", "high-bisection"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html
+    title: "Elastic Fabric Adapter for AI/ML and HPC workloads"
+    checked: 2026-12-23
+    expect: ["os-bypass", "availability zone"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html
+    title: "Key concepts for burstable performance instances"
+    checked: 2026-12-23
+    expect: ["cpucreditbalance", "baseline utilization"]
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ec2-recommendations.html
+    title: "Viewing EC2 instance recommendations"
+    checked: 2026-12-23
+    expect: ["under-provisioned", "memory"]
+  - url: https://aws.amazon.com/ec2/instance-types/inf2/
+    title: "Amazon EC2 Inf2 instances"
+    checked: 2026-12-23
+    expect: ["inferentia2", "text summarization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 3 チームが異なる EC2 ボトルネックを報告している
+ある研究ラボは 3 つのジョブに同じ汎用ファミリーを使っています。インメモリ比較はピークで 600 GiB、64 ノードのシミュレーションはノード間データ交換に時間を費やし、ステータスポータルは夜間静かで営業時間中にバーストします。キャパシティチケットでは各ワークロードの候補インスタンスと再現可能な比較が求められています。
+:::
 
-あるゲノミクス研究所はEC2上で3種類のジョブを実行しています。600 GBのデータセットを扱うメモリ消費の激しいインメモリ分析、常時メッセージを交換する64ノードにまたがる密結合シミュレーション、そして営業時間中のみ混雑するWebポータルです。現在、各ジョブはすべて同じ汎用インスタンスタイプで実行されており、シミュレーションはノード間のネットワークレイテンシが原因で低速になっています。それぞれに適したインスタンスタイプと機能を選択することが求められています。
+## 代表的な実行でボトルネックを分類する
 
-## 押さえておくべきこと
+メモリ制約分析ではピークメモリ使用量、スワップ、実行時間を追跡します。OS や並列プロセス、成長の余白を見込んでください。vCPU を増やすだけではデータが収まる保証はありません。シミュレーションでは計算時間と通信待ち時間を分けて計測します。
 
-### EC2インスタンスファミリー
+ポータルではバースト中の p95 応答レイテンシとリクエスト率を測定し、一時的な高 CPU とクレジットを枯渇させ得る持続負荷を比較します。DB 再接続や下流 API 待ちが原因なら Web 増強で圧迫が増します。
 
-インスタンスタイプ名は、ファミリー、世代、属性、サイズを表します。たとえば `m7g.xlarge` は、ファミリー `m`、第7世代、属性 `g`（Gravitonプロセッサ）、サイズ `xlarge` です。ファミリーは目的別に分類されます。
-
-| カテゴリ | ファミリー（例） | 強み | 用途 |
-|---|---|---|---|
-| 汎用 | M、T | CPU、メモリ、ネットワークのバランス。TファミリーはCPUクレジットでバースト可能 | Webサーバー、小規模データベース、開発およびテスト |
-| コンピューティング最適化 | C | メモリあたりの高いCPU性能 | バッチ処理、メディアエンコーディング、科学モデリング、ゲームサーバー |
-| メモリ最適化 | R、X、z | vCPUあたりの大容量メモリ | インメモリデータベースおよびキャッシュ、大規模分析 |
-| ストレージ最適化 | I、D、H | 高速なローカルNVMeまたは高密度HDD、高IOPS | NoSQL、データウェアハウス、分散ファイルシステム |
-| アクセラレーテッドコンピューティング | P、G、Inf、Trn、F | GPU、AWS InferentiaおよびTrainium、FPGA | 機械学習のトレーニングと推論、グラフィックス |
-| ハイパフォーマンスコンピューティング | Hpc | 密結合HPC向けにチューニング | シミュレーション、数値流体力学（CFD） |
-
-プロセッサの選択肢にはIntel、AMD、および **AWS Graviton**（Arm）があり、ArmをサポートするLinuxワークロードでは多くの場合より優れたコストパフォーマンスを発揮します。末尾のアルファベットは機能を示します。`a` はAMD、`g` はGraviton、`i` はIntel、`d` はローカルディスク、`n` は拡張ネットワーキング、`e` は追加メモリまたはストレージです。
-
-**Nitro System** は仮想化を専用ハードウェアにオフロードし、ベアメタルに近いパフォーマンス、拡張ネットワーキング、EBS最適化を提供します。**拡張ネットワーキング**（ENA）と **Elastic Fabric Adapter（EFA）** は高スループットと低レイテンシを提供し、EFAはMPIおよび機械学習向けにOSバイパスをサポートします。
-
-### バースト可能インスタンス
-
-Tファミリーインスタンスはアイドル時にCPUクレジットを獲得し、高負荷時に消費します。Webポータルのようにスパイクがあり平均負荷が低いワークロードに適しています。クレジットが尽きるとパフォーマンスはベースラインまで低下します（または無制限モードでは超過分に対して課金されます）。常に忙しいワークロードには、代わりにMまたはCを使用すべきです。
-
-### プレイスメントグループ
-
-プレイスメントグループは、ハードウェア上でインスタンスがどこに配置されるかに影響します。
-
-| 戦略 | 効果 | 用途 |
+| 実測ボトルネック | 評価するカテゴリ | コミット前の確認事項 |
 |---|---|---|
-| クラスター | 1つのAZ内にインスタンスを近接配置し、低レイテンシかつ高スループットのネットワーキングを提供 | 密結合HPC、シミュレーション |
-| 分散（Spread） | 各インスタンスを別個のハードウェアに配置（グループあたり1 AZにつき最大7台） | 同時に障害を起こしてはならない少数の重要なインスタンス |
-| パーティション | 別々のハードウェアラックにあるパーティション内にインスタンスグループを配置 | Hadoop、Cassandra、Kafkaなどの大規模分散データストア |
+| CPU 集約のエンコードや分析 | コンピューティング最適化（C 系） | 同じ入力での実行時間と利用可能 vCPU |
+| 大規模インメモリ作業セット | メモリ最適化（R または X 系） | 常駐メモリ、スワップ、OS 余白 |
+| 高スループット一時ローカル領域 | instance store 対応ストレージ最適化 | ローカルデータ消失時の復旧 |
+| GPU やアクセラレーター依存推論 | 高速化コンピューティング（例: Inf2） | モデル・ランタイム互換性、スループット、レイテンシ |
+| 平均低 CPU で短いバースト | バーストパフォーマンス（T 系） | クレジット残量、ベースライン、超過料金 |
+| 密結合並列シミュレーション | 適切なネットワーク付き HPC 対応 EC2 | ノード間通信時間と配置可用性 |
 
-64ノードのシミュレーションでは、単一AZ内でEFA対応インスタンスを使用したクラスタープレイスメントグループが最も低いレイテンシを実現します。トレードオフとして、すべてのノードが同じAZとハードウェアを共有するため、再実行可能なジョブに使用します。
+EC2 タイプはファミリー、世代、属性、サイズを示します。x86 バイナリが Arm ベースの AWS Graviton で無変更動作すると仮定せずビルドとテストを行ってください。たとえば [AWS Inf2 インスタンスページ](https://aws.amazon.com/ec2/instance-types/inf2/) はテキスト要約を含む推論向け AWS Inferentia2 を説明しています。同じ入出力長で比較します。
 
-### 需要に応じたリソースのマッチング
+## ドキュメント化されたインスタンス容量を確認する
 
-推測ではなく計測に基づいて適正サイズ化（ライトサイジング）を行います。CloudWatchメトリクス（CPU、エージェント経由のメモリ、ネットワーク）、AWS Compute Optimizerの推奨事項、負荷テストを活用してください。メモリ制約のあるジョブはvCPUを増やしても高速化せず、CPU制約のあるジョブはメモリ最適化インスタンスにしても恩恵を受けません。
-
-### 弾力的なスケーリング
-
-前述のAuto Scalingグループはキャパシティを追加および削除します。パフォーマンス維持のためには、ユーザーが体感する前に飽和を示すメトリクス（平均CPU、ターゲットあたりのリクエスト数、ネットワークI/O、またはキュー深度やレイテンシなどのカスタムメトリクス）を選択します。**予測スケーリング** は周期的なピークの前にキャパシティを準備します。**ウォームプール** は起動時間を短縮します。**混合インスタンスグループ** は複数のインスタンスタイプとキャパシティプールに分散させることで、キャパシティ確保の可能性を高めます。AWS Auto Scaling（スケーリングプラン機能）は複数リソースのスケーリングを調整でき、Application Auto ScalingはECSやDynamoDBなどを処理します。
-
-### その他のパフォーマンス機能
-
-- **休止（Hibernate）**: RAMの内容をEBSに保存して高速に再開でき、起動に時間のかかるアプリケーションに有用です。
-- テキスト要約モデルでは **EC2 Inf2** インスタンスの性能を測定します。AWS Inferentia2 チップが推論を高速化します。リクエスト数を単位時間あたりでそろえてレイテンシーを比較します。
-- **Dedicated HostsとDedicated Instances**: パフォーマンスではなくライセンスおよびコンプライアンス要件に対応します。
-- **Nitro Enclaves**: 機密性の高い処理を分離します。
-- **キャパシティ予約**: AZ内のキャパシティを保証します。
-
-## 実際の仕組み
-
-ゲノミクス研究所の課題を解決する手順は次のとおりです。
-
-1. インメモリ分析: `m6i.4xlarge` から `r7i.24xlarge` インスタンスへ移行します。CloudWatchエージェントで計測すると、CPUが20%であるのに対しメモリ使用率が95%であったことがわかり、メモリボトルネックであることが示されています。 768 GiBで600 GBのデータセットと追加の作業領域を収容できるか確認します。
-2. シミュレーション: クラスタープレイスメントグループを作成し、単一AZ内でEFAを備えた64台の `hpc7a` または `c7gn` インスタンスを起動します。共有データにはFSx for Lustreを使用します。
-3. ポータル: Auto Scalingグループで `t4g.medium` インスタンス（Graviton、バースト可能）を使用し、07:30に最小キャパシティを引き上げるスケジュール済みアクションと、CPU 45%のターゲット追跡を設定します。
-4. Compute Optimizerの検出結果を毎月確認します。
+[AWS CLI describe-instance-types 例 1](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html#examples) を適応し、2 つの R7i サイズを読み取り専用で比較します。
 
 ```bash
-aws ec2 create-placement-group --group-name sim-cluster --strategy cluster
-aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --count 64 \
-  --placement GroupName=sim-cluster --network-interfaces DeviceIndex=0,InterfaceType=efa,SubnetId=subnet-0abc1234
+aws ec2 describe-instance-types --region eu-west-1 \
+  --instance-types r7i.8xlarge r7i.24xlarge \
+  --query 'InstanceTypes[].{Type:InstanceType,VCPUs:VCpuInfo.DefaultVCpus,MemoryMiB:MemoryInfo.SizeInMiB}' \
+  --output json
 ```
 
-起動前に次のコマンドでインスタンスの詳細を確認します。
+出力はドキュメント容量を示します。[R7i 仕様](https://aws.amazon.com/ec2/instance-types/r7i/) のメモリは GiB 単位のため、1,024 倍して CLI の MiB と比較します。
 
-```bash
-aws ec2 describe-instance-types --instance-types r7i.24xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+```json
+[
+  {"Type": "r7i.8xlarge", "VCPUs": 32, "MemoryMiB": 262144},
+  {"Type": "r7i.24xlarge", "VCPUs": 96, "MemoryMiB": 786432}
+]
 ```
 
-インスタンスタイプやスケーリングポリシーを変更した後は、以前と同じ負荷テストを使って結果を計測し、実際の効果を確認します。
+256 GiB では 600 GiB に足りません。768 GiB ならピーク時に 168 GiB の余白があります。本番同時実行時のスパイク、完了実行当たりコスト、対象 AZ での提供とクォータを確認してください。
 
-## よくある落とし穴
+## 通信と障害境界に合わせて配置を選ぶ
 
-- **vCPU数だけで選ぶこと。** メモリ、ネットワーク、ストレージの上限が結果を左右することが多くあります。
-- **定常負荷をバースト可能インスタンスで動かすこと。** クレジットが枯渇します。
-- **リトライ計画なしでクラスタープレイスメントを使うこと。** 1つのAZでのキャパシティエラーにより起動が停止します。すべてのインスタンスを同時に起動し、フォールバックを用意してください。
-- **レイテンシに敏感なノードを複数AZに分散させること。** AZ間のレイテンシとコストが密結合ジョブに悪影響を及ぼします。
-- **Gravitonを無視すること。** 多くのLinuxワークロードは、再コンパイルやベースイメージの変更だけでより安価かつ高速に動作します。
-- **メモリメトリクスを収集していないこと。** EC2はデフォルトではメモリをCloudWatchに報告しません。エージェントをインストールしてください。
+クラスタープレイスメントグループは密結合ノードを単一 AZ 内の高帯域ネットワークセグメントへ配置します。Elastic Fabric Adapter（EFA）は対応 HPC アプリに低レイテンシ転送を提供します。チェックポイントは AZ 外に保管してください。
 
-## 試験のポイント
+32 ノード 80 分から 64 ノード 50 分へ短縮された場合、速度比は 1.6 倍ですが消費は 2,560 対 3,200 ノード分です。EFA による通信時間削減は別個に記録します。
 
-- ワークロードのボトルネック（コンピュート、メモリ、ストレージ、アクセラレータ）からインスタンスファミリーを選択します。
-- レイテンシ、障害分離、または大規模分散システムに応じてプレイスメントグループタイプを選択します。
-- HPCおよび機械学習にはEFAと拡張ネットワーキングを使用します。
-- バースト可能インスタンスが適する場面を判断します。
-- 需要パターンに一致するスケーリングメトリクスとポリシーを選択します。
+スプレッドプレイスメントグループはリージョン内のラックレベル分散で 1 AZ・1 グループあたり最大 7 実行インスタンスを別ラックへ置きます。パーティションプレイスメントグループは分散データ系向けにラックをパーティション分離します。AZ 全体の喪失に耐えるには複数 AZ を使ってください。
 
-## まとめ
+## ピークに対するポータルの応答をテストする
 
-- インスタンスファミリーはコンピュート、メモリ、ストレージ、アクセラレータ、HPCのニーズに対応します。Gravitonはコストパフォーマンスに優れています。
-- バースト可能なTインスタンスは、スパイクがあり平均負荷が低いワークロードに適しています。
-- クラスター、分散、パーティションの各プレイスメントグループは、レイテンシと障害ドメインを制御します。
-- メトリクスとCompute Optimizerを使用して適正サイズ化を行います。
-- 適切なメトリクスを用いたAuto Scalingにより、需要の変化に応じて安定したパフォーマンスを維持できます。
-- EFAとNitroがHPCおよびML向けのネットワーキングを提供します。
+バーストインスタンスはベースライン超えに CPU クレジットを使います。Standard モードでは枯渇時にベースラインへ制限され、Unlimited モードでは超過料金が発生し得ます。需要サイクル全体でクレジットとレイテンシを確認します。
+
+営業時間ピークが予測可能なら開場前のスケジュール増強と target tracking を併用します。AWS Compute Optimizer も参考にできますが、季節ピークやメモリ指標が欠ける場合はサイズ縮小を採用しないでください。
+
+リリース記録に新旧タイプ、CPU アーキテクチャ、ソフトウェア版、イメージ、入力サイズ、ピーク負荷を残し、同一クエリで再検証してください。
+
+:::exam-lens 仕様、配置、弾力性を区別する
+実測ボトルネックからインスタンスカテゴリを選び、通信・分離要件には配置と適切なネットワークインターフェースを使い、変動需要には弾性キャパシティを当てます。変更後は対象リージョンで同一テストデータにより検証してください。
+:::

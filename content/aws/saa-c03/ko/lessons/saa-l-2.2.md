@@ -1,105 +1,113 @@
 ---
 id: saa-l-2.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
 lang: ko
-title: "고가용성 기초: 리전, 가용 영역, Route 53 및 단일 장애 지점 제거"
-summary: "다중 AZ, 로드 밸런싱, 상태 검사 및 Route 53 라우팅을 사용하여 구성 요소 및 가용 영역 장애에서도 살아남는 아키텍처를 설계합니다."
+title: "고가용성 기초: 리전, 가용 영역, Route 53 및 단일 장애점 제거"
+summary: "다중 AZ, 로드 밸런싱, 상태 검사 및 Route 53 라우팅으로 구성 요소와 가용 영역 장애를 견디는 아키텍처를 설계합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html
+    title: "REL10-BP01 Deploy the workload to multiple locations"
+    checked: 2026-12-23
+    expect: ["availability zones", "multiple locations"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+    title: "Health checks for Application Load Balancer target groups"
+    checked: 2026-12-23
+    expect: ["fails open", "target.responsecodemismatch"]
+  - url: https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html
+    title: "Route 53 AliasTarget API reference"
+    checked: 2026-12-23
+    expect: ["evaluatetargethealth", "target groups"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+    title: "Choosing a routing policy"
+    checked: 2026-12-23
+    expect: ["latency", "weighted", "geolocation"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html
+    title: "How Amazon Route 53 chooses records when health checking is configured"
+    checked: 2026-12-23
+    expect: ["evaluate target health", "secondary record"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-target-health.html
+    title: "AWS CLI reference: elbv2 describe-target-health"
+    checked: 2026-12-23
+    expect: ["--target-group-arn", "targethealthdescriptions"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+    title: "Regional NAT gateways for automatic multi-AZ expansion"
+    checked: 2026-12-23
+    expect: ["regional nat gateway", "automatic mode"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "synchronously replicates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief 청구 포털이 유일한 가용 영역을 잃었습니다
+한 보험사가 단일 EC2 인스턴스에서 포털과 MySQL 데이터베이스를 실행합니다. 전원 사고로 포털이 5시간 동안 중단되었습니다. 변경 티켓은 단일 가용 영역에 장애가 나도 고객이 계속 청구를 제출하도록 요구합니다. 비즈니스 목표는 연간 가용성 99.95%입니다. 손해사정사도 장애 전후에 제출된 청구가 기록되었는지 명확히 알 수 있어야 합니다.
+:::
 
-한 지역 보험사가 단일 가용 영역에 로컬 MySQL 데이터베이스와 하나의 EC2 인스턴스로 청구 포털을 운영하고 있습니다. 지난달 해당 AZ에 전력 장애가 발생해 포털이 5시간 동안 중단되었습니다. 이제 비즈니스는 포털에 대해 99.95% 가용성 목표를 제시하며, 두 번째 클라우드로 이동하지 않고 모든 단일 장애 지점을 나열하고 이를 제거하는 설계를 요청했습니다.
+## 브라우저에서 내구성 스토리지까지 청구를 추적하십시오
 
-## 알아야 할 핵심 내용
+리전에는 여러 가용 영역(AZ)이 있습니다. EC2 인스턴스와 단일 AZ EBS 볼륨은 각각 하나의 AZ에 있습니다. 서브넷은 하나의 AZ에 속하므로 같은 AZ의 두 서브넷을 고르면 동일 장애 경계 안의 두 네트워크 대역일 뿐입니다. Application Load Balancer(ALB)와 EC2 Auto Scaling 그룹은 서로 다른 AZ의 서브넷을 포함할 수 있습니다. 데이터 경로에서는 RDS Multi-AZ DB 인스턴스 배포가 다른 AZ에 대기 인스턴스를 제공합니다. 현재 인스턴스 주소를 저장하지 말고 데이터베이스 엔드포인트를 사용하십시오. 업로드는 AZ 전반에 중복 저장하는 적절한 S3 스토리지 클래스에 보관하십시오. 블록 스토리지에 의존하는 자체 관리 서비스는 지원 구성에서 EBS Multi-AZ 볼륨도 활용할 수 있습니다. 컴퓨팅 및 앱 복구는 볼륨 장애 조치와 별도로 계획하십시오.
 
-### 가용성과 내결함성
+포털은 문서 업로드와 해당 데이터베이스 레코드를 포함해 청구 단위로 살아남아야 합니다. 데이터베이스 커밋 후 HTTP 응답을 잃은 고객은 다시 시도할 수 있습니다. 클라이언트 생성 제출 ID를 사용하면 중복 청구를 열지 않고 첫 시도를 조회할 수 있습니다. 세션 상태도 대상 변경을 견뎌야 합니다. 브라우저가 어떤 인스턴스에든 재연결할 수 있도록 공유 스토어에서 기존 세션을 찾거나 클라이언트 요청으로 검증하십시오.
 
-**가용성(Availability)**은 시스템이 정상 작동하는 시간의 비율입니다. 흔히 백분율로 표시합니다. 99.9%는 연간 약 8.8시간, 99.95%는 약 4.4시간, 99.99%는 약 53분의 가동 중단을 허용합니다. **고가용성(HA)**은 구성 요소에 장애가 발생해도 시스템이(짧은 중단이 있을 수 있지만) 계속 작동함을 의미합니다. **내결함성(Fault tolerance)**은 한 걸음 더 나아가 중단 없이, 데이터 손실 없이 계속 작동하며 일반적으로 비용이 더 높습니다. **복원력(Resilience)**은 장애와 재해로부터의 복구를 포함합니다. 직렬로 연결된 구성 요소로 구축된 시스템의 예상 가용성은 각 가용성의 곱이므로 요청 경로에 종속성이 추가될 때마다 가용성이 낮아집니다. 병렬로 배치된 이중화 구성 요소는 가용성을 높입니다.
+명확한 브라우저-데이터베이스 경로 밖의 종속성을 찾으십시오. 예를 들어 외부 주소 확인 서비스 호출입니다. 영역별 퍼블릭 NAT gateway를 쓴다면 각 AZ에 자체 게이트웨이와 로컬 라우팅을 두십시오. 대신 Regional NAT gateway가 맞다면 단일 리전 게이트웨이 ID로 AZ 간 이그레스를 제공할 수 있습니다. 자동 모드에서는 워크로드가 있는 AZ로 확장됩니다. [VPC 사용자 가이드](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html)가 두 모드와 라우팅 구조를 설명합니다. 생존 서브넷의 아웃바운드 호출을 테스트하고 다운스트림 원본 주소 허용 목록도 고려하십시오.
 
-### AWS 글로벌 인프라
+## 장애 전에 용량을 예약하십시오
 
-**리전(Region)**은 격리된 여러 **가용 영역(AZ)**이 있는 지리적 영역입니다. AZ는 독립적인 전력, 냉각 및 네트워킹을 갖춘 하나 이상의 데이터 센터로, 리전의 다른 AZ와 짧은 지연 시간의 링크로 연결됩니다. 대부분의 설계는 하나의 리전 내에서 최소 두 개 이상의 AZ에 워크로드를 분산하며, 비즈니스가 리전 재해 복구나 글로벌 지연 시간 단축을 요구할 때만 여러 리전에 분산합니다. **Local Zones**와 **Wavelength Zones**는 도시 및 통신사 네트워크로 확장됩니다. 일부 서비스는 영역 단위(EC2 인스턴스, EBS 볼륨, 서브넷, NAT 게이트웨이)이고, 일부는 설계상 리전 단위로 자동 다중 AZ를 지원하며(S3, DynamoDB, SQS, Lambda, ELB), 일부는 글로벌 서비스입니다(IAM, Route 53, CloudFront).
+부하 테스트에서 청구 제출 피크가 초당 180요청이고 3개 AZ의 각 대상이 안전하게 처리할 수 있는 수준이 초당 90요청이라고 가정하십시오. 평상시에는 AZ당 초당 60요청을 처리합니다. 한 AZ가 중단되면 정상 2개 AZ가 각 90씩 감당해 가정하에서 피크를 정확히 충족합니다. 불균등 트래픽, 동시 배포 및 DB 연결 경합을 대비한 여유를 추가하십시오. 손상된 AZ가 빠지는 동안 기존 정상 용량으로 계속 서비스하는 것이 목표입니다. 새 인스턴스 시작은 애플리케이션 허용 시간보다 오래 걸릴 수 있습니다.
 
-### 찾아내야 할 단일 장애 지점
+연간 가용성 99.95%의 예시 예산은 365일 기준 약 4시간 23분입니다. 5시간 사고는 이미 이를 초과합니다. 웹 계층 99.99%와 DB 계층 99.95%의 독립 직렬 종속을 대략 계산하면 전체는 약 99.94%입니다. 복구가 가장 느린 곳이 데이터베이스라면 거의 실패하지 않는 계층을 개선해도 효과가 작다는 점을 보여 줍니다. 제품 SLA는 자체 조건에 따라 측정됩니다. 포털 목표 추적에는 외부 프로브와 운영 원격 분석의 성공 청구 트랜잭션을 집계하십시오.
 
-| 구성 요소 | 취약한 설계 | 복원력 있는 설계 |
-|---|---|---|
-| 컴퓨팅 | 단일 인스턴스 | 로드 밸런서 뒤의 2개 이상 AZ에 걸친 ASG |
-| 데이터베이스 | 단일 AZ 인스턴스 | Multi-AZ RDS, 복제본이 있는 Aurora, DynamoDB |
-| 로드 밸런서 | 자체 관리형 단일 프록시 | ELB(관리형, 다중 AZ) |
-| 아웃바운드 경로 | 단일 NAT 게이트웨이 | AZ당 하나의 NAT 게이트웨이 |
-| DNS | 단일 DNS 서버 | Route 53 |
-| 스토리지 | 인스턴스 스토어 또는 단일 EBS 볼륨 | S3, EFS(다중 AZ) 또는 복제된 블록 데이터 |
-| 연결 | 단일 VPN 또는 Direct Connect 링크 | 이상적으로는 별도 위치의 두 개 링크 |
-| 인력 및 프로세스 | 수동 복구 단계 | 자동화되고 테스트된 런북 |
+:::predict 3개 AZ 플릿이 피크 시 초당 180요청이 필요하고 각 AZ가 75요청을 감당할 수 있다면 피크 시 한 AZ를 잃을 수 있습니까?
+생존한 2개 AZ는 합쳐서 초당 150요청만 처리할 수 있습니다. AZ당 사전 프로비저닝 용량을 늘리거나 피크 부하를 줄이거나 수요를 용량 안으로 낮추는 정의된 저하 모드를 허용하십시오.
+:::
 
-### Elastic Load Balancing 및 상태 검사
+## 변경 중 대상 그룹을 점검하십시오
 
-로드 밸런서는 활성화된 AZ의 정상 대상으로만 트래픽을 보냅니다. AZ에 장애가 발생하면 로드 밸런서는 해당 대상의 사용을 중지하고 Auto Scaling 그룹은 남은 AZ에서 대체 인스턴스를 시작합니다. 남은 AZ가 부하를 흡수할 수 있는 충분한 용량을 갖추도록 해야 합니다. 두 개의 AZ를 사용하는 경우 각 AZ가 피크의 100%를 감당할 수 있어야 하며, 세 개의 AZ를 사용하는 경우 각 AZ를 약 67% 수준으로 운영합니다. 상태 검사는 종속성을 얕게 테스트해야 합니다. 데이터베이스를 호출하는 검사는 데이터베이스가 느려질 때 연쇄 장애를 일으킬 수 있으며, 프로세스가 실행 중인지만 확인하는 검사는 손상된 인스턴스로 트래픽을 계속 보낼 수 있습니다. 신중하게 선택하십시오.
-
-### Amazon Route 53
-
-Route 53은 상태 검사 기능을 갖춘 고가용성 DNS 서비스입니다. 라우팅 정책은 다음과 같습니다.
-
-| 정책 | 동작 | 용도 |
-|---|---|---|
-| 단순(Simple) | 하나의 레코드, 하나 이상의 값 | 단일 리소스 |
-| 가중치 기반(Weighted) | 비율에 따라 트래픽 분할 | 점진적 마이그레이션, 블루/그린, A/B 테스트 |
-| 지연 시간 기반(Latency) | 지연 시간이 가장 짧은 리전으로 라우팅 | 리전별 스택을 갖춘 글로벌 애플리케이션 |
-| 장애 조치(Failover) | 액티브-패시브. 정상이면 기본, 아니면 보조 | 재해 복구, 정적 폴백 사이트 |
-| 지리 위치(Geolocation) | 사용자 위치 기준 | 콘텐츠 현지화, 규정 준수 |
-| 지리 근접(Geoproximity) | 편향(bias)을 포함한 거리 기준 | 리전 간 부하 이동 |
-| 다중값 응답(Multivalue answer) | 최대 8개의 정상 레코드 | 단순한 클라이언트 측 분산 |
-| IP 기반(IP-based) | 클라이언트 CIDR 기준 | ISP 또는 기업 네트워크별 라우팅 |
-
-**상태 검사(Health checks)**는 엔드포인트, 다른 상태 검사 또는 CloudWatch 경보를 모니터링합니다. **별칭 레코드(Alias records)**는 쿼리 비용 없이 AWS 리소스(ELB, CloudFront, S3 웹사이트, API Gateway)를 가리키며 영역 에이펙스(zone apex)에서 작동합니다. 리졸버가 TTL 동안 응답을 캐시하므로 낮은 TTL이 장애 조치 속도를 높입니다. Route 53 Application Recovery Controller는 복잡한 장애 조치를 위한 라우팅 제어와 준비 상태 검사를 추가합니다.
-
-### 장애를 대비한 설계
-
-구성 요소가 실패한다고 가정하십시오. 제한 시간, 지수 백오프 및 지터가 포함된 재시도, 회로 차단기, 그리고 우아한 성능 저하(캐시되거나 축소된 콘텐츠 제공)를 사용합니다. **정적 안정성(static stability)**을 적용합니다. 장애 발생 중 컨트롤 플레인 API를 호출할 필요 없이 계속 작동하는 시스템으로, 예를 들어 비상 시 새 인스턴스를 시작하는 데 의존하지 않고 각 AZ에 이미 용량을 실행해 두는 방식입니다. 게임 데이와 적절한 경우 AWS Fault Injection Service로 연습하십시오.
-
-## 실무 작동 방식
-
-청구 포털의 재설계는 다음과 같습니다.
-
-1. 두 개의 추가 AZ에 프라이빗 서브넷 두 개를 더 만들고 애플리케이션용 시작 템플릿을 생성합니다.
-2. 3개의 AZ에 걸쳐 ASG(최소 3, 최대 9)를 배치하고 ALB 대상 그룹에 등록합니다. 로드 밸런서 상태 검사를 가벼운 `/health` 경로로 설정합니다.
-3. 로컬 MySQL을 RDS Multi-AZ(다음 레슨)로 교체합니다. 업로드된 문서는 S3에 저장합니다.
-4. 각 AZ에 NAT 게이트웨이를 생성하고 AZ별로 자체 NAT 게이트웨이를 가리키는 라우팅 테이블을 하나씩 생성합니다.
-5. Route 53에서 ALB를 가리키는 별칭 레코드를 생성합니다. ALB에 대한 Route 53 상태 검사에 연결된 장애 조치 보조 대상으로 S3의 정적 유지 관리 사이트용 두 번째 레코드 세트를 생성합니다.
-6. 게임 데이를 실행합니다. 한 AZ의 모든 인스턴스를 중지하고 포털이 유지되며 ASG가 재균형을 맞추는지 확인합니다.
-
-CLI에서 Route 53 장애 조치 상태 검사를 생성합니다.
+샌드박스 청구 리스너에 맞춰 첫 번째 [AWS CLI target-health 예제](https://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-target-health.html#examples)를 조정하십시오. 읽기 전용 명령입니다. 샌드박스의 대상 그룹 ARN과 리전으로 교체하십시오. 계정 번호와 리소스 식별자는 예시입니다.
 
 ```bash
-aws route53 create-health-check --caller-reference portal-2026-11 \
-  --health-check-config Type=HTTPS,FullyQualifiedDomainName=portal.example.com,ResourcePath=/health,RequestInterval=30,FailureThreshold=3
+target_group_arn='arn:aws:elasticloadbalancing:eu-west-1:111122223333:targetgroup/claims-training/73e2d6bc24d8a067'
+aws elbv2 describe-target-health --region eu-west-1 \
+  --target-group-arn "$target_group_arn" \
+  --query 'TargetHealthDescriptions[].{Target:Target.Id,State:TargetHealth.State,Reason:TargetHealth.Reason}' \
+  --output json
 ```
 
-가용성 추정: 웹 계층(3개 AZ)이 99.99%이고 데이터베이스 계층(Multi-AZ)이 99.95%이며 직렬로 연결되어 있다면, 결합된 가용성은 약 99.94%입니다. 따라서 여기서는 데이터베이스 계층이 전체 결과를 결정합니다.
+아래 시뮬레이션 출력은 응답 스키마에서 대상 ID, 상태 및 사유를 투영합니다. 정상 대상에는 사유 코드가 없습니다. 두 번째 대상은 구성된 성공 매처 밖의 응답 코드를 반환했습니다.
 
-## 흔한 실수
+```json
+[
+  {"Target": "i-0123456789abcdef0", "State": "healthy", "Reason": null},
+  {"Target": "i-0fedcba9876543210", "State": "unhealthy", "Reason": "Target.ResponseCodeMismatch"}
+]
+```
 
-- **두 AZ를 각각 60% 용량으로 산정하는 실수.** 하나가 실패하면 다른 하나가 120%를 감당해야 합니다. 한 AZ의 손실에 대비해 용량을 계획하십시오.
-- **요청 경로에 숨겨진 공유 종속성.** 하나의 NAT 게이트웨이, 하나의 라이선스 서버 또는 하나의 DNS 전달자가 이중화를 무효화합니다.
-- **너무 깊거나 너무 얕은 상태 검사.** 연쇄 장애를 일으키지 않으면서 실제 장애를 감지하도록 조정하십시오.
-- **장애 조치 레코드의 높은 DNS TTL.** 클라이언트가 몇 분 또는 몇 시간 동안 이전 응답을 유지합니다.
-- **기본값으로 멀티 리전을 선택하는 실수.** 비용과 복잡성이 증가합니다. 요구 사항이 필요로 할 때만 사용하십시오.
-- **장애 조치를 한 번도 테스트하지 않는 실수.** 테스트되지 않은 복구 계획은 대개 실패합니다.
+새로 배포된 대상이 모두 상태 경로에서 리디렉션을 반환하면 의도한 포트·경로를 프로브하는지와 매처가 허용하는 상태 코드를 확인하십시오. 그 경로가 요청 처리 준비 상태를 검사하는지도 확인하십시오. DB 장애가 운영자에게 보이도록 전체 청구 트랜잭션도 별도로 프로브하십시오. 활성화된 모든 AZ에서 대상 그룹의 모든 대상이 비정상이 되면 ALB는 fail open으로 동작해 해당 대상으로 라우팅할 수 있습니다. 대시보드에 녹색을 띄우려고 매처를 넓히지 말고 응답 코드를 진단하십시오.
 
-## 시험 핵심 포인트
+## 각 엔드포인트의 DNS 결정을 선택하십시오
 
-- 단일 장애 지점을 식별하고 관리형 다중 AZ 대체 방안을 제안합니다.
-- 장애 조치, 지연 시간, 가중치 기반 또는 지리적 요구 사항에 맞는 Route 53 라우팅 정책을 선택합니다.
-- 다중 AZ(가용성)와 멀티 리전(재해 복구 또는 지연 시간) 사이에서 결정합니다.
-- 가용성 목표를 아키텍처와 연결합니다.
-- 한 AZ의 손실에서도 견딜 수 있도록 용량을 산정합니다.
+대상 검사는 ALB가 특정 백엔드에 요청을 보낼지 답합니다. Route 53은 DNS 응답을 선택합니다. Route 53 별칭이 ALB를 가리키고 `EvaluateTargetHealth`를 활성화하면, 등록된 대상이 있는 각 연결 대상 그룹에 정상 대상이 있어야 하며 등록된 대상이 없는 연결 대상 그룹은 비정상으로 간주됩니다. 롤아웃 중 대상 그룹을 연결하기 전에 빈 그룹의 별칭 영향을 검토하십시오. 장애 조치 쌍에서는 정상 보조 대상을 유지하고 ALB 개별 대상과 별도로 상태 구성을 테스트하십시오.
 
-## 요약
+재귀 확인자는 Route 53이 선택을 바꾼 뒤에도 이전에 캐싱한 응답을 계속 반환할 수 있습니다. 애플리케이션도 재시도와 기존 연결을 처리해야 합니다. 연습 중 일반 확인자를 쓰는 클라이언트와 새 DNS 조회를 모두 측정하십시오. 유지보수 엔드포인트는 청구를 받을 수 있는지 고객에게 알려야 합니다. 정상 안내 페이지는 리전 장애 중 혼란을 줄이지만 청구 제출 목표를 충족하려면 동작하는 복구 스택이 필요합니다.
 
-- 가용성은 시스템이 작동하는 시간의 비율입니다. 직렬 종속성은 가용성을 낮추고 이중화는 높입니다.
-- 리전에는 격리된 AZ가 포함됩니다. 계층을 최소 2개, 가급적 3개 AZ에 분산합니다.
-- 상태 검사가 적용된 ELB와 Auto Scaling 그룹은 실패한 대상을 자동으로 교체합니다.
-- Route 53은 상태 검사 기반 장애 조치, 가중치 기반, 지연 시간 기반 및 지리적 라우팅을 제공합니다.
-- AZ당 하나의 NAT 게이트웨이를 생성하고 다른 숨겨진 단일 장애 지점을 제거합니다.
-- 장애를 정기적으로 테스트합니다.
+| DNS 요구 사항 | Route 53 정책 | 운영 결정 |
+|---|---|---|
+| 기본이 비정상이면 백업 엔드포인트 사용 | Failover | 보조도 실패할 때를 포함해 기본 장애 동작 검증 |
+| 변경 중 DNS 응답 일부를 이동 | Weighted | DNS 캐시가 가중치와 요청량을 분리하므로 실제 요청률 확인 |
+| 사용자 위치에서 지연 시간이 낮은 리전 선호 | Latency | 후보 리전에 준비된 앱 스택 배포 |
+| 지리적 위치에 따라 엔드포인트 매핑 | Geolocation | 더 구체적인 일치가 없는 위치용 기본 레코드 제공 |
+
+## 단일 AZ 수락 테스트를 실행하십시오
+
+승인된 연습으로 격리 환경에서 한 AZ의 앱 대상을 서비스에서 제외하십시오. AZ별 정상 대상 수, 청구 성공률, 복구 시간 및 테스트 청구 ID를 기록하십시오. 수락된 각 청구마다 업로드와 DB 결과를 비교하십시오. 검토에서 놓친 경로 종속성을 찾도록 아웃바운드 확인 호출도 포함하십시오. 이후 AZ를 복원하고 다음 장애 테스트 전에 정상 용량 복귀를 확인하십시오. 리전 재해 복구는 자체 수락 기준이 있는 별도 연습이 필요합니다.
+
+:::exam-lens 배포 경계를 장애에 맞추십시오
+한 AZ 안의 여러 인스턴스는 인스턴스 이중화를 높입니다. AZ 손실을 견디려면 다른 AZ에 준비된 용량과 생존 데이터 경로가 필요합니다. ALB 상태는 대상 선택을 제어하고 Route 53 상태는 DNS 선택을 제어합니다. 질문에 설명된 장애에 맞는 라우팅 정책과 복구 메커니즘을 선택하십시오.
+:::

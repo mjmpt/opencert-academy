@@ -1,117 +1,98 @@
 ---
 id: saa-l-4.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.2]
 lang: es
-title: "Cómputo optimizado en coste: opciones de compra, Spot, Savings Plans y dimensionado"
-summary: "Cómo reducir el coste de cómputo de EC2 y de contenedores eligiendo entre bajo demanda, Savings Plans, instancias reservadas y Spot, dimensionando con Compute Optimizer, usando Graviton y sin servidor, y programando los recursos que no son de producción."
+title: "Cómputo optimizado en costes: opciones de compra, Spot, Savings Plans y dimensionamiento"
+summary: "Elija una opción de compra EC2 a partir de una demanda medida y distinga un compromiso de precio de una garantía de capacidad."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
+    title: "AWS Savings Plans types"
+    checked: 2026-12-23
+    expect: ["compute savings plans", "ec2 instance savings plans", "fargate"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html
+    title: "Using the Savings Plans utilization report"
+    checked: 2026-12-23
+    expect: ["utilization", "commitment"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ce/get-savings-plans-utilization.html
+    title: "AWS CLI reference: get-savings-plans-utilization"
+    checked: 2026-12-23
+    expect: ["--time-period", "usedcommitment"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html
+    title: "Spot Instance interruption notices"
+    checked: 2026-12-23
+    expect: ["two minutes", "hibernation"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html
+    title: "Reserved Instances for Amazon EC2 overview"
+    checked: 2026-12-23
+    expect: ["billing discount", "reserved instances"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+    title: "Amazon EC2 On-Demand Capacity Reservations"
+    checked: 2026-12-23
+    expect: ["availability zone", "capacity reservation"]
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html
+    title: "What is AWS Compute Optimizer?"
+    checked: 2026-12-23
+    expect: ["recommendations", "utilization metrics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief Tres cargas de cálculo aparecen en una sola factura
+Un editor mantiene una flota web EC2 toda la semana, añade trabajadores durante lanzamientos de libros y ejecuta trabajos de renderizado que pueden reanudarse desde puntos de control. El entorno de preproducción también funciona de noche cuando nadie lo usa. Finanzas pregunta qué gasto puede comprometer el equipo y qué costes pueden bajar con la demanda. El ticket de operaciones exige demostrar que el tráfico del lanzamiento y el plazo del renderizado siguen cumpliéndose después del cambio.
+:::
 
-## Escenario
+## Medir la demanda de referencia antes de cambiar la compra
 
-Un minorista en línea ejecuta 120 instancias EC2, todas bajo demanda. Los servidores web de producción funcionan las 24 horas a un 15 por ciento aproximado de CPU en tipos de instancia grandes. El procesamiento nocturno de imágenes se ejecuta en una flota que permanece inactiva 20 horas al día. Los entornos de desarrollo y pruebas funcionan todo el fin de semana. El director financiero pide al equipo de arquitectura que reduzca un tercio el gasto en cómputo este trimestre sin perjudicar el rendimiento del sitio de clientes.
+Enumere el uso por hora y por mes para cada carga. Separe el cálculo estable y apto de la utilización variable. Use recomendaciones de AWS Compute Optimizer y datos de CloudWatch para detectar recursos sobredimensionados. Revise siempre las métricas y el periodo de observación. Una instancia con una media mensual baja todavía puede tener el tamaño correcto si atiende un pico recurrente de una hora. Mida latencia, rendimiento y presión sobre los recursos durante el pico con la mezcla real de solicitudes. Dimensione primero la carga para que el compromiso propuesto cubra los recursos que el equipo espera conservar.
 
-## Lo que necesita saber
-### Opciones de compra
+Si la flota de preproducción solo atiende horas laborables programadas, revise las horas automáticas de inicio y parada y asigne un responsable a cada excepción. Detener una instancia EC2 puede suspender el cargo de cómputo de la instancia, mientras que otros recursos, como los volúmenes EBS, siguen facturándose. Puede que preproducción necesite ejecutar un lote o una prueba durante la noche. Compruebe que el horario permite esos trabajos, documente la zona horaria y verifique que la prueba crítica pueda terminar a tiempo. Revise el almacenamiento huérfano y otros recursos por separado.
 
-| Opción | Compromiso | Descuento | Mejor para |
-|---|---|---|---|
-| Bajo demanda | Ninguno | Ninguno | Cargas a corto plazo, impredecibles o nuevas |
-| Savings Plans (Compute) | 1 o 3 años de gasto en dólares por hora | Significativo | Uso constante en EC2, Fargate y Lambda, en cualquier familia o Región |
-| Savings Plans (instancias EC2) | 1 o 3 años, una familia de instancias en una Región | Mayor | Uso estable de una familia concreta |
-| Instancias reservadas (Standard, Convertible) | 1 o 3 años para atributos concretos | Significativo | EC2 constante y algunos servicios gestionados como RDS |
-| Instancias Spot | Ninguno | Descuentos muy grandes | Trabajo tolerante a fallos, flexible e interrumpible |
-| Dedicated Hosts / Instances | Varía | Ninguno (premium) | Necesidades de licencias o de cumplimiento normativo |
+| Demanda o restricción | Opción | Verificación |
+|---|---|---|
+| Cómputo incierto o de corta duración | On-Demand | Uso real por hora y aparición de una base recurrente |
+| Gasto previsible aunque cambien la familia de instancia o la Región | Compute Savings Plans | Gasto apto y utilización bajo el compromiso horario |
+| Uso estable de una familia EC2 en una Región | EC2 Instance Savings Plans | Ámbito de instancias coincidentes y efecto de migraciones previstas sobre la base |
+| Configuraciones coincidentes con un compromiso EC2 existente | Reserved Instance EC2 aplicable | Atributos de facturación y ámbito regional o zonal |
+| Trabajadores tolerantes a interrupciones | Instancias EC2 Spot | Recuperación desde puntos de control y diversidad de capacidad |
+| Capacidad disponible garantizada para atributos EC2 concretos en una AZ | On-Demand Capacity Reservation correspondiente | Capacidad disponible, ubicación y requisitos de recuperación |
 
-Los **Savings Plans** se aplican automáticamente al uso que coincida, hasta el importe horario comprometido. Los **Savings Plans de Compute** son los más flexibles: se aplican a distintas familias de instancias, tamaños, sistemas operativos y Regiones, y también a Fargate y Lambda. Las **instancias reservadas** están ligadas a atributos de la instancia; las RI **Convertibles** pueden cambiarse. Las **reservas de capacidad** garantizan capacidad en una AZ, pero no dan descuento por sí solas; combínelas con Savings Plans o RI.
+## Separar el descuento de la reserva de capacidad
 
-### Instancias Spot
+Compute Savings Plans cubren uso apto de EC2, Fargate y Lambda bajo un compromiso de gasto por hora durante el plazo elegido. EC2 Instance Savings Plans se limitan a una familia de instancias y una Región seleccionadas. El plan puede aplicar tarifas con descuento cuando sus condiciones coinciden con el uso. Si disminuye el uso apto, la parte no utilizada del compromiso sigue siendo un coste. Empiece el modelo con la base que el editor espera mantener durante las horas de baja demanda y compare qué quedaría al precio On-Demand durante un lanzamiento. Incluya en la previsión un posible cambio de familia o Región.
 
-Spot usa capacidad sobrante de EC2 con un gran descuento. AWS puede recuperarla con un **aviso de interrupción de dos minutos**. Spot encaja con trabajos por lotes, compilaciones de CI, renderizado, big data y contenedores sin estado. Diseñe para la interrupción: guarde puntos de control del trabajo, use **grupos de Auto Scaling con instancias mixtas** (una base bajo demanda más Spot), reparta entre varios tipos de instancia y AZ, y use la estrategia de asignación optimizada por capacidad para reducir la tasa de interrupciones.
+Savings Plans aplica tarifas al uso apto. Reserve aparte capacidad real en una AZ si el editor debe poder iniciar una configuración EC2 concreta durante una recuperación. On-Demand Capacity Reservation es un mecanismo de capacidad con atributos de instancia específicos. Una EC2 Zonal Reserved Instance puede incluir una reserva de capacidad para su ámbito coincidente, mientras que una Regional Reserved Instance ofrece el beneficio de facturación sin reservar capacidad en una AZ concreta. Antes de usar un mecanismo para cumplir el objetivo de otro, confirme los compromisos actuales de la cuenta, los requisitos de disponibilidad y las reglas de coincidencia de instancias.
 
-### Dimensionado
+En un cálculo de entrenamiento, suponga que el equipo considera un compromiso horario de 10 unidades monetarias y usa 9,8 con las tarifas de Savings Plans en una hora. La utilización es del 98 por ciento. Esta cifra no indica qué proporción del uso apto total recibió un descuento. La cobertura responde a esa otra pregunta. Una utilización alta del compromiso puede coexistir con bastante uso apto facturado a precio On-Demand. Supervise ambos informes y guarde las hipótesis de uso por carga junto al cálculo. El equipo puede elegir una base menor y aceptar deliberadamente que el pico quede sin cubrir.
 
-**AWS Compute Optimizer** analiza las métricas de CloudWatch y recomienda mejores tipos y tamaños de instancia para EC2, grupos de Auto Scaling, EBS, Lambda y ECS en Fargate. Dimensione antes de comprar compromisos; si no, se compromete con desperdicio. Instale el agente de CloudWatch para obtener métricas de memoria y mejorar las recomendaciones.
+## Consultar la utilización de un periodo de informe real
 
-### Decisiones de arquitectura que reducen el coste
+La [guía de utilización de Savings Plans](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html) explica cómo se mide el porcentaje. La [referencia de utilización de AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/ce/get-savings-plans-utilization.html) define el periodo y los campos de respuesta. La consulta de solo lectura siguiente proyecta valores agregados de un intervalo de entrenamiento. Use una cuenta de informes de costes y un perfil autorizado para Cost Explorer. Actualice los límites a un periodo completado dentro del historial admitido por la API. La fecha inicial se incluye y la fecha final se excluye.
 
-- Las instancias **Graviton** (basadas en Arm) suelen ofrecer mejor relación precio-rendimiento para cargas compatibles.
-- El **Auto Scaling** ajusta la capacidad a la demanda, en lugar de dimensionar para el pico todo el día.
-- Los servicios **sin servidor** como Lambda y Fargate cobran por el uso real; son buenos para cargas irregulares o de bajo volumen.
-- Los **contenedores** permiten meter más cargas en cada instancia.
-- **Programación**: detén las instancias de desarrollo y pruebas fuera del horario laboral con Instance Scheduler o con reglas de EventBridge.
-
-### Visibilidad
-
-Use **Cost Explorer** para ver el uso por servicio, cuente y etiquete, las **recomendaciones de Savings Plans** para el tamaño del compromiso, **AWS Budgets** para las alertas, y las **etiquetas de asignación de costes** para que cada equipo vea sus propios costes.
-
-## Cómo funciona en la práctica
-
-El plan del minorista:
-
-```text
-1. Visibilidad: activar las etiquetas de asignación de costes (equipo, entorno); Cost Explorer por etiqueta
-2. Dimensionar: Compute Optimizer -> capa web m5.2xlarge al 15% de CPU -> m7g.large (Graviton)
-   tras pruebas de carga; Auto Scaling mínimo 4, máximo 16, seguimiento de destino al 50% de CPU
-3. Comprometer: tras dimensionar, comprar un Savings Plan de Compute a 1 año para la base constante
-   (alrededor del 70% del gasto bajo demanda posterior al dimensionado)
-4. Spot: flota de procesamiento de imágenes como grupo de Auto Scaling con política de instancias mixtas,
-   OnDemandBaseCapacity 0, Spot en 6 tipos de instancia, optimizado por capacidad; puntos de control del trabajo en S3
-5. Programar: las instancias de desarrollo y pruebas se detienen a las 19:00 y arrancan a las 07:00 entre semana; apagadas los fines de semana
-6. Seguir: revisión mensual del ahorro en Cost Explorer; alerta de Budgets al 80% del objetivo
+```bash
+aws ce get-savings-plans-utilization \
+  --time-period Start=2026-12-01,End=2026-12-08 \
+  --query 'Total.Utilization.{Used:UsedCommitment,Unused:UnusedCommitment,Percent:UtilizationPercentage}' \
+  --output json
 ```
 
-Fragmento de una política de instancias mixtas para la flota por lotes:
+Registre si los datos de la cuenta seleccionada incluyen a otros equipos y a todos los servicios AWS aplicables. Un agregado puede parecer saludable aunque la carga web haya disminuido y el consumo de otro servicio use el compromiso restante. En la revisión, identifique qué cubre realmente el compromiso y si se espera que ese consumo continúe. Compare periodos consecutivos con el mismo alcance de informe. La consulta del ejercicio solo lee cifras; no crea, compra ni modifica un compromiso tarifario.
 
-```text
-"MixedInstancesPolicy": {
-  "InstancesDistribution": {
-    "OnDemandBaseCapacity": 0,
-    "OnDemandPercentageAboveBaseCapacity": 0,
-    "SpotAllocationStrategy": "capacity-optimized"
-  },
-  "LaunchTemplate": {
-    "Overrides": [ {"InstanceType":"c6i.xlarge"}, {"InstanceType":"c6a.xlarge"},
-                   {"InstanceType":"c7g.xlarge"}, {"InstanceType":"m6i.xlarge"} ]
-  }
-}
-```
+## Ensayar una interrupción de Spot y medir el coste por resultado
 
-### Cálculo aproximado del ahorro
+Use Spot para trabajos de renderizado que puedan detenerse y reanudarse. Guarde puntos de control en almacenamiento duradero y compruebe que una instancia de sustitución pueda leerlos. Si la planificación lo permite, prefiera varios tipos de instancia compatibles y grupos de capacidad, para que una interrupción en un grupo no detenga toda la cola. EC2 suele enviar un aviso dos minutos antes de detener o terminar una instancia Spot. Si se selecciona la hibernación, esta empieza de inmediato. La política de puntos de control no debe depender de recibir un aviso con tiempo suficiente.
 
-Si la capa web cuesta 40.000 USD al mes bajo demanda y el dimensionado la reduce a la mitad, hasta 20.000 USD, un Savings Plan que cubra el 70 por ciento de ese importe (14.000 USD) con un descuento de, por ejemplo, un 30 por ciento, ahorra unos 4.200 USD más. Spot para la flota por lotes y la programación de desarrollo y pruebas añaden más ahorro. El orden importa: primero dimensiona, después compromete y por último optimiza lo que queda.
+Para un ensayo de entrenamiento, simule la pérdida de un trabajador a mitad de una tarea de codificación. Compruebe que el siguiente trabajador restaure el último punto de control y produzca el mismo resultado final que el trabajo sin interrupciones. Mida el tiempo empleado en repetir trabajo y la espera hasta que haya otro trabajador. Una tarifa unitaria inferior sigue siendo una mala elección si los reinicios repetidos hacen imposible cumplir el plazo. Mantenga capacidad estable adecuada para las solicitudes o tareas que no toleren interrupciones.
 
-### Vigilar los compromisos
+Para migrar a AWS Graviton, pruebe la arquitectura de la aplicación y sus dependencias de compilación antes de estimar el ahorro. Para migrar a Lambda o Fargate, compare el tiempo, los recursos, el número de solicitudes y los requisitos de capacidad de la misma carga. Incluya en la comparación los objetivos de servicio y las ventanas de cambio. El cálculo de coste resulta útil si puede verificarse con una carga representativa completada y su consumo correspondiente.
 
-Los compromisos solo ahorran dinero si se usan. Vigile los informes de **utilización** y de **cobertura** de los Savings Plans. Una utilización baja significa que se ha comprometido de más; una cobertura baja significa que podría comprometer más. Revise cada trimestre, y alinee los nuevos compromisos con las migraciones previstas para no comprometerse con familias de instancias que va a abandonar.
+:::exam-lens Relacionar el uso previsible, la tolerancia a interrupciones y la capacidad
+Compare el uso estable real con el compromiso comercial. Use Spot cuando el trabajo pueda reanudarse y mida ese comportamiento. Si el escenario requiere capacidad AWS en una AZ concreta, compruebe explícitamente el mecanismo aplicable de garantía de capacidad.
+:::
 
-### Costes de contenedores y sin servidor
+## Revisar las decisiones de compra según las fechas contractuales
 
-En los contenedores, **ECS y EKS sobre EC2** permiten usar Savings Plans, proveedores de capacidad Spot y el empaquetado (*bin packing*) para llenar las instancias; **Fargate** elimina la gestión de instancias y admite **Fargate Spot** para tareas interrumpibles, y los Savings Plans de Compute también cubren Fargate. En Lambda, el coste depende de las solicitudes, la duración y el tamaño de memoria; más memoria puede terminar antes y a veces costar menos, así que ajústela con mediciones reales. Las funciones Lambda que se ejecutan constantemente con un volumen alto pueden salir más baratas como contenedores. Elija el modelo según el patrón de uso: una carga alta y constante favorece las instancias con compromisos, y una carga irregular o baja favorece lo sin servidor.
-
-### Gobierno que mantiene el ahorro
-
-El ahorro se pierde cuando nadie es responsable de él. Dé a cada equipo un informe mensual de costes por etiqueta, defina presupuestos de AWS Budgets por cuenta con alertas para los responsables, y use las políticas de control de servicios o las políticas de etiquetas de AWS Organizations para exigir etiquetas de asignación de costes en los recursos nuevos. Una revisión mensual breve de los diez cambios de coste más grandes detecta pronto nuevos desperdicios, como una flota de pruebas de carga olvidada o una instancia sobredimensionada lanzada para una demo.
-
-## Errores comunes
-
-- **Comprar instancias reservadas o Savings Plans antes de dimensionar.**
-- **Ejecutar cargas con estado y sensibles a interrupciones en Spot** sin una alternativa.
-- **Usar un único tipo de instancia Spot**, lo que aumenta las interrupciones.
-- **Dejar los entornos de no producción encendidos 24/7.**
-- **Ignorar Graviton** en cargas compatibles.
-- **No etiquetar**, de modo que ningún equipo es responsable de sus costes.
-
-## Enfoque del examen
-
-- Elija entre bajo demanda, Savings Plans, instancias reservadas, Spot y las opciones dedicadas para una carga.
-- Diseñe arquitecturas basadas en Spot que toleren interrupciones.
-- Dimensione con Compute Optimizer y use Auto Scaling.
-- Use lo sin servidor, los contenedores, Graviton y la programación para reducir el coste de cómputo.
-
-## Resumen
-
-- Dimensione primero, y después comprometa con Savings Plans o RI para el uso constante.
-- Spot ofrece grandes descuentos para cargas interrumpibles y flexibles.
-- Los Savings Plans de Compute ofrecen la mayor flexibilidad entre servicios y Regiones.
-- Programe los recursos de no producción y use Auto Scaling para la carga variable.
-- Vigile la utilización y la cobertura de los compromisos.
+Anote la fecha de retirada de la aplicación actual, cualquier migración prevista y la fecha en que Finanzas espera aprobar la compra. Prevea el uso cubierto durante el periodo de solapamiento. Vuelva a calcular la utilización esperada cuando desaparezca el entorno antiguo para que un pico temporal de migración no impulse un compromiso plurianual. Documente la demanda que todavía necesita una reserva de capacidad aunque se revise el compromiso financiero.

@@ -1,123 +1,103 @@
 ---
 id: saa-l-1.1b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
 lang: fr
-title: "Rôles, STS et accès inter-comptes: contrôle d'accès basé sur les rôles"
-summary: "Utilisez les rôles IAM, AWS STS, le changement de rôle, les ID externes et les politiques basées sur les ressources pour accorder un accès temporaire et délimité dans un compte et entre comptes."
+title: "Rôles, STS et accès inter-comptes : contrôle d'accès basé sur les rôles"
+summary: "Configurez la confiance de rôle inter-comptes, limitez la session temporaire résultante et vérifiez l'accès à l'aide d'un rôle de test autorisé."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html
+    title: "Delegate access across AWS accounts using IAM roles"
+    checked: 2026-12-23
+    expect: ["destination account", "originating account"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html
+    title: "Access to AWS accounts owned by third parties"
+    checked: 2026-12-23
+    expect: ["external id", "confused deputy"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html
+    title: "Grant a user permissions to pass a role to an AWS service"
+    checked: 2026-12-23
+    expect: ["iam:passrole", "iam:passedtoservice"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role.html
+    title: "AWS CLI reference: sts assume-role"
+    checked: 2026-12-23
+    expect: ["assumedroleuser", "role chaining", "durationseconds"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html
+    title: "AWS CLI reference: sts get-caller-identity"
+    checked: 2026-12-23
+    expect: ["account", "arn"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Un exécuteur de rapports a besoin d'accéder à deux comptes
+Une entreprise de médias exécute des rapports avec un rôle de charge de travail dans un compte d'opérations. Les rapports mensuels organisés résident dans un compte financier distinct. L'équipe a besoin que l'exécuteur lise les rapports approuvés et laisse les données brutes et les téléversements hors de l'autorisation d'accès. La sécurité demande aussi comment distinguer l'activité de l'exécuteur de celle d'un employé disposant d'un rôle distinct dans le compte d'opérations.
+:::
 
-Un détaillant héberge ses charges de travail de production dans un compte AWS et l'équipe d'analyse dans un autre. L'équipe d'analyse a besoin d'un accès en lecture à un compartiment S3 de production et à une table DynamoDB, et un fournisseur tiers de surveillance a besoin d'un accès en lecture seule aux métriques CloudWatch. La configuration actuelle comporte un utilisateur IAM par analyste en production, avec des clés partagées dans un canal de discussion. L'équipe de sécurité souhaite que chaque accès soit temporaire, auditable et révocable en une seule étape.
+## Définissez séparément l'entrée dans le rôle et l'accès ultérieur
 
-## Ce qu'il faut savoir
+Un rôle IAM possède une politique de confiance qui définit qui ou quoi peut l'assumer. Ses politiques de permissions contribuent à déterminer ce que la session résultante peut faire. Les identifiants temporaires émis par AWS Security Token Service représentent la session de rôle assumée. L'application sous-jacente doit utiliser un fournisseur d'identifiants pris en charge pour obtenir et renouveler les identifiants temporaires. Les employés peuvent obtenir des sessions de rôle temporaires via la fédération d'identités. Les charges de travail reçoivent un rôle approprié du service qui les exécute, tel qu'un profil d'instance EC2, un rôle de tâche ECS ou un rôle d'exécution Lambda.
 
-### Ce qu'est un rôle
+Pour l'accès inter-comptes via un rôle, le compte d'origine autorise l'appelant à invoquer `sts:AssumeRole` sur le rôle de destination prévu. La politique de confiance du rôle de destination autorise le principal d'origine à l'assumer sous réserve de toute condition. Une fois l'appel réussi, AWS évalue les tentatives d'accès qui utilisent la session du rôle de destination. La politique de confiance n'accorde pas d'accès aux données à elle seule. Examinez les permissions du rôle, la politique de ressource, les exigences du service et les contrôles de compte applicables.
 
-Un rôle IAM possède deux types de politiques. La **politique de permissions** indique ce que le rôle peut faire. La **politique d'approbation** (une politique basée sur les ressources attachée au rôle) indique qui peut l'assumer. Un rôle ne possède ni mot de passe ni clés d'accès à long terme. Un mandant (principal) qui l'assume appelle AWS Security Token Service (STS), et STS renvoie des informations d'identification temporaires: un ID de clé d'accès, une clé d'accès secrète et un jeton de session, valables pendant une durée limitée. La durée de session par défaut pour `AssumeRole` est d'une heure, et la durée maximale de session du rôle est configurable (jusqu'à 12 heures).
+| Question | Configuration à inspecter | Observation en répétition |
+|---|---|---|
+| L'exécuteur d'opérations peut-il démarrer une session de rôle financier ? | Permission d'origine d'assumer le rôle financier précis et confiance de destination | L'appel renvoie l'identité de session de rôle prévue |
+| Cette session financière peut-elle lire l'objet S3 approuvé ? | Action et périmètre de ressource demandés par le rôle de destination, plus règles de ressource applicables | Le rapport de formation connu s'ouvre correctement |
+| La session peut-elle lire un rapport de formation non approuvé ou en téléverser un ? | Restrictions de moindre privilège et contrôles côté ressource | Le service rejette les requêtes hors périmètre |
+| Un employé hors du groupe d'acteurs approuvé peut-il emprunter le même chemin ? | Configuration d'origine et de destination pour le rôle réel de l'employé | La tentative d'assumer le rôle est refusée |
 
-Le mandant qui assume un rôle peut être un utilisateur ou un rôle IAM dans le même compte, un mandant dans un autre compte, un service AWS (par exemple le service Lambda ou EC2) ou un fournisseur d'identité externe via la fédération.
+STS renvoie un jeton de session et une expiration avec les identifiants d'accès temporaires. Les applications ont besoin de tous les éléments requis et d'un plan de renouvellement avant expiration. Gardez les identifiants temporaires hors des journaux de support et des captures d'écran. Lorsqu'une session de rôle assume déjà un autre rôle, l'enchaînement de rôles CLI et API limite la session suivante à une heure. Un travail pouvant durer plus longtemps nécessite un mécanisme de renouvellement approuvé ou un autre chemin d'identifiants désigné.
 
-### Opérations STS à connaître
+## Adaptez l'exemple de rôle approuvé du fournisseur
 
-| API | Utilisation |
-|---|---|
-| `AssumeRole` | Un mandant dans votre compte ou un autre compte prend un rôle. L'appel courant pour l'accès inter-comptes. |
-| `AssumeRoleWithSAML` | Un utilisateur authentifié par un fournisseur d'identité SAML 2.0 prend un rôle. |
-| `AssumeRoleWithWebIdentity` | Un utilisateur authentifié par un fournisseur d'identité Web (par exemple OIDC) prend un rôle. Amazon Cognito encapsule cet appel pour les applications mobiles et Web. |
-| `GetSessionToken` | Un utilisateur IAM obtient des informations d'identification temporaires, souvent pour prouver la MFA. |
-| `GetFederationToken` | Un courtier personnalisé obtient des informations d'identification pour un utilisateur fédéré. |
-
-### Rôles de service, profils d'instance et rôles liés à un service
-
-Un **rôle de service** est un rôle qu'un service AWS assume pour agir dans votre compte, par exemple un rôle utilisé par CloudFormation pour créer des ressources. Un **profil d'instance** est le conteneur qui transmet un rôle à une instance EC2, de sorte que l'application lit les informations d'identification depuis le service de métadonnées d'instance et ne stocke jamais de clés. Les fonctions Lambda disposent d'un rôle d'exécution. Les tâches ECS disposent d'un rôle de tâche. Un **rôle lié à un service** est prédéfini par un service, il est créé pour vous et vous ne pouvez pas modifier ses permissions. Les pods EKS peuvent obtenir des rôles pour les comptes de service, afin que chaque charge de travail dispose de ses propres permissions.
-
-### Accès inter-comptes avec des rôles
-
-Il existe deux façons de permettre à un autre compte d'utiliser une ressource.
-
-1. **Rôle dans le compte de la ressource.** Le compte de production crée un rôle dont la politique d'approbation désigne le compte d'analyse (ou un rôle spécifique dans celui-ci). Les analystes assument ce rôle et la politique de permissions limite ce qu'ils peuvent lire. Leur politique basée sur l'identité dans le compte d'analyse doit également autoriser `sts:AssumeRole` sur l'ARN de ce rôle. Lorsqu'ils assument le rôle, ils abandonnent leurs permissions d'origine pour la session et utilisent uniquement celles du rôle.
-2. **Politique basée sur les ressources.** Certains services vous permettent de désigner directement un mandant d'un autre compte dans la politique de ressource (politique de compartiment S3, politique de file d'attente SQS, politique de clé KMS, politique de rubrique SNS, politique de ressource Lambda). L'appelant conserve sa propre identité et ses propres permissions. Pour une requête inter-comptes, les deux côtés doivent l'autoriser: la politique de ressource dans le compte propriétaire et une politique basée sur l'identité dans le compte de l'appelant.
-
-Les rôles conviennent aux situations où une personne ou un outil a besoin de plusieurs services dans l'autre compte. Les politiques de ressources conviennent à une ressource unique utilisée par de nombreux comptes, ou aux services où l'appelant doit conserver sa propre identité, par exemple un compartiment S3 recevant des journaux de plusieurs comptes.
-
-### Tiers et problème du député confus
-
-Lorsqu'un fournisseur assume un rôle dans votre compte, il existe un risque appelé **député confus** (confused deputy): un autre client du même fournisseur pourrait amener ce fournisseur à utiliser son propre ARN de rôle contre votre compte. La défense est l'**ID externe**. Vous générez une valeur unique, ajoutez une condition `sts:ExternalId` à la politique d'approbation et transmettez la valeur au fournisseur. Le fournisseur doit la présenter lorsqu'il assume le rôle. Dans le même esprit, utilisez les conditions `aws:SourceArn` et `aws:SourceAccount` lorsqu'un service AWS agit en votre nom.
-
-### Changement de rôle dans la console
-
-Un utilisateur connecté avec un compte peut basculer vers un rôle dans un autre compte. La console affiche le rôle actif dans la bannière et l'utilisateur peut revenir en arrière. CloudTrail enregistre les appels `AssumeRole` avec l'identité d'origine, ce qui vous permet de tracer qui a fait quoi. Définir un nom de session ou exiger `sts:SourceIdentity` aide à garder cette piste claire.
-
-### Limiter qui peut assumer un rôle
-
-Les conditions des politiques d'approbation peuvent exiger la MFA (`aws:MultiFactorAuthPresent`), limiter à votre organisation (`aws:PrincipalOrgID`) et restreindre à des mandants nommés. Privilégiez la désignation d'un rôle ou d'une organisation, et évitez de faire confiance à la racine (`root`) d'un compte entier à moins de contrôler également ce que les administrateurs de ce compte délèguent.
-
-## Comment cela fonctionne en pratique
-
-Objectif: les analystes du compte `222233334444` lisent le compartiment `orders-prod` dans le compte de production `111122223333`.
-
-Politique d'approbation sur le rôle de production `AnalyticsReadOnly`:
+Le [tutoriel de délégation inter-comptes AWS](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html) décrit un acteur d'origine qui assume un rôle dans un compte de destination pour accéder à S3. Cet exemple fait confiance à un rôle de charge de travail nommé du compte d'origine. L'ID de compte et le nom du rôle sont des espaces réservés. La politique de confiance appartient au rôle de destination. Une politique de permissions de destination distincte doit autoriser les lectures d'objets approuvées spécifiques.
 
 ```json
 {
   "Version": "2012-10-17",
-  "Statement": [{
-    "Effect": "Allow",
-    "Principal": { "AWS": "arn:aws:iam::222233334444:role/AnalystsFederated" },
-    "Action": "sts:AssumeRole",
-    "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
-  }]
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::111122223333:role/ReportRunnerTraining"
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
 }
 ```
 
-Politique de permissions sur le même rôle:
+Demandez à l'équipe propriétaire du compte d'accorder à son rôle `ReportRunnerTraining` le droit `sts:AssumeRole` vers l'ARN du rôle de destination prévu. Liez les permissions dans le compte de destination aux rapports synthétiques, puis définissez la durée maximale de session du rôle selon la tâche. Évitez une confiance globale pour toute une équipe lorsque la demande désigne un seul rôle d'automatisation. Pour la traçabilité, examinez l'événement d'origine et l'identité de session de destination dans CloudTrail. Utilisez un nom de session cohérent ou un schéma pris en charge d'identité source pour aider les opérateurs à relier l'activité à la tâche déclenchante.
 
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [{
-    "Effect": "Allow",
-    "Action": ["s3:GetObject", "s3:ListBucket"],
-    "Resource": ["arn:aws:s3:::orders-prod", "arn:aws:s3:::orders-prod/*"]
-  }]
-}
-```
-
-Un analyste exécute ensuite:
+Dans un sandbox autorisé à deux comptes, utilisez la [commande STS assume-role](https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role.html) avec le profil d'origine. Cet exemple demande une session courte et affiche uniquement son identifiant de rôle. C'est une vérification d'assomption, distincte d'un test d'actions sur les ressources. Si le rôle est configuré dans un profil d'identifiants AWS CLI approuvé, exécutez les vérifications de ressources via ce profil plutôt que d'afficher ou de copier manuellement les identifiants temporaires.
 
 ```bash
-aws sts assume-role \
-  --role-arn arn:aws:iam::111122223333:role/AnalyticsReadOnly \
-  --role-session-name asmith-q3-report
+aws sts assume-role --profile operations-training \
+  --role-arn arn:aws:iam::444455556666:role/ApprovedReportReaderTraining \
+  --role-session-name reconciliation-test \
+  --duration-seconds 900 \
+  --query 'AssumedRoleUser.Arn' --output text
 ```
 
-La réponse contient des informations d'identification temporaires qui expirent. Pour supprimer l'accès, supprimez la relation d'approbation ou le rôle. Aucune clé n'existe nulle part, rien n'a donc besoin d'être traqué.
+Avant de tester les ressources, exécutez `aws sts get-caller-identity` avec le profil du rôle de destination et vérifiez le compte et l'ARN de la session de rôle. Lisez ensuite un objet de formation approuvé et essayez la lecture ou l'écriture hors périmètre avec le même profil. La réussite d'une assomption de rôle ne prouve pas à elle seule que la lecture de l'objet est autorisée. Un problème de renouvellement d'identifiants peut aussi arrêter une tâche même si les politiques sont correctes. Incluez un test après l'expiration de la première session courte et confirmez que la charge de travail suit le chemin de renouvellement attendu.
 
-Pour le fournisseur de surveillance, créez un rôle avec `CloudWatchReadOnlyAccess` et une politique d'approbation désignant le compte du fournisseur avec une condition `StringEquals` sur `sts:ExternalId`. Envoyez l'ID externe via un canal sécurisé et ne le réutilisez jamais entre fournisseurs.
+## Gardez l'accès tiers et le passage de rôle limités à la tâche
 
-## Pièges courants
+Lorsqu'un service tiers assume des rôles clients au nom de plusieurs clients, utilisez le modèle external ID d'AWS avec une valeur unique à la relation client. Configurez la politique de confiance pour le principal attendu du fournisseur et l'external ID. La valeur identifie la relation pour la vérification de confiance. Traitez l'authentification IAM et les permissions limitées du rôle comme les contrôles protégeant les données. Demandez au fournisseur un test de formation réussi utilisant l'ID attribué et vérifiez le refus lorsque l'ID requis est absent dans le sandbox. Lors de la fin de la relation, supprimez l'entrée de confiance et examinez toute permission indépendante sur les ressources.
 
-- **N'accorder que la moitié de la permission inter-comptes.** Une politique d'approbation de rôle sans autorisation dans le compte de l'appelant (ou une politique de compartiment sans autorisation côté appelant) échoue toujours. Vérifiez les deux côtés.
-- **Des clés pour des tiers.** Ne créez pas d'utilisateurs IAM pour les fournisseurs. Utilisez un rôle avec un ID externe.
-- **Durées de session longues par défaut.** Gardez des sessions courtes sauf si une tâche en exige réellement davantage, et attendez-vous à ce que les sessions de rôles enchaînés soient limitées à une heure.
-- **Faire confiance à `root` d'un autre compte de manière trop permissive.** N'importe quel administrateur de ce compte peut alors déléguer l'accès. Désignez un rôle précis lorsque vous le pouvez.
-- **Confondre approbation et permissions.** La politique d'approbation décide qui peut assumer. La politique de permissions décide ce que la session peut faire.
-- **Stocker manuellement des informations d'identification d'instance.** Utilisez le profil d'instance. Ne copiez jamais les informations d'identification d'un rôle dans un fichier.
+Passer un rôle à un service AWS est une opération distincte. Un rôle de déploiement peut avoir besoin de la permission `iam:PassRole` pour choisir le rôle d'exécution d'une fonction Lambda. Limitez cette permission aux ARN de rôle approuvés et au service AWS de destination lorsque pris en charge. Le service Lambda assume le rôle d'exécution selon sa politique de confiance. La personne qui déploie la fonction n'a pas besoin des permissions d'exécution de la fonction dans sa propre session. Incluez l'ARN du rôle d'exécution approuvé et le service récepteur dans la revue de déploiement.
 
-## Points clés de l'examen
+:::exam-lens Suivez le principal à chaque transfert
+Vérifiez qui peut assumer le rôle, quelle session AWS crée et ce que cette session peut faire. Pour la délégation à un tiers, vérifiez l'external ID attendu côté confiance. Pour les déploiements de services, identifiez le rôle que le déployeur peut passer et le service qui l'utilisera.
+:::
 
-- Choisissez les rôles avec des informations d'identification temporaires plutôt que des utilisateurs IAM pour les charges de travail, l'accès inter-comptes et les tiers.
-- Expliquez la différence entre politique d'approbation et politique de permissions, et quand un ID externe est requis.
-- Choisissez entre un rôle inter-comptes et une politique basée sur les ressources.
-- Identifiez l'appel STS qui correspond à SAML, à l'identité Web et à l'accès inter-comptes simple.
-- Concevez un contrôle d'accès basé sur les rôles qui soit auditable via CloudTrail.
+## Examinez ensemble l'appelant et la destination
 
-## Résumé
+Pendant la répétition, l'opérateur du compte source vérifie l'identité active avant de tenter le changement de rôle. L'équipe de destination possède la politique de confiance et confirme l'ARN de l'appelant. Consignez l'ARN renvoyé par l'appel d'assomption de rôle, puis utilisez un profil de formation approuvé configuré pour assumer le rôle lors d'une vérification de destination distincte en lecture seule. Un ARN de rôle renvoyé prouve que le chemin de confiance a fonctionné. La lecture de l'objet prouve l'autorisation ultérieure de l'API AWS pour cet objet. Examinez les deux résultats indépendamment.
 
-- Un rôle possède une politique d'approbation (qui) et des permissions (quoi). STS délivre des informations d'identification temporaires.
-- EC2 utilise des profils d'instance, Lambda utilise des rôles d'exécution, ECS utilise des rôles de tâche.
-- L'accès inter-comptes fonctionne via un rôle assumable ou une politique basée sur les ressources, et les deux comptes doivent l'autoriser.
-- Utilisez un ID externe pour les tiers afin d'éviter le problème du député confus.
-- Les conditions sur les politiques d'approbation (MFA, ID d'organisation, ARN source) restreignent qui peut assumer un rôle.
-- L'accès temporaire est révocable en une seule étape, et CloudTrail enregistre chaque prise de rôle.
+Planifiez une seconde répétition avec un rôle que la destination n'a jamais approuvé. Le résultat attendu est un échec d'assomption de rôle. Conservez le refus attendu avec le test réussi et la décision de déploiement. Si le fournisseur externe bascule vers un nouveau rôle AWS, mettez à jour les conditions de confiance via le processus d'approbation et répétez les deux tests. Lorsque le contrat prend fin, supprimez l'entrée de confiance et examinez également tout droit permanent accordé au fournisseur via des politiques de ressource. Un changement de la confiance de rôle seule laisse d'autres chemins d'accès approuvés à revoir.

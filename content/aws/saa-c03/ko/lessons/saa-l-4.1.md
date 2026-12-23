@@ -1,131 +1,117 @@
 ---
 id: saa-l-4.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.1]
 lang: ko
-title: "비용 최적화된 스토리지: S3 스토리지 클래스, 수명 주기 정책 및 적정 크기의 EBS"
-summary: "액세스 패턴에 맞게 S3 스토리지 클래스를 매칭하고, 수명 주기 규칙으로 전환을 자동화하며, EBS 볼륨 유형을 선택하고, 백업 및 스냅샷 증가를 제어하여 AWS 스토리지 비용을 절감하는 방법을 알아봅니다."
+title: "비용 최적화 스토리지: S3 스토리지 클래스, Lifecycle 정책 및 적정 크기의 EBS"
+summary: "접근 패턴, 보존 요구 사항, 샘플 복원에 걸리는 시간을 기준으로 스토리지 절감액을 추정합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Understanding and managing Amazon S3 storage classes"
+    checked: 2026-12-23
+    expect: ["intelligent-tiering", "glacier", "minimum storage duration"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html
+    title: "Transitioning objects using Amazon S3 Lifecycle"
+    checked: 2026-12-23
+    expect: ["128 kb", "transition request"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html
+    title: "Examples of S3 Lifecycle configurations"
+    checked: 2026-12-23
+    expect: ["abortincompletemultipartupload", "noncurrent"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-lifecycle-configuration.html
+    title: "AWS CLI reference: get-bucket-lifecycle-configuration"
+    checked: 2026-12-23
+    expect: ["lifecycle configuration", "rules"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-12-23
+    expect: ["gp3", "io2"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html
+    title: "Modify a volume with Elastic Volumes"
+    checked: 2026-12-23
+    expect: ["can't decrease", "volume size"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html
+    title: "Archive Amazon EBS snapshots"
+    checked: 2026-12-23
+    expect: ["full snapshot", "archive tier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief 오래된 영상은 비용이 크지만 편집자는 여전히 필요로 합니다
+미디어 회사는 최근 편집 영상과 장기 보존 원본을 하나의 S3 bucket에 보관합니다. 6개월 넘은 객체 대부분이 거의 사용되지 않는데도 스토리지 비용은 늘어납니다. 편집자는 최근 두 달의 영상을 즉시 사용해야 합니다. 오래된 프로젝트는 복원 지연을 문서화한다면 archive에서 복원을 기다릴 수 있습니다. 같은 계정에 변경된 데이터베이스 workload용 EBS volume도 provisioned 상태로 있습니다. 팀은 archive를 이동하기 전에 전체 비용을 비교하고 복원을 테스트해야 합니다.
+:::
 
-## 시나리오
+## 예상 조회와 복원 기한에 따라 객체를 묶습니다
 
-한 미디어 회사의 AWS 청구서를 보면 이제 스토리지 비용이 컴퓨팅 비용보다 높습니다. 분석 결과 객체의 80%가 6개월 이상 읽히지 않았음에도 900TB의 비디오를 S3 Standard에 보관하고 있습니다. 모든 EC2 인스턴스는 "빠르기 때문에" io1 볼륨을 사용하며 대부분 프로비저닝된 IOPS의 10% 미만만 사용하고 있고, 야간 EBS 스냅샷은 영구 보관되고 있습니다. 재무 이사는 데이터 손실이나 편집 워크플로 중단 없이 스토리지 지출을 줄일 계획을 아키텍트에게 요청합니다.
-
-## 알아야 할 핵심 내용
-
-### S3 스토리지 클래스
-
-Amazon S3는 스토리지, 검색 및 최소 보관 기간에 따라 가격이 다른 스토리지 클래스를 제공합니다. 각 액세스 패턴에 맞는 클래스를 선택하는 것이 가장 큰 스토리지 비용 절감 방법입니다.
-
-| 클래스 | 일반적 액세스 | 참고 |
+| 접근 패턴 | 평가할 S3 스토리지 클래스 | 비용 또는 시간 고려 사항 |
 |---|---|---|
-| S3 Standard | 빈번함 | 낮은 지연 시간, 검색 요금 없음 |
-| S3 Intelligent-Tiering | 알 수 없거나 변동됨 | 소액의 모니터링 요금으로 액세스 계층 간 객체를 자동 이동하며, 검색 요금 없음 |
-| S3 Standard-IA | 드물지만 필요 시 빠른 액세스 | 낮은 스토리지 가격, 검색 요금, 최소 스토리지 기간 및 객체 크기 요금 부과 |
-| S3 One Zone-IA | 드물고 재생성 가능한 데이터 | 단일 가용 영역에 저장되며 비용이 낮지만 복원력이 낮음 |
-| S3 Glacier Instant Retrieval | 드물지만 밀리초 단위 액세스 필요 | 즉시 읽기가 가능한 아카이브 요금제 |
-| S3 Glacier Flexible Retrieval | 아카이브, 수 분에서 수 시간 | 더 낮은 스토리지 비용, 속도가 다른 여러 검색 옵션 제공 |
-| S3 Glacier Deep Archive | 장기 아카이브, 수 시간 | 가장 낮은 스토리지 비용 |
-| S3 Express One Zone | 매우 낮은 지연 시간, 단일 AZ | 비용 절감 클래스가 아닌 성능 클래스 |
+| 새 프로젝트를 자주 편집하고 사용량을 예측하기 어려움 | S3 Standard | GB당 retrieval 비용 없이 즉시 접근 |
+| 게시 후 접근 패턴이 달라짐 | S3 Intelligent-Tiering | 적격 객체에 모니터링 및 자동화 비용이 발생하며 선택형 archive tier에는 복원 지연이 있음 |
+| 오래된 프로젝트를 가끔 즉시 접근해야 함 | S3 Standard-IA | GB당 retrieval 비용과 최소 스토리지 기간 또는 객체 크기 비용 |
+| 재생성 가능한 데이터셋 사용량이 적음 | S3 One Zone-IA | 한 AZ 스토리지 경계의 낮은 스토리지 비용 |
+| archive 객체를 가끔 즉시 검색해야 함 | S3 Glacier Instant Retrieval | 최소 기간, 최소 청구 객체 크기 및 retrieval 비용 |
+| 원본 영상 복원은 기다릴 수 있음 | S3 Glacier Flexible Retrieval 또는 S3 Glacier Deep Archive | 복원 시간, retrieval 옵션, 최소 보존 기간 고려 |
 
-드문 액세스 및 아카이브 클래스는 검색 요금이 부과되며 **최소 스토리지 기간**이 있습니다. 크기가 작거나 수명이 짧은 객체를 이러한 클래스로 이동하면 Standard에 두는 것보다 비용이 더 많이 들 수 있습니다. Intelligent-Tiering은 액세스 패턴을 예측할 수 없는 데이터에 적합합니다.
+법무 또는 기록 담당자에게 어떤 객체를 얼마나 오래 보존해야 하는지 묻습니다. 편집자에게 가장 오래된 영상에서 중요한 복원 시간을 확인합니다. 이 답변으로 이동, 만료, 복원 대상이 결정됩니다. bucket 전체에 하나의 스토리지 가격을 적용하지 말고 객체 그룹별 비용을 산정합니다. 저장 바이트, 객체 수, 수집 및 전환 요청, retrieval volume, 최소 기간, 보존된 이전 버전을 따로 계산합니다. GB당 스토리지 가격이 낮아도 각 객체가 작거나 자주 접근되거나 최소 기간 전에 삭제되면 전체 비용이 더 커질 수 있습니다.
 
-### 수명 주기 정책
+예를 들어 두 정책이 오래된 영상의 월 스토리지 비용을 비슷한 금액만큼 줄일 수 있습니다. 하나가 S3 Glacier Flexible Retrieval에 저장한다면 편집자는 원본을 읽기 전에 복원을 기다려야 합니다. 편집자가 오래된 파일을 일주일에 여러 번 바로 열어야 한다면 즉시 접근 tier가 운영 결과에 더 적합할 수 있습니다. 직전 기간에 기록된 접근 내역을 사용하고 평소보다 복원량이 많은 달도 비교에 포함합니다. 격리된 테스트에서 영상 수집, 검색, 복원, 열기에 걸리는 시간을 측정합니다.
 
-**S3 Lifecycle** 규칙은 경과 일수, 접두사 또는 태그를 기준으로 객체에 작업을 자동으로 적용합니다.
+## 적격 prefix 하나에 Lifecycle 규칙을 적용합니다
 
-- **전환 작업(Transition actions)**은 지정된 일수 후 객체를 더 저렴한 클래스로 이동합니다.
-- **만료 작업(Expiration actions)**은 객체, 이전 버전 또는 미완료 멀티파트 업로드를 삭제합니다.
+AWS는 객체 전환 및 불완전 multipart upload 중단을 위한 [Lifecycle 구성 예제](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html)를 제공합니다. 아래 JSON은 이 예제를 교육용 prefix에 맞춰 두 동작으로 나눠 적용합니다. 검토 자료로 사용합니다. 기간은 교육용 선택값이며 실제 bucket을 바꾸기 전에 전체 구성을 검토해야 합니다.
 
-**버전 관리**가 켜져 있으면 이전 버전이 계속 비용을 누적하므로 설정된 기간 이후 **비최신 버전(noncurrent versions)**을 만료시키는 규칙을 추가합니다. 또한 일반 목록에는 보이지 않지만 여전히 요금이 청구되는 **미완료 멀티파트 업로드**도 삭제합니다. **S3 Storage Lens**와 **Storage Class Analysis**는 액세스 패턴을 보여 주며 전환 시점을 결정하는 데 도움을 줍니다.
-
-### 블록 스토리지: EBS 볼륨 유형
-
-| 유형 | 용도 | 비용 참고 |
-|---|---|---|
-| gp3 (범용 SSD) | 대부분의 워크로드 | 기본 성능 포함, 크기와 무관하게 IOPS 및 처리량을 독립적으로 상향 가능 |
-| gp2 | 구형 범용 | 성능이 크기에 연동되며 일반적으로 gp3가 더 저렴함 |
-| io2 / io1 (프로비저닝된 IOPS SSD) | 높고 일관된 IOPS가 필요한 데이터베이스 | 사용 여부와 관계없이 프로비저닝된 IOPS에 대해 요금 지불 |
-| st1 (처리량 최적화 HDD) | 로그와 같은 대용량 순차 워크로드 | GB당 낮은 비용 |
-| sc1 (콜드 HDD) | 거의 액세스하지 않는 데이터 | 가장 낮은 EBS 비용 |
-
-적정 크기 조정(Right-sizing)은 측정된 요구 사항을 충족하는 유형과 크기를 선택하는 것을 의미합니다. `VolumeReadOps`, `VolumeWriteOps` 및 처리량과 같은 CloudWatch 지표는 실제 사용량을 보여 줍니다. IOPS 요구가 보통 수준인 경우 io1에서 gp3로 전환하면 비용이 크게 절감되는 경우가 많습니다. **Elastic Volumes**를 사용하면 분리하지 않고도 유형과 크기를 변경할 수 있습니다.
-
-### 파일 스토리지
-
-**Amazon EFS**는 설정된 기간 동안 액세스하지 않은 파일을 이동시키는 수명 주기 관리 기능과 함께 Standard 및 Infrequent Access(및 Archive) 스토리지 클래스를 제공합니다. **Amazon FSx**는 데이터 중복 제거 및 용량 풀과 같은 자체 비용 옵션을 갖춘 관리형 파일 시스템(Windows File Server, Lustre, NetApp ONTAP, OpenZFS)을 제공합니다.
-
-### 백업 및 스냅샷 비용
-
-EBS 스냅샷은 증분 방식이지만 매일 생성된 모든 스냅샷을 영구 보관하면 비용이 누적됩니다. **Amazon Data Lifecycle Manager** 또는 **AWS Backup** 계획을 사용하여 보존 기간을 설정하고, 복원 시간이 허용되는 경우 장기 스냅샷을 **EBS Snapshots Archive** 계층으로 이동합니다. 삭제된 볼륨의 스냅샷과 더 이상 사용하지 않는 AMI를 삭제합니다.
-
-## 실무 작동 방식
-
-미디어 회사의 계획입니다.
-
-```text
-1. 분석: 비디오 버킷에서 S3 Storage Class Analysis 및 Storage Lens 활성화
-   -> 객체의 80%가 180일 동안 읽히지 않음. 편집은 최근 60일 데이터에서 수행
-2. 접두사 raw/에 대한 수명 주기 규칙:
-   - 60일차: S3 Standard-IA로 전환
-   - 180일차: S3 Glacier Flexible Retrieval로 전환
-   - 비최신 버전: 30일 후 만료
-   - 미완료 멀티파트 업로드: 7일 후 중단
-3. 패턴을 알 수 없는 버킷(마케팅 자산): S3 Intelligent-Tiering
-4. EBS: CloudWatch IOPS 검토. 3,000 IOPS 미만의 io1 볼륨을 gp3로 변환
-5. 스냅샷: 35일 일별 보존을 적용한 AWS Backup 계획, 월별 사본은 아카이브
-6. 측정: 1개월 및 3개월 후 Cost Explorer 스토리지 지출 비교
-```
-
-수명 주기 구성 조각입니다.
-
-```text
+```json
 {
-  "Rules": [{
-    "ID": "raw-video-tiering",
-    "Filter": { "Prefix": "raw/" },
-    "Status": "Enabled",
-    "Transitions": [
-      { "Days": 60,  "StorageClass": "STANDARD_IA" },
-      { "Days": 180, "StorageClass": "GLACIER" }
-    ],
-    "NoncurrentVersionExpiration": { "NoncurrentDays": 30 },
-    "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
-  }]
+  "Rules": [
+    {
+      "ID": "training-footage-transition",
+      "Filter": {"Prefix": "training/footage/"},
+      "Status": "Enabled",
+      "Transitions": [
+        {"Days": 60, "StorageClass": "STANDARD_IA"},
+        {"Days": 180, "StorageClass": "GLACIER"}
+      ]
+    },
+    {
+      "ID": "training-abort-incomplete-upload",
+      "Filter": {"Prefix": "training/footage/"},
+      "Status": "Enabled",
+      "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 7}
+    }
+  ]
 }
 ```
 
-AWS CLI로 볼륨 유형을 변경하는 명령입니다.
+전환 기간은 객체 생성 시점부터 계산됩니다. 180일째에 Standard-IA로 전환된 적격 객체는 그 tier에서 약 120일을 보낸 상태입니다. 선택한 클래스의 허용 전환과 조기 삭제 비용을 확인합니다. 보존 목표보다 먼저 현재 객체를 삭제할 수 있는 규칙도 확인해야 합니다. abort 동작은 지정한 기간이 지나면 불완전 upload part를 제거하고 완료된 영상은 그대로 둡니다. 7일을 선택하기 전에 활성 upload의 실제 길이를 확인합니다. AWS 문서에 따르면 abort 동작은 tag 기반 필터를 사용할 수 없습니다.
 
-```text
-aws ec2 modify-volume --volume-id vol-0abc123 --volume-type gp3 --iops 3000 --throughput 125
+S3는 새로 만들거나 수정한 Lifecycle 전환 구성에 기본 최소 객체 크기를 적용합니다. 128 KB보다 작은 객체는 기본적으로 전환되지 않습니다. 오래된 구성에는 다른 기본값이 있을 수 있으며 명시적인 크기 filter가 문서화된 규칙에 따라 동작을 바꿀 수 있습니다. 작은 객체를 따로 계산합니다. 작은 sidecar 파일 100만 개는 큰 영상 파일 100만 개보다 절감 효과가 훨씬 낮을 수 있습니다. versioning이 활성화되면 current 및 noncurrent 데이터를 따로 확인합니다. noncurrent 보존을 업무 정책에 맞추고 변경 후 복구 가능한 버전이 남아 있는지 확인합니다.
+
+[AWS CLI get-bucket-lifecycle-configuration 참조](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-lifecycle-configuration.html)는 설치된 설정을 확인하는 읽기 작업을 설명합니다. 설정된 sandbox profile과 기존 training bucket을 사용합니다.
+
+```bash
+aws s3api get-bucket-lifecycle-configuration --bucket studio-archive-training \
+  --query 'Rules[].{ID:ID,Status:Status,Prefix:Filter.Prefix,Transitions:Transitions,Abort:AbortIncompleteMultipartUpload}' \
+  --output json
 ```
 
-아카이브하기 전에 편집자에게 이전 영상이 얼마나 빨리 복구되어야 하는지 확인하십시오. Glacier Flexible Retrieval 복원에는 수 분에서 수 시간이 걸립니다. 편집자에게 가끔씩 즉각적인 액세스가 필요하다면 스토리지 가격이 더 높더라도 Glacier Instant Retrieval이 더 적합합니다.
+대상 prefix가 활성 영상에서 제외되어 있고 팀이 보존하려는 데이터에 보존 규칙이 적용되는지 확인합니다. 전환 대상이 된 후 training bucket의 객체 샘플 storage class를 검사합니다. 유효한 설정은 규칙이 있음을 증명하지만 예상 객체가 이미 처리되었음을 보여 주지는 않습니다. 이후 청구서를 비교하기 전에 예상 날짜 경계와 관측된 변경 사항을 티켓에 기록합니다.
 
-### 총비용 관점에서 생각하기
+## 측정된 사용량으로 block 및 file storage를 적정 크기로 조정합니다
 
-가장 저렴한 스토리지 클래스가 항상 가장 저렴한 선택은 아닙니다. 스토리지 가격, 검색 요금, 요청 비용, 최소 보관 기간 및 조기 삭제 수수료를 모두 합산하여 예상 액세스 패턴과 비교합니다. 연례 감사 중에 대량으로 읽히는 드문 액세스 클래스는 Standard-IA보다 비용이 더 들 수 있습니다. 대규모 데이터셋을 변경하기 전에 AWS Pricing Calculator에서 몇 가지 시나리오를 모델링하십시오.
+후보 EBS volume의 일반 및 최고 IOPS, throughput, latency, 연결된 인스턴스 한도를 수집합니다. provisioned 성능을 줄이기 전에 측정된 요구 사항에 gp3가 맞는지 검토합니다. volume type 변경은 latency에 영향을 줄 수 있으므로 테스트 환경에서 workload를 확인합니다. 지원되는 조건에서 Elastic Volumes는 인스턴스를 교체하지 않고 적격 volume type, 용량 또는 성능을 수정할 수 있습니다. EBS volume 자체를 줄일 수는 없습니다. 사용하지 않는 provisioned 공간은 더 작은 volume으로 마이그레이션하거나 현재 사양에 맞는 호환 adaptive volume type을 검토합니다.
 
-## 흔한 실수
+백업은 활성 스토리지와 별도로 계산합니다. 표준 EBS snapshot은 incremental입니다. archive된 snapshot은 archive tier에서 full snapshot으로 변환되며 일반적으로 사용하려면 standard tier로 복원해야 합니다. 거의 복원하지 않는 장기 snapshot을 계속 보존할 incremental snapshot과 비교하고 적용되는 archive 최소 기간을 고려합니다. 대표적인 restore 테스트로 대기 시간을 측정하고 복원된 snapshot에서 임시 volume을 만듭니다. 운영자가 올바른 snapshot을 찾고 데이터를 확인할 수 있을 때까지 복구 정책을 확정하지 않습니다.
 
-- **작은 객체를 IA 또는 Glacier 클래스로 전환.** 최소 객체 크기 및 객체당 요금이 절감 효과를 상쇄할 수 있습니다.
-- **버전 관리된 버킷의 비최신 버전 누락.** 청구 금액을 조용히 증가시킵니다.
-- **미완료 멀티파트 업로드 무시.**
-- **사용하지 않는 프로비저닝 IOPS에 대한 비용 지불.** 측정한 후 gp3로 적정 크기를 조정합니다.
-- **보존 정책 없이 스냅샷 영구 보관.**
-- **빠르게 필요한 데이터를 아카이브하여** 신속 검색 비용 지불.
+:::exam-lens 접근 요구 사항을 충족하는 최저 비용을 선택합니다
+요청 및 retrieval 비용, 최소 기간, 복구 기한을 포함합니다. 적격 데이터셋 하나에 Lifecycle 규칙을 맞추고 전환 및 보존 버전을 확인합니다. 활성 EBS 성능을 적정 크기로 조정하고 백업 복구 경로는 별도로 테스트합니다.
+:::
 
-## 시험 핵심 포인트
+## 접근 패턴에 따른 실제 절감액을 측정합니다
 
-- 액세스 패턴과 내구성 요구 사항에 맞는 S3 스토리지 클래스를 선택합니다.
-- 전환, 만료, 비최신 버전 및 멀티파트 업로드를 위한 수명 주기 규칙을 설계합니다.
-- EBS 볼륨 유형을 선택하고 지표를 사용하여 적정 크기로 조정합니다.
-- 보존 정책 및 아카이브 계층으로 백업 및 스냅샷 비용을 제어합니다.
+첫 검토 달에 대표 cohort를 선택하고 원본 객체 수와 바이트 크기, 전환된 객체, retrieval 요청 및 retrieval 바이트를 기록합니다. 보존 바이트와 처리 요청 수를 기준으로 정규화해 이전 기간과 새 기간을 비교 가능하게 유지합니다. 낮은 스토리지 요율을 최종 결과로 판단하기 전에 청구서의 전환 및 retrieval 비용을 확인합니다.
 
-## 요약
-
-- 액세스 패턴에 맞게 S3 클래스를 매칭하고 불확실한 경우 Intelligent-Tiering을 사용합니다.
-- 수명 주기 규칙은 이전 버전을 포함하여 전환 및 삭제를 자동화합니다.
-- gp3는 비용 효율적인 기본 EBS 유형이며, 필요한 경우에만 프로비저닝된 IOPS 비용을 지불합니다.
-- 스냅샷과 백업의 보존 기간을 설정하고 장기 사본은 아카이브합니다.
-- 검색 및 최소 보관 기간 요금을 포함한 총비용을 비교합니다.
+레코드에 versioning이 적용된 경우 오래된 버전과 current version을 따로 샘플링합니다. 현재 key에 일치하는 filter가 noncurrent 작업을 적용하지 않으면 이전 noncurrent 버전이 계속 누적될 수 있습니다. 검토자가 eligibility 시점을 예상할 수 있도록 각 버전이 noncurrent가 된 날짜를 기록합니다. expiration 변경 전에 데이터 담당자와 허용 보존 기간을 합의합니다. retrieval 테스트가 기한을 넘기면 시간 민감 cohort는 적절한 tier에 남기고 나머지 객체에 대한 모델을 다시 실행합니다.

@@ -1,77 +1,81 @@
 ---
 id: saa-l-2.1b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: zh-hant
-title: "無伺服器架構：Lambda、Fargate、API Gateway 與 Step Functions"
-summary: "決定何時使用無伺服器運算，並使用 Lambda、API Gateway 與 Step Functions 設計 API 與工作流程。"
+title: "無伺服器架構: Lambda、Fargate、API Gateway 與 Step Functions"
+summary: "將請求處理與非同步媒體處理分開，並在 Step Functions 工作流程中驗證重試行為。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+    title: "Lambda quotas"
+    checked: 2026-12-23
+    expect: ["30 minutes", "90 minutes", "10,240 mb"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+    title: "Understanding Lambda function scaling"
+    checked: 2026-12-23
+    expect: ["reserved concurrency", "provisioned concurrency"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+    title: "AWS Fargate for Amazon ECS"
+    checked: 2026-12-23
+    expect: ["fargate", "task"]
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
+    title: "Choose between REST APIs and HTTP APIs"
+    checked: 2026-12-23
+    expect: ["jwt", "api keys"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html
+    title: "Choosing workflow type in Step Functions"
+    checked: 2026-12-23
+    expect: ["at-most-once", "at-least-once"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+    title: "Handling errors in Step Functions workflows"
+    checked: 2026-12-23
+    expect: ["maxdelayseconds", "backoffrate"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html
+    title: "Invoke an AWS Lambda function with Step Functions"
+    checked: 2026-12-23
+    expect: ["lambda:invoke", "payload"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/stepfunctions/validate-state-machine-definition.html
+    title: "AWS CLI reference: stepfunctions validate-state-machine-definition"
+    checked: 2026-12-23
+    expect: ["--definition", "diagnostics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 上傳速度超過了工作程序的處理能力
+一個小型媒體團隊接受照片上傳。一次活動後，後端在建立縮圖與掃描影像時發生逾時。團隊希望使用者看到持久化的上傳與待處理狀態，並在處理完成後查看結果。系統必須能處理重複請求並檢查失敗作業，而不需維護 Web 伺服器機群。
+:::
 
-一家新創公司正在建置相片分享後端。流量呈現尖峰分布：夜間幾乎沒有流量，但在寄發行銷電子郵件後會出現龐大的突發流量。四人團隊沒有專門的維運人員。上傳的相片必須經過調整大小、掃描與建立索引，而新使用者註冊流程包含多個可能失敗且必須重試的步驟。他們希望沒有伺服器需要修補、成本能隨實際用量計費，並擁有無需容量規劃即可自動擴展的設計。
+## 決定瀏覽器何時可以離開
 
-## 核心知識
+使用者請求上傳權限，使用傳回的預先簽署 URL 將物件傳送至 S3，接著向 API 查詢處理狀態。請使用穩定的上傳 ID 持久儲存狀態。服務可確認儲存完成，同時顯示處理仍待進行。工作程序可取用上傳通知或佇列作業，並使用該 ID 避免建立多筆公開記錄。在逾時後啟動另一項作業前，工作程序可檢查哪些步驟已記錄。
 
-### 無伺服器的含義
+對於包含 JWT 授權方與 Lambda 整合的簡單狀態 API，請使用 Amazon API Gateway HTTP API。若需求包含搭配 API 金鑰的 API Gateway 使用量計畫、受管 API 快取或僅限 REST API 提供的功能，請選擇 REST API。API 金鑰用於在使用量計畫中識別用戶端，而授權方控制存取。若應用程式需要雙向連線以提供即時進度更新，請使用 WebSocket API。若不需要持續連線，輪詢狀態端點是另一種選擇。
 
-無伺服器服務不需要您佈建或修補伺服器，會隨需求自動擴展，具備內建的高可用性，並依實際使用量而非閒置容量計費。AWS 上主要的無伺服器建置區塊包含 Lambda（運算）、Fargate（容器）、API Gateway（API）、Step Functions（工作流程）、DynamoDB、S3、SQS、SNS、EventBridge 與 Aurora Serverless。
+規劃用戶端在何處得知背壓。API Gateway 可對傳入請求進行節流。收到 HTTP 429 的呼叫方可等待並有限重試。佇列提供獨立空間來保存已接受的工作，直到工作程序就緒。讓團隊能看見佇列等待時間與失敗指標。上傳 API 的成功回應無法證明佇列中的掃描已向前推進。
 
-### AWS Lambda
+## 為突發與長時間執行工作設定邊界
 
-Lambda 會以函式形式回應事件並執行您的程式碼。主要特性如下：
-
-- **觸發程序**：S3 事件、API Gateway、SQS、SNS、EventBridge、DynamoDB Streams、Kinesis 等。
-- **組態設定**：記憶體可設定為 128 MB 至 10,240 MB。CPU 會依記憶體比例分配，因此受限於 CPU 的函式在配置更多記憶體後，通常執行速度更快，有時甚至更便宜。隨需 Lambda Event Functions 每次呼叫最多執行 30 分鐘。在 Lambda Managed Instances 上，符合條件的非同步呼叫和事件來源對應呼叫最多執行 90 分鐘。`/tmp` 目錄的暫時性儲存空間（ephemeral storage）最高可達 10,240 MB。
-- **並行（Concurrency）**：每個同時發生的請求都需要一個執行環境。帳戶具有預設的區域並行配額（每個區域 1,000 個，可申請提高）。**保留並行（Reserved concurrency）**可保證並限制特定函式的配額份額。**佈建並行（Provisioned concurrency）**可預先維持初始化完成的環境，以消除冷啟動延遲。
-- **冷啟動（Cold starts）**：新執行環境中的第一個請求需要支付初始化延遲。可透過縮減套件大小、選用較輕量的執行時期、使用佈建並行或在支援的執行時期啟用 SnapStart 來降低冷啟動影響。
-- **叫用類型**：同步叫用（API Gateway 會等待回應）、非同步叫用（S3 與 SNS，具備重試與 DLQ 或失敗時目的地）、以及事件來源映射（Lambda 主動輪詢 SQS、Kinesis、DynamoDB Streams）。
-- **VPC 存取**：函式可連接至私有子網路以存取 RDS 資料庫。請使用 RDS Proxy 以避免耗盡資料庫連線數。
-- **層（Layers）與容器映像**用於封裝相依套件。Lambda 函式是無狀態的，因此狀態須存放於 DynamoDB、S3 或 ElastiCache 中。
-
-Lambda 適合短時間、事件驅動且具突發性的工作。對於需要長時間連續執行的工作，請比較呼叫模式的時限與 Fargate 任務所需的執行時間。
-
-### AWS Fargate
-
-Fargate 是適用於 ECS 與 EKS 上容器的無伺服器運算引擎。您只需為每個任務（task）或 Pod 定義 CPU 與記憶體，AWS 便會代為執行，無需您管理 EC2 執行個體。它適合長時間執行的服務、超出 Lambda 限制的任務，以及已經使用容器的團隊。
-
-### Amazon API Gateway
-
-API Gateway 可在任何規模下建立、發佈並保護 API。
-
-| 類型 | 用途 |
-|---|---|
-| REST API | 完整功能集：API 金鑰、使用方案、請求驗證、快取、WAF、資源政策、私有 API |
-| HTTP API | 較低的成本與延遲、JWT 授權者（authorizers）、較精簡的功能 |
-| WebSocket API | 雙向通訊、聊天室與即時儀表板 |
-
-它可透過 VPC 連結（VPC links）與 Lambda、HTTP 後端、其他 AWS 服務及 VPC 資源整合。須掌握的功能包含：節流（預設帳戶層級限制，並可依階段與方法覆寫）、REST API 的回應**快取**、階段與金絲雀發佈（canary releases）、授權者（IAM、Cognito、Lambda），以及請求與回應轉換。當遭到節流時，API Gateway 會回傳 HTTP 429。
-
-### AWS Step Functions
-
-Step Functions 將工作流程協調為以 Amazon States Language 定義的**狀態機（state machines）**。狀態類型包含 Task、Choice、Parallel、Map、Wait、Pass、Succeed 與 Fail。內建的重試與擷取（retry and catch）、錯誤處理與視覺化執行歷程記錄，免除了撰寫自訂協調程式碼的需求。共有兩種工作流程類型：
-
-| 類型 | 持續時間 | 典型用途 |
+| 工作 | AWS 選項 | 設計邊界 |
 |---|---|---|
-| Standard | 最長一年，僅一次（exactly-once）工作流程執行 | 長時間執行的商業程序、人工核准 |
-| Express | 最長五分鐘，至少一次（at-least-once），極高速率 | 串流資料處理、物聯網（IoT）、大量事件處理 |
+| 在數秒內調整縮圖大小 | Lambda | 依實測工作量選擇記憶體、逾時與並行度 |
+| 轉碼可能耗時 100 分鐘的批次 | 搭配 ECS 的 Fargate 任務 | 規劃 CPU 與記憶體並觀察任務完成狀態 |
+| 等待多個步驟並記錄失敗 | Step Functions | 選擇工作流程類型並定義任務重試與攔截行為 |
+| 下游服務飽和時保存作業 | SQS | 追蹤積壓狀況並讓工作程序能安全重複執行 |
 
-Step Functions 可直接與超過 200 項 AWS 服務整合，因此許多步驟無需撰寫 Lambda 程式碼。請使用它來取代彼此直接呼叫的 Lambda 函式串連，因為直接串連會產生耦合並隱藏失敗。
+隨選 Lambda Event Function 叫用最長可執行 30 分鐘。Lambda Managed Instances 也支援同步叫用最長 30 分鐘，以及符合條件的非同步與事件來源對應叫用最長 90 分鐘。Amazon MQ 與 Amazon DocumentDB 事件來源對應是 90 分鐘限制的例外。對於隨選函式，設定的記憶體也決定 CPU 配置。請先在訓練環境中測試較大記憶體設定，並比較相同輸入集合的執行時間與運算成本後再選擇。暫存儲存空間可在處理期間保存中繼檔案。將最終記錄與衍生物件持久寫入儲存，以免執行環境替換時遺失應用程式狀態。
 
-### 其他受管建置區塊
+Lambda 保留並行度（reserved concurrency）既為函式保留一部分帳戶並行額度，也限制該函式可同時執行的數量。在量測出適當並行層級後，可用它保護資料庫或其他相依項目。佈建並行度（provisioned concurrency）會預先初始化環境以滿足可預測的啟動需求，並產生容量費用。若 API 需要快速回應照片狀態而縮圖工作會突發抵達，可將其拆分為具備不同並行設定的獨立函式。設定保留前請確認帳戶與區域配額。
 
-AWS Transfer Family 提供由 S3 或 EFS 支援的受管 SFTP、FTPS 與 FTP 端點，讓傳統合作夥伴整合無需維護伺服器。Amazon Cognito 處理使用者登入。AWS AppSync 提供受管的 GraphQL 服務。選擇**專用受管服務（purpose-built managed services）**可消除維運工作：使用 DynamoDB 而非自行管理的鍵值儲存，使用 SQS 而非自行維運訊息代理程式。
+Fargate 為 Amazon ECS 等服務中的容器提供運算。團隊提供映像與任務需求（例如 CPU 與記憶體），由 AWS 維運底層運算。連續執行 100 分鐘的轉碼作業可作為 ECS 任務執行，因為它超過了上述單一 Event Function 最長叫用時間。將應用程式日誌與作業狀態保存在容器之外。決定呼叫方如何得知 Fargate 任務已停止、中繼結果如何寫入，以及哪些失敗作業可重試。
 
-## 實務運作方式
+## 調整廠商的有界重試範例
 
-相片處理管線：
-
-1. 行動應用程式使用預先簽章 URL 將相片上傳至 S3。
-2. S3 事件叫用 Lambda 函式來產生縮圖（經測試後將記憶體設為 1,024 MB）。
-3. 執行 Step Functions Standard 工作流程：使用 Amazon Rekognition 掃描影像、透過 Choice 狀態依據結果分流、將中繼資料寫入 DynamoDB，並透過 SNS 通知使用者。每個 Task 皆配置具備指數退避的重試機制，以及將錯誤導向失敗處理程序的 Catch 區塊。
-4. API Gateway（搭配來自 Cognito 的 JWT 授權者的 HTTP API）透過讀取 DynamoDB 的 Lambda 函式對外公開相片清單。
-5. 在縮圖函式上設定 200 的保留並行，以保護資料庫與其他函式免受突發洪峰衝擊。
-
-附帶重試機制的狀態機片段：
+AWS Step Functions 指南包含 [搭配 MaxDelaySeconds 的 Retry 範例](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html) 與 [最佳化 Lambda 叫用範例](https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html)。將這些模式組合成 JSONPath 範例工作流程。範例函式名稱與上傳工作流程僅為示範。部署前請授予真實工作流程呼叫其特定 Lambda 函式的權限，並核實函式回應合約。
 
 ```json
 {
@@ -80,45 +84,56 @@ AWS Transfer Family 提供由 S3 或 EFS 支援的受管 SFTP、FTPS 與 FTP 端
     "ScanImage": {
       "Type": "Task",
       "Resource": "arn:aws:states:::lambda:invoke",
-      "Parameters": { "FunctionName": "scan-image", "Payload.$": "$" },
-      "Retry": [{ "ErrorEquals": ["States.TaskFailed"], "IntervalSeconds": 2, "MaxAttempts": 3, "BackoffRate": 2 }],
-      "Catch": [{ "ErrorEquals": ["States.ALL"], "Next": "NotifyFailure" }],
-      "Next": "SaveMetadata"
+      "Parameters": {
+        "FunctionName": "scan-image-training",
+        "Payload.$": "$"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "MaxDelaySeconds": 5
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.scanError",
+          "Next": "ProcessingFailed"
+        }
+      ],
+      "End": true
     },
-    "SaveMetadata": { "Type": "Succeed" },
-    "NotifyFailure": { "Type": "Fail" }
+    "ProcessingFailed": {
+      "Type": "Fail",
+      "Error": "ScanFailed"
+    }
   }
 }
 ```
 
-透過 CLI 設定記憶體與逾時時間：
+如果 Lambda 每次都節流呼叫，重試前的等待時間依序為 2 秒、4 秒與 5 秒。重試預算為初始叫用後的額外 3 次嘗試。重試耗盡時，Catch 區塊會將錯誤輸出儲存到物件型輸入的 `scanError`，並將控制權轉移給 `ProcessingFailed`。成功的函式回應會結束此範例。在完整系統中，請將成功結果連接至決定如何處理掃描結果並設定狀態的步驟。永遠無法通過驗證的損毀影像與暫時節流不同。對永久性失敗增加重試只會消耗時間而無法復原作業。
+
+若要在不建立狀態機的情況下檢查定義，請將 JSON 儲存為 `photo-scan.asl.json`，並使用 [文件化的驗證命令](https://docs.aws.amazon.com/cli/latest/reference/stepfunctions/validate-state-machine-definition.html)。請在沙盒中使用已設定的 AWS CLI v2 憑證與其區域。
 
 ```bash
-aws lambda update-function-configuration --function-name thumbnailer --memory-size 1024 --timeout 60
+aws stepfunctions validate-state-machine-definition --region eu-west-1 \
+  --type STANDARD --definition file://photo-scan.asl.json \
+  --severity WARNING
 ```
 
-## 常見誤區
+檢查結果與診斷訊息。`OK` 結果仍可能包含警告。語法驗證成功不會測試執行角色、真實函式或其回應。在隔離練習中測試成功結果與受控暫時失敗。確認同一上傳的重複事件不會發佈多筆記錄。在每個步驟沿用相同上傳 ID，讓重試能識別已完成的任何操作。
 
-- **將 Lambda 用於執行時間長達一小時的工作。** 分配長時間工作之前，請確認呼叫模式的時限。工作時間若超過該上限，可以考慮 Fargate 或 Batch。
-- **任由 Lambda 擴展並壓垮資料庫。** 數千個並行連線可能會使 RDS 承受過大負荷。請使用 RDS Proxy 或保留並行。
-- **將狀態儲存在函式內。** 執行環境會隨時被重複使用或捨棄。請使用 DynamoDB 或 S3。
-- **透過直接呼叫串連函式。** 請改用 Step Functions 或佇列。
-- **將 API 金鑰視為身分驗證。** 請使用授權者（authorizers）。
-- **忽略對延遲敏感路徑上的冷啟動問題。** 請使用佈建並行或採用不同的運算模型。
+使用已知訓練物件並記錄 API 接受上傳的時間、第一個工作流程任務啟動的時間以及應用程式顯示最終狀態的時間。在失敗練習期間保留輸入上傳 ID、錯誤名稱與嘗試時序。這能讓維運人員區分緩慢積壓與工作流程啟動後的重試延遲。若維運人員重播作業，請重複使用其 ID 並確保能識別已完成的縮圖或中繼資料記錄。例如，縮圖可使用以輸入物件版本與所選尺寸為基礎的金鑰。確認在使用者上傳取代影像時，重試不會覆寫較新的輸出。
 
-## 考試重點
+此範例在任務層級攔截可處理的錯誤。在將 `States.ALL` 當作一般備援前，請檢視文件化的錯誤比對規則。為未寫入最終應用程式狀態即終止的執行設定警示。
 
-- 判斷何時適合無伺服器架構，以及何時容器或執行個體更為合適。
-- 依據記憶體、逾時與並行來規劃 Lambda 規格，並了解其限制。
-- 選擇合適的 API Gateway 類型與授權方式。
-- 選擇 Step Functions 進行協調流程，並區分 Standard 與 Express 模式。
-- 使用 Transfer Family 與其他受管服務，以取代自行維運的伺服器。
+## 圍繞業務流程選擇工作流程類型
 
-## 總結
+Step Functions Standard 提供持久執行歷程，支援最長一年的工作流程，並可等待審查等活動。Standard 工作流程執行具有 exactly-once 語意，而設定的重試可能會刻意再次叫用任務。請設計能識別重複工作的外部操作。Express 工作流程最長執行 5 分鐘。非同步 Express 提供 at-least-once 執行，同步 Express 提供 at-most-once 執行。切換工作流程類型前應另外檢查其重試、日誌與整合需求。請依最大執行時間、整合模式與重複執行的業務影響選擇工作流程類型。
 
-- 無伺服器服務可自動擴展、無需修補且依實際用量計費。
-- Lambda 執行短時間的事件驅動程式碼：隨需呼叫最長 30 分鐘、最高 10,240 MB 記憶體，並具備並行控制。
-- Fargate 無需伺服器即可執行容器，且沒有短時間執行上限。
-- API Gateway 發佈具備節流、快取與授權者功能的 REST、HTTP 與 WebSocket API。
-- Step Functions 協調各個步驟並提供重試與錯誤處理。
-- 使用專用的受管服務來減少維運工作。
+:::exam-lens 將處理、編排與准入對應至各自需求
+下游工作繼續執行時，請求可先傳回。Lambda 函式執行任務，Step Functions 協調步驟，佇列緩衝工作。無法符合 Lambda 時間限制的作業需要支援其持續時間的執行環境。當問題要求可靠重試時，請核實重複執行會對已寫入資料造成什麼影響。
+:::

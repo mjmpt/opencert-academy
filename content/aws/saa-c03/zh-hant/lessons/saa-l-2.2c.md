@@ -1,96 +1,98 @@
 ---
 id: saa-l-2.2c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
 lang: zh-hant
-title: "具韌性的資料層：RDS Multi-AZ、Aurora、DynamoDB、S3 耐用性與 RDS Proxy"
-summary: "選擇能在發生故障時保持資料可用性與耐用性的資料庫與儲存選項，並使用 Proxy 在容錯移轉期間保護資料庫。"
+title: "具韌性的資料層: RDS Multi-AZ、Aurora、DynamoDB、S3 耐久性與 RDS Proxy"
+summary: "選擇資料保護與容錯移轉選項，並驗證應用程式能重新連線並保護已認可訂單。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+    title: "Configuring and managing a Multi-AZ deployment for Amazon RDS"
+    checked: 2026-12-23
+    expect: ["multi-az", "standby"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html
+    title: "High availability for Amazon Aurora"
+    checked: 2026-12-23
+    expect: ["six storage nodes", "replica"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html
+    title: "Amazon Aurora endpoint connections"
+    checked: 2026-12-23
+    expect: ["reader endpoint", "describe-db-clusters"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html
+    title: "Using Amazon Aurora Global Database"
+    checked: 2026-12-23
+    expect: ["global database", "switchover"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html
+    title: "DynamoDB global tables"
+    checked: 2026-12-23
+    expect: ["multi-region eventual consistency", "multi-region strong consistency"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html
+    title: "Enable point-in-time recovery in DynamoDB"
+    checked: 2026-12-23
+    expect: ["recoveryperiodindays", "35 days"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+    title: "Amazon RDS Proxy"
+    checked: 2026-12-23
+    expect: ["rds proxy", "pinning"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html
+    title: "Data protection in Amazon S3"
+    checked: 2026-12-23
+    expect: ["99.999999999%", "availability"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "synchronously replicates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 資料庫重新啟動後訂單服務持續離線
+一家零售商擁有無狀態 Web 層與單一 RDS for MySQL 資料庫。維護期間資料庫重新啟動，Web 伺服器同時開啟大量連線，結帳服務中斷 20 分鐘。團隊必須在保護已認可訂單的前提下縮短資料庫執行個體故障復原時間，並證明後續還原能從誤執行的批次更新中復原。
+:::
 
-某個電子商務平台的無狀態應用程式層擴展良好，但訂單資料庫是單一 RDS MySQL 執行個體。在一次維護事件期間，資料庫重新啟動，應用程式隨即開啟數千個新連線，導致資料庫停機長達 20 分鐘。訂單歷史記錄存放在 S3 中，工作階段資料表則存放在 DynamoDB 中。團隊希望能在大約一分鐘內自動完成容錯移轉，不需人工操作，且不能遺失任何已提交的訂單。
+## 為每個資料存放區指定復原需求
 
-## 核心知識
+訂單資料列代表必須在資料庫主機故障後存活的交易。若客戶可以重新登入，工作階段可有不同的復原需求。發票物件需要持久保留，以及在維運人員覆寫後能擷取舊版本。為每類資料分別定義遺失與復原預期，便於將儲存原則與業務預期進行比較。
 
-### 耐用性與可用性
+耐久性關注已存位元組是否存活，可用性關注請求發出時是否成功。Amazon S3 Standard 設計為每年 99.999999999% 耐久性與 99.99% 可用性，可承受整個 AZ 遺失。S3 One Zone-IA 僅在單一 AZ 內備援儲存，適合該 AZ 遺失後可重建的資料。對於發票歷程，請選擇符合 AZ 需求的儲存類別，若覆寫後需找回舊版則啟用 S3 Versioning。
 
-**耐用性**是指儲存的資料得以保存的機率。**可用性**是指您目前能否存取該資料。Amazon S3 設計為具備 99.999999999%（11 個 9）的耐用性，透過將資料冗餘地儲存在多個裝置上，且大多數儲存類別至少橫跨三個 AZ（S3 One Zone-IA 僅使用一個 AZ）。不同類別的可用性設計各自不同。EBS 磁碟區僅在其所屬 AZ 內進行複寫，因此單一 AZ 故障仍可能導致磁碟區無法存取。請使用快照（儲存在 S3 中）與多 AZ 設計來提升韌性。
+掛載單 AZ EBS 磁碟區的 EC2 執行個體受該磁碟區所在 AZ 邊界限制。快照提供用於建立新磁碟區的復原點，但不會重播該時間點之後的訂單。受支援的 gp3 與 io2 Multi-AZ 磁碟區可同步複寫至待命 AZ。[EBS Multi-AZ 磁碟區指南](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html) 說明如何容錯移轉磁碟區、掛載至待命執行個體並重新啟動應用程式。容錯移轉前待命複本不可讀寫。若多台執行個體需跨 AZ 即時共用檔案，請評估 Regional Amazon EFS 或與通訊協定相符的 Multi-AZ Amazon FSx 部署。
 
-### RDS Multi-AZ
+## 選擇資料庫配置與端點
 
-在 RDS **Multi-AZ 執行個體部署**中，主要執行個體在另一個 AZ 擁有一個**同步**待命執行個體。寫入操作會同時在兩者上提交，沒有複寫延遲，當發生執行個體故障、AZ 故障、作業系統修補或儲存空間問題時，系統會自動進行容錯移轉。DNS 端點會切換至待命執行個體，通常在幾分鐘內完成。在此模式下，待命執行個體不處理讀取請求，僅用於維持可用性。此外還有 **Multi-AZ 資料庫叢集**部署（適用於 MySQL 與 PostgreSQL），包含一個寫入節點與兩個位於不同 AZ 的可讀取待命節點，提供更快的容錯移轉與讀取擴展能力。備份與時間點還原可防範邏輯錯誤，這點 Multi-AZ 無法提供。
+RDS Multi-AZ 資料庫執行個體部署在另一 AZ 擁有一個同步待命執行個體，RDS 可容錯移轉至該執行個體。由於待命執行個體僅用於容錯移轉，應用程式讀取走主資料庫。若需從待命執行個體提供讀取，受支援引擎的 RDS Multi-AZ 資料庫叢集在三個 AZ 中提供一個寫入節點與兩個可讀取待命節點。選擇前請檢查引擎、版本與區域。非同步唯讀複本是另一種讀取卸載方式，具有自身的複寫延遲與升級行為。
 
-### Amazon Aurora
+即使 Aurora 叢集只有一個資料庫執行個體，也會跨多個 AZ 的儲存節點複寫叢集磁碟區。對於運算容錯移轉，請在與寫入節點不同的 AZ 放置 Aurora Replica。Aurora 可直接升級既有複本；若無複本則需新建替換執行個體，耗時較長。訂單寫入請使用叢集端點，它在升級後仍指向新寫入節點。容忍延遲的報表請使用讀取器端點。它將連線均衡至複本，因此保持單一持久連線的用戶端不應預期每筆查詢都切換至不同複本。
 
-Aurora 將資料儲存在共用叢集磁碟區中，該磁碟區會跨三個 AZ 進行六份複寫並具備自我修復能力。執行個體（一個寫入節點與多個 Aurora 複本）會連結至此磁碟區。若寫入節點發生故障，系統會將一個 Aurora 複本提升為主節點，通常在一分鐘內完成；若沒有任何複本，Aurora 會建立新的執行個體，這會花費較長時間。應用程式使用**叢集端點**進行寫入，並使用**讀取器端點**進行負載平衡的讀取。**Aurora Global Database** 可複寫至多個次要區域，典型延遲不到一秒，支援跨區域容錯移轉以及各區域的本地讀取。**Aurora Serverless v2** 可針對波動的工作負載進行細微階梯式的容量擴展。**Backtrack**（適用於 Aurora MySQL）可就地將資料庫倒回，無須從備份還原。
+Aurora Global Database 為讀取與災難復原新增次要區域。從主要區域的複寫是非同步的。計畫性切換（switchover）與非計畫容錯移轉是不同操作。演練中請確認所選區域中最新復原的交易與恢復寫入所需時間。
 
-### Amazon DynamoDB
+## 測試容錯移轉前先檢查連線組態
 
-DynamoDB 會自動在區域內的三個 AZ 之間複寫資料，並提供高可用性 SLA。**時間點復原**可將資料表還原至過去 35 天內的任何一秒。**隨選備份**則可保留完整複本。**Global tables** 會跨區域複寫並支援多主寫入（以最後寫入者為準），提供低延遲的本地存取以及區域級韌性，RPO 約為一秒。**Streams** 可擷取項目變更。若需快取，可在前端配置 DAX。
-
-### RDS Proxy 與連線管理
-
-資料庫的連線數量有限，且每個連線都會消耗記憶體。當大量應用程式執行個體或 Lambda 函式同時開啟連線時，資料庫可能會耗盡連線數。**RDS Proxy** 是位於應用程式與 RDS 或 Aurora 之間的受管連線池。它會維護一組已建立的連線池，並將應用程式工作階段多工複用到這些連線中。在容錯移轉期間，Proxy 會保持應用程式連線開啟並重新連線至新的主要執行個體，進而縮短容錯移轉時間並避免連線風暴。它整合了 Secrets Manager 與 IAM 驗證，且可強制要求使用 TLS。它會部署在同一個 VPC 內，應用程式只需連線至 Proxy 端點。建議在 Lambda 以及具有大量短生命週期連線的應用程式中使用。
-
-### 儲存與檔案系統韌性
-
-- **EFS** 會將資料儲存在區域內的多個 AZ 中（或使用 One Zone 類別時儲存在單一 AZ 中），並可複寫至另一個區域。
-- **FSx** 為 Windows File Server、ONTAP 與 OpenZFS 選項提供 Multi-AZ 檔案系統。
-- **EBS** 快照可跨區域複製。Multi-Attach（io1 與 io2 磁碟區）可讓同一 AZ 內的多個 Nitro 執行個體共用單一磁碟區，適用於叢集應用程式。
-- **S3**：版本控制、複寫（CRR 與 SRR）與 Object Lock 可增加防刪除保護，而多 AZ 儲存類別則提供抵禦單一 AZ 遺失的韌性。
-
-### 選型指南
-
-| 需求 | 選項 |
-|---|---|
-| 關聯式資料庫、自動 AZ 容錯移轉、相同引擎 | RDS Multi-AZ |
-| 更快的容錯移轉、更高的讀取擴展、雲端原生 | 具備複本的 Aurora |
-| 低 RPO 的跨區域關聯式災難復原 | Aurora Global Database 或跨區域僅供讀取複本 |
-| 鍵值對、多區域雙活 | DynamoDB global tables |
-| 大量短生命週期連線或 Lambda | RDS Proxy |
-| 跨 AZ 的共用檔案系統 | EFS 或 FSx Multi-AZ |
-
-## 實務運作方式
-
-修復此電子商務資料庫的步驟如下：
-
-1. 將 MySQL 執行個體轉換為 Aurora MySQL，在 AZ a 配置寫入節點，並在 AZ b 配置一個讀取節點（透過快照還原，或為 RDS 執行個體建立 Aurora 僅供讀取複本並將其提升）。
-2. 為該叢集建立 RDS Proxy，並將憑證存放在 Secrets Manager 中。應用程式透過 TLS 連線至 Proxy 端點。
-3. 將唯讀報表導向讀取器端點。
-4. 啟用 14 天的時間點備份保留期，並使用 AWS Backup 將快照複製到另一個區域。
-5. 在工作階段資料表上啟用 DynamoDB 時間點復原，若工作階段必須在區域故障時繼續存活，則將其轉換為 global table。
-6. 在低峰時段從主控台或 CLI 測試容錯移轉，並測量復原時間：
+[Aurora 端點指南](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html#Aurora.Endpoints.Viewing) 展示了如何使用 `describe-db-clusters` 取得端點屬性。此唯讀版本只檢查一個沙盒叢集並投影其端點與成員。請替換 `orders-training` 與區域。
 
 ```bash
-aws rds failover-db-cluster --db-cluster-identifier orders-cluster
-aws dynamodb update-continuous-backups --table-name sessions \
-  --point-in-time-recovery-specification PointInTimeRecoveryEnabled=true
+aws rds describe-db-clusters --region eu-west-1 \
+  --db-cluster-identifier orders-training \
+  --query 'DBClusters[0].{Endpoint:Endpoint,ReaderEndpoint:ReaderEndpoint,Members:DBClusterMembers[].{Instance:DBInstanceIdentifier,Writer:IsClusterWriter}}' \
+  --output json
 ```
 
-應用程式應實作重試與指數退避機制進行重新連線，使容錯移轉僅表現為短暫停頓而非服務中斷。
+演練前記錄標記為寫入節點的成員與端點。在沙盒完成經核准的容錯移轉後再次檢查輸出，確認所選成員已承擔寫入角色且應用程式仍使用叢集端點或預期代理。記錄各成員所在的執行個體與 AZ。單靠成員清單無法證明執行個體位於不同 AZ 或客戶結帳已復原。
 
-## 常見誤區
+RDS Proxy 可集區化並重複使用資料庫連線，防止大量短連線耗盡資料庫，並在連線需切換至新寫入節點時減少中斷。某些應用程式行為會將用戶端工作階段釘選（pinning）到連線上。在假設小連線集區足夠前，請使用真實驅動程式與查詢模式量測連線數與 pinning 行為。中斷的交易仍可能報錯。結果不確定時，重試前先以穩定的用戶端提交 ID 查詢訂單是否存在，並在資料庫加唯一條件約束防止重複訂單。
 
-- **將 Multi-AZ 待命執行個體當作僅供讀取複本使用。** 在執行個體部署模式中，它不處理任何讀取請求。
-- **期望 Multi-AZ 能涵蓋誤刪資料的情況。** 請使用備份、時間點復原與快照。
-- **寫死單一執行個體的端點。** 請使用叢集、讀取器與 Proxy 端點，讓容錯移轉對應用程式透明。
-- **讓 Lambda 直接連線至小型資料庫。** 請使用 RDS Proxy。
-- **混淆耐用性與可用性。** 11 個 9 的耐用性並不代表資料在服務中斷期間一定可以存取。
-- **忽略跨區域設計中的複寫延遲。** 複寫延遲決定了您的實際 RPO。
+若結帳記錄訂單後在收到認可確認前遺失連線，使用同一提交 ID 重試即可確認訂單是否已存在。檢查結果時請使用寫入節點端點，以免滯後的報表複本漏掉新訂單。分別監控連線取得與交易執行錯誤，以區分延遲來自連線集區、節點升級還是慢查詢。
 
-## 考試重點
+## 分離容錯移轉、複寫與時間點復原
 
-- 根據指定的可用性與 RPO 需求，選擇 RDS Multi-AZ、Aurora 與 DynamoDB global tables。
-- 區分 Multi-AZ（可用性）與僅供讀取複本（效能）。
-- 使用 RDS Proxy 處理連線風暴並縮短容錯移轉的影響時間。
-- 了解 S3 耐用性設計，以及何時需要複寫或版本控制。
-- 認識時間點復原視窗與備份功能。
+對於需要多區域存取的 DynamoDB 工作階段，請在建立全域資料表時決定一致性模式。Multi-Region eventual consistency（MREC）非同步複寫並以最後寫入者優先解決衝突。Multi-Region strong consistency（MRSC）是另一選項，對複本配置與區域有要求。核實支援區域及延遲預算是否相符。單區域資料表仍可使用 1 至 35 天的 DynamoDB PITR。還原至新資料表時，先測試應用程式接入方式及所需設定再承載流量。
 
-## 總結
+錯誤的 SQL 更新幾乎會立即反映到備援複本上。請在隔離資料庫中演練還原至刻意錯誤更新前的已知時間點，並比對訂單 ID 與總額樣本。在獨立的容錯移轉演練中，記錄最後成功認可訂單時間、首次重新連線時間、故障後首次成功寫入時間及重複提交數。
 
-- RDS Multi-AZ 提供同步待命執行個體與自動容錯移轉。在執行個體模式下不處理讀取請求。
-- Aurora 使用六份複寫的共用磁碟區、快速的複本提升機制，並提供 Global Database 用於區域級災難復原。
-- DynamoDB 預設即為多 AZ，支援 35 天的時間點復原與多主寫入的 global tables。
-- RDS Proxy 可匯集連線並使容錯移轉過程更加平順。
-- S3 耐用性為 11 個 9。版本控制與複寫可防範邏輯層面的資料遺失。
-- 請使用會跟隨容錯移轉切換的端點，並搭配退避重試機制。
+:::exam-lens 為所描述的故障選擇機制
+自動容錯移轉用待命部署，讀取流量用可讀複本或讀取器端點，邏輯資料遺失用復原點。連線壓力是故障一部分時新增 RDS Proxy。選擇資料庫模式前先確認所需韌性是跨 AZ 還是跨整個區域。
+:::

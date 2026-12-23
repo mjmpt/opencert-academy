@@ -1,117 +1,111 @@
 ---
 id: saa-l-3.5b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.5]
 lang: zh-hant
 title: "資料湖、轉換與分析：S3、Glue、Lake Formation、Athena、EMR 與 AWS Quick Sight"
-summary: "建置並保護資料湖安全、在不同格式之間轉換資料，以及選擇查詢與視覺化服務。"
+summary: "在 Athena 轉換測試資料集、比較查詢結果，並驗證不同分析使用者可讀取的內容。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html
+    title: "What is AWS Lake Formation?"
+    checked: 2026-12-23
+    expect: ["fine-grained access", "data catalog"]
+  - url: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
+    title: "What is Amazon Athena?"
+    checked: 2026-12-23
+    expect: ["standard sql", "amazon s3"]
+  - url: https://docs.aws.amazon.com/athena/latest/ug/ctas-examples.html
+    title: "Examples of Athena CTAS queries"
+    checked: 2026-12-23
+    expect: ["parquet", "write_compression"]
+  - url: https://docs.aws.amazon.com/athena/latest/ug/ctas-considerations-limitations.html
+    title: "Considerations and limitations for Athena CTAS queries"
+    checked: 2026-12-23
+    expect: ["external_location", "workgroup"]
+  - url: https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html
+    title: "Data discovery and cataloging in AWS Glue"
+    checked: 2026-12-23
+    expect: ["data catalog", "metadata"]
+  - url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+    title: "What is Amazon Redshift?"
+    checked: 2026-12-23
+    expect: ["data warehouse", "serverless"]
+  - url: https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html
+    title: "What is Amazon EMR Serverless?"
+    checked: 2026-12-23
+    expect: ["spark", "hive"]
+  - url: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html
+    title: "What is AWS Quick?"
+    checked: 2026-12-23
+    expect: ["aws quick sight", "business intelligence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 行銷需要銷售總額，但不應看到客戶電子郵件
+一家零售商將門市與網站交易資料匯入 S3。分析人員掃描一整年的 CSV 檔案來產生日報儀表板。行銷需要依門市彙總的銷售額，財務則需要交易明細進行對帳。變更單要求減少掃描資料量、保留原始匯入檔，並證明行銷無法從共用資料路徑讀取不必要的客戶資訊。
+:::
 
-一家連鎖零售商希望為來自門市、網站與 CRM 的銷售資料建立單一集中位置。如今分析師將 CSV 匯出檔複製到自己的筆記型電腦。在 S3 中查詢一年的 CSV 資料需要數分鐘且花費高昂。合規團隊希望財務資料僅對財務群組可見，且行銷部門不得看到客戶電子郵件地址。您需要設計一個具備轉換、查詢與視覺化層的資料湖。
+## 定義要保留的輸入與分析輸出
 
-## 核心知識
+使用 S3 原始位置儲存收到的檔案。另設一個策展位置存放標準化記錄，再設一個取用層存放彙總或受限制的檢視資料。原始副本可讓團隊在結構描述有問題或轉換失敗後重新處理資料。限制只有適當人員與工作能使用它。將來源結構描述、位置與分割區註冊在 AWS Glue Data Catalog。Crawler 可以推斷定義，但團隊應以預期型別測試結構描述變更。例如，前置零不能遺失的識別碼可能被誤判為數值。請驗證轉換後代表性資料仍保留原樣。
 
-### 資料湖建置區塊
+Parquet 這類欄式格式會依欄位組織值。若查詢只使用部分欄位，依格式與儲存配置，讀取量可以低於列式 CSV。按日期分割資料時，如果查詢篩選分割區鍵，就能略過其他日期的資料。若要查詢整年資料，仍需讀取較大的範圍。避免每筆交易都建立一個檔案。大量極小物件會增加規劃與檔案存取負擔。請使用實際檔案大小與常見查詢條件量測效能。
 
-**資料湖（data lake）**以原始格式大規模儲存原始與已處理的資料（通常位於 Amazon S3 中），並使用獨立服務進行編目、轉換、治理、查詢與視覺化。典型區域包括：原始區（落地）、清理或策展區（標準化格式），以及取用區（供報表使用的彙總資料）。S3 提供耐久性、低成本、儲存類別與事件通知。請依日期等欄位將資料分區，例如 `s3://lake/sales/year=2026/month=11/`，使查詢僅掃描所需資料。
+| 分析工作 | AWS 選項 | 檢查內容 |
+|---|---|---|
+| 編目 S3 檔案並建立可重複執行的轉換 | AWS Glue Data Catalog 與 AWS Glue jobs | 結構描述、分割區註冊、工作結果與輸出驗證 |
+| 偶爾直接對 S3 資料執行 SQL | Amazon Athena | 掃描 bytes、分割區篩選、workgroup 與查詢結果 |
+| 執行重複且多使用者並行的分析報表 | Amazon Redshift 或 Redshift Serverless | 所選配置的查詢效能、工作負載並行與成本 |
+| 執行自訂 Spark 或 Hive 轉換 | Amazon EMR 或 EMR Serverless | 支援的執行環境、資源使用與輸出正確性 |
+| 控制受支援服務與資料路徑對已編目湖資料的存取 | AWS Lake Formation | 每個身分、欄位、資料列與底層 S3 位置的存取權 |
+| 呈現分析儀表板 | AWS Quick Sight | Dataset 權限、檢視者存取與重新整理時間 |
 
-### 資料格式
+## 改寫供應商 Athena CTAS 格式範例
 
-格式會改變成本與速度。**CSV** 與 **JSON** 為列導向（row-oriented），易於閱讀但掃描緩慢。**Apache Parquet** 與 **ORC** 為**欄導向（columnar）**壓縮格式，可讓查詢僅讀取所需的欄位，從而大幅減少掃描的位元組數與成本。將 CSV 轉換為經過壓縮且分區的 Parquet 是標準最佳化作法。Avro 適合列導向串流與結構描述演進（schema evolution）。Apache Iceberg 等資料表格式則在 S3 上增加了 ACID 交易、結構描述演進與時間旅行（time travel）功能。
-
-### AWS Glue
-
-Glue 是一項無伺服器資料整合服務。元件包括：
-
-- **Glue Data Catalog**：中央中繼資料儲存庫（資料庫、資料表、結構描述、分割區），供 Athena、Redshift Spectrum、EMR 與 Lake Formation 使用。
-- **爬蟲程式（Crawlers）**：掃描 S3 或資料庫中的資料、推斷結構描述，並建立或更新目錄資料表。
-- **ETL 作業**：執行擷取、轉換與載入的 Spark（Python 或 Scala）或 Python shell 作業。Glue Studio 與 Glue DataBrew 提供視覺化與免程式碼準備工具。作業書籤（Job bookmarks）會追蹤已處理的資料，使作業僅讀取新資料。
-- **工作流程與觸發條件**，以及 **Glue Data Quality** 規則。
-
-無伺服器 ETL 與編目請使用 Glue。若需對 Spark、Hive 與 Presto 架構及自訂叢集進行更多控制，請使用 EMR。
-
-### Amazon Athena
-
-Athena 使用 Glue Data Catalog，無須伺服器即可直接在 S3 中的資料上執行標準 SQL。您依掃描的資料量付費，因此 Parquet、壓縮與分區可大幅降低成本。它支援對其他來源的聯合查詢（federated queries）、用於成本控制的工作群組（workgroups），以及用於轉換格式的 CTAS（create table as select）。對於資料湖上的臨時與偶發查詢，請選擇 Athena。
-
-### Amazon Redshift
-
-Redshift 是一個欄導向、大規模平行處理的資料倉儲，適合快速複雜的 SQL 與眾多並行使用者，並提供 Redshift Serverless、可查詢 S3 資料的 **Spectrum** 以及具體化檢視表（materialized views）。對於重複執行、效能關鍵的分析與 BI，請選擇它。Athena 適合臨時且不頻繁的查詢；Redshift 適合繁重、頻繁且高並行度的報表作業。
-
-### AWS Lake Formation
-
-Lake Formation 負責建置並保護資料湖。它會註冊 S3 位置，並透過集中授權模型提供**細粒度權限**（資料庫、資料表、欄位、列與儲存格層級），而不必為每個團隊撰寫 S3 與 IAM 原則。它支援標籤型存取控制（tag-based access control）與跨帳戶共用，並為 Athena、Redshift Spectrum、EMR 與 Glue 強制執行權限。資料篩選器可對行銷部門隱藏客戶電子郵件等敏感欄位。
-
-### Amazon EMR
-
-EMR 在叢集或無伺服器環境上大規模執行 Spark、Hive、Presto 等框架。當您需要大型自訂處理、機器學習資料準備以及微調框架時，請選擇它。暫時性叢集（transient clusters）可節省成本。
-
-### 視覺化：AWS Quick Sight
-
-AWS Quick Sight 是 AWS Quick 的商業智慧功能，舊稱 Amazon QuickSight。它提供儀表板和嵌入式分析。SPICE 是記憶體內引擎。請確認資料集權限和檢視者的存取範圍。
-
-### 服務選擇
-
-| 需求 | 服務 |
-|---|---|
-| 目錄與無伺服器 ETL | Glue |
-| 對 S3 進行臨時 SQL 查詢 | Athena |
-| 繁重且重複的 BI 查詢、聯結、大量使用者 | Redshift |
-| 大型自訂 Spark、Hive、Presto | EMR |
-| 資料湖上的集中式權限 | Lake Formation |
-| 儀表板與報表 | AWS Quick Sight |
-| 搜尋與日誌分析 | OpenSearch Service |
-
-## 實務運作方式
-
-針對連鎖零售商的設計：
-
-1. 透過 Firehose、DMS 與 DataSync 將原始 CSV 落地至 `s3://retail-lake/raw/sales/`，並啟用 SSE-KMS 加密與封鎖公有存取（Block Public Access）。
-2. 執行 Glue 爬蟲程式以註冊原始資料表，接著執行 Glue ETL 作業，將 CSV 轉換為位於 `curated/sales/` 的分區 Parquet。
-3. 在 Lake Formation 中註冊該 S3 位置。授予財務群組對財務資料表的存取權，並為行銷部門提供排除 `email` 欄位的資料篩選器。
-4. 分析師透過設有每次查詢掃描上限的 Athena 工作群組進行查詢。高階主管儀表板透過 Quick 連線至 Athena 或 Redshift Spectrum。
-5. 使用 S3 生命週期規則在 90 天後將原始資料移至較便宜的儲存類別。
-
-使用 Athena 進行格式轉換的 CTAS：
+Athena 指南中的 [CTAS 格式與壓縮範例](https://docs.aws.amazon.com/athena/latest/ug/ctas-examples.html) 會以 Parquet 與 Snappy 壓縮格式寫入衍生資料表。此改寫會從假設的原始銷售資料表中選取一天的資料，並投影訓練匯出的部分欄位。來源結構描述使用字串 `sale_day` 作為分割區欄位，並以 decimal 儲存 `gross_amount`。執行前必須先有訓練用資料庫 `curated` 與原始資料表 `raw.sales_csv`。在真實沙盒中請使用具備適當權限的 Athena workgroup 與測試身分。此命令會建立新的 catalog 資料表，並將衍生資料寫入 S3。
 
 ```sql
-CREATE TABLE curated.sales
-WITH (format = 'PARQUET', external_location = 's3://retail-lake/curated/sales/',
-      partitioned_by = ARRAY['year','month'], write_compression = 'SNAPPY') AS
-SELECT order_id, store_id, amount, email, year, month
-FROM raw.sales_csv;
+CREATE TABLE curated.sales_day_training
+WITH (
+  format = 'PARQUET',
+  write_compression = 'SNAPPY'
+) AS
+SELECT order_id, store_id, gross_amount, sale_day
+FROM raw.sales_csv
+WHERE sale_day = '2026-12-22';
 ```
 
-成本檢查：對 1 TB 的 CSV 進行查詢會掃描 1 TB。轉換為 Parquet 並從二十個欄位中選取三個欄位、僅查詢十二個月中的一個月後，掃描量可能遠低於原本的 1%。
+此範例未指定 `external_location`，以符合強制使用查詢結果位置的 workgroup。Athena 會根據已設定的查詢結果位置推導新資料表的位置。如果 workgroup 允許呼叫者指定 CTAS 目的地，請使用空的 prefix。Athena 不會覆寫既有且非空的 `external_location` 中的資料。失敗的操作可能會留下檔案，因此請檢查目的地，或使用專用資料表與乾淨路徑重試。輸出要與原始檔分開，且結果位置本身也必須符合團隊的存取與保留規則。
 
-```bash
-aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=arn:aws:iam::111122223333:role/finance \
-  --permissions SELECT --resource '{"Table":{"DatabaseName":"curated","Name":"sales"}}'
+使用相同篩選條件比較筆數與 gross total。以已知輸入樣本測試，其中包含一筆金額為零的訂單與一筆已更正交易。比較時請精確驗證 decimal 值。CTAS 成功後，可改寫下列唯讀 SELECT 陳述式。
+
+```sql
+SELECT COUNT(*) AS order_count, SUM(gross_amount) AS gross_total
+FROM raw.sales_csv WHERE sale_day = '2026-12-22';
+
+SELECT COUNT(*) AS order_count, SUM(gross_amount) AS gross_total
+FROM curated.sales_day_training;
 ```
 
-## 常見誤區
+記錄格式轉換前後等效查詢的 Athena 掃描 bytes 與執行時間。不能只拿原始資料的全年掃描，與策展資料的單日查詢相比，當作格式改善的唯一證據。先用相同資料篩選條件與投影欄位比較，再量測分割區排除帶來的額外效果。儀表板可以讀取預先彙總的銷售額，這會同時改變查詢工作量與報表新鮮度。請記錄彙總更新時間，以及處理截止時間後才抵達輸入資料時的處理方式。
 
-- **將資料保留為 CSV 格式。** 請轉換為經過壓縮且分區的 Parquet。
-- **過度分區。** 數百萬個極小的分割區會拖慢查詢速度。請依查詢經常篩選的欄位進行分區。
-- **為每個團隊使用儲存貯體原則管理存取。** 請使用 Lake Formation 進行欄位與列層級控制。
-- **在每次查詢時對大型儲存貯體執行爬蟲程式。** 請排程執行，並在適用時使用分割區投影（partition projection）。
-- **對罕見查詢使用 Redshift。** Athena 在閒置時不會產生任何費用。
-- **忘記保護資料湖安全。** 請加密、封鎖公有存取、記錄存取日誌並套用最小權限原則。
+假設訓練樣本中，門市 S-05 有兩筆交易，總額為 125.00，另有一筆更正為 0.00 的交易，以及門市 S-09 的一筆交易。兩家門市的總額可能看似正確，但仍有一筆交易被歸到錯誤門市。請依門市比較筆數與 decimal 總額、檢查一個已知 order ID，並檢視結構描述變更紀錄。如果來源少了一個檔案，請將差異和轉換錯誤分開記錄。如此分析人員便能以可重現的方式判斷是否發布報表，或等待缺少的資料。
 
-## 考試重點
+## 在資料可讀取的位置套用存取控制
 
-- 使用 S3、Glue Data Catalog、Lake Formation 與 Athena 建置資料湖。
-- 使用 Glue 或 Athena CTAS 在不同格式之間轉換資料（例如 CSV 轉 Parquet）。
-- 依作業需求選擇 Athena、Redshift、EMR 或 Glue。
-- 使用欄位與列層級權限保護資料湖安全。
-- 選擇視覺化方案並使用列層級安全性加以保護。
+Lake Formation 可利用 Glue Data Catalog 中繼資料，為受支援的服務與存取路徑套用細緻權限。依需求註冊來源，並只授予所需資料表、欄位或資料篩選權限。若團隊正在轉換既有 IAM 設定，請檢查 hybrid access mode。原始 S3 位置與 Athena 查詢結果 bucket 的權限仍須另外檢查，否則使用者可能繞過受治理的查詢路徑，直接讀取檔案。
 
-## 總結
+進行財務與行銷的驗證時，請使用實際團隊角色所對應的不同測試身分。財務身分可查詢其核對所需的交易資料。行銷身分可查詢策展總額，但若嘗試核准範圍以外的操作，應收到拒絕結果。確認被拒絕的原始查詢沒有產生該測試身分可存取的新輸出。請使用合成客戶資料，並將受保護欄位排除在訓練匯出之外。記錄測試身分在語意層可查詢的內容，以及可直接存取的 S3 prefix。
 
-- 資料湖將原始與策展後的資料保留在 S3 中，並為各項任務搭配獨立服務。
-- 欄導向壓縮格式與分區能大幅降低查詢成本與時間。
-- Glue 負責編目與轉換。Athena 以無伺服器方式查詢 S3。Redshift 服務繁重的 BI 工作負載。
-- Lake Formation 集中管理細粒度權限。
-- EMR 適用於大型自訂處理。
-- AWS Quick Sight 提供儀表板，並為檢視者提供列層級安全性。
+AWS Quick Sight 是 AWS Quick 的商業智慧功能。較早的教材使用 Amazon QuickSight 這個名稱。對儀表板設定 dataset 與檢視者權限，並驗證所選分享方式與資料配置支援的存取控制。檢查授權的財務檢視者與行銷檢視者各自看到哪些資料列，並確認儀表板來源遵守相同資料邊界。若使用匯入的 dataset，請將重新整理延遲與來源查詢效能分開量測。
+
+在驗收紀錄中保留分析人員預期的讀取操作。例如，財務可確認一筆 order ID 並比對每日 gross total，行銷則比較各門市銷售筆數。將儀表板重新整理時間與 Athena 執行時間一併記錄，讓使用者能將數字連結到明確核准的資料快照。
+
+:::exam-lens 依照資料湖中的工作選擇服務
+使用 Glue 編目與轉換資料，使用 Athena 對支援的資料來源執行 SQL，分析工作符合需求時使用 Redshift。Lake Formation 可對支援的已編目資料路徑套用權限。完成資料湖變更前，要比較查詢成本與存取結果。
+:::

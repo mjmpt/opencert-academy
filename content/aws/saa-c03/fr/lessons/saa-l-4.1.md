@@ -1,131 +1,119 @@
 ---
 id: saa-l-4.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.1]
 lang: fr
-title: "Stockage optimisé pour les coûts : classes de stockage S3, politiques de cycle de vie et dimensionnement EBS"
-summary: "Comment réduire les coûts de stockage sur AWS en adaptant les classes S3 aux profils d'accès, en automatisant les transitions avec des règles de cycle de vie, en choisissant les types de volumes EBS et en maîtrisant la croissance des sauvegardes et instantanés."
+title: "Stockage optimisé pour les coûts : classes S3, règles de cycle de vie et volumes EBS dimensionnés"
+summary: "Estimez les économies de stockage selon les accès, la rétention et le temps nécessaire pour restaurer un échantillon."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Understanding and managing Amazon S3 storage classes"
+    checked: 2026-12-23
+    expect: ["intelligent-tiering", "glacier", "minimum storage duration"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html
+    title: "Transitioning objects using Amazon S3 Lifecycle"
+    checked: 2026-12-23
+    expect: ["128 kb", "transition request"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html
+    title: "Examples of S3 Lifecycle configurations"
+    checked: 2026-12-23
+    expect: ["abortincompletemultipartupload", "noncurrent"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-lifecycle-configuration.html
+    title: "AWS CLI reference: get-bucket-lifecycle-configuration"
+    checked: 2026-12-23
+    expect: ["lifecycle configuration", "rules"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-12-23
+    expect: ["gp3", "io2"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html
+    title: "Modify a volume with Elastic Volumes"
+    checked: 2026-12-23
+    expect: ["can't decrease", "volume size"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html
+    title: "Archive Amazon EBS snapshots"
+    checked: 2026-12-23
+    expect: ["full snapshot", "archive tier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Les anciennes séquences coûtent cher, mais les monteurs en ont encore besoin
+Une entreprise de médias conserve dans un même compartiment S3 les séquences de montage récentes et les originaux à long terme. Les coûts de stockage augmentent alors que la plupart des objets de plus de six mois sont rarement utilisés. Les monteurs ont besoin immédiatement des séquences des deux derniers mois. Les anciens projets peuvent attendre une restauration d'archive si le délai est documenté. Le même compte contient des volumes EBS provisionnés pour des bases de données dont les besoins ont changé. L'équipe doit comparer le coût total et tester une restauration avant de déplacer l'archive.
+:::
 
-La facture AWS d'une entreprise de médias montre que le stockage coûte désormais plus cher que le calcul. Elle conserve 900 To de vidéo dans S3 Standard, bien que l'analyse indique que 80 % des objets n'ont pas été lus depuis plus de six mois. Chaque instance EC2 utilise des volumes io1 « parce qu'ils sont rapides », la plupart à moins de 10 % de leurs IOPS provisionnées, et des instantanés EBS nocturnes ont été conservés indéfiniment. Le directeur financier demande à l'architecte un plan pour réduire les dépenses de stockage sans perdre de données ni perturber le flux de montage.
+## Regrouper les objets selon les lectures attendues et le délai de restauration
 
-## Ce qu'il faut savoir
-
-### Classes de stockage S3
-
-Amazon S3 propose des classes de stockage avec des tarifs différents pour le stockage, la récupération et la durée minimale. Choisir la bonne classe pour chaque profil d'accès représente la plus grande économie de stockage.
-
-| Classe | Accès typique | Remarques |
+| Profil d'accès | Classe S3 à évaluer | Point de prix ou de délai |
 |---|---|---|
-| S3 Standard | Fréquent | Faible latence, aucuns frais de récupération |
-| S3 Intelligent-Tiering | Inconnu ou évolutif | Déplace automatiquement les objets entre niveaux d'accès moyennant de faibles frais de surveillance ; aucuns frais de récupération |
-| S3 Standard-IA | Peu fréquent, mais rapide si nécessaire | Tarif de stockage réduit, frais de récupération, durée minimale de stockage et facturation de taille minimale d'objet |
-| S3 One Zone-IA | Données peu fréquentes et recréables | Stocké dans une seule zone de disponibilité ; coût réduit, moindre résilience |
-| S3 Glacier Instant Retrieval | Rare, mais nécessite un accès en millisecondes | Tarification d'archive avec lectures instantanées |
-| S3 Glacier Flexible Retrieval | Archive ; de quelques minutes à quelques heures | Coût de stockage inférieur ; options de récupération à différentes vitesses |
-| S3 Glacier Deep Archive | Archive à long terme ; plusieurs heures | Coût de stockage le plus bas |
-| S3 Express One Zone | Très faible latence, une seule AZ | Classe de performance, et non de réduction des coûts |
+| Montage fréquent et imprévisible des nouveaux projets | S3 Standard | Accès immédiat sans frais de récupération par Go |
+| Profil d'accès changeant après publication | S3 Intelligent-Tiering | Frais de surveillance et d'automatisation pour les objets admissibles ; délai de restauration pour les niveaux d'archive facultatifs |
+| Accès immédiat à d'anciens projets lors de lectures occasionnelles | S3 Standard-IA | Récupération par Go et frais de durée minimale ou de taille minimale d'objet |
+| Jeu de données recréable, rarement utilisé | S3 One Zone-IA | Coût de stockage inférieur, mais stockage limité à une seule AZ |
+| Récupération immédiate occasionnelle d'un objet d'archive | S3 Glacier Instant Retrieval | Durée minimale, taille minimale facturable de l'objet et frais de récupération |
+| Originaux pouvant attendre une restauration | S3 Glacier Flexible Retrieval ou S3 Glacier Deep Archive | Délai de restauration, options de récupération et durée minimale de stockage |
 
-Les classes d'accès peu fréquent et d'archive facturent la récupération et imposent des **durées minimales de stockage**. Y déplacer de petits objets ou des objets à courte durée de vie peut coûter plus cher que de les laisser dans Standard. Intelligent-Tiering convient aux données dont le profil d'accès est imprévisible.
+Demandez au responsable juridique ou de la conservation quels objets doivent être gardés et pendant combien de temps. Demandez aux monteurs quel délai de restauration compte pour les séquences les plus anciennes. Ces réponses définissent les données qu'il est possible de déplacer, d'expirer ou de restaurer. Calculez le coût par groupe d'objets, plutôt qu'en appliquant un prix de stockage unique à tout le compartiment. Séparez les octets stockés, les nombres d'objets, les requêtes d'ingestion et de transition, le volume récupéré, la durée minimale et les versions non courantes conservées. Un tarif de stockage faible par Go peut coûter davantage au total si chaque objet est petit, lu souvent ou supprimé avant la durée minimale.
 
-### Politiques de cycle de vie
+Par exemple, deux règles peuvent réduire de façon similaire la facture mensuelle des anciennes séquences. Avec S3 Glacier Flexible Retrieval, la restauration doit toutefois être terminée avant que le monteur puisse lire l'original. Si un ancien fichier doit être ouvert instantanément plusieurs fois par semaine, un niveau à accès immédiat peut être préférable en exploitation. Appuyez-vous sur les accès enregistrés pendant la période précédente et incluez un mois de restauration inhabituellement chargé dans la comparaison. Mesurez, lors d'une répétition isolée, le délai d'ingestion, de recherche, de restauration et d'ouverture des séquences.
 
-Les règles **S3 Lifecycle** appliquent automatiquement des actions aux objets selon leur âge, leur préfixe ou leur balise :
+## Adapter une règle Lifecycle à un préfixe admissible
 
-- Les **actions de transition** déplacent les objets vers une classe moins coûteuse après un certain nombre de jours.
-- Les **actions d'expiration** suppriment des objets, d'anciennes versions ou des chargements partitionnés incomplets.
+AWS fournit des [exemples de configuration Lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html) pour transférer des objets et interrompre les chargements partitionnés incomplets. Ce JSON illustratif adapte ces exemples à un préfixe d'entraînement et définit deux actions distinctes. Utilisez-le comme support de revue. Les âges sont choisis pour l'exercice. Avant de modifier un compartiment existant, examinez toute sa configuration.
 
-Lorsque le **versioning** est activé, les anciennes versions continuent d'accumuler des coûts ; ajoutez des règles pour faire expirer les **versions non courantes** après une durée définie. Supprimez également les **chargements partitionnés incomplets**, invisibles dans les listes normales mais toujours facturés. **S3 Storage Lens** et **Storage Class Analysis** montrent les profils d'accès et aident à décider du moment de la transition.
-
-### Stockage par blocs : types de volumes EBS
-
-| Type | Usage | Remarques sur les coûts |
-|---|---|---|
-| gp3 (General Purpose SSD) | La plupart des charges de travail | Performances de base incluses ; les IOPS et le débit peuvent être augmentés indépendamment de la taille |
-| gp2 | Ancien usage général | Performances liées à la taille ; gp3 est généralement moins cher |
-| io2 / io1 (Provisioned IOPS SSD) | Bases de données nécessitant des IOPS élevées et constantes | Vous payez les IOPS provisionnées, qu'elles soient utilisées ou non |
-| st1 (Throughput Optimized HDD) | Grandes charges séquentielles telles que les journaux | Faible coût par Go |
-| sc1 (Cold HDD) | Données rarement consultées | Coût EBS le plus bas |
-
-Le bon dimensionnement consiste à choisir le type et la taille qui répondent aux besoins mesurés. Les métriques CloudWatch telles que `VolumeReadOps`, `VolumeWriteOps` et le débit montrent l'utilisation réelle. Passer de io1 à gp3 lorsque les besoins en IOPS sont modérés réduit souvent fortement les coûts. **Elastic Volumes** permet de modifier le type et la taille sans détacher le volume.
-
-### Stockage de fichiers
-
-**Amazon EFS** propose les classes de stockage Standard et Infrequent Access (ainsi qu'Archive) avec une gestion du cycle de vie qui déplace les fichiers non consultés pendant une période donnée. **Amazon FSx** propose des systèmes de fichiers gérés (Windows File Server, Lustre, NetApp ONTAP, OpenZFS) dotés de leurs propres options de coûts telles que la déduplication des données et les pools de capacité.
-
-### Coûts des sauvegardes et instantanés
-
-Les instantanés EBS sont incrémentiels, mais conserver chaque instantané quotidien indéfiniment finit par peser. Utilisez **Amazon Data Lifecycle Manager** ou des plans **AWS Backup** pour fixer la rétention, et déplacez les instantanés à long terme vers le niveau **EBS Snapshots Archive** lorsque le délai de restauration le permet. Supprimez les instantanés de volumes supprimés et les AMI que vous n'utilisez plus.
-
-## Comment cela fonctionne en pratique
-
-Le plan de l'entreprise de médias :
-
-```text
-1. Analyser : activer S3 Storage Class Analysis et Storage Lens sur les compartiments vidéo
-   -> 80 % des objets non lus depuis 180 jours ; le montage porte sur les 60 derniers jours
-2. Règle de cycle de vie sur le préfixe raw/ :
-   * Jour 60 : transition vers S3 Standard-IA
-   * Jour 180 : transition vers S3 Glacier Flexible Retrieval
-   * Versions non courantes : expiration après 30 jours
-   * Chargements partitionnés incomplets : annulation après 7 jours
-3. Compartiments à profil inconnu (ressources marketing) : S3 Intelligent-Tiering
-4. EBS : examiner les IOPS CloudWatch ; convertir les volumes io1 sous 3 000 IOPS vers gp3
-5. Instantanés : plan AWS Backup avec rétention quotidienne de 35 jours, copies mensuelles archivées
-6. Mesurer : comparer les dépenses de stockage dans Cost Explorer après un et trois mois
-```
-
-Un fragment de configuration de cycle de vie :
-
-```text
+```json
 {
-  "Rules": [{
-    "ID": "raw-video-tiering",
-    "Filter": { "Prefix": "raw/" },
-    "Status": "Enabled",
-    "Transitions": [
-      { "Days": 60,  "StorageClass": "STANDARD_IA" },
-      { "Days": 180, "StorageClass": "GLACIER" }
-    ],
-    "NoncurrentVersionExpiration": { "NoncurrentDays": 30 },
-    "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
-  }]
+  "Rules": [
+    {
+      "ID": "training-footage-transition",
+      "Filter": {"Prefix": "training/footage/"},
+      "Status": "Enabled",
+      "Transitions": [
+        {"Days": 60, "StorageClass": "STANDARD_IA"},
+        {"Days": 180, "StorageClass": "GLACIER"}
+      ]
+    },
+    {
+      "ID": "training-abort-incomplete-upload",
+      "Filter": {"Prefix": "training/footage/"},
+      "Status": "Enabled",
+      "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 7}
+    }
+  ]
 }
 ```
 
-Modifier le type d'un volume avec AWS CLI :
+Les âges de transition sont calculés depuis la création de l'objet. Au jour 180, un objet admissible passé en Standard-IA au jour 60 y est resté environ 120 jours. Vérifiez les transitions autorisées et les frais de suppression anticipée pour les classes choisies, y compris les règles qui pourraient supprimer l'objet actuel avant l'échéance de conservation. L'action d'interruption supprime les parties d'un chargement incomplet après l'âge spécifié, mais conserve les séquences dont le chargement est terminé. Vérifiez la durée des chargements actifs avant de choisir sept jours. La documentation AWS précise aussi que cette action ne peut pas utiliser de filtre fondé sur une balise.
 
-```text
-aws ec2 modify-volume --volume-id vol-0abc123 --volume-type gp3 --iops 3000 --throughput 125
+S3 applique une taille minimale d'objet par défaut aux nouvelles configurations Lifecycle de transition et à celles qui sont modifiées. Par défaut, les objets de moins de 128 Ko ne sont pas transférés. Certaines anciennes configurations peuvent avoir une autre valeur par défaut et un filtre de taille explicite peut modifier le comportement selon les règles documentées. Comptez séparément les petits objets dans l'estimation. Un million de petits fichiers annexes peut produire bien moins d'économies que le même nombre de gros fichiers vidéo. Si le versioning est activé, examinez séparément les versions actuelles et non courantes. Définissez la rétention des versions non courantes selon la politique métier et vérifiez qu'une version récupérable subsiste après le changement.
+
+La [référence AWS CLI get-bucket-lifecycle-configuration](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-lifecycle-configuration.html) décrit l'opération en lecture seule qui permet d'inspecter les paramètres installés. Utilisez un profil de test configuré et un compartiment d'entraînement existant.
+
+```bash
+aws s3api get-bucket-lifecycle-configuration --bucket studio-archive-training \
+  --query 'Rules[].{ID:ID,Status:Status,Prefix:Filter.Prefix,Transitions:Transitions,Abort:AbortIncompleteMultipartUpload}' \
+  --output json
 ```
 
-Avant d'archiver, confirmez auprès des monteurs à quelle vitesse ils ont besoin de récupérer d'anciennes séquences. Les restaurations Glacier Flexible Retrieval prennent de quelques minutes à quelques heures ; si les monteurs ont occasionnellement besoin d'un accès instantané, Glacier Instant Retrieval convient mieux malgré un prix de stockage plus élevé.
+Confirmez que le préfixe cible exclut les séquences actives et que les données à conserver sont couvertes par leurs règles de rétention. Après que la transition est admissible, inspectez la classe de stockage d'un objet témoin dans le compartiment d'entraînement. Une configuration valide prouve que la règle existe. Elle ne prouve pas qu'un objet prévu a déjà été traité. Avant de comparer une facture ultérieure, consignez les jours attendus et les changements observés dans le ticket.
 
-### Raisonner en coût total
+## Dimensionner correctement les stockages par blocs et par fichiers à partir de mesures
 
-La classe de stockage la moins chère n'est pas toujours le choix le plus économique. Additionnez le prix du stockage, les frais de récupération, les coûts de requête, les durées minimales et les frais de suppression anticipée, puis comparez avec le profil d'accès attendu. Une classe rarement utilisée mais fortement lue lors d'un audit annuel peut coûter plus cher que Standard-IA. Modélisez plusieurs scénarios dans l'AWS Pricing Calculator avant de modifier de grands jeux de données.
+Pour un volume EBS candidat, collectez les valeurs maximales et habituelles d'IOPS, de débit et de latence, ainsi que les limites de l'instance à laquelle le volume est attaché. Avant de réduire les performances provisionnées d'io2, vérifiez si gp3 répond aux besoins mesurés. Un changement de type de volume peut modifier la latence. Confirmez le comportement de la charge dans un environnement de test. Elastic Volumes peut modifier le type, la capacité ou les performances d'un volume admissible sans remplacer l'instance lorsque les conditions sont prises en charge. La taille d'un volume EBS ne peut pas être réduite sur place. Pour l'espace provisionné inutilisé, planifiez la migration vers un volume plus petit ou étudiez un type de volume adaptatif compatible avec les spécifications en vigueur.
 
-## Pièges courants
+Comptabilisez les sauvegardes séparément du stockage actif. Les snapshots EBS standard sont incrémentiels. Un snapshot archivé est converti en snapshot complet dans le niveau d'archive et doit être restauré vers le niveau standard avant un usage courant. Comparez un snapshot ancien rarement restauré aux snapshots incrémentiels qui seraient conservés autrement, en tenant compte de la période minimale d'archivage applicable. Testez une restauration représentative pour mesurer l'attente, puis créez un volume temporaire depuis le snapshot restauré. Ne clôturez pas la politique de reprise avant qu'un opérateur puisse trouver le bon snapshot et vérifier ses données.
 
-- **Faire transiter de petits objets vers les classes IA ou Glacier.** La taille minimale facturable et les frais par objet peuvent annuler les économies.
-- **Oublier les versions non courantes** dans les compartiments avec versioning ; elles gonflent discrètement la facture.
-- **Ignorer les chargements partitionnés incomplets.**
-- **Payer pour des IOPS provisionnées inutilisées.** Mesurez, puis redimensionnez vers gp3.
-- **Conserver les instantanés indéfiniment** sans politique de rétention.
-- **Archiver des données nécessaires rapidement**, puis payer pour des récupérations accélérées.
+:::exam-lens Choisir le coût le plus bas qui respecte le besoin d'accès
+Incluez les frais de requête et de récupération, la durée minimale et les délais de reprise. Associez une règle Lifecycle à un jeu de données admissible et vérifiez les transitions ainsi que les versions conservées. Dimensionnez les performances des volumes EBS actifs, puis testez séparément la reprise depuis les sauvegardes.
+:::
 
-## Points clés de l'examen
+## Mesurer les économies réellement obtenues avec le profil d'accès
 
-- Choisissez la classe de stockage S3 adaptée au profil d'accès et au besoin de durabilité.
-- Concevez des règles de cycle de vie pour les transitions, l'expiration, les versions non courantes et les chargements partitionnés.
-- Sélectionnez les types de volumes EBS et dimensionnez-les correctement à l'aide des métriques.
-- Maîtrisez les coûts de sauvegarde et d'instantanés grâce aux politiques de rétention et aux niveaux d'archive.
+Lors du premier mois de revue, sélectionnez une cohorte représentative et consignez le nombre initial d'objets et leur taille, les objets transférés, les requêtes de récupération et les octets récupérés. Rendez les périodes comparables en rapportant les résultats aux octets conservés et aux requêtes servies. Avant de conclure à une baisse du coût total, vérifiez sur la facture les frais de transition et de récupération.
 
-## Résumé
-
-- Adaptez les classes S3 aux profils d'accès ; utilisez Intelligent-Tiering en cas d'incertitude.
-- Les règles de cycle de vie automatisent les transitions et les suppressions, y compris pour les anciennes versions.
-- gp3 est le type EBS économique par défaut ; ne payez des IOPS provisionnées que lorsque c'est nécessaire.
-- Définissez une rétention pour les instantanés et sauvegardes et archivez les copies à long terme.
-- Comparez le coût total, y compris les frais de récupération et de durée minimale.
+Lorsque les objets sont versionnés, échantillonnez séparément les versions anciennes et actuelles. Un filtre qui correspond à une clé actuelle peut laisser s'accumuler les versions non courantes si aucune action ne les concerne. Notez les dates auxquelles les versions sont devenues non courantes afin que les réviseurs puissent prévoir leur admissibilité. Convenez avec le propriétaire des données d'une durée de conservation autorisée avant de changer l'expiration. Si les tests de récupération ne respectent pas le délai, gardez la cohorte urgente dans une classe adaptée et recalculez le modèle pour les autres objets.
+:::

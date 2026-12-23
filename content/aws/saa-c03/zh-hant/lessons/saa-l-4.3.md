@@ -1,119 +1,102 @@
 ---
 id: saa-l-4.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.3]
 lang: zh-hant
-title: "成本最佳化資料庫：容量模式、無伺服器選項、預留容量與正確的引擎"
-summary: "如何透過選擇正確的引擎、DynamoDB 容量模式、Aurora Serverless v2、保留執行個體、唯讀複本與快取，以及適當調整儲存空間與備份規模來降低 AWS 資料庫成本。"
+title: "成本最佳化資料庫：容量模式、無伺服器選項與承諾方案"
+summary: "比較 on-demand 容量、無伺服器暫停、快取與價格承諾前，先量測資料庫使用率與應用程式延遲。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html
+    title: "CloudWatch Database Insights"
+    checked: 2026-12-23
+    expect: ["database insights", "performance"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html
+    title: "DynamoDB on-demand capacity mode"
+    checked: 2026-12-23
+    expect: ["previous peak", "read request units"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+    title: "DynamoDB read/write capacity modes"
+    checked: 2026-12-23
+    expect: ["on-demand", "provisioned"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
+    title: "Using Time To Live in DynamoDB"
+    checked: 2026-12-23
+    expect: ["few days", "unix epoch time"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html
+    title: "Scaling to zero ACUs with automatic pause and resume for Aurora serverless"
+    checked: 2026-12-23
+    expect: ["rds proxy", "zero acus"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-clusters.html
+    title: "AWS CLI reference: describe-db-clusters"
+    checked: 2026-12-23
+    expect: ["serverlessv2scalingconfiguration", "secondsuntilautopause"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html
+    title: "Amazon Aurora storage"
+    checked: 2026-12-23
+    expect: ["i/o-optimized", "cluster volume"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
+    title: "AWS Savings Plans types"
+    checked: 2026-12-23
+    expect: ["database savings plans", "dynamodb"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 三個資料庫都在付費，但只有一個持續繁忙
+一家軟體公司執行 RDS PostgreSQL production 資料庫、DynamoDB session table 與開發用 Aurora cluster。Production CPU 的月平均看起來很閒，但月底財務報表會出現尖峰。Session table 在平日有高峰，其他時段則長時間閒置。開發人員每天只使用 Aurora 幾個小時。工單要求降低成本，且不能增加客戶逾時，也不能失去每月結帳能力。
+:::
 
-一家 SaaS 新創公司執行三個資料庫。一台大型 RDS for PostgreSQL 執行個體服務主要應用程式；CPU 平均使用率為 20%，但在月底報表時會出現尖峰。一個用於工作階段資料的 DynamoDB 資料表始終依尖峰流量佈建容量，儘管流量僅在歐洲營業時間較高。而一個開發用的 Aurora 叢集全天候 24/7 運作，儘管開發人員每天僅使用數小時。創辦人希望在不拖慢產品速度的前提下降低資料庫帳單費用。
+## 比較各工作負載的成本來源
 
-## 核心知識
+檢查運算、請求、儲存、I/O、資料傳輸與保留的備份。將新增複本或 cache 的預期成本列入，再計算縮小 primary 能省下多少。以具代表性的活躍負載，為報表與容錯移轉預留預算。例如，資料庫 CPU 平均使用率為 20%，仍可能是適當規模，因為關鍵報表期間接近飽和，或真正瓶頸是記憶體壓力。使用 CloudWatch Database Insights 與應用程式指標找出尖峰期間的工作。承諾增加 primary 容量前，先比較索引查詢或移動報表的方案。
 
-### 先選擇正確的引擎
-
-最省錢的最佳化是為工作負載使用正確的資料庫：
-
-| 需求 | 合適選擇 | 原因 |
+| 工作負載行為 | 候選方案 | 比較內容 |
 |---|---|---|
-| 關聯式、交易、聯結 | Amazon RDS 或 Aurora | 受管 SQL 引擎 |
-| 任意規模的鍵值或文件資料 | Amazon DynamoDB | 無伺服器，依請求或容量付費 |
-| 大型資料集上的分析 | Amazon Redshift 或 S3 上的 Athena | 欄導向或就地查詢 |
-| 快取熱門讀取 | Amazon ElastiCache | 記憶體內運作，降低資料庫負載 |
-| 時間序列、圖形、帳本 | 專用型服務 | 避免強行塞入單一引擎 |
+| 資源使用可預測且持續的交易工作負載 | 適當規模的佈建 RDS 或 Aurora 與符合條件的價格選項 | CPU、等待、儲存 I/O，以及報表尖峰後的利用率 |
+| DynamoDB table 的讀寫量不確定或間歇發生 | On-demand capacity | 實際請求組合、先前尖峰與量測到的節流成本 |
+| DynamoDB 基準可預測且每天有尖峰 | Provisioned capacity 搭配 Auto Scaling 或合適排程 | 佈建單位、使用單位，以及尖峰開始後最初幾分鐘的容量 |
+| 開發 cluster 閒置數小時 | 支援暫停與恢復的 Aurora Serverless v2 | 實際容量、閒置期間與重新連線延遲 |
+| 繁忙 primary 上重複且可接受過期資料的讀取 | 經量測的 cache 試用 | 額外 cache 費用、延遲、命中率與冷啟動影響 |
 
-在正式環境的 OLTP 資料庫上執行分析往往會迫使執行個體規格過大。將報表查詢移至唯讀複本或分析服務，可以縮小主要執行個體的規模。
+若報表可接受非同步更新，有些報表可從複本執行。另一些可移到獨立分析路徑，例如資料倉儲或策展後的 S3 匯出。月底演練時，驗證報表總額相同且應用程式回應時間符合需求。讀取複本會增加運算與可能的其他費用，請將總成本和舊環境比較。Aurora cluster 應以相同工作負載比較 Aurora Standard I/O 費用與 Aurora I/O-Optimized 的執行個體及儲存總成本。
 
-### DynamoDB 容量模式
+## 依據請求歷程配置 session 容量
 
-- **隨需模式（On-demand）**：依讀取與寫入請求付費；無須容量規劃。適合未知、尖峰起伏大或新的工作負載。
-- **佈建模式（Provisioned）**：設定讀取與寫入容量單位；使用**自動擴展（auto scaling）**來追蹤目標使用率。對於可預測的穩定流量更便宜。**預留容量（Reserved capacity）**為承諾的佈建輸送量提供進一步折扣。
-- 資料表類別：**Standard** 與 **Standard-Infrequent Access**（針對主要用於儲存而非讀取的資料表提供較低的儲存成本）。
-- **TTL** 會自動刪除過期項目且不收取寫入費用，非常適合工作階段資料。
+DynamoDB on-demand 依讀取與寫入 request unit 計費。請根據實際 table class、項目大小與區域部署，確認目前資格與價格。同樣事件速率下，如果 session item 增大或索引增加寫入量，應用程式的 request unit 消耗也會不同。Provisioned mode 依設定的輸送量容量計費。Auto Scaling 可跟隨目標利用率，但它無法預先知道每個平日整點會開始的尖峰。使用流量歷程設計所需容量時段，再與實際節流及延遲比較。On-demand 會依流量調整，但仍有擴展行為與服務限制。
 
-### 關聯式資料庫選項
+對能自然過期的 session 啟用 DynamoDB Time To Live（TTL）。以包含 Unix epoch 秒數的 DynamoDB Number 儲存到期時間。到期與實體刪除是兩個事件。由於 TTL 刪除可能需要數天，應用程式讀取時必須自行檢查 session 是否過期。也要估算清理完成前仍保留的儲存量。如果 table 複寫到其他 Region，請確認所選 global table mode 的 TTL 支援與複寫刪除費用。
 
-- 使用 CloudWatch 與 Database Insights 對執行個體進行**適當規模調整（Right-size）**。
-- RDS 與 Aurora 的**保留執行個體（Reserved Instances）**為 1 年或 3 年的穩定使用提供折扣。
-- **Aurora Serverless v2** 會在最小值與最大值之間以細粒度的 Aurora 容量單位（ACU）擴展容量，讓您依實際使用量付費。適合變動與開發工作負載。
-- **唯讀複本（Read replicas）**分擔讀取流量，使主要執行個體能更小；複本本身需要成本，因此請針對真實的讀取負載再行新增。
-- **儲存體**：在適用情況下為 RDS 使用 gp3 儲存體；刪除不再需要的手動快照；依原則要求設定自動備份保留期間。
-- 在未使用時**停止**非正式環境的 RDS 執行個體（它們會在一段時間後自動重新啟動，因此請排程停止）。
+## 檢查開發 cluster 的暫停設定
 
-### 快取
+AWS 文件說明支援引擎組態的 [Aurora scaling to zero ACUs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html)。對符合條件且可接受恢復等待時間的 cluster，將最低值設為零。最低容量為 0.5 ACU 時仍會保留非零下限。部分連線或組態會阻止自動暫停，例如關聯的 RDS Proxy 維持開啟連線。請檢查實際 cluster 設定與觀察到的活動，不要假設開發環境就會暫停運算。
 
-**ElastiCache**（Redis OSS、Valkey 或 Memcached）將頻繁讀取的資料存放在記憶體中。快取可縮小資料庫執行個體大小並減少唯讀複本數量，同時改善延遲。**DynamoDB Accelerator (DAX)** 則快取 DynamoDB 讀取。快取會增加成本與複雜度，因此請在讀取模式重複出現時使用。
+[AWS CLI describe-db-clusters 參考](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-clusters.html) 說明這些值位於 `ServerlessV2ScalingConfiguration`。以下唯讀命令假設訓練 cluster 已存在。請替換示意 cluster 名稱與 Region，改用沙盒中的值。
 
-## 實務運作方式
-
-新創公司的計畫：
-
-```text
-主要 RDS PostgreSQL（db.r6g.4xlarge，20% CPU）：
-  - Database Insights：月底報表造成尖峰
-  - 新增一個唯讀複本用於報表；將 BI 工具指向該複本
-  - 經測試後將主要執行個體適當調整為 db.r6g.2xlarge；為主要執行個體購買 1 年期 RI
-DynamoDB 中的工作階段資料表（24/7 依尖峰佈建）：
-  - 切換為搭配自動擴展的佈建模式（目標 70%），若流量不穩定則改用隨需模式
-  - 在 expires_at 上啟用 TTL，讓舊工作階段免費刪除
-開發用 Aurora 叢集：
-  - 轉換為 Aurora Serverless v2，設定最小 0.5 ACU、最大 8 ACU
-  - 在支援的情況下於非工作時間排程縮減或停止
-熱門產品型錄讀取：
-  - 在 RDS 前端為型錄 API 加上 ElastiCache；實測快取命中率達 85%
+```bash
+aws rds describe-db-clusters --region eu-west-1 \
+  --db-cluster-identifier dev-training \
+  --query 'DBClusters[0].{Cluster:DBClusterIdentifier,Minimum:ServerlessV2ScalingConfiguration.MinCapacity,Maximum:ServerlessV2ScalingConfiguration.MaxCapacity,PauseAfterSeconds:ServerlessV2ScalingConfiguration.SecondsUntilAutoPause}' \
+  --output json
 ```
 
-使用 CLI 啟用 DynamoDB TTL：
+對支援的零最低容量與閒置間隔設定，測試執行個體實際何時暫停。檢查 Database Insights 與 cluster 容量指標，並記錄恢復後從第一次連線到成功查詢的時間。比較時也要保留儲存、備份與其他持續性費用。如果探測程式每分鐘重新連線，可能會改變原本閒置的開發資料庫行為。決定可節省多少閒置運算前，先使用等同 production 的連線模式測試。
 
-```text
-aws dynamodb update-time-to-live --table-name Sessions \
-  --time-to-live-specification "Enabled=true, AttributeName=expires_at"
-```
+## 工作負載穩定後檢查承諾方案
 
-### 變更前後的衡量
+Reserved DB Instances 依照條款，為符合條件且比對成功的 RDS 用量提供帳務折扣。AWS 也提供 Database Savings Plans，適用於指定資料庫服務與目前執行個體世代中的合格用量。依組織計畫中的變更，比較方案涵蓋費率與合格用量。承諾不會消除資料庫帳單的其他項目。驗證目前用量資格，不要把物件儲存、snapshot 或傳輸費用算入承諾基準。將預測與假設保留在核准紀錄中。
 
-在變更前記錄基準指標（CPU、讀取與寫入 IOPS、消耗容量、快取命中率）以及每個資料庫的每月成本。每個步驟完成後，比較兩者。一個雖然省錢卻增加客戶延遲的資料庫變更並不是勝利，因此在看帳單的同時也請密切注意應用程式的回應時間。
+試行後檢查月底查詢回應、終端使用者延遲、DynamoDB 用量與開發容量。以相近工作負載與保留期間比較成本。某個項目可能變便宜，但卸載的處理工作轉移到其他服務後，總成本反而增加。標記節省前，請加上 cache、資料傳輸、分析掃描與保留 snapshot 費用。確認方案仍可使用保留的備份復原。
 
-### 資料傳輸與備份
+:::exam-lens 找出未使用資源以降低支出
+根據量測到的請求需求選擇 DynamoDB 容量模式。在工作負載與 cluster 支援的情況下使用 Aurora Serverless v2 擴展與暫停。依實際查詢模式選用低成本讀取路徑與複本。將價格承諾放在最後一步，先確認所需容量。
+:::
 
-資料庫成本不僅包含執行個體。跨可用區域複寫、跨區域唯讀複本、將快照複製到其他區域，以及傳送給用戶端的資料傳輸都會增加費用。除非有災難復原或延遲需求，否則請將唯讀複本保留在相同區域，並依據復原目標設定備份保留期間，而不是設為「越久越好」。
+## 將維護時段與復原演練費用納入考量
 
-### 儲存體、I/O 與授權
+比較下個月資料庫支出前，為每個訓練 cluster 加上工作負載標籤，並記錄重播、snapshot 還原、結構描述遷移或複本測試的計費期間。驗證期間的讀取量可能遠高於一般夜間。以正常流量模式加上這些活動來預估月成本，並另做一份依預期使用者成長估算的版本。
 
-資料庫成本也來自儲存體與 I/O。**Aurora** 提供兩種儲存組態：Aurora Standard 會依 I/O 請求計費；**Aurora I/O-Optimized** 則免除每次請求的 I/O 費用，但執行個體與儲存單價較高；I/O 密集型工作負載通常能透過 I/O-Optimized 省錢。對於 RDS，請依據實測 IOPS 選擇儲存類型，避免佈建未使用的 IOPS。商業引擎會增加授權費用：**license-included** 定價將授權費包含在內，而 **bring your own license** 則使用現有授權。將適合的工作負載從商業引擎遷移至 PostgreSQL 或 MySQL 等開源引擎，或遷移至 Aurora，可以完全消除授權費用，不過必須權衡遷移工作量。
-
-### 封存舊資料
-
-很少被查詢的舊資料列可以移出熱門資料庫並放入較便宜的儲存體，例如匯出至 S3 並使用 Athena 查詢。這能使主要資料庫保持精簡，進而降低執行個體、儲存與備份成本，並往往能提升目前資料的查詢效能。
-
-### 擁有權與檢視
-
-為每個資料庫指派一位擁有者，並每季與他們一同檢視其成本與使用率。檢查保留執行個體涵蓋率、未使用的唯讀複本、備份保留期間、手動快照與儲存成長。大多數的浪費來自為短期專案建立卻無人記得移除的資源，因此在可能的情況下，請為資料庫加上專案與到期日標籤。
-
-在擁有者的成本報表中記錄每次檢視的決策。
-
-## 常見誤區
-
-- **24/7 依尖峰佈建 DynamoDB**，而非使用自動擴展或隨需模式。
-- **在主要執行個體上執行報表**，迫使執行個體規格過大。
-- **在適當規模調整前就購買 RI。**
-- **新增幾乎未被使用的唯讀複本。**
-- **讓開發用資料庫持續運行。**
-- **對自然過期的資料忽略 TTL。**
-
-## 考試重點
-
-- 選擇能為工作負載將成本降至最低的資料庫引擎與容量模式。
-- 比較 DynamoDB 隨需模式、搭配自動擴展的佈建模式與預留容量。
-- 運用 Aurora Serverless v2、RDS RI、唯讀複本與適當規模調整。
-- 在能降低資料庫成本的地方套用 ElastiCache 或 DAX 快取。
-
-## 總結
-
-- 在最佳化執行個體之前，先挑選正確的引擎。
-- DynamoDB 隨需模式適合尖峰起伏的流量；搭配自動擴展的佈建模式適合穩定流量。
-- Aurora Serverless v2 適合變動與開發工作負載。
-- 唯讀複本與快取能讓主要執行個體維持較小規模。
-- 使用 TTL、備份保留期間與排程來消除浪費。
+對開發 cluster，量測閒置一段時間後從首次連線嘗試到成功查詢的時間。另設應用程式回應時間驗收條件。暫停可降低運算用量，但重試可能延遲第一個請求。如果開發流程可接受這段延遲，就在該環境保留此設定，並定期確認閒置時段仍然存在。

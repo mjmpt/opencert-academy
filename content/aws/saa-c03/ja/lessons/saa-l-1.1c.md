@@ -1,121 +1,89 @@
 ---
 id: saa-l-1.1c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
 lang: ja
-title: "マルチアカウントセキュリティ：Organizations、SCP、Control Tower、Identity Center、フェデレーション"
-summary: "Organizations、サービスコントロールポリシー、Control Tower、IAM Identity Center、およびディレクトリフェデレーションを使用して、多数の AWS アカウントに対するセキュリティ戦略を設計します。"
+title: "マルチアカウントセキュリティ: Organizations、SCP、Control Tower、Identity Center、フェデレーション"
+summary: "アカウントのガードレールとユーザーアクセスを分離し、AWS Organizations 階層に沿って継承されたコントロールを検証します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+    title: "AWS Organizations service control policies"
+    checked: 2026-12-23
+    expect: ["management account", "service control policies"]
+  - url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html
+    title: "AWS Organizations resource control policies"
+    checked: 2026-12-23
+    expect: ["maximum available permissions", "never grants permissions"]
+  - url: https://docs.aws.amazon.com/controltower/latest/userguide/how-controls-work.html
+    title: "How AWS Control Tower controls work"
+    checked: 2026-12-23
+    expect: ["detective", "proactive", "cloudformation hooks"]
+  - url: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html
+    title: "Manage AWS accounts with IAM Identity Center permission sets"
+    checked: 2026-12-23
+    expect: ["permission set", "collection"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/organizations/list-policies-for-target.html
+    title: "AWS CLI reference: list-policies-for-target"
+    checked: 2026-12-23
+    expect: ["attached directly", "service_control_policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 買収した 2 つの AWS アカウントを本番ガードレールに従わせる必要がある
+ある企業が 2 つの AWS アカウントを使うサービスを買収しました。本番リソースは既存のログ記録とアクセスの設計に組み込む必要があります。開発者には専用サンドボックスでより広い実験用権限が必要です。監査人は、制限が組織単位（OU）から継承されているかどうか、適切なエンジニアがアカウントへアクセスできるか、そしてデプロイがブロックされたのか単に検出されただけなのかをどう見分けるかを尋ねています。
+:::
 
-あるフィンテック企業は、2 年間で AWS アカウント数が 3 個から 40 個に急増しました。各アカウントには独自の IAM ユーザーが存在します。コスト削減のために CloudTrail を無効にしたチームもあれば、未承認のリージョンで稼働しているアカウントもあり、監査チームは誰が何にアクセスできるかの一覧を取得できない状態です。CISO は、新しいアカウント作成時にガードレールが最初から適用され、社員がシングルサインオンでサインインでき、アカウント管理者を含めた全員に対して特定のアクションをブロックできる構造を求めています。
+## アカウントの境界と責任を定義する
 
-## 押さえておくべきこと
+AWS Organizations はアカウントを組織単位（OU）にグループ化します。まずは本番やサンドボックスといった共通要件でグループ化します。アカウントはリソース所有権を分離し、多くのサービスクォータと権限の境界を作ります。OU は共通ポリシー管理のためにアカウントをまとめます。異なる運用担当者やより強い分離が必要な場合は、ログアーカイブや監査などの責任ごとに別アカウントを維持します。アカウント作成、ポリシー変更、委任管理をどこで行うか定めてください。
 
-### なぜマルチアカウントにするのか
+マネージドなランディングゾーン構築と反復可能なアカウント登録が必要な場合は AWS Control Tower を使用します。Account Factory は標準化されたアカウントプロビジョニングを支援します。チームがアカウントを受け取る前に必要なベースラインリソース、認可済みロール、ログ設定を定義します。既存アカウントを登録する際は、既存リソースと設定をランディングゾーン要件と比較して互換性を確認します。移動前に正確な OU とガードレールを記録してください。アプリケーションによってはある OU で許可された権限が別の OU では制限されるため、先に文書化された経路をテストします。
 
-AWS アカウントは、権限、クォータ、請求、影響範囲（Blast Radius）を分離する最も強力な境界です。企業は環境別（本番、テスト）、ワークロード別、チーム別、機能別（セキュリティ、ロギング、共有サービス）にアカウントを分割します。1 つのアカウントで侵害やミスが起きても、別のアカウントには波及しません。代償は管理のオーバーヘッドであり、AWS Organizations、Control Tower、IAM Identity Center はそれを解消するために作られています。
+| 質問 | 仕組み | 証跡 |
+|---|---|---|
+| このメンバーアカウント内の対象プリンシパルが最大で試行できる操作は何か | Service control policy | 直接および継承された SCP と、意図したプリンシパルでの検証済みリクエスト |
+| 組織内の対象リソースで利用可能な権限は何か | Resource control policy | 対応サービス範囲とリソース側のガードレール |
+| 割り当て済みロールでアカウントセッションを開始できる従業員は誰か | IAM Identity Center permission set と割り当て | グループ所属、アカウント割り当て、期待どおりのサインイン成功 |
+| テンプレートでプロビジョニングする対応リソースが作成前にベースラインを満たすか | Control Tower のプロアクティブコントロール | テスト済みテンプレートの CloudFormation プロビジョニング結果 |
+| すでにデプロイされたリソースがルールに準拠しているか | ディテクティブコントロール | 対応担当者が記録された検出結果またはコンプライアンス結果 |
 
-### AWS Organizations
+## ガードレールと実際の権限付与を分離する
 
-AWS Organizations を使うと、最上位に **管理アカウント** を置く 1 つの **組織** にアカウントを作成または招待して統合できます。アカウントは **組織単位（OU）** に配置でき、OU はネスト（階層化）できます。ルート、OU、またはアカウントにポリシーをアタッチすると、ポリシーは下位に継承されます。Organizations は一括請求も提供するため、1 つの支払アカウントが合算された請求を受け取り、アカウント全体でボリュームディスカウントが適用されます。Organizations はサービスコントロールポリシー、タグポリシー、バックアップポリシー、AI サービスオプトアウトポリシーなど複数のポリシータイプをサポートしています。
+SCP はメンバーアカウント内の対象プリンシパルの最大権限を制限します。権限を付与するわけではありません。たとえば Identity Center の permission set が EC2 インスタンスの記述権限を与えても、OU ポリシーは承認済みデプロイ設計外のアクションを制限できます。Organizations の管理アカウント内のユーザーやロールは SCP の影響を受けません。ガードレールのテストにはメンバーアカウントで慎重に絞った練習用アイデンティティを使い、管理アカウントは必要な組織作業用に残してください。
 
-一般的な構成では、Security、Infrastructure、Workloads（配下に Prod と NonProd）、Sandbox、Suspended などの OU を設けます。管理アカウントにはワークロードを配置しないでください。請求と組織管理専用として維持します。
+RCP は組織内の対応リソースで利用可能な最大権限を設定します。RCP はアクセスにおけるリソース側の別ポリシータイプです。依存する前に現在の対応サービス一覧を確認してください。RCP 単体ではエンジニアにアクセス権を付与しません。リソース認可の変更は、権限を付与する IAM ポリシーや適用可能なアカウントレベルコントロールと一緒にレビューします。広いリソース範囲を持つコピー済みポリシーは、元の変更チケットに記載のないアプリケーションに影響する場合があります。サンドボックス OU から始め、承認済みアプリ経路と拒否されるリクエストをテストしてください。
 
-### サービスコントロールポリシー（SCP）
+IAM Identity Center の permission set は、割り当て済み AWS アカウントへアクセスするための再利用可能なポリシーの集合です。関連する permission set を用いて特定の業務グループを対象アカウントへ割り当てます。買収案件では、運用チームの本番読み取りアクセスとサンドボックスでのデプロイを分けて割り当てます。シングルサインオン成功はアイデンティティプロバイダーがユーザーを許可した証明にすぎません。割り当てセッションが対象アカウントで利用可能であり、別アカウントは割り当て外であることを確認してください。アイデンティティプロバイダーのグループ同期と MFA の状態を承認済みログイン手順に照らして確認します。
 
-SCP は、メンバーアカウント内の IAM ユーザーとロールが利用できる最大権限に対するガードレールです。重要な特性は次のとおりです。
+## 移動中に直接および継承されたポリシーを調べる
 
-- SCP は権限を付与しません。アイデンティティには自身のポリシーでの許可と、SCP からのブロックがないことの両方が必要です。
-- SCP はアカウントのルートユーザーを含む、メンバーアカウント内のすべてのプリンシパルに適用されます。管理アカウントには適用されません。
-- サービスリンクロールには影響しません。
-- 有効な権限は、ルートからアカウントまでの各階層にある SCP の共通部分（積集合）になります。
-- 一般的な戦略は 2 つあります。**拒否リスト** 方式はデフォルトの `FullAWSAccess` ポリシーを維持し、明示的な拒否を追加します。**許可リスト** 方式は `FullAWSAccess` を削除し、許可するサービスのみを列挙します。拒否リスト方式の方が維持管理が容易です。
+[Organizations の AWS CLI リファレンス](https://docs.aws.amazon.com/cli/latest/reference/organizations/list-policies-for-target.html#examples)には、アカウントに直接アタッチされた SCP を取得するサンプルがあります。この読み取り専用版は例示のメンバーアカウント ID を使い、識別子と名前を選びます。サンドボックス内の認可された組織管理セッションから実行してください。
 
-SCP の典型的な用途は、組織からの離脱のブロック、CloudTrail・GuardDuty・Config の無効化防止、`aws:RequestedRegion` を使ったリージョン制限、暗号化の必須化、アクセスキーを持つ IAM ユーザー作成の禁止などです。
-
-### AWS Control Tower
-
-Control Tower は、ベストプラクティスのブループリントを使用して **ランディングゾーン** と呼ばれるマルチアカウント環境をセットアップし、統制します。OU 構造、ログアーカイブアカウント、監査アカウントを作成し、アカウント全体で CloudTrail と Config を有効化し、IAM Identity Center をセットアップします。**コントロール**（旧称ガードレール）には、予防的（SCP またはリソースコントロールポリシーとして実装）、検出的（AWS Config ルールで実装）、プロアクティブ（CloudFormation フック）の 3 種類があります。**Account Factory** はベースラインに準拠した新しいアカウントをプロビジョニングします。自分で構築せずに統制されたベースラインが必要な場合は Control Tower を選択し、カスタム構造が必要でベースラインをコードで管理する場合は Organizations 単体を選択します。
-
-### IAM Identity Center
-
-IAM Identity Center は、従業員に AWS アカウントとアプリケーションへのシングルサインオンアクセスを提供するための推奨サービスです。Organizations の上位で動作します。ID ソースとして、組み込みの Identity Center ディレクトリ、Active Directory（AWS Managed Microsoft AD または AD Connector 経由）、または SCIM プロビジョニングを備えた SAML 2.0 対応の外部 ID プロバイダーを接続できます。次に、ポリシーのテンプレートである **許可セット** を作成し、許可セットを使ってユーザーまたはグループをアカウントに割り当てます。Identity Center は各ターゲットアカウントにロールを作成し、ユーザーはアクセスポータルまたは CLI（`aws sso login`）を通じて短期間の認証情報を取得します。
-
-### フェデレーションとディレクトリサービス
-
-企業のディレクトリにアイデンティティがすでに存在する場合はフェデレーションを使用します。主な選択肢は次のとおりです。
-
-| ニーズ | 選択 |
-|---|---|
-| 多数のアカウントとアプリへの従業員アクセス | 企業の IdP または AD を連携した IAM Identity Center |
-| 1 つのアカウント、既存の SAML IdP、Identity Center 未使用 | IAM SAML ID プロバイダーとグループごとのロール |
-| AWS 上の Windows ワークロードに Active Directory が必要 | AWS Managed Microsoft AD（必要に応じてオンプレミス AD との信頼関係を構築） |
-| データをコピーせずに既存のオンプレミス AD へサインインをプロキシ | AD Connector |
-| 自社アプリの顧客のサインイン | Amazon Cognito（従業員アクセスとは別の課題） |
-
-### アカウント間でのリソース共有
-
-AWS Resource Access Manager（RAM）は、VPC サブネット、Transit Gateway アタッチメント、Route 53 Resolver ルール、License Manager 設定などのリソースをコピーすることなく、他のアカウントや OU と共有します。組織内での共有は一度有効化すれば招待は不要になります。共有サービスアカウントが VPC を所有してそのサブネットをワークロードアカウントと共有することで、各チームは自身が所有していないサブネット内にリソースを起動できます。
-
-## 実際の仕組み
-
-承認された 2 つのリージョン以外でのアクションをブロックし（グローバルサービスは例外）、セキュリティサービスが無効化されるのを保護する SCP の例です。これは Workloads OU にアタッチされます。
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "DenyOutsideApprovedRegions",
-      "Effect": "Deny",
-      "NotAction": ["iam:*", "organizations:*", "route53:*", "cloudfront:*", "support:*", "sts:*"],
-      "Resource": "*",
-      "Condition": {
-        "StringNotEquals": { "aws:RequestedRegion": ["eu-west-1", "eu-central-1"] }
-      }
-    },
-    {
-      "Sid": "ProtectSecurityServices",
-      "Effect": "Deny",
-      "Action": ["cloudtrail:StopLogging", "cloudtrail:DeleteTrail", "guardduty:DeleteDetector", "config:StopConfigurationRecorder"],
-      "Resource": "*"
-    }
-  ]
-}
+```bash
+aws organizations list-policies-for-target \
+  --target-id 111122223333 --filter SERVICE_CONTROL_POLICY \
+  --query 'Policies[].{PolicyId:Id,Name:Name}' --output json
 ```
 
-展開手順：
+直接アタッチ一覧は空かベースラインポリシーのみでも、さらに多くの制限が継承されていることがあります。アカウントの親 OU と組織ルートまでの各上位階層を調べてください。OU またはルート ID で同じコマンドを使い、各階層の直接アタッチを確認します。各ポリシーの適用ルールと条件を読んでください。アタッチ済みポリシー名だけではどの操作が許可されるか分かりません。階層、直接ポリシー ID、検証済みの正確な操作を変更記録に保持します。
 
-1. 管理アカウントで Control Tower を有効化し、ホームリージョンとガバナンス対象リージョンを選択します。
-2. 既存のアカウントを新しい OU に移動（登録）して、ベースラインが適用されるようにします。
-3. 企業の ID プロバイダーを IAM Identity Center に接続し、グループが同期されるように SCIM を有効化します。
-4. 許可セット（ReadOnly、Developer、Admin）を作成し、グループをアカウントに割り当てます。
-5. Sandbox OU でテストしたうえで、Workloads OU に SCP をアタッチします。誤った SCP はアカウント全体をロックアウトする可能性があります。
-6. SSO アクセスを確認した後、古い IAM ユーザーを削除します。
+たとえば本番 OU が承認済みリージョンでの読み取り専用監査ワークフローを許可し、サンドボックス OU には別のベースラインがあるとします。買収アカウントを移動する際はどの親ポリシーが変わるか確認し、その後そのアカウント内で承認済みの合成デプロイまたは読み取りを使って結果を検証します。ユーザーが使った permission set とリクエスト記録内のロールセッション ID を比較してください。操作が拒否された場合は、IAM 許可ステートメントと適用可能な組織ポリシー参照の両方をレビューに残します。メンバーアカウントの SCP が適用されるか判断するために管理アカウントからの再現に頼らないでください。
 
-## よくある落とし穴
+## 保証要件に合わせて Control Tower の動作を選ぶ
 
-- **SCP がアクセス権を付与すると期待すること。** SCP は制限するだけです。IAM での許可がなければ何も機能しません。
-- **最初からルートに厳格な SCP をアタッチすること。** Sandbox OU でテストしてください。誤った拒否は配下のすべてをブロックします。
-- **SCP が管理アカウントに適用されないことを忘れること。** 管理アカウントにはワークロードを置かないでください。
-- **Identity Center ではなく各アカウントで IAM ユーザーを使うこと。** 認証情報と監査の手間が倍増します。
-- **Cognito と Identity Center を混同すること。** Cognito はアプリケーションの顧客向けであり、Identity Center は従業員向けです。
-- **必要なサービスが不足した許可リスト SCP を作ること。** 新しいサービスが静かに動作しなくなります。コンプライアンス体制で許可リストが必須でない限り、拒否リストを優先してください。
+予防的コントロールは選択した操作を制限します。ディテクティブコントロールはルール違反の設定を持つデプロイ済みリソースを特定し、チームへ調査用の証跡を提供します。プロアクティブコントロールは CloudFormation によるプロビジョニング前に、対応リソース宣言を確認できます。選択した特定のコントロールの実装方法と、対象アカウントおよびリージョンを確認してください。エンジニアが別の経路でリソースを作成する場合、CloudFormation 向けプロアクティブコントロール単体ではそのデプロイ経路を検証できません。
 
-## 試験のポイント
+アカウントの最初の本番デプロイをログ記録し、想定した中央ログ出力先がレコードを受信したことを確認します。ディテクティブ結果に対応する担当者と、一時例外を承認する担当者を割り当ててください。登録や OU 移動で必要権限が予期せず変わった場合に、アカウントを以前の承認済み状態へ戻す手順をリハーサルします。正しいラベルの付いたアカウントでもドリフトやグループ割り当て漏れが起こり得ます。観察されたアプリ動作とアカウントコントロールを添えてチケットを閉じます。
 
-- 組織全体のガードレールとして、OU と SCP を備えた Organizations を推奨します。
-- 統制されたランディングゾーンには Control Tower を、新しいアカウントのプロビジョニングには Account Factory を選択します。
-- 従業員の SSO には IAM Identity Center を選択し、適切なディレクトリオプション（Managed AD、AD Connector、外部 IdP）を選びます。
-- 有効な権限を IAM ポリシーと SCP の共通部分として予測します。
-- サブネットなどのリソースをコピーせずに共有するために RAM を選択します。
+:::exam-lens 権限付与と組織レベルの制限を特定する
+Organizations が階層を提供します。SCP と RCP が対応範囲で制限を設定し、Identity Center がユーザーとグループを permission set に割り当て、Control Tower がランディングゾーンのコントロールを提供します。結果のアクセスを判断する前に、継承ポリシー経路と実際のアカウントセッションを確認してください。
+:::
 
-## まとめ
+## 移動を変更として記録する
 
-- 多数のアカウントにより分離が実現します。Organizations は構造、一括請求、ポリシーを追加します。
-- SCP はルートを含むメンバーアカウント内のすべてのプリンシパルの権限上限を設定しますが、権限を付与することはありません。
-- Control Tower は予防的、検出的、プロアクティブなコントロールを備えたランディングゾーンを構築して統制します。
-- IAM Identity Center はアカウント横断で許可セットを用いた従業員向け SSO を提供します。
-- 既存の ID システムに合致するディレクトリオプションを選択します。
-- RAM は複製せずにアカウント間でリソースを共有します。
+移動前にアカウントのインベントリを取得し、両方の OU 経路でのポリシーアタッチを記録します。ワークロード所有者に、本番での読み取り専用確認と適切なテストアカウントでの通常のテストデプロイを実行してもらってください。他のアカウントが同じ経路へ進む前に、アプリ所有者が新しいガードレールによる失敗を特定できます。

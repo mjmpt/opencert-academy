@@ -1,131 +1,118 @@
 ---
 id: saa-l-4.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.1]
 lang: zh-hant
-title: "成本最佳化儲存體：S3 儲存類別、生命週期原則與適當規模的 EBS"
-summary: "如何透過將 S3 儲存類別對應至存取模式、使用生命週期規則自動化轉換、選擇 EBS 磁碟區類型，以及控制備份與快照成長來降低 AWS 儲存成本。"
+title: "成本最佳化儲存：S3 storage class、Lifecycle 政策與適當規模的 EBS"
+summary: "依存取模式、保留需求與樣本還原時間估算儲存節省。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Understanding and managing Amazon S3 storage classes"
+    checked: 2026-12-23
+    expect: ["intelligent-tiering", "glacier", "minimum storage duration"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html
+    title: "Transitioning objects using Amazon S3 Lifecycle"
+    checked: 2026-12-23
+    expect: ["128 kb", "transition request"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html
+    title: "Examples of S3 Lifecycle configurations"
+    checked: 2026-12-23
+    expect: ["abortincompletemultipartupload", "noncurrent"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-lifecycle-configuration.html
+    title: "AWS CLI reference: get-bucket-lifecycle-configuration"
+    checked: 2026-12-23
+    expect: ["lifecycle configuration", "rules"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-12-23
+    expect: ["gp3", "io2"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html
+    title: "Modify a volume with Elastic Volumes"
+    checked: 2026-12-23
+    expect: ["can't decrease", "volume size"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html
+    title: "Archive Amazon EBS snapshots"
+    checked: 2026-12-23
+    expect: ["full snapshot", "archive tier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 舊素材成本高昂，但剪輯人員仍會取用
+一家媒體公司將近期剪輯素材與長期原始檔放在同一個 S3 bucket。大多數存放超過六個月的物件很少被存取，儲存費用卻持續增加。剪輯人員需要立即取用最近兩個月的素材。較舊專案可以等待封存還原，但延遲必須記錄。相同帳戶中有些 EBS 磁碟區原本為資料庫工作負載佈建，現在需求已改變。團隊必須比較總成本，並在移動封存資料前測試還原。
+:::
 
-一家媒體公司的 AWS 帳單顯示儲存費用現在已高於運算費用。儘管分析顯示有 80% 的物件已超過六個月未被讀取，該公司仍在 S3 Standard 中保留了 900 TB 的影片。每台 EC2 執行個體「因為速度快」而使用 io1 磁碟區，但大多數僅使用不到佈建 IOPS 的 10%，且每晚的 EBS 快照被永久保留。財務總監要求架構師提出計畫，在不遺失資料或不中斷剪輯工作流程的前提下降低儲存支出。
+## 依預期讀取量與還原期限分組物件
 
-## 核心知識
-
-### S3 儲存類別
-
-Amazon S3 提供多種儲存類別，針對儲存空間、擷取與最短儲存天數有不同的計費方式。為每種存取模式選擇正確的類別是最大的省錢關鍵。
-
-| 類別 | 典型存取模式 | 備註 |
+| 存取模式 | 可評估的 S3 storage class | 價格或時間考量 |
 |---|---|---|
-| S3 Standard | 頻繁存取 | 低延遲，無擷取費用 |
-| S3 Intelligent-Tiering | 未知或變動的存取模式 | 以小額監控費自動在存取層之間移動物件；無擷取費用 |
-| S3 Standard-IA | 不頻繁存取，但需要時須快速取得 | 較低儲存價格，有擷取費、最短儲存天數與最小物件大小計費 |
-| S3 One Zone-IA | 不頻繁存取、可重建的資料 | 儲存於單一可用區域；成本更低，韌性較低 |
-| S3 Glacier Instant Retrieval | 極少存取，但需要毫秒級讀取 | 封存定價搭配即時讀取 |
-| S3 Glacier Flexible Retrieval | 封存；數分鐘至數小時 | 較低儲存成本；提供不同速度的擷取選項 |
-| S3 Glacier Deep Archive | 長期封存；數小時 | 最低儲存成本 |
-| S3 Express One Zone | 極低延遲、單一可用區域 | 效能型類別，非節省成本類別 |
+| 新專案頻繁剪輯，存取模式難以預測 | S3 Standard | 可立即存取，沒有每 GB 擷取費 |
+| 發布後存取模式會改變 | S3 Intelligent-Tiering | 符合條件的物件會產生監控與自動化費用；選用封存層有還原延遲 |
+| 較舊專案偶爾存取時仍須立即可用 | S3 Standard-IA | 每 GB 擷取費、最低儲存期間或物件大小費用 |
+| 可重建且很少使用的資料集 | S3 One Zone-IA | 儲存成本較低，但資料只位於單一 AZ |
+| 封存物件偶爾需要立即取回 | S3 Glacier Instant Retrieval | 最低期間、最低計費物件大小與擷取費 |
+| 原始素材可等待還原 | S3 Glacier Flexible Retrieval 或 S3 Glacier Deep Archive | 納入還原時間、擷取選項與最低儲存期間 |
 
-不頻繁存取與封存類別會收取擷取費用並設有**最短儲存天數**。將小型或短生命週期的物件移至這些類別，成本可能會比留在 Standard 更高。Intelligent-Tiering 適合您無法預測存取模式的資料。
+詢問法務或記錄管理負責人，哪些物件必須保留以及期限多長。詢問剪輯人員，最舊素材可接受的還原時間為何。這些答案決定哪些資料可轉換、到期刪除或還原。不要只為整個 bucket 套用一種儲存價格，應分組計算成本。分別計入儲存位元組數、物件數、匯入與轉換請求、擷取量、最低期間，以及保留的非目前版本。每 GB 儲存單價較低，若物件很小、常被存取，或在最低期間前刪除，總成本仍可能較高。
 
-### 生命週期原則
+例如，兩種政策可能為舊素材帶來相近的月儲存費下降。若其中一種將素材放入 S3 Glacier Flexible Retrieval，剪輯人員必須先完成還原才能讀取原始檔。如果剪輯人員每週數次都要立即載入舊檔，即時存取層可能更符合營運需求。使用前期記錄的存取情況，並納入特別繁忙的還原月份比較。在隔離的演練中量測素材匯入、尋找、還原與開啟所需時間。
 
-**S3 生命週期（Lifecycle）**規則會依據存留天數、前綴或標籤自動對物件套用動作：
+## 針對一個符合條件的 prefix 改寫 Lifecycle 規則
 
-- **轉換動作（Transition actions）**在經過特定天數後將物件移至更便宜的類別。
-- **過期動作（Expiration actions）**刪除物件、舊版本或未完成的多段上傳。
+AWS 提供[Lifecycle 設定範例](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html)，示範物件轉換與中止未完成 multipart upload。以下 JSON 將範例改寫為訓練 prefix，並分別表達兩種動作。請將它作為審查資料。天數是訓練用選擇，變更前應先檢查既有 bucket 的完整設定。
 
-在啟用**版本控制（versioning）**時，舊版本會持續累積成本；請新增規則在設定的時間後使**非目前版本（noncurrent versions）**過期。同時刪除**未完成的多段上傳（incomplete multipart uploads）**，它們在一般清單中不可見但仍會計費。**S3 Storage Lens** 與 **Storage Class Analysis** 會顯示存取模式，協助決定何時進行轉換。
-
-### 區塊儲存：EBS 磁碟區類型
-
-| 類型 | 用途 | 成本備註 |
-|---|---|---|
-| gp3 (General Purpose SSD) | 大多數工作負載 | 內含基準效能；IOPS 與輸送量可獨立於容量大小調高 |
-| gp2 | 較舊的一般用途類型 | 效能與容量大小綁定；gp3 通常更便宜 |
-| io2 / io1 (Provisioned IOPS SSD) | 需要高且穩定 IOPS 的資料庫 | 無論是否使用，皆須為佈建的 IOPS 付費 |
-| st1 (Throughput Optimized HDD) | 大型循序工作負載，例如日誌 | 每 GB 成本低 |
-| sc1 (Cold HDD) | 極少存取的資料 | 最低 EBS 成本 |
-
-適當規模調整（Right-sizing）意味著選擇符合實測需求的類型與大小。`VolumeReadOps`、`VolumeWriteOps` 與輸送量等 CloudWatch 指標可顯示實際使用情況。在 IOPS 需求適中的情況下，從 io1 轉為 gp3 通常能大幅降低成本。**Elastic Volumes** 讓您無須卸離磁碟區即可變更類型與大小。
-
-### 檔案儲存
-
-**Amazon EFS** 提供標準與不頻繁存取（以及封存）儲存類別，並透過生命週期管理移動在設定期間內未被存取的檔案。**Amazon FSx** 提供受管檔案系統（Windows File Server、Lustre、NetApp ONTAP、OpenZFS），並具備資料重複刪除與容量集區等專屬的成本最佳化選項。
-
-### 備份與快照成本
-
-EBS 快照是增量式的，但永久保留每日快照仍會累積可觀費用。請使用 **Amazon Data Lifecycle Manager** 或 **AWS Backup** 計畫設定保留期間，並在還原時間允許的情況下，將長期快照移至 **EBS Snapshots Archive** 層。刪除已刪除磁碟區的快照以及不再使用的 AMI。
-
-## 實務運作方式
-
-媒體公司的計畫：
-
-```text
-1. 分析：在影片儲存貯體上啟用 S3 Storage Class Analysis 與 Storage Lens
-   -> 80% 的物件在 180 天內未被讀取；剪輯作業僅使用最近 60 天的檔案
-2. 對前綴 raw/ 設定生命週期規則：
-   - 第 60 天：轉換至 S3 Standard-IA
-   - 第 180 天：轉換至 S3 Glacier Flexible Retrieval
-   - 非目前版本：30 天後過期
-   - 未完成的多段上傳：7 天後中止
-3. 存取模式未知的儲存貯體（行銷資產）：S3 Intelligent-Tiering
-4. EBS：檢視 CloudWatch IOPS；將低於 3,000 IOPS 的 io1 磁碟區轉換為 gp3
-5. 快照：建立 AWS Backup 計畫，每日快照保留 35 天，每月複本進行封存
-6. 衡量：比較一個月與三個月後 Cost Explorer 中的儲存支出
-```
-
-生命週期組態片段：
-
-```text
+```json
 {
-  "Rules": [{
-    "ID": "raw-video-tiering",
-    "Filter": { "Prefix": "raw/" },
-    "Status": "Enabled",
-    "Transitions": [
-      { "Days": 60,  "StorageClass": "STANDARD_IA" },
-      { "Days": 180, "StorageClass": "GLACIER" }
-    ],
-    "NoncurrentVersionExpiration": { "NoncurrentDays": 30 },
-    "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
-  }]
+  "Rules": [
+    {
+      "ID": "training-footage-transition",
+      "Filter": {"Prefix": "training/footage/"},
+      "Status": "Enabled",
+      "Transitions": [
+        {"Days": 60, "StorageClass": "STANDARD_IA"},
+        {"Days": 180, "StorageClass": "GLACIER"}
+      ]
+    },
+    {
+      "ID": "training-abort-incomplete-upload",
+      "Filter": {"Prefix": "training/footage/"},
+      "Status": "Enabled",
+      "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 7}
+    }
+  ]
 }
 ```
 
-使用 AWS CLI 變更磁碟區類型：
+轉換天數從物件建立時起算。到第 180 天時，符合條件且在第 60 天進入 Standard-IA 的物件，已在該層儲存約 120 天。請確認所選類別允許的轉換路徑與提前刪除費用，包括可能在保留目標前刪除目前物件的規則。中止動作會在指定期限後移除未完成的上傳部分，不會移除已完成的素材。設定七天前先檢查仍在進行的上傳時間。AWS 文件也指出，中止動作不能使用以 tag 為條件的篩選器。
 
-```text
-aws ec2 modify-volume --volume-id vol-0abc123 --volume-type gp3 --iops 3000 --throughput 125
+S3 會為新建或修改的 Lifecycle transition 設定套用預設最低物件大小。小於 128 KB 的物件預設不會轉換。較舊設定可能採用不同預設值，明確的大小篩選器也會依文件規則改變行為。請將小型物件另外計算。一百萬個極小的 sidecar 檔案，帶來的節省可能遠低於相同數量的大型素材檔。若已啟用 versioning，請分開檢查目前與非目前資料。依業務政策定義非目前版本保留期限，並確認變更後仍有可復原版本。
+
+[AWS CLI get-bucket-lifecycle-configuration 參考](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-lifecycle-configuration.html) 列出檢查已安裝設定的讀取操作。請使用已設定的沙盒 profile 與既有訓練 bucket。
+
+```bash
+aws s3api get-bucket-lifecycle-configuration --bucket studio-archive-training \
+  --query 'Rules[].{ID:ID,Status:Status,Prefix:Filter.Prefix,Transitions:Transitions,Abort:AbortIncompleteMultipartUpload}' \
+  --output json
 ```
 
-在封存之前，請先與剪輯師確認他們需要多快取回舊素材。Glacier Flexible Retrieval 的還原需要數分鐘至數小時；若剪輯師偶爾需要即時存取，儘管儲存單價較高，Glacier Instant Retrieval 會是更合適的選擇。
+確認目標 prefix 不包含正在使用的素材，且團隊想保留的資料都受保留規則涵蓋。符合轉換條件後，從訓練 bucket 檢查範例物件的 storage class。有效設定只能證明規則存在，不代表預期物件已經處理。比較之後的帳單前，請在工單記錄預期的日期界線與觀察到的變化。
 
-### 以總成本思考
+## 根據實際使用量調整區塊與檔案儲存
 
-最便宜的儲存類別未必是最省錢的選擇。請將儲存單價、擷取費用、請求成本、最短儲存天數與提早刪除費用加總，並與預期的存取模式比較。一個極少使用但在年度稽核期間被大量讀取的類別，成本可能高於 Standard-IA。在變更大型資料集前，請先在 AWS Pricing Calculator 中模擬幾個情境。
+對候選 EBS 磁碟區，收集尖峰與一般 IOPS、輸送量、延遲，以及所連接執行個體的限制。在降低 io2 佈建效能前，先確認 gp3 是否符合量測需求。磁碟區類型變更可能影響延遲，應先在測試環境確認工作負載表現。符合支援條件時，Elastic Volumes 可在不更換執行個體的情況下修改磁碟區類型、容量或效能。它不能直接縮小 EBS 磁碟區。若有未使用的已佈建空間，請規劃遷移到較小磁碟區，或依目前規格評估相容的自適應磁碟區類型。
 
-## 常見誤區
+將備份和線上儲存分開計算。標準 EBS snapshot 是增量式。封存 snapshot 會在封存層轉換為完整 snapshot，且一般使用前必須還原到標準層。比較很少還原的長期 snapshot 與原本會保留的增量 snapshot，並納入適用的最低封存期間。使用代表性還原測試量測等待時間，並從還原的 snapshot 建立可丟棄磁碟區。只有在操作人員能找到正確 snapshot 並驗證資料後，才關閉復原政策工單。
 
-- **將小型物件轉換至 IA 或 Glacier 類別。** 最小物件大小與個別物件費用可能會抵銷節省的成本。
-- **忘記啟用版本控制儲存貯體中的非目前版本**；它們會默默推高帳單費用。
-- **忽略未完成的多段上傳。**
-- **為未使用的佈建 IOPS 付費。** 先進行衡量，再適當調整為 gp3。
-- **在沒有保留原則的情況下永久保留快照。**
-- **封存需要快速存取的資料**，結果反而支付昂貴的加急擷取費用。
+:::exam-lens 在符合存取需求的前提下選擇最低成本
+納入請求與擷取費、最低期間及復原期限。讓 Lifecycle 規則只套用到符合條件的資料集，並驗證轉換與保留版本。依實際需求調整線上 EBS 效能，並另外測試備份復原路徑。
+:::
 
-## 考試重點
+## 依存取模式量測實際節省
 
-- 依據存取模式與耐久性需求選擇 S3 儲存類別。
-- 設計涵蓋轉換、過期、非目前版本與多段上傳的生命週期規則。
-- 依據指標選擇 EBS 磁碟區類型並進行適當規模調整。
-- 使用保留原則與封存層控制備份與快照成本。
+第一個檢視月份先挑選具代表性的物件群組，記錄原始物件數、位元組大小、已轉換物件、擷取請求與擷取位元組數。以保留位元組與服務請求數正規化，讓前後期間可比較。將較低儲存費率視為最終結果前，先檢查帳單中的轉換與擷取費。
 
-## 總結
-
-- 將 S3 類別對應至存取模式；不確定時請使用 Intelligent-Tiering。
-- 生命週期規則可自動化轉換與刪除，包括舊版本。
-- gp3 是具成本效益的預設 EBS 類型；僅在需要時才為佈建 IOPS 付費。
-- 為快照與備份設定保留期間，並將長期複本封存。
-- 比較總成本，包含擷取與最短儲存天數費用。
+資料有版本時，分別抽查舊版本與目前版本。若沒有非目前版本動作，符合目前物件 key 的篩選器仍可能讓先前的非目前版本持續累積。保留版本成為非目前版本的日期，讓審查者能預測符合條件的時間。改變到期設定前，先與資料負責人同意可接受的存留時間。如果擷取測試超過期限，將對時間敏感的資料群留在合適層級，並為其他物件重新計算。

@@ -1,103 +1,107 @@
 ---
 id: saa-l-1.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.3]
 lang: fr
-title: "Chiffrement des données au repos: AWS KMS, politiques de clé et chiffrement du stockage"
-summary: "Choisissez le chiffrement et la gestion des clés adaptés pour les données au repos, y compris les types de clés KMS, les politiques de clé, les autorisations (grants) et le chiffrement dans S3, EBS, RDS et DynamoDB."
+title: "Chiffrer les données au repos : AWS KMS, politiques de clé et chiffrement du stockage"
+summary: "Choisissez une configuration de chiffrement gérée par AWS, vérifiez les permissions d'application et de clé et répétez la récupération des données."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+    title: "Key policies in AWS KMS"
+    checked: 2026-12-23
+    expect: ["key policy", "iam policies", "grants"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+    title: "Rotate AWS KMS keys"
+    checked: 2026-12-23
+    expect: ["key material", "logical resource"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html
+    title: "Configuring S3 default encryption"
+    checked: 2026-12-23
+    expect: ["existing objects", "sse-kms"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html
+    title: "Using server-side encryption with AWS KMS keys in Amazon S3"
+    checked: 2026-12-23
+    expect: ["kms:generatedatakey", "kms:decrypt", "same region"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-encryption.html
+    title: "AWS CLI reference: get-bucket-encryption"
+    checked: 2026-12-23
+    expect: ["bucketkeyenabled", "kmsmasterkeyid"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html
+    title: "Amazon EBS encryption"
+    checked: 2026-12-23
+    expect: ["snapshot", "aws kms"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
+    title: "Encrypting Amazon RDS resources"
+    checked: 2026-12-23
+    expect: ["snapshot", "kms key"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief L'équipe voit le compartiment mais ne peut pas ouvrir un rapport de formation
+Une équipe financière remplace le chiffrement par défaut des rapports entrants par une clé KMS gérée par le client approuvée. Sa tâche de rapprochement en lecture seule peut encore lister les noms d'objets, mais reçoit une erreur d'accès à l'ouverture des nouveaux rapports. Les objets de la semaine précédente s'ouvrent toujours. Le ticket demande la preuve du chiffrement utilisé pour les nouveaux et anciens objets, les permissions de la tâche et la capacité de restaurer une copie dans le compte de récupération.
+:::
 
-Une entreprise de paiements stocke des enregistrements liés aux cartes dans S3, des volumes EBS, des bases de données RDS et des tables DynamoDB. Un auditeur pose trois questions: qui peut utiliser les clés de chiffrement, l'entreprise peut-elle prouver qu'une clé n'a été utilisée que par une application approuvée, et l'entreprise peut-elle désactiver l'accès à toutes les données d'un client à la demande? La configuration actuelle repose sur des clés de chiffrement par défaut que personne ne gère.
+## Définissez ce que l'équipe doit contrôler
 
-## Ce qu'il faut savoir
+Avec le chiffrement côté serveur, le service de stockage AWS chiffre et déchiffre les données dans le cadre de ses opérations normales. Amazon S3 chiffre les nouveaux envois par défaut avec un chiffrement côté serveur utilisant des clés gérées par S3, sauf si une autre configuration compatible s'applique. Si l'exigence demande de contrôler qui peut utiliser une clé KMS précise et quelles utilisations sont journalisées, envisagez une configuration SSE-KMS avec une clé gérée par le client. Si l'application doit chiffrer avant l'envoi, il s'agit d'une conception côté client distincte et l'application assume la gestion et la récupération de ses clés. Choisissez la configuration compatible selon les exigences de politique et le flux opérationnel.
 
-### Pourquoi chiffrer au repos et où résident les clés
+Une politique de clé KMS constitue un contrôle principal déterminant qui peut administrer et utiliser une clé KMS. Les politiques IAM peuvent donner l'accès lorsque la politique de clé autorise leur utilisation. Les services AWS peuvent utiliser des grants KMS pour les opérations prises en charge. Séparez les responsabilités des administrateurs de clés, des administrateurs de stockage et de l'identité applicative. Un lecteur a besoin des ressources et actions requises par son flux, pas d'un contrôle large sur le cycle de vie de la clé. Consignez l'ARN de clé approuvé, la Région et le compte ou rôle de récupération devant pouvoir l'utiliser.
 
-Le chiffrement au repos protège les données stockées en cas d'exposition des supports ou des sauvegardes. La question de conception porte sur qui contrôle la clé. AWS KMS est le service géré permettant de créer et de contrôler les clés. Les clés KMS ne quittent jamais KMS en clair. Les services appellent KMS pour chiffrer de petites clés de données, et les données elles-mêmes sont chiffrées avec ces clés de données. Ce modèle est le **chiffrement par enveloppe**: une clé de données chiffre les données, et une clé KMS chiffre la clé de données. La clé de données chiffrée est stockée à côté des données.
+| Opération de stockage | Configuration à vérifier | Preuve |
+|---|---|---|
+| Recevoir les nouveaux rapports S3 en SSE-KMS | Paramètre par défaut du compartiment et éventuels en-têtes de chiffrement de la requête | Métadonnées réelles de chiffrement d'un nouvel envoi synthétique |
+| Lire un objet SSE-KMS | Accès à l'objet S3 et permission de déchiffrement KMS sur la clé utilisée | Un client autorisé ouvre l'objet avec succès |
+| Créer un instantané EBS chiffré et restaurer un volume | Réglages de clé du volume et de l'instantané, permissions de récupération prévues | Un volume de test restauré et monté dans l'environnement approuvé |
+| Restaurer une sauvegarde RDS chiffrée | Chiffrement de l'instantané et flux compatible de compte et Région cibles | Une base restaurée et validée avec un enregistrement synthétique |
 
-### Types de clés KMS
+## Examinez séparément la permission de stockage et la permission de clé
 
-| Type | Qui la gère | Rotation | Coût et contrôle |
-|---|---|---|---|
-| Clé détenue par AWS (AWS owned key) | AWS, partagée entre comptes, invisible pour vous | AWS décide | Sans frais, aucun contrôle ni audit |
-| Clé gérée par AWS (`aws/s3`, `aws/ebs`, etc.) | AWS la crée dans votre compte | Rotation automatique chaque année | Visible, vous ne pouvez pas modifier sa politique |
-| Clé gérée par le client (Customer managed key) | Vous | Rotation automatique facultative (par défaut un an, configurable), ou manuelle | Frais mensuels et par requête, contrôle total de la politique |
+Lister et récupérer des objets S3 sont deux actions différentes. Une identité peut être autorisée à lister un nom tout en échouant à lire l'objet. Pour un objet SSE-KMS, vérifiez l'ARN exact de l'objet et l'ARN de sa clé. Un téléchargement requiert la permission de récupérer l'objet et `kms:Decrypt` sur sa clé. Un envoi SSE-KMS requiert `kms:GenerateDataKey`. Un envoi multiparte SSE-KMS comporte à la fois les exigences documentées de clé de données et de déchiffrement. Examinez quel principal émet la requête et vérifiez ses politiques ainsi que la politique de clé KMS. Commencez par les permissions étroites nécessaires au flux réel.
 
-Les clés sont **symétriques** (AES-256-GCM, par défaut et utilisées par la plupart des services) ou **asymétriques** (RSA ou ECC, pour la signature ou le chiffrement hors d'AWS). Le matériel de clé peut être généré par KMS, importé (votre propre matériel) ou conservé dans un magasin de clés personnalisé adossé à CloudHSM. Les clés multi-Régions partagent le même ID et le même matériel de clé dans plusieurs Régions, pour la réplication inter-Régions et la reprise après sinistre.
+Amazon S3 utilise la clé KMS dans la Région du compartiment. Une configuration définissant une clé par défaut ne modifie pas la clé déjà utilisée pour chiffrer les anciens objets. Si l'équipe n'a copié ou rechiffré qu'un sous-ensemble, deux documents du même compartiment peuvent présenter des métadonnées de clé ou de chiffrement différentes. Comparez un objet connu d'avant le changement avec un nouvel envoi synthétique. Si l'équipe de récupération a aussi besoin des anciens objets, incluez leur configuration de chiffrement et leurs clés dans la revue d'accès.
 
-### Politiques de clé, autorisations (grants) et IAM
+## Inspectez les paramètres de chiffrement avec l'exemple du fournisseur
 
-Chaque clé KMS possède une **politique de clé**, le contrôle d'accès principal. Une politique de clé qui autorise le mandant racine (`root`) du compte permet également aux politiques IAM d'accorder l'accès à la clé. Sans cette déclaration, les politiques IAM seules ne font rien pour cette clé. L'accès résulte donc de la combinaison de la politique de clé, des politiques IAM et des **autorisations (grants)** (permissions temporaires et programmatiques créées par des services tels qu'EBS et RDS lorsqu'ils utilisent une clé en votre nom). Séparez les tâches dans la politique de clé: les administrateurs de clé (créer, faire tourner, désactiver) ne sont pas nécessairement des utilisateurs de clé (chiffrer, déchiffrer, générer une clé de données). Utilisez des conditions telles que `kms:ViaService` pour n'autoriser une clé que via S3 ou EBS, et `kms:EncryptionContext` pour lier l'utilisation à un contexte. Pour une utilisation inter-comptes, la politique de clé doit autoriser l'autre compte et l'autre compte doit accorder l'accès à ses mandants dans IAM.
-
-La désactivation d'une clé ou la planification de sa suppression (période d'attente de 7 à 30 jours) rend toutes les données chiffrées avec elle illisibles. C'est la réponse par "effacement cryptographique" (crypto-shredding) à la troisième question de l'auditeur, mais aussi un risque si cela est fait par erreur.
-
-### Chiffrement dans les principaux services de stockage
-
-- **Amazon S3**: tous les nouveaux objets sont chiffrés au repos par défaut avec **SSE-S3** (clés gérées par S3, AES-256). Alternatives: **SSE-KMS** (clé KMS, avec audit dans CloudTrail et contrôle par clé), **DSSE-KMS** (deux couches), **SSE-C** (clé fournie par le client à chaque requête) et chiffrement côté client. Les clés de compartiment S3 (Bucket Keys) réduisent les coûts de requêtes KMS pour SSE-KMS.
-- **Amazon EBS**: le chiffrement utilise KMS et protège le volume, ses instantanés, les données transitant entre le volume et l'instance ainsi que les volumes créés à partir des instantanés. Vous pouvez activer le chiffrement par défaut au niveau du compte par Région. Le chiffrement n'a pas d'impact notable sur les performances sur les types d'instances actuels. Un instantané non chiffré peut être copié en un instantané chiffré.
-- **Amazon RDS et Aurora**: le chiffrement est choisi au moment de la création. Les sauvegardes, instantanés, réplicas en lecture et journaux d'une instance chiffrée sont chiffrés. Pour chiffrer une base de données existante non chiffrée, copiez un instantané avec le chiffrement activé et restaurez-le.
-- **Amazon DynamoDB**: toujours chiffré au repos. Vous choisissez une clé détenue par AWS (par défaut), une clé gérée par AWS ou une clé gérée par le client.
-- **Amazon EFS et FSx**: chiffrement au repos défini lors de la création du système de fichiers, avec des clés KMS.
-- **CloudTrail, CloudWatch Logs, Secrets Manager, SQS, SNS, variables d'environnement Lambda** prennent tous en charge KMS.
-
-### Autres services de gestion des clés
-
-**AWS CloudHSM** vous fournit des modules de sécurité matériels dédiés et mono-locataires dans votre VPC, que vous contrôlez. Choisissez-le lorsqu'une réglementation exige la garde exclusive des clés. **AWS Encryption SDK** prend en charge le chiffrement par enveloppe côté client. Les **quotas KMS** comptent à grande échelle: des débits de requêtes élevés sur une même clé peuvent subir une limitation (throttling), ce qui constitue une autre raison d'utiliser les Bucket Keys S3 ou la mise en cache des clés de données.
-
-## Comment cela fonctionne en pratique
-
-Correction pour l'entreprise de paiements:
-
-1. Créez une clé gérée par le client `payments-data` par environnement, avec une politique qui sépare les administrateurs et les utilisateurs, et activez la rotation automatique.
-2. Utilisez SSE-KMS pour le compartiment S3 et définissez cette clé comme chiffrement par défaut. Ajoutez une politique de compartiment qui refuse `PutObject` sans le bon en-tête de chiffrement.
-3. Activez le chiffrement par défaut EBS pour chaque Région et définissez la clé par défaut.
-4. Créez de nouvelles bases de données RDS chiffrées en restaurant des copies d'instantanés chiffrées.
-5. Créez les tables DynamoDB avec la clé gérée par le client.
-6. Examinez CloudTrail pour vérifier les événements `Decrypt` et `GenerateDataKey` par rôle applicatif.
-
-Déclaration de politique de clé pour la séparation des tâches:
-
-```json
-{
-  "Sid": "AllowUseOfKeyViaS3AndEBS",
-  "Effect": "Allow",
-  "Principal": { "AWS": "arn:aws:iam::111122223333:role/payments-app" },
-  "Action": ["kms:Encrypt", "kms:Decrypt", "kms:GenerateDataKey*", "kms:DescribeKey"],
-  "Resource": "*",
-  "Condition": { "StringEquals": { "kms:ViaService": ["s3.eu-west-1.amazonaws.com", "ec2.eu-west-1.amazonaws.com"] } }
-}
-```
-
-Chiffrer un instantané EBS existant depuis la CLI:
+L'[exemple get-bucket-encryption d'AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-encryption.html#examples) lit la configuration de chiffrement côté serveur d'un compartiment. Cette adaptation restreint la sortie aux paramètres de chiffrement et à l'indicateur de clé de compartiment. Remplacez le compartiment et la Région illustratifs par ceux de votre sandbox. L'appelant de test doit être autorisé à lire la configuration de chiffrement.
 
 ```bash
-aws ec2 copy-snapshot --source-region eu-west-1 --source-snapshot-id snap-0123456789abcdef0 \
-  --encrypted --kms-key-id alias/payments-data
+aws s3api get-bucket-encryption --region eu-west-1 \
+  --bucket finance-reports-training \
+  --query 'ServerSideEncryptionConfiguration.Rules[].{Algorithm:ApplyServerSideEncryptionByDefault.SSEAlgorithm,Key:ApplyServerSideEncryptionByDefault.KMSMasterKeyID,BucketKey:BucketKeyEnabled}' \
+  --output json
 ```
 
-## Pièges courants
+La sortie simulée ci-dessous projette un paramètre par défaut SSE-KMS sur le compartiment. L'ARN identifie une clé KMS illustrative sans matériel secret. Les métadonnées d'objet S3 font l'objet d'une vérification distincte. Pour un objet de test, utilisez l'opération autorisée sur les métadonnées d'objet S3 ou la vue Propriétés afin de vérifier le chiffrement et la clé utilisés par cet objet stocké.
 
-- **Supposer qu'une autorisation IAM suffit pour KMS.** La politique de clé doit également autoriser l'accès, directement ou en activant les politiques IAM.
-- **Utiliser des clés gérées par AWS lorsque l'audit exige un contrôle.** Vous ne pouvez ni modifier leur politique ni les désactiver.
-- **Essayer de chiffrer une instance RDS existante sur place.** Utilisez une copie d'instantané.
-- **Supprimer une clé pour économiser de l'argent.** Toutes les données chiffrées avec elle deviennent irrécupérables après la période d'attente.
-- **Partager un instantané chiffré avec une clé gérée par AWS.** Les autres comptes ne peuvent pas utiliser cette clé. Utilisez une clé gérée par le client.
-- **Ignorer les coûts et limites de requêtes KMS.** Les Bucket Keys et la mise en cache réduisent les deux.
+```json
+[
+  {
+    "Algorithm": "aws:kms",
+    "Key": "arn:aws:kms:eu-west-1:111122223333:key/11111111-2222-4333-8444-555555555555",
+    "BucketKey": true
+  }
+]
+```
 
-## Points clés de l'examen
+Lorsqu'un transfert doit rechiffrer des données existantes, utilisez un flux compatible de copie ou de rechiffrement et évaluez les versions d'objets, la taille, les métadonnées et la rétention avant modification. Vérifiez la nouvelle version et conservez toute version exigée par la politique de récupération ou de rétention. Répétez le test avec des objets synthétiques et le rôle lecteur prévu. Séparez la validation de qui peut lire les données de test de celle de la configuration de chiffrement.
 
-- Choisissez le type de clé qui correspond aux exigences de contrôle, d'audit et de coût.
-- Rédigez ou lisez une politique de clé, et expliquez la différence entre politique de clé, politique IAM et autorisations (grants).
-- Sélectionnez les options de chiffrement par service, y compris les variantes SSE de S3, le chiffrement par défaut EBS et le chiffrement des instantanés RDS.
-- Identifiez CloudHSM pour le matériel dédié et les clés multi-Régions pour les architectures inter-Régions.
-- Utilisez la désactivation ou la suppression de clé pour couper l'accès aux données.
+## Prouvez les chemins de récupération et de rotation
 
-## Résumé
+La rotation de clé renouvelle le matériel d'une clé KMS compatible tout en conservant la clé logique. AWS KMS conserve le matériel nécessaire au déchiffrement des données chiffrées avec des versions antérieures. Changer un alias vers une autre clé est une opération différente. Les anciens objets associés à la clé précédente continuent de nécessiter cette clé. Notez quels ID de clé restent requis par les objets ou instantanés conservés avant toute suppression ou modification de politique. Si une ancienne clé devient inutilisable, une sauvegarde peut exister tout en étant illisible pour le rôle de récupération approuvé.
 
-- KMS utilise le chiffrement par enveloppe. Les clés ne quittent jamais KMS en clair.
-- Les clés gérées par le client offrent le contrôle, les paramètres de rotation, les politiques et l'audit via CloudTrail.
-- Les politiques de clé constituent le contrôle principal. Les politiques IAM et les autorisations s'y ajoutent.
-- S3 chiffre les nouveaux objets par défaut. EBS, RDS, EFS et DynamoDB prennent en charge les clés KMS.
-- Les bases de données et volumes existants non chiffrés sont chiffrés en copiant des instantanés.
-- CloudHSM fournit des modules dédiés lorsque la réglementation l'exige.
+Pour une restauration inter-comptes, vérifiez si le service de stockage exige que l'instantané ou l'objet source soit partagé, copié ou rechiffré avec une clé de destination, ainsi que les droits nécessaires au destinataire sur les deux clés. Suivez la procédure fournisseur du service et du type de clé concernés. L'équipe de récupération doit prouver l'accès en restaurant un échantillon synthétique isolé avec sa propre session courte prévue. Confirmez qu'elle peut monter un volume de test ou interroger la ligne attendue tandis qu'un autre rôle reste hors du droit d'accès. Conservez les délais d'expiration et horodatages de récupération avec le résultat.
+
+:::exam-lens Suivez les données requises à travers les politiques de stockage et de clé
+Vérifiez quelle clé s'applique à chaque objet stocké, qui peut l'utiliser et quelle procédure de récupération compatible s'applique. Les réglages par défaut du compartiment régissent les nouvelles opérations selon leurs règles documentées. La rotation et le changement de clé sélectionnée ont des effets distincts sur le texte chiffré existant.
+:::
+
+## Vérifiez le chiffrement sur la copie de destination
+
+Pendant la répétition de récupération, choisissez un objet de formation chiffré avec la clé principale et suivez-le jusqu'au compartiment de destination. Consignez le rôle de récupération approuvé, l'ARN de clé attendu et la version d'objet. Un réglage au niveau du compartiment prouve la façon dont les nouveaux envois acceptés seront chiffrés par défaut. Inspectez séparément les métadonnées de l'objet choisi pour déterminer comment cette version a été chiffrée, puis lisez-le avec le rôle de récupération.
+
+Testez un second rôle dépourvu d'accès aux données. Une lecture réussie par un administrateur de déploiement ne démontre pas que le rôle de récupération possède toutes les permissions requises. Un refus de lecture pour un rôle sans rapport appuie la séparation des tâches. Conservez ces résultats avec l'environnement et l'heure du test afin de comparer tout futur changement de politique de clé ou de compartiment.

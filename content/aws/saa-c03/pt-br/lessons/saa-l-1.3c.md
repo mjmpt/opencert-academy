@@ -1,105 +1,145 @@
 ---
 id: saa-l-1.3c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.3]
 lang: pt-br
-title: "Proteção de dados, governança e recuperação: controles do S3, Object Lock, Backup e conformidade"
-summary: "Aplique controles de acesso, retenção, classificação, backup e replicação de dados para atender aos requisitos de conformidade e recuperação."
+title: "Proteção, governança e recuperação de dados: controles do S3, Object Lock, Backup e conformidade"
+summary: "Aplique controles de acesso, retenção, classificação, backup e replicação de dados para atender requisitos de conformidade e recuperação."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+    title: "Locking objects with Object Lock"
+    checked: 2026-12-23
+    expect: ["object lock", "compliance mode"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html
+    title: "Retaining multiple versions of objects with S3 Versioning"
+    checked: 2026-12-23
+    expect: ["versioning"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+    title: "Replicating objects within and across Regions"
+    checked: 2026-12-23
+    expect: ["replication"]
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+    title: "What is AWS Backup?"
+    checked: 2026-12-23
+    expect: ["backup plan", "vault"]
+  - url: https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html
+    title: "What is AWS Artifact?"
+    checked: 2026-12-23
+    expect: ["compliance"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object-lock-configuration.html
+    title: "Get the Object Lock configuration with AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-object-lock-configuration", "defaultretention"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html
+    title: "Configuring S3 Object Lock"
+    checked: 2026-12-23
+    expect: ["existing s3 bucket", "object lock"]
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html
+    title: "Continuous backups and point-in-time recovery"
+    checked: 2026-12-23
+    expect: ["snapshot backups", "point-in-time recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
 ## Cenário
 
-Um banco regional precisa manter os registros de empréstimos inalterados por sete anos, provar que ninguém, nem mesmo os administradores, os alterou, restaurar um banco de dados para qualquer ponto dos últimos 35 dias após uma atualização equivocada e manter uma cópia dos dados críticos em uma segunda Região. Ele também precisa dos relatórios de conformidade que a AWS publica sobre os próprios controles, para os auditores do banco. O projeto deve conectar regras de retenção, controle de acesso e recuperação.
+Um banco regional precisa manter registros de empréstimos inalterados por sete anos, provar que ninguém, inclusive administradores, os alterou, restaurar um banco de dados para qualquer ponto nos últimos 35 dias após uma atualização errada e manter uma cópia dos dados críticos em uma segunda Região. Também precisa dos relatórios de conformidade que a AWS publica sobre seus próprios controles para os auditores do banco. O projeto precisa conectar regras de retenção, controle de acesso e recuperação.
 
 ## O que você precisa saber
 
-### Classificação de dados e governança
+### Classificação e governança de dados
 
-A governança começa sabendo quais dados você tem. Classifique os dados por sensibilidade (público, interno, confidencial, regulamentado) e rotule-os com tags, para que as políticas possam seguir as tags. O Amazon Macie encontra dados sensíveis no S3. O controle de acesso baseado em tags (ABAC) permite que as políticas do IAM comparem uma tag do principal com uma tag do recurso. O AWS Lake Formation acrescenta permissões por coluna e por linha para data lakes. As políticas de tags do AWS Organizations mantêm as tags consistentes. O AWS Config e o Security Hub verificam se buckets e volumes estão criptografados e não são públicos.
+A governança começa sabendo quais dados você mantém. Classifique dados por sensibilidade (públicos, internos, confidenciais, regulados) e rotule-os com tags para que políticas acompanhem as tags. O Amazon Macie encontra dados sensíveis no S3. O controle de acesso baseado em tags (ABAC) permite que políticas do IAM comparem uma tag de principal com uma tag de recurso. O AWS Lake Formation adiciona permissões em nível de coluna e linha para data lakes. Políticas de tags do AWS Organizations mantêm tags consistentes. AWS Config e Security Hub verificam se buckets e volumes estão criptografados e não são públicos.
 
-### Controle de acesso aos dados do S3
+### Controlar acesso aos dados do S3
 
-O S3 oferece várias camadas que são avaliadas em conjunto:
+O S3 oferece várias camadas avaliadas em conjunto:
 
-- **Block Public Access** no nível da conta e do bucket substitui ACLs e políticas públicas. Ative-o para todas as contas, a menos que um bucket precise ser público.
+- **Block Public Access** em nível de conta e bucket substitui ACLs e políticas públicas. Habilite em todas as contas, salvo quando um bucket precisar ser público.
 - **Políticas de bucket** para acesso entre contas e condicional (`aws:SourceVpce`, `aws:PrincipalOrgID`, `aws:SecureTransport`).
-- **Propriedade de objetos** definida como "bucket owner enforced" desabilita as ACLs, de modo que as políticas sejam o único controle de acesso.
-- **Pontos de acesso** dão a cada aplicação um nome e uma política próprios para um bucket compartilhado.
-- **URLs pré-assinadas** dão acesso com prazo limitado a um único objeto.
+- **Object Ownership** definido como "bucket owner enforced" desativa ACLs para que políticas sejam o único controle de acesso.
+- **Access points** dão a cada aplicação seu próprio nome e política para um bucket compartilhado.
+- **URLs pré-assinadas** concedem acesso por tempo limitado a um objeto.
 - **MFA Delete** (com versionamento) exige MFA para excluir versões ou alterar o versionamento.
 
 ### Retenção e imutabilidade
 
-O **versionamento do S3** mantém todas as versões de um objeto, então uma sobrescrita ou exclusão pode ser desfeita. Uma exclusão acrescenta um marcador de exclusão em vez de remover os dados. O **Object Lock do S3** oferece proteção WORM (gravação única, leitura múltipla) e funciona em buckets com versionamento. Ele tem dois modos de retenção:
+O **S3 Versioning** mantém cada versão de um objeto, permitindo desfazer uma sobrescrita ou exclusão. Uma exclusão adiciona um marcador de exclusão em vez de remover dados. O **S3 Object Lock** oferece proteção WORM (write once, read many) em buckets com versionamento e possui dois modos:
 
 | Modo | Quem pode remover a proteção antes do fim | Uso típico |
 |---|---|---|
-| Governança | Usuários com uma permissão especial (`s3:BypassGovernanceRetention`) | Regras internas de retenção com uma saída prevista |
-| Conformidade | Ninguém, nem o usuário root. O período de retenção não pode ser reduzido. | Regulamentações que exigem imutabilidade |
+| Governance | Usuários com permissão especial (`s3:BypassGovernanceRetention`) | Regras internas de retenção com uma saída |
+| Compliance | Ninguém, inclusive o usuário raiz. O período não pode ser reduzido. | Regulamentos que exigem imutabilidade |
 
-Uma **retenção legal** (legal hold) é separada dos períodos de retenção. Ela impede a exclusão até ser removida e não tem data de expiração. O **S3 Glacier Vault Lock** oferece um bloqueio semelhante para cofres do S3 Glacier. As **regras de ciclo de vida** do S3 movem e expiram objetos, para que os dados sejam excluídos quando o período de retenção terminar.
+Uma **retenção legal** (legal hold) é separada dos períodos de retenção. Ela impede a exclusão até ser removida e não tem validade. O **S3 Glacier Vault Lock** oferece bloqueio semelhante para cofres do S3 Glacier. As **regras de ciclo de vida** do S3 podem mover objetos e expirar versões elegíveis. Expirar uma versão atual pode criar um marcador de exclusão. Versões protegidas permanecem recuperáveis por ID de versão até que retenção e qualquer retenção legal permitam exclusão.
 
 ### Backup e replicação
 
-O **AWS Backup** é um serviço central para políticas de backup em muitos serviços: EC2 e EBS, RDS e Aurora, DynamoDB, EFS, FSx, S3, DocumentDB, Neptune, Storage Gateway e outros. Um **plano de backup** define a programação, a janela, o ciclo de vida (transição para armazenamento frio e expiração) e as regras de cópia. Os backups vão para um **cofre de backup** (backup vault), que pode ser bloqueado com o **Vault Lock** (WORM) e copiado entre Regiões e entre contas. O Backup oferece políticas em nível de organização e frameworks de auditoria pelo **Backup Audit Manager**.
+O **AWS Backup** é um serviço central de políticas de backup para vários serviços: EC2 e EBS, RDS e Aurora, DynamoDB, EFS, FSx, S3, DocumentDB, Neptune, Storage Gateway e outros. Um **plano de backup** define agenda, janela, ciclo de vida (transição para armazenamento frio e expiração) e regras de cópia. Os backups vão para um **cofre de backup** (backup vault), que pode ser bloqueado com **Vault Lock** (WORM) e copiado entre Regiões e contas. O Backup oferece suporte a políticas organizacionais e estruturas de auditoria por meio do **Backup Audit Manager**.
 
-As opções nativas de cada serviço também importam:
+Opções nativas dos serviços também importam:
 
-- **Backups automatizados do RDS** oferecem recuperação de ponto no tempo dentro do período de retenção (de 1 a 35 dias), e os **snapshots manuais** permanecem até serem excluídos.
-- **Snapshots do EBS** são incrementais e armazenados no S3 por trás dos bastidores. O Amazon Data Lifecycle Manager os automatiza.
-- O **DynamoDB** tem backups sob demanda e recuperação de ponto no tempo para os últimos 35 dias.
-- **Replicação do S3**: a Replicação entre Regiões (CRR) e a Replicação na mesma Região (SRR) copiam objetos novos de forma assíncrona e exigem versionamento nos dois buckets. Objetos existentes são copiados com a Batch Replication. O Replication Time Control adiciona uma meta de 15 minutos para a replicação da maioria dos objetos.
+- **Backups automatizados do RDS** oferecem recuperação pontual dentro da retenção (1 a 35 dias) e **snapshots manuais** permanecem até exclusão.
+- **Snapshots do EBS** são incrementais e armazenados no S3 internamente. O Amazon Data Lifecycle Manager os automatiza.
+- **DynamoDB** oferece backups sob demanda e recuperação pontual em janela configurável de 1 a 35 dias.
+- **Replicação do S3**: Cross-Region Replication (CRR) e Same-Region Replication (SRR) copiam novos objetos de forma assíncrona e exigem versionamento nos dois buckets. Objetos existentes são copiados com Batch Replication. Replication Time Control adiciona meta de 15 minutos para a maioria dos objetos.
 
-### Atendendo aos requisitos de conformidade
+### Atender requisitos de conformidade
 
-A AWS divide a responsabilidade: a AWS certifica a infraestrutura, e você precisa configurar a sua carga de trabalho. O **AWS Artifact** é o portal dos relatórios de conformidade da AWS (SOC, PCI, ISO) e dos acordos. O **AWS Audit Manager** coleta evidências dos seus próprios controles. Os **pacotes de conformidade do Config** e os padrões do Security Hub verificam a configuração. A escolha da Região e as políticas de controle de serviço que limitam Regiões ajudam a atender aos requisitos de residência de dados.
+A AWS compartilha a responsabilidade: a AWS certifica a infraestrutura e você configura sua carga de trabalho. O **AWS Artifact** é o portal de relatórios de conformidade da AWS (SOC, PCI, ISO) e acordos. O **AWS Audit Manager** coleta evidências para seus próprios controles. **Pacotes de conformidade do Config** e padrões do Security Hub verificam a configuração. A escolha da Região e as SCPs que limitam Regiões ajudam nos requisitos de residência de dados.
 
 ## Como funciona na prática
 
 Projeto para o banco:
 
-1. Crie um bucket com versionamento e Object Lock ativados na criação. Defina uma retenção padrão de sete anos no modo Conformidade.
-2. Ative o Block Public Access, a propriedade "bucket owner enforced" e o SSE-KMS com uma chave gerenciada pelo cliente.
-3. Configure o CRR para um bucket em uma segunda Região, com uma chave de réplica nessa Região.
-4. Adicione uma regra de ciclo de vida que mova os objetos para o S3 Glacier Flexible Retrieval após 90 dias e expire as versões atuais quando o período de retenção terminar.
-5. Crie um plano do AWS Backup para o banco RDS: backup diário com retenção de 35 dias, uma cópia para um cofre em outra Região e um cofre bloqueado.
-6. Baixe os relatórios SOC e PCI da AWS pelo AWS Artifact para os auditores, e mapeie os controles do próprio banco no Audit Manager.
+1. Habilite versionamento e Object Lock em um novo bucket de uso geral, ou avalie o procedimento documentado para um bucket existente. Defina retenção padrão de sete anos no modo Compliance.
+2. Ative Block Public Access, propriedade bucket-owner-enforced e SSE-KMS com chave gerenciada pelo cliente.
+3. Configure CRR para um bucket em uma segunda Região, com chave réplica nessa Região.
+4. Configure transições de ciclo de vida após 90 dias e defina separadamente a expiração de versões não atuais. Verifique se versões retidas e retenções legais sobrevivem à política de ciclo de vida.
+5. Use backup contínuo com retenção de 35 dias para o banco de origem compatível. Adicione uma regra diária de backup por snapshot e copie para um cofre bloqueado na Região de recuperação. Trate a cópia como ponto de recuperação discreto.
+6. Baixe os relatórios SOC e PCI da AWS no AWS Artifact para os auditores e mapeie os controles do próprio banco no Audit Manager.
 
-A retenção padrão pode ser definida pela CLI:
-
-```bash
-aws s3api put-object-lock-configuration --bucket loan-records-prod \
-  --object-lock-configuration '{"ObjectLockEnabled":"Enabled","Rule":{"DefaultRetention":{"Mode":"COMPLIANCE","Years":7}}}'
-```
-
-Restauração de ponto no tempo da atualização equivocada:
+Adaptado do exemplo `get-object-lock-configuration` da AWS CLI. Use um bucket de treinamento de uso geral com versionamento que já tenha Object Lock habilitado. Informe seu ID de conta real. O comando exibe o padrão do bucket sem alterar a retenção nem acessar objetos individuais.
 
 ```bash
-aws rds restore-db-instance-to-point-in-time --source-db-instance-identifier loans-db \
-  --target-db-instance-identifier loans-db-restore --restore-time 2026-11-20T09:15:00Z
+aws s3api get-object-lock-configuration \
+  --bucket amzn-s3-demo-bucket \
+  --expected-bucket-owner 111122223333 \
+  --query 'ObjectLockConfiguration.{Enabled:ObjectLockEnabled,Mode:Rule.DefaultRetention.Mode,Years:Rule.DefaultRetention.Years}' \
+  --output json
 ```
+
+Para a configuração do banco, espere `Enabled`, `COMPLIANCE` e `7`. Um campo padrão ausente indica que quem revisa deve investigar a regra do bucket. Verifique uma versão individual de objeto separadamente porque ajustes explícitos em nível de versão podem prevalecer. Aprove uma mudança de aplicação apenas após verificar a regulamentação, testar com dados de curta duração e confirmar quem controla a chave de criptografia da réplica durante todo o período de retenção.
+
+Em um ensaio de recuperação, registre o carimbo de data e hora selecionado, a hora real de conclusão e a primeira transação válida conhecida. Se o snapshot copiado for das 01:00 e a atualização errada ocorreu às 14:00, use o backup contínuo de origem para restaurar para um horário válido antes das 14:00 quando a origem estiver disponível. Se a Região de origem estiver indisponível, a cópia das 01:00 tem outro ponto de recuperação. Teste os dois caminhos e registre os dois resultados medidos.
 
 ## Armadilhas comuns
 
-- **Escolher o modo Governança quando o regulador exige imutabilidade.** O modo Conformidade é o que ninguém consegue contornar.
-- **Ativar o Object Lock depois que o bucket já existe, sem planejamento.** Ele exige versionamento, e você deve planejá-lo antes de carregar dados.
-- **Esperar que a replicação copie exclusões ou objetos existentes automaticamente.** Objetos existentes precisam da Batch Replication, e marcadores de exclusão não são replicados por padrão.
-- **Manter os backups apenas na mesma conta e Região.** Um comprometimento da conta ou um evento regional também atinge os backups. Copie entre contas e entre Regiões.
-- **Confundir o Artifact com o Audit Manager.** O Artifact fornece os relatórios da AWS. O Audit Manager reúne as suas evidências.
-- **Depender de ACLs.** Desabilite-as com "bucket owner enforced" e use políticas.
+- **Escolher modo Governance quando o regulador exige imutabilidade.** O modo Compliance é o único que ninguém pode ignorar.
+- **Habilitar Object Lock após criar o bucket sem planejar.** Ele exige versionamento e deve ser planejado antes de carregar dados.
+- **Esperar que a replicação copie exclusões ou objetos existentes automaticamente.** Objetos existentes exigem Batch Replication e marcadores de exclusão não são replicados por padrão.
+- **Manter backups apenas na mesma conta e Região.** Um comprometimento de conta ou evento regional atinge os backups também. Copie entre contas e Regiões.
+- **Confundir Artifact e Audit Manager.** Artifact fornece relatórios da AWS. Audit Manager coleta suas evidências.
+- **Depender de ACLs.** Desative-as com bucket owner enforced e use políticas.
 
 ## Foco do exame
 
-- Escolha os modos do Object Lock, as retenções legais e o Vault Lock para requisitos de retenção.
-- Combine versionamento, MFA Delete e replicação para proteção contra exclusão.
-- Escolha o AWS Backup para backup central baseado em políticas, e os recursos nativos para recuperação de ponto no tempo.
-- Use o Artifact para documentos de conformidade da AWS, e o Macie, o Config e o Lake Formation para governança.
+- Escolha modos de Object Lock, retenções legais e Vault Lock para requisitos de retenção.
+- Combine versionamento, MFA Delete e replicação contra exclusão.
+- Escolha AWS Backup para backup central baseado em políticas e recursos nativos para recuperação pontual.
+- Use Artifact para documentos de conformidade da AWS e Macie, Config e Lake Formation para governança.
 - Projete cópias entre Regiões e entre contas para recuperação.
 
 ## Resumo
 
-- Classifique e marque os dados, depois imponha o acesso com políticas, Block Public Access e tags.
-- O versionamento protege contra sobrescrita e exclusão. O Object Lock oferece retenção WORM nos modos governança ou conformidade.
-- O AWS Backup centraliza planos de backup, cofres, cópias entre Regiões e o Vault Lock.
-- A replicação do S3 exige versionamento e cobre objetos novos por padrão.
-- O RDS e o DynamoDB oferecem recuperação de ponto no tempo, de até 35 dias.
-- O Artifact fornece os relatórios de conformidade da AWS, e o Audit Manager reúne evidências dos seus controles.
+- Classifique e rotule dados e aplique acesso com políticas, Block Public Access e tags.
+- O versionamento protege contra sobrescrita e exclusão. Object Lock oferece retenção WORM em modo governance ou compliance.
+- AWS Backup centraliza planos de backup, cofres, cópias entre Regiões e Vault Lock.
+- A replicação do S3 exige versionamento e cobre novos objetos por padrão.
+- RDS e DynamoDB oferecem recuperação pontual de até 35 dias.
+- Artifact fornece relatórios de conformidade da AWS e Audit Manager coleta evidências dos seus controles.

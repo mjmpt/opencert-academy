@@ -1,129 +1,101 @@
 ---
 id: saa-l-1.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
 lang: zh-hant
-title: "安全存取 AWS 資源：IAM 身分、原則與評估邏輯"
-summary: "設計誰與什麼能存取 AWS 資源：根使用者、IAM 使用者、群組、原則、MFA，以及 AWS 如何判定允許或拒絕。"
+title: "安全存取 AWS 資源: IAM 身分、原則與評估邏輯"
+summary: "設計最小權限的 AWS 角色，驗證其身分原則，並核實允許與拒絕的操作。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    title: "Security best practices in IAM"
+    checked: 2026-12-23
+    expect: ["temporary credentials", "least-privilege"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+    title: "IAM policy evaluation logic"
+    checked: 2026-12-23
+    expect: ["explicit deny", "permissions boundary"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html
+    title: "IAM policy testing with the IAM policy simulator"
+    checked: 2026-12-23
+    expect: ["policy simulator", "live aws environment"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html
+    title: "Identity-based policy examples for Amazon S3"
+    checked: 2026-12-23
+    expect: ["s3:getobject", "s3:listbucket"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_accessanalyzer_code_examples.html
+    title: "IAM Access Analyzer examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["validate-policy", "policy-document"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 稽核詢問誰可以下載財務報告
+一家媒體公司在開發人員筆記型電腦上發現了永久性的 AWS 憑證，且舊版存取沒有明確的擁有者。財務部門要求團隊為對帳作業執行器授予已核准報告的讀取權限，並將其他資料保持受限。它還需要證明員工使用暫時工作階段，且新工作負載僅獲得其支援工單中記載的權限。
+:::
 
-一家媒體公司管理 14 個 AWS 帳戶。開發人員將長期有效的存取金鑰存放在筆記型電腦上。一位支援工程師將主帳戶的根使用者密碼存放在共用試算表中。新的合規規定要求任何人取得的權限不得超過工作所需，每位人員都必須使用 MFA，且能建立 IAM 角色的開發人員不得授予自己管理員權限。您受託在下一次稽核前重新設計授權模型。
+## 在撰寫權限之前先選擇身分
 
-## 核心知識
+僅在需要帳戶層級任務時使用 AWS 帳戶根使用者。保護其登入安全，強制要求 MFA，並移除所有根存取金鑰。為帳戶保留經授權的復原程序。在集中管理成員帳戶根存取的組織中，檢視組織對成員根憑證與特權任務的處理方式。日常管理應交由另外指派、具有可識別工作階段與日誌記錄的管理角色負責。
 
-### 帳戶中的身分
+對於存取 AWS 的員工，請使用 IAM Identity Center 等聯合身分驗證。員工透過已設定的身分提供者登入，並取得具有已核准存取權限的暫時工作階段。將 MFA 關聯到已設定的登入流程，並使用專用測試身分進行測試。IAM 使用者是一種持久身分，某些有文件記錄的舊版工具可能需要它，但對其所需的任何憑證都應採用最小權限與經擁有者審查的計畫。IAM 群組用來集合 IAM 使用者以指派權限。群組本身不能成為資源原則中的主體。
 
-每個 AWS 帳戶都從一個**根使用者（root user）**開始，這是與建立帳戶所用電子郵件地址綁定的身分。它擁有完整且無限制的存取權限，且某些任務只有它能執行，例如關閉帳戶或變更支援方案。請將它視為緊急備用（break-glass）身分。請為其啟用 MFA、移除其擁有的任何存取金鑰、將憑證存放在保險庫中，且不要將它用於日常工作。
+工作負載透過其運算服務支援的 IAM 角色取得權限。角色包含決定誰或什麼可以擔任它的信任原則，以及決定所產生工作階段可以執行哪些動作的權限原則。將應用程式角色與部署人員分開，讓各自只擁有必要權限。在財務工單中，對帳作業需要讀取已儲存的報告。部署者可能需要獨立的建置與部署權限，而不必同時保留讀取報告的權限。
 
-**IAM 使用者**是具有名稱與憑證（主控台密碼、存取金鑰或兩者）的長期身分。AWS 最佳實務是避免為人員建立 IAM 使用者，而改用搭配暫時性憑證的聯合身分（federation）。IAM 使用者仍存在於無法擔任角色的舊版工具。**IAM 群組**是 IAM 使用者的集合。您將原則附加到群組，每位成員都會繼承這些原則。群組不能作為資源型原則中的主體，且群組不能包含其他群組。
+## 將原則評估套用於具體請求
 
-**IAM 角色**是具有權限但沒有永久憑證的身分。任何獲准擔任它的人員或系統都會收到暫時性憑證。角色將在下一課介紹。在本課中，請記住人員應透過角色或透過 IAM Identity Center 存取 AWS，而工作負載應使用角色。
-
-### 原則：權限的語言
-
-原則是由陳述式組成的 JSON 文件。每個陳述式都包含 `Effect`（Allow 或 Deny）、`Action`、`Resource`，以及可選的 `Principal` 與 `Condition`。AWS 定義了數種原則類型，考試會期望您知道哪一種能解決哪一種設計問題。
-
-| 原則類型 | 附加對象 | 功能 |
+| 原則 | 目的 | 需核實的問題 |
 |---|---|---|
-| 身分型原則（Identity-based policy） | 使用者、群組或角色 | 授予該身分權限。分為 AWS 受管、客戶受管與內嵌（inline）三種變體。 |
-| 資源型原則（Resource-based policy） | 資源，例如 S3 儲存貯體、SQS 佇列或 KMS 金鑰 | 授予列出的主體權限，包括其他帳戶中的主體。 |
-| 權限邊界（Permissions boundary） | 使用者或角色 | 設定身分型原則可賦予該身分的最大權限。它本身不授予任何權限。 |
-| 服務控制原則（SCP） | 組織根目錄、OU 或帳戶 | 設定 AWS Organizations 中帳戶的最大權限。它本身不授予任何權限。 |
-| 工作階段原則（Session policy） | 角色工作階段或聯合工作階段 | 進一步限制單一暫時性工作階段的權限。 |
+| Identity-based policy | 向使用者、群組或角色授予選取的權限 | 所請求的動作是否允許用於精確的資源？ |
+| Resource-based policy | 控制哪些主體可以存取受支援的資源 | 資源是否信任預期的身分或帳戶？ |
+| Permissions boundary | 限制使用者或角色可獲得的身分型權限 | 被委派的身分是否受限於已核准的權限集合？ |
+| Service control policy | 為組織內涵蓋的帳戶設定最大權限邊界 | 防護欄是否允許該成員帳戶中的活動？ |
+| Resource control policy | 為組織內涵蓋的資源設定可用權限 | 資源端防護欄是否允許所請求的資源操作？ |
+| Session policy | 限制暫時工作階段的權限 | 該動作是否符合目前的工作階段範圍？ |
 
-AWS 受管原則是不錯的起點。客戶受管原則更適合正式環境，因為您可以控制其內容與版本，並將其附加到多個身分。內嵌原則屬於單一身分，並隨該身分刪除而消失。僅在需要嚴格一對一關聯時才使用內嵌原則。
+從精確的請求開始。記錄主體、動作、資源以及原則使用的任何條件值。請求預設沒有權限。適用的明確拒絕會覆蓋允許。對於透過身分原則獲得允許的身分，除該原則外，也請評估其 permissions boundary 與適用的組織控制。在實際組態中，資源原則、跨帳戶信任以及特定服務的授權要求也可能影響結果。請參閱評估文件以確認哪些原則適用於該主體與資源，而不要將小型練習視為完整的 AWS 原則模擬器。
 
-### AWS 如何評估請求
+在委派角色建立時，應在適用處要求使用已核准的 permissions boundary，並限制誰可以變更邊界或信任關係。Permissions boundary 本身不會授予任何權限。如果角色需要新的資料路徑，請對照預期工作負載審查權限請求，並保留先前正常運作的原則版本。在將寬鬆的受管原則安裝到整個群組前，先評估客戶受管原則的重複使用性與範圍。
 
-當主體發出請求時，AWS 會建立請求內容（誰、什麼動作、哪個資源、哪些條件），並評估所有適用的原則。評估邏輯簡短且值得熟記：
+## 調整廠商的 S3 原則範例
 
-1. 預設情況下，每個請求都會被拒絕。這稱為**隱含拒絕（implicit deny）**。
-2. 任何適用原則中的**明確拒絕（explicit deny）**都會結束評估。拒絕永遠優先。
-3. 否則，請求需要一個允許（allow）。在單一帳戶內，只要沒有邊界、SCP 或工作階段原則阻擋，身分型原則或資源型原則中的允許就足夠了。
-4. 如果身分設有權限邊界，或帳戶位於 SCP 之下，則該動作也必須獲得這些原則的允許。有效權限是它們的交集。
-
-條件（Condition）可細化陳述式。常見的條件索引鍵有 `aws:SourceIp`、`aws:MultiFactorAuthPresent`、`aws:PrincipalOrgID`、`aws:RequestedRegion` 與 `aws:SecureTransport`。條件可讓您設定「僅允許來自企業 IP 範圍、僅在使用 MFA 時、僅在我們的組織內」。
-
-### 多重要素驗證
-
-MFA 增加第二道身分證明。AWS 支援密碼金鑰（passkeys）與 FIDO 安全性金鑰、虛擬驗證器應用程式，以及硬體 TOTP 權杖。對於根使用者與任何具有主控台存取權限的人員，MFA 是基本要求。您可以透過一項原則強制要求 MFA：當 `aws:MultiFactorAuthPresent` 為 false 時，拒絕除設定 MFA 裝置所需動作以外的所有動作。
-
-### 實務中的最小權限
-
-最小權限意味著僅授予任務所需的權限。您在第一天很少能精確掌握所有需求。常見的做法是先從 AWS 受管工作職能原則開始，觀察實際使用情況，然後再收緊權限。IAM Access Analyzer 可以根據 CloudTrail 活動產生原則、報告未使用的存取權限，並標記共用至帳戶或組織外部的資源。請檢視使用者、角色與存取金鑰的最後使用資訊，並移除過期的項目。
-
-### 用於委派管理的權限邊界
-
-假設您希望開發人員能為 Lambda 函式建立自己的角色，但無法將自己提升為管理員。請授予開發人員一項原則，僅在請求使用 `iam:PermissionsBoundary` 條件索引鍵指定特定權限邊界時，才允許 `iam:CreateRole` 與 `iam:AttachRolePolicy`。無論他們附加什麼原則，所建立的任何角色都會受限於該邊界。
-
-## 實務運作方式
-
-以下是一項原則，當使用者沒有 MFA 時，拒絕除 MFA 自助設定以外的所有動作。除了群組的一般允許原則外，它也附加到名為 `Developers` 的群組。
+[Amazon S3 身分型原則範例](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html)展示了限制於某個字首的物件權限。此調整版本適用於在已核准訓練字首中擷取已知金鑰物件的作業執行器。請將它儲存於練習目錄中的 `reports-read.json`。儲存貯體名稱僅為示範。列出 S3 儲存貯體使用儲存貯體 ARN 與 `s3:ListBucket` 動作。讀取已知物件則使用 `s3:GetObject` 與物件 ARN。執行器的工單要求讀取物件，而不包含另外的列出操作。
 
 ```json
 {
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "DenyAllExceptMfaSetupWithoutMfa",
-      "Effect": "Deny",
-      "NotAction": [
-        "iam:CreateVirtualMFADevice",
-        "iam:EnableMFADevice",
-        "iam:ListMFADevices",
-        "iam:ResyncMFADevice",
-        "sts:GetSessionToken"
-      ],
-      "Resource": "*",
-      "Condition": {
-        "BoolIfExists": { "aws:MultiFactorAuthPresent": "false" }
-      }
+      "Sid": "ReadApprovedReports",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::finance-training/approved/*"
     }
   ]
 }
 ```
 
-套用情境中重新設計方案的步驟：
-
-1. 在每個帳戶中為根使用者建立 MFA、刪除根存取金鑰，並將憑證存放在由兩名指定保管人管理的保險庫中。
-2. 以聯合存取（後續課程介紹）取代 IAM 使用者。若舊版工具仍需要 IAM 使用者，請給予它單一狹窄的原則並定期輪換其金鑰。
-3. 依工作職能將人員放入群組，並將客戶受管原則附加到群組。
-4. 將上述強制 MFA 原則新增至每個人員群組。
-5. 建立列出開發人員可使用之服務的權限邊界原則。讓 `Developers` 群組僅在附加該邊界時才能建立角色。
-6. 開啟 IAM Access Analyzer。每月檢視其關於外部存取與未使用權限的調查結果。
-
-您可以先使用 IAM 原則模擬器或 CLI 測試原則，再仰賴它運作：
+[AWS CLI 原則驗證範例](https://docs.aws.amazon.com/cli/latest/userguide/cli_accessanalyzer_code_examples.html)使用 IAM Access Analyzer 的 `validate-policy` 命令。由於此範例用於角色權限，因此明確選擇 `IDENTITY_POLICY`。請在沙盒中使用已授權的 AWS CLI v2 身分執行。此命令只分析本機文件，不會附加原則或授予權限。
 
 ```bash
-aws iam simulate-principal-policy \
-  --policy-source-arn arn:aws:iam::111122223333:user/dev1 \
-  --action-names s3:GetObject \
-  --resource-arns arn:aws:s3:::reports-bucket/q3.csv
+aws accessanalyzer validate-policy --region eu-west-1 \
+  --policy-type IDENTITY_POLICY --policy-document file://reports-read.json
 ```
 
-## 常見誤區
+檢視驗證結果，並將允許的動作與 ARN 和作業工單進行比對。驗證會依 IAM 原則語法與最佳實務檢查文件。由於結果無法代表已部署帳戶中的所有原則與存取條件，請另外核實實際存取。在含有合成報告的沙盒中，擔任訓練角色並讀取 `approved/` 中的已知物件。嘗試另一個測試字首中的已知物件，確認存取被拒絕。也要確認寫入操作不在允許的動作範圍內。如果已核准的讀取失敗，請檢查精確的主體與請求內容、角色權限以及儲存貯體控制。記錄觀察結果時不要暴露報告內容。
 
-- **將根使用者用於例行任務。** 請建立管理員角色或 Identity Center 權限集，並將根使用者保留給少數真正需要的任務。
-- **以為邊界或 SCP 會授予存取權限。** 它們只會設定上限。身分仍需要在自己的原則中獲得允許。
-- **忘記明確拒絕會覆蓋允許。** SCP 或邊界中的廣泛拒絕無法被其他地方的狹窄允許所覆寫。
-- **將存取金鑰嵌入程式碼或 AMI 中。** 請為工作負載使用角色。金鑰會透過程式碼儲存庫、日誌與映像外洩。
-- **萬用字元動作與資源。** `"Action": "*", "Resource": "*"` 與最小權限背道而馳。請使用具體的動作、ARN 與條件。
-- **從未檢視最後使用資料。** 未使用的使用者與金鑰是攻擊者唾手可得的存取途徑。請移除它們。
+讓作業的權限證據保持最新。角色擁有者會審查已核准的動作清單，並在作業變更時移除多餘權限。IAM Access Analyzer 發現結果、CloudTrail 活動與最後存取資料可協助審查。某些操作不常發生，例如定期復原。在決定是否可安全移除看似未使用的權限前，請先與負責團隊核實這些使用情境。審查會區分日常營運所需的存取與由另一套工作流程管理的緊急存取。
 
-## 考試重點
+:::exam-lens 將原則類型與存取決策對應起來
+確認執行者與精確的請求。信任原則控制誰可以擔任角色。身分原則或資源原則提供權限，邊界與組織控制在適用處限制範圍。經過驗證的最小權限設計會同時包含預期的成功存取，以及範圍外動作遭拒絕的證據。
+:::
 
-- 為人員、工作負載與舊版工具選擇正確的身分，並說明避免長期金鑰的理由。
-- 將 MFA 與根使用者強化作為帳戶保護問題的首要答案。
-- 在身分型原則與資源型原則之間做出選擇，並使用邊界來安全地委派角色建立。
-- 掌握評估邏輯：隱含拒絕、明確拒絕、與邊界及 SCP 的交集。
-- 選擇最小權限工具：IAM Access Analyzer、最後使用資訊、原則模擬器。
+## 工作負載或路徑變更時重新測試
 
-## 總結
+使用工作負載實際將使用的同一角色執行原則檢查。使用管理設定檔執行命令的開發人員行使的是不同的權限集合，無法驗證部署。在同一個訓練儲存貯體中準備兩個物件。一個放在已核准字首內，另一個放在旁邊。允許的讀取應該會傳回已核准的物件。相鄰讀取應該會傳回授權錯誤。為每次測試記錄角色 ARN、儲存貯體與物件金鑰。不要將物件內容寫入工單。
 
-- 根使用者僅用於緊急備用任務，受 MFA 保護且無存取金鑰。
-- 人員使用聯合身分與角色。工作負載使用角色。帶有金鑰的 IAM 使用者是例外情況。
-- 身分型原則授予權限，資源型原則可跨帳戶授予權限，而邊界與 SCP 僅限制上限。
-- 明確拒絕永遠優先。預設為隱含拒絕。
-- MFA、來源 IP 與組織 ID 等條件可讓權限更加精確。
-- 使用 Access Analyzer 與最後使用資料將權限維持在最低限度。
+變更擁有者接著可以審查常見的後續需求。工作負載需要使用日期字首尋找報告。在已核准的儲存貯體上新增 `s3:ListBucket`，與在物件 ARN 上新增 `s3:GetObject` 是不同的變更。請評估預期的字首篩選條件，並在下一次測試中加入對相鄰字首的列出嘗試。在整個測試期間保留先前已部署讀取路徑的權限。

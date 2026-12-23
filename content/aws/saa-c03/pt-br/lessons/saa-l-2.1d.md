@@ -1,104 +1,132 @@
 ---
 id: saa-l-2.1d
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: pt-br
-title: "Escalonamento e balanceamento de carga: Auto Scaling, tipos de ELB e estratégias de escalonamento"
-summary: "Escolha o escalonamento horizontal ou vertical, configure políticas do Auto Scaling e escolha o tipo certo de Elastic Load Balancing."
+title: "Escalonamento e balanceamento de carga: Auto Scaling, tipos de ELB e estratégias"
+summary: "Escolha um sinal de escalonamento e um balanceador de carga, e verifique se a nova capacidade chega antes de a venda de ingressos precisar dela."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling?"
+    checked: 2026-12-23
+    expect: ["desired capacity", "auto scaling group"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+    title: "Target tracking scaling policies for Amazon EC2 Auto Scaling"
+    checked: 2026-12-23
+    expect: ["albrequestcountpertarget", "resourcelabel"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/examples-scaling-policies.html
+    title: "Example scaling policies for the AWS CLI"
+    checked: 2026-12-23
+    expect: ["put-scaling-policy", "disablescalein"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html
+    title: "Set the default instance warmup for an Auto Scaling group"
+    checked: 2026-12-23
+    expect: ["health check grace period", "instance warmup"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html
+    title: "Scheduled scaling for Amazon EC2 Auto Scaling"
+    checked: 2026-12-23
+    expect: ["scheduled action", "desired capacity"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html
+    title: "How Elastic Load Balancing works"
+    checked: 2026-12-23
+    expect: ["cross-zone load balancing", "availability zone"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html
+    title: "What is a Network Load Balancer?"
+    checked: 2026-12-23
+    expect: ["static ip address", "elastic ip"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief A demanda de ingressos chega antes de os novos servidores estarem prontos
+Um site de venda de ingressos para shows para de responder no início de uma venda. Sua única instância EC2 está saturada. O ticket de liberação pede várias instâncias e capacidade suficiente antes de os clientes chegarem. A mesma empresa também executa um serviço de jogos TCP cujos parceiros precisam de endereços fixos. As equipes devem escolher um balanceador para cada carga e testar o escalonamento em relação aos tempos de chegada.
+:::
 
-Uma aplicação de venda de ingressos roda em uma única instância EC2 grande. Durante as vendas, a CPU chega a 100% e o site trava. Um engenheiro propõe comprar uma instância ainda maior. A arquiteta propõe várias instâncias menores atrás de um balanceador de carga, que se adicionam quando a carga sobe e saem quando ela cai, sem que nenhum cliente veja uma página de erro. Um segundo requisito: um serviço de jogos em tempo real, na mesma plataforma, precisa de um balanceador de carga que suporte milhões de conexões TCP com endereços IP estáticos.
+## Escale onde uma nova cópia possa aceitar trabalho
 
-## O que você precisa saber
+Aumentar o tamanho de uma instância dá mais CPU ou memória a um servidor. Isso ajuda cargas que exigem um único processo ou mais memória, mas mantém a instância como um único limite de falha. Uma camada web sem estado pode escalar horizontalmente adicionando destinos em diferentes AZs. Guarde sessões ou outro estado em serviços compartilhados se um usuário precisar mudar entre destinos. Verifique sistemas posteriores antes de elevar o tamanho máximo da frota. Mais instâncias web geram mais conexões simultâneas ao banco e chamadas ao serviço de estoque de ingressos.
 
-### Escalonamento vertical e horizontal
+Um grupo do EC2 Auto Scaling gerencia a contagem de instâncias entre suas capacidades mínima e máxima. Ele tenta atingir a capacidade desejada usando as sub-redes e a configuração de inicialização selecionadas. Use um modelo de inicialização (launch template) para definir AMI, tipo de instância e configuração. Anexe um grupo de destino para registrar instâncias no balanceador e ative verificações de integridade adicionais apropriadas se o grupo precisar substituir instâncias que falhem nas verificações do ELB. Definir a capacidade desejada como doze é um pedido para levar a frota até lá. Iniciar e preparar instâncias leva tempo, e a AWS pode enfrentar restrições como capacidade, cotas e falta de endereços na sub-rede.
 
-O **escalonamento vertical** (scale up) significa uma instância maior: mais CPU, memória ou armazenamento. É simples, mas tem um limite máximo, exige parar e iniciar a instância para a maioria das mudanças e deixa um único ponto de falha. O **escalonamento horizontal** (scale out) adiciona mais cópias de um componente atrás de um balanceador de carga. Ele não tem praticamente teto, melhora a disponibilidade entre AZs e funciona melhor em camadas sem estado. Os bancos de dados são a exceção habitual: eles escalam primeiro para cima e, depois, para os lados, com réplicas de leitura, sharding ou motores distribuídos.
-
-### Amazon EC2 Auto Scaling
-
-Um **grupo do Auto Scaling** (ASG) mantém uma frota de instâncias EC2 entre um tamanho mínimo e um máximo, em torno de uma capacidade desejada. Ele substitui instâncias não saudáveis, distribui-as pelas sub-redes (AZs) que você escolher e as registra nos grupos de destino dos balanceadores de carga. Ele lança instâncias a partir de um **modelo de execução** (launch template), que define a AMI, o tipo de instância, os grupos de segurança e os dados de usuário (user data). Uma política de instâncias mistas combina capacidade On-Demand e Spot e vários tipos de instância.
-
-Políticas de escalonamento:
-
-| Política | Como funciona | Uso |
+| Necessidade | Política ou ação | O que medir |
 |---|---|---|
-| Rastreamento de alvo (target tracking) | Mantém uma métrica perto de um alvo, como 50% de CPU média ou 1.000 requisições por alvo | A escolha padrão, a mais simples de operar |
-| Escalonamento por etapas (step scaling) | Adiciona ou remove capacidade em etapas, conforme o tamanho do alarme | Controle fino das reações |
-| Escalonamento simples (simple scaling) | Um ajuste por alarme, com período de espera (cooldown) | Legado, use as outras |
-| Escalonamento programado (scheduled scaling) | Muda a capacidade em horários definidos | Picos previsíveis, como uma segunda-feira de manhã |
-| Escalonamento preditivo (predictive scaling) | Usa aprendizado de máquina sobre o histórico para escalar antes da demanda | Ciclos diários ou semanais regulares |
+| Manter tráfego por destino próximo a um nível testado | Target tracking | Solicitações por destino e sucesso das solicitações conforme chegam destinos |
+| Adicionar mais capacidade para violações maiores de alarme | Step scaling | Limites de alarme, tamanhos de ajuste e tempo de recuperação |
+| Começar a preparar uma venda em horário conhecido | Scheduled scaling | Destinos prontos antes da chegada dos clientes |
+| Preparar um padrão recorrente baseado em histórico | Predictive scaling | Qualidade da previsão, com controles dinâmicos para demanda inesperada |
 
-Configurações úteis: **verificações de integridade** (status da EC2 por padrão, verificações do ELB quando o grupo fica atrás de um balanceador de carga), tempo de **aquecimento** (warm-up) para que uma instância nova não conte nas métricas antes de estar pronta, períodos de **espera** (cooldown), **atualização de instâncias** (instance refresh) para a substituição contínua após uma mudança de AMI, **ganchos de ciclo de vida** (lifecycle hooks) para executar ações na inicialização ou no encerramento, e **pools aquecidos** (warm pools) de instâncias pré-inicializadas para escalar para cima mais rápido. Boas métricas de escalonamento são a utilização de CPU, o número de requisições por alvo (`ALBRequestCountPerTarget`) e, para trabalhadores de fila, o backlog por instância com base na profundidade da fila SQS.
+## Combine o balanceador de carga com o tráfego
 
-Outros serviços escalam com o **Application Auto Scaling**: serviços do ECS, capacidade do DynamoDB, réplicas do Aurora, concorrência provisionada do Lambda e outros.
+Use um Application Load Balancer para um checkout HTTP que roteia solicitações por hostname ou caminho. Ele pode encaminhar checkout e estoque para grupos de destino diferentes. Use um Network Load Balancer para o tráfego TCP de jogos que exige endereços estáveis. Um NLB voltado para a internet pode usar um Elastic IP por AZ habilitada. Para um dispositivo de rede virtual que exige integração com Gateway Load Balancer, avalie o GWLB separadamente. O Classic Load Balancer é uma opção legada para implantações existentes.
 
-### Elastic Load Balancing
+O balanceamento entre zonas (cross-zone load balancing) altera quais destinos cada nó do balanceador pode escolher. Quando desativado, o nó seleciona apenas destinos registrados na sua AZ. O ALB ativa o balanceamento entre zonas no nível do balanceador, com ajustes de grupo de destino que podem substituí-lo em grupos aplicáveis. No NLB, inspecione a configuração e garanta disponibilidade e capacidade em cada AZ habilitada. Nos dois projetos, teste a falha de uma AZ no nível de tráfego que os destinos restantes precisam suportar. Use o nome DNS normal do serviço para incluir DNS e cache.
 
-O Elastic Load Balancing distribui o tráfego entre alvos em várias AZs e verifica a integridade deles. Existem quatro tipos.
+## Aplique uma política de contagem de solicitações em um grupo de treinamento
 
-| Tipo | Camada | Pontos fortes | Uso típico |
-|---|---|---|---|
-| Application Load Balancer (ALB) | 7 (HTTP, HTTPS, gRPC) | Roteamento por caminho e host, regras de cabeçalho e de consulta, redirecionamentos, autenticação com Cognito ou OIDC, WebSockets, alvos Lambda, WAF | Aplicações web, microsserviços, contêineres |
-| Network Load Balancer (NLB) | 4 (TCP, UDP, TLS) | Taxa de transferência muito alta e baixa latência, um IP estático ou Elastic IP por AZ, preserva o IP do cliente, PrivateLink | Jogos, IoT, protocolos que não são HTTP, IPs fixos |
-| Gateway Load Balancer (GWLB) | 3 (pacotes IP, GENEVE) | Inserção transparente de appliances virtuais de terceiros, como firewalls e inspeção | Appliances de segurança |
-| Classic Load Balancer | 4 e 7 | Legado | Somente cargas de trabalho existentes |
+O exemplo 3 do [guia de políticas de escalonamento da AWS CLI](https://docs.aws.amazon.com/autoscaling/ec2/userguide/examples-scaling-policies.html) usa `ALBRequestCountPerTarget` e desativa a redução (scale-in) para essa política. Esta adaptação usa um alvo de treinamento de 500 solicitações por minuto por destino. Faça um teste de carga para definir o valor adequado à aplicação real. Salve o JSON como `ticket-target-tracking.json` e substitua as partes de exemplo em `ResourceLabel` pelos sufixos ARN correspondentes da mesma associação ALB existente.
 
-Recursos comuns à família: **balanceamento entre zonas** (ativo por padrão no ALB, opcional no NLB, com possíveis cobranças de transferência de dados), **dreno de conexões** (atraso de desregistro) para terminar as requisições em andamento, **sessões fixas** (sticky sessions) com cookies (use somente quando o estado não puder ser externalizado), terminação TLS com certificados do ACM e **verificações de integridade** no nível do grupo de destino.
-
-### Princípios de escalonamento que fazem a diferença
-
-- Mantenha os servidores de aplicação **sem estado**. Coloque as sessões no ElastiCache ou no DynamoDB, e os arquivos no S3 ou no EFS.
-- Escale com base em uma métrica que reflita o gargalo real.
-- Distribua em pelo menos duas AZs. Configure o ASG para usar sub-redes em cada uma.
-- Teste a redução de escala (scale in) com o mesmo cuidado que a ampliação. O encerramento precisa ser gracioso.
-- Lembre-se dos limites a jusante: bancos de dados e APIs de terceiros também precisam de proteção contra uma frota que cresce.
-
-## Como funciona na prática
-
-Para a aplicação de ingressos:
-
-1. Crie um modelo de execução a partir de uma AMI de referência (golden AMI), com a aplicação instalada e um script de dados de usuário que a inicie.
-2. Crie um ALB em três sub-redes públicas, com um listener HTTPS, um certificado do ACM e um grupo de destino com verificação de integridade em `/health`.
-3. Crie um ASG em três sub-redes privadas: mínimo 3, desejado 3, máximo 30, anexado ao grupo de destino, usando verificações de integridade do ELB.
-4. Adicione uma política de rastreamento de alvo com CPU média de 50% e outra com `ALBRequestCountPerTarget` de 500.
-5. Adicione uma ação programada que eleve o mínimo para 12, trinta minutos antes do horário conhecido da venda.
-6. Crie um NLB com Elastic IPs para o serviço de jogos, um listener TCP na porta do jogo e um grupo de destino de servidores de jogo.
-
-```bash
-aws autoscaling put-scaling-policy --auto-scaling-group-name tickets-asg \
-  --policy-name cpu50 --policy-type TargetTrackingScaling \
-  --target-tracking-configuration '{"PredefinedMetricSpecification":{"PredefinedMetricType":"ASGAverageCPUUtilization"},"TargetValue":50.0}'
-
-aws autoscaling put-scheduled-update-group-action --auto-scaling-group-name tickets-asg \
-  --scheduled-action-name onsale --start-time 2026-12-01T08:30:00Z --min-size 12
+```json
+{
+  "TargetValue": 500.0,
+  "PredefinedMetricSpecification": {
+    "PredefinedMetricType": "ALBRequestCountPerTarget",
+    "ResourceLabel": "app/ticket-training/778d41231b141a0f/targetgroup/ticket-web/943f017f100becff"
+  },
+  "DisableScaleIn": true
+}
 ```
 
-Durante um pico, a contagem de requisições do ALB sobe, o rastreamento de alvo adiciona instâncias, elas passam na verificação de integridade após o aquecimento e começam a receber tráfego. Quando o pico termina, a redução de escala remove as instâncias após o atraso de desregistro.
+O comando a seguir cria ou atualiza a política em um ambiente isolado. Use um grupo que já tenha o grupo de destino anexado. Mantenha um registro de limpeza ou reversão se o grupo for compartilhado.
 
-## Armadilhas comuns
+```bash
+aws autoscaling put-scaling-policy --region eu-west-1 \
+  --auto-scaling-group-name tickets-training \
+  --policy-name ticket-requests-scale-out \
+  --policy-type TargetTrackingScaling \
+  --target-tracking-configuration file://ticket-target-tracking.json
+```
 
-- **Escalar pela métrica errada.** A CPU não significa nada para uma camada limitada por E/S ou por fila. Use o número de requisições ou o backlog da fila.
-- **Usar sessões fixas como estratégia de estado.** A perda de uma instância derruba as sessões, e a carga fica desigual.
-- **Usar um ALB quando são necessários IPs estáticos.** Os IPs do ALB mudam. Use o NLB (ou o Global Accelerator na frente).
-- **Uma única AZ no ASG.** A falha de uma AZ elimina toda a capacidade.
-- **Redução de escala agressiva.** Períodos de espera curtos causam oscilação. Use rastreamento de alvo e um aquecimento sensato.
-- **Sem aquecimento de instância nem período de tolerância de integridade.** Instâncias novas são marcadas como não saudáveis e substituídas em loop.
+`ResourceLabel` identifica o balanceador e seu grupo de destino. Uma contagem total de solicitações não cai apenas porque o grupo dobrou de tamanho. Solicitações por destino caem quando o grupo adiciona destinos enquanto a demanda total permanece igual, tornando a métrica adequada ao target tracking quando o trabalho por solicitação é razoavelmente uniforme. Se poucas solicitações forem caras e fizerem buscas pesadas de assentos, compare a correlação das métricas com a latência antes de escolher. Para processos de fila, a idade da tarefa mais antiga mede a espera do usuário enquanto o backlog por processo ativo reflete a pressão de escalonamento.
 
-## Foco do exame
+Compare o valor alvo com uma estimativa de capacidade. Com chegada constante de 6.000 solicitações por minuto e doze destinos íntegros com carga igual, a média é 500 solicitações por minuto por destino. Se três destinos ficarem indisponíveis, os nove restantes recebem cerca de 667 solicitações por minuto cada sob as mesmas suposições simplificadoras. Doze cobre o caso médio normal. Se for preciso sobreviver à falha simultânea de três destinos mantendo os sobreviventes perto de 500, provisione ao menos quinze antes da falha. Confira a estimativa frente à distribuição observada entre AZs e à latência dos endpoints mais ocupados.
 
-- Escolha o escalonamento horizontal para camadas sem estado e saiba onde o vertical ainda se aplica.
-- Selecione a política certa: rastreamento de alvo, por etapas, programada ou preditiva.
-- Associe o tipo de balanceador de carga ao requisito: roteamento na camada 7, TCP com IPs estáticos, inserção de appliances.
-- Combine ASG, verificações de integridade do ELB e várias AZs para disponibilidade.
-- Escale os trabalhadores pela profundidade da fila e mantenha as camadas sem estado.
+## Meça a prontidão antes e depois do pico
 
-## Resumo
+Este passo a passo é um ensaio ilustrativo de venda baseado em target tracking e escalonamento agendado do EC2 Auto Scaling. Ele mostra uma mudança de capacidade pré-venda seguida da resposta à demanda real.
 
-- Escale horizontalmente as camadas sem estado e escale verticalmente os bancos até precisar de réplicas ou sharding.
-- Grupos do Auto Scaling mantêm a capacidade entre um mínimo e um máximo, em várias AZs, a partir de um modelo de execução.
-- O rastreamento de alvo é a política padrão. Escalonamento programado e preditivo tratam padrões conhecidos.
-- O ALB roteia na camada 7, o NLB na camada 4 com IPs estáticos, e o GWLB insere appliances.
-- Use verificações de integridade do ELB, aquecimento e dreno de conexões.
-- Escolha métricas de escalonamento que reflitam o gargalo real.
+```oca-walkthrough
+{
+  "id": "saa-l-2-1d-sale-capacity",
+  "mode": "flow",
+  "platform": "Amazon EC2 Auto Scaling",
+  "title": "Chegue ao horário de venda com destinos prontos",
+  "caption": "Linha do tempo simulada usando os guias de escalonamento agendado e target tracking do AWS Auto Scaling.",
+  "trademark": "Amazon EC2 e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. A OpenCert Academy não tem vínculo com a AWS.",
+  "nodes": [
+    {"id": "schedule", "label": "Agendar", "sub": "08:30 UTC"},
+    {"id": "ready", "label": "Verificar destinos íntegros", "sub": "08:37 UTC"},
+    {"id": "sale", "label": "Início das vendas", "sub": "09:00 UTC"},
+    {"id": "drain", "label": "Drenar após a venda", "sub": "11:00 UTC"}
+  ],
+  "steps": [
+    {"label": "Aumente a capacidade planejada", "note": "A ação agendada eleva a capacidade mínima e desejada antes do pico conhecido.", "activeNodes": ["schedule"]},
+    {"label": "Verifique a prontidão de tráfego", "note": "A equipe confirma que os destinos aquecidos atendem um checkout sintético e confere a capacidade entre AZs.", "activeNodes": ["ready"]},
+    {"label": "Acompanhe a demanda real", "note": "A métrica de solicitações pode acionar escala adicional para fora até o limite configurado do grupo.", "activeNodes": ["sale"]},
+    {"label": "Restaure a linha de base com cuidado", "note": "A política de exemplo apenas escala para fora. Reduza o piso agendado e use a redução planejada após a demanda cair.", "activeNodes": ["drain"]}
+  ]
+}
+```
+
+Um destino pode passar na verificação de integridade antes de concluir todas as tarefas de inicialização. Meça o tempo desde a inicialização até desempenho estável e defina o default instance warmup de acordo. Períodos de carência e aquecimento tratam preocupações diferentes. O período de carência protege uma nova instância contra substituição prematura ao entrar em serviço. O aquecimento afeta como o escalonamento dinâmico incorpora novas instâncias e pode evitar redução prematura. Confirme que os destinos ficam íntegros e que o checkout respeita o orçamento de latência durante a transição.
+
+Ao fim do pico, verifique se o plano de scale-in preserva o trabalho ativo. Um atraso de cancelamento de registro no grupo de destino dá tempo para o tráfego em andamento concluir. Verifique conexões longas e operações em segundo plano do servidor. Como a política de exemplo desativa o scale-in, a equipe precisa de um plano separado de redução após o evento. Reduzir o mínimo depois permite a redução, mas não força sozinho a frota atual a voltar a esse mínimo. Registre quem ou o que definirá a nova capacidade desejada e acompanhe as verificações pós-venda.
+
+No registro do ensaio, inclua a capacidade desejada solicitada, a contagem de destinos íntegros registrados e o resultado de uma transação concluída de ingresso. Essas observações distinguem inicialização atrasada de destino com falha e de serviço posterior de estoque saturado. Capture-as nos mesmos carimbos de data e hora durante o scale-out e após a redução planejada. Altere uma configuração por vez para que a próxima execução mostre se houve melhora na prontidão ou na resposta ao cliente.
+
+:::exam-lens Escolha sinal de escalonamento, modelo de tempo e protocolo
+Um agendamento prepara um evento conhecido. Target tracking ajusta à demanda observada por unidade de capacidade. Escolha ALB para roteamento HTTP e NLB para o requisito TCP com endereços estáticos indicado. Verifique destinos utilizáveis, capacidade sobrevivente entre AZs e uma solicitação de cliente concluída antes de decidir que o projeto resolveu o incidente.
+:::

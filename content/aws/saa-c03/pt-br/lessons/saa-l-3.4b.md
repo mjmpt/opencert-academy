@@ -1,100 +1,108 @@
 ---
 id: saa-l-3.4b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.4]
 lang: pt-br
-title: "Rede de borda e híbrida: CloudFront, Global Accelerator, escolha de balanceador de carga, VPN e Direct Connect"
-summary: "Escolha serviços de borda, balanceadores de carga e conectividade híbrida para reduzir a latência e escalar o acesso à rede."
+title: "Rede de borda e híbrida: CloudFront, Global Accelerator, load balancers, VPN e Direct Connect"
+summary: "Escolha caminhos de rede de borda e híbridos separados e verifique tráfego, prontidão e failover em cada um."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+    title: "What is Amazon CloudFront?"
+    checked: 2026-12-23
+    expect: ["edge location", "origin"]
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+    title: "What is AWS Global Accelerator?"
+    checked: 2026-12-23
+    expect: ["static ip", "anycast"]
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-traffic-dial.html
+    title: "Use traffic dials to adjust traffic flow to Regions"
+    checked: 2026-12-23
+    expect: ["traffic dial", "new connections"]
+  - url: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html
+    title: "Tunnel options for AWS Site-to-Site VPN"
+    checked: 2026-12-23
+    expect: ["1.25 gbps", "5 gbps", "transit gateway"]
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html
+    title: "AWS Direct Connect Resiliency Toolkit"
+    checked: 2026-12-23
+    expect: ["maximum resiliency", "failover test"]
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/monitoring-cloudwatch.html
+    title: "Monitor AWS Direct Connect with CloudWatch"
+    checked: 2026-12-23
+    expect: ["connectionstate", "connectionbpsingress"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/directconnect/describe-connections.html
+    title: "AWS CLI reference: directconnect describe-connections"
+    checked: 2026-12-23
+    expect: ["connectionstate", "bandwidth"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+    title: "AWS PrivateLink concepts"
+    checked: 2026-12-23
+    expect: ["endpoint network interfaces", "endpoint policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Três caminhos de tráfego têm três prazos diferentes
+Um fornecedor de peças publica seu catálogo na web para clientes do mundo todo, oferece uma integração TCP usada por distribuidores e envia cinco terabytes decimais de registros de estoque para a AWS todos os dias. Os clientes precisam baixar imagens com rapidez. Os distribuidores mantêm endereços de entrada fixos em allowlists e querem reconectar se uma Região falhar. A equipe do armazém precisa que os dados cheguem antes da janela de processamento da manhã, mesmo durante um incidente de conectividade.
+:::
 
-Um estúdio de jogos multiplayer hospeda servidores em Frankfurt e na Virgínia. Jogadores na Ásia veem 250 ms de latência e perda de pacotes esporádica pela internet pública. O site de marketing do estúdio mistura conteúdo estático e dinâmico e é servido de uma única Região. O escritório do estúdio também precisa de uma conexão privada, estável e rápida com as VPCs na AWS, para os artefatos de build de vários terabytes por dia. Você deve escolher as opções certas de borda, de balanceamento de carga e de conectividade híbrida.
+## Escolha o serviço de borda pelo protocolo e pelo ponto de entrada
 
-## O que você precisa saber
-
-### Amazon CloudFront
-
-O CloudFront é uma rede de entrega de conteúdo com centenas de pontos de borda. Ele armazena em cache conteúdo HTTP e HTTPS e também acelera requisições dinâmicas, encerrando a conexão do visualizador perto dele e usando a rede da AWS até a origem. Use-o para sites, APIs, streaming de vídeo, downloads de software e conteúdo estático no S3. Recursos: políticas de cache e de requisição de origem, TTLs, invalidações, URLs e cookies assinados, criptografia em nível de campo, grupos de origem para failover, suporte a WebSocket, Lambda@Edge e CloudFront Functions, integração com WAF e Shield, e controle de acesso à origem para o S3. É uma boa resposta para latência HTTP e para reduzir a carga nas origens.
-
-### AWS Global Accelerator
-
-O Global Accelerator oferece dois endereços IP **anycast** estáticos que ficam na frente da sua aplicação. O tráfego entra na rede global da AWS no ponto de borda mais próximo e viaja pelo backbone até o endpoint saudável: ALB, NLB, instâncias EC2 ou Elastic IPs em uma ou mais Regiões. Ele suporta TCP e UDP, então se encaixa em jogos, VoIP e IoT. As verificações de integridade e os **controles de tráfego** (traffic dials) deslocam o tráfego entre Regiões em segundos, sem os atrasos de cache do DNS. Ele melhora o desempenho e o failover rápido para cargas não HTTP e para HTTP que precisa de IPs estáticos.
-
-| Necessidade | CloudFront | Global Accelerator |
+| Requisito | Opção | Verificação |
 |---|---|---|
-| Armazenar em cache conteúdo HTTP estático e dinâmico | Sim | Sem cache |
-| Protocolos | HTTP, HTTPS, WebSocket | TCP, UDP |
-| IPs anycast estáticos | Não (nomes DNS) | Sim, dois |
-| Failover regional rápido sem TTL do DNS | Grupos de origem | Sim, integrado |
-| Uso típico | Sites, mídia, APIs | Jogos, VoIP, cargas não HTTP, listas de IPs permitidos estáticos |
+| Entregar objetos HTTP reutilizáveis perto dos visualizadores | Amazon CloudFront | Comportamento de cache, solicitações à origem e tempo de resposta do cliente |
+| Apresentar endereços IP globais fixos para aplicativos compatíveis | AWS Global Accelerator | Endereços de entrada, prontidão do endpoint e nova conexão bem-sucedida após failover |
+| Rotejar solicitações HTTP por hostname ou caminho dentro de uma Região | Application Load Balancer | Regra do listener e estado dos targets para cada caminho |
+| Levar um fluxo TCP a um target regional com requisito de endereço fixo | Network Load Balancer | Protocolo do listener, endereços e conexão real do cliente |
+| Expor um serviço privado a outra VPC | Um endpoint AWS PrivateLink adequado | Resolução DNS, endpoint policy quando compatível e solicitações de serviço permitidas |
 
-### Escolhendo o balanceador de carga
+O CloudFront armazena em cache respostas HTTP elegíveis perto dos visualizadores. Uma imagem de produto cuja URL inclui uma versão pode usar um tempo de cache maior. Uma resposta de status de pedido com sessão iniciada precisa de comportamento e autorização apropriados. Meça os cache hits e a carga na origem separadamente. A baixa latência de um objeto em cache não indica o desempenho de uma solicitação sem cache. Use um ALB atrás da borda quando o aplicativo precisar de roteamento HTTP para vários target groups.
 
-Para o backend do site de marketing, um ALB com roteamento por caminho é o correto. Para o tráfego UDP e TCP dos servidores de jogo com IPs estáticos, use um NLB, opcionalmente atrás do Global Accelerator. O Gateway Load Balancer se encaixa em appliances de inspeção. Coloque os balanceadores em sub-redes públicas para o tráfego voltado à internet e em sub-redes privadas para o uso interno. Ative várias AZs, o balanceamento entre zonas quando for adequado e a terminação TLS com certificados do ACM. Use grupos de destino ponderados para releases blue/green e canário.
+Um accelerator padrão do Global Accelerator oferece endereços de entrada anycast estáticos. A rede da AWS encaminha o tráfego relevante para um endpoint regional conforme a integridade, a localização do cliente e a configuração do accelerator. Isso pode atender ao requisito dos distribuidores de usar endereços globais fixos com TCP. O serviço não fornece um cache de respostas HTTP. Teste os dois endereços estáticos e uma nova conexão do cliente em uma rede representativa de distribuidores. Um cliente com uma conexão TCP longa ainda pode precisar se reconectar depois que um endpoint fica indisponível. Inclua esse comportamento na medição do tempo.
 
-### AWS Site-to-Site VPN
+Um traffic dial controla a porcentagem do tráfego que já seria encaminhado para um endpoint group regional. Não é uma porcentagem de todas as solicitações recebidas pelo accelerator. Quando a equipe altera o controle, a configuração vale para novas conexões; as existentes não são encerradas para migrar o tráfego. Em um sandbox, compare o destino de uma nova conexão com o de uma conexão já estabelecida que continua ativa. Confirme se a integridade do endpoint e o caminho do aplicativo são compatíveis. Alterar o traffic dial não corrige um endpoint que não implementa o protocolo de aplicativo necessário.
 
-A AWS Site-to-Site VPN cria túneis IPsec pela internet entre a sua rede e um gateway privado virtual ou um Transit Gateway. Cada conexão tem dois túneis em AZs diferentes, para redundância. É rápida de configurar e tem custo baixo. A taxa de transferência é limitada por túnel (um túnel padrão de até cerca de 1,25 Gbps), e a qualidade depende da internet. Com um Transit Gateway, o **roteamento multicaminho de custo igual (ECMP)** pode agregar vários túneis para mais largura de banda. O roteamento usa BGP (dinâmico) ou rotas estáticas. A **VPN acelerada** envia o túnel pelos pontos de borda do Global Accelerator, para melhor desempenho. A **AWS Client VPN** é uma VPN gerenciada para usuários individuais. Em conexões via Transit Gateway ou AWS Cloud WAN, um Large Bandwidth Tunnel compatível oferece até 5 Gbps. Meça a vazão efetiva do enlace.
+## Dimensione o link híbrido pela vazão utilizável
 
-### AWS Direct Connect
+Com cinco terabytes decimais por dia, o tráfego médio de rede apenas para o payload é de cerca de 463 megabits por segundo quando distribuído por 24 horas. Se as transferências só puderem ocorrer em uma janela de seis horas, a média será de cerca de 1,85 gigabits por segundo antes do overhead. Esse segundo valor é o mínimo relevante para o prazo do armazém. Observe o disco de origem, o overhead do protocolo e as tentativas repetidas. O link também atende a outros aplicativos que podem consumir parte da largura de banda durante a mesma janela. Reserve capacidade para recuperar transferências após interrupções e teste a capacidade de backup com o conjunto de dados real.
 
-O Direct Connect oferece uma conexão de rede privada dedicada entre o seu site (ou um local de parceiro) e a AWS, com latência e largura de banda consistentes: conexões dedicadas de 1, 10 ou 100 Gbps (e mais, onde oferecido), e conexões hospedadas por parceiros em velocidades menores. Ele usa interfaces virtuais:
+A AWS Site-to-Site VPN pode ser um caminho primário ou de backup, conforme os requisitos de latência e capacidade. Cada conexão inclui dois túneis. Teste cada túnel individualmente e verifique se há equipamentos e conectividade independentes quando for necessário sobreviver à falha de um dispositivo local. O [guia de túneis da AWS VPN](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html) documenta até 1,25 Gbps para um túnel padrão e até 5 Gbps para um Large Bandwidth Tunnel elegível conectado ao Transit Gateway ou Cloud WAN. Os máximos publicados podem diferir da taxa de transferência utilizável. A topologia do anexo, a largura de banda disponível e a política de roteamento determinam qual desenho de backup atende à janela de seis horas.
 
-- **VIF privada**: para uma VPC, por meio de um gateway privado virtual ou de um gateway do Direct Connect.
-- **VIF de trânsito**: para Transit Gateways, por meio de um gateway do Direct Connect.
-- **VIF pública**: para serviços públicos da AWS, como o S3, com IPs públicos.
+O AWS Direct Connect oferece conectividade dedicada cuja capacidade pode ser escolhida para a carga de trabalho. Use o [Resiliency Toolkit](https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html) para comparar modelos de redundância e ensaiar o failover. Dois circuitos com local, dispositivo ou provedor compartilhado ainda podem falhar juntos. Inspecione o caminho físico, a virtual interface e o estado de roteamento; depois teste a rota redundante a partir de um cliente do armazém. Ao substituir uma VPN pela internet por Direct Connect como caminho normal de dados, verifique separadamente os requisitos de proteção do tráfego da organização.
 
-Um **gateway do Direct Connect** conecta VPCs em várias Regiões. O Direct Connect **não é criptografado por padrão**. Para criptografia, execute uma VPN sobre ele ou use MACsec em conexões dedicadas compatíveis. Para resiliência, a AWS recomenda conexões redundantes em locais separados, e uma VPN como backup. O prazo para uma nova conexão pode ser de semanas.
+## Inspecione os metadados da conexão durante a janela de mudança
 
-| Opção | Tempo de configuração | Largura de banda | Consistência | Criptografia |
-|---|---|---|---|---|
-| Site-to-Site VPN | Minutos a horas | Até 1,25 Gbps por túnel padrão ou 5 Gbps por Large Bandwidth Tunnel compatível | Variável (internet) | IPsec |
-| Direct Connect | Semanas | 1 a 100 Gbps por conexão | Consistente | Opcional (MACsec ou VPN) |
-| VPN sobre Direct Connect | Semanas | Limites por túnel | Consistente | IPsec |
-
-### AWS PrivateLink e endpoints
-
-O PrivateLink dá acesso privado a serviços da AWS, aos seus próprios serviços e a SaaS a partir de uma VPC, por meio de endpoints de interface, com o tráfego fora da internet e sem mudanças nas tabelas de rotas além do próprio endpoint. Combine um NLB (ou GWLB) como front-end do serviço na VPC do provedor.
-
-## Como funciona na prática
-
-Para o estúdio de jogos:
-
-1. Crie um Global Accelerator com dois listeners (UDP 7777 e TCP 443), grupos de endpoints em Frankfurt e na Virgínia apontando para NLBs, e um controle de tráfego de 100% em cada um. Os jogadores usam os dois IPs estáticos.
-2. Coloque o CloudFront na frente do site de marketing, com uma origem S3 para os recursos estáticos e uma origem ALB para as páginas dinâmicas. Adicione uma ACL web do WAF.
-3. Para o escritório, encomende uma conexão dedicada de 10 Gbps do Direct Connect em um local próximo, com uma VIF de trânsito para um gateway do Direct Connect associado ao Transit Gateway.
-4. Crie uma VPN Site-to-Site para o mesmo Transit Gateway, como caminho de backup, com BGP, e use uma preferência local maior no caminho do Direct Connect.
-5. Monitore o `ConnectionState` e o estado dos túneis no CloudWatch.
+A referência da [AWS CLI describe-connections](https://docs.aws.amazon.com/cli/latest/reference/directconnect/describe-connections.html) documenta o estado da conexão, a largura de banda da porta e o local retornados para cada conexão. Esta versão somente leitura seleciona uma conexão de sandbox. Substitua o ID ilustrativo e use a Região proprietária.
 
 ```bash
-aws globalaccelerator create-accelerator --name game-accel --ip-address-type IPV4 --enabled
-aws ec2 create-vpn-connection --type ipsec.1 --customer-gateway-id cgw-0abc --transit-gateway-id tgw-0abc
+aws directconnect describe-connections --region eu-west-1 \
+  --connection-id dxcon-01234567 \
+  --query 'connections[].{Id:connectionId,State:connectionState,PortBandwidth:bandwidth,Location:location}' \
+  --output json
 ```
 
-Estimativa de transferência: 5 TB por dia são 40 x 10^12 bits, divididos por 86.400 segundos, cerca de 460 Mbps sustentados. Um único enlace de 1 Gbps do Direct Connect basta em média, mas deixa pouca folga, então use 10 Gbps.
+Esta projeção simulada mostra o estado da conexão e a largura de banda nominal da porta. O local é um código ilustrativo. O resultado não informa a largura de banda utilizável para a transferência do armazém nem o estado de uma virtual interface.
 
-## Armadilhas comuns
+```json
+[
+  {"Id":"dxcon-01234567","State":"available","PortBandwidth":"10Gbps","Location":"example-dx-site"}
+]
+```
 
-- **Usar o CloudFront para tráfego UDP de jogos.** Ele trata HTTP e HTTPS. Use o Global Accelerator e o NLB.
-- **Supor que o Direct Connect é criptografado.** Adicione MACsec ou uma VPN, se for exigido.
-- **Um único enlace do Direct Connect.** Construa redundância em locais separados, com uma VPN de backup.
-- **Depender do failover por DNS para trocas rápidas.** Os resolvedores guardam em cache. O Global Accelerator desloca sem esperar.
-- **Usar VPN para throughput constante de vários gigabits.** Use o Direct Connect ou, no melhor caso, ECMP sobre vários túneis.
-- **Esquecer a preferência de rotas BGP.** Os dois caminhos anunciam os mesmos prefixos, então o tráfego pode seguir o caminho errado.
+Compare os dois circuitos antes de um ensaio de failover aprovado. Para o caminho físico, a métrica `ConnectionState` do CloudWatch vale um quando a conexão está ativa e zero quando está inativa. Verifique a integridade da virtual interface e as rotas BGP que o roteador local envia e recebe para o destino na AWS. Em seguida, transfira um conjunto conhecido de registros do armazém e meça a quantidade de bytes, o tempo decorrido e a conclusão verificada. Repita a mesma transferência no caminho redundante ou meça uma amostra representativa para estimar o tempo de recuperação. Registre a rota selecionada e quando o aplicativo volta a funcionar.
 
-## Foco do exame
+Suponha que a rota de backup fique utilizável depois de dois minutos, mas sustente apenas 700 megabits por segundo. A essa taxa, seriam necessárias mais de quinze horas para mover todo o payload diário. Reconectar rapidamente atenderia a um objetivo curto de disponibilidade de rede, mas ainda perderia o prazo da manhã do armazém. Teste um fallback que mova primeiro os registros críticos e envie o restante quando houver capacidade. Registre o tempo de conclusão verificado de cada grupo separadamente no plano de continuidade.
 
-- Escolha entre CloudFront e Global Accelerator pelo protocolo, pelo cache e pela necessidade de IPs estáticos.
-- Selecione o balanceador de carga certo para roteamento na camada 7, na camada 4 e para IPs estáticos.
-- Escolha entre VPN, Direct Connect ou os dois juntos, considerando velocidade, custo, tempo de configuração e criptografia.
-- Use o PrivateLink para acesso privado a serviços.
-- Projete para escala conforme os usuários e a largura de banda crescem.
+## Use acesso privado ao serviço quando o roteamento amplo for desnecessário
 
-## Resumo
+Se uma carga de trabalho em outra VPC precisar somente do serviço de validação de distribuidores, um interface endpoint apoiado por uma configuração apropriada do PrivateLink pode dar acesso sem abrir conectividade entre VPCs inteiras. Provisione as interfaces de rede do endpoint nas sub-redes necessárias e verifique os nomes DNS que o aplicativo resolve em cada rede. Confira quem pode usar o endpoint e como o serviço identifica os chamadores permitidos. Uma resposta bem-sucedida pelo endpoint privado deve ser distinguível de uma resposta roteada por uma conexão mais ampla, como um anexo do Transit Gateway.
 
-- O CloudFront armazena em cache e acelera conteúdo HTTP a partir dos pontos de borda.
-- O Global Accelerator oferece IPs anycast estáticos e failover rápido para TCP e UDP.
-- ALB para a camada 7, NLB para a camada 4 e IPs estáticos, GWLB para appliances.
-- A VPN Site-to-Site é rápida e criptografada. O Direct Connect é privado e consistente, mas não é criptografado por padrão.
-- Combine o Direct Connect com uma VPN para backup ou criptografia.
-- O PrivateLink expõe serviços de forma privada, sem conectividade em toda a rede.
+Os caminhos de borda e de armazém podem falhar de forma independente. Simule a indisponibilidade de um endpoint, verifique se uma nova conexão do distribuidor chega à Região de recuperação e compare o tempo com o requisito do parceiro. No ensaio híbrido, teste o transporte de backup com o volume de tráfego esperado. Encerre o chamado registrando o comportamento observado do aplicativo e medições separadas para roteamento, reconexão e tempo de transferência.
+
+:::exam-lens Relacione o gargalo ao caminho
+O CloudFront armazena conteúdo HTTP em cache. O Global Accelerator fornece pontos de entrada estáticos e encaminha novas conexões para endpoints regionais. Site-to-Site VPN e Direct Connect conectam redes, enquanto PrivateLink dá acesso a um serviço selecionado. Verifique a vazão real e a diversidade dos caminhos antes de depender de um link de backup para cumprir um prazo.
+:::

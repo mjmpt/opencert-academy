@@ -1,111 +1,110 @@
 ---
 id: saa-l-3.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.2]
 lang: ko
-title: "고성능 컴퓨팅: EC2 인스턴스 유형, 배치 그룹 및 탄력적 확장"
-summary: "워크로드에 적합한 EC2 인스턴스 패밀리, 크기 및 기능을 선택하고, Auto Scaling으로 탄력적인 컴퓨팅을 설계합니다."
+title: "고성능 컴퓨팅: EC2 인스턴스 유형, 배치 그룹 및 탄력적 크기 조정"
+summary: "제한 리소스를 식별하고 EC2 인스턴스 유형을 비교하며 실측 성능에 따라 배치와 크기 조정을 검증합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html
+    title: "Amazon EC2 instance types"
+    checked: 2026-12-23
+    expect: ["compute optimized", "memory optimized"]
+  - url: https://aws.amazon.com/ec2/instance-types/r7i/
+    title: "Amazon EC2 R7i instances"
+    checked: 2026-12-23
+    expect: ["r7i.8xlarge", "r7i.24xlarge"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html
+    title: "AWS CLI reference: ec2 describe-instance-types"
+    checked: 2026-12-23
+    expect: ["--instance-types", "sizeinmib"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html
+    title: "Placement strategies for EC2 placement groups"
+    checked: 2026-12-23
+    expect: ["seven running instances", "high-bisection"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html
+    title: "Elastic Fabric Adapter for AI/ML and HPC workloads"
+    checked: 2026-12-23
+    expect: ["os-bypass", "availability zone"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html
+    title: "Key concepts for burstable performance instances"
+    checked: 2026-12-23
+    expect: ["cpucreditbalance", "baseline utilization"]
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ec2-recommendations.html
+    title: "Viewing EC2 instance recommendations"
+    checked: 2026-12-23
+    expect: ["under-provisioned", "memory"]
+  - url: https://aws.amazon.com/ec2/instance-types/inf2/
+    title: "Amazon EC2 Inf2 instances"
+    checked: 2026-12-23
+    expect: ["inferentia2", "text summarization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief 세 팀이 서로 다른 EC2 병목을 보고합니다
+한 연구소가 세 작업에 같은 범용 패밀리를 씁니다. 인메모리 비교는 피크 시 600 GiB를 쓰고, 64노드 시뮬레이션은 데이터 교환에 많은 시간을 보내며, 상태 포털은 밤에는 한산하고 업무 시간에 버스트가 발생합니다. 용량 티켓은 각 워크로드의 후보 인스턴스와 반복 가능한 비교를 요청합니다.
+:::
 
-한 유전체학 연구소는 EC2에서 세 가지 작업을 실행합니다. 600 GB 데이터 세트를 메모리에 올려 분석하는 메모리 집약적 작업, 끊임없이 메시지를 주고받는 64개 노드 간의 밀결합(tightly coupled) 시뮬레이션, 그리고 업무 시간에만 트래픽이 몰리는 웹 포털입니다. 현재 각 작업이 모두 동일한 범용 인스턴스 유형에서 실행되고 있으며, 시뮬레이션은 노드 간 네트워크 지연 시간 때문에 느립니다. 각 작업에 적합한 인스턴스 유형과 기능을 선택해야 합니다.
+## 대표 실행으로 병목을 분류하십시오
 
-## 알아야 할 핵심 내용
+메모리 바운드 분석에서는 피크 메모리, 스왑 및 실행 시간을 추적하고 OS·병렬 프로세스·성장 여유를 두십시오. vCPU만 늘려서는 데이터가 들어간다는 보장이 없습니다. 시뮬레이션은 계산 시간과 통신 대기 시간을 분리해 측정하십시오.
 
-### EC2 인스턴스 패밀리
+포털은 버스트 중 p95 응답 지연과 요청률을 측정하고 일시적 고CPU와 CPU 크레딧을 소진할 수 있는 지속 부하를 비교하십시오. DB 재연결이나 다운스트림 API 대기가 원인이라면 웹 플릿 확장은 압박만 키웁니다.
 
-인스턴스 유형 이름은 패밀리, 세대, 속성 및 크기를 나타냅니다. 예를 들어 `m7g.xlarge`는 패밀리 `m`, 7세대, 속성 `g`(Graviton 프로세서), 크기 `xlarge`를 뜻합니다. 패밀리는 목적에 따라 분류됩니다.
-
-| 범주 | 패밀리(예시) | 강점 | 용도 |
-|---|---|---|---|
-| 범용 | M, T | CPU, 메모리, 네트워크의 균형. T 패밀리는 CPU 크레딧으로 버스트 지원 | 웹 서버, 소규모 데이터베이스, 개발 및 테스트 |
-| 컴퓨팅 최적화 | C | 메모리 대비 높은 CPU 성능 | 배치 처리, 미디어 인코딩, 과학 모델링, 게임 서버 |
-| 메모리 최적화 | R, X, z | vCPU 대비 대용량 메모리 | 인메모리 데이터베이스 및 캐시, 대규모 분석 |
-| 스토리지 최적화 | I, D, H | 빠른 로컬 NVMe 또는 대용량 HDD, 높은 IOPS | NoSQL, 데이터 웨어하우징, 분산 파일 시스템 |
-| 가속 컴퓨팅 | P, G, Inf, Trn, F | GPU, AWS Inferentia 및 Trainium, FPGA | 기계 학습 학습 및 추론, 그래픽 처리 |
-| 고성능 컴퓨팅 | Hpc | 밀결합 HPC에 최적화 | 시뮬레이션, CFD |
-
-프로세서 옵션에는 Intel, AMD 및 **AWS Graviton**(Arm)이 있으며, Graviton은 Arm을 지원하는 Linux 워크로드에서 더 나은 가격 대비 성능을 제공하는 경우가 많습니다. 문자 접미사는 기능을 나타냅니다. `a`는 AMD, `g`는 Graviton, `i`는 Intel, `d`는 로컬 디스크, `n`은 향상된 네트워킹, `e`는 추가 메모리 또는 스토리지입니다.
-
-**Nitro System**은 가상화를 전용 하드웨어로 오프로드하여 베어메탈에 가까운 성능, 향상된 네트워킹 및 EBS 최적화를 제공합니다. **향상된 네트워킹**(ENA)과 **Elastic Fabric Adapter(EFA)**는 높은 처리량과 짧은 지연 시간을 제공하며, EFA는 MPI 및 기계 학습을 위한 OS 바이패스를 지원합니다.
-
-### 버스트 가능 인스턴스
-
-T 패밀리 인스턴스는 유휴 상태일 때 CPU 크레딧을 적립하고 부하가 걸릴 때 사용합니다. 웹 포털처럼 평균 부하는 낮지만 일시적으로 트래픽이 튀는 워크로드에 적합합니다. 크레딧이 소진되면 성능이 기준선(baseline)으로 떨어집니다(또는 무제한 모드에서는 초과 사용분에 대해 요금이 부과됩니다). 지속적으로 바쁜 워크로드에는 대신 M 또는 C 패밀리를 사용해야 합니다.
-
-### 배치 그룹
-
-배치 그룹(Placement groups)은 인스턴스가 하드웨어에서 실행되는 위치에 영향을 줍니다.
-
-| 전략 | 효과 | 용도 |
+| 실측 병목 | 평가할 카테고리 | 결정 전 확인 사항 |
 |---|---|---|
-| 클러스터(Cluster) | 인스턴스를 단일 AZ 내에 가깝게 배치, 저지연 고처리량 네트워킹 | 밀결합 HPC, 시뮬레이션 |
-| 분산(Spread) | 각 인스턴스를 서로 다른 하드웨어에 배치, 그룹당 AZ별 최대 7개 | 함께 장애가 발생해서는 안 되는 소수의 핵심 인스턴스 |
-| 파티션(Partition) | 별도의 하드웨어 랙을 사용하는 파티션 단위로 인스턴스 그룹 배치 | Hadoop, Cassandra, Kafka 같은 대규모 분산 스토어 |
+| CPU 집약적 인코딩 또는 분석 | 컴퓨팅 최적화(C 패밀리) | 동일 입력 실행 시간 및 가용 vCPU |
+| 대규모 인메모리 작업 세트 | 메모리 최적화(R 또는 X) | 상주 메모리, 스왑 및 OS 여유 |
+| 임시 고처리량 로컬 스크래치 | instance store 지원 스토리지 최적화 | 로컬 데이터 소실 시 앱 복구 |
+| GPU·가속기 기반 추론 | 가속 컴퓨팅(예: Inf2) | 모델·런타임 호환성, 처리량 및 지연 |
+| 평균 저CPU·짧은 버스트 | 버스트 성능(T 패밀리) | 크레딧 잔액, 기준선 및 초과 요금 |
+| 밀결합 병렬 시뮬레이션 | 네트워크 지원 HPC EC2 | 노드 간 통신 시간 및 배치 가용성 |
 
-64노드 시뮬레이션의 경우 단일 AZ에 EFA 지원 인스턴스를 사용하는 클러스터 배치 그룹이 가장 짧은 지연 시간을 제공합니다. 트레이드오프는 모든 노드가 하나의 AZ와 하드웨어를 공유한다는 점이므로, 재실행이 가능한 작업에 사용하십시오.
+EC2 유형은 패밀리, 세대, 속성 및 크기를 나타냅니다. x86 바이너리가 Arm 기반 AWS Graviton에서 수정 없이 돌아간다고 가정하지 말고 빌드와 벤치마크를 수행하십시오. 예를 들어 [AWS Inf2 인스턴스 페이지](https://aws.amazon.com/ec2/instance-types/inf2/)는 텍스트 요약을 포함한 추론용 AWS Inferentia2를 설명합니다.
 
-### 수요에 맞춘 리소스 매칭
+## 문서화된 인스턴스 용량을 점검하십시오
 
-추측이 아니라 측정값을 기반으로 적정 크기(right-sizing)를 산정하십시오. CloudWatch 지표(CPU, 에이전트를 통한 메모리, 네트워크), AWS Compute Optimizer 권장 사항 및 부하 테스트를 활용하십시오. 메모리 병목 작업은 vCPU를 늘려도 빨라지지 않습니다. CPU 병목 작업은 메모리 최적화 인스턴스를 써도 효과를 보지 못합니다.
-
-### 탄력적 확장
-
-앞에서 다룬 Auto Scaling 그룹은 용량을 추가하고 제거합니다. 성능을 위해서는 사용자가 체감하기 전에 포화 상태를 보여주는 지표를 선택하십시오. 평균 CPU, 대상당 요청 수, 네트워크 I/O, 또는 큐 깊이 및 지연 시간 같은 사용자 지정 지표가 있습니다. **예측 크기 조정(Predictive scaling)**은 주기적인 피크 전에 용량을 미리 준비합니다. **웜 풀(Warm pools)**은 시작 시간을 단축합니다. **혼합 인스턴스 그룹(Mixed instance groups)**은 여러 인스턴스 유형과 용량 풀에 분산하여 용량을 확보할 확률을 높입니다. AWS Auto Scaling(크기 조정 계획 기능)은 여러 리소스의 확장을 조율할 수 있으며, Application Auto Scaling은 ECS, DynamoDB 등을 처리합니다.
-
-### 기타 성능 기능
-
-- **최대 절전 모드(Hibernate)**: RAM 상태를 EBS에 저장하고 빠르게 재개하므로 시작이 느린 애플리케이션에 유용합니다.
-- 텍스트 요약 모델에는 **EC2 Inf2** 인스턴스를 테스트합니다. AWS Inferentia2 칩이 추론을 가속합니다. 초당 요청 수를 동일하게 유지하고 지연 시간을 비교합니다.
-- **전용 호스트(Dedicated Hosts) 및 전용 인스턴스(Dedicated Instances)**: 성능 목적이 아니라 라이선스 및 규정 준수 요구 사항을 충족합니다.
-- **Nitro Enclaves**: 민감한 처리를 격리합니다.
-- **용량 예약(Capacity Reservations)**: 특정 AZ에서 용량을 보장합니다.
-
-## 실무 작동 방식
-
-유전체학 연구소를 개선하는 절차는 다음과 같습니다.
-
-1. 인메모리 분석: `m6i.4xlarge`에서 `r7i.24xlarge` 인스턴스로 이동합니다. CloudWatch 에이전트로 측정한 결과 CPU는 20%인데 메모리 사용률이 95%였다면 메모리 병목을 의미합니다. 768 GiB 메모리로 600 GB 데이터세트와 필요한 여유 공간을 확보할 수 있는지 확인합니다.
-2. 시뮬레이션: 클러스터 배치 그룹을 생성하고 단일 AZ에 EFA를 갖춘 64개의 `hpc7a` 또는 `c7gn` 인스턴스를 시작합니다. 공유 데이터에는 FSx for Lustre를 사용합니다.
-3. 포털: Auto Scaling 그룹에서 `t4g.medium` 인스턴스(Graviton, 버스트 가능)를 사용하고, 07:30에 최소 용량을 높이는 예약 작업과 CPU 45% 대상 추적 정책을 설정합니다.
-4. 매달 Compute Optimizer 결과를 검토합니다.
+[AWS CLI describe-instance-types 예제 1](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html#examples)을 조정해 두 R7i 크기를 읽기 전용으로 비교합니다.
 
 ```bash
-aws ec2 create-placement-group --group-name sim-cluster --strategy cluster
-aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --count 64 \
-  --placement GroupName=sim-cluster --network-interfaces DeviceIndex=0,InterfaceType=efa,SubnetId=subnet-0abc1234
+aws ec2 describe-instance-types --region eu-west-1 \
+  --instance-types r7i.8xlarge r7i.24xlarge \
+  --query 'InstanceTypes[].{Type:InstanceType,VCPUs:VCpuInfo.DefaultVCpus,MemoryMiB:MemoryInfo.SizeInMiB}' \
+  --output json
 ```
 
-시작하기 전에 다음 명령으로 인스턴스 세부 정보를 확인하십시오.
+출력은 문서 용량을 표시합니다. [R7i 사양](https://aws.amazon.com/ec2/instance-types/r7i/)의 메모리는 GiB이므로 1,024를 곱해 CLI의 MiB와 비교합니다.
 
-```bash
-aws ec2 describe-instance-types --instance-types r7i.24xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+```json
+[
+  {"Type": "r7i.8xlarge", "VCPUs": 32, "MemoryMiB": 262144},
+  {"Type": "r7i.24xlarge", "VCPUs": 96, "MemoryMiB": 786432}
+]
 ```
 
-인스턴스 유형이나 크기 조정 정책을 변경한 후에는 이전과 동일한 부하 테스트를 사용해 결과를 측정하여 성능 향상이 실제인지 확인하십시오.
+256 GiB 옵션은 측정된 600 GiB를 수용할 수 없습니다. 768 GiB는 피크에서 168 GiB 여유를 남깁니다. 운영 동시성 스파이크, 완료당 비용, 대상 AZ 제공 여부와 할당량을 확인하십시오.
 
-## 흔한 실수
+## 통신 및 장애 경계에 맞춰 배치를 선택하십시오
 
-- **vCPU 수만 보고 선택하는 것.** 메모리, 네트워크 및 스토리지 한도가 많은 결과를 좌우합니다.
-- **꾸준한 부하를 버스트 가능 인스턴스에서 실행하는 것.** 크레딧이 금방 소진됩니다.
-- **재시도 계획 없이 클러스터 배치 그룹을 사용하는 것.** 한 AZ에서 용량 오류가 발생하면 시작이 중단됩니다. 모든 인스턴스를 함께 시작하고 대체 방안을 마련하십시오.
-- **지연 시간에 민감한 노드를 여러 AZ에 분산하는 것.** AZ 간 지연 시간과 비용이 밀결합 작업에 악영향을 미칩니다.
-- **Graviton을 간과하는 것.** 많은 Linux 워크로드가 재컴파일이나 베이스 이미지 변경만으로 더 저렴하고 빠르게 실행됩니다.
-- **메모리 지표를 수집하지 않는 것.** EC2는 기본적으로 CloudWatch에 메모리를 보고하지 않습니다. 에이전트를 설치하십시오.
+클러스터 배치 그룹은 단일 AZ의 고대역폭 네트워크 구간에 밀결합 노드를 배치합니다. Elastic Fabric Adapter(EFA)는 지원 HPC 앱에 저지연 전송을 제공합니다. 체크포인트는 AZ 밖에 보관하십시오.
 
-## 시험 핵심 포인트
+32노드 80분에서 64노드 50분으로 줄면 속도는 1.6배 개선되지만 소비는 2,560 대 3,200 노드-분입니다. EFA로 인한 통신 시간 단축은 따로 기록하십시오.
 
-- 워크로드의 병목(컴퓨팅, 메모리, 스토리지 또는 가속기)을 파악하여 인스턴스 패밀리를 선택하십시오.
-- 지연 시간, 장애 격리 또는 대규모 분산 시스템에 맞는 배치 그룹 유형을 선택하십시오.
-- HPC와 기계 학습에는 EFA와 향상된 네트워킹을 사용하십시오.
-- 버스트 가능 인스턴스가 적합한 시점을 판단하십시오.
-- 수요 패턴에 맞는 크기 조정 지표와 정책을 선택하십시오.
+분산(spread) 배치 그룹은 리전 내 랙 수준 분산에서 AZ·그룹당 실행 인스턴스 7대까지 서로 다른 랙에 둡니다. 파티션 배치 그룹은 분산 데이터 시스템용으로 파티션 간 랙을 분리합니다. AZ 전체 손실에 대비하려면 여러 AZ를 사용하십시오.
 
-## 요약
+## 피크에 대한 포털 응답을 테스트하십시오
 
-- 인스턴스 패밀리는 컴퓨팅, 메모리, 스토리지, 가속기 및 HPC 요구 사항에 맞춰 설계됩니다. Graviton은 뛰어난 가격 대비 성능을 제공합니다.
-- 버스트 가능 T 인스턴스는 평균 부하가 낮고 스파이크가 있는 작업에 적합합니다.
-- 클러스터, 분산 및 파티션 배치 그룹은 지연 시간과 장애 도메인을 제어합니다.
-- 지표와 Compute Optimizer를 사용해 적정 크기를 산정하십시오.
-- 올바른 지표를 사용하는 Auto Scaling은 수요 변화 속에서도 성능을 일정하게 유지합니다.
-- EFA와 Nitro는 HPC 및 ML에 필요한 네트워킹을 제공합니다.
+버스트 인스턴스는 기준선 초과 시 CPU 크레딧을 씁니다. Standard 모드에서는 잔액 소진 시 기준선으로 제한되고 Unlimited 모드에서는 초과 요금이 발생할 수 있습니다. 전체 수요 주기에서 크레딧과 지연을 확인하십시오.
+
+업무 시간 피크가 예측 가능하면 시작 전 예약 증설과 target tracking을 결합하십시오. AWS Compute Optimizer 권장 사항도 참고하되 계절 피크나 메모리 지표가 빠졌으면 축소를 거부하십시오.
+
+릴리스 기록에 이전·새 유형, CPU 아키텍처, 소프트웨어 버전, 이미지, 테스트 크기 및 피크 부하를 남기고 동일 쿼리로 재검증하십시오.
+
+:::exam-lens 사양, 배치 및 탄력성을 구분하십시오
+실측 병목으로 인스턴스 카테고리를 고르고, 통신·격리 제약에는 배치와 적합한 네트워크 인터페이스를, 변동 수요에는 탄력적 용량을 사용하십시오. 변경 후 대상 리전에서 같은 테스트 데이터로 검증하십시오.
+:::

@@ -1,112 +1,155 @@
 ---
 id: saa-l-4.4
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.4]
 lang: zh-hant
-title: "成本最佳化網路：NAT 閘道、VPC 端點、資料傳輸與 CloudFront"
-summary: "資料傳輸與網路服務如何推高 AWS 成本，以及如何透過 VPC 閘道端點與介面端點、NAT 閘道設計、CloudFront 快取、將流量留在單一可用區域或區域內，以及選擇合適的混合式連線來降低成本。"
+title: "成本最佳化網路：NAT gateway、VPC endpoint、資料傳輸與 CloudFront"
+summary: "追蹤計費資料路徑、選擇 endpoint 與 egress 設計，並在保留服務所需可用性的同時驗證節省。"
+origin: ai-draft
+sources:
+  - url: https://aws.amazon.com/vpc/pricing/
+    title: "Amazon VPC pricing"
+    checked: 2026-12-23
+    expect: ["regional nat gateway pricing", "data processing"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+    title: "Regional NAT gateways for automatic multi-AZ expansion"
+    checked: 2026-12-23
+    expect: ["regional nat gateway", "automatic mode"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
+    title: "Gateway endpoints"
+    checked: 2026-12-23
+    expect: ["no additional charge", "dynamodb"]
+  - url: https://aws.amazon.com/privatelink/pricing/
+    title: "AWS PrivateLink pricing"
+    checked: 2026-12-23
+    expect: ["interface endpoint pricing", "data processing"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html
+    title: "AWS CLI reference: describe-vpc-endpoints"
+    checked: 2026-12-23
+    expect: ["vpcendpointtype", "routetableids"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html
+    title: "AWS CLI reference: ec2 describe-route-tables"
+    checked: 2026-12-23
+    expect: ["destinationprefixlistid", "natgatewayid", "state"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html
+    title: "Gateway endpoints for Amazon S3"
+    checked: 2026-12-23
+    expect: ["route tables", "prefix list", "gateway endpoint"]
+  - url: https://aws.amazon.com/cloudfront/pricing/
+    title: "Amazon CloudFront pricing"
+    checked: 2026-12-23
+    expect: ["pay-as-you-go", "flat-rate"]
+  - url: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html
+    title: "Analyzing costs with AWS Cost Explorer"
+    checked: 2026-12-23
+    expect: ["cost explorer", "usage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 內部資料移動出現在網路帳單上
+一家出版商在三個 AZ 執行轉碼工作程序。工作程序大多從同一 Region 的 S3 讀取影片輸入，並將結果送往第三方服務。網路報告出現 NAT 處理費與跨 AZ 資料傳輸費。變更單要求移除不必要的轉送、AZ 故障期間仍維持對外流量，並驗證變更確實降低已計費用量。
+:::
 
-一家資料分析公司在帳單上看到一筆名為「EC2-Other」的龐大項目。Cost Explorer 顯示其中大部分是 NAT 閘道資料處理費與資料傳輸費。三個可用區域中的私有子網路每天透過 NAT 閘道向 S3 傳送數 TB 的資料、一個可用區域中的伺服器與另一個可用區域中的資料庫頻繁通訊，而客戶則直接從單一區域的 S3 儲存貯體下載報表。架構師必須在不將私有執行個體暴露於網際網路的前提下降低網路費用。
+## 改變拓撲前先追蹤位元組
 
-## 核心知識
+找出流量來源、目的地與下一個 hop。同一批位元組可能同時產生網路服務處理費與跨邊界傳輸費。例如，私有工作程序透過 NAT gateway 上傳到 S3，即使一般同 Region 傳輸不收費，仍可能產生 NAT 處理費。若流量跨 AZ 到達 zonal NAT，還可能產生另一筆費用。以 tag 標記資源，並依服務、Region、用量類型與時間拆解 Cost Explorer 資料。將帳務情況與流量觀察及複製工作位元組數比較，因為輸入檔變大或批次重播可能看起來像拓撲回歸。
 
-### 網路費用的去向
-
-- **傳送至網際網路的資料傳輸（Data transfer out）**依 GB 分級計費。
-- **跨可用區域資料傳輸（Inter-AZ data transfer）**在許多服務中會對同區域內的雙向流量計費。
-- **跨區域傳輸（Inter-Region transfer）**在資料跨越區域時會計費。
-- **NAT 閘道**針對每個閘道收取每小時費用，加上針對所有通過它的流量收取**每 GB 資料處理費**。
-- **介面 VPC 端點**（PrivateLink）依每個可用區域每小時加上每 GB 計費。
-- **VPN** 與 **Direct Connect** 具有連接埠或連線費用加上資料傳輸費用。
-- 從網際網路傳送**進入** AWS 的資料傳輸通常免費。
-
-### 削減成本的方法
-
-**Amazon S3** 與 **DynamoDB** 的**閘道 VPC 端點（Gateway VPC endpoints）**會將流量從私有子網路直接路由至這些服務，不經過 NAT 閘道，且**沒有額外費用**。對於資料密集型私有工作負載而言，這往往是單筆最大的省錢項目。
-
-**介面端點（Interface endpoints）**可私密存取許多其他 AWS 服務。它們需要付費，但在高流量下可能比 NAT 處理更便宜，且能提升安全性。
-
-**NAT 閘道設計**：每個可用區域配置一個 NAT 閘道可避免跨可用區域費用並提供可用區域韌性；將所有可用區域的流量送往單一 NAT 閘道雖可節省每小時費用，但會增加跨可用區域費用並造成單點故障。請依據流量規模與可用性需求選擇。
-
-**讓流量保持在地化**：在可用性設計允許的情況下，將頻繁通訊的元件置於同一個可用區域中、使用感知可用區域的負載平衡，並避免在熱門路徑上進行跨區域呼叫。
-
-**Amazon CloudFront** 會在靠近使用者的邊緣節點快取內容。從 AWS 來源端傳送至 CloudFront 的資料傳輸不計費，且 CloudFront 的傳出資料傳輸定價通常低於直接從 S3 或 EC2 提供服務，同時快取還能減輕來源端負載。**CloudFront 價格等級（price classes）**可限制使用的邊緣節點範圍以降低成本。
-
-**壓縮**與高效率格式可減少傳輸的位元組數。**S3 Transfer Acceleration** 可加速上傳，但會增加成本；請僅在需要時使用。
-
-**混合式連線**：Site-to-Site VPN 啟用成本低；對於大型且穩定的資料量，**Direct Connect** 具有較低的每 GB 傳出資料傳輸定價以及穩定的效能。
-
-### 比較
-
-| 路徑 | 成本行為 | 更便宜的替代方案 |
+| 流量 | 可評估選項 | 成本或可用性考量 |
 |---|---|---|
-| 私有 EC2 透過 NAT 閘道存取 S3 | NAT 每小時費用 + 每 GB 處理費 | S3 閘道端點（無額外費用） |
-| 私有 EC2 透過 NAT 存取其他 AWS API | NAT 每 GB 處理費 | 高流量時改用介面端點 |
-| 位於 AZ-a 的應用程式存取位於 AZ-b 的資料庫 | 雙向跨可用區域每 GB 計費 | 可行時將讀取流量置於相同可用區域 |
-| 使用者直接從 S3 下載 | 網際網路傳出資料傳輸費 | 在 S3 前端加上 CloudFront |
-| 透過 VPN 進行大型穩定的內部部署傳輸 | 網際網路傳輸費率 | Direct Connect |
+| EC2 工作程序到 Region 內支援的 S3 或 DynamoDB endpoint | VPC gateway endpoint | 讓符合條件的服務流量不經 NAT 處理，且 gateway endpoint 不另收費 |
+| 私下存取另一個受支援 AWS 服務 | Interface VPC endpoint | 檢查每個 AZ 的 endpoint 使用時數、處理位元組數與資料傳輸費 |
+| IPv4 對外流量到合作夥伴公有服務 | 合適的 NAT gateway 或既有核准 egress | 驗證 NAT 使用時數、處理費、傳輸費與備援 |
+| 發布公有且可重複使用的資產 | 搭配合適 cache policy 的 CloudFront | 比較請求與傳輸用量、快取行為及適用方案 |
+| 內部部署與 AWS 間的大量流量 | Direct Connect、VPN 或其他合適傳輸選項 | 比較連線成本、傳輸量、備援容量與交付期限 |
 
-### 找出費用來源
+S3 gateway endpoint 路由會套用到與它關聯的 route table。AWS 管理的 prefix list 路由可處理支援 Region 的服務流量。其他目的地仍可使用既有路由。檢查 endpoint policy 與 bucket 權限，確認轉碼工作程序需要的操作獲准。Gateway endpoint 適用於支援的 VPC 來源。如果需求包含從內部部署網路存取，或經由不支援 gateway endpoint 的其他連線路徑存取，請評估其他 endpoint 類型。
 
-使用搭配使用類型（usage type）分組的 **Cost Explorer**（尋找 `NatGateway-Bytes`、`DataTransfer-Regional-Bytes`、`DataTransfer-Out-Bytes`）、使用 **VPC Flow Logs** 查看哪些來源與目的地產生流量，以及使用 **Cost and Usage Report** 查看詳細資訊。
+Interface endpoint 可避免支援 API 流量經過 NAT，也可獨立滿足私有存取需求，不應只從成本角度評估。[AWS PrivateLink 價格指南](https://aws.amazon.com/privatelink/pricing/) 說明每個 AZ 的 endpoint 使用時數與資料處理費。在多個 VPC 中為許多服務部署獨立 endpoint，成本可能高於預期。比較 endpoint 數量與 AZ 位置、處理位元組數，以及任何額外傳輸費與原本基準。除了名目資料費用，也要納入相依服務可達性與 policy 行為。
 
-## 實務運作方式
+## 檢查轉碼工作程序實際使用的 endpoint
 
-```text
-1. Cost Explorer：依使用類型分組「EC2-Other」
-   -> NatGateway-Bytes 佔 62%，DataTransfer-Regional-Bytes 佔 21%
-2. VPC Flow Logs 與分析：大多數 NAT 位元組流向 S3 前綴清單
-3. 建立 S3 閘道端點；將路由新增至私有路由表
-   -> NAT 處理量大幅下降；S3 流量不再透過 NAT 計費
-4. 為剩餘的網際網路流量在每個可用區域保留一個 NAT 閘道（維持韌性、避免跨可用區域費用）
-5. 讀取密集型報表伺服器：將讀取流量移至位於相同可用區域的 Aurora 讀取器
-6. 客戶下載：建立搭配 S3 來源（來源存取控制）的 CloudFront 分發，
-   開啟壓縮，並設定符合客戶所在區域的價格等級
-7. 30 天後重新檢查成本
+[AWS CLI endpoint 範例](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html#examples) 提供 `describe-vpc-endpoints`，用來檢視 VPC 中的 endpoint。[Route table CLI 參考](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html) 說明 `describe-route-tables` 以及路由目的地、目標、狀態與關聯欄位。[S3 gateway endpoint 指南](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html) 說明 endpoint route table 會收到以 gateway endpoint 為目標的服務 prefix-list route。以下唯讀終端練習將這些已記錄的命令改寫為既有沙盒 endpoint 與兩個模擬轉碼工作程序。Fixture ID、table 關聯與輸出皆為示例，不是線上資源。
+
+第一個里程碑確認 `VpcEndpointType`、狀態與 `RouteTableIds`。第二個里程碑檢查實際關聯到每個工作程序子網路的 route table。路由投影保留 `DestinationPrefixListId` 與 `DestinationCidrBlock`，以及 `GatewayId`、`NatGatewayId` 和 `State`。這些欄位可在同一個 table 中辨識 S3 服務路由與預設 egress 路由。
+
+```oca-lab
+{
+  "id": "saa-l-4-4-s3-route-path-audit",
+  "type": "terminal",
+  "title": "追蹤轉碼工作程序到 S3 的路由",
+  "prompt": "檢查 S3 gateway endpoint，以及兩個轉碼子網路的實際路由。找出為何其中一個工作程序仍透過 NAT 傳送流量。所有命令皆為唯讀，資源與輸出皆為模擬資料。",
+  "promptText": "aws-readonly$",
+  "hostTitle": "AWS CLI v2 | VPC 路由稽核",
+  "envBadge": "唯讀模擬 | eu-west-1",
+  "welcome": "模擬 AWS CLI。ID 與回應是訓練 fixture，不是線上資源。列出的命令都是唯讀。",
+  "helpText": "使用 Hint 查看目前里程碑的精確命令。此實驗室只模擬 describe-vpc-endpoints 與 describe-route-tables。",
+  "trademark": "Amazon VPC、Amazon S3 與 AWS 是 Amazon.com, Inc. 或其關係企業的商標。OpenCert Academy 與 AWS 無隸屬關係。",
+  "commands": {
+    "aws ec2 describe-vpc-endpoints --region eu-west-1 --vpc-endpoint-ids vpce-0123456789abcdef0 --query 'VpcEndpoints[0].{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds}' --output json": "{\n  \"Endpoint\": \"vpce-0123456789abcdef0\",\n  \"Service\": \"com.amazonaws.eu-west-1.s3\",\n  \"Type\": \"Gateway\",\n  \"State\": \"available\",\n  \"RouteTables\": [\n    \"rtb-0123456789abcdef0\",\n    \"rtb-0fedcba9876543210\"\n  ]\n}",
+    "aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 rtb-0abc1234def567890 --query 'RouteTables[].{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations[].{Subnet:SubnetId,Main:Main},Routes:Routes[].{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State}}' --output json": "[\n  {\n    \"RouteTable\": \"rtb-0123456789abcdef0\",\n    \"VPC\": \"vpc-0123456789abcdef0\",\n    \"Associations\": [\n      {\n        \"Subnet\": \"subnet-0aaa1111bbb222ccc\",\n        \"Main\": false\n      }\n    ],\n    \"Routes\": [\n      {\n        \"CIDR\": \"10.80.0.0/16\",\n        \"PrefixList\": null,\n        \"Gateway\": \"local\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": null,\n        \"PrefixList\": \"pl-63a5400a\",\n        \"Gateway\": \"vpce-0123456789abcdef0\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": \"0.0.0.0/0\",\n        \"PrefixList\": null,\n        \"Gateway\": null,\n        \"NAT\": \"nat-0123456789abcdef0\",\n        \"State\": \"active\"\n      }\n    ]\n  },\n  {\n    \"RouteTable\": \"rtb-0abc1234def567890\",\n    \"VPC\": \"vpc-0123456789abcdef0\",\n    \"Associations\": [\n      {\n        \"Subnet\": \"subnet-0bbb2222ccc333ddd\",\n        \"Main\": false\n      }\n    ],\n    \"Routes\": [\n      {\n        \"CIDR\": \"10.80.0.0/16\",\n        \"PrefixList\": null,\n        \"Gateway\": \"local\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": \"0.0.0.0/0\",\n        \"PrefixList\": null,\n        \"Gateway\": null,\n        \"NAT\": \"nat-0123456789abcdef0\",\n        \"State\": \"active\"\n      }\n    ]\n  }\n]",
+    "aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 --query 'RouteTables[].{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations[].{Subnet:SubnetId,Main:Main},Routes:Routes[].{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State}}' --output json": "[\n  {\n    \"RouteTable\": \"rtb-0123456789abcdef0\",\n    \"VPC\": \"vpc-0123456789abcdef0\",\n    \"Associations\": [\n      {\n        \"Subnet\": \"subnet-0aaa1111bbb222ccc\",\n        \"Main\": false\n      }\n    ],\n    \"Routes\": [\n      {\n        \"CIDR\": \"10.80.0.0/16\",\n        \"PrefixList\": null,\n        \"Gateway\": \"local\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": null,\n        \"PrefixList\": \"pl-63a5400a\",\n        \"Gateway\": \"vpce-0123456789abcdef0\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": \"0.0.0.0/0\",\n        \"PrefixList\": null,\n        \"Gateway\": null,\n        \"NAT\": \"nat-0123456789abcdef0\",\n        \"State\": \"active\"\n      }\n    ]\n  }\n]"
+  },
+  "tasks": [
+    {
+      "id": "inspect-s3-gateway-endpoint",
+      "prompt": "里程碑 1：確認 S3 endpoint 類型與狀態，並記下關聯的 RouteTables。這能證明兩個子網路都使用 endpoint 嗎？",
+      "hint": "aws ec2 describe-vpc-endpoints --region eu-west-1 --vpc-endpoint-ids vpce-0123456789abcdef0 --query 'VpcEndpoints[0].{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds}' --output json",
+      "accept": [
+        "^aws ec2 describe-vpc-endpoints --region eu-west-1 --vpc-endpoint-ids vpce-0123456789abcdef0 --query 'VpcEndpoints\\[0\\]\\.\\{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds\\}' --output json$"
+      ],
+      "success": "Endpoint 可用，類型為 Gateway。RouteTables 列出與 endpoint 關聯的 table；仍須找出每個工作程序子網路實際關聯的 route table。",
+      "diagnostics": [
+        {
+          "match": "^aws ec2 describe-route-tables",
+          "why": "先確認 endpoint 類型與關聯的 RouteTables。檢查各子網路前，先使用 describe-vpc-endpoints。"
+        }
+      ]
+    },
+    {
+      "id": "trace-worker-route-tables",
+      "prompt": "里程碑 2：比較 render-a 與 render-b 關聯的 route table。找出有效的 S3 prefix-list route，並說明為何 render-b 仍透過 NAT 對外傳送流量。",
+      "hint": "aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 rtb-0abc1234def567890 --query 'RouteTables[].{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations[].{Subnet:SubnetId,Main:Main},Routes:Routes[].{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State}}' --output json",
+      "accept": [
+        "^aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 rtb-0abc1234def567890 --query 'RouteTables\\[\\]\\.\\{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations\\[\\]\\.\\{Subnet:SubnetId,Main:Main\\},Routes:Routes\\[\\]\\.\\{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State\\}\\}' --output json$"
+      ],
+      "success": "render-a 有一條有效的 S3 prefix-list route，GatewayId 為 vpce-0123456789abcdef0。render-b 關聯另一個 route table：其中沒有這條 route，而 0.0.0.0/0 目的地使用 NAT gateway。候選下一步：核准變更後將 render-b 的 route table 關聯到 endpoint，再重跑這些唯讀檢查。不要在此實驗室修改資源。",
+      "diagnostics": [
+        {
+          "match": "^aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 --query 'RouteTables\\[\\]\\.\\{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations\\[\\]\\.\\{Subnet:SubnetId,Main:Main\\},Routes:Routes\\[\\]\\.\\{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State\\}\\}' --output json$",
+          "why": "這是有效結果，但只涵蓋 render-a 的 route table，沒有說明 render-b 子網路的狀態。請包含兩個 route table ID，並比較 Associations.Subnet 與每條 Routes destination。"
+        },
+        {
+          "match": "^aws ec2 describe-vpc-endpoints",
+          "why": "Endpoint 會回報與它關聯的 route table，但不會指出每個工作程序使用哪一個 route table。接著檢查兩個子網路的 route table。"
+        }
+      ]
+    }
+  ]
+}
 ```
 
-使用 CLI 建立 S3 閘道端點：
+模擬結果顯示，`render-a` 關聯到含有有效 S3 prefix-list route、且目標為 `vpce-0123456789abcdef0` 的 table。`render-b` 使用不同的明確 route table。它唯一非 local 的路由是指向 NAT gateway 的 `0.0.0.0/0`，因此通往 S3 公有 endpoint 的請求會使用這條預設路由。Endpoint 狀態為 `available`，不代表它的路由已安裝到 VPC 中每個 route table。工作程序使用的 route table 必須出現在 endpoint 命令的 `RouteTables` 清單中，該工作程序才能使用 gateway endpoint。
 
-```text
-aws ec2 create-vpc-endpoint --vpc-id vpc-0abc --service-name com.amazonaws.eu-west-1.s3 \
-  --vpc-endpoint-type Gateway --route-table-ids rtb-0a1 rtb-0b2 rtb-0c3
-```
+Fixture 顯示明確的子網路關聯。如果子網路沒有明確關聯，它會隱含使用 VPC main route table；`describe-route-tables` 不會在隱含關聯中回傳該子網路 ID。判定路由不存在前，請檢查 `Main` 關聯並檢視 main table。真實變更中的候選修正，是將工作程序的 route table 關聯至 S3 gateway endpoint，接著驗證新增的 prefix-list route，並測試核准的物件讀取。此實驗室不會進行任何變更。對同一 Region 中符合條件的 S3 流量，endpoint route 會優先；若沒有該路由，作用中的 default route 會將流量送到 NAT。對仍需要公有 egress 的目的地，請另外記錄殘留 NAT 用量。
 
-端點原則可以限制能存取哪些儲存貯體，這同時也能提升安全性。
+## 將 AZ 復原需求納入成本模型
 
-### 從一開始就為成本而設計
+每個 AZ 可部署一個 zonal NAT gateway，並讓私有子網路路由指向同一 AZ 的 gateway。這可避免 egress 仰賴另一個 AZ，並可免除到 NAT 的跨 AZ 流量。Regional NAT gateway 可以只有一個 gateway ID，並在 automatic mode 擴展到工作負載所在 AZ。AWS 會對設定 Regional NAT gateway 的每個 AZ 收取每小時費用，另加資料處理費與適用的傳輸費。一個 ID 不代表三個受支援 AZ 合計只算一份每小時費用。
 
-網路成本在事後移除比一開始就避免來得困難。在新設計中，請預設為 S3 與 DynamoDB 新增閘道端點、及早決定哪些流量為了韌性必須跨可用區域以及哪些可以保持在地化、在公有內容前端加上 CloudFront，並在 AWS Pricing Calculator 中將資料傳輸與運算及儲存體一併估算。依團隊為 NAT 閘道與端點加上標籤，使其成本清晰可見。
+假設工作室估計 S3 gateway endpoint 每月可將 8,000 GB 從目前 NAT 處理量中移除。分別估算這些位元組可避免的 NAT 處理費，以及剩餘跨 AZ 或網際網路路徑的費用。如果合作夥伴服務仍需 NAT，NAT gateway 使用時數仍是設計成本的一部分。請與保留 AZ 獨立可用能力的方案比較，再從每個 AZ 的 S3 與合作夥伴路徑測試一個工作程序。若節省估算建立在把 egress 全都縮減到單一 gateway 上，可能會破壞復原目標。
 
-### 負載平衡器與 IP 位址
+CloudFront distribution 可減少抵達 origin 的公有影片預覽請求數。分析請求量、傳送位元組數、cache hit、origin 負載與所選 CloudFront 定價方案。為跨 Region 傳輸與跨 AZ 私有流量指定明確負責人。在整併流量前，先判斷每筆傳輸是否支援韌性、延遲或資料移動需求。依最新拓撲同時量測原始交付期限與新的成本報告。
 
-Elastic Load Balancing 依每小時加上基於流量、連線與規則的容量單位計費。將多個小型應用程式整合在單一搭配主機或路徑型規則的 Application Load Balancer 後方，可能會比每個應用程式一個負載平衡器更便宜。公有 IPv4 位址（包含已連接或閒置的彈性 IP）也會收取每小時費用，因此請釋放未使用的位址，並在用戶端支援的情況下考慮使用 IPv6。
+:::exam-lens 找出計費 hop 與所需故障邊界
+對從 VPC 發出的合格 S3 與 DynamoDB 流量使用 gateway endpoint。將 interface endpoint 費用與 NAT 及私有連線需求比較。Regional NAT gateway 可簡化路由設定，而使用時數會依受支援 AZ 計算。宣稱整體節省前，請驗證完整流量路徑與可用性。
+:::
 
-### 定期檢視網路成本
+## 路由變更後檢查帳單
 
-網路費用會隨著應用程式變更而改變。請在 Cost Explorer 中新增每月的最高用量資料傳輸使用類型檢查，並針對 NAT 閘道與資料傳輸成本設定 AWS Budgets 警示，以便及早察覺突然的成長。當新服務開始跨可用區域、區域或網際網路傳送大量資料時，警示能在成本成為常態前促使團隊進行設計檢視。
+部署前選取兩個可比較的轉碼作業時段。記錄完成工作數、從 S3 取回的位元組、NAT 位元組及送到外部 API 的位元組。變更一個工作程序子網路的路由，再執行相同工作負載。驗證角色仍可讀取核准資產並寫入預期輸出。即使每項工作的路由成本改善，完成工作數增加也可能提高總傳輸費。
 
-## 常見誤區
-
-- **透過 NAT 閘道傳送 S3 與 DynamoDB 流量**，而非使用免費的閘道端點。
-- **所有可用區域共用單一 NAT 閘道**，產生跨可用區域費用並造成單點故障。
-- **忽略頻繁通訊服務之間的跨可用區域傳輸。**
-- **直接從 S3 或 EC2 提供大型下載**，而非透過 CloudFront。
-- **不使用 Flow Logs** 找出流量的產生來源。
-
-## 考試重點
-
-- 識別主要的網路成本驅動因素：網際網路輸出、跨可用區域、跨區域、NAT 處理。
-- 對 S3 與 DynamoDB 使用閘道端點，對其他服務使用介面端點。
-- 為每個可用區域設計 NAT 閘道，並讓頻繁通訊的流量保持在地化。
-- 在適當情況下使用 CloudFront 與 Direct Connect 降低傳輸成本。
-
-## 總結
-
-- NAT 閘道依處理的 GB 數計費；避免讓 S3 與 DynamoDB 流量通過它們。
-- S3 與 DynamoDB 的閘道端點沒有額外費用。
-- 跨可用區域與跨區域傳輸會累積成本；讓熱門路徑保持在地化。
-- CloudFront 可降低輸出成本與來源端負載。
-- 使用 Cost Explorer 使用類型與 Flow Logs 找出流量來源。
+從另一個 AZ 檢查私有 endpoint 存取。故障演練期間，讓替代子網路中的工作程序執行相同讀寫檢查。若有一項失敗，請先檢查 route table 關聯與 endpoint policy，再移動其餘工作負載。變更後檢視每小時費用與流量，並依觀察到的需求計算預期月費。如果帳單仍顯示 NAT 處理費，找出仍使用 default route 的外部 API 或套件存放庫流量，並分別納入計算。

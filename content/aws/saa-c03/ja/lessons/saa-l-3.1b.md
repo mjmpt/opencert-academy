@@ -1,107 +1,113 @@
 ---
 id: saa-l-3.1b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.1]
 lang: ja
-title: "S3のパフォーマンス、ハイブリッドストレージ、データ移行: Storage Gateway、DataSync、Transfer Family"
-summary: "Amazon S3から最高のパフォーマンスを引き出し、AWS Storage Gateway、DataSync、Transfer Familyを使用してオンプレミス環境を接続します。"
+title: "S3 パフォーマンス、ハイブリッドストレージ、データ移動: Storage Gateway、DataSync、Transfer Family"
+summary: "継続的なハイブリッドアクセス、パートナー転送、大規模移行を切り分け、Amazon S3 性能と転送スループットを検証します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html
+    title: "Best practices for optimizing Amazon S3 performance"
+    checked: 2026-12-23
+    expect: ["partitioned prefix", "503"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html
+    title: "Uploading S3 objects"
+    checked: 2026-12-23
+    expect: ["50 tb", "5 gb"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html
+    title: "Amazon S3 multipart upload limits"
+    checked: 2026-12-23
+    expect: ["48.8 tib", "10,000"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration-examples.html
+    title: "Enabling and using S3 Transfer Acceleration"
+    checked: 2026-12-23
+    expect: ["use_accelerate_endpoint", "s3-accelerate.amazonaws.com"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects.html
+    title: "Querying data in place with Amazon S3 Select"
+    checked: 2026-12-23
+    expect: ["no longer available to new customers"]
+  - url: https://docs.aws.amazon.com/storagegateway/latest/userguide/WhatIsStorageGateway.html
+    title: "What is AWS Storage Gateway?"
+    checked: 2026-12-23
+    expect: ["storage gateway", "file gateway"]
+  - url: https://docs.aws.amazon.com/datasync/latest/userguide/choosing-task-mode.html
+    title: "Choosing an AWS DataSync task mode"
+    checked: 2026-12-23
+    expect: ["enhanced mode", "basic mode"]
+  - url: https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html
+    title: "What is AWS Transfer Family?"
+    checked: 2026-12-23
+    expect: ["sftp", "as2"]
+  - url: https://docs.aws.amazon.com/transfer/latest/userguide/create-as2-transfer-server.html
+    title: "Create a Transfer Family AS2 server"
+    checked: 2026-12-23
+    expect: ["vpc hosted", "amazon s3"]
+  - url: https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html
+    title: "AWS Snowball Edge availability change"
+    checked: 2026-12-23
+    expect: ["new customers", "data transfer terminal"]
+  - url: https://docs.aws.amazon.com/datatransferterminal/latest/userguide/what-is-dtt.html
+    title: "What is AWS Data Transfer Terminal?"
+    checked: 2026-12-23
+    expect: ["reservation", "enterprise support"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 1 つのスタジオが 4 つのデータ移動課題を抱えている
+ある映画スタジオは引き続きオンプレミスファイル共有で映像を編集しています。遠隔クルーが別大陸からクリップをアップロードし、パートナーは毎日 SFTP パッケージを送り、アーカイブチームは 10 ペタバイトを転送する必要があります。運用チケットは各経路の完了証跡を求めています。最新映像は全アーカイブのコピー完了前にレンダリングジョブから使える必要があります。
+:::
 
-ある映画スタジオでは、生の映像素材をオンプレミスに保存し、レンダリングをAWS上で行っています。編集者はクラウドストレージをバックエンドとするローカル共有からファイルを開く必要があり、他の大陸にいるリモートクルーからのアップロードは低速で、パートナー企業はスタジオ側がもうパッチ適用したくないと考えているサーバーへSFTPで毎日バッチファイルを送信してきます。また、今後数か月かけて10 PBのアーカイブ映像をS3へ移行する必要があります。各フローに最適なサービスを選択してください。
+## 各クライアントの目的を特定する
 
-## 押さえておくべきこと
+| ワークロード | 候補 | 確認事項 |
+|---|---|---|
+| 編集者がクラウド裏付けのローカル共有を使い続ける | S3 File Gateway | キャッシュ動作、アップロード完了、ローカルアクセス |
+| 遠隔クルーが対応汎用バケットへ大容量オブジェクトを送る | S3 Transfer Acceleration とマルチパートアップロード | 標準経路と比べた所要時間、完了率、コスト |
+| パートナーが既存クライアントで SFTP パッケージを送る | AWS Transfer Family | エンドポイント到達性、ID マッピング、指定場所到着 |
+| 利用可能ネットワークで大アーカイブをコピーする | AWS DataSync | 実効スループット、ファイル数、権限、検証結果 |
+| ネットワーク容量が期限に足りない | 回線増強または対象物理転送オプション | 提供可否、実測取込速度、搬入時間、検証 |
 
-### S3のスケーリングの仕組み
+S3 File Gateway は NFS または SMB で共有を公開し、ローカルキャッシュ付きで S3 へ保存します。どの経路で変更され、クラウド消費者がいつ完了オブジェクトを期待すべきか決めておきます。Gateway 共有は S3 への直接書き込みをローカルファイルサーバーでの同時編集と同じにするものではありません。他インターフェースには iSCSI の Volume Gateway や仮想テープライブラリの Tape Gateway があります。
 
-Amazon S3はオブジェクト（マルチパートアップロードで各最大48.8 TiB）をバケットに保存します。リクエストレートは **プレフィックス**（キーのうちオブジェクト名より前の部分）ごとにスケールします。アプリケーションは1プレフィックスあたり毎秒数千件のリクエストを達成でき、複数のプレフィックスに分散させることで合計を増やせるため、多数のプレフィックスを持つデータレイクは非常に高い集計レートに達することができます。S3は書き込み後の読み取りおよび一覧表示に対して強い整合性を持ちます。パフォーマンスのためにランダムなキープレフィックスを使う必要はなくなりましたが、日付やテナントごとの適切なパーティショニングは引き続き並列アクセスに有効です。
+AWS Transfer Family はパートナーの SFTP 接続を処理します。プロトコル、エンドポイントタイプ、ID プロバイダー、保存先の互換性を確認してください。たとえば AS2 サーバーは S3 と VPC ホスト型エンドポイントを使います。本番導入前に使い捨て ID で拒否パスもテストしておきます。
 
-パフォーマンス向上の手法は次のとおりです。
+## リクエストパターンに合わせて S3 性能を調整する
 
-- **マルチパートアップロード**: 大きなオブジェクト（100 MB以上での推奨、5 GB以上では必須）を分割してパートを並列アップロードし、失敗したパートのみを再試行します。
-- **バイト範囲フェッチ（Byte-range fetches）**: オブジェクトの一部を並列ダウンロードしたり、必要なヘッダーのみを取得したりします。
-- **S3 Transfer Acceleration**: 最寄りのCloudFrontエッジロケーション経由でAWSバックボーンにアップロードをルーティングし、バケットへの長距離転送を高速化します。追加料金がかかり、バケットごとに有効化します。
-- **並列化とAWS CRTベースクライアント**: 複数の接続を使用してネットワーク帯域を使い切ります。
-- Athenaで必要なデータをクエリできます。S3 Selectは、すでに使用しているお客様が引き続き利用できます。
-- **CloudFront**: 読み取りユーザーの近くにオブジェクトをキャッシュします。
-- **S3 Express One Zone**: ディレクトリバケットを使用し、1桁ミリ秒のアクセスを実現するレイテンシ重視ワークロード向けの高性能な単一AZクラスです。
-- **Mountpoint for Amazon S3**: Linux上の読み取り負荷が高いワークロード向けに、バケットをローカルファイルシステムとして提示します。
+ワーカーが異なるオブジェクト群を並列読み取りできるようキープレフィックスを設計します。ドキュメントではパーティション化されたプレフィックスごとに書き込み系 3,500 リクエスト/秒以上、GET/HEAD 11,000 リクエスト/秒以上の基準率が示されています。急な新規トラフィックは初期スケーリングを上回り HTTP 503 Slow Down を返す場合があります。代表演習で並列度を段階的に上げ、ジッター付きバックオフ再試行を使用してください。
 
-### AWS Storage Gatewayによるハイブリッドストレージ
+マルチパートアップロードにより大容量オブジェクトの各パートを独立して並列送信できます。現在の AWS ドキュメントでは単一 PUT 上限 5 GB、マルチパート最大オブジェクトサイズ 48.8 TiB です。クライアントの対応パートサイズと最大パート数を確認し、未完了マルチパートを破棄するライフサイクルルールも検討します。
 
-Storage Gatewayは、ローカルアプライアンス（仮想マシン、ハードウェアアプライアンス）またはEC2上のアプライアンスを通じて、オンプレミスのアプリケーションをクラウドストレージに接続します。ゲートウェイの種類は次のとおりです。
+バイト範囲 GET リクエストは必要なバイトだけを取得できます。分析向け構造化データには Athena などのクエリエンジンを評価してください。Amazon S3 Select は既存顧客には引き続き利用可能ですが、新規顧客への提供は終了しています。共有 POSIX や SMB ファイルシステムが必要な場合は対応サービスをテストしてください。
 
-| ゲートウェイ | 提供するインターフェース | バックエンド | 用途 |
-|---|---|---|---|
-| S3ファイルゲートウェイ | NFSまたはSMB共有 | ローカルキャッシュ付きS3オブジェクト | ファイル共有、バックアップ、データレイク取り込み |
-| ボリュームゲートウェイ | iSCSIボリューム | S3上のEBSスナップショットを伴うキャッシュボリュームまたは保管ボリューム | ブロックストレージバックアップ、DR |
-| テープゲートウェイ | 仮想テープライブラリ | S3およびGlacier | 物理テープバックアップの置き換え |
+## 標準アップロード経路と高速化経路を比較する
 
-ローカルキャッシュにより、最近使用したデータをオンプレミスに保持して低レイテンシを実現します。アプリケーションが引き続きオンプレミスで稼働し、AWSストレージへの継続的な接続を必要とする場合にStorage Gatewayを使用します。
-
-### AWS DataSync
-
-DataSyncは、オンプレミスストレージ（NFS、SMB、HDFS、オブジェクトストア）、他のクラウド、およびAWSストレージ（S3、EFS、FSx）の間で大量のデータを移動するためのマネージドデータ転送サービスです。ソース側のソフトウェア **エージェント** がデータを読み取り、DataSyncがスケジューリング、並列処理、転送中の暗号化、整合性チェック、帯域幅スロットリングを処理します。アドホックなコピーツールより高速で、1回限りの移行にも定期的なレプリケーションにも適しています。AWSストレージサービス間の転送も可能です。
-
-### AWS Transfer Family
-
-Transfer Familyは、データをS3またはEFSに保存するマネージド型の **SFTP、FTPS、FTP、AS2** エンドポイントを提供します。パートナー企業は既存のクライアントをそのまま使い続けられ、スタジオ側はサーバーを撤去できます。認証には、サービスマネージドユーザー、Active Directory、またはAPI GatewayとLambdaを介したカスタムIDプロバイダーを使用できます。VPCエンドポイントおよびElastic IPによる固定IPアドレスをサポートしています。
-
-### AWS Snow Family
-
-AWS Snowball Edgeは既存のお客様のみ利用できます。高速な回線の実測値と、利用できる物理転送の方法を比較します。AWS Data Transfer Terminalを利用する場合は、アクセス要件を確認し、使用するストレージデバイスを持参します。
-
-### 選択基準
-
-| 要件 | サービス |
-|---|---|
-| キャッシュ付きでクラウドストレージをバックエンドとするローカル共有 | Storage Gateway（S3ファイルゲートウェイ） |
-| S3、EFS、FSxへの単発またはスケジュールされた一括コピー | DataSync |
-| SFTPまたはFTPを使用するパートナー | Transfer Family |
-| ネットワークが弱い環境でのペタバイト規模データ | 利用可能な物理転送、または帯域幅の大きい回線 |
-| 1つのバケットへの長距離アップロード高速化 | S3 Transfer Acceleration |
-| 低レイテンシでのリアルタイムアプリケーションアクセス | S3 Express One Zone、EBS、またはFSx |
-
-## 実際の仕組み
-
-映画スタジオの要件への対応は次のとおりです。
-
-1. 2 TBのキャッシュディスクを備えたS3ファイルゲートウェイVMをオンプレミスにデプロイします。編集者はSMB共有をマウントします。ファイルはレンダーファーム用にS3内のオブジェクトとして表示されます。
-2. アップロード用バケットでTransfer Accelerationを有効にし、リモートクルーにはマルチパートアップロードとともに高速化エンドポイントを使用してもらいます。
-3. パートナー向けに、VPCエンドポイント、Elastic IP、およびS3内のフォルダにマッピングされたサービスマネージドユーザーを備えたTransfer Family SFTPサーバーを作成します。
-4. 候補となる回線でDataSyncの実効速度を測定します。急ぐ納品物を優先し、アーカイブ全体に適した方法を比較します。
+[AWS S3 Transfer Acceleration ガイド](https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration-examples.html) は `use_accelerate_endpoint` で高速化エンドポイントを選ぶ方法を示しています。Transfer Acceleration が有効なサンドボックス向けに別プロファイルで比較します。バケット名と使い捨てサンプルを置き換え、同じリージョンを指定してください。
 
 ```bash
-aws s3 cp footage.mov s3://studio-uploads/ --endpoint-url https://studio-uploads.s3-accelerate.amazonaws.com
-aws datasync create-task --source-location-arn arn:aws:datasync:eu-west-1:111122223333:location/loc-0src \
-  --destination-location-arn arn:aws:datasync:eu-west-1:111122223333:location/loc-0dst \
-  --name archive-to-s3 --options VerifyMode=ONLY_FILES_TRANSFERRED,BytesPerSecond=-1
+aws configure set s3.use_accelerate_endpoint false --profile studio-standard
+aws configure set s3.use_accelerate_endpoint true --profile studio-accelerated
+
+time aws --profile studio-standard s3 cp sample-clip.mov \
+  s3://studio-uploads-training/benchmarks/standard.mov
+time aws --profile studio-accelerated s3 cp sample-clip.mov \
+  s3://studio-uploads-training/benchmarks/accelerated.mov
 ```
 
-実効帯域幅と期限を基に、利用できる物理転送手段が必要かを判断します。
+遅いと報告のある遠隔拠点から実行し、ファイル・バケット・クライアント・回線を固定したまま複数回順序を入れ替えて計測します。両方のサイズと整合性を確認し、所要時間と料金見積もりを残してください。
 
-## よくある落とし穴
+## 実効スループットからアーカイブ移行を見積もる
 
-- **大きなファイルをシングルスレッドでアップロードすること。** マルチパートアップロードと並列処理を使用してください。
-- **同一リージョンのクライアントに対してTransfer Accelerationを有効にすること。** 長距離転送でのみ効果があり、追加コストが発生します。
-- **1回限りの移行にStorage Gatewayを使用すること。** 候補となる回線でDataSyncの実効速度を測定します。急ぐ納品物を優先し、アーカイブ全体に適した方法を比較します。
-- **S3をPOSIXロック付きのファイルシステムとして扱うこと。** 必要な場所ではEFSまたはFSxを使用してください。
-- **自己管理のSFTPサーバーを運用し続けること。** Transfer Familyを使えばパッチ適用が不要になり、自動でスケールします。
-- **ネットワーク計算を無視すること。** データセットサイズを実効帯域幅で割った値が、物理転送が必要かどうかを決めます。
+DataSync は対応ロケーション間でスケジュール転送できます。エージェント要否を確認しタスクモードを選びます。Enhanced mode は一覧・準備・転送・検証を重ねて実行でき、Basic mode は順次実行で項目数クォータがあります。代表サンプルで測定し、最終差分実行の余力も見込みます。
 
-## 試験のポイント
+10 ペタバイト（10 進）を実効 800 Mbps で送ると約 1 億秒（連続 3.17 年）、実効 25 Gbps でもペイロードだけで約 37 日かかります。一覧取得、小ファイルオーバーヘッド、検証、作業中差分も加算し、未レンダリング映像を優先してください。
 
-- シナリオに応じてStorage Gateway、DataSync、Transfer Family、またはTransfer Accelerationを選択します。
-- マルチパートアップロード、並列リクエスト、バイト範囲フェッチ、プレフィックスなどのS3パフォーマンス手法を適用します。
-- ファイル、ブロック、テープ用途に応じたハイブリッドストレージソリューションを選択します。
-- S3で将来に向けてスケールするストレージを見極めます。
-- 転送時間を計算してネットワーク転送と物理転送のどちらを使うか判断します。
+AWS Snowball Edge は AWS の提供変更により既存顧客限定です。新規顧客は回線増強、パートナー移行、または利用可能な AWS Data Transfer Terminal を評価できます。AWS ドキュメントでは直接利用を AWS Enterprise Support 顧客に限定し、他顧客は AWS Support へ案内しています。輸送とステージング時間も計画に含めてください。
 
-## まとめ
-
-- S3はプレフィックスと並列処理によってスケールします。マルチパートアップロードとTransfer Accelerationは大きなファイルや遠距離からのアップロードを高速化します。
-- Storage Gatewayはローカルキャッシュを備え、オンプレミスからクラウドストレージへのアクセスを維持します。
-- DataSyncは並列処理、整合性チェック、スケジューリングを伴って大規模データセットを移動します。
-- Transfer FamilyはS3またはEFSへ格納するマネージドSFTP、FTPS、FTP、AS2を提供します。
-- 実効帯域幅と期限を基に、利用できる物理転送手段が必要かを判断します。
-- 常に帯域幅とデータサイズを比較して計算してください。
+:::exam-lens インターフェース、転送パターン、期限を一致させる
+Storage Gateway は継続的ハイブリッドアクセス、DataSync は対応拠点間のデータセット転送、Transfer Family はパートナーの転送プロトコルに対応します。マルチパートと Transfer Acceleration は個別アップロード性能を改善します。実効転送速度と現行の提供条件から移行経路を選んでください。
+:::
