@@ -5,101 +5,85 @@ exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1
 objective_ids: [cka-3.1]
 lang: en
 title: "Connectivity between pods and the cluster network model"
-summary: "Explain flat pod networking, pod IPs, namespaces, and how Services expose pods beyond direct addressing."
+summary: "Trace container, Pod, and Service traffic paths and verify which addresses clients can rely on."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
-    title: "Cluster Networking (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["networking"]
-  - url: https://kubernetes.io/docs/concepts/services-networking/service/
-    title: "Service (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Service abstraction enables this decoupling"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/
+    title: "Services, Load Balancing, and Networking (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["without the use of proxies or address translation"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/workloads/pods/
+    title: "Pods, networking (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["share an IP address and port space"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["ephemeral resources", "logical set of endpoints"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+    title: "Debug Services (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Does the Service work by IP?", "Are the Pods working?"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief A worker still dials a retired Pod address
+A reporting API moved to a different node during a release. A worker continues attempting to connect to the address saved from yesterday's Pod. The API's new sidecar can reach the application over loopback. Locate the client and listener on the relevant network path, compare a direct backend request with a Service request, and verify recovery when replicas change.
+:::
 
-A developer curls a pod IP from another node expecting stable access, and traffic works until the pod restarts with a new IP. The team learns the cluster networking model: every pod gets a routable IP on a flat network, IPs are ephemeral identities, and Services provide stable endpoints. Pod connectivity concepts underpin every Service, ingress, and policy lesson that follows.
+## Separate the Pod network namespace from the Kubernetes namespace
 
-## What you need to know
+A container joins the network namespace of its Pod. Other containers in the same Pod use that network namespace too. This includes the Pod's addresses, network interfaces, and port space. A sidecar can send requests to the application's listener at `127.0.0.1` when both run in the same Pod. If two containers both try to bind the same address, protocol and port in that Pod, their processes normally compete for the same socket. Separate ordinary Pods can each bind their own port 8080.
 
-### The model gives every pod a cluster IP
+A Kubernetes namespace organizes API objects and scopes operations such as a Service selector. It does not create a common loopback interface across the Pods in that namespace. If a team moves a sidecar to a separately deployed Pod while preserving the Kubernetes namespace, the worker and sidecar can no longer use loopback to reach each other's container. They need a reachable network address and a listener configured for that address.
 
-Kubernetes networking requires every pod to have its own IP address, pods on a node communicate without NAT between containers in the pod, and agents on a node communicate with pods on that node without NAT. The CNI plugin implements this flat model by programming node networking or overlays. Pods reach each other directly by IP across nodes, no port mapping proxies involved. This simplicity is deliberate: applications discover peers through DNS and Services rather than container ports on hosts. Docker style host port publishing is absent by design.
+Check where the process actually binds before interpreting the move. An application configured only for Pod-local loopback may require an explicit listener and an approved network path when its client runs in a different Pod.
 
-Flat network, pod IPs everywhere. No container-to-host port translation.
+Before using loopback as evidence, read the admitted Pod. It may have a separate listener bound specifically to loopback. Test traffic sent for the Pod IP independently. Pods with `hostNetwork: true` use the node's network namespace and can share network ports with other processes there. Use that mode only when the component needs it and the environment permits it. The [Pod networking reference](https://v1-37.docs.kubernetes.io/docs/concepts/workloads/pods/#pod-networking) documents communication within ordinary Pods.
 
-### Pod IPs are ephemeral, Services are stable
+## Distinguish the backend address from the stable Service path
 
-Pod IPs change whenever pods recreate. Services allocate a stable ClusterIP and DNS name backed by endpoints tracking ready pods. Direct IP access works diagnostically from inside the cluster, proving connectivity layers, but production traffic uses Services. The administrator curls a pod IP to prove CNI health during an outage, then fixes Service selectors for the real fault. Exam tasks distinguish pod IP reachability tests from Service discovery tests because each localises different layers: CNI versus endpoints versus DNS.
+Under the [Kubernetes network model](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/#the-kubernetes-network-model), an ordinary Pod has an address for each supported address family and the Pod network can route between Pods on different nodes without mapping every container to a node port. A network implementation provides the connectivity. It can use routed links or a tunnel between nodes while keeping the Pods' network identities. NetworkPolicy and infrastructure controls can restrict the communication available to a particular client. The IP need not be reachable outside the cluster.
 
-Pod IPs prove plumbing. Services carry production traffic.
+A replacement Pod may be assigned a different address. A restart of one container within the existing Pod can happen without substituting a new Pod. Treat the Pod UID, node placement, current Pod IP and container restart count as separate evidence. If an operator sees the same Pod name twice, they should still check the UID before assuming it is the same Pod. Some controllers reuse a predictable name after replacement.
 
-### Namespaces sit inside the pod network namespace
+A common ClusterIP Service supplies a stable in-cluster address and a DNS name while its selected backends change. Its `targetPort` maps to the backend listener, while the Service port is what callers use. The Service's selector matches labels of Pods in its own namespace. A worker from another namespace can still request the Service using its qualified name if the network allows it. Changing which Pods serve the application normally changes the related EndpointSlices, rather than a worker's configured name.
 
-Each pod owns a network namespace with its own loopback and interfaces, shared by its containers. Containers in a pod communicate over localhost. Host network pods break the model deliberately for node agents and performance cases. Network namespaces also mean port conflicts exist per pod, not per node, so two pods can bind the same port safely. Understanding namespace boundaries explains localhost surprises and hostNetwork exception risks during troubleshooting.
+| Connection in the reporting ticket | Target address | Evidence it supplies |
+|---|---|---|
+| Sidecar to the application in the same Pod | Loopback on the application's listener port | The application answers inside the shared namespace |
+| Worker to a current backend | Pod IP on its resolved backend port | A specific remote process and the tested Pod path respond |
+| Worker to the ClusterIP Service | Service IP or Service DNS name and Service port | Discovery and forwarding work for that client path |
+| Client outside the cluster | The deployment's authorized entry point | The cluster edge and exposed route serve that request |
 
-Localhost means the pod, not the node, unless hostNetwork says otherwise.
+:::predict Two reporting Pods use port 8080. Why can both be healthy on one node while two containers in a single Pod may conflict on that port?
+:::
 
-### Connectivity debugging descends layer by layer
+## Adapt the upstream hostnames connectivity check
 
-Pod-to-pod IP failures implicate CNI, routes, or NetworkPolicies. Service name failures implicate DNS, selectors, or endpoints. External failures add ingress and gateway layers. The administrator tests from a debug pod at each layer in order, never guessing whole-stack causes. Tools include kubectl exec curl or wget probes, nslookup for DNS, and node route inspection. This layered model is the exam troubleshooting method for domain five, practised here as architecture understanding.
-
-Debug IP first, then endpoints, then DNS, then edge layers.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the hard-coded pod IP, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the hard-coded pod IP as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Prove flat pod networking and locate the Service layer above it.
-
-1. Inspect pod IPs across nodes and curl pod to pod directly.
-2. Restart a pod and observe IP change with Service IP unchanged.
-3. Exec into a pod and verify localhost behaviour between containers.
-4. Resolve the Service DNS name and compare endpoints to pod IPs.
-5. Map a simulated failure to its network layer.
+The [Debug Services walkthrough](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/#are-the-pods-working) tests individual backends directly before attributing failures to Service forwarding. In the reporting ticket, use the same comparison from a permitted worker whose image contains curl. The sample Pod and addresses are illustrative. Obtain the actual Pod and Service addresses first. Read the Service port and corresponding slice port from the API.
 
 ```bash
-kubectl get pods -o wide
-kubectl exec deploy/client -- curl -s http://10.244.1.15:8080/health
-kubectl get svc,endpoints
-kubectl exec deploy/client -- nslookup api.production.svc.cluster.local
+kubectl -n reports get pods -l app=reports-api -o wide
+kubectl -n reports get service reports-api
+kubectl -n reports get endpointslices -l kubernetes.io/service-name=reports-api -o yaml
+kubectl -n workers exec report-worker -- curl --max-time 4 -fsS http://10.244.2.17:8080/health
+kubectl -n workers exec report-worker -- curl --max-time 4 -fsS http://reports-api.reports.svc.cluster.local:80/health
 ```
 
-Pod listing shows node placement and IPs across the flat network. Direct curl to a pod IP proves CNI routing independent of Services. Service and endpoint listing shows the stable abstraction layer above ephemeral IPs. DNS lookup from a client pod verifies discovery naming, completing the layered connectivity proof.
+This example uses IPv4 for the direct address and assumes the cluster DNS domain is `cluster.local`. An IPv6 literal within the URL needs square brackets. The Service's own port is 80 in the ticket. The selected Pod's listener is 8080. Changing both the destination and request route at the same time makes an unexpected result harder to attribute. Use the same health path and protocol for the two tests and confirm that the endpoint permits the client identity and any service-level HTTP host configuration.
 
-| Layer | Stable identity | Failure symptom |
-|---|---|---|
-| Pod IP | None, ephemeral | Works until pod recreates |
-| CNI routing | Node network programming | Cross node IP timeouts |
-| Service ClusterIP | Stable virtual IP | Selector or endpoint faults |
-| DNS name | Stable service discovery | NXDOMAIN or wrong answers |
+If the backend path responds but Service traffic fails, check slice selection, Service ports, and the Service forwarding path. If the Service IP works while the qualified Service name fails, check name resolution from that worker. Failure at a Pod IP leaves possible causes in the listener, network policy, and Pod routing. A successful request to one backend does not verify all CNI paths or even other backends of this Service. When the incident seems node-specific, gather the same evidence from clients on both the affected and a comparable node and record their labels and addresses.
 
-## Common pitfalls
+## Verify stable discovery through a normal release
 
-- **Hardcoding pod IPs in clients.** Restarts break references. Use Service DNS names.
-- **Expecting host port publishing.** Pods own namespaces, nodes do not map ports. Use Services.
-- **Blaming DNS for IP failures.** Layers differ. Test pod IP reachability first.
-- **Ignoring hostNetwork exceptions.** Shared node namespaces surprise port assumptions. Reserve deliberately.
-- **Skipping layered tests.** Whole-stack guessing wastes hours. Descend layer by layer.
+Update the worker configuration to use the intended Service name and port. Confirm that the corrected worker sends a known request, and compare the resulting response and application records with the earlier failed example. At the next approved test rollout, observe the old and new Pod names, UIDs and endpoints while the Service address stays stable. Verify after the endpoint membership changes. An old address can be reassigned to another Pod, so keeping a verified backend IP as permanent configuration risks reaching an unrelated listener later. Use current backend addresses in diagnostic notes with the time and object identity attached.
 
-## Exam focus
+If the client needs replica identities rather than one Service address, consider the documented headless Service behavior for its application design. That is a different discovery contract and can return backend addresses. A normal ClusterIP Service fits this ticket because each ready reporting API replica can handle the same request.
 
-- Explain the flat pod networking model.
-- Distinguish pod IPs from Service identities.
-- Understand pod network namespaces and localhost scope.
-- Debug connectivity layer by layer.
-
-## Summary
-
-- The hard-coded pod ip comes first: read current cluster state before changing anything.
-- **The model gives every pod a cluster IP**: Kubernetes networking requires every pod to have its own IP address, pods on a node communicate without NAT between containers in the pod, and agents on a node communicate with pods on that node without NAT.
-- **Pod IPs are ephemeral, Services are stable**: Pod IPs change whenever pods recreate.
-- **Namespaces sit inside the pod network namespace**: Each pod owns a network namespace with its own loopback and interfaces, shared by its containers.
-- **Connectivity debugging descends layer by layer**: Pod-to-pod IP failures implicate CNI, routes, or NetworkPolicies.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+:::exam-lens Choose the target that matches the path under test
+Loopback verifies an in-Pod connection. A current Pod address checks one backend. The Service name and port are the client-facing target for this application.
+:::
