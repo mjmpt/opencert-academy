@@ -8,114 +8,162 @@ title: "Deployments and rolling updates"
 summary: "Create Deployments, understand ReplicaSet management, and perform rolling updates with controlled availability."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: "Deployments (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["Create a Deployment to rollout a ReplicaSet"]
   - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
     title: "Debugging Clusters (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["Debugging"]
+  - url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/
+    title: "kubectl rollout status command reference"
+    checked: 2026-12-23
+    expect: ["--revision", "--timeout", "--watch"]
+  - url: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+    title: "Liveness, Readiness, and Startup Probes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["readiness probe", "endpointslice"]
+  - url: https://hub.docker.com/_/nginx
+    title: "NGINX Docker Official Image"
+    checked: 2026-12-23
+    expect: ["official build of nginx", "stable-alpine"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Release ticket: the new web Pods never become ready
+A team serves a small internal site with three replicas in the `stage` namespace. The latest image fails to start and the pipeline marks the release complete as soon as the API accepts it. The on-call administrator needs to identify the failing revision while preserving the original ready replicas. The change ticket requires evidence from the Deployment, its ReplicaSets, and the affected Pod.
+:::
 
-A release pipeline updates the API image and takes the service down for four minutes because pods restart faster than they can become ready. The administrator converts the workload to a Deployment with rolling update strategy: new ReplicaSet creates pods gradually while old pods drain after replacements prove ready. Deployments are the default workload controller and rolling updates are core CKA task vocabulary.
+## Follow ownership from the Deployment to the Pods
 
-## What you need to know
+A Deployment declares a desired replica count, a Pod template, and a selector. Its controller manages ReplicaSets, which in turn manage Pods. A Pod that disappears is replaced by its ReplicaSet. When a change modifies the Pod template, the Deployment controller uses a ReplicaSet for that template and manages the transition from the old replicas. For example, `kubectl set image` updates a container image in the Pod template and starts a rollout. `kubectl scale` changes the desired replica count without changing the Pod template, so the scale operation by itself does not create a new rollout revision.
 
-### Deployments own ReplicaSets toward desired state
+For an `apps/v1` Deployment, the selector must match the Pod template labels. Choose a stable label that identifies this workload and keep it consistent across versions. Do not select Pods owned by another controller. Use commands in the intended namespace even if the Deployment name also exists in another environment. Before changing the image, confirm which namespace and kubeconfig context are active and read the Deployment's current image and readiness.
 
-A Deployment declares replicas, a pod template, and a selector. The Deployment controller creates a ReplicaSet managing pods matching the template, and replaces failing pods automatically. ReplicaSets in turn ensure the exact pod count. Status tracks updated replicas, available replicas, and progress conditions. Editing the Deployment template triggers a rollout: a new ReplicaSet appears with the new template while the old one scales down. History records each rollout revision. This controller stacking is why Deployment operations feel declarative: change the template, controllers converge reality.
+## Set rollout limits and make readiness observable
 
-Deployment to ReplicaSet to pods. Change templates, controllers converge.
-
-### Rolling update strategy balances availability and speed
-
-The rolling update strategy scales the new ReplicaSet up and old ReplicaSet down respecting maxSurge and maxUnavailable, which can be percentages or absolute numbers. Default maxSurge is 25 percent and maxUnavailable is 25 percent, rounded in defined directions. Setting maxUnavailable to zero guarantees availability during rollout at slower speed. Recreate strategy kills all old pods first, suiting workloads that cannot run old and new together. The scenario sets maxUnavailable 0 with maxSurge 1 for the API because every rollout during business hours must skip downtime entirely.
-
-Percentages round asymmetrically. Know surge and unavailable defaults cold.
-
-### Readiness gates promotion of new pods
-
-New pods count toward availability only after readiness probes pass and endpoints update. The rollout proceeds ReplicaSet by ReplicaSet scale adjustments as new pods ready. kubectl rollout status watches progress and times out when convergence stalls. Progress deadline seconds fail stalled rollouts so pipelines notice. Debugging stuck rollouts means describing the Deployment for conditions and pods for probe failures. The outage in the scenario came from terminating old pods before new readiness, exactly what strategy fields prevent when configured deliberately.
-
-Stalled rollouts name probe failures. Read conditions before forcing deadlines.
-
-### Scaling and templates are separate operations
-
-kubectl scale changes replica counts without template changes. kubectl set image changes the template and starts a rollout. Editing deployment YAML unifies both. Exam tasks combine operations: scale to three, update image, set strategy fields, verify ready replicas. Knowing which field lives where, strategy under spec.strategy, template under spec.template, prevents apply errors. The administrator verifies with rollout history and status after each operation rather than assuming apply finished the job, because controllers converge asynchronously.
-
-Scale, image, strategy: three fields, three effects. Verify each separately.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the zero downtime API release, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the zero downtime API release as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Convert a bare pod workload to a Deployment with zero-downtime rolling updates.
-
-1. Create the Deployment with replicas, selector, template, and rolling strategy fields.
-2. Apply and watch ReplicaSet and pods reach ready state.
-3. Update the image and observe surge behaviour with rollout status.
-4. Scale the Deployment and confirm pod counts follow.
-5. Record rollout history revisions for the release audit.
+The Kubernetes [Deployment documentation for v1.37](https://v1-37.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/) uses an NGINX Deployment to show how the controller creates a ReplicaSet and performs a rolling update. This adaptation uses the NGINX official image's `stable-alpine` tag for a disposable cluster, three replicas, explicit rollout limits, and an HTTP readiness check. Use a fixed, approved image digest for a real deployment so the tag cannot change between environments.
 
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: api
-  labels: {app: api}
+  name: rollout-demo
+  namespace: stage
 spec:
   replicas: 3
+  minReadySeconds: 5
+  progressDeadlineSeconds: 120
   strategy:
     type: RollingUpdate
-    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
-    matchLabels: {app: api}
+    matchLabels:
+      app: rollout-demo
   template:
     metadata:
-      labels: {app: api}
+      labels:
+        app: rollout-demo
     spec:
       containers:
-      - name: api
-        image: registry.example.com/api:v2
-        ports: [{containerPort: 8080}]
+        - name: web
+          image: nginx:stable-alpine
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 5
 ```
 
-The Deployment declares three replicas with a rolling strategy that surges one extra pod and never drops below desired availability. Selector and template labels match, the invariant controllers require. Image change in the template starts a rollout where readiness gates old pod termination. Rollout status and history prove convergence and record revisions.
+Apply the example only to an authorized sandbox where the `stage` namespace already exists. The manifest creates a Deployment. It does not expose a Service outside the cluster. In this example, `maxSurge: 1` allows the controller to ask for a fourth replica during a rollout, and `maxUnavailable: 0` prevents the rollout from intentionally reducing the available count below three. This needs spare scheduling capacity. There can also be terminating Pods that still consume resources while their shutdown completes. A node failure, a bad readiness check, or a routing problem can still cause service disruption. Use an application-level check to verify actual availability.
 
-| Field | Controls | Default behaviour |
+| Setting | What the operator controls | Effect in this example |
 |---|---|---|
-| maxSurge | Extra pods during rollout | 25 percent above desired |
-| maxUnavailable | Pods allowed down | 25 percent below desired |
-| replicas | Desired pod count | Controllers enforce continuously |
-| strategy.type | RollingUpdate or Recreate | RollingUpdate by default |
+| `maxSurge` | Extra replicas requested during a rolling update | The new ReplicaSet can start one replacement while three old replicas are available |
+| `maxUnavailable` | How far the rollout can reduce available replicas | No reduction is permitted while replacing old replicas |
+| `minReadySeconds` | How long a Pod must stay ready before counting as available | A Pod must stay ready for five seconds |
+| `progressDeadlineSeconds` | When the controller should report that rollout progress has stalled | The Deployment reports `ProgressDeadlineExceeded` if it stops progressing for the configured interval |
 
-## Common pitfalls
+When you use percentages, Kubernetes rounds `maxSurge` up and `maxUnavailable` down. The defaults are both 25 percent. For three desired replicas, 25 percent rounds to one surge replica and zero unavailable replicas. Integer settings stay fixed when the replica count changes. Use `Recreate` when the workload cannot tolerate old and new Pod versions running together and the service can tolerate planned interruption. Let the application's compatibility and capacity determine which strategy belongs in the change ticket.
 
-- **Setting maxUnavailable carelessly.** Downtime windows surprise at rollout. Pin availability explicitly.
-- **Mismatched selector and template labels.** Deployment refuses or orphans pods. Labels must agree.
-- **Assuming apply equals converged.** Rollouts finish asynchronously. Watch rollout status.
-- **Editing pods directly.** Controllers recreate spec state. Change Deployment templates.
-- **Ignoring progress deadlines.** Stalled rollouts hang pipelines silently. Read conditions early.
+## Diagnose a blocked rollout from evidence
 
-## Exam focus
+The [upstream rollout example](https://v1-37.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/#failed-deployment) shows a rollout that stalls after selecting an image tag the cluster cannot pull. This browser lab uses the same diagnostic sequence on `rollout-demo` and returns simulated output. It does not contact a cluster or change resources. Start by checking status, distinguish the old and new ReplicaSets, then use the Pod's events to tell an image problem from a failed readiness probe.
 
-- Create Deployments with ReplicaSet management understanding.
-- Configure rolling update strategy fields deliberately.
-- Scale Deployments and update images via templates.
-- Verify rollout status and history after changes.
+```oca-lab
+{
+  "id": "cka-l-2-1-rollout-evidence",
+  "type": "terminal",
+  "title": "Diagnose an image rollout in the stage namespace",
+  "prompt": "Check rollout status, list the matching ReplicaSets, and inspect the failing Pod. Use the stage namespace for all three commands.",
+  "trademark": "Browser simulation based on Kubernetes documentation. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with The Linux Foundation.",
+  "promptText": "stage-admin$",
+  "hostTitle": "Kubernetes rollout lab",
+  "envBadge": "kubectl v1.37 simulation",
+  "welcome": "Simulated stage namespace. The rollout-demo Deployment has three original ready replicas and one new Pod that cannot pull its image. Use Hint for the exact commands supported by this exercise.",
+  "helpText": "This console supports the stage namespace rollout status, get rs, and describe pod commands shown in the task hints.",
+  "commands": {
+    "kubectl -n stage rollout status deployment/rollout-demo --timeout=10s": "Waiting for deployment \"rollout-demo\" rollout to finish: 1 out of 3 new replicas have been updated...\nerror: timed out waiting for the condition",
+    "kubectl -n stage get rs -l app=rollout-demo": "NAME                      DESIRED   CURRENT   READY   AGE\nrollout-demo-67d56f9bdc   3         3         3       22m\nrollout-demo-bf85b58fd    1         1         0       58s",
+    "kubectl -n stage describe pod rollout-demo-bf85b58fd-cm4lg": "Name: rollout-demo-bf85b58fd-cm4lg\nNamespace: stage\nControlled By: ReplicaSet/rollout-demo-bf85b58fd\nContainers:\n  web:\n    Image: nginx:invalid-training-tag\n    State: Waiting\n      Reason: ImagePullBackOff\nEvents:\n  Warning  Failed   kubelet  Error: ErrImagePull\n  Normal   BackOff  kubelet  Back-off pulling image \"nginx:invalid-training-tag\""
+  },
+  "tasks": [
+    {
+      "id": "watch",
+      "prompt": "Check rollout status for the stage Deployment with a ten-second client timeout.",
+      "hint": "kubectl -n stage rollout status deployment/rollout-demo --timeout=10s",
+      "accept": ["^kubectl -n stage rollout status deployment/rollout-demo --timeout=10s$"],
+      "success": "The watch ended before the Deployment completed. The old Pods can still be healthy."
+    },
+    {
+      "id": "replicasets",
+      "prompt": "List ReplicaSets with the app=rollout-demo label in stage.",
+      "hint": "kubectl -n stage get rs -l app=rollout-demo",
+      "accept": ["^kubectl -n stage get rs -l app=rollout-demo$"],
+      "success": "The old ReplicaSet has three ready Pods. The new ReplicaSet has one Pod and no ready Pods."
+    },
+    {
+      "id": "pod-events",
+      "prompt": "Describe the new Pod rollout-demo-bf85b58fd-cm4lg in stage.",
+      "hint": "kubectl -n stage describe pod rollout-demo-bf85b58fd-cm4lg",
+      "accept": ["^kubectl -n stage describe pod rollout-demo-bf85b58fd-cm4lg$"],
+      "success": "The Pod is waiting on the image pull. Check the image tag and registry access before editing the readiness probe."
+    }
+  ]
+}
+```
 
-## Summary
+In the console, `kubectl rollout status --timeout=10s` bounds the client's watch. It does not set the Deployment's progress deadline or undo the update. A Deployment that reaches its progress deadline reports a status condition for the release system to act on. Kubernetes continues reconciling; the Deployment controller does not automatically roll back to the old revision. Check the latest Deployment condition and the Pod events before choosing whether to correct the image or roll back.
 
-- The zero downtime api release comes first: read current cluster state before changing anything.
-- **Deployments own ReplicaSets toward desired state**: A Deployment declares replicas, a pod template, and a selector.
-- **Rolling update strategy balances availability and speed**: The rolling update strategy scales the new ReplicaSet up and old ReplicaSet down respecting maxSurge and maxUnavailable, which can be percentages or absolute numbers.
-- **Readiness gates promotion of new pods**: New pods count toward availability only after readiness probes pass and endpoints update.
-- **Scaling and templates are separate operations**: kubectl scale changes replica counts without template changes.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+Check the actual Pod state. An `ImagePullBackOff` Pod has not pulled the image successfully, so altering the HTTP readiness probe will not help. A running Pod that stays unready points to a different layer: inspect the probe path and port, application logs, and the response to the health check. `kubectl describe` can show evidence from the kubelet while `kubectl rollout status` summarizes the Deployment. Compare both before choosing a change.
+
+:::predict A Deployment has three desired replicas. The old ReplicaSet still has three ready Pods, and the new ReplicaSet has one Pod in `ImagePullBackOff`. With `maxUnavailable: 0`, why does the rollout stop advancing?
+The new Pod cannot become available. Reducing the old ReplicaSet at this point would lower the available count below three, so the rolling update does not intentionally remove an old ready Pod for that replacement.
+:::
+
+## Verify recovery and record the correct revision
+
+After correcting the image in the intended namespace, watch the new rollout until it completes. Read current state again and check that all three replicas are updated and available. Inspect the active ReplicaSet and confirm it owns the expected Pods. If the Deployment is behind a Service, verify the Service's EndpointSlices and make an application-level request through the real path. A Deployment can be available while the Service selector is wrong. Record the image, revision and verification results alongside the update command.
+
+For a completed sandbox test, use the same label selector as the Deployment to see which Pods back the new ReplicaSet. Use `kubectl rollout history` to confirm that the image correction created a new revision. History is evidence of the template change. Rollout status and the Deployment's current replica counts show whether that revision has finished replacing Pods. When another operator can deploy concurrently, the status command normally follows the latest revision. Use `--revision` when the ticket requires observation of a specific release. The watch reports an error if another rollout supersedes that revision.
+
+```bash
+kubectl -n stage rollout history deployment/rollout-demo
+kubectl -n stage rollout status deployment/rollout-demo --timeout=2m
+kubectl -n stage get deployment rollout-demo
+kubectl -n stage get pods -l app=rollout-demo
+```
+
+A successful status followed by a failing request is a reason to check the Service and application. Avoid reporting a service recovery based only on the replica count. Record which request you made and from which network location so another operator can reproduce it.
+
+:::exam-lens Distinguish the kind of operation from its evidence
+A Pod template change starts a rollout. Scaling changes the desired count. When an exam task combines both, apply the requested changes and verify the image, replica counts, readiness, and namespace from live reads. Identify the owner before editing a managed Pod directly.
+:::

@@ -7,6 +7,7 @@ exams:
     code: SAA-C03
     version: "exam guide revision 1.1 (2026-10-29)"
     target_for_content: true
+    archetype: cloud-ops
     exam_languages: [en, fr-FR, it, ja, ko, pt-BR, es-419, es-ES, zh-Hans, zh-Hant]
     # Last test dates checked on the AWS certification page 2026-12-19.
     archived_languages: {it: "2026-12-31"}

@@ -7,6 +7,7 @@ exams:
     code: CKA
     version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
     target_for_content: true
+    archetype: systems-cli
     version_notes: "The v1.32 curriculum revision (carried into v1.35 and v1.37) removed etcd backup and restore as a listed competency and added Gateway API, Helm and Kustomize, CRDs and operators, network policies and workload autoscaling. This course follows the v1.37 list only."
     exam_languages: [en, ja, zh-hans]
     language_notes: "The Linux Foundation handbook confirms English, Japanese and Simplified Chinese for CKA exam tasks."

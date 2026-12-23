@@ -19,9 +19,11 @@ Every course must meet this standard before launch. It applies to new courses, s
   - Use official CC BY 4.0 vendor documentation screenshots (for example Microsoft Learn), open-source tool captures, or developer sandbox captures compressed to `.webp` or `.avif` under `content/<vendor>/<exam>/assets/` (shared once across all course languages; max 85 KB per raster image, max 25 KB per `.svg`/`.json`; raw PNG/JPG/GIF/video are rejected by `oca check`).
   - Highlight ONE clear, exact UI control per step (`hotspots`), measured precisely against the real image dimensions and visually verified in headless Chromium before shipping.
   - Every visual or walkthrough referencing a vendor product MUST include a `trademark` attribution notice crediting the owner (and CC BY 4.0 credit where adapted), with zero vendor logos.
+  - Record the exact source of each capture, the license or permission for redistribution, any edits to the image, and the pixel bounds and Chromium evidence for each hotspot.
 - **Hands-on interactive labs (`oca-lab`)**:
   - Supported zero-install browser types: `terminal` (inline Bash/Cisco/Cloud/K8s console with virtual filesystem and pipes), `code` (dark line-numbered IDE + validator/Python runner), `policy` (IAM/RBAC/ACL/firewall evaluator), `subnet` (CIDR calculation drill), and `branch` (governance/troubleshooting decision tree).
-  - Every command, regex validator, test case, and diagnostic message is validated automatically by `oca check` and `app/scan.sh`.
+  - Link to the exact public vendor example or product reference for each worked command, manifest, or policy. Identify adapted names and values and label simulated output.
+  - `oca check` and `app/scan.sh` check widget structure and compile author-supplied patterns. Check behavior against vendor documentation and exercise correct and incorrect inputs in the rendered browser. Record the evidence for each reviewed lesson.
 
 ## Accuracy
 - Every fact (limits, defaults, names, prices, port numbers, timers, command syntax) must be on the cited page or in a standard (RFC, NIST, IEEE). If a fact cannot be verified on an allowed source, leave it out or write it as general practice.

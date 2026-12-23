@@ -19,6 +19,10 @@ sources:
     title: "RFC 9293, Transmission Control Protocol (IETF)"
     checked: 2026-11-25
     expect: ["Transmission Control Protocol"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/security/acls/acls-configuration-guide/access-control-lists.html
+    title: "Cisco IOS XE ACL configuration guide and named extended IPv4 examples"
+    checked: 2026-12-23
+    expect: ["implicit deny", "ip access-list extended", "ip access-group"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -61,36 +65,39 @@ Toggle the ACEs in `STUDENTS-IN` below to enforce top-down first-match evaluatio
 {
   "id": "ccna-l-4-6-acl-policy",
   "type": "policy",
+  "evaluation": "first-match",
   "title": "Debug Top-Down Extended ACL Rules on Vlan20 (STUDENTS-IN)",
   "prompt": "Enable and disable ACEs in STUDENTS-IN so students can reach Internet HTTPS and DNS, are blocked from grades-srv (10.1.1.10), and are denied SSH by implicit deny.",
   "trademark": "Illustrative Cisco IOS XE IPv4 ACL evaluation exercise. Cisco, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with Cisco Systems, Inc.",
   "rules": [
-    { "id": "seq10-deny-grades", "effect": "DENY", "subject": "students-vlan20", "action": "tcp_443", "resource": "grades-srv", "enabled": false },
-    { "id": "seq20-permit-https-any", "effect": "ALLOW", "subject": "students-vlan20", "action": "tcp_443", "resource": "internet-web", "enabled": true },
-    { "id": "seq25-bad-permit-grades", "effect": "ALLOW", "subject": "students-vlan20", "action": "tcp_443", "resource": "grades-srv", "enabled": true },
+    { "id": "seq10-deny-grades", "effect": "DENY", "subject": "students-vlan20", "action": "*", "resource": "grades-srv", "enabled": false },
+    { "id": "seq30-permit-https-any", "effect": "ALLOW", "subject": "students-vlan20", "action": "tcp_443", "resource": "*", "enabled": true },
+    { "id": "seq35-late-deny-grades", "effect": "DENY", "subject": "students-vlan20", "action": "*", "resource": "grades-srv", "enabled": true },
     { "id": "seq40-permit-dns", "effect": "ALLOW", "subject": "students-vlan20", "action": "udp_53", "resource": "dns-srv", "enabled": false },
     { "id": "seq99-bad-permit-ssh", "effect": "ALLOW", "subject": "students-vlan20", "action": "tcp_22", "resource": "core-router", "enabled": true }
   ],
   "requests": [
-    { "label": "Student -> Grades Server (10.1.1.10) TCP 443", "subject": "students-vlan20", "action": "tcp_443", "resource": "grades-srv", "expect": "DENY", "explain": "Enable seq10-deny-grades (and remove seq25-bad-permit-grades) so specific deny comes BEFORE broad HTTPS permits." },
-    { "label": "Student -> Internet Web Server TCP 443", "subject": "students-vlan20", "action": "tcp_443", "resource": "internet-web", "expect": "ALLOW", "explain": "seq20-permit-https-any allows normal HTTPS web browsing." },
+    { "label": "Student -> Grades Server (10.1.1.10) TCP 443", "subject": "students-vlan20", "action": "tcp_443", "resource": "grades-srv", "expect": "DENY", "explain": "Enable seq10-deny-grades so the specific deny matches before seq30. With only seq35 active, seq30 permits this request first." },
+    { "label": "Student -> Internet Web Server TCP 443", "subject": "students-vlan20", "action": "tcp_443", "resource": "internet-web", "expect": "ALLOW", "explain": "seq30-permit-https-any allows HTTPS when an earlier rule does not match." },
     { "label": "Student -> Campus DNS Server UDP 53", "subject": "students-vlan20", "action": "udp_53", "resource": "dns-srv", "expect": "ALLOW", "explain": "Enable seq40-permit-dns; forgetting UDP 53 breaks browsing even when TCP 80/443 are permitted." },
     { "label": "Student -> Core Router TCP 22 (SSH)", "subject": "students-vlan20", "action": "tcp_22", "resource": "core-router", "expect": "DENY", "explain": "Disable seq99-bad-permit-ssh so the invisible implicit deny any blocks student SSH attempts." }
   ]
 }
 ```
 
-## Production IOS XE ACL configurations and hit-counter proof
+## Adapt the IOS XE named ACL example
+
+Cisco's [IOS XE ACL configuration guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/security/acls/acls-configuration-guide/access-control-lists.html) shows how to enter an extended list by name and attach it with `ip access-group`. The lab uses the same first-match decision process on a small set of requests. The router configuration below adapts the syntax to the campus VLANs. It includes HTTP, a DNS resolver destination and a separate management policy for the VTY lines.
 
 ```text
 ! Extended Named ACL applied INBOUND on student SVI Vlan20 (close to source)
 ip access-list extended STUDENTS-IN
  remark Block grades server BEFORE broad web permits
  10 deny   ip  192.168.20.0 0.0.0.255 host 10.1.1.10
- 15 permit icmp 192.168.20.0 0.0.0.255 any echo
  20 permit tcp 192.168.20.0 0.0.0.255 any eq 80
  30 permit tcp 192.168.20.0 0.0.0.255 any eq 443
- 40 permit udp 192.168.20.0 0.0.0.255 any eq 53
+ 40 permit udp 192.168.20.0 0.0.0.255 host 10.1.1.53 eq 53
+ 45 permit tcp 192.168.20.0 0.0.0.255 host 10.1.1.53 eq 53
 interface Vlan20
  ip access-group STUDENTS-IN in
 
@@ -102,7 +109,7 @@ line vty 0 15
  transport input ssh
 ```
 
-Verify active placement (`show ip interface Vlan20 | include access list`) and live hit counters (`show access-lists STUDENTS-IN`):
+Verify active placement with `show ip interface Vlan20 | include access list`. Run `show access-lists STUDENTS-IN` to check the IPv4 rules and their counters. This is illustrative output from the campus example:
 
 ```text
 School-R1# show access-lists STUDENTS-IN
@@ -110,10 +117,19 @@ Extended IP access list STUDENTS-IN
     10 deny ip 192.168.20.0 0.0.0.255 host 10.1.1.10 (12 matches)
     20 permit tcp 192.168.20.0 0.0.0.255 any eq www (1830 matches)
     30 permit tcp 192.168.20.0 0.0.0.255 any eq 443 (25410 matches)
-    40 permit udp 192.168.20.0 0.0.0.255 any eq domain (9102 matches)
+    40 permit udp 192.168.20.0 0.0.0.255 host 10.1.1.53 eq domain (9102 matches)
+    45 permit tcp 192.168.20.0 0.0.0.255 host 10.1.1.53 eq domain (45 matches)
 ```
 
-Notice that referencing a **non-existent** ACL name on an interface (`ip access-group TYPO-IN in`) **permits all traffic silently** on IOS XE rather than denying it, making `show ip interface` verification essential.
+Create the complete list before applying it. Cisco documents that assigning a nonexistent ACL and then adding its first entry can put that entry and the implicit deny into effect immediately. Build and review the list before attaching it to avoid cutting off traffic during a change.
+
+## Collect evidence from the source VLAN
+
+Choose a test workstation on Vlan20 and an approved endpoint for each expected outcome. Record the counters before any tests. Make an HTTPS request to the grades server from the student segment. The deny entry should increment. Make an HTTPS request to a permitted test endpoint and check that the web permit increments. A failed browser request alone is ambiguous. A service can be unavailable even when the network allows its traffic. A matching hit counter helps distinguish this ACL decision from application, DNS or routing failures.
+
+Exercise the approved DNS resolver on UDP and TCP. A client can retry over TCP when the UDP response is truncated, so allowing UDP alone can leave a case intermittent. The lab tests a single UDP request to keep the rule-order exercise short. The device example includes both. Test the managed router's SSH policy from a student workstation and from a separate admin workstation on `192.168.99.0/24`. The VTY policy protects remote access to the router itself. The interface ACL applies to the packets that enter Vlan20 at the routed interface.
+
+An IPv4 ACL does not establish an IPv6 policy. If the student network runs both families, check the equivalent IPv6 policy independently. Keep a working management session or console during the change. Verify the list name and direction before committing the change to startup configuration. Save the verified config and the counter observations in the change ticket so a second operator can reproduce the tests.
 
 :::predict Predict the outcome before checking:
 An extended ACL contains:

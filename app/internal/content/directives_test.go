@@ -111,6 +111,29 @@ func TestWalkthroughEnforcesTrademarkAndBounds(t *testing.T) {
 	if !strings.Contains(res2.HTML, `class="oca-tm-note">Microsoft Entra is a trademark of Microsoft Corporation.</span>`) {
 		t.Errorf("missing trademark attribution footer in %s", res2.HTML)
 	}
+
+	twoTargets := strings.Replace(valid, `"h": 8}]`, `"h": 8}, {"x": 40, "y": 50, "w": 5, "h": 5}]`, 1)
+	res3, err := renderLessonBody([]byte(twoTargets), Markdown())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res3.Problems) != 1 || !strings.Contains(res3.Problems[0], "exactly one pixel-measured hotspot") {
+		t.Fatalf("expected single-target validation, got %v", res3.Problems)
+	}
+}
+
+func TestWidgetValidationChecksBrowserBehavior(t *testing.T) {
+	flow := `{"id":"flow","mode":"flow","title":"Flow","nodes":[{"id":"a","label":"A"},{"id":"b","label":"B"}],"steps":[{"label":"Start","note":"Start at a","active":["missing"]}]}`
+	_, _, _, _, flowProblems := buildWalkthrough(flow)
+	if len(flowProblems) != 1 || !strings.Contains(flowProblems[0], "unknown flow node") {
+		t.Fatalf("expected invalid active node, got %v", flowProblems)
+	}
+
+	lab := `{"id":"lab","type":"code","lang":"yaml","title":"Edit","starter":"a: 1","tests":[{"name":"unimplemented"},{"name":"output","expectOutput":"1"}]}`
+	_, _, _, labProblems := buildLab(lab)
+	if len(labProblems) != 2 || !strings.Contains(labProblems[0], "needs an assertion") || !strings.Contains(labProblems[1], "requires the Python runner") {
+		t.Fatalf("expected unusable test assertions to fail, got %v", labProblems)
+	}
 }
 
 func TestLabDeepValidationAndAssetGuardrails(t *testing.T) {

@@ -52,6 +52,7 @@ type walkthroughStep struct {
 	Hotspots    []hotspotSpec `json:"hotspots,omitempty"`
 	Focus       *hotspotSpec  `json:"focus,omitempty"`
 	ActiveNodes []string      `json:"activeNodes,omitempty"`
+	Active      []string      `json:"active,omitempty"`
 }
 
 type diagRuleSpec struct {
@@ -110,6 +111,7 @@ type labSpec struct {
 	Diagnostics []diagRuleSpec            `json:"diagnostics,omitempty"`
 	Rules       []policyRuleSpec          `json:"rules,omitempty"`
 	Requests    []policyReqSpec           `json:"requests,omitempty"`
+	Evaluation  string                    `json:"evaluation,omitempty"`
 	CIDR        string                    `json:"cidr,omitempty"`
 	Questions   []subnetQSpec             `json:"questions,omitempty"`
 	Start       string                    `json:"start,omitempty"`
@@ -330,7 +332,7 @@ func compactJSON(raw string) (string, error) {
 }
 
 func validateHotspot(wid string, stepIdx int, h hotspotSpec) string {
-	if h.X < 0 || h.Y < 0 || h.W <= 0 || h.H <= 0 || h.X+h.W > 100.5 || h.Y+h.H > 100.5 {
+	if h.X < 0 || h.Y < 0 || h.W <= 0 || h.H <= 0 || h.X+h.W > 100 || h.Y+h.H > 100 {
 		return fmt.Sprintf("oca-walkthrough %q step %d hotspot out of 0..100%% bounds (x=%.1f y=%.1f w=%.1f h=%.1f)", wid, stepIdx+1, h.X, h.Y, h.W, h.H)
 	}
 	return ""
@@ -355,8 +357,10 @@ func buildWalkthrough(raw string) (string, string, []string, string, []string) {
 	if len(spec.Steps) == 0 {
 		probs = append(probs, fmt.Sprintf("oca-walkthrough %q needs at least one step", spec.ID))
 	}
-	if strings.TrimSpace(spec.Platform) != "" && strings.TrimSpace(spec.Trademark) == "" {
-		probs = append(probs, fmt.Sprintf("oca-walkthrough %q references platform %q and must include a trademark attribution notice", spec.ID, spec.Platform))
+	if spec.Mode == "screen" || strings.TrimSpace(spec.Platform) != "" {
+		if strings.TrimSpace(spec.Trademark) == "" {
+			probs = append(probs, fmt.Sprintf("oca-walkthrough %q requires a trademark attribution notice", spec.ID))
+		}
 	}
 
 	nodeSet := map[string]bool{}
@@ -386,14 +390,11 @@ func buildWalkthrough(raw string) (string, string, []string, string, []string) {
 				probs = append(probs, fmt.Sprintf("oca-walkthrough %q step %d screen mode requires alt text", spec.ID, idx+1))
 			}
 			spots := st.Hotspots
-			if len(spots) == 0 && st.Focus != nil {
+			if spots == nil && st.Focus != nil {
 				spots = []hotspotSpec{*st.Focus}
 			}
-			if len(spots) == 0 {
-				probs = append(probs, fmt.Sprintf("oca-walkthrough %q step %d screen mode requires a pixel-measured hotspot", spec.ID, idx+1))
-			}
-			if len(spots) > 2 {
-				probs = append(probs, fmt.Sprintf("oca-walkthrough %q step %d has %d hotspots (keep 1 to 2 focused targets per step)", spec.ID, idx+1, len(spots)))
+			if len(spots) != 1 || (st.Hotspots != nil && st.Focus != nil) {
+				probs = append(probs, fmt.Sprintf("oca-walkthrough %q step %d screen mode requires exactly one pixel-measured hotspot", spec.ID, idx+1))
 			}
 			for _, h := range spots {
 				if msg := validateHotspot(spec.ID, idx, h); msg != "" {
@@ -402,7 +403,11 @@ func buildWalkthrough(raw string) (string, string, []string, string, []string) {
 			}
 		}
 		if spec.Mode == "flow" {
-			for _, an := range st.ActiveNodes {
+			active := st.ActiveNodes
+			if active == nil {
+				active = st.Active
+			}
+			for _, an := range active {
 				if !nodeSet[an] {
 					probs = append(probs, fmt.Sprintf("oca-walkthrough %q step %d references unknown flow node %q", spec.ID, idx+1, an))
 				}
@@ -517,6 +522,12 @@ func buildLab(raw string) (string, string, string, []string) {
 			probs = append(probs, fmt.Sprintf("oca-lab %q code lab needs at least one test", spec.ID))
 		}
 		for i, t := range spec.Tests {
+			if t.MustMatch == "" && t.MustNotMatch == "" && t.ExpectOutput == nil {
+				probs = append(probs, fmt.Sprintf("oca-lab %q test %d needs an assertion", spec.ID, i+1))
+			}
+			if t.ExpectOutput != nil && spec.Lang != "python" {
+				probs = append(probs, fmt.Sprintf("oca-lab %q test %d expectOutput requires the Python runner", spec.ID, i+1))
+			}
 			if t.MustMatch != "" {
 				if msg := checkRegex(fmt.Sprintf("oca-lab %q test %d mustMatch", spec.ID, i+1), t.MustMatch); msg != "" {
 					probs = append(probs, msg)
@@ -534,6 +545,9 @@ func buildLab(raw string) (string, string, string, []string) {
 			}
 		}
 	case "policy":
+		if spec.Evaluation != "" && spec.Evaluation != "deny-overrides" && spec.Evaluation != "first-match" {
+			probs = append(probs, fmt.Sprintf("oca-lab %q unsupported policy evaluation %q", spec.ID, spec.Evaluation))
+		}
 		if len(spec.Rules) == 0 || len(spec.Requests) == 0 {
 			probs = append(probs, fmt.Sprintf("oca-lab %q policy needs rules and requests", spec.ID))
 		}
