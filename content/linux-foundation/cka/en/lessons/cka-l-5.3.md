@@ -8,98 +8,80 @@ title: "Monitoring resource usage with metrics and top"
 summary: "Monitor node and pod resource usage with metrics server, kubectl top, and describe allocated resources."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
-    title: "Debugging Clusters (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Debugging"]
-  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-    title: "Deployments (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Create a Deployment to rollout a ReplicaSet"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+    title: "Resource metrics pipeline (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["working set", "average core usage"]
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/
+    title: "kubectl top pod (Kubernetes v1.37 CLI reference)"
+    checked: 2026-12-23
+    expect: ["--containers", "--sort-by"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+    title: "Resource Management for Pods and Containers (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["resource request", "kube-scheduler"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief A report queue grows while the node average looks normal
+During the monthly close, the reporting service finishes fewer requests per minute and one Pod restarts. The incident ticket contains a cluster-wide average from earlier in the day. Take a current snapshot of resource usage, identify the containers contributing to it, and compare those readings with the actual requests and limits. Determine whether the next check belongs to application monitoring, scheduling, container limits or the metrics pipeline.
+:::
 
-Users report slowness but nobody can say whether CPU saturation, memory growth, or a single noisy pod is responsible. The administrator installs metrics visibility through kubectl top nodes and pods, correlates with requests and limits, and finds one pod consuming four times its request. Resource monitoring is a named troubleshooting competency including metrics server operation.
+## Interpret what the metrics API reports
 
-## What you need to know
+Metrics Server collects resource measurements from kubelets and exposes them through the Metrics API. `kubectl top` reads that API. The [Kubernetes resource metrics reference](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/) shows how measurements move between the runtime, kubelet and Metrics Server. That path is also used by components such as a HorizontalPodAutoscaler when configured to use resource metrics. An API can be serving application objects while the separate metrics path is unavailable.
 
-### Metrics server feeds resource metrics
+CPU usage is an average rate over the measurement window. A reading of 350 millicores represents an average of 0.35 CPU cores during that window. It does not stand for 35 percent of a Pod request unless the relevant request is one core. The clock timestamp and window can matter when a batch Pod cycles between a short burst and idle time. Compare readings during the period of the actual symptom. One sample after the backlog fell can hide the earlier burst.
 
-The metrics server aggregates kubelet summary data into the metrics.k8s.io API powering kubectl top and HPA utilisation. It scrapes kubelets periodically, so values lag seconds to a minute. Absence shows top commands failing with metrics not available. Installation is a standard manifest apply in kube-system with TLS settings for kubelet scraping. The scenario verifies metrics server pods Ready before trusting top output. Resource monitoring begins with knowing the pipeline exists and its freshness limits.
+Memory usage in the resource metrics API is the observed working set at collection time. It estimates memory in use and can include some cached data. It need not match a host process list or the application's heap exactly. A later working set for a restarted container also does not tell you how much memory its previous process held. Look up the container's last termination reason and exit details, then use historical monitoring if your environment captures it. The API does not provide disk, latency, request throughput, or CPU throttling history through `kubectl top`.
 
-Top data is only as fresh as the metrics pipeline. Verify it first.
+| Evidence | What it answers | What you still need |
+|---|---|---|
+| `kubectl top node` | Snapshot of node CPU and memory | Node health, pressure, and allocatable resources |
+| `kubectl top pod --containers` | Current usage for containers in a Pod | Actual resources from admitted Pod spec and previous termination state |
+| Pod spec requests | Values used in scheduling and some utilization calculations | Observed workload usage and headroom |
+| Pod spec limits | Configured limits for the resource | Runtime evidence that a specific limit affected the workload |
+| Application metrics | Latency, error rate and work processed | Correlation with the exact replicas and measurement windows |
 
-### kubectl top ranks consumers instantly
+## Compare the active report Pod with its request and limit
 
-kubectl top nodes ranks node CPU and memory utilisation against capacity. kubectl top pods -n namespace ranks pod consumption, sortable by namespace with --sort-by. The scenario ranks the production namespace and finds the noisy pod exceeding requests persistently. Comparison against requests reveals contention risk, against limits reveals throttling or kill proximity. Top output plus describe allocated resources on nodes gives demand versus reservation views together. Exam tasks check top readings and resource field interpretations.
-
-Rank first, interpret against requests second, act third.
-
-### Describe allocated resources shows reservations
-
-kubectl describe node footer lists pods with requests and limits summed against node allocatable, revealing overcommit risk even when current usage looks calm. ResourceQuotas and LimitRanges context from scheduling lessons reappears here diagnostically. The administrator discovers nodes reserved beyond comfortable levels before pressure events force the lesson. Monitoring combines live usage with reserved capacity, two different risk lenses on the same fleet.
-
-Usage rates burn now. Reservations predict pressure later. Read both.
-
-### Monitoring conclusions drive targeted actions
-
-Noisy pods get rightsized requests or CPU limits tuned. Node saturation gets capacity or rescheduling decisions. Memory growth slopes suggest leaks investigated in logs and heap profiles. The scenario rightsizes the noisy pod requests to measured reality and watches top values normalise against new reservations. Monitoring without actions is trivia collection. CKA tasks simulate usage states expecting identification of top consumers and resource corrections, graded through cluster state.
-
-Findings must change requests, limits, or placements. Otherwise monitoring is decoration.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the unidentified slowness, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the unidentified slowness as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Find and correct the noisiest workload from live usage rankings.
-
-1. Verify metrics server health with kubectl top nodes.
-2. Rank pods by CPU and memory in the production namespace.
-3. Compare top consumers against their requests and limits.
-4. Right-size the noisy pod and watch scheduling re-evaluate.
-5. Confirm node allocated reservations return to sane levels.
+These commands adapt the [kubectl top pod examples](https://v1-37.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/#examples). The Pod name and namespace are from the reporting ticket. Read the named Pod's admitted configuration, since a LimitRange or another admission component can change resource fields when the Pod is created. Keep the measurements and Pod ID together.
 
 ```bash
-kubectl top nodes
-kubectl top pods -n production --sort-by=cpu
-kubectl top pods -n production --sort-by=memory
-kubectl describe node node2 | grep -A8 "Allocated resources"
+kubectl top node
+kubectl -n reports top pod --sort-by=cpu
+kubectl -n reports top pod report-worker-6f7d --containers
+kubectl -n reports get pod report-worker-6f7d -o yaml
+kubectl -n reports describe pod report-worker-6f7d
 ```
 
-Top nodes establish fleet saturation context before pod blame. Sorted pod rankings name the noisy consumer directly. Describe allocated resources shows reservation pressure per node, predicting scheduling trouble beyond current usage. Rightsizing then aligns reservations with measured reality, closing the monitoring loop with a state change graders can observe.
+Suppose the report container reports 600m CPU during a sample and requests 200m. The measured value is three times the request. The container could be using spare CPU on its node. If its configured CPU limit is 800m, that sample alone provides no proof of throttling. Verify throttle metrics and slowdown during load if those metrics are available. Meanwhile, compare the Pod's CPU and memory requests with the node's allocatable resources and scheduled workload. The scheduler relies on requests and constraints when placing Pods. It does not use a snapshot of spare CPU as permission to ignore those requests.
 
-| View | Answers | Blind spot |
-|---|---|---|
-| top nodes | Fleet saturation ranking | Per workload causes |
-| top pods | Consumer ranking | Reservation sums |
-| describe allocated | Reserved versus allocatable | Live usage spikes |
-| HPA metrics | Scaling inputs | Historical trends |
+A 450 MiB working set paired with a 512 MiB memory limit leaves limited headroom in this particular measurement, but the metric does not reconstruct the moment of a restart. In the example ticket, read the previous termination status to see whether it reports `OOMKilled`. Compare it with the container's memory limit and the Node's conditions. An application exit or failed liveness probe can also cause restarts. Fix the issue that matches the timestamps and status, avoiding a blanket increase to every Pod limit. Raising requests may also reduce placement options, which matters if the rollout already has Pending replicas.
 
-## Common pitfalls
+## Diagnose an unavailable metrics path separately
 
-- **Trusting stale top output.** Pipeline lag misleads peak judgements. Check freshness.
-- **Rightsizing from single samples.** Peaks distort. Use sustained readings.
-- **Ignoring reservations.** Calm usage can hide overcommit. Read describe footers.
-- **Monitoring without action.** Rankings must change specs. Right-size findings.
-- **Blaming nodes for pod noise.** Rankings localise consumers. Fix workloads first.
+When top cannot fetch data, note whether all namespace and node requests fail or only metrics for one newly created Pod are missing. Newly started workloads may not have a measurement yet. If several older Pods across namespaces lack measurements, inspect the configured metrics API registration first. When your cluster uses the aggregated Metrics API, the APIService shows whether requests can reach it. Query the authorized status for `v1beta1.metrics.k8s.io` and check its conditions. Look up the installed metrics component through your cluster inventory rather than assuming a Deployment name or namespace.
 
-## Exam focus
+```bash
+kubectl get apiservice v1beta1.metrics.k8s.io
+kubectl describe apiservice v1beta1.metrics.k8s.io
+kubectl get --raw='/apis/metrics.k8s.io/v1beta1/namespaces/reports/pods'
+```
 
-- Operate metrics server and kubectl top views.
-- Rank node and pod consumers by resources.
-- Interpret usage against requests and limits.
-- Right-size workloads from measured findings.
+A missing APIService can indicate Metrics Server was never installed. A registered yet unavailable API can indicate routing, readiness, or configuration problems. Confirm the configured Service and backing Pods are reachable. If the API works but a particular node lacks metrics, inspect the collection errors from the metrics component for that node and verify the expected kubelet endpoint and credentials under the cluster's standard trust configuration. Compare a working node with the affected node and use the messages to decide whether collection or the workload itself requires attention.
 
-## Summary
+The raw response includes measurement timestamps and windows for returned Pods. Use those fields when comparing sample times across nodes. Collect the Pod inventory separately, since the absence of a Pod in the metrics response is distinct from a Pod reporting low usage. A permission error is also a separate result. Review access to the metrics API with the account running the check before drawing conclusions about the collection service.
 
-- The unidentified slowness comes first: read current cluster state before changing anything.
-- **Metrics server feeds resource metrics**: The metrics server aggregates kubelet summary data into the metrics.
-- **kubectl top ranks consumers instantly**: kubectl top nodes ranks node CPU and memory utilisation against capacity.
-- **Describe allocated resources shows reservations**: kubectl describe node footer lists pods with requests and limits summed against node allocatable, revealing overcommit risk even when current usage looks calm.
-- **Monitoring conclusions drive targeted actions**: Noisy pods get rightsized requests or CPU limits tuned.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+## Recheck at the workload's actual operating point
+
+Reproduce the observed load with approved inputs in staging, or use measurements collected during a representative production window. Record the request rate, latency or queue time, actual CPU usage, requests, memory measurements and any termination reason. A higher CPU number could mean the newly healthy worker is processing more reports. Correlate that number with throughput and error rates before interpreting it as a regression. If a fix changes scheduling requests, verify replacement Pods still land on eligible nodes. If it changes limits, verify the restart pattern and the application's work complete within its expected time.
+
+Compare several samples taken during the same kind of workload. Include the affected sidecar when its resource usage competes with the application container or brings its own limit into play. Close the ticket with the application outcome and the observed resource changes, rather than substituting a single utilization reading for the service result.
+
+:::exam-lens Compare usage, requests and limits
+Use the correct level of metrics for the question. Verify Metrics API access when samples are missing, then use Pod state and workload evidence to interpret the readings.
+:::

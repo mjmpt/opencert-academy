@@ -8,99 +8,80 @@ title: "Troubleshooting clusters and nodes: conditions and events"
 summary: "Diagnose node NotReady conditions, kubelet failures, and cluster health from describe output and events."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/
     title: "Debugging Clusters (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Debugging"]
-  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
-    title: "Cluster Networking (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["networking"]
+    checked: 2026-12-23
+    expect: ["kubectl describe node kube-worker-1"]
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/node/node-status/
+    title: "Node Status (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["SchedulingDisabled", "node.kubernetes.io/unreachable"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/architecture/leases/
+    title: "Leases (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["kube-node-lease", "spec.renewTime"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/overview/working-with-objects/field-selectors/
+    title: "Field Selectors (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["spec.nodeName", "involvedObject.name"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief A worker stopped reporting during a rollout
+A reporting rollout is waiting for new replicas. Monitoring shows one worker, `worker-east-2`, as NotReady, but neighboring workers still serve traffic and `kubectl` can list Nodes. The incident commander asks for the last heartbeat, the impact on the reporting workload, and evidence that identifies which layer to investigate before restarting services.
+:::
 
-Several pods pend while one node flips NotReady intermittently. The node showsroutes and kubelet restarts chase each other. The administrator reads node conditions, kubelet journal errors, and cluster events before touching workloads. Cluster and node troubleshooting carries the heaviest CKA domain weight at thirty percent combined with related tasks.
+## Separate missing status from reported unhealthiness
 
-## What you need to know
+Begin by confirming which cluster your terminal is using. A working API response for this context means you can investigate Node objects from the control plane. If the context instead points to the wrong cluster or every API request fails, a NotReady hypothesis is premature. Record the current context and the exact Node name. Compare the affected node with a healthy peer in the same environment. One stale worker and many stale workers present different incident scopes.
 
-### Node conditions narrate node health
+The Node `Ready` condition conveys more detail than the short STATUS column. `True` means the node is healthy and can accept Pods. `False` means the node is reporting an unhealthy status. `Unknown` can indicate the control plane has stopped receiving timely heartbeats. Look at the reason, message and transition time. A stale heartbeat can occur after kubelet failure or a break in connectivity between the node and API server. A single status line cannot distinguish those causes. The [Node status reference](https://v1-37.docs.kubernetes.io/docs/reference/node/node-status/) describes these conditions and the related node taints.
 
-kubectl describe node reports conditions including Ready, MemoryPressure, DiskPressure, PIDPressure, and NetworkUnavailable with reasons, messages, and last transitions. Ready Unknown or False with kubelet stopped heartbeats points at node or kubelet failure. DiskPressure explains image garbage collection pressure and pod evictions. The scenario node shows NetworkUnavailable True tying pod network failures to CNI on that node specifically. Conditions are structured health statements, superior to guessing from workload symptoms.
+A node has a matching Lease in the `kube-node-lease` namespace. The kubelet updates its `spec.renewTime` as part of the heartbeat described in the [Lease reference](https://v1-37.docs.kubernetes.io/docs/concepts/architecture/leases/#node-heartbeats). Compare the most recent renewal with an unaffected worker, then read it again after an interval. A renewing timestamp establishes recent API updates. It does not show that the container runtime works or the node can start a Pod. A healthy Lease alongside `Ready=False` is a reason to inspect the message from the node and check the failing component directly.
 
-Conditions with reasons localise node faults faster than pod symptoms.
+| Evidence | Likely meaning | Check next |
+|---|---|---|
+| `Ready=Unknown` and stale Lease | A recent heartbeat did not reach the control plane | Kubelet process and node-to-API path |
+| `Ready=False` and recently renewed Lease | The node can report, but some required condition or component is unhealthy | Reason and message, kubelet logs, and the named dependency |
+| `Ready=True` and `SchedulingDisabled` | Node is healthy but scheduling is administratively disabled | `spec.unschedulable`, maintenance ticket, and any taints |
+| `DiskPressure=True`, or memory or PID pressure | A resource shortage on the node affects placement or running Pods | The specific resource and its consumers |
+| Nodes healthy but a Pod is Pending | Node health alone may be unrelated to this Pod | Scheduler events, requests, affinities and volumes |
 
-### Kubelet is the node agent to inspect
+`SchedulingDisabled` is a human-readable marker, not a Node condition. It reflects the node's `spec.unschedulable` field. Read taints separately. The control plane can add `node.kubernetes.io/unreachable` for `Ready=Unknown` and `node.kubernetes.io/not-ready` for `Ready=False`. A taint's effect and the Pod's tolerations determine whether it can schedule or be evicted. Do not remove a condition-related taint to paper over the underlying incident.
 
-kubelet runs on every node managing pods, probes, image pulls, and status reporting to the API. journalctl -u kubelet exposes runtime, CNI, and probe failures. kubelet configuration and certificates affect API connectivity. Node NotReady after kubelet failure recovers when kubelet restarts reporting Ready. The administrator reads kubelet logs on the affected node before restarting anything. Exam environments simulate node faults in seeded clusters, expecting condition reading and log discipline.
+## Reproduce the vendor example with the ticket's worker name
 
-Kubelet logs name CNI, runtime, and probe faults per node.
-
-### Events record cluster behaviour chronologically
-
-Events capture scheduling decisions, failed pulls, probe failures, and binding outcomes with timestamps across objects. Cluster scoped event listing during incidents orders cause and effect. The scenario events show network plugin errors preceding pod failures, ordering the investigation correctly. Event retention is limited, so incidents reward prompt reading. kubectl get events --sort-by=.metadata.creationTimestamp is the incident timeline command. Component health synthesis draws on events plus conditions plus logs together.
-
-Event timelines order causes before effects. Read them early in incidents.
-
-### Cordoning contains node faults safely
-
-When nodes misbehave, cordon stops new placements while diagnosis proceeds, and drain moves workloads if evacuation is decided. Node remediation decisions balance workload disruption against fault spread. The scenario cordons the flapping node while CNI repairs proceed, preventing new pods landing into broken networking. CKA troubleshooting tasks grade containment actions alongside diagnosis. Node lifecycle operations from installation lessons become incident tools here.
-
-Cordon first when nodes misbehave. Diagnosis continues without new victims.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the flapping NotReady node, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the flapping NotReady node as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Diagnose a NotReady node from conditions, kubelet logs, and events.
-
-1. Read node conditions and identify the failing reason.
-2. Inspect kubelet journal on the node for CNI or runtime errors.
-3. Build an event timeline around the fault window.
-4. Cordon the node to stop new placements during repair.
-5. Restore the fault cause and verify Ready condition returns.
+The [Kubernetes cluster troubleshooting example](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/#example-debugging-a-downunreachable-node) compares a Node listing with `kubectl describe node` on an unreachable worker. These read-only variants extend it with the heartbeat and workload placement. Use commands in a context you administer and substitute the actual Node name.
 
 ```bash
-kubectl describe node node3 | grep -A12 Conditions
-kubectl get events -A --sort-by=.metadata.creationTimestamp | tail -30
-ssh node3 journalctl -u kubelet -n 80 --no-pager
-kubectl cordon node3
-kubectl get nodes
+kubectl config current-context
+kubectl get nodes -o wide
+kubectl describe node worker-east-2
+kubectl -n kube-node-lease get lease worker-east-2 -o jsonpath='{.spec.renewTime}{"\n"}'
+kubectl get pods -A --field-selector spec.nodeName=worker-east-2 -o wide
 ```
 
-Node conditions name the fault category before any host access. Event timeline orders plugin failures against pod symptoms, proving sequence. Kubelet journal on the node supplies the mechanism behind the condition. Cordoning protects pending workloads while repair proceeds, and nodes listing verifies containment and eventual recovery states.
+The Node describe output gives conditions, taints, allocatable resources and recent events. The Pod field selector returns workloads assigned to that node across namespaces. Keep the affected workload separately identified by the namespace and Pod name so the system DaemonSets do not obscure a failing application. Read events on the affected Pod and identify its controller before making any change. During recovery a Deployment may create a different Pod on another node. Resolve that Pod's owner and readiness before treating an unchanged replica count as recovery.
 
-| Signal | Source | Points at |
-|---|---|---|
-| Condition reasons | describe node | Pressure or network faults |
-| Kubelet journal | Node host logs | Runtime, CNI, probe errors |
-| Events timeline | API objects | Scheduling and pull failures |
-| Pod symptoms | Workload status | Effect, not cause |
+The list above does not include Pods that have yet to be assigned. If the reporting Pod has no node name, use that Pod's `kubectl describe` output to find its scheduling events. Check requests against allocatable resources and compare the workload's selectors and tolerations with the eligible Nodes. A Node can be missing from the feasible set even when it reports Ready. The claim that a particular failed worker caused the rollout only holds if replacing its capacity or restoring that path lets this workload schedule.
 
-## Common pitfalls
+When a worker is unreachable, API data about running containers can lag behind what is happening on that worker. Verify the fate of workloads with persistent storage or a single-writer requirement before using a forced recovery procedure. A replacement serving traffic on another worker is evidence for application recovery, while a stale old Pod record still requires investigation. Compare the Node condition's transition timestamp with the Lease renewal and the time of the incident alert. Those timestamps have different meanings. Their sequence helps identify whether the alert followed a lost connection or a newly reported component failure.
 
-- **Restarting pods for node faults.** Leaves causes untouched. Read conditions first.
-- **Ignoring pressure conditions.** DiskPressure evicts with reasons logged. Free disk deliberately.
-- **Late event reading.** Retention expires evidence. Timeline early.
-- **Uncordoning without cause fixed.** New pods hit broken nodes. Verify condition recovery.
-- **Host guessing remotely.** Kubelet logs localise mechanism. Read node journals.
+:::warning Keep evidence from before a restart
+A symptom that disappears briefly after a restart still needs a diagnosis. Save the Node condition, last heartbeat, and time-bounded logs before resetting kubelet or its runtime. On an authorized node with a systemd-managed kubelet, use the node journal and service configuration to confirm what failed. Restrict log access to the authorized incident team.
+:::
 
-## Exam focus
+## Verify that the node and the workload both recover
 
-- Read node conditions and pressure signals.
-- Interpret kubelet logs for node-local faults.
-- Build event timelines during incidents.
-- Contain faulty nodes with cordon and drain decisions.
+After the repair, check that the Lease advances and that the Node returns to `Ready=True` without the original message reappearing. If the node was cordoned during the work, keep that administrative state in mind when reading the Node listing. Only return it to scheduling when the maintenance plan allows it. Check the original worker and the healthy peer again to confirm there is no growing pattern among nodes that use the same network or image.
 
-## Summary
+Next confirm that the relevant controller can place a replacement replica and that it becomes Ready. If a Service fronts the rollout, check that the appropriate endpoint appears and that a real request from the reporting client succeeds. When the incident involves no evictions, verify service on the existing worker as well. If the Lease resumes but new Pods still fail to start, follow the Pod events and inspect the runtime or CNI status instead of repeating the repair.
 
-- The flapping notready node comes first: read current cluster state before changing anything.
-- **Node conditions narrate node health**: kubectl describe node reports conditions including Ready, MemoryPressure, DiskPressure, PIDPressure, and NetworkUnavailable with reasons, messages, and last transitions.
-- **Kubelet is the node agent to inspect**: kubelet runs on every node managing pods, probes, image pulls, and status reporting to the API.
-- **Events record cluster behaviour chronologically**: Events capture scheduling decisions, failed pulls, probe failures, and binding outcomes with timestamps across objects.
-- **Cordoning contains node faults safely**: When nodes misbehave, cordon stops new placements while diagnosis proceeds, and drain moves workloads if evacuation is decided.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+Record the first failed condition, last observed heartbeat before recovery, repair time, renewed Lease and readiness confirmation. The time sequence makes it possible to connect the repair to the result and distinguish a recurring fault from old events that remain visible.
+
+:::exam-lens Follow the failing evidence
+Use Node conditions and its Lease to distinguish an unreachable worker from a worker which reports a fault. Use Pod scheduling and readiness events to prove the application effect before and after the repair.
+:::
