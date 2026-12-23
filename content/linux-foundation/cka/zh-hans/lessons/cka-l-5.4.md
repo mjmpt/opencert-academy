@@ -6,84 +6,85 @@ title: "容器输出流：日志与事件实战"
 summary: "读取当前和先前容器日志、跟踪输出流，并检查多容器及重启前后的输出。"
 ---
 
-## 场景
+:::brief 重启后的 worker 日志中找不到上次退出的错误
+`reports` 命名空间中的队列消费者在发布期间重启了两次。当前日志显示它正在等待任务，边车的状态也正常。根据工单中的重启时间，找到对应的容器日志，并与终止状态和 Pod 事件核对。
+:::
 
-应用不断崩溃，每次重启都会丢失错误记录；多容器 Pod 的日志又分散在各个 sidecar 中。管理员读取先前容器日志，在实时故障期间跟踪输出流，为日志添加时间戳，并按顺序收集 init 和应用容器的日志。管理输出流是 CKA 明确的排障考点。
+## 选中容器和运行实例
 
-## 需要了解的内容
+Pod 可能同时运行应用和边车。通过 Pod 规格或 `describe` 输出确定容器名称、当前状态和上次终止状态。`kubectl logs -c` 选中容器，`--previous` 查找同一 Pod 内该容器上一个已终止实例的日志。Deployment 创建了另一 Pod 时，这个选项无法读取原 Pod 的日志。
 
-### Kubectl logs 读取容器 stdout 和 stderr
+先看上次终止理由与退出码。启动配置错误可能出现在前一个容器的标准错误流，而新实例只输出当前运行情况。镜像拉取失败发生在应用启动前，可以通过事件定位。容器入口程序成功退出后，也可能按重启策略再次启动。定位故障时检查事件和日志是否对应同一容器和时间。
 
-容器将日志写入 stdout 和 stderr，runtime 会捕获这些输出，kubectl logs pod -c container 可查看日志。发生故障时，操作人员可使用 --tail、--since、--since-time、--timestamps 和 -f follow 等选项筛选或跟踪输出流。Init container 的日志可通过容器名称单独访问。场景中的应用在退出前几秒写入致命错误，即使容器重启后，这些日志也可能仍可读取。读取日志时要准确指定 Pod 和容器名称；需要时可用 -l selector 选择 Pod。
+:::predict Pod 中有 worker 和 proxy，只有 worker 重启了。怎样选择 worker 上一个实例的日志？
+:::
 
-对于同一容器保留的、已终止的上一个实例，应使用 --previous。它无法检索已轮转的文件。kubectl logs 只能访问所选实例的最新日志文件。
+## 采集与重启有关的时间范围
 
-### 多容器 Pod 会将问题线索分散到不同日志流
-
-Sidecar、代理和主容器各自生成独立输出流。有效排查应按依赖顺序查看每个容器的输出：先看代理错误，再判断应用代码。使用 kubectl logs 指定容器名称，或在较新的 kubectl 中使用 all-containers 选项，可以收集完整的 Pod 信息。场景中的 envoy sidecar 日志显示上游连接重置，而应用原本以为是自己的代码出错。理解输出流彼此独立，可避免故障期间只盯着单个容器。
-
-推测应用代码之前，先查看 sidecar 输出流。
-
-### 日志轮转与保留期限制历史记录
-
-Kubelet 与容器 runtime 协同管理容器日志轮转。保留限制可配置，具体取决于 kubelet 设置和 runtime 集成；不要假设所有集群都有固定的大小或文件数量。默认情况下，kubelet 会在容器重启后保留一个已终止实例及其日志。驱逐 Pod 会删除其本地容器日志。主机上的 /var/log/pods 和 /var/log/containers 中保存底层日志记录，可供检查。节点压力课程中修复日志轮转，也能保留诊断历史。考试特别考查读取先前日志的熟练度，因为崩溃证据就在其中。
-
-达到限制后，轮转会删除较旧的本地日志数据。如果需要比节点本地文件更长的保留期，应将日志导出到集群级日志后端。
-
-### Events 与日志结合可还原集群因果关系
-
-探针失败、拉取错误、调度决策和驱逐原因记录在 events 中；应用行为则记录在日志中。完整诊断需要同时读取两者：events 说明平台采取了什么操作，日志反映应用如何响应。场景中，管理员将 readiness 失败事件与应用日志错误组成时间线，从而梳理原因顺序。kubectl describe 可方便地查看每个对象的近期 events。理解输出流也包括掌握不同证据来源分别能回答什么问题。
-
-日志解释应用行为。Events 解释平台操作。两者都要看。
-
-验证时，应通过第二条命令重新读取集群状态，而不是只凭记忆判断刚才执行的 apply。对于即将消失的崩溃证据，使用 kubectl get 和 kubectl describe 查看对象，再检查评分所需字段：image、replicas、就绪数量、endpoints、binding 或 condition。观察 rollout 和 readiness 直到状态收敛，不要假设 API 接受请求就代表集群已经收敛，因为控制器会异步协调，考试环境也会等待就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC，或选择了错误 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见状态才是有效证据，评分器模拟的是修复后的实际行为。应把即将消失的崩溃证据当作收敛问题，而不是单条命令的问题：API server 接受清单只是起点，控制器、kubelet 和云集成组件都需要分别完成协调，期望状态才会成为可观察行为。按对象类型设计第二来源验证。Deployment 通过 ReplicaSet 数量和 rollout 状态收敛。Service 要用 DNS 查询和 EndpointSlice 验证，不能只看 Service YAML。存储 claim 要检查 Bound 状态，并依次确认 Pod 挂载成功。Node 要检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果两个来源结果不一致，应以控制器可见的运行时状态为准，并在产生错误视图的配置源处修复。把命令输出和时间戳写入工单，让同事无需听你讲解也能复现检查，然后再宣布完成。这样可以将偶然成功的 apply 变成有依据的运维操作；在限时性能考试中，也能避免代价最高的失误：上一项任务始终没有收敛，你却已经转去做下一项。时间紧迫时，先运行最快的只读验证，再观察较慢的收敛过程，这样即使时钟迫使你重新分配精力，也能先保存已取得的证据。
-
-## 实际操作
-
-跨重启收集崩溃容器的证据链。
-
-1. 实时故障期间读取带时间戳的当前日志。
-2. 容器崩溃并重启后，读取上一个容器实例的日志。
-3. 按顺序分别收集 sidecar 和应用输出流。
-4. 将日志时间戳与 Pod events 对照。
-5. 找出当前容器输出中已看不到的致命错误。
+命令改编自[Kubernetes logs 官方参考](https://v1-37.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/#examples)、[查看之前实例的日志示例](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#examining-pod-logs)和[按对象筛选事件](https://v1-37.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_events/#examples)。在同一 context 和命名空间读取各项证据。
 
 ```bash
-kubectl logs pod/api-7d9 -c api --tail=100 --timestamps
-kubectl logs pod/api-7d9 -c api --previous --tail=100
-kubectl logs pod/api-7d9 -c proxy --tail=50
-kubectl describe pod api-7d9 | grep -A12 Events
+kubectl -n reports describe pod report-worker-6f7d
+kubectl -n reports logs report-worker-6f7d -c worker --previous --timestamps --tail=80
+kubectl -n reports events --for pod/report-worker-6f7d
+kubectl -n reports logs report-worker-6f7d -c worker --since=15m --timestamps
 ```
 
-先检查带时间戳的当前日志，再读取先前容器日志，找回重启后遗失的致命错误记录。Sidecar 代理日志可将网络故障与应用故障区分开。Describe events 提供探针失败和重启相关的平台因果信息。结合不同输出流，能还原仅看单个来源无法发现的崩溃过程。
+要复现固定时间范围，可选择 `--since` 或使用接受 RFC3339 时间戳的 `--since-time`。把应用消息中的时间和命令添加的时间戳分开记录。启动失败时如果出现大量重试，`--tail` 所保留的最后若干行可能没有最早的错误。排查较长时间窗口或已替换的 Pod 时，查询已配置的集中日志系统。
 
-| 来源 | 是否跨重启保留 | 适用情况 |
-|---|---|---|
-| 当前日志 | 否 | 跟踪实时故障 |
-| 先前日志 | 仅保留前一次重启 | 诊断 CrashLoop 原因 |
-| Sidecar 日志 | 按容器分别输出 | 代理和 service mesh 故障 |
-| Events | 在对象相关时间段内保留 | 梳理平台操作因果关系 |
+使用 `-f` 追踪选定容器的日志，从另一个终端发出获准的测试请求后结束观察。若观察期间日志流结束，复查 Pod 的运行状态和重启次数，确保后续读取的还是所需实例。
 
-## 常见错误
+```bash
+kubectl -n reports logs -f report-worker-6f7d -c worker --tail=20 --timestamps
+```
 
-- **崩溃后只看当前日志。** 致命错误可能在先前日志中。应先读取。
-- **只盯着一个容器。** 一半故障可能出在 sidecar。查看所有输出流。
-- **收集未带时间戳的故障日志。** 无法确定顺序。始终添加时间戳。
-- **错过日志轮转保留期。** 历史记录会悄然消失。尽早采集。
-- **查看日志却不对照 events。** 应用症状缺少平台侧原因。结合两类来源。
+发布包含多个副本时，先用应用的请求或任务标识查出处理请求的 Pod。读取多个来源的日志可用 `--prefix` 标明 Pod 和容器。旧 ReplicaSet 和新 ReplicaSet 可以共用标签，判断事件属于哪次发布时要检查 Pod 所有者和创建时间。若应用错误和事件出现时间不同，保留两个时间点，并关注重复故障是否呈现相同顺序。
 
-## 考试重点
+## 在模拟发布中检查前一个实例
 
-- 使用 kubectl logs 的 tail、since 和 timestamps 选项。
-- 通过先前日志诊断 CrashLoop。
-- 按依赖顺序收集多容器输出流。
-- 结合 events 分析日志因果关系。
+```oca-lab
+{
+  "id": "cka-l-5-4-previous-logs",
+  "type": "terminal",
+  "title": "查找 worker 上一个实例的错误",
+  "prompt": "执行只读 kubectl 命令，查找与此次重启对应的 worker 实例。",
+  "promptText": "stage-admin$",
+  "hostTitle": "Kubernetes 日志和事件练习",
+  "envBadge": "模拟环境",
+  "welcome": "这是只读模拟。report-worker-6f7d 中有 worker 和 proxy 两个容器，worker 已重启。",
+  "trademark": "基于 Kubernetes 官方文档的浏览器模拟。Kubernetes 是 The Linux Foundation 的商标。OpenCert Academy 与 The Linux Foundation 无隶属关系。",
+  "tasks": [
+    {
+      "id": "previous",
+      "prompt": "读取 worker 上一个实例的最后 80 行输出并显示时间戳。",
+      "hint": "运行 kubectl -n reports logs report-worker-6f7d -c worker --previous --timestamps --tail=80。",
+      "accept": [
+        "^kubectl -n reports logs report-worker-6f7d -c worker --previous --timestamps --tail=80$"
+      ]
+    },
+    {
+      "id": "events",
+      "prompt": "显示 reports 命名空间中与这个 Pod 对应的事件。",
+      "hint": "运行 kubectl -n reports events --for pod/report-worker-6f7d。",
+      "accept": [
+        "^kubectl -n reports events --for pod/report-worker-6f7d$"
+      ]
+    }
+  ],
+  "commands": {
+    "kubectl -n reports logs report-worker-6f7d -c worker --previous --timestamps --tail=80": "2026-12-23T09:18:04Z ERROR worker startup: report template path /app/templates/receipts.yaml does not exist",
+    "kubectl -n reports logs report-worker-6f7d -c worker": "worker ready; waiting for new reports",
+    "kubectl -n reports events --for pod/report-worker-6f7d": "LAST SEEN   TYPE      REASON    OBJECT                   MESSAGE\n3m          Warning   BackOff   pod/report-worker-6f7d   Back-off restarting failed container worker"
+  }
+}
+```
 
-## 小结
+前一个实例提示找不到模板路径。`BackOff` 说明 kubelet 正在对失败容器的重启进行退避。核对哪个卷应挂载模板、应用使用的路径以及准入后的 Pod 规格。修复后检查实际文件、Pod 就绪状态和重启次数，再通过一笔已知请求验证报表任务能否完成。
 
-- 优先处理即将消失的崩溃证据：变更前读取当前集群状态。
-- **Kubectl logs 读取容器 stdout 和 stderr：** 容器将日志写入 stdout 和 stderr，runtime 捕获这些输出后，可通过 kubectl logs pod -c container 查看。
-- **多容器 Pod 会将问题线索分散到不同日志流：** Sidecar、代理和主容器分别生成独立输出流。
-- **日志轮转与保留期限制历史记录：** Kubelet 与容器 runtime 协同管理日志轮转。保留限制可配置，并取决于 kubelet 设置和 runtime 集成；不要假设大小或文件数固定。
-- **Events 与日志结合可还原集群因果关系：** 探针失败、拉取错误、调度决策和驱逐原因记录在 events 中，而应用行为记录在日志中。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不能只凭 apply 成功判断。
+## 确认可用日志的保留范围
+
+[Kubernetes 日志架构](https://v1-37.docs.kubernetes.io/docs/concepts/cluster-administration/logging/#log-rotation)说明容器运行时如何保存标准输出和标准错误，以及 kubelet 如何轮转日志。`kubectl logs` 读取最新的日志文件。需要更早的轮转记录或已删除 Pod 的日志时，若集群已配置集中采集，按命名空间、Pod 或容器标识和时间窗口查询。应用仅写入自定义文件时，需要单独配置该路径的采集。工单记录 Pod 名称、必要时的 UID、容器名称、退出原因和事件时间，附上排查所必需的日志片段。
+
+:::exam-lens 将日志与实际故障实例对应
+显式指定命名空间、Pod 和容器。同一 Pod 最近一次重启用 `--previous` 查证，启动前的问题查看 Pod 事件。
+:::

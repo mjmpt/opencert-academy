@@ -6,84 +6,50 @@ title: "metricsとtopによるresource使用量の監視"
 summary: "metrics server、kubectl top、describeの割り当て済みresource情報でnodeとpodの使用量を監視します。"
 ---
 
-## シナリオ
+:::brief レポートの待ち行列が増えているのに、ノードの平均使用量は低い
+月次締めの処理中にレポートの完了件数が減り、Pod が一つ再起動しました。チケットに添付されたクラスタ全体の平均値は数時間前のものです。影響を受けた Pod の現在の使用量と各コンテナの要求量、上限を確認し、次に調べるべき箇所を見極めます。
+:::
 
-userから遅いと報告されますが、CPU飽和、memory増加、特定podの過剰使用のどれが原因か分かりません。管理者はkubectl top nodesとpodsでmetricsを確認できるようにし、requestsとlimitsを照合して、requestの4倍を消費するpodを見つけます。resource監視はmetrics serverの運用を含むtroubleshooting competencyです。
+## Metrics API が返す値を読む
 
-## 押さえておく知識
+Metrics Server は kubelet からリソース使用量を収集し、Metrics API を公開します。`kubectl top` はその API を参照します。リソース指標を用いるよう設定した HorizontalPodAutoscaler もこの経路を使います。Kubernetes API が Pod を返していても、Metrics API が利用できない場合があります。[リソースメトリクスの収集経路](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/)で収集元と経路を確認します。
 
-### Metrics serverがresource metricsを提供する
+CPU は計測期間の平均使用量です。350m は 0.35 コア分を意味し、要求量が 1 コアの場合にだけ要求量の 35% に相当します。短時間だけ集中して処理する Pod は、ピーク後に見ると使用量が低く見えます。時刻と計測期間を確認し、症状が出た時間帯と対応づけます。
 
-metrics serverはkubeletのsummary dataを集約し、kubectl topとHPAのutilisationを支えるmetrics.k8s.io APIに提供します。定期的にkubeletをscrapeするため、値には数秒から1分ほどの遅れがあります。metricsが利用できない場合、top commandはmetrics not availableのerrorになります。通常はkube-systemに標準manifestをapplyして導入し、kubelet scrapingのTLS設定を行います。このシナリオではkubectl topの結果を信頼する前にmetrics server podがReadyか確認します。resource監視ではmetricsの流れが存在することと鮮度の限界を理解する必要があります。
+メモリは収集時点におけるワーキングセットの推定値です。一部のキャッシュを含むことがあり、アプリケーションのヒープ使用量やホスト側のプロセス一覧の値とは一致しない場合があります。再起動後の値から直前のプロセスの使用量を再現することはできません。前回の終了理由と監視履歴を確認します。待ち行列や応答時間、スロットリング履歴の確認には別の指標が必要です。
 
-topのdataはmetrics pipelineと同程度に新しいだけです。最初にpipelineを確認します。
+## 稼働中のレポート Pod の要求量と上限を照合する
 
-### kubectl topで使用量の多い対象をすぐに特定する
-
-kubectl top nodesはnodeのCPUとmemory使用量をcapacityに対する割合で比較し、使用量順に表示します。kubectl top pods -n namespaceはnamespace内のpod使用量を表示し、--sort-byで並べ替えられます。このシナリオではproduction namespaceを並べ、requestを継続的に超える過剰なpodを見つけます。requestsと比較すると競合のriskが分かり、limitsと比べるとthrottlingやkillの可能性が分かります。top出力にnodeの割り当て済みresourceをdescribeで確認した結果を合わせると、需要と予約を比較できます。試験ではtopの読み取りとresource fieldの解釈が問われます。
-
-まず多い順に並べ、次にrequestと比較して解釈し、その後に対処します。
-
-### describeの割り当て済みresourceに予約量が表示される
-
-kubectl describe nodeの末尾には、各podのrequestとlimitの合計がnode allocatableとともに表示されます。現在の使用量が低くてもovercommitのriskが分かります。schedulingのlessonで扱ったResourceQuotaとLimitRangeも、ここでは診断の背景情報になります。管理者はpressure eventが起きる前に、nodeの予約量が安全な範囲を超えていることを発見します。監視では稼働中の使用量と予約capacityを合わせて見ます。同じfleetを異なる観点で見るrisk情報です。
-
-使用量は今の負荷を示します。予約量は将来のpressureを予測します。両方を確認します。
-
-### 監視結果から対象を絞って対処する
-
-過剰なpodではrequestを実態に合わせるかCPU limitを調整します。nodeが飽和していればcapacity追加または再配置を判断します。memoryの増加傾向からleakを疑う場合はlogやheap profileを調べます。このシナリオでは過剰なpodのrequestを実測に合わせ、topの値が新しい予約量に対して正常化する様子を確認します。対処につながらない監視は、単なる情報収集です。CKA taskでは使用状況を再現し、最も多く使う対象を特定してresourceを修正することが求められ、cluster stateで採点されます。
-
-監視結果はrequest、limit、または配置の変更につなげます。そうしなければ飾りにすぎません。
-
-検証では、実行したapplyを記憶に頼るのではなく、2つ目のcommandでcluster stateを読み返します。原因が分からない遅延の場合、kubectl getとkubectl describeでobjectを確認し、採点対象のfield、たとえばimage、replica数、ready数、endpoint、binding、conditionを調べます。APIが受け付けたからといってclusterが収束したと決めつけず、rolloutとreadinessが落ち着くまで確認します。controllerは非同期にreconcileし、試験のsnapshotはready stateを待つためです。関連objectも確認します。selectorが誤ったService、誤ったPVにbindされたPVC、誤ったpodを選択するNetworkPolicyは、applyに成功しても期待する動作になりません。performance試験ではcontrollerから見えるstateだけが証拠となり、graderが修正後の挙動をsimulateするため、timestamp付きのkubectl出力をticketに記録します。原因が分からない遅延を単一commandではなく収束の問題として扱います。API serverがmanifestを受け付けたのは開始の合図であり、完了ではありません。望ましいstateが観測可能な挙動になるまで、controller、kubelet、cloud integrationがそれぞれreconciliationを行う必要があります。objectの種類に合わせて、別の情報源を使った確認を組み立てます。DeploymentはReplicaSet数とrollout statusで収束を確認します。ServiceはService YAMLだけで判断せず、DNS応答とEndpointSliceで確かめます。storage claimはBound statusとpod mountの成功を順に確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。情報源が食い違う場合は、設定上の意図よりcontrollerから見えるruntime stateを優先し、誤った表示を生んでいるsource layerを修正します。timestamp付きcommand出力をticketに記録し、説明を聞かなくてもpeerが同じ確認を再現できるようにしてから完了を宣言します。この手順により、偶然成功したapplyを根拠ある運用に変えられます。また時間制限のあるperformance試験では、前のtaskが収束していないのに次へ進むという最も大きな失敗を防げます。時間が限られているときは、まず短時間でできるread-onlyの確認を実施し、次に時間のかかる収束の監視を行います。これにより、時間配分を決める前に部分的な進捗を証拠として残せます。
-
-## 実務での使い方
-
-稼働中の使用量から最も負荷の高いworkloadを見つけて修正します。
-
-1. kubectl top nodesでmetrics serverが動作していることを確認します。
-2. production namespace内でCPUとmemoryのpodを使用量順に並べます。
-3. 使用量の多いpodとrequest、limitを比較します。
-4. 過剰なpodのresource量を調整し、schedulingの再評価を監視します。
-5. nodeの割り当て済み予約量が妥当な範囲に戻ったことを確認します。
+[Kubernetes の `kubectl top pod` の例](https://v1-37.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/#examples)をチケットの名前空間と Pod 名に合わせます。LimitRange などの admission 処理で設定が補われることがあるため、実際に作成された Pod の仕様も記録します。
 
 ```bash
-kubectl top nodes
-kubectl top pods -n production --sort-by=cpu
-kubectl top pods -n production --sort-by=memory
-kubectl describe node node2 | grep -A8 "Allocated resources"
+kubectl top node
+kubectl -n reports top pod --sort-by=cpu
+kubectl -n reports top pod report-worker-6f7d --containers
+kubectl -n reports get pod report-worker-6f7d -o yaml
+kubectl -n reports describe pod report-worker-6f7d
 ```
 
-top nodesでcluster全体の飽和状況を確認してからpod単位の原因を探します。並べ替えたpod一覧から過剰なconsumerを特定します。割り当て済みresourceのdescribe出力から、現在の使用量だけでなく将来のscheduling問題も予測できます。調整により予約量を実測に合わせ、cluster stateに反映されたところで監視を完了します。
+コンテナの CPU 使用量が 600m、要求量が 200m なら、その測定値は要求量の 3 倍です。ノードの余剰 CPU を使っている可能性があります。上限が 800m のとき、600m という一回の観測だけではスロットリングの有無を判定できません。負荷が高い時間帯のスロットリング指標と応答時間を調べます。スケジューラは Pod の要求量とノードの割り当て可能量、配置制約を使います。
 
-| View | 分かること | 見えないこと |
-|---|---|---|
-| top nodes | fleetの飽和状況の順位 | workloadごとの原因 |
-| top pods | consumerの順位 | 予約量の合計 |
-| describe allocated | 予約量とallocatableの比較 | 稼働中のusage spike |
-| HPA metrics | scalingに使う値 | 長期的な傾向 |
+ワーキングセットが 450 MiB、メモリ上限が 512 MiB でも、再起動時点の消費量は分かりません。直前の終了理由が `OOMKilled` だったかを確認し、ノードのメモリ状態と照合します。アプリケーションの異常終了や liveness プローブの失敗も再起動につながります。原因を絞ってから設定を直します。要求量を増やす場合は、置き換えられた Pod を配置できるノードがあるかも確認します。
 
-## よくある落とし穴
+## Metrics API が応答しない場合を調べる
 
-- **古いtop出力を信じる。** pipelineの遅れでpeakの判断を誤ります。鮮度を確認します。
-- **一度のsampleでresource量を調整する。** 一時的なpeakは判断を歪めます。継続して計測します。
-- **予約量を無視する。** 使用量が落ち着いていてもovercommitしている場合があります。describe末尾を読みます。
-- **監視だけして対処しない。** 順位をspecの変更につなげます。確認結果に基づいて調整します。
-- **pod負荷をnodeのせいにする。** 順位からconsumerを特定できます。最初にworkloadを修正します。
+すべてのノードと名前空間で取得に失敗する場合と、起動直後の Pod 一つだけが返らない場合を区別します。複数の長時間稼働中の Pod に値がないとき、集約 API を使うクラスタでは `APIService` の状態を確認します。コンポーネント名や名前空間はクラスタの構成から確かめます。
 
-## 試験のポイント
+```bash
+kubectl get apiservice v1beta1.metrics.k8s.io
+kubectl describe apiservice v1beta1.metrics.k8s.io
+kubectl get --raw='/apis/metrics.k8s.io/v1beta1/namespaces/reports/pods'
+```
 
-- metrics serverとkubectl topを使って確認する。
-- nodeとpodのresource consumerを順位付けする。
-- 使用量をrequestとlimitに照らして解釈する。
-- 実測結果に基づいてworkloadのresource量を調整する。
+APIService が見つからなければ、Metrics Server が未導入の可能性があります。登録済みで利用不可なら、背後の Service と Pod の到達性、Ready 状態、設定を確認します。特定ノードだけ計測できない場合は Metrics Server の収集エラーを読み、正常なノードと kubelet の接続先や認証設定を比較します。raw 応答に含まれる時刻と計測期間も照合します。応答に Pod がない場合と、その Pod が低い値を報告した場合は区別します。権限エラーなら、調査に使ったアカウントから API を参照できるかを確認します。
 
-## まとめ
+## 実際に問題が起きた負荷で再確認する
 
-- まず原因が分からない遅延について、変更前のcluster stateを読み取ります。
-- **Metrics serverがresource metricsを提供する。** metrics serverはkubeletのsummary dataを集約し、metrics.k8s.io APIに提供します。
-- **kubectl topで使用量の多い対象をすぐに特定する。** kubectl top nodesはnodeのCPUとmemory使用量をcapacityに対する割合で比較し、使用量順に表示します。
-- **describeの割り当て済みresourceに予約量が表示される。** kubectl describe nodeの末尾には、各podのrequestとlimitの合計がnode allocatableとともに表示されます。現在の使用量が低くてもovercommitのriskが分かります。
-- **監視結果から対象を絞って対処する。** 過剰なpodではrequestを実態に合わせるかCPU limitを調整します。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見えるstateを証明します。
+承認されたステージング負荷を再現するか、本番で同じ種類の処理をした時間帯の記録を確認します。処理件数、応答時間、待ち時間、CPU、メモリ、終了理由を同じ時刻範囲で比較します。修復後の CPU 増加は、処理できる件数が増えた結果かもしれません。サイドカーも必要に応じて測定し、エラー率や処理件数に照らします。要求量を変えた場合は再配置を、上限を変えた場合は再起動と処理完了を確認して結果を記録します。
+
+:::exam-lens 使用量、要求量、上限を照合する
+必要な粒度で使用量を読みます。値が取れない場合は Metrics API の到達性を確認します。Pod の状態とワークロードの結果を使って、数字が何を示すか判断します。
+:::

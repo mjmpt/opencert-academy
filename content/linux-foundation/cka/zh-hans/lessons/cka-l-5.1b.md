@@ -6,83 +6,94 @@ title: "节点故障实战：资源压力、驱逐与恢复"
 summary: "处理内存和磁盘压力导致的驱逐，恢复节点，并验证工作负载正确重新调度。"
 ---
 
-## 场景
+:::brief 工作节点的本地存储出现压力
+导入作业高峰期间，`worker-east-2` 上的多个报表 Pod 消失，替代副本已在其他节点启动，但原节点仍报告 `DiskPressure`。另一项服务在别的节点上记录了 `OOMKilled`。分别确认两种故障涉及的资源、实际触发信号和恢复条件。
+:::
 
-节点承受磁盘压力时，在故障处理中途驱逐 Pod；内存压力也威胁着 API 层。日志轮转失败导致日志填满磁盘。管理员清理镜像缓存、修复日志轮转、检查内存 requests 和 Pod 优先级，并观察工作负载是否重新调度到健康节点。节点恢复操作与集群 condition 一起，构成排查能力的完整部分。
+## 识别触发驱逐的信号
 
-## 需要了解的内容
+kubelet 监控可用内存、文件系统空间、空闲 inode 和 PID 等信号。参阅[Kubernetes 节点压力驱逐](https://v1-37.docs.kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)了解达到阈值后的资源回收和 Pod 驱逐。磁盘可用字节不足或空闲 inode 不足都可能产生 `DiskPressure`。大量小文件可能在剩余容量耗尽前用完 inode。确认日志、容器运行时和本地卷使用的实际挂载点，再核对两个读数。
 
-### 压力 condition 会触发 Kubelet 驱逐
+容器因内存上限被杀死时，其上一次终止原因可以是 `OOMKilled`，节点未必出现 `MemoryPressure`。核对终止状态、容器上限、节点条件和历史用量。节点压力导致 Pod 被 kubelet 驱逐时，查看该 Pod 的状态和事件。控制器创建的替代 Pod 拥有新的标识，替代副本的重启次数为零仍不能证明原来的节点压力已经消失。
 
-内存压力下，kubelet 会根据候选 Pod 的用量是否超过 requests、Pod Priority，以及用量相对于 requests 的水平进行排序。QoS 类别可提供有用线索，但并不能保证所有情况下 BestEffort 都会先于每个 Burstable Pod 被驱逐。DiskPressure 可能表示可用空间不足或空闲 inode 太少。若是磁盘空间问题，应检查哪个文件系统超过了阈值。计入各 Pod 用量的存储取决于文件系统布局。若是 inode 或 PID 耗尽，则会根据 Pod 相对优先级决定顺序。根据 QoS 单独推断受害 Pod 顺序前，应先查阅节点压力驱逐文档。场景中的磁盘压力来自未轮转的容器日志和占满 nodefs 的旧镜像。读取 Pod 状态中的驱逐事件，比猜测控制器有问题更能解释 Pod 消失的原因。
+kubelet 在能够释放空间时先尝试回收。镜像和应用日志可能位于不同的文件系统。参考[Kubernetes 日志轮转文档](https://v1-37.docs.kubernetes.io/docs/concepts/cluster-administration/logging/#log-rotation)，同时查明应用是否把文件写入自己的卷。驱逐排序可能考虑用量相对于请求量的程度和 Pod Priority。inode 和 PID 没有 Pod 请求量，因此这些资源耗尽时按相对优先级判断。查阅事件来确认实际发生的情况，避免单凭 QoS 类别判断 Pod 一定不会被驱逐。
 
-先找出稀缺资源，再判断驱逐顺序。Pod 状态会记录驱逐原因。
+软阈值要求相关信号超出界限并持续达到配置的宽限期。硬阈值没有这段等待时间。核对节点实际配置，并记录超标的信号和相关文件系统。应根据实际增长来源、保留要求和容量数据选择处置措施。
 
-### 恢复要释放实际资源，不能只靠期望
+## 对照 API 中保留的状态和主机证据
 
-磁盘恢复需要使用 crictl 或 runtime 工具清理未使用镜像、轮转或限制日志，并在确认数据归属后删除孤立数据。内存恢复则需要调整工作负载规格或增加节点容量。Kubelet 的镜像和容器垃圾回收阈值会自动生效，但无法解决日志无限增长。管理员先修复导致日志无限增长的轮转配置，再清理缓存。当资源用量降到阈值以下后，condition 会清除，从机制层面证明恢复完成。
-
-释放造成节点压力的资源。Condition 清除就是恢复证据。
-
-### 重新调度必须符合中断预算
-
-受控制器管理的 Pod 被驱逐后，会在其他节点上重新创建。主动迁移时，控制器会遵守 PodDisruptionBudget；但发生强制驱逐且可用性已受影响时，则不受其约束。剩余节点的容量决定重新放置的速度。恢复期间执行 cordon，可避免工作负载重新填满故障节点。场景中，管理员观察磁盘恢复后，API 副本是否在 PDB 限制内重新收敛到健康节点。验证时，应同时检查节点 conditions 为 Ready，且 Deployment 达到可用性目标。
-
-控制器会重新调度被驱逐的 Pod。预算限制主动中断，不会阻止故障影响。
-
-### 事后加固可防止再次发生
-
-每个容器的日志轮转上限、镜像垃圾回收阈值、节点压力 condition 告警，以及根据实际用量设置 requests，都是从此次故障中得出的改进。管理员应像记录修复措施一样严谨地提交加固变更。CKA 场景会评估即时恢复，专业运维还要记录预防措施。节点故障复盘能将单个噪声节点的问题转化为整个节点组的韧性改进。排障能力也包括组织层面的闭环。
-
-故障处理应以加固工单收尾，而不只是等仪表板变绿。
-
-验证时，应通过第二条命令重新读取集群状态，而不是只凭记忆判断刚才执行的 apply。对于磁盘压力引发的一连串驱逐，使用 kubectl get 和 kubectl describe 查看对象，再检查评分所需字段：image、replicas、就绪数量、endpoints、binding 或 condition。观察 rollout 和 readiness 直到状态收敛，不要假设 API 接受请求就代表集群已经收敛，因为控制器会异步协调，考试环境也会等待就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC，或选择了错误 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见状态才是有效证据，评分器模拟的是修复后的实际行为。应把磁盘压力引发的一连串驱逐当作收敛问题，而不是单条命令的问题：API server 接受清单只是起点，控制器、kubelet 和云集成组件都需要分别完成协调，期望状态才会成为可观察行为。按对象类型设计第二来源验证。Deployment 通过 ReplicaSet 数量和 rollout 状态收敛。Service 要用 DNS 查询和 EndpointSlice 验证，不能只看 Service YAML。存储 claim 要检查 Bound 状态，并依次确认 Pod 挂载成功。Node 要检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果两个来源结果不一致，应以控制器可见的运行时状态为准，并在产生错误视图的配置源处修复。把命令输出和时间戳写入工单，让同事无需听你讲解也能复现检查，然后再宣布完成。这样可以将偶然成功的 apply 变成有依据的运维操作；在限时性能考试中，也能避免代价最高的失误：上一项任务始终没有收敛，你却已经转去做下一项。时间紧迫时，先运行最快的只读验证，再观察较慢的收敛过程，这样即使时钟迫使你重新分配精力，也能先保存已取得的证据。
-
-## 实际操作
-
-恢复承受磁盘压力的节点，并验证工作负载重新收敛。
-
-1. 找出压力 condition 和被驱逐的 Pod 及其原因。
-2. 清理镜像缓存，并修复节点上不受限制的日志增长。
-3. 通过 describe node 输出观察压力 conditions 清除。
-4. 验证被驱逐的工作负载已在可用性目标范围内重新调度。
-5. 为日志轮转、阈值和告警提交加固措施。
+以下只读检查改编自[Kubernetes 集群排查指南](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/)。先记录可能被清理的 Pod 对象和事件。到获得授权的节点上，用实际路径检查空闲字节和 inode。运行 `crictl ps -a` 之前，按[官方 CRI 调试指南](https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/crictl/)确认本地运行时端点。
 
 ```bash
-kubectl describe node node3 | grep -A10 Conditions
-kubectl get pods -A --field-selector=status.phase=Failed
-ssh node3 df -h && ssh node3 crictl images | head
-kubectl get nodes -w
+kubectl describe node worker-east-2
+kubectl -n reporting describe pod report-worker-7d9c
+kubectl get pods -A --field-selector spec.nodeName=worker-east-2 -o wide
 ```
 
-Conditions 可确认磁盘压力是驱逐触发原因。查看失败 Pod 能看到 kubelet 记录的驱逐原因。节点磁盘和镜像列表可量化本地资源故障。观察节点恢复过程可证明 condition 已清除；完整流程还要检查 Deployment 状态，以确认副本已在其他位置重新收敛。
+```bash
+df -h /var/log /var/lib/kubelet
+df -i /var/log /var/lib/kubelet
+sudo crictl ps -a
+```
 
-| 压力类型 | 受影响对象顺序 | 恢复措施 |
-|---|---|---|
-| MemoryPressure | Requests 超额情况、Priority，以及相对于 requests 的用量 | 调整工作负载规格或增加容量 |
-| DiskPressure | 受监控文件系统的可用空间或 inode 不足 | 清理镜像、日志和孤立数据 |
-| PIDPressure | 可用进程 ID 很少 | 找出导致进程泄漏的工作负载 |
+对比两份 `df` 输出，查明日志和 kubelet 数据是否在同一挂载点。`crictl ps -a` 显示运行中或已退出的容器。存储用量仍需查阅相关文件系统。
 
-## 常见错误
+## 选择下一项验证
 
-- **把被驱逐的 Pod 重新调度到故障节点。** 压力会再次触发驱逐。恢复前先 cordon。
-- **删除日志却不修复轮转。** 几小时内就会再次增长。应限制日志来源的生成量。
-- **将驱逐归咎于控制器。** 实际上是 kubelet 根据 condition 采取了行动。读取 Pod 状态中的原因。
-- **遇到意外驱逐时忽略 QoS。** QoS 只是排序线索之一。还应检查 request 值、Priority 和用量。
-- **事件结束后不做加固。** 可预防的压力还会重现。提交预防措施。
+```oca-lab
+{
+  "id": "cka-l-5-1b-pressure-evidence",
+  "type": "branch",
+  "title": "找出触发 DiskPressure 的资源",
+  "prompt": "报表工作节点报告 DiskPressure。根据故障信号确认原因，并验证服务恢复。",
+  "trademark": "基于 Kubernetes 官方文档的浏览器模拟。Kubernetes 是 The Linux Foundation 的商标。OpenCert Academy 与 The Linux Foundation 无隶属关系。",
+  "start": "pressure",
+  "nodes": {
+    "pressure": {
+      "prompt": "节点仍有可用字节，但报告 DiskPressure。接下来应该检查什么？",
+      "choices": [
+        {
+          "label": "检查运行时和日志文件系统的空闲 inode",
+          "next": "recovery",
+          "verdict": "best",
+          "outcome": "日志所在文件系统的 inode 不足。",
+          "explain": "可用字节数和空闲 inode 都是磁盘压力的信号。查明受影响的挂载点和创建文件的工作负载或进程。"
+        },
+        {
+          "label": "提高 Pod 的内存上限",
+          "verdict": "avoid",
+          "outcome": "节点仍然存在磁盘压力。",
+          "explain": "调整内存上限无法恢复文件系统容量或增加空闲 inode。"
+        }
+      ]
+    },
+    "recovery": {
+      "prompt": "负责人修复了该文件系统上的文件轮转。什么证据可以验证恢复？",
+      "choices": [
+        {
+          "label": "复查 inode 压力、调度状态和替代 Pod 的就绪状态",
+          "verdict": "best",
+          "outcome": "资源压力已解除，服务可以正常访问。",
+          "explain": "确认文件系统已有足够余量且压力条件消失，再验证 Service 后方的就绪副本能够处理请求。"
+        },
+        {
+          "label": "清理命令结束后立刻关闭故障工单",
+          "verdict": "avoid",
+          "outcome": "节点和应用的恢复状态尚未确认。",
+          "explain": "命令的完成状态无法反映节点条件或工作负载行为。"
+        }
+      ]
+    }
+  }
+}
+```
 
-## 考试重点
+## 消除压力后恢复节点容量
 
-- 解读压力 conditions 和驱逐原因。
-- 从真正耗用资源的位置释放节点资源。
-- 验证工作负载重新调度及可用性恢复。
-- 故障后加固节点，防止问题再次发生。
+需要主动迁移工作负载时，先阅读[安全排空节点的步骤](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)，核对 PodDisruptionBudget、DaemonSet 和本地或临时卷的数据。PodDisruptionBudget 可以限制主动排空造成的中断，kubelet 因节点压力执行的驱逐独立于该预算。
 
-## 小结
+修复文件轮转后，在有代表性的负载下复查空闲 inode、字节数和节点条件。获准解除 cordon 后，验证替代 Pod 能够调度并进入 Ready，再通过 Service 发出实际请求。改变日志轮转前确认转发和保留要求；删除作业产生的中间文件前确认路径、所有者和数据用途。对于另一项服务的内存重启，要单独验证相近负载下容器退出状态和配置上限，并确认修改后的请求量仍能满足节点的可分配容量。
 
-- 优先处理磁盘压力引发的一连串驱逐：变更前读取当前集群状态。
-- **压力 condition 会触发 Kubelet 驱逐：** 内存压力下，kubelet 会根据候选 Pod 的用量是否超过 requests、Pod Priority，以及用量相对于 requests 的水平进行排序。QoS 类别有参考价值，但并不能保证所有情况下 BestEffort 都会先于每个 Burstable Pod 被驱逐。
-- **恢复要释放实际资源，不能只靠期望：** 磁盘恢复需通过 crictl 或 runtime 工具清理未使用镜像、轮转或限制日志，并在确认归属后删除孤立数据。
-- **重新调度必须符合中断预算：** 受控制器管理的 Pod 被驱逐后，会在其他节点上重新创建；主动迁移时遵守 PodDisruptionBudgets，但发生强制驱逐且可用性已受影响时不受其约束。
-- **事后加固可防止再次发生：** 根据故障设置每个容器的日志轮转上限、镜像垃圾回收阈值、节点压力告警和 requests。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不能只凭 apply 成功判断。
+:::exam-lens 区分节点压力和单个容器的上限
+检查触发信号以及 Pod 或容器的实际终止证据。恢复资源后，分别验证节点条件、替代 Pod 的就绪状态和应用请求。
+:::
