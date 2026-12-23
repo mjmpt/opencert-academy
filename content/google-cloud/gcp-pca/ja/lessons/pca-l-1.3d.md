@@ -1,16 +1,44 @@
 ---
 id: pca-l-1.3d
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.3]
 lang: ja
 title: "AI、ML、データ処理のソリューションを設計する"
 summary: "Google CloudのAIとデータ処理の選択肢を選ぶ方法を説明します。Geminiモデル、Gemini Enterprise Agent Platform、Model Garden、GPUとTPUを備えたAI Hypercomputer、そしてPub/Sub、Dataflow、BigQuery、Dataproc型のSparkによるデータ処理を扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models
+    title: "Model Garden overview (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["model garden"]
+  - url: https://cloud.google.com/ai-hypercomputer/docs
+    title: "AI Hypercomputer documentation"
+    checked: 2026-11-24
+    expect: ["ai hypercomputer"]
+  - url: https://cloud.google.com/tpu/docs/intro-to-tpu
+    title: "Introduction to Cloud TPU"
+    checked: 2026-11-24
+    expect: ["tpu"]
+  - url: https://cloud.google.com/dataflow/docs/overview
+    title: "Dataflow overview"
+    checked: 2026-11-24
+    expect: ["dataflow"]
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview"
+    checked: 2026-11-24
+    expect: ["bigquery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 小売クリックストリームを分析とML予測へ流し込む
 出版社が、3つのAI機能を求めています。1つ目は、バックカタログから顧客の質問に答えるチャットアシスタントです。2つ目は、2,000万件のアーカイブ記事への自動タグ付けです。3つ目は、読者向けのおすすめエンジンです。さらに、読書行動のリアルタイム分析も求めています。データチームは小規模で、CFOはGPUの請求額を心配しています。アーキテクトは、基盤モデルを使うか、独自のモデルを学習させるか、そしてそれらにデータを供給するデータ処理サービスを選ばなければなりません。
+:::
 
-## 押さえておくべきこと
+## 疎結合なAI、ML、データ処理パイプラインを設計する
 
 ### AIの判断のはしご
 
@@ -54,16 +82,79 @@ AI機能にも、ほかの機能と同じく受け入れテストが必要です
 
 影響の大きい出力には、人間によるレビューの工程を残してください。たとえば、公開されるタグや、規制のある分野で顧客に見える回答などです。各出力で使われたモデルとプロンプトのバージョンを記録し、後で問題が起きたときに追跡して修正できるようにします。
 
-## 実際の仕組み
+```oca-walkthrough
+{
+  "id": "pca-l-1-3d-data-pipeline",
+  "mode": "flow",
+  "platform": "Google Cloud データ & AI",
+  "title": "イベント駆動型ストリーミング分析パイプライン",
+  "caption": "疎結合な取り込み、変換、保管、配信で連鎖障害を防ぎます。",
+  "trademark": "Google Cloud Professional Cloud Architect 試験ガイドに基づく構成図解です。Google Cloud、BigQuery、GKE、Cloud Run、Pub/Sub、Dataflow、Cloud Interconnect は Google LLC の商標です。OpenCert Academy は Google LLC と提携していません。",
+  "nodes": [
+    {
+      "id": "pub",
+      "label": "Pub/Sub",
+      "sub": "永続取り込み"
+    },
+    {
+      "id": "df",
+      "label": "Dataflow",
+      "sub": "Beam変換"
+    },
+    {
+      "id": "bq",
+      "label": "BigQuery",
+      "sub": "SQL DWH"
+    },
+    {
+      "id": "serve",
+      "label": "BI / ML 配信",
+      "sub": "可視化・API"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Pub/Subでイベント緩衝",
+      "note": "トラフィック急増を少なくとも1回配信で永続吸収します。",
+      "activeNodes": [
+        "pub"
+      ]
+    },
+    {
+      "label": "2. Dataflowで変換",
+      "note": "Apache Beamジョブが検証・付与・ウィンドウ集計を行います。",
+      "activeNodes": [
+        "df"
+      ]
+    },
+    {
+      "label": "3. BigQueryへ格納",
+      "note": "パーティションと列単位セキュリティで高速SQL分析を支えます。",
+      "activeNodes": [
+        "bq"
+      ]
+    },
+    {
+      "label": "4. 分析・モデル配信",
+      "note": "統制されたデータセットをダッシュボードやMLへ提供します。",
+      "activeNodes": [
+        "serve"
+      ]
+    }
+  ]
+}
+```
 
-アーキテクトの推奨は次のとおりです。
+## Connect ingestion, transformation, warehousing, and serving
 
-1. **顧客向けのチャットアシスタント**: Cloud Storageに保存され、検索用にインデックスされたバックカタログに対して**グラウンディング**を行うGeminiモデル。Gemini Enterprise Agent Platform上のエージェントとして構築します。独自の学習は行いません。Model Armorがプロンプトと応答を審査し、回答は元の記事を引用します。
-2. **記事のタグ付け**: 記事の本文を、構造化されたプロンプトと固定のタグ分類体系とともにGeminiモデルへ送るバッチジョブ。Cloud Runのジョブとして並列に実行します。全件の実行の前に、編集者が1,000件のサンプルをレビューします。承認の前に、100万トークンあたりのコストを見積もります。
-3. **おすすめ**: 最初は、読書履歴に対してBigQuery MLの行列分解を使います。データはすでにBigQueryにあり、チームはSQLを知っているからです。結果が十分でない場合にのみ、GPU上の独自モデルに移行します。
-4. **読書の分析**: アプリは読書のイベントをPub/Subに発行します。Dataflowがそれをパーティション分割されたBigQueryのテーブルにストリーミングします。ダッシュボードはBigQueryに問い合わせます。
+The architect's recommendations:
 
-データのある場所で学習させる、BigQuery MLのモデル:
+1. **Customer chat assistant**: a Gemini model with **grounding** on the back catalog stored in Cloud Storage and indexed for search, built as an agent on Gemini Enterprise Agent Platform. No custom training. Model Armor screens prompts and responses, and answers cite the source article.
+2. **Article tagging**: a batch job that sends article text to a Gemini model with a structured prompt and a fixed tag taxonomy, run as Cloud Run jobs in parallel. A sample of 1,000 articles is reviewed by editors before the full run. Cost is estimated per million tokens before approval.
+3. **Recommendations**: start with **BigQuery ML** matrix factorization on reading history, because the data is already in BigQuery and the team knows SQL. Move to a custom model on GPUs only if results are not good enough.
+4. **Reading analytics**: the app publishes reading events to Pub/Sub; Dataflow streams them into BigQuery partitioned tables; dashboards query BigQuery.
+
+A BigQuery ML model, trained where the data lives:
 
 ```sql
 CREATE OR REPLACE MODEL `pub.reco_mf`
@@ -77,8 +168,13 @@ WHERE event_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 180 DAY);
 
 最初の段階では、GPUの支出はほぼゼロのままです。これはCFOの懸念に応えるものです。
 
-## よくある落とし穴
+Cloud Storageの生データ領域とBigQueryの整形済みデータセットを分離し、取り込み時にスキーマ検証を実施してください。
 
+:::predict ストリーミングイベントを取り込みウィンドウ変換してSQL分析へ格納する組み合わせはどれですか。
+Pub/Subが永続取り込み、Dataflow（Apache Beam）がストリーム変換、BigQueryがSQL分析を担います。
+:::
+
+:::warning 高スループットなストリーム処理にVM上のcronスクリプトを使わない
 - **グラウンディングを使った基盤モデルで足りるのに、独自のモデルを学習させること。** 数か月かかり、専門家のスキルも必要になります。
 - **グラウンディングなしの生成AI。** 回答は誤っていたり、でっち上げだったりすることがあります。回答を自分のデータに基づかせ、出典を示してください。
 - **AIアプリに安全管理策がないこと。** リリースの前に、Model Armor、データ保護、評価を使ってください。
@@ -87,15 +183,15 @@ WHERE event_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 180 DAY);
 - **単純なSQLの変換にSparkクラスタを使うこと。** BigQueryやDataflowの方が、運用の手間が少ないです。
 - **リリース後にモデルの振る舞いの責任者がいないこと。** プロンプト、モデル、データは時間とともに変わり、回答は徐々にずれていきます。責任者を決め、変更のたびに評価セットを再実行し、利用者のフィードバックを監視してください。
 - **利用規約と設定を確認せずに、機密データをモデルへ送ること。** 使用しているAIサービスのデータの扱い、リージョン、ログの設定を確認し、まず機密フィールドをマスクしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens Google Cloudマネージドサービスでデータパイプライン全体を追う
 - 事前構築済みのAPI、グラウンディングを伴う基盤モデル、Model Gardenのモデル、カスタム学習の中から選ぶ。
 - Gemini Enterprise Agent Platform、Model Garden、Model Armor、AI Hypercomputerの役割を知る。
 - MLのワークロードに対して、GPUまたはTPUと利用モデルを選ぶ。
 - データ処理サービスを選ぶ。Pub/Sub、Dataflow、BigQuery、マネージドSpark、Datastream、Composer。
 
-## まとめ
+主なポイント:
 
 - 要件を満たす、最もカスタムの度合いが低いAIの選択肢を優先する。
 - グラウンディングを伴うGeminiモデルは、アシスタントとエージェントを動かす。Model Gardenはより多くのモデルを提供する。
@@ -103,3 +199,4 @@ WHERE event_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 180 DAY);
 - Pub/Sub、Dataflow、BigQueryは、一般的なストリーミング分析の経路を形づくる。
 - すべてのAI設計に、安全管理策とコストの見積もりを加える。
 - AIのリリースの前には、固定のテストセットで、品質、安全性、プライバシー、コスト、レイテンシを評価する。
+:::

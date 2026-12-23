@@ -1,16 +1,40 @@
 ---
 id: pca-l-3.2
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.2]
 lang: ja
 title: "コンプライアンスを考慮した設計: 規制、データの主権、機密データ"
 summary: "Google Cloudで法令と商取引のコンプライアンスに対応する設計方法です。プライバシーと医療の規制、Assured Workloadsによるデータのリージョンと主権、決済カードと個人データの扱い、責任共有モデルの適用方法を扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/security/compliance
+    title: "Google Cloud compliance resource center"
+    checked: 2026-11-24
+    expect: ["compliance"]
+  - url: https://cloud.google.com/assured-workloads/docs/overview
+    title: "Assured Workloads overview"
+    checked: 2026-11-24
+    expect: ["assured workloads"]
+  - url: https://cloud.google.com/resource-manager/docs/organization-policy/overview
+    title: "Organization Policy Service overview"
+    checked: 2026-11-24
+    expect: ["organization policy"]
+  - url: https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview
+    title: "Sensitive Data Protection overview"
+    checked: 2026-11-24
+    expect: ["sensitive data protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 欧州展開で厳格なデータレジデンシーとコンプライアンスを強制
 ある教育テクノロジー企業は、欧州連合と米国の学校に学習アプリを販売しています。同社は、子どもの学習の進捗データ、教師のアカウント、保護者による有料機能の支払いを扱っています。ある学区の調達アンケートでは、データがどこに保存されるか、誰がアクセスできるか、提供者が認証を受けているか、子どものデータをどのように保護しているか、カード決済をどのように扱っているかを尋ねています。CTOは、約束ではなく証拠によってこれらの質問に答える設計を、アーキテクトに求めています。
+:::
 
-## 押さえておくべきこと
+## 規制要件、データレジデンシー、IAMガードレールを対応付ける
 
 ### 規制と、それが求めるもの
 
@@ -47,18 +71,81 @@ Googleは、クラウドのインフラストラクチャのセキュリティ�
 
 すべてのデータセットに分類が付いていれば、コンプライアンスの管理策は適用しやすくなります。多くの企業にとって、4段階(公開、社内、機密、制限付き)の単純な分類で十分です。分類はプロジェクト、バケット、データセットのラベルまたはタグとして記録します。Sensitive Data Protectionの検出によって、その分類を確認させます。そして、各レベルに管理策を結び付けます。制限付きのデータにはCMEK、VPC Service Controlsの境界、データアクセスログ、そして指名された所有者が必要です。社内のデータには、標準のIAMとデフォルトの暗号化だけが必要です。新しいシステムは、コンプライアンスのチームと個別に交渉するのではなく、分類から適切な管理策を引き継ぎます。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "pca-l-3-2-compliance-policy",
+  "type": "policy",
+  "evaluation": "deny-overrides",
+  "title": "コンプライアンス最小権限チェック (deny-overrides)",
+  "prompt": "監査人のログ読み取りのみ許可し、監査ログ削除と生PII閲覧を明示拒否してください。",
+  "trademark": "Google Cloud Professional Cloud Architect 試験ガイドに基づくブラウザシミュレーションラボです。Google Cloud および gcloud は Google LLC の商標です。OpenCert Academy は Google LLC と提携していません。",
+  "rules": [
+    {
+      "id": "allow-audit-read",
+      "effect": "ALLOW",
+      "subject": "ext_auditor",
+      "action": "logging:Read",
+      "resource": "org/audit-sink",
+      "enabled": true
+    },
+    {
+      "id": "deny-log-delete",
+      "effect": "DENY",
+      "subject": "*",
+      "action": "logging:Delete",
+      "resource": "org/audit-sink",
+      "enabled": false
+    },
+    {
+      "id": "deny-pii-read",
+      "effect": "DENY",
+      "subject": "ext_auditor",
+      "action": "data:ReadPII",
+      "resource": "prod/customers",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "ext_auditorがorg/audit-sinkのログを読み取り",
+      "subject": "ext_auditor",
+      "action": "logging:Read",
+      "resource": "org/audit-sink",
+      "expect": "ALLOW",
+      "explain": "読み取り専用証跡アクセスは許可されます。"
+    },
+    {
+      "label": "org/audit-sinkのログ削除試行",
+      "subject": "ext_auditor",
+      "action": "logging:Delete",
+      "resource": "org/audit-sink",
+      "expect": "DENY",
+      "explain": "改ざん防止のため deny-log-delete を有効化してください。"
+    },
+    {
+      "label": "ext_auditorがprod/customersの生PII閲覧試行",
+      "subject": "ext_auditor",
+      "action": "data:ReadPII",
+      "resource": "prod/customers",
+      "expect": "DENY",
+      "explain": "最小権限のため deny-pii-read を有効化してください。"
+    }
+  ]
+}
+```
 
-アーキテクトのコンプライアンス設計は次のとおりです。
+## Enforce organizational constraints automatically across all projects
 
-1. **EUと米国の環境を分ける**: 2つのフォルダを作ります。1つはEUデータ境界の管理策を備えた**Assured Workloads**を使い、もう1つは米国の学校のためのものです。組織のポリシーで、それぞれのロケーションを `eu` と `us` に制限します。
-2. **子どものデータ**: アプリで最小限のデータだけを扱います(自由記述のプロフィール欄はなし、位置情報の追跡もなし)。各子どものアカウントに、保護者の同意の記録を保存します。進捗データは、学校が契約を終了してから90日後まで保持し、その後に削除ジョブを実行します。
-3. **支払い**: アプリは、決済プロバイダのホスト型の支払いページを使います。同社が保存するのは、支払いトークンと下4桁だけです。これにより、同社のシステムの大部分がPCI DSSの対象外になります。
-4. **アクセス**: 教師は自分のクラスだけを見られます(アプリとBigQueryの両方で行レベルの制御)。サポート担当者は、チケットベースのプロセスを通じて、期限付きのロールでアクセスします。
-5. **鍵**: 各リージョンの進捗データベースと分析用データセットには、CMEKを使います。
-6. **証拠パック**: 図、組織のポリシーとAssured Workloadsの設定の一覧、IAMのグループ設計、監査ログの保持設定、コンプライアンスリソースセンターのGoogleのISO 27001とSOC 2のレポート、そして削除ジョブのテストの記録です。
+The architect's compliance design:
 
-EUのフォルダに対する組織のポリシーは次のとおりです。
+1. **Separate EU and US environments**: two folders, one using **Assured Workloads** with EU data boundary controls, one for US schools; organization policies restrict locations to `eu` and `us` respectively.
+2. **Children's data**: data minimization in the app (no free-text profile fields, no location tracking), parental consent records stored with each child account, retention of progress data until the school ends the contract plus 90 days, then deletion jobs.
+3. **Payments**: the app uses the payment provider's hosted payment page; the company stores only a payment token and the last four digits, which keeps its systems out of most PCI DSS scope.
+4. **Access**: teachers see only their classes (row-level controls in the app and in BigQuery); support staff access through a ticket-based process with time-limited roles.
+5. **Keys**: CMEK for the progress database and analytics datasets in each region.
+6. **Evidence pack**: diagram, list of organization policies and Assured Workloads settings, IAM group design, audit log retention settings, Google's ISO 27001 and SOC 2 reports from the compliance resource center, and the deletion job test record.
+
+An organization policy for the EU folder:
 
 ```bash
 gcloud resource-manager org-policies allow gcp.resourceLocations in:eu-locations \
@@ -71,26 +158,32 @@ gcloud resource-manager org-policies allow gcp.resourceLocations in:eu-locations
 
 プライバシーに関する法律は、人々に自分のデータへのアクセス、訂正、削除の権利を与えています。それに備えて設計してください。各人のデータがどこにあるか(データベース、分析テーブル、ログ、バックアップ)の一覧を管理します。法定の期限内に、そのデータを見つけてエクスポートまたは削除するワークフローを構築します。そして、要求ごとに記録します。バックアップは通常、編集ではなく保持期間の満了によって処理されます。プライバシーの通知では、それを説明するべきです。
 
-## よくある落とし穴
+各規制条項と組織ポリシー、CMEKリージョン、監査ログシンク、保持ロックの対応表を最新維持してください。
 
+:::predict リソース作成を承認済みリージョンへ自動制限できるGoogle Cloud機能はどれですか。
+Organization Policy制約（`constraints/gcp.resourceLocations`）が個別IAM編集にかかわらず承認リージョンを強制します。
+:::
+
+:::warning レジデンシー境界の維持を人手レビューだけに頼らない
 - **Googleの認証を自社のコンプライアンスとみなす。** 認証は提供者を対象としています。自社の構成とプロセスには、それ自体の管理策が必要です。
 - **慣習だけによるデータのリージョン管理。** エンジニアが誤ったリージョンにリソースを作ってしまいます。組織のポリシーかAssured Workloadsで強制してください。
 - **自社のシステムでカード番号を扱う。** PCI DSSの対象範囲が広がります。トークン化とホスト型の決済フィールドを使ってください。
 - **必要以上の個人データを収集する。** リスクと義務が増えます。最小化してください。
 - **削除のプロセスがない。** プライバシーの権利に応じられません。削除を構築し、テストしてください。
 - **証拠の記録がない。** 監査人は管理策を検証できません。ポリシーはコードで管理し、ログは保持してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 法務・コンプライアンス要件を予防的クラウド制御へ変換する
 - 医療、子どものプライバシー、データプライバシー、主権の要件を、技術的な管理策に変換できること。
 - リージョンと主権のために、組織のポリシー、Assured Workloads、CMEK、EKMを使えること。
 - 決済カードのデータの対象範囲を最小化し、Sensitive Data ProtectionでPIIを保護できること。
 - 責任共有を説明し、監査で提供者の認証をどう使うかを理解していること。
 
-## まとめ
+主なポイント:
 
 - どの規制が適用されるかは法務チームが決めます。アーキテクトは、管理策と証拠を実装します。
 - 責任共有: Googleはプラットフォームを保護し、利用者は自分の利用方法を保護します。
 - リージョンと主権は、ロケーションのポリシー、Assured Workloads、鍵の管理によって強制します。
 - 機密データを最小化し、決済をトークン化し、PIIを保護してください。
 - ポリシーとインフラストラクチャのコードにより、証拠を繰り返し生成できるようにしてください。
+:::

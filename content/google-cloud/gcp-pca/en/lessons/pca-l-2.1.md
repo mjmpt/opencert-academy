@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Global branch rollout requires redundant hybrid cloud routing
 A manufacturing company has two data centers in Germany, 40 factories across Europe, an analytics platform on Google Cloud, and an ERP system that a recent acquisition runs on another public cloud. The factories send sensor data to Google Cloud; the analytics team needs ERP data from the other cloud; the data centers host systems that will stay for years. The network team must design connectivity that meets a 99.99 percent availability target for the data center links, works for many small sites, and does not route everything through the data centers.
+:::
 
-## What you need to know
+## Configure Cloud Interconnect, HA VPN, Cloud Router, and BGP
 
 ### Connectivity options
 
@@ -71,7 +71,70 @@ Options for connecting to other clouds: Cross-Cloud Interconnect for high-bandwi
 
 Ask four questions. How much bandwidth do you need now and in two years? Above a few gigabits per second, Interconnect is usually the answer. Is the traffic sensitive to latency and jitter (databases, replication, voice)? Interconnect gives more predictable performance than the internet. Can you reach a colocation facility where Google is present? If yes, Dedicated Interconnect; if not, Partner Interconnect. Do you need encryption on the link? HA VPN encrypts by design; for Interconnect, use MACsec where supported or run HA VPN over Interconnect. Many companies combine options: Interconnect for data centers, HA VPN for small sites and as a backup path.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "pca-l-2-1-hybrid-flow",
+  "mode": "flow",
+  "platform": "Hybrid Cloud Connectivity",
+  "title": "Redundant hybrid routing over Interconnect and Cloud Router",
+  "caption": "Dynamic BGP sessions switch traffic automatically when a carrier path degrades.",
+  "trademark": "Illustrative architecture schematic aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud, BigQuery, GKE, Cloud Run, Pub/Sub, Dataflow, and Cloud Interconnect are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "nodes": [
+    {
+      "id": "onprem",
+      "label": "On-Premises DC",
+      "sub": "Border routers"
+    },
+    {
+      "id": "ic",
+      "label": "Cloud Interconnect",
+      "sub": "Dual attachments"
+    },
+    {
+      "id": "cr",
+      "label": "Cloud Router",
+      "sub": "Dynamic BGP"
+    },
+    {
+      "id": "vpc",
+      "label": "Google Cloud VPC",
+      "sub": "Regional subnets"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. On-prem edge routers",
+      "note": "Two redundant routers peer across separate carrier circuits.",
+      "activeNodes": [
+        "onprem"
+      ]
+    },
+    {
+      "label": "2. Dedicated/Partner Interconnect",
+      "note": "Private links bypass the public internet for predictable latency and throughput.",
+      "activeNodes": [
+        "ic"
+      ]
+    },
+    {
+      "label": "3. Cloud Router BGP exchange",
+      "note": "Learns on-prem prefixes and advertises VPC routes dynamically with failover.",
+      "activeNodes": [
+        "cr"
+      ]
+    },
+    {
+      "label": "4. Private VPC delivery",
+      "note": "Global or regional routing delivers packets privately to internal workloads.",
+      "activeNodes": [
+        "vpc"
+      ]
+    }
+  ]
+}
+```
+
+## Design dynamic failover across redundant carrier paths
 
 The architect's design:
 
@@ -93,8 +156,13 @@ gcloud compute vpn-tunnels create factory17-t0 --region=europe-west3 \
 
 A second tunnel uses interface 1, and BGP sessions are added for both. The factory then appears as a spoke in the NCC hub.
 
-## Common pitfalls
+Use two HA VPN tunnels across separate interfaces for a 99.99% SLA, or combine dual Interconnect attachments in separate edge availability domains with BGP MED preferences.
 
+:::predict Which Google Cloud service exchanges dynamic BGP routes between on-premises routers and a VPC?
+Cloud Router learns and advertises VPC subnet routes dynamically over Cloud Interconnect or HA VPN using BGP.
+:::
+
+:::warning Avoid relying on a single Dedicated Interconnect circuit for mission-critical SLAs
 - **One Interconnect connection for a 99.99 % requirement.** It has no such SLA. Use the documented redundant topology.
 - **HA VPN with only one tunnel.** It loses the HA SLA. Configure both interfaces.
 - **Hairpinning all site traffic through data centers.** It adds latency and load. Use NCC or direct VPN spokes.
@@ -103,15 +171,15 @@ A second tunnel uses interface 1, and BGP sessions are added for both. The facto
 - **Ignoring egress costs between clouds.** Large transfers can dominate the bill. Process data near where it lives.
 
 - **No monitoring of the hybrid links.** A degraded circuit goes unnoticed until users complain. Alert on BGP session state, link utilization and packet loss for every connection.
+:::
 
-## Exam focus
-
+:::exam-lens Meet hybrid SLA tiers with HA VPN, Interconnect, and dynamic routing
 - Choose Dedicated Interconnect, Partner Interconnect, Cross-Cloud Interconnect or HA VPN from bandwidth, location, privacy and SLA requirements.
 - Design redundant topologies for 99.9 and 99.99 percent availability.
 - Use Cloud Router and BGP, dynamic routing modes and custom advertisements.
 - Use Network Connectivity Center for hub-and-spoke connectivity among many sites.
 
-## Summary
+Key takeaways:
 
 - Interconnect gives private high-bandwidth links; HA VPN gives encrypted links over the internet with a 99.99 % SLA when redundant.
 - Cross-Cloud Interconnect connects to other clouds privately.
@@ -119,3 +187,4 @@ A second tunnel uses interface 1, and BGP sessions are added for both. The facto
 - Network Connectivity Center connects many sites and VPCs in a hub-and-spoke model.
 - Availability SLAs depend on redundant topology.
 - Monitor BGP sessions, utilization and loss on every hybrid connection, and test failover between paths.
+:::

@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Peak retail sale exposes regional scaling and latency bottlenecks
 An online ticketing company sells concert tickets. Most days it handles a few hundred requests per second, but when a popular tour goes on sale, traffic jumps to 40,000 requests per second within a minute. Last year the site went down for 20 minutes during a big sale because the single-zone database failed over too slowly and the web servers could not scale fast enough. The new requirements: 99.95 percent availability for the purchase flow, survive a zone outage without manual action, handle the sale peaks, and keep checkout responses under 400 ms for users in Europe and North America.
+:::
 
-## What you need to know
+## Translate availability, scalability, and performance targets into SLA math
 
 ### Regions, zones and failure domains
 
@@ -87,7 +87,7 @@ High availability handles infrastructure failures; backups handle data corruptio
 
 Autoscaling is limited by quotas and by how fast new capacity starts. Check regional quotas for CPUs, GPUs, IP addresses and load balancer resources well before a known peak, and request increases early. Measure how long a new VM or container takes to become ready; a VM image with the application preinstalled starts far faster than one that installs packages at boot. For the biggest events, combine scheduled scaling, a virtual waiting room that admits users at a sustainable rate, and graceful degradation (for example hiding recommendations) so the purchase flow keeps its capacity.
 
-## How it works in practice
+## Engineer horizontal scale without hidden single points of failure
 
 The architect's design for the ticketing platform:
 
@@ -113,26 +113,32 @@ gcloud compute instance-groups managed update-autoscaling web-eu \
 
 A load test with 50,000 simulated users confirms p95 latency of 310 ms and no errors during a simulated zone failure.
 
-## Common pitfalls
+Remember that putting two VMs in the same zone protects against VM crashes only; true regional resilience requires spreading workloads across multiple zones and pairing stateful data with regional replication.
 
+:::predict Which Google Cloud load balancer serves global HTTP(S) traffic with anycast IP routing to the closest healthy backend?
+The global external Application Load Balancer uses a single anycast IP to route requests to the nearest healthy regional backend automatically.
+:::
+
+:::warning Avoid quoting composite availability higher than the weakest serial dependency
 - **Zonal resources for a high availability requirement.** A single-zone database or MIG fails with its zone. Use regional resources.
 - **Relying on reactive autoscaling for known spikes.** It reacts too late. Schedule capacity ahead of events.
 - **Scaling compute but not the database.** The database becomes the bottleneck. Plan data-tier scaling and caching.
 - **Multi-region everywhere.** It adds cost and complexity. Use it where requirements need it.
 - **No load testing.** Assumptions about capacity fail on the day. Test at expected peak and beyond.
 - **Treating HA as backup.** Replication copies corruption too. Keep backups with tested restores.
+:::
 
-## Exam focus
-
+:::exam-lens Calculate availability targets and design multi-zone or multi-region scale
 - Choose zonal, regional or multi-region resources from availability requirements.
 - Design autoscaling with MIGs, GKE and Cloud Run, including scheduled capacity for known peaks.
 - Use global load balancing, Cloud CDN and the right data stores to meet latency requirements.
 - Design failover for each tier, and distinguish high availability from backup and recovery.
 
-## Summary
+Key takeaways:
 
 - Zones are failure domains; regional resources survive zone failures; multi-region designs survive regional outages.
 - Availability targets become downtime budgets and SLOs.
 - Autoscale every tier, and schedule capacity for known peaks.
 - Global load balancing, CDN and suitable data stores meet latency goals.
 - High availability and backups solve different problems; design both.
+:::

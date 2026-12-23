@@ -1,16 +1,44 @@
 ---
 id: pca-l-4.1
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-4.1]
 lang: ja
 title: "技術プロセス: SDLC、CI/CD、テスト、サービスカタログ"
 summary: "アーキテクトがGoogle Cloudで技術プロセスを定義する方法です。ソフトウェア開発ライフサイクル、Cloud Build、Artifact Registry、Cloud Deployによる CI/CD、ソフトウェアとインフラストラクチャのテストと検証、サービスカタログによるセルフサービスのプロビジョニングを扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/build/docs/overview
+    title: "Cloud Build overview"
+    checked: 2026-11-24
+    expect: ["cloud build"]
+  - url: https://cloud.google.com/deploy/docs/overview
+    title: "Cloud Deploy overview"
+    checked: 2026-11-24
+    expect: ["cloud deploy"]
+  - url: https://cloud.google.com/artifact-registry/docs/overview
+    title: "Artifact Registry overview"
+    checked: 2026-11-24
+    expect: ["artifact registry"]
+  - url: https://cloud.google.com/docs/terraform/terraform-overview
+    title: "Terraform on Google Cloud"
+    checked: 2026-11-24
+    expect: ["terraform"]
+  - url: https://docs.cloud.google.com/deploy/docs/verify-deployment
+    title: "Verify your deployment (Google Cloud)"
+    checked: 2026-12-23
+    expect: ["verification", "verify", "exit code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief コンソール手作業デプロイを自動CI/CDパイプラインへ置換
 ある物流プラットフォームには18のチームがあり、それぞれが独自の方法でビルドとデプロイを行っています。あるチームはノートPCからデプロイし、保守する人のいないJenkinsサーバーを持つチームもあります。インフラストラクチャは、中央のチームへのチケットによって作られ、1件の依頼に2週間かかります。リリースによって、数週間ごとに本番環境が壊れています。CTOは、標準的な配信プロセスを求めています。コミットから本番までが、テストと承認を伴う1本の経路でつながっていること。そして、セキュリティのルールを満たしたままの、セルフサービスのインフラストラクチャです。
+:::
 
-## 押さえておくべきこと
+## SDLC、CI/CD、自動テスト、サービスカタログを標準化する
 
 ### クラウドにおけるSDLC
 
@@ -49,7 +77,7 @@ summary: "アーキテクトがGoogle Cloudで技術プロセスを定義する�
 
 各環境の目的と、誰がそれを変更できるかを定義してください。**開発**は、迅速な反復のためのもので、より小さく安価なリソースを使ってかまいません。**ステージング**は、パフォーマンス、構成、デプロイの手順をテストできる程度に本番に似せます。データは合成データかマスクされたデータを使います。**本番**は、パイプラインを通じてのみ変更されます。昇格のルールは、パイプラインに書き込んでください。合格しなければならないテスト、必要な承認、カナリアの割合、そしてリリースが次に進む前に健全でなければならないメトリクスです。同じTerraformモジュールを異なる変数で使って作られた環境は一貫性を保ちます。これによって、「ステージングでは動いたのに」という失敗のよくある原因を取り除けます。
 
-## 実際の仕組み
+## Infrastructure as Codeで構成ドリフトを防ぐ
 
 アーキテクトの標準的な配信プラットフォームは次のとおりです。
 
@@ -87,12 +115,23 @@ serialPipeline:
 
 2か月後には、インフラストラクチャの依頼が数週間ではなく数時間で終わるようになりました。失敗したリリースは、10パーセントのカナリアの段階で自動的にロールバックされます。
 
+### canaryの検証ゲートを具体化する
+
+`shipments-api` releaseでは、trafficを次の段階へ進める前に各canary stageでrevisionの正常性を確認します。deploy後に小さなtest imageを実行するCloud Deploy verify taskを設定します。10%の段階ではproduction route経由でsmoke requestを送り、応答、error rate、latencyを合意済みSLOと比較します。full promotion前に50%でも繰り返します。検査に合格した場合だけtest containerがexit code `0`を返すようにします。Cloud Deployはnon-zero exitをverification失敗としてrolloutを失敗させるため、approverはretryや次段階への進行前にrolloutとtest outputを確認します。
+
+Cloud Deployはdeploy後、設定されたtest imageでverificationを実行します。[verification guide](https://docs.cloud.google.com/deploy/docs/verify-deployment)にはtaskとexit codeの動作が記載されています。Cloud RunではCloud Deploy execution environmentでcheckを実行し、deploy済みservice URLへ到達できることを確認します。release、rollout、試験したrevision、sample数、SLO結果、承認を記録します。`verify: true`はverificationを有効にしますが、役に立つsmoke testやlatency thresholdまでは定義しません。
+
 ### ゴールデンパスと例外
 
 標準のプラットフォームは、ほとんどのチームがそれを使いたいと思う場合にだけ機能します。ゴールデンパスを、最も簡単な選択肢にしてください。新しいサービス向けのテンプレート、よいドキュメント、速いパイプライン、サポートのためのチャンネルを用意します。特別な事情があるチームには、合わないツールを全員に押し付けるのではなく、レビュー日を付けた文書化された例外を認めてください。採用の状況を測定し、何がチームの足を引っ張っているかを尋ねてください。
 
-## よくある落とし穴
+PRパイプラインに単体テスト、静的セキュリティスキャン、Policy as Codeを組み込んでください。
 
+:::predict Terraformのstateファイルを技術者PCではなく暗号化リモートバックエンドに置くべき理由は何ですか。
+ロック制御で同時上書きを防ぎ、機密属性を保護し、一貫した信頼できる情報源を保つためです。
+:::
+
+:::warning IaC管理下リソースへの手動コンソール変更を許さない
 - **環境ごとにアーティファクトを再ビルドする。** 本番で動くものは、テストされたものと同じではありません。一度ビルドして、昇格させてください。
 - **ノートPCからのデプロイ。** 監査の証跡もテストもありません。パイプラインを通じてのみデプロイしてください。
 - **インフラストラクチャのコードにテストがない。** 設定ミスが本番に届きます。計画、ポリシーの検証、テストを行ってください。
@@ -101,15 +140,15 @@ serialPipeline:
 - **広すぎる権限を持つパイプライン。** 侵害されたパイプラインは、何でもできてしまいます。各パイプラインに最小権限を与えてください。
 
 - **長く続くフィーチャーブランチ。** マージが大きくなり、危険になります。小さな変更を頻繁にマージし、フィーチャーフラグの後ろに置き、パイプラインに1つずつテストさせてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 再現可能な品質ゲートで開発速度と安全性を両立する
 - Cloud Build、Artifact Registry、Cloud Deploy、Binary Authorizationで CI/CD を設計できること。
 - ユニット、統合、負荷、セキュリティ、インフラストラクチャのテストを、ライフサイクルの中に配置できること。
 - 承認されたTerraformモジュールのサービスカタログで、セルフサービスのプロビジョニングを提供できること。
 - DRとインシデント対応を、定義された技術プロセスとして扱えること。
 
-## まとめ
+主なポイント:
 
 - ライフサイクルを自動化します。一度ビルドし、テストし、同じアーティファクトを昇格させてください。
 - Cloud Deployは、承認、カナリア、検証を伴って、ステージごとにリリースを昇格させます。
@@ -117,3 +156,4 @@ serialPipeline:
 - サービスカタログは、チームに速く、コンプライアンスに適合したセルフサービスを提供します。
 - 配信の性能を測定し、プロセスを改善してください。
 - 環境と昇格のルールはパイプラインで定義し、すべての環境を同じモジュールから作ってください。
+:::

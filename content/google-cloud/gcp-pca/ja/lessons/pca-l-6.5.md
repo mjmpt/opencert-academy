@@ -1,16 +1,52 @@
 ---
 id: pca-l-6.5
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.5]
 lang: ja
 title: "品質管理の手段を評価する"
 summary: "Google Cloudでソリューションの品質を評価し、改善する方法です。パイプラインの品質ゲート、コードレビューとテストのカバレッジ、アーキテクチャとセキュリティのレビュー、構成とポリシーの検証、SLOに基づく品質、欠陥の測定を扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/build/docs/overview
+    title: "Cloud Build overview"
+    checked: 2026-11-24
+    expect: ["cloud build"]
+  - url: https://cloud.google.com/binary-authorization/docs/overview
+    title: "Binary Authorization overview"
+    checked: 2026-11-24
+    expect: ["binary authorization"]
+  - url: https://cloud.google.com/architecture/framework/operational-excellence
+    title: "Well-Architected Framework: operational excellence pillar"
+    checked: 2026-11-24
+    expect: ["operational excellence"]
+  - url: https://docs.cloud.google.com/binary-authorization/docs/cloud-build
+    title: "Create a Binary Authorization attestation in a Cloud Build pipeline"
+    checked: 2026-12-23
+    expect: ["builds and tests", "attestation", "attestor"]
+  - url: https://docs.cloud.google.com/binary-authorization/docs/attestations
+    title: "Attestations overview"
+    checked: 2026-12-23
+    expect: ["image digest", "attestor"]
+  - url: https://docs.cloud.google.com/artifact-analysis/docs/ods-cloudbuild
+    title: "Use On-Demand Scanning in your Cloud Build pipeline"
+    checked: 2026-12-23
+    expect: ["On-Demand Scanning", "list-vulnerabilities"]
+  - url: https://docs.cloud.google.com/build/docs/configuring-builds/substitute-variable-values
+    title: "Substituting variable values in Cloud Build"
+    checked: 2026-12-23
+    expect: ["user-defined substitutions", "environment variables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 品質ゲートが未検証コンテナのステージング投入を阻止する
 ある医療ソフトウェアの提供者の顧客は、リリースのたびに新しいバグが入ると苦情を言っています。同社にはテストがありますが、カバレッジにはばらつきがあり、コードレビューは素早い承認にすぎず、インフラストラクチャの変更はレビューを飛ばしています。本番に届く欠陥の数を、誰も測定していません。品質の責任者は、現在の品質管理を評価し、配信を大幅に遅らせることなく、問題をより早く捕まえる手段を提案するよう、アーキテクトに求めています。
+:::
 
-## 押さえておくべきこと
+## 単体、結合、契約、セキュリティ、リリース各テストを評価する
 
 ### ライフサイクル全体にわたる品質
 
@@ -64,7 +100,7 @@ summary: "Google Cloudでソリューションの品質を評価し、改善す�
 
 データとAIの機能では、品質はデータの品質とモデルの品質も意味します。パイプラインのスキーマチェックと鮮度チェック、学習の前のデータの検証、モデルの評価セット、そして公開後のドリフトの監視です。失敗したデータ品質のチェックは、失敗したユニットテストと同じように扱ってください。誰かが確認するまで、パイプラインを止めます。
 
-## 実際の仕組み
+## シフトレフト検証ゲートで欠陥流出を防ぐ
 
 アーキテクトによる評価と提案は次のとおりです。
 
@@ -78,7 +114,7 @@ summary: "Google Cloudでソリューションの品質を評価し、改善す�
 4. **リリース**: 自動的なSLOの検証を伴うカナリア。
 5. **測定**: 流出した欠陥、変更の失敗率、SLOの達成度、不安定なテストの数を含む、月次の品質レポート。
 
-カバレッジの低下でビルドを失敗させる、Cloud Buildのステップ(単純化したもの)は次のとおりです。
+この Cloud Build のゲートでは、ステージング用の Artifact Registry にイメージを登録済みとします。digest を含む完全なイメージ URI を置換変数 `_IMAGE` で渡します。ビルドのサービス アカウントには、イメージと On-Demand Scanning API へのアクセスが必要です。Python のステップでは `requirements-dev.txt` に pytest と pytest-cov を用意します。
 
 ```yaml
 steps:
@@ -87,8 +123,28 @@ steps:
   args: ["-c", "pip install -r requirements-dev.txt && pytest --cov=app --cov-fail-under=75"]
 - name: gcr.io/cloud-builders/gcloud
   entrypoint: bash
-  args: ["-c", "gcloud artifacts docker images describe $_IMAGE --show-package-vulnerability --format=json > vulns.json && python check_vulns.py vulns.json --max-severity=HIGH"]
+  env: ['IMAGE_URI=${_IMAGE}']
+  args:
+  - -c
+  - |
+    set -euo pipefail
+    if [[ ! "$$IMAGE_URI" =~ @sha256:[0-9a-f]{64}$$ ]]; then
+      echo "Provide an Artifact Registry image URI with its digest."
+      exit 1
+    fi
+    scan=$$(gcloud artifacts docker images scan "$$IMAGE_URI" --remote \
+      --format='value(response.scan)')
+    test -n "$$scan"
+    gcloud artifacts docker images list-vulnerabilities "$$scan" \
+      --format='value(vulnerability.effectiveSeverity)' > /workspace/severity.txt
+    while IFS= read -r severity; do
+      case "$$severity" in
+        HIGH|CRITICAL) echo "Blocked: $$severity vulnerability."; exit 1 ;;
+      esac
+    done < /workspace/severity.txt
 ```
+
+スキャン、署名、デプロイ要求に同じ不変のイメージ digest を使います。カバレッジが 75 パーセントを下回る場合、HIGH または CRITICAL の脆弱性がある場合、スキャンに失敗した場合は、このゲートでビルドを停止します。前回のカバレッジとの比較は別に行います。すべてのチェックに合格した digest に署名し、アテステーションを作成するステップを設定してください。ステージングで、必須アテステーションがそろった digest と、1 つ欠けた digest のデプロイを試します。Binary Authorization ポリシーは前者を許可し、後者を拒否する必要があります。 詳細は [Cloud Build での On-Demand Scanning](https://docs.cloud.google.com/artifact-analysis/docs/ods-cloudbuild) と [アテステーションの作成手順](https://docs.cloud.google.com/binary-authorization/docs/cloud-build) を参照してください。
 
 2四半期後、流出した欠陥は四半期あたり14件に減り、変更の失敗率は7パーセントになりました。一方で、デプロイの頻度は変わりませんでした。
 
@@ -96,8 +152,13 @@ steps:
 
 品質ゲートは、安全な道を速くすべきであり、すべての変更を遅くすべきではありません。最も速いチェック(リンティングとユニットテスト)を最初に置き、数分でフィードバックが届くようにします。重いテストは並列で実行します。手作業のレビューは、本当にリスクのある変更(セキュリティに関わるコード、IAM、データの削除)のために残します。パイプラインの所要時間も品質の指標として測定してください。ゲートに何時間もかかると、エンジニアは変更をまとめてしまい、リスクが増えます。
 
-## よくある落とし穴
+変更失敗率と欠陥流出率を四半期ごとに追い、テストスイートの実効性を評価してください。
 
+:::predict 結合テストで正常系だけでなく外部API障害処理も検証すべき理由は何ですか。
+グレースフルデグラデーション、タイムアウト、リトライにより下流障害の連鎖停止を防げるためです。
+:::
+
+:::warning 本番リリースのたびに手動QAクリックだけへ依存しない
 - **カバレッジを唯一の指標にする。** アサーションの弱い高いカバレッジは、ほとんど何も捕まえません。欠陥のデータと組み合わせてください。
 - **不安定なテストを放置する。** チームは失敗を無視することを覚えてしまいます。修正するか、隔離してください。
 - **形式的なレビュー(ゴム印)。** レビューが形式だけになります。チェックリストを使い、レビューの大きさを制限してください。
@@ -107,15 +168,15 @@ steps:
 
 - **誰も行動しない品質レポート。** 担当者がいなければ、指標は何も変えません。毎月レビューし、改善のアクションを選んでください。
 - **データの品質の無視。** 悪いデータは、コードのテストを通り抜けます。パイプラインにデータのチェックを追加してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens アーキテクチャのリスク水準に合う自動品質ゲートを選ぶ
 - 設計、コード、ビルド、テスト、インフラストラクチャ、リリース、本番の品質管理を特定できること。
 - CI/CDの品質ゲートを設計し、Binary Authorizationで強制できること。
 - ポリシーの検証と構成のチェックを使えること。
 - 流出した欠陥、変更の失敗率、SLOの達成度で品質を測定し、ポストモーテムから改善できること。
 
-## まとめ
+主なポイント:
 
 - 品質管理は、テストだけでなく、すべての段階に必要です。
 - 自動化されたゲートが、リリースの前にテスト、スキャン、ポリシーを強制します。
@@ -124,3 +185,4 @@ steps:
 - ゲートは速く保ち、配信を妨げるのではなく、助けるようにしてください。
 - テスト可能な受け入れ基準を書き、データの品質チェックは、パイプラインを止めるユニットテストのように扱ってください。
 - パイプラインの所要時間を測定し、速いチェックを最初に置いてください。
+:::

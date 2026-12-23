@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Legacy data center lease expiry drives a phased wave migration
 A European insurer will close its last data center in 14 months. It runs 900 VMs on VMware, 60 Oracle and SQL Server databases, a file server farm and some mainframe batch jobs. Previous attempts stalled because each team planned its own move with no shared inventory. The CIO asks the cloud architect for a single migration plan, with an assessment of every workload, a recommended approach per group, the network needed during migration, and a schedule of waves the business can agree to.
+:::
 
-## What you need to know
+## Assess workloads with Migration Center and plan migration waves
 
 ### The migration phases
 
@@ -75,7 +75,55 @@ Databases move with **Database Migration Service** (continuous replication with 
 
 List the main migration risks with an owner and a mitigation: skills gaps (training and partner support), unknown dependencies (longer discovery), license audits (review contracts before moving), hybrid link capacity (monitor and upgrade before large waves), and business freeze periods (agree blackout dates).
 
-## How it works in practice
+```oca-lab
+{
+  "id": "pca-l-1-4-migration-wave",
+  "type": "branch",
+  "title": "Choose a migration wave strategy",
+  "prompt": "A data center lease expires in 9 months. Plan migration approaches for legacy workloads.",
+  "trademark": "Simulated browser lab aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud and gcloud are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "start": "urgent",
+  "nodes": {
+    "urgent": {
+      "prompt": "A stable billing app must exit the data center quickly with minimal code changes.",
+      "choices": [
+        {
+          "label": "Lift and shift (rehost) first, then optimize after cutover",
+          "next": "wave",
+          "verdict": "best",
+          "outcome": "Meets the 9-month deadline with lower change risk",
+          "explain": "Rehosting reduces schedule risk before pursuing deeper refactoring."
+        },
+        {
+          "label": "Rewrite the entire billing app as microservices before moving",
+          "verdict": "avoid",
+          "outcome": "High risk of missing the lease deadline with scope creep",
+          "explain": "Large rewrites during tight exit windows often stall."
+        }
+      ]
+    },
+    "wave": {
+      "prompt": "Which workloads belong in Wave 1?",
+      "choices": [
+        {
+          "label": "Low-risk internal tools to validate landing zone IAM, networking, and monitoring",
+          "verdict": "best",
+          "outcome": "Team refines runbooks safely before moving core revenue apps",
+          "explain": "Pilot waves de-risk later production cutovers."
+        },
+        {
+          "label": "The core revenue database with no prior rehearsal",
+          "verdict": "avoid",
+          "outcome": "Exposes critical revenue to untested landing zone gaps",
+          "explain": "Never put crown-jewel systems in Wave 1."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Select rehost, replatform, refactor, or retire per application
 
 The architect's plan for the insurer:
 
@@ -98,27 +146,33 @@ The architect's plan for the insurer:
 
 Each wave's runbook lists the servers, their dependencies, test cases, owners, the cutover time line and the rollback trigger ("if order tests fail after 2 hours, revert DNS and power on source VMs").
 
-## Common pitfalls
+Run automated dependency discovery first so chatty app-to-database pairs move in the same wave rather than suffering cross-WAN latency between on-premises and Google Cloud.
 
+:::predict Why should migration waves start with low-risk, well-understood workloads before moving core databases?
+Pilot waves validate landing zone IAM, networking, monitoring, and cutover runbooks with minimal business blast radius.
+:::
+
+:::warning Avoid migrating tightly coupled systems separately without measuring latency
 - **Starting waves before the landing zone and network are ready.** Teams then build insecure shortcuts.
 - **Sizing from current allocations.** Use measured utilization from Migration Center.
 - **Ignoring dependencies.** Split applications suffer from latency over the hybrid link.
 - **Forgetting licenses.** License rules can change the target and the cost.
 - **No rollback plan.** Every cutover needs a tested way back.
 - **Refactoring under a hard deadline.** Rehost first, modernize when the data center is closed.
+:::
 
-## Exam focus
-
+:::exam-lens Sequence discovery, landing zone readiness, and wave execution
 - Use Migration Center for discovery, assessment, grouping and cost estimates.
 - Choose rehost, replatform, refactor, repurchase, retire or retain for workloads.
 - Plan dependencies, hybrid networking, testing and rollback for migration waves.
 - Consider licensing and financial impact in the plan.
 - Choose data migration tools such as Database Migration Service, Storage Transfer Service and Transfer Appliance.
 
-## Summary
+Key takeaways:
 
 - Assess, plan, migrate, optimize: the plan comes from the first two phases.
 - Migration Center gives inventory, utilization, dependencies and TCO.
 - Each workload group gets an approach, often rehost first under a deadline.
 - The landing zone, hybrid network and DNS come before the first wave.
 - Waves are dependency-based, tested and reversible.
+:::

@@ -1,16 +1,44 @@
 ---
 id: pca-l-6.4
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.4]
 lang: ja
 title: "デプロイ済みソリューションのサポート: サポートモデル、キャパシティ、コストの運用"
 summary: "公開後にソリューションをサポートする方法です。Google Cloudのサポートプランとケースの扱い、運用の責任とオンコール、キャパシティとクォータの管理、コストの監視と最適化、ソリューションを安全で最新に保つことを扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/support/docs
+    title: "Google Cloud Customer Care documentation"
+    checked: 2026-11-24
+    expect: ["support"]
+  - url: https://cloud.google.com/billing/docs/how-to/budgets
+    title: "Budgets and budget alerts"
+    checked: 2026-11-24
+    expect: ["budget"]
+  - url: https://cloud.google.com/monitoring/docs/monitoring-overview
+    title: "Cloud Monitoring overview"
+    checked: 2026-11-24
+    expect: ["cloud monitoring"]
+  - url: https://docs.cloud.google.com/support/docs/customer-care-procedures
+    title: "Create and manage support cases"
+    checked: 2026-12-23
+    expect: ["support case priority", "escalate a case"]
+  - url: https://docs.cloud.google.com/support/docs/best-practices
+    title: "Best practices for working with Customer Care"
+    checked: 2026-12-23
+    expect: ["priority", "escalating"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 本番チームがエスカレーション階層と容量予測を確立する
 公開から6か月後、ある旅行予約プラットフォームは安定していますが、サポートの場面で問題が出てきています。セールの期間中に、クォータの上限によって新しい予約が止まりました。誰もクォータの使用状況を見ていなかったためです。Googleへのサポートケースは、詳細が不足していたため、有用な回答を得るまでに1日かかりました。トラフィックは横ばいなのに、費用は30パーセント増えました。さらに、2つのサービスは、チームが再編された後、明確な所有者がいません。アーキテクトは、デプロイされたソリューションを時間をかけてどのようにサポートするかを設定するよう求められています。
+:::
 
-## 押さえておくべきこと
+## サポート体制、容量計画、継続FinOpsを運用する
 
 ### 責任とオンコール
 
@@ -24,6 +52,9 @@ Google Cloudは、応答時間、連絡手段、サービスの異なるサポ�
 - 正しい**優先度**(事業への影響に基づく)、**プロジェクトID、リソース名、リージョン、タイムスタンプ(タイムゾーンを含む)**、エラーメッセージ、何が変わったか、そしてすでに試したことを含めて、ケースを開きます。
 - **Service Health**ダッシュボードと、**Personalized Service Health**を使って、自分のリソースに影響する既知のインシデントを確認します。
 - 詳細へのサポートの**アクセス**は、必要な分だけ与えます。提供者のアクセスが利用可能な場合は、Access Transparencyのログで確認します。
+
+
+セールの演習では、サンプルの予約への影響を使い、割合だけで判断せず優先度を設定する練習をします。短時間で実行できる回避策があり予約を利用できるなら、その影響に基づいて分類します。本番サービスが重大な事業影響を受けて利用不能で、すぐ使える回避策がない場合はP1にします。影響が変わったら、優先度を更新し、何が変わったかを説明します。単に早い応答を求めるのではなく、解決プロセスが停滞または破綻した場合にエスカレーションします。Googleはエスカレーションされたケースをエスカレーションマネージャーに割り当て、1時間以内に顧客へ通知します。演習では[ケースの優先度とエスカレーションのガイダンス](https://docs.cloud.google.com/support/docs/customer-care-procedures)と[Customer Careのベストプラクティス](https://docs.cloud.google.com/support/docs/best-practices)を参照します。
 
 ### キャパシティとクォータ
 
@@ -57,7 +88,7 @@ Google Cloudは、応答時間、連絡手段、サービスの異なるサポ�
 
 サービスが新しい担当チームに移るときは、引き継ぎを行います。アーキテクチャ、未解決のリスク、最近のインシデント、ランブック、ダッシュボード、費用を一緒に確認します。新しいチームには、旧チームが控えている状態で、数回のオンコールのシフトに入ってもらいます。所有権が変わった日に、サービスカタログとアラートの振り分けを更新してください。
 
-## 実際の仕組み
+## 事業重要度SLAに合わせてCloud Supportプランを整える
 
 旅行予約プラットフォームに対するアーキテクトのサポートモデルは次のとおりです。
 
@@ -82,8 +113,13 @@ Already tried: verified client retries, checked Service Health (no incident list
 
 四半期に1回、各担当チームは、短いテンプレートを使って担当するサービスをレビューします。SLOの達成度とインシデント、未解決のセキュリティの検出結果、依存関係とバージョンの状態、費用の傾向、トイルの時間、既知のリスクです。レビューには1時間かかり、2つか3つのアクションが生まれます。これによって、サービスが担当者のいない古い状態へと漂流することを防げます。多くの本番の問題は、そこから始まります。
 
-## よくある落とし穴
+Cloud Support連絡先と75%到達時のクォータ通知を整備し、開発と運用の引き継ぎを明確化してください。
 
+:::predict オートスケール環境でも事前の容量計画が重要な理由は何ですか。
+リージョンクォータ、IPサブネット枯渇、下流DB上限は需要急増前に引き上げておかないと拡張を阻むためです。
+:::
+
+:::warning 繁忙期ピークまでクォータ上限に気づかない状態を避ける
 - **所有者のいないサービス。** インシデントがチーム間で行き来します。カタログで所有者を割り当ててください。
 - **詳細のないサポートケース。** 応答が遅くなります。ID、時刻、影響、変更、証拠を含めてください。
 - **停止中に見つかるクォータ。** クォータの使用を監視し、早めに引き上げを依頼してください。
@@ -93,16 +129,16 @@ Already tried: verified client retries, checked Service Health (no incident list
 
 - **ステータスページがない、または同じプラットフォームでホストされたステータスページ。** サービスと一緒に壊れます。別の場所でホストし、インシデント中に更新してください。
 - **間違った優先度で開かれたサポートケース。** 緊急の問題がキューで待たされます。事業への影響をケースの優先度に、あらかじめ対応づけてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 障害サポート階層、クォータ、継続コスト見直しを構成する
 - デプロイされたソリューションの、責任、オンコール、エスカレーションを定義できること。
 - サポートプランを選び、効果的なサポートケースを開き、Service Healthを使えること。
 - クォータとキャパシティを監視し、引き上げと予約を計画できること。
 - 予算、請求データのエクスポート、推奨事項、確約によってコストを運用できること。
 - パッチ適用、アップグレード、レビューを通じて、ソリューションを安全かつ最新に保てること。
 
-## まとめ
+主なポイント:
 
 - すべてのサービスには、所有者、SLO、ランブック、オンコールの経路が必要です。
 - 良いサポートケースには、識別子、タイムスタンプ、影響、証拠が含まれます。
@@ -111,3 +147,4 @@ Already tried: verified client retries, checked Service Health (no incident list
 - 定期的な健全性レビューが、ソリューションを安全で最新に保ちます。
 - 独立してホストしたステータスページを維持し、インシデント中は定期的に更新してください。
 - チーム間でサービスを引き継ぎ、オンコールのシフトを共有してください。
+:::

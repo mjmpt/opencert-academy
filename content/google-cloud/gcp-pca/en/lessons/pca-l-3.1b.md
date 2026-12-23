@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Regulated workload adopts CMEK, Secret Manager, and DLP inspection
 A healthcare analytics company stores patient records in Cloud SQL, imaging files in Cloud Storage and analytics tables in BigQuery. Its hospital customers now require that the company controls encryption keys and can revoke access to data by disabling a key, that database passwords are never in code, and that patient identifiers are removed before data reaches the analytics team. The architect must design data security across storage, secrets and analytics.
+:::
 
-## What you need to know
+## Protect sensitive data with Cloud KMS, CMEK, Secret Manager, and SDP
 
 ### Encryption by default
 
@@ -76,7 +76,7 @@ Keep keys in a separate **key project** owned by the security team, in the same 
 
 Keys need an operating model. Define who may create key rings and keys (security team), who may use them (service agents of the data services), and who may disable or destroy versions (a small group with approval). Turn on audit logging for Cloud KMS and alert on disable and destroy operations. Plan **rotation**: new key versions encrypt new data, while old versions remain to decrypt existing data until it is rewritten. Document the effect of disabling a key on each service, because some services stop working immediately, and test it in non-production before you rely on it for offboarding.
 
-## How it works in practice
+## Manage key rotation, access audit, and automated redaction
 
 The architect's design:
 
@@ -100,8 +100,13 @@ gcloud kms keys add-iam-policy-binding hosp-017-data --keyring=hospital-017 \
 
 The hospitals receive a design document showing who holds which role on keys, secrets and data.
 
-## Common pitfalls
+Store rotation schedules and key destruction procedures in runbooks, and separate KMS key admin roles from data access roles for true separation of duties.
 
+:::predict When does a regulated organization need Customer-Managed Encryption Keys (CMEK) instead of default encryption?
+CMEK is required when compliance mandates customer control over key lifecycle, rotation schedule, or immediate revocation access.
+:::
+
+:::warning Avoid committing API keys or database passwords into source code or env files
 - **CMEK keys in the same project with the same admins as the data.** Separation is lost. Use a key project owned by security.
 - **Keys in a different location from the data.** Many services require the key in a compatible location. Match locations.
 - **Destroying a key by mistake.** Data becomes unreadable permanently. Use IAM, scheduled destruction delays and alerts.
@@ -111,15 +116,15 @@ The hospitals receive a design document showing who holds which role on keys, se
 
 - **Using the same key for every customer.** Revoking one customer's access then affects everyone. Use a key per customer or data domain where revocation must be selective.
 - **Forgetting backups and replicas.** Data copies must also use CMEK, or the revocation promise is broken.
+:::
 
-## Exam focus
-
+:::exam-lens Select encryption key ownership, secret storage, and PII masking controls
 - Choose default encryption, CMEK with Cloud KMS, Cloud HSM or Cloud EKM from key control requirements.
 - Design key projects, IAM separation, rotation and revocation.
 - Use Secret Manager for credentials with per-secret IAM and rotation.
 - Use Sensitive Data Protection for discovery, inspection, masking and tokenization.
 
-## Summary
+Key takeaways:
 
 - Google encrypts by default; CMEK gives customers control and revocation.
 - Cloud HSM and EKM raise key assurance and custody.
@@ -127,3 +132,4 @@ The hospitals receive a design document showing who holds which role on keys, se
 - Secret Manager keeps credentials out of code.
 - Sensitive Data Protection finds and de-identifies personal data.
 - Plan key operations: who creates, uses, disables and destroys keys, with audit alerts on every disable or destroy action, and a tested offboarding procedure.
+:::

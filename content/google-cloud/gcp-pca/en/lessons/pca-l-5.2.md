@@ -28,17 +28,29 @@ sources:
     title: "Terraform on Google Cloud"
     checked: 2026-11-24
     expect: ["terraform"]
+  - url: https://cloud.google.com/sdk/gcloud/reference/config/list
+    title: "gcloud config list reference"
+    checked: 2026-11-24
+    expect: ["current Google Cloud project"]
+  - url: https://cloud.google.com/docs/authentication/application-default-credentials
+    title: "How Application Default Credentials works"
+    checked: 2026-11-24
+    expect: ["distinct from your gcloud credentials"]
+  - url: https://cloud.google.com/docs/authentication/client-libraries
+    title: "Authenticate with client libraries"
+    checked: 2026-11-24
+    expect: ["uses the credentials you have provided to ADC"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Automation script migrates from manual console clicks to gcloud and APIs
 A startup's engineers each use Google Cloud differently: some click in the console, some keep shell scripts with hard-coded project IDs, one wrote a service that calls REST APIs with a downloaded service account key, and tests run against the shared development Pub/Sub topic, which breaks other engineers' work. The CTO asks the architect to standardize how engineers and code interact with Google Cloud: which tools, how to authenticate, how to test locally, and how to call APIs reliably.
+:::
 
-## What you need to know
+## Use gcloud CLI, REST/gRPC APIs, client libraries, and Terraform
 
 ### Command-line tools
 
@@ -77,7 +89,63 @@ Emulators let you test locally without touching shared cloud resources: `gcloud 
 
 On Google Cloud, attach a service account to the resource and let ADC find it. On a developer laptop, use `gcloud auth application-default login` and impersonate service accounts for higher-privilege tasks. In CI systems and other clouds, use Workload Identity Federation. Service account keys are the last resort for systems that support nothing else, with short rotation and tight scope.
 
-## How it works in practice
+The CLI and a program do not necessarily use the same credentials. `gcloud config list` shows the CLI account and defaults. A client library resolves ADC independently, following the environment's credential configuration. A safe preflight reports the resolved credential type and project, never a bearer token. If the principal or target differs from the deployment plan, stop and correct the identity and explicit project before running writes.
+
+```oca-lab
+{
+  "id": "pca-l-5-2-gcloud-terminal",
+  "type": "terminal",
+  "title": "Separate gcloud context from application credentials",
+  "prompt": "Before an automation rollout, inspect the CLI's active context and the ADC credentials that a client library in the same environment resolves. Do not print or copy tokens.",
+  "trademark": "Simulated browser lab aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud and gcloud are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "cwd": "/home/architect",
+  "tasks": [
+    {
+      "id": "cfg",
+      "prompt": "Check the active gcloud account, default project, and Compute region. The CLI should be pointed at the approved read-only production context.",
+      "hint": "gcloud config list --format=\"yaml(core.account,core.project,compute.region)\"",
+      "accept": [
+        "^gcloud config list --format=\"yaml\\(core\\.account,core\\.project,compute\\.region\\)\"$"
+      ],
+      "success": "The gcloud CLI context is architect@example.com on prod-landing-01 in us-central1. This describes the CLI context only.",
+      "output": "compute:\n  region: us-central1\ncore:\n  account: architect@example.com\n  project: prod-landing-01",
+      "diagnostics": [
+        {
+          "match": "^gcloud auth list(?: .*)?$",
+          "why": "This identifies gcloud CLI accounts, but it does not show the selected project and region. Check the active configuration too."
+        }
+      ]
+    },
+    {
+      "id": "proj",
+      "prompt": "A Python client running from this workstation will use ADC. Resolve the default credentials and inferred project without requesting or printing an access token.",
+      "hint": "python -c 'import google.auth; c,p=google.auth.default(); print(\"credential_class=\"+type(c).__module__+\".\"+type(c).__name__); print(\"project=\"+str(p))'",
+      "accept": [
+        "^python -c 'import google\\.auth; c,p=google\\.auth\\.default\\(\\); print\\(\"credential_class=\"\\+type\\(c\\)\\.__module__\\+\"\\.\"\\+type\\(c\\)\\.__name__\\); print\\(\"project=\"\\+str\\(p\\)\\)'$"
+      ],
+      "success": "Python resolves user ADC and the explicit environment project acme-dev, while gcloud is configured for prod-landing-01. The credential type and project do not prove which principal is authenticated. Confirm the workload identity and pass the intended project explicitly before write automation.",
+      "output": "credential_class=google.oauth2.credentials.Credentials\nproject=acme-dev",
+      "diagnostics": [
+        {
+          "match": "^gcloud config list(?: .*)?$",
+          "why": "This only inspects gcloud settings. Client libraries use ADC, which is a separate credential source. Run the safe ADC resolution check without printing a token."
+        },
+        {
+          "match": "^gcloud auth application-default print-access-token.*$",
+          "why": "That command prints a bearer token. Do not expose credentials in a terminal transcript. Inspect the ADC credential class and project through the client library instead."
+        }
+      ]
+    }
+  ],
+  "promptText": "release-ops$",
+  "hostTitle": "gcloud and Python credential preflight",
+  "envBadge": "Google Cloud CLI simulation",
+  "welcome": "Simulated Cloud Shell. The CLI has its production configuration active; the Python environment sets GOOGLE_CLOUD_PROJECT=acme-dev and has local user ADC.",
+  "helpText": "Use Hint for the supported command. The displayed project and output are simulated."
+}
+```
+
+## Automate authenticated, repeatable operations safely
 
 The architect's standards:
 
@@ -118,8 +186,13 @@ pytest tests/integration
 
 Use the **console** for exploration and one-off views, **gcloud and bq** for interactive administration and short scripts, **Terraform** for resources that must exist consistently over time, **client libraries** inside applications, and **REST or gRPC directly** only when no library exists for a language. Keeping to this rule makes it clear where the source of truth for each resource is, and avoids drift between what Terraform declares and what someone changed by hand.
 
-## Common pitfalls
+Use `--project`, `--format`, and `--filter` flags explicitly in `gcloud` automation so scripts never accidentally query or modify the wrong environment.
 
+:::predict Which authentication pattern is safest when calling Google Cloud APIs from a workload running on GKE?
+Workload Identity maps Kubernetes service accounts to Google Cloud IAM service accounts with short-lived tokens and zero static key files.
+:::
+
+:::warning Avoid hard-coding credentials or broad service account keys in automation scripts
 - **Hard-coded project IDs and regions in scripts.** They break across environments. Use configurations and variables.
 - **Service account keys for local development.** Use user credentials with ADC or impersonation.
 - **Integration tests against shared cloud resources.** Tests interfere with each other. Use emulators or per-test projects.
@@ -128,19 +201,20 @@ Use the **console** for exploration and one-off views, **gcloud and bq** for int
 - **Console changes to Terraform-managed resources.** State drifts. Change through code.
 
 - **Mixing up user and application credentials.** Scripts run with a person's broad rights. Use dedicated service accounts and impersonation for automation.
+:::
 
-## Exam focus
-
+:::exam-lens Choose the right programmatic interface for scripting, CI, and apps
 - Choose gcloud, gcloud storage or gsutil, bq and kubectl for tasks.
 - Use Cloud Shell, Cloud Shell Editor and Cloud Code for development.
 - Use emulators for Pub/Sub, Firestore, Bigtable and Spanner in tests.
 - Use client libraries with Application Default Credentials and avoid keys.
 - Apply API best practices: retries with backoff, quotas, pagination, idempotency.
 
-## Summary
+Key takeaways:
 
 - gcloud, bq and kubectl cover command-line work; gcloud configurations separate environments.
 - Cloud Shell and Cloud Code give ready-made development environments.
 - Emulators make local tests fast and safe.
 - Client libraries with ADC are the standard way for code to call Google APIs.
 - Retries, quotas and idempotency make API use reliable.
+:::

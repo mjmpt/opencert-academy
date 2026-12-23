@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Security audit restricts egress and shields public apps with Cloud Armor
 A health-tech startup passed its first penetration test with findings: several VMs have external IP addresses with SSH open to the internet, the public web app has no protection against application-layer attacks, backend VMs download updates directly from the internet with public IPs, and firewall rules differ between projects because each team writes its own. The startup handles patient data, so the architect must redesign network security before the next audit.
+:::
 
-## What you need to know
+## Harden VPCs with firewalls, Cloud Armor, Cloud NAT, and Private Google Access
 
 ### Internet exposure
 
@@ -79,7 +79,78 @@ Firewall rules grow over time, and old broad rules are a common audit finding. B
 
 A quarterly review that removes unused rules keeps the policy readable and reduces the risk that an old exception opens a path an attacker can use.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "pca-l-2-1b-vpc-firewall",
+  "type": "policy",
+  "evaluation": "first-match",
+  "title": "VPC firewall rule check (first-match)",
+  "prompt": "Allow HTTPS (443) from internet and health checks from 130.211.0.0/22 while blocking SSH (22) from the public internet.",
+  "trademark": "Simulated browser lab aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud and gcloud are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "rules": [
+    {
+      "id": "deny-ssh-public",
+      "effect": "DENY",
+      "subject": "internet",
+      "action": "tcp:22",
+      "resource": "vpc/app-vms",
+      "enabled": false
+    },
+    {
+      "id": "allow-https",
+      "effect": "ALLOW",
+      "subject": "internet",
+      "action": "tcp:443",
+      "resource": "vpc/web-lb",
+      "enabled": true
+    },
+    {
+      "id": "allow-hc",
+      "effect": "ALLOW",
+      "subject": "gcp_hc",
+      "action": "tcp:8080",
+      "resource": "vpc/app-vms",
+      "enabled": true
+    },
+    {
+      "id": "allow-ssh-broad",
+      "effect": "ALLOW",
+      "subject": "internet",
+      "action": "tcp:22",
+      "resource": "vpc/app-vms",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "Internet client reaches HTTPS on web-lb",
+      "subject": "internet",
+      "action": "tcp:443",
+      "resource": "vpc/web-lb",
+      "expect": "ALLOW",
+      "explain": "HTTPS traffic matches allow-https."
+    },
+    {
+      "label": "Load balancer health check probes app-vms:8080",
+      "subject": "gcp_hc",
+      "action": "tcp:8080",
+      "resource": "vpc/app-vms",
+      "expect": "ALLOW",
+      "explain": "Health check probes match allow-hc."
+    },
+    {
+      "label": "Internet client attempts SSH on app-vms:22",
+      "subject": "internet",
+      "action": "tcp:22",
+      "resource": "vpc/app-vms",
+      "expect": "DENY",
+      "explain": "Enable deny-ssh-public above allow-ssh-broad (first-match)."
+    }
+  ]
+}
+```
+
+## Separate public ingress from private outbound access
 
 The architect's redesign:
 
@@ -106,8 +177,13 @@ gcloud compute firewall-policies rules create 1100 \
 
 An administrator connects with `gcloud compute ssh vm-api-1 --tunnel-through-iap`, authenticated by IAM and logged.
 
-## Common pitfalls
+Enable VPC Flow Logs and firewall rule logging on critical subnets so network security teams can verify blocked attempts and tune least-privilege rules quickly.
 
+:::predict How do private GCE instances download OS patches without receiving external IP addresses?
+Cloud NAT provides outbound-only internet translation while Private Google Access routes calls to Google APIs over internal paths.
+:::
+
+:::warning Avoid assigning public IP addresses to backend database or app VMs
 - **Public IPs for outbound updates.** Use Cloud NAT and Private Google Access.
 - **Bastion VMs with public SSH.** They are a target. Use IAP TCP forwarding.
 - **Rules based on IP lists for workloads.** They break as instances change. Use secure tags or service accounts.
@@ -116,15 +192,15 @@ An administrator connects with `gcloud compute ssh vm-api-1 --tunnel-through-iap
 - **Relying on network controls alone for data.** Valid credentials can still copy data out. Add VPC Service Controls and IAM.
 
 - **Allowing all egress by default.** Malware and data leaks use outbound paths. Restrict egress to required destinations with FQDN rules where possible.
+:::
 
-## Exam focus
-
+:::exam-lens Combine hierarchical firewalls, Cloud Armor WAF, and private egress
 - Design internet exposure through load balancers and remove unnecessary external IPs.
 - Use Cloud NAT, Private Google Access and Private Service Connect for private outbound and API access.
 - Apply hierarchical and network firewall policies, secure tags and Cloud NGFW features.
 - Protect web apps with Cloud Armor and use IAP for administrative access.
 
-## Summary
+Key takeaways:
 
 - Only load balancers should face the internet; everything else uses internal IPs.
 - Cloud NAT and Private Google Access give outbound and API access without public IPs.
@@ -132,3 +208,4 @@ An administrator connects with `gcloud compute ssh vm-api-1 --tunnel-through-iap
 - Cloud Armor protects applications at the edge; Cloud NGFW adds inspection inside.
 - IAP gives identity-based admin access without bastions.
 - Review firewall policies regularly with logging and Firewall Insights.
+:::

@@ -1,16 +1,36 @@
 ---
 id: pca-l-3.1b
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.1]
 lang: ja
 title: "データのセキュリティ: Cloud KMS、CMEK、Secret Manager、Sensitive Data Protection"
 summary: "Google Cloudでデータを保護する方法です。デフォルトの暗号化、Cloud KMSとCloud HSMによる顧客管理の暗号鍵、外部鍵、鍵のローテーションと分離、認証情報のためのSecret Manager、検出・マスキング・トークン化のためのSensitive Data Protectionを扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/kms/docs/cmek
+    title: "Customer-managed encryption keys (CMEK)"
+    checked: 2026-11-24
+    expect: ["customer-managed encryption keys"]
+  - url: https://cloud.google.com/secret-manager/docs/overview
+    title: "Secret Manager overview"
+    checked: 2026-11-24
+    expect: ["secret manager"]
+  - url: https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview
+    title: "Sensitive Data Protection overview"
+    checked: 2026-11-24
+    expect: ["sensitive data protection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 規制ワークロードがCMEK、Secret Manager、DLP検査を導入
 ある医療分析企業は、患者の記録をCloud SQLに、画像ファイルをCloud Storageに、分析用のテーブルをBigQueryに保存しています。病院の顧客は今、同社が暗号鍵を管理し、鍵を無効にすることでデータへのアクセスを取り消せることを求めています。データベースのパスワードはコードに一切含めてはいけません。分析チームにデータが届く前に、患者の識別子を削除する必要があります。アーキテクトは、ストレージ、シークレット、分析にまたがるデータセキュリティを設計しなければなりません。
+:::
 
-## 押さえておくべきこと
+## Cloud KMS、CMEK、Secret Manager、SDPで機密データを守る
 
 ### デフォルトの暗号化
 
@@ -56,7 +76,7 @@ Google Cloudは、顧客データを保存時にGoogleが管理する鍵で暗�
 
 鍵には運用モデルが必要です。誰が鍵リングと鍵を作成できるか(セキュリティチーム)、誰がそれを使えるか(データサービスのサービスエージェント)、誰がバージョンを無効化または破棄できるか(承認を経る少人数のグループ)を定義してください。Cloud KMSの監査ログを有効にし、無効化と破棄の操作にアラートを設定します。**ローテーション**を計画してください。新しい鍵のバージョンは新しいデータを暗号化し、古いバージョンは、データが書き直されるまで既存のデータを復号するために残ります。鍵を無効化したときの影響を、各サービスごとに文書化してください。サービスによっては、すぐに動かなくなるものがあります。解約のために頼る前に、非本番環境でテストしてください。
 
-## 実際の仕組み
+## 鍵ローテーション、アクセス監査、自動マスキングを運用する
 
 アーキテクトの設計は次のとおりです。
 
@@ -80,8 +100,13 @@ gcloud kms keys add-iam-policy-binding hosp-017-data --keyring=hospital-017 \
 
 病院には、鍵、シークレット、データのそれぞれについて、誰がどのロールを持つかを示す設計文書を渡します。
 
-## よくある落とし穴
+鍵管理者ロールとデータアクセスロールを分離し、ローテーションと破棄手順をランブック化してください。
 
+:::predict 既定の暗号化ではなくCMEK（顧客管理暗号鍵）が必要になるのはどのような場合ですか。
+規制要件により鍵ライフサイクル、ローテーション周期、即時失効を顧客側で制御する必要がある場合です。
+:::
+
+:::warning APIキーやDBパスワードをソースコードや環境変数ファイルへコミットしない
 - **データと同じプロジェクトで、同じ管理者によるCMEKの鍵。** 分離が失われます。セキュリティチームが所有する鍵のプロジェクトを使ってください。
 - **データと異なるロケーションの鍵。** 多くのサービスは、互換性のあるロケーションに鍵があることを求めます。ロケーションを揃えてください。
 - **誤って鍵を破棄してしまう。** データは永久に読めなくなります。IAM、予約された破棄までの猶予期間、アラートを使ってください。
@@ -91,15 +116,15 @@ gcloud kms keys add-iam-policy-binding hosp-017-data --keyring=hospital-017 \
 
 - **すべての顧客に同じ鍵を使う。** 1人の顧客のアクセスを取り消すと、全員に影響します。取り消しを個別に行う必要がある場合は、顧客ごとまたはデータの領域ごとに鍵を分けてください。
 - **バックアップとレプリカを忘れる。** データのコピーにもCMEKを使わなければ、取り消しの約束が守られなくなります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 鍵所有形態、シークレット管理、PIIマスキング制御を選ぶ
 - 鍵の管理に関する要件から、デフォルトの暗号化、Cloud KMSのCMEK、Cloud HSM、Cloud EKMを選べること。
 - 鍵のプロジェクト、IAMによる分離、ローテーション、取り消しを設計できること。
 - シークレットごとのIAMとローテーションを備えたSecret Managerで、認証情報を管理できること。
 - Sensitive Data Protectionを、検出、検査、マスキング、トークン化に使えること。
 
-## まとめ
+主なポイント:
 
 - Googleはデフォルトで暗号化します。CMEKは、顧客に制御と取り消しの手段を与えます。
 - Cloud HSMとEKMは、鍵の信頼性と保管の水準を高めます。
@@ -107,3 +132,4 @@ gcloud kms keys add-iam-policy-binding hosp-017-data --keyring=hospital-017 \
 - Secret Managerは、認証情報をコードの外に置きます。
 - Sensitive Data Protectionは、個人データを見つけて非識別化します。
 - 鍵の運用を計画してください。誰が鍵を作成、使用、無効化、破棄するかを定め、無効化と破棄のすべての操作に監査アラートを設定し、テスト済みの解約手順を持ちます。
+:::

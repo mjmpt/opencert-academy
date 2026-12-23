@@ -8,6 +8,7 @@ exams:
     vendor: Google Cloud
     name: Professional Cloud Architect
     code: not stated
+    archetype: cloud-ops
     version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
     target_for_content: true
     exam_languages: [en, ja]

@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Discovery workshop translates executive goals into cloud KPIs
 A regional grocery chain wants to launch same-day delivery in six months. The CEO's brief is one page: "Customers order on the app, we deliver within four hours, and we must not lose money on it." The CTO asks the cloud architect for a Google Cloud design. Before choosing a single product, the architect must turn that page into requirements that engineers can build against and that the business can measure. Professional Cloud Architect questions often start exactly here: a business statement, sometimes from one of the published case studies, and a choice between designs that all work technically but serve the business differently.
+:::
 
-## What you need to know
+## Connect business drivers, success metrics, and constraints
 
 ### Start from the business use case
 
@@ -67,7 +67,7 @@ For existing applications, decide what to do with each one: **build** a new syst
 
 Every design gives something up: a multi-region database improves availability but costs more and adds latency for writes; serverless reduces operations work but limits some runtime choices. Record each important decision with the options considered, the choice, the reason and the risk accepted. Exam scenarios often hide the deciding requirement in one phrase, such as "minimize operational overhead" or "the company must keep data in the EU".
 
-## How it works in practice
+## Document architectural trade-offs for stakeholders
 
 The architect runs a two-hour workshop with the CEO, the head of logistics and the finance lead, and produces this requirements summary:
 
@@ -98,27 +98,33 @@ Revisit when: Orders exceed 50,000 per day or expansion to other countries
 
 These records, the requirements table and the KPIs go into the design document before any infrastructure is created.
 
-## Common pitfalls
+Capture both quantifiable metrics (checkout conversion, latency budget, annual TCO) and hard constraints (existing vendor contracts, hiring skill mix, regulatory deadlines) on a single decision record.
 
+:::predict Why should an architect record explicit non-functional targets before picking specific Google Cloud products?
+Clear targets for cost, SLA, compliance, and time to market prevent choosing over-engineered or non-compliant services early in design.
+:::
+
+:::warning Avoid jumping straight to product names before validating business goals
 - **Choosing products before requirements.** The design then fits the tools, not the business. Write requirements first.
 - **Vague non-functional requirements.** "Fast" and "always available" cannot be tested. Ask for numbers.
 - **Ignoring cost until launch.** Usage-based services can surprise. Estimate cost per business unit (per order, per user).
 - **Building what could be bought.** Custom code for commodity functions costs time and operations. Reserve building for what differentiates the business.
 - **Hidden integrations.** A forgotten interface to the warehouse system delays launch. Map integrations early.
 - **Unrecorded trade-offs.** Months later nobody knows why a choice was made. Keep decision records.
+:::
 
-## Exam focus
-
+:::exam-lens Link executive requirements to measurable architectural decisions
 - Separate functional from non-functional requirements and identify which one drives a design choice.
 - Translate business statements (case studies) into availability, latency, cost, compliance and recovery requirements.
 - Use KPIs and ROI to judge success, and consider cost as a requirement.
 - Choose build, buy, modify or deprecate for workloads.
 - Recognize trade-offs and pick the option that best fits the stated priorities.
 
-## Summary
+Key takeaways:
 
 - Begin with the business use case and agree on it with the owner.
 - Non-functional requirements (availability, latency, recovery, cost, compliance) shape the architecture.
 - KPIs and ROI define success; technical metrics support them.
 - Decide what to build, buy, modify or retire.
 - Record trade-offs so the design can be explained and revisited.
+:::

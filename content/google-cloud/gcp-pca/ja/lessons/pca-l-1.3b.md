@@ -1,16 +1,48 @@
 ---
 id: pca-l-1.3b
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.3]
 lang: ja
 title: "Google Cloudでのストレージとデータベースの選択"
 summary: "オブジェクト、ファイル、ブロック、データベースのサービスを選ぶ方法を説明します。Cloud Storageのクラスとロケーション、Filestore、永続ディスク、Cloud SQL、AlloyDB、Spanner、Firestore、Bigtable、Memorystore、BigQueryを、アクセスパターンと規模で使い分けます。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Cloud Storage storage classes"
+    checked: 2026-11-24
+    expect: ["nearline", "coldline"]
+  - url: https://cloud.google.com/spanner/docs/overview
+    title: "Spanner overview"
+    checked: 2026-11-24
+    expect: ["spanner"]
+  - url: https://cloud.google.com/bigtable/docs/overview
+    title: "Bigtable overview"
+    checked: 2026-11-24
+    expect: ["bigtable"]
+  - url: https://cloud.google.com/firestore/docs/overview
+    title: "Firestore overview"
+    checked: 2026-11-24
+    expect: ["firestore"]
+  - url: https://cloud.google.com/alloydb/docs/overview
+    title: "AlloyDB overview"
+    checked: 2026-11-24
+    expect: ["alloydb"]
+  - url: https://cloud.google.com/filestore/docs/overview
+    title: "Filestore overview"
+    checked: 2026-11-24
+    expect: ["filestore"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief グローバル決済サービスでSpanner、Cloud SQL、Bigtableを比較する
 コネクテッドカーの会社は、200万台の車両から10秒ごとにテレメトリを収集しています。顧客アカウントとサブスクリプションを管理し、無線で配信するソフトウェアのイメージを保存し、グローバルな部品発注システムを運用し、データサイエンティストが5年分の運転データを分析できるようにしています。現在のプラットフォームは、すべてを1つの大きなPostgreSQLデータベースに入れており、負荷がかかると障害を起こします。アーキテクトは、データの種類ごとに適切なストレージサービスを選ばなければなりません。
+:::
 
-## 押さえておくべきこと
+## オブジェクト、リレーショナル、分析、NoSQLストレージを使い分ける
 
 ### ストレージの種類
 
@@ -57,21 +89,69 @@ summary: "オブジェクト、ファイル、ブロック、データベース�
 
 設計の中で、各データセットの横に3つの性質を書いてください。製品名だけよりも、選択の理由をよく説明できます。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "pca-l-1-3b-storage-choice",
+  "type": "branch",
+  "title": "最適なGoogle Cloudストレージ/DBを選ぶ",
+  "prompt": "アクセスパターンに最適なマネージドデータサービスを選んでください。",
+  "trademark": "Google Cloud Professional Cloud Architect 試験ガイドに基づくブラウザシミュレーションラボです。Google Cloud および gcloud は Google LLC の商標です。OpenCert Academy は Google LLC と提携していません。",
+  "start": "kind",
+  "nodes": {
+    "kind": {
+      "prompt": "追記型イベントログへのペタバイト級SQL分析をサーバーレスで拡張したい場合、どれが適切ですか。",
+      "choices": [
+        {
+          "label": "BigQuery",
+          "next": "oltp",
+          "verdict": "best",
+          "outcome": "サーバーレスSQL分析がペタバイト規模へスムーズに拡張",
+          "explain": "BigQueryはサーバーレスのエンタープライズDWHです。"
+        },
+        {
+          "label": "Cloud SQL (MySQL)",
+          "verdict": "avoid",
+          "outcome": "単一インスタンス上限でペタバイト分析が詰まる",
+          "explain": "Cloud SQLはOLTP向けです。"
+        }
+      ]
+    },
+    "oltp": {
+      "prompt": "次に高スループットな低遅延時系列書き込みが必要な場合、どれが適切ですか。",
+      "choices": [
+        {
+          "label": "Cloud Bigtable",
+          "verdict": "best",
+          "outcome": "大規模ワイドカラムで数msの低遅延を実現",
+          "explain": "Bigtableは時系列・IoT向け高スループットNoSQLです。"
+        },
+        {
+          "label": "Cloud Storage Archive",
+          "verdict": "avoid",
+          "outcome": "低遅延の更新DB読み書きには不向き",
+          "explain": "Archiveは長期規制保管向けです。"
+        }
+      ]
+    }
+  }
+}
+```
 
-アーキテクトの、コネクテッドカーのプラットフォームのためのストレージの対応表は次のとおりです。
+## Choose consistency, latency, and scale characteristics accurately
 
-| データ | 量とパターン | 選択 | 理由 |
+The architect's storage map for the connected-car platform:
+
+| Data | Volume and pattern | Choice | Reason |
 |---|---|---|---|
-| 車両のテレメトリ | 毎秒200,000件の書き込み。車両と時間範囲で読み取る | Bigtable。行キーは`vehicleId#reverseTimestamp` | 巨大な書き込みスループット、高速な範囲スキャン |
-| アカウントとサブスクリプション | リレーショナル、中程度の量、1リージョン | 高可用性を備えたCloud SQL for PostgreSQL | 慣れていて、マネージドで、トランザクションに対応 |
-| グローバルな部品発注 | 3大陸からのトランザクション。在庫に強い一貫性が必要 | Spannerのマルチリージョン | グローバルで一貫したトランザクション |
-| 無線配信のソフトウェアイメージ | 大きなファイル。世界中でダウンロードされる | Cloud CDNを備えたCloud Storageのマルチリージョン | 耐久性があり、グローバルに配信できる |
-| 5年分の運転データ | ペタバイト規模。分析用のSQL | BigQuery。日付でパーティション分割し、車種でクラスタリング | サーバーレスの分析 |
-| モバイルアプリのユーザー設定 | ドキュメント、オフライン同期 | Firestore | モバイル向けSDK、リアルタイム更新 |
-| APIのキャッシュ | 頻繁な読み取り | Memorystore | ミリ秒未満のレイテンシ |
+| Vehicle telemetry | 200,000 writes per second, read by vehicle and time range | Bigtable, row key `vehicleId#reverseTimestamp` | Huge write throughput, fast range scans |
+| Accounts and subscriptions | Relational, moderate volume, one region | Cloud SQL for PostgreSQL with HA | Familiar, managed, transactional |
+| Global parts ordering | Transactions from three continents, strong consistency on stock | Spanner multi-region | Global consistent transactions |
+| Software images | Large files, downloaded worldwide | Cloud Storage multi-region with Cloud CDN | Durable, global distribution |
+| Five years of driving data | Petabytes, analytical SQL | BigQuery, partitioned by date, clustered by vehicle model | Serverless analytics |
+| Mobile app user settings | Documents, offline sync | Firestore | Mobile SDKs, real-time updates |
+| API cache | Hot reads | Memorystore | Sub-millisecond latency |
 
-テレメトリは、分析のためにPub/SubとDataflowを通じてBigQueryへもストリーミングされます。ガベージコレクションのルールを持つBigtableのテーブルで、生のテレメトリを90日間保持します。
+Telemetry also streams to BigQuery through Pub/Sub and Dataflow for analytics. A Bigtable table with a garbage collection rule keeps raw telemetry for 90 days:
 
 ```bash
 cbt -instance=telemetry createtable vehicle_metrics families=m:maxage=90d
@@ -79,8 +159,13 @@ cbt -instance=telemetry createtable vehicle_metrics families=m:maxage=90d
 
 移行後、古いPostgreSQLデータベースには、アカウントとサブスクリプションだけが残ります。
 
-## よくある落とし穴
+構造化/非構造化、OLTP/分析、リージョン/グローバル強一貫性、目標遅延の4軸で最初に分類してください。
 
+:::predict リレーショナルSQLでグローバル強一貫性と水平書き込み拡張を提供するマネージドDBはどれですか。
+Cloud SpannerがリレーショナルSQL・ACIDトランザクションとグローバル規模の外部一貫性を両立します。
+:::
+
+:::warning 高頻度OLTP更新ワークロードをBigQueryに置かない
 - **すべてのワークロードに1つのデータベースを使うこと。** 異なるアクセスパターンには、異なるエンジンが必要です。
 - **小さなリージョナルのアプリにSpannerを使うこと。** 規模の大きいワークロードには優れていますが、単純な要件ではCloud SQLより高くつきます。
 - **連番の行キーをBigtableで使うこと。** タイムスタンプを先頭に置くと、ホットスポットが生まれます。書き込みを分散させるキーを設計してください。
@@ -88,18 +173,19 @@ cbt -instance=telemetry createtable vehicle_metrics families=m:maxage=90d
 - **OLTPデータベースで分析を実行すること。** 重いクエリがトランザクションを遅くします。BigQueryを使ってください。
 - **データの所在地を無視すること。** マルチリージョンのロケーションは、必要な国の外にデータを保存することがあります。
 - **移行の道筋のないデータベースを選ぶこと。** 後からエンジンを変えるのは高くつきます。データが3〜5年でどのように増えるかを確認し、それに合わせてスケールするストアを選ぶか、移行の時点を前もって計画してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens アクセスパターンごとに最適なGoogle Cloudストレージ/DBを選ぶ
 - オブジェクト、ファイル、ブロックのストレージ、そしてCloud Storageのクラスとロケーションの中から選ぶ。
 - アクセスパターン、規模、一貫性から、Cloud SQL、AlloyDB、Spanner、Firestore、Bigtable、Memorystore、BigQueryを選ぶ。
 - ストレージの選択で、レイテンシ、可用性、所在地、コストを考慮する。
 - Bigtableの行キーとBigQueryのパーティション分割を、基本レベルで設計する。
 
-## まとめ
+主なポイント:
 
 - ストレージをアクセスパターンに合わせる。オブジェクト、ファイル、ブロック、リレーショナル、ドキュメント、ワイドカラム、キャッシュ、分析。
 - Cloud Storageのクラスは、保存料金と、アクセスのコストおよび最低保存期間のトレードオフになる。
 - リージョナルなリレーショナルの要件にはCloud SQLとAlloyDB。グローバルな規模と一貫性にはSpanner。
 - 大量のキーによるスループットにはBigtable。アプリのドキュメントにはFirestore。分析にはBigQuery。
 - ロケーションの選択は、可用性、レイテンシ、所在地のバランスをとる。
+:::

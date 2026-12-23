@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Platform engineers automate migration landing zone tooling
 A media company is replacing its on-premises content management system with a new platform on Google Cloud. The new system is built, but go-live depends on moving 8 TB of PostgreSQL data, 900 TB of video files and a reporting database that feeds the finance team every morning. The delivery team has never run a large data migration and asks the architect which tools to use, how long it will take, and how to avoid losing data or a morning report.
+:::
 
-## What you need to know
+## Coordinate tooling, Terraform modules, and golden images in rollout
 
 ### Database migration
 
@@ -75,7 +75,7 @@ A cutover plan is a timetable with owners. Write it as a list of steps with plan
 
 Row counts catch missing data but not wrong data. Add checksums or hashes per table or partition, sample records compared field by field, referential checks (every order has a customer), and business totals that someone in the business recognizes, such as yesterday's revenue or the number of active subscriptions. Agree the acceptance thresholds before the cutover, so validation is a decision rather than a discussion.
 
-## How it works in practice
+## Keep shared modules versioned and tested across environments
 
 The architect's migration plan for the media company:
 
@@ -96,8 +96,13 @@ FROM `media.cms.assets` AS t;
 
 The results are compared with the same calculation on the source export, and the finance team signs off the parallel reports before the old system is switched off.
 
-## Common pitfalls
+Publish clear deprecation notices and automated upgrade pull requests whenever base container images or Terraform modules receive security patches.
 
+:::predict Why do platform teams publish golden VM images and vetted Terraform modules?
+Reusable hardened templates bake in security baselines, agents, and tagging so app teams move faster without re-inventing compliance.
+:::
+
+:::warning Avoid copying and pasting raw infrastructure templates across dozens of repos
 - **Unrealistic transfer estimates.** Calculate time from bandwidth and volume, and include retries.
 - **Big-bang data copy at cutover.** It takes too long. Use continuous replication and incremental sync.
 - **No rehearsal.** The real cutover overruns. Rehearse and time each step.
@@ -106,18 +111,19 @@ The results are compared with the same calculation on the source export, and the
 - **No management tooling after go-live.** Patching and backups lapse. Set them up as part of the migration.
 
 - **Switching off the source immediately.** If a problem appears a week later, there is no way back. Keep the source read-only for an agreed period.
+:::
 
-## Exam focus
-
+:::exam-lens Support repeatable implementation with centralized platform tooling
 - Choose Database Migration Service for homogeneous and heterogeneous database moves.
 - Use Datastream for change data capture into BigQuery or Cloud Storage.
 - Choose Storage Transfer Service or Transfer Appliance from volume, bandwidth and deadline.
 - Plan cutover rehearsals, validation and post-migration management tooling.
 
-## Summary
+Key takeaways:
 
 - DMS migrates databases with continuous replication and short cutovers.
 - Datastream keeps analytics current through change data capture.
 - Storage Transfer Service syncs online; Transfer Appliance moves very large volumes offline.
 - Rehearse cutovers and validate data with numbers, not impressions.
 - Put management tools in place before go-live.
+:::

@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief ML platform standardizes training, evaluation, and model monitoring
 An insurance company's data science team trains a claims-fraud model in notebooks on one data scientist's workstation. Each new version takes two weeks to reach production because an engineer rewrites the notebook as a service, and nobody can reproduce last quarter's model. The team also wants to fine-tune a large language model on claim notes, and the finance director has seen a GPU bill from another project that doubled the monthly cloud spend. The architect must design an end-to-end ML workflow that is automated, reproducible and cost-controlled.
+:::
 
-## What you need to know
+## Design end-to-end ML workflows on managed agent and AI platforms
 
 ### The ML lifecycle
 
@@ -72,7 +72,7 @@ Before training from scratch, try **prompting**, then **grounding**, then **para
 
 Models, datasets and features are assets like code and need the same governance. Keep a model registry with an owner, intended use, training data version, evaluation results and approval record for every production model. Restrict who can deploy to production endpoints, and route deployments through the pipeline rather than the console. Document known limitations and the groups of users for whom the model was tested. When a model is retired, undeploy it from endpoints and keep the registry entry for audit. Regulators and customers increasingly ask how an automated decision was made; lineage and registry records answer that question.
 
-## How it works in practice
+## Track datasets, training jobs, model registries, and drift alerts
 
 The architect's design for the insurer:
 
@@ -98,8 +98,13 @@ def pipeline(project: str, train_table: str):
 
 New model versions now reach production in two days, and every model in the registry links to the data and code that produced it.
 
-## Common pitfalls
+Automate skew and drift monitoring on live prediction inputs so silent upstream schema or distribution changes trigger retraining reviews early.
 
+:::predict Why is a versioned model registry essential in production ML workflows?
+It links every deployed prediction endpoint back to exact training data, hyperparameters, evaluation metrics, and rollback artifacts.
+:::
+
+:::warning Avoid deploying experimental notebook models directly to customer traffic
 - **Notebook-to-production by hand.** Slow and not reproducible. Package steps as pipeline components.
 - **No evaluation gate.** A worse model can replace a better one. Compare against the production baseline automatically.
 - **Different feature logic in training and serving.** Predictions drift silently. Share feature definitions.
@@ -108,19 +113,20 @@ New model versions now reach production in two days, and every model in the regi
 - **No monitoring after deployment.** Model quality decays as data changes. Monitor skew and drift.
 
 - **No owner for accelerator spend.** GPU jobs left running overnight cost more than a month of other services. Label jobs, set budgets per team and stop idle resources automatically.
+:::
 
-## Exam focus
-
+:::exam-lens Govern ML lifecycle stages from feature preparation through monitoring
 - Design an automated ML lifecycle with pipelines, model registry, endpoints and monitoring.
 - Integrate training data from BigQuery and Cloud Storage with consistent features.
 - Choose GPUs, TPUs and AI Hypercomputer components for training and serving.
 - Choose on-demand, Spot, committed or reserved accelerator capacity.
 - Prefer tuning foundation models over training from scratch when it meets the need.
 
-## Summary
+Key takeaways:
 
 - MLOps automates and versions every stage from data to monitoring.
 - Pipelines record lineage and gate promotion on evaluation.
 - AI Hypercomputer provides GPUs, TPUs, networking and storage for large AI workloads.
 - Consumption models decide accelerator cost; plan capacity for big runs.
 - Monitor deployed models and retrain on drift.
+:::

@@ -1,16 +1,36 @@
 ---
 id: pca-l-3.2b
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-3.2]
 lang: ja
 title: "監査、認証、コンプライアンスの継続的な監視"
 summary: "Google Cloudで監査に備える方法です。SOC 2などの業界認証、監査ログと保持、Security Command Centerのコンプライアンスの表示、Policy as Code、アクセスのレビュー、継続的なコンプライアンスの監視を扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/security/compliance
+    title: "Google Cloud compliance resource center"
+    checked: 2026-11-24
+    expect: ["compliance"]
+  - url: https://cloud.google.com/logging/docs/audit
+    title: "Cloud Audit Logs overview"
+    checked: 2026-11-24
+    expect: ["audit logs"]
+  - url: https://cloud.google.com/resource-manager/docs/organization-policy/overview
+    title: "Organization Policy Service overview"
+    checked: 2026-11-24
+    expect: ["organization policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 外部SOC 2監査で継続的な証跡エクスポートが求められる
 ある B2B ソフトウェア企業は、企業顧客と契約するために、SOC 2 Type II のレポートを取得しなければなりません。監査人は12か月にわたって管理策をテストします。対象は、アクセス管理、変更管理、ログと監視、インシデント対応、バックアップ、ベンダー管理です。同社は Google Cloud 上で稼働しています。エンジニアの技術力は高いものの、プロセスはほとんどありません。CEOは、観察期間が始まる前に何を整えておくべきか、そしてエンジニアをスクリーンショットの作業で埋め尽くさずにどう証拠を集めるかを、アーキテクトに尋ねています。
+:::
 
-## 押さえておくべきこと
+## コンプライアンス監視、認定証跡、監査資料を自動化する
 
 ### 認証とレポート
 
@@ -53,7 +73,7 @@ summary: "Google Cloudで監査に備える方法です。SOC 2などの業界�
 
 監査人は、提供者をどう管理しているかも確認します。顧客データを処理するベンダーの一覧を管理してください。Google Cloud と、使用するSaaSツールを含みます。各ベンダーの認証またはレポート、データ保護に関する契約条件、そして最後のレビュー日も記録してください。提供者のレポートは毎年レビューし、自社の管理策に影響する例外があればそれを記録します。
 
-## 実際の仕組み
+## 不変ログとポスチャ検出結果をSIEMアーカイブへ出力する
 
 アーキテクトの計画は次のとおりです。
 
@@ -80,8 +100,13 @@ gcloud logging buckets update audit-locked --location=eu \
 
 早い段階で、範囲(システム、ロケーション、トラストサービスの基準)、監査人がテストするサンプルの大きさ、証拠の形式について合意してください。監査人には、本番環境ではなく、証拠バケットやレポートへの読み取り専用のアクセスを与えてください。監査人からの要求と回答の記録を残します。期間中に見つかった例外は、隠すよりも、是正とともに報告するほうがよいです。監査人は、問題が見つかって修正されたかどうかを見ています。
 
-## よくある落とし穴
+プラットフォーム側の継承認証を確認しつつ、自社のIAM・暗号化・アプリ層制御を文書化してください。
 
+:::predict Admin ActivityとData Access監査ログを専用の保持ロック付きプロジェクトへ出力すべき理由は何ですか。
+別プロジェクトに集約しロックすることで、侵害された運用管理者による証跡の改ざんや削除を防げます。
+:::
+
+:::warning 年次監査直前に手動でスクリーンショットを集め回らない
 - **管理策が動く前に観察期間を始める。** 例外がレポートに現れます。まず準備状況の評価を行ってください。
 - **ロックされていないログバケット。** 保持期間を短くされる可能性があります。監査の証拠を保存するバケットはロックしてください。
 - **データアクセスログが無効。** 誰が機密データを読んだかを示せません。必要な場所で有効にしてください。
@@ -90,15 +115,15 @@ gcloud logging buckets update audit-locked --location=eu \
 - **提供者のレポートがすべてを網羅すると思い込む。** 対象は継承された管理策だけです。
 
 - **証拠が個人のドライブに散らばっている。** 監査人がギャップを見つけ、依頼に何週間もかかります。証拠は1つの管理された場所に、管理策と期間ごとに整理して保管し、アクセスを監査チームに限定してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 継続的なコンプライアンス監視と第三者認証を維持する
 - SOC 2(Type I と Type II)、ISO 27001、PCI DSSの対象が何か、そして提供者のレポートをどう使うかを知っていること。
 - 監査ログを設計できること。ログの種類、集約シンク、ロックされたバケット、保持期間、アクセスを含みます。
 - 継続的なコンプライアンスのために、Policy as Code、Security Command Center、パイプラインのチェックを使えること。
 - 証拠の収集と監査への準備を計画できること。
 
-## まとめ
+主なポイント:
 
 - 認証は、時間をかけて管理策をテストします。提供者のレポートはインフラストラクチャを対象とします。
 - 監査ログは、必要な保持期間で集約し、ロックしてください。
@@ -106,3 +131,4 @@ gcloud logging buckets update audit-locked --location=eu \
 - Security Command Centerとパイプラインのチェックで、コンプライアンスを継続的に監視してください。
 - 証拠を自動化し、監査の前に準備状況の評価を行ってください。
 - 提供者の一覧を保守し、各提供者のレポート、契約条件、レビュー日を記録してください。
+:::

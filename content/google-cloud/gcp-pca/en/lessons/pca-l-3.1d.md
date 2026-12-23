@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Zero-trust initiative secures remote engineers and container builds
 A software company deploys to Google Cloud from GitHub Actions using a service account key stored as a repository secret. Engineers SSH into production VMs with personal keys. A dependency in a public package was compromised last month and shipped into a container image before anyone noticed. The company is also launching a customer support chatbot. The security team wants keyless access for pipelines and people, a supply chain that only runs verified images, and protection for the chatbot against prompt injection and data leaks.
+:::
 
-## What you need to know
+## Harden remote access, software supply chains, and AI workloads
 
 ### Secure remote access for people
 
@@ -74,7 +74,7 @@ AI apps add new attack surfaces:
 
 List what an attacker could try and the control for each: injecting instructions through user input or through retrieved documents (Model Armor screening and treating retrieved content as data, not instructions), extracting other customers' data (grounding only on the current user's records and checking authorization in the tools), making the agent take harmful actions (least-privilege tools and human confirmation for refunds or account changes), and abusing the service to run up costs (quotas and rate limits per user). Review the threat model when you add tools or data sources.
 
-## How it works in practice
+## Apply IAP, Binary Authorization, SBOMs, and prompt-injection defenses
 
 The architect's changes:
 
@@ -98,8 +98,13 @@ The next compromised dependency is caught by scanning, and the image without a c
 
 Controls that are never tested can silently fail. Add security tests to the pipeline and to regular exercises: try to deploy an unsigned image and confirm Binary Authorization blocks it, try to use the federated identity from a different branch and confirm the condition rejects it, run the chatbot evaluation set with injection prompts after every prompt or model change, and review IAP and impersonation logs monthly for unusual patterns.
 
-## Common pitfalls
+Enforce IAM permissions on AI retrieval backends independently of model prompts so prompt injection cannot expose unauthorized records.
 
+:::predict How does Binary Authorization protect GKE clusters during software delivery?
+It enforces deployment policies that allow only cryptographically signed, verified container images from trusted build pipelines to run.
+:::
+
+:::warning Avoid opening SSH port 22 globally when Identity-Aware Proxy suffices
 - **Service account keys in CI systems.** They leak and do not expire. Use Workload Identity Federation.
 - **Federation without attribute conditions.** Any repository from the same provider could get access. Restrict by repository and branch.
 - **Personal SSH keys on production.** Access is hard to revoke and audit. Use OS Login and IAP.
@@ -108,15 +113,15 @@ Controls that are never tested can silently fail. Add security tests to the pipe
 - **Agents with broad tool permissions.** A manipulated agent can act widely. Give tools least privilege.
 
 - **Logging full prompts with personal data.** Logs become a new leak. Mask sensitive data before logging and restrict who can read model logs.
+:::
 
-## Exam focus
-
+:::exam-lens Secure developer access, build artifacts, and AI endpoints end to end
 - Choose IAP, OS Login and service account impersonation for secure human access.
 - Use Workload Identity Federation with attribute conditions for external workloads.
 - Secure the supply chain with Artifact Registry, Cloud Build provenance and Binary Authorization.
 - Protect AI systems with Model Armor, Sensitive Data Protection and least-privilege tools.
 
-## Summary
+Key takeaways:
 
 - People reach systems through IAP and OS Login; impersonation replaces shared keys.
 - Workload Identity Federation gives external workloads keyless, conditional access.
@@ -124,3 +129,4 @@ Controls that are never tested can silently fail. Add security tests to the pipe
 - AI systems need prompt and response screening and data protection.
 - Test security controls regularly to confirm they block what they should.
 - Keep a threat model for each AI assistant and update it when tools or data sources change.
+:::

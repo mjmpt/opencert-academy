@@ -1,16 +1,40 @@
 ---
 id: pca-l-5.1b
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-5.1]
 lang: ja
 title: "実装中のデータとシステムの移行、および管理ツールの支援"
 summary: "実装中にデータとシステムを移すチームを、アーキテクトがどう支援するかです。Database Migration Service、Datastream、Storage Transfer ServiceとTransfer Appliance、カットオーバーのリハーサル、移行後に環境を管理するツールを扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/migration-center/docs/migration-center-overview
+    title: "Migration Center overview"
+    checked: 2026-11-24
+    expect: ["migration center"]
+  - url: https://cloud.google.com/sql/docs/introduction
+    title: "Cloud SQL overview"
+    checked: 2026-11-24
+    expect: ["cloud sql"]
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Cloud Storage storage classes"
+    checked: 2026-11-24
+    expect: ["nearline", "coldline"]
+  - url: https://cloud.google.com/bigquery/docs/introduction
+    title: "BigQuery overview"
+    checked: 2026-11-24
+    expect: ["bigquery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 基盤エンジニアが移行用ランディングゾーンツールを自動化する
 あるメディア企業は、オンプレミスのコンテンツ管理システムを、Google Cloud上の新しいプラットフォームに置き換えています。新しいシステムはすでに構築されています。しかし、本稼働は、8 TBのPostgreSQLデータ、900 TBの動画ファイル、そして毎朝財務チームに情報を供給しているレポート用のデータベースを移行できるかどうかにかかっています。デリバリーチームは、これまで大規模なデータ移行を行ったことがありません。彼らは、どのツールを使うべきか、どれくらい時間がかかるか、データやある朝のレポートを失わないようにするにはどうすればよいか、アーキテクトに尋ねています。
+:::
 
-## 押さえておくべきこと
+## 導入時のツール、Terraformモジュール、ゴールデンイメージを整備する
 
 ### データベースの移行
 
@@ -51,7 +75,7 @@ summary: "実装中にデータとシステムを移すチームを、アーキ�
 
 行数は、欠けたデータを見つけられますが、間違ったデータは見つけられません。テーブルやパーティションごとのチェックサムまたはハッシュ、フィールドごとに比較するサンプルのレコード、参照の整合性(すべての注文に顧客がいる)、そして事業の人が認識できる合計値(昨日の売上や有効なサブスクリプションの数)を追加してください。カットオーバーの前に、受け入れのしきい値を合意してください。そうすれば、検証は議論ではなく判断になります。
 
-## 実際の仕組み
+## 共有モジュールの版数管理と環境横断テストを徹底する
 
 メディア企業に対するアーキテクトの移行計画は次のとおりです。
 
@@ -72,8 +96,13 @@ FROM `media.cms.assets` AS t;
 
 結果は、元のエクスポートに対して同じ計算を行った結果と比較します。古いシステムの電源を切る前に、財務チームが並行して実行したレポートを承認します。
 
-## よくある落とし穴
+ベースイメージやモジュールのセキュリティ更新時は廃止通知と自動PR更新を発行してください。
 
+:::predict 基盤チームがゴールデンVMイメージと検証済みTerraformモジュールを公開する理由は何ですか。
+セキュリティ基準、エージェント、タグ付けを標準化し、各アプリチームが車輪の再発明なしで高速開発できるためです。
+:::
+
+:::warning 未管理のインフラテンプレートを複数リポジトリへコピペしない
 - **非現実的な転送の見積もり。** 帯域幅と量から時間を計算し、再試行も含めてください。
 - **カットオーバーでの一括のデータコピー。** 時間がかかりすぎます。継続的なレプリケーションと増分の同期を使ってください。
 - **リハーサルがない。** 実際のカットオーバーが時間を超過します。リハーサルを行い、各ステップの時間を計ってください。
@@ -82,18 +111,19 @@ FROM `media.cms.assets` AS t;
 - **本稼働の後の管理ツールがない。** パッチ適用とバックアップが途切れます。移行の一部として、それらを設定してください。
 
 - **元のシステムを直ちに停止する。** 1週間後に問題が見つかっても、戻る方法がありません。合意した期間、元のシステムを読み取り専用で保持してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 一元化された基盤ツールで再現可能な実装を支える
 - 同種と異種のデータベースの移行に、Database Migration Serviceを選べること。
 - BigQueryまたはCloud Storageへの変更データキャプチャに、Datastreamを使えること。
 - データ量、帯域幅、締め切りから、Storage Transfer ServiceかTransfer Applianceを選べること。
 - カットオーバーのリハーサル、検証、移行後の管理ツールを計画できること。
 
-## まとめ
+主なポイント:
 
 - DMSは、継続的なレプリケーションと短いカットオーバーでデータベースを移行します。
 - Datastreamは、変更データキャプチャによって分析を最新に保ちます。
 - Storage Transfer Serviceはオンラインで同期します。Transfer Applianceは、非常に大きな量をオフラインで移します。
 - カットオーバーをリハーサルし、印象ではなく数字でデータを検証してください。
 - 本稼働の前に、管理ツールを整えてください。
+:::

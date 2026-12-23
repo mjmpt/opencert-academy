@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Board review tests case-study constraints under tight timelines
 A candidate opens the exam and sees a split screen: on one side a two-page description of a fictitious company, on the other a question such as "Which storage option best meets the company's requirements for patient records?" Google states that each exam includes two case studies and that case study questions make up 20 to 30 percent of the exam. The four case studies (Altostrat Media, Cymbal Retail, EHR Healthcare and KnightMotives Automotive) are published in the exam guide, so you can study them in advance. The skill being tested is not memorizing the text but reading it the way an architect reads a customer brief.
+:::
 
-## What you need to know
+## Extract functional, technical, and business clues from case studies
 
 ### The structure of a case study
 
@@ -79,7 +79,55 @@ Before the exam, prepare a one-page map for each of the four published case stud
 
 Practice with the map: for each requirement, write down one wrong answer that would be tempting and why it fails. This trains the elimination step that most case study questions depend on.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "pca-l-1-1b-case-tradeoff",
+  "type": "branch",
+  "title": "Select the right architecture tradeoff for a case study",
+  "prompt": "A retail case study requires rapid expansion into two new continents, strong transactional inventory consistency, and minimal ops staff.",
+  "trademark": "Simulated browser lab aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud and gcloud are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "start": "db",
+  "nodes": {
+    "db": {
+      "prompt": "Which database choice satisfies global strong consistency with minimal ops toil?",
+      "choices": [
+        {
+          "label": "Cloud Spanner with multi-region configuration",
+          "next": "compute",
+          "verdict": "best",
+          "outcome": "Global ACID consistency and horizontal scale with managed operations",
+          "explain": "Spanner matches global relational consistency and low-ops requirements."
+        },
+        {
+          "label": "Self-managed PostgreSQL VMs with manual replication",
+          "verdict": "avoid",
+          "outcome": "High operational burden and split-brain failover risk",
+          "explain": "Self-managed VMs contradict the minimal ops staff requirement."
+        }
+      ]
+    },
+    "compute": {
+      "prompt": "Stateless checkout APIs see sharp seasonal bursts. Which runtime minimizes ops overhead?",
+      "choices": [
+        {
+          "label": "Cloud Run behind a global external Application Load Balancer",
+          "verdict": "best",
+          "outcome": "Automatic scaling to zero and low operational effort",
+          "explain": "Serverless containers fit bursty stateless APIs with minimal ops."
+        },
+        {
+          "label": "Static Compute Engine VMs sized for peak holiday traffic",
+          "verdict": "avoid",
+          "outcome": "Wastes budget year-round and increases patching effort",
+          "explain": "Over-provisioned static VMs violate cost and low-ops goals."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Trace constraints directly to Google Cloud design choices
 
 Take a short invented case in the same style (not one of Google's): "TerraFresh, a meal-kit company, runs its order system on two on-premises servers with MySQL. Marketing wants recommendations based on purchase history. The IT team has four people. Orders spike before holidays. Customer data must stay in the EU."
 
@@ -103,26 +151,32 @@ gcloud resource-manager org-policies allow \
 
 A question such as "TerraFresh wants to reduce the effort of patching database servers. What should they do?" is then easy to answer: migrate to Cloud SQL, not to MySQL on Compute Engine.
 
-## Common pitfalls
+Read every bullet of the technical and business requirements section twice. Words like 'no downtime,' 'strict data residency,' or 'existing mainframe' eliminate otherwise attractive answer choices immediately.
 
+:::predict When a case study asks for rapid expansion into new regions with minimal ops staff, which trade-off matters most?
+Managed and serverless services (Cloud Run, GKE Autopilot, Spanner, BigQuery) minimize operational toil compared with self-managed VMs.
+:::
+
+:::warning Avoid proposing a generic reference diagram that ignores case-study facts
 - **Answering from general knowledge instead of the case text.** The case study states priorities; use them.
 - **Missing the executive statement.** It often decides between two reasonable options.
 - **Over-engineering.** Multi-region and custom solutions are wrong when the text stresses cost or simplicity.
 - **Ignoring the existing environment.** A legacy app that "cannot be modified" rules out refactoring answers.
 - **Forgetting compliance words.** "Health", "children", "card data" and "sovereignty" change storage, location and access designs.
 - **Not studying the published case studies in advance.** You lose time reading them for the first time during the exam.
+:::
 
-## Exam focus
-
+:::exam-lens Read exam case studies for exact phrases that eliminate distractors
 - Extract business requirements, technical requirements and constraints from case studies.
 - Map key phrases to Google Cloud design choices.
 - Use the Well-Architected Framework pillars as a checklist for answers.
 - Eliminate options that break explicit requirements and prefer the simplest managed solution that fits.
 
-## Summary
+Key takeaways:
 
 - Case studies describe the company, the solution concept, the current environment and requirements.
 - Turn each sentence into a requirement and a design implication.
 - Constraints and the existing environment narrow realistic options.
 - The Well-Architected Framework helps check each answer.
 - Study the four published case studies before the exam.
+:::

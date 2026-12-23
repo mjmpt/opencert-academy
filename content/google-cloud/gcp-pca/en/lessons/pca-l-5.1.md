@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief API rollout adds Apigee rate limiting and staged integration tests
 A bank's architecture team has approved a new open banking platform: account and payment APIs for licensed third-party apps, running on GKE and Cloud Run. Now four delivery teams must build and deploy it in six months. They ask practical questions: how should we deploy without downtime, how do we publish APIs to partners safely, what tests are enough before go-live, and can AI tools help us? The architect's job in this phase is to advise, set standards and remove blockers, not to write all the code.
+:::
 
-## What you need to know
+## Guide development teams on deployment, APIs, and test strategies
 
 ### Advising rather than dictating
 
@@ -85,7 +85,7 @@ Gemini Cloud Assist can help teams generate and explain configurations, troubles
 
 Implementation raises questions the design did not answer. Record each significant decision in a short architecture decision record: the context, the options, the decision, its consequences and its status. Keep the records in the repository next to the code, so new engineers learn why the system looks the way it does and reviewers can check new changes against earlier decisions.
 
-## How it works in practice
+## Enforce versioning, quotas, and contract tests before cutover
 
 The architect's advice package for the open banking teams:
 
@@ -115,8 +115,13 @@ Go-live happens on schedule, and the first production canary of the payments API
 
 When reviewing a team's implementation, check: identity (service accounts, no keys), networking (private where possible, correct ingress), secrets (Secret Manager), observability (logs, metrics, traces, SLOs), deployment (pipeline, canary, rollback), data (backups, retention, residency), cost (labels, budgets) and documentation (runbooks). A short, consistent checklist catches most issues early and makes reviews predictable for teams.
 
-## Common pitfalls
+Standardize health endpoints, graceful shutdown hooks, and synthetic canary checks across services so rollouts detect regressions within seconds.
 
+:::predict What role does an API management platform like Apigee play in enterprise microservice rollouts?
+It centralizes authentication, rate limiting, quota enforcement, analytics, and version lifecycle across internal and partner APIs.
+:::
+
+:::warning Avoid launching breaking API changes without versioning and deprecation windows
 - **Advice only in meetings.** Teams forget. Provide templates, examples and written standards.
 - **Deploying straight to 100 percent.** Bugs reach every user. Use canaries with automatic verification.
 - **Exposing backend services directly to partners.** No quotas or analytics. Use Apigee.
@@ -125,18 +130,19 @@ When reviewing a team's implementation, check: identity (service accounts, no ke
 - **Unreviewed AI-generated code or config.** It can introduce bugs or insecure settings. Review and test it.
 
 - **No owner for shared templates.** Reference templates go stale and teams copy old versions. Give the platform team ownership and version the templates.
+:::
 
-## Exam focus
-
+:::exam-lens Coach teams on testable deployments and API gateway governance
 - Advise on rolling, blue-green, canary and feature-flag deployments, and use Cloud Deploy.
 - Apply API management best practices with Apigee: security, quotas, products, versioning, analytics.
 - Recommend testing frameworks and emulators for unit, integration, contract and load testing.
 - Recommend migration tooling and responsible use of Gemini Cloud Assist.
 
-## Summary
+Key takeaways:
 
 - Architects guide implementation with templates, standards and fast answers.
 - Gradual deployments with verification reduce release risk.
 - Apigee secures, controls and measures APIs for partners.
 - Test at several levels, with emulators and load tests before go-live.
 - AI assistants help delivery, with human review.
+:::

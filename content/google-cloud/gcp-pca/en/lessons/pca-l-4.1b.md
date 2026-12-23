@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Post-incident review uncovers missing SLO alerts and slow triage
 On a Monday morning, the order API of a food delivery platform returns errors for 6 percent of requests and latency doubles. The on-call engineer restarts pods, which helps for ten minutes, and then the errors return. Two hours later a senior engineer finds that a database connection pool limit was reduced in a configuration change on Friday. The incident review asks the architect to define troubleshooting practices so the next incident is diagnosed in minutes, and so the team fixes causes rather than symptoms.
+:::
 
-## What you need to know
+## Structure troubleshooting workflows and blameless root cause analysis
 
 ### Troubleshooting from evidence
 
@@ -78,7 +78,7 @@ Root causes are often in process (a change without review, missing tests, unclea
 
 Design choices decide how quickly incidents are understood. Give every request a correlation ID that is logged by every service and returned in error responses. Log in JSON with consistent field names (service, version, region, customer tier, error code). Expose health and readiness endpoints that check dependencies. Add a version label to metrics so you can compare before and after a deployment. Build dashboards per user flow, not only per service. Write runbooks for the top alerts, with the first three checks to make. These steps cost little during development and save hours in every incident.
 
-## How it works in practice
+## Correlate traces, logs, and metrics to cut mean time to recovery
 
 The new practice applied to Monday's incident in a replay exercise:
 
@@ -106,8 +106,13 @@ Time to mitigate drops from two hours to eleven minutes.
 
 Run game days: inject a failure in staging (block a dependency, reduce a quota, add latency) and practice the process with a rotating incident commander. Keep a shared library of useful queries and dashboards per service. Track mean time to detect and mean time to mitigate across incidents, and treat recurring incident types as signals for engineering work rather than for more heroics.
 
-## Common pitfalls
+Pair every severity-1 postmortem with prioritized follow-up tickets, named owners, and due dates tracked directly in the engineering backlog.
 
+:::predict Why do SRE teams conduct blameless postmortems after major production outages?
+Blameless reviews encourage honest fact-sharing so teams fix systemic guardrails, alerts, and runbooks instead of hiding human errors.
+:::
+
+:::warning Avoid closing incident tickets without assigning concrete preventive action items
 - **Restarting first, investigating later.** Evidence disappears and the cause returns. Mitigate in ways that preserve evidence, and investigate.
 - **Ignoring recent changes.** Most incidents follow a change. Check deployment and config history early.
 - **Unstructured logs.** They cannot be queried quickly. Log JSON with request IDs.
@@ -117,15 +122,15 @@ Run game days: inject a failure in staging (block a dependency, reduce a quota, 
 
 - **Alert fatigue.** Hundreds of noisy alerts hide the important one. Alert on SLO burn rate and user-facing symptoms, and route low-priority signals to dashboards and tickets instead of pages.
 - **Runbooks nobody has read.** Review them in game days so they work under pressure.
+:::
 
-## Exam focus
-
+:::exam-lens Turn operational incidents into durable reliability improvements
 - Use Cloud Monitoring, Logging, Trace, Profiler and Error Reporting to diagnose issues.
 - Apply the golden signals and change correlation in troubleshooting.
 - Define incident response roles and mitigate-first practice.
 - Run blameless postmortems with root cause analysis and tracked actions.
 
-## Summary
+Key takeaways:
 
 - Investigate from symptom to scope to change to cause.
 - Observability tools and Gemini Cloud Assist speed up diagnosis; confirm with data.
@@ -134,3 +139,4 @@ Run game days: inject a failure in staging (block a dependency, reduce a quota, 
 - Practice with game days and track detection and mitigation times.
 - Design for troubleshooting: correlation IDs, structured logs, health endpoints, version labels on metrics and runbooks for the top alerts.
 - Alert on symptoms users feel, not on every metric.
+:::

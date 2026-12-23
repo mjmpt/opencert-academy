@@ -1,16 +1,36 @@
 ---
 id: pca-l-6.3
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-6.3]
 lang: ja
 title: "本番環境でのデプロイとリリース管理"
 summary: "Google Cloudでリリースを管理する方法です。リリースの計画、Cloud Deployとトラフィック分割による段階的デリバリー、フィーチャーフラグ、ロールバックの戦略、変更の時間帯、リリースのメトリクスを扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/deploy/docs/overview
+    title: "Cloud Deploy overview"
+    checked: 2026-11-24
+    expect: ["cloud deploy"]
+  - url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+    title: "What is Cloud Run"
+    checked: 2026-11-24
+    expect: ["cloud run"]
+  - url: https://cloud.google.com/artifact-registry/docs/overview
+    title: "Artifact Registry overview"
+    checked: 2026-11-24
+    expect: ["artifact registry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief カナリアのエラー急増を検知し不良リリースを自動ロールバックする
 ある配車サービス企業は、乗客向けアプリのバックエンドを週2回リリースしています。最近のリリースでインシデントが2件起きました。1つは、誰も気づくまでに40分間、ある都市の決済を壊しました。もう1つは、古いバージョンが必要としていた列をデータベースの変更が削除していたため、ロールバックができませんでした。エンジニアリングの責任者は、問題のあるリリースの影響を抑え、ロールバックを常に可能にし、事業部門が都市ごとに機能を立ち上げられるリリース管理を求めています。
+:::
 
-## 押さえておくべきこと
+## ブルー/グリーン、カナリア、ローリングデプロイを管理する
 
 ### リリースとデプロイの違い
 
@@ -52,17 +72,80 @@ Google Cloudでは、GKEとCloud Runのカナリアと検証を伴う**Cloud Dep
 
 1つの機能が複数のサービスにまたがる場合、すべての組み合わせが動き続けるような順序でリリースしてください。提供側を利用側より先に出します。新しいAPIのフィールドは、最初はオプションにします。すべての提供側が稼働したら、利用側をフィーチャーフラグで有効にします。各パイプラインのコントラクトテストで、提供側の変更が既存の利用側を壊さないことを確認します。
 
-## 実際の仕組み
+```oca-walkthrough
+{
+  "id": "pca-l-6-3-canary-flow",
+  "mode": "flow",
+  "platform": "Cloud Build & Cloud Deploy",
+  "title": "自動ロールバック付きプログレッシブカナリア展開",
+  "caption": "全体展開前に少量のトラフィックで新バージョンを検証します。",
+  "trademark": "Google Cloud Professional Cloud Architect 試験ガイドに基づく構成図解です。Google Cloud、BigQuery、GKE、Cloud Run、Pub/Sub、Dataflow、Cloud Interconnect は Google LLC の商標です。OpenCert Academy は Google LLC と提携していません。",
+  "nodes": [
+    {
+      "id": "build",
+      "label": "Cloud Build",
+      "sub": "テストと署名"
+    },
+    {
+      "id": "reg",
+      "label": "Artifact Registry",
+      "sub": "不変ダイジェスト"
+    },
+    {
+      "id": "canary",
+      "label": "Canary (5%)",
+      "sub": "SLO監視"
+    },
+    {
+      "id": "full",
+      "label": "全体展開 / 切り戻し",
+      "sub": "100% または復旧"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. ビルドと検証",
+      "note": "自動テスト、脆弱性スキャン、コンテナ署名を実施します。",
+      "activeNodes": [
+        "build"
+      ]
+    },
+    {
+      "label": "2. 不変ダイジェスト登録",
+      "note": "SHA256ダイジェスト固定でArtifact Registryへ保存します。",
+      "activeNodes": [
+        "reg"
+      ]
+    },
+    {
+      "label": "3. 5%カナリア配信",
+      "note": "レイテンシ、5xxエラー、飽和度SLOを監視します。",
+      "activeNodes": [
+        "canary"
+      ]
+    },
+    {
+      "label": "4. 昇格または切り戻し",
+      "note": "健全なら100%展開し、SLO悪化時は即座に切り戻します。",
+      "activeNodes": [
+        "full"
+      ]
+    }
+  ]
+}
+```
 
-アーキテクトのリリースの設計は次のとおりです。
+## Automate rollback triggers using error-budget and health metrics
 
-1. **パイプライン**: Cloud Buildが一度ビルドします。Cloud Deployがリリースを dev、staging、prod へ昇格させます。
-2. **本番の戦略**: 5パーセントのカナリアを20分間、次に25パーセントを20分間、そして100パーセントにします。検証のジョブは、各ステップで決済の成功率と遅延のSLOを確認し、失敗した場合は自動的にロールバックします。
-3. **都市ごとの立ち上げ**: 機能は都市をキーにしたフラグの後ろで出荷します。運用チームはリスボンで機能を有効にし、1日メトリクスを監視し、その後により多くの都市を有効にします。
-4. **データベースの規則**: スキーマの変更は、拡張と縮小によってのみ行い、データベースの所有者がレビューします。破壊的な変更は、少なくとも2回のリリースを待ちます。
-5. **凍結**: 大晦日と大きなイベントの期間は、機能のリリースをしません。承認を得た修正は許可します。
+The architect's release design:
 
-インシデントの間に使った、Cloud Runのトラフィック切り替えは次のとおりです。
+1. **Pipeline**: Cloud Build builds once; Cloud Deploy promotes the release through dev, staging and prod.
+2. **Production strategy**: canary at 5 percent for 20 minutes, 25 percent for 20 minutes, then 100 percent; verification jobs check payment success rate and latency SLOs at each step and roll back automatically on failure.
+3. **City launches**: features ship behind flags keyed by city; operations turn a feature on in Lisbon, watch metrics for a day, then enable more cities.
+4. **Database rule**: schema changes only by expand and contract, reviewed by a database owner; destructive changes wait at least two releases.
+5. **Freeze**: no feature releases during New Year's Eve and major events; fixes allowed with approval.
+
+Cloud Run traffic shifting used during an incident:
 
 ```bash
 # Send all traffic back to the previous good revision
@@ -79,8 +162,13 @@ gcloud run services update-traffic rider-api --region=europe-west1 \
 
 利用者とサポートチームは、何が変わったかを知る必要があります。本番のリリースごとにリリースノートを公開し、利用者に見える変更はサポートに事前に伝え、メンテナンスの時間帯を告知してください。社内では、各リリースをそのチケットとプルリクエストに結び付けてください。そうすれば、インシデントの対応者は、何がいつ出たのかを数秒で確認できます。
 
-## よくある落とし穴
+DB変更にはexpand-and-contractパターンを使い、アプリ切り戻しの安全性を保ってください。
 
+:::predict カナリアリリースは一括デプロイと比べてどう影響範囲を抑えますか。
+まず少数の実トラフィックだけを新バージョンへ流すことで、全面展開前に回帰を検知できます。
+:::
+
+:::warning アプリ展開と同時に不可逆なDBスキーマ削除を行わない
 - **全員へ一度にリリースする。** 問題のある変更がすべての利用者に当たります。カナリアとコホートを使ってください。
 - **自動チェックのないカナリア。** 人は回帰を見逃します。SLOを検証し、自動的にロールバックしてください。
 - **同じリリースに含まれる破壊的なスキーマ変更。** ロールバックが不可能になります。拡張と縮小を使ってください。
@@ -90,15 +178,15 @@ gcloud run services update-traffic rider-api --region=europe-west1 \
 
 - **金曜日の夕方にリリースする。** 問題に気づいて直せる人が少なくなります。チームがカナリアを見守れる勤務時間にリリースしてください。
 - **「小さい」変更のためにステージングを省略する。** 小さな構成の変更が大きなインシデントを起こします。すべての変更を同じパイプラインに通してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 安全な段階的配信と自動ロールバック戦略を設計する
 - デプロイとリリースを分離し、フィーチャーフラグを使えること。
 - カナリア、青/緑、ローリング、コホートのリリースを選び、Cloud Deployとトラフィック分割を使えること。
 - 拡張と縮小によるデータベースの変更を含めて、ロールバックを設計できること。
 - 変更の時間帯、凍結、リリースのメトリクスを適用できること。
 
-## まとめ
+主なポイント:
 
 - 頻繁にデプロイし、段階的デリバリーとフラグによって慎重にリリースしてください。
 - 自動の検証とロールバックが、問題のあるリリースによる被害を抑えます。
@@ -108,3 +196,4 @@ gcloud run services update-traffic rider-api --region=europe-west1 \
 - 本番のリリースを承認する前に、5つのリリース準備の質問に答えてください。複数のサービスのリリースは、提供側が先に出て、利用側がフィーチャーフラグの後ろで続くように調整してください。
 - 勤務時間にリリースし、すべての変更をパイプラインに通し、カナリアが完了するまで監視してください。
 - 本番のリリースごとにリリースノートを公開してください。
+:::

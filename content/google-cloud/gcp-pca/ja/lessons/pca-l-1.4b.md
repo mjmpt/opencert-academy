@@ -1,16 +1,36 @@
 ---
 id: pca-l-1.4b
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.4]
 lang: ja
 title: "移行したシステムの統合と切り替えの計画"
 summary: "移行中と移行後に、移行済みのシステムとオンプレミスのシステムを連携させ続ける方法を説明します。ハイブリッドのDNS、ID、データの同期、段階的な切り替え、テスト、共存のパターンを扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/architecture/migration-to-gcp-getting-started
+    title: "Migrate to Google Cloud: Get started"
+    checked: 2026-11-24
+    expect: ["migration"]
+  - url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+    title: "Cloud Interconnect overview"
+    checked: 2026-11-24
+    expect: ["interconnect"]
+  - url: https://cloud.google.com/migration-center/docs/migration-center-overview
+    title: "Migration Center overview"
+    checked: 2026-11-24
+    expect: ["migration center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 切替リハーサルで古いDNS TTLとロールバック不備を検出する
 移行の途中で、ある小売業者は、WebショップをGoogle Cloudに、倉庫管理システムをまだオンプレミスに置いています。利用者アカウントはオンプレミスのActive Directoryにあり、注文は両側の間を流れています。先週末、ハイブリッド接続のファイアウォールルールが欠けていたため、ショップは倉庫のAPIに到達できませんでした。また、新しく移行したレポートツールは、電源を切られたドメインコントローラーを指していたため、スタッフがログインできませんでした。アーキテクトは、最後の波が完了するまで、移行済みのシステムと残りのシステムがどう共存するかを設計しなければなりません。
+:::
 
-## 押さえておくべきこと
+## ハイブリッド連携、データ同期、無停止切替を計画する
 
 ### 共存が通常の状態
 
@@ -61,7 +81,7 @@ summary: "移行中と移行後に、移行済みのシステムとオンプレ�
 
 これらの項目は、移行そのものの技術的な作業ではないため忘れやすいのですが、利用者が目にする問題の多くを引き起こします。
 
-## 実際の仕組み
+## 本番切替前にDNS、トラフィック切替、撤退基準を確認する
 
 小売業者のための、アーキテクトによる共存の設計は次のとおりです。
 
@@ -79,8 +99,13 @@ gcloud dns managed-zones create corp-forward \
 4. **データ**: 注文のデータベースはDatabase Migration Serviceで複製します。倉庫のAPIは、オンプレミスから到達できる内部ロードバランサのエンドポイント経由で呼び出します。
 5. **ランブックのルール**: 依存関係のマップで、そのサーバーを使っていたすべてのシステムが、置き換え先に対するテストに合格するまで、オンプレミスのサーバーは停止しません。
 
-## よくある落とし穴
+本番切替前に業務責任者、外形監視テスト、データ件数照合、撤退閾値を明記したGo/No-Goチェックリストを用意してください。
 
+:::predict 予定された移行切替の数日前にDNS TTLを下げるべきなのはなぜですか。
+キャッシュ記録の期限切れを早めることで、新エンドポイントへの切替および必要時の迅速な切り戻しが可能になります。
+:::
+
+:::warning リハーサル済みロールバック基準なしで本番DBを切り替えない
 - **個々のサーバーのIPアドレスとホスト名をハードコードすること。** サーバーが移動すると壊れます。DNS名とサービスのエンドポイントを使ってください。
 - **新しい側に対してだけファイアウォールルールを追加すること。** 戻りの経路とオンプレミスのルールを忘れてしまいます。依存関係のマップから、両側のルールを生成してください。
 - **IDのインフラを早く停止すること。** ドメインコントローラーとDNSは、多くのシステムの依存先です。最後に撤去してください。
@@ -88,18 +113,19 @@ gcloud dns managed-zones create corp-forward \
 - **データの検証をしないこと。** 静かなデータ損失は、数週間後に現れます。切り替えの前に照合してください。
 - **単一のハイブリッド接続。** 1つの接続が切れると、移行の途中で事業が止まります。冗長な接続を構築してください。
 - **変更されるDNSレコードに長いTTLを設定すること。** 切り替えの後も、クライアントは古いアドレスを使い続けます。各波の数日前にTTLを下げてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 並行稼働検証、切替ゲート、移行後クリーンアップを調整する
 - 共存のために、ハイブリッドのDNS（フォワーディングゾーン、インバウンドポリシー）、ID同期、SSOを設計する。
 - 切り替えのパターンを選ぶ。ビッグバン、段階的、並行稼働、カナリア。
 - Database Migration ServiceとTransfer Servicesを使い、データの同期を計画する。
 - 移行計画に、統合テスト、データの検証、ロールバックを含める。
 
-## まとめ
+主なポイント:
 
 - 移行は数か月をハイブリッドの状態で過ごすので、それが安定するように設計する。
 - ハイブリッド接続、DNSのフォワーディング、ID同期によって、両側でシステムが機能し続ける。
 - 切り替えまでデータを同期させ、検証する。
 - システムごとに切り替えのパターンを選び、ロールバックをリハーサルする。
 - DNSやドメインコントローラーのような共有インフラは、最後に撤去する。
+:::

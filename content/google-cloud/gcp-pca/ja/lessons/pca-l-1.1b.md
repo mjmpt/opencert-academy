@@ -1,16 +1,36 @@
 ---
 id: pca-l-1.1b
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.1]
 lang: ja
 title: "アーキテクトの視点でケーススタディを読む"
 summary: "試験で使われるケーススタディの読み方を説明します。事業要件と技術要件、制約、既存環境を抜き出し、Google Cloudのサービスと設計上の選択に対応づける方法を扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/architecture/framework
+    title: "Google Cloud Well-Architected Framework"
+    checked: 2026-11-24
+    expect: ["well-architected framework"]
+  - url: https://cloud.google.com/architecture/framework/reliability
+    title: "Well-Architected Framework: reliability pillar"
+    checked: 2026-11-24
+    expect: ["reliability"]
+  - url: https://cloud.google.com/architecture/framework/security
+    title: "Well-Architected Framework: security pillar"
+    checked: 2026-11-24
+    expect: ["security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 取締役会レビューで厳格な期限下のケーススタディ制約を評価する
 受験者が試験画面を開くと、画面が2つに分かれています。片側には架空の会社について書かれた2ページの説明があり、もう片側には「患者記録の保存に最適なストレージオプションはどれか」といった問題が表示されています。Googleは、各試験に2つのケーススタディが含まれ、ケーススタディの問題が試験全体の20から30パーセントを占めると公表しています。4つのケーススタディ（Altostrat Media、Cymbal Retail、EHR Healthcare、KnightMotives Automotive）は試験ガイドで公開されているので、事前に学習できます。試されるのは本文を暗記することではありません。アーキテクトが顧客の依頼書を読むように、読めるかどうかが問われます。
+:::
 
-## 押さえておくべきこと
+## ケーススタディから機能・技術・業務の手がかりを抽出する
 
 ### ケーススタディの構成
 
@@ -59,21 +79,69 @@ summary: "試験で使われるケーススタディの読み方を説明しま�
 
 マップを使って練習します。各要件について、魅力的に見えるが誤りである不正解の選択肢を1つ書き、なぜ誤りなのかを書きます。これは、ケーススタディの問題の多くが頼りにしている除外のステップを鍛えます。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "pca-l-1-1b-case-tradeoff",
+  "type": "branch",
+  "title": "ケーススタディに合うアーキテクチャ判断を選ぶ",
+  "prompt": "小売ケースで2大陸への迅速展開、在庫トランザクションの強一貫性、最小限の運用人員が求められています。",
+  "trademark": "Google Cloud Professional Cloud Architect 試験ガイドに基づくブラウザシミュレーションラボです。Google Cloud および gcloud は Google LLC の商標です。OpenCert Academy は Google LLC と提携していません。",
+  "start": "db",
+  "nodes": {
+    "db": {
+      "prompt": "最小運用負荷でグローバル強一貫性を満たすDBはどれですか。",
+      "choices": [
+        {
+          "label": "マルチリージョン構成のCloud Spanner",
+          "next": "compute",
+          "verdict": "best",
+          "outcome": "マネージド運用でグローバルACID一貫性と水平拡張を実現",
+          "explain": "Spannerはグローバル強一貫性と省運用の要件に合致します。"
+        },
+        {
+          "label": "手動複製する自己管理PostgreSQL VM",
+          "verdict": "avoid",
+          "outcome": "運用負荷が高くスプリットブレインの危険がある",
+          "explain": "最小運用人員の要件に反します。"
+        }
+      ]
+    },
+    "compute": {
+      "prompt": "季節バーストのあるステートレス決済APIで運用負荷を最小化する実行環境はどれですか。",
+      "choices": [
+        {
+          "label": "グローバル外部Application LB配下のCloud Run",
+          "verdict": "best",
+          "outcome": "ゼロスケールと低い運用負荷を両立",
+          "explain": "サーバーレスコンテナはバースト型ステートレスAPIに最適です。"
+        },
+        {
+          "label": "繁忙期ピークに合わせた固定Compute Engine VM",
+          "verdict": "avoid",
+          "outcome": "年間コストが無駄になりパッチ負荷も増える",
+          "explain": "過剰な固定VMはコストと省運用目標に反します。"
+        }
+      ]
+    }
+  }
+}
+```
 
-Googleのものではない、短い架空のケースで考えてみます。「TerraFreshは、ミールキットの会社です。注文システムは、MySQLを動かすオンプレミスのサーバー2台で運用しています。マーケティング部門は、購入履歴に基づくおすすめを求めています。ITチームは4人です。注文は祝日前に急増します。顧客データはEU内に保持しなければなりません。」
+## Trace constraints directly to Google Cloud design choices
 
-アーキテクトによる抽出は次のとおりです。
+Take a short invented case in the same style (not one of Google's): "TerraFresh, a meal-kit company, runs its order system on two on-premises servers with MySQL. Marketing wants recommendations based on purchase history. The IT team has four people. Orders spike before holidays. Customer data must stay in the EU."
 
-| 要件 | 種類 | 設計上の意味 |
+The architect's extraction:
+
+| Requirement | Type | Design implication |
 |---|---|---|
-| 4人のITチーム | 事業 / 制約 | マネージドサービスを優先する |
-| 祝日前の注文急増 | 技術 | コンピュートのオートスケーリングと、読み取りレプリカを備えたマネージドデータベース |
-| EUのデータ所在地 | コンプライアンス | EUのリージョンのみを使い、リソースの場所を制限する組織のポリシーを設定する |
-| 履歴に基づくおすすめ | 事業 | 分析にBigQuery、おすすめモデルまたはGeminiベースのパーソナライゼーション |
-| 既存のMySQL | 既存環境 | Database Migration Serviceを使ってCloud SQL for MySQLへ移行する |
+| Four-person IT team | Business / constraint | Prefer managed services |
+| Holiday spikes | Technical | Autoscaling compute, managed database with read replicas |
+| EU data residency | Compliance | EU regions only; organization policy to restrict resource locations |
+| Recommendations from history | Business | BigQuery for analytics, a recommendation model or Gemini-based personalization |
+| Existing MySQL | Existing environment | Migrate to Cloud SQL for MySQL with Database Migration Service |
 
-設計案の例: Web層とAPI層は`europe-west1`のCloud Runで動かし、データベースは高可用性を備えたCloud SQL for MySQLを使います。注文のイベントはPub/Subに発行してBigQueryに読み込み、おすすめはBigQueryで計算してAPI経由で提供します。さらに、リソースの場所をEUのリージョンに制限する組織のポリシーを設定します。
+A possible design: the web and API tier on Cloud Run in `europe-west1`, Cloud SQL for MySQL with high availability, order events published to Pub/Sub and loaded into BigQuery, recommendations computed in BigQuery and served through the API, and an organization policy that restricts resource locations to EU regions:
 
 ```bash
 gcloud resource-manager org-policies allow \
@@ -83,26 +151,32 @@ gcloud resource-manager org-policies allow \
 
 「TerraFreshは、データベースサーバーのパッチ適用の手間を減らしたい。どうすべきか」という問題には、すぐに答えられます。MySQLをCompute Engine上で運用するのではなく、Cloud SQLへ移行することです。
 
-## よくある落とし穴
+「無停止」「データレジデンシー厳守」「既存メインフレーム」などの語句は、一見魅力的でも不適合な選択肢を即座に除外する鍵になります。
 
+:::predict 少ない運用人員で複数リージョンへ迅速展開したいケーススタディでは、どのトレードオフが最重要ですか。
+自己管理VMよりも運用負荷を最小化できるマネージド/サーバーレスサービス（Cloud Run、GKE Autopilot、Spanner、BigQuery）が有利です。
+:::
+
+:::warning ケーススタディの事実を無視した汎用構成図を提案しない
 - **ケースの本文ではなく一般知識で答えること。** ケーススタディは優先順位を述べています。それを使ってください。
 - **経営陣の発言を見落とすこと。** 2つの妥当な選択肢のどちらを選ぶかは、この発言が決めることがよくあります。
 - **過剰設計。** 本文がコストやシンプルさを強調している場合、マルチリージョンや独自のソリューションは誤りです。
 - **既存環境を無視すること。** 「変更できない」レガシーアプリケーションは、リファクタリングの回答を除外します。
 - **コンプライアンスの語句を忘れること。** 「医療」「子ども」「カード情報」「主権」といった語は、保存、場所、アクセスの設計を変えます。
 - **公開されたケーススタディを事前に読まないこと。** 試験中に初めて読むと時間を失います。
+:::
 
-## 試験のポイント
-
+:::exam-lens 選択肢を絞り込む決定的な表現をケーススタディから見抜く
 - ケーススタディから、事業要件、技術要件、制約を抽出する。
 - 重要な表現を、Google Cloudの設計上の選択に対応づける。
 - Well-Architected Frameworkの柱を、回答を確認するチェックリストとして使う。
 - 明示された要件を破る選択肢を除外し、最もシンプルなマネージドソリューションを選ぶ。
 
-## まとめ
+主なポイント:
 
 - ケーススタディは、会社、ソリューションの構想、現在の環境、要件を説明している。
 - 文ごとに、要件と設計上の意味に変換する。
 - 制約と既存環境は、現実的な選択肢を絞り込む。
 - Well-Architected Frameworkで、各回答を確認できる。
 - 公開されている4つのケーススタディは、試験前に読んでおく。
+:::

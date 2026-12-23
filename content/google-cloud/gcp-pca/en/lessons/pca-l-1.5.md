@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Annual roadmap replaces fragile batch jobs with event-driven design
 Two years after migrating to Google Cloud, a travel company runs well but the CTO is uneasy: most applications are still the same VMs that were lifted from the data center, costs have stopped falling, and competitors are launching AI-based trip planning. The board asks the architect for a three-year roadmap: what to modernize, what new capabilities to adopt, and how to keep the platform ready for changes nobody can predict yet.
+:::
 
-## What you need to know
+## Envision future cloud-native improvements and AI modernization
 
 ### Cloud and technology improvements
 
@@ -85,7 +85,7 @@ A roadmap needs feedback. Track a small set of indicators every quarter and comp
 
 When an indicator stops improving, it is a signal to revisit the roadmap. Share the indicators with business stakeholders in plain language, so modernization work keeps its funding because its results are visible, not just its costs.
 
-## How it works in practice
+## Avoid lock-in traps through modular interfaces and open standards
 
 The architect's roadmap for the travel company:
 
@@ -104,8 +104,13 @@ gcloud billing budgets create --billing-account=0A1B2C-3D4E5F-6A7B8C \
   --threshold-rule=percent=0.5 --threshold-rule=percent=0.9
 ```
 
-## Common pitfalls
+Pair every migration closeout with a 90-day optimization backlog targeting idle resources, committed use discounts, managed database upgrades, and observability gaps.
 
+:::predict How does adopting open APIs and container standards protect long-term architectural agility?
+Open interfaces reduce switching cost and let teams adopt newer managed services incrementally without rewriting core business logic.
+:::
+
+:::warning Avoid optimizing solely for day-one lift-and-shift cost without a roadmap
 - **Lift and shift with no follow-up.** Costs and operations stay as they were on-premises.
 - **Modernizing for technology's sake.** Tie every change to business value and a KPI.
 - **Big-bang rewrites.** They take years and often fail. Modernize incrementally.
@@ -115,15 +120,15 @@ gcloud billing budgets create --billing-account=0A1B2C-3D4E5F-6A7B8C \
 
 - **Roadmaps that never change.** A three-year plan written once is outdated within a year. Review it with the business every quarter and adjust priorities.
 - **Adopting AI features without a data foundation.** Assistants and agents need clean, accessible, governed data. Build the data platform and access controls alongside the first AI use case.
+:::
 
-## Exam focus
-
+:::exam-lens Prioritize modernization investments with measurable business value
 - Plan for cloud and technology improvements and evolving business needs.
 - Explain cloud-first design and when exceptions are justified.
 - Prioritize modernization by value and effort, and modernize incrementally.
 - Design systems that can adopt new services: loose coupling, data platforms, infrastructure as code.
 
-## Summary
+Key takeaways:
 
 - Architectures must change as clouds and businesses change.
 - Review new capabilities and deprecations regularly.
@@ -132,3 +137,4 @@ gcloud billing budgets create --billing-account=0A1B2C-3D4E5F-6A7B8C \
 - Loose coupling, data platforms and safe experimentation keep the platform ready for change.
 - Track delivery, cost, reliability, modernization and security indicators every quarter, and share them with the business so results stay visible.
 - Give teams sandboxes with budgets and guardrails so they can try new services safely.
+:::

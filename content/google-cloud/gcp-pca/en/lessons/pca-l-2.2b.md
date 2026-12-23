@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Analytics team automates snapshots and encrypted disk protection
 A retail bank's analytics team loads card transactions into BigQuery every hour, runs fraud features with Dataflow, and trains models on the results. An internal audit finds that 300 people can read the raw transactions table, that a Dataflow job runs with the default Compute Engine service account with broad permissions, and that nobody can say how long data is kept or how a deleted table would be recovered. The architect must provision processing and storage so that access, protection and retention are explicit.
+:::
 
-## What you need to know
+## Provision data pipelines and durable snapshot/backup protection
 
 ### Provisioning processing near data
 
@@ -76,7 +76,7 @@ Analytics data is valuable because many teams use it, which is also why it leaks
 
 Whichever path you use, record who owns the shared data, what the recipient may do with it, and when the access ends. Review shares as part of the regular access review, and remove those that nobody uses.
 
-## How it works in practice
+## Automate disk snapshots, database backups, and retention locks
 
 The architect's changes:
 
@@ -101,8 +101,13 @@ The next audit finds 12 people with raw access instead of 300, and a documented 
 
 Data Access audit logs for BigQuery and Cloud Storage record who read which data. Route them to a log bucket with long retention and alert on unusual patterns, such as a service account reading tables it never read before, or large exports outside business hours.
 
-## Common pitfalls
+Tag snapshot policies with workload tier and verify restore throughput periodically so recovery times stay well within agreed operational targets.
 
+:::predict Why is automated scheduled snapshotting paired with multi-region storage safer than manual backups?
+Automated schedules eliminate human drift, preserve consistent recovery points, and survive single-zone hardware loss.
+:::
+
+:::warning Avoid leaving unencrypted staging buckets during bulk data transfers
 - **Default service accounts for pipelines.** They often have broad roles. Create one service account per workload.
 - **Project-level roles for data access.** Everyone gets every dataset. Grant at dataset or table level.
 - **Copying data to share it.** Copies multiply risk and cost. Use authorized views or datasets.
@@ -112,18 +117,19 @@ Data Access audit logs for BigQuery and Cloud Storage record who read which data
 
 - **Masking only in the user interface.** If base tables are readable, masking in one report does not protect the data. Apply policy tags and masking rules in BigQuery itself.
 - **Broad Data Access log exclusions to save cost.** You lose evidence for investigations. Keep logs for sensitive datasets.
+:::
 
-## Exam focus
-
+:::exam-lens Protect provisioned storage and data-processing workloads continuously
 - Provision BigQuery (on-demand or reservations), Dataflow and managed Spark close to data.
 - Secure data with IAM at dataset and table level, authorized views, column and row security, masking and VPC Service Controls.
 - Use dedicated service accounts for processing jobs.
 - Choose protection and retention features for BigQuery, Cloud Storage, Cloud SQL and disks.
 
-## Summary
+Key takeaways:
 
 - Place processing near data and choose pricing models that fit the workload.
 - Control access with fine-grained IAM, policy tags, row policies and authorized views.
 - Run each pipeline with its own least-privilege service account.
 - Every store needs protection (snapshots, backups, versioning) and explicit retention.
 - Audit data access and alert on unusual reads.
+:::

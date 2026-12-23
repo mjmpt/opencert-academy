@@ -1,16 +1,44 @@
 ---
 id: pca-l-1.3
 exam: gcp-pca
+exam_version: "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)"
+objective_ids: [pca-1.3]
 lang: ja
 title: "ネットワークの設計: VPC、Shared VPC、ピアリング、Private Service Connect、ロードバランシング"
 summary: "Google Cloudのネットワークを設計する方法を説明します。グローバルVPCとサブネット、ファイアウォールポリシー、ルート、中央管理のためのShared VPC、VPCネットワークピアリング、Private Service Connect、ロードバランサの選択を扱います。"
+origin: ai-draft
+sources:
+  - url: https://cloud.google.com/vpc/docs/vpc
+    title: "VPC networks (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["vpc"]
+  - url: https://cloud.google.com/vpc/docs/shared-vpc
+    title: "Shared VPC (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["shared vpc"]
+  - url: https://cloud.google.com/vpc/docs/vpc-peering
+    title: "VPC Network Peering (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["peering"]
+  - url: https://cloud.google.com/vpc/docs/private-service-connect
+    title: "Private Service Connect (Google Cloud)"
+    checked: 2026-11-24
+    expect: ["private service connect"]
+  - url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+    title: "Cloud Load Balancing overview"
+    checked: 2026-11-24
+    expect: ["load balancer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 複数チームのランディングゾーンでネットワーク管理とアプリを分離する
 ある銀行が、30のアプリケーションチームのためにGoogle Cloudを整備しています。セキュリティチームは、ネットワーキング、ファイアウォールルール、データセンターへの接続を、1つの中央チームが所有することを望んでいます。アプリケーションチームは、自分たちのプロジェクトと、デプロイの自由を求めています。ある決済パートナーは、インターネットを経由せずにプライベートに利用しなければならないサービスを公開しています。また、銀行自身のAPIも、同じ方法でパートナーに公開しなければなりません。アーキテクトは、中央での管理、チームの自律性、プライベート接続を同時に実現するネットワークを設計しなければなりません。
+:::
 
-## 押さえておくべきこと
+## VPC、Shared VPC、ピアリング、Private Service Connect、LBを設計する
 
 ### Google CloudのVPCの基本
 
@@ -52,18 +80,81 @@ GKEクラスタは、**VPCネイティブ**（セカンダリ範囲からのエ�
 
 アドレスの計画は、後から変更するのが最も難しいネットワークの決定です。最初のサブネットを作成する前に、リージョン、環境、オンプレミスの拠点ごとに、重複しない範囲を確保してください。成長の余地も残します。多くのアドレスを使うGKEのポッドとサービスの範囲も計画します。計画は1か所（IPAMツールや共有のドキュメント）で管理し、範囲はネットワークチームを通じて割り当てます。重複した範囲は、ピアリングを妨げ、ハイブリッドのルーティングを複雑にし、トラブルシューティングを遅くするNATの回避策を強いるからです。
 
-## 実際の仕組み
+```oca-walkthrough
+{
+  "id": "pca-l-1-3-shared-vpc-flow",
+  "mode": "flow",
+  "platform": "Google Cloud ネットワーキング",
+  "title": "グローバルLBからShared VPCおよびPrivate Service Connectへ",
+  "caption": "エッジで受けた通信をホスト/サービスプロジェクト間でプライベートに転送します。",
+  "trademark": "Google Cloud Professional Cloud Architect 試験ガイドに基づく構成図解です。Google Cloud、BigQuery、GKE、Cloud Run、Pub/Sub、Dataflow、Cloud Interconnect は Google LLC の商標です。OpenCert Academy は Google LLC と提携していません。",
+  "nodes": [
+    {
+      "id": "glb",
+      "label": "グローバル外部LB",
+      "sub": "エニーキャストIP + Armor"
+    },
+    {
+      "id": "host",
+      "label": "Shared VPCホスト",
+      "sub": "中央サブネット/FW"
+    },
+    {
+      "id": "svc",
+      "label": "サービスプロジェクト",
+      "sub": "GKE / Cloud Run"
+    },
+    {
+      "id": "psc",
+      "label": "Private Service Connect",
+      "sub": "マネージドAPI接続"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. エッジ入口",
+      "note": "グローバルApplication LBがTLS終端しCloud Armorで防御します。",
+      "activeNodes": [
+        "glb"
+      ]
+    },
+    {
+      "label": "2. ホストVPC経路制御",
+      "note": "中央ネットワークチームがサブネット、FW、Cloud Routerを管理します。",
+      "activeNodes": [
+        "host"
+      ]
+    },
+    {
+      "label": "3. アプリ実行",
+      "note": "アプリチームは共有サブネット上でサービスプロジェクトへ展開します。",
+      "activeNodes": [
+        "svc"
+      ]
+    },
+    {
+      "label": "4. プライベートAPI接続",
+      "note": "Private Service Connectが公開IPなしでGoogle APIやパートナーへ接続します。",
+      "activeNodes": [
+        "psc"
+      ]
+    }
+  ]
+}
+```
 
-銀行の設計は次のとおりです。
+## Route service-to-service traffic privately without overlapping CIDRs
 
-1. **組織の構造**: ホストプロジェクト`net-prod-host`と`net-nonprod-host`を含むネットワーキングフォルダ。アプリケーションのプロジェクトはチームのフォルダに置きます。
-2. **Shared VPC**: `vpc-prod`には、リージョンごと、チームごとのサブネット（`snet-payments-ew1`、`snet-lending-ew1`）を置きます。各チームには、自分のサブネットに対してだけ`networkUser`を付与します。
-3. **ファイアウォール**: 組織レベルの階層型ファイアウォールポリシーが、インターネットからのSSHとRDPを遮断し、管理アクセスのためにIAPの範囲を許可します。ホストプロジェクトのネットワークファイアウォールポリシーは、サービスアカウントを使って、許可された東西方向の通信フローを定義します。
-4. **ハイブリッド**: データセンターへのCloud Interconnectは、ホストプロジェクトでCloud Routerと終端します（ハイブリッドのレッスンで扱います）。
-5. **パートナーのサービス**: `vpc-prod`の**PSCエンドポイント**が、決済パートナーのサービスアタッチメントを指します。これにより、アプリケーションは、インターネット経路を使わずに`10.20.0.5`でそれに到達します。
-6. **パートナー向けの銀行API**: 内部Application Load Balancerの背後にあるPSCサービスアタッチメントで公開します。パートナーは、自分のVPCからプライベートに利用します。
+The bank's design:
 
-公開されたサービスへのPSCエンドポイントの作成:
+1. **Organization structure**: a networking folder with a host project `net-prod-host` and `net-nonprod-host`; application projects in team folders.
+2. **Shared VPC**: `vpc-prod` with subnets per region and per team (`snet-payments-ew1`, `snet-lending-ew1`), each team granted `networkUser` only on its subnets.
+3. **Firewall**: a hierarchical firewall policy at the organization blocks inbound SSH and RDP from the internet and allows IAP ranges for admin access; network firewall policies in the host project define allowed east-west flows using service accounts.
+4. **Hybrid**: Cloud Interconnect to the data centers terminates in the host project with Cloud Router (covered in the hybrid lesson).
+5. **Partner service**: a **PSC endpoint** in `vpc-prod` targets the payment partner's service attachment, so applications reach it at `10.20.0.5` with no internet path.
+6. **Bank API for partners**: published with a PSC service attachment behind an internal Application Load Balancer, so partners consume it privately from their own VPCs.
+
+Creating a PSC endpoint to a published service:
 
 ```bash
 gcloud compute addresses create psc-partner-pay \
@@ -75,27 +166,33 @@ gcloud compute forwarding-rules create psc-partner-pay \
 
 アプリケーションチームは自分のプロジェクトで自由にデプロイし、ネットワークチームは、アドレス割り当て、ルーティング、ファイアウォール、外部接続の管理を引き続き保持します。
 
-## よくある落とし穴
+ホスト/サービスプロジェクト作成前に中央IPAMで重複しないRFC 1918 CIDRを割り当ててください。
 
+:::predict 大企業がフルメッシュVPCピアリングよりShared VPCを好むことが多いのはなぜですか。
+ホストプロジェクトでサブネット、FW、ハイブリッド経路を一元管理しつつ、ピアリング上限や非推移的ルーティングの複雑さを避けられるためです。
+:::
+
+:::warning VPCピアリングで推移的なマルチホップ経路を期待しない
 - **30のチームに対してプロジェクトごとに1つのVPCを作ること。** 接続とルールが増殖します。中央での管理にはShared VPCを使ってください。
 - **組織間で1つのサービスを共有するためにピアリングすること。** ネットワーク全体を公開し、IPの範囲が重複すると失敗します。Private Service Connectを使ってください。
 - **推移的なピアリングを期待すること。** そのような機能はありません。ハブのパターンは、PSC、VPN、またはNetwork Connectivity Centerで設計してください。
 - **GKEに小さなIP範囲を割り当てること。** ポッドとサービスがアドレス不足になります。セカンダリ範囲は余裕を持って計画してください。
 - **組織全体のポリシーをプロジェクトレベルのファイアウォールルールで実装すること。** チームがそれを変更できてしまいます。階層型ファイアウォールポリシーを使ってください。
 - **ロードバランサの種類を誤ること。** グローバルかリージョナルか、レイヤー7かレイヤー4かが重要です。要件に合わせてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens チーム境界に合ったGoogle Cloudネットワーク構成を選ぶ
 - グローバルVPC、リージョナルのサブネット、ルート、ファイアウォールポリシー（階層型ポリシーを含む）を設計する。
 - サービスプロジェクトを伴う中央のネットワーク管理には、Shared VPCを選ぶ。
 - プライベート接続には、VPCネットワークピアリングまたはPrivate Service Connectを選ぶ。
 - 適切なCloud Load Balancingの製品を選ぶ。
 - GKEのネットワーキングを計画する（VPCネイティブ、プライベートクラスタ、IP範囲）。
 
-## まとめ
+主なポイント:
 
 - Google CloudのVPCはグローバルで、サブネットはリージョナルである。
 - Shared VPCは、チームが自分のプロジェクトを保ったまま、ネットワーキングを一元化する。
 - ピアリングはネットワークを接続する。Private Service Connectは、ネットワークを統合せずにサービスをプライベートに公開する。
 - 階層型ファイアウォールポリシーは、組織全体のルールを強制する。
 - ロードバランサの選択は、スコープ（グローバルかリージョナルか）、公開範囲（外部か内部か）、レイヤーに従う。
+:::

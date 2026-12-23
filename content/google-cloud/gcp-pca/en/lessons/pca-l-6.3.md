@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Bad release rolls back automatically after canary error spike
 A ride-hailing company releases its rider app backend twice a week. Recent releases caused two incidents: one broke payments in one city for 40 minutes before anyone noticed, and one could not be rolled back because a database change had removed a column the old version needed. The head of engineering wants release management that limits the impact of bad releases, makes rollback always possible, and lets the business launch features city by city.
+:::
 
-## What you need to know
+## Manage blue/green, canary, and rolling production deployments
 
 ### Release versus deployment
 
@@ -72,7 +72,70 @@ Before approving a production release, the release owner should be able to answe
 
 When a feature spans several services, release them in an order that keeps every combination working: providers before consumers, with new API fields optional at first, and consumers switched on through a feature flag once all providers are live. Contract tests in each pipeline confirm that a provider change does not break existing consumers.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "pca-l-6-3-canary-flow",
+  "mode": "flow",
+  "platform": "Cloud Build & Cloud Deploy",
+  "title": "Progressive canary rollout with automated rollback",
+  "caption": "Validate new releases on a small traffic slice before promoting globally.",
+  "trademark": "Illustrative architecture schematic aligned to the Google Cloud Professional Cloud Architect exam guide. Google Cloud, BigQuery, GKE, Cloud Run, Pub/Sub, Dataflow, and Cloud Interconnect are trademarks of Google LLC. OpenCert Academy is not affiliated with Google LLC.",
+  "nodes": [
+    {
+      "id": "build",
+      "label": "Cloud Build",
+      "sub": "Test & sign image"
+    },
+    {
+      "id": "reg",
+      "label": "Artifact Registry",
+      "sub": "Immutable digest"
+    },
+    {
+      "id": "canary",
+      "label": "Canary (5%)",
+      "sub": "Monitor SLOs"
+    },
+    {
+      "id": "full",
+      "label": "Full Rollout / Rollback",
+      "sub": "100% or revert"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Build and verify",
+      "note": "Run automated tests, scan vulnerabilities, and sign container images.",
+      "activeNodes": [
+        "build"
+      ]
+    },
+    {
+      "label": "2. Push immutable digest",
+      "note": "Store the signed image in Artifact Registry pinned by SHA256 digest.",
+      "activeNodes": [
+        "reg"
+      ]
+    },
+    {
+      "label": "3. Shift 5% canary traffic",
+      "note": "Watch latency, 5xx errors, and saturation SLOs during soak window.",
+      "activeNodes": [
+        "canary"
+      ]
+    },
+    {
+      "label": "4. Promote or roll back",
+      "note": "Advance to 100% when healthy, or revert traffic instantly on SLO burn.",
+      "activeNodes": [
+        "full"
+      ]
+    }
+  ]
+}
+```
+
+## Automate rollback triggers using error-budget and health metrics
 
 The architect's release design:
 
@@ -99,8 +162,13 @@ The next bad release affects 5 percent of requests for six minutes before automa
 
 Users and support teams need to know what changed. Publish release notes for each production release, tell support about user-visible changes in advance, and announce maintenance windows. Internally, link each release to its tickets and pull requests, so an incident responder can see in seconds what went out and when.
 
-## Common pitfalls
+Adopt expand-and-contract schema migrations so application rollbacks remain safe even when database tables gain new columns.
 
+:::predict How does a canary release limit blast radius compared with an all-at-once deployment?
+A canary routes a small percentage of live traffic to the new version first so metrics catch regressions before full rollout.
+:::
+
+:::warning Avoid tying irreversible database schema drops to the same deploy as app code
 - **Releasing to everyone at once.** A bad change hits all users. Use canaries and cohorts.
 - **Canaries without automatic checks.** People miss regressions. Verify SLOs and roll back automatically.
 - **Destructive schema changes in the same release.** Rollback becomes impossible. Expand and contract.
@@ -110,15 +178,15 @@ Users and support teams need to know what changed. Publish release notes for eac
 
 - **Releasing on Friday evening.** Fewer people are around to notice and fix problems. Release in working hours when the team can watch the canary.
 - **Skipping staging for "small" changes.** Small configuration changes cause large incidents. Send every change through the same pipeline.
+:::
 
-## Exam focus
-
+:::exam-lens Design safe progressive delivery and automated rollback strategies
 - Separate deployment from release and use feature flags.
 - Choose canary, blue-green, rolling and cohort releases, with Cloud Deploy and traffic splitting.
 - Design rollback, including expand-and-contract database changes.
 - Apply change windows, freezes and release metrics.
 
-## Summary
+Key takeaways:
 
 - Deploy often, release carefully with progressive delivery and flags.
 - Automatic verification and rollback limit the damage of bad releases.
@@ -128,3 +196,4 @@ Users and support teams need to know what changed. Publish release notes for eac
 - Answer the five release readiness questions before approving a production release, and coordinate multi-service releases so providers go first and consumers follow behind feature flags.
 - Release in working hours, send every change through the pipeline, and watch the canary until it completes.
 - Publish release notes for every production release.
+:::
