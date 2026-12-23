@@ -8,98 +8,137 @@ title: "Managing PersistentVolumes and PersistentVolumeClaims"
 summary: "Bind claims to volumes, troubleshoot binding failures, and manage the PV lifecycle safely."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/
     title: "Persistent Volumes (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["PersistentVolume"]
-  - url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/storage-classes/
     title: "Storage Classes (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/volumes/
+    title: "Volumes (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["where to mount those volumes"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief A replacement report reader cannot mount its export
+The data team exports an existing dataset over NFS. The platform creates a static PV for it, and the application team files a PVC in the reporting namespace. Their claim is Pending while the PV appears Available. The application manifest omitted the class and the admitted claim was assigned the cluster's default. Trace the mismatch and record how to prove the application reads the intended export after binding.
+:::
 
-A claim sits Pending while an apparently perfect PV sits Available. Labels match, sizes look right, yet binding refuses. The storage class on the claim is blank while the PV belongs to gold, and the binder requires equality when both specify classes. PV and PVC lifecycle management is the practical storage competency tying classes, modes, and policies together.
+## Compare the claim with a specific volume
 
-## What you need to know
+A PersistentVolume is cluster scoped. A PersistentVolumeClaim belongs to a namespace. A Pod references a claim in its own namespace. A PV is bound to one claim at a time even when its access modes let several Pods mount it. Inspect the claim's saved storage class, requested size, access modes, and volume mode. Compare those with the corresponding fields on the PV. A PV must offer at least the requested capacity and all the requested access modes for ordinary matching. Its class and volume mode must be compatible. If the PVC supplies a selector, matching static PVs must have the requested labels. A claim with a nonempty selector cannot rely on dynamic provisioning.
 
-### PVs are cluster resources, PVCs are requests
+In this ticket, the intended PV has no class. An omitted `storageClassName` permits assignment of a default. Explicit `storageClassName: ""` requests a PV with no class. Read the stored PVC before deciding what went wrong. A log from the original application deployment may only show the submitted manifest. The live object shows the class the binder sees.
 
-A PersistentVolume is a cluster scoped piece of storage with capacity, access modes, reclaim policy, storage class, and volume source. A PersistentVolumeClaim in a namespace requests resources: amount, modes, selector, and class. The binder matches claims to suitable PVs or triggers dynamic provisioning. Claim status moves Pending to Bound. Volume status moves Available to Bound, then Released or Failed after claim deletion per reclaim policy. The administrator reads both objects together because binding is a two-sided contract.
+Confirm the namespace and ownership before fixing the example. If the incorrectly admitted claim is still unbound and has no data, plan a corrected replacement with its owner. An in-use claim deserves a separate migration because replacing it can affect availability and data. A controller that owns the claim template may recreate the same mismatch until the source configuration is corrected.
 
-Binding is a contract between two objects. Read both sides.
+| Observation | Evidence to collect | Likely layer |
+|---|---|---|
+| Claim is Pending and a static PV is Available | Compare class, capacity, access modes, volume mode, and labels | Binding |
+| Claim has a dynamic class and is waiting for its consumer | Inspect class binding mode and consuming Pod events | Scheduling |
+| Claim is Bound and Pod events report a failed mount | Confirm the bound PV and inspect Pod events and node prerequisites | Attachment or mount |
+| PV is Released and still has its former claim reference | Verify policy, backend identity, and previous data ownership | Reclamation |
+| PV shows Failed | Read PV events and inspect provisioner or reclamation logs | Automated reclamation |
 
-### Matching rules decide binding
+## Reserve a static export in the practice namespace
 
-A claim binds a PV when capacity suffices, access modes intersect, storage class matches including blank nuances, and selector labels match. Smallest sufficient PV wins among candidates. Dynamic provisioning bypasses matching by creating exact volumes from class templates. The scenario Pending claim had blank class against gold PV after adopting default class confusion. Explicit class alignment fixes it. Exam tasks engineer binding failures from single field mismatches: size, mode, class, or selector.
+This manifest adapts two examples in the [Kubernetes PV reference](https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/). The [reservation example](https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/#reserving-a-persistentvolume) pairs the claim's `volumeName` with the PV's `claimRef`. The [NFS example](https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/#persistent-volumes) illustrates a server and exported path. Names, storage size, access mode, and reclaim policy below are chosen for the reporting ticket. The server address is a documentation placeholder. To exercise a real mount in an authorized cluster, create the `reporting` namespace, substitute an NFS server and read-only export you control, and confirm the worker nodes have the required NFS client support.
 
-One field mismatch blocks binding indefinitely. Compare field by field.
-
-### Lifecycle states tell operational stories
-
-Released PVs retain data and old claim references until reclaim handling clears them, blocking reuse until edited or recreated. Retain policies require manual pvReclaim handling with data owners. Failed PVs indicate provisioning or attach errors needing driver attention. Deleting Bound PVs directly is refused while claims live. The administrator processes Released database volumes through data verification before recycling capacity. Lifecycle literacy prevents both data loss through hasty deletion and capacity leaks through forgotten releases.
-
-Released means waiting for human data decisions. Automate witnessing, not deleting.
-
-### Troubleshooting starts with events and pair views
-
-kubectl describe pvc shows binder events and conditions. Listing pv and pvc side by side reveals mismatches visually. StorageClass inspection verifies provisioner health. Pod mount failures after binding shift diagnosis to CSI node plugins and node attach limits. The scenario descends this ladder: binder mismatch first, provisioning second, attach third. Storage exam tasks grade outcomes through claim Bound status and pod mounts succeeding, rewarding layered diagnosis.
-
-Binder events first, provisioner second, attach third. Layer order saves hours.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the almost matching volume, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the almost matching volume as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Bind a pending claim by aligning class, mode, size, and selector.
-
-1. List PVs and PVCs and identify the Pending pairing failure.
-2. Compare class, modes, capacity, and selector fields side by side.
-3. Correct the claim class and confirm Bound status.
-4. Mount the bound volume in a pod and verify writes persist across pod recreation.
-5. Test Released handling with Retain policy in staging.
-
-```bash
-kubectl get pv,pvc -n database
-kubectl describe pvc db-data -n database
-kubectl get sc
-kubectl describe pod db-0 -n database | grep -A5 Volume
+```yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: report-export
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadOnlyMany
+  volumeMode: Filesystem
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  claimRef:
+    name: report-input
+    namespace: reporting
+  nfs:
+    server: 192.0.2.10
+    path: /exports/reports
+    readOnly: true
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: report-input
+  namespace: reporting
+spec:
+  volumeName: report-export
+  storageClassName: ""
+  accessModes:
+    - ReadOnlyMany
+  volumeMode: Filesystem
+  resources:
+    requests:
+      storage: 2Gi
 ```
 
-Paired listing exposes the class mismatch visually. PVC describe events confirm binder reasoning before correction. StorageClass listing verifies the intended class exists with correct provisioner. Pod volume describe after binding confirms mount source, completing the path from claim request to container file.
+The claim requests a specific PV. The PV reserves itself for the namespaced claim so a compatible competing claim cannot grab it first. Kubernetes still checks the class, capacity and access modes. Pre-binding can bypass some matching criteria, including node affinity. If using a local or zonal PV, verify that a consuming Pod can schedule where the volume is accessible. The binding is exclusive between the two API objects. The access mode describes volume usage by mounts. A 2 GiB request can bind the full 5 GiB PV, and the declaration does not itself enforce an NFS export quota.
 
-| State pair | Meaning | Action |
-|---|---|---|
-| PVC Pending, PV Available | Matching failure | Compare fields |
-| PVC Bound, pod pending | Mount or attach fault | CSI node and events |
-| PV Released | Claim deleted, Retain holding | Data decision before reuse |
-| PVC Pending, no PV | Provisioner path | Class and driver events |
+## Diagnose the remaining blocker
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cka-l-4-3-pv-binding",
+  "type": "branch",
+  "title": "Trace a claim from binding to the mount",
+  "prompt": "The reporting reader still cannot access its dataset. Choose a check at each layer.",
+  "trademark": "Browser simulation based on Kubernetes documentation. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with The Linux Foundation.",
+  "start": "pending",
+  "nodes": {
+    "pending": {
+      "prompt": "The claim is Pending and the intended PV is Available. The two objects have enough capacity and the same access mode. What do you inspect before making a change?",
+      "choices": [
+        {"label":"Compare the saved storage classes and claim events","next":"mount","verdict":"best","outcome":"The admitted claim has a default class","explain":"The PV has no class. In this simulated case the unbound claim has no data. The owner validates a replacement with an explicit empty class, and it binds."},
+        {"label":"Add storage capacity to the PV","verdict":"avoid","outcome":"The class still differs","explain":"Sufficient capacity does not override the class requirement."}
+      ]
+    },
+    "mount": {
+      "prompt":"The corrected claim is Bound. The Pod reports a failed NFS mount. What is the next check?",
+      "choices": [
+        {"label":"Inspect Pod events and verify NFS access from the worker","verdict":"best","outcome":"You have evidence from the mount layer","explain":"Confirm the export, network reachability, and node client requirements before changing storage objects."},
+        {"label":"Clear the PV claim reference","verdict":"avoid","outcome":"The mount issue is still unresolved","explain":"The binding is established. Changing it risks the claim association and does not address the mount failure."}
+      ]
+    }
+  }
+}
+```
 
-- **Guessing label fixes for class mismatches.** Binding compares every field. Diff systematically.
-- **Deleting Bound PVs directly.** Claims block deletion. Remove claims first.
-- **Recycling Released volumes blindly.** Data ownership unresolved. Verify contents first.
-- **Static PVs for every claim.** Dynamic provisioning exists. Reserve static for special hardware.
-- **Ignoring attach errors post-bind.** Binding success is not mount success. Verify pod writes.
+## Verify the relationship and the application path
 
-## Exam focus
+The first two commands below read the two sides of the binding. The third reads workload events. The last assumes a reader Pod named `report-reader` already mounts the claim at `/reports`, its container has `test`, and the export contains a read-access test file named `validation.txt`. The example reads no file contents.
 
-- Match claims to volumes by class, mode, size, and labels.
-- Drive dynamic provisioning through StorageClasses.
-- Handle Released and Failed PV lifecycle states.
-- Debug binding failures from binder events.
+```bash
+kubectl get pvc report-input -n reporting -o jsonpath='{.status.phase}{" "}{.spec.volumeName}{"\n"}'
+kubectl get pv report-export -o jsonpath='{.spec.claimRef.namespace}{"/"}{.spec.claimRef.name}{"\n"}'
+kubectl describe pod report-reader -n reporting
+kubectl exec -n reporting report-reader -- test -r /reports/validation.txt
+```
 
-## Summary
+Expect `Bound report-export` for the first command and `reporting/report-input` for the second once the control plane finishes binding. On the reader, reference `persistentVolumeClaim.claimName: report-input` in the Pod volumes and set the mount to read-only for the container. A Bound phase establishes that Kubernetes paired the claim and PV. The workload check verifies that the reader can reach the expected path. If the reader has more than one container, target the container that uses the export with `kubectl exec -c`. Validate that the mount source in the Pod spec matches the claim before trusting the test file result.
 
-- The almost matching volume comes first: read current cluster state before changing anything.
-- **PVs are cluster resources, PVCs are requests**: A PersistentVolume is a cluster scoped piece of storage with capacity, access modes, reclaim policy, storage class, and volume source.
-- **Matching rules decide binding**: A claim binds a PV when capacity suffices, access modes intersect, storage class matches including blank nuances, and selector labels match.
-- **Lifecycle states tell operational stories**: Released PVs retain data and old claim references until reclaim handling clears them, blocking reuse until edited or recreated.
-- **Troubleshooting starts with events and pair views**: kubectl describe pvc shows binder events and conditions.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+Use the timing of the failure to guide the next check. A Pending claim can leave the Pod unscheduled and can produce events on both objects. Check whether enough time has passed for reconciliation and whether the events still describe the current resource rather than an earlier version of the same ticket. A failed mount after binding puts the attention on accessibility, export permissions, network reachability, and the node's NFS client. Once that succeeds, a process-level permission error still merits a check of the container's user and the exported file permissions. Each observation answers a different question about how far the request progressed.
+
+If the exercise calls for evidence after Pod replacement, use the normal workload controller in a disposable environment. Write nothing to the read-only export. Verify that a replacement Pod reads the same prearranged test file from the same claim. Record the original and replacement Pod names, the stable claim name, and the resolved PV name. This distinguishes continuity of the storage from success on a single Pod. If the workload can land on several nodes, check from the intended placements. A one-node test can miss an export permission or firewall difference elsewhere. Confirm that the test file belongs to this export and lives on the mounted path, since a file present in the container image can otherwise produce a misleading success.
+
+For a dynamic claim, the same relationship checks apply once the discovered volume is Bound. The provisioner and StorageClass supply the new volume in place of the administrator creating the PV. A ticket that expects on-demand creation usually merits checking the StorageClass and controller events before trying a static reservation. Reserve a particular PV only when the task names an existing storage asset or when a deliberate restore plan calls for one.
+
+With `Retain`, deleting the claim can leave a Released PV. Do not remove its former claim association until the data owner has approved the recovery or reuse procedure and verified the storage identity. Check whether a Pod still uses the claim when deletion appears stuck. Kubernetes protects in-use storage objects, so first address the consumer through a normal workload change. Avoid removing protection finalizers to make an object disappear during diagnosis.
+
+:::exam-lens Follow the identifiers from PVC to workload
+Check `spec.volumeName`, the PV's `claimRef`, and the Pod's claim reference. Distinguish binding events from mount events and identify whether a retained PV still belongs to the previous recovery process.
+:::
