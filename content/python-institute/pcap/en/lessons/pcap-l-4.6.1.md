@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/reference/datamodel.html
     title: "The Python Language Reference: Data model"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["The arguments are those passed to the class constructor expression", "before it is returned to the caller", "Typical implementations create a new instance of the class"]
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "The Python Tutorial: Classes"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Class objects support two kinds of operations", "instantiation"]
 review:
   expert: { by: "", date: "" }
@@ -22,13 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## Inspection runs before an object has its initialized fields
 
 A medical device company stores readings in objects. A developer writes a `Reading` class whose constructor takes a sensor id and a value. The data arrives from a file, and some rows have no value. The developer calls `Reading("S-12")` and gets a `TypeError` that the constructor needs two arguments. The developer then adds a default, but a reviewer notes that the object is created before the check runs, and asks where exactly the object comes into existence and who sets its starting state.
 
 Creating an instance is a two-step process in Python, and knowing both steps helps explain errors like this one. This lesson covers how the class call creates the object, how arguments reach the constructor, and how `__new__` and `__init__` fit together.
 
-## What you need to know
+## Object creation and initialization
 
 ### Instantiation
 
@@ -50,7 +50,7 @@ The reference notes that `__init__` is called after the instance has been create
 
 The reference states the rule for the case where `__new__` returns an object that is not an instance of the class. In that case, the `__init__` method of the new object is not called by the class call. This is an advanced case. For most code, `__new__` is not overridden, and the usual path is that `__new__` returns a new instance and `__init__` runs.
 
-## How it works in practice
+## Trace an instance from construction to initialization
 
 The following example follows the medical device case. It shows the default value that fixes the call, then prints the order in which the two methods run.
 
@@ -118,7 +118,31 @@ The same arguments are passed to `__new__` and to `__init__`. A custom `__new__`
 
 An error raised in `__init__` appears at the line of the class call, with the traceback pointing into the constructor. The caller never receives the object, so no variable holds a half-built instance. A reviewer should look for the check in `__init__` first, and then for the caller that passes the bad value. Adding a default is one fix. Validating the value and raising a clear error is another, and the two can be combined.
 
-## Common pitfalls
+## Separate allocation from initialized state
+
+The [Python data model's creation reference](https://docs.python.org/3/reference/datamodel.html#object.__new__) explains that returning an instance of the class allows initialization to proceed. It also distinguishes the no-value return requirement of `__init__()`. The trace uses a sample work record with one attribute.
+
+```python
+events = []
+
+class Work:
+    def __new__(cls, label):
+        events.append("allocate")
+        return super().__new__(cls)
+
+    def __init__(self, label):
+        events.append("initialize")
+        self.label = label
+
+work = Work("inspect")
+assert work.label == "inspect"
+assert events == ["allocate", "initialize"]
+print(events)
+```
+
+The call passes the same constructor argument to both relevant methods under normal construction. The allocation method returns the instance. Initialization writes the attribute on it and returns implicitly. An initializer that returned an object or integer would raise TypeError because the initializer must return None. Most ordinary classes in this lesson can use the inherited allocator. Explicitly overriding it here is only for the trace. Verify both the resulting state and the order of the events to distinguish successful creation from successful initialization.
+
+## Identify which method creates and which configures
 
 - **Expecting `__init__` to create the object.** `__new__` creates it, and `__init__` initializes it. Both run during the class call.
 - **Returning a value from `__init__` to pass results back.** The class call returns the object, not the value from `__init__`. Store results as attributes instead.
@@ -126,14 +150,14 @@ An error raised in `__init__` appears at the line of the class call, with the tr
 - **Expecting a default to be missing when the class is called without it.** A default in the parameter list is used whenever the caller omits the argument.
 - **Confusing the class call with an attribute read.** `Reading` creates a new object. `r.value` reads an attribute of an existing object.
 
-## Exam focus
+## Trace object creation and initialization for the exam
 
 - Describe the order in which `__new__` and `__init__` run during a class call.
 - Predict which arguments reach `__init__` for a given call, including defaults.
 - Explain why an error in `__init__` happens after the object exists but before the caller receives it.
 - Explain what `__new__` must return for `__init__` to run.
 
-## Summary
+## Review the object creation and initialization contract
 
 - Calling a class is instantiation: Python creates an object and then initializes it.
 - `__new__` runs first and creates the instance.

@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/inputoutput.html
     title: "Input and Output (Python tutorial)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["It is good practice to use the with keyword when dealing", "f.readline() reads a single line from the file"]
   - url: https://docs.python.org/3/library/exceptions.html
     title: "Built-in Exceptions (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["exception FileNotFoundError", "exception UnicodeDecodeError"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Perform text and binary file operations safely"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A text report must preserve data and close each file
 
 A log-review script reads an application log, counts the lines that start with `ERROR`, and writes the count to a summary file. The script runs on a build server. Last week it crashed in two ways. On one server the log file was missing, and the traceback showed a `FileNotFoundError` at the first line. On another server the script left the summary file half written, because an exception happened between the `open` call and the `close` call. The team asks for a version that closes every file, reports a missing log clearly, and reads the lines in a predictable way. This lesson covers the `with` statement, the three read methods, the write method, and the exceptions that file operations raise.
 
-## What you need to know
+## Context-managed reads and writes
 
 ### Why the with statement matters
 
@@ -60,7 +60,7 @@ The built-in exceptions page lists several types that file code raises. `FileNot
 
 The `OSError` exception has a `filename` attribute. The page says that for some functions, this attribute is the file name passed to the function. You can use it to build a clear message.
 
-## How it works in practice
+## Read a fresh file back with the specified encoding
 
 The first part creates a sample log, then reads it with `readline()` and `readlines()`.
 
@@ -123,7 +123,30 @@ The `write` call returns 10 here, which is the number of characters in `errors: 
 | `readlines()` | a list of lines | empty list | short files where a list is needed |
 | `for line in f` | one line per loop turn | loop ends | large logs |
 
-## Common pitfalls
+## Preserve a blank line and detect end of file separately
+
+The [Python tutorial's file methods](https://docs.python.org/3/tutorial/inputoutput.html#methods-of-file-objects) show that the newline remains on a line returned by `readline()` and that the empty string signals EOF. Adapt the documented example to a two-entry report with a blank line between records.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as work:
+    path = Path(work) / "report.txt"
+    with open(path, "w", encoding="utf-8") as output:
+        output.write("first\n\nsecond\n")
+    with open(path, encoding="utf-8") as source:
+        assert source.readline() == "first\n"
+        assert source.readline() == "\n"
+        assert source.readline() == "second\n"
+        assert source.readline() == ""
+    assert source.closed
+    print("verified")
+```
+
+The blank line is a newline string, whereas EOF is empty text. If you strip the line before checking whether a read reached end of file, both cases can look empty and stop a report early. Test the return of `readline()` before stripping for that reason. Iterating over the file object is another documented way to process lines without manually checking an EOF sentinel. Use a disposable file for write-mode exercises because opening an existing path in that mode truncates its contents.
+
+## Do not mistake newline handling for missing data
 
 1. **Using a file after the with block.** The file is closed. Reading or writing raises `ValueError`.
 2. **Forgetting the newline in write.** `write` does not add `\n`, so the lines run together.
@@ -131,17 +154,17 @@ The `write` call returns 10 here, which is the number of characters in `errors: 
 4. **Catching every error with a bare except.** Catch `FileNotFoundError` or `PermissionError` by name, so that real bugs still show.
 5. **Reading the file and then reading it again without seeking.** The position stays at the end, so the second `read()` returns an empty string.
 
-## Exam focus
+## Trace context-managed reads and writes for the exam
 
 - Predict the output of `readline()`, `readlines()` and `read()` on a short file, including the value at the end of the file.
 - Explain why a file opened in a `with` block is closed, even if an exception happens.
 - Identify the exception that a missing file or a failed decode raises.
 - Recognise the effect of `write` without a newline on the resulting file content.
 
-## Summary
+## Review the context-managed reads and writes contract
 
 - Use `with` for file objects, because the file is closed at the end of the block even after an error.
-- `read()` returns the whole file, `readline()` returns one line, and `readlines()` returns a list of the remaining lines.
+- `read()` returns text from the current position through the end when no size limit is given, `readline()` returns one line, and `readlines()` returns a list of the remaining lines.
 - At the end of a file, `read` and `readline` return an empty string.
 - `write` in text mode does not add a newline.
 - `FileNotFoundError`, `PermissionError` and `UnicodeDecodeError` are common file exceptions.

@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://devguide.python.org/getting-started/pull-request-lifecycle/
     title: "Lifecycle of a pull request (Python Developer's Guide)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Keeping continuous integration green", "The entire test suite needs to"]
   - url: https://devguide.python.org/testing/
     title: "Running & writing tests (Python Developer's Guide)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Running and writing tests"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Participate in code reviews by examining proposed changes and providing specific, constructive feedback"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## Review feedback needs a reproducible case
 
 A team receives a bug report: the invoice export writes a blank line between records when a customer has no discount. A developer opens an issue with the steps to reproduce, the expected output, the actual output and the file that shows the problem. A second developer writes a fix and opens a pull request. The reviewer finds one unclear name and one missing test. The fix passes the automated tests, but the continuous integration job fails on a style check. The team lead asks three questions before the merge: is the issue clear, is the review feedback specific and answered, and does the automated check confirm the change? This lesson covers how to communicate and validate a change in a team workflow, with the same care as the code itself.
 
-## What you need to know
+## Review evidence, specific comments, and CI outcomes
 
 ### Issues describe the work
 
@@ -52,7 +52,7 @@ Automated tests run the same checks on every change, without a person having to 
 
 A change is ready to merge when the review comments are answered, the required tests pass, and the CI checks are green. A failing check is a signal to read the output, not a reason to merge anyway. Automated tests cannot judge readability or design, so the human review still matters.
 
-## How it works in practice
+## Describe and verify an exact regression
 
 The example below shows one review thread on a small function. The function formats an invoice line. Each step is a message or a check, so the flow is easy to follow.
 
@@ -102,7 +102,22 @@ The team lead checks the three questions. The issue states the expected output a
 | Constructive | "Add a test for the blank case so it stays fixed." | yes | gives a reason and a next step |
 | Personal | "You always write this badly." | no | attacks the person, not the code |
 
-## Common pitfalls
+## Turn one review finding into a demonstrable test
+
+The [Python Developer's Guide review workflow](https://devguide.python.org/getting-started/pull-request-lifecycle/#keeping-continuous-integration-green) recommends identifying the actual failing check and passing its evidence to the author. The review below concerns a synthetic duration formatter.
+
+```python
+def hours_and_minutes(total):
+    return divmod(total, 60)
+
+assert hours_and_minutes(60) == (1, 0)
+assert hours_and_minutes(61) == (1, 1)
+print(hours_and_minutes(60))
+```
+
+A useful review comment can state that the exact boundary is 60 minutes and include the actual incorrect result, such as a prior version reporting `(0, 60)`. The proposed fixture isolates an inclusive boundary, and a second case checks the remainder after crossing it. The author can reproduce the mismatch and verify a correction without rereading the entire ticket. The final review should compare the test result with the approved display contract. Python tuple arithmetic is one part of that contract, and the final string formatting may need its own check if the change affects what a user sees.
+
+## Keep review approval grounded in behavior
 
 1. **Writing an issue without the expected result.** The reader cannot tell whether the behaviour is a bug. State both results.
 2. **Vague review comments.** Name the line and the reason. Suggest a direction.
@@ -110,14 +125,14 @@ The team lead checks the three questions. The issue states the expected output a
 4. **Merging with a failing check.** Read the failure. Fix it, or document why it does not apply.
 5. **Trusting tests alone.** Tests check behaviour. A reviewer still checks design, naming and risk.
 
-## Exam focus
+## Trace review evidence, specific comments, and ci outcomes for the exam
 
 - Write or judge an issue description that states the expected result, the actual result and the steps.
 - Recognise a specific, constructive review comment, and choose the response that resolves it.
 - Explain how automated tests and continuous integration give the same checks to every contributor.
 - Decide whether a change is ready to merge from review outcomes and check results.
 
-## Summary
+## Review the review evidence, specific comments, and ci outcomes contract
 
 - Issues and task records communicate requirements, defects and decisions, so keep them complete.
 - Review comments are specific, constructive and focused on the code.

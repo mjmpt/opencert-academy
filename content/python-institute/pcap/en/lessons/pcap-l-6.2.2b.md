@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://devguide.python.org/getting-started/pull-request-lifecycle/
     title: "Lifecycle of a pull request (Python Developer's Guide)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["When people start adding review comments", "Keeping continuous integration green"]
   - url: https://devguide.python.org/getting-started/git-boot-camp/
     title: "Git bootcamp and cheat sheet (Python Developer's Guide)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Lifecycle of a pull request"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Respond to review feedback by clarifying decisions, revising code where appropriate, and documenting resolutions"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A reviewer asked why a value at the boundary is accepted
 
 A developer opens a pull request that changes how the report script rounds money amounts. The reviewer leaves four comments. Two ask for a clearer function name and a test. One asks why the author chose to round half up instead of using the bank rounding rule. The fourth asks for a change that the author disagrees with, because it would break the export format that a partner depends on. The team lead wants every comment answered, the decisions written down, and the reason for each choice visible to the next person who reads the file. This lesson covers how to answer review feedback in three ways: clarify, revise, or document a decision, and how to keep that record useful.
 
-## What you need to know
+## Clarification, revision, and recorded decisions
 
 ### Three kinds of response
 
@@ -54,7 +54,7 @@ A decision that is not written down returns in the next review. Record the decis
 
 The same rule applies when the reviewer and the author cannot agree. The author writes the reason, the reviewer replies, and the team lead or the maintainer decides. The final decision is recorded, even if the code stays as the author first wrote it.
 
-## How it works in practice
+## Replay a boundary decision from a review thread
 
 The first example shows the rounding function before the review. The reviewer asks for three changes, and the author answers each one.
 
@@ -104,7 +104,23 @@ Trace the assertions. `Decimal("2.345")` quantized to two places with `ROUND_HAL
 | Revise | the reviewer points to a defect or gap | the commit that answers the comment | code, tests or names |
 | Document a decision | the change conflicts with a requirement | the question, the options, the choice and the reason | a note in the code or the issue |
 
-## Common pitfalls
+## Link a review reply to its boundary fixture
+
+The [Python Developer's Guide pull request workflow](https://devguide.python.org/getting-started/pull-request-lifecycle/#how-to-review-a-pull-request) describes specific review and communication practices. Apply them to a sample rate limit that allows exactly four requests per batch.
+
+```python
+def allowed_batch_size(size):
+    return 0 <= size <= 4
+
+assert allowed_batch_size(4)
+assert not allowed_batch_size(5)
+assert not allowed_batch_size(-1)
+print(allowed_batch_size(4))
+```
+
+A fitted reply could read, “The limit counts admitted requests, so a batch of four is valid and a batch of five is rejected. I added both cases to the test and kept the configured threshold at four.” That statement documents the decision, the affected interface, and how the reviewer can reproduce it. If the feedback instead changes the policy, revise the expectation and the implementation together. Mark the review resolved only after verifying that the new evidence matches the agreed rule. Include a direct reference to the test or symbol so the decision remains findable after the thread is collapsed.
+
+## Make the final rationale verifiable
 
 1. **Answering with a bare "done".** The reviewer cannot see which commit or which change answers the comment.
 2. **Ignoring a comment because it is not important.** Reply even when you decline the change, and give the reason.
@@ -112,14 +128,14 @@ Trace the assertions. `Decimal("2.345")` quantized to two places with `ROUND_HAL
 4. **Recording a decision only in a chat.** Chat history is hard to find. Put the decision in the pull request, the issue or the code.
 5. **Overriding a reviewer without an explanation.** Explain the requirement, and ask the maintainer to decide if the disagreement continues.
 
-## Exam focus
+## Trace clarification, revision, and recorded decisions for the exam
 
 - Classify a reply to a review comment as a clarification, a revision or a documented decision.
 - Choose the place where a decision should be recorded, based on how many files and people it affects.
 - Explain why small commits make responses to review comments easier to check.
 - Recognise a clear response that names the change and the reason, and a vague one that does not.
 
-## Summary
+## Review the clarification, revision, and recorded decisions contract
 
 - Each review comment needs a response: clarify, revise, or document a decision.
 - Name the response type and point to the commit or the note that holds the answer.

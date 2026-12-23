@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Return True if the object argument is an instance of the classinfo argument", "The isinstance() built-in function is recommended for testing the type of an object, because it takes subclasses into account"]
   - url: https://docs.python.org/3/reference/expressions.html
     title: "The Python Language Reference: Expressions"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["is and is not test for an object", "x is not y yields the inverse truth value"]
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "The Python Tutorial: Classes"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["since float is not a subclass of int", "Use issubclass() to check class inheritance"]
 review:
   expert: { by: "", date: "" }
@@ -26,13 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## An exact type test excludes a valid subclass
 
 A warehouse system processes items on a conveyor. Items come from several classes: `Box`, `Pallet` and `LooseItem`, and `Pallet` derives from `Box`. A routing function checks each item before it sends the item to a scale. A developer writes `if type(item) == Box:` to pick the box route. Pallets are boxes in the hierarchy, but they take the wrong route, and the scale receives an item it cannot weigh. A reviewer asks the developer to explain why the check treats a pallet as a different type, and which check should replace it.
 
 This lesson covers the four tools for type and identity checks in Python: `isinstance()`, `issubclass()`, `type()` and the `is` operator. It explains when each one fits polymorphic code, where subclasses must count as matches, and where identity is the right question.
 
-## What you need to know
+## Identity, equality, and subclass-aware checks
 
 ### isinstance()
 
@@ -56,7 +56,7 @@ The `is` operator compares identity. The Language Reference says that `x is y` i
 
 Use `is` for singletons such as `None`, and for checks where the identity of one object matters, such as a sentinel value. Do not use `is` to compare types in polymorphic code. Identity answers only whether two names refer to the same type object, and it cannot tell you that a subclass is acceptable.
 
-## How it works in practice
+## Decide how typed report records are accepted
 
 The next example models the warehouse routing. It uses the three checks in the right places and shows where the exact check fails.
 
@@ -127,7 +127,30 @@ A check that is too narrow causes rejections of valid objects, as the warehouse 
 
 Tuples make a family check readable. The call `isinstance(item, (Box, Crate))` returns `True` for either class and for their subclasses. Keep the tuple short and near the code that uses it, so that a new class in the family is added in one place.
 
-## Common pitfalls
+## Route a subclass record with the documented type test
+
+The [built-in isinstance reference](https://docs.python.org/3/library/functions.html#isinstance) includes subclasses in a check. The [identity comparison reference](https://docs.python.org/3/reference/expressions.html#is-not) describes when two names refer to the same object. Test both relationships with a report acceptance rule.
+
+```python
+class Record:
+    pass
+
+class NetworkRecord(Record):
+    pass
+
+network = NetworkRecord()
+alias = network
+other = NetworkRecord()
+assert isinstance(network, Record)
+assert type(network) is NetworkRecord
+assert type(network) is not Record
+assert alias is network and other is not network
+print(isinstance(network, Record))
+```
+
+The report wants every Record instance, including implementations that derive from it. The exact class test can identify the concrete type, and identity compares particular object references. Neither of those interpretations matches the acceptance rule. Two NetworkRecord instances can pass the same type check while remaining distinct objects. The print reports True. If a designer later adds a custom equality method, equal records can still be distinct objects. Include both an alias and a separate instance in tests when deduplication depends on identity.
+
+## Avoid using identity for data comparisons
 
 - **Using `type(x) == Class` in polymorphic code.** This rejects subclasses. Use `isinstance()` when the subclass offers the same interface.
 - **Using `is` to compare types.** `type(item) is Box` has the same exact-match limit as `==`. It returns `False` for a pallet, so it does not answer the subclass question that `isinstance()` answers.
@@ -135,14 +158,14 @@ Tuples make a family check readable. The call `isinstance(item, (Box, Crate))` r
 - **Assuming `issubclass` is symmetric.** `issubclass(Pallet, Box)` does not imply `issubclass(Box, Pallet)`.
 - **Passing an object to `issubclass()`.** The first argument must be a class. Use `isinstance()` for objects.
 
-## Exam focus
+## Trace identity, equality, and subclass-aware checks for the exam
 
 - Choose between `isinstance()`, `issubclass()`, `type()` and `is` for a stated purpose.
 - Predict the result of `isinstance()` for a subclass instance and for an unrelated class.
 - Explain why `type(obj) == Base` fails for a subclass instance.
 - Distinguish identity from equality when two separate objects have equal state.
 
-## Summary
+## Review the identity, equality, and subclass-aware checks contract
 
 - `isinstance()` accepts subclasses and is the usual check in polymorphic code.
 - `issubclass()` checks class relationships, and its relationship is one-way.

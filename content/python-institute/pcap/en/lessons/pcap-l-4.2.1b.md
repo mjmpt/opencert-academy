@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "The Python Tutorial: Classes"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Class and Instance Variables", "class variable shared by all instances"]
   - url: https://docs.python.org/3/reference/datamodel.html
     title: "The Python Language Reference: Data model"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["A class has a namespace implemented by a dictionary object", "the attribute search continues in the base classes"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["class variable"]
 review:
   expert: { by: "", date: "" }
@@ -26,13 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## Two worker logs unexpectedly share rows
 
 A support team builds a ticket tool. Each `Queue` object holds the tickets for one team, such as Billing or Networking. A developer writes a class with an empty list in the class body, and a method that adds a ticket to `self.tickets`. In the first test, the Billing queue gets one ticket and the Networking queue also shows that ticket. The team lead asks for a fix before the release. The bug is not in the method, and it is not in the loop that adds tickets. It is in the place where the list was created.
 
 This lesson covers why a mutable value in the class body is shared, how to recognise the bug in code, and how to give each object its own container.
 
-## What you need to know
+## Mutable attributes and instance isolation
 
 ### Where a class variable lives
 
@@ -67,7 +67,7 @@ Tests catch this bug only when two objects exist at the same time. A single-obje
 
 Numbers, strings and tuples cannot be changed in place. A class variable holding an integer can be read by every instance, but an instance cannot change the shared value by adding to it. It can only rebind its own attribute. This is one reason class variables work well for constants and defaults, while mutable containers need care.
 
-## How it works in practice
+## Compare class-level and per-instance buffers
 
 The following example shows the bug, then the fix. Read the output carefully, because the bug changes both queues.
 
@@ -148,7 +148,32 @@ Now each instance has its own list. The `__init__` method runs for every object,
 | `self.tickets.append(x)` | Changes the shared list | Changes the list the instance owns |
 | `self.tickets = []` | Creates an instance attribute | Replaces the instance attribute |
 
-## Common pitfalls
+## Reproduce the shared-list defect with a two-worker test
+
+The [official Dog example](https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables) first puts a tricks list on the class and then fixes it by creating the list in `__init__()`. The course fixture replaces the dogs and tricks with workers and log messages.
+
+```python
+class SharedLog:
+    entries = []
+
+wrong_a, wrong_b = SharedLog(), SharedLog()
+wrong_a.entries.append("start")
+assert wrong_b.entries == ["start"]
+
+class WorkerLog:
+    def __init__(self):
+        self.entries = []
+
+right_a, right_b = WorkerLog(), WorkerLog()
+right_a.entries.append("start")
+assert right_b.entries == []
+assert right_a.entries is not right_b.entries
+print(len(right_a.entries), len(right_b.entries))
+```
+
+The first append reaches the object held at the class level. Both lookups resolve to that same list, so the other instance also sees the message. The revised constructor creates a separate list per instance. The printed lengths are 1 and 0. An unrelated local assignment such as `wrong_a.entries = []` would create a new instance attribute for one worker and leave the class default shared among the remaining workers. Check two fresh instances before accepting the design.
+
+## Avoid unintentionally sharing mutable state
 
 - **Creating mutable defaults in the class body.** Lists, dictionaries and sets in the class body are shared. Create them in `__init__`.
 - **Confusing an instance assignment with a mutation.** `self.tickets = []` in a method is safe. `self.tickets.append(...)` changes whatever list the name finds first.
@@ -156,14 +181,14 @@ Now each instance has its own list. The `__init__` method runs for every object,
 - **Using `is` and `==` interchangeably.** Two empty lists are equal with `==`, but they are separate objects only if they were created separately. Use `is` to test identity.
 - **Fixing one attribute and missing another.** Review every mutable class attribute, not only the one that failed the test.
 
-## Exam focus
+## Trace mutable attributes and instance isolation for the exam
 
 - Identify a mutable class attribute in a code sample and predict which objects see a change.
 - Distinguish rebinding an attribute through an instance from mutating the object it refers to.
 - Explain why `__init__` is the usual place to create per-object containers.
 - Use the identity operator to confirm whether two names refer to the same object.
 
-## Summary
+## Review the mutable attributes and instance isolation contract
 
 - Assignments in the class body create one shared object for the class.
 - Mutating a shared list through an instance changes the list for every instance without its own attribute.

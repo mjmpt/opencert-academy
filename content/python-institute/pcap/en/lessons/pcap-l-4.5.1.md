@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "The Python Tutorial: Classes"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Derived classes may override methods of their base classes", "Inheritance", "class inheritance mechanism allows multiple base classes"]
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Return a proxy object that delegates method calls to a parent or sibling class of type", "With one argument, return the type of an object"]
 review:
   expert: { by: "", date: "" }
@@ -22,13 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A subclass adds output to an inherited report
 
 A fleet company manages vehicles. The first version has one `Vehicle` class with a plate number and a `describe()` method that reports the number of wheels. The company now adds motorbikes. Motorbikes need the same plate handling, but they have two wheels and an extra note in the description. A developer copies the whole class, renames it, and edits the copy. Six months later, a fix to plate formatting reaches the cars but not the motorbikes.
 
 A single-inheritance hierarchy solves this. The motorbike class derives from the vehicle class, reuses the plate handling, and changes only what differs. This lesson covers how that hierarchy is written, what the derived class inherits, how overriding works, and how the base version of a method is called.
 
-## What you need to know
+## Single inheritance, overriding, and super
 
 ### Deriving a class
 
@@ -58,7 +58,7 @@ The common form inside a method is `super().method_name(...)`. Calling it with n
 
 The `isinstance()` function returns `True` for an object of the derived class and for an object of any base class. A motorbike is a vehicle, so `isinstance(motorbike, Vehicle)` is `True`. The reverse is not true. A plain vehicle is not a motorbike.
 
-## How it works in practice
+## Trace an override before and after the base method
 
 The next example builds the fleet hierarchy. The base class provides the plate and the default description. The derived class changes the wheel count and extends the description through `super()`.
 
@@ -124,7 +124,29 @@ Step by step:
 | Call `describe()` on a motorbike | Derived version runs, which calls the base version |
 | Call `describe()` through `super()` in `Motorbike` | Base version runs with the motorbike instance |
 
-## Common pitfalls
+## Extend a base method without duplicating its result
+
+The [Python inheritance tutorial](https://docs.python.org/3/tutorial/classes.html#inheritance) illustrates overriding base methods. The [super reference](https://docs.python.org/3/library/functions.html#super) explains delegation along the method resolution order. Apply both rules to a report that adds a check after the baseline summary.
+
+```python
+class Report:
+    def steps(self):
+        return ["collect"]
+
+class VerifiedReport(Report):
+    def steps(self):
+        return super().steps() + ["verify"]
+
+base = Report()
+derived = VerifiedReport()
+assert derived.steps() == ["collect", "verify"]
+assert base.steps() == ["collect"]
+print(derived.steps())
+```
+
+Looking up the method on the derived instance first reaches its override. The zero-argument `super()` call delegates to the next implementation in the search order. In this single-inheritance example that implementation belongs to Report. The result retains the baseline step and adds a verification step. A test of only `isinstance(derived, Report)` would pass even if the override accidentally dropped baseline collection. Compare both exact lists and the order, rather than only testing that the word verify appears.
+
+## Check what the override still guarantees
 
 - **Copying the class instead of deriving from it.** A copy drifts from the original, as the fleet company found. Derive the new class and change only the differences.
 - **Forgetting `super()` when the base logic must still run.** An override that does not call the base method drops the shared rule for that subclass.
@@ -132,14 +154,14 @@ Step by step:
 - **Calling the base method through the class without an instance.** `Vehicle.describe()` fails with a `TypeError`, because no instance is passed.
 - **Reversing the `isinstance` test.** A base object is not an instance of a derived class. Check the more specific class first when the code branches on the type.
 
-## Exam focus
+## Trace single inheritance, overriding, and super for the exam
 
 - Identify the base class and the derived class in a class statement, and explain what the derived class inherits.
 - Predict which version of an overridden method runs for a given object.
 - Predict the output of a method that calls `super()` and reads a class attribute.
 - Use `isinstance()` correctly for a single-inheritance hierarchy.
 
-## Summary
+## Review the single inheritance, overriding, and super contract
 
 - A derived class names one base class and inherits its attributes and methods.
 - A derived class can override a method, and the object's actual class decides which version runs.

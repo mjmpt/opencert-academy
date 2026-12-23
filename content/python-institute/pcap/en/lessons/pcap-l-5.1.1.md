@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/datastructures.html
     title: "Data Structures (Python tutorial)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["List Comprehensions", "Nested List Comprehensions"]
   - url: https://docs.python.org/3/reference/expressions.html
     title: "Expressions (Python language reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["There are no tuple comprehensions", "Filtering in comprehensions"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Build and filter data structures using comprehensions"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A report keeps closed rows by mistake
 
 A support team exports the order list from the shop database as a list of dictionaries. Each order has an id, a status and a total. The manager asks for three things before the Monday change window: the ids of paid orders, the set of statuses that appear in the export, and a lookup table from order id to total for paid orders only. A junior developer writes three loops with three empty lists and three `append` calls. The result works, but the code is long, and a typo in one loop goes unnoticed. You rewrite the three loops as comprehensions, which makes each result one readable expression.
 
-## What you need to know
+## Comprehension expressions and filter clauses
 
 ### What a comprehension is
 
@@ -58,7 +58,7 @@ The reference manual explains that a comprehension runs in its own implicitly ne
 
 Use a list comprehension when order and duplicates matter. Use a set comprehension when you only need unique values and do not care about order. Use a dictionary comprehension when you need fast lookup by key. A comprehension that becomes hard to read after two `for` clauses or three conditions is a sign that a plain loop or a helper function is clearer.
 
-## How it works in practice
+## Build a new collection from checked rows
 
 The export is a list of dictionaries. Here is the data, followed by the three comprehensions.
 
@@ -125,7 +125,28 @@ The variable `o` belongs to the comprehension. If no `o` was defined earlier in 
 
 The table is useful for exam questions because the output brackets decide the type. Round brackets do not create a tuple.
 
-## Common pitfalls
+## Extract IDs after filtering a tuple of sample rows
+
+The [Python tutorial's list comprehension examples](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions) construct a list through an explicit loop and then demonstrate the equivalent comprehension. Apply that structure to a change export that includes waiting rows.
+
+```python
+rows = [("R1", True), ("R2", False), ("R3", True)]
+checked = [label for label, done in rows if done]
+explicit = []
+for label, done in rows:
+    if done:
+        explicit.append(label)
+
+assert checked == explicit == ["R1", "R3"]
+assert len(rows) == 3
+print(checked)
+```
+
+The `for` clause unpacks each tuple before the trailing condition uses its Boolean flag. The expression `label` is evaluated only for rows that pass the filter. The false row contributes nothing to the output, and it remains in the source list. This differs from a conditional expression preceding the first `for`, which can produce a fallback value while still keeping one output for each input row.
+
+For a real export, establish whether a missing or blank flag means unchecked, invalid, or unknown. Feed an explicit Boolean when the import contract has that type. Text such as `"False"` is truthy and would pass this particular condition even though its spelling suggests otherwise. A zero-row fixture should produce an empty result. A mixed fixture should preserve the sequence order of the accepted input rows.
+
+## Separate filtering rows from transforming values
 
 1. **Putting `else` in the filter part.** The filter form is `for x in it if cond`. A conditional value needs `expr_if_true if cond else expr_if_false` before the `for`.
 2. **Expecting a tuple from round brackets.** Round brackets create a generator expression. Use `tuple(...)` when you need a tuple.
@@ -133,14 +154,14 @@ The table is useful for exam questions because the output brackets decide the ty
 4. **Duplicate keys in a dictionary comprehension.** The last value for a key wins. If two orders share an id, the second overwrites the first without a warning.
 5. **Reading the loop variable after the comprehension.** The variable is local to the comprehension in Python 3. Assign the result to a name and use that name instead.
 
-## Exam focus
+## Trace comprehension expressions and filter clauses for the exam
 
 - Predict the type and the content of a list, set or dictionary comprehension from its brackets and clauses.
 - Tell the difference between a filter `if` (no `else`) and a conditional expression (with `else`).
 - Recognise that round brackets do not produce a tuple.
 - Trace the iteration order and the output for a comprehension over a list of dictionaries or tuples.
 
-## Summary
+## Review the comprehension expressions and filter clauses contract
 
 - A comprehension builds a list, set or dictionary from an iterable in one expression.
 - The `for` clause supplies the items, the optional `if` clause keeps items, and the output expression transforms them.

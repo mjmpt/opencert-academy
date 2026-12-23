@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/io.html
     title: "io: Core tools for working with streams (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Binary I/O", "readinto"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["bytearray objects are a mutable counterpart to bytes"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Create and use", "bytearray"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A binary reader reuses a partly filled buffer
 
 A release engineer copies a firmware image from one folder to another in chunks, so that the script never holds the whole image in memory. The script works for the first test file. For the production image it writes a file that is slightly larger than the original, and the checksum does not match. The bug is in the last chunk. The script reuses a fixed buffer, and it writes the whole buffer each time, including the bytes left over from the previous read. The fix uses the number of bytes that the read actually returned. This lesson covers binary I/O, the difference between `bytes` and `bytearray`, and the buffer pattern that the syllabus names.
 
-## What you need to know
+## Binary streams and mutable bytearray buffers
 
 ### Binary I/O
 
@@ -50,7 +50,7 @@ The `io` reference lists `readinto` among the methods of the binary stream class
 
 The number of bytes returned is the important value. The buffer may be larger than the data that was read, so the bytes after that count are old data. Write only the first `n` bytes, using a slice such as `buffer[:n]`.
 
-## How it works in practice
+## Count valid bytes from a short final read
 
 The first example changes a `bytearray` in place, and then converts it to `bytes`.
 
@@ -117,7 +117,89 @@ Use `bytearray` when you need to change bytes. Use `bytes` when you need a stabl
 | Item assignment | error | allowed, value 0 to 255 |
 | Typical use | a fixed value, a key, a message | a buffer, a file chunk being built |
 
-## Common pitfalls
+## Handle the unused tail of a reused byte buffer
+
+The [Python io reference](https://docs.python.org/3/library/io.html#io.BufferedIOBase.readinto) describes reading bytes into a preallocated writable object and returning the number of bytes read. Use `BytesIO` to recreate a short final packet in memory.
+
+```python
+from io import BytesIO
+
+source = BytesIO(b"abcdef")
+buffer = bytearray(4)
+first = source.readinto(buffer)
+assert first == 4
+assert bytes(buffer[:first]) == b"abcd"
+second = source.readinto(buffer)
+assert second == 2
+assert bytes(buffer) == b"efcd"
+assert bytes(buffer[:second]) == b"ef"
+assert source.readinto(buffer) == 0
+print(first, second)
+```
+
+The first read fills four positions. The second overwrites only the first two, so the remaining positions still hold bytes from the previous chunk. Restrict the consumer's slice to the number actually read. The final zero signals no new bytes for this file-like object at EOF. A nonblocking stream can have different no-data behavior, so use its documented return contract before treating every short read as EOF. Test an exact-size source and a source with a short final read. If both tests use only exact-size chunks, stale tail data stays hidden.
+
+```oca-walkthrough
+{
+  "id": "pcap-l-5-4-2b-flow",
+  "platform": "Python standard language and library",
+  "mode": "flow",
+  "title": "Track a short read in a reused buffer",
+  "caption": "Illustrative trace of the runnable CPython example.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Read the first four bytes"
+    },
+    {
+      "id": "step1",
+      "label": "Read the short final chunk"
+    },
+    {
+      "id": "step2",
+      "label": "Slice to the valid count"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Read the first four bytes",
+      "note": "The first read stores abcd and reports four bytes.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Read the short final chunk",
+      "note": "The next read replaces the first two positions with ef and reports two bytes. The old tail remains.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Slice to the valid count",
+      "note": "A slice limited to the returned count yields only ef.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Use the read count instead of dumping the whole buffer
 
 1. **Writing the whole buffer.** Write `buffer[:n]`, where `n` is the number of bytes that `readinto` returned.
 2. **Writing a str to a binary file.** Encode the text first, or open the file in text mode.
@@ -125,14 +207,14 @@ Use `bytearray` when you need to change bytes. Use `bytes` when you need a stabl
 4. **Reading integers as characters.** Iterating over bytes gives integers. Use `decode()` to get characters.
 5. **Expecting readinto to return a fixed size.** It returns the number of bytes read, which can be smaller than the buffer size, and it returns 0 at the end of the file.
 
-## Exam focus
+## Trace binary streams and mutable bytearray buffers for the exam
 
 - Predict the result of changing a `bytearray` item, extending it, and converting it to `bytes`.
 - Explain why a `bytes` object cannot be changed in place, and which type to use for a buffer.
 - Trace a chunked copy loop with `readinto`, including the last, partly filled chunk.
 - Recognise the `TypeError` that comes from writing a `str` to a file opened in binary mode.
 
-## Summary
+## Review the binary streams and mutable bytearray buffers contract
 
 - Binary mode reads and writes bytes-like objects, and it does not apply an encoding.
 - `bytes` is immutable, and `bytearray` is a mutable counterpart with the same kind of items.

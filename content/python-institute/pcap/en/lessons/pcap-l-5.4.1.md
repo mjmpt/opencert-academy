@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["'x' for exclusive creation, and 'a' for appending", "It defaults to 'r' which means open for reading in text mode"]
   - url: https://docs.python.org/3/library/io.html
     title: "io: Core tools for working with streams (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Text I/O expects and produces str objects", "There are three main types of I/O"]
   - url: https://docs.python.org/3/library/sys.html
     title: "sys: System-specific parameters and functions (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["stdin is used for all interactive input"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A file report needs byte-exact and text views
 
 A nightly job reads a list of server names from a file, writes a summary report to another file, and prints a warning to the console when a server does not answer. The job failed last week. The report was empty, and the log showed a `TypeError` about str and bytes. The cause was a file opened in binary mode, while the code wrote a string. A second problem was a warning that appeared in the report file instead of on the console. Before you change the code, you need the vocabulary: what a stream is, which stream is the console, and what each mode character means. This lesson covers those terms and the mode letters that the exam asks you to recognise.
 
-## What you need to know
+## Streams, modes, and decoding behavior
 
 ### Streams and file handles
 
@@ -60,7 +60,7 @@ The built-in `open()` function takes a mode string. The reference says that the 
 
 The reference says that in text mode, if the encoding is not specified, UTF-8 is used by default. It falls back to the locale encoding only when Python's UTF-8 mode is disabled. For binary mode, leave the encoding unspecified, because encodings do not apply to bytes.
 
-## How it works in practice
+## Open the same fixture in binary and text modes
 
 The following script writes a text report, appends a line, and then reads the file back in binary mode. The comments state the expected result of each step.
 
@@ -120,7 +120,30 @@ with open("report.txt", "w", encoding="utf-8") as f:
 | Newline handling | converted for the platform | no conversion |
 | Typical use | logs, reports, CSV, source code | images, archives, network packets |
 
-## Common pitfalls
+## Read one report field as bytes and as decoded text
+
+The [built-in open reference](https://docs.python.org/3/library/functions.html#open) distinguishes binary byte streams from text streams that decode data. Use the same scratch file in both modes to check what the report's length column measures.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as work:
+    path = Path(work) / "label.txt"
+    path.write_bytes("café".encode("utf-8"))
+    with open(path, "rb") as source:
+        bytes_value = source.read()
+    with open(path, "r", encoding="utf-8") as source:
+        text_value = source.read()
+    assert len(bytes_value) == 5
+    assert len(text_value) == 4
+    assert bytes_value.decode("utf-8") == text_value
+    print(len(bytes_value), len(text_value))
+```
+
+The text view decodes inputs to a string. That is where code-point indexing or case methods belong. The binary view exposes bytes, which is the one to use for a protocol-defined offset. The demonstration prints `5 4`. Opening a stream in binary mode does not take a text encoding argument. File extension and stream mode do not tell you how the bytes were originally produced. Check the producer format separately, and include a non-ASCII input in the test because an ASCII-only fixture can hide a confusion between the two lengths.
+
+## Select the mode based on the source format
 
 1. **Writing a str to a binary file.** Encode the text first, or open the file in text mode.
 2. **Using `w` when you meant `a`.** `w` truncates the file before writing. Use `a` to keep the old content.
@@ -128,14 +151,14 @@ with open("report.txt", "w", encoding="utf-8") as f:
 4. **Sending warnings to standard output.** Diagnostics belong on `sys.stderr`, so that they do not mix with the report data.
 5. **Forgetting that `r` needs an existing file.** Opening a missing file for reading raises an error. Use `w`, `a` or `x` to create it.
 
-## Exam focus
+## Trace streams, modes, and decoding behavior for the exam
 
 - Identify the stream that a `print` call or a `sys.stderr.write` call uses.
 - Choose the mode letters that match a stated file operation, such as create only if missing, or append to a log.
 - Predict the type returned by a read, and recognise the error when a str is written to a binary file.
 - Explain the difference between a stream, a file handle and a file on disk.
 
-## Summary
+## Review the streams, modes, and decoding behavior contract
 
 - A stream moves data from a source to a destination, and a file handle is the object your program uses.
 - `sys.stdin`, `sys.stdout` and `sys.stderr` are the standard streams. `print` writes to `sys.stdout`.

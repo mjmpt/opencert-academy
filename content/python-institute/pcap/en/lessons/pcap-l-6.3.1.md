@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Use AI-assisted tools to draft, explain, complete, refactor, document, and test Python code."]
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Without arguments, return the list of names in the current local scope"]
   - url: https://docs.python.org/3/library/unittest.html
     title: "unittest: Unit testing framework (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["A test case is created by subclassing unittest.TestCase"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## An AI-generated parser needs a narrower contract
 
 A developer needs a function that turns a full name into its initials for a mailing label. The label printer allows only capital letters, so the initials must be upper case. Names may contain extra spaces, and the form sometimes sends no name at all. The developer asks an AI-assisted tool for a function. The first answer works for the simple example in the request, but it returns lower-case letters and fails on an empty value. The developer does not ignore the output. The developer refines the request with the missing rules and an example, then checks the new code with tests. This lesson covers how to ask for code, how to judge the answer, and how to refine the request until the result meets the requirement.
 
-## What you need to know
+## Prompt scope, sample data, and explicit success cases
 
 ### What the syllabus expects
 
@@ -58,7 +58,7 @@ Read the answer as a reviewer. Ask whether it meets each requirement, whether th
 
 When the output is wrong, do not accept it and do not rewrite everything by hand at once. Add the missing rule to the request, add an example that shows the failure, and ask for a new version. Keep the requirements that were already met, so that the answer changes only where it must. Repeat until the tests pass.
 
-## How it works in practice
+## Refine a request and verify its returned code
 
 The first request is short, and it asks only for the main behaviour:
 
@@ -134,7 +134,24 @@ The syllabus also mentions explanation and refactoring. Once the tests pass, you
 | Output | lower case, fails on None | upper case, returns `""` for None |
 | Verification | run the example by eye | repeatable unit tests |
 
-## Common pitfalls
+## Describe a testable queue filter without sharing production data
+
+The [official PCAP syllabus](https://pythoninstitute.org/pcap-exam-syllabus) covers iterative AI-assisted work, and the [unittest basic example](https://docs.python.org/3/library/unittest.html#basic-example) shows how a developer can verify a returned function using concrete assertions. For this request, supply synthetic records only: `[("R14", "open"), ("R16", "ready")]`. Ask for a pure Python function that returns ready labels in their original order, leaves the input unchanged, and returns an empty list when no labels qualify.
+
+```python
+def ready_labels(records):
+    return [label for label, state in records if state == "ready"]
+
+records = [("R14", "open"), ("R16", "ready"), ("R19", "ready")]
+assert ready_labels(records) == ["R16", "R19"]
+assert ready_labels([]) == []
+assert records[0] == ("R14", "open")
+print(ready_labels(records))
+```
+
+A generated draft that uses a set would discard ordering and remove repeated labels, which changes this contract. A draft that sorts could happen to agree with the first sample by coincidence. Put later labels in a deliberately unsorted order when testing a follow-up request and include duplicate labels if the contract should preserve them. Review API choices, side effects, and test coverage yourself. The example's expected result is independent of any assistant response, which makes the next iteration measurable.
+
+## Check a generated solution against the requirement
 
 1. **Accepting the first answer because the example passes.** The examples in a request do not cover every edge case. Check the others.
 2. **Leaving out the constraints.** An assistant does not know the printer needs upper case unless you say so.
@@ -142,14 +159,14 @@ The syllabus also mentions explanation and refactoring. Once the tests pass, you
 4. **Trusting an explanation without running the code.** An explanation can describe the intent, not the behaviour.
 5. **Sending private data in a request.** Remove passwords, credentials and personal data before you paste code or records into a prompt.
 
-## Exam focus
+## Trace prompt scope, sample data, and explicit success cases for the exam
 
 - Write a request that states the goal, the inputs and outputs, the constraints, the context and at least one example.
 - Trace an AI-suggested function on the given inputs, and find the rule it misses.
 - Choose the refinement that adds the missing requirement without changing working behaviour.
 - Explain how unit tests make the evaluation of AI-assisted code repeatable.
 
-## Summary
+## Review the prompt scope, sample data, and explicit success cases contract
 
 - A clear request gives the goal, inputs and outputs, constraints, context and examples.
 - AI assistance can draft, explain, complete, refactor, document and test Python code.

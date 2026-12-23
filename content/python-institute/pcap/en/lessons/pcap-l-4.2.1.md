@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "The Python Tutorial: Classes"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Class and Instance Variables", "Generally speaking, instance variables are for data unique to each instance", "class variable shared by all instances"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["class variable", "intended to be modified only at class level"]
 review:
   expert: { by: "", date: "" }
@@ -22,13 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A change to the default region affects existing objects
 
 A game studio tracks players in a Python program. Each `Player` object has a name and a score. A junior developer adds a `max_level` value to the class so that all players share the same limit. Later, the balance team wants one player to have a higher limit for a test event. The developer sets `player.max_level = 10` on one object, and the other players keep the old value. A reviewer asks why one assignment changed only one player, while changing the class value changed everyone.
 
 The answer depends on the difference between class variables and instance variables. This lesson explains that difference, how Python looks up each name, and the mistakes that follow from it.
 
-## What you need to know
+## Class defaults and per-instance overrides
 
 ### Class variables
 
@@ -84,7 +84,7 @@ The same questions help when a test fails only for some objects. A test that pas
 
 Two rules keep the review short. Give every attribute that is read through `self` a clear home in `__init__`, so that each object's state is visible in one place. Keep class variables for values that really are the same for every object.
 
-## How it works in practice
+## Trace a region change through two workers
 
 The next example follows the studio case step by step. It shows both kinds of variable and the effect of each assignment.
 
@@ -142,7 +142,107 @@ Step by step:
 | Typical use | Defaults, limits, constants | Name, score, state of one object |
 | Effect of `obj.attr = value` | Creates an instance attribute | Changes that object |
 
-## Common pitfalls
+## Distinguish shared defaults from shadowing an attribute
+
+The [class and instance variables example](https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables) defines a class-level value shared by all dog instances and a different name on each individual instance. Adapt it to a fleet report where the worker's region defaults to the class value.
+
+```python
+class Worker:
+    region = "north"
+
+    def __init__(self, name):
+        self.name = name
+
+batch = Worker("batch")
+report = Worker("report")
+batch.region = "south"
+Worker.region = "west"
+assert batch.region == "south"
+assert report.region == "west"
+del batch.region
+assert batch.region == "west"
+print(batch.region, report.region)
+```
+
+The assignment on the first instance creates its override. The class assignment changes the default observed by the second instance. Deleting the first instance's ordinary override exposes the new class value. The final output is `west west`. Inspect the state immediately after changing the default and after removing the override. Checking only the final line would miss a bug in the assignment sequence. These are ordinary data attributes. Properties and other descriptors can change lookup behavior, so trace the declared definitions before applying this simple case to unrelated classes.
+
+```oca-walkthrough
+{
+  "id": "pcap-l-4-2-1-flow",
+  "platform": "Python object model",
+  "mode": "flow",
+  "title": "Follow a class default and one instance override",
+  "caption": "Illustrative trace of the runnable CPython example.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Initialize workers"
+    },
+    {
+      "id": "step1",
+      "label": "Shadow the default"
+    },
+    {
+      "id": "step2",
+      "label": "Change the class value"
+    },
+    {
+      "id": "step3",
+      "label": "Remove the override"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    },
+    {
+      "from": "step2",
+      "to": "step3",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Initialize workers",
+      "note": "Both instances initially resolve region through the Worker class.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Shadow the default",
+      "note": "batch.region now exists on the batch instance and reads south.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Change the class value",
+      "note": "report has no override, so it reads west from the class.",
+      "activeNodes": [
+        "step2"
+      ]
+    },
+    {
+      "label": "Remove the override",
+      "note": "Deleting the ordinary instance attribute exposes the class value west.",
+      "activeNodes": [
+        "step3"
+      ]
+    }
+  ]
+}
+```
+
+## Separate shared default values from local overrides
 
 - **Expecting an instance assignment to change every object.** `ana.max_level = 10` changes only Ana. Assign on the class to change the shared value.
 - **Believing that a class variable can be read but never shadowed.** An instance attribute with the same name hides the class value for that object.
@@ -150,14 +250,14 @@ Step by step:
 - **Forgetting that a class variable can be mutable.** A list in the class body is shared by all objects. The pitfall is covered in lesson pcap-l-4.2.1b.
 - **Reading `__dict__` as the whole story.** `__dict__` shows only instance attributes. Class attributes live in the class namespace and are not listed there.
 
-## Exam focus
+## Trace class defaults and per-instance overrides for the exam
 
 - Identify whether an attribute is a class variable or an instance variable from where it is assigned.
 - Predict the result of reading an attribute on an instance after the class value changes.
 - Predict the effect of assigning an attribute through an instance compared with assigning it through the class.
 - Explain why an instance attribute can hide a class attribute with the same name.
 
-## Summary
+## Review the class defaults and per-instance overrides contract
 
 - A class variable is assigned in the class body and shared by instances that do not override it.
 - An instance variable is assigned through `self` and belongs to one object.

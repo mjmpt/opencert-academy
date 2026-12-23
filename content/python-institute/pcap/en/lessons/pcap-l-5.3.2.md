@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Return an iterator that applies function to every item of iterable", "Construct an iterator from those elements of iterable for which function"]
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "More Control Flow Tools (Python tutorial)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Lambda Expressions"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Transform and filter iterable data using"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A transform pipeline has already consumed its input
 
 A marketing team sends a discount to every customer with a loyalty score of 60 or more. The data arrives as a list of scores. The script must add a bonus of 5 to each score, keep only the scores that qualify, and print a message for each score. A developer writes the first version with `map` and `filter`, then runs the bonus step twice in the same script. The second run prints nothing, and nobody notices until the report is wrong. The reviewer explains that `map()` and `filter()` return iterators in Python 3, not lists, and that an iterator can be used only once. This lesson covers the behaviour, the exam trap, and the choice between these functions and comprehensions.
 
-## What you need to know
+## Lazy map and filter objects
 
 ### map() returns an iterator
 
@@ -54,7 +54,7 @@ An iterator remembers its position. When you convert it to a list, the iterator 
 
 `map()` and `filter()` are useful when you already have a named function that you want to reuse. Comprehensions are usually easier to read when the transformation is short and written in place. Both forms produce the same values. The exam often asks you to choose between a comprehension and a `map` or `filter` call, and to predict the output of a lazy iterator. Keep the iterator behaviour in mind in both cases.
 
-## How it works in practice
+## Separate selecting records from converting them
 
 The scores are a list of integers. The script creates a bonus iterator and a filter iterator, then converts each one to a list.
 
@@ -119,7 +119,24 @@ The first `print` call inside the `map` is not executed until `list(calls)` runs
 | Reuse a named function | `map(grade, scores)` | `[grade(s) for s in scores]` | iterator versus list |
 | Two iterables | `map(f, a, b)` | `[f(x, y) for x, y in zip(a, b)]` | iterator versus list |
 
-## Common pitfalls
+## Observe a one-use filter and map pipeline
+
+The [built-in filter reference](https://docs.python.org/3/library/functions.html#filter) describes yielding only input items whose predicate is true. The [map reference](https://docs.python.org/3/library/functions.html#map) describes applying a function to items through an iterator. The fixture uses both to process unsigned decimal duration fields.
+
+```python
+raw = [" 7 ", "bad", "0", "12"]
+trimmed = map(str.strip, raw)
+usable = filter(str.isdecimal, trimmed)
+amounts = map(int, usable)
+assert list(amounts) == [7, 0, 12]
+assert list(amounts) == []
+assert raw == [" 7 ", "bad", "0", "12"]
+print(sum(map(int, filter(str.isdecimal, map(str.strip, raw)))))
+```
+
+Map yields trimmed strings, filter keeps those for which the method returns true, and the last map converts the selected strings to integers. A zero is still valid under this fixture's policy. Filtering converted integers with `filter(None, ...)` would instead remove zero because its truth value is false. Consuming the final iterator to inspect it also advances upstream iterators. The second list is empty because the first list used all its values. Make a list once if two callers need to inspect a small result, or rebuild the pipeline for each run when the data source can be read again.
+
+## Materialize a result only when the caller needs it
 
 1. **Reusing a map or filter object.** The first use consumes it. Store the results in a list if you need them twice.
 2. **Expecting map to run immediately.** The function runs only when a value is requested. A call to `map` alone does nothing.
@@ -127,14 +144,14 @@ The first `print` call inside the `map` is not executed until `list(calls)` runs
 4. **Forgetting that map stops at the shortest iterable.** Extra items in a longer iterable are ignored.
 5. **Using a lambda with statements inside.** The function passed to `map` or `filter` must be a callable. A lambda holds one expression, so use a named `def` for longer logic.
 
-## Exam focus
+## Trace lazy map and filter objects for the exam
 
 - Predict the output of `list(map(...))` and `list(filter(...))`, and recognise when the result is empty because the iterator is used up.
 - Explain that `map()` and `filter()` return iterators in Python 3, and state what that means for when the function runs.
 - Trace a `map` over two iterables and say where it stops.
 - Recognise the equivalence between `filter()` and a comprehension with an `if` clause.
 
-## Summary
+## Review the lazy map and filter objects contract
 
 - `map(function, iterable)` returns an iterator that applies the function to each item when values are requested.
 - `filter(function, iterable)` returns an iterator of the items for which the function is true.

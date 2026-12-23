@@ -10,19 +10,19 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/errors.html
     title: "Errors and Exceptions (Python tutorial)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Syntax errors, also known as parsing errors", "Errors detected during execution"]
   - url: https://docs.python.org/3/library/pdb.html
     title: "The Python Debugger (pdb) (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["The typical usage to break into the debugger is to insert", "continue running without the debugger using the continue command"]
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Changed in version 3.7"]
   - url: https://pythoninstitute.org/pcap-exam-syllabus
     title: "PCAP-31-04 exam syllabus (Python Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Debug Python programs and identify the causes of defects"]
 review:
   expert: { by: "", date: "" }
@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A successful run can still produce the wrong total
 
 A finance script prints a unit price for each line of an invoice. After a change to the import step, the script stops with a long message in the console, and the change window is at 18:00. The developer reads the message and sees a `ZeroDivisionError` at the line that divides the total by the quantity. The fix is simple once the cause is known, but the second problem is harder. A total for a different invoice is wrong, and the script gives no error at all. A reviewer asks the developer to name the kind of defect in each case, to explain how the traceback points to the cause, and to show the debugger session that found the wrong value. This lesson covers those three skills.
 
-## What you need to know
+## Defect types, tracebacks, and inspected state
 
 ### Three kinds of defect
 
@@ -56,7 +56,7 @@ A **trace** shows the order in which the program ran. The simplest form is a `pr
 
 The `pdb` reference says that the typical way to break into the debugger is to insert `breakpoint()` or `import pdb; pdb.set_trace()` at the location, and then run the program. At the `(Pdb)` prompt you can print the value of a name with `p`, step through the code, and resume normal execution with `continue`.
 
-## How it works in practice
+## Reproduce a narrow defect with known inputs
 
 The first program contains a runtime error. The traceback below is trimmed, and the column markers are left out.
 
@@ -139,7 +139,25 @@ The `p` command prints the value of an expression. The `n` command runs the next
 | Runtime error (exception) | while the program runs | division by zero | the traceback, last line first |
 | Logic error | never raised, result is wrong | slice that skips a value | tests, prints, `breakpoint()` and pdb |
 
-## Common pitfalls
+## Isolate an incorrect total with a minimal test
+
+The [Python errors tutorial](https://docs.python.org/3/tutorial/errors.html#exceptions) displays a stack traceback for an uncaught exception. The [pdb usage reference](https://docs.python.org/3/library/pdb.html#module-pdb) shows starting a script under the debugger and inspecting program state. The local fixture below addresses a logic failure whose faulty version could finish without a traceback.
+
+```python
+def total_minutes(minutes):
+    total = 0
+    for value in minutes:
+        total += value
+    return total
+
+assert total_minutes([8, 4, 3]) == 15
+assert total_minutes([]) == 0
+print(total_minutes([8, 4, 3]))
+```
+
+If the faulty version wrote `total = value` inside the loop, it would return only the final value, 3. Start the script in the debugger with `python3 -m pdb report.py` in a scratch directory. Step into the helper and inspect `value` and `total` around the assignment. The desired intermediate totals are 8, 12, and 15. Compare the first unexpected intermediate value with the expression at that location. Then rerun the two assertions outside the debugger and compare the ordinary program output. The empty fixture checks initialization and a zero-iteration loop; the three-value fixture checks accumulation.
+
+## Check the actual intermediate value before patching
 
 1. **Reading the first line of the traceback.** The first line is only a header. Start at the bottom.
 2. **Fixing the line in the first frame.** The failing line is the last frame. The earlier frames show the call path.
@@ -147,14 +165,14 @@ The `p` command prints the value of an expression. The `n` command runs the next
 4. **Leaving breakpoint() in the code.** It stops the program in production. Remove it after the session.
 5. **Stopping after the fix.** Rerun the relevant tests, because a fix in one place can break another.
 
-## Exam focus
+## Trace defect types, tracebacks, and inspected state for the exam
 
 - Classify a described defect as a syntax error, a runtime error or a logic error.
 - Identify the failing line and the exception type from a traceback.
 - Predict the value that a `p` command or a print call shows at a given point.
 - Explain why a passing run does not prove that the result is correct, and how a test or a check on the value reveals a logic error.
 
-## Summary
+## Review the defect types, tracebacks, and inspected state contract
 
 - Syntax errors stop the program before it runs, runtime errors are exceptions during execution, and logic errors give a wrong result without an exception.
 - Read a traceback from the last line upward: the exception type, the failing line, then the call path.

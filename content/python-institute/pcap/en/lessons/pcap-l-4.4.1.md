@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Without arguments, return the list of names in the current local scope", "If the named attribute does not exist, default is returned if provided", "Return the __dict__ attribute for a module, class, instance"]
   - url: https://docs.python.org/3/reference/datamodel.html
     title: "The Python Language Reference: Data model"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["The tuple of classes that are considered when looking for base classes", "Every object has an identity, a type and a value"]
 review:
   expert: { by: "", date: "" }
@@ -22,13 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A support report must inspect a plugin object's interface
 
 A support engineer receives a crash report from a plugin system. The plugin loader gets an object from a third-party module, and the code calls `obj.export()`. For some plugins, the call fails with `AttributeError`. The engineer must find out, at run time, which attributes each object has and what type it is, without reading the source of every plugin.
 
 Python provides built-in functions that examine an object while the program runs. This is called introspection. This lesson covers the common built-ins from the objective, what each one returns, and how to use them to answer the engineer's questions.
 
-## What you need to know
+## Introspection tools and safe attribute checks
 
 ### Introspection in general
 
@@ -56,7 +56,7 @@ The `hasattr()` function returns whether a name exists on the object. The built-
 
 The `isinstance()` function checks the type of an object and also accepts subclasses. The `type()` function returns the type of an object. The built-in functions reference recommends `isinstance()` for testing the type, because it takes subclasses into account.
 
-## How it works in practice
+## List available names and retrieve a particular value
 
 The following example reproduces the support engineer's question. It inspects a plugin object before the call that failed.
 
@@ -123,7 +123,30 @@ The procedure avoids guessing. A plugin that stores its export method under a di
 
 Introspection can also explain surprising results. If `getattr(obj, "path")` returns a value that is not in `vars(obj)`, the value comes from the class or from a base class. The `dir()` list confirms that the name is reachable through the object.
 
-## Common pitfalls
+## Inspect optional metadata before invoking any method
+
+The [built-in getattr reference](https://docs.python.org/3/library/functions.html#getattr) describes a default when an attribute does not exist. The [callable reference](https://docs.python.org/3/library/functions.html#callable) distinguishes from merely having a name. The adaptation probes two in-memory report objects rather than a deployed plugin.
+
+```python
+class Report:
+    label = "nightly"
+
+    def publish(self):
+        return "queued"
+
+r = Report()
+assert "publish" in dir(r)
+assert "label" not in vars(r)
+assert getattr(r, "label", None) == "nightly"
+assert getattr(r, "state", "unknown") == "unknown"
+assert callable(getattr(r, "publish", None))
+assert not callable(getattr(r, "label", None))
+print(getattr(r, "state", "unknown"))
+```
+
+The class label can be found through the instance even though `vars(r)` shows only its instance dictionary. A callable attribute can still reject the caller's arguments, so the callable check is an initial capability check rather than a verification of the full interface. Inspect the class contract before invoking it. In more complex objects, looking up an attribute can execute a property or customized lookup code. Use these examples for ordinary attributes and avoid treating introspection as side-effect-free on every object.
+
+## Distinguish attribute existence, value, and callability
 
 - **Using `vars()` to find methods.** Methods live on the class, so they do not appear in `vars(instance)`. Use `dir()` for the full list.
 - **Passing a non-string to `getattr()`.** The name must be a string. `getattr(obj, obj.path)` is a mistake unless the value is a string name.
@@ -131,14 +154,14 @@ Introspection can also explain surprising results. If `getattr(obj, "path")` ret
 - **Using `type(obj) == cls` for a type check.** This ignores subclasses. `isinstance()` returns `True` for subclass instances as well.
 - **Expecting introspection to change the object.** These built-ins only read. Assignment through `setattr()` is a separate operation.
 
-## Exam focus
+## Trace introspection tools and safe attribute checks for the exam
 
 - Choose the built-in that answers a question about names, values, instance attributes or types.
 - Predict the output of `dir()`, `vars()`, `getattr()` and `hasattr()` for a short class.
 - Explain why a method appears in `dir()` but not in `vars()` of an instance.
 - Use `getattr()` with a default to avoid an `AttributeError`.
 
-## Summary
+## Review the introspection tools and safe attribute checks contract
 
 - Introspection reads information about objects while the program runs.
 - `dir()` lists the names reachable through an object, including class attributes and methods.

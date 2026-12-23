@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "The Python Tutorial: More Control Flow Tools"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["The default value is evaluated only once", "This makes a difference when the default is a mutable object such as a list, dictionary, or instances of most classes", "Keyword-Only Arguments"]
   - url: https://docs.python.org/3/library/dataclasses.html
     title: "dataclasses: Data Classes"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Python stores default member variable values in class attributes", "Mutable default values"]
 review:
   expert: { by: "", date: "" }
@@ -22,13 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## Two constructor calls accidentally share configuration
 
 A hotel booking system creates `Booking` objects. The constructor accepts a guest name, a room number and an optional list of extra services, such as breakfast or parking. A developer writes `def __init__(self, guest, room, extras=[]):`. In a test, the first booking adds breakfast. The second booking, for a different guest, shows breakfast too, even though nobody asked for it. A reviewer says that the default list is shared by every booking that uses the default.
 
 Python offers several ways to write flexible constructors. Some of them are safe, and one of them causes exactly this bug. This lesson covers default arguments, keyword and keyword-only parameters, and the safe pattern for a default that must be a list or a dictionary.
 
-## What you need to know
+## Defaults, validation, and flexible signatures
 
 ### Default argument values
 
@@ -59,7 +59,7 @@ Keyword-only parameters make a constructor easier to read. The call `Booking("An
 
 A flexible constructor should also be safe. Check the values that a caller can get wrong, such as a room number that must be positive. Raise an exception with a clear message instead of storing an invalid value. Combining defaults with checks makes the object valid from the moment it exists.
 
-## How it works in practice
+## Validate constructor arguments before storing state
 
 The next example shows the bug and the fix side by side. The buggy class uses a mutable default. The fixed class uses `None` and a keyword-only parameter.
 
@@ -139,7 +139,32 @@ For example, a room number might have no default, because a booking without a ro
 
 The order of the work in the body also matters. Check the required values first, then build the mutable objects. This way an invalid call does not create half-built state that a later line must clean up.
 
-## Common pitfalls
+## Compare an omitted queue with a caller-provided queue
+
+The [default arguments example](https://docs.python.org/3/tutorial/controlflow.html#default-argument-values) uses `None` as a sentinel for a fresh list. Adapt the documented default pattern to an initializer whose callers supply a named size limit and optional initial jobs.
+
+```python
+class Queue:
+    def __init__(self, *, limit, jobs=None):
+        if limit < 1:
+            raise ValueError("limit must be positive")
+        self.limit = limit
+        self.jobs = [] if jobs is None else list(jobs)
+
+one = Queue(limit=4)
+empty_seed = []
+two = Queue(limit=4, jobs=empty_seed)
+one.jobs.append("scan")
+two.jobs.append("load")
+assert one.jobs == ["scan"]
+assert empty_seed == []
+assert two.jobs == ["load"]
+print(one.jobs, two.jobs)
+```
+
+The star makes the options keyword-only, so callers must say which value sets the limit. Saving a fresh top-level list for caller input is an explicit ownership decision. A team that instead intends a shared queue would use a different design and a different test. Here each caller can start with an empty list without accidental cross-instance writes. Exercise an invalid size and confirm that initialization raises before exposing an accepted configuration. Also test a call with a nonempty seed so the copy preserves the starting items.
+
+## Use a fresh collection when no caller list is provided
 
 - **Using a mutable literal as a default.** The default object is shared by every call that omits the argument. Use `None` and create the object in the body.
 - **Testing the sentinel with `if not extras`.** An empty list passed by the caller is also falsy, so it would be replaced. Use `is None`.
@@ -147,14 +172,14 @@ The order of the work in the body also matters. Check the required values first,
 - **Assuming keyword-only means optional.** A keyword-only parameter can still be required when it has no default.
 - **Forgetting the error check.** A flexible constructor that accepts any value can create invalid objects. Check values early.
 
-## Exam focus
+## Trace defaults, validation, and flexible signatures for the exam
 
 - Explain why a mutable default is shared across calls, and predict the result of a short sequence of calls.
 - Rewrite a constructor with a mutable default using `None` as the sentinel.
 - Read a header with `*` and decide which arguments must be passed by name.
 - Predict whether two objects share a list after a constructor call.
 
-## Summary
+## Review the defaults, validation, and flexible signatures contract
 
 - A default argument value is evaluated once, when the function is defined.
 - A mutable default is shared by every call that uses it.

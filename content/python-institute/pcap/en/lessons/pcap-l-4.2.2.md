@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "The Python Tutorial: Classes"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Python Scopes and Namespaces", "is textually replaced with", "Name mangling is helpful for letting subclasses override methods without breaking intraclass method calls"]
   - url: https://docs.python.org/3/reference/expressions.html
     title: "The Python Language Reference: Expressions"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Private name mangling", "private names are transformed to a longer form"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["namespace", "Namespaces are implemented as dictionaries"]
 review:
   expert: { by: "", date: "" }
@@ -26,13 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A subclass uses the same internal label
 
 A payments team has an `Account` class with a balance. A developer adds a `Savings` subclass for interest accounts. The subclass also needs an internal field named `balance` for a monthly snapshot. The developer writes `self.balance = ...` in the subclass constructor, and the base class deposit method starts to report wrong totals. Both classes write to the same attribute, and nobody meant for that to happen.
 
 A code reviewer suggests a double-underscore name for the internal value. The reviewer also asks the developer to explain which namespace each name lives in. This lesson covers both questions: how Python organises names, and what name mangling does to double-underscore names inside a class.
 
-## What you need to know
+## Class namespaces and name mangling
 
 ### Namespaces
 
@@ -56,7 +56,7 @@ The tutorial also explains the purpose. Name mangling helps subclasses override 
 
 Mangling is not access control. The mangled name is stored as a normal attribute, so anyone who knows the transformed name can still read it. The tutorial also states that private instance variables that cannot be accessed from outside an object do not exist in Python. A double underscore only changes the name that is stored.
 
-## How it works in practice
+## Inspect the class-prefixed fields of a derived object
 
 The example below follows the payments case. The base class and the subclass each use a double-underscore name, and each name is stored under its own class.
 
@@ -129,7 +129,37 @@ The rule has three conditions. The identifier must begin with at least two under
 
 A common exam trap uses a class whose name starts with underscores. The tutorial says the class name has its leading underscores stripped. So a class named `__Ledger` produces names such as `_Ledger__total`, not `___Ledger__total`.
 
-## Common pitfalls
+## Keep similarly named fields distinct through inheritance
+
+The [private variables tutorial](https://docs.python.org/3/tutorial/classes.html#private-variables) shows a double-leading-underscore name that is rewritten with the containing class's name to prevent accidental clashes in subclasses. Test that rule with internally stored labels in a checkout report.
+
+```python
+class BaseRecord:
+    def __init__(self):
+        self.__label = "base"
+
+    def base_label(self):
+        return self.__label
+
+class CheckedRecord(BaseRecord):
+    def __init__(self):
+        super().__init__()
+        self.__label = "checked"
+
+    def checked_label(self):
+        return self.__label
+
+record = CheckedRecord()
+assert record.base_label() == "base"
+assert record.checked_label() == "checked"
+assert "_BaseRecord__label" in vars(record)
+assert "_CheckedRecord__label" in vars(record)
+print(record.base_label(), record.checked_label())
+```
+
+The constructor stores two attributes on one object. Both start as `__label` in the respective class bodies, but their rewritten keys differ. The two public methods return their respective labels. Direct access to the rewritten keys is possible. The rewrite protects against accidental name collisions, so a client should use a public method to get the intended value. Test both views of the subclass instance, because a test of the subclass label alone could miss a collision with inherited behavior.
+
+## Use public access methods to verify internal state
 
 - **Treating mangling as security.** The stored name is still visible through `vars(obj)` and through the mangled name. Use mangling to avoid clashes, not to protect data.
 - **Expecting `obj.__name` to work from outside.** Outside the class, the name is not mangled, so `acc.__balance` raises an `AttributeError`. Use the mangled name only when you must, such as in tests.
@@ -137,14 +167,14 @@ A common exam trap uses a class whose name starts with underscores. The tutorial
 - **Reusing a plain name in a subclass.** A subclass that writes `self.balance` replaces the base method if the names match. Double underscores avoid that collision.
 - **Forgetting the class name in the mangled form.** When a class name has leading underscores, Python strips them before adding the prefix. Check the exact form before you write code that reads it.
 
-## Exam focus
+## Trace class namespaces and name mangling for the exam
 
 - Identify where a name is stored, in the class namespace or the instance namespace, from the code.
 - Convert a double-underscore name to its mangled form for a given class.
 - Predict whether a double-underscore attribute can be read from outside the class.
 - Explain that name mangling prevents accidental name clashes, not deliberate access.
 
-## Summary
+## Review the class namespaces and name mangling contract
 
 - Names live in namespaces, and most namespaces are dictionaries.
 - Class attributes live in the class namespace, and instance attributes live in each object.

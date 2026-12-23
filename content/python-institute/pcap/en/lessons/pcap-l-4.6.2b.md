@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/dataclasses.html
     title: "dataclasses: Data Classes"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["This function is a decorator that is used to add generated special methods to classes", "When defined on the class, it will be called by the generated", "defined with frozen=True", "Default factory functions"]
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "The Python Tutorial: More Control Flow Tools"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["The default value is evaluated only once", "Keyword-Only Arguments"]
 review:
   expert: { by: "", date: "" }
@@ -22,13 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## Data-class records need independent defaults
 
 A logistics team writes many small classes that only hold data: a shipment, a route stop and a customs item. Each class needs a constructor, a readable text form and equality by value. The developer writes all of this by hand for each class, and the copies disagree. One class forgets to compare a field, and two shipments with the same content are treated as different. A second class uses a list default and has the shared-list bug from the earlier example. The team lead asks for a standard way to write data classes that avoids these mistakes.
 
 The `dataclasses` module generates the initialization and the comparison methods from field declarations. It also offers `default_factory` for mutable defaults, `__post_init__` for checks after initialization, and frozen instances for values that must not change. This lesson covers those features.
 
-## What you need to know
+## Data-class generation, factories, and post-init checks
 
 ### The dataclass decorator
 
@@ -54,7 +54,7 @@ A dataclass declared with `frozen=True` prevents changes to its fields after cre
 
 The `kw_only` option, and the bare `*` marker in a function header, make parameters keyword-only. The tutorial describes the same idea for ordinary functions. Keyword-only fields make a long constructor easier to read at the call site.
 
-## How it works in practice
+## Run generated initialization and custom validation
 
 The next example rebuilds the logistics classes with a dataclass. It uses a default factory for the list of scans, a post-init check for the dates, and a frozen class for the stop.
 
@@ -137,7 +137,97 @@ The two designs can be combined. A dataclass can hold the data, and a separate c
 
 The checks in `__post_init__` should stay small. They protect the object's invariants, such as an end date that is not before a start date. Long business rules belong in a function or a service, where they can be tested without creating every object.
 
-## Common pitfalls
+## Verify separate default lists and post-init validation
+
+The [dataclasses reference](https://docs.python.org/3/library/dataclasses.html#default-factory-functions) demonstrates `field(default_factory=list)` for a new list per instance. The same reference describes [post-init processing](https://docs.python.org/3/library/dataclasses.html#post-init-processing). The adaptation uses a sample work-order record.
+
+```python
+from dataclasses import dataclass, field
+
+@dataclass
+class WorkOrder:
+    number: int
+    notes: list[str] = field(default_factory=list)
+
+    def __post_init__(self):
+        if self.number < 1:
+            raise ValueError("positive number required")
+
+first = WorkOrder(1)
+second = WorkOrder(2)
+first.notes.append("checked")
+assert second.notes == []
+try:
+    WorkOrder(0)
+except ValueError:
+    print(first.notes, second.notes)
+else:
+    raise AssertionError("invalid number was accepted")
+```
+
+The generated initializer invokes the factory when no notes value is supplied. Each instance therefore receives its own empty list. The generated initializer calls `__post_init__()` after it assigns the fields, so the validation can read `number`. The annotations describe intended types, but this code has not added explicit runtime checks for every possible input type. For example, a string passed for number would fail in the comparison itself. Test the validation boundary you promise to callers, along with two independent defaults. If the class supplies its own initializer, verify whether it also invokes the post-init method because a generated call is no longer available.
+
+```oca-walkthrough
+{
+  "id": "pcap-l-4-6-2b-flow",
+  "platform": "Python object model",
+  "mode": "flow",
+  "title": "Follow generated data-class initialization",
+  "caption": "Illustrative trace of the runnable CPython example.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Run the field factory"
+    },
+    {
+      "id": "step1",
+      "label": "Assign the record fields"
+    },
+    {
+      "id": "step2",
+      "label": "Call post-init validation"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Run the field factory",
+      "note": "An omitted notes argument invokes list to create a fresh object.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Assign the record fields",
+      "note": "The generated initializer stores the supplied number and notes list.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Call post-init validation",
+      "note": "Post-init accepts positive numbers and raises for zero in this fixture.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Test mutable defaults and invalid constructor values
 
 - **Writing a list default without `default_factory`.** The dataclass rejects a mutable default such as `scans: list = []` with an error. Use `field(default_factory=list)`.
 - **Putting a check in `__init__` of a dataclass.** The generated `__init__` replaces it. Use `__post_init__` for checks that run after the fields are set.
@@ -145,14 +235,14 @@ The checks in `__post_init__` should stay small. They protect the object's invar
 - **Forgetting that the decorator adds methods.** Do not write a `__eq__` or `__repr__` by hand unless the generated version is not suitable.
 - **Assuming a frozen class is always unhashable.** With `eq=True` and `frozen=True`, the decorator generates a hash. Setting `eq=False` leaves `__hash__` alone, so the result depends on the options chosen.
 
-## Exam focus
+## Trace data-class generation, factories, and post-init checks for the exam
 
 - Predict the constructor signature that a dataclass generates from its fields and defaults.
 - Explain why a mutable default needs `default_factory` in a dataclass.
 - Identify the purpose of `__post_init__` and when it runs.
 - Predict the result of assigning to a field of a frozen dataclass.
 
-## Summary
+## Review the data-class generation, factories, and post-init checks contract
 
 - The dataclass decorator generates the constructor and comparison methods from annotated fields.
 - `field(default_factory=...)` gives each object its own mutable default.

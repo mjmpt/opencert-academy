@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/howto/unicode.html
     title: "Unicode HOWTO (Python Documentation)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["code point"]
   - url: https://docs.python.org/3/library/functions.html#ord
     title: "Built-in Functions: ord (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Unicode code point of that character"]
   - url: https://docs.python.org/3/library/stdtypes.html#str.encode
     title: "str.encode (Python Library Reference)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Return the string encoded to bytes"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A label has different lengths before and after encoding
 
 A customer export arrives as a file. A support analyst opens it in a text editor and sees a name, "Zoë", spelled correctly. The import job reads the same file and writes "ZoÃ«" to the database. A second job counts the characters in a product name and gets 6 for a name that a person counts as 5. The root cause in both cases is the same: the team mixed up characters, code points and bytes. This lesson explains the three levels, the functions that move between them, and the usual sources of errors.
 
-## What you need to know
+## Code points, encodings, and byte sequences
 
 ### Characters are code points
 
@@ -71,7 +71,7 @@ Some visible characters are built from two or more code points. The letter `é` 
 | Code point | `int` from `ord()` | `233` | checking or sorting by number |
 | Byte | `bytes` after `encode()` | `b'\xc3\xa9'` | files, network, storage |
 
-## How it works in practice
+## Trace text through the file boundary
 
 The first example prints code points and byte counts for a short word.
 
@@ -125,7 +125,87 @@ print(precomposed == combined)           # False
 
 Both strings are shown as `é` on most screens. A program that compares user input with stored names must normalize both sides first, for example with `unicodedata.normalize("NFC", text)`.
 
-## Common pitfalls
+## Send a label through a UTF-8 byte limit
+
+The [Unicode HOWTO](https://docs.python.org/3/howto/unicode.html#the-string-type) takes a Python string, encodes it to UTF-8 bytes, and then decodes it back. The demonstration below adapts that pattern to an export field whose training fixture allows five bytes, excluding any record separator.
+
+```python
+label = "Café"
+payload = label.encode("utf-8")
+assert len(label) == 4
+assert len(payload) == 5
+assert payload.decode("utf-8") == label
+assert ord(label[3]) == 233
+print(len(label), len(payload))
+```
+
+The procedure prints `4 5`. The string index 3 identifies the code point for the last character, while the same code point takes up two bytes in the encoded payload. Checking a protocol byte limit using `len(label)` would test a different quantity. For example, another fixture could encode five visible letters into more than five bytes, and a byte-based contract would reject or reroute it.
+
+Try a file that discards the last byte of this payload. The remaining bytes end with an incomplete encoded character, so decoding with the default strict error behavior raises `UnicodeDecodeError`. A limit policy that silently slices arbitrary bytes could therefore corrupt valid text. Validate the fully encoded field against the limit, and use the protocol's documented encoding for reading and writing.
+
+The visually equivalent string `"Café"` uses a base letter followed by a combining mark. It has a different code-point sequence, which produces a different byte length. If the product requires normalized identifiers, define the normalization rule before calculating the limit. A limit on transmitted bytes, a limit on code points, and a display-width limit are separate requirements even when an ASCII fixture gives the same answer for all three.
+
+```oca-walkthrough
+{
+  "id": "pcap-l-3-1-1-flow",
+  "mode": "flow",
+  "platform": "Python language and tools",
+  "title": "Distinguish four Unicode code points from five UTF-8 bytes",
+  "caption": "Illustrative trace of the runnable CPython example.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "event0",
+      "label": "Count the string"
+    },
+    {
+      "id": "event1",
+      "label": "Encode to UTF-8"
+    },
+    {
+      "id": "event2",
+      "label": "Decode the payload"
+    }
+  ],
+  "edges": [
+    {
+      "from": "event0",
+      "to": "event1",
+      "label": "next"
+    },
+    {
+      "from": "event1",
+      "to": "event2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Count the string",
+      "note": "The label Café contains four code points.",
+      "activeNodes": [
+        "event0"
+      ]
+    },
+    {
+      "label": "Encode to UTF-8",
+      "note": "The final code point uses two bytes, giving five bytes in the fixture.",
+      "activeNodes": [
+        "event1"
+      ]
+    },
+    {
+      "label": "Decode the payload",
+      "note": "Decoding with UTF-8 recovers the original string and code-point count.",
+      "activeNodes": [
+        "event2"
+      ]
+    }
+  ]
+}
+```
+
+## Avoid mixing byte offsets with string positions
 
 - **Assuming `len()` returns the screen width.** It counts code points. Wide characters and combining marks can make the visible width differ.
 - **Leaving out the encoding.** Calling `open()` without an encoding uses the platform default, which can differ between machines.
@@ -133,7 +213,7 @@ Both strings are shown as `é` on most screens. A program that compares user inp
 - **Confusing `bytes` and `str`.** Mixing them raises `TypeError`, so convert explicitly with `encode()` or `decode()`.
 - **Comparing strings that differ only in normalization.** Normalize before comparing names or search terms.
 
-## Exam focus
+## Distinguish text from bytes for the exam
 
 - Explain that a Python `str` is a sequence of Unicode code points, and that `ord()` and `chr()` convert between a character and its code point.
 - Predict the output of `len()` for a string with accented characters or combining marks.
@@ -141,7 +221,7 @@ Both strings are shown as `é` on most screens. A program that compares user inp
 - Identify the cause of mojibake, and the error raised when an encoding cannot represent a character.
 - Recognize that visually identical strings can have different code points.
 
-## Summary
+## Check the encoding and what the receiver measures
 
 - A `str` is a sequence of Unicode code points. `ord()` gives the code point, and `chr()` gives the character.
 - `encode()` turns a `str` into `bytes` with a named encoding, and `decode()` turns it back.
