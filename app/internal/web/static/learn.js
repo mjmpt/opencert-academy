@@ -680,10 +680,23 @@
         var uin = (stdinText || "").split("\n"), uout = [];
         uin.forEach(function (x, xi) { if (xi === 0 || x !== uin[xi - 1]) uout.push(x); });
         out = uout.join("\n");
-      } else if (cmd === "systemctl" && spec.commands && spec.commands.systemctl) {
-        out = spec.commands.systemctl;
-      } else if (cmd === "journalctl" && spec.commands && spec.commands.journalctl) {
-        out = spec.commands.journalctl;
+      } else if (spec.commands) {
+        var fullLine = [cmd].concat(args).join(" ").trim();
+        var bestKey = "";
+        Object.keys(spec.commands).forEach(function (k) {
+          if (fullLine === k || fullLine.indexOf(k + " ") === 0 || cmd === k) {
+            if (k.length > bestKey.length) bestKey = k;
+          }
+        });
+        if (bestKey) {
+          out = spec.commands[bestKey];
+        } else if (spec.scripts && Object.prototype.hasOwnProperty.call(spec.scripts, cmd)) {
+          var sc2 = spec.scripts[cmd];
+          out = sc2.stdout || "";
+          err = sc2.stderr || "";
+        } else {
+          err = "bash: " + cmd + ": command not found";
+        }
       } else if (spec.scripts && Object.prototype.hasOwnProperty.call(spec.scripts, cmd)) {
         var sc = spec.scripts[cmd];
         out = sc.stdout || "";
@@ -836,78 +849,274 @@
     syncTasks();
   };
 
-  // ---------- 3. Browser Code Validator & Mini Python Evaluator ----------
+  // ---------- 3. Dark Line-Numbered Browser Code IDE & Pure-JS Python 3 Evaluator ----------
+  var splitTopLevel = function (s, sep) {
+    var out = [], cur = "", depth = 0, q = "";
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i];
+      if (q) {
+        cur += c;
+        if (c === q && s[i - 1] !== "\\") q = "";
+      } else if (c === "'" || c === '"') {
+        q = c;
+        cur += c;
+      } else if (c === "(" || c === "[" || c === "{") {
+        depth++;
+        cur += c;
+      } else if (c === ")" || c === "]" || c === "}") {
+        depth = Math.max(0, depth - 1);
+        cur += c;
+      } else if (depth === 0 && c === sep) {
+        out.push(cur);
+        cur = "";
+      } else {
+        cur += c;
+      }
+    }
+    if (cur.length || out.length) out.push(cur);
+    return out;
+  };
+
+  var formatPyVal = function (v) {
+    if (v === true) return "True";
+    if (v === false) return "False";
+    if (v === null) return "None";
+    if (Array.isArray(v)) return "[" + v.map(function (x) { return typeof x === "string" ? ("'" + x + "'") : formatPyVal(x); }).join(", ") + "]";
+    if (typeof v === "object") {
+      return "{" + Object.keys(v).map(function (k) {
+        var val = v[k];
+        return "'" + k + "': " + (typeof val === "string" ? ("'" + val + "'") : formatPyVal(val));
+      }).join(", ") + "}";
+    }
+    return String(v);
+  };
+
   var runMiniPython = function (code) {
-    var lines = code.replace(/\r\n/g, "\n").split("\n");
+    var rawLines = code.replace(/\r\n/g, "\n").split("\n");
     var env = {};
     var out = [];
     var err = null;
+    var steps = 0;
+
+    // Phase 1: CPython-style whole-file lexical & syntax pre-check (before line 1 executes)
+    try {
+      for (var ci = 0; ci < rawLines.length; ci++) {
+        var cl = rawLines[ci].trim();
+        var cln = ci + 1;
+        if (!cl || cl[0] === "#") continue;
+        if (/\$/.test(cl) && !/["'][^"']*\$[^"']*["']/.test(cl)) {
+          throw { line: cln, src: rawLines[ci], kind: "SyntaxError", msg: "invalid syntax (stray lexical character '$')" };
+        }
+        var stripped = cl.replace(/"[^"]*"|'[^']*'/g, "''");
+        if ((stripped.match(/\(/g) || []).length !== (stripped.match(/\)/g) || []).length) {
+          throw { line: cln, src: rawLines[ci], kind: "SyntaxError", msg: "'(' was never closed" };
+        }
+        if ((stripped.match(/\[/g) || []).length !== (stripped.match(/\]/g) || []).length) {
+          throw { line: cln, src: rawLines[ci], kind: "SyntaxError", msg: "'[' was never closed" };
+        }
+        if (/^(if|elif|else|for|while|def)\b/.test(stripped) && !/:(\s*#.*)?$/.test(stripped)) {
+          throw { line: cln, src: rawLines[ci], kind: "SyntaxError", msg: "expected ':'" };
+        }
+      }
+    } catch (e) {
+      return { output: "", error: e };
+    }
 
     var evalExpr = function (expr, lineNo) {
       var s = expr.trim();
       if (!s) return "";
-      if (/^["'].*["']$/.test(s) && s[0] === s[s.length - 1]) return s.slice(1, -1);
+      if ((s[0] === '"' && s[s.length - 1] === '"') || (s[0] === "'" && s[s.length - 1] === "'")) {
+        if (splitTopLevel(s, "+").length === 1) return s.slice(1, -1);
+      }
       if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
       if (s === "True") return true;
       if (s === "False") return false;
       if (s === "None") return null;
-      if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)) {
-        if (Object.prototype.hasOwnProperty.call(env, s)) return env[s];
-        throw { line: lineNo, kind: "NameError", msg: "name '" + s + "' is not defined" };
+      if (s[0] === "[" && s[s.length - 1] === "]") {
+        var innerL = s.slice(1, -1).trim();
+        if (!innerL) return [];
+        return splitTopLevel(innerL, ",").map(function (it) { return evalExpr(it, lineNo); });
       }
-      var m = s.match(/^(.+?)\s*(\/\/|[+\-*/%])\s*(.+)$/);
-      if (m) {
-        var a = evalExpr(m[1], lineNo);
-        var op = m[2];
-        var b = evalExpr(m[3], lineNo);
+      if (s[0] === "{" && s[s.length - 1] === "}") {
+        var innerD = s.slice(1, -1).trim();
+        var obj = {};
+        if (!innerD) return obj;
+        splitTopLevel(innerD, ",").forEach(function (pair) {
+          var kv = splitTopLevel(pair, ":");
+          if (kv.length === 2) obj[String(evalExpr(kv[0], lineNo))] = evalExpr(kv[1], lineNo);
+        });
+        return obj;
+      }
+      // Comparisons (==, !=, >=, <=, >, <)
+      var cm = s.match(/^(.+?)\s*(==|!=|>=|<=|>|<)\s*(.+)$/);
+      if (cm && !/^["']/.test(s)) {
+        var ca = evalExpr(cm[1], lineNo), cb = evalExpr(cm[3], lineNo);
+        if (cm[2] === "==") return ca === cb;
+        if (cm[2] === "!=") return ca !== cb;
+        if (cm[2] === ">=") return ca >= cb;
+        if (cm[2] === "<=") return ca <= cb;
+        if (cm[2] === ">") return ca > cb;
+        if (cm[2] === "<") return ca < cb;
+      }
+      // Binary ops (+, -, *, /, //, %, **)
+      var bm = s.match(/^(.+?)\s*(\/\/|\*\*|[+\-*/%])\s*(.+)$/);
+      if (bm) {
+        var a = evalExpr(bm[1], lineNo);
+        var op = bm[2];
+        var b = evalExpr(bm[3], lineNo);
         if (op === "+") {
           if (typeof a === "string" && typeof b === "string") return a + b;
           if (typeof a === "number" && typeof b === "number") return a + b;
-          throw { line: lineNo, kind: "TypeError", msg: "can only concatenate str (not \"int\") to str" };
+          if (Array.isArray(a) && Array.isArray(b)) return a.concat(b);
+          throw { line: lineNo, src: rawLines[lineNo - 1], kind: "TypeError", msg: "can only concatenate " + typeof a + " (not \"" + typeof b + "\") to " + typeof a };
         }
+        if (op === "*" && typeof a === "string" && typeof b === "number") return a.repeat(Math.max(0, b));
         if (typeof a !== "number" || typeof b !== "number") {
-          throw { line: lineNo, kind: "TypeError", msg: "unsupported operand type(s) for " + op };
+          throw { line: lineNo, src: rawLines[lineNo - 1], kind: "TypeError", msg: "unsupported operand type(s) for " + op };
         }
         if ((op === "/" || op === "//" || op === "%") && b === 0) {
-          throw { line: lineNo, kind: "ZeroDivisionError", msg: "division by zero" };
+          throw { line: lineNo, src: rawLines[lineNo - 1], kind: "ZeroDivisionError", msg: "division by zero" };
         }
         if (op === "-") return a - b;
         if (op === "*") return a * b;
         if (op === "/") return a / b;
         if (op === "//") return Math.floor(a / b);
         if (op === "%") return a % b;
+        if (op === "**") return Math.pow(a, b);
       }
-      var intCall = s.match(/^int\((.+)\)$/);
-      if (intCall) {
-        var iv = evalExpr(intCall[1], lineNo);
-        var num = parseInt(String(iv), 10);
-        if (isNaN(num)) throw { line: lineNo, kind: "ValueError", msg: "invalid literal for int(): '" + iv + "'" };
-        return num;
+      // Subscript lookup: obj[key]
+      var idxM = s.match(/^([A-Za-z_][A-Za-z0-9_]*)\[(.+)\]$/);
+      if (idxM) {
+        var target = evalExpr(idxM[1], lineNo);
+        var key = evalExpr(idxM[2], lineNo);
+        if (Array.isArray(target)) {
+          var ki = key < 0 ? target.length + key : key;
+          if (ki < 0 || ki >= target.length) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "IndexError", msg: "list index out of range" };
+          return target[ki];
+        }
+        if (target && typeof target === "object") {
+          if (!Object.prototype.hasOwnProperty.call(target, String(key))) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "KeyError", msg: "'" + key + "'" };
+          return target[String(key)];
+        }
       }
-      var strCall = s.match(/^str\((.+)\)$/);
-      if (strCall) return String(evalExpr(strCall[1], lineNo));
-      throw { line: lineNo, kind: "SyntaxError", msg: "invalid syntax: " + s };
+      // Built-in calls
+      var callM = s.match(/^([A-Za-z_][A-Za-z0-9_]*)\((.*)\)$/);
+      if (callM) {
+        var fn = callM[1];
+        var fargs = callM[2].trim() ? splitTopLevel(callM[2], ",").map(function (x) { return evalExpr(x, lineNo); }) : [];
+        if (fn === "int") {
+          var iv = parseInt(String(fargs[0]), 10);
+          if (isNaN(iv)) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "ValueError", msg: "invalid literal for int(): '" + fargs[0] + "'" };
+          return iv;
+        }
+        if (fn === "float") return parseFloat(String(fargs[0]));
+        if (fn === "str") return formatPyVal(fargs[0]);
+        if (fn === "abs") return Math.abs(Number(fargs[0]));
+        if (fn === "len") {
+          var lv = fargs[0];
+          if (typeof lv === "string" || Array.isArray(lv)) return lv.length;
+          if (lv && typeof lv === "object") return Object.keys(lv).length;
+        }
+        if (fn === "sum" && Array.isArray(fargs[0])) return fargs[0].reduce(function (ac, x) { return ac + Number(x); }, 0);
+        if (fn === "min" && Array.isArray(fargs[0])) return Math.min.apply(null, fargs[0]);
+        if (fn === "max" && Array.isArray(fargs[0])) return Math.max.apply(null, fargs[0]);
+        if (fn === "range") {
+          var rStart = fargs.length > 1 ? Number(fargs[0]) : 0;
+          var rEnd = fargs.length > 1 ? Number(fargs[1]) : Number(fargs[0]);
+          var rStep = fargs.length > 2 ? Number(fargs[2]) : 1;
+          var arr = [];
+          for (var rv = rStart; rStep > 0 ? rv < rEnd : rv > rEnd; rv += rStep) {
+            arr.push(rv);
+            if (arr.length > 500) break;
+          }
+          return arr;
+        }
+        if (fn === "type") {
+          var tv = fargs[0];
+          if (typeof tv === "boolean") return "<class 'bool'>";
+          if (typeof tv === "number") return Number.isInteger(tv) ? "<class 'int'>" : "<class 'float'>";
+          if (typeof tv === "string") return "<class 'str'>";
+          if (Array.isArray(tv)) return "<class 'list'>";
+          return "<class 'dict'>";
+        }
+      }
+      if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)) {
+        if (Object.prototype.hasOwnProperty.call(env, s)) return env[s];
+        throw { line: lineNo, src: rawLines[lineNo - 1], kind: "NameError", msg: "name '" + s + "' is not defined" };
+      }
+      throw { line: lineNo, src: rawLines[lineNo - 1], kind: "SyntaxError", msg: "invalid syntax: " + s };
+    };
+
+    var indentOf = function (s) { return s.length - s.replace(/^[ \t]+/, "").length; };
+
+    var execBlock = function (startIdx, endIdx, baseIndent) {
+      var i = startIdx;
+      while (i < endIdx) {
+        if (++steps > 2000) throw { line: i + 1, src: rawLines[i], kind: "RuntimeError", msg: "loop iteration limit exceeded" };
+        var raw = rawLines[i];
+        var line = raw.trim();
+        var lineNo = i + 1;
+        if (!line || line[0] === "#") { i++; continue; }
+        var ind = indentOf(raw);
+        if (ind < baseIndent) break;
+
+        var forM = line.match(/^for\s+([A-Za-z_][A-Za-z0-9_]*)\s+in\s+(.+):$/);
+        if (forM) {
+          var bodyEnd = i + 1;
+          while (bodyEnd < endIdx && (!rawLines[bodyEnd].trim() || rawLines[bodyEnd].trim()[0] === "#" || indentOf(rawLines[bodyEnd]) > ind)) bodyEnd++;
+          var iterVal = evalExpr(forM[2], lineNo);
+          var seq = Array.isArray(iterVal) ? iterVal : (iterVal && typeof iterVal === "object" ? Object.keys(iterVal) : (typeof iterVal === "string" ? iterVal.split("") : []));
+          for (var si = 0; si < seq.length; si++) {
+            env[forM[1]] = seq[si];
+            execBlock(i + 1, bodyEnd, ind + 1);
+          }
+          i = bodyEnd;
+          continue;
+        }
+        var ifM = line.match(/^if\s+(.+):$/);
+        if (ifM) {
+          var ifEnd = i + 1;
+          while (ifEnd < endIdx && (!rawLines[ifEnd].trim() || rawLines[ifEnd].trim()[0] === "#" || indentOf(rawLines[ifEnd]) > ind)) ifEnd++;
+          var cond = Boolean(evalExpr(ifM[1], lineNo));
+          if (cond) execBlock(i + 1, ifEnd, ind + 1);
+          i = ifEnd;
+          if (i < endIdx && rawLines[i].trim() === "else:" && indentOf(rawLines[i]) === ind) {
+            var elseEnd = i + 1;
+            while (elseEnd < endIdx && (!rawLines[elseEnd].trim() || rawLines[elseEnd].trim()[0] === "#" || indentOf(rawLines[elseEnd]) > ind)) elseEnd++;
+            if (!cond) execBlock(i + 1, elseEnd, ind + 1);
+            i = elseEnd;
+          }
+          continue;
+        }
+        var pm = line.match(/^print\((.*)\)$/);
+        if (pm) {
+          var pargs = pm[1].trim() ? splitTopLevel(pm[1], ",").map(function (x) { return formatPyVal(evalExpr(x, lineNo)); }) : [];
+          out.push(pargs.join(" "));
+          i++;
+          continue;
+        }
+        var augM = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*(\+=|-=|\*=)\s*(.+)$/);
+        if (augM) {
+          var curV = evalExpr(augM[1], lineNo);
+          var rhsV = evalExpr(augM[3], lineNo);
+          if (augM[2] === "+=") env[augM[1]] = curV + rhsV;
+          else if (augM[2] === "-=") env[augM[1]] = curV - rhsV;
+          else if (augM[2] === "*=") env[augM[1]] = curV * rhsV;
+          i++;
+          continue;
+        }
+        var am = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$/);
+        if (am) {
+          env[am[1]] = evalExpr(am[2], lineNo);
+          i++;
+          continue;
+        }
+        i++;
+      }
     };
 
     try {
-      for (var i = 0; i < lines.length; i++) {
-        var line = lines[i].trim();
-        var lineNo = i + 1;
-        if (!line || line[0] === "#") continue;
-        if (/\$/.test(line) && !/["'].*\$.*["']/.test(line)) {
-          throw { line: lineNo, kind: "SyntaxError", msg: "invalid character '$' (lexical error)" };
-        }
-        if ((line.match(/\(/g) || []).length !== (line.match(/\)/g) || []).length) {
-          throw { line: lineNo, kind: "SyntaxError", msg: "'(' was never closed" };
-        }
-        var pm = line.match(/^print\((.*)\)$/);
-        if (pm) { out.push(String(evalExpr(pm[1], lineNo))); continue; }
-        var am = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$/);
-        if (am) { env[am[1]] = evalExpr(am[2], lineNo); continue; }
-        if (/^(if|elif|else|for|while|def)\b/.test(line) && !/:$/.test(line)) {
-          throw { line: lineNo, kind: "SyntaxError", msg: "expected ':'" };
-        }
-      }
+      execBlock(0, rawLines.length, 0);
     } catch (e) {
       err = e;
     }
@@ -918,19 +1127,59 @@
     var stage = root.querySelector("[data-oca-stage]");
     if (!stage) return;
 
-    var wrap = el("div", "oca-code");
-    var head = el("div", "oca-code-bar");
-    head.appendChild(el("span", "oca-code-lang", (spec.lang || "code").toUpperCase()));
-    var status = el("span", "oca-wcount", isLabDone(spec.id) ? "Completed earlier" : "Ready");
-    head.appendChild(status);
+    var fileName = spec.file || (spec.lang === "python" ? "script.py" : spec.lang === "javascript" ? "index.js" : spec.lang === "sql" ? "query.sql" : "main." + (spec.lang || "txt"));
+    var win = el("div", "oca-ide-win");
+    var chrome = el("div", "oca-term-chrome");
+    var dots = el("span", "oca-pdots");
+    dots.setAttribute("aria-hidden", "true");
+    dots.appendChild(el("i"));
+    dots.appendChild(el("i"));
+    dots.appendChild(el("i"));
+    chrome.appendChild(dots);
+    chrome.appendChild(el("span", "oca-term-title", fileName));
+    var status = el("span", "oca-term-badge", isLabDone(spec.id) ? "Verified" : (spec.lang || "code").toUpperCase());
+    chrome.appendChild(status);
+    win.appendChild(chrome);
 
-    var area = el("textarea", "oca-code-in");
+    var editRow = el("div", "oca-ide-body");
+    editRow.dir = "ltr";
+    var gutter = el("pre", "oca-ide-gutter");
+    gutter.setAttribute("aria-hidden", "true");
+    var area = el("textarea", "oca-ide-in");
     area.value = spec.starter || "";
-    area.rows = Math.max(5, (area.value.split("\n").length) + 2);
+    area.rows = Math.max(6, area.value.split("\n").length + 2);
     area.spellcheck = false;
     area.autocapitalize = "off";
-    area.dir = "ltr";
-    area.setAttribute("aria-label", "Code editor");
+    area.setAttribute("aria-label", "Code editor for " + fileName);
+
+    var syncLines = function () {
+      var n = area.value.split("\n").length;
+      var nums = [];
+      for (var i = 1; i <= n; i++) nums.push(String(i));
+      gutter.textContent = nums.join("\n");
+    };
+    area.addEventListener("input", syncLines);
+    area.addEventListener("scroll", function () { gutter.scrollTop = area.scrollTop; });
+    area.addEventListener("keydown", function (ev) {
+      if (ev.key === "Tab") {
+        ev.preventDefault();
+        var s = area.selectionStart, e = area.selectionEnd;
+        area.value = area.value.slice(0, s) + "    " + area.value.slice(e);
+        area.selectionStart = area.selectionEnd = s + 4;
+        syncLines();
+      }
+    });
+    syncLines();
+
+    editRow.appendChild(gutter);
+    editRow.appendChild(area);
+    win.appendChild(editRow);
+
+    var consoleBox = el("div", "oca-ide-console");
+    consoleBox.setAttribute("aria-live", "polite");
+    consoleBox.dir = "ltr";
+    consoleBox.appendChild(el("pre", "oca-tline is-sys", "$ " + (spec.lang === "python" ? "python3 " + fileName : "check " + fileName) + "  (click Run & Check below)"));
+    win.appendChild(consoleBox);
 
     var ctl = el("div", "oca-wctl");
     var btnRun = el("button", "btn small", "Run & Check");
@@ -944,13 +1193,9 @@
     ctl.appendChild(btnReset);
 
     var outBox = el("div", "oca-code-out");
-    outBox.setAttribute("aria-live", "polite");
-
-    wrap.appendChild(head);
-    wrap.appendChild(area);
-    wrap.appendChild(ctl);
-    wrap.appendChild(outBox);
-    stage.appendChild(wrap);
+    stage.appendChild(win);
+    stage.appendChild(ctl);
+    stage.appendChild(outBox);
 
     var report = function (cls, title, detail) {
       var item = el("div", "oca-diag " + cls);
@@ -961,8 +1206,10 @@
 
     btnRun.addEventListener("click", function () {
       outBox.textContent = "";
+      consoleBox.textContent = "";
       var src = area.value;
       var failed = false;
+      consoleBox.appendChild(el("pre", "oca-tline is-cmd", "$ " + (spec.lang === "python" ? "python3 " + fileName : "validate " + fileName)));
 
       (spec.diagnostics || []).forEach(function (d) {
         try {
@@ -976,13 +1223,12 @@
       var pyRes = null;
       if (spec.lang === "python") {
         pyRes = runMiniPython(src);
+        if (pyRes.output) consoleBox.appendChild(el("pre", "oca-tline is-out", pyRes.output));
         if (pyRes.error) {
-          report("is-err", pyRes.error.kind + " (line " + pyRes.error.line + ")", pyRes.error.msg);
+          var tb = "Traceback (most recent call last):\n  File \"" + fileName + "\", line " + pyRes.error.line + ", in <module>\n    " + (pyRes.error.src || "").trim() + "\n" + pyRes.error.kind + ": " + pyRes.error.msg;
+          consoleBox.appendChild(el("pre", "oca-tline is-err", tb));
+          report("is-err", pyRes.error.kind + " on line " + pyRes.error.line, pyRes.error.msg);
           failed = true;
-        } else if (pyRes.output) {
-          var pre = el("pre", "oca-tline is-out", pyRes.output);
-          pre.dir = "ltr";
-          outBox.appendChild(pre);
         }
       }
 
@@ -1012,8 +1258,9 @@
 
     btnReset.addEventListener("click", function () {
       area.value = spec.starter || "";
+      syncLines();
       outBox.textContent = "";
-      status.textContent = "Ready";
+      status.textContent = (spec.lang || "code").toUpperCase();
     });
   };
 

@@ -204,6 +204,7 @@ type Lesson struct {
 	Minutes        int           `yaml:"-"` // estimated reading time
 	HasInteractive bool          `yaml:"-"` // embeds walkthrough or lab widget
 	FigureRefs     []string      `yaml:"-"` // /static/course/... paths referenced
+	WidgetIDs      []string      `yaml:"-"` // walkthrough/lab IDs checked for uniqueness
 	WidgetProblems []string      `yaml:"-"` // schema or attribution issues checked by lib.Check
 }
 

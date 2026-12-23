@@ -219,6 +219,8 @@ func (lib *Library) Check() []Problem {
 		}
 	}
 
+	seenWidgets := map[string]string{}
+	usedAssets := map[string]bool{}
 	for _, l := range lib.Lessons {
 		common(l.Path, "lesson", l.ID, l.Exam, l.ExamVersion, l.Lang, l.Status, l.Origin, l.ObjectiveIDs, l.Sources, l.Review)
 		if l.Archetype != "" && !ValidArchetypes[l.Archetype] {
@@ -227,7 +229,15 @@ func (lib *Library) Check() []Problem {
 		for _, wp := range l.WidgetProblems {
 			add(l.Path, "%s", wp)
 		}
+		for _, wid := range l.WidgetIDs {
+			wkey := l.Exam + "|" + l.Lang + "|" + wid
+			if prev, dup := seenWidgets[wkey]; dup {
+				add(l.Path, "duplicate widget id %q for %s/%s (also in %s)", wid, l.Exam, l.Lang, prev)
+			}
+			seenWidgets[wkey] = l.Path
+		}
 		for _, ref := range l.FigureRefs {
+			usedAssets[ref] = true
 			if _, ok := lib.CourseAssetByURL(ref); !ok {
 				add(l.Path, "oca-figure references missing course asset %q", ref)
 			}
@@ -243,6 +253,13 @@ func (lib *Library) Check() []Problem {
 		// brackets and quote marks verbatim on the lesson page and course outline.
 		if strings.HasPrefix(strings.TrimSpace(l.Summary), "[") {
 			add(l.Path, "summary is a list literal, join the sentences into plain text")
+		}
+	}
+	// Catch unreferenced assets so unused screenshots never waste GitHub Pages space.
+	for _, a := range lib.Assets {
+		urlPath := "/static/course/" + a.Exam + "/" + a.Name
+		if !usedAssets[urlPath] {
+			add(a.Path, "unreferenced course asset %q (remove unused files to protect the 1 GB Pages budget)", urlPath)
 		}
 	}
 
