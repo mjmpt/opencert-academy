@@ -5,132 +5,102 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-4.4]
 lang: en
 title: "Cost-optimized networks: NAT gateways, VPC endpoints, data transfer and CloudFront"
-summary: "How data transfer and network services drive AWS costs, and how to reduce them with VPC gateway and interface endpoints, NAT gateway design, CloudFront caching, keeping traffic in one AZ or Region, and the right hybrid connection."
+summary: "Trace billed data paths, select endpoint and egress designs, and verify savings without losing the availability the service requires."
 origin: ai-draft
 sources:
-  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
-    title: "NAT gateways (Amazon VPC)"
-    checked: 2026-11-24
-    expect: ["nat gateway"]
+  - url: https://aws.amazon.com/vpc/pricing/
+    title: "Amazon VPC pricing"
+    checked: 2026-12-23
+    expect: ["regional nat gateway pricing", "data processing"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+    title: "Regional NAT gateways for automatic multi-AZ expansion"
+    checked: 2026-12-23
+    expect: ["regional nat gateway", "automatic mode"]
   - url: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
-    title: "Gateway endpoints (AWS PrivateLink)"
-    checked: 2026-11-24
-    expect: ["gateway endpoint"]
-  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
-    title: "What is Amazon CloudFront?"
-    checked: 2026-11-24
-    expect: ["cloudfront"]
+    title: "Gateway endpoints"
+    checked: 2026-12-23
+    expect: ["no additional charge", "dynamodb"]
+  - url: https://aws.amazon.com/privatelink/pricing/
+    title: "AWS PrivateLink pricing"
+    checked: 2026-12-23
+    expect: ["interface endpoint pricing", "data processing"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html
+    title: "AWS CLI reference: describe-vpc-endpoints"
+    checked: 2026-12-23
+    expect: ["vpcendpointtype", "routetableids"]
+  - url: https://aws.amazon.com/cloudfront/pricing/
+    title: "Amazon CloudFront pricing"
+    checked: 2026-12-23
+    expect: ["pay-as-you-go", "flat-rate"]
   - url: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html
-    title: "Analyzing your costs with AWS Cost Explorer"
-    checked: 2026-11-24
-    expect: ["cost explorer"]
+    title: "Analyzing costs with AWS Cost Explorer"
+    checked: 2026-12-23
+    expect: ["cost explorer", "usage"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Internal data movement appears on the network bill
+A publisher runs render workers in three AZs. Workers read most of their video inputs from S3 in the same Region, and send results to a third-party service. The network report shows NAT processing and cross-AZ data transfer. The change ticket asks the team to remove unnecessary transit, keep egress working during an AZ outage and verify that the changes reduce the actual billed usage.
+:::
 
-A data analytics company sees a large line item called "EC2-Other" on its bill. Cost Explorer shows most of it is NAT gateway data processing and data transfer. Private subnets in three AZs send terabytes of data to S3 through NAT gateways every day, servers in one AZ talk heavily to a database in another AZ, and customers download reports directly from an S3 bucket in a single Region. The architect must reduce network charges without exposing private instances to the internet.
+## Trace bytes before changing the topology
 
-## What you need to know
+Identify the traffic source, destination and next hop. The same bytes can produce a processing charge at a network service and a transfer charge across a boundary. For example, an S3 upload from a private worker that uses a NAT gateway can incur NAT processing even when the ordinary same-Region transfer has no charge. Routing the upload across AZs to a zonal NAT can add a separate charge. Tag the resources and break down Cost Explorer data by service, Region, usage type and time. Compare the billing picture with traffic observations and copy-job bytes, because an increase in input file sizes or a batch replay can resemble a topology regression.
 
-### Where network money goes
-
-- **Data transfer out to the internet** is charged per GB, with tiers.
-- **Inter-AZ data transfer** within a Region is charged in both directions for many services.
-- **Inter-Region transfer** is charged when data crosses Regions.
-- **NAT gateway** charges an hourly fee per gateway plus a **per-GB data processing** fee for all traffic that passes through it.
-- **Interface VPC endpoints** (PrivateLink) charge per hour per AZ plus per GB.
-- **VPN** and **Direct Connect** have port or connection fees plus data transfer charges.
-- Data transfer **into** AWS from the internet is generally free.
-
-### Cutting the costs
-
-**Gateway VPC endpoints** for **Amazon S3** and **DynamoDB** route traffic from private subnets directly to these services without a NAT gateway and have **no additional charge**. This is often the single biggest saving for data-heavy private workloads.
-
-**Interface endpoints** reach many other AWS services privately. They cost money, but can be cheaper than NAT processing for high volumes and improve security.
-
-**NAT gateway design**: one NAT gateway per AZ avoids cross-AZ charges and gives AZ resilience; sending all AZs through a single NAT gateway saves hourly fees but adds inter-AZ charges and a single point of failure. Choose based on traffic volume and availability needs.
-
-**Keep traffic local**: place chatty components in the same AZ where availability design allows, use AZ-aware load balancing, and avoid cross-Region calls in hot paths.
-
-**Amazon CloudFront** caches content at edge locations close to users. Data transfer from AWS origins to CloudFront is not charged, and CloudFront's data transfer out pricing is often lower than serving directly from S3 or EC2, while caching reduces origin load. **CloudFront price classes** limit which edge locations are used to reduce cost.
-
-**Compression** and efficient formats reduce bytes transferred. **S3 Transfer Acceleration** speeds uploads but adds cost; use it only when needed.
-
-**Hybrid connectivity**: Site-to-Site VPN is cheap to start; **Direct Connect** has lower per-GB data transfer out pricing and consistent performance for large, steady volumes.
-
-### Comparison
-
-| Path | Cost behavior | Cheaper alternative |
+| Traffic | Option to evaluate | Cost or availability point |
 |---|---|---|
-| Private EC2 to S3 via NAT gateway | NAT hourly + per-GB processing | S3 gateway endpoint (no extra charge) |
-| Private EC2 to other AWS APIs via NAT | NAT per-GB | Interface endpoints for high volume |
-| App in AZ-a to DB in AZ-b | Inter-AZ per-GB both ways | Same-AZ placement for read traffic where possible |
-| Users download from S3 directly | Internet data transfer out | CloudFront in front of S3 |
-| Large steady on-premises transfer over VPN | Internet transfer rates | Direct Connect |
+| EC2 worker to a supported S3 or DynamoDB endpoint in the Region | VPC gateway endpoint | Routes the eligible service traffic without NAT processing, with no additional gateway endpoint charge |
+| Private access to another supported AWS service | Interface VPC endpoint | Check endpoint hours per AZ, processed bytes and data transfer |
+| IPv4 egress to a partner's public service | Suitable NAT gateway or existing authorized egress | Verify NAT hours, processing, transfer and redundancy |
+| Distribution of public, reusable assets | CloudFront with a suitable cache policy | Compare request and transfer usage, cache behavior and the applicable plan |
+| Bulk traffic between on-premises and AWS | Direct Connect, VPN or another suitable transfer option | Compare connection costs, transfer volumes, redundant capacity and the delivery deadline |
 
-### Finding the charges
+A route to an S3 gateway endpoint applies to the route tables associated with it. The AWS-managed prefix list route can handle service traffic for the supported Region. Requests to other destinations can continue to use their existing route. Check the endpoint's permission policy and bucket permissions for the action the render worker needs. A gateway endpoint is suitable for the supported VPC source. Evaluate a different endpoint type if the requirement involves access from an on-premises network or another connection where gateway endpoints do not support the access path.
 
-Use **Cost Explorer** with usage type grouping (look for `NatGateway-Bytes`, `DataTransfer-Regional-Bytes`, `DataTransfer-Out-Bytes`), **VPC Flow Logs** to see which sources and destinations generate traffic, and the **Cost and Usage Report** for detail.
+Interface endpoints can avoid a NAT traversal for supported API traffic and can meet a private-access requirement independently of cost. The [AWS PrivateLink pricing guide](https://aws.amazon.com/privatelink/pricing/) describes endpoint-hours per AZ and data processing. Deploying separate endpoints for many services across many VPCs can cost more than anticipated. Compare the number of endpoints and their AZ placements, bytes processed and any extra transfer charges with the baseline. Include dependency reachability and policy behavior rather than choosing an endpoint solely from its nominal data charge.
 
-## How it works in practice
+## Inspect the endpoint the render workers actually use
 
-```text
-1. Cost Explorer: group "EC2-Other" by usage type
-   -> NatGateway-Bytes 62%, DataTransfer-Regional-Bytes 21%
-2. VPC Flow Logs + analysis: most NAT bytes go to S3 prefix lists
-3. Create S3 gateway endpoint; add routes to private route tables
-   -> NAT processing drops sharply; S3 traffic no longer billed through NAT
-4. Keep one NAT gateway per AZ for remaining internet traffic (resilience, no cross-AZ)
-5. Read-heavy reporting servers: move read traffic to an Aurora reader in the same AZ
-6. Customer downloads: CloudFront distribution with S3 origin (origin access control),
-   compression on, price class matching the customer regions
-7. Re-check costs after 30 days
+The [AWS CLI endpoint example](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html#examples) provides `describe-vpc-endpoints` to view endpoints in a VPC. This read-only form selects the existing sandbox endpoint by ID and projects its service, type, state and associated route tables. Substitute the endpoint ID and owning Region.
+
+```bash
+aws ec2 describe-vpc-endpoints --region eu-west-1 \
+  --vpc-endpoint-ids vpce-0123456789abcdef0 \
+  --query 'VpcEndpoints[0].{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds}' \
+  --output json
 ```
 
-Creating the S3 gateway endpoint with the CLI:
+This simulated projection shows the regional S3 gateway endpoint associated with two route tables. Compare those IDs with the table actually used by every worker subnet, including any association to the VPC main route table.
 
-```text
-aws ec2 create-vpc-endpoint --vpc-id vpc-0abc --service-name com.amazonaws.eu-west-1.s3 \
-  --vpc-endpoint-type Gateway --route-table-ids rtb-0a1 rtb-0b2 rtb-0c3
+```json
+{
+  "Endpoint": "vpce-0123456789abcdef0",
+  "Service": "com.amazonaws.eu-west-1.s3",
+  "Type": "Gateway",
+  "State": "available",
+  "RouteTables": ["rtb-0123456789abcdef0", "rtb-0fedcba9876543210"]
+}
 ```
 
-Endpoint policies can restrict which buckets are reachable, which also improves security.
+Endpoint availability does not prove that the correct bucket access works, or that every application uses the expected AWS Region and route. Run a read of a known object from a worker in every supported AZ. Confirm route table association, expected authorization and record the successful retrieval. Compare NAT processing bytes with the old design over an equivalent render workload. Look for unexplained residual NAT usage from other services or transfer destinations before reporting savings.
 
-### Designing for cost from the start
+## Keep the AZ recovery requirement in the cost model
 
-Network costs are easier to avoid than to remove. In new designs, add gateway endpoints for S3 and DynamoDB by default, decide early which traffic must cross AZs for resilience and which can stay local, put CloudFront in front of public content, and estimate data transfer in the AWS Pricing Calculator alongside compute and storage. Tag NAT gateways and endpoints by team so their costs are visible.
+A zonal NAT gateway can be placed in each AZ with private subnet routes to the local gateway. This avoids dependence on a single other AZ for egress and can avoid cross-AZ traffic to the NAT. A Regional NAT gateway can have one gateway ID and expand to workload AZs in automatic mode. AWS charges its hourly rate for each AZ where the Regional NAT gateway is configured, plus data processing and applicable transfer fees. One ID does not imply one hourly charge across three supported AZs.
 
-### Load balancers and IP addresses
+Suppose the studio estimates an S3 gateway endpoint can redirect 8,000 GB of current NAT processing per month. Model the avoided NAT processing for those bytes and the remaining cross-AZ or internet path separately. If the partner service still requires NAT, NAT gateway-hours remain part of the design. Compare against a model that keeps the AZs independently usable, then test one worker in every AZ from both the S3 and partner paths. A savings estimate built around cutting egress to a single gateway can break the recovery goal.
 
-Elastic Load Balancing charges per hour plus capacity units based on traffic, connections and rules. Consolidating many small applications behind one Application Load Balancer with host- or path-based rules can be cheaper than one load balancer per app. Public IPv4 addresses also carry an hourly charge, including Elastic IPs that are attached or idle, so release unused ones and consider IPv6 where clients support it.
+A CloudFront distribution can reduce the number of public video preview requests reaching the origin. Analyze request volume, bytes served, cache hits, origin load and the chosen CloudFront pricing plan. Assign explicit owners for transfer between Regions and for private traffic crossing AZs. Determine whether each transfer supports a resilience, latency or data movement requirement before consolidating it. Measure the latest topology against both the original delivery deadline and the new cost report.
 
-### Reviewing network costs regularly
+:::exam-lens Identify the billed hop and the required fault boundary
+Use gateway endpoints for eligible S3 and DynamoDB traffic from the VPC. Compare interface endpoint charges with NAT and private connectivity requirements. A Regional NAT gateway simplifies the routing configuration and counts hours by supported AZ. Verify the full traffic path and availability before claiming overall savings.
+:::
 
-Network charges change as applications change. Add a monthly check of the top data transfer usage types in Cost Explorer, and set an AWS Budgets alert on NAT gateway and data transfer costs so sudden growth is noticed quickly. When a new service starts sending large volumes across AZs, Regions or the internet, the alert prompts a design review before the cost becomes a habit.
+## Review the bill after the routing change
 
-## Common pitfalls
+Before deployment, select two comparable hours of the render process. Record jobs completed, bytes retrieved from S3, NAT bytes and bytes sent to external APIs. Change the route for one worker subnet and repeat the same workload. Validate that the role can still read the approved assets and write the expected outputs. More completed jobs can raise total transfer charges even when route cost per job improves.
 
-- **Sending S3 and DynamoDB traffic through NAT gateways** instead of free gateway endpoints.
-- **One NAT gateway for all AZs**, creating inter-AZ charges and a single point of failure.
-- **Ignoring inter-AZ transfer** for chatty services.
-- **Serving large downloads straight from S3 or EC2** instead of through CloudFront.
-- **Not using Flow Logs** to find who generates the traffic.
-
-## Exam focus
-
-- Identify the main network cost drivers: internet egress, inter-AZ, inter-Region, NAT processing.
-- Use gateway endpoints for S3 and DynamoDB and interface endpoints for other services.
-- Design NAT gateways per AZ and keep chatty traffic local.
-- Use CloudFront and Direct Connect to reduce transfer costs where appropriate.
-
-## Summary
-
-- NAT gateways charge per GB processed; avoid sending S3 and DynamoDB traffic through them.
-- Gateway endpoints for S3 and DynamoDB have no additional charge.
-- Inter-AZ and inter-Region transfer add up; keep hot paths local.
-- CloudFront reduces egress cost and origin load.
-- Use Cost Explorer usage types and Flow Logs to find the traffic.
+Check private endpoint access from a second AZ. During a failure drill, run the same read and write checks with a worker in the alternate subnet. If one fails, examine route table attachment and endpoint policy before shifting the remaining workloads. Review hourly charges and traffic after the change, then calculate the expected monthly amount with observed demand. If the invoice still shows NAT processing, identify flows to external APIs or package repositories that still follow the default route and account for those separately.

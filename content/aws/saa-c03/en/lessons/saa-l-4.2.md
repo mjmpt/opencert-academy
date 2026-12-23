@@ -5,138 +5,95 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-4.2]
 lang: en
 title: "Cost-optimized compute: purchasing options, Spot, Savings Plans and right-sizing"
-summary: "How to lower EC2 and container compute costs by choosing between On-Demand, Savings Plans, Reserved Instances and Spot, right-sizing with Compute Optimizer, using Graviton and serverless, and scheduling non-production resources."
+summary: "Choose an EC2 purchasing option from a measured demand profile and distinguish a pricing commitment from capacity assurance."
 origin: ai-draft
 sources:
-  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
-    title: "What are Savings Plans?"
-    checked: 2026-11-24
-    expect: ["savings plans"]
-  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html
-    title: "Spot Instances (Amazon EC2)"
-    checked: 2026-11-24
-    expect: ["spot instances", "interrupt"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
+    title: "AWS Savings Plans types"
+    checked: 2026-12-23
+    expect: ["compute savings plans", "ec2 instance savings plans", "fargate"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html
+    title: "Using the Savings Plans utilization report"
+    checked: 2026-12-23
+    expect: ["utilization", "commitment"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ce/get-savings-plans-utilization.html
+    title: "AWS CLI reference: get-savings-plans-utilization"
+    checked: 2026-12-23
+    expect: ["--time-period", "usedcommitment"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html
+    title: "Spot Instance interruption notices"
+    checked: 2026-12-23
+    expect: ["two minutes", "hibernation"]
   - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html
-    title: "Reserved Instances (Amazon EC2)"
-    checked: 2026-11-24
-    expect: ["reserved instances"]
+    title: "Reserved Instances for Amazon EC2 overview"
+    checked: 2026-12-23
+    expect: ["billing discount", "reserved instances"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+    title: "Amazon EC2 On-Demand Capacity Reservations"
+    checked: 2026-12-23
+    expect: ["availability zone", "capacity reservation"]
   - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html
     title: "What is AWS Compute Optimizer?"
-    checked: 2026-11-24
-    expect: ["compute optimizer"]
+    checked: 2026-12-23
+    expect: ["recommendations", "utilization metrics"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Three compute workloads appear on one bill
+A publisher runs an EC2 web fleet all week, opens extra workers during book launches and runs rendering jobs that can restart from checkpoints. Its staging fleet also runs overnight when nobody uses it. Finance asks which spend the team can commit to and which costs can fall with demand. The operations ticket requires proof that launch traffic and the deadline for rendering still hold after any change.
+:::
 
-An online retailer runs 120 EC2 instances, all On-Demand. Production web servers run around the clock at about 15 percent CPU on large instance types. Nightly image processing runs on a fleet that sits idle 20 hours a day. Development and test environments run all weekend. The CFO asks the architecture team to cut compute spending by a third this quarter without hurting the customer site's performance.
+## Measure baseline demand before changing how it is purchased
 
-## What you need to know
+List the use by hour and month for each workload. Group stable, eligible compute separately from variable usage. Use AWS Compute Optimizer recommendations and CloudWatch data to spot oversized resources. Always review the metrics and the observation period. An instance with a low monthly average can still be appropriately sized if it serves a recurring peak that only lasts an hour. Collect latency, throughput and resource pressure for the peak using the real request mix. Right-size the workload first so the proposed commitment covers resources the team expects to keep.
 
-### Purchasing options
+If the staging fleet serves only scheduled working hours, review automated start and stop times and name the owner for any exception. Stopping an EC2 instance can pause its instance compute charge while other resources such as EBS volumes remain chargeable. Staging might still need to run an overnight batch or test. Check that the schedule allows those workloads, document the time zone, and verify that the critical test can run on time. Review orphaned storage and other resources separately.
 
-| Option | Commitment | Discount | Best for |
-|---|---|---|---|
-| On-Demand | None | None | Short-term, unpredictable or new workloads |
-| Savings Plans (Compute) | 1 or 3 years of $/hour spend | Significant | Steady use across EC2, Fargate and Lambda, any family or Region |
-| Savings Plans (EC2 Instance) | 1 or 3 years, one instance family in one Region | Higher | Stable use of a specific family |
-| Reserved Instances (Standard, Convertible) | 1 or 3 years for specific attributes | Significant | Steady EC2 and some managed services such as RDS |
-| Spot Instances | None | Up to large discounts | Fault-tolerant, flexible, interruptible work |
-| Dedicated Hosts / Instances | Varies | None (premium) | Licensing or compliance needs |
+| Demand or constraint | Option | Verification |
+|---|---|---|
+| Uncertain or short-lived compute | On-Demand | Actual hourly usage and whether a recurring baseline emerges |
+| Predictable spend with changes to instance family or Region | Compute Savings Plans | Eligible spend and utilization under the hourly commitment |
+| Stable EC2 family usage within a Region | EC2 Instance Savings Plans | Matching instance scope and whether a planned migration changes the baseline |
+| Matching configurations with an existing EC2 commitment | Applicable EC2 Reserved Instance | Billing attributes and whether it is Regional or zonal |
+| Interruption-tolerant workers | EC2 Spot Instances | Checkpoint recovery and capacity diversity |
+| Guaranteed available capacity for specific EC2 attributes in one AZ | Matching On-Demand Capacity Reservation | Available capacity, placement and recovery requirements |
 
-**Savings Plans** apply automatically to matching usage up to the committed hourly amount. **Compute Savings Plans** are the most flexible: they apply across instance families, sizes, OS, Regions and to Fargate and Lambda. **Reserved Instances** are tied to instance attributes; **Convertible** RIs can be exchanged. **Capacity Reservations** guarantee capacity in an AZ but do not give a discount by themselves; combine them with Savings Plans or RIs.
+## Separate the discount from the reservation
 
-### Spot Instances
+Compute Savings Plans cover eligible EC2, Fargate and Lambda usage under a spend-per-hour commitment during the term. EC2 Instance Savings Plans are scoped to a selected instance family and Region. A plan can apply discounted rates where its terms and usage match. If eligible usage drops, the unused portion of the commitment remains a cost. Start a model with the baseline that the publisher expects across low-demand hours, then compare what would remain at the On-Demand rate during a launch. Include a likely move between instance families or Regions in the forecast.
 
-Spot uses spare EC2 capacity at a steep discount. AWS can reclaim it with a **two-minute interruption notice**. Spot fits batch jobs, CI builds, rendering, big data and stateless containers. Design for interruption: checkpoint work, use **Auto Scaling groups with mixed instances** (On-Demand base plus Spot), spread across several instance types and AZs, and use the capacity-optimized allocation strategy to lower interruption rates.
+Savings Plans apply rates to eligible usage. Reserve actual AZ capacity separately if the publisher must be able to launch a particular EC2 configuration in a recovery scenario. An On-Demand Capacity Reservation is a capacity mechanism with specific instance attributes. An EC2 Zonal Reserved Instance can include a capacity reservation for its matching scope, while a Regional Reserved Instance supplies its billing benefit without reserving capacity in a specific AZ. Confirm current account commitments, availability requirements and instance matching rules before using one mechanism to satisfy the other's objective.
 
-### Right-sizing
+In a training calculation, suppose the team considers an hourly commitment of 10 currency units and uses 9.8 at the Savings Plans rates in an hour. Utilization is 98 percent. That number does not indicate what proportion of total eligible usage received a discount. Coverage answers the latter question. A high commitment utilization can coexist with substantial eligible usage billed at On-Demand rates. Track both reports and keep the usage assumptions by workload with the estimate. A team can choose a smaller baseline and deliberately accept uncovered surge usage.
 
-**AWS Compute Optimizer** analyzes CloudWatch metrics and recommends better instance types and sizes for EC2, Auto Scaling groups, EBS, Lambda and ECS on Fargate. Right-size before buying commitments, otherwise you commit to waste. Install the CloudWatch agent for memory metrics to improve recommendations.
+## Read the utilization for a real reporting period
 
-### Architecture choices that lower cost
+The [Savings Plans utilization guide](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html) explains how the percentage is measured. The [AWS CLI utilization reference](https://docs.aws.amazon.com/cli/latest/reference/ce/get-savings-plans-utilization.html) defines the time period and response fields. The following read-only query projects aggregate values for a training reporting interval. Use a cost-reporting account and a profile authorized for Cost Explorer. Update the bounds to a completed period in the API's supported lookback. The start date is inclusive and the end date is exclusive.
 
-- **Graviton** (Arm-based) instances often give better price-performance for compatible workloads.
-- **Auto Scaling** matches capacity to demand instead of sizing for peak all day.
-- **Serverless** services such as Lambda and Fargate charge for actual use; good for spiky or low-volume workloads.
-- **Containers** pack more workloads per instance.
-- **Scheduling**: stop development and test instances outside working hours with Instance Scheduler or EventBridge rules.
-
-### Visibility
-
-Use **Cost Explorer** to see usage by service, account and tag, **Savings Plans recommendations** for commitment size, **AWS Budgets** for alerts, and **cost allocation tags** so each team sees its own costs.
-
-## How it works in practice
-
-The retailer's plan:
-
-```text
-1. Visibility: activate cost allocation tags (team, env); Cost Explorer by tag
-2. Right-size: Compute Optimizer -> web tier m5.2xlarge at 15% CPU -> m7g.large (Graviton)
-   after load testing; Auto Scaling min 4, max 16, target tracking 50% CPU
-3. Commit: after right-sizing, buy a 1-year Compute Savings Plan for the steady baseline
-   (about 70% of the post-right-sizing On-Demand spend)
-4. Spot: image-processing fleet as an Auto Scaling group with mixed instances policy,
-   OnDemandBaseCapacity 0, Spot across 6 instance types, capacity-optimized; job checkpoints to S3
-5. Schedule: dev/test instances stop at 19:00 and start at 07:00 on weekdays; off at weekends
-6. Track: monthly review of savings in Cost Explorer; Budgets alert at 80% of target
+```bash
+aws ce get-savings-plans-utilization \
+  --time-period Start=2026-12-01,End=2026-12-08 \
+  --query 'Total.Utilization.{Used:UsedCommitment,Unused:UnusedCommitment,Percent:UtilizationPercentage}' \
+  --output json
 ```
 
-A mixed instances policy fragment for the batch fleet:
+Record whether the chosen account's data includes other teams and all applicable AWS services. An aggregate can look healthy while the web workload has become smaller and spends from another service consume the remainder. For the review, identify what the commitment actually covers and whether that consumption is expected to persist. Compare consecutive periods under a common reporting scope. The lab query reads the figures and does not create, purchase or modify any pricing commitment.
 
-```text
-"MixedInstancesPolicy": {
-  "InstancesDistribution": {
-    "OnDemandBaseCapacity": 0,
-    "OnDemandPercentageAboveBaseCapacity": 0,
-    "SpotAllocationStrategy": "capacity-optimized"
-  },
-  "LaunchTemplate": {
-    "Overrides": [ {"InstanceType":"c6i.xlarge"}, {"InstanceType":"c6a.xlarge"},
-                   {"InstanceType":"c7g.xlarge"}, {"InstanceType":"m6i.xlarge"} ]
-  }
-}
-```
+## Rehearse a Spot interruption and measure cost per result
 
-### Rough savings math
+Use Spot for rendering jobs that can stop and resume. Store checkpoints in durable storage and verify a replacement instance can read them. Prefer a range of compatible instance types and capacity pools when scheduling allows so that one pool's interruption does not halt the entire queue. EC2 sends a notice before stopping or terminating a Spot instance, normally two minutes beforehand. Hibernation begins immediately when that interruption behavior is selected. Make the checkpoint policy independent of receiving a warning in time.
 
-If the web tier costs 40,000 USD per month On-Demand and right-sizing halves it to 20,000 USD, a Savings Plan covering 70 percent of that (14,000 USD) at a discount of, say, 30 percent saves about 4,200 USD more. Spot for the batch fleet and scheduling dev/test add further savings. The order matters: right-size first, then commit, then optimize the remainder.
+For a training run, simulate losing one worker halfway through an encoding job. Verify that the next worker restores the last checkpoint and generates the same finished output as the uninterrupted job. Measure the time spent redoing work and the time the job waits for another worker. A lower unit rate can still be a poor choice if repeated restarts make the deadline impossible. Keep appropriate stable capacity for the requests or work that cannot tolerate interruptions.
 
-### Watching commitments
+For a move to AWS Graviton, test the application architecture and build dependencies before estimating savings. For a move to Lambda or Fargate, compare real time or duration, resources, request count and capacity requirements for the same workload. Keep service targets and change windows in the comparison. A cost estimate is useful when it can be checked against a completed representative workload and the corresponding consumption.
 
-Commitments only save money if they are used. Monitor **Savings Plans utilization** and **coverage** reports. Low utilization means you committed too much; low coverage means you could commit more. Review every quarter, and align new commitments with planned migrations so you do not commit to instance families you are about to leave.
+:::exam-lens Match predictable use, interruption tolerance and capacity needs
+Compare actual steady usage with the commercial commitment. Use Spot where the work can restart and measure that behavior. If the scenario needs AWS capacity in a particular AZ, explicitly check the applicable capacity assurance mechanism.
+:::
 
-### Containers and serverless costs
+## Check buying decisions against contract dates
 
-For containers, **ECS and EKS on EC2** let you use Savings Plans, Spot capacity providers and bin packing to fill instances; **Fargate** removes instance management and supports **Fargate Spot** for interruptible tasks, and Compute Savings Plans cover Fargate too. For Lambda, cost depends on requests, duration and memory size; more memory can finish faster and sometimes cost less, so tune it with real measurements. Lambda functions that run constantly at high volume may be cheaper as containers. Choose the model by usage pattern: steady high load favors instances with commitments, spiky or low load favors serverless.
-
-### Governance that keeps savings
-
-Savings fade when nobody owns them. Give each team a monthly cost report by tag, set AWS Budgets per account with alerts to the owners, and use AWS Organizations service control policies or tag policies to require cost allocation tags on new resources. A short monthly review of the top ten cost changes catches new waste early, such as a forgotten load test fleet or an oversized instance launched for a demo.
-
-## Common pitfalls
-
-- **Buying Reserved Instances or Savings Plans before right-sizing.**
-- **Running stateful, interruption-sensitive workloads on Spot** without a fallback.
-- **Using a single Spot instance type**, which increases interruptions.
-- **Leaving non-production environments on 24/7.**
-- **Ignoring Graviton** for compatible workloads.
-- **No tagging**, so no team owns its costs.
-
-## Exam focus
-
-- Choose between On-Demand, Savings Plans, Reserved Instances, Spot and Dedicated options for a workload.
-- Design Spot-based architectures that tolerate interruption.
-- Right-size with Compute Optimizer and use Auto Scaling.
-- Use serverless, containers, Graviton and scheduling to reduce compute cost.
-
-## Summary
-
-- Right-size first, then commit with Savings Plans or RIs for steady usage.
-- Spot gives large discounts for interruptible, flexible workloads.
-- Compute Savings Plans offer the most flexibility across services and Regions.
-- Schedule non-production resources and use Auto Scaling for variable load.
-- Track utilization and coverage of commitments.
+Record the exit date of the current application, any planned migration and the date the finance team expects approval. Forecast covered usage during the overlap. Recalculate the expected utilization after the old environment is gone so a temporary migration spike does not drive a multiyear commitment. Keep a note of demand that still needs a capacity reservation even when the financial commitment is revised.

@@ -5,135 +5,100 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-1.2]
 lang: en
 title: "Secure VPC design: subnets, security groups, network ACLs, NAT and endpoints"
-summary: "Design VPC architectures with public and private subnets, security groups, network ACLs, NAT gateways and VPC endpoints."
+summary: "Design a three-tier VPC and verify approved communication paths separately from network paths that should remain blocked."
 origin: ai-draft
 sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html
+    title: "Example VPC routing options"
+    checked: 2026-12-23
+    expect: ["internet gateway", "private subnet"]
   - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
-    title: "Control traffic with security groups"
-    checked: 2026-11-23
-    expect: ["security group", "stateful"]
+    title: "Control AWS resource traffic using security groups"
+    checked: 2026-12-23
+    expect: ["stateful", "security group"]
   - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
     title: "Control subnet traffic with network ACLs"
-    checked: 2026-11-23
-    expect: ["network acl", "stateless"]
-  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
-    title: "NAT gateways"
-    checked: 2026-11-23
-    expect: ["nat gateway"]
-  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
-    title: "AWS PrivateLink and VPC endpoints"
-    checked: 2026-11-23
-    expect: ["endpoint"]
-  - url: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
-    title: "Configure route tables"
-    checked: 2026-11-23
-    expect: ["route table"]
+    checked: 2026-12-23
+    expect: ["stateless", "lowest numbered"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+    title: "Regional NAT gateways for automatic multi-AZ expansion"
+    checked: 2026-12-23
+    expect: ["regional nat gateway", "availability zone"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
+    title: "Gateway endpoints"
+    checked: 2026-12-23
+    expect: ["gateway endpoint", "dynamodb"]
+  - url: https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html
+    title: "What is Reachability Analyzer?"
+    checked: 2026-12-23
+    expect: ["reachability analyzer", "configuration analysis tool"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-network-insights-analyses.html
+    title: "AWS CLI reference: describe-network-insights-analyses"
+    checked: 2026-12-23
+    expect: ["networkpathfound", "eni_sg_rules_mismatch"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief A reporting application moves into private subnets
+A retailer is replacing a single server with a public Application Load Balancer, private application targets and an isolated PostgreSQL tier. The change ticket permits customers to reach only the load balancer. Application targets must reach the database and S3. An operator must prove that the approved workflow functions and that direct access to private application and database resources remains restricted.
+:::
 
-A healthcare startup runs a three-tier web application: a public website, an application tier and a PostgreSQL database. A penetration test found that the database subnet has a route to the internet gateway, the application servers have public IPs, and the instances reach S3 through the public internet. You must redesign the network so that only the load balancer is reachable from the internet and traffic to AWS services stays on the AWS network.
+## Define the expected network paths before writing rules
 
-## What you need to know
+Create separate subnets for the load balancer, application and database tiers across the AZs needed for the availability objective. A public subnet has a route to an internet gateway for internet traffic. Internet access also depends on addressing and the network rules. Place only resources that require that public path there. Application targets can use private IP addresses behind the ALB. A database subnet can use an isolated route table when it needs internal VPC connectivity and no general internet path.
 
-### VPC building blocks
-
-A **VPC** is a private network in one Region with a CIDR range. A **subnet** lives in one Availability Zone. A subnet is **public** when its route table has a route to an **internet gateway** and the instances have public addresses. A subnet is **private** when it has no such route. A **route table** decides where traffic for each destination goes: `local` for the VPC range, `0.0.0.0/0` to the internet gateway or to a NAT gateway, and routes to peering, Transit Gateway or VPN. The most specific route wins.
-
-A common pattern is three tiers in at least two AZs: public subnets for load balancers and NAT gateways, private application subnets, and private data subnets with no internet route at all.
-
-### Security groups
-
-A security group is a virtual firewall attached to a network interface (so, to an instance, a load balancer, an RDS database or a Lambda function in a VPC). Properties to know:
-
-- It is **stateful**: if the request is allowed in, the response is allowed out regardless of outbound rules.
-- It only has **allow** rules. There is no deny rule.
-- The default for a new group: no inbound rules, all outbound allowed.
-- Rules can reference another security group as the source. This is the preferred way to chain tiers: the database group allows port 5432 from the application group, not from an IP range.
-- All rules are evaluated together, and changes apply immediately.
-
-### Network ACLs
-
-A network ACL is a stateless filter at the subnet boundary. It has numbered **allow and deny** rules evaluated in order, lowest number first, and the first match wins. Because it is stateless, return traffic must be allowed explicitly, including ephemeral ports (1024 to 65535 for many clients). The default network ACL allows all traffic. Use NACLs as a coarse extra layer, for example to deny a known bad CIDR range, and rely on security groups for fine control.
-
-| Feature | Security group | Network ACL |
+| Source | Destination | What the design permits |
 |---|---|---|
-| Level | Network interface (instance) | Subnet |
-| State | Stateful | Stateless |
-| Rules | Allow only | Allow and deny |
-| Evaluation | All rules together | In number order, first match |
-| Applies to | Only resources it is attached to | All resources in the subnet |
+| Customer clients | Public ALB listener | The HTTPS application entry point |
+| ALB | Application targets | The expected application and health check traffic |
+| Application targets | PostgreSQL endpoint | The database listener from the approved app tier |
+| Application targets | S3 | Required object operations over the intended endpoint and using a scoped role |
+| Reporting operator | Administrative interface | An approved access method using short-lived, audited permissions |
 
-### NAT gateways
+Use security groups to describe expected traffic between tiers. A database security group can allow the required PostgreSQL listener from the security group assigned to the application. This removes the need to update the database rule every time instances in private subnets change. Check the service protocol and port in the ticket before adding the rule. Also review outbound rules on the source. When traffic is permitted, security-group connection tracking allows corresponding response traffic. For a subnet network ACL, return traffic still needs rules in the appropriate direction because the ACL is stateless.
 
-Instances in private subnets sometimes need outbound internet access for patches or APIs. A **NAT gateway** in a public subnet lets them start outbound connections while blocking inbound connections from the internet. It is a managed, zonal resource that scales automatically. For resilience you create one per AZ and route each private subnet to the NAT gateway in its own AZ. A NAT gateway can be public (with an Elastic IP) or private (for translating between private networks). For IPv6, an **egress-only internet gateway** gives outbound-only access.
+## Keep the subnet and resource enforcement roles distinct
 
-### VPC endpoints
+A network ACL evaluates ordered rules at the subnet boundary. Use smaller rule numbers for cases that must be evaluated earlier, and check the first matching rule in both directions. The response to a client connection uses ports different from the service's listening port. If you use custom ACLs, account for the response path expected by the clients. A security group combines applicable allow rules for the resource and tracks matching traffic. The design can use both, with a broadly consistent subnet policy and precise resource permissions between groups.
 
-An endpoint lets resources in a VPC reach an AWS service without traversing the internet, a NAT gateway or a VPN.
+Suppose the application can open a database connection from one AZ but not from another. Compare the source security groups, subnet ACLs and route associations in both AZs. Check who owns the database endpoint and which subnet holds the current writer. If the denial is from a documented database allowlist, update only the expected application group or subnet policy. Broadening all inbound rules can make the request work while exposing unrelated services. Preserve a clear record of the specific path that needed a correction.
 
-- **Gateway endpoints** support Amazon S3 and DynamoDB. They are targets in route tables, they are free, and you can restrict them with an endpoint policy.
-- **Interface endpoints** (AWS PrivateLink) create elastic network interfaces with private IPs in your subnets for many services and for services published by other accounts or vendors. They have hourly and data charges and are protected by security groups.
+## Choose a private service path or controlled egress
 
-A bucket policy can require that requests arrive through a specific endpoint with the `aws:SourceVpce` condition, which closes access from anywhere else.
+A gateway endpoint can route traffic from a VPC to supported services such as S3 and DynamoDB without requiring a NAT gateway for that traffic. Associate it with the relevant subnet route tables and confirm the worker uses the applicable Region and service endpoint. The workload still needs IAM and resource permissions. Use an interface endpoint when that is the supported private access method for a different service. Confirm the endpoint's network interfaces, DNS behavior, allowed callers and any applicable endpoint policy. A connected network is not proof of permission to read an object.
 
-### Segmentation strategy
+For outbound IPv4 connections to the internet, evaluate a zonal NAT gateway design or an eligible Regional NAT gateway. Ensure surviving AZs retain an approved egress path during failure. A private instance can then initiate traffic to an approved external service without requiring a public inbound address on the instance. For a workload that requires outbound-only IPv6 access, review the egress-only internet gateway routing for its IPv6 subnet and network rules. A database without an internet dependency can remain isolated. Give each application tier the specific egress it needs and verify dependent services rather than adding a broad default route automatically.
 
-Place only what must be public in public subnets, which is normally load balancers, NAT gateways and bastion alternatives. Prefer AWS Systems Manager Session Manager over inbound SSH, since it needs no open port and logs sessions. Put databases in subnets with no route to the internet. Use separate VPCs or accounts for production and non-production.
+## Inspect an approved Reachability Analyzer result
 
-## How it works in practice
-
-Design for the healthcare application, two AZs, VPC `10.0.0.0/16`:
-
-| Subnet tier | CIDRs | Route to internet |
-|---|---|---|
-| Public (ALB, NAT) | 10.0.0.0/24, 10.0.1.0/24 | Internet gateway |
-| App (private) | 10.0.10.0/24, 10.0.11.0/24 | NAT gateway in same AZ |
-| Data (private) | 10.0.20.0/24, 10.0.21.0/24 | None |
-
-Security group chain:
-
-1. `sg-alb`: inbound 443 from `0.0.0.0/0`.
-2. `sg-app`: inbound 8080 from `sg-alb` only.
-3. `sg-db`: inbound 5432 from `sg-app` only.
-
-Create a gateway endpoint for S3 so instances stop using the NAT gateway for S3:
+The [AWS CLI Reachability Analyzer example](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-network-insights-analyses.html#examples) distinguishes a successfully completed analysis from a path that is reachable. Its example result uses `ENI_SG_RULES_MISMATCH` when the selected security group rules do not allow the specified port. The following read-only adaptation queries an analysis for one sandbox path, such as a test application interface to a training database interface. Replace the illustrative analysis ID. Use the Region where the analysis ran.
 
 ```bash
-aws ec2 create-vpc-endpoint \
-  --vpc-id vpc-0abc1234 \
-  --service-name com.amazonaws.eu-west-1.s3 \
-  --route-table-ids rtb-0app1 rtb-0app2
+aws ec2 describe-network-insights-analyses --region eu-west-1 \
+  --network-insights-analysis-ids nia-02207aa13eb480c7a \
+  --query 'NetworkInsightsAnalyses[0].{Status:Status,PathFound:NetworkPathFound,Explanations:Explanations[].ExplanationCode}' \
+  --output json
 ```
 
-Then verify with the route table that a prefix list route to `vpce-...` exists. Remove the public IPs from the app tier, delete the internet route from the data subnets, and test the application again. VPC Reachability Analyzer can confirm that a path from the internet to the database does not exist.
+This illustrative projection shows that the analysis finished and its modeled path was blocked. It does not show the state of the database listener or the outcome of an authenticated SQL query.
 
-## Common pitfalls
+```json
+{"Status":"succeeded","PathFound":false,"Explanations":["ENI_SG_RULES_MISMATCH"]}
+```
 
-- **Opening the database to a CIDR instead of a security group.** IPs change, group references do not.
-- **Putting a NAT gateway in a private subnet.** It must sit in a public subnet with a route to the internet gateway.
-- **Single NAT gateway for all AZs.** An AZ outage then cuts outbound access for the others. It is cheaper but weaker.
-- **Forgetting ephemeral ports in a NACL.** Stateless rules need return traffic rules.
-- **Using interface endpoints for S3 when a gateway endpoint is enough.** The gateway endpoint is free.
-- **Public IPs on private-tier instances.** They are exposed whenever a route or rule changes.
+Follow up by inspecting the affected security group and comparing it with the ticket. Reachability Analyzer models the configured path. Perform a separate application verification from the approved test target after the policy change. A successful connection needs both a network path and a working, authorized service. Record which source and destination were analyzed, the chosen protocol and the result of a normal application connection. Use a second approved negative test to confirm the public subnet cannot open a direct database session. Test both while preserving the expected failure boundary.
 
-## Exam focus
+:::exam-lens Distinguish routing, traffic filtering and application access
+Route tables choose a next hop. Security groups and network ACLs control traffic in different scopes and handle return traffic differently. Endpoint paths and IAM policies address separate decisions about how to reach a service and what a principal may do when it gets there.
+:::
 
-- Decide public versus private subnets and where each component belongs.
-- Choose between security group and NACL for a requirement (deny a specific IP range points to NACL).
-- Choose a NAT gateway for outbound-only access and endpoints to keep AWS service traffic private.
-- Choose gateway endpoints for S3 and DynamoDB, interface endpoints for the other services and PrivateLink.
-- Chain security groups by reference across tiers.
+## Test the return path during the rehearsal
 
-## Summary
+Record a source, destination, protocol and destination port for each positive test. Include the client response path in the review of stateless subnet controls. A healthy forward flow with a dropped response looks like an unreachable service at the client. A private endpoint and a running application can both exist while a subnet control still prevents the expected request from succeeding.
 
-- Subnets are public only when routed to an internet gateway. Data tiers should have no internet route.
-- Security groups are stateful allow lists attached to interfaces. NACLs are stateless allow and deny lists on subnets.
-- NAT gateways give private subnets outbound access, one per AZ for resilience.
-- Gateway endpoints (S3, DynamoDB) are free. Interface endpoints use PrivateLink.
-- Reference security groups from each other to model tiers.
-- Use Session Manager rather than open management ports.
+Test the connection from the selected application instance after the configuration analysis. Verify that TLS negotiation succeeds with the intended service hostname and that the application receives the expected response from a permitted training request. If the application sees an authorization error, check the identity and endpoint policies. If it receives a timeout, review DNS resolution and the network path recorded for that source. Keep a test of the blocked edge-to-database route in the change record.
+
+For deployment, change one tier at a time and keep the previous reviewed rules available. Check requests and load balancer target health after each change. A configuration that works in one AZ can still fail when an application request is handled in another AZ with a different subnet association.

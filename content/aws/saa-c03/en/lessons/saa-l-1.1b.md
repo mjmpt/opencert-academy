@@ -5,143 +5,99 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-1.1]
 lang: en
 title: "Roles, STS and cross-account access: role-based access control"
-summary: "Use IAM roles, AWS STS, role switching, external IDs and resource policies to give temporary, scoped access inside and across accounts."
+summary: "Configure cross-account role trust, scope the resulting temporary session and verify access using an authorized test role."
 origin: ai-draft
 sources:
-  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
-    title: "IAM roles"
-    checked: 2026-11-23
-    expect: ["role"]
-  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html
-    title: "Temporary security credentials in IAM"
-    checked: 2026-11-23
-    expect: ["security token service", "temporary"]
-  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html
+    title: "Delegate access across AWS accounts using IAM roles"
+    checked: 2026-12-23
+    expect: ["destination account", "originating account"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html
     title: "Access to AWS accounts owned by third parties"
-    checked: 2026-11-23
+    checked: 2026-12-23
     expect: ["external id", "confused deputy"]
-  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html
-    title: "Identity-based policies and resource-based policies"
-    checked: 2026-11-23
-    expect: ["resource-based"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html
+    title: "Grant a user permissions to pass a role to an AWS service"
+    checked: 2026-12-23
+    expect: ["iam:passrole", "iam:passedtoservice"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role.html
+    title: "AWS CLI reference: sts assume-role"
+    checked: 2026-12-23
+    expect: ["assumedroleuser", "role chaining", "durationseconds"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html
+    title: "AWS CLI reference: sts get-caller-identity"
+    checked: 2026-12-23
+    expect: ["account", "arn"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief A reporting runner needs access across two accounts
+A media company runs reports with a workload role in an operations account. Curated monthly reports live in a separate finance account. The team needs the runner to read the approved reports and leave raw data and uploads outside the access grant. Security also asks how to distinguish a runner's activity from an employee with an unrelated role in the operations account.
+:::
 
-A retailer keeps production workloads in one AWS account and the analytics team in another. The analytics team needs read access to a production S3 bucket and to a DynamoDB table, and a third-party monitoring vendor needs read-only access to CloudWatch metrics. The current setup has an IAM user per analyst in production, with keys shared in a chat channel. The security team wants every access to be temporary, auditable and removable in one step.
+## Define entry into the role and subsequent access separately
 
-## What you need to know
+An IAM role has a trust policy that defines who or what can assume it. Its permission policies help determine what the resulting session can do. Temporary credentials issued by AWS Security Token Service represent the assumed role session. The underlying application should use a supported credential provider to obtain and renew temporary credentials. Employees can get temporary role sessions through identity federation. Workloads receive an appropriate role from the service that runs them, such as an EC2 instance profile, ECS task role or Lambda execution role.
 
-### What a role is
+For cross-account access through a role, the originating account authorizes the caller to invoke `sts:AssumeRole` on the intended destination role. The destination role's trust policy allows the originating principal to assume it subject to any conditions. After the call succeeds, AWS evaluates access attempts that use the destination role session. The trust policy does not grant access to data by itself. Review the role permissions, the resource policy, service requirements and the applicable account controls.
 
-An IAM role has two kinds of policy. The **permissions policy** says what the role may do. The **trust policy** (a resource-based policy on the role) says who may assume it. A role has no password and no long-term access keys. A principal that assumes it calls AWS Security Token Service (STS), and STS returns temporary credentials: an access key ID, a secret access key and a session token, valid for a limited time. The default session length for `AssumeRole` is one hour, and the role's maximum session duration is configurable (up to 12 hours).
+| Question | Configuration to inspect | Rehearsal observation |
+|---|---|---|
+| Can the operations runner start a finance role session? | Source permission to assume the specific finance role and destination trust | The call returns the intended role session identity |
+| Can that finance session read the approved S3 object? | Destination role's requested action and resource scope, plus applicable resource rules | The known training report opens successfully |
+| Can the session read an unapproved training report or upload one? | Least-privilege restrictions and resource-side controls | The service rejects the out-of-scope requests |
+| Can an employee outside the approved actor group use the same path? | Originating and destination configuration for the employee's actual role | The assumption attempt is refused |
 
-The principal that assumes a role can be an IAM user or role in the same account, a principal in another account, an AWS service (for example the Lambda or EC2 service), or an external identity provider through federation.
+STS returns a session token and expiration with temporary access credentials. Applications need all the required pieces and a renewal plan before they expire. Keep temporary credentials out of support logs and screenshots. Where a role session already assumes another role, the CLI and API role chain limits the next session to one hour. Work that can continue longer needs an approved refresh mechanism or a different designated credential path.
 
-### STS operations you should recognize
+## Adapt the vendor's trusted role example
 
-| API | Used for |
-|---|---|
-| `AssumeRole` | A principal in your account or another account takes a role. The common call for cross-account access. |
-| `AssumeRoleWithSAML` | A user authenticated by a SAML 2.0 identity provider takes a role. |
-| `AssumeRoleWithWebIdentity` | A user authenticated by a web identity provider (for example OIDC) takes a role. Amazon Cognito wraps this for mobile and web apps. |
-| `GetSessionToken` | An IAM user gets temporary credentials, often to prove MFA. |
-| `GetFederationToken` | A custom broker gets credentials for a federated user. |
-
-### Service roles, instance profiles and service-linked roles
-
-A **service role** is a role that an AWS service assumes to act in your account, for example a role that CloudFormation uses to create resources. An **instance profile** is the container that passes a role to an EC2 instance, so the application reads credentials from the instance metadata service and never stores keys. Lambda functions have an execution role. ECS tasks have a task role. A **service-linked role** is predefined by a service, it is created for you, and you cannot change its permissions. EKS pods can get roles for service accounts, so each workload has its own permissions.
-
-### Cross-account access with roles
-
-There are two ways to let another account use a resource.
-
-1. **Role in the resource account.** The production account creates a role whose trust policy names the analytics account (or a specific role there). Analysts assume that role, and the permission policy limits what they can read. Their identity-based policy in the analytics account must also allow `sts:AssumeRole` on that role ARN. When they assume the role they give up their original permissions for the session and use only the role's permissions.
-2. **Resource-based policy.** Some services let you name a principal from another account directly in the resource policy (S3 bucket policy, SQS queue policy, KMS key policy, SNS topic policy, Lambda resource policy). The caller keeps its own identity and permissions. For a cross-account request, both sides must allow it: the resource policy in the owning account and an identity-based policy in the caller's account.
-
-Roles suit situations where a person or tool needs several services in the other account. Resource policies suit one resource that many accounts use, or services where the caller must keep its own identity, for example an S3 bucket receiving logs from several accounts.
-
-### Third parties and the confused deputy problem
-
-When a vendor assumes a role in your account, there is a risk called the **confused deputy**: another customer of the same vendor could trick the vendor into using their own role ARN against your account. The defense is the **external ID**. You generate a unique value, add a `sts:ExternalId` condition to the trust policy, and give the value to the vendor. The vendor must present it when assuming the role. In the same spirit, use `aws:SourceArn` and `aws:SourceAccount` conditions when an AWS service acts on your behalf.
-
-### Role switching in the console
-
-A user who signed in with one account can switch to a role in another account. The console shows the active role in the banner and the user can switch back. CloudTrail records `AssumeRole` calls with the original identity, so you can trace who did what. Setting a session name or requiring `sts:SourceIdentity` helps keep that trail clear.
-
-### Limiting who can assume a role
-
-Trust policy conditions can require MFA (`aws:MultiFactorAuthPresent`), limit to your organization (`aws:PrincipalOrgID`) and restrict to named principals. Prefer naming a role or an organization, and avoid trusting a whole account root unless you also control what that account's administrators delegate.
-
-## How it works in practice
-
-Goal: analysts in account `222233334444` read the `orders-prod` bucket in production account `111122223333`.
-
-Trust policy on the production role `AnalyticsReadOnly`:
+The [AWS cross-account delegation tutorial](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html) describes an originating actor who assumes a role in a destination account to access S3. This sample trusts one named workload role from the originating account. The account ID and role name are placeholders. The trust policy belongs on the destination role. A separate destination permissions policy must allow the specific approved object reads.
 
 ```json
 {
   "Version": "2012-10-17",
-  "Statement": [{
-    "Effect": "Allow",
-    "Principal": { "AWS": "arn:aws:iam::222233334444:role/AnalystsFederated" },
-    "Action": "sts:AssumeRole",
-    "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
-  }]
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::111122223333:role/ReportRunnerTraining"
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
 }
 ```
 
-Permissions policy on the same role:
+Ask the owning account team to grant its `ReportRunnerTraining` role `sts:AssumeRole` to the intended destination role ARN. Bind the permissions in the destination account to the synthetic reports, then set the role's maximum session duration from the task. Avoid blanket trust for a team when the request names a single automation role. For traceability, review the originating event and the destination session identity in CloudTrail. Use a consistent session name or supported source identity scheme to help operators connect activity to the triggering job.
 
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [{
-    "Effect": "Allow",
-    "Action": ["s3:GetObject", "s3:ListBucket"],
-    "Resource": ["arn:aws:s3:::orders-prod", "arn:aws:s3:::orders-prod/*"]
-  }]
-}
-```
-
-An analyst then runs:
+In an authorized two-account sandbox, use the [STS assume-role command](https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role.html) with the originating profile. This example requests a short session and prints only its role identifier. It is an assumption check, separate from a test of resource actions. If the role is configured in an approved AWS CLI credential profile, run resource checks using that profile rather than displaying or manually copying temporary credentials.
 
 ```bash
-aws sts assume-role \
-  --role-arn arn:aws:iam::111122223333:role/AnalyticsReadOnly \
-  --role-session-name asmith-q3-report
+aws sts assume-role --profile operations-training \
+  --role-arn arn:aws:iam::444455556666:role/ApprovedReportReaderTraining \
+  --role-session-name reconciliation-test \
+  --duration-seconds 900 \
+  --query 'AssumedRoleUser.Arn' --output text
 ```
 
-The response contains temporary credentials that expire. To remove access, delete the trust relationship or the role. No keys exist anywhere, so nothing has to be hunted down.
+Before testing resources, run `aws sts get-caller-identity` using the destination role profile and verify the account and role session ARN. Then read one approved training object and try the out-of-scope read or write using the same profile. A successful role assumption alone does not establish that the object read is authorized. A credential renewal problem can also stop a job even if the policies are correct. Include a test after the first short session ends and confirm the workload follows the expected renewal path.
 
-For the monitoring vendor, create a role with `CloudWatchReadOnlyAccess` and a trust policy naming the vendor's account with a `StringEquals` condition on `sts:ExternalId`. Send the external ID over a secure channel and never reuse it between vendors.
+## Keep third-party access and passing a role scoped to the task
 
-## Common pitfalls
+Where a third-party service assumes customer roles on behalf of several customers, use the AWS external ID design with a value unique to the customer relationship. Configure the trust policy for the provider's expected principal and external ID. The value identifies the relationship for the trust check. Treat IAM authentication and the scoped role permissions as the controls protecting data. Ask the provider for a successful training test using the assigned ID and verify refusal when the required ID is absent in the sandbox. During offboarding, remove the trust entry and review any independent resource permissions.
 
-- **Only half of the cross-account permission.** A role trust policy without an allow in the caller's account (or a bucket policy without a caller allow) still fails. Check both sides.
-- **Keys for third parties.** Do not create IAM users for vendors. Use a role with an external ID.
-- **Long session durations by default.** Keep sessions short unless a job really needs more, and expect chained role sessions to be limited to one hour.
-- **Trusting `root` of another account too loosely.** Any admin of that account can then delegate access. Name a specific role when you can.
-- **Mixing up trust and permissions.** The trust policy decides who may assume. The permissions policy decides what the session may do.
-- **Storing instance credentials by hand.** Use the instance profile. Never copy credentials from a role into a file.
+Passing a role to an AWS service is a different operation. A deployment role can need `iam:PassRole` permission to choose the execution role for a Lambda function. Scope that permission to approved role ARNs and the destination AWS service where supported. The Lambda service assumes the execution role under its trust policy. The person deploying the function does not need the function's execution permissions in their own session. Include the approved execution role ARN and receiving service in the deployment review.
 
-## Exam focus
+:::exam-lens Follow the principal through each handoff
+Check who can assume the role, which session AWS creates and what the session can do. For third-party delegation, verify the expected external ID on the trust side. For service deployments, identify the role a deployer can pass and the service that will use it.
+:::
 
-- Choose roles with temporary credentials over IAM users for workloads, cross-account access and third parties.
-- Explain trust policy versus permissions policy, and when an external ID is required.
-- Choose between a cross-account role and a resource-based policy.
-- Identify the STS call that fits SAML, web identity and plain cross-account access.
-- Design role-based access control that is auditable through CloudTrail.
+## Review the caller and destination together
 
-## Summary
+During the rehearsal, the source account operator checks the active identity before attempting the role switch. The destination team owns the trust policy and confirms the caller ARN. Record the ARN returned by the role assumption call, then use an approved training profile configured to assume the role for a separate, read-only destination check. A returned role ARN proves that the trust path worked. The object read proves the subsequent AWS API authorization for that object. Review the two outcomes independently.
 
-- A role has a trust policy (who) and permissions (what). STS issues temporary credentials.
-- EC2 uses instance profiles, Lambda uses execution roles, ECS uses task roles.
-- Cross-account access works through an assumable role or a resource-based policy, and both accounts must allow it.
-- Use an external ID for third parties to prevent the confused deputy problem.
-- Conditions on trust policies (MFA, organization ID, source ARN) narrow who can assume a role.
-- Temporary access is removable in one step, and CloudTrail records each assumption.
+Schedule a second rehearsal with a role that the destination never approved. The expected outcome is a failed role assumption. Preserve the expected denial alongside the successful test and the deployment decision. If the external vendor rotates to a new AWS role, update the trust conditions through the approval process and repeat both tests. When the contract ends, remove the trust entry and review any standing resource-policy grants to the vendor as well. A change to role trust alone leaves other approved access paths to review.
