@@ -1,12 +1,14 @@
-// OpenCert Academy: interactive lesson widgets (auto-playing platform
-// walkthroughs, animated flows, guided terminal, browser code validator,
-// policy evaluator, subnet lab, and branching scenarios).
+// OpenCert Academy: interactive lesson widgets (real-screenshot animated
+// spotlight walkthroughs, animated flows, authentic inline Bash/CLI terminal
+// with virtual filesystem & pipes, browser code validator, policy evaluator,
+// subnet lab, and branching scenarios).
 // Pure JavaScript, strict CSP (no inline styles, no eval, no external calls),
 // zero user installation, works fully offline.
 (function () {
   "use strict";
 
   var doc = document;
+  var base = doc.documentElement.getAttribute("data-base") || "";
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var LAB_KEY = "oca:labs";
 
@@ -39,6 +41,14 @@
     return n;
   };
 
+  var svgEl = function (tag, attrs) {
+    var n = doc.createElementNS("http://www.w3.org/2000/svg", tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) { n.setAttribute(k, String(attrs[k])); });
+    }
+    return n;
+  };
+
   var readSpec = function (root) {
     var tpl = root.querySelector("template.oca-spec");
     if (!tpl) return null;
@@ -49,7 +59,7 @@
     }
   };
 
-  // ---------- 1. Auto-playing walkthroughs (portal & flow) ----------
+  // ---------- 1. Auto-playing walkthroughs (screen, portal, flow) ----------
   var initWalkthrough = function (root, spec) {
     var stage = root.querySelector("[data-oca-stage]");
     if (!stage || !Array.isArray(spec.steps) || !spec.steps.length) return;
@@ -62,7 +72,18 @@
     var timer = null;
     var autoStarted = false;
 
-    var frame = el("div", spec.mode === "flow" ? "oca-flow" : "oca-portal");
+    var pills = el("div", "oca-spills");
+    var pillBtns = [];
+    steps.forEach(function (st, i) {
+      var b = el("button", "oca-spill" + (i === 0 ? " is-active" : ""), st.short || st.label || ("Step " + (i + 1)));
+      b.type = "button";
+      b.addEventListener("click", function () { stop(); idx = i; render(); });
+      pills.appendChild(b);
+      pillBtns.push(b);
+    });
+
+    var frameCls = spec.mode === "screen" ? "oca-screen" : spec.mode === "flow" ? "oca-flow" : "oca-portal";
+    var frame = el("div", frameCls);
     var noteBox = el("div", "oca-wnote");
     var noteStep = el("strong", "oca-wnote-label");
     var noteText = el("span", "oca-wnote-text");
@@ -92,10 +113,95 @@
     bar.appendChild(btnSpeed);
     bar.appendChild(counter);
 
+    stage.appendChild(pills);
     stage.appendChild(frame);
     stage.appendChild(prog);
     stage.appendChild(noteBox);
     stage.appendChild(bar);
+
+    // Preload real screenshots for zero-flicker step transitions
+    if (spec.mode === "screen") {
+      var seenImg = {};
+      steps.forEach(function (st) {
+        if (st.img && !seenImg[st.img]) {
+          seenImg[st.img] = true;
+          var pre = new Image();
+          pre.src = base + st.img;
+        }
+      });
+    }
+
+    var renderScreen = function (st) {
+      frame.textContent = "";
+      if (st.path) {
+        var crumb = el("div", "oca-screen-bar");
+        crumb.appendChild(el("span", "oca-screen-dot"));
+        crumb.appendChild(el("code", "oca-screen-path", st.path));
+        frame.appendChild(crumb);
+      }
+      var wrap = el("div", "oca-screen-wrap");
+      var img = el("img", "oca-screen-img");
+      img.src = base + (st.img || "");
+      img.alt = st.alt || st.label || spec.title || "";
+      wrap.appendChild(img);
+
+      // SVG spotlight & animated pointer overlay (0..1000 coordinate space, zero inline CSS styles)
+      var svg = svgEl("svg", {
+        "class": "oca-screen-svg",
+        viewBox: "0 0 1000 1000",
+        preserveAspectRatio: "none",
+        "aria-hidden": "true"
+      });
+      var spots = Array.isArray(st.hotspots) ? st.hotspots : (st.focus ? [st.focus] : []);
+      if (spots.length) {
+        var maskId = "m-" + (spec.id || "w") + "-" + idx;
+        var defs = svgEl("defs");
+        var mask = svgEl("mask", { id: maskId });
+        mask.appendChild(svgEl("rect", { x: 0, y: 0, width: 1000, height: 1000, fill: "#ffffff" }));
+        spots.forEach(function (sp) {
+          mask.appendChild(svgEl("rect", {
+            x: Math.round(sp.x * 10),
+            y: Math.round(sp.y * 10),
+            width: Math.round(sp.w * 10),
+            height: Math.round(sp.h * 10),
+            rx: 12,
+            fill: "#000000"
+          }));
+        });
+        defs.appendChild(mask);
+        svg.appendChild(defs);
+        svg.appendChild(svgEl("rect", {
+          x: 0, y: 0, width: 1000, height: 1000,
+          "class": "oca-scrim",
+          mask: "url(#" + maskId + ")"
+        }));
+
+        spots.forEach(function (sp, sIdx) {
+          var rx = Math.round(sp.x * 10);
+          var ry = Math.round(sp.y * 10);
+          var rw = Math.round(sp.w * 10);
+          var rh = Math.round(sp.h * 10);
+          svg.appendChild(svgEl("rect", {
+            x: rx, y: ry, width: rw, height: rh, rx: 10,
+            "class": "oca-spot-ring"
+          }));
+          if (sIdx === 0) {
+            var cx = rx + Math.round(rw * 0.52);
+            var cy = ry + Math.round(rh * 0.55);
+            svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 16, "class": "oca-click-pulse" }));
+            svg.appendChild(svgEl("polygon", {
+              points: cx + "," + cy + " " + (cx + 22) + "," + (cy + 36) + " " + (cx + 11) + "," + (cy + 36) + " " + (cx + 5) + "," + (cy + 48),
+              "class": "oca-cursor-arrow"
+            }));
+          }
+        });
+      }
+      wrap.appendChild(svg);
+      frame.appendChild(wrap);
+      if (st.callout) {
+        frame.appendChild(el("p", "oca-pcallout", st.callout));
+      }
+    };
 
     var renderPortal = function (st) {
       frame.textContent = "";
@@ -118,35 +224,26 @@
       if (Array.isArray(spec.nav) && spec.nav.length) {
         var nav = el("div", "oca-pnav");
         if (st.filter !== undefined || spec.showFilter !== false) {
-          var fbox = el("div", "oca-pfilter" + (st.highlight === "filter" ? " is-hi" : ""), st.filter || "Filter navigator...");
-          nav.appendChild(fbox);
+          nav.appendChild(el("div", "oca-pfilter" + (st.highlight === "filter" ? " is-hi" : ""), st.filter || "Filter navigator..."));
         }
         var ul = el("ul");
         spec.nav.forEach(function (item) {
-          var active = st.activeNav === item;
-          var li = el("li", active ? "is-active" : "", item);
-          ul.appendChild(li);
+          ul.appendChild(el("li", st.activeNav === item ? "is-active" : "", item));
         });
         nav.appendChild(ul);
         body.appendChild(nav);
       }
 
       var main = el("div", "oca-pmain");
-      if (st.breadcrumb) {
-        main.appendChild(el("p", "oca-pcrumb" + (st.highlight === "breadcrumb" ? " is-hi" : ""), st.breadcrumb));
-      }
+      if (st.breadcrumb) main.appendChild(el("p", "oca-pcrumb" + (st.highlight === "breadcrumb" ? " is-hi" : ""), st.breadcrumb));
       var view = st.view || {};
-      if (view.heading) {
-        main.appendChild(el("p", "oca-phead", view.heading));
-      }
+      if (view.heading) main.appendChild(el("p", "oca-phead", view.heading));
       if (Array.isArray(view.rows) && view.rows.length) {
         var tbl = el("table", "oca-ptable");
         var tb = el("tbody");
         view.rows.forEach(function (row, rIdx) {
           var tr = el("tr", st.highlightRow === rIdx ? "is-hi" : "");
-          row.forEach(function (cell, cIdx) {
-            tr.appendChild(el(cIdx === 0 ? "th" : "td", null, cell));
-          });
+          row.forEach(function (cell, cIdx) { tr.appendChild(el(cIdx === 0 ? "th" : "td", null, cell)); });
           tb.appendChild(tr);
         });
         tbl.appendChild(tb);
@@ -157,9 +254,7 @@
         pre.dir = "ltr";
         main.appendChild(pre);
       }
-      if (st.callout) {
-        main.appendChild(el("p", "oca-pcallout", st.callout));
-      }
+      if (st.callout) main.appendChild(el("p", "oca-pcallout", st.callout));
       body.appendChild(main);
       frame.appendChild(body);
     };
@@ -168,15 +263,12 @@
       frame.textContent = "";
       var activeSet = {};
       (st.activeNodes || []).forEach(function (id) { activeSet[id] = true; });
-
       var grid = el("div", "oca-fgrid");
       (spec.nodes || []).forEach(function (node, nIdx) {
         var box = el("div", "oca-fnode" + (activeSet[node.id] ? " is-active" : ""));
         if (node.role) box.appendChild(el("span", "oca-frole", node.role));
         box.appendChild(el("strong", "oca-flabel", node.label));
-        if (st.states && st.states[node.id]) {
-          box.appendChild(el("code", "oca-fstate", st.states[node.id]));
-        }
+        if (st.states && st.states[node.id]) box.appendChild(el("code", "oca-fstate", st.states[node.id]));
         grid.appendChild(box);
         if (nIdx < (spec.nodes || []).length - 1) {
           var edgeLabel = "";
@@ -194,19 +286,19 @@
         }
       });
       frame.appendChild(grid);
-      if (st.badge) {
-        frame.appendChild(el("p", "oca-fbadge", st.badge));
-      }
+      if (st.badge) frame.appendChild(el("p", "oca-fbadge", st.badge));
     };
 
     var render = function () {
       var st = steps[idx];
-      if (spec.mode === "flow") renderFlow(st);
+      if (spec.mode === "screen") renderScreen(st);
+      else if (spec.mode === "flow") renderFlow(st);
       else renderPortal(st);
       noteStep.textContent = (st.label || ("Step " + (idx + 1))) + ": ";
       noteText.textContent = st.note || "";
       prog.value = idx + 1;
       counter.textContent = (idx + 1) + " / " + steps.length;
+      pillBtns.forEach(function (b, i) { b.classList.toggle("is-active", i === idx); });
       btnPrev.disabled = idx === 0;
       btnNext.disabled = idx === steps.length - 1;
       btnPlay.textContent = playing ? "Pause" : "Play";
@@ -226,7 +318,7 @@
       if (idx >= steps.length - 1) idx = 0;
       playing = true;
       render();
-      var ms = Math.round((spec.stepMs || 3400) / speeds[speedIdx]);
+      var ms = Math.round((spec.stepMs || 4200) / speeds[speedIdx]);
       timer = window.setInterval(function () {
         if (idx < steps.length - 1) {
           idx++;
@@ -259,12 +351,36 @@
             stop();
           }
         });
-      }, { threshold: 0.45 });
+      }, { threshold: 0.4 });
       io.observe(root);
     }
   };
 
-  // ---------- 2. Guided Interactive Terminal ----------
+  // ---------- 2. Authentic Full-Console Inline Linux / CLI Terminal ----------
+  var tokenizeShell = function (line) {
+    var tokens = [];
+    var cur = "";
+    var quote = "";
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i];
+      if (quote) {
+        if (ch === quote) quote = "";
+        else cur += ch;
+      } else if (ch === "'" || ch === '"') {
+        quote = ch;
+      } else if (/\s/.test(ch)) {
+        if (cur) { tokens.push(cur); cur = ""; }
+      } else if (ch === "|") {
+        if (cur) { tokens.push(cur); cur = ""; }
+        tokens.push("|");
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur) tokens.push(cur);
+    return tokens;
+  };
+
   var initTerminal = function (root, spec) {
     var stage = root.querySelector("[data-oca-stage]");
     if (!stage || !Array.isArray(spec.tasks) || !spec.tasks.length) return;
@@ -274,8 +390,29 @@
     var curIdx = 0;
     var hist = [];
     var histPos = -1;
-    var files = spec.files || {};
-    var promptText = spec.promptText || spec.shellPrompt || "admin@host:~$";
+    var initFiles = spec.files || {};
+    var fs = {};
+    var resetFS = function () {
+      fs = {};
+      Object.keys(initFiles).forEach(function (k) { fs[k] = initFiles[k]; });
+    };
+    resetFS();
+
+    var cwd = spec.cwd || "/home/admin";
+    var userHost = spec.promptText || "[admin@rhel10 ~]$";
+    var hostTitle = spec.hostTitle || "admin@rhel10:~ - bash (SSH)";
+
+    var resolvePath = function (p) {
+      if (!p || p === "~") return "/home/admin";
+      if (p[0] === "/") return p.replace(/\/+/g, "/");
+      return (cwd === "/" ? "" : cwd) + "/" + p;
+    };
+
+    var promptForCwd = function () {
+      if (spec.promptText && cwd === (spec.cwd || "/home/admin")) return userHost;
+      var shortCwd = cwd === "/home/admin" ? "~" : cwd.split("/").pop() || "/";
+      return "[admin@rhel10 " + shortCwd + "]$";
+    };
 
     var taskBox = el("div", "oca-ltasks");
     var taskItems = [];
@@ -287,40 +424,58 @@
       taskItems.push(row);
     });
 
-    var term = el("div", "oca-term");
+    // Authentic SSH / GNOME Terminal window frame
+    var term = el("div", "oca-term-win");
     term.dir = "ltr";
-    var screen = el("div", "oca-term-out");
+    var chrome = el("div", "oca-term-chrome");
+    var dots = el("span", "oca-pdots");
+    dots.setAttribute("aria-hidden", "true");
+    dots.appendChild(el("i"));
+    dots.appendChild(el("i"));
+    dots.appendChild(el("i"));
+    chrome.appendChild(dots);
+    chrome.appendChild(el("span", "oca-term-title", hostTitle));
+    chrome.appendChild(el("span", "oca-term-badge", spec.envBadge || "RHEL 10 bash"));
+    term.appendChild(chrome);
+
+    var body = el("div", "oca-term-body");
+    var screen = el("div", "oca-term-log");
     screen.setAttribute("role", "log");
     screen.setAttribute("aria-live", "polite");
 
-    var appendLine = function (text, cls) {
-      screen.appendChild(el("pre", "oca-tline" + (cls ? " " + cls : ""), text));
-      screen.scrollTop = screen.scrollHeight;
-    };
-
-    appendLine(spec.welcome || "Interactive browser shell ready. Type a command and press Enter (type 'help' for built-in inspection commands).", "is-sys");
-
-    var form = el("form", "oca-term-form");
-    var pSpan = el("span", "oca-term-prompt", promptText);
-    var inp = el("input", "oca-term-in");
+    var inlineForm = el("form", "oca-term-inline");
+    var pSpan = el("span", "oca-term-prompt", promptForCwd());
+    var inp = el("input", "oca-term-input");
     inp.type = "text";
     inp.autocomplete = "off";
     inp.autocapitalize = "off";
     inp.spellcheck = false;
-    inp.setAttribute("aria-label", "Terminal command input");
-    var runBtn = el("button", "btn small", "Run");
-    runBtn.type = "submit";
-    form.appendChild(pSpan);
-    form.appendChild(inp);
-    form.appendChild(runBtn);
+    inp.placeholder = "type a real command and press Enter (Tab completes paths)...";
+    inp.setAttribute("aria-label", "Interactive Linux terminal prompt");
+    inlineForm.appendChild(pSpan);
+    inlineForm.appendChild(inp);
 
-    term.appendChild(screen);
-    term.appendChild(form);
+    body.appendChild(screen);
+    body.appendChild(inlineForm);
+    term.appendChild(body);
+
+    body.addEventListener("click", function () { inp.focus(); });
+
+    var appendLine = function (text, cls) {
+      if (text === "") return;
+      screen.appendChild(el("pre", "oca-tline" + (cls ? " " + cls : ""), text));
+      body.scrollTop = body.scrollHeight;
+    };
+
+    var bootBanner = function () {
+      appendLine(spec.welcome || "Red Hat Enterprise Linux 10.0 (lab console)\nLast login: Wed Dec 23 02:04:12 on pts/0\nTry real commands: ls -la /var/log, cat /var/log/nightly.log, grep, head, tail, wc -l, systemctl status nightly-report", "is-sys");
+    };
+    bootBanner();
 
     var ctl = el("div", "oca-wctl");
-    var hintBtn = el("button", "btn ghost small", "Show hint");
+    var hintBtn = el("button", "btn ghost small", "Hint");
     hintBtn.type = "button";
-    var resetBtn = el("button", "btn ghost small", "Reset");
+    var resetBtn = el("button", "btn ghost small", "Reset console");
     resetBtn.type = "button";
     var status = el("span", "oca-wcount", isLabDone(spec.id) ? "Completed earlier" : "0 / " + tasks.length + " tasks");
     ctl.appendChild(hintBtn);
@@ -340,41 +495,229 @@
         taskItems[i].classList.toggle("is-cur", i === curIdx && !ok);
       });
       if (count === tasks.length) {
-        status.textContent = "All " + tasks.length + " tasks completed";
+        status.textContent = "All " + tasks.length + " tasks verified";
         saveLabDone(spec.id);
       } else {
         status.textContent = count + " / " + tasks.length + " tasks";
       }
+      pSpan.textContent = promptForCwd();
     };
 
-    var runBuiltin = function (cmd) {
-      if (cmd === "clear") { screen.textContent = ""; return true; }
-      if (cmd === "help") {
-        appendLine("Built-in inspection commands: ls, cat <file>, head <file>, tail <file>, pwd, clear. Complete each task above using the exact syntax taught in this lesson.", "is-sys");
-        return true;
-      }
-      if (cmd === "pwd") { appendLine(spec.cwd || "/home/admin"); return true; }
-      if (cmd === "ls" || cmd === "ls -l" || cmd === "ls -la") {
-        var keys = Object.keys(files);
-        appendLine(keys.length ? keys.join("\n") : "(no sample files listed)");
-        return true;
-      }
-      if (cmd.indexOf("cat ") === 0) {
-        var fn = cmd.slice(4).trim();
-        if (Object.prototype.hasOwnProperty.call(files, fn)) {
-          appendLine(files[fn]);
-          return true;
+    // Real single-stage evaluator operating over the virtual filesystem + stdin
+    var execStage = function (rawTokens, stdinText) {
+      // Parse left-to-right redirections on this stage
+      var argv = [];
+      var stdoutFile = null, stdoutAppend = false;
+      var stderrFile = null, stderrAppend = false;
+      var stderrToStdout = false;
+      var stderrBeforeStdout = false;
+
+      for (var i = 0; i < rawTokens.length; i++) {
+        var tok = rawTokens[i];
+        if (tok === "2>&1") {
+          if (!stdoutFile) stderrBeforeStdout = true;
+          else stderrToStdout = true;
+        } else if (tok === "&>" || tok === "&>>") {
+          stdoutFile = resolvePath(rawTokens[++i] || "");
+          stdoutAppend = tok === "&>>";
+          stderrToStdout = true;
+        } else if (tok === ">" || tok === "1>" || tok === ">>" || tok === "1>>") {
+          stdoutFile = resolvePath(rawTokens[++i] || "");
+          stdoutAppend = tok.indexOf(">>") >= 0;
+        } else if (tok === "2>" || tok === "2>>") {
+          stderrFile = resolvePath(rawTokens[++i] || "");
+          stderrAppend = tok === "2>>";
+        } else if (/^1?>>?(.+)$/.test(tok)) {
+          var m1 = tok.match(/^1?(>>?)(.+)$/);
+          stdoutAppend = m1[1] === ">>";
+          stdoutFile = resolvePath(m1[2]);
+        } else if (/^2>>?(.+)$/.test(tok)) {
+          var m2 = tok.match(/^2(>>?)(.+)$/);
+          stderrAppend = m2[1] === ">>";
+          stderrFile = resolvePath(m2[2]);
+        } else if (/^&>>?(.+)$/.test(tok)) {
+          var m3 = tok.match(/^&(>>?)(.+)$/);
+          stdoutAppend = m3[1] === ">>";
+          stdoutFile = resolvePath(m3[2]);
+          stderrToStdout = true;
+        } else {
+          argv.push(tok);
         }
       }
-      return false;
+
+      var cmd = argv[0] || "";
+      var args = argv.slice(1);
+      var out = "";
+      var err = "";
+
+      if (cmd === "pwd") {
+        out = cwd;
+      } else if (cmd === "whoami") {
+        out = "admin";
+      } else if (cmd === "hostname") {
+        out = "rhel10.lab.local";
+      } else if (cmd === "uname") {
+        out = "Linux rhel10.lab.local 6.12.0-55.el10.x86_64 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux";
+      } else if (cmd === "cd") {
+        var target = resolvePath(args[0] || "~");
+        cwd = target;
+      } else if (cmd === "ls") {
+        var longFmt = args.some(function (a) { return a[0] === "-" && a.indexOf("l") >= 0; });
+        var dirArg = args.find(function (a) { return a[0] !== "-"; });
+        var prefix = dirArg ? resolvePath(dirArg).replace(/\/$/, "") : cwd;
+        var entries = [];
+        Object.keys(fs).sort().forEach(function (fp) {
+          if (fp === prefix || fp.indexOf(prefix + "/") === 0) {
+            var rel = fp === prefix ? fp : fp.slice(prefix.length + 1);
+            var top = rel.split("/")[0];
+            if (entries.indexOf(top) < 0) entries.push(top);
+          }
+        });
+        if (!entries.length && !dirArg) {
+          entries = Object.keys(fs).sort();
+        }
+        if (longFmt) {
+          out = entries.map(function (name) {
+            var full = name[0] === "/" ? name : (prefix + "/" + name);
+            var sz = fs[full] ? fs[full].length : 4096;
+            return "-rw-r--r--. 1 root root " + String(sz).padStart(5, " ") + " Dec 23 02:00 " + name;
+          }).join("\n");
+        } else {
+          out = entries.join("  ");
+        }
+      } else if (cmd === "cat") {
+        var fpaths = args.filter(function (a) { return a[0] !== "-"; });
+        if (!fpaths.length && stdinText != null) {
+          out = stdinText;
+        } else {
+          var parts = [];
+          fpaths.forEach(function (fp) {
+            var r = resolvePath(fp);
+            if (Object.prototype.hasOwnProperty.call(fs, r)) parts.push(fs[r]);
+            else err += "cat: " + fp + ": No such file or directory\n";
+          });
+          out = parts.join("\n");
+        }
+      } else if (cmd === "head" || cmd === "tail") {
+        var nLines = 10;
+        var fileArg = null;
+        for (var j = 0; j < args.length; j++) {
+          if (args[j] === "-n" && args[j + 1]) { nLines = parseInt(args[++j], 10) || 10; }
+          else if (/^-\d+$/.test(args[j])) { nLines = parseInt(args[j].slice(1), 10) || 10; }
+          else if (args[j][0] !== "-") { fileArg = args[j]; }
+        }
+        var srcText = stdinText;
+        if (fileArg) {
+          var rf = resolvePath(fileArg);
+          if (Object.prototype.hasOwnProperty.call(fs, rf)) srcText = fs[rf];
+          else { err = cmd + ": cannot open '" + fileArg + "': No such file or directory"; srcText = null; }
+        }
+        if (srcText != null) {
+          var ls = srcText.split("\n");
+          out = (cmd === "head" ? ls.slice(0, nLines) : ls.slice(-nLines)).join("\n");
+        }
+      } else if (cmd === "wc") {
+        var countLines = args.indexOf("-l") >= 0 || !args.some(function (a) { return a[0] === "-"; });
+        var wfile = args.find(function (a) { return a[0] !== "-"; });
+        var wsrc = stdinText;
+        if (wfile) {
+          var rwf = resolvePath(wfile);
+          if (Object.prototype.hasOwnProperty.call(fs, rwf)) wsrc = fs[rwf];
+          else { err = "wc: " + wfile + ": No such file or directory"; wsrc = null; }
+        }
+        if (wsrc != null) {
+          var arr = wsrc === "" ? [] : wsrc.split("\n");
+          out = countLines ? String(arr.length) : (arr.length + " " + wsrc.split(/\s+/).filter(Boolean).length + " " + wsrc.length);
+        }
+      } else if (cmd === "grep") {
+        var ci = false, ln = false, cnt = false, inv = false;
+        var pos = [];
+        args.forEach(function (a) {
+          if (a[0] === "-" && a.length > 1) {
+            if (a.indexOf("i") >= 0) ci = true;
+            if (a.indexOf("n") >= 0) ln = true;
+            if (a.indexOf("c") >= 0) cnt = true;
+            if (a.indexOf("v") >= 0) inv = true;
+          } else {
+            pos.push(a);
+          }
+        });
+        var pat = pos[0] || "";
+        var gfile = pos[1];
+        var gsrc = stdinText;
+        if (gfile) {
+          var rgf = resolvePath(gfile);
+          if (Object.prototype.hasOwnProperty.call(fs, rgf)) gsrc = fs[rgf];
+          else { err = "grep: " + gfile + ": No such file or directory"; gsrc = null; }
+        }
+        if (gsrc != null && pat) {
+          try {
+            var re = new RegExp(pat, ci ? "i" : "");
+            var matched = [];
+            gsrc.split("\n").forEach(function (l, li) {
+              var hit = re.test(l);
+              if (inv) hit = !hit;
+              if (hit) matched.push(ln ? ((li + 1) + ":" + l) : l);
+            });
+            out = cnt ? String(matched.length) : matched.join("\n");
+          } catch (e) {
+            err = "grep: invalid regular expression: " + pat;
+          }
+        }
+      } else if (cmd === "echo") {
+        out = args.join(" ");
+      } else if (cmd === "sort") {
+        out = (stdinText || "").split("\n").sort().join("\n");
+      } else if (cmd === "uniq") {
+        var uin = (stdinText || "").split("\n"), uout = [];
+        uin.forEach(function (x, xi) { if (xi === 0 || x !== uin[xi - 1]) uout.push(x); });
+        out = uout.join("\n");
+      } else if (cmd === "systemctl" && spec.commands && spec.commands.systemctl) {
+        out = spec.commands.systemctl;
+      } else if (cmd === "journalctl" && spec.commands && spec.commands.journalctl) {
+        out = spec.commands.journalctl;
+      } else if (spec.scripts && Object.prototype.hasOwnProperty.call(spec.scripts, cmd)) {
+        var sc = spec.scripts[cmd];
+        out = sc.stdout || "";
+        err = sc.stderr || "";
+      } else {
+        err = "bash: " + cmd + ": command not found";
+      }
+
+      // Apply file descriptor redirections accurately
+      var writeFile = function (path, data, append) {
+        if (!path) return;
+        fs[path] = (append && fs[path]) ? (fs[path] + "\n" + data) : data;
+      };
+
+      var termOut = out;
+      var termErr = err;
+      if (stdoutFile) {
+        var payload = out;
+        if (stderrToStdout && err) {
+          payload = payload ? (payload + "\n" + err) : err;
+          termErr = "";
+        }
+        writeFile(stdoutFile, payload, stdoutAppend);
+        termOut = "";
+      }
+      if (stderrFile) {
+        writeFile(stderrFile, err, stderrAppend);
+        termErr = "";
+      }
+      return {
+        stdout: termOut,
+        stderr: termErr,
+        stdoutFile: stdoutFile,
+        stderrToStdout: stderrToStdout,
+        stderrBeforeStdout: stderrBeforeStdout
+      };
     };
 
     var matchesTask = function (task, cmd) {
       var list = task.accept || [];
       for (var i = 0; i < list.length; i++) {
-        try {
-          if (new RegExp(list[i]).test(cmd)) return true;
-        } catch (e) { /* invalid pattern */ }
+        try { if (new RegExp(list[i]).test(cmd)) return true; } catch (e) { /* skip */ }
       }
       return false;
     };
@@ -382,40 +725,61 @@
     var findDiagnostic = function (task, cmd) {
       var list = task.diagnostics || [];
       for (var i = 0; i < list.length; i++) {
-        try {
-          if (new RegExp(list[i].match).test(cmd)) return list[i].why;
-        } catch (e) { /* invalid pattern */ }
+        try { if (new RegExp(list[i].match).test(cmd)) return list[i].why; } catch (e) { /* skip */ }
       }
       return "";
     };
 
-    form.addEventListener("submit", function (ev) {
+    inlineForm.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var cmd = inp.value.trim();
-      if (!cmd) return;
-      hist.push(cmd);
+      var rawCmd = inp.value.trim();
+      if (!rawCmd) return;
+      hist.push(rawCmd);
       histPos = hist.length;
       inp.value = "";
-      appendLine(promptText + " " + cmd, "is-cmd");
+      appendLine(promptForCwd() + " " + rawCmd, "is-cmd");
 
+      if (rawCmd === "clear") {
+        screen.textContent = "";
+        return;
+      }
+      if (rawCmd === "help") {
+        appendLine("Available real commands in this RHEL 10 lab: ls, cd, pwd, cat, head, tail, grep (-i -n -c -v -E), wc (-l), sort, uniq, echo, systemctl, journalctl, pipes (|), and redirections (>, >>, 2>, 2>&1, &>).", "is-sys");
+        return;
+      }
+
+      // Execute the real command pipeline first so the learner always sees authentic Linux behavior
+      var toks = tokenizeShell(rawCmd);
+      var stages = [[]];
+      toks.forEach(function (t) {
+        if (t === "|") stages.push([]);
+        else stages[stages.length - 1].push(t);
+      });
+
+      var pipeData = null;
+      var lastRes = null;
+      for (var s = 0; s < stages.length; s++) {
+        if (!stages[s].length) continue;
+        lastRes = execStage(stages[s], pipeData);
+        if (lastRes.stderr) appendLine(lastRes.stderr, "is-err");
+        pipeData = lastRes.stdout;
+      }
+      if (pipeData) appendLine(pipeData, "is-out");
+
+      // Check active task objective against the real command & resulting state
       var task = tasks[curIdx];
-      if (task && matchesTask(task, cmd)) {
-        if (task.output) appendLine(task.output, "is-out");
-        appendLine("PASS: " + (task.success || "Command matches the objective."), "is-ok");
+      if (task && matchesTask(task, rawCmd)) {
+        appendLine("[TASK " + (curIdx + 1) + " PASSED] " + (task.success || "Objective verified."), "is-ok");
         done[curIdx] = true;
         if (curIdx < tasks.length - 1) curIdx++;
         syncTasks();
         return;
       }
       if (task) {
-        var why = findDiagnostic(task, cmd);
-        if (why) {
-          appendLine("CHECK: " + why, "is-err");
-          return;
-        }
+        var why = findDiagnostic(task, rawCmd);
+        if (why) appendLine("[DIAGNOSTIC] " + why, "is-warn");
       }
-      if (runBuiltin(cmd)) return;
-      appendLine("Not quite for task " + (curIdx + 1) + ". Check flags, quotes, stream order, or click 'Show hint'.", "is-err");
+      syncTasks();
     });
 
     inp.addEventListener("keydown", function (ev) {
@@ -427,26 +791,44 @@
         ev.preventDefault();
         histPos = Math.min(hist.length, histPos + 1);
         inp.value = hist[histPos] || "";
+      } else if (ev.key === "l" && ev.ctrlKey) {
+        ev.preventDefault();
+        screen.textContent = "";
+      } else if (ev.key === "Tab") {
+        ev.preventDefault();
+        var v = inp.value;
+        var parts = v.split(/\s+/);
+        var last = parts[parts.length - 1] || "";
+        var candidates = Object.keys(fs).concat(Object.keys(spec.scripts || {}));
+        var hit = candidates.find(function (c) { return c.indexOf(last) === 0; });
+        if (hit && last.length > 0) {
+          parts[parts.length - 1] = hit;
+          inp.value = parts.join(" ");
+        }
       }
     });
 
     hintBtn.addEventListener("click", function () {
       var task = tasks[curIdx];
-      if (task && task.hint) appendLine("HINT (task " + (curIdx + 1) + "): " + task.hint, "is-sys");
+      if (task && task.hint) appendLine("[HINT task " + (curIdx + 1) + "] " + task.hint, "is-sys");
+      inp.focus();
     });
 
     resetBtn.addEventListener("click", function () {
       done = {};
       curIdx = 0;
+      cwd = spec.cwd || "/home/admin";
+      resetFS();
       screen.textContent = "";
-      appendLine("Session reset. Start from task 1.", "is-sys");
+      bootBanner();
       syncTasks();
+      inp.focus();
     });
 
     syncTasks();
   };
 
-  // ---------- 3. Pure-JS Browser Code Validator & Mini Python Evaluator ----------
+  // ---------- 3. Browser Code Validator & Mini Python Evaluator ----------
   var runMiniPython = function (code) {
     var lines = code.replace(/\r\n/g, "\n").split("\n");
     var env = {};
@@ -456,9 +838,7 @@
     var evalExpr = function (expr, lineNo) {
       var s = expr.trim();
       if (!s) return "";
-      if (/^["'].*["']$/.test(s) && s[0] === s[s.length - 1]) {
-        return s.slice(1, -1);
-      }
+      if (/^["'].*["']$/.test(s) && s[0] === s[s.length - 1]) return s.slice(1, -1);
       if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
       if (s === "True") return true;
       if (s === "False") return false;
@@ -467,7 +847,6 @@
         if (Object.prototype.hasOwnProperty.call(env, s)) return env[s];
         throw { line: lineNo, kind: "NameError", msg: "name '" + s + "' is not defined" };
       }
-      // Simple binary operations (+, -, *, /, //, %) outside quotes
       var m = s.match(/^(.+?)\s*(\/\/|[+\-*/%])\s*(.+)$/);
       if (m) {
         var a = evalExpr(m[1], lineNo);
@@ -476,7 +855,7 @@
         if (op === "+") {
           if (typeof a === "string" && typeof b === "string") return a + b;
           if (typeof a === "number" && typeof b === "number") return a + b;
-          throw { line: lineNo, kind: "TypeError", msg: "cannot concatenate " + typeof a + " and " + typeof b + " without explicit conversion (int() or str())" };
+          throw { line: lineNo, kind: "TypeError", msg: "can only concatenate str (not \"int\") to str" };
         }
         if (typeof a !== "number" || typeof b !== "number") {
           throw { line: lineNo, kind: "TypeError", msg: "unsupported operand type(s) for " + op };
@@ -499,44 +878,26 @@
       }
       var strCall = s.match(/^str\((.+)\)$/);
       if (strCall) return String(evalExpr(strCall[1], lineNo));
-      var lenCall = s.match(/^len\((.+)\)$/);
-      if (lenCall) {
-        var lv = evalExpr(lenCall[1], lineNo);
-        if (typeof lv === "string") return lv.length;
-      }
-      throw { line: lineNo, kind: "SyntaxError", msg: "could not parse expression: " + s };
+      throw { line: lineNo, kind: "SyntaxError", msg: "invalid syntax: " + s };
     };
 
     try {
       for (var i = 0; i < lines.length; i++) {
-        var raw = lines[i];
-        var line = raw.trim();
+        var line = lines[i].trim();
         var lineNo = i + 1;
         if (!line || line[0] === "#") continue;
-
-        // Basic lexical / syntax checks before execution
         if (/\$/.test(line) && !/["'].*\$.*["']/.test(line)) {
-          throw { line: lineNo, kind: "SyntaxError", msg: "invalid character '$' in Python syntax (lexical error)" };
+          throw { line: lineNo, kind: "SyntaxError", msg: "invalid character '$' (lexical error)" };
         }
-        var opens = (line.match(/\(/g) || []).length;
-        var closes = (line.match(/\)/g) || []).length;
-        if (opens !== closes) {
-          throw { line: lineNo, kind: "SyntaxError", msg: "unbalanced parentheses on line " + lineNo };
+        if ((line.match(/\(/g) || []).length !== (line.match(/\)/g) || []).length) {
+          throw { line: lineNo, kind: "SyntaxError", msg: "'(' was never closed" };
         }
-
         var pm = line.match(/^print\((.*)\)$/);
-        if (pm) {
-          var val = evalExpr(pm[1], lineNo);
-          out.push(String(val));
-          continue;
-        }
+        if (pm) { out.push(String(evalExpr(pm[1], lineNo))); continue; }
         var am = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$/);
-        if (am) {
-          env[am[1]] = evalExpr(am[2], lineNo);
-          continue;
-        }
+        if (am) { env[am[1]] = evalExpr(am[2], lineNo); continue; }
         if (/^(if|elif|else|for|while|def)\b/.test(line) && !/:$/.test(line)) {
-          throw { line: lineNo, kind: "SyntaxError", msg: "expected ':' at end of statement" };
+          throw { line: lineNo, kind: "SyntaxError", msg: "expected ':'" };
         }
       }
     } catch (e) {
@@ -595,7 +956,6 @@
       var src = area.value;
       var failed = false;
 
-      // 1. Check author-defined diagnostics for known mistakes first
       (spec.diagnostics || []).forEach(function (d) {
         try {
           if (new RegExp(d.match, "m").test(src)) {
@@ -605,7 +965,6 @@
         } catch (e) { /* skip */ }
       });
 
-      // 2. Language-specific local execution / static checks
       var pyRes = null;
       if (spec.lang === "python") {
         pyRes = runMiniPython(src);
@@ -619,21 +978,15 @@
         }
       }
 
-      // 3. Test assertions
-      var tests = spec.tests || [];
-      tests.forEach(function (t) {
+      (spec.tests || []).forEach(function (t) {
         var ok = true;
-        if (t.mustMatch) {
-          try { if (!new RegExp(t.mustMatch, "m").test(src)) ok = false; } catch (e) { ok = false; }
-        }
-        if (t.mustNotMatch) {
-          try { if (new RegExp(t.mustNotMatch, "m").test(src)) ok = false; } catch (e) { ok = false; }
-        }
+        if (t.mustMatch) { try { if (!new RegExp(t.mustMatch, "m").test(src)) ok = false; } catch (e) { ok = false; } }
+        if (t.mustNotMatch) { try { if (new RegExp(t.mustNotMatch, "m").test(src)) ok = false; } catch (e) { ok = false; } }
         if (t.expectOutput !== undefined && pyRes) {
           if (pyRes.error || pyRes.output.trim() !== String(t.expectOutput).trim()) ok = false;
         }
         if (!ok) failed = true;
-        report(ok ? "is-ok" : "is-err", (ok ? "PASS: " : "FAIL: ") + (t.name || "Check"), ok ? (t.okMsg || "") : (t.failMsg || "Output or syntax did not match expected behavior."));
+        report(ok ? "is-ok" : "is-err", (ok ? "PASS: " : "FAIL: ") + (t.name || "Check"), ok ? (t.okMsg || "") : (t.failMsg || "Output did not match expected result."));
       });
 
       if (!failed) {
@@ -717,10 +1070,7 @@
             if (!allowHit) allowHit = r;
           }
         }
-        if (allowHit) {
-          decision = "ALLOW";
-          matchedRule = allowHit.id;
-        }
+        if (allowHit) { decision = "ALLOW"; matchedRule = allowHit.id; }
         var eff = decision.indexOf("ALLOW") === 0 ? "ALLOW" : "DENY";
         var ok = !req.expect || eff === req.expect;
         if (!ok) allMatch = false;

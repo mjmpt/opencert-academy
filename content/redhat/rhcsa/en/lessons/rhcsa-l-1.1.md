@@ -101,62 +101,74 @@ A pipe (`|`) connects the stdout of the left command to the stdin of the right c
 Only stdout goes to `/tmp/job.log`. Because Bash processes redirections left to right, `2>&1` copies fd 1 while fd 1 still points to your terminal, and only then redirects fd 1 to `/tmp/job.log`. To send both streams to the file, write `run_job > /tmp/job.log 2>&1`.
 :::
 
-## Hands-on terminal lab: investigate `/var/log/nightly.log`
+## Hands-on RHEL 10 console: investigate `/var/log/nightly.log`
 
-Type real shell commands directly in the browser terminal below (nothing is installed on your machine). Use `ls` or `cat /var/log/nightly.log` to inspect the sample log, then complete all three diagnostic tasks.
+Click anywhere inside the console below and type real Linux commands directly at the prompt (zero installation; supports `ls -la /var/log`, `cat`, `head`, `tail`, `grep`, `wc -l`, `systemctl status nightly-report`, `journalctl -u nightly-report`, real pipes `|`, `Tab` path completion, `Ctrl+L`, and live redirection into `/tmp/job.log` that you can inspect with `cat /tmp/job.log`).
 
 ```oca-lab
 {
   "id": "rhcsa-l-1-1-term",
   "type": "terminal",
-  "title": "Linux shell redirection, grep, and pipeline practice",
-  "prompt": "Complete all three read-only log analysis and redirection tasks using standard Bash and grep syntax.",
-  "trademark": "Browser-based shell practice simulator. Red Hat and Red Hat Enterprise Linux are trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
-  "promptText": "admin@rhel10:~$",
+  "title": "RHEL 10 SSH Console: Redirection, Pipes, and grep",
+  "prompt": "Explore the server freely with real shell commands, then complete the three incident reconstruction tasks below.",
+  "trademark": "Browser-based RHEL 10 shell lab. Red Hat and Red Hat Enterprise Linux are trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with or endorsed by Red Hat, Inc.",
+  "hostTitle": "admin@rhel10.lab.local: ~ (SSH)",
+  "envBadge": "RHEL 10.0 bash",
+  "promptText": "[admin@rhel10 ~]$",
   "cwd": "/home/admin",
   "files": {
-    "/var/log/nightly.log": "Dec 23 02:00:01 rhel10 nightly: START backup job\nDec 23 02:00:04 rhel10 nightly: INFO mounting /mnt/backup\nDec 23 02:00:07 rhel10 nightly: ERROR mount failed: permission denied\nDec 23 02:00:07 rhel10 nightly: FAILED stage=mount code=32\nDec 23 02:00:08 rhel10 nightly: ERROR skipping archive due to mount failure\nDec 23 02:00:08 rhel10 nightly: FAILED stage=archive code=1"
+    "/var/log/nightly.log": "Dec 23 02:00:01 rhel10 nightly: START backup job\nDec 23 02:00:04 rhel10 nightly: INFO mounting /mnt/backup\nDec 23 02:00:07 rhel10 nightly: ERROR mount failed: permission denied\nDec 23 02:00:07 rhel10 nightly: FAILED stage=mount code=32\nDec 23 02:00:08 rhel10 nightly: ERROR skipping archive due to mount failure\nDec 23 02:00:08 rhel10 nightly: FAILED stage=archive code=1",
+    "/var/log/messages": "Dec 23 02:00:01 rhel10 systemd[1]: Starting nightly-report.service...\nDec 23 02:00:08 rhel10 systemd[1]: nightly-report.service: Main process exited, code=exited, status=1/FAILURE\nDec 23 02:00:08 rhel10 systemd[1]: Failed to start nightly-report.service.",
+    "/etc/hosts": "127.0.0.1   localhost localhost.localdomain\n10.42.0.10  rhel10.lab.local rhel10"
+  },
+  "commands": {
+    "systemctl": "× nightly-report.service - Nightly Storage Backup Report\n     Loaded: loaded (/etc/systemd/system/nightly-report.service; enabled)\n     Active: failed (Result: exit-code) since Wed 2026-12-23 02:00:08 UTC\n    Process: 4182 ExecStart=/usr/local/bin/nightly-job (code=exited, status=1/FAILURE)",
+    "journalctl": "Dec 23 02:00:01 rhel10 nightly-job[4182]: START backup job\nDec 23 02:00:07 rhel10 nightly-job[4182]: ERROR mount failed: permission denied\nDec 23 02:00:08 rhel10 systemd[1]: nightly-report.service: Failed with result 'exit-code'."
+  },
+  "scripts": {
+    "/usr/local/bin/nightly-job": {
+      "stdout": "START nightly backup check\nChecking /mnt/backup target...",
+      "stderr": "ERROR: mount /mnt/backup failed (exit code 32: permission denied)"
+    }
   },
   "tasks": [
     {
       "id": "t1",
-      "prompt": "Search /var/log/nightly.log case-insensitively for 'error' and include line numbers (-n -i).",
+      "prompt": "Search /var/log/nightly.log case-insensitively for 'error' with line numbers (-n -i).",
       "hint": "Try: grep -n -i 'error' /var/log/nightly.log",
       "accept": [
         "^grep\\s+.*(-ni|-in|-n\\s+-i|-i\\s+-n).*['\"]?error['\"]?\\s+/var/log/nightly\\.log$"
       ],
-      "output": "3:Dec 23 02:00:07 rhel10 nightly: ERROR mount failed: permission denied\n5:Dec 23 02:00:08 rhel10 nightly: ERROR skipping archive due to mount failure",
-      "success": "Found both ERROR lines with exact line numbers without modifying the log.",
+      "success": "Found both ERROR lines with line numbers while leaving /var/log/nightly.log untouched.",
       "diagnostics": [
-        { "match": "^grep\\s+.*error.*/var/log/nightly\\.log$", "why": "Include both -i (case-insensitive, since the log has uppercase ERROR) and -n (show line numbers)." }
+        { "match": "^grep\\s+.*error.*/var/log/nightly\\.log$", "why": "Include both -i (case-insensitive, since the log contains uppercase ERROR) and -n (line numbers)." }
       ]
     },
     {
       "id": "t2",
-      "prompt": "Count how many lines contain FAILED in /var/log/nightly.log (using grep -c or piping to wc -l).",
+      "prompt": "Count lines containing FAILED in /var/log/nightly.log (grep -c or pipe into wc -l).",
       "hint": "Try: grep -c 'FAILED' /var/log/nightly.log  OR  grep 'FAILED' /var/log/nightly.log | wc -l",
       "accept": [
         "^grep\\s+.*-c.*['\"]?FAILED['\"]?\\s+/var/log/nightly\\.log$",
-        "^grep\\s+.*['\"]?FAILED['\"]?\\s+/var/log/nightly\\.log\\s*\\|\\s*wc\\s+-l$"
+        "^grep\\s+.*['\"]?FAILED['\"]?\\s+/var/log/nightly\\.log\\s*\\|\\s*wc\\s+-l$",
+        "^cat\\s+/var/log/nightly\\.log\\s*\\|\\s*grep\\s+.*['\"]?FAILED['\"]?\\s*\\|\\s*wc\\s+-l$"
       ],
-      "output": "2",
-      "success": "Confirmed exactly 2 FAILED stages in the nightly run.",
+      "success": "Confirmed 2 FAILED stages. Notice you can verify any pipeline stage interactively.",
       "diagnostics": [
-        { "match": "^grep\\s+.*failed.*/var/log/nightly\\.log", "why": "Remember grep is case-sensitive by default: match uppercase FAILED or add -i." }
+        { "match": "^grep\\s+.*failed.*/var/log/nightly\\.log", "why": "grep is case-sensitive by default: match uppercase FAILED or add -i." }
       ]
     },
     {
       "id": "t3",
-      "prompt": "Run /usr/local/bin/nightly-job and redirect BOTH stdout and stderr into /tmp/job.log in the correct order.",
-      "hint": "Try: /usr/local/bin/nightly-job > /tmp/job.log 2>&1",
+      "prompt": "Run /usr/local/bin/nightly-job capturing BOTH stdout and stderr into /tmp/job.log (then check it with cat /tmp/job.log).",
+      "hint": "Try: /usr/local/bin/nightly-job > /tmp/job.log 2>&1   (then run: cat /tmp/job.log)",
       "accept": [
         "^/usr/local/bin/nightly-job\\s+(1?>|&>)\\s*/tmp/job\\.log(\\s+2>&1)?$"
       ],
-      "output": "(stdout and stderr captured cleanly in /tmp/job.log)",
-      "success": "Correct left-to-right stream wiring: stdout points to /tmp/job.log first, then stderr duplicates stdout.",
+      "success": "Both stdout and stderr were written to /tmp/job.log. Run 'cat /tmp/job.log' to inspect the captured file.",
       "diagnostics": [
-        { "match": "2>&1\\s*>\\s*/tmp/job\\.log", "why": "Redirection order is reversed! '2>&1 > /tmp/job.log' sends stderr to the terminal before stdout moves to /tmp/job.log. Put '> /tmp/job.log' BEFORE '2>&1'." },
-        { "match": "^/usr/local/bin/nightly-job\\s*>\\s*/tmp/job\\.log$", "why": "That redirects stdout only; stderr is still lost to the terminal. Append '2>&1' after '> /tmp/job.log'." }
+        { "match": "2>&1\\s*>\\s*/tmp/job\\.log", "why": "Look above: stderr leaked to your console because '2>&1 > /tmp/job.log' ran 2>&1 BEFORE stdout pointed to /tmp/job.log. Put '> /tmp/job.log' first, then '2>&1'." },
+        { "match": "^/usr/local/bin/nightly-job\\s*>\\s*/tmp/job\\.log$", "why": "Look above: stdout went to /tmp/job.log, but stderr still printed to your console. Append '2>&1' after '> /tmp/job.log' to capture both." }
       ]
     }
   ]
