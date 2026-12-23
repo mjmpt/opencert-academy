@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/functions.html#classmethod
   title: Built-in Functions, classmethod (Python documentation)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - A class method receives the class as an implicit first argument
   - If a class method is called for a derived class, the derived class object is passed
 - url: https://docs.python.org/3/tutorial/classes.html
   title: Classes (Python tutorial)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - derived class can override any methods of its base class or classes
   - Each class instance can have attributes attached to it for maintaining its state
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A named constructor returns the wrong concrete type
 
 A fleet monitoring team stores device configuration as JSON snapshots. Engineers currently call a class-specific parser that returns base `Device` objects, even when the input describes a `Router` or `Sensor`. Subclass-only behavior is then lost, and follow-up checks fail. The maintainer needs a named constructor that uses the class through which it was called.
 
-## What you need to know
+## Class methods, bound classes, and factories
 
 ### The class method receiver
 
@@ -65,7 +65,7 @@ Input parsing should normalize representation and reject malformed fields. It do
 
 For durable data, document required keys and defaults. Missing values should not silently become permissive settings. If a subclass changes required fields, override a named parsing method or a validation hook with clear behavior. Avoid catching every exception and converting it to a generic object, because that hides corrupted records and coding defects. Raise a meaningful exception at the parsing boundary and let the caller report the source record safely.
 
-## How it works in practice
+## Construct an instance through an inherited class method
 
 The team accepts mappings containing a device name and address. The base class and two subclasses share a parser. A class attribute selects the default protocol, and subclass construction retains the derived type:
 
@@ -117,7 +117,33 @@ Do not compare only printed representations. Assert the resulting type and impor
 
 Class methods can also be called from an instance, but the instance itself is ignored except for its class. Prefer calling a factory through the intended class to communicate that no preexisting object is being modified. When reading unfamiliar code, remember that `cls` is supplied by method binding; it is not an ordinary required caller argument.
 
-## Common pitfalls
+## Exercise an alternate constructor through a derived class
+
+The [Python classmethod reference](https://docs.python.org/3/library/functions.html#classmethod) explains that a class method receives the class as its implicit first argument. The fixture uses that binding when normalizing exported data into instances.
+
+```python
+class Reading:
+    def __init__(self, code):
+        self.code = code
+
+    @classmethod
+    def parse(cls, raw):
+        return cls(raw.strip())
+
+class Reviewed(Reading):
+    def label(self):
+        return f"reviewed:{self.code}"
+
+sample = Reviewed.parse(" R14 ")
+assert type(sample) is Reviewed
+assert sample.label() == "reviewed:R14"
+assert type(Reading.parse(" R16 ")) is Reading
+print(sample.label())
+```
+
+The subclass inherits the factory and receives Reviewed as cls. Constructing the object through cls preserves the caller's concrete type. Replacing cls with Reading would still normalize the field but would create the wrong type for the subclass caller. Check both the data value and the available derived behavior when reviewing an inherited constructor.
+
+## Preserve subclass behavior in alternate constructors
 
 - **Hard-coding the base class in a factory.** `Device(...)` discards the subclass requested by the caller. Use `cls(...)` when subclass-preserving construction is intended.
 - **Using `@staticmethod` for a subclass-aware factory.** A static method has no automatically supplied class. Use `@classmethod` and accept `cls`.
@@ -125,14 +151,14 @@ Class methods can also be called from an instance, but the instance itself is ig
 - **Swallowing parsing errors.** Raise a specific failure with useful context so corrupt input does not become a plausible but incomplete object.
 - **Ignoring subclass constructor differences.** Keep a common constructor contract or override the factory where the subclass needs different arguments.
 
-## Exam focus
+## Trace the cls parameter for the exam
 
 - Identify `cls` as the implicit first argument of a class method.
 - Explain why an inherited class method receives the derived class when invoked through it.
 - Choose a class method for an alternate constructor that should preserve subclass identity.
 - Distinguish class-level construction from state changes on an existing instance.
 
-## Summary
+## Verify object value and concrete type
 
 - A class method receives the class object through which it was called.
 - `cls(...)` can create the requested subclass from shared parsing logic.

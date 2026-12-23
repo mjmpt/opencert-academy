@@ -12,7 +12,7 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/shelve.html
   title: shelve, Python object persistence
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Shelf objects support most of the methods and operations supported by dictionaries
   - By default modified objects are written only when assigned to the shelf
@@ -32,11 +32,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A stored mapping must save an edited nested record
 
 A small research office maintains named instrument profiles for its overnight calibration utility. The current program rewrites a whole JSON document whenever one profile changes, and operators want dictionary-style lookup by instrument ID. They are considering `shelve`, but need to avoid lost mutations, unsafe restored data, and simultaneous writers corrupting an operational workflow.
 
-## What you need to know
+## Shelve, mutable values, and explicit reassignment
 
 ### A shelf is a persistent mapping
 
@@ -73,7 +73,7 @@ DBM implementations have constraints. Stored objects should be fairly small, and
 
 Use `pickle` directly when the application needs to serialize a specific object graph to a file or byte stream and manages the file lifecycle itself. Use `shelve` when a small local persistent mapping with string keys is the desired interface. Use SQLite when relational tables, transactions, indexed queries, and a documented concurrency model are needed. Use JSON or another explicit interchange format when data must be inspected or consumed by other languages. Each format has boundaries; convenience does not remove validation, access control, or backup requirements.
 
-## How it works in practice
+## Persist a fixture value and reopen the shelf
 
 The calibration utility stores a plain dictionary of settings per instrument. It changes the selected setting and assigns the full updated dictionary back. Context-manager use ensures the underlying database is closed after the update.
 
@@ -109,7 +109,30 @@ If the team considers `writeback=True`, first estimate how many keys a typical r
 
 Deployment should enforce one writer. For example, a scheduled calibration job can own the shelf while interactive tools use an API provided by that job. If another tool must edit profiles, route edits through the owner or migrate to a database that supports the required access pattern. A process-local mutex does not protect against a second process. Document the shelf path, DBM environment, backup schedule, and restore procedure with the application.
 
-## Common pitfalls
+## Persist a changed value by assigning it to its key
+
+The [Python shelve example](https://docs.python.org/3/library/shelve.html#example) demonstrates reading an item, editing it, and reassigning it when writeback is disabled. The fixture uses a temporary local database created by the same run.
+
+```python
+import shelve
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as work:
+    path = str(Path(work) / "tickets")
+    with shelve.open(path) as storage:
+        storage["R14"] = ["open"]
+        state = storage["R14"]
+        state.append("reviewed")
+        storage["R14"] = state
+    with shelve.open(path, flag="r") as storage:
+        assert storage["R14"] == ["open", "reviewed"]
+        print(storage["R14"])
+```
+
+The reassignment stores the updated list explicitly under the original key. The second open tests persisted state rather than a live in-memory object. The backing store can use different implementations, so keep the complete temporary directory until the readback has finished. Shelf values use pickle internally and the documentation's trusted-input warning applies. This fixture creates and consumes only its own local data.
+
+## Limit shelf use to files the application controls
 
 - **Mutating a retrieved list and assuming it is saved.** Assign the modified value to the same shelf key.
 - **Turning on writeback without measuring.** Account for memory growth and slower synchronization at close.
@@ -118,7 +141,7 @@ Deployment should enforce one writer. For example, a scheduled calibration job c
 - **Assuming one filename or DBM format everywhere.** Treat the shelf name as a base path and test on the target platform.
 - **Leaving closure to garbage collection.** Use a context manager or close explicitly.
 
-## Exam focus
+## Trace shelf writes and checkpoints for the exam
 
 - Identify a shelf as a persistent dictionary-like mapping with string keys and pickle-backed values by default.
 - Explain why a mutated value usually needs reassignment when `writeback` is false.
@@ -126,7 +149,7 @@ Deployment should enforce one writer. For example, a scheduled calibration job c
 - Recognize that shelf files inherit pickle's untrusted-data risk.
 - Apply the documented single-writer constraint when choosing a persistence method.
 
-## Summary
+## Verify persistence after reopening
 
 - `shelve` provides keyed persistence for Python values through a DBM-style database.
 - String keys map to values serialized with pickle by default.

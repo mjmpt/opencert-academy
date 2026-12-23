@@ -12,13 +12,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/socket.html
   title: socket, Low-level networking interface
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - A pair (host, port) is used for the AF_INET address family
   - "Set blocking or non-blocking mode of the socket"
 - url: https://docs.python.org/3/library/urllib.request.html
   title: urllib.request, Extensible library for opening URLs
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - module defines functions and classes which help in opening URLs
   - The optional timeout parameter specifies a timeout in seconds
@@ -32,11 +32,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A service design needs a documented integration boundary
 
 A regional logistics company needs a nightly Python job to read shipment status from a partner's HTTPS API. A separate internal diagnostic tool must check whether a TCP service is listening on a known host and port. The team must choose an interface that matches each task and explain why a successful connection does not by itself prove that the application request succeeded.
 
-## What you need to know
+## Addresses, transports, and application contracts
 
 ### Client and server roles
 
@@ -71,7 +71,7 @@ For an API integration, the team should distinguish network reachability from ap
 | Send independent datagrams | UDP socket | Datagram send and receive operations | Loss, ordering, retries, and message validation |
 | Check whether a port accepts TCP | TCP socket connection attempt | Connect success or operating-system error | Whether the application protocol is healthy |
 
-## How it works in practice
+## Inspect a locally configured service URL
 
 For the shipment job, use an HTTP interface and set a finite timeout. The following example makes a GET request and reads a bounded response. Production code should also validate the returned status and payload shape, and should avoid logging secrets from response headers.
 
@@ -117,7 +117,24 @@ The address uses the documentation-only TEST-NET-1 range, so substitute an appro
 
 For troubleshooting, record the hostname or numeric address used, the port, the timestamp, the timeout, and the exception class. Compare DNS resolution from the job host with resolution from an operator workstation. A different result can explain why a local test succeeds while a scheduled service fails. Confirm routing and firewall policy with the responsible network team. Do not respond to a timeout by increasing the timeout indefinitely. First determine whether the delay is expected and whether the job has an overall execution budget.
 
-## Common pitfalls
+## Parse a configured URL without making a network request
+
+The [Python urllib.parse reference](https://docs.python.org/3/library/urllib.parse.html#urllib.parse.urlsplit) documents splitting a URL into scheme, network location, path, query, and fragment. The fixture uses a syntactically complete loopback URL and checks the application contract independently.
+
+```python
+from urllib.parse import urlsplit
+
+configured = "http://127.0.0.1:8080/reports?view=summary"
+parts = urlsplit(configured)
+assert parts.scheme == "http"
+assert parts.hostname == "127.0.0.1" and parts.port == 8080
+assert parts.path == "/reports" and parts.query == "view=summary"
+print(parts.path)
+```
+
+The scheme describes the application protocol the client intends to use. The hostname and port describe an endpoint, while the path and query select an application resource and view. Splitting the string does not open a socket or prove that a service is listening. Treat parsing as one check on a configured URL. A deployment that requires HTTPS or an allowlisted host needs separate validation of those requirements before connecting.
+
+## Keep address parsing separate from service validation
 
 - **Treating a port check as an application test.** A TCP handshake says nothing about credentials, URL paths, or response content. Test the actual API operation separately.
 - **Using raw sockets for routine HTTP work.** This forces the application to implement HTTP details that a client library already handles. Choose sockets when the protocol requires that level of control.
@@ -125,7 +142,7 @@ For troubleshooting, record the hostname or numeric address used, the port, the 
 - **Leaving blocking operations without a timeout.** A stalled peer can hold a worker indefinitely. Set a deadline that fits the job's service expectations.
 - **Confusing host and port.** DNS resolves a hostname to an address, while a port selects the service endpoint on that host. Check both when diagnosing connection failures.
 
-## Exam focus
+## Recognize network layers and boundaries for the exam
 
 - Explain the client-server roles in a described exchange.
 - Distinguish an application protocol such as HTTP from a transport socket.
@@ -133,7 +150,7 @@ For troubleshooting, record the hostname or numeric address used, the port, the 
 - Select a high-level HTTP client for an HTTP API and a socket for lower-level exchange.
 - Interpret a connection success as reachability evidence rather than proof of application health.
 
-## Summary
+## Check the interface contract before connecting
 
 - A client initiates a request, and a server accepts requests at an endpoint.
 - IP addressing identifies the host interface, while a port identifies a transport service.

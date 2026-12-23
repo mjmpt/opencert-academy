@@ -12,13 +12,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/pickle.html
   title: pickle, Python object serialization
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - The pickle module implements binary protocols
   - Only unpickle data you trust
 - url: https://docs.python.org/3/library/copy.html
   title: Shallow and deep copy operations
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - A shallow copy constructs a new compound object
   - A deep copy constructs a new compound object
@@ -32,11 +32,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A trusted worker needs to round-trip structured state
 
 A laboratory scheduling service writes overnight snapshots of its in-memory run records so a maintenance process can resume the next morning. A restore began failing after a developer moved a record class into a different module. The team needs a safe serialization contract that explains what pickle stores, what the application must keep stable, and which input files the restore job may read.
 
-## What you need to know
+## Pickle serialization scope and trusted input
 
 ### Serialization turns an object graph into bytes
 
@@ -71,7 +71,7 @@ Assignment creates another reference to an object. A shallow copy creates a new 
 | Make a shallow in-memory copy | `copy.copy` | Nested references remain shared |
 | Make a recursive in-memory copy | `copy.deepcopy` | Some resources cannot be copied, and shared state may be copied too |
 
-## How it works in practice
+## Round-trip a locally created object
 
 The laboratory moves the record class into a stable module and gives the snapshot a deliberate filename. The restore job uses binary mode because pickle is a byte stream. Its input path is a service-owned snapshot directory, not an uploaded file path.
 
@@ -118,7 +118,25 @@ For deployments that replace a live snapshot, write a new file and promote it on
 
 When a class moves, keep a compatibility module or write a one-time migration using trusted historical data. Do not silently rename classes and assume existing files will adapt. Record the producer release, schema version, and protocol in an outer manifest if operationally useful. The manifest is ordinary application metadata and must itself be validated. Version fields let the reader select migration logic before it relies on fields that might not exist in older records.
 
-## Common pitfalls
+## Round-trip controlled data created in the same process
+
+The [Python pickle module reference](https://docs.python.org/3/library/pickle.html#examples) provides examples of serializing Python values and reading them back. It also explicitly warns against loading untrusted pickle files. The sample creates the bytes locally from fixed report data and never accepts them from a filesystem, user, or network.
+
+```python
+import pickle
+
+source = {"ticket": "R14", "checks": ["read", "report"]}
+local_payload = pickle.dumps(source, protocol=4)
+restored = pickle.loads(local_payload)
+assert restored == source
+assert restored is not source
+assert restored["checks"] is not source["checks"]
+print(restored["ticket"])
+```
+
+The fixture's serializer and reader run in the same trusted process. The restored mapping has the same values and separate identity. Matching values do not prove compatibility for code-defined objects across releases, so test any supported stored-object version explicitly. For external data interchange choose a data-only protocol and validate the shape and limits at the boundary. Do not reuse the pickle load example for outside data.
+
+## Keep persistence inside its documented trust boundary
 
 - **Loading a user-supplied pickle.** Reject it or use a data interchange format with validation. Authentication must be checked before unpickling.
 - **Defining persistent classes in a launch script.** Move them to a stable importable module and test restoration from a separate process.
@@ -126,7 +144,7 @@ When a class moves, keep a compatibility module or write a one-time migration us
 - **Treating a successful round trip as a migration test.** Test snapshots created by earlier releases, not only objects created moments before restore.
 - **Using pickle as a database.** Add separate controls for naming, concurrency, backups, atomic updates, and schema evolution.
 
-## Exam focus
+## Recognize what pickle preserves for the exam
 
 - Distinguish `dump` and `load` file operations from `dumps` and `loads` byte operations.
 - Explain why user-defined classes must remain importable for restoration.
@@ -134,7 +152,7 @@ When a class moves, keep a compatibility module or write a one-time migration us
 - Recognize that unpickling untrusted bytes can execute code.
 - Separate serialization from copying and durable multi-user storage.
 
-## Summary
+## Verify round-trip state without treating input as trusted by default
 
 - Pickle converts Python object structures to and from Python-specific byte streams.
 - Restoring class instances depends on compatible, importable class definitions.

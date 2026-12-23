@@ -11,19 +11,19 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/urllib.request.html
   title: urllib.request, Extensible library for opening URLs
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - The urllib.request module defines functions and classes which help in opening URLs
   - The optional timeout parameter specifies a timeout in seconds
 - url: https://docs.python.org/3/library/urllib.error.html
   title: urllib.error, Exception classes raised by urllib.request
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - The base exception class is URLError
   - an HTTPError can also function as a non-exceptional file-like return value
 - url: https://docs.python.org/3/library/json.html
   title: json, JSON encoder and decoder
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Serialize obj as a JSON formatted stream
   - Decoding JSON
@@ -37,11 +37,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A REST client needs evidence of both HTTP status and JSON shape
 
 A service desk automation team must update a maintenance window through an internal REST API. A script currently sends a request and assumes that any response means success. During a test, the server returns a conflict for a stale record, but the job reports that the change completed. The client needs explicit method selection, bounded waits, response checks, and safe handling of errors.
 
-## What you need to know
+## Methods, response metadata, and application errors
 
 ### REST uses resources and HTTP semantics
 
@@ -76,7 +76,7 @@ An HTTP error and a transport error are not equivalent. A `404` says the server 
 
 Use TLS endpoints and the approved authentication mechanism. Keep tokens out of source code and logs, and do not disable certificate checks to bypass a connection problem. Log operational details such as method, status, duration, and correlation ID. Avoid retaining full bodies by default because they may contain credentials or personal data.
 
-## How it works in practice
+## Verify a bounded GET against a local test endpoint
 
 This example updates a maintenance window in a test API. The URL and field names are illustrative, so the real endpoint and concurrency behavior must come from the service's documentation. The sample uses a placeholder token read from an environment variable and never prints it.
 
@@ -145,7 +145,109 @@ Match parsing to the response. A no-content success has nothing to decode. Prese
 | Connection or timeout issue | `URLError` or timeout exception | Apply operation-aware bounded retry policy |
 | Invalid JSON response | `json.JSONDecodeError` | Report malformed service response, do not treat as success |
 
-## Common pitfalls
+## Verify HTTP status and payload only against a loopback fixture
+
+The [urllib.request reference](https://docs.python.org/3/library/urllib.request.html#urllib.request.urlopen) describes the response object, timeout, and context manager usage. The [http.server documentation](https://docs.python.org/3/library/http.server.html#http.server.BaseHTTPRequestHandler) describes dispatching requests to method handlers. The small test server listens only on loopback with an ephemeral port and publishes fixed training data.
+
+```python
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from threading import Thread
+from urllib.request import build_opener, ProxyHandler, Request
+
+class Fixture(BaseHTTPRequestHandler):
+    def do_GET(self):
+        payload = b'{"state":"ready"}'
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def log_message(self, format, *args):
+        pass
+
+with HTTPServer(("127.0.0.1", 0), Fixture) as server:
+    worker = Thread(target=server.serve_forever)
+    worker.start()
+    try:
+        url = f"http://127.0.0.1:{server.server_port}/report"
+        opener = build_opener(ProxyHandler({}))
+        with opener.open(Request(url, method="GET"), timeout=2) as response:
+            assert response.status == 200
+            assert response.headers.get_content_type() == "application/json"
+            payload = response.read(65)
+            assert len(payload) <= 64
+            assert json.loads(payload)["state"] == "ready"
+        print("ready")
+    finally:
+        server.shutdown()
+        worker.join(timeout=3)
+```
+
+The explicit no-proxy test client keeps the test on the loopback interface. The fixture checks HTTP status and content type before checking the parsed value, and the bounded read protects the sample's input contract. A real network client still needs separate cases for an HTTP error, a timeout, or malformed content. A timeout passed to urllib covers blocking operations as documented and is not, on its own, a total end-to-end deadline. The server above acts only as a local teaching fixture.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-038-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Check a loopback REST response in order",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Send one GET to the local fixture"
+    },
+    {
+      "id": "phase1",
+      "label": "Check response metadata"
+    },
+    {
+      "id": "phase2",
+      "label": "Bound, parse, and verify the body"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Send one GET to the local fixture",
+      "note": "The client connects to the configured loopback address and ephemeral port.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Check response metadata",
+      "note": "A 200 response and application/json media type match the fixture contract.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Bound, parse, and verify the body",
+      "note": "The client reads only the allowed amount and checks the expected state before closing.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep transport, status, parsing, and validation separate
 
 - Assuming a method from generic CRUD shorthand is supported by every service. Follow that endpoint's contract.
 - Treating any response body as a success. Check status and validate the representation.
@@ -154,7 +256,7 @@ Match parsing to the response. A no-content success has nothing to decode. Prese
 - Retrying a timed-out create operation without checking whether the server already processed it. Use documented idempotency support or reconcile first.
 - Logging tokens or complete payloads while debugging. Keep credentials out of logs and minimize retained data.
 
-## Exam focus
+## Trace HTTP response handling for the exam
 
 - Match `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` to the API's documented CRUD behavior.
 - Construct requests with explicit body encoding, headers, method, and timeout.
@@ -162,7 +264,7 @@ Match parsing to the response. A no-content success has nothing to decode. Prese
 - Distinguish HTTP response errors from URL or transport errors.
 - Choose retries based on operation semantics and possible server-side completion.
 
-## Summary
+## Check the server response and close client resources
 
 - REST clients use HTTP methods against documented resource URLs.
 - `Request` carries method, headers, and an optional byte body; `urlopen` performs the request.

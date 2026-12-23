@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/reference/datamodel.html#object.__lt__
   title: 'Python Data Model: Special Method Names'
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - "rich comparison"
   - Called by str(object)
 - url: https://pythoninstitute.org/pcpp1-32-101-exam-syllabus
   title: PCPP1-32-101 Exam Syllabus
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Perform Python core syntax operations
   - comparison
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A quantity object needs value-style comparison
 
 A laboratory tracks calibrated pressure gauges in a Python inventory service. Operators sort a report by calibration date, compare a gauge with an expected reading, and print a concise ticket summary. The existing class stores the right values, but comparisons fall back to identity and output contains an unhelpful object address. The team needs operators and built-ins to express the domain rules without adding special-case helper calls throughout the application.
 
-## What you need to know
+## Special methods and unsupported operand types
 
 ### Syntax operations are protocols
 
@@ -74,7 +74,7 @@ Formatting is a separate protocol. `__format__` can define the behavior of `form
 | `__index__` | slicing, `hex(value)` | Return a lossless integer representation |
 | `__str__` | `str(value)`, `print(value)` | Return readable text, not a debugging dump |
 
-## How it works in practice
+## Compare objects through Python syntax
 
 The inventory stores a pressure reading in kilopascals as a decimal-like integer count of tenths. The example uses integers so that the comparison and absolute value rules are exact. A production system that accepts fractional input could use `decimal.Decimal` and should define rounding at its input boundary.
 
@@ -127,7 +127,32 @@ The example treats each `Pressure` instance as an immutable value for the moment
 
 Keep operator overloads unsurprising. A reader encountering `abs(reading)` should expect magnitude. A reader encountering `reading + offset` should know whether the offset shares the same unit and scale. If an operation is not natural, a named method such as `convert_to()` may be clearer than syntax overload. Special methods make a class integrate with Python; they do not excuse an ambiguous model.
 
-## Common pitfalls
+## Establish a quantity comparison that rejects unrelated types
+
+The [Python data model's rich comparison methods](https://docs.python.org/3/reference/datamodel.html#object.__lt__) specify special method dispatch and the use of `NotImplemented` for unsupported operands. The example uses two quantity objects with equal counts but distinct identities.
+
+```python
+class Quantity:
+    def __init__(self, units):
+        self.units = units
+
+    def __eq__(self, other):
+        if not isinstance(other, Quantity):
+            return NotImplemented
+        return self.units == other.units
+
+first = Quantity(5)
+second = Quantity(5)
+assert first == second and first is not second
+assert Quantity.__eq__(first, 5) is NotImplemented
+assert first != 5
+assert Quantity.__hash__ is None
+print(first == second)
+```
+
+Returning the singleton lets Python apply the rest of the comparison protocol. The equality operator itself produces false for the integer fixture. The explicit method call exposes the protocol result before fallback. Because the class defines equality and no hash, Python marks its instances unhashable. That fits this fixture's mutable quantity field. If the record becomes a hash key, define a stable equality and hash contract together and test distinct equal instances.
+
+## Keep equality and hashing contracts aligned
 
 - **Returning `False` for every unfamiliar operand.** Return `NotImplemented` when the type does not implement that operand pairing, so Python can try the other side.
 - **Defining equality without considering hashing.** Immutable value objects need a compatible hash if they are intended as mapping keys; mutable values should generally remain unhashable.
@@ -135,7 +160,7 @@ Keep operator overloads unsurprising. A reader encountering `abs(reading)` shoul
 - **Making `int()` silently round.** State whether conversion truncates, rounds, or is forbidden when precision would be lost.
 - **Putting operational secrets in `__repr__`.** Diagnostic output can enter tickets and logs, so include only fields safe for that audience.
 
-## Exam focus
+## Trace operator dispatch for the exam
 
 - Match comparison operators with their special method names and operand roles.
 - Distinguish `__int__` from the lossless integer protocol provided by `__index__`.
@@ -143,7 +168,7 @@ Keep operator overloads unsurprising. A reader encountering `abs(reading)` shoul
 - Identify the distinct user-facing and diagnostic purposes of `__str__` and `__repr__`.
 - Evaluate whether the chosen equality rule is consistent with object mutability and hashing.
 
-## Summary
+## Check unrelated types and equal-looking values
 
 - Special methods connect Python syntax and built-ins to class-defined behavior.
 - Rich comparisons should implement a coherent domain rule and handle unsupported operands deliberately.

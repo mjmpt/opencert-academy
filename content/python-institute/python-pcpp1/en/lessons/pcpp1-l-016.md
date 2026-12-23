@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/collections.html
   title: Container datatypes
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - defaultdict
   - dict subclass
 - url: https://docs.python.org/3/reference/datamodel.html
   title: Data model
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - special method names
   - Every object has an identity, a type and a value
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A configuration map needs a default that does not insert
 
 A desktop inventory tool reads optional per-site configuration from dictionaries. Older site files omit the `region` key, so reports need a visible fallback. Operators also need to tell whether a value came from the file or was supplied by the default rule.
 
-## What you need to know
+## Dictionary lookup, missing values, and insertion
 
 ### Dictionary subclassing preserves familiar lookup
 
@@ -53,7 +53,7 @@ This distinction also guides serialization and display. If a method returns a de
 
 Missing data and invalid data are different conditions. A fallback can handle an omitted key, but it should not hide a present value with the wrong type or an unsupported region code. Validate values at input boundaries. Then the missing-key hook can implement a small, predictable rule. Broad exception handling around lookup is dangerous because it can turn programming errors into plausible configuration values.
 
-## How it works in practice
+## Compare bracket access with get and membership
 
 The inventory report uses `global_region` when a site file omits its own region. A dictionary subclass can provide that fallback only for bracket lookup, while keeping source membership visible.
 
@@ -92,7 +92,28 @@ Before using a custom subclass in shared code, check how the object is copied, u
 
 For deployment, avoid placing credentials or access tokens in a custom mapping simply because the class adds defaults. The subclass does not provide access control or encryption. Apply the same permissions and secret-handling rules as for an ordinary dictionary, and ensure debug output does not reveal sensitive entries. A fallback key is a convenience for configuration behavior, not a substitute for validating the complete configuration before making network or filesystem changes.
 
-## Common pitfalls
+## Verify that the missing fallback applies only to brackets
+
+The [Python dictionary reference](https://docs.python.org/3/library/stdtypes.html#dict) specifies that a dict subclass's `__missing__()` is called by square-bracket lookup, with no other operation invoking it. The fixture models an explicitly defined fallback without creating new entries.
+
+```python
+class Settings(dict):
+    def __missing__(self, key):
+        return "<unset>"
+
+settings = Settings(retries=3)
+assert settings["retries"] == 3
+assert settings["region"] == "<unset>"
+assert settings.get("region") is None
+assert "region" not in settings
+settings.setdefault("region", "local")
+assert settings["region"] == "local"
+print(settings["region"])
+```
+
+The fallback value from bracket access is returned without inserting the key. Get returns its own default for the absent key, and membership remains false. Setdefault inserts its supplied value because this example has no region entry. A test of only bracket lookups would miss a caller that used get and expected the custom fallback.
+
+## Keep default retrieval separate from mutation
 
 - **Expecting `get()` to call `__missing__`.** It does not. Use bracket lookup or write an explicit helper for the desired policy.
 - **Assuming the fallback is stored.** A custom hook can return a value without changing the dictionary. Check membership and iteration separately.
@@ -100,14 +121,14 @@ For deployment, avoid placing credentials or access tokens in a custom mapping s
 - **Choosing `defaultdict` for read-only defaults.** Its factory is intended to create and store values on missing indexed access.
 - **Overriding broad dictionary behavior for one rule.** A small hook or helper is easier to explain and test.
 
-## Exam focus
+## Trace __missing__ behavior for the exam
 
 - Recognize `dict` inheritance and a narrowly overridden behavior.
 - Distinguish `__missing__`, `get`, and membership testing.
 - Compare a custom dictionary subclass with `defaultdict` and a one-off `get` fallback.
 - Predict whether a missing-key access changes the underlying mapping.
 
-## Summary
+## Check all documented mapping access paths
 
 - Subclassing `dict` can specialize missing-key behavior while retaining mapping operations.
 - `__missing__` applies to bracket lookup through `__getitem__`.

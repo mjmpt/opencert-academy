@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/collections.html
   title: Container datatypes
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Class that simulates a list
   - list subclass
 - url: https://docs.python.org/3/reference/datamodel.html
   title: Data model
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - special method names
   - mutable
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A work queue requires validation at mutation boundaries
 
 A regional support team stores pending ticket numbers in a list shared by a small Python tool. An audit finds that imported values sometimes contain duplicates or nonpositive numbers. The team wants existing code to keep using familiar list operations while new inserts enforce the ticket-number rule.
 
-## What you need to know
+## List subclass hooks and validation coverage
 
 ### A subclass retains the parent interface
 
@@ -59,7 +59,7 @@ Validation should not leave a partially modified collection. Build and validate 
 
 Python special methods and ordinary methods provide protocol behavior, but inheriting them does not adapt them to a child class's business rules. `list.__setitem__` remains available for index and slice assignment unless deliberately replaced. A subclass can override methods, but it must understand aliases and mutation paths that change the object. If a data structure has many mutations, an internal list with a narrow public API is often easier to audit.
 
-## How it works in practice
+## Test validated append and constructor inputs
 
 The support tool accepts ticket numbers from a CSV import and later appends an individual ticket. The implementation validates initial values, `append`, and `extend`. It deliberately does not pretend that all inherited mutators are guarded. In a larger codebase, the class could instead use `collections.UserList` or composition and expose only approved operations.
 
@@ -107,7 +107,31 @@ Run the snippet with Python 3. It prints `[4102, 4103, 4104, 4105, 4106]`. An at
 
 The example's guarantee has a boundary: inherited `insert`, item assignment, slice assignment, `remove`, `pop`, and in-place addition have not been customized. A caller could violate the invariant through those routes. The class is useful for showing a targeted extension, but it is not safe to treat as a fully invariant-preserving container until all public mutation routes are covered or hidden by a narrower abstraction.
 
-## Common pitfalls
+## Verify validated append and name its coverage explicitly
+
+The [Python built-in list reference](https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types) lists multiple mutation methods. The [collections UserList reference](https://docs.python.org/3/library/collections.html#collections.UserList) describes a wrapper designed to make subclassing easier. The adapted direct subclass below demonstrates one supported mutation path and uses fixed trusted constructor values.
+
+```python
+class WorkQueue(list):
+    def append(self, ticket):
+        if not isinstance(ticket, str) or not ticket.startswith("R"):
+            raise ValueError("ticket label required")
+        super().append(ticket)
+
+queue = WorkQueue(["R01"])
+queue.append("R14")
+try:
+    queue.append("invalid")
+except ValueError:
+    assert queue == ["R01", "R14"]
+else:
+    raise AssertionError("invalid ticket accepted")
+print(queue)
+```
+
+The checked append fails before changing the list. That does not establish that other paths are checked. The base list offers initialization, extension, insertion, indexed writes, slice writes, and in-place addition. Decide what your public surface should support before claiming every mutation preserves validation. In this example the initial values are owned by the fixture and the test checks append, not arbitrary mutable sequence operations. A separate wrapper with a narrow public interface can make a production guarantee easier to test.
+
+## Audit inherited mutators before promising an invariant
 
 - **Overriding only `append`.** `extend` and assignment can also add values. Enumerate mutation paths or use a controlled wrapper.
 - **Calling the parent before validation.** A later error can leave changed state. Validate the complete batch first.
@@ -115,14 +139,14 @@ The example's guarantee has a boundary: inherited `insert`, item assignment, sli
 - **Assuming `isinstance(queue, list)` proves the invariant.** It only identifies the inheritance relationship, not how each mutation was used.
 - **Accepting `bool` accidentally.** `True` passes an `isinstance(True, int)` check. Make the accepted type policy explicit.
 
-## Exam focus
+## Trace list subtype behavior for the exam
 
 - Identify inherited operations available to a subclass of a built-in type.
 - Explain why overriding one mutator does not change all inherited mutators.
 - Use `super()` to delegate to the next implementation in the method resolution order.
 - Compare direct built-in subclassing with `UserList` when customization needs are broad.
 
-## Summary
+## Check the value after rejecting an append
 
 - A `list` subclass reuses list behavior and keeps list identity.
 - Invariants must account for every operation that can mutate the object.

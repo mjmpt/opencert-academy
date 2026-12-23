@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/tutorial/classes.html
   title: Python Tutorial, Classes
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Classes provide a means of bundling data and functionality together
   - Each class instance can have attributes attached to it for maintaining its state
 - url: https://docs.python.org/3/reference/datamodel.html
   title: Python Data Model, Objects, Values and Types
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Every object has an identity, a type and a value
   - Objects whose value can change are said to be mutable
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A service record needs independent state
 
 A regional support team tracks loaner laptops during a hardware refresh. A shared spreadsheet has duplicated serial numbers and inconsistent status values. The team needs each laptop record to carry its own serial, assigned user, and status while following one common structure. You will model that record and check that updating one device does not silently alter another.
 
-## What you need to know
+## Class definitions, instances, and field bindings
 
 ### A class defines a type
 
@@ -69,7 +69,7 @@ Assignment binds another name to an object. It does not copy the object. Thus `s
 | Instance attribute | One record's current data | Belongs to that particular instance |
 | Local variable in a method | Temporary calculation | Exists for that call and is not an attribute unless assigned through `self` |
 
-## How it works in practice
+## Create and update independent records
 
 The inventory team first agrees on which values describe a laptop and which values are temporary. A serial number and status are instance data. The accepted statuses are shared policy. The constructor rejects an empty serial and an unsupported initial status, so bad imports fail where records are created.
 
@@ -112,7 +112,30 @@ The call `Laptop("LT-204", "stock")` invokes the class and initializes a new ins
 
 Before importing a CSV, test duplicate serial behavior separately. A class instance does not enforce uniqueness across all instances. That is a collection or database responsibility. The class can validate one record's shape; an inventory repository can reject a serial already present. Keeping those responsibilities distinct avoids hidden global state in the model.
 
-## Common pitfalls
+## Use shared class metadata with independent record values
+
+The Python [class and instance variables tutorial](https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables) defines a class-wide category and distinct names for two Dog instances. The report fixture applies the same form to inventory items.
+
+```python
+class Inventory:
+    category = "equipment"
+
+    def __init__(self, number, units):
+        self.number = number
+        self.units = units
+
+north = Inventory("R14", 4)
+south = Inventory("R16", 9)
+north.units += 1
+assert north.category == south.category == Inventory.category
+assert north.units == 5 and south.units == 9
+assert "category" not in vars(north)
+print(north.units, south.units)
+```
+
+The class attribute supplies shared category metadata, while each constructor sets the number and unit count for one record. The assertion on `vars()` shows that the first object obtains category through class lookup rather than an instance field. The unit counts remain independent. A test with one instance would not reveal an accidental shared counter or collection. Add at least one other instance and update the first before verifying which state has changed.
+
+## Verify object ownership before sharing state
 
 - **Putting per-device data in the class body.** Every instance may see the same object. Initialize independent mutable values on `self`.
 - **Treating a class as a record instance.** `Laptop.status` may refer to a class attribute, while `west.status` can be a different instance attribute.
@@ -120,7 +143,7 @@ Before importing a CSV, test duplicate serial behavior separately. A class insta
 - **Using `is` for value comparison.** Use `==` for serials and statuses. Reserve identity checks for singleton-style objects or alias detection.
 - **Assuming assignment copies an instance.** Another variable name can point to the same mutable object. Construct or explicitly copy when separate state is required.
 
-## Exam focus
+## Trace class and instance attributes for the exam
 
 - Distinguish a class definition from an instance created by calling that class.
 - Identify which values belong to one instance and which are looked up on the class.
@@ -128,7 +151,7 @@ Before importing a CSV, test duplicate serial behavior separately. A class insta
 - Explain why mutable class attributes can cause state to leak between records.
 - Select equality or identity checks based on whether the question concerns value or object sameness.
 
-## Summary
+## Check one class against several records
 
 - A class defines a reusable type and its behavior.
 - Each constructor call creates an instance with its own identity.

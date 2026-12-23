@@ -12,13 +12,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/traceback.html
   title: traceback, Python Library Reference
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Print exception information and stack trace entries from traceback object tb to file
   - format_exception
 - url: https://docs.python.org/3/library/sys.html
   title: sys, Python Library Reference
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - exc_info()
 review:
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A diagnostic report needs the innermost application frame
 
 A finance operations team runs a nightly reconciliation process. A vendor file occasionally contains a bad date, and the scheduled job reports only `ValueError` in its summary. The on-call engineer needs the file-processing call path, the relevant source line, and the linked domain error, while the customer-facing report should avoid exposing server paths.
 
-## What you need to know
+## Traceback frames and structured summaries
 
 ### A traceback records where an exception traveled
 
@@ -71,7 +71,7 @@ A traceback is not a repair instruction. Read from the last frame toward the ear
 
 Traceback objects refer to frames, and frames can refer to local variables. Keeping an exception or traceback alive can therefore retain objects longer than expected. This matters for long-running services or queues that store error objects. Store a formatted, sanitized report or a compact error record when later review needs text rather than a live frame graph. Keep raw traceback objects only for a clear, bounded purpose.
 
-## How it works in practice
+## Inspect frame metadata without comparing whole traces
 
 The reconciliation boundary logs the traceback and returns a safe status. The example uses `logging` and built-in exceptions available in Python 3.
 
@@ -120,7 +120,33 @@ To inspect formatted text for a separate diagnostic sink, call `traceback.format
 | `traceback.format_exc()` | Active exception handler | Formatted string | Text-based reporting integration |
 | `sys.exc_info()` | Active exception handler | Type, value, traceback tuple | Generic handler needing the active triple |
 
-## Common pitfalls
+## Capture a concise traceback summary for a known failure
+
+The [traceback library extract_tb example](https://docs.python.org/3/library/traceback.html#traceback.extract_tb) returns structured frame summaries. The adaptation calls a validation helper through a reporting entry point.
+
+```python
+import traceback
+
+def validate(record):
+    return int(record["units"])
+
+def report():
+    return validate({"units": "bad"})
+
+try:
+    report()
+except ValueError as problem:
+    frames = traceback.extract_tb(problem.__traceback__)
+    assert [frame.name for frame in frames][-2:] == ["report", "validate"]
+    assert frames[-1].lineno > 0
+    print(frames[-1].name)
+else:
+    raise AssertionError("invalid data")
+```
+
+The final application frame belongs to validate, while report is the caller above it. The evidence checks frame names and an actual line number rather than freezing every line number against future edits. A structured summary also lets the caller choose which fields to include in a diagnostic report. Avoid exposing customer data from live local variables when a frame name and source position suffice.
+
+## Avoid carrying live frame references longer than needed
 
 - **Logging only `str(exc)`.** The message has no call path and may omit the cause. Include exception information at the handling boundary.
 - **Calling `sys.exc_info()` later.** It describes the active handled exception, not an arbitrary historical failure. Capture or serialize diagnostics in the handler.
@@ -129,14 +155,14 @@ To inspect formatted text for a separate diagnostic sink, call `traceback.format
 - **Treating a caught error as a successful job.** A handler must report partial or failed work clearly and must not silently discard the exception.
 - **Keeping traceback objects in a long-lived queue.** Frames can retain local objects. Store a sanitized formatted report when a live traceback is unnecessary.
 
-## Exam focus
+## Read frame order for the exam
 
 - Distinguish an exception message from traceback location and call-chain information.
 - Use `traceback` formatting or printing APIs in an active handler.
 - Explain what `sys.exc_info()` returns and when its values are meaningful.
 - Interpret chained traceback output without assuming the final visible frame identifies the original bad input.
 
-## Summary
+## Verify a fault's operation and class
 
 - Tracebacks connect exceptions to the frames where they were raised and propagated.
 - `traceback` can print or format the active exception and its chain.

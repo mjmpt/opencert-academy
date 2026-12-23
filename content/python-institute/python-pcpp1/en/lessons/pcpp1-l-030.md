@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/typing.html
   title: typing, Support for type hints
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - The Python runtime does not enforce function and variable type annotations
   - The typing module provides a vocabulary of more advanced type hints
 - url: https://peps.python.org/pep-0484/
   title: PEP 484 Type Hints
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - no type checking happens at runtime
   - static type analysis
@@ -32,11 +32,11 @@ status: draft
 exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
 ---
 
-## Scenario
+## A type annotation leaves a public behavior unspecified
 
 A municipal water lab maintains a Python service that reads daily sample summaries and publishes an alert when a measured value crosses a configured limit. A new developer sees `float` and `dict` annotations and assumes the service will reject a string or missing key automatically. The maintainer needs the interface to communicate expected shapes, explain what a value means, and keep actual validation in the execution path.
 
-## What you need to know
+## Type hints and API contract documentation
 
 ### Annotations communicate expectations
 
@@ -66,7 +66,7 @@ Python's annotation syntax has evolved. Built-in generic forms such as `list[str
 
 A normal type checker reads source annotations without calling application functions. Runtime frameworks may inspect annotations for separate purposes, but that behavior comes from the framework. For a defensive API, parse untrusted values explicitly, reject malformed input with a clear error, and keep the annotations aligned with the validated result. A mismatch between annotation, implementation, and documentation creates three conflicting contracts.
 
-## How it works in practice
+## Compare a type hint with the verified boundary
 
 The lab's alert function accepts a measurement and threshold in milligrams per liter. An absent measurement means the sample was not reported. The function should treat absence as no alert and compare reported values using an inclusive limit. Because values arrive from decoded JSON, the boundary parser checks shape and numeric content before calling the business function.
 
@@ -115,7 +115,32 @@ Run static analysis in the project's chosen checker as part of review. Also test
 | External payload shape | Runtime parser and tests | Guarantee future callers comply |
 | Cross-function consistency | Static type checker | Prove business rules are correct |
 
-## Common pitfalls
+## Verify a runtime bound beyond the annotated type
+
+[PEP 484](https://peps.python.org/pep-0484/) introduces type hints for static analysis without making them runtime enforcement. The [typing library documentation](https://docs.python.org/3/library/typing.html#typing.get_type_hints) describes resolved type annotations. The example adds an explicit application constraint to a typed count.
+
+```python
+from typing import get_type_hints
+
+def reserve(count: int, maximum: int) -> int:
+    '''Return the requested count when it fits the published limit.'''
+    if not 0 <= count <= maximum:
+        raise ValueError("outside capacity")
+    return count
+
+assert get_type_hints(reserve)["return"] is int
+assert reserve(4, 4) == 4
+try:
+    reserve(5, 4)
+except ValueError:
+    print("outside capacity")
+else:
+    raise AssertionError("range must be enforced")
+```
+
+Both sample counts satisfy the integer annotation. Only one satisfies the application's range policy, which must be enforced in code. The returned type and the exception contract answer different questions for callers. Static type analysis alone cannot establish that the business limit was implemented.
+
+## Document runtime checks independently of annotations
 
 - **Assuming annotations reject bad callers.** Add runtime checks at file, network, and user-input boundaries.
 - **Using a broad `dict` hint for a structured record without explanation.** Model important keys and document their units or meanings.
@@ -123,7 +148,7 @@ Run static analysis in the project's chosen checker as part of review. Also test
 - **Adding `Any` to silence every finding.** Preserve useful checking by narrowing unknown values after validation.
 - **Trusting a clean checker run without boundary tests.** Exercise malformed and missing input because static analysis does not execute those cases.
 
-## Exam focus
+## Interpret hints and docstrings for the exam
 
 - Read parameter and return annotations as expected types, not runtime guards.
 - Choose a type shape that reflects whether callers may pass mutable or read-only collections.
@@ -131,7 +156,7 @@ Run static analysis in the project's chosen checker as part of review. Also test
 - Use docstrings for units, domain meaning, effects, and behavior not conveyed by a type.
 - Notice that an annotation and a docstring must agree with the function's actual behavior.
 
-## Summary
+## Check annotation intent and actual behavior
 
 - Type hints provide a shared description for developers and static analysis tools.
 - Python does not automatically enforce ordinary function annotations at runtime.

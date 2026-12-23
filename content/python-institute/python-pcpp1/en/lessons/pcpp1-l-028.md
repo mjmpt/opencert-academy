@@ -12,14 +12,14 @@ origin: ai-draft
 sources:
 - url: https://peps.python.org/pep-0008/
   title: PEP 8, Style Guide for Python Code
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Use 4 spaces per indentation level
   - Limit all lines to a maximum of 79 characters
   - The preferred way of wrapping long lines is by using Python’s implied line continuation
 - url: https://docs.python.org/3/tutorial/
   title: The Python Tutorial
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - This tutorial introduces the reader informally to the basic concepts
   - after reading it, you will be able to read and write Python modules
@@ -33,11 +33,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A long condition hides the report's actual policy
 
 A healthcare software team must review a Python 3 maintenance script before an overnight import job runs. Its nested conditions use inconsistent indentation, long lines wrap differently in each editor, and a hurried change has mixed tabs with spaces. The script still parses on one workstation but fails on another. You need to make the structure unambiguous and the expressions easy to review before the change window.
 
-## What you need to know
+## Continuation lines, indentation, and expression layout
 
 ### Indentation is part of Python syntax
 
@@ -71,7 +71,7 @@ Whitespace around a keyword argument's equals sign differs from assignment. Use 
 | Class or function boundary | Blank lines at top level | Definitions are easy to locate |
 | Operators | Spaces around binary operators | Tokens are visually distinct |
 
-## How it works in practice
+## Run a clearly grouped multiline predicate
 
 The import job reads rows, validates that a due date is present, and selects records requiring a notice. The first example is intentionally difficult to review because its condition is compressed and its logical structure is not apparent. The corrected example uses ordinary Python 3 syntax and exposes each test without changing the intended decision.
 
@@ -110,7 +110,26 @@ Review the line-length policy before applying an automatic formatter. Formatter 
 
 For code review, inspect both source and diff. Confirm every body remains under its intended control statement, the condition retains its truth behavior, and no branch moved. Run the script with Python 3 in a safe environment and use the repository tests. A clean parser result establishes syntax only. It does not show that the logic selected the right records or that a date comparison is valid.
 
-## Common pitfalls
+## Verify that multiline layout preserves the intended condition
+
+[PEP 8's indentation examples](https://peps.python.org/pep-0008/#indentation) show implicit continuation inside delimiters and alignment of wrapped content. Its [line-break discussion](https://peps.python.org/pep-0008/#should-a-line-break-before-or-after-a-binary-operator) addresses long operator expressions. The following fixture keeps a two-part acceptance condition readable.
+
+```python
+def ready(state, size, maximum):
+    return (
+        state == "ready"
+        and 0 < size <= maximum
+    )
+
+assert ready("ready", 4, 4)
+assert not ready("pending", 4, 4)
+assert not ready("ready", 5, 4)
+print(ready("ready", 4, 4))
+```
+
+The parentheses allow the condition to continue across physical lines. The first test confirms both predicates must succeed, and the next two each isolate one condition. When a formatting change splits a longer expression, compare the actual grouping with the original contract and rerun those same cases. A layout that looks balanced is not evidence that the logic is unchanged.
+
+## Preserve semantic grouping when reformatting
 
 - **Mixing tabs and spaces.** Configure spaces, normalize the affected block, and test the resulting control flow.
 - **Breaking a line with a backslash by default.** Prefer parentheses or another implicit continuation context.
@@ -119,7 +138,7 @@ For code review, inspect both source and diff. Confirm every body remains under 
 - **Following a line limit by abbreviating names.** Wrap at a logical expression boundary instead.
 - **Adding blank lines between every statement.** Separate conceptual phases without fragmenting a short sequence.
 
-## Exam focus
+## Read PEP 8 layout guidance for the exam
 
 - Apply four-space indentation and recognize why tabs and spaces should not be mixed.
 - Select implicit continuation for a long expression and keep its structure clear.
@@ -127,7 +146,7 @@ For code review, inspect both source and diff. Confirm every body remains under 
 - Distinguish layout guidance from Python syntax and runtime behavior.
 - Review formatting changes for unintended movement of statements between blocks.
 
-## Summary
+## Use tests to verify a formatting-only change
 
 - Python indentation defines suites, so whitespace can change behavior.
 - Four spaces per indentation level and spaces instead of tabs are the PEP 8 defaults.

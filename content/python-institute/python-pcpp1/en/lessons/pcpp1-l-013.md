@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/functions.html#property
   title: Built-in functions, property (Python documentation)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Return a property attribute
   - c.x = value will invoke the setter
 - url: https://docs.python.org/3/howto/descriptor.html
   title: Descriptor guide (Python documentation)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Managed attributes
   - The descriptor’s __get__() and __set__() methods
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A public quantity must retain its allowed range
 
 A laboratory operations team imports instrument records from several systems. One importer writes a sample interval as a string, while a monitoring process expects a positive integer. The team needs existing callers to keep using `sensor.interval`, but every assignment must pass the same validation rule.
 
-## What you need to know
+## Property reads, writes, and deletions
 
 ### A property is a managed attribute
 
@@ -72,7 +72,7 @@ Properties are a language feature, not a complete data-validation framework. The
 | Property with backing field | Centralized on assignment | `sensor.interval = 5` | Stable attribute interface with an invariant |
 | Read-only computed property | No public assignment | `sensor.interval` | Value derived from other state |
 
-## How it works in practice
+## Route assignment through a validating setter
 
 The instrument importer passes strings from a CSV file, so the team chooses an explicit conversion at its boundary. The object itself accepts integers only, rejects booleans, and requires a positive interval. This keeps the model's invariant clear and prevents unrelated callers from relying on accidental coercion.
 
@@ -107,7 +107,45 @@ A property can also expose a calculated attribute without storing a duplicate va
 
 When a property setter must update multiple fields, determine what should happen if validation or a later update fails. Validate all inputs before changing state. Then make assignments in an order that leaves a coherent object. If updates require external actions or rollback, a method can be clearer than property assignment. A property should behave like setting an attribute, not disguise a transaction with surprising side effects.
 
-## Common pitfalls
+## Reject a property write before it changes the previous value
+
+The [Python property reference](https://docs.python.org/3/library/functions.html#property) demonstrates separate getter, setter, and deleter functions through decorators. The course adaptation validates a retry limit and defines reset-on-delete semantics.
+
+```python
+class RetryPolicy:
+    def __init__(self):
+        self._limit = 3
+
+    @property
+    def limit(self):
+        return self._limit
+
+    @limit.setter
+    def limit(self, value):
+        if not 1 <= value <= 8:
+            raise ValueError("limit outside range")
+        self._limit = value
+
+    @limit.deleter
+    def limit(self):
+        self._limit = 3
+
+policy = RetryPolicy()
+policy.limit = 8
+try:
+    policy.limit = 9
+except ValueError:
+    assert policy.limit == 8
+else:
+    raise AssertionError("invalid limit accepted")
+del policy.limit
+assert policy.limit == 3
+print(policy.limit)
+```
+
+The setter validates before writing to the backing attribute so failure preserves eight. The deleter deliberately resets the stored value in this interface. A different API could remove the backing attribute instead. Review the documented deletion behavior and test it separately from validation.
+
+## Keep rejected writes from changing state
 
 - **Returning the public property from its getter.** Return the backing field, or the getter calls itself repeatedly.
 - **Assigning the public property from its setter.** Store in a different attribute to avoid recursive setter calls.
@@ -115,14 +153,14 @@ When a property setter must update multiple fields, determine what should happen
 - **Bypassing validation in `__init__`.** Assign through the property if initial values must follow the same rule.
 - **Using a property for hidden expensive work.** Keep attribute reads predictable, or use a method that signals an operation.
 
-## Exam focus
+## Trace property descriptor operations for the exam
 
 - Identify how `property` connects getter, setter, and optional deleter behavior to attribute syntax.
 - Trace the public property name separately from the backing attribute to spot recursion.
 - Choose validation that handles both type and value constraints.
 - Explain why a property setter can preserve an existing caller interface while adding an invariant.
 
-## Summary
+## Check successful and failed mutations
 
 - A property manages attribute reads and writes through methods.
 - A backing field stores the value without recursively calling the public property.

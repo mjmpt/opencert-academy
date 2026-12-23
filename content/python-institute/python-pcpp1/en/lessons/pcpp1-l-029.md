@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://peps.python.org/pep-0257/
   title: PEP 257 Docstring Conventions
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - A docstring is a string literal that occurs as the first statement
   - Multi-line docstrings consist of a summary line
 - url: https://docs.python.org/3/library/inspect.html
   title: inspect, Inspect live objects
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - "Get the documentation string for an object"
 review:
@@ -31,11 +31,11 @@ status: draft
 exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
 ---
 
-## Scenario
+## A docstring does not state the behavior of a public helper
 
 A regional utility's Python team owns a command-line tool that imports meter readings and opens support tickets for rejected records. An on-call engineer can see function names but cannot tell whether a function mutates a file, what a returned count means, or which errors callers must handle. The team needs documentation that survives handoffs and can be inspected by help tools without reading implementation details.
 
-## What you need to know
+## PEP 257 structure and executable documentation
 
 ### What Python recognizes as a docstring
 
@@ -65,7 +65,7 @@ At runtime, `help(object)` presents available documentation, while `inspect.getd
 
 Docstrings also create maintenance work. Update them when behavior changes, and use precise words for units, side effects, and error conditions. A stale promise is worse than a brief but correct description because callers may build on it. During code review, check both the implementation and the public documentation. Tools can display a perfect-looking docstring even when it describes an obsolete interface.
 
-## How it works in practice
+## Test a docstring's example against the current function
 
 The utility team splits parsing from file output. The parser is deterministic and does not write files. The report writer creates a new UTF-8 CSV and returns the number of rejected rows. Their first version uses docstrings to make that distinction visible to callers.
 
@@ -116,7 +116,29 @@ That separation helps a support engineer confirm behavior before selecting a des
 | Public function | First statement in the function body | Behavior, arguments, result, effects, errors |
 | Private helper | First statement when complexity warrants it | Non-obvious assumptions or algorithm contract |
 
-## Common pitfalls
+## Exercise an API docstring with a published example style
+
+[PEP 257](https://peps.python.org/pep-0257/#one-line-docstrings) describes conventions for a concise summary, and the [doctest documentation](https://docs.python.org/3/library/doctest.html#simple-usage-checking-examples-in-docstrings) shows executing an interactive-looking example in a docstring. This fixture uses that documented verification pattern for a display helper.
+
+```python
+import doctest
+
+def label(number):
+    '''Return a ticket label for an integer number.
+
+    >>> label(14)
+    'R14'
+    '''
+    return f"R{number:02d}"
+
+assert doctest.testmod().failed == 0
+assert label(4) == "R04"
+print(label(4))
+```
+
+The first line states the action. The example verifies a common call and its exact result. The separate assertion covers the padding boundary that the docstring example does not exercise. Executable documentation can catch drift in the demonstrated case, while the rest of the test suite should still cover invalid inputs and other caller-visible rules.
+
+## Describe observable behavior and error contracts
 
 - **Putting a comment above the function and calling it a docstring.** The comment is not available in `__doc__`; use a string literal as the first statement.
 - **Writing a signature as prose.** Repeating parameter names adds little. Explain what the result represents and what effects occur.
@@ -124,7 +146,7 @@ That separation helps a support engineer confirm behavior before selecting a des
 - **Documenting intended behavior instead of actual behavior.** Confirm overwrite, mutation, and error claims against implementation and tests.
 - **Overloading a short helper with a history of every code change.** Document stable caller expectations, not a diary of implementation edits.
 
-## Exam focus
+## Recognize docstring structure for the exam
 
 - Identify which string literal becomes `__doc__` based on its location.
 - Select a concise one-line form or a summary plus detail form for the API.
@@ -132,7 +154,7 @@ That separation helps a support engineer confirm behavior before selecting a des
 - Explain what `help()` and `inspect.getdoc()` can retrieve.
 - Recognize that conventions guide documentation but do not validate runtime behavior.
 
-## Summary
+## Verify documentation examples when code changes
 
 - A docstring is the first string statement in a module, class, function, or method.
 - Triple double quotes are the consistent form, even for one-line documentation.

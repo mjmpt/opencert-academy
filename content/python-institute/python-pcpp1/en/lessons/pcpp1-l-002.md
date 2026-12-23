@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/tutorial/classes.html
   title: Python Tutorial, Classes
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Each class instance can have attributes attached to it for maintaining its state
   - the method function is declared with an explicit first argument representing the object
 - url: https://docs.python.org/3/reference/datamodel.html
   title: Python Data Model, Objects, Values and Types
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Every object has an identity, a type and a value
   - An object’s type determines the operations that the object supports
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A queue operation needs a consistent receiver
 
 A facilities team has a small Python tool that records maintenance tickets for access-control panels. The first version stores dictionaries and has separate functions for changing status, assigning a technician, and formatting a ticket. Call sites sometimes pass the wrong dictionary shape. The team wants a `Ticket` class whose methods make the supported operations clear and keep each ticket's fields together.
 
-## What you need to know
+## Methods, functions, and bound receivers
 
 ### Methods are functions defined in a class
 
@@ -69,7 +69,7 @@ When a caller passes `ticket` to another function, the function receives a refer
 | `Ticket.close(ticket, "tested")` | Yes, explicitly | Demonstration of method binding, rarely needed in application code |
 | `close(ticket, "tested")` | Only if a separate function exists | Standalone function, not an instance method lookup |
 
-## How it works in practice
+## Call operations through an object or class
 
 The facilities tool needs to ensure only open tickets are closed and to retain the technician's note. It can initialize all public fields, then provide a method for the state transition. A second method returns a display string but does not mutate the record.
 
@@ -118,7 +118,31 @@ For a maintenance import job, the caller can catch `ValueError` around construct
 
 The class is not a database transaction. If a process updates a database and then fails while updating the object, the two states can disagree. In that case, place persistence and model changes behind a carefully defined operation or reload after failure. The objective here is to understand classes, instances, attributes, and methods. Durable storage and multi-user concurrency require additional design.
 
-## Common pitfalls
+## Observe the receiver stored on a bound method
+
+The [Python methods tutorial](https://docs.python.org/3/tutorial/classes.html#method-objects) explains why calling an instance method is equivalent to passing that instance explicitly to the function on its class. The [data model](https://docs.python.org/3/reference/datamodel.html#instance-methods) makes the bound receiver available through the method object's attributes.
+
+```python
+class WorkQueue:
+    def __init__(self, name):
+        self.name = name
+
+    def label(self, status):
+        return f"{self.name}:{status}"
+
+first = WorkQueue("intake")
+second = WorkQueue("audit")
+operation = first.label
+assert operation.__self__ is first
+assert operation.__func__ is WorkQueue.label
+assert operation("open") == WorkQueue.label(first, "open")
+assert operation("open") != second.label("open")
+print(operation("open"))
+```
+
+The stored operation continues to use the first receiver after a different queue is created. Calling through the class requires supplying the receiver explicitly. This matters when registering a callback that must remain attached to one object. Verify both arguments and receiver identity when the same method can operate on several similar instances. The expected output is `intake:open`.
+
+## Check receiver and argument binding independently
 
 - **Forgetting the instance parameter.** Instance methods conventionally take `self` first, even though callers omit it in a bound call.
 - **Writing a temporary local instead of object state.** `status = "closed"` does not update the ticket; assign `self.status`.
@@ -127,7 +151,7 @@ The class is not a database transaction. If a process updates a database and the
 - **Shadowing a method with an attribute.** Avoid storing data under the same name as a callable operation.
 - **Treating class membership as input validation.** A `Ticket` instance can still contain invalid state if callers mutate public fields directly.
 
-## Exam focus
+## Recognize a bound method for the exam
 
 - Trace the implicit instance argument in a bound method call.
 - Distinguish `self.attribute` updates from local variable assignments.
@@ -135,7 +159,7 @@ The class is not a database transaction. If a process updates a database and the
 - Determine whether a method returns information, changes the instance, or does both.
 - Separate object type checks from validation of attribute values and business rules.
 
-## Summary
+## Verify an operation on the intended instance
 
 - An instance method receives the calling instance as its first argument.
 - `self` is a convention that refers to that specific object.

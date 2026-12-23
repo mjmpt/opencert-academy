@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/reference/datamodel.html#objects-values-and-types
   title: Objects, values and types (Python)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Every object has an identity, a type and a value
   - The is operator compares the identity of two objects
 - url: https://docs.python.org/3/library/copy.html
   title: copy module (Python)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Assignment statements in Python do not copy objects
   - A shallow copy constructs a new compound object
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A cache treats equal records as if they were identical objects
 
 A monitoring vendor runs a Python 3 service that stores parsed alert records in a cache. A new deduplication check uses `is` to decide whether two records represent the same alert. The check works in a small test but misses equivalent records created by separate JSON responses. The on-call engineer needs to distinguish object identity from value equality and choose a stable comparison for the alert key.
 
-## What you need to know
+## Identity, equality, and mutable object comparisons
 
 ### Identity, type, and value
 
@@ -61,7 +61,7 @@ Do not use `is` with a literal to test a value. For example, `status is 'ready'`
 
 A comparison does not create a copy. If the service needs an independent working record, decide explicitly whether to copy and at what depth. A shallow copy separates the outer container but keeps references to its children. A deep copy recursively copies contained objects where supported. Neither operation automatically defines what an alert record means or which fields make alerts equivalent.
 
-## How it works in practice
+## Compare equal values originating from different objects
 
 The engineer reproduces the issue with two independently parsed dictionaries. The dictionaries have the same content but distinct identities. Equality is appropriate for a simple value comparison; production deduplication should use a stable, explicit key so unrelated metadata does not accidentally change the result.
 
@@ -125,7 +125,27 @@ For debugging, print a meaningful key and a small set of values. Logging `id()` 
 | Do these records represent one alert? | Explicit domain key | Deduplication | Identity of the Python containers |
 | What identity does this object have now? | `id(a)` for diagnostics | Local debugging | A durable or portable identifier |
 
-## Common pitfalls
+## Detect a sentinel without confusing it with equal data
+
+The [Python comparison reference](https://docs.python.org/3/reference/expressions.html#is-not) defines identity using object identity rather than value equality. The fixture uses a unique object to represent missing data and two equal lists to distinguish that protocol from a data comparison.
+
+```python
+missing = object()
+first = ["R14"]
+second = ["R14"]
+alias = first
+settings = {"tickets": first}
+
+assert first == second and first is not second
+assert alias is first
+assert settings.get("absent", missing) is missing
+assert settings.get("tickets", missing) is first
+print(first == second, alias is first)
+```
+
+The sentinel is a unique object whose identity distinguishes absence from any stored value. Two lists with equal elements can remain independently mutable. An alias preserves identity even when the object changes. Test with a present value such as an empty list if emptiness also carries policy meaning, since substituting a truth test would merge absence with valid empty data.
+
+## Select identity only for sentinel or ownership questions
 
 - **Using `is` for strings or numbers.** Compare values with `==`; implementation reuse of immutable objects is not an application contract.
 - **Assuming assignment creates a backup.** It creates another binding. Use an intentional copy or serialization boundary when an independent snapshot is required.
@@ -133,14 +153,14 @@ For debugging, print a meaningful key and a small set of values. Logging `id()` 
 - **Treating `id()` as a record key.** Its value is meaningful only for an object's lifetime and is not portable across runs.
 - **Testing only one object reference.** Include separate-but-equal objects and aliases in tests to expose both cases.
 
-## Exam focus
+## Read identity and equality results for the exam
 
 - Explain the difference between object identity and value equality.
 - Choose `is` for `None` checks and `==` for ordinary value comparisons.
 - Recognize that assignment creates a binding rather than a copy.
 - Avoid relying on identity behavior of immutable literals.
 
-## Summary
+## Test aliases and separately constructed values
 
 - An object has identity, type, and value; these describe different properties.
 - `is` checks identity while `==` checks type-defined equality.

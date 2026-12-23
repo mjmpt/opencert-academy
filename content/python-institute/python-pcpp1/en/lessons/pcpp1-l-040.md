@@ -11,24 +11,24 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/csv.html
   title: csv, file reading and writing
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - The csv module implements classes to read and write tabular data in CSV format
   - DictReader
 - url: https://docs.python.org/3/library/xml.etree.elementtree.html
   title: xml.etree.ElementTree, the ElementTree XML API
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - XML tree and elements
   - Parsing XML
 - url: https://docs.python.org/3/library/logging.html
   title: logging, logging facility for Python
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Logger Objects
 - url: https://docs.python.org/3/library/configparser.html
   title: configparser, configuration file parser
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Supported INI File Structure
   - Supported Datatypes
@@ -42,11 +42,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A batch report needs explicit input and logging settings
 
 A regional maintenance firm receives daily device inventories as CSV and XML exports. A scheduled Python job normalizes the records, reads a service endpoint and retry limit from an INI file, and reports malformed input to an operations log. Recent runs have silently skipped rows because the CSV delimiter changed, while XML lookup code fails when an optional element is absent. The administrator needs explicit parsing rules and diagnostics that distinguish bad input from a failed job.
 
-## What you need to know
+## CSV fields, INI conversion, and logging output
 
 ### CSV is a structured format, not a split string
 
@@ -76,7 +76,7 @@ The `logging` module lets a program emit messages with severity levels. A module
 
 A log message should answer what happened and include useful context such as a batch identifier or source filename. It should not include passwords, access tokens, or unnecessarily complete personal records. Use exception logging such as `logger.exception()` inside an exception handler when a traceback is needed. Avoid writing the same exception at every layer, since duplicate tracebacks make incident review harder. A library should normally use a named logger and leave configuration to the calling application.
 
-## How it works in practice
+## Read configuration and run a reproducible extraction
 
 This example reads a small INI file, parses a CSV inventory, checks an XML source document, and logs each rejected record. The example uses explicit names and validation so changes to the producer contract are visible.
 
@@ -132,7 +132,37 @@ The CSV reader handles quoted fields and returns values as text. It does not inf
 | Runtime settings | `configparser` | Reads sections and string values | Required keys, typed conversion, allowed ranges |
 | Operational events | `logging` | Routes leveled records to handlers | Redaction, context, useful severity, handler setup |
 
-## Common pitfalls
+## Use a typed setting to filter a CSV report
+
+The [configparser quick start](https://docs.python.org/3/library/configparser.html#quick-start) demonstrates retrieving a parsed setting with an explicit type. The [CSV DictReader example](https://docs.python.org/3/library/csv.html#csv.DictReader) maps header columns to values, and the [logging HOWTO](https://docs.python.org/3/howto/logging.html#logging-variable-data) demonstrates variable arguments in a log message. The fixture uses controlled in-memory text.
+
+```python
+import configparser
+import csv
+import io
+import logging
+
+settings = configparser.ConfigParser()
+settings.read_string("[report]\nminimum=4\n")
+minimum = settings.getint("report", "minimum")
+records = csv.DictReader(io.StringIO("id,units\nR14,5\nR16,2\n"))
+selected = [row["id"] for row in records if int(row["units"]) >= minimum]
+
+messages = io.StringIO()
+logger = logging.getLogger("report.fixture")
+logger.setLevel(logging.INFO)
+logger.addHandler(logging.StreamHandler(messages))
+logger.propagate = False
+logger.info("selected=%s", len(selected))
+
+assert selected == ["R14"]
+assert messages.getvalue().strip() == "selected=1"
+print(selected)
+```
+
+The INI reader produces a typed threshold only when asked. CSV fields start as strings, so the selection also converts each units value. The log message records how many rows passed without printing their raw data. Check both the selected row IDs and the diagnostic count. For external files, document the encoding and data policy and test malformed quantities separately from valid values that intentionally fail the filter.
+
+## Keep settings, data, and diagnostics distinguishable
 
 - **Calling `split(',')` on CSV text.** Quoted values can contain delimiters. Use `csv` with the declared dialect.
 - **Opening CSV without `newline=''`.** Let the CSV module handle newline conventions through the recommended file mode.
@@ -143,7 +173,7 @@ The CSV reader handles quoted fields and returns values as text. It does not inf
 - **Configuring logging in every library module.** Create named loggers in modules and configure handlers once in the application entry point.
 - **Logging secrets to simplify debugging.** Record safe identifiers and error context while redacting sensitive values.
 
-## Exam focus
+## Recognize structured I/O tools for the exam
 
 - Choose `csv.reader` or `DictReader` for structured CSV and explain why ad hoc splitting is unsafe.
 - Parse XML using ElementTree and handle absent elements, malformed input, and namespaces.
@@ -151,7 +181,7 @@ The CSV reader handles quoted fields and returns values as text. It does not inf
 - Select logging levels and avoid duplicated setup in reusable modules.
 - Separate parsing, validation, and side effects so failures can be reported precisely.
 
-## Summary
+## Verify configuration values and actual report behavior
 
 - CSV parsing must honor quoting and dialect rules; data still needs application-level validation.
 - XML represents nested elements, and a requested element or text value may be absent.

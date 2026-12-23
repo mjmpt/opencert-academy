@@ -11,19 +11,19 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/json.html
   title: json, JSON encoder and decoder
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - JSON encoder and decoder
   - Be cautious when parsing JSON data from untrusted sources
 - url: https://docs.python.org/3/library/xml.etree.elementtree.html
   title: xml.etree.ElementTree, The ElementTree XML API
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - The ElementTree XML API
   - implements a simple and efficient API for parsing and creating XML data
 - url: https://docs.python.org/3/library/urllib.request.html
   title: urllib.request, Extensible library for opening URLs
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - The urllib.request module defines functions and classes which help in opening URLs
 review:
@@ -36,11 +36,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## Two service formats carry the same report record
 
 A regional operations team receives device inventory from two suppliers. One endpoint returns JSON, while an older inventory gateway exports XML. A nightly Python job must normalize both into the same internal records without confusing missing values, malformed payloads, or text that only looks numeric.
 
-## What you need to know
+## JSON values, XML elements, and scoped parsing
 
 ### JSON maps naturally to Python values
 
@@ -74,7 +74,7 @@ The supplier formats are external contracts, not ideal internal models. Convert 
 
 Decide how to handle unknown fields. A documented policy may ignore unused fields for compatibility or reject them to surface contract changes. Keep required identifiers strict because inventing one can merge unrelated equipment. Create XML elements and assign text or attributes through ElementTree to handle escaping. JSON serialization uses `json.dumps`. Define how optional values map because tuples become JSON arrays and XML has no JSON-style null value.
 
-## How it works in practice
+## Validate parsed types and extract expected data
 
 The operations job accepts one JSON response and one XML export, validates each, then returns the same compact internal shape. The example uses fixture strings so it can be run without contacting a live supplier.
 
@@ -141,7 +141,28 @@ Use `findall("asset")` because records are immediate children of the root. If th
 | Malformed input | `json.JSONDecodeError` | `ET.ParseError` | Classify the source and reject bad batch |
 | Optional field | Check key membership | Check attribute or child existence | Preserve absent versus empty policy |
 
-## Common pitfalls
+## Compare a JSON object and a controlled XML element
+
+The [Python JSON encoding and decoding examples](https://docs.python.org/3/library/json.html#basic-usage) document objects, arrays, and scalar values. The [ElementTree tutorial](https://docs.python.org/3/library/xml.etree.elementtree.html#parsing-xml) shows parsing XML text with `fromstring()`. The fixture uses two short, trusted strings representing the same status, and requires the expected application shape.
+
+```python
+import json
+from xml.etree import ElementTree
+
+json_input = '{"id": "R14", "state": "ready"}'
+xml_input = '<report id="R14"><state>ready</state></report>'
+record = json.loads(json_input)
+root = ElementTree.fromstring(xml_input)
+
+assert isinstance(record, dict)
+assert root.tag == "report"
+assert (record["id"], record["state"]) == (root.get("id"), root.findtext("state"))
+print(record["state"])
+```
+
+Both parsers reconstruct different in-memory representations. The subsequent comparisons check the precise fields shared by the report contracts. Valid syntax alone does not guarantee that the JSON top level is an object or that the XML root is report. Apply input limits and a parser appropriate to the trust boundary before processing external documents. These examples verify local, known values and do not load external XML resources.
+
+## Bound and validate inputs separately from syntax
 
 - Calling `json.loads` with response bytes that were decoded using an assumed encoding. Follow the service's content contract and decode explicitly.
 - Assuming successful parsing means the payload is valid for the application. Check the top-level type and required fields.
@@ -150,7 +171,7 @@ Use `findall("asset")` because records are immediate children of the root. If th
 - Converting XML text with `bool(text)`. The string `"false"` is nonempty and therefore truthy in Python.
 - Catching every exception and continuing with an empty list. That makes a broken integration look like an empty inventory.
 
-## Exam focus
+## Recognize JSON and XML parsing behavior for the exam
 
 - Distinguish JSON text loading and dumping from stream-based `load` and `dump` operations.
 - Map JSON values to Python built-in types and recognize that JSON null maps to `None`.
@@ -158,7 +179,7 @@ Use `findall("asset")` because records are immediate children of the root. If th
 - Separate syntax parsing from schema validation and normalize external formats into a consistent model.
 - Handle malformed JSON and XML with their format-specific exceptions.
 
-## Summary
+## Check both formats against the same application contract
 
 - JSON objects and arrays become Python dictionaries and lists.
 - ElementTree models XML as nested elements with tags, attributes, text, and children.
