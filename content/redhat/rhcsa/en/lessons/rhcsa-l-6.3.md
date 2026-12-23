@@ -22,86 +22,105 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Post-Reboot Incident: Production Server Returns Offline After Maintenance
+During a weekday maintenance window, a RHEL 10 web server had working IPv4 connectivity and active services. When the host rebooted overnight, SSH was unreachable and application services failed to bind their listening IP. Console inspection exposes three classic boot-networking faults: `connection.autoconnect` was disabled on the `prod` profile, an older DHCP profile had a higher autoconnect priority and hijacked `ens192`, and a custom application daemon started before networking finished configuring.
+:::
 
-A server configures perfectly in a maintenance window and returns next boot with no network. The connection profile existed but autoconnect was off, and a secondary management connection took the cable instead. Boot-time networking involves connection autoconnect flags, NetworkManager enablement, device binding, and target ordering. Runtime success without boot configuration is the recurring exam trap this lesson eliminates.
+## The four-link boot networking chain on RHEL 10
 
-## What you need to know
+Network availability after reboot depends on four links working in sequence. If any single link breaks, manual daytime testing succeeds while post-reboot grading fails:
 
-### Autoconnect decides which profiles activate at boot
+| Chain link | What it controls | Verification command |
+|---|---|---|
+| **1. `NetworkManager.service`** | Daemon managing NICs and reading `/etc/NetworkManager/system-connections/` | `systemctl is-enabled NetworkManager` |
+| **2. `connection.autoconnect`** | Whether a connection profile activates automatically when its NIC appears at boot | `nmcli -f NAME,AUTOCONNECT,AUTOCONNECT-PRIORITY,DEVICE con show` |
+| **3. Device binding & priority** | Which profile wins when two profiles match the same NIC (`ens192`) | `nmcli device status` + `connection.interface-name` |
+| **4. `network-online.target`** | Ensures network-dependent services wait until IP addresses & routes are assigned | `systemctl is-enabled NetworkManager-wait-online.service` |
 
-Each NetworkManager connection has an autoconnect flag. nmcli connection show displays it per profile. At boot, NetworkManager activates autoconnect profiles for available devices. Profiles with autoconnect off stay dormant until manually raised, however perfect their addressing. Priority values order competing profiles for the same device. The scenario connection worked when raised manually yet never at boot because autoconnect was disabled during a hasty rebuild. Verification reads the flag from the profile rather than inferring it from current connectivity.
+### Why competing profiles hijack interfaces at boot
 
-Autoconnect off means boot silence regardless of profile quality. Read the flag.
+Whenever multiple connection profiles target the same interface (or have no `connection.interface-name` restriction), NetworkManager selects the profile with the **highest `connection.autoconnect-priority`** (default `0`; higher integers like `10` win, negative values like `-10` lose). If priorities tie, NetworkManager prefers the most recently activated profile.
 
-### NetworkManager itself must be enabled
+During a rebuild, an engineer often leaves a stale `Wired connection 1` DHCP profile behind while manually activating `prod` via `nmcli connection up prod`. Everything looks fine until reboot, when `prod` stays down (`autoconnect=no`) or loses to the stale profile. Delete obsolete profiles (`nmcli connection delete "Wired connection 1"`) or bind `prod` explicitly to `ens192` with `autoconnect yes` and a positive priority.
 
-The NetworkManager service unit carries its own enablement quadrant from the services lesson. A disabled NetworkManager leaves profiles inert. Modern RHEL boots network-online.target after dispatcher completion, which services requiring network order themselves against with After=network-online.target and Wants=network-online.target. Services that start before interfaces configure race DHCP and fail spottily. Exam tasks check NetworkManager enablement, connection autoconnect, and ordering units together, because boot networking is a chain rather than a single switch.
+## Ordering network services with `network-online.target`
 
-Enable the manager, autoconnect the profiles, order the dependents. All three links matter.
+Systemd distinguishes two networking targets:
 
-### Device binding chooses the intended profile
+- **`network.target`**: minimal low-level readiness meaning network management software has started, **not** that an interface has an IP address yet.
+- **`network-online.target`**: waits until `NetworkManager-wait-online.service` confirms configured connections are actually up with IP addresses.
 
-When several profiles match one device, priority and interface-name matching decide the winner. A stale experimental profile with higher priority can hijack the production cable at boot while looking correct in daytime manual tests. nmcli device status shows state per device and its active connection. Removing or deprioritising stale profiles prevents boot identity theft. The scenario cable carried the management profile at boot exactly this way. Listing connections with their UUIDs, priorities, and interface bindings is the audit that finds hijackers before the reboot does.
+Any custom service that binds to a specific static IP (instead of `0.0.0.0`) or contacts a remote database/NFS server at startup should declare both ordering and pull dependency in its `[Unit]` section:
 
-Ambiguous bindings resolve by priority at boot. Audit competing profiles before rebooting.
-
-### Verification reboots or simulates the boot path
-
-Proof takes one of two forms: systemctl reboot followed by device and address checks, or nmcli connection down and up cycles demonstrating autoconnect behaviour short of full reboot. Graded exam states usually inspect profile flags directly plus runtime state. The administrator verifies NetworkManager enabled, intended profile autoconnect yes, address present, default route present, and no competing profile unexpected. Boot networking taught as configuration plus proof replaces the rebuild-and-pray cycle that produces the scenario outage every maintenance window.
-
-Prove boot behaviour by reboot or controlled reactivation. Flags plus runtime together are evidence.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the vanishing boot network and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Make a rebuilt server network-correct at every boot.
-
-1. Audit NetworkManager enablement and every connection profile with autoconnect flags.
-2. Identify competing profiles for the production device and their priorities.
-3. Set autoconnect and priority deliberately on the intended profile.
-4. Remove or deprioritise the stale hijacking profile.
-5. Reboot and verify device state, addresses, routes, and active connection.
-
-```bash
-systemctl is-enabled NetworkManager
-nmcli connection show
-nmcli -f NAME,UUID,AUTOCONNECT connection show
-nmcli device status
-nmcli connection modify prod connection.autoconnect yes connection.autoconnect-priority 10
-systemctl reboot
+```ini
+[Unit]
+Description=Internal ERP API Server
+After=network-online.target
+Wants=network-online.target
 ```
 
-The audit reads enablement, flags, and device state before editing, because each layer can independently cause boot silence. Priority assignment resolves competition explicitly instead of hoping enumeration order agrees. The reboot closes the loop with kernel-visible proof rather than profile reading alone.
+Remember that `After=` sets startup order only; without **`Wants=network-online.target`**, systemd will not pull `network-online.target` into the boot transaction unless another unit already requires it.
 
-| Layer | Boot question | Verify by |
+## Auditing, fixing, and proving boot-time networking
+
+```bash
+# 1. Confirm NetworkManager and wait-online service are enabled
+systemctl is-enabled NetworkManager NetworkManager-wait-online.service
+
+# 2. Audit every connection profile, autoconnect flag, priority, and bound device
+nmcli -f NAME,UUID,DEVICE,AUTOCONNECT,AUTOCONNECT-PRIORITY connection show
+nmcli device status
+
+# 3. Bind prod explicitly to ens192 with autoconnect enabled and higher priority
+sudo nmcli connection modify prod \
+  connection.interface-name ens192 \
+  connection.autoconnect yes \
+  connection.autoconnect-priority 10
+
+# 4. Disable or delete the stale competing profile so it cannot hijack ens192
+sudo nmcli connection modify "Wired connection 1" connection.autoconnect no
+# Or remove completely if unneeded:
+# sudo nmcli connection delete "Wired connection 1"
+
+# 5. Confirm keyfile on disk, enable dependent network services, and prove via reboot
+sudo cat /etc/NetworkManager/system-connections/prod.nmconnection
+sudo systemctl enable --now httpd
+sudo systemctl reboot
+```
+
+After the host returns from reboot, validate every layer from the kernel outward:
+
+```bash
+nmcli device status
+ip -br addr show ens192
+ip route show
+systemctl is-active httpd && ss -tlnp | grep :80
+```
+
+When debugging slow boots caused by an unattached secondary NIC, inspect `systemd-analyze blame | head -n 15` to see whether `NetworkManager-wait-online.service` timed out waiting for a disconnected cable. Setting `connection.autoconnect no` on unused or air-gapped interfaces prevents a 30-second boot stall while keeping `prod` online cleanly. Recording the final `nmcli device status`, `ip -br addr`, and `systemctl is-enabled NetworkManager` outputs after reboot proves all four links of the boot-networking chain hold cleanly without manual intervention.
+
+## Quick reference: resolving boot-networking failures
+
+| Post-reboot symptom | Root cause to check | Immediate fix |
 |---|---|---|
-| NetworkManager unit | Enabled? | is-enabled |
-| Connection profile | Autoconnect yes? | nmcli show flag |
-| Device binding | Right profile wins? | device status active connection |
-| Dependents ordering | Services wait for network? | network-online wants |
+| Interface `ens192` shows `disconnected` after reboot | `connection.autoconnect` set to `no` | `nmcli con mod prod connection.autoconnect yes` |
+| Wrong IP assigned after reboot | Higher-priority stale profile hijacked NIC | Delete stale profile or raise `autoconnect-priority` |
+| `httpd` / custom app fails binding static IP at boot, works manually later | Missing `After=network-online.target` + `Wants=network-online.target` | Add via `systemctl edit <unit>` |
+| All interfaces unconfigured at boot | `NetworkManager.service` disabled | `systemctl enable --now NetworkManager` |
 
-## Common pitfalls
+:::predict Predict before checking: you create a new static profile `prod` on `ens192`, activate it with `nmcli connection up prod`, and confirm `ip addr` shows the right static IP. You forget to disable `autoconnect` on the original `ens192` DHCP profile, which has `autoconnect-priority 20`, while `prod` has default priority `0`. What happens after reboot?
+At boot, NetworkManager evaluates all autoconnect-enabled profiles matching `ens192` and activates the highest priority (`20`), bringing the server up on the old DHCP profile instead of `prod`. Always inspect all profiles via `nmcli -f NAME,AUTOCONNECT,AUTOCONNECT-PRIORITY con show` and delete or disable stale profiles.
+:::
 
-- **Manual up mistaken for boot readiness.** Autoconnect off hides until reboot. Read flags.
-- **Competing profiles.** Priority decides at boot, daytime tests may use the other. Audit all matches.
-- **Manager disabled.** Perfect profiles stay inert. Enable NetworkManager itself.
-- **Services racing DHCP.** Works sometimes, fails others. Order against network-online.
-- **Proving by profile reading only.** Devices and routes after reboot are runtime truth. Check both.
+:::warning Common boot-networking pitfalls
+- **Assuming `nmcli connection up prod` enables autoconnect**: `up` activates a profile for the current boot only; check `connection.autoconnect` explicitly.
+- **Leaving leftover DHCP profiles on the same interface**: delete unused profiles or set their `autoconnect` to `no` so boot behavior is deterministic.
+- **Using `After=network.target` for services binding a specific IP**: `network.target` fires before DHCP or static addressing completes; use `After=network-online.target` paired with `Wants=network-online.target`.
+- **Skipping the post-reboot check**: always prove network profiles and listening sockets (`ip -br addr`, `ip route`, `ss -tlnp`) after an actual reboot.
+:::
 
-## Exam focus
-
-- Audit NetworkManager enablement and profile autoconnect flags.
-- Resolve competing connection assignments by priority and binding.
-- Order dependent services against network-online correctly.
-- Prove boot networking with reboot verification.
-
-## Summary
-
-- The vanishing boot network comes first: read the current state before changing anything.
-- **Autoconnect decides which profiles activate at boot**: Each NetworkManager connection has an autoconnect flag.
-- **NetworkManager itself must be enabled**: The NetworkManager service unit carries its own enablement quadrant from the services lesson.
-- **Device binding chooses the intended profile**: When several profiles match one device, priority and interface-name matching decide the winner.
-- **Verification reboots or simulates the boot path**: Proof takes one of two forms: systemctl reboot followed by device and address checks, or nmcli connection down and up cycles demonstrating autoconnect behaviour short of full reboot.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-6.3 boot networking checklist
+- Verify `NetworkManager.service` and `NetworkManager-wait-online.service` enablement.
+- Configure `connection.autoconnect yes`, `connection.autoconnect-priority`, and `connection.interface-name` cleanly while removing competing profiles.
+- Order network-dependent services cleanly with `After=network-online.target` and `Wants=network-online.target`, and prove end state after reboot.
+:::

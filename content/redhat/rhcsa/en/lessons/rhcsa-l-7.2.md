@@ -22,89 +22,92 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Collaboration Ticket: Shared Project Group & Setgid Directory Setup
+Engineering needs a shared workspace at `/srv/project` owned by a new group `projectdev` (GID `3100`). Three developers (`alice`, `bob`, `carol`) must collaborate inside `/srv/project` so every new file automatically belongs to `projectdev`, nobody can delete another teammate's files inside `/srv/project`, and existing `operations` memberships stay untouched. Earlier this month, a hasty `usermod -G` command wiped a developer's `operations` group silently.
+:::
 
-Developers need shared access to a project directory tree. The administrator creates a project group, adds three engineers as supplementary members, and keeps primary groups untouched. A week later a new starter is added with the wrong usermod form and loses the operations group membership everyone assumed she kept. Group semantics, primary versus supplementary, decide who can reach shared files and must be handled precisely.
+## Primary groups vs supplementary groups
 
-## What you need to know
+On RHEL, every user account belongs to **exactly one primary group** (recorded by numeric GID in field 4 of `/etc/passwd`) and **zero or more supplementary groups** (listed by username in `/etc/group`):
 
-### Primary and supplementary groups do different jobs
+| Group membership type | Where stored | Default effect on new files | Command to change |
+|---|---|---|---|
+| **Primary group** | `/etc/passwd` (GID col 4) | Assigned as group owner of every new file created by that user (unless parent dir has `setgid`) | `usermod -g <group> <user>` |
+| **Supplementary group** | `/etc/group` | Grants access to resources owned by that group without altering default file group | **`usermod -aG <group> <user>`** (append) or `gpasswd -a <user> <group>` |
 
-Every user has exactly one primary group, shown first by id and groups output, controlling the group ownership of newly created files by default. Supplementary groups add memberships without changing that default. File access checks membership in any group, primary included. usermod -g changes the primary group, with home directory ownership following for files inside home. usermod -G sets the full supplementary list. Confusing the two forms is the scenario fault: setting supplementary groups replaced the list and removed operations access. Precision about which membership type the task needs precedes the command.
+### Managing group objects cleanly
 
-One primary, many supplementary. Name which kind the task changes before typing usermod.
+- **Create**: `sudo groupadd -g 3100 projectdev` (`-g` sets an explicit GID; `-r` creates a system group).
+- **Modify**: `sudo groupmod -n newname oldname` (rename) or `sudo groupmod -g 3200 projectdev` (change GID; remember to update existing file GIDs outside `/home` with `find / -gid 3100 -exec chgrp projectdev {} +`).
+- **Remove a single user from one supplementary group cleanly**: `sudo gpasswd -d alice projectdev` (much safer than retyping the entire list for `usermod -G`!).
+- **Delete a group**: `sudo groupdel oldgroup` (Linux refuses to delete a group while it remains any user's **primary group**; reassign primary groups with `usermod -g` first).
+- **Inspect authoritative membership**: `getent group projectdev` and `id alice`.
 
-### groupadd and groupmod manage the group objects
+## Building self-maintaining shared directories with special bits
 
-groupadd creates a group with optional GID selection. groupmod alters names and GIDs, with care for running processes using the old GID. groupdel removes groups lacking primary members, refusing while any user has it as primary. Listing groups with getent group or /etc/group inspection shows memberships in both passwd primary fields and group member lists. Exam verification reads id output per user plus group entries. Creating the project group before adding members is the sequence, because usermod to a nonexistent group fails.
+Standard `0770` permissions alone break team collaboration because files created by `alice` default to `alice:alice`, blocking `bob` from editing them, while group write on a directory lets `bob` accidentally delete `alice`'s files. Combine **group ownership** with RHEL's three **special permission bits** (the leading octal digit before `rwx`):
 
-Create groups before assigning them. Verify membership from both passwd and group records.
+| Special bit | Octal | Symbolic | Effect on directories (and files) |
+|---|---|---|---|
+| **SetUID (`s` in `u`)** | `4000` | `u+s` | Executable runs with file owner's EUID (e.g., `/usr/bin/passwd`); no standard effect on Linux dirs |
+| **SetGID (`s` in `g`)** | **`2000`** | **`g+s`** | **New files and subdirectories created inside inherit the directory's group (`projectdev`)** (and new subdirs inherit setgid too) |
+| **Sticky bit (`t` in `o`)** | **`1000`** | **`o+t`** | **Inside a shared writable directory, users can delete or rename only files they personally own** (or directory owner / `root`), just like `/tmp` (`1777`) |
 
-### Supplementary changes need append awareness
+Combining **SetGID (`2`) + Sticky (`1`) = `3`** gives **`chmod 3770 /srv/project`** (`drwxrws--T` or `drwxrwsr-t` for `3775`). Note the capitalization cue in `ls -l`: lowercase **`s`/`t`** means the underlying `x` bit is set (normal); uppercase **`S`/`T`** warns that `x` is missing.
 
-Adding one supplementary membership must preserve existing ones. usermod --append -G newgroup user extends the list safely. Plain -G replaces the entire supplementary set, which is correct only when the full intended list is specified. Revocation uses -G with the remaining list spelled out. Membership changes take effect at next login for permission purposes, a timing fact that explains why testing in the current session misleads. The scenario repair re-added operations with append semantics and verified with id after fresh login simulation through newgrp or su.
-
-Append for additions, spell the full list for replacements. Sessions pick changes up at login.
-
-### Shared directory workflows rely on group rights
-
-Project trees combine group ownership with group write permission and setgid directories so new files inherit the project group. Membership grants access, setgid preserves it across creators, and modes enforce the rest. The engineers scenario works because directory group ownership plus setgid makes every new file group-owned regardless of creator primary group. Verifying with ls -ld on the directory and test file creation as each member proves the workflow. Group administration is thus inseparable from filesystem design, not an account trivia topic.
-
-Setgid plus group ownership makes sharing self-maintaining. Verify with test files per member.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the project group enrolment and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Create a project group and enrol engineers without breaking existing memberships.
-
-1. Create the project group and confirm with getent group.
-2. Add the three engineers as supplementary members with append semantics.
-3. Confirm directory group ownership and setgid bit for shared inheritance.
-4. Test file creation as two members and check group ownership of results.
-5. Verify id output per engineer shows project group retained alongside prior memberships.
+## Executing and testing the shared `/srv/project` workflow
 
 ```bash
-groupadd projectdev
+# 1. Create the group with explicit GID and verify
+sudo groupadd -g 3100 projectdev
 getent group projectdev
-usermod --append -G projectdev alice
-usermod --append -G projectdev bob
-id alice
-groups bob
-chgrp projectdev /srv/project
-chmod 2775 /srv/project
+
+# 2. Append engineers as supplementary members WITHOUT wiping existing groups
+for u in alice bob carol; do
+  sudo usermod -aG projectdev "$u"
+  id "$u"
+done
+
+# 3. Create /srv/project with group ownership, setgid, and sticky bit
+sudo mkdir -p /srv/project
+sudo chgrp projectdev /srv/project
+sudo chmod 3770 /srv/project
 ls -ld /srv/project
+# Expected: drwxrws--T. 2 root projectdev ... /srv/project
+# (Wait: 3770 has no o+x, so T is uppercase only for others; for group, s is lowercase because g+x is set!)
+
+# 4. Prove group inheritance & sticky deletion protection in fresh user sessions
+sudo -u alice touch /srv/project/spec.txt
+ls -l /srv/project/spec.txt
+# Expected group owner: projectdev (inherited from setgid, NOT alice!)
+
+sudo -u bob rm /srv/project/spec.txt && echo "UNEXPECTED" || echo "Sticky bit blocked bob from deleting alice's file"
 ```
 
-Group creation precedes membership edits, append semantics preserve prior supplementary groups, and setgid on the shared directory maintains group ownership for new files. id and groups outputs verify membership from the user side, while the directory listing proves the workflow design. Each artefact is checked rather than assumed.
+Remember that adding a user to a new group via `usermod -aG` takes effect on **fresh logins** (or via `newgrp projectdev` in an active shell); an already-open SSH session still carries the old credential token until the user logs out and back in.
 
-| Concept | Meaning | Command shape |
+## Quick reference: group & special-bit verification
+
+| Requirement | Command | Expected proof |
 |---|---|---|
-| Primary group | Exactly one per user, default file group | usermod -g group user |
-| Supplementary groups | Additional memberships | usermod --append -G group user |
-| Setgid directory | New files inherit directory group | chmod g+s directory |
-| Group deletion rule | Cannot delete while primary for a user | Reassign primaries first |
+| Group exists with GID 3100 | `getent group projectdev` | `projectdev:x:3100:alice,bob,carol` |
+| User kept prior groups | `id alice` | Lists both prior groups and `projectdev` |
+| Group inheritance active | `ls -ld /srv/project` | `g+s` (`rws` in group triplet) |
+| Deletion restricted to owners | `ls -ld /srv/project` | Sticky `t`/`T` in last position |
 
-## Common pitfalls
+:::predict Predict before checking: `alice` is already logged in over SSH when you run `sudo usermod -aG projectdev alice`. Immediately afterward, `alice` runs `id` in her existing SSH window and does **not** see `projectdev` yet. Did `usermod` fail?
+No. Linux loads a user's supplementary group list into the process credential table at **login time**. Running `id alice` (with username argument) queries `/etc/group` and shows `projectdev`, whereas bare `id` inspects her existing shell's cached token. Once `alice` opens a fresh login session (or runs `newgrp projectdev`), her processes pick up `projectdev`.
+:::
 
-- **usermod -G as addition.** It replaces the supplementary list. Use --append for additions.
-- **Primary group confusion.** One primary max, new files follow it. Name the kind being changed.
-- **Deleting groups with primary members.** Refusal protects accounts. Reassign primaries first.
-- **Testing membership mid-session.** Changes apply at login. Verify with fresh su or newgrp.
-- **Shared dirs without setgid.** Files scatter across creator groups. Set the bit and verify test files.
+:::warning Common local group and shared-directory pitfalls
+- **Forgetting `-a` in `usermod -aG`**: overwrites the user's entire supplementary group list, breaking `wheel` or `operations` access silently.
+- **Using `chmod 770` without `2` (setgid) on a collaborative folder**: new files inherit each creator's private primary group, locking teammates out of edits.
+- **Forgetting sticky bit (`+t` / `1000`) when users must not delete teammates' files**: group write on a directory permits deleting any file inside unless sticky bit is set.
+- **Attempting `groupdel` on a user's primary group**: fails until every affected user's primary group is reassigned via `usermod -g`.
+:::
 
-## Exam focus
-
-- Create and modify groups, respecting primary membership rules.
-- Add and remove supplementary memberships with append awareness.
-- Verify memberships through id and fresh-session tests.
-- Combine group ownership and setgid for shared workflows.
-
-## Summary
-
-- The project group enrolment comes first: read the current state before changing anything.
-- **Primary and supplementary groups do different jobs**: Every user has exactly one primary group, shown first by id and groups output, controlling the group ownership of newly created files by default.
-- **groupadd and groupmod manage the group objects**: groupadd creates a group with optional GID selection.
-- **Supplementary changes need append awareness**: Adding one supplementary membership must preserve existing ones.
-- **Shared directory workflows rely on group rights**: Project trees combine group ownership with group write permission and setgid directories so new files inherit the project group.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-7.2 groups & collaborative dirs checklist
+- Create, modify, and remove local groups (`groupadd -g`, `groupmod`, `groupdel`, `gpasswd -d`) and verify with `getent group` and `id`.
+- Distinguish primary (`usermod -g`) from supplementary (`usermod -aG`) group memberships and remember login-session refresh behavior.
+- Configure collaborative directories with `chgrp`, **SetGID (`2770`/`g+s`)**, and **Sticky bit (`3770`/`o+t`)**, and prove file group inheritance with real user tests.
+:::

@@ -22,87 +22,91 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Least-Privilege Ticket: Scoped Web-Admin Sudo Rules & Wheel Audit
+Web engineers in group `webadmins` need to restart and inspect `httpd.service` without receiving full root shells, while senior sysadmin `bob` needs full administrative access via `wheel`. Meanwhile, an audit requires confirming exact effective privileges per user and verifying that every privileged invocation is logged in `/var/log/secure` and `journald`.
+:::
 
-Engineers need to restart one service and read protected logs without full root. The administrator grants a scoped sudo rule for the service command, verifies the exact command and argument matching, and audits the resulting sudo log entries. Blanket ALL grants would pass the functional test and fail the security review. Privilege grant precision is the lesson.
+## How `/etc/sudoers` and `/etc/sudoers.d/` rules work
 
-## What you need to know
+`sudo` delegates specific root (or alternate-user) commands under policy defined in `/etc/sudoers` and drop-in files under **`/etc/sudoers.d/`** (always prefer drop-ins over editing `/etc/sudoers` directly so OS updates never conflict).
 
-### Sudoers grants commands, not general root
+Every sudoers rule follows one strict syntax:
 
-The /etc/sudoers file and sudoers.d drop-ins define user or group, host, runas user, and permitted commands with options such as NOPASSWD or PASSWD. The wheel group convention on RHEL carries an active rule permitting all commands for its members, commented examples notwithstanding. Groupadd or usermod membership in wheel is therefore a root-equivalent grant and must be audited as such. Scoped rules name exact command paths, favouring least privilege for application operations. Editing sudoers requires visudo, which syntax-checks before saving and prevents lockout from malformed files. Exam graders read the effective rule through sudo -l -U user output.
-
-Grant commands, not identities. sudo -l -U proves what a user actually received.
-
-### Command matching includes arguments
-
-Sudo command matching considers the full command line when arguments are specified in the rule. A rule allowing systemctl restart httpd does not permit systemctl restart otherunit or systemctl stop httpd unless listed. Wildcards broaden matching dangerously and demand care. Absolute command paths prevent PATH tricks. The scoped service grant in the scenario names /usr/bin/systemctl with the restart and status arguments for one unit from the webadmins group. Testing as the user with sudo -n true negatives and the allowed command verifies both edges of the policy.
-
-Arguments are part of the grant. Test allowed and denied cases as the user.
-
-### Defaults shape logging and environment behaviour
-
-sudoers Defaults control logging, password behaviour, secure_path, and lecture prompts. Authentication logs sudo successes and failures to the secure log and journal, providing the audit trail root shells lack. Environment preservation options such as SETENV widen or narrow what callers can pass through. Timestamp timeouts govern credential caching windows. Exam tasks rarely require exotic Defaults, but secure_path surprises rank highly: commands found by root PATH differ from user PATH lookups, explaining works for me failures. Reading Default entries is part of granting access responsibly.
-
-Audit logging is inherent. PATH surprises after sudo are Defaults at work.
-
-### Revocation is membership and rule removal together
-
-Withdrawing privilege removes the user from wheel or deletes the scoped rule, then verifies with sudo -l -U again. Running sessions keep cached sudo timestamps briefly, a verification nuance when testing revocation immediately. Emergency revocation also considers active sudo shells. The audit finding in the scenario closes when the scoped rule replaces any earlier ALL grant and sudo logs show only permitted commands used since. Privilege lifecycle, grant, test, log, revoke, verify, mirrors account lifecycle discipline from the neighbouring lesson.
-
-Revoke both membership and rules where both exist. Verify effective privileges afterwards.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the scoped webadmins sudo grant and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Grant scoped service-restart sudo to the webadmins group and audit it.
-
-1. Create the scoped sudoers drop-in with visudo syntax checking.
-2. Grant the exact systemctl commands for the single service to the group.
-3. Verify effective privileges with sudo -l -U for a group member.
-4. Test the allowed command succeeds and a neighbouring command is refused.
-5. Review sudo log entries confirming authenticated, authorised execution.
-
-```bash
-visudo -f /etc/sudoers.d/webadmins
-sudo -l -U alice
-sudo -u alice sudo -n /usr/bin/systemctl restart httpd
-sudo -u alice sudo -n /usr/bin/systemctl stop httpd; echo denied=$?
-grep sudo /var/log/secure | tail -5
-usermod -aG wheel bob
-sudo -l -U bob | head
+```text
+WHO       WHERE=(RUNAS_USER:RUNAS_GROUP)   [TAG:]   COMMANDS
+%webadmins ALL=(root)                      NOPASSWD: /usr/bin/systemctl restart httpd, /usr/bin/systemctl status httpd
 ```
 
-visudo validation protects the sudoers file from syntax lockout. Effective privileges are read back with sudo -l -U, then both edges are tested: allowed restart succeeds, neighbouring stop is refused. Secure log entries prove auditability. Wheel membership contrast shows the blanket grant the scoped rule deliberately avoids.
+- **`%groupname`** matches every member of a Linux group (leading `%` is mandatory for groups; omit `%` for individual usernames).
+- **`ALL=(root)`**: applies on all hosts and permits running as `root` (use `ALL=(ALL)` to allow `-u <anyuser>`).
+- **`NOPASSWD:`**: skips the caller's password prompt (omit for standard password-authenticated sudo).
+- **`COMMANDS`**: always specify **full absolute binary paths** (`/usr/bin/systemctl`, discovered with `which systemctl`) and exact allowed arguments.
+- **Last match wins**: when multiple rules match a user (for example a group rule and a later drop-in rule), **the last matching rule in file/lexicographical order wins**.
 
-| Grant shape | Scope | Audit note |
+### The `wheel` group on RHEL 10
+
+RHEL ships `/etc/sudoers` with `%wheel ALL=(ALL) ALL` enabled by default. Adding a user to `wheel` (`sudo usermod -aG wheel bob`) therefore grants **full password-authenticated root privilege**. For passwordless `wheel` (a frequent EX200 requirement), create a clean drop-in under `/etc/sudoers.d/wheel-nopasswd` containing `%wheel ALL=(ALL) NOPASSWD: ALL` rather than hacking the main `/etc/sudoers` file.
+
+### Safe editing and permissions on drop-in files
+
+Never edit sudoers files with plain `vim` or `echo >>` without validation: a single syntax typo breaks `sudo` for **everyone** on the system. Always edit with **`visudo`** or **`visudo -f /etc/sudoers.d/webadmins`** (which validates syntax before saving) or verify existing files with **`visudo -c`**. Drop-in files under `/etc/sudoers.d/` must be owned by `root:root`, have mode **`0440`**, and must **not** contain periods (`.`) or end in `~` (sudo silently ignores filenames containing `.` or `~`).
+
+## Exact argument matching, `secure_path`, and auditing
+
+1. **Exact arguments**: permitting `/usr/bin/systemctl restart httpd` allows **only** that exact invocation; `sudo /usr/bin/systemctl stop httpd` or `sudo /usr/bin/systemctl restart sshd` is denied cleanly. Avoid trailing wildcards (`*`) unless tightly constrained, because shell/flag abuse can turn wildcards into full root escalation (for instance granting `sudo vim` or `sudo less` lets a user spawn `!/bin/bash` as root unless `NOEXEC:` is set).
+2. **`Defaults secure_path`**: `/etc/sudoers` enforces a clean `PATH` (`/sbin:/bin:/usr/sbin:/usr/bin`), explaining why custom scripts in `/usr/local/bin` may require full paths under `sudo`.
+3. **Audit trail**: every allowed **and denied** `sudo` attempt records timestamp, invoking user, TTY, PWD, target user, and exact command in `/var/log/secure` and `journalctl _COMM=sudo`.
+
+## Implementing, verifying, and revoking sudo rules
+
+```bash
+# 1. Create a scoped drop-in safely with visudo (syntax-checked on save)
+sudo visudo -f /etc/sudoers.d/webadmins
+# Content:
+# %webadmins ALL=(root) NOPASSWD: /usr/bin/systemctl restart httpd, /usr/bin/systemctl status httpd
+
+# 2. Validate ALL sudoers files and confirm drop-in permissions (0440)
+sudo chmod 0440 /etc/sudoers.d/webadmins
+sudo visudo -c
+
+# 3. Inspect effective privileges granted to alice (member of webadmins) and bob (wheel)
+sudo usermod -aG webadmins alice
+sudo usermod -aG wheel bob
+sudo -l -U alice
+sudo -l -U bob
+
+# 4. Test BOTH positive (allowed) and negative (denied) edges as alice
+sudo -u alice sudo -n /usr/bin/systemctl status httpd >/dev/null && echo "Allowed status OK"
+sudo -u alice sudo -n /usr/bin/systemctl stop httpd 2>/dev/null || echo "Blocked stop OK"
+
+# 5. Inspect sudo audit logs
+sudo journalctl _COMM=sudo -n 10 --no-pager
+sudo grep 'sudo:' /var/log/secure | tail -n 5
+```
+
+To **revoke** privileges cleanly, remove the user from `wheel` (`sudo gpasswd -d bob wheel`) or delete `/etc/sudoers.d/webadmins`, clear cached credentials if needed (`sudo -k`), and re-verify via `sudo -l -U <user>`. When auditing an inherited server, always run `sudo grep -rnvE '^\s*(#|$)' /etc/sudoers /etc/sudoers.d/` so every active privilege grant across the main policy and all drop-in files appears in one concise report. Confirm that no overly broad `NOPASSWD: ALL` rules remain outside approved automation or exam specifications.
+
+| Sudo administration task | Command | Proof |
 |---|---|---|
-| Specific command rule | One unit, named verbs | Logged per invocation |
-| wheel membership | All commands as root | Root-equivalent, review carefully |
-| NOPASSWD tag | No password prompt | Justify per automation need |
-| Drop-in file | Scoped rule in sudoers.d | visudo -f for safe edits |
+| Edit drop-in safely | `sudo visudo -f /etc/sudoers.d/ops` | `visudo -c` reports `parsed OK` |
+| List a user's exact sudo grants | `sudo -l -U alice` | Lists matching rules & commands |
+| Grant full admin via wheel | `sudo usermod -aG wheel bob` | `id bob` + `sudo -l -U bob` |
+| Audit sudo usage | `journalctl _COMM=sudo` / `/var/log/secure` | User, target, command logged |
+| Revoke wheel membership | `sudo gpasswd -d bob wheel` | `sudo -l -U bob` shows not allowed |
 
-## Common pitfalls
+:::predict Predict before checking: you create `/etc/sudoers.d/webadmins.conf` using `visudo -f /etc/sudoers.d/webadmins.conf`, run `visudo -c` (which reports OK), yet `sudo -l -U alice` shows zero privileges for `alice`. Why did `sudo` ignore your rule file?
+By design (`#includedir /etc/sudoers.d`), `sudo` **silently skips any filename containing a dot (`.`) or ending in `~`** so backup and RPM `.rpmnew` files never load accidentally. Rename the file to `/etc/sudoers.d/webadmins` (no `.conf` extension) and re-verify with `sudo -l -U alice`.
+:::
 
-- **Granting ALL for convenience.** Functional pass, security fail. Scope to named commands.
-- **Editing sudoers without visudo.** Syntax errors lock privilege paths. Always validate.
-- **Wildcard command grants.** Broad patterns permit unintended verbs. Name exact arguments.
-- **Forgetting revocation tests.** Membership changes linger in sessions. Verify sudo -l -U after removal.
-- **Ignoring PATH differences.** sudo secure_path surprises command lookup. Use absolute paths in rules.
+:::warning Common sudo configuration pitfalls
+- **Putting a `.conf` extension on `/etc/sudoers.d/` files**: files containing a period are silently ignored by `#includedir`.
+- **Omitting `%` in front of a group name**: `webadmins ALL=...` matches a user literally named `webadmins`, not members of group `webadmins`.
+- **Editing `/etc/sudoers` directly with `vim`**: a syntax typo breaks `sudo` across the host; always use `visudo` and verify with `visudo -c`.
+- **Forgetting that last match wins**: if a later drop-in grants `PASSWD: ALL` after an earlier `NOPASSWD:` line, the later rule overrides it.
+:::
 
-## Exam focus
-
-- Grant scoped sudo privileges with visudo safely.
-- Verify effective privileges with sudo -l -U output.
-- Test both permitted and refused commands as the user.
-- Audit sudo logging and revoke cleanly.
-
-## Summary
-
-- The scoped webadmins sudo grant comes first: read the current state before changing anything.
-- **Sudoers grants commands, not general root**: The /etc/sudoers file and sudoers.
-- **Command matching includes arguments**: Sudo command matching considers the full command line when arguments are specified in the rule.
-- **Defaults shape logging and environment behaviour**: sudoers Defaults control logging, password behaviour, secure_path, and lecture prompts.
-- **Revocation is membership and rule removal together**: Withdrawing privilege removes the user from wheel or deletes the scoped rule, then verifies with sudo -l -U again.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-7.3 sudo & wheel checklist
+- Configure `wheel` membership (`usermod -aG wheel`) and scoped `/etc/sudoers.d/<name>` drop-ins (no dots, mode `0440`) using `visudo -f` and `visudo -c`.
+- Master rule syntax (`user` vs `%group`, `ALL=(ALL)`, `NOPASSWD:`, absolute command paths + exact arguments) and last-match precedence.
+- Verify effective grants (`sudo -l -U <user>`), test positive and negative command boundaries, audit logs (`/var/log/secure`, `journalctl _COMM=sudo`), and revoke cleanly.
+:::

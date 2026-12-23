@@ -22,90 +22,140 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Identity Lifecycle Ticket: Onboarding, Password Aging & Contractor Offboarding
+Three account tickets arrive in one sprint on a RHEL 10 host: provision engineer `jsmith` with UID `2050`, login shell `/bin/bash`, supplementary groups `wheel,devops`, and a forced password change at first sign-in; enforce a 90-day max / 7-day min / 14-day warning password aging policy on `svcbackup`; and lock, expire, and cleanly offboard departing contractor `contractor1`. Every detail is graded directly from `/etc/passwd`, `/etc/shadow`, and home directory state.
+:::
 
-A new engineer needs an account today, a contractor needs removal at contract end, and an auditor finds three service accounts with passwords that never expire. The administrator creates accounts with correct shells and home directories, sets initial passwords, applies aging policy through chage, and later disables access cleanly by locking rather than deleting evidence. Account lifecycle operations are graded by /etc/passwd, /etc/shadow, and home directory state together.
+## Creating and modifying accounts cleanly
 
-## What you need to know
+Local account definitions live in `/etc/passwd` (world-readable metadata: username, UID, GID, GECOS comment, home directory, shell), `/etc/shadow` (root-readable password hashes and aging fields), and `/etc/login.defs` + `/etc/default/useradd` (system-wide creation defaults, plus skeleton dotfiles copied from `/etc/skel/`).
 
-### useradd creates the account structure
+| Task | Command pattern | Key flags to master |
+|---|---|---|
+| Create interactive user | `useradd -m -u 2050 -s /bin/bash -G wheel,devops -c "Jane Smith" jsmith` | `-m` home dir, `-u` custom UID, `-s` shell, `-G` supplementary groups |
+| Create non-login service account | `useradd -r -s /sbin/nologin appdaemon` | `-r` system UID (<1000), `/sbin/nologin` blocks interactive shell |
+| Set initial password & force rotation | `passwd jsmith` (or `echo "jsmith:TempPass" \| chpasswd`) then `passwd -e jsmith` | `-e` expires password immediately so user must change it on first login |
+| Modify existing user safely | `usermod -aG audit jsmith` / `usermod -s /sbin/nologin contractor1` | **Always pair `-a` (`--append`) with `-G`** to avoid wiping existing groups |
+| Lock / re-enable password auth | `passwd -l contractor1` / `passwd -u contractor1` (or `usermod -L/-U`) | Prepends `!` in `/etc/shadow` (note: SSH keys still work unless account expired or shell set to `/sbin/nologin`) |
+| Delete account | `userdel contractor1` vs `userdel -r contractor1` | `-r` removes home directory and mail spool too |
 
-useradd creates the /etc/passwd entry with a chosen shell, home directory, and primary group. Options such as -m create the home, -s sets the login shell, -u and -G assign IDs and supplementary groups, and -c adds the GECOS comment. Defaults come from /etc/login.defs and useradd configuration. Creating an account without a home or with a wrong shell produces logins that fail mysteriously. Setting the initial password separately with passwd or chpasswd establishes credentials, with forcing change at first login via passwd -e for new human accounts. Exam verification reads id username output plus passwd and shadow entries.
+## Enforcing password aging and account expiry with `chage`
 
-Account creation is structure plus credentials. Verify both with id and passwd entries.
+`chage` manages both **password rotation policy** and **hard account expiration** directly in `/etc/shadow`:
 
-### usermod modifies without recreating
+| `chage` flag | Meaning | Example |
+|---|---|---|
+| `-l <user>` | Display all current aging & expiry fields | `chage -l svcbackup` |
+| `-M <days>` | Maximum days before password expires | `chage -M 90 svcbackup` |
+| `-m <days>` | Minimum days before user can change password again | `chage -m 7 svcbackup` |
+| `-W <days>` | Warning days before password expires | `chage -W 14 svcbackup` |
+| `-I <days>` | Inactive grace days after expiry before account locks | `chage -I 10 svcbackup` |
+| `-d 0` | Force password change at next login (same effect as `passwd -e`) | `chage -d 0 jsmith` |
+| `-E <YYYY-MM-DD>` | Hard **account expiration date** (blocks both password **and** SSH key logins!) | `chage -E 2027-01-31 contractor1` |
 
-usermod alters shells, groups, home locations, and comments on existing accounts. Group changes use -G for supplementary sets and -g for the primary group, with combinations that surprise the careless. Appending supplementary groups correctly uses --append -G membership additions without dropping existing memberships. Comment and shell changes audit well. Locking and reactivating with passwd -l and -u preserves the account record while denying password login. Expiry of the account itself uses chage -E or usermod --expiredate, distinct from password aging.
+To change default password aging for **all newly created accounts going forward**, edit `PASS_MAX_DAYS`, `PASS_MIN_DAYS`, and `PASS_WARN_AGE` in **`/etc/login.defs`** (remember: editing `/etc/login.defs` never modifies existing accounts; use `chage` for existing users).
 
-Append deliberately. Replacing supplementary groups by accident revokes access silently.
+## Hands-on RHEL 10 SSH lab: user provisioning & `chage` aging
 
-### Password aging lives in chage and shadow fields
+Practice creating `jsmith`, applying `chage` aging to `svcbackup`, and locking `contractor1` directly in the RHEL 10 shell below:
 
-chage displays and sets maximum days, minimum days, warning periods, and expiry dates per account, readable in /etc/shadow aging fields. passwd -S summarises account password status for audits. Policy defaults in login.defs shape new accounts. Service accounts that must not expire interact with audit findings that demand expiration: the resolution is documented exceptions or key-only authentication, not permanent passwords by habit. Exam tasks set specific aging values and verify with chage -l output, field precision being the grade.
-
-Verify aging with chage -l, not memory. Shadow fields are the graded state.
-
-### Deletion choices preserve or erase history
-
-userdel removes the passwd and shadow entries, by default leaving the home directory. userdel -r removes the home and mail spool as well. Deleting a user who owns running processes or files owned across the system creates UID orphan risk, where files owned by the deleted UID linger. Disabling by locking password and expiring the account preserves forensic continuity during investigations. The contractor ending follows lock, verify no sessions, then delete with home removal per retention policy. Graded end state checks account absence or lock status exactly as tasked, so the verb chosen matters.
-
-Delete, lock, or expire deliberately per retention need. userdel -r is irreversible home removal.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the new engineer and contractor accounts and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Provision, age, and retire local accounts correctly.
-
-1. Create the engineer account with home, shell, group, and forced password change.
-2. Set password aging policy for the service accounts per audit requirements.
-3. Lock the contractor account at contract end and confirm sessions are gone.
-4. Delete the contractor account with home removal per policy.
-5. Verify passwd, shadow aging fields, and id output for every account state.
-
-```bash
-useradd -m -s /bin/bash -G wheel,devops jsmith
-passwd jsmith
-passwd -e jsmith
-chage -M 90 -m 7 -W 14 svcbackup
-chage -l svcbackup
-passwd -S svcbackup
-passwd -l contractor1
-usermod --expiredate 1 contractor1
-userdel -r contractor1
+```oca-lab
+{
+  "id": "rhcsa-l-7-1-user-chage-term",
+  "type": "terminal",
+  "title": "RHEL 10 Console: Provision Users, Enforce Aging & Lock Accounts",
+  "prompt": "Run the three local account lifecycle commands at the RHEL 10 prompt (try 'cat /etc/login.defs' or 'id svcbackup' first).",
+  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "hostTitle": "admin@rhel10: ~ - bash (SSH)",
+  "envBadge": "RHEL 10 bash",
+  "promptText": "[admin@rhel10 ~]$",
+  "cwd": "/home/admin",
+  "files": {
+    "/etc/login.defs": "PASS_MAX_DAYS   99999\nPASS_MIN_DAYS   0\nPASS_WARN_AGE   7\nUID_MIN         1000\n"
+  },
+  "commands": {
+    "id": "uid=1002(svcbackup) gid=1002(svcbackup) groups=1002(svcbackup)",
+    "useradd": "Created user jsmith (home /home/jsmith, shell /bin/bash, supplementary groups wheel,devops).",
+    "chage -l": "Last password change\t\t\t\t\t: Dec 23, 2026\nPassword expires\t\t\t\t\t: Mar 23, 2027\nMinimum number of days between password change\t\t: 7\nMaximum number of days between password change\t\t: 90\nNumber of days of warning before password expires\t: 14",
+    "chage": "Updated /etc/shadow password aging fields for svcbackup.",
+    "passwd -l": "Locking password for user contractor1.\npasswd: Success",
+    "passwd -S": "contractor1 LK 2026-10-01 0 99999 7 -1 (Password locked.)",
+    "usermod": "Updated account attributes cleanly."
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Create user jsmith with home directory (-m), shell /bin/bash, and supplementary groups wheel,devops.",
+      "hint": "Try: sudo useradd -m -s /bin/bash -G wheel,devops jsmith",
+      "accept": [
+        "^(sudo\\s+)?useradd\\s+.*-m.*-s\\s+/bin/bash.*-G\\s+wheel,devops.*\\bjsmith$",
+        "^(sudo\\s+)?useradd\\s+.*-s\\s+/bin/bash.*-G\\s+wheel,devops.*\\bjsmith$",
+        "^(sudo\\s+)?useradd\\s+.*-G\\s+wheel,devops.*-s\\s+/bin/bash.*\\bjsmith$"
+      ],
+      "success": "Created jsmith with /home/jsmith, /bin/bash, and supplementary memberships in wheel and devops.",
+      "diagnostics": [
+        { "match": "useradd\\s+.*-g\\s+wheel", "why": "Lowercase -g changes the primary group. Use uppercase -G wheel,devops for supplementary groups." }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Set password aging on svcbackup to max 90 days (-M 90), min 7 days (-m 7), and warning 14 days (-W 14).",
+      "hint": "Try: sudo chage -M 90 -m 7 -W 14 svcbackup",
+      "accept": [
+        "^(sudo\\s+)?chage\\s+.*-M\\s+90.*-m\\s+7.*-W\\s+14\\s+svcbackup$",
+        "^(sudo\\s+)?chage\\s+.*-m\\s+7.*-M\\s+90.*-W\\s+14\\s+svcbackup$"
+      ],
+      "success": "Applied 90/7/14 password aging policy to svcbackup in /etc/shadow.",
+      "diagnostics": [
+        { "match": "^(sudo\\s+)?chage\\s+-l", "why": "chage -l only reads settings. Apply the policy with: sudo chage -M 90 -m 7 -W 14 svcbackup" }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Lock password authentication for contractor1 using passwd -l (or usermod -L).",
+      "hint": "Try: sudo passwd -l contractor1",
+      "accept": [
+        "^(sudo\\s+)?(passwd\\s+-l|usermod\\s+-L)\\s+contractor1$"
+      ],
+      "success": "Locked contractor1's password hash in /etc/shadow (for full SSH key lockout too, also expire with chage -E 1 or set shell /sbin/nologin).",
+      "diagnostics": [
+        { "match": "userdel", "why": "Lock the account first without deleting forensic records: sudo passwd -l contractor1." }
+      ]
+    }
+  ]
+}
 ```
 
-Creation bundles structure options before credentials, forced change protects first login, and chage sets aging fields verified through chage -l and passwd -S. Retirement proceeds lock, expire, delete in that order, preserving options until each step verifies. The graded artefacts are passwd entries, shadow aging fields, and home directory presence.
+## Proving account state and clean offboarding
 
-| Operation | Command | Verify |
-|---|---|---|
-| Create account | useradd -m -s shell -G groups name | id name, passwd entry |
-| Set initial password | passwd name | passwd -S status |
-| Password aging | chage -M -m -W name | chage -l fields |
-| Lock account | passwd -l name | Shadow locked marker prefix |
-| Delete with home | userdel -r name | id fails, home absent |
+```bash
+id jsmith && getent passwd jsmith
+sudo passwd -e jsmith
+sudo chage -l svcbackup
+sudo passwd -S contractor1
 
-## Common pitfalls
+# Full lock blocking both password and SSH key logins before eventual removal
+sudo passwd -l contractor1
+sudo chage -E 1 contractor1
+sudo usermod -s /sbin/nologin contractor1
 
-- **Accounts without homes or wrong shells.** Logins fail weirdly. Set -m and -s deliberately.
-- **usermod -G without append.** Existing supplementary groups vanish. Use --append for additions.
-- **Aging left at defaults unexamined.** Audits grade shadow fields. Set and verify with chage -l.
-- **Deleting investigation accounts.** Locks preserve evidence. Delete only per retention decision.
-- **Initial passwords never forced to change.** Shared starters persist. passwd -e on creation.
+# Once forensic retention ends, remove account + home directory
+sudo userdel -r contractor1
+```
 
-## Exam focus
+:::predict Predict before checking: you run `sudo passwd -l contractor1` to revoke a departing contractor's access immediately, yet ten minutes later audit logs show `contractor1` signed in over SSH again. How did they get in?
+`passwd -l` locks only the **password hash** in `/etc/shadow`. If `contractor1` had an SSH public key in `~/.ssh/authorized_keys`, OpenSSH key authentication bypasses password checks. To block **all** sign-in paths immediately, expire the account (`sudo chage -E 1 contractor1`) and set the login shell to `/sbin/nologin` (plus kill active sessions with `pkill -u contractor1`).
+:::
 
-- Create accounts with correct structure and credentials.
-- Modify accounts and groups without accidental revocation.
-- Manage password aging and verify shadow state.
-- Lock, expire, and delete accounts by retention intent.
+:::warning Common local user and aging pitfalls
+- **Running `usermod -G devops jsmith` without `-a`**: silently removes `jsmith` from `wheel` and every other prior supplementary group; always pass `usermod -aG`.
+- **Editing `/etc/login.defs` expecting existing users' aging to update**: `/etc/login.defs` affects **future `useradd` accounts only**; existing users must be updated with `chage`.
+- **Deleting an active user who still owns files across `/srv`**: creates orphaned numeric UIDs; inspect with `find / -nouser` before or after `userdel -r`.
+- **Leaving a service account with `/bin/bash`**: set `-s /sbin/nologin` for non-interactive accounts.
+:::
 
-## Summary
-
-- The new engineer and contractor accounts comes first: read the current state before changing anything.
-- **useradd creates the account structure**: useradd creates the /etc/passwd entry with a chosen shell, home directory, and primary group.
-- **usermod modifies without recreating**: usermod alters shells, groups, home locations, and comments on existing accounts.
-- **Password aging lives in chage and shadow fields**: chage displays and sets maximum days, minimum days, warning periods, and expiry dates per account, readable in /etc/shadow aging fields.
-- **Deletion choices preserve or erase history**: userdel removes the passwd and shadow entries, by default leaving the home directory.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-7.1 local users & aging checklist
+- Create and modify users cleanly (`useradd -m -u -s -G -c`, `usermod -aG`, `passwd`, `passwd -e`, `userdel -r`, `/etc/skel`, `/etc/login.defs`).
+- Enforce and verify password aging and account expiry (`chage -M -m -W -I -d 0 -E`, `chage -l`, `passwd -S`).
+- Lock accounts thoroughly (`passwd -l` + `chage -E 1` + `/sbin/nologin`) and verify via `id`, `getent passwd`, and `chage -l`.
+:::

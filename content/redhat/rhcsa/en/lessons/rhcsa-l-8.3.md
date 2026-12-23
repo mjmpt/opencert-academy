@@ -22,86 +22,102 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Security Hardening Ticket: Key-Only SSH Rollout Without Self-Lockout
+Security policy requires retiring interactive SSH passwords across RHEL 10 servers in favor of **Ed25519 key-based authentication**. During a previous trial, two administrators locked themselves out because `~/.ssh` permissions were too permissive and passwords were disabled before key authentication was tested in a separate session. You will generate and install keys cleanly, enforce strict ownership and modes, configure `/etc/ssh/sshd_config.d/`, validate syntax with `sshd -t` and `sshd -T`, and prove key-only login safely.
+:::
 
-Password authentication works but policy demands keys only, and the first key rollout locks out two administrators whose private keys sit in the wrong place with wrong permissions. The administrator generates key pairs, installs public keys with correct ownership and modes, restricts server settings coherently, and proves passwordless login from a fresh shell while keeping a break-glass session open until verification completes. Key fluency prevents the classic self-lockout.
+## Public-key cryptography and strict OpenSSH file permissions
 
-## What you need to know
+Key-based authentication splits trust cleanly: the **private key** (`~/.ssh/id_ed25519`) stays strictly on the client workstation (ideally protected by a passphrase and cached in `ssh-agent`), while the **public key** (`~/.ssh/id_ed25519.pub`) is appended to the remote user's `~/.ssh/authorized_keys`.
 
-### Key pairs split trust between client and server
+Because `sshd` enforces `StrictModes yes` by default, **loose permissions or wrong ownership silently disable public-key login** (visible immediately in `ssh -vvv` or `/var/log/secure` / `journalctl -u sshd`):
 
-ssh-keygen creates a key pair: the private key stays on the client, protected by file permissions and optionally a passphrase, while the public key is installed on the server. Authentication proves possession of the private key during the handshake without sending it. Modern types such as ed25519 offer strong security with short keys. Keys are per user and per client location; a key generated on one workstation does nothing for another. The rollout installs each administrator public key into the correct account authorised_keys file. Verification attempts passwordless login with BatchMode to prove keys alone suffice.
+| Path | Location | Required owner | Maximum permitted mode |
+|---|---|---|---|
+| `~` (user home dir) | Server | `<user>` | `0755` or `0700` (**never** group/world writable `g+w`/`o+w`) |
+| `~/.ssh` | Client & server | `<user>` | **`0700`** (`drwx------`) |
+| `~/.ssh/authorized_keys` | Server | `<user>` | **`0600`** (`-rw-------`) |
+| `~/.ssh/id_ed25519` (private key) | Client only | `<user>` | **`0600`** (`-rw-------`) |
+| `~/.ssh/id_ed25519.pub` (public key) | Client | `<user>` | `0644` (`-rw-r--r--`) |
 
-Private keys never leave the client. Public keys are data, private keys are identity.
+If you copy a public key onto a server manually as `root`, always fix ownership (`chown -R admin:admin /home/admin/.ssh`), modes (`chmod 700` / `chmod 600`), and SELinux context (`restorecon -Rv /home/admin/.ssh` -> `ssh_home_t`). Using `ssh-copy-id` handles directory creation, permissions, and SELinux contexts automatically. When diagnosing a refused public key during an incident, inspect the client side with `ssh -vvv admin@server1` and the server side with `sudo journalctl -u sshd -n 20` simultaneously so you immediately distinguish wrong local key paths from server-side `StrictModes` or SELinux rejections.
 
-### Permissions on SSH files are security requirements
+## Hardening `sshd` cleanly with drop-in files on RHEL 10
 
-The server enforces strict modes: ~/.ssh directory 700, authorized_keys 600, owned by the user. Loose permissions cause authentication refusal with verbose debug client logs showing the reason. Client private keys need 600 as well. Ownership must match the account. These checks are not ceremony; they are how the daemon trusts the environment holding the keys. Exam tasks plant one loose permission among correct files, graded by the login succeeding after correction. ssh -v output narrates offered keys and refusals when read carefully.
+RHEL 10 includes `/etc/ssh/sshd_config.d/*.conf` **at the top** of `/etc/ssh/sshd_config`. Because OpenSSH uses **first-match-wins** semantics (the exact opposite of `sudoers`!), a lower-numbered drop-in file such as `/etc/ssh/sshd_config.d/10-hardening.conf` cleanly overrides defaults later in `/etc/ssh/sshd_config` and `50-redhat.conf`:
 
-Mode 700 directory, 600 files, correct owner. Verbose client logs name the refusal.
-
-### Server configuration decides what auth methods remain
-
-sshd_config governs PubkeyAuthentication, PasswordAuthentication, PermitRootLogin, and AuthenticationMethods combinations. Reloading sshd after changes applies them without dropping existing sessions. Disabling password authentication before keys are proven locks everyone out, so the order is install keys, prove key login in a new session, then disable passwords and reload. PermitRootLogin settings decide whether root keys or passwords are accepted directly, with forced commands and jump hosts as refinements. Exam tasks check both the config lines and a successful key login, because either alone is half the requirement.
-
-Prove key login first, then disable passwords. Order prevents self-lockout.
-
-### Agent and passphrase handling complete daily use
-
-ssh-agent holds decrypted private keys in memory after one passphrase entry, enabling many connections without repeated prompts. ssh-add lists loaded identities. Passphrases protect stolen laptop keys. Key files for automation use passphrase-less keys restricted by command forced options or source restrictions in authorised_keys. The rollout documents which administrators use agent-held passphrase keys and which automation identities use restricted keys. Verification from a clean environment simulates the next administrator onboarding path and exposes missing agent or key location problems before they become lockouts.
-
-Agents make passphrase keys usable. Restricted automation keys limit blast radius by design.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the key-only SSH rollout and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Roll out key-only SSH access without locking anyone out.
-
-1. Generate key pairs for administrators on their workstations.
-2. Install public keys with correct ownership and 600 modes on servers.
-3. Prove passwordless key login per administrator in fresh sessions.
-4. Set server authentication policy and reload sshd.
-5. Verify password authentication is refused and key login still succeeds, keeping a break-glass session until proven.
-
-```bash
-ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519
-ssh-copy-id -i ~/.ssh/id_ed25519.pub admin@server1
-ssh -o BatchMode=yes -i ~/.ssh/id_ed25519 admin@server1 'whoami'
-chmod 700 ~/.ssh; chmod 600 ~/.ssh/authorized_keys
-sshd -T | grep -iE "pubkey|passwordauth|permitroot"
-systemctl reload sshd
+```text
+# /etc/ssh/sshd_config.d/10-hardening.conf
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin prohibit-password
 ```
 
-Key generation precedes installation, ssh-copy-id places the public key, and BatchMode login proves keys alone suffice before password policy changes. Permission modes are set explicitly because installers vary. sshd -T prints effective configuration after all includes, the authoritative verification view, and reload applies policy without killing the proving session.
+Always check the **effective merged configuration** that `sshd` will actually enforce using **`sudo sshd -T`** (and validate syntax with **`sudo sshd -t`** before reloading!).
 
-| File | Mode | Why |
-|---|---|---|
-| ~/.ssh directory | 700 | Daemon strictness requirement |
-| authorized_keys | 600 | Tamper resistance for trust roots |
-| Private key client side | 600 | Identity theft prevention |
-| sshd_config policy | Pubkey yes, password no | Enforced after proof |
+### Using `ssh-agent` for passphrase-protected keys
 
-## Common pitfalls
+Protect workstation private keys with a strong passphrase so a stolen laptop never exposes servers, then load the decrypted key into memory once per session with `ssh-agent`:
 
-- **Disabling passwords before proving keys.** Self-lockout is the predictable outcome. Prove first, then restrict.
-- **Loose SSH file permissions.** Daemon refuses silently from user perspective. Check modes and debug verbosely.
-- **Private keys copied to servers.** Identity belongs on clients. Only public keys are installed.
-- **Testing in the same session.** Existing connections mask broken new logins. Open fresh BatchMode sessions.
-- **Ignoring effective config includes.** sshd -T shows the truth after drop-ins. Read effective values.
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+ssh-add -l
+```
 
-## Exam focus
+For unattended automation scripts that require a passphrase-less key, restrict blast radius inside the server's `~/.ssh/authorized_keys` entry using prefix options such as `from="10.20.0.10",command="/usr/local/bin/backup-pull.sh",no-port-forwarding,no-pty ssh-ed25519 AAAA...`. Document which automation keys are permitted in `/etc/ssh/sshd_config.d/` and rotate them on a fixed schedule just like service passwords.
 
-- Generate and install SSH key pairs correctly per account.
-- Set strict permissions on SSH client and server files.
-- Configure sshd authentication policy in safe order.
-- Prove passwordless login and refused passwords in fresh sessions.
+## Safe five-step key-only rollout (zero self-lockout)
 
-## Summary
+**Keep an existing root/sudo SSH session open** throughout the entire change until step 5 succeeds in a brand-new terminal:
 
-- The key-only ssh rollout comes first: read the current state before changing anything.
-- **Key pairs split trust between client and server**: ssh-keygen creates a key pair: the private key stays on the client, protected by file permissions and optionally a passphrase, while the public key is installed on the server.
-- **Permissions on SSH files are security requirements**: The server enforces strict modes: ~/.
-- **Server configuration decides what auth methods remain**: sshd_config governs PubkeyAuthentication, PasswordAuthentication, PermitRootLogin, and AuthenticationMethods combinations.
-- **Agent and passphrase handling complete daily use**: ssh-agent holds decrypted private keys in memory after one passphrase entry, enabling many connections without repeated prompts.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+```bash
+# 1. Generate Ed25519 key pair on the client workstation
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -C "admin@workstation"
+
+# 2. Install the public key onto server1 cleanly
+ssh-copy-id -i ~/.ssh/id_ed25519.pub admin@server1.example.com
+
+# 3. Prove key-only login works BEFORE disabling passwords (BatchMode disables prompts)
+ssh -o BatchMode=yes -i ~/.ssh/id_ed25519 admin@server1.example.com 'hostname && whoami'
+
+# 4. On server1: write drop-in, validate syntax + effective config, then reload (preserves active sessions)
+sudo tee /etc/ssh/sshd_config.d/10-hardening.conf >/dev/null <<'EOF'
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+EOF
+sudo sshd -t
+sudo sshd -T | grep -iE '^(pubkeyauthentication|passwordauthentication|permitrootlogin)'
+sudo systemctl reload sshd
+
+# 5. From a NEW client terminal: confirm key login succeeds AND password-only login is refused
+ssh -o BatchMode=yes -i ~/.ssh/id_ed25519 admin@server1.example.com 'echo key-ok'
+ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password admin@server1.example.com
+```
+
+| Verification command | What it proves |
+|---|---|
+| `sudo sshd -t` | Zero syntax errors across `sshd_config` and all drop-ins |
+| `sudo sshd -T \| grep -i passwordauth` | Effective winning value after first-match drop-in resolution |
+| `ssh -o BatchMode=yes user@host whoami` | Non-interactive key authentication works without password fallback |
+| `ls -ldZ ~/.ssh ~/.ssh/authorized_keys` | Modes (`700`/`600`), owner, and `ssh_home_t` SELinux label are intact |
+
+:::predict Predict before checking: you add `PasswordAuthentication no` at the **bottom** of `/etc/ssh/sshd_config`, reload `sshd`, and still get prompted for a password when connecting from a host without keys. Checking `/etc/ssh/sshd_config.d/` reveals `50-cloud-init.conf` containing `PasswordAuthentication yes`. Why did your edit fail?
+OpenSSH applies **first-match-wins** order, and `/etc/ssh/sshd_config` loads `Include /etc/ssh/sshd_config.d/*.conf` at the top of the file. `50-cloud-init.conf` matched `PasswordAuthentication yes` first and ignored your later line. Place overrides in an early drop-in like `/etc/ssh/sshd_config.d/10-hardening.conf` and verify with **`sudo sshd -T`**.
+:::
+
+:::warning Common key-based SSH rollout pitfalls
+- **Disabling `PasswordAuthentication` before testing `BatchMode=yes` in a fresh session**: locks out administrators immediately if key modes or SELinux labels are wrong.
+- **Forgetting `restorecon -Rv ~/.ssh` when copying `authorized_keys` manually**: a mislabeled `authorized_keys` file (`default_t` instead of `ssh_home_t`) is blocked silently by SELinux in Enforcing mode.
+- **Putting an override in `99-custom.conf` when `50-cloud-init.conf` already sets the directive**: remember OpenSSH is **first-match-wins**; verify the actual active directive with `sudo sshd -T`.
+- **Copying private keys (`id_ed25519`) onto target servers**: only the `.pub` public key ever belongs on remote servers.
+:::
+
+:::exam-lens EX200 objective rhc-8.3 SSH key auth checklist
+- Generate Ed25519/RSA keys (`ssh-keygen`), distribute public keys (`ssh-copy-id`), and enforce strict permissions (`~/.ssh` `0700`, `authorized_keys` `0600`, private key `0600`, `ssh_home_t` SELinux label).
+- Harden `sshd` via early `/etc/ssh/sshd_config.d/*.conf` drop-ins (`PubkeyAuthentication`, `PasswordAuthentication`, `PermitRootLogin`), verify with `sshd -t` and `sshd -T`, and reload safely (`systemctl reload sshd`).
+- Prove passwordless key access (`ssh -o BatchMode=yes`) and password rejection in fresh sessions.
+:::
