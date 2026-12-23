@@ -33,145 +33,87 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Campus IPv6 Ticket: Laptops Get Global Addresses, Yet One Linux Server Stays Link-Local Only
+Right after turning up IPv6 on VLAN 10, Windows and macOS laptops acquire global `2001:db8:acad:10::` addresses and browse IPv6 sites immediately, while a new Linux server sits with only an `FE80::` link-local address. Meanwhile, Security asks why laptop IPv6 addresses rotate periodically and how to force centralized DHCPv6 leasing. Answering both requires mastering SLAAC, Modified EUI-64 bit math, Router Advertisement (RA) flags, and Duplicate Address Detection (DAD).
+:::
 
-After enabling IPv6 on the user VLAN, Windows laptops get a global address and a default gateway at once, but a Linux server shows only a link-local address. The security team asks which method hands out addresses, why the laptop address changes over time, and whether the router can be made to assign addresses with DHCPv6 instead. You need to explain the mechanisms and read the router output.
+## Three dynamic/static IPv6 addressing models
 
-## What you need to know
+| Assignment model | Who creates the GUA | Who provides DNS / domain | Where default gateway comes from |
+|---|---|---|---|
+| **Static** | Administrator manually | Administrator manually | Manually configured (or RA) |
+| **SLAAC only** (RFC 4862) | Host combines `/64` RA prefix + 64-bit IID | RDNSS option in RA (or manual) | **Router's `FE80::` link-local address from RA** |
+| **Stateless DHCPv6** | Host via **SLAAC** (`A=1, M=0, O=1`) | **DHCPv6 server** (DNS, domain, NTP) | **Router's `FE80::` link-local address from RA** |
+| **Stateful DHCPv6** (RFC 8415) | **DHCPv6 server** leases & tracks (`M=1`) | **DHCPv6 server** | **Router's `FE80::` link-local address from RA** |
 
-### Three ways a host gets a global address
+**Crucial CCNA fact**: **DHCPv6 never assigns a default gateway**. Regardless of whether a network uses SLAAC, Stateless DHCPv6, or Stateful DHCPv6, clients always learn their default router from the router's **ICMPv6 Router Advertisement (RA)**, and that default gateway is the router's **`FE80::` link-local address**.
 
-| Method | Who decides the address | Router role |
-|---|---|---|
-| **Static** | Administrator | None |
-| **SLAAC** (stateless address autoconfiguration, RFC 4862) | The host, from a prefix in a Router Advertisement | Sends RAs with the prefix |
-| **DHCPv6** (RFC 8415) | A DHCPv6 server (stateful), or only extra options (stateless) | Sends RAs with flags, may relay |
+## How SLAAC works and how Modified EUI-64 builds a 64-bit IID
 
-### SLAAC in four steps
+1. Host creates its own `FE80::` link-local address and verifies uniqueness via **Duplicate Address Detection (DAD)** (sending an ICMPv6 Neighbor Solicitation for its own tentative IP).
+2. Host sends a **Router Solicitation (RS)** to `FF02::2` (all routers) or waits for a periodic **Router Advertisement (RA)** (every 200 seconds by default on IOS XE).
+3. Router replies with an RA carrying the **`/64` prefix** plus the **A (Autonomous)**, **M (Managed)**, and **O (Other)** flags.
+4. Host appends a 64-bit **Interface Identifier (IID)** (either **Modified EUI-64** or a randomized **RFC 4941/8981 privacy address**, which explains why modern laptops rotate outbound IPv6 addresses), runs DAD, and installs the router's link-local IP as default gateway.
 
-1. The host builds a link-local address and checks that it is unique (duplicate address detection).
-2. It sends a Router Solicitation to FF02::2, or waits for the periodic Router Advertisement.
-3. The router replies with a Router Advertisement (RA) carrying the **prefix** (a /64) and the flags.
-4. The host appends an **interface identifier** (64 bits) to the prefix, checks the result for duplicates, and sets the router's link-local address as its default gateway.
+### Modified EUI-64 calculation in 3 mechanical steps
 
-The interface identifier comes from one of two sources:
+Given a 48-bit MAC address `00:1A:2B:3C:4D:5E`:
+1. **Split in half**: `001A2B` and `3C4D5E`.
+2. **Insert `FFFE` in the middle**: `001A:2BFF:FE3C:4D5E`.
+3. **Invert the 7th bit (the U/L bit, value `2` in the second hex digit of byte 1)**:
+   - Byte 1 = `00` (`0000 0000`) -> flip bit 7 -> `0000 0010` = **`02`** (XOR the second hex nibble with `2`!).
+   - Result IID: `021A:2BFF:FE3C:4D5E` -> with `2001:db8:acad:10::/64` becomes **`2001:db8:acad:10:21a:2bff:fe3c:4d5e`**.
+   - Quick nibble shortcut (`XOR 2`): `0<->2`, `1<->3`, `4<->6`, `5<->7`, `8<->A`, `9<->B`, `C<->E`, `D<->F` (so `A4` flips straight to `A6`).
 
-- **Modified EUI-64**, derived from the MAC address.
-- A **random** identifier (privacy addresses), which most current operating systems prefer for outgoing connections. This is why a laptop address changes over time.
+On IOS XE, `ipv6 address 2001:db8:acad:10::/64 eui-64` generates the router interface's own IID via Modified EUI-64.
 
-### Modified EUI-64 step by step
+## Configuring RA flags, DHCPv6 pools, and relays on IOS XE
 
-The MAC address is 48 bits. EUI-64 stretches it to 64 bits:
-
-1. Split the MAC in the middle: first three bytes, last three bytes.
-2. Insert `FF FE` between them.
-3. Flip the seventh bit of the first byte (the universal/local bit).
-
-Example: MAC `00:1A:2B:3C:4D:5E`.
-
-```
-MAC:               00 1A 2B   3C 4D 5E
-Insert FFFE:       00 1A 2B FF FE 3C 4D 5E
-First byte 00 = 0000 0000, flip bit 7 (0000 0010) = 02
-Interface ID:      02 1A 2B FF FE 3C 4D 5E  ->  021A:2BFF:FE3C:4D5E
-```
-
-With prefix 2001:db8:acad:10::/64 the address is `2001:db8:acad:10:21a:2bff:fe3c:4d5e`. Leading zero in the group `021a` is dropped to `21a`.
-
-Another example: first byte `A4` is 1010 0100. Flipping bit 7 gives 1010 0110 = `A6`.
-
-A router can build its interface address with EUI-64 using the keyword:
-
-```
-R1(config-if)# ipv6 address 2001:db8:acad:10::/64 eui-64
-```
-
-### RA flags and DHCPv6
-
-The RA tells hosts how to proceed with two flags:
-
-| Flag | Name | Meaning |
-|---|---|---|
-| **M** | Managed address configuration | Get the address from DHCPv6 (stateful) |
-| **O** | Other configuration | Get the address by SLAAC, but get DNS and domain from DHCPv6 (stateless) |
-| A (in prefix option) | Autonomous | The prefix can be used for SLAAC |
-
-Common designs:
-
-- **SLAAC only**: A=1, M=0, O=0. DNS is learned by a different method (an RA option or a manual setting).
-- **Stateless DHCPv6**: SLAAC for the address, DHCPv6 for DNS (O flag).
-- **Stateful DHCPv6**: M flag. The server leases addresses and tracks them.
-
-DHCPv6 clients use link-local source addresses and send to the multicast address FF02::1:2, so a relay is needed when the server is on another subnet.
-
-## How it works in practice
-
-Make the router advertise the prefix with stateless DHCPv6 for DNS:
-
-```
+```text
+! Stateless DHCPv6 (SLAAC for IP + DHCPv6 for DNS)
 R1(config)# ipv6 dhcp pool USERS-V6
 R1(config-dhcpv6)# dns-server 2001:db8:acad:30::53
 R1(config-dhcpv6)# domain-name corp.example
 R1(config-dhcpv6)# exit
 R1(config)# interface Vlan10
 R1(config-if)# ipv6 address 2001:db8:acad:10::1/64
-R1(config-if)# ipv6 nd other-config-flag
+R1(config-if)# ipv6 nd other-config-flag          ! Sets O=1 (Stateless DHCPv6)
 R1(config-if)# ipv6 dhcp server USERS-V6
 ```
 
-For stateful addressing, replace the flag with `ipv6 nd managed-config-flag` and add an `address prefix` line in the pool. For a server on another subnet, point the interface at it with `ipv6 dhcp relay destination 2001:db8:acad:30::67`.
+- For **Stateful DHCPv6** (`M=1`), configure **`ipv6 nd managed-config-flag`** (and optionally suppress SLAAC with `ipv6 nd prefix <prefix> no-autoconfig`) plus `address prefix` in the pool.
+- When the DHCPv6 server sits on another subnet, DHCPv6 client messages sent to **`FF02::1:2`** require a relay on the client-facing SVI: **`ipv6 dhcp relay destination 2001:db8:acad:30::67`**.
 
-Verify the Router Advertisement settings and see what a client built:
+### Verifying RA flags and solving the Linux server ticket
 
-```
+```text
 R1# show ipv6 interface Vlan10
   Hosts use stateless autoconfig for addresses.
   Hosts use DHCP to obtain other configuration.
   ND router advertisements are sent every 200 seconds
-R1# show ipv6 neighbors
-IPv6 Address                  Age Link-layer Addr State Interface
-FE80::21A:2BFF:FE3C:4D5E       0  001a.2b3c.4d5e  REACH Vl10
-2001:DB8:ACAD:10:21A:2BFF:FE3C:4D5E 1 001a.2b3c.4d5e REACH Vl10
 ```
 
-The neighbor table shows the same MAC with a link-local and an EUI-64 global address, which confirms SLAAC with modified EUI-64.
+Checklist when a host shows only `FE80::`:
+1. Confirm router has **`ipv6 unicast-routing`** enabled and sends RAs on the SVI (`show ipv6 interface Vlan10`).
+2. Confirm the advertised prefix length is exactly **`/64`** and the **A flag** is on.
+3. Check the host OS: server Linux images often disable RA acceptance (`net.ipv6.conf.eth0.accept_ra = 0`) when forwarding or static networking is assumed.
+4. Check for **DAD failure** (`DUPLICATE` state in `show ipv6 interface` or host logs), which leaves a conflicting static IP disabled.
 
-### Duplicate address detection
+:::predict Compute the Modified EUI-64 address before checking:
+Prefix `2001:db8:10:20::/64`, MAC address `A4:11:22:33:44:55`.
+Split + insert `FFFE` gives `A411:22FF:FE33:4455`. Flip bit 7 (`4 XOR 2 = 6`) -> `A611:22FF:FE33:4455`. Full compressed IPv6 address: **`2001:db8:10:20:a611:22ff:fe33:4455`**.
+:::
 
-Before using any unicast address, a host sends a Neighbor Solicitation for that address. If another node answers, the address is a duplicate and the host does not use it. Routers do the same for the addresses you configure. In IOS XE a duplicate shows in the log and in `show ipv6 interface` as a "DUPLICATE" state. A copied static address on two hosts is the usual cause.
+:::warning Common IPv6 SLAAC and DHCPv6 pitfalls on CCNA 200-301 v2.0
+- **Expecting DHCPv6 to deliver the default gateway**: clients ALWAYS learn their default gateway (`FE80::`) from the router's **ICMPv6 RA**.
+- **Flipping the 8th bit instead of the 7th bit in EUI-64**: flipping bit 7 XORs the second hex digit with **`2`** (`00 -> 02`, `A4 -> A6`), never `1`.
+- **Confusing M and O flags**: **`M=1`** (`managed-config-flag`) = Stateful DHCPv6 (IP + options); **`O=1, M=0`** (`other-config-flag`) = Stateless DHCPv6 (SLAAC IP + DHCPv6 DNS/options).
+- **Advertising a `/48` or `/80` LAN prefix and expecting SLAAC to work**: SLAAC strictly requires **`/64`**.
+- **Reporting rotating laptop IPv6 addresses as a DHCP bug**: modern OSes deliberately generate temporary randomized privacy IIDs for outbound sessions.
+:::
 
-### Why the Linux server had only a link-local address
-
-Troubleshoot from the host:
-
-1. Does the host accept RAs? Some server images disable `accept_ra`, so SLAAC never starts.
-2. Does the router send RAs? `show ipv6 interface` must show RAs sent, and `ipv6 unicast-routing` must be on.
-3. Is the prefix /64? SLAAC does not work with other lengths.
-4. Is the autonomous (A) flag set on the prefix? It is on by default for prefixes taken from an interface address.
-5. Did duplicate address detection fail? The host logs it and leaves the address unused.
-
-In this case the server's network configuration had RA acceptance turned off. Re-enabling it, or configuring a static address with its gateway, fixes it.
-
-## Common pitfalls
-
-- **Using a /48 or /80 on a LAN with SLAAC.** Hosts need a /64.
-- **Forgetting that the default gateway is a link-local address.** Routes and hosts show `FE80::` next hops.
-- **Flipping the wrong bit in EUI-64.** It is the seventh bit of the first byte, which turns 00 into 02.
-- **Expecting DHCPv6 to supply a default gateway.** The gateway always comes from the RA.
-- **Mixing M and O flags.** M=1 means addresses from DHCPv6. O=1 alone means address by SLAAC, options by DHCPv6.
-- **Assuming privacy addresses are a fault.** A changing host address is expected on modern laptops.
-
-## Exam focus
-
-- Compute a modified EUI-64 interface identifier from a MAC address.
-- Choose between SLAAC, stateless DHCPv6 and stateful DHCPv6 from a requirement, and name the RA flag involved.
-- Explain how a host finds its default gateway and why the gateway is link-local.
-- Diagnose a host with no global address by checking RA, prefix length and flags.
-
-## Summary
-
-- SLAAC builds the address from the RA prefix plus a 64-bit identifier.
-- Modified EUI-64 inserts FFFE in the MAC and flips the seventh bit.
-- RA flags M and O choose between SLAAC, stateless DHCPv6 and stateful DHCPv6.
-- The default gateway comes from the RA and is the router's link-local address.
-- SLAAC needs a /64 and a router with `ipv6 unicast-routing`.
+:::exam-lens CCNA 200-301 v2.0 objective 1.4 IPv6 assignment checklist
+- Compute a Modified EUI-64 interface ID from any 48-bit MAC address cleanly (`FFFE` insertion + 7th-bit U/L inversion).
+- Map RA flags (`A`, `M`, `O`) to SLAAC-only, Stateless DHCPv6 (`ipv6 nd other-config-flag`), and Stateful DHCPv6 (`ipv6 nd managed-config-flag`), remembering RAs always supply the `FE80::` default gateway.
+- Troubleshoot hosts stuck on link-local-only addresses (`ipv6 unicast-routing`, `/64` prefix, host `accept_ra`, DAD `DUPLICATE` state, `ipv6 dhcp relay destination`).
+:::

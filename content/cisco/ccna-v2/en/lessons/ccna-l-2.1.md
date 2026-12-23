@@ -29,53 +29,87 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief New-Office Turn-Up: Staff in VLAN 10 Cannot Reach Printers in VLAN 20
+A new branch floor separates staff (`VLAN 10`, `10.1.10.0/24`) from network printers (`VLAN 20`, `10.1.20.0/24`). Both VLANs work internally, yet staff PCs cannot print, and the uplink on `Gi1/0/48` to the WAN edge router rejects `ip address`. Building hardware-speed inter-VLAN routing on a Catalyst multilayer switch requires enabling `ip routing`, bringing up Switch Virtual Interfaces (SVIs), and converting the router uplink into a Layer 3 routed port (`no switchport`).
+:::
 
-A new office has VLAN 10 for staff and VLAN 20 for printers. A user in VLAN 10 cannot print because nothing routes between the VLANs. The distribution switch is a multilayer switch, and the link to the edge router is meant to be a plain routed link with no VLANs. You must create the gateways, enable routing, and make the router link a routed port.
+## Switchports (Layer 2) vs Routed Ports (Layer 3)
 
-## What you need to know
+On a Cisco Catalyst multilayer switch, every physical port begins as a Layer 2 **switchport**. Converting a physical port to a pure Layer 3 **routed port** requires **`no switchport`**:
 
-### Layer 2 port or Layer 3 port
-
-On a Catalyst switch, every physical port is a **switchport** by default. It belongs to a VLAN, learns MAC addresses and carries no IP address. A **routed port** is a physical port converted to a Layer 3 interface with `no switchport`. It has an IP address, no VLAN membership, and it does not run spanning tree for that link.
-
-| Feature | Switchport (Layer 2) | Routed port (Layer 3) |
+| Characteristic | Switchport (Layer 2) | Routed Port (Layer 3) |
 |---|---|---|
-| Configured with | `switchport` (default) | `no switchport` |
-| IP address | None | Yes |
-| VLANs | Access or trunk | None |
-| Spanning tree | Yes | No |
-| Typical use | Hosts, APs, links between switches in the same VLAN domain | Link to a router, a firewall or another L3 switch |
+| IOS XE command | `switchport` (default) | **`no switchport`** |
+| IP address assigned directly? | No (rejects `ip address`) | **Yes** (`ip address ...`) |
+| VLAN membership | Access VLAN or 802.1Q trunk | **None** |
+| Runs Spanning Tree (STP)? | Yes | **No** (shrinks broadcast & STP domain) |
+| Verification (`show int ... switchport`) | `Switchport: Enabled` | **`Switchport: Disabled`** |
+| Typical campus role | Hosts, APs, L2 access uplinks | Point-to-point link to WAN router, firewall, or core L3 switch |
 
-A routed link between a distribution switch and a core is normal in modern campus designs because it avoids spanning tree on that link and limits the broadcast domain.
+## Switch Virtual Interfaces (SVIs) and the 3 up/up conditions
 
-### Switch virtual interfaces
+An **SVI (`interface Vlan10`)** is a virtual Layer 3 gateway interface inside a multilayer switch. For an SVI to show **`up/up`** (and install its `C` connected route in the RIB), **all three conditions** must hold simultaneously:
+1. The VLAN **exists** in the local VLAN database (`vlan 10` in `show vlan brief`).
+2. At least **one Layer 2 port** carrying that VLAN (either an up access port in VLAN 10 or an up trunk allowing VLAN 10) is in **STP forwarding state**.
+3. The SVI itself is **not administratively shut down** (`no shutdown`).
 
-An **SVI** (switch virtual interface) is a virtual Layer 3 interface for a VLAN, created with `interface vlan <id>`. It acts as the default gateway for hosts in that VLAN. For an SVI to be `up/up`, three things must be true:
+Even when both SVIs are `up/up`, the switch will **not forward packets between VLANs** until global **`ip routing`** is enabled.
 
-1. The VLAN exists in the VLAN database.
-2. At least one port in that VLAN is up, either an access port in the VLAN or a trunk that carries it.
-3. The SVI is not shut down.
+### Inter-VLAN routing designs compared
 
-For the switch to route between SVIs it also needs `ip routing`. Without it the switch still has SVIs and can be pinged, but it does not forward traffic between them.
-
-### Inter-VLAN routing options
-
-| Method | How it works | When it is used |
+| Design | Mechanism | Best fit |
 |---|---|---|
-| Legacy, one router interface per VLAN | One physical link per VLAN | Obsolete |
-| **Router on a stick** | One trunk to a router with a subinterface per VLAN | Small branches. Covered in the next lesson |
-| **Multilayer switch with SVIs** | The switch routes in hardware between SVIs | Campus distribution and core |
+| **Multilayer switch with SVIs** | Wire-speed ASIC routing directly between internal SVIs | Campus distribution & core switches (standard enterprise design) |
+| **Router-on-a-Stick (ROAS)** | Single 802.1Q trunk to an external router using `.10` / `.20` subinterfaces | Small branch offices without an L3 switch |
+| **Legacy 1 physical link per VLAN** | Separate router NIC per VLAN | Obsolete (wastes ports) |
 
-### Default gateway and traffic flow
+## Interactive Cisco IOS XE CLI console: verify SVIs, routed port, and ARP on `DS1#`
 
-A host sends a packet to its default gateway, the SVI address, when the destination is in another subnet. The switch looks up the route and forwards the frame into the destination VLAN. All of this happens inside one box, so the cost is low.
+Inspect multilayer switch `DS1#` after deploying SVIs `Vlan10`/`Vlan20`, routed uplink `Gi1/0/48`, and `ip routing`:
 
-## How it works in practice
-
-Build the gateways for VLANs 10 and 20 and a routed link to the edge router.
-
+```oca-lab
+{
+  "id": "ccna-l-2-1-mls-cli",
+  "type": "terminal",
+  "title": "Verify Multilayer Switch SVIs, Routed Port, and Routing Table on DS1",
+  "prompt": "DS1#",
+  "welcome": "Catalyst 9300 Multilayer Switch DS1 (lab console)\nVLAN 10 (10.1.10.1/24), VLAN 20 (10.1.20.1/24), Routed uplink Gi1/0/48 (10.1.255.1/30).\nTry real IOS XE commands: show ip interface brief, show ip route, show interfaces Gi1/0/48 switchport, show ip arp vlan 20",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show ip interface brief": "Interface              IP-Address      OK? Method Status                Protocol\nVlan10                 10.1.10.1       YES manual up                    up\nVlan20                 10.1.20.1       YES manual up                    up\nGigabitEthernet1/0/48  10.1.255.1      YES manual up                    up",
+    "show ip int brief": "Interface              IP-Address      OK? Method Status                Protocol\nVlan10                 10.1.10.1       YES manual up                    up\nVlan20                 10.1.20.1       YES manual up                    up\nGigabitEthernet1/0/48  10.1.255.1      YES manual up                    up",
+    "show ip route": "Gateway of last resort is 10.1.255.2 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 10.1.255.2\n      10.0.0.0/8 is variably subnetted, 6 subnets, 2 masks\nC        10.1.10.0/24 is directly connected, Vlan10\nL        10.1.10.1/32 is directly connected, Vlan10\nC        10.1.20.0/24 is directly connected, Vlan20\nL        10.1.20.1/32 is directly connected, Vlan20\nC        10.1.255.0/30 is directly connected, GigabitEthernet1/0/48\nL        10.1.255.1/32 is directly connected, GigabitEthernet1/0/48",
+    "show interfaces Gi1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
+    "show interfaces GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
+    "show int Gi1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
+    "show ip arp vlan 20": "Protocol  Address      Age (min)  Hardware Addr   Type   Interface\nInternet  10.1.20.1           -   0050.56a0.0114  ARPA   Vlan20\nInternet  10.1.20.15          3   0021.5a3c.7788  ARPA   Vlan20"
+  },
+  "tasks": [
+    {
+      "prompt": "Confirm Vlan10, Vlan20, and routed uplink Gi1/0/48 are all up/up with show ip interface brief",
+      "accept": ["^show\\s+ip\\s+int(erface)?\\s+brief$"],
+      "hint": "Run: show ip interface brief",
+      "success": "Verified Vlan10 (10.1.10.1), Vlan20 (10.1.20.1), and Gi1/0/48 (10.1.255.1) are up/up."
+    },
+    {
+      "prompt": "Inspect connected (C), local (L), and default static (S*) routes with show ip route",
+      "accept": ["^show\\s+ip\\s+route$"],
+      "hint": "Run: show ip route",
+      "success": "Confirmed ip routing is active with C/L entries for both VLANs plus S* 0.0.0.0/0 via 10.1.255.2."
+    },
+    {
+      "prompt": "Prove Gi1/0/48 is configured as a Layer 3 routed port with show interfaces Gi1/0/48 switchport",
+      "accept": ["^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/48\\s+switchport$"],
+      "hint": "Run: show interfaces Gi1/0/48 switchport",
+      "success": "Confirmed Switchport: Disabled, proving Gi1/0/48 operates purely at Layer 3 with no VLAN or STP."
+    }
+  ]
+}
 ```
+
+## Complete IOS XE configuration and packet rewrite trace
+
+```text
 DS1(config)# ip routing
 DS1(config)# vlan 10
 DS1(config-vlan)# name STAFF
@@ -89,7 +123,6 @@ DS1(config-if)# interface Vlan20
 DS1(config-if)# ip address 10.1.20.1 255.255.255.0
 DS1(config-if)# no shutdown
 DS1(config-if)# interface GigabitEthernet1/0/48
-DS1(config-if)# description ROUTED-TO-EDGE
 DS1(config-if)# no switchport
 DS1(config-if)# ip address 10.1.255.1 255.255.255.252
 DS1(config-if)# no shutdown
@@ -97,78 +130,23 @@ DS1(config-if)# exit
 DS1(config)# ip route 0.0.0.0 0.0.0.0 10.1.255.2
 ```
 
-Verify:
+When PC `10.1.10.50` sends a print job to `10.1.20.15`, the PC ARPs for its gateway `10.1.10.1` (SVI `Vlan10`). `DS1` strips the ingress Ethernet header, decrements the IPv4 **TTL by 1** (keeping Source IP `10.1.10.50` and Destination IP `10.1.20.15` unchanged!), looks up `10.1.20.0/24` on `Vlan20`, resolves `10.1.20.15`'s MAC via ARP in VLAN 20, and wraps the packet in a fresh Ethernet header (`src MAC = Vlan20 SVI`, `dst MAC = printer MAC`).
 
-```
-DS1# show ip interface brief | exclude unassigned
-Interface              IP-Address      OK? Method Status                Protocol
-Vlan10                 10.1.10.1       YES manual up                    up
-Vlan20                 10.1.20.1       YES manual up                    up
-GigabitEthernet1/0/48  10.1.255.1      YES manual up                    up
+:::predict Diagnose before checking: why does `Vlan20` show `down/down` right after `no shutdown`?
+You created `vlan 20`, assigned `ip address 10.1.20.1 255.255.255.0`, and ran `no shutdown` on `interface Vlan20`, yet `show ip interface brief` reports `Vlan20 down down`.
+Check `show vlan brief` and `show interfaces trunk`: **no active up access port or trunk currently carries VLAN 20** in forwarding state. An SVI automatically stays `down/down` until at least one forwarding port belongs to that VLAN.
+:::
 
-DS1# show ip route
-Gateway of last resort is 10.1.255.2 to network 0.0.0.0
+:::warning Common multilayer switch & SVI pitfalls on CCNA 200-301 v2.0
+- **Forgetting global `ip routing`**: hosts can ping their own SVI gateway, yet traffic between VLAN 10 and VLAN 20 drops completely.
+- **Typing `ip address` before `no switchport` on a Catalyst physical port**: IOS XE rejects the command because the port is still a Layer 2 switchport.
+- **Forgetting why an SVI stays `down/down`**: verify all 3 rules (VLAN exists in DB, >=1 up forwarding port in that VLAN, SVI `no shutdown`).
+- **Missing a default route (`ip route 0.0.0.0 0.0.0.0 ...`) on the distribution switch**: VLAN 10 reaches VLAN 20, yet neither VLAN reaches the WAN or Internet.
+- **Thinking Layer 3 routing rewrites source/destination IP addresses**: routing rewrites **Layer 2 MAC headers** and decrements **TTL by 1**; source/destination IPs stay unchanged (unless NAT runs).
+:::
 
-S*    0.0.0.0/0 [1/0] via 10.1.255.2
-      10.0.0.0/8 is variably subnetted, 7 subnets, 2 masks
-C        10.1.10.0/24 is directly connected, Vlan10
-L        10.1.10.1/32 is directly connected, Vlan10
-C        10.1.20.0/24 is directly connected, Vlan20
-L        10.1.20.1/32 is directly connected, Vlan20
-C        10.1.255.0/30 is directly connected, GigabitEthernet1/0/48
-L        10.1.255.1/32 is directly connected, GigabitEthernet1/0/48
-```
-
-C routes are directly connected networks and L routes are the local interface addresses (IOS XE). A user at 10.1.10.50 with gateway 10.1.10.1 can now reach the printer at 10.1.20.15.
-
-### If an SVI is down/down
-
-```
-DS1# show interfaces Vlan20
-Vlan20 is down, line protocol is down
-DS1# show vlan brief | include 20
-20   PRINTERS    active
-```
-
-The VLAN exists but has no active port. Plug in the printer switch, or add the VLAN to the trunk, and the SVI comes up. If `show vlan brief` lacks VLAN 20, create it. If the SVI is administratively down, `no shutdown`.
-
-### Checking whether a port is a switchport
-
-Use `show interfaces GigabitEthernet1/0/48 switchport` to confirm a port: it reports `Switchport: Disabled` for a routed port. If a configuration with `ip address` is rejected on a port, the port is still a switchport, and `no switchport` is the missing command.
-
-### Tracing one packet through the switch
-
-Walk a packet from 10.1.10.50 (VLAN 10) to the printer 10.1.20.15 (VLAN 20). The PC sees that 10.1.20.15 is outside 10.1.10.0/24, so it ARPs for its gateway 10.1.10.1 and sends the frame to the switch's MAC address on VLAN 10. The switch strips the Layer 2 header, looks up 10.1.20.0/24 in its routing table (a connected route on Vlan20), and ARPs for 10.1.20.15 inside VLAN 20. It then builds a new frame with the SVI Vlan20 MAC as source and the printer MAC as destination. Only the Layer 2 header changed. The IP header is the same except for the TTL, which went down by one. When a ticket says "ping to the gateway works, ping to the other VLAN fails", compare `show ip route` for the destination, `show ip arp` for the printer, and the access list on either SVI.
-
-```
-DS1# show ip arp vlan 20
-Protocol  Address      Age (min)  Hardware Addr   Type   Interface
-Internet  10.1.20.1           -   0050.56a0.0114  ARPA   Vlan20
-Internet  10.1.20.15          3   0021.5a3c.7788  ARPA   Vlan20
-```
-
-An incomplete ARP entry for the printer means no reply arrives from VLAN 20, so check the printer port, its VLAN and any port security on it.
-
-## Common pitfalls
-
-- **Forgetting `ip routing`.** SVIs exist and ping from the switch, but the VLANs do not talk to each other.
-- **SVI stays down because the VLAN has no active port.** Check the VLAN database and the trunk.
-- **Applying `ip address` to a switchport.** Use `no switchport` first.
-- **Forgetting the default route on the multilayer switch.** Users reach each other but not the Internet.
-- **Putting a routed port next to a trunk with the same VLAN.** The routed port does not take part in VLANs, so mixing them in a design leads to missing reachability.
-- **Using the same subnet on two SVIs.** IOS XE rejects the second address as overlapping.
-
-## Exam focus
-
-- Decide whether a link should be a switchport or a routed port and configure it.
-- Configure an SVI and know the conditions that bring it up.
-- Know that a multilayer switch needs `ip routing` and a route to the rest of the network.
-- Read `show ip interface brief`, `show ip route` and `show interfaces switchport` to find a missing gateway or routing.
-
-## Summary
-
-- A switchport is Layer 2 and belongs to a VLAN. A routed port has an IP address and no VLAN.
-- An SVI is the gateway of a VLAN. It needs the VLAN, an active port and no shutdown.
-- `ip routing` makes a multilayer switch forward between SVIs.
-- Routed links avoid spanning tree and shrink broadcast domains.
-- C and L routes show connected networks and local addresses.
+:::exam-lens CCNA 200-301 v2.0 objective 2.1 multilayer switching checklist
+- Contrast Layer 2 switchports vs Layer 3 routed ports (`no switchport`, verified via `Switchport: Disabled`).
+- Configure SVIs, global `ip routing`, routed uplinks, and default routes, and diagnose the 3 exact conditions required for an SVI to reach `up/up`.
+- Trace Layer 2 MAC rewrites, TTL decrement, and `show ip route` (`C`/`L`/`S*`) and `show ip arp vlan <id>` outputs during inter-VLAN forwarding.
+:::

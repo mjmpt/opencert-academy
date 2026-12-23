@@ -29,148 +29,113 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief 08:40 Morning Incident: Finance Workstation Offline With No Overnight Change Ticket
+At 08:40 a Finance analyst cannot reach the ERP server and no maintenance ticket was filed. Armed with one SSH session and 10 minutes before trading opens, you need a crisp, layered `show` command sequence plus Cisco syslog parsing to prove whether the break lies at the physical jack, MAC table, ARP cache, routing table, or an overnight protection trigger.
+:::
 
-At 08:40 a user in the finance VLAN reports that the ERP application is unreachable. No change ticket exists. You are on the access switch with one terminal and ten minutes before the morning rush. You need a short list of commands that tells you whether the problem is the port, the VLAN, the MAC address, the gateway or the route, and a log that tells you what changed overnight.
+## Layered IOS XE `show` command reference and pipe filters
 
-## What you need to know
+| Troubleshooting layer | Core IOS XE `show` commands | What it proves |
+|---|---|---|
+| **L1 Physical & State** | `show interfaces status`, `show interfaces <id>`, `show interfaces status err-disabled` | Link state, speed/duplex, error counters, err-disable cause |
+| **L2 VLANs, Trunks & STP** | `show vlan brief`, `show interfaces trunk`, `show spanning-tree vlan <id>` | VLAN existence, allowed/forwarding trunks, STP root & blocked ports |
+| **L2 MAC Learning** | `show mac address-table [interface <id> \| address <mac>]` | Exact port learning the host's MAC (or MAC flapping loops) |
+| **L2/L3 ARP Binding** | `show ip arp [<ip> \| vlan <id>]` | Whether the gateway resolved the host's IP to its MAC |
+| **L3 Routing & Neighbors** | `show ip interface brief`, `show ip route [<ip>]`, `show cdp/lldp neighbors`, `show ip ospf neighbor` | SVI/routed-port health, best longest-prefix route, protocol adjacencies |
+| **Control Plane & Logs** | `show logging`, `show processes cpu sorted`, `show running-config \| section ...` | Overnight state changes, err-disable reasons, config edits, CPU spikes |
 
-### The command set by layer
+Cut hundreds of lines down to exact evidence with **IOS pipe modifiers**:
+- `| include <regex>`: keep matching lines (`show interfaces | include line protocol|CRC`).
+- `| exclude <regex>`: drop noise (`show ip interface brief | exclude unassigned`).
+- `| begin <regex>`: start printing from the first match onward.
+- `| section <regex>`: display complete indented config stanzas (`show running-config | section router ospf`).
 
-| Question | Command |
-|---|---|
-| Are ports up and what speed? | `show interfaces status`, `show ip interface brief` |
-| Errors on a port? | `show interfaces <id>`, `show interfaces counters errors` |
-| Right VLAN and trunks? | `show vlan brief`, `show interfaces trunk`, `show interfaces <id> switchport` |
-| Where is a MAC learned? | `show mac address-table`, `show mac address-table address <mac>` |
-| Is ARP resolving? | `show ip arp` (or `show arp`) |
-| Routing table and next hop | `show ip route`, `show ip route <address>` |
-| Neighbors | `show cdp neighbors`, `show lldp neighbors`, `show ip ospf neighbor` |
-| Spanning tree | `show spanning-tree vlan <id>` |
-| Device health | `show version`, `show processes cpu sorted`, `show memory statistics` |
-| Configuration | `show running-config`, `show running-config interface <id>` |
-| Logs | `show logging` |
+## Decoding Cisco IOS XE syslog anatomy
 
-Useful output modifiers: `| include text`, `| exclude text`, `| begin text`, `| section text`. For example `show running-config | section interface Vlan` prints the SVI blocks only.
-
-### Reading the log
-
-`show logging` prints the logging settings and the buffer of recent messages. Each message follows a pattern:
-
-```
-*Nov 23 03:12:45.221: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/14, changed state to down
+```text
+*Nov 23 03:12:45.221: %PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0/14, putting Gi1/0/14 in err-disable state
 ```
 
-The parts are a timestamp, a **facility** (LINK), a **severity** number (3), a **mnemonic** (UPDOWN) and the text. Severity runs from 0 (emergencies) to 7 (debugging), which the syslog lesson covers. Three habits make logs useful:
+Every syslog entry follows **`Timestamp : %FACILITY-SEVERITY-MNEMONIC: Message text`**:
+- **Facility (`PM`, `LINK`, `SPANTREE`, `SW_MATM`, `OSPF`, `SYS`)**: IOS subsystem generating the alert.
+- **Severity (`0` to `7`)**: lower number = higher urgency (`0` Emergencies, `1` Alerts, `2` Critical, `3` Errors, `4` Warnings, `5` Notifications, `6` Informational, `7` Debugging).
+- **Mnemonic**: concise event code (`%SW_MATM-4-MACFLAP_NOTIF` = Layer 2 loop/MAC flapping; `%SYS-5-CONFIG_I` = configuration change + username; `%SPANTREE-2-BLOCK_BPDUGUARD` = BPDU Guard port shutdown).
 
-- Set timestamps with dates: `service timestamps log datetime msec`. Without a date, messages show uptime only.
-- Make sure the clock is right (NTP), or timestamps cannot be matched across devices.
-- Buffer messages: `logging buffered 16384 informational`. The size and level are settings, and the default buffer is small.
+Make logs usable before an incident hits by synchronizing NTP (`ntp server 10.10.10.1`), enabling dated millisecond timestamps (`service timestamps log datetime msec`), buffering locally (`logging buffered 32768 informational`), and forwarding to a central collector (`logging host 10.10.10.60`, `logging trap informational`). Over SSH, toggle live console alerts temporarily with `terminal monitor` (and disable with `terminal no monitor` before disconnecting).
 
-Useful log message families:
+## Interactive Cisco IOS XE CLI console: triage Finance port `Gi1/0/14` on `SW-FIN#`
 
-| Mnemonic | Meaning |
-|---|---|
-| `%LINK-3-UPDOWN`, `%LINEPROTO-5-UPDOWN` | An interface or its protocol changed state |
-| `%SPANTREE-...` | Spanning tree events, such as topology changes and BPDU guard |
-| `%PM-4-ERR_DISABLE` | A port was err-disabled, with the reason |
-| `%SW_MATM-4-MACFLAP_NOTIF` | A MAC address moves between ports, a loop sign |
-| `%DUAL`, `%OSPF-5-ADJCHG` | Routing neighbor changes |
-| `%SYS-5-CONFIG_I` | Someone changed the configuration, with the user |
+Run the bottom-up `show` sequence on `SW-FIN#` to uncover why Finance workstation `Gi1/0/14` went offline overnight:
 
-### A method that finds the fault
-
-1. Confirm the symptom from the user's port: `show interfaces status | include <port>`.
-2. Confirm the host is learned: `show mac address-table interface <port>`.
-3. Confirm ARP for the host and the gateway: `show ip arp <address>` on the gateway.
-4. Confirm the route toward the destination: `show ip route <destination>`.
-5. Check the log for changes close to the time the user reports: `show logging | include <port>`.
-
-### Filtering long output
-
-Show commands on a busy switch can print hundreds of lines. IOS output modifiers cut them down: `| include` keeps matching lines, `| exclude` drops them, `| begin` starts at the first match, and `| section` prints a whole configuration block such as `show running-config | section router ospf`. For example, `show interfaces | include line protocol|CRC` prints only the state and error lines for every interface. Filtering saves time during an outage and makes it easier to paste exactly the right evidence into a ticket.
-
-## How it works in practice
-
-The finance user's port Gi1/0/14.
-
-```
-SW-FIN# show interfaces status | include Gi1/0/14
-Gi1/0/14  fin-desk-14   err-disabled 40         auto   auto  10/100/1000BaseTX
-
-SW-FIN# show logging | include Gi1/0/14
-Nov 23 03:12:45.221: %PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0/14, putting Gi1/0/14 in err-disable state
-Nov 23 03:12:44.980: %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port Gi1/0/14 with BPDU Guard enabled. Disabling port.
-```
-
-The log shows the cause: someone plugged a small switch into the desk port at 03:12 (a cleaner moved a desk). Find who by checking the neighbor and then fix the physical cause first:
-
-```
-SW-FIN# show interfaces status err-disabled
-Port      Name           Status       Reason               Err-disabled Vlans
-Gi1/0/14  fin-desk-14    err-disabled bpduguard            40
+```oca-lab
+{
+  "id": "ccna-l-2-4-show-triage-cli",
+  "type": "terminal",
+  "title": "Diagnose Overnight Port Outage on SW-FIN Using Show & Logging Commands",
+  "prompt": "SW-FIN#",
+  "welcome": "Catalyst 9200 Access Switch SW-FIN (lab console)\nTicket: Finance desk on Gi1/0/14 cannot reach ERP at 08:40. No change ticket exists.\nTry real IOS XE commands: show interfaces status, show interfaces status err-disabled, show logging, show mac address-table interface Gi1/0/14",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show interfaces status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/13  fin-desk-13    connected    40         a-full a-1000 10/100/1000BaseTX\nGi1/0/14  fin-desk-14    err-disabled 40         auto   auto   10/100/1000BaseTX\nGi1/0/15  fin-desk-15    connected    40         a-full a-1000 10/100/1000BaseTX",
+    "show interfaces status err-disabled": "Port      Name           Status       Reason               Err-disabled Vlans\nGi1/0/14  fin-desk-14    err-disabled bpduguard            40",
+    "show logging": "Syslog logging: enabled (0 messages dropped)\nLog Buffer (32768 bytes):\nNov 23 03:12:44.980: %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port Gi1/0/14 with BPDU Guard enabled. Disabling port.\nNov 23 03:12:45.221: %PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0/14, putting Gi1/0/14 in err-disable state",
+    "show mac address-table interface Gi1/0/14": "          Mac Address Table\n-------------------------------------------\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n(no dynamic MAC addresses currently learned on Gi1/0/14)"
+  },
+  "tasks": [
+    {
+      "prompt": "Check port operational status across the Finance switch using show interfaces status",
+      "accept": ["^show\\s+int(erfaces)?\\s+status$"],
+      "hint": "Run: show interfaces status",
+      "success": "Spotted Gi1/0/14 in err-disabled state while neighboring Finance desks Gi1/0/13 and Gi1/0/15 are connected."
+    },
+    {
+      "prompt": "Identify the exact protection trigger using show interfaces status err-disabled",
+      "accept": ["^show\\s+int(erfaces)?\\s+status\\s+err-disabled$"],
+      "hint": "Run: show interfaces status err-disabled",
+      "success": "Confirmed Reason: bpduguard on VLAN 40."
+    },
+    {
+      "prompt": "Check timestamped overnight events with show logging to establish when and why BPDU Guard fired",
+      "accept": ["^show\\s+logging$"],
+      "hint": "Run: show logging",
+      "success": "Pinpointed the exact 03:12:44 event: %SPANTREE-2-BLOCK_BPDUGUARD (Severity 2 Critical) triggered when a rogue switch was plugged into desk 14."
+    }
+  ]
+}
 ```
 
-After the rogue device is removed, reset the port:
+## Safe err-disabled recovery and end-to-end verification
 
-```
+After physically removing the unauthorized desk switch from jack 14, bounce the interface to clear `err-disabled` (or configure automated timer recovery with `errdisable recovery cause bpduguard` where policy allows), then confirm MAC learning on the switch and ARP resolution on the distribution gateway:
+
+```text
 SW-FIN(config)# interface GigabitEthernet1/0/14
 SW-FIN(config-if)# shutdown
 SW-FIN(config-if)# no shutdown
-```
-
-You can also let the switch recover by itself with `errdisable recovery cause bpduguard` and an interval, but only when the cause is safe to retry. Check the result:
-
-```
-SW-FIN# show interfaces status | include Gi1/0/14
-Gi1/0/14  fin-desk-14   connected    40         a-full a-1000 10/100/1000BaseTX
 SW-FIN# show mac address-table interface Gi1/0/14
-Vlan    Mac Address       Type        Ports
 40      0050.b6a1.0e14    DYNAMIC     Gi1/0/14
-```
 
-The MAC is learned in VLAN 40. On the gateway:
-
-```
 DS1# show ip arp 10.40.0.114
-Protocol  Address      Age (min)  Hardware Addr   Type   Interface
 Internet  10.40.0.114        2   0050.b6a1.0e14  ARPA   Vlan40
 ```
 
-The ARP entry matches the MAC, so Layer 2 and the gateway are fine. Remaining checks are the route to the ERP server and any access list. That sequence moved from the physical port to the gateway in five commands.
+Matching MAC `0050.b6a1.0e14` in both the access switch MAC table and the gateway ARP table proves L1 and L2 end-to-end; if ERP still fails after that, inspect `show ip route <erp-ip>` and any SVI ACLs. Avoid running raw `debug` commands on busy production devices (they can spike CPU to 100%); prefer non-intrusive `show` commands and always finish any controlled debug session with `undebug all`.
 
-### Enabling useful logging
+:::predict Decode this syslog message before checking: what subsystem, severity level, and fault occurred?
+`Nov 23 09:04:11.004: %SW_MATM-4-MACFLAP_NOTIF: Host 0050.56a1.1122 in vlan 20 is flapping between port Gi1/0/3 and port Gi1/0/19`
+Facility = **`SW_MATM`** (switch MAC address table manager), Severity = **`4` (Warning)**, Mnemonic = **`MACFLAP_NOTIF`**. The same MAC address is rapidly alternating between two different switch ports, which is the classic signature of a **Layer 2 switching loop** (or a misconfigured NIC team / duplicate MAC).
+:::
 
-```
-SW-FIN(config)# service timestamps log datetime msec
-SW-FIN(config)# logging buffered 32768 informational
-SW-FIN(config)# logging host 10.10.10.60
-SW-FIN(config)# logging trap informational
-SW-FIN(config)# ntp server 10.10.10.1
-```
+:::warning Common IOS XE troubleshooting and logging pitfalls
+- **Running `clear logging` or `clear counters` before recording evidence**: wipes out the exact proof needed to diagnose root cause.
+- **Bouncing an `err-disabled` port before fixing the underlying trigger**: `shutdown` / `no shutdown` only restores the port for seconds before BPDU Guard or Port Security disables it again.
+- **Enabling verbose `debug` on a production core switch**: floods CPU and console; use targeted `show` commands with `| include` / `| section` instead.
+- **Assuming `show running-config` proves operational state**: config shows *intent*, whereas `show interfaces status`, `show ip route`, and `show spanning-tree` show *actual runtime state*.
+- **Leaving `service timestamps log datetime msec` off**: uptime-only timestamps (`00:42:18`) cannot be correlated across devices during multi-switch outages.
+:::
 
-With `terminal monitor`, a Telnet or SSH session also prints the messages as they happen. Remember `terminal no monitor` when done.
-
-## Common pitfalls
-
-- **Debugging with `debug` on a busy device.** It can overload the CPU. Prefer show commands, and use `undebug all` afterwards.
-- **Reading a log without a date or a clock source.** You cannot tie a message to the ticket.
-- **Clearing counters or logs too early.** `clear logging` removes the evidence.
-- **Resetting an err-disabled port without finding the cause.** The port fails again.
-- **Looking at only one end.** A link fault needs both ends.
-- **Taking `show running-config` as proof of behavior.** Check `show` output for the operational state too.
-
-## Exam focus
-
-- Choose the show command that answers a given question and read its output.
-- Interpret log messages: facility, severity, mnemonic, and what they say about the fault.
-- Follow a port to MAC, ARP and route to find where connectivity breaks.
-- Use filters (`include`, `section`) to find lines in long output.
-
-## Summary
-
-- Work from the port up: status, VLAN, MAC, ARP, route.
-- Log messages show a facility, a severity and a mnemonic. Dated timestamps and a good clock make them useful.
-- `show interfaces status err-disabled` shows the reason a port was shut.
-- Filters such as `include` and `section` shorten long output.
-- Fix the cause before resetting a port.
+:::exam-lens CCNA 200-301 v2.0 objective 2.4 show & logging checklist
+- Select the exact IOS XE `show` command and pipe filter (`include`, `exclude`, `begin`, `section`) to verify port status, err-disable reason, VLANs, MAC tables, ARP entries, routes, and CPU/memory.
+- Decode `%FACILITY-SEVERITY-MNEMONIC` syslog entries (severity 0..7, `MACFLAP_NOTIF`, `ERR_DISABLE`, `BLOCK_BPDUGUARD`, `CONFIG_I`) and configure NTP + dated logging + `terminal monitor`.
+- Follow the disciplined L1 -> MAC -> ARP -> Route -> ACL workflow and fix root cause before resetting `err-disabled` ports.
+:::

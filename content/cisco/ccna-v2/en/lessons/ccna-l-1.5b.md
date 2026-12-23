@@ -25,125 +25,84 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Warehouse Incident: Video Calls Freeze With "Full Signal Bars" Whenever Forklifts Pass
+Warehouse supervisors report that voice and video calls freeze whenever electric forklifts pass the north aisle, even though handheld devices display full Wi-Fi bars (`-58 dBm`). Last year's site survey was conducted in an empty building before tall steel pallet racks were installed. Reading **dBm**, **noise floor**, **SNR**, **attenuation**, and **non-Wi-Fi interference** exposes everything those signal bars hide.
+:::
 
-Users in a warehouse report that video calls freeze when forklifts pass the north aisle. Wireless clients show full signal bars. The site survey from last year was done with an empty warehouse, and the new racks are metal. You must explain what the signal bars hide, measure the right values, and identify the interference.
+## Decibel power scale (dBm), noise floor, and SNR
 
-## What you need to know
+Received wireless signal strength (**RSSI**) is measured in **dBm** (decibels relative to 1 milliwatt), a **logarithmic** scale where values closer to `0` are stronger:
 
-### Power, dBm and the decibel scale
-
-Wireless signal strength is measured in **dBm**, decibels relative to 1 milliwatt. It is logarithmic and negative for received signals.
-
-| Level | Meaning |
-|---|---|
-| -30 dBm | Extremely strong, client next to the AP |
-| -50 dBm | Excellent |
-| -67 dBm | A common minimum for voice and video |
-| -70 dBm | Usable for data |
-| -80 dBm | Weak, high retries |
-| -90 dBm | Near the noise floor, unusable |
-
-Every 3 dB change is a doubling or halving of power. Every 10 dB is ten times. So moving from -60 to -70 dBm cuts received power to a tenth.
-
-### Noise floor and SNR
-
-The **noise floor** is the background radio energy on the channel, typically around -90 to -95 dBm in a clean environment. **Signal-to-noise ratio (SNR)** is signal minus noise in dB. Signal -65 dBm with noise -90 dBm gives SNR 25 dB. SNR, not signal alone, decides the data rate a client can use. A common design target is 25 dB or more for data and higher for voice. A strong signal with a high noise floor still performs badly.
-
-### Attenuation, reflection and multipath
-
-Radio signals lose power with distance (**free-space path loss**) and with obstacles (**attenuation**).
-
-| Material | Effect on 2.4 and 5 GHz |
-|---|---|
-| Drywall, glass | Small loss |
-| Brick, concrete | Large loss |
-| Metal, mirrors, water | Reflect or absorb strongly |
-| People | Absorb noticeable power at 2.4 GHz (the body is mostly water) |
-
-Higher frequency means more path loss and more absorption, which is why 5 GHz reaches less far than 2.4 GHz. **Reflection** bounces signals off metal and creates **multipath**: the same signal arrives several times with slightly different delays and can cancel or reinforce itself. Modern radios (MIMO) use multipath, but severe multipath in a metal warehouse causes retries and drops.
-
-### Types of interference
-
-| Type | Source | Typical symptom |
+| Received signal (dBm) | Quality tier | Operational suitability |
 |---|---|---|
-| **Co-channel** | Other APs or neighbor networks on the same channel | Low throughput, high channel utilization, no real noise |
-| **Adjacent-channel** | Overlapping channels, such as 2.4 GHz channels 1 and 4 | High retries and corrupted frames |
-| **Non-Wi-Fi** | Microwave ovens, Bluetooth, cordless phones, baby monitors, wireless cameras, motors | Noise floor rises, drops at specific times or places |
-| **Hidden node** | Two clients cannot hear each other but both reach the AP | Collisions the clients do not see |
-| **Roaming and sticky clients** | Client stays on a far AP | Low data rates for one client, wasted airtime |
+| **`-30` to `-50 dBm`** | Excellent | Maximum modulation rates |
+| **`-65` to `-67 dBm`** | Good (design edge) | Standard minimum target for **voice and real-time video** |
+| **`-70 dBm`** | Fair | Acceptable edge for general web/data |
+| **`-80 dBm`** | Weak | Severe rate drops and high frame retries |
+| **`-90` to `-95 dBm`** | Noise floor | Unusable background RF energy |
 
-Microwave ovens operate near 2.45 GHz and affect the upper 2.4 GHz channels when running. Industrial equipment and some machinery create bursts of broadband noise.
+**Rule of 3s and 10s** (memorize for CCNA):
+- **`+3 dB`** = **2x** power; **`-3 dB`** = **1/2** power.
+- **`+10 dB`** = **10x** power; **`-10 dB`** = **1/10** power (moving from `-60 dBm` to `-70 dBm` loses **90%** of received power).
 
-### Retries and data rates
+### Why SNR beats RSSI alone
 
-Wi-Fi lowers its data rate when the signal is poor. A client at a low rate uses a lot of airtime per frame, which slows everyone else on the channel. A high **retry** percentage on an AP or client is the strongest sign of interference or poor SNR.
+**Signal-to-Noise Ratio (SNR)** equals Signal (dBm) minus Noise Floor (dBm), expressed in **dB**:
+- Signal `-65 dBm` over a clean `-92 dBm` noise floor -> **SNR = `27 dB`** (healthy for voice and high-speed data; common targets are `>= 20 to 25 dB` for data and `>= 25 dB` for voice).
+- Signal `-60 dBm` ("strong bars") over a noisy `-72 dBm` floor -> **SNR = `12 dB`** (crippled throughput and constant retries despite strong bars).
 
-## How it works in practice
+## Attenuation, reflection, refraction, absorption, and multipath
 
-The warehouse case. On a controller you read the client and radio statistics. The values below are representative output; the exact fields differ by product.
+Radio waves weaken naturally with distance (**Free-Space Path Loss**) and whenever they strike physical building materials (**attenuation**):
 
-```
+| Obstacle / Material | RF behavior | Impact on 2.4 / 5 / 6 GHz |
+|---|---|---|
+| **Drywall, clear glass** | Low attenuation (~3 to 4 dB) | Passes cleanly with minor loss |
+| **Brick, concrete, cinderblock** | High attenuation (~8 to 15+ dB) | Strongly blocks 5 and 6 GHz cells |
+| **Metal racks, elevator shafts, mirrors** | **Reflection** + severe blocking | Creates dead shadows and bounces signals into **multipath** echoes |
+| **Water, fish tanks, human crowds** | **Absorption** (especially near 2.4 GHz) | Noticeably weakens coverage in crowded auditoriums/warehouses |
+
+Higher frequencies suffer greater free-space path loss and wall attenuation, explaining why 5 GHz and 6 GHz cells shrink faster than 2.4 GHz. **Multipath** occurs when reflected copies of the same signal arrive out of phase; modern **MIMO** antennas leverage moderate multipath, yet heavy metallic reflections in narrow warehouse aisles still trigger CRC failures and retries.
+
+## Separating interference types from controller telemetry
+
+| Interference category | Root source | Exact controller / RF clue |
+|---|---|---|
+| **Co-channel contention** | Nearby APs on the **exact same channel** | High channel utilization, normal `-92 dBm` noise floor, lower throughput |
+| **Adjacent-channel interference** | Overlapping channels (e.g., 2.4 GHz ch 1 & 4) | High frame corruption & retries |
+| **Non-Wi-Fi interference** | **Microwave ovens (~2.45 GHz)**, Bluetooth, cordless phones, analog cameras, forklift/HVAC motors | **Raised noise floor** (`-80 dBm` or higher), sudden retry spikes at specific times/locations |
+| **Hidden node** | Two clients hear the AP but cannot hear each other | Collisions invisible to transmitting clients |
+| **Sticky client** | Client clings to a distant weak AP instead of roaming | Single client drops to 6 Mbps, burning huge airtime for the entire cell |
+
+### Reading the warehouse controller diagnostics
+
+```text
 Client 4c:ab:11:22:33:44
   Connected AP: WH-AP-07  Band: 5 GHz  Channel: 100 (20 MHz)
-  RSSI: -58 dBm   SNR: 34 dB   Data rate: 390 Mbps
-  Retries: 6 percent
+  RSSI: -58 dBm   SNR: 34 dB   Data rate: 390 Mbps   Retries: 6%
 
 AP WH-AP-07 radio 2.4 GHz
-  Channel 6   Utilization: 78 percent   Noise floor: -81 dBm
-  Interference: non-Wi-Fi 41 percent (suspected motor / microwave)
+  Channel 6   Utilization: 78%   Noise floor: -81 dBm
+  Interference: non-Wi-Fi 41% (suspected motor / microwave)
 ```
 
-Reading this:
+Notice the smoking gun: the 5 GHz radio is spotless (`SNR 34 dB`, `6%` retries), while the 2.4 GHz radio shows a **raised `-81 dBm` noise floor** and **41% non-Wi-Fi interference** triggered by forklift motors and a nearby microwave. Confirm the wired switch uplink first (`show interfaces Gi1/0/9` showing `0 CRC / 0 input errors`), then move voice/video SSIDs to 5 GHz, enable band steering, shift 2.4 GHz off channel 6 onto 1 or 11 at 20 MHz, and deploy directional/lower-power aisle APs designed for stocked metal racks. Raising **minimum mandatory data rates** also prevents distant low-rate clients (e.g., 6 Mbps frames consuming ~65x more airtime than 400 Mbps frames) from dragging down the entire cell.
 
-1. The 5 GHz client is healthy: SNR 34 dB, low retries.
-2. The 2.4 GHz radio has a raised noise floor (-81 dBm instead of about -92 dBm) and 41 percent non-Wi-Fi interference. Forklift motors and the break-room microwave fit the timing.
-3. The calls that freeze are on devices that stay on 2.4 GHz.
+:::predict Calculate SNR before checking: will voice calls stay stable here?
+A voice handset measures RSSI `-62 dBm` on 2.4 GHz channel 6 while a nearby break-room microwave raises the local noise floor to `-76 dBm`.
+`SNR = (-62) minus (-76) =` **`14 dB`**. Even though `-62 dBm` passes the `-67 dBm` RSSI guideline and displays strong signal bars, an SNR of **`14 dB`** falls well below the `~25 dB` voice target, causing jitter, high retries, and dropped audio.
+:::
 
-Actions: enable band steering and 5 GHz only SSIDs for voice and video, move the handheld scanners that support it to 5 GHz, set the 2.4 GHz radios to 20 MHz on channel 1 or 11 away from the microwave, move the break-room AP or the microwave, and add APs with lower power in the metal aisles so each cell is small.
+:::warning Common RF and interference troubleshooting pitfalls
+- **Trusting OS Wi-Fi signal bars alone**: bars measure RSSI only and completely ignore a high noise floor or 80% channel utilization.
+- **Turning up AP transmit power to overcome non-Wi-Fi interference**: fails to improve client-to-AP SNR at the receiver and worsens co-channel overlap.
+- **Running a site survey in an empty warehouse**: stocked metal racks, liquid inventory, and human bodies radically alter real attenuation and reflections.
+- **Forgetting the dB math (`3 dB = 2x`, `10 dB = 10x`)**: `-60 dBm` is **10 times stronger** than `-70 dBm`, not 14% stronger.
+- **Ignoring wired uplink counters before tuning RF**: always confirm `0 CRC` and healthy PoE on the switch port first.
+:::
 
-On the switch, nothing changes for this fault, but you can confirm the AP port is not itself the issue:
-
-```
-SW2# show interfaces GigabitEthernet1/0/9 | include errors|duplex
-  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
-     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
-```
-
-Zero errors rule out the wired side, so the investigation stays on the radio.
-
-### Why retries and low rates hurt everyone
-
-Airtime is the shared resource. A frame sent at 6 Mbps takes about 65 times longer on air than the same frame sent at 400 Mbps. One client with weak signal, sending at a low rate, can use a large share of the airtime of the cell. The effect is why an experienced designer sets a minimum (mandatory) data rate on the AP so that clients too far away cannot hold the channel at slow speeds, and let them roam to a closer AP instead. The same setting reduces the cell size seen by beacons, which makes co-channel overlap smaller.
-
-### A repeatable method
-
-1. Collect client RSSI, SNR, data rate and retries.
-2. Collect channel utilization and noise floor from the AP.
-3. Separate Wi-Fi (co-channel, adjacent) from non-Wi-Fi sources.
-4. Change one thing: channel, width, power or placement.
-5. Measure again at the same place and time of day.
-
-## Common pitfalls
-
-- **Trusting signal bars.** Bars come from RSSI only. A -55 dBm client in a noisy channel still fails.
-- **Measuring once.** Interference is intermittent. Capture at the time of the complaint.
-- **Raising power to fix noise.** More power does not raise SNR when the interference is at the receiver.
-- **Surveying an empty building.** People, racks and stock change attenuation and reflection.
-- **Moving every AP to a clean channel without a plan.** You may create adjacent-channel overlap elsewhere.
-- **Blaming the AP for a sticky client.** Roaming thresholds and client drivers decide when a device moves.
-
-## Exam focus
-
-- Interpret RSSI in dBm and SNR in dB and judge whether a link supports voice or data.
-- Name the causes of interference (co-channel, adjacent-channel, non-Wi-Fi) and the evidence for each.
-- Explain how distance, materials and frequency affect coverage.
-- Choose a fix that matches the cause: channel plan, band choice, power, placement or removing the source.
-
-## Summary
-
-- Signal is measured in dBm. Every 3 dB doubles or halves power.
-- SNR is signal minus noise. It sets the usable data rate more than RSSI alone.
-- Higher frequencies lose more power and penetrate less.
-- Co-channel interference shares airtime. Adjacent-channel and non-Wi-Fi interference corrupt frames.
-- Retries, utilization and noise floor tell you where the problem lies.
+:::exam-lens CCNA 200-301 v2.0 objective 1.5 RF & interference checklist
+- Interpret dBm signal thresholds (`-67 dBm` voice, `-70 dBm` data), apply the `3 dB` (2x) and `10 dB` (10x) power rules, and calculate SNR (RSSI minus Noise Floor).
+- Match building materials (drywall, concrete, metal, water/people) to attenuation, reflection, absorption, and multipath behavior.
+- Diagnose co-channel, adjacent-channel, non-Wi-Fi (microwave/Bluetooth/motors), hidden-node, and sticky-client symptoms from RSSI, SNR, noise floor, utilization, and retry metrics.
+:::
