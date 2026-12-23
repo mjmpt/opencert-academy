@@ -16,20 +16,24 @@ sources:
     title: "firewall-cmd manual (firewalld)"
     checked: 2026-12-12
     expect: ["--permanent"]
+  - url: https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html
+    title: "Ubuntu 24.04 LTS ufw manual"
+    checked: 2026-12-23
+    expect:
+      - "just show the changes"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Limit an application port to approved monitoring clients
 During the approved firewall change window, the team must allow the monitoring service to reach the application port from the management subnet only, while keeping the port closed to every other source. The host runs firewalld, and the previous administrator left a runtime only rule that disappeared at reboot, causing a repeat outage. The ticket requires the permanent rule, a reload, proof from firewall-cmd list output, and a neighbour test from the management subnet. A second host uses ufw, and the change notes must cover both tools without confusing runtime rules with permanent rules.
+:::
 
-## What you need to know
+## Firewall managers, zone policy and source scope
 
-### Core ideas for this ticket
-
+### Packets, ports and connection state
 
 **Zones and default policy**: firewalld organises rules into zones matched by interface or source subnet, with a default zone policy of rejecting unmatched incoming traffic. A rule added to the wrong zone works for one source and not another, which is why zone selection appears in nearly every firewall scenario. Name the zone and its sources before adding rules.
 
@@ -44,7 +48,7 @@ During the approved firewall change window, the team must allow the monitoring s
 | List rules | firewall-cmd --list-all | ufw status numbered |
 | Save permanent | Permanent flag or runtime to permanent | Stored automatically |
 
-### How the pieces fit together
+### firewalld, nftables and ufw roles
 
 **Rich rules for sources**: A rich rule can restrict a port to a source network, which implements the management only requirement in this ticket. The source address in the rule restricts who may connect, while the target and logging options decide what happens to everyone else. Use rich rules when source matters.
 
@@ -52,15 +56,7 @@ During the approved firewall change window, the team must allow the monitoring s
 
 **ufw on Debian family hosts**: ufw provides a simpler front end with allow rules expressed by port, protocol, and optional source, storing rules under /etc/ufw. ufw status numbered lists rules with numbers that are handy for deletion, and rules apply immediately once enabled. Use ufw status numbered before deleting rules.
 
-Work in a fixed order: confirm the ticket symptom, capture the current state with a read only command, make one small change, then repeat the same read only check to prove the state moved. That order matters because Linux tools often report different layers at once. A service can be enabled yet inactive, a filesystem can be mounted yet full, and a route can exist while the neighbour is down. Separating those layers prevents the common error of fixing the loudest symptom while leaving the cause untouched. Record the before and after output in the ticket, including the exact command, so a reviewer can reproduce the result without logging in again.
-
-### Reading output and choosing safely
-
-Verification means more than seeing a zero exit code. Re-run the discovery command from the start of the ticket and compare fields, not just the headline. Check persistence where it matters: a mount that is not in the boot configuration, a service that is enabled but not started, or a rule added to the wrong runtime set will all pass a casual glance and fail later. Also check for side effects on the nearest neighbours, such as the parent directory of a new mount, the other users in a group you modified, or the other zones on the same firewall host.
-
-A useful habit on a production host is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly idempotent when used with explicit targets, so a repeated read is cheap insurance. Where a command can modify data, state the target path or unit name in full rather than relying on the shell working directory, because cron jobs, service units, and rescue shells often start somewhere unexpected. Prefer absolute paths in scripts and service definitions, quote variables that may contain spaces, and check the exit code of the previous command before chaining the next one with &&. Those small habits prevent the classic accident where a relative path writes to the wrong directory or a failed download is fed into an installer.
-
-## How it works in practice
+## Apply the restricted rule and test both clients
 
 Add a permanent rich rule that accepts TCP port 8080 only from the management subnet, reload firewalld to activate it, then list the rich rules and cross check the nftables backend.
 
@@ -71,9 +67,23 @@ firewall-cmd --zone=public --list-rich-rules
 sudo nft list ruleset | head -n 40
 ```
 
-The rich rule restricts acceptance to sources inside 192.0.2.0/24, which is the management subnet in the ticket, while other sources fall through to the zone default policy. The --permanent flag writes the rule to persistent configuration, and the reload applies permanent rules to the runtime set without dropping existing connections unnecessarily. Listing rich rules on the zone proves the rule with its source restriction is present, and nft list ruleset shows the kernel level result regardless of which front end wrote it. A test from a management host should succeed with curl or a TCP check, while a test from an unrelated subnet should time out or be refused according to policy, and both results belong in the ticket. On the ufw host the equivalent is ufw allow from the management source to port 8080 proto tcp, followed by ufw status. The classic failure this lesson prevents is the runtime only rule that vanishes at reboot, plus the overly broad permanent opening to 0.0.0.0/0 that passes the functional test and fails the security review. Exam scenarios therefore ask not only which command opens a port, but where the rule lives, how long it persists, and which sources it admits.
+The rich rule restricts acceptance to sources inside 192.0.2.0/24, which is the management subnet in the ticket, while other sources are evaluated against the remaining zone rules and policy. The --permanent flag writes the rule to persistent configuration, and the reload replaces runtime policy with permanent configuration and retains connection state according to the firewalld reload behavior. Listing rich rules on the zone proves the rule with its source restriction is present, and nft list ruleset shows the kernel level result regardless of which front end wrote it. A test from a management host should succeed with curl or a TCP check, while a test from an unrelated subnet should time out or be refused according to policy, and both results belong in the ticket. On the ufw host the equivalent is ufw allow from the management source to port 8080 proto tcp, followed by ufw status. The classic failure this lesson prevents is the runtime only rule that vanishes at reboot, plus the overly broad permanent opening to 0.0.0.0/0 that passes the functional test and fails the security review. Exam scenarios therefore ask not only which command opens a port, but where the rule lives, how long it persists, and which sources it admits.
 
-## Common pitfalls
+### Preview the equivalent ufw rule on an Ubuntu host
+
+Ubuntu 24.04 LTS's ufw manual provides `--dry-run` to print the proposed changes without applying them. The example uses an IPv4 documentation range for the management source. Run the preview on an Ubuntu host managed by ufw and compare the proposed protocol, source prefix, destination port and rule direction with the security ticket. The existing firewalld host should continue to use its own manager for the same policy requirement.
+
+```console
+$ sudo ufw --dry-run allow in proto tcp from 192.0.2.0/24 to any port 8080
+```
+
+A correctly scoped allow rule is only one part of an exclusive access policy. Check the default handling of incoming traffic and the presence of broader rules that already accept the same port. A deny on an unrelated interface does not cancel a broader allow in the zone receiving the traffic. If the service is listening on IPv6, the IPv4 source restriction does not establish an IPv6 policy. Inspect both address families and document the intended treatment for each before claiming the port is closed to every other source.
+
+Confirm the listener before applying the firewall change. If the application listens only on loopback or is down, a strict negative test from an unauthorized client will fail for reasons unrelated to that rule. A valid acceptance test uses both an approved client and a denied client on representative paths, with the same destination address and port and a freshly established connection. Record the client addresses as seen at the firewall, because a proxy or translating router may change the observed source.
+
+For the approved policy on firewalld, compare the effective rich rule and the interface's active zone. Treat the runtime listing as evidence for what traffic meets now and the permanent listing as evidence for what will be loaded after reload. Keep a separate management path available during remote firewall changes and verify access again after the approved persistence test.
+
+## Broad allows and incorrect zone assumptions
 
 - **Adding runtime only rules.** They vanish at reload or reboot unless saved as permanent.
 - **Opening a port to all sources.** Use rich rules or ufw from source forms for management access.
@@ -81,18 +91,14 @@ The rich rule restricts acceptance to sources inside 192.0.2.0/24, which is the 
 - **Reloading firewalld without checking permanent rules.** Reload replaces runtime with permanent state.
 - **Testing only from the server itself.** Verify from the source subnet the rule is meant to serve.
 
-## Exam focus
+:::exam-lens Choose the manager that owns the policy
+Confirm the right zone and address family before applying a source-restricted rule. Prove permitted and denied paths with representative clients.
+:::
 
-- Name the tool that owns this layer and the exact field that proves success, rather than a neighbouring command that merely looks related.
-- For configuring firewalls with firewalld, nftables, and ufw, distinguish the running state from the saved configuration and state which restart or reload is required.
-- Reject options that change permissions, restart services, or edit files when the evidence points to a different layer such as name resolution, storage capacity, or socket state.
-- Choose the least invasive reversible action first, then verify with a fresh read only check and record the before and after values.
-
-## Summary
+## Prove allowed access and expected denial
 
 - Zones and default policy: Name the zone and its sources before adding rules.
 - Runtime versus permanent: Use --permanent then reload, or save runtime deliberately.
 - Services and ports: State port and protocol together.
 - Rich rules for sources: Use rich rules when source matters.
 - nftables as the engine: Verify with nft list ruleset as a cross check.
-- Together these ideas explain the ticket workflow: observe, change one layer, verify persistence, and document the evidence.

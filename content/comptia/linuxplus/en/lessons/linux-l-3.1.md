@@ -20,20 +20,29 @@ sources:
     title: "passwd manual page (man7.org)"
     checked: 2026-12-09
     expect: ["passwd", "password"]
+  - url: https://man7.org/linux/man-pages/man8/pam_access.8.html
+    title: "Linux-PAM access module reference"
+    checked: 2026-12-23
+    expect:
+      - "override the default"
+  - url: https://www.man7.org/linux/man-pages/man8/ausearch.8.html
+    title: "Linux audit event search manual"
+    checked: 2026-12-23
+    expect:
+      - "Search for an event based on the given key string"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief A reviewer needs distinct evidence for access and logging
 A security review finds three separate problems merged into one ticket: users authenticate successfully but can read files outside their role, sudo rights were granted by group membership nobody can explain, and there is no reliable record of which administrator changed a firewall rule last month. The administrator must untangle the three terms the exam expects to be kept apart, inspect the effective permissions for a test user, review sudo rules with sudo -l, and confirm that command logging is captured. The fix must tighten authorization without breaking legitimate authentication, and must add accounting before broad access changes are approved.
+:::
 
-## What you need to know
+## Identity checks, access policy and audit records
 
-### Core ideas for this ticket
-
+### Authentication and PAM
 
 **Authentication**: Authentication proves identity, commonly with a password checked against /etc/shadow, a key for SSH, or a second factor through PAM modules. Successful authentication answers who you are, and nothing about what you may do next. Test authentication by logging in, not by reading a file.
 
@@ -47,7 +56,7 @@ A security review finds three separate problems merged into one ticket: users au
 | Authorization | What may you touch? | modes, groups, ACLs, sudo |
 | Accounting | What happened earlier? | journal, auditd, logs |
 
-### How the pieces fit together
+### Authorization and accounting
 
 **Pluggable Authentication Modules**: PAM stacks modules for authentication, account checks, password changes, and session handling, configured in /etc/pam.d for each service. A PAM failure can deny a valid password, while a missing session module can skip logging or home directory setup. Read the service PAM file when login behaviour is odd.
 
@@ -55,15 +64,7 @@ A security review finds three separate problems merged into one ticket: users au
 
 **Least privilege**: Granting the minimum rights for the role limits damage from a compromised account and makes reviews tractable. The contractor sudo rule in the account lesson is the pattern: named user, named command, no general root shell. Prefer named commands over ALL in sudoers.
 
-Exam questions on this topic reward sequencing. First identify what is actually broken, then choose the tool that owns that layer, then state the verification step. Distractors usually swap those steps: they restart a service to fix a permission error, edit a file that is regenerated at boot, or check a listening socket to prove a client connection works. If you can name the owner of each layer and the command that reads it, the correct option is usually the one that keeps those layers separate.
-
-### Reading output and choosing safely
-
-Read output literally. Fields such as SIZE, USE%, STATE, enabled, active, and LISTEN each answer a narrow question, and none of them answers the others. A healthy looking percentage can hide an inode problem, an active service can still return application errors, and a bound socket proves only that one address and port were claimed. Match each field to the claim you are making in the ticket, and you will avoid overstating what a single command proved.
-
-A useful habit on a production host is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly idempotent when used with explicit targets, so a repeated read is cheap insurance. Where a command can modify data, state the target path or unit name in full rather than relying on the shell working directory, because cron jobs, service units, and rescue shells often start somewhere unexpected. Prefer absolute paths in scripts and service definitions, quote variables that may contain spaces, and check the exit code of the previous command before chaining the next one with &&. Those small habits prevent the classic accident where a relative path writes to the wrong directory or a failed download is fed into an installer.
-
-## How it works in practice
+## Verify one allowed and one denied action
 
 Check effective identity, sudo rights, ACL entries, and the directory path permissions for one user, then confirm audit logging is producing records today.
 
@@ -75,9 +76,19 @@ namei -l /srv/app/logs/app.log
 sudo journalctl -u auditd --since today --no-pager | tail
 ```
 
-id proves group membership as the system computes it, which often differs from what a ticket author remembered granting. sudo -l -U lists the exact commands the user may run and whether a password is required, exposing both over broad ALL grants and surprising NOPASSWD entries. getfacl reveals ACL entries that the simple mode triplets in ls -l do not show, and namei -l walks each directory component of the log path so a missing execute bit on a parent is visible instead of guessed. The journal query confirms the audit service is recording events in this boot period rather than merely being installed. In the ticket conclusion, keep the three terms visibly separate: authentication succeeded for the test user, authorization denied the config file because the owning group differed, and accounting now records the sudo sessions once the service was verified. Exam questions exploit blurred vocabulary, for example describing a group permission change as authentication, when the precise term is authorization. They also test ordering: tightening authorization first and adding accounting in parallel is safer than expanding access while blind. PAM sits underneath all three ideas, because its account and session modules can enforce expiry and logging even when the password check itself succeeds.
+id proves group membership as the system computes it, which often differs from what a ticket author remembered granting. sudo -l -U lists the exact commands the user may run and whether a password is required, exposing both over broad ALL grants and surprising NOPASSWD entries. getfacl reveals ACL entries that the simple mode triplets in ls -l do not show, and namei -l walks each directory component of the log path so a missing execute bit on a parent is visible instead of guessed. The journal query shows auditd service messages for the time window. Query the audit records themselves to verify action coverage. In the ticket conclusion, keep the three terms visibly separate: authentication succeeded for the test user, authorization denied the config file because the owning group differed, and accounting is verified by finding a matching test event in the configured log. Exam questions exploit blurred vocabulary, for example describing a group permission change as authentication, when the precise term is authorization. They also test ordering: tightening authorization first and adding accounting in parallel is safer than expanding access while blind. PAM sits underneath all three ideas, because its account and session modules can enforce expiry and logging even when the password check itself succeeds.
 
-## Common pitfalls
+### Verify the policy of the specific login service
+
+A successful credential check can be followed by a denial in the PAM account phase. For example, the Linux-PAM `pam_access` module reads access rules and may be configured with a service-specific access file. Check whether the target application actually calls the expected PAM service and whether the rule applies to the account and origin being tested. The presence of an access configuration file does not enforce it in applications that do not use that stack.
+
+Separate the login result from a file test. Run the file test under the identity and group set used by the target service. If login succeeded but the user read an unauthorized file, inspect ACL and group ownership rather than changing the password policy. If the file test denied access as intended, a subsequent service or login success provides independent evidence from the other layer. Keep these records paired with the current configuration version so an older lab output cannot be mistaken for a check of the new policy.
+
+For accounting, select an approved low-impact test action through the same path that needs attribution. Record the tester's user ID, command, target and time. Review the system's configured sudo logs or audit records for that action. The service journal for auditd can help identify collection errors or service startup times. It does not by itself prove a particular command was logged. Capture the matching event from the configured audit destination.
+
+The ticket's look-back question requires evidence from the actual time of the historical change. If the relevant event was never captured or retained, record that gap. Creating an effective rule now makes future tests possible and cannot reconstruct old events. Document the source of the audit records, retention period and the approved recipient before exporting them. Retain the fields needed for attribution while avoiding unrelated authentication or personal details.
+
+## Authentication and authorization evidence gaps
 
 - **Calling every access control authentication.** Permission decisions are authorization, and records of actions are accounting.
 - **Reading mode bits without ACLs.** getfacl can grant access the triplets do not show.
@@ -85,18 +96,14 @@ id proves group membership as the system computes it, which often differs from w
 - **Assuming logs exist because a package is installed.** Query the journal or audit log for current records.
 - **Testing permissions as root.** Root bypasses most checks, so test as the affected user.
 
-## Exam focus
+:::exam-lens Separate login, permission and attribution
+Match proof of identity, the access decision and an attributable event to distinct checks. A successful login is not authorization for every file or command.
+:::
 
-- Name the tool that owns this layer and the exact field that proves success, rather than a neighbouring command that merely looks related.
-- For authentication, authorization, and accounting, distinguish the running state from the saved configuration and state which restart or reload is required.
-- Reject options that change permissions, restart services, or edit files when the evidence points to a different layer such as name resolution, storage capacity, or socket state.
-- Choose the least invasive reversible action first, then verify with a fresh read only check and record the before and after values.
-
-## Summary
+## Record a test action and its event
 
 - Authentication: Test authentication by logging in, not by reading a file.
 - Authorization: State the permission mechanism for each denial.
 - Accounting and audit: Log who, what, when, and from where.
 - Pluggable Authentication Modules: Read the service PAM file when login behaviour is odd.
 - Effective access checks: Prove effective rights with id, sudo -l, and getfacl.
-- Together these ideas explain the ticket workflow: observe, change one layer, verify persistence, and document the evidence.

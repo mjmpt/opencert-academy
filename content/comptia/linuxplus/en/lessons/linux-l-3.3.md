@@ -20,20 +20,24 @@ sources:
     title: "systemctl manual page (man7.org)"
     checked: 2026-12-09
     expect: ["systemctl", "unit"]
+  - url: https://www.freedesktop.org/software/systemd/man/257/systemd-analyze.html
+    title: "systemd security analyzer, version 257"
+    checked: 2026-12-23
+    expect:
+      - "offline security review of the specified unit files"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Turn a server baseline into repeatable checks
 A security baseline review flags a newly built server: Telnet era services are still installed, SSH allows root login with passwords, world writable temporary files appear in application uploads, and security updates are months behind. The hardening ticket must disable unneeded services, tighten sshd_config with key only authentication for administrators, set sensible permissions on sensitive files, enable automatic security updates where appropriate, and document each change with its verification command. The team wants a repeatable baseline rather than a collection of one off tweaks, so each hardening item needs a before and after check.
+:::
 
-## What you need to know
+## Patch scope, service exposure and SSH defaults
 
-### Core ideas for this ticket
-
+### Services, users and shared directories
 
 **Attack surface reduction**: Every listening service is reachable code, so disabling and removing unneeded daemons directly shrinks exposure. systemctl list-unit-files with state enabled shows what starts at boot, and ss shows what is actually listening now. List enabled services before disabling any of them.
 
@@ -48,7 +52,7 @@ A security baseline review flags a newly built server: Telnet era services are s
 | File modes | chmod 600 private key | stat shows 600 |
 | Updates | unattended-upgrades | Pending upgrades listed |
 
-### How the pieces fit together
+### SSH configuration and updates
 
 **Security updates**: Debian unattended-upgrades and dnf-automatic apply security patches with policy choices about reboots and notifications. Patching cadence is a hardening control because known vulnerabilities persist on unpatched hosts regardless of firewall rules. State the update mechanism and reboot policy.
 
@@ -56,29 +60,36 @@ A security baseline review flags a newly built server: Telnet era services are s
 
 **Account and service hygiene**: Hardening also covers removing unused accounts, setting password aging, and running services as dedicated users. A service account with a login shell and password is a removable standing credential that auditors flag. Audit local accounts during hardening reviews.
 
-Start from the management plane the exam expects you to name correctly. Kernel objects, user space tools, configuration files, and running services are related but they are not interchangeable, and each layer fails in its own way. When output disagrees, trust the layer closest to the symptom: check the daemon state for a service symptom, check the mount table for a path symptom, and check the socket address for a network symptom. Change one layer at a time, use the native tool for that layer, and avoid editing generated files directly when a command is provided to manage them.
-
-### Reading output and choosing safely
-
-When you verify, look for three agreements: the configuration file says what you intended, the running system reports the same value, and the user visible behaviour matches the ticket. Many Linux settings are read once at start time, so a correct file with a stale daemon looks broken until the service is reloaded, while a running setting that was never saved looks fixed until reboot. Naming which of those three agreements failed tells you whether to edit, reload, or restart, instead of repeating the same command and hoping the output changes.
-
-A useful habit on a production host is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly idempotent when used with explicit targets, so a repeated read is cheap insurance. Where a command can modify data, state the target path or unit name in full rather than relying on the shell working directory, because cron jobs, service units, and rescue shells often start somewhere unexpected. Prefer absolute paths in scripts and service definitions, quote variables that may contain spaces, and check the exit code of the previous command before chaining the next one with &&. Those small habits prevent the classic accident where a relative path writes to the wrong directory or a failed download is fed into an installer.
-
-## How it works in practice
+## Audit the configuration and run a controlled login test
 
 Validate the SSH configuration before reloading, prove listening services with ss, hunt for world writable files on the application filesystem, and read one kernel network protection value.
 
 ```bash
 sudo sshd -t
-sudo systemctl reload sshd || sudo systemctl reload ssh
+systemctl list-unit-files ssh.service sshd.service
+# Reload the unit verified for this distribution once syntax passes.
 sudo ss -tlnp
 sudo find /srv -xdev -perm -0002 -print
 sysctl net.ipv4.conf.all.rp_filter
 ```
 
-sshd -t parses the configuration and reports syntax errors without dropping the running daemon, which is the safe gate before any reload. Reloading sshd applies the new authentication policy to new connections while existing sessions continue, and keeping one existing session open during the change protects against a lockout from a typo or a wrong key. ss -tlnp then proves which services still listen after disabled daemons are stopped, turning a service list into network evidence. The find command searches only the application filesystem with -xdev and prints world writable candidates for review rather than deleting blindly, since some shared directories legitimately use group write with the sticky bit. sysctl reads the reverse path filter value that the hardening file sets, so the file content and the live kernel value can be compared. The ticket should record each control with its before and after evidence: root login refused, password authentication refused for the test account, the unused service absent from ss output, and pending security updates applied or scheduled. Exam questions pair each control with its verification command, and distractors often swap them, such as using systemctl status to prove a file mode or editing sshd_config without testing syntax. The steady rule is validate, apply narrowly, verify from a fresh login or socket check, and keep a rescue path until verification passes.
+sshd -t parses the configuration and reports syntax errors without dropping the running daemon, which is the safe gate before any reload. Reloading sshd applies the new authentication policy to new connections while existing sessions continue, and keeping one existing session open during the change protects against a lockout from a typo or a wrong key. ss -tlnp then proves which services still listen after disabled daemons are stopped, turning a service list into network evidence. The find command searches only the application filesystem with -xdev and prints world writable candidates for review rather than deleting blindly, since some shared directories intentionally allow wider writes and use the sticky bit to restrict deletion. sysctl reads the reverse path filter value that the hardening file sets, so the file content and the live kernel value can be compared. The ticket should record each control with its before and after evidence: root login refused, password authentication refused for the test account, the unused service absent from ss output, and pending security updates applied or scheduled. Exam questions pair each control with its verification command, and distractors often swap them, such as using systemctl status to prove a file mode or editing sshd_config without testing syntax. The steady rule is validate, apply narrowly, verify from a fresh login or socket check, and keep a rescue path until verification passes.
 
-## Common pitfalls
+### Check an application unit's sandboxing without starting it
+
+On systemd 257, the security analyzer can read an offline service file using `--offline=yes`. Use a representative staging copy of the proposed unit so the target can be assessed before installation. The analyzer lists exposure-related settings and a calculated score. That score focuses on systemd-scoped controls. It does not independently establish that a daemon validates user input, uses a constrained database account, or accepts requests only through the intended endpoint.
+
+```console
+$ systemd-analyze security --offline=yes ./staging-report.service
+```
+
+Use the reported controls as a review aid rather than applying every suggestion mechanically. For example, a write restriction on the filesystem can be appropriate for a read-only service but still needs a writable location for an approved output job. Compare the documented directories and permissions with the real executable's role. Verify that every required file can still be accessed under the service identity and that temporary or output files are still created correctly.
+
+For SSH, locate the actual distro unit before issuing a reload. Chaining a second service action when the first fails may hide a real configuration or policy error. Confirm the daemon's syntax and loaded settings on the target, keep an established administrative session, then test a new connection through the approved path. Record the user, source segment, point in time and method. Confirm that a permitted key succeeds and an explicitly disallowed login is refused in a controlled check.
+
+Pair service exposure and patch evidence. A package version from the supported archive confirms what code is installed, while the running process and socket show whether the changed service was restarted or removed from its old address. A controlled reboot is warranted only where a kernel or launch-time change requires it. Record the specific requirement and the follow-up check in the operational ticket.
+
+## Partial reloads and overstated hardening scores
 
 - **Editing sshd_config without sshd -t.** A syntax error can lock out every administrator at reload.
 - **Closing your last session during SSH changes.** Keep a session open until a new login is proven.
@@ -86,18 +97,14 @@ sshd -t parses the configuration and reports syntax errors without dropping the 
 - **chmod 777 on shared directories.** Use group ownership and the sticky bit deliberately.
 - **Hardening without patching.** Known vulnerabilities remain the larger risk on stale hosts.
 
-## Exam focus
+:::exam-lens Confirm effective daemon exposure
+Use per-control verification for service exposure, patch state and SSH settings. Confirm both effective settings and an actual permitted client operation.
+:::
 
-- Name the tool that owns this layer and the exact field that proves success, rather than a neighbouring command that merely looks related.
-- For operating system hardening techniques, distinguish the running state from the saved configuration and state which restart or reload is required.
-- Reject options that change permissions, restart services, or edit files when the evidence points to a different layer such as name resolution, storage capacity, or socket state.
-- Choose the least invasive reversible action first, then verify with a fresh read only check and record the before and after values.
-
-## Summary
+## Record controls against tested operating needs
 
 - Attack surface reduction: List enabled services before disabling any of them.
 - SSH hardening: Validate with sshd -t and keep a rescue session open.
 - File permission hygiene: Find world writable files with find -perm -0002.
 - Security updates: State the update mechanism and reboot policy.
 - Kernel and sysctl settings: Persist sysctl values in files, then verify live values.
-- Together these ideas explain the ticket workflow: observe, change one layer, verify persistence, and document the evidence.
