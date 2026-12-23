@@ -26,138 +26,97 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Incident Postmortem: Maintenance-Mode Server Still Paged On-Call
+A monitoring rule was supposed to silence **all** alerts while a host is in maintenance mode, yet a server with `cpu = 95`, `mem = 40`, and `maint = True` still paged the on-call engineer at 03:00. The code read `alert = cpu >= 90 or mem > 80 and not maint`. Understanding relational comparisons, `not`/`and`/`or` precedence, and short-circuit evaluation shows immediately why `and` bound tighter than `or` and how parentheses fix the gate.
+:::
 
-A monitoring script must raise an alert when CPU usage is at least 90 percent, or when memory usage is above 80 percent and the host is not in maintenance mode. A teammate wrote `if cpu >= 90 or mem > 80 and not maint:`. In testing, a host in maintenance with 95 percent CPU still alerts, and another test with `cpu = 50` and `mem = 85` alerts only when maintenance is off. Both results are correct, and the teammate wants to know why. To explain it, you need to know how comparisons produce Booleans and in what order `not`, `and` and `or` are evaluated.
+## Relational operators and chained comparisons
 
-## What you need to know
+Python's six relational operators (`==`, `!=`, `>`, `>=`, `<`, `<=`) compare two values and return `bool` (`True` or `False`):
 
-### Relational operators
+- **Never confuse `=` (assignment) with `==` (equality test)**.
+- **String ordering uses Unicode code points**: `"apple" < "banana"` is `True`, and uppercase ASCII letters (`A`=65..`Z`=90) sort **before** lowercase letters (`a`=97..`z`=122), so `"Zebra" < "apple"` is `True`.
+- **Cross-type comparisons**: `1 == 1.0` is `True` (numeric equality), `"1" == 1` is `False` (different incompatible types), and `"1" < 2` raises `TypeError`.
+- **Chained comparisons**: `1024 <= port <= 65535` is idiomatic Python equivalent to `1024 <= port and port <= 65535` (evaluating `port` only once).
 
-A **relational operator** compares two values and returns a `bool`: `True` or `False`.
+## Boolean precedence (`not` -> `and` -> `or`) and truthiness
 
-| Operator | Meaning | Example | Result |
+Every Python object has a truth value returned by `bool(obj)`. **Falsy values** are `False`, `None`, numeric zeros (`0`, `0.0`), and empty sequences/collections (`""`, `[]`, `()`, `{}`); everything else is **truthy**.
+
+| Precedence tier | Operator | Meaning | Grouping example (`a < 5 or not b and c`) |
 |---|---|---|---|
-| `==` | Equal to | `5 == 5` | `True` |
-| `!=` | Not equal to | `5 != 5` | `False` |
-| `>` | Greater than | `7 > 3` | `True` |
-| `>=` | Greater than or equal to | `3 >= 3` | `True` |
-| `<` | Less than | `2 < 1` | `False` |
-| `<=` | Less than or equal to | `2 <= 2` | `True` |
+| 1 (highest) | `==`, `!=`, `<`, `<=`, `>`, `>=` | Relational comparisons | `a < 5` |
+| 2 | `not` | Unary negation | `not b` |
+| 3 | `and` | True only if both operands are truthy | `(not b) and c` |
+| 4 (lowest) | `or` | True if at least one operand is truthy | `(a < 5) or ((not b) and c)` |
 
-The most common beginner error is to write `=` where `==` is needed. A single `=` is an assignment, and Python rejects it as a condition in an `if` line. Comparison also works on other types. Strings compare **alphabetically by character code**, so `"apple" < "banana"` is `True`, and all capital letters sort before all lowercase letters: `"Zebra" < "apple"` is `True`. An integer and a float with the same value are equal (`1 == 1.0` is `True`), but a string never equals a number (`"1" == 1` is `False`).
+### Short-circuit evaluation and returned values
 
-Comparisons can be **chained**. `1 < x < 10` means `1 < x and x < 10`, with `x` evaluated only once. It reads like a math range check and is the idiomatic way to test whether a value is between two limits.
+Python evaluates `and` and `or` strictly left-to-right and **stops the instant the outcome is known**, returning the **deciding operand itself**:
 
-### Boolean values and expressions
+- **`and`**: if left is falsy, returns left immediately without evaluating right (`count != 0 and total / count > 10` safely prevents `ZeroDivisionError` when `count == 0`).
+- **`or`**: if left is truthy, returns left immediately (`"" or "default"` returns `"default"`; `0 or 5` returns `5`).
 
-A **Boolean expression** is any expression whose value is `True` or `False`. Comparisons are Boolean expressions, and so are combinations of them. The built-in `bool()` function converts any value to a Boolean. The values that count as false in a condition include `0`, `0.0`, the empty string `""`, empty collections and `None`. Everything else counts as true. That is why `if name:` is a short way to check that a string is not empty. The exam focuses on comparisons and the three Boolean operators.
+That explains the 03:00 page: in `cpu >= 90 or mem > 80 and not maint`, `and` bound tighter than `or`, grouping as `(cpu >= 90) or ((mem > 80) and (not maint))`. Because `cpu >= 90` was `True`, `or` short-circuited and returned `True` without ever checking `not maint`.
 
-### The Boolean operators
+## Interactive Python 3 workbench: fix `alert_gate.py`
 
-| Operator | Meaning | `True` when |
-|---|---|---|
-| `not` | Negation (unary) | Its operand is false |
-| `and` | Conjunction | Both operands are true |
-| `or` | Disjunction | At least one operand is true |
+Fix the Boolean precedence bug below using parentheses so **no alert fires during maintenance** (`maint = True`) even when `cpu = 95`, while non-maintenance breaches still alert:
 
-The truth table for the two binary operators:
-
-| `a` | `b` | `a and b` | `a or b` |
-|---|---|---|---|
-| `True` | `True` | `True` | `True` |
-| `True` | `False` | `False` | `True` |
-| `False` | `True` | `False` | `True` |
-| `False` | `False` | `False` | `False` |
-
-**Precedence** among them is `not` first, then `and`, then `or`. All of them have lower precedence than comparisons, so `a > 1 and b < 5` needs no parentheses around the comparisons. Parentheses still help readers: `(a and b) or c` is clearer than `a and b or c`, even though both mean the same.
-
-### Short-circuit evaluation
-
-Python evaluates `and` and `or` from left to right and **stops as soon as the result is known**. In `False and anything`, the answer is already `False`. In `True or anything`, the answer is already `True`. The right-hand side is not evaluated at all. This is useful for guarding an operation: `count != 0 and total / count > 10` never divides by zero, because when `count` is `0` the left side is `False` and the division is skipped.
-
-The result of `and` and `or` is actually the **value of the operand that decided the outcome**, not always a `bool`. `0 or 5` gives `5`, and `"" or "default"` gives `"default"`. For the exam it is enough to know that when both operands are Booleans, the result is a Boolean.
-
-## How it works in practice
-
-Evaluate the alert condition from the scenario step by step:
-
-```python
-cpu = 50
-mem = 85
-maint = False
-
-alert = cpu >= 90 or mem > 80 and not maint
-print(alert)
+```oca-lab
+{
+  "id": "pcep-l-1-4-1b-bool-code",
+  "type": "code",
+  "lang": "python",
+  "file": "alert_gate.py",
+  "title": "Fix Boolean Precedence in alert_gate.py",
+  "prompt": "Add parentheses around the cpu/mem threshold condition so 'and not maint' applies to BOTH conditions, making the script print False.",
+  "trademark": "Browser-based Python 3 practice workbench. Python is a registered trademark of the Python Software Foundation. OpenCert Academy is not affiliated with the Python Software Foundation or Python Institute.",
+  "starter": "cpu = 95\nmem = 40\nmaint = True\nalert = cpu >= 90 or mem > 80 and not maint\nprint(alert)",
+  "hint": "Group the OR pair with parentheses: alert = (cpu >= 90 or mem > 80) and not maint",
+  "diagnostics": [
+    { "match": "alert\\s*=\\s*False", "why": "Do not hard-code False! Fix the Boolean expression with parentheses around (cpu >= 90 or mem > 80)." }
+  ],
+  "tests": [
+    {
+      "name": "Groups OR before AND and prints False",
+      "mustMatch": "\\(.*cpu\\s*>=\\s*90\\s+or\\s+mem\\s*>\\s*80.*\\)\\s+and\\s+not\\s+maint",
+      "expectOutput": "False",
+      "okMsg": "Fixed precedence: maintenance mode now suppresses both CPU and memory alerts cleanly.",
+      "failMsg": "Wrap (cpu >= 90 or mem > 80) in parentheses before 'and not maint' so output is False."
+    }
+  ]
+}
 ```
 
-First the comparisons: `cpu >= 90` is `False` and `mem > 80` is `True`. Then `not maint` is `True`. Because `and` has higher precedence than `or`, the grouping is `False or (True and True)`, which is `True`. The output is `True`.
-
-Now the maintenance case:
+## Short-circuit guards and chained checks in practice
 
 ```python
-cpu = 95
-mem = 40
-maint = True
-print(cpu >= 90 or mem > 80 and not maint)
-```
-
-`cpu >= 90` is `True`. The `or` is short-circuited, and the answer is `True` even though maintenance is on. If the rule says "no alert at all during maintenance", the condition is wrong, and the fix needs parentheses:
-
-```python
-alert = (cpu >= 90 or mem > 80) and not maint
-print(alert)
-```
-
-Now the output is `False`, because `not maint` is `False`. The expression has the same words and different parentheses, and the meaning changed. Chained comparisons make range checks short:
-
-```python
-port = 8080
-print(1024 <= port <= 65535)
-print(port < 1024 or port > 65535)
-```
-
-This prints `True` and then `False`. A guard with short-circuiting:
-
-```python
+# Guarding against ZeroDivisionError with short-circuit 'and'
 count = 0
 total = 100
-print(count != 0 and total / count > 10)
+print(count != 0 and total / count > 10)   # False (right side never runs)
+
+# Chained comparison for valid TCP unprivileged port range
+port = 8080
+print(1024 <= port <= 65535)               # True
+print(port < 1024 or port > 65535)         # False
 ```
 
-This prints `False` and does not raise `ZeroDivisionError`, because the division is never evaluated.
+Another useful truth-table habit is applying De Morgan's laws when simplifying negated compound checks: `not (a and b)` is equivalent to `(not a) or (not b)`, and `not (a or b)` is equivalent to `(not a) and (not b)`. For example, checking that a host is neither in maintenance nor drained reads cleanly as `not maint and not drained`, which evaluates identically to `not (maint or drained)` with zero ambiguity.
 
-### Evaluation order
+:::predict Predict before running: what does `print(x == 1 or 2)` evaluate to when `x = 99`?
+It prints **`2`** (truthy!), **not** `False`. Because `==` binds tighter than `or`, Python evaluates `(x == 1) or 2` -> `False or 2` -> `2`. Always write `x == 1 or x == 2` (or `x in (1, 2)`).
+:::
 
-| Step | Operators | Example inside `a < 5 or not b and c` |
-|---|---|---|
-| 1 | Comparisons | `a < 5` |
-| 2 | `not` | `not b` |
-| 3 | `and` | `(not b) and c` |
-| 4 | `or` | `(a < 5) or ((not b) and c)` |
+:::warning Common relational and Boolean traps
+- **Writing `if x == 1 or 2:`**: evaluates `False or 2` -> `2` (always truthy); write `if x == 1 or x == 2:`.
+- **Forgetting that `and` binds tighter than `or`**: `a or b and c` always parses as `a or (b and c)`; add parentheses whenever mixing `and` and `or`.
+- **Comparing `"Zebra" < "apple"` expecting alphabetical order**: uppercase ASCII letters sort before lowercase (`"Z" < "a"` is `True`); normalize with `.lower()` for case-insensitive text comparisons.
+- **Placing a side-effecting function on the right side of `and`/`or`**: short-circuiting skips evaluating the right operand whenever the left operand decides the result.
+:::
 
-## Common pitfalls
-
-- **Using `=` instead of `==`.** One compares and one assigns. A condition needs a comparison.
-- **Writing `x == 1 or 2`.** The right side is the number `2`, which is always true. Write `x == 1 or x == 2`, or use `x in (1, 2)`.
-- **Relying on precedence without parentheses.** `a or b and c` groups as `a or (b and c)`. Add parentheses when the meaning matters.
-- **Comparing floats for exact equality.** After arithmetic, `0.1 + 0.2 == 0.3` is `False`. Compare a rounded value or a small tolerance.
-- **Comparing strings of different case.** `"Admin" == "admin"` is `False`. Convert with `.lower()` before comparing user input.
-- **Forgetting that short-circuiting skips the right side.** If the right side has a side effect, such as a function call, it may not run.
-
-## Exam focus
-
-- Evaluate a comparison and name the result type, `bool`.
-- Build and evaluate Boolean expressions with `not`, `and` and `or`, applying the precedence `not`, then `and`, then `or`.
-- Use chained comparisons for range checks.
-- Explain short-circuit evaluation and use it as a guard.
-- Distinguish `=` from `==` and recognize `!=` as the negation of `==`.
-
-## Summary
-
-- Relational operators `==`, `!=`, `>`, `>=`, `<` and `<=` return `True` or `False`.
-- Strings compare by character code, and a number never equals a string.
-- `not` goes first, then `and`, then `or`. Parentheses make intent clear.
-- Python stops evaluating `and` and `or` as soon as the answer is known.
-- A chained comparison such as `1 < x < 10` checks a range.
-- Values such as `0`, `""`, empty collections and `None` count as false in conditions.
+:::exam-lens PCEP objective 1.4.1 relational & Boolean checklist
+- Evaluate `==`, `!=`, `<`, `<=`, `>`, `>=` across numbers, strings (ASCII code point order), and chained range checks (`a < x < b`).
+- Apply exact Boolean precedence (**comparisons -> `not` -> `and` -> `or`**), truthiness rules (`0`, `""`, `None`, empty collections are falsy), and short-circuit return values.
+:::

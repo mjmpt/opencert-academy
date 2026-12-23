@@ -146,6 +146,7 @@ Edit the code below directly in your browser (zero local setup required) and cli
   "id": "pcep-l-1-1-1-code",
   "type": "code",
   "lang": "python",
+  "file": "disk_report.py",
   "title": "Fix lexical, syntax, and runtime type errors in a disk total script",
   "prompt": "The snippet below has three bugs: a stray '$' lexical error, an unclosed parenthesis, and string-plus-int TypeError. Fix all three so the script prints 600.",
   "trademark": "Browser-based Python syntax and runtime validator. Python is a registered trademark of the Python Software Foundation.",

@@ -26,155 +26,105 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Bug Report: Fractional Backup Counts & Precedence Drift
+An operations analyst builds a capacity script for a 1,000 GB backup disk where each archive uses 48 GB. Version 1 prints `20.833333333333332` backups instead of a whole count plus leftover GB, and a teammate's follow-up expression `1000 // 48 * 100 / 1000` evaluates to `2.0` instead of `208.0`. Knowing exact operator return types, negative floor/modulo rules, and Python's precedence hierarchy eliminates both errors permanently.
+:::
 
-An operations analyst builds a quick capacity calculator. A server has 1,000 GB of disk and each backup takes 48 GB. The script must report how many full backups fit, how much space is left over, and what percentage of the disk one backup uses. The first version prints `20.833333333333332` backups, which makes no sense for a count of whole files, and a colleague's fix `1000 // 48 * 100 / 1000` gives a different answer than `1000 // (48 * 100 / 1000)`. Understanding what each operator returns, and in what order Python applies them, solves both problems.
+## Python's seven arithmetic operators
 
-## What you need to know
-
-### The numeric operators
-
-Python has seven arithmetic operators that the exam expects you to know.
-
-| Operator | Name | Example | Result | Notes |
+| Operator | Name | Example | Result | Return type & special rules |
 |---|---|---|---|---|
-| `+` | Addition | `7 + 2` | `9` | Also joins strings |
-| `-` | Subtraction | `7-2` | `5` | Also negates a number |
-| `*` | Multiplication | `7 * 2` | `14` | Also repeats strings |
-| `/` | True division | `7 / 2` | `3.5` | Always returns a `float` |
-| `//` | Floor division | `7 // 2` | `3` | Rounds down to the next lower whole number |
-| `%` | Modulo (remainder) | `7 % 2` | `1` | Remainder of floor division |
-| `**` | Exponentiation | `7 ** 2` | `49` | Power |
+| `+` | Addition | `7 + 2` | `9` | Also concatenates `str` (`"disk" + "01"`) |
+| `-` | Subtraction | `7-2` | `5` | Unary `-x` negates a single operand |
+| `*` | Multiplication | `7 * 2` | `14` | Also repeats `str` (`"=" * 5` -> `"====="`) |
+| `/` | True division | `8 / 2` | **`4.0`** | **Always returns `float`**, even when exact |
+| `//` | Floor division | `7 // 2`, `-7 // 2` | `3`, **`-4`** | Rounds toward **minus infinity**; `7 // 2.0` -> `3.0` |
+| `%` | Modulo (remainder) | `7 % 2`, `-7 % 3` | `1`, **`2`** | Satisfies `(a // b) * b + a % b == a`; takes sign of right operand |
+| `**` | Exponentiation | `7 ** 2`, `2 ** -1` | `49`, `0.5` | **Right-associative**; negative exponent produces `float` |
 
-Three details cause most exam mistakes.
+Mixing `int` with `float` always promotes the result to `float`. Mixing `str` with numbers using `+` (`"Total: " + 5`) or `"5" * "5"` always raises **`TypeError`**.
 
-- `/` always produces a `float`, even when the division is exact. `8 / 2` is `4.0`, not `4`.
-- `//` rounds toward **minus infinity**, not toward zero. `7 // 2` is `3`, but `-7 // 2` is `-4`. If either operand is a float, the result is a float with a whole value: `7 // 2.0` is `3.0`.
-- `%` goes together with `//`. For every pair, `(a // b) * b + a % b` equals `a`. The result of `%` takes the sign of the right operand, so `-7 % 3` is `2`. For ordinary positive numbers it is simply the remainder, which makes it perfect for questions such as "is this number even" (`n % 2 == 0`).
+### Augmented assignment and unary vs binary operators
 
-If both operands are `int`, `+`, `-`, `*`, `//`, `%` and `**` (with a non-negative exponent) give an `int`. If either operand is a `float`, the result is a `float`. A negative exponent such as `2 ** -1` also gives a float, `0.5`.
+- **Augmented assignment** (`+=`, `-=`, `*=`, `/=`, `//=`, `%=`, `**=`) updates a variable in place (`used += 48` behaves like `used = used + 48`; `log += "ok"` appends to a string).
+- **Unary vs binary**: binary operators take two operands (`5-3`), whereas unary operators take one operand (`-3`, `+3`, `not flag`).
 
-### Plus and times with strings
+## Operator precedence, associativity, and binding
 
-The same symbols work on text, with a different meaning.
+From highest to lowest arithmetic priority (parentheses `(...)` override everything):
 
-- `+` between two strings **concatenates** them: `"disk" + "01"` is `"disk01"`.
-- `*` between a string and an integer **repeats** the string: `"-" * 5` is `"-----"`.
+1. `**` (**right-associative**: `2 ** 3 ** 2` = `2 ** (3 ** 2)` = **`512`**, not `64`)
+2. Unary `+x`, `-x` (note: binds **looser** than `**` on its right, so **`-2 ** 2`** = `-(2 ** 2)` = **`-4`**, while `2 ** -2` = `0.25`)
+3. `*`, `/`, `//`, `%` (**left-associative**: `100 / 5 * 2` = `(100 / 5) * 2` = `40.0`)
+4. Binary `+`, `-` (left-associative)
 
-Python never converts silently between text and numbers. `"Total: " + 5` raises a `TypeError`, and `"5" * "5"` does too. Convert first (the next lessons cover `str()` and `int()`) or use a comma in `print`.
+| Tricky expression | Evaluated result | Rule that decided it |
+|---|---|---|
+| `9 / 3` | `3.0` | `/` always returns `float` |
+| `-9 // 2` | `-5` | Floor division rounds down toward minus infinity |
+| `2 ** 3 ** 2` | `512` | `**` groups right-to-left |
+| `-3 ** 2` | `-9` | `**` binds tighter than leading unary `-` |
+| `1000 // 48 * 100 / 1000` | `2.0` | Equal-precedence `//`, `*`, `/` run left-to-right |
+| `1000 // (48 * 100 / 1000)` | `208.0` | Parentheses evaluate `4.8` first; float operand yields `float` |
 
-### Assignment and augmented assignment
+## Interactive Python 3 workbench: fix `backup_calc.py`
 
-The **assignment operator** `=` stores the value of the right-hand side under the name on the left. An **augmented assignment** combines an operation with the assignment: `x += 5` means `x = x + 5`. The same shape exists for every arithmetic operator: `-=`, `*=`, `/=`, `//=`, `%=` and `**=`. They also work with strings: `log += "ok"` extends the string and `line *= 2` repeats it.
+Fix the starter code below so it computes whole full backups (`//`), leftover gigabytes (`%`), and prints `20 40` cleanly in the browser Python runtime:
 
-### Unary and binary operators
-
-The number of operands decides the kind. A **binary operator** has two operands, one on each side: `a + b`, `a // b`. A **unary operator** has one operand. The unary minus (`-x`) and unary plus (`+x`) are written in front of a value, and `not x` is also unary. The minus sign is therefore two different operators depending on its position: in `5-3` it is binary subtraction, in `-3` it is unary negation.
-
-### Precedence, associativity and binding
-
-When an expression has several operators, **precedence** decides which one goes first. For the arithmetic operators, from the highest to the lowest priority:
-
-1. `**`
-2. unary `+` and `-`
-3. `*`, `/`, `//`, `%`
-4. binary `+` and `-`
-
-Parentheses override everything. When two operators have the same precedence, **associativity** decides the order. Most binary operators are **left-associative**, meaning they are evaluated from left to right: `100 / 5 * 2` is `(100 / 5) * 2`, which is `40.0`. Exponentiation is the exception. It is **right-associative**, so `2 ** 3 ** 2` is `2 ** (3 ** 2)`, which is `512`, not `64`.
-
-**Binding** is how strongly an operator holds on to its neighbors. The unary minus binds less tightly than `**` on its right, so `-2 ** 2` means `-(2 ** 2)` and gives `-4`. But `2 ** -2` is `0.25`, because a unary operator on the right-hand side of `**` is taken as part of the exponent. The reference page for expressions contains the full precedence table.
-
-## How it works in practice
-
-Now the capacity calculator from the scenario:
-
-```python
-disk_gb = 1000
-backup_gb = 48
-
-full_backups = disk_gb // backup_gb
-leftover_gb = disk_gb % backup_gb
-percent_used = backup_gb / disk_gb * 100
-
-print(full_backups)
-print(leftover_gb)
-print(percent_used)
+```oca-lab
+{
+  "id": "pcep-l-1-4-1-ops-code",
+  "type": "code",
+  "lang": "python",
+  "file": "backup_calc.py",
+  "title": "Fix Floor Division and Modulo in backup_calc.py",
+  "prompt": "Replace '/' with floor division '//' for full_backups, compute leftover_gb with '%', and print full_backups and leftover_gb so output is '20 40'.",
+  "trademark": "Browser-based Python 3 practice workbench. Python is a registered trademark of the Python Software Foundation. OpenCert Academy is not affiliated with the Python Software Foundation or Python Institute.",
+  "starter": "disk_gb = 1000\nbackup_gb = 48\nfull_backups = disk_gb / backup_gb\nleftover_gb = 0\nprint(full_backups, leftover_gb)",
+  "hint": "Use full_backups = disk_gb // backup_gb and leftover_gb = disk_gb % backup_gb.",
+  "diagnostics": [
+    { "match": "disk_gb\\s*/\\s*backup_gb", "why": "Single '/' performs true division and returns float 20.8333... Use '//' for whole backups." }
+  ],
+  "tests": [
+    {
+      "name": "Uses // and % and prints '20 40'",
+      "mustMatch": "//",
+      "expectOutput": "20 40",
+      "okMsg": "Exact match: 20 full 48 GB backups fit with 40 GB leftover (20 * 48 + 40 = 1000).",
+      "failMsg": "Script must use // and % so stdout prints exactly: 20 40"
+    }
+  ]
+}
 ```
 
-The output is:
-
-```
-20
-40
-4.8
-```
-
-`1000 // 48` is the whole number of backups, 20. The remainder `1000 % 48` is 40, and indeed `20 * 48 + 40` is 1000. The percentage uses `/`, so it is a float. The expression `backup_gb / disk_gb * 100` is evaluated left to right: first `48 / 1000` is `0.048`, then `0.048 * 100` is `4.8`.
-
-Compare the two expressions from the colleague's fix:
-
-```python
-print(1000 // 48 * 100 / 1000)
-print(1000 // (48 * 100 / 1000))
-```
-
-In the first line `//`, `*` and `/` have the same precedence and go from left to right: `1000 // 48` is 20, `20 * 100` is 2000, and `2000 / 1000` is `2.0`. In the second line the parentheses go first: `48 * 100 / 1000` is `4.8`, and then `1000 // 4.8` is `208.0`, because one operand is a float. The two lines differ only in the position of parentheses and give very different results.
-
-Augmented assignment keeps a running total:
+## Tracing augmented assignment in practice
 
 ```python
 used = 0
 used += 48
 used += 48
 used *= 2
-print(used)
-```
+print(used)        # 192
 
-The value goes from 0 to 48, to 96 and then to 192. The output is `192`. Strings use the same operators:
-
-```python
 banner = "=" * 10
 banner += "> start"
-print(banner)
+print(banner)      # ==========> start
 ```
 
-This prints `==========> start`.
+:::predict Predict before running: what does `print(-7 // 2, -7 % 2, 2 ** 3 ** 2)` output?
+It prints **`-4 1 512`**. `-7 // 2` rounds down to `-4`, `-7 % 2` is `1` because `(-4) * 2 + 1 == -7`, and `2 ** 3 ** 2` groups from right to left as `2 ** 9 == 512`.
+:::
 
-### Operator results at a glance
+:::warning Common numeric operator pitfalls on PCEP-30-03
+- **Assuming `/` returns `int` when numbers divide evenly**: `8 / 2` is always `4.0` (`float`).
+- **Thinking `//` truncates toward zero like `int()`**: `-7 // 2` is `-4`, whereas `int(-7 / 2)` is `-3`.
+- **Evaluating `2 ** 3 ** 2` left-to-right as `64`**: exponentiation is the lone right-associative arithmetic operator (`512`).
+- **Computing average as `a + b / 2`**: division runs before addition; always write `(a + b) / 2`.
+- **Reading `-3 ** 2` as `9`**: exponentiation binds tighter than unary minus (`-(3 ** 2) == -9`); write `(-3) ** 2` for `9`.
+:::
 
-| Expression | Result | Why |
-|---|---|---|
-| `9 / 3` | `3.0` | `/` is always float |
-| `9 // 2` | `4` | Floor division of two integers is an integer |
-| `-9 // 2` | `-5` | Rounds down, not toward zero |
-| `9 % 4` | `1` | Remainder |
-| `2 ** 3 ** 2` | `512` | Right-associative power |
-| `-3 ** 2` | `-9` | Power binds more tightly than unary minus |
-| `2 + 3 * 4` | `14` | Multiplication first |
-| `"ab" * 3` | `"ababab"` | String repetition |
-
-## Common pitfalls
-
-- **Expecting `/` to return an integer.** Use `//` when you need a whole number, or convert with `int()` when truncation is what you want.
-- **Assuming `//` truncates toward zero.** It rounds down. `-7 // 2` is `-4`. This matters for negative values such as temperature differences or offsets.
-- **Reading `2 ** 3 ** 2` from left to right.** Powers are right-associative and the answer is 512.
-- **Forgetting parentheses when mixing operators.** `a + b / 2` is not the average of `a` and `b`. Write `(a + b) / 2`.
-- **Adding text and numbers.** `"Items: " + 3` is a `TypeError`. Convert the number to text first, or print the pieces separately.
-- **Confusing `=` with `+=`.** `total = 5` replaces the value. `total += 5` adds to what was there.
-
-## Exam focus
-
-- Compute the result and the type of expressions that use `**`, `*`, `/`, `%`, `//`, `+` and `-`, including negative operands.
-- Use `+` and `*` with strings, and recognize the `TypeError` when text meets a number.
-- Rewrite and trace augmented assignments such as `x -= 3` and `x //= 2`.
-- Distinguish unary from binary operators by the number of operands.
-- Apply precedence, associativity and parentheses to evaluate a mixed expression by hand, including the right-associative power.
-
-## Summary
-
-- `+`, `-`, `*`, `/`, `//`, `%` and `**` are the arithmetic operators. `/` always returns a float.
-- `//` rounds down and `%` returns the matching remainder, with the sign of the right operand.
-- `+` joins strings and `*` repeats them, and neither mixes text with numbers.
-- Augmented assignment such as `x += 1` updates a name using its own value.
-- Unary operators take one operand and binary operators take two.
-- Precedence puts `**` first, then unary signs, then `*`, `/`, `//`, `%`, then `+` and `-`. Powers group from right to left.
+:::exam-lens PCEP objective 1.4.1 numeric operators checklist
+- Compute exact values and types for `+`, `-`, `*`, `/`, `//`, `%`, and `**`, including negative operands and mixed `int`/`float`.
+- Apply `+` and `*` to strings and spot `TypeError` when combining strings with numbers.
+- Trace augmented assignments (`+=`, `*=`, `//=`), distinguish unary from binary operators, and apply full precedence and right-associative `**` rules by hand.
+:::

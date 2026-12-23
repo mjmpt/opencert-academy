@@ -26,15 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Support Script Bug: Both "Warning" and "Backup Can Start" Print Together
+A pre-backup disk check script is supposed to warn when free space drops below 50 GB, and otherwise print `"Backup can start"`. When `free_gb` is `42`, the script prints **both** messages because the second `print()` sits dedented outside the conditional block. Understanding `if` vs `if-else`, truthy conditions, boundary operators, and skipped blocks turns branching from guesswork into exact execution tracing.
+:::
 
-A support team keeps a small script that checks the free space on a file server before the nightly backup. The ticket says: "If free space is below 50 GB, print a warning. Otherwise print that the backup can start." The first version prints the warning and the "backup can start" message at the same time, because the second message was written outside the conditional block. The fix is a single keyword, but you have to understand how Python decides which lines belong to the decision and which do not.
+## How `if` and `if-else` control execution flow
 
-## What you need to know
-
-### The if statement
-
-An `if` statement runs a block of code only when a **condition** is true. The condition is any expression that Python can treat as true or false, most often a comparison or a combination of comparisons with `and`, `or` and `not`. The general shape:
+An **`if`** statement evaluates a Boolean condition and executes its indented block **only** when the condition is truthy:
 
 ```python
 if condition:
@@ -42,63 +40,7 @@ if condition:
     statement_2
 ```
 
-Three parts matter. The keyword `if` starts the statement. The condition is followed by a **colon**. The lines that belong to the statement form a block and must be **indented** by the same amount, normally four spaces. The block ends at the first line that returns to the earlier level. If the condition is false, Python skips the whole block and continues with the next line after it.
-
-### Conditions
-
-The condition does not need to be a comparison. Python applies its truthiness rules: `0`, `0.0`, `""` (empty string), empty collections and `None` are false. Almost everything else is true. Comparing a value to `True` explicitly (`if done == True:`) is legal and unnecessary. Write `if done:`. The opposite is `if not done:`. Remember `==` for comparison, because a single `=` in a condition is a `SyntaxError`.
-
-### The if-else statement
-
-Adding `else` gives the statement a second path that runs when the condition is false:
-
-```python
-if condition:
-    # runs when the condition is true
-else:
-    # runs when the condition is false
-```
-
-Exactly one of the two blocks runs, never both and never neither. The `else` line has no condition of its own, ends with a colon, and is written at the same indentation level as its `if`. Anything that should happen in both cases belongs after the whole statement, at the outer level.
-
-### Tracing which branch runs
-
-Tracing means following the program by hand with a given set of values. For each `if` line:
-
-1. Evaluate the condition with the current values.
-2. If it is true, run its block and skip the `else` block.
-3. If it is false, skip its block and run the `else` block if there is one.
-4. Continue with the first line after the whole statement.
-
-A block is **skipped** when its condition is false, and in that case none of its lines run, not even a line that looks harmless. This also means a variable that is only created inside a skipped block does not exist afterwards, and using it raises a `NameError`.
-
-### Other things you should recognize
-
-- A one-line form exists, `if x > 0: print(x)`, but the block form is preferred because it is easier to read and to extend.
-- A condition can combine tests: `if disk_free < 50 and not maintenance:`.
-- Comparison chains work too: `if 0 <= percent <= 100:`.
-- An `if` with an empty block is not allowed. Use `pass` as a placeholder.
-
-## How it works in practice
-
-The backup script from the scenario, with the bug:
-
-```python
-free_gb = 42
-
-if free_gb < 50:
-    print("Warning: low disk space")
-print("Backup can start")
-```
-
-With `free_gb` equal to 42 the output is:
-
-```
-Warning: low disk space
-Backup can start
-```
-
-The second `print` is not indented, so it is not part of the `if`. It runs every time. The ticket wants two alternatives, so use `else`:
+Adding **`else:`** (aligned with `if`, carrying **no condition of its own**) creates a strict two-way fork where **exactly one** block runs:
 
 ```python
 free_gb = 42
@@ -109,9 +51,18 @@ else:
     print("Backup can start")
 ```
 
-Now the output is only `Warning: low disk space`. Change `free_gb` to `80` and the output becomes `Backup can start`. Whatever the value, exactly one message appears.
+With `free_gb = 42`, only `"Warning: low disk space"` prints; with `free_gb = 80`, only `"Backup can start"` prints. Statements written **after** the `if-else` structure at the outer indentation level run unconditionally on both paths.
 
-Here is a trace with a slightly longer example:
+### Conditions, truthiness, and boundary discipline
+
+- **Truthiness shorthand**: Python treats `0`, `0.0`, `""`, empty collections (`[]`, `{}`, `()`), and `None` as falsy, and nearly everything else as truthy. Write idiomatic `if name:` instead of `if name != "":` and `if not done:` instead of `if done == False:`.
+- **Single-line vs block form**: `if x > 0: print(x)` is legal syntax, yet PEP 8 prefers the multi-line indented block for readability.
+- **Empty block placeholder**: an `if` or `else` header must own at least one statement; place `pass` inside a stubbed branch.
+- **Boundary precision (`>` vs `>=`)**: testing `if age >= 18:` includes `18`, whereas `if age > 18:` sends `18` to the `else` branch. Always trace exact boundary values (`17`, `18`, `19`) by hand.
+
+## Tracing branches and watching for skipped-block variables
+
+Trace conditional code in four mechanical steps: evaluate the condition with current values -> execute the matching branch -> skip the non-matching branch completely -> resume at the first dedented line afterward.
 
 ```python
 temperature = 31
@@ -126,14 +77,43 @@ else:
 print("alarm is", alarm)
 ```
 
-Trace: `31 > 30` is true, so the block under `if` runs. `alarm` becomes `True` and `Too warm` is printed. The `else` block is skipped. Python continues after the statement and prints `alarm is True`. The two lines of output are:
-
-```
+Output:
+```text
 Too warm
 alarm is True
 ```
 
-A decision on user input uses the conversion from the earlier lesson:
+Notice why `alarm = False` was initialized **before** the `if`: if a variable is assigned **only** inside a branch that gets skipped, referencing that variable afterward raises **`NameError`**. Always initialize shared variables before the `if` or assign them on every branch (`if` and `else`).
+
+| Testing goal | Clean Python condition | Exam caution |
+|---|---|---|
+| Exact match | `x == 10` | Single `=` raises `SyntaxError` |
+| Non-match | `x != 10` | Clearer than `not x == 10` |
+| Range check | `0 <= x < 10` | Chained comparison evaluates `x` once |
+| Non-empty text | `if name:` | Empty `""` is falsy |
+| False flag | `if not flag:` | Avoid `flag == False` |
+| Combined guard | `if free_gb < 50 and not maint:` | Both conditions must hold |
+
+### Fixing the backup check bug side by side
+
+```python
+# Buggy version: second print runs unconditionally
+free_gb = 42
+if free_gb < 50:
+    print("Warning: low disk space")
+print("Backup can start")   # prints EVEN when free_gb is 42
+
+# Fixed version: mutually exclusive if-else
+free_gb = 42
+if free_gb < 50:
+    print("Warning: low disk space")
+else:
+    print("Backup can start")
+```
+
+### Checking user input with exact thresholds
+
+Combine `input()`, `int()`, and `if-else` carefully whenever a rule names a numeric boundary:
 
 ```python
 age = int(input("Age: "))
@@ -143,41 +123,28 @@ else:
     print("Needs a guardian")
 ```
 
-With the input `18` the condition `18 >= 18` is true and the output is `Adult account`. With `17` it is `Needs a guardian`. The equals sign in `>=` matters. If the rule said "older than 18" the comparison would be `>`, and the value 18 would go to the `else` branch. Boundary values like this are the typical source of off-by-one mistakes in conditions.
+Test three inputs right around the boundary: `17` enters `else` (`Needs a guardian`), `18` satisfies `18 >= 18` (`Adult account`), and `19` enters `if`. If the specification read "older than 18" instead of "18 or older," switching `>=` to `>` sends `18` to `else`. Always verify the exact boundary value when reading PCEP conditional questions, because off-by-one choices between `<` and `<=` or `>` and `>=` are among the most common exam distractors.
 
-### Choosing the right test
+:::predict Predict before running: what happens when this snippet executes?
+```python
+free_gb = 80
+if free_gb < 50:
+    status = "LOW"
+print(status)
+```
+Python raises **`NameError: name 'status' is not defined`**. Because `80 < 50` is `False`, the entire `if` block is skipped, so `status` is never bound before `print(status)` runs. Initialize `status = "OK"` before the `if` or assign `status` in an `else:` block.
+:::
 
-| Task | Condition | Notes |
-|---|---|---|
-| Value is exactly 10 | `x == 10` | Two equals signs |
-| Value is not 10 | `x != 10` | Or `not x == 10` |
-| Value is in a range | `0 <= x < 10` | Chained comparison |
-| Text is not empty | `if name:` | Empty string is false |
-| Flag is false | `if not flag:` | Avoid `flag == False` |
-| Two conditions at once | `a > 0 and b > 0` | Both must be true |
+:::warning Common `if` and `if-else` pitfalls on PCEP-30-03
+- **Attaching a condition to `else:`**: `else free_gb >= 50:` is a `SyntaxError`; `else:` never accepts a condition (use `elif` for extra conditions).
+- **Omitting the colon (`:`)**: both `if condition:` and `else:` require a trailing colon.
+- **Writing `=` instead of `==`**: `if x = 5:` fails at compile time with `SyntaxError`.
+- **Misaligning a follow-up statement**: indenting a shared line accidentally moves it inside `else:`; dedenting a branch line runs it unconditionally.
+- **Off-by-one boundary tests**: confusing `<` with `<=` fails at the exact threshold value.
+:::
 
-## Common pitfalls
-
-- **Forgetting the colon.** `if x > 5` without a colon is a `SyntaxError`. The same holds for `else`.
-- **Wrong indentation of the follow-up line.** A line that should run in both cases but is indented under `if` runs only when the condition is true. A line that should run only for one case but is not indented runs always.
-- **Using `=` instead of `==`.** `if x = 5:` is a syntax error. Use `==`.
-- **Writing `else` with a condition.** `else x > 5:` is invalid. `else` has no condition. The next lesson introduces `elif` for that.
-- **Off-by-one in boundaries.** `>` and `>=` give different answers for the boundary value. Test the exact boundary.
-- **Using a variable created only inside a skipped block.** If the `if` was skipped, the name was never created, and the later use fails with a `NameError`. Assign a default before the `if`.
-
-## Exam focus
-
-- Write and read `if` and `if-else` statements with correct colons and indentation.
-- Build conditions from comparisons and Boolean operators, and use truthiness for empty values.
-- Trace which branch runs for a given value, and say what is printed.
-- Recognize when a block is skipped, and what that means for the rest of the program.
-- Place a statement correctly so that it runs in one case, or in every case.
-
-## Summary
-
-- `if condition:` runs its indented block only when the condition is true.
-- `else:` provides the other path, and exactly one of the two blocks runs.
-- Indentation decides which statements belong to the decision.
-- Conditions are Boolean expressions, and empty values and zero count as false.
-- Trace by evaluating the condition, running one block and then continuing after the statement.
-- A skipped block creates no variables, so assign defaults before the `if` when you need them later.
+:::exam-lens PCEP objective 2.1.1 decision checklist
+- Write valid `if` and `if-else` blocks with colons, consistent indentation, and `pass` for stubbed branches.
+- Apply Python truthiness (`0`, `""`, `None`, empty collections are falsy) and exact boundary operators (`<`, `<=`, `>`, `>=`, `==`, `!=`).
+- Trace branch execution accurately, identify skipped blocks, and spot `NameError` from variables assigned only inside a skipped branch.
+:::
